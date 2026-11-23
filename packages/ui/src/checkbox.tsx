@@ -1,0 +1,156 @@
+import type { ReactNode } from 'react'
+import {
+  Pressable,
+  StyleSheet,
+  Text,
+  type StyleProp,
+  type ViewStyle,
+} from 'react-native'
+
+import {
+  pickCheckboxMark,
+  pickNextChecked,
+  type CheckboxChecked,
+  type CheckboxMark,
+} from './checkbox-logic'
+import { theme } from './theme'
+
+// The shadcn box is 16px. This theme keeps that length on the switch thumb.
+const boxSize = theme.switchThumb
+
+// shadcn rounds the box by 4, half of the medium radius.
+const boxCornerRadius = theme.radiusMedium / 2
+
+interface CheckboxProps {
+  checked?: CheckboxChecked
+  onCheckedChange?: (checked: boolean) => void
+  disabled?: boolean
+  style?: StyleProp<ViewStyle>
+  children?: ReactNode
+}
+
+const looks = StyleSheet.create({
+  box: {
+    width: boxSize,
+    height: boxSize,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderWidth: 1,
+    borderRadius: boxCornerRadius,
+  },
+  boxEmpty: {
+    backgroundColor: theme.background,
+    borderColor: theme.border,
+  },
+  boxFilled: {
+    backgroundColor: theme.primary,
+    borderColor: theme.primary,
+  },
+  mark: {
+    color: theme.primaryForeground,
+    fontSize: theme.labelSize,
+    lineHeight: theme.labelSize,
+    textAlign: 'center',
+  },
+  disabled: {
+    opacity: theme.disabledOpacity,
+  },
+})
+
+function pickBoxFill(mark: CheckboxMark) {
+  const isEmpty = mark == 'empty'
+
+  if (isEmpty) {
+    return looks.boxEmpty
+  }
+
+  return looks.boxFilled
+}
+
+function pickAccessibilityChecked(mark: CheckboxMark): boolean | 'mixed' {
+  switch (mark) {
+    case 'checked':
+      return true
+
+    case 'mixed':
+      return 'mixed'
+
+    case 'empty':
+      return false
+  }
+}
+
+export function Checkbox({
+  checked = false,
+  onCheckedChange,
+  disabled = false,
+  style,
+  children,
+}: CheckboxProps) {
+  const mark = pickCheckboxMark(checked)
+  const accessibilityChecked = pickAccessibilityChecked(mark)
+
+  function handleCheckboxPress() {
+    const isPressBlocked = disabled
+
+    if (isPressBlocked) {
+      return
+    }
+
+    const isMissingChange = onCheckedChange == null
+
+    if (isMissingChange) {
+      return
+    }
+
+    const nextChecked = pickNextChecked(checked)
+
+    onCheckedChange(nextChecked)
+  }
+
+  function pickBoxLook() {
+    const boxFill = pickBoxFill(mark)
+    const isPressBlocked = disabled
+
+    if (isPressBlocked) {
+      return [looks.box, boxFill, looks.disabled, style]
+    }
+
+    return [looks.box, boxFill, style]
+  }
+
+  function showCheckboxMark() {
+    const isEmpty = mark == 'empty'
+
+    if (isEmpty) {
+      return null
+    }
+
+    const isThereNoMark = children == null
+
+    if (isThereNoMark) {
+      return null
+    }
+
+    return (
+      <Text accessible={false} style={looks.mark}>
+        {children}
+      </Text>
+    )
+  }
+
+  const chosenBoxLook = pickBoxLook()
+
+  return (
+    <Pressable
+      accessibilityRole="checkbox"
+      accessibilityState={{ checked: accessibilityChecked, disabled }}
+      aria-checked={accessibilityChecked}
+      disabled={disabled}
+      style={chosenBoxLook}
+      onPress={handleCheckboxPress}
+    >
+      {showCheckboxMark()}
+    </Pressable>
+  )
+}
