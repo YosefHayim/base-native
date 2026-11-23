@@ -8,7 +8,7 @@ import {
   View,
 } from 'react-native'
 
-import { type DocsGroup, docsGroups } from './docs-groups'
+import { type DocsGroup, type DocsLink, docsGroups } from './docs-groups'
 import { DocsNavLink } from './docs-nav-link'
 
 const sidebarWidth = 240
@@ -19,56 +19,51 @@ interface DocsShellProps {
   children: ReactNode
 }
 
-function DocsGroupBlock({ group }: { group: DocsGroup }) {
-  function renderLink(link: DocsGroup['links'][number]) {
-    return <DocsNavLink key={link.href} link={link} />
-  }
+function showLink(link: DocsLink) {
+  return <DocsNavLink key={link.href} link={link} />
+}
 
+function showGroup(group: DocsGroup) {
   return (
-    <View style={looks.group}>
+    <View key={group.title} style={looks.group}>
       <Text style={looks.groupTitle}>{group.title}</Text>
-      {group.links.map(renderLink)}
+      {group.links.map(showLink)}
     </View>
   )
 }
 
-function renderGroup(group: DocsGroup) {
-  return <DocsGroupBlock key={group.title} group={group} />
-}
-
 export function DocsShell({ children }: DocsShellProps) {
   const windowWidth = useWindowDimensions().width
+
   const isNarrow = windowWidth < narrowWindowWidth
-
-  function pickShellLook() {
-    if (isNarrow) {
-      return looks.narrow
-    }
-
-    return looks.wide
+  if (isNarrow) {
+    return (
+      <View style={looks.narrow}>
+        <ScrollView
+          style={looks.narrowNav}
+          contentContainerStyle={looks.navPadding}
+        >
+          {docsGroups.map(showGroup)}
+        </ScrollView>
+        <ScrollView
+          style={looks.page}
+          contentContainerStyle={looks.pagePadding}
+        >
+          {children}
+        </ScrollView>
+      </View>
+    )
   }
-
-  const chosenShellLook = pickShellLook()
-
-  function pickNavLook() {
-    if (isNarrow) {
-      return looks.narrowNav
-    }
-
-    return looks.sidebar
-  }
-
-  const chosenNavLook = pickNavLook()
 
   return (
-    <View style={chosenShellLook}>
+    <View style={looks.wide}>
       <ScrollView
-        style={chosenNavLook}
-        contentContainerStyle={looks.navContent}
+        style={looks.sidebar}
+        contentContainerStyle={looks.navPadding}
       >
-        {docsGroups.map(renderGroup)}
+        {docsGroups.map(showGroup)}
       </ScrollView>
-      <ScrollView style={looks.page} contentContainerStyle={looks.pageContent}>
+      <ScrollView style={looks.page} contentContainerStyle={looks.pagePadding}>
         {children}
       </ScrollView>
     </View>
@@ -92,20 +87,19 @@ const looks = StyleSheet.create({
     backgroundColor: theme.sidebar,
   },
   narrowNav: {
-    maxHeight: 220,
+    flex: 1,
     borderBottomWidth: 1,
     borderBottomColor: theme.border,
     backgroundColor: theme.sidebar,
   },
-  navContent: {
-    padding: 16,
-    gap: 20,
+  navPadding: {
+    padding: theme.dialogPadding,
+    gap: theme.dialogGap,
   },
   group: {
-    gap: 4,
+    gap: theme.actionGap,
   },
   groupTitle: {
-    marginBottom: 4,
     color: theme.mutedForeground,
     fontSize: groupTitleSize,
     fontWeight: '500',
@@ -113,8 +107,8 @@ const looks = StyleSheet.create({
   page: {
     flex: 1,
   },
-  pageContent: {
-    padding: 24,
-    gap: 16,
+  pagePadding: {
+    padding: theme.dialogPadding,
+    gap: theme.dialogGap,
   },
 })
