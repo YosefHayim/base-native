@@ -17,9 +17,11 @@
     "@types/react": "19.3.0",
     "react": "19.3.0",
     "react-native": "0.88.1",
-    "typescript": "6.0.3"
+    "typescript": "6.0.3",
+    "vitest": "5.1.0"
   },
   "scripts": {
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
   }
 }
