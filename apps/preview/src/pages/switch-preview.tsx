@@ -1,38 +1,64 @@
-import { Switch } from 'base-native/switch'
+import { Switch, type SwitchSize } from 'base-native/switch'
 import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 
 import en from '../en.json'
 
-export function SwitchPreview() {
+interface SwitchSampleProps {
+  label: string
+  size: SwitchSize
+  isDisabled: boolean
+}
+
+const SWITCH_SAMPLES: readonly SwitchSampleProps[] = [
+  { label: en.switchLabel, size: 'medium', isDisabled: false },
+  { label: en.switchSmallLabel, size: 'small', isDisabled: false },
+  { label: en.switchDisabledLabel, size: 'medium', isDisabled: true },
+]
+
+function SwitchSample({ label, size, isDisabled }: SwitchSampleProps) {
   const [isOn, setIsOn] = useState(false)
 
   function handleToggle(nextIsOn: boolean) {
     setIsOn(nextIsOn)
   }
 
-  function ignoreToggle() {}
-
   return (
-    <View style={looks.stack}>
-      <View style={looks.row}>
-        <Text style={looks.label}>{en.switchLabel}</Text>
-        <Switch isDisabled={false} isOn={isOn} onToggle={handleToggle} />
-      </View>
-      <View style={looks.row}>
-        <Text style={looks.label}>{en.switchDisabledLabel}</Text>
-        <Switch isDisabled isOn={false} onToggle={ignoreToggle} />
-      </View>
+    <View style={looks.line}>
+      <Text style={looks.label}>{label}</Text>
+      <Switch
+        isDisabled={isDisabled}
+        isOn={isOn}
+        size={size}
+        onToggle={handleToggle}
+      />
     </View>
+  )
+}
+
+function renderSwitchSample(sample: SwitchSampleProps) {
+  return (
+    <SwitchSample
+      key={sample.label}
+      isDisabled={sample.isDisabled}
+      label={sample.label}
+      size={sample.size}
+    />
+  )
+}
+
+export function SwitchPreview() {
+  return (
+    <View style={looks.stack}>{SWITCH_SAMPLES.map(renderSwitchSample)}</View>
   )
 }
 
 const looks = StyleSheet.create({
   stack: {
-    gap: 16,
+    gap: theme.dialogGap,
   },
-  row: {
+  line: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
