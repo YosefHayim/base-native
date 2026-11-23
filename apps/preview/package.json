@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "expo start --host localhost --port 8090",
     "dev:web": "expo start --web --host localhost --port 8090",
-    "lint": "biome check . --error-on-warnings",
+    "lint": "pnpm -w exec eslint .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run"
   },

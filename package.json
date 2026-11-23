@@ -4,10 +4,15 @@
   "scripts": {
     "dev": "pnpm --filter preview dev",
     "lint": "biome check . --error-on-warnings",
+    "lint:eslint": "eslint .",
     "typecheck": "pnpm -r --if-present typecheck",
     "test": "pnpm -r --if-present test"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.8"
+    "@biomejs/biome": "2.6.8",
+    "eslint": "9.39.5",
+    "eslint-config-expo": "58.0.4",
+    "eslint-plugin-react-native": "5.0.0",
+    "globals": "16.5.0"
   }
 }
