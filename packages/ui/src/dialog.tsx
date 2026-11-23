@@ -17,110 +17,16 @@ interface DialogProps {
   isOpen: boolean
   title: string
   message: string
-  onClose: () => void
+  closeLabel: string
+  onOpenChange: (nextIsOpen: boolean) => void
+  showCloseButton?: boolean
   children: ReactNode
 }
 
-export function Dialog({
-  isOpen,
-  title,
-  message,
-  onClose,
-  children,
-}: DialogProps) {
-  const fade = useRef(new Animated.Value(0)).current
-  const [isMounted, setIsMounted] = useState(false)
-  const isOpenRef = useRef(isOpen)
-  const hasOpenedRef = useRef(false)
-
-  isOpenRef.current = isOpen
-
-  useEffect(
-    function fadeDialog() {
-      function finishClose({ finished }: { finished: boolean }) {
-        const didFinish = finished
-
-        if (didFinish == false) {
-          return
-        }
-
-        const isStillOpen = isOpenRef.current
-
-        if (isStillOpen) {
-          return
-        }
-
-        setIsMounted(false)
-      }
-
-      const isOpening = isOpen
-
-      if (isOpening) {
-        hasOpenedRef.current = true
-        setIsMounted(true)
-        Animated.timing(fade, {
-          toValue: 1,
-          duration: DIALOG_FADE_MILLISECONDS,
-          useNativeDriver: true,
-        }).start()
-        return
-      }
-
-      const hasNeverOpened = hasOpenedRef.current == false
-
-      if (hasNeverOpened) {
-        return
-      }
-
-      Animated.timing(fade, {
-        toValue: 0,
-        duration: DIALOG_FADE_MILLISECONDS,
-        useNativeDriver: true,
-      }).start(finishClose)
-    },
-    [isOpen, fade],
-  )
-
-  function handleRequestClose() {
-    onClose()
-  }
-
-  function handleScrimPress() {
-    onClose()
-  }
-
-  const cardScale = fade.interpolate({
-    inputRange: [0, 1],
-    outputRange: [dialogClosedScale, 1],
-  })
-
-  return (
-    <Modal
-      animationType="none"
-      transparent
-      visible={isMounted}
-      onRequestClose={handleRequestClose}
-    >
-      <View style={looks.fill}>
-        <Animated.View style={[looks.scrim, { opacity: fade }]}>
-          <Pressable style={looks.scrimPress} onPress={handleScrimPress} />
-        </Animated.View>
-        <Animated.View
-          accessibilityViewIsModal
-          style={[
-            looks.card,
-            { opacity: fade, transform: [{ scale: cardScale }] },
-          ]}
-        >
-          <Text accessibilityRole="header" style={looks.title}>
-            {title}
-          </Text>
-          <Text style={looks.message}>{message}</Text>
-          <View style={looks.actions}>{children}</View>
-        </Animated.View>
-      </View>
-    </Modal>
-  )
+interface CloseButtonProps {
+  isShown: boolean
+  label: string
+  onPress: () => void
 }
 
 const looks = StyleSheet.create({
@@ -147,10 +53,26 @@ const looks = StyleSheet.create({
     borderColor: theme.border,
     backgroundColor: theme.card,
   },
+  heading: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: theme.actionGap,
+  },
   title: {
+    flexShrink: 1,
     color: theme.foreground,
     fontSize: theme.titleSize,
     fontWeight: '600',
+  },
+  closeButton: {
+    paddingHorizontal: theme.actionGap,
+    paddingVertical: theme.captionGap,
+  },
+  closeLabel: {
+    color: theme.mutedForeground,
+    fontSize: theme.labelSize,
+    fontWeight: '500',
   },
   message: {
     color: theme.mutedForeground,
@@ -162,3 +84,150 @@ const looks = StyleSheet.create({
     gap: theme.actionGap,
   },
 })
+
+function shouldMountNow(isOpen: boolean, isMounted: boolean) {
+  const isClosed = isOpen == false
+
+  if (isClosed) {
+    return false
+  }
+
+  const isAlreadyMounted = isMounted
+
+  if (isAlreadyMounted) {
+    return false
+  }
+
+  return true
+}
+
+function CloseButton({ isShown, label, onPress }: CloseButtonProps) {
+  const isCloseHidden = isShown == false
+
+  if (isCloseHidden) {
+    return null
+  }
+
+  return (
+    <Pressable
+      accessibilityRole="button"
+      style={looks.closeButton}
+      onPress={onPress}
+    >
+      <Text style={looks.closeLabel}>{label}</Text>
+    </Pressable>
+  )
+}
+
+export function Dialog({
+  isOpen,
+  title,
+  message,
+  closeLabel,
+  onOpenChange,
+  showCloseButton = true,
+  children,
+}: DialogProps) {
+  function createFade() {
+    return new Animated.Value(0)
+  }
+
+  const [fade] = useState(createFade)
+  const [isMounted, setIsMounted] = useState(false)
+  const isOpenRef = useRef(isOpen)
+  const isReadyToMount = shouldMountNow(isOpen, isMounted)
+
+  if (isReadyToMount) {
+    setIsMounted(true)
+  }
+
+  useEffect(
+    function fadeDialog() {
+      isOpenRef.current = isOpen
+
+      function finishClose({ finished }: { finished: boolean }) {
+        const didFinish = finished
+
+        if (didFinish == false) {
+          return
+        }
+
+        const isStillOpen = isOpenRef.current
+
+        if (isStillOpen) {
+          return
+        }
+
+        setIsMounted(false)
+      }
+
+      const isOpening = isOpen
+
+      if (isOpening) {
+        Animated.timing(fade, {
+          toValue: 1,
+          duration: DIALOG_FADE_MILLISECONDS,
+          useNativeDriver: true,
+        }).start()
+        return
+      }
+
+      const hasNeverOpened = isMounted == false
+
+      if (hasNeverOpened) {
+        return
+      }
+
+      Animated.timing(fade, {
+        toValue: 0,
+        duration: DIALOG_FADE_MILLISECONDS,
+        useNativeDriver: true,
+      }).start(finishClose)
+    },
+    [isOpen, isMounted, fade],
+  )
+
+  function handleRequestClose() {
+    onOpenChange(false)
+  }
+
+  const cardScale = fade.interpolate({
+    inputRange: [0, 1],
+    outputRange: [dialogClosedScale, 1],
+  })
+
+  return (
+    <Modal
+      animationType="none"
+      transparent
+      visible={isMounted}
+      onRequestClose={handleRequestClose}
+    >
+      <View style={looks.fill}>
+        <Animated.View style={[looks.scrim, { opacity: fade }]}>
+          <Pressable style={looks.scrimPress} onPress={handleRequestClose} />
+        </Animated.View>
+        <Animated.View
+          accessibilityViewIsModal
+          style={[
+            looks.card,
+            { opacity: fade, transform: [{ scale: cardScale }] },
+          ]}
+        >
+          <View style={looks.heading}>
+            <Text accessibilityRole="header" style={looks.title}>
+              {title}
+            </Text>
+            <CloseButton
+              isShown={showCloseButton}
+              label={closeLabel}
+              onPress={handleRequestClose}
+            />
+          </View>
+          <Text style={looks.message}>{message}</Text>
+          <View style={looks.actions}>{children}</View>
+        </Animated.View>
+      </View>
+    </Modal>
+  )
+}

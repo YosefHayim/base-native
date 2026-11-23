@@ -1,8 +1,6 @@
 import { Button } from 'base-native/button'
 import { Dialog } from 'base-native/dialog'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
-import { StyleSheet, View } from 'react-native'
 
 import en from '../en.json'
 
@@ -13,46 +11,39 @@ export function DialogPreview() {
     setIsOpen(true)
   }
 
-  function handleClose() {
+  function handleOpenChange(nextIsOpen: boolean) {
+    setIsOpen(nextIsOpen)
+  }
+
+  function handleClosePress() {
     setIsOpen(false)
   }
 
   return (
-    <View>
+    <>
       <Button
-        isDisabled={false}
         label={en.dialogOpen}
         variant="primary"
         onPress={handleOpenPress}
       />
       <Dialog
+        closeLabel={en.dialogClose}
         isOpen={isOpen}
         message={en.dialogMessage}
         title={en.dialogCardTitle}
-        onClose={handleClose}
+        onOpenChange={handleOpenChange}
       >
-        <View style={looks.actions}>
-          <Button
-            isDisabled={false}
-            label={en.dialogCancel}
-            variant="outline"
-            onPress={handleClose}
-          />
-          <Button
-            isDisabled={false}
-            label={en.dialogSave}
-            variant="primary"
-            onPress={handleClose}
-          />
-        </View>
+        <Button
+          label={en.dialogCancel}
+          variant="outline"
+          onPress={handleClosePress}
+        />
+        <Button
+          label={en.dialogSave}
+          variant="primary"
+          onPress={handleClosePress}
+        />
       </Dialog>
-    </View>
+    </>
   )
 }
-
-const looks = StyleSheet.create({
-  actions: {
-    flexDirection: 'row',
-    gap: theme.actionGap,
-  },
-})
