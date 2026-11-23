@@ -8,6 +8,7 @@
     "./switch": "./src/switch.tsx",
     "./dialog": "./src/dialog.tsx",
     "./separator": "./src/separator.tsx",
+    "./skeleton": "./src/skeleton.tsx",
     "./theme": "./src/theme.ts"
   },
   "peerDependencies": {
