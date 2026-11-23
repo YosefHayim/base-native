@@ -1,34 +1,94 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useState } from 'react'
 import { Animated, Pressable, StyleSheet } from 'react-native'
 
 import { theme } from './theme'
 
-const thumbTravel =
-  theme.switchWidth - theme.switchThumb - theme.switchInset * 2
+export type SwitchSize = 'medium' | 'small'
 
 interface SwitchProps {
   isOn: boolean
-  isDisabled: boolean
   onToggle: (nextIsOn: boolean) => void
+  isDisabled?: boolean
+  size?: SwitchSize
 }
 
-function readThumbOffset(isOn: boolean) {
+const looks = StyleSheet.create({
+  track: {
+    justifyContent: 'center',
+    paddingHorizontal: theme.switchInset,
+  },
+  trackMedium: {
+    width: theme.switchWidth,
+    height: theme.switchHeight,
+    borderRadius: theme.switchHeight,
+  },
+  trackSmall: {
+    width: theme.switchWidthSmall,
+    height: theme.switchHeightSmall,
+    borderRadius: theme.switchHeightSmall,
+  },
+  trackOn: {
+    backgroundColor: theme.primary,
+  },
+  trackOff: {
+    backgroundColor: theme.input,
+  },
+  thumb: {
+    backgroundColor: theme.background,
+  },
+  thumbMedium: {
+    width: theme.switchThumb,
+    height: theme.switchThumb,
+    borderRadius: theme.switchThumb,
+  },
+  thumbSmall: {
+    width: theme.switchThumbSmall,
+    height: theme.switchThumbSmall,
+    borderRadius: theme.switchThumbSmall,
+  },
+  disabled: {
+    opacity: theme.disabledOpacity,
+  },
+})
+
+function readThumbTravel(size: SwitchSize) {
+  const isSmall = size == 'small'
+
+  if (isSmall) {
+    return (
+      theme.switchWidthSmall - theme.switchThumbSmall - theme.switchInset * 2
+    )
+  }
+
+  return theme.switchWidth - theme.switchThumb - theme.switchInset * 2
+}
+
+function readThumbOffset(isOn: boolean, size: SwitchSize) {
   const isThumbAtEnd = isOn
 
   if (isThumbAtEnd) {
-    return thumbTravel
+    return readThumbTravel(size)
   }
 
   return 0
 }
 
-export function Switch({ isOn, isDisabled, onToggle }: SwitchProps) {
-  const slide = useRef(new Animated.Value(readThumbOffset(isOn))).current
+export function Switch({
+  isOn,
+  onToggle,
+  isDisabled = false,
+  size = 'medium',
+}: SwitchProps) {
+  function createSlide() {
+    return new Animated.Value(readThumbOffset(isOn, size))
+  }
+
+  const [slide] = useState(createSlide)
 
   useEffect(
     function slideThumb() {
       const switchSlideMilliseconds = 150
-      const thumbOffset = readThumbOffset(isOn)
+      const thumbOffset = readThumbOffset(isOn, size)
 
       Animated.timing(slide, {
         toValue: thumbOffset,
@@ -36,7 +96,7 @@ export function Switch({ isOn, isDisabled, onToggle }: SwitchProps) {
         useNativeDriver: true,
       }).start()
     },
-    [isOn, slide],
+    [isOn, size, slide],
   )
 
   function handlePress() {
@@ -51,7 +111,27 @@ export function Switch({ isOn, isDisabled, onToggle }: SwitchProps) {
     onToggle(nextIsOn)
   }
 
-  function pickTrackLook() {
+  function pickTrackSize() {
+    const isSmall = size == 'small'
+
+    if (isSmall) {
+      return looks.trackSmall
+    }
+
+    return looks.trackMedium
+  }
+
+  function pickThumbSize() {
+    const isSmall = size == 'small'
+
+    if (isSmall) {
+      return looks.thumbSmall
+    }
+
+    return looks.thumbMedium
+  }
+
+  function pickTrackColor() {
     const isTrackOn = isOn
 
     if (isTrackOn) {
@@ -61,19 +141,20 @@ export function Switch({ isOn, isDisabled, onToggle }: SwitchProps) {
     return looks.trackOff
   }
 
-  const trackLook = pickTrackLook()
-
   function pickSwitchLook() {
+    const trackSize = pickTrackSize()
+    const trackColor = pickTrackColor()
     const isToggleBlocked = isDisabled
 
     if (isToggleBlocked) {
-      return [looks.track, trackLook, looks.disabled]
+      return [looks.track, trackSize, trackColor, looks.disabled]
     }
 
-    return [looks.track, trackLook]
+    return [looks.track, trackSize, trackColor]
   }
 
   const chosenSwitchLook = pickSwitchLook()
+  const thumbSize = pickThumbSize()
 
   return (
     <Pressable
@@ -85,33 +166,8 @@ export function Switch({ isOn, isDisabled, onToggle }: SwitchProps) {
       style={chosenSwitchLook}
     >
       <Animated.View
-        style={[looks.thumb, { transform: [{ translateX: slide }] }]}
+        style={[looks.thumb, thumbSize, { transform: [{ translateX: slide }] }]}
       />
     </Pressable>
   )
 }
-
-const looks = StyleSheet.create({
-  track: {
-    width: theme.switchWidth,
-    height: theme.switchHeight,
-    borderRadius: theme.switchHeight,
-    justifyContent: 'center',
-    paddingHorizontal: theme.switchInset,
-  },
-  trackOn: {
-    backgroundColor: theme.primary,
-  },
-  trackOff: {
-    backgroundColor: theme.input,
-  },
-  thumb: {
-    width: theme.switchThumb,
-    height: theme.switchThumb,
-    borderRadius: theme.switchThumb,
-    backgroundColor: theme.background,
-  },
-  disabled: {
-    opacity: theme.disabledOpacity,
-  },
-})
