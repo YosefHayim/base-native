@@ -9,6 +9,7 @@
     "./dialog": "./src/dialog.tsx",
     "./separator": "./src/separator.tsx",
     "./skeleton": "./src/skeleton.tsx",
+    "./label": "./src/label.tsx",
     "./theme": "./src/theme.ts"
   },
   "peerDependencies": {
