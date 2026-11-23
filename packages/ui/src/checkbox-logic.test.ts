@@ -1,0 +1,55 @@
+import { describe, expect, test } from 'vitest'
+
+import { pickCheckboxMark, pickNextChecked } from './checkbox-logic'
+
+function returnsEmptyWhenUnchecked() {
+  const mark = pickCheckboxMark(false)
+
+  expect(mark).toBe('empty')
+}
+
+function returnsCheckedWhenChecked() {
+  const mark = pickCheckboxMark(true)
+
+  expect(mark).toBe('checked')
+}
+
+function returnsMixedWhenIndeterminate() {
+  const mark = pickCheckboxMark('indeterminate')
+
+  expect(mark).toBe('mixed')
+}
+
+function describePickCheckboxMark() {
+  test('returns empty when unchecked', returnsEmptyWhenUnchecked)
+  test('returns checked when checked', returnsCheckedWhenChecked)
+  test('returns mixed when indeterminate', returnsMixedWhenIndeterminate)
+}
+
+describe('pickCheckboxMark', describePickCheckboxMark)
+
+function returnsTrueWhenUnchecked() {
+  const nextChecked = pickNextChecked(false)
+
+  expect(nextChecked).toBe(true)
+}
+
+function returnsFalseWhenChecked() {
+  const nextChecked = pickNextChecked(true)
+
+  expect(nextChecked).toBe(false)
+}
+
+function returnsTrueWhenIndeterminate() {
+  const nextChecked = pickNextChecked('indeterminate')
+
+  expect(nextChecked).toBe(true)
+}
+
+function describePickNextChecked() {
+  test('returns true when unchecked', returnsTrueWhenUnchecked)
+  test('returns false when checked', returnsFalseWhenChecked)
+  test('returns true when indeterminate', returnsTrueWhenIndeterminate)
+}
+
+describe('pickNextChecked', describePickNextChecked)

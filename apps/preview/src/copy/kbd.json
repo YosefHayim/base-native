@@ -1,0 +1,6 @@
+{
+  "title": "Kbd",
+  "description": "A keycap that shows a keyboard shortcut.",
+  "modifier": "Ctrl",
+  "letter": "K"
+}
