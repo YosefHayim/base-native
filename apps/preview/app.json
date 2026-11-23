@@ -5,6 +5,12 @@
     "scheme": "base-native",
     "orientation": "portrait",
     "userInterfaceStyle": "light",
-    "plugins": ["expo-router"]
+    "plugins": ["expo-router"],
+    "ios": {
+      "bundleIdentifier": "com.yosefisabag.base-native"
+    },
+    "android": {
+      "package": "com.yosefisabag.basenative"
+    }
   }
 }
