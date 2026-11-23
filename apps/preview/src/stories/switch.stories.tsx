@@ -1,0 +1,76 @@
+import type { Meta, StoryObj } from '@storybook/react-native'
+import { Switch, type SwitchSize } from 'base-native/switch'
+import { theme } from 'base-native/theme'
+import { useState } from 'react'
+import { StyleSheet, Text, View } from 'react-native'
+
+import en from '../en.json'
+
+interface SwitchStoryProps {
+  label: string
+  size: SwitchSize
+  isDisabled: boolean
+}
+
+function SwitchStory({ label, size, isDisabled }: SwitchStoryProps) {
+  const [isOn, setIsOn] = useState(false)
+
+  function handleToggle(nextIsOn: boolean) {
+    setIsOn(nextIsOn)
+  }
+
+  return (
+    <View style={looks.line}>
+      <Text style={looks.label}>{label}</Text>
+      <Switch
+        isDisabled={isDisabled}
+        isOn={isOn}
+        size={size}
+        onToggle={handleToggle}
+      />
+    </View>
+  )
+}
+
+const looks = StyleSheet.create({
+  line: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    width: 240,
+  },
+  label: {
+    color: theme.foreground,
+    fontSize: theme.labelSize,
+  },
+})
+
+const meta = {
+  title: 'Switch',
+  component: SwitchStory,
+  args: {
+    label: en.switchLabel,
+    size: 'medium',
+    isDisabled: false,
+  },
+} satisfies Meta<typeof SwitchStory>
+
+export default meta
+
+type Story = StoryObj<typeof meta>
+
+export const Medium: Story = {}
+
+export const Small: Story = {
+  args: {
+    label: en.switchSmallLabel,
+    size: 'small',
+  },
+}
+
+export const Disabled: Story = {
+  args: {
+    label: en.switchDisabledLabel,
+    isDisabled: true,
+  },
+}
