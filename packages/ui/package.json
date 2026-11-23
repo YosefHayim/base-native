@@ -14,6 +14,7 @@
     "./checkbox": "./src/checkbox.tsx",
     "./separator": "./src/separator.tsx",
     "./skeleton": "./src/skeleton.tsx",
+    "./progress": "./src/progress.tsx",
     "./kbd": "./src/kbd.tsx",
     "./label": "./src/label.tsx",
     "./theme": "./src/theme.ts"
