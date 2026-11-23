@@ -14,11 +14,30 @@ interface FrameSample {
   frameReport: FrameReport | null
 }
 
+function readRunId(request: FrameSampleRequest | null) {
+  const isStopped = request == null
+
+  if (isStopped) {
+    return null
+  }
+
+  return request.runId
+}
+
 export function useFrameSample(
   request: FrameSampleRequest | null,
 ): FrameSample {
   const [renderTick, setRenderTick] = useState(0)
   const [frameReport, setFrameReport] = useState<FrameReport | null>(null)
+  const [watchedRunId, setWatchedRunId] = useState<number | null>(null)
+  const requestRunId = readRunId(request)
+  const isNewRun = requestRunId != watchedRunId
+
+  if (isNewRun) {
+    setWatchedRunId(requestRunId)
+    setRenderTick(0)
+    setFrameReport(null)
+  }
 
   useEffect(
     function watchFrames() {
@@ -52,8 +71,6 @@ export function useFrameSample(
         animationFrameId = requestAnimationFrame(recordFrame)
       }
 
-      setFrameReport(null)
-      setRenderTick(0)
       animationFrameId = requestAnimationFrame(recordFrame)
 
       return function stopWatchingFrames() {

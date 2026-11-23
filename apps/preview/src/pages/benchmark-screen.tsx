@@ -1,6 +1,6 @@
 import { Button } from 'base-native/button'
 import { theme } from 'base-native/theme'
-import { useEffect, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 
 import type { FrameReport } from '../benchmark/frame-sample-logic'
@@ -35,6 +35,46 @@ interface ReportLineProps {
 interface CopyListProps {
   kind: SampleKind
   renderTick: number
+}
+
+interface FinishedSample {
+  kind: SampleKind
+  report: FrameReport
+}
+
+function readFinishedSample(
+  request: FrameSampleRequest | null,
+  frameReport: FrameReport | null,
+  sampleKind: SampleKind | null,
+): FinishedSample | null {
+  const isIdle = request == null
+
+  if (isIdle) {
+    return null
+  }
+
+  const isReportMissing = frameReport == null
+
+  if (isReportMissing) {
+    return null
+  }
+
+  const isStale = frameReport.runId != request.runId
+
+  if (isStale) {
+    return null
+  }
+
+  const isKindMissing = sampleKind == null
+
+  if (isKindMissing) {
+    return null
+  }
+
+  return {
+    kind: sampleKind,
+    report: frameReport,
+  }
 }
 
 function ignorePress() {}
@@ -101,7 +141,6 @@ function CopyList({ kind, renderTick }: CopyListProps) {
     return (
       <Button
         key={copyId}
-        isDisabled={false}
         label={buttonLabel}
         variant="primary"
         onPress={ignorePress}
@@ -135,58 +174,43 @@ export function BenchmarkScreen() {
     views: null,
   })
   const frameSample = useFrameSample(request)
-
-  useEffect(
-    function storeFinishedSample() {
-      const isIdle = request == null
-
-      if (isIdle) {
-        return
-      }
-
-      const finishedReport = frameSample.frameReport
-      const isReportMissing = finishedReport == null
-
-      if (isReportMissing) {
-        return
-      }
-
-      const isStale = finishedReport.runId != request.runId
-
-      if (isStale) {
-        return
-      }
-
-      const isKindMissing = sampleKind == null
-
-      if (isKindMissing) {
-        return
-      }
-
-      const finishedKind = sampleKind
-
-      function writeStoredReport(previous: StoredReports) {
-        const isButtons = finishedKind == 'buttons'
-
-        if (isButtons) {
-          return {
-            buttons: finishedReport,
-            views: previous.views,
-          }
-        }
-
-        return {
-          buttons: previous.buttons,
-          views: finishedReport,
-        }
-      }
-
-      setStoredReports(writeStoredReport)
-      setRequest(null)
-      setSampleKind(null)
-    },
-    [request, frameSample.frameReport, sampleKind],
+  const finishedSample = readFinishedSample(
+    request,
+    frameSample.frameReport,
+    sampleKind,
   )
+
+  function saveFinishedSample(sample: FinishedSample | null) {
+    const isMissing = sample == null
+
+    if (isMissing) {
+      return
+    }
+
+    const savedSample = sample
+
+    function writeStoredReport(previous: StoredReports) {
+      const isButtons = savedSample.kind == 'buttons'
+
+      if (isButtons) {
+        return {
+          buttons: savedSample.report,
+          views: previous.views,
+        }
+      }
+
+      return {
+        buttons: previous.buttons,
+        views: savedSample.report,
+      }
+    }
+
+    setStoredReports(writeStoredReport)
+    setRequest(null)
+    setSampleKind(null)
+  }
+
+  saveFinishedSample(finishedSample)
 
   function startSample(kind: SampleKind) {
     const isBusy = request != null
