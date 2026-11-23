@@ -1,0 +1,70 @@
+import { useEffect, useState, type ReactNode } from 'react'
+import {
+  Animated,
+  StyleSheet,
+  type StyleProp,
+  type ViewStyle,
+} from 'react-native'
+
+import { theme } from './theme'
+
+const PULSE_HALF_MILLISECONDS = 1000
+const PULSE_FULL_OPACITY = 1
+
+const looks = StyleSheet.create({
+  plate: {
+    backgroundColor: theme.accent,
+    borderRadius: theme.radiusMedium,
+  },
+})
+
+interface SkeletonProps {
+  children?: ReactNode
+  style?: StyleProp<ViewStyle>
+}
+
+export function Skeleton({ children, style }: SkeletonProps) {
+  function createOpacity() {
+    return new Animated.Value(PULSE_FULL_OPACITY)
+  }
+
+  const [opacity] = useState(createOpacity)
+
+  useEffect(
+    function pulseOpacity() {
+      const pulseDimOpacity = 0.5
+
+      const dimStep = Animated.timing(opacity, {
+        toValue: pulseDimOpacity,
+        duration: PULSE_HALF_MILLISECONDS,
+        useNativeDriver: true,
+      })
+
+      const brightenStep = Animated.timing(opacity, {
+        toValue: PULSE_FULL_OPACITY,
+        duration: PULSE_HALF_MILLISECONDS,
+        useNativeDriver: true,
+      })
+
+      const pulseSteps = Animated.sequence([dimStep, brightenStep])
+      const pulse = Animated.loop(pulseSteps)
+
+      pulse.start()
+
+      function stopPulse() {
+        pulse.stop()
+      }
+
+      return stopPulse
+    },
+    [opacity],
+  )
+
+  const pulseLook = { opacity }
+
+  return (
+    <Animated.View style={[looks.plate, style, pulseLook]}>
+      {children}
+    </Animated.View>
+  )
+}
