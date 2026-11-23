@@ -8,6 +8,11 @@
     "./switch": "./src/switch.tsx",
     "./dialog": "./src/dialog.tsx",
     "./alert": "./src/alert.tsx",
+    "./badge": "./src/badge.tsx",
+    "./card": "./src/card.tsx",
+    "./separator": "./src/separator.tsx",
+    "./skeleton": "./src/skeleton.tsx",
+    "./label": "./src/label.tsx",
     "./theme": "./src/theme.ts"
   },
   "peerDependencies": {
