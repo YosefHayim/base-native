@@ -1,0 +1,122 @@
+import type { ReactNode } from 'react'
+import {
+  StyleSheet,
+  Text,
+  View,
+  type StyleProp,
+  type TextStyle,
+  type ViewStyle,
+} from 'react-native'
+
+import { theme } from './theme'
+
+// The corner action is out of flow, so the title and description keep this much clear.
+const ACTION_SLOT_WIDTH = 64
+
+const cardBorderWidth = 1
+
+const looks = StyleSheet.create({
+  card: {
+    flexDirection: 'column',
+    gap: theme.dialogGap,
+    width: '100%',
+    padding: theme.dialogPadding,
+    borderWidth: cardBorderWidth,
+    borderColor: theme.border,
+    borderRadius: theme.radiusLarge,
+    backgroundColor: theme.card,
+  },
+  header: {
+    gap: theme.captionGap,
+  },
+  title: {
+    paddingEnd: ACTION_SLOT_WIDTH,
+    color: theme.foreground,
+    fontSize: theme.titleSize,
+    fontWeight: '600',
+  },
+  description: {
+    paddingEnd: ACTION_SLOT_WIDTH,
+    color: theme.mutedForeground,
+    fontSize: theme.labelSize,
+  },
+  action: {
+    position: 'absolute',
+    top: 0,
+    end: 0,
+  },
+  footer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: theme.actionGap,
+  },
+})
+
+interface CardProps {
+  children: ReactNode
+  style?: StyleProp<ViewStyle>
+}
+
+export function Card({ children, style }: CardProps) {
+  return <View style={[looks.card, style]}>{children}</View>
+}
+
+interface CardHeaderProps {
+  children: ReactNode
+  style?: StyleProp<ViewStyle>
+}
+
+export function CardHeader({ children, style }: CardHeaderProps) {
+  return <View style={[looks.header, style]}>{children}</View>
+}
+
+interface CardTitleProps {
+  children: ReactNode
+  style?: StyleProp<TextStyle>
+}
+
+export function CardTitle({ children, style }: CardTitleProps) {
+  return <Text style={[looks.title, style]}>{children}</Text>
+}
+
+interface CardDescriptionProps {
+  children: ReactNode
+  style?: StyleProp<TextStyle>
+}
+
+export function CardDescription({ children, style }: CardDescriptionProps) {
+  return <Text style={[looks.description, style]}>{children}</Text>
+}
+
+interface CardActionProps {
+  children: ReactNode
+  style?: StyleProp<ViewStyle>
+}
+
+export function CardAction({ children, style }: CardActionProps) {
+  return <View style={[looks.action, style]}>{children}</View>
+}
+
+interface CardContentProps {
+  children: ReactNode
+  style?: StyleProp<ViewStyle>
+}
+
+export function CardContent({ children, style }: CardContentProps) {
+  const isStyleMissing = style == null
+
+  if (isStyleMissing) {
+    return <View>{children}</View>
+  }
+
+  return <View style={style}>{children}</View>
+}
+
+interface CardFooterProps {
+  children: ReactNode
+  style?: StyleProp<ViewStyle>
+}
+
+export function CardFooter({ children, style }: CardFooterProps) {
+  return <View style={[looks.footer, style]}>{children}</View>
+}

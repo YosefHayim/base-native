@@ -1,0 +1,9 @@
+{
+  "title": "Card",
+  "description": "A bordered surface made of a header, content, and a footer. The caller nests the title, description, and action.",
+  "cardTitle": "Project update",
+  "cardDescription": "What changed since the last check-in.",
+  "cardAction": "Edit",
+  "cardMessage": "The notes are ready to share with the team.",
+  "cardFooter": "Updated today"
+}

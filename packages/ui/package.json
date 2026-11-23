@@ -7,6 +7,8 @@
     "./text-field": "./src/text-field.tsx",
     "./switch": "./src/switch.tsx",
     "./dialog": "./src/dialog.tsx",
+    "./badge": "./src/badge.tsx",
+    "./card": "./src/card.tsx",
     "./separator": "./src/separator.tsx",
     "./skeleton": "./src/skeleton.tsx",
     "./label": "./src/label.tsx",
