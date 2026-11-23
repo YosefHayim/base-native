@@ -1,0 +1,12 @@
+{
+  "title": "Tabs",
+  "description": "Triggers that show one panel at a time.",
+  "defaultLook": "Default",
+  "lineLook": "Line",
+  "accountTab": "account",
+  "passwordTab": "password",
+  "account": "Account",
+  "password": "Password",
+  "accountPanel": "Make changes to your account here.",
+  "passwordPanel": "Change your password here."
+}
