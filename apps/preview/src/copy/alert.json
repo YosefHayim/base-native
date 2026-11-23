@@ -1,0 +1,10 @@
+{
+  "title": "Alert",
+  "description": "A title and a description. The default look uses the card colors. The destructive look uses the destructive text color.",
+  "defaultCaption": "Default",
+  "defaultTitle": "Heads up",
+  "defaultMessage": "You can still change this.",
+  "destructiveCaption": "Destructive",
+  "destructiveTitle": "Something went wrong",
+  "destructiveMessage": "Your changes were not saved."
+}
