@@ -1,0 +1,25 @@
+{
+  "name": "base-native",
+  "version": "0.0.0",
+  "private": true,
+  "exports": {
+    "./button": "./src/button.tsx",
+    "./text-field": "./src/text-field.tsx",
+    "./switch": "./src/switch.tsx",
+    "./dialog": "./src/dialog.tsx",
+    "./theme": "./src/theme.ts"
+  },
+  "peerDependencies": {
+    "react": "19.3.0",
+    "react-native": "0.88.1"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.0",
+    "react": "19.3.0",
+    "react-native": "0.88.1",
+    "typescript": "6.0.3"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  }
+}

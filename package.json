@@ -1,0 +1,13 @@
+{
+  "private": true,
+  "packageManager": "pnpm@10.33.2",
+  "scripts": {
+    "dev": "pnpm --filter preview dev",
+    "lint": "biome check . --error-on-warnings",
+    "typecheck": "pnpm -r --if-present typecheck",
+    "test": "pnpm -r --if-present test"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.8"
+  }
+}

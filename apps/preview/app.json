@@ -1,0 +1,10 @@
+{
+  "expo": {
+    "name": "base-native",
+    "slug": "base-native",
+    "scheme": "base-native",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "plugins": ["expo-router"]
+  }
+}
