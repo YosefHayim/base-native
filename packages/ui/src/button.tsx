@@ -2,88 +2,91 @@ import { Pressable, StyleSheet, Text } from 'react-native'
 
 import { theme } from './theme'
 
-type ButtonVariant = 'primary' | 'outline'
+const ICON_PADDING = 0
+
+export type ButtonVariant =
+  | 'primary'
+  | 'destructive'
+  | 'outline'
+  | 'secondary'
+  | 'ghost'
+  | 'link'
+
+export type ButtonSize =
+  | 'medium'
+  | 'extraSmall'
+  | 'small'
+  | 'large'
+  | 'icon'
+  | 'iconExtraSmall'
+  | 'iconSmall'
+  | 'iconLarge'
 
 interface ButtonProps {
   label: string
-  variant: ButtonVariant
-  isDisabled: boolean
-  onPress: () => void
+  onPress?: () => void
+  variant?: ButtonVariant
+  size?: ButtonSize
+  isDisabled?: boolean
 }
 
-function pickButtonLook(variant: ButtonVariant) {
-  const isOutline = variant == 'outline'
-
-  if (isOutline) {
-    return {
-      plate: looks.outlinePlate,
-      pressed: looks.outlinePressed,
-      label: looks.outlineLabel,
-    }
-  }
-
-  return {
-    plate: looks.primaryPlate,
-    pressed: looks.primaryPressed,
-    label: looks.primaryLabel,
-  }
-}
-
-export function Button({ label, variant, isDisabled, onPress }: ButtonProps) {
-  const chosenLook = pickButtonLook(variant)
-
-  function handlePress() {
-    const isPressBlocked = isDisabled
-
-    if (isPressBlocked) {
-      return
-    }
-
-    onPress()
-  }
-
-  function pickPressedLook({ pressed }: { pressed: boolean }) {
-    const isPressBlocked = isDisabled
-
-    if (isPressBlocked) {
-      return [looks.plate, chosenLook.plate, looks.disabled]
-    }
-
-    const isPressed = pressed
-
-    if (isPressed) {
-      return [looks.plate, chosenLook.plate, chosenLook.pressed]
-    }
-
-    return [looks.plate, chosenLook.plate]
-  }
-
-  return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityState={{ disabled: isDisabled }}
-      disabled={isDisabled}
-      onPress={handlePress}
-      style={pickPressedLook}
-    >
-      <Text style={[looks.label, chosenLook.label]}>{label}</Text>
-    </Pressable>
-  )
+interface ButtonFaceProps {
+  pressed: boolean
 }
 
 const looks = StyleSheet.create({
   plate: {
-    height: theme.controlHeight,
-    paddingHorizontal: theme.buttonPaddingHorizontal,
     borderRadius: theme.radiusMedium,
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  sizeExtraSmall: {
+    height: theme.controlHeightExtraSmall,
+    paddingHorizontal: theme.buttonPaddingExtraSmall,
+  },
+  sizeSmall: {
+    height: theme.controlHeightSmall,
+    paddingHorizontal: theme.buttonPaddingSmall,
+  },
+  sizeMedium: {
+    height: theme.controlHeight,
+    paddingHorizontal: theme.buttonPaddingHorizontal,
+  },
+  sizeLarge: {
+    height: theme.controlHeightLarge,
+    paddingHorizontal: theme.buttonPaddingLarge,
+  },
+  sizeIconExtraSmall: {
+    width: theme.controlHeightExtraSmall,
+    height: theme.controlHeightExtraSmall,
+    paddingHorizontal: ICON_PADDING,
+  },
+  sizeIconSmall: {
+    width: theme.controlHeightSmall,
+    height: theme.controlHeightSmall,
+    paddingHorizontal: ICON_PADDING,
+  },
+  sizeIcon: {
+    width: theme.controlHeight,
+    height: theme.controlHeight,
+    paddingHorizontal: ICON_PADDING,
+  },
+  sizeIconLarge: {
+    width: theme.controlHeightLarge,
+    height: theme.controlHeightLarge,
+    paddingHorizontal: ICON_PADDING,
   },
   primaryPlate: {
     backgroundColor: theme.primary,
   },
   primaryPressed: {
     backgroundColor: theme.primaryPressed,
+  },
+  destructivePlate: {
+    backgroundColor: theme.destructive,
+  },
+  destructivePressed: {
+    backgroundColor: theme.destructivePressed,
   },
   outlinePlate: {
     backgroundColor: theme.background,
@@ -92,6 +95,24 @@ const looks = StyleSheet.create({
   },
   outlinePressed: {
     backgroundColor: theme.accent,
+  },
+  secondaryPlate: {
+    backgroundColor: theme.secondary,
+  },
+  secondaryPressed: {
+    backgroundColor: theme.secondaryPressed,
+  },
+  ghostPlate: {
+    backgroundColor: theme.transparent,
+  },
+  ghostPressed: {
+    backgroundColor: theme.accent,
+  },
+  linkPlate: {
+    backgroundColor: theme.transparent,
+  },
+  linkPressed: {
+    backgroundColor: theme.transparent,
   },
   disabled: {
     opacity: theme.disabledOpacity,
@@ -103,7 +124,173 @@ const looks = StyleSheet.create({
   primaryLabel: {
     color: theme.primaryForeground,
   },
+  destructiveLabel: {
+    color: theme.destructiveForeground,
+  },
   outlineLabel: {
     color: theme.foreground,
   },
+  secondaryLabel: {
+    color: theme.secondaryForeground,
+  },
+  ghostLabel: {
+    color: theme.foreground,
+  },
+  linkLabel: {
+    color: theme.primary,
+  },
+  linkLabelPressed: {
+    textDecorationLine: 'underline',
+  },
 })
+
+function pickButtonSize(size: ButtonSize) {
+  switch (size) {
+    case 'extraSmall':
+      return looks.sizeExtraSmall
+
+    case 'small':
+      return looks.sizeSmall
+
+    case 'medium':
+      return looks.sizeMedium
+
+    case 'large':
+      return looks.sizeLarge
+
+    case 'icon':
+      return looks.sizeIcon
+
+    case 'iconExtraSmall':
+      return looks.sizeIconExtraSmall
+
+    case 'iconSmall':
+      return looks.sizeIconSmall
+
+    case 'iconLarge':
+      return looks.sizeIconLarge
+  }
+}
+
+function pickButtonLook(variant: ButtonVariant) {
+  switch (variant) {
+    case 'destructive':
+      return {
+        plate: looks.destructivePlate,
+        pressed: looks.destructivePressed,
+        label: looks.destructiveLabel,
+      }
+
+    case 'outline':
+      return {
+        plate: looks.outlinePlate,
+        pressed: looks.outlinePressed,
+        label: looks.outlineLabel,
+      }
+
+    case 'secondary':
+      return {
+        plate: looks.secondaryPlate,
+        pressed: looks.secondaryPressed,
+        label: looks.secondaryLabel,
+      }
+
+    case 'ghost':
+      return {
+        plate: looks.ghostPlate,
+        pressed: looks.ghostPressed,
+        label: looks.ghostLabel,
+      }
+
+    case 'link':
+      return {
+        plate: looks.linkPlate,
+        pressed: looks.linkPressed,
+        label: looks.linkLabel,
+      }
+
+    case 'primary':
+      return {
+        plate: looks.primaryPlate,
+        pressed: looks.primaryPressed,
+        label: looks.primaryLabel,
+      }
+  }
+}
+
+export function Button({
+  label,
+  onPress,
+  variant = 'primary',
+  size = 'medium',
+  isDisabled = false,
+}: ButtonProps) {
+  const chosenSize = pickButtonSize(size)
+  const chosenLook = pickButtonLook(variant)
+
+  function handlePress() {
+    const isPressBlocked = isDisabled
+
+    if (isPressBlocked) {
+      return
+    }
+
+    const isMissingPress = onPress == null
+
+    if (isMissingPress) {
+      return
+    }
+
+    onPress()
+  }
+
+  function pickPressedLook({ pressed }: ButtonFaceProps) {
+    const isPressBlocked = isDisabled
+
+    if (isPressBlocked) {
+      return [looks.plate, chosenSize, chosenLook.plate, looks.disabled]
+    }
+
+    const isPressed = pressed
+
+    if (isPressed) {
+      return [looks.plate, chosenSize, chosenLook.plate, chosenLook.pressed]
+    }
+
+    return [looks.plate, chosenSize, chosenLook.plate]
+  }
+
+  function pickLabelLook({ pressed }: ButtonFaceProps) {
+    const isLinkPressed = pressed
+
+    if (isLinkPressed == false) {
+      return [looks.label, chosenLook.label]
+    }
+
+    const isLink = variant == 'link'
+
+    if (isLink == false) {
+      return [looks.label, chosenLook.label]
+    }
+
+    return [looks.label, chosenLook.label, looks.linkLabelPressed]
+  }
+
+  function renderButtonFace({ pressed }: ButtonFaceProps) {
+    const labelLook = pickLabelLook({ pressed })
+
+    return <Text style={labelLook}>{label}</Text>
+  }
+
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityState={{ disabled: isDisabled }}
+      disabled={isDisabled}
+      onPress={handlePress}
+      style={pickPressedLook}
+    >
+      {renderButtonFace}
+    </Pressable>
+  )
+}
