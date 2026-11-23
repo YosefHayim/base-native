@@ -1,0 +1,136 @@
+import type { ReactElement, ReactNode } from 'react'
+import {
+  StyleSheet,
+  Text,
+  View,
+  type StyleProp,
+  type TextStyle,
+  type ViewStyle,
+} from 'react-native'
+
+import { theme } from './theme'
+
+const emptyBorderWidth = 1
+const EMPTY_MEDIA_ICON_SIZE = 40
+
+const looks = StyleSheet.create({
+  empty: {
+    flexDirection: 'column',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: theme.dialogGap,
+    width: '100%',
+    padding: theme.dialogPadding,
+    borderWidth: emptyBorderWidth,
+    borderStyle: 'dashed',
+    borderColor: theme.border,
+    borderRadius: theme.radiusLarge,
+  },
+  header: {
+    flexDirection: 'column',
+    alignItems: 'center',
+    gap: theme.actionGap,
+    width: '100%',
+  },
+  mediaIcon: {
+    width: EMPTY_MEDIA_ICON_SIZE,
+    height: EMPTY_MEDIA_ICON_SIZE,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: theme.radiusMedium,
+    backgroundColor: theme.secondary,
+  },
+  title: {
+    alignSelf: 'stretch',
+    color: theme.foreground,
+    fontSize: theme.titleSize,
+    fontWeight: '500',
+    textAlign: 'center',
+  },
+  description: {
+    alignSelf: 'stretch',
+    color: theme.mutedForeground,
+    fontSize: theme.labelSize,
+    textAlign: 'center',
+  },
+  content: {
+    flexDirection: 'column',
+    alignItems: 'center',
+    gap: theme.dialogGap,
+    width: '100%',
+  },
+})
+
+type EmptyMediaVariant = 'default' | 'icon'
+
+interface EmptyProps {
+  children: ReactNode
+  style?: StyleProp<ViewStyle>
+}
+
+export function Empty({ children, style }: EmptyProps) {
+  return <View style={[looks.empty, style]}>{children}</View>
+}
+
+interface EmptyHeaderProps {
+  children: ReactNode
+  style?: StyleProp<ViewStyle>
+}
+
+export function EmptyHeader({ children, style }: EmptyHeaderProps) {
+  return <View style={[looks.header, style]}>{children}</View>
+}
+
+interface EmptyMediaProps {
+  children: ReactNode
+  style?: StyleProp<ViewStyle>
+  variant?: EmptyMediaVariant
+}
+
+export function EmptyMedia({
+  children,
+  style,
+  variant = 'default',
+}: EmptyMediaProps): ReactElement {
+  switch (variant) {
+    case 'icon':
+      return <View style={[looks.mediaIcon, style]}>{children}</View>
+
+    case 'default': {
+      const isStyleMissing = style == null
+
+      if (isStyleMissing) {
+        return <View>{children}</View>
+      }
+
+      return <View style={style}>{children}</View>
+    }
+  }
+}
+
+interface EmptyTitleProps {
+  children: ReactNode
+  style?: StyleProp<TextStyle>
+}
+
+export function EmptyTitle({ children, style }: EmptyTitleProps) {
+  return <Text style={[looks.title, style]}>{children}</Text>
+}
+
+interface EmptyDescriptionProps {
+  children: ReactNode
+  style?: StyleProp<TextStyle>
+}
+
+export function EmptyDescription({ children, style }: EmptyDescriptionProps) {
+  return <Text style={[looks.description, style]}>{children}</Text>
+}
+
+interface EmptyContentProps {
+  children: ReactNode
+  style?: StyleProp<ViewStyle>
+}
+
+export function EmptyContent({ children, style }: EmptyContentProps) {
+  return <View style={[looks.content, style]}>{children}</View>
+}
