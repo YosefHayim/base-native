@@ -7,9 +7,14 @@
     "./text-field": "./src/text-field.tsx",
     "./switch": "./src/switch.tsx",
     "./dialog": "./src/dialog.tsx",
+    "./alert": "./src/alert.tsx",
+    "./badge": "./src/badge.tsx",
+    "./card": "./src/card.tsx",
+    "./checkbox": "./src/checkbox.tsx",
     "./separator": "./src/separator.tsx",
     "./skeleton": "./src/skeleton.tsx",
     "./kbd": "./src/kbd.tsx",
+    "./label": "./src/label.tsx",
     "./theme": "./src/theme.ts"
   },
   "peerDependencies": {
