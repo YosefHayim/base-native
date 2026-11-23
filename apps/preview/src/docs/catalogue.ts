@@ -5,6 +5,7 @@ export type CatalogueHref =
   | '/components/text-field'
   | '/components/switch'
   | '/components/dialog'
+  | '/components/skeleton'
 
 export interface CatalogueComingEntry {
   kind: 'coming'
@@ -91,7 +92,12 @@ export const catalogueEntries: CatalogueEntry[] = [
   createComingCard('Separator'),
   createComingCard('Sheet'),
   createComingCard('Sidebar'),
-  createComingCard('Skeleton'),
+  {
+    kind: 'live',
+    name: 'Skeleton',
+    line: en.skeletonCatalogueLine,
+    href: '/components/skeleton',
+  },
   createComingCard('Slider'),
   createComingCard('Sonner'),
   createComingCard('Spinner'),
