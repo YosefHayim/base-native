@@ -1,0 +1,10 @@
+{
+  "title": "Badge",
+  "description": "Six looks, the same set as the shadcn badge. A string is drawn as text. An element is left as it is.",
+  "defaultLabel": "Default",
+  "secondaryLabel": "Secondary",
+  "destructiveLabel": "Destructive",
+  "outlineLabel": "Outline",
+  "ghostLabel": "Ghost",
+  "linkLabel": "Link"
+}

@@ -9,6 +9,7 @@ export interface DocsLink {
     | '/components/text-field'
     | '/components/switch'
     | '/components/dialog'
+    | '/components/skeleton'
   label: string
 }
 
@@ -33,6 +34,7 @@ export const docsGroups: DocsGroup[] = [
       { href: '/components/text-field', label: en.textFieldLink },
       { href: '/components/switch', label: en.switchLink },
       { href: '/components/dialog', label: en.dialogLink },
+      { href: '/components/skeleton', label: en.skeletonLink },
     ],
   },
 ]
