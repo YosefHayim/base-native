@@ -24,6 +24,7 @@ interface FileUploadProps {
   onPress: () => void
   onRemove: (fileId: string) => void
   onRetry: (fileId: string) => void
+  isDisabled?: boolean
 }
 
 export function readByteLabel(byteCount: number): string {
@@ -137,8 +138,18 @@ function FileUploadRow({
   )
 }
 
-function showUploadRow(row: FileUploadRowProps) {
-  return <FileUploadRow key={row.file.id} {...row} />
+function showUploadRow(upload: FileUploadRowProps) {
+  return <FileUploadRow key={upload.file.id} {...upload} />
+}
+
+function pickZoneLook(isDisabled: boolean) {
+  const isZoneClosed = isDisabled
+
+  if (isZoneClosed) {
+    return [looks.zone, looks.zoneClosed]
+  }
+
+  return looks.zone
 }
 
 export function FileUpload({
@@ -149,24 +160,39 @@ export function FileUpload({
   onPress,
   onRemove,
   onRetry,
+  isDisabled = false,
 }: FileUploadProps) {
   function showFile(file: UploadFile) {
     return { file, retryLabel, onRemove, onRetry }
   }
 
-  const rows = files.map(showFile)
+  function handleZonePress() {
+    const isZoneClosed = isDisabled
+
+    if (isZoneClosed) {
+      return
+    }
+
+    onPress()
+  }
+
+  const listedFiles = files.map(showFile)
+  const zoneLook = pickZoneLook(isDisabled)
 
   return (
     <View style={looks.stack}>
       <Pressable
+        accessibilityLabel={prompt}
         accessibilityRole="button"
-        onPress={onPress}
-        style={looks.zone}
+        accessibilityState={{ disabled: isDisabled }}
+        disabled={isDisabled}
+        onPress={handleZonePress}
+        style={zoneLook}
       >
         <Text style={looks.prompt}>{prompt}</Text>
         <Text style={looks.hint}>{hint}</Text>
       </Pressable>
-      {rows.map(showUploadRow)}
+      {listedFiles.map(showUploadRow)}
     </View>
   )
 }
@@ -175,6 +201,8 @@ const looks = StyleSheet.create({
   stack: {
     gap: theme.dialogGap,
     alignSelf: 'stretch',
+    width: '100%',
+    maxWidth: theme.dialogMaxWidth,
   },
   zone: {
     alignItems: 'center',
@@ -184,6 +212,9 @@ const looks = StyleSheet.create({
     borderStyle: 'dashed',
     borderWidth: 1,
     padding: theme.dialogPadding,
+  },
+  zoneClosed: {
+    opacity: theme.disabledOpacity,
   },
   prompt: {
     color: theme.foreground,
