@@ -84,6 +84,7 @@
     "./tag": "./src/tag.tsx",
     "./video-player": "./src/video-player.tsx",
     "./card-header": "./src/card-header.tsx",
+    "./image-picker": "./src/image-picker.tsx",
     "./theme": "./src/theme.ts"
   },
   "peerDependencies": {
