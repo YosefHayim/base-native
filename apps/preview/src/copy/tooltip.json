@@ -1,0 +1,6 @@
+{
+  "title": "Tooltip",
+  "description": "A short note that appears beside a trigger after a hover or a press.",
+  "trigger": "Hover",
+  "tip": "Add to library"
+}
