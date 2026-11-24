@@ -1,14 +1,13 @@
-import { useState, type ReactNode } from 'react'
+import { type ReactNode, useState } from 'react'
 import {
   Pressable,
+  type StyleProp,
   StyleSheet,
   Text,
-  type StyleProp,
   type ViewStyle,
 } from 'react-native'
-
-import { pickTogglePressed } from './toggle-logic'
 import { theme } from './theme'
+import { pickTogglePressed } from './toggle-logic'
 
 type ToggleVariant = 'default' | 'outline'
 

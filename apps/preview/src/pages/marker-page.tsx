@@ -1,7 +1,6 @@
+import copy from '@/copy/marker.json'
 import { ComponentPage } from '@/docs/component-page'
 import { MarkerPreview } from '@/pages/marker-preview'
-
-import copy from '@/copy/marker.json'
 
 export function MarkerPage() {
   return (

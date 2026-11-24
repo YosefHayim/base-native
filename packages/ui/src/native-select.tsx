@@ -2,19 +2,19 @@ import {
   Children,
   createContext,
   isValidElement,
-  useContext,
-  useState,
   type ReactElement,
   type ReactNode,
+  useContext,
+  useState,
 } from 'react'
 import {
   Modal,
   Pressable,
+  type StyleProp,
   StyleSheet,
   Text,
-  View,
-  type StyleProp,
   type TextStyle,
+  View,
   type ViewStyle,
 } from 'react-native'
 

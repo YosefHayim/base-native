@@ -1,7 +1,6 @@
+import copy from '@/copy/sidebar.json'
 import { ComponentPage } from '@/docs/component-page'
 import { SidebarPreview } from '@/pages/sidebar-preview'
-
-import copy from '@/copy/sidebar.json'
 
 export function SidebarPage() {
   return (

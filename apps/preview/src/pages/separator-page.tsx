@@ -1,7 +1,6 @@
+import copy from '@/copy/separator.json'
 import { ComponentPage } from '@/docs/component-page'
 import { SeparatorPreview } from '@/pages/separator-preview'
-
-import copy from '@/copy/separator.json'
 
 export function SeparatorPage() {
   return (

@@ -5,6 +5,7 @@ import {
   DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuSeparator,
+  DropdownMenuTrigger,
 } from 'base-native/dropdown-menu'
 import { theme } from 'base-native/theme'
 import { useState } from 'react'

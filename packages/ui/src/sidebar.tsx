@@ -1,14 +1,14 @@
-import { createContext, useContext, useState, type ReactNode } from 'react'
+import { createContext, type ReactNode, useContext, useState } from 'react'
 import {
   Dimensions,
   Modal,
   Pressable,
+  type StyleProp,
   StyleSheet,
   Text,
   TextInput,
-  View,
-  type StyleProp,
   type TextStyle,
+  View,
   type ViewStyle,
 } from 'react-native'
 

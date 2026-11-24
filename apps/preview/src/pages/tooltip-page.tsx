@@ -1,7 +1,6 @@
+import copy from '@/copy/tooltip.json'
 import { ComponentPage } from '@/docs/component-page'
 import { TooltipPreview } from '@/pages/tooltip-preview'
-
-import copy from '@/copy/tooltip.json'
 
 export function TooltipPage() {
   return (

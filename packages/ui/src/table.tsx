@@ -1,11 +1,11 @@
 import type { ReactNode } from 'react'
 import {
   ScrollView,
+  type StyleProp,
   StyleSheet,
   Text,
-  View,
-  type StyleProp,
   type TextStyle,
+  View,
   type ViewStyle,
 } from 'react-native'
 
@@ -133,11 +133,7 @@ interface TableRowProps {
   selected?: boolean
 }
 
-export function TableRow({
-  children,
-  style,
-  selected = false,
-}: TableRowProps) {
+export function TableRow({ children, style, selected = false }: TableRowProps) {
   const isSelected = selected
 
   if (isSelected) {

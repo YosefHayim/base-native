@@ -2,8 +2,8 @@ import { useEffect, useState } from 'react'
 import {
   Animated,
   Easing,
-  StyleSheet,
   type StyleProp,
+  StyleSheet,
   type ViewStyle,
 } from 'react-native'
 

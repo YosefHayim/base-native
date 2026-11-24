@@ -1,7 +1,6 @@
+import copy from '@/copy/textarea.json'
 import { ComponentPage } from '@/docs/component-page'
 import { TextareaPreview } from '@/pages/textarea-preview'
-
-import copy from '@/copy/textarea.json'
 
 export function TextareaPage() {
   return (

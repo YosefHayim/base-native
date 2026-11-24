@@ -17,7 +17,7 @@ import {
   useComboboxAnchor,
 } from 'base-native/combobox'
 import { theme } from 'base-native/theme'
-import { useState, type ReactNode } from 'react'
+import { type ReactNode, useState } from 'react'
 import { StyleSheet, View } from 'react-native'
 
 import copy from '@/copy/combobox.json'

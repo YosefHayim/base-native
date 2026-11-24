@@ -1,10 +1,10 @@
 import { useEffect, useSyncExternalStore } from 'react'
 import {
   Pressable,
+  type StyleProp,
   StyleSheet,
   Text,
   View,
-  type StyleProp,
   type ViewStyle,
 } from 'react-native'
 
@@ -66,13 +66,14 @@ function readToastDescription(note?: ToastNote): string | null {
     return null
   }
 
-  const isDescriptionMissing = note.description == null
+  const description = note.description
+  const isDescriptionMissing = description == null
 
   if (isDescriptionMissing) {
     return null
   }
 
-  return note.description
+  return description
 }
 
 function publishToasts() {

@@ -1,5 +1,5 @@
-import { ComponentPage } from '@/docs/component-page'
 import copy from '@/copy/toggle.json'
+import { ComponentPage } from '@/docs/component-page'
 import { TogglePreview } from '@/pages/toggle-preview'
 
 export function TogglePage() {

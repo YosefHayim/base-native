@@ -1,7 +1,6 @@
 import { useState } from 'react'
-
-import { ComponentPage } from '@/docs/component-page'
 import copy from '@/copy/toggle-group.json'
+import { ComponentPage } from '@/docs/component-page'
 import { ToggleGroupPreview } from '@/pages/toggle-group-preview'
 
 export function ToggleGroupPage() {

@@ -1,5 +1,5 @@
-import { ComponentPage } from '@/docs/component-page'
 import copy from '@/copy/bubble.json'
+import { ComponentPage } from '@/docs/component-page'
 import { BubblePreview } from '@/pages/bubble-preview'
 
 export function BubblePage() {

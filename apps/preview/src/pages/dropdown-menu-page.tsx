@@ -1,7 +1,6 @@
+import copy from '@/copy/dropdown-menu.json'
 import { ComponentPage } from '@/docs/component-page'
 import { DropdownMenuPreview } from '@/pages/dropdown-menu-preview'
-
-import copy from '@/copy/dropdown-menu.json'
 
 export function DropdownMenuPage() {
   return (

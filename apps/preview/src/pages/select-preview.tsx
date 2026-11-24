@@ -4,13 +4,13 @@ import {
   SelectGroup,
   SelectItem,
   SelectLabel,
+  type SelectPosition,
   SelectScrollDownButton,
   SelectScrollUpButton,
   SelectSeparator,
   SelectTrigger,
-  SelectValue,
-  type SelectPosition,
   type SelectTriggerSize,
+  SelectValue,
 } from 'base-native/select'
 import { useState } from 'react'
 

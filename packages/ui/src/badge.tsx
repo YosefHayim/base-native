@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { StyleSheet, Text, View, type ViewStyle } from 'react-native'
 
-import { pickBadgeColors, type BadgeVariant } from './badge-logic'
+import { type BadgeVariant, pickBadgeColors } from './badge-logic'
 import { theme } from './theme'
 
 export type { BadgeVariant }

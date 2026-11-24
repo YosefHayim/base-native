@@ -418,7 +418,9 @@ function MenuCheckMark({ isShown }: MenuCheckMarkProps) {
 
   return (
     <View style={looks.markSlot}>
-      <Text accessible={false} style={looks.mark}>✓</Text>
+      <Text accessible={false} style={looks.mark}>
+        ✓
+      </Text>
     </View>
   )
 }
@@ -475,12 +477,7 @@ function MenuAnchoredCard({
   const anchorLook = createAnchorLook(anchor, sideOffset)
 
   return (
-    <Modal
-      animationType="none"
-      onRequestClose={onDismiss}
-      transparent
-      visible
-    >
+    <Modal animationType="none" onRequestClose={onDismiss} transparent visible>
       <View pointerEvents="box-none" style={looks.dismissFrame}>
         <Pressable onPress={onDismiss} style={looks.dismissFill} />
 

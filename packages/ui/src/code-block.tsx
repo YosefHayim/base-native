@@ -358,7 +358,7 @@ function pickShownLine(children: ReactNode, isEmpty: boolean): ReactNode {
 }
 
 function createLineKey(lineNumber: number, line: string) {
-  return String(lineNumber) + ':' + line
+  return `${String(lineNumber)}:${line}`
 }
 
 interface CodeLineTextProps {

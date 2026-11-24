@@ -1,7 +1,6 @@
+import copy from '@/copy/toast.json'
 import { ComponentPage } from '@/docs/component-page'
 import { ToastPreview } from '@/pages/toast-preview'
-
-import copy from '@/copy/toast.json'
 
 export function ToastPage() {
   return (

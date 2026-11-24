@@ -1,7 +1,6 @@
+import copy from '@/copy/direction.json'
 import { ComponentPage } from '@/docs/component-page'
 import { DirectionPreview } from '@/pages/direction-preview'
-
-import copy from '@/copy/direction.json'
 
 export function DirectionPage() {
   return (

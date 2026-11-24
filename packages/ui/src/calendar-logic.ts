@@ -121,11 +121,7 @@ function readMonthParts(month: Date): MonthParts {
 }
 
 function createOutsideCell(outsideDay: OutsideDay): MonthCell {
-  const day = new Date(
-    outsideDay.year,
-    outsideDay.monthIndex,
-    outsideDay.date,
-  )
+  const day = new Date(outsideDay.year, outsideDay.monthIndex, outsideDay.date)
   const isHidden = outsideDay.showOutsideDays == false
 
   if (isHidden) {
@@ -252,16 +248,18 @@ export function pickNextRange(
     return { from: pressedDay, to: null }
   }
 
-  const isMissingFrom = span.from == null
+  const spanFrom = span.from
+  const isMissingFrom = spanFrom == null
 
   if (isMissingFrom) {
     return { from: pressedDay, to: null }
   }
 
-  const isMissingTo = span.to == null
+  const spanTo = span.to
+  const isMissingTo = spanTo == null
 
   if (isMissingTo) {
-    return orderSpanEnds(span.from, pressedDay)
+    return orderSpanEnds(spanFrom, pressedDay)
   }
 
   return { from: pressedDay, to: null }
@@ -283,25 +281,27 @@ function readOrderedSpan(span: CalendarSpan | null): OrderedSpan | null {
     return null
   }
 
-  const isMissingFrom = span.from == null
+  const spanFrom = span.from
+  const isMissingFrom = spanFrom == null
 
   if (isMissingFrom) {
     return null
   }
 
-  const isMissingTo = span.to == null
+  const spanTo = span.to
+  const isMissingTo = spanTo == null
 
   if (isMissingTo) {
-    return { from: span.from, to: null }
+    return { from: spanFrom, to: null }
   }
 
-  const isReversed = isDayBefore(span.to, span.from)
+  const isReversed = isDayBefore(spanTo, spanFrom)
 
   if (isReversed) {
-    return { from: span.to, to: span.from }
+    return { from: spanTo, to: spanFrom }
   }
 
-  return { from: span.from, to: span.to }
+  return { from: spanFrom, to: spanTo }
 }
 
 function readSingleFlags(
@@ -344,7 +344,8 @@ function readRangeFlags(
   }
 
   const isStart = isSameCalendarDay(day, ordered.from)
-  const isMissingEnd = ordered.to == null
+  const orderedTo = ordered.to
+  const isMissingEnd = orderedTo == null
 
   if (isMissingEnd) {
     return {
@@ -355,9 +356,9 @@ function readRangeFlags(
     }
   }
 
-  const isEnd = isSameCalendarDay(day, ordered.to)
+  const isEnd = isSameCalendarDay(day, orderedTo)
   const isAfterStart = isDayBefore(ordered.from, day)
-  const isBeforeEnd = isDayBefore(day, ordered.to)
+  const isBeforeEnd = isDayBefore(day, orderedTo)
   const isMiddle = readIsMiddle(isAfterStart, isBeforeEnd)
 
   return {
@@ -397,11 +398,12 @@ export function readOpeningMonth(
     return readMonthStart(today)
   }
 
-  const hasFrom = selectedSpan.from != null
+  const spanFrom = selectedSpan.from
+  const hasFrom = spanFrom != null
 
   if (hasFrom == false) {
     return readMonthStart(today)
   }
 
-  return readMonthStart(selectedSpan.from)
+  return readMonthStart(spanFrom)
 }

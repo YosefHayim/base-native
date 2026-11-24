@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 import {
   ButtonGroup,
+  type ButtonGroupOrientation,
   ButtonGroupSeparator,
   ButtonGroupText,
-  type ButtonGroupOrientation,
 } from 'base-native/button-group'
 
 import copy from '@/copy/button-group.json'

@@ -1,5 +1,5 @@
-import { ToastProvider, Toaster, toast } from 'base-native/toast'
 import { theme } from 'base-native/theme'
+import { Toaster, ToastProvider, toast } from 'base-native/toast'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
 
 import copy from '@/copy/toast.json'

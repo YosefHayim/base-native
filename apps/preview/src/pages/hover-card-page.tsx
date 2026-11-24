@@ -1,7 +1,6 @@
+import copy from '@/copy/hover-card.json'
 import { ComponentPage } from '@/docs/component-page'
 import { HoverCardPreview } from '@/pages/hover-card-preview'
-
-import copy from '@/copy/hover-card.json'
 
 export function HoverCardPage() {
   return (

@@ -1,14 +1,14 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
+import { theme } from 'base-native/theme'
 import {
   Toast,
   ToastAction,
   ToastDescription,
+  Toaster,
   ToastProvider,
   ToastTitle,
-  Toaster,
   toast,
 } from 'base-native/toast'
-import { theme } from 'base-native/theme'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
 
 import copy from '@/copy/toast.json'

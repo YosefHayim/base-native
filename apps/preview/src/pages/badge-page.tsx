@@ -1,5 +1,5 @@
-import { ComponentPage } from '@/docs/component-page'
 import copy from '@/copy/badge.json'
+import { ComponentPage } from '@/docs/component-page'
 import { BadgePreview } from '@/pages/badge-preview'
 
 export function BadgePage() {

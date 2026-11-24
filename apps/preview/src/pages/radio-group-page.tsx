@@ -1,5 +1,5 @@
-import { ComponentPage } from '@/docs/component-page'
 import copy from '@/copy/radio-group.json'
+import { ComponentPage } from '@/docs/component-page'
 import { RadioGroupPreview } from '@/pages/radio-group-preview'
 
 export function RadioGroupPage() {

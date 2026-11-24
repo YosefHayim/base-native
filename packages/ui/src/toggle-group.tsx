@@ -2,17 +2,12 @@ import {
   Children,
   createContext,
   isValidElement,
-  useContext,
-  useState,
   type ReactElement,
   type ReactNode,
+  useContext,
+  useState,
 } from 'react'
-import {
-  StyleSheet,
-  View,
-  type StyleProp,
-  type ViewStyle,
-} from 'react-native'
+import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 
 import { theme } from './theme'
 import { Toggle } from './toggle'
@@ -639,10 +634,7 @@ export function ToggleGroupItem({
   const chosenVariant = pickChoiceVariant(share.variant, variant)
   const chosenSize = pickChoiceSize(share.size, size)
 
-  const isChoiceDisabled = readIsChoiceDisabled(
-    share.isGroupDisabled,
-    disabled,
-  )
+  const isChoiceDisabled = readIsChoiceDisabled(share.isGroupDisabled, disabled)
   const isPressed = share.selectedKeys.includes(choice)
   const joinedLook = pickJoinedLook(share.orientation, place, chosenVariant)
   const choiceLook = readChoiceLook(joinedLook, style)

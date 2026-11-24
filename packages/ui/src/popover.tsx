@@ -1,29 +1,29 @@
 import {
   createContext,
+  type ReactNode,
   useContext,
   useRef,
   useState,
-  type ReactNode,
 } from 'react'
 import {
+  type LayoutChangeEvent,
   Modal,
   Pressable,
+  type StyleProp,
   StyleSheet,
   Text,
-  View,
-  type LayoutChangeEvent,
-  type StyleProp,
   type TextStyle,
+  View,
   type ViewInstance,
   type ViewStyle,
 } from 'react-native'
 
 import {
-  pickPopoverOrigin,
   type PopoverAlign,
   type PopoverAnchorRect,
   type PopoverOrigin,
   type PopoverSide,
+  pickPopoverOrigin,
 } from './popover-logic'
 import { theme } from './theme'
 

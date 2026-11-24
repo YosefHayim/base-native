@@ -1,24 +1,24 @@
 import {
   createContext,
+  type ReactNode,
   useContext,
   useEffect,
   useRef,
   useState,
-  type ReactNode,
 } from 'react'
 import {
-  Modal,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  Text,
-  View,
   type LayoutChangeEvent,
+  Modal,
   type NativeScrollEvent,
   type NativeSyntheticEvent,
+  Pressable,
+  ScrollView,
   type ScrollViewInstance,
   type StyleProp,
+  StyleSheet,
+  Text,
   type TextStyle,
+  View,
   type ViewInstance,
   type ViewStyle,
 } from 'react-native'
@@ -368,20 +368,17 @@ function placeList(
 }
 
 function readPlacedList(placement: ListPlacement): ViewStyle | null {
-  const isFrameMissing = placement.frame == null
+  const frame = placement.frame
+  const isFrameMissing = frame == null
 
   if (isFrameMissing) {
     return null
   }
 
-  const cardWidth = readCardWidth(placement.measuredCardWidth, placement.frame)
-  const alignedLeft = pickAlignedLeft(
-    placement.align,
-    placement.frame,
-    cardWidth,
-  )
-  const popperWidth = readPopperWidth(placement.position, placement.frame)
-  const alignedTop = placement.frame.top + placement.frame.height
+  const cardWidth = readCardWidth(placement.measuredCardWidth, frame)
+  const alignedLeft = pickAlignedLeft(placement.align, frame, cardWidth)
+  const popperWidth = readPopperWidth(placement.position, frame)
+  const alignedTop = frame.top + frame.height
 
   return placeList(alignedLeft, alignedTop, popperWidth)
 }

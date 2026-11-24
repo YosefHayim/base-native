@@ -1,10 +1,10 @@
 import type { ReactElement, ReactNode } from 'react'
 import {
+  type StyleProp,
   StyleSheet,
   Text,
-  View,
-  type StyleProp,
   type TextStyle,
+  View,
   type ViewStyle,
 } from 'react-native'
 

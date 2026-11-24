@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 import {
   type GestureResponderEvent,
   type LayoutChangeEvent,
@@ -415,13 +415,24 @@ function emitThumbs(
   sliderSession: SliderSession,
   nextThumbs: readonly number[],
 ) {
-  const isMissingChange = sliderSession.onValueChange == null
+  const changeThumbs = sliderSession.onValueChange
+  const isMissingChange = changeThumbs == null
 
   if (isMissingChange) {
     return
   }
 
-  sliderSession.onValueChange(nextThumbs)
+  changeThumbs(nextThumbs)
+}
+
+function readPanHandlers(pan: ReturnType<typeof PanResponder.create> | null) {
+  const isPanMissing = pan == null
+
+  if (isPanMissing) {
+    return {}
+  }
+
+  return pan.panHandlers
 }
 
 function publishThumbs(
@@ -547,123 +558,141 @@ export function Slider({
   }
 
   const [heldThumbs, setHeldThumbs] = useState(createHeldThumbs)
+  const [pan, setPan] = useState<ReturnType<typeof PanResponder.create> | null>(
+    null,
+  )
 
-  function claimDrag() {
-    const sliderSession = session.current
+  useLayoutEffect(function connectSliderPan() {
+    function claimDrag() {
+      const sliderSession = session.current
 
-    const isMissingSession = sliderSession == null
+      const isMissingSession = sliderSession == null
 
-    if (isMissingSession) {
+      if (isMissingSession) {
+        return false
+      }
+
+      const isDragBlocked = sliderSession.disabled
+
+      if (isDragBlocked) {
+        return false
+      }
+
+      return true
+    }
+
+    function applyThumbDrag(trackLayout: TrackLayout, pointer: SliderPointer) {
+      const sliderSession = session.current
+
+      const isMissingSession = sliderSession == null
+
+      if (isMissingSession) {
+        return
+      }
+
+      const isDragBlocked = sliderSession.disabled
+
+      if (isDragBlocked) {
+        return
+      }
+
+      const drag = {
+        thumbs: sliderSession.shownThumbs,
+        min: sliderSession.min,
+        max: sliderSession.max,
+        step: sliderSession.step,
+        orientation: sliderSession.orientation,
+        trackLayout,
+        pointer,
+        thumbIndex: draggedThumbIndex.current,
+      }
+
+      const dragged = readThumbDrag(drag)
+
+      const isThereNoDrag = dragged == null
+
+      if (isThereNoDrag) {
+        return
+      }
+
+      draggedThumbIndex.current = dragged.thumbIndex
+      publishThumbs(sliderSession, dragged.nextThumbs)
+    }
+
+    function placeThumb(pointer: SliderPointer) {
+      const trackLayout = layoutRef.current
+
+      const isMissingLayout = trackLayout == null
+
+      if (isMissingLayout) {
+        return
+      }
+
+      applyThumbDrag(trackLayout, pointer)
+    }
+
+    function placeThumbAtGrant(event: GestureResponderEvent) {
+      draggedThumbIndex.current = null
+      const pointer = readPointer(event)
+
+      placeThumb(pointer)
+
+      return true
+    }
+
+    function placeThumbAtMove(event: GestureResponderEvent) {
+      const pointer = readPointer(event)
+
+      placeThumb(pointer)
+
+      return true
+    }
+
+    function keepThumbDrag() {
       return false
     }
 
-    const isDragBlocked = sliderSession.disabled
+    setPan(
+      PanResponder.create({
+        onStartShouldSetPanResponder: claimDrag,
+        onMoveShouldSetPanResponder: claimDrag,
+        onPanResponderGrant: placeThumbAtGrant,
+        onPanResponderMove: placeThumbAtMove,
+        onPanResponderTerminationRequest: keepThumbDrag,
+      }),
+    )
+  }, [])
 
-    if (isDragBlocked) {
-      return false
-    }
-
-    return true
-  }
-
-  function applyThumbDrag(trackLayout: TrackLayout, pointer: SliderPointer) {
-    const sliderSession = session.current
-
-    const isMissingSession = sliderSession == null
-
-    if (isMissingSession) {
-      return
-    }
-
-    const isDragBlocked = sliderSession.disabled
-
-    if (isDragBlocked) {
-      return
-    }
-
-    const drag = {
-      thumbs: sliderSession.shownThumbs,
-      min: sliderSession.min,
-      max: sliderSession.max,
-      step: sliderSession.step,
-      orientation: sliderSession.orientation,
-      trackLayout,
-      pointer,
-      thumbIndex: draggedThumbIndex.current,
-    }
-
-    const dragged = readThumbDrag(drag)
-
-    const isThereNoDrag = dragged == null
-
-    if (isThereNoDrag) {
-      return
-    }
-
-    draggedThumbIndex.current = dragged.thumbIndex
-    publishThumbs(sliderSession, dragged.nextThumbs)
-  }
-
-  function placeThumb(pointer: SliderPointer) {
-    const trackLayout = layoutRef.current
-
-    const isMissingLayout = trackLayout == null
-
-    if (isMissingLayout) {
-      return
-    }
-
-    applyThumbDrag(trackLayout, pointer)
-  }
-
-  function placeThumbAtGrant(event: GestureResponderEvent) {
-    draggedThumbIndex.current = null
-    const pointer = readPointer(event)
-
-    placeThumb(pointer)
-
-    return true
-  }
-
-  function placeThumbAtMove(event: GestureResponderEvent) {
-    const pointer = readPointer(event)
-
-    placeThumb(pointer)
-
-    return true
-  }
-
-  function keepThumbDrag() {
-    return false
-  }
-
-  function createPan() {
-    return PanResponder.create({
-      onStartShouldSetPanResponder: claimDrag,
-      onMoveShouldSetPanResponder: claimDrag,
-      onPanResponderGrant: placeThumbAtGrant,
-      onPanResponderMove: placeThumbAtMove,
-      onPanResponderTerminationRequest: keepThumbDrag,
-    })
-  }
-
-  const [pan] = useState(createPan)
   const passedThumbs = value ?? null
   const shownThumbs = readShownThumbs(passedThumbs, heldThumbs)
   const changeThumbs = onValueChange ?? null
   const isControlled = passedThumbs != null
 
-  session.current = {
-    shownThumbs,
-    min,
-    max,
-    step,
-    orientation,
-    disabled,
-    isControlled,
-    onValueChange: changeThumbs,
-    writeHeldThumbs: setHeldThumbs,
-  }
+  useLayoutEffect(
+    function rememberSliderSession() {
+      session.current = {
+        shownThumbs,
+        min,
+        max,
+        step,
+        orientation,
+        disabled,
+        isControlled,
+        onValueChange: changeThumbs,
+        writeHeldThumbs: setHeldThumbs,
+      }
+    },
+    [
+      changeThumbs,
+      disabled,
+      isControlled,
+      max,
+      min,
+      orientation,
+      shownThumbs,
+      step,
+    ],
+  )
 
   function showThumb(spot: ThumbSpot) {
     const thumbEdge = pickThumbEdge(orientation)
@@ -701,7 +730,7 @@ export function Slider({
   const rangePlace = placeRangeLook(rangeStart, rangeEnd, orientation)
 
   const thumbSpots = listThumbSpots(shownThumbs, min, max)
-  const dragHandlers = pan.panHandlers
+  const dragHandlers = readPanHandlers(pan)
 
   // Children ignore touches so the location stays on this root.
   return (

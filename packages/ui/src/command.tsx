@@ -1,21 +1,21 @@
 import {
   createContext,
+  type ReactNode,
   useContext,
   useEffect,
   useId,
   useState,
-  type ReactNode,
 } from 'react'
 import {
   Modal,
   Pressable,
   ScrollView,
+  type StyleProp,
   StyleSheet,
   Text,
   TextInput,
-  View,
-  type StyleProp,
   type TextStyle,
+  View,
   type ViewStyle,
 } from 'react-native'
 
@@ -562,10 +562,7 @@ interface CommandListProps {
 
 export function CommandList({ children, style }: CommandListProps) {
   return (
-    <ScrollView
-      keyboardShouldPersistTaps="handled"
-      style={[looks.list, style]}
-    >
+    <ScrollView keyboardShouldPersistTaps="handled" style={[looks.list, style]}>
       {children}
     </ScrollView>
   )

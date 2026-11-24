@@ -1,7 +1,6 @@
+import copy from '@/copy/spinner.json'
 import { ComponentPage } from '@/docs/component-page'
 import { SpinnerPreview } from '@/pages/spinner-preview'
-
-import copy from '@/copy/spinner.json'
 
 export function SpinnerPage() {
   return (

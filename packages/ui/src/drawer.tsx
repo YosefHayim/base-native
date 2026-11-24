@@ -1,12 +1,12 @@
-import { createContext, useContext, useState, type ReactNode } from 'react'
+import { createContext, type ReactNode, useContext, useState } from 'react'
 import {
   Modal,
   Pressable,
+  type StyleProp,
   StyleSheet,
   Text,
-  View,
-  type StyleProp,
   type TextStyle,
+  View,
   type ViewStyle,
 } from 'react-native'
 
@@ -356,9 +356,6 @@ interface DrawerDescriptionProps {
   style?: StyleProp<TextStyle>
 }
 
-export function DrawerDescription({
-  children,
-  style,
-}: DrawerDescriptionProps) {
+export function DrawerDescription({ children, style }: DrawerDescriptionProps) {
   return <Text style={[looks.description, style]}>{children}</Text>
 }

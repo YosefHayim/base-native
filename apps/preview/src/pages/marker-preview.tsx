@@ -52,9 +52,7 @@ function showMarkerSample(sample: MarkerSampleProps) {
 }
 
 export function MarkerPreview() {
-  return (
-    <View style={looks.stack}>{MARKER_SAMPLES.map(showMarkerSample)}</View>
-  )
+  return <View style={looks.stack}>{MARKER_SAMPLES.map(showMarkerSample)}</View>
 }
 
 const sampleWidth = 240

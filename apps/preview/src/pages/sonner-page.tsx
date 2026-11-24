@@ -1,7 +1,6 @@
+import copy from '@/copy/sonner.json'
 import { ComponentPage } from '@/docs/component-page'
 import { SonnerPreview } from '@/pages/sonner-preview'
-
-import copy from '@/copy/sonner.json'
 
 export function SonnerPage() {
   return (

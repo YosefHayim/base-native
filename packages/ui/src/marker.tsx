@@ -1,9 +1,9 @@
 import type { ReactElement, ReactNode } from 'react'
 import {
+  type StyleProp,
   StyleSheet,
   Text,
   View,
-  type StyleProp,
   type ViewStyle,
 } from 'react-native'
 
@@ -79,9 +79,7 @@ function MarkerChild({ children }: MarkerChildProps) {
 }
 
 function MarkerRule() {
-  return (
-    <View accessibilityRole="none" accessible={false} style={looks.rule} />
-  )
+  return <View accessibilityRole="none" accessible={false} style={looks.rule} />
 }
 
 export function Marker({

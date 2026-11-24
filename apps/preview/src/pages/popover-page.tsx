@@ -1,7 +1,6 @@
+import copy from '@/copy/popover.json'
 import { ComponentPage } from '@/docs/component-page'
 import { PopoverPreview } from '@/pages/popover-preview'
-
-import copy from '@/copy/popover.json'
 
 export function PopoverPage() {
   return (

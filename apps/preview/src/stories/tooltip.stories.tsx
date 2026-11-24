@@ -1,11 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
+import { theme } from 'base-native/theme'
 import {
   Tooltip,
   TooltipContent,
   TooltipProvider,
   TooltipTrigger,
 } from 'base-native/tooltip'
-import { theme } from 'base-native/theme'
 import { StyleSheet, Text } from 'react-native'
 
 import copy from '@/copy/tooltip.json'

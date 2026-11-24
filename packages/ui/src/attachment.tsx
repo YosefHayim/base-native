@@ -1,17 +1,17 @@
 import {
   createContext,
-  useContext,
   type ReactElement,
   type ReactNode,
+  useContext,
 } from 'react'
 import {
   Pressable,
   ScrollView,
+  type StyleProp,
   StyleSheet,
   Text,
-  View,
-  type StyleProp,
   type TextStyle,
+  View,
   type ViewStyle,
 } from 'react-native'
 

@@ -1,24 +1,24 @@
 import {
   Children,
   createContext,
+  type ReactNode,
+  type RefObject,
   useContext,
   useEffect,
   useRef,
   useState,
-  type ReactNode,
-  type RefObject,
 } from 'react'
 import {
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  Text,
-  View,
   type LayoutChangeEvent,
   type NativeScrollEvent,
   type NativeSyntheticEvent,
+  Pressable,
+  ScrollView,
   type ScrollViewInstance,
   type StyleProp,
+  StyleSheet,
+  Text,
+  View,
   type ViewStyle,
 } from 'react-native'
 
@@ -39,7 +39,6 @@ interface CarouselShare {
   slideCount: number
   pageLength: number
   slideSize: StyleProp<ViewStyle> | null
-  scrollerRef: RefObject<ScrollViewInstance | null>
   rememberSlideCount: (nextCount: number) => void
   rememberFrame: (nextFrame: FrameSize) => void
   rememberSettledIndex: (nextIndex: number) => void
@@ -78,6 +77,8 @@ interface CarouselStepProps {
 const EMPTY_FRAME: FrameSize = { width: 0, height: 0 }
 
 const SharedCarousel = createContext<CarouselShare | null>(null)
+const SharedCarouselScroller =
+  createContext<RefObject<ScrollViewInstance | null> | null>(null)
 
 const looks = StyleSheet.create({
   root: {
@@ -221,6 +222,17 @@ function useCarouselShare(): CarouselShare {
   return shared
 }
 
+function useCarouselScroller(): RefObject<ScrollViewInstance | null> {
+  const scrollerRef = useContext(SharedCarouselScroller)
+  const isMissingScroller = scrollerRef == null
+
+  if (isMissingScroller) {
+    throw new Error('Carousel parts must sit inside Carousel')
+  }
+
+  return scrollerRef
+}
+
 export function Carousel({
   children,
   orientation = 'horizontal',
@@ -331,7 +343,6 @@ export function Carousel({
     slideCount,
     pageLength,
     slideSize,
-    scrollerRef,
     rememberSlideCount,
     rememberFrame,
     rememberSettledIndex,
@@ -340,13 +351,16 @@ export function Carousel({
 
   return (
     <SharedCarousel.Provider value={share}>
-      <View style={[looks.root, style]}>{children}</View>
+      <SharedCarouselScroller.Provider value={scrollerRef}>
+        <View style={[looks.root, style]}>{children}</View>
+      </SharedCarouselScroller.Provider>
     </SharedCarousel.Provider>
   )
 }
 
 export function CarouselContent({ children, style }: CarouselContentProps) {
   const shared = useCarouselShare()
+  const scrollerRef = useCarouselScroller()
   const slideCount = Children.count(children)
   const isHorizontal = shared.orientation == 'horizontal'
 
@@ -380,7 +394,7 @@ export function CarouselContent({ children, style }: CarouselContentProps) {
 
   return (
     <ScrollView
-      ref={shared.scrollerRef}
+      ref={scrollerRef}
       horizontal={isHorizontal}
       pagingEnabled
       scrollEventThrottle={scrollEventThrottle}
@@ -399,9 +413,7 @@ export function CarouselContent({ children, style }: CarouselContentProps) {
 export function CarouselItem({ children, style }: CarouselItemProps) {
   const shared = useCarouselShare()
 
-  return (
-    <View style={[looks.slide, shared.slideSize, style]}>{children}</View>
-  )
+  return <View style={[looks.slide, shared.slideSize, style]}>{children}</View>
 }
 
 function CarouselStep({
