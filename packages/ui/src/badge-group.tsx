@@ -1,12 +1,14 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
 
+import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
 interface BadgeGroupProps {
   badge: string
   label: string
   onPress?: () => void
+  entrance?: EntrancePreset
 }
 
 function BadgeChevron() {
@@ -37,22 +39,31 @@ function BadgeGroupBody({ badge, label }: BadgeGroupProps) {
   )
 }
 
-export function BadgeGroup({ badge, label, onPress }: BadgeGroupProps) {
+export function BadgeGroup({
+  badge,
+  label,
+  onPress,
+  entrance = 'rise',
+}: BadgeGroupProps) {
   const press = onPress ?? null
   const hasPress = press != null
 
   if (hasPress) {
     return (
-      <Pressable accessibilityRole="button" onPress={press} style={looks.row}>
-        <BadgeGroupBody badge={badge} label={label} />
-      </Pressable>
+      <Entrance preset={entrance}>
+        <Pressable accessibilityRole="button" onPress={press} style={looks.row}>
+          <BadgeGroupBody badge={badge} label={label} />
+        </Pressable>
+      </Entrance>
     )
   }
 
   return (
-    <View style={looks.row}>
-      <BadgeGroupBody badge={badge} label={label} />
-    </View>
+    <Entrance preset={entrance}>
+      <View style={looks.row}>
+        <BadgeGroupBody badge={badge} label={label} />
+      </View>
+    </Entrance>
   )
 }
 

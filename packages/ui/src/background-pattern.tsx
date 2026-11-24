@@ -1,6 +1,7 @@
 import { View } from 'react-native'
 import Svg, { Circle, Line } from 'react-native-svg'
 
+import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
 export type BackgroundPatternKind = 'grid' | 'dots' | 'circles'
@@ -134,6 +135,7 @@ interface BackgroundPatternProps {
   kind?: BackgroundPatternKind
   width?: number
   height?: number
+  entrance?: EntrancePreset
 }
 
 function BackgroundMark({
@@ -157,15 +159,19 @@ export function BackgroundPattern({
   kind = 'grid',
   width,
   height,
+  entrance = 'rise',
 }: BackgroundPatternProps) {
   const defaultPatternWidth = 240
   const defaultPatternHeight = 120
   const drawnWidth = width ?? defaultPatternWidth
   const drawnHeight = height ?? defaultPatternHeight
+  const patternFrame = { width: drawnWidth, height: drawnHeight }
 
   return (
-    <View style={{ width: drawnWidth, height: drawnHeight }}>
-      <BackgroundMark height={drawnHeight} kind={kind} width={drawnWidth} />
-    </View>
+    <Entrance preset={entrance} style={patternFrame}>
+      <View style={patternFrame}>
+        <BackgroundMark height={drawnHeight} kind={kind} width={drawnWidth} />
+      </View>
+    </Entrance>
   )
 }

@@ -8,6 +8,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 
+import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
 type FieldOrientation = 'vertical' | 'horizontal' | 'responsive'
@@ -243,6 +244,7 @@ interface FieldProps {
   invalid?: boolean
   disabled?: boolean
   style?: StyleProp<ViewStyle>
+  entrance?: EntrancePreset
 }
 
 export function Field({
@@ -251,21 +253,25 @@ export function Field({
   invalid = false,
   disabled = false,
   style,
+  entrance = 'rise',
 }: FieldProps) {
   const chosenDirection = pickFieldDirection(orientation)
   const disabledLook = pickFieldDisabledLook(disabled)
   const fieldInvalid: FieldInvalid = { isInvalid: invalid }
+  const fieldStyle = [chosenDirection, disabledLook, style]
 
   return (
-    <sharedFieldInvalid.Provider value={fieldInvalid}>
-      <View
-        accessibilityRole="group"
-        accessibilityState={{ disabled }}
-        style={[chosenDirection, disabledLook, style]}
-      >
-        {children}
-      </View>
-    </sharedFieldInvalid.Provider>
+    <Entrance preset={entrance} style={fieldStyle}>
+      <sharedFieldInvalid.Provider value={fieldInvalid}>
+        <View
+          accessibilityRole="group"
+          accessibilityState={{ disabled }}
+          style={fieldStyle}
+        >
+          {children}
+        </View>
+      </sharedFieldInvalid.Provider>
+    </Entrance>
   )
 }
 

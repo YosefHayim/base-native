@@ -17,6 +17,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 
+import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
 const menuMinWidth = 128
@@ -485,6 +486,7 @@ interface ContextMenuProps {
   defaultOpen?: boolean
   onOpenChange?: OpenChange
   children: ReactNode
+  entrance?: EntrancePreset
 }
 
 export function ContextMenu({
@@ -492,6 +494,7 @@ export function ContextMenu({
   defaultOpen = false,
   onOpenChange,
   children,
+  entrance = 'rise',
 }: ContextMenuProps) {
   const openFlag = useOpenFlag(open, defaultOpen, onOpenChange)
   const [pressPoint, setPressPoint] = useState<PressPoint>(
@@ -510,9 +513,11 @@ export function ContextMenu({
   }
 
   return (
-    <sharedMenuOpen.Provider value={menuOpen}>
-      {children}
-    </sharedMenuOpen.Provider>
+    <Entrance preset={entrance}>
+      <sharedMenuOpen.Provider value={menuOpen}>
+        {children}
+      </sharedMenuOpen.Provider>
+    </Entrance>
   )
 }
 
@@ -603,13 +608,14 @@ export function ContextMenuContent({
           onPress={handleDismissPress}
         />
 
-        <View
-          accessibilityRole="menu"
-          accessibilityViewIsModal
+        <Entrance
+          preset="rise"
           style={[looks.card, looks.cardAnchor, cardPlace, style]}
         >
-          <PlainWords>{children}</PlainWords>
-        </View>
+          <View accessibilityRole="menu" accessibilityViewIsModal>
+            <PlainWords>{children}</PlainWords>
+          </View>
+        </Entrance>
       </View>
     </Modal>
   )

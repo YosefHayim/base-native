@@ -8,6 +8,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 
+import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
 const caretWidth = 1
@@ -185,6 +186,7 @@ interface InputOTPProps {
   disabled?: boolean
   children: ReactNode
   style?: StyleProp<ViewStyle>
+  entrance?: EntrancePreset
 }
 
 export function InputOTP({
@@ -194,6 +196,7 @@ export function InputOTP({
   disabled = false,
   children,
   style,
+  entrance = 'rise',
 }: InputOTPProps) {
   const [keptCode, setKeptCode] = useState('')
   const [isFocused, setIsFocused] = useState(false)
@@ -234,36 +237,39 @@ export function InputOTP({
     isFocused,
     maxLength,
   }
+  const fieldStyle = [looks.field, disabledLook, style]
 
   return (
-    <sharedCodeField.Provider value={shared}>
-      <View style={[looks.field, disabledLook, style]}>
-        <TextInput
-          accessibilityState={{ disabled: isFieldDisabled }}
-          autoCapitalize="none"
-          autoComplete="one-time-code"
-          autoCorrect={false}
-          caretHidden={true}
-          editable={isEditable}
-          keyboardType="number-pad"
-          maxLength={maxLength}
-          selectionColor={theme.transparent}
-          spellCheck={false}
-          style={looks.hiddenField}
-          textContentType="oneTimeCode"
-          underlineColorAndroid={theme.transparent}
-          value={shownCode}
-          onBlur={handleBlurEvent}
-          onChangeText={handleCodeChangeEvent}
-          onFocus={handleFocusEvent}
-        />
+    <Entrance preset={entrance} style={looks.field}>
+      <sharedCodeField.Provider value={shared}>
+        <View style={fieldStyle}>
+          <TextInput
+            accessibilityState={{ disabled: isFieldDisabled }}
+            autoCapitalize="none"
+            autoComplete="one-time-code"
+            autoCorrect={false}
+            caretHidden={true}
+            editable={isEditable}
+            keyboardType="number-pad"
+            maxLength={maxLength}
+            selectionColor={theme.transparent}
+            spellCheck={false}
+            style={looks.hiddenField}
+            textContentType="oneTimeCode"
+            underlineColorAndroid={theme.transparent}
+            value={shownCode}
+            onBlur={handleBlurEvent}
+            onChangeText={handleCodeChangeEvent}
+            onFocus={handleFocusEvent}
+          />
 
-        {/* Slots ignore taps so the hidden field behind them can take the code. */}
-        <View accessible={false} pointerEvents="none" style={looks.slots}>
-          {children}
+          {/* Slots ignore taps so the hidden field behind them can take the code. */}
+          <View accessible={false} pointerEvents="none" style={looks.slots}>
+            {children}
+          </View>
         </View>
-      </View>
-    </sharedCodeField.Provider>
+      </sharedCodeField.Provider>
+    </Entrance>
   )
 }
 

@@ -1,6 +1,7 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
 
+import { Entrance, type EntrancePreset } from './entrance'
 import { FileIcon } from './file-icon'
 import { theme } from './theme'
 
@@ -25,6 +26,7 @@ interface FileUploadProps {
   onRemove: (fileId: string) => void
   onRetry: (fileId: string) => void
   isDisabled?: boolean
+  entrance?: EntrancePreset
 }
 
 export function readByteLabel(byteCount: number): string {
@@ -161,6 +163,7 @@ export function FileUpload({
   onRemove,
   onRetry,
   isDisabled = false,
+  entrance = 'rise',
 }: FileUploadProps) {
   function showFile(file: UploadFile) {
     return { file, retryLabel, onRemove, onRetry }
@@ -180,20 +183,22 @@ export function FileUpload({
   const zoneLook = pickZoneLook(isDisabled)
 
   return (
-    <View style={looks.stack}>
-      <Pressable
-        accessibilityLabel={prompt}
-        accessibilityRole="button"
-        accessibilityState={{ disabled: isDisabled }}
-        disabled={isDisabled}
-        onPress={handleZonePress}
-        style={zoneLook}
-      >
-        <Text style={looks.prompt}>{prompt}</Text>
-        <Text style={looks.hint}>{hint}</Text>
-      </Pressable>
-      {listedFiles.map(showUploadRow)}
-    </View>
+    <Entrance preset={entrance} style={looks.stack}>
+      <View style={looks.stack}>
+        <Pressable
+          accessibilityLabel={prompt}
+          accessibilityRole="button"
+          accessibilityState={{ disabled: isDisabled }}
+          disabled={isDisabled}
+          onPress={handleZonePress}
+          style={zoneLook}
+        >
+          <Text style={looks.prompt}>{prompt}</Text>
+          <Text style={looks.hint}>{hint}</Text>
+        </Pressable>
+        {listedFiles.map(showUploadRow)}
+      </View>
+    </Entrance>
   )
 }
 

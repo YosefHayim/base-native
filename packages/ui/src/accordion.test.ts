@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 
-import { pickNextAccordionValue } from './accordion'
+import { pickChevronTurn, pickNextAccordionValue } from './accordion'
 
 function keepsOnlyThePressedSectionWhenSingleIsNotCollapsible() {
   const openKeys = ['shipping']
@@ -91,3 +91,16 @@ function describePickNextAccordionValue() {
 }
 
 describe('pickNextAccordionValue', describePickNextAccordionValue)
+
+function pointsDownWhenOpen() {
+  expect(pickChevronTurn(true)).toBe(1)
+}
+
+function pointsRightWhenClosed() {
+  expect(pickChevronTurn(false)).toBe(0)
+}
+
+describe('pickChevronTurn', function describePickChevronTurn() {
+  test('points down when the section is open', pointsDownWhenOpen)
+  test('points right when the section is closed', pointsRightWhenClosed)
+})

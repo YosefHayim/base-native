@@ -7,6 +7,7 @@ import {
 } from 'react-native'
 import Svg, { G, Line, Path, Text as SliceLabel } from 'react-native-svg'
 
+import { Entrance, type EntrancePreset } from './entrance'
 import { readSliceAngles } from './pie-chart-logic'
 import { theme } from './theme'
 
@@ -21,6 +22,7 @@ interface PieChartProps {
   slices: readonly PieSlice[]
   layout?: PieChartLayout
   style?: StyleProp<ViewStyle>
+  entrance?: EntrancePreset
 }
 
 interface CirclePoint {
@@ -509,7 +511,12 @@ function PieChartLegend({ isVisible, slices }: PieChartLegendProps) {
   return <View style={looks.legend}>{slices.map(showLegendRow)}</View>
 }
 
-export function PieChart({ slices, layout = 'pie', style }: PieChartProps) {
+export function PieChart({
+  slices,
+  layout = 'pie',
+  style,
+  entrance = 'rise',
+}: PieChartProps) {
   const side = readChartSide(layout)
   const outerRadius = readOuterRadius(layout, side)
   const innerRadius = readInnerRadius(layout, outerRadius)
@@ -555,17 +562,19 @@ export function PieChart({ slices, layout = 'pie', style }: PieChartProps) {
   const drawnSlices = slices.map(drawSlice)
 
   return (
-    <View
-      accessibilityLabel={chartLabel}
-      accessible={true}
-      style={[looks.chart, style]}
-    >
-      <Svg height={side} width={side}>
-        {drawnSlices.map(showSlice)}
-        <PieChartNames isVisible={isLabeled} slices={drawnSlices} />
-      </Svg>
+    <Entrance preset={entrance}>
+      <View
+        accessibilityLabel={chartLabel}
+        accessible={true}
+        style={[looks.chart, style]}
+      >
+        <Svg height={side} width={side}>
+          {drawnSlices.map(showSlice)}
+          <PieChartNames isVisible={isLabeled} slices={drawnSlices} />
+        </Svg>
 
-      <PieChartLegend isVisible={isLegend} slices={drawnSlices} />
-    </View>
+        <PieChartLegend isVisible={isLegend} slices={drawnSlices} />
+      </View>
+    </Entrance>
   )
 }

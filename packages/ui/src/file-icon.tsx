@@ -1,5 +1,7 @@
 import { SvgXml } from 'react-native-svg'
 
+import { Entrance, type EntrancePreset } from './entrance'
+
 interface FileIconTones {
   default: string
   gray: string
@@ -50,6 +52,7 @@ interface FileIconProps {
   size?: FileIconSize
   width?: number
   height?: number
+  entrance?: EntrancePreset
 }
 
 export function FileIcon({
@@ -58,6 +61,7 @@ export function FileIcon({
   size = 'm',
   width,
   height,
+  entrance = 'rise',
 }: FileIconProps) {
   const artwork = readFileArtwork(kind, tone)
   const isMissing = artwork == null
@@ -72,7 +76,11 @@ export function FileIcon({
   // The parser turns aria-hidden into ariaHidden, which React warns about.
   const drawnArtwork = artwork.replaceAll(' aria-hidden="true"', '')
 
-  return <SvgXml height={drawnHeight} width={drawnWidth} xml={drawnArtwork} />
+  return (
+    <Entrance preset={entrance}>
+      <SvgXml height={drawnHeight} width={drawnWidth} xml={drawnArtwork} />
+    </Entrance>
+  )
 }
 
 const fileIconArtwork: Readonly<Record<string, FileIconTones>> = {

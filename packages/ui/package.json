@@ -2,6 +2,9 @@
   "name": "base-native",
   "version": "0.0.0",
   "private": true,
+  "bin": {
+    "base-native": "./src/add-component.mjs"
+  },
   "exports": {
     "./button": "./src/button.tsx",
     "./text-field": "./src/text-field.tsx",
@@ -113,6 +116,9 @@
     "./not-found": "./src/not-found.tsx",
     "./date-picker": "./src/date-picker.tsx",
     "./color-picker": "./src/color-picker.tsx",
+    "./brand-mark": "./src/brand-mark.tsx",
+    "./entrance": "./src/entrance.tsx",
+    "./theme-toggle": "./src/theme-toggle.tsx",
     "./theme": "./src/theme.ts"
   },
   "peerDependencies": {

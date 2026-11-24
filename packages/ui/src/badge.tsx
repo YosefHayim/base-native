@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { StyleSheet, Text, View, type ViewStyle } from 'react-native'
 
+import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
 export type BadgeVariant =
@@ -211,14 +212,22 @@ interface BadgeProps {
   children: ReactNode
   style?: ViewStyle
   variant?: BadgeVariant
+  entrance?: EntrancePreset
 }
 
-export function Badge({ children, style, variant = 'default' }: BadgeProps) {
+export function Badge({
+  children,
+  style,
+  variant = 'default',
+  entrance = 'rise',
+}: BadgeProps) {
   const chosenLook = pickBadgeLook(variant)
 
   return (
-    <View style={[looks.plate, chosenLook.plate, style]}>
-      <BadgeChild labelLook={chosenLook.label}>{children}</BadgeChild>
-    </View>
+    <Entrance preset={entrance}>
+      <View style={[looks.plate, chosenLook.plate, style]}>
+        <BadgeChild labelLook={chosenLook.label}>{children}</BadgeChild>
+      </View>
+    </Entrance>
   )
 }

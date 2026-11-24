@@ -9,6 +9,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 
+import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
 const ENTRANCE_MILLISECONDS = 200
@@ -78,6 +79,7 @@ interface ToasterProps {
   position?: ToastPosition
   duration?: number
   style?: StyleProp<ViewStyle>
+  entrance?: EntrancePreset
 }
 
 type ToastListener = () => void
@@ -532,6 +534,7 @@ export function Toaster({
   position = 'bottom-right',
   duration = defaultToastDuration,
   style,
+  entrance = 'rise',
 }: ToasterProps) {
   const shownToasts = useSyncExternalStore(
     subscribeToasts,
@@ -553,8 +556,8 @@ export function Toaster({
   }
 
   return (
-    <View pointerEvents="box-none" style={toasterLook}>
+    <Entrance pointerEvents="box-none" preset={entrance} style={toasterLook}>
       {shownToasts.map(showToastPlate)}
-    </View>
+    </Entrance>
   )
 }

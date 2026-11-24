@@ -10,6 +10,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 
+import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
 const SHEET_SIDE_WIDTH = '75%' as const
@@ -194,6 +195,7 @@ interface SheetProps {
   defaultOpen?: boolean
   onOpenChange?: (open: boolean) => void
   children: ReactNode
+  entrance?: EntrancePreset
 }
 
 export function Sheet({
@@ -201,6 +203,7 @@ export function Sheet({
   defaultOpen = false,
   onOpenChange,
   children,
+  entrance = 'rise',
 }: SheetProps) {
   const [storedOpen, setStoredOpen] = useState(defaultOpen)
   const isOpen = readOpenFlag(open, storedOpen)
@@ -227,9 +230,11 @@ export function Sheet({
   }
 
   return (
-    <sharedSheetOpen.Provider value={openFlags}>
-      {children}
-    </sharedSheetOpen.Provider>
+    <Entrance preset={entrance}>
+      <sharedSheetOpen.Provider value={openFlags}>
+        {children}
+      </sharedSheetOpen.Provider>
+    </Entrance>
   )
 }
 

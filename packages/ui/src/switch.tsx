@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Animated, Pressable, StyleSheet } from 'react-native'
 
+import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
 export type SwitchSize = 'medium' | 'small'
@@ -10,6 +11,7 @@ interface SwitchProps {
   onToggle: (nextIsOn: boolean) => void
   isDisabled?: boolean
   size?: SwitchSize
+  entrance?: EntrancePreset
 }
 
 const looks = StyleSheet.create({
@@ -78,6 +80,7 @@ export function Switch({
   onToggle,
   isDisabled = false,
   size = 'medium',
+  entrance = 'rise',
 }: SwitchProps) {
   function createSlide() {
     return new Animated.Value(readThumbOffset(isOn, size))
@@ -155,19 +158,26 @@ export function Switch({
 
   const chosenSwitchLook = pickSwitchLook()
   const thumbSize = pickThumbSize()
+  const trackSize = pickTrackSize()
 
   return (
-    <Pressable
-      accessibilityRole="switch"
-      accessibilityState={{ checked: isOn, disabled: isDisabled }}
-      aria-checked={isOn}
-      disabled={isDisabled}
-      onPress={handlePress}
-      style={chosenSwitchLook}
-    >
-      <Animated.View
-        style={[looks.thumb, thumbSize, { transform: [{ translateX: slide }] }]}
-      />
-    </Pressable>
+    <Entrance preset={entrance} style={trackSize}>
+      <Pressable
+        accessibilityRole="switch"
+        accessibilityState={{ checked: isOn, disabled: isDisabled }}
+        aria-checked={isOn}
+        disabled={isDisabled}
+        onPress={handlePress}
+        style={chosenSwitchLook}
+      >
+        <Animated.View
+          style={[
+            looks.thumb,
+            thumbSize,
+            { transform: [{ translateX: slide }] },
+          ]}
+        />
+      </Pressable>
+    </Entrance>
   )
 }

@@ -2,6 +2,7 @@ import { type ReactElement, useState } from 'react'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
 
 import { Button } from './button'
+import { Entrance, type EntrancePreset } from './entrance'
 import { HeaderNavigation } from './header-navigation'
 import { Switch } from './switch'
 import {
@@ -288,6 +289,7 @@ interface SettingsScreenProps {
   saveLabel: string
   savedLine: string
   secondaryAction: string
+  entrance?: EntrancePreset
 }
 
 type ProfileArrangement = 'stacked' | 'paired' | 'narrow'
@@ -902,30 +904,33 @@ function showPage(settings: SettingsScreenProps): ReactElement {
 }
 
 export function SettingsScreen(settings: SettingsScreenProps) {
+  const entrance = settings.entrance ?? 'rise'
   const pageMain = showPage(settings)
 
   return (
-    <View style={looks.screen}>
-      <HeaderNavigation
-        closeMenuLabel={settings.closeMenuLabel}
-        currentCaption={settings.currentCaption}
-        links={settings.links}
-        menuLabel={settings.menuLabel}
-        primaryAction={settings.primaryAction}
-        productName={settings.productName}
-        secondaryAction={settings.secondaryAction}
-        tier="simple"
-      />
+    <Entrance preset={entrance} style={looks.screen}>
+      <View style={looks.screen}>
+        <HeaderNavigation
+          closeMenuLabel={settings.closeMenuLabel}
+          currentCaption={settings.currentCaption}
+          links={settings.links}
+          menuLabel={settings.menuLabel}
+          primaryAction={settings.primaryAction}
+          productName={settings.productName}
+          secondaryAction={settings.secondaryAction}
+          tier="simple"
+        />
 
-      <View style={looks.main}>
-        <Text accessibilityRole="header" style={looks.pageTitle}>
-          {settings.pageTitle}
-        </Text>
+        <View style={looks.main}>
+          <Text accessibilityRole="header" style={looks.pageTitle}>
+            {settings.pageTitle}
+          </Text>
 
-        <Text style={looks.pageNote}>{settings.pageNote}</Text>
+          <Text style={looks.pageNote}>{settings.pageNote}</Text>
 
-        {pageMain}
+          {pageMain}
+        </View>
       </View>
-    </View>
+    </Entrance>
   )
 }

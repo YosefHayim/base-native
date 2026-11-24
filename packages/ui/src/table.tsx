@@ -17,6 +17,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 
+import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
 const tableBorderWidth = 1
@@ -261,6 +262,7 @@ interface TableProps {
   style?: StyleProp<ViewStyle>
   size?: TableSize
   look?: TableLook
+  entrance?: EntrancePreset
 }
 
 export function Table({
@@ -268,15 +270,19 @@ export function Table({
   style,
   size = 'default',
   look = 'plain',
+  entrance = 'rise',
 }: TableProps) {
   const share = { look, size }
+  const scrollLook = [looks.scroll, style]
 
   return (
-    <sharedTable.Provider value={share}>
-      <ScrollView horizontal style={[looks.scroll, style]}>
-        <View style={looks.column}>{children}</View>
-      </ScrollView>
-    </sharedTable.Provider>
+    <Entrance preset={entrance} style={scrollLook}>
+      <sharedTable.Provider value={share}>
+        <ScrollView horizontal style={scrollLook}>
+          <View style={looks.column}>{children}</View>
+        </ScrollView>
+      </sharedTable.Provider>
+    </Entrance>
   )
 }
 

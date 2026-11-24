@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 
 import { Button } from './button'
+import { Entrance, type EntrancePreset } from './entrance'
 import {
   InputOTP,
   InputOTPGroup,
@@ -51,6 +52,11 @@ const looks = StyleSheet.create({
   },
 })
 
+const screenFrame = {
+  width: '100%',
+  maxWidth: theme.dialogMaxWidth,
+}
+
 function splitCodeSlots(code: string): CodeSlotGroups {
   const slots: CodeSlotPart[] = []
 
@@ -84,19 +90,23 @@ interface CheckEmailProps {
   heading: string
   sentLine: string
   resendLabel: string
+  entrance?: EntrancePreset
 }
 
 export function CheckEmail({
   heading,
   sentLine,
   resendLabel,
+  entrance = 'rise',
 }: CheckEmailProps) {
   return (
-    <View style={looks.screen}>
-      <Text style={looks.heading}>{heading}</Text>
-      <Text style={looks.line}>{sentLine}</Text>
-      <Button label={resendLabel} variant="outline" />
-    </View>
+    <Entrance preset={entrance} style={screenFrame}>
+      <View style={looks.screen}>
+        <Text style={looks.heading}>{heading}</Text>
+        <Text style={looks.line}>{sentLine}</Text>
+        <Button label={resendLabel} variant="outline" />
+      </View>
+    </Entrance>
   )
 }
 
@@ -105,6 +115,7 @@ interface EnterCodeProps {
   code: string
   verifyLabel: string
   confirmedLine: string
+  entrance?: EntrancePreset
 }
 
 export function EnterCode({
@@ -112,6 +123,7 @@ export function EnterCode({
   code,
   verifyLabel,
   confirmedLine,
+  entrance = 'rise',
 }: EnterCodeProps) {
   const [step, setStep] = useState<EnterCodeStep>('entering')
   const slotGroups = splitCodeSlots(code)
@@ -121,21 +133,27 @@ export function EnterCode({
   }
 
   return (
-    <View style={looks.screen}>
-      <Text style={looks.heading}>{heading}</Text>
+    <Entrance preset={entrance} style={screenFrame}>
+      <View style={looks.screen}>
+        <Text style={looks.heading}>{heading}</Text>
 
-      <InputOTP maxLength={code.length} style={looks.codeField}>
-        <InputOTPGroup>{slotGroups.firstSlots.map(showCodeSlot)}</InputOTPGroup>
+        <InputOTP maxLength={code.length} style={looks.codeField}>
+          <InputOTPGroup>
+            {slotGroups.firstSlots.map(showCodeSlot)}
+          </InputOTPGroup>
 
-        <InputOTPSeparator />
+          <InputOTPSeparator />
 
-        <InputOTPGroup>{slotGroups.lastSlots.map(showCodeSlot)}</InputOTPGroup>
-      </InputOTP>
+          <InputOTPGroup>
+            {slotGroups.lastSlots.map(showCodeSlot)}
+          </InputOTPGroup>
+        </InputOTP>
 
-      <Button label={verifyLabel} onPress={handleVerifyPress} />
+        <Button label={verifyLabel} onPress={handleVerifyPress} />
 
-      {showConfirmedNote(step, confirmedLine)}
-    </View>
+        {showConfirmedNote(step, confirmedLine)}
+      </View>
+    </Entrance>
   )
 }
 
@@ -143,18 +161,22 @@ interface SuccessProps {
   heading: string
   verifiedLine: string
   continueLabel: string
+  entrance?: EntrancePreset
 }
 
 export function Success({
   heading,
   verifiedLine,
   continueLabel,
+  entrance = 'rise',
 }: SuccessProps) {
   return (
-    <View style={looks.screen}>
-      <Text style={looks.heading}>{heading}</Text>
-      <Text style={looks.line}>{verifiedLine}</Text>
-      <Button label={continueLabel} />
-    </View>
+    <Entrance preset={entrance} style={screenFrame}>
+      <View style={looks.screen}>
+        <Text style={looks.heading}>{heading}</Text>
+        <Text style={looks.line}>{verifiedLine}</Text>
+        <Button label={continueLabel} />
+      </View>
+    </Entrance>
   )
 }

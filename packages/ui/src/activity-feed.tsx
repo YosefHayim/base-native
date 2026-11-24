@@ -16,6 +16,7 @@ import {
 } from 'react-native'
 
 import { Avatar, AvatarFallback, pickAvatarSize } from './avatar'
+import { Entrance, type EntrancePreset } from './entrance'
 import { FileIcon } from './file-icon'
 import { Separator } from './separator'
 import { theme } from './theme'
@@ -269,9 +270,15 @@ interface ActivityFeedProps {
   children: ReactNode
   layout: ActivityFeedLayout
   style?: StyleProp<ViewStyle>
+  entrance?: EntrancePreset
 }
 
-export function ActivityFeed({ children, layout, style }: ActivityFeedProps) {
+export function ActivityFeed({
+  children,
+  layout,
+  style,
+  entrance = 'rise',
+}: ActivityFeedProps) {
   const activityCount = Children.count(children)
   const lastIndex = activityCount - 1
 
@@ -338,5 +345,9 @@ export function ActivityFeed({ children, layout, style }: ActivityFeedProps) {
   const activities = Children.map(children, showActivity)
   const feedLook = pickFeedLook(layout)
 
-  return <View style={[feedLook, style]}>{activities}</View>
+  return (
+    <Entrance preset={entrance} style={feedLook}>
+      <View style={[feedLook, style]}>{activities}</View>
+    </Entrance>
+  )
 }

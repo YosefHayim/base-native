@@ -9,6 +9,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 
+import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
 export function readSliderThumbs(
@@ -156,6 +157,7 @@ interface SliderProps {
   orientation?: SliderOrientation
   disabled?: boolean
   style?: StyleProp<ViewStyle>
+  entrance?: EntrancePreset
 }
 
 interface SliderSession {
@@ -601,6 +603,7 @@ export function Slider({
   orientation = 'horizontal',
   disabled = false,
   style,
+  entrance = 'rise',
 }: SliderProps) {
   const layoutRef = useRef<TrackLayout | null>(null)
   const draggedThumbIndex = useRef<number | null>(null)
@@ -788,19 +791,24 @@ export function Slider({
   const thumbSpots = listThumbSpots(shownThumbs, min, max)
   const dragHandlers = readPanHandlers(pan)
 
+  const rootLook = [chosenRootLook, style]
+  const entranceLook = [looks.root, pickOrientationRoot(orientation)]
+
   // Children ignore touches so the location stays on this root.
   return (
-    <View
-      hitSlop={THUMB_HALF}
-      {...dragHandlers}
-      onLayout={rememberLayout}
-      style={[chosenRootLook, style]}
-    >
-      <View pointerEvents="none" style={[looks.track, chosenTrackLook]}>
-        <View style={[looks.range, chosenRangeDirection, rangePlace]} />
-      </View>
+    <Entrance preset={entrance} style={entranceLook}>
+      <View
+        hitSlop={THUMB_HALF}
+        {...dragHandlers}
+        onLayout={rememberLayout}
+        style={rootLook}
+      >
+        <View pointerEvents="none" style={[looks.track, chosenTrackLook]}>
+          <View style={[looks.range, chosenRangeDirection, rangePlace]} />
+        </View>
 
-      {thumbSpots.map(showThumb)}
-    </View>
+        {thumbSpots.map(showThumb)}
+      </View>
+    </Entrance>
   )
 }

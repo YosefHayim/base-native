@@ -1,6 +1,7 @@
 import { StyleSheet, Text, View } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
 
+import { Entrance, type EntrancePreset } from './entrance'
 import { type RatingSize, RatingStars } from './rating-stars'
 import { theme } from './theme'
 
@@ -73,6 +74,7 @@ interface RatingBadgeProps {
   value: number
   size?: RatingSize
   tone?: RatingBadgeTone
+  entrance?: EntrancePreset
 }
 
 export function RatingBadge({
@@ -81,6 +83,7 @@ export function RatingBadge({
   title,
   tone = 'dark',
   value,
+  entrance = 'rise',
 }: RatingBadgeProps) {
   const wreathColor = readWreathColor(tone)
   const titleColor = readTitleColor(tone)
@@ -88,23 +91,25 @@ export function RatingBadge({
   const wreathStarColor = '#facc15'
 
   return (
-    <View style={looks.row}>
-      <View style={looks.leftWreath}>
-        <Wreath color={wreathColor} />
-      </View>
+    <Entrance preset={entrance}>
+      <View style={looks.row}>
+        <View style={looks.leftWreath}>
+          <Wreath color={wreathColor} />
+        </View>
 
-      <View style={looks.middle}>
-        <RatingStars color={wreathStarColor} size={size} value={value} />
-        <Text style={[looks.title, { color: titleColor }]}>{title}</Text>
-        <Text style={[looks.subtitle, { color: subtitleColor }]}>
-          {subtitle}
-        </Text>
-      </View>
+        <View style={looks.middle}>
+          <RatingStars color={wreathStarColor} size={size} value={value} />
+          <Text style={[looks.title, { color: titleColor }]}>{title}</Text>
+          <Text style={[looks.subtitle, { color: subtitleColor }]}>
+            {subtitle}
+          </Text>
+        </View>
 
-      <View style={looks.rightWreath}>
-        <Wreath color={wreathColor} />
+        <View style={looks.rightWreath}>
+          <Wreath color={wreathColor} />
+        </View>
       </View>
-    </View>
+    </Entrance>
   )
 }
 

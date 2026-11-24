@@ -26,6 +26,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 
+import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
 const HAIRLINE_WIDTH = 1
@@ -533,6 +534,7 @@ interface SelectProps {
   onOpenChange?: (open: boolean) => void
   disabled?: boolean
   children: ReactNode
+  entrance?: EntrancePreset
 }
 
 export function Select({
@@ -544,6 +546,7 @@ export function Select({
   onOpenChange,
   disabled = false,
   children,
+  entrance = 'rise',
 }: SelectProps) {
   const [storedChoice, setStoredChoice] = useState(
     readInitialChoice(defaultValue),
@@ -704,11 +707,13 @@ export function Select({
   }
 
   return (
-    <sharedSelect.Provider value={shared}>
-      <sharedSelectList.Provider value={listNode}>
-        {children}
-      </sharedSelectList.Provider>
-    </sharedSelect.Provider>
+    <Entrance preset={entrance}>
+      <sharedSelect.Provider value={shared}>
+        <sharedSelectList.Provider value={listNode}>
+          {children}
+        </sharedSelectList.Provider>
+      </sharedSelect.Provider>
+    </Entrance>
   )
 }
 

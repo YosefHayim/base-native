@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { type StyleProp, StyleSheet, Text, type TextStyle } from 'react-native'
 
+import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
 const looks = StyleSheet.create({
@@ -16,8 +17,13 @@ interface LabelProps {
   style?: StyleProp<TextStyle>
   // Text has no htmlFor prop, so this name stays here and is not forwarded.
   htmlFor?: string
+  entrance?: EntrancePreset
 }
 
-export function Label({ children, style }: LabelProps) {
-  return <Text style={[looks.label, style]}>{children}</Text>
+export function Label({ children, style, entrance = 'rise' }: LabelProps) {
+  return (
+    <Entrance preset={entrance}>
+      <Text style={[looks.label, style]}>{children}</Text>
+    </Entrance>
+  )
 }

@@ -16,6 +16,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 
+import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
 const CHEVRON_MARK = '▾'
@@ -456,9 +457,11 @@ interface ComboboxProps {
   value?: string | null
   onValueChange?: (picked: string | null) => void
   disabled?: boolean
+  entrance?: EntrancePreset
 }
 
 export function Combobox(props: ComboboxProps) {
+  const entrance = props.entrance ?? 'rise'
   const isControlled = Object.hasOwn(props, 'value')
   const isParentDisabled = props.disabled ?? false
   const [storedChoice, setStoredChoice] = useState<string | null>(null)
@@ -574,9 +577,11 @@ export function Combobox(props: ComboboxProps) {
   }
 
   return (
-    <sharedCombobox.Provider value={shared}>
-      <View style={looks.anchor}>{props.children}</View>
-    </sharedCombobox.Provider>
+    <Entrance preset={entrance}>
+      <sharedCombobox.Provider value={shared}>
+        <View style={looks.anchor}>{props.children}</View>
+      </sharedCombobox.Provider>
+    </Entrance>
   )
 }
 

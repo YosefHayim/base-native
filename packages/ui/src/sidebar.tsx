@@ -18,6 +18,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 
+import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
 const BORDER_WIDTH = 1
@@ -897,6 +898,7 @@ interface SidebarProps {
   chosenRailName?: string | null
   onRailPress?: SidebarRailPress
   style?: StyleProp<ViewStyle>
+  entrance?: EntrancePreset
 }
 
 export function Sidebar({
@@ -909,6 +911,7 @@ export function Sidebar({
   chosenRailName = null,
   onRailPress,
   style,
+  entrance = 'rise',
 }: SidebarProps): ReactElement {
   const columnChildren = children ?? null
   const shell = pickSidebarShell(layout)
@@ -916,23 +919,41 @@ export function Sidebar({
   switch (shell) {
     case 'railOnly':
       return (
-        <SidebarIconRail
-          chosenRailName={chosenRailName}
-          marks={railMarks}
-          onRailPress={onRailPress}
-          style={style}
-        />
-      )
-
-    case 'railBesideColumn':
-      return (
-        <View style={looks.dualTier}>
+        <Entrance preset={entrance}>
           <SidebarIconRail
             chosenRailName={chosenRailName}
             marks={railMarks}
             onRailPress={onRailPress}
+            style={style}
           />
+        </Entrance>
+      )
 
+    case 'railBesideColumn':
+      return (
+        <Entrance preset={entrance}>
+          <View style={looks.dualTier}>
+            <SidebarIconRail
+              chosenRailName={chosenRailName}
+              marks={railMarks}
+              onRailPress={onRailPress}
+            />
+
+            <SidebarFrame
+              collapsible={collapsible}
+              side={side}
+              style={style}
+              variant={variant}
+            >
+              {columnChildren}
+            </SidebarFrame>
+          </View>
+        </Entrance>
+      )
+
+    case 'column':
+      return (
+        <Entrance preset={entrance}>
           <SidebarFrame
             collapsible={collapsible}
             side={side}
@@ -941,19 +962,7 @@ export function Sidebar({
           >
             {columnChildren}
           </SidebarFrame>
-        </View>
-      )
-
-    case 'column':
-      return (
-        <SidebarFrame
-          collapsible={collapsible}
-          side={side}
-          style={style}
-          variant={variant}
-        >
-          {columnChildren}
-        </SidebarFrame>
+        </Entrance>
       )
   }
 }

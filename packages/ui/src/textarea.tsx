@@ -5,12 +5,16 @@ import {
   type TextStyle,
 } from 'react-native'
 
+import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
 const textareaMinHeight = 64
 const textareaBorderWidth = 1
 
 const looks = StyleSheet.create({
+  fill: {
+    width: '100%',
+  },
   field: {
     width: '100%',
     minHeight: textareaMinHeight,
@@ -41,6 +45,7 @@ interface TextareaProps {
   disabled?: boolean
   invalid?: boolean
   style?: StyleProp<TextStyle>
+  entrance?: EntrancePreset
 }
 
 type TextareaWriting = Pick<
@@ -141,6 +146,7 @@ export function Textarea({
   disabled = false,
   invalid = false,
   style,
+  entrance = 'rise',
 }: TextareaProps) {
   const isFieldDisabled = disabled
   const isEditable = isFieldDisabled == false
@@ -153,13 +159,15 @@ export function Textarea({
   const writing = includePlaceholder(withChange, placeholder)
 
   return (
-    <TextInput
-      accessibilityState={{ disabled: isFieldDisabled }}
-      editable={isEditable}
-      multiline={true}
-      placeholderTextColor={theme.mutedForeground}
-      style={[looks.field, invalidLook, disabledLook, style]}
-      {...writing}
-    />
+    <Entrance preset={entrance} style={looks.fill}>
+      <TextInput
+        accessibilityState={{ disabled: isFieldDisabled }}
+        editable={isEditable}
+        multiline={true}
+        placeholderTextColor={theme.mutedForeground}
+        style={[looks.field, invalidLook, disabledLook, style]}
+        {...writing}
+      />
+    </Entrance>
   )
 }

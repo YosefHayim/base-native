@@ -20,6 +20,7 @@ import {
   CollapsibleContent,
   CollapsibleTrigger,
 } from './collapsible'
+import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
 const MARK_FLAT = 0
@@ -162,10 +163,15 @@ function useTraceOpen(): TraceOpenFlags {
 interface TraceProps {
   children: ReactNode
   style?: StyleProp<ViewStyle>
+  entrance?: EntrancePreset
 }
 
-export function Trace({ children, style }: TraceProps) {
-  return <View style={[looks.trace, style]}>{children}</View>
+export function Trace({ children, style, entrance = 'rise' }: TraceProps) {
+  return (
+    <Entrance preset={entrance} style={[looks.trace, style]}>
+      <View style={[looks.trace, style]}>{children}</View>
+    </Entrance>
+  )
 }
 
 interface TraceLineProps {

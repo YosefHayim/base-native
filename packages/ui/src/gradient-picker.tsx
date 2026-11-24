@@ -9,6 +9,7 @@ import Svg, {
 } from 'react-native-svg'
 
 import { Button } from './button'
+import { Entrance, type EntrancePreset } from './entrance'
 import { canDropStop } from './gradient-picker-logic'
 import { theme } from './theme'
 
@@ -41,6 +42,7 @@ interface GradientPickerCopy {
 interface GradientPickerProps {
   copy: GradientPickerCopy
   startingKind: GradientKind
+  entrance?: EntrancePreset
 }
 
 interface GradientPaintProps {
@@ -284,7 +286,11 @@ function showStopLine(stop: PlacedStop) {
   return <StopLine key={stop.id} stop={stop} />
 }
 
-export function GradientPicker({ copy, startingKind }: GradientPickerProps) {
+export function GradientPicker({
+  copy,
+  startingKind,
+  entrance = 'rise',
+}: GradientPickerProps) {
   function createStops() {
     return createOpeningStops(copy.colors)
   }
@@ -318,42 +324,44 @@ export function GradientPicker({ copy, startingKind }: GradientPickerProps) {
   const paintId = readPaintId(reactId)
 
   return (
-    <View style={looks.panel}>
-      <GradientPreview kind={kind} paintId={paintId} stops={placed} />
+    <Entrance preset={entrance}>
+      <View style={looks.panel}>
+        <GradientPreview kind={kind} paintId={paintId} stops={placed} />
 
-      <View style={looks.toolbar}>
-        <Button
-          label={kindLabel}
-          onPress={switchKind}
-          size="small"
-          variant="outline"
-        />
+        <View style={looks.toolbar}>
+          <Button
+            label={kindLabel}
+            onPress={switchKind}
+            size="small"
+            variant="outline"
+          />
 
-        <Text accessibilityLabel={copy.stopCountLabel} style={looks.count}>
-          {stopCountText}
-        </Text>
+          <Text accessibilityLabel={copy.stopCountLabel} style={looks.count}>
+            {stopCountText}
+          </Text>
+        </View>
+
+        <Text style={looks.heading}>{copy.stopsHeading}</Text>
+
+        <View style={looks.stopList}>{placed.map(showStopLine)}</View>
+
+        <View style={looks.actions}>
+          <Button
+            label={copy.addStop}
+            onPress={addStop}
+            size="small"
+            variant="outline"
+          />
+
+          <Button
+            label={copy.removeStop}
+            onPress={removeStop}
+            size="small"
+            variant="outline"
+          />
+        </View>
       </View>
-
-      <Text style={looks.heading}>{copy.stopsHeading}</Text>
-
-      <View style={looks.stopList}>{placed.map(showStopLine)}</View>
-
-      <View style={looks.actions}>
-        <Button
-          label={copy.addStop}
-          onPress={addStop}
-          size="small"
-          variant="outline"
-        />
-
-        <Button
-          label={copy.removeStop}
-          onPress={removeStop}
-          size="small"
-          variant="outline"
-        />
-      </View>
-    </View>
+    </Entrance>
   )
 }
 

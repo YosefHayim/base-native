@@ -10,6 +10,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 
+import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
 type DrawerDirection = 'top' | 'bottom' | 'left' | 'right'
@@ -162,6 +163,7 @@ interface DrawerProps {
   onOpenChange?: (open: boolean) => void
   direction?: DrawerDirection
   children: ReactNode
+  entrance?: EntrancePreset
 }
 
 export function Drawer({
@@ -170,6 +172,7 @@ export function Drawer({
   onOpenChange,
   direction = 'bottom',
   children,
+  entrance = 'rise',
 }: DrawerProps) {
   const [storedOpen, setStoredOpen] = useState(defaultOpen)
   const isOpen = readOpenFlag(open, storedOpen)
@@ -197,9 +200,11 @@ export function Drawer({
   }
 
   return (
-    <sharedDrawer.Provider value={drawerShared}>
-      {children}
-    </sharedDrawer.Provider>
+    <Entrance preset={entrance}>
+      <sharedDrawer.Provider value={drawerShared}>
+        {children}
+      </sharedDrawer.Provider>
+    </Entrance>
   )
 }
 

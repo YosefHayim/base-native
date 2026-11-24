@@ -16,6 +16,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 
+import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
 const contentMinWidth = 192
@@ -469,9 +470,10 @@ function RadioMark({ isShown }: CheckMarkProps) {
 interface MenubarProps {
   children: ReactNode
   style?: StyleProp<ViewStyle>
+  entrance?: EntrancePreset
 }
 
-export function Menubar({ children, style }: MenubarProps) {
+export function Menubar({ children, style, entrance = 'rise' }: MenubarProps) {
   const [openMenuKey, setOpenMenuKey] = useState<string | null>(null)
 
   function openMenu(menuKey: string) {
@@ -489,11 +491,13 @@ export function Menubar({ children, style }: MenubarProps) {
   }
 
   return (
-    <sharedBar.Provider value={barShare}>
-      <View accessibilityRole="menubar" style={[looks.bar, style]}>
-        {children}
-      </View>
-    </sharedBar.Provider>
+    <Entrance preset={entrance}>
+      <sharedBar.Provider value={barShare}>
+        <View accessibilityRole="menubar" style={[looks.bar, style]}>
+          {children}
+        </View>
+      </sharedBar.Provider>
+    </Entrance>
   )
 }
 

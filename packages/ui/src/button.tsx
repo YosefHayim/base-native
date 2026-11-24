@@ -1,5 +1,6 @@
 import { Pressable, StyleSheet, Text } from 'react-native'
 
+import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
 const ICON_PADDING = 0
@@ -28,6 +29,7 @@ interface ButtonProps {
   variant?: ButtonVariant
   size?: ButtonSize
   isDisabled?: boolean
+  entrance?: EntrancePreset
 }
 
 interface ButtonFaceProps {
@@ -224,6 +226,7 @@ export function Button({
   variant = 'primary',
   size = 'medium',
   isDisabled = false,
+  entrance = 'rise',
 }: ButtonProps) {
   const chosenSize = pickButtonSize(size)
   const chosenLook = pickButtonLook(variant)
@@ -283,14 +286,16 @@ export function Button({
   }
 
   return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityState={{ disabled: isDisabled }}
-      disabled={isDisabled}
-      onPress={handlePress}
-      style={pickPressedLook}
-    >
-      {renderButtonFace}
-    </Pressable>
+    <Entrance preset={entrance}>
+      <Pressable
+        accessibilityRole="button"
+        accessibilityState={{ disabled: isDisabled }}
+        disabled={isDisabled}
+        onPress={handlePress}
+        style={pickPressedLook}
+      >
+        {renderButtonFace}
+      </Pressable>
+    </Entrance>
   )
 }

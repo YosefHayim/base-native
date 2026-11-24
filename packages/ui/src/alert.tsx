@@ -14,6 +14,7 @@ import {
 } from 'react-native'
 
 import { Button } from './button'
+import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
 type AlertVariant = 'default' | 'destructive'
@@ -58,6 +59,7 @@ interface AlertProps {
   onDismiss?: (() => void) | null
   style?: StyleProp<ViewStyle>
   variant?: AlertVariant
+  entrance?: EntrancePreset
 }
 
 interface AlertTextProps {
@@ -317,6 +319,7 @@ export function Alert({
   onDismiss = null,
   style,
   variant = 'default',
+  entrance = 'rise',
 }: AlertProps) {
   const chosenLook = pickAlertLook(variant)
   const actions = createAlertActions({
@@ -328,16 +331,18 @@ export function Alert({
   })
 
   return (
-    <sharedAlertVariant.Provider value={variant}>
-      <AlertPlate
-        actions={actions}
-        layout={layout}
-        plateLook={chosenLook.plate}
-        style={style}
-      >
-        {children}
-      </AlertPlate>
-    </sharedAlertVariant.Provider>
+    <Entrance preset={entrance}>
+      <sharedAlertVariant.Provider value={variant}>
+        <AlertPlate
+          actions={actions}
+          layout={layout}
+          plateLook={chosenLook.plate}
+          style={style}
+        >
+          {children}
+        </AlertPlate>
+      </sharedAlertVariant.Provider>
+    </Entrance>
   )
 }
 

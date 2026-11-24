@@ -7,6 +7,7 @@ import {
   View,
 } from 'react-native'
 
+import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
 export type FieldKind =
@@ -25,6 +26,7 @@ interface TextFieldProps {
   fieldKind?: FieldKind
   isDisabled?: boolean
   isInvalid?: boolean
+  entrance?: EntrancePreset
 }
 
 const looks = StyleSheet.create({
@@ -102,6 +104,7 @@ export function TextField({
   fieldKind = 'text',
   isDisabled = false,
   isInvalid = false,
+  entrance = 'rise',
 }: TextFieldProps) {
   const [isFocused, setIsFocused] = useState(false)
   const labelId = useId()
@@ -157,29 +160,31 @@ export function TextField({
   const shellLook = pickShellLook()
 
   return (
-    <View style={shellLook}>
-      <Text nativeID={labelId} style={looks.caption}>
-        {label}
-      </Text>
-      <View style={[looks.ring, ringLook]}>
-        <TextInput
-          accessibilityLabel={label}
-          accessibilityLabelledBy={labelId}
-          accessibilityState={{ disabled: isDisabled }}
-          aria-invalid={isInvalid}
-          autoCapitalize={autoCapitalize}
-          editable={isFieldEditable}
-          keyboardType={keyboardType}
-          placeholder={placeholder}
-          placeholderTextColor={theme.mutedForeground}
-          secureTextEntry={isPassword}
-          style={fieldLook}
-          value={typedText}
-          onBlur={handleBlur}
-          onChangeText={handleType}
-          onFocus={handleFocus}
-        />
+    <Entrance preset={entrance}>
+      <View style={shellLook}>
+        <Text nativeID={labelId} style={looks.caption}>
+          {label}
+        </Text>
+        <View style={[looks.ring, ringLook]}>
+          <TextInput
+            accessibilityLabel={label}
+            accessibilityLabelledBy={labelId}
+            accessibilityState={{ disabled: isDisabled }}
+            aria-invalid={isInvalid}
+            autoCapitalize={autoCapitalize}
+            editable={isFieldEditable}
+            keyboardType={keyboardType}
+            placeholder={placeholder}
+            placeholderTextColor={theme.mutedForeground}
+            secureTextEntry={isPassword}
+            style={fieldLook}
+            value={typedText}
+            onBlur={handleBlur}
+            onChangeText={handleType}
+            onFocus={handleFocus}
+          />
+        </View>
       </View>
-    </View>
+    </Entrance>
   )
 }

@@ -8,6 +8,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 
+import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
 interface FormFieldShare {
@@ -71,10 +72,15 @@ export function useFormField(): FormFieldShare {
 interface FormProps {
   children: ReactNode
   style?: StyleProp<ViewStyle>
+  entrance?: EntrancePreset
 }
 
-export function Form({ children, style }: FormProps) {
-  return <View style={[looks.column, style]}>{children}</View>
+export function Form({ children, style, entrance = 'rise' }: FormProps) {
+  return (
+    <Entrance preset={entrance} style={[looks.column, style]}>
+      <View style={[looks.column, style]}>{children}</View>
+    </Entrance>
+  )
 }
 
 interface FormFieldProps {

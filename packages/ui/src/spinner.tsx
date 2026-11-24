@@ -11,6 +11,7 @@ import {
 } from 'react-native'
 import Svg, { Circle } from 'react-native-svg'
 
+import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
 const SPINNER_SMALL_SIZE = 12
@@ -77,12 +78,14 @@ interface SpinnerProps {
   size?: SpinnerSize
   label?: string | null
   style?: StyleProp<ViewStyle>
+  entrance?: EntrancePreset
 }
 
 export function Spinner({
   size = 'default',
   label = null,
   style,
+  entrance = 'rise',
 }: SpinnerProps) {
   const [spin] = useState(createSpin)
   const [draw] = useState(createDraw)
@@ -182,30 +185,36 @@ export function Spinner({
   const isLabelMissing = label == null
 
   if (isLabelMissing) {
+    const arcLook = [chosenSize, style]
+
     return (
-      <Animated.View
-        accessibilityLabel="Loading"
-        accessible={true}
-        role="status"
-        style={[chosenSize, style, spinLook]}
-      >
-        {arcs}
-      </Animated.View>
+      <Entrance preset={entrance} style={arcLook}>
+        <Animated.View
+          accessibilityLabel="Loading"
+          accessible={true}
+          role="status"
+          style={[chosenSize, style, spinLook]}
+        >
+          {arcs}
+        </Animated.View>
+      </Entrance>
     )
   }
 
   return (
-    <View
-      accessibilityLabel={label}
-      accessible={true}
-      role="status"
-      style={[looks.beside, style]}
-    >
-      <Animated.View accessible={false} style={[chosenSize, spinLook]}>
-        {arcs}
-      </Animated.View>
+    <Entrance preset={entrance}>
+      <View
+        accessibilityLabel={label}
+        accessible={true}
+        role="status"
+        style={[looks.beside, style]}
+      >
+        <Animated.View accessible={false} style={[chosenSize, spinLook]}>
+          {arcs}
+        </Animated.View>
 
-      <Text style={looks.label}>{label}</Text>
-    </View>
+        <Text style={looks.label}>{label}</Text>
+      </View>
+    </Entrance>
   )
 }

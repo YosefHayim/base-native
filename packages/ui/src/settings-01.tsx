@@ -2,6 +2,7 @@ import { type ReactElement, useState } from 'react'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
 
 import { Button } from './button'
+import { Entrance, type EntrancePreset } from './entrance'
 import {
   Sidebar,
   SidebarContent,
@@ -299,6 +300,7 @@ interface SettingsCopy {
 interface SettingsScreenProps {
   copy: SettingsCopy
   page: SettingsPage
+  entrance?: EntrancePreset
 }
 
 interface PageIntroProps {
@@ -1047,6 +1049,7 @@ function SettingsMain({ copy, page }: SettingsScreenProps): ReactElement {
 export function SettingsScreen({
   copy,
   page,
+  entrance = 'rise',
 }: SettingsScreenProps): ReactElement {
   const currentLinkId = readCurrentLinkId(page)
 
@@ -1061,24 +1064,26 @@ export function SettingsScreen({
   }
 
   return (
-    <SidebarProvider style={looks.screen}>
-      <Sidebar>
-        <SidebarHeader>
-          <Text style={looks.sidebarTitle}>{copy.sidebarTitle}</Text>
-        </SidebarHeader>
+    <Entrance preset={entrance} style={looks.screen}>
+      <SidebarProvider style={looks.screen}>
+        <Sidebar>
+          <SidebarHeader>
+            <Text style={looks.sidebarTitle}>{copy.sidebarTitle}</Text>
+          </SidebarHeader>
 
-        <SidebarContent>
-          <SidebarMenu>{copy.sidebarLinks.map(showSidebarLink)}</SidebarMenu>
-        </SidebarContent>
-      </Sidebar>
+          <SidebarContent>
+            <SidebarMenu>{copy.sidebarLinks.map(showSidebarLink)}</SidebarMenu>
+          </SidebarContent>
+        </Sidebar>
 
-      <SidebarInset style={looks.inset}>
-        <SidebarTrigger />
+        <SidebarInset style={looks.inset}>
+          <SidebarTrigger />
 
-        <View style={looks.main}>
-          <SettingsMain copy={copy} page={page} />
-        </View>
-      </SidebarInset>
-    </SidebarProvider>
+          <View style={looks.main}>
+            <SettingsMain copy={copy} page={page} />
+          </View>
+        </SidebarInset>
+      </SidebarProvider>
+    </Entrance>
   )
 }

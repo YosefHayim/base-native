@@ -2,11 +2,13 @@ import type { ReactNode } from 'react'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
 
+import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
 interface TagProps {
   label: string
   onClose?: () => void
+  entrance?: EntrancePreset
 }
 
 interface TagCloseProps {
@@ -39,23 +41,27 @@ function TagFrame({ children }: { children: ReactNode }) {
   return <View style={looks.tag}>{children}</View>
 }
 
-export function Tag({ label, onClose }: TagProps) {
+export function Tag({ label, onClose, entrance = 'rise' }: TagProps) {
   const closePress = onClose ?? null
   const hasClose = closePress != null
 
   if (hasClose) {
     return (
-      <TagFrame>
-        <Text style={looks.label}>{label}</Text>
-        <TagClose onClose={closePress} />
-      </TagFrame>
+      <Entrance preset={entrance}>
+        <TagFrame>
+          <Text style={looks.label}>{label}</Text>
+          <TagClose onClose={closePress} />
+        </TagFrame>
+      </Entrance>
     )
   }
 
   return (
-    <TagFrame>
-      <Text style={looks.label}>{label}</Text>
-    </TagFrame>
+    <Entrance preset={entrance}>
+      <TagFrame>
+        <Text style={looks.label}>{label}</Text>
+      </TagFrame>
+    </Entrance>
   )
 }
 

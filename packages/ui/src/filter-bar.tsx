@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
 
+import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
 const hairlineWidth = 1
@@ -10,8 +11,17 @@ interface FilterBarSlotProps {
   children: ReactNode
 }
 
-function FilterBarRoot({ children }: FilterBarSlotProps) {
-  return <View style={looks.root}>{children}</View>
+interface FilterBarRootProps {
+  children: ReactNode
+  entrance?: EntrancePreset
+}
+
+function FilterBarRoot({ children, entrance = 'rise' }: FilterBarRootProps) {
+  return (
+    <Entrance preset={entrance} style={looks.root}>
+      <View style={looks.root}>{children}</View>
+    </Entrance>
+  )
 }
 
 function FilterBarContent({ children }: FilterBarSlotProps) {

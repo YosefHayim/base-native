@@ -8,6 +8,7 @@ import {
 } from 'react-native'
 
 import { Button, type ButtonVariant } from './button'
+import { Entrance, type EntrancePreset } from './entrance'
 import {
   halfTurnDegrees,
   nextQuarterTurn,
@@ -70,6 +71,7 @@ interface ImagePickerLabels {
 
 interface ImagePickerProps {
   labels: ImagePickerLabels
+  entrance?: EntrancePreset
 }
 
 interface FillModeButtonProps {
@@ -313,7 +315,7 @@ function ImageAdjustment({
   )
 }
 
-export function ImagePicker({ labels }: ImagePickerProps) {
+export function ImagePicker({ labels, entrance = 'rise' }: ImagePickerProps) {
   const neutralAdjustments = createNeutralAdjustments()
   const [pictureUri, setPictureUri] = useState(labels.sampleUrl)
   const [quarterTurn, setQuarterTurn] = useState<QuarterTurn>(uprightDegrees)
@@ -380,38 +382,40 @@ export function ImagePicker({ labels }: ImagePickerProps) {
   const shownAdjustments = adjustmentOrder.map(showAdjustment)
 
   return (
-    <View style={looks.picker}>
-      <View style={looks.preview}>
-        <Image
-          accessibilityLabel={labels.photoLabel}
-          height={previewSide}
-          resizeMode={resizeMode}
-          source={picture}
-          style={[looks.previewImage, turnLook]}
-          width={previewSide}
-        />
-      </View>
-
-      <Button
-        label={labels.choose}
-        onPress={handleChoosePress}
-        variant="outline"
-      />
-
-      <View style={looks.controls}>
-        {fillModeButtons}
+    <Entrance preset={entrance} style={looks.picker}>
+      <View style={looks.picker}>
+        <View style={looks.preview}>
+          <Image
+            accessibilityLabel={labels.photoLabel}
+            height={previewSide}
+            resizeMode={resizeMode}
+            source={picture}
+            style={[looks.previewImage, turnLook]}
+            width={previewSide}
+          />
+        </View>
 
         <Button
-          label={labels.rotate}
-          onPress={handleRotatePress}
-          size="small"
+          label={labels.choose}
+          onPress={handleChoosePress}
           variant="outline"
         />
 
-        <Text style={looks.degrees}>{degreeText}</Text>
-      </View>
+        <View style={looks.controls}>
+          {fillModeButtons}
 
-      <View style={looks.adjustments}>{shownAdjustments}</View>
-    </View>
+          <Button
+            label={labels.rotate}
+            onPress={handleRotatePress}
+            size="small"
+            variant="outline"
+          />
+
+          <Text style={looks.degrees}>{degreeText}</Text>
+        </View>
+
+        <View style={looks.adjustments}>{shownAdjustments}</View>
+      </View>
+    </Entrance>
   )
 }

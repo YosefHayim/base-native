@@ -18,6 +18,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 
+import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
 export function isTriggerSelected(
@@ -638,6 +639,7 @@ interface TabsProps {
   defaultValue?: string
   onValueChange?: (selected: string) => void
   orientation?: TabsOrientation
+  entrance?: EntrancePreset
 }
 
 export function Tabs({
@@ -647,6 +649,7 @@ export function Tabs({
   defaultValue,
   onValueChange,
   orientation = 'horizontal',
+  entrance = 'rise',
 }: TabsProps) {
   const startingTab = readStartingTab(defaultValue)
   const [keptTab, setKeptTab] = useState(startingTab)
@@ -679,9 +682,11 @@ export function Tabs({
   }
 
   return (
-    <TabsSelection.Provider value={shared}>
-      <View style={tabsLook}>{children}</View>
-    </TabsSelection.Provider>
+    <Entrance preset={entrance}>
+      <TabsSelection.Provider value={shared}>
+        <View style={tabsLook}>{children}</View>
+      </TabsSelection.Provider>
+    </Entrance>
   )
 }
 

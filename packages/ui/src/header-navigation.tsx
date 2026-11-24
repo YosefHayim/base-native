@@ -9,6 +9,7 @@ import {
 } from 'react-native'
 
 import { Button, type ButtonVariant } from './button'
+import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
 interface HeaderNavigationLink {
@@ -27,6 +28,7 @@ interface HeaderNavigationProps {
   productName: string
   secondaryAction: string
   tier: HeaderNavigationTier
+  entrance?: EntrancePreset
 }
 
 interface HeaderNavigationAction {
@@ -434,6 +436,7 @@ export function HeaderNavigation({
   productName,
   secondaryAction,
   tier,
+  entrance = 'rise',
 }: HeaderNavigationProps) {
   const firstLinkName = readFirstLinkName(links)
 
@@ -481,45 +484,47 @@ export function HeaderNavigation({
   }
 
   return (
-    <View style={looks.header}>
-      <View style={looks.bar}>
-        <View style={looks.brand}>
-          <Text style={looks.productName}>{productName}</Text>
+    <Entrance preset={entrance} style={looks.header}>
+      <View style={looks.header}>
+        <View style={looks.bar}>
+          <View style={looks.brand}>
+            <Text style={looks.productName}>{productName}</Text>
 
-          <Text
-            accessibilityLabel={currentCaption}
-            accessibilityLiveRegion="polite"
-            style={looks.currentCaption}
-          >
-            {currentName}
-          </Text>
+            <Text
+              accessibilityLabel={currentCaption}
+              accessibilityLiveRegion="polite"
+              style={looks.currentCaption}
+            >
+              {currentName}
+            </Text>
+          </View>
+
+          <View style={looks.links}>{links.map(showLink)}</View>
+
+          <HeaderNavigationActions
+            menuLabel={menuLabel}
+            onOpenMenu={openMenu}
+            primaryAction={primaryAction}
+            secondaryAction={secondaryAction}
+          />
         </View>
 
-        <View style={looks.links}>{links.map(showLink)}</View>
+        <HeaderNavigationSecondTier
+          onPick={pickSublink}
+          shownSublinkName={shownSublinkName}
+          sublinks={currentLink.sublinks}
+          tier={tier}
+        />
 
-        <HeaderNavigationActions
-          menuLabel={menuLabel}
-          onOpenMenu={openMenu}
-          primaryAction={primaryAction}
-          secondaryAction={secondaryAction}
+        <HeaderNavigationMenu
+          closeMenuLabel={closeMenuLabel}
+          currentName={currentName}
+          isOpen={isMenuOpen}
+          links={links}
+          onDismiss={closeMenu}
+          onPick={pickLink}
         />
       </View>
-
-      <HeaderNavigationSecondTier
-        onPick={pickSublink}
-        shownSublinkName={shownSublinkName}
-        sublinks={currentLink.sublinks}
-        tier={tier}
-      />
-
-      <HeaderNavigationMenu
-        closeMenuLabel={closeMenuLabel}
-        currentName={currentName}
-        isOpen={isMenuOpen}
-        links={links}
-        onDismiss={closeMenu}
-        onPick={pickLink}
-      />
-    </View>
+    </Entrance>
   )
 }

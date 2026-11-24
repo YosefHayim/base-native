@@ -9,6 +9,7 @@ import {
 } from 'react'
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 
+import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 import { Toggle } from './toggle'
 
@@ -546,6 +547,7 @@ interface ToggleGroupSharedProps {
   spacing?: number
   style?: StyleProp<ViewStyle>
   variant?: ToggleVariant
+  entrance?: EntrancePreset
 }
 
 interface ToggleGroupSingleProps extends ToggleGroupSharedProps {
@@ -565,6 +567,8 @@ interface ToggleGroupMultipleProps extends ToggleGroupSharedProps {
 type ToggleGroupProps = ToggleGroupSingleProps | ToggleGroupMultipleProps
 
 export function ToggleGroup(groupProps: ToggleGroupProps) {
+  const entrance = groupProps.entrance ?? 'rise'
+
   function createStoredKeys() {
     return readInitialKeys(groupProps)
   }
@@ -604,11 +608,13 @@ export function ToggleGroup(groupProps: ToggleGroupProps) {
   const placedChildren = placeChoices(groupProps.children, isJoined)
 
   return (
-    <sharedToggleGroup.Provider value={share}>
-      <View style={[direction, gapLook, groupProps.style]}>
-        {placedChildren}
-      </View>
-    </sharedToggleGroup.Provider>
+    <Entrance preset={entrance}>
+      <sharedToggleGroup.Provider value={share}>
+        <View style={[direction, gapLook, groupProps.style]}>
+          {placedChildren}
+        </View>
+      </sharedToggleGroup.Provider>
+    </Entrance>
   )
 }
 

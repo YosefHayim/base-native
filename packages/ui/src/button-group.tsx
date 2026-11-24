@@ -7,6 +7,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 
+import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
 const RULE_THICKNESS = 1
@@ -17,6 +18,7 @@ interface ButtonGroupProps {
   children: ReactNode
   orientation?: ButtonGroupOrientation
   style?: StyleProp<ViewStyle>
+  entrance?: EntrancePreset
 }
 
 interface ButtonGroupTextProps {
@@ -114,10 +116,15 @@ export function ButtonGroup({
   children,
   orientation = 'horizontal',
   style,
+  entrance = 'rise',
 }: ButtonGroupProps) {
   const chosenDirection = pickButtonGroupDirection(orientation)
 
-  return <View style={[chosenDirection, style]}>{children}</View>
+  return (
+    <Entrance preset={entrance}>
+      <View style={[chosenDirection, style]}>{children}</View>
+    </Entrance>
+  )
 }
 
 export function ButtonGroupText({ children, style }: ButtonGroupTextProps) {

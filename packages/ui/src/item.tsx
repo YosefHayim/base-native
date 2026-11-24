@@ -8,6 +8,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 
+import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
 const RULE_THICKNESS = 1
@@ -170,6 +171,7 @@ interface ItemProps {
   variant?: ItemVariant
   size?: ItemSize
   style?: StyleProp<ViewStyle>
+  entrance?: EntrancePreset
 }
 
 export function Item({
@@ -177,12 +179,15 @@ export function Item({
   variant = 'default',
   size = 'default',
   style,
+  entrance = 'rise',
 }: ItemProps) {
   const chosenLook = pickRowLook(variant)
   const chosenSize = pickRowSize(size)
 
   return (
-    <View style={[looks.row, chosenLook, chosenSize, style]}>{children}</View>
+    <Entrance preset={entrance}>
+      <View style={[looks.row, chosenLook, chosenSize, style]}>{children}</View>
+    </Entrance>
   )
 }
 

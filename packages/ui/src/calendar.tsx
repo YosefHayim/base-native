@@ -9,6 +9,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 
+import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
 const WEEK_LENGTH = 7
@@ -1328,6 +1329,7 @@ interface CalendarBaseProps {
   buttonVariant?: CalendarButtonVariant
   showToday?: boolean
   style?: StyleProp<ViewStyle>
+  entrance?: EntrancePreset
 }
 
 interface CalendarSingleProps extends CalendarBaseProps {
@@ -1345,6 +1347,7 @@ interface CalendarRangeProps extends CalendarBaseProps {
 type CalendarProps = CalendarSingleProps | CalendarRangeProps
 
 export function Calendar(props: CalendarProps) {
+  const entrance = props.entrance ?? 'rise'
   const buttonVariant = readButtonVariant(props.buttonVariant)
   const captionLayout = readCaptionLayout(props.captionLayout)
   const showOutsideDays = readShowOutsideDays(props.showOutsideDays)
@@ -1353,33 +1356,37 @@ export function Calendar(props: CalendarProps) {
 
   if (isRangeMode) {
     return (
-      <CalendarMonth
-        buttonVariant={buttonVariant}
-        captionLayout={captionLayout}
-        mode="range"
-        onSelectDay={null}
-        onSelectSpan={readSpanSelect(props.onSelect)}
-        selectedDay={null}
-        selectedSpan={readSelectedSpan(props.selected)}
-        showOutsideDays={showOutsideDays}
-        showToday={showToday}
-        style={props.style}
-      />
+      <Entrance preset={entrance}>
+        <CalendarMonth
+          buttonVariant={buttonVariant}
+          captionLayout={captionLayout}
+          mode="range"
+          onSelectDay={null}
+          onSelectSpan={readSpanSelect(props.onSelect)}
+          selectedDay={null}
+          selectedSpan={readSelectedSpan(props.selected)}
+          showOutsideDays={showOutsideDays}
+          showToday={showToday}
+          style={props.style}
+        />
+      </Entrance>
     )
   }
 
   return (
-    <CalendarMonth
-      buttonVariant={buttonVariant}
-      captionLayout={captionLayout}
-      mode="single"
-      onSelectDay={readDaySelect(props.onSelect)}
-      onSelectSpan={null}
-      selectedDay={readSelectedDay(props.selected)}
-      selectedSpan={null}
-      showOutsideDays={showOutsideDays}
-      showToday={showToday}
-      style={props.style}
-    />
+    <Entrance preset={entrance}>
+      <CalendarMonth
+        buttonVariant={buttonVariant}
+        captionLayout={captionLayout}
+        mode="single"
+        onSelectDay={readDaySelect(props.onSelect)}
+        onSelectSpan={null}
+        selectedDay={readSelectedDay(props.selected)}
+        selectedSpan={null}
+        showOutsideDays={showOutsideDays}
+        showToday={showToday}
+        style={props.style}
+      />
+    </Entrance>
   )
 }

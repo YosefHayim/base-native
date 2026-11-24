@@ -1,6 +1,7 @@
 import { View } from 'react-native'
 import Svg, { Rect } from 'react-native-svg'
 
+import { Entrance, type EntrancePreset } from './entrance'
 import { readQrModules } from './qr-code-logic'
 import { theme } from './theme'
 
@@ -25,6 +26,7 @@ function readQrCodeSide(size: QrCodeSize): number {
 interface QrCodeProps {
   text: string
   size?: QrCodeSize
+  entrance?: EntrancePreset
 }
 
 interface QrCell {
@@ -46,7 +48,7 @@ function showQrCell(cell: QrCell) {
   )
 }
 
-export function QrCode({ size = 'm', text }: QrCodeProps) {
+export function QrCode({ size = 'm', text, entrance = 'rise' }: QrCodeProps) {
   const side = readQrCodeSide(size)
   const modules = readQrModules(text)
   const quietModules = 4
@@ -76,21 +78,23 @@ export function QrCode({ size = 'm', text }: QrCodeProps) {
     }
   }
 
+  const codeLook = {
+    backgroundColor: theme.background,
+    height: side,
+    width: side,
+  }
+
   return (
-    <View
-      style={{
-        backgroundColor: theme.background,
-        height: side,
-        width: side,
-      }}
-    >
-      <Svg
-        height={side}
-        viewBox={`0 0 ${drawnModules} ${drawnModules}`}
-        width={side}
-      >
-        {cells.map(showQrCell)}
-      </Svg>
-    </View>
+    <Entrance preset={entrance} style={codeLook}>
+      <View style={codeLook}>
+        <Svg
+          height={side}
+          viewBox={`0 0 ${drawnModules} ${drawnModules}`}
+          width={side}
+        >
+          {cells.map(showQrCell)}
+        </Svg>
+      </View>
+    </Entrance>
   )
 }

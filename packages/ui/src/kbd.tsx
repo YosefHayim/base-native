@@ -7,6 +7,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 
+import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
 const KEYCAP_MIN_SIZE = 20
@@ -14,6 +15,7 @@ const KEYCAP_MIN_SIZE = 20
 interface KbdProps {
   children: ReactNode
   style?: StyleProp<ViewStyle>
+  entrance?: EntrancePreset
 }
 
 interface KbdGroupProps {
@@ -58,11 +60,13 @@ function KbdLabel({ children }: KbdProps) {
   return <>{children}</>
 }
 
-export function Kbd({ children, style }: KbdProps) {
+export function Kbd({ children, style, entrance = 'rise' }: KbdProps) {
   return (
-    <View style={[looks.keycap, style]}>
-      <KbdLabel>{children}</KbdLabel>
-    </View>
+    <Entrance preset={entrance}>
+      <View style={[looks.keycap, style]}>
+        <KbdLabel>{children}</KbdLabel>
+      </View>
+    </Entrance>
   )
 }
 

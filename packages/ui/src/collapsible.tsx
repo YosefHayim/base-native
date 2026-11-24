@@ -7,6 +7,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 
+import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
 interface CollapsibleOpen {
@@ -75,6 +76,7 @@ interface CollapsibleProps {
   disabled?: boolean
   children: ReactNode
   style?: StyleProp<ViewStyle>
+  entrance?: EntrancePreset
 }
 
 export function Collapsible({
@@ -84,6 +86,7 @@ export function Collapsible({
   disabled = false,
   children,
   style,
+  entrance = 'rise',
 }: CollapsibleProps) {
   const [storedOpen, setStoredOpen] = useState(defaultOpen)
   const isOpen = readOpenFlag(open, storedOpen)
@@ -117,9 +120,11 @@ export function Collapsible({
   }
 
   return (
-    <sharedCollapsibleOpen.Provider value={openFlags}>
-      <View style={[looks.root, style]}>{children}</View>
-    </sharedCollapsibleOpen.Provider>
+    <Entrance preset={entrance}>
+      <sharedCollapsibleOpen.Provider value={openFlags}>
+        <View style={[looks.root, style]}>{children}</View>
+      </sharedCollapsibleOpen.Provider>
+    </Entrance>
   )
 }
 

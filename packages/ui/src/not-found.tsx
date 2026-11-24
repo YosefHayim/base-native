@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 
 import { Button } from './button'
+import { Entrance, type EntrancePreset } from './entrance'
 import { TextField } from './text-field'
 import { theme } from './theme'
 
@@ -17,6 +18,7 @@ interface NotFoundProps {
   searchLabel: string
   searchPlaceholder: string
   searchButtonLabel: string
+  entrance?: EntrancePreset
 }
 
 interface NotFoundActionsProps {
@@ -36,6 +38,11 @@ interface NotFoundSearchProps {
 }
 
 const looks = StyleSheet.create({
+  frame: {
+    alignSelf: 'center',
+    maxWidth: theme.dialogMaxWidth,
+    width: '100%',
+  },
   screen: {
     alignSelf: 'center',
     alignItems: 'center',
@@ -159,6 +166,7 @@ export function NotFound({
   searchLabel,
   searchPlaceholder,
   searchButtonLabel,
+  entrance = 'rise',
 }: NotFoundProps) {
   const [isHomeChosen, setIsHomeChosen] = useState(false)
   const [typedQuery, setTypedQuery] = useState('')
@@ -189,16 +197,18 @@ export function NotFound({
   const homeNoteBlock = showHomeNote(isHomeChosen, homeNote)
 
   return (
-    <View style={looks.screen}>
-      {codeBlock}
+    <Entrance preset={entrance} style={looks.frame}>
+      <View style={looks.screen}>
+        {codeBlock}
 
-      <Text style={looks.message}>{message}</Text>
+        <Text style={looks.message}>{message}</Text>
 
-      {actions}
+        {actions}
 
-      {searchBlock}
+        {searchBlock}
 
-      {homeNoteBlock}
-    </View>
+        {homeNoteBlock}
+      </View>
+    </Entrance>
   )
 }

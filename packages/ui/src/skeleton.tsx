@@ -6,6 +6,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 
+import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
 const PULSE_HALF_MILLISECONDS = 1000
@@ -21,9 +22,14 @@ const looks = StyleSheet.create({
 interface SkeletonProps {
   children?: ReactNode
   style?: StyleProp<ViewStyle>
+  entrance?: EntrancePreset
 }
 
-export function Skeleton({ children, style }: SkeletonProps) {
+export function Skeleton({
+  children,
+  style,
+  entrance = 'rise',
+}: SkeletonProps) {
   function createOpacity() {
     return new Animated.Value(PULSE_FULL_OPACITY)
   }
@@ -63,8 +69,10 @@ export function Skeleton({ children, style }: SkeletonProps) {
   const pulseLook = { opacity }
 
   return (
-    <Animated.View style={[looks.plate, style, pulseLook]}>
-      {children}
-    </Animated.View>
+    <Entrance preset={entrance}>
+      <Animated.View style={[looks.plate, style, pulseLook]}>
+        {children}
+      </Animated.View>
+    </Entrance>
   )
 }

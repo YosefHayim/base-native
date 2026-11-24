@@ -7,6 +7,7 @@ import {
 } from 'react-native'
 import Svg, { Circle } from 'react-native-svg'
 
+import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
 export type ActivityGaugeSize = 'extraSmall' | 'small' | 'medium' | 'large'
@@ -23,6 +24,7 @@ interface ActivityGaugeProps {
   style?: StyleProp<ViewStyle>
   subtitle: string
   title: string
+  entrance?: EntrancePreset
 }
 
 interface RingRadius {
@@ -374,6 +376,7 @@ export function ActivityGauge({
   style,
   subtitle,
   title,
+  entrance = 'rise',
 }: ActivityGaugeProps) {
   const side = readGaugeSide(size)
   const stroke = readRingStroke(size)
@@ -415,27 +418,29 @@ export function ActivityGauge({
   const subtitleLook = { maxWidth: centerWidth }
 
   return (
-    <View
-      accessibilityLabel={gaugeLabel}
-      accessible={true}
-      style={[looks.gauge, frameLook, style]}
-    >
-      <View style={looks.ringBox}>
-        <Svg height={side} width={side}>
-          {drawnRings.map(showTrack)}
-          {drawnRings.map(showArc)}
-        </Svg>
+    <Entrance preset={entrance} style={frameLook}>
+      <View
+        accessibilityLabel={gaugeLabel}
+        accessible={true}
+        style={[looks.gauge, frameLook, style]}
+      >
+        <View style={looks.ringBox}>
+          <Svg height={side} width={side}>
+            {drawnRings.map(showTrack)}
+            {drawnRings.map(showArc)}
+          </Svg>
 
-        <View
-          pointerEvents="none"
-          style={[StyleSheet.absoluteFill, looks.center]}
-        >
-          <Text style={[looks.title, titleLook]}>{title}</Text>
-          <Text style={[looks.subtitle, subtitleLook]}>{subtitle}</Text>
+          <View
+            pointerEvents="none"
+            style={[StyleSheet.absoluteFill, looks.center]}
+          >
+            <Text style={[looks.title, titleLook]}>{title}</Text>
+            <Text style={[looks.subtitle, subtitleLook]}>{subtitle}</Text>
+          </View>
         </View>
-      </View>
 
-      <View style={looks.legend}>{drawnRings.map(showLegendRow)}</View>
-    </View>
+        <View style={looks.legend}>{drawnRings.map(showLegendRow)}</View>
+      </View>
+    </Entrance>
   )
 }

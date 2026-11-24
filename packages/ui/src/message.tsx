@@ -16,6 +16,7 @@ import {
 } from 'react-native'
 
 import { Button } from './button'
+import { Entrance, type EntrancePreset } from './entrance'
 import { TextField } from './text-field'
 import { theme } from './theme'
 
@@ -217,18 +218,25 @@ interface MessageProps {
   children: ReactNode
   align?: MessageAlign
   style?: StyleProp<ViewStyle>
+  entrance?: EntrancePreset
 }
 
-export function Message({ children, align = 'start', style }: MessageProps) {
+export function Message({
+  children,
+  align = 'start',
+  style,
+  entrance = 'rise',
+}: MessageProps) {
   const chosenPlacement = pickMessagePlacement(align)
   const share = { align }
+  const messageStyle = [looks.message, chosenPlacement.direction, style]
 
   return (
-    <sharedMessageAlign.Provider value={share}>
-      <View style={[looks.message, chosenPlacement.direction, style]}>
-        {children}
-      </View>
-    </sharedMessageAlign.Provider>
+    <Entrance preset={entrance} style={looks.message}>
+      <sharedMessageAlign.Provider value={share}>
+        <View style={messageStyle}>{children}</View>
+      </sharedMessageAlign.Provider>
+    </Entrance>
   )
 }
 

@@ -20,6 +20,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 
+import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
 const FULL_PERCENT = 100
@@ -897,12 +898,14 @@ interface ResizablePanelGroupProps {
   children: ReactNode
   orientation?: ResizableOrientation
   style?: StyleProp<ViewStyle>
+  entrance?: EntrancePreset
 }
 
 export function ResizablePanelGroup({
   children,
   orientation = 'horizontal',
   style,
+  entrance = 'rise',
 }: ResizablePanelGroupProps) {
   const placements = listChildPlacements(children)
   const handleCount = countHandles(placements)
@@ -956,14 +959,16 @@ export function ResizablePanelGroup({
   }
 
   return (
-    <SharedResizable.Provider value={shared}>
-      <View
-        onLayout={rememberGroupLayout}
-        style={[looks.group, groupLook, style]}
-      >
-        {placements.map(showPlacement)}
-      </View>
-    </SharedResizable.Provider>
+    <Entrance preset={entrance} style={[looks.group, groupLook, style]}>
+      <SharedResizable.Provider value={shared}>
+        <View
+          onLayout={rememberGroupLayout}
+          style={[looks.group, groupLook, style]}
+        >
+          {placements.map(showPlacement)}
+        </View>
+      </SharedResizable.Provider>
+    </Entrance>
   )
 }
 

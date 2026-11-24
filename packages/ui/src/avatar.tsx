@@ -10,6 +10,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 
+import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
 type AvatarSize = 'default' | 'sm' | 'lg'
@@ -33,6 +34,7 @@ interface AvatarProps {
   children: ReactNode
   style?: StyleProp<ViewStyle>
   size?: AvatarSize
+  entrance?: EntrancePreset
 }
 
 interface AvatarImageProps {
@@ -290,15 +292,22 @@ function LabeledPicture({
   )
 }
 
-export function Avatar({ children, style, size = 'default' }: AvatarProps) {
+export function Avatar({
+  children,
+  style,
+  size = 'default',
+  entrance = 'rise',
+}: AvatarProps) {
   const chosenSize = pickAvatarPlate(size)
   const avatarLook = joinViewLook([looks.avatar, chosenSize], style)
 
   return (
-    <View style={avatarLook}>
-      {children}
-      <View style={looks.ring} />
-    </View>
+    <Entrance preset={entrance} style={[looks.avatar, chosenSize]}>
+      <View style={avatarLook}>
+        {children}
+        <View style={looks.ring} />
+      </View>
+    </Entrance>
   )
 }
 

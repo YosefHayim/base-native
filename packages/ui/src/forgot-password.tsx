@@ -2,6 +2,7 @@ import { type ReactElement, type ReactNode, useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 
 import { Button } from './button'
+import { Entrance, type EntrancePreset } from './entrance'
 import { TextField } from './text-field'
 import { theme } from './theme'
 
@@ -68,6 +69,7 @@ interface ForgotPasswordLabels {
 interface ForgotPasswordProps {
   labels: ForgotPasswordLabels
   step: ForgotPasswordStep
+  entrance?: EntrancePreset
 }
 
 interface ForgotPasswordStepProps {
@@ -239,18 +241,35 @@ function PasswordSaved({ labels }: ForgotPasswordStepProps) {
 export function ForgotPassword({
   labels,
   step,
+  entrance = 'rise',
 }: ForgotPasswordProps): ReactElement {
   switch (step) {
     case 'askEmail':
-      return <AskEmail labels={labels} />
+      return (
+        <Entrance preset={entrance}>
+          <AskEmail labels={labels} />
+        </Entrance>
+      )
 
     case 'checkInbox':
-      return <CheckInbox labels={labels} />
+      return (
+        <Entrance preset={entrance}>
+          <CheckInbox labels={labels} />
+        </Entrance>
+      )
 
     case 'setPassword':
-      return <SetPassword labels={labels} />
+      return (
+        <Entrance preset={entrance}>
+          <SetPassword labels={labels} />
+        </Entrance>
+      )
 
     case 'success':
-      return <PasswordSaved labels={labels} />
+      return (
+        <Entrance preset={entrance}>
+          <PasswordSaved labels={labels} />
+        </Entrance>
+      )
   }
 }
