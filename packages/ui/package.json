@@ -42,6 +42,7 @@
     "./item": "./src/item.tsx",
     "./context-menu": "./src/context-menu.tsx",
     "./button-group": "./src/button-group.tsx",
+    "./input-otp": "./src/input-otp.tsx",
     "./theme": "./src/theme.ts"
   },
   "peerDependencies": {
