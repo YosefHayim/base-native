@@ -36,6 +36,7 @@
     "./slider": "./src/slider.tsx",
     "./tooltip": "./src/tooltip.tsx",
     "./hover-card": "./src/hover-card.tsx",
+    "./item": "./src/item.tsx",
     "./theme": "./src/theme.ts"
   },
   "peerDependencies": {
