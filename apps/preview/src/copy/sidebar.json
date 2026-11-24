@@ -1,0 +1,8 @@
+{
+  "title": "Sidebar",
+  "description": "A column of pages beside the screen. The trigger collapses it, and on a phone it opens over the page.",
+  "header": "Workspace",
+  "firstPage": "Inbox",
+  "secondPage": "Reports",
+  "pageTitle": "Inbox"
+}
