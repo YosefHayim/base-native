@@ -1,15 +1,14 @@
 import en from '../en.json'
 
+import {
+  catalogueEntries,
+  type CatalogueEntry,
+  type CatalogueHref,
+  type CatalogueLiveEntry,
+} from './catalogue'
+
 export interface DocsLink {
-  href:
-    | '/'
-    | '/components'
-    | '/benchmark'
-    | '/components/button'
-    | '/components/text-field'
-    | '/components/switch'
-    | '/components/dialog'
-    | '/components/skeleton'
+  href: '/' | '/components' | '/benchmark' | CatalogueHref
   label: string
 }
 
@@ -17,6 +16,23 @@ export interface DocsGroup {
   title: string
   links: DocsLink[]
 }
+
+function isLiveEntry(entry: CatalogueEntry): entry is CatalogueLiveEntry {
+  const isLive = entry.kind == 'live'
+
+  return isLive
+}
+
+function createComponentLink(entry: CatalogueLiveEntry): DocsLink {
+  return {
+    href: entry.href,
+    label: entry.name,
+  }
+}
+
+const liveEntries = catalogueEntries.filter(isLiveEntry)
+
+const componentLinks = liveEntries.map(createComponentLink)
 
 export const docsGroups: DocsGroup[] = [
   {
@@ -29,12 +45,6 @@ export const docsGroups: DocsGroup[] = [
   },
   {
     title: en.componentsGroup,
-    links: [
-      { href: '/components/button', label: en.buttonLink },
-      { href: '/components/text-field', label: en.textFieldLink },
-      { href: '/components/switch', label: en.switchLink },
-      { href: '/components/dialog', label: en.dialogLink },
-      { href: '/components/skeleton', label: en.skeletonLink },
-    ],
+    links: componentLinks,
   },
 ]
