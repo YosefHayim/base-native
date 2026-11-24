@@ -27,6 +27,7 @@
     "./radio-group": "./src/radio-group.tsx",
     "./collapsible": "./src/collapsible.tsx",
     "./aspect-ratio": "./src/aspect-ratio.tsx",
+    "./sheet": "./src/sheet.tsx",
     "./pagination": "./src/pagination.tsx",
     "./toggle": "./src/toggle.tsx",
     "./theme": "./src/theme.ts"
