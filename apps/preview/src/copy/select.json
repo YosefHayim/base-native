@@ -5,5 +5,15 @@
   "groupLabel": "Fruit",
   "apple": "Apple",
   "orange": "Orange",
-  "banana": "Banana"
+  "banana": "Banana",
+  "grape": "Grape",
+  "mango": "Mango",
+  "peach": "Peach",
+  "pear": "Pear",
+  "plum": "Plum",
+  "kiwi": "Kiwi",
+  "melon": "Melon",
+  "itemAligned": "Item aligned",
+  "popper": "Popper",
+  "longList": "Long list"
 }

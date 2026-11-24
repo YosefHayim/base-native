@@ -1,6 +1,5 @@
 {
   "title": "Skeleton",
   "description": "A pulsing placeholder shown while content is still loading.",
-  "shortBar": "Short bar",
-  "tallBlock": "Taller block"
+  "placeholder": "Placeholder"
 }

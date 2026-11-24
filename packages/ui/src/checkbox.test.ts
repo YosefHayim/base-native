@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 
-import { pickCheckboxMark, pickNextChecked } from './checkbox-logic'
+import { pickCheckboxMark, pickNextChecked } from './checkbox'
 
 function returnsEmptyWhenUnchecked() {
   const mark = pickCheckboxMark(false)

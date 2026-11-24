@@ -8,6 +8,7 @@ import {
   useState,
 } from 'react'
 import {
+  Animated,
   type HostInstance,
   type LayoutChangeEvent,
   Pressable,
@@ -20,6 +21,34 @@ import {
 } from 'react-native'
 
 import { theme } from './theme'
+
+const ENTRANCE_MILLISECONDS = 200
+
+function createHiddenOpacity() {
+  return new Animated.Value(0)
+}
+
+function createEntranceSlide() {
+  const entranceSlideDistance = 8
+
+  return new Animated.Value(entranceSlideDistance)
+}
+
+function playEntrance(opacity: Animated.Value, slide: Animated.Value) {
+  const fade = Animated.timing(opacity, {
+    toValue: 1,
+    duration: ENTRANCE_MILLISECONDS,
+    useNativeDriver: true,
+  })
+
+  const rise = Animated.timing(slide, {
+    toValue: 0,
+    duration: ENTRANCE_MILLISECONDS,
+    useNativeDriver: true,
+  })
+
+  Animated.parallel([fade, rise]).start()
+}
 
 export type HoverCardAlign = 'center' | 'start' | 'end'
 
@@ -666,6 +695,45 @@ export function HoverCardTrigger({ children, style }: HoverCardTriggerProps) {
   )
 }
 
+interface HoverCardOpenCardProps {
+  children: ReactNode
+  onLayout: (layoutEvent: LayoutChangeEvent) => void
+  onPointerEnter: () => void
+  onPointerLeave: () => void
+  style: StyleProp<ViewStyle>
+}
+
+function HoverCardOpenCard({
+  children,
+  onLayout,
+  onPointerEnter,
+  onPointerLeave,
+  style,
+}: HoverCardOpenCardProps) {
+  const [opacity] = useState(createHiddenOpacity)
+  const [slide] = useState(createEntranceSlide)
+
+  useEffect(
+    function fadeCardIn() {
+      playEntrance(opacity, slide)
+    },
+    [opacity, slide],
+  )
+
+  const entranceLook = { opacity, transform: [{ translateY: slide }] }
+
+  return (
+    <Animated.View
+      onLayout={onLayout}
+      onPointerEnter={onPointerEnter}
+      onPointerLeave={onPointerLeave}
+      style={[style, entranceLook]}
+    >
+      {children}
+    </Animated.View>
+  )
+}
+
 interface HoverCardContentProps {
   children: ReactNode
   align?: HoverCardAlign
@@ -727,13 +795,13 @@ export function HoverCardContent({
   const cardLook = pickCardLook(placedLook, style)
 
   return (
-    <View
+    <HoverCardOpenCard
       onLayout={handleCardLayoutEvent}
       onPointerEnter={handlePointerEnterEvent}
       onPointerLeave={handlePointerLeaveEvent}
       style={cardLook}
     >
       {children}
-    </View>
+    </HoverCardOpenCard>
   )
 }

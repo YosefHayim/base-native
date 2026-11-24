@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 
-import { clampThumb, readSliderThumbs } from './slider-logic'
+import { clampThumb, readSliderThumbs } from './slider'
 
 function returnsThePassedThumbs() {
   const thumbs = readSliderThumbs([25], [0, 100], 0, 100)

@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 
-import { isTriggerSelected } from './tabs-logic'
+import { isTriggerSelected } from './tabs'
 
 const ACCOUNT_TAB = 'account'
 

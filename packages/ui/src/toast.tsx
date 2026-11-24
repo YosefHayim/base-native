@@ -7,6 +7,7 @@ import {
   useState,
 } from 'react'
 import {
+  Animated,
   Pressable,
   type StyleProp,
   StyleSheet,
@@ -18,7 +19,34 @@ import {
 
 import { theme } from './theme'
 
+const ENTRANCE_MILLISECONDS = 200
 const TOAST_BORDER_WIDTH = 1
+
+function createHiddenOpacity() {
+  return new Animated.Value(0)
+}
+
+function createEntranceSlide() {
+  const entranceSlideDistance = 8
+
+  return new Animated.Value(entranceSlideDistance)
+}
+
+function playEntrance(opacity: Animated.Value, slide: Animated.Value) {
+  const fade = Animated.timing(opacity, {
+    toValue: 1,
+    duration: ENTRANCE_MILLISECONDS,
+    useNativeDriver: true,
+  })
+
+  const rise = Animated.timing(slide, {
+    toValue: 0,
+    duration: ENTRANCE_MILLISECONDS,
+    useNativeDriver: true,
+  })
+
+  Animated.parallel([fade, rise]).start()
+}
 
 type ToastVariant = 'default' | 'destructive'
 
@@ -401,8 +429,19 @@ export function Toast({
   toastId,
   variant = 'default',
 }: ToastProps) {
+  const [opacity] = useState(createHiddenOpacity)
+  const [slide] = useState(createEntranceSlide)
+
+  useEffect(
+    function fadeCardIn() {
+      playEntrance(opacity, slide)
+    },
+    [opacity, slide],
+  )
+
   const chosenLook = pickToastLook(variant)
   const plateLook = [looks.plate, chosenLook.plate, style]
+  const entranceLook = { opacity, transform: [{ translateY: slide }] }
 
   const share: ToastShare = {
     toastId: toastId ?? null,
@@ -411,9 +450,13 @@ export function Toast({
 
   return (
     <sharedToast.Provider value={share}>
-      <View accessibilityRole="alert" pointerEvents="auto" style={plateLook}>
+      <Animated.View
+        accessibilityRole="alert"
+        pointerEvents="auto"
+        style={[plateLook, entranceLook]}
+      >
         {children}
-      </View>
+      </Animated.View>
     </sharedToast.Provider>
   )
 }

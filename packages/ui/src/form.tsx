@@ -35,6 +35,18 @@ const looks = StyleSheet.create({
     fontSize: theme.labelSize,
     fontWeight: '500',
   },
+  labelRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: theme.captionGap,
+    width: FULL_WIDTH,
+  },
+  labelError: {
+    color: theme.destructive,
+    flexShrink: 1,
+    fontSize: theme.labelSize,
+  },
   description: {
     color: theme.mutedForeground,
     fontSize: theme.labelSize,
@@ -99,7 +111,26 @@ interface FormLabelProps {
 }
 
 export function FormLabel({ children, style }: FormLabelProps) {
-  return <Text style={[looks.label, style]}>{children}</Text>
+  const fieldShare = useFormField()
+
+  const isErrorMissing = fieldShare.error == null
+
+  if (isErrorMissing) {
+    return (
+      <View style={looks.labelRow}>
+        <Text style={[looks.label, style]}>{children}</Text>
+      </View>
+    )
+  }
+
+  return (
+    <View style={looks.labelRow}>
+      <Text style={[looks.label, style]}>{children}</Text>
+      <Text accessibilityRole="alert" style={looks.labelError}>
+        {fieldShare.error}
+      </Text>
+    </View>
+  )
 }
 
 interface FormControlProps {

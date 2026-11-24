@@ -1,12 +1,15 @@
 import {
   createContext,
   type ReactNode,
+  type RefObject,
   useContext,
   useEffect,
+  useLayoutEffect,
   useRef,
   useState,
 } from 'react'
 import {
+  Animated,
   type LayoutChangeEvent,
   Modal,
   type NativeScrollEvent,
@@ -47,29 +50,39 @@ interface TriggerFrame {
 }
 
 type ListScroller = (distance: number) => void
+type ScrollEdge = 'up' | 'down'
 
 interface SelectShared {
   changeOpen: (nextOpen: boolean) => void
   chooseOption: (choice: string, label: string | null) => void
+  claimScrollEdge: (edge: ScrollEdge) => void
+  isDownClaimed: boolean
   isOpen: boolean
   isSelectDisabled: boolean
+  isUpClaimed: boolean
+  releaseScrollEdge: (edge: ScrollEdge) => void
   rememberLabel: (choice: string, label: string) => void
   rememberListScroller: (scroller: ListScroller) => void
+  rememberSelectedOffset: (offset: number) => void
   rememberTriggerFrame: (frame: TriggerFrame) => void
   scrollList: (distance: number) => void
   selectedChoice: string | null
   selectedLabel: string | null
+  selectedOffset: number | null
   triggerFrame: TriggerFrame | null
 }
 
 // A missing parent is a bug, so the parts throw instead of guessing a flag.
 const sharedSelect = createContext<SelectShared | null>(null)
+const sharedSelectList =
+  createContext<RefObject<ScrollViewInstance | null> | null>(null)
 
 interface ListPlacement {
   align: SelectAlign
   frame: TriggerFrame | null
   measuredCardWidth: number | null
   position: SelectPosition
+  selectedOffset: number | null
 }
 
 const looks = StyleSheet.create({
@@ -125,8 +138,10 @@ const looks = StyleSheet.create({
     borderWidth: HAIRLINE_WIDTH,
     borderColor: theme.border,
     borderRadius: theme.radiusMedium,
-    maxHeight: listMaxHeight,
     padding: theme.captionGap,
+  },
+  scroller: {
+    maxHeight: listMaxHeight,
   },
   groupLabel: {
     color: theme.mutedForeground,
@@ -135,10 +150,14 @@ const looks = StyleSheet.create({
   choice: {
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'space-between',
     gap: theme.actionGap,
     minHeight: theme.controlHeightSmall,
     paddingHorizontal: theme.actionGap,
+  },
+  markSlot: {
+    alignItems: 'center',
+    flexShrink: 0,
+    width: theme.labelSize,
   },
   choiceWords: {
     color: theme.foreground,
@@ -344,6 +363,73 @@ function readPopperWidth(
   }
 }
 
+export function readPopperTop(frameTop: number, frameHeight: number): number {
+  const popperGap = 4
+
+  return frameTop + frameHeight + popperGap
+}
+
+export function readItemAlignedTop(
+  frameTop: number,
+  selectedOffset: number | null,
+): number {
+  const isNothingSelected = selectedOffset == null
+
+  if (isNothingSelected) {
+    return frameTop
+  }
+
+  return frameTop - selectedOffset
+}
+
+function readListTop(
+  position: SelectPosition,
+  frame: TriggerFrame,
+  selectedOffset: number | null,
+): number {
+  switch (position) {
+    case 'item-aligned':
+      return readItemAlignedTop(frame.top, selectedOffset)
+
+    case 'popper':
+      return readPopperTop(frame.top, frame.height)
+  }
+}
+
+export function readListOverflows(
+  contentHeight: number | null,
+  viewportHeight: number | null,
+): boolean {
+  const isContentMissing = contentHeight == null
+
+  if (isContentMissing) {
+    return false
+  }
+
+  const isViewportMissing = viewportHeight == null
+
+  if (isViewportMissing) {
+    return false
+  }
+
+  const isTallerThanViewport = contentHeight > viewportHeight
+
+  return isTallerThanViewport
+}
+
+function readShowScrollButton(
+  isClaimed: boolean,
+  listOverflows: boolean,
+): boolean {
+  const isUnclaimed = isClaimed == false
+
+  if (isUnclaimed) {
+    return false
+  }
+
+  return listOverflows
+}
+
 function placeList(
   alignedLeft: number,
   alignedTop: number,
@@ -378,7 +464,11 @@ function readPlacedList(placement: ListPlacement): ViewStyle | null {
   const cardWidth = readCardWidth(placement.measuredCardWidth, frame)
   const alignedLeft = pickAlignedLeft(placement.align, frame, cardWidth)
   const popperWidth = readPopperWidth(placement.position, frame)
-  const alignedTop = frame.top + frame.height
+  const alignedTop = readListTop(
+    placement.position,
+    frame,
+    placement.selectedOffset,
+  )
 
   return placeList(alignedLeft, alignedTop, popperWidth)
 }
@@ -392,6 +482,17 @@ function useSelectShared(): SelectShared {
   }
 
   return shared
+}
+
+function useSelectListNode(): RefObject<ScrollViewInstance | null> {
+  const listNode = useContext(sharedSelectList)
+  const isMissingList = listNode == null
+
+  if (isMissingList) {
+    throw new Error('Select parts must sit inside Select')
+  }
+
+  return listNode
 }
 
 interface ChoiceWordsProps {
@@ -423,21 +524,6 @@ function ChoiceMark({ isSelected }: ChoiceMarkProps) {
   return <Text style={looks.checkMark}>✓</Text>
 }
 
-interface ScrollButtonChildrenProps {
-  children?: ReactNode
-  mark: string
-}
-
-function ScrollButtonChildren({ children, mark }: ScrollButtonChildrenProps) {
-  const hasNoChildren = children == null
-
-  if (hasNoChildren) {
-    return <Text style={looks.scrollMark}>{mark}</Text>
-  }
-
-  return children
-}
-
 interface SelectProps {
   value?: string
   defaultValue?: string
@@ -467,7 +553,11 @@ export function Select({
     Readonly<Record<string, string>>
   >({})
   const [triggerFrame, setTriggerFrame] = useState<TriggerFrame | null>(null)
+  const [selectedOffset, setSelectedOffset] = useState<number | null>(null)
+  const [isUpClaimed, setIsUpClaimed] = useState(false)
+  const [isDownClaimed, setIsDownClaimed] = useState(false)
   const listScroller = useRef<ListScroller | null>(null)
+  const listNode = useRef<ScrollViewInstance | null>(null)
   const isOpen = readOpenFlag(open, storedOpen)
   const selectedChoice = controlledChoice ?? storedChoice
   const selectedLabel = readSelectedLabel(choiceLabels, selectedChoice)
@@ -499,6 +589,44 @@ export function Select({
     }
 
     setTriggerFrame(keepSameFrame)
+  }
+
+  function rememberSelectedOffset(offset: number) {
+    function keepOffset(previousOffset: number | null) {
+      const isSameOffset = previousOffset == offset
+
+      if (isSameOffset) {
+        return previousOffset
+      }
+
+      return offset
+    }
+
+    setSelectedOffset(keepOffset)
+  }
+
+  function claimScrollEdge(edge: ScrollEdge) {
+    switch (edge) {
+      case 'up':
+        setIsUpClaimed(true)
+        return
+
+      case 'down':
+        setIsDownClaimed(true)
+        return
+    }
+  }
+
+  function releaseScrollEdge(edge: ScrollEdge) {
+    switch (edge) {
+      case 'up':
+        setIsUpClaimed(false)
+        return
+
+      case 'down':
+        setIsDownClaimed(false)
+        return
+    }
   }
 
   function rememberListScroller(scroller: ListScroller) {
@@ -558,19 +686,29 @@ export function Select({
   const shared: SelectShared = {
     changeOpen,
     chooseOption,
+    claimScrollEdge,
+    isDownClaimed,
     isOpen,
     isSelectDisabled: disabled,
+    isUpClaimed,
+    releaseScrollEdge,
     rememberLabel,
     rememberListScroller,
+    rememberSelectedOffset,
     rememberTriggerFrame,
     scrollList,
     selectedChoice,
     selectedLabel,
+    selectedOffset,
     triggerFrame,
   }
 
   return (
-    <sharedSelect.Provider value={shared}>{children}</sharedSelect.Provider>
+    <sharedSelect.Provider value={shared}>
+      <sharedSelectList.Provider value={listNode}>
+        {children}
+      </sharedSelectList.Provider>
+    </sharedSelect.Provider>
   )
 }
 
@@ -701,6 +839,126 @@ interface SelectContentProps {
   style?: StyleProp<ViewStyle>
 }
 
+const ENTRANCE_MILLISECONDS = 200
+
+function createHiddenOpacity() {
+  return new Animated.Value(0)
+}
+
+function createEntranceSlide() {
+  const entranceSlide = 8
+
+  return new Animated.Value(entranceSlide)
+}
+
+function playListEntrance(opacity: Animated.Value, slide: Animated.Value) {
+  const fade = Animated.timing(opacity, {
+    toValue: 1,
+    duration: ENTRANCE_MILLISECONDS,
+    useNativeDriver: true,
+  })
+
+  const rise = Animated.timing(slide, {
+    toValue: 0,
+    duration: ENTRANCE_MILLISECONDS,
+    useNativeDriver: true,
+  })
+
+  Animated.parallel([fade, rise]).start()
+}
+
+interface SelectListCardProps {
+  children: ReactNode
+  position: SelectPosition
+  style: StyleProp<ViewStyle>
+  onLayout: (layoutEvent: LayoutChangeEvent) => void
+}
+
+function FadingSelectCard({
+  children,
+  style,
+  onLayout,
+}: Omit<SelectListCardProps, 'position'>) {
+  function rememberOpacity() {
+    return createHiddenOpacity()
+  }
+
+  function rememberSlide() {
+    return createEntranceSlide()
+  }
+
+  const [opacity] = useState(rememberOpacity)
+  const [slide] = useState(rememberSlide)
+
+  useEffect(
+    function fadeListIn() {
+      playListEntrance(opacity, slide)
+    },
+    [opacity, slide],
+  )
+
+  const entranceLook = {
+    opacity,
+    transform: [{ translateY: slide }],
+  }
+
+  return (
+    <Animated.View onLayout={onLayout} style={[style, entranceLook]}>
+      {children}
+    </Animated.View>
+  )
+}
+
+function SelectListCard({
+  children,
+  position,
+  style,
+  onLayout,
+}: SelectListCardProps) {
+  const isPopper = position == 'popper'
+
+  if (isPopper) {
+    return (
+      <FadingSelectCard onLayout={onLayout} style={style}>
+        {children}
+      </FadingSelectCard>
+    )
+  }
+
+  return (
+    <View onLayout={onLayout} style={style}>
+      {children}
+    </View>
+  )
+}
+
+interface ScrollEdgeButtonProps {
+  edge: ScrollEdge
+  isShown: boolean
+  onPress: () => void
+}
+
+function ScrollEdgeButton({ edge, isShown, onPress }: ScrollEdgeButtonProps) {
+  const isHidden = isShown == false
+
+  if (isHidden) {
+    return null
+  }
+
+  const isUp = edge == 'up'
+  const mark = isUp ? '˄' : '˅'
+
+  return (
+    <Pressable
+      accessibilityRole="button"
+      style={looks.scrollButton}
+      onPress={onPress}
+    >
+      <Text style={looks.scrollMark}>{mark}</Text>
+    </Pressable>
+  )
+}
+
 export function SelectContent({
   children,
   position = 'item-aligned',
@@ -708,11 +966,13 @@ export function SelectContent({
   style,
 }: SelectContentProps) {
   const shared = useSelectShared()
-  const listNode = useRef<ScrollViewInstance | null>(null)
+  const listNode = useSelectListNode()
   const listTop = useRef<number>(0)
   const [measuredCardWidth, setMeasuredCardWidth] = useState<number | null>(
     null,
   )
+  const [contentHeight, setContentHeight] = useState<number | null>(null)
+  const [viewportHeight, setViewportHeight] = useState<number | null>(null)
 
   function scrollListBy(distance: number) {
     const nextTop = listTop.current + distance
@@ -748,6 +1008,35 @@ export function SelectContent({
     setMeasuredCardWidth(nextWidth)
   }
 
+  function handleContentSize(_measuredWidth: number, nextHeight: number) {
+    const isSameHeight = nextHeight == contentHeight
+
+    if (isSameHeight) {
+      return
+    }
+
+    setContentHeight(nextHeight)
+  }
+
+  function handleViewportLayout(layoutEvent: LayoutChangeEvent) {
+    const nextHeight = layoutEvent.nativeEvent.layout.height
+    const isSameHeight = nextHeight == viewportHeight
+
+    if (isSameHeight) {
+      return
+    }
+
+    setViewportHeight(nextHeight)
+  }
+
+  function handleScrollUpPress() {
+    shared.scrollList(-LIST_SCROLL_STEP)
+  }
+
+  function handleScrollDownPress() {
+    shared.scrollList(LIST_SCROLL_STEP)
+  }
+
   function handleRequestClose() {
     shared.changeOpen(false)
   }
@@ -774,26 +1063,51 @@ export function SelectContent({
     frame: shared.triggerFrame,
     measuredCardWidth,
     position,
+    selectedOffset: shared.selectedOffset,
   })
+  const listOverflows = readListOverflows(contentHeight, viewportHeight)
+  const showUp = readShowScrollButton(shared.isUpClaimed, listOverflows)
+  const showDown = readShowScrollButton(shared.isDownClaimed, listOverflows)
+  const cardLook = [looks.list, placedList, style]
 
   return (
     <Modal
-      animationType="fade"
+      animationType="none"
       transparent
       visible
       onRequestClose={handleRequestClose}
     >
       <View style={looks.frame}>
         <Pressable style={looks.overlay} onPress={handleOutsidePress} />
-        <ScrollView
-          ref={listNode}
-          scrollEventThrottle={listScrollThrottle}
-          style={[looks.list, placedList, style]}
+
+        <SelectListCard
+          position={position}
+          style={cardLook}
           onLayout={handleCardLayout}
-          onScroll={handleListScroll}
         >
-          {children}
-        </ScrollView>
+          <ScrollEdgeButton
+            edge="up"
+            isShown={showUp}
+            onPress={handleScrollUpPress}
+          />
+
+          <ScrollView
+            ref={listNode}
+            scrollEventThrottle={listScrollThrottle}
+            style={looks.scroller}
+            onContentSizeChange={handleContentSize}
+            onLayout={handleViewportLayout}
+            onScroll={handleListScroll}
+          >
+            {children}
+          </ScrollView>
+
+          <ScrollEdgeButton
+            edge="down"
+            isShown={showDown}
+            onPress={handleScrollDownPress}
+          />
+        </SelectListCard>
       </View>
     </Modal>
   )
@@ -822,9 +1136,43 @@ export function SelectItem({
   style,
 }: SelectItemProps) {
   const shared = useSelectShared()
+  const listNode = useSelectListNode()
+  const choiceNode = useRef<ViewInstance | null>(null)
   const isChoiceBlocked = readIsBlocked(shared.isSelectDisabled, disabled)
   const isSelected = shared.selectedChoice == choice
   const chosenChoiceLook = pickBlockedLook(isChoiceBlocked)
+
+  function publishChosenOffset(_rowLeft: number, offsetTop: number) {
+    shared.rememberSelectedOffset(offsetTop)
+  }
+
+  function reportMeasureMiss() {
+    console.error({ choice, note: 'Select could not measure the chosen row' })
+  }
+
+  function measureChosenRow() {
+    const isNotChosen = isSelected == false
+
+    if (isNotChosen) {
+      return
+    }
+
+    const node = choiceNode.current
+    const isMissingNode = node == null
+
+    if (isMissingNode) {
+      return
+    }
+
+    const list = listNode.current
+    const isMissingList = list == null
+
+    if (isMissingList) {
+      return
+    }
+
+    node.measureLayout(list, publishChosenOffset, reportMeasureMiss)
+  }
 
   function recordChoiceLabel() {
     const label = readChoiceLabel(children)
@@ -852,19 +1200,23 @@ export function SelectItem({
   }
 
   return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityState={{
-        disabled: isChoiceBlocked,
-        selected: isSelected,
-      }}
-      disabled={isChoiceBlocked}
-      style={[looks.choice, chosenChoiceLook, style]}
-      onPress={handleChoicePress}
-    >
-      <ChoiceWords>{children}</ChoiceWords>
-      <ChoiceMark isSelected={isSelected} />
-    </Pressable>
+    <View ref={choiceNode} collapsable={false} onLayout={measureChosenRow}>
+      <Pressable
+        accessibilityRole="button"
+        accessibilityState={{
+          disabled: isChoiceBlocked,
+          selected: isSelected,
+        }}
+        disabled={isChoiceBlocked}
+        style={[looks.choice, chosenChoiceLook, style]}
+        onPress={handleChoicePress}
+      >
+        <View style={looks.markSlot}>
+          <ChoiceMark isSelected={isSelected} />
+        </View>
+        <ChoiceWords>{children}</ChoiceWords>
+      </Pressable>
+    </View>
   )
 }
 
@@ -882,24 +1234,33 @@ interface SelectScrollUpButtonProps {
 }
 
 export function SelectScrollUpButton({
-  children,
-  style,
+  children: _children,
+  style: _style,
 }: SelectScrollUpButtonProps) {
   const shared = useSelectShared()
+  const claimEdge = useRef(shared.claimScrollEdge)
+  const releaseEdge = useRef(shared.releaseScrollEdge)
 
-  function handleScrollUpPress() {
-    shared.scrollList(-LIST_SCROLL_STEP)
+  function keepEdges() {
+    claimEdge.current = shared.claimScrollEdge
+    releaseEdge.current = shared.releaseScrollEdge
   }
 
-  return (
-    <Pressable
-      accessibilityRole="button"
-      style={[looks.scrollButton, style]}
-      onPress={handleScrollUpPress}
-    >
-      <ScrollButtonChildren mark="˄">{children}</ScrollButtonChildren>
-    </Pressable>
-  )
+  useLayoutEffect(keepEdges)
+
+  function claimUpEdge() {
+    claimEdge.current('up')
+
+    function releaseUpEdge() {
+      releaseEdge.current('up')
+    }
+
+    return releaseUpEdge
+  }
+
+  useLayoutEffect(claimUpEdge, [])
+
+  return null
 }
 
 interface SelectScrollDownButtonProps {
@@ -908,22 +1269,31 @@ interface SelectScrollDownButtonProps {
 }
 
 export function SelectScrollDownButton({
-  children,
-  style,
+  children: _children,
+  style: _style,
 }: SelectScrollDownButtonProps) {
   const shared = useSelectShared()
+  const claimEdge = useRef(shared.claimScrollEdge)
+  const releaseEdge = useRef(shared.releaseScrollEdge)
 
-  function handleScrollDownPress() {
-    shared.scrollList(LIST_SCROLL_STEP)
+  function keepEdges() {
+    claimEdge.current = shared.claimScrollEdge
+    releaseEdge.current = shared.releaseScrollEdge
   }
 
-  return (
-    <Pressable
-      accessibilityRole="button"
-      style={[looks.scrollButton, style]}
-      onPress={handleScrollDownPress}
-    >
-      <ScrollButtonChildren mark="˅">{children}</ScrollButtonChildren>
-    </Pressable>
-  )
+  useLayoutEffect(keepEdges)
+
+  function claimDownEdge() {
+    claimEdge.current('down')
+
+    function releaseDownEdge() {
+      releaseEdge.current('down')
+    }
+
+    return releaseDownEdge
+  }
+
+  useLayoutEffect(claimDownEdge, [])
+
+  return null
 }

@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 
-import { pickPopoverOrigin } from './popover-logic'
+import { pickPopoverOrigin } from './popover'
 
 const ANCHOR_X = 100
 const SIDE_OFFSET = 4

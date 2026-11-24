@@ -1,5 +1,5 @@
-import { SelectPreview } from '@/pages/select-preview'
+import { SelectSamples } from '@/pages/select-preview'
 
 export default function SelectPreviewRoute() {
-  return <SelectPreview />
+  return <SelectSamples />
 }

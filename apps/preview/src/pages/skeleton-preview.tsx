@@ -8,17 +8,16 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import copy from '../copy/skeleton.json'
+import copy from '@/copy/skeleton.json'
 
+const CIRCLE_SIZE = 48
+const LINE_HEIGHT = 16
 const PLACEHOLDER_WIDTH = 240
-const shortBarHeight = 16
-const tallBlockHeight = 80
+const narrowLineWidth = 200
+const blockHeight = 80
+const circleRadius = 999
 
 const looks = StyleSheet.create({
-  stack: {
-    alignItems: 'flex-start',
-    gap: theme.dialogGap,
-  },
   sample: {
     alignItems: 'flex-start',
     gap: theme.captionGap,
@@ -27,47 +26,67 @@ const looks = StyleSheet.create({
     color: theme.mutedForeground,
     fontSize: theme.labelSize,
   },
-  shortBar: {
-    height: shortBarHeight,
+  card: {
+    alignItems: 'flex-start',
+    gap: theme.dialogGap,
+  },
+  row: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: theme.dialogGap,
+  },
+  lines: {
+    alignItems: 'flex-start',
+    gap: theme.actionGap,
+  },
+  circle: {
+    width: CIRCLE_SIZE,
+    height: CIRCLE_SIZE,
+    borderRadius: circleRadius,
+  },
+  wideLine: {
+    height: LINE_HEIGHT,
     width: PLACEHOLDER_WIDTH,
   },
-  tallBlock: {
-    height: tallBlockHeight,
+  narrowLine: {
+    height: LINE_HEIGHT,
+    width: narrowLineWidth,
+  },
+  block: {
+    height: blockHeight,
     width: PLACEHOLDER_WIDTH,
   },
 })
 
-interface SkeletonSampleProps {
-  caption: string
+interface SkeletonLine {
+  label: string
   plate: StyleProp<ViewStyle>
 }
 
-const SKELETON_SAMPLES: readonly SkeletonSampleProps[] = [
-  { caption: copy.shortBar, plate: looks.shortBar },
-  { caption: copy.tallBlock, plate: looks.tallBlock },
+const SKELETON_LINES: readonly SkeletonLine[] = [
+  { label: 'wide', plate: looks.wideLine },
+  { label: 'narrow', plate: looks.narrowLine },
 ]
 
-function SkeletonSample({ caption, plate }: SkeletonSampleProps) {
-  return (
-    <View style={looks.sample}>
-      <Text style={looks.caption}>{caption}</Text>
-      <Skeleton style={plate} />
-    </View>
-  )
-}
-
-function showSkeletonSample(sample: SkeletonSampleProps) {
-  return (
-    <SkeletonSample
-      key={sample.caption}
-      caption={sample.caption}
-      plate={sample.plate}
-    />
-  )
+function showSkeletonLine(line: SkeletonLine) {
+  return <Skeleton key={line.label} style={line.plate} />
 }
 
 export function SkeletonPreview() {
   return (
-    <View style={looks.stack}>{SKELETON_SAMPLES.map(showSkeletonSample)}</View>
+    <View style={looks.sample}>
+      <Text style={looks.caption}>{copy.placeholder}</Text>
+
+      <View style={looks.card}>
+        <View style={looks.row}>
+          <Skeleton style={looks.circle} />
+          <View style={looks.lines}>
+            {SKELETON_LINES.map(showSkeletonLine)}
+          </View>
+        </View>
+
+        <Skeleton style={looks.block} />
+      </View>
+    </View>
   )
 }

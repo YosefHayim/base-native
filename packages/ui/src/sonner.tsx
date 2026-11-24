@@ -1,5 +1,6 @@
-import { useEffect, useSyncExternalStore } from 'react'
+import { useEffect, useState, useSyncExternalStore } from 'react'
 import {
+  Animated,
   Pressable,
   type StyleProp,
   StyleSheet,
@@ -9,6 +10,34 @@ import {
 } from 'react-native'
 
 import { theme } from './theme'
+
+const ENTRANCE_MILLISECONDS = 200
+
+function createHiddenOpacity() {
+  return new Animated.Value(0)
+}
+
+function createEntranceSlide() {
+  const entranceSlideDistance = 8
+
+  return new Animated.Value(entranceSlideDistance)
+}
+
+function playEntrance(opacity: Animated.Value, slide: Animated.Value) {
+  const fade = Animated.timing(opacity, {
+    toValue: 1,
+    duration: ENTRANCE_MILLISECONDS,
+    useNativeDriver: true,
+  })
+
+  const rise = Animated.timing(slide, {
+    toValue: 0,
+    duration: ENTRANCE_MILLISECONDS,
+    useNativeDriver: true,
+  })
+
+  Animated.parallel([fade, rise]).start()
+}
 
 export type ToastPosition =
   | 'top-left'
@@ -333,6 +362,16 @@ interface ToastPlateProps {
 }
 
 function ToastPlate({ duration, shownToast }: ToastPlateProps) {
+  const [opacity] = useState(createHiddenOpacity)
+  const [slide] = useState(createEntranceSlide)
+
+  useEffect(
+    function fadeCardIn() {
+      playEntrance(opacity, slide)
+    },
+    [opacity, slide],
+  )
+
   useEffect(
     function leaveAfterDuration() {
       function leaveThisToast() {
@@ -355,27 +394,30 @@ function ToastPlate({ duration, shownToast }: ToastPlateProps) {
   }
 
   const toastFace = pickToastFace(shownToast.kind)
+  const entranceLook = { opacity, transform: [{ translateY: slide }] }
 
   return (
-    <Pressable
-      accessibilityRole="alert"
-      onPress={handlePlatePress}
-      style={looks.plate}
-    >
-      <ToastMark
-        kind={shownToast.kind}
-        mark={toastFace.mark}
-        textLook={toastFace.text}
-      />
-
-      <View style={looks.lines}>
-        <Text style={toastFace.text}>{shownToast.message}</Text>
-        <ToastDetail
-          description={shownToast.description}
+    <Animated.View style={entranceLook}>
+      <Pressable
+        accessibilityRole="alert"
+        onPress={handlePlatePress}
+        style={looks.plate}
+      >
+        <ToastMark
+          kind={shownToast.kind}
+          mark={toastFace.mark}
           textLook={toastFace.text}
         />
-      </View>
-    </Pressable>
+
+        <View style={looks.lines}>
+          <Text style={toastFace.text}>{shownToast.message}</Text>
+          <ToastDetail
+            description={shownToast.description}
+            textLook={toastFace.text}
+          />
+        </View>
+      </Pressable>
+    </Animated.View>
   )
 }
 

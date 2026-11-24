@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 
-import { pickAlertColors } from './alert-logic'
+import { pickAlertColors } from './alert'
 import { theme } from './theme'
 
 function returnsDefaultColors() {

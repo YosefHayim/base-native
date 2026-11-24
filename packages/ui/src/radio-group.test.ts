@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 
-import { isRadioSelected } from './radio-group-logic'
+import { isRadioSelected } from './radio-group'
 
 function matchesTheSelectedChoice() {
   const groupValue = 'comfortable'

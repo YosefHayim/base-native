@@ -3,7 +3,7 @@ import { theme } from 'base-native/theme'
 import { useRef, useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 
-import type { FrameReport } from '../benchmark/frame-sample-logic'
+import type { FrameReport } from '../benchmark/frame-report'
 import {
   type FrameSampleRequest,
   useFrameSample,

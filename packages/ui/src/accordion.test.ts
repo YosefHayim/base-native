@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 
-import { pickNextAccordionValue } from './accordion-logic'
+import { pickNextAccordionValue } from './accordion'
 
 function keepsOnlyThePressedSectionWhenSingleIsNotCollapsible() {
   const openKeys = ['shipping']

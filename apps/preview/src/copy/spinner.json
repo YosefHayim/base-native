@@ -1,6 +1,8 @@
 {
   "title": "Spinner",
   "description": "A spinning arc shown while content is still loading.",
-  "defaultSize": "Default",
-  "largerSize": "Larger"
+  "small": "Small",
+  "default": "Default",
+  "large": "Large",
+  "extraLarge": "Extra large"
 }

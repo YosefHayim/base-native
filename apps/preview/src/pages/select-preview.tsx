@@ -12,18 +12,22 @@ import {
   type SelectTriggerSize,
   SelectValue,
 } from 'base-native/select'
+import { theme } from 'base-native/theme'
 import { useState } from 'react'
+import { StyleSheet, Text, View } from 'react-native'
 
 import copy from '@/copy/select.json'
 
 const FRUITS: readonly string[] = [copy.apple, copy.orange, copy.banana]
 
 interface FruitFieldsProps {
+  fruits: readonly string[]
   position: SelectPosition
   size: SelectTriggerSize
 }
 
 interface SelectPreviewProps {
+  fruits?: readonly string[]
   position?: SelectPosition
   size?: SelectTriggerSize
 }
@@ -36,7 +40,7 @@ function showFruit(fruit: string) {
   )
 }
 
-function FruitFields({ position, size }: FruitFieldsProps) {
+function FruitFields({ fruits, position, size }: FruitFieldsProps) {
   return (
     <>
       <SelectTrigger size={size}>
@@ -49,7 +53,7 @@ function FruitFields({ position, size }: FruitFieldsProps) {
         <SelectGroup>
           <SelectLabel>{copy.groupLabel}</SelectLabel>
           <SelectSeparator />
-          {FRUITS.map(showFruit)}
+          {fruits.map(showFruit)}
         </SelectGroup>
 
         <SelectScrollDownButton />
@@ -59,6 +63,7 @@ function FruitFields({ position, size }: FruitFieldsProps) {
 }
 
 export function SelectPreview({
+  fruits = FRUITS,
   position = 'item-aligned',
   size = 'default',
 }: SelectPreviewProps) {
@@ -73,14 +78,77 @@ export function SelectPreview({
   if (isNothingPicked) {
     return (
       <Select onValueChange={handleFruitChange}>
-        <FruitFields position={position} size={size} />
+        <FruitFields fruits={fruits} position={position} size={size} />
       </Select>
     )
   }
 
   return (
     <Select value={pickedFruit} onValueChange={handleFruitChange}>
-      <FruitFields position={position} size={size} />
+      <FruitFields fruits={fruits} position={position} size={size} />
     </Select>
   )
+}
+
+const LONG_FRUITS: readonly string[] = [
+  ...FRUITS,
+  copy.grape,
+  copy.mango,
+  copy.peach,
+  copy.pear,
+  copy.plum,
+  copy.kiwi,
+  copy.melon,
+]
+
+interface SelectSample {
+  caption: string
+  fruits: readonly string[]
+  position: SelectPosition
+}
+
+const SELECT_SAMPLES: readonly SelectSample[] = [
+  {
+    caption: copy.itemAligned,
+    fruits: FRUITS,
+    position: 'item-aligned',
+  },
+  {
+    caption: copy.popper,
+    fruits: FRUITS,
+    position: 'popper',
+  },
+  {
+    caption: copy.longList,
+    fruits: LONG_FRUITS,
+    position: 'item-aligned',
+  },
+]
+
+const looks = StyleSheet.create({
+  stack: {
+    alignItems: 'flex-start',
+    gap: theme.dialogGap,
+  },
+  sample: {
+    alignItems: 'flex-start',
+    gap: theme.captionGap,
+  },
+  caption: {
+    color: theme.mutedForeground,
+    fontSize: theme.labelSize,
+  },
+})
+
+function showSelectSample(sample: SelectSample) {
+  return (
+    <View key={sample.caption} style={looks.sample}>
+      <Text style={looks.caption}>{sample.caption}</Text>
+      <SelectPreview fruits={sample.fruits} position={sample.position} />
+    </View>
+  )
+}
+
+export function SelectSamples() {
+  return <View style={looks.stack}>{SELECT_SAMPLES.map(showSelectSample)}</View>
 }

@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 
-import { pickBadgeColors } from './badge-logic'
+import { pickBadgeColors } from './badge'
 import { theme } from './theme'
 
 function paintsTheDefaultBadge() {
