@@ -62,6 +62,7 @@
     "./message": "./src/message.tsx",
     "./questionnaire": "./src/questionnaire.tsx",
     "./message-scroller": "./src/message-scroller.tsx",
+    "./form": "./src/form.tsx",
     "./theme": "./src/theme.ts"
   },
   "peerDependencies": {

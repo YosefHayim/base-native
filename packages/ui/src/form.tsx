@@ -1,0 +1,164 @@
+import { createContext, useContext, useId, type ReactNode } from 'react'
+import {
+  StyleSheet,
+  Text,
+  View,
+  type StyleProp,
+  type TextStyle,
+  type ViewStyle,
+} from 'react-native'
+
+import { theme } from './theme'
+
+interface FormFieldShare {
+  name: string
+  error: string | null
+  id: string
+}
+
+const sharedFormField = createContext<FormFieldShare | null>(null)
+
+const FULL_WIDTH = '100%'
+
+const looks = StyleSheet.create({
+  column: {
+    flexDirection: 'column',
+    width: FULL_WIDTH,
+  },
+  item: {
+    flexDirection: 'column',
+    gap: theme.captionGap,
+    width: FULL_WIDTH,
+  },
+  label: {
+    color: theme.foreground,
+    fontSize: theme.labelSize,
+    fontWeight: '500',
+  },
+  description: {
+    color: theme.mutedForeground,
+    fontSize: theme.labelSize,
+  },
+  message: {
+    color: theme.destructive,
+    fontSize: theme.labelSize,
+  },
+})
+
+export function useFormField(): FormFieldShare {
+  const fieldShare = useContext(sharedFormField)
+
+  const isOutsideFormField = fieldShare == null
+
+  if (isOutsideFormField) {
+    throw new Error('useFormField must sit inside FormField')
+  }
+
+  return fieldShare
+}
+
+interface FormProps {
+  children: ReactNode
+  style?: StyleProp<ViewStyle>
+}
+
+export function Form({ children, style }: FormProps) {
+  return <View style={[looks.column, style]}>{children}</View>
+}
+
+interface FormFieldProps {
+  name: string
+  error?: string | null
+  children: ReactNode
+}
+
+export function FormField({ name, error = null, children }: FormFieldProps) {
+  const id = useId()
+
+  const fieldShare: FormFieldShare = { name, error, id }
+
+  return (
+    <sharedFormField.Provider value={fieldShare}>
+      {children}
+    </sharedFormField.Provider>
+  )
+}
+
+interface FormItemProps {
+  children: ReactNode
+  style?: StyleProp<ViewStyle>
+}
+
+export function FormItem({ children, style }: FormItemProps) {
+  return <View style={[looks.item, style]}>{children}</View>
+}
+
+interface FormLabelProps {
+  children: ReactNode
+  style?: StyleProp<TextStyle>
+}
+
+export function FormLabel({ children, style }: FormLabelProps) {
+  return <Text style={[looks.label, style]}>{children}</Text>
+}
+
+interface FormControlProps {
+  children: ReactNode
+  style?: StyleProp<ViewStyle>
+}
+
+export function FormControl({ children, style }: FormControlProps) {
+  const isStyleMissing = style == null
+
+  if (isStyleMissing) {
+    return <View>{children}</View>
+  }
+
+  return <View style={style}>{children}</View>
+}
+
+interface FormDescriptionProps {
+  children?: ReactNode
+  style?: StyleProp<TextStyle>
+}
+
+export function FormDescription({ children, style }: FormDescriptionProps) {
+  const isChildrenMissing = children == null
+
+  if (isChildrenMissing) {
+    return null
+  }
+
+  return <Text style={[looks.description, style]}>{children}</Text>
+}
+
+interface FormMessageFromFieldProps {
+  style: StyleProp<TextStyle> | undefined
+}
+
+function FormMessageFromField({ style }: FormMessageFromFieldProps) {
+  const fieldShare = useFormField()
+
+  const isErrorMissing = fieldShare.error == null
+
+  if (isErrorMissing) {
+    return null
+  }
+
+  return <Text style={[looks.message, style]}>{fieldShare.error}</Text>
+}
+
+interface FormMessageProps {
+  children?: ReactNode
+  style?: StyleProp<TextStyle>
+}
+
+export function FormMessage({ children, style }: FormMessageProps) {
+  const isChildrenMissing = children == null
+
+  if (isChildrenMissing) {
+    return <FormMessageFromField style={style} />
+  }
+
+  return <Text style={[looks.message, style]}>{children}</Text>
+}
