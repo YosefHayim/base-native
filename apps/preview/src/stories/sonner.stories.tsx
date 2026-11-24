@@ -1,7 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 import type { ToastPosition } from 'base-native/sonner'
+import { expect, screen, waitFor } from 'storybook/test'
 
-import { SonnerPreview } from '@/pages/sonner-preview'
+import copy from '@/copy/sonner.json'
+import { SonnerActionPreview, SonnerPreview } from '@/pages/sonner-preview'
 
 interface SonnerStoryProps {
   position: ToastPosition
@@ -53,4 +55,37 @@ export const TopLeft: Story = {
   args: {
     position: 'top-left',
   },
+}
+
+type PlayStep = Parameters<NonNullable<Story['play']>>[0]
+
+async function pressTheAction({ userEvent }: PlayStep) {
+  async function showTheAction() {
+    const actionButton = screen.getByRole('button', { name: copy.actionLabel })
+
+    await expect(actionButton).toBeVisible()
+  }
+
+  await waitFor(showTheAction)
+
+  const actionButton = screen.getByRole('button', { name: copy.actionLabel })
+
+  await userEvent.click(actionButton)
+
+  async function showTheConfirmation() {
+    const confirmation = screen.getByText(copy.confirmedLine)
+
+    await expect(confirmation).toBeVisible()
+  }
+
+  await waitFor(showTheConfirmation)
+}
+
+function SonnerWithActionStory() {
+  return <SonnerActionPreview />
+}
+
+export const SonnerWithAction: Story = {
+  render: SonnerWithActionStory,
+  play: pressTheAction,
 }

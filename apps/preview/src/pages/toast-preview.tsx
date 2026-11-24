@@ -1,81 +1,160 @@
+import { Avatar, AvatarFallback } from 'base-native/avatar'
 import { theme } from 'base-native/theme'
-import { Toaster, ToastProvider, toast } from 'base-native/toast'
-import { Pressable, StyleSheet, Text, View } from 'react-native'
+import {
+  Toast,
+  ToastAction,
+  ToastClose,
+  ToastDescription,
+  ToastIcon,
+  ToastProvider,
+  ToastTitle,
+  type ToastVariant,
+} from 'base-native/toast'
+import type { ReactNode } from 'react'
+import { Image, StyleSheet, Text, View } from 'react-native'
 
 import copy from '@/copy/toast.json'
 
-const triggerBorderWidth = 1
 const hostMinHeight = 280
+const sampleImageSide = 72
 
-const TOAST_SAMPLES = [
-  {
-    id: 'default',
-    label: copy.showDefault,
-    title: copy.defaultTitle,
-    description: copy.defaultDescription,
-    variant: 'default',
-  },
-  {
-    id: 'destructive',
-    label: copy.showDestructive,
-    title: copy.destructiveTitle,
-    description: copy.destructiveDescription,
-    variant: 'destructive',
-  },
-] as const
+function ignorePress() {}
 
-type ToastSample = (typeof TOAST_SAMPLES)[number]
-
-function publishSample(sample: ToastSample) {
-  const isDefaultLook = sample.variant == 'default'
-
-  if (isDefaultLook) {
-    toast({
-      title: sample.title,
-      description: sample.description,
-    })
-    return
-  }
-
-  toast({
-    title: sample.title,
-    description: sample.description,
-    variant: sample.variant,
-  })
+interface IconToastPlateProps {
+  title: string
+  description: string
+  variant: ToastVariant
+  onClose: () => void
 }
 
-interface ToastTriggerProps {
-  sample: ToastSample
-}
-
-function ToastTrigger({ sample }: ToastTriggerProps) {
-  function handleShowPress() {
-    publishSample(sample)
-  }
-
+export function IconToastPlate({
+  title,
+  description,
+  variant,
+  onClose,
+}: IconToastPlateProps) {
   return (
-    <Pressable
-      accessibilityRole="button"
-      onPress={handleShowPress}
-      style={looks.trigger}
-    >
-      <Text style={looks.triggerLabel}>{sample.label}</Text>
-    </Pressable>
+    <Toast variant={variant}>
+      <View style={looks.withIcon}>
+        <ToastIcon />
+
+        <View style={looks.lines}>
+          <ToastTitle>{title}</ToastTitle>
+
+          <ToastDescription>{description}</ToastDescription>
+
+          <View style={looks.actions}>
+            <ToastAction onPress={ignorePress}>{copy.action}</ToastAction>
+            <ToastAction onPress={ignorePress}>{copy.secondAction}</ToastAction>
+          </View>
+        </View>
+      </View>
+
+      <ToastClose label={copy.closeLabel} onPress={onClose} />
+    </Toast>
   )
 }
 
-function showTrigger(sample: ToastSample) {
-  return <ToastTrigger key={sample.id} sample={sample} />
+interface ProgressToastPlateProps {
+  portion: number
+}
+
+export function ProgressToastPlate({ portion }: ProgressToastPlateProps) {
+  return (
+    <Toast progressLabel={copy.uploadedLine} progressPortion={portion}>
+      <View style={looks.withIcon}>
+        <ToastIcon />
+
+        <View style={looks.lines}>
+          <ToastTitle>{copy.progressTitle}</ToastTitle>
+          <ToastDescription>{copy.progressDescription}</ToastDescription>
+        </View>
+      </View>
+
+      <ToastClose label={copy.closeLabel} onPress={ignorePress} />
+    </Toast>
+  )
+}
+
+export function ImageToastPlate() {
+  const picture = { uri: copy.sampleImageAddress }
+
+  return (
+    <Toast>
+      <View style={looks.withIcon}>
+        <Image
+          accessibilityLabel={copy.imageLabel}
+          height={sampleImageSide}
+          source={picture}
+          style={looks.thumbnail}
+          width={sampleImageSide}
+        />
+
+        <View style={looks.lines}>
+          <ToastTitle>{copy.imageTitle}</ToastTitle>
+          <ToastDescription>{copy.imageDescription}</ToastDescription>
+        </View>
+      </View>
+
+      <ToastClose label={copy.closeLabel} onPress={ignorePress} />
+    </Toast>
+  )
+}
+
+export function AvatarToastPlate() {
+  return (
+    <Toast>
+      <View style={looks.withIcon}>
+        <Avatar size="lg">
+          <AvatarFallback>{copy.personInitials}</AvatarFallback>
+        </Avatar>
+
+        <View style={looks.lines}>
+          <View style={looks.nameLine}>
+            <ToastTitle>{copy.personName}</ToastTitle>
+            <Text style={looks.time}>{copy.sentTime}</Text>
+          </View>
+
+          <ToastDescription>{copy.avatarMessage}</ToastDescription>
+        </View>
+      </View>
+
+      <ToastClose label={copy.closeLabel} onPress={ignorePress} />
+    </Toast>
+  )
+}
+
+interface SampleFrameProps {
+  caption: string
+  children: ReactNode
+}
+
+function SampleFrame({ caption, children }: SampleFrameProps) {
+  return (
+    <View style={looks.sample}>
+      <Text style={looks.caption}>{caption}</Text>
+      {children}
+    </View>
+  )
 }
 
 export function ToastPreview() {
   return (
     <ToastProvider style={looks.host}>
-      <View style={looks.stage}>
-        <View style={looks.actions}>{TOAST_SAMPLES.map(showTrigger)}</View>
-      </View>
+      <View style={looks.stack}>
+        <SampleFrame caption={copy.successCaption}>
+          <IconToastPlate
+            description={copy.successDescription}
+            onClose={ignorePress}
+            title={copy.successTitle}
+            variant="success"
+          />
+        </SampleFrame>
 
-      <Toaster />
+        <SampleFrame caption={copy.imageCaption}>
+          <ImageToastPlate />
+        </SampleFrame>
+      </View>
     </ToastProvider>
   )
 }
@@ -86,28 +165,48 @@ const looks = StyleSheet.create({
     minHeight: hostMinHeight,
     width: '100%',
   },
-  stage: {
-    flex: 1,
+  stack: {
     alignSelf: 'stretch',
-    justifyContent: 'center',
+    maxWidth: theme.dialogMaxWidth,
+    gap: theme.dialogGap,
+  },
+  sample: {
+    alignSelf: 'stretch',
+    gap: theme.captionGap,
+  },
+  caption: {
+    color: theme.mutedForeground,
+    fontSize: theme.labelSize,
+  },
+  withIcon: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: theme.actionGap,
+  },
+  lines: {
+    flexShrink: 1,
+    gap: theme.captionGap,
   },
   actions: {
     flexDirection: 'row',
     flexWrap: 'wrap',
     gap: theme.actionGap,
   },
-  trigger: {
-    backgroundColor: theme.background,
-    borderColor: theme.border,
-    borderRadius: theme.radiusMedium,
-    borderWidth: triggerBorderWidth,
-    justifyContent: 'center',
-    minHeight: theme.controlHeight,
-    paddingHorizontal: theme.buttonPaddingSmall,
+  nameLine: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    alignItems: 'baseline',
+    gap: theme.actionGap,
   },
-  triggerLabel: {
-    color: theme.foreground,
+  time: {
+    color: theme.mutedForeground,
     fontSize: theme.labelSize,
-    fontWeight: '500',
+  },
+  thumbnail: {
+    width: sampleImageSide,
+    height: sampleImageSide,
+    overflow: 'hidden',
+    borderRadius: theme.radiusMedium,
+    backgroundColor: theme.secondary,
   },
 })
