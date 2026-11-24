@@ -1,0 +1,7 @@
+{
+  "title": "Bubble",
+  "description": "A column of messages. One sits at the start. One sits at the end, with a reaction.",
+  "startMessage": "The first message sits at the start.",
+  "endMessage": "The reply sits at the end.",
+  "reaction": "👍"
+}
