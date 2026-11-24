@@ -1,6 +1,37 @@
 import { fileURLToPath } from 'node:url'
 import type { StorybookConfig } from '@storybook/react-native-web-vite'
-import type { Alias, AliasOptions } from 'vite'
+import type { Alias, AliasOptions, Plugin } from 'vite'
+
+interface WebShimPaths {
+  shimPath: string
+  assetsRegistryPath: string
+}
+
+function createWebShimAlias(paths: WebShimPaths) {
+  return {
+    resolve: {
+      alias: [
+        { find: 'react-native', replacement: paths.shimPath },
+        {
+          find: '@react-native/assets-registry/registry',
+          replacement: paths.assetsRegistryPath,
+        },
+      ],
+    },
+  }
+}
+
+function addWebShims(paths: WebShimPaths): Plugin {
+  function applyWebShims() {
+    return createWebShimAlias(paths)
+  }
+
+  return {
+    name: 'react-native-web-shim',
+    enforce: 'post',
+    config: applyWebShims,
+  }
+}
 
 function readAlias(pair: [string, string]): Alias {
   const find = pair[0]
@@ -57,6 +88,7 @@ const config: StorybookConfig = {
       dropReactNativeAlias,
     )
     const resolve = builtConfig.resolve ?? {}
+    const listedPlugins = builtConfig.plugins ?? []
 
     resolve.alias = [
       { find: 'react-native', replacement: shimPath },
@@ -67,6 +99,12 @@ const config: StorybookConfig = {
       ...kept,
     ]
     builtConfig.resolve = resolve
+
+    // The web plugin's config hook runs after viteFinal and points react-native at react-native-web.
+    builtConfig.plugins = [
+      ...listedPlugins,
+      addWebShims({ shimPath, assetsRegistryPath }),
+    ]
 
     return builtConfig
   },
