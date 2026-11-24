@@ -12,5 +12,6 @@ export function DocsPageBody({ children }: DocsPageBodyProps) {
 const looks = StyleSheet.create({
   pageBody: {
     width: '100%',
+    alignItems: 'center',
   },
 })

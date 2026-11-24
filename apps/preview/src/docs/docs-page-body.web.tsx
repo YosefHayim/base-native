@@ -14,6 +14,9 @@ export function DocsPageBody({ children }: DocsPageBodyProps) {
     {
       style: {
         width: '100%',
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
         animationName: 'docsPageEnter',
         animationDuration: enterMilliseconds,
         animationTimingFunction: 'ease',

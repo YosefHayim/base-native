@@ -300,8 +300,10 @@ export function BenchmarkScreen() {
 
 const looks = StyleSheet.create({
   page: {
-    gap: pageGap,
+    width: '100%',
     maxWidth: pageMaxWidth,
+    alignSelf: 'center',
+    gap: pageGap,
   },
   title: {
     color: theme.foreground,

@@ -21,6 +21,7 @@
   "referenceManual": "Or import it from the package.",
   "themeLight": "Light theme",
   "themeDark": "Dark theme",
+  "footerLine": "React Native controls drawn with StyleSheet.",
   "buttonInstallCommand": "npx base-native add button",
   "buttonManualImport": "import { Button } from 'base-native/button'",
   "buttonCodeSample": "import { Button } from 'base-native/button'\n\nexport function SaveBar() {\n  return <Button label=\"Save\" onPress={saveOrder} />\n}",
