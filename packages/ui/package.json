@@ -57,6 +57,7 @@
     "./sidebar": "./src/sidebar.tsx",
     "./attachment": "./src/attachment.tsx",
     "./bubble": "./src/bubble.tsx",
+    "./code-block": "./src/code-block.tsx",
     "./theme": "./src/theme.ts"
   },
   "peerDependencies": {
