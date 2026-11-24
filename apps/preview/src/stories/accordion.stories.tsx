@@ -93,7 +93,9 @@ async function openReturns({ canvas, userEvent }: PlayStep) {
 
   await userEvent.click(returns)
 
-  await expect(canvas.getByText(copy.secondBody)).toBeVisible()
+  const returnsBody = await canvas.findByText(copy.secondBody)
+
+  await expect(returnsBody).toBeVisible()
 }
 
 export const Open: Story = {

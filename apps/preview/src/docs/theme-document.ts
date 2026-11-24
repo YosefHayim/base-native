@@ -63,8 +63,15 @@ function applyStoredThemeMode() {
   document.documentElement.style.colorScheme = 'light'
 }
 
-function installThemeColors() {
+export function installThemeColors() {
+  const isDocumentMissing = typeof document == 'undefined'
+
+  if (isDocumentMissing) {
+    return
+  }
+
   const current = document.getElementById('bn-theme')
+
   const isPresent = current != null
 
   if (isPresent) {
