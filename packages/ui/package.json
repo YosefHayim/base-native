@@ -105,6 +105,7 @@
     "./informational-02": "./src/informational-02.tsx",
     "./sign-up": "./src/sign-up.tsx",
     "./log-in": "./src/log-in.tsx",
+    "./verification": "./src/verification.tsx",
     "./theme": "./src/theme.ts"
   },
   "peerDependencies": {
