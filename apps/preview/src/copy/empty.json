@@ -4,5 +4,30 @@
   "mediaMark": "+",
   "emptyTitle": "No projects yet",
   "emptyDescription": "Projects you create will show up here.",
-  "emptyAction": "Create a project"
+  "emptyAction": "Create a project",
+  "featuredMark": "*",
+  "featuredTitle": "Nothing in this folder",
+  "featuredDescription": "Add a project and it will show up in this list.",
+  "featuredAction": "Add a project",
+  "featuredConfirmation": "A blank project is ready to name.",
+  "illustrationTitle": "No pictures yet",
+  "illustrationDescription": "Pictures you add will fill this space.",
+  "fileTitle": "No files yet",
+  "fileDescription": "Files you add will show up in this list.",
+  "radiusTitle": "No one is here yet",
+  "radiusDescription": "People you invite will gather in this space.",
+  "teamTitle": "Invite your team",
+  "teamDescription": "Teammates line up on either side once they join.",
+  "gridTitle": "No members yet",
+  "gridDescription": "Members you add will fill these two rows.",
+  "people": [
+    { "id": "mina", "letters": "MN" },
+    { "id": "leo", "letters": "LE" },
+    { "id": "nora", "letters": "NR" },
+    { "id": "sam", "letters": "SM" },
+    { "id": "kai", "letters": "KA" },
+    { "id": "ruth", "letters": "RU" },
+    { "id": "otto", "letters": "OT" },
+    { "id": "bea", "letters": "BE" }
+  ]
 }

@@ -114,7 +114,11 @@ interface EmptyTitleProps {
 }
 
 export function EmptyTitle({ children, style }: EmptyTitleProps) {
-  return <Text style={[looks.title, style]}>{children}</Text>
+  return (
+    <Text accessibilityRole="header" style={[looks.title, style]}>
+      {children}
+    </Text>
+  )
 }
 
 interface EmptyDescriptionProps {

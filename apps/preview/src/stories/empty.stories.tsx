@@ -10,8 +10,17 @@ import {
 } from 'base-native/empty'
 import { theme } from 'base-native/theme'
 import { StyleSheet, Text } from 'react-native'
+import { expect, waitFor } from 'storybook/test'
 
 import copy from '@/copy/empty.json'
+import {
+  AvatarGridEmpty,
+  AvatarRadiusEmpty,
+  AvatarRowEmpty,
+  FeaturedIconEmpty,
+  FileIconEmpty,
+  IllustrationEmpty,
+} from '@/pages/empty-preview'
 
 function EmptyStory() {
   return (
@@ -40,7 +49,54 @@ export default meta
 
 type Story = StoryObj<typeof meta>
 
+type PlayStep = Parameters<NonNullable<Story['play']>>[0]
+
+async function pressTheFeaturedAction({ canvas, userEvent }: PlayStep) {
+  const missingLine = canvas.queryByText(copy.featuredConfirmation)
+
+  await expect(missingLine).toBeNull()
+
+  const addButton = canvas.getByRole('button', {
+    name: copy.featuredAction,
+  })
+
+  await userEvent.click(addButton)
+
+  async function showTheConfirmation() {
+    const confirmationLine = canvas.getByText(copy.featuredConfirmation)
+
+    await expect(confirmationLine).toBeVisible()
+  }
+
+  await waitFor(showTheConfirmation)
+}
+
 export const Composed: Story = {}
+
+export const FeaturedIcon: Story = {
+  render: FeaturedIconEmpty,
+  play: pressTheFeaturedAction,
+}
+
+export const Illustration: Story = {
+  render: IllustrationEmpty,
+}
+
+export const FileIcon: Story = {
+  render: FileIconEmpty,
+}
+
+export const AvatarRadius: Story = {
+  render: AvatarRadiusEmpty,
+}
+
+export const AvatarRow: Story = {
+  render: AvatarRowEmpty,
+}
+
+export const AvatarGrid: Story = {
+  render: AvatarGridEmpty,
+}
 
 const looks = StyleSheet.create({
   empty: {
