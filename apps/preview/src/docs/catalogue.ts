@@ -96,6 +96,7 @@ export type CatalogueHref =
   | '/components/section-header'
   | '/components/dashboard-01'
   | '/components/dashboard-02'
+  | '/components/settings-02'
 
 export interface CatalogueComingEntry {
   kind: 'coming'
@@ -242,4 +243,5 @@ export const catalogueEntries: CatalogueEntry[] = [
   createLiveCard('Section header', '/components/section-header'),
   createLiveCard('Dashboard 01', '/components/dashboard-01'),
   createLiveCard('Header dashboards', '/components/dashboard-02'),
+  createLiveCard('Settings with header', '/components/settings-02'),
 ]
