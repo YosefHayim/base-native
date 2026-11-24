@@ -108,6 +108,7 @@ export type CatalogueHref =
   | '/components/tree-view'
   | '/components/gradient-picker'
   | '/components/not-found'
+  | '/components/date-picker'
 
 export interface CatalogueComingEntry {
   kind: 'coming'
@@ -266,4 +267,5 @@ export const catalogueEntries: CatalogueEntry[] = [
   createLiveCard('Tree view', '/components/tree-view'),
   createLiveCard('Gradient picker', '/components/gradient-picker'),
   createLiveCard('Not found', '/components/not-found'),
+  createLiveCard('Date picker', '/components/date-picker'),
 ]
