@@ -1,0 +1,546 @@
+import { createContext, type ReactNode, useContext, useState } from 'react'
+import {
+  Pressable,
+  type StyleProp,
+  StyleSheet,
+  Text,
+  type TextStyle,
+  View,
+  type ViewStyle,
+} from 'react-native'
+
+import {
+  type ColorChannels,
+  type ColorFormat,
+  formatColor,
+  readRgbFromHsl,
+} from './color-picker-logic'
+import { Slider } from './slider'
+import { theme } from './theme'
+
+const frameBorderWidth = 1
+const fieldHeight = 96
+const pickerWidth = 320
+
+const looks = StyleSheet.create({
+  picker: {
+    alignSelf: 'flex-start',
+    flexDirection: 'column',
+    width: pickerWidth,
+    gap: theme.dialogGap,
+    padding: theme.dialogPadding,
+    backgroundColor: theme.background,
+    borderColor: theme.border,
+    borderRadius: theme.radiusLarge,
+    borderWidth: frameBorderWidth,
+  },
+  field: {
+    alignSelf: 'stretch',
+    height: fieldHeight,
+    borderRadius: theme.radiusLarge,
+    borderWidth: frameBorderWidth,
+    borderColor: theme.border,
+  },
+  sliderBlock: {
+    gap: theme.captionGap,
+  },
+  sliderLabel: {
+    color: theme.mutedForeground,
+    fontSize: theme.labelSize,
+  },
+  formatRow: {
+    flexDirection: 'row',
+    gap: theme.actionGap,
+  },
+  formatChoice: {
+    paddingHorizontal: theme.buttonPaddingSmall,
+    paddingVertical: theme.captionGap,
+    borderRadius: theme.radiusMedium,
+    borderWidth: frameBorderWidth,
+    borderColor: theme.border,
+  },
+  formatSelected: {
+    backgroundColor: theme.secondary,
+  },
+  formatResting: {
+    backgroundColor: theme.background,
+  },
+  formatTextSelected: {
+    color: theme.foreground,
+    fontSize: theme.labelSize,
+  },
+  formatTextResting: {
+    color: theme.mutedForeground,
+    fontSize: theme.labelSize,
+  },
+  readout: {
+    color: theme.foreground,
+    fontSize: theme.bodySize,
+  },
+  swatchBlock: {
+    gap: theme.captionGap,
+  },
+  caption: {
+    color: theme.mutedForeground,
+    fontSize: theme.labelSize,
+  },
+  grid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: theme.actionGap,
+  },
+  strip: {
+    flexDirection: 'row',
+    gap: theme.actionGap,
+  },
+  swatch: {
+    borderRadius: theme.radiusMedium,
+  },
+})
+
+export interface ColorSwatch extends ColorChannels {
+  name: string
+  hex: string
+}
+
+type SwatchFlow = 'grid' | 'strip'
+
+type SwatchSize = 'small' | 'medium'
+
+interface ColorPickerShare {
+  swatches: readonly ColorSwatch[]
+  channels: ColorChannels
+  colorFormat: ColorFormat
+  chosenName: string | null
+  chooseSwatch: (swatch: ColorSwatch) => void
+  chooseFormat: (nextFormat: ColorFormat) => void
+  chooseHue: (hue: number) => void
+  chooseAlpha: (alpha: number) => void
+}
+
+const sharedColorPicker = createContext<ColorPickerShare | null>(null)
+
+function useColorPicker(): ColorPickerShare {
+  const share = useContext(sharedColorPicker)
+
+  const isMissingShare = share == null
+
+  if (isMissingShare) {
+    throw new Error('color picker parts must sit inside ColorPicker')
+  }
+
+  return share
+}
+
+function readStartingSwatch(
+  swatches: readonly ColorSwatch[],
+  startingName: string,
+): ColorSwatch {
+  function hasStartingName(swatch: ColorSwatch) {
+    return swatch.name == startingName
+  }
+
+  const starting = swatches.find(hasStartingName)
+
+  const isMissing = starting == null
+
+  if (isMissing) {
+    throw new Error('color picker is missing its starting swatch')
+  }
+
+  return starting
+}
+
+function readChannelsFromSwatch(swatch: ColorSwatch): ColorChannels {
+  return {
+    red: swatch.red,
+    green: swatch.green,
+    blue: swatch.blue,
+    hue: swatch.hue,
+    saturation: swatch.saturation,
+    lightness: swatch.lightness,
+    alpha: swatch.alpha,
+  }
+}
+
+function readFieldColor(channels: ColorChannels): string {
+  const filled = formatColor(channels, 'hex')
+
+  const isMissingFill = filled == null
+
+  if (isMissingFill) {
+    throw new Error('hex color is missing')
+  }
+
+  return filled
+}
+
+function readSwatchSide(size: SwatchSize): number {
+  switch (size) {
+    case 'small':
+      return theme.controlHeightExtraSmall
+
+    case 'medium':
+      return theme.controlHeight
+  }
+}
+
+function pickSwatchFlow(flow: SwatchFlow): StyleProp<ViewStyle> {
+  switch (flow) {
+    case 'grid':
+      return looks.grid
+
+    case 'strip':
+      return looks.strip
+  }
+}
+
+function pickSwatchFrame(isChosen: boolean): ViewStyle {
+  const chosenBorderWidth = 2
+
+  const isMarked = isChosen
+
+  if (isMarked) {
+    return {
+      borderWidth: chosenBorderWidth,
+      borderColor: theme.foreground,
+    }
+  }
+
+  return {
+    borderWidth: frameBorderWidth,
+    borderColor: theme.border,
+  }
+}
+
+function pickFormatLook(isSelected: boolean): StyleProp<ViewStyle> {
+  const isMarked = isSelected
+
+  if (isMarked) {
+    return looks.formatSelected
+  }
+
+  return looks.formatResting
+}
+
+function pickFormatText(isSelected: boolean): StyleProp<TextStyle> {
+  const isMarked = isSelected
+
+  if (isMarked) {
+    return looks.formatTextSelected
+  }
+
+  return looks.formatTextResting
+}
+
+interface ColorPickerProps {
+  children: ReactNode
+  startingName: string
+  swatches: readonly ColorSwatch[]
+}
+
+export function ColorPicker({
+  children,
+  startingName,
+  swatches,
+}: ColorPickerProps) {
+  function createStartingChannels(): ColorChannels {
+    const starting = readStartingSwatch(swatches, startingName)
+
+    return readChannelsFromSwatch(starting)
+  }
+
+  const [channels, setChannels] = useState(createStartingChannels)
+  const [colorFormat, setColorFormat] = useState<ColorFormat>('hex')
+  const [chosenName, setChosenName] = useState<string | null>(startingName)
+
+  function chooseSwatch(swatch: ColorSwatch) {
+    setChosenName(swatch.name)
+    setChannels(readChannelsFromSwatch(swatch))
+  }
+
+  function chooseFormat(nextFormat: ColorFormat) {
+    setColorFormat(nextFormat)
+  }
+
+  function chooseHue(hue: number) {
+    function replaceHue(current: ColorChannels): ColorChannels {
+      const rgb = readRgbFromHsl(hue, current.saturation, current.lightness)
+
+      return {
+        red: rgb.red,
+        green: rgb.green,
+        blue: rgb.blue,
+        hue,
+        saturation: current.saturation,
+        lightness: current.lightness,
+        alpha: current.alpha,
+      }
+    }
+
+    setChosenName(null)
+    setChannels(replaceHue)
+  }
+
+  function chooseAlpha(alpha: number) {
+    function replaceAlpha(current: ColorChannels): ColorChannels {
+      return {
+        red: current.red,
+        green: current.green,
+        blue: current.blue,
+        hue: current.hue,
+        saturation: current.saturation,
+        lightness: current.lightness,
+        alpha,
+      }
+    }
+
+    setChosenName(null)
+    setChannels(replaceAlpha)
+  }
+
+  const share: ColorPickerShare = {
+    swatches,
+    channels,
+    colorFormat,
+    chosenName,
+    chooseSwatch,
+    chooseFormat,
+    chooseHue,
+    chooseAlpha,
+  }
+
+  return (
+    <sharedColorPicker.Provider value={share}>
+      <View style={looks.picker}>{children}</View>
+    </sharedColorPicker.Provider>
+  )
+}
+
+export function ColorPickerField() {
+  const share = useColorPicker()
+  const swatchColor = readFieldColor(share.channels)
+
+  return <View style={[looks.field, { backgroundColor: swatchColor }]} />
+}
+
+interface ColorPickerHueSliderProps {
+  label: string
+}
+
+export function ColorPickerHueSlider({ label }: ColorPickerHueSliderProps) {
+  const share = useColorPicker()
+  const hueTop = 360
+  const hueThumbs = [share.channels.hue]
+
+  function handleHueChange(nextThumbs: readonly number[]) {
+    const nextHue = nextThumbs[0]
+
+    const isHueMissing = nextHue == null
+
+    if (isHueMissing) {
+      return
+    }
+
+    share.chooseHue(nextHue)
+  }
+
+  return (
+    <View style={looks.sliderBlock}>
+      <Text style={looks.sliderLabel}>{label}</Text>
+      <Slider max={hueTop} onValueChange={handleHueChange} value={hueThumbs} />
+    </View>
+  )
+}
+
+interface ColorPickerAlphaSliderProps {
+  label: string
+}
+
+export function ColorPickerAlphaSlider({
+  label,
+}: ColorPickerAlphaSliderProps) {
+  const share = useColorPicker()
+  const alphaTop = 100
+  const alphaPercent = Math.round(share.channels.alpha * alphaTop)
+  const alphaThumbs = [alphaPercent]
+
+  function handleAlphaChange(nextThumbs: readonly number[]) {
+    const nextPercent = nextThumbs[0]
+
+    const isPercentMissing = nextPercent == null
+
+    if (isPercentMissing) {
+      return
+    }
+
+    const nextAlpha = nextPercent / alphaTop
+
+    share.chooseAlpha(nextAlpha)
+  }
+
+  return (
+    <View style={looks.sliderBlock}>
+      <Text style={looks.sliderLabel}>{label}</Text>
+      <Slider
+        max={alphaTop}
+        onValueChange={handleAlphaChange}
+        value={alphaThumbs}
+      />
+    </View>
+  )
+}
+
+interface FormatChoice {
+  id: ColorFormat
+  label: string
+}
+
+interface ColorFormatLabels {
+  hex: string
+  rgb: string
+  hsl: string
+}
+
+interface ColorPickerFormatsProps {
+  labels: ColorFormatLabels
+}
+
+interface FormatChoiceButtonProps {
+  choice: FormatChoice
+}
+
+function FormatChoiceButton({ choice }: FormatChoiceButtonProps) {
+  const share = useColorPicker()
+
+  function handleFormatPress() {
+    share.chooseFormat(choice.id)
+  }
+
+  const isSelected = share.colorFormat == choice.id
+  const formatLook = pickFormatLook(isSelected)
+  const formatText = pickFormatText(isSelected)
+
+  return (
+    <Pressable
+      accessibilityLabel={choice.label}
+      accessibilityRole="button"
+      accessibilityState={{ selected: isSelected }}
+      onPress={handleFormatPress}
+      style={[looks.formatChoice, formatLook]}
+    >
+      <Text style={formatText}>{choice.label}</Text>
+    </Pressable>
+  )
+}
+
+export function ColorPickerFormats({ labels }: ColorPickerFormatsProps) {
+  const choices: readonly FormatChoice[] = [
+    { id: 'hex', label: labels.hex },
+    { id: 'rgb', label: labels.rgb },
+    { id: 'hsl', label: labels.hsl },
+  ]
+
+  function showFormatChoice(choice: FormatChoice) {
+    return <FormatChoiceButton key={choice.id} choice={choice} />
+  }
+
+  return <View style={looks.formatRow}>{choices.map(showFormatChoice)}</View>
+}
+
+interface ColorPickerReadoutProps {
+  label: string
+}
+
+export function ColorPickerReadout({ label }: ColorPickerReadoutProps) {
+  const share = useColorPicker()
+  const colorText = formatColor(share.channels, share.colorFormat)
+
+  const isMissingText = colorText == null
+
+  if (isMissingText) {
+    throw new Error('color text is missing')
+  }
+
+  return (
+    <Text accessibilityLabel={label} style={looks.readout}>
+      {colorText}
+    </Text>
+  )
+}
+
+interface ColorSwatchButtonProps {
+  side: number
+  swatch: ColorSwatch
+}
+
+function ColorSwatchButton({ side, swatch }: ColorSwatchButtonProps) {
+  const share = useColorPicker()
+
+  function handleSwatchPress() {
+    share.chooseSwatch(swatch)
+  }
+
+  const isChosen = share.chosenName == swatch.name
+  const swatchColor = swatch.hex
+  const frame = pickSwatchFrame(isChosen)
+
+  return (
+    <Pressable
+      accessibilityLabel={swatch.name}
+      accessibilityRole="button"
+      accessibilityState={{ selected: isChosen }}
+      onPress={handleSwatchPress}
+      style={[
+        looks.swatch,
+        frame,
+        {
+          width: side,
+          height: side,
+          backgroundColor: swatchColor,
+        },
+      ]}
+    />
+  )
+}
+
+interface SwatchCaptionProps {
+  caption: string | null
+}
+
+function SwatchCaption({ caption }: SwatchCaptionProps) {
+  const isCaptionMissing = caption == null
+
+  if (isCaptionMissing) {
+    return null
+  }
+
+  return <Text style={looks.caption}>{caption}</Text>
+}
+
+interface ColorPickerSwatchesProps {
+  caption: string | null
+  flow: SwatchFlow
+  size: SwatchSize
+}
+
+export function ColorPickerSwatches({
+  caption,
+  flow,
+  size,
+}: ColorPickerSwatchesProps) {
+  const share = useColorPicker()
+  const side = readSwatchSide(size)
+  const flowLook = pickSwatchFlow(flow)
+
+  function showSwatch(swatch: ColorSwatch) {
+    return <ColorSwatchButton key={swatch.name} side={side} swatch={swatch} />
+  }
+
+  return (
+    <View style={looks.swatchBlock}>
+      <SwatchCaption caption={caption} />
+      <View style={flowLook}>{share.swatches.map(showSwatch)}</View>
+    </View>
+  )
+}
