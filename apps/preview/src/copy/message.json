@@ -1,0 +1,12 @@
+{
+  "title": "Message",
+  "description": "A conversation row with an avatar, a header, a note, and a footer. Start keeps the avatar on the left. End moves it to the right.",
+  "startAvatar": "A",
+  "startHeader": "Alex",
+  "startNote": "The notes are ready to share.",
+  "startFooter": "Sent at 9:41",
+  "endAvatar": "B",
+  "endHeader": "Blair",
+  "endNote": "I will read them this afternoon.",
+  "endFooter": "Sent at 9:42"
+}
