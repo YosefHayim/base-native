@@ -21,6 +21,7 @@
     "./progress": "./src/progress.tsx",
     "./kbd": "./src/kbd.tsx",
     "./label": "./src/label.tsx",
+    "./table": "./src/table.tsx",
     "./textarea": "./src/textarea.tsx",
     "./accordion": "./src/accordion.tsx",
     "./radio-group": "./src/radio-group.tsx",
