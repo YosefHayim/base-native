@@ -1,0 +1,165 @@
+import {
+  StyleSheet,
+  TextInput,
+  type StyleProp,
+  type TextStyle,
+} from 'react-native'
+
+import { theme } from './theme'
+
+const textareaMinHeight = 64
+const textareaBorderWidth = 1
+
+const looks = StyleSheet.create({
+  field: {
+    width: '100%',
+    minHeight: textareaMinHeight,
+    borderWidth: textareaBorderWidth,
+    borderColor: theme.input,
+    borderRadius: theme.radiusMedium,
+    backgroundColor: theme.transparent,
+    paddingHorizontal: theme.fieldPaddingHorizontal,
+    paddingVertical: theme.actionGap,
+    fontSize: theme.bodySize,
+    color: theme.foreground,
+    // Android centers a multiline field unless the text starts at the top.
+    textAlignVertical: 'top',
+  },
+  invalid: {
+    borderColor: theme.destructive,
+  },
+  disabled: {
+    opacity: theme.disabledOpacity,
+  },
+})
+
+interface TextareaProps {
+  value?: string
+  defaultValue?: string
+  onChangeText?: (typedText: string) => void
+  placeholder?: string
+  disabled?: boolean
+  invalid?: boolean
+  style?: StyleProp<TextStyle>
+}
+
+type TextareaWriting = Pick<
+  TextareaProps,
+  'value' | 'defaultValue' | 'onChangeText' | 'placeholder'
+>
+
+// Leave a missing string off the field so TextInput stays uncontrolled.
+function includeTyped(
+  writing: TextareaWriting,
+  typed: string | undefined,
+): TextareaWriting {
+  const isTypedMissing = typed == null
+
+  if (isTypedMissing) {
+    return writing
+  }
+
+  return {
+    ...writing,
+    value: typed,
+  }
+}
+
+function includeDefault(
+  writing: TextareaWriting,
+  defaultTyped: string | undefined,
+): TextareaWriting {
+  const isDefaultMissing = defaultTyped == null
+
+  if (isDefaultMissing) {
+    return writing
+  }
+
+  return {
+    ...writing,
+    defaultValue: defaultTyped,
+  }
+}
+
+function includeChange(
+  writing: TextareaWriting,
+  onChangeText: ((typedText: string) => void) | undefined,
+): TextareaWriting {
+  const isChangeMissing = onChangeText == null
+
+  if (isChangeMissing) {
+    return writing
+  }
+
+  return {
+    ...writing,
+    onChangeText,
+  }
+}
+
+function includePlaceholder(
+  writing: TextareaWriting,
+  placeholder: string | undefined,
+): TextareaWriting {
+  const isPlaceholderMissing = placeholder == null
+
+  if (isPlaceholderMissing) {
+    return writing
+  }
+
+  return {
+    ...writing,
+    placeholder,
+  }
+}
+
+function pickInvalidLook(isInvalid: boolean) {
+  const isBorderInvalid = isInvalid
+
+  if (isBorderInvalid) {
+    return looks.invalid
+  }
+
+  return null
+}
+
+function pickDisabledLook(isDisabled: boolean) {
+  const isFieldDisabled = isDisabled
+
+  if (isFieldDisabled) {
+    return looks.disabled
+  }
+
+  return null
+}
+
+export function Textarea({
+  value,
+  defaultValue,
+  onChangeText,
+  placeholder,
+  disabled = false,
+  invalid = false,
+  style,
+}: TextareaProps) {
+  const isFieldDisabled = disabled
+  const isEditable = isFieldDisabled == false
+  const invalidLook = pickInvalidLook(invalid)
+  const disabledLook = pickDisabledLook(isFieldDisabled)
+
+  const withTyped = includeTyped({}, value)
+  const withDefault = includeDefault(withTyped, defaultValue)
+  const withChange = includeChange(withDefault, onChangeText)
+  const writing = includePlaceholder(withChange, placeholder)
+
+  return (
+    <TextInput
+      accessibilityState={{ disabled: isFieldDisabled }}
+      editable={isEditable}
+      multiline={true}
+      placeholderTextColor={theme.mutedForeground}
+      style={[looks.field, invalidLook, disabledLook, style]}
+      {...writing}
+    />
+  )
+}
