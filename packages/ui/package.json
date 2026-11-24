@@ -35,6 +35,7 @@
     "./popover": "./src/popover.tsx",
     "./slider": "./src/slider.tsx",
     "./tooltip": "./src/tooltip.tsx",
+    "./button-group": "./src/button-group.tsx",
     "./theme": "./src/theme.ts"
   },
   "peerDependencies": {
