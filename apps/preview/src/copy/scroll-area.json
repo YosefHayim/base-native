@@ -1,0 +1,14 @@
+{
+  "title": "Scroll area",
+  "description": "A framed list that scrolls when the lines are taller than the frame. A bar sits at the end.",
+  "lines": [
+    "The first note stays at the top.",
+    "A second note follows it.",
+    "The third note is still in view.",
+    "The fourth note starts to crowd the frame.",
+    "The fifth note needs a scroll.",
+    "The sixth note sits below the fold.",
+    "The seventh note is further down.",
+    "The last note is only reached by scrolling."
+  ]
+}

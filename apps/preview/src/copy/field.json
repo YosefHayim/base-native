@@ -1,0 +1,10 @@
+{
+  "title": "Field",
+  "description": "The layout around a control: a label, a short note, and an error.",
+  "fieldLabel": "Email",
+  "fieldDescription": "Used to send the receipt.",
+  "fieldError": "Enter an email address.",
+  "verticalCaption": "Vertical",
+  "horizontalCaption": "Horizontal",
+  "responsiveCaption": "Responsive"
+}

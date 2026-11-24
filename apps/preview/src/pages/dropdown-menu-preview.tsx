@@ -1,0 +1,91 @@
+import {
+  DropdownMenu,
+  DropdownMenuCheckboxItem,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+} from 'base-native/dropdown-menu'
+import { theme } from 'base-native/theme'
+import { useState } from 'react'
+import { StyleSheet, Text } from 'react-native'
+
+import copy from '@/copy/dropdown-menu.json'
+
+const triggerBorderWidth = 1
+
+type MenuChoiceVariant = 'default' | 'destructive'
+
+interface MenuChoice {
+  key: string
+  label: string
+  variant: MenuChoiceVariant
+}
+
+const MENU_CHOICES: readonly MenuChoice[] = [
+  { key: 'profile', label: copy.profile, variant: 'default' },
+  { key: 'logOut', label: copy.logOut, variant: 'destructive' },
+]
+
+function showMenuChoice(choice: MenuChoice) {
+  const isDestructive = choice.variant == 'destructive'
+
+  if (isDestructive) {
+    return (
+      <DropdownMenuItem key={choice.key} variant="destructive">
+        {choice.label}
+      </DropdownMenuItem>
+    )
+  }
+
+  return <DropdownMenuItem key={choice.key}>{choice.label}</DropdownMenuItem>
+}
+
+export function DropdownMenuPreview() {
+  const [isStatusShown, setIsStatusShown] = useState(false)
+
+  function handleStatusChange(nextChecked: boolean) {
+    setIsStatusShown(nextChecked)
+  }
+
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger style={looks.trigger}>
+        <Text style={looks.triggerLabel}>{copy.trigger}</Text>
+      </DropdownMenuTrigger>
+
+      <DropdownMenuContent>
+        <DropdownMenuLabel>{copy.accountLabel}</DropdownMenuLabel>
+
+        {MENU_CHOICES.map(showMenuChoice)}
+
+        <DropdownMenuSeparator />
+
+        <DropdownMenuCheckboxItem
+          checked={isStatusShown}
+          onCheckedChange={handleStatusChange}
+        >
+          {copy.showStatus}
+        </DropdownMenuCheckboxItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  )
+}
+
+const looks = StyleSheet.create({
+  trigger: {
+    alignSelf: 'flex-start',
+    justifyContent: 'center',
+    minHeight: theme.controlHeight,
+    paddingHorizontal: theme.buttonPaddingSmall,
+    backgroundColor: theme.background,
+    borderColor: theme.border,
+    borderRadius: theme.radiusMedium,
+    borderWidth: triggerBorderWidth,
+  },
+  triggerLabel: {
+    color: theme.foreground,
+    fontSize: theme.labelSize,
+    fontWeight: '500',
+  },
+})
