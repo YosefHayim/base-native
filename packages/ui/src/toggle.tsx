@@ -1,5 +1,7 @@
-import { type ReactNode, useState } from 'react'
+import { type ReactNode, useEffect, useState } from 'react'
 import {
+  Animated,
+  Platform,
   Pressable,
   type StyleProp,
   StyleSheet,
@@ -54,18 +56,19 @@ const looks = StyleSheet.create({
   defaultOff: {
     backgroundColor: theme.transparent,
   },
-  defaultOn: {
-    backgroundColor: theme.accent,
-  },
   outlineOff: {
     backgroundColor: theme.transparent,
     borderWidth: OUTLINE_BORDER_WIDTH,
     borderColor: theme.border,
   },
-  outlineOn: {
+  fill: {
+    position: 'absolute',
+    top: 0,
+    right: 0,
+    bottom: 0,
+    left: 0,
     backgroundColor: theme.accent,
-    borderWidth: OUTLINE_BORDER_WIDTH,
-    borderColor: theme.border,
+    borderRadius: theme.radiusMedium,
   },
   label: {
     color: theme.foreground,
@@ -77,48 +80,37 @@ const looks = StyleSheet.create({
   },
 })
 
-type TogglePlate =
-  | (typeof looks)['defaultOff']
-  | (typeof looks)['defaultOn']
-  | (typeof looks)['outlineOff']
-  | (typeof looks)['outlineOn']
+type TogglePlate = (typeof looks)['defaultOff'] | (typeof looks)['outlineOff']
 
 type ToggleSizeLook =
   | (typeof looks)['sizeDefault']
   | (typeof looks)['sizeSmall']
   | (typeof looks)['sizeLarge']
 
-function pickDefaultPlate(isPressed: boolean): TogglePlate {
-  const isOn = isPressed
-
-  if (isOn) {
-    return looks.defaultOn
-  }
-
-  return looks.defaultOff
-}
-
-function pickOutlinePlate(isPressed: boolean): TogglePlate {
-  const isOn = isPressed
-
-  if (isOn) {
-    return looks.outlineOn
-  }
-
-  return looks.outlineOff
-}
-
-function pickTogglePlate(
-  variant: ToggleVariant,
-  isPressed: boolean,
-): TogglePlate {
+function pickTogglePlate(variant: ToggleVariant): TogglePlate {
   switch (variant) {
     case 'default':
-      return pickDefaultPlate(isPressed)
+      return looks.defaultOff
 
     case 'outline':
-      return pickOutlinePlate(isPressed)
+      return looks.outlineOff
   }
+}
+
+function readPressedFill(isPressed: boolean): number {
+  const isOn = isPressed
+
+  if (isOn) {
+    return 1
+  }
+
+  return 0
+}
+
+function createPressedFill(startPressed: boolean) {
+  const startFill = readPressedFill(startPressed)
+
+  return new Animated.Value(startFill)
 }
 
 function pickToggleSize(size: ToggleSize): ToggleSizeLook {
@@ -172,8 +164,28 @@ export function Toggle({
   const [storedPressed, setStoredPressed] = useState(defaultPressed)
   const pressedOrNull = pressed ?? null
   const shownPressed = pickTogglePressed(pressedOrNull, storedPressed)
+  const [fill] = useState(function createStoredFill() {
+    return createPressedFill(shownPressed)
+  })
   const sizeLook = pickToggleSize(size)
-  const plate = pickTogglePlate(variant, shownPressed)
+  const plate = pickTogglePlate(variant)
+
+  useEffect(
+    function fadePressedPlate() {
+      const fadeMilliseconds = 200
+      const fillTarget = readPressedFill(shownPressed)
+      const isWeb = Platform.OS == 'web'
+
+      const fade = Animated.timing(fill, {
+        toValue: fillTarget,
+        duration: fadeMilliseconds,
+        useNativeDriver: isWeb == false,
+      })
+
+      fade.start()
+    },
+    [fill, shownPressed],
+  )
 
   function handlePress() {
     const isPressBlocked = disabled
@@ -219,6 +231,10 @@ export function Toggle({
       onPress={handlePress}
       style={chosenStyle}
     >
+      <Animated.View
+        pointerEvents="none"
+        style={[looks.fill, { opacity: fill }]}
+      />
       <ToggleLabel>{children}</ToggleLabel>
     </Pressable>
   )

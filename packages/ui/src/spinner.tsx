@@ -2,10 +2,11 @@ import { useEffect, useState } from 'react'
 import {
   Animated,
   Easing,
+  Platform,
   type StyleProp,
-  StyleSheet,
   type ViewStyle,
 } from 'react-native'
+import Svg, { Circle } from 'react-native-svg'
 
 import { theme } from './theme'
 
@@ -17,50 +18,43 @@ const SPIN_START = 0
 const SPIN_END = 1
 const spinnerStroke = 2
 
-// Wider than the box, so the arc stays a circle at every size.
-const roundRadius = 999
-
-const looks = StyleSheet.create({
-  arc: {
-    borderRadius: roundRadius,
-    borderWidth: spinnerStroke,
-    borderColor: theme.foreground,
-    borderTopColor: theme.transparent,
-  },
-  sizeSmall: {
-    width: SPINNER_SMALL_SIZE,
-    height: SPINNER_SMALL_SIZE,
-  },
-  sizeDefault: {
-    width: SPINNER_DEFAULT_SIZE,
-    height: SPINNER_DEFAULT_SIZE,
-  },
-  sizeLarge: {
-    width: SPINNER_LARGE_SIZE,
-    height: SPINNER_LARGE_SIZE,
-  },
-  sizeExtraLarge: {
-    width: SPINNER_EXTRA_LARGE_SIZE,
-    height: SPINNER_EXTRA_LARGE_SIZE,
-  },
-})
-
 export type SpinnerSize = 'sm' | 'default' | 'lg' | 'xl'
 
-export function pickSpinnerBox(size: SpinnerSize): ViewStyle {
+function readDashOffset(circumference: number, drawn: number): number {
+  return circumference * (1 - drawn)
+}
+
+export function readSpinnerSide(size: SpinnerSize): number {
   switch (size) {
     case 'sm':
-      return looks.sizeSmall
+      return SPINNER_SMALL_SIZE
 
     case 'default':
-      return looks.sizeDefault
+      return SPINNER_DEFAULT_SIZE
 
     case 'lg':
-      return looks.sizeLarge
+      return SPINNER_LARGE_SIZE
 
     case 'xl':
-      return looks.sizeExtraLarge
+      return SPINNER_EXTRA_LARGE_SIZE
   }
+}
+
+export function pickSpinnerBox(size: SpinnerSize): ViewStyle {
+  const side = readSpinnerSide(size)
+
+  return {
+    width: side,
+    height: side,
+  }
+}
+
+function createSpin() {
+  return new Animated.Value(SPIN_START)
+}
+
+function createDraw() {
+  return new Animated.Value(SPIN_START)
 }
 
 interface SpinnerProps {
@@ -69,53 +63,106 @@ interface SpinnerProps {
 }
 
 export function Spinner({ size = 'default', style }: SpinnerProps) {
-  function createSpin() {
-    return new Animated.Value(SPIN_START)
-  }
-
   const [spin] = useState(createSpin)
+  const [draw] = useState(createDraw)
+  const side = readSpinnerSide(size)
+  const radius = (side - spinnerStroke) / 2
+  const center = side / 2
+  const circumference = 2 * Math.PI * radius
+  const [dashOffset, setDashOffset] = useState(circumference)
+
+  useEffect(
+    function followArc() {
+      function rememberDrawn(drawn: { value: number }) {
+        setDashOffset(readDashOffset(circumference, drawn.value))
+      }
+
+      const follow = draw.addListener(rememberDrawn)
+
+      function stopFollow() {
+        draw.removeListener(follow)
+      }
+
+      return stopFollow
+    },
+    [circumference, draw],
+  )
 
   useEffect(
     function turnArc() {
-      const spinTurnMilliseconds = 1000
+      const spinTurnMilliseconds = 900
+
+      const isWeb = Platform.OS == 'web'
 
       const turn = Animated.timing(spin, {
         toValue: SPIN_END,
         duration: spinTurnMilliseconds,
         easing: Easing.linear,
-        useNativeDriver: true,
+        useNativeDriver: isWeb == false,
+      })
+
+      // The arc length is read in JavaScript, so the native driver cannot run it.
+      const drawArc = Animated.timing(draw, {
+        toValue: SPIN_END,
+        duration: spinTurnMilliseconds,
+        easing: Easing.out(Easing.cubic),
+        useNativeDriver: false,
       })
 
       const spinLoop = Animated.loop(turn)
+      const drawLoop = Animated.loop(drawArc)
 
       spinLoop.start()
+      drawLoop.start()
 
       function stopSpin() {
         spinLoop.stop()
+        drawLoop.stop()
       }
 
       return stopSpin
     },
-    [spin],
+    [draw, spin],
   )
-
-  const spinStartAngle = '0deg'
-  const spinEndAngle = '360deg'
 
   const rotation = spin.interpolate({
     inputRange: [SPIN_START, SPIN_END],
-    outputRange: [spinStartAngle, spinEndAngle],
+    outputRange: ['0deg', '360deg'],
   })
 
   const spinLook = { transform: [{ rotate: rotation }] }
   const chosenSize = pickSpinnerBox(size)
+  const dash = `${circumference} ${circumference}`
 
   return (
     <Animated.View
       accessibilityLabel="Loading"
       accessible={true}
       role="status"
-      style={[looks.arc, style, chosenSize, spinLook]}
-    />
+      style={[chosenSize, style, spinLook]}
+    >
+      <Svg height={side} width={side}>
+        <Circle
+          cx={center}
+          cy={center}
+          fill="none"
+          r={radius}
+          stroke={theme.border}
+          strokeWidth={spinnerStroke}
+        />
+
+        <Circle
+          cx={center}
+          cy={center}
+          fill="none"
+          r={radius}
+          stroke={theme.foreground}
+          strokeDasharray={dash}
+          strokeDashoffset={dashOffset}
+          strokeLinecap="round"
+          strokeWidth={spinnerStroke}
+        />
+      </Svg>
+    </Animated.View>
   )
 }

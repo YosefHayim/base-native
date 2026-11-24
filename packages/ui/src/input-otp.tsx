@@ -15,6 +15,7 @@ const caretHeight = 16
 const separatorWidth = 16
 const separatorHeight = 1
 const slotBorderWidth = 1
+const SLOT_RING_OFFSET = 0
 
 interface CodeFieldShared {
   code: string
@@ -49,7 +50,10 @@ const looks = StyleSheet.create({
     margin: 0,
     padding: 0,
     borderWidth: 0,
+    opacity: 0,
+    outlineStyle: 'solid',
     outlineWidth: 0,
+    outlineColor: theme.transparent,
     color: theme.transparent,
     backgroundColor: theme.transparent,
   },
@@ -73,6 +77,15 @@ const looks = StyleSheet.create({
   },
   slotActive: {
     borderColor: theme.ring,
+    boxShadow: [
+      {
+        offsetX: SLOT_RING_OFFSET,
+        offsetY: SLOT_RING_OFFSET,
+        blurRadius: SLOT_RING_OFFSET,
+        spreadDistance: theme.focusRingWidth,
+        color: theme.focusRing,
+      },
+    ],
   },
   character: {
     color: theme.foreground,
