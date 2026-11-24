@@ -1,0 +1,10 @@
+{
+  "title": "Avatar",
+  "description": "A round picture, initials when that picture fails, a badge on the corner, and an overlapping group with a count.",
+  "brokenImageAddress": "data:image/png;base64,aaaa",
+  "brokenImageLabel": "Person whose picture failed",
+  "fallbackLetters": "CN",
+  "secondLetters": "LR",
+  "extraCount": "+3",
+  "badgeLetters": "ER"
+}
