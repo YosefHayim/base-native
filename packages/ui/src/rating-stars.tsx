@@ -79,12 +79,13 @@ function StarGlyph({ color, side }: StarGlyphProps) {
 }
 
 interface RatingStarProps {
+  color: string
   fill: number
   side: number
   starIndex: number
 }
 
-function RatingStar({ fill, side, starIndex }: RatingStarProps) {
+function RatingStar({ color, fill, side, starIndex }: RatingStarProps) {
   const rawClipId = useId()
   const isEmpty = fill == 0
 
@@ -95,7 +96,7 @@ function RatingStar({ fill, side, starIndex }: RatingStarProps) {
   const isFull = fill == 1
 
   if (isFull) {
-    return <StarGlyph color={theme.foreground} side={side} />
+    return <StarGlyph color={color} side={side} />
   }
 
   const clipWidth = starViewBoxSide * fill
@@ -112,7 +113,7 @@ function RatingStar({ fill, side, starIndex }: RatingStarProps) {
             </ClipPath>
           </Defs>
           <G clipPath={`url(#${clipId})`}>
-            <Path d={starPath} fill={theme.foreground} />
+            <Path d={starPath} fill={color} />
           </G>
         </Svg>
       </View>
@@ -122,10 +123,12 @@ function RatingStar({ fill, side, starIndex }: RatingStarProps) {
 
 interface RatingStarsProps {
   value: number
+  color?: string
   size?: RatingSize
 }
 
 function showRatingStar(star: {
+  color: string
   fill: number
   side: number
   starIndex: number
@@ -133,6 +136,7 @@ function showRatingStar(star: {
   return (
     <RatingStar
       key={star.starIndex}
+      color={star.color}
       fill={star.fill}
       side={star.side}
       starIndex={star.starIndex}
@@ -140,13 +144,14 @@ function showRatingStar(star: {
   )
 }
 
-export function RatingStars({ value, size = 'm' }: RatingStarsProps) {
+export function RatingStars({ color, size = 'm', value }: RatingStarsProps) {
   const side = readRatingSide(size)
+  const ink = color ?? theme.foreground
 
   function pickStar(starIndex: number) {
     const fill = readStarFill(value, starIndex)
 
-    return { fill, side, starIndex }
+    return { color: ink, fill, side, starIndex }
   }
 
   const stars = starIndexes.map(pickStar)

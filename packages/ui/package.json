@@ -78,8 +78,11 @@
     "./file-upload": "./src/file-upload.tsx",
     "./play-button": "./src/play-button.tsx",
     "./rating-badge": "./src/rating-badge.tsx",
+    "./qr-code": "./src/qr-code.tsx",
     "./rating-stars": "./src/rating-stars.tsx",
+    "./social-button": "./src/social-button.tsx",
     "./tag": "./src/tag.tsx",
+    "./video-player": "./src/video-player.tsx",
     "./theme": "./src/theme.ts"
   },
   "peerDependencies": {

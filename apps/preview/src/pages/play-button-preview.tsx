@@ -1,4 +1,4 @@
-import { PlayButton } from 'base-native/play-button'
+import { PlayButton, type PlayMarkKind } from 'base-native/play-button'
 import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
@@ -23,6 +23,14 @@ function readPlayCaption(isPlaying: boolean): string {
   return copy.paused
 }
 
+function readPlayMark(isPlaying: boolean): PlayMarkKind {
+  if (isPlaying) {
+    return 'pause'
+  }
+
+  return 'play'
+}
+
 export function PlayButtonPreview() {
   const [isPlaying, setIsPlaying] = useState(false)
 
@@ -37,7 +45,7 @@ export function PlayButtonPreview() {
   return (
     <View style={looks.stack}>
       <View style={looks.row}>
-        <PlayButton onPress={handlePlayPress} />
+        <PlayButton mark={readPlayMark(isPlaying)} onPress={handlePlayPress} />
         <Text style={looks.caption}>{caption}</Text>
       </View>
       <View style={looks.row}>{playButtonSizes.map(showStillPlayButton)}</View>

@@ -1,0 +1,9 @@
+{
+  "title": "Video player",
+  "description": "Play, mute, seek, and fullscreen. The large size adds volume and speed.",
+  "sampleUrl": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
+  "thumbnailUrl": "https://interactive-examples.mdn.mozilla.net/media/cc0-images/grapefruit-slice-332-332.jpg",
+  "small": "Small",
+  "medium": "Medium",
+  "large": "Large"
+}

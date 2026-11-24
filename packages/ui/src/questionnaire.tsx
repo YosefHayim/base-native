@@ -344,6 +344,29 @@ function stampNode(node: ReactNode, nextIndex: number): StampPass {
   }
 }
 
+function readStampedChildren(stampedList: ReactNode[]): ReactNode {
+  const isEmpty = stampedList.length == 0
+
+  if (isEmpty) {
+    return null
+  }
+
+  const isSingle = stampedList.length == 1
+
+  if (isSingle) {
+    const onlyChild = stampedList[0]
+    const isOnlyChildMissing = onlyChild == null
+
+    if (isOnlyChildMissing) {
+      return null
+    }
+
+    return onlyChild
+  }
+
+  return stampedList
+}
+
 function stampNodes(nodes: ReactNode, startIndex: number): StampPass {
   const childList = Children.toArray(nodes)
   const stampedList: ReactNode[] = []
@@ -358,7 +381,7 @@ function stampNodes(nodes: ReactNode, startIndex: number): StampPass {
 
   return {
     nextIndex,
-    stamped: stampedList,
+    stamped: readStampedChildren(stampedList),
   }
 }
 

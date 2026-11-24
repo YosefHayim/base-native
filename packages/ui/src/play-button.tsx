@@ -1,9 +1,11 @@
+import type { ReactNode } from 'react'
 import { Pressable, View } from 'react-native'
-import Svg, { Path } from 'react-native-svg'
+import Svg, { Path, Rect } from 'react-native-svg'
 
 import { theme } from './theme'
 
 export type PlayButtonSize = 's' | 'm' | 'l' | 'xl'
+export type PlayMarkKind = 'play' | 'pause'
 
 function readPlayButtonSide(size: PlayButtonSize): number {
   switch (size) {
@@ -33,12 +35,59 @@ function PlayMark({ side }: PlayMarkProps) {
   )
 }
 
+function PauseMark({ side }: PlayMarkProps) {
+  const barWidth = 2
+  const barHeight = 12
+  const barTop = 6
+  const leftBar = 8
+  const rightBar = 14
+
+  return (
+    <Svg height={side} viewBox="0 0 24 24" width={side}>
+      <Rect
+        fill={theme.primaryForeground}
+        height={barHeight}
+        width={barWidth}
+        x={leftBar}
+        y={barTop}
+      />
+      <Rect
+        fill={theme.primaryForeground}
+        height={barHeight}
+        width={barWidth}
+        x={rightBar}
+        y={barTop}
+      />
+    </Svg>
+  )
+}
+
+interface PlayGlyphProps {
+  mark: PlayMarkKind
+  side: number
+}
+
+function PlayGlyph({ mark, side }: PlayGlyphProps): ReactNode {
+  switch (mark) {
+    case 'play':
+      return <PlayMark side={side} />
+
+    case 'pause':
+      return <PauseMark side={side} />
+  }
+}
+
 interface PlayButtonProps {
+  mark?: PlayMarkKind
   size?: PlayButtonSize
   onPress?: () => void
 }
 
-export function PlayButton({ size = 'm', onPress }: PlayButtonProps) {
+export function PlayButton({
+  mark = 'play',
+  size = 'm',
+  onPress,
+}: PlayButtonProps) {
   const side = readPlayButtonSide(size)
   const radius = side / 2
   const press = onPress ?? null
@@ -55,14 +104,14 @@ export function PlayButton({ size = 'm', onPress }: PlayButtonProps) {
   if (hasPress) {
     return (
       <Pressable accessibilityRole="button" onPress={press} style={plate}>
-        <PlayMark side={side} />
+        <PlayGlyph mark={mark} side={side} />
       </Pressable>
     )
   }
 
   return (
     <View style={plate}>
-      <PlayMark side={side} />
+      <PlayGlyph mark={mark} side={side} />
     </View>
   )
 }

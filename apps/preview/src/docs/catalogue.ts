@@ -54,6 +54,7 @@ export type CatalogueHref =
   | '/components/popover'
   | '/components/progress'
   | '/components/questionnaire'
+  | '/components/qr-code'
   | '/components/radio-group'
   | '/components/rating'
   | '/components/resizable'
@@ -64,6 +65,7 @@ export type CatalogueHref =
   | '/components/sidebar'
   | '/components/skeleton'
   | '/components/slider'
+  | '/components/social-button'
   | '/components/sonner'
   | '/components/spinner'
   | '/components/switch'
@@ -77,6 +79,7 @@ export type CatalogueHref =
   | '/components/toggle-group'
   | '/components/tooltip'
   | '/components/trace'
+  | '/components/video-player'
 
 export interface CatalogueComingEntry {
   kind: 'coming'
@@ -166,6 +169,7 @@ export const catalogueEntries: CatalogueEntry[] = [
   createLiveCard('Popover', '/components/popover'),
   createLiveCard('Progress', '/components/progress'),
   createLiveCard('Questionnaire', '/components/questionnaire'),
+  createLiveCard('QR code', '/components/qr-code'),
   createLiveCard('Radio group', '/components/radio-group'),
   createLiveCard('Rating', '/components/rating'),
   createLiveCard('Resizable', '/components/resizable'),
@@ -181,6 +185,7 @@ export const catalogueEntries: CatalogueEntry[] = [
     href: '/components/skeleton',
   },
   createLiveCard('Slider', '/components/slider'),
+  createLiveCard('Social button', '/components/social-button'),
   createLiveCard('Sonner', '/components/sonner'),
   createLiveCard('Spinner', '/components/spinner'),
   {
@@ -204,4 +209,5 @@ export const catalogueEntries: CatalogueEntry[] = [
   createLiveCard('Toggle group', '/components/toggle-group'),
   createLiveCard('Tooltip', '/components/tooltip'),
   createLiveCard('Trace', '/components/trace'),
+  createLiveCard('Video player', '/components/video-player'),
 ]
