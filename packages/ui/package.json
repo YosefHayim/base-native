@@ -21,6 +21,7 @@
     "./kbd": "./src/kbd.tsx",
     "./label": "./src/label.tsx",
     "./aspect-ratio": "./src/aspect-ratio.tsx",
+    "./pagination": "./src/pagination.tsx",
     "./theme": "./src/theme.ts"
   },
   "peerDependencies": {
