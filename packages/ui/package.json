@@ -33,6 +33,7 @@
     "./drawer": "./src/drawer.tsx",
     "./alert-dialog": "./src/alert-dialog.tsx",
     "./popover": "./src/popover.tsx",
+    "./input-group": "./src/input-group.tsx",
     "./theme": "./src/theme.ts"
   },
   "peerDependencies": {
