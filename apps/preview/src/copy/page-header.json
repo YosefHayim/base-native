@@ -1,0 +1,14 @@
+{
+  "title": "Page header",
+  "description": "The top of a page: a breadcrumb trail, a title, a supporting line, and two actions. Layouts add a picture, a band, or center the title.",
+  "pageTitle": "Morning roast",
+  "supporting": "Beans from this week's delivery, ready for the board.",
+  "secondary": "Share",
+  "primary": "Publish",
+  "crumbHome": "Kitchen",
+  "crumbSection": "Roasts",
+  "crumbPage": "Morning roast",
+  "imageAddress": "https://interactive-examples.mdn.mozilla.net/media/cc0-images/grapefruit-slice-332-332.jpg",
+  "imageLabel": "Grapefruit slice",
+  "fallbackLetters": "MR"
+}

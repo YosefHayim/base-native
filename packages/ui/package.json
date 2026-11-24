@@ -93,6 +93,7 @@
     "./section-footer": "./src/section-footer.tsx",
     "./metric": "./src/metric.tsx",
     "./inline-cta": "./src/inline-cta.tsx",
+    "./page-header": "./src/page-header.tsx",
     "./theme": "./src/theme.ts"
   },
   "peerDependencies": {
