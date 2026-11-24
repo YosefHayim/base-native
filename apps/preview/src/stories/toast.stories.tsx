@@ -1,67 +1,33 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 import { theme } from 'base-native/theme'
 import {
-  Toast,
-  ToastAction,
-  ToastDescription,
   Toaster,
   ToastProvider,
-  ToastTitle,
+  type ToastVariant,
   toast,
 } from 'base-native/toast'
+import { useState } from 'react'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
+import { expect, screen, waitFor } from 'storybook/test'
 
 import copy from '@/copy/toast.json'
+import {
+  AvatarToastPlate,
+  IconToastPlate,
+  ImageToastPlate,
+  ProgressToastPlate,
+} from '@/pages/toast-preview'
 
 const triggerBorderWidth = 1
 const hostMinHeight = 280
 
-interface ToastPlateCopyProps {
-  title: string
-  description: string
-}
-
-interface ToastPlateProps {
-  title: string
-  description: string
-  variant: 'default' | 'destructive'
-}
+function ignorePress() {}
 
 interface ToastStoryProps {
   title: string
   description: string
-  variant: 'default' | 'destructive'
+  variant: ToastVariant
   showLabel: string
-}
-
-function ignorePress() {}
-
-function ToastPlateCopy({ title, description }: ToastPlateCopyProps) {
-  return (
-    <>
-      <ToastTitle>{title}</ToastTitle>
-      <ToastDescription>{description}</ToastDescription>
-      <ToastAction onPress={ignorePress}>{copy.action}</ToastAction>
-    </>
-  )
-}
-
-function ToastPlate({ title, description, variant }: ToastPlateProps) {
-  const isDefaultLook = variant == 'default'
-
-  if (isDefaultLook) {
-    return (
-      <Toast>
-        <ToastPlateCopy description={description} title={title} />
-      </Toast>
-    )
-  }
-
-  return (
-    <Toast variant={variant}>
-      <ToastPlateCopy description={description} title={title} />
-    </Toast>
-  )
 }
 
 function ToastStory({
@@ -84,7 +50,12 @@ function ToastStory({
   return (
     <ToastProvider style={looks.host}>
       <View style={looks.stage}>
-        <ToastPlate description={description} title={title} variant={variant} />
+        <IconToastPlate
+          description={description}
+          onClose={ignorePress}
+          title={title}
+          variant={variant}
+        />
 
         <Pressable
           accessibilityRole="button"
@@ -96,6 +67,65 @@ function ToastStory({
       </View>
 
       <Toaster />
+    </ToastProvider>
+  )
+}
+
+function SuccessToastStory() {
+  const [isShown, setIsShown] = useState(true)
+
+  function handleClosePress() {
+    setIsShown(false)
+  }
+
+  const isHidden = isShown == false
+
+  if (isHidden) {
+    return <View style={looks.host} />
+  }
+
+  return (
+    <ToastProvider style={looks.host}>
+      <View style={looks.stage}>
+        <IconToastPlate
+          description={copy.successDescription}
+          onClose={handleClosePress}
+          title={copy.successTitle}
+          variant="success"
+        />
+      </View>
+    </ToastProvider>
+  )
+}
+
+function ProgressToastStory() {
+  const uploadedPortion = 0.75
+
+  return (
+    <ToastProvider style={looks.host}>
+      <View style={looks.stage}>
+        <ProgressToastPlate portion={uploadedPortion} />
+      </View>
+    </ToastProvider>
+  )
+}
+
+function ImageToastStory() {
+  return (
+    <ToastProvider style={looks.host}>
+      <View style={looks.stage}>
+        <ImageToastPlate />
+      </View>
+    </ToastProvider>
+  )
+}
+
+function AvatarToastStory() {
+  return (
+    <ToastProvider style={looks.host}>
+      <View style={looks.stage}>
+        <AvatarToastPlate />
+      </View>
     </ToastProvider>
   )
 }
@@ -144,7 +174,43 @@ export default meta
 
 type Story = StoryObj<typeof meta>
 
+type PlayStep = Parameters<NonNullable<Story['play']>>[0]
+
+async function dismissTheSuccessToast({ userEvent }: PlayStep) {
+  async function showTheTitle() {
+    const title = screen.getByText(copy.successTitle)
+
+    await expect(title).toBeVisible()
+  }
+
+  await waitFor(showTheTitle)
+
+  const closeButton = screen.getByRole('button', { name: copy.closeLabel })
+
+  await userEvent.click(closeButton)
+
+  await expect(screen.queryByText(copy.successTitle)).toBeNull()
+}
+
 export const Default: Story = {}
+
+export const Gray: Story = {
+  args: {
+    title: copy.grayTitle,
+    description: copy.grayDescription,
+    variant: 'gray',
+    showLabel: copy.showGray,
+  },
+}
+
+export const Brand: Story = {
+  args: {
+    title: copy.brandTitle,
+    description: copy.brandDescription,
+    variant: 'brand',
+    showLabel: copy.showBrand,
+  },
+}
 
 export const Destructive: Story = {
   args: {
@@ -153,4 +219,30 @@ export const Destructive: Story = {
     variant: 'destructive',
     showLabel: copy.showDestructive,
   },
+}
+
+export const Warning: Story = {
+  args: {
+    title: copy.warningTitle,
+    description: copy.warningDescription,
+    variant: 'warning',
+    showLabel: copy.showWarning,
+  },
+}
+
+export const Success: Story = {
+  render: SuccessToastStory,
+  play: dismissTheSuccessToast,
+}
+
+export const Progress: Story = {
+  render: ProgressToastStory,
+}
+
+export const Image: Story = {
+  render: ImageToastStory,
+}
+
+export const Avatar: Story = {
+  render: AvatarToastStory,
 }

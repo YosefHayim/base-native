@@ -51,6 +51,8 @@ type ToastKind = 'plain' | 'success' | 'info' | 'warning' | 'error' | 'loading'
 
 interface ToastNote {
   description?: string
+  actionLabel?: string
+  onActionPress?: () => void
 }
 
 interface ShownToast {
@@ -58,6 +60,8 @@ interface ShownToast {
   message: string
   kind: ToastKind
   description: string | null
+  actionLabel: string | null
+  onActionPress: (() => void) | null
 }
 
 interface ToastCaller {
@@ -105,6 +109,40 @@ function readToastDescription(note?: ToastNote): string | null {
   return description
 }
 
+function readActionLabel(note?: ToastNote): string | null {
+  const isNoteMissing = note == null
+
+  if (isNoteMissing) {
+    return null
+  }
+
+  const actionLabel = note.actionLabel
+  const isLabelMissing = actionLabel == null
+
+  if (isLabelMissing) {
+    return null
+  }
+
+  return actionLabel
+}
+
+function readActionPress(note?: ToastNote): (() => void) | null {
+  const isNoteMissing = note == null
+
+  if (isNoteMissing) {
+    return null
+  }
+
+  const onActionPress = note.onActionPress
+  const isPressMissing = onActionPress == null
+
+  if (isPressMissing) {
+    return null
+  }
+
+  return onActionPress
+}
+
 function publishToasts() {
   for (const listener of toastListeners) {
     listener()
@@ -114,7 +152,17 @@ function publishToasts() {
 function pushToast(message: string, kind: ToastKind, note?: ToastNote): string {
   const id = createToastId()
   const description = readToastDescription(note)
-  const nextToast: ShownToast = { id, message, kind, description }
+  const actionLabel = readActionLabel(note)
+  const onActionPress = readActionPress(note)
+
+  const nextToast: ShownToast = {
+    id,
+    message,
+    kind,
+    description,
+    actionLabel,
+    onActionPress,
+  }
 
   toastList = [...toastList, nextToast]
   publishToasts()
@@ -252,6 +300,23 @@ const looks = StyleSheet.create({
     flexShrink: 1,
     gap: theme.captionGap,
   },
+  messagePress: {
+    flexShrink: 1,
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: theme.actionGap,
+  },
+  actionButton: {
+    alignSelf: 'center',
+    justifyContent: 'center',
+    minHeight: theme.controlHeightSmall,
+    paddingHorizontal: theme.buttonPaddingSmall,
+  },
+  actionLabel: {
+    color: theme.primary,
+    fontSize: theme.labelSize,
+    fontWeight: '500',
+  },
   message: {
     flexShrink: 1,
     color: theme.foreground,
@@ -356,6 +421,39 @@ function ToastDetail({ description, textLook }: ToastDetailProps) {
   return <Text style={textLook}>{description}</Text>
 }
 
+interface SonnerActionProps {
+  label: string | null
+  onActionPress: (() => void) | null
+}
+
+function SonnerAction({ label, onActionPress }: SonnerActionProps) {
+  const isLabelMissing = label == null
+
+  if (isLabelMissing) {
+    return null
+  }
+
+  function handleActionPress() {
+    const isPressMissing = onActionPress == null
+
+    if (isPressMissing) {
+      return
+    }
+
+    onActionPress()
+  }
+
+  return (
+    <Pressable
+      accessibilityRole="button"
+      onPress={handleActionPress}
+      style={looks.actionButton}
+    >
+      <Text style={looks.actionLabel}>{label}</Text>
+    </Pressable>
+  )
+}
+
 interface ToastPlateProps {
   duration: number
   shownToast: ShownToast
@@ -398,25 +496,32 @@ function ToastPlate({ duration, shownToast }: ToastPlateProps) {
 
   return (
     <Animated.View style={entranceLook}>
-      <Pressable
-        accessibilityRole="alert"
-        onPress={handlePlatePress}
-        style={looks.plate}
-      >
-        <ToastMark
-          kind={shownToast.kind}
-          mark={toastFace.mark}
-          textLook={toastFace.text}
-        />
-
-        <View style={looks.lines}>
-          <Text style={toastFace.text}>{shownToast.message}</Text>
-          <ToastDetail
-            description={shownToast.description}
+      <View style={looks.plate}>
+        <Pressable
+          accessibilityRole="alert"
+          onPress={handlePlatePress}
+          style={looks.messagePress}
+        >
+          <ToastMark
+            kind={shownToast.kind}
+            mark={toastFace.mark}
             textLook={toastFace.text}
           />
-        </View>
-      </Pressable>
+
+          <View style={looks.lines}>
+            <Text style={toastFace.text}>{shownToast.message}</Text>
+            <ToastDetail
+              description={shownToast.description}
+              textLook={toastFace.text}
+            />
+          </View>
+        </Pressable>
+
+        <SonnerAction
+          label={shownToast.actionLabel}
+          onActionPress={shownToast.onActionPress}
+        />
+      </View>
     </Animated.View>
   )
 }

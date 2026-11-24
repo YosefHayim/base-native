@@ -4,5 +4,8 @@
   "plainLabel": "Show toast",
   "plainMessage": "Saved in the background",
   "successLabel": "Show success",
-  "successMessage": "The change was saved"
+  "successMessage": "The change was saved",
+  "actionLabel": "Undo",
+  "actionMessage": "The draft was removed",
+  "confirmedLine": "The draft is back"
 }

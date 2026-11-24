@@ -1,5 +1,6 @@
 import { Toaster, type ToastPosition, toast } from 'base-native/sonner'
 import { theme } from 'base-native/theme'
+import { useEffect, useState } from 'react'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
 
 import copy from '@/copy/sonner.json'
@@ -66,6 +67,55 @@ function showToastAction(action: (typeof TOAST_ACTIONS)[number]) {
   )
 }
 
+interface ConfirmedLineProps {
+  confirmedLine: string | null
+}
+
+function ConfirmedLine({ confirmedLine }: ConfirmedLineProps) {
+  const isUnconfirmed = confirmedLine == null
+
+  if (isUnconfirmed) {
+    return null
+  }
+
+  return <Text style={looks.confirmed}>{confirmedLine}</Text>
+}
+
+const actionToastStayMilliseconds = 60000
+
+export function SonnerActionPreview() {
+  const [confirmedLine, setConfirmedLine] = useState<string | null>(null)
+
+  useEffect(function presentActionToast() {
+    toast.dismiss()
+
+    function confirmAction() {
+      setConfirmedLine(copy.confirmedLine)
+    }
+
+    const toastId = toast(copy.actionMessage, {
+      actionLabel: copy.actionLabel,
+      onActionPress: confirmAction,
+    })
+
+    function dismissPresentedToast() {
+      toast.dismiss(toastId)
+    }
+
+    return dismissPresentedToast
+  }, [])
+
+  return (
+    <View style={looks.stage}>
+      <ConfirmedLine confirmedLine={confirmedLine} />
+      <Toaster
+        duration={actionToastStayMilliseconds}
+        position="bottom-right"
+      />
+    </View>
+  )
+}
+
 interface SonnerPreviewProps {
   position?: ToastPosition
 }
@@ -106,5 +156,9 @@ const looks = StyleSheet.create({
     color: theme.primaryForeground,
     fontSize: theme.labelSize,
     fontWeight: '500',
+  },
+  confirmed: {
+    color: theme.foreground,
+    fontSize: theme.labelSize,
   },
 })

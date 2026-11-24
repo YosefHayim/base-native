@@ -48,7 +48,13 @@ function playEntrance(opacity: Animated.Value, slide: Animated.Value) {
   Animated.parallel([fade, rise]).start()
 }
 
-type ToastVariant = 'default' | 'destructive'
+export type ToastVariant =
+  | 'default'
+  | 'gray'
+  | 'brand'
+  | 'destructive'
+  | 'warning'
+  | 'success'
 
 interface ToastCall {
   title: string
@@ -85,6 +91,8 @@ const sharedToast = createContext<ToastShare | null>(null)
 const closeSlotWidth =
   theme.controlHeightSmall + theme.captionGap + theme.actionGap
 
+const progressTrackHeight = 8
+
 const looks = StyleSheet.create({
   host: {
     flex: 1,
@@ -118,8 +126,20 @@ const looks = StyleSheet.create({
   defaultPlate: {
     borderColor: theme.border,
   },
+  grayPlate: {
+    borderColor: theme.mutedForeground,
+  },
+  brandPlate: {
+    borderColor: theme.primary,
+  },
   destructivePlate: {
     borderColor: theme.destructive,
+  },
+  warningPlate: {
+    borderColor: theme.foreground,
+  },
+  successPlate: {
+    borderColor: theme.primary,
   },
   title: {
     color: theme.foreground,
@@ -129,8 +149,63 @@ const looks = StyleSheet.create({
   defaultTitle: {
     color: theme.foreground,
   },
+  grayTitle: {
+    color: theme.mutedForeground,
+  },
+  brandTitle: {
+    color: theme.primary,
+  },
   destructiveTitle: {
     color: theme.destructive,
+  },
+  warningTitle: {
+    color: theme.foreground,
+  },
+  successTitle: {
+    color: theme.primary,
+  },
+  withIcon: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: theme.actionGap,
+  },
+  lines: {
+    flexShrink: 1,
+    gap: theme.captionGap,
+  },
+  iconPlate: {
+    width: theme.controlHeightLarge,
+    height: theme.controlHeightLarge,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderWidth: TOAST_BORDER_WIDTH,
+    borderRadius: theme.radiusMedium,
+    backgroundColor: theme.card,
+  },
+  iconMark: {
+    fontSize: theme.labelSize,
+    fontWeight: '500',
+  },
+  progressBlock: {
+    alignSelf: 'stretch',
+    gap: theme.captionGap,
+  },
+  progressTrack: {
+    alignSelf: 'stretch',
+    flexDirection: 'row',
+    width: '100%',
+    height: progressTrackHeight,
+    overflow: 'hidden',
+    borderRadius: theme.radiusMedium,
+    backgroundColor: theme.secondary,
+  },
+  progressFill: {
+    flexBasis: 0,
+    height: progressTrackHeight,
+    backgroundColor: theme.primary,
+  },
+  progressRest: {
+    flexBasis: 0,
   },
   description: {
     color: theme.foreground,
@@ -168,8 +243,20 @@ const looks = StyleSheet.create({
 })
 
 interface ToastLook {
-  plate: (typeof looks)['defaultPlate'] | (typeof looks)['destructivePlate']
-  title: (typeof looks)['defaultTitle'] | (typeof looks)['destructiveTitle']
+  plate:
+    | (typeof looks)['defaultPlate']
+    | (typeof looks)['grayPlate']
+    | (typeof looks)['brandPlate']
+    | (typeof looks)['destructivePlate']
+    | (typeof looks)['warningPlate']
+    | (typeof looks)['successPlate']
+  title:
+    | (typeof looks)['defaultTitle']
+    | (typeof looks)['grayTitle']
+    | (typeof looks)['brandTitle']
+    | (typeof looks)['destructiveTitle']
+    | (typeof looks)['warningTitle']
+    | (typeof looks)['successTitle']
 }
 
 function createToastId() {
@@ -218,11 +305,57 @@ function pickToastLook(variant: ToastVariant): ToastLook {
         title: looks.defaultTitle,
       }
 
+    case 'gray':
+      return {
+        plate: looks.grayPlate,
+        title: looks.grayTitle,
+      }
+
+    case 'brand':
+      return {
+        plate: looks.brandPlate,
+        title: looks.brandTitle,
+      }
+
     case 'destructive':
       return {
         plate: looks.destructivePlate,
         title: looks.destructiveTitle,
       }
+
+    case 'warning':
+      return {
+        plate: looks.warningPlate,
+        title: looks.warningTitle,
+      }
+
+    case 'success':
+      return {
+        plate: looks.successPlate,
+        title: looks.successTitle,
+      }
+  }
+}
+
+function pickToastMark(variant: ToastVariant): string {
+  switch (variant) {
+    case 'default':
+      return 'i'
+
+    case 'gray':
+      return 'i'
+
+    case 'brand':
+      return 'i'
+
+    case 'destructive':
+      return '!'
+
+    case 'warning':
+      return '!'
+
+    case 'success':
+      return '✓'
   }
 }
 
@@ -416,11 +549,70 @@ export function ToastViewport({ children, style }: ToastViewportProps) {
   )
 }
 
+interface ToastProgressLabelProps {
+  label: string | null
+}
+
+function ToastProgressLabel({ label }: ToastProgressLabelProps) {
+  const isLabelMissing = label == null
+
+  if (isLabelMissing) {
+    return null
+  }
+
+  return <Text style={looks.description}>{label}</Text>
+}
+
+interface ToastProgressTrackProps {
+  label: string | null
+  portion: number | null
+}
+
+function ToastProgressTrack({ label, portion }: ToastProgressTrackProps) {
+  const isPortionMissing = portion == null
+
+  if (isPortionMissing) {
+    return null
+  }
+
+  const fullPortion = 1
+  const emptyPortion = fullPortion - portion
+  const fillLook = [looks.progressFill, { flexGrow: portion }]
+  const restLook = [looks.progressRest, { flexGrow: emptyPortion }]
+
+  return (
+    <View style={looks.progressBlock}>
+      <View accessibilityRole="progressbar" style={looks.progressTrack}>
+        <View style={fillLook} />
+        <View style={restLook} />
+      </View>
+
+      <ToastProgressLabel label={label} />
+    </View>
+  )
+}
+
+export function ToastIcon() {
+  const share = useToastPart()
+  const chosenLook = pickToastLook(share.variant)
+  const mark = pickToastMark(share.variant)
+  const markLook = [looks.iconMark, chosenLook.title]
+  const plateLook = [looks.iconPlate, chosenLook.plate]
+
+  return (
+    <View style={plateLook}>
+      <Text style={markLook}>{mark}</Text>
+    </View>
+  )
+}
+
 interface ToastProps {
   children: ReactNode
   style?: StyleProp<ViewStyle>
   toastId?: string
   variant?: ToastVariant
+  progressPortion?: number | null
+  progressLabel?: string | null
 }
 
 export function Toast({
@@ -428,6 +620,8 @@ export function Toast({
   style,
   toastId,
   variant = 'default',
+  progressPortion = null,
+  progressLabel = null,
 }: ToastProps) {
   const [opacity] = useState(createHiddenOpacity)
   const [slide] = useState(createEntranceSlide)
@@ -456,6 +650,7 @@ export function Toast({
         style={[plateLook, entranceLook]}
       >
         {children}
+        <ToastProgressTrack label={progressLabel} portion={progressPortion} />
       </Animated.View>
     </sharedToast.Provider>
   )
@@ -486,26 +681,36 @@ export function ToastDescription({ children, style }: ToastTextProps) {
 
 interface ToastCloseProps {
   style?: StyleProp<ViewStyle>
+  onPress?: () => void
+  label?: string
 }
 
-export function ToastClose({ style }: ToastCloseProps) {
+export function ToastClose({ style, onPress, label }: ToastCloseProps) {
   const share = useToastPart()
   const shelf = useToast()
   const closeLook = [looks.closeButton, style]
 
   function handleClosePress() {
     const toastId = share.toastId
-    const isIdMissing = toastId == null
+    const hasToastId = toastId != null
 
-    if (isIdMissing) {
+    if (hasToastId) {
+      shelf.dismiss(toastId)
+      return
+    }
+
+    const isPressMissing = onPress == null
+
+    if (isPressMissing) {
       throw new Error('ToastClose must sit inside a Toast that has an id')
     }
 
-    shelf.dismiss(toastId)
+    onPress()
   }
 
   return (
     <Pressable
+      accessibilityLabel={label}
       accessibilityRole="button"
       onPress={handleClosePress}
       style={closeLook}
@@ -538,8 +743,15 @@ interface ToastCardProps {
 function ToastCard({ notice }: ToastCardProps) {
   return (
     <Toast toastId={notice.id} variant={notice.variant}>
-      <ToastTitle>{notice.title}</ToastTitle>
-      <ToastDescription>{notice.description}</ToastDescription>
+      <View style={looks.withIcon}>
+        <ToastIcon />
+
+        <View style={looks.lines}>
+          <ToastTitle>{notice.title}</ToastTitle>
+          <ToastDescription>{notice.description}</ToastDescription>
+        </View>
+      </View>
+
       <ToastClose />
     </Toast>
   )
