@@ -91,6 +91,7 @@
     "./header-navigation": "./src/header-navigation.tsx",
     "./radar-chart": "./src/radar-chart.tsx",
     "./section-footer": "./src/section-footer.tsx",
+    "./metric": "./src/metric.tsx",
     "./theme": "./src/theme.ts"
   },
   "peerDependencies": {
