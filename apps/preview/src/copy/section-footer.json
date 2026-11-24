@@ -1,0 +1,11 @@
+{
+  "title": "Section footer",
+  "description": "The closing row of a section. A line sits on top, and the actions stay on the right. Inside a card, the row uses the card's padding.",
+  "leave": "Leave it",
+  "keep": "Keep this",
+  "keptNote": "Kept just now",
+  "earlier": "Go back",
+  "review": "Read it",
+  "actionsCaption": "On a page",
+  "cardCaption": "Inside a card"
+}
