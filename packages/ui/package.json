@@ -67,6 +67,7 @@
     "./trace": "./src/trace.tsx",
     "./toggle-group": "./src/toggle-group.tsx",
     "./resizable": "./src/resizable.tsx",
+    "./toast": "./src/toast.tsx",
     "./theme": "./src/theme.ts"
   },
   "peerDependencies": {
