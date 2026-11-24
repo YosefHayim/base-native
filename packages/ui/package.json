@@ -30,6 +30,7 @@
     "./sheet": "./src/sheet.tsx",
     "./pagination": "./src/pagination.tsx",
     "./toggle": "./src/toggle.tsx",
+    "./select": "./src/select.tsx",
     "./theme": "./src/theme.ts"
   },
   "peerDependencies": {
