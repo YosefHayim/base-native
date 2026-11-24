@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 import { theme } from 'base-native/theme'
 import { ToggleGroup, ToggleGroupItem } from 'base-native/toggle-group'
+import { expect } from 'storybook/test'
 
 import copy from '@/copy/toggle-group.json'
 import { ToggleGroupPreview } from '@/pages/toggle-group-preview'
@@ -65,7 +66,41 @@ export default meta
 
 type Story = StoryObj<typeof meta>
 
-export const Single: Story = {}
+type PlayStep = Parameters<NonNullable<Story['play']>>[0]
+
+async function pickCenter({ canvas, userEvent }: PlayStep) {
+  const centerLabel = canvas.getByText(copy.center)
+
+  await userEvent.click(centerLabel)
+
+  const centerToggle = centerLabel.closest('[role]')
+  const isToggleMissing = centerToggle == null
+
+  if (isToggleMissing) {
+    throw new Error('center toggle missing')
+  }
+
+  const pressedPlate = centerToggle.firstElementChild
+  const isPlateMissing = pressedPlate == null
+
+  if (isPlateMissing) {
+    throw new Error('center plate missing')
+  }
+
+  const fadeWaitMilliseconds = 400
+
+  await new Promise(function waitForPressedPlate(finishWait) {
+    setTimeout(finishWait, fadeWaitMilliseconds)
+  })
+
+  const plateOpacity = window.getComputedStyle(pressedPlate).opacity
+
+  await expect(plateOpacity).toBe('1')
+}
+
+export const Single: Story = {
+  play: pickCenter,
+}
 
 export const Outline: Story = {
   render: showOutlineGroup,

@@ -1,5 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
+import { expect, screen } from 'storybook/test'
 
+import copy from '@/copy/select.json'
 import { SelectPreview } from '@/pages/select-preview'
 
 const meta = {
@@ -15,7 +17,33 @@ export default meta
 
 type Story = StoryObj<typeof meta>
 
-export const ItemAligned: Story = {}
+type PlayStep = Parameters<NonNullable<Story['play']>>[0]
+
+function namesThePlaceholder(accessibleName: string) {
+  return accessibleName.includes(copy.placeholder)
+}
+
+function namesTheApple(accessibleName: string) {
+  return accessibleName.includes(copy.apple)
+}
+
+async function pickApple({ canvas, userEvent }: PlayStep) {
+  const trigger = canvas.getByRole('button', { name: namesThePlaceholder })
+
+  await userEvent.click(trigger)
+
+  const apple = screen.getByRole('button', { name: namesTheApple })
+
+  await userEvent.click(apple)
+
+  await expect(
+    canvas.getByRole('button', { name: namesTheApple }),
+  ).toBeVisible()
+}
+
+export const ItemAligned: Story = {
+  play: pickApple,
+}
 
 export const Small: Story = {
   args: {

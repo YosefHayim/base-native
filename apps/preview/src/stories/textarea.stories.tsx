@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 import { Textarea } from 'base-native/textarea'
+import { expect } from 'storybook/test'
 
 import copy from '@/copy/textarea.json'
 
@@ -15,7 +16,19 @@ export default meta
 
 type Story = StoryObj<typeof meta>
 
-export const Default: Story = {}
+type PlayStep = Parameters<NonNullable<Story['play']>>[0]
+
+async function typeANote({ canvas, userEvent }: PlayStep) {
+  const field = canvas.getByPlaceholderText(copy.placeholder)
+
+  await userEvent.type(field, 'Hello')
+
+  await expect(field).toHaveValue('Hello')
+}
+
+export const Default: Story = {
+  play: typeANote,
+}
 
 export const Invalid: Story = {
   args: {

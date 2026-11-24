@@ -19,6 +19,7 @@ import {
 import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text } from 'react-native'
+import { expect, screen } from 'storybook/test'
 
 import copy from '@/copy/context-menu.json'
 import { ContextMenuPreview } from '@/pages/context-menu-preview'
@@ -128,7 +129,27 @@ export default meta
 
 type Story = StoryObj<typeof meta>
 
-export const LongPress: Story = {}
+type PlayStep = Parameters<NonNullable<Story['play']>>[0]
+
+async function openOnLongPress({ canvas, userEvent }: PlayStep) {
+  const row = canvas.getByRole('button', { name: copy.rowLabel })
+
+  await userEvent.pointer([{ keys: '[MouseLeft>]', target: row }])
+
+  const longPressWaitMilliseconds = 600
+
+  await new Promise(function waitForLongPress(finishWait) {
+    setTimeout(finishWait, longPressWaitMilliseconds)
+  })
+
+  await expect(screen.getByText(copy.menuLabel)).toBeVisible()
+
+  await userEvent.pointer([{ keys: '[/MouseLeft]' }])
+}
+
+export const LongPress: Story = {
+  play: openOnLongPress,
+}
 
 export const Variants: Story = {
   render: showVariants,

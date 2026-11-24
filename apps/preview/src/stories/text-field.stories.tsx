@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 import { type FieldKind, TextField } from 'base-native/text-field'
 import { useState } from 'react'
+import { expect } from 'storybook/test'
 
 import en from '../en.json'
 
@@ -54,7 +55,19 @@ export default meta
 
 type Story = StoryObj<typeof meta>
 
-export const Name: Story = {}
+type PlayStep = Parameters<NonNullable<Story['play']>>[0]
+
+async function typeAName({ canvas, userEvent }: PlayStep) {
+  const field = canvas.getByRole('textbox', { name: en.textFieldLabel })
+
+  await userEvent.type(field, 'Ada')
+
+  await expect(field).toHaveValue('Ada')
+}
+
+export const Name: Story = {
+  play: typeAName,
+}
 
 export const Email: Story = {
   args: {

@@ -19,5 +19,5 @@
       "base-native/*": ["../../packages/ui/src/*"]
     }
   },
-  "include": ["src", ".rnstorybook"]
+  "include": ["src", ".rnstorybook", ".storybook"]
 }

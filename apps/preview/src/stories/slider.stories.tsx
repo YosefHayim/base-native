@@ -4,8 +4,6 @@ import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 
-import copy from '@/copy/slider.json'
-
 const storyWidth = 240
 const storyThumb = 40
 
@@ -24,6 +22,17 @@ function createStartingThumbs(): readonly number[] {
   return [storyThumb]
 }
 
+function readThumbCaption(thumbs: readonly number[]) {
+  const thumb = thumbs[0]
+  const isMissing = thumb == null
+
+  if (isMissing) {
+    return '0'
+  }
+
+  return String(thumb)
+}
+
 function SliderStory() {
   const [thumbs, setThumbs] = useState(createStartingThumbs)
 
@@ -31,9 +40,11 @@ function SliderStory() {
     setThumbs(nextThumbs)
   }
 
+  const caption = readThumbCaption(thumbs)
+
   return (
     <View style={looks.sample}>
-      <Text style={looks.caption}>{copy.caption}</Text>
+      <Text style={looks.caption}>{caption}</Text>
       <Slider onValueChange={handleSliderChange} value={thumbs} />
     </View>
   )

@@ -9,6 +9,7 @@ import {
 } from 'base-native/drawer'
 import { theme } from 'base-native/theme'
 import { StyleSheet, Text } from 'react-native'
+import { expect, screen, waitFor } from 'storybook/test'
 
 import copy from '@/copy/drawer.json'
 
@@ -55,4 +56,39 @@ export default meta
 
 type Story = StoryObj<typeof meta>
 
-export const Bottom: Story = {}
+type PlayStep = Parameters<NonNullable<Story['play']>>[0]
+
+function isDimArea(button: HTMLElement) {
+  const label = button.textContent ?? ''
+
+  return label.trim() == ''
+}
+
+async function openAndClose({ canvas, userEvent }: PlayStep) {
+  const trigger = canvas.getByRole('button', { name: copy.trigger })
+
+  await userEvent.click(trigger)
+
+  await waitFor(async function showTheTitle() {
+    await expect(screen.getByText(copy.drawerTitle)).toBeVisible()
+  })
+
+  const buttons = screen.getAllByRole('button')
+  const dimAreas = buttons.filter(isDimArea)
+  const dimArea = dimAreas[0]
+  const isMissing = dimArea == null
+
+  if (isMissing) {
+    throw new Error('drawer dim area missing')
+  }
+
+  await userEvent.click(dimArea)
+
+  await waitFor(async function hideTheTitle() {
+    await expect(screen.queryByText(copy.drawerTitle)).toBeNull()
+  })
+}
+
+export const Bottom: Story = {
+  play: openAndClose,
+}

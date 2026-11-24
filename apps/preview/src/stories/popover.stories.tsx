@@ -10,6 +10,7 @@ import {
 } from 'base-native/popover'
 import { theme } from 'base-native/theme'
 import { StyleSheet, Text } from 'react-native'
+import { expect, screen } from 'storybook/test'
 
 import copy from '@/copy/popover.json'
 
@@ -67,7 +68,19 @@ export default meta
 
 type Story = StoryObj<typeof meta>
 
-export const Closed: Story = {}
+type PlayStep = Parameters<NonNullable<Story['play']>>[0]
+
+async function openTheCard({ canvas, userEvent }: PlayStep) {
+  const trigger = canvas.getByRole('button', { name: copy.trigger })
+
+  await userEvent.click(trigger)
+
+  await expect(screen.getByText(copy.popoverTitle)).toBeVisible()
+}
+
+export const Closed: Story = {
+  play: openTheCard,
+}
 
 export const Open: Story = {
   args: {

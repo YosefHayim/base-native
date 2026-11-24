@@ -6,6 +6,7 @@ import {
 } from 'base-native/collapsible'
 import { theme } from 'base-native/theme'
 import { StyleSheet, Text } from 'react-native'
+import { expect } from 'storybook/test'
 
 import copy from '@/copy/collapsible.json'
 
@@ -69,7 +70,19 @@ export default meta
 
 type Story = StoryObj<typeof meta>
 
-export const Closed: Story = {}
+type PlayStep = Parameters<NonNullable<Story['play']>>[0]
+
+async function openTheNote({ canvas, userEvent }: PlayStep) {
+  const trigger = canvas.getByRole('button', { name: copy.trigger })
+
+  await userEvent.click(trigger)
+
+  await expect(canvas.getByText(copy.line)).toBeVisible()
+}
+
+export const Closed: Story = {
+  play: openTheNote,
+}
 
 export const Open: Story = {
   args: {

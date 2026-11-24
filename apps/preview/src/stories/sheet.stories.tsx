@@ -9,6 +9,7 @@ import {
 } from 'base-native/sheet'
 import { theme } from 'base-native/theme'
 import { StyleSheet, Text } from 'react-native'
+import { expect, screen, waitFor } from 'storybook/test'
 
 import copy from '@/copy/sheet.json'
 
@@ -61,4 +62,26 @@ export default meta
 
 type Story = StoryObj<typeof meta>
 
-export const Right: Story = {}
+type PlayStep = Parameters<NonNullable<Story['play']>>[0]
+
+async function openAndClose({ canvas, userEvent }: PlayStep) {
+  const trigger = canvas.getByRole('button', { name: copy.trigger })
+
+  await userEvent.click(trigger)
+
+  await waitFor(async function showTheTitle() {
+    await expect(screen.getByText(copy.sheetTitle)).toBeVisible()
+  })
+
+  const closeButton = screen.getByRole('button', { name: 'Close' })
+
+  await userEvent.click(closeButton)
+
+  await waitFor(async function hideTheTitle() {
+    await expect(screen.queryByText(copy.sheetTitle)).toBeNull()
+  })
+}
+
+export const Right: Story = {
+  play: openAndClose,
+}
