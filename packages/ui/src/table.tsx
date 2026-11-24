@@ -1,4 +1,12 @@
-import type { ReactNode } from 'react'
+import {
+  Children,
+  cloneElement,
+  createContext,
+  isValidElement,
+  type ReactElement,
+  type ReactNode,
+  useContext,
+} from 'react'
 import {
   ScrollView,
   type StyleProp,
@@ -11,7 +19,8 @@ import {
 
 import { theme } from './theme'
 
-const TABLE_BORDER_WIDTH = 1
+const tableBorderWidth = 1
+const smallCellPadding = 2
 
 const looks = StyleSheet.create({
   scroll: {
@@ -23,22 +32,34 @@ const looks = StyleSheet.create({
     flexDirection: 'column',
   },
   footer: {
-    borderTopWidth: TABLE_BORDER_WIDTH,
+    borderTopWidth: tableBorderWidth,
     borderTopColor: theme.border,
     backgroundColor: theme.secondary,
   },
   line: {
     flexDirection: 'row',
     alignItems: 'center',
-    borderBottomWidth: TABLE_BORDER_WIDTH,
+    borderBottomWidth: tableBorderWidth,
     borderBottomColor: theme.border,
   },
+  lineOpen: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
   lineSelected: {
+    backgroundColor: theme.secondary,
+  },
+  lineBand: {
     backgroundColor: theme.secondary,
   },
   head: {
     height: theme.controlHeightLarge,
     paddingHorizontal: theme.actionGap,
+    justifyContent: 'center',
+  },
+  headSmall: {
+    height: theme.controlHeightSmall,
+    paddingHorizontal: theme.captionGap,
     justifyContent: 'center',
   },
   headLabel: {
@@ -48,6 +69,10 @@ const looks = StyleSheet.create({
   },
   cell: {
     padding: theme.actionGap,
+  },
+  cellSmall: {
+    paddingHorizontal: theme.captionGap,
+    paddingVertical: smallCellPadding,
   },
   cellLabel: {
     color: theme.foreground,
@@ -59,6 +84,22 @@ const looks = StyleSheet.create({
     fontSize: theme.labelSize,
   },
 })
+
+type TableSize = 'default' | 'small'
+
+type TableLook = 'plain' | 'divided' | 'striped'
+
+interface TableShare {
+  size: TableSize
+  look: TableLook
+}
+
+const plainTable: TableShare = {
+  size: 'default',
+  look: 'plain',
+}
+
+const sharedTable = createContext<TableShare>(plainTable)
 
 interface CellLabelProps {
   children: ReactNode
@@ -75,16 +116,167 @@ function CellLabel({ children, labelLook }: CellLabelProps) {
   return children
 }
 
+function pickHeadLook(size: TableSize): StyleProp<ViewStyle> {
+  switch (size) {
+    case 'default':
+      return looks.head
+
+    case 'small':
+      return looks.headSmall
+  }
+}
+
+function pickCellLook(size: TableSize): StyleProp<ViewStyle> {
+  switch (size) {
+    case 'default':
+      return looks.cell
+
+    case 'small':
+      return looks.cellSmall
+  }
+}
+
+// Divided omits the trailing line so the rule sits only between rows.
+function pickDividedChrome(isLast: boolean): StyleProp<ViewStyle> {
+  const isTrailingOpen = isLast
+
+  if (isTrailingOpen) {
+    return looks.lineOpen
+  }
+
+  return looks.line
+}
+
+function pickLineChrome(
+  look: TableLook,
+  isLast: boolean,
+): StyleProp<ViewStyle> {
+  switch (look) {
+    case 'plain':
+      return looks.line
+
+    case 'striped':
+      return looks.line
+
+    case 'divided':
+      return pickDividedChrome(isLast)
+  }
+}
+
+function isFilledBand(look: TableLook, place: number | undefined): boolean {
+  const isNotStriped = look != 'striped'
+
+  if (isNotStriped) {
+    return false
+  }
+
+  const isPlaceMissing = place == null
+
+  if (isPlaceMissing) {
+    return false
+  }
+
+  const remainder = place % 2
+  const isOddPlace = remainder == 1
+
+  return isOddPlace
+}
+
+interface TableRowProps {
+  children: ReactNode
+  style?: StyleProp<ViewStyle>
+  selected?: boolean
+  place?: number
+  isLast?: boolean
+}
+
+interface LinedChild {
+  child: ReactNode
+  index: number
+  lastIndex: number
+}
+
+interface PlacedLine {
+  child: ReactElement<TableRowProps>
+  index: number
+  lastIndex: number
+}
+
+function isTableLine(child: ReactNode): child is ReactElement<TableRowProps> {
+  return isValidElement(child)
+}
+
+function showTableLine(placed: PlacedLine): ReactElement<TableRowProps> {
+  const isLast = placed.index == placed.lastIndex
+
+  return cloneElement(placed.child, {
+    isLast,
+    place: placed.index,
+  })
+}
+
+function showBodyChild(lined: LinedChild): ReactNode {
+  if (isTableLine(lined.child)) {
+    const placed = {
+      child: lined.child,
+      index: lined.index,
+      lastIndex: lined.lastIndex,
+    }
+
+    return showTableLine(placed)
+  }
+
+  return lined.child
+}
+
+function readLinedChildren(children: ReactNode): ReactNode {
+  const childCount = Children.count(children)
+  const lastIndex = childCount - 1
+
+  function showChild(child: ReactNode, index: number) {
+    const lined = {
+      child,
+      index,
+      lastIndex,
+    }
+
+    return showBodyChild(lined)
+  }
+
+  return Children.map(children, showChild)
+}
+
+function readBodyChildren(children: ReactNode, look: TableLook): ReactNode {
+  const isPlain = look == 'plain'
+
+  if (isPlain) {
+    return children
+  }
+
+  return readLinedChildren(children)
+}
+
 interface TableProps {
   children: ReactNode
   style?: StyleProp<ViewStyle>
+  size?: TableSize
+  look?: TableLook
 }
 
-export function Table({ children, style }: TableProps) {
+export function Table({
+  children,
+  style,
+  size = 'default',
+  look = 'plain',
+}: TableProps) {
+  const share = { look, size }
+
   return (
-    <ScrollView horizontal style={[looks.scroll, style]}>
-      <View style={looks.column}>{children}</View>
-    </ScrollView>
+    <sharedTable.Provider value={share}>
+      <ScrollView horizontal style={[looks.scroll, style]}>
+        <View style={looks.column}>{children}</View>
+      </ScrollView>
+    </sharedTable.Provider>
   )
 }
 
@@ -109,13 +301,15 @@ interface TableBodyProps {
 }
 
 export function TableBody({ children, style }: TableBodyProps) {
+  const share = useContext(sharedTable)
+  const linedChildren = readBodyChildren(children, share.look)
   const isStyleMissing = style == null
 
   if (isStyleMissing) {
-    return <View>{children}</View>
+    return <View>{linedChildren}</View>
   }
 
-  return <View style={style}>{children}</View>
+  return <View style={style}>{linedChildren}</View>
 }
 
 interface TableFooterProps {
@@ -127,22 +321,29 @@ export function TableFooter({ children, style }: TableFooterProps) {
   return <View style={[looks.footer, style]}>{children}</View>
 }
 
-interface TableRowProps {
-  children: ReactNode
-  style?: StyleProp<ViewStyle>
-  selected?: boolean
-}
-
-export function TableRow({ children, style, selected = false }: TableRowProps) {
+export function TableRow({
+  children,
+  style,
+  selected = false,
+  place,
+  isLast = false,
+}: TableRowProps) {
+  const share = useContext(sharedTable)
+  const chrome = pickLineChrome(share.look, isLast)
   const isSelected = selected
+  const isFilled = isFilledBand(share.look, place)
 
   if (isSelected) {
     return (
-      <View style={[looks.line, looks.lineSelected, style]}>{children}</View>
+      <View style={[chrome, looks.lineSelected, style]}>{children}</View>
     )
   }
 
-  return <View style={[looks.line, style]}>{children}</View>
+  if (isFilled) {
+    return <View style={[chrome, looks.lineBand, style]}>{children}</View>
+  }
+
+  return <View style={[chrome, style]}>{children}</View>
 }
 
 interface TableHeadProps {
@@ -151,8 +352,11 @@ interface TableHeadProps {
 }
 
 export function TableHead({ children, style }: TableHeadProps) {
+  const share = useContext(sharedTable)
+  const headLook = pickHeadLook(share.size)
+
   return (
-    <View style={[looks.head, style]}>
+    <View style={[headLook, style]}>
       <CellLabel labelLook={looks.headLabel}>{children}</CellLabel>
     </View>
   )
@@ -164,8 +368,11 @@ interface TableCellProps {
 }
 
 export function TableCell({ children, style }: TableCellProps) {
+  const share = useContext(sharedTable)
+  const cellLook = pickCellLook(share.size)
+
   return (
-    <View style={[looks.cell, style]}>
+    <View style={[cellLook, style]}>
       <CellLabel labelLook={looks.cellLabel}>{children}</CellLabel>
     </View>
   )
