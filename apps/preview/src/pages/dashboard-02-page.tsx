@@ -6,6 +6,7 @@ export function HeaderDashboardsPage() {
   return (
     <ComponentPage
       description={copy.description}
+      frame="screen"
       previewPath="/preview/dashboard-02"
       title={copy.title}
     >

@@ -117,11 +117,16 @@ export interface CatalogueComingEntry {
   line: string
 }
 
+export type CatalogueGroup = 'component' | 'screen'
+
+const COMPONENT_GROUP = 'component'
+
 export interface CatalogueLiveEntry {
   kind: 'live'
   name: string
   line: string
   href: CatalogueHref
+  group: CatalogueGroup
 }
 
 export type CatalogueEntry = CatalogueComingEntry | CatalogueLiveEntry
@@ -132,7 +137,40 @@ function createLiveCard(name: string, href: CatalogueHref): CatalogueLiveEntry {
     name,
     line: en.catalogueReadyLine,
     href,
+    group: COMPONENT_GROUP,
   }
+}
+
+function createScreenCard(
+  name: string,
+  href: CatalogueHref,
+): CatalogueLiveEntry {
+  return {
+    kind: 'live',
+    name,
+    line: en.catalogueReadyLine,
+    href,
+    group: 'screen',
+  }
+}
+
+export function pickEntriesInGroup(
+  entries: readonly CatalogueEntry[],
+  group: CatalogueGroup,
+): CatalogueLiveEntry[] {
+  function isInGroup(entry: CatalogueEntry): entry is CatalogueLiveEntry {
+    const isNotLive = entry.kind != 'live'
+
+    if (isNotLive) {
+      return false
+    }
+
+    const isChosenGroup = entry.group == group
+
+    return isChosenGroup
+  }
+
+  return entries.filter(isInGroup)
 }
 
 export const catalogueEntries: CatalogueEntry[] = [
@@ -152,6 +190,7 @@ export const catalogueEntries: CatalogueEntry[] = [
     name: 'Button',
     line: en.buttonCatalogueLine,
     href: '/components/button',
+    group: COMPONENT_GROUP,
   },
   createLiveCard('Button group', '/components/button-group'),
   createLiveCard('Calendar', '/components/calendar'),
@@ -170,6 +209,7 @@ export const catalogueEntries: CatalogueEntry[] = [
     name: 'Dialog',
     line: en.dialogCatalogueLine,
     href: '/components/dialog',
+    group: COMPONENT_GROUP,
   },
   createLiveCard('Direction', '/components/direction'),
   createLiveCard('Dot', '/components/dot'),
@@ -213,6 +253,7 @@ export const catalogueEntries: CatalogueEntry[] = [
     name: 'Skeleton',
     line: en.skeletonCatalogueLine,
     href: '/components/skeleton',
+    group: COMPONENT_GROUP,
   },
   createLiveCard('Slider', '/components/slider'),
   createLiveCard('Social button', '/components/social-button'),
@@ -223,6 +264,7 @@ export const catalogueEntries: CatalogueEntry[] = [
     name: 'Switch',
     line: en.switchCatalogueLine,
     href: '/components/switch',
+    group: COMPONENT_GROUP,
   },
   createLiveCard('Table', '/components/table'),
   createLiveCard('Tabs', '/components/tabs'),
@@ -232,6 +274,7 @@ export const catalogueEntries: CatalogueEntry[] = [
     name: 'Text field',
     line: en.textFieldCatalogueLine,
     href: '/components/text-field',
+    group: COMPONENT_GROUP,
   },
   createLiveCard('Textarea', '/components/textarea'),
   createLiveCard('Toast', '/components/toast'),
@@ -254,20 +297,20 @@ export const catalogueEntries: CatalogueEntry[] = [
   createLiveCard('Progress steps', '/components/progress-steps'),
   createLiveCard('Pie chart', '/components/pie-chart'),
   createLiveCard('Section header', '/components/section-header'),
-  createLiveCard('Dashboard 01', '/components/dashboard-01'),
-  createLiveCard('Header dashboards', '/components/dashboard-02'),
-  createLiveCard('Settings with header', '/components/settings-02'),
-  createLiveCard('Settings pages', '/components/settings-01'),
-  createLiveCard('Informational pages', '/components/informational-01'),
-  createLiveCard('Informational pages', '/components/informational-02'),
-  createLiveCard('Sign up', '/components/sign-up'),
-  createLiveCard('Log in', '/components/log-in'),
-  createLiveCard('Verification', '/components/verification'),
-  createLiveCard('Email template', '/components/email-template'),
-  createLiveCard('Forgot password', '/components/forgot-password'),
   createLiveCard('Tree view', '/components/tree-view'),
   createLiveCard('Gradient picker', '/components/gradient-picker'),
-  createLiveCard('Not found', '/components/not-found'),
   createLiveCard('Date picker', '/components/date-picker'),
   createLiveCard('Color picker', '/components/color-picker'),
+  createScreenCard('Log in', '/components/log-in'),
+  createScreenCard('Sign up', '/components/sign-up'),
+  createScreenCard('Verification', '/components/verification'),
+  createScreenCard('Forgot password', '/components/forgot-password'),
+  createScreenCard('Dashboard 01', '/components/dashboard-01'),
+  createScreenCard('Header dashboards', '/components/dashboard-02'),
+  createScreenCard('Settings pages', '/components/settings-01'),
+  createScreenCard('Settings with header', '/components/settings-02'),
+  createScreenCard('Sidebar informational', '/components/informational-01'),
+  createScreenCard('Header informational', '/components/informational-02'),
+  createScreenCard('Not found', '/components/not-found'),
+  createScreenCard('Email template', '/components/email-template'),
 ]

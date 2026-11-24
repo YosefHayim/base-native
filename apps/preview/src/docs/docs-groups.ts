@@ -1,26 +1,20 @@
 import en from '../en.json'
 
 import {
-  type CatalogueEntry,
   type CatalogueHref,
   type CatalogueLiveEntry,
   catalogueEntries,
+  pickEntriesInGroup,
 } from './catalogue'
 
 export interface DocsLink {
-  href: '/' | '/components' | '/benchmark' | CatalogueHref
+  href: '/' | '/components' | '/screens' | '/benchmark' | CatalogueHref
   label: string
 }
 
 export interface DocsGroup {
   title: string
   links: DocsLink[]
-}
-
-function isLiveEntry(entry: CatalogueEntry): entry is CatalogueLiveEntry {
-  const isLive = entry.kind == 'live'
-
-  return isLive
 }
 
 function createComponentLink(entry: CatalogueLiveEntry): DocsLink {
@@ -30,9 +24,11 @@ function createComponentLink(entry: CatalogueLiveEntry): DocsLink {
   }
 }
 
-const liveEntries = catalogueEntries.filter(isLiveEntry)
+const componentEntries = pickEntriesInGroup(catalogueEntries, 'component')
+const componentLinks = componentEntries.map(createComponentLink)
 
-const componentLinks = liveEntries.map(createComponentLink)
+const screenEntries = pickEntriesInGroup(catalogueEntries, 'screen')
+const screenLinks = screenEntries.map(createComponentLink)
 
 export const docsGroups: DocsGroup[] = [
   {
@@ -40,11 +36,16 @@ export const docsGroups: DocsGroup[] = [
     links: [
       { href: '/', label: en.introductionLink },
       { href: '/components', label: en.componentsLink },
+      { href: '/screens', label: en.screensLink },
       { href: '/benchmark', label: en.benchmarkLink },
     ],
   },
   {
     title: en.componentsGroup,
     links: componentLinks,
+  },
+  {
+    title: en.screensGroup,
+    links: screenLinks,
   },
 ]

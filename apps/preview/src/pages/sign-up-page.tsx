@@ -6,6 +6,7 @@ export function SignUpPage() {
   return (
     <ComponentPage
       description={copy.description}
+      frame="screen"
       previewPath="/preview/sign-up"
       title={copy.title}
     >

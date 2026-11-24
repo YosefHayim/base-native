@@ -6,6 +6,7 @@ export function LogInPage() {
   return (
     <ComponentPage
       description={copy.description}
+      frame="screen"
       previewPath="/preview/log-in"
       title={copy.title}
     >

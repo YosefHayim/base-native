@@ -6,6 +6,7 @@ export function ForgotPasswordPage() {
   return (
     <ComponentPage
       description={copy.description}
+      frame="screen"
       previewPath="/preview/forgot-password"
       title={copy.title}
     >

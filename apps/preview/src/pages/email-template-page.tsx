@@ -6,6 +6,7 @@ export function EmailTemplatePage() {
   return (
     <ComponentPage
       description={copy.description}
+      frame="screen"
       previewPath="/preview/email-template"
       title={copy.title}
     >

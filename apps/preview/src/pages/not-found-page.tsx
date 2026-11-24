@@ -6,6 +6,7 @@ export function NotFoundPage() {
   return (
     <ComponentPage
       description={copy.description}
+      frame="screen"
       previewPath="/preview/not-found"
       title={copy.title}
     >
