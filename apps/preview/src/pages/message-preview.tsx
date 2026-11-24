@@ -1,81 +1,90 @@
 import {
   Message,
   MessageAvatar,
+  MessageComposer,
   MessageContent,
-  MessageFooter,
-  MessageGroup,
   MessageHeader,
+  MessageReaction,
 } from 'base-native/message'
 import { theme } from 'base-native/theme'
-import { StyleSheet, Text } from 'react-native'
+import { StyleSheet, Text, View } from 'react-native'
 
 import copy from '@/copy/message.json'
 
-interface MessageSample {
-  id: string
-  align: 'start' | 'end'
-  avatar: string
-  header: string
-  note: string
-  footer: string
+interface ReactionCopy {
+  label: string
+  count: number
 }
 
-interface MessageSampleViewProps {
-  sample: MessageSample
-}
-
-const MESSAGE_SAMPLES: readonly MessageSample[] = [
-  {
-    id: 'start',
-    align: 'start',
-    avatar: copy.startAvatar,
-    header: copy.startHeader,
-    note: copy.startNote,
-    footer: copy.startFooter,
-  },
-  {
-    id: 'end',
-    align: 'end',
-    avatar: copy.endAvatar,
-    header: copy.endHeader,
-    note: copy.endNote,
-    footer: copy.endFooter,
-  },
+const reactionCopies: readonly ReactionCopy[] = [
+  { label: copy.likeLabel, count: copy.likeStart },
+  { label: copy.thanksLabel, count: copy.thanksStart },
 ]
 
-function MessageSampleView({ sample }: MessageSampleViewProps) {
+function showReaction(reaction: ReactionCopy) {
   return (
-    <Message align={sample.align}>
-      <MessageAvatar>{sample.avatar}</MessageAvatar>
-
-      <MessageContent>
-        <MessageHeader>{sample.header}</MessageHeader>
-        <Text style={looks.note}>{sample.note}</Text>
-        <MessageFooter>{sample.footer}</MessageFooter>
-      </MessageContent>
-    </Message>
+    <MessageReaction
+      key={reaction.label}
+      count={reaction.count}
+      label={reaction.label}
+    />
   )
-}
-
-function showMessageSample(sample: MessageSample) {
-  return <MessageSampleView key={sample.id} sample={sample} />
 }
 
 export function MessagePreview() {
   return (
-    <MessageGroup style={looks.group}>
-      {MESSAGE_SAMPLES.map(showMessageSample)}
-    </MessageGroup>
+    <View style={looks.stack}>
+      <View style={looks.sample}>
+        <Text style={looks.caption}>{copy.minimalCaption}</Text>
+        <MessageComposer
+          fieldLabel={copy.fieldLabel}
+          layout="minimal"
+          placeholder={copy.placeholder}
+          secondaryLabel={copy.secondaryLabel}
+          sendLabel={copy.sendLabel}
+        />
+      </View>
+
+      <View style={looks.sample}>
+        <Text style={looks.caption}>{copy.reactionsCaption}</Text>
+        <Message align="start">
+          <MessageAvatar>{copy.reactionAvatar}</MessageAvatar>
+
+          <MessageContent>
+            <MessageHeader>{copy.reactionHeader}</MessageHeader>
+
+            <Text style={looks.note}>{copy.reactionNote}</Text>
+
+            <View style={looks.reactions}>
+              {reactionCopies.map(showReaction)}
+            </View>
+          </MessageContent>
+        </Message>
+      </View>
+    </View>
   )
 }
 
 const looks = StyleSheet.create({
-  group: {
+  stack: {
     width: '100%',
     maxWidth: theme.dialogMaxWidth,
+    gap: theme.dialogGap,
+  },
+  sample: {
+    gap: theme.captionGap,
+  },
+  caption: {
+    color: theme.mutedForeground,
+    fontSize: theme.labelSize,
   },
   note: {
     color: theme.foreground,
     fontSize: theme.bodySize,
+  },
+  reactions: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: theme.actionGap,
   },
 })
