@@ -65,6 +65,7 @@
     "./form": "./src/form.tsx",
     "./sonner": "./src/sonner.tsx",
     "./trace": "./src/trace.tsx",
+    "./toggle-group": "./src/toggle-group.tsx",
     "./theme": "./src/theme.ts"
   },
   "peerDependencies": {
