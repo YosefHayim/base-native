@@ -1,0 +1,13 @@
+{
+  "title": "Activity gauge",
+  "description": "Concentric rings for a few goals that each have their own maximum. The center names the period, and each ring names its goal.",
+  "centerTitle": "248",
+  "centerSubtitle": "Minutes moved",
+  "walkLabel": "Walk",
+  "rideLabel": "Ride",
+  "swimLabel": "Swim",
+  "extraSmall": "Extra small",
+  "small": "Small",
+  "medium": "Medium",
+  "large": "Large"
+}

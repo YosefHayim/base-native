@@ -82,6 +82,7 @@ export type CatalogueHref =
   | '/components/video-player'
   | '/components/card-header'
   | '/components/image-picker'
+  | '/components/activity-gauge'
 
 export interface CatalogueComingEntry {
   kind: 'coming'
@@ -214,4 +215,5 @@ export const catalogueEntries: CatalogueEntry[] = [
   createLiveCard('Video player', '/components/video-player'),
   createLiveCard('Card header', '/components/card-header'),
   createLiveCard('Image picker', '/components/image-picker'),
+  createLiveCard('Activity gauge', '/components/activity-gauge'),
 ]
