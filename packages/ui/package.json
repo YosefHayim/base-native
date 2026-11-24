@@ -106,6 +106,7 @@
     "./sign-up": "./src/sign-up.tsx",
     "./log-in": "./src/log-in.tsx",
     "./verification": "./src/verification.tsx",
+    "./email-template": "./src/email-template.tsx",
     "./theme": "./src/theme.ts"
   },
   "peerDependencies": {

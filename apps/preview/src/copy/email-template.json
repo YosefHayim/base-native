@@ -1,0 +1,11 @@
+{
+  "title": "Email template",
+  "description": "A message drawn on the screen, not an HTML email. Welcome has a greeting and one button. Verification shows a code. A play plate and a narrow plate are the other two layouts.",
+  "greeting": "Your desk is ready",
+  "line": "The first note is already waiting for you.",
+  "openLabel": "Open the desk",
+  "code": "481926",
+  "confirmLabel": "Confirm this code",
+  "confirmation": "This code is confirmed.",
+  "playWord": "Play"
+}
