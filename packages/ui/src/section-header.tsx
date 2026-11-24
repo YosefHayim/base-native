@@ -205,13 +205,12 @@ function showActionButton(action: SectionHeaderAction) {
 }
 
 function showSearchField(headerActions: HeaderActions) {
-  const isSearchMissing = headerActions.search == null
+  const search = headerActions.search
+  const isSearchMissing = search == null
 
   if (isSearchMissing) {
     throw new Error('A search section header needs a search field')
   }
-
-  const search = headerActions.search
 
   return (
     <View style={looks.search}>
@@ -254,9 +253,7 @@ function showTabRow(tabs: readonly SectionHeaderTab[]) {
 
   return (
     <Tabs defaultValue={firstTab.id}>
-      <TabsList variant="line">
-        {tabs.map(showTab)}
-      </TabsList>
+      <TabsList variant="line">{tabs.map(showTab)}</TabsList>
     </Tabs>
   )
 }

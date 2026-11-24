@@ -73,7 +73,7 @@ interface CarouselControlProps {
 interface CarouselStepProps {
   children: ReactNode
   isDisabled: boolean
-  label?: string
+  label?: string | undefined
   mark: string
   onPress: () => void
   style: StyleProp<ViewStyle> | undefined

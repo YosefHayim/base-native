@@ -50,10 +50,7 @@ function showSidebarPage(pageName: string) {
 function showNestedPage(nestedPage: NestedPagePress) {
   return (
     <SidebarMenuSubItem key={nestedPage.name}>
-      <SidebarMenuButton
-        onPress={nestedPage.onPress}
-        tooltip={nestedPage.name}
-      >
+      <SidebarMenuButton onPress={nestedPage.onPress} tooltip={nestedPage.name}>
         {nestedPage.name}
       </SidebarMenuButton>
     </SidebarMenuSubItem>

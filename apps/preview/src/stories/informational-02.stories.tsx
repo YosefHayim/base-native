@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 import {
-  InformationalScreen,
   type InformationalPage,
+  InformationalScreen,
 } from 'base-native/informational-02'
 import { expect, waitFor } from 'storybook/test'
 
@@ -26,7 +26,7 @@ function InformationalStory({ page }: InformationalStoryProps) {
 }
 
 const meta = {
-  title: 'Informational pages',
+  title: 'Header informational',
   component: InformationalStory,
   args: {
     page: 'tradeHistory',

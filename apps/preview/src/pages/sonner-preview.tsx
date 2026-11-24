@@ -108,10 +108,7 @@ export function SonnerActionPreview() {
   return (
     <View style={looks.stage}>
       <ConfirmedLine confirmedLine={confirmedLine} />
-      <Toaster
-        duration={actionToastStayMilliseconds}
-        position="bottom-right"
-      />
+      <Toaster duration={actionToastStayMilliseconds} position="bottom-right" />
     </View>
   )
 }

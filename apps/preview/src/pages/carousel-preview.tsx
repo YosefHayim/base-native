@@ -16,8 +16,8 @@ type CarouselSampleOrientation = 'horizontal' | 'vertical'
 interface CarouselSampleProps {
   caption: string
   orientation: CarouselSampleOrientation
-  showsDots?: boolean
-  visibleCount?: number
+  showsDots?: boolean | undefined
+  visibleCount?: number | undefined
 }
 
 const SLIDE_LABELS: readonly string[] = [

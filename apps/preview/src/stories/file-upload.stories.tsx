@@ -128,10 +128,10 @@ async function retryTheFailedFile({ canvas, userEvent }: PlayStep) {
   await expect(canvas.getByText(copy.complete)).toBeVisible()
 }
 
-async function pressTheClosedZone({ canvas, userEvent }: PlayStep) {
+async function keepTheClosedZoneShut({ canvas }: PlayStep) {
   const zone = canvas.getByRole('button', { name: copy.prompt })
 
-  await userEvent.click(zone)
+  await expect(zone).toBeDisabled()
 
   const chosenFile = canvas.queryByText(copy.notes)
 
@@ -175,7 +175,7 @@ export const ProgressFill: Story = {
 
 export const Disabled: Story = {
   render: DisabledUpload,
-  play: pressTheClosedZone,
+  play: keepTheClosedZoneShut,
 }
 
 export const ImagesOnly: Story = {

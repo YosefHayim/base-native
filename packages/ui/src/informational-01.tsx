@@ -1,4 +1,4 @@
-import { useState, type ReactElement } from 'react'
+import { type ReactElement, useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 
 import { Button } from './button'
@@ -368,10 +368,7 @@ function InformationalMain({
 
     case 'messaging':
       return (
-        <StackedLines
-          lines={copy.messagingLines}
-          title={copy.messagingTitle}
-        />
+        <StackedLines lines={copy.messagingLines} title={copy.messagingTitle} />
       )
 
     case 'projectOverview':
@@ -380,9 +377,7 @@ function InformationalMain({
       )
 
     case 'projectDetails':
-      return (
-        <StackedLines lines={copy.detailLines} title={copy.detailsTitle} />
-      )
+      return <StackedLines lines={copy.detailLines} title={copy.detailsTitle} />
 
     case 'dataSources':
       return (

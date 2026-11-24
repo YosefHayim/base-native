@@ -1,4 +1,4 @@
-import { useState, type ReactElement } from 'react'
+import { type ReactElement, useState } from 'react'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
 
 import { Button } from './button'
@@ -1037,14 +1037,10 @@ function SettingsMain({ copy, page }: SettingsScreenProps): ReactElement {
       )
 
     case 'integrations':
-      return (
-        <ConnectionBoard board={copy.integrations} layout="statusEnd" />
-      )
+      return <ConnectionBoard board={copy.integrations} layout="statusEnd" />
 
     case 'integrationsTwo':
-      return (
-        <ConnectionBoard board={copy.integrationsTwo} layout="withLead" />
-      )
+      return <ConnectionBoard board={copy.integrationsTwo} layout="withLead" />
   }
 }
 

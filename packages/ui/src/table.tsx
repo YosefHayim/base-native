@@ -334,9 +334,7 @@ export function TableRow({
   const isFilled = isFilledBand(share.look, place)
 
   if (isSelected) {
-    return (
-      <View style={[chrome, looks.lineSelected, style]}>{children}</View>
-    )
+    return <View style={[chrome, looks.lineSelected, style]}>{children}</View>
   }
 
   if (isFilled) {

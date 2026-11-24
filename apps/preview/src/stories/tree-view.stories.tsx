@@ -1,10 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
+import { theme } from 'base-native/theme'
 import {
-  TreeView,
   type TreeBranch,
   type TreeDensity,
+  TreeView,
 } from 'base-native/tree-view'
-import { theme } from 'base-native/theme'
 import { StyleSheet } from 'react-native'
 import { expect } from 'storybook/test'
 

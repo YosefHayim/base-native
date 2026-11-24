@@ -1,10 +1,5 @@
-import { useState, type ReactElement } from 'react'
-import {
-  Pressable,
-  StyleSheet,
-  Text,
-  View,
-} from 'react-native'
+import { type ReactElement, useState } from 'react'
+import { Pressable, StyleSheet, Text, View } from 'react-native'
 
 import { Button } from './button'
 import { HeaderNavigation } from './header-navigation'
@@ -17,7 +12,7 @@ import {
   TableHeader,
   TableRow,
 } from './table'
-import { TextField, type FieldKind } from './text-field'
+import { type FieldKind, TextField } from './text-field'
 import { theme } from './theme'
 
 const choiceMinHeight = 72
@@ -542,12 +537,19 @@ function showNamedField(fieldPart: FieldPart) {
   )
 }
 
+interface NamedFieldProps {
+  fieldKind: FieldKind
+  label: string
+  placeholder: string
+  startingText: string
+}
+
 function NamedField({
   fieldKind,
   label,
   placeholder,
   startingText,
-}: FieldPart) {
+}: NamedFieldProps) {
   const [typedText, setTypedText] = useState(startingText)
 
   function typeField(nextTypedText: string) {
@@ -608,7 +610,6 @@ function CompanyField({ settings }: CompanyFieldProps) {
   return (
     <NamedField
       fieldKind="text"
-      id="company"
       label={settings.companyLabel}
       placeholder={settings.companyPlaceholder}
       startingText={settings.companyText}
@@ -809,9 +810,7 @@ function MembersTable({ settings }: MembersTableProps) {
   function showMember(member: SettingsMember) {
     const cellLabels = [member.name, member.role]
 
-    return (
-      <TableRow key={member.id}>{cellLabels.map(showMemberCell)}</TableRow>
-    )
+    return <TableRow key={member.id}>{cellLabels.map(showMemberCell)}</TableRow>
   }
 
   return (
@@ -882,9 +881,7 @@ function showPage(settings: SettingsScreenProps): ReactElement {
       return <NoticeList arrangement="cards" notices={settings.notices} />
 
     case 'notificationsThree':
-      return (
-        <NoticeList arrangement="switchFirst" notices={settings.notices} />
-      )
+      return <NoticeList arrangement="switchFirst" notices={settings.notices} />
 
     case 'integrations':
       return (

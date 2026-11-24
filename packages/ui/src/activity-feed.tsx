@@ -254,10 +254,7 @@ export function ActivityFeedItem({
         <ActivityFileName fileKind={fileKind} fileName={fileName} />
       </View>
 
-      <ActivityUnreadDot
-        isUnread={isStillUnread}
-        unreadLabel={unreadLabel}
-      />
+      <ActivityUnreadDot isUnread={isStillUnread} unreadLabel={unreadLabel} />
     </Pressable>
   )
 }

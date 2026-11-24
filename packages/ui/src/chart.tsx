@@ -938,9 +938,7 @@ function VerticalAxis({
   return (
     <>
       <View style={looks.plotRow}>
-        <View style={looks.tickColumn}>
-          {ticks.map(showVerticalTick)}
-        </View>
+        <View style={looks.tickColumn}>{ticks.map(showVerticalTick)}</View>
 
         <Svg height={plotHeight} width={plotWidth}>
           {gridOffsets.map(showHorizontalGrid)}

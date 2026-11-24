@@ -285,9 +285,7 @@ export function MessageFooter({ children, style }: MessageFooterProps) {
 
 type MessageReceipt = 'sent' | 'read'
 
-type ReceiptLook =
-  | (typeof looks)['receiptSent']
-  | (typeof looks)['receiptRead']
+type ReceiptLook = (typeof looks)['receiptSent'] | (typeof looks)['receiptRead']
 
 function pickReceiptLook(receipt: MessageReceipt): ReceiptLook {
   switch (receipt) {

@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 import {
-  ProgressSteps,
   type ProgressStep,
+  ProgressSteps,
   type ProgressStepsLayout,
 } from 'base-native/progress-steps'
 import { expect, waitFor } from 'storybook/test'

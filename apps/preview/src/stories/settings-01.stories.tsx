@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { SettingsScreen, type SettingsPage } from 'base-native/settings-01'
+import { type SettingsPage, SettingsScreen } from 'base-native/settings-01'
 import { expect, waitFor } from 'storybook/test'
 
 import copy from '@/copy/settings-01.json'
@@ -13,7 +13,7 @@ function SettingsStory({ page }: SettingsStoryProps) {
 }
 
 const meta = {
-  title: 'Settings pages',
+  title: 'Sidebar settings',
   component: SettingsStory,
   args: {
     page: 'profile',

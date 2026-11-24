@@ -1,6 +1,6 @@
 import {
-  ProgressSteps,
   type ProgressStep,
+  ProgressSteps,
   type ProgressStepsLayout,
 } from 'base-native/progress-steps'
 import { theme } from 'base-native/theme'

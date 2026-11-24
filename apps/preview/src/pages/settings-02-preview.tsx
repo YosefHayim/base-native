@@ -1,7 +1,4 @@
-import {
-  SettingsScreen,
-  type SettingsPageKind,
-} from 'base-native/settings-02'
+import { type SettingsPageKind, SettingsScreen } from 'base-native/settings-02'
 
 import copy from '@/copy/settings-02.json'
 

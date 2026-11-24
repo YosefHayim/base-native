@@ -17,10 +17,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native'
 import { expect } from 'storybook/test'
 
 import copy from '@/copy/table.json'
-import {
-  TableEmptyPreview,
-  TableSelectionPreview,
-} from '@/pages/table-preview'
+import { TableEmptyPreview, TableSelectionPreview } from '@/pages/table-preview'
 
 interface InvoiceLine {
   invoice: string
@@ -304,11 +301,7 @@ function ActionsTable() {
 
   function showActionPerson(person: DeskPerson) {
     return (
-      <ActionPerson
-        key={person.name}
-        onRemove={removePerson}
-        person={person}
-      />
+      <ActionPerson key={person.name} onRemove={removePerson} person={person} />
     )
   }
 

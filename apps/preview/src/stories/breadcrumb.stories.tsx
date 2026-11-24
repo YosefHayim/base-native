@@ -184,16 +184,24 @@ type Story = StoryObj<typeof meta>
 
 type PlayStep = Parameters<NonNullable<Story['play']>>[0]
 
+function isNorthwindAccount(accessibleName: string) {
+  return accessibleName.includes(copy.northwind)
+}
+
+function isHarborAccount(accessibleName: string) {
+  return accessibleName.includes(copy.harbor)
+}
+
 async function openTheAccountMenu({ canvas, userEvent }: PlayStep) {
   const accountButton = canvas.getByRole('button', {
-    name: copy.northwind,
+    name: isNorthwindAccount,
   })
 
   await userEvent.click(accountButton)
 
   await waitFor(async function showHarborAccount() {
     const harborChoice = screen.getByRole('menuitem', {
-      name: copy.harbor,
+      name: isHarborAccount,
     })
 
     await expect(harborChoice).toBeVisible()

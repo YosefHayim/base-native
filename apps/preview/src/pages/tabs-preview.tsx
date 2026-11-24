@@ -94,11 +94,7 @@ function showPanel(tabCopy: TabCopy) {
   )
 }
 
-export function TabsSample({
-  caption,
-  orientation,
-  variant,
-}: TabsSampleProps) {
+export function TabsSample({ caption, orientation, variant }: TabsSampleProps) {
   const [selectedTab, setSelectedTab] = useState(copy.accountTab)
 
   function handleTabChange(nextTab: string) {
