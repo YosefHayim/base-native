@@ -1,0 +1,17 @@
+{
+  "title": "Date picker",
+  "description": "Pick one day, a day with a time, or a span. Presets fill a span. A month can stand on its own or sit in a card.",
+  "labels": {
+    "openCalendar": "Open calendar",
+    "placeholder": "Pick a day",
+    "timeLabel": "9:00 AM",
+    "startCaption": "Start",
+    "endCaption": "End",
+    "emptyDay": "No day yet",
+    "today": "Today",
+    "lastSevenDays": "Last 7 days",
+    "lastThirtyDays": "Last 30 days",
+    "presetCaption": "Chosen preset",
+    "noPreset": "None"
+  }
+}

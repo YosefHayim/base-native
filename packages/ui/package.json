@@ -111,6 +111,7 @@
     "./tree-view": "./src/tree-view.tsx",
     "./gradient-picker": "./src/gradient-picker.tsx",
     "./not-found": "./src/not-found.tsx",
+    "./date-picker": "./src/date-picker.tsx",
     "./theme": "./src/theme.ts"
   },
   "peerDependencies": {
