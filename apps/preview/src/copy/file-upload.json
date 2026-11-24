@@ -3,10 +3,14 @@
   "description": "A drop zone and the files already chosen.",
   "prompt": "Click to upload",
   "hint": "Add another file",
+  "imagesOnlyHint": "Images only",
   "retry": "Try again",
+  "retrying": "Retrying",
   "uploading": "Uploading",
   "complete": "Complete",
   "failed": "Failed",
   "notes": "notes.pdf",
-  "photo": "photo.png"
+  "photo": "photo.png",
+  "sampleImage": "harbor.png",
+  "oversized": "walkthrough.mp4"
 }
