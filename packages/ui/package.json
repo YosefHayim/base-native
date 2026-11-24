@@ -97,6 +97,7 @@
     "./progress-steps": "./src/progress-steps.tsx",
     "./pie-chart": "./src/pie-chart.tsx",
     "./section-header": "./src/section-header.tsx",
+    "./dashboard-01": "./src/dashboard-01.tsx",
     "./theme": "./src/theme.ts"
   },
   "peerDependencies": {
