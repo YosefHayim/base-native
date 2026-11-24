@@ -90,6 +90,7 @@
     "./activity-feed": "./src/activity-feed.tsx",
     "./header-navigation": "./src/header-navigation.tsx",
     "./radar-chart": "./src/radar-chart.tsx",
+    "./section-footer": "./src/section-footer.tsx",
     "./theme": "./src/theme.ts"
   },
   "peerDependencies": {
