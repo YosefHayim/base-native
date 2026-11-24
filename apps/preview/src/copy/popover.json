@@ -1,0 +1,7 @@
+{
+  "title": "Popover",
+  "description": "A card that opens next to a trigger. It closes when the empty area is pressed.",
+  "trigger": "Open popover",
+  "popoverTitle": "Dimensions",
+  "popoverDescription": "Set the dimensions for the layer."
+}
