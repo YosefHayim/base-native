@@ -48,6 +48,10 @@
     "./input-group": "./src/input-group.tsx",
     "./calendar": "./src/calendar.tsx",
     "./chart": "./src/chart.tsx",
+    "./carousel": "./src/carousel.tsx",
+    "./navigation-menu": "./src/navigation-menu.tsx",
+    "./command": "./src/command.tsx",
+    "./menubar": "./src/menubar.tsx",
     "./direction": "./src/direction.tsx",
     "./theme": "./src/theme.ts"
   },
