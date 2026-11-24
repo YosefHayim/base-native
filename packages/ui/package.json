@@ -52,6 +52,7 @@
     "./navigation-menu": "./src/navigation-menu.tsx",
     "./command": "./src/command.tsx",
     "./menubar": "./src/menubar.tsx",
+    "./questionnaire": "./src/questionnaire.tsx",
     "./theme": "./src/theme.ts"
   },
   "peerDependencies": {
