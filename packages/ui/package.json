@@ -53,6 +53,7 @@
     "./command": "./src/command.tsx",
     "./menubar": "./src/menubar.tsx",
     "./direction": "./src/direction.tsx",
+    "./combobox": "./src/combobox.tsx",
     "./theme": "./src/theme.ts"
   },
   "peerDependencies": {
