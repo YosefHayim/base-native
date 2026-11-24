@@ -11,6 +11,7 @@
     "./card": "./src/card.tsx",
     "./separator": "./src/separator.tsx",
     "./skeleton": "./src/skeleton.tsx",
+    "./breadcrumb": "./src/breadcrumb.tsx",
     "./theme": "./src/theme.ts"
   },
   "peerDependencies": {
