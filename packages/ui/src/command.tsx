@@ -403,11 +403,16 @@ const looks = StyleSheet.create({
 
 interface CommandProps {
   children: ReactNode
+  startingQuery?: string
   style?: StyleProp<ViewStyle>
 }
 
-export function Command({ children, style }: CommandProps) {
-  const [query, setQuery] = useState('')
+export function Command({
+  children,
+  startingQuery = '',
+  style,
+}: CommandProps) {
+  const [query, setQuery] = useState(startingQuery)
   const [notedCommands, setNotedCommands] = useState<readonly NotedCommand[]>(
     [],
   )

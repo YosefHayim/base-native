@@ -1,4 +1,5 @@
 import {
+  Command,
   CommandDialog,
   CommandEmpty,
   CommandGroup,
@@ -9,12 +10,10 @@ import {
   CommandShortcut,
 } from 'base-native/command'
 import { theme } from 'base-native/theme'
-import { useState } from 'react'
+import { type ReactElement, type ReactNode, useState } from 'react'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
 
 import copy from '@/copy/command.json'
-
-const triggerBorderWidth = 1
 
 interface CommandPart {
   commandKey: string
@@ -26,6 +25,136 @@ interface CommandPart {
 interface PickedCommandProps {
   pickedName: string | null
 }
+
+interface PersonChoice {
+  personKey: string
+  personName: string
+  role: string
+  mark: string
+}
+
+interface ActionChoice {
+  actionKey: string
+  actionName: string
+  detail: string
+  shortcut: string
+  mark: string
+}
+
+interface ConnectionChoice {
+  connectionKey: string
+  connectionName: string
+  detail: string
+  statusLabel: string
+  mark: string
+}
+
+interface CommandMenuShellProps {
+  children: ReactNode
+  emptyLabel?: string
+  footer?: string | null
+  startingQuery?: string
+}
+
+interface MenuFooterProps {
+  footer: string | null
+}
+
+interface CommandGroupBlockProps {
+  children: ReactNode
+  heading: string
+}
+
+interface MenuWithDetailProps {
+  children: ReactNode
+  detail: string
+  title: string
+}
+
+interface DetailPaneProps {
+  detail: string
+  title: string
+}
+
+interface CommandLayout {
+  caption: string
+  layoutKey: string
+  Menu: () => ReactElement
+}
+
+const recentPeople: readonly PersonChoice[] = [
+  {
+    personKey: 'ada',
+    personName: copy.userAda,
+    role: copy.userAdaRole,
+    mark: copy.userAdaMark,
+  },
+  {
+    personKey: 'noah',
+    personName: copy.userNoah,
+    role: copy.userNoahRole,
+    mark: copy.userNoahMark,
+  },
+]
+
+const teamPeople: readonly PersonChoice[] = [
+  {
+    personKey: 'mina',
+    personName: copy.userMina,
+    role: copy.userMinaRole,
+    mark: copy.userMinaMark,
+  },
+]
+
+const everyPerson: readonly PersonChoice[] = [...recentPeople, ...teamPeople]
+
+const actionChoices: readonly ActionChoice[] = [
+  {
+    actionKey: 'new-page',
+    actionName: copy.actionNewPage,
+    detail: copy.actionNewPageDetail,
+    shortcut: copy.actionNewPageShortcut,
+    mark: copy.actionNewPageMark,
+  },
+  {
+    actionKey: 'invite',
+    actionName: copy.actionInvite,
+    detail: copy.actionInviteDetail,
+    shortcut: copy.actionInviteShortcut,
+    mark: copy.actionInviteMark,
+  },
+  {
+    actionKey: 'pin',
+    actionName: copy.actionPin,
+    detail: copy.actionPinDetail,
+    shortcut: copy.actionPinShortcut,
+    mark: copy.actionPinMark,
+  },
+]
+
+const connectionChoices: readonly ConnectionChoice[] = [
+  {
+    connectionKey: 'mail',
+    connectionName: copy.connectionMail,
+    detail: copy.connectionMailDetail,
+    statusLabel: copy.connectionMailStatus,
+    mark: copy.connectionMailMark,
+  },
+  {
+    connectionKey: 'board',
+    connectionName: copy.connectionBoard,
+    detail: copy.connectionBoardDetail,
+    statusLabel: copy.connectionBoardStatus,
+    mark: copy.connectionBoardMark,
+  },
+  {
+    connectionKey: 'desk',
+    connectionName: copy.connectionDesk,
+    detail: copy.connectionDeskDetail,
+    statusLabel: copy.connectionDeskStatus,
+    mark: copy.connectionDeskMark,
+  },
+]
 
 function showCommandPart(part: CommandPart) {
   return (
@@ -50,15 +179,162 @@ function PickedCommand({ pickedName }: PickedCommandProps) {
   return <Text style={looks.picked}>{pickedName}</Text>
 }
 
-export function CommandPreview() {
+function MenuFooter({ footer }: MenuFooterProps) {
+  const isFooterMissing = footer == null
+
+  if (isFooterMissing) {
+    return null
+  }
+
+  return <Text style={looks.footer}>{footer}</Text>
+}
+
+function CommandMenuShell({
+  children,
+  emptyLabel = copy.emptyLabel,
+  footer = null,
+  startingQuery = '',
+}: CommandMenuShellProps) {
+  return (
+    <Command startingQuery={startingQuery} style={looks.menu}>
+      <CommandInput />
+
+      <CommandList>
+        <CommandEmpty>{emptyLabel}</CommandEmpty>
+        {children}
+      </CommandList>
+
+      <MenuFooter footer={footer} />
+    </Command>
+  )
+}
+
+function CommandGroupBlock({ children, heading }: CommandGroupBlockProps) {
+  return (
+    <CommandGroup>
+      <Text style={looks.groupLabel}>{heading}</Text>
+      {children}
+    </CommandGroup>
+  )
+}
+
+function DetailPane({ detail, title }: DetailPaneProps) {
+  return (
+    <View style={looks.detailPane}>
+      <Text style={looks.commandName}>{title}</Text>
+      <Text style={looks.detail}>{detail}</Text>
+    </View>
+  )
+}
+
+function MenuWithDetail({ children, detail, title }: MenuWithDetailProps) {
+  return (
+    <View style={looks.menuWithDetail}>
+      <View style={looks.menuSide}>{children}</View>
+      <DetailPane detail={detail} title={title} />
+    </View>
+  )
+}
+
+function showPerson(person: PersonChoice) {
+  return (
+    <CommandItem key={person.personKey} value={person.personName}>
+      <View style={looks.mark}>
+        <Text style={looks.markLetters}>{person.mark}</Text>
+      </View>
+      <Text style={looks.commandName}>{person.personName}</Text>
+    </CommandItem>
+  )
+}
+
+function showStackedPerson(person: PersonChoice) {
+  return (
+    <CommandItem key={person.personKey} value={person.personName}>
+      <View style={looks.markLarge}>
+        <Text style={looks.markLetters}>{person.mark}</Text>
+      </View>
+
+      <View style={looks.twoLines}>
+        <Text style={looks.commandName}>{person.personName}</Text>
+        <Text style={looks.detail}>{person.role}</Text>
+      </View>
+    </CommandItem>
+  )
+}
+
+function showAction(action: ActionChoice) {
+  return (
+    <CommandItem key={action.actionKey} value={action.actionName}>
+      <View style={looks.mark}>
+        <Text style={looks.markLetters}>{action.mark}</Text>
+      </View>
+      <Text style={looks.commandName}>{action.actionName}</Text>
+      <CommandShortcut>{action.shortcut}</CommandShortcut>
+    </CommandItem>
+  )
+}
+
+function showStackedAction(action: ActionChoice) {
+  return (
+    <CommandItem key={action.actionKey} value={action.actionName}>
+      <View style={looks.markLarge}>
+        <Text style={looks.markLetters}>{action.mark}</Text>
+      </View>
+
+      <View style={looks.twoLines}>
+        <Text style={looks.commandName}>{action.actionName}</Text>
+        <Text style={looks.detail}>{action.detail}</Text>
+      </View>
+
+      <CommandShortcut>{action.shortcut}</CommandShortcut>
+    </CommandItem>
+  )
+}
+
+function showConnection(connection: ConnectionChoice) {
+  return (
+    <CommandItem
+      key={connection.connectionKey}
+      value={connection.connectionName}
+    >
+      <View style={looks.mark}>
+        <Text style={looks.markLetters}>{connection.mark}</Text>
+      </View>
+      <Text style={looks.commandName}>{connection.connectionName}</Text>
+      <Text style={looks.statusLabel}>{connection.statusLabel}</Text>
+    </CommandItem>
+  )
+}
+
+function showStackedConnection(connection: ConnectionChoice) {
+  return (
+    <CommandItem
+      key={connection.connectionKey}
+      value={connection.connectionName}
+    >
+      <View style={looks.markLarge}>
+        <Text style={looks.markLetters}>{connection.mark}</Text>
+      </View>
+
+      <View style={looks.twoLines}>
+        <Text style={looks.commandName}>{connection.connectionName}</Text>
+        <Text style={looks.detail}>{connection.detail}</Text>
+      </View>
+
+      <Text style={looks.statusLabel}>{connection.statusLabel}</Text>
+    </CommandItem>
+  )
+}
+
+export function CommandPalette(): ReactElement {
   const [isOpen, setIsOpen] = useState(false)
   const [pickedName, setPickedName] = useState<string | null>(null)
 
-  function handleOpenPress() {
+  function openPalette() {
     setIsOpen(true)
   }
 
-  function handleOpenChange(nextOpen: boolean) {
+  function notePaletteOpen(nextOpen: boolean) {
     setIsOpen(nextOpen)
   }
 
@@ -106,7 +382,7 @@ export function CommandPreview() {
       <Pressable
         accessibilityRole="button"
         style={looks.openButton}
-        onPress={handleOpenPress}
+        onPress={openPalette}
       >
         <Text style={looks.openLabel}>{copy.openLabel}</Text>
       </Pressable>
@@ -115,7 +391,7 @@ export function CommandPreview() {
         description={copy.dialogDescription}
         open={isOpen}
         title={copy.dialogTitle}
-        onOpenChange={handleOpenChange}
+        onOpenChange={notePaletteOpen}
       >
         <CommandInput />
 
@@ -141,17 +417,342 @@ export function CommandPreview() {
   )
 }
 
+export function CommandGroups(): ReactElement {
+  const [isOpen, setIsOpen] = useState(false)
+  const [chosenLine, setChosenLine] = useState<string | null>(null)
+
+  function openGroupsMenu() {
+    setIsOpen(true)
+  }
+
+  function noteGroupsOpen(nextOpen: boolean) {
+    setIsOpen(nextOpen)
+  }
+
+  function pickPlace() {
+    setChosenLine(null)
+    setIsOpen(false)
+  }
+
+  function pickRename() {
+    setChosenLine(copy.groupsRenameChosen)
+    setIsOpen(false)
+  }
+
+  function pickDuplicate() {
+    setChosenLine(copy.groupsDuplicateChosen)
+    setIsOpen(false)
+  }
+
+  return (
+    <View style={looks.page}>
+      <Pressable
+        accessibilityRole="button"
+        style={looks.openButton}
+        onPress={openGroupsMenu}
+      >
+        <Text style={looks.openLabel}>{copy.groupsOpenLabel}</Text>
+      </Pressable>
+
+      <CommandDialog
+        description={copy.groupsDialogDescription}
+        open={isOpen}
+        title={copy.groupsDialogTitle}
+        onOpenChange={noteGroupsOpen}
+      >
+        <CommandInput />
+
+        <CommandList>
+          <CommandEmpty>{copy.emptyLabel}</CommandEmpty>
+
+          <CommandGroup>
+            <Text style={looks.groupLabel}>{copy.groupsFirstHeading}</Text>
+
+            <CommandItem value={copy.groupsInbox} onSelect={pickPlace}>
+              <Text style={looks.commandName}>{copy.groupsInbox}</Text>
+            </CommandItem>
+
+            <CommandItem value={copy.groupsDrafts} onSelect={pickPlace}>
+              <Text style={looks.commandName}>{copy.groupsDrafts}</Text>
+            </CommandItem>
+          </CommandGroup>
+
+          <CommandSeparator />
+
+          <CommandGroup>
+            <Text style={looks.groupLabel}>{copy.groupsSecondHeading}</Text>
+
+            <CommandItem value={copy.groupsRename} onSelect={pickRename}>
+              <Text style={looks.commandName}>{copy.groupsRename}</Text>
+              <CommandShortcut>{copy.groupsRenameShortcut}</CommandShortcut>
+            </CommandItem>
+
+            <CommandItem value={copy.groupsDuplicate} onSelect={pickDuplicate}>
+              <Text style={looks.commandName}>{copy.groupsDuplicate}</Text>
+              <CommandShortcut>{copy.groupsDuplicateShortcut}</CommandShortcut>
+            </CommandItem>
+          </CommandGroup>
+        </CommandList>
+      </CommandDialog>
+
+      <PickedCommand pickedName={chosenLine} />
+    </View>
+  )
+}
+
+export function UsersCommand(): ReactElement {
+  return (
+    <CommandMenuShell>
+      <CommandGroupBlock heading={copy.usersRecentHeading}>
+        {recentPeople.map(showPerson)}
+      </CommandGroupBlock>
+
+      <CommandSeparator />
+
+      <CommandGroupBlock heading={copy.usersTeamHeading}>
+        {teamPeople.map(showPerson)}
+      </CommandGroupBlock>
+    </CommandMenuShell>
+  )
+}
+
+export function UsersStackedCommand(): ReactElement {
+  return (
+    <CommandMenuShell>
+      <CommandGroupBlock heading={copy.usersRecentHeading}>
+        {recentPeople.map(showStackedPerson)}
+      </CommandGroupBlock>
+
+      <CommandSeparator />
+
+      <CommandGroupBlock heading={copy.usersTeamHeading}>
+        {teamPeople.map(showStackedPerson)}
+      </CommandGroupBlock>
+    </CommandMenuShell>
+  )
+}
+
+export function ActionsCommand(): ReactElement {
+  return (
+    <CommandMenuShell>
+      <CommandGroupBlock heading={copy.actionsHeading}>
+        {actionChoices.map(showAction)}
+      </CommandGroupBlock>
+    </CommandMenuShell>
+  )
+}
+
+export function ActionsStackedCommand(): ReactElement {
+  return (
+    <CommandMenuShell>
+      <CommandGroupBlock heading={copy.actionsHeading}>
+        {actionChoices.map(showStackedAction)}
+      </CommandGroupBlock>
+    </CommandMenuShell>
+  )
+}
+
+export function EmptyCommand(): ReactElement {
+  return (
+    <CommandMenuShell
+      emptyLabel={copy.emptyTitle}
+      startingQuery={copy.emptyQuery}
+    >
+      <CommandItem value={copy.actionNewPage}>
+        <Text style={looks.commandName}>{copy.actionNewPage}</Text>
+      </CommandItem>
+
+      <CommandItem value={copy.actionInvite}>
+        <Text style={looks.commandName}>{copy.actionInvite}</Text>
+      </CommandItem>
+    </CommandMenuShell>
+  )
+}
+
+export function UsersMenuCommand(): ReactElement {
+  return (
+    <MenuWithDetail detail={copy.userAdaRole} title={copy.userAda}>
+      <CommandMenuShell footer={copy.menuFooter}>
+        <CommandGroupBlock heading={copy.usersMenuHeading}>
+          {everyPerson.map(showPerson)}
+        </CommandGroupBlock>
+      </CommandMenuShell>
+    </MenuWithDetail>
+  )
+}
+
+export function UsersMenuStackedCommand(): ReactElement {
+  return (
+    <MenuWithDetail detail={copy.userAdaRole} title={copy.userAda}>
+      <CommandMenuShell footer={copy.menuFooter}>
+        <CommandGroupBlock heading={copy.usersMenuHeading}>
+          {everyPerson.map(showStackedPerson)}
+        </CommandGroupBlock>
+      </CommandMenuShell>
+    </MenuWithDetail>
+  )
+}
+
+export function IntegrationsMenuCommand(): ReactElement {
+  return (
+    <MenuWithDetail
+      detail={copy.connectionMailDetail}
+      title={copy.connectionMail}
+    >
+      <CommandMenuShell footer={copy.menuFooter}>
+        <CommandGroupBlock heading={copy.connectionsHeading}>
+          {connectionChoices.map(showConnection)}
+        </CommandGroupBlock>
+      </CommandMenuShell>
+    </MenuWithDetail>
+  )
+}
+
+export function IntegrationsMenuStackedCommand(): ReactElement {
+  return (
+    <MenuWithDetail
+      detail={copy.connectionMailDetail}
+      title={copy.connectionMail}
+    >
+      <CommandMenuShell footer={copy.menuFooter}>
+        <CommandGroupBlock heading={copy.connectionsHeading}>
+          {connectionChoices.map(showStackedConnection)}
+        </CommandGroupBlock>
+      </CommandMenuShell>
+    </MenuWithDetail>
+  )
+}
+
+const commandLayouts: readonly CommandLayout[] = [
+  {
+    caption: copy.usersCaption,
+    layoutKey: 'users',
+    Menu: UsersCommand,
+  },
+  {
+    caption: copy.usersStackedCaption,
+    layoutKey: 'users-stacked',
+    Menu: UsersStackedCommand,
+  },
+  {
+    caption: copy.actionsCaption,
+    layoutKey: 'actions',
+    Menu: ActionsCommand,
+  },
+  {
+    caption: copy.actionsStackedCaption,
+    layoutKey: 'actions-stacked',
+    Menu: ActionsStackedCommand,
+  },
+  {
+    caption: copy.emptyCaption,
+    layoutKey: 'empty',
+    Menu: EmptyCommand,
+  },
+  {
+    caption: copy.usersMenuCaption,
+    layoutKey: 'users-menu',
+    Menu: UsersMenuCommand,
+  },
+  {
+    caption: copy.usersMenuStackedCaption,
+    layoutKey: 'users-menu-stacked',
+    Menu: UsersMenuStackedCommand,
+  },
+  {
+    caption: copy.integrationsCaption,
+    layoutKey: 'integrations',
+    Menu: IntegrationsMenuCommand,
+  },
+  {
+    caption: copy.integrationsStackedCaption,
+    layoutKey: 'integrations-stacked',
+    Menu: IntegrationsMenuStackedCommand,
+  },
+  {
+    caption: copy.paletteCaption,
+    layoutKey: 'palette',
+    Menu: CommandPalette,
+  },
+  {
+    caption: copy.groupsCaption,
+    layoutKey: 'groups',
+    Menu: CommandGroups,
+  },
+]
+
+function showCommandLayout(layout: CommandLayout) {
+  const Menu = layout.Menu
+
+  return (
+    <View key={layout.layoutKey} style={looks.block}>
+      <Text style={looks.caption}>{layout.caption}</Text>
+      <Menu />
+    </View>
+  )
+}
+
+export function CommandPreview(): ReactElement {
+  return (
+    <View style={looks.stack}>{commandLayouts.map(showCommandLayout)}</View>
+  )
+}
+
+const hairlineWidth = 1
+
 const looks = StyleSheet.create({
+  stack: {
+    alignItems: 'stretch',
+    gap: theme.dialogGap,
+    width: '100%',
+  },
+  block: {
+    alignItems: 'flex-start',
+    gap: theme.captionGap,
+    width: '100%',
+    maxWidth: theme.dialogMaxWidth,
+  },
+  caption: {
+    color: theme.mutedForeground,
+    fontSize: theme.labelSize,
+    fontWeight: '500',
+  },
   page: {
     alignItems: 'flex-start',
     gap: theme.dialogGap,
+  },
+  menu: {
+    width: '100%',
+    maxWidth: theme.dialogMaxWidth,
+  },
+  menuWithDetail: {
+    flexDirection: 'row',
+    alignItems: 'stretch',
+    width: '100%',
+    maxWidth: theme.dialogMaxWidth,
+    gap: theme.dialogGap,
+  },
+  menuSide: {
+    flexGrow: 1,
+    flexShrink: 1,
+  },
+  detailPane: {
+    flexGrow: 1,
+    flexShrink: 1,
+    justifyContent: 'center',
+    gap: theme.captionGap,
+    padding: theme.dialogGap,
+    borderWidth: hairlineWidth,
+    borderColor: theme.border,
+    borderRadius: theme.radiusMedium,
+    backgroundColor: theme.card,
   },
   openButton: {
     alignSelf: 'flex-start',
     justifyContent: 'center',
     minHeight: theme.controlHeight,
     paddingHorizontal: theme.buttonPaddingSmall,
-    borderWidth: triggerBorderWidth,
+    borderWidth: hairlineWidth,
     borderColor: theme.border,
     borderRadius: theme.radiusMedium,
     backgroundColor: theme.background,
@@ -173,6 +774,49 @@ const looks = StyleSheet.create({
   commandName: {
     flexShrink: 1,
     color: theme.foreground,
+    fontSize: theme.labelSize,
+  },
+  detail: {
+    color: theme.mutedForeground,
+    fontSize: theme.labelSize,
+  },
+  mark: {
+    width: theme.controlHeightSmall,
+    height: theme.controlHeightSmall,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: theme.controlHeightSmall,
+    backgroundColor: theme.secondary,
+  },
+  markLarge: {
+    width: theme.controlHeightLarge,
+    height: theme.controlHeightLarge,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: theme.controlHeightLarge,
+    backgroundColor: theme.secondary,
+  },
+  markLetters: {
+    color: theme.foreground,
+    fontSize: theme.labelSize,
+    fontWeight: '500',
+  },
+  twoLines: {
+    flexGrow: 1,
+    flexShrink: 1,
+    gap: theme.captionGap,
+  },
+  statusLabel: {
+    marginStart: 'auto',
+    color: theme.mutedForeground,
+    fontSize: theme.labelSize,
+  },
+  footer: {
+    paddingHorizontal: theme.fieldPaddingHorizontal,
+    paddingVertical: theme.actionGap,
+    borderTopWidth: hairlineWidth,
+    borderTopColor: theme.border,
+    color: theme.mutedForeground,
     fontSize: theme.labelSize,
   },
 })

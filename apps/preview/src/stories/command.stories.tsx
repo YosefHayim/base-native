@@ -2,12 +2,24 @@ import type { Meta, StoryObj } from '@storybook/react-native'
 import { expect, screen, waitFor } from 'storybook/test'
 
 import copy from '@/copy/command.json'
-import { CommandPreview } from '@/pages/command-preview'
+import {
+  ActionsCommand,
+  ActionsStackedCommand,
+  CommandGroups,
+  CommandPalette,
+  EmptyCommand,
+  IntegrationsMenuCommand,
+  IntegrationsMenuStackedCommand,
+  UsersCommand,
+  UsersMenuCommand,
+  UsersMenuStackedCommand,
+  UsersStackedCommand,
+} from '@/pages/command-preview'
 
 const meta = {
   title: 'Command',
-  component: CommandPreview,
-} satisfies Meta<typeof CommandPreview>
+  component: CommandPalette,
+} satisfies Meta<typeof CommandPalette>
 
 export default meta
 
@@ -17,6 +29,10 @@ type PlayStep = Parameters<NonNullable<Story['play']>>[0]
 
 function namesCalendar(accessibleName: string) {
   return accessibleName.includes(copy.calendar)
+}
+
+function namesRename(accessibleName: string) {
+  return accessibleName.includes(copy.groupsRename)
 }
 
 async function filterThenRunCalendar({ canvas, userEvent }: PlayStep) {
@@ -44,6 +60,63 @@ async function filterThenRunCalendar({ canvas, userEvent }: PlayStep) {
   await expect(canvas.getByText(copy.calendar)).toBeVisible()
 }
 
+async function openGroupsAndPickRename({ canvas, userEvent }: PlayStep) {
+  const openMenu = canvas.getByRole('button', { name: copy.groupsOpenLabel })
+
+  await userEvent.click(openMenu)
+
+  await waitFor(async function showTheSecondHeading() {
+    await expect(screen.getByText(copy.groupsSecondHeading)).toBeVisible()
+  })
+
+  const rename = screen.getByRole('button', { name: namesRename })
+
+  await userEvent.click(rename)
+
+  await expect(canvas.getByText(copy.groupsRenameChosen)).toBeVisible()
+}
+
 export const Palette: Story = {
   play: filterThenRunCalendar,
+}
+
+export const Groups: Story = {
+  render: CommandGroups,
+  play: openGroupsAndPickRename,
+}
+
+export const Users: Story = {
+  render: UsersCommand,
+}
+
+export const UsersStacked: Story = {
+  render: UsersStackedCommand,
+}
+
+export const Actions: Story = {
+  render: ActionsCommand,
+}
+
+export const ActionsStacked: Story = {
+  render: ActionsStackedCommand,
+}
+
+export const EmptyState: Story = {
+  render: EmptyCommand,
+}
+
+export const UsersMenu: Story = {
+  render: UsersMenuCommand,
+}
+
+export const UsersMenuStacked: Story = {
+  render: UsersMenuStackedCommand,
+}
+
+export const IntegrationsMenu: Story = {
+  render: IntegrationsMenuCommand,
+}
+
+export const IntegrationsMenuStacked: Story = {
+  render: IntegrationsMenuStackedCommand,
 }
