@@ -9,7 +9,7 @@ export function DialogPage() {
       previewPath="/preview/dialog"
       title={en.dialogTitle}
     >
-      <DialogPreview />
+      <DialogPreview startsOpen={false} />
     </ComponentPage>
   )
 }

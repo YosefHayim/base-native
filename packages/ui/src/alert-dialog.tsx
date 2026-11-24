@@ -15,8 +15,12 @@ import { theme } from './theme'
 const HAIRLINE_BORDER_WIDTH = 1
 const MEDIA_SIDE = 64
 const smallContentMaxWidth = 320
+const horizontalPlateWidth = 160
+const sideFill = 1
+const tightEdge = 0
 
 type AlertDialogContentSize = 'default' | 'sm'
+type AlertDialogContentLayout = 'stacked' | 'horizontal'
 type AlertDialogChoiceVariant =
   | 'default'
   | 'destructive'
@@ -62,6 +66,22 @@ const looks = StyleSheet.create({
   },
   contentSmall: {
     maxWidth: smallContentMaxWidth,
+  },
+  contentHorizontal: {
+    flexDirection: 'row',
+    alignItems: 'stretch',
+    gap: tightEdge,
+    padding: tightEdge,
+    overflow: 'hidden',
+  },
+  plate: {
+    width: horizontalPlateWidth,
+    backgroundColor: theme.secondary,
+  },
+  side: {
+    flex: sideFill,
+    gap: theme.dialogGap,
+    padding: theme.dialogPadding,
   },
   header: {
     flexDirection: 'column',
@@ -170,6 +190,41 @@ function pickContentWidth(size: AlertDialogContentSize): ViewStyle {
 
     case 'sm':
       return looks.contentSmall
+  }
+}
+
+function pickContentArrangement(
+  layout: AlertDialogContentLayout,
+): ViewStyle | null {
+  switch (layout) {
+    case 'horizontal':
+      return looks.contentHorizontal
+
+    case 'stacked':
+      return null
+  }
+}
+
+interface AlertDialogBodyProps {
+  layout: AlertDialogContentLayout
+  children: ReactNode
+}
+
+function AlertDialogBody({
+  layout,
+  children,
+}: AlertDialogBodyProps): ReactNode {
+  switch (layout) {
+    case 'horizontal':
+      return (
+        <>
+          <View style={looks.plate} />
+          <View style={looks.side}>{children}</View>
+        </>
+      )
+
+    case 'stacked':
+      return children
   }
 }
 
@@ -337,16 +392,19 @@ export function AlertDialogOverlay({ style }: AlertDialogOverlayProps) {
 interface AlertDialogContentProps {
   children: ReactNode
   size?: AlertDialogContentSize
+  layout?: AlertDialogContentLayout
   style?: StyleProp<ViewStyle>
 }
 
 export function AlertDialogContent({
   children,
   size = 'default',
+  layout = 'stacked',
   style,
 }: AlertDialogContentProps) {
   const openFlags = useAlertDialogOpen()
   const widthLook = pickContentWidth(size)
+  const arrangement = pickContentArrangement(layout)
 
   return (
     <AlertDialogPortal>
@@ -362,9 +420,9 @@ export function AlertDialogContent({
           <View pointerEvents="box-none" style={looks.center}>
             <View
               accessibilityViewIsModal
-              style={[looks.content, widthLook, style]}
+              style={[looks.content, arrangement, widthLook, style]}
             >
-              {children}
+              <AlertDialogBody layout={layout}>{children}</AlertDialogBody>
             </View>
           </View>
         </View>

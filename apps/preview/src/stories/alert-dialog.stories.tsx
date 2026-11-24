@@ -11,6 +11,7 @@ const meta = {
     defaultOpen: false,
     size: 'default',
     actionVariant: 'default',
+    layout: 'stacked',
   },
 } satisfies Meta<typeof AlertDialogPreview>
 
@@ -67,4 +68,40 @@ export const Outline: Story = {
     defaultOpen: true,
     actionVariant: 'outline',
   },
+}
+
+export const WarningHorizontal: Story = {
+  args: {
+    defaultOpen: true,
+    layout: 'horizontal',
+    dialogTitle: copy.warningTitle,
+    dialogDescription: copy.warningDescription,
+    actionLabel: copy.warningAction,
+  },
+}
+
+async function confirmAndClose({ userEvent }: PlayStep) {
+  await waitFor(async function showTheTitle() {
+    await expect(screen.getByText(copy.destructiveTitle)).toBeVisible()
+  })
+
+  const confirmButton = screen.getByRole('button', { name: copy.confirm })
+
+  await userEvent.click(confirmButton)
+
+  await waitFor(async function hideTheTitle() {
+    await expect(screen.queryByText(copy.destructiveTitle)).toBeNull()
+  })
+}
+
+export const DestructiveHorizontal: Story = {
+  args: {
+    defaultOpen: true,
+    layout: 'horizontal',
+    actionVariant: 'destructive',
+    dialogTitle: copy.destructiveTitle,
+    dialogDescription: copy.destructiveDescription,
+    actionLabel: copy.confirm,
+  },
+  play: confirmAndClose,
 }
