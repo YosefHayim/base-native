@@ -1,0 +1,10 @@
+{
+  "title": "Accordion",
+  "description": "A stack of sections. One stays open, or several can, and a section can close.",
+  "firstSectionKey": "shipping",
+  "firstTitle": "Shipping",
+  "firstBody": "Orders leave the warehouse within two business days.",
+  "secondSectionKey": "returns",
+  "secondTitle": "Returns",
+  "secondBody": "Send a purchase back within thirty days."
+}
