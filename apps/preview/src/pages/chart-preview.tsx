@@ -1,18 +1,23 @@
 import {
+  ChartBars,
   type ChartConfig,
   ChartContainer,
   ChartLegend,
   ChartLegendContent,
+  ChartLine,
+  type ChartReading,
+  type ChartSeries,
   ChartStyle,
   ChartTooltip,
   ChartTooltipContent,
 } from 'base-native/chart'
 import { theme } from 'base-native/theme'
-import { useState } from 'react'
+import { type ReactNode, useState } from 'react'
 import {
   Pressable,
   type StyleProp,
   StyleSheet,
+  Text,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -56,6 +61,19 @@ const looks = StyleSheet.create({
   },
   tallBar: {
     height: tallBarHeight,
+  },
+  stack: {
+    alignItems: 'flex-start',
+    gap: theme.dialogGap,
+    width: '100%',
+  },
+  gallerySample: {
+    alignItems: 'flex-start',
+    gap: theme.captionGap,
+  },
+  caption: {
+    color: theme.mutedForeground,
+    fontSize: theme.labelSize,
   },
 })
 
@@ -132,7 +150,52 @@ function PressedTip({ pressedBar }: PressedTipProps) {
   )
 }
 
-export function ChartPreview() {
+const visitReadings = [
+  { label: copy.jan, amount: copy.visitJanuary },
+  { label: copy.feb, amount: copy.visitFebruary },
+  { label: copy.mar, amount: copy.visitMarch },
+  { label: copy.apr, amount: copy.visitApril },
+  { label: copy.may, amount: copy.visitMay },
+  { label: copy.jun, amount: copy.visitJune },
+] satisfies readonly ChartReading[]
+
+const signupReadings = [
+  { label: copy.jan, amount: copy.signupJanuary },
+  { label: copy.feb, amount: copy.signupFebruary },
+  { label: copy.mar, amount: copy.signupMarch },
+  { label: copy.apr, amount: copy.signupApril },
+  { label: copy.may, amount: copy.signupMay },
+  { label: copy.jun, amount: copy.signupJune },
+] satisfies readonly ChartReading[]
+
+const visits = {
+  name: copy.visits,
+  readings: visitReadings,
+} satisfies ChartSeries
+
+const signups = {
+  name: copy.signups,
+  readings: signupReadings,
+} satisfies ChartSeries
+
+const oneSeries = [visits]
+const twoSeries = [visits, signups]
+
+interface ChartGallerySample {
+  caption: string
+  chart: ReactNode
+}
+
+function showGallerySample(sample: ChartGallerySample) {
+  return (
+    <View key={sample.caption} style={looks.gallerySample}>
+      <Text style={looks.caption}>{sample.caption}</Text>
+      {sample.chart}
+    </View>
+  )
+}
+
+export function ChartPressedBars() {
   const [pressedBar, setPressedBar] = useState<PressedBar | null>(null)
 
   function rememberPressedBar(nextBar: PressedBar) {
@@ -163,5 +226,22 @@ export function ChartPreview() {
         <ChartLegendContent names={legendNames} />
       </ChartLegend>
     </View>
+  )
+}
+
+export function ChartPreview() {
+  const gallerySamples: readonly ChartGallerySample[] = [
+    {
+      caption: copy.oneLine,
+      chart: <ChartLine series={oneSeries} />,
+    },
+    {
+      caption: copy.groupedBars,
+      chart: <ChartBars series={twoSeries} />,
+    },
+  ]
+
+  return (
+    <View style={looks.stack}>{gallerySamples.map(showGallerySample)}</View>
   )
 }

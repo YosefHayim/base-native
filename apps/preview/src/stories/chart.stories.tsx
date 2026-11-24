@@ -1,18 +1,88 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
+import {
+  ChartBars,
+  ChartLine,
+  type ChartReading,
+  type ChartSeries,
+} from 'base-native/chart'
 
-import { ChartPreview } from '@/pages/chart-preview'
+import copy from '@/copy/chart.json'
+import { ChartPressedBars } from '@/pages/chart-preview'
 
-function ChartStory() {
-  return <ChartPreview />
+const visitReadings = [
+  { label: copy.jan, amount: copy.visitJanuary },
+  { label: copy.feb, amount: copy.visitFebruary },
+  { label: copy.mar, amount: copy.visitMarch },
+  { label: copy.apr, amount: copy.visitApril },
+  { label: copy.may, amount: copy.visitMay },
+  { label: copy.jun, amount: copy.visitJune },
+] satisfies readonly ChartReading[]
+
+const signupReadings = [
+  { label: copy.jan, amount: copy.signupJanuary },
+  { label: copy.feb, amount: copy.signupFebruary },
+  { label: copy.mar, amount: copy.signupMarch },
+  { label: copy.apr, amount: copy.signupApril },
+  { label: copy.may, amount: copy.signupMay },
+  { label: copy.jun, amount: copy.signupJune },
+] satisfies readonly ChartReading[]
+
+const visits = {
+  name: copy.visits,
+  readings: visitReadings,
+} satisfies ChartSeries
+
+const signups = {
+  name: copy.signups,
+  readings: signupReadings,
+} satisfies ChartSeries
+
+const oneSeries = [visits]
+const twoSeries = [visits, signups]
+
+function BarsStory() {
+  return <ChartPressedBars />
+}
+
+function LineStory() {
+  return <ChartLine series={oneSeries} />
+}
+
+function LineTwoStory() {
+  return <ChartLine series={twoSeries} />
+}
+
+function BarsGroupedStory() {
+  return <ChartBars series={twoSeries} />
+}
+
+function BarsHorizontalStory() {
+  return <ChartBars axis="horizontal" series={oneSeries} />
 }
 
 const meta = {
   title: 'Chart',
-  component: ChartStory,
-} satisfies Meta<typeof ChartStory>
+  component: BarsStory,
+} satisfies Meta<typeof BarsStory>
 
 export default meta
 
 type Story = StoryObj<typeof meta>
 
 export const Bars: Story = {}
+
+export const Line: Story = {
+  render: LineStory,
+}
+
+export const LineTwo: Story = {
+  render: LineTwoStory,
+}
+
+export const BarsGrouped: Story = {
+  render: BarsGroupedStory,
+}
+
+export const BarsHorizontal: Story = {
+  render: BarsHorizontalStory,
+}
