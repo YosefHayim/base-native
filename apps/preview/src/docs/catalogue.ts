@@ -85,6 +85,7 @@ export type CatalogueHref =
   | '/components/activity-gauge'
   | '/components/filter-bar'
   | '/components/activity-feed'
+  | '/components/header-navigation'
 
 export interface CatalogueComingEntry {
   kind: 'coming'
@@ -220,4 +221,5 @@ export const catalogueEntries: CatalogueEntry[] = [
   createLiveCard('Activity gauge', '/components/activity-gauge'),
   createLiveCard('Filter bar', '/components/filter-bar'),
   createLiveCard('Activity feed', '/components/activity-feed'),
+  createLiveCard('Header navigation', '/components/header-navigation'),
 ]
