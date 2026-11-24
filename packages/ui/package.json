@@ -94,6 +94,7 @@
     "./metric": "./src/metric.tsx",
     "./inline-cta": "./src/inline-cta.tsx",
     "./page-header": "./src/page-header.tsx",
+    "./progress-steps": "./src/progress-steps.tsx",
     "./theme": "./src/theme.ts"
   },
   "peerDependencies": {

@@ -1,0 +1,37 @@
+{
+  "title": "Progress steps",
+  "description": "Steps in the order a note goes out. Finished steps stay strong, the current step is marked, and the ones still ahead stay quiet.",
+  "currentLead": "Current step",
+  "completeMark": "✓",
+  "startingId": "review",
+  "horizontal": "In a row",
+  "horizontalIcons": "With a mark",
+  "vertical": "With a note",
+  "verticalMinimal": "Titles only",
+  "steps": [
+    {
+      "id": "draft",
+      "name": "Draft",
+      "supporting": "Write the note in your own words",
+      "mark": "D"
+    },
+    {
+      "id": "review",
+      "name": "Review",
+      "supporting": "Read it once before you send it",
+      "mark": "R"
+    },
+    {
+      "id": "share",
+      "name": "Share",
+      "supporting": "Send it to the people who asked",
+      "mark": "S"
+    },
+    {
+      "id": "file",
+      "name": "File",
+      "supporting": "Keep a copy with the other notes",
+      "mark": "F"
+    }
+  ]
+}
