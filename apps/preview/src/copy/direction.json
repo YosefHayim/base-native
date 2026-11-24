@@ -1,0 +1,7 @@
+{
+  "title": "Direction",
+  "description": "Shares left-to-right or right-to-left reading with the views inside it.",
+  "leftToRight": "Left to right",
+  "rightToLeft": "Right to left",
+  "sampleLine": "The line follows the reading direction."
+}
