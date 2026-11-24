@@ -11,8 +11,17 @@ import {
 import { theme } from './theme'
 
 const linkBorderWidth = 1
+const dotSide = 8
+const dotRadius = 4
+const lineThickness = 4
+const lineRadius = 2
+const lineFlex = 1
+const squareCellPadding = 0
+const joinedLastBorderWidth = 0
 
 type PaginationLinkSize = 'icon' | 'default'
+type PaginationAlign = 'start' | 'center' | 'end'
+type PaginationJustify = PaginationAlign | 'between'
 
 const looks = StyleSheet.create({
   pagination: {
@@ -57,6 +66,132 @@ const looks = StyleSheet.create({
     height: theme.controlHeight,
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  plainRow: {
+    width: '100%',
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: theme.dialogGap,
+  },
+  card: {
+    width: '100%',
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: theme.dialogGap,
+    borderTopWidth: linkBorderWidth,
+    borderTopColor: theme.border,
+    paddingHorizontal: theme.dialogPadding,
+    paddingVertical: theme.dialogGap,
+  },
+  spread: {
+    justifyContent: 'space-between',
+  },
+  alignStart: {
+    justifyContent: 'flex-start',
+  },
+  alignCenter: {
+    justifyContent: 'center',
+  },
+  alignEnd: {
+    justifyContent: 'flex-end',
+  },
+  cluster: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: theme.actionGap,
+  },
+  caption: {
+    color: theme.mutedForeground,
+    fontSize: theme.labelSize,
+  },
+  joined: {
+    flexDirection: 'row',
+    alignItems: 'stretch',
+    borderWidth: linkBorderWidth,
+    borderColor: theme.border,
+    borderRadius: theme.radiusMedium,
+    overflow: 'hidden',
+  },
+  joinedCell: {
+    height: theme.controlHeight,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  joinedCellWide: {
+    paddingHorizontal: theme.buttonPaddingHorizontal,
+  },
+  joinedCellPage: {
+    width: theme.controlHeight,
+    paddingHorizontal: squareCellPadding,
+  },
+  joinedCellRest: {
+    backgroundColor: theme.background,
+  },
+  joinedCellCurrent: {
+    backgroundColor: theme.primary,
+  },
+  joinedLabelRest: {
+    color: theme.foreground,
+  },
+  joinedLabelCurrent: {
+    color: theme.primaryForeground,
+  },
+  joinedCellOpen: {
+    borderRightWidth: linkBorderWidth,
+    borderRightColor: theme.border,
+  },
+  joinedCellLast: {
+    borderRightWidth: joinedLastBorderWidth,
+  },
+  dotsColumn: {
+    width: '100%',
+    alignItems: 'center',
+    gap: theme.actionGap,
+  },
+  dotsRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: theme.actionGap,
+  },
+  dotHit: {
+    width: theme.controlHeightExtraSmall,
+    height: theme.controlHeightExtraSmall,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  dot: {
+    width: dotSide,
+    height: dotSide,
+    borderRadius: dotRadius,
+  },
+  dotCurrent: {
+    backgroundColor: theme.primary,
+  },
+  dotRest: {
+    backgroundColor: theme.border,
+  },
+  lineRow: {
+    width: '100%',
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: theme.captionGap,
+  },
+  lineHit: {
+    flex: lineFlex,
+    height: theme.controlHeightExtraSmall,
+    justifyContent: 'center',
+  },
+  lineMark: {
+    height: lineThickness,
+    borderRadius: lineRadius,
+    alignSelf: 'stretch',
+  },
+  lineCurrent: {
+    backgroundColor: theme.primary,
+  },
+  lineRest: {
+    backgroundColor: theme.border,
   },
 })
 
@@ -304,4 +439,582 @@ export function PaginationEllipsis({ style }: PaginationEllipsisProps) {
       <Text style={looks.label}>{ellipsisMark}</Text>
     </View>
   )
+}
+
+interface PaginationShellProps {
+  children: ReactNode
+  isFramed: boolean
+  justify: PaginationJustify
+  style?: StyleProp<ViewStyle>
+}
+
+interface PageLinksProps {
+  currentLabel: string
+  pageLabels: readonly string[]
+  showsBreak: boolean
+}
+
+interface TrailingPageProps {
+  currentLabel: string
+  pageLabels: readonly string[]
+  showsBreak: boolean
+}
+
+interface BreakMarkProps {
+  showsBreak: boolean
+}
+
+interface JoinedCellProps {
+  isCurrent: boolean
+  isLast: boolean
+  isWide: boolean
+  label: string
+}
+
+interface PaginationDotPage {
+  caption: string
+  label: string
+}
+
+interface PaginationDotButtonProps {
+  isCurrent: boolean
+  onPickPage: (pageLabel: string) => void
+  pageLabel: string
+}
+
+interface PaginationLineSegmentProps {
+  isCurrent: boolean
+  onPickPage: (pageLabel: string) => void
+  pageLabel: string
+}
+
+interface PaginationNumberedProps {
+  currentLabel: string
+  isFramed: boolean
+  nextLabel: string
+  pageLabels: readonly string[]
+  previousLabel: string
+  showsBreak: boolean
+  style?: StyleProp<ViewStyle>
+}
+
+interface PaginationMinimalProps {
+  align: PaginationAlign
+  caption: string
+  isFramed: boolean
+  nextLabel: string
+  previousLabel: string
+  style?: StyleProp<ViewStyle>
+}
+
+interface PaginationButtonGroupProps {
+  align: PaginationAlign
+  currentLabel: string
+  nextLabel: string
+  pageLabels: readonly string[]
+  previousLabel: string
+  style?: StyleProp<ViewStyle>
+}
+
+interface PaginationAdvancedProps {
+  caption: string
+  currentLabel: string
+  isCentered: boolean
+  nextLabel: string
+  pageLabels: readonly string[]
+  previousLabel: string
+  showsBreak: boolean
+  style?: StyleProp<ViewStyle>
+}
+
+interface PaginationDotsProps {
+  currentLabel: string
+  onPickPage: (pageLabel: string) => void
+  pages: readonly PaginationDotPage[]
+  style?: StyleProp<ViewStyle>
+}
+
+interface PaginationLineProps {
+  currentLabel: string
+  onPickPage: (pageLabel: string) => void
+  pageLabels: readonly string[]
+  style?: StyleProp<ViewStyle>
+}
+
+function pickShell(isFramed: boolean): ViewStyle {
+  const isCard = isFramed
+
+  if (isCard) {
+    return looks.card
+  }
+
+  return looks.plainRow
+}
+
+function pickJustify(justify: PaginationJustify): ViewStyle {
+  switch (justify) {
+    case 'start':
+      return looks.alignStart
+
+    case 'center':
+      return looks.alignCenter
+
+    case 'end':
+      return looks.alignEnd
+
+    case 'between':
+      return looks.spread
+  }
+}
+
+function pickAdvancedJustify(isCentered: boolean): PaginationJustify {
+  const isInTheCenter = isCentered
+
+  if (isInTheCenter) {
+    return 'center'
+  }
+
+  return 'between'
+}
+
+function pickJoinedFill(isCurrent: boolean): ViewStyle {
+  const isSelected = isCurrent
+
+  if (isSelected) {
+    return looks.joinedCellCurrent
+  }
+
+  return looks.joinedCellRest
+}
+
+function pickJoinedEdge(isLast: boolean): ViewStyle {
+  const isEnding = isLast
+
+  if (isEnding) {
+    return looks.joinedCellLast
+  }
+
+  return looks.joinedCellOpen
+}
+
+function pickJoinedWidth(isWide: boolean): ViewStyle {
+  const isTextButton = isWide
+
+  if (isTextButton) {
+    return looks.joinedCellWide
+  }
+
+  return looks.joinedCellPage
+}
+
+function pickJoinedLabel(isCurrent: boolean) {
+  const isSelected = isCurrent
+
+  if (isSelected) {
+    return looks.joinedLabelCurrent
+  }
+
+  return looks.joinedLabelRest
+}
+
+function pickDotMark(isCurrent: boolean): ViewStyle {
+  const isSelected = isCurrent
+
+  if (isSelected) {
+    return looks.dotCurrent
+  }
+
+  return looks.dotRest
+}
+
+function pickLineMark(isCurrent: boolean): ViewStyle {
+  const isSelected = isCurrent
+
+  if (isSelected) {
+    return looks.lineCurrent
+  }
+
+  return looks.lineRest
+}
+
+function readLeadingLabels(
+  pageLabels: readonly string[],
+  showsBreak: boolean,
+): readonly string[] {
+  const isBreakHidden = showsBreak == false
+
+  if (isBreakHidden) {
+    return pageLabels
+  }
+
+  const lastIndex = pageLabels.length - 1
+
+  return pageLabels.slice(0, lastIndex)
+}
+
+function readTrailingLabel(
+  pageLabels: readonly string[],
+  showsBreak: boolean,
+): string | null {
+  const isBreakHidden = showsBreak == false
+
+  if (isBreakHidden) {
+    return null
+  }
+
+  const lastIndex = pageLabels.length - 1
+  const trailingLabel = pageLabels[lastIndex]
+  const isTrailingMissing = trailingLabel == null
+
+  if (isTrailingMissing) {
+    return null
+  }
+
+  return trailingLabel
+}
+
+function readCurrentCaption(
+  pages: readonly PaginationDotPage[],
+  currentLabel: string,
+): string {
+  for (const dotPage of pages) {
+    const isCurrent = dotPage.label == currentLabel
+
+    if (isCurrent) {
+      return dotPage.caption
+    }
+  }
+
+  throw new Error('Missing pagination caption', { cause: currentLabel })
+}
+
+function PaginationShell({
+  children,
+  isFramed,
+  justify,
+  style,
+}: PaginationShellProps) {
+  const shellLook = pickShell(isFramed)
+  const rowAlign = pickJustify(justify)
+
+  return <View style={[shellLook, rowAlign, style]}>{children}</View>
+}
+
+function BreakMark({ showsBreak }: BreakMarkProps) {
+  const isBreakHidden = showsBreak == false
+
+  if (isBreakHidden) {
+    return null
+  }
+
+  return (
+    <PaginationItem>
+      <PaginationEllipsis />
+    </PaginationItem>
+  )
+}
+
+function TrailingPage({
+  currentLabel,
+  pageLabels,
+  showsBreak,
+}: TrailingPageProps) {
+  const trailingLabel = readTrailingLabel(pageLabels, showsBreak)
+  const isTrailingMissing = trailingLabel == null
+
+  if (isTrailingMissing) {
+    return null
+  }
+
+  const isCurrent = trailingLabel == currentLabel
+
+  return (
+    <PaginationItem>
+      <PaginationLink isActive={isCurrent}>{trailingLabel}</PaginationLink>
+    </PaginationItem>
+  )
+}
+
+function PageLinks({ currentLabel, pageLabels, showsBreak }: PageLinksProps) {
+  function showNumberedPage(pageLabel: string) {
+    const isCurrent = pageLabel == currentLabel
+
+    return (
+      <PaginationItem key={pageLabel}>
+        <PaginationLink isActive={isCurrent}>{pageLabel}</PaginationLink>
+      </PaginationItem>
+    )
+  }
+
+  const leadingLabels = readLeadingLabels(pageLabels, showsBreak)
+  const leadingPages = leadingLabels.map(showNumberedPage)
+
+  return (
+    <View style={looks.cluster}>
+      {leadingPages}
+
+      <BreakMark showsBreak={showsBreak} />
+
+      <TrailingPage
+        currentLabel={currentLabel}
+        pageLabels={pageLabels}
+        showsBreak={showsBreak}
+      />
+    </View>
+  )
+}
+
+function JoinedCell({ isCurrent, isLast, isWide, label }: JoinedCellProps) {
+  const fillLook = pickJoinedFill(isCurrent)
+  const edgeLook = pickJoinedEdge(isLast)
+  const widthLook = pickJoinedWidth(isWide)
+  const labelLook = pickJoinedLabel(isCurrent)
+  const cellLook = [looks.joinedCell, widthLook, fillLook, edgeLook]
+
+  return (
+    <Pressable
+      accessibilityLabel={label}
+      accessibilityRole="button"
+      accessibilityState={{ selected: isCurrent }}
+      style={cellLook}
+    >
+      <Text style={[looks.label, labelLook]}>{label}</Text>
+    </Pressable>
+  )
+}
+
+function PaginationDotButton({
+  isCurrent,
+  onPickPage,
+  pageLabel,
+}: PaginationDotButtonProps) {
+  function handleDotPress() {
+    onPickPage(pageLabel)
+  }
+
+  const markLook = pickDotMark(isCurrent)
+
+  return (
+    <Pressable
+      accessibilityLabel={pageLabel}
+      accessibilityRole="button"
+      accessibilityState={{ selected: isCurrent }}
+      onPress={handleDotPress}
+      style={looks.dotHit}
+    >
+      <View accessible={false} style={[looks.dot, markLook]} />
+    </Pressable>
+  )
+}
+
+function PaginationLineSegment({
+  isCurrent,
+  onPickPage,
+  pageLabel,
+}: PaginationLineSegmentProps) {
+  function handleSegmentPress() {
+    onPickPage(pageLabel)
+  }
+
+  const markLook = pickLineMark(isCurrent)
+
+  return (
+    <Pressable
+      accessibilityLabel={pageLabel}
+      accessibilityRole="button"
+      accessibilityState={{ selected: isCurrent }}
+      onPress={handleSegmentPress}
+      style={looks.lineHit}
+    >
+      <View accessible={false} style={[looks.lineMark, markLook]} />
+    </Pressable>
+  )
+}
+
+export function PaginationNumbered({
+  currentLabel,
+  isFramed,
+  nextLabel,
+  pageLabels,
+  previousLabel,
+  showsBreak,
+  style,
+}: PaginationNumberedProps) {
+  return (
+    <PaginationShell isFramed={isFramed} justify="between" style={style}>
+      <PaginationItem>
+        <PaginationPrevious>{previousLabel}</PaginationPrevious>
+      </PaginationItem>
+
+      <PageLinks
+        currentLabel={currentLabel}
+        pageLabels={pageLabels}
+        showsBreak={showsBreak}
+      />
+
+      <PaginationItem>
+        <PaginationNext>{nextLabel}</PaginationNext>
+      </PaginationItem>
+    </PaginationShell>
+  )
+}
+
+export function PaginationMinimal({
+  align,
+  caption,
+  isFramed,
+  nextLabel,
+  previousLabel,
+  style,
+}: PaginationMinimalProps) {
+  return (
+    <PaginationShell isFramed={isFramed} justify={align} style={style}>
+      <PaginationItem>
+        <PaginationPrevious>{previousLabel}</PaginationPrevious>
+      </PaginationItem>
+
+      <Text style={looks.caption}>{caption}</Text>
+
+      <PaginationItem>
+        <PaginationNext>{nextLabel}</PaginationNext>
+      </PaginationItem>
+    </PaginationShell>
+  )
+}
+
+export function PaginationButtonGroup({
+  align,
+  currentLabel,
+  nextLabel,
+  pageLabels,
+  previousLabel,
+  style,
+}: PaginationButtonGroupProps) {
+  function showJoinedPage(pageLabel: string) {
+    const isCurrent = pageLabel == currentLabel
+
+    return (
+      <JoinedCell
+        isCurrent={isCurrent}
+        isLast={false}
+        isWide={false}
+        key={pageLabel}
+        label={pageLabel}
+      />
+    )
+  }
+
+  const joinedPages = pageLabels.map(showJoinedPage)
+
+  return (
+    <PaginationShell isFramed={false} justify={align} style={style}>
+      <View style={looks.joined}>
+        <JoinedCell
+          isCurrent={false}
+          isLast={false}
+          isWide={true}
+          label={previousLabel}
+        />
+
+        {joinedPages}
+
+        <JoinedCell
+          isCurrent={false}
+          isLast={true}
+          isWide={true}
+          label={nextLabel}
+        />
+      </View>
+    </PaginationShell>
+  )
+}
+
+export function PaginationAdvanced({
+  caption,
+  currentLabel,
+  isCentered,
+  nextLabel,
+  pageLabels,
+  previousLabel,
+  showsBreak,
+  style,
+}: PaginationAdvancedProps) {
+  const justify = pickAdvancedJustify(isCentered)
+
+  return (
+    <PaginationShell isFramed={true} justify={justify} style={style}>
+      <Text style={looks.caption}>{caption}</Text>
+
+      <View style={looks.cluster}>
+        <PaginationItem>
+          <PaginationPrevious>{previousLabel}</PaginationPrevious>
+        </PaginationItem>
+
+        <PageLinks
+          currentLabel={currentLabel}
+          pageLabels={pageLabels}
+          showsBreak={showsBreak}
+        />
+
+        <PaginationItem>
+          <PaginationNext>{nextLabel}</PaginationNext>
+        </PaginationItem>
+      </View>
+    </PaginationShell>
+  )
+}
+
+export function PaginationDots({
+  currentLabel,
+  onPickPage,
+  pages,
+  style,
+}: PaginationDotsProps) {
+  function showDot(dotPage: PaginationDotPage) {
+    const isCurrent = dotPage.label == currentLabel
+
+    return (
+      <PaginationDotButton
+        isCurrent={isCurrent}
+        key={dotPage.label}
+        onPickPage={onPickPage}
+        pageLabel={dotPage.label}
+      />
+    )
+  }
+
+  const dots = pages.map(showDot)
+  const currentCaption = readCurrentCaption(pages, currentLabel)
+
+  return (
+    <View style={[looks.dotsColumn, style]}>
+      <View style={looks.dotsRow}>{dots}</View>
+
+      <Text style={looks.caption}>{currentCaption}</Text>
+    </View>
+  )
+}
+
+export function PaginationLine({
+  currentLabel,
+  onPickPage,
+  pageLabels,
+  style,
+}: PaginationLineProps) {
+  function showSegment(pageLabel: string) {
+    const isCurrent = pageLabel == currentLabel
+
+    return (
+      <PaginationLineSegment
+        isCurrent={isCurrent}
+        key={pageLabel}
+        onPickPage={onPickPage}
+        pageLabel={pageLabel}
+      />
+    )
+  }
+
+  const segments = pageLabels.map(showSegment)
+
+  return <View style={[looks.lineRow, style]}>{segments}</View>
 }
