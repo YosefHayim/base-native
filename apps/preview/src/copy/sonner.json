@@ -1,0 +1,8 @@
+{
+  "title": "Sonner",
+  "description": "A stack of toasts in a corner. Each toast leaves on its own, and a press dismisses it.",
+  "plainLabel": "Show toast",
+  "plainMessage": "Saved in the background",
+  "successLabel": "Show success",
+  "successMessage": "The change was saved"
+}
