@@ -1,0 +1,252 @@
+{
+  "title": "Settings pages",
+  "description": "A sidebar beside the desk settings: profile, company, password, appearance, team, billing, notifications, and integrations.",
+  "passwordSample": "cedar-lane",
+  "sidebarTitle": "Settings",
+  "sidebarLinks": [
+    { "id": "profile", "label": "Profile" },
+    { "id": "company", "label": "Company" },
+    { "id": "password", "label": "Password" },
+    { "id": "appearance", "label": "Appearance" },
+    { "id": "team", "label": "Team" },
+    { "id": "members", "label": "Members" },
+    { "id": "billing", "label": "Billing" },
+    { "id": "notifications", "label": "Notifications" },
+    { "id": "integrations", "label": "Integrations" }
+  ],
+  "profile": {
+    "heading": "Personal details",
+    "lead": "The name and email on this desk.",
+    "nameLabel": "Name",
+    "namePlaceholder": "Mira Cole",
+    "startingName": "Mira Cole",
+    "emailLabel": "Email",
+    "emailPlaceholder": "mira@northmill.example",
+    "startingEmail": "mira@northmill.example",
+    "nameHint": null,
+    "emailHint": null
+  },
+  "profileTwo": {
+    "heading": "Public card",
+    "lead": "The name and email guests see.",
+    "nameLabel": "Name",
+    "namePlaceholder": "Mira Cole",
+    "startingName": "Mira Cole",
+    "emailLabel": "Email",
+    "emailPlaceholder": "mira@northmill.example",
+    "startingEmail": "mira@northmill.example",
+    "nameHint": null,
+    "emailHint": null
+  },
+  "profileThree": {
+    "heading": "Contact",
+    "lead": "Where we reach you.",
+    "nameLabel": "Name",
+    "namePlaceholder": "Mira Cole",
+    "startingName": "Mira Cole",
+    "emailLabel": "Email",
+    "emailPlaceholder": "mira@northmill.example",
+    "startingEmail": "mira@northmill.example",
+    "nameHint": "This is the name on invoices.",
+    "emailHint": "Receipts go to this address."
+  },
+  "company": {
+    "heading": "Company",
+    "lead": "The name on invoices.",
+    "nameLabel": "Company name",
+    "namePlaceholder": "North mill",
+    "startingName": "North mill"
+  },
+  "password": {
+    "heading": "Password",
+    "lead": "Choose a new password, then save it.",
+    "newLabel": "New password",
+    "newPlaceholder": "Type a new password",
+    "againLabel": "Repeat password",
+    "againPlaceholder": "Type it again",
+    "save": "Save password",
+    "savedNote": "The new password is saved for this desk."
+  },
+  "appearance": {
+    "heading": "Appearance",
+    "lead": "Pick how the desk looks.",
+    "choices": [
+      { "id": "paper", "label": "Paper", "lead": "A light desk." },
+      { "id": "ink", "label": "Ink", "lead": "A dark desk." }
+    ]
+  },
+  "teamHeading": "Team",
+  "teamLead": "People on this desk.",
+  "teamTwoHeading": "Roles",
+  "teamTwoLead": "What each person may change.",
+  "teamThreeHeading": "Team cards",
+  "teamThreeLead": "Name, mail, and role together.",
+  "people": [
+    {
+      "id": "mira",
+      "name": "Mira Cole",
+      "email": "mira@northmill.example",
+      "role": "Owner"
+    },
+    {
+      "id": "jonah",
+      "name": "Jonah Hale",
+      "email": "jonah@northmill.example",
+      "role": "Editor"
+    },
+    {
+      "id": "ada",
+      "name": "Ada Marsh",
+      "email": "ada@northmill.example",
+      "role": "Viewer"
+    }
+  ],
+  "membersHeading": "Members",
+  "membersLead": "People who can open this desk.",
+  "memberHeadings": ["Name", "Email", "Role"],
+  "billing": {
+    "heading": "Billing",
+    "lead": "The plan this desk is on.",
+    "planName": "Starter",
+    "price": "12 dollars a month"
+  },
+  "billingTwo": {
+    "heading": "Yearly billing",
+    "lead": "Pay once for the year.",
+    "planName": "Studio",
+    "price": "240 dollars a year"
+  },
+  "billingThree": {
+    "heading": "Team billing",
+    "lead": "Shared across the desk.",
+    "planName": "Workshop",
+    "price": "36 dollars a month"
+  },
+  "billingFour": {
+    "heading": "Seat billing",
+    "lead": "Each person is a seat.",
+    "planName": "Field",
+    "price": "8 dollars a seat"
+  },
+  "billingFive": {
+    "heading": "Renewal",
+    "lead": "The next charge.",
+    "planName": "Starter",
+    "price": "12 dollars a month",
+    "renews": "Renews on the first of June."
+  },
+  "billingSix": {
+    "heading": "Usage billing",
+    "lead": "This month's plan.",
+    "planName": "Harbor",
+    "price": "18 dollars a month"
+  },
+  "notifications": {
+    "heading": "Notifications",
+    "lead": "Choose what reaches you.",
+    "notices": [
+      {
+        "id": "mentions",
+        "label": "Mentions",
+        "lead": "When someone writes your name.",
+        "startsOn": true
+      },
+      {
+        "id": "comments",
+        "label": "Comments",
+        "lead": "When a note is left on your work.",
+        "startsOn": false
+      },
+      {
+        "id": "letter",
+        "label": "Weekly letter",
+        "lead": "One letter each Monday.",
+        "startsOn": true
+      }
+    ]
+  },
+  "notificationsTwo": {
+    "heading": "What we send",
+    "lead": "News, reminders, and charges.",
+    "notices": [
+      {
+        "id": "news",
+        "label": "Product news",
+        "lead": "A note when the desk changes.",
+        "startsOn": false
+      },
+      {
+        "id": "reminders",
+        "label": "Reminders",
+        "lead": "A nudge before a due date.",
+        "startsOn": true
+      },
+      {
+        "id": "charges",
+        "label": "Billing alerts",
+        "lead": "A note before a charge.",
+        "startsOn": true
+      }
+    ]
+  },
+  "notificationsThree": {
+    "heading": "Delivery",
+    "lead": "Phone, email, or quiet hours.",
+    "notices": [
+      {
+        "id": "phone",
+        "label": "This phone",
+        "lead": "Alerts on the device you hold.",
+        "startsOn": true
+      },
+      {
+        "id": "digest",
+        "label": "Email digest",
+        "lead": "A short letter, not each event.",
+        "startsOn": false
+      },
+      {
+        "id": "quiet",
+        "label": "Quiet hours",
+        "lead": "Hold alerts overnight.",
+        "startsOn": false
+      }
+    ]
+  },
+  "integrations": {
+    "heading": "Integrations",
+    "lead": "Tools linked to this desk.",
+    "connections": [
+      {
+        "id": "paper",
+        "name": "Paper Post",
+        "lead": "Sends letters from the desk.",
+        "status": "Connected"
+      },
+      {
+        "id": "dock",
+        "name": "Dock Calendar",
+        "lead": "Shows meetings on the home page.",
+        "status": "Not connected"
+      }
+    ]
+  },
+  "integrationsTwo": {
+    "heading": "Connected tools",
+    "lead": "Invoices and the yard map.",
+    "connections": [
+      {
+        "id": "ledger",
+        "name": "Ledger",
+        "lead": "Sends invoices.",
+        "status": "Connected"
+      },
+      {
+        "id": "map",
+        "name": "Yard map",
+        "lead": "Pins the yards.",
+        "status": "Not connected"
+      }
+    ]
+  }
+}

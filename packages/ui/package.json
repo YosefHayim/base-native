@@ -100,6 +100,7 @@
     "./dashboard-01": "./src/dashboard-01.tsx",
     "./dashboard-02": "./src/dashboard-02.tsx",
     "./settings-02": "./src/settings-02.tsx",
+    "./settings-01": "./src/settings-01.tsx",
     "./theme": "./src/theme.ts"
   },
   "peerDependencies": {
