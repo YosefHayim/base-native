@@ -1,0 +1,683 @@
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+  type ReactNode,
+  type RefObject,
+} from 'react'
+import {
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  View,
+  type LayoutChangeEvent,
+  type NativeScrollEvent,
+  type NativeSyntheticEvent,
+  type ScrollViewInstance,
+  type StyleProp,
+  type ViewStyle,
+} from 'react-native'
+
+import { theme } from './theme'
+
+// The last scroll event often stops a few pixels short of the inner height.
+const EDGE_SLOP = 8
+
+const START_MARK_TURN = '180deg'
+const buttonBorderWidth = 1
+
+type MessageScrollerDirection = 'start' | 'end'
+
+interface ScrollerMeasure {
+  offsetY: number
+  viewportHeight: number
+  innerWidth: number
+  innerHeight: number
+}
+
+interface ScrollerShare {
+  isEndVisible: boolean
+  isScrollable: boolean
+  isStartVisible: boolean
+  rememberInnerSize: (innerWidth: number, innerHeight: number) => void
+  rememberMeasure: (nextMeasure: ScrollerMeasure) => void
+  rememberViewportHeight: (nextHeight: number) => void
+  scrollToEnd: () => void
+  scrollToOffset: (nextOffsetY: number) => boolean
+  scrollToStart: () => void
+  scrollerRef: RefObject<ScrollViewInstance | null>
+}
+
+interface MessageScrollerControls {
+  scrollToEnd: () => void
+  scrollToStart: () => void
+}
+
+interface MessageScrollerVisibility {
+  isEndVisible: boolean
+  isStartVisible: boolean
+}
+
+interface MessageScrollerProviderProps {
+  children: ReactNode
+}
+
+interface MessageScrollerProps {
+  children: ReactNode
+  style?: StyleProp<ViewStyle>
+}
+
+interface MessageScrollerViewportProps {
+  children: ReactNode
+  style?: StyleProp<ViewStyle>
+}
+
+interface MessageScrollerContentProps {
+  children: ReactNode
+  style?: StyleProp<ViewStyle>
+}
+
+interface MessageScrollerItemProps {
+  children: ReactNode
+  scrollAnchor?: boolean
+  style?: StyleProp<ViewStyle>
+}
+
+interface MessageScrollerButtonProps {
+  children?: ReactNode
+  direction?: MessageScrollerDirection
+  onPress?: () => void
+  style?: StyleProp<ViewStyle>
+}
+
+interface MessageScrollerButtonFaceProps {
+  children: ReactNode
+  direction: MessageScrollerDirection
+}
+
+interface MessageScrollerMarkProps {
+  direction: MessageScrollerDirection
+}
+
+interface MessageScrollerCustomFaceProps {
+  children: ReactNode
+  direction: MessageScrollerDirection
+}
+
+const EMPTY_MEASURE: ScrollerMeasure = {
+  offsetY: 0,
+  viewportHeight: 0,
+  innerWidth: 0,
+  innerHeight: 0,
+}
+
+// A missing parent is a bug, so the hooks throw instead of guessing.
+const SharedScroller = createContext<ScrollerShare | null>(null)
+
+const looks = StyleSheet.create({
+  scroller: {
+    flexDirection: 'column',
+    overflow: 'hidden',
+  },
+  viewport: {
+    flexGrow: 1,
+    flexShrink: 1,
+    // Basis 0 stops the scroll view from growing with the lines.
+    flexBasis: 0,
+  },
+  column: {
+    flexDirection: 'column',
+    gap: theme.dialogGap,
+  },
+  button: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    width: theme.controlHeightSmall,
+    height: theme.controlHeightSmall,
+    borderRadius: theme.radiusMedium,
+    borderWidth: buttonBorderWidth,
+    borderColor: theme.border,
+    backgroundColor: theme.background,
+  },
+  buttonStart: {
+    position: 'absolute',
+    top: theme.dialogGap,
+    start: 0,
+    end: 0,
+    alignItems: 'center',
+  },
+  buttonEnd: {
+    position: 'absolute',
+    bottom: theme.dialogGap,
+    start: 0,
+    end: 0,
+    alignItems: 'center',
+  },
+  mark: {
+    color: theme.foreground,
+    fontSize: theme.titleSize,
+    fontWeight: '500',
+  },
+  markTurned: {
+    color: theme.foreground,
+    fontSize: theme.titleSize,
+    fontWeight: '500',
+    transform: [{ rotate: START_MARK_TURN }],
+  },
+  turned: {
+    transform: [{ rotate: START_MARK_TURN }],
+  },
+})
+
+type MarkLook = (typeof looks)['mark'] | (typeof looks)['markTurned']
+
+type ButtonPlace = (typeof looks)['buttonStart'] | (typeof looks)['buttonEnd']
+
+type TurnLook = (typeof looks)['turned'] | null
+
+function readMeasure(scroll: NativeScrollEvent): ScrollerMeasure {
+  return {
+    offsetY: scroll.contentOffset.y,
+    viewportHeight: scroll.layoutMeasurement.height,
+    innerWidth: scroll.contentSize.width,
+    innerHeight: scroll.contentSize.height,
+  }
+}
+
+function readIsSameMeasure(
+  left: ScrollerMeasure,
+  right: ScrollerMeasure,
+): boolean {
+  const isOffsetChanged = left.offsetY != right.offsetY
+
+  if (isOffsetChanged) {
+    return false
+  }
+
+  const isViewportChanged = left.viewportHeight != right.viewportHeight
+
+  if (isViewportChanged) {
+    return false
+  }
+
+  const isInnerWidthChanged = left.innerWidth != right.innerWidth
+
+  if (isInnerWidthChanged) {
+    return false
+  }
+
+  const isInnerHeightChanged = left.innerHeight != right.innerHeight
+
+  if (isInnerHeightChanged) {
+    return false
+  }
+
+  return true
+}
+
+function replaceInnerSize(
+  currentMeasure: ScrollerMeasure,
+  innerWidth: number,
+  innerHeight: number,
+): ScrollerMeasure {
+  const isHeightChanged = currentMeasure.innerHeight != innerHeight
+
+  if (isHeightChanged) {
+    return {
+      offsetY: currentMeasure.offsetY,
+      viewportHeight: currentMeasure.viewportHeight,
+      innerWidth,
+      innerHeight,
+    }
+  }
+
+  const isSameWidth = currentMeasure.innerWidth == innerWidth
+
+  if (isSameWidth) {
+    return currentMeasure
+  }
+
+  return {
+    offsetY: currentMeasure.offsetY,
+    viewportHeight: currentMeasure.viewportHeight,
+    innerWidth,
+    innerHeight,
+  }
+}
+
+function replaceViewportHeight(
+  currentMeasure: ScrollerMeasure,
+  nextHeight: number,
+): ScrollerMeasure {
+  const isSameHeight = currentMeasure.viewportHeight == nextHeight
+
+  if (isSameHeight) {
+    return currentMeasure
+  }
+
+  return {
+    offsetY: currentMeasure.offsetY,
+    viewportHeight: nextHeight,
+    innerWidth: currentMeasure.innerWidth,
+    innerHeight: currentMeasure.innerHeight,
+  }
+}
+
+function readIsStartVisible(measure: ScrollerMeasure): boolean {
+  const isAtStart = measure.offsetY <= EDGE_SLOP
+
+  return isAtStart
+}
+
+function readIsEndVisible(measure: ScrollerMeasure): boolean {
+  const isViewportUnmeasured = measure.viewportHeight == 0
+
+  if (isViewportUnmeasured) {
+    return false
+  }
+
+  const isInnerUnmeasured = measure.innerHeight == 0
+
+  if (isInnerUnmeasured) {
+    return false
+  }
+
+  const seenBottom = measure.offsetY + measure.viewportHeight
+  const endLine = measure.innerHeight - EDGE_SLOP
+  const isAtEnd = seenBottom >= endLine
+
+  return isAtEnd
+}
+
+function readIsScrollable(measure: ScrollerMeasure): boolean {
+  const isTaller = measure.innerHeight > measure.viewportHeight
+
+  return isTaller
+}
+
+function useScrollerShare(): ScrollerShare {
+  const shared = useContext(SharedScroller)
+
+  const isMissingShare = shared == null
+
+  if (isMissingShare) {
+    throw new Error(
+      'useMessageScroller must sit inside MessageScrollerProvider',
+    )
+  }
+
+  return shared
+}
+
+function pickButtonPlace(direction: MessageScrollerDirection): ButtonPlace {
+  switch (direction) {
+    case 'start':
+      return looks.buttonStart
+
+    case 'end':
+      return looks.buttonEnd
+  }
+}
+
+function pickMarkLook(direction: MessageScrollerDirection): MarkLook {
+  switch (direction) {
+    case 'start':
+      return looks.markTurned
+
+    case 'end':
+      return looks.mark
+  }
+}
+
+function pickTurnLook(direction: MessageScrollerDirection): TurnLook {
+  switch (direction) {
+    case 'start':
+      return looks.turned
+
+    case 'end':
+      return null
+  }
+}
+
+function readIsButtonHidden(
+  direction: MessageScrollerDirection,
+  visibility: MessageScrollerVisibility,
+): boolean {
+  switch (direction) {
+    case 'start':
+      return visibility.isStartVisible
+
+    case 'end':
+      return visibility.isEndVisible
+  }
+}
+
+function scrollToward(
+  direction: MessageScrollerDirection,
+  controls: MessageScrollerControls,
+): void {
+  switch (direction) {
+    case 'start':
+      controls.scrollToStart()
+      return
+
+    case 'end':
+      controls.scrollToEnd()
+      return
+  }
+}
+
+function MessageScrollerMark({ direction }: MessageScrollerMarkProps) {
+  const markLook = pickMarkLook(direction)
+
+  return <Text style={markLook}>↓</Text>
+}
+
+function MessageScrollerCustomFace({
+  children,
+  direction,
+}: MessageScrollerCustomFaceProps) {
+  const turnLook = pickTurnLook(direction)
+
+  const isTurnMissing = turnLook == null
+
+  if (isTurnMissing) {
+    return <View>{children}</View>
+  }
+
+  return <View style={turnLook}>{children}</View>
+}
+
+function MessageScrollerButtonFace({
+  children,
+  direction,
+}: MessageScrollerButtonFaceProps) {
+  const isMarkShown = children == null
+
+  if (isMarkShown) {
+    return <MessageScrollerMark direction={direction} />
+  }
+
+  return (
+    <MessageScrollerCustomFace direction={direction}>
+      {children}
+    </MessageScrollerCustomFace>
+  )
+}
+
+export function MessageScrollerProvider({
+  children,
+}: MessageScrollerProviderProps) {
+  const scrollerRef = useRef<ScrollViewInstance | null>(null)
+  const [measure, setMeasure] = useState(EMPTY_MEASURE)
+
+  function rememberInnerSize(innerWidth: number, innerHeight: number) {
+    function keepMeasure(currentMeasure: ScrollerMeasure) {
+      return replaceInnerSize(currentMeasure, innerWidth, innerHeight)
+    }
+
+    setMeasure(keepMeasure)
+  }
+
+  function rememberMeasure(nextMeasure: ScrollerMeasure) {
+    function keepMeasure(currentMeasure: ScrollerMeasure) {
+      const isSame = readIsSameMeasure(currentMeasure, nextMeasure)
+
+      if (isSame) {
+        return currentMeasure
+      }
+
+      return nextMeasure
+    }
+
+    setMeasure(keepMeasure)
+  }
+
+  function rememberViewportHeight(nextHeight: number) {
+    function keepMeasure(currentMeasure: ScrollerMeasure) {
+      return replaceViewportHeight(currentMeasure, nextHeight)
+    }
+
+    setMeasure(keepMeasure)
+  }
+
+  function scrollToStart() {
+    const scroller = scrollerRef.current
+
+    const isMissingScroller = scroller == null
+
+    if (isMissingScroller) {
+      return
+    }
+
+    scroller.scrollTo({ y: 0, animated: true })
+  }
+
+  function scrollToEnd() {
+    const scroller = scrollerRef.current
+
+    const isMissingScroller = scroller == null
+
+    if (isMissingScroller) {
+      return
+    }
+
+    scroller.scrollToEnd({ animated: true })
+  }
+
+  function scrollToOffset(nextOffsetY: number) {
+    const scroller = scrollerRef.current
+
+    const isMissingScroller = scroller == null
+
+    if (isMissingScroller) {
+      return false
+    }
+
+    scroller.scrollTo({ y: nextOffsetY, animated: true })
+
+    return true
+  }
+
+  const share: ScrollerShare = {
+    isEndVisible: readIsEndVisible(measure),
+    isScrollable: readIsScrollable(measure),
+    isStartVisible: readIsStartVisible(measure),
+    rememberInnerSize,
+    rememberMeasure,
+    rememberViewportHeight,
+    scrollToEnd,
+    scrollToOffset,
+    scrollToStart,
+    scrollerRef,
+  }
+
+  return (
+    <SharedScroller.Provider value={share}>{children}</SharedScroller.Provider>
+  )
+}
+
+export function MessageScroller({ children, style }: MessageScrollerProps) {
+  return <View style={[looks.scroller, style]}>{children}</View>
+}
+
+export function MessageScrollerViewport({
+  children,
+  style,
+}: MessageScrollerViewportProps) {
+  const shared = useScrollerShare()
+  const scrollFrameMilliseconds = 16
+
+  function rememberScroll(
+    scrollEvent: NativeSyntheticEvent<NativeScrollEvent>,
+  ) {
+    const nextMeasure = readMeasure(scrollEvent.nativeEvent)
+
+    shared.rememberMeasure(nextMeasure)
+  }
+
+  function rememberViewport(layoutEvent: LayoutChangeEvent) {
+    shared.rememberViewportHeight(layoutEvent.nativeEvent.layout.height)
+  }
+
+  function publishInnerSize(innerWidth: number, innerHeight: number) {
+    shared.rememberInnerSize(innerWidth, innerHeight)
+  }
+
+  return (
+    <ScrollView
+      ref={shared.scrollerRef}
+      scrollEventThrottle={scrollFrameMilliseconds}
+      showsHorizontalScrollIndicator={false}
+      showsVerticalScrollIndicator={false}
+      style={[looks.viewport, style]}
+      onContentSizeChange={publishInnerSize}
+      onLayout={rememberViewport}
+      onMomentumScrollEnd={rememberScroll}
+      onScroll={rememberScroll}
+      onScrollEndDrag={rememberScroll}
+    >
+      {children}
+    </ScrollView>
+  )
+}
+
+export function MessageScrollerContent({
+  children,
+  style,
+}: MessageScrollerContentProps) {
+  return <View style={[looks.column, style]}>{children}</View>
+}
+
+export function MessageScrollerItem({
+  children,
+  scrollAnchor = false,
+  style,
+}: MessageScrollerItemProps) {
+  const shared = useScrollerShare()
+  const hasAnchoredRef = useRef(false)
+  const placedOffsetRef = useRef<number | null>(null)
+
+  function placeAnchor() {
+    const isNotAnchor = scrollAnchor == false
+
+    if (isNotAnchor) {
+      return
+    }
+
+    const hasAnchored = hasAnchoredRef.current
+
+    if (hasAnchored) {
+      return
+    }
+
+    const placedOffset = placedOffsetRef.current
+
+    const isUnplaced = placedOffset == null
+
+    if (isUnplaced) {
+      return
+    }
+
+    const didPlace = shared.scrollToOffset(placedOffset)
+
+    const isNotPlaced = didPlace == false
+
+    if (isNotPlaced) {
+      return
+    }
+
+    hasAnchoredRef.current = true
+  }
+
+  useEffect(placeAnchor)
+
+  function rememberRowLayout(layoutEvent: LayoutChangeEvent) {
+    placedOffsetRef.current = layoutEvent.nativeEvent.layout.y
+
+    placeAnchor()
+  }
+
+  const isStyleMissing = style == null
+
+  if (isStyleMissing) {
+    return <View onLayout={rememberRowLayout}>{children}</View>
+  }
+
+  return (
+    <View onLayout={rememberRowLayout} style={style}>
+      {children}
+    </View>
+  )
+}
+
+export function useMessageScroller(): MessageScrollerControls {
+  const shared = useScrollerShare()
+
+  return {
+    scrollToEnd: shared.scrollToEnd,
+    scrollToStart: shared.scrollToStart,
+  }
+}
+
+export function useMessageScrollerScrollable(): boolean {
+  const shared = useScrollerShare()
+
+  return shared.isScrollable
+}
+
+export function useMessageScrollerVisibility(): MessageScrollerVisibility {
+  const shared = useScrollerShare()
+
+  return {
+    isEndVisible: shared.isEndVisible,
+    isStartVisible: shared.isStartVisible,
+  }
+}
+
+export function MessageScrollerButton({
+  children,
+  direction = 'end',
+  onPress,
+  style,
+}: MessageScrollerButtonProps) {
+  const controls = useMessageScroller()
+  const visibility = useMessageScrollerVisibility()
+  const buttonChildren = children ?? null
+  const isHidden = readIsButtonHidden(direction, visibility)
+
+  function handlePress() {
+    scrollToward(direction, controls)
+
+    const isMissingPress = onPress == null
+
+    if (isMissingPress) {
+      return
+    }
+
+    onPress()
+  }
+
+  if (isHidden) {
+    return null
+  }
+
+  const place = pickButtonPlace(direction)
+
+  return (
+    <View pointerEvents="box-none" style={place}>
+      <Pressable
+        accessibilityRole="button"
+        style={[looks.button, style]}
+        onPress={handlePress}
+      >
+        <MessageScrollerButtonFace direction={direction}>
+          {buttonChildren}
+        </MessageScrollerButtonFace>
+      </Pressable>
+    </View>
+  )
+}
