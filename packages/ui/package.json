@@ -112,6 +112,7 @@
     "./gradient-picker": "./src/gradient-picker.tsx",
     "./not-found": "./src/not-found.tsx",
     "./date-picker": "./src/date-picker.tsx",
+    "./color-picker": "./src/color-picker.tsx",
     "./theme": "./src/theme.ts"
   },
   "peerDependencies": {

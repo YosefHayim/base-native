@@ -1,0 +1,484 @@
+{
+  "title": "Color picker",
+  "description": "Press a swatch, move hue or alpha, and read the color as hex, rgb, or hsl.",
+  "hueLabel": "Hue",
+  "alphaLabel": "Alpha",
+  "colorLabel": "Chosen color",
+  "savedLabel": "Saved",
+  "hexFormat": "Hex",
+  "rgbFormat": "Rgb",
+  "hslFormat": "Hsl",
+  "playSwatchName": "Yellow",
+  "fieldSwatch": {
+    "name": "Red",
+    "hex": "#FF0000",
+    "red": 255,
+    "green": 0,
+    "blue": 0,
+    "hue": 0,
+    "saturation": 100,
+    "lightness": 50,
+    "alpha": 1
+  },
+  "swatchGrid": [
+    {
+      "name": "Ink",
+      "hex": "#000000",
+      "red": 0,
+      "green": 0,
+      "blue": 0,
+      "hue": 0,
+      "saturation": 0,
+      "lightness": 0,
+      "alpha": 1
+    },
+    {
+      "name": "Red",
+      "hex": "#FF0000",
+      "red": 255,
+      "green": 0,
+      "blue": 0,
+      "hue": 0,
+      "saturation": 100,
+      "lightness": 50,
+      "alpha": 1
+    },
+    {
+      "name": "Yellow",
+      "hex": "#FFFF00",
+      "red": 255,
+      "green": 255,
+      "blue": 0,
+      "hue": 60,
+      "saturation": 100,
+      "lightness": 50,
+      "alpha": 1
+    },
+    {
+      "name": "Green",
+      "hex": "#00FF00",
+      "red": 0,
+      "green": 255,
+      "blue": 0,
+      "hue": 120,
+      "saturation": 100,
+      "lightness": 50,
+      "alpha": 1
+    },
+    {
+      "name": "Cyan",
+      "hex": "#00FFFF",
+      "red": 0,
+      "green": 255,
+      "blue": 255,
+      "hue": 180,
+      "saturation": 100,
+      "lightness": 50,
+      "alpha": 1
+    },
+    {
+      "name": "Blue",
+      "hex": "#0000FF",
+      "red": 0,
+      "green": 0,
+      "blue": 255,
+      "hue": 240,
+      "saturation": 100,
+      "lightness": 50,
+      "alpha": 1
+    },
+    {
+      "name": "Magenta",
+      "hex": "#FF00FF",
+      "red": 255,
+      "green": 0,
+      "blue": 255,
+      "hue": 300,
+      "saturation": 100,
+      "lightness": 50,
+      "alpha": 1
+    },
+    {
+      "name": "Snow",
+      "hex": "#FFFFFF",
+      "red": 255,
+      "green": 255,
+      "blue": 255,
+      "hue": 0,
+      "saturation": 0,
+      "lightness": 100,
+      "alpha": 1
+    }
+  ],
+  "savedSwatches": [
+    {
+      "name": "Red",
+      "hex": "#FF0000",
+      "red": 255,
+      "green": 0,
+      "blue": 0,
+      "hue": 0,
+      "saturation": 100,
+      "lightness": 50,
+      "alpha": 1
+    },
+    {
+      "name": "Yellow",
+      "hex": "#FFFF00",
+      "red": 255,
+      "green": 255,
+      "blue": 0,
+      "hue": 60,
+      "saturation": 100,
+      "lightness": 50,
+      "alpha": 1
+    },
+    {
+      "name": "Green",
+      "hex": "#00FF00",
+      "red": 0,
+      "green": 255,
+      "blue": 0,
+      "hue": 120,
+      "saturation": 100,
+      "lightness": 50,
+      "alpha": 1
+    },
+    {
+      "name": "Blue",
+      "hex": "#0000FF",
+      "red": 0,
+      "green": 0,
+      "blue": 255,
+      "hue": 240,
+      "saturation": 100,
+      "lightness": 50,
+      "alpha": 1
+    },
+    {
+      "name": "Magenta",
+      "hex": "#FF00FF",
+      "red": 255,
+      "green": 0,
+      "blue": 255,
+      "hue": 300,
+      "saturation": 100,
+      "lightness": 50,
+      "alpha": 1
+    }
+  ],
+  "brandSwatches": [
+    {
+      "name": "Light red",
+      "hex": "#FF8080",
+      "red": 255,
+      "green": 128,
+      "blue": 128,
+      "hue": 0,
+      "saturation": 100,
+      "lightness": 75,
+      "alpha": 1
+    },
+    {
+      "name": "Light yellow",
+      "hex": "#FFFF80",
+      "red": 255,
+      "green": 255,
+      "blue": 128,
+      "hue": 60,
+      "saturation": 100,
+      "lightness": 75,
+      "alpha": 1
+    },
+    {
+      "name": "Light green",
+      "hex": "#80FF80",
+      "red": 128,
+      "green": 255,
+      "blue": 128,
+      "hue": 120,
+      "saturation": 100,
+      "lightness": 75,
+      "alpha": 1
+    },
+    {
+      "name": "Light cyan",
+      "hex": "#80FFFF",
+      "red": 128,
+      "green": 255,
+      "blue": 255,
+      "hue": 180,
+      "saturation": 100,
+      "lightness": 75,
+      "alpha": 1
+    },
+    {
+      "name": "Light blue",
+      "hex": "#8080FF",
+      "red": 128,
+      "green": 128,
+      "blue": 255,
+      "hue": 240,
+      "saturation": 100,
+      "lightness": 75,
+      "alpha": 1
+    }
+  ],
+  "graySwatches": [
+    {
+      "name": "Ink",
+      "hex": "#000000",
+      "red": 0,
+      "green": 0,
+      "blue": 0,
+      "hue": 0,
+      "saturation": 0,
+      "lightness": 0,
+      "alpha": 1
+    },
+    {
+      "name": "Slate",
+      "hex": "#404040",
+      "red": 64,
+      "green": 64,
+      "blue": 64,
+      "hue": 0,
+      "saturation": 0,
+      "lightness": 25,
+      "alpha": 1
+    },
+    {
+      "name": "Gray",
+      "hex": "#808080",
+      "red": 128,
+      "green": 128,
+      "blue": 128,
+      "hue": 0,
+      "saturation": 0,
+      "lightness": 50,
+      "alpha": 1
+    },
+    {
+      "name": "Silver",
+      "hex": "#BFBFBF",
+      "red": 191,
+      "green": 191,
+      "blue": 191,
+      "hue": 0,
+      "saturation": 0,
+      "lightness": 75,
+      "alpha": 1
+    },
+    {
+      "name": "Snow",
+      "hex": "#FFFFFF",
+      "red": 255,
+      "green": 255,
+      "blue": 255,
+      "hue": 0,
+      "saturation": 0,
+      "lightness": 100,
+      "alpha": 1
+    }
+  ],
+  "paletteSwatches": [
+    {
+      "name": "Dark red",
+      "hex": "#800000",
+      "red": 128,
+      "green": 0,
+      "blue": 0,
+      "hue": 0,
+      "saturation": 100,
+      "lightness": 25,
+      "alpha": 1
+    },
+    {
+      "name": "Olive",
+      "hex": "#808000",
+      "red": 128,
+      "green": 128,
+      "blue": 0,
+      "hue": 60,
+      "saturation": 100,
+      "lightness": 25,
+      "alpha": 1
+    },
+    {
+      "name": "Dark green",
+      "hex": "#008000",
+      "red": 0,
+      "green": 128,
+      "blue": 0,
+      "hue": 120,
+      "saturation": 100,
+      "lightness": 25,
+      "alpha": 1
+    },
+    {
+      "name": "Dark cyan",
+      "hex": "#008080",
+      "red": 0,
+      "green": 128,
+      "blue": 128,
+      "hue": 180,
+      "saturation": 100,
+      "lightness": 25,
+      "alpha": 1
+    },
+    {
+      "name": "Dark blue",
+      "hex": "#000080",
+      "red": 0,
+      "green": 0,
+      "blue": 128,
+      "hue": 240,
+      "saturation": 100,
+      "lightness": 25,
+      "alpha": 1
+    },
+    {
+      "name": "Dark magenta",
+      "hex": "#800080",
+      "red": 128,
+      "green": 0,
+      "blue": 128,
+      "hue": 300,
+      "saturation": 100,
+      "lightness": 25,
+      "alpha": 1
+    },
+    {
+      "name": "Red",
+      "hex": "#FF0000",
+      "red": 255,
+      "green": 0,
+      "blue": 0,
+      "hue": 0,
+      "saturation": 100,
+      "lightness": 50,
+      "alpha": 1
+    },
+    {
+      "name": "Yellow",
+      "hex": "#FFFF00",
+      "red": 255,
+      "green": 255,
+      "blue": 0,
+      "hue": 60,
+      "saturation": 100,
+      "lightness": 50,
+      "alpha": 1
+    },
+    {
+      "name": "Green",
+      "hex": "#00FF00",
+      "red": 0,
+      "green": 255,
+      "blue": 0,
+      "hue": 120,
+      "saturation": 100,
+      "lightness": 50,
+      "alpha": 1
+    },
+    {
+      "name": "Cyan",
+      "hex": "#00FFFF",
+      "red": 0,
+      "green": 255,
+      "blue": 255,
+      "hue": 180,
+      "saturation": 100,
+      "lightness": 50,
+      "alpha": 1
+    },
+    {
+      "name": "Blue",
+      "hex": "#0000FF",
+      "red": 0,
+      "green": 0,
+      "blue": 255,
+      "hue": 240,
+      "saturation": 100,
+      "lightness": 50,
+      "alpha": 1
+    },
+    {
+      "name": "Magenta",
+      "hex": "#FF00FF",
+      "red": 255,
+      "green": 0,
+      "blue": 255,
+      "hue": 300,
+      "saturation": 100,
+      "lightness": 50,
+      "alpha": 1
+    },
+    {
+      "name": "Light red",
+      "hex": "#FF8080",
+      "red": 255,
+      "green": 128,
+      "blue": 128,
+      "hue": 0,
+      "saturation": 100,
+      "lightness": 75,
+      "alpha": 1
+    },
+    {
+      "name": "Light yellow",
+      "hex": "#FFFF80",
+      "red": 255,
+      "green": 255,
+      "blue": 128,
+      "hue": 60,
+      "saturation": 100,
+      "lightness": 75,
+      "alpha": 1
+    },
+    {
+      "name": "Light green",
+      "hex": "#80FF80",
+      "red": 128,
+      "green": 255,
+      "blue": 128,
+      "hue": 120,
+      "saturation": 100,
+      "lightness": 75,
+      "alpha": 1
+    },
+    {
+      "name": "Light cyan",
+      "hex": "#80FFFF",
+      "red": 128,
+      "green": 255,
+      "blue": 255,
+      "hue": 180,
+      "saturation": 100,
+      "lightness": 75,
+      "alpha": 1
+    },
+    {
+      "name": "Light blue",
+      "hex": "#8080FF",
+      "red": 128,
+      "green": 128,
+      "blue": 255,
+      "hue": 240,
+      "saturation": 100,
+      "lightness": 75,
+      "alpha": 1
+    },
+    {
+      "name": "Light magenta",
+      "hex": "#FF80FF",
+      "red": 255,
+      "green": 128,
+      "blue": 255,
+      "hue": 300,
+      "saturation": 100,
+      "lightness": 75,
+      "alpha": 1
+    }
+  ]
+}
