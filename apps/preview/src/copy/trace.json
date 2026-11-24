@@ -1,0 +1,10 @@
+{
+  "title": "Trace",
+  "description": "A column of steps. One line can stay put, and another can fold a note under a chevron.",
+  "runningTitle": "Reading the page",
+  "stepMark": "•",
+  "foldedTitle": "Checked the link",
+  "foldedNote": "The link answered with the page title.",
+  "errorTitle": "The page failed to load",
+  "pendingTitle": "Waiting on the next page"
+}

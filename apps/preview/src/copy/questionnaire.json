@@ -1,0 +1,20 @@
+{
+  "title": "Questionnaire",
+  "description": "One step at a time. The first step is a choice, the second is a short note, and submit replaces next on the last step.",
+  "progressPattern": "Question {current} of {count}",
+  "stepOneTitle": "How often should this run?",
+  "stepOneDescription": "Pick the cadence that fits the work.",
+  "choiceWeekly": "weekly",
+  "choiceWeeklyLabel": "Weekly",
+  "choiceWeeklyDetail": "A check at the start of the week.",
+  "choiceMonthly": "monthly",
+  "choiceMonthlyLabel": "Monthly",
+  "choiceMonthlyDetail": "A check once a month.",
+  "stepTwoTitle": "What should the note say?",
+  "stepTwoDescription": "Write a short line. Previous takes you back to the cadence.",
+  "answerPlaceholder": "Type a note",
+  "previous": "Previous",
+  "skip": "Skip",
+  "next": "Next",
+  "submit": "Submit"
+}

@@ -1,0 +1,53 @@
+import { ToggleGroup, ToggleGroupItem } from 'base-native/toggle-group'
+import { useState } from 'react'
+
+import copy from '@/copy/toggle-group.json'
+
+const TOGGLE_CHOICES = [copy.left, copy.center, copy.right]
+
+interface ToggleGroupPreviewProps {
+  onChoiceChange?: (nextChoice: string) => void
+  pickedChoice?: string
+}
+
+function showChoice(choice: string) {
+  return (
+    <ToggleGroupItem key={choice} value={choice}>
+      {choice}
+    </ToggleGroupItem>
+  )
+}
+
+export function ToggleGroupPreview({
+  onChoiceChange,
+  pickedChoice,
+}: ToggleGroupPreviewProps) {
+  const [storedChoice, setStoredChoice] = useState(copy.left)
+  const shownChoice = pickedChoice ?? storedChoice
+
+  function handleChoiceChange(nextChoice: string) {
+    const isKeptHere = pickedChoice == null
+
+    if (isKeptHere) {
+      setStoredChoice(nextChoice)
+    }
+
+    const isMissingChange = onChoiceChange == null
+
+    if (isMissingChange) {
+      return
+    }
+
+    onChoiceChange(nextChoice)
+  }
+
+  return (
+    <ToggleGroup
+      type="single"
+      value={shownChoice}
+      onValueChange={handleChoiceChange}
+    >
+      {TOGGLE_CHOICES.map(showChoice)}
+    </ToggleGroup>
+  )
+}
