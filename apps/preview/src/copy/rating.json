@@ -1,7 +1,10 @@
 {
   "title": "Rating",
-  "description": "Stars and a rating badge, including a partial star.",
+  "description": "Stars and a wreath badge, including a partial star.",
   "empty": "Empty",
   "partial": "Partial",
-  "full": "Full"
+  "full": "Full",
+  "badgeTitle": "Best Design Tool",
+  "badgeSubtitle": "2,000+ reviews",
+  "light": "Light"
 }

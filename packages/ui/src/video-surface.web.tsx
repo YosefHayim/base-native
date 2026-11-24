@@ -1,0 +1,328 @@
+import { createElement, useEffect, useRef } from 'react'
+import { StyleSheet, View } from 'react-native'
+
+import { theme } from './theme'
+import type {
+  SeekDirection,
+  VideoClock,
+  VideoSurfaceProps,
+  VolumeDirection,
+} from './video-surface'
+
+interface ClipKeyEvent {
+  key: string
+  preventDefault: () => void
+}
+
+interface ClipTimeEvent {
+  currentTarget: PlayableClip
+}
+
+interface PlayableClip {
+  play: () => Promise<void>
+  pause: () => void
+  currentTime: number
+  duration: number
+  muted: boolean
+  volume: number
+  playbackRate: number
+  requestFullscreen?: () => Promise<void>
+  addEventListener: (
+    name: string,
+    listener: (event: ClipKeyEvent) => void,
+  ) => void
+  removeEventListener: (
+    name: string,
+    listener: (event: ClipKeyEvent) => void,
+  ) => void
+}
+
+interface SurfaceCalls {
+  onPlayFailed: () => void
+  onSeekStep: (direction: SeekDirection) => void
+  onToggleMute: () => void
+  onTogglePlay: () => void
+  onVolumeStep: (direction: VolumeDirection) => void
+}
+
+function readClip(holder: {
+  current: PlayableClip | null
+}): PlayableClip | null {
+  return holder.current
+}
+
+export function VideoSurface({
+  fullscreenAsk,
+  isMuted,
+  isPlaying,
+  onEnded,
+  onFullscreen,
+  onPlayFailed,
+  onSeekStep,
+  onTime,
+  onToggleMute,
+  onTogglePlay,
+  onVolumeStep,
+  playbackRate,
+  seekSeconds,
+  seekToken,
+  videoUrl,
+  volume,
+}: VideoSurfaceProps) {
+  const callsRef = useRef<SurfaceCalls | null>(null)
+  const clipRef = useRef<PlayableClip | null>(null)
+
+  useEffect(
+    function rememberCalls() {
+      callsRef.current = {
+        onPlayFailed,
+        onSeekStep,
+        onToggleMute,
+        onTogglePlay,
+        onVolumeStep,
+      }
+    },
+    [onPlayFailed, onSeekStep, onToggleMute, onTogglePlay, onVolumeStep],
+  )
+
+  function handleTime(event: ClipTimeEvent) {
+    const clock: VideoClock = {
+      currentSeconds: event.currentTarget.currentTime,
+      durationSeconds: event.currentTarget.duration,
+    }
+
+    onTime(clock)
+  }
+
+  useEffect(
+    function syncSound() {
+      const clip = readClip(clipRef)
+      const isMissing = clip == null
+
+      if (isMissing) {
+        return
+      }
+
+      clip.muted = isMuted
+      clip.volume = volume
+      clip.playbackRate = playbackRate
+    },
+    [isMuted, playbackRate, volume],
+  )
+
+  useEffect(
+    function syncPlayback() {
+      const clip = readClip(clipRef)
+      const isMissing = clip == null
+
+      if (isMissing) {
+        return
+      }
+
+      if (isPlaying == false) {
+        clip.pause()
+        return
+      }
+
+      const playingClip = clip
+      let isCancelled = false
+
+      async function startClip() {
+        try {
+          await playingClip.play()
+        } catch (error) {
+          const wasCancelled = isCancelled
+
+          if (wasCancelled) {
+            return
+          }
+
+          console.error({ error })
+
+          const calls = callsRef.current
+          const areCallsMissing = calls == null
+
+          if (areCallsMissing) {
+            return
+          }
+
+          calls.onPlayFailed()
+        }
+      }
+
+      void startClip()
+
+      return function stopPlayback() {
+        isCancelled = true
+      }
+    },
+    [isPlaying],
+  )
+
+  useEffect(
+    function syncSeek() {
+      const clip = readClip(clipRef)
+      const isMissing = clip == null
+
+      if (isMissing) {
+        return
+      }
+
+      const isFirst = seekToken == 0
+
+      if (isFirst) {
+        return
+      }
+
+      clip.currentTime = seekSeconds
+    },
+    [seekSeconds, seekToken],
+  )
+
+  useEffect(
+    function syncFullscreen() {
+      const isFirst = fullscreenAsk == 0
+
+      if (isFirst) {
+        return
+      }
+
+      const clip = readClip(clipRef)
+      const isMissing = clip == null
+
+      if (isMissing) {
+        return
+      }
+
+      const ask = clip.requestFullscreen
+      const isAskMissing = ask == null
+
+      if (isAskMissing) {
+        return
+      }
+
+      const openAsk = ask
+      const playingClip = clip
+
+      async function openFullscreen() {
+        try {
+          await openAsk.call(playingClip)
+        } catch (error) {
+          console.error({ error })
+        }
+      }
+
+      void openFullscreen()
+    },
+    [fullscreenAsk],
+  )
+
+  useEffect(function listenForKeys() {
+    const clip = readClip(clipRef)
+    const isMissing = clip == null
+
+    if (isMissing) {
+      return
+    }
+
+    function onKey(event: ClipKeyEvent) {
+      const calls = callsRef.current
+      const areCallsMissing = calls == null
+
+      if (areCallsMissing) {
+        return
+      }
+
+      const key = event.key.toLowerCase()
+      const isPlayKey = key == ' '
+      const isPlayLetter = key == 'k'
+
+      if (isPlayKey) {
+        event.preventDefault()
+        calls.onTogglePlay()
+        return
+      }
+
+      if (isPlayLetter) {
+        event.preventDefault()
+        calls.onTogglePlay()
+        return
+      }
+
+      const isMuteKey = key == 'm'
+
+      if (isMuteKey) {
+        event.preventDefault()
+        calls.onToggleMute()
+        return
+      }
+
+      const isVolumeUp = key == 'arrowup'
+
+      if (isVolumeUp) {
+        event.preventDefault()
+        calls.onVolumeStep('up')
+        return
+      }
+
+      const isVolumeDown = key == 'arrowdown'
+
+      if (isVolumeDown) {
+        event.preventDefault()
+        calls.onVolumeStep('down')
+        return
+      }
+
+      const isSeekBack = key == 'arrowleft'
+
+      if (isSeekBack) {
+        event.preventDefault()
+        calls.onSeekStep('back')
+        return
+      }
+
+      const isSeekForward = key == 'arrowright'
+
+      if (isSeekForward) {
+        event.preventDefault()
+        calls.onSeekStep('forward')
+      }
+    }
+
+    clip.addEventListener('keydown', onKey)
+
+    return function stopListening() {
+      clip.removeEventListener('keydown', onKey)
+    }
+  }, [])
+
+  return (
+    <View style={looks.plate}>
+      {createElement('video', {
+        ref: clipRef,
+        playsInline: true,
+        preload: 'metadata',
+        src: videoUrl,
+        tabIndex: 0,
+        style: {
+          backgroundColor: theme.foreground,
+          height: '100%',
+          objectFit: 'cover',
+          width: '100%',
+        },
+        onDoubleClick: onFullscreen,
+        onEnded,
+        onTimeUpdate: handleTime,
+      })}
+    </View>
+  )
+}
+
+const looks = StyleSheet.create({
+  plate: {
+    flex: 1,
+    backgroundColor: theme.foreground,
+  },
+})
+
+export type { SeekDirection, VideoClock, VolumeDirection }
