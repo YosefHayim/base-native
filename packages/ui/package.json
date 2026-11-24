@@ -22,6 +22,7 @@
     "./label": "./src/label.tsx",
     "./collapsible": "./src/collapsible.tsx",
     "./aspect-ratio": "./src/aspect-ratio.tsx",
+    "./alert-dialog": "./src/alert-dialog.tsx",
     "./theme": "./src/theme.ts"
   },
   "peerDependencies": {
