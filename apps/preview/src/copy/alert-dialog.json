@@ -5,6 +5,9 @@
   "dialogTitle": "Delete this note?",
   "dialogDescription": "This cannot be undone. The note is removed for good.",
   "cancel": "Cancel",
+  "secondary": "Archive",
+  "ghost": "Not now",
+  "link": "Learn more",
   "action": "Delete",
   "mediaMark": "!"
 }

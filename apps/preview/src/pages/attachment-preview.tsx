@@ -2,12 +2,16 @@ import {
   Attachment,
   AttachmentContent,
   AttachmentDescription,
+  AttachmentMedia,
   AttachmentTitle,
 } from 'base-native/attachment'
+import { FileIcon } from 'base-native/file-icon'
 import { theme } from 'base-native/theme'
 import { StyleSheet, View } from 'react-native'
 
 import copy from '@/copy/attachment.json'
+
+const ATTACHMENT_ICON_SIDE = 32
 
 const ATTACHMENT_SAMPLES = [
   {
@@ -59,6 +63,21 @@ function showAttachmentSample(sample: (typeof ATTACHMENT_SAMPLES)[number]) {
 export function AttachmentPreview() {
   return (
     <View style={looks.stack}>
+      <Attachment state="done">
+        <AttachmentMedia>
+          <FileIcon
+            height={ATTACHMENT_ICON_SIDE}
+            kind="pdf"
+            width={ATTACHMENT_ICON_SIDE}
+          />
+        </AttachmentMedia>
+
+        <AttachmentContent>
+          <AttachmentTitle>{copy.pdfTitle}</AttachmentTitle>
+          <AttachmentDescription>{copy.pdfDescription}</AttachmentDescription>
+        </AttachmentContent>
+      </Attachment>
+
       {ATTACHMENT_SAMPLES.map(showAttachmentSample)}
     </View>
   )

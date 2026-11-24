@@ -1,0 +1,10 @@
+{
+  "title": "Flag",
+  "description": "Every country flag, as a rectangle, a square, or a circle.",
+  "israel": "Israel",
+  "unitedStates": "United States",
+  "japan": "Japan",
+  "rectangle": "Rectangle",
+  "square": "Square",
+  "circle": "Circle"
+}

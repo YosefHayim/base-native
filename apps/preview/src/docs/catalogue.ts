@@ -28,6 +28,8 @@ export type CatalogueHref =
   | '/components/dropdown-menu'
   | '/components/empty'
   | '/components/field'
+  | '/components/file-icon'
+  | '/components/flag'
   | '/components/form'
   | '/components/hover-card'
   | '/components/input-group'
@@ -129,6 +131,8 @@ export const catalogueEntries: CatalogueEntry[] = [
   createLiveCard('Dropdown menu', '/components/dropdown-menu'),
   createLiveCard('Empty', '/components/empty'),
   createLiveCard('Field', '/components/field'),
+  createLiveCard('File icon', '/components/file-icon'),
+  createLiveCard('Flag', '/components/flag'),
   createLiveCard('Form', '/components/form'),
   createLiveCard('Hover card', '/components/hover-card'),
   createLiveCard('Input group', '/components/input-group'),
