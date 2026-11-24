@@ -1,0 +1,84 @@
+import type { Meta, StoryObj } from '@storybook/react-native'
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from 'base-native/accordion'
+import { theme } from 'base-native/theme'
+import { StyleSheet } from 'react-native'
+
+import copy from '@/copy/accordion.json'
+
+interface AccordionSectionCopy {
+  body: string
+  sectionKey: string
+  title: string
+}
+
+const ACCORDION_SECTIONS: readonly AccordionSectionCopy[] = [
+  {
+    body: copy.firstBody,
+    sectionKey: copy.firstSectionKey,
+    title: copy.firstTitle,
+  },
+  {
+    body: copy.secondBody,
+    sectionKey: copy.secondSectionKey,
+    title: copy.secondTitle,
+  },
+]
+
+function AccordionStorySection({
+  body,
+  sectionKey,
+  title,
+}: AccordionSectionCopy) {
+  return (
+    <AccordionItem value={sectionKey}>
+      <AccordionTrigger>{title}</AccordionTrigger>
+      <AccordionContent>{body}</AccordionContent>
+    </AccordionItem>
+  )
+}
+
+function showAccordionSection(section: AccordionSectionCopy) {
+  return (
+    <AccordionStorySection
+      key={section.sectionKey}
+      body={section.body}
+      sectionKey={section.sectionKey}
+      title={section.title}
+    />
+  )
+}
+
+function AccordionStory() {
+  return (
+    <Accordion
+      collapsible
+      defaultValue={copy.firstSectionKey}
+      style={looks.accordion}
+      type="single"
+    >
+      {ACCORDION_SECTIONS.map(showAccordionSection)}
+    </Accordion>
+  )
+}
+
+const looks = StyleSheet.create({
+  accordion: {
+    maxWidth: theme.dialogMaxWidth,
+  },
+})
+
+const meta = {
+  title: 'Accordion',
+  component: AccordionStory,
+} satisfies Meta<typeof AccordionStory>
+
+export default meta
+
+type Story = StoryObj<typeof meta>
+
+export const Open: Story = {}
