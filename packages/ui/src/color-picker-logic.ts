@@ -10,6 +10,8 @@ export interface ColorChannels {
   alpha: number
 }
 
+export type ColorFormat = 'hex' | 'rgb' | 'hsl'
+
 interface RgbChannels {
   red: number
   green: number
