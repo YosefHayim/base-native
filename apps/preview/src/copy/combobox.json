@@ -1,0 +1,15 @@
+{
+  "title": "Combobox",
+  "description": "Type to filter the list, then pick a row. The trigger keeps that label, and a word that matches nothing shows the empty line.",
+  "placeholder": "Pick a fruit",
+  "filterHint": "Filter the list",
+  "groupLabel": "Fruit",
+  "citrusLabel": "Citrus",
+  "apple": "Apple",
+  "orange": "Orange",
+  "banana": "Banana",
+  "lemon": "Lemon",
+  "lime": "Lime",
+  "empty": "No fruit matches.",
+  "chipsHint": "Add a fruit"
+}

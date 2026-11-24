@@ -1,0 +1,14 @@
+{
+  "title": "Menubar",
+  "description": "A bar of menus. One menu holds an action, a checkbox, a label, and a submenu. The other holds a radio group.",
+  "file": "File",
+  "newTab": "New tab",
+  "newTabShortcut": "⌘T",
+  "showBookmarks": "Show bookmarks",
+  "accountLabel": "Account",
+  "share": "Share",
+  "emailLink": "Email link",
+  "view": "View",
+  "compact": "Compact",
+  "comfortable": "Comfortable"
+}

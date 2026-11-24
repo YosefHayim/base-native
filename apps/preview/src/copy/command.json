@@ -1,0 +1,16 @@
+{
+  "title": "Command",
+  "description": "A palette that filters commands as you type and runs the one you press.",
+  "openLabel": "Open command palette",
+  "dialogTitle": "Command palette",
+  "dialogDescription": "Search for a command to run.",
+  "emptyLabel": "No matching commands.",
+  "suggestionsLabel": "Suggestions",
+  "toolsLabel": "Tools",
+  "calendar": "Calendar",
+  "calendarShortcut": "⌘C",
+  "search": "Search",
+  "searchShortcut": "⌘S",
+  "calculator": "Calculator",
+  "calculatorShortcut": "⌘K"
+}
