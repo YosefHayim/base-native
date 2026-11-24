@@ -99,6 +99,7 @@ export type CatalogueHref =
   | '/components/settings-02'
   | '/components/settings-01'
   | '/components/informational-01'
+  | '/components/informational-02'
 
 export interface CatalogueComingEntry {
   kind: 'coming'
@@ -248,4 +249,5 @@ export const catalogueEntries: CatalogueEntry[] = [
   createLiveCard('Settings with header', '/components/settings-02'),
   createLiveCard('Settings pages', '/components/settings-01'),
   createLiveCard('Informational pages', '/components/informational-01'),
+  createLiveCard('Informational pages', '/components/informational-02'),
 ]
