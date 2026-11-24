@@ -1,0 +1,18 @@
+{
+  "title": "Metric",
+  "description": "A compact card for one figure: a label, the number, and a change. Other layouts add a mark, a menu, or a short line.",
+  "ordersLabel": "Open orders",
+  "ordersFigure": "148",
+  "ordersChange": "12%",
+  "ordersComparison": "since yesterday",
+  "overflow": "Actions",
+  "openNote": "Open the weekly note",
+  "notesLabel": "Notes filed",
+  "notesFigure": "37",
+  "mark": "N",
+  "walkInsLabel": "Walk-ins",
+  "walkInsFigure": "64",
+  "walkInsChange": "8%",
+  "walkInsComparison": "from last week",
+  "walkInsLineLabel": "Walk-ins across the week"
+}
