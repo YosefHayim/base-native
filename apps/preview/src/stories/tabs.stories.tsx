@@ -9,6 +9,7 @@ const meta = {
   component: TabsSample,
   args: {
     caption: copy.defaultLook,
+    orientation: 'horizontal',
     variant: 'default',
   },
 } satisfies Meta<typeof TabsSample>
@@ -35,5 +36,78 @@ export const Line: Story = {
   args: {
     caption: copy.lineLook,
     variant: 'line',
+  },
+}
+
+export const BrandHorizontal: Story = {
+  args: {
+    caption: copy.brandHorizontal,
+    orientation: 'horizontal',
+    variant: 'brand',
+  },
+}
+
+export const GrayHorizontal: Story = {
+  args: {
+    caption: copy.grayHorizontal,
+    orientation: 'horizontal',
+    variant: 'gray',
+  },
+}
+
+export const BorderHorizontal: Story = {
+  args: {
+    caption: copy.borderHorizontal,
+    orientation: 'horizontal',
+    variant: 'border',
+  },
+}
+
+export const MinimalHorizontal: Story = {
+  args: {
+    caption: copy.minimalHorizontal,
+    orientation: 'horizontal',
+    variant: 'minimal',
+  },
+}
+
+export const Underline: Story = {
+  args: {
+    caption: copy.underlineLook,
+    orientation: 'horizontal',
+    variant: 'underline',
+  },
+}
+
+export const BrandVertical: Story = {
+  args: {
+    caption: copy.brandVertical,
+    orientation: 'vertical',
+    variant: 'brand',
+  },
+  play: showThePasswordPanel,
+}
+
+export const GrayVertical: Story = {
+  args: {
+    caption: copy.grayVertical,
+    orientation: 'vertical',
+    variant: 'gray',
+  },
+}
+
+export const BorderVertical: Story = {
+  args: {
+    caption: copy.borderVertical,
+    orientation: 'vertical',
+    variant: 'border',
+  },
+}
+
+export const MinimalVertical: Story = {
+  args: {
+    caption: copy.minimalVertical,
+    orientation: 'vertical',
+    variant: 'minimal',
   },
 }
