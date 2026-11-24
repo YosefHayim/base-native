@@ -18,6 +18,7 @@ import copy from '@/copy/alert-dialog.json'
 const triggerBorderWidth = 1
 
 type AlertDialogContentSize = 'default' | 'sm'
+type AlertDialogLayout = 'stacked' | 'horizontal'
 type AlertDialogActionVariant =
   | 'default'
   | 'destructive'
@@ -30,6 +31,10 @@ interface AlertDialogPreviewProps {
   defaultOpen?: boolean
   size?: AlertDialogContentSize
   actionVariant?: AlertDialogActionVariant
+  layout?: AlertDialogLayout
+  dialogTitle?: string
+  dialogDescription?: string
+  actionLabel?: string
 }
 
 const ALERT_DIALOG_CHOICES = [
@@ -71,6 +76,10 @@ export function AlertDialogPreview({
   defaultOpen = false,
   size = 'default',
   actionVariant = 'default',
+  layout = 'horizontal',
+  dialogTitle = copy.dialogTitle,
+  dialogDescription = copy.dialogDescription,
+  actionLabel = copy.action,
 }: AlertDialogPreviewProps) {
   return (
     <AlertDialog defaultOpen={defaultOpen}>
@@ -78,24 +87,22 @@ export function AlertDialogPreview({
         <Text style={looks.triggerLabel}>{copy.trigger}</Text>
       </AlertDialogTrigger>
 
-      <AlertDialogContent size={size}>
+      <AlertDialogContent layout={layout} size={size}>
         <AlertDialogHeader>
           <AlertDialogMedia>
             <Text style={looks.mediaMark}>{copy.mediaMark}</Text>
           </AlertDialogMedia>
 
-          <AlertDialogTitle>{copy.dialogTitle}</AlertDialogTitle>
+          <AlertDialogTitle>{dialogTitle}</AlertDialogTitle>
 
-          <AlertDialogDescription>
-            {copy.dialogDescription}
-          </AlertDialogDescription>
+          <AlertDialogDescription>{dialogDescription}</AlertDialogDescription>
         </AlertDialogHeader>
 
         <AlertDialogFooter>
           <AlertDialogCancel>{copy.cancel}</AlertDialogCancel>
           {ALERT_DIALOG_CHOICES.map(showAlertDialogChoice)}
           <AlertDialogAction variant={actionVariant}>
-            {copy.action}
+            {actionLabel}
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

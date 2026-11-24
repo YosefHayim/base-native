@@ -2,7 +2,9 @@ import type { Meta, StoryObj } from '@storybook/react-native'
 import { Button } from 'base-native/button'
 import { Dialog } from 'base-native/dialog'
 import { useState } from 'react'
-import { expect, screen } from 'storybook/test'
+import { expect, screen, waitFor } from 'storybook/test'
+
+import copy from '@/copy/dialog.json'
 
 import en from '../en.json'
 
@@ -71,4 +73,70 @@ async function closeAndOpen({ userEvent }: PlayStep) {
 
 export const Open: Story = {
   play: closeAndOpen,
+}
+
+function HorizontalDialog() {
+  const [isOpen, setIsOpen] = useState(false)
+
+  function handleOpenChange(nextIsOpen: boolean) {
+    setIsOpen(nextIsOpen)
+  }
+
+  function handleOpenPress() {
+    setIsOpen(true)
+  }
+
+  function handleClosePress() {
+    setIsOpen(false)
+  }
+
+  return (
+    <>
+      <Button label={copy.open} onPress={handleOpenPress} />
+      <Dialog
+        closeLabel={copy.close}
+        isOpen={isOpen}
+        layout="horizontal"
+        message={copy.message}
+        title={copy.cardTitle}
+        onOpenChange={handleOpenChange}
+      >
+        <Button
+          label={copy.cancel}
+          variant="outline"
+          onPress={handleClosePress}
+        />
+        <Button label={copy.save} onPress={handleClosePress} />
+      </Dialog>
+    </>
+  )
+}
+
+async function openThenClose({ userEvent }: PlayStep) {
+  const titleOnScreen = screen.queryByText(copy.cardTitle)
+
+  const isTitleMissing = titleOnScreen == null
+
+  if (isTitleMissing) {
+    const openButton = screen.getByRole('button', { name: copy.open })
+
+    await userEvent.click(openButton)
+  }
+
+  await waitFor(async function showTheTitle() {
+    await expect(screen.getByText(copy.cardTitle)).toBeVisible()
+  })
+
+  const closeButton = screen.getByRole('button', { name: copy.close })
+
+  await userEvent.click(closeButton)
+
+  await waitFor(async function hideTheTitle() {
+    await expect(screen.queryByText(copy.cardTitle)).toBeNull()
+  })
+}
+
+export const Horizontal: Story = {
+  render: HorizontalDialog,
+  play: openThenClose,
 }

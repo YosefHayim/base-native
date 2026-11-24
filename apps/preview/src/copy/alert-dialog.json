@@ -9,5 +9,11 @@
   "ghost": "Not now",
   "link": "Learn more",
   "action": "Delete",
-  "mediaMark": "!"
+  "mediaMark": "!",
+  "warningTitle": "Leave this note?",
+  "warningDescription": "Edits since the last save stay here only if you stay on the note.",
+  "warningAction": "Leave the note",
+  "destructiveTitle": "Remove this note?",
+  "destructiveDescription": "People who can open the note will lose it. This cannot be undone.",
+  "confirm": "Remove the note"
 }

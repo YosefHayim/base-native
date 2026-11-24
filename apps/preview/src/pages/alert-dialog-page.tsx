@@ -9,7 +9,7 @@ export function AlertDialogPage() {
       previewPath="/preview/alert-dialog"
       title={copy.title}
     >
-      <AlertDialogPreview />
+      <AlertDialogPreview layout="horizontal" />
     </ComponentPage>
   )
 }

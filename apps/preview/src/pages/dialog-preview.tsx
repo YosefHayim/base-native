@@ -2,10 +2,14 @@ import { Button } from 'base-native/button'
 import { Dialog } from 'base-native/dialog'
 import { useState } from 'react'
 
-import en from '../en.json'
+import copy from '@/copy/dialog.json'
 
-export function DialogPreview() {
-  const [isOpen, setIsOpen] = useState(false)
+interface DialogPreviewProps {
+  startsOpen?: boolean
+}
+
+export function DialogPreview({ startsOpen = true }: DialogPreviewProps) {
+  const [isOpen, setIsOpen] = useState(startsOpen)
 
   function handleOpenPress() {
     setIsOpen(true)
@@ -21,25 +25,22 @@ export function DialogPreview() {
 
   return (
     <>
-      <Button
-        label={en.dialogOpen}
-        variant="primary"
-        onPress={handleOpenPress}
-      />
+      <Button label={copy.open} variant="primary" onPress={handleOpenPress} />
       <Dialog
-        closeLabel={en.dialogClose}
+        closeLabel={copy.close}
         isOpen={isOpen}
-        message={en.dialogMessage}
-        title={en.dialogCardTitle}
+        layout="horizontal"
+        message={copy.message}
+        title={copy.cardTitle}
         onOpenChange={handleOpenChange}
       >
         <Button
-          label={en.dialogCancel}
+          label={copy.cancel}
           variant="outline"
           onPress={handleClosePress}
         />
         <Button
-          label={en.dialogSave}
+          label={copy.save}
           variant="primary"
           onPress={handleClosePress}
         />

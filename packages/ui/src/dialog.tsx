@@ -1,4 +1,10 @@
-import { type ReactNode, useEffect, useRef, useState } from 'react'
+import {
+  type ReactElement,
+  type ReactNode,
+  useEffect,
+  useRef,
+  useState,
+} from 'react'
 import {
   Animated,
   Modal,
@@ -6,12 +12,18 @@ import {
   StyleSheet,
   Text,
   View,
+  type ViewStyle,
 } from 'react-native'
 
 import { theme } from './theme'
 
 const DIALOG_FADE_MILLISECONDS = 200
 const dialogClosedScale = 0.95
+const horizontalPlateWidth = 160
+const sideFill = 1
+const tightEdge = 0
+
+type DialogLayout = 'stacked' | 'horizontal'
 
 interface DialogProps {
   isOpen: boolean
@@ -20,6 +32,7 @@ interface DialogProps {
   closeLabel: string
   onOpenChange: (nextIsOpen: boolean) => void
   showCloseButton?: boolean
+  layout?: DialogLayout
   children: ReactNode
 }
 
@@ -83,6 +96,22 @@ const looks = StyleSheet.create({
     justifyContent: 'flex-end',
     gap: theme.actionGap,
   },
+  cardHorizontal: {
+    flexDirection: 'row',
+    alignItems: 'stretch',
+    gap: tightEdge,
+    padding: tightEdge,
+    overflow: 'hidden',
+  },
+  plate: {
+    width: horizontalPlateWidth,
+    backgroundColor: theme.secondary,
+  },
+  side: {
+    flex: sideFill,
+    gap: theme.dialogGap,
+    padding: theme.dialogPadding,
+  },
 })
 
 function shouldMountNow(isOpen: boolean, isMounted: boolean) {
@@ -99,6 +128,81 @@ function shouldMountNow(isOpen: boolean, isMounted: boolean) {
   }
 
   return true
+}
+
+function pickCardArrangement(layout: DialogLayout): ViewStyle | null {
+  switch (layout) {
+    case 'horizontal':
+      return looks.cardHorizontal
+
+    case 'stacked':
+      return null
+  }
+}
+
+interface DialogWordsProps {
+  title: string
+  message: string
+  closeLabel: string
+  isCloseShown: boolean
+  onClose: () => void
+  children: ReactNode
+}
+
+function DialogWords(words: DialogWordsProps) {
+  return (
+    <>
+      <View style={looks.heading}>
+        <Text accessibilityRole="header" style={looks.title}>
+          {words.title}
+        </Text>
+        <CloseButton
+          isShown={words.isCloseShown}
+          label={words.closeLabel}
+          onPress={words.onClose}
+        />
+      </View>
+      <Text style={looks.message}>{words.message}</Text>
+      <View style={looks.actions}>{words.children}</View>
+    </>
+  )
+}
+
+interface DialogFaceProps {
+  layout: DialogLayout
+  title: string
+  message: string
+  closeLabel: string
+  isCloseShown: boolean
+  onClose: () => void
+  children: ReactNode
+}
+
+function DialogFace(face: DialogFaceProps): ReactElement {
+  const words = (
+    <DialogWords
+      closeLabel={face.closeLabel}
+      isCloseShown={face.isCloseShown}
+      message={face.message}
+      title={face.title}
+      onClose={face.onClose}
+    >
+      {face.children}
+    </DialogWords>
+  )
+
+  switch (face.layout) {
+    case 'horizontal':
+      return (
+        <>
+          <View style={looks.plate} />
+          <View style={looks.side}>{words}</View>
+        </>
+      )
+
+    case 'stacked':
+      return words
+  }
 }
 
 function CloseButton({ isShown, label, onPress }: CloseButtonProps) {
@@ -126,6 +230,7 @@ export function Dialog({
   closeLabel,
   onOpenChange,
   showCloseButton = true,
+  layout = 'stacked',
   children,
 }: DialogProps) {
   function createFade() {
@@ -195,6 +300,7 @@ export function Dialog({
     inputRange: [0, 1],
     outputRange: [dialogClosedScale, 1],
   })
+  const cardArrangement = pickCardArrangement(layout)
 
   return (
     <Modal
@@ -211,21 +317,20 @@ export function Dialog({
           accessibilityViewIsModal
           style={[
             looks.card,
+            cardArrangement,
             { opacity: fade, transform: [{ scale: cardScale }] },
           ]}
         >
-          <View style={looks.heading}>
-            <Text accessibilityRole="header" style={looks.title}>
-              {title}
-            </Text>
-            <CloseButton
-              isShown={showCloseButton}
-              label={closeLabel}
-              onPress={handleRequestClose}
-            />
-          </View>
-          <Text style={looks.message}>{message}</Text>
-          <View style={looks.actions}>{children}</View>
+          <DialogFace
+            closeLabel={closeLabel}
+            isCloseShown={showCloseButton}
+            layout={layout}
+            message={message}
+            title={title}
+            onClose={handleRequestClose}
+          >
+            {children}
+          </DialogFace>
         </Animated.View>
       </View>
     </Modal>
