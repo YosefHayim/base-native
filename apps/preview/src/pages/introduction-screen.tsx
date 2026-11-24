@@ -17,6 +17,7 @@ const looks = StyleSheet.create({
   page: {
     width: '100%',
     maxWidth: 640,
+    alignSelf: 'center',
     gap: 16,
   },
   title: {

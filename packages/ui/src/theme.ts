@@ -22,6 +22,11 @@ interface ThemeColors {
   destructivePressed: string
   secondaryPressed: string
   transparent: string
+  codePlain: string
+  codeKeyword: string
+  codeString: string
+  codeComponent: string
+  codeName: string
 }
 
 type ColorToken = keyof ThemeColors
@@ -48,6 +53,11 @@ const COLOR_TOKENS: readonly ColorToken[] = [
   'destructivePressed',
   'secondaryPressed',
   'transparent',
+  'codePlain',
+  'codeKeyword',
+  'codeString',
+  'codeComponent',
+  'codeName',
 ]
 
 const lightColors: ThemeColors = {
@@ -72,6 +82,11 @@ const lightColors: ThemeColors = {
   destructivePressed: '#b91c1c',
   secondaryPressed: '#e5e5e5',
   transparent: 'transparent',
+  codePlain: '#000000',
+  codeKeyword: '#AF00DB',
+  codeString: '#A31515',
+  codeComponent: '#267F99',
+  codeName: '#001080',
 }
 
 const darkColors: ThemeColors = {
@@ -96,6 +111,11 @@ const darkColors: ThemeColors = {
   destructivePressed: '#b91c1c',
   secondaryPressed: '#3f3f46',
   transparent: 'transparent',
+  codePlain: '#D4D4D4',
+  codeKeyword: '#C586C0',
+  codeString: '#CE9178',
+  codeComponent: '#4EC9B0',
+  codeName: '#9CDCFE',
 }
 
 function readColor(token: ColorToken): string {
@@ -147,6 +167,11 @@ export const theme = {
   destructivePressed: readColor('destructivePressed'),
   secondaryPressed: readColor('secondaryPressed'),
   transparent: readColor('transparent'),
+  codePlain: readColor('codePlain'),
+  codeKeyword: readColor('codeKeyword'),
+  codeString: readColor('codeString'),
+  codeComponent: readColor('codeComponent'),
+  codeName: readColor('codeName'),
   radiusMedium: 8,
   radiusLarge: 10,
   controlHeightExtraSmall: 24,

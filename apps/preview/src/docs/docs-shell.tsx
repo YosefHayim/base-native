@@ -12,6 +12,7 @@ import {
 } from 'react-native'
 
 import en from '../en.json'
+import { DocsFooter } from './docs-footer'
 import { type DocsGroup, type DocsLink, docsGroups } from './docs-groups'
 import { DocsNavLink } from './docs-nav-link'
 import { DocsPageBody } from './docs-page-body'
@@ -78,9 +79,12 @@ function DocsPage({ children }: DocsPageProps) {
     <ScrollView
       key={pathname}
       style={looks.page}
-      contentContainerStyle={pagePaddingLook}
+      contentContainerStyle={looks.pageColumn}
     >
-      <DocsPageBody>{children}</DocsPageBody>
+      <View style={pagePaddingLook}>
+        <DocsPageBody>{children}</DocsPageBody>
+      </View>
+      <DocsFooter isNarrow={isNarrow} />
     </ScrollView>
   )
 }
@@ -197,14 +201,21 @@ const looks = StyleSheet.create({
     flex: 1,
     backgroundColor: theme.background,
   },
+  pageColumn: {
+    width: '100%',
+  },
   pagePadding: {
+    width: '100%',
+    alignItems: 'center',
     paddingHorizontal: pagePadding,
     paddingTop: 40,
-    paddingBottom: 64,
+    paddingBottom: 48,
   },
   narrowPagePadding: {
+    width: '100%',
+    alignItems: 'center',
     paddingHorizontal: narrowPagePadding,
     paddingTop: 24,
-    paddingBottom: 40,
+    paddingBottom: 32,
   },
 })

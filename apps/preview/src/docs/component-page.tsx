@@ -1,12 +1,12 @@
 import { theme } from 'base-native/theme'
 import type { ReactNode } from 'react'
-import { Platform, StyleSheet, Text, View } from 'react-native'
+import { Platform, StyleSheet, Text, type TextStyle, View } from 'react-native'
 
+import { type CodePiece, type CodeTone, readCodePieces } from './code-pieces'
 import { PreviewFrame } from './preview-frame'
 
 const pageMaxWidth = 1040
 const headingMaxWidth = 640
-const referenceMaxWidth = 720
 
 interface ApiRow {
   name: string
@@ -58,6 +58,45 @@ function showApiRow(row: ApiRow) {
   )
 }
 
+function pickPieceLook(tone: CodeTone): TextStyle {
+  switch (tone) {
+    case 'plain':
+      return looks.codePlain
+    case 'keyword':
+      return looks.codeKeyword
+    case 'string':
+      return looks.codeString
+    case 'component':
+      return looks.codeComponent
+    case 'name':
+      return looks.codeName
+  }
+}
+
+function showPiece(piece: CodePiece) {
+  const pieceLook = pickPieceLook(piece.tone)
+
+  return (
+    <Text key={piece.start} style={pieceLook}>
+      {piece.letters}
+    </Text>
+  )
+}
+
+interface CodeSampleProps {
+  sample: string
+}
+
+function CodeSample({ sample }: CodeSampleProps) {
+  const pieces = readCodePieces(sample)
+
+  return (
+    <Text selectable style={looks.code}>
+      {pieces.map(showPiece)}
+    </Text>
+  )
+}
+
 function PageReference({ reference }: PageReferenceProps) {
   const isMissing = reference == null
 
@@ -70,24 +109,18 @@ function PageReference({ reference }: PageReferenceProps) {
       <View style={looks.section}>
         <Text style={looks.sectionTitle}>{reference.installTitle}</Text>
         <View style={looks.codeBox}>
-          <Text selectable style={looks.code}>
-            {reference.installCommand}
-          </Text>
+          <CodeSample sample={reference.installCommand} />
         </View>
         <Text style={looks.manualLead}>{reference.manualLead}</Text>
         <View style={looks.codeBox}>
-          <Text selectable style={looks.code}>
-            {reference.manualImport}
-          </Text>
+          <CodeSample sample={reference.manualImport} />
         </View>
       </View>
 
       <View style={looks.section}>
         <Text style={looks.sectionTitle}>{reference.codeTitle}</Text>
         <View style={looks.codeBox}>
-          <Text selectable style={looks.code}>
-            {reference.codeSample}
-          </Text>
+          <CodeSample sample={reference.codeSample} />
         </View>
       </View>
 
@@ -146,6 +179,7 @@ const looks = StyleSheet.create({
     width: '100%',
     maxWidth: pageMaxWidth,
     alignSelf: 'center',
+    marginHorizontal: 'auto',
     gap: 28,
   },
   heading: {
@@ -174,7 +208,6 @@ const looks = StyleSheet.create({
   },
   reference: {
     width: '100%',
-    maxWidth: referenceMaxWidth,
     gap: 36,
   },
   section: {
@@ -198,10 +231,25 @@ const looks = StyleSheet.create({
     paddingVertical: 14,
   },
   code: {
-    color: theme.foreground,
+    color: theme.codePlain,
     fontFamily: pickCodeFont(),
     fontSize: theme.labelSize,
     lineHeight: 22,
+  },
+  codePlain: {
+    color: theme.codePlain,
+  },
+  codeKeyword: {
+    color: theme.codeKeyword,
+  },
+  codeString: {
+    color: theme.codeString,
+  },
+  codeComponent: {
+    color: theme.codeComponent,
+  },
+  codeName: {
+    color: theme.codeName,
   },
   apiTable: {
     borderTopWidth: 1,
