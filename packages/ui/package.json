@@ -46,6 +46,7 @@
     "./scroll-area": "./src/scroll-area.tsx",
     "./field": "./src/field.tsx",
     "./input-group": "./src/input-group.tsx",
+    "./sidebar": "./src/sidebar.tsx",
     "./theme": "./src/theme.ts"
   },
   "peerDependencies": {
