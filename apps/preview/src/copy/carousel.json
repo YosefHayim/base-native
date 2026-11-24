@@ -1,0 +1,9 @@
+{
+  "title": "Carousel",
+  "description": "A paged set of slides. Previous and next stop at the ends.",
+  "horizontal": "Horizontal",
+  "vertical": "Vertical",
+  "slideOne": "1",
+  "slideTwo": "2",
+  "slideThree": "3"
+}
