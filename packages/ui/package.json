@@ -19,6 +19,7 @@
     "./progress": "./src/progress.tsx",
     "./kbd": "./src/kbd.tsx",
     "./label": "./src/label.tsx",
+    "./textarea": "./src/textarea.tsx",
     "./theme": "./src/theme.ts"
   },
   "peerDependencies": {
