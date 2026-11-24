@@ -8,7 +8,7 @@ import {
   readMonthStart,
   readOpeningMonth,
   shiftMonth,
-} from './calendar-logic'
+} from './calendar'
 
 function matchesTheSameCalendarDay() {
   const isSame = isSameCalendarDay(

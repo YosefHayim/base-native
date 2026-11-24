@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 
-import { pickAvatarSize } from './avatar-logic'
+import { pickAvatarSize } from './avatar'
 
 function returnsTheDefaultSize() {
   const size = 'default' as const

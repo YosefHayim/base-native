@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 
-import { pickTogglePressed } from './toggle-logic'
+import { pickTogglePressed } from './toggle'
 
 function usesTheFallbackWhenPressedIsNull() {
   const pressed = null

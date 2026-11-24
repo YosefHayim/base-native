@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 
-import { clampProgress } from './progress-logic'
+import { clampProgress, readFillShift } from './progress'
 
 function returnsZeroWhenMissing() {
   const clampedProgress = clampProgress(null)
@@ -49,3 +49,47 @@ function describeClampProgress() {
 }
 
 describe('clampProgress', describeClampProgress)
+
+function returnsNegativeOneTwenty() {
+  const trackWidth = 200
+  const clampedProgress = 40
+
+  const fillShift = readFillShift(trackWidth, clampedProgress)
+
+  expect(fillShift).toBe(-120)
+}
+
+function returnsNegativeTwoHundred() {
+  const trackWidth = 200
+  const clampedProgress = 0
+
+  const fillShift = readFillShift(trackWidth, clampedProgress)
+
+  expect(fillShift).toBe(-200)
+}
+
+function returnsZeroWhenProgressIsFull() {
+  const trackWidth = 200
+  const clampedProgress = 100
+
+  const fillShift = readFillShift(trackWidth, clampedProgress)
+
+  expect(fillShift).toBe(0)
+}
+
+function describeReadFillShift() {
+  test(
+    'returns -120 when the track is 200 and progress is 40',
+    returnsNegativeOneTwenty,
+  )
+  test(
+    'returns -200 when the track is 200 and progress is 0',
+    returnsNegativeTwoHundred,
+  )
+  test(
+    'returns 0 when the track is 200 and progress is 100',
+    returnsZeroWhenProgressIsFull,
+  )
+}
+
+describe('readFillShift', describeReadFillShift)

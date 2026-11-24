@@ -95,12 +95,8 @@ const looks = StyleSheet.create({
     fontSize: theme.labelSize,
     fontWeight: '500',
   },
-  pane: {
-    direction: CODE_DIRECTION,
-  },
   column: {
     flexDirection: 'column',
-    direction: CODE_DIRECTION,
     paddingHorizontal: theme.fieldPaddingHorizontal,
     paddingVertical: theme.captionGap,
   },
@@ -123,7 +119,6 @@ const looks = StyleSheet.create({
   numberedLine: {
     flexDirection: 'row',
     alignItems: 'flex-start',
-    direction: CODE_DIRECTION,
     gap: theme.actionGap,
   },
   numberedLineWrap: {
@@ -147,7 +142,6 @@ const looks = StyleSheet.create({
   },
   line: {
     alignItems: 'flex-start',
-    direction: CODE_DIRECTION,
     paddingHorizontal: theme.actionGap,
     paddingVertical: theme.switchInset,
   },
@@ -398,7 +392,7 @@ function NumberedLine({ children, lineNumber }: NumberedLineProps) {
   const numberLook = [looks.lineNumber, metrics.sizeLook]
 
   return (
-    <View style={numberedLook}>
+    <View dir="ltr" style={numberedLook}>
       <Text style={numberLook}>{lineNumber}</Text>
       <View style={slotLook}>{children}</View>
     </View>
@@ -504,14 +498,14 @@ interface CodeBlockScrollerProps {
 function CodeBlockScroller({ children, style, wrap }: CodeBlockScrollerProps) {
   const isWrapped = wrap
   const scrollsSideways = isWrapped == false
-  const paneLook = [looks.pane, style]
   const columnLook = pickColumnLook(isWrapped)
 
   return (
     <ScrollView
       contentContainerStyle={columnLook}
+      dir="ltr"
       horizontal={scrollsSideways}
-      style={paneLook}
+      style={style}
     >
       {children}
     </ScrollView>
@@ -703,7 +697,7 @@ export function CodeBlockLine({
   const chosenFace = pickCodeFace(isWrapped, metrics, lineLook)
 
   return (
-    <View style={[chosenLineFrame, style]}>
+    <View dir="ltr" style={[chosenLineFrame, style]}>
       <CodeLineText isWrapped={isWrapped} style={chosenFace}>
         {shownLine}
       </CodeLineText>

@@ -8,8 +8,36 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import { type AlertVariant, pickAlertColors } from './alert-logic'
 import { theme } from './theme'
+
+type AlertVariant = 'default' | 'destructive'
+
+interface AlertColors {
+  backgroundColor: string
+  borderColor: string
+  titleColor: string
+  descriptionColor: string
+}
+
+export function pickAlertColors(variant: AlertVariant): AlertColors {
+  switch (variant) {
+    case 'default':
+      return {
+        backgroundColor: theme.card,
+        borderColor: theme.border,
+        titleColor: theme.foreground,
+        descriptionColor: theme.mutedForeground,
+      }
+
+    case 'destructive':
+      return {
+        backgroundColor: theme.card,
+        borderColor: theme.border,
+        titleColor: theme.destructive,
+        descriptionColor: theme.destructive,
+      }
+  }
+}
 
 // A View does not pass color down to its text.
 const sharedAlertVariant = createContext<AlertVariant>('default')

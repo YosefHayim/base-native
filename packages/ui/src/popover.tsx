@@ -2,10 +2,12 @@ import {
   createContext,
   type ReactNode,
   useContext,
+  useEffect,
   useRef,
   useState,
 } from 'react'
 import {
+  Animated,
   type LayoutChangeEvent,
   Modal,
   Pressable,
@@ -18,14 +20,145 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import {
-  type PopoverAlign,
-  type PopoverAnchorRect,
-  type PopoverOrigin,
-  type PopoverSide,
-  pickPopoverOrigin,
-} from './popover-logic'
 import { theme } from './theme'
+
+const ENTRANCE_MILLISECONDS = 200
+
+function createHiddenOpacity() {
+  return new Animated.Value(0)
+}
+
+function createEntranceSlide() {
+  const entranceSlideDistance = 8
+
+  return new Animated.Value(entranceSlideDistance)
+}
+
+function playEntrance(opacity: Animated.Value, slide: Animated.Value) {
+  const fade = Animated.timing(opacity, {
+    toValue: 1,
+    duration: ENTRANCE_MILLISECONDS,
+    useNativeDriver: true,
+  })
+
+  const rise = Animated.timing(slide, {
+    toValue: 0,
+    duration: ENTRANCE_MILLISECONDS,
+    useNativeDriver: true,
+  })
+
+  Animated.parallel([fade, rise]).start()
+}
+
+type PopoverSide = 'top' | 'right' | 'bottom' | 'left'
+
+type PopoverAlign = 'center' | 'start' | 'end'
+
+interface PopoverAnchorRect {
+  x: number
+  y: number
+  width: number
+  height: number
+}
+
+interface PopoverOrigin {
+  top: number
+  left: number
+}
+
+interface PopoverCrossAxis {
+  align: PopoverAlign
+  anchorSize: number
+  anchorStart: number
+  cardSize: number
+}
+
+function pickCrossStart(crossAxis: PopoverCrossAxis): number {
+  switch (crossAxis.align) {
+    case 'start':
+      return crossAxis.anchorStart
+
+    case 'center': {
+      const centerDivisor = 2
+      const span = crossAxis.anchorSize - crossAxis.cardSize
+      const halfSpan = span / centerDivisor
+
+      const centeredStart = crossAxis.anchorStart + halfSpan
+
+      return centeredStart
+    }
+
+    case 'end': {
+      const endStart =
+        crossAxis.anchorStart + crossAxis.anchorSize - crossAxis.cardSize
+
+      return endStart
+    }
+  }
+}
+
+export function pickPopoverOrigin(
+  anchor: PopoverAnchorRect,
+  side: PopoverSide,
+  align: PopoverAlign,
+  sideOffset: number,
+  cardWidth: number,
+  cardHeight: number,
+): PopoverOrigin {
+  switch (side) {
+    case 'bottom': {
+      const left = pickCrossStart({
+        align,
+        anchorSize: anchor.width,
+        anchorStart: anchor.x,
+        cardSize: cardWidth,
+      })
+
+      const top = anchor.y + anchor.height + sideOffset
+
+      return { left, top }
+    }
+
+    case 'top': {
+      const left = pickCrossStart({
+        align,
+        anchorSize: anchor.width,
+        anchorStart: anchor.x,
+        cardSize: cardWidth,
+      })
+
+      const top = anchor.y - cardHeight - sideOffset
+
+      return { left, top }
+    }
+
+    case 'left': {
+      const left = anchor.x - cardWidth - sideOffset
+
+      const top = pickCrossStart({
+        align,
+        anchorSize: anchor.height,
+        anchorStart: anchor.y,
+        cardSize: cardHeight,
+      })
+
+      return { left, top }
+    }
+
+    case 'right': {
+      const left = anchor.x + anchor.width + sideOffset
+
+      const top = pickCrossStart({
+        align,
+        anchorSize: anchor.height,
+        anchorStart: anchor.y,
+        cardSize: cardHeight,
+      })
+
+      return { left, top }
+    }
+  }
+}
 
 const POPOVER_CARD_WIDTH = 288
 
@@ -332,21 +465,32 @@ function PopoverShell({
   onCardLayout,
   isCentered,
 }: PopoverShellProps) {
+  const [opacity] = useState(createHiddenOpacity)
+  const [slide] = useState(createEntranceSlide)
+
+  useEffect(
+    function fadeCardIn() {
+      playEntrance(opacity, slide)
+    },
+    [opacity, slide],
+  )
+
   const frameLook = pickFrameLook(isCentered)
+  const entranceLook = { opacity, transform: [{ translateY: slide }] }
 
   return (
     <Modal animationType="none" onRequestClose={onDismiss} transparent visible>
       <View style={frameLook}>
         <Pressable onPress={onDismiss} style={looks.backdrop} />
 
-        <View
+        <Animated.View
           accessibilityViewIsModal
           onLayout={onCardLayout}
           onStartShouldSetResponder={claimCardPress}
-          style={cardStyle}
+          style={[cardStyle, entranceLook]}
         >
           {children}
-        </View>
+        </Animated.View>
       </View>
     </Modal>
   )

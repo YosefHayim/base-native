@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 
-import { summarizeFrames } from './frame-sample-logic'
+import { summarizeFrames } from './frame-report'
 
 function returnsNullWhenEmpty() {
   const report = summarizeFrames([], 1)

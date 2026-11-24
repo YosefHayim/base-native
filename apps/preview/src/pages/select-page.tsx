@@ -1,6 +1,6 @@
 import copy from '@/copy/select.json'
 import { ComponentPage } from '@/docs/component-page'
-import { SelectPreview } from '@/pages/select-preview'
+import { SelectSamples } from '@/pages/select-preview'
 
 export function SelectPage() {
   return (
@@ -9,7 +9,7 @@ export function SelectPage() {
       previewPath="/preview/select"
       title={copy.title}
     >
-      <SelectPreview />
+      <SelectSamples />
     </ComponentPage>
   )
 }

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 
-import { type FrameReport, summarizeFrames } from './frame-sample-logic'
+import { type FrameReport, summarizeFrames } from './frame-report'
 
 const WARMUP_FRAME_COUNT = 8
 const MEASURED_FRAME_COUNT = 120

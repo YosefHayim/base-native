@@ -1,7 +1,53 @@
-import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
+import { useLayoutEffect, useRef, useState } from 'react'
+import {
+  Animated,
+  type LayoutChangeEvent,
+  type StyleProp,
+  StyleSheet,
+  View,
+  type ViewStyle,
+} from 'react-native'
 
-import { clampProgress } from './progress-logic'
 import { theme } from './theme'
+
+const EMPTY_PROGRESS = 0
+const FULL_PROGRESS = 100
+
+export function clampProgress(value: number | null): number {
+  const isMissing = value == null
+
+  if (isMissing) {
+    return EMPTY_PROGRESS
+  }
+
+  const isBelowEmpty = value < EMPTY_PROGRESS
+
+  if (isBelowEmpty) {
+    return EMPTY_PROGRESS
+  }
+
+  const isAboveFull = value > FULL_PROGRESS
+
+  if (isAboveFull) {
+    return FULL_PROGRESS
+  }
+
+  return value
+}
+
+export function readFillShift(
+  trackWidth: number,
+  clampedProgress: number,
+): number {
+  const remaining = FULL_PROGRESS - clampedProgress
+  const isFull = remaining == 0
+
+  if (isFull) {
+    return 0
+  }
+
+  return (-trackWidth * remaining) / FULL_PROGRESS
+}
 
 const TRACK_HEIGHT = 8
 
@@ -14,6 +60,7 @@ const looks = StyleSheet.create({
     backgroundColor: theme.secondary,
   },
   fill: {
+    width: '100%',
     height: TRACK_HEIGHT,
     backgroundColor: theme.primary,
   },
@@ -26,25 +73,71 @@ interface ProgressProps {
 
 export function Progress({ value, style }: ProgressProps) {
   const clampedProgress = clampProgress(value)
-  const fillWidth = `${clampedProgress}%`
-  const progressMinimum = 0
-  const progressMaximum = 100
 
-  const fillLook = {
-    width: fillWidth,
+  function createShift() {
+    // Off the track until the width is known, so the first paint is empty.
+    const offscreenFillShift = -10000
+
+    return new Animated.Value(offscreenFillShift)
   }
+
+  const [shift] = useState(createShift)
+  const [trackWidth, setTrackWidth] = useState<number | null>(null)
+  const hasSplashed = useRef(false)
+
+  function handleTrackLayout(layoutEvent: LayoutChangeEvent) {
+    const nextWidth = Math.round(layoutEvent.nativeEvent.layout.width)
+    const isSameWidth = nextWidth == trackWidth
+
+    if (isSameWidth) {
+      return
+    }
+
+    setTrackWidth(nextWidth)
+  }
+
+  useLayoutEffect(
+    function splashFill() {
+      const isTrackUnmeasured = trackWidth == null
+
+      if (isTrackUnmeasured) {
+        return
+      }
+
+      const nextShift = readFillShift(trackWidth, clampedProgress)
+
+      const isFirstSplash = hasSplashed.current == false
+
+      if (isFirstSplash) {
+        shift.setValue(-trackWidth)
+        hasSplashed.current = true
+      }
+
+      const splashMilliseconds = 200
+
+      Animated.timing(shift, {
+        toValue: nextShift,
+        duration: splashMilliseconds,
+        useNativeDriver: true,
+      }).start()
+    },
+    [clampedProgress, shift, trackWidth],
+  )
+
+  const shiftLook = { transform: [{ translateX: shift }] }
 
   return (
     <View
       accessibilityRole="progressbar"
       accessibilityValue={{
-        min: progressMinimum,
-        max: progressMaximum,
+        min: EMPTY_PROGRESS,
+        max: FULL_PROGRESS,
         now: clampedProgress,
       }}
+      onLayout={handleTrackLayout}
       style={[looks.track, style]}
     >
-      <View style={[looks.fill, fillLook]} />
+      <Animated.View style={[looks.fill, shiftLook]} />
     </View>
   )
 }

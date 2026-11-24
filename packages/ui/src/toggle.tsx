@@ -7,7 +7,19 @@ import {
   type ViewStyle,
 } from 'react-native'
 import { theme } from './theme'
-import { pickTogglePressed } from './toggle-logic'
+
+export function pickTogglePressed(
+  pressed: boolean | null,
+  fallbackPressed: boolean,
+): boolean {
+  const isPressedMissing = pressed == null
+
+  if (isPressedMissing) {
+    return fallbackPressed
+  }
+
+  return pressed
+}
 
 type ToggleVariant = 'default' | 'outline'
 

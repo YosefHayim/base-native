@@ -5,7 +5,6 @@ import {
   FormField,
   FormItem,
   FormLabel,
-  FormMessage,
   useFormField,
 } from 'base-native/form'
 import { theme } from 'base-native/theme'
@@ -43,7 +42,6 @@ export function FormPreview() {
           </FormControl>
 
           <FormDescription>{copy.fieldDescription}</FormDescription>
-          <FormMessage />
         </FormItem>
       </FormField>
     </Form>

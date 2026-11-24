@@ -7,13 +7,37 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import {
-  type CheckboxChecked,
-  type CheckboxMark,
-  pickCheckboxMark,
-  pickNextChecked,
-} from './checkbox-logic'
 import { theme } from './theme'
+
+type CheckboxChecked = boolean | 'indeterminate'
+
+type CheckboxMark = 'empty' | 'checked' | 'mixed'
+
+export function pickCheckboxMark(checked: CheckboxChecked): CheckboxMark {
+  switch (checked) {
+    case 'indeterminate':
+      return 'mixed'
+
+    case true:
+      return 'checked'
+
+    case false:
+      return 'empty'
+  }
+}
+
+export function pickNextChecked(checked: CheckboxChecked): boolean {
+  switch (checked) {
+    case 'indeterminate':
+      return true
+
+    case true:
+      return false
+
+    case false:
+      return true
+  }
+}
 
 // The shadcn box is 16px. This theme keeps that length on the switch thumb.
 const boxSize = theme.switchThumb

@@ -8,8 +8,20 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import { isRadioSelected } from './radio-group-logic'
 import { theme } from './theme'
+
+export function isRadioSelected(
+  groupValue: string | null,
+  itemValue: string,
+): boolean {
+  const isNothingSelected = groupValue == null
+
+  if (isNothingSelected) {
+    return false
+  }
+
+  return groupValue == itemValue
+}
 
 // The selected mark is half the ring, matching the shadcn size-2 dot.
 const circleBorderWidth = 1

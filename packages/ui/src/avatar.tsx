@@ -10,8 +10,22 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import { type AvatarSize, pickAvatarSize } from './avatar-logic'
 import { theme } from './theme'
+
+type AvatarSize = 'default' | 'sm' | 'lg'
+
+export function pickAvatarSize(size: AvatarSize): number {
+  switch (size) {
+    case 'default':
+      return theme.controlHeightSmall
+
+    case 'sm':
+      return theme.controlHeightExtraSmall
+
+    case 'lg':
+      return theme.controlHeightLarge
+  }
+}
 
 const CIRCLE_DIVISOR = 2
 

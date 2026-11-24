@@ -8,8 +8,16 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import { isTriggerSelected } from './tabs-logic'
 import { theme } from './theme'
+
+export function isTriggerSelected(
+  selectedTab: string,
+  triggerTab: string,
+): boolean {
+  const isSameTab = selectedTab == triggerTab
+
+  return isSameTab
+}
 
 const LINE_BAR_THICKNESS = 2
 const listInset = 3
