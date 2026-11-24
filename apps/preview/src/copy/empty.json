@@ -1,0 +1,8 @@
+{
+  "title": "Empty",
+  "description": "A dashed frame for a screen that has nothing to show yet. The caller nests the media, the title, the description, and the next action.",
+  "mediaMark": "+",
+  "emptyTitle": "No projects yet",
+  "emptyDescription": "Projects you create will show up here.",
+  "emptyAction": "Create a project"
+}
