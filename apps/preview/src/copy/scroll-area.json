@@ -10,5 +10,35 @@
     "The sixth note sits below the fold.",
     "The seventh note is further down.",
     "The last note is only reached by scrolling."
+  ],
+  "installCommand": "npx base-native add scroll-area",
+  "manualImport": "import { ScrollArea } from 'base-native/scroll-area'",
+  "codeSample": "import { ScrollArea } from 'base-native/scroll-area'\n\nexport function ScrollAreaSample() {\n  return <ScrollArea>Label</ScrollArea>\n}",
+  "api": [
+    {
+      "name": "ScrollArea children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "ScrollArea style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "ScrollArea entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    },
+    {
+      "name": "ScrollBar orientation",
+      "kind": "vertical | horizontal",
+      "notes": "Default vertical."
+    },
+    {
+      "name": "ScrollBar style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    }
   ]
 }

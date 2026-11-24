@@ -6,5 +6,45 @@
   "glaze": "Glaze",
   "workshopMark": "W",
   "clayMark": "C",
-  "glazeMark": "G"
+  "glazeMark": "G",
+  "installCommand": "npx base-native add tree-view",
+  "manualImport": "import { TreeView } from 'base-native/tree-view'",
+  "codeSample": "import { TreeView } from 'base-native/tree-view'\n\nexport function TreeViewSample() {\n  return (\n    <TreeView\n      branches={[{\n          children: [],\n          label: \"Name\",\n          mark: \"Label\"\n        }]}\n      density=\"simple\"\n      showsConnectors={true}\n      showsMarks={true}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "branches",
+      "kind": "readonly TreeBranch[]",
+      "notes": "Required."
+    },
+    {
+      "name": "density",
+      "kind": "simple | medium",
+      "notes": "Required."
+    },
+    {
+      "name": "showsConnectors",
+      "kind": "boolean",
+      "notes": "Required."
+    },
+    {
+      "name": "showsMarks",
+      "kind": "boolean",
+      "notes": "Required."
+    },
+    {
+      "name": "startsOpen",
+      "kind": "boolean",
+      "notes": "Default false."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    }
+  ]
 }

@@ -77,5 +77,145 @@
   "connectionDesk": "Desk",
   "connectionDeskDetail": "Open this space in the desk app.",
   "connectionDeskStatus": "Connected",
-  "connectionDeskMark": "D"
+  "connectionDeskMark": "D",
+  "installCommand": "npx base-native add command",
+  "manualImport": "import { Command } from 'base-native/command'",
+  "codeSample": "import { Command } from 'base-native/command'\n\nexport function CommandSample() {\n  return <Command>Label</Command>\n}",
+  "api": [
+    {
+      "name": "Command children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "Command startingQuery",
+      "kind": "string",
+      "notes": "Default ."
+    },
+    {
+      "name": "Command style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "Command entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    },
+    {
+      "name": "CommandDialog children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "CommandDialog description",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "CommandDialog onOpenChange",
+      "kind": "(nextOpen: boolean) => void",
+      "notes": "Called when it is used."
+    },
+    {
+      "name": "CommandDialog open",
+      "kind": "boolean",
+      "notes": "Required."
+    },
+    {
+      "name": "CommandDialog showCloseButton",
+      "kind": "boolean",
+      "notes": "Default true."
+    },
+    {
+      "name": "CommandDialog style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "CommandDialog title",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "CommandInput disabled",
+      "kind": "boolean",
+      "notes": "Default false."
+    },
+    {
+      "name": "CommandInput style",
+      "kind": "StyleProp<TextStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "CommandList children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "CommandList style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "CommandEmpty children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "CommandEmpty style",
+      "kind": "StyleProp<TextStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "CommandGroup children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "CommandGroup style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "CommandItem children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "CommandItem disabled",
+      "kind": "boolean",
+      "notes": "Default false."
+    },
+    {
+      "name": "CommandItem onSelect",
+      "kind": "() => void",
+      "notes": "Called when it is used."
+    },
+    {
+      "name": "CommandItem style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "CommandItem value",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "CommandShortcut children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "CommandShortcut style",
+      "kind": "StyleProp<TextStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "CommandSeparator style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    }
+  ]
 }

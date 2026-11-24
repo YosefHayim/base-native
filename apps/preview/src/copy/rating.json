@@ -6,5 +6,60 @@
   "full": "Full",
   "badgeTitle": "Best Design Tool",
   "badgeSubtitle": "2,000+ reviews",
-  "light": "Light"
+  "light": "Light",
+  "installCommand": "npx base-native add rating-stars\nnpx base-native add rating-badge",
+  "manualImport": "import { RatingStars } from 'base-native/rating-stars'\nimport { RatingBadge } from 'base-native/rating-badge'",
+  "codeSample": "import { RatingBadge } from 'base-native/rating-badge'\nimport { RatingStars } from 'base-native/rating-stars'\n\nexport function RatingSample() {\n  return (\n    <>\n      <RatingStars value={0} />\n      <RatingBadge title=\"Title\" subtitle=\"Label\" value={0} />\n    </>\n  )\n}",
+  "api": [
+    {
+      "name": "RatingStars value",
+      "kind": "number",
+      "notes": "Required."
+    },
+    {
+      "name": "RatingStars color",
+      "kind": "string",
+      "notes": "Optional."
+    },
+    {
+      "name": "RatingStars size",
+      "kind": "s | m | l | xl",
+      "notes": "Default m."
+    },
+    {
+      "name": "RatingStars entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    },
+    {
+      "name": "RatingBadge title",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "RatingBadge subtitle",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "RatingBadge value",
+      "kind": "number",
+      "notes": "Required."
+    },
+    {
+      "name": "RatingBadge size",
+      "kind": "s | m | l | xl",
+      "notes": "Default m."
+    },
+    {
+      "name": "RatingBadge tone",
+      "kind": "dark | light",
+      "notes": "Default dark."
+    },
+    {
+      "name": "RatingBadge entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    }
+  ]
 }

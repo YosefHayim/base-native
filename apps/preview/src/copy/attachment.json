@@ -6,5 +6,135 @@
   "errorTitle": "Photo.jpg",
   "errorDescription": "The upload failed",
   "pdfTitle": "Receipt.pdf",
-  "pdfDescription": "Shown with the pdf icon"
+  "pdfDescription": "Shown with the pdf icon",
+  "installCommand": "npx base-native add attachment",
+  "manualImport": "import { Attachment } from 'base-native/attachment'",
+  "codeSample": "import { Attachment } from 'base-native/attachment'\n\nexport function AttachmentSample() {\n  return <Attachment>Label</Attachment>\n}",
+  "api": [
+    {
+      "name": "Attachment children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "Attachment state",
+      "kind": "idle | uploading | processing | error | done",
+      "notes": "Default done."
+    },
+    {
+      "name": "Attachment size",
+      "kind": "default | sm | xs",
+      "notes": "Default default."
+    },
+    {
+      "name": "Attachment orientation",
+      "kind": "horizontal | vertical",
+      "notes": "Default horizontal."
+    },
+    {
+      "name": "Attachment style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "Attachment entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    },
+    {
+      "name": "AttachmentGroup children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "AttachmentGroup style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "AttachmentMedia children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "AttachmentMedia variant",
+      "kind": "icon | image",
+      "notes": "Default icon."
+    },
+    {
+      "name": "AttachmentMedia style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "AttachmentContent children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "AttachmentContent style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "AttachmentTitle children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "AttachmentTitle style",
+      "kind": "StyleProp<TextStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "AttachmentDescription children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "AttachmentDescription style",
+      "kind": "StyleProp<TextStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "AttachmentActions children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "AttachmentActions style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "AttachmentAction children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "AttachmentAction onPress",
+      "kind": "() => void",
+      "notes": "Called when it is used."
+    },
+    {
+      "name": "AttachmentAction style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "AttachmentTrigger children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "AttachmentTrigger onPress",
+      "kind": "() => void",
+      "notes": "Called when it is used."
+    },
+    {
+      "name": "AttachmentTrigger style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    }
+  ]
 }

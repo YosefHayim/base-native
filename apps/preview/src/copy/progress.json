@@ -1,5 +1,25 @@
 {
   "title": "Progress",
   "description": "A bar that shows how far a task has gone, from empty to full.",
-  "caption": "Forty percent"
+  "caption": "Forty percent",
+  "installCommand": "npx base-native add progress",
+  "manualImport": "import { Progress } from 'base-native/progress'",
+  "codeSample": "import { Progress } from 'base-native/progress'\n\nexport function ProgressSample() {\n  return <Progress value={0} />\n}",
+  "api": [
+    {
+      "name": "value",
+      "kind": "number | null",
+      "notes": "Required."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    }
+  ]
 }

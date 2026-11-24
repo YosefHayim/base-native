@@ -5,5 +5,25 @@
   "pace": "Pace",
   "care": "Care",
   "craft": "Craft",
-  "reach": "Reach"
+  "reach": "Reach",
+  "installCommand": "npx base-native add radar-chart",
+  "manualImport": "import { RadarChart } from 'base-native/radar-chart'",
+  "codeSample": "import { RadarChart } from 'base-native/radar-chart'\n\nexport function RadarChartSample() {\n  return <RadarChart scores={[{ label: \"Name\", portion: 0 }]} />\n}",
+  "api": [
+    {
+      "name": "scores",
+      "kind": "readonly RadarScore[]",
+      "notes": "Required."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    }
+  ]
 }

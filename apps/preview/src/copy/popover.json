@@ -3,5 +3,115 @@
   "description": "A card that opens next to a trigger. It closes when the empty area is pressed.",
   "trigger": "Open popover",
   "popoverTitle": "Dimensions",
-  "popoverDescription": "Set the dimensions for the layer."
+  "popoverDescription": "Set the dimensions for the layer.",
+  "installCommand": "npx base-native add popover",
+  "manualImport": "import { Popover } from 'base-native/popover'",
+  "codeSample": "import { Popover } from 'base-native/popover'\n\nexport function PopoverSample() {\n  return <Popover>Label</Popover>\n}",
+  "api": [
+    {
+      "name": "Popover open",
+      "kind": "boolean",
+      "notes": "Optional."
+    },
+    {
+      "name": "Popover defaultOpen",
+      "kind": "boolean",
+      "notes": "Default false."
+    },
+    {
+      "name": "Popover onOpenChange",
+      "kind": "(open: boolean) => void",
+      "notes": "Called when it is used."
+    },
+    {
+      "name": "Popover children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "Popover style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "Popover entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    },
+    {
+      "name": "PopoverTrigger children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "PopoverTrigger style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "PopoverAnchor children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "PopoverAnchor style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "PopoverContent children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "PopoverContent align",
+      "kind": "center | start | end",
+      "notes": "Default center."
+    },
+    {
+      "name": "PopoverContent side",
+      "kind": "top | right | bottom | left",
+      "notes": "Default bottom."
+    },
+    {
+      "name": "PopoverContent sideOffset",
+      "kind": "number",
+      "notes": "Default defaultSideOffset."
+    },
+    {
+      "name": "PopoverContent style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "PopoverHeader children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "PopoverHeader style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "PopoverTitle children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "PopoverTitle style",
+      "kind": "StyleProp<TextStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "PopoverDescription children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "PopoverDescription style",
+      "kind": "StyleProp<TextStyle>",
+      "notes": "Extra layout on the root."
+    }
+  ]
 }

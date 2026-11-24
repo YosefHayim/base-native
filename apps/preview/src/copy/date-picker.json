@@ -13,5 +13,25 @@
     "lastThirtyDays": "Last 30 days",
     "presetCaption": "Chosen preset",
     "noPreset": "None"
-  }
+  },
+  "installCommand": "npx base-native add date-picker",
+  "manualImport": "import { DatePicker } from 'base-native/date-picker'",
+  "codeSample": "import { DatePicker } from 'base-native/date-picker'\n\nexport function DatePickerSample() {\n  return (\n    <DatePicker\n      labels={{\n        openCalendar: \"Label\",\n        placeholder: \"Type here\",\n        timeLabel: \"Label\",\n        startCaption: \"Label\",\n        endCaption: \"Label\",\n        emptyDay: \"Label\",\n        today: \"Label\",\n        lastSevenDays: \"Label\",\n        lastThirtyDays: \"Label\",\n        presetCaption: \"Label\",\n        noPreset: \"Label\"\n      }}\n      layout=\"single\"\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "labels",
+      "kind": "DatePickerLabels",
+      "notes": "Required."
+    },
+    {
+      "name": "layout",
+      "kind": "single | dateTime | rangePresets | calendar | calendarCard | range",
+      "notes": "Required."
+    },
+    {
+      "name": "entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    }
+  ]
 }

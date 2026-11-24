@@ -7,5 +7,40 @@
   "earlier": "Go back",
   "review": "Read it",
   "actionsCaption": "On a page",
-  "cardCaption": "Inside a card"
+  "cardCaption": "Inside a card",
+  "installCommand": "npx base-native add section-footer",
+  "manualImport": "import { SectionFooter } from 'base-native/section-footer'",
+  "codeSample": "import { SectionFooter } from 'base-native/section-footer'\n\nexport function SectionFooterSample() {\n  return <SectionFooter.Root>Label</SectionFooter.Root>\n}",
+  "api": [
+    {
+      "name": "Root children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "Root isCard",
+      "kind": "boolean",
+      "notes": "Default false."
+    },
+    {
+      "name": "Root style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "Root entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    },
+    {
+      "name": "Actions children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "Actions style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    }
+  ]
 }

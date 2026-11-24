@@ -9,5 +9,60 @@
   "homeNote": "On the way home",
   "searchLabel": "Find a page",
   "searchPlaceholder": "Page name",
-  "searchButton": "Search"
+  "searchButton": "Search",
+  "installCommand": "npx base-native add not-found",
+  "manualImport": "import { NotFound } from 'base-native/not-found'",
+  "codeSample": "import { NotFound } from 'base-native/not-found'\n\nexport function NotFoundSample() {\n  return (\n    <NotFound\n      kind=\"missing\"\n      code=\"Label\"\n      message=\"Message\"\n      homeLabel=\"Label\"\n      homeNote=\"Label\"\n      supportLabel=\"Label\"\n      searchLabel=\"Label\"\n      searchPlaceholder=\"Label\"\n      searchButtonLabel=\"Label\"\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "kind",
+      "kind": "missing | twoActions | maintenance | search",
+      "notes": "Required."
+    },
+    {
+      "name": "code",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "message",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "homeLabel",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "homeNote",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "supportLabel",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "searchLabel",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "searchPlaceholder",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "searchButtonLabel",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    }
+  ]
 }

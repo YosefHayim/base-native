@@ -3,5 +3,100 @@
   "description": "One choice stays pressed. Press the pressed choice again to clear it.",
   "left": "Left",
   "center": "Center",
-  "right": "Right"
+  "right": "Right",
+  "installCommand": "npx base-native add toggle-group",
+  "manualImport": "import { ToggleGroup } from 'base-native/toggle-group'",
+  "codeSample": "import { ToggleGroup } from 'base-native/toggle-group'\n\nexport function ToggleGroupSample() {\n  return <ToggleGroup type=\"single\">Label</ToggleGroup>\n}",
+  "api": [
+    {
+      "name": "ToggleGroup children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "ToggleGroup disabled",
+      "kind": "boolean",
+      "notes": "Optional."
+    },
+    {
+      "name": "ToggleGroup orientation",
+      "kind": "horizontal | vertical",
+      "notes": "Default horizontal."
+    },
+    {
+      "name": "ToggleGroup size",
+      "kind": "default | sm | lg",
+      "notes": "Default default."
+    },
+    {
+      "name": "ToggleGroup spacing",
+      "kind": "number",
+      "notes": "Default JOINED_SPACING."
+    },
+    {
+      "name": "ToggleGroup style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "ToggleGroup variant",
+      "kind": "default | outline",
+      "notes": "Default default."
+    },
+    {
+      "name": "ToggleGroup entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    },
+    {
+      "name": "ToggleGroup defaultValue",
+      "kind": "string",
+      "notes": "Optional."
+    },
+    {
+      "name": "ToggleGroup onValueChange",
+      "kind": "(selected: string) => void",
+      "notes": "Called when it is used."
+    },
+    {
+      "name": "ToggleGroup type",
+      "kind": "single",
+      "notes": "Required."
+    },
+    {
+      "name": "ToggleGroup value",
+      "kind": "string",
+      "notes": "Optional."
+    },
+    {
+      "name": "ToggleGroupItem children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "ToggleGroupItem disabled",
+      "kind": "boolean",
+      "notes": "Default false."
+    },
+    {
+      "name": "ToggleGroupItem size",
+      "kind": "default | sm | lg",
+      "notes": "Optional."
+    },
+    {
+      "name": "ToggleGroupItem style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "ToggleGroupItem value",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "ToggleGroupItem variant",
+      "kind": "default | outline",
+      "notes": "Optional."
+    }
+  ]
 }

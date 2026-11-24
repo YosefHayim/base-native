@@ -2,5 +2,65 @@
   "title": "Collapsible",
   "description": "A trigger that shows or hides the block under it. It starts closed until the trigger is pressed.",
   "trigger": "Toggle the note",
-  "line": "This line stays hidden until the trigger opens it."
+  "line": "This line stays hidden until the trigger opens it.",
+  "installCommand": "npx base-native add collapsible",
+  "manualImport": "import { Collapsible } from 'base-native/collapsible'",
+  "codeSample": "import { Collapsible } from 'base-native/collapsible'\n\nexport function CollapsibleSample() {\n  return <Collapsible>Label</Collapsible>\n}",
+  "api": [
+    {
+      "name": "Collapsible open",
+      "kind": "boolean",
+      "notes": "Optional."
+    },
+    {
+      "name": "Collapsible defaultOpen",
+      "kind": "boolean",
+      "notes": "Default false."
+    },
+    {
+      "name": "Collapsible onOpenChange",
+      "kind": "(open: boolean) => void",
+      "notes": "Called when it is used."
+    },
+    {
+      "name": "Collapsible disabled",
+      "kind": "boolean",
+      "notes": "Default false."
+    },
+    {
+      "name": "Collapsible children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "Collapsible style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "Collapsible entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    },
+    {
+      "name": "CollapsibleTrigger children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "CollapsibleTrigger style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "CollapsibleContent children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "CollapsibleContent style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    }
+  ]
 }

@@ -10,5 +10,45 @@
   "brand": "Brand",
   "color": "Color",
   "gray": "Gray",
-  "iconOnly": "Icon only"
+  "iconOnly": "Icon only",
+  "installCommand": "npx base-native add social-button",
+  "manualImport": "import { SocialButton } from 'base-native/social-button'",
+  "codeSample": "import { SocialButton } from 'base-native/social-button'\n\nexport function SocialButtonSample() {\n  return <SocialButton platform=\"google\" />\n}",
+  "api": [
+    {
+      "name": "platform",
+      "kind": "google | facebook | apple | twitter | figma | dribble",
+      "notes": "Required."
+    },
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "Optional."
+    },
+    {
+      "name": "tone",
+      "kind": "brand | color | gray",
+      "notes": "Default brand."
+    },
+    {
+      "name": "size",
+      "kind": "m | l",
+      "notes": "Default l."
+    },
+    {
+      "name": "isDisabled",
+      "kind": "boolean",
+      "notes": "Default false."
+    },
+    {
+      "name": "onPress",
+      "kind": "() => void",
+      "notes": "Called when it is used."
+    },
+    {
+      "name": "entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    }
+  ]
 }

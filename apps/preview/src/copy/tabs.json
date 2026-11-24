@@ -17,5 +17,95 @@
   "account": "Account",
   "password": "Password",
   "accountPanel": "Make changes to your account here.",
-  "passwordPanel": "Change your password here."
+  "passwordPanel": "Change your password here.",
+  "installCommand": "npx base-native add tabs",
+  "manualImport": "import { Tabs } from 'base-native/tabs'",
+  "codeSample": "import { Tabs } from 'base-native/tabs'\n\nexport function TabsSample() {\n  return <Tabs>Label</Tabs>\n}",
+  "api": [
+    {
+      "name": "Tabs children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "Tabs style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "Tabs value",
+      "kind": "string",
+      "notes": "Optional."
+    },
+    {
+      "name": "Tabs defaultValue",
+      "kind": "string",
+      "notes": "Optional."
+    },
+    {
+      "name": "Tabs onValueChange",
+      "kind": "(selected: string) => void",
+      "notes": "Called when it is used."
+    },
+    {
+      "name": "Tabs orientation",
+      "kind": "horizontal | vertical",
+      "notes": "Default horizontal."
+    },
+    {
+      "name": "Tabs entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    },
+    {
+      "name": "TabsList children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "TabsList style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "TabsList variant",
+      "kind": "default | line | brand | gray | border | minimal | underline",
+      "notes": "Default default."
+    },
+    {
+      "name": "TabsTrigger value",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "TabsTrigger children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "TabsTrigger style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "TabsTrigger disabled",
+      "kind": "boolean",
+      "notes": "Optional."
+    },
+    {
+      "name": "TabsContent value",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "TabsContent children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "TabsContent style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    }
+  ]
 }

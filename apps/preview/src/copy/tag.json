@@ -3,5 +3,25 @@
   "description": "A label you can dismiss.",
   "design": "Design",
   "research": "Research",
-  "plain": "Pinned"
+  "plain": "Pinned",
+  "installCommand": "npx base-native add tag",
+  "manualImport": "import { Tag } from 'base-native/tag'",
+  "codeSample": "import { Tag } from 'base-native/tag'\n\nexport function TagSample() {\n  return <Tag label=\"Name\" />\n}",
+  "api": [
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "onClose",
+      "kind": "() => void",
+      "notes": "Called when it is used."
+    },
+    {
+      "name": "entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    }
+  ]
 }

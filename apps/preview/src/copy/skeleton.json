@@ -1,5 +1,25 @@
 {
   "title": "Skeleton",
   "description": "A pulsing placeholder shown while content is still loading.",
-  "placeholder": "Placeholder"
+  "placeholder": "Placeholder",
+  "installCommand": "npx base-native add skeleton",
+  "manualImport": "import { Skeleton } from 'base-native/skeleton'",
+  "codeSample": "import { Skeleton } from 'base-native/skeleton'\n\nexport function SkeletonSample() {\n  return <Skeleton>Label</Skeleton>\n}",
+  "api": [
+    {
+      "name": "children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    }
+  ]
 }

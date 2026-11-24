@@ -10,5 +10,230 @@
   "emailLink": "Email link",
   "view": "View",
   "compact": "Compact",
-  "comfortable": "Comfortable"
+  "comfortable": "Comfortable",
+  "installCommand": "npx base-native add menubar",
+  "manualImport": "import { Menubar } from 'base-native/menubar'",
+  "codeSample": "import { Menubar } from 'base-native/menubar'\n\nexport function MenubarSample() {\n  return <Menubar>Label</Menubar>\n}",
+  "api": [
+    {
+      "name": "Menubar children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "Menubar style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "Menubar entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    },
+    {
+      "name": "MenubarPortal children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "MenubarMenu children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "MenubarMenu style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "MenubarTrigger children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "MenubarTrigger style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "MenubarContent children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "MenubarContent align",
+      "kind": "start | center | end",
+      "notes": "Default start."
+    },
+    {
+      "name": "MenubarContent alignOffset",
+      "kind": "number",
+      "notes": "Default contentAlignOffset."
+    },
+    {
+      "name": "MenubarContent sideOffset",
+      "kind": "number",
+      "notes": "Default contentSideOffset."
+    },
+    {
+      "name": "MenubarContent style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "MenubarGroup children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "MenubarGroup style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "MenubarSeparator style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "MenubarLabel children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "MenubarLabel inset",
+      "kind": "boolean",
+      "notes": "Default false."
+    },
+    {
+      "name": "MenubarLabel style",
+      "kind": "StyleProp<TextStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "MenubarItem children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "MenubarItem inset",
+      "kind": "boolean",
+      "notes": "Default false."
+    },
+    {
+      "name": "MenubarItem variant",
+      "kind": "default | destructive",
+      "notes": "Default default."
+    },
+    {
+      "name": "MenubarItem onSelect",
+      "kind": "() => void",
+      "notes": "Called when it is used."
+    },
+    {
+      "name": "MenubarItem style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "MenubarShortcut children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "MenubarShortcut style",
+      "kind": "StyleProp<TextStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "MenubarCheckboxItem children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "MenubarCheckboxItem checked",
+      "kind": "MenuChecked",
+      "notes": "Required."
+    },
+    {
+      "name": "MenubarCheckboxItem onCheckedChange",
+      "kind": "(next: boolean) => void",
+      "notes": "Called when it is used."
+    },
+    {
+      "name": "MenubarCheckboxItem style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "MenubarRadioGroup children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "MenubarRadioGroup value",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "MenubarRadioGroup onValueChange",
+      "kind": "(picked: string) => void",
+      "notes": "Called when it is used."
+    },
+    {
+      "name": "MenubarRadioGroup style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "MenubarRadioItem children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "MenubarRadioItem value",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "MenubarRadioItem style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "MenubarSub children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "MenubarSub style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "MenubarSubTrigger children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "MenubarSubTrigger inset",
+      "kind": "boolean",
+      "notes": "Default false."
+    },
+    {
+      "name": "MenubarSubTrigger style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "MenubarSubContent children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "MenubarSubContent style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    }
+  ]
 }

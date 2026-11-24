@@ -50,17 +50,229 @@
   "integrationsTitle": "Connections",
   "integrationsNote": "Tools linked to this workspace.",
   "members": [
-    { "id": "mina", "name": "Mina North", "role": "Owner" },
-    { "id": "leo", "name": "Leo Park", "role": "Editor" },
-    { "id": "nora", "name": "Nora Hale", "role": "Viewer" }
+    {
+      "id": "mina",
+      "name": "Mina North",
+      "role": "Owner"
+    },
+    {
+      "id": "leo",
+      "name": "Leo Park",
+      "role": "Editor"
+    },
+    {
+      "id": "nora",
+      "name": "Nora Hale",
+      "role": "Viewer"
+    }
   ],
   "notices": [
-    { "id": "comments", "label": "Comments on your work", "isOn": true },
-    { "id": "mentions", "label": "When someone mentions you", "isOn": true },
-    { "id": "digest", "label": "A weekly digest", "isOn": false }
+    {
+      "id": "comments",
+      "label": "Comments on your work",
+      "isOn": true
+    },
+    {
+      "id": "mentions",
+      "label": "When someone mentions you",
+      "isOn": true
+    },
+    {
+      "id": "digest",
+      "label": "A weekly digest",
+      "isOn": false
+    }
   ],
   "connections": [
-    { "id": "mail", "name": "Mail drop", "status": "Connected" },
-    { "id": "calendar", "name": "Desk calendar", "status": "Not connected" }
+    {
+      "id": "mail",
+      "name": "Mail drop",
+      "status": "Connected"
+    },
+    {
+      "id": "calendar",
+      "name": "Desk calendar",
+      "status": "Not connected"
+    }
+  ],
+  "installCommand": "npx base-native add settings-02",
+  "manualImport": "import { SettingsScreen } from 'base-native/settings-02'",
+  "codeSample": "import { SettingsScreen } from 'base-native/settings-02'\n\nexport function SettingsScreenSample() {\n  return (\n    <SettingsScreen\n      closeMenuLabel=\"Label\"\n      companyLabel=\"Label\"\n      companyPlaceholder=\"Label\"\n      companyText=\"Label\"\n      connections={[{\n          id: \"Label\",\n          name: \"Label\",\n          status: \"Label\"\n        }]}\n      currentCaption=\"Label\"\n      currentPasswordLabel=\"Label\"\n      currentPasswordPlaceholder=\"Label\"\n      darkChoice=\"Label\"\n      emailLabel=\"Label\"\n      emailPlaceholder=\"Label\"\n      emailText=\"Label\"\n      lightChoice=\"Label\"\n      links={[{ name: \"Label\", sublinks: [\"Label\"] }]}\n      memberHeading=\"Label\"\n      members={[{\n          id: \"Label\",\n          name: \"Label\",\n          role: \"Label\"\n        }]}\n      menuLabel=\"Label\"\n      nameLabel=\"Label\"\n      namePlaceholder=\"Label\"\n      nameText=\"Label\"\n      nextPasswordLabel=\"Label\"\n      nextPasswordPlaceholder=\"Label\"\n      notices={[{\n          id: \"Label\",\n          label: \"Name\",\n          isOn: true\n        }]}\n      page=\"profile\"\n      pageNote=\"Label\"\n      pageTitle=\"Label\"\n      planName=\"Label\"\n      planPrice=\"Label\"\n      primaryAction=\"Label\"\n      productName=\"Label\"\n      roleHeading=\"Label\"\n      saveLabel=\"Label\"\n      savedLine=\"Label\"\n      secondaryAction=\"Label\"\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "closeMenuLabel",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "companyLabel",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "companyPlaceholder",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "companyText",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "connections",
+      "kind": "readonly SettingsConnection[]",
+      "notes": "Required."
+    },
+    {
+      "name": "currentCaption",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "currentPasswordLabel",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "currentPasswordPlaceholder",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "darkChoice",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "emailLabel",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "emailPlaceholder",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "emailText",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "lightChoice",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "links",
+      "kind": "readonly SettingsLink[]",
+      "notes": "Required."
+    },
+    {
+      "name": "memberHeading",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "members",
+      "kind": "readonly SettingsMember[]",
+      "notes": "Required."
+    },
+    {
+      "name": "menuLabel",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "nameLabel",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "namePlaceholder",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "nameText",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "nextPasswordLabel",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "nextPasswordPlaceholder",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "notices",
+      "kind": "readonly SettingsNotice[]",
+      "notes": "Required."
+    },
+    {
+      "name": "page",
+      "kind": "SettingsPageKind",
+      "notes": "Required."
+    },
+    {
+      "name": "pageNote",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "pageTitle",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "planName",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "planPrice",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "primaryAction",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "productName",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "roleHeading",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "saveLabel",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "savedLine",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "secondaryAction",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    }
   ]
 }

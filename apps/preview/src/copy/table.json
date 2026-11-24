@@ -44,5 +44,120 @@
   "failedLine": "The roster did not load.",
   "refresh": "Refresh",
   "inviteAction": "Invite someone",
-  "inviteConfirmation": "The invite is ready to send."
+  "inviteConfirmation": "The invite is ready to send.",
+  "installCommand": "npx base-native add table",
+  "manualImport": "import { Table } from 'base-native/table'",
+  "codeSample": "import { Table } from 'base-native/table'\n\nexport function TableSample() {\n  return <Table>Label</Table>\n}",
+  "api": [
+    {
+      "name": "Table children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "Table style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "Table size",
+      "kind": "default | small",
+      "notes": "Default default."
+    },
+    {
+      "name": "Table look",
+      "kind": "plain | divided | striped",
+      "notes": "Default plain."
+    },
+    {
+      "name": "Table entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    },
+    {
+      "name": "TableHeader children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "TableHeader style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "TableBody children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "TableBody style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "TableFooter children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "TableFooter style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "TableRow children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "TableRow style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "TableRow selected",
+      "kind": "boolean",
+      "notes": "Default false."
+    },
+    {
+      "name": "TableRow place",
+      "kind": "number",
+      "notes": "Optional."
+    },
+    {
+      "name": "TableRow isLast",
+      "kind": "boolean",
+      "notes": "Default false."
+    },
+    {
+      "name": "TableHead children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "TableHead style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "TableCell children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "TableCell style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "TableCaption children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "TableCaption style",
+      "kind": "StyleProp<TextStyle>",
+      "notes": "Extra layout on the root."
+    }
+  ]
 }

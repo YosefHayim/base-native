@@ -14,5 +14,75 @@
   "thirdPersonName": "Priya Shah",
   "thirdAction": "sent the brief to review",
   "thirdTimeLabel": "Yesterday",
-  "thirdMessage": "Review stays open until Friday."
+  "thirdMessage": "Review stays open until Friday.",
+  "installCommand": "npx base-native add activity-feed",
+  "manualImport": "import { ActivityFeed } from 'base-native/activity-feed'",
+  "codeSample": "import { ActivityFeed } from 'base-native/activity-feed'\n\nexport function ActivityFeedSample() {\n  return <ActivityFeed layout=\"divided\">Label</ActivityFeed>\n}",
+  "api": [
+    {
+      "name": "ActivityFeedItem personName",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "ActivityFeedItem action",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "ActivityFeedItem timeLabel",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "ActivityFeedItem unreadLabel",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "ActivityFeedItem message",
+      "kind": "string | null",
+      "notes": "Default null."
+    },
+    {
+      "name": "ActivityFeedItem fileName",
+      "kind": "string | null",
+      "notes": "Default null."
+    },
+    {
+      "name": "ActivityFeedItem fileKind",
+      "kind": "string",
+      "notes": "Default document."
+    },
+    {
+      "name": "ActivityFeedItem isUnread",
+      "kind": "boolean",
+      "notes": "Default false."
+    },
+    {
+      "name": "ActivityFeedItem isConnectorShown",
+      "kind": "boolean",
+      "notes": "Default false."
+    },
+    {
+      "name": "ActivityFeed children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "ActivityFeed layout",
+      "kind": "divided | connected | spaced",
+      "notes": "Required."
+    },
+    {
+      "name": "ActivityFeed style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "ActivityFeed entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    }
+  ]
 }

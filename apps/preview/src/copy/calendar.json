@@ -3,5 +3,100 @@
   "description": "A month of days. Pick one to highlight it. The arrows move to the previous and next month.",
   "today": "Today",
   "todayChosen": "Today was chosen.",
-  "bothEndsChosen": "Both ends were chosen."
+  "bothEndsChosen": "Both ends were chosen.",
+  "installCommand": "npx base-native add calendar",
+  "manualImport": "import { Calendar } from 'base-native/calendar'",
+  "codeSample": "import { Calendar } from 'base-native/calendar'\n\nexport function CalendarSample() {\n  return <Calendar />\n}",
+  "api": [
+    {
+      "name": "CalendarDayButton day",
+      "kind": "Date",
+      "notes": "Required."
+    },
+    {
+      "name": "CalendarDayButton isSelected",
+      "kind": "boolean",
+      "notes": "Default false."
+    },
+    {
+      "name": "CalendarDayButton isToday",
+      "kind": "boolean",
+      "notes": "Default false."
+    },
+    {
+      "name": "CalendarDayButton isOutside",
+      "kind": "boolean",
+      "notes": "Default false."
+    },
+    {
+      "name": "CalendarDayButton isRangeStart",
+      "kind": "boolean",
+      "notes": "Default false."
+    },
+    {
+      "name": "CalendarDayButton isRangeEnd",
+      "kind": "boolean",
+      "notes": "Default false."
+    },
+    {
+      "name": "CalendarDayButton isRangeMiddle",
+      "kind": "boolean",
+      "notes": "Default false."
+    },
+    {
+      "name": "CalendarDayButton onPress",
+      "kind": "() => void",
+      "notes": "Called when it is used."
+    },
+    {
+      "name": "CalendarDayButton style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "Calendar showOutsideDays",
+      "kind": "boolean",
+      "notes": "Optional."
+    },
+    {
+      "name": "Calendar captionLayout",
+      "kind": "label | dropdown",
+      "notes": "Optional."
+    },
+    {
+      "name": "Calendar buttonVariant",
+      "kind": "ghost | default",
+      "notes": "Optional."
+    },
+    {
+      "name": "Calendar showToday",
+      "kind": "boolean",
+      "notes": "Optional."
+    },
+    {
+      "name": "Calendar style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "Calendar entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    },
+    {
+      "name": "Calendar mode",
+      "kind": "single",
+      "notes": "Optional."
+    },
+    {
+      "name": "Calendar selected",
+      "kind": "Date | null",
+      "notes": "Optional."
+    },
+    {
+      "name": "Calendar onSelect",
+      "kind": "(day: Date) => void",
+      "notes": "Called when it is used."
+    }
+  ]
 }

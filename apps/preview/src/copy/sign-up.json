@@ -38,5 +38,25 @@
   "accountStep": "Your details",
   "passwordStep": "Password",
   "workspaceStep": "The desk",
-  "currentStepLabel": "Where you are"
+  "currentStepLabel": "Where you are",
+  "installCommand": "npx base-native add sign-up",
+  "manualImport": "import { SignUp } from 'base-native/sign-up'",
+  "codeSample": "import { SignUp } from 'base-native/sign-up'\n\nexport function SignUpSample() {\n  return (\n    <SignUp\n      layout=\"simple\"\n      words={{\n        accountStep: \"Label\",\n        appCaption: \"Label\",\n        appleLabel: \"Label\",\n        chooseStepCaption: \"Label\",\n        closeMenu: \"Label\",\n        confirmPasswordLabel: \"Label\",\n        confirmPasswordPlaceholder: \"Label\",\n        confirmation: \"Label\",\n        createLabel: \"Label\",\n        currentCaption: \"Label\",\n        currentStepLabel: \"Label\",\n        desk: \"Label\",\n        emailLabel: \"Label\",\n        emailPlaceholder: \"Label\",\n        googleLabel: \"Label\",\n        heading: \"Label\",\n        imageCaption: \"Label\",\n        invite: \"Label\",\n        lead: \"Label\",\n        menu: \"Label\",\n        mockupCaption: \"Label\",\n        nameLabel: \"Label\",\n        namePlaceholder: \"Label\",\n        nextLabel: \"Label\",\n        openDesk: \"Label\",\n        passwordLabel: \"Label\",\n        passwordPlaceholder: \"Label\",\n        passwordStep: \"Label\",\n        passwordStepCaption: \"Label\",\n        people: \"Label\",\n        plans: \"Label\",\n        productName: \"Label\",\n        quote: \"Label\",\n        quoteName: \"Label\",\n        quoteRole: \"Label\",\n        workspaceStep: \"Label\"\n      }}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "layout",
+      "kind": "SignUpLayout",
+      "notes": "Required."
+    },
+    {
+      "name": "words",
+      "kind": "SignUpWords",
+      "notes": "Required."
+    },
+    {
+      "name": "entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    }
+  ]
 }

@@ -4,5 +4,30 @@
   "small": "Small",
   "extraLarge": "Extra large",
   "withLabel": "With a label",
-  "loadingLabel": "Loading"
+  "loadingLabel": "Loading",
+  "installCommand": "npx base-native add spinner",
+  "manualImport": "import { Spinner } from 'base-native/spinner'",
+  "codeSample": "import { Spinner } from 'base-native/spinner'\n\nexport function SpinnerSample() {\n  return <Spinner />\n}",
+  "api": [
+    {
+      "name": "size",
+      "kind": "sm | default | lg | xl",
+      "notes": "Default default."
+    },
+    {
+      "name": "label",
+      "kind": "string | null",
+      "notes": "Default null."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    }
+  ]
 }

@@ -5,5 +5,255 @@
   "accountLabel": "My account",
   "profile": "Profile",
   "logOut": "Log out",
-  "showStatus": "Show status bar"
+  "showStatus": "Show status bar",
+  "installCommand": "npx base-native add dropdown-menu",
+  "manualImport": "import { DropdownMenu } from 'base-native/dropdown-menu'",
+  "codeSample": "import { DropdownMenu } from 'base-native/dropdown-menu'\n\nexport function DropdownMenuSample() {\n  return <DropdownMenu>Label</DropdownMenu>\n}",
+  "api": [
+    {
+      "name": "DropdownMenu open",
+      "kind": "boolean",
+      "notes": "Optional."
+    },
+    {
+      "name": "DropdownMenu defaultOpen",
+      "kind": "boolean",
+      "notes": "Default false."
+    },
+    {
+      "name": "DropdownMenu onOpenChange",
+      "kind": "(open: boolean) => void",
+      "notes": "Called when it is used."
+    },
+    {
+      "name": "DropdownMenu children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "DropdownMenu style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "DropdownMenu entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    },
+    {
+      "name": "DropdownMenuPortal children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "DropdownMenuTrigger children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "DropdownMenuTrigger style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "DropdownMenuContent children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "DropdownMenuContent sideOffset",
+      "kind": "number",
+      "notes": "Default MENU_SIDE_OFFSET."
+    },
+    {
+      "name": "DropdownMenuContent style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "DropdownMenuGroup children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "DropdownMenuGroup style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "DropdownMenuLabel children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "DropdownMenuLabel inset",
+      "kind": "boolean",
+      "notes": "Default false."
+    },
+    {
+      "name": "DropdownMenuLabel style",
+      "kind": "StyleProp<TextStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "DropdownMenuItem children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "DropdownMenuItem inset",
+      "kind": "boolean",
+      "notes": "Default false."
+    },
+    {
+      "name": "DropdownMenuItem variant",
+      "kind": "default | destructive",
+      "notes": "Default default."
+    },
+    {
+      "name": "DropdownMenuItem disabled",
+      "kind": "boolean",
+      "notes": "Default false."
+    },
+    {
+      "name": "DropdownMenuItem onSelect",
+      "kind": "() => void",
+      "notes": "Called when it is used."
+    },
+    {
+      "name": "DropdownMenuItem style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "DropdownMenuCheckboxItem children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "DropdownMenuCheckboxItem checked",
+      "kind": "MenuChecked",
+      "notes": "Default false."
+    },
+    {
+      "name": "DropdownMenuCheckboxItem onCheckedChange",
+      "kind": "(checked: boolean) => void",
+      "notes": "Called when it is used."
+    },
+    {
+      "name": "DropdownMenuCheckboxItem disabled",
+      "kind": "boolean",
+      "notes": "Default false."
+    },
+    {
+      "name": "DropdownMenuCheckboxItem style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "DropdownMenuRadioGroup value",
+      "kind": "string",
+      "notes": "Optional."
+    },
+    {
+      "name": "DropdownMenuRadioGroup onValueChange",
+      "kind": "(selected: string) => void",
+      "notes": "Called when it is used."
+    },
+    {
+      "name": "DropdownMenuRadioGroup children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "DropdownMenuRadioGroup style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "DropdownMenuRadioItem value",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "DropdownMenuRadioItem children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "DropdownMenuRadioItem disabled",
+      "kind": "boolean",
+      "notes": "Default false."
+    },
+    {
+      "name": "DropdownMenuRadioItem style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "DropdownMenuSeparator style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "DropdownMenuShortcut children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "DropdownMenuShortcut style",
+      "kind": "StyleProp<TextStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "DropdownMenuSub open",
+      "kind": "boolean",
+      "notes": "Optional."
+    },
+    {
+      "name": "DropdownMenuSub defaultOpen",
+      "kind": "boolean",
+      "notes": "Default false."
+    },
+    {
+      "name": "DropdownMenuSub onOpenChange",
+      "kind": "(open: boolean) => void",
+      "notes": "Called when it is used."
+    },
+    {
+      "name": "DropdownMenuSub children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "DropdownMenuSub style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "DropdownMenuSubTrigger children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "DropdownMenuSubTrigger inset",
+      "kind": "boolean",
+      "notes": "Default false."
+    },
+    {
+      "name": "DropdownMenuSubTrigger style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "DropdownMenuSubContent children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "DropdownMenuSubContent style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    }
+  ]
 }

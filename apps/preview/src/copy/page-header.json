@@ -10,5 +10,55 @@
   "crumbPage": "Morning roast",
   "imageAddress": "https://interactive-examples.mdn.mozilla.net/media/cc0-images/grapefruit-slice-332-332.jpg",
   "imageLabel": "Grapefruit slice",
-  "fallbackLetters": "MR"
+  "fallbackLetters": "MR",
+  "installCommand": "npx base-native add page-header",
+  "manualImport": "import { PageHeader } from 'base-native/page-header'",
+  "codeSample": "import { PageHeader } from 'base-native/page-header'\n\nexport function PageHeaderSample() {\n  return (\n    <PageHeader\n      crumbs={[{ id: \"Label\", label: \"Name\" }]}\n      layout=\"simple\"\n      picture={{\n        fallbackLetters: \"Label\",\n        imageAddress: \"Label\",\n        imageLabel: \"Label\"\n      }}\n      primaryLabel=\"Label\"\n      secondaryLabel=\"Label\"\n      supporting=\"Label\"\n      title=\"Title\"\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "crumbs",
+      "kind": "readonly PageHeaderCrumb[]",
+      "notes": "Required."
+    },
+    {
+      "name": "layout",
+      "kind": "PageHeaderLayout",
+      "notes": "Required."
+    },
+    {
+      "name": "picture",
+      "kind": "PageHeaderPicture | null",
+      "notes": "Required."
+    },
+    {
+      "name": "primaryLabel",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "secondaryLabel",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "supporting",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "title",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    }
+  ]
 }

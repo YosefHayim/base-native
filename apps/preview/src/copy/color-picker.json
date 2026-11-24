@@ -480,5 +480,65 @@
       "lightness": 75,
       "alpha": 1
     }
+  ],
+  "installCommand": "npx base-native add color-picker",
+  "manualImport": "import { ColorPicker } from 'base-native/color-picker'",
+  "codeSample": "import { ColorPicker } from 'base-native/color-picker'\n\nexport function ColorPickerSample() {\n  return (\n    <ColorPicker\n      startingName=\"Label\"\n      swatches={[{\n          name: \"Label\",\n          hex: \"Label\",\n          red: 0,\n          green: 0,\n          blue: 0,\n          hue: 0,\n          saturation: 0,\n          lightness: 0,\n          alpha: 0\n        }]}\n    >\n      Label\n    </ColorPicker>\n  )\n}",
+  "api": [
+    {
+      "name": "ColorPicker children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "ColorPicker startingName",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "ColorPicker swatches",
+      "kind": "readonly ColorSwatch[]",
+      "notes": "Required."
+    },
+    {
+      "name": "ColorPicker entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    },
+    {
+      "name": "ColorPickerHueSlider label",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "ColorPickerAlphaSlider label",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "ColorPickerFormats labels",
+      "kind": "ColorFormatLabels",
+      "notes": "Required."
+    },
+    {
+      "name": "ColorPickerReadout label",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "ColorPickerSwatches caption",
+      "kind": "string | null",
+      "notes": "Required."
+    },
+    {
+      "name": "ColorPickerSwatches flow",
+      "kind": "grid | strip",
+      "notes": "Required."
+    },
+    {
+      "name": "ColorPickerSwatches size",
+      "kind": "small | medium",
+      "notes": "Required."
+    }
   ]
 }

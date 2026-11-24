@@ -13,5 +13,300 @@
   "firstPageCaption": "Reading page 1",
   "secondPageCaption": "Reading page 2",
   "thirdPageCaption": "Reading page 3",
-  "fourthPageCaption": "Reading page 4"
+  "fourthPageCaption": "Reading page 4",
+  "installCommand": "npx base-native add pagination",
+  "manualImport": "import { Pagination } from 'base-native/pagination'",
+  "codeSample": "import { Pagination } from 'base-native/pagination'\n\nexport function PaginationSample() {\n  return <Pagination>Label</Pagination>\n}",
+  "api": [
+    {
+      "name": "Pagination children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "Pagination style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "Pagination entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    },
+    {
+      "name": "PaginationContent children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "PaginationContent style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "PaginationItem children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "PaginationItem style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "PaginationLink children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "PaginationLink onPress",
+      "kind": "() => void",
+      "notes": "Called when it is used."
+    },
+    {
+      "name": "PaginationLink isActive",
+      "kind": "boolean",
+      "notes": "Optional."
+    },
+    {
+      "name": "PaginationLink size",
+      "kind": "icon | default",
+      "notes": "Default icon."
+    },
+    {
+      "name": "PaginationLink style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "PaginationPrevious children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "PaginationPrevious onPress",
+      "kind": "() => void",
+      "notes": "Called when it is used."
+    },
+    {
+      "name": "PaginationPrevious isActive",
+      "kind": "boolean",
+      "notes": "Optional."
+    },
+    {
+      "name": "PaginationPrevious size",
+      "kind": "icon | default",
+      "notes": "Default default."
+    },
+    {
+      "name": "PaginationPrevious style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "PaginationNext children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "PaginationNext onPress",
+      "kind": "() => void",
+      "notes": "Called when it is used."
+    },
+    {
+      "name": "PaginationNext isActive",
+      "kind": "boolean",
+      "notes": "Optional."
+    },
+    {
+      "name": "PaginationNext size",
+      "kind": "icon | default",
+      "notes": "Default default."
+    },
+    {
+      "name": "PaginationNext style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "PaginationEllipsis style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "PaginationNumbered currentLabel",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "PaginationNumbered isFramed",
+      "kind": "boolean",
+      "notes": "Required."
+    },
+    {
+      "name": "PaginationNumbered nextLabel",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "PaginationNumbered pageLabels",
+      "kind": "readonly string[]",
+      "notes": "Required."
+    },
+    {
+      "name": "PaginationNumbered previousLabel",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "PaginationNumbered showsBreak",
+      "kind": "boolean",
+      "notes": "Required."
+    },
+    {
+      "name": "PaginationNumbered style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "PaginationMinimal align",
+      "kind": "start | center | end",
+      "notes": "Required."
+    },
+    {
+      "name": "PaginationMinimal caption",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "PaginationMinimal isFramed",
+      "kind": "boolean",
+      "notes": "Required."
+    },
+    {
+      "name": "PaginationMinimal nextLabel",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "PaginationMinimal previousLabel",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "PaginationMinimal style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "PaginationButtonGroup align",
+      "kind": "start | center | end",
+      "notes": "Required."
+    },
+    {
+      "name": "PaginationButtonGroup currentLabel",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "PaginationButtonGroup nextLabel",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "PaginationButtonGroup pageLabels",
+      "kind": "readonly string[]",
+      "notes": "Required."
+    },
+    {
+      "name": "PaginationButtonGroup previousLabel",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "PaginationButtonGroup style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "PaginationAdvanced caption",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "PaginationAdvanced currentLabel",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "PaginationAdvanced isCentered",
+      "kind": "boolean",
+      "notes": "Required."
+    },
+    {
+      "name": "PaginationAdvanced nextLabel",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "PaginationAdvanced pageLabels",
+      "kind": "readonly string[]",
+      "notes": "Required."
+    },
+    {
+      "name": "PaginationAdvanced previousLabel",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "PaginationAdvanced showsBreak",
+      "kind": "boolean",
+      "notes": "Required."
+    },
+    {
+      "name": "PaginationAdvanced style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "PaginationDots currentLabel",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "PaginationDots onPickPage",
+      "kind": "(pageLabel: string) => void",
+      "notes": "Called when it is used."
+    },
+    {
+      "name": "PaginationDots pages",
+      "kind": "readonly PaginationDotPage[]",
+      "notes": "Required."
+    },
+    {
+      "name": "PaginationDots style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "PaginationLine currentLabel",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "PaginationLine onPickPage",
+      "kind": "(pageLabel: string) => void",
+      "notes": "Called when it is used."
+    },
+    {
+      "name": "PaginationLine pageLabels",
+      "kind": "readonly string[]",
+      "notes": "Required."
+    },
+    {
+      "name": "PaginationLine style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    }
+  ]
 }

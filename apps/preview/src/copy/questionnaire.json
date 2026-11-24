@@ -16,5 +16,195 @@
   "previous": "Previous",
   "skip": "Skip",
   "next": "Next",
-  "submit": "Submit"
+  "submit": "Submit",
+  "installCommand": "npx base-native add questionnaire",
+  "manualImport": "import { Questionnaire } from 'base-native/questionnaire'",
+  "codeSample": "import { Questionnaire } from 'base-native/questionnaire'\n\nexport function QuestionnaireSample() {\n  return <Questionnaire>Label</Questionnaire>\n}",
+  "api": [
+    {
+      "name": "Questionnaire children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "Questionnaire style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "QuestionnaireProgress children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "QuestionnaireProgress style",
+      "kind": "StyleProp<TextStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "QuestionnaireItem children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "QuestionnaireItem style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "QuestionnaireTitle children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "QuestionnaireTitle style",
+      "kind": "StyleProp<TextStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "QuestionnaireDescription children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "QuestionnaireDescription style",
+      "kind": "StyleProp<TextStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "QuestionnaireChoices children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "QuestionnaireChoices style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "QuestionnaireChoice children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "QuestionnaireChoice style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "QuestionnaireChoice value",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "QuestionnaireChoiceDescription children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "QuestionnaireChoiceDescription style",
+      "kind": "StyleProp<TextStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "QuestionnaireInput onChangeText",
+      "kind": "(typed: string) => void",
+      "notes": "Called when it is used."
+    },
+    {
+      "name": "QuestionnaireInput placeholder",
+      "kind": "string",
+      "notes": "Optional."
+    },
+    {
+      "name": "QuestionnaireInput style",
+      "kind": "StyleProp<TextStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "QuestionnaireInput value",
+      "kind": "string",
+      "notes": "Optional."
+    },
+    {
+      "name": "QuestionnaireError children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "QuestionnaireError style",
+      "kind": "StyleProp<TextStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "QuestionnaireActions children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "QuestionnaireActions style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "QuestionnairePrevious children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "QuestionnairePrevious onPress",
+      "kind": "() => void",
+      "notes": "Called when it is used."
+    },
+    {
+      "name": "QuestionnairePrevious style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "QuestionnaireSkip children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "QuestionnaireSkip onPress",
+      "kind": "() => void",
+      "notes": "Called when it is used."
+    },
+    {
+      "name": "QuestionnaireSkip style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "QuestionnaireNext children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "QuestionnaireNext onPress",
+      "kind": "() => void",
+      "notes": "Called when it is used."
+    },
+    {
+      "name": "QuestionnaireNext style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "QuestionnaireSubmit children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "QuestionnaireSubmit onPress",
+      "kind": "() => void",
+      "notes": "Called when it is used."
+    },
+    {
+      "name": "QuestionnaireSubmit style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    }
+  ]
 }

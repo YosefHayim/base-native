@@ -6,5 +6,85 @@
   "fallbackLetters": "CN",
   "secondLetters": "LR",
   "extraCount": "+3",
-  "badgeLetters": "ER"
+  "badgeLetters": "ER",
+  "installCommand": "npx base-native add avatar",
+  "manualImport": "import { Avatar } from 'base-native/avatar'",
+  "codeSample": "import { Avatar } from 'base-native/avatar'\n\nexport function AvatarSample() {\n  return <Avatar>Label</Avatar>\n}",
+  "api": [
+    {
+      "name": "Avatar children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "Avatar style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "Avatar size",
+      "kind": "default | sm | lg",
+      "notes": "Default default."
+    },
+    {
+      "name": "Avatar entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    },
+    {
+      "name": "AvatarImage src",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "AvatarImage alt",
+      "kind": "string",
+      "notes": "Optional."
+    },
+    {
+      "name": "AvatarImage style",
+      "kind": "StyleProp<ImageStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "AvatarFallback children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "AvatarFallback style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "AvatarBadge children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "AvatarBadge style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "AvatarGroup children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "AvatarGroup style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "AvatarGroupCount children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "AvatarGroupCount style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    }
+  ]
 }

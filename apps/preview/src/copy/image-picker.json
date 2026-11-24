@@ -18,5 +18,20 @@
     "tint": "Tint",
     "highlights": "Highlights",
     "shadows": "Shadows"
-  }
+  },
+  "installCommand": "npx base-native add image-picker",
+  "manualImport": "import { ImagePicker } from 'base-native/image-picker'",
+  "codeSample": "import { ImagePicker } from 'base-native/image-picker'\n\nexport function ImagePickerSample() {\n  return (\n    <ImagePicker\n      labels={{\n        choose: \"Label\",\n        sampleUrl: \"Label\",\n        photoLabel: \"Label\",\n        fill: \"Label\",\n        fit: \"Label\",\n        crop: \"Label\",\n        tile: \"Label\",\n        rotate: \"Label\",\n        degreeMark: \"Label\",\n        exposure: \"Label\",\n        contrast: \"Label\",\n        saturation: \"Label\",\n        temperature: \"Label\",\n        tint: \"Label\",\n        highlights: \"Label\",\n        shadows: \"Label\"\n      }}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "labels",
+      "kind": "ImagePickerLabels",
+      "notes": "Required."
+    },
+    {
+      "name": "entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    }
+  ]
 }

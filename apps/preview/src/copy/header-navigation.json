@@ -22,5 +22,55 @@
   "newNote": "New note",
   "menu": "Menu",
   "closeMenu": "Close menu",
-  "currentCaption": "Current section"
+  "currentCaption": "Current section",
+  "installCommand": "npx base-native add header-navigation",
+  "manualImport": "import { HeaderNavigation } from 'base-native/header-navigation'",
+  "codeSample": "import { HeaderNavigation } from 'base-native/header-navigation'\n\nexport function HeaderNavigationSample() {\n  return (\n    <HeaderNavigation\n      closeMenuLabel=\"Label\"\n      currentCaption=\"Label\"\n      links={[{ name: \"Label\", sublinks: [\"Label\"] }]}\n      menuLabel=\"Label\"\n      primaryAction=\"Label\"\n      productName=\"Label\"\n      secondaryAction=\"Label\"\n      tier=\"simple\"\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "closeMenuLabel",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "currentCaption",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "links",
+      "kind": "readonly HeaderNavigationLink[]",
+      "notes": "Required."
+    },
+    {
+      "name": "menuLabel",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "primaryAction",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "productName",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "secondaryAction",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "tier",
+      "kind": "simple | dualTier",
+      "notes": "Required."
+    },
+    {
+      "name": "entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    }
+  ]
 }

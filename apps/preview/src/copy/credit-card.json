@@ -4,5 +4,40 @@
   "company": "Northwind",
   "holder": "Ada Lovelace",
   "lastDigits": "4242",
-  "expiry": "08 / 28"
+  "expiry": "08 / 28",
+  "installCommand": "npx base-native add credit-card",
+  "manualImport": "import { CreditCard } from 'base-native/credit-card'",
+  "codeSample": "import { CreditCard } from 'base-native/credit-card'\n\nexport function CreditCardSample() {\n  return (\n    <CreditCard\n      company=\"Label\"\n      holder=\"Label\"\n      lastDigits=\"Label\"\n      expiry=\"Label\"\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "company",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "holder",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "lastDigits",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "expiry",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "width",
+      "kind": "number",
+      "notes": "Optional."
+    },
+    {
+      "name": "entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    }
+  ]
 }

@@ -1,5 +1,50 @@
 {
   "title": "Textarea",
   "description": "A multiline field for a longer message.",
-  "placeholder": "Type your message here."
+  "placeholder": "Type your message here.",
+  "installCommand": "npx base-native add textarea",
+  "manualImport": "import { Textarea } from 'base-native/textarea'",
+  "codeSample": "import { Textarea } from 'base-native/textarea'\n\nexport function TextareaSample() {\n  return <Textarea />\n}",
+  "api": [
+    {
+      "name": "value",
+      "kind": "string",
+      "notes": "Optional."
+    },
+    {
+      "name": "defaultValue",
+      "kind": "string",
+      "notes": "Optional."
+    },
+    {
+      "name": "onChangeText",
+      "kind": "(typedText: string) => void",
+      "notes": "Called when it is used."
+    },
+    {
+      "name": "placeholder",
+      "kind": "string",
+      "notes": "Optional."
+    },
+    {
+      "name": "disabled",
+      "kind": "boolean",
+      "notes": "Default false."
+    },
+    {
+      "name": "invalid",
+      "kind": "boolean",
+      "notes": "Default false."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<TextStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    }
+  ]
 }

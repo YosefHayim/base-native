@@ -3,5 +3,85 @@
   "description": "Opens a card beside a name after a hover, or after a press on a phone.",
   "name": "Ada Lovelace",
   "firstLine": "Mathematician and writer.",
-  "secondLine": "Noted the first algorithm meant for a machine."
+  "secondLine": "Noted the first algorithm meant for a machine.",
+  "installCommand": "npx base-native add hover-card",
+  "manualImport": "import { HoverCard } from 'base-native/hover-card'",
+  "codeSample": "import { HoverCard } from 'base-native/hover-card'\n\nexport function HoverCardSample() {\n  return <HoverCard>Label</HoverCard>\n}",
+  "api": [
+    {
+      "name": "HoverCard open",
+      "kind": "boolean",
+      "notes": "Optional."
+    },
+    {
+      "name": "HoverCard defaultOpen",
+      "kind": "boolean",
+      "notes": "Default false."
+    },
+    {
+      "name": "HoverCard onOpenChange",
+      "kind": "(open: boolean) => void",
+      "notes": "Called when it is used."
+    },
+    {
+      "name": "HoverCard openDelay",
+      "kind": "number",
+      "notes": "Default openDelayMilliseconds."
+    },
+    {
+      "name": "HoverCard closeDelay",
+      "kind": "number",
+      "notes": "Default closeDelayMilliseconds."
+    },
+    {
+      "name": "HoverCard children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "HoverCard style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "HoverCard entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    },
+    {
+      "name": "HoverCardTrigger children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "HoverCardTrigger style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "HoverCardContent children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "HoverCardContent align",
+      "kind": "center | start | end",
+      "notes": "Default center."
+    },
+    {
+      "name": "HoverCardContent side",
+      "kind": "top | right | bottom | left",
+      "notes": "Default bottom."
+    },
+    {
+      "name": "HoverCardContent sideOffset",
+      "kind": "number",
+      "notes": "Default sideOffsetGap."
+    },
+    {
+      "name": "HoverCardContent style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    }
+  ]
 }

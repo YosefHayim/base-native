@@ -33,5 +33,120 @@
   "avatarMessage": "Replied to your note.",
   "action": "Undo",
   "secondAction": "Dismiss",
-  "closeLabel": "Close"
+  "closeLabel": "Close",
+  "installCommand": "npx base-native add toast",
+  "manualImport": "import { Toast } from 'base-native/toast'",
+  "codeSample": "import { Toast } from 'base-native/toast'\n\nexport function ToastSample() {\n  return <Toast>Label</Toast>\n}",
+  "api": [
+    {
+      "name": "ToastProvider children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "ToastProvider style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "ToastViewport children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "ToastViewport style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "Toast children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "Toast style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "Toast toastId",
+      "kind": "string",
+      "notes": "Optional."
+    },
+    {
+      "name": "Toast variant",
+      "kind": "default | gray | brand | destructive | warning | success",
+      "notes": "Default default."
+    },
+    {
+      "name": "Toast progressPortion",
+      "kind": "number | null",
+      "notes": "Default null."
+    },
+    {
+      "name": "Toast progressLabel",
+      "kind": "string | null",
+      "notes": "Default null."
+    },
+    {
+      "name": "ToastTitle children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "ToastTitle style",
+      "kind": "StyleProp<TextStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "ToastDescription children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "ToastDescription style",
+      "kind": "StyleProp<TextStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "ToastClose style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "ToastClose onPress",
+      "kind": "() => void",
+      "notes": "Called when it is used."
+    },
+    {
+      "name": "ToastClose label",
+      "kind": "string",
+      "notes": "Optional."
+    },
+    {
+      "name": "ToastAction children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "ToastAction onPress",
+      "kind": "() => void",
+      "notes": "Called when it is used."
+    },
+    {
+      "name": "ToastAction style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "Toaster style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "Toaster entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    }
+  ]
 }

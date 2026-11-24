@@ -7,5 +7,105 @@
   "components": "Components",
   "introduction": "Introduction",
   "installation": "Installation",
-  "alert": "Alert"
+  "alert": "Alert",
+  "installCommand": "npx base-native add navigation-menu",
+  "manualImport": "import { NavigationMenu } from 'base-native/navigation-menu'",
+  "codeSample": "import { NavigationMenu } from 'base-native/navigation-menu'\n\nexport function NavigationMenuSample() {\n  return <NavigationMenu>Label</NavigationMenu>\n}",
+  "api": [
+    {
+      "name": "NavigationMenu children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "NavigationMenu viewport",
+      "kind": "boolean",
+      "notes": "Default true."
+    },
+    {
+      "name": "NavigationMenu style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "NavigationMenu entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    },
+    {
+      "name": "NavigationMenuList children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "NavigationMenuList style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "NavigationMenuItem children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "NavigationMenuItem value",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "NavigationMenuItem style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "NavigationMenuTrigger children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "NavigationMenuTrigger style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "NavigationMenuContent children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "NavigationMenuContent style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "NavigationMenuLink children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "NavigationMenuLink active",
+      "kind": "boolean",
+      "notes": "Default false."
+    },
+    {
+      "name": "NavigationMenuLink style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "NavigationMenuIndicator style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "NavigationMenuViewport children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "NavigationMenuViewport style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    }
+  ]
 }

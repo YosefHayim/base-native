@@ -2,5 +2,25 @@
   "title": "QR code",
   "description": "A scannable code in four sizes.",
   "sample": "https://example.com",
-  "hello": "Hello"
+  "hello": "Hello",
+  "installCommand": "npx base-native add qr-code",
+  "manualImport": "import { QrCode } from 'base-native/qr-code'",
+  "codeSample": "import { QrCode } from 'base-native/qr-code'\n\nexport function QrCodeSample() {\n  return <QrCode text=\"Label\" />\n}",
+  "api": [
+    {
+      "name": "text",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "size",
+      "kind": "s | m | l | xl",
+      "notes": "Default m."
+    },
+    {
+      "name": "entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    }
+  ]
 }

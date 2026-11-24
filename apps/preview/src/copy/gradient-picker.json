@@ -7,5 +7,25 @@
   "radial": "Radial",
   "stopCountLabel": "Stop count",
   "stopsHeading": "Stops",
-  "colors": ["#12355B", "#F2A541", "#D64545", "#3D8B7A"]
+  "colors": ["#12355B", "#F2A541", "#D64545", "#3D8B7A"],
+  "installCommand": "npx base-native add gradient-picker",
+  "manualImport": "import { GradientPicker } from 'base-native/gradient-picker'",
+  "codeSample": "import { GradientPicker } from 'base-native/gradient-picker'\n\nexport function GradientPickerSample() {\n  return (\n    <GradientPicker\n      copy={{\n        addStop: \"Label\",\n        colors: [\"Label\"],\n        linear: \"Label\",\n        radial: \"Label\",\n        removeStop: \"Label\",\n        stopCountLabel: \"Label\",\n        stopsHeading: \"Label\"\n      }}\n      startingKind=\"linear\"\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "copy",
+      "kind": "GradientPickerCopy",
+      "notes": "Required."
+    },
+    {
+      "name": "startingKind",
+      "kind": "linear | radial",
+      "notes": "Required."
+    },
+    {
+      "name": "entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    }
+  ]
 }

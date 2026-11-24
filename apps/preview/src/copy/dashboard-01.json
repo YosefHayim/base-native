@@ -11,28 +11,82 @@
   "signupsSeries": "New members",
   "ordersSeries": "Orders",
   "visitReadings": [
-    { "label": "Jan", "amount": 42 },
-    { "label": "Feb", "amount": 58 },
-    { "label": "Mar", "amount": 51 },
-    { "label": "Apr", "amount": 76 },
-    { "label": "May", "amount": 69 },
-    { "label": "Jun", "amount": 88 }
+    {
+      "label": "Jan",
+      "amount": 42
+    },
+    {
+      "label": "Feb",
+      "amount": 58
+    },
+    {
+      "label": "Mar",
+      "amount": 51
+    },
+    {
+      "label": "Apr",
+      "amount": 76
+    },
+    {
+      "label": "May",
+      "amount": 69
+    },
+    {
+      "label": "Jun",
+      "amount": 88
+    }
   ],
   "signupReadings": [
-    { "label": "Jan", "amount": 12 },
-    { "label": "Feb", "amount": 18 },
-    { "label": "Mar", "amount": 15 },
-    { "label": "Apr", "amount": 24 },
-    { "label": "May", "amount": 21 },
-    { "label": "Jun", "amount": 30 }
+    {
+      "label": "Jan",
+      "amount": 12
+    },
+    {
+      "label": "Feb",
+      "amount": 18
+    },
+    {
+      "label": "Mar",
+      "amount": 15
+    },
+    {
+      "label": "Apr",
+      "amount": 24
+    },
+    {
+      "label": "May",
+      "amount": 21
+    },
+    {
+      "label": "Jun",
+      "amount": 30
+    }
   ],
   "orderReadings": [
-    { "label": "Jan", "amount": 16 },
-    { "label": "Feb", "amount": 22 },
-    { "label": "Mar", "amount": 19 },
-    { "label": "Apr", "amount": 28 },
-    { "label": "May", "amount": 25 },
-    { "label": "Jun", "amount": 34 }
+    {
+      "label": "Jan",
+      "amount": 16
+    },
+    {
+      "label": "Feb",
+      "amount": 22
+    },
+    {
+      "label": "Mar",
+      "amount": 19
+    },
+    {
+      "label": "Apr",
+      "amount": 28
+    },
+    {
+      "label": "May",
+      "amount": 25
+    },
+    {
+      "label": "Jun",
+      "amount": 34
+    }
   ],
   "visitsLabel": "Visits today",
   "visitsFigure": "1,284",
@@ -50,9 +104,21 @@
   "orderHeading": "Order",
   "statusHeading": "Status",
   "shopLines": [
-    { "id": "packed", "leading": "NL-1042", "trailing": "Packed" },
-    { "id": "sent", "leading": "NL-1048", "trailing": "Sent" },
-    { "id": "hold", "leading": "NL-1051", "trailing": "On hold" }
+    {
+      "id": "packed",
+      "leading": "NL-1042",
+      "trailing": "Packed"
+    },
+    {
+      "id": "sent",
+      "leading": "NL-1048",
+      "trailing": "Sent"
+    },
+    {
+      "id": "hold",
+      "leading": "NL-1051",
+      "trailing": "On hold"
+    }
   ],
   "membersLabel": "Regulars this month",
   "membersFigure": "312",
@@ -60,16 +126,40 @@
   "membersComparison": "from last month",
   "membersMark": "R",
   "memberLines": [
-    { "id": "mara", "name": "Mara Quinn", "note": "Bought wool twice" },
-    { "id": "luis", "name": "Luis Ortega", "note": "Joined the pantry list" },
-    { "id": "ada", "name": "Ada Brooks", "note": "Picked up a lamp" }
+    {
+      "id": "mara",
+      "name": "Mara Quinn",
+      "note": "Bought wool twice"
+    },
+    {
+      "id": "luis",
+      "name": "Luis Ortega",
+      "note": "Joined the pantry list"
+    },
+    {
+      "id": "ada",
+      "name": "Ada Brooks",
+      "note": "Picked up a lamp"
+    }
   ],
   "notesLabel": "Open shop notes",
   "notesFigure": "18",
   "noteLines": [
-    { "id": "nia", "name": "Nia Shah", "note": "Asked about delivery" },
-    { "id": "evan", "name": "Evan Cole", "note": "Left a note at the counter" },
-    { "id": "priya", "name": "Priya Raman", "note": "Renewed a standing order" }
+    {
+      "id": "nia",
+      "name": "Nia Shah",
+      "note": "Asked about delivery"
+    },
+    {
+      "id": "evan",
+      "name": "Evan Cole",
+      "note": "Left a note at the counter"
+    },
+    {
+      "id": "priya",
+      "name": "Priya Raman",
+      "note": "Renewed a standing order"
+    }
   ],
   "shiftLabel": "People on shift",
   "shiftFigure": "12",
@@ -86,9 +176,21 @@
   "amountHeading": "Amount",
   "salesCaption": "Three sales from the floor",
   "salesLines": [
-    { "id": "notes", "leading": "Field notes", "trailing": "$42" },
-    { "id": "lamp", "leading": "Desk lamp", "trailing": "$68" },
-    { "id": "blanket", "leading": "Wool blanket", "trailing": "$54" }
+    {
+      "id": "notes",
+      "leading": "Field notes",
+      "trailing": "$42"
+    },
+    {
+      "id": "lamp",
+      "leading": "Desk lamp",
+      "trailing": "$68"
+    },
+    {
+      "id": "blanket",
+      "leading": "Wool blanket",
+      "trailing": "$54"
+    }
   ],
   "averageLabel": "Average sale",
   "averageFigure": "$36",
@@ -114,5 +216,95 @@
   "weekCounts": [32, 36, 28, 30, 22, 18, 14],
   "profileName": "Jonah Hale",
   "profileLabel": "Shifts this month",
-  "profileFigure": "18"
+  "profileFigure": "18",
+  "installCommand": "npx base-native add dashboard-01",
+  "manualImport": "import { Dashboard } from 'base-native/dashboard-01'",
+  "codeSample": "import { Dashboard } from 'base-native/dashboard-01'\n\nexport function DashboardSample() {\n  return (\n    <Dashboard\n      chartSeries={[{ name: \"Label\", readings: [{ label: \"Name\", amount: 0 }] }]}\n      flow=\"stack\"\n      listLines={[{\n          id: \"Label\",\n          name: \"Label\",\n          note: \"Label\"\n        }]}\n      metric={{\n        change: {\n            amount: \"Label\",\n            comparison: \"Label\",\n            trend: \"positive\"\n          },\n        figure: \"Label\",\n        label: \"Name\",\n        line: { amounts: [0], label: \"Name\" },\n        mark: \"Label\"\n      }}\n      pages={[{ name: \"Label\" }]}\n      panel=\"metricChart\"\n      personName=\"Label\"\n      plateKind=\"card\"\n      plateLabel=\"Label\"\n      plateNote=\"Label\"\n      productName=\"Label\"\n      tableCaption=\"Label\"\n      tableHeadingLeading=\"Label\"\n      tableHeadingTrailing=\"Label\"\n      tableLines={[{\n          id: \"Label\",\n          leading: \"Label\",\n          trailing: \"Label\"\n        }]}\n      titleCaption=\"Label\"\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "chartSeries",
+      "kind": "readonly ChartSeries[]",
+      "notes": "Required."
+    },
+    {
+      "name": "flow",
+      "kind": "stack | lead | side | sideLead",
+      "notes": "Required."
+    },
+    {
+      "name": "listLines",
+      "kind": "readonly DashboardListLine[]",
+      "notes": "Required."
+    },
+    {
+      "name": "metric",
+      "kind": "DashboardMetric | null",
+      "notes": "Required."
+    },
+    {
+      "name": "pages",
+      "kind": "readonly DashboardPage[]",
+      "notes": "Required."
+    },
+    {
+      "name": "panel",
+      "kind": "DashboardPanel",
+      "notes": "Required."
+    },
+    {
+      "name": "personName",
+      "kind": "string | null",
+      "notes": "Required."
+    },
+    {
+      "name": "plateKind",
+      "kind": "card | band | tall | split | stamp",
+      "notes": "Required."
+    },
+    {
+      "name": "plateLabel",
+      "kind": "string | null",
+      "notes": "Required."
+    },
+    {
+      "name": "plateNote",
+      "kind": "string | null",
+      "notes": "Required."
+    },
+    {
+      "name": "productName",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "tableCaption",
+      "kind": "string | null",
+      "notes": "Required."
+    },
+    {
+      "name": "tableHeadingLeading",
+      "kind": "string | null",
+      "notes": "Required."
+    },
+    {
+      "name": "tableHeadingTrailing",
+      "kind": "string | null",
+      "notes": "Required."
+    },
+    {
+      "name": "tableLines",
+      "kind": "readonly DashboardTableLine[]",
+      "notes": "Required."
+    },
+    {
+      "name": "titleCaption",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    }
+  ]
 }

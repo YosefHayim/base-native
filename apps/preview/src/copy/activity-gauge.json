@@ -9,5 +9,40 @@
   "extraSmall": "Extra small",
   "small": "Small",
   "medium": "Medium",
-  "large": "Large"
+  "large": "Large",
+  "installCommand": "npx base-native add activity-gauge",
+  "manualImport": "import { ActivityGauge } from 'base-native/activity-gauge'",
+  "codeSample": "import { ActivityGauge } from 'base-native/activity-gauge'\n\nexport function ActivityGaugeSample() {\n  return (\n    <ActivityGauge\n      rings={[{\n          amount: 0,\n          label: \"Name\",\n          maximum: 0\n        }]}\n      subtitle=\"Label\"\n      title=\"Title\"\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "rings",
+      "kind": "readonly ActivityGaugeRing[]",
+      "notes": "Required."
+    },
+    {
+      "name": "size",
+      "kind": "extraSmall | small | medium | large",
+      "notes": "Default medium."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "subtitle",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "title",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    }
+  ]
 }

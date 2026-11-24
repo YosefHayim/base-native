@@ -6,5 +6,90 @@
   "fieldDescription": "Used to send the receipt.",
   "fieldError": "Enter an email address.",
   "placeholder": "you@example.com",
-  "typedText": "not-an-email"
+  "typedText": "not-an-email",
+  "installCommand": "npx base-native add form",
+  "manualImport": "import { Form } from 'base-native/form'",
+  "codeSample": "import { Form } from 'base-native/form'\n\nexport function FormSample() {\n  return <Form>Label</Form>\n}",
+  "api": [
+    {
+      "name": "Form children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "Form style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "Form entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    },
+    {
+      "name": "FormField name",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "FormField error",
+      "kind": "string | null",
+      "notes": "Default null."
+    },
+    {
+      "name": "FormField children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "FormItem children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "FormItem style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "FormLabel children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "FormLabel style",
+      "kind": "StyleProp<TextStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "FormControl children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "FormControl style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "FormDescription children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "FormDescription style",
+      "kind": "StyleProp<TextStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "FormMessage children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "FormMessage style",
+      "kind": "StyleProp<TextStyle>",
+      "notes": "Extra layout on the root."
+    }
+  ]
 }

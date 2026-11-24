@@ -18,5 +18,130 @@
   "footerTitle": "Save the draft",
   "footerDescription": "Cancel drops the draft. Save keeps it.",
   "cancel": "Cancel",
-  "save": "Save"
+  "save": "Save",
+  "installCommand": "npx base-native add sheet",
+  "manualImport": "import { Sheet } from 'base-native/sheet'",
+  "codeSample": "import { Sheet } from 'base-native/sheet'\n\nexport function SheetSample() {\n  return <Sheet>Label</Sheet>\n}",
+  "api": [
+    {
+      "name": "Sheet open",
+      "kind": "boolean",
+      "notes": "Optional."
+    },
+    {
+      "name": "Sheet defaultOpen",
+      "kind": "boolean",
+      "notes": "Default false."
+    },
+    {
+      "name": "Sheet onOpenChange",
+      "kind": "(open: boolean) => void",
+      "notes": "Called when it is used."
+    },
+    {
+      "name": "Sheet children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "Sheet entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    },
+    {
+      "name": "SheetTrigger children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "SheetTrigger style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "SheetClose children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "SheetClose style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "SheetPortal children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "SheetOverlay style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "SheetContent children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "SheetContent side",
+      "kind": "top | right | bottom | left",
+      "notes": "Default right."
+    },
+    {
+      "name": "SheetContent size",
+      "kind": "default | narrow",
+      "notes": "Default default."
+    },
+    {
+      "name": "SheetContent showCloseButton",
+      "kind": "boolean",
+      "notes": "Default true."
+    },
+    {
+      "name": "SheetContent style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "SheetHeader children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "SheetHeader style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "SheetFooter children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "SheetFooter style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "SheetTitle children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "SheetTitle style",
+      "kind": "StyleProp<TextStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "SheetDescription children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "SheetDescription style",
+      "kind": "StyleProp<TextStyle>",
+      "notes": "Extra layout on the root."
+    }
+  ]
 }

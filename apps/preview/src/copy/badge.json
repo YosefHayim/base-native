@@ -6,5 +6,30 @@
   "destructiveLabel": "Destructive",
   "outlineLabel": "Outline",
   "ghostLabel": "Ghost",
-  "linkLabel": "Link"
+  "linkLabel": "Link",
+  "installCommand": "npx base-native add badge",
+  "manualImport": "import { Badge } from 'base-native/badge'",
+  "codeSample": "import { Badge } from 'base-native/badge'\n\nexport function BadgeSample() {\n  return <Badge>Label</Badge>\n}",
+  "api": [
+    {
+      "name": "children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "style",
+      "kind": "ViewStyle",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "variant",
+      "kind": "default | secondary | destructive | outline | ghost | link",
+      "notes": "Default default."
+    },
+    {
+      "name": "entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    }
+  ]
 }

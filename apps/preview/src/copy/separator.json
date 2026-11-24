@@ -8,5 +8,40 @@
   "earlierLabel": "Earlier notes",
   "pinnedLabel": "Pinned notes",
   "singleLineCaption": "Button on a rule",
-  "filledBandCaption": "Label on a band"
+  "filledBandCaption": "Label on a band",
+  "installCommand": "npx base-native add separator",
+  "manualImport": "import { Separator } from 'base-native/separator'",
+  "codeSample": "import { Separator } from 'base-native/separator'\n\nexport function SeparatorSample() {\n  return <Separator />\n}",
+  "api": [
+    {
+      "name": "Separator orientation",
+      "kind": "horizontal | vertical",
+      "notes": "Default horizontal."
+    },
+    {
+      "name": "Separator decorative",
+      "kind": "boolean",
+      "notes": "Default true."
+    },
+    {
+      "name": "Separator style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "Separator entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    },
+    {
+      "name": "ContentDivider children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "ContentDivider kind",
+      "kind": "singleLine | dualLine | backgroundFill",
+      "notes": "Required."
+    }
+  ]
 }

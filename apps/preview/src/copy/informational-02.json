@@ -174,5 +174,30 @@
     "personalCalendar": {
       "title": "My days"
     }
-  }
+  },
+  "installCommand": "npx base-native add informational-02",
+  "manualImport": "import { InformationalScreen } from 'base-native/informational-02'",
+  "codeSample": "import { InformationalScreen } from 'base-native/informational-02'\n\nexport function InformationalScreenSample() {\n  return (\n    <InformationalScreen\n      header={{\n        closeMenuLabel: \"Label\",\n        currentCaption: \"Label\",\n        links: [{ name: \"Label\", sublinks: [\"Label\"] }],\n        menuLabel: \"Label\",\n        primaryAction: \"Label\",\n        productName: \"Label\",\n        secondaryAction: \"Label\"\n      }}\n      page=\"tradeHistory\"\n      words={{\n        tradeHistory: {\n            title: \"Title\",\n            summary: \"Label\",\n            headings: [\"Label\"],\n            lines: [{ key: \"Label\", cells: [\"Label\"] }]\n          },\n        tradeHistoryWide: {\n            title: \"Title\",\n            summary: \"Label\",\n            headings: [\"Label\"],\n            lines: [{ key: \"Label\", cells: [\"Label\"] }]\n          },\n        orders: {\n            title: \"Title\",\n            summary: \"Label\",\n            headings: [\"Label\"],\n            lines: [{ key: \"Label\", cells: [\"Label\"] }]\n          },\n        ordersWide: {\n            title: \"Title\",\n            summary: \"Label\",\n            headings: [\"Label\"],\n            lines: [{ key: \"Label\", cells: [\"Label\"] }]\n          },\n        customerDirectory: {\n            title: \"Title\",\n            summary: \"Label\",\n            headings: [\"Label\"],\n            lines: [{ key: \"Label\", cells: [\"Label\"] }]\n          },\n        projectAssets: { title: \"Title\", names: [\"Label\"] },\n        connections: { title: \"Title\", names: [\"Label\"] },\n        customerOverview: {\n            name: \"Label\",\n            firstLine: \"Label\",\n            secondLine: \"Label\"\n          },\n        messages: { title: \"Title\", lines: [\"Label\"] },\n        messaging: { title: \"Title\", lines: [\"Label\"] },\n        projectOverview: { title: \"Title\", lines: [\"Label\"] },\n        projectDetails: { title: \"Title\", lines: [\"Label\"] },\n        propertySearch: {\n            title: \"Title\",\n            label: \"Name\",\n            placeholder: \"Type here\",\n            buttonLabel: \"Label\",\n            confirmation: \"Label\"\n          },\n        profile: { name: \"Label\", email: \"Label\" },\n        profileWide: { name: \"Label\", email: \"Label\" },\n        contentEditor: {\n            title: \"Title\",\n            label: \"Name\",\n            placeholder: \"Type here\"\n          },\n        calendarMonth: { title: \"Title\" },\n        calendarApplication: { title: \"Title\" },\n        personalCalendar: { title: \"Title\" }\n      }}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "header",
+      "kind": "InformationalHeader",
+      "notes": "Required."
+    },
+    {
+      "name": "page",
+      "kind": "InformationalPage",
+      "notes": "Required."
+    },
+    {
+      "name": "words",
+      "kind": "InformationalWords",
+      "notes": "Required."
+    },
+    {
+      "name": "entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    }
+  ]
 }

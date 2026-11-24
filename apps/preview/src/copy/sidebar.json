@@ -12,5 +12,335 @@
   "railInbox": "In",
   "railReports": "Re",
   "railSettings": "Se",
-  "currentPage": "Current page"
+  "currentPage": "Current page",
+  "installCommand": "npx base-native add sidebar",
+  "manualImport": "import { Sidebar } from 'base-native/sidebar'",
+  "codeSample": "import { Sidebar } from 'base-native/sidebar'\n\nexport function SidebarSample() {\n  return <Sidebar>Label</Sidebar>\n}",
+  "api": [
+    {
+      "name": "SidebarProvider children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "SidebarProvider defaultOpen",
+      "kind": "boolean",
+      "notes": "Default true."
+    },
+    {
+      "name": "SidebarProvider open",
+      "kind": "boolean",
+      "notes": "Optional."
+    },
+    {
+      "name": "SidebarProvider onOpenChange",
+      "kind": "(nextOpen: boolean) => void",
+      "notes": "Called when it is used."
+    },
+    {
+      "name": "SidebarProvider style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "Sidebar children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "Sidebar side",
+      "kind": "left | right",
+      "notes": "Default left."
+    },
+    {
+      "name": "Sidebar variant",
+      "kind": "sidebar | floating | inset",
+      "notes": "Default sidebar."
+    },
+    {
+      "name": "Sidebar collapsible",
+      "kind": "offcanvas | icon | none",
+      "notes": "Default offcanvas."
+    },
+    {
+      "name": "Sidebar layout",
+      "kind": "simple | dualTier | slim | sectionDividers | sectionSubheadings",
+      "notes": "Default simple."
+    },
+    {
+      "name": "Sidebar railMarks",
+      "kind": "readonly SidebarRailMark[]",
+      "notes": "Default noRailMarks."
+    },
+    {
+      "name": "Sidebar chosenRailName",
+      "kind": "string | null",
+      "notes": "Default null."
+    },
+    {
+      "name": "Sidebar onRailPress",
+      "kind": "SidebarRailPress",
+      "notes": "Optional."
+    },
+    {
+      "name": "Sidebar style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "Sidebar entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    },
+    {
+      "name": "SidebarTrigger children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "SidebarTrigger style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "SidebarRail style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "SidebarInset children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "SidebarInset style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "SidebarInput style",
+      "kind": "StyleProp<TextStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "SidebarHeader children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "SidebarHeader style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "SidebarFooter children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "SidebarFooter style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "SidebarSeparator style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "SidebarContent children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "SidebarContent style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "SidebarGroup children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "SidebarGroup style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "SidebarGroupLabel children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "SidebarGroupLabel style",
+      "kind": "StyleProp<TextStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "SidebarGroupAction children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "SidebarGroupAction onPress",
+      "kind": "() => void",
+      "notes": "Called when it is used."
+    },
+    {
+      "name": "SidebarGroupAction style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "SidebarGroupContent children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "SidebarGroupContent style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "SidebarMenu children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "SidebarMenu style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "SidebarMenuItem children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "SidebarMenuItem style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "SidebarMenuButton children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "SidebarMenuButton variant",
+      "kind": "default | outline",
+      "notes": "Default default."
+    },
+    {
+      "name": "SidebarMenuButton size",
+      "kind": "default | sm | lg",
+      "notes": "Default default."
+    },
+    {
+      "name": "SidebarMenuButton isActive",
+      "kind": "boolean",
+      "notes": "Default false."
+    },
+    {
+      "name": "SidebarMenuButton tooltip",
+      "kind": "string",
+      "notes": "Optional."
+    },
+    {
+      "name": "SidebarMenuButton onPress",
+      "kind": "() => void",
+      "notes": "Called when it is used."
+    },
+    {
+      "name": "SidebarMenuButton style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "SidebarMenuAction children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "SidebarMenuAction showOnHover",
+      "kind": "boolean",
+      "notes": "Default false."
+    },
+    {
+      "name": "SidebarMenuAction onPress",
+      "kind": "() => void",
+      "notes": "Called when it is used."
+    },
+    {
+      "name": "SidebarMenuAction style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "SidebarMenuBadge children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "SidebarMenuBadge style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "SidebarMenuSkeleton showIcon",
+      "kind": "boolean",
+      "notes": "Default false."
+    },
+    {
+      "name": "SidebarMenuSkeleton style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "SidebarMenuSub children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "SidebarMenuSub style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "SidebarMenuSubItem children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "SidebarMenuSubItem style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "SidebarMenuSubButton children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "SidebarMenuSubButton size",
+      "kind": "md | sm",
+      "notes": "Default md."
+    },
+    {
+      "name": "SidebarMenuSubButton isActive",
+      "kind": "boolean",
+      "notes": "Default false."
+    },
+    {
+      "name": "SidebarMenuSubButton onPress",
+      "kind": "() => void",
+      "notes": "Called when it is used."
+    },
+    {
+      "name": "SidebarMenuSubButton style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    }
+  ]
 }

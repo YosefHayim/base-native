@@ -2,5 +2,30 @@
   "title": "Play button",
   "description": "A round play control in four sizes.",
   "paused": "Paused",
-  "playing": "Playing"
+  "playing": "Playing",
+  "installCommand": "npx base-native add play-button",
+  "manualImport": "import { PlayButton } from 'base-native/play-button'",
+  "codeSample": "import { PlayButton } from 'base-native/play-button'\n\nexport function PlayButtonSample() {\n  return <PlayButton />\n}",
+  "api": [
+    {
+      "name": "mark",
+      "kind": "play | pause",
+      "notes": "Default play."
+    },
+    {
+      "name": "size",
+      "kind": "s | m | l | xl",
+      "notes": "Default m."
+    },
+    {
+      "name": "onPress",
+      "kind": "() => void",
+      "notes": "Called when it is used."
+    },
+    {
+      "name": "entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    }
+  ]
 }

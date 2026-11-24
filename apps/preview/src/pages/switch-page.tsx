@@ -7,6 +7,16 @@ export function SwitchPage() {
     <ComponentPage
       description={en.switchDescription}
       previewPath="/preview/switch"
+      reference={{
+        apiRows: en.switchApi,
+        apiTitle: en.referenceApi,
+        codeSample: en.switchCodeSample,
+        codeTitle: en.referenceCode,
+        installCommand: en.switchInstallCommand,
+        installTitle: en.referenceInstall,
+        manualImport: en.switchManualImport,
+        manualLead: en.referenceManual,
+      }}
       title={en.switchTitle}
     >
       <SwitchPreview />

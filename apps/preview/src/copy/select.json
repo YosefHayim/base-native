@@ -15,5 +15,170 @@
   "melon": "Melon",
   "itemAligned": "Item aligned",
   "popper": "Popper",
-  "longList": "Long list"
+  "longList": "Long list",
+  "installCommand": "npx base-native add select",
+  "manualImport": "import { Select } from 'base-native/select'",
+  "codeSample": "import { Select } from 'base-native/select'\n\nexport function SelectSample() {\n  return <Select>Label</Select>\n}",
+  "api": [
+    {
+      "name": "Select value",
+      "kind": "string",
+      "notes": "Optional."
+    },
+    {
+      "name": "Select defaultValue",
+      "kind": "string",
+      "notes": "Optional."
+    },
+    {
+      "name": "Select onValueChange",
+      "kind": "(selected: string) => void",
+      "notes": "Called when it is used."
+    },
+    {
+      "name": "Select open",
+      "kind": "boolean",
+      "notes": "Optional."
+    },
+    {
+      "name": "Select defaultOpen",
+      "kind": "boolean",
+      "notes": "Default false."
+    },
+    {
+      "name": "Select onOpenChange",
+      "kind": "(open: boolean) => void",
+      "notes": "Called when it is used."
+    },
+    {
+      "name": "Select disabled",
+      "kind": "boolean",
+      "notes": "Default false."
+    },
+    {
+      "name": "Select children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "Select entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    },
+    {
+      "name": "SelectGroup children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "SelectGroup style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "SelectValue placeholder",
+      "kind": "string",
+      "notes": "Optional."
+    },
+    {
+      "name": "SelectValue style",
+      "kind": "StyleProp<TextStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "SelectTrigger children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "SelectTrigger size",
+      "kind": "sm | default",
+      "notes": "Default default."
+    },
+    {
+      "name": "SelectTrigger disabled",
+      "kind": "boolean",
+      "notes": "Default false."
+    },
+    {
+      "name": "SelectTrigger style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "SelectContent children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "SelectContent position",
+      "kind": "item-aligned | popper",
+      "notes": "Default item-aligned."
+    },
+    {
+      "name": "SelectContent align",
+      "kind": "center | start | end",
+      "notes": "Default center."
+    },
+    {
+      "name": "SelectContent style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "SelectLabel children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "SelectLabel style",
+      "kind": "StyleProp<TextStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "SelectItem value",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "SelectItem children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "SelectItem disabled",
+      "kind": "boolean",
+      "notes": "Default false."
+    },
+    {
+      "name": "SelectItem style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "SelectSeparator style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "SelectScrollUpButton children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "SelectScrollUpButton style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "SelectScrollDownButton children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "SelectScrollDownButton style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    }
+  ]
 }

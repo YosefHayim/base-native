@@ -6,5 +6,120 @@
   "foldedTitle": "Checked the link",
   "foldedNote": "The link answered with the page title.",
   "errorTitle": "The page failed to load",
-  "pendingTitle": "Waiting on the next page"
+  "pendingTitle": "Waiting on the next page",
+  "installCommand": "npx base-native add trace",
+  "manualImport": "import { Trace } from 'base-native/trace'",
+  "codeSample": "import { Trace } from 'base-native/trace'\n\nexport function TraceSample() {\n  return <Trace>Label</Trace>\n}",
+  "api": [
+    {
+      "name": "Trace children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "Trace style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "Trace entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    },
+    {
+      "name": "TraceLine children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "TraceLine status",
+      "kind": "running | error | pending",
+      "notes": "Optional."
+    },
+    {
+      "name": "TraceLine style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "TraceIcon children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "TraceIcon style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "TraceTitle children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "TraceTitle style",
+      "kind": "StyleProp<TextStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "TraceDescription children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "TraceDescription style",
+      "kind": "StyleProp<TextStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "TraceCollapsible children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "TraceCollapsible defaultOpen",
+      "kind": "boolean",
+      "notes": "Default false."
+    },
+    {
+      "name": "TraceCollapsible disabled",
+      "kind": "boolean",
+      "notes": "Default false."
+    },
+    {
+      "name": "TraceCollapsible style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "TraceCollapsible open",
+      "kind": "boolean",
+      "notes": "Required."
+    },
+    {
+      "name": "TraceCollapsible onOpenChange",
+      "kind": "(open: boolean) => void",
+      "notes": "Called when it is used."
+    },
+    {
+      "name": "TraceCollapsibleTrigger children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "TraceCollapsibleTrigger style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "TraceCollapsibleContent children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "TraceCollapsibleContent style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    }
+  ]
 }

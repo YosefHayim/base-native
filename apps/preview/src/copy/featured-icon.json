@@ -7,5 +7,30 @@
   "extraLarge": "XL",
   "light": "Light",
   "dark": "Dark",
-  "outline": "Outline"
+  "outline": "Outline",
+  "installCommand": "npx base-native add featured-icon",
+  "manualImport": "import { FeaturedIcon } from 'base-native/featured-icon'",
+  "codeSample": "import { FeaturedIcon } from 'base-native/featured-icon'\n\nexport function FeaturedIconSample() {\n  return <FeaturedIcon>Label</FeaturedIcon>\n}",
+  "api": [
+    {
+      "name": "children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "size",
+      "kind": "s | m | l | xl",
+      "notes": "Default m."
+    },
+    {
+      "name": "tone",
+      "kind": "light | dark | outline",
+      "notes": "Default light."
+    },
+    {
+      "name": "entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    }
+  ]
 }

@@ -2,5 +2,75 @@
   "title": "Tooltip",
   "description": "A short note that appears beside a trigger after a hover or a press.",
   "trigger": "Hover",
-  "tip": "Add to library"
+  "tip": "Add to library",
+  "installCommand": "npx base-native add tooltip",
+  "manualImport": "import { Tooltip } from 'base-native/tooltip'",
+  "codeSample": "import { Tooltip } from 'base-native/tooltip'\n\nexport function TooltipSample() {\n  return <Tooltip>Label</Tooltip>\n}",
+  "api": [
+    {
+      "name": "TooltipProvider delayDuration",
+      "kind": "number",
+      "notes": "Default 0."
+    },
+    {
+      "name": "TooltipProvider children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "Tooltip open",
+      "kind": "boolean",
+      "notes": "Optional."
+    },
+    {
+      "name": "Tooltip defaultOpen",
+      "kind": "boolean",
+      "notes": "Default false."
+    },
+    {
+      "name": "Tooltip onOpenChange",
+      "kind": "(open: boolean) => void",
+      "notes": "Called when it is used."
+    },
+    {
+      "name": "Tooltip children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "Tooltip entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    },
+    {
+      "name": "TooltipTrigger children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "TooltipTrigger style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "TooltipContent children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "TooltipContent side",
+      "kind": "top | right | bottom | left",
+      "notes": "Default top."
+    },
+    {
+      "name": "TooltipContent sideOffset",
+      "kind": "number",
+      "notes": "Default TOOLTIP_GAP."
+    },
+    {
+      "name": "TooltipContent style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    }
+  ]
 }
