@@ -1,0 +1,505 @@
+import {
+  createContext,
+  type ReactNode,
+  type RefObject,
+  useContext,
+  useRef,
+  useState,
+} from 'react'
+import {
+  Pressable,
+  type StyleProp,
+  StyleSheet,
+  Text,
+  View,
+  type ViewStyle,
+} from 'react-native'
+
+import { theme } from './theme'
+
+const panelBorderWidth = 1
+
+const looks = StyleSheet.create({
+  root: {
+    alignItems: 'flex-start',
+    flexDirection: 'column',
+  },
+  list: {
+    alignItems: 'flex-start',
+    flexDirection: 'row',
+    gap: theme.actionGap,
+  },
+  section: {
+    alignItems: 'flex-start',
+    flexDirection: 'column',
+  },
+  trigger: {
+    alignItems: 'center',
+    borderRadius: theme.radiusMedium,
+    flexDirection: 'row',
+    gap: theme.actionGap,
+    height: theme.controlHeight,
+    paddingHorizontal: theme.buttonPaddingHorizontal,
+  },
+  triggerOpen: {
+    backgroundColor: theme.accent,
+  },
+  triggerLabel: {
+    color: theme.foreground,
+    fontSize: theme.labelSize,
+    fontWeight: '500',
+  },
+  mark: {
+    color: theme.foreground,
+    fontSize: theme.labelSize,
+  },
+  panel: {
+    backgroundColor: theme.background,
+    borderColor: theme.border,
+    borderRadius: theme.radiusMedium,
+    borderWidth: panelBorderWidth,
+    marginTop: theme.actionGap,
+  },
+  contentColumn: {
+    flexDirection: 'column',
+    gap: theme.captionGap,
+    padding: theme.captionGap,
+  },
+  link: {
+    borderRadius: theme.radiusMedium,
+    paddingHorizontal: theme.buttonPaddingSmall,
+    paddingVertical: theme.captionGap,
+  },
+  linkActive: {
+    backgroundColor: theme.accent,
+  },
+  linkLabel: {
+    color: theme.foreground,
+    fontSize: theme.labelSize,
+  },
+  indicator: {
+    alignSelf: 'flex-start',
+    backgroundColor: theme.border,
+    height: theme.switchInset,
+    marginTop: theme.switchInset,
+    width: theme.controlHeight,
+  },
+})
+
+interface NavigationMenuFace {
+  pressed: boolean
+}
+
+interface NavigationMenuPanel {
+  children: ReactNode
+  panelStyle: StyleProp<ViewStyle> | undefined
+}
+
+type NavigationMenuPanels = Record<string, NavigationMenuPanel>
+
+interface NavigationMenuShared {
+  isViewportShown: boolean
+  openName: string | null
+  panels: RefObject<NavigationMenuPanels>
+  toggleSection: (sectionName: string) => void
+}
+
+interface NavigationMenuSection {
+  sectionName: string
+}
+
+interface NavigationMenuWordsProps {
+  children: ReactNode
+}
+
+interface NavigationMenuProps {
+  children: ReactNode
+  viewport?: boolean
+  style?: StyleProp<ViewStyle>
+}
+
+interface NavigationMenuListProps {
+  children: ReactNode
+  style?: StyleProp<ViewStyle>
+}
+
+interface NavigationMenuItemProps {
+  children: ReactNode
+  value: string
+  style?: StyleProp<ViewStyle>
+}
+
+interface NavigationMenuTriggerProps {
+  children: ReactNode
+  style?: StyleProp<ViewStyle>
+}
+
+interface NavigationMenuContentProps {
+  children: ReactNode
+  style?: StyleProp<ViewStyle>
+}
+
+interface NavigationMenuLinkProps {
+  children: ReactNode
+  active?: boolean
+  style?: StyleProp<ViewStyle>
+}
+
+interface NavigationMenuIndicatorProps {
+  style?: StyleProp<ViewStyle>
+}
+
+interface NavigationMenuViewportProps {
+  children?: ReactNode
+  style?: StyleProp<ViewStyle>
+}
+
+interface SectionIndicatorProps {
+  indicatorStyle: StyleProp<ViewStyle> | undefined
+  sectionName: string
+}
+
+interface MenuIndicatorProps {
+  indicatorStyle: StyleProp<ViewStyle> | undefined
+}
+
+// A missing parent is a bug, so the parts throw instead of guessing a flag.
+const sharedNavigationMenu = createContext<NavigationMenuShared | null>(null)
+const sharedNavigationMenuSection =
+  createContext<NavigationMenuSection | null>(null)
+
+function useNavigationMenu(): NavigationMenuShared {
+  const menu = useContext(sharedNavigationMenu)
+
+  const isMenuMissing = menu == null
+
+  if (isMenuMissing) {
+    throw new Error('Navigation menu parts need to sit inside NavigationMenu')
+  }
+
+  return menu
+}
+
+function useNavigationMenuSection(): NavigationMenuSection {
+  const section = useContext(sharedNavigationMenuSection)
+
+  const isSectionMissing = section == null
+
+  if (isSectionMissing) {
+    throw new Error(
+      'Navigation menu parts need to sit inside NavigationMenuItem',
+    )
+  }
+
+  return section
+}
+
+function readOpenPanel(
+  panels: NavigationMenuPanels,
+  openName: string | null,
+): NavigationMenuPanel | null {
+  const isClosed = openName == null
+
+  if (isClosed) {
+    return null
+  }
+
+  const panel = panels[openName]
+
+  const isPanelMissing = panel == null
+
+  if (isPanelMissing) {
+    return null
+  }
+
+  return panel
+}
+
+function pickShownPanel(
+  menu: NavigationMenuShared,
+): NavigationMenuPanel | null {
+  const isLocalPanel = menu.isViewportShown == false
+
+  if (isLocalPanel) {
+    return null
+  }
+
+  return readOpenPanel(menu.panels.current, menu.openName)
+}
+
+function showIdleViewport(
+  children: ReactNode,
+  viewportStyle: StyleProp<ViewStyle> | undefined,
+) {
+  const isChildrenMissing = children == null
+
+  if (isChildrenMissing) {
+    return null
+  }
+
+  return <View style={[looks.panel, viewportStyle]}>{children}</View>
+}
+
+function NavigationMenuTriggerLabel({ children }: NavigationMenuWordsProps) {
+  const isStringChild = typeof children == 'string'
+
+  if (isStringChild) {
+    return <Text style={looks.triggerLabel}>{children}</Text>
+  }
+
+  return children
+}
+
+function NavigationMenuLinkLabel({ children }: NavigationMenuWordsProps) {
+  const isStringChild = typeof children == 'string'
+
+  if (isStringChild) {
+    return <Text style={looks.linkLabel}>{children}</Text>
+  }
+
+  return children
+}
+
+function SectionNavigationMenuIndicator({
+  indicatorStyle,
+  sectionName,
+}: SectionIndicatorProps) {
+  const menu = useNavigationMenu()
+
+  const isSectionClosed = menu.openName != sectionName
+
+  if (isSectionClosed) {
+    return null
+  }
+
+  return <View accessible={false} style={[looks.indicator, indicatorStyle]} />
+}
+
+function MenuNavigationMenuIndicator({ indicatorStyle }: MenuIndicatorProps) {
+  const menu = useNavigationMenu()
+
+  const isMenuClosed = menu.openName == null
+
+  if (isMenuClosed) {
+    return null
+  }
+
+  return <View accessible={false} style={[looks.indicator, indicatorStyle]} />
+}
+
+export function NavigationMenu({
+  children,
+  viewport = true,
+  style,
+}: NavigationMenuProps) {
+  const [openName, setOpenName] = useState<string | null>(null)
+  const panels = useRef<NavigationMenuPanels>({})
+
+  function toggleSection(sectionName: string) {
+    function pickNextOpenName(currentName: string | null) {
+      const isAlreadyOpen = currentName == sectionName
+
+      if (isAlreadyOpen) {
+        return null
+      }
+
+      return sectionName
+    }
+
+    setOpenName(pickNextOpenName)
+  }
+
+  const sharedMenu: NavigationMenuShared = {
+    isViewportShown: viewport,
+    openName,
+    panels,
+    toggleSection,
+  }
+
+  const isSharedPanel = viewport
+
+  if (isSharedPanel) {
+    return (
+      <sharedNavigationMenu.Provider value={sharedMenu}>
+        <View style={[looks.root, style]}>
+          {children}
+          <NavigationMenuViewport />
+        </View>
+      </sharedNavigationMenu.Provider>
+    )
+  }
+
+  return (
+    <sharedNavigationMenu.Provider value={sharedMenu}>
+      <View style={[looks.root, style]}>{children}</View>
+    </sharedNavigationMenu.Provider>
+  )
+}
+
+export function NavigationMenuList({
+  children,
+  style,
+}: NavigationMenuListProps) {
+  return <View style={[looks.list, style]}>{children}</View>
+}
+
+export function NavigationMenuItem({
+  children,
+  value: sectionName,
+  style,
+}: NavigationMenuItemProps) {
+  const section: NavigationMenuSection = { sectionName }
+
+  return (
+    <sharedNavigationMenuSection.Provider value={section}>
+      <View style={[looks.section, style]}>{children}</View>
+    </sharedNavigationMenuSection.Provider>
+  )
+}
+
+export function NavigationMenuTrigger({
+  children,
+  style,
+}: NavigationMenuTriggerProps) {
+  const menu = useNavigationMenu()
+  const section = useNavigationMenuSection()
+  const isSectionOpen = menu.openName == section.sectionName
+
+  function handleTriggerPress() {
+    menu.toggleSection(section.sectionName)
+  }
+
+  function pickTriggerFace({ pressed }: NavigationMenuFace) {
+    const isPressed = pressed
+
+    if (isPressed) {
+      return [looks.trigger, looks.triggerOpen, style]
+    }
+
+    const isOpen = isSectionOpen
+
+    if (isOpen) {
+      return [looks.trigger, looks.triggerOpen, style]
+    }
+
+    return [looks.trigger, style]
+  }
+
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityState={{ expanded: isSectionOpen }}
+      onPress={handleTriggerPress}
+      style={pickTriggerFace}
+    >
+      <NavigationMenuTriggerLabel>{children}</NavigationMenuTriggerLabel>
+      <Text accessible={false} style={looks.mark}>
+        ▾
+      </Text>
+    </Pressable>
+  )
+}
+
+export function NavigationMenuContent({
+  children,
+  style,
+}: NavigationMenuContentProps) {
+  const menu = useNavigationMenu()
+  const section = useNavigationMenuSection()
+
+  // The shared viewport reads this panel later in the same render.
+  menu.panels.current[section.sectionName] = {
+    children,
+    panelStyle: style,
+  }
+
+  const isSharedPanel = menu.isViewportShown
+
+  if (isSharedPanel) {
+    return null
+  }
+
+  const isSectionClosed = menu.openName != section.sectionName
+
+  if (isSectionClosed) {
+    return null
+  }
+
+  return (
+    <View style={[looks.panel, looks.contentColumn, style]}>{children}</View>
+  )
+}
+
+export function NavigationMenuLink({
+  children,
+  active = false,
+  style,
+}: NavigationMenuLinkProps) {
+  function pickLinkFace({ pressed }: NavigationMenuFace) {
+    const isPressed = pressed
+
+    if (isPressed) {
+      return [looks.link, looks.linkActive, style]
+    }
+
+    const isChosen = active
+
+    if (isChosen) {
+      return [looks.link, looks.linkActive, style]
+    }
+
+    return [looks.link, style]
+  }
+
+  return (
+    <Pressable
+      accessibilityRole="link"
+      accessibilityState={{ selected: active }}
+      style={pickLinkFace}
+    >
+      <NavigationMenuLinkLabel>{children}</NavigationMenuLinkLabel>
+    </Pressable>
+  )
+}
+
+export function NavigationMenuIndicator({
+  style,
+}: NavigationMenuIndicatorProps) {
+  const section = useContext(sharedNavigationMenuSection)
+
+  const isInsideSection = section != null
+
+  if (isInsideSection) {
+    return (
+      <SectionNavigationMenuIndicator
+        indicatorStyle={style}
+        sectionName={section.sectionName}
+      />
+    )
+  }
+
+  return <MenuNavigationMenuIndicator indicatorStyle={style} />
+}
+
+export function NavigationMenuViewport({
+  children,
+  style,
+}: NavigationMenuViewportProps) {
+  const menu = useNavigationMenu()
+  const panel = pickShownPanel(menu)
+
+  const isPanelMissing = panel == null
+
+  if (isPanelMissing) {
+    return showIdleViewport(children, style)
+  }
+
+  return (
+    <View style={[looks.panel, style]}>
+      {children}
+      <View style={[looks.contentColumn, panel.panelStyle]}>
+        {panel.children}
+      </View>
+    </View>
+  )
+}
