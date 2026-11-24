@@ -1,0 +1,7 @@
+{
+  "title": "Drawer",
+  "description": "A panel parked on one edge of the screen. This preview opens from the bottom and closes when the dim area is pressed.",
+  "trigger": "Open drawer",
+  "drawerTitle": "Edit the profile",
+  "drawerDescription": "The panel stays on the bottom edge until you press the dim area."
+}
