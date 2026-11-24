@@ -1,0 +1,804 @@
+import {
+  Children,
+  createContext,
+  isValidElement,
+  useContext,
+  useRef,
+  useState,
+  type ReactElement,
+  type ReactNode,
+} from 'react'
+import {
+  Pressable,
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
+  type StyleProp,
+  type TextInputInstance,
+  type TextStyle,
+  type ViewStyle,
+} from 'react-native'
+
+import { theme } from './theme'
+
+const ADDON_LINE = '100%'
+const BORDER_WIDTH = 1
+const ICON_PADDING = 0
+const fieldBorderWidth = 0
+const textareaMinHeight = 64
+
+type InputGroupAddonAlign =
+  | 'inline-start'
+  | 'inline-end'
+  | 'block-start'
+  | 'block-end'
+
+type InputGroupButtonVariant =
+  | 'default'
+  | 'destructive'
+  | 'outline'
+  | 'secondary'
+  | 'ghost'
+  | 'link'
+
+type InputGroupButtonSize = 'xs' | 'sm' | 'icon-xs' | 'icon-sm'
+
+type InputGroupPlace =
+  | 'block-start'
+  | 'inline-start'
+  | 'field'
+  | 'inline-end'
+  | 'block-end'
+
+interface InputGroupShare {
+  askFieldFocus: () => void
+  isDisabled: boolean
+  isFocused: boolean
+  keepField: (field: TextInputInstance | null) => void
+  markBlurred: () => void
+  markFocused: () => void
+  noteFieldEditable: (isEditable: boolean) => void
+}
+
+interface InputGroupBuckets {
+  blockStart: ReactNode[]
+  inlineStart: ReactNode[]
+  field: ReactNode[]
+  inlineEnd: ReactNode[]
+  blockEnd: ReactNode[]
+}
+
+interface FieldWriting {
+  value?: string
+  onChangeText?: (typed: string) => void
+  placeholder?: string
+}
+
+interface FieldWritingParts {
+  typed: string | undefined
+  onChangeText: ((typed: string) => void) | undefined
+  placeholder: string | undefined
+}
+
+interface InputGroupButtonFace {
+  plate: ViewStyle
+  label: TextStyle
+}
+
+const InputGroupSlot = createContext<InputGroupShare | null>(null)
+
+const looks = StyleSheet.create({
+  group: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    alignItems: 'center',
+    width: ADDON_LINE,
+    minHeight: theme.controlHeight,
+    borderWidth: BORDER_WIDTH,
+    borderColor: theme.input,
+    borderRadius: theme.radiusMedium,
+    backgroundColor: theme.transparent,
+  },
+  focused: {
+    borderColor: theme.ring,
+  },
+  invalid: {
+    borderColor: theme.destructive,
+  },
+  disabled: {
+    opacity: theme.disabledOpacity,
+  },
+  addon: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: theme.actionGap,
+    paddingHorizontal: theme.fieldPaddingHorizontal,
+    paddingVertical: theme.captionGap,
+  },
+  addonBlock: {
+    alignSelf: 'stretch',
+    flexBasis: ADDON_LINE,
+    justifyContent: 'flex-start',
+    minWidth: ADDON_LINE,
+    width: ADDON_LINE,
+  },
+  mutedLabel: {
+    color: theme.mutedForeground,
+    fontSize: theme.labelSize,
+    fontWeight: '500',
+  },
+  button: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: theme.captionGap,
+    borderRadius: theme.radiusMedium,
+  },
+  buttonLabel: {
+    fontSize: theme.labelSize,
+    fontWeight: '500',
+  },
+  sizeXs: {
+    height: theme.controlHeightExtraSmall,
+    paddingHorizontal: theme.buttonPaddingExtraSmall,
+  },
+  sizeSm: {
+    height: theme.controlHeightSmall,
+    paddingHorizontal: theme.buttonPaddingSmall,
+  },
+  sizeIconXs: {
+    width: theme.controlHeightExtraSmall,
+    height: theme.controlHeightExtraSmall,
+    paddingHorizontal: ICON_PADDING,
+    paddingVertical: ICON_PADDING,
+  },
+  sizeIconSm: {
+    width: theme.controlHeightSmall,
+    height: theme.controlHeightSmall,
+    paddingHorizontal: ICON_PADDING,
+    paddingVertical: ICON_PADDING,
+  },
+  defaultPlate: {
+    backgroundColor: theme.primary,
+  },
+  destructivePlate: {
+    backgroundColor: theme.destructive,
+  },
+  outlinePlate: {
+    backgroundColor: theme.transparent,
+    borderWidth: BORDER_WIDTH,
+    borderColor: theme.border,
+  },
+  secondaryPlate: {
+    backgroundColor: theme.secondary,
+  },
+  clearPlate: {
+    backgroundColor: theme.transparent,
+  },
+  defaultLabel: {
+    color: theme.primaryForeground,
+  },
+  destructiveLabel: {
+    color: theme.destructiveForeground,
+  },
+  secondaryLabel: {
+    color: theme.secondaryForeground,
+  },
+  foregroundLabel: {
+    color: theme.foreground,
+  },
+  field: {
+    flex: 1,
+    paddingHorizontal: theme.fieldPaddingHorizontal,
+    paddingVertical: theme.captionGap,
+    borderWidth: fieldBorderWidth,
+    backgroundColor: theme.transparent,
+    color: theme.foreground,
+    fontSize: theme.bodySize,
+  },
+  textarea: {
+    minHeight: textareaMinHeight,
+    // Android centers a multiline field unless the text starts at the top.
+    textAlignVertical: 'top',
+  },
+})
+
+function useInputGroupShare(): InputGroupShare {
+  const shared = useContext(InputGroupSlot)
+
+  const isShareMissing = shared == null
+
+  if (isShareMissing) {
+    throw new Error('Input group parts must sit inside InputGroup')
+  }
+
+  return shared
+}
+
+function isAddonElement(
+  child: ReactNode,
+): child is ReactElement<InputGroupAddonProps> {
+  const isElement = isValidElement<InputGroupAddonProps>(child)
+
+  const isNotElement = isElement == false
+
+  if (isNotElement) {
+    return false
+  }
+
+  const isAddon = child.type == InputGroupAddon
+
+  return isAddon
+}
+
+function readAddonPlace(
+  align: InputGroupAddonAlign | undefined,
+): InputGroupPlace {
+  const isAlignMissing = align == null
+
+  if (isAlignMissing) {
+    return 'inline-start'
+  }
+
+  switch (align) {
+    case 'inline-start':
+      return 'inline-start'
+
+    case 'inline-end':
+      return 'inline-end'
+
+    case 'block-start':
+      return 'block-start'
+
+    case 'block-end':
+      return 'block-end'
+  }
+}
+
+function readChildPlace(child: ReactNode): InputGroupPlace {
+  const isAddon = isAddonElement(child)
+
+  const isNotAddon = isAddon == false
+
+  if (isNotAddon) {
+    return 'field'
+  }
+
+  return readAddonPlace(child.props.align)
+}
+
+function pickBucket(
+  place: InputGroupPlace,
+  buckets: InputGroupBuckets,
+): ReactNode[] {
+  switch (place) {
+    case 'block-start':
+      return buckets.blockStart
+
+    case 'inline-start':
+      return buckets.inlineStart
+
+    case 'field':
+      return buckets.field
+
+    case 'inline-end':
+      return buckets.inlineEnd
+
+    case 'block-end':
+      return buckets.blockEnd
+  }
+}
+
+// React Native has no flex order, so the group places each addon by its align.
+function placeChildren(children: ReactNode): InputGroupBuckets {
+  const buckets: InputGroupBuckets = {
+    blockStart: [],
+    inlineStart: [],
+    field: [],
+    inlineEnd: [],
+    blockEnd: [],
+  }
+
+  const childList = Children.toArray(children)
+
+  for (const child of childList) {
+    const place = readChildPlace(child)
+    const bucket = pickBucket(place, buckets)
+
+    bucket.push(child)
+  }
+
+  return buckets
+}
+
+function pickGroupBorder(
+  isInvalid: boolean,
+  isFocused: boolean,
+): ViewStyle | null {
+  const isBorderInvalid = isInvalid
+
+  if (isBorderInvalid) {
+    return looks.invalid
+  }
+
+  const isBorderFocused = isFocused
+
+  if (isBorderFocused) {
+    return looks.focused
+  }
+
+  return null
+}
+
+function pickGroupDisabled(isDisabled: boolean): ViewStyle | null {
+  const isGroupDisabled = isDisabled
+
+  if (isGroupDisabled) {
+    return looks.disabled
+  }
+
+  return null
+}
+
+function pickAddonAlign(align: InputGroupAddonAlign): ViewStyle | null {
+  switch (align) {
+    case 'inline-start':
+      return null
+
+    case 'inline-end':
+      return null
+
+    case 'block-start':
+      return looks.addonBlock
+
+    case 'block-end':
+      return looks.addonBlock
+  }
+}
+
+function pickButtonSize(size: InputGroupButtonSize): ViewStyle {
+  switch (size) {
+    case 'xs':
+      return looks.sizeXs
+
+    case 'sm':
+      return looks.sizeSm
+
+    case 'icon-xs':
+      return looks.sizeIconXs
+
+    case 'icon-sm':
+      return looks.sizeIconSm
+  }
+}
+
+function pickButtonFace(
+  variant: InputGroupButtonVariant,
+): InputGroupButtonFace {
+  switch (variant) {
+    case 'default':
+      return { plate: looks.defaultPlate, label: looks.defaultLabel }
+
+    case 'destructive':
+      return { plate: looks.destructivePlate, label: looks.destructiveLabel }
+
+    case 'outline':
+      return { plate: looks.outlinePlate, label: looks.foregroundLabel }
+
+    case 'secondary':
+      return { plate: looks.secondaryPlate, label: looks.secondaryLabel }
+
+    case 'ghost':
+      return { plate: looks.clearPlate, label: looks.foregroundLabel }
+
+    case 'link':
+      return { plate: looks.clearPlate, label: looks.foregroundLabel }
+  }
+}
+
+function readIsControlBlocked(
+  isGroupDisabled: boolean,
+  isOwnDisabled: boolean,
+): boolean {
+  const isBlockedByGroup = isGroupDisabled
+
+  if (isBlockedByGroup) {
+    return true
+  }
+
+  return isOwnDisabled
+}
+
+function readIsFieldEditable(
+  isGroupDisabled: boolean,
+  isFieldDisabled: boolean,
+): boolean {
+  const isBlocked = readIsControlBlocked(isGroupDisabled, isFieldDisabled)
+  const isEditable = isBlocked == false
+
+  return isEditable
+}
+
+function pickButtonDisabledLook(
+  isOwnDisabled: boolean,
+  isGroupDisabled: boolean,
+): ViewStyle | null {
+  const isOwnEnabled = isOwnDisabled == false
+
+  if (isOwnEnabled) {
+    return null
+  }
+
+  const isGroupFaded = isGroupDisabled
+
+  if (isGroupFaded) {
+    return null
+  }
+
+  return looks.disabled
+}
+
+function includeTyped(
+  writing: FieldWriting,
+  typed: string | undefined,
+): FieldWriting {
+  const isTypedMissing = typed == null
+
+  if (isTypedMissing) {
+    return writing
+  }
+
+  return {
+    ...writing,
+    value: typed,
+  }
+}
+
+function includeChange(
+  writing: FieldWriting,
+  onChangeText: ((typed: string) => void) | undefined,
+): FieldWriting {
+  const isChangeMissing = onChangeText == null
+
+  if (isChangeMissing) {
+    return writing
+  }
+
+  return {
+    ...writing,
+    onChangeText,
+  }
+}
+
+function includePlaceholder(
+  writing: FieldWriting,
+  placeholder: string | undefined,
+): FieldWriting {
+  const isPlaceholderMissing = placeholder == null
+
+  if (isPlaceholderMissing) {
+    return writing
+  }
+
+  return {
+    ...writing,
+    placeholder,
+  }
+}
+
+function readFieldWriting(writingParts: FieldWritingParts): FieldWriting {
+  const withTyped = includeTyped({}, writingParts.typed)
+  const withChange = includeChange(withTyped, writingParts.onChangeText)
+
+  return includePlaceholder(withChange, writingParts.placeholder)
+}
+
+interface AddonWordsProps {
+  children: ReactNode
+}
+
+function AddonWords({ children }: AddonWordsProps) {
+  const isWords = typeof children == 'string'
+
+  if (isWords) {
+    return <Text style={looks.mutedLabel}>{children}</Text>
+  }
+
+  return children
+}
+
+interface ButtonWordsProps {
+  children: ReactNode
+  labelLook: StyleProp<TextStyle>
+}
+
+function ButtonWords({ children, labelLook }: ButtonWordsProps) {
+  const isWords = typeof children == 'string'
+
+  if (isWords) {
+    return <Text style={labelLook}>{children}</Text>
+  }
+
+  return children
+}
+
+interface InputGroupProps {
+  children: ReactNode
+  disabled?: boolean
+  invalid?: boolean
+  style?: StyleProp<ViewStyle>
+}
+
+export function InputGroup({
+  children,
+  disabled = false,
+  invalid = false,
+  style,
+}: InputGroupProps) {
+  const [isFocused, setIsFocused] = useState(false)
+  const fieldHost = useRef<TextInputInstance | null>(null)
+  const isFieldEditable = useRef(true)
+
+  function markFocused() {
+    setIsFocused(true)
+  }
+
+  function markBlurred() {
+    setIsFocused(false)
+  }
+
+  function keepField(field: TextInputInstance | null) {
+    fieldHost.current = field
+  }
+
+  function noteFieldEditable(isEditable: boolean) {
+    isFieldEditable.current = isEditable
+  }
+
+  function askFieldFocus() {
+    const field = fieldHost.current
+    const isFieldMissing = field == null
+
+    if (isFieldMissing) {
+      return
+    }
+
+    const isFieldBlocked = isFieldEditable.current == false
+
+    if (isFieldBlocked) {
+      return
+    }
+
+    field.focus()
+  }
+
+  const shared: InputGroupShare = {
+    askFieldFocus,
+    isDisabled: disabled,
+    isFocused,
+    keepField,
+    markBlurred,
+    markFocused,
+    noteFieldEditable,
+  }
+
+  const borderLook = pickGroupBorder(invalid, isFocused)
+  const disabledLook = pickGroupDisabled(disabled)
+  const buckets = placeChildren(children)
+
+  return (
+    <InputGroupSlot.Provider value={shared}>
+      <View
+        accessibilityState={{ disabled }}
+        role="group"
+        style={[looks.group, borderLook, disabledLook, style]}
+      >
+        {buckets.blockStart}
+        {buckets.inlineStart}
+        {buckets.field}
+        {buckets.inlineEnd}
+        {buckets.blockEnd}
+      </View>
+    </InputGroupSlot.Provider>
+  )
+}
+
+interface InputGroupAddonProps {
+  children: ReactNode
+  align?: InputGroupAddonAlign
+  style?: StyleProp<ViewStyle>
+}
+
+export function InputGroupAddon({
+  children,
+  align = 'inline-start',
+  style,
+}: InputGroupAddonProps) {
+  const shared = useInputGroupShare()
+  const alignLook = pickAddonAlign(align)
+
+  function handleAddonPress() {
+    const isGroupDisabled = shared.isDisabled
+
+    if (isGroupDisabled) {
+      return
+    }
+
+    shared.askFieldFocus()
+  }
+
+  return (
+    <Pressable
+      onPress={handleAddonPress}
+      role="group"
+      style={[looks.addon, alignLook, style]}
+    >
+      <AddonWords>{children}</AddonWords>
+    </Pressable>
+  )
+}
+
+interface InputGroupButtonProps {
+  children: ReactNode
+  variant?: InputGroupButtonVariant
+  size?: InputGroupButtonSize
+  onPress?: () => void
+  disabled?: boolean
+  style?: StyleProp<ViewStyle>
+}
+
+export function InputGroupButton({
+  children,
+  variant = 'ghost',
+  size = 'xs',
+  onPress,
+  disabled = false,
+  style,
+}: InputGroupButtonProps) {
+  const shared = useInputGroupShare()
+  const face = pickButtonFace(variant)
+  const sizeLook = pickButtonSize(size)
+  const isBlocked = readIsControlBlocked(shared.isDisabled, disabled)
+  const disabledLook = pickButtonDisabledLook(disabled, shared.isDisabled)
+  const labelLook = [looks.buttonLabel, face.label]
+
+  function handlePress() {
+    const isPressBlocked = isBlocked
+
+    if (isPressBlocked) {
+      return
+    }
+
+    const isMissingPress = onPress == null
+
+    if (isMissingPress) {
+      return
+    }
+
+    onPress()
+  }
+
+  // A blocked button still takes the press, so the addon does not focus.
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityState={{ disabled: isBlocked }}
+      onPress={handlePress}
+      style={[looks.button, sizeLook, face.plate, disabledLook, style]}
+    >
+      <ButtonWords labelLook={labelLook}>{children}</ButtonWords>
+    </Pressable>
+  )
+}
+
+interface InputGroupTextProps {
+  children: ReactNode
+  style?: StyleProp<TextStyle>
+}
+
+export function InputGroupText({ children, style }: InputGroupTextProps) {
+  return <Text style={[looks.mutedLabel, style]}>{children}</Text>
+}
+
+interface InputGroupInputProps {
+  value?: string
+  onChangeText?: (typed: string) => void
+  placeholder?: string
+  disabled?: boolean
+  style?: StyleProp<TextStyle>
+}
+
+export function InputGroupInput({
+  value: typed,
+  onChangeText,
+  placeholder,
+  disabled = false,
+  style,
+}: InputGroupInputProps) {
+  const shared = useInputGroupShare()
+  const isEditable = readIsFieldEditable(shared.isDisabled, disabled)
+  const isFieldDisabled = isEditable == false
+
+  shared.noteFieldEditable(isEditable)
+
+  const writing = readFieldWriting({
+    onChangeText,
+    placeholder,
+    typed,
+  })
+
+  function handleFocus() {
+    shared.markFocused()
+  }
+
+  function handleBlur() {
+    shared.markBlurred()
+  }
+
+  return (
+    <TextInput
+      accessibilityState={{ disabled: isFieldDisabled }}
+      editable={isEditable}
+      placeholderTextColor={theme.mutedForeground}
+      ref={shared.keepField}
+      style={[looks.field, style]}
+      underlineColorAndroid={theme.transparent}
+      onBlur={handleBlur}
+      onFocus={handleFocus}
+      {...writing}
+    />
+  )
+}
+
+interface InputGroupTextareaProps {
+  value?: string
+  onChangeText?: (typed: string) => void
+  placeholder?: string
+  disabled?: boolean
+  style?: StyleProp<TextStyle>
+}
+
+export function InputGroupTextarea({
+  value: typed,
+  onChangeText,
+  placeholder,
+  disabled = false,
+  style,
+}: InputGroupTextareaProps) {
+  const shared = useInputGroupShare()
+  const isEditable = readIsFieldEditable(shared.isDisabled, disabled)
+  const isFieldDisabled = isEditable == false
+
+  shared.noteFieldEditable(isEditable)
+
+  const writing = readFieldWriting({
+    onChangeText,
+    placeholder,
+    typed,
+  })
+
+  function handleFocus() {
+    shared.markFocused()
+  }
+
+  function handleBlur() {
+    shared.markBlurred()
+  }
+
+  return (
+    <TextInput
+      accessibilityState={{ disabled: isFieldDisabled }}
+      editable={isEditable}
+      multiline={true}
+      placeholderTextColor={theme.mutedForeground}
+      ref={shared.keepField}
+      style={[looks.field, looks.textarea, style]}
+      underlineColorAndroid={theme.transparent}
+      onBlur={handleBlur}
+      onFocus={handleFocus}
+      {...writing}
+    />
+  )
+}
