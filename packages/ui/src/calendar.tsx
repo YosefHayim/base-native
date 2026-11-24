@@ -491,6 +491,14 @@ const looks = StyleSheet.create({
     justifyContent: 'center',
     width: cellSide,
   },
+  todayButton: {
+    alignItems: 'center',
+    alignSelf: 'center',
+    borderRadius: theme.radiusMedium,
+    height: cellSide,
+    justifyContent: 'center',
+    paddingHorizontal: theme.buttonPaddingExtraSmall,
+  },
   ghostPlate: {
     backgroundColor: theme.transparent,
   },
@@ -790,6 +798,16 @@ function readShowOutsideDays(showOutsideDays: boolean | undefined): boolean {
   return showOutsideDays
 }
 
+function readShowToday(showToday: boolean | undefined): boolean {
+  const isMissing = showToday == null
+
+  if (isMissing) {
+    return false
+  }
+
+  return showToday
+}
+
 function readSelectedDay(selected: Date | null | undefined): Date | null {
   const isMissing = selected == null
 
@@ -862,6 +880,38 @@ function CalendarNavButton({
       <Text style={[looks.navLabel, ink]}>{label}</Text>
     </Pressable>
   )
+}
+
+interface CalendarTodayButtonProps {
+  onPress: () => void
+}
+
+function CalendarTodayButton({ onPress }: CalendarTodayButtonProps) {
+  const todayLabel = 'Today'
+
+  return (
+    <Pressable
+      accessibilityLabel={todayLabel}
+      accessibilityRole="button"
+      onPress={onPress}
+      style={[looks.todayButton, looks.ghostPlate]}
+    >
+      <Text style={[looks.navLabel, looks.ghostLabel]}>{todayLabel}</Text>
+    </Pressable>
+  )
+}
+
+function createTodayButton(
+  showToday: boolean,
+  onTodayPress: () => void,
+): ReactElement | null {
+  const isHidden = showToday == false
+
+  if (isHidden) {
+    return null
+  }
+
+  return <CalendarTodayButton onPress={onTodayPress} />
 }
 
 interface CalendarCaptionLabelProps {
@@ -1110,6 +1160,7 @@ interface CalendarMonthProps {
   selectedDay: Date | null
   selectedSpan: CalendarSpan | null
   showOutsideDays: boolean
+  showToday: boolean
   style: StyleProp<ViewStyle> | undefined
 }
 
@@ -1122,6 +1173,7 @@ function CalendarMonth({
   selectedDay,
   selectedSpan,
   showOutsideDays,
+  showToday,
   style,
 }: CalendarMonthProps) {
   const today = new Date()
@@ -1142,6 +1194,41 @@ function CalendarMonth({
     const nextMonth = shiftMonth(visibleMonth, 'next')
 
     setVisibleMonth(nextMonth)
+  }
+
+  function selectTodaySpan() {
+    const isMissingPress = onSelectSpan == null
+
+    if (isMissingPress) {
+      return
+    }
+
+    onSelectSpan({ from: today, to: today })
+  }
+
+  function selectTodayDay() {
+    const isMissingPress = onSelectDay == null
+
+    if (isMissingPress) {
+      return
+    }
+
+    onSelectDay(today)
+  }
+
+  function handleTodayPress() {
+    const todayMonth = readMonthStart(today)
+
+    setVisibleMonth(todayMonth)
+
+    const isRangeMode = mode == 'range'
+
+    if (isRangeMode) {
+      selectTodaySpan()
+      return
+    }
+
+    selectTodayDay()
   }
 
   function moveToOutsideMonth(day: Date, isOutside: boolean) {
@@ -1224,6 +1311,8 @@ function CalendarMonth({
         onPreviousPress={handlePreviousPress}
       />
 
+      {createTodayButton(showToday, handleTodayPress)}
+
       <View style={looks.grid}>
         <View style={looks.week}>{WEEKDAY_LABELS.map(showWeekday)}</View>
 
@@ -1237,6 +1326,7 @@ interface CalendarBaseProps {
   showOutsideDays?: boolean
   captionLayout?: CalendarCaptionLayout
   buttonVariant?: CalendarButtonVariant
+  showToday?: boolean
   style?: StyleProp<ViewStyle>
 }
 
@@ -1258,6 +1348,7 @@ export function Calendar(props: CalendarProps) {
   const buttonVariant = readButtonVariant(props.buttonVariant)
   const captionLayout = readCaptionLayout(props.captionLayout)
   const showOutsideDays = readShowOutsideDays(props.showOutsideDays)
+  const showToday = readShowToday(props.showToday)
   const isRangeMode = props.mode == 'range'
 
   if (isRangeMode) {
@@ -1271,6 +1362,7 @@ export function Calendar(props: CalendarProps) {
         selectedDay={null}
         selectedSpan={readSelectedSpan(props.selected)}
         showOutsideDays={showOutsideDays}
+        showToday={showToday}
         style={props.style}
       />
     )
@@ -1286,6 +1378,7 @@ export function Calendar(props: CalendarProps) {
       selectedDay={readSelectedDay(props.selected)}
       selectedSpan={null}
       showOutsideDays={showOutsideDays}
+      showToday={showToday}
       style={props.style}
     />
   )

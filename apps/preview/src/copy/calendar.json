@@ -1,4 +1,7 @@
 {
   "title": "Calendar",
-  "description": "A month of days. Pick one to highlight it. The arrows move to the previous and next month."
+  "description": "A month of days. Pick one to highlight it. The arrows move to the previous and next month.",
+  "today": "Today",
+  "todayChosen": "Today was chosen.",
+  "bothEndsChosen": "Both ends were chosen."
 }
