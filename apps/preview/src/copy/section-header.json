@@ -1,0 +1,21 @@
+{
+  "title": "Section header",
+  "description": "The top of one block on a screen: a title, a supporting line, and the controls for that block. A rule along the bottom closes it.",
+  "sectionTitle": "Kitchen roster",
+  "supporting": "People who can change this week's menu.",
+  "secondary": "Export",
+  "primary": "Invite",
+  "confirmation": "The invite form is open.",
+  "searchLabel": "Find someone",
+  "searchPlaceholder": "Name or role",
+  "rangeYear": "This year",
+  "rangeMonth": "This month",
+  "rangeWeek": "This week",
+  "tabEveryone": "Everyone",
+  "tabCooks": "Cooks",
+  "tabGuests": "Guests",
+  "labelTitle": "Allergy notes",
+  "labelDescription": "Write the note before the week closes.",
+  "requiredMark": "*",
+  "labelAction": "Add note"
+}

@@ -1,0 +1,353 @@
+import { type ReactNode, useState } from 'react'
+import {
+  type StyleProp,
+  StyleSheet,
+  Text,
+  View,
+  type ViewStyle,
+} from 'react-native'
+
+import { Button, type ButtonVariant } from './button'
+import { Tabs, TabsList, TabsTrigger } from './tabs'
+import { TextField } from './text-field'
+import { theme } from './theme'
+
+const copyFlex = 1
+const headerRuleWidth = 1
+const searchFieldWidth = 220
+
+export type SectionHeaderLayout =
+  | 'buttons'
+  | 'search'
+  | 'buttonGroup'
+  | 'buttonsTabs'
+  | 'searchTabs'
+  | 'buttonGroupTabs'
+  | 'label'
+
+export interface SectionHeaderAction {
+  id: string
+  label: string
+  onPress?: () => void
+  variant: ButtonVariant
+}
+
+export interface SectionHeaderSearch {
+  label: string
+  placeholder: string
+}
+
+export interface SectionHeaderTab {
+  id: string
+  label: string
+}
+
+interface SectionHeaderProps {
+  actions: readonly SectionHeaderAction[]
+  layout: SectionHeaderLayout
+  requiredMark: string | null
+  search: SectionHeaderSearch | null
+  style?: StyleProp<ViewStyle>
+  supporting: string
+  tabs: readonly SectionHeaderTab[] | null
+  title: string
+}
+
+interface HeaderActions {
+  actions: readonly SectionHeaderAction[]
+  layout: SectionHeaderLayout
+  rememberTypedSearch: (typedText: string) => void
+  search: SectionHeaderSearch | null
+  typedSearch: string
+}
+
+const looks = StyleSheet.create({
+  header: {
+    alignSelf: 'stretch',
+    width: '100%',
+    gap: theme.dialogGap,
+    paddingBottom: theme.dialogGap,
+    borderBottomWidth: headerRuleWidth,
+    borderBottomColor: theme.border,
+  },
+  group: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: theme.dialogGap,
+  },
+  copyBlock: {
+    flexGrow: copyFlex,
+    flexShrink: copyFlex,
+    gap: theme.captionGap,
+  },
+  titleRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: theme.captionGap,
+  },
+  title: {
+    color: theme.foreground,
+    fontSize: theme.titleSize,
+    fontWeight: '600',
+  },
+  titleCompact: {
+    color: theme.foreground,
+    fontSize: theme.labelSize,
+    fontWeight: '600',
+  },
+  requiredMark: {
+    color: theme.destructive,
+    fontSize: theme.labelSize,
+    fontWeight: '600',
+  },
+  supporting: {
+    color: theme.mutedForeground,
+    fontSize: theme.labelSize,
+  },
+  actions: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    alignItems: 'center',
+    gap: theme.actionGap,
+  },
+  search: {
+    width: searchFieldWidth,
+  },
+})
+
+function isSearchLayout(layout: SectionHeaderLayout): boolean {
+  switch (layout) {
+    case 'search':
+    case 'searchTabs':
+      return true
+
+    case 'buttons':
+    case 'buttonGroup':
+    case 'buttonsTabs':
+    case 'buttonGroupTabs':
+    case 'label':
+      return false
+  }
+}
+
+function isTabbedLayout(layout: SectionHeaderLayout): boolean {
+  switch (layout) {
+    case 'buttonsTabs':
+    case 'searchTabs':
+    case 'buttonGroupTabs':
+      return true
+
+    case 'buttons':
+    case 'search':
+    case 'buttonGroup':
+    case 'label':
+      return false
+  }
+}
+
+function isLabelLayout(layout: SectionHeaderLayout): boolean {
+  switch (layout) {
+    case 'label':
+      return true
+
+    case 'buttons':
+    case 'search':
+    case 'buttonGroup':
+    case 'buttonsTabs':
+    case 'searchTabs':
+    case 'buttonGroupTabs':
+      return false
+  }
+}
+
+function pickTitleLook(layout: SectionHeaderLayout) {
+  switch (layout) {
+    case 'label':
+      return looks.titleCompact
+
+    case 'buttons':
+    case 'search':
+    case 'buttonGroup':
+    case 'buttonsTabs':
+    case 'searchTabs':
+    case 'buttonGroupTabs':
+      return looks.title
+  }
+}
+
+function showActionButton(action: SectionHeaderAction) {
+  const onPress = action.onPress
+
+  const isMissingPress = onPress == null
+
+  if (isMissingPress) {
+    return (
+      <Button
+        key={action.id}
+        label={action.label}
+        size="small"
+        variant={action.variant}
+      />
+    )
+  }
+
+  return (
+    <Button
+      key={action.id}
+      label={action.label}
+      onPress={onPress}
+      size="small"
+      variant={action.variant}
+    />
+  )
+}
+
+function showSearchField(headerActions: HeaderActions) {
+  const isSearchMissing = headerActions.search == null
+
+  if (isSearchMissing) {
+    throw new Error('A search section header needs a search field')
+  }
+
+  const search = headerActions.search
+
+  return (
+    <View style={looks.search}>
+      <TextField
+        label={search.label}
+        onType={headerActions.rememberTypedSearch}
+        placeholder={search.placeholder}
+        typedText={headerActions.typedSearch}
+      />
+    </View>
+  )
+}
+
+function showActions(headerActions: HeaderActions): ReactNode {
+  const isSearch = isSearchLayout(headerActions.layout)
+
+  if (isSearch) {
+    return showSearchField(headerActions)
+  }
+
+  return headerActions.actions.map(showActionButton)
+}
+
+function showTab(tab: SectionHeaderTab) {
+  return (
+    <TabsTrigger key={tab.id} value={tab.id}>
+      {tab.label}
+    </TabsTrigger>
+  )
+}
+
+function showTabRow(tabs: readonly SectionHeaderTab[]) {
+  const firstTab = tabs[0]
+
+  const isFirstTabMissing = firstTab == null
+
+  if (isFirstTabMissing) {
+    throw new Error('A tabbed section header needs a tab')
+  }
+
+  return (
+    <Tabs defaultValue={firstTab.id}>
+      <TabsList variant="line">
+        {tabs.map(showTab)}
+      </TabsList>
+    </Tabs>
+  )
+}
+
+function readTabRow(
+  layout: SectionHeaderLayout,
+  tabs: readonly SectionHeaderTab[] | null,
+) {
+  const hasTabRow = isTabbedLayout(layout)
+
+  const isThereNoTabRow = hasTabRow == false
+
+  if (isThereNoTabRow) {
+    return null
+  }
+
+  const isTabRowMissing = tabs == null
+
+  if (isTabRowMissing) {
+    throw new Error('A tabbed section header needs a tab row')
+  }
+
+  return showTabRow(tabs)
+}
+
+function showRequiredMark(
+  layout: SectionHeaderLayout,
+  requiredMark: string | null,
+) {
+  const isLabel = isLabelLayout(layout)
+
+  const isNotLabel = isLabel == false
+
+  if (isNotLabel) {
+    return null
+  }
+
+  const isMarkMissing = requiredMark == null
+
+  if (isMarkMissing) {
+    throw new Error('A label section header needs a required mark')
+  }
+
+  return <Text style={looks.requiredMark}>{requiredMark}</Text>
+}
+
+export function SectionHeader({
+  actions,
+  layout,
+  requiredMark,
+  search,
+  style,
+  supporting,
+  tabs,
+  title,
+}: SectionHeaderProps) {
+  const [typedSearch, setTypedSearch] = useState('')
+
+  function rememberTypedSearch(typedText: string) {
+    setTypedSearch(typedText)
+  }
+
+  const titleLook = pickTitleLook(layout)
+  const shownMark = showRequiredMark(layout, requiredMark)
+  const shownActions = showActions({
+    actions,
+    layout,
+    rememberTypedSearch,
+    search,
+    typedSearch,
+  })
+  const tabRow = readTabRow(layout, tabs)
+
+  return (
+    <View style={[looks.header, style]}>
+      <View style={looks.group}>
+        <View style={looks.copyBlock}>
+          <View style={looks.titleRow}>
+            <Text accessibilityRole="header" style={titleLook}>
+              {title}
+            </Text>
+            {shownMark}
+          </View>
+
+          <Text style={looks.supporting}>{supporting}</Text>
+        </View>
+
+        <View style={looks.actions}>{shownActions}</View>
+      </View>
+
+      {tabRow}
+    </View>
+  )
+}
