@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-native'
 import { Button } from 'base-native/button'
 import { Dialog } from 'base-native/dialog'
 import { useState } from 'react'
+import { expect, screen } from 'storybook/test'
 
 import en from '../en.json'
 
@@ -50,4 +51,24 @@ export default meta
 
 type Story = StoryObj<typeof meta>
 
-export const Open: Story = {}
+type PlayStep = Parameters<NonNullable<Story['play']>>[0]
+
+async function closeAndOpen({ userEvent }: PlayStep) {
+  await expect(screen.getByText(en.dialogCardTitle)).toBeVisible()
+
+  const closeButton = screen.getByRole('button', { name: en.dialogClose })
+
+  await userEvent.click(closeButton)
+
+  await expect(screen.queryByText(en.dialogCardTitle)).toBeNull()
+
+  const openButton = screen.getByRole('button', { name: en.dialogOpen })
+
+  await userEvent.click(openButton)
+
+  await expect(screen.getByText(en.dialogCardTitle)).toBeVisible()
+}
+
+export const Open: Story = {
+  play: closeAndOpen,
+}

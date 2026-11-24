@@ -9,8 +9,9 @@
     "lint": "pnpm -w exec eslint .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "storybook": "STORYBOOK_ENABLED=true expo start --host localhost --port 8091",
-    "storybook:web": "STORYBOOK_ENABLED=true expo start --web --host localhost --port 8091"
+    "storybook": "storybook dev --port 6006 --host 127.0.0.1",
+    "storybook:native": "STORYBOOK_ENABLED=true expo start --host localhost --port 8091",
+    "test:storybook": "vitest run --project=storybook"
   },
   "dependencies": {
     "base-native": "workspace:*",
@@ -29,11 +30,17 @@
   },
   "devDependencies": {
     "@storybook/addon-ondevice-actions": "10.7.2",
+    "@storybook/addon-vitest": "10.6.8",
     "@storybook/react-native": "10.7.2",
     "@storybook/react-native-ui-lite": "10.7.2",
+    "@storybook/react-native-web-vite": "10.6.8",
     "@types/react": "19.3.0",
+    "@vitest/browser": "5.1.0",
+    "@vitest/browser-playwright": "5.1.0",
+    "playwright": "1.65.1",
     "storybook": "10.6.8",
     "typescript": "6.0.3",
+    "vite": "8.3.8",
     "vitest": "5.1.0"
   }
 }

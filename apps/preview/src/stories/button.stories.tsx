@@ -1,7 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 import { Button } from 'base-native/button'
+import { expect, fn } from 'storybook/test'
 
 import en from '../en.json'
+
+const recordPress = fn()
 
 function ignorePress() {}
 
@@ -18,7 +21,29 @@ export default meta
 
 type Story = StoryObj<typeof meta>
 
-export const Primary: Story = {}
+type PlayStep = Parameters<NonNullable<Story['play']>>[0]
+
+async function pressPrimary({ args, canvas, userEvent }: PlayStep) {
+  const button = canvas.getByRole('button', { name: en.buttonPrimary })
+
+  await userEvent.click(button)
+
+  const press = args.onPress
+  const isMissing = press == null
+
+  if (isMissing) {
+    throw new Error('press missing')
+  }
+
+  await expect(press).toHaveBeenCalled()
+}
+
+export const Primary: Story = {
+  args: {
+    onPress: recordPress,
+  },
+  play: pressPrimary,
+}
 
 export const Destructive: Story = {
   args: {

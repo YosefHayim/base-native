@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
+import { expect } from 'storybook/test'
 
 import { InputOTPPreview } from '@/pages/input-otp-preview'
 
@@ -11,7 +12,24 @@ export default meta
 
 type Story = StoryObj<typeof meta>
 
-export const Default: Story = {}
+type PlayStep = Parameters<NonNullable<Story['play']>>[0]
+
+async function typeTheFirstDigit({ canvas, userEvent }: PlayStep) {
+  const field = canvas.getByRole('textbox')
+  const typedDigit = '4'
+
+  await userEvent.click(field)
+  await userEvent.type(field, typedDigit)
+
+  const digits = canvas.getAllByText(typedDigit)
+
+  await expect(digits).toHaveLength(1)
+  await expect(field).toHaveFocus()
+}
+
+export const Default: Story = {
+  play: typeTheFirstDigit,
+}
 
 export const Disabled: Story = {
   args: {

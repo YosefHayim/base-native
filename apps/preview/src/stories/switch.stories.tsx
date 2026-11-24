@@ -3,6 +3,7 @@ import { Switch, type SwitchSize } from 'base-native/switch'
 import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { expect } from 'storybook/test'
 
 import en from '../en.json'
 
@@ -59,7 +60,19 @@ export default meta
 
 type Story = StoryObj<typeof meta>
 
-export const Medium: Story = {}
+type PlayStep = Parameters<NonNullable<Story['play']>>[0]
+
+async function pressSwitch({ canvas, userEvent }: PlayStep) {
+  const switchControl = canvas.getByRole('switch')
+
+  await userEvent.click(switchControl)
+
+  await expect(switchControl).toBeChecked()
+}
+
+export const Medium: Story = {
+  play: pressSwitch,
+}
 
 export const Small: Story = {
   args: {

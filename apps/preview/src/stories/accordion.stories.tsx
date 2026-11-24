@@ -7,6 +7,7 @@ import {
 } from 'base-native/accordion'
 import { theme } from 'base-native/theme'
 import { StyleSheet } from 'react-native'
+import { expect } from 'storybook/test'
 
 import copy from '@/copy/accordion.json'
 
@@ -81,4 +82,20 @@ export default meta
 
 type Story = StoryObj<typeof meta>
 
-export const Open: Story = {}
+type PlayStep = Parameters<NonNullable<Story['play']>>[0]
+
+function namesTheReturnsSection(accessibleName: string) {
+  return accessibleName.includes(copy.secondTitle)
+}
+
+async function openReturns({ canvas, userEvent }: PlayStep) {
+  const returns = canvas.getByRole('button', { name: namesTheReturnsSection })
+
+  await userEvent.click(returns)
+
+  await expect(canvas.getByText(copy.secondBody)).toBeVisible()
+}
+
+export const Open: Story = {
+  play: openReturns,
+}

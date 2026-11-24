@@ -8,6 +8,7 @@ import {
 } from 'base-native/hover-card'
 import { theme } from 'base-native/theme'
 import { StyleSheet, Text, View } from 'react-native'
+import { expect, screen, waitFor } from 'storybook/test'
 
 import copy from '@/copy/hover-card.json'
 
@@ -48,7 +49,25 @@ export default meta
 
 type Story = StoryObj<typeof meta>
 
-export const Closed: Story = {}
+type PlayStep = Parameters<NonNullable<Story['play']>>[0]
+
+async function showTheCard({ canvas, userEvent }: PlayStep) {
+  const name = canvas.getByText(copy.name)
+  const cardOpenWaitMilliseconds = 1500
+
+  await userEvent.hover(name)
+
+  await waitFor(
+    async function showTheCardLine() {
+      await expect(screen.getByText(copy.firstLine)).toBeVisible()
+    },
+    { timeout: cardOpenWaitMilliseconds },
+  )
+}
+
+export const Closed: Story = {
+  play: showTheCard,
+}
 
 export const Open: Story = {
   args: {

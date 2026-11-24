@@ -3,6 +3,7 @@ import { Checkbox } from 'base-native/checkbox'
 import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { expect } from 'storybook/test'
 
 import copy from '@/copy/checkbox.json'
 
@@ -71,7 +72,19 @@ export default meta
 
 type Story = StoryObj<typeof meta>
 
-export const Unchecked: Story = {}
+type PlayStep = Parameters<NonNullable<Story['play']>>[0]
+
+async function pressCheckbox({ canvas, userEvent }: PlayStep) {
+  const checkbox = canvas.getByRole('checkbox')
+
+  await userEvent.click(checkbox)
+
+  await expect(checkbox).toBeChecked()
+}
+
+export const Unchecked: Story = {
+  play: pressCheckbox,
+}
 
 export const Disabled: Story = {
   args: {
