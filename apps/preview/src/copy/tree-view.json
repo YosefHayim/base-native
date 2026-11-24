@@ -1,0 +1,10 @@
+{
+  "title": "Tree view",
+  "description": "A nested list. A branch starts closed. Press it to show what sits under it. A leaf does not open.",
+  "workshop": "Workshop",
+  "clay": "Clay",
+  "glaze": "Glaze",
+  "workshopMark": "W",
+  "clayMark": "C",
+  "glazeMark": "G"
+}
