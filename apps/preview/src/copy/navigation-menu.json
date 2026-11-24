@@ -1,0 +1,11 @@
+{
+  "title": "Navigation menu",
+  "description": "Triggers that open a panel of links. The panel can sit under the row, or stay on its trigger.",
+  "sharedPanel": "Shared panel",
+  "onTheTrigger": "On the trigger",
+  "gettingStarted": "Getting started",
+  "components": "Components",
+  "introduction": "Introduction",
+  "installation": "Installation",
+  "alert": "Alert"
+}

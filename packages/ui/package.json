@@ -45,6 +45,7 @@
     "./input-otp": "./src/input-otp.tsx",
     "./scroll-area": "./src/scroll-area.tsx",
     "./field": "./src/field.tsx",
+    "./navigation-menu": "./src/navigation-menu.tsx",
     "./theme": "./src/theme.ts"
   },
   "peerDependencies": {
