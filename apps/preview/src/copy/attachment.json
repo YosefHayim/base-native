@@ -1,0 +1,8 @@
+{
+  "title": "Attachment",
+  "description": "A file chip with a title and a short line under it. Done keeps the quiet border. Error uses the destructive border and description.",
+  "doneTitle": "Notes.pdf",
+  "doneDescription": "Ready to send",
+  "errorTitle": "Photo.jpg",
+  "errorDescription": "The upload failed"
+}
