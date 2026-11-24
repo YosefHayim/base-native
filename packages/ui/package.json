@@ -25,6 +25,7 @@
     "./collapsible": "./src/collapsible.tsx",
     "./aspect-ratio": "./src/aspect-ratio.tsx",
     "./toggle": "./src/toggle.tsx",
+    "./popover": "./src/popover.tsx",
     "./theme": "./src/theme.ts"
   },
   "peerDependencies": {
