@@ -1,6 +1,7 @@
 import {
   Carousel,
   CarouselContent,
+  CarouselDots,
   CarouselItem,
   CarouselNext,
   CarouselPrevious,
@@ -15,6 +16,8 @@ type CarouselSampleOrientation = 'horizontal' | 'vertical'
 interface CarouselSampleProps {
   caption: string
   orientation: CarouselSampleOrientation
+  showsDots?: boolean
+  visibleCount?: number
 }
 
 const SLIDE_LABELS: readonly string[] = [
@@ -23,9 +26,17 @@ const SLIDE_LABELS: readonly string[] = [
   copy.slideThree,
 ]
 
+const SLIDE_CAPTIONS: readonly string[] = [
+  copy.showingFirst,
+  copy.showingSecond,
+  copy.showingThird,
+]
+
 const CAROUSEL_SAMPLES: readonly CarouselSampleProps[] = [
   { caption: copy.horizontal, orientation: 'horizontal' },
   { caption: copy.vertical, orientation: 'vertical' },
+  { caption: copy.dots, orientation: 'horizontal', showsDots: true },
+  { caption: copy.peek, orientation: 'horizontal', visibleCount: 2 },
 ]
 
 const sampleWidth = 280
@@ -87,21 +98,42 @@ function showSlide(label: string) {
   )
 }
 
-export function CarouselSample({ caption, orientation }: CarouselSampleProps) {
+function showDotRow(isShown: boolean) {
+  const isHidden = isShown == false
+
+  if (isHidden) {
+    return null
+  }
+
+  return (
+    <CarouselDots currentLabel={copy.currentSlide} labels={SLIDE_CAPTIONS} />
+  )
+}
+
+export function CarouselSample({
+  caption,
+  orientation,
+  showsDots = false,
+  visibleCount = 1,
+}: CarouselSampleProps) {
+  const isDotRowShown = showsDots == true
+
   return (
     <View style={looks.sample}>
       <Text style={looks.caption}>{caption}</Text>
 
-      <Carousel orientation={orientation}>
+      <Carousel orientation={orientation} visibleCount={visibleCount}>
         <View style={looks.frame}>
           <CarouselContent style={looks.viewport}>
             {SLIDE_LABELS.map(showSlide)}
           </CarouselContent>
         </View>
 
+        {showDotRow(isDotRowShown)}
+
         <View style={looks.controls}>
-          <CarouselPrevious />
-          <CarouselNext />
+          <CarouselPrevious label={copy.previous} />
+          <CarouselNext label={copy.next} />
         </View>
       </Carousel>
     </View>
@@ -111,9 +143,11 @@ export function CarouselSample({ caption, orientation }: CarouselSampleProps) {
 function showCarouselSample(sample: CarouselSampleProps) {
   return (
     <CarouselSample
-      key={sample.orientation}
+      key={sample.caption}
       caption={sample.caption}
       orientation={sample.orientation}
+      showsDots={sample.showsDots}
+      visibleCount={sample.visibleCount}
     />
   )
 }

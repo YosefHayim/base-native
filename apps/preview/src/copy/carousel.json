@@ -1,9 +1,17 @@
 {
   "title": "Carousel",
-  "description": "A paged set of slides. Previous and next stop at the ends.",
+  "description": "A paged set of slides. Previous and next stop at the ends. Dots name the open slide, and peek fits two slides in the row.",
   "horizontal": "Horizontal",
   "vertical": "Vertical",
+  "dots": "Dots",
+  "peek": "Peek",
   "slideOne": "1",
   "slideTwo": "2",
-  "slideThree": "3"
+  "slideThree": "3",
+  "showingFirst": "Harbor",
+  "showingSecond": "Market",
+  "showingThird": "Studio",
+  "currentSlide": "Current slide",
+  "previous": "Previous slide",
+  "next": "Next slide"
 }

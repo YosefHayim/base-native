@@ -25,6 +25,7 @@ import {
 import { theme } from './theme'
 
 const controlBorderWidth = 1
+const dotSide = 8
 
 type CarouselOrientation = 'horizontal' | 'vertical'
 
@@ -37,8 +38,9 @@ interface CarouselShare {
   orientation: CarouselOrientation
   slideIndex: number
   slideCount: number
-  pageLength: number
   slideSize: StyleProp<ViewStyle> | null
+  stepLength: number
+  visibleCount: number
   rememberSlideCount: (nextCount: number) => void
   rememberFrame: (nextFrame: FrameSize) => void
   rememberSettledIndex: (nextIndex: number) => void
@@ -49,6 +51,7 @@ interface CarouselProps {
   children: ReactNode
   orientation?: CarouselOrientation
   style?: StyleProp<ViewStyle>
+  visibleCount?: number
 }
 
 interface CarouselContentProps {
@@ -63,15 +66,29 @@ interface CarouselItemProps {
 
 interface CarouselControlProps {
   children?: ReactNode
+  label?: string
   style?: StyleProp<ViewStyle>
 }
 
 interface CarouselStepProps {
   children: ReactNode
   isDisabled: boolean
+  label?: string
   mark: string
   onPress: () => void
   style: StyleProp<ViewStyle> | undefined
+}
+
+interface CarouselDotsProps {
+  currentLabel: string
+  labels: readonly string[]
+  style?: StyleProp<ViewStyle>
+}
+
+interface SlideMeasure {
+  frame: FrameSize
+  orientation: CarouselOrientation
+  visibleCount: number
 }
 
 const EMPTY_FRAME: FrameSize = { width: 0, height: 0 }
@@ -109,6 +126,32 @@ const looks = StyleSheet.create({
     fontSize: theme.titleSize,
     fontWeight: '500',
   },
+  dots: {
+    alignItems: 'center',
+    gap: theme.captionGap,
+  },
+  slideCaption: {
+    color: theme.mutedForeground,
+    fontSize: theme.labelSize,
+  },
+  dotLine: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: theme.captionGap,
+  },
+  dot: {
+    width: dotSide,
+    height: dotSide,
+    borderRadius: dotSide / 2,
+    backgroundColor: theme.border,
+  },
+  currentDot: {
+    backgroundColor: theme.primary,
+  },
+  peekTrack: {
+    gap: theme.actionGap,
+  },
 })
 
 function readPageLength(
@@ -142,27 +185,88 @@ function readPageIndex(offset: number, pageLength: number): number {
   return page
 }
 
-function readSettledSlideIndex(
-  scroll: NativeScrollEvent,
+function readCrossLength(
   orientation: CarouselOrientation,
+  frame: FrameSize,
 ): number {
   switch (orientation) {
     case 'horizontal':
-      return readPageIndex(
-        scroll.contentOffset.x,
-        scroll.layoutMeasurement.width,
-      )
+      return frame.height
 
     case 'vertical':
-      return readPageIndex(
-        scroll.contentOffset.y,
-        scroll.layoutMeasurement.height,
-      )
+      return frame.width
   }
 }
 
-function readIsOnLastSlide(slideIndex: number, slideCount: number): boolean {
-  const lastIndex = slideCount - 1
+function readGap(visibleCount: number): number {
+  const isSingle = visibleCount == 1
+
+  if (isSingle) {
+    return 0
+  }
+
+  return theme.actionGap
+}
+
+function readSlideSpan(pageLength: number, visibleCount: number): number {
+  const gap = readGap(visibleCount)
+  const gapSlots = visibleCount - 1
+  const reserved = gap * gapSlots
+  const openLength = pageLength - reserved
+
+  return openLength / visibleCount
+}
+
+function readStepLength(pageLength: number, visibleCount: number): number {
+  const isMissing = pageLength == 0
+
+  if (isMissing) {
+    return 0
+  }
+
+  const span = readSlideSpan(pageLength, visibleCount)
+  const gap = readGap(visibleCount)
+
+  return span + gap
+}
+
+function readSettledSlideIndex(
+  scroll: NativeScrollEvent,
+  orientation: CarouselOrientation,
+  stepLength: number,
+): number {
+  switch (orientation) {
+    case 'horizontal':
+      return readPageIndex(scroll.contentOffset.x, stepLength)
+
+    case 'vertical':
+      return readPageIndex(scroll.contentOffset.y, stepLength)
+  }
+}
+
+function readLastIndex(slideCount: number, visibleCount: number): number {
+  const lastStart = slideCount - visibleCount
+  const isBeforeStart = lastStart < 0
+
+  if (isBeforeStart) {
+    return 0
+  }
+
+  return lastStart
+}
+
+function readIsOnLastSlide(
+  slideIndex: number,
+  slideCount: number,
+  visibleCount: number,
+): boolean {
+  const isCountMissing = slideCount == 0
+
+  if (isCountMissing) {
+    return false
+  }
+
+  const lastIndex = readLastIndex(slideCount, visibleCount)
   const isAtEnd = slideIndex >= lastIndex
 
   return isAtEnd
@@ -178,27 +282,92 @@ function isSameFrame(left: FrameSize, right: FrameSize): boolean {
   return left.height == right.height
 }
 
-function createSlideSize(frame: FrameSize): StyleProp<ViewStyle> | null {
-  const isWidthMissing = frame.width == 0
+function readSlidePlate(measure: SlideMeasure): ViewStyle {
+  const pageLength = readPageLength(measure.orientation, measure.frame)
+  const crossLength = readCrossLength(measure.orientation, measure.frame)
+  const span = readSlideSpan(pageLength, measure.visibleCount)
+  const isHorizontal = measure.orientation == 'horizontal'
+
+  if (isHorizontal) {
+    return { width: span, height: crossLength }
+  }
+
+  return { width: crossLength, height: span }
+}
+
+function createSlideSize(measure: SlideMeasure): StyleProp<ViewStyle> | null {
+  const isWidthMissing = measure.frame.width == 0
 
   if (isWidthMissing) {
     return null
   }
 
-  const isHeightMissing = frame.height == 0
+  const isHeightMissing = measure.frame.height == 0
 
   if (isHeightMissing) {
     return null
   }
 
+  const plate = readSlidePlate(measure)
   const slideLook = StyleSheet.create({
-    plate: {
-      width: frame.width,
-      height: frame.height,
-    },
+    plate,
   })
 
   return slideLook.plate
+}
+
+function pickContentLook(isPaged: boolean): StyleProp<ViewStyle> | undefined {
+  if (isPaged) {
+    return undefined
+  }
+
+  return looks.peekTrack
+}
+
+function readSnapInterval(
+  stepLength: number,
+  isPaged: boolean,
+): number | undefined {
+  if (isPaged) {
+    return undefined
+  }
+
+  const isMissing = stepLength == 0
+
+  if (isMissing) {
+    return undefined
+  }
+
+  return stepLength
+}
+
+function pickDotTone(isCurrent: boolean): StyleProp<ViewStyle> {
+  if (isCurrent) {
+    return [looks.dot, looks.currentDot]
+  }
+
+  return looks.dot
+}
+
+function readControlLabel(label: string | undefined, mark: string): string {
+  const isMissing = label == null
+
+  if (isMissing) {
+    return mark
+  }
+
+  return label
+}
+
+function readSlideLabel(labels: readonly string[], slideIndex: number): string {
+  const label = labels[slideIndex]
+  const isMissing = label == null
+
+  if (isMissing) {
+    throw new Error('Carousel dots are missing a slide label')
+  }
+
+  return label
 }
 
 function pickControlLook(isDisabled: boolean): StyleProp<ViewStyle> {
@@ -237,6 +406,7 @@ export function Carousel({
   children,
   orientation = 'horizontal',
   style,
+  visibleCount = 1,
 }: CarouselProps) {
   const scrollerRef = useRef<ScrollViewInstance | null>(null)
   const frameRef = useRef(EMPTY_FRAME)
@@ -306,10 +476,12 @@ export function Carousel({
   }
 
   function scrollToSlide(nextIndex: number) {
-    const length = readPageLength(orientation, frameRef.current)
+    const pageLength = readPageLength(orientation, frameRef.current)
+    const length = readStepLength(pageLength, visibleCount)
     const isLengthMissing = length == 0
 
     if (isLengthMissing) {
+      rememberSlideIndex(nextIndex)
       return
     }
 
@@ -317,6 +489,7 @@ export function Carousel({
     const isMissingScroller = scroller == null
 
     if (isMissingScroller) {
+      rememberSlideIndex(nextIndex)
       return
     }
 
@@ -336,13 +509,15 @@ export function Carousel({
   }
 
   const pageLength = readPageLength(orientation, frame)
-  const slideSize = createSlideSize(frame)
+  const stepLength = readStepLength(pageLength, visibleCount)
+  const slideSize = createSlideSize({ frame, orientation, visibleCount })
   const share: CarouselShare = {
     orientation,
     slideIndex,
     slideCount,
-    pageLength,
     slideSize,
+    stepLength,
+    visibleCount,
     rememberSlideCount,
     rememberFrame,
     rememberSettledIndex,
@@ -385,21 +560,27 @@ export function CarouselContent({ children, style }: CarouselContentProps) {
     const settledIndex = readSettledSlideIndex(
       scrollEvent.nativeEvent,
       shared.orientation,
+      shared.stepLength,
     )
 
     shared.rememberSettledIndex(settledIndex)
   }
 
+  const isPaged = shared.visibleCount == 1
+  const contentLook = pickContentLook(isPaged)
+  const snapInterval = readSnapInterval(shared.stepLength, isPaged)
   const scrollEventThrottle = 16
 
   return (
     <ScrollView
       ref={scrollerRef}
+      contentContainerStyle={contentLook}
       horizontal={isHorizontal}
-      pagingEnabled
+      pagingEnabled={isPaged}
       scrollEventThrottle={scrollEventThrottle}
       showsHorizontalScrollIndicator={false}
       showsVerticalScrollIndicator={false}
+      snapToInterval={snapInterval}
       style={[looks.viewport, style]}
       onLayout={handleContentLayout}
       onMomentumScrollEnd={handleScrollSettle}
@@ -419,14 +600,17 @@ export function CarouselItem({ children, style }: CarouselItemProps) {
 function CarouselStep({
   children,
   isDisabled,
+  label,
   mark,
   onPress,
   style,
 }: CarouselStepProps) {
   const chosenLook = pickControlLook(isDisabled)
+  const accessibleLabel = readControlLabel(label, mark)
 
   return (
     <Pressable
+      accessibilityLabel={accessibleLabel}
       accessibilityRole="button"
       accessibilityState={{ disabled: isDisabled }}
       disabled={isDisabled}
@@ -439,7 +623,51 @@ function CarouselStep({
   )
 }
 
-export function CarouselPrevious({ children, style }: CarouselControlProps) {
+interface SlideDotProps {
+  isCurrent: boolean
+}
+
+function SlideDot({ isCurrent }: SlideDotProps) {
+  const tone = pickDotTone(isCurrent)
+
+  return <View accessibilityState={{ selected: isCurrent }} style={tone} />
+}
+
+export function CarouselDots({
+  currentLabel,
+  labels,
+  style,
+}: CarouselDotsProps) {
+  const shared = useCarouselShare()
+  const caption = readSlideLabel(labels, shared.slideIndex)
+
+  function showDot(label: string) {
+    const index = labels.indexOf(label)
+    const isCurrent = index == shared.slideIndex
+
+    return <SlideDot key={label} isCurrent={isCurrent} />
+  }
+
+  return (
+    <View style={[looks.dots, style]}>
+      <Text
+        accessibilityLabel={currentLabel}
+        accessibilityLiveRegion="polite"
+        style={looks.slideCaption}
+      >
+        {caption}
+      </Text>
+
+      <View style={looks.dotLine}>{labels.map(showDot)}</View>
+    </View>
+  )
+}
+
+export function CarouselPrevious({
+  children,
+  label,
+  style,
+}: CarouselControlProps) {
   const shared = useCarouselShare()
   const isOnFirstSlide = shared.slideIndex == 0
   const stepChildren = children ?? null
@@ -451,12 +679,6 @@ export function CarouselPrevious({ children, style }: CarouselControlProps) {
       return
     }
 
-    const isLengthMissing = shared.pageLength == 0
-
-    if (isLengthMissing) {
-      return
-    }
-
     const nextIndex = shared.slideIndex - 1
 
     shared.scrollToSlide(nextIndex)
@@ -465,6 +687,7 @@ export function CarouselPrevious({ children, style }: CarouselControlProps) {
   return (
     <CarouselStep
       isDisabled={isOnFirstSlide}
+      label={label}
       mark="‹"
       style={style}
       onPress={handlePreviousPress}
@@ -474,21 +697,23 @@ export function CarouselPrevious({ children, style }: CarouselControlProps) {
   )
 }
 
-export function CarouselNext({ children, style }: CarouselControlProps) {
+export function CarouselNext({ children, label, style }: CarouselControlProps) {
   const shared = useCarouselShare()
-  const isOnLastSlide = readIsOnLastSlide(shared.slideIndex, shared.slideCount)
+  const isOnLastSlide = readIsOnLastSlide(
+    shared.slideIndex,
+    shared.slideCount,
+    shared.visibleCount,
+  )
   const stepChildren = children ?? null
 
   function handleNextPress() {
-    const isAtEnd = readIsOnLastSlide(shared.slideIndex, shared.slideCount)
+    const isAtEnd = readIsOnLastSlide(
+      shared.slideIndex,
+      shared.slideCount,
+      shared.visibleCount,
+    )
 
     if (isAtEnd) {
-      return
-    }
-
-    const isLengthMissing = shared.pageLength == 0
-
-    if (isLengthMissing) {
       return
     }
 
@@ -500,6 +725,7 @@ export function CarouselNext({ children, style }: CarouselControlProps) {
   return (
     <CarouselStep
       isDisabled={isOnLastSlide}
+      label={label}
       mark="›"
       style={style}
       onPress={handleNextPress}
