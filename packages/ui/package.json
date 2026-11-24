@@ -28,6 +28,7 @@
     "./aspect-ratio": "./src/aspect-ratio.tsx",
     "./pagination": "./src/pagination.tsx",
     "./toggle": "./src/toggle.tsx",
+    "./dropdown-menu": "./src/dropdown-menu.tsx",
     "./theme": "./src/theme.ts"
   },
   "peerDependencies": {
