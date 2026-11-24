@@ -1,0 +1,8 @@
+{
+  "title": "Credit card",
+  "description": "A card face with the holder, the last digits, and the expiry.",
+  "company": "Northwind",
+  "holder": "Ada Lovelace",
+  "lastDigits": "4242",
+  "expiry": "08 / 28"
+}

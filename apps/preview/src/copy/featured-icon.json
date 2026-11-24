@@ -1,0 +1,11 @@
+{
+  "title": "Featured icon",
+  "description": "A framed icon in four sizes and three tones.",
+  "small": "S",
+  "medium": "M",
+  "large": "L",
+  "extraLarge": "XL",
+  "light": "Light",
+  "dark": "Dark",
+  "outline": "Outline"
+}

@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 
-import { readFlagArtwork } from './flag-artwork'
+import { readFlagArtwork, readFlagBox } from './flag'
 
 function returnsNullWhenTheCodeIsUnknown() {
   const artwork = readFlagArtwork('NOT_A_CODE', 'rectangle')
@@ -28,6 +28,30 @@ function returnsTheAbkhaziaCircle() {
   expect(artwork?.startsWith('<svg')).toBe(true)
 }
 
+function returnsTheMediumRectangle() {
+  const box = readFlagBox('rectangle', 'm')
+
+  expect(box).toEqual({ width: 30, height: 20 })
+}
+
+function returnsTheSmallSquare() {
+  const box = readFlagBox('square', 's')
+
+  expect(box).toEqual({ width: 16, height: 16 })
+}
+
+function returnsTheLargeCircle() {
+  const box = readFlagBox('circle', 'l')
+
+  expect(box).toEqual({ width: 32, height: 32 })
+}
+
+function returnsTheExtraLargeRectangle() {
+  const box = readFlagBox('rectangle', 'xl')
+
+  expect(box).toEqual({ width: 60, height: 40 })
+}
+
 function describeReadFlagArtwork() {
   test('returns null when the code is unknown', returnsNullWhenTheCodeIsUnknown)
   test('returns the rectangle artwork for Israel', returnsTheIsraelRectangle)
@@ -38,4 +62,12 @@ function describeReadFlagArtwork() {
   test('returns the circle artwork for Abkhazia', returnsTheAbkhaziaCircle)
 }
 
+function describeReadFlagBox() {
+  test('returns the medium rectangle', returnsTheMediumRectangle)
+  test('returns the small square', returnsTheSmallSquare)
+  test('returns the large circle', returnsTheLargeCircle)
+  test('returns the extra large rectangle', returnsTheExtraLargeRectangle)
+}
+
 describe('readFlagArtwork', describeReadFlagArtwork)
+describe('readFlagBox', describeReadFlagBox)

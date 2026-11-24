@@ -1,0 +1,7 @@
+{
+  "title": "Badge group",
+  "description": "A badge joined to a short label.",
+  "badge": "New",
+  "label": "Check the latest release",
+  "pressed": "Opened"
+}
