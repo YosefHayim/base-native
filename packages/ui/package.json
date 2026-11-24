@@ -12,6 +12,7 @@
     "./separator": "./src/separator.tsx",
     "./skeleton": "./src/skeleton.tsx",
     "./label": "./src/label.tsx",
+    "./radio-group": "./src/radio-group.tsx",
     "./theme": "./src/theme.ts"
   },
   "peerDependencies": {
