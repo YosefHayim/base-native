@@ -1,4 +1,5 @@
 import { theme } from 'base-native/theme'
+import { usePathname } from 'expo-router'
 import type { ReactNode } from 'react'
 import {
   ScrollView,
@@ -8,14 +9,24 @@ import {
   View,
 } from 'react-native'
 
+import en from '../en.json'
 import { type DocsGroup, type DocsLink, docsGroups } from './docs-groups'
 import { DocsNavLink } from './docs-nav-link'
+import { DocsPageBody } from './docs-page-body'
 
-const sidebarWidth = 240
+const sidebarWidth = 260
 const narrowWindowWidth = 768
+const narrowNavHeight = 220
 const groupTitleSize = 12
+const groupTitleTracking = 0.6
+const pagePadding = 48
+const narrowPagePadding = 20
 
 interface DocsShellProps {
+  children: ReactNode
+}
+
+interface DocsPageProps {
   children: ReactNode
 }
 
@@ -32,52 +43,75 @@ function showGroup(group: DocsGroup) {
   )
 }
 
-export function DocsShell({ children }: DocsShellProps) {
-  const windowWidth = useWindowDimensions().width
+function DocsBrand() {
+  return (
+    <View style={looks.brandRow}>
+      <Text style={looks.brand}>{en.productName}</Text>
+    </View>
+  )
+}
 
-  const isNarrow = windowWidth < narrowWindowWidth
+function DocsPage({ children }: DocsPageProps) {
+  const pathname = usePathname()
+  const viewport = useWindowDimensions()
+  const isNarrow = viewport.width < narrowWindowWidth
+  const pagePaddingLook = isNarrow ? looks.narrowPagePadding : looks.pagePadding
+
+  return (
+    <ScrollView
+      key={pathname}
+      style={looks.page}
+      contentContainerStyle={pagePaddingLook}
+    >
+      <DocsPageBody>{children}</DocsPageBody>
+    </ScrollView>
+  )
+}
+
+export function DocsShell({ children }: DocsShellProps) {
+  const viewport = useWindowDimensions()
+  const isNarrow = viewport.width < narrowWindowWidth
+  const shellHeight = { height: viewport.height }
+
   if (isNarrow) {
     return (
-      <View style={looks.narrow}>
+      <View style={[looks.narrow, shellHeight]}>
+        <DocsBrand />
         <ScrollView
           style={looks.narrowNav}
           contentContainerStyle={looks.navPadding}
         >
           {docsGroups.map(showGroup)}
         </ScrollView>
-        <ScrollView
-          style={looks.page}
-          contentContainerStyle={looks.pagePadding}
-        >
-          {children}
-        </ScrollView>
+        <DocsPage>{children}</DocsPage>
       </View>
     )
   }
 
   return (
-    <View style={looks.wide}>
-      <ScrollView
-        style={looks.sidebar}
-        contentContainerStyle={looks.navPadding}
-      >
-        {docsGroups.map(showGroup)}
-      </ScrollView>
-      <ScrollView style={looks.page} contentContainerStyle={looks.pagePadding}>
-        {children}
-      </ScrollView>
+    <View style={[looks.wide, shellHeight]}>
+      <View style={looks.sidebar}>
+        <DocsBrand />
+        <ScrollView
+          style={looks.navScroll}
+          contentContainerStyle={looks.navPadding}
+        >
+          {docsGroups.map(showGroup)}
+        </ScrollView>
+      </View>
+      <DocsPage>{children}</DocsPage>
     </View>
   )
 }
 
 const looks = StyleSheet.create({
   wide: {
-    flex: 1,
     flexDirection: 'row',
+    overflow: 'hidden',
     backgroundColor: theme.background,
   },
   narrow: {
-    flex: 1,
+    overflow: 'hidden',
     backgroundColor: theme.background,
   },
   sidebar: {
@@ -86,29 +120,58 @@ const looks = StyleSheet.create({
     borderRightColor: theme.border,
     backgroundColor: theme.sidebar,
   },
-  narrowNav: {
+  brandRow: {
+    paddingHorizontal: 16,
+    paddingTop: 20,
+    paddingBottom: 16,
+    borderBottomWidth: 1,
+    borderBottomColor: theme.border,
+    backgroundColor: theme.sidebar,
+  },
+  brand: {
+    color: theme.foreground,
+    fontSize: theme.bodySize,
+    fontWeight: '600',
+  },
+  navScroll: {
     flex: 1,
+  },
+  narrowNav: {
+    maxHeight: narrowNavHeight,
     borderBottomWidth: 1,
     borderBottomColor: theme.border,
     backgroundColor: theme.sidebar,
   },
   navPadding: {
-    padding: theme.dialogPadding,
-    gap: theme.dialogGap,
+    paddingHorizontal: 12,
+    paddingTop: 16,
+    paddingBottom: 32,
+    gap: 20,
   },
   group: {
-    gap: theme.actionGap,
+    gap: 2,
   },
   groupTitle: {
     color: theme.mutedForeground,
     fontSize: groupTitleSize,
-    fontWeight: '500',
+    fontWeight: '600',
+    letterSpacing: groupTitleTracking,
+    textTransform: 'uppercase',
+    paddingHorizontal: 8,
+    paddingBottom: 6,
   },
   page: {
     flex: 1,
+    backgroundColor: theme.background,
   },
   pagePadding: {
-    padding: theme.dialogPadding,
-    gap: theme.dialogGap,
+    paddingHorizontal: pagePadding,
+    paddingTop: 40,
+    paddingBottom: 64,
+  },
+  narrowPagePadding: {
+    paddingHorizontal: narrowPagePadding,
+    paddingTop: 24,
+    paddingBottom: 40,
   },
 })

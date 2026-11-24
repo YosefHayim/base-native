@@ -15,16 +15,19 @@ export function IntroductionScreen() {
 
 const looks = StyleSheet.create({
   page: {
+    width: '100%',
+    maxWidth: 640,
     gap: 16,
-    maxWidth: 720,
   },
   title: {
     color: theme.foreground,
     fontSize: theme.pageTitleSize,
     fontWeight: '600',
+    letterSpacing: -0.4,
   },
   paragraph: {
-    color: theme.foreground,
+    color: theme.mutedForeground,
     fontSize: theme.bodySize,
+    lineHeight: 24,
   },
 })
