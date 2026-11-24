@@ -41,6 +41,7 @@
     "./select": "./src/select.tsx",
     "./item": "./src/item.tsx",
     "./context-menu": "./src/context-menu.tsx",
+    "./button-group": "./src/button-group.tsx",
     "./theme": "./src/theme.ts"
   },
   "peerDependencies": {
