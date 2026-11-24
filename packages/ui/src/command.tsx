@@ -1,0 +1,733 @@
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useId,
+  useState,
+  type ReactNode,
+} from 'react'
+import {
+  Modal,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
+  type StyleProp,
+  type TextStyle,
+  type ViewStyle,
+} from 'react-native'
+
+import { theme } from './theme'
+
+const HAIRLINE_WIDTH = 1
+
+interface NotedCommand {
+  commandId: string
+  commandLabel: string
+  isDisabled: boolean
+}
+
+interface CommandWriters {
+  forgetCommand: (commandId: string) => void
+  noteCommand: (noted: NotedCommand) => void
+  writeQuery: (nextQuery: string) => void
+}
+
+interface CommandShared {
+  forgetCommand: (commandId: string) => void
+  highlightedCommandId: string | null
+  noteCommand: (noted: NotedCommand) => void
+  notedCommands: readonly NotedCommand[]
+  query: string
+  writeQuery: (nextQuery: string) => void
+}
+
+interface CommandSetters {
+  setNotedCommands: (nextNotedCommands: readonly NotedCommand[]) => void
+  setQuery: (nextQuery: string) => void
+}
+
+const sharedCommand = createContext<CommandShared | null>(null)
+
+function commandLabelContainsQuery(
+  commandLabel: string,
+  query: string,
+): boolean {
+  const isQueryEmpty = query == ''
+
+  if (isQueryEmpty) {
+    return true
+  }
+
+  const foldedLabel = commandLabel.toLowerCase()
+  const foldedQuery = query.toLowerCase()
+
+  return foldedLabel.includes(foldedQuery)
+}
+
+function findNotedCommand(
+  notedCommands: readonly NotedCommand[],
+  commandId: string,
+): NotedCommand | null {
+  function sameCommand(existing: NotedCommand) {
+    return existing.commandId == commandId
+  }
+
+  const found = notedCommands.find(sameCommand)
+  const isMissing = found == null
+
+  if (isMissing) {
+    return null
+  }
+
+  return found
+}
+
+function dropNotedCommand(
+  notedCommands: readonly NotedCommand[],
+  commandId: string,
+): readonly NotedCommand[] {
+  function keepOther(existing: NotedCommand) {
+    return existing.commandId != commandId
+  }
+
+  const kept = notedCommands.filter(keepOther)
+  const isSameLength = kept.length == notedCommands.length
+
+  if (isSameLength) {
+    return notedCommands
+  }
+
+  return kept
+}
+
+function swapNotedCommand(
+  notedCommands: readonly NotedCommand[],
+  noted: NotedCommand,
+): NotedCommand[] {
+  function swapOne(existing: NotedCommand) {
+    const isSame = existing.commandId == noted.commandId
+
+    if (isSame) {
+      return noted
+    }
+
+    return existing
+  }
+
+  return notedCommands.map(swapOne)
+}
+
+function replaceNotedCommand(
+  notedCommands: readonly NotedCommand[],
+  noted: NotedCommand,
+): readonly NotedCommand[] {
+  const previous = findNotedCommand(notedCommands, noted.commandId)
+  const isNew = previous == null
+
+  if (isNew) {
+    return [...notedCommands, noted]
+  }
+
+  const isSameLabel = previous.commandLabel == noted.commandLabel
+
+  if (isSameLabel == false) {
+    return swapNotedCommand(notedCommands, noted)
+  }
+
+  const isSameDisabled = previous.isDisabled == noted.isDisabled
+
+  if (isSameDisabled) {
+    return notedCommands
+  }
+
+  return swapNotedCommand(notedCommands, noted)
+}
+
+function hasKeptCommand(
+  notedCommands: readonly NotedCommand[],
+  query: string,
+): boolean {
+  function keepNoted(noted: NotedCommand) {
+    return commandLabelContainsQuery(noted.commandLabel, query)
+  }
+
+  const kept = notedCommands.filter(keepNoted)
+  const isNoneKept = kept.length == 0
+
+  if (isNoneKept) {
+    return false
+  }
+
+  return true
+}
+
+function isHighlightCandidate(noted: NotedCommand, query: string): boolean {
+  const isKept = commandLabelContainsQuery(noted.commandLabel, query)
+
+  if (isKept == false) {
+    return false
+  }
+
+  const isDisabledChoice = noted.isDisabled
+
+  if (isDisabledChoice) {
+    return false
+  }
+
+  return true
+}
+
+function readHighlightedCommandId(
+  notedCommands: readonly NotedCommand[],
+  query: string,
+): string | null {
+  function keepCandidate(noted: NotedCommand) {
+    return isHighlightCandidate(noted, query)
+  }
+
+  const candidates = notedCommands.filter(keepCandidate)
+  const firstCandidate = candidates[0]
+  const isNone = firstCandidate == null
+
+  if (isNone) {
+    return null
+  }
+
+  return firstCandidate.commandId
+}
+
+function shouldShowCommandEmpty(
+  notedCommands: readonly NotedCommand[],
+  query: string,
+): boolean {
+  const isQueryEmpty = query == ''
+
+  if (isQueryEmpty) {
+    return false
+  }
+
+  const isAnyKept = hasKeptCommand(notedCommands, query)
+
+  if (isAnyKept) {
+    return false
+  }
+
+  return true
+}
+
+function createCommandWriters(setters: CommandSetters): CommandWriters {
+  // Effects note one command at a time, so each reads the list so far.
+  const notedCommandList: { current: readonly NotedCommand[] } = {
+    current: [],
+  }
+
+  function writeQuery(nextQuery: string) {
+    setters.setQuery(nextQuery)
+  }
+
+  function noteCommand(noted: NotedCommand) {
+    const nextNotedCommands = replaceNotedCommand(
+      notedCommandList.current,
+      noted,
+    )
+    const isUnchanged = nextNotedCommands == notedCommandList.current
+
+    if (isUnchanged) {
+      return
+    }
+
+    notedCommandList.current = nextNotedCommands
+    setters.setNotedCommands(nextNotedCommands)
+  }
+
+  function forgetCommand(commandId: string) {
+    const nextNotedCommands = dropNotedCommand(
+      notedCommandList.current,
+      commandId,
+    )
+    const isUnchanged = nextNotedCommands == notedCommandList.current
+
+    if (isUnchanged) {
+      return
+    }
+
+    notedCommandList.current = nextNotedCommands
+    setters.setNotedCommands(nextNotedCommands)
+  }
+
+  return {
+    forgetCommand,
+    noteCommand,
+    writeQuery,
+  }
+}
+
+function useCommandShared(): CommandShared {
+  const shared = useContext(sharedCommand)
+  const isMissingCommand = shared == null
+
+  if (isMissingCommand) {
+    throw new Error('Command parts must sit inside Command')
+  }
+
+  return shared
+}
+
+const listMaxHeight = 300
+const fieldVerticalPadding = 0
+
+const looks = StyleSheet.create({
+  command: {
+    flexDirection: 'column',
+    width: '100%',
+    overflow: 'hidden',
+    borderWidth: HAIRLINE_WIDTH,
+    borderColor: theme.border,
+    borderRadius: theme.radiusMedium,
+    backgroundColor: theme.background,
+  },
+  dialogFill: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: theme.dialogGap,
+  },
+  scrim: {
+    ...StyleSheet.absoluteFill,
+    backgroundColor: theme.scrim,
+  },
+  dialogCard: {
+    width: '100%',
+    maxWidth: theme.dialogMaxWidth,
+    gap: theme.dialogGap,
+    padding: theme.dialogPadding,
+    borderWidth: HAIRLINE_WIDTH,
+    borderColor: theme.border,
+    borderRadius: theme.radiusLarge,
+    backgroundColor: theme.card,
+  },
+  dialogHeading: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    justifyContent: 'space-between',
+    gap: theme.actionGap,
+  },
+  dialogCopy: {
+    flexShrink: 1,
+    gap: theme.captionGap,
+  },
+  dialogTitle: {
+    color: theme.foreground,
+    fontSize: theme.titleSize,
+    fontWeight: '600',
+  },
+  dialogDescription: {
+    color: theme.mutedForeground,
+    fontSize: theme.labelSize,
+  },
+  closeButton: {
+    paddingHorizontal: theme.actionGap,
+    paddingVertical: theme.captionGap,
+  },
+  closeMark: {
+    color: theme.mutedForeground,
+    fontSize: theme.titleSize,
+    fontWeight: '500',
+  },
+  fieldLine: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    height: theme.controlHeight,
+    gap: theme.actionGap,
+    paddingHorizontal: theme.fieldPaddingHorizontal,
+    borderBottomWidth: HAIRLINE_WIDTH,
+    borderBottomColor: theme.border,
+  },
+  disabledPlate: {
+    opacity: theme.disabledOpacity,
+  },
+  searchMark: {
+    color: theme.mutedForeground,
+    fontSize: theme.labelSize,
+  },
+  field: {
+    flex: 1,
+    paddingVertical: fieldVerticalPadding,
+    color: theme.foreground,
+    fontSize: theme.labelSize,
+  },
+  list: {
+    maxHeight: listMaxHeight,
+  },
+  empty: {
+    paddingVertical: theme.dialogGap,
+    paddingHorizontal: theme.fieldPaddingHorizontal,
+    textAlign: 'center',
+    color: theme.mutedForeground,
+    fontSize: theme.labelSize,
+  },
+  group: {
+    gap: theme.captionGap,
+    padding: theme.captionGap,
+  },
+  choice: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: theme.actionGap,
+    minHeight: theme.controlHeightSmall,
+    paddingHorizontal: theme.actionGap,
+    borderRadius: theme.radiusMedium,
+  },
+  choiceHighlighted: {
+    backgroundColor: theme.accent,
+  },
+  choiceWords: {
+    flexShrink: 1,
+    color: theme.foreground,
+    fontSize: theme.labelSize,
+  },
+  shortcut: {
+    marginStart: 'auto',
+    color: theme.mutedForeground,
+    fontSize: theme.labelSize,
+  },
+  separator: {
+    height: HAIRLINE_WIDTH,
+    width: '100%',
+    backgroundColor: theme.border,
+  },
+})
+
+interface CommandProps {
+  children: ReactNode
+  style?: StyleProp<ViewStyle>
+}
+
+export function Command({ children, style }: CommandProps) {
+  const [query, setQuery] = useState('')
+  const [notedCommands, setNotedCommands] = useState<readonly NotedCommand[]>(
+    [],
+  )
+
+  function createWriters() {
+    return createCommandWriters({ setNotedCommands, setQuery })
+  }
+
+  const [writers] = useState<CommandWriters>(createWriters)
+  const highlightedCommandId = readHighlightedCommandId(notedCommands, query)
+
+  const shared: CommandShared = {
+    forgetCommand: writers.forgetCommand,
+    highlightedCommandId,
+    noteCommand: writers.noteCommand,
+    notedCommands,
+    query,
+    writeQuery: writers.writeQuery,
+  }
+
+  return (
+    <sharedCommand.Provider value={shared}>
+      <View style={[looks.command, style]}>{children}</View>
+    </sharedCommand.Provider>
+  )
+}
+
+interface CommandDialogCloseProps {
+  isShown: boolean
+  onPress: () => void
+}
+
+function CommandDialogClose({ isShown, onPress }: CommandDialogCloseProps) {
+  const isCloseHidden = isShown == false
+
+  if (isCloseHidden) {
+    return null
+  }
+
+  return (
+    <Pressable
+      accessibilityLabel="Close"
+      accessibilityRole="button"
+      style={looks.closeButton}
+      onPress={onPress}
+    >
+      <Text style={looks.closeMark}>×</Text>
+    </Pressable>
+  )
+}
+
+interface CommandDialogProps {
+  children: ReactNode
+  description: string
+  onOpenChange: (nextOpen: boolean) => void
+  open: boolean
+  showCloseButton?: boolean
+  style?: StyleProp<ViewStyle>
+  title: string
+}
+
+export function CommandDialog({
+  children,
+  description,
+  onOpenChange,
+  open,
+  showCloseButton = true,
+  style,
+  title,
+}: CommandDialogProps) {
+  function handleClosePress() {
+    onOpenChange(false)
+  }
+
+  return (
+    <Modal
+      animationType="fade"
+      transparent
+      visible={open}
+      onRequestClose={handleClosePress}
+    >
+      <View style={looks.dialogFill}>
+        <Pressable style={looks.scrim} onPress={handleClosePress} />
+
+        <View accessibilityViewIsModal style={[looks.dialogCard, style]}>
+          <View style={looks.dialogHeading}>
+            <View style={looks.dialogCopy}>
+              <Text accessibilityRole="header" style={looks.dialogTitle}>
+                {title}
+              </Text>
+              <Text style={looks.dialogDescription}>{description}</Text>
+            </View>
+
+            <CommandDialogClose
+              isShown={showCloseButton}
+              onPress={handleClosePress}
+            />
+          </View>
+
+          <Command>{children}</Command>
+        </View>
+      </View>
+    </Modal>
+  )
+}
+
+interface CommandInputProps {
+  disabled?: boolean
+  style?: StyleProp<TextStyle>
+}
+
+function pickFieldLineLook(disabled: boolean) {
+  const isFieldDisabled = disabled
+
+  if (isFieldDisabled) {
+    return [looks.fieldLine, looks.disabledPlate]
+  }
+
+  return looks.fieldLine
+}
+
+export function CommandInput({ disabled = false, style }: CommandInputProps) {
+  const shared = useCommandShared()
+  const isEditable = disabled == false
+  const fieldLineLook = pickFieldLineLook(disabled)
+
+  function handleQueryChange(nextQuery: string) {
+    shared.writeQuery(nextQuery)
+  }
+
+  return (
+    <View style={fieldLineLook}>
+      <Text style={looks.searchMark}>⌕</Text>
+
+      <TextInput
+        accessibilityState={{ disabled }}
+        autoCapitalize="none"
+        autoCorrect={false}
+        editable={isEditable}
+        style={[looks.field, style]}
+        value={shared.query}
+        onChangeText={handleQueryChange}
+      />
+    </View>
+  )
+}
+
+interface CommandListProps {
+  children: ReactNode
+  style?: StyleProp<ViewStyle>
+}
+
+export function CommandList({ children, style }: CommandListProps) {
+  return (
+    <ScrollView
+      keyboardShouldPersistTaps="handled"
+      style={[looks.list, style]}
+    >
+      {children}
+    </ScrollView>
+  )
+}
+
+interface CommandEmptyProps {
+  children: ReactNode
+  style?: StyleProp<TextStyle>
+}
+
+export function CommandEmpty({ children, style }: CommandEmptyProps) {
+  const shared = useCommandShared()
+  const isEmptyShown = shouldShowCommandEmpty(
+    shared.notedCommands,
+    shared.query,
+  )
+  const isEmptyHidden = isEmptyShown == false
+
+  if (isEmptyHidden) {
+    return null
+  }
+
+  return <Text style={[looks.empty, style]}>{children}</Text>
+}
+
+interface CommandGroupProps {
+  children: ReactNode
+  style?: StyleProp<ViewStyle>
+}
+
+export function CommandGroup({ children, style }: CommandGroupProps) {
+  return <View style={[looks.group, style]}>{children}</View>
+}
+
+interface CommandChoiceWordsProps {
+  children: ReactNode
+}
+
+function CommandChoiceWords({ children }: CommandChoiceWordsProps) {
+  const isLabel = typeof children == 'string'
+
+  if (isLabel) {
+    return <Text style={looks.choiceWords}>{children}</Text>
+  }
+
+  return children
+}
+
+interface CommandChoiceFace {
+  pressed: boolean
+}
+
+interface CommandItemProps {
+  children: ReactNode
+  disabled?: boolean
+  onSelect?: () => void
+  style?: StyleProp<ViewStyle>
+  value: string
+}
+
+export function CommandItem({
+  children,
+  disabled = false,
+  onSelect,
+  style,
+  value: commandLabel,
+}: CommandItemProps) {
+  const commandId = useId()
+  const shared = useCommandShared()
+
+  const forgetCommand = shared.forgetCommand
+  const highlightedCommandId = shared.highlightedCommandId
+  const noteCommand = shared.noteCommand
+  const query = shared.query
+  const isHighlighted = highlightedCommandId == commandId
+
+  useEffect(
+    function noteThisCommand() {
+      noteCommand({
+        commandId,
+        commandLabel,
+        isDisabled: disabled,
+      })
+
+      return function forgetThisCommand() {
+        forgetCommand(commandId)
+      }
+    },
+    [commandId, commandLabel, disabled, forgetCommand, noteCommand],
+  )
+
+  function handleChoicePress() {
+    const isDisabledChoice = disabled
+
+    if (isDisabledChoice) {
+      return
+    }
+
+    const isMissingSelect = onSelect == null
+
+    if (isMissingSelect) {
+      return
+    }
+
+    onSelect()
+  }
+
+  function pickChoiceLook({ pressed }: CommandChoiceFace) {
+    const isDisabledChoice = disabled
+
+    if (isDisabledChoice) {
+      return [looks.choice, looks.disabledPlate, style]
+    }
+
+    const isCurrentChoice = isHighlighted
+
+    if (isCurrentChoice) {
+      return [looks.choice, looks.choiceHighlighted, style]
+    }
+
+    const isPressed = pressed
+
+    if (isPressed) {
+      return [looks.choice, looks.choiceHighlighted, style]
+    }
+
+    return [looks.choice, style]
+  }
+
+  const isKept = commandLabelContainsQuery(commandLabel, query)
+  const isHidden = isKept == false
+
+  if (isHidden) {
+    return null
+  }
+
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityState={{ disabled, selected: isHighlighted }}
+      disabled={disabled}
+      style={pickChoiceLook}
+      onPress={handleChoicePress}
+    >
+      <CommandChoiceWords>{children}</CommandChoiceWords>
+    </Pressable>
+  )
+}
+
+interface CommandShortcutProps {
+  children: ReactNode
+  style?: StyleProp<TextStyle>
+}
+
+export function CommandShortcut({ children, style }: CommandShortcutProps) {
+  return <Text style={[looks.shortcut, style]}>{children}</Text>
+}
+
+interface CommandSeparatorProps {
+  style?: StyleProp<ViewStyle>
+}
+
+export function CommandSeparator({ style }: CommandSeparatorProps) {
+  return <View style={[looks.separator, style]} />
+}
