@@ -1,0 +1,453 @@
+import { createContext, type ReactNode, useContext, useState } from 'react'
+import {
+  Pressable,
+  type StyleProp,
+  StyleSheet,
+  Text,
+  View,
+  type ViewStyle,
+} from 'react-native'
+
+import {
+  type AccordionSelection,
+  pickNextAccordionValue,
+} from './accordion-logic'
+import { theme } from './theme'
+
+const sectionBorderWidth = 1
+
+const looks = StyleSheet.create({
+  root: {
+    width: '100%',
+  },
+  section: {
+    borderBottomColor: theme.border,
+    borderBottomWidth: sectionBorderWidth,
+  },
+  trigger: {
+    alignItems: 'center',
+    flexDirection: 'row',
+    gap: theme.actionGap,
+    justifyContent: 'space-between',
+    paddingVertical: theme.buttonPaddingSmall,
+  },
+  triggerLabel: {
+    color: theme.foreground,
+    flexShrink: 1,
+    fontSize: theme.labelSize,
+    fontWeight: '500',
+  },
+  chevron: {
+    color: theme.mutedForeground,
+    fontSize: theme.labelSize,
+  },
+  disabled: {
+    opacity: theme.disabledOpacity,
+  },
+  panel: {
+    paddingBottom: theme.buttonPaddingSmall,
+  },
+  // A View does not pass color down to its text.
+  panelText: {
+    color: theme.mutedForeground,
+    fontSize: theme.labelSize,
+  },
+})
+
+interface AccordionOpen {
+  applyOpenKeys: (nextOpenKeys: readonly string[]) => void
+  isAccordionDisabled: boolean
+  isCollapsible: boolean
+  openKeys: readonly string[]
+  type: AccordionSelection
+}
+
+interface AccordionSection {
+  isSectionDisabled: boolean
+  sectionKey: string
+}
+
+const sharedAccordionOpen = createContext<AccordionOpen | null>(null)
+const sharedAccordionSection = createContext<AccordionSection | null>(null)
+
+function readInitialSingleKeys(
+  defaultValue: string | undefined,
+): readonly string[] {
+  const isMissingDefault = defaultValue == null
+
+  if (isMissingDefault) {
+    return []
+  }
+
+  return [defaultValue]
+}
+
+function readInitialMultipleKeys(
+  defaultValue: readonly string[] | undefined,
+): readonly string[] {
+  const isMissingDefault = defaultValue == null
+
+  if (isMissingDefault) {
+    return []
+  }
+
+  return [...defaultValue]
+}
+
+function readInitialOpenKeys(
+  accordionProps: AccordionProps,
+): readonly string[] {
+  switch (accordionProps.type) {
+    case 'single':
+      return readInitialSingleKeys(accordionProps.defaultValue)
+
+    case 'multiple':
+      return readInitialMultipleKeys(accordionProps.defaultValue)
+  }
+}
+
+function readControlledSingleKeys(
+  selectedKey: string | undefined,
+): readonly string[] | null {
+  const isUncontrolled = selectedKey == null
+
+  if (isUncontrolled) {
+    return null
+  }
+
+  return [selectedKey]
+}
+
+function readControlledMultipleKeys(
+  selectedKeys: readonly string[] | undefined,
+): readonly string[] | null {
+  const isUncontrolled = selectedKeys == null
+
+  if (isUncontrolled) {
+    return null
+  }
+
+  return selectedKeys
+}
+
+function pickShownOpenKeys(
+  controlledKeys: readonly string[] | null,
+  storedKeys: readonly string[],
+): readonly string[] {
+  const isUncontrolled = controlledKeys == null
+
+  if (isUncontrolled) {
+    return storedKeys
+  }
+
+  return controlledKeys
+}
+
+function readCurrentOpenKeys(
+  accordionProps: AccordionProps,
+  storedKeys: readonly string[],
+): readonly string[] {
+  switch (accordionProps.type) {
+    case 'single': {
+      const controlledKeys = readControlledSingleKeys(accordionProps.value)
+
+      return pickShownOpenKeys(controlledKeys, storedKeys)
+    }
+
+    case 'multiple': {
+      const controlledKeys = readControlledMultipleKeys(accordionProps.value)
+
+      return pickShownOpenKeys(controlledKeys, storedKeys)
+    }
+  }
+}
+
+function readSingleCollapsible(collapsible: boolean | undefined): boolean {
+  const isMissingCollapsible = collapsible == null
+
+  if (isMissingCollapsible) {
+    return false
+  }
+
+  return collapsible
+}
+
+function readIsCollapsible(accordionProps: AccordionProps): boolean {
+  switch (accordionProps.type) {
+    case 'multiple':
+      return false
+
+    case 'single':
+      return readSingleCollapsible(accordionProps.collapsible)
+  }
+}
+
+function readSingleSelectedKey(nextOpenKeys: readonly string[]): string {
+  const firstOpenKey = nextOpenKeys[0]
+
+  // Radix reports a closed single accordion as an empty string.
+  return firstOpenKey ?? ''
+}
+
+function publishSingleKey(
+  onValueChange: ((selected: string) => void) | undefined,
+  nextOpenKeys: readonly string[],
+) {
+  const isMissingChange = onValueChange == null
+
+  if (isMissingChange) {
+    return
+  }
+
+  const selectedKey = readSingleSelectedKey(nextOpenKeys)
+
+  onValueChange(selectedKey)
+}
+
+function publishMultipleKeys(
+  onValueChange: ((selected: string[]) => void) | undefined,
+  nextOpenKeys: readonly string[],
+) {
+  const isMissingChange = onValueChange == null
+
+  if (isMissingChange) {
+    return
+  }
+
+  const selectedKeys = [...nextOpenKeys]
+
+  onValueChange(selectedKeys)
+}
+
+function publishOpenKeys(
+  accordionProps: AccordionProps,
+  nextOpenKeys: readonly string[],
+): void {
+  switch (accordionProps.type) {
+    case 'single':
+      publishSingleKey(accordionProps.onValueChange, nextOpenKeys)
+      return
+
+    case 'multiple':
+      publishMultipleKeys(accordionProps.onValueChange, nextOpenKeys)
+      return
+  }
+}
+
+function useAccordionOpen(): AccordionOpen {
+  const accordionOpen = useContext(sharedAccordionOpen)
+
+  const isAccordionMissing = accordionOpen == null
+
+  if (isAccordionMissing) {
+    throw new Error('Accordion parts need to sit inside Accordion')
+  }
+
+  return accordionOpen
+}
+
+function useAccordionSection(): AccordionSection {
+  const section = useContext(sharedAccordionSection)
+
+  const isSectionMissing = section == null
+
+  if (isSectionMissing) {
+    throw new Error('Accordion parts need to sit inside AccordionItem')
+  }
+
+  return section
+}
+
+function isTriggerBlocked(
+  isAccordionDisabled: boolean,
+  isSectionDisabled: boolean,
+): boolean {
+  const isAccordionBlocked = isAccordionDisabled
+
+  if (isAccordionBlocked) {
+    return true
+  }
+
+  return isSectionDisabled
+}
+
+function pickTriggerLook(
+  isBlocked: boolean,
+  style: StyleProp<ViewStyle> | undefined,
+) {
+  const isPressBlocked = isBlocked
+
+  if (isPressBlocked) {
+    return [looks.trigger, looks.disabled, style]
+  }
+
+  return [looks.trigger, style]
+}
+
+interface AccordionSharedProps {
+  children: ReactNode
+  disabled?: boolean
+  style?: StyleProp<ViewStyle>
+}
+
+interface AccordionSingleProps extends AccordionSharedProps {
+  collapsible?: boolean
+  defaultValue?: string
+  onValueChange?: (selected: string) => void
+  type: 'single'
+  value?: string
+}
+
+interface AccordionMultipleProps extends AccordionSharedProps {
+  defaultValue?: string[]
+  onValueChange?: (selected: string[]) => void
+  type: 'multiple'
+  value?: string[]
+}
+
+type AccordionProps = AccordionSingleProps | AccordionMultipleProps
+
+export function Accordion(accordionProps: AccordionProps) {
+  function createStoredKeys() {
+    return readInitialOpenKeys(accordionProps)
+  }
+
+  const [storedKeys, setStoredKeys] = useState(createStoredKeys)
+  const isAccordionDisabled = accordionProps.disabled == true
+  const isCollapsible = readIsCollapsible(accordionProps)
+  const openKeys = readCurrentOpenKeys(accordionProps, storedKeys)
+
+  function applyOpenKeys(nextOpenKeys: readonly string[]) {
+    const isUncontrolled = accordionProps.value == null
+
+    if (isUncontrolled) {
+      setStoredKeys(nextOpenKeys)
+    }
+
+    publishOpenKeys(accordionProps, nextOpenKeys)
+  }
+
+  const accordionOpen: AccordionOpen = {
+    applyOpenKeys,
+    isAccordionDisabled,
+    isCollapsible,
+    openKeys,
+    type: accordionProps.type,
+  }
+
+  return (
+    <sharedAccordionOpen.Provider value={accordionOpen}>
+      <View style={[looks.root, accordionProps.style]}>
+        {accordionProps.children}
+      </View>
+    </sharedAccordionOpen.Provider>
+  )
+}
+
+interface AccordionItemProps {
+  children: ReactNode
+  disabled?: boolean
+  style?: StyleProp<ViewStyle>
+  value: string
+}
+
+export function AccordionItem({
+  children,
+  disabled = false,
+  style,
+  value: sectionKey,
+}: AccordionItemProps) {
+  const section: AccordionSection = {
+    isSectionDisabled: disabled,
+    sectionKey,
+  }
+
+  return (
+    <sharedAccordionSection.Provider value={section}>
+      <View style={[looks.section, style]}>{children}</View>
+    </sharedAccordionSection.Provider>
+  )
+}
+
+interface AccordionTriggerProps {
+  children: ReactNode
+  style?: StyleProp<ViewStyle>
+}
+
+export function AccordionTrigger({ children, style }: AccordionTriggerProps) {
+  const accordionOpen = useAccordionOpen()
+  const section = useAccordionSection()
+  const isOpen = accordionOpen.openKeys.includes(section.sectionKey)
+  const isBlocked = isTriggerBlocked(
+    accordionOpen.isAccordionDisabled,
+    section.isSectionDisabled,
+  )
+
+  function handleTriggerPress() {
+    const isPressBlocked = isBlocked
+
+    if (isPressBlocked) {
+      return
+    }
+
+    const nextOpenKeys = pickNextAccordionValue(
+      accordionOpen.openKeys,
+      section.sectionKey,
+      accordionOpen.type,
+      accordionOpen.isCollapsible,
+    )
+
+    accordionOpen.applyOpenKeys(nextOpenKeys)
+  }
+
+  const triggerLook = pickTriggerLook(isBlocked, style)
+
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityState={{ disabled: isBlocked, expanded: isOpen }}
+      aria-expanded={isOpen}
+      disabled={isBlocked}
+      style={triggerLook}
+      onPress={handleTriggerPress}
+    >
+      <Text style={looks.triggerLabel}>{children}</Text>
+      <Text accessible={false} style={looks.chevron}>
+        ›
+      </Text>
+    </Pressable>
+  )
+}
+
+interface AccordionContentProps {
+  children: ReactNode
+  style?: StyleProp<ViewStyle>
+}
+
+function AccordionPanelBody({ children }: AccordionContentProps) {
+  const isStringChild = typeof children == 'string'
+
+  if (isStringChild) {
+    return <Text style={looks.panelText}>{children}</Text>
+  }
+
+  return children
+}
+
+export function AccordionContent({ children, style }: AccordionContentProps) {
+  const accordionOpen = useAccordionOpen()
+  const section = useAccordionSection()
+  const isOpen = accordionOpen.openKeys.includes(section.sectionKey)
+
+  const isClosed = isOpen == false
+
+  if (isClosed) {
+    return null
+  }
+
+  return (
+    <View style={[looks.panel, style]}>
+      <AccordionPanelBody>{children}</AccordionPanelBody>
+    </View>
+  )
+}

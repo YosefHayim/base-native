@@ -1,0 +1,6 @@
+{
+  "title": "Toggle",
+  "description": "A button that stays on or off. The first is controlled. The second uses the outline look.",
+  "controlledLabel": "Bold",
+  "outlineLabel": "Italic"
+}
