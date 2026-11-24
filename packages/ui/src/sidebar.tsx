@@ -1,4 +1,10 @@
-import { createContext, type ReactNode, useContext, useState } from 'react'
+import {
+  createContext,
+  type ReactElement,
+  type ReactNode,
+  useContext,
+  useState,
+} from 'react'
 import {
   Dimensions,
   Modal,
@@ -27,6 +33,22 @@ type SidebarVariant = 'sidebar' | 'floating' | 'inset'
 
 type SidebarCollapsible = 'offcanvas' | 'icon' | 'none'
 
+type SidebarLayout =
+  | 'simple'
+  | 'dualTier'
+  | 'slim'
+  | 'sectionDividers'
+  | 'sectionSubheadings'
+
+type SidebarShell = 'column' | 'railBesideColumn' | 'railOnly'
+
+interface SidebarRailMark {
+  mark: string
+  name: string
+}
+
+type SidebarRailPress = (railName: string) => void
+
 type SidebarMenuButtonVariant = 'default' | 'outline'
 
 type SidebarMenuButtonSize = 'default' | 'sm' | 'lg'
@@ -48,8 +70,10 @@ const sharedSidebar = createContext<SidebarShared | null>(null)
 
 const collapsedOffcanvasWidth = 0
 const sidebarIconWidth = 48
+const iconRailWidth = 64
 const sidebarRailWidth = 16
 const skeletonBarWidth = '70%'
+const noRailMarks: readonly SidebarRailMark[] = []
 
 const looks = StyleSheet.create({
   provider: {
@@ -298,6 +322,35 @@ const looks = StyleSheet.create({
     color: theme.foreground,
     fontSize: theme.labelSize,
   },
+  dualTier: {
+    flexDirection: 'row',
+    alignItems: 'stretch',
+  },
+  iconRail: {
+    width: iconRailWidth,
+    alignSelf: 'stretch',
+    flexDirection: 'column',
+    alignItems: 'center',
+    gap: theme.actionGap,
+    paddingVertical: theme.actionGap,
+    backgroundColor: theme.secondary,
+  },
+  railMark: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    width: theme.controlHeight,
+    height: theme.controlHeight,
+    borderRadius: theme.radiusMedium,
+    backgroundColor: theme.transparent,
+  },
+  railMarkChosen: {
+    backgroundColor: theme.background,
+  },
+  railMarkLabel: {
+    color: theme.secondaryForeground,
+    fontSize: theme.labelSize,
+    fontWeight: '600',
+  },
 })
 
 type SidebarWidthLook =
@@ -399,6 +452,35 @@ function pickSidebarVariantLook(variant: SidebarVariant): SidebarVariantLook {
     case 'inset':
       return looks.variantFramed
   }
+}
+
+function pickSidebarShell(layout: SidebarLayout): SidebarShell {
+  switch (layout) {
+    case 'simple':
+      return 'column'
+
+    case 'sectionDividers':
+      return 'column'
+
+    case 'sectionSubheadings':
+      return 'column'
+
+    case 'dualTier':
+      return 'railBesideColumn'
+
+    case 'slim':
+      return 'railOnly'
+  }
+}
+
+function pickRailMarkLook(isChosen: boolean): StyleProp<ViewStyle> {
+  const isCurrent = isChosen
+
+  if (isCurrent) {
+    return [looks.railMark, looks.railMarkChosen]
+  }
+
+  return looks.railMark
 }
 
 function pickSidebarSideLook(side: SidebarSide): SidebarSideLook {
@@ -698,21 +780,89 @@ function SidebarColumn({
   )
 }
 
-interface SidebarProps {
-  children: ReactNode
-  side?: SidebarSide
-  variant?: SidebarVariant
-  collapsible?: SidebarCollapsible
+interface SidebarRailButtonProps {
+  isChosen: boolean
+  mark: string
+  name: string
+  onRailPress?: SidebarRailPress
+}
+
+function SidebarRailButton({
+  isChosen,
+  mark,
+  name,
+  onRailPress,
+}: SidebarRailButtonProps) {
+  function handleRailPress() {
+    const isMissingPress = onRailPress == null
+
+    if (isMissingPress) {
+      return
+    }
+
+    onRailPress(name)
+  }
+
+  const markLook = pickRailMarkLook(isChosen)
+
+  return (
+    <Pressable
+      accessibilityLabel={name}
+      accessibilityRole="button"
+      accessibilityState={{ selected: isChosen }}
+      onPress={handleRailPress}
+      style={markLook}
+    >
+      <Text style={looks.railMarkLabel}>{mark}</Text>
+    </Pressable>
+  )
+}
+
+interface SidebarIconRailProps {
+  chosenRailName: string | null
+  marks: readonly SidebarRailMark[]
+  onRailPress?: SidebarRailPress
   style?: StyleProp<ViewStyle>
 }
 
-export function Sidebar({
-  children,
-  side = 'left',
-  variant = 'sidebar',
-  collapsible = 'offcanvas',
+function SidebarIconRail({
+  chosenRailName,
+  marks,
+  onRailPress,
   style,
-}: SidebarProps) {
+}: SidebarIconRailProps) {
+  function showRailMark(railMark: SidebarRailMark) {
+    const isChosen = railMark.name == chosenRailName
+
+    return (
+      <SidebarRailButton
+        isChosen={isChosen}
+        key={railMark.name}
+        mark={railMark.mark}
+        name={railMark.name}
+        onRailPress={onRailPress}
+      />
+    )
+  }
+
+  return <View style={[looks.iconRail, style]}>{marks.map(showRailMark)}</View>
+}
+
+interface SidebarFrameProps {
+  children: ReactNode
+  collapsible: SidebarCollapsible
+  side: SidebarSide
+  style?: StyleProp<ViewStyle>
+  variant: SidebarVariant
+}
+
+function SidebarFrame({
+  children,
+  collapsible,
+  side,
+  style,
+  variant,
+}: SidebarFrameProps) {
   const sidebar = useSidebar()
 
   const isPhone = sidebar.isMobile
@@ -735,6 +885,77 @@ export function Sidebar({
       {children}
     </SidebarColumn>
   )
+}
+
+interface SidebarProps {
+  children?: ReactNode
+  side?: SidebarSide
+  variant?: SidebarVariant
+  collapsible?: SidebarCollapsible
+  layout?: SidebarLayout
+  railMarks?: readonly SidebarRailMark[]
+  chosenRailName?: string | null
+  onRailPress?: SidebarRailPress
+  style?: StyleProp<ViewStyle>
+}
+
+export function Sidebar({
+  children,
+  side = 'left',
+  variant = 'sidebar',
+  collapsible = 'offcanvas',
+  layout = 'simple',
+  railMarks = noRailMarks,
+  chosenRailName = null,
+  onRailPress,
+  style,
+}: SidebarProps): ReactElement {
+  const columnChildren = children ?? null
+  const shell = pickSidebarShell(layout)
+
+  switch (shell) {
+    case 'railOnly':
+      return (
+        <SidebarIconRail
+          chosenRailName={chosenRailName}
+          marks={railMarks}
+          onRailPress={onRailPress}
+          style={style}
+        />
+      )
+
+    case 'railBesideColumn':
+      return (
+        <View style={looks.dualTier}>
+          <SidebarIconRail
+            chosenRailName={chosenRailName}
+            marks={railMarks}
+            onRailPress={onRailPress}
+          />
+
+          <SidebarFrame
+            collapsible={collapsible}
+            side={side}
+            style={style}
+            variant={variant}
+          >
+            {columnChildren}
+          </SidebarFrame>
+        </View>
+      )
+
+    case 'column':
+      return (
+        <SidebarFrame
+          collapsible={collapsible}
+          side={side}
+          style={style}
+          variant={variant}
+        >
+          {columnChildren}
+        </SidebarFrame>
+      )
+  }
 }
 
 interface SidebarTriggerProps {

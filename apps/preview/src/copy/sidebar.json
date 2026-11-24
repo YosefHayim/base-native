@@ -4,5 +4,13 @@
   "header": "Workspace",
   "firstPage": "Inbox",
   "secondPage": "Reports",
-  "pageTitle": "Inbox"
+  "thirdPage": "Settings",
+  "fourthPage": "Team",
+  "pageTitle": "Inbox",
+  "groupLabel": "Work",
+  "nestedPage": "Drafts",
+  "railInbox": "In",
+  "railReports": "Re",
+  "railSettings": "Se",
+  "currentPage": "Current page"
 }
