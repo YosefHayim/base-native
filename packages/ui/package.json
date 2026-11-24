@@ -43,6 +43,13 @@
     "./context-menu": "./src/context-menu.tsx",
     "./button-group": "./src/button-group.tsx",
     "./input-otp": "./src/input-otp.tsx",
+    "./scroll-area": "./src/scroll-area.tsx",
+    "./field": "./src/field.tsx",
+    "./input-group": "./src/input-group.tsx",
+    "./calendar": "./src/calendar.tsx",
+    "./chart": "./src/chart.tsx",
+    "./carousel": "./src/carousel.tsx",
+    "./navigation-menu": "./src/navigation-menu.tsx",
     "./command": "./src/command.tsx",
     "./theme": "./src/theme.ts"
   },
