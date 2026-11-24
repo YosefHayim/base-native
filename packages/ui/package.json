@@ -31,6 +31,7 @@
     "./pagination": "./src/pagination.tsx",
     "./toggle": "./src/toggle.tsx",
     "./drawer": "./src/drawer.tsx",
+    "./alert-dialog": "./src/alert-dialog.tsx",
     "./theme": "./src/theme.ts"
   },
   "peerDependencies": {

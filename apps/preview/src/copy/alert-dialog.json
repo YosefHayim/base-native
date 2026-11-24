@@ -1,0 +1,10 @@
+{
+  "title": "Alert dialog",
+  "description": "A dialog that stays open until the person presses cancel or the action. The overlay does not close it.",
+  "trigger": "Delete the note",
+  "dialogTitle": "Delete this note?",
+  "dialogDescription": "This cannot be undone. The note is removed for good.",
+  "cancel": "Cancel",
+  "action": "Delete",
+  "mediaMark": "!"
+}
