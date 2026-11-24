@@ -1,0 +1,10 @@
+{
+  "title": "Form",
+  "description": "A label, a text field, a short note, and an error.",
+  "fieldName": "email",
+  "fieldLabel": "Email",
+  "fieldDescription": "Used to send the receipt.",
+  "fieldError": "Enter an email address.",
+  "placeholder": "you@example.com",
+  "typedText": "not-an-email"
+}
