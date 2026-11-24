@@ -1,0 +1,1099 @@
+import {
+  Children,
+  createContext,
+  isValidElement,
+  useContext,
+  useRef,
+  useState,
+  type ReactElement,
+  type ReactNode,
+} from 'react'
+import {
+  PanResponder,
+  StyleSheet,
+  Text,
+  View,
+  type GestureResponderEvent,
+  type LayoutChangeEvent,
+  type StyleProp,
+  type ViewStyle,
+} from 'react-native'
+
+import { theme } from './theme'
+
+const FULL_PERCENT = 100
+const HANDLE_THICKNESS = 1
+
+const EMPTY_FLEX = 0
+
+type ResizableOrientation = 'horizontal' | 'vertical'
+
+interface GroupMeasure {
+  width: number
+  height: number
+}
+
+interface PanelAsk {
+  defaultSize: number | null
+  minSize: number
+}
+
+interface PanelSize {
+  percent: number
+  minSize: number
+}
+
+interface PagePoint {
+  across: number
+  down: number
+}
+
+interface DragGrant extends PagePoint {
+  panelSizes: readonly PanelSize[]
+}
+
+interface SplitPair {
+  leadingPercent: number
+  trailingPercent: number
+}
+
+interface SplitDrag {
+  panelSizes: readonly PanelSize[]
+  leadingIndex: number
+  trailingIndex: number
+  deltaPercent: number
+}
+
+interface PanelPlacement {
+  kind: 'panel'
+  panelIndex: number
+  childKey: string
+  ask: PanelAsk
+  child: ReactElement<ResizablePanelProps>
+}
+
+interface HandlePlacement {
+  kind: 'handle'
+  leadingIndex: number
+  trailingIndex: number
+  childKey: string
+  child: ReactElement
+}
+
+interface OtherPlacement {
+  kind: 'other'
+  child: ReactNode
+}
+
+type ChildPlacement = PanelPlacement | HandlePlacement | OtherPlacement
+
+interface PlacementWalk {
+  placements: readonly ChildPlacement[]
+  panelCount: number
+}
+
+interface PanelPlace {
+  panelIndex: number
+}
+
+interface HandlePlace {
+  leadingIndex: number
+  trailingIndex: number
+}
+
+interface ResizableShare {
+  orientation: ResizableOrientation
+  panelSizes: readonly PanelSize[]
+  freeLength: number
+  replacePanelSizes: (nextSizes: readonly PanelSize[]) => void
+}
+
+interface HandleSession {
+  orientation: ResizableOrientation
+  freeLength: number
+  panelSizes: readonly PanelSize[]
+  leadingIndex: number
+  trailingIndex: number
+  replacePanelSizes: (nextSizes: readonly PanelSize[]) => void
+}
+
+const EMPTY_MEASURE: GroupMeasure = { width: 0, height: 0 }
+
+const SharedResizable = createContext<ResizableShare | null>(null)
+const SharedPanelPlace = createContext<PanelPlace | null>(null)
+const SharedHandlePlace = createContext<HandlePlace | null>(null)
+
+const handleLayer = 1
+
+const looks = StyleSheet.create({
+  group: {
+    width: '100%',
+    overflow: 'hidden',
+  },
+  groupAcross: {
+    flexDirection: 'row',
+  },
+  groupDown: {
+    flexDirection: 'column',
+  },
+  panel: {
+    minWidth: EMPTY_FLEX,
+    minHeight: EMPTY_FLEX,
+    overflow: 'hidden',
+  },
+  handle: {
+    zIndex: handleLayer,
+    flexGrow: EMPTY_FLEX,
+    flexShrink: EMPTY_FLEX,
+    backgroundColor: theme.border,
+  },
+  handleAcross: {
+    width: HANDLE_THICKNESS,
+  },
+  handleDown: {
+    height: HANDLE_THICKNESS,
+  },
+  // The grip is out of flow so the handle line stays 1px.
+  gripAnchor: {
+    position: 'absolute',
+    top: 0,
+    right: 0,
+    bottom: 0,
+    left: 0,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  gripPlate: {
+    width: theme.switchThumb,
+    height: theme.controlHeightExtraSmall,
+    borderRadius: theme.radiusMedium,
+    backgroundColor: theme.border,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  gripTurned: {
+    transform: [{ rotate: '90deg' }],
+  },
+  gripMark: {
+    color: theme.foreground,
+    fontSize: theme.labelSize,
+    lineHeight: theme.controlHeightExtraSmall,
+  },
+})
+
+function placePanelSize(percent: number): ViewStyle {
+  return {
+    flexBasis: EMPTY_FLEX,
+    flexGrow: percent,
+    flexShrink: EMPTY_FLEX,
+  }
+}
+
+function pickGroupLook(orientation: ResizableOrientation): ViewStyle {
+  switch (orientation) {
+    case 'horizontal':
+      return looks.groupAcross
+
+    case 'vertical':
+      return looks.groupDown
+  }
+}
+
+function pickHandleLook(orientation: ResizableOrientation): ViewStyle {
+  switch (orientation) {
+    case 'horizontal':
+      return looks.handleAcross
+
+    case 'vertical':
+      return looks.handleDown
+  }
+}
+
+function pickGripLook(orientation: ResizableOrientation): StyleProp<ViewStyle> {
+  switch (orientation) {
+    case 'horizontal':
+      return looks.gripPlate
+
+    case 'vertical':
+      return [looks.gripPlate, looks.gripTurned]
+  }
+}
+
+function readAxisLength(
+  measure: GroupMeasure,
+  orientation: ResizableOrientation,
+): number {
+  switch (orientation) {
+    case 'horizontal':
+      return measure.width
+
+    case 'vertical':
+      return measure.height
+  }
+}
+
+function readFreeLength(
+  measure: GroupMeasure,
+  orientation: ResizableOrientation,
+  handleCount: number,
+): number {
+  const axisLength = readAxisLength(measure, orientation)
+  const handleSpan = handleCount * HANDLE_THICKNESS
+  const freeLength = axisLength - handleSpan
+
+  const isFreeLengthEmpty = freeLength <= 0
+
+  if (isFreeLengthEmpty) {
+    return 0
+  }
+
+  return freeLength
+}
+
+function readPagePoint(event: GestureResponderEvent): PagePoint {
+  return {
+    across: event.nativeEvent.pageX,
+    down: event.nativeEvent.pageY,
+  }
+}
+
+function readPixelDelta(
+  point: PagePoint,
+  grant: DragGrant,
+  orientation: ResizableOrientation,
+): number {
+  switch (orientation) {
+    case 'horizontal':
+      return point.across - grant.across
+
+    case 'vertical':
+      return point.down - grant.down
+  }
+}
+
+function readDeltaPercent(pixelDelta: number, freeLength: number): number {
+  const isLengthEmpty = freeLength == 0
+
+  if (isLengthEmpty) {
+    return 0
+  }
+
+  return (pixelDelta / freeLength) * FULL_PERCENT
+}
+
+function addNumber(total: number, amount: number): number {
+  return total + amount
+}
+
+function sumNumbers(amounts: readonly number[]): number {
+  return amounts.reduce(addNumber, 0)
+}
+
+function addMissingDefault(total: number, ask: PanelAsk): number {
+  const isMissing = ask.defaultSize == null
+
+  if (isMissing) {
+    return total + 1
+  }
+
+  return total
+}
+
+function countMissingDefaults(asks: readonly PanelAsk[]): number {
+  return asks.reduce(addMissingDefault, 0)
+}
+
+function addExplicitSize(total: number, ask: PanelAsk): number {
+  const isMissing = ask.defaultSize == null
+
+  if (isMissing) {
+    return total
+  }
+
+  return total + ask.defaultSize
+}
+
+function sumExplicitSizes(asks: readonly PanelAsk[]): number {
+  return asks.reduce(addExplicitSize, 0)
+}
+
+function shareEvenPercents(panelCount: number): readonly number[] {
+  const isThereNoPanel = panelCount == 0
+
+  if (isThereNoPanel) {
+    return []
+  }
+
+  const evenPercent = FULL_PERCENT / panelCount
+
+  function readEvenPercent(): number {
+    return evenPercent
+  }
+
+  return Array.from({ length: panelCount }, readEvenPercent)
+}
+
+function scaleToFullPercent(asks: readonly PanelAsk[]): readonly number[] {
+  const explicitSum = sumExplicitSizes(asks)
+
+  const isSumEmpty = explicitSum == 0
+
+  if (isSumEmpty) {
+    return shareEvenPercents(asks.length)
+  }
+
+  function scaleAsk(ask: PanelAsk): number {
+    const isMissing = ask.defaultSize == null
+
+    if (isMissing) {
+      return 0
+    }
+
+    return (ask.defaultSize / explicitSum) * FULL_PERCENT
+  }
+
+  return asks.map(scaleAsk)
+}
+
+function shareLeftoverPercents(
+  asks: readonly PanelAsk[],
+  explicitSum: number,
+  missingCount: number,
+): readonly number[] {
+  const leftover = FULL_PERCENT - explicitSum
+  const eachMissing = leftover / missingCount
+
+  function readPercent(ask: PanelAsk): number {
+    const isMissing = ask.defaultSize == null
+
+    if (isMissing) {
+      return eachMissing
+    }
+
+    return ask.defaultSize
+  }
+
+  return asks.map(readPercent)
+}
+
+function assignRawPercents(asks: readonly PanelAsk[]): readonly number[] {
+  const missingCount = countMissingDefaults(asks)
+
+  const isNoneMissing = missingCount == 0
+
+  if (isNoneMissing) {
+    return scaleToFullPercent(asks)
+  }
+
+  const explicitSum = sumExplicitSizes(asks)
+
+  const isOverfull = explicitSum > FULL_PERCENT
+
+  if (isOverfull) {
+    return scaleToFullPercent(asks)
+  }
+
+  return shareLeftoverPercents(asks, explicitSum, missingCount)
+}
+
+function listDeficits(
+  percents: readonly number[],
+  asks: readonly PanelAsk[],
+): readonly number[] {
+  function readDeficit(percent: number, panelIndex: number): number {
+    const ask = asks[panelIndex]
+
+    const isAskMissing = ask == null
+
+    if (isAskMissing) {
+      return 0
+    }
+
+    const gap = ask.minSize - percent
+
+    const isAboveMin = gap <= 0
+
+    if (isAboveMin) {
+      return 0
+    }
+
+    return gap
+  }
+
+  return percents.map(readDeficit)
+}
+
+function listSlacks(
+  percents: readonly number[],
+  asks: readonly PanelAsk[],
+): readonly number[] {
+  function readSlack(percent: number, panelIndex: number): number {
+    const ask = asks[panelIndex]
+
+    const isAskMissing = ask == null
+
+    if (isAskMissing) {
+      return 0
+    }
+
+    const room = percent - ask.minSize
+
+    const isAtMin = room <= 0
+
+    if (isAtMin) {
+      return 0
+    }
+
+    return room
+  }
+
+  return percents.map(readSlack)
+}
+
+function liftPercentsToMinSize(
+  percents: readonly number[],
+  asks: readonly PanelAsk[],
+): readonly number[] {
+  const deficits = listDeficits(percents, asks)
+  const slacks = listSlacks(percents, asks)
+  const totalDeficit = sumNumbers(deficits)
+  const totalSlack = sumNumbers(slacks)
+
+  const isAlreadyFitting = totalDeficit == 0
+
+  if (isAlreadyFitting) {
+    return percents
+  }
+
+  const isThereNoSlack = totalSlack == 0
+
+  if (isThereNoSlack) {
+    return percents
+  }
+
+  const moved = Math.min(totalDeficit, totalSlack)
+
+  function liftOne(percent: number, panelIndex: number): number {
+    const deficit = deficits[panelIndex] ?? 0
+    const slack = slacks[panelIndex] ?? 0
+
+    const isShort = deficit > 0
+
+    if (isShort) {
+      const share = (deficit / totalDeficit) * moved
+
+      return percent + share
+    }
+
+    const hasSlack = slack > 0
+
+    if (hasSlack) {
+      const share = (slack / totalSlack) * moved
+
+      return percent - share
+    }
+
+    return percent
+  }
+
+  return percents.map(liftOne)
+}
+
+function sharePanelPercents(asks: readonly PanelAsk[]): readonly number[] {
+  const isThereNoPanel = asks.length == 0
+
+  if (isThereNoPanel) {
+    return []
+  }
+
+  const rawPercents = assignRawPercents(asks)
+
+  return liftPercentsToMinSize(rawPercents, asks)
+}
+
+function createPanelSizes(asks: readonly PanelAsk[]): readonly PanelSize[] {
+  const percents = sharePanelPercents(asks)
+
+  function pairSize(ask: PanelAsk, panelIndex: number): PanelSize {
+    const percent = percents[panelIndex]
+
+    const isPercentMissing = percent == null
+
+    if (isPercentMissing) {
+      return { percent: 0, minSize: ask.minSize }
+    }
+
+    return { percent, minSize: ask.minSize }
+  }
+
+  return asks.map(pairSize)
+}
+
+function readIndexedPanelSize(
+  panelSizes: readonly PanelSize[],
+  panelIndex: number,
+): PanelSize {
+  const panelSize = panelSizes[panelIndex]
+
+  const isMissingSize = panelSize == null
+
+  if (isMissingSize) {
+    throw new Error('ResizablePanel has no size in its group')
+  }
+
+  return panelSize
+}
+
+interface SplitClamp {
+  leadingPercent: number
+  trailingPercent: number
+  leadingMin: number
+  trailingMin: number
+  pairSum: number
+}
+
+function clampSplit(clamp: SplitClamp): SplitPair {
+  const isLeadingTooSmall = clamp.leadingPercent < clamp.leadingMin
+
+  if (isLeadingTooSmall) {
+    return {
+      leadingPercent: clamp.leadingMin,
+      trailingPercent: clamp.pairSum - clamp.leadingMin,
+    }
+  }
+
+  const isTrailingTooSmall = clamp.trailingPercent < clamp.trailingMin
+
+  if (isTrailingTooSmall) {
+    return {
+      leadingPercent: clamp.pairSum - clamp.trailingMin,
+      trailingPercent: clamp.trailingMin,
+    }
+  }
+
+  return {
+    leadingPercent: clamp.leadingPercent,
+    trailingPercent: clamp.trailingPercent,
+  }
+}
+
+function replaceSplitPair(
+  panelSizes: readonly PanelSize[],
+  leadingIndex: number,
+  trailingIndex: number,
+  pair: SplitPair,
+): readonly PanelSize[] {
+  function replaceOne(panelSize: PanelSize, panelIndex: number): PanelSize {
+    const isLeading = panelIndex == leadingIndex
+
+    if (isLeading) {
+      return { percent: pair.leadingPercent, minSize: panelSize.minSize }
+    }
+
+    const isTrailing = panelIndex == trailingIndex
+
+    if (isTrailing) {
+      return { percent: pair.trailingPercent, minSize: panelSize.minSize }
+    }
+
+    return panelSize
+  }
+
+  return panelSizes.map(replaceOne)
+}
+
+function slideSplit(drag: SplitDrag): readonly PanelSize[] {
+  const isDeltaEmpty = drag.deltaPercent == 0
+
+  if (isDeltaEmpty) {
+    return drag.panelSizes
+  }
+
+  const leading = drag.panelSizes[drag.leadingIndex]
+  const trailing = drag.panelSizes[drag.trailingIndex]
+
+  const isLeadingMissing = leading == null
+
+  if (isLeadingMissing) {
+    return drag.panelSizes
+  }
+
+  const isTrailingMissing = trailing == null
+
+  if (isTrailingMissing) {
+    return drag.panelSizes
+  }
+
+  const pairSum = leading.percent + trailing.percent
+  const minSum = leading.minSize + trailing.minSize
+
+  const isPairTooTight = pairSum < minSum
+
+  if (isPairTooTight) {
+    return drag.panelSizes
+  }
+
+  const leadingPercent = leading.percent + drag.deltaPercent
+  const trailingPercent = trailing.percent - drag.deltaPercent
+  const pair = clampSplit({
+    leadingPercent,
+    trailingPercent,
+    leadingMin: leading.minSize,
+    trailingMin: trailing.minSize,
+    pairSum,
+  })
+
+  return replaceSplitPair(
+    drag.panelSizes,
+    drag.leadingIndex,
+    drag.trailingIndex,
+    pair,
+  )
+}
+
+function readElementKey(element: ReactElement, fallback: string): string {
+  const elementKey = element.key
+
+  const isKeyMissing = elementKey == null
+
+  if (isKeyMissing) {
+    return fallback
+  }
+
+  return String(elementKey)
+}
+
+function isPanelElement(
+  element: ReactElement,
+): element is ReactElement<ResizablePanelProps> {
+  return element.type == ResizablePanel
+}
+
+function isHandleElement(element: ReactElement): boolean {
+  return element.type == ResizableHandle
+}
+
+const defaultMinSize = 10
+
+function readPanelAsk(element: ReactElement<ResizablePanelProps>): PanelAsk {
+  const defaultSize = element.props.defaultSize ?? null
+  const passedMin = element.props.minSize
+
+  const isMinMissing = passedMin == null
+
+  if (isMinMissing) {
+    return { defaultSize, minSize: defaultMinSize }
+  }
+
+  return { defaultSize, minSize: passedMin }
+}
+
+// Sizes are read from the elements so the first paint already shares the row.
+function readChildPlacement(
+  node: ReactNode,
+  panelCount: number,
+): ChildPlacement {
+  const isElement = isValidElement(node)
+
+  if (isElement == false) {
+    return { kind: 'other', child: node }
+  }
+
+  const isPanel = isPanelElement(node)
+
+  if (isPanel) {
+    const childKey = readElementKey(node, `panel-${panelCount}`)
+    const ask = readPanelAsk(node)
+
+    return {
+      kind: 'panel',
+      panelIndex: panelCount,
+      childKey,
+      ask,
+      child: node,
+    }
+  }
+
+  const isHandle = isHandleElement(node)
+
+  if (isHandle) {
+    const leadingIndex = panelCount - 1
+    const childKey = readElementKey(node, `handle-${leadingIndex}`)
+
+    return {
+      kind: 'handle',
+      leadingIndex,
+      trailingIndex: panelCount,
+      childKey,
+      child: node,
+    }
+  }
+
+  return { kind: 'other', child: node }
+}
+
+function placeNextChild(walk: PlacementWalk, node: ReactNode): PlacementWalk {
+  const placement = readChildPlacement(node, walk.panelCount)
+  const placements = [...walk.placements, placement]
+
+  const isPanel = placement.kind == 'panel'
+
+  if (isPanel) {
+    return { placements, panelCount: walk.panelCount + 1 }
+  }
+
+  return { placements, panelCount: walk.panelCount }
+}
+
+function listChildPlacements(children: ReactNode): readonly ChildPlacement[] {
+  const nodes = Children.toArray(children)
+  const startWalk: PlacementWalk = { placements: [], panelCount: 0 }
+  const walked = nodes.reduce(placeNextChild, startWalk)
+
+  return walked.placements
+}
+
+function listPanelAsks(
+  placements: readonly ChildPlacement[],
+): readonly PanelAsk[] {
+  function readAsk(placement: ChildPlacement): PanelAsk | null {
+    const isPanel = placement.kind == 'panel'
+
+    if (isPanel == false) {
+      return null
+    }
+
+    return placement.ask
+  }
+
+  function isAsk(ask: PanelAsk | null): ask is PanelAsk {
+    return ask != null
+  }
+
+  const asks = placements.map(readAsk)
+
+  return asks.filter(isAsk)
+}
+
+function countHandles(placements: readonly ChildPlacement[]): number {
+  function addHandle(total: number, placement: ChildPlacement): number {
+    const isHandle = placement.kind == 'handle'
+
+    if (isHandle) {
+      return total + 1
+    }
+
+    return total
+  }
+
+  return placements.reduce(addHandle, 0)
+}
+
+function showPlacement(placement: ChildPlacement): ReactNode {
+  switch (placement.kind) {
+    case 'panel':
+      return (
+        <SharedPanelPlace.Provider
+          key={placement.childKey}
+          value={{ panelIndex: placement.panelIndex }}
+        >
+          {placement.child}
+        </SharedPanelPlace.Provider>
+      )
+
+    case 'handle':
+      return (
+        <SharedHandlePlace.Provider
+          key={placement.childKey}
+          value={{
+            leadingIndex: placement.leadingIndex,
+            trailingIndex: placement.trailingIndex,
+          }}
+        >
+          {placement.child}
+        </SharedHandlePlace.Provider>
+      )
+
+    case 'other':
+      return placement.child
+  }
+}
+
+function useResizableShare(): ResizableShare {
+  const shared = useContext(SharedResizable)
+
+  const isMissingShare = shared == null
+
+  if (isMissingShare) {
+    throw new Error('Resizable parts must sit inside ResizablePanelGroup')
+  }
+
+  return shared
+}
+
+function usePanelPlace(): PanelPlace {
+  const place = useContext(SharedPanelPlace)
+
+  const isMissingPlace = place == null
+
+  if (isMissingPlace) {
+    throw new Error('ResizablePanel must sit inside ResizablePanelGroup')
+  }
+
+  return place
+}
+
+function useHandlePlace(): HandlePlace {
+  const place = useContext(SharedHandlePlace)
+
+  const isMissingPlace = place == null
+
+  if (isMissingPlace) {
+    throw new Error('ResizableHandle must sit inside ResizablePanelGroup')
+  }
+
+  return place
+}
+
+interface ResizableGripProps {
+  orientation: ResizableOrientation
+}
+
+function ResizableGrip({ orientation }: ResizableGripProps) {
+  const gripLook = pickGripLook(orientation)
+
+  return (
+    <View pointerEvents="none" style={looks.gripAnchor}>
+      <View style={gripLook}>
+        <Text style={looks.gripMark}>⋮</Text>
+      </View>
+    </View>
+  )
+}
+
+interface ResizableHandleGripProps {
+  orientation: ResizableOrientation
+  withHandle: boolean
+}
+
+function ResizableHandleGrip({
+  orientation,
+  withHandle,
+}: ResizableHandleGripProps) {
+  const isGripHidden = withHandle == false
+
+  if (isGripHidden) {
+    return null
+  }
+
+  return <ResizableGrip orientation={orientation} />
+}
+
+interface ResizablePanelGroupProps {
+  children: ReactNode
+  orientation?: ResizableOrientation
+  style?: StyleProp<ViewStyle>
+}
+
+export function ResizablePanelGroup({
+  children,
+  orientation = 'horizontal',
+  style,
+}: ResizablePanelGroupProps) {
+  const placements = listChildPlacements(children)
+  const handleCount = countHandles(placements)
+
+  function createStartingSizes(): readonly PanelSize[] {
+    const asks = listPanelAsks(placements)
+
+    return createPanelSizes(asks)
+  }
+
+  const [panelSizes, setPanelSizes] = useState(createStartingSizes)
+  const [groupMeasure, setGroupMeasure] = useState(EMPTY_MEASURE)
+
+  function replacePanelSizes(nextSizes: readonly PanelSize[]) {
+    setPanelSizes(nextSizes)
+  }
+
+  function rememberGroupLayout(event: LayoutChangeEvent) {
+    const nextMeasure = {
+      width: event.nativeEvent.layout.width,
+      height: event.nativeEvent.layout.height,
+    }
+
+    function keepMeasure(current: GroupMeasure): GroupMeasure {
+      const isSameWidth = current.width == nextMeasure.width
+
+      if (isSameWidth == false) {
+        return nextMeasure
+      }
+
+      const isSameHeight = current.height == nextMeasure.height
+
+      if (isSameHeight) {
+        return current
+      }
+
+      return nextMeasure
+    }
+
+    setGroupMeasure(keepMeasure)
+  }
+
+  const freeLength = readFreeLength(
+    groupMeasure,
+    orientation,
+    handleCount,
+  )
+  const groupLook = pickGroupLook(orientation)
+
+  const shared: ResizableShare = {
+    orientation,
+    panelSizes,
+    freeLength,
+    replacePanelSizes,
+  }
+
+  return (
+    <SharedResizable.Provider value={shared}>
+      <View
+        onLayout={rememberGroupLayout}
+        style={[looks.group, groupLook, style]}
+      >
+        {placements.map(showPlacement)}
+      </View>
+    </SharedResizable.Provider>
+  )
+}
+
+interface ResizablePanelProps {
+  children: ReactNode
+  defaultSize?: number
+  minSize?: number
+  style?: StyleProp<ViewStyle>
+}
+
+export function ResizablePanel({ children, style }: ResizablePanelProps) {
+  const shared = useResizableShare()
+  const place = usePanelPlace()
+  const panelSize = readIndexedPanelSize(
+    shared.panelSizes,
+    place.panelIndex,
+  )
+  const sizeLook = placePanelSize(panelSize.percent)
+
+  return <View style={[looks.panel, sizeLook, style]}>{children}</View>
+}
+
+interface ResizableHandleProps {
+  withHandle?: boolean
+  style?: StyleProp<ViewStyle>
+}
+
+export function ResizableHandle({
+  withHandle = false,
+  style,
+}: ResizableHandleProps) {
+  const shared = useResizableShare()
+  const place = useHandlePlace()
+  const grantRef = useRef<DragGrant | null>(null)
+  const sessionRef = useRef<HandleSession | null>(null)
+
+  function claimSplitDrag() {
+    return true
+  }
+
+  function rememberSplitGrant(event: GestureResponderEvent) {
+    const handleSession = sessionRef.current
+
+    const isMissingSession = handleSession == null
+
+    if (isMissingSession) {
+      return
+    }
+
+    const point = readPagePoint(event)
+
+    // Later moves start from this split, so they do not stack.
+    grantRef.current = {
+      across: point.across,
+      down: point.down,
+      panelSizes: handleSession.panelSizes,
+    }
+  }
+
+  function dragSplit(event: GestureResponderEvent) {
+    const grant = grantRef.current
+    const handleSession = sessionRef.current
+
+    const isMissingGrant = grant == null
+
+    if (isMissingGrant) {
+      return
+    }
+
+    const isMissingSession = handleSession == null
+
+    if (isMissingSession) {
+      return
+    }
+
+    const point = readPagePoint(event)
+    const pixelDelta = readPixelDelta(
+      point,
+      grant,
+      handleSession.orientation,
+    )
+    const deltaPercent = readDeltaPercent(pixelDelta, handleSession.freeLength)
+
+    const nextSizes = slideSplit({
+      panelSizes: grant.panelSizes,
+      leadingIndex: handleSession.leadingIndex,
+      trailingIndex: handleSession.trailingIndex,
+      deltaPercent,
+    })
+
+    handleSession.replacePanelSizes(nextSizes)
+  }
+
+  function keepSplitDrag() {
+    return false
+  }
+
+  function createPan() {
+    return PanResponder.create({
+      onStartShouldSetPanResponder: claimSplitDrag,
+      onMoveShouldSetPanResponder: claimSplitDrag,
+      onPanResponderGrant: rememberSplitGrant,
+      onPanResponderMove: dragSplit,
+      onPanResponderTerminationRequest: keepSplitDrag,
+    })
+  }
+
+  const [pan] = useState(createPan)
+
+  sessionRef.current = {
+    orientation: shared.orientation,
+    freeLength: shared.freeLength,
+    panelSizes: shared.panelSizes,
+    leadingIndex: place.leadingIndex,
+    trailingIndex: place.trailingIndex,
+    replacePanelSizes: shared.replacePanelSizes,
+  }
+
+  const handleLook = pickHandleLook(shared.orientation)
+
+  return (
+    <View
+      hitSlop={theme.buttonPaddingHorizontal}
+      style={[looks.handle, handleLook, style]}
+      {...pan.panHandlers}
+    >
+      <ResizableHandleGrip
+        orientation={shared.orientation}
+        withHandle={withHandle}
+      />
+    </View>
+  )
+}

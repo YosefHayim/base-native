@@ -1,0 +1,6 @@
+{
+  "title": "Resizable",
+  "description": "Panels that share a row or a column. Drag the grip to move the split. Each panel stays at or above its minimum size.",
+  "leadingPanel": "One",
+  "trailingPanel": "Two"
+}
