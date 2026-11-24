@@ -1,0 +1,9 @@
+{
+  "title": "Radar chart",
+  "description": "One shape across a handful of scores. Each spoke names a score, and the polygon shows how far that score reaches.",
+  "clarity": "Clarity",
+  "pace": "Pace",
+  "care": "Care",
+  "craft": "Craft",
+  "reach": "Reach"
+}

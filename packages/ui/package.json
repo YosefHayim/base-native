@@ -89,6 +89,7 @@
     "./filter-bar": "./src/filter-bar.tsx",
     "./activity-feed": "./src/activity-feed.tsx",
     "./header-navigation": "./src/header-navigation.tsx",
+    "./radar-chart": "./src/radar-chart.tsx",
     "./theme": "./src/theme.ts"
   },
   "peerDependencies": {
