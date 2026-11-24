@@ -33,9 +33,17 @@ const LINE_BAR_THICKNESS = 2
 const SLIDE_MILLISECONDS = 200
 const listInset = 3
 const lineListGap = 4
+const outlineWidth = 1
 
 type TabsOrientation = 'horizontal' | 'vertical'
-type TabsListVariant = 'default' | 'line'
+type TabsListVariant =
+  | 'default'
+  | 'line'
+  | 'brand'
+  | 'gray'
+  | 'border'
+  | 'minimal'
+  | 'underline'
 
 interface TriggerFrame {
   x: number
@@ -97,6 +105,11 @@ const looks = StyleSheet.create({
     backgroundColor: theme.transparent,
     gap: lineListGap,
   },
+  listOpen: {
+    backgroundColor: theme.transparent,
+    gap: theme.actionGap,
+    padding: 0,
+  },
   trigger: {
     alignItems: 'center',
     borderRadius: theme.radiusMedium,
@@ -124,6 +137,31 @@ const looks = StyleSheet.create({
     position: 'absolute',
     backgroundColor: theme.foreground,
   },
+  brandIndicator: {
+    position: 'absolute',
+    backgroundColor: theme.primary,
+    borderRadius: theme.radiusMedium,
+  },
+  grayIndicator: {
+    position: 'absolute',
+    backgroundColor: theme.secondary,
+    borderRadius: theme.radiusMedium,
+  },
+  borderIndicator: {
+    position: 'absolute',
+    backgroundColor: theme.transparent,
+    borderColor: theme.border,
+    borderRadius: theme.radiusMedium,
+    borderWidth: outlineWidth,
+  },
+  minimalIndicator: {
+    position: 'absolute',
+    backgroundColor: theme.transparent,
+  },
+  underlineIndicator: {
+    position: 'absolute',
+    backgroundColor: theme.primary,
+  },
   disabled: {
     opacity: theme.disabledOpacity,
   },
@@ -133,6 +171,9 @@ const looks = StyleSheet.create({
   },
   labelSelected: {
     color: theme.foreground,
+  },
+  labelOnBrand: {
+    color: theme.primaryForeground,
   },
   labelIdle: {
     color: theme.mutedForeground,
@@ -205,6 +246,21 @@ function pickListChrome(variant: TabsListVariant): ViewStyle {
 
     case 'line':
       return looks.listLine
+
+    case 'brand':
+      return looks.listOpen
+
+    case 'gray':
+      return looks.listOpen
+
+    case 'border':
+      return looks.listOpen
+
+    case 'minimal':
+      return looks.listOpen
+
+    case 'underline':
+      return looks.listOpen
   }
 }
 
@@ -218,11 +274,38 @@ function pickTriggerAxis(orientation: TabsOrientation): ViewStyle {
   }
 }
 
-function pickTriggerLabel(isSelected: boolean) {
+function pickSelectedLabelLook(variant: TabsListVariant) {
+  switch (variant) {
+    case 'default':
+      return looks.labelSelected
+
+    case 'line':
+      return looks.labelSelected
+
+    case 'brand':
+      return looks.labelOnBrand
+
+    case 'gray':
+      return looks.labelSelected
+
+    case 'border':
+      return looks.labelSelected
+
+    case 'minimal':
+      return looks.labelSelected
+
+    case 'underline':
+      return looks.labelSelected
+  }
+}
+
+function pickTriggerLabel(isSelected: boolean, variant: TabsListVariant) {
   const isChosen = isSelected
 
   if (isChosen) {
-    return [looks.label, looks.labelSelected]
+    const selectedLook = pickSelectedLabelLook(variant)
+
+    return [looks.label, selectedLook]
   }
 
   return [looks.label, looks.labelIdle]
@@ -398,6 +481,21 @@ function readCrossPlace(
 
     case 'line':
       return readLineCrossPlace(frame, orientation)
+
+    case 'brand':
+      return readDefaultCrossPlace(frame, orientation)
+
+    case 'gray':
+      return readDefaultCrossPlace(frame, orientation)
+
+    case 'border':
+      return readDefaultCrossPlace(frame, orientation)
+
+    case 'minimal':
+      return readDefaultCrossPlace(frame, orientation)
+
+    case 'underline':
+      return readLineCrossPlace(frame, orientation)
   }
 }
 
@@ -408,6 +506,21 @@ function pickIndicatorChrome(variant: TabsListVariant): ViewStyle {
 
     case 'line':
       return looks.lineIndicator
+
+    case 'brand':
+      return looks.brandIndicator
+
+    case 'gray':
+      return looks.grayIndicator
+
+    case 'border':
+      return looks.borderIndicator
+
+    case 'minimal':
+      return looks.minimalIndicator
+
+    case 'underline':
+      return looks.underlineIndicator
   }
 }
 
@@ -499,16 +612,21 @@ function placeIndicator(motion: IndicatorMotion) {
 interface TriggerLabelProps {
   children: ReactNode
   isSelected: boolean
+  variant: TabsListVariant
 }
 
-function TriggerLabel({ children, isSelected }: TriggerLabelProps): ReactNode {
+function TriggerLabel({
+  children,
+  isSelected,
+  variant,
+}: TriggerLabelProps): ReactNode {
   const isStringLabel = typeof children == 'string'
 
   if (isStringLabel == false) {
     return children
   }
 
-  const labelLook = pickTriggerLabel(isSelected)
+  const labelLook = pickTriggerLabel(isSelected, variant)
 
   return <Text style={labelLook}>{children}</Text>
 }
@@ -630,6 +748,12 @@ function TabsIndicator({ frame, orientation, variant }: TabsIndicatorProps) {
   const isFrameMissing = frame == null
 
   if (isFrameMissing) {
+    return null
+  }
+
+  const isMinimal = variant == 'minimal'
+
+  if (isMinimal) {
     return null
   }
 
@@ -758,7 +882,9 @@ export function TabsTrigger({
       style={triggerLook}
       onPress={handleTriggerPress}
     >
-      <TriggerLabel isSelected={isSelected}>{children}</TriggerLabel>
+      <TriggerLabel isSelected={isSelected} variant={listFields.variant}>
+        {children}
+      </TriggerLabel>
     </Pressable>
   )
 }

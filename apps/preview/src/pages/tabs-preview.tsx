@@ -48,16 +48,34 @@ const TAB_PANELS: readonly TabCopy[] = [
   },
 ]
 
-type TabsSampleVariant = 'default' | 'line'
+type TabsSampleVariant =
+  | 'default'
+  | 'line'
+  | 'brand'
+  | 'gray'
+  | 'border'
+  | 'minimal'
+  | 'underline'
+
+type TabsSampleOrientation = 'horizontal' | 'vertical'
 
 interface TabsSampleProps {
   caption: string
+  orientation: TabsSampleOrientation
   variant: TabsSampleVariant
 }
 
-const TABS_SAMPLES: readonly TabsSampleProps[] = [
-  { caption: copy.defaultLook, variant: 'default' },
-  { caption: copy.lineLook, variant: 'line' },
+const gallerySamples: readonly TabsSampleProps[] = [
+  {
+    caption: copy.brandHorizontal,
+    orientation: 'horizontal',
+    variant: 'brand',
+  },
+  {
+    caption: copy.underlineLook,
+    orientation: 'horizontal',
+    variant: 'underline',
+  },
 ]
 
 function showTrigger(tabCopy: TabCopy) {
@@ -76,7 +94,11 @@ function showPanel(tabCopy: TabCopy) {
   )
 }
 
-export function TabsSample({ caption, variant }: TabsSampleProps) {
+export function TabsSample({
+  caption,
+  orientation,
+  variant,
+}: TabsSampleProps) {
   const [selectedTab, setSelectedTab] = useState(copy.accountTab)
 
   function handleTabChange(nextTab: string) {
@@ -88,9 +110,10 @@ export function TabsSample({ caption, variant }: TabsSampleProps) {
       <Text style={looks.caption}>{caption}</Text>
 
       <Tabs
+        onValueChange={handleTabChange}
+        orientation={orientation}
         style={looks.tabs}
         value={selectedTab}
-        onValueChange={handleTabChange}
       >
         <TabsList variant={variant}>{TAB_PANELS.map(showTrigger)}</TabsList>
 
@@ -105,11 +128,12 @@ function showTabsSample(sample: TabsSampleProps) {
     <TabsSample
       key={sample.caption}
       caption={sample.caption}
+      orientation={sample.orientation}
       variant={sample.variant}
     />
   )
 }
 
 export function TabsPreview() {
-  return <View style={looks.stack}>{TABS_SAMPLES.map(showTabsSample)}</View>
+  return <View style={looks.stack}>{gallerySamples.map(showTabsSample)}</View>
 }
