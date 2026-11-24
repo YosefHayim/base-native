@@ -98,6 +98,7 @@
     "./pie-chart": "./src/pie-chart.tsx",
     "./section-header": "./src/section-header.tsx",
     "./dashboard-01": "./src/dashboard-01.tsx",
+    "./dashboard-02": "./src/dashboard-02.tsx",
     "./theme": "./src/theme.ts"
   },
   "peerDependencies": {
