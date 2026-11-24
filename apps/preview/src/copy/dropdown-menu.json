@@ -1,0 +1,9 @@
+{
+  "title": "Dropdown menu",
+  "description": "A menu that opens under a trigger. It holds a label, actions, a separator, and a checkbox that stays open.",
+  "trigger": "Open menu",
+  "accountLabel": "My account",
+  "profile": "Profile",
+  "logOut": "Log out",
+  "showStatus": "Show status bar"
+}
