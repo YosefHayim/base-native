@@ -1,0 +1,16 @@
+{
+  "title": "Card header",
+  "description": "The top of a card: a title, a badge, a short line, two buttons, and a menu. A second layout adds a picture on the left.",
+  "cardTitle": "Citrus study",
+  "supporting": "Tasting notes from this morning, ready to publish.",
+  "badge": "In review",
+  "secondary": "Preview",
+  "primary": "Publish",
+  "overflow": "More",
+  "share": "Share link",
+  "duplicate": "Duplicate",
+  "archive": "Move to archive",
+  "imageAddress": "https://interactive-examples.mdn.mozilla.net/media/cc0-images/grapefruit-slice-332-332.jpg",
+  "imageLabel": "Grapefruit slice",
+  "fallbackLetters": "CS"
+}

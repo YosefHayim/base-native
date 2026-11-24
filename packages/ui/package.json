@@ -83,6 +83,7 @@
     "./social-button": "./src/social-button.tsx",
     "./tag": "./src/tag.tsx",
     "./video-player": "./src/video-player.tsx",
+    "./card-header": "./src/card-header.tsx",
     "./theme": "./src/theme.ts"
   },
   "peerDependencies": {
