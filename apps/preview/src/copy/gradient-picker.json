@@ -1,0 +1,11 @@
+{
+  "title": "Gradient picker",
+  "description": "A blend with a preview, a list of stops, and presses to add a stop, remove one, or switch a straight blend and a round one.",
+  "addStop": "Add",
+  "removeStop": "Remove",
+  "linear": "Linear",
+  "radial": "Radial",
+  "stopCountLabel": "Stop count",
+  "stopsHeading": "Stops",
+  "colors": ["#12355B", "#F2A541", "#D64545", "#3D8B7A"]
+}
