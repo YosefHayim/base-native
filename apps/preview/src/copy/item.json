@@ -1,0 +1,8 @@
+{
+  "title": "Item",
+  "description": "A row made of media, a title, a description, and actions. The caller nests the parts.",
+  "mediaMark": "P",
+  "rowTitle": "Project notes",
+  "rowDescription": "What changed since the last check-in.",
+  "actionLabel": "Open"
+}
