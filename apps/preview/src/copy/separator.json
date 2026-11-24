@@ -1,6 +1,12 @@
 {
   "title": "Separator",
-  "description": "A hairline that separates content. Horizontal stretches across. Vertical is one control tall.",
+  "description": "A hairline that separates content. A content divider holds a button on one rule, a label between two rules, or a label on a filled band.",
   "horizontal": "Horizontal",
-  "vertical": "Vertical"
+  "vertical": "Vertical",
+  "insert": "Insert line",
+  "insertedNote": "The line is in this section.",
+  "earlierLabel": "Earlier notes",
+  "pinnedLabel": "Pinned notes",
+  "singleLineCaption": "Button on a rule",
+  "filledBandCaption": "Label on a band"
 }
