@@ -52,6 +52,12 @@
     "./navigation-menu": "./src/navigation-menu.tsx",
     "./command": "./src/command.tsx",
     "./menubar": "./src/menubar.tsx",
+    "./direction": "./src/direction.tsx",
+    "./combobox": "./src/combobox.tsx",
+    "./sidebar": "./src/sidebar.tsx",
+    "./attachment": "./src/attachment.tsx",
+    "./bubble": "./src/bubble.tsx",
+    "./code-block": "./src/code-block.tsx",
     "./marker": "./src/marker.tsx",
     "./theme": "./src/theme.ts"
   },
