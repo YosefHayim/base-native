@@ -47,6 +47,7 @@
     "./field": "./src/field.tsx",
     "./input-group": "./src/input-group.tsx",
     "./calendar": "./src/calendar.tsx",
+    "./chart": "./src/chart.tsx",
     "./theme": "./src/theme.ts"
   },
   "peerDependencies": {
