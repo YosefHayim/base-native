@@ -1,7 +1,22 @@
 {
   "title": "Sheet",
-  "description": "A panel that slides in from the side of the screen.",
+  "description": "A panel that slides in from the side. This preview lists three clauses and applies them.",
   "trigger": "Open sheet",
   "sheetTitle": "Edit profile",
-  "sheetDescription": "Make changes here. Press the close mark when you are done."
+  "sheetDescription": "Make changes here. Press the close mark when you are done.",
+  "leftTitle": "Notes on the left",
+  "leftDescription": "This panel sits on the left edge.",
+  "narrowTitle": "A thinner panel",
+  "narrowDescription": "The same side sheet, drawn narrower.",
+  "filtersTitle": "Filter the list",
+  "filtersDescription": "Pick the clauses that should stay, then apply them.",
+  "clauseOpen": "Still open",
+  "clauseMine": "Assigned to me",
+  "clauseDue": "Due this week",
+  "apply": "Apply",
+  "filtersApplied": "Filters applied.",
+  "footerTitle": "Save the draft",
+  "footerDescription": "Cancel drops the draft. Save keeps it.",
+  "cancel": "Cancel",
+  "save": "Save"
 }

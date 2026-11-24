@@ -14,6 +14,8 @@ import { theme } from './theme'
 
 const SHEET_SIDE_WIDTH = '75%' as const
 const SHEET_SIDE_MAX_WIDTH = 384
+const sheetNarrowWidth = '60%'
+const sheetNarrowMaxWidth = 280
 
 interface SheetOpen {
   isOpen: boolean
@@ -24,6 +26,7 @@ interface SheetOpen {
 const sharedSheetOpen = createContext<SheetOpen | null>(null)
 
 type SheetSide = 'top' | 'right' | 'bottom' | 'left'
+type SheetSize = 'default' | 'narrow'
 
 const sheetCardLayer = 1
 
@@ -68,6 +71,10 @@ const looks = StyleSheet.create({
     start: 0,
     width: SHEET_SIDE_WIDTH,
     maxWidth: SHEET_SIDE_MAX_WIDTH,
+  },
+  narrowSide: {
+    width: sheetNarrowWidth,
+    maxWidth: sheetNarrowMaxWidth,
   },
   closePress: {
     alignItems: 'center',
@@ -143,6 +150,43 @@ function pickCardLook(side: SheetSide): ViewStyle {
     case 'left':
       return looks.cardLeft
   }
+}
+
+function isVerticalEdge(side: SheetSide): boolean {
+  switch (side) {
+    case 'top':
+      return true
+
+    case 'bottom':
+      return true
+
+    case 'left':
+      return false
+
+    case 'right':
+      return false
+  }
+}
+
+function readSheetCardStyle(
+  side: SheetSide,
+  size: SheetSize,
+  style: StyleProp<ViewStyle>,
+): StyleProp<ViewStyle> {
+  const cardLook = pickCardLook(side)
+  const isDefaultSize = size == 'default'
+
+  if (isDefaultSize) {
+    return [looks.card, cardLook, style]
+  }
+
+  const isAcrossTheEdge = isVerticalEdge(side)
+
+  if (isAcrossTheEdge) {
+    return [looks.card, cardLook, style]
+  }
+
+  return [looks.card, cardLook, looks.narrowSide, style]
 }
 
 interface SheetProps {
@@ -301,6 +345,7 @@ function SheetCloseSlot({ isShown }: SheetCloseSlotProps) {
 interface SheetContentProps {
   children: ReactNode
   side?: SheetSide
+  size?: SheetSize
   showCloseButton?: boolean
   style?: StyleProp<ViewStyle>
 }
@@ -308,11 +353,12 @@ interface SheetContentProps {
 export function SheetContent({
   children,
   side = 'right',
+  size = 'default',
   showCloseButton = true,
   style,
 }: SheetContentProps) {
   const openFlags = useSheetOpen()
-  const cardLook = pickCardLook(side)
+  const cardStyle = readSheetCardStyle(side, size, style)
 
   function handleRequestClose() {
     openFlags.changeOpen(false)
@@ -329,7 +375,7 @@ export function SheetContent({
         <View style={looks.frame}>
           <SheetOverlay />
 
-          <View style={[looks.card, cardLook, style]}>
+          <View style={cardStyle}>
             {children}
 
             <SheetCloseSlot isShown={showCloseButton} />

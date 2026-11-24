@@ -1,7 +1,13 @@
 {
   "title": "Drawer",
-  "description": "A panel parked on one edge of the screen. This preview opens from the bottom and closes when the dim area is pressed.",
+  "description": "A panel parked on the bottom edge, with cancel and save. It closes when the dim area is pressed.",
   "trigger": "Open drawer",
   "drawerTitle": "Edit the profile",
-  "drawerDescription": "The panel stays on the bottom edge until you press the dim area."
+  "drawerDescription": "The panel stays on the bottom edge until you press the dim area.",
+  "handleTitle": "Pull the card",
+  "handleDescription": "The short bar along the top is the handle.",
+  "actionsTitle": "Keep the edits",
+  "actionsDescription": "Cancel drops the edits. Save writes them.",
+  "cancel": "Cancel",
+  "save": "Save"
 }

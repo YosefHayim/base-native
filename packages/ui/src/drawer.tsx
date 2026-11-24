@@ -82,7 +82,7 @@ const looks = StyleSheet.create({
   },
   handle: {
     alignSelf: 'center',
-    backgroundColor: theme.secondary,
+    backgroundColor: theme.border,
     borderRadius: drawerHandleRadius,
     height: drawerHandleHeight,
     width: drawerHandleWidth,

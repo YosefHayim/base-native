@@ -12,6 +12,7 @@ import { StyleSheet, Text } from 'react-native'
 import { expect, screen, waitFor } from 'storybook/test'
 
 import copy from '@/copy/drawer.json'
+import { DrawerPreview } from '@/pages/drawer-preview'
 
 const triggerBorderWidth = 1
 
@@ -41,6 +42,23 @@ function DrawerStory() {
         <DrawerHeader>
           <DrawerTitle>{copy.drawerTitle}</DrawerTitle>
           <DrawerDescription>{copy.drawerDescription}</DrawerDescription>
+        </DrawerHeader>
+      </DrawerContent>
+    </Drawer>
+  )
+}
+
+function HandleDrawer() {
+  return (
+    <Drawer defaultOpen={true}>
+      <DrawerTrigger style={looks.trigger}>
+        <Text style={looks.triggerLabel}>{copy.trigger}</Text>
+      </DrawerTrigger>
+
+      <DrawerContent>
+        <DrawerHeader>
+          <DrawerTitle>{copy.handleTitle}</DrawerTitle>
+          <DrawerDescription>{copy.handleDescription}</DrawerDescription>
         </DrawerHeader>
       </DrawerContent>
     </Drawer>
@@ -89,6 +107,33 @@ async function openAndClose({ canvas, userEvent }: PlayStep) {
   })
 }
 
+async function saveTheDrawer({ canvas, userEvent }: PlayStep) {
+  const trigger = canvas.getByRole('button', { name: copy.trigger })
+
+  await userEvent.click(trigger)
+
+  await waitFor(async function showTheTitle() {
+    await expect(screen.getByText(copy.actionsTitle)).toBeVisible()
+  })
+
+  const saveButton = screen.getByRole('button', { name: copy.save })
+
+  await userEvent.click(saveButton)
+
+  await waitFor(async function hideTheTitle() {
+    await expect(screen.queryByText(copy.actionsTitle)).toBeNull()
+  })
+}
+
 export const Bottom: Story = {
   play: openAndClose,
+}
+
+export const Handle: Story = {
+  render: HandleDrawer,
+}
+
+export const Actions: Story = {
+  render: DrawerPreview,
+  play: saveTheDrawer,
 }
