@@ -14,6 +14,7 @@
     "./checkbox": "./src/checkbox.tsx",
     "./separator": "./src/separator.tsx",
     "./skeleton": "./src/skeleton.tsx",
+    "./breadcrumb": "./src/breadcrumb.tsx",
     "./tabs": "./src/tabs.tsx",
     "./spinner": "./src/spinner.tsx",
     "./empty": "./src/empty.tsx",
