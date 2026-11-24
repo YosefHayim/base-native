@@ -21,27 +21,27 @@ const looks = StyleSheet.create({
 
 interface SpinnerSampleProps {
   caption: string
+  label: string | null
   size: SpinnerSize
 }
 
-const SPINNER_SAMPLES: readonly SpinnerSampleProps[] = [
-  { caption: copy.small, size: 'sm' },
-  { caption: copy.default, size: 'default' },
-  { caption: copy.large, size: 'lg' },
-  { caption: copy.extraLarge, size: 'xl' },
+const spinnerSamples: readonly SpinnerSampleProps[] = [
+  { caption: copy.small, label: null, size: 'sm' },
+  { caption: copy.extraLarge, label: null, size: 'xl' },
+  { caption: copy.withLabel, label: copy.loadingLabel, size: 'default' },
 ]
 
 function showSpinnerSample(sample: SpinnerSampleProps) {
   return (
     <View key={sample.caption} style={looks.sample}>
       <Text style={looks.caption}>{sample.caption}</Text>
-      <Spinner size={sample.size} />
+      <Spinner label={sample.label} size={sample.size} />
     </View>
   )
 }
 
 export function SpinnerPreview() {
   return (
-    <View style={looks.stack}>{SPINNER_SAMPLES.map(showSpinnerSample)}</View>
+    <View style={looks.stack}>{spinnerSamples.map(showSpinnerSample)}</View>
   )
 }

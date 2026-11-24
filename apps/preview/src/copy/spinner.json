@@ -2,7 +2,7 @@
   "title": "Spinner",
   "description": "A spinning arc shown while content is still loading.",
   "small": "Small",
-  "default": "Default",
-  "large": "Large",
-  "extraLarge": "Extra large"
+  "extraLarge": "Extra large",
+  "withLabel": "With a label",
+  "loadingLabel": "Loading"
 }

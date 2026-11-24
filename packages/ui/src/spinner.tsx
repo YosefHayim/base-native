@@ -4,6 +4,9 @@ import {
   Easing,
   Platform,
   type StyleProp,
+  StyleSheet,
+  Text,
+  View,
   type ViewStyle,
 } from 'react-native'
 import Svg, { Circle } from 'react-native-svg'
@@ -57,12 +60,30 @@ function createDraw() {
   return new Animated.Value(SPIN_START)
 }
 
+const looks = StyleSheet.create({
+  beside: {
+    alignItems: 'center',
+    alignSelf: 'flex-start',
+    flexDirection: 'row',
+    gap: theme.actionGap,
+  },
+  label: {
+    color: theme.mutedForeground,
+    fontSize: theme.labelSize,
+  },
+})
+
 interface SpinnerProps {
   size?: SpinnerSize
+  label?: string | null
   style?: StyleProp<ViewStyle>
 }
 
-export function Spinner({ size = 'default', style }: SpinnerProps) {
+export function Spinner({
+  size = 'default',
+  label = null,
+  style,
+}: SpinnerProps) {
   const [spin] = useState(createSpin)
   const [draw] = useState(createDraw)
   const side = readSpinnerSide(size)
@@ -133,36 +154,58 @@ export function Spinner({ size = 'default', style }: SpinnerProps) {
   const spinLook = { transform: [{ rotate: rotation }] }
   const chosenSize = pickSpinnerBox(size)
   const dash = `${circumference} ${circumference}`
+  const arcs = (
+    <Svg height={side} width={side}>
+      <Circle
+        cx={center}
+        cy={center}
+        fill="none"
+        r={radius}
+        stroke={theme.border}
+        strokeWidth={spinnerStroke}
+      />
+
+      <Circle
+        cx={center}
+        cy={center}
+        fill="none"
+        r={radius}
+        stroke={theme.foreground}
+        strokeDasharray={dash}
+        strokeDashoffset={dashOffset}
+        strokeLinecap="round"
+        strokeWidth={spinnerStroke}
+      />
+    </Svg>
+  )
+
+  const isLabelMissing = label == null
+
+  if (isLabelMissing) {
+    return (
+      <Animated.View
+        accessibilityLabel="Loading"
+        accessible={true}
+        role="status"
+        style={[chosenSize, style, spinLook]}
+      >
+        {arcs}
+      </Animated.View>
+    )
+  }
 
   return (
-    <Animated.View
-      accessibilityLabel="Loading"
+    <View
+      accessibilityLabel={label}
       accessible={true}
       role="status"
-      style={[chosenSize, style, spinLook]}
+      style={[looks.beside, style]}
     >
-      <Svg height={side} width={side}>
-        <Circle
-          cx={center}
-          cy={center}
-          fill="none"
-          r={radius}
-          stroke={theme.border}
-          strokeWidth={spinnerStroke}
-        />
+      <Animated.View accessible={false} style={[chosenSize, spinLook]}>
+        {arcs}
+      </Animated.View>
 
-        <Circle
-          cx={center}
-          cy={center}
-          fill="none"
-          r={radius}
-          stroke={theme.foreground}
-          strokeDasharray={dash}
-          strokeDashoffset={dashOffset}
-          strokeLinecap="round"
-          strokeWidth={spinnerStroke}
-        />
-      </Svg>
-    </Animated.View>
+      <Text style={looks.label}>{label}</Text>
+    </View>
   )
 }
