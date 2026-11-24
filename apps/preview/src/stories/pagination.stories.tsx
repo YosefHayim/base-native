@@ -1,21 +1,95 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 import {
   Pagination,
+  PaginationAdvanced,
+  PaginationButtonGroup,
   PaginationContent,
+  PaginationDots,
+  PaginationEllipsis,
   PaginationItem,
+  PaginationLine,
   PaginationLink,
+  PaginationMinimal,
   PaginationNext,
+  PaginationNumbered,
+  PaginationPrevious,
 } from 'base-native/pagination'
+import { theme } from 'base-native/theme'
 import { useState } from 'react'
-import { expect } from 'storybook/test'
+import { StyleSheet } from 'react-native'
+import { expect, waitFor } from 'storybook/test'
 
 import copy from '@/copy/pagination.json'
-import { PaginationPreview } from '@/pages/pagination-preview'
+
+interface PageLinkPart {
+  label: string
+  isActive: boolean
+}
+
+interface AlignedProps {
+  align: 'start' | 'center' | 'end'
+}
+
+const composedPageLinks: readonly PageLinkPart[] = [
+  { label: copy.pageOne, isActive: true },
+  { label: copy.pageTwo, isActive: false },
+]
+
+const numberedPageLabels: readonly string[] = [
+  copy.pageOne,
+  copy.pageTwo,
+  copy.pageThree,
+  copy.pageTen,
+]
+
+const groupPageLabels: readonly string[] = [
+  copy.pageOne,
+  copy.pageTwo,
+  copy.pageThree,
+  copy.pageFour,
+]
+
+const dotPages = [
+  { caption: copy.firstPageCaption, label: copy.pageOne },
+  { caption: copy.secondPageCaption, label: copy.pageTwo },
+  { caption: copy.thirdPageCaption, label: copy.pageThree },
+  { caption: copy.fourthPageCaption, label: copy.pageFour },
+]
+
+function showComposedPageLink(page: PageLinkPart) {
+  return (
+    <PaginationItem key={page.label}>
+      <PaginationLink isActive={page.isActive}>{page.label}</PaginationLink>
+    </PaginationItem>
+  )
+}
+
+function PaginationComposed() {
+  return (
+    <Pagination>
+      <PaginationContent>
+        <PaginationItem>
+          <PaginationPrevious>{copy.previous}</PaginationPrevious>
+        </PaginationItem>
+
+        {composedPageLinks.map(showComposedPageLink)}
+
+        <PaginationItem>
+          <PaginationEllipsis />
+        </PaginationItem>
+
+        <PaginationItem>
+          <PaginationNext>{copy.next}</PaginationNext>
+        </PaginationItem>
+      </PaginationContent>
+    </Pagination>
+  )
+}
 
 const meta = {
   title: 'Pagination',
-  component: PaginationPreview,
-} satisfies Meta<typeof PaginationPreview>
+  component: PaginationComposed,
+} satisfies Meta<typeof PaginationComposed>
 
 export default meta
 
@@ -76,9 +150,249 @@ async function turnToTheNextPage({ canvas, userEvent }: PlayStep) {
   await expect(isOutlined).toBe(true)
 }
 
+function PageDefaultStory() {
+  return (
+    <PaginationNumbered
+      currentLabel={copy.pageOne}
+      isFramed={false}
+      nextLabel={copy.next}
+      pageLabels={numberedPageLabels}
+      previousLabel={copy.previous}
+      showsBreak={true}
+      style={looks.frame}
+    />
+  )
+}
+
+function PageMinimalCenterStory() {
+  return (
+    <PaginationMinimal
+      align="center"
+      caption={copy.minimalCaption}
+      isFramed={false}
+      nextLabel={copy.next}
+      previousLabel={copy.previous}
+      style={looks.frame}
+    />
+  )
+}
+
+function CardDefaultStory() {
+  return (
+    <PaginationNumbered
+      currentLabel={copy.pageOne}
+      isFramed={true}
+      nextLabel={copy.next}
+      pageLabels={numberedPageLabels}
+      previousLabel={copy.previous}
+      showsBreak={true}
+      style={looks.frame}
+    />
+  )
+}
+
+function CardMinimal({ align }: AlignedProps) {
+  return (
+    <PaginationMinimal
+      align={align}
+      caption={copy.minimalCaption}
+      isFramed={true}
+      nextLabel={copy.next}
+      previousLabel={copy.previous}
+      style={looks.frame}
+    />
+  )
+}
+
+function CardMinimalRight() {
+  return <CardMinimal align="end" />
+}
+
+function CardMinimalCenter() {
+  return <CardMinimal align="center" />
+}
+
+function CardMinimalLeft() {
+  return <CardMinimal align="start" />
+}
+
+function ButtonGroupStory({ align }: AlignedProps) {
+  return (
+    <PaginationButtonGroup
+      align={align}
+      currentLabel={copy.pageOne}
+      nextLabel={copy.next}
+      pageLabels={groupPageLabels}
+      previousLabel={copy.previous}
+      style={looks.frame}
+    />
+  )
+}
+
+function ButtonGroupRight() {
+  return <ButtonGroupStory align="end" />
+}
+
+function ButtonGroupCenter() {
+  return <ButtonGroupStory align="center" />
+}
+
+function ButtonGroupLeft() {
+  return <ButtonGroupStory align="start" />
+}
+
+function CardAdvancedStory() {
+  return (
+    <PaginationAdvanced
+      caption={copy.pageSizeCaption}
+      currentLabel={copy.pageOne}
+      isCentered={false}
+      nextLabel={copy.next}
+      pageLabels={numberedPageLabels}
+      previousLabel={copy.previous}
+      showsBreak={true}
+      style={looks.frame}
+    />
+  )
+}
+
+function CardAdvancedCenterStory() {
+  return (
+    <PaginationAdvanced
+      caption={copy.pageSizeCaption}
+      currentLabel={copy.pageOne}
+      isCentered={true}
+      nextLabel={copy.next}
+      pageLabels={numberedPageLabels}
+      previousLabel={copy.previous}
+      showsBreak={true}
+      style={looks.frame}
+    />
+  )
+}
+
+function DotsPages() {
+  const [currentPage, setCurrentPage] = useState(copy.pageOne)
+
+  function pickPage(pageLabel: string) {
+    setCurrentPage(pageLabel)
+  }
+
+  return (
+    <PaginationDots
+      currentLabel={currentPage}
+      onPickPage={pickPage}
+      pages={dotPages}
+      style={looks.frame}
+    />
+  )
+}
+
+function showDotsPages() {
+  return <DotsPages />
+}
+
+function LinePages() {
+  const [currentPage, setCurrentPage] = useState(copy.pageTwo)
+
+  function pickPage(pageLabel: string) {
+    setCurrentPage(pageLabel)
+  }
+
+  return (
+    <PaginationLine
+      currentLabel={currentPage}
+      onPickPage={pickPage}
+      pageLabels={groupPageLabels}
+      style={looks.frame}
+    />
+  )
+}
+
+function showLinePages() {
+  return <LinePages />
+}
+
+async function pressTheThirdDot({ canvas, userEvent }: PlayStep) {
+  const missingCaption = canvas.queryByText(copy.thirdPageCaption)
+
+  await expect(missingCaption).toBeNull()
+
+  const thirdDot = canvas.getByRole('button', { name: copy.pageThree })
+
+  await userEvent.click(thirdDot)
+
+  async function showTheThirdPage() {
+    const currentCaption = canvas.getByText(copy.thirdPageCaption)
+
+    await expect(currentCaption).toBeVisible()
+  }
+
+  await waitFor(showTheThirdPage)
+}
+
 export const Composed: Story = {}
 
 export const Turned: Story = {
   render: showTurnedPages,
   play: turnToTheNextPage,
 }
+
+export const PageDefault: Story = {
+  render: PageDefaultStory,
+}
+
+export const PageMinimalCenter: Story = {
+  render: PageMinimalCenterStory,
+}
+
+export const CardDefault: Story = {
+  render: CardDefaultStory,
+}
+
+export const CardMinimalRight: Story = {
+  render: CardMinimalRight,
+}
+
+export const CardMinimalCenter: Story = {
+  render: CardMinimalCenter,
+}
+
+export const CardMinimalLeft: Story = {
+  render: CardMinimalLeft,
+}
+
+export const ButtonGroupRight: Story = {
+  render: ButtonGroupRight,
+}
+
+export const ButtonGroupCenter: Story = {
+  render: ButtonGroupCenter,
+}
+
+export const ButtonGroupLeft: Story = {
+  render: ButtonGroupLeft,
+}
+
+export const CardAdvanced: Story = {
+  render: CardAdvancedStory,
+}
+
+export const CardAdvancedCenter: Story = {
+  render: CardAdvancedCenterStory,
+}
+
+export const Dots: Story = {
+  render: showDotsPages,
+  play: pressTheThirdDot,
+}
+
+export const Line: Story = {
+  render: showLinePages,
+}
+
+const looks = StyleSheet.create({
+  frame: {
+    width: theme.dialogMaxWidth,
+  },
+})

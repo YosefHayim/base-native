@@ -1,8 +1,17 @@
 {
   "title": "Pagination",
-  "description": "A centered row of page links. The current page is outlined, and a gap in the pages shows as an ellipsis.",
+  "description": "Move through a long list with page numbers, a short page line, or dots.",
   "previous": "‹ Previous",
   "next": "Next ›",
   "pageOne": "1",
-  "pageTwo": "2"
+  "pageTwo": "2",
+  "pageThree": "3",
+  "pageFour": "4",
+  "pageTen": "10",
+  "minimalCaption": "Page 2 of 10",
+  "pageSizeCaption": "Rows 1-10 of 48",
+  "firstPageCaption": "Reading page 1",
+  "secondPageCaption": "Reading page 2",
+  "thirdPageCaption": "Reading page 3",
+  "fourthPageCaption": "Reading page 4"
 }

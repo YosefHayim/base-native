@@ -1,51 +1,59 @@
-import {
-  Pagination,
-  PaginationContent,
-  PaginationEllipsis,
-  PaginationItem,
-  PaginationLink,
-  PaginationNext,
-  PaginationPrevious,
-} from 'base-native/pagination'
+import { PaginationDots, PaginationNumbered } from 'base-native/pagination'
+import { theme } from 'base-native/theme'
+import { useState } from 'react'
+import { StyleSheet, View } from 'react-native'
 
 import copy from '@/copy/pagination.json'
 
-interface PageLinkPart {
-  label: string
-  isActive: boolean
-}
-
-const PAGE_LINKS: readonly PageLinkPart[] = [
-  { label: copy.pageOne, isActive: true },
-  { label: copy.pageTwo, isActive: false },
+const numberedPageLabels: readonly string[] = [
+  copy.pageOne,
+  copy.pageTwo,
+  copy.pageThree,
+  copy.pageTen,
 ]
 
-function showPageLink(page: PageLinkPart) {
-  return (
-    <PaginationItem key={page.label}>
-      <PaginationLink isActive={page.isActive}>{page.label}</PaginationLink>
-    </PaginationItem>
-  )
-}
+const dotPages = [
+  { caption: copy.firstPageCaption, label: copy.pageOne },
+  { caption: copy.secondPageCaption, label: copy.pageTwo },
+  { caption: copy.thirdPageCaption, label: copy.pageThree },
+  { caption: copy.fourthPageCaption, label: copy.pageFour },
+]
 
 export function PaginationPreview() {
+  const [currentPage, setCurrentPage] = useState(copy.pageOne)
+
+  function pickPage(pageLabel: string) {
+    setCurrentPage(pageLabel)
+  }
+
   return (
-    <Pagination>
-      <PaginationContent>
-        <PaginationItem>
-          <PaginationPrevious>{copy.previous}</PaginationPrevious>
-        </PaginationItem>
+    <View style={looks.stack}>
+      <PaginationNumbered
+        currentLabel={copy.pageOne}
+        isFramed={false}
+        nextLabel={copy.next}
+        pageLabels={numberedPageLabels}
+        previousLabel={copy.previous}
+        showsBreak={true}
+        style={looks.bar}
+      />
 
-        {PAGE_LINKS.map(showPageLink)}
-
-        <PaginationItem>
-          <PaginationEllipsis />
-        </PaginationItem>
-
-        <PaginationItem>
-          <PaginationNext>{copy.next}</PaginationNext>
-        </PaginationItem>
-      </PaginationContent>
-    </Pagination>
+      <PaginationDots
+        currentLabel={currentPage}
+        onPickPage={pickPage}
+        pages={dotPages}
+        style={looks.bar}
+      />
+    </View>
   )
 }
+
+const looks = StyleSheet.create({
+  stack: {
+    alignSelf: 'stretch',
+    gap: theme.dialogGap,
+  },
+  bar: {
+    alignSelf: 'stretch',
+  },
+})
