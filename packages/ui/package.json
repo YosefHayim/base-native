@@ -60,6 +60,7 @@
     "./code-block": "./src/code-block.tsx",
     "./marker": "./src/marker.tsx",
     "./message": "./src/message.tsx",
+    "./questionnaire": "./src/questionnaire.tsx",
     "./theme": "./src/theme.ts"
   },
   "peerDependencies": {

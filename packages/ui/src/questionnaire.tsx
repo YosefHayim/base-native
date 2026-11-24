@@ -1,0 +1,920 @@
+import {
+  Children,
+  cloneElement,
+  createContext,
+  isValidElement,
+  useContext,
+  useState,
+  type ReactElement,
+  type ReactNode,
+} from 'react'
+import {
+  Pressable,
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
+  type PressableStateCallbackType,
+  type StyleProp,
+  type TextStyle,
+  type ViewStyle,
+} from 'react-native'
+
+import { theme } from './theme'
+
+const HAIRLINE_WIDTH = 1
+const LABEL_WEIGHT = '500' as const
+const TITLE_WEIGHT = '600' as const
+
+interface QuestionnaireShare {
+  stepIndex: number
+  stepCount: number
+  readAnswer: (answeredStep: number) => string | null
+  showEarlierStep: () => void
+  showLaterStep: () => void
+  storeAnswer: (answeredStep: number, picked: string) => void
+}
+
+type StepAnswers = Readonly<Record<number, string>>
+
+interface StampPass {
+  nextIndex: number
+  stamped: ReactNode
+}
+
+interface OutlinePress {
+  isDisabled: boolean
+  isPressed: boolean
+  style: StyleProp<ViewStyle> | undefined
+}
+
+type ActionTone = 'outline' | 'primary'
+
+interface QuestionnaireProps {
+  children: ReactNode
+  style?: StyleProp<ViewStyle>
+}
+
+interface QuestionnaireProgressProps {
+  children?: ReactNode
+  style?: StyleProp<TextStyle>
+}
+
+interface QuestionnaireItemProps {
+  children: ReactNode
+  style?: StyleProp<ViewStyle>
+}
+
+interface QuestionnaireTitleProps {
+  children: ReactNode
+  style?: StyleProp<TextStyle>
+}
+
+interface QuestionnaireDescriptionProps {
+  children: ReactNode
+  style?: StyleProp<TextStyle>
+}
+
+interface QuestionnaireChoicesProps {
+  children: ReactNode
+  style?: StyleProp<ViewStyle>
+}
+
+interface QuestionnaireChoiceProps {
+  children: ReactNode
+  style?: StyleProp<ViewStyle>
+  value: string
+}
+
+interface QuestionnaireChoiceDescriptionProps {
+  children: ReactNode
+  style?: StyleProp<TextStyle>
+}
+
+interface QuestionnaireInputProps {
+  onChangeText?: (typed: string) => void
+  placeholder?: string
+  style?: StyleProp<TextStyle>
+  value?: string
+}
+
+interface QuestionnaireErrorProps {
+  children?: ReactNode
+  style?: StyleProp<TextStyle>
+}
+
+interface QuestionnaireActionsProps {
+  children: ReactNode
+  style?: StyleProp<ViewStyle>
+}
+
+interface QuestionnaireActionProps {
+  children: ReactNode
+  onPress?: () => void
+  style?: StyleProp<ViewStyle>
+}
+
+interface ChoiceMarkProps {
+  isChosen: boolean
+}
+
+interface ActionWordsProps {
+  children: ReactNode
+  tone: ActionTone
+}
+
+interface ActionButtonProps {
+  children: ReactNode
+  isDisabled?: boolean
+  onPress: () => void
+  style: StyleProp<ViewStyle> | undefined
+  tone: ActionTone
+}
+
+type QuestionnaireWriting = Pick<
+  QuestionnaireInputProps,
+  'onChangeText' | 'placeholder' | 'value'
+>
+
+const QuestionnaireShareSlot = createContext<QuestionnaireShare | null>(null)
+const QuestionnaireStepSlot = createContext<number | null>(null)
+
+const looks = StyleSheet.create({
+  root: {
+    flexDirection: 'column',
+    gap: theme.dialogGap,
+    width: '100%',
+  },
+  progress: {
+    color: theme.mutedForeground,
+    fontSize: theme.labelSize,
+    fontWeight: LABEL_WEIGHT,
+  },
+  step: {
+    flexDirection: 'column',
+    gap: theme.dialogGap,
+  },
+  title: {
+    color: theme.foreground,
+    fontSize: theme.titleSize,
+    fontWeight: TITLE_WEIGHT,
+  },
+  description: {
+    color: theme.mutedForeground,
+    fontSize: theme.labelSize,
+  },
+  choices: {
+    flexDirection: 'column',
+    gap: theme.actionGap,
+  },
+  choice: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: theme.actionGap,
+    minHeight: theme.controlHeight,
+    paddingVertical: theme.actionGap,
+    paddingHorizontal: theme.fieldPaddingHorizontal,
+    borderWidth: HAIRLINE_WIDTH,
+    borderColor: theme.border,
+    borderRadius: theme.radiusMedium,
+    backgroundColor: theme.transparent,
+  },
+  choiceChosen: {
+    backgroundColor: theme.accent,
+  },
+  markSlot: {
+    width: theme.switchThumb,
+    height: theme.switchThumb,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  mark: {
+    color: theme.foreground,
+    fontSize: theme.labelSize,
+    lineHeight: theme.labelSize,
+    fontWeight: TITLE_WEIGHT,
+    textAlign: 'center',
+  },
+  choiceWords: {
+    flexGrow: 1,
+    flexShrink: 1,
+    gap: theme.captionGap,
+  },
+  choiceLabel: {
+    color: theme.foreground,
+    fontSize: theme.labelSize,
+    fontWeight: LABEL_WEIGHT,
+  },
+  choiceDetail: {
+    color: theme.mutedForeground,
+    fontSize: theme.labelSize,
+  },
+  field: {
+    width: '100%',
+    height: theme.controlHeight,
+    paddingHorizontal: theme.fieldPaddingHorizontal,
+    borderWidth: HAIRLINE_WIDTH,
+    borderColor: theme.input,
+    borderRadius: theme.radiusMedium,
+    backgroundColor: theme.background,
+    color: theme.foreground,
+    fontSize: theme.labelSize,
+  },
+  error: {
+    color: theme.destructive,
+    fontSize: theme.labelSize,
+  },
+  actions: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    width: '100%',
+  },
+  action: {
+    height: theme.controlHeight,
+    paddingHorizontal: theme.buttonPaddingHorizontal,
+    borderRadius: theme.radiusMedium,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  outlinePlate: {
+    backgroundColor: theme.background,
+    borderWidth: HAIRLINE_WIDTH,
+    borderColor: theme.border,
+  },
+  outlinePressed: {
+    backgroundColor: theme.accent,
+  },
+  primaryPlate: {
+    backgroundColor: theme.primary,
+  },
+  primaryPressed: {
+    backgroundColor: theme.primaryPressed,
+  },
+  outlineWords: {
+    color: theme.foreground,
+    fontSize: theme.labelSize,
+    fontWeight: LABEL_WEIGHT,
+  },
+  primaryWords: {
+    color: theme.primaryForeground,
+    fontSize: theme.labelSize,
+    fontWeight: LABEL_WEIGHT,
+  },
+  disabled: {
+    opacity: theme.disabledOpacity,
+  },
+})
+
+type ActionWordsLook =
+  | (typeof looks)['outlineWords']
+  | (typeof looks)['primaryWords']
+
+// Count steps from the element tree so progress knows the total before paint.
+function isStampableElement(
+  node: ReactNode,
+): node is ReactElement<{ children?: ReactNode }> {
+  return isValidElement(node)
+}
+
+function wrapStep(nextIndex: number, node: ReactNode): StampPass {
+  const stepIndex = nextIndex
+  const followingIndex = nextIndex + 1
+
+  return {
+    nextIndex: followingIndex,
+    stamped: (
+      <QuestionnaireStepSlot.Provider key={stepIndex} value={stepIndex}>
+        {node}
+      </QuestionnaireStepSlot.Provider>
+    ),
+  }
+}
+
+function stampElementChildren(
+  node: ReactElement<{ children?: ReactNode }>,
+  nextIndex: number,
+): StampPass {
+  const nested = node.props.children
+  const isNestedMissing = nested == null
+
+  if (isNestedMissing) {
+    return {
+      nextIndex,
+      stamped: node,
+    }
+  }
+
+  const stampedNested = stampNodes(nested, nextIndex)
+  const stamped = cloneElement(node, {}, stampedNested.stamped)
+
+  return {
+    nextIndex: stampedNested.nextIndex,
+    stamped,
+  }
+}
+
+function stampElement(
+  node: ReactElement<{ children?: ReactNode }>,
+  nextIndex: number,
+): StampPass {
+  const isStep = node.type == QuestionnaireItem
+
+  if (isStep) {
+    return wrapStep(nextIndex, node)
+  }
+
+  return stampElementChildren(node, nextIndex)
+}
+
+function stampNode(node: ReactNode, nextIndex: number): StampPass {
+  if (isStampableElement(node)) {
+    return stampElement(node, nextIndex)
+  }
+
+  return {
+    nextIndex,
+    stamped: node,
+  }
+}
+
+function stampNodes(nodes: ReactNode, startIndex: number): StampPass {
+  const childList = Children.toArray(nodes)
+  const stampedList: ReactNode[] = []
+  let nextIndex = startIndex
+
+  for (const child of childList) {
+    const stampedChild = stampNode(child, nextIndex)
+
+    stampedList.push(stampedChild.stamped)
+    nextIndex = stampedChild.nextIndex
+  }
+
+  return {
+    nextIndex,
+    stamped: stampedList,
+  }
+}
+
+function stampSteps(children: ReactNode): StampPass {
+  return stampNodes(children, 0)
+}
+
+function readStoredAnswer(
+  answers: StepAnswers,
+  answeredStep: number,
+): string | null {
+  const stored = answers[answeredStep]
+  const isMissing = stored == null
+
+  if (isMissing) {
+    return null
+  }
+
+  return stored
+}
+
+function readIsLastStep(stepIndex: number, stepCount: number): boolean {
+  const isThereNoStep = stepCount == 0
+
+  if (isThereNoStep) {
+    return false
+  }
+
+  const lastIndex = stepCount - 1
+
+  return stepIndex == lastIndex
+}
+
+// {current} and {count} in the preview copy become the step numbers.
+function fillProgressPattern(
+  pattern: string,
+  stepIndex: number,
+  stepCount: number,
+): string {
+  const shownStep = stepIndex + 1
+  const withCurrent = pattern.replaceAll('{current}', String(shownStep))
+
+  return withCurrent.replaceAll('{count}', String(stepCount))
+}
+
+function readCountedSteps(stepIndex: number, stepCount: number): string {
+  const shownStep = stepIndex + 1
+
+  return `${shownStep} / ${stepCount}`
+}
+
+function readProgressText(
+  pattern: ReactNode,
+  stepIndex: number,
+  stepCount: number,
+): ReactNode {
+  const isPatternMissing = pattern == null
+
+  if (isPatternMissing) {
+    return readCountedSteps(stepIndex, stepCount)
+  }
+
+  const isPatternText = typeof pattern == 'string'
+
+  if (isPatternText) {
+    return fillProgressPattern(pattern, stepIndex, stepCount)
+  }
+
+  return pattern
+}
+
+function callPress(onPress: (() => void) | undefined) {
+  const isThereNoPress = onPress == null
+
+  if (isThereNoPress) {
+    return
+  }
+
+  onPress()
+}
+
+function pickChoicePlate(isChosen: boolean): ViewStyle | null {
+  const isAccent = isChosen
+
+  if (isAccent) {
+    return looks.choiceChosen
+  }
+
+  return null
+}
+
+function pickOutlinePressLook(plate: OutlinePress): StyleProp<ViewStyle> {
+  const isBlocked = plate.isDisabled
+
+  if (isBlocked) {
+    return [looks.action, looks.outlinePlate, looks.disabled, plate.style]
+  }
+
+  const isPressed = plate.isPressed
+
+  if (isPressed) {
+    return [looks.action, looks.outlinePressed, plate.style]
+  }
+
+  return [looks.action, looks.outlinePlate, plate.style]
+}
+
+function pickPrimaryPressLook(
+  isPressed: boolean,
+  style: StyleProp<ViewStyle> | undefined,
+): StyleProp<ViewStyle> {
+  const isPlatePressed = isPressed
+
+  if (isPlatePressed) {
+    return [looks.action, looks.primaryPressed, style]
+  }
+
+  return [looks.action, looks.primaryPlate, style]
+}
+
+function pickActionWordsLook(tone: ActionTone): ActionWordsLook {
+  switch (tone) {
+    case 'outline':
+      return looks.outlineWords
+
+    case 'primary':
+      return looks.primaryWords
+  }
+}
+
+function includeTyped(
+  writing: QuestionnaireWriting,
+  typed: string | undefined,
+): QuestionnaireWriting {
+  const isTypedMissing = typed == null
+
+  if (isTypedMissing) {
+    return writing
+  }
+
+  return {
+    ...writing,
+    value: typed,
+  }
+}
+
+function includeChange(
+  writing: QuestionnaireWriting,
+  onChangeText: ((typed: string) => void) | undefined,
+): QuestionnaireWriting {
+  const isChangeMissing = onChangeText == null
+
+  if (isChangeMissing) {
+    return writing
+  }
+
+  return {
+    ...writing,
+    onChangeText,
+  }
+}
+
+function includePlaceholder(
+  writing: QuestionnaireWriting,
+  placeholder: string | undefined,
+): QuestionnaireWriting {
+  const isPlaceholderMissing = placeholder == null
+
+  if (isPlaceholderMissing) {
+    return writing
+  }
+
+  return {
+    ...writing,
+    placeholder,
+  }
+}
+
+function showChoiceChild(child: ReactNode) {
+  const isWords = typeof child == 'string'
+
+  if (isWords) {
+    return <Text style={looks.choiceLabel}>{child}</Text>
+  }
+
+  return child
+}
+
+function useQuestionnaireShare(): QuestionnaireShare {
+  const shared = useContext(QuestionnaireShareSlot)
+  const isMissingShare = shared == null
+
+  if (isMissingShare) {
+    throw new Error('Questionnaire parts must sit inside Questionnaire')
+  }
+
+  return shared
+}
+
+function useStepIndex(): number {
+  const stepIndex = useContext(QuestionnaireStepSlot)
+  const isMissingStep = stepIndex == null
+
+  if (isMissingStep) {
+    throw new Error(
+      'Questionnaire step parts must sit inside QuestionnaireItem',
+    )
+  }
+
+  return stepIndex
+}
+
+function ChoiceMark({ isChosen }: ChoiceMarkProps) {
+  const isMarkHidden = isChosen == false
+
+  if (isMarkHidden) {
+    return <View style={looks.markSlot} />
+  }
+
+  return (
+    <View style={looks.markSlot}>
+      <Text accessible={false} style={looks.mark}>
+        ✓
+      </Text>
+    </View>
+  )
+}
+
+function ActionWords({ children, tone }: ActionWordsProps) {
+  const isWords = typeof children == 'string'
+
+  if (isWords) {
+    const wordsLook = pickActionWordsLook(tone)
+
+    return <Text style={wordsLook}>{children}</Text>
+  }
+
+  return children
+}
+
+function ActionButton({
+  children,
+  isDisabled = false,
+  onPress,
+  style,
+  tone,
+}: ActionButtonProps) {
+  function pickPressStyle(
+    pressed: PressableStateCallbackType,
+  ): StyleProp<ViewStyle> {
+    switch (tone) {
+      case 'outline':
+        return pickOutlinePressLook({
+          isDisabled,
+          isPressed: pressed.pressed,
+          style,
+        })
+
+      case 'primary':
+        return pickPrimaryPressLook(pressed.pressed, style)
+    }
+  }
+
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityState={{ disabled: isDisabled }}
+      disabled={isDisabled}
+      style={pickPressStyle}
+      onPress={onPress}
+    >
+      <ActionWords tone={tone}>{children}</ActionWords>
+    </Pressable>
+  )
+}
+
+export function Questionnaire({ children, style }: QuestionnaireProps) {
+  const [stepIndex, setStepIndex] = useState(0)
+  const [answersByStep, setAnswersByStep] = useState<StepAnswers>({})
+  const stamped = stampSteps(children)
+  const stepCount = stamped.nextIndex
+  const stampedNodes = stamped.stamped
+
+  function readAnswer(answeredStep: number) {
+    return readStoredAnswer(answersByStep, answeredStep)
+  }
+
+  function storeAnswer(answeredStep: number, picked: string) {
+    function keepPicked(currentAnswers: StepAnswers) {
+      return {
+        ...currentAnswers,
+        [answeredStep]: picked,
+      }
+    }
+
+    setAnswersByStep(keepPicked)
+  }
+
+  function showEarlierStep() {
+    function moveEarlier(currentIndex: number) {
+      const isFirst = currentIndex == 0
+
+      if (isFirst) {
+        return currentIndex
+      }
+
+      return currentIndex - 1
+    }
+
+    setStepIndex(moveEarlier)
+  }
+
+  function showLaterStep() {
+    function moveLater(currentIndex: number) {
+      const lastIndex = stepCount - 1
+      const isLast = currentIndex >= lastIndex
+
+      if (isLast) {
+        return currentIndex
+      }
+
+      return currentIndex + 1
+    }
+
+    setStepIndex(moveLater)
+  }
+
+  const share: QuestionnaireShare = {
+    stepIndex,
+    stepCount,
+    readAnswer,
+    showEarlierStep,
+    showLaterStep,
+    storeAnswer,
+  }
+
+  return (
+    <QuestionnaireShareSlot.Provider value={share}>
+      <View style={[looks.root, style]}>{stampedNodes}</View>
+    </QuestionnaireShareSlot.Provider>
+  )
+}
+
+export function QuestionnaireProgress({
+  children,
+  style,
+}: QuestionnaireProgressProps) {
+  const shared = useQuestionnaireShare()
+  const progressText = readProgressText(
+    children,
+    shared.stepIndex,
+    shared.stepCount,
+  )
+
+  return <Text style={[looks.progress, style]}>{progressText}</Text>
+}
+
+export function QuestionnaireItem({ children, style }: QuestionnaireItemProps) {
+  const shared = useQuestionnaireShare()
+  const stepIndex = useStepIndex()
+  const isCurrentStep = stepIndex == shared.stepIndex
+
+  if (isCurrentStep == false) {
+    return null
+  }
+
+  return <View style={[looks.step, style]}>{children}</View>
+}
+
+export function QuestionnaireTitle({
+  children,
+  style,
+}: QuestionnaireTitleProps) {
+  return <Text style={[looks.title, style]}>{children}</Text>
+}
+
+export function QuestionnaireDescription({
+  children,
+  style,
+}: QuestionnaireDescriptionProps) {
+  return <Text style={[looks.description, style]}>{children}</Text>
+}
+
+export function QuestionnaireChoices({
+  children,
+  style,
+}: QuestionnaireChoicesProps) {
+  return (
+    <View accessibilityRole="radiogroup" style={[looks.choices, style]}>
+      {children}
+    </View>
+  )
+}
+
+export function QuestionnaireChoice({
+  children,
+  style,
+  value: choice,
+}: QuestionnaireChoiceProps) {
+  const shared = useQuestionnaireShare()
+  const stepIndex = useStepIndex()
+  const stored = shared.readAnswer(stepIndex)
+  const isChosen = stored == choice
+  const chosenPlate = pickChoicePlate(isChosen)
+
+  function handleChoicePress() {
+    shared.storeAnswer(stepIndex, choice)
+  }
+
+  return (
+    <Pressable
+      accessibilityRole="radio"
+      accessibilityState={{ checked: isChosen }}
+      style={[looks.choice, chosenPlate, style]}
+      onPress={handleChoicePress}
+    >
+      <ChoiceMark isChosen={isChosen} />
+      <View style={looks.choiceWords}>
+        {Children.map(children, showChoiceChild)}
+      </View>
+    </Pressable>
+  )
+}
+
+export function QuestionnaireChoiceDescription({
+  children,
+  style,
+}: QuestionnaireChoiceDescriptionProps) {
+  return <Text style={[looks.choiceDetail, style]}>{children}</Text>
+}
+
+export function QuestionnaireInput({
+  onChangeText,
+  placeholder,
+  style,
+  value: typed,
+}: QuestionnaireInputProps) {
+  const withTyped = includeTyped({}, typed)
+  const withChange = includeChange(withTyped, onChangeText)
+  const writing = includePlaceholder(withChange, placeholder)
+
+  return (
+    <TextInput
+      placeholderTextColor={theme.mutedForeground}
+      style={[looks.field, style]}
+      {...writing}
+    />
+  )
+}
+
+export function QuestionnaireError({
+  children,
+  style,
+}: QuestionnaireErrorProps) {
+  const isChildrenMissing = children == null
+
+  if (isChildrenMissing) {
+    return null
+  }
+
+  return <Text style={[looks.error, style]}>{children}</Text>
+}
+
+export function QuestionnaireActions({
+  children,
+  style,
+}: QuestionnaireActionsProps) {
+  return <View style={[looks.actions, style]}>{children}</View>
+}
+
+export function QuestionnairePrevious({
+  children,
+  onPress,
+  style,
+}: QuestionnaireActionProps) {
+  const shared = useQuestionnaireShare()
+  const isFirstStep = shared.stepIndex == 0
+
+  function handlePreviousPress() {
+    shared.showEarlierStep()
+    callPress(onPress)
+  }
+
+  return (
+    <ActionButton
+      isDisabled={isFirstStep}
+      style={style}
+      tone="outline"
+      onPress={handlePreviousPress}
+    >
+      {children}
+    </ActionButton>
+  )
+}
+
+export function QuestionnaireSkip({
+  children,
+  onPress,
+  style,
+}: QuestionnaireActionProps) {
+  const shared = useQuestionnaireShare()
+  const isLastStep = readIsLastStep(shared.stepIndex, shared.stepCount)
+
+  if (isLastStep) {
+    return null
+  }
+
+  function handleSkipPress() {
+    shared.showLaterStep()
+    callPress(onPress)
+  }
+
+  return (
+    <ActionButton style={style} tone="outline" onPress={handleSkipPress}>
+      {children}
+    </ActionButton>
+  )
+}
+
+export function QuestionnaireNext({
+  children,
+  onPress,
+  style,
+}: QuestionnaireActionProps) {
+  const shared = useQuestionnaireShare()
+  const isLastStep = readIsLastStep(shared.stepIndex, shared.stepCount)
+
+  if (isLastStep) {
+    return null
+  }
+
+  function handleNextPress() {
+    shared.showLaterStep()
+    callPress(onPress)
+  }
+
+  return (
+    <ActionButton style={style} tone="primary" onPress={handleNextPress}>
+      {children}
+    </ActionButton>
+  )
+}
+
+export function QuestionnaireSubmit({
+  children,
+  onPress,
+  style,
+}: QuestionnaireActionProps) {
+  const shared = useQuestionnaireShare()
+  const isLastStep = readIsLastStep(shared.stepIndex, shared.stepCount)
+
+  if (isLastStep == false) {
+    return null
+  }
+
+  function handleSubmitPress() {
+    callPress(onPress)
+  }
+
+  return (
+    <ActionButton style={style} tone="primary" onPress={handleSubmitPress}>
+      {children}
+    </ActionButton>
+  )
+}
