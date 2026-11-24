@@ -1,0 +1,5 @@
+{
+  "title": "Slider",
+  "description": "A thumb you drag along a track between a minimum and a maximum. Pass a list of numbers when the slider has more than one thumb.",
+  "caption": "Forty"
+}

@@ -1,0 +1,51 @@
+import type { Meta, StoryObj } from '@storybook/react-native'
+import { Slider } from 'base-native/slider'
+import { theme } from 'base-native/theme'
+import { useState } from 'react'
+import { StyleSheet, Text, View } from 'react-native'
+
+import copy from '@/copy/slider.json'
+
+const storyWidth = 240
+const storyThumb = 40
+
+const looks = StyleSheet.create({
+  sample: {
+    width: storyWidth,
+    gap: theme.captionGap,
+  },
+  caption: {
+    color: theme.mutedForeground,
+    fontSize: theme.labelSize,
+  },
+})
+
+function createStartingThumbs(): readonly number[] {
+  return [storyThumb]
+}
+
+function SliderStory() {
+  const [thumbs, setThumbs] = useState(createStartingThumbs)
+
+  function handleSliderChange(nextThumbs: readonly number[]) {
+    setThumbs(nextThumbs)
+  }
+
+  return (
+    <View style={looks.sample}>
+      <Text style={looks.caption}>{copy.caption}</Text>
+      <Slider onValueChange={handleSliderChange} value={thumbs} />
+    </View>
+  )
+}
+
+const meta = {
+  title: 'Slider',
+  component: SliderStory,
+} satisfies Meta<typeof SliderStory>
+
+export default meta
+
+type Story = StoryObj<typeof meta>
+
+export const Forty: Story = {}
