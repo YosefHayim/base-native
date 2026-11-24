@@ -92,6 +92,7 @@ export type CatalogueHref =
   | '/components/inline-cta'
   | '/components/page-header'
   | '/components/progress-steps'
+  | '/components/pie-chart'
 
 export interface CatalogueComingEntry {
   kind: 'coming'
@@ -234,4 +235,5 @@ export const catalogueEntries: CatalogueEntry[] = [
   createLiveCard('Inline call to action', '/components/inline-cta'),
   createLiveCard('Page header', '/components/page-header'),
   createLiveCard('Progress steps', '/components/progress-steps'),
+  createLiveCard('Pie chart', '/components/pie-chart'),
 ]
