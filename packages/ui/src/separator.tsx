@@ -1,10 +1,13 @@
+import type { ReactElement, ReactNode } from 'react'
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 
 import { theme } from './theme'
 
-const SEPARATOR_THICKNESS = 1
+const separatorThickness = 1
 
 export type SeparatorOrientation = 'horizontal' | 'vertical'
+
+export type ContentDividerKind = 'singleLine' | 'dualLine' | 'backgroundFill'
 
 interface SeparatorProps {
   orientation?: SeparatorOrientation
@@ -12,16 +15,53 @@ interface SeparatorProps {
   style?: StyleProp<ViewStyle>
 }
 
+interface ContentDividerProps {
+  children: ReactNode
+  kind: ContentDividerKind
+}
+
+interface DividerRuleProps {
+  style: StyleProp<ViewStyle>
+}
+
 const looks = StyleSheet.create({
   horizontal: {
-    height: SEPARATOR_THICKNESS,
+    height: separatorThickness,
     width: '100%',
     backgroundColor: theme.border,
   },
   vertical: {
-    width: SEPARATOR_THICKNESS,
+    width: separatorThickness,
     height: theme.controlHeight,
     backgroundColor: theme.border,
+  },
+  sideRule: {
+    flex: 1,
+    height: separatorThickness,
+    backgroundColor: theme.border,
+  },
+  singleLine: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    width: '100%',
+    gap: theme.actionGap,
+  },
+  dualLine: {
+    width: '100%',
+    gap: theme.actionGap,
+  },
+  centeredChild: {
+    alignItems: 'center',
+    width: '100%',
+  },
+  backgroundFill: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    width: '100%',
+    minHeight: theme.controlHeight,
+    paddingHorizontal: theme.buttonPaddingHorizontal,
+    borderRadius: theme.radiusMedium,
+    backgroundColor: theme.secondary,
   },
 })
 
@@ -35,6 +75,10 @@ function pickSeparatorLook(orientation: SeparatorOrientation): SeparatorLook {
     case 'vertical':
       return looks.vertical
   }
+}
+
+function DividerRule({ style }: DividerRuleProps) {
+  return <View accessibilityRole="none" accessible={false} style={style} />
 }
 
 export function Separator({
@@ -57,4 +101,32 @@ export function Separator({
   }
 
   return <View accessibilityRole="none" style={[chosenLook, style]} />
+}
+
+export function ContentDivider({
+  children,
+  kind,
+}: ContentDividerProps): ReactElement {
+  switch (kind) {
+    case 'singleLine':
+      return (
+        <View style={looks.singleLine}>
+          <DividerRule style={looks.sideRule} />
+          {children}
+          <DividerRule style={looks.sideRule} />
+        </View>
+      )
+
+    case 'dualLine':
+      return (
+        <View style={looks.dualLine}>
+          <DividerRule style={looks.horizontal} />
+          <View style={looks.centeredChild}>{children}</View>
+          <DividerRule style={looks.horizontal} />
+        </View>
+      )
+
+    case 'backgroundFill':
+      return <View style={looks.backgroundFill}>{children}</View>
+  }
 }

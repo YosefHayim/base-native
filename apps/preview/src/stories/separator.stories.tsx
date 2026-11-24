@@ -1,7 +1,14 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { Separator, type SeparatorOrientation } from 'base-native/separator'
+import { Button } from 'base-native/button'
+import {
+  ContentDivider,
+  Separator,
+  type SeparatorOrientation,
+} from 'base-native/separator'
 import { theme } from 'base-native/theme'
+import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { expect, waitFor } from 'storybook/test'
 
 import copy from '@/copy/separator.json'
 
@@ -10,12 +17,16 @@ interface SeparatorStoryProps {
   orientation: SeparatorOrientation
 }
 
+interface InsertedNoteProps {
+  note: string | null
+}
+
 function SeparatorStory({ label, orientation }: SeparatorStoryProps) {
   const isVertical = orientation == 'vertical'
 
   if (isVertical) {
     return (
-      <View style={looks.row}>
+      <View style={looks.hairline}>
         <Text style={looks.label}>{label}</Text>
         <Separator orientation={orientation} />
       </View>
@@ -23,7 +34,7 @@ function SeparatorStory({ label, orientation }: SeparatorStoryProps) {
   }
 
   return (
-    <View style={looks.row}>
+    <View style={looks.hairline}>
       <Text style={looks.label}>{label}</Text>
       <View style={looks.line}>
         <Separator orientation={orientation} />
@@ -32,10 +43,65 @@ function SeparatorStory({ label, orientation }: SeparatorStoryProps) {
   )
 }
 
+function InsertedNote({ note }: InsertedNoteProps) {
+  const isNoteMissing = note == null
+
+  if (isNoteMissing) {
+    return null
+  }
+
+  return <Text style={looks.note}>{note}</Text>
+}
+
+function SingleLineDivider() {
+  const [insertedNote, setInsertedNote] = useState<string | null>(null)
+
+  function handleInsertPress() {
+    setInsertedNote(copy.insertedNote)
+  }
+
+  return (
+    <View style={looks.divider}>
+      <ContentDivider kind="singleLine">
+        <Button
+          label={copy.insert}
+          onPress={handleInsertPress}
+          variant="outline"
+        />
+      </ContentDivider>
+      <InsertedNote note={insertedNote} />
+    </View>
+  )
+}
+
+function DualLineDivider() {
+  return (
+    <View style={looks.divider}>
+      <ContentDivider kind="dualLine">
+        <Text style={looks.label}>{copy.earlierLabel}</Text>
+      </ContentDivider>
+    </View>
+  )
+}
+
+function BackgroundFillDivider() {
+  return (
+    <View style={looks.divider}>
+      <ContentDivider kind="backgroundFill">
+        <Text style={looks.bandLabel}>{copy.pinnedLabel}</Text>
+      </ContentDivider>
+    </View>
+  )
+}
+
+function showSingleLine() {
+  return <SingleLineDivider />
+}
+
 const storyWidth = 240
 
 const looks = StyleSheet.create({
-  row: {
+  hairline: {
     width: storyWidth,
     flexDirection: 'row',
     alignItems: 'center',
@@ -47,6 +113,18 @@ const looks = StyleSheet.create({
   },
   label: {
     color: theme.foreground,
+    fontSize: theme.labelSize,
+  },
+  divider: {
+    width: theme.dialogMaxWidth,
+    gap: theme.actionGap,
+  },
+  bandLabel: {
+    color: theme.secondaryForeground,
+    fontSize: theme.labelSize,
+  },
+  note: {
+    color: theme.mutedForeground,
     fontSize: theme.labelSize,
   },
 })
@@ -64,6 +142,26 @@ export default meta
 
 type Story = StoryObj<typeof meta>
 
+type PlayStep = Parameters<NonNullable<Story['play']>>[0]
+
+async function pressInsert({ canvas, userEvent }: PlayStep) {
+  const missingNote = canvas.queryByText(copy.insertedNote)
+
+  await expect(missingNote).toBeNull()
+
+  const insertButton = canvas.getByRole('button', { name: copy.insert })
+
+  await userEvent.click(insertButton)
+
+  async function showInsertedNote() {
+    const insertedNote = canvas.getByText(copy.insertedNote)
+
+    await expect(insertedNote).toBeVisible()
+  }
+
+  await waitFor(showInsertedNote)
+}
+
 export const Horizontal: Story = {}
 
 export const Vertical: Story = {
@@ -71,4 +169,17 @@ export const Vertical: Story = {
     label: copy.vertical,
     orientation: 'vertical',
   },
+}
+
+export const SingleLine: Story = {
+  render: showSingleLine,
+  play: pressInsert,
+}
+
+export const DualLine: Story = {
+  render: DualLineDivider,
+}
+
+export const BackgroundFill: Story = {
+  render: BackgroundFillDivider,
 }
