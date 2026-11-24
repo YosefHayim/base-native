@@ -39,6 +39,7 @@
     "./native-select": "./src/native-select.tsx",
     "./dropdown-menu": "./src/dropdown-menu.tsx",
     "./select": "./src/select.tsx",
+    "./item": "./src/item.tsx",
     "./theme": "./src/theme.ts"
   },
   "peerDependencies": {
