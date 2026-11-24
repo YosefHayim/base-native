@@ -1,0 +1,22 @@
+{
+  "title": "Image picker",
+  "description": "A square photo with a choose button, fill modes, a quarter turn, and seven light adjustments.",
+  "labels": {
+    "choose": "Choose a photo",
+    "sampleUrl": "https://interactive-examples.mdn.mozilla.net/media/cc0-images/grapefruit-slice-332-332.jpg",
+    "photoLabel": "Sample photo",
+    "fill": "Fill",
+    "fit": "Fit",
+    "crop": "Crop",
+    "tile": "Tile",
+    "rotate": "Rotate",
+    "degreeMark": "°",
+    "exposure": "Exposure",
+    "contrast": "Contrast",
+    "saturation": "Saturation",
+    "temperature": "Temperature",
+    "tint": "Tint",
+    "highlights": "Highlights",
+    "shadows": "Shadows"
+  }
+}
