@@ -95,6 +95,11 @@ const looks = StyleSheet.create({
     fontSize: theme.labelSize,
     fontWeight: '500',
   },
+  copiedFace: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: theme.actionGap,
+  },
   column: {
     flexDirection: 'column',
     paddingHorizontal: theme.fieldPaddingHorizontal,
@@ -513,18 +518,37 @@ function CodeBlockScroller({ children, style, wrap }: CodeBlockScrollerProps) {
 }
 
 interface CopyFaceProps {
-  children: ReactNode
+  label: string
   isCopied: boolean
 }
 
-function CopyFace({ children, isCopied }: CopyFaceProps) {
+function pickShownCopyLabel(
+  isCopied: boolean,
+  idleLabel: string,
+  copiedLabel: string,
+): string {
   const isMarkCopied = isCopied
 
   if (isMarkCopied) {
-    return <CheckMark />
+    return copiedLabel
   }
 
-  return <Text style={looks.copyLabel}>{children}</Text>
+  return idleLabel
+}
+
+function CopyFace({ label, isCopied }: CopyFaceProps) {
+  const isMarkCopied = isCopied
+
+  if (isMarkCopied) {
+    return (
+      <View style={looks.copiedFace}>
+        <CheckMark />
+        <Text style={looks.copyLabel}>{label}</Text>
+      </View>
+    )
+  }
+
+  return <Text style={looks.copyLabel}>{label}</Text>
 }
 
 interface CodeBlockProps {
@@ -592,13 +616,15 @@ export function CodeBlockActions({ children, style }: CodeBlockActionsProps) {
 
 interface CodeBlockCopyButtonProps {
   value: string
-  children: ReactNode
+  label: string
+  copiedLabel: string
   style?: StyleProp<ViewStyle>
 }
 
 export function CodeBlockCopyButton({
   value: heldCode,
-  children,
+  label,
+  copiedLabel,
   style,
 }: CodeBlockCopyButtonProps) {
   const [isCopied, setIsCopied] = useState(false)
@@ -633,15 +659,17 @@ export function CodeBlockCopyButton({
   }
 
   const copyLook = [looks.copyButton, style]
+  const shownLabel = pickShownCopyLabel(isCopied, label, copiedLabel)
 
   return (
     <Pressable
+      accessibilityLabel={shownLabel}
       accessibilityRole="button"
       accessibilityValue={{ text: heldCode }}
       onPress={handleCopyPress}
       style={copyLook}
     >
-      <CopyFace isCopied={isCopied}>{children}</CopyFace>
+      <CopyFace isCopied={isCopied} label={shownLabel} />
     </Pressable>
   )
 }

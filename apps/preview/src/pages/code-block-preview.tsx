@@ -47,9 +47,11 @@ export function CodeBlockPreview({
       <CodeBlockHeader>
         <CodeBlockTitle>{copy.blockTitle}</CodeBlockTitle>
         <CodeBlockActions>
-          <CodeBlockCopyButton value={copy.sampleCode}>
-            {copy.copyWord}
-          </CodeBlockCopyButton>
+          <CodeBlockCopyButton
+            copiedLabel={copy.copiedWord}
+            label={copy.copyWord}
+            value={copy.sampleCode}
+          />
         </CodeBlockActions>
       </CodeBlockHeader>
 

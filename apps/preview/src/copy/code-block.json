@@ -3,6 +3,7 @@
   "description": "A column of code with a title, a copy button, numbered lines, and a footer.",
   "blockTitle": "Install",
   "copyWord": "Copy",
+  "copiedWord": "Copied",
   "lineOne": "pnpm add base-native",
   "lineTwo": "pnpm dev",
   "lineThree": "open the gallery",

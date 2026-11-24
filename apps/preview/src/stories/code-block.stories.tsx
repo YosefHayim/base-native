@@ -6,6 +6,7 @@ import {
 } from 'base-native/code-block'
 import { theme } from 'base-native/theme'
 import { StyleSheet } from 'react-native'
+import { expect } from 'storybook/test'
 
 import copy from '@/copy/code-block.json'
 import { CodeBlockPreview } from '@/pages/code-block-preview'
@@ -56,7 +57,21 @@ export default meta
 
 type Story = StoryObj<typeof meta>
 
-export const Composed: Story = {}
+type PlayStep = Parameters<NonNullable<Story['play']>>[0]
+
+async function copyTheSnippet({ canvas, userEvent }: PlayStep) {
+  const copyButton = canvas.getByRole('button', { name: copy.copyWord })
+
+  await userEvent.click(copyButton)
+
+  const copiedButton = canvas.getByRole('button', { name: copy.copiedWord })
+
+  await expect(copiedButton).toBeVisible()
+}
+
+export const Composed: Story = {
+  play: copyTheSnippet,
+}
 
 export const Destructive: Story = {
   args: {
