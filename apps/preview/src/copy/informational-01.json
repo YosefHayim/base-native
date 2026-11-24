@@ -1,0 +1,134 @@
+{
+  "title": "Informational pages",
+  "description": "A sidebar beside a main area for a trade ledger, orders, people, calendars, messages, and a lot search.",
+  "sidebarTitle": "North mill",
+  "sidebarLinks": ["Trades", "Orders", "People", "Calendar", "Notes"],
+  "tradeTitle": "Trade history",
+  "tradeHeadings": ["Good", "Side", "Amount"],
+  "tradeLines": [
+    {
+      "id": "cedar",
+      "cells": [
+        { "id": "cedar-good", "label": "Cedar lots" },
+        { "id": "cedar-side", "label": "Sell" },
+        { "id": "cedar-amount", "label": "120 lots" }
+      ]
+    },
+    {
+      "id": "flax",
+      "cells": [
+        { "id": "flax-good", "label": "Flax seed" },
+        { "id": "flax-side", "label": "Buy" },
+        { "id": "flax-amount", "label": "80 sacks" }
+      ]
+    },
+    {
+      "id": "wool",
+      "cells": [
+        { "id": "wool-good", "label": "Wool bolts" },
+        { "id": "wool-side", "label": "Sell" },
+        { "id": "wool-amount", "label": "40 bolts" }
+      ]
+    }
+  ],
+  "assetTitle": "Project files",
+  "assetNames": ["cedar-count.pdf", "flax-notes.txt", "wool-photo.jpg"],
+  "orderTitle": "Open orders",
+  "orderHeadings": ["Piece", "Status", "Day"],
+  "orderLines": [
+    {
+      "id": "planks",
+      "cells": [
+        { "id": "planks-piece", "label": "Cedar planks" },
+        { "id": "planks-status", "label": "Packed" },
+        { "id": "planks-day", "label": "Friday" }
+      ]
+    },
+    {
+      "id": "seed",
+      "cells": [
+        { "id": "seed-piece", "label": "Flax seed" },
+        { "id": "seed-status", "label": "Open" },
+        { "id": "seed-day", "label": "Monday" }
+      ]
+    },
+    {
+      "id": "bolts",
+      "cells": [
+        { "id": "bolts-piece", "label": "Wool bolts" },
+        { "id": "bolts-status", "label": "Sent" },
+        { "id": "bolts-day", "label": "Wednesday" }
+      ]
+    }
+  ],
+  "customerName": "Mira Cole",
+  "customerLines": ["Keeps the cedar account.", "Last visit was Tuesday."],
+  "directoryTitle": "Customer directory",
+  "directoryHeadings": ["Name", "Desk", "Note"],
+  "directoryLines": [
+    {
+      "id": "mira",
+      "cells": [
+        { "id": "mira-name", "label": "Mira Cole" },
+        { "id": "mira-desk", "label": "Cedar" },
+        { "id": "mira-note", "label": "Pays on Friday" }
+      ]
+    },
+    {
+      "id": "jonah",
+      "cells": [
+        { "id": "jonah-name", "label": "Jonah Hale" },
+        { "id": "jonah-desk", "label": "Flax" },
+        { "id": "jonah-note", "label": "Weighs each sack" }
+      ]
+    },
+    {
+      "id": "ada",
+      "cells": [
+        { "id": "ada-name", "label": "Ada Voss" },
+        { "id": "ada-desk", "label": "Wool" },
+        { "id": "ada-note", "label": "Loads the cart" }
+      ]
+    }
+  ],
+  "monthTitle": "This month",
+  "applicationTitle": "Shift calendar",
+  "personalTitle": "My days",
+  "messageTitle": "Latest notes",
+  "messageLines": [
+    "Jonah Hale weighed the flax.",
+    "Ada Voss loaded the wool.",
+    "Mira Cole stacked the cedar."
+  ],
+  "messagingTitle": "Yard messages",
+  "messagingLines": [
+    "The scale is free after noon.",
+    "Leave the cart by the south door.",
+    "Cedar is dry enough to ship."
+  ],
+  "projectTitle": "Yard overview",
+  "projectLines": [
+    "Three sheds are in use.",
+    "The scale was checked Monday.",
+    "The south door sticks when it rains."
+  ],
+  "detailsTitle": "Shed details",
+  "detailLines": [
+    "Shed one holds cedar.",
+    "Shed two holds flax.",
+    "Shed three holds wool."
+  ],
+  "listingTitle": "Where numbers come from",
+  "listingNames": ["Mill scale", "Yard notebook", "Cart log"],
+  "searchTitle": "Find a lot",
+  "searchLabel": "Lot name",
+  "searchPlaceholder": "Try a lot name",
+  "searchAction": "Find lot",
+  "searchWord": "cedar",
+  "searchConfirmation": "The cedar lot is on the yard map.",
+  "profileName": "Mira Cole",
+  "profileLines": ["mira@northmill.example"],
+  "editorTitle": "Yard note",
+  "editorLabel": "Note",
+  "editorPlaceholder": "Write what changed today"
+}
