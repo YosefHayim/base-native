@@ -1,0 +1,14 @@
+{
+  "title": "Message scroller",
+  "description": "A chat column that jumps to the latest line when that line is below the frame.",
+  "lines": [
+    "The first line stays at the top.",
+    "A second line follows it.",
+    "The third line is still in view.",
+    "The fourth line starts to crowd the frame.",
+    "The fifth line needs a scroll.",
+    "The sixth line sits below the fold.",
+    "The seventh line is further down.",
+    "The last line is only reached by the end button."
+  ]
+}
