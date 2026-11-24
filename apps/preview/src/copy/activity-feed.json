@@ -1,0 +1,18 @@
+{
+  "title": "Activity feed",
+  "description": "A list of what people changed. Each row has a name, an action, a time, and an unread dot. A note and a file name are optional.",
+  "unreadLabel": "Unread",
+  "firstPersonName": "Maya Chen",
+  "firstAction": "added the brief",
+  "firstTimeLabel": "2 minutes ago",
+  "firstFileName": "Brief.pdf",
+  "firstMessage": "The brief is ready for a first read.",
+  "secondPersonName": "Jonah Adeyemi",
+  "secondAction": "left a note",
+  "secondTimeLabel": "1 hour ago",
+  "secondMessage": "The opening is clear. I would shorten the second paragraph.",
+  "thirdPersonName": "Priya Shah",
+  "thirdAction": "sent the brief to review",
+  "thirdTimeLabel": "Yesterday",
+  "thirdMessage": "Review stays open until Friday."
+}
