@@ -87,6 +87,7 @@
     "./image-picker": "./src/image-picker.tsx",
     "./activity-gauge": "./src/activity-gauge.tsx",
     "./filter-bar": "./src/filter-bar.tsx",
+    "./activity-feed": "./src/activity-feed.tsx",
     "./theme": "./src/theme.ts"
   },
   "peerDependencies": {
