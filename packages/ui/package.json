@@ -70,6 +70,16 @@
     "./toggle-group": "./src/toggle-group.tsx",
     "./resizable": "./src/resizable.tsx",
     "./toast": "./src/toast.tsx",
+    "./background-pattern": "./src/background-pattern.tsx",
+    "./badge-group": "./src/badge-group.tsx",
+    "./credit-card": "./src/credit-card.tsx",
+    "./dot": "./src/dot.tsx",
+    "./featured-icon": "./src/featured-icon.tsx",
+    "./file-upload": "./src/file-upload.tsx",
+    "./play-button": "./src/play-button.tsx",
+    "./rating-badge": "./src/rating-badge.tsx",
+    "./rating-stars": "./src/rating-stars.tsx",
+    "./tag": "./src/tag.tsx",
     "./theme": "./src/theme.ts"
   },
   "peerDependencies": {

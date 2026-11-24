@@ -1,0 +1,12 @@
+{
+  "title": "File upload",
+  "description": "A drop zone and the files already chosen.",
+  "prompt": "Click to upload",
+  "hint": "Add another file",
+  "retry": "Try again",
+  "uploading": "Uploading",
+  "complete": "Complete",
+  "failed": "Failed",
+  "notes": "notes.pdf",
+  "photo": "photo.png"
+}

@@ -1,6 +1,10 @@
 {
   "title": "File icon",
-  "description": "A file type icon in the default, gray, or solid tone.",
+  "description": "A file type icon in the default, gray, or solid tone, in four sizes.",
+  "small": "S",
+  "medium": "M",
+  "large": "L",
+  "extraLarge": "XL",
   "defaultTone": "Default",
   "grayTone": "Gray",
   "solidTone": "Solid",

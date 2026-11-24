@@ -4,7 +4,7 @@ import { ScrollView, StyleSheet, Text, View } from 'react-native'
 
 import copy from '@/copy/flag.json'
 
-const FLAG_SAMPLE_SIDE = 40
+const flagSampleSide = 40
 const rectangleSampleWidth = 60
 const flagCellWidth = 64
 
@@ -22,8 +22,15 @@ const FLAG_SHAPES = [
     caption: copy.rectangle,
     width: rectangleSampleWidth,
   },
-  { shape: 'square', caption: copy.square, width: FLAG_SAMPLE_SIDE },
-  { shape: 'circle', caption: copy.circle, width: FLAG_SAMPLE_SIDE },
+  { shape: 'square', caption: copy.square, width: flagSampleSide },
+  { shape: 'circle', caption: copy.circle, width: flagSampleSide },
+] as const
+
+const FLAG_SIZES = [
+  { size: 's', caption: copy.small },
+  { size: 'm', caption: copy.medium },
+  { size: 'l', caption: copy.large },
+  { size: 'xl', caption: copy.extraLarge },
 ] as const
 
 interface FlagShapeSampleProps {
@@ -41,7 +48,7 @@ function FlagShapeSample({
 }: FlagShapeSampleProps) {
   return (
     <View style={looks.shape}>
-      <Flag code={code} height={FLAG_SAMPLE_SIDE} shape={shape} width={width} />
+      <Flag code={code} height={flagSampleSide} shape={shape} width={width} />
       <Text style={looks.caption}>{caption}</Text>
     </View>
   )
@@ -73,6 +80,26 @@ function FlagSample({ caption, code }: FlagSampleProps) {
   )
 }
 
+interface FlagSizeSampleProps {
+  caption: string
+  size: (typeof FLAG_SIZES)[number]['size']
+}
+
+function FlagSizeSample({ caption, size }: FlagSizeSampleProps) {
+  return (
+    <View style={looks.shape}>
+      <Flag code="IL" size={size} />
+      <Text style={looks.caption}>{caption}</Text>
+    </View>
+  )
+}
+
+function showFlagSize(size: (typeof FLAG_SIZES)[number]) {
+  return (
+    <FlagSizeSample key={size.size} caption={size.caption} size={size.size} />
+  )
+}
+
 function showFlagSample(sample: (typeof FLAG_SAMPLES)[number]) {
   return (
     <FlagSample key={sample.code} caption={sample.caption} code={sample.code} />
@@ -92,6 +119,7 @@ export function FlagPreview() {
   return (
     <ScrollView contentContainerStyle={looks.content} style={looks.scroll}>
       {FLAG_SAMPLES.map(showFlagSample)}
+      <View style={looks.row}>{FLAG_SIZES.map(showFlagSize)}</View>
       <View style={looks.grid}>{flagCodes.map(showFlagCode)}</View>
     </ScrollView>
   )

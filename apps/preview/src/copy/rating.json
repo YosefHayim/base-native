@@ -1,0 +1,7 @@
+{
+  "title": "Rating",
+  "description": "Stars and a rating badge, including a partial star.",
+  "empty": "Empty",
+  "partial": "Partial",
+  "full": "Full"
+}

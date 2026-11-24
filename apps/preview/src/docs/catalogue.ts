@@ -7,7 +7,9 @@ export type CatalogueHref =
   | '/components/aspect-ratio'
   | '/components/attachment'
   | '/components/avatar'
+  | '/components/background-pattern'
   | '/components/badge'
+  | '/components/badge-group'
   | '/components/breadcrumb'
   | '/components/bubble'
   | '/components/button'
@@ -22,13 +24,17 @@ export type CatalogueHref =
   | '/components/combobox'
   | '/components/command'
   | '/components/context-menu'
+  | '/components/credit-card'
   | '/components/dialog'
   | '/components/direction'
+  | '/components/dot'
   | '/components/drawer'
   | '/components/dropdown-menu'
   | '/components/empty'
+  | '/components/featured-icon'
   | '/components/field'
   | '/components/file-icon'
+  | '/components/file-upload'
   | '/components/flag'
   | '/components/form'
   | '/components/hover-card'
@@ -44,10 +50,12 @@ export type CatalogueHref =
   | '/components/native-select'
   | '/components/navigation-menu'
   | '/components/pagination'
+  | '/components/play-button'
   | '/components/popover'
   | '/components/progress'
   | '/components/questionnaire'
   | '/components/radio-group'
+  | '/components/rating'
   | '/components/resizable'
   | '/components/scroll-area'
   | '/components/select'
@@ -61,6 +69,7 @@ export type CatalogueHref =
   | '/components/switch'
   | '/components/table'
   | '/components/tabs'
+  | '/components/tag'
   | '/components/text-field'
   | '/components/textarea'
   | '/components/toast'
@@ -100,7 +109,9 @@ export const catalogueEntries: CatalogueEntry[] = [
   createLiveCard('Aspect ratio', '/components/aspect-ratio'),
   createLiveCard('Attachment', '/components/attachment'),
   createLiveCard('Avatar', '/components/avatar'),
+  createLiveCard('Background pattern', '/components/background-pattern'),
   createLiveCard('Badge', '/components/badge'),
+  createLiveCard('Badge group', '/components/badge-group'),
   createLiveCard('Breadcrumb', '/components/breadcrumb'),
   createLiveCard('Bubble', '/components/bubble'),
   {
@@ -120,6 +131,7 @@ export const catalogueEntries: CatalogueEntry[] = [
   createLiveCard('Combobox', '/components/combobox'),
   createLiveCard('Command', '/components/command'),
   createLiveCard('Context menu', '/components/context-menu'),
+  createLiveCard('Credit card', '/components/credit-card'),
   {
     kind: 'live',
     name: 'Dialog',
@@ -127,11 +139,14 @@ export const catalogueEntries: CatalogueEntry[] = [
     href: '/components/dialog',
   },
   createLiveCard('Direction', '/components/direction'),
+  createLiveCard('Dot', '/components/dot'),
   createLiveCard('Drawer', '/components/drawer'),
   createLiveCard('Dropdown menu', '/components/dropdown-menu'),
   createLiveCard('Empty', '/components/empty'),
+  createLiveCard('Featured icon', '/components/featured-icon'),
   createLiveCard('Field', '/components/field'),
   createLiveCard('File icon', '/components/file-icon'),
+  createLiveCard('File upload', '/components/file-upload'),
   createLiveCard('Flag', '/components/flag'),
   createLiveCard('Form', '/components/form'),
   createLiveCard('Hover card', '/components/hover-card'),
@@ -147,10 +162,12 @@ export const catalogueEntries: CatalogueEntry[] = [
   createLiveCard('Native select', '/components/native-select'),
   createLiveCard('Navigation menu', '/components/navigation-menu'),
   createLiveCard('Pagination', '/components/pagination'),
+  createLiveCard('Play button', '/components/play-button'),
   createLiveCard('Popover', '/components/popover'),
   createLiveCard('Progress', '/components/progress'),
   createLiveCard('Questionnaire', '/components/questionnaire'),
   createLiveCard('Radio group', '/components/radio-group'),
+  createLiveCard('Rating', '/components/rating'),
   createLiveCard('Resizable', '/components/resizable'),
   createLiveCard('Scroll area', '/components/scroll-area'),
   createLiveCard('Select', '/components/select'),
@@ -174,6 +191,7 @@ export const catalogueEntries: CatalogueEntry[] = [
   },
   createLiveCard('Table', '/components/table'),
   createLiveCard('Tabs', '/components/tabs'),
+  createLiveCard('Tag', '/components/tag'),
   {
     kind: 'live',
     name: 'Text field',

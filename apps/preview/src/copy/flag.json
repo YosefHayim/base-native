@@ -1,6 +1,10 @@
 {
   "title": "Flag",
-  "description": "Every country flag, as a rectangle, a square, or a circle.",
+  "description": "Every country flag, as a rectangle, a square, or a circle, in four sizes.",
+  "small": "S",
+  "medium": "M",
+  "large": "L",
+  "extraLarge": "XL",
   "israel": "Israel",
   "unitedStates": "United States",
   "japan": "Japan",

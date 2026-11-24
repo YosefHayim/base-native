@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 
-import { readFileArtwork } from './file-icon-artwork'
+import { readFileArtwork, readFileIconSide } from './file-icon'
 
 function returnsNullWhenTheKindIsUnknown() {
   const artwork = readFileArtwork('not-a-kind', 'default')
@@ -22,6 +22,22 @@ function keepsGrayDifferentFromDefault() {
   expect(gray).not.toBe(plain)
 }
 
+function returnsTheSmallSide() {
+  expect(readFileIconSide('s')).toBe(24)
+}
+
+function returnsTheMediumSide() {
+  expect(readFileIconSide('m')).toBe(40)
+}
+
+function returnsTheLargeSide() {
+  expect(readFileIconSide('l')).toBe(48)
+}
+
+function returnsTheExtraLargeSide() {
+  expect(readFileIconSide('xl')).toBe(64)
+}
+
 function describeReadFileArtwork() {
   test('returns null when the kind is unknown', returnsNullWhenTheKindIsUnknown)
   test('returns the pdf icon', returnsThePdfIcon)
@@ -31,4 +47,12 @@ function describeReadFileArtwork() {
   )
 }
 
+function describeReadFileIconSide() {
+  test('returns the small side', returnsTheSmallSide)
+  test('returns the medium side', returnsTheMediumSide)
+  test('returns the large side', returnsTheLargeSide)
+  test('returns the extra large side', returnsTheExtraLargeSide)
+}
+
 describe('readFileArtwork', describeReadFileArtwork)
+describe('readFileIconSide', describeReadFileIconSide)
