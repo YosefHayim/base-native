@@ -3,15 +3,21 @@ import { Link } from 'expo-router'
 import type { ReactElement } from 'react'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
 
+import en from '../en.json'
 import type { CatalogueEntry } from './catalogue'
 
-const cardBasis = 240
+const cardBasis = 220
 
 interface CatalogueCardProps {
   card: CatalogueEntry
 }
 
 function createCardCopy(card: CatalogueEntry) {
+  const isGenericLine = card.line == en.catalogueReadyLine
+  if (isGenericLine) {
+    return <Text style={looks.name}>{card.name}</Text>
+  }
+
   return (
     <>
       <Text style={looks.name}>{card.name}</Text>
@@ -42,20 +48,21 @@ const looks = StyleSheet.create({
     flexGrow: 1,
     flexShrink: 1,
     flexBasis: cardBasis,
-    gap: theme.actionGap,
-    padding: theme.dialogPadding,
+    gap: theme.captionGap,
+    paddingVertical: 20,
+    paddingHorizontal: 20,
     borderWidth: 1,
     borderColor: theme.border,
-    borderRadius: theme.radiusMedium,
+    borderRadius: theme.radiusLarge,
     backgroundColor: theme.background,
   },
   name: {
     color: theme.foreground,
-    fontSize: theme.titleSize,
+    fontSize: theme.bodySize,
     fontWeight: '600',
   },
   line: {
     color: theme.mutedForeground,
-    fontSize: theme.bodySize,
+    fontSize: theme.labelSize,
   },
 })

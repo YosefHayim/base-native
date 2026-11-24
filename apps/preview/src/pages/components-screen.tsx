@@ -9,9 +9,9 @@ import {
 import { CatalogueCard } from '@/docs/catalogue-card'
 import en from '@/en.json'
 
-const cataloguePageGap = 32
-const cataloguePageMaxWidth = 960
-const catalogueGridGap = 24
+const cataloguePageGap = 28
+const cataloguePageMaxWidth = 1040
+const catalogueGridGap = 16
 
 const componentEntries = pickEntriesInGroup(catalogueEntries, 'component')
 
@@ -31,17 +31,22 @@ export function ComponentsScreen() {
 
 const looks = StyleSheet.create({
   page: {
-    gap: cataloguePageGap,
+    width: '100%',
     maxWidth: cataloguePageMaxWidth,
+    alignSelf: 'center',
+    gap: cataloguePageGap,
   },
   title: {
     color: theme.foreground,
     fontSize: theme.pageTitleSize,
     fontWeight: '600',
+    letterSpacing: -0.4,
   },
   paragraph: {
-    color: theme.foreground,
+    color: theme.mutedForeground,
     fontSize: theme.bodySize,
+    lineHeight: 24,
+    maxWidth: 560,
   },
   grid: {
     flexDirection: 'row',

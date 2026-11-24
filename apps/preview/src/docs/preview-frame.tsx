@@ -1,10 +1,11 @@
 import { theme } from 'base-native/theme'
 import type { ReactNode } from 'react'
-import { StyleSheet, View } from 'react-native'
+import { ScrollView, StyleSheet, View } from 'react-native'
 
-const controlFrameHeight = 420
-const screenFrameWidth = 390
-const screenFrameHeight = 780
+const canvasMinHeight = 320
+const phoneWidth = 390
+const phoneHeight = 760
+const phoneRadius = 28
 
 interface PreviewFrameProps {
   previewPath: string
@@ -19,30 +20,48 @@ export function PreviewFrame({
   children,
 }: PreviewFrameProps) {
   const isScreen = frame == 'screen'
-  const frameLook = isScreen ? [looks.control, looks.screen] : looks.control
+
+  if (isScreen) {
+    return (
+      <View accessibilityLabel={title} style={looks.phone}>
+        <ScrollView contentContainerStyle={looks.phoneScroll}>
+          {children}
+        </ScrollView>
+      </View>
+    )
+  }
 
   return (
-    <View accessibilityLabel={title} style={frameLook}>
+    <View accessibilityLabel={title} style={looks.canvas}>
       {children}
     </View>
   )
 }
 
 const looks = StyleSheet.create({
-  control: {
-    minHeight: controlFrameHeight,
-    padding: 24,
+  canvas: {
+    width: '100%',
+    minHeight: canvasMinHeight,
+    paddingVertical: 48,
+    paddingHorizontal: 32,
     borderWidth: 1,
     borderColor: theme.border,
     borderRadius: theme.radiusLarge,
     backgroundColor: theme.background,
-    alignItems: 'flex-start',
+    alignItems: 'center',
     justifyContent: 'center',
-    gap: 12,
   },
-  screen: {
-    width: screenFrameWidth,
-    minHeight: screenFrameHeight,
+  phone: {
+    width: phoneWidth,
+    height: phoneHeight,
     alignSelf: 'center',
+    overflow: 'hidden',
+    borderWidth: 1,
+    borderColor: theme.border,
+    borderRadius: phoneRadius,
+    backgroundColor: theme.background,
+  },
+  phoneScroll: {
+    flexGrow: 1,
   },
 })

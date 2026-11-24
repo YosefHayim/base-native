@@ -41,18 +41,18 @@ export function DocsNavLink({ link }: DocsNavLinkProps) {
 
 const looks = StyleSheet.create({
   rest: {
-    paddingVertical: 8,
-    paddingHorizontal: 12,
+    paddingVertical: 6,
+    paddingHorizontal: 8,
     borderRadius: theme.radiusMedium,
   },
   current: {
-    paddingVertical: 8,
-    paddingHorizontal: 12,
+    paddingVertical: 6,
+    paddingHorizontal: 8,
     borderRadius: theme.radiusMedium,
     backgroundColor: theme.secondary,
   },
   restLabel: {
-    color: theme.foreground,
+    color: theme.mutedForeground,
     fontSize: theme.labelSize,
   },
   currentLabel: {
