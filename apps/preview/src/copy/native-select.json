@@ -1,0 +1,11 @@
+{
+  "title": "Native select",
+  "description": "A press opens a list. The chosen label stays on the trigger.",
+  "groupLabel": "Citrus",
+  "lemonChoice": "lemon",
+  "lemonLabel": "Lemon",
+  "limeChoice": "lime",
+  "limeLabel": "Lime",
+  "appleChoice": "apple",
+  "appleLabel": "Apple"
+}
