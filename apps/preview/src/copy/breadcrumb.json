@@ -1,7 +1,11 @@
 {
   "title": "Breadcrumb",
-  "description": "A path of links back to the start. The caller nests the list, the links, and the current page.",
+  "description": "A path of links back to the start. Text is the plain trail, a line adds a rule above and below, and a button sets each step on a plate. The mark between steps is a chevron or a slash. The last step can open an account menu.",
   "home": "Home",
   "components": "Components",
-  "current": "Breadcrumb"
+  "current": "Breadcrumb",
+  "northwind": "Northwind",
+  "harbor": "Harbor studio",
+  "northwindInitials": "NW",
+  "harborInitials": "HS"
 }
