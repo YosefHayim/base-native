@@ -37,6 +37,7 @@
     "./tooltip": "./src/tooltip.tsx",
     "./hover-card": "./src/hover-card.tsx",
     "./native-select": "./src/native-select.tsx",
+    "./scroll-area": "./src/scroll-area.tsx",
     "./theme": "./src/theme.ts"
   },
   "peerDependencies": {
