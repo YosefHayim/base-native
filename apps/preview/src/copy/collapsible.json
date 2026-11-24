@@ -1,0 +1,6 @@
+{
+  "title": "Collapsible",
+  "description": "A trigger that shows or hides the block under it. It starts closed until the trigger is pressed.",
+  "trigger": "Toggle the note",
+  "line": "This line stays hidden until the trigger opens it."
+}
