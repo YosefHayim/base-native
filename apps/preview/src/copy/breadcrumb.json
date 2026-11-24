@@ -1,0 +1,7 @@
+{
+  "title": "Breadcrumb",
+  "description": "A path of links back to the start. The caller nests the list, the links, and the current page.",
+  "home": "Home",
+  "components": "Components",
+  "current": "Breadcrumb"
+}

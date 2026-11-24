@@ -1,0 +1,8 @@
+{
+  "title": "Pagination",
+  "description": "A centered row of page links. The current page is outlined, and a gap in the pages shows as an ellipsis.",
+  "previous": "‹ Previous",
+  "next": "Next ›",
+  "pageOne": "1",
+  "pageTwo": "2"
+}

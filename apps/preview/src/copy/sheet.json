@@ -1,0 +1,7 @@
+{
+  "title": "Sheet",
+  "description": "A panel that slides in from the side of the screen.",
+  "trigger": "Open sheet",
+  "sheetTitle": "Edit profile",
+  "sheetDescription": "Make changes here. Press the close mark when you are done."
+}
