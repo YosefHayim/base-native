@@ -4,5 +4,7 @@
   "doneTitle": "Notes.pdf",
   "doneDescription": "Ready to send",
   "errorTitle": "Photo.jpg",
-  "errorDescription": "The upload failed"
+  "errorDescription": "The upload failed",
+  "pdfTitle": "Receipt.pdf",
+  "pdfDescription": "Shown with the pdf icon"
 }

@@ -45,6 +45,8 @@
     "./input-otp": "./src/input-otp.tsx",
     "./scroll-area": "./src/scroll-area.tsx",
     "./field": "./src/field.tsx",
+    "./file-icon": "./src/file-icon.tsx",
+    "./flag": "./src/flag.tsx",
     "./input-group": "./src/input-group.tsx",
     "./calendar": "./src/calendar.tsx",
     "./chart": "./src/chart.tsx",
@@ -84,5 +86,8 @@
   "scripts": {
     "typecheck": "tsc --noEmit",
     "test": "vitest run"
+  },
+  "dependencies": {
+    "react-native-svg": "15.16.0"
   }
 }

@@ -65,15 +65,13 @@ export function pickNextAccordionValue(
   return pickNextSingleOpenKey(current, itemValue, collapsible)
 }
 
-const sectionBorderWidth = 1
-
 const looks = StyleSheet.create({
   root: {
     width: '100%',
   },
   section: {
     borderBottomColor: theme.border,
-    borderBottomWidth: sectionBorderWidth,
+    borderBottomWidth: 1,
   },
   trigger: {
     alignItems: 'center',

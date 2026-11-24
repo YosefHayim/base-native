@@ -17,7 +17,13 @@ const MEDIA_SIDE = 64
 const smallContentMaxWidth = 320
 
 type AlertDialogContentSize = 'default' | 'sm'
-type AlertDialogChoiceVariant = 'default' | 'destructive' | 'outline'
+type AlertDialogChoiceVariant =
+  | 'default'
+  | 'destructive'
+  | 'outline'
+  | 'secondary'
+  | 'ghost'
+  | 'link'
 type AlertDialogChoiceSize = 'default' | 'sm' | 'lg'
 
 interface AlertDialogOpen {
@@ -63,6 +69,7 @@ const looks = StyleSheet.create({
   },
   footer: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
     justifyContent: 'flex-end',
     gap: theme.actionGap,
   },
@@ -104,6 +111,15 @@ const looks = StyleSheet.create({
     borderWidth: HAIRLINE_BORDER_WIDTH,
     borderColor: theme.border,
   },
+  choiceSecondary: {
+    backgroundColor: theme.secondary,
+  },
+  choiceGhost: {
+    backgroundColor: theme.transparent,
+  },
+  choiceLink: {
+    backgroundColor: theme.transparent,
+  },
   choiceLabel: {
     fontSize: theme.labelSize,
     fontWeight: '500',
@@ -116,6 +132,15 @@ const looks = StyleSheet.create({
   },
   labelOutline: {
     color: theme.foreground,
+  },
+  labelSecondary: {
+    color: theme.secondaryForeground,
+  },
+  labelGhost: {
+    color: theme.foreground,
+  },
+  labelLink: {
+    color: theme.primary,
   },
   sizeDefault: {
     height: theme.controlHeight,
@@ -158,6 +183,15 @@ function pickChoicePlate(variant: AlertDialogChoiceVariant): ViewStyle {
 
     case 'outline':
       return looks.choiceOutline
+
+    case 'secondary':
+      return looks.choiceSecondary
+
+    case 'ghost':
+      return looks.choiceGhost
+
+    case 'link':
+      return looks.choiceLink
   }
 }
 
@@ -171,6 +205,15 @@ function pickChoiceLabel(variant: AlertDialogChoiceVariant): TextStyle {
 
     case 'outline':
       return looks.labelOutline
+
+    case 'secondary':
+      return looks.labelSecondary
+
+    case 'ghost':
+      return looks.labelGhost
+
+    case 'link':
+      return looks.labelLink
   }
 }
 

@@ -1,0 +1,10 @@
+{
+  "title": "File icon",
+  "description": "A file type icon in the default, gray, or solid tone.",
+  "defaultTone": "Default",
+  "grayTone": "Gray",
+  "solidTone": "Solid",
+  "pdf": "Pdf",
+  "mp4": "Mp4",
+  "mp3": "Mp3"
+}

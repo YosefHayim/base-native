@@ -18,12 +18,32 @@ import copy from '@/copy/alert-dialog.json'
 const triggerBorderWidth = 1
 
 type AlertDialogContentSize = 'default' | 'sm'
-type AlertDialogActionVariant = 'default' | 'destructive' | 'outline'
+type AlertDialogActionVariant =
+  | 'default'
+  | 'destructive'
+  | 'outline'
+  | 'secondary'
+  | 'ghost'
+  | 'link'
 
 interface AlertDialogPreviewProps {
   defaultOpen?: boolean
   size?: AlertDialogContentSize
   actionVariant?: AlertDialogActionVariant
+}
+
+const ALERT_DIALOG_CHOICES = [
+  { variant: 'secondary', label: copy.secondary },
+  { variant: 'ghost', label: copy.ghost },
+  { variant: 'link', label: copy.link },
+] as const
+
+function showAlertDialogChoice(choice: (typeof ALERT_DIALOG_CHOICES)[number]) {
+  return (
+    <AlertDialogAction key={choice.variant} variant={choice.variant}>
+      {choice.label}
+    </AlertDialogAction>
+  )
 }
 
 const looks = StyleSheet.create({
@@ -73,6 +93,7 @@ export function AlertDialogPreview({
 
         <AlertDialogFooter>
           <AlertDialogCancel>{copy.cancel}</AlertDialogCancel>
+          {ALERT_DIALOG_CHOICES.map(showAlertDialogChoice)}
           <AlertDialogAction variant={actionVariant}>
             {copy.action}
           </AlertDialogAction>
