@@ -43,6 +43,7 @@
     "./context-menu": "./src/context-menu.tsx",
     "./button-group": "./src/button-group.tsx",
     "./input-otp": "./src/input-otp.tsx",
+    "./command": "./src/command.tsx",
     "./theme": "./src/theme.ts"
   },
   "peerDependencies": {
