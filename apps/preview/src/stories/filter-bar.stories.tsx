@@ -15,10 +15,7 @@ import { StyleSheet, Text, View } from 'react-native'
 import { expect, waitFor } from 'storybook/test'
 
 import copy from '@/copy/filter-bar.json'
-import {
-  FilterBarPreview,
-  FilterSearchField,
-} from '@/pages/filter-bar-preview'
+import { FilterBarPreview, FilterSearchField } from '@/pages/filter-bar-preview'
 
 interface FilterClause {
   key: string
@@ -326,9 +323,7 @@ function DropdownsAndDateBar() {
 }
 
 function showStaticClause(clause: FilterClause) {
-  return (
-    <ShownClause key={clause.key} clause={clause} onRemove={leavePress} />
-  )
+  return <ShownClause key={clause.key} clause={clause} onRemove={leavePress} />
 }
 
 function DropdownEmptyBar() {

@@ -407,11 +407,7 @@ interface CommandProps {
   style?: StyleProp<ViewStyle>
 }
 
-export function Command({
-  children,
-  startingQuery = '',
-  style,
-}: CommandProps) {
+export function Command({ children, startingQuery = '', style }: CommandProps) {
   const [query, setQuery] = useState(startingQuery)
   const [notedCommands, setNotedCommands] = useState<readonly NotedCommand[]>(
     [],

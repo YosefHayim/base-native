@@ -784,7 +784,7 @@ interface SidebarRailButtonProps {
   isChosen: boolean
   mark: string
   name: string
-  onRailPress?: SidebarRailPress
+  onRailPress?: SidebarRailPress | undefined
 }
 
 function SidebarRailButton({
@@ -821,7 +821,7 @@ function SidebarRailButton({
 interface SidebarIconRailProps {
   chosenRailName: string | null
   marks: readonly SidebarRailMark[]
-  onRailPress?: SidebarRailPress
+  onRailPress?: SidebarRailPress | undefined
   style?: StyleProp<ViewStyle>
 }
 

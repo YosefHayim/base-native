@@ -129,11 +129,7 @@ function readLargeArcFlag(startDegrees: number, endDegrees: number): 0 | 1 {
   return 0
 }
 
-function readCircleLoop(
-  center: number,
-  radius: number,
-  sweep: 0 | 1,
-): string {
+function readCircleLoop(center: number, radius: number, sweep: 0 | 1): string {
   const start = readCirclePoint(center, radius, 0)
   const halfTurnDegrees = 180
   const mid = readCirclePoint(center, radius, halfTurnDegrees)
@@ -175,11 +171,7 @@ function readPieSlicePath(slice: SliceGeometry): string {
     slice.outerRadius,
     slice.startDegrees,
   )
-  const end = readCirclePoint(
-    slice.center,
-    slice.outerRadius,
-    slice.endDegrees,
-  )
+  const end = readCirclePoint(slice.center, slice.outerRadius, slice.endDegrees)
 
   const largeArc = readLargeArcFlag(slice.startDegrees, slice.endDegrees)
   const centerPoint = { left: slice.center, top: slice.center }

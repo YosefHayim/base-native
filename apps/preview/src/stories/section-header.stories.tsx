@@ -140,7 +140,7 @@ function SectionHeaderButtons() {
   )
 }
 
-function SectionHeaderSearch() {
+function showSectionHeaderSearch() {
   return showHeader({
     actions: emptyActions,
     layout: 'search',
@@ -242,7 +242,7 @@ export const Buttons: Story = {
 }
 
 export const Search: Story = {
-  render: SectionHeaderSearch,
+  render: showSectionHeaderSearch,
 }
 
 export const ButtonGroup: Story = {

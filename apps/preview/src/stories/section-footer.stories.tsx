@@ -58,7 +58,8 @@ const trailingButtons: readonly FooterButton[] = [
 ]
 
 function showFooterButton(button: FooterButton) {
-  const isPressMissing = button.onPress == null
+  const onPress = button.onPress
+  const isPressMissing = onPress == null
 
   if (isPressMissing) {
     return (
@@ -70,7 +71,7 @@ function showFooterButton(button: FooterButton) {
     <Button
       key={button.id}
       label={button.label}
-      onPress={button.onPress}
+      onPress={onPress}
       variant={button.variant}
     />
   )

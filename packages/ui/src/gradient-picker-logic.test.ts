@@ -35,14 +35,8 @@ function describeCanDropStop() {
     'returns false when fewer than two stops remain',
     returnsFalseWhenOneStopRemains,
   )
-  test(
-    'returns false when two stops remain',
-    returnsFalseWhenTwoStopsRemain,
-  )
-  test(
-    'returns true when three stops remain',
-    returnsTrueWhenThreeStopsRemain,
-  )
+  test('returns false when two stops remain', returnsFalseWhenTwoStopsRemain)
+  test('returns true when three stops remain', returnsTrueWhenThreeStopsRemain)
   test(
     'returns true when more than three stops remain',
     returnsTrueWhenFourStopsRemain,

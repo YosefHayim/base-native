@@ -1,4 +1,4 @@
-import { useState, type ReactElement } from 'react'
+import { type ReactElement, useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 
 import { Button } from './button'
@@ -269,7 +269,10 @@ function showImage(image: InlineCtaImage): ReactElement {
   )
 }
 
-function showEmailFollowUp(email: InlineCtaEmail, draft: EmailDraft): ReactElement {
+function showEmailFollowUp(
+  email: InlineCtaEmail,
+  draft: EmailDraft,
+): ReactElement {
   const isNoteSent = draft.isAddressSent
 
   if (isNoteSent) {

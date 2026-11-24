@@ -357,9 +357,7 @@ interface ColorPickerAlphaSliderProps {
   label: string
 }
 
-export function ColorPickerAlphaSlider({
-  label,
-}: ColorPickerAlphaSliderProps) {
+export function ColorPickerAlphaSlider({ label }: ColorPickerAlphaSliderProps) {
   const share = useColorPicker()
   const alphaTop = 100
   const alphaPercent = Math.round(share.channels.alpha * alphaTop)

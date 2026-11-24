@@ -1,29 +1,27 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import {
-  SettingsScreen,
-  type SettingsPageKind,
-} from 'base-native/settings-02'
+import { type SettingsPageKind, SettingsScreen } from 'base-native/settings-02'
 import { expect, waitFor } from 'storybook/test'
 
 import copy from '@/copy/settings-02.json'
 import { readSettingsScreenProps } from '@/pages/settings-02-preview'
 
-function showSettingsStory(page: SettingsPageKind) {
-  function SettingsStory() {
-    const settingsProps = readSettingsScreenProps(page)
-
-    return <SettingsScreen {...settingsProps} />
-  }
-
-  return SettingsStory
+interface SettingsStoryProps {
+  page: SettingsPageKind
 }
 
-const ProfileScreen = showSettingsStory('profile')
+function SettingsStory({ page }: SettingsStoryProps) {
+  const settingsProps = readSettingsScreenProps(page)
+
+  return <SettingsScreen {...settingsProps} />
+}
 
 const meta = {
-  title: 'Settings pages',
-  component: ProfileScreen,
-} satisfies Meta<typeof ProfileScreen>
+  title: 'Header settings',
+  component: SettingsStory,
+  args: {
+    page: 'profile',
+  },
+} satisfies Meta<typeof SettingsStory>
 
 export default meta
 
@@ -36,9 +34,7 @@ async function typeAPasswordAndSave({ canvas, userEvent }: PlayStep) {
 
   await expect(missingLine).toBeNull()
 
-  const currentPasswordField = canvas.getByLabelText(
-    copy.currentPasswordLabel,
-  )
+  const currentPasswordField = canvas.getByLabelText(copy.currentPasswordLabel)
 
   await userEvent.type(currentPasswordField, 'harbor-night')
 
@@ -58,82 +54,122 @@ async function typeAPasswordAndSave({ canvas, userEvent }: PlayStep) {
 export const Profile: Story = {}
 
 export const ProfileTwo: Story = {
-  render: showSettingsStory('profileTwo'),
+  args: {
+    page: 'profileTwo',
+  },
 }
 
 export const ProfileThree: Story = {
-  render: showSettingsStory('profileThree'),
+  args: {
+    page: 'profileThree',
+  },
 }
 
 export const Company: Story = {
-  render: showSettingsStory('company'),
+  args: {
+    page: 'company',
+  },
 }
 
 export const Password: Story = {
-  render: showSettingsStory('password'),
+  args: {
+    page: 'password',
+  },
   play: typeAPasswordAndSave,
 }
 
 export const Appearance: Story = {
-  render: showSettingsStory('appearance'),
+  args: {
+    page: 'appearance',
+  },
 }
 
 export const Team: Story = {
-  render: showSettingsStory('team'),
+  args: {
+    page: 'team',
+  },
 }
 
 export const TeamTwo: Story = {
-  render: showSettingsStory('teamTwo'),
+  args: {
+    page: 'teamTwo',
+  },
 }
 
 export const TeamThree: Story = {
-  render: showSettingsStory('teamThree'),
+  args: {
+    page: 'teamThree',
+  },
 }
 
 export const Members: Story = {
-  render: showSettingsStory('members'),
+  args: {
+    page: 'members',
+  },
 }
 
 export const Billing: Story = {
-  render: showSettingsStory('billing'),
+  args: {
+    page: 'billing',
+  },
 }
 
 export const BillingTwo: Story = {
-  render: showSettingsStory('billingTwo'),
+  args: {
+    page: 'billingTwo',
+  },
 }
 
 export const BillingThree: Story = {
-  render: showSettingsStory('billingThree'),
+  args: {
+    page: 'billingThree',
+  },
 }
 
 export const BillingFour: Story = {
-  render: showSettingsStory('billingFour'),
+  args: {
+    page: 'billingFour',
+  },
 }
 
 export const BillingFive: Story = {
-  render: showSettingsStory('billingFive'),
+  args: {
+    page: 'billingFive',
+  },
 }
 
 export const BillingSix: Story = {
-  render: showSettingsStory('billingSix'),
+  args: {
+    page: 'billingSix',
+  },
 }
 
 export const Notifications: Story = {
-  render: showSettingsStory('notifications'),
+  args: {
+    page: 'notifications',
+  },
 }
 
 export const NotificationsTwo: Story = {
-  render: showSettingsStory('notificationsTwo'),
+  args: {
+    page: 'notificationsTwo',
+  },
 }
 
 export const NotificationsThree: Story = {
-  render: showSettingsStory('notificationsThree'),
+  args: {
+    page: 'notificationsThree',
+  },
 }
 
 export const Integrations: Story = {
-  render: showSettingsStory('integrations'),
+  args: {
+    page: 'integrations',
+  },
 }
 
 export const IntegrationsTwo: Story = {
-  render: showSettingsStory('integrationsTwo'),
+  args: {
+    page: 'integrationsTwo',
+  },
 }

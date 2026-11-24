@@ -140,7 +140,9 @@ function placeStops(stops: readonly GradientStop[]): PlacedStop[] {
   return stops.map(placeOne)
 }
 
-function dropLastStop(currentStops: readonly GradientStop[]): GradientStop[] {
+function dropLastStop(
+  currentStops: readonly GradientStop[],
+): readonly GradientStop[] {
   const isDropBlocked = canDropStop(currentStops.length) == false
 
   if (isDropBlocked) {
@@ -287,7 +289,7 @@ export function GradientPicker({ copy, startingKind }: GradientPickerProps) {
     return createOpeningStops(copy.colors)
   }
 
-  const [stops, setStops] = useState<GradientStop[]>(createStops)
+  const [stops, setStops] = useState<readonly GradientStop[]>(createStops)
   const [kind, setKind] = useState(startingKind)
 
   function addStop() {

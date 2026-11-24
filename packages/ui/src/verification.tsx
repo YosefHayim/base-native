@@ -125,15 +125,11 @@ export function EnterCode({
       <Text style={looks.heading}>{heading}</Text>
 
       <InputOTP maxLength={code.length} style={looks.codeField}>
-        <InputOTPGroup>
-          {slotGroups.firstSlots.map(showCodeSlot)}
-        </InputOTPGroup>
+        <InputOTPGroup>{slotGroups.firstSlots.map(showCodeSlot)}</InputOTPGroup>
 
         <InputOTPSeparator />
 
-        <InputOTPGroup>
-          {slotGroups.lastSlots.map(showCodeSlot)}
-        </InputOTPGroup>
+        <InputOTPGroup>{slotGroups.lastSlots.map(showCodeSlot)}</InputOTPGroup>
       </InputOTP>
 
       <Button label={verifyLabel} onPress={handleVerifyPress} />

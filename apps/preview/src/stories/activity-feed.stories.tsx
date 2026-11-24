@@ -93,10 +93,7 @@ interface ActivityFeedStoryProps {
   showsMessages: boolean
 }
 
-function ActivityFeedStory({
-  layout,
-  showsMessages,
-}: ActivityFeedStoryProps) {
+function ActivityFeedStory({ layout, showsMessages }: ActivityFeedStoryProps) {
   function showActivitySample(sample: ActivitySample) {
     return (
       <ActivitySampleView

@@ -1,10 +1,5 @@
 import type { ReactNode } from 'react'
-import {
-  type StyleProp,
-  StyleSheet,
-  View,
-  type ViewStyle,
-} from 'react-native'
+import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 
 import { theme } from './theme'
 

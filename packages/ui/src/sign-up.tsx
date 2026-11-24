@@ -460,11 +460,7 @@ function showSocialButton(social: SignUpSocial) {
 
 function showSignUpStep(step: SignUpStep) {
   return (
-    <SignUpStepName
-      key={step.id}
-      isCurrent={step.isCurrent}
-      name={step.name}
-    />
+    <SignUpStepName key={step.id} isCurrent={step.isCurrent} name={step.name} />
   )
 }
 
@@ -488,9 +484,7 @@ function SignUpSocialRow({ appleLabel, googleLabel }: SignUpSocialRowProps) {
     { label: appleLabel, platform: 'apple' },
   ]
 
-  return (
-    <View style={looks.socialRow}>{socials.map(showSocialButton)}</View>
-  )
+  return <View style={looks.socialRow}>{socials.map(showSocialButton)}</View>
 }
 
 function SignUpStepName({ isCurrent, name }: SignUpStepNameProps) {
@@ -584,11 +578,7 @@ function SignUpPasswordStep({
 function SignUpSplit({ actionLabel, aside, signUp }: SignUpSplitProps) {
   return (
     <View style={looks.split}>
-      <SignUpAccount
-        actionLabel={actionLabel}
-        isCard={false}
-        signUp={signUp}
-      />
+      <SignUpAccount actionLabel={actionLabel} isCard={false} signUp={signUp} />
       {aside}
     </View>
   )
@@ -601,9 +591,7 @@ function SignUpSidebar({ signUp }: SignUpSidebarProps) {
     <View style={looks.screen}>
       <View style={looks.split}>
         <View style={looks.sidebar}>
-          <Text style={looks.stepCaption}>
-            {signUp.words.currentStepLabel}
-          </Text>
+          <Text style={looks.stepCaption}>{signUp.words.currentStepLabel}</Text>
           {steps.map(showSignUpStep)}
         </View>
 
@@ -663,10 +651,7 @@ function readSignUpLayout(signUp: SignUpView): ReactElement {
           <SignUpSplit
             actionLabel={signUp.words.createLabel}
             aside={
-              <SignUpPlate
-                caption={signUp.words.mockupCaption}
-                size="mockup"
-              />
+              <SignUpPlate caption={signUp.words.mockupCaption} size="mockup" />
             }
             signUp={signUp}
           />
@@ -691,9 +676,7 @@ function readSignUpLayout(signUp: SignUpView): ReactElement {
         <View style={looks.screen}>
           <SignUpSplit
             actionLabel={signUp.words.createLabel}
-            aside={
-              <SignUpPlate caption={signUp.words.appCaption} size="app" />
-            }
+            aside={<SignUpPlate caption={signUp.words.appCaption} size="app" />}
             signUp={signUp}
           />
         </View>
@@ -760,10 +743,7 @@ function readSignUpLayout(signUp: SignUpView): ReactElement {
             aside={
               <View style={looks.asideRow}>
                 <SignUpQuote words={signUp.words} />
-                <SignUpPlate
-                  caption={signUp.words.imageCaption}
-                  size="image"
-                />
+                <SignUpPlate caption={signUp.words.imageCaption} size="image" />
               </View>
             }
             signUp={signUp}

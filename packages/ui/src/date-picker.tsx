@@ -190,7 +190,8 @@ function readChosenPresetLabel(
 }
 
 function readSpanEdges(query: SpanEdgeQuery): readonly SpanEdgeView[] {
-  const isSpanMissing = query.span == null
+  const span = query.span
+  const isSpanMissing = span == null
 
   if (isSpanMissing) {
     return [
@@ -199,8 +200,8 @@ function readSpanEdges(query: SpanEdgeQuery): readonly SpanEdgeView[] {
     ]
   }
 
-  const startLabel = readDayOrEmpty(query.span.from, query.emptyDay)
-  const endLabel = readDayOrEmpty(query.span.to, query.emptyDay)
+  const startLabel = readDayOrEmpty(span.from, query.emptyDay)
+  const endLabel = readDayOrEmpty(span.to, query.emptyDay)
 
   return [
     { caption: query.startCaption, dayLabel: startLabel },
@@ -357,11 +358,7 @@ interface PresetListProps {
   onPresetPress: (presetLabel: string, dayCount: number) => void
 }
 
-function PresetList({
-  chosenPreset,
-  labels,
-  onPresetPress,
-}: PresetListProps) {
+function PresetList({ chosenPreset, labels, onPresetPress }: PresetListProps) {
   const todayDayCount = 1
   const lastSevenDayCount = 7
   const lastThirtyDayCount = 30

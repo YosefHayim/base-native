@@ -204,15 +204,15 @@ function CardMinimal({ align }: AlignedProps) {
   )
 }
 
-function CardMinimalRight() {
+function showCardMinimalRight() {
   return <CardMinimal align="end" />
 }
 
-function CardMinimalCenter() {
+function showCardMinimalCenter() {
   return <CardMinimal align="center" />
 }
 
-function CardMinimalLeft() {
+function showCardMinimalLeft() {
   return <CardMinimal align="start" />
 }
 
@@ -229,15 +229,15 @@ function ButtonGroupStory({ align }: AlignedProps) {
   )
 }
 
-function ButtonGroupRight() {
+function showButtonGroupRight() {
   return <ButtonGroupStory align="end" />
 }
 
-function ButtonGroupCenter() {
+function showButtonGroupCenter() {
   return <ButtonGroupStory align="center" />
 }
 
-function ButtonGroupLeft() {
+function showButtonGroupLeft() {
   return <ButtonGroupStory align="start" />
 }
 
@@ -351,27 +351,27 @@ export const CardDefault: Story = {
 }
 
 export const CardMinimalRight: Story = {
-  render: CardMinimalRight,
+  render: showCardMinimalRight,
 }
 
 export const CardMinimalCenter: Story = {
-  render: CardMinimalCenter,
+  render: showCardMinimalCenter,
 }
 
 export const CardMinimalLeft: Story = {
-  render: CardMinimalLeft,
+  render: showCardMinimalLeft,
 }
 
 export const ButtonGroupRight: Story = {
-  render: ButtonGroupRight,
+  render: showButtonGroupRight,
 }
 
 export const ButtonGroupCenter: Story = {
-  render: ButtonGroupCenter,
+  render: showButtonGroupCenter,
 }
 
 export const ButtonGroupLeft: Story = {
-  render: ButtonGroupLeft,
+  render: showButtonGroupLeft,
 }
 
 export const CardAdvanced: Story = {

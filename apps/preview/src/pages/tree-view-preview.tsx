@@ -1,5 +1,5 @@
-import { TreeView, type TreeBranch } from 'base-native/tree-view'
 import { theme } from 'base-native/theme'
+import { type TreeBranch, TreeView } from 'base-native/tree-view'
 import { StyleSheet } from 'react-native'
 
 import copy from '@/copy/tree-view.json'
