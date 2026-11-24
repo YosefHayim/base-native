@@ -1,6 +1,6 @@
 {
   "title": "Message",
-  "description": "A conversation row with an avatar, a header, a note, and a footer. Start keeps the avatar on the left. End moves it to the right.",
+  "description": "A conversation row with an avatar, a header, a note, and a footer. Start keeps the avatar on the left. End moves it to the right. A composer adds a typed line, and a reaction press raises its count.",
   "startAvatar": "A",
   "startHeader": "Alex",
   "startNote": "The notes are ready to share.",
@@ -8,5 +8,24 @@
   "endAvatar": "B",
   "endHeader": "Blair",
   "endNote": "I will read them this afternoon.",
-  "endFooter": "Sent at 9:42"
+  "endFooter": "Sent at 9:42",
+  "statusSentNote": "The draft left the outbox.",
+  "statusReadNote": "Blair opened the draft.",
+  "sentMark": "Sent",
+  "readMark": "Read",
+  "fieldLabel": "Message",
+  "placeholder": "Write a short note",
+  "sendLabel": "Send",
+  "secondaryLabel": "Attach",
+  "typedLine": "The folder is ready for review.",
+  "minimalCaption": "One line",
+  "reactionsCaption": "Reactions",
+  "reactionAvatar": "B",
+  "reactionHeader": "Blair",
+  "reactionNote": "The sketch is in the shared folder.",
+  "likeLabel": "Like",
+  "likeStart": 2,
+  "likeNext": 3,
+  "thanksLabel": "Thanks",
+  "thanksStart": 1
 }
