@@ -1,0 +1,11 @@
+{
+  "title": "Toast",
+  "description": "A note at the bottom of the screen. It leaves on its own, or you can close it.",
+  "showDefault": "Show toast",
+  "showDestructive": "Show destructive toast",
+  "defaultTitle": "Saved",
+  "defaultDescription": "Your changes are stored.",
+  "destructiveTitle": "Could not save",
+  "destructiveDescription": "Try again in a moment.",
+  "action": "Undo"
+}
