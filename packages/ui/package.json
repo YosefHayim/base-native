@@ -23,6 +23,7 @@
     "./label": "./src/label.tsx",
     "./collapsible": "./src/collapsible.tsx",
     "./aspect-ratio": "./src/aspect-ratio.tsx",
+    "./sheet": "./src/sheet.tsx",
     "./theme": "./src/theme.ts"
   },
   "peerDependencies": {
