@@ -94,14 +94,20 @@ function createPanelOpacity(isOpen: boolean) {
   return new Animated.Value(0)
 }
 
-function shouldMountPanel(isOpen: boolean, didOpenChange: boolean): boolean {
-  const isUnchanged = didOpenChange == false
+function pickPanelChrome(isOpen: boolean, isCollapsed: boolean) {
+  const isShown = isOpen
 
-  if (isUnchanged) {
-    return false
+  if (isShown) {
+    return looks.panel
   }
 
-  return isOpen
+  const isStillClosing = isCollapsed == false
+
+  if (isStillClosing) {
+    return looks.panel
+  }
+
+  return looks.closed
 }
 
 export function pickNextAccordionValue(
@@ -150,6 +156,10 @@ const looks = StyleSheet.create({
   },
   panel: {
     paddingBottom: theme.buttonPaddingSmall,
+  },
+  closed: {
+    height: 0,
+    overflow: 'hidden',
   },
   // A View does not pass color down to its text.
   panelText: {
@@ -591,20 +601,11 @@ export function AccordionContent({ children, style }: AccordionContentProps) {
   const [opacity] = useState(function createOpacity() {
     return createPanelOpacity(isOpen)
   })
-  const [isMounted, setIsMounted] = useState(isOpen)
-  const [trackedOpen, setTrackedOpen] = useState(isOpen)
+  const [isCollapsed, setIsCollapsed] = useState(function readCollapsed() {
+    const isClosed = isOpen == false
 
-  const didOpenChange = isOpen != trackedOpen
-
-  if (didOpenChange) {
-    setTrackedOpen(isOpen)
-  }
-
-  const shouldMount = shouldMountPanel(isOpen, didOpenChange)
-
-  if (shouldMount) {
-    setIsMounted(true)
-  }
+    return isClosed
+  })
 
   useEffect(
     function fadePanel() {
@@ -619,7 +620,13 @@ export function AccordionContent({ children, style }: AccordionContentProps) {
           useNativeDriver: isNativeDriver,
         })
 
-        opening.start()
+        opening.start(function markExpanded(done) {
+          const didFinish = done.finished
+
+          if (didFinish) {
+            setIsCollapsed(false)
+          }
+        })
 
         return
       }
@@ -636,21 +643,17 @@ export function AccordionContent({ children, style }: AccordionContentProps) {
         const didFinish = done.finished
 
         if (didFinish) {
-          setIsMounted(false)
+          setIsCollapsed(true)
         }
       })
     },
     [isOpen, opacity],
   )
 
-  const isHidden = isMounted == false
-
-  if (isHidden) {
-    return null
-  }
+  const panelChrome = pickPanelChrome(isOpen, isCollapsed)
 
   return (
-    <Animated.View style={[looks.panel, style, { opacity }]}>
+    <Animated.View style={[panelChrome, style, { opacity }]}>
       <AccordionPanelBody>{children}</AccordionPanelBody>
     </Animated.View>
   )
