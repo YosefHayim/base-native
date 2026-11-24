@@ -40,6 +40,7 @@
     "./dropdown-menu": "./src/dropdown-menu.tsx",
     "./select": "./src/select.tsx",
     "./item": "./src/item.tsx",
+    "./context-menu": "./src/context-menu.tsx",
     "./theme": "./src/theme.ts"
   },
   "peerDependencies": {
