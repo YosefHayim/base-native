@@ -6,6 +6,7 @@ export function InformationalPage() {
   return (
     <ComponentPage
       description={copy.description}
+      frame="screen"
       previewPath="/preview/informational-02"
       title={copy.title}
     >

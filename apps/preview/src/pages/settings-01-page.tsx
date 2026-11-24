@@ -6,6 +6,7 @@ export function SettingsPage() {
   return (
     <ComponentPage
       description={copy.description}
+      frame="screen"
       previewPath="/preview/settings-01"
       title={copy.title}
     >

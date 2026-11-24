@@ -6,6 +6,7 @@ export function VerificationPage() {
   return (
     <ComponentPage
       description={copy.description}
+      frame="screen"
       previewPath="/preview/verification"
       title={copy.title}
     >
