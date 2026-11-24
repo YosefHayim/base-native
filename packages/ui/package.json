@@ -20,6 +20,7 @@
     "./progress": "./src/progress.tsx",
     "./kbd": "./src/kbd.tsx",
     "./label": "./src/label.tsx",
+    "./table": "./src/table.tsx",
     "./theme": "./src/theme.ts"
   },
   "peerDependencies": {
