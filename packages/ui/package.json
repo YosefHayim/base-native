@@ -38,6 +38,7 @@
     "./hover-card": "./src/hover-card.tsx",
     "./native-select": "./src/native-select.tsx",
     "./dropdown-menu": "./src/dropdown-menu.tsx",
+    "./select": "./src/select.tsx",
     "./theme": "./src/theme.ts"
   },
   "peerDependencies": {

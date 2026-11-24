@@ -1,0 +1,9 @@
+{
+  "title": "Select",
+  "description": "A list that opens from a trigger. The chosen label stays on the trigger.",
+  "placeholder": "Pick a fruit",
+  "groupLabel": "Fruit",
+  "apple": "Apple",
+  "orange": "Orange",
+  "banana": "Banana"
+}
