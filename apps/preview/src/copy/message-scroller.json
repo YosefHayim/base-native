@@ -10,5 +10,85 @@
     "The sixth line sits below the fold.",
     "The seventh line is further down.",
     "The last line is only reached by the end button."
+  ],
+  "installCommand": "npx base-native add message-scroller",
+  "manualImport": "import { MessageScroller } from 'base-native/message-scroller'",
+  "codeSample": "import { MessageScroller } from 'base-native/message-scroller'\n\nexport function MessageScrollerSample() {\n  return <MessageScroller>Label</MessageScroller>\n}",
+  "api": [
+    {
+      "name": "MessageScrollerProvider children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "MessageScroller children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "MessageScroller style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "MessageScroller entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    },
+    {
+      "name": "MessageScrollerViewport children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "MessageScrollerViewport style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "MessageScrollerContent children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "MessageScrollerContent style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "MessageScrollerItem children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "MessageScrollerItem scrollAnchor",
+      "kind": "boolean",
+      "notes": "Default false."
+    },
+    {
+      "name": "MessageScrollerItem style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "MessageScrollerButton children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "MessageScrollerButton direction",
+      "kind": "start | end",
+      "notes": "Default end."
+    },
+    {
+      "name": "MessageScrollerButton onPress",
+      "kind": "() => void",
+      "notes": "Called when it is used."
+    },
+    {
+      "name": "MessageScrollerButton style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    }
   ]
 }

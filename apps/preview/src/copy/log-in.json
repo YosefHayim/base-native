@@ -20,5 +20,105 @@
   "closeMenu": "Close menu",
   "currentCaption": "Current section",
   "primaryAction": "Open desk",
-  "secondaryAction": "Create account"
+  "secondaryAction": "Create account",
+  "installCommand": "npx base-native add log-in",
+  "manualImport": "import { LogIn } from 'base-native/log-in'",
+  "codeSample": "import { LogIn } from 'base-native/log-in'\n\nexport function LogInSample() {\n  return (\n    <LogIn\n      closeMenuLabel=\"Label\"\n      confirmation=\"Label\"\n      currentCaption=\"Label\"\n      emailLabel=\"Label\"\n      emailPlaceholder=\"Label\"\n      heading=\"Label\"\n      layout=\"header\"\n      links={[{ name: \"Label\", sublinks: [\"Label\"] }]}\n      menuLabel=\"Label\"\n      orEmail=\"Label\"\n      passwordLabel=\"Label\"\n      passwordPlaceholder=\"Label\"\n      plateLine=\"Label\"\n      primaryAction=\"Label\"\n      productName=\"Label\"\n      secondaryAction=\"Label\"\n      socialChoices={[{ label: \"Name\", platform: \"google\" }]}\n      submitLabel=\"Label\"\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "closeMenuLabel",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "confirmation",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "currentCaption",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "emailLabel",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "emailPlaceholder",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "heading",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "layout",
+      "kind": "header | card | socialLeading | illustration",
+      "notes": "Required."
+    },
+    {
+      "name": "links",
+      "kind": "readonly LogInLink[]",
+      "notes": "Required."
+    },
+    {
+      "name": "menuLabel",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "orEmail",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "passwordLabel",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "passwordPlaceholder",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "plateLine",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "primaryAction",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "productName",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "secondaryAction",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "socialChoices",
+      "kind": "readonly LogInSocialChoice[]",
+      "notes": "Required."
+    },
+    {
+      "name": "submitLabel",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    }
+  ]
 }

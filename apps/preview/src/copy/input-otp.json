@@ -1,5 +1,70 @@
 {
   "title": "Input OTP",
   "description": "A one-time code field split into slots.",
-  "fieldLabel": "One-time code"
+  "fieldLabel": "One-time code",
+  "installCommand": "npx base-native add input-otp",
+  "manualImport": "import { InputOTP } from 'base-native/input-otp'",
+  "codeSample": "import { InputOTP } from 'base-native/input-otp'\n\nexport function InputOTPSample() {\n  return <InputOTP maxLength={0}>Label</InputOTP>\n}",
+  "api": [
+    {
+      "name": "InputOTP maxLength",
+      "kind": "number",
+      "notes": "Required."
+    },
+    {
+      "name": "InputOTP value",
+      "kind": "string",
+      "notes": "Optional."
+    },
+    {
+      "name": "InputOTP onChange",
+      "kind": "(typed: string) => void",
+      "notes": "Called when it is used."
+    },
+    {
+      "name": "InputOTP disabled",
+      "kind": "boolean",
+      "notes": "Default false."
+    },
+    {
+      "name": "InputOTP children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "InputOTP style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "InputOTP entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    },
+    {
+      "name": "InputOTPGroup children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "InputOTPGroup style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "InputOTPSlot index",
+      "kind": "number",
+      "notes": "Required."
+    },
+    {
+      "name": "InputOTPSlot style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "InputOTPSeparator style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    }
+  ]
 }

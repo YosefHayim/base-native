@@ -7,5 +7,30 @@
   "successMessage": "The change was saved",
   "actionLabel": "Undo",
   "actionMessage": "The draft was removed",
-  "confirmedLine": "The draft is back"
+  "confirmedLine": "The draft is back",
+  "installCommand": "npx base-native add sonner",
+  "manualImport": "import { Toaster } from 'base-native/sonner'",
+  "codeSample": "import { Toaster } from 'base-native/sonner'\n\nexport function ToasterSample() {\n  return <Toaster />\n}",
+  "api": [
+    {
+      "name": "position",
+      "kind": "ToastPosition",
+      "notes": "Default bottom-right."
+    },
+    {
+      "name": "duration",
+      "kind": "number",
+      "notes": "Default defaultToastDuration."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    }
+  ]
 }

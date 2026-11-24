@@ -13,5 +13,100 @@
   "showingThird": "Studio",
   "currentSlide": "Current slide",
   "previous": "Previous slide",
-  "next": "Next slide"
+  "next": "Next slide",
+  "installCommand": "npx base-native add carousel",
+  "manualImport": "import { Carousel } from 'base-native/carousel'",
+  "codeSample": "import { Carousel } from 'base-native/carousel'\n\nexport function CarouselSample() {\n  return <Carousel>Label</Carousel>\n}",
+  "api": [
+    {
+      "name": "Carousel children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "Carousel orientation",
+      "kind": "horizontal | vertical",
+      "notes": "Default horizontal."
+    },
+    {
+      "name": "Carousel style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "Carousel visibleCount",
+      "kind": "number",
+      "notes": "Default 1."
+    },
+    {
+      "name": "Carousel entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    },
+    {
+      "name": "CarouselContent children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "CarouselContent style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "CarouselItem children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "CarouselItem style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "CarouselDots currentLabel",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "CarouselDots labels",
+      "kind": "readonly string[]",
+      "notes": "Required."
+    },
+    {
+      "name": "CarouselDots style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "CarouselPrevious children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "CarouselPrevious label",
+      "kind": "string",
+      "notes": "Optional."
+    },
+    {
+      "name": "CarouselPrevious style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "CarouselNext children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "CarouselNext label",
+      "kind": "string",
+      "notes": "Optional."
+    },
+    {
+      "name": "CarouselNext style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    }
+  ]
 }

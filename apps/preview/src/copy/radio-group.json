@@ -2,5 +2,70 @@
   "title": "Radio group",
   "description": "One choice stays selected. Press another choice to move the mark.",
   "comfortable": "Comfortable",
-  "compact": "Compact"
+  "compact": "Compact",
+  "installCommand": "npx base-native add radio-group",
+  "manualImport": "import { RadioGroup } from 'base-native/radio-group'",
+  "codeSample": "import { RadioGroup } from 'base-native/radio-group'\n\nexport function RadioGroupSample() {\n  return <RadioGroup>Label</RadioGroup>\n}",
+  "api": [
+    {
+      "name": "RadioGroup value",
+      "kind": "string",
+      "notes": "Optional."
+    },
+    {
+      "name": "RadioGroup defaultValue",
+      "kind": "string",
+      "notes": "Optional."
+    },
+    {
+      "name": "RadioGroup onValueChange",
+      "kind": "(selected: string) => void",
+      "notes": "Called when it is used."
+    },
+    {
+      "name": "RadioGroup disabled",
+      "kind": "boolean",
+      "notes": "Default false."
+    },
+    {
+      "name": "RadioGroup orientation",
+      "kind": "vertical | horizontal",
+      "notes": "Default vertical."
+    },
+    {
+      "name": "RadioGroup children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "RadioGroup style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "RadioGroup entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    },
+    {
+      "name": "RadioGroupItem value",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "RadioGroupItem disabled",
+      "kind": "boolean",
+      "notes": "Default false."
+    },
+    {
+      "name": "RadioGroupItem children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "RadioGroupItem style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    }
+  ]
 }

@@ -1,4 +1,29 @@
 {
   "title": "Aspect ratio",
-  "description": "A frame that keeps a width-to-height ratio. The sample is sixteen by nine."
+  "description": "A frame that keeps a width-to-height ratio. The sample is sixteen by nine.",
+  "installCommand": "npx base-native add aspect-ratio",
+  "manualImport": "import { AspectRatio } from 'base-native/aspect-ratio'",
+  "codeSample": "import { AspectRatio } from 'base-native/aspect-ratio'\n\nexport function AspectRatioSample() {\n  return <AspectRatio>Label</AspectRatio>\n}",
+  "api": [
+    {
+      "name": "ratio",
+      "kind": "number",
+      "notes": "Default 1."
+    },
+    {
+      "name": "children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    }
+  ]
 }

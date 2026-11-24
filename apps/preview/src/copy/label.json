@@ -2,5 +2,30 @@
   "title": "Label",
   "description": "A caption that names a control.",
   "words": "Email",
-  "controlId": "email"
+  "controlId": "email",
+  "installCommand": "npx base-native add label",
+  "manualImport": "import { Label } from 'base-native/label'",
+  "codeSample": "import { Label } from 'base-native/label'\n\nexport function LabelSample() {\n  return <Label>Label</Label>\n}",
+  "api": [
+    {
+      "name": "children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<TextStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "htmlFor",
+      "kind": "string",
+      "notes": "Optional."
+    },
+    {
+      "name": "entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    }
+  ]
 }

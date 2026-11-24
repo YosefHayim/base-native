@@ -6,5 +6,140 @@
   "fieldError": "Enter an email address.",
   "verticalCaption": "Vertical",
   "horizontalCaption": "Horizontal",
-  "responsiveCaption": "Responsive"
+  "responsiveCaption": "Responsive",
+  "installCommand": "npx base-native add field",
+  "manualImport": "import { Field } from 'base-native/field'",
+  "codeSample": "import { Field } from 'base-native/field'\n\nexport function FieldSample() {\n  return <Field>Label</Field>\n}",
+  "api": [
+    {
+      "name": "FieldSet children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "FieldSet style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "FieldLegend children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "FieldLegend variant",
+      "kind": "legend | label",
+      "notes": "Default legend."
+    },
+    {
+      "name": "FieldLegend style",
+      "kind": "StyleProp<TextStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "FieldGroup children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "FieldGroup style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "Field children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "Field orientation",
+      "kind": "vertical | horizontal | responsive",
+      "notes": "Default vertical."
+    },
+    {
+      "name": "Field invalid",
+      "kind": "boolean",
+      "notes": "Default false."
+    },
+    {
+      "name": "Field disabled",
+      "kind": "boolean",
+      "notes": "Default false."
+    },
+    {
+      "name": "Field style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "Field entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    },
+    {
+      "name": "FieldContent children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "FieldContent style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "FieldLabel children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "FieldLabel style",
+      "kind": "StyleProp<TextStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "FieldTitle children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "FieldTitle style",
+      "kind": "StyleProp<TextStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "FieldDescription children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "FieldDescription style",
+      "kind": "StyleProp<TextStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "FieldSeparator children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "FieldSeparator style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "FieldError children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "FieldError errors",
+      "kind": "readonly (FieldErrorNote | null)[]",
+      "notes": "Optional."
+    },
+    {
+      "name": "FieldError style",
+      "kind": "StyleProp<TextStyle>",
+      "notes": "Extra layout on the root."
+    }
+  ]
 }

@@ -7,5 +7,90 @@
   "limeChoice": "lime",
   "limeLabel": "Lime",
   "appleChoice": "apple",
-  "appleLabel": "Apple"
+  "appleLabel": "Apple",
+  "installCommand": "npx base-native add native-select",
+  "manualImport": "import { NativeSelect } from 'base-native/native-select'",
+  "codeSample": "import { NativeSelect } from 'base-native/native-select'\n\nexport function NativeSelectSample() {\n  return <NativeSelect>Label</NativeSelect>\n}",
+  "api": [
+    {
+      "name": "NativeSelectOption value",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "NativeSelectOption children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "NativeSelectOption disabled",
+      "kind": "boolean",
+      "notes": "Default false."
+    },
+    {
+      "name": "NativeSelectOption style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "NativeSelectOptGroup label",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "NativeSelectOptGroup children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "NativeSelectOptGroup style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "NativeSelect value",
+      "kind": "string",
+      "notes": "Optional."
+    },
+    {
+      "name": "NativeSelect defaultValue",
+      "kind": "string",
+      "notes": "Optional."
+    },
+    {
+      "name": "NativeSelect onValueChange",
+      "kind": "(selected: string) => void",
+      "notes": "Called when it is used."
+    },
+    {
+      "name": "NativeSelect size",
+      "kind": "sm | default",
+      "notes": "Default default."
+    },
+    {
+      "name": "NativeSelect disabled",
+      "kind": "boolean",
+      "notes": "Default false."
+    },
+    {
+      "name": "NativeSelect invalid",
+      "kind": "boolean",
+      "notes": "Default false."
+    },
+    {
+      "name": "NativeSelect children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "NativeSelect style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "NativeSelect entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    }
+  ]
 }

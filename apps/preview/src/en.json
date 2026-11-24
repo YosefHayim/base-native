@@ -19,6 +19,8 @@
   "referenceCode": "Code",
   "referenceApi": "API",
   "referenceManual": "Or import it from the package.",
+  "copyCode": "Copy code",
+  "copiedCode": "Copied",
   "themeLight": "Light theme",
   "themeDark": "Dark theme",
   "footerLine": "React Native controls drawn with StyleSheet.",
@@ -118,5 +120,130 @@
   "medianLabel": "Median",
   "maxLabel": "Max",
   "droppedLabel": "Dropped frames",
-  "threadLabel": "JS thread"
+  "threadLabel": "JS thread",
+  "dialogInstallCommand": "npx base-native add dialog",
+  "dialogManualImport": "import { Dialog } from 'base-native/dialog'",
+  "dialogCodeSample": "import { Dialog } from 'base-native/dialog'\n\nfunction handleOpenChange() {}\n\nexport function DialogSample() {\n  return (\n    <Dialog\n      isOpen={true}\n      title=\"Title\"\n      message=\"Message\"\n      closeLabel=\"Label\"\n      onOpenChange={handleOpenChange}\n    >\n      Label\n    </Dialog>\n  )\n}",
+  "dialogApi": [
+    {
+      "name": "isOpen",
+      "kind": "boolean",
+      "notes": "Required."
+    },
+    {
+      "name": "title",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "message",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "closeLabel",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "onOpenChange",
+      "kind": "(nextIsOpen: boolean) => void",
+      "notes": "Called when it is used."
+    },
+    {
+      "name": "showCloseButton",
+      "kind": "boolean",
+      "notes": "Default true."
+    },
+    {
+      "name": "layout",
+      "kind": "stacked | horizontal",
+      "notes": "Default stacked."
+    },
+    {
+      "name": "children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    }
+  ],
+  "switchInstallCommand": "npx base-native add switch",
+  "switchManualImport": "import { Switch } from 'base-native/switch'",
+  "switchCodeSample": "import { Switch } from 'base-native/switch'\n\nfunction handleToggle() {}\n\nexport function SwitchSample() {\n  return <Switch isOn={true} onToggle={handleToggle} />\n}",
+  "switchApi": [
+    {
+      "name": "isOn",
+      "kind": "boolean",
+      "notes": "Required."
+    },
+    {
+      "name": "onToggle",
+      "kind": "(nextIsOn: boolean) => void",
+      "notes": "Called when it is used."
+    },
+    {
+      "name": "isDisabled",
+      "kind": "boolean",
+      "notes": "Default false."
+    },
+    {
+      "name": "size",
+      "kind": "medium | small",
+      "notes": "Default medium."
+    },
+    {
+      "name": "entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    }
+  ],
+  "textFieldInstallCommand": "npx base-native add text-field",
+  "textFieldManualImport": "import { TextField } from 'base-native/text-field'",
+  "textFieldCodeSample": "import { TextField } from 'base-native/text-field'\n\nfunction handleType() {}\n\nexport function TextFieldSample() {\n  return (\n    <TextField\n      label=\"Name\"\n      typedText=\"Label\"\n      placeholder=\"Type here\"\n      onType={handleType}\n    />\n  )\n}",
+  "textFieldApi": [
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "typedText",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "placeholder",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "onType",
+      "kind": "(typedText: string) => void",
+      "notes": "Called when it is used."
+    },
+    {
+      "name": "fieldKind",
+      "kind": "text | email | password | number | telephone | url",
+      "notes": "Default text."
+    },
+    {
+      "name": "isDisabled",
+      "kind": "boolean",
+      "notes": "Default false."
+    },
+    {
+      "name": "isInvalid",
+      "kind": "boolean",
+      "notes": "Default false."
+    },
+    {
+      "name": "entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    }
+  ]
 }

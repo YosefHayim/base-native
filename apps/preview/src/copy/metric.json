@@ -14,5 +14,50 @@
   "walkInsFigure": "64",
   "walkInsChange": "8%",
   "walkInsComparison": "from last week",
-  "walkInsLineLabel": "Walk-ins across the week"
+  "walkInsLineLabel": "Walk-ins across the week",
+  "installCommand": "npx base-native add metric",
+  "manualImport": "import { Metric } from 'base-native/metric'",
+  "codeSample": "import { Metric } from 'base-native/metric'\n\nexport function MetricSample() {\n  return (\n    <Metric\n      change={{\n        amount: \"Label\",\n        comparison: \"Label\",\n        trend: \"positive\"\n      }}\n      figure=\"Label\"\n      label=\"Name\"\n      line={{ amounts: [0], label: \"Name\" }}\n      mark=\"Label\"\n      menu={{\n        actions: [{ id: \"Label\", label: \"Name\" }],\n        overflowLabel: \"Label\"\n      }}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "change",
+      "kind": "MetricChange | null",
+      "notes": "Required."
+    },
+    {
+      "name": "figure",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "line",
+      "kind": "MetricLine | null",
+      "notes": "Required."
+    },
+    {
+      "name": "mark",
+      "kind": "string | null",
+      "notes": "Required."
+    },
+    {
+      "name": "menu",
+      "kind": "MetricMenu | null",
+      "notes": "Required."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    }
+  ]
 }

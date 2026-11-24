@@ -3,5 +3,30 @@
   "description": "Shares left-to-right or right-to-left reading with the views inside it.",
   "leftToRight": "Left to right",
   "rightToLeft": "Right to left",
-  "sampleLine": "The line follows the reading direction."
+  "sampleLine": "The line follows the reading direction.",
+  "installCommand": "npx base-native add direction",
+  "manualImport": "import { DirectionProvider } from 'base-native/direction'",
+  "codeSample": "import { DirectionProvider } from 'base-native/direction'\n\nexport function DirectionProviderSample() {\n  return <DirectionProvider>Label</DirectionProvider>\n}",
+  "api": [
+    {
+      "name": "children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "direction",
+      "kind": "ltr | rtl",
+      "notes": "Default DEFAULT_DIRECTION."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    }
+  ]
 }

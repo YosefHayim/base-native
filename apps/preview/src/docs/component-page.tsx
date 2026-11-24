@@ -2,7 +2,9 @@ import { theme } from 'base-native/theme'
 import type { ReactNode } from 'react'
 import { Platform, StyleSheet, Text, type TextStyle, View } from 'react-native'
 
+import en from '../en.json'
 import { type CodePiece, type CodeTone, readCodePieces } from './code-pieces'
+import { CopyCodeButton } from './copy-code-button'
 import { PreviewFrame } from './preview-frame'
 
 const pageMaxWidth = 1040
@@ -97,6 +99,22 @@ function CodeSample({ sample }: CodeSampleProps) {
   )
 }
 
+function CodeBox({ sample }: CodeSampleProps) {
+  return (
+    <View style={looks.codeBox}>
+      <View style={looks.codeBody}>
+        <CodeSample sample={sample} />
+      </View>
+
+      <CopyCodeButton
+        copiedLabel={en.copiedCode}
+        label={en.copyCode}
+        sample={sample}
+      />
+    </View>
+  )
+}
+
 function PageReference({ reference }: PageReferenceProps) {
   const isMissing = reference == null
 
@@ -108,20 +126,14 @@ function PageReference({ reference }: PageReferenceProps) {
     <View style={looks.reference}>
       <View style={looks.section}>
         <Text style={looks.sectionTitle}>{reference.installTitle}</Text>
-        <View style={looks.codeBox}>
-          <CodeSample sample={reference.installCommand} />
-        </View>
+        <CodeBox sample={reference.installCommand} />
         <Text style={looks.manualLead}>{reference.manualLead}</Text>
-        <View style={looks.codeBox}>
-          <CodeSample sample={reference.manualImport} />
-        </View>
+        <CodeBox sample={reference.manualImport} />
       </View>
 
       <View style={looks.section}>
         <Text style={looks.sectionTitle}>{reference.codeTitle}</Text>
-        <View style={looks.codeBox}>
-          <CodeSample sample={reference.codeSample} />
-        </View>
+        <CodeBox sample={reference.codeSample} />
       </View>
 
       <View style={looks.section}>
@@ -223,12 +235,21 @@ const looks = StyleSheet.create({
     fontSize: theme.labelSize,
   },
   codeBox: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: 12,
     borderWidth: 1,
     borderColor: theme.border,
     borderRadius: theme.radiusMedium,
     backgroundColor: theme.secondary,
-    paddingHorizontal: 16,
-    paddingVertical: 14,
+    paddingLeft: 16,
+    paddingRight: 8,
+    paddingVertical: 8,
+  },
+  codeBody: {
+    flex: 1,
+    minWidth: 0,
+    paddingTop: 5,
   },
   code: {
     color: theme.codePlain,

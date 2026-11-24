@@ -6,5 +6,30 @@
   "buildName": "Build",
   "launchName": "Launch",
   "pie": "Pie",
-  "donut": "Donut"
+  "donut": "Donut",
+  "installCommand": "npx base-native add pie-chart",
+  "manualImport": "import { PieChart } from 'base-native/pie-chart'",
+  "codeSample": "import { PieChart } from 'base-native/pie-chart'\n\nexport function PieChartSample() {\n  return <PieChart slices={[{ amount: 0, name: \"Label\" }]} />\n}",
+  "api": [
+    {
+      "name": "slices",
+      "kind": "readonly PieSlice[]",
+      "notes": "Required."
+    },
+    {
+      "name": "layout",
+      "kind": "pie | donut | legend | labeled",
+      "notes": "Default pie."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    }
+  ]
 }

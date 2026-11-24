@@ -10,5 +10,40 @@
   "japan": "Japan",
   "rectangle": "Rectangle",
   "square": "Square",
-  "circle": "Circle"
+  "circle": "Circle",
+  "installCommand": "npx base-native add flag",
+  "manualImport": "import { Flag } from 'base-native/flag'",
+  "codeSample": "import { Flag } from 'base-native/flag'\n\nexport function FlagSample() {\n  return <Flag code=\"Label\" />\n}",
+  "api": [
+    {
+      "name": "code",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "shape",
+      "kind": "rectangle | square | circle",
+      "notes": "Default rectangle."
+    },
+    {
+      "name": "size",
+      "kind": "s | m | l | xl",
+      "notes": "Default m."
+    },
+    {
+      "name": "width",
+      "kind": "number",
+      "notes": "Optional."
+    },
+    {
+      "name": "height",
+      "kind": "number",
+      "notes": "Optional."
+    },
+    {
+      "name": "entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    }
+  ]
 }

@@ -25,5 +25,105 @@
   "signupMarch": 22,
   "signupApril": 40,
   "signupMay": 33,
-  "signupJune": 58
+  "signupJune": 58,
+  "installCommand": "npx base-native add chart",
+  "manualImport": "import { ChartContainer } from 'base-native/chart'",
+  "codeSample": "import { ChartContainer } from 'base-native/chart'\n\nexport function ChartContainerSample() {\n  return <ChartContainer config={{ one: { label: \"Name\" } }}>Label</ChartContainer>\n}",
+  "api": [
+    {
+      "name": "ChartContainer config",
+      "kind": "ChartConfig",
+      "notes": "Required."
+    },
+    {
+      "name": "ChartContainer children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "ChartContainer style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "ChartContainer entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    },
+    {
+      "name": "ChartTooltip children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "ChartTooltipContent label",
+      "kind": "string",
+      "notes": "Optional."
+    },
+    {
+      "name": "ChartTooltipContent value",
+      "kind": "string",
+      "notes": "Optional."
+    },
+    {
+      "name": "ChartTooltipContent indicator",
+      "kind": "line | dot | dashed",
+      "notes": "Default dot."
+    },
+    {
+      "name": "ChartTooltipContent style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "ChartLegend children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "ChartLegendContent names",
+      "kind": "readonly string[]",
+      "notes": "Required."
+    },
+    {
+      "name": "ChartLegendContent style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "ChartLine series",
+      "kind": "readonly ChartSeries[]",
+      "notes": "Required."
+    },
+    {
+      "name": "ChartLine style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "ChartLine entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    },
+    {
+      "name": "ChartBars series",
+      "kind": "readonly ChartSeries[]",
+      "notes": "Required."
+    },
+    {
+      "name": "ChartBars axis",
+      "kind": "vertical | horizontal",
+      "notes": "Default vertical."
+    },
+    {
+      "name": "ChartBars style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "ChartBars entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    }
+  ]
 }

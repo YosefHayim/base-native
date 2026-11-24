@@ -27,5 +27,90 @@
   "removeMark": "×",
   "filters": "Filters",
   "emptyLine": "Nothing is filtered yet.",
-  "appliedCount": "2"
+  "appliedCount": "2",
+  "installCommand": "npx base-native add filter-bar",
+  "manualImport": "import { FilterBar } from 'base-native/filter-bar'",
+  "codeSample": "import { FilterBar } from 'base-native/filter-bar'\n\nexport function FilterBarSample() {\n  return <FilterBar.Root>Label</FilterBar.Root>\n}",
+  "api": [
+    {
+      "name": "Root children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "Root entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    },
+    {
+      "name": "Content children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "Actions children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "Clause fieldLabel",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "Clause operatorLabel",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "Clause pickedLabel",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "Clause removeLabel",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "Clause removeMark",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "Clause onRemove",
+      "kind": "() => void",
+      "notes": "Called when it is used."
+    },
+    {
+      "name": "Date label",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "Date onPress",
+      "kind": "() => void",
+      "notes": "Called when it is used."
+    },
+    {
+      "name": "Period label",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "Period isChosen",
+      "kind": "boolean",
+      "notes": "Required."
+    },
+    {
+      "name": "Period onPress",
+      "kind": "() => void",
+      "notes": "Called when it is used."
+    },
+    {
+      "name": "Menu children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    }
+  ]
 }

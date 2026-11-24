@@ -4,15 +4,42 @@
   "passwordSample": "cedar-lane",
   "sidebarTitle": "Settings",
   "sidebarLinks": [
-    { "id": "profile", "label": "Profile" },
-    { "id": "company", "label": "Company" },
-    { "id": "password", "label": "Password" },
-    { "id": "appearance", "label": "Appearance" },
-    { "id": "team", "label": "Team" },
-    { "id": "members", "label": "Members" },
-    { "id": "billing", "label": "Billing" },
-    { "id": "notifications", "label": "Notifications" },
-    { "id": "integrations", "label": "Integrations" }
+    {
+      "id": "profile",
+      "label": "Profile"
+    },
+    {
+      "id": "company",
+      "label": "Company"
+    },
+    {
+      "id": "password",
+      "label": "Password"
+    },
+    {
+      "id": "appearance",
+      "label": "Appearance"
+    },
+    {
+      "id": "team",
+      "label": "Team"
+    },
+    {
+      "id": "members",
+      "label": "Members"
+    },
+    {
+      "id": "billing",
+      "label": "Billing"
+    },
+    {
+      "id": "notifications",
+      "label": "Notifications"
+    },
+    {
+      "id": "integrations",
+      "label": "Integrations"
+    }
   ],
   "profile": {
     "heading": "Personal details",
@@ -71,8 +98,16 @@
     "heading": "Appearance",
     "lead": "Pick how the desk looks.",
     "choices": [
-      { "id": "paper", "label": "Paper", "lead": "A light desk." },
-      { "id": "ink", "label": "Ink", "lead": "A dark desk." }
+      {
+        "id": "paper",
+        "label": "Paper",
+        "lead": "A light desk."
+      },
+      {
+        "id": "ink",
+        "label": "Ink",
+        "lead": "A dark desk."
+      }
     ]
   },
   "teamHeading": "Team",
@@ -248,5 +283,25 @@
         "status": "Not connected"
       }
     ]
-  }
+  },
+  "installCommand": "npx base-native add settings-01",
+  "manualImport": "import { SettingsScreen } from 'base-native/settings-01'",
+  "codeSample": "import { SettingsScreen } from 'base-native/settings-01'\n\nexport function SettingsScreenSample() {\n  return (\n    <SettingsScreen\n      copy={{\n        sidebarTitle: \"Label\",\n        sidebarLinks: [{ id: \"Label\", label: \"Name\" }],\n        profile: {\n            heading: \"Label\",\n            lead: \"Label\",\n            nameLabel: \"Label\",\n            namePlaceholder: \"Label\",\n            startingName: \"Label\",\n            emailLabel: \"Label\",\n            emailPlaceholder: \"Label\",\n            startingEmail: \"Label\",\n            nameHint: \"Label\",\n            emailHint: \"Label\"\n          },\n        profileTwo: {\n            heading: \"Label\",\n            lead: \"Label\",\n            nameLabel: \"Label\",\n            namePlaceholder: \"Label\",\n            startingName: \"Label\",\n            emailLabel: \"Label\",\n            emailPlaceholder: \"Label\",\n            startingEmail: \"Label\",\n            nameHint: \"Label\",\n            emailHint: \"Label\"\n          },\n        profileThree: {\n            heading: \"Label\",\n            lead: \"Label\",\n            nameLabel: \"Label\",\n            namePlaceholder: \"Label\",\n            startingName: \"Label\",\n            emailLabel: \"Label\",\n            emailPlaceholder: \"Label\",\n            startingEmail: \"Label\",\n            nameHint: \"Label\",\n            emailHint: \"Label\"\n          },\n        company: {\n            heading: \"Label\",\n            lead: \"Label\",\n            nameLabel: \"Label\",\n            namePlaceholder: \"Label\",\n            startingName: \"Label\"\n          },\n        password: {\n            heading: \"Label\",\n            lead: \"Label\",\n            newLabel: \"Label\",\n            newPlaceholder: \"Label\",\n            againLabel: \"Label\",\n            againPlaceholder: \"Label\",\n            save: \"Label\",\n            savedNote: \"Label\"\n          },\n        appearance: {\n            heading: \"Label\",\n            lead: \"Label\",\n            choices: [{\n                    id: \"Label\",\n                    label: \"Name\",\n                    lead: \"Label\"\n                  }]\n          },\n        teamHeading: \"Label\",\n        teamLead: \"Label\",\n        teamTwoHeading: \"Label\",\n        teamTwoLead: \"Label\",\n        teamThreeHeading: \"Label\",\n        teamThreeLead: \"Label\",\n        people: [{\n              id: \"Label\",\n              name: \"Label\",\n              email: \"Label\",\n              role: \"Label\"\n            }],\n        membersHeading: \"Label\",\n        membersLead: \"Label\",\n        memberHeadings: [\"Label\"],\n        billing: {\n            heading: \"Label\",\n            lead: \"Label\",\n            planName: \"Label\",\n            price: \"Label\"\n          },\n        billingTwo: {\n            heading: \"Label\",\n            lead: \"Label\",\n            planName: \"Label\",\n            price: \"Label\"\n          },\n        billingThree: {\n            heading: \"Label\",\n            lead: \"Label\",\n            planName: \"Label\",\n            price: \"Label\"\n          },\n        billingFour: {\n            heading: \"Label\",\n            lead: \"Label\",\n            planName: \"Label\",\n            price: \"Label\"\n          },\n        billingFive: {\n            heading: \"Label\",\n            lead: \"Label\",\n            planName: \"Label\",\n            price: \"Label\"\n          },\n        billingSix: {\n            heading: \"Label\",\n            lead: \"Label\",\n            planName: \"Label\",\n            price: \"Label\"\n          },\n        notifications: {\n            heading: \"Label\",\n            lead: \"Label\",\n            notices: [{\n                    id: \"Label\",\n                    label: \"Name\",\n                    lead: \"Label\",\n                    startsOn: true\n                  }]\n          },\n        notificationsTwo: {\n            heading: \"Label\",\n            lead: \"Label\",\n            notices: [{\n                    id: \"Label\",\n                    label: \"Name\",\n                    lead: \"Label\",\n                    startsOn: true\n                  }]\n          },\n        notificationsThree: {\n            heading: \"Label\",\n            lead: \"Label\",\n            notices: [{\n                    id: \"Label\",\n                    label: \"Name\",\n                    lead: \"Label\",\n                    startsOn: true\n                  }]\n          },\n        integrations: {\n            heading: \"Label\",\n            lead: \"Label\",\n            connections: [{\n                    id: \"Label\",\n                    name: \"Label\",\n                    lead: \"Label\",\n                    status: \"Label\"\n                  }]\n          },\n        integrationsTwo: {\n            heading: \"Label\",\n            lead: \"Label\",\n            connections: [{\n                    id: \"Label\",\n                    name: \"Label\",\n                    lead: \"Label\",\n                    status: \"Label\"\n                  }]\n          }\n      }}\n      page=\"profile\"\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "copy",
+      "kind": "SettingsCopy",
+      "notes": "Required."
+    },
+    {
+      "name": "page",
+      "kind": "SettingsPage",
+      "notes": "Required."
+    },
+    {
+      "name": "entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    }
+  ]
 }

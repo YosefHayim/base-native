@@ -15,5 +15,175 @@
   "warningAction": "Leave the note",
   "destructiveTitle": "Remove this note?",
   "destructiveDescription": "People who can open the note will lose it. This cannot be undone.",
-  "confirm": "Remove the note"
+  "confirm": "Remove the note",
+  "installCommand": "npx base-native add alert-dialog",
+  "manualImport": "import { AlertDialog } from 'base-native/alert-dialog'",
+  "codeSample": "import { AlertDialog } from 'base-native/alert-dialog'\n\nexport function AlertDialogSample() {\n  return <AlertDialog>Label</AlertDialog>\n}",
+  "api": [
+    {
+      "name": "AlertDialog open",
+      "kind": "boolean",
+      "notes": "Optional."
+    },
+    {
+      "name": "AlertDialog defaultOpen",
+      "kind": "boolean",
+      "notes": "Default false."
+    },
+    {
+      "name": "AlertDialog onOpenChange",
+      "kind": "(open: boolean) => void",
+      "notes": "Called when it is used."
+    },
+    {
+      "name": "AlertDialog children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "AlertDialog entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    },
+    {
+      "name": "AlertDialogTrigger children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "AlertDialogTrigger style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "AlertDialogPortal children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "AlertDialogOverlay style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "AlertDialogContent children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "AlertDialogContent size",
+      "kind": "default | sm",
+      "notes": "Default default."
+    },
+    {
+      "name": "AlertDialogContent layout",
+      "kind": "stacked | horizontal",
+      "notes": "Default stacked."
+    },
+    {
+      "name": "AlertDialogContent style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "AlertDialogHeader children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "AlertDialogHeader style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "AlertDialogFooter children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "AlertDialogFooter style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "AlertDialogTitle children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "AlertDialogTitle style",
+      "kind": "StyleProp<TextStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "AlertDialogDescription children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "AlertDialogDescription style",
+      "kind": "StyleProp<TextStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "AlertDialogMedia children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "AlertDialogMedia style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "AlertDialogAction children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "AlertDialogAction onPress",
+      "kind": "() => void",
+      "notes": "Called when it is used."
+    },
+    {
+      "name": "AlertDialogAction variant",
+      "kind": "default | destructive | outline | secondary | ghost | link",
+      "notes": "Default default."
+    },
+    {
+      "name": "AlertDialogAction size",
+      "kind": "default | sm | lg",
+      "notes": "Default default."
+    },
+    {
+      "name": "AlertDialogAction style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "AlertDialogCancel children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "AlertDialogCancel onPress",
+      "kind": "() => void",
+      "notes": "Called when it is used."
+    },
+    {
+      "name": "AlertDialogCancel variant",
+      "kind": "default | destructive | outline | secondary | ghost | link",
+      "notes": "Default outline."
+    },
+    {
+      "name": "AlertDialogCancel size",
+      "kind": "default | sm | lg",
+      "notes": "Default default."
+    },
+    {
+      "name": "AlertDialogCancel style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    }
+  ]
 }

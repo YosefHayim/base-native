@@ -1,5 +1,60 @@
 {
   "title": "Slider",
   "description": "A thumb you drag along a track between a minimum and a maximum. Pass a list of numbers when the slider has more than one thumb.",
-  "caption": "Forty"
+  "caption": "Forty",
+  "installCommand": "npx base-native add slider",
+  "manualImport": "import { Slider } from 'base-native/slider'",
+  "codeSample": "import { Slider } from 'base-native/slider'\n\nexport function SliderSample() {\n  return <Slider />\n}",
+  "api": [
+    {
+      "name": "value",
+      "kind": "readonly number[]",
+      "notes": "Optional."
+    },
+    {
+      "name": "defaultValue",
+      "kind": "readonly number[]",
+      "notes": "Optional."
+    },
+    {
+      "name": "onValueChange",
+      "kind": "(nextThumbs: readonly number[]) => void",
+      "notes": "Called when it is used."
+    },
+    {
+      "name": "min",
+      "kind": "number",
+      "notes": "Default 0."
+    },
+    {
+      "name": "max",
+      "kind": "number",
+      "notes": "Default 100."
+    },
+    {
+      "name": "step",
+      "kind": "number",
+      "notes": "Default 1."
+    },
+    {
+      "name": "orientation",
+      "kind": "horizontal | vertical",
+      "notes": "Default horizontal."
+    },
+    {
+      "name": "disabled",
+      "kind": "boolean",
+      "notes": "Default false."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    }
+  ]
 }

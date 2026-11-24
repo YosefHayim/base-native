@@ -11,5 +11,220 @@
   "lemon": "Lemon",
   "lime": "Lime",
   "empty": "No fruit matches.",
-  "chipsHint": "Add a fruit"
+  "chipsHint": "Add a fruit",
+  "installCommand": "npx base-native add combobox",
+  "manualImport": "import { Combobox } from 'base-native/combobox'",
+  "codeSample": "import { Combobox } from 'base-native/combobox'\n\nexport function ComboboxSample() {\n  return <Combobox>Label</Combobox>\n}",
+  "api": [
+    {
+      "name": "Combobox children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "Combobox value",
+      "kind": "string | null",
+      "notes": "Optional."
+    },
+    {
+      "name": "Combobox onValueChange",
+      "kind": "(picked: string | null) => void",
+      "notes": "Called when it is used."
+    },
+    {
+      "name": "Combobox disabled",
+      "kind": "boolean",
+      "notes": "Optional."
+    },
+    {
+      "name": "Combobox entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    },
+    {
+      "name": "ComboboxInput children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "ComboboxInput disabled",
+      "kind": "boolean",
+      "notes": "Default false."
+    },
+    {
+      "name": "ComboboxInput showTrigger",
+      "kind": "boolean",
+      "notes": "Default true."
+    },
+    {
+      "name": "ComboboxInput showClear",
+      "kind": "boolean",
+      "notes": "Default false."
+    },
+    {
+      "name": "ComboboxInput placeholder",
+      "kind": "string",
+      "notes": "Optional."
+    },
+    {
+      "name": "ComboboxInput style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "ComboboxContent children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "ComboboxContent side",
+      "kind": "top | bottom | left | right",
+      "notes": "Default bottom."
+    },
+    {
+      "name": "ComboboxContent sideOffset",
+      "kind": "number",
+      "notes": "Default defaultSideOffset."
+    },
+    {
+      "name": "ComboboxContent align",
+      "kind": "start | center | end",
+      "notes": "Default start."
+    },
+    {
+      "name": "ComboboxContent alignOffset",
+      "kind": "number",
+      "notes": "Default defaultAlignOffset."
+    },
+    {
+      "name": "ComboboxContent style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "ComboboxList children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "ComboboxList style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "ComboboxItem value",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "ComboboxItem children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "ComboboxItem style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "ComboboxGroup children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "ComboboxGroup style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "ComboboxLabel children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "ComboboxLabel style",
+      "kind": "StyleProp<TextStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "ComboboxCollection children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "ComboboxCollection style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "ComboboxEmpty children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "ComboboxEmpty style",
+      "kind": "StyleProp<TextStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "ComboboxSeparator style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "ComboboxChips children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "ComboboxChips style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "ComboboxChip children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "ComboboxChip showRemove",
+      "kind": "boolean",
+      "notes": "Default true."
+    },
+    {
+      "name": "ComboboxChip style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "ComboboxChipsInput placeholder",
+      "kind": "string",
+      "notes": "Optional."
+    },
+    {
+      "name": "ComboboxChipsInput style",
+      "kind": "StyleProp<TextStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "ComboboxTrigger children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "ComboboxTrigger style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "ComboboxValue children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "ComboboxValue style",
+      "kind": "StyleProp<TextStyle>",
+      "notes": "Extra layout on the root."
+    }
+  ]
 }

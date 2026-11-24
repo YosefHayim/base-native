@@ -2,5 +2,35 @@
   "title": "Kbd",
   "description": "A keycap that shows a keyboard shortcut.",
   "modifier": "Ctrl",
-  "letter": "K"
+  "letter": "K",
+  "installCommand": "npx base-native add kbd",
+  "manualImport": "import { Kbd } from 'base-native/kbd'",
+  "codeSample": "import { Kbd } from 'base-native/kbd'\n\nexport function KbdSample() {\n  return <Kbd>Label</Kbd>\n}",
+  "api": [
+    {
+      "name": "Kbd children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "Kbd style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "Kbd entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    },
+    {
+      "name": "KbdGroup children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "KbdGroup style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    }
+  ]
 }

@@ -3,5 +3,30 @@
   "description": "A quiet grid, a row of dots, or a set of rings.",
   "grid": "Grid",
   "dots": "Dots",
-  "circles": "Circles"
+  "circles": "Circles",
+  "installCommand": "npx base-native add background-pattern",
+  "manualImport": "import { BackgroundPattern } from 'base-native/background-pattern'",
+  "codeSample": "import { BackgroundPattern } from 'base-native/background-pattern'\n\nexport function BackgroundPatternSample() {\n  return <BackgroundPattern />\n}",
+  "api": [
+    {
+      "name": "kind",
+      "kind": "grid | dots | circles",
+      "notes": "Default grid."
+    },
+    {
+      "name": "width",
+      "kind": "number",
+      "notes": "Optional."
+    },
+    {
+      "name": "height",
+      "kind": "number",
+      "notes": "Optional."
+    },
+    {
+      "name": "entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    }
+  ]
 }

@@ -27,5 +27,130 @@
   "likeStart": 2,
   "likeNext": 3,
   "thanksLabel": "Thanks",
-  "thanksStart": 1
+  "thanksStart": 1,
+  "installCommand": "npx base-native add message",
+  "manualImport": "import { Message } from 'base-native/message'",
+  "codeSample": "import { Message } from 'base-native/message'\n\nexport function MessageSample() {\n  return <Message>Label</Message>\n}",
+  "api": [
+    {
+      "name": "MessageGroup children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "MessageGroup style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "Message children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "Message align",
+      "kind": "start | end",
+      "notes": "Default start."
+    },
+    {
+      "name": "Message style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "Message entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    },
+    {
+      "name": "MessageAvatar children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "MessageAvatar style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "MessageContent children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "MessageContent style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "MessageHeader children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "MessageHeader style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "MessageFooter children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "MessageFooter style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "MessageStatus receipt",
+      "kind": "sent | read",
+      "notes": "Required."
+    },
+    {
+      "name": "MessageStatus label",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "MessageReaction label",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "MessageReaction count",
+      "kind": "number",
+      "notes": "Required."
+    },
+    {
+      "name": "MessageComposer layout",
+      "kind": "minimal | textarea | advanced",
+      "notes": "Required."
+    },
+    {
+      "name": "MessageComposer fieldLabel",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "MessageComposer placeholder",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "MessageComposer sendLabel",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "MessageComposer secondaryLabel",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "MessageComposer style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    }
+  ]
 }

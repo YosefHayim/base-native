@@ -12,5 +12,60 @@
   "archive": "Move to archive",
   "imageAddress": "https://interactive-examples.mdn.mozilla.net/media/cc0-images/grapefruit-slice-332-332.jpg",
   "imageLabel": "Grapefruit slice",
-  "fallbackLetters": "CS"
+  "fallbackLetters": "CS",
+  "installCommand": "npx base-native add card-header",
+  "manualImport": "import { CardHeader } from 'base-native/card-header'",
+  "codeSample": "import { CardHeader } from 'base-native/card-header'\n\nexport function CardHeaderSample() {\n  return (\n    <CardHeader\n      badgeLabel=\"Label\"\n      menuActions={[{ id: \"Label\", label: \"Name\" }]}\n      overflowLabel=\"Label\"\n      picture={{\n        fallbackLetters: \"Label\",\n        imageAddress: \"Label\",\n        imageLabel: \"Label\"\n      }}\n      primaryLabel=\"Label\"\n      secondaryLabel=\"Label\"\n      supporting=\"Label\"\n      title=\"Title\"\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "badgeLabel",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "menuActions",
+      "kind": "readonly CardHeaderMenuAction[]",
+      "notes": "Required."
+    },
+    {
+      "name": "overflowLabel",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "picture",
+      "kind": "CardHeaderPicture | null",
+      "notes": "Required."
+    },
+    {
+      "name": "primaryLabel",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "secondaryLabel",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "supporting",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "title",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    }
+  ]
 }

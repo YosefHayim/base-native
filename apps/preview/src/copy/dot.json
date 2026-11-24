@@ -4,5 +4,20 @@
   "small": "S",
   "medium": "M",
   "large": "L",
-  "extraLarge": "XL"
+  "extraLarge": "XL",
+  "installCommand": "npx base-native add dot",
+  "manualImport": "import { Dot } from 'base-native/dot'",
+  "codeSample": "import { Dot } from 'base-native/dot'\n\nexport function DotSample() {\n  return <Dot />\n}",
+  "api": [
+    {
+      "name": "size",
+      "kind": "s | m | l | xl",
+      "notes": "Default m."
+    },
+    {
+      "name": "entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    }
+  ]
 }

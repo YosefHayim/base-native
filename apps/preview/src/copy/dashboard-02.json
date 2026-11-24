@@ -155,5 +155,85 @@
   "walletMetricLabel": "Points earned",
   "walletMetricFigure": "80",
   "transitMetricLabel": "Pending",
-  "transitMetricFigure": "5"
+  "transitMetricFigure": "5",
+  "installCommand": "npx base-native add dashboard-02",
+  "manualImport": "import { HeaderDashboard } from 'base-native/dashboard-02'",
+  "codeSample": "import { HeaderDashboard } from 'base-native/dashboard-02'\n\nexport function HeaderDashboardSample() {\n  return (\n    <HeaderDashboard\n      closeMenuLabel=\"Label\"\n      currentCaption=\"Label\"\n      figure={{ amount: \"Label\", label: \"Name\" }}\n      kind=\"metricChart\"\n      links={[{ name: \"Label\", sublinks: [\"Label\"] }]}\n      menuLabel=\"Label\"\n      metrics={[{\n          id: \"Label\",\n          change: {\n                amount: \"Label\",\n                comparison: \"Label\",\n                trend: \"positive\"\n              },\n          figure: \"Label\",\n          label: \"Name\",\n          line: { amounts: [0], label: \"Name\" },\n          mark: \"Label\"\n        }]}\n      people={[{\n          id: \"Label\",\n          name: \"Label\",\n          detail: \"Label\"\n        }]}\n      personName=\"Label\"\n      primaryAction=\"Label\"\n      productName=\"Label\"\n      secondaryAction=\"Label\"\n      series={[{ name: \"Label\", readings: [{ label: \"Name\", amount: 0 }] }]}\n      table={{\n        caption: \"Label\",\n        heads: [\"Label\"],\n        lines: [{ id: \"Label\", cells: [{ id: \"Label\", label: \"Name\" }] }]\n      }}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "closeMenuLabel",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "currentCaption",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "figure",
+      "kind": "HeaderDashboardFigure | null",
+      "notes": "Required."
+    },
+    {
+      "name": "kind",
+      "kind": "HeaderDashboardKind",
+      "notes": "Required."
+    },
+    {
+      "name": "links",
+      "kind": "readonly HeaderDashboardLink[]",
+      "notes": "Required."
+    },
+    {
+      "name": "menuLabel",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "metrics",
+      "kind": "readonly HeaderDashboardMetric[]",
+      "notes": "Required."
+    },
+    {
+      "name": "people",
+      "kind": "readonly HeaderDashboardPerson[]",
+      "notes": "Required."
+    },
+    {
+      "name": "personName",
+      "kind": "string | null",
+      "notes": "Required."
+    },
+    {
+      "name": "primaryAction",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "productName",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "secondaryAction",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "series",
+      "kind": "readonly ChartSeries[]",
+      "notes": "Required."
+    },
+    {
+      "name": "table",
+      "kind": "HeaderDashboardTable | null",
+      "notes": "Required."
+    },
+    {
+      "name": "entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    }
+  ]
 }

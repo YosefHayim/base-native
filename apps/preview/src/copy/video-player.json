@@ -5,5 +5,35 @@
   "thumbnailUrl": "https://interactive-examples.mdn.mozilla.net/media/cc0-images/grapefruit-slice-332-332.jpg",
   "small": "Small",
   "medium": "Medium",
-  "large": "Large"
+  "large": "Large",
+  "installCommand": "npx base-native add video-player",
+  "manualImport": "import { VideoPlayer } from 'base-native/video-player'",
+  "codeSample": "import { VideoPlayer } from 'base-native/video-player'\n\nexport function VideoPlayerSample() {\n  return <VideoPlayer videoUrl=\"Label\" />\n}",
+  "api": [
+    {
+      "name": "videoUrl",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "size",
+      "kind": "sm | md | lg",
+      "notes": "Default md."
+    },
+    {
+      "name": "thumbnailUrl",
+      "kind": "string",
+      "notes": "Optional."
+    },
+    {
+      "name": "showThumbnailOverlay",
+      "kind": "boolean",
+      "notes": "Default false."
+    },
+    {
+      "name": "entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    }
+  ]
 }

@@ -21,13 +21,112 @@
   "gridTitle": "No members yet",
   "gridDescription": "Members you add will fill these two rows.",
   "people": [
-    { "id": "mina", "letters": "MN" },
-    { "id": "leo", "letters": "LE" },
-    { "id": "nora", "letters": "NR" },
-    { "id": "sam", "letters": "SM" },
-    { "id": "kai", "letters": "KA" },
-    { "id": "ruth", "letters": "RU" },
-    { "id": "otto", "letters": "OT" },
-    { "id": "bea", "letters": "BE" }
+    {
+      "id": "mina",
+      "letters": "MN"
+    },
+    {
+      "id": "leo",
+      "letters": "LE"
+    },
+    {
+      "id": "nora",
+      "letters": "NR"
+    },
+    {
+      "id": "sam",
+      "letters": "SM"
+    },
+    {
+      "id": "kai",
+      "letters": "KA"
+    },
+    {
+      "id": "ruth",
+      "letters": "RU"
+    },
+    {
+      "id": "otto",
+      "letters": "OT"
+    },
+    {
+      "id": "bea",
+      "letters": "BE"
+    }
+  ],
+  "installCommand": "npx base-native add empty",
+  "manualImport": "import { Empty } from 'base-native/empty'",
+  "codeSample": "import { Empty } from 'base-native/empty'\n\nexport function EmptySample() {\n  return <Empty>Label</Empty>\n}",
+  "api": [
+    {
+      "name": "Empty children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "Empty style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "Empty entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    },
+    {
+      "name": "EmptyHeader children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "EmptyHeader style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "EmptyMedia children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "EmptyMedia style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "EmptyMedia variant",
+      "kind": "default | icon",
+      "notes": "Default default."
+    },
+    {
+      "name": "EmptyTitle children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "EmptyTitle style",
+      "kind": "StyleProp<TextStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "EmptyDescription children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "EmptyDescription style",
+      "kind": "StyleProp<TextStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "EmptyContent children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "EmptyContent style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    }
   ]
 }

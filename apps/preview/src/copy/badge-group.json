@@ -3,5 +3,30 @@
   "description": "A badge joined to a short label.",
   "badge": "New",
   "label": "Check the latest release",
-  "pressed": "Opened"
+  "pressed": "Opened",
+  "installCommand": "npx base-native add badge-group",
+  "manualImport": "import { BadgeGroup } from 'base-native/badge-group'",
+  "codeSample": "import { BadgeGroup } from 'base-native/badge-group'\n\nexport function BadgeGroupSample() {\n  return <BadgeGroup badge=\"Label\" label=\"Name\" />\n}",
+  "api": [
+    {
+      "name": "badge",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "onPress",
+      "kind": "() => void",
+      "notes": "Called when it is used."
+    },
+    {
+      "name": "entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    }
+  ]
 }

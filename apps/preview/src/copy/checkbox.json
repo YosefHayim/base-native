@@ -5,5 +5,40 @@
   "disabledLabel": "Enable notifications",
   "mixedLabel": "Select all",
   "checkedMark": "✓",
-  "mixedMark": "−"
+  "mixedMark": "−",
+  "installCommand": "npx base-native add checkbox",
+  "manualImport": "import { Checkbox } from 'base-native/checkbox'",
+  "codeSample": "import { Checkbox } from 'base-native/checkbox'\n\nexport function CheckboxSample() {\n  return <Checkbox>Label</Checkbox>\n}",
+  "api": [
+    {
+      "name": "checked",
+      "kind": "CheckboxChecked",
+      "notes": "Default false."
+    },
+    {
+      "name": "onCheckedChange",
+      "kind": "(checked: boolean) => void",
+      "notes": "Called when it is used."
+    },
+    {
+      "name": "disabled",
+      "kind": "boolean",
+      "notes": "Default false."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    }
+  ]
 }

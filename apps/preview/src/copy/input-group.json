@@ -22,5 +22,140 @@
   "variantOutline": "Outline",
   "variantSecondary": "Secondary",
   "variantGhost": "Ghost",
-  "variantLink": "Link"
+  "variantLink": "Link",
+  "installCommand": "npx base-native add input-group",
+  "manualImport": "import { InputGroup } from 'base-native/input-group'",
+  "codeSample": "import { InputGroup } from 'base-native/input-group'\n\nexport function InputGroupSample() {\n  return <InputGroup>Label</InputGroup>\n}",
+  "api": [
+    {
+      "name": "InputGroup children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "InputGroup disabled",
+      "kind": "boolean",
+      "notes": "Default false."
+    },
+    {
+      "name": "InputGroup invalid",
+      "kind": "boolean",
+      "notes": "Default false."
+    },
+    {
+      "name": "InputGroup style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "InputGroup entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    },
+    {
+      "name": "InputGroupAddon children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "InputGroupAddon align",
+      "kind": "inline-start | inline-end | block-start | block-end",
+      "notes": "Default inline-start."
+    },
+    {
+      "name": "InputGroupAddon style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "InputGroupButton children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "InputGroupButton variant",
+      "kind": "default | destructive | outline | secondary | ghost | link",
+      "notes": "Default ghost."
+    },
+    {
+      "name": "InputGroupButton size",
+      "kind": "xs | sm | icon-xs | icon-sm",
+      "notes": "Default xs."
+    },
+    {
+      "name": "InputGroupButton onPress",
+      "kind": "() => void",
+      "notes": "Called when it is used."
+    },
+    {
+      "name": "InputGroupButton disabled",
+      "kind": "boolean",
+      "notes": "Default false."
+    },
+    {
+      "name": "InputGroupButton style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "InputGroupText children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "InputGroupText style",
+      "kind": "StyleProp<TextStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "InputGroupInput value",
+      "kind": "string",
+      "notes": "Optional."
+    },
+    {
+      "name": "InputGroupInput onChangeText",
+      "kind": "(typed: string) => void",
+      "notes": "Called when it is used."
+    },
+    {
+      "name": "InputGroupInput placeholder",
+      "kind": "string",
+      "notes": "Optional."
+    },
+    {
+      "name": "InputGroupInput disabled",
+      "kind": "boolean",
+      "notes": "Default false."
+    },
+    {
+      "name": "InputGroupInput style",
+      "kind": "StyleProp<TextStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "InputGroupTextarea value",
+      "kind": "string",
+      "notes": "Optional."
+    },
+    {
+      "name": "InputGroupTextarea onChangeText",
+      "kind": "(typed: string) => void",
+      "notes": "Called when it is used."
+    },
+    {
+      "name": "InputGroupTextarea placeholder",
+      "kind": "string",
+      "notes": "Optional."
+    },
+    {
+      "name": "InputGroupTextarea disabled",
+      "kind": "boolean",
+      "notes": "Default false."
+    },
+    {
+      "name": "InputGroupTextarea style",
+      "kind": "StyleProp<TextStyle>",
+      "notes": "Extra layout on the root."
+    }
+  ]
 }

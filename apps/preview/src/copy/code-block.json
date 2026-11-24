@@ -10,5 +10,135 @@
   "lineAdded": "pnpm test",
   "lineRemoved": "npm install",
   "sampleCode": "pnpm add base-native\npnpm dev\nopen the gallery",
-  "footer": "Shell"
+  "footer": "Shell",
+  "installCommand": "npx base-native add code-block",
+  "manualImport": "import { CodeBlock } from 'base-native/code-block'",
+  "codeSample": "import { CodeBlock } from 'base-native/code-block'\n\nexport function CodeBlockSample() {\n  return <CodeBlock>Label</CodeBlock>\n}",
+  "api": [
+    {
+      "name": "CodeBlock children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "CodeBlock variant",
+      "kind": "default | destructive",
+      "notes": "Default default."
+    },
+    {
+      "name": "CodeBlock size",
+      "kind": "default | sm",
+      "notes": "Default default."
+    },
+    {
+      "name": "CodeBlock style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "CodeBlock entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    },
+    {
+      "name": "CodeBlockHeader children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "CodeBlockHeader style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "CodeBlockTitle children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "CodeBlockTitle style",
+      "kind": "StyleProp<TextStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "CodeBlockActions children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "CodeBlockActions style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "CodeBlockCopyButton value",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "CodeBlockCopyButton label",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "CodeBlockCopyButton copiedLabel",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "CodeBlockCopyButton style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "CodeBlockContent children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "CodeBlockContent wrap",
+      "kind": "boolean",
+      "notes": "Default false."
+    },
+    {
+      "name": "CodeBlockContent lineNumbers",
+      "kind": "boolean",
+      "notes": "Default false."
+    },
+    {
+      "name": "CodeBlockContent startLine",
+      "kind": "number",
+      "notes": "Default 1."
+    },
+    {
+      "name": "CodeBlockContent style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "CodeBlockLine children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "CodeBlockLine variant",
+      "kind": "default | added | removed | highlighted",
+      "notes": "Default default."
+    },
+    {
+      "name": "CodeBlockLine style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "CodeBlockFooter children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "CodeBlockFooter style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    }
+  ]
 }

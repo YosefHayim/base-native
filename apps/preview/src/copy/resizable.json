@@ -2,5 +2,60 @@
   "title": "Resizable",
   "description": "Panels that share a row or a column. Drag the grip to move the split. Each panel stays at or above its minimum size.",
   "leadingPanel": "One",
-  "trailingPanel": "Two"
+  "trailingPanel": "Two",
+  "installCommand": "npx base-native add resizable",
+  "manualImport": "import { ResizablePanelGroup } from 'base-native/resizable'",
+  "codeSample": "import { ResizablePanelGroup } from 'base-native/resizable'\n\nexport function ResizablePanelGroupSample() {\n  return <ResizablePanelGroup>Label</ResizablePanelGroup>\n}",
+  "api": [
+    {
+      "name": "ResizablePanelGroup children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "ResizablePanelGroup orientation",
+      "kind": "horizontal | vertical",
+      "notes": "Default horizontal."
+    },
+    {
+      "name": "ResizablePanelGroup style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "ResizablePanelGroup entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    },
+    {
+      "name": "ResizablePanel children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "ResizablePanel defaultSize",
+      "kind": "number",
+      "notes": "Optional."
+    },
+    {
+      "name": "ResizablePanel minSize",
+      "kind": "number",
+      "notes": "Optional."
+    },
+    {
+      "name": "ResizablePanel style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "ResizableHandle withHandle",
+      "kind": "boolean",
+      "notes": "Default false."
+    },
+    {
+      "name": "ResizableHandle style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    }
+  ]
 }

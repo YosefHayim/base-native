@@ -14,5 +14,75 @@
   "bannerTitle": "Your trial ends Friday",
   "bannerMessage": "Choose a plan to keep these projects.",
   "confirm": "Confirm",
-  "dismiss": "Dismiss"
+  "dismiss": "Dismiss",
+  "installCommand": "npx base-native add alert",
+  "manualImport": "import { Alert } from 'base-native/alert'",
+  "codeSample": "import { Alert } from 'base-native/alert'\n\nexport function AlertSample() {\n  return <Alert>Label</Alert>\n}",
+  "api": [
+    {
+      "name": "Alert children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "Alert confirmLabel",
+      "kind": "string | null",
+      "notes": "Default null."
+    },
+    {
+      "name": "Alert dismissLabel",
+      "kind": "string | null",
+      "notes": "Default null."
+    },
+    {
+      "name": "Alert layout",
+      "kind": "stacked | floating | banner",
+      "notes": "Default stacked."
+    },
+    {
+      "name": "Alert onConfirm",
+      "kind": "(() => void) | null",
+      "notes": "Called when it is used."
+    },
+    {
+      "name": "Alert onDismiss",
+      "kind": "(() => void) | null",
+      "notes": "Called when it is used."
+    },
+    {
+      "name": "Alert style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "Alert variant",
+      "kind": "default | destructive",
+      "notes": "Default default."
+    },
+    {
+      "name": "Alert entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    },
+    {
+      "name": "AlertTitle children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "AlertTitle style",
+      "kind": "StyleProp<TextStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "AlertDescription children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "AlertDescription style",
+      "kind": "StyleProp<TextStyle>",
+      "notes": "Extra layout on the root."
+    }
+  ]
 }

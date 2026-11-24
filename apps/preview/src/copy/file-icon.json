@@ -10,5 +10,40 @@
   "solidTone": "Solid",
   "pdf": "Pdf",
   "mp4": "Mp4",
-  "mp3": "Mp3"
+  "mp3": "Mp3",
+  "installCommand": "npx base-native add file-icon",
+  "manualImport": "import { FileIcon } from 'base-native/file-icon'",
+  "codeSample": "import { FileIcon } from 'base-native/file-icon'\n\nexport function FileIconSample() {\n  return <FileIcon kind=\"Label\" />\n}",
+  "api": [
+    {
+      "name": "kind",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "tone",
+      "kind": "default | gray | solid",
+      "notes": "Default default."
+    },
+    {
+      "name": "size",
+      "kind": "s | m | l | xl",
+      "notes": "Default m."
+    },
+    {
+      "name": "width",
+      "kind": "number",
+      "notes": "Optional."
+    },
+    {
+      "name": "height",
+      "kind": "number",
+      "notes": "Optional."
+    },
+    {
+      "name": "entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    }
+  ]
 }

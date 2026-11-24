@@ -17,5 +17,55 @@
   "labelTitle": "Allergy notes",
   "labelDescription": "Write the note before the week closes.",
   "requiredMark": "*",
-  "labelAction": "Add note"
+  "labelAction": "Add note",
+  "installCommand": "npx base-native add section-header",
+  "manualImport": "import { SectionHeader } from 'base-native/section-header'",
+  "codeSample": "import { SectionHeader } from 'base-native/section-header'\n\nexport function SectionHeaderSample() {\n  return (\n    <SectionHeader\n      actions={[{\n          id: \"Label\",\n          label: \"Name\",\n          variant: \"primary\"\n        }]}\n      layout=\"buttons\"\n      requiredMark=\"Label\"\n      search={{ label: \"Name\", placeholder: \"Type here\" }}\n      supporting=\"Label\"\n      tabs={[{ id: \"Label\", label: \"Name\" }]}\n      title=\"Title\"\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "actions",
+      "kind": "readonly SectionHeaderAction[]",
+      "notes": "Required."
+    },
+    {
+      "name": "layout",
+      "kind": "SectionHeaderLayout",
+      "notes": "Required."
+    },
+    {
+      "name": "requiredMark",
+      "kind": "string | null",
+      "notes": "Required."
+    },
+    {
+      "name": "search",
+      "kind": "SectionHeaderSearch | null",
+      "notes": "Required."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "supporting",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "tabs",
+      "kind": "readonly SectionHeaderTab[] | null",
+      "notes": "Required."
+    },
+    {
+      "name": "title",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    }
+  ]
 }

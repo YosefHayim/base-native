@@ -3,5 +3,75 @@
   "description": "A column of messages. One sits at the start. One sits at the end, with a reaction.",
   "startMessage": "The first message sits at the start.",
   "endMessage": "The reply sits at the end.",
-  "reaction": "👍"
+  "reaction": "👍",
+  "installCommand": "npx base-native add bubble",
+  "manualImport": "import { Bubble } from 'base-native/bubble'",
+  "codeSample": "import { Bubble } from 'base-native/bubble'\n\nexport function BubbleSample() {\n  return <Bubble>Label</Bubble>\n}",
+  "api": [
+    {
+      "name": "BubbleGroup children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "BubbleGroup style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "Bubble children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "Bubble variant",
+      "kind": "default | secondary | muted | tinted | outline | ghost | destructive",
+      "notes": "Default default."
+    },
+    {
+      "name": "Bubble align",
+      "kind": "start | end",
+      "notes": "Default start."
+    },
+    {
+      "name": "Bubble style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "Bubble entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    },
+    {
+      "name": "BubbleContent children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "BubbleContent style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "BubbleReactions children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "BubbleReactions side",
+      "kind": "top | bottom",
+      "notes": "Default bottom."
+    },
+    {
+      "name": "BubbleReactions align",
+      "kind": "start | end",
+      "notes": "Default end."
+    },
+    {
+      "name": "BubbleReactions style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    }
+  ]
 }

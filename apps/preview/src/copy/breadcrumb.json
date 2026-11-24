@@ -7,5 +7,95 @@
   "northwind": "Northwind",
   "harbor": "Harbor studio",
   "northwindInitials": "NW",
-  "harborInitials": "HS"
+  "harborInitials": "HS",
+  "installCommand": "npx base-native add breadcrumb",
+  "manualImport": "import { Breadcrumb } from 'base-native/breadcrumb'",
+  "codeSample": "import { Breadcrumb } from 'base-native/breadcrumb'\n\nexport function BreadcrumbSample() {\n  return <Breadcrumb>Label</Breadcrumb>\n}",
+  "api": [
+    {
+      "name": "Breadcrumb children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "Breadcrumb style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "Breadcrumb divider",
+      "kind": "chevron | slash",
+      "notes": "Default chevron."
+    },
+    {
+      "name": "Breadcrumb look",
+      "kind": "text | line | button",
+      "notes": "Default text."
+    },
+    {
+      "name": "Breadcrumb entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    },
+    {
+      "name": "BreadcrumbList children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "BreadcrumbList style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "BreadcrumbItem children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "BreadcrumbItem style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "BreadcrumbLink children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "BreadcrumbLink onPress",
+      "kind": "() => void",
+      "notes": "Called when it is used."
+    },
+    {
+      "name": "BreadcrumbLink style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "BreadcrumbPage children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "BreadcrumbPage style",
+      "kind": "StyleProp<TextStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "BreadcrumbSeparator children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "BreadcrumbSeparator style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "BreadcrumbEllipsis style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    }
+  ]
 }

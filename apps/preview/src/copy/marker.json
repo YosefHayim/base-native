@@ -3,5 +3,50 @@
   "description": "A status row, a labeled separator, or a bordered row. The same three variants as the shadcn marker.",
   "defaultLabel": "Explored 4 files",
   "separatorLabel": "Today",
-  "borderLabel": "Conversation compacted"
+  "borderLabel": "Conversation compacted",
+  "installCommand": "npx base-native add marker",
+  "manualImport": "import { Marker } from 'base-native/marker'",
+  "codeSample": "import { Marker } from 'base-native/marker'\n\nexport function MarkerSample() {\n  return <Marker>Label</Marker>\n}",
+  "api": [
+    {
+      "name": "Marker children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "Marker variant",
+      "kind": "default | separator | border",
+      "notes": "Default default."
+    },
+    {
+      "name": "Marker style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "Marker entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    },
+    {
+      "name": "MarkerIcon children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "MarkerIcon style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "MarkerContent children",
+      "kind": "ReactNode",
+      "notes": "What the control draws."
+    },
+    {
+      "name": "MarkerContent style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    }
+  ]
 }

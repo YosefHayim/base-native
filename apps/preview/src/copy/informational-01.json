@@ -9,25 +9,52 @@
     {
       "id": "cedar",
       "cells": [
-        { "id": "cedar-good", "label": "Cedar lots" },
-        { "id": "cedar-side", "label": "Sell" },
-        { "id": "cedar-amount", "label": "120 lots" }
+        {
+          "id": "cedar-good",
+          "label": "Cedar lots"
+        },
+        {
+          "id": "cedar-side",
+          "label": "Sell"
+        },
+        {
+          "id": "cedar-amount",
+          "label": "120 lots"
+        }
       ]
     },
     {
       "id": "flax",
       "cells": [
-        { "id": "flax-good", "label": "Flax seed" },
-        { "id": "flax-side", "label": "Buy" },
-        { "id": "flax-amount", "label": "80 sacks" }
+        {
+          "id": "flax-good",
+          "label": "Flax seed"
+        },
+        {
+          "id": "flax-side",
+          "label": "Buy"
+        },
+        {
+          "id": "flax-amount",
+          "label": "80 sacks"
+        }
       ]
     },
     {
       "id": "wool",
       "cells": [
-        { "id": "wool-good", "label": "Wool bolts" },
-        { "id": "wool-side", "label": "Sell" },
-        { "id": "wool-amount", "label": "40 bolts" }
+        {
+          "id": "wool-good",
+          "label": "Wool bolts"
+        },
+        {
+          "id": "wool-side",
+          "label": "Sell"
+        },
+        {
+          "id": "wool-amount",
+          "label": "40 bolts"
+        }
       ]
     }
   ],
@@ -39,25 +66,52 @@
     {
       "id": "planks",
       "cells": [
-        { "id": "planks-piece", "label": "Cedar planks" },
-        { "id": "planks-status", "label": "Packed" },
-        { "id": "planks-day", "label": "Friday" }
+        {
+          "id": "planks-piece",
+          "label": "Cedar planks"
+        },
+        {
+          "id": "planks-status",
+          "label": "Packed"
+        },
+        {
+          "id": "planks-day",
+          "label": "Friday"
+        }
       ]
     },
     {
       "id": "seed",
       "cells": [
-        { "id": "seed-piece", "label": "Flax seed" },
-        { "id": "seed-status", "label": "Open" },
-        { "id": "seed-day", "label": "Monday" }
+        {
+          "id": "seed-piece",
+          "label": "Flax seed"
+        },
+        {
+          "id": "seed-status",
+          "label": "Open"
+        },
+        {
+          "id": "seed-day",
+          "label": "Monday"
+        }
       ]
     },
     {
       "id": "bolts",
       "cells": [
-        { "id": "bolts-piece", "label": "Wool bolts" },
-        { "id": "bolts-status", "label": "Sent" },
-        { "id": "bolts-day", "label": "Wednesday" }
+        {
+          "id": "bolts-piece",
+          "label": "Wool bolts"
+        },
+        {
+          "id": "bolts-status",
+          "label": "Sent"
+        },
+        {
+          "id": "bolts-day",
+          "label": "Wednesday"
+        }
       ]
     }
   ],
@@ -69,25 +123,52 @@
     {
       "id": "mira",
       "cells": [
-        { "id": "mira-name", "label": "Mira Cole" },
-        { "id": "mira-desk", "label": "Cedar" },
-        { "id": "mira-note", "label": "Pays on Friday" }
+        {
+          "id": "mira-name",
+          "label": "Mira Cole"
+        },
+        {
+          "id": "mira-desk",
+          "label": "Cedar"
+        },
+        {
+          "id": "mira-note",
+          "label": "Pays on Friday"
+        }
       ]
     },
     {
       "id": "jonah",
       "cells": [
-        { "id": "jonah-name", "label": "Jonah Hale" },
-        { "id": "jonah-desk", "label": "Flax" },
-        { "id": "jonah-note", "label": "Weighs each sack" }
+        {
+          "id": "jonah-name",
+          "label": "Jonah Hale"
+        },
+        {
+          "id": "jonah-desk",
+          "label": "Flax"
+        },
+        {
+          "id": "jonah-note",
+          "label": "Weighs each sack"
+        }
       ]
     },
     {
       "id": "ada",
       "cells": [
-        { "id": "ada-name", "label": "Ada Voss" },
-        { "id": "ada-desk", "label": "Wool" },
-        { "id": "ada-note", "label": "Loads the cart" }
+        {
+          "id": "ada-name",
+          "label": "Ada Voss"
+        },
+        {
+          "id": "ada-desk",
+          "label": "Wool"
+        },
+        {
+          "id": "ada-note",
+          "label": "Loads the cart"
+        }
       ]
     }
   ],
@@ -130,5 +211,25 @@
   "profileLines": ["mira@northmill.example"],
   "editorTitle": "Yard note",
   "editorLabel": "Note",
-  "editorPlaceholder": "Write what changed today"
+  "editorPlaceholder": "Write what changed today",
+  "installCommand": "npx base-native add informational-01",
+  "manualImport": "import { InformationalScreen } from 'base-native/informational-01'",
+  "codeSample": "import { InformationalScreen } from 'base-native/informational-01'\n\nexport function InformationalScreenSample() {\n  return (\n    <InformationalScreen\n      copy={{\n        sidebarTitle: \"Label\",\n        sidebarLinks: [\"Label\"],\n        tradeTitle: \"Label\",\n        tradeHeadings: [\"Label\"],\n        tradeLines: [{ id: \"Label\", cells: [{ id: \"Label\", label: \"Name\" }] }],\n        assetTitle: \"Label\",\n        assetNames: [\"Label\"],\n        orderTitle: \"Label\",\n        orderHeadings: [\"Label\"],\n        orderLines: [{ id: \"Label\", cells: [{ id: \"Label\", label: \"Name\" }] }],\n        customerName: \"Label\",\n        customerLines: [\"Label\"],\n        directoryTitle: \"Label\",\n        directoryHeadings: [\"Label\"],\n        directoryLines: [{ id: \"Label\", cells: [{ id: \"Label\", label: \"Name\" }] }],\n        monthTitle: \"Label\",\n        applicationTitle: \"Label\",\n        personalTitle: \"Label\",\n        messageTitle: \"Label\",\n        messageLines: [\"Label\"],\n        messagingTitle: \"Label\",\n        messagingLines: [\"Label\"],\n        projectTitle: \"Label\",\n        projectLines: [\"Label\"],\n        detailsTitle: \"Label\",\n        detailLines: [\"Label\"],\n        listingTitle: \"Label\",\n        listingNames: [\"Label\"],\n        searchTitle: \"Label\",\n        searchLabel: \"Label\",\n        searchPlaceholder: \"Label\",\n        searchAction: \"Label\",\n        searchConfirmation: \"Label\",\n        profileName: \"Label\",\n        profileLines: [\"Label\"],\n        editorTitle: \"Label\",\n        editorLabel: \"Label\",\n        editorPlaceholder: \"Label\"\n      }}\n      page=\"tradeHistory\"\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "copy",
+      "kind": "InformationalCopy",
+      "notes": "Required."
+    },
+    {
+      "name": "page",
+      "kind": "InformationalPage",
+      "notes": "Required."
+    },
+    {
+      "name": "entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    }
+  ]
 }

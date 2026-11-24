@@ -12,5 +12,55 @@
   "notes": "notes.pdf",
   "photo": "photo.png",
   "sampleImage": "harbor.png",
-  "oversized": "walkthrough.mp4"
+  "oversized": "walkthrough.mp4",
+  "installCommand": "npx base-native add file-upload",
+  "manualImport": "import { FileUpload } from 'base-native/file-upload'",
+  "codeSample": "import { FileUpload } from 'base-native/file-upload'\n\nfunction handlePress() {}\nfunction handleRemove() {}\nfunction handleRetry() {}\n\nexport function FileUploadSample() {\n  return (\n    <FileUpload\n      prompt=\"Label\"\n      hint=\"Label\"\n      retryLabel=\"Label\"\n      files={[{\n          id: \"Label\",\n          name: \"Label\",\n          kind: \"Label\",\n          byteCount: 0,\n          progress: 0,\n          status: \"uploading\",\n          statusLabel: \"Label\"\n        }]}\n      onPress={handlePress}\n      onRemove={handleRemove}\n      onRetry={handleRetry}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "prompt",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "hint",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "retryLabel",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "files",
+      "kind": "readonly UploadFile[]",
+      "notes": "Required."
+    },
+    {
+      "name": "onPress",
+      "kind": "() => void",
+      "notes": "Called when it is used."
+    },
+    {
+      "name": "onRemove",
+      "kind": "(fileId: string) => void",
+      "notes": "Called when it is used."
+    },
+    {
+      "name": "onRetry",
+      "kind": "(fileId: string) => void",
+      "notes": "Called when it is used."
+    },
+    {
+      "name": "isDisabled",
+      "kind": "boolean",
+      "notes": "Default false."
+    },
+    {
+      "name": "entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    }
+  ]
 }
