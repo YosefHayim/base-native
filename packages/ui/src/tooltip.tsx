@@ -1,21 +1,21 @@
 import {
   createContext,
-  useContext,
-  useEffect,
-  useRef,
-  useState,
   type Dispatch,
   type ReactNode,
   type RefObject,
   type SetStateAction,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
 } from 'react'
 import {
   Pressable,
+  type StyleProp,
   StyleSheet,
   Text,
-  View,
-  type StyleProp,
   type TextStyle,
+  View,
   type ViewInstance,
   type ViewStyle,
 } from 'react-native'
@@ -541,22 +541,21 @@ export function TooltipTrigger({ children, style }: TooltipTriggerProps) {
   const openTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
   const changeOpenRef = useRef(reportUnreadyOpen)
 
-  useEffect(
-    function clearTimerOnUnmount() {
-      function stopOnUnmount() {
-        stopPendingOpen(openTimer)
-      }
+  useEffect(function clearTimerOnUnmount() {
+    function stopOnUnmount() {
+      stopPendingOpen(openTimer)
+    }
 
-      return stopOnUnmount
-    },
-    [openTimer],
-  )
+    return stopOnUnmount
+  }, [])
 
   const tooltip = useTooltip()
   const triggerLook = pickTriggerLook(style)
   const triggerChild = readTooltipChild(children, looks.triggerWords)
 
-  changeOpenRef.current = tooltip.changeOpen
+  useEffect(function rememberChangeOpen() {
+    changeOpenRef.current = tooltip.changeOpen
+  })
 
   function rememberMeasuredTrigger(
     left: number,

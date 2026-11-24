@@ -149,7 +149,7 @@ function useMarkedColor(): MarkedColor {
 }
 
 function listFieldErrorMessages(
-  notes: ReadonlyArray<FieldErrorNote | null> | undefined,
+  notes: readonly (FieldErrorNote | null)[] | undefined,
 ): string[] {
   const isNotesMissing = notes == null
 
@@ -166,19 +166,20 @@ function listFieldErrorMessages(
       continue
     }
 
-    const isMessageMissing = note.message == null
+    const message = note.message
+    const isMessageMissing = message == null
 
     if (isMessageMissing) {
       continue
     }
 
-    const isMessageBlank = note.message == ''
+    const isMessageBlank = message == ''
 
     if (isMessageBlank) {
       continue
     }
 
-    messages.push(note.message)
+    messages.push(message)
   }
 
   return messages
@@ -307,9 +308,7 @@ interface FieldDescriptionProps {
 export function FieldDescription({ children, style }: FieldDescriptionProps) {
   const markedColor = useMarkedColor()
 
-  return (
-    <Text style={[looks.description, markedColor, style]}>{children}</Text>
-  )
+  return <Text style={[looks.description, markedColor, style]}>{children}</Text>
 }
 
 interface FieldSeparatorLabelProps {
@@ -354,7 +353,7 @@ export function FieldSeparator({ children, style }: FieldSeparatorProps) {
 
 interface FieldErrorProps {
   children?: ReactNode
-  errors?: ReadonlyArray<FieldErrorNote | null>
+  errors?: readonly (FieldErrorNote | null)[]
   style?: StyleProp<TextStyle>
 }
 
@@ -367,10 +366,7 @@ export function FieldError({ children, errors, style }: FieldErrorProps) {
 
   if (hasChildren) {
     return (
-      <Text
-        accessibilityRole="alert"
-        style={[looks.error, markedColor, style]}
-      >
+      <Text accessibilityRole="alert" style={[looks.error, markedColor, style]}>
         {children}
       </Text>
     )
@@ -386,10 +382,7 @@ export function FieldError({ children, errors, style }: FieldErrorProps) {
 
   if (isSingleMessage) {
     return (
-      <Text
-        accessibilityRole="alert"
-        style={[looks.error, markedColor, style]}
-      >
+      <Text accessibilityRole="alert" style={[looks.error, markedColor, style]}>
         {singleMessage}
       </Text>
     )

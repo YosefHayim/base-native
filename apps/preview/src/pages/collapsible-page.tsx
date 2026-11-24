@@ -1,7 +1,6 @@
+import copy from '@/copy/collapsible.json'
 import { ComponentPage } from '@/docs/component-page'
 import { CollapsiblePreview } from '@/pages/collapsible-preview'
-
-import copy from '@/copy/collapsible.json'
 
 export function CollapsiblePage() {
   return (

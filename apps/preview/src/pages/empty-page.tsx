@@ -1,7 +1,6 @@
+import copy from '@/copy/empty.json'
 import { ComponentPage } from '@/docs/component-page'
 import { EmptyPreview } from '@/pages/empty-preview'
-
-import copy from '@/copy/empty.json'
 
 export function EmptyPage() {
   return (

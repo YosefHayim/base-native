@@ -1,7 +1,7 @@
 import {
+  type StyleProp,
   StyleSheet,
   TextInput,
-  type StyleProp,
   type TextStyle,
 } from 'react-native'
 

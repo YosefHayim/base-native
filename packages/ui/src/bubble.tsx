@@ -1,10 +1,10 @@
-import { createContext, useContext, type ReactNode } from 'react'
+import { createContext, type ReactNode, useContext } from 'react'
 import {
+  type StyleProp,
   StyleSheet,
   Text,
-  View,
-  type StyleProp,
   type TextStyle,
+  View,
   type ViewStyle,
 } from 'react-native'
 
@@ -217,9 +217,7 @@ function pickBubbleLook(variant: BubbleVariant): BubbleLook {
   }
 }
 
-type BubbleAlignLook =
-  | (typeof looks)['alignStart']
-  | (typeof looks)['alignEnd']
+type BubbleAlignLook = (typeof looks)['alignStart'] | (typeof looks)['alignEnd']
 
 function pickBubbleAlign(align: BubbleAlign): BubbleAlignLook {
   switch (align) {

@@ -1,7 +1,6 @@
+import copy from '@/copy/input-otp.json'
 import { ComponentPage } from '@/docs/component-page'
 import { InputOTPPreview } from '@/pages/input-otp-preview'
-
-import copy from '@/copy/input-otp.json'
 
 export function InputOTPPage() {
   return (

@@ -1,23 +1,23 @@
 import {
   createContext,
+  type ReactNode,
+  type RefObject,
   useContext,
   useEffect,
   useRef,
   useState,
-  type ReactNode,
-  type RefObject,
 } from 'react'
 import {
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  Text,
-  View,
   type LayoutChangeEvent,
   type NativeScrollEvent,
   type NativeSyntheticEvent,
+  Pressable,
+  ScrollView,
   type ScrollViewInstance,
   type StyleProp,
+  StyleSheet,
+  Text,
+  View,
   type ViewStyle,
 } from 'react-native'
 
@@ -48,7 +48,6 @@ interface ScrollerShare {
   scrollToEnd: () => void
   scrollToOffset: (nextOffsetY: number) => boolean
   scrollToStart: () => void
-  scrollerRef: RefObject<ScrollViewInstance | null>
 }
 
 interface MessageScrollerControls {
@@ -116,6 +115,8 @@ const EMPTY_MEASURE: ScrollerMeasure = {
 
 // A missing parent is a bug, so the hooks throw instead of guessing.
 const SharedScroller = createContext<ScrollerShare | null>(null)
+const SharedScrollerHost =
+  createContext<RefObject<ScrollViewInstance | null> | null>(null)
 
 const looks = StyleSheet.create({
   scroller: {
@@ -296,6 +297,19 @@ function readIsScrollable(measure: ScrollerMeasure): boolean {
   const isTaller = measure.innerHeight > measure.viewportHeight
 
   return isTaller
+}
+
+function useScrollerHost(): RefObject<ScrollViewInstance | null> {
+  const scrollerRef = useContext(SharedScrollerHost)
+  const isMissingHost = scrollerRef == null
+
+  if (isMissingHost) {
+    throw new Error(
+      'useMessageScroller must sit inside MessageScrollerProvider',
+    )
+  }
+
+  return scrollerRef
 }
 
 function useScrollerShare(): ScrollerShare {
@@ -492,11 +506,14 @@ export function MessageScrollerProvider({
     scrollToEnd,
     scrollToOffset,
     scrollToStart,
-    scrollerRef,
   }
 
   return (
-    <SharedScroller.Provider value={share}>{children}</SharedScroller.Provider>
+    <SharedScroller.Provider value={share}>
+      <SharedScrollerHost.Provider value={scrollerRef}>
+        {children}
+      </SharedScrollerHost.Provider>
+    </SharedScroller.Provider>
   )
 }
 
@@ -509,6 +526,7 @@ export function MessageScrollerViewport({
   style,
 }: MessageScrollerViewportProps) {
   const shared = useScrollerShare()
+  const scrollerRef = useScrollerHost()
   const scrollFrameMilliseconds = 16
 
   function rememberScroll(
@@ -529,7 +547,7 @@ export function MessageScrollerViewport({
 
   return (
     <ScrollView
-      ref={shared.scrollerRef}
+      ref={scrollerRef}
       scrollEventThrottle={scrollFrameMilliseconds}
       showsHorizontalScrollIndicator={false}
       showsVerticalScrollIndicator={false}

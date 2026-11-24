@@ -34,14 +34,8 @@ function describeIsRadioSelected() {
     'returns true when the choice matches the selected choice',
     matchesTheSelectedChoice,
   )
-  test(
-    'returns false when the choice does not match',
-    missesTheSelectedChoice,
-  )
-  test(
-    'returns false when nothing is selected',
-    missesWhenNothingIsSelected,
-  )
+  test('returns false when the choice does not match', missesTheSelectedChoice)
+  test('returns false when nothing is selected', missesWhenNothingIsSelected)
 }
 
 describe('isRadioSelected', describeIsRadioSelected)

@@ -4,7 +4,7 @@ import {
   ResizablePanelGroup,
 } from 'base-native/resizable'
 import { theme } from 'base-native/theme'
-import { type ReactElement } from 'react'
+import type { ReactElement } from 'react'
 import { StyleSheet, Text, type ViewStyle } from 'react-native'
 
 import copy from '@/copy/resizable.json'

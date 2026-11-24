@@ -1,7 +1,6 @@
+import copy from '@/copy/table.json'
 import { ComponentPage } from '@/docs/component-page'
 import { TablePreview } from '@/pages/table-preview'
-
-import copy from '@/copy/table.json'
 
 export function TablePage() {
   return (

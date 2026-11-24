@@ -1,3 +1,4 @@
+import { theme } from 'base-native/theme'
 import {
   Trace,
   TraceCollapsible,
@@ -8,7 +9,6 @@ import {
   TraceLine,
   TraceTitle,
 } from 'base-native/trace'
-import { theme } from 'base-native/theme'
 import { StyleSheet } from 'react-native'
 
 import copy from '@/copy/trace.json'

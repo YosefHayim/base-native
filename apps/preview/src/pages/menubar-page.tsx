@@ -1,7 +1,6 @@
+import copy from '@/copy/menubar.json'
 import { ComponentPage } from '@/docs/component-page'
 import { MenubarPreview } from '@/pages/menubar-preview'
-
-import copy from '@/copy/menubar.json'
 
 export function MenubarPage() {
   return (

@@ -1,9 +1,9 @@
 import type { ReactNode } from 'react'
 import {
   ScrollView,
+  type StyleProp,
   StyleSheet,
   View,
-  type StyleProp,
   type ViewStyle,
 } from 'react-native'
 
@@ -67,10 +67,7 @@ export function ScrollArea({ children, style }: ScrollAreaProps) {
   )
 }
 
-export function ScrollBar({
-  orientation = 'vertical',
-  style,
-}: ScrollBarProps) {
+export function ScrollBar({ orientation = 'vertical', style }: ScrollBarProps) {
   const chosenLook = pickScrollBarLook(orientation)
 
   return <View style={[looks.bar, chosenLook, style]} />

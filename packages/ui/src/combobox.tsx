@@ -1,18 +1,18 @@
 import {
   createContext,
+  type ReactNode,
   useContext,
   useEffect,
   useState,
-  type ReactNode,
 } from 'react'
 import {
   Pressable,
+  type StyleProp,
   StyleSheet,
   Text,
   TextInput,
-  View,
-  type StyleProp,
   type TextStyle,
+  View,
   type ViewStyle,
 } from 'react-native'
 
@@ -226,13 +226,14 @@ function readKnownLabel(
 }
 
 function readPickedLabel(parts: PickedLabelParts): string | null {
-  const isNothingPicked = parts.pickedChoice == null
+  const pickedChoice = parts.pickedChoice
+  const isNothingPicked = pickedChoice == null
 
   if (isNothingPicked) {
     return null
   }
 
-  const knownLabel = readKnownLabel(parts.knownChoices, parts.pickedChoice)
+  const knownLabel = readKnownLabel(parts.knownChoices, pickedChoice)
   const isKnown = knownLabel != null
 
   if (isKnown) {

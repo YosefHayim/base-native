@@ -1,10 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 import {
   HoverCard,
-  HoverCardContent,
-  HoverCardTrigger,
   type HoverCardAlign,
+  HoverCardContent,
   type HoverCardSide,
+  HoverCardTrigger,
 } from 'base-native/hover-card'
 import { theme } from 'base-native/theme'
 import { StyleSheet, Text, View } from 'react-native'

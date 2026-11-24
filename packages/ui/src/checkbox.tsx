@@ -1,17 +1,17 @@
 import type { ReactNode } from 'react'
 import {
   Pressable,
+  type StyleProp,
   StyleSheet,
   Text,
-  type StyleProp,
   type ViewStyle,
 } from 'react-native'
 
 import {
-  pickCheckboxMark,
-  pickNextChecked,
   type CheckboxChecked,
   type CheckboxMark,
+  pickCheckboxMark,
+  pickNextChecked,
 } from './checkbox-logic'
 import { theme } from './theme'
 

@@ -1,7 +1,6 @@
+import copy from '@/copy/resizable.json'
 import { ComponentPage } from '@/docs/component-page'
 import { ResizablePreview } from '@/pages/resizable-preview'
-
-import copy from '@/copy/resizable.json'
 
 export function ResizablePage() {
   return (

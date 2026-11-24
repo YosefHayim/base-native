@@ -1,20 +1,20 @@
 import {
   createContext,
+  type ReactNode,
+  type RefObject,
   useContext,
   useEffect,
   useRef,
   useState,
-  type ReactNode,
-  type RefObject,
 } from 'react'
 import {
-  Pressable,
-  StyleSheet,
-  View,
   type HostInstance,
   type LayoutChangeEvent,
+  Pressable,
   type PressableInstance,
   type StyleProp,
+  StyleSheet,
+  View,
   type ViewInstance,
   type ViewStyle,
 } from 'react-native'
@@ -84,11 +84,12 @@ interface HoverCardShared {
   scheduleClose: () => void
   scheduleOpen: () => void
   triggerFrame: WindowFrame | null
-  triggerRef: RefObject<PressableInstance | null>
 }
 
 // A missing parent is a bug, so the parts throw instead of guessing a flag.
 const sharedHoverCard = createContext<HoverCardShared | null>(null)
+const sharedHoverCardTrigger =
+  createContext<RefObject<PressableInstance | null> | null>(null)
 
 const CARD_WIDTH = 256
 const CENTER_SPLIT = 2
@@ -388,6 +389,17 @@ function useHoverCardShared(): HoverCardShared {
   return hoverCardShared
 }
 
+function useHoverCardTrigger(): RefObject<PressableInstance | null> {
+  const triggerRef = useContext(sharedHoverCardTrigger)
+  const isMissingTrigger = triggerRef == null
+
+  if (isMissingTrigger) {
+    throw new Error('Hover card parts must sit inside HoverCard')
+  }
+
+  return triggerRef
+}
+
 const cardBorderWidth = 1
 const cardLayer = 50
 
@@ -460,10 +472,6 @@ export function HoverCard({
   const openRef = useRef(open)
   const onOpenChangeRef = useRef(onOpenChange)
 
-  isOpenRef.current = isOpen
-  openRef.current = open
-  onOpenChangeRef.current = onOpenChange
-
   function applyOpen(nextOpen: boolean) {
     const passedOpen = openRef.current
     const isUncontrolled = passedOpen == null
@@ -484,7 +492,12 @@ export function HoverCard({
 
   const applyOpenRef = useRef(applyOpen)
 
-  applyOpenRef.current = applyOpen
+  useEffect(function rememberOpenHandlers() {
+    isOpenRef.current = isOpen
+    openRef.current = open
+    onOpenChangeRef.current = onOpenChange
+    applyOpenRef.current = applyOpen
+  })
 
   function clearPendingTimer() {
     const pendingTimer = pendingTimerRef.current
@@ -586,20 +599,21 @@ export function HoverCard({
     scheduleClose,
     scheduleOpen,
     triggerFrame,
-    triggerRef,
   }
 
   return (
     <sharedHoverCard.Provider value={hoverCardShared}>
-      <View
-        // Android drops a layout-only box, so measureInWindow can miss it.
-        collapsable={false}
-        onLayout={handleRootLayoutEvent}
-        ref={rootRef}
-        style={[looks.root, style]}
-      >
-        {children}
-      </View>
+      <sharedHoverCardTrigger.Provider value={triggerRef}>
+        <View
+          // Android drops a layout-only box, so measureInWindow can miss it.
+          collapsable={false}
+          onLayout={handleRootLayoutEvent}
+          ref={rootRef}
+          style={[looks.root, style]}
+        >
+          {children}
+        </View>
+      </sharedHoverCardTrigger.Provider>
     </sharedHoverCard.Provider>
   )
 }
@@ -611,6 +625,7 @@ interface HoverCardTriggerProps {
 
 export function HoverCardTrigger({ children, style }: HoverCardTriggerProps) {
   const hoverCardShared = useHoverCardShared()
+  const triggerRef = useHoverCardTrigger()
 
   function handleHoverInEvent() {
     hoverCardShared.scheduleOpen()
@@ -643,7 +658,7 @@ export function HoverCardTrigger({ children, style }: HoverCardTriggerProps) {
       onLayout={handleTriggerLayoutEvent}
       onPressIn={handlePressInEvent}
       onPressOut={handlePressOutEvent}
-      ref={hoverCardShared.triggerRef}
+      ref={triggerRef}
       style={[looks.trigger, style]}
     >
       {children}

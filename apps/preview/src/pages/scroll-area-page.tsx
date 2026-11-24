@@ -1,7 +1,6 @@
+import copy from '@/copy/scroll-area.json'
 import { ComponentPage } from '@/docs/component-page'
 import { ScrollAreaPreview } from '@/pages/scroll-area-preview'
-
-import copy from '@/copy/scroll-area.json'
 
 export function ScrollAreaPage() {
   return (

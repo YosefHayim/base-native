@@ -1,9 +1,4 @@
-import {
-  type StyleProp,
-  StyleSheet,
-  View,
-  type ViewStyle,
-} from 'react-native'
+import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 
 import { clampProgress } from './progress-logic'
 import { theme } from './theme'

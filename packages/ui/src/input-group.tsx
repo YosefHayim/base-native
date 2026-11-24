@@ -2,21 +2,22 @@ import {
   Children,
   createContext,
   isValidElement,
-  useContext,
-  useRef,
-  useState,
   type ReactElement,
   type ReactNode,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
 } from 'react'
 import {
   Pressable,
+  type StyleProp,
   StyleSheet,
   Text,
   TextInput,
-  View,
-  type StyleProp,
   type TextInputInstance,
   type TextStyle,
+  View,
   type ViewStyle,
 } from 'react-native'
 
@@ -55,7 +56,6 @@ interface InputGroupShare {
   askFieldFocus: () => void
   isDisabled: boolean
   isFocused: boolean
-  keepField: (field: TextInputInstance | null) => void
   markBlurred: () => void
   markFocused: () => void
   noteFieldEditable: (isEditable: boolean) => void
@@ -87,6 +87,9 @@ interface InputGroupButtonFace {
 }
 
 const InputGroupSlot = createContext<InputGroupShare | null>(null)
+const InputGroupFieldHost = createContext<
+  ((field: TextInputInstance | null) => void) | null
+>(null)
 
 const looks = StyleSheet.create({
   group: {
@@ -215,6 +218,17 @@ function useInputGroupShare(): InputGroupShare {
   }
 
   return shared
+}
+
+function useInputGroupFieldHost(): (field: TextInputInstance | null) => void {
+  const keepField = useContext(InputGroupFieldHost)
+  const isHostMissing = keepField == null
+
+  if (isHostMissing) {
+    throw new Error('Input group parts must sit inside InputGroup')
+  }
+
+  return keepField
 }
 
 function isAddonElement(
@@ -538,8 +552,8 @@ export function InputGroup({
   style,
 }: InputGroupProps) {
   const [isFocused, setIsFocused] = useState(false)
+  const [isFieldEditable, setIsFieldEditable] = useState(true)
   const fieldHost = useRef<TextInputInstance | null>(null)
-  const isFieldEditable = useRef(true)
 
   function markFocused() {
     setIsFocused(true)
@@ -554,7 +568,7 @@ export function InputGroup({
   }
 
   function noteFieldEditable(isEditable: boolean) {
-    isFieldEditable.current = isEditable
+    setIsFieldEditable(isEditable)
   }
 
   function askFieldFocus() {
@@ -565,7 +579,7 @@ export function InputGroup({
       return
     }
 
-    const isFieldBlocked = isFieldEditable.current == false
+    const isFieldBlocked = isFieldEditable == false
 
     if (isFieldBlocked) {
       return
@@ -578,7 +592,6 @@ export function InputGroup({
     askFieldFocus,
     isDisabled: disabled,
     isFocused,
-    keepField,
     markBlurred,
     markFocused,
     noteFieldEditable,
@@ -590,17 +603,19 @@ export function InputGroup({
 
   return (
     <InputGroupSlot.Provider value={shared}>
-      <View
-        accessibilityState={{ disabled }}
-        role="group"
-        style={[looks.group, borderLook, disabledLook, style]}
-      >
-        {buckets.blockStart}
-        {buckets.inlineStart}
-        {buckets.field}
-        {buckets.inlineEnd}
-        {buckets.blockEnd}
-      </View>
+      <InputGroupFieldHost.Provider value={keepField}>
+        <View
+          accessibilityState={{ disabled }}
+          role="group"
+          style={[looks.group, borderLook, disabledLook, style]}
+        >
+          {buckets.blockStart}
+          {buckets.inlineStart}
+          {buckets.field}
+          {buckets.inlineEnd}
+          {buckets.blockEnd}
+        </View>
+      </InputGroupFieldHost.Provider>
     </InputGroupSlot.Provider>
   )
 }
@@ -718,10 +733,13 @@ export function InputGroupInput({
   style,
 }: InputGroupInputProps) {
   const shared = useInputGroupShare()
+  const keepField = useInputGroupFieldHost()
   const isEditable = readIsFieldEditable(shared.isDisabled, disabled)
   const isFieldDisabled = isEditable == false
 
-  shared.noteFieldEditable(isEditable)
+  useEffect(function rememberFieldEditable() {
+    shared.noteFieldEditable(isEditable)
+  })
 
   const writing = readFieldWriting({
     onChangeText,
@@ -742,7 +760,7 @@ export function InputGroupInput({
       accessibilityState={{ disabled: isFieldDisabled }}
       editable={isEditable}
       placeholderTextColor={theme.mutedForeground}
-      ref={shared.keepField}
+      ref={keepField}
       style={[looks.field, style]}
       underlineColorAndroid={theme.transparent}
       onBlur={handleBlur}
@@ -768,10 +786,13 @@ export function InputGroupTextarea({
   style,
 }: InputGroupTextareaProps) {
   const shared = useInputGroupShare()
+  const keepField = useInputGroupFieldHost()
   const isEditable = readIsFieldEditable(shared.isDisabled, disabled)
   const isFieldDisabled = isEditable == false
 
-  shared.noteFieldEditable(isEditable)
+  useEffect(function rememberFieldEditable() {
+    shared.noteFieldEditable(isEditable)
+  })
 
   const writing = readFieldWriting({
     onChangeText,
@@ -793,7 +814,7 @@ export function InputGroupTextarea({
       editable={isEditable}
       multiline={true}
       placeholderTextColor={theme.mutedForeground}
-      ref={shared.keepField}
+      ref={keepField}
       style={[looks.field, looks.textarea, style]}
       underlineColorAndroid={theme.transparent}
       onBlur={handleBlur}

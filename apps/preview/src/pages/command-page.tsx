@@ -1,7 +1,6 @@
+import copy from '@/copy/command.json'
 import { ComponentPage } from '@/docs/component-page'
 import { CommandPreview } from '@/pages/command-preview'
-
-import copy from '@/copy/command.json'
 
 export function CommandPage() {
   return (

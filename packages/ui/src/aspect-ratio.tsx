@@ -1,10 +1,5 @@
 import type { ReactNode } from 'react'
-import {
-  type StyleProp,
-  StyleSheet,
-  View,
-  type ViewStyle,
-} from 'react-native'
+import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 
 interface AspectRatioProps {
   ratio?: number
@@ -20,20 +15,12 @@ const looks = StyleSheet.create({
   },
 })
 
-export function AspectRatio({
-  ratio = 1,
-  children,
-  style,
-}: AspectRatioProps) {
+export function AspectRatio({ ratio = 1, children, style }: AspectRatioProps) {
   const ratioLook = StyleSheet.create({
     plate: {
       aspectRatio: ratio,
     },
   })
 
-  return (
-    <View style={[looks.frame, ratioLook.plate, style]}>
-      {children}
-    </View>
-  )
+  return <View style={[looks.frame, ratioLook.plate, style]}>{children}</View>
 }

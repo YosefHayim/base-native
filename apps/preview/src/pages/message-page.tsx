@@ -1,7 +1,6 @@
+import copy from '@/copy/message.json'
 import { ComponentPage } from '@/docs/component-page'
 import { MessagePreview } from '@/pages/message-preview'
-
-import copy from '@/copy/message.json'
 
 export function MessagePage() {
   return (

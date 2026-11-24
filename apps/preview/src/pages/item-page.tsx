@@ -1,7 +1,6 @@
+import copy from '@/copy/item.json'
 import { ComponentPage } from '@/docs/component-page'
 import { ItemPreview } from '@/pages/item-preview'
-
-import copy from '@/copy/item.json'
 
 export function ItemPage() {
   return (

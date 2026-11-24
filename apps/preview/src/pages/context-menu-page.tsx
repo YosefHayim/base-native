@@ -1,7 +1,6 @@
+import copy from '@/copy/context-menu.json'
 import { ComponentPage } from '@/docs/component-page'
 import { ContextMenuPreview } from '@/pages/context-menu-preview'
-
-import copy from '@/copy/context-menu.json'
 
 export function ContextMenuPage() {
   return (

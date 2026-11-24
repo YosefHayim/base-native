@@ -1,7 +1,6 @@
+import copy from '@/copy/field.json'
 import { ComponentPage } from '@/docs/component-page'
 import { FieldPreview } from '@/pages/field-preview'
-
-import copy from '@/copy/field.json'
 
 export function FieldPage() {
   return (

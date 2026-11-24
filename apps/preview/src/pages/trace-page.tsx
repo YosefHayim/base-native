@@ -1,7 +1,6 @@
+import copy from '@/copy/trace.json'
 import { ComponentPage } from '@/docs/component-page'
 import { TracePreview } from '@/pages/trace-preview'
-
-import copy from '@/copy/trace.json'
 
 export function TracePage() {
   return (

@@ -3,20 +3,20 @@ import {
   cloneElement,
   createContext,
   isValidElement,
-  useContext,
-  useState,
   type ReactElement,
   type ReactNode,
+  useContext,
+  useState,
 } from 'react'
 import {
   Pressable,
+  type PressableStateCallbackType,
+  type StyleProp,
   StyleSheet,
   Text,
   TextInput,
-  View,
-  type PressableStateCallbackType,
-  type StyleProp,
   type TextStyle,
+  View,
   type ViewStyle,
 } from 'react-native'
 

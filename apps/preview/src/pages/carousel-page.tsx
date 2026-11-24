@@ -1,7 +1,6 @@
+import copy from '@/copy/carousel.json'
 import { ComponentPage } from '@/docs/component-page'
 import { CarouselPreview } from '@/pages/carousel-preview'
-
-import copy from '@/copy/carousel.json'
 
 export function CarouselPage() {
   return (

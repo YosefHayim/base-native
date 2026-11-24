@@ -1,7 +1,6 @@
+import copy from '@/copy/sheet.json'
 import { ComponentPage } from '@/docs/component-page'
 import { SheetPreview } from '@/pages/sheet-preview'
-
-import copy from '@/copy/sheet.json'
 
 export function SheetPage() {
   return (

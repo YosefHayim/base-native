@@ -1,7 +1,6 @@
+import copy from '@/copy/label.json'
 import { ComponentPage } from '@/docs/component-page'
 import { LabelPreview } from '@/pages/label-preview'
-
-import copy from '@/copy/label.json'
 
 export function LabelPage() {
   return (

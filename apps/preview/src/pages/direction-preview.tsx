@@ -1,7 +1,7 @@
 import {
+  type Direction,
   DirectionProvider,
   useDirection,
-  type Direction,
 } from 'base-native/direction'
 import { theme } from 'base-native/theme'
 import { useState } from 'react'

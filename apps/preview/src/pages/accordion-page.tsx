@@ -1,7 +1,6 @@
+import copy from '@/copy/accordion.json'
 import { ComponentPage } from '@/docs/component-page'
 import { AccordionPreview } from '@/pages/accordion-preview'
-
-import copy from '@/copy/accordion.json'
 
 export function AccordionPage() {
   return (

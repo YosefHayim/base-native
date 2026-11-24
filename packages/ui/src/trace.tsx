@@ -1,17 +1,17 @@
 import {
   createContext,
+  type ReactNode,
   useContext,
   useEffect,
   useState,
-  type ReactNode,
 } from 'react'
 import {
   Animated,
+  type StyleProp,
   StyleSheet,
   Text,
-  View,
-  type StyleProp,
   type TextStyle,
+  View,
   type ViewStyle,
 } from 'react-native'
 
@@ -98,9 +98,7 @@ interface TraceOpenFlags {
 
 const sharedTraceOpen = createContext<TraceOpenFlags | null>(null)
 
-function pickTraceLineLook(
-  status: TraceLineStatus | undefined,
-): TraceLineLook {
+function pickTraceLineLook(status: TraceLineStatus | undefined): TraceLineLook {
   switch (status) {
     case 'running':
       return { ink: looks.quietInk, isFaded: false }

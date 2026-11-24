@@ -1,10 +1,10 @@
 import en from '../en.json'
 
 import {
-  catalogueEntries,
   type CatalogueEntry,
   type CatalogueHref,
   type CatalogueLiveEntry,
+  catalogueEntries,
 } from './catalogue'
 
 export interface DocsLink {

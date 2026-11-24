@@ -1,5 +1,5 @@
-import { ComponentPage } from '@/docs/component-page'
 import copy from '@/copy/native-select.json'
+import { ComponentPage } from '@/docs/component-page'
 import { NativeSelectPreview } from '@/pages/native-select-preview'
 
 export function NativeSelectPage() {

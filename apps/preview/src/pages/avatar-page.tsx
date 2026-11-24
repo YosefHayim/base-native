@@ -1,7 +1,6 @@
+import copy from '@/copy/avatar.json'
 import { ComponentPage } from '@/docs/component-page'
 import { AvatarPreview } from '@/pages/avatar-preview'
-
-import copy from '@/copy/avatar.json'
 
 export function AvatarPage() {
   return (

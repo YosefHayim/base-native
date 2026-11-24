@@ -1,13 +1,19 @@
-import { Children, createContext, useContext, useState, type ReactNode } from 'react'
 import {
+  Children,
+  createContext,
+  type ReactNode,
+  useContext,
+  useState,
+} from 'react'
+import {
+  type GestureResponderEvent,
   Modal,
   Pressable,
+  type StyleProp,
   StyleSheet,
   Text,
-  View,
-  type GestureResponderEvent,
-  type StyleProp,
   type TextStyle,
+  View,
   type ViewStyle,
 } from 'react-native'
 
@@ -167,7 +173,9 @@ const looks = StyleSheet.create({
   },
 })
 
-type MenuWordsLook = (typeof looks)['words'] | (typeof looks)['wordsDestructive']
+type MenuWordsLook =
+  | (typeof looks)['words']
+  | (typeof looks)['wordsDestructive']
 
 function readOpenFlag(
   passedOpen: boolean | undefined,

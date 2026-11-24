@@ -1,8 +1,9 @@
 import {
   createContext,
   type ReactNode,
-  type RefObject,
   useContext,
+  useEffect,
+  useLayoutEffect,
   useRef,
   useState,
 } from 'react'
@@ -97,10 +98,18 @@ interface NavigationMenuPanel {
 
 type NavigationMenuPanels = Record<string, NavigationMenuPanel>
 
+interface RememberedPanel {
+  children: ReactNode
+  panelStyle: StyleProp<ViewStyle> | undefined
+  sectionName: string
+}
+
 interface NavigationMenuShared {
+  forgetPanel: (sectionName: string) => void
   isViewportShown: boolean
   openName: string | null
-  panels: RefObject<NavigationMenuPanels>
+  panels: NavigationMenuPanels
+  rememberPanel: (panel: RememberedPanel) => void
   toggleSection: (sectionName: string) => void
 }
 
@@ -165,8 +174,9 @@ interface MenuIndicatorProps {
 
 // A missing parent is a bug, so the parts throw instead of guessing a flag.
 const sharedNavigationMenu = createContext<NavigationMenuShared | null>(null)
-const sharedNavigationMenuSection =
-  createContext<NavigationMenuSection | null>(null)
+const sharedNavigationMenuSection = createContext<NavigationMenuSection | null>(
+  null,
+)
 
 function useNavigationMenu(): NavigationMenuShared {
   const menu = useContext(sharedNavigationMenu)
@@ -224,7 +234,7 @@ function pickShownPanel(
     return null
   }
 
-  return readOpenPanel(menu.panels.current, menu.openName)
+  return readOpenPanel(menu.panels, menu.openName)
 }
 
 function showIdleViewport(
@@ -238,6 +248,34 @@ function showIdleViewport(
   }
 
   return <View style={[looks.panel, viewportStyle]}>{children}</View>
+}
+
+const EMPTY_PANELS: NavigationMenuPanels = {}
+
+function placePanel(
+  current: NavigationMenuPanels,
+  panel: RememberedPanel,
+): NavigationMenuPanels {
+  const nextPanel: NavigationMenuPanel = {
+    children: panel.children,
+    panelStyle: panel.panelStyle,
+  }
+
+  return {
+    ...current,
+    [panel.sectionName]: nextPanel,
+  }
+}
+
+function omitPanel(
+  current: NavigationMenuPanels,
+  sectionName: string,
+): NavigationMenuPanels {
+  const remaining = { ...current }
+
+  delete remaining[sectionName]
+
+  return remaining
 }
 
 function NavigationMenuTriggerLabel({ children }: NavigationMenuWordsProps) {
@@ -293,7 +331,7 @@ export function NavigationMenu({
   style,
 }: NavigationMenuProps) {
   const [openName, setOpenName] = useState<string | null>(null)
-  const panels = useRef<NavigationMenuPanels>({})
+  const [panels, setPanels] = useState(EMPTY_PANELS)
 
   function toggleSection(sectionName: string) {
     function pickNextOpenName(currentName: string | null) {
@@ -309,10 +347,54 @@ export function NavigationMenu({
     setOpenName(pickNextOpenName)
   }
 
+  function rememberPanel(panel: RememberedPanel) {
+    function keepPanels(current: NavigationMenuPanels) {
+      const existing = current[panel.sectionName]
+      const isMissingPanel = existing == null
+
+      if (isMissingPanel) {
+        return placePanel(current, panel)
+      }
+
+      const isSameChildren = existing.children == panel.children
+
+      if (isSameChildren == false) {
+        return placePanel(current, panel)
+      }
+
+      const isSameStyle = existing.panelStyle == panel.panelStyle
+
+      if (isSameStyle) {
+        return current
+      }
+
+      return placePanel(current, panel)
+    }
+
+    setPanels(keepPanels)
+  }
+
+  function forgetPanel(sectionName: string) {
+    function dropPanel(current: NavigationMenuPanels) {
+      const existing = current[sectionName]
+      const isMissingPanel = existing == null
+
+      if (isMissingPanel) {
+        return current
+      }
+
+      return omitPanel(current, sectionName)
+    }
+
+    setPanels(dropPanel)
+  }
+
   const sharedMenu: NavigationMenuShared = {
+    forgetPanel,
     isViewportShown: viewport,
     openName,
     panels,
+    rememberPanel,
     toggleSection,
   }
 
@@ -406,12 +488,38 @@ export function NavigationMenuContent({
 }: NavigationMenuContentProps) {
   const menu = useNavigationMenu()
   const section = useNavigationMenuSection()
+  const forgetPanelRef = useRef(menu.forgetPanel)
 
-  // The shared viewport reads this panel later in the same render.
-  menu.panels.current[section.sectionName] = {
-    children,
-    panelStyle: style,
-  }
+  useEffect(function keepForgetPanel() {
+    forgetPanelRef.current = menu.forgetPanel
+  })
+
+  useLayoutEffect(
+    function forgetPanelOnUnmount() {
+      const sectionName = section.sectionName
+
+      function forgetThisPanel() {
+        forgetPanelRef.current(sectionName)
+      }
+
+      return forgetThisPanel
+    },
+    [section.sectionName],
+  )
+
+  useLayoutEffect(function rememberOpenPanel() {
+    const isLocalPanel = menu.isViewportShown == false
+
+    if (isLocalPanel) {
+      return
+    }
+
+    menu.rememberPanel({
+      children,
+      panelStyle: style,
+      sectionName: section.sectionName,
+    })
+  })
 
   const isSharedPanel = menu.isViewportShown
 

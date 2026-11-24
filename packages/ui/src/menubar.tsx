@@ -1,18 +1,18 @@
 import {
   Children,
   createContext,
+  type ReactNode,
   useContext,
   useId,
   useState,
-  type ReactNode,
 } from 'react'
 import {
   Pressable,
+  type StyleProp,
   StyleSheet,
   Text,
-  View,
-  type StyleProp,
   type TextStyle,
+  View,
   type ViewStyle,
 } from 'react-native'
 

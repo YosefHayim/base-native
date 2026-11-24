@@ -1,7 +1,6 @@
+import copy from '@/copy/skeleton.json'
 import { ComponentPage } from '@/docs/component-page'
 import { SkeletonPreview } from '@/pages/skeleton-preview'
-
-import copy from '@/copy/skeleton.json'
 
 export function SkeletonPage() {
   return (

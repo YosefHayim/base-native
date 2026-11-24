@@ -1,4 +1,4 @@
-import { Toaster, toast, type ToastPosition } from 'base-native/sonner'
+import { Toaster, type ToastPosition, toast } from 'base-native/sonner'
 import { theme } from 'base-native/theme'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
 

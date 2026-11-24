@@ -12,9 +12,9 @@ import {
 import {
   type CalendarMode,
   type CalendarSpan,
-  type MonthCell,
   isSameCalendarDay,
   listMonthWeeks,
+  type MonthCell,
   pickNextRange,
   readCalendarDayFlags,
   readMonthStart,

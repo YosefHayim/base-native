@@ -1,18 +1,18 @@
 import {
   createContext,
+  type ReactNode,
   useContext,
   useEffect,
   useRef,
   useState,
-  type ReactNode,
 } from 'react'
 import {
   Pressable,
+  type StyleProp,
   StyleSheet,
   Text,
-  View,
-  type StyleProp,
   type TextStyle,
+  View,
   type ViewStyle,
 } from 'react-native'
 
@@ -160,24 +160,26 @@ function clearLeaveTimers(
   pendingLeaves.clear()
 }
 
-function readDescription(call: ToastCall) {
-  const isDescriptionMissing = call.description == null
+function readDescription(call: ToastCall): string | null {
+  const description = call.description
+  const isDescriptionMissing = description == null
 
   if (isDescriptionMissing) {
     return null
   }
 
-  return call.description
+  return description
 }
 
 function readVariant(call: ToastCall): ToastVariant {
-  const isVariantMissing = call.variant == null
+  const variant = call.variant
+  const isVariantMissing = variant == null
 
   if (isVariantMissing) {
     return 'default'
   }
 
-  return call.variant
+  return variant
 }
 
 function pickToastLook(variant: ToastVariant): ToastLook {
@@ -225,37 +227,31 @@ export function ToastProvider({ children, style }: ToastProviderProps) {
   const leaveTimers = useRef(new Map<string, ReturnType<typeof setTimeout>>())
   const publishRef = useRef<(call: ToastCall) => string>(publishUnreadyToast)
 
-  useEffect(
-    function stopLeaveTimersOnUnmount() {
-      function stopLeaveTimers() {
-        clearLeaveTimers(leaveTimers.current)
+  useEffect(function stopLeaveTimersOnUnmount() {
+    function stopLeaveTimers() {
+      clearLeaveTimers(leaveTimers.current)
+    }
+
+    return stopLeaveTimers
+  }, [])
+
+  useEffect(function connectToastPublisher() {
+    function publishFromShelf(call: ToastCall) {
+      return publishRef.current(call)
+    }
+
+    boundToast = publishFromShelf
+
+    function disconnectToastPublisher() {
+      const isThisPublisher = boundToast == publishFromShelf
+
+      if (isThisPublisher) {
+        boundToast = null
       }
+    }
 
-      return stopLeaveTimers
-    },
-    [leaveTimers],
-  )
-
-  useEffect(
-    function connectToastPublisher() {
-      function publishFromShelf(call: ToastCall) {
-        return publishRef.current(call)
-      }
-
-      boundToast = publishFromShelf
-
-      function disconnectToastPublisher() {
-        const isThisPublisher = boundToast == publishFromShelf
-
-        if (isThisPublisher) {
-          boundToast = null
-        }
-      }
-
-      return disconnectToastPublisher
-    },
-    [publishRef],
-  )
+    return disconnectToastPublisher
+  }, [])
 
   function forgetTimer(toastId: string) {
     const pendingLeave = leaveTimers.current.get(toastId)
@@ -329,7 +325,9 @@ export function ToastProvider({ children, style }: ToastProviderProps) {
     return id
   }
 
-  publishRef.current = publish
+  useEffect(function publishLatestToast() {
+    publishRef.current = publish
+  })
 
   const shelf: ToastShelf = {
     toasts,
@@ -440,9 +438,7 @@ export function ToastDescription({ children, style }: ToastTextProps) {
     return null
   }
 
-  return (
-    <ToastWords style={[looks.description, style]}>{children}</ToastWords>
-  )
+  return <ToastWords style={[looks.description, style]}>{children}</ToastWords>
 }
 
 interface ToastCloseProps {
@@ -455,13 +451,14 @@ export function ToastClose({ style }: ToastCloseProps) {
   const closeLook = [looks.closeButton, style]
 
   function handleClosePress() {
-    const isIdMissing = share.toastId == null
+    const toastId = share.toastId
+    const isIdMissing = toastId == null
 
     if (isIdMissing) {
       throw new Error('ToastClose must sit inside a Toast that has an id')
     }
 
-    shelf.dismiss(share.toastId)
+    shelf.dismiss(toastId)
   }
 
   return (
@@ -485,11 +482,7 @@ export function ToastAction({ children, onPress, style }: ToastActionProps) {
   const actionLook = [looks.action, style]
 
   return (
-    <Pressable
-      accessibilityRole="button"
-      onPress={onPress}
-      style={actionLook}
-    >
+    <Pressable accessibilityRole="button" onPress={onPress} style={actionLook}>
       <ToastWords style={looks.actionLabel}>{children}</ToastWords>
     </Pressable>
   )
@@ -544,11 +537,12 @@ export function Toaster({ style }: ToasterProps) {
 }
 
 export function toast(call: ToastCall): string {
-  const isProviderMissing = boundToast == null
+  const publishToast = boundToast
+  const isProviderMissing = publishToast == null
 
   if (isProviderMissing) {
     throw new Error('toast must be called inside ToastProvider')
   }
 
-  return boundToast(call)
+  return publishToast(call)
 }

@@ -1,7 +1,6 @@
+import copy from '@/copy/progress.json'
 import { ComponentPage } from '@/docs/component-page'
 import { ProgressPreview } from '@/pages/progress-preview'
-
-import copy from '@/copy/progress.json'
 
 export function ProgressPage() {
   return (

@@ -1,10 +1,10 @@
 import { Skeleton } from 'base-native/skeleton'
 import { theme } from 'base-native/theme'
 import {
+  type StyleProp,
   StyleSheet,
   Text,
   View,
-  type StyleProp,
   type ViewStyle,
 } from 'react-native'
 
