@@ -49,6 +49,7 @@
     "./calendar": "./src/calendar.tsx",
     "./chart": "./src/chart.tsx",
     "./carousel": "./src/carousel.tsx",
+    "./attachment": "./src/attachment.tsx",
     "./theme": "./src/theme.ts"
   },
   "peerDependencies": {
