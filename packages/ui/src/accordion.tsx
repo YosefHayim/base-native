@@ -424,6 +424,16 @@ interface AccordionContentProps {
   style?: StyleProp<ViewStyle>
 }
 
+function AccordionPanelBody({ children }: AccordionContentProps) {
+  const isStringChild = typeof children == 'string'
+
+  if (isStringChild) {
+    return <Text style={looks.panelText}>{children}</Text>
+  }
+
+  return children
+}
+
 export function AccordionContent({ children, style }: AccordionContentProps) {
   const accordionOpen = useAccordionOpen()
   const section = useAccordionSection()
@@ -437,7 +447,7 @@ export function AccordionContent({ children, style }: AccordionContentProps) {
 
   return (
     <View style={[looks.panel, style]}>
-      <Text style={looks.panelText}>{children}</Text>
+      <AccordionPanelBody>{children}</AccordionPanelBody>
     </View>
   )
 }
