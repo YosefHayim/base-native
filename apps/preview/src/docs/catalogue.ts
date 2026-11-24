@@ -90,6 +90,7 @@ export type CatalogueHref =
   | '/components/section-footer'
   | '/components/metric'
   | '/components/inline-cta'
+  | '/components/page-header'
 
 export interface CatalogueComingEntry {
   kind: 'coming'
@@ -230,4 +231,5 @@ export const catalogueEntries: CatalogueEntry[] = [
   createLiveCard('Section footer', '/components/section-footer'),
   createLiveCard('Metric', '/components/metric'),
   createLiveCard('Inline call to action', '/components/inline-cta'),
+  createLiveCard('Page header', '/components/page-header'),
 ]
