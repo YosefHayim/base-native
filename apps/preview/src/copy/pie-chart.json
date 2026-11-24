@@ -1,0 +1,10 @@
+{
+  "title": "Pie chart",
+  "description": "A whole split into slices. A pie is solid, a donut leaves a hole, a legend names the slices, and labels sit outside the ring.",
+  "designName": "Design",
+  "researchName": "Research",
+  "buildName": "Build",
+  "launchName": "Launch",
+  "pie": "Pie",
+  "donut": "Donut"
+}

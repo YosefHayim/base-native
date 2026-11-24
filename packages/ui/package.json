@@ -95,6 +95,7 @@
     "./inline-cta": "./src/inline-cta.tsx",
     "./page-header": "./src/page-header.tsx",
     "./progress-steps": "./src/progress-steps.tsx",
+    "./pie-chart": "./src/pie-chart.tsx",
     "./theme": "./src/theme.ts"
   },
   "peerDependencies": {
