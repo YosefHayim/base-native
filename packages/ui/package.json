@@ -55,6 +55,7 @@
     "./direction": "./src/direction.tsx",
     "./combobox": "./src/combobox.tsx",
     "./sidebar": "./src/sidebar.tsx",
+    "./sonner": "./src/sonner.tsx",
     "./theme": "./src/theme.ts"
   },
   "peerDependencies": {
