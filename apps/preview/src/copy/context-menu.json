@@ -1,0 +1,15 @@
+{
+  "title": "Context menu",
+  "description": "A menu that opens where you long-press.",
+  "rowLabel": "Long press this row",
+  "menuLabel": "Actions",
+  "firstAction": "Copy",
+  "secondAction": "Paste",
+  "checkboxLabel": "Show hidden files",
+  "deleteAction": "Delete",
+  "copyShortcut": "⌘C",
+  "moreAction": "More",
+  "shareAction": "Share",
+  "smallChoice": "Small",
+  "largeChoice": "Large"
+}
