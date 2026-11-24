@@ -51,6 +51,7 @@
     "./carousel": "./src/carousel.tsx",
     "./navigation-menu": "./src/navigation-menu.tsx",
     "./command": "./src/command.tsx",
+    "./menubar": "./src/menubar.tsx",
     "./theme": "./src/theme.ts"
   },
   "peerDependencies": {
