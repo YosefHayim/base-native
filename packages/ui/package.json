@@ -66,6 +66,7 @@
     "./sonner": "./src/sonner.tsx",
     "./trace": "./src/trace.tsx",
     "./toggle-group": "./src/toggle-group.tsx",
+    "./resizable": "./src/resizable.tsx",
     "./theme": "./src/theme.ts"
   },
   "peerDependencies": {
