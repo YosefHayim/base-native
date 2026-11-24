@@ -1,0 +1,350 @@
+import { createContext, useContext, type ReactNode } from 'react'
+import {
+  StyleSheet,
+  Text,
+  View,
+  type StyleProp,
+  type TextStyle,
+  type ViewStyle,
+} from 'react-native'
+
+import { theme } from './theme'
+
+type BubbleVariant =
+  | 'default'
+  | 'secondary'
+  | 'muted'
+  | 'tinted'
+  | 'outline'
+  | 'ghost'
+  | 'destructive'
+
+type BubbleAlign = 'start' | 'end'
+
+type BubbleSide = 'top' | 'bottom'
+
+// A View does not pass color down to its text.
+const sharedBubbleVariant = createContext<BubbleVariant>('default')
+
+const bubbleMaxWidth = '80%'
+const outlineBorderWidth = 1
+const reactionAboveMessage = 1
+
+// The reaction hangs three quarters of its own height past the bubble edge.
+const reactionHangOut = '75%'
+const reactionHangUp = '-75%'
+
+const looks = StyleSheet.create({
+  group: {
+    flexDirection: 'column',
+    alignSelf: 'stretch',
+    minWidth: 0,
+    gap: theme.actionGap,
+  },
+  bubble: {
+    flexDirection: 'column',
+    // A long message can shrink to the width cap.
+    minWidth: 0,
+  },
+  cappedWidth: {
+    maxWidth: bubbleMaxWidth,
+  },
+  fullWidth: {
+    alignSelf: 'stretch',
+  },
+  alignStart: {
+    alignSelf: 'flex-start',
+  },
+  alignEnd: {
+    alignSelf: 'flex-end',
+  },
+  content: {
+    overflow: 'hidden',
+    borderRadius: theme.radiusLarge,
+    padding: theme.fieldPaddingHorizontal,
+  },
+  message: {
+    flexShrink: 1,
+    fontSize: theme.labelSize,
+  },
+  defaultPlate: {
+    backgroundColor: theme.primary,
+  },
+  defaultLabel: {
+    color: theme.primaryForeground,
+  },
+  secondaryPlate: {
+    backgroundColor: theme.secondary,
+  },
+  secondaryLabel: {
+    color: theme.secondaryForeground,
+  },
+  mutedPlate: {
+    backgroundColor: theme.secondary,
+  },
+  mutedLabel: {
+    color: theme.foreground,
+  },
+  tintedPlate: {
+    backgroundColor: theme.accent,
+  },
+  tintedLabel: {
+    color: theme.foreground,
+  },
+  outlinePlate: {
+    backgroundColor: theme.background,
+    borderColor: theme.border,
+    borderWidth: outlineBorderWidth,
+  },
+  outlineLabel: {
+    color: theme.foreground,
+  },
+  ghostPlate: {
+    backgroundColor: theme.transparent,
+  },
+  ghostLabel: {
+    color: theme.foreground,
+  },
+  destructivePlate: {
+    backgroundColor: theme.secondary,
+  },
+  destructiveLabel: {
+    color: theme.destructive,
+  },
+  reactions: {
+    position: 'absolute',
+    zIndex: reactionAboveMessage,
+    flexDirection: 'row',
+    flexShrink: 0,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: theme.secondary,
+    borderRadius: theme.radiusLarge,
+    gap: theme.captionGap,
+    paddingHorizontal: theme.captionGap,
+    paddingVertical: theme.switchInset,
+  },
+  reactionsTop: {
+    top: 0,
+    transform: [{ translateY: reactionHangUp }],
+  },
+  reactionsBottom: {
+    bottom: 0,
+    transform: [{ translateY: reactionHangOut }],
+  },
+  reactionsStart: {
+    start: theme.fieldPaddingHorizontal,
+  },
+  reactionsEnd: {
+    end: theme.fieldPaddingHorizontal,
+  },
+  reactionLabel: {
+    color: theme.foreground,
+    fontSize: theme.labelSize,
+  },
+})
+
+interface BubbleLook {
+  plate:
+    | (typeof looks)['defaultPlate']
+    | (typeof looks)['secondaryPlate']
+    | (typeof looks)['mutedPlate']
+    | (typeof looks)['tintedPlate']
+    | (typeof looks)['outlinePlate']
+    | (typeof looks)['ghostPlate']
+    | (typeof looks)['destructivePlate']
+  label:
+    | (typeof looks)['defaultLabel']
+    | (typeof looks)['secondaryLabel']
+    | (typeof looks)['mutedLabel']
+    | (typeof looks)['tintedLabel']
+    | (typeof looks)['outlineLabel']
+    | (typeof looks)['ghostLabel']
+    | (typeof looks)['destructiveLabel']
+  width: (typeof looks)['cappedWidth'] | (typeof looks)['fullWidth']
+}
+
+function pickBubbleLook(variant: BubbleVariant): BubbleLook {
+  switch (variant) {
+    case 'default':
+      return {
+        plate: looks.defaultPlate,
+        label: looks.defaultLabel,
+        width: looks.cappedWidth,
+      }
+
+    case 'secondary':
+      return {
+        plate: looks.secondaryPlate,
+        label: looks.secondaryLabel,
+        width: looks.cappedWidth,
+      }
+
+    case 'muted':
+      return {
+        plate: looks.mutedPlate,
+        label: looks.mutedLabel,
+        width: looks.cappedWidth,
+      }
+
+    case 'tinted':
+      return {
+        plate: looks.tintedPlate,
+        label: looks.tintedLabel,
+        width: looks.cappedWidth,
+      }
+
+    case 'outline':
+      return {
+        plate: looks.outlinePlate,
+        label: looks.outlineLabel,
+        width: looks.cappedWidth,
+      }
+
+    case 'ghost':
+      return {
+        plate: looks.ghostPlate,
+        label: looks.ghostLabel,
+        width: looks.fullWidth,
+      }
+
+    case 'destructive':
+      return {
+        plate: looks.destructivePlate,
+        label: looks.destructiveLabel,
+        width: looks.cappedWidth,
+      }
+  }
+}
+
+type BubbleAlignLook =
+  | (typeof looks)['alignStart']
+  | (typeof looks)['alignEnd']
+
+function pickBubbleAlign(align: BubbleAlign): BubbleAlignLook {
+  switch (align) {
+    case 'start':
+      return looks.alignStart
+
+    case 'end':
+      return looks.alignEnd
+  }
+}
+
+type BubbleSideLook =
+  | (typeof looks)['reactionsTop']
+  | (typeof looks)['reactionsBottom']
+
+function pickReactionsSide(side: BubbleSide): BubbleSideLook {
+  switch (side) {
+    case 'top':
+      return looks.reactionsTop
+
+    case 'bottom':
+      return looks.reactionsBottom
+  }
+}
+
+type BubbleReactionsAlignLook =
+  | (typeof looks)['reactionsStart']
+  | (typeof looks)['reactionsEnd']
+
+function pickReactionsAlign(align: BubbleAlign): BubbleReactionsAlignLook {
+  switch (align) {
+    case 'start':
+      return looks.reactionsStart
+
+    case 'end':
+      return looks.reactionsEnd
+  }
+}
+
+interface BubbleTextProps {
+  children: ReactNode
+  labelLook: StyleProp<TextStyle>
+}
+
+function BubbleText({ children, labelLook }: BubbleTextProps) {
+  const isStringChild = typeof children == 'string'
+
+  if (isStringChild) {
+    return <Text style={labelLook}>{children}</Text>
+  }
+
+  return children
+}
+
+interface BubbleGroupProps {
+  children: ReactNode
+  style?: StyleProp<ViewStyle>
+}
+
+export function BubbleGroup({ children, style }: BubbleGroupProps) {
+  return <View style={[looks.group, style]}>{children}</View>
+}
+
+interface BubbleProps {
+  children: ReactNode
+  variant?: BubbleVariant
+  align?: BubbleAlign
+  style?: StyleProp<ViewStyle>
+}
+
+export function Bubble({
+  children,
+  variant = 'default',
+  align = 'start',
+  style,
+}: BubbleProps) {
+  const chosenLook = pickBubbleLook(variant)
+  const chosenAlign = pickBubbleAlign(align)
+  const bubbleLook = [looks.bubble, chosenAlign, chosenLook.width, style]
+
+  return (
+    <sharedBubbleVariant.Provider value={variant}>
+      <View style={bubbleLook}>{children}</View>
+    </sharedBubbleVariant.Provider>
+  )
+}
+
+interface BubbleContentProps {
+  children: ReactNode
+  style?: StyleProp<ViewStyle>
+}
+
+export function BubbleContent({ children, style }: BubbleContentProps) {
+  const variant = useContext(sharedBubbleVariant)
+  const chosenLook = pickBubbleLook(variant)
+  const contentLook = [looks.content, chosenLook.plate, style]
+  const messageLook = [looks.message, chosenLook.label]
+
+  return (
+    <View style={contentLook}>
+      <BubbleText labelLook={messageLook}>{children}</BubbleText>
+    </View>
+  )
+}
+
+interface BubbleReactionsProps {
+  children: ReactNode
+  side?: BubbleSide
+  align?: BubbleAlign
+  style?: StyleProp<ViewStyle>
+}
+
+export function BubbleReactions({
+  children,
+  side = 'bottom',
+  align = 'end',
+  style,
+}: BubbleReactionsProps) {
+  const sideLook = pickReactionsSide(side)
+  const alignLook = pickReactionsAlign(align)
+  const reactionsLook = [looks.reactions, sideLook, alignLook, style]
+
+  return (
+    <View style={reactionsLook}>
+      <BubbleText labelLook={looks.reactionLabel}>{children}</BubbleText>
+    </View>
+  )
+}

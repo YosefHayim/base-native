@@ -1,0 +1,13 @@
+{
+  "title": "Code block",
+  "description": "A column of code with a title, a copy button, numbered lines, and a footer.",
+  "blockTitle": "Install",
+  "copyWord": "Copy",
+  "lineOne": "pnpm add base-native",
+  "lineTwo": "pnpm dev",
+  "lineThree": "open the gallery",
+  "lineAdded": "pnpm test",
+  "lineRemoved": "npm install",
+  "sampleCode": "pnpm add base-native\npnpm dev\nopen the gallery",
+  "footer": "Shell"
+}
