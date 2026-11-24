@@ -103,6 +103,7 @@
     "./settings-01": "./src/settings-01.tsx",
     "./informational-01": "./src/informational-01.tsx",
     "./informational-02": "./src/informational-02.tsx",
+    "./sign-up": "./src/sign-up.tsx",
     "./theme": "./src/theme.ts"
   },
   "peerDependencies": {
