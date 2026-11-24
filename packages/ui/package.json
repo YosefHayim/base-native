@@ -45,6 +45,10 @@
     "./input-otp": "./src/input-otp.tsx",
     "./scroll-area": "./src/scroll-area.tsx",
     "./field": "./src/field.tsx",
+    "./input-group": "./src/input-group.tsx",
+    "./calendar": "./src/calendar.tsx",
+    "./chart": "./src/chart.tsx",
+    "./carousel": "./src/carousel.tsx",
     "./navigation-menu": "./src/navigation-menu.tsx",
     "./theme": "./src/theme.ts"
   },
