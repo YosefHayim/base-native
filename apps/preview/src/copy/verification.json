@@ -1,0 +1,14 @@
+{
+  "title": "Verification",
+  "description": "Three screens for a code sent by email: the notice, the digits, and the verified screen.",
+  "checkHeading": "The code is in your mail",
+  "sentLine": "A six-digit code was sent to mira@harbor.example.",
+  "resend": "Send the code again",
+  "codeHeading": "Type the six digits",
+  "code": "482913",
+  "verify": "Verify the code",
+  "confirmedLine": "Verified. This address can sign in.",
+  "successHeading": "You are verified",
+  "verifiedLine": "This address is verified and the desk is open.",
+  "continueLabel": "Continue"
+}

@@ -102,6 +102,7 @@ export type CatalogueHref =
   | '/components/informational-02'
   | '/components/sign-up'
   | '/components/log-in'
+  | '/components/verification'
 
 export interface CatalogueComingEntry {
   kind: 'coming'
@@ -254,4 +255,5 @@ export const catalogueEntries: CatalogueEntry[] = [
   createLiveCard('Informational pages', '/components/informational-02'),
   createLiveCard('Sign up', '/components/sign-up'),
   createLiveCard('Log in', '/components/log-in'),
+  createLiveCard('Verification', '/components/verification'),
 ]
