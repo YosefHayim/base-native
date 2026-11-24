@@ -1,0 +1,5 @@
+{
+  "title": "Input OTP",
+  "description": "A one-time code field split into slots.",
+  "fieldLabel": "One-time code"
+}

@@ -32,6 +32,7 @@
     "./toggle": "./src/toggle.tsx",
     "./drawer": "./src/drawer.tsx",
     "./alert-dialog": "./src/alert-dialog.tsx",
+    "./input-otp": "./src/input-otp.tsx",
     "./theme": "./src/theme.ts"
   },
   "peerDependencies": {
