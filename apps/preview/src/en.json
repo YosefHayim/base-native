@@ -14,7 +14,48 @@
   "switchLink": "Switch",
   "dialogLink": "Dialog",
   "introductionTitle": "base-native",
-  "introductionBody": "StyleSheet controls with the shadcn light theme. Pick one in the sidebar. It opens here, on this page.",
+  "introductionBody": "StyleSheet controls you can switch between light and dark. Pick one in the sidebar. It opens here, on this page.",
+  "referenceInstall": "Installation",
+  "referenceCode": "Code",
+  "referenceApi": "API",
+  "referenceManual": "Or import it from the package.",
+  "themeLight": "Light theme",
+  "themeDark": "Dark theme",
+  "buttonInstallCommand": "npx base-native add button",
+  "buttonManualImport": "import { Button } from 'base-native/button'",
+  "buttonCodeSample": "import { Button } from 'base-native/button'\n\nexport function SaveBar() {\n  return <Button label=\"Save\" onPress={saveOrder} />\n}",
+  "buttonApi": [
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "Words on the button. Required."
+    },
+    {
+      "name": "onPress",
+      "kind": "() => void",
+      "notes": "Called when the button is pressed."
+    },
+    {
+      "name": "variant",
+      "kind": "primary | destructive | outline | secondary | ghost | link",
+      "notes": "Default primary."
+    },
+    {
+      "name": "size",
+      "kind": "medium | extraSmall | small | large | icon | iconExtraSmall | iconSmall | iconLarge",
+      "notes": "Default medium. Icon sizes are square."
+    },
+    {
+      "name": "isDisabled",
+      "kind": "boolean",
+      "notes": "Default false."
+    },
+    {
+      "name": "entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when the button mounts."
+    }
+  ],
   "introductionFrame": "The control sits in the canvas under the title. A screen sits in a phone frame. Nothing is published.",
   "componentsTitle": "Components",
   "componentsBody": "Every control is one card. Each card opens that control.",

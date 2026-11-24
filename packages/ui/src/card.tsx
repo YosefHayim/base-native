@@ -8,6 +8,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 
+import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
 // The corner action is out of flow, so the title and description keep this much clear.
@@ -16,6 +17,9 @@ const ACTION_SLOT_WIDTH = 64
 const cardBorderWidth = 1
 
 const looks = StyleSheet.create({
+  fill: {
+    width: '100%',
+  },
   card: {
     flexDirection: 'column',
     gap: theme.dialogGap,
@@ -55,10 +59,15 @@ const looks = StyleSheet.create({
 interface CardProps {
   children: ReactNode
   style?: StyleProp<ViewStyle>
+  entrance?: EntrancePreset
 }
 
-export function Card({ children, style }: CardProps) {
-  return <View style={[looks.card, style]}>{children}</View>
+export function Card({ children, style, entrance = 'rise' }: CardProps) {
+  return (
+    <Entrance preset={entrance} style={looks.fill}>
+      <View style={[looks.card, style]}>{children}</View>
+    </Entrance>
+  )
 }
 
 interface CardHeaderProps {

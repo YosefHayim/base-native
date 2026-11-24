@@ -2,6 +2,7 @@ import { type ReactElement, useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 
 import { Button } from './button'
+import { Entrance, type EntrancePreset } from './entrance'
 import { HeaderNavigation } from './header-navigation'
 import { SocialButton, type SocialPlatform } from './social-button'
 import { type FieldKind, TextField } from './text-field'
@@ -64,6 +65,7 @@ interface SignUpWords {
 interface SignUpProps {
   layout: SignUpLayout
   words: SignUpWords
+  entrance?: EntrancePreset
 }
 
 interface SignUpActions {
@@ -767,7 +769,7 @@ function readSignUpLayout(signUp: SignUpView): ReactElement {
   }
 }
 
-export function SignUp({ layout, words }: SignUpProps) {
+export function SignUp({ layout, words, entrance = 'rise' }: SignUpProps) {
   const [typedName, setTypedName] = useState('')
   const [typedEmail, setTypedEmail] = useState('')
   const [typedPassword, setTypedPassword] = useState('')
@@ -829,5 +831,5 @@ export function SignUp({ layout, words }: SignUpProps) {
     words,
   }
 
-  return readSignUpLayout(signUp)
+  return <Entrance preset={entrance}>{readSignUpLayout(signUp)}</Entrance>
 }

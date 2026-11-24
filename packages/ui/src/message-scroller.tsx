@@ -21,6 +21,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 
+import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
 // The last scroll event often stops a few pixels short of the inner height.
@@ -67,6 +68,7 @@ interface MessageScrollerProviderProps {
 interface MessageScrollerProps {
   children: ReactNode
   style?: StyleProp<ViewStyle>
+  entrance?: EntrancePreset
 }
 
 interface MessageScrollerViewportProps {
@@ -517,8 +519,16 @@ export function MessageScrollerProvider({
   )
 }
 
-export function MessageScroller({ children, style }: MessageScrollerProps) {
-  return <View style={[looks.scroller, style]}>{children}</View>
+export function MessageScroller({
+  children,
+  style,
+  entrance = 'rise',
+}: MessageScrollerProps) {
+  return (
+    <Entrance preset={entrance}>
+      <View style={[looks.scroller, style]}>{children}</View>
+    </Entrance>
+  )
 }
 
 export function MessageScrollerViewport({

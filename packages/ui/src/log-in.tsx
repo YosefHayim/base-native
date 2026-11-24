@@ -2,6 +2,7 @@ import { type ReactElement, useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 
 import { Button } from './button'
+import { Entrance, type EntrancePreset } from './entrance'
 import { HeaderNavigation } from './header-navigation'
 import { SocialButton, type SocialPlatform } from './social-button'
 import { TextField } from './text-field'
@@ -123,6 +124,7 @@ interface LogInProps {
   secondaryAction: string
   socialChoices: readonly LogInSocialChoice[]
   submitLabel: string
+  entrance?: EntrancePreset
 }
 
 interface LogInScreenProps {
@@ -288,17 +290,35 @@ function LogInIllustrationPage({ screen }: LogInScreenProps) {
 }
 
 export function LogIn(screen: LogInProps): ReactElement {
+  const entrance = screen.entrance ?? 'rise'
+
   switch (screen.layout) {
     case 'header':
-      return <LogInHeaderPage screen={screen} />
+      return (
+        <Entrance preset={entrance} style={looks.frame}>
+          <LogInHeaderPage screen={screen} />
+        </Entrance>
+      )
 
     case 'card':
-      return <LogInCardPage screen={screen} />
+      return (
+        <Entrance preset={entrance} style={looks.frame}>
+          <LogInCardPage screen={screen} />
+        </Entrance>
+      )
 
     case 'socialLeading':
-      return <LogInSocialPage screen={screen} />
+      return (
+        <Entrance preset={entrance} style={looks.frame}>
+          <LogInSocialPage screen={screen} />
+        </Entrance>
+      )
 
     case 'illustration':
-      return <LogInIllustrationPage screen={screen} />
+      return (
+        <Entrance preset={entrance} style={looks.frame}>
+          <LogInIllustrationPage screen={screen} />
+        </Entrance>
+      )
   }
 }

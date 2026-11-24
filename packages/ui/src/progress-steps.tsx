@@ -8,6 +8,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 
+import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
 const connectorThickness = 2
@@ -35,6 +36,7 @@ interface ProgressStepsProps {
   startingId: string
   steps: readonly ProgressStep[]
   style?: StyleProp<ViewStyle>
+  entrance?: EntrancePreset
 }
 
 interface StepPlace {
@@ -620,6 +622,7 @@ export function ProgressSteps({
   startingId,
   steps,
   style,
+  entrance = 'rise',
 }: ProgressStepsProps) {
   const [currentId, setCurrentId] = useState(startingId)
 
@@ -631,16 +634,18 @@ export function ProgressSteps({
   const currentStep = readStepAt(steps, currentIndex)
 
   return (
-    <View style={[looks.frame, style]}>
-      <CurrentReadout currentLead={currentLead} currentStep={currentStep} />
+    <Entrance preset={entrance} style={[looks.frame, style]}>
+      <View style={[looks.frame, style]}>
+        <CurrentReadout currentLead={currentLead} currentStep={currentStep} />
 
-      <ProgressTrack
-        completeMark={completeMark}
-        currentIndex={currentIndex}
-        layout={layout}
-        onChoose={chooseStep}
-        steps={steps}
-      />
-    </View>
+        <ProgressTrack
+          completeMark={completeMark}
+          currentIndex={currentIndex}
+          layout={layout}
+          onChoose={chooseStep}
+          steps={steps}
+        />
+      </View>
+    </Entrance>
   )
 }

@@ -8,6 +8,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 
+import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
 const linkBorderWidth = 1
@@ -312,17 +313,24 @@ function PaginationControl({
 interface PaginationProps {
   children: ReactNode
   style?: StyleProp<ViewStyle>
+  entrance?: EntrancePreset
 }
 
-export function Pagination({ children, style }: PaginationProps) {
+export function Pagination({
+  children,
+  style,
+  entrance = 'rise',
+}: PaginationProps) {
   return (
-    <View
-      accessibilityLabel="pagination"
-      role="navigation"
-      style={[looks.pagination, style]}
-    >
-      {children}
-    </View>
+    <Entrance preset={entrance} style={[looks.pagination, style]}>
+      <View
+        accessibilityLabel="pagination"
+        role="navigation"
+        style={[looks.pagination, style]}
+      >
+        {children}
+      </View>
+    </Entrance>
   )
 }
 

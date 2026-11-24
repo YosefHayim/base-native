@@ -15,6 +15,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from './dropdown-menu'
+import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
 const headerBorderWidth = 1
@@ -41,6 +42,7 @@ interface CardHeaderProps {
   style?: StyleProp<ViewStyle>
   supporting: string
   title: string
+  entrance?: EntrancePreset
 }
 
 interface HeaderButton {
@@ -50,6 +52,9 @@ interface HeaderButton {
 }
 
 const looks = StyleSheet.create({
+  fill: {
+    width: '100%',
+  },
   header: {
     alignSelf: 'stretch',
     flexDirection: 'row',
@@ -149,6 +154,7 @@ export function CardHeader({
   style,
   supporting,
   title,
+  entrance = 'rise',
 }: CardHeaderProps) {
   const shownPicture = showPicture(picture)
 
@@ -166,33 +172,35 @@ export function CardHeader({
   ]
 
   return (
-    <View style={[looks.header, style]}>
-      <View style={looks.identity}>
-        {shownPicture}
+    <Entrance preset={entrance} style={looks.fill}>
+      <View style={[looks.header, style]}>
+        <View style={looks.identity}>
+          {shownPicture}
 
-        <View style={looks.copyBlock}>
-          <View style={looks.titleRow}>
-            <Text style={looks.title}>{title}</Text>
-            <Badge variant="secondary">{badgeLabel}</Badge>
+          <View style={looks.copyBlock}>
+            <View style={looks.titleRow}>
+              <Text style={looks.title}>{title}</Text>
+              <Badge variant="secondary">{badgeLabel}</Badge>
+            </View>
+
+            <Text style={looks.supporting}>{supporting}</Text>
           </View>
+        </View>
 
-          <Text style={looks.supporting}>{supporting}</Text>
+        <View style={looks.actions}>
+          {headerButtons.map(showHeaderButton)}
+
+          <DropdownMenu>
+            <DropdownMenuTrigger style={looks.overflow}>
+              <Text style={looks.overflowLabel}>{overflowLabel}</Text>
+            </DropdownMenuTrigger>
+
+            <DropdownMenuContent>
+              {menuActions.map(showMenuAction)}
+            </DropdownMenuContent>
+          </DropdownMenu>
         </View>
       </View>
-
-      <View style={looks.actions}>
-        {headerButtons.map(showHeaderButton)}
-
-        <DropdownMenu>
-          <DropdownMenuTrigger style={looks.overflow}>
-            <Text style={looks.overflowLabel}>{overflowLabel}</Text>
-          </DropdownMenuTrigger>
-
-          <DropdownMenuContent>
-            {menuActions.map(showMenuAction)}
-          </DropdownMenuContent>
-        </DropdownMenu>
-      </View>
-    </View>
+    </Entrance>
   )
 }

@@ -8,6 +8,8 @@ import {
   Text,
   type ViewStyle,
 } from 'react-native'
+
+import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
 export function pickTogglePressed(
@@ -149,6 +151,7 @@ interface ToggleProps {
   disabled?: boolean
   children: ReactNode
   style?: StyleProp<ViewStyle>
+  entrance?: EntrancePreset
 }
 
 export function Toggle({
@@ -160,6 +163,7 @@ export function Toggle({
   disabled = false,
   children,
   style,
+  entrance = 'rise',
 }: ToggleProps) {
   const [storedPressed, setStoredPressed] = useState(defaultPressed)
   const pressedOrNull = pressed ?? null
@@ -222,20 +226,26 @@ export function Toggle({
   }
 
   const chosenStyle = pickChosenStyle()
+  const entranceSize = {
+    height: sizeLook.height,
+    minWidth: sizeLook.minWidth,
+  }
 
   return (
-    <Pressable
-      accessibilityRole="togglebutton"
-      accessibilityState={{ disabled, selected: shownPressed }}
-      disabled={disabled}
-      onPress={handlePress}
-      style={chosenStyle}
-    >
-      <Animated.View
-        pointerEvents="none"
-        style={[looks.fill, { opacity: fill }]}
-      />
-      <ToggleLabel>{children}</ToggleLabel>
-    </Pressable>
+    <Entrance preset={entrance} style={entranceSize}>
+      <Pressable
+        accessibilityRole="togglebutton"
+        accessibilityState={{ disabled, selected: shownPressed }}
+        disabled={disabled}
+        onPress={handlePress}
+        style={chosenStyle}
+      >
+        <Animated.View
+          pointerEvents="none"
+          style={[looks.fill, { opacity: fill }]}
+        />
+        <ToggleLabel>{children}</ToggleLabel>
+      </Pressable>
+    </Entrance>
   )
 }

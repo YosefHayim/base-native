@@ -7,6 +7,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 
+import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
 const MARKER_RULE_THICKNESS = 1
@@ -17,6 +18,7 @@ interface MarkerProps {
   children: ReactNode
   variant?: MarkerVariant
   style?: StyleProp<ViewStyle>
+  entrance?: EntrancePreset
 }
 
 interface MarkerIconProps {
@@ -86,29 +88,36 @@ export function Marker({
   children,
   variant = 'default',
   style,
+  entrance = 'rise',
 }: MarkerProps): ReactElement {
   switch (variant) {
     case 'default':
       return (
-        <View style={[looks.row, style]}>
-          <MarkerChild>{children}</MarkerChild>
-        </View>
+        <Entrance preset={entrance} style={looks.row}>
+          <View style={[looks.row, style]}>
+            <MarkerChild>{children}</MarkerChild>
+          </View>
+        </Entrance>
       )
 
     case 'separator':
       return (
-        <View style={[looks.row, style]}>
-          <MarkerRule />
-          <MarkerChild>{children}</MarkerChild>
-          <MarkerRule />
-        </View>
+        <Entrance preset={entrance} style={looks.row}>
+          <View style={[looks.row, style]}>
+            <MarkerRule />
+            <MarkerChild>{children}</MarkerChild>
+            <MarkerRule />
+          </View>
+        </Entrance>
       )
 
     case 'border':
       return (
-        <View style={[looks.row, looks.border, style]}>
-          <MarkerChild>{children}</MarkerChild>
-        </View>
+        <Entrance preset={entrance} style={looks.row}>
+          <View style={[looks.row, looks.border, style]}>
+            <MarkerChild>{children}</MarkerChild>
+          </View>
+        </Entrance>
       )
   }
 }

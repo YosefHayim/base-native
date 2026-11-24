@@ -5,7 +5,7 @@ import {
   AccordionTrigger,
 } from 'base-native/accordion'
 import { theme } from 'base-native/theme'
-import { StyleSheet } from 'react-native'
+import { StyleSheet, Text, View } from 'react-native'
 
 import copy from '@/copy/accordion.json'
 
@@ -52,21 +52,44 @@ function showAccordionSection(section: AccordionSectionCopy) {
   )
 }
 
+const previewMaxWidth = 560
+
 export function AccordionPreview() {
   return (
-    <Accordion
-      collapsible
-      defaultValue={copy.firstSectionKey}
-      style={looks.accordion}
-      type="single"
-    >
-      {ACCORDION_SECTIONS.map(showAccordionSection)}
-    </Accordion>
+    <View style={looks.stack}>
+      <Accordion
+        collapsible
+        defaultValue={copy.firstSectionKey}
+        style={looks.accordion}
+        type="single"
+      >
+        {ACCORDION_SECTIONS.map(showAccordionSection)}
+      </Accordion>
+
+      <Text style={looks.caption}>{copy.severalOpen}</Text>
+
+      <Accordion
+        defaultValue={[copy.firstSectionKey, copy.secondSectionKey]}
+        style={looks.accordion}
+        type="multiple"
+      >
+        {ACCORDION_SECTIONS.map(showAccordionSection)}
+      </Accordion>
+    </View>
   )
 }
 
 const looks = StyleSheet.create({
+  stack: {
+    width: '100%',
+    maxWidth: previewMaxWidth,
+    gap: theme.dialogGap,
+  },
   accordion: {
-    maxWidth: theme.dialogMaxWidth,
+    width: '100%',
+  },
+  caption: {
+    color: theme.mutedForeground,
+    fontSize: theme.labelSize,
   },
 })

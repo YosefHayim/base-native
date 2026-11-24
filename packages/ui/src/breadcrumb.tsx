@@ -9,6 +9,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 
+import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
 type BreadcrumbDivider = 'chevron' | 'slash'
@@ -94,6 +95,7 @@ interface BreadcrumbProps {
   style?: StyleProp<ViewStyle>
   divider?: BreadcrumbDivider
   look?: BreadcrumbLook
+  entrance?: EntrancePreset
 }
 
 export function Breadcrumb({
@@ -101,6 +103,7 @@ export function Breadcrumb({
   style,
   divider = 'chevron',
   look = 'text',
+  entrance = 'rise',
 }: BreadcrumbProps) {
   const share: BreadcrumbShare = { divider, look }
   const trailLook = pickTrailLook(look, style)
@@ -109,18 +112,22 @@ export function Breadcrumb({
 
   if (isTrailLookMissing) {
     return (
-      <sharedBreadcrumb.Provider value={share}>
-        <View accessibilityLabel="breadcrumb">{children}</View>
-      </sharedBreadcrumb.Provider>
+      <Entrance preset={entrance}>
+        <sharedBreadcrumb.Provider value={share}>
+          <View accessibilityLabel="breadcrumb">{children}</View>
+        </sharedBreadcrumb.Provider>
+      </Entrance>
     )
   }
 
   return (
-    <sharedBreadcrumb.Provider value={share}>
-      <View accessibilityLabel="breadcrumb" style={trailLook}>
-        {children}
-      </View>
-    </sharedBreadcrumb.Provider>
+    <Entrance preset={entrance}>
+      <sharedBreadcrumb.Provider value={share}>
+        <View accessibilityLabel="breadcrumb" style={trailLook}>
+          {children}
+        </View>
+      </sharedBreadcrumb.Provider>
+    </Entrance>
   )
 }
 

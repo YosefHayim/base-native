@@ -8,6 +8,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 
+import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
 export function isRadioSelected(
@@ -159,6 +160,7 @@ interface RadioGroupProps {
   orientation?: RadioGroupOrientation
   children: ReactNode
   style?: StyleProp<ViewStyle>
+  entrance?: EntrancePreset
 }
 
 export function RadioGroup({
@@ -169,6 +171,7 @@ export function RadioGroup({
   orientation = 'vertical',
   children,
   style,
+  entrance = 'rise',
 }: RadioGroupProps) {
   const [storedChoice, setStoredChoice] = useState(defaultValue ?? null)
   const selectedChoice = controlledChoice ?? storedChoice
@@ -198,14 +201,16 @@ export function RadioGroup({
   const chosenGroupLook = pickGroupDirection(orientation)
 
   return (
-    <RadioGroupSelectionSlot.Provider value={selection}>
-      <View
-        accessibilityRole="radiogroup"
-        style={[looks.group, chosenGroupLook, style]}
-      >
-        {children}
-      </View>
-    </RadioGroupSelectionSlot.Provider>
+    <Entrance preset={entrance}>
+      <RadioGroupSelectionSlot.Provider value={selection}>
+        <View
+          accessibilityRole="radiogroup"
+          style={[looks.group, chosenGroupLook, style]}
+        >
+          {children}
+        </View>
+      </RadioGroupSelectionSlot.Provider>
+    </Entrance>
   )
 }
 

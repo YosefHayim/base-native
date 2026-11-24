@@ -8,6 +8,7 @@ import {
 } from 'react-native'
 
 import { Button } from './button'
+import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
 const messageBorderWidth = 1
@@ -94,6 +95,7 @@ interface EmailWords {
   greeting: string
   line: string
   style?: StyleProp<ViewStyle>
+  entrance?: EntrancePreset
 }
 
 interface EmailWelcomeProps extends EmailWords {
@@ -320,7 +322,12 @@ function pickEmailFace(letter: EmailTemplateProps): ReactElement {
 }
 
 export function EmailTemplate(letter: EmailTemplateProps) {
+  const entrance = letter.entrance ?? 'rise'
   const face = pickEmailFace(letter)
 
-  return <View style={[looks.message, letter.style]}>{face}</View>
+  return (
+    <Entrance preset={entrance} style={[looks.message, letter.style]}>
+      <View style={[looks.message, letter.style]}>{face}</View>
+    </Entrance>
+  )
 }

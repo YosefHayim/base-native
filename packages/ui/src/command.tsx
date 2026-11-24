@@ -19,6 +19,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 
+import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
 const HAIRLINE_WIDTH = 1
@@ -405,9 +406,15 @@ interface CommandProps {
   children: ReactNode
   startingQuery?: string
   style?: StyleProp<ViewStyle>
+  entrance?: EntrancePreset
 }
 
-export function Command({ children, startingQuery = '', style }: CommandProps) {
+export function Command({
+  children,
+  startingQuery = '',
+  style,
+  entrance = 'rise',
+}: CommandProps) {
   const [query, setQuery] = useState(startingQuery)
   const [notedCommands, setNotedCommands] = useState<readonly NotedCommand[]>(
     [],
@@ -429,10 +436,14 @@ export function Command({ children, startingQuery = '', style }: CommandProps) {
     writeQuery: writers.writeQuery,
   }
 
+  const commandStyle = [looks.command, style]
+
   return (
-    <sharedCommand.Provider value={shared}>
-      <View style={[looks.command, style]}>{children}</View>
-    </sharedCommand.Provider>
+    <Entrance preset={entrance} style={commandStyle}>
+      <sharedCommand.Provider value={shared}>
+        <View style={commandStyle}>{children}</View>
+      </sharedCommand.Provider>
+    </Entrance>
   )
 }
 

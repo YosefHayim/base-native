@@ -20,6 +20,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 
+import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
 const ENTRANCE_MILLISECONDS = 200
@@ -475,6 +476,7 @@ interface HoverCardProps {
   closeDelay?: number
   children: ReactNode
   style?: StyleProp<ViewStyle>
+  entrance?: EntrancePreset
 }
 
 const openDelayMilliseconds = 700
@@ -488,6 +490,7 @@ export function HoverCard({
   closeDelay = closeDelayMilliseconds,
   children,
   style,
+  entrance = 'rise',
 }: HoverCardProps) {
   const [storedOpen, setStoredOpen] = useState(defaultOpen)
   const [triggerFrame, setTriggerFrame] = useState<WindowFrame | null>(null)
@@ -630,20 +633,24 @@ export function HoverCard({
     triggerFrame,
   }
 
+  const rootStyle = [looks.root, style]
+
   return (
-    <sharedHoverCard.Provider value={hoverCardShared}>
-      <sharedHoverCardTrigger.Provider value={triggerRef}>
-        <View
-          // Android drops a layout-only box, so measureInWindow can miss it.
-          collapsable={false}
-          onLayout={handleRootLayoutEvent}
-          ref={rootRef}
-          style={[looks.root, style]}
-        >
-          {children}
-        </View>
-      </sharedHoverCardTrigger.Provider>
-    </sharedHoverCard.Provider>
+    <Entrance preset={entrance} style={rootStyle}>
+      <sharedHoverCard.Provider value={hoverCardShared}>
+        <sharedHoverCardTrigger.Provider value={triggerRef}>
+          <View
+            // Android drops a layout-only box, so measureInWindow can miss it.
+            collapsable={false}
+            onLayout={handleRootLayoutEvent}
+            ref={rootRef}
+            style={rootStyle}
+          >
+            {children}
+          </View>
+        </sharedHoverCardTrigger.Provider>
+      </sharedHoverCard.Provider>
+    </Entrance>
   )
 }
 

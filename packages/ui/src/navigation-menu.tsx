@@ -16,6 +16,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 
+import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
 const panelBorderWidth = 1
@@ -125,6 +126,7 @@ interface NavigationMenuProps {
   children: ReactNode
   viewport?: boolean
   style?: StyleProp<ViewStyle>
+  entrance?: EntrancePreset
 }
 
 interface NavigationMenuListProps {
@@ -329,6 +331,7 @@ export function NavigationMenu({
   children,
   viewport = true,
   style,
+  entrance = 'rise',
 }: NavigationMenuProps) {
   const [openName, setOpenName] = useState<string | null>(null)
   const [panels, setPanels] = useState(EMPTY_PANELS)
@@ -402,19 +405,23 @@ export function NavigationMenu({
 
   if (isSharedPanel) {
     return (
-      <sharedNavigationMenu.Provider value={sharedMenu}>
-        <View style={[looks.root, style]}>
-          {children}
-          <NavigationMenuViewport />
-        </View>
-      </sharedNavigationMenu.Provider>
+      <Entrance preset={entrance}>
+        <sharedNavigationMenu.Provider value={sharedMenu}>
+          <View style={[looks.root, style]}>
+            {children}
+            <NavigationMenuViewport />
+          </View>
+        </sharedNavigationMenu.Provider>
+      </Entrance>
     )
   }
 
   return (
-    <sharedNavigationMenu.Provider value={sharedMenu}>
-      <View style={[looks.root, style]}>{children}</View>
-    </sharedNavigationMenu.Provider>
+    <Entrance preset={entrance}>
+      <sharedNavigationMenu.Provider value={sharedMenu}>
+        <View style={[looks.root, style]}>{children}</View>
+      </sharedNavigationMenu.Provider>
+    </Entrance>
   )
 }
 

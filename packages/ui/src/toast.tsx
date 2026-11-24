@@ -17,6 +17,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 
+import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
 const ENTRANCE_MILLISECONDS = 200
@@ -761,26 +762,12 @@ function showNotice(notice: ToastNotice) {
   return <ToastCard key={notice.id} notice={notice} />
 }
 
-interface ToastStackProps {
-  notices: readonly ToastNotice[]
-  style: StyleProp<ViewStyle> | undefined
-}
-
-function ToastStack({ notices, style }: ToastStackProps) {
-  const isStyleMissing = style == null
-
-  if (isStyleMissing) {
-    return <ToastViewport>{notices.map(showNotice)}</ToastViewport>
-  }
-
-  return <ToastViewport style={style}>{notices.map(showNotice)}</ToastViewport>
-}
-
 interface ToasterProps {
   style?: StyleProp<ViewStyle>
+  entrance?: EntrancePreset
 }
 
-export function Toaster({ style }: ToasterProps) {
+export function Toaster({ style, entrance = 'rise' }: ToasterProps) {
   const shelf = useToast()
   const isShelfEmpty = shelf.toasts.length == 0
 
@@ -788,7 +775,13 @@ export function Toaster({ style }: ToasterProps) {
     return null
   }
 
-  return <ToastStack notices={shelf.toasts} style={style} />
+  const viewportLook = [looks.viewport, style]
+
+  return (
+    <Entrance pointerEvents="box-none" preset={entrance} style={viewportLook}>
+      {shelf.toasts.map(showNotice)}
+    </Entrance>
+  )
 }
 
 export function toast(call: ToastCall): string {

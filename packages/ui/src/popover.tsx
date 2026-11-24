@@ -20,6 +20,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 
+import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
 const ENTRANCE_MILLISECONDS = 200
@@ -299,6 +300,7 @@ interface PopoverProps {
   onOpenChange?: (open: boolean) => void
   children: ReactNode
   style?: StyleProp<ViewStyle>
+  entrance?: EntrancePreset
 }
 
 export function Popover({
@@ -307,6 +309,7 @@ export function Popover({
   onOpenChange,
   children,
   style,
+  entrance = 'rise',
 }: PopoverProps) {
   const [storedOpen, setStoredOpen] = useState(defaultOpen)
   const [measuredRect, setMeasuredRect] = useState<PopoverAnchorRect | null>(
@@ -356,9 +359,11 @@ export function Popover({
   }
 
   return (
-    <PopoverSlot.Provider value={shared}>
-      <View style={[looks.root, style]}>{children}</View>
-    </PopoverSlot.Provider>
+    <Entrance preset={entrance}>
+      <PopoverSlot.Provider value={shared}>
+        <View style={[looks.root, style]}>{children}</View>
+      </PopoverSlot.Provider>
+    </Entrance>
   )
 }
 

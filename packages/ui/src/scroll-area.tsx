@@ -7,6 +7,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 
+import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
 const SCROLL_BAR_THICKNESS = 10
@@ -39,6 +40,7 @@ type ScrollBarLook = (typeof looks)['vertical'] | (typeof looks)['horizontal']
 interface ScrollAreaProps {
   children: ReactNode
   style?: StyleProp<ViewStyle>
+  entrance?: EntrancePreset
 }
 
 interface ScrollBarProps {
@@ -56,14 +58,20 @@ function pickScrollBarLook(orientation: ScrollBarOrientation): ScrollBarLook {
   }
 }
 
-export function ScrollArea({ children, style }: ScrollAreaProps) {
+export function ScrollArea({
+  children,
+  style,
+  entrance = 'rise',
+}: ScrollAreaProps) {
   return (
-    <View style={[looks.row, style]}>
-      <ScrollView showsVerticalScrollIndicator style={looks.viewport}>
-        {children}
-      </ScrollView>
-      <ScrollBar orientation="vertical" />
-    </View>
+    <Entrance preset={entrance}>
+      <View style={[looks.row, style]}>
+        <ScrollView showsVerticalScrollIndicator style={looks.viewport}>
+          {children}
+        </ScrollView>
+        <ScrollBar orientation="vertical" />
+      </View>
+    </Entrance>
   )
 }
 

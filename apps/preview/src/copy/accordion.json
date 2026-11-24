@@ -6,5 +6,46 @@
   "firstBody": "Orders leave the warehouse within two business days.",
   "secondSectionKey": "returns",
   "secondTitle": "Returns",
-  "secondBody": "Send a purchase back within thirty days."
+  "secondBody": "Send a purchase back within thirty days.",
+  "severalOpen": "Several sections can stay open.",
+  "installCommand": "npx base-native add accordion",
+  "manualImport": "import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from 'base-native/accordion'",
+  "codeSample": "import {\n  Accordion,\n  AccordionContent,\n  AccordionItem,\n  AccordionTrigger,\n} from 'base-native/accordion'\n\nexport function ShippingNotes() {\n  return (\n    <Accordion collapsible defaultValue=\"shipping\" type=\"single\">\n      <AccordionItem value=\"shipping\">\n        <AccordionTrigger>Shipping</AccordionTrigger>\n        <AccordionContent>\n          Orders leave the warehouse within two business days.\n        </AccordionContent>\n      </AccordionItem>\n    </Accordion>\n  )\n}",
+  "api": [
+    {
+      "name": "type",
+      "kind": "single | multiple",
+      "notes": "Required. Single keeps one section open."
+    },
+    {
+      "name": "collapsible",
+      "kind": "boolean",
+      "notes": "On a single accordion, the open section can close."
+    },
+    {
+      "name": "defaultValue",
+      "kind": "string | string[]",
+      "notes": "Sections open on the first render."
+    },
+    {
+      "name": "value",
+      "kind": "string | string[]",
+      "notes": "Controls which sections are open."
+    },
+    {
+      "name": "onValueChange",
+      "kind": "(selected) => void",
+      "notes": "Called with the next open sections."
+    },
+    {
+      "name": "disabled",
+      "kind": "boolean",
+      "notes": "Blocks every section."
+    },
+    {
+      "name": "entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when the accordion mounts."
+    }
+  ]
 }

@@ -23,6 +23,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 
+import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
 const ARROW_SIDE = 8
@@ -555,6 +556,7 @@ interface TooltipProps {
   defaultOpen?: boolean
   onOpenChange?: (open: boolean) => void
   children: ReactNode
+  entrance?: EntrancePreset
 }
 
 export function Tooltip({
@@ -562,6 +564,7 @@ export function Tooltip({
   defaultOpen = false,
   onOpenChange,
   children,
+  entrance = 'rise',
 }: TooltipProps) {
   const [storedOpen, setStoredOpen] = useState(defaultOpen)
   const [triggerFrame, setTriggerFrame] = useState<WindowFrame | null>(null)
@@ -628,17 +631,19 @@ export function Tooltip({
   }
 
   return (
-    <sharedTooltip.Provider value={tooltipFlags}>
-      <View
-        // Layout-only views are dropped, so the window measure would miss it.
-        collapsable={false}
-        onLayout={handleRootLayout}
-        ref={rootRef}
-        style={looks.alignStart}
-      >
-        {children}
-      </View>
-    </sharedTooltip.Provider>
+    <Entrance preset={entrance}>
+      <sharedTooltip.Provider value={tooltipFlags}>
+        <View
+          // Layout-only views are dropped, so the window measure would miss it.
+          collapsable={false}
+          onLayout={handleRootLayout}
+          ref={rootRef}
+          style={looks.alignStart}
+        >
+          {children}
+        </View>
+      </sharedTooltip.Provider>
+    </Entrance>
   )
 }
 

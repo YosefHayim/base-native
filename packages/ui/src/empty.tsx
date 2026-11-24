@@ -8,6 +8,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 
+import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
 const emptyBorderWidth = 1
@@ -66,10 +67,15 @@ type EmptyMediaVariant = 'default' | 'icon'
 interface EmptyProps {
   children: ReactNode
   style?: StyleProp<ViewStyle>
+  entrance?: EntrancePreset
 }
 
-export function Empty({ children, style }: EmptyProps) {
-  return <View style={[looks.empty, style]}>{children}</View>
+export function Empty({ children, style, entrance = 'rise' }: EmptyProps) {
+  return (
+    <Entrance preset={entrance} style={[looks.empty, style]}>
+      <View style={[looks.empty, style]}>{children}</View>
+    </Entrance>
+  )
 }
 
 interface EmptyHeaderProps {

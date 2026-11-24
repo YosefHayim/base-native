@@ -1,5 +1,6 @@
 import { StyleSheet, Text, View } from 'react-native'
 
+import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
 interface CreditCardProps {
@@ -8,6 +9,7 @@ interface CreditCardProps {
   lastDigits: string
   expiry: string
   width?: number
+  entrance?: EntrancePreset
 }
 
 export function CreditCard({
@@ -16,22 +18,26 @@ export function CreditCard({
   lastDigits,
   expiry,
   width,
+  entrance = 'rise',
 }: CreditCardProps) {
   const defaultCardWidth = 280
   const cardHeightRatio = 190 / 316
   const drawnWidth = width ?? defaultCardWidth
   const drawnHeight = drawnWidth * cardHeightRatio
+  const cardStyle = [looks.card, { width: drawnWidth, height: drawnHeight }]
 
   return (
-    <View style={[looks.card, { width: drawnWidth, height: drawnHeight }]}>
-      <Text style={looks.company}>{company}</Text>
-      <View style={looks.chip} />
-      <View style={looks.footer}>
-        <Text style={looks.digits}>{lastDigits}</Text>
-        <Text style={looks.holder}>{holder}</Text>
-        <Text style={looks.expiry}>{expiry}</Text>
+    <Entrance preset={entrance} style={cardStyle}>
+      <View style={cardStyle}>
+        <Text style={looks.company}>{company}</Text>
+        <View style={looks.chip} />
+        <View style={looks.footer}>
+          <Text style={looks.digits}>{lastDigits}</Text>
+          <Text style={looks.holder}>{holder}</Text>
+          <Text style={looks.expiry}>{expiry}</Text>
+        </View>
       </View>
-    </View>
+    </Entrance>
   )
 }
 

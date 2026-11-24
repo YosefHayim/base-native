@@ -15,6 +15,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 
+import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
 type AttachmentPhase = 'idle' | 'uploading' | 'processing' | 'error' | 'done'
@@ -232,6 +233,7 @@ interface AttachmentProps {
   size?: AttachmentSize
   orientation?: AttachmentOrientation
   style?: StyleProp<ViewStyle>
+  entrance?: EntrancePreset
 }
 
 export function Attachment({
@@ -240,6 +242,7 @@ export function Attachment({
   size = 'default',
   orientation = 'horizontal',
   style,
+  entrance = 'rise',
 }: AttachmentProps) {
   const chosenBorder = pickAttachmentBorder(state)
   const chosenDirection = pickAttachmentDirection(orientation)
@@ -247,11 +250,13 @@ export function Attachment({
   const attachmentLook = [looks.plate, chosenDirection, chosenBorder, style]
 
   return (
-    <sharedAttachment.Provider
-      value={{ phase: state, titleSize: chosenTitleSize }}
-    >
-      <View style={attachmentLook}>{children}</View>
-    </sharedAttachment.Provider>
+    <Entrance preset={entrance}>
+      <sharedAttachment.Provider
+        value={{ phase: state, titleSize: chosenTitleSize }}
+      >
+        <View style={attachmentLook}>{children}</View>
+      </sharedAttachment.Provider>
+    </Entrance>
   )
 }
 

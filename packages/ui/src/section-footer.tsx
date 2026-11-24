@@ -1,12 +1,16 @@
 import type { ReactNode } from 'react'
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 
+import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
 const footerBorderWidth = 1
 const actionsFlex = 1
 
 const looks = StyleSheet.create({
+  fill: {
+    width: '100%',
+  },
   root: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -35,6 +39,7 @@ interface SectionFooterRootProps {
   children: ReactNode
   isCard?: boolean
   style?: StyleProp<ViewStyle>
+  entrance?: EntrancePreset
 }
 
 interface SectionFooterActionsProps {
@@ -59,10 +64,15 @@ function SectionFooterRoot({
   children,
   isCard = false,
   style,
+  entrance = 'rise',
 }: SectionFooterRootProps) {
   const rootLook = pickRootLook(isCard, style)
 
-  return <View style={rootLook}>{children}</View>
+  return (
+    <Entrance preset={entrance} style={looks.fill}>
+      <View style={rootLook}>{children}</View>
+    </Entrance>
+  )
 }
 
 function SectionFooterActions({ children, style }: SectionFooterActionsProps) {

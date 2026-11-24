@@ -14,6 +14,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from './dropdown-menu'
+import { Entrance, type EntrancePreset } from './entrance'
 import { FeaturedIcon } from './featured-icon'
 import { theme } from './theme'
 
@@ -48,6 +49,7 @@ interface MetricProps {
   mark: string | null
   menu: MetricMenu | null
   style?: StyleProp<ViewStyle>
+  entrance?: EntrancePreset
 }
 
 const sparklineWidth = 96
@@ -58,6 +60,10 @@ const cardMaxWidth = 320
 const copyFlex = 1
 
 const looks = StyleSheet.create({
+  frame: {
+    width: '100%',
+    maxWidth: cardMaxWidth,
+  },
   card: {
     alignSelf: 'stretch',
     flexDirection: 'row',
@@ -306,6 +312,7 @@ export function Metric({
   mark,
   menu,
   style,
+  entrance = 'rise',
 }: MetricProps) {
   const shownMark = showMark(mark)
   const shownMenu = showMenu(menu)
@@ -313,20 +320,22 @@ export function Metric({
   const shownLine = showSparkline(line)
 
   return (
-    <View style={[looks.card, style]}>
-      {shownMark}
+    <Entrance preset={entrance} style={looks.frame}>
+      <View style={[looks.card, style]}>
+        {shownMark}
 
-      <View style={looks.copy}>
-        <View style={looks.labelLine}>
-          <Text style={looks.label}>{label}</Text>
-          {shownMenu}
+        <View style={looks.copy}>
+          <View style={looks.labelLine}>
+            <Text style={looks.label}>{label}</Text>
+            {shownMenu}
+          </View>
+
+          <Text style={looks.figure}>{figure}</Text>
+          {shownChange}
         </View>
 
-        <Text style={looks.figure}>{figure}</Text>
-        {shownChange}
+        {shownLine}
       </View>
-
-      {shownLine}
-    </View>
+    </Entrance>
   )
 }

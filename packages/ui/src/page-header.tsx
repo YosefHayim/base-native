@@ -18,6 +18,7 @@ import {
   BreadcrumbSeparator,
 } from './breadcrumb'
 import { Button } from './button'
+import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
 const bannerBandHeight = 160
@@ -52,6 +53,7 @@ interface PageHeaderProps {
   style?: StyleProp<ViewStyle>
   supporting: string
   title: string
+  entrance?: EntrancePreset
 }
 
 interface PageHeaderButton {
@@ -398,6 +400,7 @@ export function PageHeader({
   style,
   supporting,
   title,
+  entrance = 'rise',
 }: PageHeaderProps) {
   const showsBanner = layoutShowsBanner(layout)
   const showsAvatar = layoutShowsAvatar(layout)
@@ -421,14 +424,16 @@ export function PageHeader({
   })
 
   return (
-    <View style={[looks.header, style]}>
-      {shownBanner}
+    <Entrance preset={entrance} style={looks.header}>
+      <View style={style}>
+        {shownBanner}
 
-      <View style={looks.panel}>
-        {shownCrumbs}
+        <View style={looks.panel}>
+          {shownCrumbs}
 
-        {shownHeader}
+          {shownHeader}
+        </View>
       </View>
-    </View>
+    </Entrance>
   )
 }

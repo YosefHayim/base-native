@@ -7,6 +7,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 
+import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
 type CheckboxChecked = boolean | 'indeterminate'
@@ -51,6 +52,7 @@ interface CheckboxProps {
   disabled?: boolean
   style?: StyleProp<ViewStyle>
   children?: ReactNode
+  entrance?: EntrancePreset
 }
 
 const looks = StyleSheet.create({
@@ -110,6 +112,7 @@ export function Checkbox({
   disabled = false,
   style,
   children,
+  entrance = 'rise',
 }: CheckboxProps) {
   const mark = pickCheckboxMark(checked)
   const accessibilityChecked = pickAccessibilityChecked(mark)
@@ -166,15 +169,17 @@ export function Checkbox({
   const chosenBoxLook = pickBoxLook()
 
   return (
-    <Pressable
-      accessibilityRole="checkbox"
-      accessibilityState={{ checked: accessibilityChecked, disabled }}
-      aria-checked={accessibilityChecked}
-      disabled={disabled}
-      style={chosenBoxLook}
-      onPress={handleCheckboxPress}
-    >
-      {showCheckboxMark()}
-    </Pressable>
+    <Entrance preset={entrance} style={chosenBoxLook}>
+      <Pressable
+        accessibilityRole="checkbox"
+        accessibilityState={{ checked: accessibilityChecked, disabled }}
+        aria-checked={accessibilityChecked}
+        disabled={disabled}
+        style={chosenBoxLook}
+        onPress={handleCheckboxPress}
+      >
+        {showCheckboxMark()}
+      </Pressable>
+    </Entrance>
   )
 }

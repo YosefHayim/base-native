@@ -2,6 +2,7 @@ import type { ReactElement } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 
 import { ChartLine, type ChartSeries } from './chart'
+import { Entrance, type EntrancePreset } from './entrance'
 import { HeaderNavigation } from './header-navigation'
 import { Metric } from './metric'
 import {
@@ -167,6 +168,7 @@ interface HeaderDashboardProps {
   secondaryAction: string
   series: readonly ChartSeries[]
   table: HeaderDashboardTable | null
+  entrance?: EntrancePreset
 }
 
 function showMetric(metric: HeaderDashboardMetric) {
@@ -370,22 +372,25 @@ function showBoard(board: HeaderDashboardProps): ReactElement | null {
 }
 
 export function HeaderDashboard(board: HeaderDashboardProps) {
+  const entrance = board.entrance ?? 'rise'
   const shownBoard = showBoard(board)
 
   return (
-    <View style={looks.page}>
-      <HeaderNavigation
-        closeMenuLabel={board.closeMenuLabel}
-        currentCaption={board.currentCaption}
-        links={board.links}
-        menuLabel={board.menuLabel}
-        primaryAction={board.primaryAction}
-        productName={board.productName}
-        secondaryAction={board.secondaryAction}
-        tier="simple"
-      />
+    <Entrance preset={entrance} style={looks.page}>
+      <View style={looks.page}>
+        <HeaderNavigation
+          closeMenuLabel={board.closeMenuLabel}
+          currentCaption={board.currentCaption}
+          links={board.links}
+          menuLabel={board.menuLabel}
+          primaryAction={board.primaryAction}
+          productName={board.productName}
+          secondaryAction={board.secondaryAction}
+          tier="simple"
+        />
 
-      <View style={looks.board}>{shownBoard}</View>
-    </View>
+        <View style={looks.board}>{shownBoard}</View>
+      </View>
+    </Entrance>
   )
 }

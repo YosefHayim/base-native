@@ -7,6 +7,7 @@ import {
 } from 'react-native'
 import Svg, { Line, Polygon } from 'react-native-svg'
 
+import { Entrance, type EntrancePreset } from './entrance'
 import { type RadarPoint, readRadarPoint } from './radar-chart-logic'
 import { theme } from './theme'
 
@@ -39,6 +40,7 @@ export interface RadarScore {
 interface RadarChartProps {
   scores: readonly RadarScore[]
   style?: StyleProp<ViewStyle>
+  entrance?: EntrancePreset
 }
 
 interface RadarRingDrawn {
@@ -136,11 +138,19 @@ function showScoreLabel(placed: RadarLabelPlaced) {
   )
 }
 
-export function RadarChart({ scores, style }: RadarChartProps) {
+export function RadarChart({
+  scores,
+  style,
+  entrance = 'rise',
+}: RadarChartProps) {
   const hasNoScores = scores.length == 0
 
   if (hasNoScores) {
-    return <View style={[looks.chart, style]} />
+    return (
+      <Entrance preset={entrance} style={[looks.chart, style]}>
+        <View style={[looks.chart, style]} />
+      </Entrance>
+    )
   }
 
   const scoreCount = scores.length
@@ -224,27 +234,29 @@ export function RadarChart({ scores, style }: RadarChartProps) {
   const chartLabel = readChartLabel(scores)
 
   return (
-    <View
-      accessibilityLabel={chartLabel}
-      accessible={true}
-      style={[looks.chart, style]}
-    >
-      <Svg height={chartSide} width={chartSide}>
-        {rings.map(showRing)}
+    <Entrance preset={entrance} style={[looks.chart, style]}>
+      <View
+        accessibilityLabel={chartLabel}
+        accessible={true}
+        style={[looks.chart, style]}
+      >
+        <Svg height={chartSide} width={chartSide}>
+          {rings.map(showRing)}
 
-        {spokes.map(showSpoke)}
+          {spokes.map(showSpoke)}
 
-        <Polygon
-          fill={theme.primary}
-          fillOpacity={scoreFillOpacity}
-          points={scoreOutline}
-          stroke={theme.primary}
-          strokeLinejoin="round"
-          strokeWidth={scoreStroke}
-        />
-      </Svg>
+          <Polygon
+            fill={theme.primary}
+            fillOpacity={scoreFillOpacity}
+            points={scoreOutline}
+            stroke={theme.primary}
+            strokeLinejoin="round"
+            strokeWidth={scoreStroke}
+          />
+        </Svg>
 
-      {labels.map(showScoreLabel)}
-    </View>
+        {labels.map(showScoreLabel)}
+      </View>
+    </Entrance>
   )
 }

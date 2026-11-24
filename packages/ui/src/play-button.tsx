@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import { Pressable, View } from 'react-native'
 import Svg, { Path, Rect } from 'react-native-svg'
 
+import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
 export type PlayButtonSize = 's' | 'm' | 'l' | 'xl'
@@ -81,12 +82,14 @@ interface PlayButtonProps {
   mark?: PlayMarkKind
   size?: PlayButtonSize
   onPress?: () => void
+  entrance?: EntrancePreset
 }
 
 export function PlayButton({
   mark = 'play',
   size = 'm',
   onPress,
+  entrance = 'rise',
 }: PlayButtonProps) {
   const side = readPlayButtonSide(size)
   const radius = side / 2
@@ -103,15 +106,19 @@ export function PlayButton({
 
   if (hasPress) {
     return (
-      <Pressable accessibilityRole="button" onPress={press} style={plate}>
-        <PlayGlyph mark={mark} side={side} />
-      </Pressable>
+      <Entrance preset={entrance} style={plate}>
+        <Pressable accessibilityRole="button" onPress={press} style={plate}>
+          <PlayGlyph mark={mark} side={side} />
+        </Pressable>
+      </Entrance>
     )
   }
 
   return (
-    <View style={plate}>
-      <PlayGlyph mark={mark} side={side} />
-    </View>
+    <Entrance preset={entrance} style={plate}>
+      <View style={plate}>
+        <PlayGlyph mark={mark} side={side} />
+      </View>
+    </Entrance>
   )
 }

@@ -9,6 +9,7 @@ import {
 } from 'react-native'
 
 import { Calendar } from './calendar'
+import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
 const hairline = 1
@@ -487,9 +488,14 @@ function MonthFrame({ isCard, onDaySelect, pickedDay }: MonthFrameProps) {
 interface DatePickerProps {
   labels: DatePickerLabels
   layout: DatePickerLayout
+  entrance?: EntrancePreset
 }
 
-export function DatePicker({ labels, layout }: DatePickerProps): ReactElement {
+export function DatePicker({
+  labels,
+  layout,
+  entrance = 'rise',
+}: DatePickerProps): ReactElement {
   const [pickedDay, setPickedDay] = useState<Date | null>(null)
   const [isCalendarOpen, setIsCalendarOpen] = useState(false)
   const [pickedSpan, setPickedSpan] = useState<DateSpan | null>(null)
@@ -527,68 +533,80 @@ export function DatePicker({ labels, layout }: DatePickerProps): ReactElement {
   switch (layout) {
     case 'single':
       return (
-        <DateFieldColumn
-          isCalendarOpen={isCalendarOpen}
-          labels={labels}
-          onDaySelect={handleDaySelect}
-          onFieldPress={handleFieldPress}
-          pickedDay={pickedDay}
-          showsTime={false}
-        />
+        <Entrance preset={entrance}>
+          <DateFieldColumn
+            isCalendarOpen={isCalendarOpen}
+            labels={labels}
+            onDaySelect={handleDaySelect}
+            onFieldPress={handleFieldPress}
+            pickedDay={pickedDay}
+            showsTime={false}
+          />
+        </Entrance>
       )
 
     case 'dateTime':
       return (
-        <DateFieldColumn
-          isCalendarOpen={isCalendarOpen}
-          labels={labels}
-          onDaySelect={handleDaySelect}
-          onFieldPress={handleFieldPress}
-          pickedDay={pickedDay}
-          showsTime={true}
-        />
+        <Entrance preset={entrance}>
+          <DateFieldColumn
+            isCalendarOpen={isCalendarOpen}
+            labels={labels}
+            onDaySelect={handleDaySelect}
+            onFieldPress={handleFieldPress}
+            pickedDay={pickedDay}
+            showsTime={true}
+          />
+        </Entrance>
       )
 
     case 'rangePresets':
       return (
-        <RangeColumn
-          chosenPreset={chosenPreset}
-          labels={labels}
-          onPresetPress={applyPreset}
-          onSpanSelect={handleSpanSelect}
-          pickedSpan={pickedSpan}
-          showsPresets={true}
-        />
+        <Entrance preset={entrance}>
+          <RangeColumn
+            chosenPreset={chosenPreset}
+            labels={labels}
+            onPresetPress={applyPreset}
+            onSpanSelect={handleSpanSelect}
+            pickedSpan={pickedSpan}
+            showsPresets={true}
+          />
+        </Entrance>
       )
 
     case 'calendar':
       return (
-        <MonthFrame
-          isCard={false}
-          onDaySelect={handleDaySelect}
-          pickedDay={pickedDay}
-        />
+        <Entrance preset={entrance}>
+          <MonthFrame
+            isCard={false}
+            onDaySelect={handleDaySelect}
+            pickedDay={pickedDay}
+          />
+        </Entrance>
       )
 
     case 'calendarCard':
       return (
-        <MonthFrame
-          isCard={true}
-          onDaySelect={handleDaySelect}
-          pickedDay={pickedDay}
-        />
+        <Entrance preset={entrance}>
+          <MonthFrame
+            isCard={true}
+            onDaySelect={handleDaySelect}
+            pickedDay={pickedDay}
+          />
+        </Entrance>
       )
 
     case 'range':
       return (
-        <RangeColumn
-          chosenPreset={chosenPreset}
-          labels={labels}
-          onPresetPress={applyPreset}
-          onSpanSelect={handleSpanSelect}
-          pickedSpan={pickedSpan}
-          showsPresets={false}
-        />
+        <Entrance preset={entrance}>
+          <RangeColumn
+            chosenPreset={chosenPreset}
+            labels={labels}
+            onPresetPress={applyPreset}
+            onSpanSelect={handleSpanSelect}
+            pickedSpan={pickedSpan}
+            showsPresets={false}
+          />
+        </Entrance>
       )
   }
 }

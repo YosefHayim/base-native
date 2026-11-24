@@ -21,6 +21,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 
+import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
 const ADDON_LINE = '100%'
@@ -92,6 +93,9 @@ const InputGroupFieldHost = createContext<
 >(null)
 
 const looks = StyleSheet.create({
+  fill: {
+    width: ADDON_LINE,
+  },
   group: {
     flexDirection: 'row',
     flexWrap: 'wrap',
@@ -543,6 +547,7 @@ interface InputGroupProps {
   disabled?: boolean
   invalid?: boolean
   style?: StyleProp<ViewStyle>
+  entrance?: EntrancePreset
 }
 
 export function InputGroup({
@@ -550,6 +555,7 @@ export function InputGroup({
   disabled = false,
   invalid = false,
   style,
+  entrance = 'rise',
 }: InputGroupProps) {
   const [isFocused, setIsFocused] = useState(false)
   const [isFieldEditable, setIsFieldEditable] = useState(true)
@@ -600,23 +606,26 @@ export function InputGroup({
   const borderLook = pickGroupBorder(invalid, isFocused)
   const disabledLook = pickGroupDisabled(disabled)
   const buckets = placeChildren(children)
+  const groupStyle = [looks.group, borderLook, disabledLook, style]
 
   return (
-    <InputGroupSlot.Provider value={shared}>
-      <InputGroupFieldHost.Provider value={keepField}>
-        <View
-          accessibilityState={{ disabled }}
-          role="group"
-          style={[looks.group, borderLook, disabledLook, style]}
-        >
-          {buckets.blockStart}
-          {buckets.inlineStart}
-          {buckets.field}
-          {buckets.inlineEnd}
-          {buckets.blockEnd}
-        </View>
-      </InputGroupFieldHost.Provider>
-    </InputGroupSlot.Provider>
+    <Entrance preset={entrance} style={looks.fill}>
+      <InputGroupSlot.Provider value={shared}>
+        <InputGroupFieldHost.Provider value={keepField}>
+          <View
+            accessibilityState={{ disabled }}
+            role="group"
+            style={groupStyle}
+          >
+            {buckets.blockStart}
+            {buckets.inlineStart}
+            {buckets.field}
+            {buckets.inlineEnd}
+            {buckets.blockEnd}
+          </View>
+        </InputGroupFieldHost.Provider>
+      </InputGroupSlot.Provider>
+    </Entrance>
   )
 }
 

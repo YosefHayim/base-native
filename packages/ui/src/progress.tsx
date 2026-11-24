@@ -8,6 +8,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 
+import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
 const EMPTY_PROGRESS = 0
@@ -69,9 +70,10 @@ const looks = StyleSheet.create({
 interface ProgressProps {
   value: number | null
   style?: StyleProp<ViewStyle>
+  entrance?: EntrancePreset
 }
 
-export function Progress({ value, style }: ProgressProps) {
+export function Progress({ value, style, entrance = 'rise' }: ProgressProps) {
   const clampedProgress = clampProgress(value)
 
   function createShift() {
@@ -127,17 +129,19 @@ export function Progress({ value, style }: ProgressProps) {
   const shiftLook = { transform: [{ translateX: shift }] }
 
   return (
-    <View
-      accessibilityRole="progressbar"
-      accessibilityValue={{
-        min: EMPTY_PROGRESS,
-        max: FULL_PROGRESS,
-        now: clampedProgress,
-      }}
-      onLayout={handleTrackLayout}
-      style={[looks.track, style]}
-    >
-      <Animated.View style={[looks.fill, shiftLook]} />
-    </View>
+    <Entrance preset={entrance} style={[looks.track, style]}>
+      <View
+        accessibilityRole="progressbar"
+        accessibilityValue={{
+          min: EMPTY_PROGRESS,
+          max: FULL_PROGRESS,
+          now: clampedProgress,
+        }}
+        onLayout={handleTrackLayout}
+        style={[looks.track, style]}
+      >
+        <Animated.View style={[looks.fill, shiftLook]} />
+      </View>
+    </Entrance>
   )
 }

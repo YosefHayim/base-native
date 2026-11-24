@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import { Pressable, StyleSheet, Text } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
 
+import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
 export type SocialPlatform =
@@ -335,6 +336,7 @@ interface SocialButtonProps {
   size?: SocialButtonSize
   isDisabled?: boolean
   onPress?: () => void
+  entrance?: EntrancePreset
 }
 
 export function SocialButton({
@@ -344,6 +346,7 @@ export function SocialButton({
   platform,
   size = 'l',
   tone = 'brand',
+  entrance = 'rise',
 }: SocialButtonProps) {
   const side = readControlSide(size)
   const shownLabel = label ?? null
@@ -371,17 +374,25 @@ export function SocialButton({
     onPress()
   }
 
+  const buttonLook = [looks.plate, sizedLook]
+  const squareSize = { height: side, width: side }
+  const lineSize = { height: side }
+  const isSquare = isIconOnly
+  const entranceSize = isSquare ? squareSize : lineSize
+
   return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityState={{ disabled: isDisabled }}
-      disabled={isDisabled}
-      style={[looks.plate, sizedLook]}
-      onPress={handlePress}
-    >
-      <SocialMark color={markColor} platform={platform} />
-      <SocialLabel color={wordsColor} label={shownLabel} />
-    </Pressable>
+    <Entrance preset={entrance} style={entranceSize}>
+      <Pressable
+        accessibilityRole="button"
+        accessibilityState={{ disabled: isDisabled }}
+        disabled={isDisabled}
+        style={buttonLook}
+        onPress={handlePress}
+      >
+        <SocialMark color={markColor} platform={platform} />
+        <SocialLabel color={wordsColor} label={shownLabel} />
+      </Pressable>
+    </Entrance>
   )
 }
 

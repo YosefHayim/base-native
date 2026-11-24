@@ -3,6 +3,7 @@ import { StyleSheet, Text, View } from 'react-native'
 
 import { Button } from './button'
 import { Calendar } from './calendar'
+import { Entrance, type EntrancePreset } from './entrance'
 import {
   Sidebar,
   SidebarContent,
@@ -146,6 +147,7 @@ interface InformationalCopy {
 interface InformationalScreenProps {
   copy: InformationalCopy
   page: InformationalPage
+  entrance?: EntrancePreset
 }
 
 interface CopyProps {
@@ -436,29 +438,32 @@ function pickMainLook(isWide: boolean) {
 export function InformationalScreen({
   copy,
   page,
+  entrance = 'rise',
 }: InformationalScreenProps): ReactElement {
   const isWide = isWidePage(page)
   const mainLook = pickMainLook(isWide)
 
   return (
-    <SidebarProvider style={looks.screen}>
-      <Sidebar>
-        <SidebarHeader>
-          <Text style={looks.sidebarTitle}>{copy.sidebarTitle}</Text>
-        </SidebarHeader>
+    <Entrance preset={entrance} style={looks.screen}>
+      <SidebarProvider style={looks.screen}>
+        <Sidebar>
+          <SidebarHeader>
+            <Text style={looks.sidebarTitle}>{copy.sidebarTitle}</Text>
+          </SidebarHeader>
 
-        <SidebarContent>
-          <SidebarMenu>{copy.sidebarLinks.map(showSidebarLink)}</SidebarMenu>
-        </SidebarContent>
-      </Sidebar>
+          <SidebarContent>
+            <SidebarMenu>{copy.sidebarLinks.map(showSidebarLink)}</SidebarMenu>
+          </SidebarContent>
+        </Sidebar>
 
-      <SidebarInset style={looks.inset}>
-        <SidebarTrigger />
+        <SidebarInset style={looks.inset}>
+          <SidebarTrigger />
 
-        <View style={mainLook}>
-          <InformationalMain copy={copy} page={page} />
-        </View>
-      </SidebarInset>
-    </SidebarProvider>
+          <View style={mainLook}>
+            <InformationalMain copy={copy} page={page} />
+          </View>
+        </SidebarInset>
+      </SidebarProvider>
+    </Entrance>
   )
 }

@@ -11,5 +11,35 @@
   "moreAction": "More",
   "shareAction": "Share",
   "smallChoice": "Small",
-  "largeChoice": "Large"
+  "largeChoice": "Large",
+  "installCommand": "npx base-native add context-menu",
+  "manualImport": "import { ContextMenu, ContextMenuContent, ContextMenuItem, ContextMenuTrigger } from 'base-native/context-menu'",
+  "codeSample": "import {\n  ContextMenu,\n  ContextMenuContent,\n  ContextMenuItem,\n  ContextMenuTrigger,\n} from 'base-native/context-menu'\n\nexport function FileRow() {\n  return (\n    <ContextMenu>\n      <ContextMenuTrigger>Long press this row</ContextMenuTrigger>\n      <ContextMenuContent>\n        <ContextMenuItem>Copy</ContextMenuItem>\n        <ContextMenuItem>Paste</ContextMenuItem>\n      </ContextMenuContent>\n    </ContextMenu>\n  )\n}",
+  "api": [
+    {
+      "name": "open",
+      "kind": "boolean",
+      "notes": "Controls whether the menu is open."
+    },
+    {
+      "name": "defaultOpen",
+      "kind": "boolean",
+      "notes": "Default false."
+    },
+    {
+      "name": "onOpenChange",
+      "kind": "(isOpen: boolean) => void",
+      "notes": "Called when the menu opens or closes."
+    },
+    {
+      "name": "children",
+      "kind": "trigger and content",
+      "notes": "A trigger and the menu content."
+    },
+    {
+      "name": "entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. The menu card also rises when it opens."
+    }
+  ]
 }

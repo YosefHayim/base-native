@@ -8,6 +8,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 
+import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
 type BubbleVariant =
@@ -286,6 +287,7 @@ interface BubbleProps {
   variant?: BubbleVariant
   align?: BubbleAlign
   style?: StyleProp<ViewStyle>
+  entrance?: EntrancePreset
 }
 
 export function Bubble({
@@ -293,15 +295,18 @@ export function Bubble({
   variant = 'default',
   align = 'start',
   style,
+  entrance = 'rise',
 }: BubbleProps) {
   const chosenLook = pickBubbleLook(variant)
   const chosenAlign = pickBubbleAlign(align)
   const bubbleLook = [looks.bubble, chosenAlign, chosenLook.width, style]
 
   return (
-    <sharedBubbleVariant.Provider value={variant}>
-      <View style={bubbleLook}>{children}</View>
-    </sharedBubbleVariant.Provider>
+    <Entrance preset={entrance}>
+      <sharedBubbleVariant.Provider value={variant}>
+        <View style={bubbleLook}>{children}</View>
+      </sharedBubbleVariant.Provider>
+    </Entrance>
   )
 }
 

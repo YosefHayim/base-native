@@ -20,7 +20,7 @@ module.exports = defineConfig([
     },
   },
   {
-    files: ['**/*.{js,jsx,ts,tsx}'],
+    files: ['**/*.{js,jsx,mjs,ts,tsx}'],
     plugins: {
       'react-native': reactNative,
     },

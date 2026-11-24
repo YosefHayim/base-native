@@ -18,6 +18,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 
+import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
 const FIELD_BORDER_WIDTH = 1
@@ -376,6 +377,7 @@ interface NativeSelectProps {
   invalid?: boolean
   children: ReactNode
   style?: StyleProp<ViewStyle>
+  entrance?: EntrancePreset
 }
 
 export function NativeSelect({
@@ -387,6 +389,7 @@ export function NativeSelect({
   invalid = false,
   children,
   style,
+  entrance = 'rise',
 }: NativeSelectProps) {
   const [isListOpen, setIsListOpen] = useState(false)
   const [storedChoice, setStoredChoice] = useState(defaultValue ?? null)
@@ -435,33 +438,35 @@ export function NativeSelect({
   }
 
   return (
-    <sharedNativeSelect.Provider value={share}>
-      <Pressable
-        accessibilityRole="combobox"
-        accessibilityState={{ disabled, expanded: isListOpen }}
-        aria-expanded={isListOpen}
-        disabled={disabled}
-        style={[looks.trigger, sizeLook, borderLook, blockedLook, style]}
-        onPress={handleTriggerPress}
-      >
-        <PlainWords style={looks.chosen}>{chosenLabel}</PlainWords>
-        <Text style={looks.chevron}>▾</Text>
-      </Pressable>
+    <Entrance preset={entrance}>
+      <sharedNativeSelect.Provider value={share}>
+        <Pressable
+          accessibilityRole="combobox"
+          accessibilityState={{ disabled, expanded: isListOpen }}
+          aria-expanded={isListOpen}
+          disabled={disabled}
+          style={[looks.trigger, sizeLook, borderLook, blockedLook, style]}
+          onPress={handleTriggerPress}
+        >
+          <PlainWords style={looks.chosen}>{chosenLabel}</PlainWords>
+          <Text style={looks.chevron}>▾</Text>
+        </Pressable>
 
-      <Modal
-        animationType="fade"
-        transparent
-        visible={isListOpen}
-        onRequestClose={handleRequestClose}
-      >
-        <View style={looks.frame}>
-          <Pressable style={looks.backdrop} onPress={handleRequestClose} />
+        <Modal
+          animationType="fade"
+          transparent
+          visible={isListOpen}
+          onRequestClose={handleRequestClose}
+        >
+          <View style={looks.frame}>
+            <Pressable style={looks.backdrop} onPress={handleRequestClose} />
 
-          <View accessibilityViewIsModal style={looks.list}>
-            {children}
+            <View accessibilityViewIsModal style={looks.list}>
+              {children}
+            </View>
           </View>
-        </View>
-      </Modal>
-    </sharedNativeSelect.Provider>
+        </Modal>
+      </sharedNativeSelect.Provider>
+    </Entrance>
   )
 }

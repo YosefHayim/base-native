@@ -9,6 +9,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 
+import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
 const chevronSlotWidth = 16
@@ -101,6 +102,7 @@ interface TreeViewProps {
   showsMarks: boolean
   startsOpen?: boolean
   style?: StyleProp<ViewStyle>
+  entrance?: EntrancePreset
 }
 
 interface TreeBranchFaceProps {
@@ -349,6 +351,7 @@ export function TreeView({
   showsMarks,
   startsOpen = false,
   style,
+  entrance = 'rise',
 }: TreeViewProps): ReactElement {
   function showBranch(branch: TreeBranch) {
     return (
@@ -365,5 +368,9 @@ export function TreeView({
 
   const faces = branches.map(showBranch)
 
-  return <View style={[looks.tree, style]}>{faces}</View>
+  return (
+    <Entrance preset={entrance} style={[looks.tree, style]}>
+      <View style={[looks.tree, style]}>{faces}</View>
+    </Entrance>
+  )
 }

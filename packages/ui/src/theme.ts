@@ -1,4 +1,56 @@
-export const theme = {
+import { Platform } from 'react-native'
+
+interface ThemeColors {
+  background: string
+  foreground: string
+  primary: string
+  primaryForeground: string
+  secondary: string
+  secondaryForeground: string
+  accent: string
+  mutedForeground: string
+  border: string
+  input: string
+  ring: string
+  focusRing: string
+  card: string
+  sidebar: string
+  scrim: string
+  primaryPressed: string
+  destructive: string
+  destructiveForeground: string
+  destructivePressed: string
+  secondaryPressed: string
+  transparent: string
+}
+
+type ColorToken = keyof ThemeColors
+
+const COLOR_TOKENS: readonly ColorToken[] = [
+  'background',
+  'foreground',
+  'primary',
+  'primaryForeground',
+  'secondary',
+  'secondaryForeground',
+  'accent',
+  'mutedForeground',
+  'border',
+  'input',
+  'ring',
+  'focusRing',
+  'card',
+  'sidebar',
+  'scrim',
+  'primaryPressed',
+  'destructive',
+  'destructiveForeground',
+  'destructivePressed',
+  'secondaryPressed',
+  'transparent',
+]
+
+const lightColors: ThemeColors = {
   background: '#ffffff',
   foreground: '#000000',
   primary: '#000000',
@@ -20,6 +72,81 @@ export const theme = {
   destructivePressed: '#b91c1c',
   secondaryPressed: '#e5e5e5',
   transparent: 'transparent',
+}
+
+const darkColors: ThemeColors = {
+  background: '#09090b',
+  foreground: '#fafafa',
+  primary: '#fafafa',
+  primaryForeground: '#18181b',
+  secondary: '#27272a',
+  secondaryForeground: '#fafafa',
+  accent: '#27272a',
+  mutedForeground: '#a1a1aa',
+  border: '#3f3f46',
+  input: '#3f3f46',
+  ring: '#d4d4d8',
+  focusRing: 'rgba(212, 212, 216, 0.45)',
+  card: '#09090b',
+  sidebar: '#09090b',
+  scrim: 'rgba(0, 0, 0, 0.7)',
+  primaryPressed: 'rgba(250, 250, 250, 0.85)',
+  destructive: '#dc2626',
+  destructiveForeground: '#fafafa',
+  destructivePressed: '#b91c1c',
+  secondaryPressed: '#3f3f46',
+  transparent: 'transparent',
+}
+
+function readColor(token: ColorToken): string {
+  const isWeb = Platform.OS == 'web'
+
+  if (isWeb) {
+    return `var(--bn-${token})`
+  }
+
+  return lightColors[token]
+}
+
+function writeColorBlock(colors: ThemeColors): string {
+  function writeToken(token: ColorToken) {
+    return `--bn-${token}:${colors[token]}`
+  }
+
+  const lines = COLOR_TOKENS.map(writeToken)
+
+  return lines.join(';')
+}
+
+export function createThemeStyleSheet(): string {
+  const lightBlock = writeColorBlock(lightColors)
+  const darkBlock = writeColorBlock(darkColors)
+
+  return `:root{${lightBlock}}:root[data-theme=dark]{${darkBlock}}`
+}
+
+export const theme = {
+  background: readColor('background'),
+  foreground: readColor('foreground'),
+  primary: readColor('primary'),
+  primaryForeground: readColor('primaryForeground'),
+  secondary: readColor('secondary'),
+  secondaryForeground: readColor('secondaryForeground'),
+  accent: readColor('accent'),
+  mutedForeground: readColor('mutedForeground'),
+  border: readColor('border'),
+  input: readColor('input'),
+  ring: readColor('ring'),
+  focusRing: readColor('focusRing'),
+  card: readColor('card'),
+  sidebar: readColor('sidebar'),
+  scrim: readColor('scrim'),
+  primaryPressed: readColor('primaryPressed'),
+  destructive: readColor('destructive'),
+  destructiveForeground: readColor('destructiveForeground'),
+  destructivePressed: readColor('destructivePressed'),
+  secondaryPressed: readColor('secondaryPressed'),
+  transparent: readColor('transparent'),
   radiusMedium: 8,
   radiusLarge: 10,
   controlHeightExtraSmall: 24,
@@ -49,4 +176,4 @@ export const theme = {
   switchInset: 2,
   focusRingWidth: 3,
   disabledOpacity: 0.5,
-} as const
+}

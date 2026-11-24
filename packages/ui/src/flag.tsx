@@ -1,5 +1,7 @@
 import { SvgXml } from 'react-native-svg'
 
+import { Entrance, type EntrancePreset } from './entrance'
+
 interface FlagShapes {
   rectangle: string
   square: string
@@ -66,6 +68,7 @@ interface FlagProps {
   size?: FlagSize
   width?: number
   height?: number
+  entrance?: EntrancePreset
 }
 
 export function Flag({
@@ -74,6 +77,7 @@ export function Flag({
   size = 'm',
   width,
   height,
+  entrance = 'rise',
 }: FlagProps) {
   const artwork = readFlagArtwork(code, shape)
   const isMissing = artwork == null
@@ -86,7 +90,11 @@ export function Flag({
   const drawnWidth = width ?? box.width
   const drawnHeight = height ?? box.height
 
-  return <SvgXml height={drawnHeight} width={drawnWidth} xml={artwork} />
+  return (
+    <Entrance preset={entrance}>
+      <SvgXml height={drawnHeight} width={drawnWidth} xml={artwork} />
+    </Entrance>
+  )
 }
 
 const flagArtwork: Readonly<Record<string, FlagShapes>> = {

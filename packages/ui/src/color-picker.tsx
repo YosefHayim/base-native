@@ -15,6 +15,7 @@ import {
   formatColor,
   readRgbFromHsl,
 } from './color-picker-logic'
+import { Entrance, type EntrancePreset } from './entrance'
 import { Slider } from './slider'
 import { theme } from './theme'
 
@@ -237,12 +238,14 @@ interface ColorPickerProps {
   children: ReactNode
   startingName: string
   swatches: readonly ColorSwatch[]
+  entrance?: EntrancePreset
 }
 
 export function ColorPicker({
   children,
   startingName,
   swatches,
+  entrance = 'rise',
 }: ColorPickerProps) {
   function createStartingChannels(): ColorChannels {
     const starting = readStartingSwatch(swatches, startingName)
@@ -311,9 +314,11 @@ export function ColorPicker({
   }
 
   return (
-    <sharedColorPicker.Provider value={share}>
-      <View style={looks.picker}>{children}</View>
-    </sharedColorPicker.Provider>
+    <Entrance preset={entrance} style={looks.picker}>
+      <sharedColorPicker.Provider value={share}>
+        <View style={looks.picker}>{children}</View>
+      </sharedColorPicker.Provider>
+    </Entrance>
   )
 }
 

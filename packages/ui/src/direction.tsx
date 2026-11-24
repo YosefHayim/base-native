@@ -1,6 +1,8 @@
 import { createContext, type ReactNode, useContext } from 'react'
 import { type StyleProp, View, type ViewStyle } from 'react-native'
 
+import { Entrance, type EntrancePreset } from './entrance'
+
 export type Direction = 'ltr' | 'rtl'
 
 // React Native's View types omit dir. React Native Web forwards it to the element.
@@ -18,19 +20,23 @@ interface DirectionProviderProps {
   children: ReactNode
   direction?: Direction
   style?: StyleProp<ViewStyle>
+  entrance?: EntrancePreset
 }
 
 export function DirectionProvider({
   children,
   direction = DEFAULT_DIRECTION,
   style,
+  entrance = 'rise',
 }: DirectionProviderProps) {
   return (
-    <sharedDirection.Provider value={direction}>
-      <View dir={direction} style={style}>
-        {children}
-      </View>
-    </sharedDirection.Provider>
+    <Entrance preset={entrance}>
+      <sharedDirection.Provider value={direction}>
+        <View dir={direction} style={style}>
+          {children}
+        </View>
+      </sharedDirection.Provider>
+    </Entrance>
   )
 }
 

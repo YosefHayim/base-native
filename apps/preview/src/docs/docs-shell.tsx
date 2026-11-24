@@ -1,6 +1,8 @@
+import { BrandMark } from 'base-native/brand-mark'
 import { theme } from 'base-native/theme'
+import { type ThemeMode, ThemeToggle } from 'base-native/theme-toggle'
 import { usePathname } from 'expo-router'
-import type { ReactNode } from 'react'
+import { type ReactNode, useState } from 'react'
 import {
   ScrollView,
   StyleSheet,
@@ -13,6 +15,7 @@ import en from '../en.json'
 import { type DocsGroup, type DocsLink, docsGroups } from './docs-groups'
 import { DocsNavLink } from './docs-nav-link'
 import { DocsPageBody } from './docs-page-body'
+import { readThemeMode, storeThemeMode } from './theme-document'
 
 const sidebarWidth = 260
 const narrowWindowWidth = 768
@@ -30,6 +33,11 @@ interface DocsPageProps {
   children: ReactNode
 }
 
+interface DocsBrandProps {
+  onThemeModeChange: (themeMode: ThemeMode) => void
+  themeMode: ThemeMode
+}
+
 function showLink(link: DocsLink) {
   return <DocsNavLink key={link.href} link={link} />
 }
@@ -43,10 +51,19 @@ function showGroup(group: DocsGroup) {
   )
 }
 
-function DocsBrand() {
+function DocsBrand({ onThemeModeChange, themeMode }: DocsBrandProps) {
+  const isDark = themeMode == 'dark'
+  const label = isDark ? en.themeDark : en.themeLight
+
   return (
     <View style={looks.brandRow}>
+      <BrandMark />
       <Text style={looks.brand}>{en.productName}</Text>
+      <ThemeToggle
+        label={label}
+        themeMode={themeMode}
+        onThemeModeChange={onThemeModeChange}
+      />
     </View>
   )
 }
@@ -72,11 +89,20 @@ export function DocsShell({ children }: DocsShellProps) {
   const viewport = useWindowDimensions()
   const isNarrow = viewport.width < narrowWindowWidth
   const shellHeight = { height: viewport.height }
+  const [themeMode, setThemeMode] = useState(readThemeMode)
+
+  function handleThemeModeChange(nextMode: ThemeMode) {
+    storeThemeMode(nextMode)
+    setThemeMode(nextMode)
+  }
 
   if (isNarrow) {
     return (
       <View style={[looks.narrow, shellHeight]}>
-        <DocsBrand />
+        <DocsBrand
+          themeMode={themeMode}
+          onThemeModeChange={handleThemeModeChange}
+        />
         <ScrollView
           style={looks.narrowNav}
           contentContainerStyle={looks.navPadding}
@@ -91,7 +117,10 @@ export function DocsShell({ children }: DocsShellProps) {
   return (
     <View style={[looks.wide, shellHeight]}>
       <View style={looks.sidebar}>
-        <DocsBrand />
+        <DocsBrand
+          themeMode={themeMode}
+          onThemeModeChange={handleThemeModeChange}
+        />
         <ScrollView
           style={looks.navScroll}
           contentContainerStyle={looks.navPadding}
@@ -121,6 +150,9 @@ const looks = StyleSheet.create({
     backgroundColor: theme.sidebar,
   },
   brandRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
     paddingHorizontal: 16,
     paddingTop: 20,
     paddingBottom: 16,
@@ -129,6 +161,7 @@ const looks = StyleSheet.create({
     backgroundColor: theme.sidebar,
   },
   brand: {
+    flex: 1,
     color: theme.foreground,
     fontSize: theme.bodySize,
     fontWeight: '600',

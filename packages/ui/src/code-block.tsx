@@ -18,6 +18,7 @@ import {
 } from 'react-native'
 
 import { CheckMark } from './check-mark'
+import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
 // A View does not pass the code size down to its text.
@@ -556,6 +557,7 @@ interface CodeBlockProps {
   variant?: CodeBlockVariant
   size?: CodeBlockSize
   style?: StyleProp<ViewStyle>
+  entrance?: EntrancePreset
 }
 
 export function CodeBlock({
@@ -563,6 +565,7 @@ export function CodeBlock({
   variant = 'default',
   size = 'default',
   style,
+  entrance = 'rise',
 }: CodeBlockProps) {
   const reading = useContext(sharedCodeBlockReading)
   const borderLook = pickCodeBlockBorder(variant)
@@ -570,9 +573,11 @@ export function CodeBlock({
   const nextReading = { size, wrap: reading.wrap }
 
   return (
-    <sharedCodeBlockReading.Provider value={nextReading}>
-      <View style={blockLook}>{children}</View>
-    </sharedCodeBlockReading.Provider>
+    <Entrance preset={entrance} style={blockLook}>
+      <sharedCodeBlockReading.Provider value={nextReading}>
+        <View style={blockLook}>{children}</View>
+      </sharedCodeBlockReading.Provider>
+    </Entrance>
   )
 }
 

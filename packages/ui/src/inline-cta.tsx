@@ -2,6 +2,7 @@ import { type ReactElement, useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 
 import { Button } from './button'
+import { Entrance, type EntrancePreset } from './entrance'
 import { TextField } from './text-field'
 import { theme } from './theme'
 
@@ -22,6 +23,7 @@ interface InlineCtaActions {
   supporting: string
   secondaryLabel: string
   primaryLabel: string
+  entrance?: EntrancePreset
 }
 
 interface InlineCtaImage {
@@ -30,6 +32,7 @@ interface InlineCtaImage {
   supporting: string
   imageLabel: string
   primaryLabel: string
+  entrance?: EntrancePreset
 }
 
 interface InlineCtaEmail {
@@ -40,6 +43,7 @@ interface InlineCtaEmail {
   placeholder: string
   submitLabel: string
   confirmation: string
+  entrance?: EntrancePreset
 }
 
 interface InlineCtaChangePlan {
@@ -47,6 +51,7 @@ interface InlineCtaChangePlan {
   title: string
   planName: string
   primaryLabel: string
+  entrance?: EntrancePreset
 }
 
 interface InlineCtaUpgrade {
@@ -54,6 +59,7 @@ interface InlineCtaUpgrade {
   title: string
   priceLine: string
   primaryLabel: string
+  entrance?: EntrancePreset
 }
 
 interface InlineCtaPayment {
@@ -61,6 +67,7 @@ interface InlineCtaPayment {
   title: string
   cardLine: string
   primaryLabel: string
+  entrance?: EntrancePreset
 }
 
 interface InlineCtaReceipt {
@@ -68,6 +75,7 @@ interface InlineCtaReceipt {
   title: string
   fileName: string
   primaryLabel: string
+  entrance?: EntrancePreset
 }
 
 export type InlineCtaProps =
@@ -241,7 +249,7 @@ function showActions(actions: InlineCtaActions): ReactElement {
   const shownButtons = actionButtons.map(showCtaButton)
 
   return (
-    <View style={[looks.card, looks.beside]}>
+    <View style={looks.beside}>
       <View style={looks.copy}>
         <Text style={looks.title}>{actions.title}</Text>
         <Text style={looks.supporting}>{actions.supporting}</Text>
@@ -254,7 +262,7 @@ function showActions(actions: InlineCtaActions): ReactElement {
 
 function showImage(image: InlineCtaImage): ReactElement {
   return (
-    <View style={[looks.card, looks.beside]}>
+    <View style={looks.beside}>
       <View style={looks.imagePanel}>
         <Text style={looks.imageMark}>{image.imageLabel}</Text>
       </View>
@@ -300,7 +308,7 @@ function showEmail(email: InlineCtaEmail, draft: EmailDraft): ReactElement {
   const followUp = showEmailFollowUp(email, draft)
 
   return (
-    <View style={[looks.card, looks.stack]}>
+    <View style={looks.stack}>
       <Text style={looks.title}>{email.title}</Text>
       <Text style={looks.supporting}>{email.supporting}</Text>
       {followUp}
@@ -310,7 +318,7 @@ function showEmail(email: InlineCtaEmail, draft: EmailDraft): ReactElement {
 
 function showChangePlan(plan: InlineCtaChangePlan): ReactElement {
   return (
-    <View style={[looks.card, looks.stack]}>
+    <View style={looks.stack}>
       <Text style={looks.title}>{plan.title}</Text>
 
       <View style={looks.inset}>
@@ -323,7 +331,7 @@ function showChangePlan(plan: InlineCtaChangePlan): ReactElement {
 
 function showUpgrade(upgrade: InlineCtaUpgrade): ReactElement {
   return (
-    <View style={[looks.card, looks.stack]}>
+    <View style={looks.stack}>
       <Text style={looks.title}>{upgrade.title}</Text>
       <Text style={looks.price}>{upgrade.priceLine}</Text>
 
@@ -336,7 +344,7 @@ function showUpgrade(upgrade: InlineCtaUpgrade): ReactElement {
 
 function showPayment(payment: InlineCtaPayment): ReactElement {
   return (
-    <View style={[looks.card, looks.stack]}>
+    <View style={looks.stack}>
       <Text style={looks.title}>{payment.title}</Text>
 
       <View style={looks.inset}>
@@ -350,7 +358,7 @@ function showPayment(payment: InlineCtaPayment): ReactElement {
 
 function showReceipt(receipt: InlineCtaReceipt): ReactElement {
   return (
-    <View style={[looks.card, looks.stack]}>
+    <View style={looks.stack}>
       <Text style={looks.title}>{receipt.title}</Text>
 
       <View style={looks.fileLine}>
@@ -387,6 +395,7 @@ function showArrangement(cta: InlineCtaProps, draft: EmailDraft): ReactElement {
 }
 
 export function InlineCta(cta: InlineCtaProps) {
+  const entrance = cta.entrance ?? 'rise'
   const [typedAddress, setTypedAddress] = useState('')
   const [isAddressSent, setIsAddressSent] = useState(false)
 
@@ -417,5 +426,9 @@ export function InlineCta(cta: InlineCtaProps) {
     onTypeAddress: handleTypeAddress,
   }
 
-  return showArrangement(cta, draft)
+  return (
+    <Entrance preset={entrance} style={looks.card}>
+      {showArrangement(cta, draft)}
+    </Entrance>
+  )
 }

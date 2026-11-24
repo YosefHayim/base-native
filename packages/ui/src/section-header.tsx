@@ -8,6 +8,7 @@ import {
 } from 'react-native'
 
 import { Button, type ButtonVariant } from './button'
+import { Entrance, type EntrancePreset } from './entrance'
 import { Tabs, TabsList, TabsTrigger } from './tabs'
 import { TextField } from './text-field'
 import { theme } from './theme'
@@ -51,6 +52,7 @@ interface SectionHeaderProps {
   supporting: string
   tabs: readonly SectionHeaderTab[] | null
   title: string
+  entrance?: EntrancePreset
 }
 
 interface HeaderActions {
@@ -62,6 +64,9 @@ interface HeaderActions {
 }
 
 const looks = StyleSheet.create({
+  fill: {
+    width: '100%',
+  },
   header: {
     alignSelf: 'stretch',
     width: '100%',
@@ -309,6 +314,7 @@ export function SectionHeader({
   supporting,
   tabs,
   title,
+  entrance = 'rise',
 }: SectionHeaderProps) {
   const [typedSearch, setTypedSearch] = useState('')
 
@@ -328,23 +334,25 @@ export function SectionHeader({
   const tabRow = readTabRow(layout, tabs)
 
   return (
-    <View style={[looks.header, style]}>
-      <View style={looks.group}>
-        <View style={looks.copyBlock}>
-          <View style={looks.titleRow}>
-            <Text accessibilityRole="header" style={titleLook}>
-              {title}
-            </Text>
-            {shownMark}
+    <Entrance preset={entrance} style={looks.fill}>
+      <View style={[looks.header, style]}>
+        <View style={looks.group}>
+          <View style={looks.copyBlock}>
+            <View style={looks.titleRow}>
+              <Text accessibilityRole="header" style={titleLook}>
+                {title}
+              </Text>
+              {shownMark}
+            </View>
+
+            <Text style={looks.supporting}>{supporting}</Text>
           </View>
 
-          <Text style={looks.supporting}>{supporting}</Text>
+          <View style={looks.actions}>{shownActions}</View>
         </View>
 
-        <View style={looks.actions}>{shownActions}</View>
+        {tabRow}
       </View>
-
-      {tabRow}
-    </View>
+    </Entrance>
   )
 }

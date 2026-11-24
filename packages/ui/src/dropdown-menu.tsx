@@ -18,6 +18,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 
+import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
 const INSET_PADDING_START = 32
@@ -499,6 +500,7 @@ interface DropdownMenuProps {
   onOpenChange?: (open: boolean) => void
   children: ReactNode
   style?: StyleProp<ViewStyle>
+  entrance?: EntrancePreset
 }
 
 export function DropdownMenu({
@@ -507,6 +509,7 @@ export function DropdownMenu({
   onOpenChange,
   children,
   style,
+  entrance = 'rise',
 }: DropdownMenuProps) {
   const [storedOpen, setStoredOpen] = useState(defaultOpen)
   const [storedAnchor, setStoredAnchor] = useState<MenuAnchor | null>(null)
@@ -546,9 +549,11 @@ export function DropdownMenu({
   }
 
   return (
-    <sharedMenuOpen.Provider value={openFlags}>
-      <View style={[looks.root, style]}>{children}</View>
-    </sharedMenuOpen.Provider>
+    <Entrance preset={entrance}>
+      <sharedMenuOpen.Provider value={openFlags}>
+        <View style={[looks.root, style]}>{children}</View>
+      </sharedMenuOpen.Provider>
+    </Entrance>
   )
 }
 

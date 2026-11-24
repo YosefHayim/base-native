@@ -15,6 +15,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 
+import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
 const DIALOG_FADE_MILLISECONDS = 200
@@ -34,6 +35,7 @@ interface DialogProps {
   showCloseButton?: boolean
   layout?: DialogLayout
   children: ReactNode
+  entrance?: EntrancePreset
 }
 
 interface CloseButtonProps {
@@ -232,6 +234,7 @@ export function Dialog({
   showCloseButton = true,
   layout = 'stacked',
   children,
+  entrance = 'rise',
 }: DialogProps) {
   function createFade() {
     return new Animated.Value(0)
@@ -303,36 +306,38 @@ export function Dialog({
   const cardArrangement = pickCardArrangement(layout)
 
   return (
-    <Modal
-      animationType="none"
-      transparent
-      visible={isMounted}
-      onRequestClose={handleRequestClose}
-    >
-      <View style={looks.fill}>
-        <Animated.View style={[looks.scrim, { opacity: fade }]}>
-          <Pressable style={looks.scrimPress} onPress={handleRequestClose} />
-        </Animated.View>
-        <Animated.View
-          accessibilityViewIsModal
-          style={[
-            looks.card,
-            cardArrangement,
-            { opacity: fade, transform: [{ scale: cardScale }] },
-          ]}
-        >
-          <DialogFace
-            closeLabel={closeLabel}
-            isCloseShown={showCloseButton}
-            layout={layout}
-            message={message}
-            title={title}
-            onClose={handleRequestClose}
+    <Entrance preset={entrance}>
+      <Modal
+        animationType="none"
+        transparent
+        visible={isMounted}
+        onRequestClose={handleRequestClose}
+      >
+        <View style={looks.fill}>
+          <Animated.View style={[looks.scrim, { opacity: fade }]}>
+            <Pressable style={looks.scrimPress} onPress={handleRequestClose} />
+          </Animated.View>
+          <Animated.View
+            accessibilityViewIsModal
+            style={[
+              looks.card,
+              cardArrangement,
+              { opacity: fade, transform: [{ scale: cardScale }] },
+            ]}
           >
-            {children}
-          </DialogFace>
-        </Animated.View>
-      </View>
-    </Modal>
+            <DialogFace
+              closeLabel={closeLabel}
+              isCloseShown={showCloseButton}
+              layout={layout}
+              message={message}
+              title={title}
+              onClose={handleRequestClose}
+            >
+              {children}
+            </DialogFace>
+          </Animated.View>
+        </View>
+      </Modal>
+    </Entrance>
   )
 }

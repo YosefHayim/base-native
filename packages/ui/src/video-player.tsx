@@ -11,6 +11,7 @@ import {
 import Svg, { Path } from 'react-native-svg'
 
 import { AspectRatio } from './aspect-ratio'
+import { Entrance, type EntrancePreset } from './entrance'
 import { PlayButton, type PlayMarkKind } from './play-button'
 import { theme } from './theme'
 import {
@@ -523,6 +524,7 @@ interface VideoPlayerProps {
   size?: VideoPlayerSize
   thumbnailUrl?: string
   showThumbnailOverlay?: boolean
+  entrance?: EntrancePreset
 }
 
 export function VideoPlayer({
@@ -530,6 +532,7 @@ export function VideoPlayer({
   size = 'md',
   thumbnailUrl,
   videoUrl,
+  entrance = 'rise',
 }: VideoPlayerProps) {
   const [isPlaying, setIsPlaying] = useState(false)
   const [hasStarted, setHasStarted] = useState(false)
@@ -624,52 +627,54 @@ export function VideoPlayer({
   }
 
   return (
-    <AspectRatio ratio={16 / 9}>
-      <View style={looks.stage}>
-        <VideoSurface
-          fullscreenAsk={fullscreenAsk}
-          isMuted={isMuted}
-          isPlaying={isPlaying}
-          playbackRate={playbackRate}
-          seekSeconds={seekSeconds}
-          seekToken={seekToken}
-          videoUrl={videoUrl}
-          volume={volume}
-          onEnded={handleEnded}
-          onFullscreen={handleFullscreenPress}
-          onPlayFailed={handlePlayFailed}
-          onSeekStep={handleSeekStep}
-          onTime={handleTime}
-          onToggleMute={handleMutePress}
-          onTogglePlay={handlePlayPress}
-          onVolumeStep={handleVolumeStep}
-        />
+    <Entrance preset={entrance}>
+      <AspectRatio ratio={16 / 9}>
+        <View style={looks.stage}>
+          <VideoSurface
+            fullscreenAsk={fullscreenAsk}
+            isMuted={isMuted}
+            isPlaying={isPlaying}
+            playbackRate={playbackRate}
+            seekSeconds={seekSeconds}
+            seekToken={seekToken}
+            videoUrl={videoUrl}
+            volume={volume}
+            onEnded={handleEnded}
+            onFullscreen={handleFullscreenPress}
+            onPlayFailed={handlePlayFailed}
+            onSeekStep={handleSeekStep}
+            onTime={handleTime}
+            onToggleMute={handleMutePress}
+            onTogglePlay={handlePlayPress}
+            onVolumeStep={handleVolumeStep}
+          />
 
-        <Poster
-          isVisible={showsPoster}
-          showVeil={showThumbnailOverlay}
-          thumbnailUrl={posterUrl}
-          onPlay={handlePlayPress}
-        />
+          <Poster
+            isVisible={showsPoster}
+            showVeil={showThumbnailOverlay}
+            thumbnailUrl={posterUrl}
+            onPlay={handlePlayPress}
+          />
 
-        <ControlBar
-          currentSeconds={currentSeconds}
-          durationSeconds={durationSeconds}
-          isMuted={isMuted}
-          isPlaying={isPlaying}
-          playbackRate={playbackRate}
-          size={size}
-          trackWidth={trackWidth}
-          onFullscreen={handleFullscreenPress}
-          onMute={handleMutePress}
-          onPlay={handlePlayPress}
-          onSeek={handleSeek}
-          onSpeed={handleSpeedPress}
-          onTrackWidth={handleTrackWidth}
-          onVolume={handleVolumePress}
-        />
-      </View>
-    </AspectRatio>
+          <ControlBar
+            currentSeconds={currentSeconds}
+            durationSeconds={durationSeconds}
+            isMuted={isMuted}
+            isPlaying={isPlaying}
+            playbackRate={playbackRate}
+            size={size}
+            trackWidth={trackWidth}
+            onFullscreen={handleFullscreenPress}
+            onMute={handleMutePress}
+            onPlay={handlePlayPress}
+            onSeek={handleSeek}
+            onSpeed={handleSpeedPress}
+            onTrackWidth={handleTrackWidth}
+            onVolume={handleVolumePress}
+          />
+        </View>
+      </AspectRatio>
+    </Entrance>
   )
 }
 

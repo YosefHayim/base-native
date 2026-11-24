@@ -10,6 +10,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 
+import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
 const HAIRLINE_BORDER_WIDTH = 1
@@ -307,6 +308,7 @@ interface AlertDialogProps {
   defaultOpen?: boolean
   onOpenChange?: (open: boolean) => void
   children: ReactNode
+  entrance?: EntrancePreset
 }
 
 export function AlertDialog({
@@ -314,6 +316,7 @@ export function AlertDialog({
   defaultOpen = false,
   onOpenChange,
   children,
+  entrance = 'rise',
 }: AlertDialogProps) {
   const [storedOpen, setStoredOpen] = useState(defaultOpen)
   const isOpen = readOpenFlag(open, storedOpen)
@@ -340,9 +343,11 @@ export function AlertDialog({
   }
 
   return (
-    <sharedAlertDialogOpen.Provider value={openFlags}>
-      {children}
-    </sharedAlertDialogOpen.Provider>
+    <Entrance preset={entrance}>
+      <sharedAlertDialogOpen.Provider value={openFlags}>
+        {children}
+      </sharedAlertDialogOpen.Provider>
+    </Entrance>
   )
 }
 

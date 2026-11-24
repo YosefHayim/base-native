@@ -8,6 +8,7 @@ import {
 } from 'react-native'
 
 import { ChartLine, type ChartSeries } from './chart'
+import { Entrance, type EntrancePreset } from './entrance'
 import { Metric } from './metric'
 import {
   Sidebar,
@@ -97,6 +98,7 @@ export interface DashboardProps {
   tableHeadingTrailing: string | null
   tableLines: readonly DashboardTableLine[]
   titleCaption: string
+  entrance?: EntrancePreset
 }
 
 interface DashboardPageButtonProps {
@@ -582,6 +584,7 @@ function DashboardPanelView({
 }
 
 export function Dashboard(dashboard: DashboardProps) {
+  const entrance = dashboard.entrance ?? 'rise'
   const openingPage = readOpeningPage(dashboard.pages)
   const [chosenPage, setChosenPage] = useState(openingPage)
 
@@ -603,31 +606,33 @@ export function Dashboard(dashboard: DashboardProps) {
   }
 
   return (
-    <SidebarProvider style={looks.frame}>
-      <Sidebar>
-        <SidebarHeader>
-          <Text style={looks.productName}>{dashboard.productName}</Text>
-        </SidebarHeader>
+    <Entrance preset={entrance} style={looks.frame}>
+      <SidebarProvider style={looks.frame}>
+        <Sidebar>
+          <SidebarHeader>
+            <Text style={looks.productName}>{dashboard.productName}</Text>
+          </SidebarHeader>
 
-        <SidebarContent>
-          <SidebarMenu>{dashboard.pages.map(showPage)}</SidebarMenu>
-        </SidebarContent>
-      </Sidebar>
+          <SidebarContent>
+            <SidebarMenu>{dashboard.pages.map(showPage)}</SidebarMenu>
+          </SidebarContent>
+        </Sidebar>
 
-      <SidebarInset style={looks.inset}>
-        <SidebarTrigger />
+        <SidebarInset style={looks.inset}>
+          <SidebarTrigger />
 
-        <Text
-          accessibilityLabel={dashboard.titleCaption}
-          accessibilityLiveRegion="polite"
-          accessibilityRole="header"
-          style={looks.pageTitle}
-        >
-          {chosenPage}
-        </Text>
+          <Text
+            accessibilityLabel={dashboard.titleCaption}
+            accessibilityLiveRegion="polite"
+            accessibilityRole="header"
+            style={looks.pageTitle}
+          >
+            {chosenPage}
+          </Text>
 
-        <DashboardPanelView dashboard={dashboard} />
-      </SidebarInset>
-    </SidebarProvider>
+          <DashboardPanelView dashboard={dashboard} />
+        </SidebarInset>
+      </SidebarProvider>
+    </Entrance>
   )
 }

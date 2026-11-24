@@ -1,5 +1,13 @@
-import { createContext, type ReactNode, useContext, useState } from 'react'
 import {
+  createContext,
+  type ReactNode,
+  useContext,
+  useEffect,
+  useState,
+} from 'react'
+import {
+  Animated,
+  Platform,
   Pressable,
   type StyleProp,
   StyleSheet,
@@ -8,6 +16,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 
+import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
 type AccordionSelection = 'single' | 'multiple'
@@ -47,6 +56,52 @@ function pickNextMultipleOpenKeys(
   }
 
   return [...current, itemValue]
+}
+
+const CHEVRON_TURN_MILLISECONDS = 200
+
+export function pickChevronTurn(isOpen: boolean): number {
+  const isOpened = isOpen
+
+  if (isOpened) {
+    return 1
+  }
+
+  return 0
+}
+
+function canUseNativeDriver(): boolean {
+  const isWeb = Platform.OS == 'web'
+
+  if (isWeb) {
+    return false
+  }
+
+  return true
+}
+
+function createChevronTurn(isOpen: boolean) {
+  return new Animated.Value(pickChevronTurn(isOpen))
+}
+
+function createPanelOpacity(isOpen: boolean) {
+  const isOpened = isOpen
+
+  if (isOpened) {
+    return new Animated.Value(1)
+  }
+
+  return new Animated.Value(0)
+}
+
+function shouldMountPanel(isOpen: boolean, didOpenChange: boolean): boolean {
+  const isUnchanged = didOpenChange == false
+
+  if (isUnchanged) {
+    return false
+  }
+
+  return isOpen
 }
 
 export function pickNextAccordionValue(
@@ -102,6 +157,51 @@ const looks = StyleSheet.create({
     fontSize: theme.labelSize,
   },
 })
+
+interface AccordionChevronProps {
+  isOpen: boolean
+}
+
+function AccordionChevron({ isOpen }: AccordionChevronProps) {
+  const [turn] = useState(function createTurn() {
+    return createChevronTurn(isOpen)
+  })
+
+  useEffect(
+    function turnChevron() {
+      const nextTurn = pickChevronTurn(isOpen)
+      const isNativeDriver = canUseNativeDriver()
+
+      const spin = Animated.timing(turn, {
+        toValue: nextTurn,
+        duration: CHEVRON_TURN_MILLISECONDS,
+        useNativeDriver: isNativeDriver,
+      })
+
+      spin.start()
+    },
+    [isOpen, turn],
+  )
+
+  const spinStyle = {
+    transform: [
+      {
+        rotate: turn.interpolate({
+          inputRange: [0, 1],
+          outputRange: ['0deg', '90deg'],
+        }),
+      },
+    ],
+  }
+
+  return (
+    <Animated.View style={spinStyle}>
+      <Text accessible={false} style={looks.chevron}>
+        ›
+      </Text>
+    </Animated.View>
+  )
+}
 
 interface AccordionOpen {
   applyOpenKeys: (nextOpenKeys: readonly string[]) => void
@@ -336,6 +436,7 @@ function pickTriggerLook(
 interface AccordionSharedProps {
   children: ReactNode
   disabled?: boolean
+  entrance?: EntrancePreset
   style?: StyleProp<ViewStyle>
 }
 
@@ -384,11 +485,13 @@ export function Accordion(accordionProps: AccordionProps) {
     type: accordionProps.type,
   }
 
+  const entrance = accordionProps.entrance ?? 'rise'
+
   return (
     <sharedAccordionOpen.Provider value={accordionOpen}>
-      <View style={[looks.root, accordionProps.style]}>
-        {accordionProps.children}
-      </View>
+      <Entrance preset={entrance} style={looks.root}>
+        <View style={accordionProps.style}>{accordionProps.children}</View>
+      </Entrance>
     </sharedAccordionOpen.Provider>
   )
 }
@@ -461,9 +564,7 @@ export function AccordionTrigger({ children, style }: AccordionTriggerProps) {
       onPress={handleTriggerPress}
     >
       <Text style={looks.triggerLabel}>{children}</Text>
-      <Text accessible={false} style={looks.chevron}>
-        ›
-      </Text>
+      <AccordionChevron isOpen={isOpen} />
     </Pressable>
   )
 }
@@ -487,16 +588,70 @@ export function AccordionContent({ children, style }: AccordionContentProps) {
   const accordionOpen = useAccordionOpen()
   const section = useAccordionSection()
   const isOpen = accordionOpen.openKeys.includes(section.sectionKey)
+  const [opacity] = useState(function createOpacity() {
+    return createPanelOpacity(isOpen)
+  })
+  const [isMounted, setIsMounted] = useState(isOpen)
+  const [trackedOpen, setTrackedOpen] = useState(isOpen)
 
-  const isClosed = isOpen == false
+  const didOpenChange = isOpen != trackedOpen
 
-  if (isClosed) {
+  if (didOpenChange) {
+    setTrackedOpen(isOpen)
+  }
+
+  const shouldMount = shouldMountPanel(isOpen, didOpenChange)
+
+  if (shouldMount) {
+    setIsMounted(true)
+  }
+
+  useEffect(
+    function fadePanel() {
+      const isOpening = isOpen
+
+      if (isOpening) {
+        const isNativeDriver = canUseNativeDriver()
+
+        const opening = Animated.timing(opacity, {
+          toValue: 1,
+          duration: CHEVRON_TURN_MILLISECONDS,
+          useNativeDriver: isNativeDriver,
+        })
+
+        opening.start()
+
+        return
+      }
+
+      const isNativeDriver = canUseNativeDriver()
+
+      const closing = Animated.timing(opacity, {
+        toValue: 0,
+        duration: CHEVRON_TURN_MILLISECONDS,
+        useNativeDriver: isNativeDriver,
+      })
+
+      closing.start(function hidePanel(done) {
+        const didFinish = done.finished
+
+        if (didFinish) {
+          setIsMounted(false)
+        }
+      })
+    },
+    [isOpen, opacity],
+  )
+
+  const isHidden = isMounted == false
+
+  if (isHidden) {
     return null
   }
 
   return (
-    <View style={[looks.panel, style]}>
+    <Animated.View style={[looks.panel, style, { opacity }]}>
       <AccordionPanelBody>{children}</AccordionPanelBody>
-    </View>
+    </Animated.View>
   )
 }

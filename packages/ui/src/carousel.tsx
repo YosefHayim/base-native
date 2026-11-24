@@ -22,6 +22,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 
+import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
 const controlBorderWidth = 1
@@ -52,6 +53,7 @@ interface CarouselProps {
   orientation?: CarouselOrientation
   style?: StyleProp<ViewStyle>
   visibleCount?: number
+  entrance?: EntrancePreset
 }
 
 interface CarouselContentProps {
@@ -407,6 +409,7 @@ export function Carousel({
   orientation = 'horizontal',
   style,
   visibleCount = 1,
+  entrance = 'rise',
 }: CarouselProps) {
   const scrollerRef = useRef<ScrollViewInstance | null>(null)
   const frameRef = useRef(EMPTY_FRAME)
@@ -525,11 +528,13 @@ export function Carousel({
   }
 
   return (
-    <SharedCarousel.Provider value={share}>
-      <SharedCarouselScroller.Provider value={scrollerRef}>
-        <View style={[looks.root, style]}>{children}</View>
-      </SharedCarouselScroller.Provider>
-    </SharedCarousel.Provider>
+    <Entrance preset={entrance}>
+      <SharedCarousel.Provider value={share}>
+        <SharedCarouselScroller.Provider value={scrollerRef}>
+          <View style={[looks.root, style]}>{children}</View>
+        </SharedCarouselScroller.Provider>
+      </SharedCarousel.Provider>
+    </Entrance>
   )
 }
 

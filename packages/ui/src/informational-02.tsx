@@ -3,6 +3,7 @@ import { StyleSheet, Text, View } from 'react-native'
 
 import { Button } from './button'
 import { Calendar } from './calendar'
+import { Entrance, type EntrancePreset } from './entrance'
 import { HeaderNavigation } from './header-navigation'
 import {
   Table,
@@ -189,6 +190,7 @@ interface InformationalScreenProps {
   header: InformationalHeader
   page: InformationalPage
   words: InformationalWords
+  entrance?: EntrancePreset
 }
 
 interface LedgerPaneProps {
@@ -574,24 +576,27 @@ export function InformationalScreen({
   header,
   page,
   words,
+  entrance = 'rise',
 }: InformationalScreenProps) {
   const main = showMain(page, words)
   const mainLook = pickMainLook(page)
 
   return (
-    <View style={looks.screen}>
-      <HeaderNavigation
-        closeMenuLabel={header.closeMenuLabel}
-        currentCaption={header.currentCaption}
-        links={header.links}
-        menuLabel={header.menuLabel}
-        primaryAction={header.primaryAction}
-        productName={header.productName}
-        secondaryAction={header.secondaryAction}
-        tier="simple"
-      />
+    <Entrance preset={entrance} style={looks.screen}>
+      <View style={looks.screen}>
+        <HeaderNavigation
+          closeMenuLabel={header.closeMenuLabel}
+          currentCaption={header.currentCaption}
+          links={header.links}
+          menuLabel={header.menuLabel}
+          primaryAction={header.primaryAction}
+          productName={header.productName}
+          secondaryAction={header.secondaryAction}
+          tier="simple"
+        />
 
-      <View style={mainLook}>{main}</View>
-    </View>
+        <View style={mainLook}>{main}</View>
+      </View>
+    </Entrance>
   )
 }

@@ -9,6 +9,7 @@ import {
 } from 'react-native'
 import Svg, { Circle, Line, Path, Rect } from 'react-native-svg'
 
+import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
 const MARK_SIZE = 8
@@ -227,21 +228,26 @@ interface ChartContainerProps {
   config: ChartConfig
   children: ReactNode
   style?: StyleProp<ViewStyle>
+  entrance?: EntrancePreset
 }
 
 export function ChartContainer({
   config,
   children,
   style,
+  entrance = 'rise',
 }: ChartContainerProps) {
   const seriesLabels = joinSeriesLabels(config)
+  const columnStyle = [looks.column, style]
 
   return (
-    <sharedChart.Provider value={config}>
-      <View accessibilityLabel={seriesLabels} style={[looks.column, style]}>
-        {children}
-      </View>
-    </sharedChart.Provider>
+    <Entrance preset={entrance} style={columnStyle}>
+      <sharedChart.Provider value={config}>
+        <View accessibilityLabel={seriesLabels} style={columnStyle}>
+          {children}
+        </View>
+      </sharedChart.Provider>
+    </Entrance>
   )
 }
 
@@ -413,12 +419,14 @@ interface VerticalAxisProps {
 interface ChartLineProps {
   series: readonly ChartSeries[]
   style?: StyleProp<ViewStyle>
+  entrance?: EntrancePreset
 }
 
 interface ChartBarsProps {
   series: readonly ChartSeries[]
   axis?: ChartBarsAxis
   style?: StyleProp<ViewStyle>
+  entrance?: EntrancePreset
 }
 
 function readReadingLabel(reading: ChartReading): string {
@@ -1060,18 +1068,30 @@ function SidewaysPlot({ series }: ChartSeriesPlotProps) {
   )
 }
 
-export function ChartLine({ series, style }: ChartLineProps) {
+export function ChartLine({
+  series,
+  style,
+  entrance = 'rise',
+}: ChartLineProps) {
   const slotCount = readSlotCount(series)
   const isThereNoReading = slotCount == 0
 
   if (isThereNoReading) {
-    return <View style={[looks.chart, style]} />
+    const chartStyle = [looks.chart, style]
+
+    return (
+      <Entrance preset={entrance} style={chartStyle}>
+        <View style={chartStyle} />
+      </Entrance>
+    )
   }
 
   return (
-    <ChartFrame series={series} style={style}>
-      <LinePlot series={series} />
-    </ChartFrame>
+    <Entrance preset={entrance}>
+      <ChartFrame series={series} style={style}>
+        <LinePlot series={series} />
+      </ChartFrame>
+    </Entrance>
   )
 }
 
@@ -1079,27 +1099,38 @@ export function ChartBars({
   series,
   axis = 'vertical',
   style,
+  entrance = 'rise',
 }: ChartBarsProps) {
   const slotCount = readSlotCount(series)
   const isThereNoReading = slotCount == 0
 
   if (isThereNoReading) {
-    return <View style={[looks.chart, style]} />
+    const chartStyle = [looks.chart, style]
+
+    return (
+      <Entrance preset={entrance} style={chartStyle}>
+        <View style={chartStyle} />
+      </Entrance>
+    )
   }
 
   const isHorizontal = axis == 'horizontal'
 
   if (isHorizontal) {
     return (
-      <ChartFrame series={series} style={style}>
-        <SidewaysPlot series={series} />
-      </ChartFrame>
+      <Entrance preset={entrance}>
+        <ChartFrame series={series} style={style}>
+          <SidewaysPlot series={series} />
+        </ChartFrame>
+      </Entrance>
     )
   }
 
   return (
-    <ChartFrame series={series} style={style}>
-      <GroupedPlot series={series} />
-    </ChartFrame>
+    <Entrance preset={entrance}>
+      <ChartFrame series={series} style={style}>
+        <GroupedPlot series={series} />
+      </ChartFrame>
+    </Entrance>
   )
 }

@@ -1,6 +1,7 @@
 import type { ReactElement, ReactNode } from 'react'
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 
+import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
 const separatorThickness = 1
@@ -13,6 +14,7 @@ interface SeparatorProps {
   orientation?: SeparatorOrientation
   decorative?: boolean
   style?: StyleProp<ViewStyle>
+  entrance?: EntrancePreset
 }
 
 interface ContentDividerProps {
@@ -85,6 +87,7 @@ export function Separator({
   orientation = 'horizontal',
   decorative = true,
   style,
+  entrance = 'rise',
 }: SeparatorProps) {
   const chosenLook = pickSeparatorLook(orientation)
 
@@ -92,15 +95,21 @@ export function Separator({
 
   if (isDecorative) {
     return (
-      <View
-        accessibilityRole="none"
-        accessible={false}
-        style={[chosenLook, style]}
-      />
+      <Entrance preset={entrance} style={[chosenLook, style]}>
+        <View
+          accessibilityRole="none"
+          accessible={false}
+          style={[chosenLook, style]}
+        />
+      </Entrance>
     )
   }
 
-  return <View accessibilityRole="none" style={[chosenLook, style]} />
+  return (
+    <Entrance preset={entrance} style={[chosenLook, style]}>
+      <View accessibilityRole="none" style={[chosenLook, style]} />
+    </Entrance>
+  )
 }
 
 export function ContentDivider({
