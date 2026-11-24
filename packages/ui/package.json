@@ -34,6 +34,7 @@
     "./alert-dialog": "./src/alert-dialog.tsx",
     "./popover": "./src/popover.tsx",
     "./slider": "./src/slider.tsx",
+    "./field": "./src/field.tsx",
     "./theme": "./src/theme.ts"
   },
   "peerDependencies": {
