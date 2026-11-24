@@ -17,12 +17,12 @@ import {
   type ViewStyle,
 } from 'react-native'
 
+import { CheckMark } from './check-mark'
 import { theme } from './theme'
 
 // A View does not pass the code size down to its text.
 const CODE_DIRECTION = 'ltr'
 const CODE_FONT_FAMILY = 'monospace'
-const copiedMark = '✓'
 
 // Lets a wrapped line shrink to the pane instead of forcing the row wider.
 const codeSlotMinWidth = 0
@@ -521,7 +521,7 @@ function CopyFace({ children, isCopied }: CopyFaceProps) {
   const isMarkCopied = isCopied
 
   if (isMarkCopied) {
-    return <Text style={looks.copyLabel}>{copiedMark}</Text>
+    return <CheckMark />
   }
 
   return <Text style={looks.copyLabel}>{children}</Text>

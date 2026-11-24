@@ -6,9 +6,12 @@ import {
   type ReactElement,
   type ReactNode,
   useContext,
+  useEffect,
   useState,
 } from 'react'
 import {
+  Animated,
+  Platform,
   Pressable,
   type PressableStateCallbackType,
   type StyleProp,
@@ -20,8 +23,11 @@ import {
   type ViewStyle,
 } from 'react-native'
 
+import { CheckMark } from './check-mark'
 import { theme } from './theme'
 
+const ENTRANCE_MILLISECONDS = 200
+const STEP_SLIDE_DISTANCE = 8
 const HAIRLINE_WIDTH = 1
 const LABEL_WEIGHT = '500' as const
 const TITLE_WEIGHT = '600' as const
@@ -177,23 +183,23 @@ const looks = StyleSheet.create({
     borderWidth: HAIRLINE_WIDTH,
     borderColor: theme.border,
     borderRadius: theme.radiusMedium,
+    overflow: 'hidden',
     backgroundColor: theme.transparent,
   },
-  choiceChosen: {
+  choiceFill: {
+    position: 'absolute',
+    top: 0,
+    right: 0,
+    bottom: 0,
+    left: 0,
     backgroundColor: theme.accent,
+    borderRadius: theme.radiusMedium,
   },
   markSlot: {
     width: theme.switchThumb,
     height: theme.switchThumb,
     alignItems: 'center',
     justifyContent: 'center',
-  },
-  mark: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-    lineHeight: theme.labelSize,
-    fontWeight: TITLE_WEIGHT,
-    textAlign: 'center',
   },
   choiceWords: {
     flexGrow: 1,
@@ -434,14 +440,70 @@ function callPress(onPress: (() => void) | undefined) {
   onPress()
 }
 
-function pickChoicePlate(isChosen: boolean): ViewStyle | null {
+function createHiddenOpacity() {
+  return new Animated.Value(0)
+}
+
+function createStepSlide() {
+  return new Animated.Value(STEP_SLIDE_DISTANCE)
+}
+
+function canUseNativeDriver(): boolean {
+  const isWeb = Platform.OS == 'web'
+
+  if (isWeb) {
+    return false
+  }
+
+  return true
+}
+
+function playStepEntrance(opacity: Animated.Value, slide: Animated.Value) {
+  const isNativeDriver = canUseNativeDriver()
+
+  const fade = Animated.timing(opacity, {
+    toValue: 1,
+    duration: ENTRANCE_MILLISECONDS,
+    useNativeDriver: isNativeDriver,
+  })
+
+  const rise = Animated.timing(slide, {
+    toValue: 0,
+    duration: ENTRANCE_MILLISECONDS,
+    useNativeDriver: isNativeDriver,
+  })
+
+  const entrance = Animated.parallel([fade, rise])
+
+  entrance.start()
+}
+
+function readChosenFill(isChosen: boolean): number {
   const isAccent = isChosen
 
   if (isAccent) {
-    return looks.choiceChosen
+    return 1
   }
 
-  return null
+  return 0
+}
+
+function createChosenFill(startChosen: boolean) {
+  const startFill = readChosenFill(startChosen)
+
+  return new Animated.Value(startFill)
+}
+
+function fadeChosenFill(fill: Animated.Value, isChosen: boolean) {
+  const fillTarget = readChosenFill(isChosen)
+
+  const fade = Animated.timing(fill, {
+    toValue: fillTarget,
+    duration: ENTRANCE_MILLISECONDS,
+    useNativeDriver: canUseNativeDriver(),
+  })
+
+  fade.start()
 }
 
 function pickOutlinePressLook(plate: OutlinePress): StyleProp<ViewStyle> {
@@ -574,9 +636,7 @@ function ChoiceMark({ isChosen }: ChoiceMarkProps) {
 
   return (
     <View style={looks.markSlot}>
-      <Text accessible={false} style={looks.mark}>
-        ✓
-      </Text>
+      <CheckMark />
     </View>
   )
 }
@@ -713,13 +773,36 @@ export function QuestionnaireProgress({
 export function QuestionnaireItem({ children, style }: QuestionnaireItemProps) {
   const shared = useQuestionnaireShare()
   const stepIndex = useStepIndex()
+  const [opacity] = useState(createHiddenOpacity)
+  const [slide] = useState(createStepSlide)
   const isCurrentStep = stepIndex == shared.stepIndex
+
+  useEffect(
+    function fadeStepIn() {
+      const isStepHidden = isCurrentStep == false
+
+      if (isStepHidden) {
+        opacity.setValue(0)
+        slide.setValue(STEP_SLIDE_DISTANCE)
+        return
+      }
+
+      playStepEntrance(opacity, slide)
+    },
+    [isCurrentStep, opacity, slide],
+  )
 
   if (isCurrentStep == false) {
     return null
   }
 
-  return <View style={[looks.step, style]}>{children}</View>
+  const entranceLook = { opacity, transform: [{ translateY: slide }] }
+
+  return (
+    <Animated.View style={[looks.step, style, entranceLook]}>
+      {children}
+    </Animated.View>
+  )
 }
 
 export function QuestionnaireTitle({
@@ -756,7 +839,16 @@ export function QuestionnaireChoice({
   const stepIndex = useStepIndex()
   const stored = shared.readAnswer(stepIndex)
   const isChosen = stored == choice
-  const chosenPlate = pickChoicePlate(isChosen)
+  const [fill] = useState(function createStoredFill() {
+    return createChosenFill(isChosen)
+  })
+
+  useEffect(
+    function fadeChosenPlate() {
+      fadeChosenFill(fill, isChosen)
+    },
+    [fill, isChosen],
+  )
 
   function handleChoicePress() {
     shared.storeAnswer(stepIndex, choice)
@@ -766,9 +858,14 @@ export function QuestionnaireChoice({
     <Pressable
       accessibilityRole="radio"
       accessibilityState={{ checked: isChosen }}
-      style={[looks.choice, chosenPlate, style]}
+      style={[looks.choice, style]}
       onPress={handleChoicePress}
     >
+      <Animated.View
+        pointerEvents="none"
+        style={[looks.choiceFill, { opacity: fill }]}
+      />
+
       <ChoiceMark isChosen={isChosen} />
       <View style={looks.choiceWords}>
         {Children.map(children, showChoiceChild)}

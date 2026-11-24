@@ -37,10 +37,15 @@ export const StyleSheet = {
   create: createStyles,
 }
 
+function createAnimatedHost() {
+  return Host
+}
+
 export const Animated = {
   Value: AnimatedValue,
   View: Host,
   Text: Host,
+  createAnimatedComponent: createAnimatedHost,
   timing: startLater,
   loop(step: { start: () => void; stop: () => void }) {
     return step
@@ -48,16 +53,28 @@ export const Animated = {
   parallel: runTogether,
 }
 
+function keepEase(amount: number) {
+  return amount
+}
+
+function easeOut(ease: (amount: number) => number) {
+  return ease
+}
+
 export const Easing = {
-  linear(amount: number) {
-    return amount
-  },
+  linear: keepEase,
+  cubic: keepEase,
+  out: easeOut,
 }
 
 export const PanResponder = {
   create() {
     return { panHandlers: {} }
   },
+}
+
+export const Platform = {
+  OS: 'web',
 }
 
 export const Image = Host

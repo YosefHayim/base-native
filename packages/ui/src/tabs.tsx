@@ -1,5 +1,15 @@
-import { createContext, type ReactNode, useContext, useState } from 'react'
 import {
+  createContext,
+  type ReactNode,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+} from 'react'
+import {
+  Animated,
+  type LayoutChangeEvent,
+  Platform,
   Pressable,
   type StyleProp,
   StyleSheet,
@@ -20,11 +30,21 @@ export function isTriggerSelected(
 }
 
 const LINE_BAR_THICKNESS = 2
+const SLIDE_MILLISECONDS = 200
 const listInset = 3
 const lineListGap = 4
 
 type TabsOrientation = 'horizontal' | 'vertical'
 type TabsListVariant = 'default' | 'line'
+
+interface TriggerFrame {
+  x: number
+  y: number
+  width: number
+  height: number
+}
+
+type TriggerFrames = Readonly<Record<string, TriggerFrame>>
 
 interface TabsShared {
   selectedTab: string | null
@@ -34,6 +54,14 @@ interface TabsShared {
 
 interface TabsListFields {
   variant: TabsListVariant
+  rememberTriggerFrame: (triggerTab: string, frame: TriggerFrame) => void
+}
+
+interface SlidingLook {
+  height?: Animated.Value
+  left?: Animated.Value
+  top?: Animated.Value
+  width?: Animated.Value
 }
 
 const TabsSelection = createContext<TabsShared | null>(null)
@@ -51,6 +79,7 @@ const looks = StyleSheet.create({
   list: {
     alignItems: 'center',
     alignSelf: 'flex-start',
+    position: 'relative',
     padding: listInset,
   },
   listRow: {
@@ -83,11 +112,17 @@ const looks = StyleSheet.create({
     alignItems: 'flex-start',
     justifyContent: 'center',
   },
-  triggerSelected: {
-    backgroundColor: theme.background,
-  },
   triggerClear: {
     backgroundColor: theme.transparent,
+  },
+  indicator: {
+    position: 'absolute',
+    backgroundColor: theme.background,
+    borderRadius: theme.radiusMedium,
+  },
+  lineIndicator: {
+    position: 'absolute',
+    backgroundColor: theme.foreground,
   },
   disabled: {
     opacity: theme.disabledOpacity,
@@ -101,22 +136,6 @@ const looks = StyleSheet.create({
   },
   labelIdle: {
     color: theme.mutedForeground,
-  },
-  barBottom: {
-    backgroundColor: theme.foreground,
-    bottom: 0,
-    end: 0,
-    height: LINE_BAR_THICKNESS,
-    position: 'absolute',
-    start: 0,
-  },
-  barEnd: {
-    backgroundColor: theme.foreground,
-    bottom: 0,
-    end: 0,
-    position: 'absolute',
-    top: 0,
-    width: LINE_BAR_THICKNESS,
   },
   panel: {
     flexGrow: 1,
@@ -199,29 +218,6 @@ function pickTriggerAxis(orientation: TabsOrientation): ViewStyle {
   }
 }
 
-function pickDefaultTriggerPlate(isSelected: boolean): ViewStyle {
-  const isChosen = isSelected
-
-  if (isChosen) {
-    return looks.triggerSelected
-  }
-
-  return looks.triggerClear
-}
-
-function pickTriggerPlate(
-  variant: TabsListVariant,
-  isSelected: boolean,
-): ViewStyle {
-  switch (variant) {
-    case 'line':
-      return looks.triggerClear
-
-    case 'default':
-      return pickDefaultTriggerPlate(isSelected)
-  }
-}
-
 function pickTriggerLabel(isSelected: boolean) {
   const isChosen = isSelected
 
@@ -232,14 +228,240 @@ function pickTriggerLabel(isSelected: boolean) {
   return [looks.label, looks.labelIdle]
 }
 
-function pickLineBar(orientation: TabsOrientation): ViewStyle {
+function isSameTriggerFrame(
+  currentFrame: TriggerFrame,
+  nextFrame: TriggerFrame,
+): boolean {
+  const isSameX = currentFrame.x == nextFrame.x
+
+  if (isSameX == false) {
+    return false
+  }
+
+  const isSameY = currentFrame.y == nextFrame.y
+
+  if (isSameY == false) {
+    return false
+  }
+
+  const isSameWidth = currentFrame.width == nextFrame.width
+
+  if (isSameWidth == false) {
+    return false
+  }
+
+  const isSameHeight = currentFrame.height == nextFrame.height
+
+  if (isSameHeight == false) {
+    return false
+  }
+
+  return true
+}
+
+function keepTriggerFrames(
+  currentFrames: TriggerFrames,
+  triggerTab: string,
+  nextFrame: TriggerFrame,
+): TriggerFrames {
+  const currentFrame = currentFrames[triggerTab]
+
+  const isMissing = currentFrame == null
+
+  if (isMissing) {
+    return {
+      ...currentFrames,
+      [triggerTab]: nextFrame,
+    }
+  }
+
+  const isUnchanged = isSameTriggerFrame(currentFrame, nextFrame)
+
+  if (isUnchanged) {
+    return currentFrames
+  }
+
+  return {
+    ...currentFrames,
+    [triggerTab]: nextFrame,
+  }
+}
+
+function readSelectedFrame(
+  frames: TriggerFrames,
+  selectedTab: string | null,
+): TriggerFrame | null {
+  const isThereNoSelectedTab = selectedTab == null
+
+  if (isThereNoSelectedTab) {
+    return null
+  }
+
+  const frame = frames[selectedTab]
+
+  const isFrameMissing = frame == null
+
+  if (isFrameMissing) {
+    return null
+  }
+
+  return frame
+}
+
+function readIndicatorShift(
+  frame: TriggerFrame,
+  orientation: TabsOrientation,
+): number {
   switch (orientation) {
     case 'horizontal':
-      return looks.barBottom
+      return frame.x
 
     case 'vertical':
-      return looks.barEnd
+      return frame.y
   }
+}
+
+function readIndicatorSpan(
+  frame: TriggerFrame,
+  orientation: TabsOrientation,
+): number {
+  switch (orientation) {
+    case 'horizontal':
+      return frame.width
+
+    case 'vertical':
+      return frame.height
+  }
+}
+
+function readLineStart(
+  frame: TriggerFrame,
+  orientation: TabsOrientation,
+): number {
+  switch (orientation) {
+    case 'horizontal':
+      return frame.y + frame.height - LINE_BAR_THICKNESS
+
+    case 'vertical':
+      return frame.x + frame.width - LINE_BAR_THICKNESS
+  }
+}
+
+function readDefaultCrossPlace(
+  frame: TriggerFrame,
+  orientation: TabsOrientation,
+): ViewStyle {
+  switch (orientation) {
+    case 'horizontal':
+      return {
+        top: frame.y,
+        height: frame.height,
+      }
+
+    case 'vertical':
+      return {
+        left: frame.x,
+        width: frame.width,
+      }
+  }
+}
+
+function readLineCrossPlace(
+  frame: TriggerFrame,
+  orientation: TabsOrientation,
+): ViewStyle {
+  const lineStart = readLineStart(frame, orientation)
+
+  switch (orientation) {
+    case 'horizontal':
+      return {
+        top: lineStart,
+        height: LINE_BAR_THICKNESS,
+      }
+
+    case 'vertical':
+      return {
+        left: lineStart,
+        width: LINE_BAR_THICKNESS,
+      }
+  }
+}
+
+function readCrossPlace(
+  frame: TriggerFrame,
+  orientation: TabsOrientation,
+  variant: TabsListVariant,
+): ViewStyle {
+  switch (variant) {
+    case 'default':
+      return readDefaultCrossPlace(frame, orientation)
+
+    case 'line':
+      return readLineCrossPlace(frame, orientation)
+  }
+}
+
+function pickIndicatorChrome(variant: TabsListVariant): ViewStyle {
+  switch (variant) {
+    case 'default':
+      return looks.indicator
+
+    case 'line':
+      return looks.lineIndicator
+  }
+}
+
+function readSlidingLook(
+  orientation: TabsOrientation,
+  shift: Animated.Value,
+  span: Animated.Value,
+): SlidingLook {
+  switch (orientation) {
+    case 'horizontal':
+      return {
+        left: shift,
+        width: span,
+      }
+
+    case 'vertical':
+      return {
+        top: shift,
+        height: span,
+      }
+  }
+}
+
+function createIndicatorAmount(start: number) {
+  return new Animated.Value(start)
+}
+
+interface IndicatorMotion {
+  shift: Animated.Value
+  span: Animated.Value
+  frame: TriggerFrame
+  orientation: TabsOrientation
+}
+
+function playIndicatorSlide(motion: IndicatorMotion) {
+  const nextShift = readIndicatorShift(motion.frame, motion.orientation)
+  const nextSpan = readIndicatorSpan(motion.frame, motion.orientation)
+
+  // Width is not a transform, so the native driver cannot run it.
+  const slide = Animated.timing(motion.shift, {
+    toValue: nextShift,
+    duration: SLIDE_MILLISECONDS,
+    useNativeDriver: false,
+  })
+
+  const resize = Animated.timing(motion.span, {
+    toValue: nextSpan,
+    duration: SLIDE_MILLISECONDS,
+    useNativeDriver: false,
+  })
+
+  const travel = Animated.parallel([slide, resize])
+
+  travel.start()
 }
 
 function useTabsShared(): TabsShared {
@@ -254,7 +476,7 @@ function useTabsShared(): TabsShared {
   return shared
 }
 
-function useTabsListVariant(): TabsListVariant {
+function useTabsListFields(): TabsListFields {
   const listFields = useContext(TabsListSelection)
 
   const isMissingList = listFields == null
@@ -263,31 +485,15 @@ function useTabsListVariant(): TabsListVariant {
     throw new Error('TabsTrigger must sit inside TabsList')
   }
 
-  return listFields.variant
+  return listFields
 }
 
-interface LineBarProps {
-  variant: TabsListVariant
-  orientation: TabsOrientation
-  isSelected: boolean
-}
+function placeIndicator(motion: IndicatorMotion) {
+  const nextShift = readIndicatorShift(motion.frame, motion.orientation)
+  const nextSpan = readIndicatorSpan(motion.frame, motion.orientation)
 
-function LineBar({ variant, orientation, isSelected }: LineBarProps) {
-  const isLine = variant == 'line'
-
-  if (isLine == false) {
-    return null
-  }
-
-  const isBarShown = isSelected
-
-  if (isBarShown == false) {
-    return null
-  }
-
-  const barLook = pickLineBar(orientation)
-
-  return <View style={barLook} />
+  motion.shift.setValue(nextShift)
+  motion.span.setValue(nextSpan)
 }
 
 interface TriggerLabelProps {
@@ -361,6 +567,81 @@ export function Tabs({
   )
 }
 
+interface SlidingIndicatorProps {
+  frame: TriggerFrame
+  orientation: TabsOrientation
+  variant: TabsListVariant
+}
+
+function SlidingIndicator({
+  frame,
+  orientation,
+  variant,
+}: SlidingIndicatorProps) {
+  const [shift] = useState(function createStoredShift() {
+    return createIndicatorAmount(readIndicatorShift(frame, orientation))
+  })
+  const [span] = useState(function createStoredSpan() {
+    return createIndicatorAmount(readIndicatorSpan(frame, orientation))
+  })
+  const hasPlaced = useRef(false)
+
+  useEffect(
+    function slideIndicator() {
+      const motion: IndicatorMotion = {
+        frame,
+        orientation,
+        shift,
+        span,
+      }
+
+      const isFirstPlace = hasPlaced.current == false
+
+      if (isFirstPlace) {
+        placeIndicator(motion)
+        hasPlaced.current = true
+        return
+      }
+
+      playIndicatorSlide(motion)
+    },
+    [frame, orientation, shift, span],
+  )
+
+  const chrome = pickIndicatorChrome(variant)
+  const crossPlace = readCrossPlace(frame, orientation, variant)
+  const slidingLook = readSlidingLook(orientation, shift, span)
+
+  return (
+    <Animated.View
+      pointerEvents="none"
+      style={[chrome, crossPlace, slidingLook]}
+    />
+  )
+}
+
+interface TabsIndicatorProps {
+  frame: TriggerFrame | null
+  orientation: TabsOrientation
+  variant: TabsListVariant
+}
+
+function TabsIndicator({ frame, orientation, variant }: TabsIndicatorProps) {
+  const isFrameMissing = frame == null
+
+  if (isFrameMissing) {
+    return null
+  }
+
+  return (
+    <SlidingIndicator
+      frame={frame}
+      orientation={orientation}
+      variant={variant}
+    />
+  )
+}
+
 interface TabsListProps {
   children: ReactNode
   style?: StyleProp<ViewStyle>
@@ -373,18 +654,35 @@ export function TabsList({
   variant = 'default',
 }: TabsListProps) {
   const shared = useTabsShared()
+  const [frames, setFrames] = useState<TriggerFrames>({})
   const direction = pickListDirection(shared.orientation)
   const chrome = pickListChrome(variant)
   const extraLook = style ?? null
   const listLook = [looks.list, direction, chrome, extraLook]
 
+  function rememberTriggerFrame(triggerTab: string, nextFrame: TriggerFrame) {
+    function keepFrames(currentFrames: TriggerFrames) {
+      return keepTriggerFrames(currentFrames, triggerTab, nextFrame)
+    }
+
+    setFrames(keepFrames)
+  }
+
   const listFields: TabsListFields = {
+    rememberTriggerFrame,
     variant,
   }
+  const selectedFrame = readSelectedFrame(frames, shared.selectedTab)
 
   return (
     <TabsListSelection.Provider value={listFields}>
       <View accessibilityRole="tablist" style={listLook}>
+        <TabsIndicator
+          frame={selectedFrame}
+          orientation={shared.orientation}
+          variant={variant}
+        />
+
         {children}
       </View>
     </TabsListSelection.Provider>
@@ -405,11 +703,10 @@ export function TabsTrigger({
   disabled,
 }: TabsTriggerProps) {
   const shared = useTabsShared()
-  const variant = useTabsListVariant()
+  const listFields = useTabsListFields()
   const isDisabled = disabled == true
 
   const isSelected = readIsTriggerSelected(shared.selectedTab, triggerTab)
-  const plate = pickTriggerPlate(variant, isSelected)
   const axis = pickTriggerAxis(shared.orientation)
   const extraLook = style ?? null
 
@@ -423,14 +720,31 @@ export function TabsTrigger({
     shared.selectTab(triggerTab)
   }
 
+  function handleTriggerLayout(layoutEvent: LayoutChangeEvent) {
+    const layout = layoutEvent.nativeEvent.layout
+
+    listFields.rememberTriggerFrame(triggerTab, {
+      x: layout.x,
+      y: layout.y,
+      width: layout.width,
+      height: layout.height,
+    })
+  }
+
   function pickPressableLook(): StyleProp<ViewStyle> {
     const isPressBlocked = isDisabled
 
     if (isPressBlocked) {
-      return [looks.trigger, plate, axis, looks.disabled, extraLook]
+      return [
+        looks.trigger,
+        looks.triggerClear,
+        axis,
+        looks.disabled,
+        extraLook,
+      ]
     }
 
-    return [looks.trigger, plate, axis, extraLook]
+    return [looks.trigger, looks.triggerClear, axis, extraLook]
   }
 
   const triggerLook = pickPressableLook()
@@ -440,16 +754,11 @@ export function TabsTrigger({
       accessibilityRole="tab"
       accessibilityState={{ disabled: isDisabled, selected: isSelected }}
       disabled={isDisabled}
+      onLayout={handleTriggerLayout}
       style={triggerLook}
       onPress={handleTriggerPress}
     >
       <TriggerLabel isSelected={isSelected}>{children}</TriggerLabel>
-
-      <LineBar
-        isSelected={isSelected}
-        orientation={shared.orientation}
-        variant={variant}
-      />
     </Pressable>
   )
 }
@@ -460,20 +769,59 @@ interface TabsContentProps {
   style?: StyleProp<ViewStyle>
 }
 
+function createHiddenOpacity() {
+  return new Animated.Value(0)
+}
+
+function canUseNativeDriver(): boolean {
+  const isWeb = Platform.OS == 'web'
+
+  if (isWeb) {
+    return false
+  }
+
+  return true
+}
+
+function playPanelEntrance(opacity: Animated.Value) {
+  const fade = Animated.timing(opacity, {
+    toValue: 1,
+    duration: SLIDE_MILLISECONDS,
+    useNativeDriver: canUseNativeDriver(),
+  })
+
+  fade.start()
+}
+
 export function TabsContent({
   value: panelTab,
   children,
   style,
 }: TabsContentProps) {
   const shared = useTabsShared()
+  const [opacity] = useState(createHiddenOpacity)
   const isPanelSelected = readIsTriggerSelected(shared.selectedTab, panelTab)
+
+  useEffect(
+    function fadePanelIn() {
+      const isPanelHidden = isPanelSelected == false
+
+      if (isPanelHidden) {
+        opacity.setValue(0)
+        return
+      }
+
+      playPanelEntrance(opacity)
+    },
+    [isPanelSelected, opacity],
+  )
 
   if (isPanelSelected == false) {
     return null
   }
 
   const extraLook = style ?? null
-  const panelLook = [looks.panel, extraLook]
+  const panelLook = [looks.panel, extraLook, { opacity }]
 
-  return <View style={panelLook}>{children}</View>
+  return <Animated.View style={panelLook}>{children}</Animated.View>
 }

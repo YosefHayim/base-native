@@ -38,9 +38,8 @@ const looks = StyleSheet.create({
   labelRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'space-between',
-    gap: theme.captionGap,
-    width: FULL_WIDTH,
+    alignSelf: 'flex-start',
+    gap: theme.actionGap,
   },
   labelError: {
     color: theme.destructive,

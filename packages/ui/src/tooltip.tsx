@@ -10,11 +10,14 @@ import {
   useState,
 } from 'react'
 import {
+  Animated,
+  Platform,
   Pressable,
   type StyleProp,
   StyleSheet,
   Text,
   type TextStyle,
+  useWindowDimensions,
   View,
   type ViewInstance,
   type ViewStyle,
@@ -23,9 +26,142 @@ import {
 import { theme } from './theme'
 
 const ARROW_SIDE = 8
+const TOOLTIP_GAP = 8
+const CARD_CENTER_SHIFT = '-50%' as const
 
 const arrowOutset = ARROW_SIDE / 2
 const arrowTurn = '45deg'
+
+type TooltipShiftAxis = 'x' | 'y'
+
+interface TooltipEntrance {
+  opacity: Animated.Value
+  transform: (
+    | { scale: Animated.Value }
+    | { translateX: Animated.Value | typeof CARD_CENTER_SHIFT }
+    | { translateY: Animated.Value | typeof CARD_CENTER_SHIFT }
+  )[]
+}
+
+function createHiddenOpacity() {
+  return new Animated.Value(0)
+}
+
+function createHiddenScale() {
+  const entranceScale = 0.95
+
+  return new Animated.Value(entranceScale)
+}
+
+function readShiftStart(side: TooltipSide): number {
+  switch (side) {
+    case 'top':
+      return TOOLTIP_GAP
+
+    case 'bottom':
+      return -TOOLTIP_GAP
+
+    case 'left':
+      return TOOLTIP_GAP
+
+    case 'right':
+      return -TOOLTIP_GAP
+  }
+}
+
+function createEntranceShift(side: TooltipSide) {
+  const shiftStart = readShiftStart(side)
+
+  return new Animated.Value(shiftStart)
+}
+
+function pickShiftAxis(side: TooltipSide): TooltipShiftAxis {
+  switch (side) {
+    case 'top':
+      return 'y'
+
+    case 'bottom':
+      return 'y'
+
+    case 'left':
+      return 'x'
+
+    case 'right':
+      return 'x'
+  }
+}
+
+function canUseNativeDriver(): boolean {
+  const isWeb = Platform.OS == 'web'
+
+  if (isWeb) {
+    return false
+  }
+
+  return true
+}
+
+function playTooltipEntrance(
+  opacity: Animated.Value,
+  scale: Animated.Value,
+  shift: Animated.Value,
+) {
+  const entranceMilliseconds = 200
+  const isNativeDriver = canUseNativeDriver()
+
+  const fade = Animated.timing(opacity, {
+    toValue: 1,
+    duration: entranceMilliseconds,
+    useNativeDriver: isNativeDriver,
+  })
+
+  const grow = Animated.timing(scale, {
+    toValue: 1,
+    duration: entranceMilliseconds,
+    useNativeDriver: isNativeDriver,
+  })
+
+  const slide = Animated.timing(shift, {
+    toValue: 0,
+    duration: entranceMilliseconds,
+    useNativeDriver: isNativeDriver,
+  })
+
+  const entrance = Animated.parallel([fade, grow, slide])
+
+  entrance.start()
+}
+
+function readEntranceLook(
+  side: TooltipSide,
+  opacity: Animated.Value,
+  scale: Animated.Value,
+  shift: Animated.Value,
+): TooltipEntrance {
+  const axis = pickShiftAxis(side)
+
+  switch (axis) {
+    case 'y':
+      return {
+        opacity,
+        transform: [
+          { translateX: CARD_CENTER_SHIFT },
+          { translateY: shift },
+          { scale },
+        ],
+      }
+
+    case 'x':
+      return {
+        opacity,
+        transform: [
+          { translateY: CARD_CENTER_SHIFT },
+          { translateX: shift },
+          { scale },
+        ],
+      }
+  }
+}
 
 type TooltipSide = 'top' | 'right' | 'bottom' | 'left'
 
@@ -50,13 +186,16 @@ interface TooltipAnchor {
   sideOffset: number
   triggerFrame: WindowFrame | null
   rootFrame: WindowFrame | null
+  windowWidth: number
+  windowHeight: number
 }
 
 interface PlacedAnchor {
   side: TooltipSide
   sideOffset: number
   triggerFrame: WindowFrame
-  rootFrame: WindowFrame
+  windowWidth: number
+  windowHeight: number
 }
 
 // A missing parent is a bug, so the parts throw instead of guessing a flag.
@@ -188,37 +327,61 @@ function isFrameEmpty(frame: WindowFrame) {
 }
 
 function placeCard(anchor: PlacedAnchor): ViewStyle {
-  const relativeLeft = anchor.triggerFrame.left - anchor.rootFrame.left
-  const relativeTop = anchor.triggerFrame.top - anchor.rootFrame.top
+  const triggerCenterX =
+    anchor.triggerFrame.left + anchor.triggerFrame.width / 2
+  const triggerCenterY =
+    anchor.triggerFrame.top + anchor.triggerFrame.height / 2
 
   switch (anchor.side) {
     case 'top':
       return {
         position: 'absolute',
-        bottom: anchor.rootFrame.height - relativeTop + anchor.sideOffset,
-        left: relativeLeft,
+        left: triggerCenterX,
+        bottom:
+          anchor.windowHeight - anchor.triggerFrame.top + anchor.sideOffset,
       }
 
     case 'right':
       return {
         position: 'absolute',
-        left: relativeLeft + anchor.triggerFrame.width + anchor.sideOffset,
-        top: relativeTop,
+        left:
+          anchor.triggerFrame.left +
+          anchor.triggerFrame.width +
+          anchor.sideOffset,
+        top: triggerCenterY,
       }
 
     case 'bottom':
       return {
         position: 'absolute',
-        top: relativeTop + anchor.triggerFrame.height + anchor.sideOffset,
-        left: relativeLeft,
+        left: triggerCenterX,
+        top:
+          anchor.triggerFrame.top +
+          anchor.triggerFrame.height +
+          anchor.sideOffset,
       }
 
     case 'left':
       return {
         position: 'absolute',
-        right: anchor.rootFrame.width - relativeLeft + anchor.sideOffset,
-        top: relativeTop,
+        right:
+          anchor.windowWidth - anchor.triggerFrame.left + anchor.sideOffset,
+        top: triggerCenterY,
       }
+  }
+}
+
+function readOverlayLook(
+  rootFrame: WindowFrame,
+  windowWidth: number,
+  windowHeight: number,
+): ViewStyle {
+  return {
+    position: 'absolute',
+    left: -rootFrame.left,
+    top: -rootFrame.top,
+    width: windowWidth,
+    height: windowHeight,
   }
 }
 
@@ -254,23 +417,11 @@ function readCardPlacement(anchor: TooltipAnchor): ViewStyle | null {
     side: anchor.side,
     sideOffset: anchor.sideOffset,
     triggerFrame,
-    rootFrame,
+    windowWidth: anchor.windowWidth,
+    windowHeight: anchor.windowHeight,
   }
 
   return placeCard(placedAnchor)
-}
-
-function pickShownSide(
-  side: TooltipSide,
-  placement: ViewStyle | null,
-): TooltipSide {
-  const isPlacementMissing = placement == null
-
-  if (isPlacementMissing) {
-    return 'bottom'
-  }
-
-  return side
 }
 
 function pickArrowLook(side: TooltipSide): ViewStyle {
@@ -287,50 +438,6 @@ function pickArrowLook(side: TooltipSide): ViewStyle {
     case 'left':
       return looks.arrowOnRight
   }
-}
-
-function readFlowCardLook(
-  sideOffset: number,
-  style: StyleProp<ViewStyle> | undefined,
-) {
-  const fallbackPlace = {
-    marginTop: sideOffset,
-  }
-
-  const isStyleMissing = style == null
-
-  if (isStyleMissing) {
-    return [looks.card, fallbackPlace]
-  }
-
-  return [looks.card, fallbackPlace, style]
-}
-
-function readFloatingCardLook(
-  placement: ViewStyle,
-  style: StyleProp<ViewStyle> | undefined,
-) {
-  const isStyleMissing = style == null
-
-  if (isStyleMissing) {
-    return [looks.card, placement]
-  }
-
-  return [looks.card, placement, style]
-}
-
-function pickCardLook(
-  placement: ViewStyle | null,
-  sideOffset: number,
-  style: StyleProp<ViewStyle> | undefined,
-) {
-  const isPlacementMissing = placement == null
-
-  if (isPlacementMissing) {
-    return readFlowCardLook(sideOffset, style)
-  }
-
-  return readFloatingCardLook(placement, style)
 }
 
 function pickTriggerLook(style: StyleProp<ViewStyle> | undefined) {
@@ -393,32 +500,37 @@ function useTooltip(): TooltipFlags {
 interface TooltipCardProps {
   children: ReactNode
   side: TooltipSide
-  sideOffset: number
-  placement: ViewStyle | null
+  placement: ViewStyle
   style: StyleProp<ViewStyle>
 }
 
-function TooltipCard({
-  children,
-  side,
-  sideOffset,
-  placement,
-  style,
-}: TooltipCardProps) {
-  const shownSide = pickShownSide(side, placement)
-  const arrowLook = pickArrowLook(shownSide)
-  const cardLook = pickCardLook(placement, sideOffset, style)
+function TooltipCard({ children, side, placement, style }: TooltipCardProps) {
+  const [opacity] = useState(createHiddenOpacity)
+  const [scale] = useState(createHiddenScale)
+  const [shift] = useState(function createStoredShift() {
+    return createEntranceShift(side)
+  })
+
+  useEffect(
+    function fadeCardIn() {
+      playTooltipEntrance(opacity, scale, shift)
+    },
+    [opacity, scale, shift],
+  )
+
+  const arrowLook = pickArrowLook(side)
+  const entranceLook = readEntranceLook(side, opacity, scale, shift)
   const tipChild = readTooltipChild(children, looks.tip)
 
   return (
-    <View
+    <Animated.View
       // Moving onto the tip must not count as leaving the trigger.
       pointerEvents="none"
-      style={cardLook}
+      style={[looks.card, placement, style, entranceLook]}
     >
       {tipChild}
       <View style={[looks.arrow, arrowLook]} />
-    </View>
+    </Animated.View>
   )
 }
 
@@ -670,10 +782,11 @@ interface TooltipContentProps {
 export function TooltipContent({
   children,
   side = 'top',
-  sideOffset = 0,
+  sideOffset = TOOLTIP_GAP,
   style,
 }: TooltipContentProps) {
   const tooltip = useTooltip()
+  const windowSize = useWindowDimensions()
 
   const isClosed = tooltip.isOpen == false
 
@@ -686,17 +799,36 @@ export function TooltipContent({
     sideOffset,
     triggerFrame: tooltip.triggerFrame,
     rootFrame: tooltip.rootFrame,
+    windowWidth: windowSize.width,
+    windowHeight: windowSize.height,
   })
+
+  const isPlacementMissing = placement == null
+
+  if (isPlacementMissing) {
+    return null
+  }
+
+  const rootFrame = tooltip.rootFrame
+
+  const isRootMissing = rootFrame == null
+
+  if (isRootMissing) {
+    return null
+  }
+
   const cardStyle = style ?? null
+  const overlayLook = readOverlayLook(
+    rootFrame,
+    windowSize.width,
+    windowSize.height,
+  )
 
   return (
-    <TooltipCard
-      placement={placement}
-      side={side}
-      sideOffset={sideOffset}
-      style={cardStyle}
-    >
-      {children}
-    </TooltipCard>
+    <View pointerEvents="none" style={overlayLook}>
+      <TooltipCard placement={placement} side={side} style={cardStyle}>
+        {children}
+      </TooltipCard>
+    </View>
   )
 }
