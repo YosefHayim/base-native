@@ -1,0 +1,13 @@
+{
+  "title": "Not found",
+  "description": "A centered notice when an address is missing, the page is down, or the person can search for another page.",
+  "code": "404",
+  "message": "That address does not lead anywhere.",
+  "downMessage": "This page is down for a little while.",
+  "home": "Go home",
+  "support": "Ask for help",
+  "homeNote": "On the way home",
+  "searchLabel": "Find a page",
+  "searchPlaceholder": "Page name",
+  "searchButton": "Search"
+}

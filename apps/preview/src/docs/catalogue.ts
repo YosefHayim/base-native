@@ -107,6 +107,7 @@ export type CatalogueHref =
   | '/components/forgot-password'
   | '/components/tree-view'
   | '/components/gradient-picker'
+  | '/components/not-found'
 
 export interface CatalogueComingEntry {
   kind: 'coming'
@@ -264,4 +265,5 @@ export const catalogueEntries: CatalogueEntry[] = [
   createLiveCard('Forgot password', '/components/forgot-password'),
   createLiveCard('Tree view', '/components/tree-view'),
   createLiveCard('Gradient picker', '/components/gradient-picker'),
+  createLiveCard('Not found', '/components/not-found'),
 ]
