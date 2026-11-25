@@ -2,8 +2,6 @@
 
 Styled [React Native](https://reactnative.dev/) controls you keep in your app. One file per control, written with `StyleSheet` and `Animated`.
 
-Docs: https://yosefhayim.github.io/base-native
-
 ## Why
 
 I could not find a React Native kit whose peers were **only [React](https://react.dev/) and React Native**. The ones I found were a Material theme, Tailwind classes, or a style compiler.
