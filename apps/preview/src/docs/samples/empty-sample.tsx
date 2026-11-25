@@ -56,12 +56,15 @@ const emptyBorderWidth = 1
 const emptyMediaSide = 40
 const emptyHeaderChildCount = 3
 const emptyHeaderGapCount = emptyHeaderChildCount - 1
+const descriptionLineCount = 2
 const emptyHeaderHeight =
   emptyMediaSide +
   titleLineHeight +
-  labelLineHeight +
+  labelLineHeight * descriptionLineCount +
   theme.actionGap * emptyHeaderGapCount
-const emptySampleWidth = theme.dialogMaxWidth
+// Card content on the narrow grid, before the frame scales it.
+const narrowCardContentWidth = 220
+const emptySampleWidth = narrowCardContentWidth
 const emptySampleHeight =
   theme.dialogPadding * 2 +
   emptyBorderWidth * 2 +

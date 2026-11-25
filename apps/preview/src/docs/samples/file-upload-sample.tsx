@@ -47,7 +47,9 @@ const uploadDetailHeight =
 const uploadRowContentHeight = Math.max(fileMarkSide, uploadDetailHeight)
 const uploadRowHeight =
   theme.dialogPadding * 2 + uploadBorderWidth * 2 + uploadRowContentHeight
-const uploadSampleWidth = theme.dialogMaxWidth
+// Card content on the narrow grid, before the frame scales it.
+const narrowCardContentWidth = 220
+const uploadSampleWidth = narrowCardContentWidth
 const uploadSampleHeight = uploadZoneHeight + theme.dialogGap + uploadRowHeight
 
 function leaveUploadPress() {}
