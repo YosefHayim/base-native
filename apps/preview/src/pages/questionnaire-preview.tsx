@@ -18,8 +18,8 @@ import {
 import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, View } from 'react-native'
-
 import copy from '@/copy/questionnaire.json'
+import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
 interface ChoiceCopy {
   choice: string
@@ -40,18 +40,6 @@ const STEP_ONE_CHOICES: readonly ChoiceCopy[] = [
   },
 ]
 
-const looks = StyleSheet.create({
-  sheet: {
-    width: '100%',
-    maxWidth: theme.dialogMaxWidth,
-  },
-  laterActions: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: theme.actionGap,
-  },
-})
-
 function showStepOneChoice(choiceCopy: ChoiceCopy) {
   return (
     <QuestionnaireChoice key={choiceCopy.choice} value={choiceCopy.choice}>
@@ -71,45 +59,65 @@ export function QuestionnairePreview() {
   }
 
   return (
-    <Questionnaire style={looks.sheet}>
-      <QuestionnaireProgress>{copy.progressPattern}</QuestionnaireProgress>
+    <SampleBoard>
+      <SampleGroup note={copy.stepsNote} title={copy.stepsTitle}>
+        <SampleCase api={copy.stepsApi} name={copy.stepsName} span="full">
+          <Questionnaire style={looks.sheet}>
+            <QuestionnaireProgress>
+              {copy.progressPattern}
+            </QuestionnaireProgress>
 
-      <QuestionnaireItem>
-        <QuestionnaireTitle>{copy.stepOneTitle}</QuestionnaireTitle>
+            <QuestionnaireItem>
+              <QuestionnaireTitle>{copy.stepOneTitle}</QuestionnaireTitle>
 
-        <QuestionnaireDescription>
-          {copy.stepOneDescription}
-        </QuestionnaireDescription>
+              <QuestionnaireDescription>
+                {copy.stepOneDescription}
+              </QuestionnaireDescription>
 
-        <QuestionnaireChoices>
-          {STEP_ONE_CHOICES.map(showStepOneChoice)}
-        </QuestionnaireChoices>
+              <QuestionnaireChoices>
+                {STEP_ONE_CHOICES.map(showStepOneChoice)}
+              </QuestionnaireChoices>
 
-        <QuestionnaireError />
-      </QuestionnaireItem>
+              <QuestionnaireError />
+            </QuestionnaireItem>
 
-      <QuestionnaireItem>
-        <QuestionnaireTitle>{copy.stepTwoTitle}</QuestionnaireTitle>
+            <QuestionnaireItem>
+              <QuestionnaireTitle>{copy.stepTwoTitle}</QuestionnaireTitle>
 
-        <QuestionnaireDescription>
-          {copy.stepTwoDescription}
-        </QuestionnaireDescription>
+              <QuestionnaireDescription>
+                {copy.stepTwoDescription}
+              </QuestionnaireDescription>
 
-        <QuestionnaireInput
-          placeholder={copy.answerPlaceholder}
-          value={typedNote}
-          onChangeText={handleNoteChange}
-        />
-      </QuestionnaireItem>
+              <QuestionnaireInput
+                placeholder={copy.answerPlaceholder}
+                value={typedNote}
+                onChangeText={handleNoteChange}
+              />
+            </QuestionnaireItem>
 
-      <QuestionnaireActions>
-        <QuestionnairePrevious>{copy.previous}</QuestionnairePrevious>
-        <View style={looks.laterActions}>
-          <QuestionnaireSkip>{copy.skip}</QuestionnaireSkip>
-          <QuestionnaireNext>{copy.next}</QuestionnaireNext>
-          <QuestionnaireSubmit>{copy.submit}</QuestionnaireSubmit>
-        </View>
-      </QuestionnaireActions>
-    </Questionnaire>
+            <QuestionnaireActions>
+              <QuestionnairePrevious>{copy.previous}</QuestionnairePrevious>
+              <View style={looks.laterActions}>
+                <QuestionnaireSkip>{copy.skip}</QuestionnaireSkip>
+                <QuestionnaireNext>{copy.next}</QuestionnaireNext>
+                <QuestionnaireSubmit>{copy.submit}</QuestionnaireSubmit>
+              </View>
+            </QuestionnaireActions>
+          </Questionnaire>
+        </SampleCase>
+      </SampleGroup>
+    </SampleBoard>
   )
 }
+
+const looks = StyleSheet.create({
+  sheet: {
+    width: '100%',
+    maxWidth: theme.dialogMaxWidth,
+  },
+  laterActions: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: theme.actionGap,
+  },
+})

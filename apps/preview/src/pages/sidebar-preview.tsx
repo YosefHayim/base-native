@@ -10,16 +10,27 @@ import {
   SidebarTrigger,
 } from 'base-native/sidebar'
 import { theme } from 'base-native/theme'
-import type { ReactElement } from 'react'
-import { StyleSheet, Text, View } from 'react-native'
-
+import { StyleSheet, Text } from 'react-native'
 import copy from '@/copy/sidebar.json'
+import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
-const previewMinHeight = 280
+const SIMPLE_LAYOUT = 'simple' as const
+const DUAL_TIER_LAYOUT = 'dualTier' as const
+const NO_ENTRANCE = 'none' as const
 
-const galleryLayouts = ['simple', 'dualTier'] as const
+const frameMinHeight = 280
 
-type GalleryLayout = (typeof galleryLayouts)[number]
+type SidebarCaseLayout = typeof SIMPLE_LAYOUT | typeof DUAL_TIER_LAYOUT
+
+interface SidebarCase {
+  api: string
+  layout: SidebarCaseLayout
+  name: string
+}
+
+interface SidebarLayoutProps {
+  layout: SidebarCaseLayout
+}
 
 const railMarks = [
   { mark: copy.railInbox, name: copy.firstPage },
@@ -28,6 +39,11 @@ const railMarks = [
 ]
 
 const columnPages = [copy.firstPage, copy.secondPage]
+
+const SIDEBAR_CASES: readonly SidebarCase[] = [
+  { api: copy.simpleApi, layout: SIMPLE_LAYOUT, name: copy.simpleName },
+  { api: copy.dualApi, layout: DUAL_TIER_LAYOUT, name: copy.dualName },
+]
 
 function showColumnPage(pageName: string) {
   return (
@@ -51,65 +67,71 @@ function SimpleColumn() {
   )
 }
 
-function SimpleSidebar() {
-  return (
-    <SidebarProvider style={looks.frame}>
-      <Sidebar>
-        <SimpleColumn />
-      </Sidebar>
+function SidebarLayout({ layout }: SidebarLayoutProps) {
+  const isDualTier = layout == DUAL_TIER_LAYOUT
 
-      <SidebarInset style={looks.inset}>
-        <SidebarTrigger />
-        <Text style={looks.page}>{copy.pageTitle}</Text>
-      </SidebarInset>
-    </SidebarProvider>
-  )
-}
+  if (isDualTier) {
+    return (
+      <SidebarProvider style={looks.frame}>
+        <Sidebar
+          chosenRailName={copy.firstPage}
+          entrance={NO_ENTRANCE}
+          layout={DUAL_TIER_LAYOUT}
+          railMarks={railMarks}
+        >
+          <SimpleColumn />
+        </Sidebar>
 
-function DualTierSidebar() {
-  return (
-    <SidebarProvider style={looks.frame}>
-      <Sidebar
-        chosenRailName={copy.firstPage}
-        layout="dualTier"
-        railMarks={railMarks}
-      >
-        <SimpleColumn />
-      </Sidebar>
-
-      <SidebarInset style={looks.inset}>
-        <SidebarTrigger />
-        <Text style={looks.page}>{copy.pageTitle}</Text>
-      </SidebarInset>
-    </SidebarProvider>
-  )
-}
-
-function showGallerySidebar(layout: GalleryLayout): ReactElement {
-  switch (layout) {
-    case 'simple':
-      return <SimpleSidebar key={layout} />
-
-    case 'dualTier':
-      return <DualTierSidebar key={layout} />
+        <SidebarInset style={looks.inset}>
+          <SidebarTrigger />
+          <Text style={looks.page}>{copy.pageTitle}</Text>
+        </SidebarInset>
+      </SidebarProvider>
+    )
   }
+
+  return (
+    <SidebarProvider style={looks.frame}>
+      <Sidebar entrance={NO_ENTRANCE} layout={SIMPLE_LAYOUT}>
+        <SimpleColumn />
+      </Sidebar>
+
+      <SidebarInset style={looks.inset}>
+        <SidebarTrigger />
+        <Text style={looks.page}>{copy.pageTitle}</Text>
+      </SidebarInset>
+    </SidebarProvider>
+  )
+}
+
+function showSidebarCase(sidebarCase: SidebarCase) {
+  return (
+    <SampleCase
+      key={sidebarCase.layout}
+      api={sidebarCase.api}
+      name={sidebarCase.name}
+      span="full"
+    >
+      <SidebarLayout layout={sidebarCase.layout} />
+    </SampleCase>
+  )
 }
 
 export function SidebarPreview() {
-  const shownSidebars = galleryLayouts.map(showGallerySidebar)
-
-  return <View style={looks.stack}>{shownSidebars}</View>
+  return (
+    <SampleBoard>
+      <SampleGroup note={copy.layoutsNote} title={copy.layoutsTitle}>
+        {SIDEBAR_CASES.map(showSidebarCase)}
+      </SampleGroup>
+    </SampleBoard>
+  )
 }
 
 const looks = StyleSheet.create({
-  stack: {
-    alignSelf: 'stretch',
-    gap: theme.dialogGap,
-    width: '100%',
-  },
   frame: {
     alignSelf: 'stretch',
-    minHeight: previewMinHeight,
+    width: '100%',
+    minHeight: frameMinHeight,
   },
   header: {
     color: theme.foreground,

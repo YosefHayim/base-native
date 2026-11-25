@@ -6,21 +6,27 @@ import {
 import { theme } from 'base-native/theme'
 import type { ReactElement } from 'react'
 import { StyleSheet, Text, type ViewStyle } from 'react-native'
-
 import copy from '@/copy/resizable.json'
+import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
-type PanelTone = 'plain' | 'muted'
+const PANEL_PART = 'panel' as const
+const HANDLE_PART = 'handle' as const
+const PLAIN_PANEL = 'plain' as const
+const MUTED_PANEL = 'muted' as const
+const CENTERED = 'center' as const
+
+type PanelTone = typeof PLAIN_PANEL | typeof MUTED_PANEL
 
 interface PanelPart {
   id: string
-  kind: 'panel'
+  kind: typeof PANEL_PART
   label: string
   tone: PanelTone
 }
 
 interface HandlePart {
   id: string
-  kind: 'handle'
+  kind: typeof HANDLE_PART
 }
 
 type ResizablePart = PanelPart | HandlePart
@@ -28,40 +34,90 @@ type ResizablePart = PanelPart | HandlePart
 const RESIZABLE_PARTS: readonly ResizablePart[] = [
   {
     id: 'leading',
-    kind: 'panel',
+    kind: PANEL_PART,
     label: copy.leadingPanel,
-    tone: 'plain',
+    tone: PLAIN_PANEL,
   },
-  { id: 'split', kind: 'handle' },
+  { id: 'split', kind: HANDLE_PART },
   {
     id: 'trailing',
-    kind: 'panel',
+    kind: PANEL_PART,
     label: copy.trailingPanel,
-    tone: 'muted',
+    tone: MUTED_PANEL,
   },
 ]
 
-const previewHeight = 176
-const previewWidth = 320
+const frameHeight = 176
+const frameWidth = 320
 const frameBorderWidth = 1
+
+function pickPanelLook(tone: PanelTone): ViewStyle {
+  switch (tone) {
+    case PLAIN_PANEL:
+      return looks.panelPlain
+
+    case MUTED_PANEL:
+      return looks.panelMuted
+  }
+}
+
+function showResizablePart(part: ResizablePart): ReactElement {
+  switch (part.kind) {
+    case PANEL_PART: {
+      const halfPercent = 50
+
+      return (
+        <ResizablePanel
+          key={part.id}
+          defaultSize={halfPercent}
+          style={[looks.panel, pickPanelLook(part.tone)]}
+        >
+          <Text style={looks.label}>{part.label}</Text>
+        </ResizablePanel>
+      )
+    }
+
+    case HANDLE_PART:
+      return <ResizableHandle key={part.id} withHandle />
+  }
+}
+
+export function ResizablePreview() {
+  return (
+    <SampleBoard>
+      <SampleGroup note={copy.panelsNote} title={copy.panelsTitle}>
+        <SampleCase api={copy.splitApi} name={copy.splitName} span="full">
+          <ResizablePanelGroup
+            entrance="none"
+            orientation="horizontal"
+            style={looks.frame}
+          >
+            {RESIZABLE_PARTS.map(showResizablePart)}
+          </ResizablePanelGroup>
+        </SampleCase>
+      </SampleGroup>
+    </SampleBoard>
+  )
+}
 
 const looks = StyleSheet.create({
   frame: {
-    width: previewWidth,
-    height: previewHeight,
+    width: '100%',
+    maxWidth: frameWidth,
+    height: frameHeight,
     overflow: 'hidden',
     borderWidth: frameBorderWidth,
     borderColor: theme.border,
     borderRadius: theme.radiusMedium,
   },
+  panel: {
+    alignItems: CENTERED,
+    justifyContent: CENTERED,
+  },
   panelPlain: {
-    alignItems: 'center',
-    justifyContent: 'center',
     backgroundColor: theme.background,
   },
   panelMuted: {
-    alignItems: 'center',
-    justifyContent: 'center',
     backgroundColor: theme.secondary,
   },
   label: {
@@ -69,42 +125,3 @@ const looks = StyleSheet.create({
     fontSize: theme.labelSize,
   },
 })
-
-function pickPanelLook(tone: PanelTone): ViewStyle {
-  switch (tone) {
-    case 'plain':
-      return looks.panelPlain
-
-    case 'muted':
-      return looks.panelMuted
-  }
-}
-
-function showResizablePart(part: ResizablePart): ReactElement {
-  switch (part.kind) {
-    case 'panel': {
-      const halfPercent = 50
-
-      return (
-        <ResizablePanel
-          key={part.id}
-          defaultSize={halfPercent}
-          style={pickPanelLook(part.tone)}
-        >
-          <Text style={looks.label}>{part.label}</Text>
-        </ResizablePanel>
-      )
-    }
-
-    case 'handle':
-      return <ResizableHandle key={part.id} withHandle />
-  }
-}
-
-export function ResizablePreview() {
-  return (
-    <ResizablePanelGroup orientation="horizontal" style={looks.frame}>
-      {RESIZABLE_PARTS.map(showResizablePart)}
-    </ResizablePanelGroup>
-  )
-}

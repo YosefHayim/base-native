@@ -12,13 +12,25 @@ import {
   type SelectTriggerSize,
   SelectValue,
 } from 'base-native/select'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
-import { StyleSheet, Text, View } from 'react-native'
-
 import copy from '@/copy/select.json'
+import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
+
+const ALIGNED_POSITION = 'item-aligned' as const
+const NO_ENTRANCE = 'none' as const
 
 const FRUITS: readonly string[] = [copy.apple, copy.orange, copy.banana]
+
+const LONG_FRUITS: readonly string[] = [
+  ...FRUITS,
+  copy.grape,
+  copy.mango,
+  copy.peach,
+  copy.pear,
+  copy.plum,
+  copy.kiwi,
+  copy.melon,
+]
 
 interface FruitFieldsProps {
   fruits: readonly string[]
@@ -31,6 +43,34 @@ interface SelectPreviewProps {
   position?: SelectPosition
   size?: SelectTriggerSize
 }
+
+interface SelectCase {
+  api: string
+  fruits: readonly string[]
+  name: string
+  position: SelectPosition
+}
+
+const SELECT_CASES: readonly SelectCase[] = [
+  {
+    api: copy.itemAlignedApi,
+    fruits: FRUITS,
+    name: copy.itemAligned,
+    position: ALIGNED_POSITION,
+  },
+  {
+    api: copy.popperApi,
+    fruits: FRUITS,
+    name: copy.popper,
+    position: 'popper',
+  },
+  {
+    api: copy.longListApi,
+    fruits: LONG_FRUITS,
+    name: copy.longList,
+    position: ALIGNED_POSITION,
+  },
+]
 
 function showFruit(fruit: string) {
   return (
@@ -64,7 +104,7 @@ function FruitFields({ fruits, position, size }: FruitFieldsProps) {
 
 export function SelectPreview({
   fruits = FRUITS,
-  position = 'item-aligned',
+  position = ALIGNED_POSITION,
   size = 'default',
 }: SelectPreviewProps) {
   const [pickedFruit, setPickedFruit] = useState<string | null>(null)
@@ -77,78 +117,45 @@ export function SelectPreview({
 
   if (isNothingPicked) {
     return (
-      <Select onValueChange={handleFruitChange}>
+      <Select entrance={NO_ENTRANCE} onValueChange={handleFruitChange}>
         <FruitFields fruits={fruits} position={position} size={size} />
       </Select>
     )
   }
 
   return (
-    <Select value={pickedFruit} onValueChange={handleFruitChange}>
+    <Select
+      entrance={NO_ENTRANCE}
+      value={pickedFruit}
+      onValueChange={handleFruitChange}
+    >
       <FruitFields fruits={fruits} position={position} size={size} />
     </Select>
   )
 }
 
-const LONG_FRUITS: readonly string[] = [
-  ...FRUITS,
-  copy.grape,
-  copy.mango,
-  copy.peach,
-  copy.pear,
-  copy.plum,
-  copy.kiwi,
-  copy.melon,
-]
-
-interface SelectSample {
-  caption: string
-  fruits: readonly string[]
-  position: SelectPosition
-}
-
-const SELECT_SAMPLES: readonly SelectSample[] = [
-  {
-    caption: copy.itemAligned,
-    fruits: FRUITS,
-    position: 'item-aligned',
-  },
-  {
-    caption: copy.popper,
-    fruits: FRUITS,
-    position: 'popper',
-  },
-  {
-    caption: copy.longList,
-    fruits: LONG_FRUITS,
-    position: 'item-aligned',
-  },
-]
-
-const looks = StyleSheet.create({
-  stack: {
-    alignItems: 'flex-start',
-    gap: theme.dialogGap,
-  },
-  sample: {
-    alignItems: 'flex-start',
-    gap: theme.captionGap,
-  },
-  caption: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-  },
-})
-
-function showSelectSample(sample: SelectSample) {
+function showSelectCase(selectCase: SelectCase) {
   return (
-    <View key={sample.caption} style={looks.sample}>
-      <Text style={looks.caption}>{sample.caption}</Text>
-      <SelectPreview fruits={sample.fruits} position={sample.position} />
-    </View>
+    <SampleCase
+      key={selectCase.name}
+      api={selectCase.api}
+      name={selectCase.name}
+      span="half"
+    >
+      <SelectPreview
+        fruits={selectCase.fruits}
+        position={selectCase.position}
+      />
+    </SampleCase>
   )
 }
 
 export function SelectSamples() {
-  return <View style={looks.stack}>{SELECT_SAMPLES.map(showSelectSample)}</View>
+  return (
+    <SampleBoard>
+      <SampleGroup note={copy.listsNote} title={copy.listsTitle}>
+        {SELECT_CASES.map(showSelectCase)}
+      </SampleGroup>
+    </SampleBoard>
+  )
 }
