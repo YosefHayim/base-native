@@ -17,6 +17,8 @@
   "sizesNote": "size is s, m, l, or xl. The sample is Israel.",
   "codesTitle": "Codes",
   "codesNote": "code is the country. The shape stays rectangle.",
+  "codesName": "Every country",
+  "codesApi": "code",
   "israelRectangleName": "Israel rectangle",
   "israelRectangleApi": "code=\"IL\"\nshape=\"rectangle\"",
   "israelSquareName": "Israel square",
