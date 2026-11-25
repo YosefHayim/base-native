@@ -79,14 +79,14 @@ interface PageLinksProps {
 
 interface TrailingPageProps {
   currentLabel: string
-  onPickPage?: (pageLabel: string) => void
+  onPickPage?: ((pageLabel: string) => void) | undefined
   pageLabels: readonly string[]
   showsBreak: boolean
 }
 
 interface NumberedPageLinkProps {
   currentLabel: string
-  onPickPage?: (pageLabel: string) => void
+  onPickPage?: ((pageLabel: string) => void) | undefined
   pageLabel: string
 }
 
