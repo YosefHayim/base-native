@@ -1,8 +1,8 @@
 import { theme } from 'base-native/theme'
 import { type TreeBranch, TreeView } from 'base-native/tree-view'
 import { StyleSheet } from 'react-native'
-
 import copy from '@/copy/tree-view.json'
+import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
 const workshopBranches = [
   {
@@ -23,21 +23,29 @@ const workshopBranches = [
   },
 ] satisfies readonly TreeBranch[]
 
+export function TreeViewPreview() {
+  return (
+    <SampleBoard>
+      <SampleGroup note={copy.casesNote} title={copy.casesTitle}>
+        <SampleCase api={copy.simpleApi} name={copy.simpleName} span="half">
+          <TreeView
+            branches={workshopBranches}
+            density="simple"
+            entrance="none"
+            showsConnectors={false}
+            showsMarks={false}
+            style={looks.tree}
+          />
+        </SampleCase>
+      </SampleGroup>
+    </SampleBoard>
+  )
+}
+
 const looks = StyleSheet.create({
   tree: {
+    alignSelf: 'stretch',
     maxWidth: theme.dialogMaxWidth,
     width: '100%',
   },
 })
-
-export function TreeViewPreview() {
-  return (
-    <TreeView
-      branches={workshopBranches}
-      density="simple"
-      showsConnectors={false}
-      showsMarks={false}
-      style={looks.tree}
-    />
-  )
-}
