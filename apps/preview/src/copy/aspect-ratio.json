@@ -1,6 +1,10 @@
 {
   "title": "Aspect ratio",
   "description": "A frame that keeps a width-to-height ratio. The sample is sixteen by nine.",
+  "ratioTitle": "Ratio",
+  "ratioNote": "ratio is the width divided by the height.",
+  "wideName": "Sixteen by nine",
+  "wideApi": "ratio",
   "installCommand": "npx base-native add aspect-ratio",
   "manualImport": "import { AspectRatio } from 'base-native/aspect-ratio'",
   "codeSample": "import { AspectRatio } from 'base-native/aspect-ratio'\n\nexport function AspectRatioSample() {\n  return <AspectRatio>Label</AspectRatio>\n}",

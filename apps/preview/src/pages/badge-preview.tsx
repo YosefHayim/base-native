@@ -1,41 +1,74 @@
 import { Badge, type BadgeVariant } from 'base-native/badge'
-import { theme } from 'base-native/theme'
-import { StyleSheet, View } from 'react-native'
-
 import copy from '@/copy/badge.json'
+import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
-interface BadgeSample {
+interface BadgeCase {
+  api: string
   id: string
-  variant: BadgeVariant
   label: string
+  variant: BadgeVariant
 }
 
-const BADGE_SAMPLES: readonly BadgeSample[] = [
-  { id: 'default', variant: 'default', label: copy.defaultLabel },
-  { id: 'secondary', variant: 'secondary', label: copy.secondaryLabel },
-  { id: 'destructive', variant: 'destructive', label: copy.destructiveLabel },
-  { id: 'outline', variant: 'outline', label: copy.outlineLabel },
-  { id: 'ghost', variant: 'ghost', label: copy.ghostLabel },
-  { id: 'link', variant: 'link', label: copy.linkLabel },
+const BADGE_CASES: readonly BadgeCase[] = [
+  {
+    api: copy.defaultApi,
+    id: 'default',
+    label: copy.defaultLabel,
+    variant: 'default',
+  },
+  {
+    api: copy.secondaryApi,
+    id: 'secondary',
+    label: copy.secondaryLabel,
+    variant: 'secondary',
+  },
+  {
+    api: copy.destructiveApi,
+    id: 'destructive',
+    label: copy.destructiveLabel,
+    variant: 'destructive',
+  },
+  {
+    api: copy.outlineApi,
+    id: 'outline',
+    label: copy.outlineLabel,
+    variant: 'outline',
+  },
+  {
+    api: copy.ghostApi,
+    id: 'ghost',
+    label: copy.ghostLabel,
+    variant: 'ghost',
+  },
+  {
+    api: copy.linkApi,
+    id: 'link',
+    label: copy.linkLabel,
+    variant: 'link',
+  },
 ]
 
-function showBadgeSample(sample: BadgeSample) {
+function showBadgeCase(badgeCase: BadgeCase) {
   return (
-    <Badge key={sample.id} variant={sample.variant}>
-      {sample.label}
-    </Badge>
+    <SampleCase
+      key={badgeCase.id}
+      api={badgeCase.api}
+      name={badgeCase.label}
+      span="third"
+    >
+      <Badge entrance="none" variant={badgeCase.variant}>
+        {badgeCase.label}
+      </Badge>
+    </SampleCase>
   )
 }
 
 export function BadgePreview() {
-  return <View style={looks.row}>{BADGE_SAMPLES.map(showBadgeSample)}</View>
+  return (
+    <SampleBoard>
+      <SampleGroup note={copy.looksNote} title={copy.looksTitle}>
+        {BADGE_CASES.map(showBadgeCase)}
+      </SampleGroup>
+    </SampleBoard>
+  )
 }
-
-const looks = StyleSheet.create({
-  row: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    alignItems: 'center',
-    gap: theme.actionGap,
-  },
-})

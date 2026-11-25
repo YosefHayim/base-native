@@ -1,60 +1,69 @@
 import { Alert, AlertDescription, AlertTitle } from 'base-native/alert'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
-import { StyleSheet, Text, View } from 'react-native'
-
+import { StyleSheet } from 'react-native'
 import copy from '@/copy/alert.json'
+import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
-interface AlertSample {
-  caption: string
+interface AlertCase {
+  api: string
   id: string
   layout: 'stacked' | 'floating' | 'banner'
   message: string
+  name: string
+  span: 'half' | 'full'
   title: string
   variant: 'default' | 'destructive'
 }
 
-const alertSamples: readonly AlertSample[] = [
+const ALERT_CASES: readonly AlertCase[] = [
   {
+    api: copy.defaultApi,
     id: 'default',
-    caption: copy.defaultCaption,
-    title: copy.defaultTitle,
+    layout: 'stacked',
     message: copy.defaultMessage,
+    name: copy.defaultCaption,
+    span: 'half',
+    title: copy.defaultTitle,
     variant: 'default',
-    layout: 'stacked',
   },
   {
+    api: copy.destructiveApi,
     id: 'destructive',
-    caption: copy.destructiveCaption,
-    title: copy.destructiveTitle,
-    message: copy.destructiveMessage,
-    variant: 'destructive',
     layout: 'stacked',
+    message: copy.destructiveMessage,
+    name: copy.destructiveCaption,
+    span: 'half',
+    title: copy.destructiveTitle,
+    variant: 'destructive',
   },
   {
+    api: copy.floatingApi,
     id: 'floating',
-    caption: copy.floatingCaption,
-    title: copy.floatingTitle,
-    message: copy.floatingMessage,
-    variant: 'default',
     layout: 'floating',
+    message: copy.floatingMessage,
+    name: copy.floatingCaption,
+    span: 'half',
+    title: copy.floatingTitle,
+    variant: 'default',
   },
   {
+    api: copy.bannerApi,
     id: 'banner',
-    caption: copy.bannerCaption,
-    title: copy.bannerTitle,
-    message: copy.bannerMessage,
-    variant: 'default',
     layout: 'banner',
+    message: copy.bannerMessage,
+    name: copy.bannerCaption,
+    span: 'full',
+    title: copy.bannerTitle,
+    variant: 'default',
   },
 ]
 
 interface AlertCopyProps {
-  title: string
   message: string
+  title: string
 }
 
-function AlertCopy({ title, message }: AlertCopyProps) {
+function AlertCopy({ message, title }: AlertCopyProps) {
   return (
     <>
       <AlertTitle>{title}</AlertTitle>
@@ -64,24 +73,23 @@ function AlertCopy({ title, message }: AlertCopyProps) {
 }
 
 interface AlertSampleProps {
-  sample: AlertSample
+  sample: AlertCase
 }
 
-function StackedSample({ sample }: AlertSampleProps) {
+function StackedAlert({ sample }: AlertSampleProps) {
   return (
-    <View style={looks.sample}>
-      <Text style={looks.caption}>{sample.caption}</Text>
-
-      <View style={looks.narrow}>
-        <Alert layout="stacked" variant={sample.variant}>
-          <AlertCopy message={sample.message} title={sample.title} />
-        </Alert>
-      </View>
-    </View>
+    <Alert
+      entrance="none"
+      layout={sample.layout}
+      style={looks.fill}
+      variant={sample.variant}
+    >
+      <AlertCopy message={sample.message} title={sample.title} />
+    </Alert>
   )
 }
 
-function ActionSample({ sample }: AlertSampleProps) {
+function ActionAlert({ sample }: AlertSampleProps) {
   const [isShown, setIsShown] = useState(true)
 
   function hideAlert() {
@@ -91,65 +99,60 @@ function ActionSample({ sample }: AlertSampleProps) {
   const isHidden = isShown == false
 
   if (isHidden) {
-    return (
-      <View style={looks.sample}>
-        <Text style={looks.caption}>{sample.caption}</Text>
-      </View>
-    )
+    return null
   }
 
-  const isBanner = sample.layout == 'banner'
-  const frame = isBanner ? null : looks.narrow
-
   return (
-    <View style={looks.sample}>
-      <Text style={looks.caption}>{sample.caption}</Text>
-
-      <View style={frame}>
-        <Alert
-          confirmLabel={copy.confirm}
-          dismissLabel={copy.dismiss}
-          layout={sample.layout}
-          onDismiss={hideAlert}
-          variant={sample.variant}
-        >
-          <AlertCopy message={sample.message} title={sample.title} />
-        </Alert>
-      </View>
-    </View>
+    <Alert
+      confirmLabel={copy.confirm}
+      dismissLabel={copy.dismiss}
+      entrance="none"
+      layout={sample.layout}
+      onDismiss={hideAlert}
+      style={looks.fill}
+      variant={sample.variant}
+    >
+      <AlertCopy message={sample.message} title={sample.title} />
+    </Alert>
   )
 }
 
-function showAlertSample(sample: AlertSample) {
+function showAlertControl(sample: AlertCase) {
   const isStacked = sample.layout == 'stacked'
 
   if (isStacked) {
-    return <StackedSample key={sample.id} sample={sample} />
+    return <StackedAlert sample={sample} />
   }
 
-  return <ActionSample key={sample.id} sample={sample} />
+  return <ActionAlert sample={sample} />
+}
+
+function showAlertCase(sample: AlertCase) {
+  return (
+    <SampleCase
+      key={sample.id}
+      api={sample.api}
+      name={sample.name}
+      span={sample.span}
+    >
+      {showAlertControl(sample)}
+    </SampleCase>
+  )
 }
 
 export function AlertPreview() {
-  return <View style={looks.stack}>{alertSamples.map(showAlertSample)}</View>
+  return (
+    <SampleBoard>
+      <SampleGroup note={copy.layoutsNote} title={copy.layoutsTitle}>
+        {ALERT_CASES.map(showAlertCase)}
+      </SampleGroup>
+    </SampleBoard>
+  )
 }
 
 const looks = StyleSheet.create({
-  stack: {
+  fill: {
     alignSelf: 'stretch',
     width: '100%',
-    gap: theme.dialogGap,
-  },
-  narrow: {
-    alignSelf: 'stretch',
-    maxWidth: theme.dialogMaxWidth,
-  },
-  sample: {
-    alignSelf: 'stretch',
-    gap: theme.captionGap,
-  },
-  caption: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
   },
 })

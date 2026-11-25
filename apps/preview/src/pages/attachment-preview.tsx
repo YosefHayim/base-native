@@ -6,86 +6,113 @@ import {
   AttachmentTitle,
 } from 'base-native/attachment'
 import { FileIcon } from 'base-native/file-icon'
-import { theme } from 'base-native/theme'
-import { StyleSheet, View } from 'react-native'
-
 import copy from '@/copy/attachment.json'
+import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
-const ATTACHMENT_ICON_SIDE = 32
+type AttachmentMediaKind = 'pdf' | 'none'
+type AttachmentPhase = 'done' | 'error'
 
-const ATTACHMENT_SAMPLES = [
-  {
-    id: 'done',
-    phase: 'done',
-    title: copy.doneTitle,
-    description: copy.doneDescription,
-  },
-  {
-    id: 'error',
-    phase: 'error',
-    title: copy.errorTitle,
-    description: copy.errorDescription,
-  },
-] as const
-
-interface AttachmentSampleProps {
-  phase: (typeof ATTACHMENT_SAMPLES)[number]['phase']
-  title: string
+interface AttachmentCase {
+  api: string
   description: string
+  id: string
+  media: AttachmentMediaKind
+  name: string
+  phase: AttachmentPhase
+  title: string
 }
 
-function AttachmentSample({
-  phase,
-  title,
-  description,
-}: AttachmentSampleProps) {
+const ATTACHMENT_CASES: readonly AttachmentCase[] = [
+  {
+    api: copy.pdfApi,
+    description: copy.pdfDescription,
+    id: 'pdf',
+    media: 'pdf',
+    name: copy.pdfName,
+    phase: 'done',
+    title: copy.pdfTitle,
+  },
+  {
+    api: copy.doneApi,
+    description: copy.doneDescription,
+    id: 'done',
+    media: 'none',
+    name: copy.doneName,
+    phase: 'done',
+    title: copy.doneTitle,
+  },
+  {
+    api: copy.errorApi,
+    description: copy.errorDescription,
+    id: 'error',
+    media: 'none',
+    name: copy.errorName,
+    phase: 'error',
+    title: copy.errorTitle,
+  },
+]
+
+function showPdfIcon(media: AttachmentMediaKind) {
+  const isPdf = media == 'pdf'
+
+  if (isPdf) {
+    const iconSide = 32
+
+    return (
+      <AttachmentMedia>
+        <FileIcon
+          entrance="none"
+          height={iconSide}
+          kind="pdf"
+          width={iconSide}
+        />
+      </AttachmentMedia>
+    )
+  }
+
+  return null
+}
+
+interface AttachmentSampleProps {
+  attachmentCase: AttachmentCase
+}
+
+function AttachmentSample({ attachmentCase }: AttachmentSampleProps) {
+  const media = showPdfIcon(attachmentCase.media)
+
   return (
-    <Attachment state={phase}>
+    <Attachment entrance="none" state={attachmentCase.phase}>
+      {media}
+
       <AttachmentContent>
-        <AttachmentTitle>{title}</AttachmentTitle>
-        <AttachmentDescription>{description}</AttachmentDescription>
+        <AttachmentTitle>{attachmentCase.title}</AttachmentTitle>
+        <AttachmentDescription>
+          {attachmentCase.description}
+        </AttachmentDescription>
       </AttachmentContent>
     </Attachment>
   )
 }
 
-function showAttachmentSample(sample: (typeof ATTACHMENT_SAMPLES)[number]) {
+function showAttachmentCase(attachmentCase: AttachmentCase) {
   return (
-    <AttachmentSample
-      key={sample.id}
-      description={sample.description}
-      phase={sample.phase}
-      title={sample.title}
-    />
+    <SampleCase
+      key={attachmentCase.id}
+      api={attachmentCase.api}
+      name={attachmentCase.name}
+      span="half"
+    >
+      <AttachmentSample attachmentCase={attachmentCase} />
+    </SampleCase>
   )
 }
 
 export function AttachmentPreview() {
   return (
-    <View style={looks.stack}>
-      <Attachment state="done">
-        <AttachmentMedia>
-          <FileIcon
-            height={ATTACHMENT_ICON_SIDE}
-            kind="pdf"
-            width={ATTACHMENT_ICON_SIDE}
-          />
-        </AttachmentMedia>
-
-        <AttachmentContent>
-          <AttachmentTitle>{copy.pdfTitle}</AttachmentTitle>
-          <AttachmentDescription>{copy.pdfDescription}</AttachmentDescription>
-        </AttachmentContent>
-      </Attachment>
-
-      {ATTACHMENT_SAMPLES.map(showAttachmentSample)}
-    </View>
+    <SampleBoard>
+      <SampleGroup note={copy.filesNote} title={copy.filesTitle}>
+        {ATTACHMENT_CASES.map(showAttachmentCase)}
+      </SampleGroup>
+    </SampleBoard>
   )
 }
-
-const looks = StyleSheet.create({
-  stack: {
-    alignSelf: 'flex-start',
-    gap: theme.dialogGap,
-  },
-})

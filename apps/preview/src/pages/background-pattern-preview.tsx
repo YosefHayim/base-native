@@ -1,53 +1,41 @@
-import { BackgroundPattern } from 'base-native/background-pattern'
-import { theme } from 'base-native/theme'
-import { StyleSheet, Text, View } from 'react-native'
-
+import {
+  BackgroundPattern,
+  type BackgroundPatternKind,
+} from 'base-native/background-pattern'
 import copy from '@/copy/background-pattern.json'
+import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
-const patternKinds = [
-  { kind: 'grid', caption: copy.grid },
-  { kind: 'dots', caption: copy.dots },
-  { kind: 'circles', caption: copy.circles },
-] as const
-
-function PatternSample({
-  caption,
-  kind,
-}: {
-  caption: string
-  kind: (typeof patternKinds)[number]['kind']
-}) {
-  return (
-    <View style={looks.cell}>
-      <BackgroundPattern kind={kind} />
-      <Text style={looks.caption}>{caption}</Text>
-    </View>
-  )
+interface PatternCase {
+  api: string
+  kind: BackgroundPatternKind
+  name: string
 }
 
-function showPatternSample(pattern: (typeof patternKinds)[number]) {
+const PATTERN_CASES: readonly PatternCase[] = [
+  { api: copy.gridApi, kind: 'grid', name: copy.grid },
+  { api: copy.dotsApi, kind: 'dots', name: copy.dots },
+  { api: copy.circlesApi, kind: 'circles', name: copy.circles },
+]
+
+function showPatternCase(pattern: PatternCase) {
   return (
-    <PatternSample
+    <SampleCase
       key={pattern.kind}
-      caption={pattern.caption}
-      kind={pattern.kind}
-    />
+      api={pattern.api}
+      name={pattern.name}
+      span="half"
+    >
+      <BackgroundPattern entrance="none" kind={pattern.kind} />
+    </SampleCase>
   )
 }
 
 export function BackgroundPatternPreview() {
-  return <View style={looks.stack}>{patternKinds.map(showPatternSample)}</View>
+  return (
+    <SampleBoard>
+      <SampleGroup note={copy.patternsNote} title={copy.patternsTitle}>
+        {PATTERN_CASES.map(showPatternCase)}
+      </SampleGroup>
+    </SampleBoard>
+  )
 }
-
-const looks = StyleSheet.create({
-  stack: {
-    gap: theme.dialogGap,
-  },
-  cell: {
-    gap: theme.captionGap,
-  },
-  caption: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-  },
-})
