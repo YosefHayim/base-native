@@ -11,6 +11,7 @@ import { theme } from 'base-native/theme'
 import { StyleSheet, TextInput } from 'react-native'
 
 import copy from '@/copy/form.json'
+import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
 const FULL_WIDTH = '100%'
 const inputBorderWidth = 1
@@ -32,19 +33,25 @@ function EmailInput() {
 
 export function FormPreview() {
   return (
-    <Form style={looks.form}>
-      <FormField error={copy.fieldError} name={copy.fieldName}>
-        <FormItem>
-          <FormLabel>{copy.fieldLabel}</FormLabel>
+    <SampleBoard>
+      <SampleGroup note={copy.fieldNote} title={copy.fieldTitle}>
+        <SampleCase api={copy.errorApi} name={copy.errorName} span="half">
+          <Form entrance="none" style={looks.form}>
+            <FormField error={copy.fieldError} name={copy.fieldName}>
+              <FormItem>
+                <FormLabel>{copy.fieldLabel}</FormLabel>
 
-          <FormControl>
-            <EmailInput />
-          </FormControl>
+                <FormControl>
+                  <EmailInput />
+                </FormControl>
 
-          <FormDescription>{copy.fieldDescription}</FormDescription>
-        </FormItem>
-      </FormField>
-    </Form>
+                <FormDescription>{copy.fieldDescription}</FormDescription>
+              </FormItem>
+            </FormField>
+          </Form>
+        </SampleCase>
+      </SampleGroup>
+    </SampleBoard>
   )
 }
 

@@ -1,170 +1,182 @@
-import { Flag, listFlagCodes } from 'base-native/flag'
-import { theme } from 'base-native/theme'
-import { ScrollView, StyleSheet, Text, View } from 'react-native'
+import {
+  Flag,
+  type FlagShape,
+  type FlagSize,
+  listFlagCodes,
+} from 'base-native/flag'
 
 import copy from '@/copy/flag.json'
+import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
-const flagSampleSide = 40
-const rectangleSampleWidth = 60
-const flagCellWidth = 64
+const FLAG_SAMPLE_SIDE = 40
+const RECTANGLE_SAMPLE_WIDTH = 60
 
 const flagCodes = listFlagCodes()
 
-const FLAG_SAMPLES = [
-  { code: 'IL', caption: copy.israel },
-  { code: 'US', caption: copy.unitedStates },
-  { code: 'JP', caption: copy.japan },
-] as const
-
-const FLAG_SHAPES = [
-  {
-    shape: 'rectangle',
-    caption: copy.rectangle,
-    width: rectangleSampleWidth,
-  },
-  { shape: 'square', caption: copy.square, width: flagSampleSide },
-  { shape: 'circle', caption: copy.circle, width: flagSampleSide },
-] as const
-
-const FLAG_SIZES = [
-  { size: 's', caption: copy.small },
-  { size: 'm', caption: copy.medium },
-  { size: 'l', caption: copy.large },
-  { size: 'xl', caption: copy.extraLarge },
-] as const
-
-interface FlagShapeSampleProps {
-  caption: string
+interface ShapeTile {
+  id: string
+  name: string
+  api: string
   code: string
-  shape: (typeof FLAG_SHAPES)[number]['shape']
+  shape: FlagShape
   width: number
 }
 
-function FlagShapeSample({
-  caption,
-  code,
-  shape,
-  width,
-}: FlagShapeSampleProps) {
+interface SizeTile {
+  id: string
+  name: string
+  api: string
+  size: FlagSize
+}
+
+function showShapeTile(tile: ShapeTile) {
   return (
-    <View style={looks.shape}>
-      <Flag code={code} height={flagSampleSide} shape={shape} width={width} />
-      <Text style={looks.caption}>{caption}</Text>
-    </View>
-  )
-}
-
-interface FlagSampleProps {
-  caption: string
-  code: string
-}
-
-function FlagSample({ caption, code }: FlagSampleProps) {
-  function showFlagShape(shape: (typeof FLAG_SHAPES)[number]) {
-    return (
-      <FlagShapeSample
-        key={shape.shape}
-        caption={shape.caption}
-        code={code}
-        shape={shape.shape}
-        width={shape.width}
+    <SampleCase key={tile.id} api={tile.api} name={tile.name} span="third">
+      <Flag
+        code={tile.code}
+        entrance="none"
+        height={FLAG_SAMPLE_SIDE}
+        shape={tile.shape}
+        width={tile.width}
       />
-    )
-  }
-
-  return (
-    <View style={looks.sample}>
-      <Text style={looks.sampleTitle}>{caption}</Text>
-      <View style={looks.row}>{FLAG_SHAPES.map(showFlagShape)}</View>
-    </View>
+    </SampleCase>
   )
 }
 
-interface FlagSizeSampleProps {
-  caption: string
-  size: (typeof FLAG_SIZES)[number]['size']
-}
-
-function FlagSizeSample({ caption, size }: FlagSizeSampleProps) {
+function showSizeTile(tile: SizeTile) {
   return (
-    <View style={looks.shape}>
-      <Flag code="IL" size={size} />
-      <Text style={looks.caption}>{caption}</Text>
-    </View>
+    <SampleCase key={tile.id} api={tile.api} name={tile.name} span="quarter">
+      <Flag code="IL" entrance="none" size={tile.size} />
+    </SampleCase>
   )
 }
 
-function showFlagSize(size: (typeof FLAG_SIZES)[number]) {
-  return (
-    <FlagSizeSample key={size.size} caption={size.caption} size={size.size} />
-  )
-}
+function showCodeTile(code: string) {
+  const api = `code="${code}"`
 
-function showFlagSample(sample: (typeof FLAG_SAMPLES)[number]) {
   return (
-    <FlagSample key={sample.code} caption={sample.caption} code={sample.code} />
-  )
-}
-
-function showFlagCode(code: string) {
-  return (
-    <View key={code} style={looks.cell}>
-      <Flag code={code} />
-      <Text style={looks.code}>{code}</Text>
-    </View>
+    <SampleCase key={code} api={api} name={code} span="quarter">
+      <Flag code={code} entrance="none" />
+    </SampleCase>
   )
 }
 
 export function FlagPreview() {
   return (
-    <ScrollView contentContainerStyle={looks.content} style={looks.scroll}>
-      {FLAG_SAMPLES.map(showFlagSample)}
-      <View style={looks.row}>{FLAG_SIZES.map(showFlagSize)}</View>
-      <View style={looks.grid}>{flagCodes.map(showFlagCode)}</View>
-    </ScrollView>
+    <SampleBoard>
+      <SampleGroup note={copy.shapesNote} title={copy.shapesTitle}>
+        {SHAPE_TILES.map(showShapeTile)}
+      </SampleGroup>
+
+      <SampleGroup note={copy.sizesNote} title={copy.sizesTitle}>
+        {SIZE_TILES.map(showSizeTile)}
+      </SampleGroup>
+
+      <SampleGroup note={copy.codesNote} title={copy.codesTitle}>
+        {flagCodes.map(showCodeTile)}
+      </SampleGroup>
+    </SampleBoard>
   )
 }
 
-const looks = StyleSheet.create({
-  scroll: {
-    alignSelf: 'stretch',
-    flex: 1,
+const SHAPE_TILES: readonly ShapeTile[] = [
+  {
+    id: 'israel-rectangle',
+    name: copy.israelRectangleName,
+    api: copy.israelRectangleApi,
+    code: 'IL',
+    shape: 'rectangle',
+    width: RECTANGLE_SAMPLE_WIDTH,
   },
-  content: {
-    gap: theme.dialogGap,
+  {
+    id: 'israel-square',
+    name: copy.israelSquareName,
+    api: copy.israelSquareApi,
+    code: 'IL',
+    shape: 'square',
+    width: FLAG_SAMPLE_SIDE,
   },
-  sample: {
-    gap: theme.captionGap,
+  {
+    id: 'israel-circle',
+    name: copy.israelCircleName,
+    api: copy.israelCircleApi,
+    code: 'IL',
+    shape: 'circle',
+    width: FLAG_SAMPLE_SIDE,
   },
-  sampleTitle: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-    fontWeight: '600',
+  {
+    id: 'united-states-rectangle',
+    name: copy.unitedStatesRectangleName,
+    api: copy.unitedStatesRectangleApi,
+    code: 'US',
+    shape: 'rectangle',
+    width: RECTANGLE_SAMPLE_WIDTH,
   },
-  row: {
-    flexDirection: 'row',
-    gap: theme.dialogGap,
+  {
+    id: 'united-states-square',
+    name: copy.unitedStatesSquareName,
+    api: copy.unitedStatesSquareApi,
+    code: 'US',
+    shape: 'square',
+    width: FLAG_SAMPLE_SIDE,
   },
-  shape: {
-    alignItems: 'center',
-    gap: theme.captionGap,
+  {
+    id: 'united-states-circle',
+    name: copy.unitedStatesCircleName,
+    api: copy.unitedStatesCircleApi,
+    code: 'US',
+    shape: 'circle',
+    width: FLAG_SAMPLE_SIDE,
   },
-  caption: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
+  {
+    id: 'japan-rectangle',
+    name: copy.japanRectangleName,
+    api: copy.japanRectangleApi,
+    code: 'JP',
+    shape: 'rectangle',
+    width: RECTANGLE_SAMPLE_WIDTH,
   },
-  grid: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: theme.captionGap,
+  {
+    id: 'japan-square',
+    name: copy.japanSquareName,
+    api: copy.japanSquareApi,
+    code: 'JP',
+    shape: 'square',
+    width: FLAG_SAMPLE_SIDE,
   },
-  cell: {
-    alignItems: 'center',
-    gap: theme.captionGap,
-    width: flagCellWidth,
+  {
+    id: 'japan-circle',
+    name: copy.japanCircleName,
+    api: copy.japanCircleApi,
+    code: 'JP',
+    shape: 'circle',
+    width: FLAG_SAMPLE_SIDE,
   },
-  code: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
+]
+
+const SIZE_TILES: readonly SizeTile[] = [
+  {
+    id: 's',
+    name: copy.small,
+    api: copy.smallApi,
+    size: 's',
   },
-})
+  {
+    id: 'm',
+    name: copy.medium,
+    api: copy.mediumApi,
+    size: 'm',
+  },
+  {
+    id: 'l',
+    name: copy.large,
+    api: copy.largeApi,
+    size: 'l',
+  },
+  {
+    id: 'xl',
+    name: copy.extraLarge,
+    api: copy.extraLargeApi,
+    size: 'xl',
+  },
+]

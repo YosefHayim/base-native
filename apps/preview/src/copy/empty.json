@@ -54,6 +54,12 @@
       "letters": "BE"
     }
   ],
+  "framesTitle": "Frames",
+  "framesNote": "One frame uses a featured icon and an action. The other lines avatars up beside the title.",
+  "featuredName": "Featured icon",
+  "featuredApi": "variant=\"icon\"",
+  "rowName": "Avatar row",
+  "rowApi": "EmptyTitle\nEmptyDescription",
   "installCommand": "npx base-native add empty",
   "manualImport": "import { Empty } from 'base-native/empty'",
   "codeSample": "import { Empty } from 'base-native/empty'\n\nexport function EmptySample() {\n  return <Empty>Label</Empty>\n}",

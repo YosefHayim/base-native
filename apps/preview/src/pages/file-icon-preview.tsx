@@ -1,156 +1,163 @@
-import { FileIcon, listFileIconKinds } from 'base-native/file-icon'
-import { theme } from 'base-native/theme'
-import { ScrollView, StyleSheet, Text, View } from 'react-native'
+import {
+  FileIcon,
+  type FileIconSize,
+  type FileIconTone,
+  listFileIconKinds,
+} from 'base-native/file-icon'
 
 import copy from '@/copy/file-icon.json'
+import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
-const fileCellWidth = 88
 const fileIconKinds = listFileIconKinds()
 
-const TONE_SAMPLES = [
-  { kind: 'pdf', caption: copy.pdf },
-  { kind: 'mp4', caption: copy.mp4 },
-  { kind: 'mp3', caption: copy.mp3 },
-] as const
-
-const FILE_ICON_TONES = [
-  { tone: 'default', caption: copy.defaultTone },
-  { tone: 'gray', caption: copy.grayTone },
-  { tone: 'solid', caption: copy.solidTone },
-] as const
-
-const FILE_ICON_SIZES = [
-  { size: 's', caption: copy.small },
-  { size: 'm', caption: copy.medium },
-  { size: 'l', caption: copy.large },
-  { size: 'xl', caption: copy.extraLarge },
-] as const
-
-interface FileToneSampleProps {
-  caption: string
+interface ToneTile {
+  id: string
+  name: string
+  api: string
   kind: string
-  tone: (typeof FILE_ICON_TONES)[number]['tone']
+  tone: FileIconTone
 }
 
-function FileToneSample({ caption, kind, tone }: FileToneSampleProps) {
+interface SizeTile {
+  id: string
+  name: string
+  api: string
+  size: FileIconSize
+}
+
+function showToneTile(tile: ToneTile) {
   return (
-    <View style={looks.tone}>
-      <FileIcon kind={kind} tone={tone} />
-      <Text style={looks.caption}>{caption}</Text>
-    </View>
+    <SampleCase key={tile.id} api={tile.api} name={tile.name} span="third">
+      <FileIcon entrance="none" kind={tile.kind} tone={tile.tone} />
+    </SampleCase>
   )
 }
 
-interface FileSampleProps {
-  caption: string
-  kind: string
-}
-
-function FileSample({ caption, kind }: FileSampleProps) {
-  function showFileTone(tone: (typeof FILE_ICON_TONES)[number]) {
-    return (
-      <FileToneSample
-        key={tone.tone}
-        caption={tone.caption}
-        kind={kind}
-        tone={tone.tone}
-      />
-    )
-  }
-
+function showSizeTile(tile: SizeTile) {
   return (
-    <View style={looks.sample}>
-      <Text style={looks.sampleTitle}>{caption}</Text>
-      <View style={looks.row}>{FILE_ICON_TONES.map(showFileTone)}</View>
-    </View>
+    <SampleCase key={tile.id} api={tile.api} name={tile.name} span="quarter">
+      <FileIcon entrance="none" kind="pdf" size={tile.size} />
+    </SampleCase>
   )
 }
 
-interface FileSizeSampleProps {
-  caption: string
-  size: (typeof FILE_ICON_SIZES)[number]['size']
-}
+function showKindTile(kind: string) {
+  const api = `kind="${kind}"`
 
-function FileSizeSample({ caption, size }: FileSizeSampleProps) {
   return (
-    <View style={looks.tone}>
-      <FileIcon kind="pdf" size={size} />
-      <Text style={looks.caption}>{caption}</Text>
-    </View>
-  )
-}
-
-function showFileSize(size: (typeof FILE_ICON_SIZES)[number]) {
-  return (
-    <FileSizeSample key={size.size} caption={size.caption} size={size.size} />
-  )
-}
-
-function showFileSample(sample: (typeof TONE_SAMPLES)[number]) {
-  return (
-    <FileSample key={sample.kind} caption={sample.caption} kind={sample.kind} />
-  )
-}
-
-function showFileKind(kind: string) {
-  return (
-    <View key={kind} style={looks.cell}>
-      <FileIcon kind={kind} />
-      <Text style={looks.code}>{kind}</Text>
-    </View>
+    <SampleCase key={kind} api={api} name={kind} span="quarter">
+      <FileIcon entrance="none" kind={kind} />
+    </SampleCase>
   )
 }
 
 export function FileIconPreview() {
   return (
-    <ScrollView contentContainerStyle={looks.content} style={looks.scroll}>
-      {TONE_SAMPLES.map(showFileSample)}
-      <View style={looks.row}>{FILE_ICON_SIZES.map(showFileSize)}</View>
-      <View style={looks.grid}>{fileIconKinds.map(showFileKind)}</View>
-    </ScrollView>
+    <SampleBoard>
+      <SampleGroup note={copy.tonesNote} title={copy.tonesTitle}>
+        {TONE_TILES.map(showToneTile)}
+      </SampleGroup>
+
+      <SampleGroup note={copy.sizesNote} title={copy.sizesTitle}>
+        {SIZE_TILES.map(showSizeTile)}
+      </SampleGroup>
+
+      <SampleGroup note={copy.kindsNote} title={copy.kindsTitle}>
+        {fileIconKinds.map(showKindTile)}
+      </SampleGroup>
+    </SampleBoard>
   )
 }
 
-const looks = StyleSheet.create({
-  scroll: {
-    alignSelf: 'stretch',
-    flex: 1,
+const TONE_TILES: readonly ToneTile[] = [
+  {
+    id: 'pdf-default',
+    name: copy.pdfDefaultName,
+    api: copy.pdfDefaultApi,
+    kind: 'pdf',
+    tone: 'default',
   },
-  content: {
-    gap: theme.dialogGap,
+  {
+    id: 'pdf-gray',
+    name: copy.pdfGrayName,
+    api: copy.pdfGrayApi,
+    kind: 'pdf',
+    tone: 'gray',
   },
-  sample: {
-    gap: theme.captionGap,
+  {
+    id: 'pdf-solid',
+    name: copy.pdfSolidName,
+    api: copy.pdfSolidApi,
+    kind: 'pdf',
+    tone: 'solid',
   },
-  sampleTitle: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-    fontWeight: '600',
+  {
+    id: 'mp4-default',
+    name: copy.mp4DefaultName,
+    api: copy.mp4DefaultApi,
+    kind: 'mp4',
+    tone: 'default',
   },
-  row: {
-    flexDirection: 'row',
-    gap: theme.dialogGap,
+  {
+    id: 'mp4-gray',
+    name: copy.mp4GrayName,
+    api: copy.mp4GrayApi,
+    kind: 'mp4',
+    tone: 'gray',
   },
-  tone: {
-    alignItems: 'center',
-    gap: theme.captionGap,
+  {
+    id: 'mp4-solid',
+    name: copy.mp4SolidName,
+    api: copy.mp4SolidApi,
+    kind: 'mp4',
+    tone: 'solid',
   },
-  caption: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
+  {
+    id: 'mp3-default',
+    name: copy.mp3DefaultName,
+    api: copy.mp3DefaultApi,
+    kind: 'mp3',
+    tone: 'default',
   },
-  grid: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: theme.captionGap,
+  {
+    id: 'mp3-gray',
+    name: copy.mp3GrayName,
+    api: copy.mp3GrayApi,
+    kind: 'mp3',
+    tone: 'gray',
   },
-  cell: {
-    alignItems: 'center',
-    gap: theme.captionGap,
-    width: fileCellWidth,
+  {
+    id: 'mp3-solid',
+    name: copy.mp3SolidName,
+    api: copy.mp3SolidApi,
+    kind: 'mp3',
+    tone: 'solid',
   },
-  code: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
+]
+
+const SIZE_TILES: readonly SizeTile[] = [
+  {
+    id: 's',
+    name: copy.small,
+    api: copy.smallApi,
+    size: 's',
   },
-})
+  {
+    id: 'm',
+    name: copy.medium,
+    api: copy.mediumApi,
+    size: 'm',
+  },
+  {
+    id: 'l',
+    name: copy.large,
+    api: copy.largeApi,
+    size: 'l',
+  },
+  {
+    id: 'xl',
+    name: copy.extraLarge,
+    api: copy.extraLargeApi,
+    size: 'xl',
+  },
+]

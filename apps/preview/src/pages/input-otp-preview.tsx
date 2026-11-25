@@ -9,6 +9,7 @@ import { theme } from 'base-native/theme'
 import { StyleSheet, View } from 'react-native'
 
 import copy from '@/copy/input-otp.json'
+import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
 const codeLength = 6
 
@@ -36,17 +37,49 @@ interface InputOTPPreviewProps {
   disabled?: boolean
 }
 
-export function InputOTPPreview({ disabled = false }: InputOTPPreviewProps) {
-  return (
-    <View style={looks.field}>
-      <Label>{copy.fieldLabel}</Label>
+function readOtpName(isDisabled: boolean) {
+  if (isDisabled) {
+    return copy.disabledName
+  }
 
-      <InputOTP disabled={disabled} maxLength={codeLength}>
-        <InputOTPGroup>{FIRST_CODE_SLOTS.map(showCodeSlot)}</InputOTPGroup>
-        <InputOTPSeparator />
-        <InputOTPGroup>{LAST_CODE_SLOTS.map(showCodeSlot)}</InputOTPGroup>
-      </InputOTP>
-    </View>
+  return copy.defaultName
+}
+
+function readOtpApi(isDisabled: boolean) {
+  if (isDisabled) {
+    return copy.disabledApi
+  }
+
+  return copy.defaultApi
+}
+
+export function InputOTPPreview({ disabled = false }: InputOTPPreviewProps) {
+  const isDisabled = disabled
+  const caseName = readOtpName(isDisabled)
+  const caseApi = readOtpApi(isDisabled)
+
+  return (
+    <SampleBoard>
+      <SampleGroup note={copy.codeNote} title={copy.codeTitle}>
+        <SampleCase api={caseApi} name={caseName} span="half">
+          <View style={looks.field}>
+            <Label entrance="none">{copy.fieldLabel}</Label>
+
+            <InputOTP
+              disabled={isDisabled}
+              entrance="none"
+              maxLength={codeLength}
+            >
+              <InputOTPGroup>
+                {FIRST_CODE_SLOTS.map(showCodeSlot)}
+              </InputOTPGroup>
+              <InputOTPSeparator />
+              <InputOTPGroup>{LAST_CODE_SLOTS.map(showCodeSlot)}</InputOTPGroup>
+            </InputOTP>
+          </View>
+        </SampleCase>
+      </SampleGroup>
+    </SampleBoard>
   )
 }
 
