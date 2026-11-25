@@ -17,7 +17,9 @@ import {
   type ViewStyle,
 } from 'react-native'
 
+import { CheckMark } from './check-mark'
 import { Entrance, type EntrancePreset } from './entrance'
+import { CloseMark } from './marks'
 import { theme } from './theme'
 
 export type ToastVariant =
@@ -312,9 +314,19 @@ function ToastProgressTrack({ label, portion }: ToastProgressTrackProps) {
 export function ToastIcon() {
   const share = useToastPart()
   const chosenLook = pickToastLook(share.variant)
+  const plateLook = [looks.iconPlate, chosenLook.plate]
+  const isSuccess = share.variant == 'success'
+
+  if (isSuccess) {
+    return (
+      <View style={plateLook}>
+        <CheckMark />
+      </View>
+    )
+  }
+
   const mark = pickToastMark(share.variant)
   const markLook = [looks.iconMark, chosenLook.title]
-  const plateLook = [looks.iconPlate, chosenLook.plate]
 
   return (
     <View style={plateLook}>
@@ -412,7 +424,7 @@ export function ToastClose({ style, onPress, label }: ToastCloseProps) {
       onPress={handleClosePress}
       style={closeLook}
     >
-      <Text style={looks.closeMark}>×</Text>
+      <CloseMark />
     </Pressable>
   )
 }
@@ -597,11 +609,6 @@ const looks = StyleSheet.create({
     minHeight: theme.controlHeightSmall,
     alignItems: 'center',
     justifyContent: 'center',
-  },
-  closeMark: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-    fontWeight: '500',
   },
   action: {
     alignSelf: 'flex-start',

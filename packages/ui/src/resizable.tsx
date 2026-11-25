@@ -15,12 +15,12 @@ import {
   PanResponder,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
 
 import { Entrance, type EntrancePreset } from './entrance'
+import { GripMark } from './marks'
 import { theme } from './theme'
 
 type ResizableOrientation = 'horizontal' | 'vertical'
@@ -186,7 +186,7 @@ function ResizableGrip({ orientation }: ResizableGripProps) {
   return (
     <View pointerEvents="none" style={looks.gripAnchor}>
       <View style={gripLook}>
-        <Text style={looks.gripMark}>⋮</Text>
+        <GripMark />
       </View>
     </View>
   )
@@ -449,11 +449,6 @@ const looks = StyleSheet.create({
   },
   gripTurned: {
     transform: [{ rotate: '90deg' }],
-  },
-  gripMark: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-    lineHeight: theme.controlHeightExtraSmall,
   },
 })
 

@@ -1,3 +1,4 @@
+import { CheckMark } from 'base-native/check-mark'
 import { Checkbox } from 'base-native/checkbox'
 import { theme } from 'base-native/theme'
 import { useState } from 'react'
@@ -65,7 +66,7 @@ function CheckboxSample({ kind, label }: CheckboxSampleProps) {
         entrance="none"
         onCheckedChange={handleCheckedChange}
       >
-        {copy.checkedMark}
+        <CheckMark />
       </Checkbox>
     )
   }

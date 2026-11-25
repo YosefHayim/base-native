@@ -16,6 +16,7 @@ import {
 } from './dropdown-menu'
 import { Entrance, type EntrancePreset } from './entrance'
 import { FeaturedIcon } from './featured-icon'
+import { ArrowDownMark, ArrowUpMark } from './marks'
 import { theme } from './theme'
 
 type MetricTrend = 'positive' | 'negative'
@@ -39,6 +40,10 @@ interface MetricMenuAction {
 interface MetricMenu {
   actions: readonly MetricMenuAction[]
   overflowLabel: string
+}
+
+interface TrendMarkProps {
+  trend: MetricTrend
 }
 
 interface MetricProps {
@@ -98,15 +103,24 @@ function showChange(change: MetricChange | null) {
   }
 
   const changeLook = pickChangeLook(change.trend)
-  const arrow = readTrendArrow(change.trend)
-  const changeLabel = `${arrow} ${change.amount}`
 
   return (
     <View style={looks.changeLine}>
-      <Text style={changeLook}>{changeLabel}</Text>
+      <TrendMark trend={change.trend} />
+      <Text style={changeLook}>{change.amount}</Text>
       <Text style={looks.comparison}>{change.comparison}</Text>
     </View>
   )
+}
+
+function TrendMark({ trend }: TrendMarkProps) {
+  const isPositive = trend == 'positive'
+
+  if (isPositive) {
+    return <ArrowUpMark />
+  }
+
+  return <ArrowDownMark color={theme.destructive} />
 }
 
 function showSparkline(line: MetricLine | null) {
@@ -329,13 +343,4 @@ function pickChangeLook(trend: MetricTrend): TextStyle {
   }
 }
 
-function readTrendArrow(trend: MetricTrend): string {
-  switch (trend) {
-    case 'positive':
-      return '↑'
-
-    case 'negative':
-      return '↓'
-  }
-}
 const sparklineStroke = 2

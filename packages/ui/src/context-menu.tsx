@@ -17,7 +17,9 @@ import {
   type ViewStyle,
 } from 'react-native'
 
+import { CheckMark } from './check-mark'
 import { Entrance, type EntrancePreset } from './entrance'
+import { ChevronRightMark } from './marks'
 import { theme } from './theme'
 
 type MenuVariant = 'default' | 'destructive'
@@ -451,9 +453,7 @@ export function ContextMenuCheckboxItem({
       onPress={handleCheckPress}
     >
       <MarkSlot isShown={showsCheck}>
-        <Text accessible={false} style={looks.mark}>
-          ✓
-        </Text>
+        <CheckMark />
       </MarkSlot>
 
       <PlainWords>{children}</PlainWords>
@@ -605,9 +605,9 @@ export function ContextMenuSubTrigger({
     >
       <PlainWords>{children}</PlainWords>
 
-      <Text accessible={false} style={looks.trailing}>
-        ›
-      </Text>
+      <View style={looks.trailingIcon}>
+        <ChevronRightMark color={theme.mutedForeground} />
+      </View>
     </Pressable>
   )
 }
@@ -721,11 +721,6 @@ const looks = StyleSheet.create({
     color: theme.destructive,
     fontSize: theme.labelSize,
   },
-  mark: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-    textAlign: 'center',
-  },
   markSlot: {
     width: theme.labelSize,
     alignItems: 'center',
@@ -741,6 +736,9 @@ const looks = StyleSheet.create({
     marginStart: 'auto',
     color: theme.mutedForeground,
     fontSize: theme.labelSize,
+  },
+  trailingIcon: {
+    marginStart: 'auto',
   },
   separator: {
     height: separatorThickness,

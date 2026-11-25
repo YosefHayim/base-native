@@ -21,6 +21,7 @@ import {
   CollapsibleTrigger,
 } from './collapsible'
 import { Entrance, type EntrancePreset } from './entrance'
+import { ChevronRightMark } from './marks'
 import { theme } from './theme'
 
 type TraceLineStatus = 'running' | 'error' | 'pending'
@@ -246,14 +247,14 @@ function TraceMark() {
   const turnLook = { transform: [{ rotate: rotation }] }
 
   return (
-    <Animated.Text
+    <Animated.View
       accessibilityElementsHidden={true}
       accessible={false}
       importantForAccessibility="no-hide-descendants"
-      style={[looks.chevron, turnLook]}
+      style={turnLook}
     >
-      ›
-    </Animated.Text>
+      <ChevronRightMark color={theme.mutedForeground} />
+    </Animated.View>
   )
 }
 
@@ -342,10 +343,6 @@ const looks = StyleSheet.create({
     flexDirection: 'row',
     gap: theme.captionGap,
     maxWidth: '100%',
-  },
-  chevron: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
   },
 })
 

@@ -1,3 +1,4 @@
+import { CheckMark } from 'base-native/check-mark'
 import { Checkbox } from 'base-native/checkbox'
 import {
   Table,
@@ -111,7 +112,7 @@ function SelectablePerson({
           entrance="none"
           onCheckedChange={handleCheckedChange}
         >
-          {copy.checkedMark}
+          <CheckMark />
         </Checkbox>
       </TableCell>
 

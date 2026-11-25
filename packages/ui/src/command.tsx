@@ -20,6 +20,7 @@ import {
 } from 'react-native'
 
 import { Entrance, type EntrancePreset } from './entrance'
+import { CloseMark, SearchMark } from './marks'
 import { theme } from './theme'
 
 interface NotedCommand {
@@ -167,7 +168,7 @@ function CommandDialogClose({ isShown, onPress }: CommandDialogCloseProps) {
       style={looks.closeButton}
       onPress={onPress}
     >
-      <Text style={looks.closeMark}>×</Text>
+      <CloseMark color={theme.mutedForeground} />
     </Pressable>
   )
 }
@@ -228,7 +229,7 @@ export function CommandInput({ disabled = false, style }: CommandInputProps) {
 
   return (
     <View style={fieldLineLook}>
-      <Text style={looks.searchMark}>⌕</Text>
+      <SearchMark color={theme.mutedForeground} />
 
       <TextInput
         accessibilityState={{ disabled }}
@@ -435,11 +436,6 @@ const looks = StyleSheet.create({
     paddingHorizontal: theme.actionGap,
     paddingVertical: theme.captionGap,
   },
-  closeMark: {
-    color: theme.mutedForeground,
-    fontSize: theme.titleSize,
-    fontWeight: '500',
-  },
   fieldLine: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -451,10 +447,6 @@ const looks = StyleSheet.create({
   },
   disabledPlate: {
     opacity: theme.disabledOpacity,
-  },
-  searchMark: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
   },
   field: {
     flex: 1,

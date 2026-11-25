@@ -18,7 +18,9 @@ import {
   type ViewStyle,
 } from 'react-native'
 
+import { CheckMark } from './check-mark'
 import { Entrance, type EntrancePreset } from './entrance'
+import { ChevronRightMark } from './marks'
 import { theme } from './theme'
 
 type MenuChecked = boolean | 'indeterminate'
@@ -203,9 +205,7 @@ function MenuCheckMark({ isShown }: MenuCheckMarkProps) {
 
   return (
     <View style={looks.markSlot}>
-      <Text accessible={false} style={looks.mark}>
-        ✓
-      </Text>
+      <CheckMark />
     </View>
   )
 }
@@ -695,7 +695,9 @@ export function DropdownMenuSubTrigger({
       style={pickSubTriggerFace}
     >
       <MenuWords tone={looks.toneDefault}>{children}</MenuWords>
-      <Text style={looks.endNote}>›</Text>
+      <View style={looks.endIcon}>
+        <ChevronRightMark color={theme.mutedForeground} />
+      </View>
     </Pressable>
   )
 }
@@ -810,17 +812,14 @@ const looks = StyleSheet.create({
     color: theme.mutedForeground,
     fontSize: theme.labelSize,
   },
+  endIcon: {
+    marginStart: 'auto',
+  },
   markSlot: {
     width: theme.switchThumb,
     height: theme.switchThumb,
     alignItems: 'center',
     justifyContent: 'center',
-  },
-  mark: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-    lineHeight: theme.labelSize,
-    textAlign: 'center',
   },
   radioMark: {
     width: RADIO_MARK_SIZE,

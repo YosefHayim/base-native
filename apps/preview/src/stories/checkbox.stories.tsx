@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
+import { CheckMark } from 'base-native/check-mark'
 import { Checkbox } from 'base-native/checkbox'
 import { theme } from 'base-native/theme'
 import { useState } from 'react'
@@ -27,7 +28,7 @@ function CheckboxStory({ label, checked, disabled }: CheckboxStoryProps) {
       return copy.mixedMark
     }
 
-    return copy.checkedMark
+    return <CheckMark />
   }
 
   const markCharacter = pickMarkCharacter()

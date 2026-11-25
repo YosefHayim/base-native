@@ -42,7 +42,6 @@ function showProgressStepsSample(sample: ProgressStepsSample) {
       span="full"
     >
       <ProgressSteps
-        completeMark={copy.completeMark}
         currentLead={copy.currentLead}
         entrance="none"
         layout={sample.layout}

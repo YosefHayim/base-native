@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
 
 import { Entrance, type EntrancePreset } from './entrance'
+import { CloseMark } from './marks'
 import { theme } from './theme'
 
 interface FilterBarSlotProps {
@@ -29,7 +30,6 @@ interface FilterBarClauseProps {
   operatorLabel: string
   pickedLabel: string
   removeLabel: string
-  removeMark: string
   onRemove: () => void
 }
 
@@ -73,7 +73,6 @@ function FilterBarClause({
   operatorLabel,
   pickedLabel,
   removeLabel,
-  removeMark,
   onRemove,
 }: FilterBarClauseProps) {
   const segments = listClauseSegments({
@@ -92,7 +91,7 @@ function FilterBarClause({
         onPress={onRemove}
         style={looks.segment}
       >
-        <Text style={looks.removeLabel}>{removeMark}</Text>
+        <CloseMark color={theme.mutedForeground} />
       </Pressable>
     </View>
   )
@@ -186,10 +185,6 @@ const looks = StyleSheet.create({
   },
   segmentLabel: {
     color: theme.foreground,
-    fontSize: theme.labelSize,
-  },
-  removeLabel: {
-    color: theme.mutedForeground,
     fontSize: theme.labelSize,
   },
   periodChosen: {

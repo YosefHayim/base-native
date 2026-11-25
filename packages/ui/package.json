@@ -135,7 +135,9 @@
     "./brand-mark": "./src/brand-mark.tsx",
     "./entrance": "./src/entrance.tsx",
     "./theme-toggle": "./src/theme-toggle.tsx",
-    "./theme": "./src/theme.ts"
+    "./theme": "./src/theme.ts",
+    "./marks": "./src/marks.tsx",
+    "./check-mark": "./src/check-mark.tsx"
   },
   "bin": {
     "base-native": "src/add-component.mjs"

@@ -129,7 +129,6 @@ function ShownClause({ clause, onRemove }: ShownClauseProps) {
       operatorLabel={clause.operatorLabel}
       pickedLabel={clause.pickedLabel}
       removeLabel={copy.removeFilter}
-      removeMark={copy.removeMark}
     />
   )
 }

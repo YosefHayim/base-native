@@ -16,7 +16,9 @@ import {
   type ViewStyle,
 } from 'react-native'
 
+import { CheckMark } from './check-mark'
 import { Entrance, type EntrancePreset } from './entrance'
+import { ChevronDownMark, CloseMark } from './marks'
 import { theme } from './theme'
 
 type ComboboxSide = 'top' | 'bottom' | 'left' | 'right'
@@ -60,7 +62,7 @@ interface ChoiceMarkProps {
 interface ComboboxMarkButtonProps {
   isBlocked: boolean
   isShown: boolean
-  mark: string
+  mark: ReactNode
   onPress: () => void
 }
 
@@ -169,7 +171,7 @@ function ChoiceMark({ isPicked }: ChoiceMarkProps) {
     return null
   }
 
-  return <Text style={looks.check}>✓</Text>
+  return <CheckMark />
 }
 
 function ComboboxMarkButton({
@@ -192,7 +194,7 @@ function ComboboxMarkButton({
       style={looks.markButton}
       onPress={onPress}
     >
-      <Text style={looks.mark}>{mark}</Text>
+      {mark}
     </Pressable>
   )
 }
@@ -381,14 +383,14 @@ export function ComboboxInput({
       <ComboboxMarkButton
         isBlocked={isBlocked}
         isShown={showTrigger}
-        mark={CHEVRON_MARK}
+        mark={<ChevronDownMark color={theme.mutedForeground} />}
         onPress={handleTriggerPressEvent}
       />
 
       <ComboboxMarkButton
         isBlocked={isBlocked}
         isShown={showClear}
-        mark={CLEAR_MARK}
+        mark={<CloseMark color={theme.mutedForeground} />}
         onPress={handleClearPressEvent}
       />
     </View>
@@ -542,7 +544,7 @@ export function ComboboxChip({
       <ComboboxMarkButton
         isBlocked={shared.isParentDisabled}
         isShown={showRemove}
-        mark={CLEAR_MARK}
+        mark={<CloseMark color={theme.mutedForeground} />}
         onPress={handleRemovePressEvent}
       />
     </View>
@@ -610,7 +612,7 @@ export function ComboboxTrigger({ children, style }: ComboboxTriggerProps) {
       onPress={handleTriggerPressEvent}
     >
       {children}
-      <Text style={looks.mark}>{CHEVRON_MARK}</Text>
+      <ChevronDownMark color={theme.mutedForeground} />
     </Pressable>
   )
 }
@@ -663,14 +665,6 @@ const looks = StyleSheet.create({
     justifyContent: 'center',
     minWidth: theme.controlHeightExtraSmall,
     minHeight: theme.controlHeightExtraSmall,
-  },
-  mark: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-  },
-  check: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
   },
   panel: {
     alignSelf: 'stretch',
@@ -968,9 +962,6 @@ export function useComboboxAnchor() {
 
   return anchor
 }
-
-const CHEVRON_MARK = '▾'
-const CLEAR_MARK = '×'
 
 // A missing parent is a bug, so the parts throw instead of guessing a flag.
 const sharedCombobox = createContext<ComboboxShared | null>(null)

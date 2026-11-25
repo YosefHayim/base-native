@@ -42,13 +42,8 @@
   ],
   "installCommand": "npx base-native add progress-steps",
   "manualImport": "import { ProgressSteps } from 'base-native/progress-steps'",
-  "codeSample": "import { ProgressSteps } from 'base-native/progress-steps'\n\nexport function ProgressStepsSample() {\n  return (\n    <ProgressSteps\n      completeMark=\"Label\"\n      currentLead=\"Label\"\n      layout=\"horizontal\"\n      startingId=\"Label\"\n      steps={[{\n          id: \"Label\",\n          mark: \"Label\",\n          name: \"Label\",\n          supporting: \"Label\"\n        }]}\n    />\n  )\n}",
+  "codeSample": "import { ProgressSteps } from 'base-native/progress-steps'\n\nexport function ProgressStepsSample() {\n  return (\n    <ProgressSteps\n      currentLead=\"Label\"\n      layout=\"horizontal\"\n      startingId=\"Label\"\n      steps={[{\n          id: \"Label\",\n          mark: \"Label\",\n          name: \"Label\",\n          supporting: \"Label\"\n        }]}\n    />\n  )\n}",
   "api": [
-    {
-      "name": "completeMark",
-      "kind": "string",
-      "notes": "Required."
-    },
     {
       "name": "currentLead",
       "kind": "string",

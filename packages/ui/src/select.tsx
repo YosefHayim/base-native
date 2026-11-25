@@ -26,7 +26,9 @@ import {
   type ViewStyle,
 } from 'react-native'
 
+import { CheckMark } from './check-mark'
 import { Entrance, type EntrancePreset } from './entrance'
+import { ChevronDownMark, ChevronUpMark } from './marks'
 import { theme } from './theme'
 
 type SelectAlign = 'center' | 'start' | 'end'
@@ -128,6 +130,10 @@ interface ScrollEdgeButtonProps {
   onPress: () => void
 }
 
+interface ScrollCueMarkProps {
+  edge: ScrollEdge
+}
+
 interface SelectLabelProps {
   children: ReactNode
   style?: StyleProp<TextStyle>
@@ -172,7 +178,7 @@ function ChoiceMark({ isSelected }: ChoiceMarkProps) {
     return null
   }
 
-  return <Text style={looks.checkMark}>✓</Text>
+  return <CheckMark />
 }
 
 export function Select({
@@ -452,7 +458,7 @@ export function SelectTrigger({
         onPress={handleTriggerPress}
       >
         {children}
-        <Text style={looks.chevron}>▾</Text>
+        <ChevronDownMark color={theme.mutedForeground} />
       </Pressable>
     </View>
   )
@@ -523,18 +529,25 @@ function ScrollEdgeButton({ edge, isShown, onPress }: ScrollEdgeButtonProps) {
     return null
   }
 
-  const isUp = edge == 'up'
-  const mark = isUp ? '˄' : '˅'
-
   return (
     <Pressable
       accessibilityRole="button"
       style={looks.scrollButton}
       onPress={onPress}
     >
-      <Text style={looks.scrollMark}>{mark}</Text>
+      <ScrollCueMark edge={edge} />
     </Pressable>
   )
+}
+
+function ScrollCueMark({ edge }: ScrollCueMarkProps) {
+  const isUp = edge == 'up'
+
+  if (isUp) {
+    return <ChevronUpMark color={theme.mutedForeground} />
+  }
+
+  return <ChevronDownMark color={theme.mutedForeground} />
 }
 
 export function SelectContent({
@@ -820,11 +833,6 @@ const looks = StyleSheet.create({
   sizeSmall: {
     height: theme.controlHeightSmall,
   },
-  chevron: {
-    color: theme.mutedForeground,
-    flexShrink: 0,
-    fontSize: theme.labelSize,
-  },
   disabled: {
     opacity: theme.disabledOpacity,
   },
@@ -878,10 +886,6 @@ const looks = StyleSheet.create({
     flexShrink: 1,
     fontSize: theme.labelSize,
   },
-  checkMark: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-  },
   separator: {
     height: HAIRLINE_WIDTH,
     width: '100%',
@@ -891,10 +895,6 @@ const looks = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     paddingVertical: theme.captionGap,
-  },
-  scrollMark: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
   },
 })
 

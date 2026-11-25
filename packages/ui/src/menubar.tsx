@@ -16,7 +16,9 @@ import {
   type ViewStyle,
 } from 'react-native'
 
+import { CheckMark } from './check-mark'
 import { Entrance, type EntrancePreset } from './entrance'
+import { ChevronRightMark, DotMark } from './marks'
 import { theme } from './theme'
 
 type MenuChecked = boolean | 'indeterminate'
@@ -186,7 +188,7 @@ function MenuWords({ children, tone }: MenuWordsProps) {
   return Children.map(children, showWord)
 }
 
-function CheckMark({ isShown }: CheckMarkProps) {
+function MenuCheck({ isShown }: CheckMarkProps) {
   const isHidden = isShown == false
 
   if (isHidden) {
@@ -195,9 +197,7 @@ function CheckMark({ isShown }: CheckMarkProps) {
 
   return (
     <View style={looks.markSlot}>
-      <Text accessible={false} style={looks.mark}>
-        ✓
-      </Text>
+      <CheckMark />
     </View>
   )
 }
@@ -211,9 +211,7 @@ function RadioMark({ isShown }: CheckMarkProps) {
 
   return (
     <View style={looks.markSlot}>
-      <Text accessible={false} style={looks.mark}>
-        ●
-      </Text>
+      <DotMark />
     </View>
   )
 }
@@ -442,7 +440,7 @@ export function MenubarCheckboxItem({
       onPress={handleCheckboxPress}
       style={pickCheckboxFace}
     >
-      <CheckMark isShown={showsCheck} />
+      <MenuCheck isShown={showsCheck} />
 
       <MenuWords tone={looks.words}>{children}</MenuWords>
     </Pressable>
@@ -570,9 +568,9 @@ export function MenubarSubTrigger({
     >
       <MenuWords tone={looks.words}>{children}</MenuWords>
 
-      <Text accessible={false} style={looks.subMark}>
-        ›
-      </Text>
+      <View style={looks.subMark}>
+        <ChevronRightMark />
+      </View>
     </Pressable>
   )
 }
@@ -699,15 +697,7 @@ const looks = StyleSheet.create({
     marginStart: 'auto',
   },
   subMark: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
     marginStart: 'auto',
-  },
-  mark: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-    lineHeight: theme.labelSize,
-    textAlign: 'center',
   },
   markSlot: {
     alignItems: 'center',

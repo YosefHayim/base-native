@@ -12,7 +12,6 @@ export function ProgressStepsSample() {
       sampleWidth={progressSampleWidth}
     >
       <ProgressSteps
-        completeMark={copy.completeMark}
         currentLead={copy.currentLead}
         entrance="none"
         layout="horizontal"
