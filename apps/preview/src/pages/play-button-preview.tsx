@@ -1,37 +1,42 @@
-import { PlayButton, type PlayMarkKind } from 'base-native/play-button'
+import {
+  PlayButton,
+  type PlayButtonSize,
+  type PlayMarkKind,
+} from 'base-native/play-button'
 import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 
 import copy from '@/copy/play-button.json'
+import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
-const playButtonSizes = ['s', 'm', 'l', 'xl'] as const
-
-function StillPlayButton({ size }: { size: (typeof playButtonSizes)[number] }) {
-  return <PlayButton size={size} />
-}
-
-function showStillPlayButton(size: (typeof playButtonSizes)[number]) {
-  return <StillPlayButton key={size} size={size} />
+interface PlaySizeSample {
+  api: string
+  name: string
+  size: PlayButtonSize
 }
 
 function readPlayCaption(isPlaying: boolean): string {
-  if (isPlaying) {
-    return copy.playing
+  const isPaused = isPlaying == false
+
+  if (isPaused) {
+    return copy.paused
   }
 
-  return copy.paused
+  return copy.playing
 }
 
 function readPlayMark(isPlaying: boolean): PlayMarkKind {
-  if (isPlaying) {
-    return 'pause'
+  const isPaused = isPlaying == false
+
+  if (isPaused) {
+    return 'play'
   }
 
-  return 'play'
+  return 'pause'
 }
 
-export function PlayButtonPreview() {
+function PlaybackSample() {
   const [isPlaying, setIsPlaying] = useState(false)
 
   function handlePlayPress() {
@@ -41,22 +46,50 @@ export function PlayButtonPreview() {
   }
 
   const caption = readPlayCaption(isPlaying)
+  const mark = readPlayMark(isPlaying)
 
   return (
-    <View style={looks.stack}>
-      <View style={looks.row}>
-        <PlayButton mark={readPlayMark(isPlaying)} onPress={handlePlayPress} />
-        <Text style={looks.caption}>{caption}</Text>
-      </View>
-      <View style={looks.row}>{playButtonSizes.map(showStillPlayButton)}</View>
+    <View style={looks.row}>
+      <PlayButton entrance="none" mark={mark} onPress={handlePlayPress} />
+      <Text style={looks.caption}>{caption}</Text>
     </View>
   )
 }
 
+function showPlaySize(sample: PlaySizeSample) {
+  return (
+    <SampleCase
+      api={sample.api}
+      key={sample.size}
+      name={sample.name}
+      span="quarter"
+    >
+      <PlayButton entrance="none" size={sample.size} />
+    </SampleCase>
+  )
+}
+
+export function PlayButtonPreview() {
+  return (
+    <SampleBoard>
+      <SampleGroup note={copy.playbackNote} title={copy.playbackTitle}>
+        <SampleCase
+          api={copy.playbackApi}
+          name={copy.playbackName}
+          span="third"
+        >
+          <PlaybackSample />
+        </SampleCase>
+      </SampleGroup>
+
+      <SampleGroup note={copy.sizesNote} title={copy.sizesTitle}>
+        {PLAY_SIZE_SAMPLES.map(showPlaySize)}
+      </SampleGroup>
+    </SampleBoard>
+  )
+}
+
 const looks = StyleSheet.create({
-  stack: {
-    gap: theme.dialogGap,
-  },
   row: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -67,3 +100,10 @@ const looks = StyleSheet.create({
     fontSize: theme.labelSize,
   },
 })
+
+const PLAY_SIZE_SAMPLES: readonly PlaySizeSample[] = [
+  { api: copy.smallApi, name: copy.smallName, size: 's' },
+  { api: copy.mediumApi, name: copy.mediumName, size: 'm' },
+  { api: copy.largeApi, name: copy.largeName, size: 'l' },
+  { api: copy.extraLargeApi, name: copy.extraLargeName, size: 'xl' },
+]

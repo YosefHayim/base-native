@@ -19,6 +19,7 @@ import {
 import { useState } from 'react'
 
 import copy from '@/copy/menubar.json'
+import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
 const LAYOUT_CHOICES = [copy.compact, copy.comfortable]
 
@@ -43,56 +44,62 @@ export function MenubarPreview() {
   }
 
   return (
-    <Menubar>
-      <MenubarMenu>
-        <MenubarTrigger>{copy.file}</MenubarTrigger>
+    <SampleBoard>
+      <SampleGroup note={copy.menusNote} title={copy.menusTitle}>
+        <SampleCase api={copy.menusApi} name={copy.menusName} span="half">
+          <Menubar entrance="none">
+            <MenubarMenu>
+              <MenubarTrigger>{copy.file}</MenubarTrigger>
 
-        <MenubarPortal>
-          <MenubarContent>
-            <MenubarGroup>
-              <MenubarItem>
-                {copy.newTab}
+              <MenubarPortal>
+                <MenubarContent>
+                  <MenubarGroup>
+                    <MenubarItem>
+                      {copy.newTab}
 
-                <MenubarShortcut>{copy.newTabShortcut}</MenubarShortcut>
-              </MenubarItem>
+                      <MenubarShortcut>{copy.newTabShortcut}</MenubarShortcut>
+                    </MenubarItem>
 
-              <MenubarCheckboxItem
-                checked={isBookmarksShown}
-                onCheckedChange={handleBookmarksChange}
-              >
-                {copy.showBookmarks}
-              </MenubarCheckboxItem>
+                    <MenubarCheckboxItem
+                      checked={isBookmarksShown}
+                      onCheckedChange={handleBookmarksChange}
+                    >
+                      {copy.showBookmarks}
+                    </MenubarCheckboxItem>
 
-              <MenubarSeparator />
+                    <MenubarSeparator />
 
-              <MenubarLabel>{copy.accountLabel}</MenubarLabel>
+                    <MenubarLabel>{copy.accountLabel}</MenubarLabel>
 
-              <MenubarSub>
-                <MenubarSubTrigger>{copy.share}</MenubarSubTrigger>
+                    <MenubarSub>
+                      <MenubarSubTrigger>{copy.share}</MenubarSubTrigger>
 
-                <MenubarSubContent>
-                  <MenubarItem>{copy.emailLink}</MenubarItem>
-                </MenubarSubContent>
-              </MenubarSub>
-            </MenubarGroup>
-          </MenubarContent>
-        </MenubarPortal>
-      </MenubarMenu>
+                      <MenubarSubContent>
+                        <MenubarItem>{copy.emailLink}</MenubarItem>
+                      </MenubarSubContent>
+                    </MenubarSub>
+                  </MenubarGroup>
+                </MenubarContent>
+              </MenubarPortal>
+            </MenubarMenu>
 
-      <MenubarMenu>
-        <MenubarTrigger>{copy.view}</MenubarTrigger>
+            <MenubarMenu>
+              <MenubarTrigger>{copy.view}</MenubarTrigger>
 
-        <MenubarPortal>
-          <MenubarContent>
-            <MenubarRadioGroup
-              onValueChange={handleLayoutChange}
-              value={pickedLayout}
-            >
-              {LAYOUT_CHOICES.map(showLayoutChoice)}
-            </MenubarRadioGroup>
-          </MenubarContent>
-        </MenubarPortal>
-      </MenubarMenu>
-    </Menubar>
+              <MenubarPortal>
+                <MenubarContent>
+                  <MenubarRadioGroup
+                    value={pickedLayout}
+                    onValueChange={handleLayoutChange}
+                  >
+                    {LAYOUT_CHOICES.map(showLayoutChoice)}
+                  </MenubarRadioGroup>
+                </MenubarContent>
+              </MenubarPortal>
+            </MenubarMenu>
+          </Menubar>
+        </SampleCase>
+      </SampleGroup>
+    </SampleBoard>
   )
 }
