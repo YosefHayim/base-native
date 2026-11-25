@@ -8,21 +8,16 @@ import copy from '@/copy/chart.json'
 
 import { FittedSample } from './sample-frame'
 
-const visitReadings = [
-  { label: copy.jan, amount: copy.visitJanuary },
-  { label: copy.feb, amount: copy.visitFebruary },
-  { label: copy.mar, amount: copy.visitMarch },
-  { label: copy.apr, amount: copy.visitApril },
-  { label: copy.may, amount: copy.visitMay },
-  { label: copy.jun, amount: copy.visitJune },
-] satisfies readonly ChartReading[]
-
-const visits = {
-  name: copy.visits,
-  readings: visitReadings,
-} satisfies ChartSeries
-
-const visitSeries = [visits] satisfies readonly ChartSeries[]
+export function ChartSample() {
+  return (
+    <FittedSample
+      sampleHeight={chartSampleHeight}
+      sampleWidth={chartSampleWidth}
+    >
+      <ChartLine entrance="none" series={visitSeries} />
+    </FittedSample>
+  )
+}
 
 const chartSideWidth = 48
 const chartPlotWidth = 264
@@ -38,13 +33,18 @@ const chartSampleHeight =
   chartLabelRowHeight +
   chartRowGap * chartGapCount
 
-export function ChartSample() {
-  return (
-    <FittedSample
-      sampleHeight={chartSampleHeight}
-      sampleWidth={chartSampleWidth}
-    >
-      <ChartLine entrance="none" series={visitSeries} />
-    </FittedSample>
-  )
-}
+const visitReadings = [
+  { label: copy.jan, amount: copy.visitJanuary },
+  { label: copy.feb, amount: copy.visitFebruary },
+  { label: copy.mar, amount: copy.visitMarch },
+  { label: copy.apr, amount: copy.visitApril },
+  { label: copy.may, amount: copy.visitMay },
+  { label: copy.jun, amount: copy.visitJune },
+] satisfies readonly ChartReading[]
+
+const visits = {
+  name: copy.visits,
+  readings: visitReadings,
+} satisfies ChartSeries
+
+const visitSeries = [visits] satisfies readonly ChartSeries[]
