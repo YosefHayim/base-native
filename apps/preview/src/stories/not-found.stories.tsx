@@ -5,7 +5,7 @@ import { expect, waitFor } from 'storybook/test'
 import copy from '@/copy/not-found.json'
 
 const meta = {
-  title: 'Not found',
+  title: 'Missing page',
   component: NotFound,
   args: {
     kind: 'missing',

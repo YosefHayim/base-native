@@ -58,7 +58,7 @@ function LogInStory({ layout }: LogInStoryProps) {
 }
 
 const meta = {
-  title: 'Log in',
+  title: 'Sign-in layouts',
   component: LogInStory,
   args: {
     layout: 'header',

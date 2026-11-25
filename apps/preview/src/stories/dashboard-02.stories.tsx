@@ -107,7 +107,7 @@ function ProfileStory() {
 }
 
 const meta = {
-  title: 'Header dashboards',
+  title: 'Header reports',
   component: AnalyticsStory,
 } satisfies Meta<typeof AnalyticsStory>
 

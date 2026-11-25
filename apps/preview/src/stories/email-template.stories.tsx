@@ -58,7 +58,7 @@ function MockupStory() {
 }
 
 const meta = {
-  title: 'Email template',
+  title: 'Message plates',
   component: WelcomeStory,
 } satisfies Meta<typeof WelcomeStory>
 

@@ -13,7 +13,7 @@ function SignUpStory({ layout }: SignUpStoryProps) {
 }
 
 const meta = {
-  title: 'Sign up',
+  title: 'New desk',
   component: SignUpStory,
   args: {
     layout: 'simple',

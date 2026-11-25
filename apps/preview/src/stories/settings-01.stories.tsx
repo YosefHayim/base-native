@@ -13,7 +13,7 @@ function SettingsStory({ page }: SettingsStoryProps) {
 }
 
 const meta = {
-  title: 'Sidebar settings',
+  title: 'Desk settings',
   component: SettingsStory,
   args: {
     page: 'profile',

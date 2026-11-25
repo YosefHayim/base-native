@@ -16,7 +16,7 @@ function SettingsStory({ page }: SettingsStoryProps) {
 }
 
 const meta = {
-  title: 'Header settings',
+  title: 'Account settings',
   component: SettingsStory,
   args: {
     page: 'profile',
