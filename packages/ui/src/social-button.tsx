@@ -65,7 +65,11 @@ interface SocialButtonProps {
 
 function GoogleMark({ color }: MarkProps) {
   return (
-    <Svg height={socialIconSide} viewBox={SOCIAL_MARK_VIEW_BOX} width={socialIconSide}>
+    <Svg
+      height={socialIconSide}
+      viewBox={SOCIAL_MARK_VIEW_BOX}
+      width={socialIconSide}
+    >
       <Path d={googleBluePath} fill={readPathColor(color, '#4285F4')} />
       <Path d={googleGreenPath} fill={readPathColor(color, '#34A853')} />
       <Path d={googleYellowPath} fill={readPathColor(color, '#FBBC04')} />
@@ -79,7 +83,11 @@ function FacebookMark({ color }: MarkProps) {
   const ink = color ?? '#1877F2'
 
   return (
-    <Svg height={socialIconSide} viewBox={SOCIAL_MARK_VIEW_BOX} width={socialIconSide}>
+    <Svg
+      height={socialIconSide}
+      viewBox={SOCIAL_MARK_VIEW_BOX}
+      width={socialIconSide}
+    >
       <Path d={facebookPath} fill={ink} />
     </Svg>
   )
@@ -90,7 +98,11 @@ function AppleMark({ color }: MarkProps) {
   const ink = color ?? theme.foreground
 
   return (
-    <Svg height={socialIconSide} viewBox={SOCIAL_MARK_VIEW_BOX} width={socialIconSide}>
+    <Svg
+      height={socialIconSide}
+      viewBox={SOCIAL_MARK_VIEW_BOX}
+      width={socialIconSide}
+    >
       <Path d={applePath} fill={ink} />
     </Svg>
   )
@@ -101,7 +113,11 @@ function TwitterMark({ color }: MarkProps) {
   const ink = color ?? theme.foreground
 
   return (
-    <Svg height={socialIconSide} viewBox={SOCIAL_MARK_VIEW_BOX} width={socialIconSide}>
+    <Svg
+      height={socialIconSide}
+      viewBox={SOCIAL_MARK_VIEW_BOX}
+      width={socialIconSide}
+    >
       <Path d={twitterPath} fill={ink} fillRule="evenodd" />
     </Svg>
   )
@@ -109,7 +125,11 @@ function TwitterMark({ color }: MarkProps) {
 
 function FigmaMark({ color }: MarkProps) {
   return (
-    <Svg height={socialIconSide} viewBox={SOCIAL_MARK_VIEW_BOX} width={socialIconSide}>
+    <Svg
+      height={socialIconSide}
+      viewBox={SOCIAL_MARK_VIEW_BOX}
+      width={socialIconSide}
+    >
       <Path d={figmaGreenPath} fill={readPathColor(color, '#24CB71')} />
       <Path d={figmaPurplePath} fill={readPathColor(color, '#874FFF')} />
       <Path d={figmaRedPath} fill={readPathColor(color, '#FF3737')} />
@@ -123,7 +143,11 @@ function GithubMark({ color }: MarkProps) {
   const ink = color ?? theme.foreground
 
   return (
-    <Svg height={socialIconSide} viewBox={SOCIAL_MARK_VIEW_BOX} width={socialIconSide}>
+    <Svg
+      height={socialIconSide}
+      viewBox={SOCIAL_MARK_VIEW_BOX}
+      width={socialIconSide}
+    >
       <Path d={githubPath} fill={ink} />
     </Svg>
   )
@@ -131,7 +155,11 @@ function GithubMark({ color }: MarkProps) {
 
 function MicrosoftMark({ color }: MarkProps) {
   return (
-    <Svg height={socialIconSide} viewBox={SOCIAL_MARK_VIEW_BOX} width={socialIconSide}>
+    <Svg
+      height={socialIconSide}
+      viewBox={SOCIAL_MARK_VIEW_BOX}
+      width={socialIconSide}
+    >
       <Path d="M1 1h10v10H1z" fill={readPathColor(color, '#F25022')} />
       <Path d="M13 1h10v10H13z" fill={readPathColor(color, '#7FBA00')} />
       <Path d="M1 13h10v10H1z" fill={readPathColor(color, '#00A4EF')} />
@@ -144,7 +172,11 @@ function DiscordMark({ color }: MarkProps) {
   const ink = color ?? DISCORD_BLUE
 
   return (
-    <Svg height={socialIconSide} viewBox={SOCIAL_MARK_VIEW_BOX} width={socialIconSide}>
+    <Svg
+      height={socialIconSide}
+      viewBox={SOCIAL_MARK_VIEW_BOX}
+      width={socialIconSide}
+    >
       <Path d={discordPath} fill={ink} />
     </Svg>
   )
@@ -165,7 +197,11 @@ function LinkedinMark({ color }: MarkProps) {
   const ink = color ?? LINKEDIN_BLUE
 
   return (
-    <Svg height={socialIconSide} viewBox={SOCIAL_MARK_VIEW_BOX} width={socialIconSide}>
+    <Svg
+      height={socialIconSide}
+      viewBox={SOCIAL_MARK_VIEW_BOX}
+      width={socialIconSide}
+    >
       <Path d={linkedinPath} fill={ink} />
     </Svg>
   )
@@ -175,7 +211,11 @@ function GitlabMark({ color }: MarkProps) {
   const ink = color ?? GITLAB_ORANGE
 
   return (
-    <Svg height={socialIconSide} viewBox={SOCIAL_MARK_VIEW_BOX} width={socialIconSide}>
+    <Svg
+      height={socialIconSide}
+      viewBox={SOCIAL_MARK_VIEW_BOX}
+      width={socialIconSide}
+    >
       <Path d={gitlabPath} fill={ink} />
     </Svg>
   )
@@ -185,7 +225,11 @@ function TwitchMark({ color }: MarkProps) {
   const ink = color ?? TWITCH_PURPLE
 
   return (
-    <Svg height={socialIconSide} viewBox={SOCIAL_MARK_VIEW_BOX} width={socialIconSide}>
+    <Svg
+      height={socialIconSide}
+      viewBox={SOCIAL_MARK_VIEW_BOX}
+      width={socialIconSide}
+    >
       <Path d={twitchPath} fill={ink} />
     </Svg>
   )
@@ -195,7 +239,11 @@ function SpotifyMark({ color }: MarkProps) {
   const ink = color ?? SPOTIFY_GREEN
 
   return (
-    <Svg height={socialIconSide} viewBox={SOCIAL_MARK_VIEW_BOX} width={socialIconSide}>
+    <Svg
+      height={socialIconSide}
+      viewBox={SOCIAL_MARK_VIEW_BOX}
+      width={socialIconSide}
+    >
       <Path d={spotifyPath} fill={ink} />
     </Svg>
   )
@@ -205,7 +253,11 @@ function DropboxMark({ color }: MarkProps) {
   const ink = color ?? DROPBOX_BLUE
 
   return (
-    <Svg height={socialIconSide} viewBox={SOCIAL_MARK_VIEW_BOX} width={socialIconSide}>
+    <Svg
+      height={socialIconSide}
+      viewBox={SOCIAL_MARK_VIEW_BOX}
+      width={socialIconSide}
+    >
       <Path d={dropboxPath} fill={ink} />
     </Svg>
   )
@@ -215,7 +267,11 @@ function RedditMark({ color }: MarkProps) {
   const ink = color ?? REDDIT_ORANGE
 
   return (
-    <Svg height={socialIconSide} viewBox={SOCIAL_MARK_VIEW_BOX} width={socialIconSide}>
+    <Svg
+      height={socialIconSide}
+      viewBox={SOCIAL_MARK_VIEW_BOX}
+      width={socialIconSide}
+    >
       <Path d={redditPath} fill={ink} />
     </Svg>
   )
@@ -225,7 +281,11 @@ function NotionMark({ color }: MarkProps) {
   const ink = color ?? theme.foreground
 
   return (
-    <Svg height={socialIconSide} viewBox={SOCIAL_MARK_VIEW_BOX} width={socialIconSide}>
+    <Svg
+      height={socialIconSide}
+      viewBox={SOCIAL_MARK_VIEW_BOX}
+      width={socialIconSide}
+    >
       <Path d={notionPath} fill={ink} />
     </Svg>
   )
@@ -236,7 +296,11 @@ function AmazonMark({ color }: MarkProps) {
 
   if (isColorful) {
     return (
-      <Svg height={socialIconSide} viewBox={AMAZON_VIEW_BOX} width={socialIconSide}>
+      <Svg
+        height={socialIconSide}
+        viewBox={AMAZON_VIEW_BOX}
+        width={socialIconSide}
+      >
         <Path d={amazonWordPath} fill={theme.foreground} />
         <Path d={amazonSmilePath} fill={AMAZON_ORANGE} />
         <Path d={amazonArrowPath} fill={AMAZON_ORANGE} />
@@ -245,7 +309,11 @@ function AmazonMark({ color }: MarkProps) {
   }
 
   return (
-    <Svg height={socialIconSide} viewBox={AMAZON_VIEW_BOX} width={socialIconSide}>
+    <Svg
+      height={socialIconSide}
+      viewBox={AMAZON_VIEW_BOX}
+      width={socialIconSide}
+    >
       <Path d={amazonWordPath} fill={color} />
       <Path d={amazonSmilePath} fill={color} />
       <Path d={amazonArrowPath} fill={color} />
@@ -257,7 +325,11 @@ function LineMark({ color }: MarkProps) {
   const ink = color ?? LINE_GREEN
 
   return (
-    <Svg height={socialIconSide} viewBox={SOCIAL_MARK_VIEW_BOX} width={socialIconSide}>
+    <Svg
+      height={socialIconSide}
+      viewBox={SOCIAL_MARK_VIEW_BOX}
+      width={socialIconSide}
+    >
       <Path d={linePath} fill={ink} />
     </Svg>
   )
@@ -273,23 +345,19 @@ function TikTokMark({ color }: MarkProps) {
         viewBox="-1.4 -1.4 26.8 26.8"
         width={socialIconSide}
       >
-        <Path
-          d={tiktokPath}
-          fill="#25F4EE"
-          transform="translate(-0.8 0.45)"
-        />
-        <Path
-          d={tiktokPath}
-          fill="#FE2C55"
-          transform="translate(0.8 -0.45)"
-        />
+        <Path d={tiktokPath} fill="#25F4EE" transform="translate(-0.8 0.45)" />
+        <Path d={tiktokPath} fill="#FE2C55" transform="translate(0.8 -0.45)" />
         <Path d={tiktokPath} fill="#010101" />
       </Svg>
     )
   }
 
   return (
-    <Svg height={socialIconSide} viewBox={SOCIAL_MARK_VIEW_BOX} width={socialIconSide}>
+    <Svg
+      height={socialIconSide}
+      viewBox={SOCIAL_MARK_VIEW_BOX}
+      width={socialIconSide}
+    >
       <Path d={tiktokPath} fill={color} />
     </Svg>
   )
@@ -299,7 +367,11 @@ function ZoomMark({ color }: MarkProps) {
   const ink = color ?? ZOOM_BLUE
 
   return (
-    <Svg height={socialIconSide} viewBox={SOCIAL_MARK_VIEW_BOX} width={socialIconSide}>
+    <Svg
+      height={socialIconSide}
+      viewBox={SOCIAL_MARK_VIEW_BOX}
+      width={socialIconSide}
+    >
       <Path d={zoomPath} fill={ink} />
     </Svg>
   )
@@ -311,7 +383,11 @@ function DribbleMark({ color }: MarkProps) {
 
   if (isColorful) {
     return (
-      <Svg height={socialIconSide} viewBox={SOCIAL_MARK_VIEW_BOX} width={socialIconSide}>
+      <Svg
+        height={socialIconSide}
+        viewBox={SOCIAL_MARK_VIEW_BOX}
+        width={socialIconSide}
+      >
         <Path d={dribbleCirclePath} fill="#EA4C89" />
         <Path d={dribbleMarkPath} fill="#C32361" fillRule="evenodd" />
       </Svg>
@@ -319,7 +395,11 @@ function DribbleMark({ color }: MarkProps) {
   }
 
   return (
-    <Svg height={socialIconSide} viewBox={SOCIAL_MARK_VIEW_BOX} width={socialIconSide}>
+    <Svg
+      height={socialIconSide}
+      viewBox={SOCIAL_MARK_VIEW_BOX}
+      width={socialIconSide}
+    >
       <Path d={dribbleMarkPath} fill={color} fillRule="evenodd" />
     </Svg>
   )

@@ -275,10 +275,7 @@ export function NativeSelect({
           <View style={looks.frame}>
             <Pressable style={looks.backdrop} onPress={handleRequestClose} />
 
-            <View
-              accessibilityViewIsModal
-              style={[looks.list, placedList]}
-            >
+            <View accessibilityViewIsModal style={[looks.list, placedList]}>
               {children}
             </View>
           </View>
