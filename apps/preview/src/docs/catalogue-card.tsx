@@ -1,11 +1,20 @@
 import { theme } from 'base-native/theme'
 import { Link } from 'expo-router'
-import type { ReactElement } from 'react'
+import type { ReactElement, ReactNode } from 'react'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
 
 import en from '../en.json'
-import type { CatalogueEntry, CatalogueLiveEntry } from './catalogue'
+import type {
+  CatalogueEntry,
+  CatalogueHref,
+  CatalogueLiveEntry,
+} from './catalogue'
+import { AccordionSample } from './samples/accordion-sample'
+import { AlertDialogSample } from './samples/alert-dialog-sample'
+import { AlertSample } from './samples/alert-sample'
 import { ButtonSample } from './samples/button-sample'
+import { CalendarSample } from './samples/calendar-sample'
+import { ChartSample } from './samples/chart-sample'
 import { SampleFrame } from './samples/sample-frame'
 
 export const cataloguePageGap = 28
@@ -38,15 +47,54 @@ interface LiveCatalogueCardProps {
   entry: CatalogueLiveEntry
 }
 
-function LiveCatalogueCard({ entry }: LiveCatalogueCardProps) {
-  const isButtonCard = entry.href == '/components/button'
+function pickCatalogueSample(href: CatalogueHref): ReactNode {
+  const isButtonCard = href == '/components/button'
+
   if (isButtonCard) {
+    return <ButtonSample />
+  }
+
+  const isAlertDialogCard = href == '/components/alert-dialog'
+
+  if (isAlertDialogCard) {
+    return <AlertDialogSample />
+  }
+
+  const isAlertCard = href == '/components/alert'
+
+  if (isAlertCard) {
+    return <AlertSample />
+  }
+
+  const isAccordionCard = href == '/components/accordion'
+
+  if (isAccordionCard) {
+    return <AccordionSample />
+  }
+
+  const isChartCard = href == '/components/chart'
+
+  if (isChartCard) {
+    return <ChartSample />
+  }
+
+  const isCalendarCard = href == '/components/calendar'
+
+  if (isCalendarCard) {
+    return <CalendarSample />
+  }
+
+  return null
+}
+
+function LiveCatalogueCard({ entry }: LiveCatalogueCardProps) {
+  const sample = pickCatalogueSample(entry.href)
+  const hasNoSample = sample == null
+
+  if (hasNoSample) {
     return (
       <Link href={entry.href} asChild>
         <Pressable style={chosenCardLook}>
-          <SampleFrame>
-            <ButtonSample />
-          </SampleFrame>
           <CardTitle entry={entry} />
         </Pressable>
       </Link>
@@ -56,6 +104,7 @@ function LiveCatalogueCard({ entry }: LiveCatalogueCardProps) {
   return (
     <Link href={entry.href} asChild>
       <Pressable style={chosenCardLook}>
+        <SampleFrame>{sample}</SampleFrame>
         <CardTitle entry={entry} />
       </Pressable>
     </Link>
