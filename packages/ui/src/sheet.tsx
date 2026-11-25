@@ -1,5 +1,13 @@
-import { createContext, type ReactNode, useContext, useState } from 'react'
 import {
+  createContext,
+  type ReactNode,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+} from 'react'
+import {
+  Animated,
   Modal,
   Pressable,
   type StyleProp,
@@ -11,7 +19,10 @@ import {
 } from 'react-native'
 
 import { Entrance, type EntrancePreset } from './entrance'
+import { CloseMark } from './marks'
 import { theme } from './theme'
+
+const SHEET_FADE_MILLISECONDS = 200
 
 interface SheetOpen {
   isOpen: boolean
@@ -164,7 +175,7 @@ export function SheetClose({ children, style }: SheetCloseProps) {
         onPress={handleClosePress}
         style={[looks.closePress, style]}
       >
-        <Text style={looks.closeMark}>×</Text>
+        <CloseMark color={theme.mutedForeground} />
       </Pressable>
     )
   }
@@ -210,7 +221,67 @@ export function SheetContent({
   style,
 }: SheetContentProps) {
   const openFlags = useSheetOpen()
+  const isOpen = openFlags.isOpen
   const cardStyle = readSheetCardStyle(side, size, style)
+
+  function createFade() {
+    return new Animated.Value(0)
+  }
+
+  const [fade] = useState(createFade)
+  const [isMounted, setIsMounted] = useState(false)
+  const isOpenRef = useRef(isOpen)
+  const isReadyToMount = shouldMountSheet(isOpen, isMounted)
+
+  if (isReadyToMount) {
+    setIsMounted(true)
+  }
+
+  useEffect(
+    function fadeSheet() {
+      isOpenRef.current = isOpen
+
+      function finishClose({ finished }: { finished: boolean }) {
+        const didFinish = finished
+
+        if (didFinish == false) {
+          return
+        }
+
+        const isStillOpen = isOpenRef.current
+
+        if (isStillOpen) {
+          return
+        }
+
+        setIsMounted(false)
+      }
+
+      const isOpening = isOpen
+
+      if (isOpening) {
+        Animated.timing(fade, {
+          toValue: 1,
+          duration: SHEET_FADE_MILLISECONDS,
+          useNativeDriver: true,
+        }).start()
+        return
+      }
+
+      const hasNeverOpened = isMounted == false
+
+      if (hasNeverOpened) {
+        return
+      }
+
+      Animated.timing(fade, {
+        toValue: 0,
+        duration: SHEET_FADE_MILLISECONDS,
+        useNativeDriver: true,
+      }).start(finishClose)
+    },
+    [isOpen, isMounted, fade],
+  )
 
   function handleRequestClose() {
     openFlags.changeOpen(false)
@@ -219,12 +290,12 @@ export function SheetContent({
   return (
     <SheetPortal>
       <Modal
-        animationType="fade"
+        animationType="none"
         transparent
-        visible={openFlags.isOpen}
+        visible={isMounted}
         onRequestClose={handleRequestClose}
       >
-        <View style={looks.frame}>
+        <Animated.View style={[looks.frame, { opacity: fade }]}>
           <SheetOverlay />
 
           <View style={cardStyle}>
@@ -232,7 +303,7 @@ export function SheetContent({
 
             <SheetCloseSlot isShown={showCloseButton} />
           </View>
-        </View>
+        </Animated.View>
       </Modal>
     </SheetPortal>
   )
@@ -322,11 +393,6 @@ const looks = StyleSheet.create({
     minWidth: theme.controlHeight,
     minHeight: theme.controlHeight,
   },
-  closeMark: {
-    color: theme.foreground,
-    fontSize: theme.titleSize,
-    fontWeight: '600',
-  },
   header: {
     flexDirection: 'column',
     gap: theme.captionGap,
@@ -345,6 +411,22 @@ const looks = StyleSheet.create({
     fontSize: theme.labelSize,
   },
 })
+
+function shouldMountSheet(isOpen: boolean, isMounted: boolean) {
+  const isClosed = isOpen == false
+
+  if (isClosed) {
+    return false
+  }
+
+  const isAlreadyMounted = isMounted
+
+  if (isAlreadyMounted) {
+    return false
+  }
+
+  return true
+}
 
 function readOpenFlag(
   passedOpen: boolean | undefined,
