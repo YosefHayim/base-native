@@ -1,122 +1,381 @@
 import { Button, type ButtonSize, type ButtonVariant } from 'base-native/button'
+import { Label } from 'base-native/label'
 import { theme } from 'base-native/theme'
-import { StyleSheet, Text, View } from 'react-native'
+import type { ReactNode } from 'react'
+import {
+  Platform,
+  type StyleProp,
+  StyleSheet,
+  Text,
+  View,
+  type ViewStyle,
+} from 'react-native'
 
 import en from '../en.json'
 
+const CASE_GAP = 12
+const NOTE_LINE_HEIGHT = 20
+const TILE_MIN_WIDTH = 200
+
+type TileSpan = 'third' | 'quarter'
+
+interface CaseTileProps {
+  name: string
+  api: string
+  span: TileSpan
+  children: ReactNode
+}
+
+interface CaseGroupProps {
+  title: string
+  note: string
+  children: ReactNode
+}
+
+interface LookSample {
+  id: string
+  name: string
+  label: string
+  api: string
+  variant: ButtonVariant
+  isDisabled: boolean
+}
+
+interface SizeSample {
+  id: string
+  name: string
+  wordLabel: string
+  wordSize: ButtonSize
+  iconSize: ButtonSize
+  api: string
+}
+
+interface MixSample {
+  id: string
+  name: string
+  label: string
+  api: string
+  variant: ButtonVariant
+  size: ButtonSize
+}
+
 function ignorePress() {}
 
-const VARIANT_SAMPLES: readonly {
-  id: string
-  variant: ButtonVariant
-  label: string
-}[] = [
-  { id: 'primary', variant: 'primary', label: en.buttonPrimary },
-  { id: 'destructive', variant: 'destructive', label: en.buttonDestructive },
-  { id: 'outline', variant: 'outline', label: en.buttonOutline },
-  { id: 'secondary', variant: 'secondary', label: en.buttonSecondary },
-  { id: 'ghost', variant: 'ghost', label: en.buttonGhost },
-  { id: 'link', variant: 'link', label: en.buttonLinkLook },
-]
+function pickCodeFont() {
+  const isIos = Platform.OS == 'ios'
 
-const SIZE_SAMPLES: readonly {
-  id: string
-  size: ButtonSize
-  label: string
-}[] = [
-  { id: 'extraSmall', size: 'extraSmall', label: en.buttonExtraSmall },
-  { id: 'small', size: 'small', label: en.buttonSmall },
-  { id: 'medium', size: 'medium', label: en.buttonMedium },
-  { id: 'large', size: 'large', label: en.buttonLarge },
-]
+  if (isIos) {
+    return 'Menlo'
+  }
 
-const ICON_SAMPLES: readonly {
-  id: string
-  size: ButtonSize
-  label: string
-}[] = [
-  { id: 'iconExtraSmall', size: 'iconExtraSmall', label: en.buttonIconMark },
-  { id: 'iconSmall', size: 'iconSmall', label: en.buttonIconMark },
-  { id: 'icon', size: 'icon', label: en.buttonIconMark },
-  { id: 'iconLarge', size: 'iconLarge', label: en.buttonIconMark },
-]
-
-interface VariantSampleProps {
-  variant: ButtonVariant
-  label: string
+  return 'monospace'
 }
 
-interface SizeSampleProps {
-  size: ButtonSize
-  label: string
-}
+function CaseTile({ name, api, span, children }: CaseTileProps) {
+  const tileLook = pickTileLook(span)
 
-function VariantSample({ variant, label }: VariantSampleProps) {
-  return <Button label={label} variant={variant} onPress={ignorePress} />
-}
-
-function SizeSample({ size, label }: SizeSampleProps) {
-  return <Button label={label} size={size} onPress={ignorePress} />
-}
-
-function renderVariantSample(sample: (typeof VARIANT_SAMPLES)[number]) {
   return (
-    <VariantSample
-      key={sample.id}
-      label={sample.label}
-      variant={sample.variant}
-    />
-  )
-}
+    <View style={tileLook}>
+      <Label entrance="none">{name}</Label>
 
-function renderSizeSample(sample: (typeof SIZE_SAMPLES)[number]) {
-  return <SizeSample key={sample.id} label={sample.label} size={sample.size} />
-}
+      <View style={looks.well}>{children}</View>
 
-function renderIconSample(sample: (typeof ICON_SAMPLES)[number]) {
-  return <SizeSample key={sample.id} label={sample.label} size={sample.size} />
-}
-
-export function ButtonPreview() {
-  return (
-    <View style={looks.columns}>
-      <View style={looks.stack}>
-        <Text style={looks.caption}>{en.buttonLooks}</Text>
-        {VARIANT_SAMPLES.map(renderVariantSample)}
-        <Button
-          isDisabled
-          label={en.buttonDisabled}
-          variant="primary"
-          onPress={ignorePress}
-        />
-      </View>
-      <View style={looks.stack}>
-        <Text style={looks.caption}>{en.buttonSizes}</Text>
-        {SIZE_SAMPLES.map(renderSizeSample)}
-        <View style={looks.iconRow}>{ICON_SAMPLES.map(renderIconSample)}</View>
-      </View>
+      <Text style={looks.api}>{api}</Text>
     </View>
   )
 }
 
+function CaseGroup({ title, note, children }: CaseGroupProps) {
+  return (
+    <View style={looks.group}>
+      <View style={looks.groupHeading}>
+        <Text style={looks.groupTitle}>{title}</Text>
+        <Text style={looks.note}>{note}</Text>
+      </View>
+
+      <View style={looks.grid}>{children}</View>
+    </View>
+  )
+}
+
+export function ButtonPreview() {
+  return (
+    <View style={looks.board}>
+      <CaseGroup note={en.buttonLooksNote} title={en.buttonLooks}>
+        {LOOK_SAMPLES.map(showLook)}
+      </CaseGroup>
+
+      <CaseGroup note={en.buttonSizesNote} title={en.buttonSizes}>
+        {SIZE_SAMPLES.map(showSize)}
+      </CaseGroup>
+
+      <CaseGroup note={en.buttonCombinationsNote} title={en.buttonCombinations}>
+        {MIX_SAMPLES.map(showMix)}
+      </CaseGroup>
+    </View>
+  )
+}
+
+const sectionGap = 28
+const headingGap = 4
+const lookTileWidth = '31.5%'
+const sizeTileWidth = '23%'
+
 const looks = StyleSheet.create({
-  columns: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    alignItems: 'flex-start',
+  board: {
+    width: '100%',
+    alignSelf: 'stretch',
+    gap: sectionGap,
+  },
+  group: {
+    width: '100%',
     gap: theme.dialogGap,
   },
-  stack: {
-    gap: theme.actionGap,
-    alignItems: 'flex-start',
+  groupHeading: {
+    gap: headingGap,
   },
-  iconRow: {
+  groupTitle: {
+    color: theme.foreground,
+    fontSize: theme.titleSize,
+    fontWeight: '600',
+  },
+  note: {
+    color: theme.mutedForeground,
+    fontSize: theme.labelSize,
+    lineHeight: NOTE_LINE_HEIGHT,
+  },
+  grid: {
+    width: '100%',
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: CASE_GAP,
+  },
+  tile: {
+    gap: CASE_GAP,
+    padding: theme.buttonPaddingHorizontal,
+    borderRadius: theme.radiusMedium,
+    backgroundColor: theme.secondary,
+  },
+  tileThird: {
+    width: lookTileWidth,
+    minWidth: TILE_MIN_WIDTH,
+  },
+  tileQuarter: {
+    width: sizeTileWidth,
+    minWidth: TILE_MIN_WIDTH,
+  },
+  well: {
+    flexGrow: 1,
+    minHeight: theme.controlHeightLarge,
+    justifyContent: 'center',
+  },
+  pair: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: theme.actionGap,
   },
-  caption: {
+  api: {
     color: theme.mutedForeground,
+    fontFamily: pickCodeFont(),
     fontSize: theme.labelSize,
+    lineHeight: NOTE_LINE_HEIGHT,
   },
 })
+
+function pickTileLook(span: TileSpan): StyleProp<ViewStyle> {
+  switch (span) {
+    case 'third':
+      return [looks.tile, looks.tileThird]
+    case 'quarter':
+      return [looks.tile, looks.tileQuarter]
+  }
+}
+
+function showLook(sample: LookSample) {
+  return (
+    <CaseTile key={sample.id} api={sample.api} name={sample.name} span="third">
+      <Button
+        entrance="none"
+        isDisabled={sample.isDisabled}
+        label={sample.label}
+        variant={sample.variant}
+        onPress={ignorePress}
+      />
+    </CaseTile>
+  )
+}
+
+function showSize(sample: SizeSample) {
+  return (
+    <CaseTile
+      key={sample.id}
+      api={sample.api}
+      name={sample.name}
+      span="quarter"
+    >
+      <View style={looks.pair}>
+        <Button
+          entrance="none"
+          label={sample.wordLabel}
+          size={sample.wordSize}
+          onPress={ignorePress}
+        />
+
+        <Button
+          entrance="none"
+          label={en.buttonIconMark}
+          size={sample.iconSize}
+          onPress={ignorePress}
+        />
+      </View>
+    </CaseTile>
+  )
+}
+
+function showMix(sample: MixSample) {
+  return (
+    <CaseTile
+      key={sample.id}
+      api={sample.api}
+      name={sample.name}
+      span="quarter"
+    >
+      <Button
+        entrance="none"
+        label={sample.label}
+        size={sample.size}
+        variant={sample.variant}
+        onPress={ignorePress}
+      />
+    </CaseTile>
+  )
+}
+
+const LOOK_SAMPLES: readonly LookSample[] = [
+  {
+    id: 'primary',
+    name: en.buttonPrimary,
+    label: en.buttonPrimary,
+    api: en.buttonApiPrimary,
+    variant: 'primary',
+    isDisabled: false,
+  },
+  {
+    id: 'destructive',
+    name: en.buttonDestructive,
+    label: en.buttonDestructive,
+    api: en.buttonApiDestructive,
+    variant: 'destructive',
+    isDisabled: false,
+  },
+  {
+    id: 'outline',
+    name: en.buttonOutline,
+    label: en.buttonOutline,
+    api: en.buttonApiOutline,
+    variant: 'outline',
+    isDisabled: false,
+  },
+  {
+    id: 'secondary',
+    name: en.buttonSecondary,
+    label: en.buttonSecondary,
+    api: en.buttonApiSecondary,
+    variant: 'secondary',
+    isDisabled: false,
+  },
+  {
+    id: 'ghost',
+    name: en.buttonGhost,
+    label: en.buttonGhost,
+    api: en.buttonApiGhost,
+    variant: 'ghost',
+    isDisabled: false,
+  },
+  {
+    id: 'link',
+    name: en.buttonLinkLook,
+    label: en.buttonLinkLook,
+    api: en.buttonApiLink,
+    variant: 'link',
+    isDisabled: false,
+  },
+  {
+    id: 'disabled',
+    name: en.buttonDisabled,
+    label: en.buttonDisabled,
+    api: en.buttonApiDisabled,
+    variant: 'primary',
+    isDisabled: true,
+  },
+]
+
+const SIZE_SAMPLES: readonly SizeSample[] = [
+  {
+    id: 'extraSmall',
+    name: en.buttonExtraSmall,
+    wordLabel: en.buttonExtraSmall,
+    wordSize: 'extraSmall',
+    iconSize: 'iconExtraSmall',
+    api: en.buttonApiExtraSmallPair,
+  },
+  {
+    id: 'small',
+    name: en.buttonSmall,
+    wordLabel: en.buttonSmall,
+    wordSize: 'small',
+    iconSize: 'iconSmall',
+    api: en.buttonApiSmallPair,
+  },
+  {
+    id: 'medium',
+    name: en.buttonMedium,
+    wordLabel: en.buttonMedium,
+    wordSize: 'medium',
+    iconSize: 'icon',
+    api: en.buttonApiMediumPair,
+  },
+  {
+    id: 'large',
+    name: en.buttonLarge,
+    wordLabel: en.buttonLarge,
+    wordSize: 'large',
+    iconSize: 'iconLarge',
+    api: en.buttonApiLargePair,
+  },
+]
+
+const MIX_SAMPLES: readonly MixSample[] = [
+  {
+    id: 'destructiveLarge',
+    name: en.buttonDestructiveLarge,
+    label: en.buttonDestructive,
+    api: en.buttonApiDestructiveLarge,
+    variant: 'destructive',
+    size: 'large',
+  },
+  {
+    id: 'outlineSmall',
+    name: en.buttonOutlineSmall,
+    label: en.buttonOutline,
+    api: en.buttonApiOutlineSmall,
+    variant: 'outline',
+    size: 'small',
+  },
+  {
+    id: 'ghostIcon',
+    name: en.buttonGhostIcon,
+    label: en.buttonIconMark,
+    api: en.buttonApiGhostIcon,
+    variant: 'ghost',
+    size: 'icon',
+  },
+  {
+    id: 'linkExtraSmall',
+    name: en.buttonLinkExtraSmall,
+    label: en.buttonLinkLook,
+    api: en.buttonApiLinkExtraSmall,
+    variant: 'link',
+    size: 'extraSmall',
+  },
+]
