@@ -7,39 +7,81 @@ import {
 import { theme } from 'base-native/theme'
 import type { ReactElement } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
-
 import copy from '@/copy/separator.json'
+import {
+  SampleBoard,
+  SampleCase,
+  SampleGroup,
+  type SampleSpan,
+} from '@/docs/sample-case'
 
-interface SeparatorSampleProps {
+const HORIZONTAL_RULE = 'horizontal' as const
+const VERTICAL_RULE = 'vertical' as const
+const SINGLE_LINE = 'singleLine' as const
+const FILLED_BAND = 'backgroundFill' as const
+const HALF_SPAN: SampleSpan = 'half'
+const FULL_WIDTH = '100%'
+const NO_ENTRANCE = 'none' as const
+
+type ShownDividerKind = typeof SINGLE_LINE | typeof FILLED_BAND
+
+interface RuleCase {
+  api: string
+  label: string
+  name: string
+  orientation: SeparatorOrientation
+  span: SampleSpan
+}
+
+interface DividerCase {
+  api: string
+  kind: ShownDividerKind
+  name: string
+}
+
+interface RuleSampleProps {
   label: string
   orientation: SeparatorOrientation
 }
 
-type GalleryDividerKind = 'singleLine' | 'backgroundFill'
-
-interface DividerSample {
-  caption: string
-  kind: GalleryDividerKind
-}
-
-const separatorSamples: readonly SeparatorSampleProps[] = [
-  { label: copy.horizontal, orientation: 'horizontal' },
-  { label: copy.vertical, orientation: 'vertical' },
+const RULE_CASES: readonly RuleCase[] = [
+  {
+    api: copy.horizontalApi,
+    label: copy.horizontal,
+    name: copy.horizontal,
+    orientation: HORIZONTAL_RULE,
+    span: HALF_SPAN,
+  },
+  {
+    api: copy.verticalApi,
+    label: copy.vertical,
+    name: copy.vertical,
+    orientation: VERTICAL_RULE,
+    span: 'third',
+  },
 ]
 
-const dividerSamples: readonly DividerSample[] = [
-  { caption: copy.singleLineCaption, kind: 'singleLine' },
-  { caption: copy.filledBandCaption, kind: 'backgroundFill' },
+const DIVIDER_CASES: readonly DividerCase[] = [
+  {
+    api: copy.singleLineApi,
+    kind: SINGLE_LINE,
+    name: copy.singleLineCaption,
+  },
+  {
+    api: copy.filledApi,
+    kind: FILLED_BAND,
+    name: copy.filledBandCaption,
+  },
 ]
 
-function SeparatorSample({ label, orientation }: SeparatorSampleProps) {
-  const isVertical = orientation == 'vertical'
+function RuleSample({ label, orientation }: RuleSampleProps) {
+  const isVertical = orientation == VERTICAL_RULE
 
   if (isVertical) {
     return (
       <View style={looks.hairline}>
         <Text style={looks.label}>{label}</Text>
-        <Separator orientation={orientation} />
+        <Separator entrance={NO_ENTRANCE} orientation={orientation} />
       </View>
     )
   }
@@ -48,62 +90,71 @@ function SeparatorSample({ label, orientation }: SeparatorSampleProps) {
     <View style={looks.hairline}>
       <Text style={looks.label}>{label}</Text>
       <View style={looks.line}>
-        <Separator orientation={orientation} />
+        <Separator entrance={NO_ENTRANCE} orientation={orientation} />
       </View>
     </View>
   )
 }
 
-function showSeparatorSample(sample: SeparatorSampleProps) {
+function showDividerChild(kind: ShownDividerKind): ReactElement {
+  const isSingleLine = kind == SINGLE_LINE
+
+  if (isSingleLine) {
+    return (
+      <Button entrance={NO_ENTRANCE} label={copy.insert} variant="outline" />
+    )
+  }
+
+  return <Text style={looks.bandLabel}>{copy.pinnedLabel}</Text>
+}
+
+function showRuleCase(ruleCase: RuleCase) {
   return (
-    <SeparatorSample
-      key={sample.orientation}
-      label={sample.label}
-      orientation={sample.orientation}
-    />
+    <SampleCase
+      key={ruleCase.orientation}
+      api={ruleCase.api}
+      name={ruleCase.name}
+      span={ruleCase.span}
+    >
+      <RuleSample label={ruleCase.label} orientation={ruleCase.orientation} />
+    </SampleCase>
   )
 }
 
-function showDividerChild(kind: GalleryDividerKind): ReactElement {
-  switch (kind) {
-    case 'singleLine':
-      return <Button label={copy.insert} variant="outline" />
-
-    case 'backgroundFill':
-      return <Text style={looks.bandLabel}>{copy.pinnedLabel}</Text>
-  }
-}
-
-function showDividerSample(sample: DividerSample) {
-  const dividerChild = showDividerChild(sample.kind)
+function showDividerCase(dividerCase: DividerCase) {
+  const dividerChild = showDividerChild(dividerCase.kind)
 
   return (
-    <View key={sample.kind} style={looks.sample}>
-      <Text style={looks.caption}>{sample.caption}</Text>
-      <ContentDivider kind={sample.kind}>{dividerChild}</ContentDivider>
-    </View>
+    <SampleCase
+      key={dividerCase.kind}
+      api={dividerCase.api}
+      name={dividerCase.name}
+      span={HALF_SPAN}
+    >
+      <View style={looks.band}>
+        <ContentDivider kind={dividerCase.kind}>{dividerChild}</ContentDivider>
+      </View>
+    </SampleCase>
   )
 }
 
 export function SeparatorPreview() {
   return (
-    <View style={looks.stack}>
-      {separatorSamples.map(showSeparatorSample)}
-      {dividerSamples.map(showDividerSample)}
-    </View>
+    <SampleBoard>
+      <SampleGroup note={copy.rulesNote} title={copy.rulesTitle}>
+        {RULE_CASES.map(showRuleCase)}
+      </SampleGroup>
+
+      <SampleGroup note={copy.dividersNote} title={copy.dividersTitle}>
+        {DIVIDER_CASES.map(showDividerCase)}
+      </SampleGroup>
+    </SampleBoard>
   )
 }
 
 const looks = StyleSheet.create({
-  stack: {
-    width: theme.dialogMaxWidth,
-    gap: theme.dialogGap,
-  },
-  sample: {
-    width: '100%',
-    gap: theme.captionGap,
-  },
   hairline: {
+    width: FULL_WIDTH,
     flexDirection: 'row',
     alignItems: 'center',
     gap: theme.actionGap,
@@ -116,9 +167,8 @@ const looks = StyleSheet.create({
     color: theme.foreground,
     fontSize: theme.labelSize,
   },
-  caption: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
+  band: {
+    width: FULL_WIDTH,
   },
   bandLabel: {
     color: theme.secondaryForeground,

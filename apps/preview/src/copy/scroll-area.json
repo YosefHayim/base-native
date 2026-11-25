@@ -11,6 +11,10 @@
     "The seventh note is further down.",
     "The last note is only reached by scrolling."
   ],
+  "frameTitle": "Frame",
+  "frameNote": "The lines scroll when they are taller than the frame. A bar sits at the end.",
+  "frameName": "Vertical",
+  "frameApi": "ScrollArea",
   "installCommand": "npx base-native add scroll-area",
   "manualImport": "import { ScrollArea } from 'base-native/scroll-area'",
   "codeSample": "import { ScrollArea } from 'base-native/scroll-area'\n\nexport function ScrollAreaSample() {\n  return <ScrollArea>Label</ScrollArea>\n}",

@@ -10,8 +10,11 @@ import {
 import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
-
 import copy from '@/copy/sheet.json'
+import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
+
+const TRIGGER_BORDER_WIDTH = 1
+const NO_ENTRANCE = 'none' as const
 
 interface ClauseChoice {
   id: string
@@ -25,8 +28,6 @@ interface ClausePressProps {
 interface AppliedNoteProps {
   note: string | null
 }
-
-const triggerBorderWidth = 1
 
 const clauseChoices: readonly ClauseChoice[] = [
   { id: 'open', label: copy.clauseOpen },
@@ -89,24 +90,34 @@ export function SheetPreview() {
   }
 
   return (
-    <Sheet>
-      <SheetTrigger style={looks.trigger}>
-        <Text style={looks.triggerLabel}>{copy.trigger}</Text>
-      </SheetTrigger>
+    <SampleBoard>
+      <SampleGroup note={copy.panelNote} title={copy.panelTitle}>
+        <SampleCase api={copy.filtersApi} name={copy.filtersName} span="third">
+          <Sheet entrance={NO_ENTRANCE}>
+            <SheetTrigger style={looks.trigger}>
+              <Text style={looks.triggerLabel}>{copy.trigger}</Text>
+            </SheetTrigger>
 
-      <SheetContent>
-        <SheetHeader style={looks.header}>
-          <SheetTitle>{copy.filtersTitle}</SheetTitle>
-          <SheetDescription>{copy.filtersDescription}</SheetDescription>
-        </SheetHeader>
+            <SheetContent>
+              <SheetHeader style={looks.header}>
+                <SheetTitle>{copy.filtersTitle}</SheetTitle>
+                <SheetDescription>{copy.filtersDescription}</SheetDescription>
+              </SheetHeader>
 
-        <View style={looks.clauses}>{clauseChoices.map(showClause)}</View>
+              <View style={looks.clauses}>{clauseChoices.map(showClause)}</View>
 
-        <AppliedNote note={appliedNote} />
+              <AppliedNote note={appliedNote} />
 
-        <Button label={copy.apply} onPress={handleApplyPress} />
-      </SheetContent>
-    </Sheet>
+              <Button
+                entrance={NO_ENTRANCE}
+                label={copy.apply}
+                onPress={handleApplyPress}
+              />
+            </SheetContent>
+          </Sheet>
+        </SampleCase>
+      </SampleGroup>
+    </SampleBoard>
   )
 }
 
@@ -116,7 +127,7 @@ const looks = StyleSheet.create({
     justifyContent: 'center',
     minHeight: theme.controlHeight,
     paddingHorizontal: theme.buttonPaddingSmall,
-    borderWidth: triggerBorderWidth,
+    borderWidth: TRIGGER_BORDER_WIDTH,
     borderColor: theme.border,
     borderRadius: theme.radiusMedium,
     backgroundColor: theme.background,
@@ -135,7 +146,7 @@ const looks = StyleSheet.create({
   clause: {
     borderColor: theme.border,
     borderRadius: theme.radiusMedium,
-    borderWidth: triggerBorderWidth,
+    borderWidth: TRIGGER_BORDER_WIDTH,
     paddingHorizontal: theme.buttonPaddingSmall,
     paddingVertical: theme.buttonPaddingExtraSmall,
   },
