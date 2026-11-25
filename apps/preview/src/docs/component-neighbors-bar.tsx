@@ -30,13 +30,19 @@ function NeighborLink({ neighbor, direction }: NeighborLinkProps) {
   const isPrevious = direction == 'previous'
   const directionWord = isPrevious ? en.previousControl : en.nextControl
   const slotLook = isPrevious ? looks.previousSlot : looks.nextSlot
-  const wordLook = isPrevious ? looks.previousWord : looks.nextWord
-  const nameLook = isPrevious ? looks.previousName : looks.nextName
+  const stackLook = isPrevious ? looks.previousStack : looks.nextStack
+  const accessibleName = `${directionWord} ${neighbor.label}`
 
   return (
-    <Link href={neighbor.href} style={slotLook}>
-      <Text style={wordLook}>{directionWord}</Text>
-      <Text style={nameLook}>{neighbor.label}</Text>
+    <Link
+      accessibilityLabel={accessibleName}
+      href={neighbor.href}
+      style={slotLook}
+    >
+      <View style={stackLook}>
+        <Text style={looks.directionWord}>{directionWord}</Text>
+        <Text style={looks.neighborName}>{neighbor.label}</Text>
+      </View>
     </Link>
   )
 }
@@ -79,32 +85,26 @@ const looks = StyleSheet.create({
   },
   previousSlot: {
     flex: 1,
-    gap: 2,
-    alignItems: 'flex-start',
   },
   nextSlot: {
     flex: 1,
+  },
+  previousStack: {
+    gap: 2,
+    alignItems: 'flex-start',
+  },
+  nextStack: {
+    width: '100%',
     gap: 2,
     alignItems: 'flex-end',
   },
-  previousWord: {
+  directionWord: {
     color: theme.mutedForeground,
     fontSize: theme.labelSize,
   },
-  nextWord: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-    textAlign: 'right',
-  },
-  previousName: {
+  neighborName: {
     color: theme.foreground,
     fontSize: theme.bodySize,
     fontWeight: '500',
-  },
-  nextName: {
-    color: theme.foreground,
-    fontSize: theme.bodySize,
-    fontWeight: '500',
-    textAlign: 'right',
   },
 })
