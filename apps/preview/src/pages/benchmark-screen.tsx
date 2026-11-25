@@ -1,7 +1,15 @@
-import { Button } from 'base-native/button'
+import { Button as ExpoButton, Host } from '@expo/ui'
+import { defaultConfig as tamaguiDefaults } from '@tamagui/config/v6'
+import { Button, type ButtonVariant } from 'base-native/button'
 import { theme } from 'base-native/theme'
 import { useRef, useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { Button as PaperButton, PaperProvider } from 'react-native-paper'
+import {
+  createTamagui,
+  Button as TamaguiButton,
+  TamaguiProvider,
+} from 'tamagui'
 
 import type { FrameReport } from '../benchmark/frame-report'
 import {
@@ -19,12 +27,34 @@ const copyCount = 200
 const cardWidth = 240
 const pageGap = 16
 const pageMaxWidth = 720
+const galleryTamagui = createTamagui(tamaguiDefaults)
 
-type SampleKind = 'buttons' | 'views'
+type SampleKind = 'buttons' | 'paper' | 'tamagui' | 'expoUi' | 'views'
 
 interface StoredReports {
   buttons: FrameReport | null
+  paper: FrameReport | null
+  tamagui: FrameReport | null
+  expoUi: FrameReport | null
   views: FrameReport | null
+}
+
+interface SampleRun {
+  kind: SampleKind
+  idleLabel: string
+  title: string
+  variant: ButtonVariant
+}
+
+interface SampleRunButtonProps {
+  run: SampleRun
+  runningKind: SampleKind | null
+  isSampling: boolean
+  onStart: (kind: SampleKind) => void
+}
+
+interface CopiesProps {
+  renderTick: number
 }
 
 interface ReportCardProps {
@@ -103,6 +133,67 @@ function listCopyIds(count: number) {
 }
 
 const copyIds = listCopyIds(copyCount)
+
+const SAMPLE_RUNS: SampleRun[] = [
+  {
+    kind: 'buttons',
+    idleLabel: en.runBaseNative,
+    title: en.baseNativeResult,
+    variant: 'primary',
+  },
+  {
+    kind: 'paper',
+    idleLabel: en.runPaper,
+    title: en.paperResult,
+    variant: 'outline',
+  },
+  {
+    kind: 'tamagui',
+    idleLabel: en.runTamagui,
+    title: en.tamaguiResult,
+    variant: 'outline',
+  },
+  {
+    kind: 'expoUi',
+    idleLabel: en.runExpoUi,
+    title: en.expoUiResult,
+    variant: 'outline',
+  },
+  {
+    kind: 'views',
+    idleLabel: en.runViews,
+    title: en.viewResult,
+    variant: 'outline',
+  },
+]
+
+function readStoredReport(
+  reports: StoredReports,
+  kind: SampleKind,
+): FrameReport | null {
+  switch (kind) {
+    case 'buttons':
+      return reports.buttons
+    case 'paper':
+      return reports.paper
+    case 'tamagui':
+      return reports.tamagui
+    case 'expoUi':
+      return reports.expoUi
+    case 'views':
+      return reports.views
+  }
+}
+
+function pickRunLabel(run: SampleRun, runningKind: SampleKind | null) {
+  const isThisRunning = runningKind == run.kind
+
+  if (isThisRunning) {
+    return en.running
+  }
+
+  return run.idleLabel
+}
 
 function readMilliseconds(duration: number) {
   const rounded = duration.toFixed(1)
@@ -195,6 +286,28 @@ function ReportLine({ label, reading }: ReportLineProps) {
   )
 }
 
+function SampleRunButton({
+  run,
+  runningKind,
+  isSampling,
+  onStart,
+}: SampleRunButtonProps) {
+  function handlePress() {
+    onStart(run.kind)
+  }
+
+  const label = pickRunLabel(run, runningKind)
+
+  return (
+    <Button
+      isDisabled={isSampling}
+      label={label}
+      variant={run.variant}
+      onPress={handlePress}
+    />
+  )
+}
+
 function ReportCard({ title, report }: ReportCardProps) {
   const isWaiting = report == null
 
@@ -224,10 +337,10 @@ function ReportCard({ title, report }: ReportCardProps) {
   )
 }
 
-function CopyList({ kind, renderTick }: CopyListProps) {
+function BaseNativeCopies({ renderTick }: CopiesProps) {
   const buttonLabel = `${en.buttonLink} ${renderTick}`
 
-  function renderButtonCopy(copyId: number) {
+  function renderCopy(copyId: number) {
     return (
       <Button
         key={copyId}
@@ -238,7 +351,64 @@ function CopyList({ kind, renderTick }: CopyListProps) {
     )
   }
 
-  function renderPlainCopy(copyId: number) {
+  return <View style={looks.copies}>{copyIds.map(renderCopy)}</View>
+}
+
+function PaperCopies({ renderTick }: CopiesProps) {
+  const buttonLabel = `${en.buttonLink} ${renderTick}`
+
+  function renderCopy(copyId: number) {
+    return (
+      <PaperButton key={copyId} mode="contained" onPress={ignorePress}>
+        {buttonLabel}
+      </PaperButton>
+    )
+  }
+
+  return (
+    <PaperProvider>
+      <View style={looks.copies}>{copyIds.map(renderCopy)}</View>
+    </PaperProvider>
+  )
+}
+
+function TamaguiCopies({ renderTick }: CopiesProps) {
+  const buttonLabel = `${en.buttonLink} ${renderTick}`
+
+  function renderCopy(copyId: number) {
+    return (
+      <TamaguiButton key={copyId} onPress={ignorePress}>
+        {buttonLabel}
+      </TamaguiButton>
+    )
+  }
+
+  return (
+    <TamaguiProvider config={galleryTamagui} defaultTheme="light">
+      <View style={looks.copies}>{copyIds.map(renderCopy)}</View>
+    </TamaguiProvider>
+  )
+}
+
+function ExpoUiCopies({ renderTick }: CopiesProps) {
+  const buttonLabel = `${en.buttonLink} ${renderTick}`
+
+  function renderCopy(copyId: number) {
+    return (
+      <ExpoButton
+        key={copyId}
+        label={buttonLabel}
+        variant="filled"
+        onPress={ignorePress}
+      />
+    )
+  }
+
+  return <Host style={looks.copies}>{copyIds.map(renderCopy)}</Host>
+}
+
+function PlainCopies({ renderTick }: CopiesProps) {
+  function renderCopy(copyId: number) {
     return (
       <View key={copyId} style={looks.plainCopy}>
         <Text style={looks.plainLabel}>{renderTick}</Text>
@@ -246,13 +416,22 @@ function CopyList({ kind, renderTick }: CopyListProps) {
     )
   }
 
-  const isButtons = kind == 'buttons'
+  return <View style={looks.copies}>{copyIds.map(renderCopy)}</View>
+}
 
-  if (isButtons) {
-    return <View style={looks.copies}>{copyIds.map(renderButtonCopy)}</View>
+function CopyList({ kind, renderTick }: CopyListProps) {
+  switch (kind) {
+    case 'buttons':
+      return <BaseNativeCopies renderTick={renderTick} />
+    case 'paper':
+      return <PaperCopies renderTick={renderTick} />
+    case 'tamagui':
+      return <TamaguiCopies renderTick={renderTick} />
+    case 'expoUi':
+      return <ExpoUiCopies renderTick={renderTick} />
+    case 'views':
+      return <PlainCopies renderTick={renderTick} />
   }
-
-  return <View style={looks.copies}>{copyIds.map(renderPlainCopy)}</View>
 }
 
 export function BenchmarkScreen() {
@@ -261,6 +440,9 @@ export function BenchmarkScreen() {
   const [sampleKind, setSampleKind] = useState<SampleKind | null>(null)
   const [storedReports, setStoredReports] = useState<StoredReports>({
     buttons: null,
+    paper: null,
+    tamagui: null,
+    expoUi: null,
     views: null,
   })
   const frameSample = useFrameSample(request)
@@ -279,19 +461,18 @@ export function BenchmarkScreen() {
 
     const savedSample = sample
 
-    function writeStoredReport(previous: StoredReports) {
-      const isButtons = savedSample.kind == 'buttons'
-
-      if (isButtons) {
-        return {
-          buttons: savedSample.report,
-          views: previous.views,
-        }
-      }
-
-      return {
-        buttons: previous.buttons,
-        views: savedSample.report,
+    function writeStoredReport(previous: StoredReports): StoredReports {
+      switch (savedSample.kind) {
+        case 'buttons':
+          return { ...previous, buttons: savedSample.report }
+        case 'paper':
+          return { ...previous, paper: savedSample.report }
+        case 'tamagui':
+          return { ...previous, tamagui: savedSample.report }
+        case 'expoUi':
+          return { ...previous, expoUi: savedSample.report }
+        case 'views':
+          return { ...previous, views: savedSample.report }
       }
     }
 
@@ -315,33 +496,8 @@ export function BenchmarkScreen() {
     setRequest({ runId })
   }
 
-  function handleRunButtonsPress() {
-    startSample('buttons')
-  }
-
-  function handleRunViewsPress() {
-    startSample('views')
-  }
-
-  function pickButtonsLabel() {
-    const isThisRunning = sampleKind == 'buttons'
-
-    if (isThisRunning) {
-      return en.running
-    }
-
-    return en.runButtons
-  }
-
-  function pickViewsLabel() {
-    const isThisRunning = sampleKind == 'views'
-
-    if (isThisRunning) {
-      return en.running
-    }
-
-    return en.runViews
-  }
+  const isSampling = request != null
+  const fewestKit = findFewestPackages(KIT_WEIGHTS)
 
   function renderCopies() {
     const isHidden = sampleKind == null
@@ -353,16 +509,31 @@ export function BenchmarkScreen() {
     return <CopyList kind={sampleKind} renderTick={frameSample.renderTick} />
   }
 
-  const buttonsLabel = pickButtonsLabel()
-  const viewsLabel = pickViewsLabel()
-  const isSampling = request != null
-  const fewestKit = findFewestPackages(KIT_WEIGHTS)
+  function renderSampleRun(run: SampleRun) {
+    return (
+      <SampleRunButton
+        key={run.kind}
+        run={run}
+        runningKind={sampleKind}
+        isSampling={isSampling}
+        onStart={startSample}
+      />
+    )
+  }
+
+  function renderReportCard(run: SampleRun) {
+    const report = readStoredReport(storedReports, run.kind)
+
+    return <ReportCard key={run.kind} report={report} title={run.title} />
+  }
 
   return (
     <View style={looks.page}>
       <Text style={looks.title}>{en.benchmarkTitle}</Text>
       <Text style={looks.paragraph}>{en.benchmarkBody}</Text>
       <Text style={looks.limit}>{en.benchmarkLimit}</Text>
+      <Text style={looks.limit}>{en.nativeWindLimit}</Text>
+      <Text style={looks.limit}>{en.tamaguiRuntimeLimit}</Text>
       <Text style={looks.cardTitle}>{en.weightTitle}</Text>
       <Text style={looks.paragraph}>{en.weightBody}</Text>
 
@@ -370,25 +541,9 @@ export function BenchmarkScreen() {
 
       {renderFewestLine(fewestKit)}
 
-      <View style={looks.actions}>
-        <Button
-          isDisabled={isSampling}
-          label={buttonsLabel}
-          variant="primary"
-          onPress={handleRunButtonsPress}
-        />
-        <Button
-          isDisabled={isSampling}
-          label={viewsLabel}
-          variant="outline"
-          onPress={handleRunViewsPress}
-        />
-      </View>
+      <View style={looks.actions}>{SAMPLE_RUNS.map(renderSampleRun)}</View>
 
-      <View style={looks.reports}>
-        <ReportCard report={storedReports.buttons} title={en.buttonResult} />
-        <ReportCard report={storedReports.views} title={en.viewResult} />
-      </View>
+      <View style={looks.reports}>{SAMPLE_RUNS.map(renderReportCard)}</View>
 
       {renderCopies()}
     </View>
