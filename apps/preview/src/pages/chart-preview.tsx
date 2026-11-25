@@ -12,17 +12,16 @@ import {
   ChartTooltipContent,
 } from 'base-native/chart'
 import { theme } from 'base-native/theme'
-import { type ReactNode, useState } from 'react'
+import { useState } from 'react'
 import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import copy from '@/copy/chart.json'
+import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
 const shortBarHeight = 40
 const middleBarHeight = 80
@@ -61,19 +60,6 @@ const looks = StyleSheet.create({
   },
   tallBar: {
     height: tallBarHeight,
-  },
-  stack: {
-    alignItems: 'flex-start',
-    gap: theme.dialogGap,
-    width: '100%',
-  },
-  gallerySample: {
-    alignItems: 'flex-start',
-    gap: theme.captionGap,
-  },
-  caption: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
   },
 })
 
@@ -181,20 +167,6 @@ const signups = {
 const oneSeries = [visits]
 const twoSeries = [visits, signups]
 
-interface ChartGallerySample {
-  caption: string
-  chart: ReactNode
-}
-
-function showGallerySample(sample: ChartGallerySample) {
-  return (
-    <View key={sample.caption} style={looks.gallerySample}>
-      <Text style={looks.caption}>{sample.caption}</Text>
-      {sample.chart}
-    </View>
-  )
-}
-
 export function ChartPressedBars() {
   const [pressedBar, setPressedBar] = useState<PressedBar | null>(null)
 
@@ -230,18 +202,17 @@ export function ChartPressedBars() {
 }
 
 export function ChartPreview() {
-  const gallerySamples: readonly ChartGallerySample[] = [
-    {
-      caption: copy.oneLine,
-      chart: <ChartLine series={oneSeries} />,
-    },
-    {
-      caption: copy.groupedBars,
-      chart: <ChartBars series={twoSeries} />,
-    },
-  ]
-
   return (
-    <View style={looks.stack}>{gallerySamples.map(showGallerySample)}</View>
+    <SampleBoard>
+      <SampleGroup note={copy.chartNote} title={copy.casesTitle}>
+        <SampleCase api={copy.lineApi} name={copy.oneLine} span="half">
+          <ChartLine entrance="none" series={oneSeries} />
+        </SampleCase>
+
+        <SampleCase api={copy.barsApi} name={copy.groupedBars} span="half">
+          <ChartBars entrance="none" series={twoSeries} />
+        </SampleCase>
+      </SampleGroup>
+    </SampleBoard>
   )
 }
