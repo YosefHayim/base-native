@@ -7,22 +7,6 @@ import { theme } from './theme'
 
 export type QrCodeSize = 's' | 'm' | 'l' | 'xl'
 
-function readQrCodeSide(size: QrCodeSize): number {
-  switch (size) {
-    case 's':
-      return 96
-
-    case 'm':
-      return 128
-
-    case 'l':
-      return 160
-
-    case 'xl':
-      return 192
-  }
-}
-
 interface QrCodeProps {
   text: string
   size?: QrCodeSize
@@ -97,4 +81,20 @@ export function QrCode({ size = 'm', text, entrance = 'rise' }: QrCodeProps) {
       </View>
     </Entrance>
   )
+}
+
+function readQrCodeSide(size: QrCodeSize): number {
+  switch (size) {
+    case 's':
+      return 96
+
+    case 'm':
+      return 128
+
+    case 'l':
+      return 160
+
+    case 'xl':
+      return 192
+  }
 }

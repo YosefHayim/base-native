@@ -20,22 +20,6 @@ import {
 import { Slider } from './slider'
 import { theme } from './theme'
 
-const previewSide = 240
-const previewBorderWidth = 1
-const NEUTRAL_ADJUSTMENT = 0
-
-const fillModes = ['fill', 'fit', 'crop', 'tile'] as const
-
-const adjustmentOrder = [
-  'exposure',
-  'contrast',
-  'saturation',
-  'temperature',
-  'tint',
-  'highlights',
-  'shadows',
-] as const
-
 type ImageFillMode = (typeof fillModes)[number]
 
 type AdjustmentKey = (typeof adjustmentOrder)[number]
@@ -88,170 +72,11 @@ interface ImageAdjustmentProps {
   onAmountChange: (adjustmentKey: AdjustmentKey, amount: number) => void
 }
 
-const looks = StyleSheet.create({
-  picker: {
-    width: theme.dialogMaxWidth,
-    gap: theme.dialogGap,
-  },
-  preview: {
-    width: previewSide,
-    height: previewSide,
-    alignSelf: 'center',
-    overflow: 'hidden',
-    borderWidth: previewBorderWidth,
-    borderColor: theme.border,
-    borderRadius: theme.radiusLarge,
-    backgroundColor: theme.foreground,
-  },
-  previewImage: {
-    width: previewSide,
-    height: previewSide,
-  },
-  turnUpright: {
-    transform: [{ rotate: '0deg' }],
-  },
-  turnRight: {
-    transform: [{ rotate: '90deg' }],
-  },
-  turnHalf: {
-    transform: [{ rotate: '180deg' }],
-  },
-  turnThreeQuarter: {
-    transform: [{ rotate: '270deg' }],
-  },
-  controls: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    alignItems: 'center',
-    gap: theme.actionGap,
-  },
-  degrees: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-  },
-  adjustments: {
-    gap: theme.actionGap,
-  },
-  adjustment: {
-    gap: theme.captionGap,
-  },
-  adjustmentHeading: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-  },
-  adjustmentName: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-  },
-  adjustmentAmount: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-  },
-})
-
 type TurnLook =
   | typeof looks.turnUpright
   | typeof looks.turnRight
   | typeof looks.turnHalf
   | typeof looks.turnThreeQuarter
-
-function readResizeMode(fillMode: ImageFillMode): ImageResizeMode {
-  switch (fillMode) {
-    case 'fill':
-      return 'stretch'
-
-    case 'fit':
-      return 'contain'
-
-    case 'crop':
-      return 'cover'
-
-    case 'tile':
-      return 'repeat'
-  }
-}
-
-function readFillLabel(mode: ImageFillMode, labels: ImagePickerLabels): string {
-  switch (mode) {
-    case 'fill':
-      return labels.fill
-
-    case 'fit':
-      return labels.fit
-
-    case 'crop':
-      return labels.crop
-
-    case 'tile':
-      return labels.tile
-  }
-}
-
-function pickModeVariant(isChosen: boolean): ButtonVariant {
-  if (isChosen) {
-    return 'primary'
-  }
-
-  return 'outline'
-}
-
-function pickTurnLook(quarterTurn: QuarterTurn): TurnLook {
-  switch (quarterTurn) {
-    case uprightDegrees:
-      return looks.turnUpright
-
-    case rightAngleDegrees:
-      return looks.turnRight
-
-    case halfTurnDegrees:
-      return looks.turnHalf
-
-    case threeQuarterDegrees:
-      return looks.turnThreeQuarter
-  }
-}
-
-function createNeutralAdjustments(): ImageAdjustments {
-  return {
-    exposure: NEUTRAL_ADJUSTMENT,
-    contrast: NEUTRAL_ADJUSTMENT,
-    saturation: NEUTRAL_ADJUSTMENT,
-    temperature: NEUTRAL_ADJUSTMENT,
-    tint: NEUTRAL_ADJUSTMENT,
-    highlights: NEUTRAL_ADJUSTMENT,
-    shadows: NEUTRAL_ADJUSTMENT,
-  }
-}
-
-function replaceAdjustment(
-  previous: ImageAdjustments,
-  adjustmentKey: AdjustmentKey,
-  amount: number,
-): ImageAdjustments {
-  switch (adjustmentKey) {
-    case 'exposure':
-      return { ...previous, exposure: amount }
-
-    case 'contrast':
-      return { ...previous, contrast: amount }
-
-    case 'saturation':
-      return { ...previous, saturation: amount }
-
-    case 'temperature':
-      return { ...previous, temperature: amount }
-
-    case 'tint':
-      return { ...previous, tint: amount }
-
-    case 'highlights':
-      return { ...previous, highlights: amount }
-
-    case 'shadows':
-      return { ...previous, shadows: amount }
-  }
-}
 
 function FillModeButton({
   mode,
@@ -419,3 +244,178 @@ export function ImagePicker({ labels, entrance = 'rise' }: ImagePickerProps) {
     </Entrance>
   )
 }
+
+const previewSide = 240
+const previewBorderWidth = 1
+
+const looks = StyleSheet.create({
+  picker: {
+    width: theme.dialogMaxWidth,
+    gap: theme.dialogGap,
+  },
+  preview: {
+    width: previewSide,
+    height: previewSide,
+    alignSelf: 'center',
+    overflow: 'hidden',
+    borderWidth: previewBorderWidth,
+    borderColor: theme.border,
+    borderRadius: theme.radiusLarge,
+    backgroundColor: theme.foreground,
+  },
+  previewImage: {
+    width: previewSide,
+    height: previewSide,
+  },
+  turnUpright: {
+    transform: [{ rotate: '0deg' }],
+  },
+  turnRight: {
+    transform: [{ rotate: '90deg' }],
+  },
+  turnHalf: {
+    transform: [{ rotate: '180deg' }],
+  },
+  turnThreeQuarter: {
+    transform: [{ rotate: '270deg' }],
+  },
+  controls: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    alignItems: 'center',
+    gap: theme.actionGap,
+  },
+  degrees: {
+    color: theme.foreground,
+    fontSize: theme.labelSize,
+  },
+  adjustments: {
+    gap: theme.actionGap,
+  },
+  adjustment: {
+    gap: theme.captionGap,
+  },
+  adjustmentHeading: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  },
+  adjustmentName: {
+    color: theme.foreground,
+    fontSize: theme.labelSize,
+  },
+  adjustmentAmount: {
+    color: theme.mutedForeground,
+    fontSize: theme.labelSize,
+  },
+})
+
+function readResizeMode(fillMode: ImageFillMode): ImageResizeMode {
+  switch (fillMode) {
+    case 'fill':
+      return 'stretch'
+
+    case 'fit':
+      return 'contain'
+
+    case 'crop':
+      return 'cover'
+
+    case 'tile':
+      return 'repeat'
+  }
+}
+
+function readFillLabel(mode: ImageFillMode, labels: ImagePickerLabels): string {
+  switch (mode) {
+    case 'fill':
+      return labels.fill
+
+    case 'fit':
+      return labels.fit
+
+    case 'crop':
+      return labels.crop
+
+    case 'tile':
+      return labels.tile
+  }
+}
+
+function pickModeVariant(isChosen: boolean): ButtonVariant {
+  if (isChosen) {
+    return 'primary'
+  }
+
+  return 'outline'
+}
+
+function pickTurnLook(quarterTurn: QuarterTurn): TurnLook {
+  switch (quarterTurn) {
+    case uprightDegrees:
+      return looks.turnUpright
+
+    case rightAngleDegrees:
+      return looks.turnRight
+
+    case halfTurnDegrees:
+      return looks.turnHalf
+
+    case threeQuarterDegrees:
+      return looks.turnThreeQuarter
+  }
+}
+
+function createNeutralAdjustments(): ImageAdjustments {
+  return {
+    exposure: NEUTRAL_ADJUSTMENT,
+    contrast: NEUTRAL_ADJUSTMENT,
+    saturation: NEUTRAL_ADJUSTMENT,
+    temperature: NEUTRAL_ADJUSTMENT,
+    tint: NEUTRAL_ADJUSTMENT,
+    highlights: NEUTRAL_ADJUSTMENT,
+    shadows: NEUTRAL_ADJUSTMENT,
+  }
+}
+
+function replaceAdjustment(
+  previous: ImageAdjustments,
+  adjustmentKey: AdjustmentKey,
+  amount: number,
+): ImageAdjustments {
+  switch (adjustmentKey) {
+    case 'exposure':
+      return { ...previous, exposure: amount }
+
+    case 'contrast':
+      return { ...previous, contrast: amount }
+
+    case 'saturation':
+      return { ...previous, saturation: amount }
+
+    case 'temperature':
+      return { ...previous, temperature: amount }
+
+    case 'tint':
+      return { ...previous, tint: amount }
+
+    case 'highlights':
+      return { ...previous, highlights: amount }
+
+    case 'shadows':
+      return { ...previous, shadows: amount }
+  }
+}
+const NEUTRAL_ADJUSTMENT = 0
+
+const fillModes = ['fill', 'fit', 'crop', 'tile'] as const
+
+const adjustmentOrder = [
+  'exposure',
+  'contrast',
+  'saturation',
+  'temperature',
+  'tint',
+  'highlights',
+  'shadows',
+] as const

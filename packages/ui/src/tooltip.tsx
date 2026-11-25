@@ -26,13 +26,6 @@ import {
 import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
-const ARROW_SIDE = 8
-const TOOLTIP_GAP = 8
-const CARD_CENTER_SHIFT = '-50%' as const
-
-const arrowOutset = ARROW_SIDE / 2
-const arrowTurn = '45deg'
-
 type TooltipShiftAxis = 'x' | 'y'
 
 interface TooltipEntrance {
@@ -43,6 +36,446 @@ interface TooltipEntrance {
     | { translateY: Animated.Value | typeof CARD_CENTER_SHIFT }
   )[]
 }
+
+type TooltipSide = 'top' | 'right' | 'bottom' | 'left'
+
+interface WindowFrame {
+  left: number
+  top: number
+  width: number
+  height: number
+}
+
+interface TooltipFlags {
+  isOpen: boolean
+  changeOpen: (nextOpen: boolean) => void
+  triggerFrame: WindowFrame | null
+  rootFrame: WindowFrame | null
+  rememberTriggerFrame: (nextFrame: WindowFrame) => void
+  measureRoot: () => void
+}
+
+interface TooltipAnchor {
+  side: TooltipSide
+  sideOffset: number
+  triggerFrame: WindowFrame | null
+  rootFrame: WindowFrame | null
+  windowWidth: number
+  windowHeight: number
+}
+
+interface PlacedAnchor {
+  side: TooltipSide
+  sideOffset: number
+  triggerFrame: WindowFrame
+  windowWidth: number
+  windowHeight: number
+}
+
+interface TooltipCardProps {
+  children: ReactNode
+  side: TooltipSide
+  placement: ViewStyle
+  style: StyleProp<ViewStyle>
+}
+
+interface TooltipProviderProps {
+  delayDuration?: number
+  children: ReactNode
+}
+
+interface TooltipProps {
+  open?: boolean
+  defaultOpen?: boolean
+  onOpenChange?: (open: boolean) => void
+  children: ReactNode
+  entrance?: EntrancePreset
+}
+
+interface TooltipTriggerProps {
+  children: ReactNode
+  style?: StyleProp<ViewStyle>
+}
+
+interface TooltipContentProps {
+  children: ReactNode
+  side?: TooltipSide
+  sideOffset?: number
+  style?: StyleProp<ViewStyle>
+}
+
+function readTooltipChild(children: ReactNode, labelLook: TextStyle) {
+  const isWords = typeof children == 'string'
+
+  if (isWords) {
+    return <Text style={labelLook}>{children}</Text>
+  }
+
+  return children
+}
+
+function TooltipCard({ children, side, placement, style }: TooltipCardProps) {
+  const [opacity] = useState(createHiddenOpacity)
+  const [scale] = useState(createHiddenScale)
+  const [shift] = useState(function createStoredShift() {
+    return createEntranceShift(side)
+  })
+
+  useEffect(
+    function fadeCardIn() {
+      playTooltipEntrance(opacity, scale, shift)
+    },
+    [opacity, scale, shift],
+  )
+
+  const arrowLook = pickArrowLook(side)
+  const entranceLook = readEntranceLook(side, opacity, scale, shift)
+  const tipChild = readTooltipChild(children, looks.tip)
+
+  return (
+    <Animated.View
+      // Moving onto the tip must not count as leaving the trigger.
+      pointerEvents="none"
+      style={[looks.card, placement, style, entranceLook]}
+    >
+      {tipChild}
+      <View style={[looks.arrow, arrowLook]} />
+    </Animated.View>
+  )
+}
+
+export function TooltipProvider({
+  delayDuration = 0,
+  children,
+}: TooltipProviderProps) {
+  return (
+    <sharedTooltipDelay.Provider value={delayDuration}>
+      {children}
+    </sharedTooltipDelay.Provider>
+  )
+}
+
+export function Tooltip({
+  open,
+  defaultOpen = false,
+  onOpenChange,
+  children,
+  entrance = 'rise',
+}: TooltipProps) {
+  const [storedOpen, setStoredOpen] = useState(defaultOpen)
+  const [triggerFrame, setTriggerFrame] = useState<WindowFrame | null>(null)
+  const [rootFrame, setRootFrame] = useState<WindowFrame | null>(null)
+  const rootRef = useRef<ViewInstance>(null)
+  const isOpen = readOpenFlag(open, storedOpen)
+
+  function changeOpen(nextOpen: boolean) {
+    const isUncontrolled = open == null
+
+    if (isUncontrolled) {
+      setStoredOpen(nextOpen)
+    }
+
+    const isMissingChange = onOpenChange == null
+
+    if (isMissingChange) {
+      return
+    }
+
+    onOpenChange(nextOpen)
+  }
+
+  function rememberTriggerFrame(nextFrame: WindowFrame) {
+    queueFrame(nextFrame, setTriggerFrame)
+  }
+
+  function rememberRootFrame(nextFrame: WindowFrame) {
+    queueFrame(nextFrame, setRootFrame)
+  }
+
+  function rememberMeasuredRoot(
+    left: number,
+    top: number,
+    width: number,
+    height: number,
+  ) {
+    rememberRootFrame({ left, top, width, height })
+  }
+
+  function measureRoot() {
+    const rootView = rootRef.current
+
+    const isRootMissing = rootView == null
+
+    if (isRootMissing) {
+      return
+    }
+
+    rootView.measureInWindow(rememberMeasuredRoot)
+  }
+
+  function handleRootLayout() {
+    measureRoot()
+  }
+
+  const tooltipFlags: TooltipFlags = {
+    isOpen,
+    changeOpen,
+    triggerFrame,
+    rootFrame,
+    rememberTriggerFrame,
+    measureRoot,
+  }
+
+  return (
+    <Entrance preset={entrance}>
+      <sharedTooltip.Provider value={tooltipFlags}>
+        <View
+          // Layout-only views are dropped, so the window measure would miss it.
+          collapsable={false}
+          onLayout={handleRootLayout}
+          ref={rootRef}
+          style={looks.alignStart}
+        >
+          {children}
+        </View>
+      </sharedTooltip.Provider>
+    </Entrance>
+  )
+}
+
+export function TooltipTrigger({ children, style }: TooltipTriggerProps) {
+  const delayDuration = useContext(sharedTooltipDelay)
+  const triggerRef = useRef<ViewInstance>(null)
+  const openTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const changeOpenRef = useRef(reportUnreadyOpen)
+
+  useEffect(function clearTimerOnUnmount() {
+    function stopOnUnmount() {
+      stopPendingOpen(openTimer)
+    }
+
+    return stopOnUnmount
+  }, [])
+
+  const tooltip = useTooltip()
+  const triggerLook = pickTriggerLook(style)
+  const triggerChild = readTooltipChild(children, looks.triggerWords)
+
+  useEffect(function rememberChangeOpen() {
+    changeOpenRef.current = tooltip.changeOpen
+  })
+
+  function rememberMeasuredTrigger(
+    left: number,
+    top: number,
+    width: number,
+    height: number,
+  ) {
+    tooltip.rememberTriggerFrame({ left, top, width, height })
+  }
+
+  function measureTrigger() {
+    const triggerView = triggerRef.current
+
+    const isTriggerMissing = triggerView == null
+
+    if (isTriggerMissing) {
+      return
+    }
+
+    triggerView.measureInWindow(rememberMeasuredTrigger)
+  }
+
+  function openTooltip() {
+    openTimer.current = null
+    changeOpenRef.current(true)
+  }
+
+  function openAfterDelay() {
+    stopPendingOpen(openTimer)
+
+    const isAlreadyOpen = tooltip.isOpen
+
+    if (isAlreadyOpen) {
+      return
+    }
+
+    const isImmediate = delayDuration == 0
+
+    if (isImmediate) {
+      tooltip.changeOpen(true)
+      return
+    }
+
+    openTimer.current = setTimeout(openTooltip, delayDuration)
+  }
+
+  function closeTooltip() {
+    stopPendingOpen(openTimer)
+
+    const isAlreadyClosed = tooltip.isOpen == false
+
+    if (isAlreadyClosed) {
+      return
+    }
+
+    tooltip.changeOpen(false)
+  }
+
+  function handleTriggerLayout() {
+    measureTrigger()
+  }
+
+  function handleHoverIn() {
+    measureTrigger()
+    tooltip.measureRoot()
+    openAfterDelay()
+  }
+
+  function handlePressIn() {
+    measureTrigger()
+    tooltip.measureRoot()
+    openAfterDelay()
+  }
+
+  function handleHoverOut() {
+    closeTooltip()
+  }
+
+  function handlePressOut() {
+    closeTooltip()
+  }
+
+  return (
+    <View
+      // Layout-only views are dropped, so the window measure would miss it.
+      collapsable={false}
+      onLayout={handleTriggerLayout}
+      ref={triggerRef}
+      style={looks.alignStart}
+    >
+      <Pressable
+        accessibilityRole="button"
+        onHoverIn={handleHoverIn}
+        onHoverOut={handleHoverOut}
+        onPressIn={handlePressIn}
+        onPressOut={handlePressOut}
+        style={triggerLook}
+      >
+        {triggerChild}
+      </Pressable>
+    </View>
+  )
+}
+
+export function TooltipContent({
+  children,
+  side = 'top',
+  sideOffset = TOOLTIP_GAP,
+  style,
+}: TooltipContentProps) {
+  const tooltip = useTooltip()
+  const windowSize = useWindowDimensions()
+
+  const isClosed = tooltip.isOpen == false
+
+  if (isClosed) {
+    return null
+  }
+
+  const placement = readCardPlacement({
+    side,
+    sideOffset,
+    triggerFrame: tooltip.triggerFrame,
+    rootFrame: tooltip.rootFrame,
+    windowWidth: windowSize.width,
+    windowHeight: windowSize.height,
+  })
+
+  const isPlacementMissing = placement == null
+
+  if (isPlacementMissing) {
+    return null
+  }
+
+  const rootFrame = tooltip.rootFrame
+
+  const isRootMissing = rootFrame == null
+
+  if (isRootMissing) {
+    return null
+  }
+
+  const cardStyle = style ?? null
+  const overlayLook = readOverlayLook(
+    rootFrame,
+    windowSize.width,
+    windowSize.height,
+  )
+
+  return (
+    <View pointerEvents="none" style={overlayLook}>
+      <TooltipCard placement={placement} side={side} style={cardStyle}>
+        {children}
+      </TooltipCard>
+    </View>
+  )
+}
+
+const ARROW_SIDE = 8
+
+const arrowOutset = ARROW_SIDE / 2
+const arrowTurn = '45deg'
+
+const looks = StyleSheet.create({
+  alignStart: {
+    alignSelf: 'flex-start',
+  },
+  card: {
+    alignSelf: 'flex-start',
+    backgroundColor: theme.foreground,
+    borderRadius: theme.radiusMedium,
+    paddingHorizontal: theme.fieldPaddingHorizontal,
+    paddingVertical: theme.captionGap,
+  },
+  tip: {
+    color: theme.background,
+    fontSize: theme.labelSize,
+    fontWeight: '500',
+  },
+  triggerWords: {
+    color: theme.foreground,
+    fontSize: theme.labelSize,
+    fontWeight: '500',
+  },
+  arrow: {
+    position: 'absolute',
+    width: ARROW_SIDE,
+    height: ARROW_SIDE,
+    backgroundColor: theme.foreground,
+    transform: [{ rotate: arrowTurn }],
+  },
+  arrowOnTop: {
+    top: -arrowOutset,
+    left: '50%',
+    marginLeft: -arrowOutset,
+  },
+  arrowOnRight: {
+    right: -arrowOutset,
+    top: '50%',
+    marginTop: -arrowOutset,
+  },
+  arrowOnBottom: {
+    bottom: -arrowOutset,
+    left: '50%',
+    marginLeft: -arrowOutset,
+  },
+  arrowOnLeft: {
+    left: -arrowOutset,
+    top: '50%',
+    marginTop: -arrowOutset,
+  },
+})
 
 function createHiddenOpacity() {
   return new Animated.Value(0)
@@ -163,95 +596,6 @@ function readEntranceLook(
       }
   }
 }
-
-type TooltipSide = 'top' | 'right' | 'bottom' | 'left'
-
-interface WindowFrame {
-  left: number
-  top: number
-  width: number
-  height: number
-}
-
-interface TooltipFlags {
-  isOpen: boolean
-  changeOpen: (nextOpen: boolean) => void
-  triggerFrame: WindowFrame | null
-  rootFrame: WindowFrame | null
-  rememberTriggerFrame: (nextFrame: WindowFrame) => void
-  measureRoot: () => void
-}
-
-interface TooltipAnchor {
-  side: TooltipSide
-  sideOffset: number
-  triggerFrame: WindowFrame | null
-  rootFrame: WindowFrame | null
-  windowWidth: number
-  windowHeight: number
-}
-
-interface PlacedAnchor {
-  side: TooltipSide
-  sideOffset: number
-  triggerFrame: WindowFrame
-  windowWidth: number
-  windowHeight: number
-}
-
-// A missing parent is a bug, so the parts throw instead of guessing a flag.
-const sharedTooltip = createContext<TooltipFlags | null>(null)
-const sharedTooltipDelay = createContext(0)
-
-const looks = StyleSheet.create({
-  alignStart: {
-    alignSelf: 'flex-start',
-  },
-  card: {
-    alignSelf: 'flex-start',
-    backgroundColor: theme.foreground,
-    borderRadius: theme.radiusMedium,
-    paddingHorizontal: theme.fieldPaddingHorizontal,
-    paddingVertical: theme.captionGap,
-  },
-  tip: {
-    color: theme.background,
-    fontSize: theme.labelSize,
-    fontWeight: '500',
-  },
-  triggerWords: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-    fontWeight: '500',
-  },
-  arrow: {
-    position: 'absolute',
-    width: ARROW_SIDE,
-    height: ARROW_SIDE,
-    backgroundColor: theme.foreground,
-    transform: [{ rotate: arrowTurn }],
-  },
-  arrowOnTop: {
-    top: -arrowOutset,
-    left: '50%',
-    marginLeft: -arrowOutset,
-  },
-  arrowOnRight: {
-    right: -arrowOutset,
-    top: '50%',
-    marginTop: -arrowOutset,
-  },
-  arrowOnBottom: {
-    bottom: -arrowOutset,
-    left: '50%',
-    marginLeft: -arrowOutset,
-  },
-  arrowOnLeft: {
-    left: -arrowOutset,
-    top: '50%',
-    marginTop: -arrowOutset,
-  },
-})
 
 function readOpenFlag(passedOpen: boolean | undefined, storedOpen: boolean) {
   const isControlled = passedOpen != null
@@ -451,16 +795,6 @@ function pickTriggerLook(style: StyleProp<ViewStyle> | undefined) {
   return [looks.alignStart, style]
 }
 
-function readTooltipChild(children: ReactNode, labelLook: TextStyle) {
-  const isWords = typeof children == 'string'
-
-  if (isWords) {
-    return <Text style={labelLook}>{children}</Text>
-  }
-
-  return children
-}
-
 function reportUnreadyOpen(nextOpen: boolean) {
   const isOpening = nextOpen
 
@@ -497,343 +831,9 @@ function useTooltip(): TooltipFlags {
 
   return tooltip
 }
-
-interface TooltipCardProps {
-  children: ReactNode
-  side: TooltipSide
-  placement: ViewStyle
-  style: StyleProp<ViewStyle>
-}
-
-function TooltipCard({ children, side, placement, style }: TooltipCardProps) {
-  const [opacity] = useState(createHiddenOpacity)
-  const [scale] = useState(createHiddenScale)
-  const [shift] = useState(function createStoredShift() {
-    return createEntranceShift(side)
-  })
-
-  useEffect(
-    function fadeCardIn() {
-      playTooltipEntrance(opacity, scale, shift)
-    },
-    [opacity, scale, shift],
-  )
-
-  const arrowLook = pickArrowLook(side)
-  const entranceLook = readEntranceLook(side, opacity, scale, shift)
-  const tipChild = readTooltipChild(children, looks.tip)
-
-  return (
-    <Animated.View
-      // Moving onto the tip must not count as leaving the trigger.
-      pointerEvents="none"
-      style={[looks.card, placement, style, entranceLook]}
-    >
-      {tipChild}
-      <View style={[looks.arrow, arrowLook]} />
-    </Animated.View>
-  )
-}
-
-interface TooltipProviderProps {
-  delayDuration?: number
-  children: ReactNode
-}
-
-export function TooltipProvider({
-  delayDuration = 0,
-  children,
-}: TooltipProviderProps) {
-  return (
-    <sharedTooltipDelay.Provider value={delayDuration}>
-      {children}
-    </sharedTooltipDelay.Provider>
-  )
-}
-
-interface TooltipProps {
-  open?: boolean
-  defaultOpen?: boolean
-  onOpenChange?: (open: boolean) => void
-  children: ReactNode
-  entrance?: EntrancePreset
-}
-
-export function Tooltip({
-  open,
-  defaultOpen = false,
-  onOpenChange,
-  children,
-  entrance = 'rise',
-}: TooltipProps) {
-  const [storedOpen, setStoredOpen] = useState(defaultOpen)
-  const [triggerFrame, setTriggerFrame] = useState<WindowFrame | null>(null)
-  const [rootFrame, setRootFrame] = useState<WindowFrame | null>(null)
-  const rootRef = useRef<ViewInstance>(null)
-  const isOpen = readOpenFlag(open, storedOpen)
-
-  function changeOpen(nextOpen: boolean) {
-    const isUncontrolled = open == null
-
-    if (isUncontrolled) {
-      setStoredOpen(nextOpen)
-    }
-
-    const isMissingChange = onOpenChange == null
-
-    if (isMissingChange) {
-      return
-    }
-
-    onOpenChange(nextOpen)
-  }
-
-  function rememberTriggerFrame(nextFrame: WindowFrame) {
-    queueFrame(nextFrame, setTriggerFrame)
-  }
-
-  function rememberRootFrame(nextFrame: WindowFrame) {
-    queueFrame(nextFrame, setRootFrame)
-  }
-
-  function rememberMeasuredRoot(
-    left: number,
-    top: number,
-    width: number,
-    height: number,
-  ) {
-    rememberRootFrame({ left, top, width, height })
-  }
-
-  function measureRoot() {
-    const rootView = rootRef.current
-
-    const isRootMissing = rootView == null
-
-    if (isRootMissing) {
-      return
-    }
-
-    rootView.measureInWindow(rememberMeasuredRoot)
-  }
-
-  function handleRootLayout() {
-    measureRoot()
-  }
-
-  const tooltipFlags: TooltipFlags = {
-    isOpen,
-    changeOpen,
-    triggerFrame,
-    rootFrame,
-    rememberTriggerFrame,
-    measureRoot,
-  }
-
-  return (
-    <Entrance preset={entrance}>
-      <sharedTooltip.Provider value={tooltipFlags}>
-        <View
-          // Layout-only views are dropped, so the window measure would miss it.
-          collapsable={false}
-          onLayout={handleRootLayout}
-          ref={rootRef}
-          style={looks.alignStart}
-        >
-          {children}
-        </View>
-      </sharedTooltip.Provider>
-    </Entrance>
-  )
-}
-
-interface TooltipTriggerProps {
-  children: ReactNode
-  style?: StyleProp<ViewStyle>
-}
-
-export function TooltipTrigger({ children, style }: TooltipTriggerProps) {
-  const delayDuration = useContext(sharedTooltipDelay)
-  const triggerRef = useRef<ViewInstance>(null)
-  const openTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
-  const changeOpenRef = useRef(reportUnreadyOpen)
-
-  useEffect(function clearTimerOnUnmount() {
-    function stopOnUnmount() {
-      stopPendingOpen(openTimer)
-    }
-
-    return stopOnUnmount
-  }, [])
-
-  const tooltip = useTooltip()
-  const triggerLook = pickTriggerLook(style)
-  const triggerChild = readTooltipChild(children, looks.triggerWords)
-
-  useEffect(function rememberChangeOpen() {
-    changeOpenRef.current = tooltip.changeOpen
-  })
-
-  function rememberMeasuredTrigger(
-    left: number,
-    top: number,
-    width: number,
-    height: number,
-  ) {
-    tooltip.rememberTriggerFrame({ left, top, width, height })
-  }
-
-  function measureTrigger() {
-    const triggerView = triggerRef.current
-
-    const isTriggerMissing = triggerView == null
-
-    if (isTriggerMissing) {
-      return
-    }
-
-    triggerView.measureInWindow(rememberMeasuredTrigger)
-  }
-
-  function openTooltip() {
-    openTimer.current = null
-    changeOpenRef.current(true)
-  }
-
-  function openAfterDelay() {
-    stopPendingOpen(openTimer)
-
-    const isAlreadyOpen = tooltip.isOpen
-
-    if (isAlreadyOpen) {
-      return
-    }
-
-    const isImmediate = delayDuration == 0
-
-    if (isImmediate) {
-      tooltip.changeOpen(true)
-      return
-    }
-
-    openTimer.current = setTimeout(openTooltip, delayDuration)
-  }
-
-  function closeTooltip() {
-    stopPendingOpen(openTimer)
-
-    const isAlreadyClosed = tooltip.isOpen == false
-
-    if (isAlreadyClosed) {
-      return
-    }
-
-    tooltip.changeOpen(false)
-  }
-
-  function handleTriggerLayout() {
-    measureTrigger()
-  }
-
-  function handleHoverIn() {
-    measureTrigger()
-    tooltip.measureRoot()
-    openAfterDelay()
-  }
-
-  function handlePressIn() {
-    measureTrigger()
-    tooltip.measureRoot()
-    openAfterDelay()
-  }
-
-  function handleHoverOut() {
-    closeTooltip()
-  }
-
-  function handlePressOut() {
-    closeTooltip()
-  }
-
-  return (
-    <View
-      // Layout-only views are dropped, so the window measure would miss it.
-      collapsable={false}
-      onLayout={handleTriggerLayout}
-      ref={triggerRef}
-      style={looks.alignStart}
-    >
-      <Pressable
-        accessibilityRole="button"
-        onHoverIn={handleHoverIn}
-        onHoverOut={handleHoverOut}
-        onPressIn={handlePressIn}
-        onPressOut={handlePressOut}
-        style={triggerLook}
-      >
-        {triggerChild}
-      </Pressable>
-    </View>
-  )
-}
-
-interface TooltipContentProps {
-  children: ReactNode
-  side?: TooltipSide
-  sideOffset?: number
-  style?: StyleProp<ViewStyle>
-}
-
-export function TooltipContent({
-  children,
-  side = 'top',
-  sideOffset = TOOLTIP_GAP,
-  style,
-}: TooltipContentProps) {
-  const tooltip = useTooltip()
-  const windowSize = useWindowDimensions()
-
-  const isClosed = tooltip.isOpen == false
-
-  if (isClosed) {
-    return null
-  }
-
-  const placement = readCardPlacement({
-    side,
-    sideOffset,
-    triggerFrame: tooltip.triggerFrame,
-    rootFrame: tooltip.rootFrame,
-    windowWidth: windowSize.width,
-    windowHeight: windowSize.height,
-  })
-
-  const isPlacementMissing = placement == null
-
-  if (isPlacementMissing) {
-    return null
-  }
-
-  const rootFrame = tooltip.rootFrame
-
-  const isRootMissing = rootFrame == null
-
-  if (isRootMissing) {
-    return null
-  }
-
-  const cardStyle = style ?? null
-  const overlayLook = readOverlayLook(
-    rootFrame,
-    windowSize.width,
-    windowSize.height,
-  )
-
-  return (
-    <View pointerEvents="none" style={overlayLook}>
-      <TooltipCard placement={placement} side={side} style={cardStyle}>
-        {children}
-      </TooltipCard>
-    </View>
-  )
-}
+const TOOLTIP_GAP = 8
+const CARD_CENTER_SHIFT = '-50%' as const
+
+// A missing parent is a bug, so the parts throw instead of guessing a flag.
+const sharedTooltip = createContext<TooltipFlags | null>(null)
+const sharedTooltipDelay = createContext(0)

@@ -19,15 +19,6 @@ import {
 import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
-const contentMinWidth = 192
-const subContentMinWidth = 128
-const insetStartPadding = 32
-const menuBorderWidth = 1
-const separatorThickness = 1
-const menuCardLayer = 1
-const contentAlignOffset = -4
-const contentSideOffset = 8
-
 type MenuChecked = boolean | 'indeterminate'
 type MenuVariant = 'default' | 'destructive'
 type MenubarAlign = 'start' | 'center' | 'end'
@@ -70,11 +61,547 @@ interface ContentPlace {
   sideOffset: number
 }
 
-// A missing parent is a bug, so the parts throw instead of guessing a flag.
-const sharedBar = createContext<BarShare | null>(null)
-const sharedMenu = createContext<MenuShare | null>(null)
-const sharedSub = createContext<SubShare | null>(null)
-const sharedRadio = createContext<RadioShare | null>(null)
+type MenuWordsLook =
+  | (typeof looks)['words']
+  | (typeof looks)['wordsDestructive']
+
+interface MenuWordsProps {
+  children: ReactNode
+  tone: TextStyle
+}
+
+interface CheckMarkProps {
+  isShown: boolean
+}
+
+interface MenubarProps {
+  children: ReactNode
+  style?: StyleProp<ViewStyle>
+  entrance?: EntrancePreset
+}
+
+interface MenubarPortalProps {
+  children: ReactNode
+}
+
+interface MenubarMenuProps {
+  children: ReactNode
+  style?: StyleProp<ViewStyle>
+}
+
+interface MenubarTriggerProps {
+  children: ReactNode
+  style?: StyleProp<ViewStyle>
+}
+
+interface MenubarContentProps {
+  children: ReactNode
+  align?: MenubarAlign
+  alignOffset?: number
+  sideOffset?: number
+  style?: StyleProp<ViewStyle>
+}
+
+interface MenubarGroupProps {
+  children: ReactNode
+  style?: StyleProp<ViewStyle>
+}
+
+interface MenubarSeparatorProps {
+  style?: StyleProp<ViewStyle>
+}
+
+interface MenubarLabelProps {
+  children: ReactNode
+  inset?: boolean
+  style?: StyleProp<TextStyle>
+}
+
+interface MenubarItemProps {
+  children: ReactNode
+  inset?: boolean
+  variant?: MenuVariant
+  onSelect?: () => void
+  style?: StyleProp<ViewStyle>
+}
+
+interface MenubarShortcutProps {
+  children: ReactNode
+  style?: StyleProp<TextStyle>
+}
+
+interface MenubarCheckboxItemProps {
+  children: ReactNode
+  checked: MenuChecked
+  onCheckedChange?: (next: boolean) => void
+  style?: StyleProp<ViewStyle>
+}
+
+interface MenubarRadioGroupProps {
+  children: ReactNode
+  value: string
+  onValueChange?: (picked: string) => void
+  style?: StyleProp<ViewStyle>
+}
+
+interface MenubarRadioItemProps {
+  children: ReactNode
+  value: string
+  style?: StyleProp<ViewStyle>
+}
+
+interface MenubarSubProps {
+  children: ReactNode
+  style?: StyleProp<ViewStyle>
+}
+
+interface MenubarSubTriggerProps {
+  children: ReactNode
+  inset?: boolean
+  style?: StyleProp<ViewStyle>
+}
+
+interface MenubarSubContentProps {
+  children: ReactNode
+  style?: StyleProp<ViewStyle>
+}
+
+function MenuWords({ children, tone }: MenuWordsProps) {
+  function showWord(node: ReactNode) {
+    const isBlank = readIsBlankWord(node)
+
+    if (isBlank) {
+      return null
+    }
+
+    const isWords = typeof node == 'string'
+
+    if (isWords) {
+      return <Text style={tone}>{node}</Text>
+    }
+
+    return node
+  }
+
+  return Children.map(children, showWord)
+}
+
+function CheckMark({ isShown }: CheckMarkProps) {
+  const isHidden = isShown == false
+
+  if (isHidden) {
+    return <View style={looks.markSlot} />
+  }
+
+  return (
+    <View style={looks.markSlot}>
+      <Text accessible={false} style={looks.mark}>
+        ✓
+      </Text>
+    </View>
+  )
+}
+
+function RadioMark({ isShown }: CheckMarkProps) {
+  const isHidden = isShown == false
+
+  if (isHidden) {
+    return <View style={looks.markSlot} />
+  }
+
+  return (
+    <View style={looks.markSlot}>
+      <Text accessible={false} style={looks.mark}>
+        ●
+      </Text>
+    </View>
+  )
+}
+
+export function Menubar({ children, style, entrance = 'rise' }: MenubarProps) {
+  const [openMenuKey, setOpenMenuKey] = useState<string | null>(null)
+
+  function openMenu(menuKey: string) {
+    setOpenMenuKey(menuKey)
+  }
+
+  function closeMenus() {
+    setOpenMenuKey(null)
+  }
+
+  const barShare: BarShare = {
+    closeMenus,
+    openMenu,
+    openMenuKey,
+  }
+
+  return (
+    <Entrance preset={entrance}>
+      <sharedBar.Provider value={barShare}>
+        <View accessibilityRole="menubar" style={[looks.bar, style]}>
+          {children}
+        </View>
+      </sharedBar.Provider>
+    </Entrance>
+  )
+}
+
+export function MenubarMenu({ children, style }: MenubarMenuProps) {
+  const bar = useBar()
+  const menuKey = useId()
+  const isOpen = bar.openMenuKey == menuKey
+
+  function openThisMenu() {
+    bar.openMenu(menuKey)
+  }
+
+  const menuShare: MenuShare = {
+    closeMenus: bar.closeMenus,
+    isOpen,
+    openThisMenu,
+  }
+
+  const menuLook = pickMenuLook(isOpen, style)
+
+  return (
+    <sharedMenu.Provider value={menuShare}>
+      <View style={menuLook}>{children}</View>
+    </sharedMenu.Provider>
+  )
+}
+
+export function MenubarTrigger({ children, style }: MenubarTriggerProps) {
+  const menu = useMenu()
+
+  function handleTriggerPress() {
+    const isAlreadyOpen = menu.isOpen
+
+    if (isAlreadyOpen) {
+      menu.closeMenus()
+
+      return
+    }
+
+    menu.openThisMenu()
+  }
+
+  function pickTriggerFace({ pressed }: PressFace) {
+    return pickTriggerLook(menu.isOpen, pressed, style)
+  }
+
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityState={{ expanded: menu.isOpen }}
+      aria-expanded={menu.isOpen}
+      onPress={handleTriggerPress}
+      style={pickTriggerFace}
+    >
+      <MenuWords tone={looks.triggerLabel}>{children}</MenuWords>
+    </Pressable>
+  )
+}
+
+export function MenubarContent({
+  children,
+  align = 'start',
+  alignOffset = contentAlignOffset,
+  sideOffset = contentSideOffset,
+  style,
+}: MenubarContentProps) {
+  const menu = useMenu()
+
+  const isClosed = menu.isOpen == false
+
+  if (isClosed) {
+    return null
+  }
+
+  const contentPlace = placeMenuContent({
+    align,
+    alignOffset,
+    sideOffset,
+  })
+
+  return (
+    <View
+      accessibilityRole="menu"
+      style={[looks.panel, looks.content, contentPlace, style]}
+    >
+      {children}
+    </View>
+  )
+}
+
+export function MenubarGroup({ children, style }: MenubarGroupProps) {
+  return <View style={[looks.group, style]}>{children}</View>
+}
+
+export function MenubarSeparator({ style }: MenubarSeparatorProps) {
+  return (
+    <View
+      accessibilityRole="none"
+      accessible={false}
+      style={[looks.separator, style]}
+    />
+  )
+}
+
+export function MenubarLabel({
+  children,
+  inset = false,
+  style,
+}: MenubarLabelProps) {
+  const labelLook = pickLabelLook(inset, style)
+
+  return <Text style={labelLook}>{children}</Text>
+}
+
+export function MenubarItem({
+  children,
+  inset = false,
+  variant = 'default',
+  onSelect,
+  style,
+}: MenubarItemProps) {
+  const menu = useMenu()
+  const wordsLook = pickWordsLook(variant)
+
+  function publishSelect() {
+    const isMissingSelect = onSelect == null
+
+    if (isMissingSelect) {
+      return
+    }
+
+    onSelect()
+  }
+
+  function handleRowPress() {
+    publishSelect()
+    menu.closeMenus()
+  }
+
+  function pickRowFace({ pressed }: PressFace) {
+    return pickRowLook({
+      isInset: inset,
+      pressed,
+      rowStyle: style,
+    })
+  }
+
+  return (
+    <Pressable
+      accessibilityRole="menuitem"
+      onPress={handleRowPress}
+      style={pickRowFace}
+    >
+      <MenuWords tone={wordsLook}>{children}</MenuWords>
+    </Pressable>
+  )
+}
+
+export function MenubarShortcut({ children, style }: MenubarShortcutProps) {
+  return <Text style={[looks.shortcut, style]}>{children}</Text>
+}
+
+export function MenubarCheckboxItem({
+  children,
+  checked,
+  onCheckedChange,
+  style,
+}: MenubarCheckboxItemProps) {
+  const showsCheck = readShowsCheck(checked)
+  const accessibilityChecked = pickAccessibilityChecked(checked)
+
+  function handleCheckboxPress() {
+    const isMissingChange = onCheckedChange == null
+
+    if (isMissingChange) {
+      return
+    }
+
+    const nextChecked = pickNextChecked(checked)
+
+    onCheckedChange(nextChecked)
+  }
+
+  function pickCheckboxFace({ pressed }: PressFace) {
+    return pickRowLook({
+      isInset: false,
+      pressed,
+      rowStyle: style,
+    })
+  }
+
+  return (
+    <Pressable
+      accessibilityRole="checkbox"
+      accessibilityState={{ checked: accessibilityChecked }}
+      aria-checked={accessibilityChecked}
+      onPress={handleCheckboxPress}
+      style={pickCheckboxFace}
+    >
+      <CheckMark isShown={showsCheck} />
+
+      <MenuWords tone={looks.words}>{children}</MenuWords>
+    </Pressable>
+  )
+}
+
+export function MenubarRadioGroup({
+  children,
+  value: pickedChoice,
+  onValueChange,
+  style,
+}: MenubarRadioGroupProps) {
+  function pickChoice(choice: string) {
+    const isMissingChange = onValueChange == null
+
+    if (isMissingChange) {
+      return
+    }
+
+    onValueChange(choice)
+  }
+
+  const radioShare: RadioShare = {
+    pickChoice,
+    pickedChoice,
+  }
+
+  return (
+    <sharedRadio.Provider value={radioShare}>
+      <View accessibilityRole="radiogroup" style={[looks.group, style]}>
+        {children}
+      </View>
+    </sharedRadio.Provider>
+  )
+}
+
+export function MenubarRadioItem({
+  children,
+  value: choice,
+  style,
+}: MenubarRadioItemProps) {
+  const radio = useRadio()
+  const isSelected = radio.pickedChoice == choice
+
+  function handleRadioPress() {
+    radio.pickChoice(choice)
+  }
+
+  function pickRadioFace({ pressed }: PressFace) {
+    return pickRowLook({
+      isInset: false,
+      pressed,
+      rowStyle: style,
+    })
+  }
+
+  return (
+    <Pressable
+      accessibilityRole="radio"
+      accessibilityState={{ checked: isSelected }}
+      aria-checked={isSelected}
+      onPress={handleRadioPress}
+      style={pickRadioFace}
+    >
+      <RadioMark isShown={isSelected} />
+
+      <MenuWords tone={looks.words}>{children}</MenuWords>
+    </Pressable>
+  )
+}
+
+export function MenubarSub({ children, style }: MenubarSubProps) {
+  const [isOpen, setIsOpen] = useState(false)
+
+  function changeOpen(nextOpen: boolean) {
+    setIsOpen(nextOpen)
+  }
+
+  const subShare: SubShare = {
+    changeOpen,
+    isOpen,
+  }
+
+  return (
+    <sharedSub.Provider value={subShare}>
+      <View style={[looks.sub, style]}>{children}</View>
+    </sharedSub.Provider>
+  )
+}
+
+export function MenubarSubTrigger({
+  children,
+  inset = false,
+  style,
+}: MenubarSubTriggerProps) {
+  const sub = useSub()
+
+  function handleSubTriggerPress() {
+    const isAlreadyOpen = sub.isOpen
+
+    if (isAlreadyOpen) {
+      sub.changeOpen(false)
+
+      return
+    }
+
+    sub.changeOpen(true)
+  }
+
+  function pickSubFace({ pressed }: PressFace) {
+    return pickRowLook({
+      isInset: inset,
+      pressed,
+      rowStyle: style,
+    })
+  }
+
+  return (
+    <Pressable
+      accessibilityRole="menuitem"
+      accessibilityState={{ expanded: sub.isOpen }}
+      aria-expanded={sub.isOpen}
+      onPress={handleSubTriggerPress}
+      style={pickSubFace}
+    >
+      <MenuWords tone={looks.words}>{children}</MenuWords>
+
+      <Text accessible={false} style={looks.subMark}>
+        ›
+      </Text>
+    </Pressable>
+  )
+}
+
+export function MenubarSubContent({ children, style }: MenubarSubContentProps) {
+  const sub = useSub()
+
+  const isClosed = sub.isOpen == false
+
+  if (isClosed) {
+    return null
+  }
+
+  return (
+    <View
+      accessibilityRole="menu"
+      style={[looks.panel, looks.subContent, style]}
+    >
+      {children}
+    </View>
+  )
+}
+
+const contentMinWidth = 192
+const subContentMinWidth = 128
+const insetStartPadding = 32
+const menuBorderWidth = 1
+const separatorThickness = 1
+const menuCardLayer = 1
 
 const looks = StyleSheet.create({
   bar: {
@@ -194,10 +721,6 @@ const looks = StyleSheet.create({
     width: '100%',
   },
 })
-
-type MenuWordsLook =
-  | (typeof looks)['words']
-  | (typeof looks)['wordsDestructive']
 
 function useBar(): BarShare {
   const bar = useContext(sharedBar)
@@ -406,537 +929,14 @@ function readIsBlankWord(node: ReactNode): boolean {
   return false
 }
 
-interface MenuWordsProps {
-  children: ReactNode
-  tone: TextStyle
-}
-
-function MenuWords({ children, tone }: MenuWordsProps) {
-  function showWord(node: ReactNode) {
-    const isBlank = readIsBlankWord(node)
-
-    if (isBlank) {
-      return null
-    }
-
-    const isWords = typeof node == 'string'
-
-    if (isWords) {
-      return <Text style={tone}>{node}</Text>
-    }
-
-    return node
-  }
-
-  return Children.map(children, showWord)
-}
-
-interface CheckMarkProps {
-  isShown: boolean
-}
-
-function CheckMark({ isShown }: CheckMarkProps) {
-  const isHidden = isShown == false
-
-  if (isHidden) {
-    return <View style={looks.markSlot} />
-  }
-
-  return (
-    <View style={looks.markSlot}>
-      <Text accessible={false} style={looks.mark}>
-        ✓
-      </Text>
-    </View>
-  )
-}
-
-function RadioMark({ isShown }: CheckMarkProps) {
-  const isHidden = isShown == false
-
-  if (isHidden) {
-    return <View style={looks.markSlot} />
-  }
-
-  return (
-    <View style={looks.markSlot}>
-      <Text accessible={false} style={looks.mark}>
-        ●
-      </Text>
-    </View>
-  )
-}
-
-interface MenubarProps {
-  children: ReactNode
-  style?: StyleProp<ViewStyle>
-  entrance?: EntrancePreset
-}
-
-export function Menubar({ children, style, entrance = 'rise' }: MenubarProps) {
-  const [openMenuKey, setOpenMenuKey] = useState<string | null>(null)
-
-  function openMenu(menuKey: string) {
-    setOpenMenuKey(menuKey)
-  }
-
-  function closeMenus() {
-    setOpenMenuKey(null)
-  }
-
-  const barShare: BarShare = {
-    closeMenus,
-    openMenu,
-    openMenuKey,
-  }
-
-  return (
-    <Entrance preset={entrance}>
-      <sharedBar.Provider value={barShare}>
-        <View accessibilityRole="menubar" style={[looks.bar, style]}>
-          {children}
-        </View>
-      </sharedBar.Provider>
-    </Entrance>
-  )
-}
-
-interface MenubarPortalProps {
-  children: ReactNode
-}
-
 export function MenubarPortal({ children }: MenubarPortalProps) {
   return children
 }
-
-interface MenubarMenuProps {
-  children: ReactNode
-  style?: StyleProp<ViewStyle>
-}
-
-export function MenubarMenu({ children, style }: MenubarMenuProps) {
-  const bar = useBar()
-  const menuKey = useId()
-  const isOpen = bar.openMenuKey == menuKey
-
-  function openThisMenu() {
-    bar.openMenu(menuKey)
-  }
-
-  const menuShare: MenuShare = {
-    closeMenus: bar.closeMenus,
-    isOpen,
-    openThisMenu,
-  }
-
-  const menuLook = pickMenuLook(isOpen, style)
-
-  return (
-    <sharedMenu.Provider value={menuShare}>
-      <View style={menuLook}>{children}</View>
-    </sharedMenu.Provider>
-  )
-}
-
-interface MenubarTriggerProps {
-  children: ReactNode
-  style?: StyleProp<ViewStyle>
-}
-
-export function MenubarTrigger({ children, style }: MenubarTriggerProps) {
-  const menu = useMenu()
-
-  function handleTriggerPress() {
-    const isAlreadyOpen = menu.isOpen
-
-    if (isAlreadyOpen) {
-      menu.closeMenus()
-
-      return
-    }
-
-    menu.openThisMenu()
-  }
-
-  function pickTriggerFace({ pressed }: PressFace) {
-    return pickTriggerLook(menu.isOpen, pressed, style)
-  }
-
-  return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityState={{ expanded: menu.isOpen }}
-      aria-expanded={menu.isOpen}
-      onPress={handleTriggerPress}
-      style={pickTriggerFace}
-    >
-      <MenuWords tone={looks.triggerLabel}>{children}</MenuWords>
-    </Pressable>
-  )
-}
-
-interface MenubarContentProps {
-  children: ReactNode
-  align?: MenubarAlign
-  alignOffset?: number
-  sideOffset?: number
-  style?: StyleProp<ViewStyle>
-}
-
-export function MenubarContent({
-  children,
-  align = 'start',
-  alignOffset = contentAlignOffset,
-  sideOffset = contentSideOffset,
-  style,
-}: MenubarContentProps) {
-  const menu = useMenu()
-
-  const isClosed = menu.isOpen == false
-
-  if (isClosed) {
-    return null
-  }
-
-  const contentPlace = placeMenuContent({
-    align,
-    alignOffset,
-    sideOffset,
-  })
-
-  return (
-    <View
-      accessibilityRole="menu"
-      style={[looks.panel, looks.content, contentPlace, style]}
-    >
-      {children}
-    </View>
-  )
-}
-
-interface MenubarGroupProps {
-  children: ReactNode
-  style?: StyleProp<ViewStyle>
-}
-
-export function MenubarGroup({ children, style }: MenubarGroupProps) {
-  return <View style={[looks.group, style]}>{children}</View>
-}
-
-interface MenubarSeparatorProps {
-  style?: StyleProp<ViewStyle>
-}
-
-export function MenubarSeparator({ style }: MenubarSeparatorProps) {
-  return (
-    <View
-      accessibilityRole="none"
-      accessible={false}
-      style={[looks.separator, style]}
-    />
-  )
-}
-
-interface MenubarLabelProps {
-  children: ReactNode
-  inset?: boolean
-  style?: StyleProp<TextStyle>
-}
-
-export function MenubarLabel({
-  children,
-  inset = false,
-  style,
-}: MenubarLabelProps) {
-  const labelLook = pickLabelLook(inset, style)
-
-  return <Text style={labelLook}>{children}</Text>
-}
-
-interface MenubarItemProps {
-  children: ReactNode
-  inset?: boolean
-  variant?: MenuVariant
-  onSelect?: () => void
-  style?: StyleProp<ViewStyle>
-}
-
-export function MenubarItem({
-  children,
-  inset = false,
-  variant = 'default',
-  onSelect,
-  style,
-}: MenubarItemProps) {
-  const menu = useMenu()
-  const wordsLook = pickWordsLook(variant)
-
-  function publishSelect() {
-    const isMissingSelect = onSelect == null
-
-    if (isMissingSelect) {
-      return
-    }
-
-    onSelect()
-  }
-
-  function handleRowPress() {
-    publishSelect()
-    menu.closeMenus()
-  }
-
-  function pickRowFace({ pressed }: PressFace) {
-    return pickRowLook({
-      isInset: inset,
-      pressed,
-      rowStyle: style,
-    })
-  }
-
-  return (
-    <Pressable
-      accessibilityRole="menuitem"
-      onPress={handleRowPress}
-      style={pickRowFace}
-    >
-      <MenuWords tone={wordsLook}>{children}</MenuWords>
-    </Pressable>
-  )
-}
-
-interface MenubarShortcutProps {
-  children: ReactNode
-  style?: StyleProp<TextStyle>
-}
-
-export function MenubarShortcut({ children, style }: MenubarShortcutProps) {
-  return <Text style={[looks.shortcut, style]}>{children}</Text>
-}
-
-interface MenubarCheckboxItemProps {
-  children: ReactNode
-  checked: MenuChecked
-  onCheckedChange?: (next: boolean) => void
-  style?: StyleProp<ViewStyle>
-}
-
-export function MenubarCheckboxItem({
-  children,
-  checked,
-  onCheckedChange,
-  style,
-}: MenubarCheckboxItemProps) {
-  const showsCheck = readShowsCheck(checked)
-  const accessibilityChecked = pickAccessibilityChecked(checked)
-
-  function handleCheckboxPress() {
-    const isMissingChange = onCheckedChange == null
-
-    if (isMissingChange) {
-      return
-    }
-
-    const nextChecked = pickNextChecked(checked)
-
-    onCheckedChange(nextChecked)
-  }
-
-  function pickCheckboxFace({ pressed }: PressFace) {
-    return pickRowLook({
-      isInset: false,
-      pressed,
-      rowStyle: style,
-    })
-  }
-
-  return (
-    <Pressable
-      accessibilityRole="checkbox"
-      accessibilityState={{ checked: accessibilityChecked }}
-      aria-checked={accessibilityChecked}
-      onPress={handleCheckboxPress}
-      style={pickCheckboxFace}
-    >
-      <CheckMark isShown={showsCheck} />
-
-      <MenuWords tone={looks.words}>{children}</MenuWords>
-    </Pressable>
-  )
-}
-
-interface MenubarRadioGroupProps {
-  children: ReactNode
-  value: string
-  onValueChange?: (picked: string) => void
-  style?: StyleProp<ViewStyle>
-}
-
-export function MenubarRadioGroup({
-  children,
-  value: pickedChoice,
-  onValueChange,
-  style,
-}: MenubarRadioGroupProps) {
-  function pickChoice(choice: string) {
-    const isMissingChange = onValueChange == null
-
-    if (isMissingChange) {
-      return
-    }
-
-    onValueChange(choice)
-  }
-
-  const radioShare: RadioShare = {
-    pickChoice,
-    pickedChoice,
-  }
-
-  return (
-    <sharedRadio.Provider value={radioShare}>
-      <View accessibilityRole="radiogroup" style={[looks.group, style]}>
-        {children}
-      </View>
-    </sharedRadio.Provider>
-  )
-}
-
-interface MenubarRadioItemProps {
-  children: ReactNode
-  value: string
-  style?: StyleProp<ViewStyle>
-}
-
-export function MenubarRadioItem({
-  children,
-  value: choice,
-  style,
-}: MenubarRadioItemProps) {
-  const radio = useRadio()
-  const isSelected = radio.pickedChoice == choice
-
-  function handleRadioPress() {
-    radio.pickChoice(choice)
-  }
-
-  function pickRadioFace({ pressed }: PressFace) {
-    return pickRowLook({
-      isInset: false,
-      pressed,
-      rowStyle: style,
-    })
-  }
-
-  return (
-    <Pressable
-      accessibilityRole="radio"
-      accessibilityState={{ checked: isSelected }}
-      aria-checked={isSelected}
-      onPress={handleRadioPress}
-      style={pickRadioFace}
-    >
-      <RadioMark isShown={isSelected} />
-
-      <MenuWords tone={looks.words}>{children}</MenuWords>
-    </Pressable>
-  )
-}
-
-interface MenubarSubProps {
-  children: ReactNode
-  style?: StyleProp<ViewStyle>
-}
-
-export function MenubarSub({ children, style }: MenubarSubProps) {
-  const [isOpen, setIsOpen] = useState(false)
-
-  function changeOpen(nextOpen: boolean) {
-    setIsOpen(nextOpen)
-  }
-
-  const subShare: SubShare = {
-    changeOpen,
-    isOpen,
-  }
-
-  return (
-    <sharedSub.Provider value={subShare}>
-      <View style={[looks.sub, style]}>{children}</View>
-    </sharedSub.Provider>
-  )
-}
-
-interface MenubarSubTriggerProps {
-  children: ReactNode
-  inset?: boolean
-  style?: StyleProp<ViewStyle>
-}
-
-export function MenubarSubTrigger({
-  children,
-  inset = false,
-  style,
-}: MenubarSubTriggerProps) {
-  const sub = useSub()
-
-  function handleSubTriggerPress() {
-    const isAlreadyOpen = sub.isOpen
-
-    if (isAlreadyOpen) {
-      sub.changeOpen(false)
-
-      return
-    }
-
-    sub.changeOpen(true)
-  }
-
-  function pickSubFace({ pressed }: PressFace) {
-    return pickRowLook({
-      isInset: inset,
-      pressed,
-      rowStyle: style,
-    })
-  }
-
-  return (
-    <Pressable
-      accessibilityRole="menuitem"
-      accessibilityState={{ expanded: sub.isOpen }}
-      aria-expanded={sub.isOpen}
-      onPress={handleSubTriggerPress}
-      style={pickSubFace}
-    >
-      <MenuWords tone={looks.words}>{children}</MenuWords>
-
-      <Text accessible={false} style={looks.subMark}>
-        ›
-      </Text>
-    </Pressable>
-  )
-}
-
-interface MenubarSubContentProps {
-  children: ReactNode
-  style?: StyleProp<ViewStyle>
-}
-
-export function MenubarSubContent({ children, style }: MenubarSubContentProps) {
-  const sub = useSub()
-
-  const isClosed = sub.isOpen == false
-
-  if (isClosed) {
-    return null
-  }
-
-  return (
-    <View
-      accessibilityRole="menu"
-      style={[looks.panel, looks.subContent, style]}
-    >
-      {children}
-    </View>
-  )
-}
+const contentAlignOffset = -4
+const contentSideOffset = 8
+
+// A missing parent is a bug, so the parts throw instead of guessing a flag.
+const sharedBar = createContext<BarShare | null>(null)
+const sharedMenu = createContext<MenuShare | null>(null)
+const sharedSub = createContext<SubShare | null>(null)
+const sharedRadio = createContext<RadioShare | null>(null)

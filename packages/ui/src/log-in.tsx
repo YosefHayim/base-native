@@ -8,91 +8,6 @@ import { SocialButton, type SocialPlatform } from './social-button'
 import { TextField } from './text-field'
 import { theme } from './theme'
 
-const cardBorderWidth = 1
-const formColumnWidth = 360
-const pageWidth = 720
-const plateMinHeight = 280
-const splitBasis = 0
-const splitShare = 1
-
-const looks = StyleSheet.create({
-  frame: {
-    alignSelf: 'stretch',
-    width: pageWidth,
-    maxWidth: '100%',
-  },
-  formWell: {
-    alignItems: 'center',
-    padding: theme.dialogPadding,
-  },
-  columnLimit: {
-    width: formColumnWidth,
-    maxWidth: '100%',
-    gap: theme.dialogGap,
-  },
-  column: {
-    gap: theme.dialogGap,
-  },
-  heading: {
-    color: theme.foreground,
-    fontSize: theme.titleSize,
-    fontWeight: '500',
-  },
-  productName: {
-    color: theme.foreground,
-    fontSize: theme.bodySize,
-    fontWeight: '600',
-  },
-  socialStack: {
-    gap: theme.actionGap,
-  },
-  orLine: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-    textAlign: 'center',
-  },
-  card: {
-    width: formColumnWidth,
-    maxWidth: '100%',
-    gap: theme.dialogGap,
-    padding: theme.dialogPadding,
-    borderWidth: cardBorderWidth,
-    borderColor: theme.border,
-    borderRadius: theme.radiusLarge,
-    backgroundColor: theme.card,
-  },
-  split: {
-    flexDirection: 'row',
-    alignItems: 'stretch',
-  },
-  splitForm: {
-    flexGrow: splitShare,
-    flexShrink: splitShare,
-    flexBasis: splitBasis,
-    justifyContent: 'center',
-    gap: theme.dialogGap,
-    padding: theme.dialogPadding,
-  },
-  plate: {
-    flexGrow: splitShare,
-    flexShrink: splitShare,
-    flexBasis: splitBasis,
-    justifyContent: 'center',
-    minHeight: plateMinHeight,
-    padding: theme.dialogPadding,
-    backgroundColor: theme.secondary,
-  },
-  plateLine: {
-    color: theme.secondaryForeground,
-    fontSize: theme.titleSize,
-    fontWeight: '500',
-  },
-  confirmation: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-  },
-})
-
 export type LogInLayout = 'header' | 'card' | 'socialLeading' | 'illustration'
 
 interface LogInLink {
@@ -322,3 +237,88 @@ export function LogIn(screen: LogInProps): ReactElement {
       )
   }
 }
+
+const cardBorderWidth = 1
+const formColumnWidth = 360
+const pageWidth = 720
+const plateMinHeight = 280
+const splitBasis = 0
+const splitShare = 1
+
+const looks = StyleSheet.create({
+  frame: {
+    alignSelf: 'stretch',
+    width: pageWidth,
+    maxWidth: '100%',
+  },
+  formWell: {
+    alignItems: 'center',
+    padding: theme.dialogPadding,
+  },
+  columnLimit: {
+    width: formColumnWidth,
+    maxWidth: '100%',
+    gap: theme.dialogGap,
+  },
+  column: {
+    gap: theme.dialogGap,
+  },
+  heading: {
+    color: theme.foreground,
+    fontSize: theme.titleSize,
+    fontWeight: '500',
+  },
+  productName: {
+    color: theme.foreground,
+    fontSize: theme.bodySize,
+    fontWeight: '600',
+  },
+  socialStack: {
+    gap: theme.actionGap,
+  },
+  orLine: {
+    color: theme.mutedForeground,
+    fontSize: theme.labelSize,
+    textAlign: 'center',
+  },
+  card: {
+    width: formColumnWidth,
+    maxWidth: '100%',
+    gap: theme.dialogGap,
+    padding: theme.dialogPadding,
+    borderWidth: cardBorderWidth,
+    borderColor: theme.border,
+    borderRadius: theme.radiusLarge,
+    backgroundColor: theme.card,
+  },
+  split: {
+    flexDirection: 'row',
+    alignItems: 'stretch',
+  },
+  splitForm: {
+    flexGrow: splitShare,
+    flexShrink: splitShare,
+    flexBasis: splitBasis,
+    justifyContent: 'center',
+    gap: theme.dialogGap,
+    padding: theme.dialogPadding,
+  },
+  plate: {
+    flexGrow: splitShare,
+    flexShrink: splitShare,
+    flexBasis: splitBasis,
+    justifyContent: 'center',
+    minHeight: plateMinHeight,
+    padding: theme.dialogPadding,
+    backgroundColor: theme.secondary,
+  },
+  plateLine: {
+    color: theme.secondaryForeground,
+    fontSize: theme.titleSize,
+    fontWeight: '500',
+  },
+  confirmation: {
+    color: theme.foreground,
+    fontSize: theme.labelSize,
+  },
+})

@@ -45,11 +45,7 @@ interface SurfaceCalls {
   onVolumeStep: (direction: VolumeDirection) => void
 }
 
-function readClip(holder: {
-  current: PlayableClip | null
-}): PlayableClip | null {
-  return holder.current
-}
+export type { SeekDirection, VideoClock, VolumeDirection }
 
 export function VideoSurface({
   fullscreenAsk,
@@ -325,4 +321,8 @@ const looks = StyleSheet.create({
   },
 })
 
-export type { SeekDirection, VideoClock, VolumeDirection }
+function readClip(holder: {
+  current: PlayableClip | null
+}): PlayableClip | null {
+  return holder.current
+}

@@ -29,73 +29,6 @@ interface TextFieldProps {
   entrance?: EntrancePreset
 }
 
-const looks = StyleSheet.create({
-  caption: {
-    marginBottom: theme.captionGap,
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-    fontWeight: '500',
-  },
-  ring: {
-    borderRadius: theme.radiusMedium + theme.focusRingWidth,
-    borderWidth: theme.focusRingWidth,
-  },
-  ringOff: {
-    borderColor: theme.transparent,
-  },
-  ringOn: {
-    borderColor: theme.focusRing,
-  },
-  field: {
-    height: theme.controlHeight,
-    paddingHorizontal: theme.fieldPaddingHorizontal,
-    borderRadius: theme.radiusMedium,
-    borderWidth: 1,
-    borderColor: theme.input,
-    backgroundColor: theme.background,
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-  },
-  fieldInvalid: {
-    borderColor: theme.destructive,
-  },
-  disabled: {
-    opacity: theme.disabledOpacity,
-  },
-})
-
-function readKeyboardType(fieldKind: FieldKind): KeyboardTypeOptions {
-  switch (fieldKind) {
-    case 'email':
-      return 'email-address'
-
-    case 'number':
-      return 'numeric'
-
-    case 'telephone':
-      return 'phone-pad'
-
-    case 'url':
-      return 'url'
-
-    case 'password':
-      return 'default'
-
-    case 'text':
-      return 'default'
-  }
-}
-
-function readCapitalize(fieldKind: FieldKind) {
-  const isPlainText = fieldKind == 'text'
-
-  if (isPlainText) {
-    return 'sentences' as const
-  }
-
-  return 'none' as const
-}
-
 export function TextField({
   label,
   typedText,
@@ -187,4 +120,71 @@ export function TextField({
       </View>
     </Entrance>
   )
+}
+
+const looks = StyleSheet.create({
+  caption: {
+    marginBottom: theme.captionGap,
+    color: theme.foreground,
+    fontSize: theme.labelSize,
+    fontWeight: '500',
+  },
+  ring: {
+    borderRadius: theme.radiusMedium + theme.focusRingWidth,
+    borderWidth: theme.focusRingWidth,
+  },
+  ringOff: {
+    borderColor: theme.transparent,
+  },
+  ringOn: {
+    borderColor: theme.focusRing,
+  },
+  field: {
+    height: theme.controlHeight,
+    paddingHorizontal: theme.fieldPaddingHorizontal,
+    borderRadius: theme.radiusMedium,
+    borderWidth: 1,
+    borderColor: theme.input,
+    backgroundColor: theme.background,
+    color: theme.foreground,
+    fontSize: theme.labelSize,
+  },
+  fieldInvalid: {
+    borderColor: theme.destructive,
+  },
+  disabled: {
+    opacity: theme.disabledOpacity,
+  },
+})
+
+function readKeyboardType(fieldKind: FieldKind): KeyboardTypeOptions {
+  switch (fieldKind) {
+    case 'email':
+      return 'email-address'
+
+    case 'number':
+      return 'numeric'
+
+    case 'telephone':
+      return 'phone-pad'
+
+    case 'url':
+      return 'url'
+
+    case 'password':
+      return 'default'
+
+    case 'text':
+      return 'default'
+  }
+}
+
+function readCapitalize(fieldKind: FieldKind) {
+  const isPlainText = fieldKind == 'text'
+
+  if (isPlainText) {
+    return 'sentences' as const
+  }
+
+  return 'none' as const
 }

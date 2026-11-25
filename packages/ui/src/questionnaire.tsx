@@ -26,12 +26,6 @@ import {
 import { CheckMark } from './check-mark'
 import { theme } from './theme'
 
-const ENTRANCE_MILLISECONDS = 200
-const STEP_SLIDE_DISTANCE = 8
-const HAIRLINE_WIDTH = 1
-const LABEL_WEIGHT = '500' as const
-const TITLE_WEIGHT = '600' as const
-
 interface QuestionnaireShare {
   stepIndex: number
   stepCount: number
@@ -142,146 +136,9 @@ type QuestionnaireWriting = Pick<
   'onChangeText' | 'placeholder' | 'value'
 >
 
-const QuestionnaireShareSlot = createContext<QuestionnaireShare | null>(null)
-const QuestionnaireStepSlot = createContext<number | null>(null)
-
-const looks = StyleSheet.create({
-  root: {
-    flexDirection: 'column',
-    gap: theme.dialogGap,
-    width: '100%',
-  },
-  progress: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-    fontWeight: LABEL_WEIGHT,
-  },
-  step: {
-    flexDirection: 'column',
-    gap: theme.dialogGap,
-  },
-  title: {
-    color: theme.foreground,
-    fontSize: theme.titleSize,
-    fontWeight: TITLE_WEIGHT,
-  },
-  description: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-  },
-  choices: {
-    flexDirection: 'column',
-    gap: theme.actionGap,
-  },
-  choice: {
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-    gap: theme.actionGap,
-    minHeight: theme.controlHeight,
-    paddingVertical: theme.actionGap,
-    paddingHorizontal: theme.fieldPaddingHorizontal,
-    borderWidth: HAIRLINE_WIDTH,
-    borderColor: theme.border,
-    borderRadius: theme.radiusMedium,
-    overflow: 'hidden',
-    backgroundColor: theme.transparent,
-  },
-  choiceFill: {
-    position: 'absolute',
-    top: 0,
-    right: 0,
-    bottom: 0,
-    left: 0,
-    backgroundColor: theme.accent,
-    borderRadius: theme.radiusMedium,
-  },
-  markSlot: {
-    width: theme.switchThumb,
-    height: theme.switchThumb,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  choiceWords: {
-    flexGrow: 1,
-    flexShrink: 1,
-    gap: theme.captionGap,
-  },
-  choiceLabel: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-    fontWeight: LABEL_WEIGHT,
-  },
-  choiceDetail: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-  },
-  field: {
-    width: '100%',
-    height: theme.controlHeight,
-    paddingHorizontal: theme.fieldPaddingHorizontal,
-    borderWidth: HAIRLINE_WIDTH,
-    borderColor: theme.input,
-    borderRadius: theme.radiusMedium,
-    backgroundColor: theme.background,
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-  },
-  error: {
-    color: theme.destructive,
-    fontSize: theme.labelSize,
-  },
-  actions: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    width: '100%',
-  },
-  action: {
-    height: theme.controlHeight,
-    paddingHorizontal: theme.buttonPaddingHorizontal,
-    borderRadius: theme.radiusMedium,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  outlinePlate: {
-    backgroundColor: theme.background,
-    borderWidth: HAIRLINE_WIDTH,
-    borderColor: theme.border,
-  },
-  outlinePressed: {
-    backgroundColor: theme.accent,
-  },
-  primaryPlate: {
-    backgroundColor: theme.primary,
-  },
-  primaryPressed: {
-    backgroundColor: theme.primaryPressed,
-  },
-  outlineWords: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-    fontWeight: LABEL_WEIGHT,
-  },
-  primaryWords: {
-    color: theme.primaryForeground,
-    fontSize: theme.labelSize,
-    fontWeight: LABEL_WEIGHT,
-  },
-  disabled: {
-    opacity: theme.disabledOpacity,
-  },
-})
-
 type ActionWordsLook =
   | (typeof looks)['outlineWords']
   | (typeof looks)['primaryWords']
-
-// Count steps from the element tree so progress knows the total before paint.
-function isStampableElement(
-  node: ReactNode,
-): node is ReactElement<{ children?: ReactNode }> {
-  return isValidElement(node)
-}
 
 function wrapStep(nextIndex: number, node: ReactNode): StampPass {
   const stepIndex = nextIndex
@@ -297,325 +154,6 @@ function wrapStep(nextIndex: number, node: ReactNode): StampPass {
   }
 }
 
-function stampElementChildren(
-  node: ReactElement<{ children?: ReactNode }>,
-  nextIndex: number,
-): StampPass {
-  const nested = node.props.children
-  const isNestedMissing = nested == null
-
-  if (isNestedMissing) {
-    return {
-      nextIndex,
-      stamped: node,
-    }
-  }
-
-  const stampedNested = stampNodes(nested, nextIndex)
-  const stamped = cloneElement(node, {}, stampedNested.stamped)
-
-  return {
-    nextIndex: stampedNested.nextIndex,
-    stamped,
-  }
-}
-
-function stampElement(
-  node: ReactElement<{ children?: ReactNode }>,
-  nextIndex: number,
-): StampPass {
-  const isStep = node.type == QuestionnaireItem
-
-  if (isStep) {
-    return wrapStep(nextIndex, node)
-  }
-
-  return stampElementChildren(node, nextIndex)
-}
-
-function stampNode(node: ReactNode, nextIndex: number): StampPass {
-  if (isStampableElement(node)) {
-    return stampElement(node, nextIndex)
-  }
-
-  return {
-    nextIndex,
-    stamped: node,
-  }
-}
-
-function readStampedChildren(stampedList: ReactNode[]): ReactNode {
-  const isEmpty = stampedList.length == 0
-
-  if (isEmpty) {
-    return null
-  }
-
-  const isSingle = stampedList.length == 1
-
-  if (isSingle) {
-    const onlyChild = stampedList[0]
-    const isOnlyChildMissing = onlyChild == null
-
-    if (isOnlyChildMissing) {
-      return null
-    }
-
-    return onlyChild
-  }
-
-  return stampedList
-}
-
-function stampNodes(nodes: ReactNode, startIndex: number): StampPass {
-  const childList = Children.toArray(nodes)
-  const stampedList: ReactNode[] = []
-  let nextIndex = startIndex
-
-  for (const child of childList) {
-    const stampedChild = stampNode(child, nextIndex)
-
-    stampedList.push(stampedChild.stamped)
-    nextIndex = stampedChild.nextIndex
-  }
-
-  return {
-    nextIndex,
-    stamped: readStampedChildren(stampedList),
-  }
-}
-
-function stampSteps(children: ReactNode): StampPass {
-  return stampNodes(children, 0)
-}
-
-function readStoredAnswer(
-  answers: StepAnswers,
-  answeredStep: number,
-): string | null {
-  const stored = answers[answeredStep]
-  const isMissing = stored == null
-
-  if (isMissing) {
-    return null
-  }
-
-  return stored
-}
-
-function readIsLastStep(stepIndex: number, stepCount: number): boolean {
-  const isThereNoStep = stepCount == 0
-
-  if (isThereNoStep) {
-    return false
-  }
-
-  const lastIndex = stepCount - 1
-
-  return stepIndex == lastIndex
-}
-
-// {current} and {count} in the preview copy become the step numbers.
-function fillProgressPattern(
-  pattern: string,
-  stepIndex: number,
-  stepCount: number,
-): string {
-  const shownStep = stepIndex + 1
-  const withCurrent = pattern.replaceAll('{current}', String(shownStep))
-
-  return withCurrent.replaceAll('{count}', String(stepCount))
-}
-
-function readCountedSteps(stepIndex: number, stepCount: number): string {
-  const shownStep = stepIndex + 1
-
-  return `${shownStep} / ${stepCount}`
-}
-
-function readProgressText(
-  pattern: ReactNode,
-  stepIndex: number,
-  stepCount: number,
-): ReactNode {
-  const isPatternMissing = pattern == null
-
-  if (isPatternMissing) {
-    return readCountedSteps(stepIndex, stepCount)
-  }
-
-  const isPatternText = typeof pattern == 'string'
-
-  if (isPatternText) {
-    return fillProgressPattern(pattern, stepIndex, stepCount)
-  }
-
-  return pattern
-}
-
-function callPress(onPress: (() => void) | undefined) {
-  const isThereNoPress = onPress == null
-
-  if (isThereNoPress) {
-    return
-  }
-
-  onPress()
-}
-
-function createHiddenOpacity() {
-  return new Animated.Value(0)
-}
-
-function createStepSlide() {
-  return new Animated.Value(STEP_SLIDE_DISTANCE)
-}
-
-function canUseNativeDriver(): boolean {
-  const isWeb = Platform.OS == 'web'
-
-  if (isWeb) {
-    return false
-  }
-
-  return true
-}
-
-function playStepEntrance(opacity: Animated.Value, slide: Animated.Value) {
-  const isNativeDriver = canUseNativeDriver()
-
-  const fade = Animated.timing(opacity, {
-    toValue: 1,
-    duration: ENTRANCE_MILLISECONDS,
-    useNativeDriver: isNativeDriver,
-  })
-
-  const rise = Animated.timing(slide, {
-    toValue: 0,
-    duration: ENTRANCE_MILLISECONDS,
-    useNativeDriver: isNativeDriver,
-  })
-
-  const entrance = Animated.parallel([fade, rise])
-
-  entrance.start()
-}
-
-function readChosenFill(isChosen: boolean): number {
-  const isAccent = isChosen
-
-  if (isAccent) {
-    return 1
-  }
-
-  return 0
-}
-
-function createChosenFill(startChosen: boolean) {
-  const startFill = readChosenFill(startChosen)
-
-  return new Animated.Value(startFill)
-}
-
-function fadeChosenFill(fill: Animated.Value, isChosen: boolean) {
-  const fillTarget = readChosenFill(isChosen)
-
-  const fade = Animated.timing(fill, {
-    toValue: fillTarget,
-    duration: ENTRANCE_MILLISECONDS,
-    useNativeDriver: canUseNativeDriver(),
-  })
-
-  fade.start()
-}
-
-function pickOutlinePressLook(plate: OutlinePress): StyleProp<ViewStyle> {
-  const isBlocked = plate.isDisabled
-
-  if (isBlocked) {
-    return [looks.action, looks.outlinePlate, looks.disabled, plate.style]
-  }
-
-  const isPressed = plate.isPressed
-
-  if (isPressed) {
-    return [looks.action, looks.outlinePressed, plate.style]
-  }
-
-  return [looks.action, looks.outlinePlate, plate.style]
-}
-
-function pickPrimaryPressLook(
-  isPressed: boolean,
-  style: StyleProp<ViewStyle> | undefined,
-): StyleProp<ViewStyle> {
-  const isPlatePressed = isPressed
-
-  if (isPlatePressed) {
-    return [looks.action, looks.primaryPressed, style]
-  }
-
-  return [looks.action, looks.primaryPlate, style]
-}
-
-function pickActionWordsLook(tone: ActionTone): ActionWordsLook {
-  switch (tone) {
-    case 'outline':
-      return looks.outlineWords
-
-    case 'primary':
-      return looks.primaryWords
-  }
-}
-
-function includeTyped(
-  writing: QuestionnaireWriting,
-  typed: string | undefined,
-): QuestionnaireWriting {
-  const isTypedMissing = typed == null
-
-  if (isTypedMissing) {
-    return writing
-  }
-
-  return {
-    ...writing,
-    value: typed,
-  }
-}
-
-function includeChange(
-  writing: QuestionnaireWriting,
-  onChangeText: ((typed: string) => void) | undefined,
-): QuestionnaireWriting {
-  const isChangeMissing = onChangeText == null
-
-  if (isChangeMissing) {
-    return writing
-  }
-
-  return {
-    ...writing,
-    onChangeText,
-  }
-}
-
-function includePlaceholder(
-  writing: QuestionnaireWriting,
-  placeholder: string | undefined,
-): QuestionnaireWriting {
-  const isPlaceholderMissing = placeholder == null
-
-  if (isPlaceholderMissing) {
-    return writing
-  }
-
-  return {
-    ...writing,
-    placeholder,
-  }
-}
-
 function showChoiceChild(child: ReactNode) {
   const isWords = typeof child == 'string'
 
@@ -624,30 +162,6 @@ function showChoiceChild(child: ReactNode) {
   }
 
   return child
-}
-
-function useQuestionnaireShare(): QuestionnaireShare {
-  const shared = useContext(QuestionnaireShareSlot)
-  const isMissingShare = shared == null
-
-  if (isMissingShare) {
-    throw new Error('Questionnaire parts must sit inside Questionnaire')
-  }
-
-  return shared
-}
-
-function useStepIndex(): number {
-  const stepIndex = useContext(QuestionnaireStepSlot)
-  const isMissingStep = stepIndex == null
-
-  if (isMissingStep) {
-    throw new Error(
-      'Questionnaire step parts must sit inside QuestionnaireItem',
-    )
-  }
-
-  return stepIndex
 }
 
 function ChoiceMark({ isChosen }: ChoiceMarkProps) {
@@ -1038,3 +552,489 @@ export function QuestionnaireSubmit({
     </ActionButton>
   )
 }
+const HAIRLINE_WIDTH = 1
+const LABEL_WEIGHT = '500' as const
+const TITLE_WEIGHT = '600' as const
+
+const looks = StyleSheet.create({
+  root: {
+    flexDirection: 'column',
+    gap: theme.dialogGap,
+    width: '100%',
+  },
+  progress: {
+    color: theme.mutedForeground,
+    fontSize: theme.labelSize,
+    fontWeight: LABEL_WEIGHT,
+  },
+  step: {
+    flexDirection: 'column',
+    gap: theme.dialogGap,
+  },
+  title: {
+    color: theme.foreground,
+    fontSize: theme.titleSize,
+    fontWeight: TITLE_WEIGHT,
+  },
+  description: {
+    color: theme.mutedForeground,
+    fontSize: theme.labelSize,
+  },
+  choices: {
+    flexDirection: 'column',
+    gap: theme.actionGap,
+  },
+  choice: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: theme.actionGap,
+    minHeight: theme.controlHeight,
+    paddingVertical: theme.actionGap,
+    paddingHorizontal: theme.fieldPaddingHorizontal,
+    borderWidth: HAIRLINE_WIDTH,
+    borderColor: theme.border,
+    borderRadius: theme.radiusMedium,
+    overflow: 'hidden',
+    backgroundColor: theme.transparent,
+  },
+  choiceFill: {
+    position: 'absolute',
+    top: 0,
+    right: 0,
+    bottom: 0,
+    left: 0,
+    backgroundColor: theme.accent,
+    borderRadius: theme.radiusMedium,
+  },
+  markSlot: {
+    width: theme.switchThumb,
+    height: theme.switchThumb,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  choiceWords: {
+    flexGrow: 1,
+    flexShrink: 1,
+    gap: theme.captionGap,
+  },
+  choiceLabel: {
+    color: theme.foreground,
+    fontSize: theme.labelSize,
+    fontWeight: LABEL_WEIGHT,
+  },
+  choiceDetail: {
+    color: theme.mutedForeground,
+    fontSize: theme.labelSize,
+  },
+  field: {
+    width: '100%',
+    height: theme.controlHeight,
+    paddingHorizontal: theme.fieldPaddingHorizontal,
+    borderWidth: HAIRLINE_WIDTH,
+    borderColor: theme.input,
+    borderRadius: theme.radiusMedium,
+    backgroundColor: theme.background,
+    color: theme.foreground,
+    fontSize: theme.labelSize,
+  },
+  error: {
+    color: theme.destructive,
+    fontSize: theme.labelSize,
+  },
+  actions: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    width: '100%',
+  },
+  action: {
+    height: theme.controlHeight,
+    paddingHorizontal: theme.buttonPaddingHorizontal,
+    borderRadius: theme.radiusMedium,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  outlinePlate: {
+    backgroundColor: theme.background,
+    borderWidth: HAIRLINE_WIDTH,
+    borderColor: theme.border,
+  },
+  outlinePressed: {
+    backgroundColor: theme.accent,
+  },
+  primaryPlate: {
+    backgroundColor: theme.primary,
+  },
+  primaryPressed: {
+    backgroundColor: theme.primaryPressed,
+  },
+  outlineWords: {
+    color: theme.foreground,
+    fontSize: theme.labelSize,
+    fontWeight: LABEL_WEIGHT,
+  },
+  primaryWords: {
+    color: theme.primaryForeground,
+    fontSize: theme.labelSize,
+    fontWeight: LABEL_WEIGHT,
+  },
+  disabled: {
+    opacity: theme.disabledOpacity,
+  },
+})
+
+// Count steps from the element tree so progress knows the total before paint.
+function isStampableElement(
+  node: ReactNode,
+): node is ReactElement<{ children?: ReactNode }> {
+  return isValidElement(node)
+}
+
+function stampElementChildren(
+  node: ReactElement<{ children?: ReactNode }>,
+  nextIndex: number,
+): StampPass {
+  const nested = node.props.children
+  const isNestedMissing = nested == null
+
+  if (isNestedMissing) {
+    return {
+      nextIndex,
+      stamped: node,
+    }
+  }
+
+  const stampedNested = stampNodes(nested, nextIndex)
+  const stamped = cloneElement(node, {}, stampedNested.stamped)
+
+  return {
+    nextIndex: stampedNested.nextIndex,
+    stamped,
+  }
+}
+
+function stampElement(
+  node: ReactElement<{ children?: ReactNode }>,
+  nextIndex: number,
+): StampPass {
+  const isStep = node.type == QuestionnaireItem
+
+  if (isStep) {
+    return wrapStep(nextIndex, node)
+  }
+
+  return stampElementChildren(node, nextIndex)
+}
+
+function stampNode(node: ReactNode, nextIndex: number): StampPass {
+  if (isStampableElement(node)) {
+    return stampElement(node, nextIndex)
+  }
+
+  return {
+    nextIndex,
+    stamped: node,
+  }
+}
+
+function readStampedChildren(stampedList: ReactNode[]): ReactNode {
+  const isEmpty = stampedList.length == 0
+
+  if (isEmpty) {
+    return null
+  }
+
+  const isSingle = stampedList.length == 1
+
+  if (isSingle) {
+    const onlyChild = stampedList[0]
+    const isOnlyChildMissing = onlyChild == null
+
+    if (isOnlyChildMissing) {
+      return null
+    }
+
+    return onlyChild
+  }
+
+  return stampedList
+}
+
+function stampNodes(nodes: ReactNode, startIndex: number): StampPass {
+  const childList = Children.toArray(nodes)
+  const stampedList: ReactNode[] = []
+  let nextIndex = startIndex
+
+  for (const child of childList) {
+    const stampedChild = stampNode(child, nextIndex)
+
+    stampedList.push(stampedChild.stamped)
+    nextIndex = stampedChild.nextIndex
+  }
+
+  return {
+    nextIndex,
+    stamped: readStampedChildren(stampedList),
+  }
+}
+
+function stampSteps(children: ReactNode): StampPass {
+  return stampNodes(children, 0)
+}
+
+function readStoredAnswer(
+  answers: StepAnswers,
+  answeredStep: number,
+): string | null {
+  const stored = answers[answeredStep]
+  const isMissing = stored == null
+
+  if (isMissing) {
+    return null
+  }
+
+  return stored
+}
+
+function readIsLastStep(stepIndex: number, stepCount: number): boolean {
+  const isThereNoStep = stepCount == 0
+
+  if (isThereNoStep) {
+    return false
+  }
+
+  const lastIndex = stepCount - 1
+
+  return stepIndex == lastIndex
+}
+
+// {current} and {count} in the preview copy become the step numbers.
+function fillProgressPattern(
+  pattern: string,
+  stepIndex: number,
+  stepCount: number,
+): string {
+  const shownStep = stepIndex + 1
+  const withCurrent = pattern.replaceAll('{current}', String(shownStep))
+
+  return withCurrent.replaceAll('{count}', String(stepCount))
+}
+
+function readCountedSteps(stepIndex: number, stepCount: number): string {
+  const shownStep = stepIndex + 1
+
+  return `${shownStep} / ${stepCount}`
+}
+
+function readProgressText(
+  pattern: ReactNode,
+  stepIndex: number,
+  stepCount: number,
+): ReactNode {
+  const isPatternMissing = pattern == null
+
+  if (isPatternMissing) {
+    return readCountedSteps(stepIndex, stepCount)
+  }
+
+  const isPatternText = typeof pattern == 'string'
+
+  if (isPatternText) {
+    return fillProgressPattern(pattern, stepIndex, stepCount)
+  }
+
+  return pattern
+}
+
+function callPress(onPress: (() => void) | undefined) {
+  const isThereNoPress = onPress == null
+
+  if (isThereNoPress) {
+    return
+  }
+
+  onPress()
+}
+
+function createHiddenOpacity() {
+  return new Animated.Value(0)
+}
+
+function createStepSlide() {
+  return new Animated.Value(STEP_SLIDE_DISTANCE)
+}
+
+function canUseNativeDriver(): boolean {
+  const isWeb = Platform.OS == 'web'
+
+  if (isWeb) {
+    return false
+  }
+
+  return true
+}
+
+function playStepEntrance(opacity: Animated.Value, slide: Animated.Value) {
+  const isNativeDriver = canUseNativeDriver()
+
+  const fade = Animated.timing(opacity, {
+    toValue: 1,
+    duration: ENTRANCE_MILLISECONDS,
+    useNativeDriver: isNativeDriver,
+  })
+
+  const rise = Animated.timing(slide, {
+    toValue: 0,
+    duration: ENTRANCE_MILLISECONDS,
+    useNativeDriver: isNativeDriver,
+  })
+
+  const entrance = Animated.parallel([fade, rise])
+
+  entrance.start()
+}
+
+function readChosenFill(isChosen: boolean): number {
+  const isAccent = isChosen
+
+  if (isAccent) {
+    return 1
+  }
+
+  return 0
+}
+
+function createChosenFill(startChosen: boolean) {
+  const startFill = readChosenFill(startChosen)
+
+  return new Animated.Value(startFill)
+}
+
+function fadeChosenFill(fill: Animated.Value, isChosen: boolean) {
+  const fillTarget = readChosenFill(isChosen)
+
+  const fade = Animated.timing(fill, {
+    toValue: fillTarget,
+    duration: ENTRANCE_MILLISECONDS,
+    useNativeDriver: canUseNativeDriver(),
+  })
+
+  fade.start()
+}
+
+function pickOutlinePressLook(plate: OutlinePress): StyleProp<ViewStyle> {
+  const isBlocked = plate.isDisabled
+
+  if (isBlocked) {
+    return [looks.action, looks.outlinePlate, looks.disabled, plate.style]
+  }
+
+  const isPressed = plate.isPressed
+
+  if (isPressed) {
+    return [looks.action, looks.outlinePressed, plate.style]
+  }
+
+  return [looks.action, looks.outlinePlate, plate.style]
+}
+
+function pickPrimaryPressLook(
+  isPressed: boolean,
+  style: StyleProp<ViewStyle> | undefined,
+): StyleProp<ViewStyle> {
+  const isPlatePressed = isPressed
+
+  if (isPlatePressed) {
+    return [looks.action, looks.primaryPressed, style]
+  }
+
+  return [looks.action, looks.primaryPlate, style]
+}
+
+function pickActionWordsLook(tone: ActionTone): ActionWordsLook {
+  switch (tone) {
+    case 'outline':
+      return looks.outlineWords
+
+    case 'primary':
+      return looks.primaryWords
+  }
+}
+
+function includeTyped(
+  writing: QuestionnaireWriting,
+  typed: string | undefined,
+): QuestionnaireWriting {
+  const isTypedMissing = typed == null
+
+  if (isTypedMissing) {
+    return writing
+  }
+
+  return {
+    ...writing,
+    value: typed,
+  }
+}
+
+function includeChange(
+  writing: QuestionnaireWriting,
+  onChangeText: ((typed: string) => void) | undefined,
+): QuestionnaireWriting {
+  const isChangeMissing = onChangeText == null
+
+  if (isChangeMissing) {
+    return writing
+  }
+
+  return {
+    ...writing,
+    onChangeText,
+  }
+}
+
+function includePlaceholder(
+  writing: QuestionnaireWriting,
+  placeholder: string | undefined,
+): QuestionnaireWriting {
+  const isPlaceholderMissing = placeholder == null
+
+  if (isPlaceholderMissing) {
+    return writing
+  }
+
+  return {
+    ...writing,
+    placeholder,
+  }
+}
+
+function useQuestionnaireShare(): QuestionnaireShare {
+  const shared = useContext(QuestionnaireShareSlot)
+  const isMissingShare = shared == null
+
+  if (isMissingShare) {
+    throw new Error('Questionnaire parts must sit inside Questionnaire')
+  }
+
+  return shared
+}
+
+function useStepIndex(): number {
+  const stepIndex = useContext(QuestionnaireStepSlot)
+  const isMissingStep = stepIndex == null
+
+  if (isMissingStep) {
+    throw new Error(
+      'Questionnaire step parts must sit inside QuestionnaireItem',
+    )
+  }
+
+  return stepIndex
+}
+
+const ENTRANCE_MILLISECONDS = 200
+const STEP_SLIDE_DISTANCE = 8
+
+const QuestionnaireShareSlot = createContext<QuestionnaireShare | null>(null)
+const QuestionnaireStepSlot = createContext<number | null>(null)

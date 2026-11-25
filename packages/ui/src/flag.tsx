@@ -17,6 +17,41 @@ interface FlagBox {
   height: number
 }
 
+interface FlagProps {
+  code: string
+  shape?: FlagShape
+  size?: FlagSize
+  width?: number
+  height?: number
+  entrance?: EntrancePreset
+}
+
+export function Flag({
+  code,
+  shape = 'rectangle',
+  size = 'm',
+  width,
+  height,
+  entrance = 'rise',
+}: FlagProps) {
+  const artwork = readFlagArtwork(code, shape)
+  const isMissing = artwork == null
+
+  if (isMissing) {
+    return null
+  }
+
+  const box = readFlagBox(shape, size)
+  const drawnWidth = width ?? box.width
+  const drawnHeight = height ?? box.height
+
+  return (
+    <Entrance preset={entrance}>
+      <SvgXml height={drawnHeight} width={drawnWidth} xml={artwork} />
+    </Entrance>
+  )
+}
+
 function readFlagShortSide(size: FlagSize): number {
   switch (size) {
     case 's':
@@ -60,41 +95,6 @@ export function readFlagArtwork(code: string, shape: FlagShape): string | null {
 
 export function listFlagCodes(): readonly string[] {
   return Object.keys(flagArtwork)
-}
-
-interface FlagProps {
-  code: string
-  shape?: FlagShape
-  size?: FlagSize
-  width?: number
-  height?: number
-  entrance?: EntrancePreset
-}
-
-export function Flag({
-  code,
-  shape = 'rectangle',
-  size = 'm',
-  width,
-  height,
-  entrance = 'rise',
-}: FlagProps) {
-  const artwork = readFlagArtwork(code, shape)
-  const isMissing = artwork == null
-
-  if (isMissing) {
-    return null
-  }
-
-  const box = readFlagBox(shape, size)
-  const drawnWidth = width ?? box.width
-  const drawnHeight = height ?? box.height
-
-  return (
-    <Entrance preset={entrance}>
-      <SvgXml height={drawnHeight} width={drawnWidth} xml={artwork} />
-    </Entrance>
-  )
 }
 
 const flagArtwork: Readonly<Record<string, FlagShapes>> = {

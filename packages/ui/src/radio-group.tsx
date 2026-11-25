@@ -11,24 +11,6 @@ import {
 import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
-export function isRadioSelected(
-  groupValue: string | null,
-  itemValue: string,
-): boolean {
-  const isNothingSelected = groupValue == null
-
-  if (isNothingSelected) {
-    return false
-  }
-
-  return groupValue == itemValue
-}
-
-// The selected mark is half the ring, matching the shadcn size-2 dot.
-const circleBorderWidth = 1
-const circleRadius = theme.switchThumb / 2
-const selectedDotRadius = circleRadius / 2
-
 export type RadioGroupOrientation = 'vertical' | 'horizontal'
 
 interface RadioGroupSelection {
@@ -37,95 +19,32 @@ interface RadioGroupSelection {
   selectedChoice: string | null
 }
 
-const RadioGroupSelectionSlot = createContext<RadioGroupSelection | null>(null)
-
-const looks = StyleSheet.create({
-  group: {
-    gap: theme.dialogGap,
-  },
-  column: {
-    flexDirection: 'column',
-    alignItems: 'flex-start',
-  },
-  row: {
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
-  choice: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: theme.actionGap,
-  },
-  circle: {
-    width: theme.switchThumb,
-    height: theme.switchThumb,
-    flexShrink: 0,
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderWidth: circleBorderWidth,
-    borderColor: theme.border,
-    borderRadius: circleRadius,
-    backgroundColor: theme.transparent,
-  },
-  dot: {
-    width: circleRadius,
-    height: circleRadius,
-    borderRadius: selectedDotRadius,
-    backgroundColor: theme.primary,
-  },
-  blocked: {
-    opacity: theme.disabledOpacity,
-  },
-  words: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-    fontWeight: '500',
-  },
-})
-
 type RadioGroupDirection = (typeof looks)['column'] | (typeof looks)['row']
-
-function pickGroupDirection(
-  orientation: RadioGroupOrientation,
-): RadioGroupDirection {
-  switch (orientation) {
-    case 'vertical':
-      return looks.column
-
-    case 'horizontal':
-      return looks.row
-  }
-}
-
-function missingRadioGroup(): never {
-  throw new Error('RadioGroupItem must sit inside RadioGroup')
-}
-
-function readIsChoiceBlocked(
-  isGroupDisabled: boolean,
-  isChoiceDisabled: boolean,
-) {
-  const isBlockedByGroup = isGroupDisabled
-
-  if (isBlockedByGroup) {
-    return true
-  }
-
-  return isChoiceDisabled
-}
-
-function pickChoiceLook(isChoiceBlocked: boolean) {
-  const isLookBlocked = isChoiceBlocked
-
-  if (isLookBlocked) {
-    return looks.blocked
-  }
-
-  return null
-}
 
 interface ChoiceDotProps {
   isSelected: boolean
+}
+
+interface ChoiceWordsProps {
+  children: ReactNode
+}
+
+interface RadioGroupProps {
+  value?: string
+  defaultValue?: string
+  onValueChange?: (selected: string) => void
+  disabled?: boolean
+  orientation?: RadioGroupOrientation
+  children: ReactNode
+  style?: StyleProp<ViewStyle>
+  entrance?: EntrancePreset
+}
+
+interface RadioGroupItemProps {
+  value: string
+  disabled?: boolean
+  children: ReactNode
+  style?: StyleProp<ViewStyle>
 }
 
 function ChoiceDot({ isSelected }: ChoiceDotProps) {
@@ -138,10 +57,6 @@ function ChoiceDot({ isSelected }: ChoiceDotProps) {
   return <View style={looks.dot} />
 }
 
-interface ChoiceWordsProps {
-  children: ReactNode
-}
-
 function ChoiceWords({ children }: ChoiceWordsProps) {
   const isWords = typeof children == 'string'
 
@@ -150,17 +65,6 @@ function ChoiceWords({ children }: ChoiceWordsProps) {
   }
 
   return children
-}
-
-interface RadioGroupProps {
-  value?: string
-  defaultValue?: string
-  onValueChange?: (selected: string) => void
-  disabled?: boolean
-  orientation?: RadioGroupOrientation
-  children: ReactNode
-  style?: StyleProp<ViewStyle>
-  entrance?: EntrancePreset
 }
 
 export function RadioGroup({
@@ -214,13 +118,6 @@ export function RadioGroup({
   )
 }
 
-interface RadioGroupItemProps {
-  value: string
-  disabled?: boolean
-  children: ReactNode
-  style?: StyleProp<ViewStyle>
-}
-
 export function RadioGroupItem({
   value: choice,
   disabled = false,
@@ -264,3 +161,106 @@ export function RadioGroupItem({
     </Pressable>
   )
 }
+
+// The selected mark is half the ring, matching the shadcn size-2 dot.
+const circleBorderWidth = 1
+const circleRadius = theme.switchThumb / 2
+const selectedDotRadius = circleRadius / 2
+
+const looks = StyleSheet.create({
+  group: {
+    gap: theme.dialogGap,
+  },
+  column: {
+    flexDirection: 'column',
+    alignItems: 'flex-start',
+  },
+  row: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  choice: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: theme.actionGap,
+  },
+  circle: {
+    width: theme.switchThumb,
+    height: theme.switchThumb,
+    flexShrink: 0,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderWidth: circleBorderWidth,
+    borderColor: theme.border,
+    borderRadius: circleRadius,
+    backgroundColor: theme.transparent,
+  },
+  dot: {
+    width: circleRadius,
+    height: circleRadius,
+    borderRadius: selectedDotRadius,
+    backgroundColor: theme.primary,
+  },
+  blocked: {
+    opacity: theme.disabledOpacity,
+  },
+  words: {
+    color: theme.foreground,
+    fontSize: theme.labelSize,
+    fontWeight: '500',
+  },
+})
+
+export function isRadioSelected(
+  groupValue: string | null,
+  itemValue: string,
+): boolean {
+  const isNothingSelected = groupValue == null
+
+  if (isNothingSelected) {
+    return false
+  }
+
+  return groupValue == itemValue
+}
+
+function pickGroupDirection(
+  orientation: RadioGroupOrientation,
+): RadioGroupDirection {
+  switch (orientation) {
+    case 'vertical':
+      return looks.column
+
+    case 'horizontal':
+      return looks.row
+  }
+}
+
+function missingRadioGroup(): never {
+  throw new Error('RadioGroupItem must sit inside RadioGroup')
+}
+
+function readIsChoiceBlocked(
+  isGroupDisabled: boolean,
+  isChoiceDisabled: boolean,
+) {
+  const isBlockedByGroup = isGroupDisabled
+
+  if (isBlockedByGroup) {
+    return true
+  }
+
+  return isChoiceDisabled
+}
+
+function pickChoiceLook(isChoiceBlocked: boolean) {
+  const isLookBlocked = isChoiceBlocked
+
+  if (isLookBlocked) {
+    return looks.blocked
+  }
+
+  return null
+}
+
+const RadioGroupSelectionSlot = createContext<RadioGroupSelection | null>(null)

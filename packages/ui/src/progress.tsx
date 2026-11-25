@@ -11,62 +11,6 @@ import {
 import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
-const EMPTY_PROGRESS = 0
-const FULL_PROGRESS = 100
-
-export function clampProgress(value: number | null): number {
-  const isMissing = value == null
-
-  if (isMissing) {
-    return EMPTY_PROGRESS
-  }
-
-  const isBelowEmpty = value < EMPTY_PROGRESS
-
-  if (isBelowEmpty) {
-    return EMPTY_PROGRESS
-  }
-
-  const isAboveFull = value > FULL_PROGRESS
-
-  if (isAboveFull) {
-    return FULL_PROGRESS
-  }
-
-  return value
-}
-
-export function readFillShift(
-  trackWidth: number,
-  clampedProgress: number,
-): number {
-  const remaining = FULL_PROGRESS - clampedProgress
-  const isFull = remaining == 0
-
-  if (isFull) {
-    return 0
-  }
-
-  return (-trackWidth * remaining) / FULL_PROGRESS
-}
-
-const TRACK_HEIGHT = 8
-
-const looks = StyleSheet.create({
-  track: {
-    width: '100%',
-    height: TRACK_HEIGHT,
-    overflow: 'hidden',
-    borderRadius: theme.radiusMedium,
-    backgroundColor: theme.secondary,
-  },
-  fill: {
-    width: '100%',
-    height: TRACK_HEIGHT,
-    backgroundColor: theme.primary,
-  },
-})
-
 interface ProgressProps {
   value: number | null
   style?: StyleProp<ViewStyle>
@@ -145,3 +89,59 @@ export function Progress({ value, style, entrance = 'rise' }: ProgressProps) {
     </Entrance>
   )
 }
+
+const TRACK_HEIGHT = 8
+
+const looks = StyleSheet.create({
+  track: {
+    width: '100%',
+    height: TRACK_HEIGHT,
+    overflow: 'hidden',
+    borderRadius: theme.radiusMedium,
+    backgroundColor: theme.secondary,
+  },
+  fill: {
+    width: '100%',
+    height: TRACK_HEIGHT,
+    backgroundColor: theme.primary,
+  },
+})
+
+export function clampProgress(value: number | null): number {
+  const isMissing = value == null
+
+  if (isMissing) {
+    return EMPTY_PROGRESS
+  }
+
+  const isBelowEmpty = value < EMPTY_PROGRESS
+
+  if (isBelowEmpty) {
+    return EMPTY_PROGRESS
+  }
+
+  const isAboveFull = value > FULL_PROGRESS
+
+  if (isAboveFull) {
+    return FULL_PROGRESS
+  }
+
+  return value
+}
+
+export function readFillShift(
+  trackWidth: number,
+  clampedProgress: number,
+): number {
+  const remaining = FULL_PROGRESS - clampedProgress
+  const isFull = remaining == 0
+
+  if (isFull) {
+    return 0
+  }
+
+  return (-trackWidth * remaining) / FULL_PROGRESS
+}
+
+const EMPTY_PROGRESS = 0
+const FULL_PROGRESS = 100

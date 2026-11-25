@@ -13,10 +13,6 @@ import { Tabs, TabsList, TabsTrigger } from './tabs'
 import { TextField } from './text-field'
 import { theme } from './theme'
 
-const copyFlex = 1
-const headerRuleWidth = 1
-const searchFieldWidth = 220
-
 export type SectionHeaderLayout =
   | 'buttons'
   | 'search'
@@ -62,6 +58,154 @@ interface HeaderActions {
   search: SectionHeaderSearch | null
   typedSearch: string
 }
+
+function showActionButton(action: SectionHeaderAction) {
+  const onPress = action.onPress
+
+  const isMissingPress = onPress == null
+
+  if (isMissingPress) {
+    return (
+      <Button
+        key={action.id}
+        label={action.label}
+        size="small"
+        variant={action.variant}
+      />
+    )
+  }
+
+  return (
+    <Button
+      key={action.id}
+      label={action.label}
+      onPress={onPress}
+      size="small"
+      variant={action.variant}
+    />
+  )
+}
+
+function showSearchField(headerActions: HeaderActions) {
+  const search = headerActions.search
+  const isSearchMissing = search == null
+
+  if (isSearchMissing) {
+    throw new Error('A search section header needs a search field')
+  }
+
+  return (
+    <View style={looks.search}>
+      <TextField
+        label={search.label}
+        onType={headerActions.rememberTypedSearch}
+        placeholder={search.placeholder}
+        typedText={headerActions.typedSearch}
+      />
+    </View>
+  )
+}
+
+function showTab(tab: SectionHeaderTab) {
+  return (
+    <TabsTrigger key={tab.id} value={tab.id}>
+      {tab.label}
+    </TabsTrigger>
+  )
+}
+
+function showTabRow(tabs: readonly SectionHeaderTab[]) {
+  const firstTab = tabs[0]
+
+  const isFirstTabMissing = firstTab == null
+
+  if (isFirstTabMissing) {
+    throw new Error('A tabbed section header needs a tab')
+  }
+
+  return (
+    <Tabs defaultValue={firstTab.id}>
+      <TabsList variant="line">{tabs.map(showTab)}</TabsList>
+    </Tabs>
+  )
+}
+
+function showRequiredMark(
+  layout: SectionHeaderLayout,
+  requiredMark: string | null,
+) {
+  const isLabel = isLabelLayout(layout)
+
+  const isNotLabel = isLabel == false
+
+  if (isNotLabel) {
+    return null
+  }
+
+  const isMarkMissing = requiredMark == null
+
+  if (isMarkMissing) {
+    throw new Error('A label section header needs a required mark')
+  }
+
+  return <Text style={looks.requiredMark}>{requiredMark}</Text>
+}
+
+export function SectionHeader({
+  actions,
+  layout,
+  requiredMark,
+  search,
+  style,
+  supporting,
+  tabs,
+  title,
+  entrance = 'rise',
+}: SectionHeaderProps) {
+  const [typedSearch, setTypedSearch] = useState('')
+
+  function rememberTypedSearch(typedText: string) {
+    setTypedSearch(typedText)
+  }
+
+  const titleLook = pickTitleLook(layout)
+  const shownMark = showRequiredMark(layout, requiredMark)
+  const shownActions = showActions({
+    actions,
+    layout,
+    rememberTypedSearch,
+    search,
+    typedSearch,
+  })
+  const tabRow = readTabRow(layout, tabs)
+
+  return (
+    <Entrance preset={entrance} style={looks.fill}>
+      <View style={[looks.header, style]}>
+        <View style={looks.group}>
+          <View style={looks.copyBlock}>
+            <View style={looks.titleRow}>
+              <Text accessibilityRole="header" style={titleLook}>
+                {title}
+              </Text>
+              {shownMark}
+            </View>
+
+            <Text style={looks.supporting}>{supporting}</Text>
+          </View>
+
+          <View style={looks.actions}>{shownActions}</View>
+        </View>
+
+        {tabRow}
+      </View>
+    </Entrance>
+  )
+}
+
+const copyFlex = 1
+const headerRuleWidth = 1
+const searchFieldWidth = 220
 
 const looks = StyleSheet.create({
   fill: {
@@ -182,53 +326,6 @@ function pickTitleLook(layout: SectionHeaderLayout) {
   }
 }
 
-function showActionButton(action: SectionHeaderAction) {
-  const onPress = action.onPress
-
-  const isMissingPress = onPress == null
-
-  if (isMissingPress) {
-    return (
-      <Button
-        key={action.id}
-        label={action.label}
-        size="small"
-        variant={action.variant}
-      />
-    )
-  }
-
-  return (
-    <Button
-      key={action.id}
-      label={action.label}
-      onPress={onPress}
-      size="small"
-      variant={action.variant}
-    />
-  )
-}
-
-function showSearchField(headerActions: HeaderActions) {
-  const search = headerActions.search
-  const isSearchMissing = search == null
-
-  if (isSearchMissing) {
-    throw new Error('A search section header needs a search field')
-  }
-
-  return (
-    <View style={looks.search}>
-      <TextField
-        label={search.label}
-        onType={headerActions.rememberTypedSearch}
-        placeholder={search.placeholder}
-        typedText={headerActions.typedSearch}
-      />
-    </View>
-  )
-}
-
 function showActions(headerActions: HeaderActions): ReactNode {
   const isSearch = isSearchLayout(headerActions.layout)
 
@@ -237,30 +334,6 @@ function showActions(headerActions: HeaderActions): ReactNode {
   }
 
   return headerActions.actions.map(showActionButton)
-}
-
-function showTab(tab: SectionHeaderTab) {
-  return (
-    <TabsTrigger key={tab.id} value={tab.id}>
-      {tab.label}
-    </TabsTrigger>
-  )
-}
-
-function showTabRow(tabs: readonly SectionHeaderTab[]) {
-  const firstTab = tabs[0]
-
-  const isFirstTabMissing = firstTab == null
-
-  if (isFirstTabMissing) {
-    throw new Error('A tabbed section header needs a tab')
-  }
-
-  return (
-    <Tabs defaultValue={firstTab.id}>
-      <TabsList variant="line">{tabs.map(showTab)}</TabsList>
-    </Tabs>
-  )
 }
 
 function readTabRow(
@@ -282,77 +355,4 @@ function readTabRow(
   }
 
   return showTabRow(tabs)
-}
-
-function showRequiredMark(
-  layout: SectionHeaderLayout,
-  requiredMark: string | null,
-) {
-  const isLabel = isLabelLayout(layout)
-
-  const isNotLabel = isLabel == false
-
-  if (isNotLabel) {
-    return null
-  }
-
-  const isMarkMissing = requiredMark == null
-
-  if (isMarkMissing) {
-    throw new Error('A label section header needs a required mark')
-  }
-
-  return <Text style={looks.requiredMark}>{requiredMark}</Text>
-}
-
-export function SectionHeader({
-  actions,
-  layout,
-  requiredMark,
-  search,
-  style,
-  supporting,
-  tabs,
-  title,
-  entrance = 'rise',
-}: SectionHeaderProps) {
-  const [typedSearch, setTypedSearch] = useState('')
-
-  function rememberTypedSearch(typedText: string) {
-    setTypedSearch(typedText)
-  }
-
-  const titleLook = pickTitleLook(layout)
-  const shownMark = showRequiredMark(layout, requiredMark)
-  const shownActions = showActions({
-    actions,
-    layout,
-    rememberTypedSearch,
-    search,
-    typedSearch,
-  })
-  const tabRow = readTabRow(layout, tabs)
-
-  return (
-    <Entrance preset={entrance} style={looks.fill}>
-      <View style={[looks.header, style]}>
-        <View style={looks.group}>
-          <View style={looks.copyBlock}>
-            <View style={looks.titleRow}>
-              <Text accessibilityRole="header" style={titleLook}>
-                {title}
-              </Text>
-              {shownMark}
-            </View>
-
-            <Text style={looks.supporting}>{supporting}</Text>
-          </View>
-
-          <View style={looks.actions}>{shownActions}</View>
-        </View>
-
-        {tabRow}
-      </View>
-    </Entrance>
-  )
 }

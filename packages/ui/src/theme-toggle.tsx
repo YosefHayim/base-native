@@ -11,6 +11,10 @@ interface ThemeToggleProps {
   themeMode: ThemeMode
 }
 
+interface ThemeIconProps {
+  themeMode: ThemeMode
+}
+
 function SunIcon() {
   return (
     <Svg fill="none" height={16} viewBox="0 0 16 16" width={16}>
@@ -42,10 +46,6 @@ function MoonIcon() {
       />
     </Svg>
   )
-}
-
-interface ThemeIconProps {
-  themeMode: ThemeMode
 }
 
 function ThemeIcon({ themeMode }: ThemeIconProps) {

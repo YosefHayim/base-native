@@ -23,34 +23,6 @@ import {
 import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
-const ENTRANCE_MILLISECONDS = 200
-
-function createHiddenOpacity() {
-  return new Animated.Value(0)
-}
-
-function createEntranceSlide() {
-  const entranceSlideDistance = 8
-
-  return new Animated.Value(entranceSlideDistance)
-}
-
-function playEntrance(opacity: Animated.Value, slide: Animated.Value) {
-  const fade = Animated.timing(opacity, {
-    toValue: 1,
-    duration: ENTRANCE_MILLISECONDS,
-    useNativeDriver: true,
-  })
-
-  const rise = Animated.timing(slide, {
-    toValue: 0,
-    duration: ENTRANCE_MILLISECONDS,
-    useNativeDriver: true,
-  })
-
-  Animated.parallel([fade, rise]).start()
-}
-
 export type HoverCardAlign = 'center' | 'start' | 'end'
 
 export type HoverCardSide = 'top' | 'right' | 'bottom' | 'left'
@@ -116,14 +88,398 @@ interface HoverCardShared {
   triggerFrame: WindowFrame | null
 }
 
-// A missing parent is a bug, so the parts throw instead of guessing a flag.
-const sharedHoverCard = createContext<HoverCardShared | null>(null)
-const sharedHoverCardTrigger =
-  createContext<RefObject<PressableInstance | null> | null>(null)
+interface HoverCardProps {
+  open?: boolean
+  defaultOpen?: boolean
+  onOpenChange?: (open: boolean) => void
+  openDelay?: number
+  closeDelay?: number
+  children: ReactNode
+  style?: StyleProp<ViewStyle>
+  entrance?: EntrancePreset
+}
+
+interface HoverCardTriggerProps {
+  children: ReactNode
+  style?: StyleProp<ViewStyle>
+}
+
+interface HoverCardOpenCardProps {
+  children: ReactNode
+  onLayout: (layoutEvent: LayoutChangeEvent) => void
+  onPointerEnter: () => void
+  onPointerLeave: () => void
+  style: StyleProp<ViewStyle>
+}
+
+interface HoverCardContentProps {
+  children: ReactNode
+  align?: HoverCardAlign
+  side?: HoverCardSide
+  sideOffset?: number
+  style?: StyleProp<ViewStyle>
+}
+
+export function HoverCard({
+  open,
+  defaultOpen = false,
+  onOpenChange,
+  openDelay = openDelayMilliseconds,
+  closeDelay = closeDelayMilliseconds,
+  children,
+  style,
+  entrance = 'rise',
+}: HoverCardProps) {
+  const [storedOpen, setStoredOpen] = useState(defaultOpen)
+  const [triggerFrame, setTriggerFrame] = useState<WindowFrame | null>(null)
+  const [rootFrame, setRootFrame] = useState<WindowFrame | null>(null)
+  const isOpen = readOpenFlag(open, storedOpen)
+  const triggerRef = useRef<PressableInstance | null>(null)
+  const rootRef = useRef<ViewInstance | null>(null)
+  const pendingTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const pendingMoveRef = useRef<PendingMove | null>(null)
+  const isOpenRef = useRef(isOpen)
+  const openRef = useRef(open)
+  const onOpenChangeRef = useRef(onOpenChange)
+
+  function applyOpen(nextOpen: boolean) {
+    const passedOpen = openRef.current
+    const isUncontrolled = passedOpen == null
+
+    if (isUncontrolled) {
+      setStoredOpen(nextOpen)
+    }
+
+    const changeOpen = onOpenChangeRef.current
+    const isMissingChange = changeOpen == null
+
+    if (isMissingChange) {
+      return
+    }
+
+    changeOpen(nextOpen)
+  }
+
+  const applyOpenRef = useRef(applyOpen)
+
+  useEffect(function rememberOpenHandlers() {
+    isOpenRef.current = isOpen
+    openRef.current = open
+    onOpenChangeRef.current = onOpenChange
+    applyOpenRef.current = applyOpen
+  })
+
+  function clearPendingTimer() {
+    const pendingTimer = pendingTimerRef.current
+    const isTimerClear = pendingTimer == null
+
+    if (isTimerClear) {
+      return
+    }
+
+    clearTimeout(pendingTimer)
+    pendingTimerRef.current = null
+    pendingMoveRef.current = null
+  }
+
+  function rememberTriggerFrame(frame: WindowFrame) {
+    function keepTriggerFrame(previous: WindowFrame | null) {
+      return keepWindowFrame(previous, frame)
+    }
+
+    setTriggerFrame(keepTriggerFrame)
+  }
+
+  function rememberRootFrame(frame: WindowFrame) {
+    function keepRootFrame(previous: WindowFrame | null) {
+      return keepWindowFrame(previous, frame)
+    }
+
+    setRootFrame(keepRootFrame)
+  }
+
+  function measureFrames() {
+    measureNode(triggerRef.current, rememberTriggerFrame)
+    measureNode(rootRef.current, rememberRootFrame)
+  }
+
+  function scheduleMove(nextMove: PendingMove) {
+    const isSameMove = pendingMoveRef.current == nextMove
+
+    if (isSameMove) {
+      return
+    }
+
+    clearPendingTimer()
+
+    const isOpening = nextMove == 'open'
+    const delayMilliseconds = isOpening ? openDelay : closeDelay
+
+    function finishMove() {
+      pendingTimerRef.current = null
+      pendingMoveRef.current = null
+      measureFrames()
+
+      const isAlreadyThere = isOpenRef.current == isOpening
+
+      if (isAlreadyThere) {
+        return
+      }
+
+      applyOpenRef.current(isOpening)
+    }
+
+    pendingTimerRef.current = setTimeout(finishMove, delayMilliseconds)
+    pendingMoveRef.current = nextMove
+  }
+
+  function scheduleOpen() {
+    scheduleMove('open')
+  }
+
+  function scheduleClose() {
+    scheduleMove('close')
+  }
+
+  useEffect(function cancelTimerOnUnmount() {
+    return function dropPendingTimer() {
+      const pendingTimer = pendingTimerRef.current
+      const isTimerClear = pendingTimer == null
+
+      if (isTimerClear) {
+        return
+      }
+
+      clearTimeout(pendingTimer)
+      pendingTimerRef.current = null
+      pendingMoveRef.current = null
+    }
+  }, [])
+
+  function handleRootLayoutEvent() {
+    measureFrames()
+  }
+
+  const hoverCardShared: HoverCardShared = {
+    closeDelay,
+    isOpen,
+    measureFrames,
+    openDelay,
+    rootFrame,
+    scheduleClose,
+    scheduleOpen,
+    triggerFrame,
+  }
+
+  const rootStyle = [looks.root, style]
+
+  return (
+    <Entrance preset={entrance} style={rootStyle}>
+      <sharedHoverCard.Provider value={hoverCardShared}>
+        <sharedHoverCardTrigger.Provider value={triggerRef}>
+          <View
+            // Android drops a layout-only box, so measureInWindow can miss it.
+            collapsable={false}
+            onLayout={handleRootLayoutEvent}
+            ref={rootRef}
+            style={rootStyle}
+          >
+            {children}
+          </View>
+        </sharedHoverCardTrigger.Provider>
+      </sharedHoverCard.Provider>
+    </Entrance>
+  )
+}
+
+export function HoverCardTrigger({ children, style }: HoverCardTriggerProps) {
+  const hoverCardShared = useHoverCardShared()
+  const triggerRef = useHoverCardTrigger()
+
+  function handleHoverInEvent() {
+    hoverCardShared.scheduleOpen()
+  }
+
+  function handleHoverOutEvent() {
+    hoverCardShared.scheduleClose()
+  }
+
+  function handlePressInEvent() {
+    hoverCardShared.scheduleOpen()
+  }
+
+  function handlePressOutEvent() {
+    hoverCardShared.scheduleClose()
+  }
+
+  function handleTriggerLayoutEvent() {
+    hoverCardShared.measureFrames()
+  }
+
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityState={{ expanded: hoverCardShared.isOpen }}
+      // Android drops a layout-only box, so measureInWindow can miss it.
+      collapsable={false}
+      onHoverIn={handleHoverInEvent}
+      onHoverOut={handleHoverOutEvent}
+      onLayout={handleTriggerLayoutEvent}
+      onPressIn={handlePressInEvent}
+      onPressOut={handlePressOutEvent}
+      ref={triggerRef}
+      style={[looks.trigger, style]}
+    >
+      {children}
+    </Pressable>
+  )
+}
+
+function HoverCardOpenCard({
+  children,
+  onLayout,
+  onPointerEnter,
+  onPointerLeave,
+  style,
+}: HoverCardOpenCardProps) {
+  const [opacity] = useState(createHiddenOpacity)
+  const [slide] = useState(createEntranceSlide)
+
+  useEffect(
+    function fadeCardIn() {
+      playEntrance(opacity, slide)
+    },
+    [opacity, slide],
+  )
+
+  const entranceLook = { opacity, transform: [{ translateY: slide }] }
+
+  return (
+    <Animated.View
+      onLayout={onLayout}
+      onPointerEnter={onPointerEnter}
+      onPointerLeave={onPointerLeave}
+      style={[style, entranceLook]}
+    >
+      {children}
+    </Animated.View>
+  )
+}
+
+export function HoverCardContent({
+  children,
+  align = 'center',
+  side = 'bottom',
+  sideOffset = sideOffsetGap,
+  style,
+}: HoverCardContentProps) {
+  const hoverCardShared = useHoverCardShared()
+  const [cardHeight, setCardHeight] = useState<number | null>(null)
+
+  function handleCardLayoutEvent(layoutEvent: LayoutChangeEvent) {
+    const nextHeight = Math.round(layoutEvent.nativeEvent.layout.height)
+    const isSameHeight = nextHeight == cardHeight
+
+    if (isSameHeight) {
+      return
+    }
+
+    setCardHeight(nextHeight)
+  }
+
+  function handlePointerEnterEvent() {
+    hoverCardShared.scheduleOpen()
+  }
+
+  function handlePointerLeaveEvent() {
+    hoverCardShared.scheduleClose()
+  }
+
+  const isClosed = hoverCardShared.isOpen == false
+
+  if (isClosed) {
+    return null
+  }
+
+  const placedFrames = readPlacedFrames({
+    align,
+    cardHeight,
+    rootFrame: hoverCardShared.rootFrame,
+    side,
+    triggerFrame: hoverCardShared.triggerFrame,
+  })
+  const placedLook = readShiftLook(placedFrames, {
+    align,
+    cardHeight,
+    side,
+    sideOffset,
+  })
+  const cardLook = pickCardLook(placedLook, style)
+
+  return (
+    <HoverCardOpenCard
+      onLayout={handleCardLayoutEvent}
+      onPointerEnter={handlePointerEnterEvent}
+      onPointerLeave={handlePointerLeaveEvent}
+      style={cardLook}
+    >
+      {children}
+    </HoverCardOpenCard>
+  )
+}
 
 const CARD_WIDTH = 256
-const CENTER_SPLIT = 2
-const EMPTY_LENGTH = 0
+
+const cardBorderWidth = 1
+const cardLayer = 50
+
+const looks = StyleSheet.create({
+  // The shift is from this box. Web needs a positioned parent for that.
+  root: {
+    alignItems: 'flex-start',
+    alignSelf: 'flex-start',
+    overflow: 'visible',
+    position: 'relative',
+    zIndex: cardLayer,
+  },
+  trigger: {
+    alignSelf: 'flex-start',
+  },
+  card: {
+    width: CARD_WIDTH,
+    padding: theme.dialogPadding,
+    borderWidth: cardBorderWidth,
+    borderColor: theme.border,
+    borderRadius: theme.radiusMedium,
+    backgroundColor: theme.background,
+  },
+})
+
+function createHiddenOpacity() {
+  return new Animated.Value(0)
+}
+
+function createEntranceSlide() {
+  const entranceSlideDistance = 8
+
+  return new Animated.Value(entranceSlideDistance)
+}
+
+function playEntrance(opacity: Animated.Value, slide: Animated.Value) {
+  const fade = Animated.timing(opacity, {
+    toValue: 1,
+    duration: ENTRANCE_MILLISECONDS,
+    useNativeDriver: true,
+  })
+
+  const rise = Animated.timing(slide, {
+    toValue: 0,
+    duration: ENTRANCE_MILLISECONDS,
+    useNativeDriver: true,
+  })
+
+  Animated.parallel([fade, rise]).start()
+}
 
 function readOpenFlag(passedOpen: boolean | undefined, storedOpen: boolean) {
   const isControlled = passedOpen != null
@@ -430,31 +786,6 @@ function useHoverCardTrigger(): RefObject<PressableInstance | null> {
   return triggerRef
 }
 
-const cardBorderWidth = 1
-const cardLayer = 50
-
-const looks = StyleSheet.create({
-  // The shift is from this box. Web needs a positioned parent for that.
-  root: {
-    alignItems: 'flex-start',
-    alignSelf: 'flex-start',
-    overflow: 'visible',
-    position: 'relative',
-    zIndex: cardLayer,
-  },
-  trigger: {
-    alignSelf: 'flex-start',
-  },
-  card: {
-    width: CARD_WIDTH,
-    padding: theme.dialogPadding,
-    borderWidth: cardBorderWidth,
-    borderColor: theme.border,
-    borderRadius: theme.radiusMedium,
-    backgroundColor: theme.background,
-  },
-})
-
 function pickCardLook(
   placedLook: StyleProp<ViewStyle> | null,
   style: StyleProp<ViewStyle> | undefined,
@@ -468,347 +799,16 @@ function pickCardLook(
   return [looks.card, placedLook, style]
 }
 
-interface HoverCardProps {
-  open?: boolean
-  defaultOpen?: boolean
-  onOpenChange?: (open: boolean) => void
-  openDelay?: number
-  closeDelay?: number
-  children: ReactNode
-  style?: StyleProp<ViewStyle>
-  entrance?: EntrancePreset
-}
+const ENTRANCE_MILLISECONDS = 200
+
+// A missing parent is a bug, so the parts throw instead of guessing a flag.
+const sharedHoverCard = createContext<HoverCardShared | null>(null)
+const sharedHoverCardTrigger =
+  createContext<RefObject<PressableInstance | null> | null>(null)
+const CENTER_SPLIT = 2
+const EMPTY_LENGTH = 0
 
 const openDelayMilliseconds = 700
 const closeDelayMilliseconds = 300
 
-export function HoverCard({
-  open,
-  defaultOpen = false,
-  onOpenChange,
-  openDelay = openDelayMilliseconds,
-  closeDelay = closeDelayMilliseconds,
-  children,
-  style,
-  entrance = 'rise',
-}: HoverCardProps) {
-  const [storedOpen, setStoredOpen] = useState(defaultOpen)
-  const [triggerFrame, setTriggerFrame] = useState<WindowFrame | null>(null)
-  const [rootFrame, setRootFrame] = useState<WindowFrame | null>(null)
-  const isOpen = readOpenFlag(open, storedOpen)
-  const triggerRef = useRef<PressableInstance | null>(null)
-  const rootRef = useRef<ViewInstance | null>(null)
-  const pendingTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
-  const pendingMoveRef = useRef<PendingMove | null>(null)
-  const isOpenRef = useRef(isOpen)
-  const openRef = useRef(open)
-  const onOpenChangeRef = useRef(onOpenChange)
-
-  function applyOpen(nextOpen: boolean) {
-    const passedOpen = openRef.current
-    const isUncontrolled = passedOpen == null
-
-    if (isUncontrolled) {
-      setStoredOpen(nextOpen)
-    }
-
-    const changeOpen = onOpenChangeRef.current
-    const isMissingChange = changeOpen == null
-
-    if (isMissingChange) {
-      return
-    }
-
-    changeOpen(nextOpen)
-  }
-
-  const applyOpenRef = useRef(applyOpen)
-
-  useEffect(function rememberOpenHandlers() {
-    isOpenRef.current = isOpen
-    openRef.current = open
-    onOpenChangeRef.current = onOpenChange
-    applyOpenRef.current = applyOpen
-  })
-
-  function clearPendingTimer() {
-    const pendingTimer = pendingTimerRef.current
-    const isTimerClear = pendingTimer == null
-
-    if (isTimerClear) {
-      return
-    }
-
-    clearTimeout(pendingTimer)
-    pendingTimerRef.current = null
-    pendingMoveRef.current = null
-  }
-
-  function rememberTriggerFrame(frame: WindowFrame) {
-    function keepTriggerFrame(previous: WindowFrame | null) {
-      return keepWindowFrame(previous, frame)
-    }
-
-    setTriggerFrame(keepTriggerFrame)
-  }
-
-  function rememberRootFrame(frame: WindowFrame) {
-    function keepRootFrame(previous: WindowFrame | null) {
-      return keepWindowFrame(previous, frame)
-    }
-
-    setRootFrame(keepRootFrame)
-  }
-
-  function measureFrames() {
-    measureNode(triggerRef.current, rememberTriggerFrame)
-    measureNode(rootRef.current, rememberRootFrame)
-  }
-
-  function scheduleMove(nextMove: PendingMove) {
-    const isSameMove = pendingMoveRef.current == nextMove
-
-    if (isSameMove) {
-      return
-    }
-
-    clearPendingTimer()
-
-    const isOpening = nextMove == 'open'
-    const delayMilliseconds = isOpening ? openDelay : closeDelay
-
-    function finishMove() {
-      pendingTimerRef.current = null
-      pendingMoveRef.current = null
-      measureFrames()
-
-      const isAlreadyThere = isOpenRef.current == isOpening
-
-      if (isAlreadyThere) {
-        return
-      }
-
-      applyOpenRef.current(isOpening)
-    }
-
-    pendingTimerRef.current = setTimeout(finishMove, delayMilliseconds)
-    pendingMoveRef.current = nextMove
-  }
-
-  function scheduleOpen() {
-    scheduleMove('open')
-  }
-
-  function scheduleClose() {
-    scheduleMove('close')
-  }
-
-  useEffect(function cancelTimerOnUnmount() {
-    return function dropPendingTimer() {
-      const pendingTimer = pendingTimerRef.current
-      const isTimerClear = pendingTimer == null
-
-      if (isTimerClear) {
-        return
-      }
-
-      clearTimeout(pendingTimer)
-      pendingTimerRef.current = null
-      pendingMoveRef.current = null
-    }
-  }, [])
-
-  function handleRootLayoutEvent() {
-    measureFrames()
-  }
-
-  const hoverCardShared: HoverCardShared = {
-    closeDelay,
-    isOpen,
-    measureFrames,
-    openDelay,
-    rootFrame,
-    scheduleClose,
-    scheduleOpen,
-    triggerFrame,
-  }
-
-  const rootStyle = [looks.root, style]
-
-  return (
-    <Entrance preset={entrance} style={rootStyle}>
-      <sharedHoverCard.Provider value={hoverCardShared}>
-        <sharedHoverCardTrigger.Provider value={triggerRef}>
-          <View
-            // Android drops a layout-only box, so measureInWindow can miss it.
-            collapsable={false}
-            onLayout={handleRootLayoutEvent}
-            ref={rootRef}
-            style={rootStyle}
-          >
-            {children}
-          </View>
-        </sharedHoverCardTrigger.Provider>
-      </sharedHoverCard.Provider>
-    </Entrance>
-  )
-}
-
-interface HoverCardTriggerProps {
-  children: ReactNode
-  style?: StyleProp<ViewStyle>
-}
-
-export function HoverCardTrigger({ children, style }: HoverCardTriggerProps) {
-  const hoverCardShared = useHoverCardShared()
-  const triggerRef = useHoverCardTrigger()
-
-  function handleHoverInEvent() {
-    hoverCardShared.scheduleOpen()
-  }
-
-  function handleHoverOutEvent() {
-    hoverCardShared.scheduleClose()
-  }
-
-  function handlePressInEvent() {
-    hoverCardShared.scheduleOpen()
-  }
-
-  function handlePressOutEvent() {
-    hoverCardShared.scheduleClose()
-  }
-
-  function handleTriggerLayoutEvent() {
-    hoverCardShared.measureFrames()
-  }
-
-  return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityState={{ expanded: hoverCardShared.isOpen }}
-      // Android drops a layout-only box, so measureInWindow can miss it.
-      collapsable={false}
-      onHoverIn={handleHoverInEvent}
-      onHoverOut={handleHoverOutEvent}
-      onLayout={handleTriggerLayoutEvent}
-      onPressIn={handlePressInEvent}
-      onPressOut={handlePressOutEvent}
-      ref={triggerRef}
-      style={[looks.trigger, style]}
-    >
-      {children}
-    </Pressable>
-  )
-}
-
-interface HoverCardOpenCardProps {
-  children: ReactNode
-  onLayout: (layoutEvent: LayoutChangeEvent) => void
-  onPointerEnter: () => void
-  onPointerLeave: () => void
-  style: StyleProp<ViewStyle>
-}
-
-function HoverCardOpenCard({
-  children,
-  onLayout,
-  onPointerEnter,
-  onPointerLeave,
-  style,
-}: HoverCardOpenCardProps) {
-  const [opacity] = useState(createHiddenOpacity)
-  const [slide] = useState(createEntranceSlide)
-
-  useEffect(
-    function fadeCardIn() {
-      playEntrance(opacity, slide)
-    },
-    [opacity, slide],
-  )
-
-  const entranceLook = { opacity, transform: [{ translateY: slide }] }
-
-  return (
-    <Animated.View
-      onLayout={onLayout}
-      onPointerEnter={onPointerEnter}
-      onPointerLeave={onPointerLeave}
-      style={[style, entranceLook]}
-    >
-      {children}
-    </Animated.View>
-  )
-}
-
-interface HoverCardContentProps {
-  children: ReactNode
-  align?: HoverCardAlign
-  side?: HoverCardSide
-  sideOffset?: number
-  style?: StyleProp<ViewStyle>
-}
-
 const sideOffsetGap = 4
-
-export function HoverCardContent({
-  children,
-  align = 'center',
-  side = 'bottom',
-  sideOffset = sideOffsetGap,
-  style,
-}: HoverCardContentProps) {
-  const hoverCardShared = useHoverCardShared()
-  const [cardHeight, setCardHeight] = useState<number | null>(null)
-
-  function handleCardLayoutEvent(layoutEvent: LayoutChangeEvent) {
-    const nextHeight = Math.round(layoutEvent.nativeEvent.layout.height)
-    const isSameHeight = nextHeight == cardHeight
-
-    if (isSameHeight) {
-      return
-    }
-
-    setCardHeight(nextHeight)
-  }
-
-  function handlePointerEnterEvent() {
-    hoverCardShared.scheduleOpen()
-  }
-
-  function handlePointerLeaveEvent() {
-    hoverCardShared.scheduleClose()
-  }
-
-  const isClosed = hoverCardShared.isOpen == false
-
-  if (isClosed) {
-    return null
-  }
-
-  const placedFrames = readPlacedFrames({
-    align,
-    cardHeight,
-    rootFrame: hoverCardShared.rootFrame,
-    side,
-    triggerFrame: hoverCardShared.triggerFrame,
-  })
-  const placedLook = readShiftLook(placedFrames, {
-    align,
-    cardHeight,
-    side,
-    sideOffset,
-  })
-  const cardLook = pickCardLook(placedLook, style)
-
-  return (
-    <HoverCardOpenCard
-      onLayout={handleCardLayoutEvent}
-      onPointerEnter={handlePointerEnterEvent}
-      onPointerLeave={handlePointerLeaveEvent}
-      style={cardLook}
-    >
-      {children}
-    </HoverCardOpenCard>
-  )
-}

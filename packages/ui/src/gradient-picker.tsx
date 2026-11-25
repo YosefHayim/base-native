@@ -13,9 +13,6 @@ import { Entrance, type EntrancePreset } from './entrance'
 import { canDropStop } from './gradient-picker-logic'
 import { theme } from './theme'
 
-const FULL_STRETCH = '100%'
-const SWATCH_SIDE = 20
-
 type GradientKind = 'linear' | 'radial'
 
 interface GradientStop {
@@ -63,138 +60,6 @@ interface StopSwatchProps {
 
 interface StopLineProps {
   stop: PlacedStop
-}
-
-let nextStopNumber = 0
-
-function createStopId(): string {
-  nextStopNumber += 1
-
-  return `stop-${nextStopNumber}`
-}
-
-function createStop(color: string): GradientStop {
-  const id = createStopId()
-
-  return {
-    color,
-    id,
-  }
-}
-
-function createOpeningStops(colors: readonly string[]): GradientStop[] {
-  const firstColorIndex = 0
-  const openingStopCount = 2
-  const openingColors = colors.slice(firstColorIndex, openingStopCount)
-
-  return openingColors.map(createStop)
-}
-
-function readNextColor(
-  stops: readonly GradientStop[],
-  colors: readonly string[],
-): string {
-  const paletteCount = colors.length
-
-  const isPaletteEmpty = paletteCount == 0
-
-  if (isPaletteEmpty) {
-    throw new Error('gradient colors are missing')
-  }
-
-  const wrappedIndex = stops.length % paletteCount
-  const nextColor = colors[wrappedIndex]
-
-  const isColorMissing = nextColor == null
-
-  if (isColorMissing) {
-    throw new Error('gradient color is missing')
-  }
-
-  return nextColor
-}
-
-function readOffset(index: number, lastIndex: number): number {
-  const singleStopOffset = 0
-
-  const isSingleStop = lastIndex <= singleStopOffset
-
-  if (isSingleStop) {
-    return singleStopOffset
-  }
-
-  return index / lastIndex
-}
-
-function placeStops(stops: readonly GradientStop[]): PlacedStop[] {
-  function placeOne(stop: GradientStop, index: number): PlacedStop {
-    const lastIndexOffset = 1
-    const lastIndex = stops.length - lastIndexOffset
-    const offset = readOffset(index, lastIndex)
-
-    return {
-      color: stop.color,
-      id: stop.id,
-      offset,
-    }
-  }
-
-  return stops.map(placeOne)
-}
-
-function dropLastStop(
-  currentStops: readonly GradientStop[],
-): readonly GradientStop[] {
-  const isDropBlocked = canDropStop(currentStops.length) == false
-
-  if (isDropBlocked) {
-    return currentStops
-  }
-
-  const droppedStopCount = 1
-  const keptCount = currentStops.length - droppedStopCount
-  const firstKeptIndex = 0
-
-  return currentStops.slice(firstKeptIndex, keptCount)
-}
-
-function flipKind(currentKind: GradientKind): GradientKind {
-  const isLinear = currentKind == 'linear'
-
-  if (isLinear) {
-    return 'radial'
-  }
-
-  return 'linear'
-}
-
-function readKindLabel(
-  kind: GradientKind,
-  linear: string,
-  radial: string,
-): string {
-  switch (kind) {
-    case 'linear':
-      return linear
-
-    case 'radial':
-      return radial
-  }
-}
-
-function readOffsetLabel(offset: number): string {
-  const percentScale = 100
-  const scaled = offset * percentScale
-  const percent = Math.round(scaled)
-
-  return `${percent}%`
-}
-
-function readPaintId(reactId: string): string {
-  // useId includes colons, which break a paint url.
-  const compactId = reactId.replaceAll(':', '')
-
-  return `gradient-${compactId}`
 }
 
 function showPaintStop(stop: PlacedStop) {
@@ -414,3 +279,138 @@ const looks = StyleSheet.create({
     gap: theme.actionGap,
   },
 })
+
+function createStopId(): string {
+  nextStopNumber += 1
+
+  return `stop-${nextStopNumber}`
+}
+
+function createStop(color: string): GradientStop {
+  const id = createStopId()
+
+  return {
+    color,
+    id,
+  }
+}
+
+function createOpeningStops(colors: readonly string[]): GradientStop[] {
+  const firstColorIndex = 0
+  const openingStopCount = 2
+  const openingColors = colors.slice(firstColorIndex, openingStopCount)
+
+  return openingColors.map(createStop)
+}
+
+function readNextColor(
+  stops: readonly GradientStop[],
+  colors: readonly string[],
+): string {
+  const paletteCount = colors.length
+
+  const isPaletteEmpty = paletteCount == 0
+
+  if (isPaletteEmpty) {
+    throw new Error('gradient colors are missing')
+  }
+
+  const wrappedIndex = stops.length % paletteCount
+  const nextColor = colors[wrappedIndex]
+
+  const isColorMissing = nextColor == null
+
+  if (isColorMissing) {
+    throw new Error('gradient color is missing')
+  }
+
+  return nextColor
+}
+
+function readOffset(index: number, lastIndex: number): number {
+  const singleStopOffset = 0
+
+  const isSingleStop = lastIndex <= singleStopOffset
+
+  if (isSingleStop) {
+    return singleStopOffset
+  }
+
+  return index / lastIndex
+}
+
+function placeStops(stops: readonly GradientStop[]): PlacedStop[] {
+  function placeOne(stop: GradientStop, index: number): PlacedStop {
+    const lastIndexOffset = 1
+    const lastIndex = stops.length - lastIndexOffset
+    const offset = readOffset(index, lastIndex)
+
+    return {
+      color: stop.color,
+      id: stop.id,
+      offset,
+    }
+  }
+
+  return stops.map(placeOne)
+}
+
+function dropLastStop(
+  currentStops: readonly GradientStop[],
+): readonly GradientStop[] {
+  const isDropBlocked = canDropStop(currentStops.length) == false
+
+  if (isDropBlocked) {
+    return currentStops
+  }
+
+  const droppedStopCount = 1
+  const keptCount = currentStops.length - droppedStopCount
+  const firstKeptIndex = 0
+
+  return currentStops.slice(firstKeptIndex, keptCount)
+}
+
+function flipKind(currentKind: GradientKind): GradientKind {
+  const isLinear = currentKind == 'linear'
+
+  if (isLinear) {
+    return 'radial'
+  }
+
+  return 'linear'
+}
+
+function readKindLabel(
+  kind: GradientKind,
+  linear: string,
+  radial: string,
+): string {
+  switch (kind) {
+    case 'linear':
+      return linear
+
+    case 'radial':
+      return radial
+  }
+}
+
+function readOffsetLabel(offset: number): string {
+  const percentScale = 100
+  const scaled = offset * percentScale
+  const percent = Math.round(scaled)
+
+  return `${percent}%`
+}
+
+function readPaintId(reactId: string): string {
+  // useId includes colons, which break a paint url.
+  const compactId = reactId.replaceAll(':', '')
+
+  return `gradient-${compactId}`
+}
+
+const FULL_STRETCH = '100%'
+const SWATCH_SIDE = 20
+
+let nextStopNumber = 0

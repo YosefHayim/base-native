@@ -19,75 +19,6 @@ import {
 import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
-const panelBorderWidth = 1
-
-const looks = StyleSheet.create({
-  root: {
-    alignItems: 'flex-start',
-    flexDirection: 'column',
-  },
-  list: {
-    alignItems: 'flex-start',
-    flexDirection: 'row',
-    gap: theme.actionGap,
-  },
-  section: {
-    alignItems: 'flex-start',
-    flexDirection: 'column',
-  },
-  trigger: {
-    alignItems: 'center',
-    borderRadius: theme.radiusMedium,
-    flexDirection: 'row',
-    gap: theme.actionGap,
-    height: theme.controlHeight,
-    paddingHorizontal: theme.buttonPaddingHorizontal,
-  },
-  triggerOpen: {
-    backgroundColor: theme.accent,
-  },
-  triggerLabel: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-    fontWeight: '500',
-  },
-  mark: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-  },
-  panel: {
-    backgroundColor: theme.background,
-    borderColor: theme.border,
-    borderRadius: theme.radiusMedium,
-    borderWidth: panelBorderWidth,
-    marginTop: theme.actionGap,
-  },
-  contentColumn: {
-    flexDirection: 'column',
-    gap: theme.captionGap,
-    padding: theme.captionGap,
-  },
-  link: {
-    borderRadius: theme.radiusMedium,
-    paddingHorizontal: theme.buttonPaddingSmall,
-    paddingVertical: theme.captionGap,
-  },
-  linkActive: {
-    backgroundColor: theme.accent,
-  },
-  linkLabel: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-  },
-  indicator: {
-    alignSelf: 'flex-start',
-    backgroundColor: theme.border,
-    height: theme.switchInset,
-    marginTop: theme.switchInset,
-    width: theme.controlHeight,
-  },
-})
-
 interface NavigationMenuFace {
   pressed: boolean
 }
@@ -174,71 +105,6 @@ interface MenuIndicatorProps {
   indicatorStyle: StyleProp<ViewStyle> | undefined
 }
 
-// A missing parent is a bug, so the parts throw instead of guessing a flag.
-const sharedNavigationMenu = createContext<NavigationMenuShared | null>(null)
-const sharedNavigationMenuSection = createContext<NavigationMenuSection | null>(
-  null,
-)
-
-function useNavigationMenu(): NavigationMenuShared {
-  const menu = useContext(sharedNavigationMenu)
-
-  const isMenuMissing = menu == null
-
-  if (isMenuMissing) {
-    throw new Error('Navigation menu parts need to sit inside NavigationMenu')
-  }
-
-  return menu
-}
-
-function useNavigationMenuSection(): NavigationMenuSection {
-  const section = useContext(sharedNavigationMenuSection)
-
-  const isSectionMissing = section == null
-
-  if (isSectionMissing) {
-    throw new Error(
-      'Navigation menu parts need to sit inside NavigationMenuItem',
-    )
-  }
-
-  return section
-}
-
-function readOpenPanel(
-  panels: NavigationMenuPanels,
-  openName: string | null,
-): NavigationMenuPanel | null {
-  const isClosed = openName == null
-
-  if (isClosed) {
-    return null
-  }
-
-  const panel = panels[openName]
-
-  const isPanelMissing = panel == null
-
-  if (isPanelMissing) {
-    return null
-  }
-
-  return panel
-}
-
-function pickShownPanel(
-  menu: NavigationMenuShared,
-): NavigationMenuPanel | null {
-  const isLocalPanel = menu.isViewportShown == false
-
-  if (isLocalPanel) {
-    return null
-  }
-
-  return readOpenPanel(menu.panels, menu.openName)
-}
-
 function showIdleViewport(
   children: ReactNode,
   viewportStyle: StyleProp<ViewStyle> | undefined,
@@ -250,34 +116,6 @@ function showIdleViewport(
   }
 
   return <View style={[looks.panel, viewportStyle]}>{children}</View>
-}
-
-const EMPTY_PANELS: NavigationMenuPanels = {}
-
-function placePanel(
-  current: NavigationMenuPanels,
-  panel: RememberedPanel,
-): NavigationMenuPanels {
-  const nextPanel: NavigationMenuPanel = {
-    children: panel.children,
-    panelStyle: panel.panelStyle,
-  }
-
-  return {
-    ...current,
-    [panel.sectionName]: nextPanel,
-  }
-}
-
-function omitPanel(
-  current: NavigationMenuPanels,
-  sectionName: string,
-): NavigationMenuPanels {
-  const remaining = { ...current }
-
-  delete remaining[sectionName]
-
-  return remaining
 }
 
 function NavigationMenuTriggerLabel({ children }: NavigationMenuWordsProps) {
@@ -618,3 +456,165 @@ export function NavigationMenuViewport({
     </View>
   )
 }
+
+const panelBorderWidth = 1
+
+const looks = StyleSheet.create({
+  root: {
+    alignItems: 'flex-start',
+    flexDirection: 'column',
+  },
+  list: {
+    alignItems: 'flex-start',
+    flexDirection: 'row',
+    gap: theme.actionGap,
+  },
+  section: {
+    alignItems: 'flex-start',
+    flexDirection: 'column',
+  },
+  trigger: {
+    alignItems: 'center',
+    borderRadius: theme.radiusMedium,
+    flexDirection: 'row',
+    gap: theme.actionGap,
+    height: theme.controlHeight,
+    paddingHorizontal: theme.buttonPaddingHorizontal,
+  },
+  triggerOpen: {
+    backgroundColor: theme.accent,
+  },
+  triggerLabel: {
+    color: theme.foreground,
+    fontSize: theme.labelSize,
+    fontWeight: '500',
+  },
+  mark: {
+    color: theme.foreground,
+    fontSize: theme.labelSize,
+  },
+  panel: {
+    backgroundColor: theme.background,
+    borderColor: theme.border,
+    borderRadius: theme.radiusMedium,
+    borderWidth: panelBorderWidth,
+    marginTop: theme.actionGap,
+  },
+  contentColumn: {
+    flexDirection: 'column',
+    gap: theme.captionGap,
+    padding: theme.captionGap,
+  },
+  link: {
+    borderRadius: theme.radiusMedium,
+    paddingHorizontal: theme.buttonPaddingSmall,
+    paddingVertical: theme.captionGap,
+  },
+  linkActive: {
+    backgroundColor: theme.accent,
+  },
+  linkLabel: {
+    color: theme.foreground,
+    fontSize: theme.labelSize,
+  },
+  indicator: {
+    alignSelf: 'flex-start',
+    backgroundColor: theme.border,
+    height: theme.switchInset,
+    marginTop: theme.switchInset,
+    width: theme.controlHeight,
+  },
+})
+
+function useNavigationMenu(): NavigationMenuShared {
+  const menu = useContext(sharedNavigationMenu)
+
+  const isMenuMissing = menu == null
+
+  if (isMenuMissing) {
+    throw new Error('Navigation menu parts need to sit inside NavigationMenu')
+  }
+
+  return menu
+}
+
+function useNavigationMenuSection(): NavigationMenuSection {
+  const section = useContext(sharedNavigationMenuSection)
+
+  const isSectionMissing = section == null
+
+  if (isSectionMissing) {
+    throw new Error(
+      'Navigation menu parts need to sit inside NavigationMenuItem',
+    )
+  }
+
+  return section
+}
+
+function readOpenPanel(
+  panels: NavigationMenuPanels,
+  openName: string | null,
+): NavigationMenuPanel | null {
+  const isClosed = openName == null
+
+  if (isClosed) {
+    return null
+  }
+
+  const panel = panels[openName]
+
+  const isPanelMissing = panel == null
+
+  if (isPanelMissing) {
+    return null
+  }
+
+  return panel
+}
+
+function pickShownPanel(
+  menu: NavigationMenuShared,
+): NavigationMenuPanel | null {
+  const isLocalPanel = menu.isViewportShown == false
+
+  if (isLocalPanel) {
+    return null
+  }
+
+  return readOpenPanel(menu.panels, menu.openName)
+}
+
+function placePanel(
+  current: NavigationMenuPanels,
+  panel: RememberedPanel,
+): NavigationMenuPanels {
+  const nextPanel: NavigationMenuPanel = {
+    children: panel.children,
+    panelStyle: panel.panelStyle,
+  }
+
+  return {
+    ...current,
+    [panel.sectionName]: nextPanel,
+  }
+}
+
+function omitPanel(
+  current: NavigationMenuPanels,
+  sectionName: string,
+): NavigationMenuPanels {
+  const remaining = { ...current }
+
+  delete remaining[sectionName]
+
+  return remaining
+}
+
+// A missing parent is a bug, so the parts throw instead of guessing a flag.
+const sharedNavigationMenu = createContext<NavigationMenuShared | null>(null)
+const sharedNavigationMenuSection = createContext<NavigationMenuSection | null>(
+  null,
+)
+
+const EMPTY_PANELS: NavigationMenuPanels = {}

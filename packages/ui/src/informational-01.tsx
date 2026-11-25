@@ -26,52 +26,6 @@ import {
 import { TextField } from './text-field'
 import { theme } from './theme'
 
-const narrowMaxWidth = 360
-const screenMinHeight = 560
-
-const looks = StyleSheet.create({
-  screen: {
-    alignSelf: 'stretch',
-    width: '100%',
-    minHeight: screenMinHeight,
-  },
-  inset: {
-    flex: 1,
-    padding: theme.dialogPadding,
-    gap: theme.dialogGap,
-  },
-  mainNarrow: {
-    width: '100%',
-    maxWidth: narrowMaxWidth,
-  },
-  mainWide: {
-    alignSelf: 'stretch',
-    width: '100%',
-  },
-  sidebarTitle: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-    fontWeight: '600',
-  },
-  stack: {
-    width: '100%',
-    gap: theme.dialogGap,
-  },
-  title: {
-    color: theme.foreground,
-    fontSize: theme.titleSize,
-    fontWeight: '500',
-  },
-  plainLine: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-  },
-  confirmation: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-  },
-})
-
 export type InformationalPage =
   | 'tradeHistory'
   | 'tradeHistoryWide'
@@ -398,6 +352,85 @@ function InformationalMain({
   }
 }
 
+export function InformationalScreen({
+  copy,
+  page,
+  entrance = 'rise',
+}: InformationalScreenProps): ReactElement {
+  const isWide = isWidePage(page)
+  const mainLook = pickMainLook(isWide)
+
+  return (
+    <Entrance preset={entrance} style={looks.screen}>
+      <SidebarProvider style={looks.screen}>
+        <Sidebar>
+          <SidebarHeader>
+            <Text style={looks.sidebarTitle}>{copy.sidebarTitle}</Text>
+          </SidebarHeader>
+
+          <SidebarContent>
+            <SidebarMenu>{copy.sidebarLinks.map(showSidebarLink)}</SidebarMenu>
+          </SidebarContent>
+        </Sidebar>
+
+        <SidebarInset style={looks.inset}>
+          <SidebarTrigger />
+
+          <View style={mainLook}>
+            <InformationalMain copy={copy} page={page} />
+          </View>
+        </SidebarInset>
+      </SidebarProvider>
+    </Entrance>
+  )
+}
+
+const narrowMaxWidth = 360
+const screenMinHeight = 560
+
+const looks = StyleSheet.create({
+  screen: {
+    alignSelf: 'stretch',
+    width: '100%',
+    minHeight: screenMinHeight,
+  },
+  inset: {
+    flex: 1,
+    padding: theme.dialogPadding,
+    gap: theme.dialogGap,
+  },
+  mainNarrow: {
+    width: '100%',
+    maxWidth: narrowMaxWidth,
+  },
+  mainWide: {
+    alignSelf: 'stretch',
+    width: '100%',
+  },
+  sidebarTitle: {
+    color: theme.foreground,
+    fontSize: theme.labelSize,
+    fontWeight: '600',
+  },
+  stack: {
+    width: '100%',
+    gap: theme.dialogGap,
+  },
+  title: {
+    color: theme.foreground,
+    fontSize: theme.titleSize,
+    fontWeight: '500',
+  },
+  plainLine: {
+    color: theme.foreground,
+    fontSize: theme.labelSize,
+  },
+  confirmation: {
+    color: theme.foreground,
+    fontSize: theme.labelSize,
+  },
+})
+
 function isWidePage(page: InformationalPage): boolean {
   switch (page) {
     case 'tradeHistoryWide':
@@ -433,37 +466,4 @@ function pickMainLook(isWide: boolean) {
   }
 
   return looks.mainNarrow
-}
-
-export function InformationalScreen({
-  copy,
-  page,
-  entrance = 'rise',
-}: InformationalScreenProps): ReactElement {
-  const isWide = isWidePage(page)
-  const mainLook = pickMainLook(isWide)
-
-  return (
-    <Entrance preset={entrance} style={looks.screen}>
-      <SidebarProvider style={looks.screen}>
-        <Sidebar>
-          <SidebarHeader>
-            <Text style={looks.sidebarTitle}>{copy.sidebarTitle}</Text>
-          </SidebarHeader>
-
-          <SidebarContent>
-            <SidebarMenu>{copy.sidebarLinks.map(showSidebarLink)}</SidebarMenu>
-          </SidebarContent>
-        </Sidebar>
-
-        <SidebarInset style={looks.inset}>
-          <SidebarTrigger />
-
-          <View style={mainLook}>
-            <InformationalMain copy={copy} page={page} />
-          </View>
-        </SidebarInset>
-      </SidebarProvider>
-    </Entrance>
-  )
 }

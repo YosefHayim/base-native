@@ -14,38 +14,6 @@ type CheckboxChecked = boolean | 'indeterminate'
 
 type CheckboxMark = 'empty' | 'checked' | 'mixed'
 
-export function pickCheckboxMark(checked: CheckboxChecked): CheckboxMark {
-  switch (checked) {
-    case 'indeterminate':
-      return 'mixed'
-
-    case true:
-      return 'checked'
-
-    case false:
-      return 'empty'
-  }
-}
-
-export function pickNextChecked(checked: CheckboxChecked): boolean {
-  switch (checked) {
-    case 'indeterminate':
-      return true
-
-    case true:
-      return false
-
-    case false:
-      return true
-  }
-}
-
-// The shadcn box is 16px. This theme keeps that length on the switch thumb.
-const boxSize = theme.switchThumb
-
-// shadcn rounds the box by 4, half of the medium radius.
-const boxCornerRadius = theme.radiusMedium / 2
-
 interface CheckboxProps {
   checked?: CheckboxChecked
   onCheckedChange?: (checked: boolean) => void
@@ -53,57 +21,6 @@ interface CheckboxProps {
   style?: StyleProp<ViewStyle>
   children?: ReactNode
   entrance?: EntrancePreset
-}
-
-const looks = StyleSheet.create({
-  box: {
-    width: boxSize,
-    height: boxSize,
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderWidth: 1,
-    borderRadius: boxCornerRadius,
-  },
-  boxEmpty: {
-    backgroundColor: theme.background,
-    borderColor: theme.border,
-  },
-  boxFilled: {
-    backgroundColor: theme.primary,
-    borderColor: theme.primary,
-  },
-  mark: {
-    color: theme.primaryForeground,
-    fontSize: theme.labelSize,
-    lineHeight: theme.labelSize,
-    textAlign: 'center',
-  },
-  disabled: {
-    opacity: theme.disabledOpacity,
-  },
-})
-
-function pickBoxFill(mark: CheckboxMark) {
-  const isEmpty = mark == 'empty'
-
-  if (isEmpty) {
-    return looks.boxEmpty
-  }
-
-  return looks.boxFilled
-}
-
-function pickAccessibilityChecked(mark: CheckboxMark): boolean | 'mixed' {
-  switch (mark) {
-    case 'checked':
-      return true
-
-    case 'mixed':
-      return 'mixed'
-
-    case 'empty':
-      return false
-  }
 }
 
 export function Checkbox({
@@ -182,4 +99,87 @@ export function Checkbox({
       </Pressable>
     </Entrance>
   )
+}
+
+// The shadcn box is 16px. This theme keeps that length on the switch thumb.
+const boxSize = theme.switchThumb
+
+// shadcn rounds the box by 4, half of the medium radius.
+const boxCornerRadius = theme.radiusMedium / 2
+
+const looks = StyleSheet.create({
+  box: {
+    width: boxSize,
+    height: boxSize,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderWidth: 1,
+    borderRadius: boxCornerRadius,
+  },
+  boxEmpty: {
+    backgroundColor: theme.background,
+    borderColor: theme.border,
+  },
+  boxFilled: {
+    backgroundColor: theme.primary,
+    borderColor: theme.primary,
+  },
+  mark: {
+    color: theme.primaryForeground,
+    fontSize: theme.labelSize,
+    lineHeight: theme.labelSize,
+    textAlign: 'center',
+  },
+  disabled: {
+    opacity: theme.disabledOpacity,
+  },
+})
+
+export function pickCheckboxMark(checked: CheckboxChecked): CheckboxMark {
+  switch (checked) {
+    case 'indeterminate':
+      return 'mixed'
+
+    case true:
+      return 'checked'
+
+    case false:
+      return 'empty'
+  }
+}
+
+export function pickNextChecked(checked: CheckboxChecked): boolean {
+  switch (checked) {
+    case 'indeterminate':
+      return true
+
+    case true:
+      return false
+
+    case false:
+      return true
+  }
+}
+
+function pickBoxFill(mark: CheckboxMark) {
+  const isEmpty = mark == 'empty'
+
+  if (isEmpty) {
+    return looks.boxEmpty
+  }
+
+  return looks.boxFilled
+}
+
+function pickAccessibilityChecked(mark: CheckboxMark): boolean | 'mixed' {
+  switch (mark) {
+    case 'checked':
+      return true
+
+    case 'mixed':
+      return 'mixed'
+
+    case 'empty':
+      return false
+  }
 }

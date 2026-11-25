@@ -22,54 +22,26 @@ interface CodeSlotGroups {
   lastSlots: CodeSlotPart[]
 }
 
-const looks = StyleSheet.create({
-  screen: {
-    alignSelf: 'center',
-    width: '100%',
-    maxWidth: theme.dialogMaxWidth,
-    gap: theme.dialogGap,
-    padding: theme.dialogPadding,
-  },
-  heading: {
-    color: theme.foreground,
-    fontSize: theme.titleSize,
-    fontWeight: '500',
-    textAlign: 'center',
-  },
-  line: {
-    color: theme.mutedForeground,
-    fontSize: theme.bodySize,
-    textAlign: 'center',
-  },
-  codeField: {
-    alignSelf: 'center',
-  },
-  note: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-    fontWeight: '500',
-    textAlign: 'center',
-  },
-})
-
-const screenFrame = {
-  width: '100%',
-  maxWidth: theme.dialogMaxWidth,
+interface CheckEmailProps {
+  heading: string
+  sentLine: string
+  resendLabel: string
+  entrance?: EntrancePreset
 }
 
-function splitCodeSlots(code: string): CodeSlotGroups {
-  const slots: CodeSlotPart[] = []
+interface EnterCodeProps {
+  heading: string
+  code: string
+  verifyLabel: string
+  confirmedLine: string
+  entrance?: EntrancePreset
+}
 
-  for (let place = 0; place < code.length; place += 1) {
-    slots.push({ slotIndex: place })
-  }
-
-  const halfLength = slots.length / 2
-  const midpoint = Math.floor(halfLength)
-  const firstSlots = slots.slice(0, midpoint)
-  const lastSlots = slots.slice(midpoint)
-
-  return { firstSlots, lastSlots }
+interface SuccessProps {
+  heading: string
+  verifiedLine: string
+  continueLabel: string
+  entrance?: EntrancePreset
 }
 
 function showCodeSlot(slot: CodeSlotPart) {
@@ -84,13 +56,6 @@ function showConfirmedNote(step: EnterCodeStep, confirmedLine: string) {
   }
 
   return <Text style={looks.note}>{confirmedLine}</Text>
-}
-
-interface CheckEmailProps {
-  heading: string
-  sentLine: string
-  resendLabel: string
-  entrance?: EntrancePreset
 }
 
 export function CheckEmail({
@@ -108,14 +73,6 @@ export function CheckEmail({
       </View>
     </Entrance>
   )
-}
-
-interface EnterCodeProps {
-  heading: string
-  code: string
-  verifyLabel: string
-  confirmedLine: string
-  entrance?: EntrancePreset
 }
 
 export function EnterCode({
@@ -157,13 +114,6 @@ export function EnterCode({
   )
 }
 
-interface SuccessProps {
-  heading: string
-  verifiedLine: string
-  continueLabel: string
-  entrance?: EntrancePreset
-}
-
 export function Success({
   heading,
   verifiedLine,
@@ -179,4 +129,54 @@ export function Success({
       </View>
     </Entrance>
   )
+}
+
+const looks = StyleSheet.create({
+  screen: {
+    alignSelf: 'center',
+    width: '100%',
+    maxWidth: theme.dialogMaxWidth,
+    gap: theme.dialogGap,
+    padding: theme.dialogPadding,
+  },
+  heading: {
+    color: theme.foreground,
+    fontSize: theme.titleSize,
+    fontWeight: '500',
+    textAlign: 'center',
+  },
+  line: {
+    color: theme.mutedForeground,
+    fontSize: theme.bodySize,
+    textAlign: 'center',
+  },
+  codeField: {
+    alignSelf: 'center',
+  },
+  note: {
+    color: theme.foreground,
+    fontSize: theme.labelSize,
+    fontWeight: '500',
+    textAlign: 'center',
+  },
+})
+
+function splitCodeSlots(code: string): CodeSlotGroups {
+  const slots: CodeSlotPart[] = []
+
+  for (let place = 0; place < code.length; place += 1) {
+    slots.push({ slotIndex: place })
+  }
+
+  const halfLength = slots.length / 2
+  const midpoint = Math.floor(halfLength)
+  const firstSlots = slots.slice(0, midpoint)
+  const lastSlots = slots.slice(midpoint)
+
+  return { firstSlots, lastSlots }
+}
+
+const screenFrame = {
+  width: '100%',
+  maxWidth: theme.dialogMaxWidth,
 }

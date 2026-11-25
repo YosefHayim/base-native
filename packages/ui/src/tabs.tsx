@@ -21,21 +21,6 @@ import {
 import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
-export function isTriggerSelected(
-  selectedTab: string,
-  triggerTab: string,
-): boolean {
-  const isSameTab = selectedTab == triggerTab
-
-  return isSameTab
-}
-
-const LINE_BAR_THICKNESS = 2
-const SLIDE_MILLISECONDS = 200
-const listInset = 3
-const lineListGap = 4
-const outlineWidth = 1
-
 type TabsOrientation = 'horizontal' | 'vertical'
 type TabsListVariant =
   | 'default'
@@ -73,8 +58,338 @@ interface SlidingLook {
   width?: Animated.Value
 }
 
-const TabsSelection = createContext<TabsShared | null>(null)
-const TabsListSelection = createContext<TabsListFields | null>(null)
+interface IndicatorMotion {
+  shift: Animated.Value
+  span: Animated.Value
+  frame: TriggerFrame
+  orientation: TabsOrientation
+}
+
+interface TriggerLabelProps {
+  children: ReactNode
+  isSelected: boolean
+  variant: TabsListVariant
+}
+
+interface TabsProps {
+  children: ReactNode
+  style?: StyleProp<ViewStyle>
+  value?: string
+  defaultValue?: string
+  onValueChange?: (selected: string) => void
+  orientation?: TabsOrientation
+  entrance?: EntrancePreset
+}
+
+interface SlidingIndicatorProps {
+  frame: TriggerFrame
+  orientation: TabsOrientation
+  variant: TabsListVariant
+}
+
+interface TabsIndicatorProps {
+  frame: TriggerFrame | null
+  orientation: TabsOrientation
+  variant: TabsListVariant
+}
+
+interface TabsListProps {
+  children: ReactNode
+  style?: StyleProp<ViewStyle>
+  variant?: TabsListVariant
+}
+
+interface TabsTriggerProps {
+  value: string
+  children: ReactNode
+  style?: StyleProp<ViewStyle>
+  disabled?: boolean
+}
+
+interface TabsContentProps {
+  value: string
+  children: ReactNode
+  style?: StyleProp<ViewStyle>
+}
+
+function TriggerLabel({
+  children,
+  isSelected,
+  variant,
+}: TriggerLabelProps): ReactNode {
+  const isStringLabel = typeof children == 'string'
+
+  if (isStringLabel == false) {
+    return children
+  }
+
+  const labelLook = pickTriggerLabel(isSelected, variant)
+
+  return <Text style={labelLook}>{children}</Text>
+}
+
+export function Tabs({
+  children,
+  style,
+  value: passedTab,
+  defaultValue,
+  onValueChange,
+  orientation = 'horizontal',
+  entrance = 'rise',
+}: TabsProps) {
+  const startingTab = readStartingTab(defaultValue)
+  const [keptTab, setKeptTab] = useState(startingTab)
+
+  function selectTab(nextTab: string) {
+    const isKeptHere = passedTab == null
+
+    if (isKeptHere) {
+      setKeptTab(nextTab)
+    }
+
+    const isMissingChange = onValueChange == null
+
+    if (isMissingChange) {
+      return
+    }
+
+    onValueChange(nextTab)
+  }
+
+  const selectedTab = readSelectedTab(passedTab, keptTab)
+  const direction = pickTabsDirection(orientation)
+  const extraLook = style ?? null
+  const tabsLook = [direction, extraLook]
+
+  const shared: TabsShared = {
+    orientation,
+    selectTab,
+    selectedTab,
+  }
+
+  return (
+    <Entrance preset={entrance}>
+      <TabsSelection.Provider value={shared}>
+        <View style={tabsLook}>{children}</View>
+      </TabsSelection.Provider>
+    </Entrance>
+  )
+}
+
+function SlidingIndicator({
+  frame,
+  orientation,
+  variant,
+}: SlidingIndicatorProps) {
+  const [shift] = useState(function createStoredShift() {
+    return createIndicatorAmount(readIndicatorShift(frame, orientation))
+  })
+  const [span] = useState(function createStoredSpan() {
+    return createIndicatorAmount(readIndicatorSpan(frame, orientation))
+  })
+  const hasPlaced = useRef(false)
+
+  useEffect(
+    function slideIndicator() {
+      const motion: IndicatorMotion = {
+        frame,
+        orientation,
+        shift,
+        span,
+      }
+
+      const isFirstPlace = hasPlaced.current == false
+
+      if (isFirstPlace) {
+        placeIndicator(motion)
+        hasPlaced.current = true
+        return
+      }
+
+      playIndicatorSlide(motion)
+    },
+    [frame, orientation, shift, span],
+  )
+
+  const chrome = pickIndicatorChrome(variant)
+  const crossPlace = readCrossPlace(frame, orientation, variant)
+  const slidingLook = readSlidingLook(orientation, shift, span)
+
+  return (
+    <Animated.View
+      pointerEvents="none"
+      style={[chrome, crossPlace, slidingLook]}
+    />
+  )
+}
+
+function TabsIndicator({ frame, orientation, variant }: TabsIndicatorProps) {
+  const isFrameMissing = frame == null
+
+  if (isFrameMissing) {
+    return null
+  }
+
+  const isMinimal = variant == 'minimal'
+
+  if (isMinimal) {
+    return null
+  }
+
+  return (
+    <SlidingIndicator
+      frame={frame}
+      orientation={orientation}
+      variant={variant}
+    />
+  )
+}
+
+export function TabsList({
+  children,
+  style,
+  variant = 'default',
+}: TabsListProps) {
+  const shared = useTabsShared()
+  const [frames, setFrames] = useState<TriggerFrames>({})
+  const direction = pickListDirection(shared.orientation)
+  const chrome = pickListChrome(variant)
+  const extraLook = style ?? null
+  const listLook = [looks.list, direction, chrome, extraLook]
+
+  function rememberTriggerFrame(triggerTab: string, nextFrame: TriggerFrame) {
+    function keepFrames(currentFrames: TriggerFrames) {
+      return keepTriggerFrames(currentFrames, triggerTab, nextFrame)
+    }
+
+    setFrames(keepFrames)
+  }
+
+  const listFields: TabsListFields = {
+    rememberTriggerFrame,
+    variant,
+  }
+  const selectedFrame = readSelectedFrame(frames, shared.selectedTab)
+
+  return (
+    <TabsListSelection.Provider value={listFields}>
+      <View accessibilityRole="tablist" style={listLook}>
+        <TabsIndicator
+          frame={selectedFrame}
+          orientation={shared.orientation}
+          variant={variant}
+        />
+
+        {children}
+      </View>
+    </TabsListSelection.Provider>
+  )
+}
+
+export function TabsTrigger({
+  value: triggerTab,
+  children,
+  style,
+  disabled,
+}: TabsTriggerProps) {
+  const shared = useTabsShared()
+  const listFields = useTabsListFields()
+  const isDisabled = disabled == true
+
+  const isSelected = readIsTriggerSelected(shared.selectedTab, triggerTab)
+  const axis = pickTriggerAxis(shared.orientation)
+  const extraLook = style ?? null
+
+  function handleTriggerPress() {
+    const isPressBlocked = isDisabled
+
+    if (isPressBlocked) {
+      return
+    }
+
+    shared.selectTab(triggerTab)
+  }
+
+  function handleTriggerLayout(layoutEvent: LayoutChangeEvent) {
+    const layout = layoutEvent.nativeEvent.layout
+
+    listFields.rememberTriggerFrame(triggerTab, {
+      x: layout.x,
+      y: layout.y,
+      width: layout.width,
+      height: layout.height,
+    })
+  }
+
+  function pickPressableLook(): StyleProp<ViewStyle> {
+    const isPressBlocked = isDisabled
+
+    if (isPressBlocked) {
+      return [
+        looks.trigger,
+        looks.triggerClear,
+        axis,
+        looks.disabled,
+        extraLook,
+      ]
+    }
+
+    return [looks.trigger, looks.triggerClear, axis, extraLook]
+  }
+
+  const triggerLook = pickPressableLook()
+
+  return (
+    <Pressable
+      accessibilityRole="tab"
+      accessibilityState={{ disabled: isDisabled, selected: isSelected }}
+      disabled={isDisabled}
+      onLayout={handleTriggerLayout}
+      style={triggerLook}
+      onPress={handleTriggerPress}
+    >
+      <TriggerLabel isSelected={isSelected} variant={listFields.variant}>
+        {children}
+      </TriggerLabel>
+    </Pressable>
+  )
+}
+
+export function TabsContent({
+  value: panelTab,
+  children,
+  style,
+}: TabsContentProps) {
+  const shared = useTabsShared()
+  const [opacity] = useState(createHiddenOpacity)
+  const isPanelSelected = readIsTriggerSelected(shared.selectedTab, panelTab)
+
+  useEffect(
+    function fadePanelIn() {
+      const isPanelHidden = isPanelSelected == false
+
+      if (isPanelHidden) {
+        opacity.setValue(0)
+        return
+      }
+
+      playPanelEntrance(opacity)
+    },
+    [isPanelSelected, opacity],
+  )
+
+  if (isPanelSelected == false) {
+    return null
+  }
+
+  const extraLook = style ?? null
+  const panelLook = [looks.panel, extraLook, { opacity }]
+
+  return <Animated.View style={panelLook}>{children}</Animated.View>
+}
+const listInset = 3
+const lineListGap = 4
+const outlineWidth = 1
 
 const looks = StyleSheet.create({
   tabsColumn: {
@@ -183,6 +498,15 @@ const looks = StyleSheet.create({
     flexGrow: 1,
   },
 })
+
+export function isTriggerSelected(
+  selectedTab: string,
+  triggerTab: string,
+): boolean {
+  const isSameTab = selectedTab == triggerTab
+
+  return isSameTab
+}
 
 function readStartingTab(defaultValue: string | undefined): string | null {
   const isDefaultMissing = defaultValue == null
@@ -549,13 +873,6 @@ function createIndicatorAmount(start: number) {
   return new Animated.Value(start)
 }
 
-interface IndicatorMotion {
-  shift: Animated.Value
-  span: Animated.Value
-  frame: TriggerFrame
-  orientation: TabsOrientation
-}
-
 function playIndicatorSlide(motion: IndicatorMotion) {
   const nextShift = readIndicatorShift(motion.frame, motion.orientation)
   const nextSpan = readIndicatorSpan(motion.frame, motion.orientation)
@@ -610,296 +927,6 @@ function placeIndicator(motion: IndicatorMotion) {
   motion.span.setValue(nextSpan)
 }
 
-interface TriggerLabelProps {
-  children: ReactNode
-  isSelected: boolean
-  variant: TabsListVariant
-}
-
-function TriggerLabel({
-  children,
-  isSelected,
-  variant,
-}: TriggerLabelProps): ReactNode {
-  const isStringLabel = typeof children == 'string'
-
-  if (isStringLabel == false) {
-    return children
-  }
-
-  const labelLook = pickTriggerLabel(isSelected, variant)
-
-  return <Text style={labelLook}>{children}</Text>
-}
-
-interface TabsProps {
-  children: ReactNode
-  style?: StyleProp<ViewStyle>
-  value?: string
-  defaultValue?: string
-  onValueChange?: (selected: string) => void
-  orientation?: TabsOrientation
-  entrance?: EntrancePreset
-}
-
-export function Tabs({
-  children,
-  style,
-  value: passedTab,
-  defaultValue,
-  onValueChange,
-  orientation = 'horizontal',
-  entrance = 'rise',
-}: TabsProps) {
-  const startingTab = readStartingTab(defaultValue)
-  const [keptTab, setKeptTab] = useState(startingTab)
-
-  function selectTab(nextTab: string) {
-    const isKeptHere = passedTab == null
-
-    if (isKeptHere) {
-      setKeptTab(nextTab)
-    }
-
-    const isMissingChange = onValueChange == null
-
-    if (isMissingChange) {
-      return
-    }
-
-    onValueChange(nextTab)
-  }
-
-  const selectedTab = readSelectedTab(passedTab, keptTab)
-  const direction = pickTabsDirection(orientation)
-  const extraLook = style ?? null
-  const tabsLook = [direction, extraLook]
-
-  const shared: TabsShared = {
-    orientation,
-    selectTab,
-    selectedTab,
-  }
-
-  return (
-    <Entrance preset={entrance}>
-      <TabsSelection.Provider value={shared}>
-        <View style={tabsLook}>{children}</View>
-      </TabsSelection.Provider>
-    </Entrance>
-  )
-}
-
-interface SlidingIndicatorProps {
-  frame: TriggerFrame
-  orientation: TabsOrientation
-  variant: TabsListVariant
-}
-
-function SlidingIndicator({
-  frame,
-  orientation,
-  variant,
-}: SlidingIndicatorProps) {
-  const [shift] = useState(function createStoredShift() {
-    return createIndicatorAmount(readIndicatorShift(frame, orientation))
-  })
-  const [span] = useState(function createStoredSpan() {
-    return createIndicatorAmount(readIndicatorSpan(frame, orientation))
-  })
-  const hasPlaced = useRef(false)
-
-  useEffect(
-    function slideIndicator() {
-      const motion: IndicatorMotion = {
-        frame,
-        orientation,
-        shift,
-        span,
-      }
-
-      const isFirstPlace = hasPlaced.current == false
-
-      if (isFirstPlace) {
-        placeIndicator(motion)
-        hasPlaced.current = true
-        return
-      }
-
-      playIndicatorSlide(motion)
-    },
-    [frame, orientation, shift, span],
-  )
-
-  const chrome = pickIndicatorChrome(variant)
-  const crossPlace = readCrossPlace(frame, orientation, variant)
-  const slidingLook = readSlidingLook(orientation, shift, span)
-
-  return (
-    <Animated.View
-      pointerEvents="none"
-      style={[chrome, crossPlace, slidingLook]}
-    />
-  )
-}
-
-interface TabsIndicatorProps {
-  frame: TriggerFrame | null
-  orientation: TabsOrientation
-  variant: TabsListVariant
-}
-
-function TabsIndicator({ frame, orientation, variant }: TabsIndicatorProps) {
-  const isFrameMissing = frame == null
-
-  if (isFrameMissing) {
-    return null
-  }
-
-  const isMinimal = variant == 'minimal'
-
-  if (isMinimal) {
-    return null
-  }
-
-  return (
-    <SlidingIndicator
-      frame={frame}
-      orientation={orientation}
-      variant={variant}
-    />
-  )
-}
-
-interface TabsListProps {
-  children: ReactNode
-  style?: StyleProp<ViewStyle>
-  variant?: TabsListVariant
-}
-
-export function TabsList({
-  children,
-  style,
-  variant = 'default',
-}: TabsListProps) {
-  const shared = useTabsShared()
-  const [frames, setFrames] = useState<TriggerFrames>({})
-  const direction = pickListDirection(shared.orientation)
-  const chrome = pickListChrome(variant)
-  const extraLook = style ?? null
-  const listLook = [looks.list, direction, chrome, extraLook]
-
-  function rememberTriggerFrame(triggerTab: string, nextFrame: TriggerFrame) {
-    function keepFrames(currentFrames: TriggerFrames) {
-      return keepTriggerFrames(currentFrames, triggerTab, nextFrame)
-    }
-
-    setFrames(keepFrames)
-  }
-
-  const listFields: TabsListFields = {
-    rememberTriggerFrame,
-    variant,
-  }
-  const selectedFrame = readSelectedFrame(frames, shared.selectedTab)
-
-  return (
-    <TabsListSelection.Provider value={listFields}>
-      <View accessibilityRole="tablist" style={listLook}>
-        <TabsIndicator
-          frame={selectedFrame}
-          orientation={shared.orientation}
-          variant={variant}
-        />
-
-        {children}
-      </View>
-    </TabsListSelection.Provider>
-  )
-}
-
-interface TabsTriggerProps {
-  value: string
-  children: ReactNode
-  style?: StyleProp<ViewStyle>
-  disabled?: boolean
-}
-
-export function TabsTrigger({
-  value: triggerTab,
-  children,
-  style,
-  disabled,
-}: TabsTriggerProps) {
-  const shared = useTabsShared()
-  const listFields = useTabsListFields()
-  const isDisabled = disabled == true
-
-  const isSelected = readIsTriggerSelected(shared.selectedTab, triggerTab)
-  const axis = pickTriggerAxis(shared.orientation)
-  const extraLook = style ?? null
-
-  function handleTriggerPress() {
-    const isPressBlocked = isDisabled
-
-    if (isPressBlocked) {
-      return
-    }
-
-    shared.selectTab(triggerTab)
-  }
-
-  function handleTriggerLayout(layoutEvent: LayoutChangeEvent) {
-    const layout = layoutEvent.nativeEvent.layout
-
-    listFields.rememberTriggerFrame(triggerTab, {
-      x: layout.x,
-      y: layout.y,
-      width: layout.width,
-      height: layout.height,
-    })
-  }
-
-  function pickPressableLook(): StyleProp<ViewStyle> {
-    const isPressBlocked = isDisabled
-
-    if (isPressBlocked) {
-      return [
-        looks.trigger,
-        looks.triggerClear,
-        axis,
-        looks.disabled,
-        extraLook,
-      ]
-    }
-
-    return [looks.trigger, looks.triggerClear, axis, extraLook]
-  }
-
-  const triggerLook = pickPressableLook()
-
-  return (
-    <Pressable
-      accessibilityRole="tab"
-      accessibilityState={{ disabled: isDisabled, selected: isSelected }}
-      disabled={isDisabled}
-      onLayout={handleTriggerLayout}
-      style={triggerLook}
-      onPress={handleTriggerPress}
-    >
-      <TriggerLabel isSelected={isSelected} variant={listFields.variant}>
-        {children}
-      </TriggerLabel>
-    </Pressable>
-  )
-}
-
-interface TabsContentProps {
-  value: string
-  children: ReactNode
-  style?: StyleProp<ViewStyle>
-}
-
 function createHiddenOpacity() {
   return new Animated.Value(0)
 }
@@ -924,35 +951,8 @@ function playPanelEntrance(opacity: Animated.Value) {
   fade.start()
 }
 
-export function TabsContent({
-  value: panelTab,
-  children,
-  style,
-}: TabsContentProps) {
-  const shared = useTabsShared()
-  const [opacity] = useState(createHiddenOpacity)
-  const isPanelSelected = readIsTriggerSelected(shared.selectedTab, panelTab)
+const LINE_BAR_THICKNESS = 2
+const SLIDE_MILLISECONDS = 200
 
-  useEffect(
-    function fadePanelIn() {
-      const isPanelHidden = isPanelSelected == false
-
-      if (isPanelHidden) {
-        opacity.setValue(0)
-        return
-      }
-
-      playPanelEntrance(opacity)
-    },
-    [isPanelSelected, opacity],
-  )
-
-  if (isPanelSelected == false) {
-    return null
-  }
-
-  const extraLook = style ?? null
-  const panelLook = [looks.panel, extraLook, { opacity }]
-
-  return <Animated.View style={panelLook}>{children}</Animated.View>
-}
+const TabsSelection = createContext<TabsShared | null>(null)
+const TabsListSelection = createContext<TabsListFields | null>(null)

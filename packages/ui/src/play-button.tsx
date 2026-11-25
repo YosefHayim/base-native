@@ -8,24 +8,20 @@ import { theme } from './theme'
 export type PlayButtonSize = 's' | 'm' | 'l' | 'xl'
 export type PlayMarkKind = 'play' | 'pause'
 
-function readPlayButtonSide(size: PlayButtonSize): number {
-  switch (size) {
-    case 's':
-      return 32
-
-    case 'm':
-      return 40
-
-    case 'l':
-      return 48
-
-    case 'xl':
-      return 56
-  }
-}
-
 interface PlayMarkProps {
   side: number
+}
+
+interface PlayGlyphProps {
+  mark: PlayMarkKind
+  side: number
+}
+
+interface PlayButtonProps {
+  mark?: PlayMarkKind
+  size?: PlayButtonSize
+  onPress?: () => void
+  entrance?: EntrancePreset
 }
 
 function PlayMark({ side }: PlayMarkProps) {
@@ -63,11 +59,6 @@ function PauseMark({ side }: PlayMarkProps) {
   )
 }
 
-interface PlayGlyphProps {
-  mark: PlayMarkKind
-  side: number
-}
-
 function PlayGlyph({ mark, side }: PlayGlyphProps): ReactNode {
   switch (mark) {
     case 'play':
@@ -76,13 +67,6 @@ function PlayGlyph({ mark, side }: PlayGlyphProps): ReactNode {
     case 'pause':
       return <PauseMark side={side} />
   }
-}
-
-interface PlayButtonProps {
-  mark?: PlayMarkKind
-  size?: PlayButtonSize
-  onPress?: () => void
-  entrance?: EntrancePreset
 }
 
 export function PlayButton({
@@ -121,4 +105,20 @@ export function PlayButton({
       </View>
     </Entrance>
   )
+}
+
+function readPlayButtonSide(size: PlayButtonSize): number {
+  switch (size) {
+    case 's':
+      return 32
+
+    case 'm':
+      return 40
+
+    case 'l':
+      return 48
+
+    case 'xl':
+      return 56
+  }
 }

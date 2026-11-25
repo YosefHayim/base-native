@@ -24,8 +24,129 @@ type BubbleAlign = 'start' | 'end'
 
 type BubbleSide = 'top' | 'bottom'
 
-// A View does not pass color down to its text.
-const sharedBubbleVariant = createContext<BubbleVariant>('default')
+interface BubbleLook {
+  plate:
+    | (typeof looks)['defaultPlate']
+    | (typeof looks)['secondaryPlate']
+    | (typeof looks)['mutedPlate']
+    | (typeof looks)['tintedPlate']
+    | (typeof looks)['outlinePlate']
+    | (typeof looks)['ghostPlate']
+    | (typeof looks)['destructivePlate']
+  label:
+    | (typeof looks)['defaultLabel']
+    | (typeof looks)['secondaryLabel']
+    | (typeof looks)['mutedLabel']
+    | (typeof looks)['tintedLabel']
+    | (typeof looks)['outlineLabel']
+    | (typeof looks)['ghostLabel']
+    | (typeof looks)['destructiveLabel']
+  width: (typeof looks)['cappedWidth'] | (typeof looks)['fullWidth']
+}
+
+type BubbleAlignLook = (typeof looks)['alignStart'] | (typeof looks)['alignEnd']
+
+type BubbleSideLook =
+  | (typeof looks)['reactionsTop']
+  | (typeof looks)['reactionsBottom']
+
+type BubbleReactionsAlignLook =
+  | (typeof looks)['reactionsStart']
+  | (typeof looks)['reactionsEnd']
+
+interface BubbleTextProps {
+  children: ReactNode
+  labelLook: StyleProp<TextStyle>
+}
+
+interface BubbleGroupProps {
+  children: ReactNode
+  style?: StyleProp<ViewStyle>
+}
+
+interface BubbleProps {
+  children: ReactNode
+  variant?: BubbleVariant
+  align?: BubbleAlign
+  style?: StyleProp<ViewStyle>
+  entrance?: EntrancePreset
+}
+
+interface BubbleContentProps {
+  children: ReactNode
+  style?: StyleProp<ViewStyle>
+}
+
+interface BubbleReactionsProps {
+  children: ReactNode
+  side?: BubbleSide
+  align?: BubbleAlign
+  style?: StyleProp<ViewStyle>
+}
+
+function BubbleText({ children, labelLook }: BubbleTextProps) {
+  const isStringChild = typeof children == 'string'
+
+  if (isStringChild) {
+    return <Text style={labelLook}>{children}</Text>
+  }
+
+  return children
+}
+
+export function BubbleGroup({ children, style }: BubbleGroupProps) {
+  return <View style={[looks.group, style]}>{children}</View>
+}
+
+export function Bubble({
+  children,
+  variant = 'default',
+  align = 'start',
+  style,
+  entrance = 'rise',
+}: BubbleProps) {
+  const chosenLook = pickBubbleLook(variant)
+  const chosenAlign = pickBubbleAlign(align)
+  const bubbleLook = [looks.bubble, chosenAlign, chosenLook.width, style]
+
+  return (
+    <Entrance preset={entrance}>
+      <sharedBubbleVariant.Provider value={variant}>
+        <View style={bubbleLook}>{children}</View>
+      </sharedBubbleVariant.Provider>
+    </Entrance>
+  )
+}
+
+export function BubbleContent({ children, style }: BubbleContentProps) {
+  const variant = useContext(sharedBubbleVariant)
+  const chosenLook = pickBubbleLook(variant)
+  const contentLook = [looks.content, chosenLook.plate, style]
+  const messageLook = [looks.message, chosenLook.label]
+
+  return (
+    <View style={contentLook}>
+      <BubbleText labelLook={messageLook}>{children}</BubbleText>
+    </View>
+  )
+}
+
+export function BubbleReactions({
+  children,
+  side = 'bottom',
+  align = 'end',
+  style,
+}: BubbleReactionsProps) {
+  const sideLook = pickReactionsSide(side)
+  const alignLook = pickReactionsAlign(align)
+  const reactionsLook = [looks.reactions, sideLook, alignLook, style]
+
+  return (
+    <View style={reactionsLook}>
+      <BubbleText labelLook={looks.reactionLabel}>{children}</BubbleText>
+    </View>
+  )
+}
 
 const bubbleMaxWidth = '80%'
 const outlineBorderWidth = 1
@@ -145,26 +266,6 @@ const looks = StyleSheet.create({
   },
 })
 
-interface BubbleLook {
-  plate:
-    | (typeof looks)['defaultPlate']
-    | (typeof looks)['secondaryPlate']
-    | (typeof looks)['mutedPlate']
-    | (typeof looks)['tintedPlate']
-    | (typeof looks)['outlinePlate']
-    | (typeof looks)['ghostPlate']
-    | (typeof looks)['destructivePlate']
-  label:
-    | (typeof looks)['defaultLabel']
-    | (typeof looks)['secondaryLabel']
-    | (typeof looks)['mutedLabel']
-    | (typeof looks)['tintedLabel']
-    | (typeof looks)['outlineLabel']
-    | (typeof looks)['ghostLabel']
-    | (typeof looks)['destructiveLabel']
-  width: (typeof looks)['cappedWidth'] | (typeof looks)['fullWidth']
-}
-
 function pickBubbleLook(variant: BubbleVariant): BubbleLook {
   switch (variant) {
     case 'default':
@@ -218,8 +319,6 @@ function pickBubbleLook(variant: BubbleVariant): BubbleLook {
   }
 }
 
-type BubbleAlignLook = (typeof looks)['alignStart'] | (typeof looks)['alignEnd']
-
 function pickBubbleAlign(align: BubbleAlign): BubbleAlignLook {
   switch (align) {
     case 'start':
@@ -229,10 +328,6 @@ function pickBubbleAlign(align: BubbleAlign): BubbleAlignLook {
       return looks.alignEnd
   }
 }
-
-type BubbleSideLook =
-  | (typeof looks)['reactionsTop']
-  | (typeof looks)['reactionsBottom']
 
 function pickReactionsSide(side: BubbleSide): BubbleSideLook {
   switch (side) {
@@ -244,10 +339,6 @@ function pickReactionsSide(side: BubbleSide): BubbleSideLook {
   }
 }
 
-type BubbleReactionsAlignLook =
-  | (typeof looks)['reactionsStart']
-  | (typeof looks)['reactionsEnd']
-
 function pickReactionsAlign(align: BubbleAlign): BubbleReactionsAlignLook {
   switch (align) {
     case 'start':
@@ -258,96 +349,5 @@ function pickReactionsAlign(align: BubbleAlign): BubbleReactionsAlignLook {
   }
 }
 
-interface BubbleTextProps {
-  children: ReactNode
-  labelLook: StyleProp<TextStyle>
-}
-
-function BubbleText({ children, labelLook }: BubbleTextProps) {
-  const isStringChild = typeof children == 'string'
-
-  if (isStringChild) {
-    return <Text style={labelLook}>{children}</Text>
-  }
-
-  return children
-}
-
-interface BubbleGroupProps {
-  children: ReactNode
-  style?: StyleProp<ViewStyle>
-}
-
-export function BubbleGroup({ children, style }: BubbleGroupProps) {
-  return <View style={[looks.group, style]}>{children}</View>
-}
-
-interface BubbleProps {
-  children: ReactNode
-  variant?: BubbleVariant
-  align?: BubbleAlign
-  style?: StyleProp<ViewStyle>
-  entrance?: EntrancePreset
-}
-
-export function Bubble({
-  children,
-  variant = 'default',
-  align = 'start',
-  style,
-  entrance = 'rise',
-}: BubbleProps) {
-  const chosenLook = pickBubbleLook(variant)
-  const chosenAlign = pickBubbleAlign(align)
-  const bubbleLook = [looks.bubble, chosenAlign, chosenLook.width, style]
-
-  return (
-    <Entrance preset={entrance}>
-      <sharedBubbleVariant.Provider value={variant}>
-        <View style={bubbleLook}>{children}</View>
-      </sharedBubbleVariant.Provider>
-    </Entrance>
-  )
-}
-
-interface BubbleContentProps {
-  children: ReactNode
-  style?: StyleProp<ViewStyle>
-}
-
-export function BubbleContent({ children, style }: BubbleContentProps) {
-  const variant = useContext(sharedBubbleVariant)
-  const chosenLook = pickBubbleLook(variant)
-  const contentLook = [looks.content, chosenLook.plate, style]
-  const messageLook = [looks.message, chosenLook.label]
-
-  return (
-    <View style={contentLook}>
-      <BubbleText labelLook={messageLook}>{children}</BubbleText>
-    </View>
-  )
-}
-
-interface BubbleReactionsProps {
-  children: ReactNode
-  side?: BubbleSide
-  align?: BubbleAlign
-  style?: StyleProp<ViewStyle>
-}
-
-export function BubbleReactions({
-  children,
-  side = 'bottom',
-  align = 'end',
-  style,
-}: BubbleReactionsProps) {
-  const sideLook = pickReactionsSide(side)
-  const alignLook = pickReactionsAlign(align)
-  const reactionsLook = [looks.reactions, sideLook, alignLook, style]
-
-  return (
-    <View style={reactionsLook}>
-      <BubbleText labelLook={looks.reactionLabel}>{children}</BubbleText>
-    </View>
-  )
-}
+// A View does not pass color down to its text.
+const sharedBubbleVariant = createContext<BubbleVariant>('default')

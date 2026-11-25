@@ -11,13 +11,6 @@ import {
 import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
-const caretWidth = 1
-const caretHeight = 16
-const separatorWidth = 16
-const separatorHeight = 1
-const slotBorderWidth = 1
-const SLOT_RING_OFFSET = 0
-
 interface CodeFieldShared {
   code: string
   isFocused: boolean
@@ -31,7 +24,180 @@ interface CaretSlotCheck {
   maxLength: number
 }
 
-const sharedCodeField = createContext<CodeFieldShared | null>(null)
+interface InputOTPProps {
+  maxLength: number
+  value?: string
+  onChange?: (typed: string) => void
+  disabled?: boolean
+  children: ReactNode
+  style?: StyleProp<ViewStyle>
+  entrance?: EntrancePreset
+}
+
+interface InputOTPGroupProps {
+  children: ReactNode
+  style?: StyleProp<ViewStyle>
+}
+
+interface SlotCharacterProps {
+  character: string | null
+}
+
+interface SlotCaretProps {
+  isShown: boolean
+}
+
+interface InputOTPSlotProps {
+  index: number
+  style?: StyleProp<ViewStyle>
+}
+
+interface InputOTPSeparatorProps {
+  style?: StyleProp<ViewStyle>
+}
+
+export function InputOTP({
+  maxLength,
+  value: passedCode,
+  onChange,
+  disabled = false,
+  children,
+  style,
+  entrance = 'rise',
+}: InputOTPProps) {
+  const [keptCode, setKeptCode] = useState('')
+  const [isFocused, setIsFocused] = useState(false)
+
+  const shownCode = passedCode ?? keptCode
+  const isFieldDisabled = disabled
+  const isEditable = isFieldDisabled == false
+  const disabledLook = pickDisabledLook(isFieldDisabled)
+
+  function handleFocusEvent() {
+    setIsFocused(true)
+  }
+
+  function handleBlurEvent() {
+    setIsFocused(false)
+  }
+
+  function handleCodeChangeEvent(typed: string) {
+    const nextCode = clipTypedCode(typed, maxLength)
+
+    const isUncontrolled = passedCode == null
+
+    if (isUncontrolled) {
+      setKeptCode(nextCode)
+    }
+
+    const isChangeMissing = onChange == null
+
+    if (isChangeMissing) {
+      return
+    }
+
+    onChange(nextCode)
+  }
+
+  const shared: CodeFieldShared = {
+    code: shownCode,
+    isFocused,
+    maxLength,
+  }
+  const fieldStyle = [looks.field, disabledLook, style]
+
+  return (
+    <Entrance preset={entrance} style={looks.field}>
+      <sharedCodeField.Provider value={shared}>
+        <View style={fieldStyle}>
+          <TextInput
+            accessibilityState={{ disabled: isFieldDisabled }}
+            autoCapitalize="none"
+            autoComplete="one-time-code"
+            autoCorrect={false}
+            caretHidden={true}
+            editable={isEditable}
+            keyboardType="number-pad"
+            maxLength={maxLength}
+            selectionColor={theme.transparent}
+            spellCheck={false}
+            style={looks.hiddenField}
+            textContentType="oneTimeCode"
+            underlineColorAndroid={theme.transparent}
+            value={shownCode}
+            onBlur={handleBlurEvent}
+            onChangeText={handleCodeChangeEvent}
+            onFocus={handleFocusEvent}
+          />
+
+          {/* Slots ignore taps so the hidden field behind them can take the code. */}
+          <View accessible={false} pointerEvents="none" style={looks.slots}>
+            {children}
+          </View>
+        </View>
+      </sharedCodeField.Provider>
+    </Entrance>
+  )
+}
+
+export function InputOTPGroup({ children, style }: InputOTPGroupProps) {
+  return <View style={[looks.group, style]}>{children}</View>
+}
+
+function SlotCharacter({ character }: SlotCharacterProps) {
+  const isSlotEmpty = character == null
+
+  if (isSlotEmpty) {
+    return null
+  }
+
+  return <Text style={looks.character}>{character}</Text>
+}
+
+function SlotCaret({ isShown }: SlotCaretProps) {
+  const isCaretHidden = isShown == false
+
+  if (isCaretHidden) {
+    return null
+  }
+
+  return (
+    <View style={looks.caretFrame}>
+      <View style={looks.caret} />
+    </View>
+  )
+}
+
+export function InputOTPSlot({ index, style }: InputOTPSlotProps) {
+  const shared = useContext(sharedCodeField) ?? throwMissingCodeField()
+  const character = readSlotCharacter(shared.code, index)
+
+  const isCaretSlot = readIsCaretSlot({
+    code: shared.code,
+    index,
+    isFocused: shared.isFocused,
+    maxLength: shared.maxLength,
+  })
+  const borderLook = pickSlotBorder(isCaretSlot)
+
+  return (
+    <View style={[looks.slot, borderLook, style]}>
+      <SlotCharacter character={character} />
+      <SlotCaret isShown={isCaretSlot} />
+    </View>
+  )
+}
+
+export function InputOTPSeparator({ style }: InputOTPSeparatorProps) {
+  return <View accessible={false} style={[looks.separator, style]} />
+}
+
+const caretWidth = 1
+const caretHeight = 16
+const separatorWidth = 16
+const separatorHeight = 1
+const slotBorderWidth = 1
+const SLOT_RING_OFFSET = 0
 
 const looks = StyleSheet.create({
   field: {
@@ -179,170 +345,4 @@ function throwMissingCodeField(): never {
   throw new Error('InputOTPSlot must sit inside InputOTP')
 }
 
-interface InputOTPProps {
-  maxLength: number
-  value?: string
-  onChange?: (typed: string) => void
-  disabled?: boolean
-  children: ReactNode
-  style?: StyleProp<ViewStyle>
-  entrance?: EntrancePreset
-}
-
-export function InputOTP({
-  maxLength,
-  value: passedCode,
-  onChange,
-  disabled = false,
-  children,
-  style,
-  entrance = 'rise',
-}: InputOTPProps) {
-  const [keptCode, setKeptCode] = useState('')
-  const [isFocused, setIsFocused] = useState(false)
-
-  const shownCode = passedCode ?? keptCode
-  const isFieldDisabled = disabled
-  const isEditable = isFieldDisabled == false
-  const disabledLook = pickDisabledLook(isFieldDisabled)
-
-  function handleFocusEvent() {
-    setIsFocused(true)
-  }
-
-  function handleBlurEvent() {
-    setIsFocused(false)
-  }
-
-  function handleCodeChangeEvent(typed: string) {
-    const nextCode = clipTypedCode(typed, maxLength)
-
-    const isUncontrolled = passedCode == null
-
-    if (isUncontrolled) {
-      setKeptCode(nextCode)
-    }
-
-    const isChangeMissing = onChange == null
-
-    if (isChangeMissing) {
-      return
-    }
-
-    onChange(nextCode)
-  }
-
-  const shared: CodeFieldShared = {
-    code: shownCode,
-    isFocused,
-    maxLength,
-  }
-  const fieldStyle = [looks.field, disabledLook, style]
-
-  return (
-    <Entrance preset={entrance} style={looks.field}>
-      <sharedCodeField.Provider value={shared}>
-        <View style={fieldStyle}>
-          <TextInput
-            accessibilityState={{ disabled: isFieldDisabled }}
-            autoCapitalize="none"
-            autoComplete="one-time-code"
-            autoCorrect={false}
-            caretHidden={true}
-            editable={isEditable}
-            keyboardType="number-pad"
-            maxLength={maxLength}
-            selectionColor={theme.transparent}
-            spellCheck={false}
-            style={looks.hiddenField}
-            textContentType="oneTimeCode"
-            underlineColorAndroid={theme.transparent}
-            value={shownCode}
-            onBlur={handleBlurEvent}
-            onChangeText={handleCodeChangeEvent}
-            onFocus={handleFocusEvent}
-          />
-
-          {/* Slots ignore taps so the hidden field behind them can take the code. */}
-          <View accessible={false} pointerEvents="none" style={looks.slots}>
-            {children}
-          </View>
-        </View>
-      </sharedCodeField.Provider>
-    </Entrance>
-  )
-}
-
-interface InputOTPGroupProps {
-  children: ReactNode
-  style?: StyleProp<ViewStyle>
-}
-
-export function InputOTPGroup({ children, style }: InputOTPGroupProps) {
-  return <View style={[looks.group, style]}>{children}</View>
-}
-
-interface SlotCharacterProps {
-  character: string | null
-}
-
-function SlotCharacter({ character }: SlotCharacterProps) {
-  const isSlotEmpty = character == null
-
-  if (isSlotEmpty) {
-    return null
-  }
-
-  return <Text style={looks.character}>{character}</Text>
-}
-
-interface SlotCaretProps {
-  isShown: boolean
-}
-
-function SlotCaret({ isShown }: SlotCaretProps) {
-  const isCaretHidden = isShown == false
-
-  if (isCaretHidden) {
-    return null
-  }
-
-  return (
-    <View style={looks.caretFrame}>
-      <View style={looks.caret} />
-    </View>
-  )
-}
-
-interface InputOTPSlotProps {
-  index: number
-  style?: StyleProp<ViewStyle>
-}
-
-export function InputOTPSlot({ index, style }: InputOTPSlotProps) {
-  const shared = useContext(sharedCodeField) ?? throwMissingCodeField()
-  const character = readSlotCharacter(shared.code, index)
-
-  const isCaretSlot = readIsCaretSlot({
-    code: shared.code,
-    index,
-    isFocused: shared.isFocused,
-    maxLength: shared.maxLength,
-  })
-  const borderLook = pickSlotBorder(isCaretSlot)
-
-  return (
-    <View style={[looks.slot, borderLook, style]}>
-      <SlotCharacter character={character} />
-      <SlotCaret isShown={isCaretSlot} />
-    </View>
-  )
-}
-
-interface InputOTPSeparatorProps {
-  style?: StyleProp<ViewStyle>
-}
-
-export function InputOTPSeparator({ style }: InputOTPSeparatorProps) {
-  return <View accessible={false} style={[looks.separator, style]} />
-}
+const sharedCodeField = createContext<CodeFieldShared | null>(null)

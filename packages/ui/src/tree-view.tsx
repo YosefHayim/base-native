@@ -12,77 +12,6 @@ import {
 import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
-const chevronSlotWidth = 16
-const hairline = 1
-const platePadding = chevronSlotWidth / 2
-
-const looks = StyleSheet.create({
-  tree: {
-    alignSelf: 'stretch',
-    width: '100%',
-  },
-  simpleBranch: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: theme.actionGap,
-    minHeight: theme.controlHeightSmall,
-    paddingHorizontal: platePadding,
-  },
-  mediumBranch: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: theme.actionGap,
-    minHeight: theme.controlHeight,
-    paddingHorizontal: platePadding,
-  },
-  chevronSlot: {
-    width: chevronSlotWidth,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  chevron: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-  },
-  chevronOpen: {
-    transform: [{ rotate: '90deg' }],
-  },
-  label: {
-    flexShrink: 1,
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-    fontWeight: '500',
-  },
-  mark: {
-    width: theme.controlHeightExtraSmall,
-    height: theme.controlHeightExtraSmall,
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderRadius: theme.radiusMedium,
-    backgroundColor: theme.secondary,
-  },
-  markLetter: {
-    color: theme.secondaryForeground,
-    fontSize: theme.labelSize,
-    fontWeight: '500',
-  },
-  plainNest: {
-    paddingStart: chevronSlotWidth,
-  },
-  connectedNest: {
-    flexDirection: 'row',
-    alignItems: 'stretch',
-  },
-  connector: {
-    width: hairline,
-    marginStart: chevronSlotWidth,
-    backgroundColor: theme.border,
-  },
-  nestBranches: {
-    flex: 1,
-  },
-})
-
 type BranchLook =
   | (typeof looks)['simpleBranch']
   | (typeof looks)['mediumBranch']
@@ -136,39 +65,6 @@ interface TreeBranchNestProps {
   hasNoChildren: boolean
   isOpen: boolean
   showsConnectors: boolean
-}
-
-function pickBranchLook(density: TreeDensity): BranchLook {
-  switch (density) {
-    case 'simple':
-      return looks.simpleBranch
-
-    case 'medium':
-      return looks.mediumBranch
-  }
-}
-
-function pickChevronLook(isOpen: boolean): StyleProp<TextStyle> {
-  const isClosed = isOpen == false
-
-  if (isClosed) {
-    return looks.chevron
-  }
-
-  return [looks.chevron, looks.chevronOpen]
-}
-
-function readShownMark(
-  showsMarks: boolean,
-  mark: string | null,
-): string | null {
-  const hidesMarks = showsMarks == false
-
-  if (hidesMarks) {
-    return null
-  }
-
-  return mark
 }
 
 function TreeChevron({ hasNoChildren, isOpen }: TreeChevronProps) {
@@ -373,4 +269,108 @@ export function TreeView({
       <View style={[looks.tree, style]}>{faces}</View>
     </Entrance>
   )
+}
+
+const chevronSlotWidth = 16
+const hairline = 1
+const platePadding = chevronSlotWidth / 2
+
+const looks = StyleSheet.create({
+  tree: {
+    alignSelf: 'stretch',
+    width: '100%',
+  },
+  simpleBranch: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: theme.actionGap,
+    minHeight: theme.controlHeightSmall,
+    paddingHorizontal: platePadding,
+  },
+  mediumBranch: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: theme.actionGap,
+    minHeight: theme.controlHeight,
+    paddingHorizontal: platePadding,
+  },
+  chevronSlot: {
+    width: chevronSlotWidth,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  chevron: {
+    color: theme.mutedForeground,
+    fontSize: theme.labelSize,
+  },
+  chevronOpen: {
+    transform: [{ rotate: '90deg' }],
+  },
+  label: {
+    flexShrink: 1,
+    color: theme.foreground,
+    fontSize: theme.labelSize,
+    fontWeight: '500',
+  },
+  mark: {
+    width: theme.controlHeightExtraSmall,
+    height: theme.controlHeightExtraSmall,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: theme.radiusMedium,
+    backgroundColor: theme.secondary,
+  },
+  markLetter: {
+    color: theme.secondaryForeground,
+    fontSize: theme.labelSize,
+    fontWeight: '500',
+  },
+  plainNest: {
+    paddingStart: chevronSlotWidth,
+  },
+  connectedNest: {
+    flexDirection: 'row',
+    alignItems: 'stretch',
+  },
+  connector: {
+    width: hairline,
+    marginStart: chevronSlotWidth,
+    backgroundColor: theme.border,
+  },
+  nestBranches: {
+    flex: 1,
+  },
+})
+
+function pickBranchLook(density: TreeDensity): BranchLook {
+  switch (density) {
+    case 'simple':
+      return looks.simpleBranch
+
+    case 'medium':
+      return looks.mediumBranch
+  }
+}
+
+function pickChevronLook(isOpen: boolean): StyleProp<TextStyle> {
+  const isClosed = isOpen == false
+
+  if (isClosed) {
+    return looks.chevron
+  }
+
+  return [looks.chevron, looks.chevronOpen]
+}
+
+function readShownMark(
+  showsMarks: boolean,
+  mark: string | null,
+): string | null {
+  const hidesMarks = showsMarks == false
+
+  if (hidesMarks) {
+    return null
+  }
+
+  return mark
 }

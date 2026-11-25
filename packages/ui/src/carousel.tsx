@@ -25,9 +25,6 @@ import {
 import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
-const controlBorderWidth = 1
-const dotSide = 8
-
 type CarouselOrientation = 'horizontal' | 'vertical'
 
 interface FrameSize {
@@ -93,11 +90,344 @@ interface SlideMeasure {
   visibleCount: number
 }
 
-const EMPTY_FRAME: FrameSize = { width: 0, height: 0 }
+interface SlideDotProps {
+  isCurrent: boolean
+}
 
-const SharedCarousel = createContext<CarouselShare | null>(null)
-const SharedCarouselScroller =
-  createContext<RefObject<ScrollViewInstance | null> | null>(null)
+export function Carousel({
+  children,
+  orientation = 'horizontal',
+  style,
+  visibleCount = 1,
+  entrance = 'rise',
+}: CarouselProps) {
+  const scrollerRef = useRef<ScrollViewInstance | null>(null)
+  const frameRef = useRef(EMPTY_FRAME)
+  const slideIndexRef = useRef(0)
+  const slideCountRef = useRef(0)
+  const aimedIndexRef = useRef<number | null>(null)
+  const [frame, setFrame] = useState(EMPTY_FRAME)
+  const [slideIndex, setSlideIndex] = useState(0)
+  const [slideCount, setSlideCount] = useState(0)
+
+  function rememberSlideCount(nextCount: number) {
+    const isSameCount = nextCount == slideCountRef.current
+
+    if (isSameCount) {
+      return
+    }
+
+    slideCountRef.current = nextCount
+    setSlideCount(nextCount)
+  }
+
+  function rememberFrame(nextFrame: FrameSize) {
+    const isUnchanged = isSameFrame(nextFrame, frameRef.current)
+
+    if (isUnchanged) {
+      return
+    }
+
+    frameRef.current = nextFrame
+    setFrame(nextFrame)
+  }
+
+  function rememberSlideIndex(nextIndex: number) {
+    const isSameIndex = nextIndex == slideIndexRef.current
+
+    if (isSameIndex) {
+      return
+    }
+
+    const isBeforeStart = nextIndex < 0
+
+    if (isBeforeStart) {
+      return
+    }
+
+    slideIndexRef.current = nextIndex
+    setSlideIndex(nextIndex)
+  }
+
+  function rememberSettledIndex(nextIndex: number) {
+    const aimedIndex = aimedIndexRef.current
+    const isAiming = aimedIndex != null
+
+    if (isAiming == false) {
+      rememberSlideIndex(nextIndex)
+      return
+    }
+
+    const isAimReached = nextIndex == aimedIndex
+
+    if (isAimReached == false) {
+      return
+    }
+
+    aimedIndexRef.current = null
+    rememberSlideIndex(nextIndex)
+  }
+
+  function scrollToSlide(nextIndex: number) {
+    const pageLength = readPageLength(orientation, frameRef.current)
+    const length = readStepLength(pageLength, visibleCount)
+    const isLengthMissing = length == 0
+
+    if (isLengthMissing) {
+      rememberSlideIndex(nextIndex)
+      return
+    }
+
+    const scroller = scrollerRef.current
+    const isMissingScroller = scroller == null
+
+    if (isMissingScroller) {
+      rememberSlideIndex(nextIndex)
+      return
+    }
+
+    const offset = nextIndex * length
+
+    aimedIndexRef.current = nextIndex
+    rememberSlideIndex(nextIndex)
+
+    const isHorizontal = orientation == 'horizontal'
+
+    if (isHorizontal) {
+      scroller.scrollTo({ x: offset, y: 0, animated: true })
+      return
+    }
+
+    scroller.scrollTo({ x: 0, y: offset, animated: true })
+  }
+
+  const pageLength = readPageLength(orientation, frame)
+  const stepLength = readStepLength(pageLength, visibleCount)
+  const slideSize = createSlideSize({ frame, orientation, visibleCount })
+  const share: CarouselShare = {
+    orientation,
+    slideIndex,
+    slideCount,
+    slideSize,
+    stepLength,
+    visibleCount,
+    rememberSlideCount,
+    rememberFrame,
+    rememberSettledIndex,
+    scrollToSlide,
+  }
+
+  return (
+    <Entrance preset={entrance}>
+      <SharedCarousel.Provider value={share}>
+        <SharedCarouselScroller.Provider value={scrollerRef}>
+          <View style={[looks.root, style]}>{children}</View>
+        </SharedCarouselScroller.Provider>
+      </SharedCarousel.Provider>
+    </Entrance>
+  )
+}
+
+export function CarouselContent({ children, style }: CarouselContentProps) {
+  const shared = useCarouselShare()
+  const scrollerRef = useCarouselScroller()
+  const slideCount = Children.count(children)
+  const isHorizontal = shared.orientation == 'horizontal'
+
+  function publishSlideCount() {
+    shared.rememberSlideCount(slideCount)
+  }
+
+  useEffect(publishSlideCount)
+
+  function handleContentLayout(layoutEvent: LayoutChangeEvent) {
+    const nextFrame = {
+      width: layoutEvent.nativeEvent.layout.width,
+      height: layoutEvent.nativeEvent.layout.height,
+    }
+
+    shared.rememberFrame(nextFrame)
+  }
+
+  function handleScrollSettle(
+    scrollEvent: NativeSyntheticEvent<NativeScrollEvent>,
+  ) {
+    const settledIndex = readSettledSlideIndex(
+      scrollEvent.nativeEvent,
+      shared.orientation,
+      shared.stepLength,
+    )
+
+    shared.rememberSettledIndex(settledIndex)
+  }
+
+  const isPaged = shared.visibleCount == 1
+  const contentLook = pickContentLook(isPaged)
+  const snapInterval = readSnapInterval(shared.stepLength, isPaged)
+  const scrollEventThrottle = 16
+
+  return (
+    <ScrollView
+      ref={scrollerRef}
+      contentContainerStyle={contentLook}
+      horizontal={isHorizontal}
+      pagingEnabled={isPaged}
+      scrollEventThrottle={scrollEventThrottle}
+      showsHorizontalScrollIndicator={false}
+      showsVerticalScrollIndicator={false}
+      snapToInterval={snapInterval}
+      style={[looks.viewport, style]}
+      onLayout={handleContentLayout}
+      onMomentumScrollEnd={handleScrollSettle}
+      onScroll={handleScrollSettle}
+    >
+      {children}
+    </ScrollView>
+  )
+}
+
+export function CarouselItem({ children, style }: CarouselItemProps) {
+  const shared = useCarouselShare()
+
+  return <View style={[looks.slide, shared.slideSize, style]}>{children}</View>
+}
+
+function CarouselStep({
+  children,
+  isDisabled,
+  label,
+  mark,
+  onPress,
+  style,
+}: CarouselStepProps) {
+  const chosenLook = pickControlLook(isDisabled)
+  const accessibleLabel = readControlLabel(label, mark)
+
+  return (
+    <Pressable
+      accessibilityLabel={accessibleLabel}
+      accessibilityRole="button"
+      accessibilityState={{ disabled: isDisabled }}
+      disabled={isDisabled}
+      style={[chosenLook, style]}
+      onPress={onPress}
+    >
+      <Text style={looks.mark}>{mark}</Text>
+      {children}
+    </Pressable>
+  )
+}
+
+function SlideDot({ isCurrent }: SlideDotProps) {
+  const tone = pickDotTone(isCurrent)
+
+  return <View accessibilityState={{ selected: isCurrent }} style={tone} />
+}
+
+export function CarouselDots({
+  currentLabel,
+  labels,
+  style,
+}: CarouselDotsProps) {
+  const shared = useCarouselShare()
+  const caption = readSlideLabel(labels, shared.slideIndex)
+
+  function showDot(label: string) {
+    const index = labels.indexOf(label)
+    const isCurrent = index == shared.slideIndex
+
+    return <SlideDot key={label} isCurrent={isCurrent} />
+  }
+
+  return (
+    <View style={[looks.dots, style]}>
+      <Text
+        accessibilityLabel={currentLabel}
+        accessibilityLiveRegion="polite"
+        style={looks.slideCaption}
+      >
+        {caption}
+      </Text>
+
+      <View style={looks.dotLine}>{labels.map(showDot)}</View>
+    </View>
+  )
+}
+
+export function CarouselPrevious({
+  children,
+  label,
+  style,
+}: CarouselControlProps) {
+  const shared = useCarouselShare()
+  const isOnFirstSlide = shared.slideIndex == 0
+  const stepChildren = children ?? null
+
+  function handlePreviousPress() {
+    const isAtStart = shared.slideIndex == 0
+
+    if (isAtStart) {
+      return
+    }
+
+    const nextIndex = shared.slideIndex - 1
+
+    shared.scrollToSlide(nextIndex)
+  }
+
+  return (
+    <CarouselStep
+      isDisabled={isOnFirstSlide}
+      label={label}
+      mark="‹"
+      style={style}
+      onPress={handlePreviousPress}
+    >
+      {stepChildren}
+    </CarouselStep>
+  )
+}
+
+export function CarouselNext({ children, label, style }: CarouselControlProps) {
+  const shared = useCarouselShare()
+  const isOnLastSlide = readIsOnLastSlide(
+    shared.slideIndex,
+    shared.slideCount,
+    shared.visibleCount,
+  )
+  const stepChildren = children ?? null
+
+  function handleNextPress() {
+    const isAtEnd = readIsOnLastSlide(
+      shared.slideIndex,
+      shared.slideCount,
+      shared.visibleCount,
+    )
+
+    if (isAtEnd) {
+      return
+    }
+
+    const nextIndex = shared.slideIndex + 1
+
+    shared.scrollToSlide(nextIndex)
+  }
+
+  return (
+    <CarouselStep
+      isDisabled={isOnLastSlide}
+      label={label}
+      mark="›"
+      style={style}
+      onPress={handleNextPress}
+    >
+      {stepChildren}
+    </CarouselStep>
+  )
+}
+
+const controlBorderWidth = 1
+const dotSide = 8
 
 const looks = StyleSheet.create({
   root: {
@@ -404,338 +734,8 @@ function useCarouselScroller(): RefObject<ScrollViewInstance | null> {
   return scrollerRef
 }
 
-export function Carousel({
-  children,
-  orientation = 'horizontal',
-  style,
-  visibleCount = 1,
-  entrance = 'rise',
-}: CarouselProps) {
-  const scrollerRef = useRef<ScrollViewInstance | null>(null)
-  const frameRef = useRef(EMPTY_FRAME)
-  const slideIndexRef = useRef(0)
-  const slideCountRef = useRef(0)
-  const aimedIndexRef = useRef<number | null>(null)
-  const [frame, setFrame] = useState(EMPTY_FRAME)
-  const [slideIndex, setSlideIndex] = useState(0)
-  const [slideCount, setSlideCount] = useState(0)
+const EMPTY_FRAME: FrameSize = { width: 0, height: 0 }
 
-  function rememberSlideCount(nextCount: number) {
-    const isSameCount = nextCount == slideCountRef.current
-
-    if (isSameCount) {
-      return
-    }
-
-    slideCountRef.current = nextCount
-    setSlideCount(nextCount)
-  }
-
-  function rememberFrame(nextFrame: FrameSize) {
-    const isUnchanged = isSameFrame(nextFrame, frameRef.current)
-
-    if (isUnchanged) {
-      return
-    }
-
-    frameRef.current = nextFrame
-    setFrame(nextFrame)
-  }
-
-  function rememberSlideIndex(nextIndex: number) {
-    const isSameIndex = nextIndex == slideIndexRef.current
-
-    if (isSameIndex) {
-      return
-    }
-
-    const isBeforeStart = nextIndex < 0
-
-    if (isBeforeStart) {
-      return
-    }
-
-    slideIndexRef.current = nextIndex
-    setSlideIndex(nextIndex)
-  }
-
-  function rememberSettledIndex(nextIndex: number) {
-    const aimedIndex = aimedIndexRef.current
-    const isAiming = aimedIndex != null
-
-    if (isAiming == false) {
-      rememberSlideIndex(nextIndex)
-      return
-    }
-
-    const isAimReached = nextIndex == aimedIndex
-
-    if (isAimReached == false) {
-      return
-    }
-
-    aimedIndexRef.current = null
-    rememberSlideIndex(nextIndex)
-  }
-
-  function scrollToSlide(nextIndex: number) {
-    const pageLength = readPageLength(orientation, frameRef.current)
-    const length = readStepLength(pageLength, visibleCount)
-    const isLengthMissing = length == 0
-
-    if (isLengthMissing) {
-      rememberSlideIndex(nextIndex)
-      return
-    }
-
-    const scroller = scrollerRef.current
-    const isMissingScroller = scroller == null
-
-    if (isMissingScroller) {
-      rememberSlideIndex(nextIndex)
-      return
-    }
-
-    const offset = nextIndex * length
-
-    aimedIndexRef.current = nextIndex
-    rememberSlideIndex(nextIndex)
-
-    const isHorizontal = orientation == 'horizontal'
-
-    if (isHorizontal) {
-      scroller.scrollTo({ x: offset, y: 0, animated: true })
-      return
-    }
-
-    scroller.scrollTo({ x: 0, y: offset, animated: true })
-  }
-
-  const pageLength = readPageLength(orientation, frame)
-  const stepLength = readStepLength(pageLength, visibleCount)
-  const slideSize = createSlideSize({ frame, orientation, visibleCount })
-  const share: CarouselShare = {
-    orientation,
-    slideIndex,
-    slideCount,
-    slideSize,
-    stepLength,
-    visibleCount,
-    rememberSlideCount,
-    rememberFrame,
-    rememberSettledIndex,
-    scrollToSlide,
-  }
-
-  return (
-    <Entrance preset={entrance}>
-      <SharedCarousel.Provider value={share}>
-        <SharedCarouselScroller.Provider value={scrollerRef}>
-          <View style={[looks.root, style]}>{children}</View>
-        </SharedCarouselScroller.Provider>
-      </SharedCarousel.Provider>
-    </Entrance>
-  )
-}
-
-export function CarouselContent({ children, style }: CarouselContentProps) {
-  const shared = useCarouselShare()
-  const scrollerRef = useCarouselScroller()
-  const slideCount = Children.count(children)
-  const isHorizontal = shared.orientation == 'horizontal'
-
-  function publishSlideCount() {
-    shared.rememberSlideCount(slideCount)
-  }
-
-  useEffect(publishSlideCount)
-
-  function handleContentLayout(layoutEvent: LayoutChangeEvent) {
-    const nextFrame = {
-      width: layoutEvent.nativeEvent.layout.width,
-      height: layoutEvent.nativeEvent.layout.height,
-    }
-
-    shared.rememberFrame(nextFrame)
-  }
-
-  function handleScrollSettle(
-    scrollEvent: NativeSyntheticEvent<NativeScrollEvent>,
-  ) {
-    const settledIndex = readSettledSlideIndex(
-      scrollEvent.nativeEvent,
-      shared.orientation,
-      shared.stepLength,
-    )
-
-    shared.rememberSettledIndex(settledIndex)
-  }
-
-  const isPaged = shared.visibleCount == 1
-  const contentLook = pickContentLook(isPaged)
-  const snapInterval = readSnapInterval(shared.stepLength, isPaged)
-  const scrollEventThrottle = 16
-
-  return (
-    <ScrollView
-      ref={scrollerRef}
-      contentContainerStyle={contentLook}
-      horizontal={isHorizontal}
-      pagingEnabled={isPaged}
-      scrollEventThrottle={scrollEventThrottle}
-      showsHorizontalScrollIndicator={false}
-      showsVerticalScrollIndicator={false}
-      snapToInterval={snapInterval}
-      style={[looks.viewport, style]}
-      onLayout={handleContentLayout}
-      onMomentumScrollEnd={handleScrollSettle}
-      onScroll={handleScrollSettle}
-    >
-      {children}
-    </ScrollView>
-  )
-}
-
-export function CarouselItem({ children, style }: CarouselItemProps) {
-  const shared = useCarouselShare()
-
-  return <View style={[looks.slide, shared.slideSize, style]}>{children}</View>
-}
-
-function CarouselStep({
-  children,
-  isDisabled,
-  label,
-  mark,
-  onPress,
-  style,
-}: CarouselStepProps) {
-  const chosenLook = pickControlLook(isDisabled)
-  const accessibleLabel = readControlLabel(label, mark)
-
-  return (
-    <Pressable
-      accessibilityLabel={accessibleLabel}
-      accessibilityRole="button"
-      accessibilityState={{ disabled: isDisabled }}
-      disabled={isDisabled}
-      style={[chosenLook, style]}
-      onPress={onPress}
-    >
-      <Text style={looks.mark}>{mark}</Text>
-      {children}
-    </Pressable>
-  )
-}
-
-interface SlideDotProps {
-  isCurrent: boolean
-}
-
-function SlideDot({ isCurrent }: SlideDotProps) {
-  const tone = pickDotTone(isCurrent)
-
-  return <View accessibilityState={{ selected: isCurrent }} style={tone} />
-}
-
-export function CarouselDots({
-  currentLabel,
-  labels,
-  style,
-}: CarouselDotsProps) {
-  const shared = useCarouselShare()
-  const caption = readSlideLabel(labels, shared.slideIndex)
-
-  function showDot(label: string) {
-    const index = labels.indexOf(label)
-    const isCurrent = index == shared.slideIndex
-
-    return <SlideDot key={label} isCurrent={isCurrent} />
-  }
-
-  return (
-    <View style={[looks.dots, style]}>
-      <Text
-        accessibilityLabel={currentLabel}
-        accessibilityLiveRegion="polite"
-        style={looks.slideCaption}
-      >
-        {caption}
-      </Text>
-
-      <View style={looks.dotLine}>{labels.map(showDot)}</View>
-    </View>
-  )
-}
-
-export function CarouselPrevious({
-  children,
-  label,
-  style,
-}: CarouselControlProps) {
-  const shared = useCarouselShare()
-  const isOnFirstSlide = shared.slideIndex == 0
-  const stepChildren = children ?? null
-
-  function handlePreviousPress() {
-    const isAtStart = shared.slideIndex == 0
-
-    if (isAtStart) {
-      return
-    }
-
-    const nextIndex = shared.slideIndex - 1
-
-    shared.scrollToSlide(nextIndex)
-  }
-
-  return (
-    <CarouselStep
-      isDisabled={isOnFirstSlide}
-      label={label}
-      mark="‹"
-      style={style}
-      onPress={handlePreviousPress}
-    >
-      {stepChildren}
-    </CarouselStep>
-  )
-}
-
-export function CarouselNext({ children, label, style }: CarouselControlProps) {
-  const shared = useCarouselShare()
-  const isOnLastSlide = readIsOnLastSlide(
-    shared.slideIndex,
-    shared.slideCount,
-    shared.visibleCount,
-  )
-  const stepChildren = children ?? null
-
-  function handleNextPress() {
-    const isAtEnd = readIsOnLastSlide(
-      shared.slideIndex,
-      shared.slideCount,
-      shared.visibleCount,
-    )
-
-    if (isAtEnd) {
-      return
-    }
-
-    const nextIndex = shared.slideIndex + 1
-
-    shared.scrollToSlide(nextIndex)
-  }
-
-  return (
-    <CarouselStep
-      isDisabled={isOnLastSlide}
-      label={label}
-      mark="›"
-      style={style}
-      onPress={handleNextPress}
-    >
-      {stepChildren}
-    </CarouselStep>
-  )
-}
+const SharedCarousel = createContext<CarouselShare | null>(null)
+const SharedCarouselScroller =
+  createContext<RefObject<ScrollViewInstance | null> | null>(null)

@@ -11,13 +11,137 @@ import {
 import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
-const RULE_THICKNESS = 1
-
 type ItemVariant = 'default' | 'outline' | 'muted'
 
 type ItemSize = 'default' | 'sm'
 
 type ItemMediaVariant = 'default' | 'icon' | 'image'
+
+type RowLook =
+  | (typeof looks)['rowDefault']
+  | (typeof looks)['rowOutline']
+  | (typeof looks)['rowMuted']
+
+type RowSizeLook = (typeof looks)['sizeDefault'] | (typeof looks)['sizeSmall']
+
+type MediaLook =
+  | (typeof looks)['mediaDefault']
+  | (typeof looks)['mediaIcon']
+  | (typeof looks)['mediaImage']
+
+interface ItemGroupProps {
+  children: ReactNode
+  style?: StyleProp<ViewStyle>
+}
+
+interface ItemSeparatorProps {
+  style?: StyleProp<ViewStyle>
+}
+
+interface ItemProps {
+  children: ReactNode
+  variant?: ItemVariant
+  size?: ItemSize
+  style?: StyleProp<ViewStyle>
+  entrance?: EntrancePreset
+}
+
+interface ItemMediaProps {
+  children: ReactNode
+  variant?: ItemMediaVariant
+  style?: StyleProp<ViewStyle>
+}
+
+interface ItemContentProps {
+  children: ReactNode
+  style?: StyleProp<ViewStyle>
+}
+
+interface ItemTitleProps {
+  children: ReactNode
+  style?: StyleProp<TextStyle>
+}
+
+interface ItemDescriptionProps {
+  children: ReactNode
+  style?: StyleProp<TextStyle>
+}
+
+interface ItemActionsProps {
+  children: ReactNode
+  style?: StyleProp<ViewStyle>
+}
+
+interface ItemHeaderProps {
+  children: ReactNode
+  style?: StyleProp<ViewStyle>
+}
+
+interface ItemFooterProps {
+  children: ReactNode
+  style?: StyleProp<ViewStyle>
+}
+
+export function ItemGroup({ children, style }: ItemGroupProps) {
+  return <View style={[looks.group, style]}>{children}</View>
+}
+
+export function ItemSeparator({ style }: ItemSeparatorProps) {
+  return <View style={[looks.rule, style]} />
+}
+
+export function Item({
+  children,
+  variant = 'default',
+  size = 'default',
+  style,
+  entrance = 'rise',
+}: ItemProps) {
+  const chosenLook = pickRowLook(variant)
+  const chosenSize = pickRowSize(size)
+
+  return (
+    <Entrance preset={entrance}>
+      <View style={[looks.row, chosenLook, chosenSize, style]}>{children}</View>
+    </Entrance>
+  )
+}
+
+export function ItemMedia({
+  children,
+  variant = 'default',
+  style,
+}: ItemMediaProps) {
+  const chosenLook = pickMediaLook(variant)
+
+  return <View style={[looks.media, chosenLook, style]}>{children}</View>
+}
+
+export function ItemContent({ children, style }: ItemContentProps) {
+  return <View style={[looks.content, style]}>{children}</View>
+}
+
+export function ItemTitle({ children, style }: ItemTitleProps) {
+  return <Text style={[looks.title, style]}>{children}</Text>
+}
+
+export function ItemDescription({ children, style }: ItemDescriptionProps) {
+  return <Text style={[looks.description, style]}>{children}</Text>
+}
+
+export function ItemActions({ children, style }: ItemActionsProps) {
+  return <View style={[looks.actions, style]}>{children}</View>
+}
+
+export function ItemHeader({ children, style }: ItemHeaderProps) {
+  return <View style={[looks.band, style]}>{children}</View>
+}
+
+export function ItemFooter({ children, style }: ItemFooterProps) {
+  return <View style={[looks.band, style]}>{children}</View>
+}
+
+const RULE_THICKNESS = 1
 
 const looks = StyleSheet.create({
   group: {
@@ -101,18 +225,6 @@ const looks = StyleSheet.create({
   },
 })
 
-type RowLook =
-  | (typeof looks)['rowDefault']
-  | (typeof looks)['rowOutline']
-  | (typeof looks)['rowMuted']
-
-type RowSizeLook = (typeof looks)['sizeDefault'] | (typeof looks)['sizeSmall']
-
-type MediaLook =
-  | (typeof looks)['mediaDefault']
-  | (typeof looks)['mediaIcon']
-  | (typeof looks)['mediaImage']
-
 function pickRowLook(variant: ItemVariant): RowLook {
   switch (variant) {
     case 'default':
@@ -147,116 +259,4 @@ function pickMediaLook(variant: ItemMediaVariant): MediaLook {
     case 'image':
       return looks.mediaImage
   }
-}
-
-interface ItemGroupProps {
-  children: ReactNode
-  style?: StyleProp<ViewStyle>
-}
-
-export function ItemGroup({ children, style }: ItemGroupProps) {
-  return <View style={[looks.group, style]}>{children}</View>
-}
-
-interface ItemSeparatorProps {
-  style?: StyleProp<ViewStyle>
-}
-
-export function ItemSeparator({ style }: ItemSeparatorProps) {
-  return <View style={[looks.rule, style]} />
-}
-
-interface ItemProps {
-  children: ReactNode
-  variant?: ItemVariant
-  size?: ItemSize
-  style?: StyleProp<ViewStyle>
-  entrance?: EntrancePreset
-}
-
-export function Item({
-  children,
-  variant = 'default',
-  size = 'default',
-  style,
-  entrance = 'rise',
-}: ItemProps) {
-  const chosenLook = pickRowLook(variant)
-  const chosenSize = pickRowSize(size)
-
-  return (
-    <Entrance preset={entrance}>
-      <View style={[looks.row, chosenLook, chosenSize, style]}>{children}</View>
-    </Entrance>
-  )
-}
-
-interface ItemMediaProps {
-  children: ReactNode
-  variant?: ItemMediaVariant
-  style?: StyleProp<ViewStyle>
-}
-
-export function ItemMedia({
-  children,
-  variant = 'default',
-  style,
-}: ItemMediaProps) {
-  const chosenLook = pickMediaLook(variant)
-
-  return <View style={[looks.media, chosenLook, style]}>{children}</View>
-}
-
-interface ItemContentProps {
-  children: ReactNode
-  style?: StyleProp<ViewStyle>
-}
-
-export function ItemContent({ children, style }: ItemContentProps) {
-  return <View style={[looks.content, style]}>{children}</View>
-}
-
-interface ItemTitleProps {
-  children: ReactNode
-  style?: StyleProp<TextStyle>
-}
-
-export function ItemTitle({ children, style }: ItemTitleProps) {
-  return <Text style={[looks.title, style]}>{children}</Text>
-}
-
-interface ItemDescriptionProps {
-  children: ReactNode
-  style?: StyleProp<TextStyle>
-}
-
-export function ItemDescription({ children, style }: ItemDescriptionProps) {
-  return <Text style={[looks.description, style]}>{children}</Text>
-}
-
-interface ItemActionsProps {
-  children: ReactNode
-  style?: StyleProp<ViewStyle>
-}
-
-export function ItemActions({ children, style }: ItemActionsProps) {
-  return <View style={[looks.actions, style]}>{children}</View>
-}
-
-interface ItemHeaderProps {
-  children: ReactNode
-  style?: StyleProp<ViewStyle>
-}
-
-export function ItemHeader({ children, style }: ItemHeaderProps) {
-  return <View style={[looks.band, style]}>{children}</View>
-}
-
-interface ItemFooterProps {
-  children: ReactNode
-  style?: StyleProp<ViewStyle>
-}
-
-export function ItemFooter({ children, style }: ItemFooterProps) {
-  return <View style={[looks.band, style]}>{children}</View>
 }

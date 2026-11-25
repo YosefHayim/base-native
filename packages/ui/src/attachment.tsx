@@ -26,6 +26,225 @@ type AttachmentOrientation = 'horizontal' | 'vertical'
 
 type AttachmentMediaVariant = 'icon' | 'image'
 
+type AttachmentBorderLook =
+  | (typeof looks)['borderIdle']
+  | (typeof looks)['borderQuiet']
+  | (typeof looks)['borderError']
+
+type AttachmentDirectionLook =
+  | (typeof looks)['directionRow']
+  | (typeof looks)['directionColumn']
+
+type AttachmentTextSize =
+  | (typeof looks)['textDefault']
+  | (typeof looks)['textCompact']
+
+type DescriptionColor =
+  | (typeof looks)['descriptionQuiet']
+  | (typeof looks)['descriptionError']
+
+interface AttachmentShare {
+  phase: AttachmentPhase
+  titleSize: AttachmentTextSize
+}
+
+interface AttachmentProps {
+  children: ReactNode
+  state?: AttachmentPhase
+  size?: AttachmentSize
+  orientation?: AttachmentOrientation
+  style?: StyleProp<ViewStyle>
+  entrance?: EntrancePreset
+}
+
+interface AttachmentGroupProps {
+  children: ReactNode
+  style?: StyleProp<ViewStyle>
+}
+
+interface AttachmentMediaProps {
+  children: ReactNode
+  variant?: AttachmentMediaVariant
+  style?: StyleProp<ViewStyle>
+}
+
+interface AttachmentContentProps {
+  children: ReactNode
+  style?: StyleProp<ViewStyle>
+}
+
+interface AttachmentTitleProps {
+  children: ReactNode
+  style?: StyleProp<TextStyle>
+}
+
+interface AttachmentDescriptionProps {
+  children: ReactNode
+  style?: StyleProp<TextStyle>
+}
+
+interface AttachmentActionsProps {
+  children: ReactNode
+  style?: StyleProp<ViewStyle>
+}
+
+interface AttachmentActionProps {
+  children: ReactNode
+  onPress?: () => void
+  style?: StyleProp<ViewStyle>
+}
+
+interface AttachmentTriggerProps {
+  children: ReactNode
+  onPress?: () => void
+  style?: StyleProp<ViewStyle>
+}
+
+export function Attachment({
+  children,
+  state = 'done',
+  size = 'default',
+  orientation = 'horizontal',
+  style,
+  entrance = 'rise',
+}: AttachmentProps) {
+  const chosenBorder = pickAttachmentBorder(state)
+  const chosenDirection = pickAttachmentDirection(orientation)
+  const chosenTitleSize = pickAttachmentTextSize(size)
+  const attachmentLook = [looks.plate, chosenDirection, chosenBorder, style]
+
+  return (
+    <Entrance preset={entrance}>
+      <sharedAttachment.Provider
+        value={{ phase: state, titleSize: chosenTitleSize }}
+      >
+        <View style={attachmentLook}>{children}</View>
+      </sharedAttachment.Provider>
+    </Entrance>
+  )
+}
+
+export function AttachmentGroup({ children, style }: AttachmentGroupProps) {
+  return (
+    <ScrollView
+      contentContainerStyle={looks.groupContent}
+      horizontal
+      showsHorizontalScrollIndicator={false}
+      style={[looks.group, style]}
+    >
+      {children}
+    </ScrollView>
+  )
+}
+
+export function AttachmentMedia({
+  children,
+  variant = 'icon',
+  style,
+}: AttachmentMediaProps): ReactElement {
+  switch (variant) {
+    case 'icon':
+      return (
+        <View style={[looks.media, looks.mediaIcon, style]}>{children}</View>
+      )
+
+    case 'image':
+      return (
+        <View style={[looks.media, looks.mediaImage, style]}>
+          <View style={looks.mediaFill}>{children}</View>
+        </View>
+      )
+  }
+}
+
+export function AttachmentContent({ children, style }: AttachmentContentProps) {
+  return <View style={[looks.content, style]}>{children}</View>
+}
+
+export function AttachmentTitle({ children, style }: AttachmentTitleProps) {
+  const attachmentShare = useContext(sharedAttachment)
+  const titleLook = [looks.title, attachmentShare.titleSize, style]
+  const titleLineCount = 1
+
+  return (
+    <Text numberOfLines={titleLineCount} style={titleLook}>
+      {children}
+    </Text>
+  )
+}
+
+export function AttachmentDescription({
+  children,
+  style,
+}: AttachmentDescriptionProps) {
+  const attachmentShare = useContext(sharedAttachment)
+  const chosenColor = pickDescriptionColor(attachmentShare.phase)
+  const descriptionLook = [looks.description, chosenColor, style]
+  const descriptionLineCount = 1
+
+  return (
+    <Text numberOfLines={descriptionLineCount} style={descriptionLook}>
+      {children}
+    </Text>
+  )
+}
+
+export function AttachmentActions({ children, style }: AttachmentActionsProps) {
+  return <View style={[looks.actions, style]}>{children}</View>
+}
+
+export function AttachmentAction({
+  children,
+  onPress,
+  style,
+}: AttachmentActionProps) {
+  function handleActionPress() {
+    const isMissingPress = onPress == null
+
+    if (isMissingPress) {
+      return
+    }
+
+    onPress()
+  }
+
+  return (
+    <Pressable
+      accessibilityRole="button"
+      onPress={handleActionPress}
+      style={[looks.actionHit, style]}
+    >
+      {children}
+    </Pressable>
+  )
+}
+
+export function AttachmentTrigger({
+  children,
+  onPress,
+  style,
+}: AttachmentTriggerProps) {
+  function handleTriggerPress() {
+    const isMissingPress = onPress == null
+
+    if (isMissingPress) {
+      return
+    }
+
+    onPress()
+  }
+
+  return (
+    <Pressable
+      accessibilityRole="button"
+      onPress={handleTriggerPress}
+      style={[looks.trigger, style]}
+    >
+      {children}
+    </Pressable>
+  )
+}
+
 const attachmentBorderWidth = 1
 const triggerLayer = 1
 const actionLayer = 2
@@ -136,34 +355,6 @@ const looks = StyleSheet.create({
   },
 })
 
-type AttachmentBorderLook =
-  | (typeof looks)['borderIdle']
-  | (typeof looks)['borderQuiet']
-  | (typeof looks)['borderError']
-
-type AttachmentDirectionLook =
-  | (typeof looks)['directionRow']
-  | (typeof looks)['directionColumn']
-
-type AttachmentTextSize =
-  | (typeof looks)['textDefault']
-  | (typeof looks)['textCompact']
-
-type DescriptionColor =
-  | (typeof looks)['descriptionQuiet']
-  | (typeof looks)['descriptionError']
-
-interface AttachmentShare {
-  phase: AttachmentPhase
-  titleSize: AttachmentTextSize
-}
-
-// A View does not pass the phase or the text size down to its text.
-const sharedAttachment = createContext<AttachmentShare>({
-  phase: 'done',
-  titleSize: looks.textDefault,
-})
-
 function pickAttachmentBorder(phase: AttachmentPhase): AttachmentBorderLook {
   switch (phase) {
     case 'idle':
@@ -227,199 +418,8 @@ function pickDescriptionColor(phase: AttachmentPhase): DescriptionColor {
   }
 }
 
-interface AttachmentProps {
-  children: ReactNode
-  state?: AttachmentPhase
-  size?: AttachmentSize
-  orientation?: AttachmentOrientation
-  style?: StyleProp<ViewStyle>
-  entrance?: EntrancePreset
-}
-
-export function Attachment({
-  children,
-  state = 'done',
-  size = 'default',
-  orientation = 'horizontal',
-  style,
-  entrance = 'rise',
-}: AttachmentProps) {
-  const chosenBorder = pickAttachmentBorder(state)
-  const chosenDirection = pickAttachmentDirection(orientation)
-  const chosenTitleSize = pickAttachmentTextSize(size)
-  const attachmentLook = [looks.plate, chosenDirection, chosenBorder, style]
-
-  return (
-    <Entrance preset={entrance}>
-      <sharedAttachment.Provider
-        value={{ phase: state, titleSize: chosenTitleSize }}
-      >
-        <View style={attachmentLook}>{children}</View>
-      </sharedAttachment.Provider>
-    </Entrance>
-  )
-}
-
-interface AttachmentGroupProps {
-  children: ReactNode
-  style?: StyleProp<ViewStyle>
-}
-
-export function AttachmentGroup({ children, style }: AttachmentGroupProps) {
-  return (
-    <ScrollView
-      contentContainerStyle={looks.groupContent}
-      horizontal
-      showsHorizontalScrollIndicator={false}
-      style={[looks.group, style]}
-    >
-      {children}
-    </ScrollView>
-  )
-}
-
-interface AttachmentMediaProps {
-  children: ReactNode
-  variant?: AttachmentMediaVariant
-  style?: StyleProp<ViewStyle>
-}
-
-export function AttachmentMedia({
-  children,
-  variant = 'icon',
-  style,
-}: AttachmentMediaProps): ReactElement {
-  switch (variant) {
-    case 'icon':
-      return (
-        <View style={[looks.media, looks.mediaIcon, style]}>{children}</View>
-      )
-
-    case 'image':
-      return (
-        <View style={[looks.media, looks.mediaImage, style]}>
-          <View style={looks.mediaFill}>{children}</View>
-        </View>
-      )
-  }
-}
-
-interface AttachmentContentProps {
-  children: ReactNode
-  style?: StyleProp<ViewStyle>
-}
-
-export function AttachmentContent({ children, style }: AttachmentContentProps) {
-  return <View style={[looks.content, style]}>{children}</View>
-}
-
-interface AttachmentTitleProps {
-  children: ReactNode
-  style?: StyleProp<TextStyle>
-}
-
-export function AttachmentTitle({ children, style }: AttachmentTitleProps) {
-  const attachmentShare = useContext(sharedAttachment)
-  const titleLook = [looks.title, attachmentShare.titleSize, style]
-  const titleLineCount = 1
-
-  return (
-    <Text numberOfLines={titleLineCount} style={titleLook}>
-      {children}
-    </Text>
-  )
-}
-
-interface AttachmentDescriptionProps {
-  children: ReactNode
-  style?: StyleProp<TextStyle>
-}
-
-export function AttachmentDescription({
-  children,
-  style,
-}: AttachmentDescriptionProps) {
-  const attachmentShare = useContext(sharedAttachment)
-  const chosenColor = pickDescriptionColor(attachmentShare.phase)
-  const descriptionLook = [looks.description, chosenColor, style]
-  const descriptionLineCount = 1
-
-  return (
-    <Text numberOfLines={descriptionLineCount} style={descriptionLook}>
-      {children}
-    </Text>
-  )
-}
-
-interface AttachmentActionsProps {
-  children: ReactNode
-  style?: StyleProp<ViewStyle>
-}
-
-export function AttachmentActions({ children, style }: AttachmentActionsProps) {
-  return <View style={[looks.actions, style]}>{children}</View>
-}
-
-interface AttachmentActionProps {
-  children: ReactNode
-  onPress?: () => void
-  style?: StyleProp<ViewStyle>
-}
-
-export function AttachmentAction({
-  children,
-  onPress,
-  style,
-}: AttachmentActionProps) {
-  function handleActionPress() {
-    const isMissingPress = onPress == null
-
-    if (isMissingPress) {
-      return
-    }
-
-    onPress()
-  }
-
-  return (
-    <Pressable
-      accessibilityRole="button"
-      onPress={handleActionPress}
-      style={[looks.actionHit, style]}
-    >
-      {children}
-    </Pressable>
-  )
-}
-
-interface AttachmentTriggerProps {
-  children: ReactNode
-  onPress?: () => void
-  style?: StyleProp<ViewStyle>
-}
-
-export function AttachmentTrigger({
-  children,
-  onPress,
-  style,
-}: AttachmentTriggerProps) {
-  function handleTriggerPress() {
-    const isMissingPress = onPress == null
-
-    if (isMissingPress) {
-      return
-    }
-
-    onPress()
-  }
-
-  return (
-    <Pressable
-      accessibilityRole="button"
-      onPress={handleTriggerPress}
-      style={[looks.trigger, style]}
-    >
-      {children}
-    </Pressable>
-  )
-}
+// A View does not pass the phase or the text size down to its text.
+const sharedAttachment = createContext<AttachmentShare>({
+  phase: 'done',
+  titleSize: looks.textDefault,
+})

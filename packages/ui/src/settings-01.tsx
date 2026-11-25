@@ -26,116 +26,6 @@ import {
 import { TextField } from './text-field'
 import { theme } from './theme'
 
-const screenMinHeight = 560
-const formMaxWidth = 640
-const fillShare = 1
-const hairlineWidth = 1
-
-const looks = StyleSheet.create({
-  screen: {
-    alignSelf: 'stretch',
-    width: '100%',
-    minHeight: screenMinHeight,
-  },
-  inset: {
-    flex: fillShare,
-    padding: theme.dialogPadding,
-    gap: theme.dialogGap,
-  },
-  main: {
-    width: '100%',
-    maxWidth: formMaxWidth,
-  },
-  sidebarTitle: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-    fontWeight: '600',
-  },
-  stack: {
-    width: '100%',
-    gap: theme.dialogGap,
-  },
-  intro: {
-    width: '100%',
-    gap: theme.captionGap,
-  },
-  title: {
-    color: theme.foreground,
-    fontSize: theme.titleSize,
-    fontWeight: '500',
-  },
-  plainLine: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-  },
-  muted: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-  },
-  priceLine: {
-    color: theme.foreground,
-    fontSize: theme.titleSize,
-    fontWeight: '500',
-  },
-  confirmation: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-  },
-  fieldRow: {
-    flexDirection: 'row',
-    gap: theme.dialogGap,
-    width: '100%',
-  },
-  fieldShare: {
-    flex: fillShare,
-  },
-  choiceColumn: {
-    width: '100%',
-    gap: theme.dialogGap,
-  },
-  framed: {
-    gap: theme.captionGap,
-    padding: theme.dialogGap,
-    borderWidth: hairlineWidth,
-    borderColor: theme.border,
-    borderRadius: theme.radiusMedium,
-    backgroundColor: theme.background,
-  },
-  choiceChosen: {
-    borderColor: theme.foreground,
-    backgroundColor: theme.secondary,
-  },
-  splitLine: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    gap: theme.dialogGap,
-    width: '100%',
-    paddingVertical: theme.actionGap,
-  },
-  splitCopy: {
-    flex: fillShare,
-    gap: theme.captionGap,
-  },
-  personStack: {
-    width: '100%',
-    gap: theme.captionGap,
-  },
-  rolePlate: {
-    alignSelf: 'flex-start',
-    paddingHorizontal: theme.actionGap,
-    paddingVertical: theme.captionGap,
-    borderRadius: theme.radiusMedium,
-    backgroundColor: theme.secondary,
-  },
-  pricePlate: {
-    paddingHorizontal: theme.dialogGap,
-    paddingVertical: theme.actionGap,
-    borderRadius: theme.radiusMedium,
-    backgroundColor: theme.secondary,
-  },
-})
-
 export type SettingsPage =
   | 'profile'
   | 'profileTwo'
@@ -378,71 +268,6 @@ interface ConnectionLineProps {
 interface ConnectionBoardProps {
   board: ConnectionBoardWords
   layout: ConnectionLayout
-}
-
-function readCurrentLinkId(page: SettingsPage): string {
-  switch (page) {
-    case 'profile':
-    case 'profileTwo':
-    case 'profileThree':
-      return 'profile'
-
-    case 'company':
-      return 'company'
-
-    case 'password':
-      return 'password'
-
-    case 'appearance':
-      return 'appearance'
-
-    case 'team':
-    case 'teamTwo':
-    case 'teamThree':
-      return 'team'
-
-    case 'members':
-      return 'members'
-
-    case 'billing':
-    case 'billingTwo':
-    case 'billingThree':
-    case 'billingFour':
-    case 'billingFive':
-    case 'billingSix':
-      return 'billing'
-
-    case 'notifications':
-    case 'notificationsTwo':
-    case 'notificationsThree':
-      return 'notifications'
-
-    case 'integrations':
-    case 'integrationsTwo':
-      return 'integrations'
-  }
-}
-
-function readFirstChoiceId(choices: readonly DeskChoice[]): string | null {
-  const firstChoice = choices[0]
-
-  const isFirstMissing = firstChoice == null
-
-  if (isFirstMissing) {
-    return null
-  }
-
-  return firstChoice.id
-}
-
-function pickChoiceLook(isChosen: boolean) {
-  const isChoiceChosen = isChosen
-
-  if (isChoiceChosen) {
-    return [looks.framed, looks.choiceChosen]
-  }
-
-  return looks.framed
 }
 
 function showHeading(heading: string) {
@@ -1086,4 +911,179 @@ export function SettingsScreen({
       </SidebarProvider>
     </Entrance>
   )
+}
+
+const screenMinHeight = 560
+const formMaxWidth = 640
+const fillShare = 1
+const hairlineWidth = 1
+
+const looks = StyleSheet.create({
+  screen: {
+    alignSelf: 'stretch',
+    width: '100%',
+    minHeight: screenMinHeight,
+  },
+  inset: {
+    flex: fillShare,
+    padding: theme.dialogPadding,
+    gap: theme.dialogGap,
+  },
+  main: {
+    width: '100%',
+    maxWidth: formMaxWidth,
+  },
+  sidebarTitle: {
+    color: theme.foreground,
+    fontSize: theme.labelSize,
+    fontWeight: '600',
+  },
+  stack: {
+    width: '100%',
+    gap: theme.dialogGap,
+  },
+  intro: {
+    width: '100%',
+    gap: theme.captionGap,
+  },
+  title: {
+    color: theme.foreground,
+    fontSize: theme.titleSize,
+    fontWeight: '500',
+  },
+  plainLine: {
+    color: theme.foreground,
+    fontSize: theme.labelSize,
+  },
+  muted: {
+    color: theme.mutedForeground,
+    fontSize: theme.labelSize,
+  },
+  priceLine: {
+    color: theme.foreground,
+    fontSize: theme.titleSize,
+    fontWeight: '500',
+  },
+  confirmation: {
+    color: theme.foreground,
+    fontSize: theme.labelSize,
+  },
+  fieldRow: {
+    flexDirection: 'row',
+    gap: theme.dialogGap,
+    width: '100%',
+  },
+  fieldShare: {
+    flex: fillShare,
+  },
+  choiceColumn: {
+    width: '100%',
+    gap: theme.dialogGap,
+  },
+  framed: {
+    gap: theme.captionGap,
+    padding: theme.dialogGap,
+    borderWidth: hairlineWidth,
+    borderColor: theme.border,
+    borderRadius: theme.radiusMedium,
+    backgroundColor: theme.background,
+  },
+  choiceChosen: {
+    borderColor: theme.foreground,
+    backgroundColor: theme.secondary,
+  },
+  splitLine: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: theme.dialogGap,
+    width: '100%',
+    paddingVertical: theme.actionGap,
+  },
+  splitCopy: {
+    flex: fillShare,
+    gap: theme.captionGap,
+  },
+  personStack: {
+    width: '100%',
+    gap: theme.captionGap,
+  },
+  rolePlate: {
+    alignSelf: 'flex-start',
+    paddingHorizontal: theme.actionGap,
+    paddingVertical: theme.captionGap,
+    borderRadius: theme.radiusMedium,
+    backgroundColor: theme.secondary,
+  },
+  pricePlate: {
+    paddingHorizontal: theme.dialogGap,
+    paddingVertical: theme.actionGap,
+    borderRadius: theme.radiusMedium,
+    backgroundColor: theme.secondary,
+  },
+})
+
+function readCurrentLinkId(page: SettingsPage): string {
+  switch (page) {
+    case 'profile':
+    case 'profileTwo':
+    case 'profileThree':
+      return 'profile'
+
+    case 'company':
+      return 'company'
+
+    case 'password':
+      return 'password'
+
+    case 'appearance':
+      return 'appearance'
+
+    case 'team':
+    case 'teamTwo':
+    case 'teamThree':
+      return 'team'
+
+    case 'members':
+      return 'members'
+
+    case 'billing':
+    case 'billingTwo':
+    case 'billingThree':
+    case 'billingFour':
+    case 'billingFive':
+    case 'billingSix':
+      return 'billing'
+
+    case 'notifications':
+    case 'notificationsTwo':
+    case 'notificationsThree':
+      return 'notifications'
+
+    case 'integrations':
+    case 'integrationsTwo':
+      return 'integrations'
+  }
+}
+
+function readFirstChoiceId(choices: readonly DeskChoice[]): string | null {
+  const firstChoice = choices[0]
+
+  const isFirstMissing = firstChoice == null
+
+  if (isFirstMissing) {
+    return null
+  }
+
+  return firstChoice.id
+}
+
+function pickChoiceLook(isChosen: boolean) {
+  const isChoiceChosen = isChosen
+
+  if (isChoiceChosen) {
+    return [looks.framed, looks.choiceChosen]
+  }
+
+  return looks.framed
 }

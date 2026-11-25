@@ -4,14 +4,6 @@ import { type StyleProp, StyleSheet, Text, type TextStyle } from 'react-native'
 import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
-const looks = StyleSheet.create({
-  label: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-    fontWeight: '500',
-  },
-})
-
 interface LabelProps {
   children: ReactNode
   style?: StyleProp<TextStyle>
@@ -27,3 +19,11 @@ export function Label({ children, style, entrance = 'rise' }: LabelProps) {
     </Entrance>
   )
 }
+
+const looks = StyleSheet.create({
+  label: {
+    color: theme.foreground,
+    fontSize: theme.labelSize,
+    fontWeight: '500',
+  },
+})

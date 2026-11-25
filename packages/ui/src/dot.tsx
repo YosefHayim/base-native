@@ -5,22 +5,6 @@ import { theme } from './theme'
 
 export type DotSize = 's' | 'm' | 'l' | 'xl'
 
-function readDotSide(size: DotSize): number {
-  switch (size) {
-    case 's':
-      return 6
-
-    case 'm':
-      return 8
-
-    case 'l':
-      return 10
-
-    case 'xl':
-      return 12
-  }
-}
-
 interface DotProps {
   size?: DotSize
   entrance?: EntrancePreset
@@ -41,4 +25,20 @@ export function Dot({ size = 'm', entrance = 'rise' }: DotProps) {
       <View style={dotStyle} />
     </Entrance>
   )
+}
+
+function readDotSide(size: DotSize): number {
+  switch (size) {
+    case 's':
+      return 6
+
+    case 'm':
+      return 8
+
+    case 'l':
+      return 10
+
+    case 'xl':
+      return 12
+  }
 }

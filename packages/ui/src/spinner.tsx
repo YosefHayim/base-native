@@ -14,65 +14,7 @@ import Svg, { Circle } from 'react-native-svg'
 import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
-const SPINNER_SMALL_SIZE = 12
-const SPINNER_DEFAULT_SIZE = 16
-const SPINNER_LARGE_SIZE = 24
-const SPINNER_EXTRA_LARGE_SIZE = 32
-const SPIN_START = 0
-const SPIN_END = 1
-const spinnerStroke = 2
-
 export type SpinnerSize = 'sm' | 'default' | 'lg' | 'xl'
-
-function readDashOffset(circumference: number, drawn: number): number {
-  return circumference * (1 - drawn)
-}
-
-export function readSpinnerSide(size: SpinnerSize): number {
-  switch (size) {
-    case 'sm':
-      return SPINNER_SMALL_SIZE
-
-    case 'default':
-      return SPINNER_DEFAULT_SIZE
-
-    case 'lg':
-      return SPINNER_LARGE_SIZE
-
-    case 'xl':
-      return SPINNER_EXTRA_LARGE_SIZE
-  }
-}
-
-export function pickSpinnerBox(size: SpinnerSize): ViewStyle {
-  const side = readSpinnerSide(size)
-
-  return {
-    width: side,
-    height: side,
-  }
-}
-
-function createSpin() {
-  return new Animated.Value(SPIN_START)
-}
-
-function createDraw() {
-  return new Animated.Value(SPIN_START)
-}
-
-const looks = StyleSheet.create({
-  beside: {
-    alignItems: 'center',
-    alignSelf: 'flex-start',
-    flexDirection: 'row',
-    gap: theme.actionGap,
-  },
-  label: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-  },
-})
 
 interface SpinnerProps {
   size?: SpinnerSize
@@ -218,3 +160,61 @@ export function Spinner({
     </Entrance>
   )
 }
+
+const looks = StyleSheet.create({
+  beside: {
+    alignItems: 'center',
+    alignSelf: 'flex-start',
+    flexDirection: 'row',
+    gap: theme.actionGap,
+  },
+  label: {
+    color: theme.mutedForeground,
+    fontSize: theme.labelSize,
+  },
+})
+
+function readDashOffset(circumference: number, drawn: number): number {
+  return circumference * (1 - drawn)
+}
+
+export function readSpinnerSide(size: SpinnerSize): number {
+  switch (size) {
+    case 'sm':
+      return SPINNER_SMALL_SIZE
+
+    case 'default':
+      return SPINNER_DEFAULT_SIZE
+
+    case 'lg':
+      return SPINNER_LARGE_SIZE
+
+    case 'xl':
+      return SPINNER_EXTRA_LARGE_SIZE
+  }
+}
+
+export function pickSpinnerBox(size: SpinnerSize): ViewStyle {
+  const side = readSpinnerSide(size)
+
+  return {
+    width: side,
+    height: side,
+  }
+}
+
+function createSpin() {
+  return new Animated.Value(SPIN_START)
+}
+
+function createDraw() {
+  return new Animated.Value(SPIN_START)
+}
+
+const SPINNER_SMALL_SIZE = 12
+const SPINNER_DEFAULT_SIZE = 16
+const SPINNER_LARGE_SIZE = 24
+const SPINNER_EXTRA_LARGE_SIZE = 32
+const SPIN_START = 0
+const SPIN_END = 1
+const spinnerStroke = 2

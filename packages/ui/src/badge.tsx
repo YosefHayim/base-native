@@ -19,56 +19,48 @@ interface BadgeColors {
   textDecorationLine: 'none' | 'underline'
 }
 
-export function pickBadgeColors(variant: BadgeVariant): BadgeColors {
-  switch (variant) {
-    case 'default':
-      return {
-        backgroundColor: theme.primary,
-        borderColor: theme.transparent,
-        color: theme.primaryForeground,
-        textDecorationLine: 'none',
-      }
+interface BadgeLook {
+  plate: (typeof looks)['defaultPlate']
+  label: (typeof looks)['defaultLabel']
+}
 
-    case 'secondary':
-      return {
-        backgroundColor: theme.secondary,
-        borderColor: theme.transparent,
-        color: theme.secondaryForeground,
-        textDecorationLine: 'none',
-      }
+interface BadgeChildProps {
+  children: ReactNode
+  labelLook: (typeof looks)['defaultLabel']
+}
 
-    case 'destructive':
-      return {
-        backgroundColor: theme.destructive,
-        borderColor: theme.transparent,
-        color: theme.destructiveForeground,
-        textDecorationLine: 'none',
-      }
+interface BadgeProps {
+  children: ReactNode
+  style?: ViewStyle
+  variant?: BadgeVariant
+  entrance?: EntrancePreset
+}
 
-    case 'outline':
-      return {
-        backgroundColor: theme.transparent,
-        borderColor: theme.border,
-        color: theme.foreground,
-        textDecorationLine: 'none',
-      }
+function BadgeChild({ children, labelLook }: BadgeChildProps) {
+  const isStringChild = typeof children == 'string'
 
-    case 'ghost':
-      return {
-        backgroundColor: theme.transparent,
-        borderColor: theme.transparent,
-        color: theme.foreground,
-        textDecorationLine: 'none',
-      }
-
-    case 'link':
-      return {
-        backgroundColor: theme.transparent,
-        borderColor: theme.transparent,
-        color: theme.primary,
-        textDecorationLine: 'underline',
-      }
+  if (isStringChild) {
+    return <Text style={[looks.label, labelLook]}>{children}</Text>
   }
+
+  return children
+}
+
+export function Badge({
+  children,
+  style,
+  variant = 'default',
+  entrance = 'rise',
+}: BadgeProps) {
+  const chosenLook = pickBadgeLook(variant)
+
+  return (
+    <Entrance preset={entrance}>
+      <View style={[looks.plate, chosenLook.plate, style]}>
+        <BadgeChild labelLook={chosenLook.label}>{children}</BadgeChild>
+      </View>
+    </Entrance>
+  )
 }
 
 const defaultColors = pickBadgeColors('default')
@@ -148,9 +140,56 @@ const looks = StyleSheet.create({
   },
 })
 
-interface BadgeLook {
-  plate: (typeof looks)['defaultPlate']
-  label: (typeof looks)['defaultLabel']
+export function pickBadgeColors(variant: BadgeVariant): BadgeColors {
+  switch (variant) {
+    case 'default':
+      return {
+        backgroundColor: theme.primary,
+        borderColor: theme.transparent,
+        color: theme.primaryForeground,
+        textDecorationLine: 'none',
+      }
+
+    case 'secondary':
+      return {
+        backgroundColor: theme.secondary,
+        borderColor: theme.transparent,
+        color: theme.secondaryForeground,
+        textDecorationLine: 'none',
+      }
+
+    case 'destructive':
+      return {
+        backgroundColor: theme.destructive,
+        borderColor: theme.transparent,
+        color: theme.destructiveForeground,
+        textDecorationLine: 'none',
+      }
+
+    case 'outline':
+      return {
+        backgroundColor: theme.transparent,
+        borderColor: theme.border,
+        color: theme.foreground,
+        textDecorationLine: 'none',
+      }
+
+    case 'ghost':
+      return {
+        backgroundColor: theme.transparent,
+        borderColor: theme.transparent,
+        color: theme.foreground,
+        textDecorationLine: 'none',
+      }
+
+    case 'link':
+      return {
+        backgroundColor: theme.transparent,
+        borderColor: theme.transparent,
+        color: theme.primary,
+        textDecorationLine: 'underline',
+      }
+  }
 }
 
 function pickBadgeLook(variant: BadgeVariant): BadgeLook {
@@ -191,43 +230,4 @@ function pickBadgeLook(variant: BadgeVariant): BadgeLook {
         label: looks.linkLabel,
       }
   }
-}
-
-interface BadgeChildProps {
-  children: ReactNode
-  labelLook: (typeof looks)['defaultLabel']
-}
-
-function BadgeChild({ children, labelLook }: BadgeChildProps) {
-  const isStringChild = typeof children == 'string'
-
-  if (isStringChild) {
-    return <Text style={[looks.label, labelLook]}>{children}</Text>
-  }
-
-  return children
-}
-
-interface BadgeProps {
-  children: ReactNode
-  style?: ViewStyle
-  variant?: BadgeVariant
-  entrance?: EntrancePreset
-}
-
-export function Badge({
-  children,
-  style,
-  variant = 'default',
-  entrance = 'rise',
-}: BadgeProps) {
-  const chosenLook = pickBadgeLook(variant)
-
-  return (
-    <Entrance preset={entrance}>
-      <View style={[looks.plate, chosenLook.plate, style]}>
-        <BadgeChild labelLook={chosenLook.label}>{children}</BadgeChild>
-      </View>
-    </Entrance>
-  )
 }

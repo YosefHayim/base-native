@@ -10,35 +10,9 @@ import {
 
 export type EntrancePreset = 'none' | 'fade' | 'rise'
 
-const ENTRANCE_MILLISECONDS = 200
-const RISE_DISTANCE = 8
-
 interface EntranceStart {
   opacity: number
   slide: number
-}
-
-export function pickEntranceStart(preset: EntrancePreset): EntranceStart {
-  switch (preset) {
-    case 'none':
-      return { opacity: 1, slide: 0 }
-
-    case 'fade':
-      return { opacity: 0, slide: 0 }
-
-    case 'rise':
-      return { opacity: 0, slide: RISE_DISTANCE }
-  }
-}
-
-function canUseNativeDriver(): boolean {
-  const isWeb = Platform.OS == 'web'
-
-  if (isWeb) {
-    return false
-  }
-
-  return true
 }
 
 interface EntranceProps {
@@ -112,3 +86,29 @@ export function Entrance({
     </Animated.View>
   )
 }
+
+export function pickEntranceStart(preset: EntrancePreset): EntranceStart {
+  switch (preset) {
+    case 'none':
+      return { opacity: 1, slide: 0 }
+
+    case 'fade':
+      return { opacity: 0, slide: 0 }
+
+    case 'rise':
+      return { opacity: 0, slide: RISE_DISTANCE }
+  }
+}
+
+function canUseNativeDriver(): boolean {
+  const isWeb = Platform.OS == 'web'
+
+  if (isWeb) {
+    return false
+  }
+
+  return true
+}
+
+const ENTRANCE_MILLISECONDS = 200
+const RISE_DISTANCE = 8

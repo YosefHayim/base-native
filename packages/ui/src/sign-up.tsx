@@ -168,274 +168,6 @@ interface SignUpSidebarProps {
   signUp: SignUpView
 }
 
-const noSublinks: readonly string[] = []
-const formMaxWidth = 400
-const mockupPlateWidth = 320
-const mockupPlateHeight = 280
-const imagePlateWidth = 300
-const imagePlateHeight = 440
-const appPlateWidth = 148
-const appPlateHeight = 300
-const sidebarWidth = 168
-const cardBorderWidth = 1
-
-const looks = StyleSheet.create({
-  screen: {
-    width: '100%',
-    alignItems: 'center',
-    padding: theme.dialogGap,
-    gap: theme.dialogGap,
-  },
-  headerScreen: {
-    width: '100%',
-    alignItems: 'stretch',
-    gap: theme.dialogGap,
-  },
-  split: {
-    width: '100%',
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    alignItems: 'flex-start',
-    justifyContent: 'center',
-    gap: theme.dialogGap,
-  },
-  form: {
-    width: formMaxWidth,
-    gap: theme.actionGap,
-  },
-  card: {
-    width: formMaxWidth,
-    gap: theme.actionGap,
-    padding: theme.dialogGap,
-    borderWidth: cardBorderWidth,
-    borderColor: theme.border,
-    borderRadius: theme.radiusLarge,
-    backgroundColor: theme.card,
-  },
-  asideColumn: {
-    gap: theme.dialogGap,
-  },
-  asideRow: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    alignItems: 'center',
-    gap: theme.dialogGap,
-  },
-  sidebar: {
-    width: sidebarWidth,
-    gap: theme.actionGap,
-    padding: theme.dialogGap,
-    borderRadius: theme.radiusLarge,
-    backgroundColor: theme.sidebar,
-  },
-  heading: {
-    color: theme.foreground,
-    fontSize: theme.titleSize,
-    fontWeight: '600',
-  },
-  lead: {
-    color: theme.mutedForeground,
-    fontSize: theme.bodySize,
-  },
-  stepCaption: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-    fontWeight: '500',
-  },
-  currentStep: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-    fontWeight: '600',
-  },
-  restingStep: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-  },
-  confirmation: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-  },
-  quoteBlock: {
-    width: formMaxWidth,
-    gap: theme.actionGap,
-    justifyContent: 'center',
-  },
-  quote: {
-    color: theme.foreground,
-    fontSize: theme.titleSize,
-    fontWeight: '500',
-  },
-  quoteName: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-    fontWeight: '600',
-  },
-  quoteRole: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-  },
-  plate: {
-    justifyContent: 'flex-end',
-    padding: theme.dialogGap,
-    borderRadius: theme.radiusLarge,
-    backgroundColor: theme.secondary,
-  },
-  mockupPlate: {
-    width: mockupPlateWidth,
-    height: mockupPlateHeight,
-  },
-  imagePlate: {
-    width: imagePlateWidth,
-    height: imagePlateHeight,
-  },
-  appPlate: {
-    width: appPlateWidth,
-    height: appPlateHeight,
-  },
-  plateCaption: {
-    color: theme.secondaryForeground,
-    fontSize: theme.labelSize,
-  },
-  socialRow: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    alignItems: 'center',
-    gap: theme.actionGap,
-  },
-})
-
-function pickFormLook(isCard: boolean) {
-  const isOnCard = isCard
-
-  if (isOnCard) {
-    return looks.card
-  }
-
-  return looks.form
-}
-
-function pickPlateSize(size: SignUpPlateSize) {
-  switch (size) {
-    case 'app':
-      return looks.appPlate
-
-    case 'image':
-      return looks.imagePlate
-
-    case 'mockup':
-      return looks.mockupPlate
-  }
-}
-
-function pickStepLook(isCurrent: boolean) {
-  const isThisStepCurrent = isCurrent
-
-  if (isThisStepCurrent) {
-    return looks.currentStep
-  }
-
-  return looks.restingStep
-}
-
-function readAccountFields(signUp: SignUpView): readonly SignUpField[] {
-  const nameField: SignUpField = {
-    fieldKind: 'text',
-    id: 'name',
-    label: signUp.words.nameLabel,
-    placeholder: signUp.words.namePlaceholder,
-    typedLine: signUp.draft.typedName,
-    typeLine: signUp.actions.typeName,
-  }
-
-  const emailField: SignUpField = {
-    fieldKind: 'email',
-    id: 'email',
-    label: signUp.words.emailLabel,
-    placeholder: signUp.words.emailPlaceholder,
-    typedLine: signUp.draft.typedEmail,
-    typeLine: signUp.actions.typeEmail,
-  }
-
-  const passwordField: SignUpField = {
-    fieldKind: 'password',
-    id: 'password',
-    label: signUp.words.passwordLabel,
-    placeholder: signUp.words.passwordPlaceholder,
-    typedLine: signUp.draft.typedPassword,
-    typeLine: signUp.actions.typePassword,
-  }
-
-  return [nameField, emailField, passwordField]
-}
-
-function readPasswordFields(
-  showsRepeat: boolean,
-  signUp: SignUpView,
-): readonly SignUpField[] {
-  const passwordField: SignUpField = {
-    fieldKind: 'password',
-    id: 'password',
-    label: signUp.words.passwordLabel,
-    placeholder: signUp.words.passwordPlaceholder,
-    typedLine: signUp.draft.typedPassword,
-    typeLine: signUp.actions.typePassword,
-  }
-
-  const isRepeatHidden = showsRepeat == false
-
-  if (isRepeatHidden) {
-    return [passwordField]
-  }
-
-  const repeatField: SignUpField = {
-    fieldKind: 'password',
-    id: 'repeat',
-    label: signUp.words.confirmPasswordLabel,
-    placeholder: signUp.words.confirmPasswordPlaceholder,
-    typedLine: signUp.draft.typedConfirmPassword,
-    typeLine: signUp.actions.confirmPassword,
-  }
-
-  return [passwordField, repeatField]
-}
-
-function readHeaderLink(name: string): SignUpHeaderLink {
-  const link: SignUpHeaderLink = {
-    name,
-    sublinks: noSublinks,
-  }
-
-  return link
-}
-
-function readHeaderLinks(words: SignUpWords): readonly SignUpHeaderLink[] {
-  const names = [words.desk, words.people, words.plans]
-
-  return names.map(readHeaderLink)
-}
-
-function readSignUpSteps(words: SignUpWords): readonly SignUpStep[] {
-  const accountStep: SignUpStep = {
-    id: 'account',
-    isCurrent: true,
-    name: words.accountStep,
-  }
-
-  const passwordStep: SignUpStep = {
-    id: 'password',
-    isCurrent: false,
-    name: words.passwordStep,
-  }
-
-  const workspaceStep: SignUpStep = {
-    id: 'workspace',
-    isCurrent: false,
-    name: words.workspaceStep,
-  }
-
-  return [accountStep, passwordStep, workspaceStep]
-}
-
 function showSignUpField(field: SignUpField) {
   return (
     <TextField
@@ -833,3 +565,271 @@ export function SignUp({ layout, words, entrance = 'rise' }: SignUpProps) {
 
   return <Entrance preset={entrance}>{readSignUpLayout(signUp)}</Entrance>
 }
+const formMaxWidth = 400
+const mockupPlateWidth = 320
+const mockupPlateHeight = 280
+const imagePlateWidth = 300
+const imagePlateHeight = 440
+const appPlateWidth = 148
+const appPlateHeight = 300
+const sidebarWidth = 168
+const cardBorderWidth = 1
+
+const looks = StyleSheet.create({
+  screen: {
+    width: '100%',
+    alignItems: 'center',
+    padding: theme.dialogGap,
+    gap: theme.dialogGap,
+  },
+  headerScreen: {
+    width: '100%',
+    alignItems: 'stretch',
+    gap: theme.dialogGap,
+  },
+  split: {
+    width: '100%',
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    alignItems: 'flex-start',
+    justifyContent: 'center',
+    gap: theme.dialogGap,
+  },
+  form: {
+    width: formMaxWidth,
+    gap: theme.actionGap,
+  },
+  card: {
+    width: formMaxWidth,
+    gap: theme.actionGap,
+    padding: theme.dialogGap,
+    borderWidth: cardBorderWidth,
+    borderColor: theme.border,
+    borderRadius: theme.radiusLarge,
+    backgroundColor: theme.card,
+  },
+  asideColumn: {
+    gap: theme.dialogGap,
+  },
+  asideRow: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    alignItems: 'center',
+    gap: theme.dialogGap,
+  },
+  sidebar: {
+    width: sidebarWidth,
+    gap: theme.actionGap,
+    padding: theme.dialogGap,
+    borderRadius: theme.radiusLarge,
+    backgroundColor: theme.sidebar,
+  },
+  heading: {
+    color: theme.foreground,
+    fontSize: theme.titleSize,
+    fontWeight: '600',
+  },
+  lead: {
+    color: theme.mutedForeground,
+    fontSize: theme.bodySize,
+  },
+  stepCaption: {
+    color: theme.mutedForeground,
+    fontSize: theme.labelSize,
+    fontWeight: '500',
+  },
+  currentStep: {
+    color: theme.foreground,
+    fontSize: theme.labelSize,
+    fontWeight: '600',
+  },
+  restingStep: {
+    color: theme.mutedForeground,
+    fontSize: theme.labelSize,
+  },
+  confirmation: {
+    color: theme.foreground,
+    fontSize: theme.labelSize,
+  },
+  quoteBlock: {
+    width: formMaxWidth,
+    gap: theme.actionGap,
+    justifyContent: 'center',
+  },
+  quote: {
+    color: theme.foreground,
+    fontSize: theme.titleSize,
+    fontWeight: '500',
+  },
+  quoteName: {
+    color: theme.foreground,
+    fontSize: theme.labelSize,
+    fontWeight: '600',
+  },
+  quoteRole: {
+    color: theme.mutedForeground,
+    fontSize: theme.labelSize,
+  },
+  plate: {
+    justifyContent: 'flex-end',
+    padding: theme.dialogGap,
+    borderRadius: theme.radiusLarge,
+    backgroundColor: theme.secondary,
+  },
+  mockupPlate: {
+    width: mockupPlateWidth,
+    height: mockupPlateHeight,
+  },
+  imagePlate: {
+    width: imagePlateWidth,
+    height: imagePlateHeight,
+  },
+  appPlate: {
+    width: appPlateWidth,
+    height: appPlateHeight,
+  },
+  plateCaption: {
+    color: theme.secondaryForeground,
+    fontSize: theme.labelSize,
+  },
+  socialRow: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    alignItems: 'center',
+    gap: theme.actionGap,
+  },
+})
+
+function pickFormLook(isCard: boolean) {
+  const isOnCard = isCard
+
+  if (isOnCard) {
+    return looks.card
+  }
+
+  return looks.form
+}
+
+function pickPlateSize(size: SignUpPlateSize) {
+  switch (size) {
+    case 'app':
+      return looks.appPlate
+
+    case 'image':
+      return looks.imagePlate
+
+    case 'mockup':
+      return looks.mockupPlate
+  }
+}
+
+function pickStepLook(isCurrent: boolean) {
+  const isThisStepCurrent = isCurrent
+
+  if (isThisStepCurrent) {
+    return looks.currentStep
+  }
+
+  return looks.restingStep
+}
+
+function readAccountFields(signUp: SignUpView): readonly SignUpField[] {
+  const nameField: SignUpField = {
+    fieldKind: 'text',
+    id: 'name',
+    label: signUp.words.nameLabel,
+    placeholder: signUp.words.namePlaceholder,
+    typedLine: signUp.draft.typedName,
+    typeLine: signUp.actions.typeName,
+  }
+
+  const emailField: SignUpField = {
+    fieldKind: 'email',
+    id: 'email',
+    label: signUp.words.emailLabel,
+    placeholder: signUp.words.emailPlaceholder,
+    typedLine: signUp.draft.typedEmail,
+    typeLine: signUp.actions.typeEmail,
+  }
+
+  const passwordField: SignUpField = {
+    fieldKind: 'password',
+    id: 'password',
+    label: signUp.words.passwordLabel,
+    placeholder: signUp.words.passwordPlaceholder,
+    typedLine: signUp.draft.typedPassword,
+    typeLine: signUp.actions.typePassword,
+  }
+
+  return [nameField, emailField, passwordField]
+}
+
+function readPasswordFields(
+  showsRepeat: boolean,
+  signUp: SignUpView,
+): readonly SignUpField[] {
+  const passwordField: SignUpField = {
+    fieldKind: 'password',
+    id: 'password',
+    label: signUp.words.passwordLabel,
+    placeholder: signUp.words.passwordPlaceholder,
+    typedLine: signUp.draft.typedPassword,
+    typeLine: signUp.actions.typePassword,
+  }
+
+  const isRepeatHidden = showsRepeat == false
+
+  if (isRepeatHidden) {
+    return [passwordField]
+  }
+
+  const repeatField: SignUpField = {
+    fieldKind: 'password',
+    id: 'repeat',
+    label: signUp.words.confirmPasswordLabel,
+    placeholder: signUp.words.confirmPasswordPlaceholder,
+    typedLine: signUp.draft.typedConfirmPassword,
+    typeLine: signUp.actions.confirmPassword,
+  }
+
+  return [passwordField, repeatField]
+}
+
+function readHeaderLink(name: string): SignUpHeaderLink {
+  const link: SignUpHeaderLink = {
+    name,
+    sublinks: noSublinks,
+  }
+
+  return link
+}
+
+function readHeaderLinks(words: SignUpWords): readonly SignUpHeaderLink[] {
+  const names = [words.desk, words.people, words.plans]
+
+  return names.map(readHeaderLink)
+}
+
+function readSignUpSteps(words: SignUpWords): readonly SignUpStep[] {
+  const accountStep: SignUpStep = {
+    id: 'account',
+    isCurrent: true,
+    name: words.accountStep,
+  }
+
+  const passwordStep: SignUpStep = {
+    id: 'password',
+    isCurrent: false,
+    name: words.passwordStep,
+  }
+
+  const workspaceStep: SignUpStep = {
+    id: 'workspace',
+    isCurrent: false,
+    name: words.workspaceStep,
+  }
+
+  return [accountStep, passwordStep, workspaceStep]
+}
+
+const noSublinks: readonly string[] = []

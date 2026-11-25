@@ -11,27 +11,6 @@ import { Entrance, type EntrancePreset } from './entrance'
 import { type RadarPoint, readRadarPoint } from './radar-chart-logic'
 import { theme } from './theme'
 
-const chartRadius = 104
-const labelBoxWidth = 96
-const labelLineHeight = 18
-const labelGap = 14
-const edgePad = 2
-const gridStroke = 1
-const scoreStroke = 2
-const scoreFillOpacity = 0.16
-const quarterReach = 0.25
-const halfReach = 0.5
-const threeQuarterReach = 0.75
-const fullReach = 1
-
-const labelLineHalf = labelLineHeight / 2
-const labelBoxHalf = labelBoxWidth / 2
-const labelRadius = chartRadius + labelGap + labelLineHalf
-const chartSide = (labelRadius + labelBoxHalf + edgePad) * 2
-const chartCenter = chartSide / 2
-
-const ringPortions = [quarterReach, halfReach, threeQuarterReach, fullReach]
-
 export interface RadarScore {
   label: string
   portion: number
@@ -59,45 +38,6 @@ interface RadarLabelPlaced {
   left: number
   top: number
 }
-
-function joinCoordinate(point: RadarPoint): string {
-  return `${point.x},${point.y}`
-}
-
-function joinRadarPoints(points: readonly RadarPoint[]): string {
-  const coordinates = points.map(joinCoordinate)
-
-  return coordinates.join(' ')
-}
-
-function readScoreSummary(score: RadarScore): string {
-  const percentScale = 100
-  const percent = Math.round(score.portion * percentScale)
-
-  return `${score.label} ${percent}`
-}
-
-function readChartLabel(scores: readonly RadarScore[]): string {
-  const summaries = scores.map(readScoreSummary)
-
-  return summaries.join('. ')
-}
-
-const looks = StyleSheet.create({
-  chart: {
-    height: chartSide,
-    width: chartSide,
-  },
-  label: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-    height: labelLineHeight,
-    lineHeight: labelLineHeight,
-    position: 'absolute',
-    textAlign: 'center',
-    width: labelBoxWidth,
-  },
-})
 
 function showRing(ring: RadarRingDrawn) {
   return (
@@ -260,3 +200,63 @@ export function RadarChart({
     </Entrance>
   )
 }
+
+const chartRadius = 104
+const labelBoxWidth = 96
+const labelLineHeight = 18
+const labelGap = 14
+const edgePad = 2
+
+const labelLineHalf = labelLineHeight / 2
+const labelBoxHalf = labelBoxWidth / 2
+const labelRadius = chartRadius + labelGap + labelLineHalf
+const chartSide = (labelRadius + labelBoxHalf + edgePad) * 2
+
+const looks = StyleSheet.create({
+  chart: {
+    height: chartSide,
+    width: chartSide,
+  },
+  label: {
+    color: theme.foreground,
+    fontSize: theme.labelSize,
+    height: labelLineHeight,
+    lineHeight: labelLineHeight,
+    position: 'absolute',
+    textAlign: 'center',
+    width: labelBoxWidth,
+  },
+})
+
+function joinCoordinate(point: RadarPoint): string {
+  return `${point.x},${point.y}`
+}
+
+function joinRadarPoints(points: readonly RadarPoint[]): string {
+  const coordinates = points.map(joinCoordinate)
+
+  return coordinates.join(' ')
+}
+
+function readScoreSummary(score: RadarScore): string {
+  const percentScale = 100
+  const percent = Math.round(score.portion * percentScale)
+
+  return `${score.label} ${percent}`
+}
+
+function readChartLabel(scores: readonly RadarScore[]): string {
+  const summaries = scores.map(readScoreSummary)
+
+  return summaries.join('. ')
+}
+const gridStroke = 1
+const scoreStroke = 2
+const scoreFillOpacity = 0.16
+const quarterReach = 0.25
+const halfReach = 0.5
+const threeQuarterReach = 0.75
+const fullReach = 1
+const chartCenter = chartSide / 2
+
+const ringPortions = [quarterReach, halfReach, threeQuarterReach, fullReach]

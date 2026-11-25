@@ -17,7 +17,135 @@ interface FormFieldShare {
   id: string
 }
 
-const sharedFormField = createContext<FormFieldShare | null>(null)
+interface FormProps {
+  children: ReactNode
+  style?: StyleProp<ViewStyle>
+  entrance?: EntrancePreset
+}
+
+interface FormFieldProps {
+  name: string
+  error?: string | null
+  children: ReactNode
+}
+
+interface FormItemProps {
+  children: ReactNode
+  style?: StyleProp<ViewStyle>
+}
+
+interface FormLabelProps {
+  children: ReactNode
+  style?: StyleProp<TextStyle>
+}
+
+interface FormControlProps {
+  children: ReactNode
+  style?: StyleProp<ViewStyle>
+}
+
+interface FormDescriptionProps {
+  children?: ReactNode
+  style?: StyleProp<TextStyle>
+}
+
+interface FormMessageFromFieldProps {
+  style: StyleProp<TextStyle> | undefined
+}
+
+interface FormMessageProps {
+  children?: ReactNode
+  style?: StyleProp<TextStyle>
+}
+
+export function Form({ children, style, entrance = 'rise' }: FormProps) {
+  return (
+    <Entrance preset={entrance} style={[looks.column, style]}>
+      <View style={[looks.column, style]}>{children}</View>
+    </Entrance>
+  )
+}
+
+export function FormField({ name, error = null, children }: FormFieldProps) {
+  const id = useId()
+
+  const fieldShare: FormFieldShare = { name, error, id }
+
+  return (
+    <sharedFormField.Provider value={fieldShare}>
+      {children}
+    </sharedFormField.Provider>
+  )
+}
+
+export function FormItem({ children, style }: FormItemProps) {
+  return <View style={[looks.item, style]}>{children}</View>
+}
+
+export function FormLabel({ children, style }: FormLabelProps) {
+  const fieldShare = useFormField()
+
+  const isErrorMissing = fieldShare.error == null
+
+  if (isErrorMissing) {
+    return (
+      <View style={looks.labelRow}>
+        <Text style={[looks.label, style]}>{children}</Text>
+      </View>
+    )
+  }
+
+  return (
+    <View style={looks.labelRow}>
+      <Text style={[looks.label, style]}>{children}</Text>
+      <Text accessibilityRole="alert" style={looks.labelError}>
+        {fieldShare.error}
+      </Text>
+    </View>
+  )
+}
+
+export function FormControl({ children, style }: FormControlProps) {
+  const isStyleMissing = style == null
+
+  if (isStyleMissing) {
+    return <View>{children}</View>
+  }
+
+  return <View style={style}>{children}</View>
+}
+
+export function FormDescription({ children, style }: FormDescriptionProps) {
+  const isChildrenMissing = children == null
+
+  if (isChildrenMissing) {
+    return null
+  }
+
+  return <Text style={[looks.description, style]}>{children}</Text>
+}
+
+function FormMessageFromField({ style }: FormMessageFromFieldProps) {
+  const fieldShare = useFormField()
+
+  const isErrorMissing = fieldShare.error == null
+
+  if (isErrorMissing) {
+    return null
+  }
+
+  return <Text style={[looks.message, style]}>{fieldShare.error}</Text>
+}
+
+export function FormMessage({ children, style }: FormMessageProps) {
+  const isChildrenMissing = children == null
+
+  if (isChildrenMissing) {
+    return <FormMessageFromField style={style} />
+  }
+
+  return <Text style={[looks.message, style]}>{children}</Text>
+}
 
 const FULL_WIDTH = '100%'
 
@@ -69,132 +197,4 @@ export function useFormField(): FormFieldShare {
   return fieldShare
 }
 
-interface FormProps {
-  children: ReactNode
-  style?: StyleProp<ViewStyle>
-  entrance?: EntrancePreset
-}
-
-export function Form({ children, style, entrance = 'rise' }: FormProps) {
-  return (
-    <Entrance preset={entrance} style={[looks.column, style]}>
-      <View style={[looks.column, style]}>{children}</View>
-    </Entrance>
-  )
-}
-
-interface FormFieldProps {
-  name: string
-  error?: string | null
-  children: ReactNode
-}
-
-export function FormField({ name, error = null, children }: FormFieldProps) {
-  const id = useId()
-
-  const fieldShare: FormFieldShare = { name, error, id }
-
-  return (
-    <sharedFormField.Provider value={fieldShare}>
-      {children}
-    </sharedFormField.Provider>
-  )
-}
-
-interface FormItemProps {
-  children: ReactNode
-  style?: StyleProp<ViewStyle>
-}
-
-export function FormItem({ children, style }: FormItemProps) {
-  return <View style={[looks.item, style]}>{children}</View>
-}
-
-interface FormLabelProps {
-  children: ReactNode
-  style?: StyleProp<TextStyle>
-}
-
-export function FormLabel({ children, style }: FormLabelProps) {
-  const fieldShare = useFormField()
-
-  const isErrorMissing = fieldShare.error == null
-
-  if (isErrorMissing) {
-    return (
-      <View style={looks.labelRow}>
-        <Text style={[looks.label, style]}>{children}</Text>
-      </View>
-    )
-  }
-
-  return (
-    <View style={looks.labelRow}>
-      <Text style={[looks.label, style]}>{children}</Text>
-      <Text accessibilityRole="alert" style={looks.labelError}>
-        {fieldShare.error}
-      </Text>
-    </View>
-  )
-}
-
-interface FormControlProps {
-  children: ReactNode
-  style?: StyleProp<ViewStyle>
-}
-
-export function FormControl({ children, style }: FormControlProps) {
-  const isStyleMissing = style == null
-
-  if (isStyleMissing) {
-    return <View>{children}</View>
-  }
-
-  return <View style={style}>{children}</View>
-}
-
-interface FormDescriptionProps {
-  children?: ReactNode
-  style?: StyleProp<TextStyle>
-}
-
-export function FormDescription({ children, style }: FormDescriptionProps) {
-  const isChildrenMissing = children == null
-
-  if (isChildrenMissing) {
-    return null
-  }
-
-  return <Text style={[looks.description, style]}>{children}</Text>
-}
-
-interface FormMessageFromFieldProps {
-  style: StyleProp<TextStyle> | undefined
-}
-
-function FormMessageFromField({ style }: FormMessageFromFieldProps) {
-  const fieldShare = useFormField()
-
-  const isErrorMissing = fieldShare.error == null
-
-  if (isErrorMissing) {
-    return null
-  }
-
-  return <Text style={[looks.message, style]}>{fieldShare.error}</Text>
-}
-
-interface FormMessageProps {
-  children?: ReactNode
-  style?: StyleProp<TextStyle>
-}
-
-export function FormMessage({ children, style }: FormMessageProps) {
-  const isChildrenMissing = children == null
-
-  if (isChildrenMissing) {
-    return <FormMessageFromField style={style} />
-  }
-
-  return <Text style={[looks.message, style]}>{children}</Text>
-}
+const sharedFormField = createContext<FormFieldShare | null>(null)

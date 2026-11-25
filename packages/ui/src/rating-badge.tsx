@@ -7,38 +7,17 @@ import { theme } from './theme'
 
 export type RatingBadgeTone = 'dark' | 'light'
 
-function readWreathColor(tone: RatingBadgeTone): string {
-  switch (tone) {
-    case 'dark':
-      return theme.foreground
-
-    case 'light':
-      return theme.background
-  }
-}
-
-function readTitleColor(tone: RatingBadgeTone): string {
-  switch (tone) {
-    case 'dark':
-      return theme.foreground
-
-    case 'light':
-      return theme.background
-  }
-}
-
-function readSubtitleColor(tone: RatingBadgeTone): string {
-  switch (tone) {
-    case 'dark':
-      return theme.mutedForeground
-
-    case 'light':
-      return theme.border
-  }
-}
-
 interface WreathProps {
   color: string
+}
+
+interface RatingBadgeProps {
+  title: string
+  subtitle: string
+  value: number
+  size?: RatingSize
+  tone?: RatingBadgeTone
+  entrance?: EntrancePreset
 }
 
 function showWreathLeaf(leaf: { color: string; path: string }) {
@@ -66,15 +45,6 @@ function Wreath({ color }: WreathProps) {
       {leaves.map(showWreathLeaf)}
     </Svg>
   )
-}
-
-interface RatingBadgeProps {
-  title: string
-  subtitle: string
-  value: number
-  size?: RatingSize
-  tone?: RatingBadgeTone
-  entrance?: EntrancePreset
 }
 
 export function RatingBadge({
@@ -143,6 +113,36 @@ const looks = StyleSheet.create({
     textAlign: 'center',
   },
 })
+
+function readWreathColor(tone: RatingBadgeTone): string {
+  switch (tone) {
+    case 'dark':
+      return theme.foreground
+
+    case 'light':
+      return theme.background
+  }
+}
+
+function readTitleColor(tone: RatingBadgeTone): string {
+  switch (tone) {
+    case 'dark':
+      return theme.foreground
+
+    case 'light':
+      return theme.background
+  }
+}
+
+function readSubtitleColor(tone: RatingBadgeTone): string {
+  switch (tone) {
+    case 'dark':
+      return theme.mutedForeground
+
+    case 'light':
+      return theme.border
+  }
+}
 
 const wreathPaths = [
   'M34.188 79.123C21.8844 77.4193 12.9273 67.7396 8.84084 54.5087C7.16207 49.0327 6.91909 42.9593 7.50445 36.6094C8.58681 25.2702 13.7888 15.4245 21.3764 8.24482C21.4095 8.21163 21.4206 8.20057 21.4316 8.23376C21.4537 8.26695 21.52 8.30013 21.5531 8.32226C21.5973 8.34439 21.6083 8.32226 21.5752 8.37757C13.5237 15.7563 8.35488 27.4938 7.79161 39.3529C6.91909 56.2898 15.1362 71.2907 27.4509 76.4569C29.5162 77.3308 31.6809 77.9946 33.934 78.3375C34.0886 78.5367 34.177 78.8132 34.188 79.123Z',

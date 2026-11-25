@@ -24,233 +24,12 @@ import {
 type PlaybackRate = 1 | 1.5 | 2
 type VideoPlayerSize = 'sm' | 'md' | 'lg'
 
-export function readClockLabel(seconds: number): string {
-  const isFiniteSeconds = Number.isFinite(seconds)
-
-  if (isFiniteSeconds == false) {
-    return '0:00'
-  }
-
-  const wholeSeconds = Math.max(0, Math.floor(seconds))
-  const minutes = Math.floor(wholeSeconds / 60)
-  const remain = wholeSeconds % 60
-  const padded = String(remain).padStart(2, '0')
-
-  return `${minutes}:${padded}`
-}
-
-export function readNextPlaybackRate(rate: PlaybackRate): PlaybackRate {
-  switch (rate) {
-    case 1:
-      return 1.5
-
-    case 1.5:
-      return 2
-
-    case 2:
-      return 1
-  }
-}
-
-function readSpeedLabel(rate: PlaybackRate): string {
-  switch (rate) {
-    case 1:
-      return '1x'
-
-    case 1.5:
-      return '1.5x'
-
-    case 2:
-      return '2x'
-  }
-}
-
-function readProgressRatio(
-  currentSeconds: number,
-  durationSeconds: number,
-): number {
-  const isCurrentFinite = Number.isFinite(currentSeconds)
-
-  if (isCurrentFinite == false) {
-    return 0
-  }
-
-  const isDurationFinite = Number.isFinite(durationSeconds)
-
-  if (isDurationFinite == false) {
-    return 0
-  }
-
-  const isDurationMissing = durationSeconds <= 0
-
-  if (isDurationMissing) {
-    return 0
-  }
-
-  const ratio = currentSeconds / durationSeconds
-  const isOver = ratio > 1
-
-  if (isOver) {
-    return 1
-  }
-
-  const isUnder = ratio < 0
-
-  if (isUnder) {
-    return 0
-  }
-
-  return ratio
-}
-
-function readShowsTime(size: VideoPlayerSize): boolean {
-  switch (size) {
-    case 'sm':
-      return false
-
-    case 'md':
-      return true
-
-    case 'lg':
-      return true
-  }
-}
-
-function readShowsVolume(size: VideoPlayerSize): boolean {
-  switch (size) {
-    case 'sm':
-      return false
-
-    case 'md':
-      return false
-
-    case 'lg':
-      return true
-  }
-}
-
-function readPlayMark(isPlaying: boolean): PlayMarkKind {
-  if (isPlaying) {
-    return 'pause'
-  }
-
-  return 'play'
-}
-
-function readShowsPoster(hasStarted: boolean, hasEnded: boolean): boolean {
-  if (hasEnded) {
-    return true
-  }
-
-  return hasStarted == false
-}
-
-function readSeekSeconds(seek: {
-  durationSeconds: number
-  locationX: number
-  trackWidth: number
-}): number {
-  const isWidthMissing = seek.trackWidth <= 0
-
-  if (isWidthMissing) {
-    return 0
-  }
-
-  const isDurationMissing = seek.durationSeconds <= 0
-
-  if (isDurationMissing) {
-    return 0
-  }
-
-  const ratio = seek.locationX / seek.trackWidth
-
-  return ratio * seek.durationSeconds
-}
-
-function readFillSide(ratio: number, trackWidth: number): number {
-  return ratio * trackWidth
-}
-
-function readPressedVolume(volume: number): number {
-  const isHigh = volume > 0.5
-
-  if (isHigh) {
-    return 0.5
-  }
-
-  const isMid = volume > 0
-
-  if (isMid) {
-    return 0
-  }
-
-  return 1
-}
-
-function readSteppedVolume(volume: number, direction: VolumeDirection): number {
-  const step = 0.1
-
-  switch (direction) {
-    case 'up': {
-      const raised = volume + step
-      const isOver = raised > 1
-
-      if (isOver) {
-        return 1
-      }
-
-      return raised
-    }
-
-    case 'down': {
-      const lowered = volume - step
-      const isUnder = lowered < 0
-
-      if (isUnder) {
-        return 0
-      }
-
-      return lowered
-    }
-  }
-}
-
-function readSteppedSeconds(step: {
-  currentSeconds: number
-  direction: SeekDirection
-  durationSeconds: number
-}): number {
-  const stepSeconds = 10
-  const isDurationReady = Number.isFinite(step.durationSeconds)
-
-  switch (step.direction) {
-    case 'back': {
-      const earlier = step.currentSeconds - stepSeconds
-      const isBeforeStart = earlier < 0
-
-      if (isBeforeStart) {
-        return 0
-      }
-
-      return earlier
-    }
-
-    case 'forward': {
-      const later = step.currentSeconds + stepSeconds
-
-      if (isDurationReady == false) {
-        return later
-      }
-
-      const isPastEnd = later > step.durationSeconds
-
-      if (isPastEnd) {
-        return step.durationSeconds
-      }
-
-      return later
-    }
-  }
+interface VideoPlayerProps {
+  videoUrl: string
+  size?: VideoPlayerSize
+  thumbnailUrl?: string
+  showThumbnailOverlay?: boolean
+  entrance?: EntrancePreset
 }
 
 function SpeakerMark({ isMuted }: { isMuted: boolean }) {
@@ -519,14 +298,6 @@ function ControlBar({
   )
 }
 
-interface VideoPlayerProps {
-  videoUrl: string
-  size?: VideoPlayerSize
-  thumbnailUrl?: string
-  showThumbnailOverlay?: boolean
-  entrance?: EntrancePreset
-}
-
 export function VideoPlayer({
   showThumbnailOverlay = false,
   size = 'md',
@@ -677,8 +448,6 @@ export function VideoPlayer({
     </Entrance>
   )
 }
-
-const barIconSide = 16
 const posterVeilOpacity = 0.35
 const controlVeilOpacity = 0.72
 
@@ -759,3 +528,234 @@ const looks = StyleSheet.create({
     fontWeight: '600',
   },
 })
+
+export function readClockLabel(seconds: number): string {
+  const isFiniteSeconds = Number.isFinite(seconds)
+
+  if (isFiniteSeconds == false) {
+    return '0:00'
+  }
+
+  const wholeSeconds = Math.max(0, Math.floor(seconds))
+  const minutes = Math.floor(wholeSeconds / 60)
+  const remain = wholeSeconds % 60
+  const padded = String(remain).padStart(2, '0')
+
+  return `${minutes}:${padded}`
+}
+
+export function readNextPlaybackRate(rate: PlaybackRate): PlaybackRate {
+  switch (rate) {
+    case 1:
+      return 1.5
+
+    case 1.5:
+      return 2
+
+    case 2:
+      return 1
+  }
+}
+
+function readSpeedLabel(rate: PlaybackRate): string {
+  switch (rate) {
+    case 1:
+      return '1x'
+
+    case 1.5:
+      return '1.5x'
+
+    case 2:
+      return '2x'
+  }
+}
+
+function readProgressRatio(
+  currentSeconds: number,
+  durationSeconds: number,
+): number {
+  const isCurrentFinite = Number.isFinite(currentSeconds)
+
+  if (isCurrentFinite == false) {
+    return 0
+  }
+
+  const isDurationFinite = Number.isFinite(durationSeconds)
+
+  if (isDurationFinite == false) {
+    return 0
+  }
+
+  const isDurationMissing = durationSeconds <= 0
+
+  if (isDurationMissing) {
+    return 0
+  }
+
+  const ratio = currentSeconds / durationSeconds
+  const isOver = ratio > 1
+
+  if (isOver) {
+    return 1
+  }
+
+  const isUnder = ratio < 0
+
+  if (isUnder) {
+    return 0
+  }
+
+  return ratio
+}
+
+function readShowsTime(size: VideoPlayerSize): boolean {
+  switch (size) {
+    case 'sm':
+      return false
+
+    case 'md':
+      return true
+
+    case 'lg':
+      return true
+  }
+}
+
+function readShowsVolume(size: VideoPlayerSize): boolean {
+  switch (size) {
+    case 'sm':
+      return false
+
+    case 'md':
+      return false
+
+    case 'lg':
+      return true
+  }
+}
+
+function readPlayMark(isPlaying: boolean): PlayMarkKind {
+  if (isPlaying) {
+    return 'pause'
+  }
+
+  return 'play'
+}
+
+function readShowsPoster(hasStarted: boolean, hasEnded: boolean): boolean {
+  if (hasEnded) {
+    return true
+  }
+
+  return hasStarted == false
+}
+
+function readSeekSeconds(seek: {
+  durationSeconds: number
+  locationX: number
+  trackWidth: number
+}): number {
+  const isWidthMissing = seek.trackWidth <= 0
+
+  if (isWidthMissing) {
+    return 0
+  }
+
+  const isDurationMissing = seek.durationSeconds <= 0
+
+  if (isDurationMissing) {
+    return 0
+  }
+
+  const ratio = seek.locationX / seek.trackWidth
+
+  return ratio * seek.durationSeconds
+}
+
+function readFillSide(ratio: number, trackWidth: number): number {
+  return ratio * trackWidth
+}
+
+function readPressedVolume(volume: number): number {
+  const isHigh = volume > 0.5
+
+  if (isHigh) {
+    return 0.5
+  }
+
+  const isMid = volume > 0
+
+  if (isMid) {
+    return 0
+  }
+
+  return 1
+}
+
+function readSteppedVolume(volume: number, direction: VolumeDirection): number {
+  const step = 0.1
+
+  switch (direction) {
+    case 'up': {
+      const raised = volume + step
+      const isOver = raised > 1
+
+      if (isOver) {
+        return 1
+      }
+
+      return raised
+    }
+
+    case 'down': {
+      const lowered = volume - step
+      const isUnder = lowered < 0
+
+      if (isUnder) {
+        return 0
+      }
+
+      return lowered
+    }
+  }
+}
+
+function readSteppedSeconds(step: {
+  currentSeconds: number
+  direction: SeekDirection
+  durationSeconds: number
+}): number {
+  const stepSeconds = 10
+  const isDurationReady = Number.isFinite(step.durationSeconds)
+
+  switch (step.direction) {
+    case 'back': {
+      const earlier = step.currentSeconds - stepSeconds
+      const isBeforeStart = earlier < 0
+
+      if (isBeforeStart) {
+        return 0
+      }
+
+      return earlier
+    }
+
+    case 'forward': {
+      const later = step.currentSeconds + stepSeconds
+
+      if (isDurationReady == false) {
+        return later
+      }
+
+      const isPastEnd = later > step.durationSeconds
+
+      if (isPastEnd) {
+        return step.durationSeconds
+      }
+
+      return later
+    }
+  }
+}
+
+const barIconSide = 16

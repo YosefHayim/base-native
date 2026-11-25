@@ -22,8 +22,215 @@ interface FieldErrorNote {
   message?: string
 }
 
-// A View does not pass color down to its text.
-const sharedFieldInvalid = createContext<FieldInvalid>({ isInvalid: false })
+type FieldDirection = (typeof looks)['stack'] | (typeof looks)['row']
+type FieldLegendLook = (typeof looks)['legend'] | (typeof looks)['label']
+type MarkedColor = (typeof looks)['marked'] | null
+type DisabledLook = (typeof looks)['disabled'] | null
+
+interface FieldSetProps {
+  children: ReactNode
+  style?: StyleProp<ViewStyle>
+}
+
+interface FieldLegendProps {
+  children: ReactNode
+  variant?: FieldLegendVariant
+  style?: StyleProp<TextStyle>
+}
+
+interface FieldGroupProps {
+  children: ReactNode
+  style?: StyleProp<ViewStyle>
+}
+
+interface FieldProps {
+  children: ReactNode
+  orientation?: FieldOrientation
+  invalid?: boolean
+  disabled?: boolean
+  style?: StyleProp<ViewStyle>
+  entrance?: EntrancePreset
+}
+
+interface FieldContentProps {
+  children: ReactNode
+  style?: StyleProp<ViewStyle>
+}
+
+interface FieldLabelProps {
+  children: ReactNode
+  style?: StyleProp<TextStyle>
+}
+
+interface FieldTitleProps {
+  children: ReactNode
+  style?: StyleProp<TextStyle>
+}
+
+interface FieldDescriptionProps {
+  children: ReactNode
+  style?: StyleProp<TextStyle>
+}
+
+interface FieldSeparatorLabelProps {
+  children: ReactNode
+}
+
+interface FieldSeparatorProps {
+  children?: ReactNode
+  style?: StyleProp<ViewStyle>
+}
+
+interface FieldErrorProps {
+  children?: ReactNode
+  errors?: readonly (FieldErrorNote | null)[]
+  style?: StyleProp<TextStyle>
+}
+
+export function FieldSet({ children, style }: FieldSetProps) {
+  return <View style={[looks.stack, style]}>{children}</View>
+}
+
+export function FieldLegend({
+  children,
+  style,
+  variant = 'legend',
+}: FieldLegendProps) {
+  const chosenLook = pickFieldLegendLook(variant)
+
+  return <Text style={[chosenLook, style]}>{children}</Text>
+}
+
+export function FieldGroup({ children, style }: FieldGroupProps) {
+  return <View style={[looks.group, style]}>{children}</View>
+}
+
+export function Field({
+  children,
+  orientation = 'vertical',
+  invalid = false,
+  disabled = false,
+  style,
+  entrance = 'rise',
+}: FieldProps) {
+  const chosenDirection = pickFieldDirection(orientation)
+  const disabledLook = pickFieldDisabledLook(disabled)
+  const fieldInvalid: FieldInvalid = { isInvalid: invalid }
+  const fieldStyle = [chosenDirection, disabledLook, style]
+
+  return (
+    <Entrance preset={entrance} style={fieldStyle}>
+      <sharedFieldInvalid.Provider value={fieldInvalid}>
+        <View
+          accessibilityRole="group"
+          accessibilityState={{ disabled }}
+          style={fieldStyle}
+        >
+          {children}
+        </View>
+      </sharedFieldInvalid.Provider>
+    </Entrance>
+  )
+}
+
+export function FieldContent({ children, style }: FieldContentProps) {
+  return <View style={[looks.details, style]}>{children}</View>
+}
+
+export function FieldLabel({ children, style }: FieldLabelProps) {
+  const markedColor = useMarkedColor()
+
+  return <Text style={[looks.label, markedColor, style]}>{children}</Text>
+}
+
+export function FieldTitle({ children, style }: FieldTitleProps) {
+  const markedColor = useMarkedColor()
+
+  return <Text style={[looks.label, markedColor, style]}>{children}</Text>
+}
+
+export function FieldDescription({ children, style }: FieldDescriptionProps) {
+  const markedColor = useMarkedColor()
+
+  return <Text style={[looks.description, markedColor, style]}>{children}</Text>
+}
+
+function FieldSeparatorLabel({ children }: FieldSeparatorLabelProps) {
+  const isPlainWords = typeof children == 'string'
+
+  if (isPlainWords) {
+    return <Text style={looks.separatorWords}>{children}</Text>
+  }
+
+  return <View>{children}</View>
+}
+
+export function FieldSeparator({ children, style }: FieldSeparatorProps) {
+  // The row keeps flex on the width, so the hairline does not grow taller.
+  const hasChildren = children != null
+
+  if (hasChildren) {
+    return (
+      <View style={[looks.separator, style]}>
+        <View style={looks.rule} />
+        <FieldSeparatorLabel>{children}</FieldSeparatorLabel>
+        <View style={looks.rule} />
+      </View>
+    )
+  }
+
+  return (
+    <View style={[looks.separator, style]}>
+      <View style={looks.rule} />
+    </View>
+  )
+}
+
+export function FieldError({ children, errors, style }: FieldErrorProps) {
+  const markedColor = useMarkedColor()
+  const messages = listFieldErrorMessages(errors)
+  const singleMessage = readSingleMessage(messages)
+
+  const hasChildren = children != null
+
+  if (hasChildren) {
+    return (
+      <Text accessibilityRole="alert" style={[looks.error, markedColor, style]}>
+        {children}
+      </Text>
+    )
+  }
+
+  const isThereNoMessage = messages.length == 0
+
+  if (isThereNoMessage) {
+    return null
+  }
+
+  const isSingleMessage = singleMessage != null
+
+  if (isSingleMessage) {
+    return (
+      <Text accessibilityRole="alert" style={[looks.error, markedColor, style]}>
+        {singleMessage}
+      </Text>
+    )
+  }
+
+  function showFieldErrorLine(message: string) {
+    return (
+      <Text key={message} style={[looks.error, markedColor, style]}>
+        {message}
+      </Text>
+    )
+  }
+
+  return (
+    <View accessibilityRole="alert" style={looks.errorColumn}>
+      {messages.map(showFieldErrorLine)}
+    </View>
+  )
+}
 const FIELD_FONT_WEIGHT = '500' as const
 const fieldRuleThickness = 1
 
@@ -94,11 +301,6 @@ const looks = StyleSheet.create({
     gap: theme.captionGap,
   },
 })
-
-type FieldDirection = (typeof looks)['stack'] | (typeof looks)['row']
-type FieldLegendLook = (typeof looks)['legend'] | (typeof looks)['label']
-type MarkedColor = (typeof looks)['marked'] | null
-type DisabledLook = (typeof looks)['disabled'] | null
 
 function pickFieldDirection(orientation: FieldOrientation): FieldDirection {
   switch (orientation) {
@@ -204,207 +406,5 @@ function readSingleMessage(messages: readonly string[]): string | null {
   return onlyMessage
 }
 
-interface FieldSetProps {
-  children: ReactNode
-  style?: StyleProp<ViewStyle>
-}
-
-export function FieldSet({ children, style }: FieldSetProps) {
-  return <View style={[looks.stack, style]}>{children}</View>
-}
-
-interface FieldLegendProps {
-  children: ReactNode
-  variant?: FieldLegendVariant
-  style?: StyleProp<TextStyle>
-}
-
-export function FieldLegend({
-  children,
-  style,
-  variant = 'legend',
-}: FieldLegendProps) {
-  const chosenLook = pickFieldLegendLook(variant)
-
-  return <Text style={[chosenLook, style]}>{children}</Text>
-}
-
-interface FieldGroupProps {
-  children: ReactNode
-  style?: StyleProp<ViewStyle>
-}
-
-export function FieldGroup({ children, style }: FieldGroupProps) {
-  return <View style={[looks.group, style]}>{children}</View>
-}
-
-interface FieldProps {
-  children: ReactNode
-  orientation?: FieldOrientation
-  invalid?: boolean
-  disabled?: boolean
-  style?: StyleProp<ViewStyle>
-  entrance?: EntrancePreset
-}
-
-export function Field({
-  children,
-  orientation = 'vertical',
-  invalid = false,
-  disabled = false,
-  style,
-  entrance = 'rise',
-}: FieldProps) {
-  const chosenDirection = pickFieldDirection(orientation)
-  const disabledLook = pickFieldDisabledLook(disabled)
-  const fieldInvalid: FieldInvalid = { isInvalid: invalid }
-  const fieldStyle = [chosenDirection, disabledLook, style]
-
-  return (
-    <Entrance preset={entrance} style={fieldStyle}>
-      <sharedFieldInvalid.Provider value={fieldInvalid}>
-        <View
-          accessibilityRole="group"
-          accessibilityState={{ disabled }}
-          style={fieldStyle}
-        >
-          {children}
-        </View>
-      </sharedFieldInvalid.Provider>
-    </Entrance>
-  )
-}
-
-interface FieldContentProps {
-  children: ReactNode
-  style?: StyleProp<ViewStyle>
-}
-
-export function FieldContent({ children, style }: FieldContentProps) {
-  return <View style={[looks.details, style]}>{children}</View>
-}
-
-interface FieldLabelProps {
-  children: ReactNode
-  style?: StyleProp<TextStyle>
-}
-
-export function FieldLabel({ children, style }: FieldLabelProps) {
-  const markedColor = useMarkedColor()
-
-  return <Text style={[looks.label, markedColor, style]}>{children}</Text>
-}
-
-interface FieldTitleProps {
-  children: ReactNode
-  style?: StyleProp<TextStyle>
-}
-
-export function FieldTitle({ children, style }: FieldTitleProps) {
-  const markedColor = useMarkedColor()
-
-  return <Text style={[looks.label, markedColor, style]}>{children}</Text>
-}
-
-interface FieldDescriptionProps {
-  children: ReactNode
-  style?: StyleProp<TextStyle>
-}
-
-export function FieldDescription({ children, style }: FieldDescriptionProps) {
-  const markedColor = useMarkedColor()
-
-  return <Text style={[looks.description, markedColor, style]}>{children}</Text>
-}
-
-interface FieldSeparatorLabelProps {
-  children: ReactNode
-}
-
-function FieldSeparatorLabel({ children }: FieldSeparatorLabelProps) {
-  const isPlainWords = typeof children == 'string'
-
-  if (isPlainWords) {
-    return <Text style={looks.separatorWords}>{children}</Text>
-  }
-
-  return <View>{children}</View>
-}
-
-interface FieldSeparatorProps {
-  children?: ReactNode
-  style?: StyleProp<ViewStyle>
-}
-
-export function FieldSeparator({ children, style }: FieldSeparatorProps) {
-  // The row keeps flex on the width, so the hairline does not grow taller.
-  const hasChildren = children != null
-
-  if (hasChildren) {
-    return (
-      <View style={[looks.separator, style]}>
-        <View style={looks.rule} />
-        <FieldSeparatorLabel>{children}</FieldSeparatorLabel>
-        <View style={looks.rule} />
-      </View>
-    )
-  }
-
-  return (
-    <View style={[looks.separator, style]}>
-      <View style={looks.rule} />
-    </View>
-  )
-}
-
-interface FieldErrorProps {
-  children?: ReactNode
-  errors?: readonly (FieldErrorNote | null)[]
-  style?: StyleProp<TextStyle>
-}
-
-export function FieldError({ children, errors, style }: FieldErrorProps) {
-  const markedColor = useMarkedColor()
-  const messages = listFieldErrorMessages(errors)
-  const singleMessage = readSingleMessage(messages)
-
-  const hasChildren = children != null
-
-  if (hasChildren) {
-    return (
-      <Text accessibilityRole="alert" style={[looks.error, markedColor, style]}>
-        {children}
-      </Text>
-    )
-  }
-
-  const isThereNoMessage = messages.length == 0
-
-  if (isThereNoMessage) {
-    return null
-  }
-
-  const isSingleMessage = singleMessage != null
-
-  if (isSingleMessage) {
-    return (
-      <Text accessibilityRole="alert" style={[looks.error, markedColor, style]}>
-        {singleMessage}
-      </Text>
-    )
-  }
-
-  function showFieldErrorLine(message: string) {
-    return (
-      <Text key={message} style={[looks.error, markedColor, style]}>
-        {message}
-      </Text>
-    )
-  }
-
-  return (
-    <View accessibilityRole="alert" style={looks.errorColumn}>
-      {messages.map(showFieldErrorLine)}
-    </View>
-  )
-}
+// A View does not pass color down to its text.
+const sharedFieldInvalid = createContext<FieldInvalid>({ isInvalid: false })

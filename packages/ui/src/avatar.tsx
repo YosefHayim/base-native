@@ -15,21 +15,6 @@ import { theme } from './theme'
 
 type AvatarSize = 'default' | 'sm' | 'lg'
 
-export function pickAvatarSize(size: AvatarSize): number {
-  switch (size) {
-    case 'default':
-      return theme.controlHeightSmall
-
-    case 'sm':
-      return theme.controlHeightExtraSmall
-
-    case 'lg':
-      return theme.controlHeightLarge
-  }
-}
-
-const CIRCLE_DIVISOR = 2
-
 interface AvatarProps {
   children: ReactNode
   style?: StyleProp<ViewStyle>
@@ -81,160 +66,6 @@ interface LabeledPictureProps {
 interface LettersProps {
   children: ReactNode
   look: StyleProp<TextStyle>
-}
-
-const imageLayer = 1
-const ringLayer = 2
-const badgeLayer = 3
-const hiddenOpacity = 0
-const defaultAvatarPixels = pickAvatarSize('default')
-const smallAvatarPixels = pickAvatarSize('sm')
-const largeAvatarPixels = pickAvatarSize('lg')
-const avatarRadius = largeAvatarPixels / CIRCLE_DIVISOR
-
-const looks = StyleSheet.create({
-  avatar: {
-    flexShrink: 0,
-    position: 'relative',
-  },
-  sizeDefault: {
-    width: defaultAvatarPixels,
-    height: defaultAvatarPixels,
-  },
-  sizeSmall: {
-    width: smallAvatarPixels,
-    height: smallAvatarPixels,
-  },
-  sizeLarge: {
-    width: largeAvatarPixels,
-    height: largeAvatarPixels,
-  },
-  image: {
-    ...StyleSheet.absoluteFill,
-    zIndex: imageLayer,
-    overflow: 'hidden',
-    borderRadius: avatarRadius,
-  },
-  imageHidden: {
-    opacity: hiddenOpacity,
-  },
-  fallback: {
-    ...StyleSheet.absoluteFill,
-    alignItems: 'center',
-    justifyContent: 'center',
-    overflow: 'hidden',
-    borderRadius: avatarRadius,
-    backgroundColor: theme.secondary,
-  },
-  ring: {
-    ...StyleSheet.absoluteFill,
-    zIndex: ringLayer,
-    pointerEvents: 'none',
-    borderRadius: avatarRadius,
-    borderColor: theme.background,
-    // switchInset is the only 2px token. It is the ring between overlapping avatars.
-    borderWidth: theme.switchInset,
-  },
-  letters: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-    textAlign: 'center',
-    textAlignVertical: 'center',
-    includeFontPadding: false,
-  },
-  badge: {
-    position: 'absolute',
-    bottom: 0,
-    end: 0,
-    zIndex: badgeLayer,
-    alignItems: 'center',
-    justifyContent: 'center',
-    overflow: 'hidden',
-    width: theme.switchThumb,
-    height: theme.switchThumb,
-    borderRadius: theme.switchThumb / CIRCLE_DIVISOR,
-    backgroundColor: theme.primary,
-    borderColor: theme.background,
-    borderWidth: theme.switchInset,
-  },
-  badgeMark: {
-    color: theme.primaryForeground,
-    fontSize: theme.labelSize,
-    textAlign: 'center',
-    textAlignVertical: 'center',
-    includeFontPadding: false,
-  },
-  group: {
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
-  overlap: {
-    marginStart: -theme.actionGap,
-    flexShrink: 0,
-  },
-  count: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    overflow: 'hidden',
-    borderRadius: avatarRadius,
-    backgroundColor: theme.secondary,
-    borderColor: theme.background,
-    borderWidth: theme.switchInset,
-  },
-})
-
-function joinViewLook(
-  look: StyleProp<ViewStyle>,
-  extra: StyleProp<ViewStyle> | undefined,
-): StyleProp<ViewStyle> {
-  const isExtraMissing = extra == null
-
-  if (isExtraMissing) {
-    return look
-  }
-
-  return [look, extra]
-}
-
-function joinImageLook(
-  look: StyleProp<ImageStyle>,
-  extra: StyleProp<ImageStyle> | undefined,
-): StyleProp<ImageStyle> {
-  const isExtraMissing = extra == null
-
-  if (isExtraMissing) {
-    return look
-  }
-
-  return [look, extra]
-}
-
-function pickAvatarPlate(size: AvatarSize): ViewStyle {
-  switch (size) {
-    case 'default':
-      return looks.sizeDefault
-
-    case 'sm':
-      return looks.sizeSmall
-
-    case 'lg':
-      return looks.sizeLarge
-  }
-}
-
-function readPictureStyle(
-  isStillLoading: boolean,
-  extra: StyleProp<ImageStyle> | undefined,
-) {
-  const shown = joinImageLook(looks.image, extra)
-
-  const isWaiting = isStillLoading
-
-  if (isWaiting) {
-    return joinImageLook(shown, looks.imageHidden)
-  }
-
-  return shown
 }
 
 function shiftLaterAvatar(child: ReactNode, index: number) {
@@ -397,4 +228,173 @@ export function AvatarGroupCount({ children, style }: AvatarGroupCountProps) {
       <Letters look={looks.letters}>{children}</Letters>
     </View>
   )
+}
+
+const CIRCLE_DIVISOR = 2
+
+const imageLayer = 1
+const ringLayer = 2
+const badgeLayer = 3
+const hiddenOpacity = 0
+const defaultAvatarPixels = pickAvatarSize('default')
+const smallAvatarPixels = pickAvatarSize('sm')
+const largeAvatarPixels = pickAvatarSize('lg')
+const avatarRadius = largeAvatarPixels / CIRCLE_DIVISOR
+
+const looks = StyleSheet.create({
+  avatar: {
+    flexShrink: 0,
+    position: 'relative',
+  },
+  sizeDefault: {
+    width: defaultAvatarPixels,
+    height: defaultAvatarPixels,
+  },
+  sizeSmall: {
+    width: smallAvatarPixels,
+    height: smallAvatarPixels,
+  },
+  sizeLarge: {
+    width: largeAvatarPixels,
+    height: largeAvatarPixels,
+  },
+  image: {
+    ...StyleSheet.absoluteFill,
+    zIndex: imageLayer,
+    overflow: 'hidden',
+    borderRadius: avatarRadius,
+  },
+  imageHidden: {
+    opacity: hiddenOpacity,
+  },
+  fallback: {
+    ...StyleSheet.absoluteFill,
+    alignItems: 'center',
+    justifyContent: 'center',
+    overflow: 'hidden',
+    borderRadius: avatarRadius,
+    backgroundColor: theme.secondary,
+  },
+  ring: {
+    ...StyleSheet.absoluteFill,
+    zIndex: ringLayer,
+    pointerEvents: 'none',
+    borderRadius: avatarRadius,
+    borderColor: theme.background,
+    // switchInset is the only 2px token. It is the ring between overlapping avatars.
+    borderWidth: theme.switchInset,
+  },
+  letters: {
+    color: theme.mutedForeground,
+    fontSize: theme.labelSize,
+    textAlign: 'center',
+    textAlignVertical: 'center',
+    includeFontPadding: false,
+  },
+  badge: {
+    position: 'absolute',
+    bottom: 0,
+    end: 0,
+    zIndex: badgeLayer,
+    alignItems: 'center',
+    justifyContent: 'center',
+    overflow: 'hidden',
+    width: theme.switchThumb,
+    height: theme.switchThumb,
+    borderRadius: theme.switchThumb / CIRCLE_DIVISOR,
+    backgroundColor: theme.primary,
+    borderColor: theme.background,
+    borderWidth: theme.switchInset,
+  },
+  badgeMark: {
+    color: theme.primaryForeground,
+    fontSize: theme.labelSize,
+    textAlign: 'center',
+    textAlignVertical: 'center',
+    includeFontPadding: false,
+  },
+  group: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  overlap: {
+    marginStart: -theme.actionGap,
+    flexShrink: 0,
+  },
+  count: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    overflow: 'hidden',
+    borderRadius: avatarRadius,
+    backgroundColor: theme.secondary,
+    borderColor: theme.background,
+    borderWidth: theme.switchInset,
+  },
+})
+
+export function pickAvatarSize(size: AvatarSize): number {
+  switch (size) {
+    case 'default':
+      return theme.controlHeightSmall
+
+    case 'sm':
+      return theme.controlHeightExtraSmall
+
+    case 'lg':
+      return theme.controlHeightLarge
+  }
+}
+
+function joinViewLook(
+  look: StyleProp<ViewStyle>,
+  extra: StyleProp<ViewStyle> | undefined,
+): StyleProp<ViewStyle> {
+  const isExtraMissing = extra == null
+
+  if (isExtraMissing) {
+    return look
+  }
+
+  return [look, extra]
+}
+
+function joinImageLook(
+  look: StyleProp<ImageStyle>,
+  extra: StyleProp<ImageStyle> | undefined,
+): StyleProp<ImageStyle> {
+  const isExtraMissing = extra == null
+
+  if (isExtraMissing) {
+    return look
+  }
+
+  return [look, extra]
+}
+
+function pickAvatarPlate(size: AvatarSize): ViewStyle {
+  switch (size) {
+    case 'default':
+      return looks.sizeDefault
+
+    case 'sm':
+      return looks.sizeSmall
+
+    case 'lg':
+      return looks.sizeLarge
+  }
+}
+
+function readPictureStyle(
+  isStillLoading: boolean,
+  extra: StyleProp<ImageStyle> | undefined,
+) {
+  const shown = joinImageLook(looks.image, extra)
+
+  const isWaiting = isStillLoading
+
+  if (isWaiting) {
+    return joinImageLook(shown, looks.imageHidden)
+  }
+
+  return shown
 }

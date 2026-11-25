@@ -16,81 +16,6 @@ import {
 } from './table'
 import { theme } from './theme'
 
-const cellMinWidth = 120
-const figureMinWidth = 200
-const hairlineWidth = 1
-
-const looks = StyleSheet.create({
-  page: {
-    width: '100%',
-    alignSelf: 'stretch',
-    gap: theme.dialogGap,
-    backgroundColor: theme.background,
-  },
-  board: {
-    width: '100%',
-    paddingHorizontal: theme.dialogPadding,
-    paddingBottom: theme.dialogPadding,
-  },
-  stack: {
-    width: '100%',
-    gap: theme.dialogGap,
-  },
-  metrics: {
-    width: '100%',
-    gap: theme.actionGap,
-  },
-  people: {
-    width: '100%',
-    gap: theme.actionGap,
-  },
-  person: {
-    width: '100%',
-    gap: theme.captionGap,
-    padding: theme.actionGap,
-    borderWidth: hairlineWidth,
-    borderColor: theme.border,
-    borderRadius: theme.radiusMedium,
-    backgroundColor: theme.card,
-  },
-  personTitle: {
-    color: theme.foreground,
-    fontSize: theme.bodySize,
-    fontWeight: '600',
-  },
-  personDetail: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-  },
-  personName: {
-    color: theme.foreground,
-    fontSize: theme.titleSize,
-    fontWeight: '600',
-  },
-  figure: {
-    alignSelf: 'flex-start',
-    minWidth: figureMinWidth,
-    gap: theme.captionGap,
-    padding: theme.dialogPadding,
-    borderWidth: hairlineWidth,
-    borderColor: theme.border,
-    borderRadius: theme.radiusLarge,
-    backgroundColor: theme.secondary,
-  },
-  figureLabel: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-  },
-  figureAmount: {
-    color: theme.foreground,
-    fontSize: theme.pageTitleSize,
-    fontWeight: '600',
-  },
-  cell: {
-    minWidth: cellMinWidth,
-  },
-})
-
 export type HeaderDashboardKind =
   | 'metricChart'
   | 'chart'
@@ -394,3 +319,78 @@ export function HeaderDashboard(board: HeaderDashboardProps) {
     </Entrance>
   )
 }
+
+const cellMinWidth = 120
+const figureMinWidth = 200
+const hairlineWidth = 1
+
+const looks = StyleSheet.create({
+  page: {
+    width: '100%',
+    alignSelf: 'stretch',
+    gap: theme.dialogGap,
+    backgroundColor: theme.background,
+  },
+  board: {
+    width: '100%',
+    paddingHorizontal: theme.dialogPadding,
+    paddingBottom: theme.dialogPadding,
+  },
+  stack: {
+    width: '100%',
+    gap: theme.dialogGap,
+  },
+  metrics: {
+    width: '100%',
+    gap: theme.actionGap,
+  },
+  people: {
+    width: '100%',
+    gap: theme.actionGap,
+  },
+  person: {
+    width: '100%',
+    gap: theme.captionGap,
+    padding: theme.actionGap,
+    borderWidth: hairlineWidth,
+    borderColor: theme.border,
+    borderRadius: theme.radiusMedium,
+    backgroundColor: theme.card,
+  },
+  personTitle: {
+    color: theme.foreground,
+    fontSize: theme.bodySize,
+    fontWeight: '600',
+  },
+  personDetail: {
+    color: theme.mutedForeground,
+    fontSize: theme.labelSize,
+  },
+  personName: {
+    color: theme.foreground,
+    fontSize: theme.titleSize,
+    fontWeight: '600',
+  },
+  figure: {
+    alignSelf: 'flex-start',
+    minWidth: figureMinWidth,
+    gap: theme.captionGap,
+    padding: theme.dialogPadding,
+    borderWidth: hairlineWidth,
+    borderColor: theme.border,
+    borderRadius: theme.radiusLarge,
+    backgroundColor: theme.secondary,
+  },
+  figureLabel: {
+    color: theme.mutedForeground,
+    fontSize: theme.labelSize,
+  },
+  figureAmount: {
+    color: theme.foreground,
+    fontSize: theme.pageTitleSize,
+    fontWeight: '600',
+  },
+  cell: {
+    minWidth: cellMinWidth,
+  },
+})

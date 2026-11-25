@@ -21,10 +21,6 @@ import {
 import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
-const FIELD_BORDER_WIDTH = 1
-
-const listLayer = 1
-
 export type NativeSelectSize = 'sm' | 'default'
 
 interface NativeSelectShare {
@@ -34,7 +30,200 @@ interface NativeSelectShare {
   closeList: () => void
 }
 
-const sharedNativeSelect = createContext<NativeSelectShare | null>(null)
+type NativeSelectSizeLook =
+  | (typeof looks)['sizeSmall']
+  | (typeof looks)['sizeDefault']
+
+interface PlainWordsProps {
+  children: ReactNode
+  style: StyleProp<TextStyle>
+}
+
+interface NativeSelectOptionProps {
+  value: string
+  children: ReactNode
+  disabled?: boolean
+  style?: StyleProp<ViewStyle>
+}
+
+interface NativeSelectOptGroupProps {
+  label: string
+  children: ReactNode
+  style?: StyleProp<ViewStyle>
+}
+
+interface NativeSelectProps {
+  value?: string
+  defaultValue?: string
+  onValueChange?: (selected: string) => void
+  size?: NativeSelectSize
+  disabled?: boolean
+  invalid?: boolean
+  children: ReactNode
+  style?: StyleProp<ViewStyle>
+  entrance?: EntrancePreset
+}
+
+function PlainWords({ children, style }: PlainWordsProps) {
+  const isMissing = children == null
+
+  if (isMissing) {
+    return null
+  }
+
+  const isWords = typeof children == 'string'
+
+  if (isWords) {
+    return <Text style={style}>{children}</Text>
+  }
+
+  return children
+}
+
+export function NativeSelectOption({
+  value: choice,
+  children,
+  disabled = false,
+  style,
+}: NativeSelectOptionProps) {
+  const share = useNativeSelectShare()
+  const isSelected = share.selectedChoice == choice
+  const isOptionBlocked = readIsOptionBlocked(share.isSelectDisabled, disabled)
+  const selectedLook = pickSelectedLook(isSelected)
+  const blockedLook = pickBlockedLook(isOptionBlocked)
+
+  function handleOptionPress() {
+    const isPressBlocked = isOptionBlocked
+
+    if (isPressBlocked) {
+      return
+    }
+
+    share.choose(choice)
+    share.closeList()
+  }
+
+  return (
+    <Pressable
+      accessibilityState={{ disabled: isOptionBlocked, selected: isSelected }}
+      aria-selected={isSelected}
+      disabled={isOptionBlocked}
+      role="option"
+      style={[looks.row, selectedLook, blockedLook, style]}
+      onPress={handleOptionPress}
+    >
+      <PlainWords style={looks.optionWords}>{children}</PlainWords>
+    </Pressable>
+  )
+}
+
+export function NativeSelectOptGroup({
+  label,
+  children,
+  style,
+}: NativeSelectOptGroupProps) {
+  return (
+    <View style={[looks.group, style]}>
+      <Text style={looks.groupLabel}>{label}</Text>
+      {children}
+    </View>
+  )
+}
+
+export function NativeSelect({
+  value: controlledChoice,
+  defaultValue,
+  onValueChange,
+  size = 'default',
+  disabled = false,
+  invalid = false,
+  children,
+  style,
+  entrance = 'rise',
+}: NativeSelectProps) {
+  const [isListOpen, setIsListOpen] = useState(false)
+  const [storedChoice, setStoredChoice] = useState(defaultValue ?? null)
+
+  const selectedChoice = readSelectedChoice(controlledChoice, storedChoice)
+  const chosenLabel = readChosenLabel(children, selectedChoice)
+  const sizeLook = pickSizeLook(size)
+  const borderLook = pickBorderLook(invalid)
+  const blockedLook = pickBlockedLook(disabled)
+
+  function choose(choice: string) {
+    const isUncontrolled = controlledChoice == null
+
+    if (isUncontrolled) {
+      setStoredChoice(choice)
+    }
+
+    const isThereNoListener = onValueChange == null
+
+    if (isThereNoListener) {
+      return
+    }
+
+    onValueChange(choice)
+  }
+
+  function handleRequestClose() {
+    setIsListOpen(false)
+  }
+
+  function handleTriggerPress() {
+    const isPressBlocked = disabled
+
+    if (isPressBlocked) {
+      return
+    }
+
+    setIsListOpen(true)
+  }
+
+  const share: NativeSelectShare = {
+    isSelectDisabled: disabled,
+    selectedChoice,
+    choose,
+    closeList: handleRequestClose,
+  }
+
+  return (
+    <Entrance preset={entrance}>
+      <sharedNativeSelect.Provider value={share}>
+        <Pressable
+          accessibilityRole="combobox"
+          accessibilityState={{ disabled, expanded: isListOpen }}
+          aria-expanded={isListOpen}
+          disabled={disabled}
+          style={[looks.trigger, sizeLook, borderLook, blockedLook, style]}
+          onPress={handleTriggerPress}
+        >
+          <PlainWords style={looks.chosen}>{chosenLabel}</PlainWords>
+          <Text style={looks.chevron}>▾</Text>
+        </Pressable>
+
+        <Modal
+          animationType="fade"
+          transparent
+          visible={isListOpen}
+          onRequestClose={handleRequestClose}
+        >
+          <View style={looks.frame}>
+            <Pressable style={looks.backdrop} onPress={handleRequestClose} />
+
+            <View accessibilityViewIsModal style={looks.list}>
+              {children}
+            </View>
+          </View>
+        </Modal>
+      </sharedNativeSelect.Provider>
+    </Entrance>
+  )
+}
+
+const FIELD_BORDER_WIDTH = 1
+
+const listLayer = 1
 
 const looks = StyleSheet.create({
   trigger: {
@@ -111,10 +300,6 @@ const looks = StyleSheet.create({
   },
 })
 
-type NativeSelectSizeLook =
-  | (typeof looks)['sizeSmall']
-  | (typeof looks)['sizeDefault']
-
 function pickSizeLook(size: NativeSelectSize): NativeSelectSizeLook {
   switch (size) {
     case 'sm':
@@ -190,90 +375,6 @@ function useNativeSelectShare(): NativeSelectShare {
   }
 
   return shared
-}
-
-interface PlainWordsProps {
-  children: ReactNode
-  style: StyleProp<TextStyle>
-}
-
-function PlainWords({ children, style }: PlainWordsProps) {
-  const isMissing = children == null
-
-  if (isMissing) {
-    return null
-  }
-
-  const isWords = typeof children == 'string'
-
-  if (isWords) {
-    return <Text style={style}>{children}</Text>
-  }
-
-  return children
-}
-
-interface NativeSelectOptionProps {
-  value: string
-  children: ReactNode
-  disabled?: boolean
-  style?: StyleProp<ViewStyle>
-}
-
-export function NativeSelectOption({
-  value: choice,
-  children,
-  disabled = false,
-  style,
-}: NativeSelectOptionProps) {
-  const share = useNativeSelectShare()
-  const isSelected = share.selectedChoice == choice
-  const isOptionBlocked = readIsOptionBlocked(share.isSelectDisabled, disabled)
-  const selectedLook = pickSelectedLook(isSelected)
-  const blockedLook = pickBlockedLook(isOptionBlocked)
-
-  function handleOptionPress() {
-    const isPressBlocked = isOptionBlocked
-
-    if (isPressBlocked) {
-      return
-    }
-
-    share.choose(choice)
-    share.closeList()
-  }
-
-  return (
-    <Pressable
-      accessibilityState={{ disabled: isOptionBlocked, selected: isSelected }}
-      aria-selected={isSelected}
-      disabled={isOptionBlocked}
-      role="option"
-      style={[looks.row, selectedLook, blockedLook, style]}
-      onPress={handleOptionPress}
-    >
-      <PlainWords style={looks.optionWords}>{children}</PlainWords>
-    </Pressable>
-  )
-}
-
-interface NativeSelectOptGroupProps {
-  label: string
-  children: ReactNode
-  style?: StyleProp<ViewStyle>
-}
-
-export function NativeSelectOptGroup({
-  label,
-  children,
-  style,
-}: NativeSelectOptGroupProps) {
-  return (
-    <View style={[looks.group, style]}>
-      <Text style={looks.groupLabel}>{label}</Text>
-      {children}
-    </View>
-  )
 }
 
 function isNativeSelectOption(
@@ -368,105 +469,4 @@ function readChosenLabel(
   return findChosenLabel(children, selectedChoice)
 }
 
-interface NativeSelectProps {
-  value?: string
-  defaultValue?: string
-  onValueChange?: (selected: string) => void
-  size?: NativeSelectSize
-  disabled?: boolean
-  invalid?: boolean
-  children: ReactNode
-  style?: StyleProp<ViewStyle>
-  entrance?: EntrancePreset
-}
-
-export function NativeSelect({
-  value: controlledChoice,
-  defaultValue,
-  onValueChange,
-  size = 'default',
-  disabled = false,
-  invalid = false,
-  children,
-  style,
-  entrance = 'rise',
-}: NativeSelectProps) {
-  const [isListOpen, setIsListOpen] = useState(false)
-  const [storedChoice, setStoredChoice] = useState(defaultValue ?? null)
-
-  const selectedChoice = readSelectedChoice(controlledChoice, storedChoice)
-  const chosenLabel = readChosenLabel(children, selectedChoice)
-  const sizeLook = pickSizeLook(size)
-  const borderLook = pickBorderLook(invalid)
-  const blockedLook = pickBlockedLook(disabled)
-
-  function choose(choice: string) {
-    const isUncontrolled = controlledChoice == null
-
-    if (isUncontrolled) {
-      setStoredChoice(choice)
-    }
-
-    const isThereNoListener = onValueChange == null
-
-    if (isThereNoListener) {
-      return
-    }
-
-    onValueChange(choice)
-  }
-
-  function handleRequestClose() {
-    setIsListOpen(false)
-  }
-
-  function handleTriggerPress() {
-    const isPressBlocked = disabled
-
-    if (isPressBlocked) {
-      return
-    }
-
-    setIsListOpen(true)
-  }
-
-  const share: NativeSelectShare = {
-    isSelectDisabled: disabled,
-    selectedChoice,
-    choose,
-    closeList: handleRequestClose,
-  }
-
-  return (
-    <Entrance preset={entrance}>
-      <sharedNativeSelect.Provider value={share}>
-        <Pressable
-          accessibilityRole="combobox"
-          accessibilityState={{ disabled, expanded: isListOpen }}
-          aria-expanded={isListOpen}
-          disabled={disabled}
-          style={[looks.trigger, sizeLook, borderLook, blockedLook, style]}
-          onPress={handleTriggerPress}
-        >
-          <PlainWords style={looks.chosen}>{chosenLabel}</PlainWords>
-          <Text style={looks.chevron}>▾</Text>
-        </Pressable>
-
-        <Modal
-          animationType="fade"
-          transparent
-          visible={isListOpen}
-          onRequestClose={handleRequestClose}
-        >
-          <View style={looks.frame}>
-            <Pressable style={looks.backdrop} onPress={handleRequestClose} />
-
-            <View accessibilityViewIsModal style={looks.list}>
-              {children}
-            </View>
-          </View>
-        </Modal>
-      </sharedNativeSelect.Provider>
-    </Entrance>
-  )
-}
+const sharedNativeSelect = createContext<NativeSelectShare | null>(null)

@@ -16,6 +16,211 @@ export type SocialPlatform =
 export type SocialTone = 'brand' | 'color' | 'gray'
 export type SocialButtonSize = 'm' | 'l'
 
+interface MarkProps {
+  color: string | null
+}
+
+interface SocialMarkProps {
+  color: string | null
+  platform: SocialPlatform
+}
+
+interface SocialButtonProps {
+  platform: SocialPlatform
+  label?: string
+  tone?: SocialTone
+  size?: SocialButtonSize
+  isDisabled?: boolean
+  onPress?: () => void
+  entrance?: EntrancePreset
+}
+
+function GoogleMark({ color }: MarkProps) {
+  return (
+    <Svg height={socialIconSide} viewBox="0 0 24 24" width={socialIconSide}>
+      <Path d={googleBluePath} fill={readPathColor(color, '#4285F4')} />
+      <Path d={googleGreenPath} fill={readPathColor(color, '#34A853')} />
+      <Path d={googleYellowPath} fill={readPathColor(color, '#FBBC04')} />
+      <Path d={googleRedPath} fill={readPathColor(color, '#EA4335')} />
+    </Svg>
+  )
+}
+
+function FacebookMark({ color }: MarkProps) {
+  const socialIconSide = 20
+  const ink = color ?? '#1877F2'
+
+  return (
+    <Svg height={socialIconSide} viewBox="0 0 24 24" width={socialIconSide}>
+      <Path d={facebookPath} fill={ink} />
+    </Svg>
+  )
+}
+
+function AppleMark({ color }: MarkProps) {
+  const socialIconSide = 20
+  const ink = color ?? theme.foreground
+
+  return (
+    <Svg height={socialIconSide} viewBox="0 0 24 24" width={socialIconSide}>
+      <Path d={applePath} fill={ink} />
+    </Svg>
+  )
+}
+
+function TwitterMark({ color }: MarkProps) {
+  const socialIconSide = 20
+  const ink = color ?? theme.foreground
+
+  return (
+    <Svg height={socialIconSide} viewBox="0 0 24 24" width={socialIconSide}>
+      <Path d={twitterPath} fill={ink} fillRule="evenodd" />
+    </Svg>
+  )
+}
+
+function FigmaMark({ color }: MarkProps) {
+  return (
+    <Svg height={socialIconSide} viewBox="0 0 24 24" width={socialIconSide}>
+      <Path d={figmaGreenPath} fill={readPathColor(color, '#24CB71')} />
+      <Path d={figmaPurplePath} fill={readPathColor(color, '#874FFF')} />
+      <Path d={figmaRedPath} fill={readPathColor(color, '#FF3737')} />
+      <Path d={figmaOrangePath} fill={readPathColor(color, '#FF7237')} />
+      <Path d={figmaBluePath} fill={readPathColor(color, '#00B6FF')} />
+    </Svg>
+  )
+}
+
+function DribbleMark({ color }: MarkProps) {
+  const socialIconSide = 20
+  const isColorful = color == null
+
+  if (isColorful) {
+    return (
+      <Svg height={socialIconSide} viewBox="0 0 24 24" width={socialIconSide}>
+        <Path d={dribbleCirclePath} fill="#EA4C89" />
+        <Path d={dribbleMarkPath} fill="#C32361" fillRule="evenodd" />
+      </Svg>
+    )
+  }
+
+  return (
+    <Svg height={socialIconSide} viewBox="0 0 24 24" width={socialIconSide}>
+      <Path d={dribbleMarkPath} fill={color} fillRule="evenodd" />
+    </Svg>
+  )
+}
+
+function SocialMark({ color, platform }: SocialMarkProps): ReactNode {
+  switch (platform) {
+    case 'google':
+      return <GoogleMark color={color} />
+
+    case 'facebook':
+      return <FacebookMark color={color} />
+
+    case 'apple':
+      return <AppleMark color={color} />
+
+    case 'twitter':
+      return <TwitterMark color={color} />
+
+    case 'figma':
+      return <FigmaMark color={color} />
+
+    case 'dribble':
+      return <DribbleMark color={color} />
+  }
+}
+
+function SocialLabel({
+  color,
+  label,
+}: {
+  color: string
+  label: string | null
+}) {
+  const isMissing = label == null
+
+  if (isMissing) {
+    return null
+  }
+
+  return <Text style={[looks.words, { color }]}>{label}</Text>
+}
+
+export function SocialButton({
+  isDisabled = false,
+  label,
+  onPress,
+  platform,
+  size = 'l',
+  tone = 'brand',
+  entrance = 'rise',
+}: SocialButtonProps) {
+  const side = readControlSide(size)
+  const shownLabel = label ?? null
+  const isIconOnly = shownLabel == null
+  const plateColor = readPlateColor(platform, tone)
+  const wordsColor = readWordsColor(platform, tone)
+  const borderColor = readBorderColor(platform, tone)
+  const markColor = readMarkColor(platform, tone)
+  const plateLook = {
+    backgroundColor: plateColor,
+    borderColor,
+    height: side,
+    opacity: readPlateOpacity(isDisabled),
+    paddingHorizontal: readHorizontalPadding(isIconOnly),
+  }
+  const sizedLook = isIconOnly ? { ...plateLook, width: side } : plateLook
+
+  function handlePress() {
+    const isMissing = onPress == null
+
+    if (isMissing) {
+      return
+    }
+
+    onPress()
+  }
+
+  const buttonLook = [looks.plate, sizedLook]
+  const squareSize = { height: side, width: side }
+  const lineSize = { height: side }
+  const isSquare = isIconOnly
+  const entranceSize = isSquare ? squareSize : lineSize
+
+  return (
+    <Entrance preset={entrance} style={entranceSize}>
+      <Pressable
+        accessibilityRole="button"
+        accessibilityState={{ disabled: isDisabled }}
+        disabled={isDisabled}
+        style={buttonLook}
+        onPress={handlePress}
+      >
+        <SocialMark color={markColor} platform={platform} />
+        <SocialLabel color={wordsColor} label={shownLabel} />
+      </Pressable>
+    </Entrance>
+  )
+}
+
+const looks = StyleSheet.create({
+  plate: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: theme.actionGap,
+    borderWidth: 1,
+    borderRadius: theme.radiusMedium,
+  },
+  words: {
+    fontSize: theme.labelSize,
+    fontWeight: '600',
+  },
+})
+
 function readControlSide(size: SocialButtonSize): number {
   switch (size) {
     case 'm':
@@ -206,212 +411,7 @@ function readPathColor(color: string | null, colorful: string): string {
   return color
 }
 
-interface MarkProps {
-  color: string | null
-}
-
-function GoogleMark({ color }: MarkProps) {
-  return (
-    <Svg height={socialIconSide} viewBox="0 0 24 24" width={socialIconSide}>
-      <Path d={googleBluePath} fill={readPathColor(color, '#4285F4')} />
-      <Path d={googleGreenPath} fill={readPathColor(color, '#34A853')} />
-      <Path d={googleYellowPath} fill={readPathColor(color, '#FBBC04')} />
-      <Path d={googleRedPath} fill={readPathColor(color, '#EA4335')} />
-    </Svg>
-  )
-}
-
-function FacebookMark({ color }: MarkProps) {
-  const socialIconSide = 20
-  const ink = color ?? '#1877F2'
-
-  return (
-    <Svg height={socialIconSide} viewBox="0 0 24 24" width={socialIconSide}>
-      <Path d={facebookPath} fill={ink} />
-    </Svg>
-  )
-}
-
-function AppleMark({ color }: MarkProps) {
-  const socialIconSide = 20
-  const ink = color ?? theme.foreground
-
-  return (
-    <Svg height={socialIconSide} viewBox="0 0 24 24" width={socialIconSide}>
-      <Path d={applePath} fill={ink} />
-    </Svg>
-  )
-}
-
-function TwitterMark({ color }: MarkProps) {
-  const socialIconSide = 20
-  const ink = color ?? theme.foreground
-
-  return (
-    <Svg height={socialIconSide} viewBox="0 0 24 24" width={socialIconSide}>
-      <Path d={twitterPath} fill={ink} fillRule="evenodd" />
-    </Svg>
-  )
-}
-
-function FigmaMark({ color }: MarkProps) {
-  return (
-    <Svg height={socialIconSide} viewBox="0 0 24 24" width={socialIconSide}>
-      <Path d={figmaGreenPath} fill={readPathColor(color, '#24CB71')} />
-      <Path d={figmaPurplePath} fill={readPathColor(color, '#874FFF')} />
-      <Path d={figmaRedPath} fill={readPathColor(color, '#FF3737')} />
-      <Path d={figmaOrangePath} fill={readPathColor(color, '#FF7237')} />
-      <Path d={figmaBluePath} fill={readPathColor(color, '#00B6FF')} />
-    </Svg>
-  )
-}
-
-function DribbleMark({ color }: MarkProps) {
-  const socialIconSide = 20
-  const isColorful = color == null
-
-  if (isColorful) {
-    return (
-      <Svg height={socialIconSide} viewBox="0 0 24 24" width={socialIconSide}>
-        <Path d={dribbleCirclePath} fill="#EA4C89" />
-        <Path d={dribbleMarkPath} fill="#C32361" fillRule="evenodd" />
-      </Svg>
-    )
-  }
-
-  return (
-    <Svg height={socialIconSide} viewBox="0 0 24 24" width={socialIconSide}>
-      <Path d={dribbleMarkPath} fill={color} fillRule="evenodd" />
-    </Svg>
-  )
-}
-
-interface SocialMarkProps {
-  color: string | null
-  platform: SocialPlatform
-}
-
-function SocialMark({ color, platform }: SocialMarkProps): ReactNode {
-  switch (platform) {
-    case 'google':
-      return <GoogleMark color={color} />
-
-    case 'facebook':
-      return <FacebookMark color={color} />
-
-    case 'apple':
-      return <AppleMark color={color} />
-
-    case 'twitter':
-      return <TwitterMark color={color} />
-
-    case 'figma':
-      return <FigmaMark color={color} />
-
-    case 'dribble':
-      return <DribbleMark color={color} />
-  }
-}
-
-function SocialLabel({
-  color,
-  label,
-}: {
-  color: string
-  label: string | null
-}) {
-  const isMissing = label == null
-
-  if (isMissing) {
-    return null
-  }
-
-  return <Text style={[looks.words, { color }]}>{label}</Text>
-}
-
-interface SocialButtonProps {
-  platform: SocialPlatform
-  label?: string
-  tone?: SocialTone
-  size?: SocialButtonSize
-  isDisabled?: boolean
-  onPress?: () => void
-  entrance?: EntrancePreset
-}
-
-export function SocialButton({
-  isDisabled = false,
-  label,
-  onPress,
-  platform,
-  size = 'l',
-  tone = 'brand',
-  entrance = 'rise',
-}: SocialButtonProps) {
-  const side = readControlSide(size)
-  const shownLabel = label ?? null
-  const isIconOnly = shownLabel == null
-  const plateColor = readPlateColor(platform, tone)
-  const wordsColor = readWordsColor(platform, tone)
-  const borderColor = readBorderColor(platform, tone)
-  const markColor = readMarkColor(platform, tone)
-  const plateLook = {
-    backgroundColor: plateColor,
-    borderColor,
-    height: side,
-    opacity: readPlateOpacity(isDisabled),
-    paddingHorizontal: readHorizontalPadding(isIconOnly),
-  }
-  const sizedLook = isIconOnly ? { ...plateLook, width: side } : plateLook
-
-  function handlePress() {
-    const isMissing = onPress == null
-
-    if (isMissing) {
-      return
-    }
-
-    onPress()
-  }
-
-  const buttonLook = [looks.plate, sizedLook]
-  const squareSize = { height: side, width: side }
-  const lineSize = { height: side }
-  const isSquare = isIconOnly
-  const entranceSize = isSquare ? squareSize : lineSize
-
-  return (
-    <Entrance preset={entrance} style={entranceSize}>
-      <Pressable
-        accessibilityRole="button"
-        accessibilityState={{ disabled: isDisabled }}
-        disabled={isDisabled}
-        style={buttonLook}
-        onPress={handlePress}
-      >
-        <SocialMark color={markColor} platform={platform} />
-        <SocialLabel color={wordsColor} label={shownLabel} />
-      </Pressable>
-    </Entrance>
-  )
-}
-
 const socialIconSide = 20
-
-const looks = StyleSheet.create({
-  plate: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: theme.actionGap,
-    borderWidth: 1,
-    borderRadius: theme.radiusMedium,
-  },
-  words: {
-    fontSize: theme.labelSize,
-    fontWeight: '600',
-  },
-})
 
 const googleBluePath =
   'M23.766 12.2764C23.766 11.4607 23.6999 10.6406 23.5588 9.83807H12.24V14.4591H18.7217C18.4528 15.9494 17.5885 17.2678 16.323 18.1056V21.1039H20.19C22.4608 19.0139 23.766 15.9274 23.766 12.2764Z'

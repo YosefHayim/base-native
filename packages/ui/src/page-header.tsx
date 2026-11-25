@@ -21,10 +21,6 @@ import { Button } from './button'
 import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
-const bannerBandHeight = 160
-const headerBorderWidth = 1
-const headerFill = 1
-
 export type PageHeaderLayout =
   | 'simple'
   | 'avatar'
@@ -75,6 +71,186 @@ interface PageHeaderParts {
   supporting: string
   title: string
 }
+
+function showLeadingCrumb(crumb: PageHeaderCrumb) {
+  return (
+    <BreadcrumbItem key={crumb.id}>
+      <BreadcrumbLink>{crumb.label}</BreadcrumbLink>
+      <BreadcrumbSeparator />
+    </BreadcrumbItem>
+  )
+}
+
+function showCurrentCrumb(crumb: PageHeaderCrumb | null) {
+  const isCurrentMissing = crumb == null
+
+  if (isCurrentMissing) {
+    return null
+  }
+
+  return (
+    <BreadcrumbItem>
+      <BreadcrumbPage>{crumb.label}</BreadcrumbPage>
+    </BreadcrumbItem>
+  )
+}
+
+function showCrumbs(crumbs: readonly PageHeaderCrumb[], isCentered: boolean) {
+  const leadingCrumbs = listLeadingCrumbs(crumbs)
+  const currentCrumb = readCurrentCrumb(crumbs)
+  const listLook = pickCrumbListLook(isCentered)
+
+  return (
+    <Breadcrumb>
+      <BreadcrumbList style={listLook}>
+        {leadingCrumbs.map(showLeadingCrumb)}
+        {showCurrentCrumb(currentCrumb)}
+      </BreadcrumbList>
+    </Breadcrumb>
+  )
+}
+
+function showBanner(showsBanner: boolean) {
+  if (showsBanner) {
+    return <View style={looks.banner} />
+  }
+
+  return null
+}
+
+function showAvatar(picture: PageHeaderPicture | null, showsAvatar: boolean) {
+  const isPictureMissing = picture == null
+
+  if (isPictureMissing) {
+    return null
+  }
+
+  const isAvatarHidden = showsAvatar == false
+
+  if (isAvatarHidden) {
+    return null
+  }
+
+  return (
+    <Avatar size="lg">
+      <AvatarImage alt={picture.imageLabel} src={picture.imageAddress} />
+      <AvatarFallback>{picture.fallbackLetters}</AvatarFallback>
+    </Avatar>
+  )
+}
+
+function showHeaderButton(button: PageHeaderButton) {
+  return (
+    <Button key={button.id} label={button.label} variant={button.variant} />
+  )
+}
+
+function showCopy(copyBlock: PageHeaderCopy) {
+  const titleLook = pickLineLook(looks.title, copyBlock.isCentered)
+  const supportingLook = pickLineLook(looks.supporting, copyBlock.isCentered)
+  const blockLook = pickTitleBlockLook(copyBlock.isCentered)
+
+  return (
+    <View style={blockLook}>
+      <Text accessibilityRole="header" style={titleLook}>
+        {copyBlock.title}
+      </Text>
+
+      <Text style={supportingLook}>{copyBlock.supporting}</Text>
+    </View>
+  )
+}
+
+function showActions(buttons: readonly PageHeaderButton[]) {
+  return <View style={looks.actions}>{buttons.map(showHeaderButton)}</View>
+}
+
+function showBesideOrCentered(parts: PageHeaderParts) {
+  const shownCopy = showCopy({
+    isCentered: parts.isCentered,
+    supporting: parts.supporting,
+    title: parts.title,
+  })
+
+  const shownActions = showActions(parts.buttons)
+
+  const isCentered = parts.isCentered
+
+  if (isCentered) {
+    return (
+      <View style={looks.centeredColumn}>
+        {parts.picture}
+
+        {shownCopy}
+
+        {shownActions}
+      </View>
+    )
+  }
+
+  return (
+    <View style={looks.beside}>
+      <View style={looks.identity}>
+        {parts.picture}
+
+        {shownCopy}
+      </View>
+
+      {shownActions}
+    </View>
+  )
+}
+
+export function PageHeader({
+  crumbs,
+  layout,
+  picture,
+  primaryLabel,
+  secondaryLabel,
+  style,
+  supporting,
+  title,
+  entrance = 'rise',
+}: PageHeaderProps) {
+  const showsBanner = layoutShowsBanner(layout)
+  const showsAvatar = layoutShowsAvatar(layout)
+  const isCentered = layoutIsCentered(layout)
+
+  const shownBanner = showBanner(showsBanner)
+  const shownAvatar = showAvatar(picture, showsAvatar)
+  const shownCrumbs = showCrumbs(crumbs, isCentered)
+
+  const headerButtons: readonly PageHeaderButton[] = [
+    { id: 'secondary', label: secondaryLabel, variant: 'secondary' },
+    { id: 'primary', label: primaryLabel, variant: 'primary' },
+  ]
+
+  const shownHeader = showBesideOrCentered({
+    buttons: headerButtons,
+    isCentered,
+    picture: shownAvatar,
+    supporting,
+    title,
+  })
+
+  return (
+    <Entrance preset={entrance} style={looks.header}>
+      <View style={style}>
+        {shownBanner}
+
+        <View style={looks.panel}>
+          {shownCrumbs}
+
+          {shownHeader}
+        </View>
+      </View>
+    </Entrance>
+  )
+}
+
+const bannerBandHeight = 160
+const headerBorderWidth = 1
+const headerFill = 1
 
 const looks = StyleSheet.create({
   header: {
@@ -238,85 +414,12 @@ function readCurrentCrumb(
   return currentCrumb
 }
 
-function showLeadingCrumb(crumb: PageHeaderCrumb) {
-  return (
-    <BreadcrumbItem key={crumb.id}>
-      <BreadcrumbLink>{crumb.label}</BreadcrumbLink>
-      <BreadcrumbSeparator />
-    </BreadcrumbItem>
-  )
-}
-
-function showCurrentCrumb(crumb: PageHeaderCrumb | null) {
-  const isCurrentMissing = crumb == null
-
-  if (isCurrentMissing) {
-    return null
-  }
-
-  return (
-    <BreadcrumbItem>
-      <BreadcrumbPage>{crumb.label}</BreadcrumbPage>
-    </BreadcrumbItem>
-  )
-}
-
 function pickCrumbListLook(isCentered: boolean) {
   if (isCentered) {
     return looks.crumbListCentered
   }
 
   return null
-}
-
-function showCrumbs(crumbs: readonly PageHeaderCrumb[], isCentered: boolean) {
-  const leadingCrumbs = listLeadingCrumbs(crumbs)
-  const currentCrumb = readCurrentCrumb(crumbs)
-  const listLook = pickCrumbListLook(isCentered)
-
-  return (
-    <Breadcrumb>
-      <BreadcrumbList style={listLook}>
-        {leadingCrumbs.map(showLeadingCrumb)}
-        {showCurrentCrumb(currentCrumb)}
-      </BreadcrumbList>
-    </Breadcrumb>
-  )
-}
-
-function showBanner(showsBanner: boolean) {
-  if (showsBanner) {
-    return <View style={looks.banner} />
-  }
-
-  return null
-}
-
-function showAvatar(picture: PageHeaderPicture | null, showsAvatar: boolean) {
-  const isPictureMissing = picture == null
-
-  if (isPictureMissing) {
-    return null
-  }
-
-  const isAvatarHidden = showsAvatar == false
-
-  if (isAvatarHidden) {
-    return null
-  }
-
-  return (
-    <Avatar size="lg">
-      <AvatarImage alt={picture.imageLabel} src={picture.imageAddress} />
-      <AvatarFallback>{picture.fallbackLetters}</AvatarFallback>
-    </Avatar>
-  )
-}
-
-function showHeaderButton(button: PageHeaderButton) {
-  return (
-    <Button key={button.id} label={button.label} variant={button.variant} />
-  )
 }
 
 function pickLineLook(lineLook: StyleProp<TextStyle>, isCentered: boolean) {
@@ -333,107 +436,4 @@ function pickTitleBlockLook(isCentered: boolean) {
   }
 
   return looks.titleBlock
-}
-
-function showCopy(copyBlock: PageHeaderCopy) {
-  const titleLook = pickLineLook(looks.title, copyBlock.isCentered)
-  const supportingLook = pickLineLook(looks.supporting, copyBlock.isCentered)
-  const blockLook = pickTitleBlockLook(copyBlock.isCentered)
-
-  return (
-    <View style={blockLook}>
-      <Text accessibilityRole="header" style={titleLook}>
-        {copyBlock.title}
-      </Text>
-
-      <Text style={supportingLook}>{copyBlock.supporting}</Text>
-    </View>
-  )
-}
-
-function showActions(buttons: readonly PageHeaderButton[]) {
-  return <View style={looks.actions}>{buttons.map(showHeaderButton)}</View>
-}
-
-function showBesideOrCentered(parts: PageHeaderParts) {
-  const shownCopy = showCopy({
-    isCentered: parts.isCentered,
-    supporting: parts.supporting,
-    title: parts.title,
-  })
-
-  const shownActions = showActions(parts.buttons)
-
-  const isCentered = parts.isCentered
-
-  if (isCentered) {
-    return (
-      <View style={looks.centeredColumn}>
-        {parts.picture}
-
-        {shownCopy}
-
-        {shownActions}
-      </View>
-    )
-  }
-
-  return (
-    <View style={looks.beside}>
-      <View style={looks.identity}>
-        {parts.picture}
-
-        {shownCopy}
-      </View>
-
-      {shownActions}
-    </View>
-  )
-}
-
-export function PageHeader({
-  crumbs,
-  layout,
-  picture,
-  primaryLabel,
-  secondaryLabel,
-  style,
-  supporting,
-  title,
-  entrance = 'rise',
-}: PageHeaderProps) {
-  const showsBanner = layoutShowsBanner(layout)
-  const showsAvatar = layoutShowsAvatar(layout)
-  const isCentered = layoutIsCentered(layout)
-
-  const shownBanner = showBanner(showsBanner)
-  const shownAvatar = showAvatar(picture, showsAvatar)
-  const shownCrumbs = showCrumbs(crumbs, isCentered)
-
-  const headerButtons: readonly PageHeaderButton[] = [
-    { id: 'secondary', label: secondaryLabel, variant: 'secondary' },
-    { id: 'primary', label: primaryLabel, variant: 'primary' },
-  ]
-
-  const shownHeader = showBesideOrCentered({
-    buttons: headerButtons,
-    isCentered,
-    picture: shownAvatar,
-    supporting,
-    title,
-  })
-
-  return (
-    <Entrance preset={entrance} style={looks.header}>
-      <View style={style}>
-        {shownBanner}
-
-        <View style={looks.panel}>
-          {shownCrumbs}
-
-          {shownHeader}
-        </View>
-      </View>
-    </Entrance>
-  )
 }
