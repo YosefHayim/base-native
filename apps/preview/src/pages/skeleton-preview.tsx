@@ -49,7 +49,10 @@ const circleRadius = 999
 const looks = StyleSheet.create({
   card: {
     alignItems: 'flex-start',
+    backgroundColor: theme.background,
+    borderRadius: theme.radiusMedium,
     gap: theme.dialogGap,
+    padding: theme.dialogGap,
   },
   avatarLine: {
     flexDirection: 'row',

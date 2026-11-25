@@ -294,7 +294,9 @@ function RangeColumn({
         showsPresets={showsPresets}
       />
 
-      <Calendar mode="range" onSelect={onSpanSelect} selected={pickedSpan} />
+      <View style={looks.card}>
+        <Calendar mode="range" onSelect={onSpanSelect} selected={pickedSpan} />
+      </View>
     </View>
   )
 }
