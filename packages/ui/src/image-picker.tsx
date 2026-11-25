@@ -9,14 +9,6 @@ import {
 
 import { Button, type ButtonVariant } from './button'
 import { Entrance, type EntrancePreset } from './entrance'
-import {
-  halfTurnDegrees,
-  nextQuarterTurn,
-  type QuarterTurn,
-  rightAngleDegrees,
-  threeQuarterDegrees,
-  uprightDegrees,
-} from './image-picker-logic'
 import { Slider } from './slider'
 import { theme } from './theme'
 
@@ -419,3 +411,30 @@ const adjustmentOrder = [
   'highlights',
   'shadows',
 ] as const
+
+const uprightDegrees: 0 = 0
+const rightAngleDegrees: 90 = 90
+const halfTurnDegrees: 180 = 180
+const threeQuarterDegrees: 270 = 270
+
+type QuarterTurn =
+  | typeof uprightDegrees
+  | typeof rightAngleDegrees
+  | typeof halfTurnDegrees
+  | typeof threeQuarterDegrees
+
+export function nextQuarterTurn(degrees: QuarterTurn): QuarterTurn {
+  switch (degrees) {
+    case uprightDegrees:
+      return rightAngleDegrees
+
+    case rightAngleDegrees:
+      return halfTurnDegrees
+
+    case halfTurnDegrees:
+      return threeQuarterDegrees
+
+    case threeQuarterDegrees:
+      return uprightDegrees
+  }
+}

@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 
-import { nextQuarterTurn } from './image-picker-logic'
+import { nextQuarterTurn } from './image-picker'
 
 function turnsZeroIntoNinety() {
   const degrees = 0

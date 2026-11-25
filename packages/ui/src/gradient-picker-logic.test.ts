@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 
-import { canDropStop } from './gradient-picker-logic'
+import { canDropStop } from './gradient-picker'
 
 function returnsFalseWhenOneStopRemains() {
   const oneStop = 1
