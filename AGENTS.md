@@ -44,7 +44,7 @@ There is no root `pnpm check`.
 
 Personal style rules stay in `~/.claude/rules`. This file does not copy them.
 
-A StyleSheet object is named `looks`. A control file is ordered: imports, types, components, the StyleSheet, then helpers. Visible words live in the preview copy JSON.
+A StyleSheet object is named `looks`. A control file is ordered: imports, types, components, the StyleSheet, helpers, then static data. Visible words live in the preview copy JSON.
 
 Color picker, gradient picker, image picker, pie chart, QR code, and radar chart keep their rules in the component file. A test file keeps the source file's name and adds `.test` before the extension.
 

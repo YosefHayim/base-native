@@ -13,28 +13,6 @@ interface AccordionSectionCopy {
   title: string
 }
 
-const accordionSections: readonly AccordionSectionCopy[] = [
-  {
-    body: copy.firstBody,
-    sectionKey: copy.firstSectionKey,
-    title: copy.firstTitle,
-  },
-  {
-    body: copy.secondBody,
-    sectionKey: copy.secondSectionKey,
-    title: copy.secondTitle,
-  },
-]
-
-function showAccordionSection(section: AccordionSectionCopy) {
-  return (
-    <AccordionItem key={section.sectionKey} value={section.sectionKey}>
-      <AccordionTrigger>{section.title}</AccordionTrigger>
-      <AccordionContent>{section.body}</AccordionContent>
-    </AccordionItem>
-  )
-}
-
 export function AccordionSample() {
   return (
     <Accordion
@@ -47,3 +25,25 @@ export function AccordionSample() {
     </Accordion>
   )
 }
+
+function showAccordionSection(section: AccordionSectionCopy) {
+  return (
+    <AccordionItem key={section.sectionKey} value={section.sectionKey}>
+      <AccordionTrigger>{section.title}</AccordionTrigger>
+      <AccordionContent>{section.body}</AccordionContent>
+    </AccordionItem>
+  )
+}
+
+const accordionSections: readonly AccordionSectionCopy[] = [
+  {
+    body: copy.firstBody,
+    sectionKey: copy.firstSectionKey,
+    title: copy.firstTitle,
+  },
+  {
+    body: copy.secondBody,
+    sectionKey: copy.secondSectionKey,
+    title: copy.secondTitle,
+  },
+]
