@@ -6,6 +6,7 @@ import {
 } from 'base-native/input-otp'
 import { Label } from 'base-native/label'
 import { theme } from 'base-native/theme'
+import { useState } from 'react'
 import { StyleSheet, View } from 'react-native'
 
 import copy from '@/copy/input-otp.json'
@@ -15,6 +16,29 @@ const codeLength = 6
 
 interface CodeSlotPart {
   slotIndex: number
+}
+
+interface InputOTPPreviewProps {
+  disabled?: boolean
+}
+
+interface CodeTile {
+  id: string
+  name: string
+  api: string
+  isDisabled: boolean
+  isInvalid: boolean
+  isSuccess: boolean
+  isRequired: boolean
+  typedCode: string | null
+}
+
+interface CodeSampleProps {
+  isDisabled: boolean
+  isInvalid: boolean
+  isSuccess: boolean
+  isRequired: boolean
+  typedCode: string | null
 }
 
 const FIRST_CODE_SLOTS: readonly CodeSlotPart[] = [
@@ -33,12 +57,10 @@ function showCodeSlot(slot: CodeSlotPart) {
   return <InputOTPSlot index={slot.slotIndex} key={slot.slotIndex} />
 }
 
-interface InputOTPPreviewProps {
-  disabled?: boolean
-}
-
 function readOtpName(isDisabled: boolean) {
-  if (isDisabled) {
+  const isFieldDisabled = isDisabled
+
+  if (isFieldDisabled) {
     return copy.disabledName
   }
 
@@ -46,38 +68,130 @@ function readOtpName(isDisabled: boolean) {
 }
 
 function readOtpApi(isDisabled: boolean) {
-  if (isDisabled) {
+  const isFieldDisabled = isDisabled
+
+  if (isFieldDisabled) {
     return copy.disabledApi
   }
 
   return copy.defaultApi
 }
 
+function readInitialCode(typedCode: string | null) {
+  const isCodeMissing = typedCode == null
+
+  if (isCodeMissing) {
+    return ''
+  }
+
+  return typedCode
+}
+
+function readCodeTiles(isDisabled: boolean): readonly CodeTile[] {
+  const primaryName = readOtpName(isDisabled)
+  const primaryApi = readOtpApi(isDisabled)
+
+  return [
+    {
+      id: 'primary',
+      name: primaryName,
+      api: primaryApi,
+      isDisabled,
+      isInvalid: false,
+      isSuccess: false,
+      isRequired: false,
+      typedCode: null,
+    },
+    {
+      id: 'invalid',
+      name: copy.invalidName,
+      api: copy.invalidApi,
+      isDisabled: false,
+      isInvalid: true,
+      isSuccess: false,
+      isRequired: false,
+      typedCode: null,
+    },
+    {
+      id: 'success',
+      name: copy.successName,
+      api: copy.successApi,
+      isDisabled: false,
+      isInvalid: false,
+      isSuccess: true,
+      isRequired: false,
+      typedCode: copy.letterCode,
+    },
+    {
+      id: 'required',
+      name: copy.requiredName,
+      api: copy.requiredApi,
+      isDisabled: false,
+      isInvalid: false,
+      isSuccess: false,
+      isRequired: true,
+      typedCode: null,
+    },
+  ]
+}
+
+function CodeSample({
+  isDisabled,
+  isInvalid,
+  isSuccess,
+  isRequired,
+  typedCode,
+}: CodeSampleProps) {
+  const [keptCode, setKeptCode] = useState(readInitialCode(typedCode))
+
+  function handleCodeChangeEvent(nextCode: string) {
+    setKeptCode(nextCode)
+  }
+
+  return (
+    <View style={looks.field}>
+      <Label entrance="none">{copy.fieldLabel}</Label>
+
+      <InputOTP
+        disabled={isDisabled}
+        entrance="none"
+        invalid={isInvalid}
+        maxLength={codeLength}
+        required={isRequired}
+        success={isSuccess}
+        value={keptCode}
+        onChange={handleCodeChangeEvent}
+      >
+        <InputOTPGroup>{FIRST_CODE_SLOTS.map(showCodeSlot)}</InputOTPGroup>
+        <InputOTPSeparator />
+        <InputOTPGroup>{LAST_CODE_SLOTS.map(showCodeSlot)}</InputOTPGroup>
+      </InputOTP>
+    </View>
+  )
+}
+
+function showCodeTile(tile: CodeTile) {
+  return (
+    <SampleCase key={tile.id} api={tile.api} name={tile.name} span="half">
+      <CodeSample
+        isDisabled={tile.isDisabled}
+        isInvalid={tile.isInvalid}
+        isRequired={tile.isRequired}
+        isSuccess={tile.isSuccess}
+        typedCode={tile.typedCode}
+      />
+    </SampleCase>
+  )
+}
+
 export function InputOTPPreview({ disabled = false }: InputOTPPreviewProps) {
   const isDisabled = disabled
-  const caseName = readOtpName(isDisabled)
-  const caseApi = readOtpApi(isDisabled)
+  const codeTiles = readCodeTiles(isDisabled)
 
   return (
     <SampleBoard>
       <SampleGroup note={copy.codeNote} title={copy.codeTitle}>
-        <SampleCase api={caseApi} name={caseName} span="half">
-          <View style={looks.field}>
-            <Label entrance="none">{copy.fieldLabel}</Label>
-
-            <InputOTP
-              disabled={isDisabled}
-              entrance="none"
-              maxLength={codeLength}
-            >
-              <InputOTPGroup>
-                {FIRST_CODE_SLOTS.map(showCodeSlot)}
-              </InputOTPGroup>
-              <InputOTPSeparator />
-              <InputOTPGroup>{LAST_CODE_SLOTS.map(showCodeSlot)}</InputOTPGroup>
-            </InputOTP>
-          </View>
-        </SampleCase>
+        {codeTiles.map(showCodeTile)}
       </SampleGroup>
     </SampleBoard>
   )

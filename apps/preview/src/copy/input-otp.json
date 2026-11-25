@@ -3,11 +3,18 @@
   "description": "A one-time code field split into slots.",
   "fieldLabel": "One-time code",
   "codeTitle": "Code",
-  "codeNote": "maxLength sets the slots. disabled blocks typing.",
+  "codeNote": "maxLength sets the slots. Letters and digits both fill a slot. invalid and success recolor every slot border. required marks the field. disabled blocks typing.",
   "defaultName": "Default",
   "defaultApi": "maxLength",
   "disabledName": "Disabled",
   "disabledApi": "disabled",
+  "invalidName": "Invalid",
+  "invalidApi": "invalid",
+  "successName": "Success",
+  "successApi": "success",
+  "requiredName": "Required",
+  "requiredApi": "required",
+  "letterCode": "AB12",
   "installCommand": "npx base-native add input-otp",
   "manualImport": "import { InputOTP } from 'base-native/input-otp'",
   "codeSample": "import { InputOTP } from 'base-native/input-otp'\n\nexport function InputOTPSample() {\n  return <InputOTP maxLength={0}>Label</InputOTP>\n}",
@@ -29,6 +36,21 @@
     },
     {
       "name": "InputOTP disabled",
+      "kind": "boolean",
+      "notes": "Default false."
+    },
+    {
+      "name": "InputOTP invalid",
+      "kind": "boolean",
+      "notes": "Default false."
+    },
+    {
+      "name": "InputOTP success",
+      "kind": "boolean",
+      "notes": "Default false."
+    },
+    {
+      "name": "InputOTP required",
       "kind": "boolean",
       "notes": "Default false."
     },
