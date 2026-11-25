@@ -161,7 +161,7 @@ export function ColorPicker({
   return (
     <Entrance preset={entrance} style={looks.picker}>
       <sharedColorPicker.Provider value={share}>
-        <View style={looks.picker}>{children}</View>
+        {children}
       </sharedColorPicker.Provider>
     </Entrance>
   )
