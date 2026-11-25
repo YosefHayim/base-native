@@ -1,5 +1,5 @@
 {
-  "title": "Verification",
+  "title": "Email code",
   "description": "Three screens for a code sent by email: the notice, the digits, and the verified screen.",
   "checkHeading": "The code is in your mail",
   "sentLine": "A six-digit code was sent to mira@harbor.example.",

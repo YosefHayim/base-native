@@ -26,7 +26,7 @@ function InformationalStory({ page }: InformationalStoryProps) {
 }
 
 const meta = {
-  title: 'Header informational',
+  title: 'Header pages',
   component: InformationalStory,
   args: {
     page: 'tradeHistory',

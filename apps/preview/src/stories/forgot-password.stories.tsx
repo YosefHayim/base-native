@@ -16,7 +16,7 @@ function ForgotPasswordStory({ step }: ForgotPasswordStoryProps) {
 }
 
 const meta = {
-  title: 'Forgot password',
+  title: 'Password reset',
   component: ForgotPasswordStory,
   args: {
     step: 'askEmail',

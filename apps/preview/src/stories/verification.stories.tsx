@@ -40,7 +40,7 @@ function SuccessStory() {
 }
 
 const meta = {
-  title: 'Verification',
+  title: 'Email code',
   component: CheckEmailStory,
 } satisfies Meta<typeof CheckEmailStory>
 

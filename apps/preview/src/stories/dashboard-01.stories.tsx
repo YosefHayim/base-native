@@ -26,7 +26,7 @@ import {
 } from '@/pages/dashboard-01-preview'
 
 const meta = {
-  title: 'Dashboard 01',
+  title: 'Morning desk',
   component: AnalyticsDashboard,
 } satisfies Meta<typeof AnalyticsDashboard>
 

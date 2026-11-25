@@ -1,5 +1,5 @@
 {
-  "title": "Not found",
+  "title": "Missing page",
   "description": "A centered notice when an address is missing, the page is down, or the person can search for another page.",
   "code": "404",
   "message": "That address does not lead anywhere.",

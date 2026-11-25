@@ -1,5 +1,5 @@
 {
-  "title": "Informational pages",
+  "title": "Sidebar ledger",
   "description": "A sidebar beside a main area for a trade ledger, orders, people, calendars, messages, and a lot search.",
   "sidebarTitle": "North mill",
   "sidebarLinks": ["Trades", "Orders", "People", "Calendar", "Notes"],
