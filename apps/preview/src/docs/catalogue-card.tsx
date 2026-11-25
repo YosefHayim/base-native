@@ -5,76 +5,84 @@ import { Pressable, StyleSheet, Text, View } from 'react-native'
 
 import en from '../en.json'
 import type { CatalogueEntry, CatalogueLiveEntry } from './catalogue'
-import { ButtonThumb } from './thumbs/button-thumb'
-import { CatalogueStage } from './thumbs/catalogue-stage'
+import { ButtonSample } from './samples/button-sample'
+import { SampleFrame } from './samples/sample-frame'
 
-const cardBasis = 220
+export const cataloguePageGap = 28
+export const cataloguePageMaxWidth = 1040
+export const catalogueGridGap = 16
 
 interface CatalogueCardProps {
-  card: CatalogueEntry
+  entry: CatalogueEntry
 }
 
-function createCardCopy(card: CatalogueEntry) {
-  const isGenericLine = card.line == en.catalogueReadyLine
+interface CardTitleProps {
+  entry: CatalogueEntry
+}
+
+function CardTitle({ entry }: CardTitleProps) {
+  const isGenericLine = entry.line == en.catalogueReadyLine
   if (isGenericLine) {
-    return <Text style={looks.name}>{card.name}</Text>
+    return <Text style={looks.title}>{entry.name}</Text>
   }
 
   return (
     <>
-      <Text style={looks.name}>{card.name}</Text>
-      <Text style={looks.line}>{card.line}</Text>
+      <Text style={looks.title}>{entry.name}</Text>
+      <Text style={looks.subtitle}>{entry.line}</Text>
     </>
   )
 }
 
 interface LiveCatalogueCardProps {
-  card: CatalogueLiveEntry
+  entry: CatalogueLiveEntry
 }
 
-function LiveCatalogueCard({ card }: LiveCatalogueCardProps) {
-  // Slot copies the style object, and a stylesheet id does not spread.
-  const cardLook = StyleSheet.flatten(looks.card)
-
-  const isButtonCard = card.href == '/components/button'
-
+function LiveCatalogueCard({ entry }: LiveCatalogueCardProps) {
+  const isButtonCard = entry.href == '/components/button'
   if (isButtonCard) {
     return (
-      <Link href={card.href} asChild>
-        <Pressable style={cardLook}>
-          <CatalogueStage>
-            <ButtonThumb />
-          </CatalogueStage>
-          {createCardCopy(card)}
+      <Link href={entry.href} asChild>
+        <Pressable style={chosenCardLook}>
+          <SampleFrame>
+            <ButtonSample />
+          </SampleFrame>
+          <CardTitle entry={entry} />
         </Pressable>
       </Link>
     )
   }
 
   return (
-    <Link href={card.href} asChild>
-      <Pressable style={cardLook}>{createCardCopy(card)}</Pressable>
+    <Link href={entry.href} asChild>
+      <Pressable style={chosenCardLook}>
+        <CardTitle entry={entry} />
+      </Pressable>
     </Link>
   )
 }
 
-export function CatalogueCard({ card }: CatalogueCardProps): ReactElement {
-  const cardLook = StyleSheet.flatten(looks.card)
-
-  switch (card.kind) {
+export function CatalogueCard({ entry }: CatalogueCardProps): ReactElement {
+  switch (entry.kind) {
     case 'coming':
-      return <View style={cardLook}>{createCardCopy(card)}</View>
+      return (
+        <View style={chosenCardLook}>
+          <CardTitle entry={entry} />
+        </View>
+      )
 
     case 'live':
-      return <LiveCatalogueCard card={card} />
+      return <LiveCatalogueCard entry={entry} />
   }
 }
+
+const cardMinWidth = 220
 
 const looks = StyleSheet.create({
   card: {
     flexGrow: 1,
     flexShrink: 1,
-    flexBasis: cardBasis,
+    flexBasis: cardMinWidth,
     gap: theme.captionGap,
     paddingVertical: 20,
     paddingHorizontal: 20,
@@ -83,13 +91,16 @@ const looks = StyleSheet.create({
     borderRadius: theme.radiusLarge,
     backgroundColor: theme.background,
   },
-  name: {
+  title: {
     color: theme.foreground,
     fontSize: theme.bodySize,
     fontWeight: '600',
   },
-  line: {
+  subtitle: {
     color: theme.mutedForeground,
     fontSize: theme.labelSize,
   },
 })
+
+// Slot copies the style object, and a stylesheet id does not spread.
+const chosenCardLook = StyleSheet.flatten(looks.card)
