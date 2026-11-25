@@ -53,6 +53,9 @@ jobs:
 
       - run: pnpm typecheck
 
+      - name: Install Playwright browsers
+        run: pnpm --filter preview exec playwright install --with-deps --only-shell chromium
+
       - run: pnpm test
 
       - name: Publish base-native
