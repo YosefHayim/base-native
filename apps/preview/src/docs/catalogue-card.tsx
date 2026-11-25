@@ -4,7 +4,9 @@ import type { ReactElement } from 'react'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
 
 import en from '../en.json'
-import type { CatalogueEntry } from './catalogue'
+import type { CatalogueEntry, CatalogueLiveEntry } from './catalogue'
+import { ButtonThumb } from './thumbs/button-thumb'
+import { CatalogueStage } from './thumbs/catalogue-stage'
 
 const cardBasis = 220
 
@@ -26,8 +28,37 @@ function createCardCopy(card: CatalogueEntry) {
   )
 }
 
-export function CatalogueCard({ card }: CatalogueCardProps): ReactElement {
+interface LiveCatalogueCardProps {
+  card: CatalogueLiveEntry
+}
+
+function LiveCatalogueCard({ card }: LiveCatalogueCardProps) {
   // Slot copies the style object, and a stylesheet id does not spread.
+  const cardLook = StyleSheet.flatten(looks.card)
+
+  const isButtonCard = card.href == '/components/button'
+
+  if (isButtonCard) {
+    return (
+      <Link href={card.href} asChild>
+        <Pressable style={cardLook}>
+          <CatalogueStage>
+            <ButtonThumb />
+          </CatalogueStage>
+          {createCardCopy(card)}
+        </Pressable>
+      </Link>
+    )
+  }
+
+  return (
+    <Link href={card.href} asChild>
+      <Pressable style={cardLook}>{createCardCopy(card)}</Pressable>
+    </Link>
+  )
+}
+
+export function CatalogueCard({ card }: CatalogueCardProps): ReactElement {
   const cardLook = StyleSheet.flatten(looks.card)
 
   switch (card.kind) {
@@ -35,11 +66,7 @@ export function CatalogueCard({ card }: CatalogueCardProps): ReactElement {
       return <View style={cardLook}>{createCardCopy(card)}</View>
 
     case 'live':
-      return (
-        <Link href={card.href} asChild>
-          <Pressable style={cardLook}>{createCardCopy(card)}</Pressable>
-        </Link>
-      )
+      return <LiveCatalogueCard card={card} />
   }
 }
 

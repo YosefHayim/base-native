@@ -51,6 +51,7 @@ const looks = StyleSheet.create({
   grid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
+    alignItems: 'flex-start',
     gap: catalogueGridGap,
   },
 })
