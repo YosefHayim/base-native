@@ -168,6 +168,7 @@ const looks = StyleSheet.create({
     flexGrow: 1,
     minHeight: theme.controlHeightLarge,
     justifyContent: 'center',
+    alignItems: 'flex-start',
   },
   pair: {
     flexDirection: 'row',
