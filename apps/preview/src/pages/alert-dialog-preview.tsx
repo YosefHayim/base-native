@@ -12,8 +12,8 @@ import {
 } from 'base-native/alert-dialog'
 import { theme } from 'base-native/theme'
 import { StyleSheet, Text } from 'react-native'
-
 import copy from '@/copy/alert-dialog.json'
+import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
 const triggerBorderWidth = 1
 
@@ -51,6 +51,54 @@ function showAlertDialogChoice(choice: (typeof ALERT_DIALOG_CHOICES)[number]) {
   )
 }
 
+export function AlertDialogPreview({
+  defaultOpen = false,
+  size = 'default',
+  actionVariant = 'default',
+  layout = 'horizontal',
+  dialogTitle = copy.dialogTitle,
+  dialogDescription = copy.dialogDescription,
+  actionLabel = copy.action,
+}: AlertDialogPreviewProps) {
+  return (
+    <SampleBoard>
+      <SampleGroup note={copy.dialogNote} title={copy.dialogCasesTitle}>
+        <SampleCase api={copy.dialogApi} name={copy.dialogName} span="third">
+          <AlertDialog defaultOpen={defaultOpen} entrance="none">
+            <AlertDialogTrigger style={looks.trigger}>
+              <Text style={looks.triggerLabel}>{copy.trigger}</Text>
+            </AlertDialogTrigger>
+
+            <AlertDialogContent layout={layout} size={size}>
+              <AlertDialogHeader>
+                <AlertDialogMedia>
+                  <Text style={looks.mediaMark}>{copy.mediaMark}</Text>
+                </AlertDialogMedia>
+
+                <AlertDialogTitle>{dialogTitle}</AlertDialogTitle>
+
+                <AlertDialogDescription>
+                  {dialogDescription}
+                </AlertDialogDescription>
+              </AlertDialogHeader>
+
+              <AlertDialogFooter>
+                <AlertDialogCancel>{copy.cancel}</AlertDialogCancel>
+
+                {ALERT_DIALOG_CHOICES.map(showAlertDialogChoice)}
+
+                <AlertDialogAction variant={actionVariant}>
+                  {actionLabel}
+                </AlertDialogAction>
+              </AlertDialogFooter>
+            </AlertDialogContent>
+          </AlertDialog>
+        </SampleCase>
+      </SampleGroup>
+    </SampleBoard>
+  )
+}
+
 const looks = StyleSheet.create({
   trigger: {
     backgroundColor: theme.background,
@@ -71,41 +119,3 @@ const looks = StyleSheet.create({
     fontWeight: '600',
   },
 })
-
-export function AlertDialogPreview({
-  defaultOpen = false,
-  size = 'default',
-  actionVariant = 'default',
-  layout = 'horizontal',
-  dialogTitle = copy.dialogTitle,
-  dialogDescription = copy.dialogDescription,
-  actionLabel = copy.action,
-}: AlertDialogPreviewProps) {
-  return (
-    <AlertDialog defaultOpen={defaultOpen}>
-      <AlertDialogTrigger style={looks.trigger}>
-        <Text style={looks.triggerLabel}>{copy.trigger}</Text>
-      </AlertDialogTrigger>
-
-      <AlertDialogContent layout={layout} size={size}>
-        <AlertDialogHeader>
-          <AlertDialogMedia>
-            <Text style={looks.mediaMark}>{copy.mediaMark}</Text>
-          </AlertDialogMedia>
-
-          <AlertDialogTitle>{dialogTitle}</AlertDialogTitle>
-
-          <AlertDialogDescription>{dialogDescription}</AlertDialogDescription>
-        </AlertDialogHeader>
-
-        <AlertDialogFooter>
-          <AlertDialogCancel>{copy.cancel}</AlertDialogCancel>
-          {ALERT_DIALOG_CHOICES.map(showAlertDialogChoice)}
-          <AlertDialogAction variant={actionVariant}>
-            {actionLabel}
-          </AlertDialogAction>
-        </AlertDialogFooter>
-      </AlertDialogContent>
-    </AlertDialog>
-  )
-}
