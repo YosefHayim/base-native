@@ -6,7 +6,7 @@ interface SpinnerSample {
   name: string
   api: string
   size: SpinnerSize
-  label?: string
+  label: string | null
 }
 
 function showSpinnerSample(sample: SpinnerSample) {
@@ -37,11 +37,13 @@ const SPINNER_SAMPLES: readonly SpinnerSample[] = [
     name: copy.small,
     api: copy.smallApi,
     size: 'sm',
+    label: null,
   },
   {
     name: copy.extraLarge,
     api: copy.extraLargeApi,
     size: 'xl',
+    label: null,
   },
   {
     name: copy.withLabel,
