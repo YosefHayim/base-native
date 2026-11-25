@@ -18,7 +18,7 @@ const looks = StyleSheet.create({
     width: '100%',
     maxWidth: 640,
     alignSelf: 'center',
-    gap: 16,
+    gap: 8,
   },
   title: {
     color: theme.foreground,
