@@ -13,20 +13,15 @@ import {
 
 import type { FrameReport } from '../benchmark/frame-report'
 import {
-  findFewestPackages,
-  KIT_WEIGHTS,
-  type KitWeight,
-} from '../benchmark/kit-weight'
-import {
   type FrameSampleRequest,
   useFrameSample,
 } from '../benchmark/use-frame-sample'
 import en from '../en.json'
 
 const copyCount = 200
-const cardWidth = 240
-const pageGap = 16
-const pageMaxWidth = 720
+const pageGap = 28
+const pageMaxWidth = 1040
+const headingGap = 8
 const galleryTamagui = createTamagui(tamaguiDefaults)
 
 type SampleKind = 'buttons' | 'paper' | 'tamagui' | 'expoUi' | 'views'
@@ -41,7 +36,6 @@ interface StoredReports {
 
 interface SampleRun {
   kind: SampleKind
-  idleLabel: string
   title: string
   variant: ButtonVariant
 }
@@ -57,27 +51,26 @@ interface CopiesProps {
   renderTick: number
 }
 
-interface ReportCardProps {
-  title: string
+interface FigureReading {
+  label: string
+  reading: string
+}
+
+interface SampleFiguresProps {
   report: FrameReport | null
 }
 
-interface ReportLineProps {
-  label: string
-  reading: string
+interface SampleRowProps {
+  run: SampleRun
+  report: FrameReport | null
+  runningKind: SampleKind | null
+  isSampling: boolean
+  onStart: (kind: SampleKind) => void
 }
 
 interface CopyListProps {
   kind: SampleKind
   renderTick: number
-}
-
-interface WeightRowProps {
-  kit: KitWeight
-}
-
-interface WeightNoteProps {
-  note: string | null
 }
 
 interface FinishedSample {
@@ -137,31 +130,26 @@ const copyIds = listCopyIds(copyCount)
 const SAMPLE_RUNS: SampleRun[] = [
   {
     kind: 'buttons',
-    idleLabel: en.runBaseNative,
     title: en.baseNativeResult,
     variant: 'primary',
   },
   {
     kind: 'paper',
-    idleLabel: en.runPaper,
     title: en.paperResult,
     variant: 'outline',
   },
   {
     kind: 'tamagui',
-    idleLabel: en.runTamagui,
     title: en.tamaguiResult,
     variant: 'outline',
   },
   {
     kind: 'expoUi',
-    idleLabel: en.runExpoUi,
     title: en.expoUiResult,
     variant: 'outline',
   },
   {
     kind: 'views',
-    idleLabel: en.runViews,
     title: en.viewResult,
     variant: 'outline',
   },
@@ -192,7 +180,7 @@ function pickRunLabel(run: SampleRun, runningKind: SampleKind | null) {
     return en.running
   }
 
-  return run.idleLabel
+  return en.runSample
 }
 
 function readMilliseconds(duration: number) {
@@ -201,88 +189,60 @@ function readMilliseconds(duration: number) {
   return `${rounded} ms`
 }
 
-function readPackageReading(addedPackageCount: number) {
-  return `${addedPackageCount} ${en.packagesWord}`
-}
-
-function readMegabytes(unpackedBytes: number) {
-  const bytesPerMegabyte = 1000000
-  const megabytes = unpackedBytes / bytesPerMegabyte
-  const rounded = megabytes.toFixed(1)
-
-  return `${rounded} ${en.megabyteWord}`
-}
-
-function readKitNote(kitName: string) {
-  const isBaseNative = kitName == 'base-native'
-
-  if (isBaseNative) {
-    return en.baseNativeWeightNote
-  }
-
-  const isExpoUi = kitName == 'Expo UI'
-
-  if (isExpoUi) {
-    return en.expoUiWeightNote
-  }
-
-  return null
-}
-
-function WeightNote({ note }: WeightNoteProps) {
-  const isMissing = note == null
-
-  if (isMissing) {
-    return null
-  }
-
-  return <Text style={looks.note}>{note}</Text>
-}
-
-function WeightRow({ kit }: WeightRowProps) {
-  const packageReading = readPackageReading(kit.addedPackageCount)
-  const byteReading = readMegabytes(kit.unpackedBytes)
-  const note = readKitNote(kit.kitName)
-
+function showFigure(figure: FigureReading) {
   return (
-    <View style={looks.weightRow}>
-      <Text style={looks.cardTitle}>{kit.kitName}</Text>
-
-      <View style={looks.weightFigures}>
-        <Text style={looks.reading}>{packageReading}</Text>
-        <Text style={looks.reading}>{byteReading}</Text>
-      </View>
-
-      <WeightNote note={note} />
+    <View key={figure.label} style={looks.figure}>
+      <Text style={looks.figureLabel}>{figure.label}</Text>
+      <Text style={looks.figureReading}>{figure.reading}</Text>
     </View>
   )
 }
 
-function renderWeightRow(kit: KitWeight) {
-  return <WeightRow key={kit.kitName} kit={kit} />
+function readFigures(report: FrameReport): FigureReading[] {
+  const medianReading = readMilliseconds(report.medianFrameMilliseconds)
+  const maxReading = readMilliseconds(report.maxFrameMilliseconds)
+
+  return [
+    { label: en.medianLabel, reading: medianReading },
+    { label: en.maxLabel, reading: maxReading },
+    { label: en.sampleCountLabel, reading: String(report.sampleCount) },
+    { label: en.droppedLabel, reading: String(report.droppedFrameCount) },
+  ]
 }
 
-function renderFewestLine(fewestKit: KitWeight | null) {
-  const isMissing = fewestKit == null
+function SampleFigures({ report }: SampleFiguresProps) {
+  const isWaiting = report == null
 
-  if (isMissing) {
-    return null
+  if (isWaiting) {
+    return <Text style={looks.waiting}>{en.waitingResult}</Text>
   }
 
-  const isNotBaseNative = fewestKit.kitName != 'base-native'
+  const figures = readFigures(report)
 
-  if (isNotBaseNative) {
-    return null
-  }
-
-  return <Text style={looks.paragraph}>{en.fewestPackages}</Text>
+  return <View style={looks.figures}>{figures.map(showFigure)}</View>
 }
 
-function ReportLine({ label, reading }: ReportLineProps) {
+function SampleRow({
+  run,
+  report,
+  runningKind,
+  isSampling,
+  onStart,
+}: SampleRowProps) {
   return (
-    <Text style={looks.reading}>
-      {label}: {reading}
-    </Text>
+    <View style={looks.row}>
+      <View style={looks.rowHead}>
+        <Text style={looks.rowName}>{run.title}</Text>
+        <SampleRunButton
+          isSampling={isSampling}
+          onStart={onStart}
+          run={run}
+          runningKind={runningKind}
+        />
+      </View>
+
+      <SampleFigures report={report} />
+    </View>
   )
 }
 
@@ -305,35 +265,6 @@ function SampleRunButton({
       variant={run.variant}
       onPress={handlePress}
     />
-  )
-}
-
-function ReportCard({ title, report }: ReportCardProps) {
-  const isWaiting = report == null
-
-  if (isWaiting) {
-    return (
-      <View style={looks.card}>
-        <Text style={looks.cardTitle}>{title}</Text>
-        <Text style={looks.waiting}>{en.waitingResult}</Text>
-      </View>
-    )
-  }
-
-  const medianReading = readMilliseconds(report.medianFrameMilliseconds)
-  const maxReading = readMilliseconds(report.maxFrameMilliseconds)
-  const sampleReading = String(report.sampleCount)
-  const droppedReading = String(report.droppedFrameCount)
-
-  return (
-    <View style={looks.card}>
-      <Text style={looks.cardTitle}>{title}</Text>
-      <Text style={looks.thread}>{en.threadLabel}</Text>
-      <ReportLine label={en.sampleCountLabel} reading={sampleReading} />
-      <ReportLine label={en.medianLabel} reading={medianReading} />
-      <ReportLine label={en.maxLabel} reading={maxReading} />
-      <ReportLine label={en.droppedLabel} reading={droppedReading} />
-    </View>
   )
 }
 
@@ -497,7 +428,6 @@ export function BenchmarkScreen() {
   }
 
   const isSampling = request != null
-  const fewestKit = findFewestPackages(KIT_WEIGHTS)
 
   function renderCopies() {
     const isHidden = sampleKind == null
@@ -509,41 +439,35 @@ export function BenchmarkScreen() {
     return <CopyList kind={sampleKind} renderTick={frameSample.renderTick} />
   }
 
-  function renderSampleRun(run: SampleRun) {
+  function renderSampleRow(run: SampleRun) {
+    const report = readStoredReport(storedReports, run.kind)
+
     return (
-      <SampleRunButton
+      <SampleRow
         key={run.kind}
-        run={run}
-        runningKind={sampleKind}
         isSampling={isSampling}
         onStart={startSample}
+        report={report}
+        run={run}
+        runningKind={sampleKind}
       />
     )
   }
 
-  function renderReportCard(run: SampleRun) {
-    const report = readStoredReport(storedReports, run.kind)
-
-    return <ReportCard key={run.kind} report={report} title={run.title} />
-  }
-
   return (
     <View style={looks.page}>
-      <Text style={looks.title}>{en.benchmarkTitle}</Text>
-      <Text style={looks.paragraph}>{en.benchmarkBody}</Text>
-      <Text style={looks.limit}>{en.benchmarkLimit}</Text>
-      <Text style={looks.limit}>{en.nativeWindLimit}</Text>
-      <Text style={looks.limit}>{en.tamaguiRuntimeLimit}</Text>
-      <Text style={looks.cardTitle}>{en.weightTitle}</Text>
-      <Text style={looks.paragraph}>{en.weightBody}</Text>
+      <View style={looks.heading}>
+        <Text style={looks.title}>{en.benchmarkTitle}</Text>
+        <Text style={looks.paragraph}>{en.benchmarkBody}</Text>
+      </View>
 
-      <View style={looks.weights}>{KIT_WEIGHTS.map(renderWeightRow)}</View>
+      <View style={looks.table}>{SAMPLE_RUNS.map(renderSampleRow)}</View>
 
-      {renderFewestLine(fewestKit)}
-
-      <View style={looks.actions}>{SAMPLE_RUNS.map(renderSampleRun)}</View>
-
-      <View style={looks.reports}>{SAMPLE_RUNS.map(renderReportCard)}</View>
+      <View style={looks.notes}>
+        <Text style={looks.limit}>{en.benchmarkLimit}</Text>
+        <Text style={looks.limit}>{en.nativeWindLimit}</Text>
+        <Text style={looks.limit}>{en.tamaguiRuntimeLimit}</Text>
+      </View>
 
       {renderCopies()}
     </View>
@@ -557,68 +481,71 @@ const looks = StyleSheet.create({
     alignSelf: 'center',
     gap: pageGap,
   },
+  heading: {
+    gap: headingGap,
+    maxWidth: 640,
+  },
   title: {
     color: theme.foreground,
     fontSize: theme.pageTitleSize,
     fontWeight: '600',
+    letterSpacing: -0.4,
   },
   paragraph: {
+    color: theme.mutedForeground,
+    fontSize: theme.bodySize,
+    lineHeight: 24,
+  },
+  table: {
+    borderTopWidth: 1,
+    borderTopColor: theme.border,
+  },
+  row: {
+    gap: 10,
+    paddingVertical: 16,
+    borderBottomWidth: 1,
+    borderBottomColor: theme.border,
+  },
+  rowHead: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 16,
+  },
+  rowName: {
     color: theme.foreground,
     fontSize: theme.bodySize,
-  },
-  limit: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-  },
-  weights: {
-    gap: theme.dialogGap,
-  },
-  weightRow: {
-    gap: theme.captionGap,
-  },
-  weightFigures: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: theme.actionGap,
-  },
-  note: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-  },
-  actions: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: theme.actionGap,
-  },
-  reports: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: theme.dialogGap,
-  },
-  card: {
-    width: cardWidth,
-    gap: theme.captionGap,
-    padding: theme.dialogPadding,
-    borderWidth: 1,
-    borderColor: theme.border,
-    borderRadius: theme.radiusLarge,
-  },
-  cardTitle: {
-    color: theme.foreground,
-    fontSize: theme.titleSize,
     fontWeight: '600',
+  },
+  figures: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 20,
+  },
+  figure: {
+    gap: 2,
+    minWidth: 88,
+  },
+  figureLabel: {
+    color: theme.mutedForeground,
+    fontSize: theme.labelSize,
+  },
+  figureReading: {
+    color: theme.foreground,
+    fontSize: theme.bodySize,
   },
   waiting: {
     color: theme.mutedForeground,
     fontSize: theme.labelSize,
   },
-  thread: {
+  notes: {
+    gap: 8,
+    maxWidth: 640,
+  },
+  limit: {
     color: theme.mutedForeground,
     fontSize: theme.labelSize,
-  },
-  reading: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
+    lineHeight: 20,
   },
   copies: {
     gap: theme.actionGap,

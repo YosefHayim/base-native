@@ -4,6 +4,7 @@ import { Platform, StyleSheet, Text, type TextStyle, View } from 'react-native'
 
 import en from '../en.json'
 import { type CodePiece, type CodeTone, readCodePieces } from './code-pieces'
+import { ComponentNeighbors } from './component-neighbors-bar'
 import { CopyCodeButton } from './copy-code-button'
 import { PreviewFrame } from './preview-frame'
 
@@ -170,6 +171,8 @@ export function ComponentPage({
 
   return (
     <View style={looks.page}>
+      <ComponentNeighbors />
+
       <View style={looks.heading}>
         <Text style={looks.title}>{title}</Text>
         <Text style={looks.description}>{description}</Text>

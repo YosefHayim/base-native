@@ -25,7 +25,7 @@ function createComponentLink(entry: CatalogueLiveEntry): DocsLink {
 }
 
 const componentEntries = pickEntriesInGroup(catalogueEntries, 'component')
-const componentLinks = componentEntries.map(createComponentLink)
+export const componentLinks = componentEntries.map(createComponentLink)
 
 const screenEntries = pickEntriesInGroup(catalogueEntries, 'screen')
 const screenLinks = screenEntries.map(createComponentLink)
