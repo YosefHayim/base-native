@@ -17,6 +17,8 @@
   "sizesNote": "size is s, m, l, or xl. The kind is pdf.",
   "kindsTitle": "Kinds",
   "kindsNote": "kind names the file type. The tone stays default.",
+  "kindsName": "Every type",
+  "kindsApi": "kind",
   "pdfDefaultName": "Pdf default",
   "pdfDefaultApi": "kind=\"pdf\"\ntone=\"default\"",
   "pdfGrayName": "Pdf gray",

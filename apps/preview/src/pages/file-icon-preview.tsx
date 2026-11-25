@@ -5,6 +5,7 @@ import {
   listFileIconKinds,
 } from 'base-native/file-icon'
 
+import { StyleSheet, View } from 'react-native'
 import copy from '@/copy/file-icon.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
@@ -41,14 +42,8 @@ function showSizeTile(tile: SizeTile) {
   )
 }
 
-function showKindTile(kind: string) {
-  const api = `kind="${kind}"`
-
-  return (
-    <SampleCase key={kind} api={api} name={kind} span="quarter">
-      <FileIcon entrance="none" kind={kind} />
-    </SampleCase>
-  )
+function showKindIcon(kind: string) {
+  return <FileIcon entrance="none" key={kind} kind={kind} />
 }
 
 export function FileIconPreview() {
@@ -63,11 +58,25 @@ export function FileIconPreview() {
       </SampleGroup>
 
       <SampleGroup note={copy.kindsNote} title={copy.kindsTitle}>
-        {fileIconKinds.map(showKindTile)}
+        <SampleCase api={copy.kindsApi} name={copy.kindsName} span="full">
+          <View style={looks.kinds}>{fileIconKinds.map(showKindIcon)}</View>
+        </SampleCase>
       </SampleGroup>
     </SampleBoard>
   )
 }
+
+const kindGap = 8
+
+const looks = StyleSheet.create({
+  kinds: {
+    alignItems: 'flex-start',
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: kindGap,
+    width: '100%',
+  },
+})
 
 const TONE_TILES: readonly ToneTile[] = [
   {

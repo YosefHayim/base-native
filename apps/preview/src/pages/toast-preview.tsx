@@ -6,6 +6,7 @@ import {
   ToastClose,
   ToastDescription,
   ToastIcon,
+  ToastProvider,
   ToastTitle,
   type ToastVariant,
 } from 'base-native/toast'
@@ -183,15 +184,21 @@ function showToastSample(sample: ToastSample) {
 
 export function ToastPreview() {
   return (
-    <SampleBoard>
-      <SampleGroup note={copy.looksNote} title={copy.looksTitle}>
-        {TOAST_SAMPLES.map(showToastSample)}
-      </SampleGroup>
-    </SampleBoard>
+    <ToastProvider style={looks.host}>
+      <SampleBoard>
+        <SampleGroup note={copy.looksNote} title={copy.looksTitle}>
+          {TOAST_SAMPLES.map(showToastSample)}
+        </SampleGroup>
+      </SampleBoard>
+    </ToastProvider>
   )
 }
 
 const looks = StyleSheet.create({
+  host: {
+    alignSelf: 'stretch',
+    width: '100%',
+  },
   fill: {
     alignSelf: 'stretch',
     width: '100%',

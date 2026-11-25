@@ -5,6 +5,7 @@ import {
   listFlagCodes,
 } from 'base-native/flag'
 
+import { StyleSheet, View } from 'react-native'
 import copy from '@/copy/flag.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
@@ -51,14 +52,8 @@ function showSizeTile(tile: SizeTile) {
   )
 }
 
-function showCodeTile(code: string) {
-  const api = `code="${code}"`
-
-  return (
-    <SampleCase key={code} api={api} name={code} span="quarter">
-      <Flag code={code} entrance="none" />
-    </SampleCase>
-  )
+function showCodeFlag(code: string) {
+  return <Flag code={code} entrance="none" key={code} />
 }
 
 export function FlagPreview() {
@@ -73,11 +68,25 @@ export function FlagPreview() {
       </SampleGroup>
 
       <SampleGroup note={copy.codesNote} title={copy.codesTitle}>
-        {flagCodes.map(showCodeTile)}
+        <SampleCase api={copy.codesApi} name={copy.codesName} span="full">
+          <View style={looks.codes}>{flagCodes.map(showCodeFlag)}</View>
+        </SampleCase>
       </SampleGroup>
     </SampleBoard>
   )
 }
+
+const codeGap = 8
+
+const looks = StyleSheet.create({
+  codes: {
+    alignItems: 'flex-start',
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: codeGap,
+    width: '100%',
+  },
+})
 
 const SHAPE_TILES: readonly ShapeTile[] = [
   {
