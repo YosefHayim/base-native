@@ -8,12 +8,22 @@ import {
 } from 'base-native/carousel'
 import { theme } from 'base-native/theme'
 import { StyleSheet, Text, View } from 'react-native'
-
 import copy from '@/copy/carousel.json'
+import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
 type CarouselSampleOrientation = 'horizontal' | 'vertical'
 
 interface CarouselSampleProps {
+  caption: string
+  orientation: CarouselSampleOrientation
+  fillsTile?: boolean | undefined
+  showsCaption?: boolean | undefined
+  showsDots?: boolean | undefined
+  visibleCount?: number | undefined
+}
+
+interface CarouselCase {
+  api: string
   caption: string
   orientation: CarouselSampleOrientation
   showsDots?: boolean | undefined
@@ -32,11 +42,29 @@ const SLIDE_CAPTIONS: readonly string[] = [
   copy.showingThird,
 ]
 
-const CAROUSEL_SAMPLES: readonly CarouselSampleProps[] = [
-  { caption: copy.horizontal, orientation: 'horizontal' },
-  { caption: copy.vertical, orientation: 'vertical' },
-  { caption: copy.dots, orientation: 'horizontal', showsDots: true },
-  { caption: copy.peek, orientation: 'horizontal', visibleCount: 2 },
+const CAROUSEL_CASES: readonly CarouselCase[] = [
+  {
+    api: copy.horizontalApi,
+    caption: copy.horizontal,
+    orientation: 'horizontal',
+  },
+  {
+    api: copy.verticalApi,
+    caption: copy.vertical,
+    orientation: 'vertical',
+  },
+  {
+    api: copy.dotsApi,
+    caption: copy.dots,
+    orientation: 'horizontal',
+    showsDots: true,
+  },
+  {
+    api: copy.peekApi,
+    caption: copy.peek,
+    orientation: 'horizontal',
+    visibleCount: 2,
+  },
 ]
 
 const sampleWidth = 280
@@ -44,12 +72,12 @@ const slideFrameHeight = 176
 const frameBorderWidth = 1
 
 const looks = StyleSheet.create({
-  stack: {
-    gap: theme.dialogGap,
-  },
   sample: {
     width: sampleWidth,
     gap: theme.captionGap,
+  },
+  filledSample: {
+    width: '100%',
   },
   caption: {
     color: theme.mutedForeground,
@@ -98,6 +126,26 @@ function showSlide(label: string) {
   )
 }
 
+function showSampleCaption(caption: string, showsCaption: boolean) {
+  const isCaptionHidden = showsCaption == false
+
+  if (isCaptionHidden) {
+    return null
+  }
+
+  return <Text style={looks.caption}>{caption}</Text>
+}
+
+function pickSampleLook(fillsTile: boolean) {
+  const fillsTheTile = fillsTile == true
+
+  if (fillsTheTile) {
+    return [looks.sample, looks.filledSample]
+  }
+
+  return looks.sample
+}
+
 function showDotRow(isShown: boolean) {
   const isHidden = isShown == false
 
@@ -113,14 +161,18 @@ function showDotRow(isShown: boolean) {
 export function CarouselSample({
   caption,
   orientation,
+  fillsTile = false,
+  showsCaption = true,
   showsDots = false,
   visibleCount = 1,
 }: CarouselSampleProps) {
   const isDotRowShown = showsDots == true
+  const shownCaption = showSampleCaption(caption, showsCaption)
+  const sampleLook = pickSampleLook(fillsTile)
 
   return (
-    <View style={looks.sample}>
-      <Text style={looks.caption}>{caption}</Text>
+    <View style={sampleLook}>
+      {shownCaption}
 
       <Carousel orientation={orientation} visibleCount={visibleCount}>
         <View style={looks.frame}>
@@ -140,20 +192,32 @@ export function CarouselSample({
   )
 }
 
-function showCarouselSample(sample: CarouselSampleProps) {
+function showCarouselCase(sample: CarouselCase) {
   return (
-    <CarouselSample
+    <SampleCase
       key={sample.caption}
-      caption={sample.caption}
-      orientation={sample.orientation}
-      showsDots={sample.showsDots}
-      visibleCount={sample.visibleCount}
-    />
+      api={sample.api}
+      name={sample.caption}
+      span="half"
+    >
+      <CarouselSample
+        caption={sample.caption}
+        fillsTile
+        orientation={sample.orientation}
+        showsCaption={false}
+        showsDots={sample.showsDots}
+        visibleCount={sample.visibleCount}
+      />
+    </SampleCase>
   )
 }
 
 export function CarouselPreview() {
   return (
-    <View style={looks.stack}>{CAROUSEL_SAMPLES.map(showCarouselSample)}</View>
+    <SampleBoard>
+      <SampleGroup note={copy.carouselNote} title={copy.casesTitle}>
+        {CAROUSEL_CASES.map(showCarouselCase)}
+      </SampleGroup>
+    </SampleBoard>
   )
 }

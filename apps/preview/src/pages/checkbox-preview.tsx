@@ -2,20 +2,37 @@ import { Checkbox } from 'base-native/checkbox'
 import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
-
 import copy from '@/copy/checkbox.json'
+import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
 type CheckboxSampleKind = 'choice' | 'disabled' | 'mixed'
 
 interface CheckboxSampleProps {
   kind: CheckboxSampleKind
+  name: string
   label: string
+  api: string
 }
 
 const CHECKBOX_SAMPLES: readonly CheckboxSampleProps[] = [
-  { kind: 'choice', label: copy.acceptLabel },
-  { kind: 'disabled', label: copy.disabledLabel },
-  { kind: 'mixed', label: copy.mixedLabel },
+  {
+    kind: 'choice',
+    name: copy.choiceName,
+    label: copy.acceptLabel,
+    api: copy.choiceApi,
+  },
+  {
+    kind: 'disabled',
+    name: copy.disabledName,
+    label: copy.disabledLabel,
+    api: copy.disabledApi,
+  },
+  {
+    kind: 'mixed',
+    name: copy.mixedName,
+    label: copy.mixedLabel,
+    api: copy.mixedApi,
+  },
 ]
 
 function CheckboxSample({ kind, label }: CheckboxSampleProps) {
@@ -29,17 +46,25 @@ function CheckboxSample({ kind, label }: CheckboxSampleProps) {
     const isDisabledSample = kind == 'disabled'
 
     if (isDisabledSample) {
-      return <Checkbox disabled />
+      return <Checkbox disabled entrance="none" />
     }
 
     const isMixedSample = kind == 'mixed'
 
     if (isMixedSample) {
-      return <Checkbox checked="indeterminate">{copy.mixedMark}</Checkbox>
+      return (
+        <Checkbox checked="indeterminate" entrance="none">
+          {copy.mixedMark}
+        </Checkbox>
+      )
     }
 
     return (
-      <Checkbox checked={isAccepted} onCheckedChange={handleCheckedChange}>
+      <Checkbox
+        checked={isAccepted}
+        entrance="none"
+        onCheckedChange={handleCheckedChange}
+      >
         {copy.checkedMark}
       </Checkbox>
     )
@@ -57,27 +82,41 @@ function CheckboxSample({ kind, label }: CheckboxSampleProps) {
 
 function showCheckboxSample(sample: CheckboxSampleProps) {
   return (
-    <CheckboxSample key={sample.kind} kind={sample.kind} label={sample.label} />
+    <SampleCase
+      key={sample.kind}
+      api={sample.api}
+      name={sample.name}
+      span="third"
+    >
+      <CheckboxSample
+        api={sample.api}
+        kind={sample.kind}
+        label={sample.label}
+        name={sample.name}
+      />
+    </SampleCase>
   )
 }
 
 export function CheckboxPreview() {
   return (
-    <View style={looks.stack}>{CHECKBOX_SAMPLES.map(showCheckboxSample)}</View>
+    <SampleBoard>
+      <SampleGroup note={copy.statesNote} title={copy.statesTitle}>
+        {CHECKBOX_SAMPLES.map(showCheckboxSample)}
+      </SampleGroup>
+    </SampleBoard>
   )
 }
 
 const looks = StyleSheet.create({
-  stack: {
-    alignItems: 'flex-start',
-    gap: theme.dialogGap,
-  },
   line: {
+    width: '100%',
     flexDirection: 'row',
     alignItems: 'center',
     gap: theme.actionGap,
   },
   label: {
+    flexShrink: 1,
     color: theme.foreground,
     fontSize: theme.labelSize,
   },

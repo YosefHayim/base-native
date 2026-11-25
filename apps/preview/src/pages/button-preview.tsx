@@ -1,36 +1,9 @@
 import { Button, type ButtonSize, type ButtonVariant } from 'base-native/button'
-import { Label } from 'base-native/label'
 import { theme } from 'base-native/theme'
-import type { ReactNode } from 'react'
-import {
-  Platform,
-  type StyleProp,
-  StyleSheet,
-  Text,
-  View,
-  type ViewStyle,
-} from 'react-native'
+import { StyleSheet, View } from 'react-native'
 
+import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 import en from '../en.json'
-
-const CASE_GAP = 12
-const NOTE_LINE_HEIGHT = 20
-const TILE_MIN_WIDTH = 200
-
-type TileSpan = 'third' | 'quarter'
-
-interface CaseTileProps {
-  name: string
-  api: string
-  span: TileSpan
-  children: ReactNode
-}
-
-interface CaseGroupProps {
-  title: string
-  note: string
-  children: ReactNode
-}
 
 interface LookSample {
   id: string
@@ -61,140 +34,14 @@ interface MixSample {
 
 function ignorePress() {}
 
-function pickCodeFont() {
-  const isIos = Platform.OS == 'ios'
-
-  if (isIos) {
-    return 'Menlo'
-  }
-
-  return 'monospace'
-}
-
-function CaseTile({ name, api, span, children }: CaseTileProps) {
-  const tileLook = pickTileLook(span)
-
-  return (
-    <View style={tileLook}>
-      <Label entrance="none">{name}</Label>
-
-      <View style={looks.well}>{children}</View>
-
-      <Text style={looks.api}>{api}</Text>
-    </View>
-  )
-}
-
-function CaseGroup({ title, note, children }: CaseGroupProps) {
-  return (
-    <View style={looks.group}>
-      <View style={looks.groupHeading}>
-        <Text style={looks.groupTitle}>{title}</Text>
-        <Text style={looks.note}>{note}</Text>
-      </View>
-
-      <View style={looks.grid}>{children}</View>
-    </View>
-  )
-}
-
-export function ButtonPreview() {
-  return (
-    <View style={looks.board}>
-      <CaseGroup note={en.buttonLooksNote} title={en.buttonLooks}>
-        {LOOK_SAMPLES.map(showLook)}
-      </CaseGroup>
-
-      <CaseGroup note={en.buttonSizesNote} title={en.buttonSizes}>
-        {SIZE_SAMPLES.map(showSize)}
-      </CaseGroup>
-
-      <CaseGroup note={en.buttonCombinationsNote} title={en.buttonCombinations}>
-        {MIX_SAMPLES.map(showMix)}
-      </CaseGroup>
-    </View>
-  )
-}
-
-const sectionGap = 28
-const headingGap = 4
-const lookTileWidth = '31.5%'
-const sizeTileWidth = '23%'
-
-const looks = StyleSheet.create({
-  board: {
-    width: '100%',
-    alignSelf: 'stretch',
-    gap: sectionGap,
-  },
-  group: {
-    width: '100%',
-    gap: theme.dialogGap,
-  },
-  groupHeading: {
-    gap: headingGap,
-  },
-  groupTitle: {
-    color: theme.foreground,
-    fontSize: theme.titleSize,
-    fontWeight: '600',
-  },
-  note: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-    lineHeight: NOTE_LINE_HEIGHT,
-  },
-  grid: {
-    width: '100%',
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: CASE_GAP,
-  },
-  tile: {
-    gap: CASE_GAP,
-    padding: theme.buttonPaddingHorizontal,
-    borderRadius: theme.radiusMedium,
-    backgroundColor: theme.secondary,
-  },
-  tileThird: {
-    width: lookTileWidth,
-    minWidth: TILE_MIN_WIDTH,
-  },
-  tileQuarter: {
-    width: sizeTileWidth,
-    minWidth: TILE_MIN_WIDTH,
-  },
-  well: {
-    flexGrow: 1,
-    minHeight: theme.controlHeightLarge,
-    justifyContent: 'center',
-    alignItems: 'flex-start',
-  },
-  pair: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: theme.actionGap,
-  },
-  api: {
-    color: theme.mutedForeground,
-    fontFamily: pickCodeFont(),
-    fontSize: theme.labelSize,
-    lineHeight: NOTE_LINE_HEIGHT,
-  },
-})
-
-function pickTileLook(span: TileSpan): StyleProp<ViewStyle> {
-  switch (span) {
-    case 'third':
-      return [looks.tile, looks.tileThird]
-    case 'quarter':
-      return [looks.tile, looks.tileQuarter]
-  }
-}
-
 function showLook(sample: LookSample) {
   return (
-    <CaseTile key={sample.id} api={sample.api} name={sample.name} span="third">
+    <SampleCase
+      key={sample.id}
+      api={sample.api}
+      name={sample.name}
+      span="third"
+    >
       <Button
         entrance="none"
         isDisabled={sample.isDisabled}
@@ -202,13 +49,13 @@ function showLook(sample: LookSample) {
         variant={sample.variant}
         onPress={ignorePress}
       />
-    </CaseTile>
+    </SampleCase>
   )
 }
 
 function showSize(sample: SizeSample) {
   return (
-    <CaseTile
+    <SampleCase
       key={sample.id}
       api={sample.api}
       name={sample.name}
@@ -229,13 +76,13 @@ function showSize(sample: SizeSample) {
           onPress={ignorePress}
         />
       </View>
-    </CaseTile>
+    </SampleCase>
   )
 }
 
 function showMix(sample: MixSample) {
   return (
-    <CaseTile
+    <SampleCase
       key={sample.id}
       api={sample.api}
       name={sample.name}
@@ -248,9 +95,38 @@ function showMix(sample: MixSample) {
         variant={sample.variant}
         onPress={ignorePress}
       />
-    </CaseTile>
+    </SampleCase>
   )
 }
+
+export function ButtonPreview() {
+  return (
+    <SampleBoard>
+      <SampleGroup note={en.buttonLooksNote} title={en.buttonLooks}>
+        {LOOK_SAMPLES.map(showLook)}
+      </SampleGroup>
+
+      <SampleGroup note={en.buttonSizesNote} title={en.buttonSizes}>
+        {SIZE_SAMPLES.map(showSize)}
+      </SampleGroup>
+
+      <SampleGroup
+        note={en.buttonCombinationsNote}
+        title={en.buttonCombinations}
+      >
+        {MIX_SAMPLES.map(showMix)}
+      </SampleGroup>
+    </SampleBoard>
+  )
+}
+
+const looks = StyleSheet.create({
+  pair: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: theme.actionGap,
+  },
+})
 
 const LOOK_SAMPLES: readonly LookSample[] = [
   {
