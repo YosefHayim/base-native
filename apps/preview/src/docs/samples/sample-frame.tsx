@@ -6,6 +6,12 @@ interface SampleFrameProps {
   children: ReactNode
 }
 
+interface FittedSampleProps {
+  children: ReactNode
+  sampleHeight: number
+  sampleWidth: number
+}
+
 export function SampleFrame({ children }: SampleFrameProps) {
   return (
     <View pointerEvents="none" style={looks.frame}>
@@ -14,7 +20,33 @@ export function SampleFrame({ children }: SampleFrameProps) {
   )
 }
 
+export function FittedSample({
+  children,
+  sampleHeight,
+  sampleWidth,
+}: FittedSampleProps) {
+  const fittedScale = pickFittedScale(sampleWidth, sampleHeight)
+
+  const fittedLook = {
+    height: sampleHeight,
+    transform: [{ scale: fittedScale }],
+    width: sampleWidth,
+  }
+
+  return <View style={fittedLook}>{children}</View>
+}
+
+function pickFittedScale(sampleWidth: number, sampleHeight: number): number {
+  const widthScale = sampleSlotWidth / sampleWidth
+  const heightScale = sampleFrameHeight / sampleHeight
+
+  return Math.min(widthScale, heightScale)
+}
+
 const sampleFrameHeight = 168
+
+// Narrowest card content: the 220 card minus 20 padding on each side.
+const sampleSlotWidth = 180
 
 const looks = StyleSheet.create({
   frame: {
