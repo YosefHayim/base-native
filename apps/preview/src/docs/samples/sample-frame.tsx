@@ -2,24 +2,24 @@ import { theme } from 'base-native/theme'
 import type { ReactNode } from 'react'
 import { StyleSheet, View } from 'react-native'
 
-const stageHeight = 168
-
-interface CatalogueStageProps {
+interface SampleFrameProps {
   children: ReactNode
 }
 
-export function CatalogueStage({ children }: CatalogueStageProps) {
+export function SampleFrame({ children }: SampleFrameProps) {
   return (
-    <View pointerEvents="none" style={looks.stage}>
+    <View pointerEvents="none" style={looks.frame}>
       {children}
     </View>
   )
 }
 
+const sampleFrameHeight = 168
+
 const looks = StyleSheet.create({
-  stage: {
+  frame: {
     width: '100%',
-    height: stageHeight,
+    height: sampleFrameHeight,
     overflow: 'hidden',
     alignItems: 'center',
     justifyContent: 'center',

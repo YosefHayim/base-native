@@ -6,17 +6,18 @@ import {
   catalogueEntries,
   pickEntriesInGroup,
 } from '@/docs/catalogue'
-import { CatalogueCard } from '@/docs/catalogue-card'
+import {
+  CatalogueCard,
+  catalogueGridGap,
+  cataloguePageGap,
+  cataloguePageMaxWidth,
+} from '@/docs/catalogue-card'
 import en from '@/en.json'
-
-const cataloguePageGap = 28
-const cataloguePageMaxWidth = 1040
-const catalogueGridGap = 16
 
 const screenEntries = pickEntriesInGroup(catalogueEntries, 'screen')
 
-function showCatalogueCard(card: CatalogueEntry) {
-  return <CatalogueCard key={card.name} card={card} />
+function showCatalogueCard(entry: CatalogueEntry) {
+  return <CatalogueCard key={entry.name} entry={entry} />
 }
 
 export function ScreensScreen() {
