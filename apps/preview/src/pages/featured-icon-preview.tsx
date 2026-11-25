@@ -1,112 +1,126 @@
-import { FeaturedIcon } from 'base-native/featured-icon'
+import {
+  FeaturedIcon,
+  type FeaturedIconSize,
+  type FeaturedIconTone,
+} from 'base-native/featured-icon'
 import { theme } from 'base-native/theme'
-import { StyleSheet, Text, View } from 'react-native'
+import { StyleSheet, Text } from 'react-native'
 
 import copy from '@/copy/featured-icon.json'
+import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
-const featuredIconSizes = [
-  { size: 's', caption: copy.small },
-  { size: 'm', caption: copy.medium },
-  { size: 'l', caption: copy.large },
-  { size: 'xl', caption: copy.extraLarge },
-] as const
-
-const featuredIconTones = [
-  { tone: 'light', caption: copy.light, color: theme.foreground },
-  { tone: 'dark', caption: copy.dark, color: theme.primaryForeground },
-  { tone: 'outline', caption: copy.outline, color: theme.foreground },
-] as const
-
-function PlusMark({ color }: { color: string }) {
-  const plusLook = { color, fontSize: theme.titleSize }
-
-  return <Text style={plusLook}>+</Text>
+interface PlusMarkProps {
+  color: string
 }
 
-function FeaturedIconSizeSample({
-  caption,
-  size,
-}: {
-  caption: string
-  size: (typeof featuredIconSizes)[number]['size']
-}) {
+interface SizeTile {
+  id: string
+  name: string
+  api: string
+  size: FeaturedIconSize
+}
+
+interface ToneTile {
+  id: string
+  name: string
+  api: string
+  tone: FeaturedIconTone
+  color: string
+}
+
+function PlusMark({ color }: PlusMarkProps) {
+  const plusLook = [looks.plus, { color }]
+
+  return <Text style={plusLook}>{copy.plusMark}</Text>
+}
+
+function showSizeTile(tile: SizeTile) {
   return (
-    <View style={looks.cell}>
-      <FeaturedIcon size={size}>
+    <SampleCase key={tile.id} api={tile.api} name={tile.name} span="quarter">
+      <FeaturedIcon entrance="none" size={tile.size}>
         <PlusMark color={theme.foreground} />
       </FeaturedIcon>
-      <Text style={looks.caption}>{caption}</Text>
-    </View>
+    </SampleCase>
   )
 }
 
-function showFeaturedIconSize(size: (typeof featuredIconSizes)[number]) {
+function showToneTile(tile: ToneTile) {
   return (
-    <FeaturedIconSizeSample
-      key={size.size}
-      caption={size.caption}
-      size={size.size}
-    />
-  )
-}
-
-function FeaturedIconToneSample({
-  caption,
-  color,
-  tone,
-}: {
-  caption: string
-  color: string
-  tone: (typeof featuredIconTones)[number]['tone']
-}) {
-  return (
-    <View style={looks.cell}>
-      <FeaturedIcon tone={tone}>
-        <PlusMark color={color} />
+    <SampleCase key={tile.id} api={tile.api} name={tile.name} span="third">
+      <FeaturedIcon entrance="none" tone={tile.tone}>
+        <PlusMark color={tile.color} />
       </FeaturedIcon>
-      <Text style={looks.caption}>{caption}</Text>
-    </View>
-  )
-}
-
-function showFeaturedIconTone(tone: (typeof featuredIconTones)[number]) {
-  return (
-    <FeaturedIconToneSample
-      key={tone.tone}
-      caption={tone.caption}
-      color={tone.color}
-      tone={tone.tone}
-    />
+    </SampleCase>
   )
 }
 
 export function FeaturedIconPreview() {
   return (
-    <View style={looks.stack}>
-      <View style={looks.row}>
-        {featuredIconSizes.map(showFeaturedIconSize)}
-      </View>
-      <View style={looks.row}>
-        {featuredIconTones.map(showFeaturedIconTone)}
-      </View>
-    </View>
+    <SampleBoard>
+      <SampleGroup note={copy.sizesNote} title={copy.sizesTitle}>
+        {SIZE_TILES.map(showSizeTile)}
+      </SampleGroup>
+
+      <SampleGroup note={copy.tonesNote} title={copy.tonesTitle}>
+        {TONE_TILES.map(showToneTile)}
+      </SampleGroup>
+    </SampleBoard>
   )
 }
 
 const looks = StyleSheet.create({
-  stack: {
-    gap: theme.dialogGap,
-  },
-  row: {
-    flexDirection: 'row',
-    gap: theme.dialogGap,
-  },
-  cell: {
-    alignItems: 'center',
-    gap: theme.captionGap,
-  },
-  caption: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
+  plus: {
+    fontSize: theme.titleSize,
   },
 })
+
+const SIZE_TILES: readonly SizeTile[] = [
+  {
+    id: 's',
+    name: copy.small,
+    api: copy.smallApi,
+    size: 's',
+  },
+  {
+    id: 'm',
+    name: copy.medium,
+    api: copy.mediumApi,
+    size: 'm',
+  },
+  {
+    id: 'l',
+    name: copy.large,
+    api: copy.largeApi,
+    size: 'l',
+  },
+  {
+    id: 'xl',
+    name: copy.extraLarge,
+    api: copy.extraLargeApi,
+    size: 'xl',
+  },
+]
+
+const TONE_TILES: readonly ToneTile[] = [
+  {
+    id: 'light',
+    name: copy.light,
+    api: copy.lightApi,
+    tone: 'light',
+    color: theme.foreground,
+  },
+  {
+    id: 'dark',
+    name: copy.dark,
+    api: copy.darkApi,
+    tone: 'dark',
+    color: theme.primaryForeground,
+  },
+  {
+    id: 'outline',
+    name: copy.outline,
+    api: copy.outlineApi,
+    tone: 'outline',
+    color: theme.foreground,
+  },
+]

@@ -1,8 +1,6 @@
 import { PageHeader, type PageHeaderLayout } from 'base-native/page-header'
-import { theme } from 'base-native/theme'
-import { StyleSheet, View } from 'react-native'
-
 import copy from '@/copy/page-header.json'
+import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
 const crumbs = [
   { id: 'home', label: copy.crumbHome },
@@ -16,37 +14,61 @@ const studyPicture = {
   imageLabel: copy.imageLabel,
 }
 
-const headerLayouts: readonly PageHeaderLayout[] = [
-  'simple',
-  'avatar',
-  'banner',
-  'bannerAvatar',
-  'bannerCentered',
-  'bannerAvatarCentered',
+interface HeaderSample {
+  api: string
+  layout: PageHeaderLayout
+  name: string
+}
+
+const HEADER_SAMPLES: readonly HeaderSample[] = [
+  { api: copy.simpleApi, layout: 'simple', name: copy.simpleName },
+  { api: copy.avatarApi, layout: 'avatar', name: copy.avatarName },
+  { api: copy.bannerApi, layout: 'banner', name: copy.bannerName },
+  {
+    api: copy.bannerAvatarApi,
+    layout: 'bannerAvatar',
+    name: copy.bannerAvatarName,
+  },
+  {
+    api: copy.bannerCenteredApi,
+    layout: 'bannerCentered',
+    name: copy.bannerCenteredName,
+  },
+  {
+    api: copy.bannerAvatarCenteredApi,
+    layout: 'bannerAvatarCentered',
+    name: copy.bannerAvatarCenteredName,
+  },
 ]
 
-function showHeaderSample(layout: PageHeaderLayout) {
+function showHeaderSample(sample: HeaderSample) {
   return (
-    <PageHeader
-      key={layout}
-      crumbs={crumbs}
-      layout={layout}
-      picture={studyPicture}
-      primaryLabel={copy.primary}
-      secondaryLabel={copy.secondary}
-      supporting={copy.supporting}
-      title={copy.pageTitle}
-    />
+    <SampleCase
+      key={sample.layout}
+      api={sample.api}
+      name={sample.name}
+      span="full"
+    >
+      <PageHeader
+        crumbs={crumbs}
+        entrance="none"
+        layout={sample.layout}
+        picture={studyPicture}
+        primaryLabel={copy.primary}
+        secondaryLabel={copy.secondary}
+        supporting={copy.supporting}
+        title={copy.pageTitle}
+      />
+    </SampleCase>
   )
 }
 
 export function PageHeaderPreview() {
-  return <View style={looks.stack}>{headerLayouts.map(showHeaderSample)}</View>
+  return (
+    <SampleBoard>
+      <SampleGroup note={copy.casesNote} title={copy.casesTitle}>
+        {HEADER_SAMPLES.map(showHeaderSample)}
+      </SampleGroup>
+    </SampleBoard>
+  )
 }
-
-const looks = StyleSheet.create({
-  stack: {
-    alignSelf: 'stretch',
-    gap: theme.dialogGap,
-  },
-})

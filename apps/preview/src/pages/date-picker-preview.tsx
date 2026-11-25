@@ -1,24 +1,47 @@
 import { DatePicker } from 'base-native/date-picker'
-import { theme } from 'base-native/theme'
 import { StyleSheet, View } from 'react-native'
-
 import copy from '@/copy/date-picker.json'
+import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
-type PreviewLayout = 'single' | 'range'
+const DATE_PICKER_SAMPLES = [
+  { api: copy.singleApi, layout: 'single' as const, name: copy.singleName },
+  { api: copy.rangeApi, layout: 'range' as const, name: copy.rangeName },
+]
 
-const previewLayouts: readonly PreviewLayout[] = ['single', 'range']
+type DatePickerSample = (typeof DATE_PICKER_SAMPLES)[number]
 
-function showPreview(layout: PreviewLayout) {
-  return <DatePicker key={layout} labels={copy.labels} layout={layout} />
+function showDatePickerSample(sample: DatePickerSample) {
+  return (
+    <SampleCase
+      key={sample.layout}
+      api={sample.api}
+      name={sample.name}
+      span="half"
+    >
+      <View style={looks.frame}>
+        <DatePicker
+          entrance="none"
+          labels={copy.labels}
+          layout={sample.layout}
+        />
+      </View>
+    </SampleCase>
+  )
 }
 
 export function DatePickerPreview() {
-  return <View style={looks.stack}>{previewLayouts.map(showPreview)}</View>
+  return (
+    <SampleBoard>
+      <SampleGroup note={copy.casesNote} title={copy.casesTitle}>
+        {DATE_PICKER_SAMPLES.map(showDatePickerSample)}
+      </SampleGroup>
+    </SampleBoard>
+  )
 }
 
 const looks = StyleSheet.create({
-  stack: {
-    gap: theme.dialogGap,
+  frame: {
+    alignSelf: 'stretch',
     width: '100%',
   },
 })

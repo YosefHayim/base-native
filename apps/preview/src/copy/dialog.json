@@ -4,5 +4,9 @@
   "cardTitle": "Share this note",
   "message": "Anyone with the link can read the note. You can turn the link off later.",
   "cancel": "Not now",
-  "save": "Share the link"
+  "save": "Share the link",
+  "noteTitle": "Dialog",
+  "noteNote": "The trigger opens a note with cancel and share.",
+  "noteName": "Note",
+  "noteApi": "layout=\"horizontal\""
 }

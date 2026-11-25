@@ -9,6 +9,10 @@
   "rgbFormat": "Rgb",
   "hslFormat": "Hsl",
   "playSwatchName": "Yellow",
+  "casesTitle": "Cases",
+  "casesNote": "One picker holds the field, the hue and alpha sliders, the formats, and the readout.",
+  "fieldName": "Field",
+  "fieldApi": "ColorPickerField\nColorPickerHueSlider\nColorPickerAlphaSlider\nColorPickerFormats\nColorPickerReadout",
   "fieldSwatch": {
     "name": "Red",
     "hex": "#FF0000",

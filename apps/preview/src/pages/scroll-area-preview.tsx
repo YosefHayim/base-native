@@ -1,17 +1,39 @@
 import { ScrollArea } from 'base-native/scroll-area'
 import { theme } from 'base-native/theme'
 import { StyleSheet, Text, View } from 'react-native'
-
 import copy from '@/copy/scroll-area.json'
+import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
-const previewHeight = 176
-const previewWidth = 240
+const frameHeight = 176
+const frameWidth = 240
 const frameBorderWidth = 1
+
+function showScrollLine(line: string) {
+  return (
+    <Text key={line} style={looks.line}>
+      {line}
+    </Text>
+  )
+}
+
+export function ScrollAreaPreview() {
+  return (
+    <SampleBoard>
+      <SampleGroup note={copy.frameNote} title={copy.frameTitle}>
+        <SampleCase api={copy.frameApi} name={copy.frameName} span="half">
+          <ScrollArea entrance="none" style={looks.frame}>
+            <View style={looks.lines}>{copy.lines.map(showScrollLine)}</View>
+          </ScrollArea>
+        </SampleCase>
+      </SampleGroup>
+    </SampleBoard>
+  )
+}
 
 const looks = StyleSheet.create({
   frame: {
-    height: previewHeight,
-    width: previewWidth,
+    height: frameHeight,
+    width: frameWidth,
     overflow: 'hidden',
     borderWidth: frameBorderWidth,
     borderColor: theme.border,
@@ -26,19 +48,3 @@ const looks = StyleSheet.create({
     fontSize: theme.bodySize,
   },
 })
-
-function showScrollLine(line: string) {
-  return (
-    <Text key={line} style={looks.line}>
-      {line}
-    </Text>
-  )
-}
-
-export function ScrollAreaPreview() {
-  return (
-    <ScrollArea style={looks.frame}>
-      <View style={looks.lines}>{copy.lines.map(showScrollLine)}</View>
-    </ScrollArea>
-  )
-}

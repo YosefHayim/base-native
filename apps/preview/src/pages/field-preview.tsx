@@ -8,21 +8,34 @@ import { theme } from 'base-native/theme'
 import { StyleSheet } from 'react-native'
 
 import copy from '@/copy/field.json'
+import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
 const fieldErrors = [{ message: copy.fieldError }]
 
 export function FieldPreview() {
   return (
-    <Field invalid orientation="vertical" style={looks.field}>
-      <FieldLabel>{copy.fieldLabel}</FieldLabel>
-      <FieldDescription>{copy.fieldDescription}</FieldDescription>
-      <FieldError errors={fieldErrors} />
-    </Field>
+    <SampleBoard>
+      <SampleGroup note={copy.layoutNote} title={copy.layoutTitle}>
+        <SampleCase api={copy.invalidApi} name={copy.invalidName} span="half">
+          <Field
+            entrance="none"
+            invalid
+            orientation="vertical"
+            style={looks.field}
+          >
+            <FieldLabel>{copy.fieldLabel}</FieldLabel>
+            <FieldDescription>{copy.fieldDescription}</FieldDescription>
+            <FieldError errors={fieldErrors} />
+          </Field>
+        </SampleCase>
+      </SampleGroup>
+    </SampleBoard>
   )
 }
 
 const looks = StyleSheet.create({
   field: {
     maxWidth: theme.dialogMaxWidth,
+    width: '100%',
   },
 })

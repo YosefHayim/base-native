@@ -1,72 +1,110 @@
 import { InlineCta, type InlineCtaProps } from 'base-native/inline-cta'
-import { theme } from 'base-native/theme'
-import { StyleSheet, View } from 'react-native'
-
 import copy from '@/copy/inline-cta.json'
+import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
-const inlineCtaSamples = [
-  {
-    layout: 'actions',
-    primaryLabel: copy.actionsPrimary,
-    secondaryLabel: copy.actionsSecondary,
-    supporting: copy.actionsSupporting,
-    title: copy.actionsTitle,
-  },
-  {
-    imageLabel: copy.imageLabel,
-    layout: 'image',
-    primaryLabel: copy.imagePrimary,
-    supporting: copy.imageSupporting,
-    title: copy.imageTitle,
-  },
-  {
-    confirmation: copy.emailConfirmation,
-    fieldLabel: copy.emailLabel,
-    layout: 'email',
-    placeholder: copy.emailPlaceholder,
-    submitLabel: copy.emailSubmit,
-    supporting: copy.emailSupporting,
-    title: copy.emailTitle,
-  },
-  {
-    layout: 'changePlan',
-    planName: copy.changePlanName,
-    primaryLabel: copy.changePlanPrimary,
-    title: copy.changePlanTitle,
-  },
-  {
-    layout: 'upgrade',
-    priceLine: copy.upgradePrice,
-    primaryLabel: copy.upgradePrimary,
-    title: copy.upgradeTitle,
-  },
-  {
-    cardLine: copy.paymentCard,
-    layout: 'payment',
-    primaryLabel: copy.paymentPrimary,
-    title: copy.paymentTitle,
-  },
-  {
-    fileName: copy.receiptFile,
-    layout: 'receipt',
-    primaryLabel: copy.receiptPrimary,
-    title: copy.receiptTitle,
-  },
-] satisfies readonly InlineCtaProps[]
+interface InlineCtaSample {
+  api: string
+  cta: InlineCtaProps
+  name: string
+}
 
-function showInlineCtaSample(cta: InlineCtaProps) {
-  return <InlineCta key={cta.layout} {...cta} />
+const INLINE_CTA_SAMPLES: readonly InlineCtaSample[] = [
+  {
+    api: copy.actionsApi,
+    cta: {
+      layout: 'actions',
+      primaryLabel: copy.actionsPrimary,
+      secondaryLabel: copy.actionsSecondary,
+      supporting: copy.actionsSupporting,
+      title: copy.actionsTitle,
+    },
+    name: copy.actionsCase,
+  },
+  {
+    api: copy.imageApi,
+    cta: {
+      imageLabel: copy.imageLabel,
+      layout: 'image',
+      primaryLabel: copy.imagePrimary,
+      supporting: copy.imageSupporting,
+      title: copy.imageTitle,
+    },
+    name: copy.imageCase,
+  },
+  {
+    api: copy.emailApi,
+    cta: {
+      confirmation: copy.emailConfirmation,
+      fieldLabel: copy.emailLabel,
+      layout: 'email',
+      placeholder: copy.emailPlaceholder,
+      submitLabel: copy.emailSubmit,
+      supporting: copy.emailSupporting,
+      title: copy.emailTitle,
+    },
+    name: copy.emailCase,
+  },
+  {
+    api: copy.changePlanApi,
+    cta: {
+      layout: 'changePlan',
+      planName: copy.changePlanName,
+      primaryLabel: copy.changePlanPrimary,
+      title: copy.changePlanTitle,
+    },
+    name: copy.changePlanCase,
+  },
+  {
+    api: copy.upgradeApi,
+    cta: {
+      layout: 'upgrade',
+      priceLine: copy.upgradePrice,
+      primaryLabel: copy.upgradePrimary,
+      title: copy.upgradeTitle,
+    },
+    name: copy.upgradeCase,
+  },
+  {
+    api: copy.paymentApi,
+    cta: {
+      cardLine: copy.paymentCard,
+      layout: 'payment',
+      primaryLabel: copy.paymentPrimary,
+      title: copy.paymentTitle,
+    },
+    name: copy.paymentCase,
+  },
+  {
+    api: copy.receiptApi,
+    cta: {
+      fileName: copy.receiptFile,
+      layout: 'receipt',
+      primaryLabel: copy.receiptPrimary,
+      title: copy.receiptTitle,
+    },
+    name: copy.receiptCase,
+  },
+]
+
+function showInlineCtaSample(sample: InlineCtaSample) {
+  return (
+    <SampleCase
+      key={sample.cta.layout}
+      api={sample.api}
+      name={sample.name}
+      span="full"
+    >
+      <InlineCta {...sample.cta} entrance="none" />
+    </SampleCase>
+  )
 }
 
 export function InlineCtaPreview() {
-  const shownSamples = inlineCtaSamples.map(showInlineCtaSample)
-
-  return <View style={looks.stack}>{shownSamples}</View>
+  return (
+    <SampleBoard>
+      <SampleGroup note={copy.casesNote} title={copy.casesTitle}>
+        {INLINE_CTA_SAMPLES.map(showInlineCtaSample)}
+      </SampleGroup>
+    </SampleBoard>
+  )
 }
-
-const looks = StyleSheet.create({
-  stack: {
-    alignSelf: 'stretch',
-    gap: theme.dialogGap,
-  },
-})

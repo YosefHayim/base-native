@@ -1,8 +1,6 @@
 import { Metric } from 'base-native/metric'
-import { theme } from 'base-native/theme'
-import { StyleSheet, View } from 'react-native'
-
 import copy from '@/copy/metric.json'
+import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
 const weekCounts = [32, 36, 28, 30, 22, 18, 14]
 
@@ -24,51 +22,58 @@ const walkInLine = {
 }
 
 interface MetricSample {
-  id: string
+  api: string
   change: typeof ordersChange | typeof walkInsChange
   figure: string
+  id: string
   label: string
   line: typeof walkInLine | null
+  name: string
 }
 
-const metricSamples: readonly MetricSample[] = [
+const METRIC_SAMPLES: readonly MetricSample[] = [
   {
-    id: 'orders',
+    api: copy.ordersApi,
     change: ordersChange,
     figure: copy.ordersFigure,
+    id: 'orders',
     label: copy.ordersLabel,
     line: null,
+    name: copy.ordersName,
   },
   {
-    id: 'walk-ins',
+    api: copy.walkInsApi,
     change: walkInsChange,
     figure: copy.walkInsFigure,
+    id: 'walk-ins',
     label: copy.walkInsLabel,
     line: walkInLine,
+    name: copy.walkInsName,
   },
 ]
 
 function showMetricSample(sample: MetricSample) {
   return (
-    <Metric
-      key={sample.id}
-      change={sample.change}
-      figure={sample.figure}
-      label={sample.label}
-      line={sample.line}
-      mark={null}
-      menu={null}
-    />
+    <SampleCase key={sample.id} api={sample.api} name={sample.name} span="half">
+      <Metric
+        change={sample.change}
+        entrance="none"
+        figure={sample.figure}
+        label={sample.label}
+        line={sample.line}
+        mark={null}
+        menu={null}
+      />
+    </SampleCase>
   )
 }
 
 export function MetricPreview() {
-  return <View style={looks.stack}>{metricSamples.map(showMetricSample)}</View>
+  return (
+    <SampleBoard>
+      <SampleGroup note={copy.casesNote} title={copy.casesTitle}>
+        {METRIC_SAMPLES.map(showMetricSample)}
+      </SampleGroup>
+    </SampleBoard>
+  )
 }
-
-const looks = StyleSheet.create({
-  stack: {
-    alignSelf: 'stretch',
-    gap: theme.dialogGap,
-  },
-})

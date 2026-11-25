@@ -16,8 +16,8 @@ import {
 import { theme } from 'base-native/theme'
 import type { ReactElement } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
-
 import copy from '@/copy/breadcrumb.json'
+import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
 interface AccountChoice {
   id: string
@@ -65,12 +65,12 @@ function PathSteps() {
 }
 
 interface PathTrailProps {
-  look?: 'text' | 'line' | 'button'
+  look: 'text' | 'line' | 'button'
 }
 
-function PathTrail({ look = 'text' }: PathTrailProps) {
+function PathTrail({ look }: PathTrailProps) {
   return (
-    <Breadcrumb look={look}>
+    <Breadcrumb entrance="none" look={look}>
       <PathSteps />
     </Breadcrumb>
   )
@@ -88,7 +88,7 @@ function AccountMenuChoice({ account }: AccountMenuChoiceProps) {
         accessible={false}
         importantForAccessibility="no-hide-descendants"
       >
-        <Avatar size="sm">
+        <Avatar entrance="none" size="sm">
           <AvatarFallback>{account.initials}</AvatarFallback>
         </Avatar>
       </View>
@@ -103,14 +103,14 @@ function showAccountChoice(account: AccountChoice) {
 }
 
 interface AccountTrailProps {
-  divider?: 'chevron' | 'slash'
+  divider: 'chevron' | 'slash'
 }
 
-function AccountTrail({ divider = 'chevron' }: AccountTrailProps) {
+function AccountTrail({ divider }: AccountTrailProps) {
   const choices = accountChoices.map(showAccountChoice)
 
   return (
-    <Breadcrumb divider={divider}>
+    <Breadcrumb divider={divider} entrance="none">
       <BreadcrumbList>
         <BreadcrumbItem>
           <BreadcrumbLink>{copy.home}</BreadcrumbLink>
@@ -125,14 +125,14 @@ function AccountTrail({ divider = 'chevron' }: AccountTrailProps) {
         <BreadcrumbSeparator />
 
         <BreadcrumbItem>
-          <DropdownMenu>
+          <DropdownMenu entrance="none">
             <DropdownMenuTrigger style={looks.accountTrigger}>
               <View
                 accessibilityElementsHidden={true}
                 accessible={false}
                 importantForAccessibility="no-hide-descendants"
               >
-                <Avatar size="sm">
+                <Avatar entrance="none" size="sm">
                   <AvatarFallback>{northwindAccount.initials}</AvatarFallback>
                 </Avatar>
               </View>
@@ -149,41 +149,89 @@ function AccountTrail({ divider = 'chevron' }: AccountTrailProps) {
 }
 
 interface PathPreview {
+  api: string
   id: string
   kind: 'path'
   look: 'text' | 'line' | 'button'
+  name: string
 }
 
 interface AccountPreview {
-  id: string
+  api: string
   divider: 'chevron' | 'slash'
+  id: string
   kind: 'account'
+  name: string
 }
 
 type PreviewSample = PathPreview | AccountPreview
 
-const previewSamples: readonly PreviewSample[] = [
-  { id: 'text', kind: 'path', look: 'text' },
-  { id: 'line', kind: 'path', look: 'line' },
-  { id: 'button', kind: 'path', look: 'button' },
-  { id: 'account-chevron', divider: 'chevron', kind: 'account' },
-  { id: 'account-slash', divider: 'slash', kind: 'account' },
+const BREADCRUMB_CASES: readonly PreviewSample[] = [
+  {
+    api: copy.plainApi,
+    id: 'plain',
+    kind: 'path',
+    look: 'text',
+    name: copy.plainName,
+  },
+  {
+    api: copy.lineApi,
+    id: 'line',
+    kind: 'path',
+    look: 'line',
+    name: copy.lineName,
+  },
+  {
+    api: copy.buttonApi,
+    id: 'button',
+    kind: 'path',
+    look: 'button',
+    name: copy.buttonName,
+  },
+  {
+    api: copy.chevronApi,
+    divider: 'chevron',
+    id: 'chevron',
+    kind: 'account',
+    name: copy.chevronName,
+  },
+  {
+    api: copy.slashApi,
+    divider: 'slash',
+    id: 'slash',
+    kind: 'account',
+    name: copy.slashName,
+  },
 ]
 
-function showPreviewSample(sample: PreviewSample): ReactElement {
+function showTrail(sample: PreviewSample): ReactElement {
   switch (sample.kind) {
     case 'path':
-      return <PathTrail key={sample.id} look={sample.look} />
+      return <PathTrail look={sample.look} />
 
     case 'account':
-      return <AccountTrail key={sample.id} divider={sample.divider} />
+      return <AccountTrail divider={sample.divider} />
   }
 }
 
-export function BreadcrumbPreview() {
-  const trails = previewSamples.map(showPreviewSample)
+function showPreviewSample(sample: PreviewSample): ReactElement {
+  const trail = showTrail(sample)
 
-  return <View style={looks.stack}>{trails}</View>
+  return (
+    <SampleCase api={sample.api} key={sample.id} name={sample.name} span="full">
+      {trail}
+    </SampleCase>
+  )
+}
+
+export function BreadcrumbPreview() {
+  return (
+    <SampleBoard>
+      <SampleGroup note={copy.trailsNote} title={copy.trailsTitle}>
+        {BREADCRUMB_CASES.map(showPreviewSample)}
+      </SampleGroup>
+    </SampleBoard>
+  )
 }
 
 const looks = StyleSheet.create({
@@ -195,9 +243,5 @@ const looks = StyleSheet.create({
   accountName: {
     color: theme.foreground,
     fontSize: theme.labelSize,
-  },
-  stack: {
-    alignSelf: 'stretch',
-    gap: theme.dialogGap,
   },
 })

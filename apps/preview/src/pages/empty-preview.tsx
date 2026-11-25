@@ -20,6 +20,7 @@ import {
 } from 'react-native'
 
 import copy from '@/copy/empty.json'
+import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
 const radiusLimit = 5
 const radiusPairCount = 2
@@ -58,7 +59,7 @@ const secondGridPeople = copy.people.slice(
 
 function showPersonMark(personMark: PersonMark) {
   return (
-    <Avatar key={personMark.id}>
+    <Avatar entrance="none" key={personMark.id}>
       <AvatarFallback>{personMark.letters}</AvatarFallback>
     </Avatar>
   )
@@ -94,7 +95,7 @@ export function FeaturedIconEmpty() {
   }
 
   return (
-    <Empty style={looks.frame}>
+    <Empty entrance="none" style={looks.frame}>
       <EmptyHeader>
         <EmptyMedia variant="icon">
           <Text style={looks.mediaMark}>{copy.featuredMark}</Text>
@@ -107,6 +108,7 @@ export function FeaturedIconEmpty() {
 
       <EmptyContent>
         <Button
+          entrance="none"
           label={copy.featuredAction}
           onPress={handleFeaturedActionPress}
         />
@@ -122,7 +124,7 @@ export function FeaturedIconEmpty() {
 
 export function IllustrationEmpty() {
   return (
-    <Empty style={looks.frame}>
+    <Empty entrance="none" style={looks.frame}>
       <EmptyHeader>
         <View style={looks.illustrationPlate} />
 
@@ -136,9 +138,9 @@ export function IllustrationEmpty() {
 
 export function FileIconEmpty() {
   return (
-    <Empty style={looks.frame}>
+    <Empty entrance="none" style={looks.frame}>
       <EmptyHeader>
-        <FileIcon kind="folder" />
+        <FileIcon entrance="none" kind="folder" />
 
         <EmptyTitle>{copy.fileTitle}</EmptyTitle>
 
@@ -150,7 +152,7 @@ export function FileIconEmpty() {
 
 export function AvatarRadiusEmpty() {
   return (
-    <Empty style={looks.frame}>
+    <Empty entrance="none" style={looks.frame}>
       <EmptyHeader>
         <View style={looks.cluster}>
           <PersonMarks people={radiusTop} style={looks.clusterLine} />
@@ -170,7 +172,7 @@ export function AvatarRadiusEmpty() {
 
 export function AvatarRowEmpty() {
   return (
-    <Empty style={looks.frame}>
+    <Empty entrance="none" style={looks.frame}>
       <View style={looks.flank}>
         <PersonMarks people={leftPeople} style={looks.marks} />
 
@@ -188,7 +190,7 @@ export function AvatarRowEmpty() {
 
 export function AvatarGridEmpty() {
   return (
-    <Empty style={looks.frame}>
+    <Empty entrance="none" style={looks.frame}>
       <EmptyHeader>
         <View style={looks.grid}>
           <PersonMarks people={firstGridPeople} style={looks.gridLine} />
@@ -206,11 +208,17 @@ export function AvatarGridEmpty() {
 
 export function EmptyPreview() {
   return (
-    <View style={looks.stack}>
-      <FeaturedIconEmpty />
+    <SampleBoard>
+      <SampleGroup note={copy.framesNote} title={copy.framesTitle}>
+        <SampleCase api={copy.featuredApi} name={copy.featuredName} span="half">
+          <FeaturedIconEmpty />
+        </SampleCase>
 
-      <AvatarRowEmpty />
-    </View>
+        <SampleCase api={copy.rowApi} name={copy.rowName} span="half">
+          <AvatarRowEmpty />
+        </SampleCase>
+      </SampleGroup>
+    </SampleBoard>
   )
 }
 
@@ -218,11 +226,6 @@ const illustrationSide = 96
 const clusterSpreadWidth = 168
 
 const looks = StyleSheet.create({
-  stack: {
-    width: '100%',
-    alignItems: 'center',
-    gap: theme.dialogGap,
-  },
   frame: {
     width: '100%',
     maxWidth: theme.dialogMaxWidth,

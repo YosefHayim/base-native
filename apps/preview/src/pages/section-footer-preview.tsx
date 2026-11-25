@@ -1,20 +1,21 @@
-import { Button } from 'base-native/button'
+import { Button, type ButtonVariant } from 'base-native/button'
 import { SectionFooter } from 'base-native/section-footer'
-import { theme } from 'base-native/theme'
-import { StyleSheet, Text, View } from 'react-native'
-
 import copy from '@/copy/section-footer.json'
+import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
+
+const ENTRANCE_NONE = 'none'
 
 interface FooterButton {
   id: string
   label: string
-  variant: 'primary' | 'secondary'
+  variant: ButtonVariant
 }
 
 interface FooterSample {
+  api: string
   id: string
-  caption: string
   isCard: boolean
+  name: string
 }
 
 const actionButtons: readonly FooterButton[] = [
@@ -22,48 +23,50 @@ const actionButtons: readonly FooterButton[] = [
   { id: 'keep', label: copy.keep, variant: 'primary' },
 ]
 
-const footerSamples: readonly FooterSample[] = [
-  { id: 'actions', caption: copy.actionsCaption, isCard: false },
-  { id: 'card', caption: copy.cardCaption, isCard: true },
+const FOOTER_SAMPLES: readonly FooterSample[] = [
+  {
+    api: copy.pageApi,
+    id: 'actions',
+    isCard: false,
+    name: copy.actionsCaption,
+  },
+  {
+    api: copy.cardApi,
+    id: 'card',
+    isCard: true,
+    name: copy.cardCaption,
+  },
 ]
 
 function showActionButton(button: FooterButton) {
   return (
-    <Button key={button.id} label={button.label} variant={button.variant} />
+    <Button
+      key={button.id}
+      entrance={ENTRANCE_NONE}
+      label={button.label}
+      variant={button.variant}
+    />
   )
 }
 
 function showFooterSample(sample: FooterSample) {
   return (
-    <View key={sample.id} style={looks.sample}>
-      <Text style={looks.caption}>{sample.caption}</Text>
-
-      <SectionFooter.Root isCard={sample.isCard}>
+    <SampleCase key={sample.id} api={sample.api} name={sample.name} span="full">
+      <SectionFooter.Root entrance={ENTRANCE_NONE} isCard={sample.isCard}>
         <SectionFooter.Actions>
           {actionButtons.map(showActionButton)}
         </SectionFooter.Actions>
       </SectionFooter.Root>
-    </View>
+    </SampleCase>
   )
 }
 
 export function SectionFooterPreview() {
-  return <View style={looks.stack}>{footerSamples.map(showFooterSample)}</View>
+  return (
+    <SampleBoard>
+      <SampleGroup note={copy.casesNote} title={copy.casesTitle}>
+        {FOOTER_SAMPLES.map(showFooterSample)}
+      </SampleGroup>
+    </SampleBoard>
+  )
 }
-
-const looks = StyleSheet.create({
-  stack: {
-    alignSelf: 'stretch',
-    gap: theme.dialogGap,
-    width: '100%',
-  },
-  sample: {
-    alignSelf: 'stretch',
-    gap: theme.captionGap,
-    width: '100%',
-  },
-  caption: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-  },
-})

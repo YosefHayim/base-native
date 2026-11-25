@@ -1,51 +1,39 @@
-import { Dot } from 'base-native/dot'
-import { theme } from 'base-native/theme'
-import { StyleSheet, Text, View } from 'react-native'
-
+import { Dot, type DotSize } from 'base-native/dot'
 import copy from '@/copy/dot.json'
+import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
-const dotSizes = [
-  { size: 's', caption: copy.small },
-  { size: 'm', caption: copy.medium },
-  { size: 'l', caption: copy.large },
-  { size: 'xl', caption: copy.extraLarge },
-] as const
+interface DotSample {
+  api: string
+  name: string
+  size: DotSize
+}
 
-function DotSample({
-  caption,
-  size,
-}: {
-  caption: string
-  size: (typeof dotSizes)[number]['size']
-}) {
+const DOT_SAMPLES: readonly DotSample[] = [
+  { api: copy.smallApi, name: copy.small, size: 's' },
+  { api: copy.mediumApi, name: copy.medium, size: 'm' },
+  { api: copy.largeApi, name: copy.large, size: 'l' },
+  { api: copy.extraLargeApi, name: copy.extraLarge, size: 'xl' },
+]
+
+function showDotSample(sample: DotSample) {
   return (
-    <View style={looks.cell}>
-      <Dot size={size} />
-      <Text style={looks.caption}>{caption}</Text>
-    </View>
+    <SampleCase
+      key={sample.size}
+      api={sample.api}
+      name={sample.name}
+      span="quarter"
+    >
+      <Dot entrance="none" size={sample.size} />
+    </SampleCase>
   )
 }
 
-function showDotSample(size: (typeof dotSizes)[number]) {
-  return <DotSample key={size.size} caption={size.caption} size={size.size} />
-}
-
 export function DotPreview() {
-  return <View style={looks.row}>{dotSizes.map(showDotSample)}</View>
+  return (
+    <SampleBoard>
+      <SampleGroup note={copy.sizesNote} title={copy.sizesTitle}>
+        {DOT_SAMPLES.map(showDotSample)}
+      </SampleGroup>
+    </SampleBoard>
+  )
 }
-
-const looks = StyleSheet.create({
-  row: {
-    flexDirection: 'row',
-    alignItems: 'flex-end',
-    gap: theme.dialogGap,
-  },
-  cell: {
-    alignItems: 'center',
-    gap: theme.captionGap,
-  },
-  caption: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-  },
-})

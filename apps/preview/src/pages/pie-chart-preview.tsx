@@ -3,10 +3,8 @@ import {
   type PieChartLayout,
   type PieSlice,
 } from 'base-native/pie-chart'
-import { theme } from 'base-native/theme'
-import { StyleSheet, Text, View } from 'react-native'
-
 import copy from '@/copy/pie-chart.json'
+import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
 const designHours = 42
 const researchHours = 28
@@ -20,42 +18,36 @@ const sampleSlices: readonly PieSlice[] = [
   { amount: launchHours, name: copy.launchName },
 ]
 
-const looks = StyleSheet.create({
-  stack: {
-    alignItems: 'flex-start',
-    gap: theme.dialogGap,
-  },
-  sample: {
-    alignItems: 'flex-start',
-    gap: theme.captionGap,
-  },
-  caption: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-  },
-})
-
 interface PieChartSample {
-  caption: string
+  api: string
   layout: PieChartLayout
+  name: string
 }
 
-const pieChartSamples: readonly PieChartSample[] = [
-  { caption: copy.pie, layout: 'pie' },
-  { caption: copy.donut, layout: 'donut' },
+const PIE_CHART_SAMPLES: readonly PieChartSample[] = [
+  { api: copy.pieApi, layout: 'pie', name: copy.pie },
+  { api: copy.donutApi, layout: 'donut', name: copy.donut },
 ]
 
 function showPieChartSample(sample: PieChartSample) {
   return (
-    <View key={sample.layout} style={looks.sample}>
-      <Text style={looks.caption}>{sample.caption}</Text>
-      <PieChart layout={sample.layout} slices={sampleSlices} />
-    </View>
+    <SampleCase
+      key={sample.layout}
+      api={sample.api}
+      name={sample.name}
+      span="half"
+    >
+      <PieChart entrance="none" layout={sample.layout} slices={sampleSlices} />
+    </SampleCase>
   )
 }
 
 export function PieChartPreview() {
   return (
-    <View style={looks.stack}>{pieChartSamples.map(showPieChartSample)}</View>
+    <SampleBoard>
+      <SampleGroup note={copy.casesNote} title={copy.casesTitle}>
+        {PIE_CHART_SAMPLES.map(showPieChartSample)}
+      </SampleGroup>
+    </SampleBoard>
   )
 }

@@ -12,8 +12,8 @@ import {
 import { theme } from 'base-native/theme'
 import { type ReactElement, type ReactNode, useState } from 'react'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
-
 import copy from '@/copy/command.json'
+import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
 interface CommandPart {
   commandKey: string
@@ -77,6 +77,7 @@ interface DetailPaneProps {
 }
 
 interface CommandLayout {
+  api: string
   caption: string
   layoutKey: string
   Menu: () => ReactElement
@@ -196,7 +197,7 @@ function CommandMenuShell({
   startingQuery = '',
 }: CommandMenuShellProps) {
   return (
-    <Command startingQuery={startingQuery} style={looks.menu}>
+    <Command entrance="none" startingQuery={startingQuery} style={looks.menu}>
       <CommandInput />
 
       <CommandList>
@@ -625,56 +626,67 @@ export function IntegrationsMenuStackedCommand(): ReactElement {
 
 const commandLayouts: readonly CommandLayout[] = [
   {
+    api: copy.usersApi,
     caption: copy.usersCaption,
     layoutKey: 'users',
     Menu: UsersCommand,
   },
   {
+    api: copy.usersStackedApi,
     caption: copy.usersStackedCaption,
     layoutKey: 'users-stacked',
     Menu: UsersStackedCommand,
   },
   {
+    api: copy.actionsApi,
     caption: copy.actionsCaption,
     layoutKey: 'actions',
     Menu: ActionsCommand,
   },
   {
+    api: copy.actionsStackedApi,
     caption: copy.actionsStackedCaption,
     layoutKey: 'actions-stacked',
     Menu: ActionsStackedCommand,
   },
   {
+    api: copy.emptyApi,
     caption: copy.emptyCaption,
     layoutKey: 'empty',
     Menu: EmptyCommand,
   },
   {
+    api: copy.usersMenuApi,
     caption: copy.usersMenuCaption,
     layoutKey: 'users-menu',
     Menu: UsersMenuCommand,
   },
   {
+    api: copy.usersMenuStackedApi,
     caption: copy.usersMenuStackedCaption,
     layoutKey: 'users-menu-stacked',
     Menu: UsersMenuStackedCommand,
   },
   {
+    api: copy.integrationsApi,
     caption: copy.integrationsCaption,
     layoutKey: 'integrations',
     Menu: IntegrationsMenuCommand,
   },
   {
+    api: copy.integrationsStackedApi,
     caption: copy.integrationsStackedCaption,
     layoutKey: 'integrations-stacked',
     Menu: IntegrationsMenuStackedCommand,
   },
   {
+    api: copy.paletteApi,
     caption: copy.paletteCaption,
     layoutKey: 'palette',
     Menu: CommandPalette,
   },
   {
+    api: copy.groupsApi,
     caption: copy.groupsCaption,
     layoutKey: 'groups',
     Menu: CommandGroups,
@@ -685,38 +697,30 @@ function showCommandLayout(layout: CommandLayout) {
   const Menu = layout.Menu
 
   return (
-    <View key={layout.layoutKey} style={looks.block}>
-      <Text style={looks.caption}>{layout.caption}</Text>
+    <SampleCase
+      key={layout.layoutKey}
+      api={layout.api}
+      name={layout.caption}
+      span="full"
+    >
       <Menu />
-    </View>
+    </SampleCase>
   )
 }
 
 export function CommandPreview(): ReactElement {
   return (
-    <View style={looks.stack}>{commandLayouts.map(showCommandLayout)}</View>
+    <SampleBoard>
+      <SampleGroup note={copy.layoutsNote} title={copy.layoutsTitle}>
+        {commandLayouts.map(showCommandLayout)}
+      </SampleGroup>
+    </SampleBoard>
   )
 }
 
 const hairlineWidth = 1
 
 const looks = StyleSheet.create({
-  stack: {
-    alignItems: 'stretch',
-    gap: theme.dialogGap,
-    width: '100%',
-  },
-  block: {
-    alignItems: 'flex-start',
-    gap: theme.captionGap,
-    width: '100%',
-    maxWidth: theme.dialogMaxWidth,
-  },
-  caption: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-    fontWeight: '500',
-  },
   page: {
     alignItems: 'flex-start',
     gap: theme.dialogGap,

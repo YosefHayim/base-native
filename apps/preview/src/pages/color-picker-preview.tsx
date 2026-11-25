@@ -6,8 +6,8 @@ import {
   ColorPickerHueSlider,
   ColorPickerReadout,
 } from 'base-native/color-picker'
-
 import copy from '@/copy/color-picker.json'
+import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
 const formatLabels = {
   hex: copy.hexFormat,
@@ -17,15 +17,22 @@ const formatLabels = {
 
 export function ColorPickerPreview() {
   return (
-    <ColorPicker
-      startingName={copy.fieldSwatch.name}
-      swatches={[copy.fieldSwatch]}
-    >
-      <ColorPickerField />
-      <ColorPickerHueSlider label={copy.hueLabel} />
-      <ColorPickerAlphaSlider label={copy.alphaLabel} />
-      <ColorPickerFormats labels={formatLabels} />
-      <ColorPickerReadout label={copy.colorLabel} />
-    </ColorPicker>
+    <SampleBoard>
+      <SampleGroup note={copy.casesNote} title={copy.casesTitle}>
+        <SampleCase api={copy.fieldApi} name={copy.fieldName} span="half">
+          <ColorPicker
+            entrance="none"
+            startingName={copy.fieldSwatch.name}
+            swatches={[copy.fieldSwatch]}
+          >
+            <ColorPickerField />
+            <ColorPickerHueSlider label={copy.hueLabel} />
+            <ColorPickerAlphaSlider label={copy.alphaLabel} />
+            <ColorPickerFormats labels={formatLabels} />
+            <ColorPickerReadout label={copy.colorLabel} />
+          </ColorPicker>
+        </SampleCase>
+      </SampleGroup>
+    </SampleBoard>
   )
 }

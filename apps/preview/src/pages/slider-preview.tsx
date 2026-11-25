@@ -2,25 +2,13 @@ import { Slider } from 'base-native/slider'
 import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
-
 import copy from '@/copy/slider.json'
+import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
-const sampleWidth = 240
-const sampleThumb = 40
-
-const looks = StyleSheet.create({
-  sample: {
-    width: sampleWidth,
-    gap: theme.captionGap,
-  },
-  caption: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-  },
-})
+const startingThumb = 40
 
 function createStartingThumbs(): readonly number[] {
-  return [sampleThumb]
+  return [startingThumb]
 }
 
 export function SliderPreview() {
@@ -31,9 +19,30 @@ export function SliderPreview() {
   }
 
   return (
-    <View style={looks.sample}>
-      <Text style={looks.caption}>{copy.caption}</Text>
-      <Slider onValueChange={handleSliderChange} value={thumbs} />
-    </View>
+    <SampleBoard>
+      <SampleGroup note={copy.trackNote} title={copy.trackTitle}>
+        <SampleCase api={copy.defaultApi} name={copy.defaultName} span="half">
+          <View style={looks.sample}>
+            <Text style={looks.caption}>{copy.caption}</Text>
+            <Slider
+              entrance="none"
+              value={thumbs}
+              onValueChange={handleSliderChange}
+            />
+          </View>
+        </SampleCase>
+      </SampleGroup>
+    </SampleBoard>
   )
 }
+
+const looks = StyleSheet.create({
+  sample: {
+    width: '100%',
+    gap: theme.captionGap,
+  },
+  caption: {
+    color: theme.mutedForeground,
+    fontSize: theme.labelSize,
+  },
+})

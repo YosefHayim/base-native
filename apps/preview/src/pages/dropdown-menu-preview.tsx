@@ -10,8 +10,8 @@ import {
 import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text } from 'react-native'
-
 import copy from '@/copy/dropdown-menu.json'
+import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
 const triggerBorderWidth = 1
 
@@ -50,26 +50,32 @@ export function DropdownMenuPreview() {
   }
 
   return (
-    <DropdownMenu>
-      <DropdownMenuTrigger style={looks.trigger}>
-        <Text style={looks.triggerLabel}>{copy.trigger}</Text>
-      </DropdownMenuTrigger>
+    <SampleBoard>
+      <SampleGroup note={copy.menuNote} title={copy.menuTitle}>
+        <SampleCase api={copy.accountApi} name={copy.accountName} span="half">
+          <DropdownMenu entrance="none">
+            <DropdownMenuTrigger style={looks.trigger}>
+              <Text style={looks.triggerLabel}>{copy.trigger}</Text>
+            </DropdownMenuTrigger>
 
-      <DropdownMenuContent>
-        <DropdownMenuLabel>{copy.accountLabel}</DropdownMenuLabel>
+            <DropdownMenuContent>
+              <DropdownMenuLabel>{copy.accountLabel}</DropdownMenuLabel>
 
-        {MENU_CHOICES.map(showMenuChoice)}
+              {MENU_CHOICES.map(showMenuChoice)}
 
-        <DropdownMenuSeparator />
+              <DropdownMenuSeparator />
 
-        <DropdownMenuCheckboxItem
-          checked={isStatusShown}
-          onCheckedChange={handleStatusChange}
-        >
-          {copy.showStatus}
-        </DropdownMenuCheckboxItem>
-      </DropdownMenuContent>
-    </DropdownMenu>
+              <DropdownMenuCheckboxItem
+                checked={isStatusShown}
+                onCheckedChange={handleStatusChange}
+              >
+                {copy.showStatus}
+              </DropdownMenuCheckboxItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        </SampleCase>
+      </SampleGroup>
+    </SampleBoard>
   )
 }
 

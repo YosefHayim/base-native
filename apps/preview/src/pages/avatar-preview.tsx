@@ -6,41 +6,50 @@ import {
   AvatarGroupCount,
   AvatarImage,
 } from 'base-native/avatar'
-import { theme } from 'base-native/theme'
-import { StyleSheet, View } from 'react-native'
-
 import copy from '@/copy/avatar.json'
+import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
-export function AvatarPreview() {
+function AvatarGroupSample() {
   return (
-    <View style={looks.row}>
-      <AvatarGroup>
-        <Avatar>
-          <AvatarImage
-            alt={copy.brokenImageLabel}
-            src={copy.brokenImageAddress}
-          />
-          <AvatarFallback>{copy.fallbackLetters}</AvatarFallback>
-        </Avatar>
-        <Avatar>
-          <AvatarFallback>{copy.secondLetters}</AvatarFallback>
-        </Avatar>
-        <AvatarGroupCount>{copy.extraCount}</AvatarGroupCount>
-      </AvatarGroup>
-
-      <Avatar>
-        <AvatarFallback>{copy.badgeLetters}</AvatarFallback>
-        <AvatarBadge />
+    <AvatarGroup>
+      <Avatar entrance="none">
+        <AvatarImage
+          alt={copy.brokenImageLabel}
+          src={copy.brokenImageAddress}
+        />
+        <AvatarFallback>{copy.fallbackLetters}</AvatarFallback>
       </Avatar>
-    </View>
+
+      <Avatar entrance="none">
+        <AvatarFallback>{copy.secondLetters}</AvatarFallback>
+      </Avatar>
+
+      <AvatarGroupCount>{copy.extraCount}</AvatarGroupCount>
+    </AvatarGroup>
   )
 }
 
-const looks = StyleSheet.create({
-  row: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    alignItems: 'center',
-    gap: theme.dialogGap,
-  },
-})
+function AvatarBadgeSample() {
+  return (
+    <Avatar entrance="none">
+      <AvatarFallback>{copy.badgeLetters}</AvatarFallback>
+      <AvatarBadge />
+    </Avatar>
+  )
+}
+
+export function AvatarPreview() {
+  return (
+    <SampleBoard>
+      <SampleGroup note={copy.picturesNote} title={copy.picturesTitle}>
+        <SampleCase api={copy.groupApi} name={copy.groupName} span="third">
+          <AvatarGroupSample />
+        </SampleCase>
+
+        <SampleCase api={copy.badgeApi} name={copy.badgeName} span="third">
+          <AvatarBadgeSample />
+        </SampleCase>
+      </SampleGroup>
+    </SampleBoard>
+  )
+}

@@ -10,8 +10,15 @@ import {
 import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
-
 import copy from '@/copy/table.json'
+import {
+  SampleBoard,
+  SampleCase,
+  SampleGroup,
+  type SampleSpan,
+} from '@/docs/sample-case'
+
+const FULL_TABLE: SampleSpan = 'full'
 
 interface DeskPerson {
   name: string
@@ -38,19 +45,25 @@ const deskPeople: readonly DeskPerson[] = [
 ]
 
 function readSelectedCount(selectedCount: number): string | null {
-  const isNoneSelected = selectedCount == 0
+  const noneSelected = 0
+
+  const isNoneSelected = selectedCount == noneSelected
 
   if (isNoneSelected) {
     return null
   }
 
-  const isOneSelected = selectedCount == 1
+  const oneSelected = 1
+
+  const isOneSelected = selectedCount == oneSelected
 
   if (isOneSelected) {
     return copy.oneSelected
   }
 
-  const isTwoSelected = selectedCount == 2
+  const twoSelected = 2
+
+  const isTwoSelected = selectedCount == twoSelected
 
   if (isTwoSelected) {
     return copy.twoSelected
@@ -65,6 +78,7 @@ interface SelectedCountProps {
 
 function SelectedCount({ selectedCount }: SelectedCountProps) {
   const countLabel = readSelectedCount(selectedCount)
+
   const isCountHidden = countLabel == null
 
   if (isCountHidden) {
@@ -92,7 +106,11 @@ function SelectablePerson({
   return (
     <TableRow selected={isChecked}>
       <TableCell>
-        <Checkbox checked={isChecked} onCheckedChange={handleCheckedChange}>
+        <Checkbox
+          checked={isChecked}
+          entrance="none"
+          onCheckedChange={handleCheckedChange}
+        >
           {copy.checkedMark}
         </Checkbox>
       </TableCell>
@@ -113,6 +131,7 @@ export function TableSelectionPreview() {
     }
 
     const remainingNames = selectedNames.filter(keepOther)
+
     const isNowChecked = checked
 
     if (isNowChecked) {
@@ -145,7 +164,7 @@ export function TableSelectionPreview() {
     <View style={looks.stack}>
       <SelectedCount selectedCount={selectedNames.length} />
 
-      <Table>
+      <Table entrance="none">
         <TableHeader>
           <TableRow>
             <TableHead>{copy.selectHeading}</TableHead>
@@ -164,7 +183,7 @@ export function TableSelectionPreview() {
 export function TableEmptyPreview() {
   return (
     <View style={looks.stack}>
-      <Table>
+      <Table entrance="none">
         <TableHeader>
           <TableRow>
             <TableHead>{copy.nameHeading}</TableHead>
@@ -183,10 +202,21 @@ export function TableEmptyPreview() {
 
 export function TablePreview() {
   return (
-    <View style={looks.stack}>
-      <TableSelectionPreview />
-      <TableEmptyPreview />
-    </View>
+    <SampleBoard>
+      <SampleGroup note={copy.rowsNote} title={copy.rowsTitle}>
+        <SampleCase
+          api={copy.selectionApi}
+          name={copy.selectionName}
+          span={FULL_TABLE}
+        >
+          <TableSelectionPreview />
+        </SampleCase>
+
+        <SampleCase api={copy.emptyApi} name={copy.emptyName} span={FULL_TABLE}>
+          <TableEmptyPreview />
+        </SampleCase>
+      </SampleGroup>
+    </SampleBoard>
   )
 }
 

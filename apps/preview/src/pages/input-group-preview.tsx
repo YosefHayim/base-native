@@ -6,13 +6,10 @@ import {
   InputGroupText,
   InputGroupTextarea,
 } from 'base-native/input-group'
-import { theme } from 'base-native/theme'
-import type { ReactNode } from 'react'
-import { StyleSheet, Text, View } from 'react-native'
+import { StyleSheet } from 'react-native'
 
 import copy from '@/copy/input-group.json'
-
-const FULL_LINE = '100%'
+import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
 function ignorePress() {}
 
@@ -30,21 +27,6 @@ const BUTTON_VARIANT_SAMPLES = [
   { id: 'secondary', label: copy.variantSecondary, variant: 'secondary' },
   { id: 'ghost', label: copy.variantGhost, variant: 'ghost' },
   { id: 'link', label: copy.variantLink, variant: 'link' },
-] as const
-
-const GROUP_STATE_SAMPLES = [
-  {
-    id: 'disabled',
-    caption: copy.disabledCaption,
-    disabled: true,
-    invalid: false,
-  },
-  {
-    id: 'invalid',
-    caption: copy.invalidCaption,
-    disabled: false,
-    invalid: true,
-  },
 ] as const
 
 function showSizeSample(sample: (typeof BUTTON_SIZE_SAMPLES)[number]) {
@@ -67,23 +49,9 @@ function showVariantSample(sample: (typeof BUTTON_VARIANT_SAMPLES)[number]) {
   )
 }
 
-interface SampleProps {
-  caption: string
-  children: ReactNode
-}
-
-function Sample({ caption, children }: SampleProps) {
-  return (
-    <View style={looks.sample}>
-      <Text style={looks.caption}>{caption}</Text>
-      {children}
-    </View>
-  )
-}
-
 function InlineStartSample() {
   return (
-    <InputGroup style={looks.group}>
+    <InputGroup entrance="none" style={looks.group}>
       <InputGroupAddon align="inline-start">
         <InputGroupText>{copy.addon}</InputGroupText>
       </InputGroupAddon>
@@ -94,7 +62,7 @@ function InlineStartSample() {
 
 function InlineEndSample() {
   return (
-    <InputGroup style={looks.group}>
+    <InputGroup entrance="none" style={looks.group}>
       <InputGroupInput placeholder={copy.searchPlaceholder} />
       <InputGroupAddon align="inline-end">
         <InputGroupButton onPress={ignorePress}>
@@ -107,7 +75,7 @@ function InlineEndSample() {
 
 function BlockStartSample() {
   return (
-    <InputGroup style={looks.group}>
+    <InputGroup entrance="none" style={looks.group}>
       <InputGroupAddon align="block-start">
         <InputGroupText>{copy.blockStart}</InputGroupText>
       </InputGroupAddon>
@@ -118,7 +86,7 @@ function BlockStartSample() {
 
 function BlockEndSample() {
   return (
-    <InputGroup style={looks.group}>
+    <InputGroup entrance="none" style={looks.group}>
       <InputGroupTextarea placeholder={copy.messagePlaceholder} />
       <InputGroupAddon align="block-end">
         <InputGroupText>{copy.blockEnd}</InputGroupText>
@@ -129,7 +97,7 @@ function BlockEndSample() {
 
 function ButtonSizeSample() {
   return (
-    <InputGroup style={looks.group}>
+    <InputGroup entrance="none" style={looks.group}>
       <InputGroupAddon align="inline-start" style={looks.addonWrap}>
         {BUTTON_SIZE_SAMPLES.map(showSizeSample)}
       </InputGroupAddon>
@@ -140,7 +108,7 @@ function ButtonSizeSample() {
 
 function ButtonVariantSample() {
   return (
-    <InputGroup style={looks.group}>
+    <InputGroup entrance="none" style={looks.group}>
       <InputGroupAddon align="block-start" style={looks.addonWrap}>
         {BUTTON_VARIANT_SAMPLES.map(showVariantSample)}
       </InputGroupAddon>
@@ -149,70 +117,99 @@ function ButtonVariantSample() {
   )
 }
 
-function showStateSample(sample: (typeof GROUP_STATE_SAMPLES)[number]) {
+function DisabledSample() {
   return (
-    <Sample caption={sample.caption} key={sample.id}>
-      <InputGroup
-        disabled={sample.disabled}
-        invalid={sample.invalid}
-        style={looks.group}
-      >
-        <InputGroupAddon>
-          <InputGroupText>{copy.addon}</InputGroupText>
-        </InputGroupAddon>
-        <InputGroupInput placeholder={copy.placeholder} />
-      </InputGroup>
-    </Sample>
+    <InputGroup disabled entrance="none" style={looks.group}>
+      <InputGroupAddon>
+        <InputGroupText>{copy.addon}</InputGroupText>
+      </InputGroupAddon>
+      <InputGroupInput placeholder={copy.placeholder} />
+    </InputGroup>
+  )
+}
+
+function InvalidSample() {
+  return (
+    <InputGroup entrance="none" invalid style={looks.group}>
+      <InputGroupAddon>
+        <InputGroupText>{copy.addon}</InputGroupText>
+      </InputGroupAddon>
+      <InputGroupInput placeholder={copy.placeholder} />
+    </InputGroup>
   )
 }
 
 export function InputGroupPreview() {
   return (
-    <View style={looks.column}>
-      <Sample caption={copy.inlineStartCaption}>
-        <InlineStartSample />
-      </Sample>
+    <SampleBoard>
+      <SampleGroup note={copy.addonsNote} title={copy.addonsTitle}>
+        <SampleCase
+          api={copy.inlineStartApi}
+          name={copy.inlineStartCaption}
+          span="half"
+        >
+          <InlineStartSample />
+        </SampleCase>
 
-      <Sample caption={copy.inlineEndCaption}>
-        <InlineEndSample />
-      </Sample>
+        <SampleCase
+          api={copy.inlineEndApi}
+          name={copy.inlineEndCaption}
+          span="half"
+        >
+          <InlineEndSample />
+        </SampleCase>
 
-      <Sample caption={copy.blockStartCaption}>
-        <BlockStartSample />
-      </Sample>
+        <SampleCase
+          api={copy.blockStartApi}
+          name={copy.blockStartCaption}
+          span="half"
+        >
+          <BlockStartSample />
+        </SampleCase>
 
-      <Sample caption={copy.blockEndCaption}>
-        <BlockEndSample />
-      </Sample>
+        <SampleCase
+          api={copy.blockEndApi}
+          name={copy.blockEndCaption}
+          span="half"
+        >
+          <BlockEndSample />
+        </SampleCase>
 
-      <Sample caption={copy.sizesCaption}>
-        <ButtonSizeSample />
-      </Sample>
+        <SampleCase api={copy.sizesApi} name={copy.sizesCaption} span="half">
+          <ButtonSizeSample />
+        </SampleCase>
 
-      <Sample caption={copy.variantsCaption}>
-        <ButtonVariantSample />
-      </Sample>
+        <SampleCase
+          api={copy.variantsApi}
+          name={copy.variantsCaption}
+          span="half"
+        >
+          <ButtonVariantSample />
+        </SampleCase>
 
-      {GROUP_STATE_SAMPLES.map(showStateSample)}
-    </View>
+        <SampleCase
+          api={copy.disabledApi}
+          name={copy.disabledCaption}
+          span="half"
+        >
+          <DisabledSample />
+        </SampleCase>
+
+        <SampleCase
+          api={copy.invalidApi}
+          name={copy.invalidCaption}
+          span="half"
+        >
+          <InvalidSample />
+        </SampleCase>
+      </SampleGroup>
+    </SampleBoard>
   )
 }
 
 const looks = StyleSheet.create({
-  column: {
-    width: FULL_LINE,
-    maxWidth: theme.dialogMaxWidth,
-    gap: theme.dialogGap,
-  },
-  sample: {
-    gap: theme.captionGap,
-  },
-  caption: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-  },
   group: {
-    width: FULL_LINE,
+    width: '100%',
   },
   addonWrap: {
     flexWrap: 'wrap',

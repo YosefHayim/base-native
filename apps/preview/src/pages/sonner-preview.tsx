@@ -2,8 +2,10 @@ import { Toaster, type ToastPosition, toast } from 'base-native/sonner'
 import { theme } from 'base-native/theme'
 import { useEffect, useState } from 'react'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
-
 import copy from '@/copy/sonner.json'
+import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
+
+const CORNER_END: ToastPosition = 'bottom-right'
 
 const TOAST_ACTIONS = [
   {
@@ -108,7 +110,11 @@ export function SonnerActionPreview() {
   return (
     <View style={looks.stage}>
       <ConfirmedLine confirmedLine={confirmedLine} />
-      <Toaster duration={actionToastStayMilliseconds} position="bottom-right" />
+      <Toaster
+        duration={actionToastStayMilliseconds}
+        entrance="none"
+        position={CORNER_END}
+      />
     </View>
   )
 }
@@ -117,14 +123,22 @@ interface SonnerPreviewProps {
   position?: ToastPosition
 }
 
-export function SonnerPreview({
-  position = 'bottom-right',
-}: SonnerPreviewProps) {
+function ToastTriggers() {
+  return <View style={looks.actions}>{TOAST_ACTIONS.map(showToastAction)}</View>
+}
+
+export function SonnerPreview({ position = CORNER_END }: SonnerPreviewProps) {
   return (
-    <View style={looks.stage}>
-      <View style={looks.actions}>{TOAST_ACTIONS.map(showToastAction)}</View>
-      <Toaster position={position} />
-    </View>
+    <SampleBoard>
+      <SampleGroup note={copy.cornerNote} title={copy.cornerTitle}>
+        <SampleCase api={copy.triggersApi} name={copy.triggersName} span="full">
+          <View style={looks.stage}>
+            <ToastTriggers />
+            <Toaster entrance="none" position={position} />
+          </View>
+        </SampleCase>
+      </SampleGroup>
+    </SampleBoard>
   )
 }
 

@@ -1,6 +1,10 @@
 {
   "title": "Message scroller",
   "description": "A chat column that jumps to the latest line when that line is below the frame.",
+  "columnTitle": "Column",
+  "columnNote": "MessageScrollerButton jumps to the latest line when that line is below the frame.",
+  "columnName": "Default",
+  "columnApi": "MessageScrollerButton",
   "lines": [
     "The first line stays at the top.",
     "A second line follows it.",

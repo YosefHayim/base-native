@@ -1,36 +1,47 @@
 import { QrCode, type QrCodeSize } from 'base-native/qr-code'
-import { theme } from 'base-native/theme'
-import { StyleSheet, View } from 'react-native'
-
 import copy from '@/copy/qr-code.json'
+import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
-const qrCodeSizes = ['s', 'm', 'l', 'xl'] as const
+const NO_ENTRANCE = 'none' as const
 
-function SizedQrCode({ size }: { size: QrCodeSize }) {
-  return <QrCode size={size} text={copy.sample} />
+interface QrSizeCase {
+  api: string
+  name: string
+  size: QrCodeSize
 }
 
-function showSizedQrCode(size: QrCodeSize) {
-  return <SizedQrCode key={size} size={size} />
+const QR_SIZE_CASES: readonly QrSizeCase[] = [
+  { api: copy.smallApi, name: copy.smallName, size: 's' },
+  { api: copy.mediumApi, name: copy.mediumName, size: 'm' },
+  { api: copy.largeApi, name: copy.largeName, size: 'l' },
+  { api: copy.extraApi, name: copy.extraName, size: 'xl' },
+]
+
+function showQrSize(qrSize: QrSizeCase) {
+  return (
+    <SampleCase
+      key={qrSize.size}
+      api={qrSize.api}
+      name={qrSize.name}
+      span="half"
+    >
+      <QrCode entrance={NO_ENTRANCE} size={qrSize.size} text={copy.sample} />
+    </SampleCase>
+  )
 }
 
 export function QrCodePreview() {
   return (
-    <View style={looks.stack}>
-      <View style={looks.row}>{qrCodeSizes.map(showSizedQrCode)}</View>
-      <QrCode text={copy.hello} />
-    </View>
+    <SampleBoard>
+      <SampleGroup note={copy.sizesNote} title={copy.sizesTitle}>
+        {QR_SIZE_CASES.map(showQrSize)}
+      </SampleGroup>
+
+      <SampleGroup note={copy.wordNote} title={copy.wordTitle}>
+        <SampleCase api={copy.wordApi} name={copy.wordName} span="third">
+          <QrCode entrance={NO_ENTRANCE} text={copy.hello} />
+        </SampleCase>
+      </SampleGroup>
+    </SampleBoard>
   )
 }
-
-const looks = StyleSheet.create({
-  stack: {
-    gap: theme.dialogGap,
-  },
-  row: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    alignItems: 'flex-end',
-    gap: theme.dialogGap,
-  },
-})

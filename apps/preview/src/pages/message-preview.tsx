@@ -10,73 +10,97 @@ import { theme } from 'base-native/theme'
 import { StyleSheet, Text, View } from 'react-native'
 
 import copy from '@/copy/message.json'
+import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
 interface ReactionCopy {
-  label: string
   count: number
+  label: string
 }
 
-const reactionCopies: readonly ReactionCopy[] = [
-  { label: copy.likeLabel, count: copy.likeStart },
-  { label: copy.thanksLabel, count: copy.thanksStart },
-]
+type MessageKind = 'minimal' | 'reactions'
+
+interface MessageSampleProps {
+  api: string
+  kind: MessageKind
+  name: string
+}
 
 function showReaction(reaction: ReactionCopy) {
   return (
     <MessageReaction
-      key={reaction.label}
       count={reaction.count}
+      key={reaction.label}
       label={reaction.label}
     />
   )
 }
 
+function MinimalMessage() {
+  return (
+    <MessageComposer
+      fieldLabel={copy.fieldLabel}
+      layout="minimal"
+      placeholder={copy.placeholder}
+      secondaryLabel={copy.secondaryLabel}
+      sendLabel={copy.sendLabel}
+      style={looks.fill}
+    />
+  )
+}
+
+function ReactionsMessage() {
+  return (
+    <Message align="start" entrance="none" style={looks.fill}>
+      <MessageAvatar>{copy.reactionAvatar}</MessageAvatar>
+
+      <MessageContent>
+        <MessageHeader>{copy.reactionHeader}</MessageHeader>
+
+        <Text style={looks.note}>{copy.reactionNote}</Text>
+
+        <View style={looks.reactions}>{REACTION_COPIES.map(showReaction)}</View>
+      </MessageContent>
+    </Message>
+  )
+}
+
+function MessageSample({ kind }: MessageSampleProps) {
+  const isMinimal = kind == 'minimal'
+
+  if (isMinimal) {
+    return <MinimalMessage />
+  }
+
+  return <ReactionsMessage />
+}
+
+function showMessageSample(sample: MessageSampleProps) {
+  return (
+    <SampleCase
+      api={sample.api}
+      key={sample.kind}
+      name={sample.name}
+      span="half"
+    >
+      <MessageSample api={sample.api} kind={sample.kind} name={sample.name} />
+    </SampleCase>
+  )
+}
+
 export function MessagePreview() {
   return (
-    <View style={looks.stack}>
-      <View style={looks.sample}>
-        <Text style={looks.caption}>{copy.minimalCaption}</Text>
-        <MessageComposer
-          fieldLabel={copy.fieldLabel}
-          layout="minimal"
-          placeholder={copy.placeholder}
-          secondaryLabel={copy.secondaryLabel}
-          sendLabel={copy.sendLabel}
-        />
-      </View>
-
-      <View style={looks.sample}>
-        <Text style={looks.caption}>{copy.reactionsCaption}</Text>
-        <Message align="start">
-          <MessageAvatar>{copy.reactionAvatar}</MessageAvatar>
-
-          <MessageContent>
-            <MessageHeader>{copy.reactionHeader}</MessageHeader>
-
-            <Text style={looks.note}>{copy.reactionNote}</Text>
-
-            <View style={looks.reactions}>
-              {reactionCopies.map(showReaction)}
-            </View>
-          </MessageContent>
-        </Message>
-      </View>
-    </View>
+    <SampleBoard>
+      <SampleGroup note={copy.layoutsNote} title={copy.layoutsTitle}>
+        {MESSAGE_SAMPLES.map(showMessageSample)}
+      </SampleGroup>
+    </SampleBoard>
   )
 }
 
 const looks = StyleSheet.create({
-  stack: {
+  fill: {
     width: '100%',
     maxWidth: theme.dialogMaxWidth,
-    gap: theme.dialogGap,
-  },
-  sample: {
-    gap: theme.captionGap,
-  },
-  caption: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
   },
   note: {
     color: theme.foreground,
@@ -88,3 +112,21 @@ const looks = StyleSheet.create({
     gap: theme.actionGap,
   },
 })
+
+const REACTION_COPIES: readonly ReactionCopy[] = [
+  { count: copy.likeStart, label: copy.likeLabel },
+  { count: copy.thanksStart, label: copy.thanksLabel },
+]
+
+const MESSAGE_SAMPLES: readonly MessageSampleProps[] = [
+  {
+    api: copy.minimalApi,
+    kind: 'minimal',
+    name: copy.minimalCaption,
+  },
+  {
+    api: copy.reactionsApi,
+    kind: 'reactions',
+    name: copy.reactionsCaption,
+  },
+]

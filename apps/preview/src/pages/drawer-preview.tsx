@@ -11,8 +11,8 @@ import {
 import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
-
 import copy from '@/copy/drawer.json'
+import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
 const triggerBorderWidth = 1
 
@@ -28,29 +28,40 @@ export function DrawerPreview() {
   }
 
   return (
-    <Drawer onOpenChange={handleOpenChange} open={isOpen}>
-      <DrawerTrigger style={looks.trigger}>
-        <Text style={looks.triggerLabel}>{copy.trigger}</Text>
-      </DrawerTrigger>
+    <SampleBoard>
+      <SampleGroup note={copy.panelNote} title={copy.panelTitle}>
+        <SampleCase api={copy.actionsApi} name={copy.actionsName} span="third">
+          <Drawer entrance="none" onOpenChange={handleOpenChange} open={isOpen}>
+            <DrawerTrigger style={looks.trigger}>
+              <Text style={looks.triggerLabel}>{copy.trigger}</Text>
+            </DrawerTrigger>
 
-      <DrawerContent>
-        <DrawerHeader>
-          <DrawerTitle>{copy.actionsTitle}</DrawerTitle>
-          <DrawerDescription>{copy.actionsDescription}</DrawerDescription>
-        </DrawerHeader>
+            <DrawerContent>
+              <DrawerHeader>
+                <DrawerTitle>{copy.actionsTitle}</DrawerTitle>
+                <DrawerDescription>{copy.actionsDescription}</DrawerDescription>
+              </DrawerHeader>
 
-        <DrawerFooter>
-          <View style={looks.actions}>
-            <Button
-              label={copy.cancel}
-              onPress={handleDismissPress}
-              variant="outline"
-            />
-            <Button label={copy.save} onPress={handleDismissPress} />
-          </View>
-        </DrawerFooter>
-      </DrawerContent>
-    </Drawer>
+              <DrawerFooter>
+                <View style={looks.actions}>
+                  <Button
+                    entrance="none"
+                    label={copy.cancel}
+                    onPress={handleDismissPress}
+                    variant="outline"
+                  />
+                  <Button
+                    entrance="none"
+                    label={copy.save}
+                    onPress={handleDismissPress}
+                  />
+                </View>
+              </DrawerFooter>
+            </DrawerContent>
+          </Drawer>
+        </SampleCase>
+      </SampleGroup>
+    </SampleBoard>
   )
 }
 
