@@ -12,107 +12,6 @@ import { Calendar } from './calendar'
 import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
-const hairline = 1
-
-const looks = StyleSheet.create({
-  column: {
-    alignSelf: 'stretch',
-    gap: theme.dialogGap,
-    maxWidth: theme.dialogMaxWidth,
-    width: '100%',
-  },
-  fieldRow: {
-    alignItems: 'center',
-    flexDirection: 'row',
-    gap: theme.actionGap,
-  },
-  field: {
-    backgroundColor: theme.background,
-    borderColor: theme.input,
-    borderRadius: theme.radiusMedium,
-    borderWidth: hairline,
-    flexGrow: 1,
-    height: theme.controlHeight,
-    justifyContent: 'center',
-    paddingHorizontal: theme.fieldPaddingHorizontal,
-  },
-  fieldLabel: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-  },
-  placeholderLabel: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-  },
-  timeLabel: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-  },
-  spanRow: {
-    flexDirection: 'row',
-    gap: theme.dialogGap,
-  },
-  spanEdge: {
-    flexGrow: 1,
-    gap: theme.captionGap,
-  },
-  caption: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-    fontWeight: '500',
-  },
-  dayLabel: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-  },
-  presetBlock: {
-    gap: theme.actionGap,
-  },
-  presetRow: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: theme.actionGap,
-  },
-  preset: {
-    alignItems: 'center',
-    borderRadius: theme.radiusMedium,
-    borderWidth: hairline,
-    height: theme.controlHeightSmall,
-    justifyContent: 'center',
-    paddingHorizontal: theme.buttonPaddingSmall,
-  },
-  restingPreset: {
-    backgroundColor: theme.card,
-    borderColor: theme.border,
-  },
-  chosenPreset: {
-    backgroundColor: theme.primary,
-    borderColor: theme.primary,
-  },
-  presetLabel: {
-    fontSize: theme.labelSize,
-    fontWeight: '500',
-  },
-  restingPresetLabel: {
-    color: theme.foreground,
-  },
-  chosenPresetLabel: {
-    color: theme.primaryForeground,
-  },
-  presetCaption: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-  },
-  card: {
-    alignSelf: 'flex-start',
-    backgroundColor: theme.card,
-    borderColor: theme.border,
-    borderRadius: theme.radiusLarge,
-    borderWidth: hairline,
-    padding: theme.dialogPadding,
-  },
-})
-
 interface DateSpan {
   from: Date | null
   to: Date | null
@@ -157,81 +56,65 @@ interface SpanEdgeView {
   dayLabel: string
 }
 
-function readLongDayLabel(day: Date): string {
-  const dayFormatter = new Intl.DateTimeFormat(undefined, {
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric',
-  })
-
-  return dayFormatter.format(day)
+interface TimeLineProps {
+  showsTime: boolean
+  timeLabel: string
 }
 
-function readDayOrEmpty(day: Date | null, emptyLabel: string): string {
-  const isDayMissing = day == null
-
-  if (isDayMissing) {
-    return emptyLabel
-  }
-
-  return readLongDayLabel(day)
+interface OpenMonthProps {
+  isOpen: boolean
+  onDaySelect: (day: Date) => void
+  pickedDay: Date | null
 }
 
-function readChosenPresetLabel(
-  chosenPreset: string | null,
-  emptyPreset: string,
-): string {
-  const isPresetMissing = chosenPreset == null
-
-  if (isPresetMissing) {
-    return emptyPreset
-  }
-
-  return chosenPreset
+interface DateFieldColumnProps {
+  isCalendarOpen: boolean
+  labels: DatePickerLabels
+  onDaySelect: (day: Date) => void
+  onFieldPress: () => void
+  pickedDay: Date | null
+  showsTime: boolean
 }
 
-function readSpanEdges(query: SpanEdgeQuery): readonly SpanEdgeView[] {
-  const span = query.span
-  const isSpanMissing = span == null
-
-  if (isSpanMissing) {
-    return [
-      { caption: query.startCaption, dayLabel: query.emptyDay },
-      { caption: query.endCaption, dayLabel: query.emptyDay },
-    ]
-  }
-
-  const startLabel = readDayOrEmpty(span.from, query.emptyDay)
-  const endLabel = readDayOrEmpty(span.to, query.emptyDay)
-
-  return [
-    { caption: query.startCaption, dayLabel: startLabel },
-    { caption: query.endCaption, dayLabel: endLabel },
-  ]
+interface PresetButtonProps {
+  chosenPreset: string | null
+  dayCount: number
+  label: string
+  onPresetPress: (presetLabel: string, dayCount: number) => void
 }
 
-function pickFieldInk(isDayMissing: boolean): TextStyle {
-  if (isDayMissing) {
-    return looks.placeholderLabel
-  }
-
-  return looks.fieldLabel
+interface PresetListProps {
+  chosenPreset: string | null
+  labels: DatePickerLabels
+  onPresetPress: (presetLabel: string, dayCount: number) => void
 }
 
-function pickPresetPlate(isChosen: boolean): ViewStyle {
-  if (isChosen) {
-    return looks.chosenPreset
-  }
-
-  return looks.restingPreset
+interface PresetSectionProps {
+  chosenPreset: string | null
+  labels: DatePickerLabels
+  onPresetPress: (presetLabel: string, dayCount: number) => void
+  showsPresets: boolean
 }
 
-function pickPresetInk(isChosen: boolean): TextStyle {
-  if (isChosen) {
-    return looks.chosenPresetLabel
-  }
+interface RangeColumnProps {
+  chosenPreset: string | null
+  labels: DatePickerLabels
+  onPresetPress: (presetLabel: string, dayCount: number) => void
+  onSpanSelect: (span: DateSpan) => void
+  pickedSpan: DateSpan | null
+  showsPresets: boolean
+}
 
-  return looks.restingPresetLabel
+interface MonthFrameProps {
+  isCard: boolean
+  onDaySelect: (day: Date) => void
+  pickedDay: Date | null
+}
+
+interface DatePickerProps {
+  labels: DatePickerLabels
+  layout: DatePickerLayout
+  entrance?: EntrancePreset
 }
 
 function showSpanEdge(edge: SpanEdgeView) {
@@ -241,11 +124,6 @@ function showSpanEdge(edge: SpanEdgeView) {
       <Text style={looks.dayLabel}>{edge.dayLabel}</Text>
     </View>
   )
-}
-
-interface TimeLineProps {
-  showsTime: boolean
-  timeLabel: string
 }
 
 function TimeLine({ showsTime, timeLabel }: TimeLineProps) {
@@ -258,12 +136,6 @@ function TimeLine({ showsTime, timeLabel }: TimeLineProps) {
   return <Text style={looks.timeLabel}>{timeLabel}</Text>
 }
 
-interface OpenMonthProps {
-  isOpen: boolean
-  onDaySelect: (day: Date) => void
-  pickedDay: Date | null
-}
-
 function OpenMonth({ isOpen, onDaySelect, pickedDay }: OpenMonthProps) {
   const isClosed = isOpen == false
 
@@ -272,15 +144,6 @@ function OpenMonth({ isOpen, onDaySelect, pickedDay }: OpenMonthProps) {
   }
 
   return <Calendar mode="single" onSelect={onDaySelect} selected={pickedDay} />
-}
-
-interface DateFieldColumnProps {
-  isCalendarOpen: boolean
-  labels: DatePickerLabels
-  onDaySelect: (day: Date) => void
-  onFieldPress: () => void
-  pickedDay: Date | null
-  showsTime: boolean
 }
 
 function DateFieldColumn({
@@ -319,13 +182,6 @@ function DateFieldColumn({
   )
 }
 
-interface PresetButtonProps {
-  chosenPreset: string | null
-  dayCount: number
-  label: string
-  onPresetPress: (presetLabel: string, dayCount: number) => void
-}
-
 function PresetButton({
   chosenPreset,
   dayCount,
@@ -353,12 +209,6 @@ function PresetButton({
   )
 }
 
-interface PresetListProps {
-  chosenPreset: string | null
-  labels: DatePickerLabels
-  onPresetPress: (presetLabel: string, dayCount: number) => void
-}
-
 function PresetList({ chosenPreset, labels, onPresetPress }: PresetListProps) {
   const todayDayCount = 1
   const lastSevenDayCount = 7
@@ -382,13 +232,6 @@ function PresetList({ chosenPreset, labels, onPresetPress }: PresetListProps) {
   }
 
   return <View style={looks.presetRow}>{presets.map(showPreset)}</View>
-}
-
-interface PresetSectionProps {
-  chosenPreset: string | null
-  labels: DatePickerLabels
-  onPresetPress: (presetLabel: string, dayCount: number) => void
-  showsPresets: boolean
 }
 
 function PresetSection({
@@ -424,15 +267,6 @@ function PresetSection({
   )
 }
 
-interface RangeColumnProps {
-  chosenPreset: string | null
-  labels: DatePickerLabels
-  onPresetPress: (presetLabel: string, dayCount: number) => void
-  onSpanSelect: (span: DateSpan) => void
-  pickedSpan: DateSpan | null
-  showsPresets: boolean
-}
-
 function RangeColumn({
   chosenPreset,
   labels,
@@ -465,12 +299,6 @@ function RangeColumn({
   )
 }
 
-interface MonthFrameProps {
-  isCard: boolean
-  onDaySelect: (day: Date) => void
-  pickedDay: Date | null
-}
-
 function MonthFrame({ isCard, onDaySelect, pickedDay }: MonthFrameProps) {
   const month = (
     <Calendar mode="single" onSelect={onDaySelect} selected={pickedDay} />
@@ -483,12 +311,6 @@ function MonthFrame({ isCard, onDaySelect, pickedDay }: MonthFrameProps) {
   }
 
   return <View style={looks.card}>{month}</View>
-}
-
-interface DatePickerProps {
-  labels: DatePickerLabels
-  layout: DatePickerLayout
-  entrance?: EntrancePreset
 }
 
 export function DatePicker({
@@ -609,4 +431,182 @@ export function DatePicker({
         </Entrance>
       )
   }
+}
+
+const hairline = 1
+
+const looks = StyleSheet.create({
+  column: {
+    alignSelf: 'stretch',
+    gap: theme.dialogGap,
+    maxWidth: theme.dialogMaxWidth,
+    width: '100%',
+  },
+  fieldRow: {
+    alignItems: 'center',
+    flexDirection: 'row',
+    gap: theme.actionGap,
+  },
+  field: {
+    backgroundColor: theme.background,
+    borderColor: theme.input,
+    borderRadius: theme.radiusMedium,
+    borderWidth: hairline,
+    flexGrow: 1,
+    height: theme.controlHeight,
+    justifyContent: 'center',
+    paddingHorizontal: theme.fieldPaddingHorizontal,
+  },
+  fieldLabel: {
+    color: theme.foreground,
+    fontSize: theme.labelSize,
+  },
+  placeholderLabel: {
+    color: theme.mutedForeground,
+    fontSize: theme.labelSize,
+  },
+  timeLabel: {
+    color: theme.foreground,
+    fontSize: theme.labelSize,
+  },
+  spanRow: {
+    flexDirection: 'row',
+    gap: theme.dialogGap,
+  },
+  spanEdge: {
+    flexGrow: 1,
+    gap: theme.captionGap,
+  },
+  caption: {
+    color: theme.mutedForeground,
+    fontSize: theme.labelSize,
+    fontWeight: '500',
+  },
+  dayLabel: {
+    color: theme.foreground,
+    fontSize: theme.labelSize,
+  },
+  presetBlock: {
+    gap: theme.actionGap,
+  },
+  presetRow: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: theme.actionGap,
+  },
+  preset: {
+    alignItems: 'center',
+    borderRadius: theme.radiusMedium,
+    borderWidth: hairline,
+    height: theme.controlHeightSmall,
+    justifyContent: 'center',
+    paddingHorizontal: theme.buttonPaddingSmall,
+  },
+  restingPreset: {
+    backgroundColor: theme.card,
+    borderColor: theme.border,
+  },
+  chosenPreset: {
+    backgroundColor: theme.primary,
+    borderColor: theme.primary,
+  },
+  presetLabel: {
+    fontSize: theme.labelSize,
+    fontWeight: '500',
+  },
+  restingPresetLabel: {
+    color: theme.foreground,
+  },
+  chosenPresetLabel: {
+    color: theme.primaryForeground,
+  },
+  presetCaption: {
+    color: theme.mutedForeground,
+    fontSize: theme.labelSize,
+  },
+  card: {
+    alignSelf: 'flex-start',
+    backgroundColor: theme.card,
+    borderColor: theme.border,
+    borderRadius: theme.radiusLarge,
+    borderWidth: hairline,
+    padding: theme.dialogPadding,
+  },
+})
+
+function readLongDayLabel(day: Date): string {
+  const dayFormatter = new Intl.DateTimeFormat(undefined, {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  })
+
+  return dayFormatter.format(day)
+}
+
+function readDayOrEmpty(day: Date | null, emptyLabel: string): string {
+  const isDayMissing = day == null
+
+  if (isDayMissing) {
+    return emptyLabel
+  }
+
+  return readLongDayLabel(day)
+}
+
+function readChosenPresetLabel(
+  chosenPreset: string | null,
+  emptyPreset: string,
+): string {
+  const isPresetMissing = chosenPreset == null
+
+  if (isPresetMissing) {
+    return emptyPreset
+  }
+
+  return chosenPreset
+}
+
+function readSpanEdges(query: SpanEdgeQuery): readonly SpanEdgeView[] {
+  const span = query.span
+  const isSpanMissing = span == null
+
+  if (isSpanMissing) {
+    return [
+      { caption: query.startCaption, dayLabel: query.emptyDay },
+      { caption: query.endCaption, dayLabel: query.emptyDay },
+    ]
+  }
+
+  const startLabel = readDayOrEmpty(span.from, query.emptyDay)
+  const endLabel = readDayOrEmpty(span.to, query.emptyDay)
+
+  return [
+    { caption: query.startCaption, dayLabel: startLabel },
+    { caption: query.endCaption, dayLabel: endLabel },
+  ]
+}
+
+function pickFieldInk(isDayMissing: boolean): TextStyle {
+  if (isDayMissing) {
+    return looks.placeholderLabel
+  }
+
+  return looks.fieldLabel
+}
+
+function pickPresetPlate(isChosen: boolean): ViewStyle {
+  if (isChosen) {
+    return looks.chosenPreset
+  }
+
+  return looks.restingPreset
+}
+
+function pickPresetInk(isChosen: boolean): TextStyle {
+  if (isChosen) {
+    return looks.chosenPresetLabel
+  }
+
+  return looks.restingPresetLabel
 }

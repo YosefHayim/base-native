@@ -12,40 +12,6 @@ export type FileIconTone = 'default' | 'gray' | 'solid'
 
 export type FileIconSize = 's' | 'm' | 'l' | 'xl'
 
-export function readFileIconSide(size: FileIconSize): number {
-  switch (size) {
-    case 's':
-      return 24
-
-    case 'm':
-      return 40
-
-    case 'l':
-      return 48
-
-    case 'xl':
-      return 64
-  }
-}
-
-export function readFileArtwork(
-  kind: string,
-  tone: FileIconTone,
-): string | null {
-  const icon = fileIconArtwork[kind]
-  const isMissing = icon == null
-
-  if (isMissing) {
-    return null
-  }
-
-  return icon[tone]
-}
-
-export function listFileIconKinds(): readonly string[] {
-  return Object.keys(fileIconArtwork)
-}
-
 interface FileIconProps {
   kind: string
   tone?: FileIconTone
@@ -81,6 +47,40 @@ export function FileIcon({
       <SvgXml height={drawnHeight} width={drawnWidth} xml={drawnArtwork} />
     </Entrance>
   )
+}
+
+export function readFileIconSide(size: FileIconSize): number {
+  switch (size) {
+    case 's':
+      return 24
+
+    case 'm':
+      return 40
+
+    case 'l':
+      return 48
+
+    case 'xl':
+      return 64
+  }
+}
+
+export function readFileArtwork(
+  kind: string,
+  tone: FileIconTone,
+): string | null {
+  const icon = fileIconArtwork[kind]
+  const isMissing = icon == null
+
+  if (isMissing) {
+    return null
+  }
+
+  return icon[tone]
+}
+
+export function listFileIconKinds(): readonly string[] {
+  return Object.keys(fileIconArtwork)
 }
 
 const fileIconArtwork: Readonly<Record<string, FileIconTones>> = {

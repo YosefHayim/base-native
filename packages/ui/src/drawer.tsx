@@ -26,8 +26,209 @@ interface DrawerPlacement {
   card: StyleProp<ViewStyle>
 }
 
-// A missing parent is a bug, so the parts throw instead of guessing a flag.
-const sharedDrawer = createContext<DrawerShared | null>(null)
+interface DrawerProps {
+  open?: boolean
+  defaultOpen?: boolean
+  onOpenChange?: (open: boolean) => void
+  direction?: DrawerDirection
+  children: ReactNode
+  entrance?: EntrancePreset
+}
+
+interface DrawerTriggerProps {
+  children: ReactNode
+  style?: StyleProp<ViewStyle>
+}
+
+interface DrawerPortalProps {
+  children: ReactNode
+}
+
+interface DrawerCloseProps {
+  children: ReactNode
+  style?: StyleProp<ViewStyle>
+}
+
+interface DrawerOverlayProps {
+  style?: StyleProp<ViewStyle>
+}
+
+interface DrawerContentProps {
+  children: ReactNode
+  style?: StyleProp<ViewStyle>
+}
+
+interface DrawerHeaderProps {
+  children: ReactNode
+  style?: StyleProp<ViewStyle>
+}
+
+interface DrawerFooterProps {
+  children: ReactNode
+  style?: StyleProp<ViewStyle>
+}
+
+interface DrawerTitleProps {
+  children: ReactNode
+  style?: StyleProp<TextStyle>
+}
+
+interface DrawerDescriptionProps {
+  children: ReactNode
+  style?: StyleProp<TextStyle>
+}
+
+export function Drawer({
+  open,
+  defaultOpen = false,
+  onOpenChange,
+  direction = 'bottom',
+  children,
+  entrance = 'rise',
+}: DrawerProps) {
+  const [storedOpen, setStoredOpen] = useState(defaultOpen)
+  const isOpen = readOpenFlag(open, storedOpen)
+
+  function changeOpen(nextOpen: boolean) {
+    const isUncontrolled = open == null
+
+    if (isUncontrolled) {
+      setStoredOpen(nextOpen)
+    }
+
+    const isMissingChange = onOpenChange == null
+
+    if (isMissingChange) {
+      return
+    }
+
+    onOpenChange(nextOpen)
+  }
+
+  const drawerShared: DrawerShared = {
+    isOpen,
+    direction,
+    changeOpen,
+  }
+
+  return (
+    <Entrance preset={entrance}>
+      <sharedDrawer.Provider value={drawerShared}>
+        {children}
+      </sharedDrawer.Provider>
+    </Entrance>
+  )
+}
+
+export function DrawerTrigger({ children, style }: DrawerTriggerProps) {
+  const drawerShared = useDrawer()
+
+  function handleTriggerPress() {
+    drawerShared.changeOpen(true)
+  }
+
+  return (
+    <Pressable
+      accessibilityRole="button"
+      onPress={handleTriggerPress}
+      style={[looks.pressable, style]}
+    >
+      {children}
+    </Pressable>
+  )
+}
+
+export function DrawerClose({ children, style }: DrawerCloseProps) {
+  const drawerShared = useDrawer()
+
+  function handleClosePress() {
+    drawerShared.changeOpen(false)
+  }
+
+  return (
+    <Pressable
+      accessibilityRole="button"
+      onPress={handleClosePress}
+      style={[looks.pressable, style]}
+    >
+      {children}
+    </Pressable>
+  )
+}
+
+export function DrawerOverlay({ style }: DrawerOverlayProps) {
+  const drawerShared = useDrawer()
+
+  function handleOverlayPress() {
+    drawerShared.changeOpen(false)
+  }
+
+  return (
+    <Pressable
+      accessibilityRole="button"
+      onPress={handleOverlayPress}
+      style={[looks.overlay, style]}
+    />
+  )
+}
+
+function DrawerHandle() {
+  const drawerShared = useDrawer()
+  const isNotBottom = drawerShared.direction != 'bottom'
+
+  if (isNotBottom) {
+    return null
+  }
+
+  return <View style={looks.handle} />
+}
+
+export function DrawerContent({ children, style }: DrawerContentProps) {
+  const drawerShared = useDrawer()
+  const placement = pickDrawerPlacement(drawerShared.direction)
+
+  function handleRequestClose() {
+    drawerShared.changeOpen(false)
+  }
+
+  return (
+    <Modal
+      animationType="fade"
+      onRequestClose={handleRequestClose}
+      transparent
+      visible={drawerShared.isOpen}
+    >
+      <View style={placement.frame}>
+        <DrawerOverlay />
+
+        <View style={[looks.card, placement.card, style]}>
+          <DrawerHandle />
+          {children}
+        </View>
+      </View>
+    </Modal>
+  )
+}
+
+export function DrawerHeader({ children, style }: DrawerHeaderProps) {
+  return <View style={[looks.column, style]}>{children}</View>
+}
+
+export function DrawerFooter({ children, style }: DrawerFooterProps) {
+  return <View style={[looks.column, style]}>{children}</View>
+}
+
+export function DrawerTitle({ children, style }: DrawerTitleProps) {
+  return (
+    <Text accessibilityRole="header" style={[looks.title, style]}>
+      {children}
+    </Text>
+  )
+}
+
+export function DrawerDescription({ children, style }: DrawerDescriptionProps) {
+  return <Text style={[looks.description, style]}>{children}</Text>
+}
 
 const drawerEdgeMaxHeight = '80%'
 const drawerSideWidth = '75%'
@@ -157,210 +358,9 @@ function pickDrawerPlacement(direction: DrawerDirection): DrawerPlacement {
   }
 }
 
-interface DrawerProps {
-  open?: boolean
-  defaultOpen?: boolean
-  onOpenChange?: (open: boolean) => void
-  direction?: DrawerDirection
-  children: ReactNode
-  entrance?: EntrancePreset
-}
-
-export function Drawer({
-  open,
-  defaultOpen = false,
-  onOpenChange,
-  direction = 'bottom',
-  children,
-  entrance = 'rise',
-}: DrawerProps) {
-  const [storedOpen, setStoredOpen] = useState(defaultOpen)
-  const isOpen = readOpenFlag(open, storedOpen)
-
-  function changeOpen(nextOpen: boolean) {
-    const isUncontrolled = open == null
-
-    if (isUncontrolled) {
-      setStoredOpen(nextOpen)
-    }
-
-    const isMissingChange = onOpenChange == null
-
-    if (isMissingChange) {
-      return
-    }
-
-    onOpenChange(nextOpen)
-  }
-
-  const drawerShared: DrawerShared = {
-    isOpen,
-    direction,
-    changeOpen,
-  }
-
-  return (
-    <Entrance preset={entrance}>
-      <sharedDrawer.Provider value={drawerShared}>
-        {children}
-      </sharedDrawer.Provider>
-    </Entrance>
-  )
-}
-
-interface DrawerTriggerProps {
-  children: ReactNode
-  style?: StyleProp<ViewStyle>
-}
-
-export function DrawerTrigger({ children, style }: DrawerTriggerProps) {
-  const drawerShared = useDrawer()
-
-  function handleTriggerPress() {
-    drawerShared.changeOpen(true)
-  }
-
-  return (
-    <Pressable
-      accessibilityRole="button"
-      onPress={handleTriggerPress}
-      style={[looks.pressable, style]}
-    >
-      {children}
-    </Pressable>
-  )
-}
-
-interface DrawerPortalProps {
-  children: ReactNode
-}
-
 export function DrawerPortal({ children }: DrawerPortalProps) {
   return children
 }
 
-interface DrawerCloseProps {
-  children: ReactNode
-  style?: StyleProp<ViewStyle>
-}
-
-export function DrawerClose({ children, style }: DrawerCloseProps) {
-  const drawerShared = useDrawer()
-
-  function handleClosePress() {
-    drawerShared.changeOpen(false)
-  }
-
-  return (
-    <Pressable
-      accessibilityRole="button"
-      onPress={handleClosePress}
-      style={[looks.pressable, style]}
-    >
-      {children}
-    </Pressable>
-  )
-}
-
-interface DrawerOverlayProps {
-  style?: StyleProp<ViewStyle>
-}
-
-export function DrawerOverlay({ style }: DrawerOverlayProps) {
-  const drawerShared = useDrawer()
-
-  function handleOverlayPress() {
-    drawerShared.changeOpen(false)
-  }
-
-  return (
-    <Pressable
-      accessibilityRole="button"
-      onPress={handleOverlayPress}
-      style={[looks.overlay, style]}
-    />
-  )
-}
-
-function DrawerHandle() {
-  const drawerShared = useDrawer()
-  const isNotBottom = drawerShared.direction != 'bottom'
-
-  if (isNotBottom) {
-    return null
-  }
-
-  return <View style={looks.handle} />
-}
-
-interface DrawerContentProps {
-  children: ReactNode
-  style?: StyleProp<ViewStyle>
-}
-
-export function DrawerContent({ children, style }: DrawerContentProps) {
-  const drawerShared = useDrawer()
-  const placement = pickDrawerPlacement(drawerShared.direction)
-
-  function handleRequestClose() {
-    drawerShared.changeOpen(false)
-  }
-
-  return (
-    <Modal
-      animationType="fade"
-      onRequestClose={handleRequestClose}
-      transparent
-      visible={drawerShared.isOpen}
-    >
-      <View style={placement.frame}>
-        <DrawerOverlay />
-
-        <View style={[looks.card, placement.card, style]}>
-          <DrawerHandle />
-          {children}
-        </View>
-      </View>
-    </Modal>
-  )
-}
-
-interface DrawerHeaderProps {
-  children: ReactNode
-  style?: StyleProp<ViewStyle>
-}
-
-export function DrawerHeader({ children, style }: DrawerHeaderProps) {
-  return <View style={[looks.column, style]}>{children}</View>
-}
-
-interface DrawerFooterProps {
-  children: ReactNode
-  style?: StyleProp<ViewStyle>
-}
-
-export function DrawerFooter({ children, style }: DrawerFooterProps) {
-  return <View style={[looks.column, style]}>{children}</View>
-}
-
-interface DrawerTitleProps {
-  children: ReactNode
-  style?: StyleProp<TextStyle>
-}
-
-export function DrawerTitle({ children, style }: DrawerTitleProps) {
-  return (
-    <Text accessibilityRole="header" style={[looks.title, style]}>
-      {children}
-    </Text>
-  )
-}
-
-interface DrawerDescriptionProps {
-  children: ReactNode
-  style?: StyleProp<TextStyle>
-}
-
-export function DrawerDescription({ children, style }: DrawerDescriptionProps) {
-  return <Text style={[looks.description, style]}>{children}</Text>
-}
+// A missing parent is a bug, so the parts throw instead of guessing a flag.
+const sharedDrawer = createContext<DrawerShared | null>(null)

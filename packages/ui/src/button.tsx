@@ -3,8 +3,6 @@ import { Pressable, StyleSheet, Text } from 'react-native'
 import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
-const ICON_PADDING = 0
-
 export type ButtonVariant =
   | 'primary'
   | 'destructive'
@@ -35,6 +33,88 @@ interface ButtonProps {
 interface ButtonFaceProps {
   pressed: boolean
 }
+
+export function Button({
+  label,
+  onPress,
+  variant = 'primary',
+  size = 'medium',
+  isDisabled = false,
+  entrance = 'rise',
+}: ButtonProps) {
+  const chosenSize = pickButtonSize(size)
+  const chosenLook = pickButtonLook(variant)
+
+  function handlePress() {
+    const isPressBlocked = isDisabled
+
+    if (isPressBlocked) {
+      return
+    }
+
+    const isMissingPress = onPress == null
+
+    if (isMissingPress) {
+      return
+    }
+
+    onPress()
+  }
+
+  function pickPressedLook({ pressed }: ButtonFaceProps) {
+    const isPressBlocked = isDisabled
+
+    if (isPressBlocked) {
+      return [looks.plate, chosenSize, chosenLook.plate, looks.disabled]
+    }
+
+    const isPressed = pressed
+
+    if (isPressed) {
+      return [looks.plate, chosenSize, chosenLook.plate, chosenLook.pressed]
+    }
+
+    return [looks.plate, chosenSize, chosenLook.plate]
+  }
+
+  function pickLabelLook({ pressed }: ButtonFaceProps) {
+    const isLinkPressed = pressed
+
+    if (isLinkPressed == false) {
+      return [looks.label, chosenLook.label]
+    }
+
+    const isLink = variant == 'link'
+
+    if (isLink == false) {
+      return [looks.label, chosenLook.label]
+    }
+
+    return [looks.label, chosenLook.label, looks.linkLabelPressed]
+  }
+
+  function renderButtonFace({ pressed }: ButtonFaceProps) {
+    const labelLook = pickLabelLook({ pressed })
+
+    return <Text style={labelLook}>{label}</Text>
+  }
+
+  return (
+    <Entrance preset={entrance}>
+      <Pressable
+        accessibilityRole="button"
+        accessibilityState={{ disabled: isDisabled }}
+        disabled={isDisabled}
+        onPress={handlePress}
+        style={pickPressedLook}
+      >
+        {renderButtonFace}
+      </Pressable>
+    </Entrance>
+  )
+}
+
+const ICON_PADDING = 0
 
 const looks = StyleSheet.create({
   plate: {
@@ -218,84 +298,4 @@ function pickButtonLook(variant: ButtonVariant) {
         label: looks.primaryLabel,
       }
   }
-}
-
-export function Button({
-  label,
-  onPress,
-  variant = 'primary',
-  size = 'medium',
-  isDisabled = false,
-  entrance = 'rise',
-}: ButtonProps) {
-  const chosenSize = pickButtonSize(size)
-  const chosenLook = pickButtonLook(variant)
-
-  function handlePress() {
-    const isPressBlocked = isDisabled
-
-    if (isPressBlocked) {
-      return
-    }
-
-    const isMissingPress = onPress == null
-
-    if (isMissingPress) {
-      return
-    }
-
-    onPress()
-  }
-
-  function pickPressedLook({ pressed }: ButtonFaceProps) {
-    const isPressBlocked = isDisabled
-
-    if (isPressBlocked) {
-      return [looks.plate, chosenSize, chosenLook.plate, looks.disabled]
-    }
-
-    const isPressed = pressed
-
-    if (isPressed) {
-      return [looks.plate, chosenSize, chosenLook.plate, chosenLook.pressed]
-    }
-
-    return [looks.plate, chosenSize, chosenLook.plate]
-  }
-
-  function pickLabelLook({ pressed }: ButtonFaceProps) {
-    const isLinkPressed = pressed
-
-    if (isLinkPressed == false) {
-      return [looks.label, chosenLook.label]
-    }
-
-    const isLink = variant == 'link'
-
-    if (isLink == false) {
-      return [looks.label, chosenLook.label]
-    }
-
-    return [looks.label, chosenLook.label, looks.linkLabelPressed]
-  }
-
-  function renderButtonFace({ pressed }: ButtonFaceProps) {
-    const labelLook = pickLabelLook({ pressed })
-
-    return <Text style={labelLook}>{label}</Text>
-  }
-
-  return (
-    <Entrance preset={entrance}>
-      <Pressable
-        accessibilityRole="button"
-        accessibilityState={{ disabled: isDisabled }}
-        disabled={isDisabled}
-        onPress={handlePress}
-        style={pickPressedLook}
-      >
-        {renderButtonFace}
-      </Pressable>
-    </Entrance>
-  )
 }

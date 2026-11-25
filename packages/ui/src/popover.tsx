@@ -23,7 +23,409 @@ import {
 import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
-const ENTRANCE_MILLISECONDS = 200
+type PopoverSide = 'top' | 'right' | 'bottom' | 'left'
+
+type PopoverAlign = 'center' | 'start' | 'end'
+
+interface PopoverAnchorRect {
+  x: number
+  y: number
+  width: number
+  height: number
+}
+
+interface PopoverOrigin {
+  top: number
+  left: number
+}
+
+interface PopoverCrossAxis {
+  align: PopoverAlign
+  anchorSize: number
+  anchorStart: number
+  cardSize: number
+}
+
+interface PopoverShared {
+  isOpen: boolean
+  changeOpen: (nextOpen: boolean) => void
+  anchorRect: PopoverAnchorRect | null
+  storeTriggerRect: (nextRect: PopoverAnchorRect) => void
+  storeAnchorRect: (nextRect: PopoverAnchorRect) => void
+}
+
+type WindowMeasure = (
+  x: number,
+  y: number,
+  width: number,
+  height: number,
+) => void
+
+interface PopoverProps {
+  open?: boolean
+  defaultOpen?: boolean
+  onOpenChange?: (open: boolean) => void
+  children: ReactNode
+  style?: StyleProp<ViewStyle>
+  entrance?: EntrancePreset
+}
+
+interface PopoverTriggerProps {
+  children: ReactNode
+  style?: StyleProp<ViewStyle>
+}
+
+interface PopoverAnchorProps {
+  children: ReactNode
+  style?: StyleProp<ViewStyle>
+}
+
+interface PopoverShellProps {
+  children: ReactNode
+  onDismiss: () => void
+  cardStyle: StyleProp<ViewStyle>
+  onCardLayout: (layoutEvent: LayoutChangeEvent) => void
+  isCentered: boolean
+}
+
+interface PopoverContentProps {
+  children: ReactNode
+  align?: PopoverAlign
+  side?: PopoverSide
+  sideOffset?: number
+  style?: StyleProp<ViewStyle>
+}
+
+interface PopoverHeaderProps {
+  children: ReactNode
+  style?: StyleProp<ViewStyle>
+}
+
+interface PopoverTitleProps {
+  children: ReactNode
+  style?: StyleProp<TextStyle>
+}
+
+interface PopoverDescriptionProps {
+  children: ReactNode
+  style?: StyleProp<TextStyle>
+}
+
+export function Popover({
+  open,
+  defaultOpen = false,
+  onOpenChange,
+  children,
+  style,
+  entrance = 'rise',
+}: PopoverProps) {
+  const [storedOpen, setStoredOpen] = useState(defaultOpen)
+  const [measuredRect, setMeasuredRect] = useState<PopoverAnchorRect | null>(
+    null,
+  )
+  // The anchor wins, so a later trigger layout does not replace it.
+  const isAnchorPlacedRef = useRef(false)
+  const isOpen = readOpenFlag(open, storedOpen)
+
+  function storeTriggerRect(nextRect: PopoverAnchorRect) {
+    const hasAnchorAlready = isAnchorPlacedRef.current
+
+    if (hasAnchorAlready) {
+      return
+    }
+
+    setMeasuredRect(nextRect)
+  }
+
+  function storeAnchorRect(nextRect: PopoverAnchorRect) {
+    isAnchorPlacedRef.current = true
+    setMeasuredRect(nextRect)
+  }
+
+  function changeOpen(nextOpen: boolean) {
+    const isUncontrolled = open == null
+
+    if (isUncontrolled) {
+      setStoredOpen(nextOpen)
+    }
+
+    const isMissingChange = onOpenChange == null
+
+    if (isMissingChange) {
+      return
+    }
+
+    onOpenChange(nextOpen)
+  }
+
+  const shared: PopoverShared = {
+    isOpen,
+    changeOpen,
+    anchorRect: measuredRect,
+    storeTriggerRect,
+    storeAnchorRect,
+  }
+
+  return (
+    <Entrance preset={entrance}>
+      <PopoverSlot.Provider value={shared}>
+        <View style={[looks.root, style]}>{children}</View>
+      </PopoverSlot.Provider>
+    </Entrance>
+  )
+}
+
+export function PopoverTrigger({ children, style }: PopoverTriggerProps) {
+  const shared = usePopoverShared()
+  const triggerHost = useRef<ViewInstance | null>(null)
+
+  function storeTriggerWindow(
+    x: number,
+    y: number,
+    width: number,
+    height: number,
+  ) {
+    shared.storeTriggerRect({ height, width, x, y })
+  }
+
+  function measureTrigger() {
+    measureHost(triggerHost.current, storeTriggerWindow)
+  }
+
+  function handleTriggerPress() {
+    const nextOpen = shared.isOpen == false
+
+    shared.changeOpen(nextOpen)
+  }
+
+  return (
+    <Pressable
+      ref={triggerHost}
+      accessibilityRole="button"
+      accessibilityState={{ expanded: shared.isOpen }}
+      aria-expanded={shared.isOpen}
+      collapsable={false}
+      onLayout={measureTrigger}
+      onPress={handleTriggerPress}
+      style={[looks.trigger, style]}
+    >
+      {children}
+    </Pressable>
+  )
+}
+
+export function PopoverAnchor({ children, style }: PopoverAnchorProps) {
+  const shared = usePopoverShared()
+  const anchorHost = useRef<ViewInstance | null>(null)
+
+  function storeAnchorWindow(
+    x: number,
+    y: number,
+    width: number,
+    height: number,
+  ) {
+    shared.storeAnchorRect({ height, width, x, y })
+  }
+
+  function measureAnchor() {
+    measureHost(anchorHost.current, storeAnchorWindow)
+  }
+
+  const isStyleMissing = style == null
+
+  if (isStyleMissing) {
+    return (
+      <View collapsable={false} onLayout={measureAnchor} ref={anchorHost}>
+        {children}
+      </View>
+    )
+  }
+
+  return (
+    <View
+      collapsable={false}
+      onLayout={measureAnchor}
+      ref={anchorHost}
+      style={style}
+    >
+      {children}
+    </View>
+  )
+}
+
+function PopoverShell({
+  children,
+  onDismiss,
+  cardStyle,
+  onCardLayout,
+  isCentered,
+}: PopoverShellProps) {
+  const [opacity] = useState(createHiddenOpacity)
+  const [slide] = useState(createEntranceSlide)
+
+  useEffect(
+    function fadeCardIn() {
+      playEntrance(opacity, slide)
+    },
+    [opacity, slide],
+  )
+
+  const frameLook = pickFrameLook(isCentered)
+  const entranceLook = { opacity, transform: [{ translateY: slide }] }
+
+  return (
+    <Modal animationType="none" onRequestClose={onDismiss} transparent visible>
+      <View style={frameLook}>
+        <Pressable onPress={onDismiss} style={looks.backdrop} />
+
+        <Animated.View
+          accessibilityViewIsModal
+          onLayout={onCardLayout}
+          onStartShouldSetResponder={claimCardPress}
+          style={[cardStyle, entranceLook]}
+        >
+          {children}
+        </Animated.View>
+      </View>
+    </Modal>
+  )
+}
+
+export function PopoverContent({
+  children,
+  align = 'center',
+  side = 'bottom',
+  sideOffset = defaultSideOffset,
+  style,
+}: PopoverContentProps) {
+  const shared = usePopoverShared()
+  const [cardHeight, setCardHeight] = useState<number | null>(null)
+
+  function storeCardHeight(layoutEvent: LayoutChangeEvent) {
+    const nextHeight = layoutEvent.nativeEvent.layout.height
+
+    const isSameHeight = nextHeight == cardHeight
+
+    if (isSameHeight) {
+      return
+    }
+
+    setCardHeight(nextHeight)
+  }
+
+  function closePopover() {
+    shared.changeOpen(false)
+  }
+
+  const isClosed = shared.isOpen == false
+
+  if (isClosed) {
+    return null
+  }
+
+  const anchorRect = shared.anchorRect
+
+  const isAnchorMissing = anchorRect == null
+
+  if (isAnchorMissing) {
+    return (
+      <PopoverShell
+        cardStyle={[looks.card, style]}
+        isCentered
+        onCardLayout={storeCardHeight}
+        onDismiss={closePopover}
+      >
+        {children}
+      </PopoverShell>
+    )
+  }
+
+  const placedHeight = readCardHeight(cardHeight)
+
+  const origin = pickPopoverOrigin(
+    anchorRect,
+    side,
+    align,
+    sideOffset,
+    POPOVER_CARD_WIDTH,
+    placedHeight,
+  )
+
+  const placeLook = createPlaceLook(origin)
+
+  return (
+    <PopoverShell
+      cardStyle={[looks.card, placeLook, style]}
+      isCentered={false}
+      onCardLayout={storeCardHeight}
+      onDismiss={closePopover}
+    >
+      {children}
+    </PopoverShell>
+  )
+}
+
+export function PopoverHeader({ children, style }: PopoverHeaderProps) {
+  return <View style={[looks.header, style]}>{children}</View>
+}
+
+export function PopoverTitle({ children, style }: PopoverTitleProps) {
+  return <Text style={[looks.title, style]}>{children}</Text>
+}
+
+export function PopoverDescription({
+  children,
+  style,
+}: PopoverDescriptionProps) {
+  return <Text style={[looks.description, style]}>{children}</Text>
+}
+
+const POPOVER_CARD_WIDTH = 288
+
+const popoverBorderWidth = 1
+
+const looks = StyleSheet.create({
+  root: {
+    alignItems: 'flex-start',
+    alignSelf: 'flex-start',
+  },
+  trigger: {
+    alignSelf: 'flex-start',
+  },
+  backdrop: {
+    ...StyleSheet.absoluteFill,
+    backgroundColor: theme.transparent,
+  },
+  fill: {
+    flex: 1,
+  },
+  centerFill: {
+    alignItems: 'center',
+    flex: 1,
+    justifyContent: 'center',
+  },
+  card: {
+    backgroundColor: theme.background,
+    borderColor: theme.border,
+    borderRadius: theme.radiusMedium,
+    borderWidth: popoverBorderWidth,
+    padding: theme.dialogPadding,
+    width: POPOVER_CARD_WIDTH,
+  },
+  header: {
+    flexDirection: 'column',
+    gap: theme.captionGap,
+  },
+  title: {
+    color: theme.foreground,
+    fontSize: theme.labelSize,
+    fontWeight: '500',
+  },
+  description: {
+    color: theme.mutedForeground,
+    fontSize: theme.labelSize,
+  },
+})
 
 function createHiddenOpacity() {
   return new Animated.Value(0)
@@ -49,29 +451,6 @@ function playEntrance(opacity: Animated.Value, slide: Animated.Value) {
   })
 
   Animated.parallel([fade, rise]).start()
-}
-
-type PopoverSide = 'top' | 'right' | 'bottom' | 'left'
-
-type PopoverAlign = 'center' | 'start' | 'end'
-
-interface PopoverAnchorRect {
-  x: number
-  y: number
-  width: number
-  height: number
-}
-
-interface PopoverOrigin {
-  top: number
-  left: number
-}
-
-interface PopoverCrossAxis {
-  align: PopoverAlign
-  anchorSize: number
-  anchorStart: number
-  cardSize: number
 }
 
 function pickCrossStart(crossAxis: PopoverCrossAxis): number {
@@ -161,70 +540,6 @@ export function pickPopoverOrigin(
   }
 }
 
-const POPOVER_CARD_WIDTH = 288
-
-const popoverBorderWidth = 1
-
-const looks = StyleSheet.create({
-  root: {
-    alignItems: 'flex-start',
-    alignSelf: 'flex-start',
-  },
-  trigger: {
-    alignSelf: 'flex-start',
-  },
-  backdrop: {
-    ...StyleSheet.absoluteFill,
-    backgroundColor: theme.transparent,
-  },
-  fill: {
-    flex: 1,
-  },
-  centerFill: {
-    alignItems: 'center',
-    flex: 1,
-    justifyContent: 'center',
-  },
-  card: {
-    backgroundColor: theme.background,
-    borderColor: theme.border,
-    borderRadius: theme.radiusMedium,
-    borderWidth: popoverBorderWidth,
-    padding: theme.dialogPadding,
-    width: POPOVER_CARD_WIDTH,
-  },
-  header: {
-    flexDirection: 'column',
-    gap: theme.captionGap,
-  },
-  title: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-    fontWeight: '500',
-  },
-  description: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-  },
-})
-
-interface PopoverShared {
-  isOpen: boolean
-  changeOpen: (nextOpen: boolean) => void
-  anchorRect: PopoverAnchorRect | null
-  storeTriggerRect: (nextRect: PopoverAnchorRect) => void
-  storeAnchorRect: (nextRect: PopoverAnchorRect) => void
-}
-
-type WindowMeasure = (
-  x: number,
-  y: number,
-  width: number,
-  height: number,
-) => void
-
-const PopoverSlot = createContext<PopoverShared | null>(null)
-
 function readOpenFlag(passedOpen: boolean | undefined, storedOpen: boolean) {
   const isControlled = passedOpen != null
 
@@ -294,323 +609,8 @@ function createPlaceLook(origin: PopoverOrigin) {
   return placeLook.place
 }
 
-interface PopoverProps {
-  open?: boolean
-  defaultOpen?: boolean
-  onOpenChange?: (open: boolean) => void
-  children: ReactNode
-  style?: StyleProp<ViewStyle>
-  entrance?: EntrancePreset
-}
+const ENTRANCE_MILLISECONDS = 200
 
-export function Popover({
-  open,
-  defaultOpen = false,
-  onOpenChange,
-  children,
-  style,
-  entrance = 'rise',
-}: PopoverProps) {
-  const [storedOpen, setStoredOpen] = useState(defaultOpen)
-  const [measuredRect, setMeasuredRect] = useState<PopoverAnchorRect | null>(
-    null,
-  )
-  // The anchor wins, so a later trigger layout does not replace it.
-  const isAnchorPlacedRef = useRef(false)
-  const isOpen = readOpenFlag(open, storedOpen)
-
-  function storeTriggerRect(nextRect: PopoverAnchorRect) {
-    const hasAnchorAlready = isAnchorPlacedRef.current
-
-    if (hasAnchorAlready) {
-      return
-    }
-
-    setMeasuredRect(nextRect)
-  }
-
-  function storeAnchorRect(nextRect: PopoverAnchorRect) {
-    isAnchorPlacedRef.current = true
-    setMeasuredRect(nextRect)
-  }
-
-  function changeOpen(nextOpen: boolean) {
-    const isUncontrolled = open == null
-
-    if (isUncontrolled) {
-      setStoredOpen(nextOpen)
-    }
-
-    const isMissingChange = onOpenChange == null
-
-    if (isMissingChange) {
-      return
-    }
-
-    onOpenChange(nextOpen)
-  }
-
-  const shared: PopoverShared = {
-    isOpen,
-    changeOpen,
-    anchorRect: measuredRect,
-    storeTriggerRect,
-    storeAnchorRect,
-  }
-
-  return (
-    <Entrance preset={entrance}>
-      <PopoverSlot.Provider value={shared}>
-        <View style={[looks.root, style]}>{children}</View>
-      </PopoverSlot.Provider>
-    </Entrance>
-  )
-}
-
-interface PopoverTriggerProps {
-  children: ReactNode
-  style?: StyleProp<ViewStyle>
-}
-
-export function PopoverTrigger({ children, style }: PopoverTriggerProps) {
-  const shared = usePopoverShared()
-  const triggerHost = useRef<ViewInstance | null>(null)
-
-  function storeTriggerWindow(
-    x: number,
-    y: number,
-    width: number,
-    height: number,
-  ) {
-    shared.storeTriggerRect({ height, width, x, y })
-  }
-
-  function measureTrigger() {
-    measureHost(triggerHost.current, storeTriggerWindow)
-  }
-
-  function handleTriggerPress() {
-    const nextOpen = shared.isOpen == false
-
-    shared.changeOpen(nextOpen)
-  }
-
-  return (
-    <Pressable
-      ref={triggerHost}
-      accessibilityRole="button"
-      accessibilityState={{ expanded: shared.isOpen }}
-      aria-expanded={shared.isOpen}
-      collapsable={false}
-      onLayout={measureTrigger}
-      onPress={handleTriggerPress}
-      style={[looks.trigger, style]}
-    >
-      {children}
-    </Pressable>
-  )
-}
-
-interface PopoverAnchorProps {
-  children: ReactNode
-  style?: StyleProp<ViewStyle>
-}
-
-export function PopoverAnchor({ children, style }: PopoverAnchorProps) {
-  const shared = usePopoverShared()
-  const anchorHost = useRef<ViewInstance | null>(null)
-
-  function storeAnchorWindow(
-    x: number,
-    y: number,
-    width: number,
-    height: number,
-  ) {
-    shared.storeAnchorRect({ height, width, x, y })
-  }
-
-  function measureAnchor() {
-    measureHost(anchorHost.current, storeAnchorWindow)
-  }
-
-  const isStyleMissing = style == null
-
-  if (isStyleMissing) {
-    return (
-      <View collapsable={false} onLayout={measureAnchor} ref={anchorHost}>
-        {children}
-      </View>
-    )
-  }
-
-  return (
-    <View
-      collapsable={false}
-      onLayout={measureAnchor}
-      ref={anchorHost}
-      style={style}
-    >
-      {children}
-    </View>
-  )
-}
-
-interface PopoverShellProps {
-  children: ReactNode
-  onDismiss: () => void
-  cardStyle: StyleProp<ViewStyle>
-  onCardLayout: (layoutEvent: LayoutChangeEvent) => void
-  isCentered: boolean
-}
-
-function PopoverShell({
-  children,
-  onDismiss,
-  cardStyle,
-  onCardLayout,
-  isCentered,
-}: PopoverShellProps) {
-  const [opacity] = useState(createHiddenOpacity)
-  const [slide] = useState(createEntranceSlide)
-
-  useEffect(
-    function fadeCardIn() {
-      playEntrance(opacity, slide)
-    },
-    [opacity, slide],
-  )
-
-  const frameLook = pickFrameLook(isCentered)
-  const entranceLook = { opacity, transform: [{ translateY: slide }] }
-
-  return (
-    <Modal animationType="none" onRequestClose={onDismiss} transparent visible>
-      <View style={frameLook}>
-        <Pressable onPress={onDismiss} style={looks.backdrop} />
-
-        <Animated.View
-          accessibilityViewIsModal
-          onLayout={onCardLayout}
-          onStartShouldSetResponder={claimCardPress}
-          style={[cardStyle, entranceLook]}
-        >
-          {children}
-        </Animated.View>
-      </View>
-    </Modal>
-  )
-}
-
-interface PopoverContentProps {
-  children: ReactNode
-  align?: PopoverAlign
-  side?: PopoverSide
-  sideOffset?: number
-  style?: StyleProp<ViewStyle>
-}
+const PopoverSlot = createContext<PopoverShared | null>(null)
 
 const defaultSideOffset = 4
-
-export function PopoverContent({
-  children,
-  align = 'center',
-  side = 'bottom',
-  sideOffset = defaultSideOffset,
-  style,
-}: PopoverContentProps) {
-  const shared = usePopoverShared()
-  const [cardHeight, setCardHeight] = useState<number | null>(null)
-
-  function storeCardHeight(layoutEvent: LayoutChangeEvent) {
-    const nextHeight = layoutEvent.nativeEvent.layout.height
-
-    const isSameHeight = nextHeight == cardHeight
-
-    if (isSameHeight) {
-      return
-    }
-
-    setCardHeight(nextHeight)
-  }
-
-  function closePopover() {
-    shared.changeOpen(false)
-  }
-
-  const isClosed = shared.isOpen == false
-
-  if (isClosed) {
-    return null
-  }
-
-  const anchorRect = shared.anchorRect
-
-  const isAnchorMissing = anchorRect == null
-
-  if (isAnchorMissing) {
-    return (
-      <PopoverShell
-        cardStyle={[looks.card, style]}
-        isCentered
-        onCardLayout={storeCardHeight}
-        onDismiss={closePopover}
-      >
-        {children}
-      </PopoverShell>
-    )
-  }
-
-  const placedHeight = readCardHeight(cardHeight)
-
-  const origin = pickPopoverOrigin(
-    anchorRect,
-    side,
-    align,
-    sideOffset,
-    POPOVER_CARD_WIDTH,
-    placedHeight,
-  )
-
-  const placeLook = createPlaceLook(origin)
-
-  return (
-    <PopoverShell
-      cardStyle={[looks.card, placeLook, style]}
-      isCentered={false}
-      onCardLayout={storeCardHeight}
-      onDismiss={closePopover}
-    >
-      {children}
-    </PopoverShell>
-  )
-}
-
-interface PopoverHeaderProps {
-  children: ReactNode
-  style?: StyleProp<ViewStyle>
-}
-
-export function PopoverHeader({ children, style }: PopoverHeaderProps) {
-  return <View style={[looks.header, style]}>{children}</View>
-}
-
-interface PopoverTitleProps {
-  children: ReactNode
-  style?: StyleProp<TextStyle>
-}
-
-export function PopoverTitle({ children, style }: PopoverTitleProps) {
-  return <Text style={[looks.title, style]}>{children}</Text>
-}
-
-interface PopoverDescriptionProps {
-  children: ReactNode
-  style?: StyleProp<TextStyle>
-}
-
-export function PopoverDescription({
-  children,
-  style,
-}: PopoverDescriptionProps) {
-  return <Text style={[looks.description, style]}>{children}</Text>
-}

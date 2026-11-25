@@ -6,37 +6,6 @@ import { Entrance, type EntrancePreset } from './entrance'
 import { TextField } from './text-field'
 import { theme } from './theme'
 
-const formMaxWidth = 384
-
-const looks = StyleSheet.create({
-  page: {
-    alignSelf: 'center',
-    gap: theme.dialogGap,
-    maxWidth: formMaxWidth,
-    width: '100%',
-  },
-  heading: {
-    gap: theme.actionGap,
-    width: '100%',
-  },
-  title: {
-    color: theme.foreground,
-    fontSize: theme.pageTitleSize,
-    fontWeight: '600',
-    textAlign: 'center',
-  },
-  description: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-    textAlign: 'center',
-  },
-  note: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-    textAlign: 'center',
-  },
-})
-
 export type ForgotPasswordStep =
   | 'askEmail'
   | 'checkInbox'
@@ -273,3 +242,34 @@ export function ForgotPassword({
       )
   }
 }
+
+const formMaxWidth = 384
+
+const looks = StyleSheet.create({
+  page: {
+    alignSelf: 'center',
+    gap: theme.dialogGap,
+    maxWidth: formMaxWidth,
+    width: '100%',
+  },
+  heading: {
+    gap: theme.actionGap,
+    width: '100%',
+  },
+  title: {
+    color: theme.foreground,
+    fontSize: theme.pageTitleSize,
+    fontWeight: '600',
+    textAlign: 'center',
+  },
+  description: {
+    color: theme.mutedForeground,
+    fontSize: theme.labelSize,
+    textAlign: 'center',
+  },
+  note: {
+    color: theme.foreground,
+    fontSize: theme.labelSize,
+    textAlign: 'center',
+  },
+})

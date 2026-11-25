@@ -10,8 +10,6 @@ import {
 import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
-const RULE_THICKNESS = 1
-
 export type ButtonGroupOrientation = 'horizontal' | 'vertical'
 
 interface ButtonGroupProps {
@@ -35,41 +33,6 @@ interface ButtonGroupSeparatorProps {
   style?: StyleProp<ViewStyle>
 }
 
-const looks = StyleSheet.create({
-  groupHorizontal: {
-    flexDirection: 'row',
-    alignItems: 'stretch',
-  },
-  groupVertical: {
-    flexDirection: 'column',
-    alignItems: 'stretch',
-  },
-  row: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    borderWidth: RULE_THICKNESS,
-    borderColor: theme.border,
-    backgroundColor: theme.secondary,
-    paddingHorizontal: theme.buttonPaddingHorizontal,
-    borderRadius: theme.radiusMedium,
-  },
-  label: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-    fontWeight: '500',
-  },
-  separator: {
-    alignSelf: 'stretch',
-    backgroundColor: theme.input,
-  },
-  separatorVertical: {
-    width: RULE_THICKNESS,
-  },
-  separatorHorizontal: {
-    height: RULE_THICKNESS,
-  },
-})
-
 type ButtonGroupDirection =
   | (typeof looks)['groupHorizontal']
   | (typeof looks)['groupVertical']
@@ -77,30 +40,6 @@ type ButtonGroupDirection =
 type ButtonGroupSeparatorAxis =
   | (typeof looks)['separatorVertical']
   | (typeof looks)['separatorHorizontal']
-
-function pickButtonGroupDirection(
-  orientation: ButtonGroupOrientation,
-): ButtonGroupDirection {
-  switch (orientation) {
-    case 'horizontal':
-      return looks.groupHorizontal
-
-    case 'vertical':
-      return looks.groupVertical
-  }
-}
-
-function pickButtonGroupSeparatorAxis(
-  orientation: ButtonGroupOrientation,
-): ButtonGroupSeparatorAxis {
-  switch (orientation) {
-    case 'horizontal':
-      return looks.separatorHorizontal
-
-    case 'vertical':
-      return looks.separatorVertical
-  }
-}
 
 function ButtonGroupTextChild({ children }: ButtonGroupTextChildProps) {
   const isStringChild = typeof children == 'string'
@@ -142,4 +81,65 @@ export function ButtonGroupSeparator({
   const chosenAxis = pickButtonGroupSeparatorAxis(orientation)
 
   return <View style={[looks.separator, chosenAxis, style]} />
+}
+
+const RULE_THICKNESS = 1
+
+const looks = StyleSheet.create({
+  groupHorizontal: {
+    flexDirection: 'row',
+    alignItems: 'stretch',
+  },
+  groupVertical: {
+    flexDirection: 'column',
+    alignItems: 'stretch',
+  },
+  row: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    borderWidth: RULE_THICKNESS,
+    borderColor: theme.border,
+    backgroundColor: theme.secondary,
+    paddingHorizontal: theme.buttonPaddingHorizontal,
+    borderRadius: theme.radiusMedium,
+  },
+  label: {
+    color: theme.foreground,
+    fontSize: theme.labelSize,
+    fontWeight: '500',
+  },
+  separator: {
+    alignSelf: 'stretch',
+    backgroundColor: theme.input,
+  },
+  separatorVertical: {
+    width: RULE_THICKNESS,
+  },
+  separatorHorizontal: {
+    height: RULE_THICKNESS,
+  },
+})
+
+function pickButtonGroupDirection(
+  orientation: ButtonGroupOrientation,
+): ButtonGroupDirection {
+  switch (orientation) {
+    case 'horizontal':
+      return looks.groupHorizontal
+
+    case 'vertical':
+      return looks.groupVertical
+  }
+}
+
+function pickButtonGroupSeparatorAxis(
+  orientation: ButtonGroupOrientation,
+): ButtonGroupSeparatorAxis {
+  switch (orientation) {
+    case 'horizontal':
+      return looks.separatorHorizontal
+
+    case 'vertical':
+      return looks.separatorVertical
+  }
 }

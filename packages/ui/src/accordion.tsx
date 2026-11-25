@@ -21,6 +21,322 @@ import { theme } from './theme'
 
 type AccordionSelection = 'single' | 'multiple'
 
+interface AccordionChevronProps {
+  isOpen: boolean
+}
+
+interface AccordionOpen {
+  applyOpenKeys: (nextOpenKeys: readonly string[]) => void
+  isAccordionDisabled: boolean
+  isCollapsible: boolean
+  openKeys: readonly string[]
+  type: AccordionSelection
+}
+
+interface AccordionSection {
+  isSectionDisabled: boolean
+  sectionKey: string
+}
+
+interface AccordionSharedProps {
+  children: ReactNode
+  disabled?: boolean
+  entrance?: EntrancePreset
+  style?: StyleProp<ViewStyle>
+}
+
+interface AccordionSingleProps extends AccordionSharedProps {
+  collapsible?: boolean
+  defaultValue?: string
+  onValueChange?: (selected: string) => void
+  type: 'single'
+  value?: string
+}
+
+interface AccordionMultipleProps extends AccordionSharedProps {
+  defaultValue?: string[]
+  onValueChange?: (selected: string[]) => void
+  type: 'multiple'
+  value?: string[]
+}
+
+type AccordionProps = AccordionSingleProps | AccordionMultipleProps
+
+interface AccordionItemProps {
+  children: ReactNode
+  disabled?: boolean
+  style?: StyleProp<ViewStyle>
+  value: string
+}
+
+interface AccordionTriggerProps {
+  children: ReactNode
+  style?: StyleProp<ViewStyle>
+}
+
+interface AccordionContentProps {
+  children: ReactNode
+  style?: StyleProp<ViewStyle>
+}
+
+function AccordionChevron({ isOpen }: AccordionChevronProps) {
+  const [turn] = useState(function createTurn() {
+    return createChevronTurn(isOpen)
+  })
+
+  useEffect(
+    function turnChevron() {
+      const nextTurn = pickChevronTurn(isOpen)
+      const isNativeDriver = canUseNativeDriver()
+
+      const spin = Animated.timing(turn, {
+        toValue: nextTurn,
+        duration: CHEVRON_TURN_MILLISECONDS,
+        useNativeDriver: isNativeDriver,
+      })
+
+      spin.start()
+    },
+    [isOpen, turn],
+  )
+
+  const spinStyle = {
+    transform: [
+      {
+        rotate: turn.interpolate({
+          inputRange: [0, 1],
+          outputRange: ['0deg', '90deg'],
+        }),
+      },
+    ],
+  }
+
+  return (
+    <Animated.View style={spinStyle}>
+      <Text accessible={false} style={looks.chevron}>
+        ›
+      </Text>
+    </Animated.View>
+  )
+}
+
+export function Accordion(accordionProps: AccordionProps) {
+  function createStoredKeys() {
+    return readInitialOpenKeys(accordionProps)
+  }
+
+  const [storedKeys, setStoredKeys] = useState(createStoredKeys)
+  const isAccordionDisabled = accordionProps.disabled == true
+  const isCollapsible = readIsCollapsible(accordionProps)
+  const openKeys = readCurrentOpenKeys(accordionProps, storedKeys)
+
+  function applyOpenKeys(nextOpenKeys: readonly string[]) {
+    const isUncontrolled = accordionProps.value == null
+
+    if (isUncontrolled) {
+      setStoredKeys(nextOpenKeys)
+    }
+
+    publishOpenKeys(accordionProps, nextOpenKeys)
+  }
+
+  const accordionOpen: AccordionOpen = {
+    applyOpenKeys,
+    isAccordionDisabled,
+    isCollapsible,
+    openKeys,
+    type: accordionProps.type,
+  }
+
+  const entrance = accordionProps.entrance ?? 'rise'
+
+  return (
+    <sharedAccordionOpen.Provider value={accordionOpen}>
+      <Entrance preset={entrance} style={looks.root}>
+        <View style={accordionProps.style}>{accordionProps.children}</View>
+      </Entrance>
+    </sharedAccordionOpen.Provider>
+  )
+}
+
+export function AccordionItem({
+  children,
+  disabled = false,
+  style,
+  value: sectionKey,
+}: AccordionItemProps) {
+  const section: AccordionSection = {
+    isSectionDisabled: disabled,
+    sectionKey,
+  }
+
+  return (
+    <sharedAccordionSection.Provider value={section}>
+      <View style={[looks.section, style]}>{children}</View>
+    </sharedAccordionSection.Provider>
+  )
+}
+
+export function AccordionTrigger({ children, style }: AccordionTriggerProps) {
+  const accordionOpen = useAccordionOpen()
+  const section = useAccordionSection()
+  const isOpen = accordionOpen.openKeys.includes(section.sectionKey)
+  const isBlocked = isTriggerBlocked(
+    accordionOpen.isAccordionDisabled,
+    section.isSectionDisabled,
+  )
+
+  function handleTriggerPress() {
+    const isPressBlocked = isBlocked
+
+    if (isPressBlocked) {
+      return
+    }
+
+    const nextOpenKeys = pickNextAccordionValue(
+      accordionOpen.openKeys,
+      section.sectionKey,
+      accordionOpen.type,
+      accordionOpen.isCollapsible,
+    )
+
+    accordionOpen.applyOpenKeys(nextOpenKeys)
+  }
+
+  const triggerLook = pickTriggerLook(isBlocked, style)
+
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityState={{ disabled: isBlocked, expanded: isOpen }}
+      aria-expanded={isOpen}
+      disabled={isBlocked}
+      style={triggerLook}
+      onPress={handleTriggerPress}
+    >
+      <Text style={looks.triggerLabel}>{children}</Text>
+      <AccordionChevron isOpen={isOpen} />
+    </Pressable>
+  )
+}
+
+function AccordionPanelBody({ children }: AccordionContentProps) {
+  const isStringChild = typeof children == 'string'
+
+  if (isStringChild) {
+    return <Text style={looks.panelText}>{children}</Text>
+  }
+
+  return children
+}
+
+export function AccordionContent({ children, style }: AccordionContentProps) {
+  const accordionOpen = useAccordionOpen()
+  const section = useAccordionSection()
+  const isOpen = accordionOpen.openKeys.includes(section.sectionKey)
+  const [opacity] = useState(function createOpacity() {
+    return createPanelOpacity(isOpen)
+  })
+  const [isCollapsed, setIsCollapsed] = useState(function readCollapsed() {
+    const isClosed = isOpen == false
+
+    return isClosed
+  })
+
+  useEffect(
+    function fadePanel() {
+      const isOpening = isOpen
+
+      if (isOpening) {
+        const isNativeDriver = canUseNativeDriver()
+
+        const opening = Animated.timing(opacity, {
+          toValue: 1,
+          duration: CHEVRON_TURN_MILLISECONDS,
+          useNativeDriver: isNativeDriver,
+        })
+
+        opening.start(function markExpanded(done) {
+          const didFinish = done.finished
+
+          if (didFinish) {
+            setIsCollapsed(false)
+          }
+        })
+
+        return
+      }
+
+      const isNativeDriver = canUseNativeDriver()
+
+      const closing = Animated.timing(opacity, {
+        toValue: 0,
+        duration: CHEVRON_TURN_MILLISECONDS,
+        useNativeDriver: isNativeDriver,
+      })
+
+      closing.start(function hidePanel(done) {
+        const didFinish = done.finished
+
+        if (didFinish) {
+          setIsCollapsed(true)
+        }
+      })
+    },
+    [isOpen, opacity],
+  )
+
+  const panelChrome = pickPanelChrome(isOpen, isCollapsed)
+
+  return (
+    <Animated.View style={[panelChrome, style, { opacity }]}>
+      <AccordionPanelBody>{children}</AccordionPanelBody>
+    </Animated.View>
+  )
+}
+
+const looks = StyleSheet.create({
+  root: {
+    width: '100%',
+  },
+  section: {
+    borderBottomColor: theme.border,
+    borderBottomWidth: 1,
+  },
+  trigger: {
+    alignItems: 'center',
+    flexDirection: 'row',
+    gap: theme.actionGap,
+    justifyContent: 'space-between',
+    paddingVertical: theme.buttonPaddingSmall,
+  },
+  triggerLabel: {
+    color: theme.foreground,
+    flexShrink: 1,
+    fontSize: theme.labelSize,
+    fontWeight: '500',
+  },
+  chevron: {
+    color: theme.mutedForeground,
+    fontSize: theme.labelSize,
+  },
+  disabled: {
+    opacity: theme.disabledOpacity,
+  },
+  panel: {
+    paddingBottom: theme.buttonPaddingSmall,
+  },
+  closed: {
+    height: 0,
+    overflow: 'hidden',
+  },
+  // A View does not pass color down to its text.
+  panelText: {
+    color: theme.mutedForeground,
+    fontSize: theme.labelSize,
+  },
+})
+
 function pickNextSingleOpenKey(
   current: readonly string[],
   itemValue: string,
@@ -57,8 +373,6 @@ function pickNextMultipleOpenKeys(
 
   return [...current, itemValue]
 }
-
-const CHEVRON_TURN_MILLISECONDS = 200
 
 export function pickChevronTurn(isOpen: boolean): number {
   const isOpened = isOpen
@@ -125,109 +439,6 @@ export function pickNextAccordionValue(
 
   return pickNextSingleOpenKey(current, itemValue, collapsible)
 }
-
-const looks = StyleSheet.create({
-  root: {
-    width: '100%',
-  },
-  section: {
-    borderBottomColor: theme.border,
-    borderBottomWidth: 1,
-  },
-  trigger: {
-    alignItems: 'center',
-    flexDirection: 'row',
-    gap: theme.actionGap,
-    justifyContent: 'space-between',
-    paddingVertical: theme.buttonPaddingSmall,
-  },
-  triggerLabel: {
-    color: theme.foreground,
-    flexShrink: 1,
-    fontSize: theme.labelSize,
-    fontWeight: '500',
-  },
-  chevron: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-  },
-  disabled: {
-    opacity: theme.disabledOpacity,
-  },
-  panel: {
-    paddingBottom: theme.buttonPaddingSmall,
-  },
-  closed: {
-    height: 0,
-    overflow: 'hidden',
-  },
-  // A View does not pass color down to its text.
-  panelText: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-  },
-})
-
-interface AccordionChevronProps {
-  isOpen: boolean
-}
-
-function AccordionChevron({ isOpen }: AccordionChevronProps) {
-  const [turn] = useState(function createTurn() {
-    return createChevronTurn(isOpen)
-  })
-
-  useEffect(
-    function turnChevron() {
-      const nextTurn = pickChevronTurn(isOpen)
-      const isNativeDriver = canUseNativeDriver()
-
-      const spin = Animated.timing(turn, {
-        toValue: nextTurn,
-        duration: CHEVRON_TURN_MILLISECONDS,
-        useNativeDriver: isNativeDriver,
-      })
-
-      spin.start()
-    },
-    [isOpen, turn],
-  )
-
-  const spinStyle = {
-    transform: [
-      {
-        rotate: turn.interpolate({
-          inputRange: [0, 1],
-          outputRange: ['0deg', '90deg'],
-        }),
-      },
-    ],
-  }
-
-  return (
-    <Animated.View style={spinStyle}>
-      <Text accessible={false} style={looks.chevron}>
-        ›
-      </Text>
-    </Animated.View>
-  )
-}
-
-interface AccordionOpen {
-  applyOpenKeys: (nextOpenKeys: readonly string[]) => void
-  isAccordionDisabled: boolean
-  isCollapsible: boolean
-  openKeys: readonly string[]
-  type: AccordionSelection
-}
-
-interface AccordionSection {
-  isSectionDisabled: boolean
-  sectionKey: string
-}
-
-const sharedAccordionOpen = createContext<AccordionOpen | null>(null)
-const sharedAccordionSection = createContext<AccordionSection | null>(null)
 
 function readInitialSingleKeys(
   defaultValue: string | undefined,
@@ -443,218 +654,7 @@ function pickTriggerLook(
   return [looks.trigger, style]
 }
 
-interface AccordionSharedProps {
-  children: ReactNode
-  disabled?: boolean
-  entrance?: EntrancePreset
-  style?: StyleProp<ViewStyle>
-}
+const CHEVRON_TURN_MILLISECONDS = 200
 
-interface AccordionSingleProps extends AccordionSharedProps {
-  collapsible?: boolean
-  defaultValue?: string
-  onValueChange?: (selected: string) => void
-  type: 'single'
-  value?: string
-}
-
-interface AccordionMultipleProps extends AccordionSharedProps {
-  defaultValue?: string[]
-  onValueChange?: (selected: string[]) => void
-  type: 'multiple'
-  value?: string[]
-}
-
-type AccordionProps = AccordionSingleProps | AccordionMultipleProps
-
-export function Accordion(accordionProps: AccordionProps) {
-  function createStoredKeys() {
-    return readInitialOpenKeys(accordionProps)
-  }
-
-  const [storedKeys, setStoredKeys] = useState(createStoredKeys)
-  const isAccordionDisabled = accordionProps.disabled == true
-  const isCollapsible = readIsCollapsible(accordionProps)
-  const openKeys = readCurrentOpenKeys(accordionProps, storedKeys)
-
-  function applyOpenKeys(nextOpenKeys: readonly string[]) {
-    const isUncontrolled = accordionProps.value == null
-
-    if (isUncontrolled) {
-      setStoredKeys(nextOpenKeys)
-    }
-
-    publishOpenKeys(accordionProps, nextOpenKeys)
-  }
-
-  const accordionOpen: AccordionOpen = {
-    applyOpenKeys,
-    isAccordionDisabled,
-    isCollapsible,
-    openKeys,
-    type: accordionProps.type,
-  }
-
-  const entrance = accordionProps.entrance ?? 'rise'
-
-  return (
-    <sharedAccordionOpen.Provider value={accordionOpen}>
-      <Entrance preset={entrance} style={looks.root}>
-        <View style={accordionProps.style}>{accordionProps.children}</View>
-      </Entrance>
-    </sharedAccordionOpen.Provider>
-  )
-}
-
-interface AccordionItemProps {
-  children: ReactNode
-  disabled?: boolean
-  style?: StyleProp<ViewStyle>
-  value: string
-}
-
-export function AccordionItem({
-  children,
-  disabled = false,
-  style,
-  value: sectionKey,
-}: AccordionItemProps) {
-  const section: AccordionSection = {
-    isSectionDisabled: disabled,
-    sectionKey,
-  }
-
-  return (
-    <sharedAccordionSection.Provider value={section}>
-      <View style={[looks.section, style]}>{children}</View>
-    </sharedAccordionSection.Provider>
-  )
-}
-
-interface AccordionTriggerProps {
-  children: ReactNode
-  style?: StyleProp<ViewStyle>
-}
-
-export function AccordionTrigger({ children, style }: AccordionTriggerProps) {
-  const accordionOpen = useAccordionOpen()
-  const section = useAccordionSection()
-  const isOpen = accordionOpen.openKeys.includes(section.sectionKey)
-  const isBlocked = isTriggerBlocked(
-    accordionOpen.isAccordionDisabled,
-    section.isSectionDisabled,
-  )
-
-  function handleTriggerPress() {
-    const isPressBlocked = isBlocked
-
-    if (isPressBlocked) {
-      return
-    }
-
-    const nextOpenKeys = pickNextAccordionValue(
-      accordionOpen.openKeys,
-      section.sectionKey,
-      accordionOpen.type,
-      accordionOpen.isCollapsible,
-    )
-
-    accordionOpen.applyOpenKeys(nextOpenKeys)
-  }
-
-  const triggerLook = pickTriggerLook(isBlocked, style)
-
-  return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityState={{ disabled: isBlocked, expanded: isOpen }}
-      aria-expanded={isOpen}
-      disabled={isBlocked}
-      style={triggerLook}
-      onPress={handleTriggerPress}
-    >
-      <Text style={looks.triggerLabel}>{children}</Text>
-      <AccordionChevron isOpen={isOpen} />
-    </Pressable>
-  )
-}
-
-interface AccordionContentProps {
-  children: ReactNode
-  style?: StyleProp<ViewStyle>
-}
-
-function AccordionPanelBody({ children }: AccordionContentProps) {
-  const isStringChild = typeof children == 'string'
-
-  if (isStringChild) {
-    return <Text style={looks.panelText}>{children}</Text>
-  }
-
-  return children
-}
-
-export function AccordionContent({ children, style }: AccordionContentProps) {
-  const accordionOpen = useAccordionOpen()
-  const section = useAccordionSection()
-  const isOpen = accordionOpen.openKeys.includes(section.sectionKey)
-  const [opacity] = useState(function createOpacity() {
-    return createPanelOpacity(isOpen)
-  })
-  const [isCollapsed, setIsCollapsed] = useState(function readCollapsed() {
-    const isClosed = isOpen == false
-
-    return isClosed
-  })
-
-  useEffect(
-    function fadePanel() {
-      const isOpening = isOpen
-
-      if (isOpening) {
-        const isNativeDriver = canUseNativeDriver()
-
-        const opening = Animated.timing(opacity, {
-          toValue: 1,
-          duration: CHEVRON_TURN_MILLISECONDS,
-          useNativeDriver: isNativeDriver,
-        })
-
-        opening.start(function markExpanded(done) {
-          const didFinish = done.finished
-
-          if (didFinish) {
-            setIsCollapsed(false)
-          }
-        })
-
-        return
-      }
-
-      const isNativeDriver = canUseNativeDriver()
-
-      const closing = Animated.timing(opacity, {
-        toValue: 0,
-        duration: CHEVRON_TURN_MILLISECONDS,
-        useNativeDriver: isNativeDriver,
-      })
-
-      closing.start(function hidePanel(done) {
-        const didFinish = done.finished
-
-        if (didFinish) {
-          setIsCollapsed(true)
-        }
-      })
-    },
-    [isOpen, opacity],
-  )
-
-  const panelChrome = pickPanelChrome(isOpen, isCollapsed)
-
-  return (
-    <Animated.View style={[panelChrome, style, { opacity }]}>
-      <AccordionPanelBody>{children}</AccordionPanelBody>
-    </Animated.View>
-  )
-}
+const sharedAccordionOpen = createContext<AccordionOpen | null>(null)
+const sharedAccordionSection = createContext<AccordionSection | null>(null)

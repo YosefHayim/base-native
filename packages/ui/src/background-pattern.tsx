@@ -11,11 +11,12 @@ interface PatternBox {
   height: number
 }
 
-const horizontalOffsets = [20, 40, 60, 80, 100]
-const verticalOffsets = [20, 40, 60, 80, 100, 120, 140, 160, 180, 200, 220]
-const dotColumns = [16, 40, 64, 88, 112, 136, 160, 184, 208]
-const dotRows = [24, 48, 72, 96]
-const circleRadii = [28, 48, 72]
+interface BackgroundPatternProps {
+  kind?: BackgroundPatternKind
+  width?: number
+  height?: number
+  entrance?: EntrancePreset
+}
 
 function showHorizontalLine(line: { offset: number; width: number }) {
   return (
@@ -131,13 +132,6 @@ function BackgroundCircles({ width, height }: PatternBox) {
   )
 }
 
-interface BackgroundPatternProps {
-  kind?: BackgroundPatternKind
-  width?: number
-  height?: number
-  entrance?: EntrancePreset
-}
-
 function BackgroundMark({
   kind,
   width,
@@ -175,3 +169,9 @@ export function BackgroundPattern({
     </Entrance>
   )
 }
+
+const horizontalOffsets = [20, 40, 60, 80, 100]
+const verticalOffsets = [20, 40, 60, 80, 100, 120, 140, 160, 180, 200, 220]
+const dotColumns = [16, 40, 64, 88, 112, 136, 160, 184, 208]
+const dotRows = [24, 48, 72, 96]
+const circleRadii = [28, 48, 72]

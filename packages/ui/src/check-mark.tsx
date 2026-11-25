@@ -2,8 +2,6 @@ import Svg, { Path } from 'react-native-svg'
 
 import { theme } from './theme'
 
-const CHECK_MARK_SIZE = 16
-
 export function CheckMark() {
   const checkStrokeWidth = 1.5
 
@@ -24,3 +22,5 @@ export function CheckMark() {
     </Svg>
   )
 }
+
+const CHECK_MARK_SIZE = 16

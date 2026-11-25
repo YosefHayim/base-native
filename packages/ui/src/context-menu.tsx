@@ -20,15 +20,6 @@ import {
 import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
-const menuMinWidth = 128
-const insetStartPadding = 32
-const menuBorderWidth = 1
-const separatorThickness = 1
-const menuCardLayer = 1
-const RESTING_EDGE = 0
-const radioDotSize = theme.switchThumb / 2
-const radioDotRadius = radioDotSize / 2
-
 type MenuVariant = 'default' | 'destructive'
 
 type MenuChecked = boolean | 'indeterminate'
@@ -73,17 +64,600 @@ interface RowLook {
   style: StyleProp<ViewStyle> | undefined
 }
 
-// A missing parent is a bug, so the parts throw instead of guessing a flag.
-const sharedMenuOpen = createContext<MenuOpen | null>(null)
-const sharedSubOpen = createContext<SubOpen | null>(null)
-const sharedMenuRadio = createContext<MenuRadioSelection | null>(null)
+type MenuWordsLook =
+  | (typeof looks)['words']
+  | (typeof looks)['wordsDestructive']
 
-function createRestingPressPoint(): PressPoint {
-  return {
-    pageX: RESTING_EDGE,
-    pageY: RESTING_EDGE,
-  }
+interface MenuWordProps {
+  tone: MenuVariant
+  word: string
 }
+
+interface MenuWordsProps {
+  children: ReactNode
+  tone: MenuVariant
+}
+
+interface PlainWordsProps {
+  children: ReactNode
+}
+
+interface MarkSlotProps {
+  isShown: boolean
+  children: ReactNode
+}
+
+interface ContextMenuProps {
+  open?: boolean
+  defaultOpen?: boolean
+  onOpenChange?: OpenChange
+  children: ReactNode
+  entrance?: EntrancePreset
+}
+
+interface ContextMenuTriggerProps {
+  children: ReactNode
+  style?: StyleProp<ViewStyle>
+}
+
+interface ContextMenuContentProps {
+  children: ReactNode
+  style?: StyleProp<ViewStyle>
+}
+
+interface ContextMenuItemProps {
+  children: ReactNode
+  inset?: boolean
+  variant?: MenuVariant
+  disabled?: boolean
+  onSelect?: () => void
+  style?: StyleProp<ViewStyle>
+}
+
+interface ContextMenuCheckboxItemProps {
+  children: ReactNode
+  checked?: MenuChecked
+  onCheckedChange?: (checked: boolean) => void
+  disabled?: boolean
+  style?: StyleProp<ViewStyle>
+}
+
+interface ContextMenuRadioItemProps {
+  value: string
+  children: ReactNode
+  disabled?: boolean
+  style?: StyleProp<ViewStyle>
+}
+
+interface ContextMenuLabelProps {
+  children: ReactNode
+  inset?: boolean
+  style?: StyleProp<TextStyle>
+}
+
+interface ContextMenuSeparatorProps {
+  style?: StyleProp<ViewStyle>
+}
+
+interface ContextMenuShortcutProps {
+  children: ReactNode
+  style?: StyleProp<TextStyle>
+}
+
+interface ContextMenuGroupProps {
+  children: ReactNode
+  style?: StyleProp<ViewStyle>
+}
+
+interface ContextMenuPortalProps {
+  children: ReactNode
+}
+
+interface ContextMenuSubProps {
+  open?: boolean
+  defaultOpen?: boolean
+  onOpenChange?: OpenChange
+  children: ReactNode
+}
+
+interface ContextMenuSubContentProps {
+  children: ReactNode
+  style?: StyleProp<ViewStyle>
+}
+
+interface ContextMenuSubTriggerProps {
+  children: ReactNode
+  inset?: boolean
+  style?: StyleProp<ViewStyle>
+}
+
+interface ContextMenuRadioGroupProps {
+  value?: string
+  onValueChange?: (selected: string) => void
+  children: ReactNode
+  style?: StyleProp<ViewStyle>
+}
+
+function MenuWord({ tone, word }: MenuWordProps) {
+  const wordsLook = pickWordsLook(tone)
+
+  return <Text style={wordsLook}>{word}</Text>
+}
+
+function MenuWordList({ children, tone }: MenuWordsProps) {
+  function showWordPart(part: ReactNode) {
+    const isBlank = readIsBlankWord(part)
+
+    if (isBlank) {
+      return null
+    }
+
+    const isPartWords = typeof part == 'string'
+
+    if (isPartWords) {
+      return <MenuWord tone={tone} word={part} />
+    }
+
+    return part
+  }
+
+  return Children.map(children, showWordPart)
+}
+
+function MenuWords({ children, tone }: MenuWordsProps) {
+  const isWords = typeof children == 'string'
+
+  if (isWords) {
+    return <MenuWord tone={tone} word={children} />
+  }
+
+  return <MenuWordList tone={tone}>{children}</MenuWordList>
+}
+
+function PlainWords({ children }: PlainWordsProps) {
+  const isWords = typeof children == 'string'
+
+  if (isWords) {
+    return <Text style={looks.words}>{children}</Text>
+  }
+
+  return children
+}
+
+function MarkSlot({ isShown, children }: MarkSlotProps) {
+  const isMarkHidden = isShown == false
+
+  if (isMarkHidden) {
+    return <View style={looks.markSlot} />
+  }
+
+  return <View style={looks.markSlot}>{children}</View>
+}
+
+export function ContextMenu({
+  open,
+  defaultOpen = false,
+  onOpenChange,
+  children,
+  entrance = 'rise',
+}: ContextMenuProps) {
+  const openFlag = useOpenFlag(open, defaultOpen, onOpenChange)
+  const [pressPoint, setPressPoint] = useState<PressPoint>(
+    createRestingPressPoint,
+  )
+
+  function placePressPoint(nextPoint: PressPoint) {
+    setPressPoint(nextPoint)
+  }
+
+  const menuOpen: MenuOpen = {
+    isOpen: openFlag.isOpen,
+    changeOpen: openFlag.changeOpen,
+    pressPoint,
+    placePressPoint,
+  }
+
+  return (
+    <Entrance preset={entrance}>
+      <sharedMenuOpen.Provider value={menuOpen}>
+        {children}
+      </sharedMenuOpen.Provider>
+    </Entrance>
+  )
+}
+
+export function ContextMenuTrigger({
+  children,
+  style,
+}: ContextMenuTriggerProps) {
+  const menuOpen = useMenuOpen()
+
+  function handleTriggerLongPress(press: GestureResponderEvent) {
+    const nextPoint: PressPoint = {
+      pageX: press.nativeEvent.pageX,
+      pageY: press.nativeEvent.pageY,
+    }
+
+    menuOpen.placePressPoint(nextPoint)
+    menuOpen.changeOpen(true)
+  }
+
+  const isStyleMissing = style == null
+
+  if (isStyleMissing) {
+    return (
+      <Pressable
+        accessibilityRole="button"
+        onLongPress={handleTriggerLongPress}
+      >
+        <PlainWords>{children}</PlainWords>
+      </Pressable>
+    )
+  }
+
+  return (
+    <Pressable
+      accessibilityRole="button"
+      onLongPress={handleTriggerLongPress}
+      style={style}
+    >
+      <PlainWords>{children}</PlainWords>
+    </Pressable>
+  )
+}
+
+export function ContextMenuContent({
+  children,
+  style,
+}: ContextMenuContentProps) {
+  const menuOpen = useMenuOpen()
+
+  function handleDismissPress() {
+    menuOpen.changeOpen(false)
+  }
+
+  const isClosed = menuOpen.isOpen == false
+
+  if (isClosed) {
+    return null
+  }
+
+  // pageX is the physical left of the finger, so the card uses left rather than start.
+  const cardPlace: ViewStyle = {
+    top: menuOpen.pressPoint.pageY,
+    left: menuOpen.pressPoint.pageX,
+  }
+
+  return (
+    <Modal
+      animationType="fade"
+      statusBarTranslucent
+      transparent
+      visible
+      onRequestClose={handleDismissPress}
+    >
+      <View style={looks.frame}>
+        <Pressable
+          accessible={false}
+          style={looks.outside}
+          onPress={handleDismissPress}
+        />
+
+        <Entrance
+          preset="rise"
+          style={[looks.card, looks.cardAnchor, cardPlace, style]}
+        >
+          <View accessibilityRole="menu" accessibilityViewIsModal>
+            <PlainWords>{children}</PlainWords>
+          </View>
+        </Entrance>
+      </View>
+    </Modal>
+  )
+}
+
+export function ContextMenuItem({
+  children,
+  inset = false,
+  variant = 'default',
+  disabled = false,
+  onSelect,
+  style,
+}: ContextMenuItemProps) {
+  const menuOpen = useMenuOpen()
+
+  function handleRowPress() {
+    const isPressBlocked = disabled
+
+    if (isPressBlocked) {
+      return
+    }
+
+    const hasSelect = onSelect != null
+
+    if (hasSelect) {
+      onSelect()
+    }
+
+    menuOpen.changeOpen(false)
+  }
+
+  function pickRowFace({ pressed }: MenuFace) {
+    return pickRowLook({
+      isPressed: pressed,
+      isDisabled: disabled,
+      isInset: inset,
+      style,
+    })
+  }
+
+  return (
+    <Pressable
+      accessibilityRole="menuitem"
+      accessibilityState={{ disabled }}
+      disabled={disabled}
+      style={pickRowFace}
+      onPress={handleRowPress}
+    >
+      <MenuWords tone={variant}>{children}</MenuWords>
+    </Pressable>
+  )
+}
+
+export function ContextMenuCheckboxItem({
+  children,
+  checked = false,
+  onCheckedChange,
+  disabled = false,
+  style,
+}: ContextMenuCheckboxItemProps) {
+  const showsCheck = readShowsCheck(checked)
+  const accessibilityChecked = pickAccessibilityChecked(checked)
+
+  function handleCheckPress() {
+    const isPressBlocked = disabled
+
+    if (isPressBlocked) {
+      return
+    }
+
+    const isMissingChange = onCheckedChange == null
+
+    if (isMissingChange) {
+      return
+    }
+
+    const nextChecked = pickNextMenuChecked(checked)
+
+    onCheckedChange(nextChecked)
+  }
+
+  function pickRowFace({ pressed }: MenuFace) {
+    return pickRowLook({
+      isPressed: pressed,
+      isDisabled: disabled,
+      isInset: false,
+      style,
+    })
+  }
+
+  return (
+    <Pressable
+      accessibilityRole="checkbox"
+      accessibilityState={{ checked: accessibilityChecked, disabled }}
+      aria-checked={accessibilityChecked}
+      disabled={disabled}
+      style={pickRowFace}
+      onPress={handleCheckPress}
+    >
+      <MarkSlot isShown={showsCheck}>
+        <Text accessible={false} style={looks.mark}>
+          ✓
+        </Text>
+      </MarkSlot>
+
+      <PlainWords>{children}</PlainWords>
+    </Pressable>
+  )
+}
+
+export function ContextMenuRadioItem({
+  value: choice,
+  children,
+  disabled = false,
+  style,
+}: ContextMenuRadioItemProps) {
+  const selection = useMenuRadio()
+  const isSelected = readIsRadioSelected(selection.selectedChoice, choice)
+
+  function handleChoicePress() {
+    const isPressBlocked = disabled
+
+    if (isPressBlocked) {
+      return
+    }
+
+    selection.pickChoice(choice)
+  }
+
+  function pickRowFace({ pressed }: MenuFace) {
+    return pickRowLook({
+      isPressed: pressed,
+      isDisabled: disabled,
+      isInset: false,
+      style,
+    })
+  }
+
+  return (
+    <Pressable
+      accessibilityRole="radio"
+      accessibilityState={{ checked: isSelected, disabled }}
+      aria-checked={isSelected}
+      disabled={disabled}
+      style={pickRowFace}
+      onPress={handleChoicePress}
+    >
+      <MarkSlot isShown={isSelected}>
+        <View style={looks.radioDot} />
+      </MarkSlot>
+
+      <PlainWords>{children}</PlainWords>
+    </Pressable>
+  )
+}
+
+export function ContextMenuLabel({
+  children,
+  inset = false,
+  style,
+}: ContextMenuLabelProps) {
+  const labelLook = pickLabelLook(inset, style)
+
+  return <Text style={labelLook}>{children}</Text>
+}
+
+export function ContextMenuSeparator({ style }: ContextMenuSeparatorProps) {
+  return (
+    <View
+      accessibilityRole="none"
+      accessible={false}
+      style={[looks.separator, style]}
+    />
+  )
+}
+
+export function ContextMenuShortcut({
+  children,
+  style,
+}: ContextMenuShortcutProps) {
+  return <Text style={[looks.trailing, style]}>{children}</Text>
+}
+
+export function ContextMenuGroup({ children, style }: ContextMenuGroupProps) {
+  return (
+    <View style={[looks.group, style]}>
+      <PlainWords>{children}</PlainWords>
+    </View>
+  )
+}
+
+export function ContextMenuSub({
+  open,
+  defaultOpen = false,
+  onOpenChange,
+  children,
+}: ContextMenuSubProps) {
+  const subOpen = useOpenFlag(open, defaultOpen, onOpenChange)
+
+  return (
+    <sharedSubOpen.Provider value={subOpen}>{children}</sharedSubOpen.Provider>
+  )
+}
+
+export function ContextMenuSubContent({
+  children,
+  style,
+}: ContextMenuSubContentProps) {
+  const subOpen = useSubOpen()
+  const isClosed = subOpen.isOpen == false
+
+  if (isClosed) {
+    return null
+  }
+
+  return (
+    <View style={[looks.card, looks.subCard, style]}>
+      <PlainWords>{children}</PlainWords>
+    </View>
+  )
+}
+
+export function ContextMenuSubTrigger({
+  children,
+  inset = false,
+  style,
+}: ContextMenuSubTriggerProps) {
+  const subOpen = useSubOpen()
+
+  function handleSubTriggerPress() {
+    const nextOpen = subOpen.isOpen == false
+
+    subOpen.changeOpen(nextOpen)
+  }
+
+  function pickRowFace({ pressed }: MenuFace) {
+    return pickRowLook({
+      isPressed: pressed,
+      isDisabled: false,
+      isInset: inset,
+      style,
+    })
+  }
+
+  return (
+    <Pressable
+      accessibilityRole="menuitem"
+      accessibilityState={{ expanded: subOpen.isOpen }}
+      aria-expanded={subOpen.isOpen}
+      style={pickRowFace}
+      onPress={handleSubTriggerPress}
+    >
+      <PlainWords>{children}</PlainWords>
+
+      <Text accessible={false} style={looks.trailing}>
+        ›
+      </Text>
+    </Pressable>
+  )
+}
+
+export function ContextMenuRadioGroup({
+  value: controlledChoice,
+  onValueChange,
+  children,
+  style,
+}: ContextMenuRadioGroupProps) {
+  const [storedChoice, setStoredChoice] = useState<string | null>(null)
+  const selectedChoice = readSelectedChoice(controlledChoice, storedChoice)
+
+  function pickChoice(choice: string) {
+    const isUncontrolled = controlledChoice == null
+
+    if (isUncontrolled) {
+      setStoredChoice(choice)
+    }
+
+    const isMissingChange = onValueChange == null
+
+    if (isMissingChange) {
+      return
+    }
+
+    onValueChange(choice)
+  }
+
+  const selection: MenuRadioSelection = {
+    selectedChoice,
+    pickChoice,
+  }
+
+  return (
+    <sharedMenuRadio.Provider value={selection}>
+      <View accessibilityRole="radiogroup" style={[looks.group, style]}>
+        {children}
+      </View>
+    </sharedMenuRadio.Provider>
+  )
+}
+
+const menuMinWidth = 128
+const insetStartPadding = 32
+const menuBorderWidth = 1
+const separatorThickness = 1
+const menuCardLayer = 1
+const radioDotSize = theme.switchThumb / 2
+const radioDotRadius = radioDotSize / 2
 
 const looks = StyleSheet.create({
   frame: {
@@ -174,9 +748,12 @@ const looks = StyleSheet.create({
   },
 })
 
-type MenuWordsLook =
-  | (typeof looks)['words']
-  | (typeof looks)['wordsDestructive']
+function createRestingPressPoint(): PressPoint {
+  return {
+    pageX: RESTING_EDGE,
+    pageY: RESTING_EDGE,
+  }
+}
 
 function readOpenFlag(
   passedOpen: boolean | undefined,
@@ -406,589 +983,12 @@ function useMenuRadio(): MenuRadioSelection {
   return selection
 }
 
-interface MenuWordProps {
-  tone: MenuVariant
-  word: string
-}
-
-function MenuWord({ tone, word }: MenuWordProps) {
-  const wordsLook = pickWordsLook(tone)
-
-  return <Text style={wordsLook}>{word}</Text>
-}
-
-interface MenuWordsProps {
-  children: ReactNode
-  tone: MenuVariant
-}
-
-function MenuWordList({ children, tone }: MenuWordsProps) {
-  function showWordPart(part: ReactNode) {
-    const isBlank = readIsBlankWord(part)
-
-    if (isBlank) {
-      return null
-    }
-
-    const isPartWords = typeof part == 'string'
-
-    if (isPartWords) {
-      return <MenuWord tone={tone} word={part} />
-    }
-
-    return part
-  }
-
-  return Children.map(children, showWordPart)
-}
-
-function MenuWords({ children, tone }: MenuWordsProps) {
-  const isWords = typeof children == 'string'
-
-  if (isWords) {
-    return <MenuWord tone={tone} word={children} />
-  }
-
-  return <MenuWordList tone={tone}>{children}</MenuWordList>
-}
-
-interface PlainWordsProps {
-  children: ReactNode
-}
-
-function PlainWords({ children }: PlainWordsProps) {
-  const isWords = typeof children == 'string'
-
-  if (isWords) {
-    return <Text style={looks.words}>{children}</Text>
-  }
-
-  return children
-}
-
-interface MarkSlotProps {
-  isShown: boolean
-  children: ReactNode
-}
-
-function MarkSlot({ isShown, children }: MarkSlotProps) {
-  const isMarkHidden = isShown == false
-
-  if (isMarkHidden) {
-    return <View style={looks.markSlot} />
-  }
-
-  return <View style={looks.markSlot}>{children}</View>
-}
-
-interface ContextMenuProps {
-  open?: boolean
-  defaultOpen?: boolean
-  onOpenChange?: OpenChange
-  children: ReactNode
-  entrance?: EntrancePreset
-}
-
-export function ContextMenu({
-  open,
-  defaultOpen = false,
-  onOpenChange,
-  children,
-  entrance = 'rise',
-}: ContextMenuProps) {
-  const openFlag = useOpenFlag(open, defaultOpen, onOpenChange)
-  const [pressPoint, setPressPoint] = useState<PressPoint>(
-    createRestingPressPoint,
-  )
-
-  function placePressPoint(nextPoint: PressPoint) {
-    setPressPoint(nextPoint)
-  }
-
-  const menuOpen: MenuOpen = {
-    isOpen: openFlag.isOpen,
-    changeOpen: openFlag.changeOpen,
-    pressPoint,
-    placePressPoint,
-  }
-
-  return (
-    <Entrance preset={entrance}>
-      <sharedMenuOpen.Provider value={menuOpen}>
-        {children}
-      </sharedMenuOpen.Provider>
-    </Entrance>
-  )
-}
-
-interface ContextMenuTriggerProps {
-  children: ReactNode
-  style?: StyleProp<ViewStyle>
-}
-
-export function ContextMenuTrigger({
-  children,
-  style,
-}: ContextMenuTriggerProps) {
-  const menuOpen = useMenuOpen()
-
-  function handleTriggerLongPress(press: GestureResponderEvent) {
-    const nextPoint: PressPoint = {
-      pageX: press.nativeEvent.pageX,
-      pageY: press.nativeEvent.pageY,
-    }
-
-    menuOpen.placePressPoint(nextPoint)
-    menuOpen.changeOpen(true)
-  }
-
-  const isStyleMissing = style == null
-
-  if (isStyleMissing) {
-    return (
-      <Pressable
-        accessibilityRole="button"
-        onLongPress={handleTriggerLongPress}
-      >
-        <PlainWords>{children}</PlainWords>
-      </Pressable>
-    )
-  }
-
-  return (
-    <Pressable
-      accessibilityRole="button"
-      onLongPress={handleTriggerLongPress}
-      style={style}
-    >
-      <PlainWords>{children}</PlainWords>
-    </Pressable>
-  )
-}
-
-interface ContextMenuContentProps {
-  children: ReactNode
-  style?: StyleProp<ViewStyle>
-}
-
-export function ContextMenuContent({
-  children,
-  style,
-}: ContextMenuContentProps) {
-  const menuOpen = useMenuOpen()
-
-  function handleDismissPress() {
-    menuOpen.changeOpen(false)
-  }
-
-  const isClosed = menuOpen.isOpen == false
-
-  if (isClosed) {
-    return null
-  }
-
-  // pageX is the physical left of the finger, so the card uses left rather than start.
-  const cardPlace: ViewStyle = {
-    top: menuOpen.pressPoint.pageY,
-    left: menuOpen.pressPoint.pageX,
-  }
-
-  return (
-    <Modal
-      animationType="fade"
-      statusBarTranslucent
-      transparent
-      visible
-      onRequestClose={handleDismissPress}
-    >
-      <View style={looks.frame}>
-        <Pressable
-          accessible={false}
-          style={looks.outside}
-          onPress={handleDismissPress}
-        />
-
-        <Entrance
-          preset="rise"
-          style={[looks.card, looks.cardAnchor, cardPlace, style]}
-        >
-          <View accessibilityRole="menu" accessibilityViewIsModal>
-            <PlainWords>{children}</PlainWords>
-          </View>
-        </Entrance>
-      </View>
-    </Modal>
-  )
-}
-
-interface ContextMenuItemProps {
-  children: ReactNode
-  inset?: boolean
-  variant?: MenuVariant
-  disabled?: boolean
-  onSelect?: () => void
-  style?: StyleProp<ViewStyle>
-}
-
-export function ContextMenuItem({
-  children,
-  inset = false,
-  variant = 'default',
-  disabled = false,
-  onSelect,
-  style,
-}: ContextMenuItemProps) {
-  const menuOpen = useMenuOpen()
-
-  function handleRowPress() {
-    const isPressBlocked = disabled
-
-    if (isPressBlocked) {
-      return
-    }
-
-    const hasSelect = onSelect != null
-
-    if (hasSelect) {
-      onSelect()
-    }
-
-    menuOpen.changeOpen(false)
-  }
-
-  function pickRowFace({ pressed }: MenuFace) {
-    return pickRowLook({
-      isPressed: pressed,
-      isDisabled: disabled,
-      isInset: inset,
-      style,
-    })
-  }
-
-  return (
-    <Pressable
-      accessibilityRole="menuitem"
-      accessibilityState={{ disabled }}
-      disabled={disabled}
-      style={pickRowFace}
-      onPress={handleRowPress}
-    >
-      <MenuWords tone={variant}>{children}</MenuWords>
-    </Pressable>
-  )
-}
-
-interface ContextMenuCheckboxItemProps {
-  children: ReactNode
-  checked?: MenuChecked
-  onCheckedChange?: (checked: boolean) => void
-  disabled?: boolean
-  style?: StyleProp<ViewStyle>
-}
-
-export function ContextMenuCheckboxItem({
-  children,
-  checked = false,
-  onCheckedChange,
-  disabled = false,
-  style,
-}: ContextMenuCheckboxItemProps) {
-  const showsCheck = readShowsCheck(checked)
-  const accessibilityChecked = pickAccessibilityChecked(checked)
-
-  function handleCheckPress() {
-    const isPressBlocked = disabled
-
-    if (isPressBlocked) {
-      return
-    }
-
-    const isMissingChange = onCheckedChange == null
-
-    if (isMissingChange) {
-      return
-    }
-
-    const nextChecked = pickNextMenuChecked(checked)
-
-    onCheckedChange(nextChecked)
-  }
-
-  function pickRowFace({ pressed }: MenuFace) {
-    return pickRowLook({
-      isPressed: pressed,
-      isDisabled: disabled,
-      isInset: false,
-      style,
-    })
-  }
-
-  return (
-    <Pressable
-      accessibilityRole="checkbox"
-      accessibilityState={{ checked: accessibilityChecked, disabled }}
-      aria-checked={accessibilityChecked}
-      disabled={disabled}
-      style={pickRowFace}
-      onPress={handleCheckPress}
-    >
-      <MarkSlot isShown={showsCheck}>
-        <Text accessible={false} style={looks.mark}>
-          ✓
-        </Text>
-      </MarkSlot>
-
-      <PlainWords>{children}</PlainWords>
-    </Pressable>
-  )
-}
-
-interface ContextMenuRadioItemProps {
-  value: string
-  children: ReactNode
-  disabled?: boolean
-  style?: StyleProp<ViewStyle>
-}
-
-export function ContextMenuRadioItem({
-  value: choice,
-  children,
-  disabled = false,
-  style,
-}: ContextMenuRadioItemProps) {
-  const selection = useMenuRadio()
-  const isSelected = readIsRadioSelected(selection.selectedChoice, choice)
-
-  function handleChoicePress() {
-    const isPressBlocked = disabled
-
-    if (isPressBlocked) {
-      return
-    }
-
-    selection.pickChoice(choice)
-  }
-
-  function pickRowFace({ pressed }: MenuFace) {
-    return pickRowLook({
-      isPressed: pressed,
-      isDisabled: disabled,
-      isInset: false,
-      style,
-    })
-  }
-
-  return (
-    <Pressable
-      accessibilityRole="radio"
-      accessibilityState={{ checked: isSelected, disabled }}
-      aria-checked={isSelected}
-      disabled={disabled}
-      style={pickRowFace}
-      onPress={handleChoicePress}
-    >
-      <MarkSlot isShown={isSelected}>
-        <View style={looks.radioDot} />
-      </MarkSlot>
-
-      <PlainWords>{children}</PlainWords>
-    </Pressable>
-  )
-}
-
-interface ContextMenuLabelProps {
-  children: ReactNode
-  inset?: boolean
-  style?: StyleProp<TextStyle>
-}
-
-export function ContextMenuLabel({
-  children,
-  inset = false,
-  style,
-}: ContextMenuLabelProps) {
-  const labelLook = pickLabelLook(inset, style)
-
-  return <Text style={labelLook}>{children}</Text>
-}
-
-interface ContextMenuSeparatorProps {
-  style?: StyleProp<ViewStyle>
-}
-
-export function ContextMenuSeparator({ style }: ContextMenuSeparatorProps) {
-  return (
-    <View
-      accessibilityRole="none"
-      accessible={false}
-      style={[looks.separator, style]}
-    />
-  )
-}
-
-interface ContextMenuShortcutProps {
-  children: ReactNode
-  style?: StyleProp<TextStyle>
-}
-
-export function ContextMenuShortcut({
-  children,
-  style,
-}: ContextMenuShortcutProps) {
-  return <Text style={[looks.trailing, style]}>{children}</Text>
-}
-
-interface ContextMenuGroupProps {
-  children: ReactNode
-  style?: StyleProp<ViewStyle>
-}
-
-export function ContextMenuGroup({ children, style }: ContextMenuGroupProps) {
-  return (
-    <View style={[looks.group, style]}>
-      <PlainWords>{children}</PlainWords>
-    </View>
-  )
-}
-
-interface ContextMenuPortalProps {
-  children: ReactNode
-}
-
 export function ContextMenuPortal({ children }: ContextMenuPortalProps) {
   return children
 }
+const RESTING_EDGE = 0
 
-interface ContextMenuSubProps {
-  open?: boolean
-  defaultOpen?: boolean
-  onOpenChange?: OpenChange
-  children: ReactNode
-}
-
-export function ContextMenuSub({
-  open,
-  defaultOpen = false,
-  onOpenChange,
-  children,
-}: ContextMenuSubProps) {
-  const subOpen = useOpenFlag(open, defaultOpen, onOpenChange)
-
-  return (
-    <sharedSubOpen.Provider value={subOpen}>{children}</sharedSubOpen.Provider>
-  )
-}
-
-interface ContextMenuSubContentProps {
-  children: ReactNode
-  style?: StyleProp<ViewStyle>
-}
-
-export function ContextMenuSubContent({
-  children,
-  style,
-}: ContextMenuSubContentProps) {
-  const subOpen = useSubOpen()
-  const isClosed = subOpen.isOpen == false
-
-  if (isClosed) {
-    return null
-  }
-
-  return (
-    <View style={[looks.card, looks.subCard, style]}>
-      <PlainWords>{children}</PlainWords>
-    </View>
-  )
-}
-
-interface ContextMenuSubTriggerProps {
-  children: ReactNode
-  inset?: boolean
-  style?: StyleProp<ViewStyle>
-}
-
-export function ContextMenuSubTrigger({
-  children,
-  inset = false,
-  style,
-}: ContextMenuSubTriggerProps) {
-  const subOpen = useSubOpen()
-
-  function handleSubTriggerPress() {
-    const nextOpen = subOpen.isOpen == false
-
-    subOpen.changeOpen(nextOpen)
-  }
-
-  function pickRowFace({ pressed }: MenuFace) {
-    return pickRowLook({
-      isPressed: pressed,
-      isDisabled: false,
-      isInset: inset,
-      style,
-    })
-  }
-
-  return (
-    <Pressable
-      accessibilityRole="menuitem"
-      accessibilityState={{ expanded: subOpen.isOpen }}
-      aria-expanded={subOpen.isOpen}
-      style={pickRowFace}
-      onPress={handleSubTriggerPress}
-    >
-      <PlainWords>{children}</PlainWords>
-
-      <Text accessible={false} style={looks.trailing}>
-        ›
-      </Text>
-    </Pressable>
-  )
-}
-
-interface ContextMenuRadioGroupProps {
-  value?: string
-  onValueChange?: (selected: string) => void
-  children: ReactNode
-  style?: StyleProp<ViewStyle>
-}
-
-export function ContextMenuRadioGroup({
-  value: controlledChoice,
-  onValueChange,
-  children,
-  style,
-}: ContextMenuRadioGroupProps) {
-  const [storedChoice, setStoredChoice] = useState<string | null>(null)
-  const selectedChoice = readSelectedChoice(controlledChoice, storedChoice)
-
-  function pickChoice(choice: string) {
-    const isUncontrolled = controlledChoice == null
-
-    if (isUncontrolled) {
-      setStoredChoice(choice)
-    }
-
-    const isMissingChange = onValueChange == null
-
-    if (isMissingChange) {
-      return
-    }
-
-    onValueChange(choice)
-  }
-
-  const selection: MenuRadioSelection = {
-    selectedChoice,
-    pickChoice,
-  }
-
-  return (
-    <sharedMenuRadio.Provider value={selection}>
-      <View accessibilityRole="radiogroup" style={[looks.group, style]}>
-        {children}
-      </View>
-    </sharedMenuRadio.Provider>
-  )
-}
+// A missing parent is a bug, so the parts throw instead of guessing a flag.
+const sharedMenuOpen = createContext<MenuOpen | null>(null)
+const sharedSubOpen = createContext<SubOpen | null>(null)
+const sharedMenuRadio = createContext<MenuRadioSelection | null>(null)

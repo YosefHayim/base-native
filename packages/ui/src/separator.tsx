@@ -4,8 +4,6 @@ import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
-const separatorThickness = 1
-
 export type SeparatorOrientation = 'horizontal' | 'vertical'
 
 export type ContentDividerKind = 'singleLine' | 'dualLine' | 'backgroundFill'
@@ -26,58 +24,7 @@ interface DividerRuleProps {
   style: StyleProp<ViewStyle>
 }
 
-const looks = StyleSheet.create({
-  horizontal: {
-    height: separatorThickness,
-    width: '100%',
-    backgroundColor: theme.border,
-  },
-  vertical: {
-    width: separatorThickness,
-    height: theme.controlHeight,
-    backgroundColor: theme.border,
-  },
-  sideRule: {
-    flex: 1,
-    height: separatorThickness,
-    backgroundColor: theme.border,
-  },
-  singleLine: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    width: '100%',
-    gap: theme.actionGap,
-  },
-  dualLine: {
-    width: '100%',
-    gap: theme.actionGap,
-  },
-  centeredChild: {
-    alignItems: 'center',
-    width: '100%',
-  },
-  backgroundFill: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    width: '100%',
-    minHeight: theme.controlHeight,
-    paddingHorizontal: theme.buttonPaddingHorizontal,
-    borderRadius: theme.radiusMedium,
-    backgroundColor: theme.secondary,
-  },
-})
-
 type SeparatorLook = (typeof looks)['horizontal'] | (typeof looks)['vertical']
-
-function pickSeparatorLook(orientation: SeparatorOrientation): SeparatorLook {
-  switch (orientation) {
-    case 'horizontal':
-      return looks.horizontal
-
-    case 'vertical':
-      return looks.vertical
-  }
-}
 
 function DividerRule({ style }: DividerRuleProps) {
   return <View accessibilityRole="none" accessible={false} style={style} />
@@ -137,5 +84,58 @@ export function ContentDivider({
 
     case 'backgroundFill':
       return <View style={looks.backgroundFill}>{children}</View>
+  }
+}
+
+const separatorThickness = 1
+
+const looks = StyleSheet.create({
+  horizontal: {
+    height: separatorThickness,
+    width: '100%',
+    backgroundColor: theme.border,
+  },
+  vertical: {
+    width: separatorThickness,
+    height: theme.controlHeight,
+    backgroundColor: theme.border,
+  },
+  sideRule: {
+    flex: 1,
+    height: separatorThickness,
+    backgroundColor: theme.border,
+  },
+  singleLine: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    width: '100%',
+    gap: theme.actionGap,
+  },
+  dualLine: {
+    width: '100%',
+    gap: theme.actionGap,
+  },
+  centeredChild: {
+    alignItems: 'center',
+    width: '100%',
+  },
+  backgroundFill: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    width: '100%',
+    minHeight: theme.controlHeight,
+    paddingHorizontal: theme.buttonPaddingHorizontal,
+    borderRadius: theme.radiusMedium,
+    backgroundColor: theme.secondary,
+  },
+})
+
+function pickSeparatorLook(orientation: SeparatorOrientation): SeparatorLook {
+  switch (orientation) {
+    case 'horizontal':
+      return looks.horizontal
+
+    case 'vertical':
+      return looks.vertical
   }
 }

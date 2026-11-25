@@ -8,35 +8,6 @@ export type FeaturedIconSize = 's' | 'm' | 'l' | 'xl'
 
 export type FeaturedIconTone = 'light' | 'dark' | 'outline'
 
-function readFeaturedIconSide(size: FeaturedIconSize): number {
-  switch (size) {
-    case 's':
-      return 32
-
-    case 'm':
-      return 40
-
-    case 'l':
-      return 48
-
-    case 'xl':
-      return 56
-  }
-}
-
-function pickFeaturedIconLook(tone: FeaturedIconTone) {
-  switch (tone) {
-    case 'light':
-      return looks.light
-
-    case 'dark':
-      return looks.dark
-
-    case 'outline':
-      return looks.outline
-  }
-}
-
 interface FeaturedIconProps {
   children: ReactNode
   size?: FeaturedIconSize
@@ -79,3 +50,32 @@ const looks = StyleSheet.create({
     borderWidth: 1,
   },
 })
+
+function readFeaturedIconSide(size: FeaturedIconSize): number {
+  switch (size) {
+    case 's':
+      return 32
+
+    case 'm':
+      return 40
+
+    case 'l':
+      return 48
+
+    case 'xl':
+      return 56
+  }
+}
+
+function pickFeaturedIconLook(tone: FeaturedIconTone) {
+  switch (tone) {
+    case 'light':
+      return looks.light
+
+    case 'dark':
+      return looks.dark
+
+    case 'outline':
+      return looks.outline
+  }
+}

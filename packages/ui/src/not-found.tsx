@@ -37,52 +37,6 @@ interface NotFoundSearchProps {
   onType: (nextTypedText: string) => void
 }
 
-const looks = StyleSheet.create({
-  frame: {
-    alignSelf: 'center',
-    maxWidth: theme.dialogMaxWidth,
-    width: '100%',
-  },
-  screen: {
-    alignSelf: 'center',
-    alignItems: 'center',
-    gap: theme.dialogGap,
-    width: '100%',
-    maxWidth: theme.dialogMaxWidth,
-    padding: theme.dialogPadding,
-  },
-  code: {
-    color: theme.foreground,
-    fontSize: theme.pageTitleSize,
-    fontWeight: '600',
-    textAlign: 'center',
-  },
-  message: {
-    alignSelf: 'stretch',
-    color: theme.mutedForeground,
-    fontSize: theme.bodySize,
-    textAlign: 'center',
-  },
-  actions: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: theme.actionGap,
-  },
-  search: {
-    alignSelf: 'stretch',
-    gap: theme.actionGap,
-    width: '100%',
-  },
-  note: {
-    alignSelf: 'stretch',
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-    textAlign: 'center',
-  },
-})
-
 function showCode(kind: NotFoundKind, code: string) {
   const isMaintenance = kind == 'maintenance'
 
@@ -212,3 +166,49 @@ export function NotFound({
     </Entrance>
   )
 }
+
+const looks = StyleSheet.create({
+  frame: {
+    alignSelf: 'center',
+    maxWidth: theme.dialogMaxWidth,
+    width: '100%',
+  },
+  screen: {
+    alignSelf: 'center',
+    alignItems: 'center',
+    gap: theme.dialogGap,
+    width: '100%',
+    maxWidth: theme.dialogMaxWidth,
+    padding: theme.dialogPadding,
+  },
+  code: {
+    color: theme.foreground,
+    fontSize: theme.pageTitleSize,
+    fontWeight: '600',
+    textAlign: 'center',
+  },
+  message: {
+    alignSelf: 'stretch',
+    color: theme.mutedForeground,
+    fontSize: theme.bodySize,
+    textAlign: 'center',
+  },
+  actions: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: theme.actionGap,
+  },
+  search: {
+    alignSelf: 'stretch',
+    gap: theme.actionGap,
+    width: '100%',
+  },
+  note: {
+    alignSelf: 'stretch',
+    color: theme.foreground,
+    fontSize: theme.labelSize,
+    textAlign: 'center',
+  },
+})

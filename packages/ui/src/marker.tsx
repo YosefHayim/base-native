@@ -10,8 +10,6 @@ import {
 import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
-const MARKER_RULE_THICKNESS = 1
-
 export type MarkerVariant = 'default' | 'separator' | 'border'
 
 interface MarkerProps {
@@ -34,41 +32,6 @@ interface MarkerContentProps {
 interface MarkerChildProps {
   children: ReactNode
 }
-
-const looks = StyleSheet.create({
-  row: {
-    width: '100%',
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: theme.actionGap,
-  },
-  border: {
-    borderBottomWidth: MARKER_RULE_THICKNESS,
-    borderBottomColor: theme.border,
-    paddingBottom: theme.actionGap,
-  },
-  rule: {
-    flex: 1,
-    minWidth: 0,
-    height: MARKER_RULE_THICKNESS,
-    backgroundColor: theme.border,
-  },
-  icon: {
-    width: theme.controlHeightExtraSmall,
-    height: theme.controlHeightExtraSmall,
-    flexShrink: 0,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  content: {
-    flexShrink: 1,
-    minWidth: 0,
-  },
-  words: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-  },
-})
 
 function MarkerChild({ children }: MarkerChildProps) {
   const isStringChild = typeof children == 'string'
@@ -142,3 +105,40 @@ export function MarkerContent({ children, style }: MarkerContentProps) {
     </View>
   )
 }
+
+const MARKER_RULE_THICKNESS = 1
+
+const looks = StyleSheet.create({
+  row: {
+    width: '100%',
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: theme.actionGap,
+  },
+  border: {
+    borderBottomWidth: MARKER_RULE_THICKNESS,
+    borderBottomColor: theme.border,
+    paddingBottom: theme.actionGap,
+  },
+  rule: {
+    flex: 1,
+    minWidth: 0,
+    height: MARKER_RULE_THICKNESS,
+    backgroundColor: theme.border,
+  },
+  icon: {
+    width: theme.controlHeightExtraSmall,
+    height: theme.controlHeightExtraSmall,
+    flexShrink: 0,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  content: {
+    flexShrink: 1,
+    minWidth: 0,
+  },
+  words: {
+    color: theme.mutedForeground,
+    fontSize: theme.labelSize,
+  },
+})

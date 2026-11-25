@@ -8,6 +8,56 @@ import {
 import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
+interface TextareaProps {
+  value?: string
+  defaultValue?: string
+  onChangeText?: (typedText: string) => void
+  placeholder?: string
+  disabled?: boolean
+  invalid?: boolean
+  style?: StyleProp<TextStyle>
+  entrance?: EntrancePreset
+}
+
+type TextareaWriting = Pick<
+  TextareaProps,
+  'value' | 'defaultValue' | 'onChangeText' | 'placeholder'
+>
+
+export function Textarea({
+  value,
+  defaultValue,
+  onChangeText,
+  placeholder,
+  disabled = false,
+  invalid = false,
+  style,
+  entrance = 'rise',
+}: TextareaProps) {
+  const isFieldDisabled = disabled
+  const isEditable = isFieldDisabled == false
+  const invalidLook = pickInvalidLook(invalid)
+  const disabledLook = pickDisabledLook(isFieldDisabled)
+
+  const withTyped = includeTyped({}, value)
+  const withDefault = includeDefault(withTyped, defaultValue)
+  const withChange = includeChange(withDefault, onChangeText)
+  const writing = includePlaceholder(withChange, placeholder)
+
+  return (
+    <Entrance preset={entrance} style={looks.fill}>
+      <TextInput
+        accessibilityState={{ disabled: isFieldDisabled }}
+        editable={isEditable}
+        multiline={true}
+        placeholderTextColor={theme.mutedForeground}
+        style={[looks.field, invalidLook, disabledLook, style]}
+        {...writing}
+      />
+    </Entrance>
+  )
+}
+
 const textareaMinHeight = 64
 const textareaBorderWidth = 1
 
@@ -36,22 +86,6 @@ const looks = StyleSheet.create({
     opacity: theme.disabledOpacity,
   },
 })
-
-interface TextareaProps {
-  value?: string
-  defaultValue?: string
-  onChangeText?: (typedText: string) => void
-  placeholder?: string
-  disabled?: boolean
-  invalid?: boolean
-  style?: StyleProp<TextStyle>
-  entrance?: EntrancePreset
-}
-
-type TextareaWriting = Pick<
-  TextareaProps,
-  'value' | 'defaultValue' | 'onChangeText' | 'placeholder'
->
 
 // Leave a missing string off the field so TextInput stays uncontrolled.
 function includeTyped(
@@ -136,38 +170,4 @@ function pickDisabledLook(isDisabled: boolean) {
   }
 
   return null
-}
-
-export function Textarea({
-  value,
-  defaultValue,
-  onChangeText,
-  placeholder,
-  disabled = false,
-  invalid = false,
-  style,
-  entrance = 'rise',
-}: TextareaProps) {
-  const isFieldDisabled = disabled
-  const isEditable = isFieldDisabled == false
-  const invalidLook = pickInvalidLook(invalid)
-  const disabledLook = pickDisabledLook(isFieldDisabled)
-
-  const withTyped = includeTyped({}, value)
-  const withDefault = includeDefault(withTyped, defaultValue)
-  const withChange = includeChange(withDefault, onChangeText)
-  const writing = includePlaceholder(withChange, placeholder)
-
-  return (
-    <Entrance preset={entrance} style={looks.fill}>
-      <TextInput
-        accessibilityState={{ disabled: isFieldDisabled }}
-        editable={isEditable}
-        multiline={true}
-        placeholderTextColor={theme.mutedForeground}
-        style={[looks.field, invalidLook, disabledLook, style]}
-        {...writing}
-      />
-    </Entrance>
-  )
 }

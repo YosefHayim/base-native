@@ -17,66 +17,6 @@ import {
 import { TextField } from './text-field'
 import { theme } from './theme'
 
-const hairlineWidth = 1
-
-const looks = StyleSheet.create({
-  screen: {
-    width: '100%',
-    backgroundColor: theme.background,
-  },
-  main: {
-    width: '100%',
-    maxWidth: theme.dialogMaxWidth,
-    padding: theme.dialogPadding,
-  },
-  mainWide: {
-    width: '100%',
-    padding: theme.dialogPadding,
-  },
-  stack: {
-    width: '100%',
-    gap: theme.dialogGap,
-  },
-  boxed: {
-    width: '100%',
-    gap: theme.dialogGap,
-    padding: theme.dialogPadding,
-    borderWidth: hairlineWidth,
-    borderColor: theme.border,
-    borderRadius: theme.radiusLarge,
-    backgroundColor: theme.card,
-  },
-  profile: {
-    width: '100%',
-    gap: theme.captionGap,
-  },
-  profileWide: {
-    width: '100%',
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    gap: theme.dialogGap,
-  },
-  title: {
-    color: theme.foreground,
-    fontSize: theme.titleSize,
-    fontWeight: '500',
-  },
-  name: {
-    color: theme.foreground,
-    fontSize: theme.titleSize,
-    fontWeight: '600',
-  },
-  line: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-  },
-  confirmation: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-  },
-})
-
 export type InformationalPage =
   | 'tradeHistory'
   | 'tradeHistoryWide'
@@ -260,58 +200,6 @@ function showNoteLine(line: string) {
       {line}
     </Text>
   )
-}
-
-function readIsWidePage(page: InformationalPage): boolean {
-  const isTradeWide = page == 'tradeHistoryWide'
-
-  if (isTradeWide) {
-    return true
-  }
-
-  const isOrdersWide = page == 'ordersWide'
-
-  if (isOrdersWide) {
-    return true
-  }
-
-  const isProfileWide = page == 'profileWide'
-
-  if (isProfileWide) {
-    return true
-  }
-
-  return false
-}
-
-function pickMainLook(page: InformationalPage) {
-  const isWidePage = readIsWidePage(page)
-
-  if (isWidePage) {
-    return looks.mainWide
-  }
-
-  return looks.main
-}
-
-function pickBoxedLook(isBoxed: boolean) {
-  const isInsideBox = isBoxed
-
-  if (isInsideBox) {
-    return looks.boxed
-  }
-
-  return looks.stack
-}
-
-function pickProfileLook(isWide: boolean) {
-  const isSpread = isWide
-
-  if (isSpread) {
-    return looks.profileWide
-  }
-
-  return looks.profile
 }
 
 function LedgerPane({ table }: LedgerPaneProps) {
@@ -599,4 +487,116 @@ export function InformationalScreen({
       </View>
     </Entrance>
   )
+}
+
+const hairlineWidth = 1
+
+const looks = StyleSheet.create({
+  screen: {
+    width: '100%',
+    backgroundColor: theme.background,
+  },
+  main: {
+    width: '100%',
+    maxWidth: theme.dialogMaxWidth,
+    padding: theme.dialogPadding,
+  },
+  mainWide: {
+    width: '100%',
+    padding: theme.dialogPadding,
+  },
+  stack: {
+    width: '100%',
+    gap: theme.dialogGap,
+  },
+  boxed: {
+    width: '100%',
+    gap: theme.dialogGap,
+    padding: theme.dialogPadding,
+    borderWidth: hairlineWidth,
+    borderColor: theme.border,
+    borderRadius: theme.radiusLarge,
+    backgroundColor: theme.card,
+  },
+  profile: {
+    width: '100%',
+    gap: theme.captionGap,
+  },
+  profileWide: {
+    width: '100%',
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: theme.dialogGap,
+  },
+  title: {
+    color: theme.foreground,
+    fontSize: theme.titleSize,
+    fontWeight: '500',
+  },
+  name: {
+    color: theme.foreground,
+    fontSize: theme.titleSize,
+    fontWeight: '600',
+  },
+  line: {
+    color: theme.mutedForeground,
+    fontSize: theme.labelSize,
+  },
+  confirmation: {
+    color: theme.foreground,
+    fontSize: theme.labelSize,
+  },
+})
+
+function readIsWidePage(page: InformationalPage): boolean {
+  const isTradeWide = page == 'tradeHistoryWide'
+
+  if (isTradeWide) {
+    return true
+  }
+
+  const isOrdersWide = page == 'ordersWide'
+
+  if (isOrdersWide) {
+    return true
+  }
+
+  const isProfileWide = page == 'profileWide'
+
+  if (isProfileWide) {
+    return true
+  }
+
+  return false
+}
+
+function pickMainLook(page: InformationalPage) {
+  const isWidePage = readIsWidePage(page)
+
+  if (isWidePage) {
+    return looks.mainWide
+  }
+
+  return looks.main
+}
+
+function pickBoxedLook(isBoxed: boolean) {
+  const isInsideBox = isBoxed
+
+  if (isInsideBox) {
+    return looks.boxed
+  }
+
+  return looks.stack
+}
+
+function pickProfileLook(isWide: boolean) {
+  const isSpread = isWide
+
+  if (isSpread) {
+    return looks.profileWide
+  }
+
+  return looks.profile
 }

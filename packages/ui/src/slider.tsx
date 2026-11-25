@@ -12,139 +12,6 @@ import {
 import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
-export function readSliderThumbs(
-  value: readonly number[] | null,
-  defaultValue: readonly number[] | null,
-  min: number,
-  max: number,
-): readonly number[] {
-  const isValuePassed = value != null
-
-  if (isValuePassed) {
-    return value
-  }
-
-  const isDefaultPassed = defaultValue != null
-
-  if (isDefaultPassed) {
-    return defaultValue
-  }
-
-  return [min, max]
-}
-
-export function clampThumb(
-  candidate: number,
-  min: number,
-  max: number,
-  step: number,
-): number {
-  const isBelowMin = candidate < min
-
-  if (isBelowMin) {
-    return min
-  }
-
-  const isAboveMax = candidate > max
-
-  if (isAboveMax) {
-    return max
-  }
-
-  const isStepFlat = step == 0
-
-  if (isStepFlat) {
-    return candidate
-  }
-
-  const stepsFromMin = Math.round((candidate - min) / step)
-  const snapped = min + stepsFromMin * step
-
-  const isSnappedAboveMax = snapped > max
-
-  if (isSnappedAboveMax) {
-    return max
-  }
-
-  return snapped
-}
-
-const TRACK_THICKNESS = 6
-const VERTICAL_TRACK_MIN_HEIGHT = 176
-const FULL_STRETCH = '100%' as const
-const RANGE_START_PERCENT = 0
-const RANGE_END_PERCENT = 100
-const CROSS_START = 0
-const THUMB_HALF = theme.switchThumb / 2
-const THUMB_CENTER_SHIFT = -THUMB_HALF
-
-const thumbBorderWidth = 1
-const trackCornerRadius = TRACK_THICKNESS / 2
-const trackGrow = 1
-
-const looks = StyleSheet.create({
-  root: {
-    position: 'relative',
-  },
-  rootHorizontal: {
-    width: FULL_STRETCH,
-    height: theme.switchThumb,
-    justifyContent: 'center',
-  },
-  rootVertical: {
-    width: theme.switchThumb,
-    minHeight: VERTICAL_TRACK_MIN_HEIGHT,
-    alignItems: 'center',
-  },
-  track: {
-    position: 'relative',
-    borderRadius: trackCornerRadius,
-    backgroundColor: theme.secondary,
-    overflow: 'hidden',
-  },
-  trackHorizontal: {
-    width: FULL_STRETCH,
-    height: TRACK_THICKNESS,
-  },
-  trackVertical: {
-    width: TRACK_THICKNESS,
-    minHeight: VERTICAL_TRACK_MIN_HEIGHT,
-    flexGrow: trackGrow,
-  },
-  range: {
-    position: 'absolute',
-    backgroundColor: theme.primary,
-  },
-  rangeHorizontal: {
-    top: CROSS_START,
-    height: TRACK_THICKNESS,
-  },
-  rangeVertical: {
-    left: CROSS_START,
-    width: TRACK_THICKNESS,
-  },
-  thumb: {
-    position: 'absolute',
-    width: theme.switchThumb,
-    height: theme.switchThumb,
-    borderRadius: THUMB_HALF,
-    backgroundColor: theme.background,
-    borderColor: theme.primary,
-    borderWidth: thumbBorderWidth,
-  },
-  thumbHorizontal: {
-    top: CROSS_START,
-    marginLeft: THUMB_CENTER_SHIFT,
-  },
-  thumbVertical: {
-    left: CROSS_START,
-    marginBottom: THUMB_CENTER_SHIFT,
-  },
-  disabled: {
-    opacity: theme.disabledOpacity,
-  },
-})
-
 type SliderOrientation = 'horizontal' | 'vertical'
 
 interface SliderProps {
@@ -216,6 +83,357 @@ interface ThumbSpot {
 interface NearestThumb {
   index: number
   distance: number
+}
+
+export function Slider({
+  value,
+  defaultValue,
+  onValueChange,
+  min = 0,
+  max = 100,
+  step = 1,
+  orientation = 'horizontal',
+  disabled = false,
+  style,
+  entrance = 'rise',
+}: SliderProps) {
+  const layoutRef = useRef<TrackLayout | null>(null)
+  const draggedThumbIndex = useRef<number | null>(null)
+  const session = useRef<SliderSession | null>(null)
+
+  function createHeldThumbs(): readonly number[] {
+    const passedDefault = defaultValue ?? null
+    const startingThumbs = readSliderThumbs(null, passedDefault, min, max)
+
+    return startingThumbs.slice()
+  }
+
+  const [heldThumbs, setHeldThumbs] = useState(createHeldThumbs)
+  const [pan, setPan] = useState<ReturnType<typeof PanResponder.create> | null>(
+    null,
+  )
+
+  useLayoutEffect(function connectSliderPan() {
+    function claimDrag() {
+      const sliderSession = session.current
+
+      const isMissingSession = sliderSession == null
+
+      if (isMissingSession) {
+        return false
+      }
+
+      const isDragBlocked = sliderSession.disabled
+
+      if (isDragBlocked) {
+        return false
+      }
+
+      return true
+    }
+
+    function applyThumbDrag(trackLayout: TrackLayout, pointer: SliderPointer) {
+      const sliderSession = session.current
+
+      const isMissingSession = sliderSession == null
+
+      if (isMissingSession) {
+        return
+      }
+
+      const isDragBlocked = sliderSession.disabled
+
+      if (isDragBlocked) {
+        return
+      }
+
+      const drag = {
+        thumbs: sliderSession.shownThumbs,
+        min: sliderSession.min,
+        max: sliderSession.max,
+        step: sliderSession.step,
+        orientation: sliderSession.orientation,
+        trackLayout,
+        pointer,
+        thumbIndex: draggedThumbIndex.current,
+      }
+
+      const dragged = readThumbDrag(drag)
+
+      const isThereNoDrag = dragged == null
+
+      if (isThereNoDrag) {
+        return
+      }
+
+      draggedThumbIndex.current = dragged.thumbIndex
+      publishThumbs(sliderSession, dragged.nextThumbs)
+    }
+
+    function placeThumb(pointer: SliderPointer) {
+      const trackLayout = layoutRef.current
+
+      const isMissingLayout = trackLayout == null
+
+      if (isMissingLayout) {
+        return
+      }
+
+      applyThumbDrag(trackLayout, pointer)
+    }
+
+    function placeThumbAtGrant(event: GestureResponderEvent) {
+      draggedThumbIndex.current = null
+      const pointer = readPointer(event)
+
+      placeThumb(pointer)
+
+      return true
+    }
+
+    function placeThumbAtMove(event: GestureResponderEvent) {
+      const pointer = readPointer(event)
+
+      placeThumb(pointer)
+
+      return true
+    }
+
+    function keepThumbDrag() {
+      return false
+    }
+
+    setPan(
+      PanResponder.create({
+        onStartShouldSetPanResponder: claimDrag,
+        onMoveShouldSetPanResponder: claimDrag,
+        onPanResponderGrant: placeThumbAtGrant,
+        onPanResponderMove: placeThumbAtMove,
+        onPanResponderTerminationRequest: keepThumbDrag,
+      }),
+    )
+  }, [])
+
+  const passedThumbs = value ?? null
+  const shownThumbs = readShownThumbs(passedThumbs, heldThumbs)
+  const changeThumbs = onValueChange ?? null
+  const isControlled = passedThumbs != null
+
+  useLayoutEffect(
+    function rememberSliderSession() {
+      session.current = {
+        shownThumbs,
+        min,
+        max,
+        step,
+        orientation,
+        disabled,
+        isControlled,
+        onValueChange: changeThumbs,
+        writeHeldThumbs: setHeldThumbs,
+      }
+    },
+    [
+      changeThumbs,
+      disabled,
+      isControlled,
+      max,
+      min,
+      orientation,
+      shownThumbs,
+      step,
+    ],
+  )
+
+  function showThumb(spot: ThumbSpot) {
+    const thumbEdge = pickThumbEdge(orientation)
+    const thumbAlong = placeThumbAlong(spot.percent, orientation)
+
+    return (
+      <View
+        accessibilityRole="adjustable"
+        accessibilityState={{ disabled }}
+        accessibilityValue={{
+          min,
+          max,
+          now: spot.thumb,
+        }}
+        key={spot.spotKey}
+        pointerEvents="none"
+        style={[looks.thumb, thumbEdge, thumbAlong]}
+      />
+    )
+  }
+
+  function rememberLayout(event: LayoutChangeEvent) {
+    layoutRef.current = {
+      width: event.nativeEvent.layout.width,
+      height: event.nativeEvent.layout.height,
+    }
+  }
+
+  const chosenRootLook = pickRootLook(orientation, disabled)
+  const chosenTrackLook = pickTrackLook(orientation)
+  const chosenRangeDirection = pickRangeDirection(orientation)
+
+  const rangeStart = readRangeStartPercent(shownThumbs, min, max)
+  const rangeEnd = readRangeEndPercent(shownThumbs, min, max)
+  const rangePlace = placeRangeLook(rangeStart, rangeEnd, orientation)
+
+  const thumbSpots = listThumbSpots(shownThumbs, min, max)
+  const dragHandlers = readPanHandlers(pan)
+
+  const rootLook = [chosenRootLook, style]
+  const entranceLook = [looks.root, pickOrientationRoot(orientation)]
+
+  // Children ignore touches so the location stays on this root.
+  return (
+    <Entrance preset={entrance} style={entranceLook}>
+      <View
+        hitSlop={THUMB_HALF}
+        {...dragHandlers}
+        onLayout={rememberLayout}
+        style={rootLook}
+      >
+        <View pointerEvents="none" style={[looks.track, chosenTrackLook]}>
+          <View style={[looks.range, chosenRangeDirection, rangePlace]} />
+        </View>
+
+        {thumbSpots.map(showThumb)}
+      </View>
+    </Entrance>
+  )
+}
+
+const TRACK_THICKNESS = 6
+const VERTICAL_TRACK_MIN_HEIGHT = 176
+const FULL_STRETCH = '100%' as const
+const CROSS_START = 0
+const THUMB_HALF = theme.switchThumb / 2
+const THUMB_CENTER_SHIFT = -THUMB_HALF
+
+const thumbBorderWidth = 1
+const trackCornerRadius = TRACK_THICKNESS / 2
+const trackGrow = 1
+
+const looks = StyleSheet.create({
+  root: {
+    position: 'relative',
+  },
+  rootHorizontal: {
+    width: FULL_STRETCH,
+    height: theme.switchThumb,
+    justifyContent: 'center',
+  },
+  rootVertical: {
+    width: theme.switchThumb,
+    minHeight: VERTICAL_TRACK_MIN_HEIGHT,
+    alignItems: 'center',
+  },
+  track: {
+    position: 'relative',
+    borderRadius: trackCornerRadius,
+    backgroundColor: theme.secondary,
+    overflow: 'hidden',
+  },
+  trackHorizontal: {
+    width: FULL_STRETCH,
+    height: TRACK_THICKNESS,
+  },
+  trackVertical: {
+    width: TRACK_THICKNESS,
+    minHeight: VERTICAL_TRACK_MIN_HEIGHT,
+    flexGrow: trackGrow,
+  },
+  range: {
+    position: 'absolute',
+    backgroundColor: theme.primary,
+  },
+  rangeHorizontal: {
+    top: CROSS_START,
+    height: TRACK_THICKNESS,
+  },
+  rangeVertical: {
+    left: CROSS_START,
+    width: TRACK_THICKNESS,
+  },
+  thumb: {
+    position: 'absolute',
+    width: theme.switchThumb,
+    height: theme.switchThumb,
+    borderRadius: THUMB_HALF,
+    backgroundColor: theme.background,
+    borderColor: theme.primary,
+    borderWidth: thumbBorderWidth,
+  },
+  thumbHorizontal: {
+    top: CROSS_START,
+    marginLeft: THUMB_CENTER_SHIFT,
+  },
+  thumbVertical: {
+    left: CROSS_START,
+    marginBottom: THUMB_CENTER_SHIFT,
+  },
+  disabled: {
+    opacity: theme.disabledOpacity,
+  },
+})
+
+export function readSliderThumbs(
+  value: readonly number[] | null,
+  defaultValue: readonly number[] | null,
+  min: number,
+  max: number,
+): readonly number[] {
+  const isValuePassed = value != null
+
+  if (isValuePassed) {
+    return value
+  }
+
+  const isDefaultPassed = defaultValue != null
+
+  if (isDefaultPassed) {
+    return defaultValue
+  }
+
+  return [min, max]
+}
+
+export function clampThumb(
+  candidate: number,
+  min: number,
+  max: number,
+  step: number,
+): number {
+  const isBelowMin = candidate < min
+
+  if (isBelowMin) {
+    return min
+  }
+
+  const isAboveMax = candidate > max
+
+  if (isAboveMax) {
+    return max
+  }
+
+  const isStepFlat = step == 0
+
+  if (isStepFlat) {
+    return candidate
+  }
+
+  const stepsFromMin = Math.round((candidate - min) / step)
+  const snapped = min + stepsFromMin * step
+
+  const isSnappedAboveMax = snapped > max
+
+  if (isSnappedAboveMax) {
+    return max
+  }
+
+  return snapped
 }
 
 function readPercentLabel(percent: number): `${number}%` {
@@ -592,223 +810,5 @@ function placeRangeLook(
       return { bottom: start, height: spanLabel }
   }
 }
-
-export function Slider({
-  value,
-  defaultValue,
-  onValueChange,
-  min = 0,
-  max = 100,
-  step = 1,
-  orientation = 'horizontal',
-  disabled = false,
-  style,
-  entrance = 'rise',
-}: SliderProps) {
-  const layoutRef = useRef<TrackLayout | null>(null)
-  const draggedThumbIndex = useRef<number | null>(null)
-  const session = useRef<SliderSession | null>(null)
-
-  function createHeldThumbs(): readonly number[] {
-    const passedDefault = defaultValue ?? null
-    const startingThumbs = readSliderThumbs(null, passedDefault, min, max)
-
-    return startingThumbs.slice()
-  }
-
-  const [heldThumbs, setHeldThumbs] = useState(createHeldThumbs)
-  const [pan, setPan] = useState<ReturnType<typeof PanResponder.create> | null>(
-    null,
-  )
-
-  useLayoutEffect(function connectSliderPan() {
-    function claimDrag() {
-      const sliderSession = session.current
-
-      const isMissingSession = sliderSession == null
-
-      if (isMissingSession) {
-        return false
-      }
-
-      const isDragBlocked = sliderSession.disabled
-
-      if (isDragBlocked) {
-        return false
-      }
-
-      return true
-    }
-
-    function applyThumbDrag(trackLayout: TrackLayout, pointer: SliderPointer) {
-      const sliderSession = session.current
-
-      const isMissingSession = sliderSession == null
-
-      if (isMissingSession) {
-        return
-      }
-
-      const isDragBlocked = sliderSession.disabled
-
-      if (isDragBlocked) {
-        return
-      }
-
-      const drag = {
-        thumbs: sliderSession.shownThumbs,
-        min: sliderSession.min,
-        max: sliderSession.max,
-        step: sliderSession.step,
-        orientation: sliderSession.orientation,
-        trackLayout,
-        pointer,
-        thumbIndex: draggedThumbIndex.current,
-      }
-
-      const dragged = readThumbDrag(drag)
-
-      const isThereNoDrag = dragged == null
-
-      if (isThereNoDrag) {
-        return
-      }
-
-      draggedThumbIndex.current = dragged.thumbIndex
-      publishThumbs(sliderSession, dragged.nextThumbs)
-    }
-
-    function placeThumb(pointer: SliderPointer) {
-      const trackLayout = layoutRef.current
-
-      const isMissingLayout = trackLayout == null
-
-      if (isMissingLayout) {
-        return
-      }
-
-      applyThumbDrag(trackLayout, pointer)
-    }
-
-    function placeThumbAtGrant(event: GestureResponderEvent) {
-      draggedThumbIndex.current = null
-      const pointer = readPointer(event)
-
-      placeThumb(pointer)
-
-      return true
-    }
-
-    function placeThumbAtMove(event: GestureResponderEvent) {
-      const pointer = readPointer(event)
-
-      placeThumb(pointer)
-
-      return true
-    }
-
-    function keepThumbDrag() {
-      return false
-    }
-
-    setPan(
-      PanResponder.create({
-        onStartShouldSetPanResponder: claimDrag,
-        onMoveShouldSetPanResponder: claimDrag,
-        onPanResponderGrant: placeThumbAtGrant,
-        onPanResponderMove: placeThumbAtMove,
-        onPanResponderTerminationRequest: keepThumbDrag,
-      }),
-    )
-  }, [])
-
-  const passedThumbs = value ?? null
-  const shownThumbs = readShownThumbs(passedThumbs, heldThumbs)
-  const changeThumbs = onValueChange ?? null
-  const isControlled = passedThumbs != null
-
-  useLayoutEffect(
-    function rememberSliderSession() {
-      session.current = {
-        shownThumbs,
-        min,
-        max,
-        step,
-        orientation,
-        disabled,
-        isControlled,
-        onValueChange: changeThumbs,
-        writeHeldThumbs: setHeldThumbs,
-      }
-    },
-    [
-      changeThumbs,
-      disabled,
-      isControlled,
-      max,
-      min,
-      orientation,
-      shownThumbs,
-      step,
-    ],
-  )
-
-  function showThumb(spot: ThumbSpot) {
-    const thumbEdge = pickThumbEdge(orientation)
-    const thumbAlong = placeThumbAlong(spot.percent, orientation)
-
-    return (
-      <View
-        accessibilityRole="adjustable"
-        accessibilityState={{ disabled }}
-        accessibilityValue={{
-          min,
-          max,
-          now: spot.thumb,
-        }}
-        key={spot.spotKey}
-        pointerEvents="none"
-        style={[looks.thumb, thumbEdge, thumbAlong]}
-      />
-    )
-  }
-
-  function rememberLayout(event: LayoutChangeEvent) {
-    layoutRef.current = {
-      width: event.nativeEvent.layout.width,
-      height: event.nativeEvent.layout.height,
-    }
-  }
-
-  const chosenRootLook = pickRootLook(orientation, disabled)
-  const chosenTrackLook = pickTrackLook(orientation)
-  const chosenRangeDirection = pickRangeDirection(orientation)
-
-  const rangeStart = readRangeStartPercent(shownThumbs, min, max)
-  const rangeEnd = readRangeEndPercent(shownThumbs, min, max)
-  const rangePlace = placeRangeLook(rangeStart, rangeEnd, orientation)
-
-  const thumbSpots = listThumbSpots(shownThumbs, min, max)
-  const dragHandlers = readPanHandlers(pan)
-
-  const rootLook = [chosenRootLook, style]
-  const entranceLook = [looks.root, pickOrientationRoot(orientation)]
-
-  // Children ignore touches so the location stays on this root.
-  return (
-    <Entrance preset={entrance} style={entranceLook}>
-      <View
-        hitSlop={THUMB_HALF}
-        {...dragHandlers}
-        onLayout={rememberLayout}
-        style={rootLook}
-      >
-        <View pointerEvents="none" style={[looks.track, chosenTrackLook]}>
-          <View style={[looks.range, chosenRangeDirection, rangePlace]} />
-        </View>
-
-        {thumbSpots.map(showThumb)}
-      </View>
-    </Entrance>
-  )
-}
+const RANGE_START_PERCENT = 0
+const RANGE_END_PERCENT = 100

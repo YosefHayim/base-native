@@ -16,198 +16,6 @@ import {
 import { type FieldKind, TextField } from './text-field'
 import { theme } from './theme'
 
-const choiceMinHeight = 72
-const hairlineWidth = 1
-const memberCardMinWidth = 160
-const memberColumnWidth = 180
-const narrowFieldWidth = 280
-const settingsMainMaxWidth = 720
-
-const looks = StyleSheet.create({
-  screen: {
-    width: '100%',
-    backgroundColor: theme.background,
-  },
-  main: {
-    gap: theme.dialogGap,
-    maxWidth: settingsMainMaxWidth,
-    padding: theme.dialogPadding,
-    width: '100%',
-  },
-  pageTitle: {
-    color: theme.foreground,
-    fontSize: theme.titleSize,
-    fontWeight: '600',
-  },
-  pageNote: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-  },
-  fieldStack: {
-    gap: theme.dialogGap,
-    width: '100%',
-  },
-  fieldLine: {
-    flexDirection: 'row',
-    gap: theme.dialogGap,
-    width: '100%',
-  },
-  fieldNarrow: {
-    alignSelf: 'center',
-    gap: theme.dialogGap,
-    maxWidth: narrowFieldWidth,
-    width: '100%',
-  },
-  fieldShare: {
-    flex: 1,
-  },
-  card: {
-    backgroundColor: theme.background,
-    borderColor: theme.border,
-    borderRadius: theme.radiusLarge,
-    borderWidth: hairlineWidth,
-    gap: theme.captionGap,
-    padding: theme.dialogPadding,
-  },
-  band: {
-    backgroundColor: theme.secondary,
-    borderRadius: theme.radiusLarge,
-    gap: theme.captionGap,
-    padding: theme.dialogPadding,
-  },
-  dividedLine: {
-    alignItems: 'center',
-    borderBottomColor: theme.border,
-    borderBottomWidth: hairlineWidth,
-    flexDirection: 'row',
-    gap: theme.dialogGap,
-    justifyContent: 'space-between',
-    paddingVertical: theme.actionGap,
-  },
-  choiceLine: {
-    flexDirection: 'row',
-    gap: theme.dialogGap,
-    width: '100%',
-  },
-  choice: {
-    alignItems: 'center',
-    borderRadius: theme.radiusLarge,
-    borderWidth: hairlineWidth,
-    flex: 1,
-    justifyContent: 'center',
-    minHeight: choiceMinHeight,
-    padding: theme.dialogPadding,
-  },
-  choicePicked: {
-    backgroundColor: theme.secondary,
-    borderColor: theme.foreground,
-  },
-  choiceResting: {
-    backgroundColor: theme.background,
-    borderColor: theme.border,
-  },
-  choiceLabel: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-    fontWeight: '500',
-  },
-  teamCards: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: theme.dialogGap,
-    width: '100%',
-  },
-  memberCard: {
-    flexGrow: 1,
-    minWidth: memberCardMinWidth,
-  },
-  memberSplit: {
-    borderBottomColor: theme.border,
-    borderBottomWidth: hairlineWidth,
-    gap: theme.captionGap,
-    paddingVertical: theme.actionGap,
-  },
-  memberName: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-    fontWeight: '500',
-  },
-  memberRole: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-  },
-  memberColumn: {
-    width: memberColumnWidth,
-  },
-  billingBeside: {
-    alignItems: 'center',
-    flexDirection: 'row',
-    gap: theme.dialogGap,
-    justifyContent: 'space-between',
-    width: '100%',
-  },
-  billingCentered: {
-    alignItems: 'center',
-    gap: theme.captionGap,
-    width: '100%',
-  },
-  planName: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-    fontWeight: '500',
-  },
-  planPrice: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-  },
-  priceLeadText: {
-    color: theme.foreground,
-    fontSize: theme.pageTitleSize,
-    fontWeight: '600',
-  },
-  centeredText: {
-    textAlign: 'center',
-  },
-  noticeCardLine: {
-    alignItems: 'center',
-    flexDirection: 'row',
-    gap: theme.dialogGap,
-    justifyContent: 'space-between',
-  },
-  switchLead: {
-    alignItems: 'center',
-    backgroundColor: theme.secondary,
-    borderRadius: theme.radiusMedium,
-    flexDirection: 'row-reverse',
-    gap: theme.dialogGap,
-    justifyContent: 'space-between',
-    padding: theme.actionGap,
-  },
-  noticeLabel: {
-    color: theme.foreground,
-    flexShrink: 1,
-    fontSize: theme.labelSize,
-  },
-  connectionCards: {
-    flexDirection: 'row',
-    gap: theme.dialogGap,
-    width: '100%',
-  },
-  connectionName: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-    fontWeight: '500',
-  },
-  connectionStatus: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-  },
-  saved: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-  },
-})
-
 export type SettingsPageKind =
   | 'profile'
   | 'profileTwo'
@@ -381,134 +189,11 @@ interface MembersTableProps {
   settings: SettingsScreenProps
 }
 
-function pickProfileLook(arrangement: ProfileArrangement) {
-  switch (arrangement) {
-    case 'stacked':
-      return looks.fieldStack
-
-    case 'paired':
-      return looks.fieldLine
-
-    case 'narrow':
-      return looks.fieldNarrow
-  }
-}
-
-function pickChoiceLook(isPicked: boolean) {
-  const isChoicePicked = isPicked
-
-  if (isChoicePicked) {
-    return [looks.choice, looks.choicePicked]
-  }
-
-  return [looks.choice, looks.choiceResting]
-}
-
-function pickTeamLook(arrangement: TeamArrangement) {
-  switch (arrangement) {
-    case 'lines':
-      return looks.fieldStack
-
-    case 'cards':
-      return looks.teamCards
-
-    case 'split':
-      return looks.fieldStack
-  }
-}
-
-function pickMemberLook(arrangement: TeamArrangement) {
-  switch (arrangement) {
-    case 'lines':
-      return looks.dividedLine
-
-    case 'cards':
-      return [looks.card, looks.memberCard]
-
-    case 'split':
-      return looks.memberSplit
-  }
-}
-
-function pickBillingLook(arrangement: BillingArrangement) {
-  switch (arrangement) {
-    case 'stacked':
-      return looks.fieldStack
-
-    case 'beside':
-      return looks.billingBeside
-
-    case 'priceLead':
-      return looks.fieldStack
-
-    case 'card':
-      return [looks.card, looks.fieldStack]
-
-    case 'band':
-      return [looks.band, looks.fieldStack]
-
-    case 'centered':
-      return looks.billingCentered
-  }
-}
-
-function pickPlanLook(arrangement: BillingArrangement) {
-  const isCentered = arrangement == 'centered'
-
-  if (isCentered) {
-    return [looks.planName, looks.centeredText]
-  }
-
-  return looks.planName
-}
-
-function pickPriceLook(arrangement: BillingArrangement) {
-  const isPriceLead = arrangement == 'priceLead'
-
-  if (isPriceLead) {
-    return looks.priceLeadText
-  }
-
-  const isCentered = arrangement == 'centered'
-
-  if (isCentered) {
-    return [looks.planPrice, looks.centeredText]
-  }
-
-  return looks.planPrice
-}
-
-function pickNoticeLook(arrangement: NoticeArrangement) {
-  switch (arrangement) {
-    case 'lines':
-      return looks.dividedLine
-
-    case 'cards':
-      return [looks.card, looks.noticeCardLine]
-
-    case 'switchFirst':
-      return looks.switchLead
-  }
-}
-
-function pickConnectionListLook(arrangement: ConnectionArrangement) {
-  const isCards = arrangement == 'cards'
-
-  if (isCards) {
-    return looks.connectionCards
-  }
-
-  return looks.fieldStack
-}
-
-function pickConnectionLook(arrangement: ConnectionArrangement) {
-  switch (arrangement) {
-    case 'lines':
-      return looks.dividedLine
-
-    case 'cards':
-      return [looks.card, looks.fieldShare]
-  }
+interface NamedFieldProps {
+  fieldKind: FieldKind
+  label: string
+  placeholder: string
+  startingText: string
 }
 
 function showHeading(heading: string) {
@@ -537,13 +222,6 @@ function showNamedField(fieldPart: FieldPart) {
       startingText={fieldPart.startingText}
     />
   )
-}
-
-interface NamedFieldProps {
-  fieldKind: FieldKind
-  label: string
-  placeholder: string
-  startingText: string
 }
 
 function NamedField({
@@ -933,4 +611,326 @@ export function SettingsScreen(settings: SettingsScreenProps) {
       </View>
     </Entrance>
   )
+}
+
+const choiceMinHeight = 72
+const hairlineWidth = 1
+const memberCardMinWidth = 160
+const memberColumnWidth = 180
+const narrowFieldWidth = 280
+const settingsMainMaxWidth = 720
+
+const looks = StyleSheet.create({
+  screen: {
+    width: '100%',
+    backgroundColor: theme.background,
+  },
+  main: {
+    gap: theme.dialogGap,
+    maxWidth: settingsMainMaxWidth,
+    padding: theme.dialogPadding,
+    width: '100%',
+  },
+  pageTitle: {
+    color: theme.foreground,
+    fontSize: theme.titleSize,
+    fontWeight: '600',
+  },
+  pageNote: {
+    color: theme.mutedForeground,
+    fontSize: theme.labelSize,
+  },
+  fieldStack: {
+    gap: theme.dialogGap,
+    width: '100%',
+  },
+  fieldLine: {
+    flexDirection: 'row',
+    gap: theme.dialogGap,
+    width: '100%',
+  },
+  fieldNarrow: {
+    alignSelf: 'center',
+    gap: theme.dialogGap,
+    maxWidth: narrowFieldWidth,
+    width: '100%',
+  },
+  fieldShare: {
+    flex: 1,
+  },
+  card: {
+    backgroundColor: theme.background,
+    borderColor: theme.border,
+    borderRadius: theme.radiusLarge,
+    borderWidth: hairlineWidth,
+    gap: theme.captionGap,
+    padding: theme.dialogPadding,
+  },
+  band: {
+    backgroundColor: theme.secondary,
+    borderRadius: theme.radiusLarge,
+    gap: theme.captionGap,
+    padding: theme.dialogPadding,
+  },
+  dividedLine: {
+    alignItems: 'center',
+    borderBottomColor: theme.border,
+    borderBottomWidth: hairlineWidth,
+    flexDirection: 'row',
+    gap: theme.dialogGap,
+    justifyContent: 'space-between',
+    paddingVertical: theme.actionGap,
+  },
+  choiceLine: {
+    flexDirection: 'row',
+    gap: theme.dialogGap,
+    width: '100%',
+  },
+  choice: {
+    alignItems: 'center',
+    borderRadius: theme.radiusLarge,
+    borderWidth: hairlineWidth,
+    flex: 1,
+    justifyContent: 'center',
+    minHeight: choiceMinHeight,
+    padding: theme.dialogPadding,
+  },
+  choicePicked: {
+    backgroundColor: theme.secondary,
+    borderColor: theme.foreground,
+  },
+  choiceResting: {
+    backgroundColor: theme.background,
+    borderColor: theme.border,
+  },
+  choiceLabel: {
+    color: theme.foreground,
+    fontSize: theme.labelSize,
+    fontWeight: '500',
+  },
+  teamCards: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: theme.dialogGap,
+    width: '100%',
+  },
+  memberCard: {
+    flexGrow: 1,
+    minWidth: memberCardMinWidth,
+  },
+  memberSplit: {
+    borderBottomColor: theme.border,
+    borderBottomWidth: hairlineWidth,
+    gap: theme.captionGap,
+    paddingVertical: theme.actionGap,
+  },
+  memberName: {
+    color: theme.foreground,
+    fontSize: theme.labelSize,
+    fontWeight: '500',
+  },
+  memberRole: {
+    color: theme.mutedForeground,
+    fontSize: theme.labelSize,
+  },
+  memberColumn: {
+    width: memberColumnWidth,
+  },
+  billingBeside: {
+    alignItems: 'center',
+    flexDirection: 'row',
+    gap: theme.dialogGap,
+    justifyContent: 'space-between',
+    width: '100%',
+  },
+  billingCentered: {
+    alignItems: 'center',
+    gap: theme.captionGap,
+    width: '100%',
+  },
+  planName: {
+    color: theme.foreground,
+    fontSize: theme.labelSize,
+    fontWeight: '500',
+  },
+  planPrice: {
+    color: theme.foreground,
+    fontSize: theme.labelSize,
+  },
+  priceLeadText: {
+    color: theme.foreground,
+    fontSize: theme.pageTitleSize,
+    fontWeight: '600',
+  },
+  centeredText: {
+    textAlign: 'center',
+  },
+  noticeCardLine: {
+    alignItems: 'center',
+    flexDirection: 'row',
+    gap: theme.dialogGap,
+    justifyContent: 'space-between',
+  },
+  switchLead: {
+    alignItems: 'center',
+    backgroundColor: theme.secondary,
+    borderRadius: theme.radiusMedium,
+    flexDirection: 'row-reverse',
+    gap: theme.dialogGap,
+    justifyContent: 'space-between',
+    padding: theme.actionGap,
+  },
+  noticeLabel: {
+    color: theme.foreground,
+    flexShrink: 1,
+    fontSize: theme.labelSize,
+  },
+  connectionCards: {
+    flexDirection: 'row',
+    gap: theme.dialogGap,
+    width: '100%',
+  },
+  connectionName: {
+    color: theme.foreground,
+    fontSize: theme.labelSize,
+    fontWeight: '500',
+  },
+  connectionStatus: {
+    color: theme.mutedForeground,
+    fontSize: theme.labelSize,
+  },
+  saved: {
+    color: theme.foreground,
+    fontSize: theme.labelSize,
+  },
+})
+
+function pickProfileLook(arrangement: ProfileArrangement) {
+  switch (arrangement) {
+    case 'stacked':
+      return looks.fieldStack
+
+    case 'paired':
+      return looks.fieldLine
+
+    case 'narrow':
+      return looks.fieldNarrow
+  }
+}
+
+function pickChoiceLook(isPicked: boolean) {
+  const isChoicePicked = isPicked
+
+  if (isChoicePicked) {
+    return [looks.choice, looks.choicePicked]
+  }
+
+  return [looks.choice, looks.choiceResting]
+}
+
+function pickTeamLook(arrangement: TeamArrangement) {
+  switch (arrangement) {
+    case 'lines':
+      return looks.fieldStack
+
+    case 'cards':
+      return looks.teamCards
+
+    case 'split':
+      return looks.fieldStack
+  }
+}
+
+function pickMemberLook(arrangement: TeamArrangement) {
+  switch (arrangement) {
+    case 'lines':
+      return looks.dividedLine
+
+    case 'cards':
+      return [looks.card, looks.memberCard]
+
+    case 'split':
+      return looks.memberSplit
+  }
+}
+
+function pickBillingLook(arrangement: BillingArrangement) {
+  switch (arrangement) {
+    case 'stacked':
+      return looks.fieldStack
+
+    case 'beside':
+      return looks.billingBeside
+
+    case 'priceLead':
+      return looks.fieldStack
+
+    case 'card':
+      return [looks.card, looks.fieldStack]
+
+    case 'band':
+      return [looks.band, looks.fieldStack]
+
+    case 'centered':
+      return looks.billingCentered
+  }
+}
+
+function pickPlanLook(arrangement: BillingArrangement) {
+  const isCentered = arrangement == 'centered'
+
+  if (isCentered) {
+    return [looks.planName, looks.centeredText]
+  }
+
+  return looks.planName
+}
+
+function pickPriceLook(arrangement: BillingArrangement) {
+  const isPriceLead = arrangement == 'priceLead'
+
+  if (isPriceLead) {
+    return looks.priceLeadText
+  }
+
+  const isCentered = arrangement == 'centered'
+
+  if (isCentered) {
+    return [looks.planPrice, looks.centeredText]
+  }
+
+  return looks.planPrice
+}
+
+function pickNoticeLook(arrangement: NoticeArrangement) {
+  switch (arrangement) {
+    case 'lines':
+      return looks.dividedLine
+
+    case 'cards':
+      return [looks.card, looks.noticeCardLine]
+
+    case 'switchFirst':
+      return looks.switchLead
+  }
+}
+
+function pickConnectionListLook(arrangement: ConnectionArrangement) {
+  const isCards = arrangement == 'cards'
+
+  if (isCards) {
+    return looks.connectionCards
+  }
+
+  return looks.fieldStack
+}
+
+function pickConnectionLook(arrangement: ConnectionArrangement) {
+  switch (arrangement) {
+    case 'lines':
+      return looks.dividedLine
+
+    case 'cards':
+      return [looks.card, looks.fieldShare]
+  }
 }

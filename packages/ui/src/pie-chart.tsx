@@ -62,10 +62,224 @@ interface DrawnSlice {
   spot: LabelSpot
 }
 
-const labelGap = 28
-const sliceStrokeWidth = 1
+interface PieChartNamesProps {
+  isVisible: boolean
+  slices: readonly (DrawnSlice | null)[]
+}
+
+interface PieChartLegendRowProps {
+  slice: DrawnSlice
+}
+
+interface PieChartLegendProps {
+  isVisible: boolean
+  slices: readonly (DrawnSlice | null)[]
+}
+
+function showSlice(slice: DrawnSlice | null) {
+  const isMissing = slice == null
+
+  if (isMissing) {
+    return null
+  }
+
+  const isPathEmpty = slice.path == ''
+
+  if (isPathEmpty) {
+    return null
+  }
+
+  // evenodd cuts the inner loop out when the slice is a full donut.
+  return (
+    <Path
+      key={slice.name}
+      d={slice.path}
+      fill={slice.color}
+      fillRule="evenodd"
+      stroke={slice.color}
+      strokeLinejoin="round"
+      strokeWidth={sliceStrokeWidth}
+    />
+  )
+}
+
+function showSliceName(slice: DrawnSlice | null) {
+  const isMissing = slice == null
+
+  if (isMissing) {
+    return null
+  }
+
+  const isPathEmpty = slice.path == ''
+
+  if (isPathEmpty) {
+    return null
+  }
+
+  return (
+    <G key={slice.name}>
+      <Line
+        stroke={slice.color}
+        strokeWidth={sliceStrokeWidth}
+        x1={slice.spot.startLeft}
+        x2={slice.spot.endLeft}
+        y1={slice.spot.startTop}
+        y2={slice.spot.endTop}
+      />
+
+      <SliceLabel
+        alignmentBaseline="middle"
+        fill={theme.foreground}
+        fontSize={theme.labelSize}
+        textAnchor="middle"
+        x={slice.spot.nameLeft}
+        y={slice.spot.nameTop}
+      >
+        {slice.name}
+      </SliceLabel>
+    </G>
+  )
+}
+
+function PieChartNames({ isVisible, slices }: PieChartNamesProps) {
+  const isHidden = isVisible == false
+
+  if (isHidden) {
+    return null
+  }
+
+  return <G>{slices.map(showSliceName)}</G>
+}
+
+function PieChartLegendRow({ slice }: PieChartLegendRowProps) {
+  const dotLook = { backgroundColor: slice.color }
+
+  return (
+    <View style={looks.legendRow}>
+      <View style={[looks.dot, dotLook]} />
+      <Text style={looks.legendName}>{slice.name}</Text>
+      <Text style={looks.legendAmount}>{slice.amount}</Text>
+    </View>
+  )
+}
+
+function showLegendRow(slice: DrawnSlice | null) {
+  const isMissing = slice == null
+
+  if (isMissing) {
+    return null
+  }
+
+  return <PieChartLegendRow key={slice.name} slice={slice} />
+}
+
+function PieChartLegend({ isVisible, slices }: PieChartLegendProps) {
+  const isHidden = isVisible == false
+
+  if (isHidden) {
+    return null
+  }
+
+  return <View style={looks.legend}>{slices.map(showLegendRow)}</View>
+}
+
+export function PieChart({
+  slices,
+  layout = 'pie',
+  style,
+  entrance = 'rise',
+}: PieChartProps) {
+  const side = readChartSide(layout)
+  const outerRadius = readOuterRadius(layout, side)
+  const innerRadius = readInnerRadius(layout, outerRadius)
+  const center = side / 2
+
+  const amounts = slices.map(readSliceAmount)
+  const turns = readSliceAngles(amounts)
+  const chartLabel = readChartLabel(slices)
+
+  const isLabeled = layout == 'labeled'
+  const isLegend = layout == 'legend'
+
+  function drawSlice(slice: PieSlice, sliceIndex: number): DrawnSlice | null {
+    const turn = turns[sliceIndex]
+
+    const isTurnMissing = turn == null
+
+    if (isTurnMissing) {
+      return null
+    }
+
+    const geometry: SliceGeometry = {
+      center,
+      endDegrees: turn.endDegrees,
+      innerRadius,
+      outerRadius,
+      startDegrees: turn.startDegrees,
+    }
+
+    const path = readSlicePath(geometry)
+    const spot = readLabelSpot(geometry)
+    const color = readSliceColor(sliceIndex)
+
+    return {
+      amount: slice.amount,
+      color,
+      name: slice.name,
+      path,
+      spot,
+    }
+  }
+
+  const drawnSlices = slices.map(drawSlice)
+
+  return (
+    <Entrance preset={entrance}>
+      <View
+        accessibilityLabel={chartLabel}
+        accessible={true}
+        style={[looks.chart, style]}
+      >
+        <Svg height={side} width={side}>
+          {drawnSlices.map(showSlice)}
+          <PieChartNames isVisible={isLabeled} slices={drawnSlices} />
+        </Svg>
+
+        <PieChartLegend isVisible={isLegend} slices={drawnSlices} />
+      </View>
+    </Entrance>
+  )
+}
 const legendDotRadius = 4
 const legendDotSide = legendDotRadius + legendDotRadius
+
+const looks = StyleSheet.create({
+  chart: {
+    alignItems: 'flex-start',
+    gap: theme.dialogGap,
+  },
+  legend: {
+    gap: theme.captionGap,
+  },
+  legendRow: {
+    alignItems: 'center',
+    flexDirection: 'row',
+    gap: theme.actionGap,
+  },
+  dot: {
+    borderRadius: legendDotRadius,
+    height: legendDotSide,
+    width: legendDotSide,
+  },
+  legendName: {
+    color: theme.foreground,
+    fontSize: theme.labelSize,
+  },
+  legendAmount: {
+    color: theme.mutedForeground,
+    fontSize: theme.labelSize,
+  },
+})
 
 function readSvgNumber(coordinate: number): string {
   const decimalScale = 100
@@ -362,219 +576,5 @@ function readChartLabel(slices: readonly PieSlice[]): string {
   return summaries.join(', ')
 }
 
-const looks = StyleSheet.create({
-  chart: {
-    alignItems: 'flex-start',
-    gap: theme.dialogGap,
-  },
-  legend: {
-    gap: theme.captionGap,
-  },
-  legendRow: {
-    alignItems: 'center',
-    flexDirection: 'row',
-    gap: theme.actionGap,
-  },
-  dot: {
-    borderRadius: legendDotRadius,
-    height: legendDotSide,
-    width: legendDotSide,
-  },
-  legendName: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-  },
-  legendAmount: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-  },
-})
-
-function showSlice(slice: DrawnSlice | null) {
-  const isMissing = slice == null
-
-  if (isMissing) {
-    return null
-  }
-
-  const isPathEmpty = slice.path == ''
-
-  if (isPathEmpty) {
-    return null
-  }
-
-  // evenodd cuts the inner loop out when the slice is a full donut.
-  return (
-    <Path
-      key={slice.name}
-      d={slice.path}
-      fill={slice.color}
-      fillRule="evenodd"
-      stroke={slice.color}
-      strokeLinejoin="round"
-      strokeWidth={sliceStrokeWidth}
-    />
-  )
-}
-
-function showSliceName(slice: DrawnSlice | null) {
-  const isMissing = slice == null
-
-  if (isMissing) {
-    return null
-  }
-
-  const isPathEmpty = slice.path == ''
-
-  if (isPathEmpty) {
-    return null
-  }
-
-  return (
-    <G key={slice.name}>
-      <Line
-        stroke={slice.color}
-        strokeWidth={sliceStrokeWidth}
-        x1={slice.spot.startLeft}
-        x2={slice.spot.endLeft}
-        y1={slice.spot.startTop}
-        y2={slice.spot.endTop}
-      />
-
-      <SliceLabel
-        alignmentBaseline="middle"
-        fill={theme.foreground}
-        fontSize={theme.labelSize}
-        textAnchor="middle"
-        x={slice.spot.nameLeft}
-        y={slice.spot.nameTop}
-      >
-        {slice.name}
-      </SliceLabel>
-    </G>
-  )
-}
-
-interface PieChartNamesProps {
-  isVisible: boolean
-  slices: readonly (DrawnSlice | null)[]
-}
-
-function PieChartNames({ isVisible, slices }: PieChartNamesProps) {
-  const isHidden = isVisible == false
-
-  if (isHidden) {
-    return null
-  }
-
-  return <G>{slices.map(showSliceName)}</G>
-}
-
-interface PieChartLegendRowProps {
-  slice: DrawnSlice
-}
-
-function PieChartLegendRow({ slice }: PieChartLegendRowProps) {
-  const dotLook = { backgroundColor: slice.color }
-
-  return (
-    <View style={looks.legendRow}>
-      <View style={[looks.dot, dotLook]} />
-      <Text style={looks.legendName}>{slice.name}</Text>
-      <Text style={looks.legendAmount}>{slice.amount}</Text>
-    </View>
-  )
-}
-
-function showLegendRow(slice: DrawnSlice | null) {
-  const isMissing = slice == null
-
-  if (isMissing) {
-    return null
-  }
-
-  return <PieChartLegendRow key={slice.name} slice={slice} />
-}
-
-interface PieChartLegendProps {
-  isVisible: boolean
-  slices: readonly (DrawnSlice | null)[]
-}
-
-function PieChartLegend({ isVisible, slices }: PieChartLegendProps) {
-  const isHidden = isVisible == false
-
-  if (isHidden) {
-    return null
-  }
-
-  return <View style={looks.legend}>{slices.map(showLegendRow)}</View>
-}
-
-export function PieChart({
-  slices,
-  layout = 'pie',
-  style,
-  entrance = 'rise',
-}: PieChartProps) {
-  const side = readChartSide(layout)
-  const outerRadius = readOuterRadius(layout, side)
-  const innerRadius = readInnerRadius(layout, outerRadius)
-  const center = side / 2
-
-  const amounts = slices.map(readSliceAmount)
-  const turns = readSliceAngles(amounts)
-  const chartLabel = readChartLabel(slices)
-
-  const isLabeled = layout == 'labeled'
-  const isLegend = layout == 'legend'
-
-  function drawSlice(slice: PieSlice, sliceIndex: number): DrawnSlice | null {
-    const turn = turns[sliceIndex]
-
-    const isTurnMissing = turn == null
-
-    if (isTurnMissing) {
-      return null
-    }
-
-    const geometry: SliceGeometry = {
-      center,
-      endDegrees: turn.endDegrees,
-      innerRadius,
-      outerRadius,
-      startDegrees: turn.startDegrees,
-    }
-
-    const path = readSlicePath(geometry)
-    const spot = readLabelSpot(geometry)
-    const color = readSliceColor(sliceIndex)
-
-    return {
-      amount: slice.amount,
-      color,
-      name: slice.name,
-      path,
-      spot,
-    }
-  }
-
-  const drawnSlices = slices.map(drawSlice)
-
-  return (
-    <Entrance preset={entrance}>
-      <View
-        accessibilityLabel={chartLabel}
-        accessible={true}
-        style={[looks.chart, style]}
-      >
-        <Svg height={side} width={side}>
-          {drawnSlices.map(showSlice)}
-          <PieChartNames isVisible={isLabeled} slices={drawnSlices} />
-        </Svg>
-
-        <PieChartLegend isVisible={isLegend} slices={drawnSlices} />
-      </View>
-    </Entrance>
-  )
-}
+const labelGap = 28
+const sliceStrokeWidth = 1

@@ -29,37 +29,17 @@ interface FileUploadProps {
   entrance?: EntrancePreset
 }
 
-export function readByteLabel(byteCount: number): string {
-  const byteStep = 1024
-  const isUnderAKilobyte = byteCount < byteStep
-
-  if (isUnderAKilobyte) {
-    return `${byteCount} B`
-  }
-
-  const kilobytes = byteCount / byteStep
-  const isUnderAMegabyte = kilobytes < byteStep
-
-  if (isUnderAMegabyte) {
-    const roundedKilobytes = Math.round(kilobytes)
-
-    return `${roundedKilobytes} KB`
-  }
-
-  const megabytes = kilobytes / byteStep
-  const roundedMegabytes = Math.round(megabytes)
-
-  return `${roundedMegabytes} MB`
-}
-
-function readProgressWidth(progress: number): `${number}%` {
-  return `${progress}%`
-}
-
 interface FileUploadRetryProps {
   isFailed: boolean
   label: string
   onPress: () => void
+}
+
+interface FileUploadRowProps {
+  file: UploadFile
+  retryLabel: string
+  onRemove: (fileId: string) => void
+  onRetry: (fileId: string) => void
 }
 
 function FileUploadRetry({ isFailed, label, onPress }: FileUploadRetryProps) {
@@ -72,13 +52,6 @@ function FileUploadRetry({ isFailed, label, onPress }: FileUploadRetryProps) {
   }
 
   return null
-}
-
-interface FileUploadRowProps {
-  file: UploadFile
-  retryLabel: string
-  onRemove: (fileId: string) => void
-  onRetry: (fileId: string) => void
 }
 
 function FileUploadClose() {
@@ -142,16 +115,6 @@ function FileUploadRow({
 
 function showUploadRow(upload: FileUploadRowProps) {
   return <FileUploadRow key={upload.file.id} {...upload} />
-}
-
-function pickZoneLook(isDisabled: boolean) {
-  const isZoneClosed = isDisabled
-
-  if (isZoneClosed) {
-    return [looks.zone, looks.zoneClosed]
-  }
-
-  return looks.zone
 }
 
 export function FileUpload({
@@ -267,3 +230,40 @@ const looks = StyleSheet.create({
     backgroundColor: theme.foreground,
   },
 })
+
+export function readByteLabel(byteCount: number): string {
+  const byteStep = 1024
+  const isUnderAKilobyte = byteCount < byteStep
+
+  if (isUnderAKilobyte) {
+    return `${byteCount} B`
+  }
+
+  const kilobytes = byteCount / byteStep
+  const isUnderAMegabyte = kilobytes < byteStep
+
+  if (isUnderAMegabyte) {
+    const roundedKilobytes = Math.round(kilobytes)
+
+    return `${roundedKilobytes} KB`
+  }
+
+  const megabytes = kilobytes / byteStep
+  const roundedMegabytes = Math.round(megabytes)
+
+  return `${roundedMegabytes} MB`
+}
+
+function readProgressWidth(progress: number): `${number}%` {
+  return `${progress}%`
+}
+
+function pickZoneLook(isDisabled: boolean) {
+  const isZoneClosed = isDisabled
+
+  if (isZoneClosed) {
+    return [looks.zone, looks.zoneClosed]
+  }
+
+  return looks.zone
+}

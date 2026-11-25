@@ -13,13 +13,6 @@ import {
 import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
-const HAIRLINE_BORDER_WIDTH = 1
-const MEDIA_SIDE = 64
-const smallContentMaxWidth = 320
-const horizontalPlateWidth = 160
-const sideFill = 1
-const tightEdge = 0
-
 type AlertDialogContentSize = 'default' | 'sm'
 type AlertDialogContentLayout = 'stacked' | 'horizontal'
 type AlertDialogChoiceVariant =
@@ -36,8 +29,330 @@ interface AlertDialogOpen {
   changeOpen: (nextOpen: boolean) => void
 }
 
-// A missing parent is a bug, so the parts throw instead of guessing a flag.
-const sharedAlertDialogOpen = createContext<AlertDialogOpen | null>(null)
+interface AlertDialogBodyProps {
+  layout: AlertDialogContentLayout
+  children: ReactNode
+}
+
+interface AlertDialogProps {
+  open?: boolean
+  defaultOpen?: boolean
+  onOpenChange?: (open: boolean) => void
+  children: ReactNode
+  entrance?: EntrancePreset
+}
+
+interface AlertDialogTriggerProps {
+  children: ReactNode
+  style?: StyleProp<ViewStyle>
+}
+
+interface AlertDialogPortalProps {
+  children: ReactNode
+}
+
+interface AlertDialogOverlayProps {
+  style?: StyleProp<ViewStyle>
+}
+
+interface AlertDialogContentProps {
+  children: ReactNode
+  size?: AlertDialogContentSize
+  layout?: AlertDialogContentLayout
+  style?: StyleProp<ViewStyle>
+}
+
+interface AlertDialogHeaderProps {
+  children: ReactNode
+  style?: StyleProp<ViewStyle>
+}
+
+interface AlertDialogFooterProps {
+  children: ReactNode
+  style?: StyleProp<ViewStyle>
+}
+
+interface AlertDialogTitleProps {
+  children: ReactNode
+  style?: StyleProp<TextStyle>
+}
+
+interface AlertDialogDescriptionProps {
+  children: ReactNode
+  style?: StyleProp<TextStyle>
+}
+
+interface AlertDialogMediaProps {
+  children: ReactNode
+  style?: StyleProp<ViewStyle>
+}
+
+interface ChoiceLabelProps {
+  children: ReactNode
+  labelLook: StyleProp<TextStyle>
+}
+
+interface ClosingPressableProps {
+  children: ReactNode
+  onPress: (() => void) | undefined
+  variant: AlertDialogChoiceVariant
+  size: AlertDialogChoiceSize
+  style: StyleProp<ViewStyle> | undefined
+}
+
+interface AlertDialogActionProps {
+  children: ReactNode
+  onPress?: () => void
+  variant?: AlertDialogChoiceVariant
+  size?: AlertDialogChoiceSize
+  style?: StyleProp<ViewStyle>
+}
+
+interface AlertDialogCancelProps {
+  children: ReactNode
+  onPress?: () => void
+  variant?: AlertDialogChoiceVariant
+  size?: AlertDialogChoiceSize
+  style?: StyleProp<ViewStyle>
+}
+
+function AlertDialogBody({
+  layout,
+  children,
+}: AlertDialogBodyProps): ReactNode {
+  switch (layout) {
+    case 'horizontal':
+      return (
+        <>
+          <View style={looks.plate} />
+          <View style={looks.side}>{children}</View>
+        </>
+      )
+
+    case 'stacked':
+      return children
+  }
+}
+
+export function AlertDialog({
+  open,
+  defaultOpen = false,
+  onOpenChange,
+  children,
+  entrance = 'rise',
+}: AlertDialogProps) {
+  const [storedOpen, setStoredOpen] = useState(defaultOpen)
+  const isOpen = readOpenFlag(open, storedOpen)
+
+  function changeOpen(nextOpen: boolean) {
+    const isUncontrolled = open == null
+
+    if (isUncontrolled) {
+      setStoredOpen(nextOpen)
+    }
+
+    const isMissingChange = onOpenChange == null
+
+    if (isMissingChange) {
+      return
+    }
+
+    onOpenChange(nextOpen)
+  }
+
+  const openFlags: AlertDialogOpen = {
+    isOpen,
+    changeOpen,
+  }
+
+  return (
+    <Entrance preset={entrance}>
+      <sharedAlertDialogOpen.Provider value={openFlags}>
+        {children}
+      </sharedAlertDialogOpen.Provider>
+    </Entrance>
+  )
+}
+
+export function AlertDialogTrigger({
+  children,
+  style,
+}: AlertDialogTriggerProps) {
+  const openFlags = useAlertDialogOpen()
+
+  function handleTriggerPress() {
+    openFlags.changeOpen(true)
+  }
+
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityState={{ expanded: openFlags.isOpen }}
+      onPress={handleTriggerPress}
+      style={[looks.trigger, style]}
+    >
+      {children}
+    </Pressable>
+  )
+}
+
+export function AlertDialogOverlay({ style }: AlertDialogOverlayProps) {
+  return <View style={[looks.overlay, style]} />
+}
+
+export function AlertDialogContent({
+  children,
+  size = 'default',
+  layout = 'stacked',
+  style,
+}: AlertDialogContentProps) {
+  const openFlags = useAlertDialogOpen()
+  const widthLook = pickContentWidth(size)
+  const arrangement = pickContentArrangement(layout)
+
+  return (
+    <AlertDialogPortal>
+      <Modal
+        animationType="fade"
+        transparent
+        visible={openFlags.isOpen}
+        onRequestClose={handleRequestClose}
+      >
+        <View style={looks.stage}>
+          <AlertDialogOverlay />
+
+          <View pointerEvents="box-none" style={looks.center}>
+            <View
+              accessibilityViewIsModal
+              style={[looks.content, arrangement, widthLook, style]}
+            >
+              <AlertDialogBody layout={layout}>{children}</AlertDialogBody>
+            </View>
+          </View>
+        </View>
+      </Modal>
+    </AlertDialogPortal>
+  )
+}
+
+export function AlertDialogHeader({ children, style }: AlertDialogHeaderProps) {
+  return <View style={[looks.header, style]}>{children}</View>
+}
+
+export function AlertDialogFooter({ children, style }: AlertDialogFooterProps) {
+  return <View style={[looks.footer, style]}>{children}</View>
+}
+
+export function AlertDialogTitle({ children, style }: AlertDialogTitleProps) {
+  return (
+    <Text accessibilityRole="header" style={[looks.title, style]}>
+      {children}
+    </Text>
+  )
+}
+
+export function AlertDialogDescription({
+  children,
+  style,
+}: AlertDialogDescriptionProps) {
+  return <Text style={[looks.description, style]}>{children}</Text>
+}
+
+export function AlertDialogMedia({ children, style }: AlertDialogMediaProps) {
+  return <View style={[looks.media, style]}>{children}</View>
+}
+
+function ChoiceLabel({ children, labelLook }: ChoiceLabelProps) {
+  const isStringLabel = typeof children == 'string'
+
+  if (isStringLabel == false) {
+    return children
+  }
+
+  return <Text style={labelLook}>{children}</Text>
+}
+
+function ClosingPressable({
+  children,
+  onPress,
+  variant,
+  size,
+  style,
+}: ClosingPressableProps) {
+  const openFlags = useAlertDialogOpen()
+  const plate = pickChoicePlate(variant)
+  const tone = pickChoiceLabel(variant)
+  const height = pickChoiceHeight(size)
+
+  const labelLook = [looks.choiceLabel, tone]
+  const extraLook = style ?? null
+  const choiceLook = [looks.choice, height, plate, extraLook]
+
+  function handleChoicePress() {
+    const isPressGiven = onPress != null
+
+    if (isPressGiven) {
+      onPress()
+    }
+
+    openFlags.changeOpen(false)
+  }
+
+  return (
+    <Pressable
+      accessibilityRole="button"
+      onPress={handleChoicePress}
+      style={choiceLook}
+    >
+      <ChoiceLabel labelLook={labelLook}>{children}</ChoiceLabel>
+    </Pressable>
+  )
+}
+
+export function AlertDialogAction({
+  children,
+  onPress,
+  variant = 'default',
+  size = 'default',
+  style,
+}: AlertDialogActionProps) {
+  return (
+    <ClosingPressable
+      onPress={onPress}
+      size={size}
+      style={style}
+      variant={variant}
+    >
+      {children}
+    </ClosingPressable>
+  )
+}
+
+export function AlertDialogCancel({
+  children,
+  onPress,
+  variant = 'outline',
+  size = 'default',
+  style,
+}: AlertDialogCancelProps) {
+  return (
+    <ClosingPressable
+      onPress={onPress}
+      size={size}
+      style={style}
+      variant={variant}
+    >
+      {children}
+    </ClosingPressable>
+  )
+}
+
+const HAIRLINE_BORDER_WIDTH = 1
+const MEDIA_SIDE = 64
+const smallContentMaxWidth = 320
+const horizontalPlateWidth = 160
+const sideFill = 1
+const tightEdge = 0
 
 const looks = StyleSheet.create({
   stage: {
@@ -206,29 +521,6 @@ function pickContentArrangement(
   }
 }
 
-interface AlertDialogBodyProps {
-  layout: AlertDialogContentLayout
-  children: ReactNode
-}
-
-function AlertDialogBody({
-  layout,
-  children,
-}: AlertDialogBodyProps): ReactNode {
-  switch (layout) {
-    case 'horizontal':
-      return (
-        <>
-          <View style={looks.plate} />
-          <View style={looks.side}>{children}</View>
-        </>
-      )
-
-    case 'stacked':
-      return children
-  }
-}
-
 function pickChoicePlate(variant: AlertDialogChoiceVariant): ViewStyle {
   switch (variant) {
     case 'default':
@@ -303,301 +595,9 @@ function handleRequestClose() {
   return
 }
 
-interface AlertDialogProps {
-  open?: boolean
-  defaultOpen?: boolean
-  onOpenChange?: (open: boolean) => void
-  children: ReactNode
-  entrance?: EntrancePreset
-}
-
-export function AlertDialog({
-  open,
-  defaultOpen = false,
-  onOpenChange,
-  children,
-  entrance = 'rise',
-}: AlertDialogProps) {
-  const [storedOpen, setStoredOpen] = useState(defaultOpen)
-  const isOpen = readOpenFlag(open, storedOpen)
-
-  function changeOpen(nextOpen: boolean) {
-    const isUncontrolled = open == null
-
-    if (isUncontrolled) {
-      setStoredOpen(nextOpen)
-    }
-
-    const isMissingChange = onOpenChange == null
-
-    if (isMissingChange) {
-      return
-    }
-
-    onOpenChange(nextOpen)
-  }
-
-  const openFlags: AlertDialogOpen = {
-    isOpen,
-    changeOpen,
-  }
-
-  return (
-    <Entrance preset={entrance}>
-      <sharedAlertDialogOpen.Provider value={openFlags}>
-        {children}
-      </sharedAlertDialogOpen.Provider>
-    </Entrance>
-  )
-}
-
-interface AlertDialogTriggerProps {
-  children: ReactNode
-  style?: StyleProp<ViewStyle>
-}
-
-export function AlertDialogTrigger({
-  children,
-  style,
-}: AlertDialogTriggerProps) {
-  const openFlags = useAlertDialogOpen()
-
-  function handleTriggerPress() {
-    openFlags.changeOpen(true)
-  }
-
-  return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityState={{ expanded: openFlags.isOpen }}
-      onPress={handleTriggerPress}
-      style={[looks.trigger, style]}
-    >
-      {children}
-    </Pressable>
-  )
-}
-
-interface AlertDialogPortalProps {
-  children: ReactNode
-}
-
 export function AlertDialogPortal({ children }: AlertDialogPortalProps) {
   return children
 }
 
-interface AlertDialogOverlayProps {
-  style?: StyleProp<ViewStyle>
-}
-
-export function AlertDialogOverlay({ style }: AlertDialogOverlayProps) {
-  return <View style={[looks.overlay, style]} />
-}
-
-interface AlertDialogContentProps {
-  children: ReactNode
-  size?: AlertDialogContentSize
-  layout?: AlertDialogContentLayout
-  style?: StyleProp<ViewStyle>
-}
-
-export function AlertDialogContent({
-  children,
-  size = 'default',
-  layout = 'stacked',
-  style,
-}: AlertDialogContentProps) {
-  const openFlags = useAlertDialogOpen()
-  const widthLook = pickContentWidth(size)
-  const arrangement = pickContentArrangement(layout)
-
-  return (
-    <AlertDialogPortal>
-      <Modal
-        animationType="fade"
-        transparent
-        visible={openFlags.isOpen}
-        onRequestClose={handleRequestClose}
-      >
-        <View style={looks.stage}>
-          <AlertDialogOverlay />
-
-          <View pointerEvents="box-none" style={looks.center}>
-            <View
-              accessibilityViewIsModal
-              style={[looks.content, arrangement, widthLook, style]}
-            >
-              <AlertDialogBody layout={layout}>{children}</AlertDialogBody>
-            </View>
-          </View>
-        </View>
-      </Modal>
-    </AlertDialogPortal>
-  )
-}
-
-interface AlertDialogHeaderProps {
-  children: ReactNode
-  style?: StyleProp<ViewStyle>
-}
-
-export function AlertDialogHeader({ children, style }: AlertDialogHeaderProps) {
-  return <View style={[looks.header, style]}>{children}</View>
-}
-
-interface AlertDialogFooterProps {
-  children: ReactNode
-  style?: StyleProp<ViewStyle>
-}
-
-export function AlertDialogFooter({ children, style }: AlertDialogFooterProps) {
-  return <View style={[looks.footer, style]}>{children}</View>
-}
-
-interface AlertDialogTitleProps {
-  children: ReactNode
-  style?: StyleProp<TextStyle>
-}
-
-export function AlertDialogTitle({ children, style }: AlertDialogTitleProps) {
-  return (
-    <Text accessibilityRole="header" style={[looks.title, style]}>
-      {children}
-    </Text>
-  )
-}
-
-interface AlertDialogDescriptionProps {
-  children: ReactNode
-  style?: StyleProp<TextStyle>
-}
-
-export function AlertDialogDescription({
-  children,
-  style,
-}: AlertDialogDescriptionProps) {
-  return <Text style={[looks.description, style]}>{children}</Text>
-}
-
-interface AlertDialogMediaProps {
-  children: ReactNode
-  style?: StyleProp<ViewStyle>
-}
-
-export function AlertDialogMedia({ children, style }: AlertDialogMediaProps) {
-  return <View style={[looks.media, style]}>{children}</View>
-}
-
-interface ChoiceLabelProps {
-  children: ReactNode
-  labelLook: StyleProp<TextStyle>
-}
-
-function ChoiceLabel({ children, labelLook }: ChoiceLabelProps) {
-  const isStringLabel = typeof children == 'string'
-
-  if (isStringLabel == false) {
-    return children
-  }
-
-  return <Text style={labelLook}>{children}</Text>
-}
-
-interface ClosingPressableProps {
-  children: ReactNode
-  onPress: (() => void) | undefined
-  variant: AlertDialogChoiceVariant
-  size: AlertDialogChoiceSize
-  style: StyleProp<ViewStyle> | undefined
-}
-
-function ClosingPressable({
-  children,
-  onPress,
-  variant,
-  size,
-  style,
-}: ClosingPressableProps) {
-  const openFlags = useAlertDialogOpen()
-  const plate = pickChoicePlate(variant)
-  const tone = pickChoiceLabel(variant)
-  const height = pickChoiceHeight(size)
-
-  const labelLook = [looks.choiceLabel, tone]
-  const extraLook = style ?? null
-  const choiceLook = [looks.choice, height, plate, extraLook]
-
-  function handleChoicePress() {
-    const isPressGiven = onPress != null
-
-    if (isPressGiven) {
-      onPress()
-    }
-
-    openFlags.changeOpen(false)
-  }
-
-  return (
-    <Pressable
-      accessibilityRole="button"
-      onPress={handleChoicePress}
-      style={choiceLook}
-    >
-      <ChoiceLabel labelLook={labelLook}>{children}</ChoiceLabel>
-    </Pressable>
-  )
-}
-
-interface AlertDialogActionProps {
-  children: ReactNode
-  onPress?: () => void
-  variant?: AlertDialogChoiceVariant
-  size?: AlertDialogChoiceSize
-  style?: StyleProp<ViewStyle>
-}
-
-export function AlertDialogAction({
-  children,
-  onPress,
-  variant = 'default',
-  size = 'default',
-  style,
-}: AlertDialogActionProps) {
-  return (
-    <ClosingPressable
-      onPress={onPress}
-      size={size}
-      style={style}
-      variant={variant}
-    >
-      {children}
-    </ClosingPressable>
-  )
-}
-
-interface AlertDialogCancelProps {
-  children: ReactNode
-  onPress?: () => void
-  variant?: AlertDialogChoiceVariant
-  size?: AlertDialogChoiceSize
-  style?: StyleProp<ViewStyle>
-}
-
-export function AlertDialogCancel({
-  children,
-  onPress,
-  variant = 'outline',
-  size = 'default',
-  style,
-}: AlertDialogCancelProps) {
-  return (
-    <ClosingPressable
-      onPress={onPress}
-      size={size}
-      style={style}
-      variant={variant}
-    >
-      {children}
-    </ClosingPressable>
-  )
-}
+// A missing parent is a bug, so the parts throw instead of guessing a flag.
+const sharedAlertDialogOpen = createContext<AlertDialogOpen | null>(null)

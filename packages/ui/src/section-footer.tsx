@@ -4,6 +4,37 @@ import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
+interface SectionFooterRootProps {
+  children: ReactNode
+  isCard?: boolean
+  style?: StyleProp<ViewStyle>
+  entrance?: EntrancePreset
+}
+
+interface SectionFooterActionsProps {
+  children: ReactNode
+  style?: StyleProp<ViewStyle>
+}
+
+function SectionFooterRoot({
+  children,
+  isCard = false,
+  style,
+  entrance = 'rise',
+}: SectionFooterRootProps) {
+  const rootLook = pickRootLook(isCard, style)
+
+  return (
+    <Entrance preset={entrance} style={looks.fill}>
+      <View style={rootLook}>{children}</View>
+    </Entrance>
+  )
+}
+
+function SectionFooterActions({ children, style }: SectionFooterActionsProps) {
+  return <View style={[looks.actions, style]}>{children}</View>
+}
+
 const footerBorderWidth = 1
 const actionsFlex = 1
 
@@ -35,18 +66,6 @@ const looks = StyleSheet.create({
   },
 })
 
-interface SectionFooterRootProps {
-  children: ReactNode
-  isCard?: boolean
-  style?: StyleProp<ViewStyle>
-  entrance?: EntrancePreset
-}
-
-interface SectionFooterActionsProps {
-  children: ReactNode
-  style?: StyleProp<ViewStyle>
-}
-
 function pickRootLook(
   isCard: boolean,
   style: StyleProp<ViewStyle> | undefined,
@@ -58,25 +77,6 @@ function pickRootLook(
   }
 
   return [looks.root, looks.pagePadding, style]
-}
-
-function SectionFooterRoot({
-  children,
-  isCard = false,
-  style,
-  entrance = 'rise',
-}: SectionFooterRootProps) {
-  const rootLook = pickRootLook(isCard, style)
-
-  return (
-    <Entrance preset={entrance} style={looks.fill}>
-      <View style={rootLook}>{children}</View>
-    </Entrance>
-  )
-}
-
-function SectionFooterActions({ children, style }: SectionFooterActionsProps) {
-  return <View style={[looks.actions, style]}>{children}</View>
 }
 
 export const SectionFooter = {

@@ -56,6 +56,211 @@ interface ActivityGaugeRingDrawn {
   strokeColor: string
 }
 
+interface ActivityGaugeLegendRowProps {
+  ring: ActivityGaugeRingDrawn
+}
+
+function showTrack(ring: ActivityGaugeRingDrawn) {
+  return (
+    <Circle
+      key={`${ring.label}-track`}
+      cx={ring.center}
+      cy={ring.center}
+      fill="none"
+      r={ring.radius}
+      stroke={theme.border}
+      strokeWidth={ring.stroke}
+    />
+  )
+}
+
+function showArc(ring: ActivityGaugeRingDrawn) {
+  const isEmptyRing = ring.portion == 0
+
+  if (isEmptyRing) {
+    return null
+  }
+
+  const dash = readArcDash(ring.radius, ring.portion)
+
+  const isFullRing = dash == null
+
+  if (isFullRing) {
+    return (
+      <Circle
+        key={`${ring.label}-arc`}
+        cx={ring.center}
+        cy={ring.center}
+        fill="none"
+        r={ring.radius}
+        stroke={ring.strokeColor}
+        strokeWidth={ring.stroke}
+      />
+    )
+  }
+
+  // SVG strokes start at the right. This turn starts the arc at the top.
+  const arcTurn = `rotate(-90, ${ring.center}, ${ring.center})`
+
+  return (
+    <Circle
+      key={`${ring.label}-arc`}
+      cx={ring.center}
+      cy={ring.center}
+      fill="none"
+      r={ring.radius}
+      stroke={ring.strokeColor}
+      strokeDasharray={dash}
+      strokeLinecap="round"
+      strokeWidth={ring.stroke}
+      transform={arcTurn}
+    />
+  )
+}
+
+function ActivityGaugeLegendRow({ ring }: ActivityGaugeLegendRowProps) {
+  const amountLine = readAmountLine(ring)
+  const dotLook = { backgroundColor: ring.strokeColor }
+
+  return (
+    <View style={looks.legendRow}>
+      <View style={[looks.dot, dotLook]} />
+      <Text style={looks.legendLabel}>{ring.label}</Text>
+      <Text style={looks.legendAmount}>{amountLine}</Text>
+    </View>
+  )
+}
+
+function showLegendRow(ring: ActivityGaugeRingDrawn) {
+  return <ActivityGaugeLegendRow key={ring.label} ring={ring} />
+}
+
+export function ActivityGauge({
+  rings,
+  size = 'medium',
+  style,
+  subtitle,
+  title,
+  entrance = 'rise',
+}: ActivityGaugeProps) {
+  const side = readGaugeSide(size)
+  const stroke = readRingStroke(size)
+  const center = side / 2
+  const titleSize = readTitleSize(size)
+
+  const centerWidth = readCenterWidth({
+    ringCount: rings.length,
+    side,
+    stroke,
+  })
+
+  const gaugeLabel = readGaugeLabel({ rings, subtitle, title })
+
+  function drawRing(
+    ring: ActivityGaugeRing,
+    ringIndex: number,
+  ): ActivityGaugeRingDrawn {
+    const radius = readRingRadius({ ringIndex, side, stroke })
+    const portion = readRingPortion(ring)
+    const strokeColor = readRingStrokeColor(ringIndex)
+
+    return {
+      amount: ring.amount,
+      center,
+      label: ring.label,
+      maximum: ring.maximum,
+      portion,
+      radius,
+      stroke,
+      strokeColor,
+    }
+  }
+
+  const drawnRings = rings.map(drawRing)
+
+  const frameLook = { width: side }
+  const titleLook = { fontSize: titleSize, maxWidth: centerWidth }
+  const subtitleLook = { maxWidth: centerWidth }
+
+  return (
+    <Entrance preset={entrance} style={frameLook}>
+      <View
+        accessibilityLabel={gaugeLabel}
+        accessible={true}
+        style={[looks.gauge, frameLook, style]}
+      >
+        <View style={looks.ringBox}>
+          <Svg height={side} width={side}>
+            {drawnRings.map(showTrack)}
+            {drawnRings.map(showArc)}
+          </Svg>
+
+          <View
+            pointerEvents="none"
+            style={[StyleSheet.absoluteFill, looks.center]}
+          >
+            <Text style={[looks.title, titleLook]}>{title}</Text>
+            <Text style={[looks.subtitle, subtitleLook]}>{subtitle}</Text>
+          </View>
+        </View>
+
+        <View style={looks.legend}>{drawnRings.map(showLegendRow)}</View>
+      </View>
+    </Entrance>
+  )
+}
+
+const legendDotRadius = 4
+const legendDotSide = legendDotRadius + legendDotRadius
+
+const looks = StyleSheet.create({
+  gauge: {
+    alignItems: 'stretch',
+    gap: theme.dialogGap,
+  },
+  ringBox: {
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  center: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: theme.captionGap,
+  },
+  title: {
+    color: theme.foreground,
+    fontWeight: '500',
+    textAlign: 'center',
+  },
+  subtitle: {
+    color: theme.mutedForeground,
+    fontSize: theme.labelSize,
+    textAlign: 'center',
+  },
+  legend: {
+    gap: theme.captionGap,
+  },
+  legendRow: {
+    alignItems: 'center',
+    flexDirection: 'row',
+    gap: theme.actionGap,
+  },
+  dot: {
+    borderRadius: legendDotRadius,
+    height: legendDotSide,
+    width: legendDotSide,
+  },
+  legendLabel: {
+    color: theme.foreground,
+    flex: 1,
+    fontSize: theme.labelSize,
+  },
+  legendAmount: {
+    color: theme.mutedForeground,
+    fontSize: theme.labelSize,
+  },
+})
+
 function readGaugeSide(size: ActivityGaugeSize): number {
   const extraSmallSide = 220
   const smallSide = 260
@@ -238,209 +443,4 @@ function readGaugeLabel(gauge: GaugeWords): string {
   const ringLine = summaries.join('. ')
 
   return `${gauge.title}. ${gauge.subtitle}. ${ringLine}`
-}
-
-const legendDotRadius = 4
-const legendDotSide = legendDotRadius + legendDotRadius
-
-const looks = StyleSheet.create({
-  gauge: {
-    alignItems: 'stretch',
-    gap: theme.dialogGap,
-  },
-  ringBox: {
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  center: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: theme.captionGap,
-  },
-  title: {
-    color: theme.foreground,
-    fontWeight: '500',
-    textAlign: 'center',
-  },
-  subtitle: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-    textAlign: 'center',
-  },
-  legend: {
-    gap: theme.captionGap,
-  },
-  legendRow: {
-    alignItems: 'center',
-    flexDirection: 'row',
-    gap: theme.actionGap,
-  },
-  dot: {
-    borderRadius: legendDotRadius,
-    height: legendDotSide,
-    width: legendDotSide,
-  },
-  legendLabel: {
-    color: theme.foreground,
-    flex: 1,
-    fontSize: theme.labelSize,
-  },
-  legendAmount: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-  },
-})
-
-function showTrack(ring: ActivityGaugeRingDrawn) {
-  return (
-    <Circle
-      key={`${ring.label}-track`}
-      cx={ring.center}
-      cy={ring.center}
-      fill="none"
-      r={ring.radius}
-      stroke={theme.border}
-      strokeWidth={ring.stroke}
-    />
-  )
-}
-
-function showArc(ring: ActivityGaugeRingDrawn) {
-  const isEmptyRing = ring.portion == 0
-
-  if (isEmptyRing) {
-    return null
-  }
-
-  const dash = readArcDash(ring.radius, ring.portion)
-
-  const isFullRing = dash == null
-
-  if (isFullRing) {
-    return (
-      <Circle
-        key={`${ring.label}-arc`}
-        cx={ring.center}
-        cy={ring.center}
-        fill="none"
-        r={ring.radius}
-        stroke={ring.strokeColor}
-        strokeWidth={ring.stroke}
-      />
-    )
-  }
-
-  // SVG strokes start at the right. This turn starts the arc at the top.
-  const arcTurn = `rotate(-90, ${ring.center}, ${ring.center})`
-
-  return (
-    <Circle
-      key={`${ring.label}-arc`}
-      cx={ring.center}
-      cy={ring.center}
-      fill="none"
-      r={ring.radius}
-      stroke={ring.strokeColor}
-      strokeDasharray={dash}
-      strokeLinecap="round"
-      strokeWidth={ring.stroke}
-      transform={arcTurn}
-    />
-  )
-}
-
-interface ActivityGaugeLegendRowProps {
-  ring: ActivityGaugeRingDrawn
-}
-
-function ActivityGaugeLegendRow({ ring }: ActivityGaugeLegendRowProps) {
-  const amountLine = readAmountLine(ring)
-  const dotLook = { backgroundColor: ring.strokeColor }
-
-  return (
-    <View style={looks.legendRow}>
-      <View style={[looks.dot, dotLook]} />
-      <Text style={looks.legendLabel}>{ring.label}</Text>
-      <Text style={looks.legendAmount}>{amountLine}</Text>
-    </View>
-  )
-}
-
-function showLegendRow(ring: ActivityGaugeRingDrawn) {
-  return <ActivityGaugeLegendRow key={ring.label} ring={ring} />
-}
-
-export function ActivityGauge({
-  rings,
-  size = 'medium',
-  style,
-  subtitle,
-  title,
-  entrance = 'rise',
-}: ActivityGaugeProps) {
-  const side = readGaugeSide(size)
-  const stroke = readRingStroke(size)
-  const center = side / 2
-  const titleSize = readTitleSize(size)
-
-  const centerWidth = readCenterWidth({
-    ringCount: rings.length,
-    side,
-    stroke,
-  })
-
-  const gaugeLabel = readGaugeLabel({ rings, subtitle, title })
-
-  function drawRing(
-    ring: ActivityGaugeRing,
-    ringIndex: number,
-  ): ActivityGaugeRingDrawn {
-    const radius = readRingRadius({ ringIndex, side, stroke })
-    const portion = readRingPortion(ring)
-    const strokeColor = readRingStrokeColor(ringIndex)
-
-    return {
-      amount: ring.amount,
-      center,
-      label: ring.label,
-      maximum: ring.maximum,
-      portion,
-      radius,
-      stroke,
-      strokeColor,
-    }
-  }
-
-  const drawnRings = rings.map(drawRing)
-
-  const frameLook = { width: side }
-  const titleLook = { fontSize: titleSize, maxWidth: centerWidth }
-  const subtitleLook = { maxWidth: centerWidth }
-
-  return (
-    <Entrance preset={entrance} style={frameLook}>
-      <View
-        accessibilityLabel={gaugeLabel}
-        accessible={true}
-        style={[looks.gauge, frameLook, style]}
-      >
-        <View style={looks.ringBox}>
-          <Svg height={side} width={side}>
-            {drawnRings.map(showTrack)}
-            {drawnRings.map(showArc)}
-          </Svg>
-
-          <View
-            pointerEvents="none"
-            style={[StyleSheet.absoluteFill, looks.center]}
-          >
-            <Text style={[looks.title, titleLook]}>{title}</Text>
-            <Text style={[looks.subtitle, subtitleLook]}>{subtitle}</Text>
-          </View>
-        </View>
-
-        <View style={looks.legend}>{drawnRings.map(showLegendRow)}</View>
-      </View>
-    </Entrance>
-  )
 }

@@ -142,250 +142,6 @@ interface DashboardPanelViewProps {
   dashboard: DashboardProps
 }
 
-const STRONG_WEIGHT = '600' as const
-
-const frameMinHeight = 520
-const hairline = 1
-const metricBesideWidth = 280
-const listMaxWidth = 360
-const tableCellMinWidth = 128
-const cardPlateWidth = 220
-const cardPlateHeight = 128
-const bandPlateHeight = 72
-const tallPlateWidth = 148
-const tallPlateHeight = 188
-const stampPlateSide = 96
-
-const looks = StyleSheet.create({
-  frame: {
-    alignSelf: 'stretch',
-    minHeight: frameMinHeight,
-    width: '100%',
-  },
-  inset: {
-    gap: theme.dialogGap,
-    padding: theme.dialogPadding,
-  },
-  productName: {
-    color: theme.foreground,
-    fontSize: theme.bodySize,
-    fontWeight: STRONG_WEIGHT,
-  },
-  pageTitle: {
-    color: theme.foreground,
-    fontSize: theme.titleSize,
-    fontWeight: STRONG_WEIGHT,
-  },
-  personName: {
-    color: theme.foreground,
-    fontSize: theme.pageTitleSize,
-    fontWeight: STRONG_WEIGHT,
-  },
-  stack: {
-    alignItems: 'stretch',
-    alignSelf: 'stretch',
-    flexDirection: 'column',
-    gap: theme.dialogGap,
-  },
-  lead: {
-    alignItems: 'stretch',
-    alignSelf: 'stretch',
-    flexDirection: 'column-reverse',
-    gap: theme.dialogGap,
-  },
-  side: {
-    alignItems: 'flex-start',
-    alignSelf: 'stretch',
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: theme.dialogGap,
-  },
-  sideLead: {
-    alignItems: 'flex-start',
-    alignSelf: 'stretch',
-    flexDirection: 'row-reverse',
-    flexWrap: 'wrap',
-    gap: theme.dialogGap,
-  },
-  metricFill: {
-    alignSelf: 'stretch',
-  },
-  metricBeside: {
-    maxWidth: metricBesideWidth,
-    width: metricBesideWidth,
-  },
-  list: {
-    alignSelf: 'stretch',
-    gap: theme.captionGap,
-    maxWidth: listMaxWidth,
-  },
-  listLine: {
-    borderBottomColor: theme.border,
-    borderBottomWidth: hairline,
-    gap: theme.captionGap,
-    paddingVertical: theme.actionGap,
-  },
-  listName: {
-    color: theme.foreground,
-    fontSize: theme.bodySize,
-    fontWeight: '500',
-  },
-  listNote: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-  },
-  tableCell: {
-    minWidth: tableCellMinWidth,
-  },
-  plate: {
-    backgroundColor: theme.card,
-    borderColor: theme.border,
-    borderRadius: theme.radiusLarge,
-    borderWidth: hairline,
-    gap: theme.captionGap,
-    justifyContent: 'center',
-    padding: theme.dialogPadding,
-  },
-  plateCard: {
-    minHeight: cardPlateHeight,
-    width: cardPlateWidth,
-  },
-  plateBand: {
-    alignSelf: 'stretch',
-    backgroundColor: theme.secondary,
-    minHeight: bandPlateHeight,
-  },
-  plateTall: {
-    minHeight: tallPlateHeight,
-    width: tallPlateWidth,
-  },
-  plateSplit: {
-    backgroundColor: theme.secondary,
-    minHeight: cardPlateHeight,
-    width: cardPlateWidth,
-  },
-  plateStamp: {
-    alignItems: 'center',
-    height: stampPlateSide,
-    justifyContent: 'center',
-    width: stampPlateSide,
-  },
-  plateLabel: {
-    color: theme.foreground,
-    fontSize: theme.bodySize,
-    fontWeight: STRONG_WEIGHT,
-  },
-  plateNote: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-  },
-})
-
-function readOpeningPage(pages: readonly DashboardPage[]): string {
-  const openingPage = pages[0]
-
-  const isOpeningMissing = openingPage == null
-
-  if (isOpeningMissing) {
-    throw new Error('Dashboard needs a sidebar page')
-  }
-
-  return openingPage.name
-}
-
-function readRequiredLabel(label: string | null): string {
-  const isLabelMissing = label == null
-
-  if (isLabelMissing) {
-    throw new Error('Dashboard is missing a label')
-  }
-
-  return label
-}
-
-function readMetric(metric: DashboardMetric | null): DashboardMetric {
-  const isMetricMissing = metric == null
-
-  if (isMetricMissing) {
-    throw new Error('Dashboard is missing a metric')
-  }
-
-  return metric
-}
-
-function readPlateKind(kind: DashboardPlateKind | null): DashboardPlateKind {
-  const isKindMissing = kind == null
-
-  if (isKindMissing) {
-    throw new Error('Dashboard is missing a plate')
-  }
-
-  return kind
-}
-
-function readTableFields(dashboard: DashboardProps): DashboardTableFields {
-  const headingLeading = readRequiredLabel(dashboard.tableHeadingLeading)
-  const headingTrailing = readRequiredLabel(dashboard.tableHeadingTrailing)
-
-  return {
-    caption: dashboard.tableCaption,
-    headingLeading,
-    headingTrailing,
-    lines: dashboard.tableLines,
-  }
-}
-
-function pickFlowLook(flow: DashboardFlow): StyleProp<ViewStyle> {
-  switch (flow) {
-    case 'stack':
-      return looks.stack
-
-    case 'lead':
-      return looks.lead
-
-    case 'side':
-      return looks.side
-
-    case 'sideLead':
-      return looks.sideLead
-  }
-}
-
-function pickMetricLook(flow: DashboardFlow): StyleProp<ViewStyle> {
-  switch (flow) {
-    case 'stack':
-      return looks.metricFill
-
-    case 'lead':
-      return looks.metricFill
-
-    case 'side':
-      return looks.metricBeside
-
-    case 'sideLead':
-      return looks.metricBeside
-  }
-}
-
-function pickPlateLook(kind: DashboardPlateKind): StyleProp<ViewStyle> {
-  switch (kind) {
-    case 'card':
-      return [looks.plate, looks.plateCard]
-
-    case 'band':
-      return [looks.plate, looks.plateBand]
-
-    case 'tall':
-      return [looks.plate, looks.plateTall]
-
-    case 'split':
-      return [looks.plate, looks.plateSplit]
-
-    case 'stamp':
-      return [looks.plate, looks.plateStamp]
-  }
-}
-
 function showPlateNote(note: string | null) {
   const isNoteMissing = note == null
 
@@ -635,4 +391,248 @@ export function Dashboard(dashboard: DashboardProps) {
       </SidebarProvider>
     </Entrance>
   )
+}
+
+const STRONG_WEIGHT = '600' as const
+
+const frameMinHeight = 520
+const hairline = 1
+const metricBesideWidth = 280
+const listMaxWidth = 360
+const tableCellMinWidth = 128
+const cardPlateWidth = 220
+const cardPlateHeight = 128
+const bandPlateHeight = 72
+const tallPlateWidth = 148
+const tallPlateHeight = 188
+const stampPlateSide = 96
+
+const looks = StyleSheet.create({
+  frame: {
+    alignSelf: 'stretch',
+    minHeight: frameMinHeight,
+    width: '100%',
+  },
+  inset: {
+    gap: theme.dialogGap,
+    padding: theme.dialogPadding,
+  },
+  productName: {
+    color: theme.foreground,
+    fontSize: theme.bodySize,
+    fontWeight: STRONG_WEIGHT,
+  },
+  pageTitle: {
+    color: theme.foreground,
+    fontSize: theme.titleSize,
+    fontWeight: STRONG_WEIGHT,
+  },
+  personName: {
+    color: theme.foreground,
+    fontSize: theme.pageTitleSize,
+    fontWeight: STRONG_WEIGHT,
+  },
+  stack: {
+    alignItems: 'stretch',
+    alignSelf: 'stretch',
+    flexDirection: 'column',
+    gap: theme.dialogGap,
+  },
+  lead: {
+    alignItems: 'stretch',
+    alignSelf: 'stretch',
+    flexDirection: 'column-reverse',
+    gap: theme.dialogGap,
+  },
+  side: {
+    alignItems: 'flex-start',
+    alignSelf: 'stretch',
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: theme.dialogGap,
+  },
+  sideLead: {
+    alignItems: 'flex-start',
+    alignSelf: 'stretch',
+    flexDirection: 'row-reverse',
+    flexWrap: 'wrap',
+    gap: theme.dialogGap,
+  },
+  metricFill: {
+    alignSelf: 'stretch',
+  },
+  metricBeside: {
+    maxWidth: metricBesideWidth,
+    width: metricBesideWidth,
+  },
+  list: {
+    alignSelf: 'stretch',
+    gap: theme.captionGap,
+    maxWidth: listMaxWidth,
+  },
+  listLine: {
+    borderBottomColor: theme.border,
+    borderBottomWidth: hairline,
+    gap: theme.captionGap,
+    paddingVertical: theme.actionGap,
+  },
+  listName: {
+    color: theme.foreground,
+    fontSize: theme.bodySize,
+    fontWeight: '500',
+  },
+  listNote: {
+    color: theme.mutedForeground,
+    fontSize: theme.labelSize,
+  },
+  tableCell: {
+    minWidth: tableCellMinWidth,
+  },
+  plate: {
+    backgroundColor: theme.card,
+    borderColor: theme.border,
+    borderRadius: theme.radiusLarge,
+    borderWidth: hairline,
+    gap: theme.captionGap,
+    justifyContent: 'center',
+    padding: theme.dialogPadding,
+  },
+  plateCard: {
+    minHeight: cardPlateHeight,
+    width: cardPlateWidth,
+  },
+  plateBand: {
+    alignSelf: 'stretch',
+    backgroundColor: theme.secondary,
+    minHeight: bandPlateHeight,
+  },
+  plateTall: {
+    minHeight: tallPlateHeight,
+    width: tallPlateWidth,
+  },
+  plateSplit: {
+    backgroundColor: theme.secondary,
+    minHeight: cardPlateHeight,
+    width: cardPlateWidth,
+  },
+  plateStamp: {
+    alignItems: 'center',
+    height: stampPlateSide,
+    justifyContent: 'center',
+    width: stampPlateSide,
+  },
+  plateLabel: {
+    color: theme.foreground,
+    fontSize: theme.bodySize,
+    fontWeight: STRONG_WEIGHT,
+  },
+  plateNote: {
+    color: theme.mutedForeground,
+    fontSize: theme.labelSize,
+  },
+})
+
+function readOpeningPage(pages: readonly DashboardPage[]): string {
+  const openingPage = pages[0]
+
+  const isOpeningMissing = openingPage == null
+
+  if (isOpeningMissing) {
+    throw new Error('Dashboard needs a sidebar page')
+  }
+
+  return openingPage.name
+}
+
+function readRequiredLabel(label: string | null): string {
+  const isLabelMissing = label == null
+
+  if (isLabelMissing) {
+    throw new Error('Dashboard is missing a label')
+  }
+
+  return label
+}
+
+function readMetric(metric: DashboardMetric | null): DashboardMetric {
+  const isMetricMissing = metric == null
+
+  if (isMetricMissing) {
+    throw new Error('Dashboard is missing a metric')
+  }
+
+  return metric
+}
+
+function readPlateKind(kind: DashboardPlateKind | null): DashboardPlateKind {
+  const isKindMissing = kind == null
+
+  if (isKindMissing) {
+    throw new Error('Dashboard is missing a plate')
+  }
+
+  return kind
+}
+
+function readTableFields(dashboard: DashboardProps): DashboardTableFields {
+  const headingLeading = readRequiredLabel(dashboard.tableHeadingLeading)
+  const headingTrailing = readRequiredLabel(dashboard.tableHeadingTrailing)
+
+  return {
+    caption: dashboard.tableCaption,
+    headingLeading,
+    headingTrailing,
+    lines: dashboard.tableLines,
+  }
+}
+
+function pickFlowLook(flow: DashboardFlow): StyleProp<ViewStyle> {
+  switch (flow) {
+    case 'stack':
+      return looks.stack
+
+    case 'lead':
+      return looks.lead
+
+    case 'side':
+      return looks.side
+
+    case 'sideLead':
+      return looks.sideLead
+  }
+}
+
+function pickMetricLook(flow: DashboardFlow): StyleProp<ViewStyle> {
+  switch (flow) {
+    case 'stack':
+      return looks.metricFill
+
+    case 'lead':
+      return looks.metricFill
+
+    case 'side':
+      return looks.metricBeside
+
+    case 'sideLead':
+      return looks.metricBeside
+  }
+}
+
+function pickPlateLook(kind: DashboardPlateKind): StyleProp<ViewStyle> {
+  switch (kind) {
+    case 'card':
+      return [looks.plate, looks.plateCard]
+
+    case 'band':
+      return [looks.plate, looks.plateBand]
+
+    case 'tall':
+      return [looks.plate, looks.plateTall]
+
+    case 'split':
+      return [looks.plate, looks.plateSplit]
+
+    case 'stamp':
+      return [looks.plate, looks.plateStamp]
+  }
 }

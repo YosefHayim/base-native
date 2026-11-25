@@ -27,29 +27,6 @@ interface AlertColors {
   descriptionColor: string
 }
 
-export function pickAlertColors(variant: AlertVariant): AlertColors {
-  switch (variant) {
-    case 'default':
-      return {
-        backgroundColor: theme.card,
-        borderColor: theme.border,
-        titleColor: theme.foreground,
-        descriptionColor: theme.mutedForeground,
-      }
-
-    case 'destructive':
-      return {
-        backgroundColor: theme.card,
-        borderColor: theme.border,
-        titleColor: theme.destructive,
-        descriptionColor: theme.destructive,
-      }
-  }
-}
-
-// A View does not pass color down to its text.
-const sharedAlertVariant = createContext<AlertVariant>('default')
-
 interface AlertProps {
   children: ReactNode
   confirmLabel?: string | null
@@ -67,74 +44,6 @@ interface AlertTextProps {
   style?: StyleProp<TextStyle>
 }
 
-const defaultColors = pickAlertColors('default')
-const destructiveColors = pickAlertColors('destructive')
-const alertBorderWidth = 1
-const alertTextFlex = 1
-
-const looks = StyleSheet.create({
-  plate: {
-    alignSelf: 'stretch',
-    gap: theme.captionGap,
-    paddingHorizontal: theme.buttonPaddingHorizontal,
-    paddingVertical: theme.buttonPaddingSmall,
-    borderWidth: alertBorderWidth,
-    borderRadius: theme.radiusLarge,
-  },
-  defaultPlate: {
-    backgroundColor: defaultColors.backgroundColor,
-    borderColor: defaultColors.borderColor,
-  },
-  destructivePlate: {
-    backgroundColor: destructiveColors.backgroundColor,
-    borderColor: destructiveColors.borderColor,
-  },
-  floating: {
-    paddingHorizontal: theme.dialogPadding,
-    paddingVertical: theme.dialogPadding,
-    gap: theme.dialogGap,
-  },
-  banner: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    width: '100%',
-    gap: theme.dialogGap,
-  },
-  words: {
-    flexGrow: alertTextFlex,
-    flexShrink: alertTextFlex,
-    gap: theme.captionGap,
-  },
-  actions: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: theme.actionGap,
-  },
-  floatingActions: {
-    alignSelf: 'flex-end',
-  },
-  title: {
-    fontSize: theme.labelSize,
-    fontWeight: '500',
-  },
-  description: {
-    fontSize: theme.labelSize,
-  },
-  defaultTitle: {
-    color: defaultColors.titleColor,
-  },
-  destructiveTitle: {
-    color: destructiveColors.titleColor,
-  },
-  defaultDescription: {
-    color: defaultColors.descriptionColor,
-  },
-  destructiveDescription: {
-    color: destructiveColors.descriptionColor,
-  },
-})
-
 interface AlertLook {
   plate: (typeof looks)['defaultPlate'] | (typeof looks)['destructivePlate']
   title: (typeof looks)['defaultTitle'] | (typeof looks)['destructiveTitle']
@@ -143,28 +52,33 @@ interface AlertLook {
     | (typeof looks)['destructiveDescription']
 }
 
-function pickAlertLook(variant: AlertVariant): AlertLook {
-  switch (variant) {
-    case 'default':
-      return {
-        plate: looks.defaultPlate,
-        title: looks.defaultTitle,
-        description: looks.defaultDescription,
-      }
-
-    case 'destructive':
-      return {
-        plate: looks.destructivePlate,
-        title: looks.destructiveTitle,
-        description: looks.destructiveDescription,
-      }
-  }
-}
-
 interface AlertActionButtonProps {
   label: string
   onPress: (() => void) | null
   variant: 'outline' | 'primary'
+}
+
+interface AlertActionPart {
+  id: string
+  label: string
+  onPress: (() => void) | null
+  variant: 'outline' | 'primary'
+}
+
+interface AlertActionFields {
+  confirmLabel: string | null
+  dismissLabel: string | null
+  layout: AlertLayout
+  onConfirm: (() => void) | null
+  onDismiss: (() => void) | null
+}
+
+interface AlertPlateProps {
+  actions: ReactNode
+  children: ReactNode
+  layout: AlertLayout
+  plateLook: AlertLook['plate']
+  style?: StyleProp<ViewStyle>
 }
 
 function AlertActionButton({
@@ -183,13 +97,6 @@ function AlertActionButton({
   )
 }
 
-interface AlertActionPart {
-  id: string
-  label: string
-  onPress: (() => void) | null
-  variant: 'outline' | 'primary'
-}
-
 function showAlertAction(part: AlertActionPart) {
   return (
     <AlertActionButton
@@ -199,24 +106,6 @@ function showAlertAction(part: AlertActionPart) {
       variant={part.variant}
     />
   )
-}
-
-function readActionsLook(layout: AlertLayout): StyleProp<ViewStyle> {
-  const isFloating = layout == 'floating'
-
-  if (isFloating) {
-    return [looks.actions, looks.floatingActions]
-  }
-
-  return looks.actions
-}
-
-interface AlertActionFields {
-  confirmLabel: string | null
-  dismissLabel: string | null
-  layout: AlertLayout
-  onConfirm: (() => void) | null
-  onDismiss: (() => void) | null
 }
 
 function createAlertActions({
@@ -261,14 +150,6 @@ function createAlertActions({
   const actionsLook = readActionsLook(layout)
 
   return <View style={actionsLook}>{alertActions.map(showAlertAction)}</View>
-}
-
-interface AlertPlateProps {
-  actions: ReactNode
-  children: ReactNode
-  layout: AlertLayout
-  plateLook: AlertLook['plate']
-  style?: StyleProp<ViewStyle>
 }
 
 function AlertPlate({
@@ -370,3 +251,122 @@ export function AlertDescription({ children, style }: AlertTextProps) {
 
   return <Text style={alertDescriptionLook}>{children}</Text>
 }
+
+const defaultColors = pickAlertColors('default')
+const destructiveColors = pickAlertColors('destructive')
+const alertBorderWidth = 1
+const alertTextFlex = 1
+
+const looks = StyleSheet.create({
+  plate: {
+    alignSelf: 'stretch',
+    gap: theme.captionGap,
+    paddingHorizontal: theme.buttonPaddingHorizontal,
+    paddingVertical: theme.buttonPaddingSmall,
+    borderWidth: alertBorderWidth,
+    borderRadius: theme.radiusLarge,
+  },
+  defaultPlate: {
+    backgroundColor: defaultColors.backgroundColor,
+    borderColor: defaultColors.borderColor,
+  },
+  destructivePlate: {
+    backgroundColor: destructiveColors.backgroundColor,
+    borderColor: destructiveColors.borderColor,
+  },
+  floating: {
+    paddingHorizontal: theme.dialogPadding,
+    paddingVertical: theme.dialogPadding,
+    gap: theme.dialogGap,
+  },
+  banner: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    width: '100%',
+    gap: theme.dialogGap,
+  },
+  words: {
+    flexGrow: alertTextFlex,
+    flexShrink: alertTextFlex,
+    gap: theme.captionGap,
+  },
+  actions: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: theme.actionGap,
+  },
+  floatingActions: {
+    alignSelf: 'flex-end',
+  },
+  title: {
+    fontSize: theme.labelSize,
+    fontWeight: '500',
+  },
+  description: {
+    fontSize: theme.labelSize,
+  },
+  defaultTitle: {
+    color: defaultColors.titleColor,
+  },
+  destructiveTitle: {
+    color: destructiveColors.titleColor,
+  },
+  defaultDescription: {
+    color: defaultColors.descriptionColor,
+  },
+  destructiveDescription: {
+    color: destructiveColors.descriptionColor,
+  },
+})
+
+export function pickAlertColors(variant: AlertVariant): AlertColors {
+  switch (variant) {
+    case 'default':
+      return {
+        backgroundColor: theme.card,
+        borderColor: theme.border,
+        titleColor: theme.foreground,
+        descriptionColor: theme.mutedForeground,
+      }
+
+    case 'destructive':
+      return {
+        backgroundColor: theme.card,
+        borderColor: theme.border,
+        titleColor: theme.destructive,
+        descriptionColor: theme.destructive,
+      }
+  }
+}
+
+function pickAlertLook(variant: AlertVariant): AlertLook {
+  switch (variant) {
+    case 'default':
+      return {
+        plate: looks.defaultPlate,
+        title: looks.defaultTitle,
+        description: looks.defaultDescription,
+      }
+
+    case 'destructive':
+      return {
+        plate: looks.destructivePlate,
+        title: looks.destructiveTitle,
+        description: looks.destructiveDescription,
+      }
+  }
+}
+
+function readActionsLook(layout: AlertLayout): StyleProp<ViewStyle> {
+  const isFloating = layout == 'floating'
+
+  if (isFloating) {
+    return [looks.actions, looks.floatingActions]
+  }
+
+  return looks.actions
+}
+
+// A View does not pass color down to its text.
+const sharedAlertVariant = createContext<AlertVariant>('default')

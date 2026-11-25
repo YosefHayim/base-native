@@ -10,8 +10,6 @@ import {
 import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
-const KEYCAP_MIN_SIZE = 20
-
 interface KbdProps {
   children: ReactNode
   style?: StyleProp<ViewStyle>
@@ -22,6 +20,32 @@ interface KbdGroupProps {
   children: ReactNode
   style?: StyleProp<ViewStyle>
 }
+
+function KbdLabel({ children }: KbdProps) {
+  const isStringChild = typeof children == 'string'
+
+  if (isStringChild) {
+    return <Text style={looks.label}>{children}</Text>
+  }
+
+  return <>{children}</>
+}
+
+export function Kbd({ children, style, entrance = 'rise' }: KbdProps) {
+  return (
+    <Entrance preset={entrance}>
+      <View style={[looks.keycap, style]}>
+        <KbdLabel>{children}</KbdLabel>
+      </View>
+    </Entrance>
+  )
+}
+
+export function KbdGroup({ children, style }: KbdGroupProps) {
+  return <View style={[looks.group, style]}>{children}</View>
+}
+
+const KEYCAP_MIN_SIZE = 20
 
 const keycapRadius = 4
 
@@ -49,27 +73,3 @@ const looks = StyleSheet.create({
     gap: theme.captionGap,
   },
 })
-
-function KbdLabel({ children }: KbdProps) {
-  const isStringChild = typeof children == 'string'
-
-  if (isStringChild) {
-    return <Text style={looks.label}>{children}</Text>
-  }
-
-  return <>{children}</>
-}
-
-export function Kbd({ children, style, entrance = 'rise' }: KbdProps) {
-  return (
-    <Entrance preset={entrance}>
-      <View style={[looks.keycap, style]}>
-        <KbdLabel>{children}</KbdLabel>
-      </View>
-    </Entrance>
-  )
-}
-
-export function KbdGroup({ children, style }: KbdGroupProps) {
-  return <View style={[looks.group, style]}>{children}</View>
-}

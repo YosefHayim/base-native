@@ -23,64 +23,6 @@ import {
 import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
-const MARK_FLAT = 0
-const MARK_TURNED = 1
-
-const looks = StyleSheet.create({
-  trace: {
-    alignItems: 'stretch',
-    flexDirection: 'column',
-    gap: theme.captionGap,
-    width: '100%',
-  },
-  traceCollapsible: {
-    width: '100%',
-  },
-  line: {
-    alignItems: 'center',
-    flexDirection: 'row',
-    flexShrink: 1,
-    gap: theme.captionGap,
-    maxWidth: '100%',
-  },
-  quietInk: {
-    color: theme.mutedForeground,
-  },
-  errorInk: {
-    color: theme.destructive,
-  },
-  pending: {
-    opacity: theme.disabledOpacity,
-  },
-  icon: {
-    alignItems: 'center',
-    flexShrink: 0,
-    justifyContent: 'center',
-  },
-  title: {
-    flexShrink: 1,
-    fontSize: theme.labelSize,
-  },
-  description: {
-    color: theme.mutedForeground,
-    flexShrink: 0,
-    fontSize: theme.labelSize,
-  },
-  mark: {
-    fontSize: theme.labelSize,
-  },
-  triggerRow: {
-    alignItems: 'center',
-    flexDirection: 'row',
-    gap: theme.captionGap,
-    maxWidth: '100%',
-  },
-  chevron: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-  },
-})
-
 type TraceLineStatus = 'running' | 'error' | 'pending'
 
 type TraceInk = (typeof looks)['quietInk'] | (typeof looks)['errorInk']
@@ -90,42 +32,66 @@ interface TraceLineLook {
   isFaded: boolean
 }
 
-// A View does not pass color down to its text, so the line shares its ink.
-const sharedTraceInk = createContext<TraceInk>(looks.quietInk)
-
 interface TraceOpenFlags {
   isOpen: boolean
 }
 
-const sharedTraceOpen = createContext<TraceOpenFlags | null>(null)
-
-function pickTraceLineLook(status: TraceLineStatus | undefined): TraceLineLook {
-  switch (status) {
-    case 'running':
-      return { ink: looks.quietInk, isFaded: false }
-
-    case 'error':
-      return { ink: looks.errorInk, isFaded: false }
-
-    case 'pending':
-      return { ink: looks.quietInk, isFaded: true }
-
-    case undefined:
-      return { ink: looks.quietInk, isFaded: false }
-  }
+interface TraceProps {
+  children: ReactNode
+  style?: StyleProp<ViewStyle>
+  entrance?: EntrancePreset
 }
 
-function pickLineStyle(
-  isFaded: boolean,
-  style: StyleProp<ViewStyle> | undefined,
-) {
-  const isPending = isFaded
+interface TraceLineProps {
+  children: ReactNode
+  status?: TraceLineStatus
+  style?: StyleProp<ViewStyle>
+}
 
-  if (isPending) {
-    return [looks.line, looks.pending, style]
-  }
+interface TraceIconProps {
+  children: ReactNode
+  style?: StyleProp<ViewStyle>
+}
 
-  return [looks.line, style]
+interface TraceTitleProps {
+  children: ReactNode
+  style?: StyleProp<TextStyle>
+}
+
+interface TraceDescriptionProps {
+  children: ReactNode
+  style?: StyleProp<TextStyle>
+}
+
+interface TraceCollapsibleShared {
+  children: ReactNode
+  defaultOpen?: boolean
+  disabled?: boolean
+  style?: StyleProp<ViewStyle>
+}
+
+interface TraceCollapsibleControlled extends TraceCollapsibleShared {
+  open: boolean
+  onOpenChange: (open: boolean) => void
+}
+
+interface TraceCollapsibleUncontrolled extends TraceCollapsibleShared {
+  onOpenChange?: (open: boolean) => void
+  open?: undefined
+}
+
+type TraceCollapsibleProps =
+  | TraceCollapsibleControlled
+  | TraceCollapsibleUncontrolled
+
+interface TraceCollapsibleTriggerProps {
+  children: ReactNode
+  style?: StyleProp<ViewStyle>
+}
+
+interface TraceCollapsibleContentProps {
+  children: ReactNode
+  style?: StyleProp<ViewStyle>
 }
 
 function showTraceLineChild(children: ReactNode, ink: TraceInk) {
@@ -138,46 +104,12 @@ function showTraceLineChild(children: ReactNode, ink: TraceInk) {
   return children
 }
 
-function readShownOpen(passedOpen: boolean | undefined, storedOpen: boolean) {
-  const isControlled = passedOpen != null
-
-  if (isControlled) {
-    return passedOpen
-  }
-
-  return storedOpen
-}
-
-function useTraceOpen(): TraceOpenFlags {
-  const openFlags = useContext(sharedTraceOpen)
-
-  const isMissingOpen = openFlags == null
-
-  if (isMissingOpen) {
-    throw new Error('Trace collapsible parts must sit inside TraceCollapsible')
-  }
-
-  return openFlags
-}
-
-interface TraceProps {
-  children: ReactNode
-  style?: StyleProp<ViewStyle>
-  entrance?: EntrancePreset
-}
-
 export function Trace({ children, style, entrance = 'rise' }: TraceProps) {
   return (
     <Entrance preset={entrance} style={[looks.trace, style]}>
       <View style={[looks.trace, style]}>{children}</View>
     </Entrance>
   )
-}
-
-interface TraceLineProps {
-  children: ReactNode
-  status?: TraceLineStatus
-  style?: StyleProp<ViewStyle>
 }
 
 export function TraceLine({ children, status, style }: TraceLineProps) {
@@ -190,11 +122,6 @@ export function TraceLine({ children, status, style }: TraceLineProps) {
       <View style={lineStyle}>{shownChild}</View>
     </sharedTraceInk.Provider>
   )
-}
-
-interface TraceIconProps {
-  children: ReactNode
-  style?: StyleProp<ViewStyle>
 }
 
 function showTraceIconChild(children: ReactNode, ink: TraceInk) {
@@ -223,11 +150,6 @@ export function TraceIcon({ children, style }: TraceIconProps) {
   )
 }
 
-interface TraceTitleProps {
-  children: ReactNode
-  style?: StyleProp<TextStyle>
-}
-
 export function TraceTitle({ children, style }: TraceTitleProps) {
   const ink = useContext(sharedTraceInk)
   const titleLineCount = 1
@@ -239,35 +161,9 @@ export function TraceTitle({ children, style }: TraceTitleProps) {
   )
 }
 
-interface TraceDescriptionProps {
-  children: ReactNode
-  style?: StyleProp<TextStyle>
-}
-
 export function TraceDescription({ children, style }: TraceDescriptionProps) {
   return <Text style={[looks.description, style]}>{children}</Text>
 }
-
-interface TraceCollapsibleShared {
-  children: ReactNode
-  defaultOpen?: boolean
-  disabled?: boolean
-  style?: StyleProp<ViewStyle>
-}
-
-interface TraceCollapsibleControlled extends TraceCollapsibleShared {
-  open: boolean
-  onOpenChange: (open: boolean) => void
-}
-
-interface TraceCollapsibleUncontrolled extends TraceCollapsibleShared {
-  onOpenChange?: (open: boolean) => void
-  open?: undefined
-}
-
-type TraceCollapsibleProps =
-  | TraceCollapsibleControlled
-  | TraceCollapsibleUncontrolled
 
 export function TraceCollapsible({
   children,
@@ -361,11 +257,6 @@ function TraceMark() {
   )
 }
 
-interface TraceCollapsibleTriggerProps {
-  children: ReactNode
-  style?: StyleProp<ViewStyle>
-}
-
 export function TraceCollapsibleTrigger({
   children,
   style,
@@ -388,11 +279,6 @@ function showTraceCollapsibleChild(children: ReactNode) {
   return children
 }
 
-interface TraceCollapsibleContentProps {
-  children: ReactNode
-  style?: StyleProp<ViewStyle>
-}
-
 export function TraceCollapsibleContent({
   children,
   style,
@@ -407,3 +293,117 @@ export function TraceCollapsibleContent({
 
   return <CollapsibleContent style={style}>{shownChild}</CollapsibleContent>
 }
+
+const looks = StyleSheet.create({
+  trace: {
+    alignItems: 'stretch',
+    flexDirection: 'column',
+    gap: theme.captionGap,
+    width: '100%',
+  },
+  traceCollapsible: {
+    width: '100%',
+  },
+  line: {
+    alignItems: 'center',
+    flexDirection: 'row',
+    flexShrink: 1,
+    gap: theme.captionGap,
+    maxWidth: '100%',
+  },
+  quietInk: {
+    color: theme.mutedForeground,
+  },
+  errorInk: {
+    color: theme.destructive,
+  },
+  pending: {
+    opacity: theme.disabledOpacity,
+  },
+  icon: {
+    alignItems: 'center',
+    flexShrink: 0,
+    justifyContent: 'center',
+  },
+  title: {
+    flexShrink: 1,
+    fontSize: theme.labelSize,
+  },
+  description: {
+    color: theme.mutedForeground,
+    flexShrink: 0,
+    fontSize: theme.labelSize,
+  },
+  mark: {
+    fontSize: theme.labelSize,
+  },
+  triggerRow: {
+    alignItems: 'center',
+    flexDirection: 'row',
+    gap: theme.captionGap,
+    maxWidth: '100%',
+  },
+  chevron: {
+    color: theme.mutedForeground,
+    fontSize: theme.labelSize,
+  },
+})
+
+function pickTraceLineLook(status: TraceLineStatus | undefined): TraceLineLook {
+  switch (status) {
+    case 'running':
+      return { ink: looks.quietInk, isFaded: false }
+
+    case 'error':
+      return { ink: looks.errorInk, isFaded: false }
+
+    case 'pending':
+      return { ink: looks.quietInk, isFaded: true }
+
+    case undefined:
+      return { ink: looks.quietInk, isFaded: false }
+  }
+}
+
+function pickLineStyle(
+  isFaded: boolean,
+  style: StyleProp<ViewStyle> | undefined,
+) {
+  const isPending = isFaded
+
+  if (isPending) {
+    return [looks.line, looks.pending, style]
+  }
+
+  return [looks.line, style]
+}
+
+function readShownOpen(passedOpen: boolean | undefined, storedOpen: boolean) {
+  const isControlled = passedOpen != null
+
+  if (isControlled) {
+    return passedOpen
+  }
+
+  return storedOpen
+}
+
+function useTraceOpen(): TraceOpenFlags {
+  const openFlags = useContext(sharedTraceOpen)
+
+  const isMissingOpen = openFlags == null
+
+  if (isMissingOpen) {
+    throw new Error('Trace collapsible parts must sit inside TraceCollapsible')
+  }
+
+  return openFlags
+}
+
+const MARK_FLAT = 0
+const MARK_TURNED = 1
+
+// A View does not pass color down to its text, so the line shares its ink.
+const sharedTraceInk = createContext<TraceInk>(looks.quietInk)
+
+const sharedTraceOpen = createContext<TraceOpenFlags | null>(null)

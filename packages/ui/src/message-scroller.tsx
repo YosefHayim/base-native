@@ -24,12 +24,6 @@ import {
 import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
-// The last scroll event often stops a few pixels short of the inner height.
-const EDGE_SLOP = 8
-
-const START_MARK_TURN = '180deg'
-const buttonBorderWidth = 1
-
 type MessageScrollerDirection = 'start' | 'end'
 
 interface ScrollerMeasure {
@@ -108,283 +102,11 @@ interface MessageScrollerCustomFaceProps {
   direction: MessageScrollerDirection
 }
 
-const EMPTY_MEASURE: ScrollerMeasure = {
-  offsetY: 0,
-  viewportHeight: 0,
-  innerWidth: 0,
-  innerHeight: 0,
-}
-
-// A missing parent is a bug, so the hooks throw instead of guessing.
-const SharedScroller = createContext<ScrollerShare | null>(null)
-const SharedScrollerHost =
-  createContext<RefObject<ScrollViewInstance | null> | null>(null)
-
-const looks = StyleSheet.create({
-  scroller: {
-    flexDirection: 'column',
-    overflow: 'hidden',
-  },
-  viewport: {
-    flexGrow: 1,
-    flexShrink: 1,
-    // Basis 0 stops the scroll view from growing with the lines.
-    flexBasis: 0,
-  },
-  column: {
-    flexDirection: 'column',
-    gap: theme.dialogGap,
-  },
-  button: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    width: theme.controlHeightSmall,
-    height: theme.controlHeightSmall,
-    borderRadius: theme.radiusMedium,
-    borderWidth: buttonBorderWidth,
-    borderColor: theme.border,
-    backgroundColor: theme.background,
-  },
-  buttonStart: {
-    position: 'absolute',
-    top: theme.dialogGap,
-    start: 0,
-    end: 0,
-    alignItems: 'center',
-  },
-  buttonEnd: {
-    position: 'absolute',
-    bottom: theme.dialogGap,
-    start: 0,
-    end: 0,
-    alignItems: 'center',
-  },
-  mark: {
-    color: theme.foreground,
-    fontSize: theme.titleSize,
-    fontWeight: '500',
-  },
-  markTurned: {
-    color: theme.foreground,
-    fontSize: theme.titleSize,
-    fontWeight: '500',
-    transform: [{ rotate: START_MARK_TURN }],
-  },
-  turned: {
-    transform: [{ rotate: START_MARK_TURN }],
-  },
-})
-
 type MarkLook = (typeof looks)['mark'] | (typeof looks)['markTurned']
 
 type ButtonPlace = (typeof looks)['buttonStart'] | (typeof looks)['buttonEnd']
 
 type TurnLook = (typeof looks)['turned'] | null
-
-function readMeasure(scroll: NativeScrollEvent): ScrollerMeasure {
-  return {
-    offsetY: scroll.contentOffset.y,
-    viewportHeight: scroll.layoutMeasurement.height,
-    innerWidth: scroll.contentSize.width,
-    innerHeight: scroll.contentSize.height,
-  }
-}
-
-function readIsSameMeasure(
-  left: ScrollerMeasure,
-  right: ScrollerMeasure,
-): boolean {
-  const isOffsetChanged = left.offsetY != right.offsetY
-
-  if (isOffsetChanged) {
-    return false
-  }
-
-  const isViewportChanged = left.viewportHeight != right.viewportHeight
-
-  if (isViewportChanged) {
-    return false
-  }
-
-  const isInnerWidthChanged = left.innerWidth != right.innerWidth
-
-  if (isInnerWidthChanged) {
-    return false
-  }
-
-  const isInnerHeightChanged = left.innerHeight != right.innerHeight
-
-  if (isInnerHeightChanged) {
-    return false
-  }
-
-  return true
-}
-
-function replaceInnerSize(
-  currentMeasure: ScrollerMeasure,
-  innerWidth: number,
-  innerHeight: number,
-): ScrollerMeasure {
-  const isHeightChanged = currentMeasure.innerHeight != innerHeight
-
-  if (isHeightChanged) {
-    return {
-      offsetY: currentMeasure.offsetY,
-      viewportHeight: currentMeasure.viewportHeight,
-      innerWidth,
-      innerHeight,
-    }
-  }
-
-  const isSameWidth = currentMeasure.innerWidth == innerWidth
-
-  if (isSameWidth) {
-    return currentMeasure
-  }
-
-  return {
-    offsetY: currentMeasure.offsetY,
-    viewportHeight: currentMeasure.viewportHeight,
-    innerWidth,
-    innerHeight,
-  }
-}
-
-function replaceViewportHeight(
-  currentMeasure: ScrollerMeasure,
-  nextHeight: number,
-): ScrollerMeasure {
-  const isSameHeight = currentMeasure.viewportHeight == nextHeight
-
-  if (isSameHeight) {
-    return currentMeasure
-  }
-
-  return {
-    offsetY: currentMeasure.offsetY,
-    viewportHeight: nextHeight,
-    innerWidth: currentMeasure.innerWidth,
-    innerHeight: currentMeasure.innerHeight,
-  }
-}
-
-function readIsStartVisible(measure: ScrollerMeasure): boolean {
-  const isAtStart = measure.offsetY <= EDGE_SLOP
-
-  return isAtStart
-}
-
-function readIsEndVisible(measure: ScrollerMeasure): boolean {
-  const isViewportUnmeasured = measure.viewportHeight == 0
-
-  if (isViewportUnmeasured) {
-    return false
-  }
-
-  const isInnerUnmeasured = measure.innerHeight == 0
-
-  if (isInnerUnmeasured) {
-    return false
-  }
-
-  const seenBottom = measure.offsetY + measure.viewportHeight
-  const endLine = measure.innerHeight - EDGE_SLOP
-  const isAtEnd = seenBottom >= endLine
-
-  return isAtEnd
-}
-
-function readIsScrollable(measure: ScrollerMeasure): boolean {
-  const isTaller = measure.innerHeight > measure.viewportHeight
-
-  return isTaller
-}
-
-function useScrollerHost(): RefObject<ScrollViewInstance | null> {
-  const scrollerRef = useContext(SharedScrollerHost)
-  const isMissingHost = scrollerRef == null
-
-  if (isMissingHost) {
-    throw new Error(
-      'useMessageScroller must sit inside MessageScrollerProvider',
-    )
-  }
-
-  return scrollerRef
-}
-
-function useScrollerShare(): ScrollerShare {
-  const shared = useContext(SharedScroller)
-
-  const isMissingShare = shared == null
-
-  if (isMissingShare) {
-    throw new Error(
-      'useMessageScroller must sit inside MessageScrollerProvider',
-    )
-  }
-
-  return shared
-}
-
-function pickButtonPlace(direction: MessageScrollerDirection): ButtonPlace {
-  switch (direction) {
-    case 'start':
-      return looks.buttonStart
-
-    case 'end':
-      return looks.buttonEnd
-  }
-}
-
-function pickMarkLook(direction: MessageScrollerDirection): MarkLook {
-  switch (direction) {
-    case 'start':
-      return looks.markTurned
-
-    case 'end':
-      return looks.mark
-  }
-}
-
-function pickTurnLook(direction: MessageScrollerDirection): TurnLook {
-  switch (direction) {
-    case 'start':
-      return looks.turned
-
-    case 'end':
-      return null
-  }
-}
-
-function readIsButtonHidden(
-  direction: MessageScrollerDirection,
-  visibility: MessageScrollerVisibility,
-): boolean {
-  switch (direction) {
-    case 'start':
-      return visibility.isStartVisible
-
-    case 'end':
-      return visibility.isEndVisible
-  }
-}
-
-function scrollToward(
-  direction: MessageScrollerDirection,
-  controls: MessageScrollerControls,
-): void {
-  switch (direction) {
-    case 'start':
-      controls.scrollToStart()
-      return
-
-    case 'end':
-      controls.scrollToEnd()
-      return
-  }
-}
 
 function MessageScrollerMark({ direction }: MessageScrollerMarkProps) {
   const markLook = pickMarkLook(direction)
@@ -642,30 +364,6 @@ export function MessageScrollerItem({
   )
 }
 
-export function useMessageScroller(): MessageScrollerControls {
-  const shared = useScrollerShare()
-
-  return {
-    scrollToEnd: shared.scrollToEnd,
-    scrollToStart: shared.scrollToStart,
-  }
-}
-
-export function useMessageScrollerScrollable(): boolean {
-  const shared = useScrollerShare()
-
-  return shared.isScrollable
-}
-
-export function useMessageScrollerVisibility(): MessageScrollerVisibility {
-  const shared = useScrollerShare()
-
-  return {
-    isEndVisible: shared.isEndVisible,
-    isStartVisible: shared.isStartVisible,
-  }
-}
-
 export function MessageScrollerButton({
   children,
   direction = 'end',
@@ -709,3 +407,305 @@ export function MessageScrollerButton({
     </View>
   )
 }
+
+const START_MARK_TURN = '180deg'
+const buttonBorderWidth = 1
+
+const looks = StyleSheet.create({
+  scroller: {
+    flexDirection: 'column',
+    overflow: 'hidden',
+  },
+  viewport: {
+    flexGrow: 1,
+    flexShrink: 1,
+    // Basis 0 stops the scroll view from growing with the lines.
+    flexBasis: 0,
+  },
+  column: {
+    flexDirection: 'column',
+    gap: theme.dialogGap,
+  },
+  button: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    width: theme.controlHeightSmall,
+    height: theme.controlHeightSmall,
+    borderRadius: theme.radiusMedium,
+    borderWidth: buttonBorderWidth,
+    borderColor: theme.border,
+    backgroundColor: theme.background,
+  },
+  buttonStart: {
+    position: 'absolute',
+    top: theme.dialogGap,
+    start: 0,
+    end: 0,
+    alignItems: 'center',
+  },
+  buttonEnd: {
+    position: 'absolute',
+    bottom: theme.dialogGap,
+    start: 0,
+    end: 0,
+    alignItems: 'center',
+  },
+  mark: {
+    color: theme.foreground,
+    fontSize: theme.titleSize,
+    fontWeight: '500',
+  },
+  markTurned: {
+    color: theme.foreground,
+    fontSize: theme.titleSize,
+    fontWeight: '500',
+    transform: [{ rotate: START_MARK_TURN }],
+  },
+  turned: {
+    transform: [{ rotate: START_MARK_TURN }],
+  },
+})
+
+function readMeasure(scroll: NativeScrollEvent): ScrollerMeasure {
+  return {
+    offsetY: scroll.contentOffset.y,
+    viewportHeight: scroll.layoutMeasurement.height,
+    innerWidth: scroll.contentSize.width,
+    innerHeight: scroll.contentSize.height,
+  }
+}
+
+function readIsSameMeasure(
+  left: ScrollerMeasure,
+  right: ScrollerMeasure,
+): boolean {
+  const isOffsetChanged = left.offsetY != right.offsetY
+
+  if (isOffsetChanged) {
+    return false
+  }
+
+  const isViewportChanged = left.viewportHeight != right.viewportHeight
+
+  if (isViewportChanged) {
+    return false
+  }
+
+  const isInnerWidthChanged = left.innerWidth != right.innerWidth
+
+  if (isInnerWidthChanged) {
+    return false
+  }
+
+  const isInnerHeightChanged = left.innerHeight != right.innerHeight
+
+  if (isInnerHeightChanged) {
+    return false
+  }
+
+  return true
+}
+
+function replaceInnerSize(
+  currentMeasure: ScrollerMeasure,
+  innerWidth: number,
+  innerHeight: number,
+): ScrollerMeasure {
+  const isHeightChanged = currentMeasure.innerHeight != innerHeight
+
+  if (isHeightChanged) {
+    return {
+      offsetY: currentMeasure.offsetY,
+      viewportHeight: currentMeasure.viewportHeight,
+      innerWidth,
+      innerHeight,
+    }
+  }
+
+  const isSameWidth = currentMeasure.innerWidth == innerWidth
+
+  if (isSameWidth) {
+    return currentMeasure
+  }
+
+  return {
+    offsetY: currentMeasure.offsetY,
+    viewportHeight: currentMeasure.viewportHeight,
+    innerWidth,
+    innerHeight,
+  }
+}
+
+function replaceViewportHeight(
+  currentMeasure: ScrollerMeasure,
+  nextHeight: number,
+): ScrollerMeasure {
+  const isSameHeight = currentMeasure.viewportHeight == nextHeight
+
+  if (isSameHeight) {
+    return currentMeasure
+  }
+
+  return {
+    offsetY: currentMeasure.offsetY,
+    viewportHeight: nextHeight,
+    innerWidth: currentMeasure.innerWidth,
+    innerHeight: currentMeasure.innerHeight,
+  }
+}
+
+function readIsStartVisible(measure: ScrollerMeasure): boolean {
+  const isAtStart = measure.offsetY <= EDGE_SLOP
+
+  return isAtStart
+}
+
+function readIsEndVisible(measure: ScrollerMeasure): boolean {
+  const isViewportUnmeasured = measure.viewportHeight == 0
+
+  if (isViewportUnmeasured) {
+    return false
+  }
+
+  const isInnerUnmeasured = measure.innerHeight == 0
+
+  if (isInnerUnmeasured) {
+    return false
+  }
+
+  const seenBottom = measure.offsetY + measure.viewportHeight
+  const endLine = measure.innerHeight - EDGE_SLOP
+  const isAtEnd = seenBottom >= endLine
+
+  return isAtEnd
+}
+
+function readIsScrollable(measure: ScrollerMeasure): boolean {
+  const isTaller = measure.innerHeight > measure.viewportHeight
+
+  return isTaller
+}
+
+function useScrollerHost(): RefObject<ScrollViewInstance | null> {
+  const scrollerRef = useContext(SharedScrollerHost)
+  const isMissingHost = scrollerRef == null
+
+  if (isMissingHost) {
+    throw new Error(
+      'useMessageScroller must sit inside MessageScrollerProvider',
+    )
+  }
+
+  return scrollerRef
+}
+
+function useScrollerShare(): ScrollerShare {
+  const shared = useContext(SharedScroller)
+
+  const isMissingShare = shared == null
+
+  if (isMissingShare) {
+    throw new Error(
+      'useMessageScroller must sit inside MessageScrollerProvider',
+    )
+  }
+
+  return shared
+}
+
+function pickButtonPlace(direction: MessageScrollerDirection): ButtonPlace {
+  switch (direction) {
+    case 'start':
+      return looks.buttonStart
+
+    case 'end':
+      return looks.buttonEnd
+  }
+}
+
+function pickMarkLook(direction: MessageScrollerDirection): MarkLook {
+  switch (direction) {
+    case 'start':
+      return looks.markTurned
+
+    case 'end':
+      return looks.mark
+  }
+}
+
+function pickTurnLook(direction: MessageScrollerDirection): TurnLook {
+  switch (direction) {
+    case 'start':
+      return looks.turned
+
+    case 'end':
+      return null
+  }
+}
+
+function readIsButtonHidden(
+  direction: MessageScrollerDirection,
+  visibility: MessageScrollerVisibility,
+): boolean {
+  switch (direction) {
+    case 'start':
+      return visibility.isStartVisible
+
+    case 'end':
+      return visibility.isEndVisible
+  }
+}
+
+function scrollToward(
+  direction: MessageScrollerDirection,
+  controls: MessageScrollerControls,
+): void {
+  switch (direction) {
+    case 'start':
+      controls.scrollToStart()
+      return
+
+    case 'end':
+      controls.scrollToEnd()
+      return
+  }
+}
+
+export function useMessageScroller(): MessageScrollerControls {
+  const shared = useScrollerShare()
+
+  return {
+    scrollToEnd: shared.scrollToEnd,
+    scrollToStart: shared.scrollToStart,
+  }
+}
+
+export function useMessageScrollerScrollable(): boolean {
+  const shared = useScrollerShare()
+
+  return shared.isScrollable
+}
+
+export function useMessageScrollerVisibility(): MessageScrollerVisibility {
+  const shared = useScrollerShare()
+
+  return {
+    isEndVisible: shared.isEndVisible,
+    isStartVisible: shared.isStartVisible,
+  }
+}
+
+// The last scroll event often stops a few pixels short of the inner height.
+const EDGE_SLOP = 8
+
+const EMPTY_MEASURE: ScrollerMeasure = {
+  offsetY: 0,
+  viewportHeight: 0,
+  innerWidth: 0,
+  innerHeight: 0,
+}
+
+// A missing parent is a bug, so the hooks throw instead of guessing.
+const SharedScroller = createContext<ScrollerShare | null>(null)
+const SharedScrollerHost =
+  createContext<RefObject<ScrollViewInstance | null> | null>(null)

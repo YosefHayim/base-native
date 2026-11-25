@@ -7,14 +7,123 @@ import { theme } from './theme'
 
 export type RatingSize = 's' | 'm' | 'l' | 'xl'
 
+interface StarGlyphProps {
+  color: string
+  side: number
+}
+
+interface RatingStarProps {
+  color: string
+  fill: number
+  side: number
+  starIndex: number
+}
+
+interface RatingStarsProps {
+  value: number
+  color?: string
+  size?: RatingSize
+  entrance?: EntrancePreset
+}
+
+function StarGlyph({ color, side }: StarGlyphProps) {
+  return (
+    <Svg height={side} viewBox={starViewBox} width={side}>
+      <Path d={starPath} fill={color} />
+    </Svg>
+  )
+}
+
+function RatingStar({ color, fill, side, starIndex }: RatingStarProps) {
+  const rawClipId = useId()
+  const isEmpty = fill == 0
+
+  if (isEmpty) {
+    return <StarGlyph color={theme.border} side={side} />
+  }
+
+  const isFull = fill == 1
+
+  if (isFull) {
+    return <StarGlyph color={color} side={side} />
+  }
+
+  const clipWidth = starViewBoxSide * fill
+  const clipId = `${rawClipId}-${starIndex}`.replaceAll(':', '')
+
+  return (
+    <View style={{ width: side, height: side }}>
+      <StarGlyph color={theme.border} side={side} />
+      <View style={looks.partial}>
+        <Svg height={side} viewBox={starViewBox} width={side}>
+          <Defs>
+            <ClipPath id={clipId}>
+              <Rect height={starViewBoxSide} width={clipWidth} />
+            </ClipPath>
+          </Defs>
+          <G clipPath={`url(#${clipId})`}>
+            <Path d={starPath} fill={color} />
+          </G>
+        </Svg>
+      </View>
+    </View>
+  )
+}
+
+function showRatingStar(star: {
+  color: string
+  fill: number
+  side: number
+  starIndex: number
+}) {
+  return (
+    <RatingStar
+      key={star.starIndex}
+      color={star.color}
+      fill={star.fill}
+      side={star.side}
+      starIndex={star.starIndex}
+    />
+  )
+}
+
+export function RatingStars({
+  color,
+  size = 'm',
+  value,
+  entrance = 'rise',
+}: RatingStarsProps) {
+  const side = readRatingSide(size)
+  const ink = color ?? theme.foreground
+
+  function pickStar(starIndex: number) {
+    const fill = readStarFill(value, starIndex)
+
+    return { color: ink, fill, side, starIndex }
+  }
+
+  const stars = starIndexes.map(pickStar)
+
+  return (
+    <Entrance preset={entrance}>
+      <View style={looks.row}>{stars.map(showRatingStar)}</View>
+    </Entrance>
+  )
+}
+
 const starGap = 2
-const starViewBoxSide = 20
-const starViewBox = `0 0 ${starViewBoxSide} ${starViewBoxSide}`
 
-const starPath =
-  'M10 1.2 12.2 7.1 18.6 7.5 13.6 11.5 15.2 17.8 10 14.4 4.8 17.8 6.4 11.5 1.4 7.5 7.8 7.1Z'
-
-const starIndexes = [0, 1, 2, 3, 4]
+const looks = StyleSheet.create({
+  row: {
+    flexDirection: 'row',
+    gap: starGap,
+  },
+  partial: {
+    position: 'absolute',
+    left: 0,
+    top: 0,
+  },
+})
 
 function readRatingSide(size: RatingSize): number {
   switch (size) {
@@ -65,119 +174,10 @@ export function readStarFill(value: number, starIndex: number): number {
 
   return filledUntil
 }
+const starViewBoxSide = 20
+const starViewBox = `0 0 ${starViewBoxSide} ${starViewBoxSide}`
 
-interface StarGlyphProps {
-  color: string
-  side: number
-}
+const starPath =
+  'M10 1.2 12.2 7.1 18.6 7.5 13.6 11.5 15.2 17.8 10 14.4 4.8 17.8 6.4 11.5 1.4 7.5 7.8 7.1Z'
 
-function StarGlyph({ color, side }: StarGlyphProps) {
-  return (
-    <Svg height={side} viewBox={starViewBox} width={side}>
-      <Path d={starPath} fill={color} />
-    </Svg>
-  )
-}
-
-interface RatingStarProps {
-  color: string
-  fill: number
-  side: number
-  starIndex: number
-}
-
-function RatingStar({ color, fill, side, starIndex }: RatingStarProps) {
-  const rawClipId = useId()
-  const isEmpty = fill == 0
-
-  if (isEmpty) {
-    return <StarGlyph color={theme.border} side={side} />
-  }
-
-  const isFull = fill == 1
-
-  if (isFull) {
-    return <StarGlyph color={color} side={side} />
-  }
-
-  const clipWidth = starViewBoxSide * fill
-  const clipId = `${rawClipId}-${starIndex}`.replaceAll(':', '')
-
-  return (
-    <View style={{ width: side, height: side }}>
-      <StarGlyph color={theme.border} side={side} />
-      <View style={looks.partial}>
-        <Svg height={side} viewBox={starViewBox} width={side}>
-          <Defs>
-            <ClipPath id={clipId}>
-              <Rect height={starViewBoxSide} width={clipWidth} />
-            </ClipPath>
-          </Defs>
-          <G clipPath={`url(#${clipId})`}>
-            <Path d={starPath} fill={color} />
-          </G>
-        </Svg>
-      </View>
-    </View>
-  )
-}
-
-interface RatingStarsProps {
-  value: number
-  color?: string
-  size?: RatingSize
-  entrance?: EntrancePreset
-}
-
-function showRatingStar(star: {
-  color: string
-  fill: number
-  side: number
-  starIndex: number
-}) {
-  return (
-    <RatingStar
-      key={star.starIndex}
-      color={star.color}
-      fill={star.fill}
-      side={star.side}
-      starIndex={star.starIndex}
-    />
-  )
-}
-
-export function RatingStars({
-  color,
-  size = 'm',
-  value,
-  entrance = 'rise',
-}: RatingStarsProps) {
-  const side = readRatingSide(size)
-  const ink = color ?? theme.foreground
-
-  function pickStar(starIndex: number) {
-    const fill = readStarFill(value, starIndex)
-
-    return { color: ink, fill, side, starIndex }
-  }
-
-  const stars = starIndexes.map(pickStar)
-
-  return (
-    <Entrance preset={entrance}>
-      <View style={looks.row}>{stars.map(showRatingStar)}</View>
-    </Entrance>
-  )
-}
-
-const looks = StyleSheet.create({
-  row: {
-    flexDirection: 'row',
-    gap: starGap,
-  },
-  partial: {
-    position: 'absolute',
-    left: 0,
-    top: 0,
-  },
-})
+const starIndexes = [0, 1, 2, 3, 4]

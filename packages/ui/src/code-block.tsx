@@ -21,6 +21,399 @@ import { CheckMark } from './check-mark'
 import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
+type CodeBlockVariant = 'default' | 'destructive'
+type CodeBlockSize = 'default' | 'sm'
+type CodeBlockLineVariant = 'default' | 'added' | 'removed' | 'highlighted'
+
+interface CodeBlockReading {
+  size: CodeBlockSize
+  wrap: boolean
+}
+
+interface CodeMetrics {
+  sizeLook: TextStyle
+  frame: ViewStyle
+}
+
+interface LineLook {
+  fill: ViewStyle
+  face: TextStyle
+}
+
+interface CodeLineTextProps {
+  children: ReactNode
+  isWrapped: boolean
+  style: StyleProp<TextStyle>
+}
+
+interface NumberedLineProps {
+  children: ReactNode
+  lineNumber: number
+}
+
+interface CodeTextLinesProps {
+  lineNumbers: boolean
+  lines: readonly string[]
+  startLine: number
+}
+
+interface NodeLinesProps {
+  children: ReactNode
+  startLine: number
+}
+
+interface CodeBlockLinesProps {
+  children: ReactNode
+  lineNumbers: boolean
+  startLine: number
+}
+
+interface CodeBlockScrollerProps {
+  children: ReactNode
+  style?: StyleProp<ViewStyle>
+  wrap: boolean
+}
+
+interface CopyFaceProps {
+  label: string
+  isCopied: boolean
+}
+
+interface CodeBlockProps {
+  children: ReactNode
+  variant?: CodeBlockVariant
+  size?: CodeBlockSize
+  style?: StyleProp<ViewStyle>
+  entrance?: EntrancePreset
+}
+
+interface CodeBlockHeaderProps {
+  children: ReactNode
+  style?: StyleProp<ViewStyle>
+}
+
+interface CodeBlockTitleProps {
+  children: ReactNode
+  style?: StyleProp<TextStyle>
+}
+
+interface CodeBlockActionsProps {
+  children: ReactNode
+  style?: StyleProp<ViewStyle>
+}
+
+interface CodeBlockCopyButtonProps {
+  value: string
+  label: string
+  copiedLabel: string
+  style?: StyleProp<ViewStyle>
+}
+
+interface CodeBlockContentProps {
+  children: ReactNode
+  wrap?: boolean
+  lineNumbers?: boolean
+  startLine?: number
+  style?: StyleProp<ViewStyle>
+}
+
+interface CodeBlockLineProps {
+  children: ReactNode
+  variant?: CodeBlockLineVariant
+  style?: StyleProp<ViewStyle>
+}
+
+interface CodeBlockFooterProps {
+  children: ReactNode
+  style?: StyleProp<ViewStyle>
+}
+
+function CodeLineText({ children, isWrapped, style }: CodeLineTextProps) {
+  const staysOnOneLine = isWrapped == false
+
+  if (staysOnOneLine) {
+    const singleLineCount = 1
+
+    return (
+      <Text numberOfLines={singleLineCount} style={style}>
+        {children}
+      </Text>
+    )
+  }
+
+  return <Text style={style}>{children}</Text>
+}
+
+function NumberedLine({ children, lineNumber }: NumberedLineProps) {
+  const reading = useContext(sharedCodeBlockReading)
+  const metrics = pickCodeMetrics(reading.size)
+  const isWrapped = reading.wrap
+
+  const numberedLook = pickNumberedLineLook(isWrapped)
+  const slotLook = pickCodeSlotLook(isWrapped)
+  const numberLook = [looks.lineNumber, metrics.sizeLook]
+
+  return (
+    <View dir="ltr" style={numberedLook}>
+      <Text style={numberLook}>{lineNumber}</Text>
+      <View style={slotLook}>{children}</View>
+    </View>
+  )
+}
+
+function CodeTextLines({ lineNumbers, lines, startLine }: CodeTextLinesProps) {
+  function showCodeLine(line: string, offset: number) {
+    const lineNumber = startLine + offset
+    const lineKey = createLineKey(lineNumber, line)
+    const isNumbered = lineNumbers
+
+    if (isNumbered) {
+      return (
+        <NumberedLine key={lineKey} lineNumber={lineNumber}>
+          <CodeBlockLine>{line}</CodeBlockLine>
+        </NumberedLine>
+      )
+    }
+
+    return <CodeBlockLine key={lineKey}>{line}</CodeBlockLine>
+  }
+
+  return lines.map(showCodeLine)
+}
+
+function NodeLines({ children, startLine }: NodeLinesProps) {
+  const childNodes = Children.toArray(children)
+
+  function showNodeLine(child: ReactNode, offset: number) {
+    const lineNumber = startLine + offset
+    const lineKey = String(lineNumber)
+    const isStringLine = typeof child == 'string'
+
+    if (isStringLine) {
+      return (
+        <NumberedLine key={lineKey} lineNumber={lineNumber}>
+          <CodeBlockLine>{child}</CodeBlockLine>
+        </NumberedLine>
+      )
+    }
+
+    return (
+      <NumberedLine key={lineKey} lineNumber={lineNumber}>
+        {child}
+      </NumberedLine>
+    )
+  }
+
+  return childNodes.map(showNodeLine)
+}
+
+function CodeBlockLines({
+  children,
+  lineNumbers,
+  startLine,
+}: CodeBlockLinesProps) {
+  const codeLines = readCodeLines(children)
+  const hasCodeLines = codeLines != null
+
+  if (hasCodeLines) {
+    return (
+      <CodeTextLines
+        lineNumbers={lineNumbers}
+        lines={codeLines}
+        startLine={startLine}
+      />
+    )
+  }
+
+  const isNumbered = lineNumbers
+
+  if (isNumbered) {
+    return <NodeLines startLine={startLine}>{children}</NodeLines>
+  }
+
+  return children
+}
+
+function CodeBlockScroller({ children, style, wrap }: CodeBlockScrollerProps) {
+  const isWrapped = wrap
+  const scrollsSideways = isWrapped == false
+  const columnLook = pickColumnLook(isWrapped)
+
+  return (
+    <ScrollView
+      contentContainerStyle={columnLook}
+      dir="ltr"
+      horizontal={scrollsSideways}
+      style={style}
+    >
+      {children}
+    </ScrollView>
+  )
+}
+
+function CopyFace({ label, isCopied }: CopyFaceProps) {
+  const isMarkCopied = isCopied
+
+  if (isMarkCopied) {
+    return (
+      <View style={looks.copiedFace}>
+        <CheckMark />
+        <Text style={looks.copyLabel}>{label}</Text>
+      </View>
+    )
+  }
+
+  return <Text style={looks.copyLabel}>{label}</Text>
+}
+
+export function CodeBlock({
+  children,
+  variant = 'default',
+  size = 'default',
+  style,
+  entrance = 'rise',
+}: CodeBlockProps) {
+  const reading = useContext(sharedCodeBlockReading)
+  const borderLook = pickCodeBlockBorder(variant)
+  const blockLook = [looks.block, borderLook, style]
+  const nextReading = { size, wrap: reading.wrap }
+
+  return (
+    <Entrance preset={entrance} style={blockLook}>
+      <sharedCodeBlockReading.Provider value={nextReading}>
+        <View style={blockLook}>{children}</View>
+      </sharedCodeBlockReading.Provider>
+    </Entrance>
+  )
+}
+
+export function CodeBlockHeader({ children, style }: CodeBlockHeaderProps) {
+  const headerLook = [looks.header, style]
+
+  return <View style={headerLook}>{children}</View>
+}
+
+export function CodeBlockTitle({ children, style }: CodeBlockTitleProps) {
+  const titleLineCount = 1
+  const titleLook = [looks.title, style]
+
+  return (
+    <Text numberOfLines={titleLineCount} style={titleLook}>
+      {children}
+    </Text>
+  )
+}
+
+export function CodeBlockActions({ children, style }: CodeBlockActionsProps) {
+  const actionsLook = [looks.actions, style]
+
+  return <View style={actionsLook}>{children}</View>
+}
+
+export function CodeBlockCopyButton({
+  value: heldCode,
+  label,
+  copiedLabel,
+  style,
+}: CodeBlockCopyButtonProps) {
+  const [isCopied, setIsCopied] = useState(false)
+
+  useEffect(
+    function holdCopiedMark() {
+      const isStillIdle = isCopied == false
+
+      if (isStillIdle) {
+        return
+      }
+
+      const copiedHoldMilliseconds = 2000
+
+      function showIdleMark() {
+        setIsCopied(false)
+      }
+
+      const copiedTimer = setTimeout(showIdleMark, copiedHoldMilliseconds)
+
+      function stopCopiedHold() {
+        clearTimeout(copiedTimer)
+      }
+
+      return stopCopiedHold
+    },
+    [isCopied],
+  )
+
+  function handleCopyPress() {
+    setIsCopied(true)
+  }
+
+  const copyLook = [looks.copyButton, style]
+  const shownLabel = pickShownCopyLabel(isCopied, label, copiedLabel)
+
+  return (
+    <Pressable
+      accessibilityLabel={shownLabel}
+      accessibilityRole="button"
+      accessibilityValue={{ text: heldCode }}
+      onPress={handleCopyPress}
+      style={copyLook}
+    >
+      <CopyFace isCopied={isCopied} label={shownLabel} />
+    </Pressable>
+  )
+}
+
+export function CodeBlockContent({
+  children,
+  wrap = false,
+  lineNumbers = false,
+  startLine = 1,
+  style,
+}: CodeBlockContentProps) {
+  const reading = useContext(sharedCodeBlockReading)
+  const nextReading = { size: reading.size, wrap }
+
+  return (
+    <sharedCodeBlockReading.Provider value={nextReading}>
+      <CodeBlockScroller style={style} wrap={wrap}>
+        <CodeBlockLines lineNumbers={lineNumbers} startLine={startLine}>
+          {children}
+        </CodeBlockLines>
+      </CodeBlockScroller>
+    </sharedCodeBlockReading.Provider>
+  )
+}
+
+export function CodeBlockLine({
+  children,
+  variant = 'default',
+  style,
+}: CodeBlockLineProps) {
+  const reading = useContext(sharedCodeBlockReading)
+  const metrics = pickCodeMetrics(reading.size)
+  const lineLook = pickLineLook(variant)
+  const isEmpty = isLineEmpty(children)
+
+  const shownLine = pickShownLine(children, isEmpty)
+  const isWrapped = reading.wrap
+  const chosenLineFrame = pickLineFrame(isWrapped, metrics, lineLook)
+  const chosenFace = pickCodeFace(isWrapped, metrics, lineLook)
+
+  return (
+    <View dir="ltr" style={[chosenLineFrame, style]}>
+      <CodeLineText isWrapped={isWrapped} style={chosenFace}>
+        {shownLine}
+      </CodeLineText>
+    </View>
+  )
+}
+
+export function CodeBlockFooter({ children, style }: CodeBlockFooterProps) {
+  const footerLook = [looks.footer, style]
+
+  return <View style={footerLook}>{children}</View>
+}
+
 // A View does not pass the code size down to its text.
 const CODE_DIRECTION = 'ltr'
 const CODE_FONT_FAMILY = 'monospace'
@@ -32,20 +425,6 @@ const codeSlotMinWidth = 0
 const nowrapWidthCap = 100000
 
 const codeBorderWidth = 1
-
-type CodeBlockVariant = 'default' | 'destructive'
-type CodeBlockSize = 'default' | 'sm'
-type CodeBlockLineVariant = 'default' | 'added' | 'removed' | 'highlighted'
-
-interface CodeBlockReading {
-  size: CodeBlockSize
-  wrap: boolean
-}
-
-const sharedCodeBlockReading = createContext<CodeBlockReading>({
-  size: 'default',
-  wrap: false,
-})
 
 const looks = StyleSheet.create({
   block: {
@@ -193,11 +572,6 @@ const looks = StyleSheet.create({
   },
 })
 
-interface CodeMetrics {
-  sizeLook: TextStyle
-  frame: ViewStyle
-}
-
 function pickCodeMetrics(size: CodeBlockSize): CodeMetrics {
   switch (size) {
     case 'sm':
@@ -206,11 +580,6 @@ function pickCodeMetrics(size: CodeBlockSize): CodeMetrics {
     case 'default':
       return { sizeLook: looks.codeSize, frame: looks.lineFrame }
   }
-}
-
-interface LineLook {
-  fill: ViewStyle
-  face: TextStyle
 }
 
 function pickLineLook(variant: CodeBlockLineVariant): LineLook {
@@ -361,168 +730,6 @@ function createLineKey(lineNumber: number, line: string) {
   return `${String(lineNumber)}:${line}`
 }
 
-interface CodeLineTextProps {
-  children: ReactNode
-  isWrapped: boolean
-  style: StyleProp<TextStyle>
-}
-
-function CodeLineText({ children, isWrapped, style }: CodeLineTextProps) {
-  const staysOnOneLine = isWrapped == false
-
-  if (staysOnOneLine) {
-    const singleLineCount = 1
-
-    return (
-      <Text numberOfLines={singleLineCount} style={style}>
-        {children}
-      </Text>
-    )
-  }
-
-  return <Text style={style}>{children}</Text>
-}
-
-interface NumberedLineProps {
-  children: ReactNode
-  lineNumber: number
-}
-
-function NumberedLine({ children, lineNumber }: NumberedLineProps) {
-  const reading = useContext(sharedCodeBlockReading)
-  const metrics = pickCodeMetrics(reading.size)
-  const isWrapped = reading.wrap
-
-  const numberedLook = pickNumberedLineLook(isWrapped)
-  const slotLook = pickCodeSlotLook(isWrapped)
-  const numberLook = [looks.lineNumber, metrics.sizeLook]
-
-  return (
-    <View dir="ltr" style={numberedLook}>
-      <Text style={numberLook}>{lineNumber}</Text>
-      <View style={slotLook}>{children}</View>
-    </View>
-  )
-}
-
-interface CodeTextLinesProps {
-  lineNumbers: boolean
-  lines: readonly string[]
-  startLine: number
-}
-
-function CodeTextLines({ lineNumbers, lines, startLine }: CodeTextLinesProps) {
-  function showCodeLine(line: string, offset: number) {
-    const lineNumber = startLine + offset
-    const lineKey = createLineKey(lineNumber, line)
-    const isNumbered = lineNumbers
-
-    if (isNumbered) {
-      return (
-        <NumberedLine key={lineKey} lineNumber={lineNumber}>
-          <CodeBlockLine>{line}</CodeBlockLine>
-        </NumberedLine>
-      )
-    }
-
-    return <CodeBlockLine key={lineKey}>{line}</CodeBlockLine>
-  }
-
-  return lines.map(showCodeLine)
-}
-
-interface NodeLinesProps {
-  children: ReactNode
-  startLine: number
-}
-
-function NodeLines({ children, startLine }: NodeLinesProps) {
-  const childNodes = Children.toArray(children)
-
-  function showNodeLine(child: ReactNode, offset: number) {
-    const lineNumber = startLine + offset
-    const lineKey = String(lineNumber)
-    const isStringLine = typeof child == 'string'
-
-    if (isStringLine) {
-      return (
-        <NumberedLine key={lineKey} lineNumber={lineNumber}>
-          <CodeBlockLine>{child}</CodeBlockLine>
-        </NumberedLine>
-      )
-    }
-
-    return (
-      <NumberedLine key={lineKey} lineNumber={lineNumber}>
-        {child}
-      </NumberedLine>
-    )
-  }
-
-  return childNodes.map(showNodeLine)
-}
-
-interface CodeBlockLinesProps {
-  children: ReactNode
-  lineNumbers: boolean
-  startLine: number
-}
-
-function CodeBlockLines({
-  children,
-  lineNumbers,
-  startLine,
-}: CodeBlockLinesProps) {
-  const codeLines = readCodeLines(children)
-  const hasCodeLines = codeLines != null
-
-  if (hasCodeLines) {
-    return (
-      <CodeTextLines
-        lineNumbers={lineNumbers}
-        lines={codeLines}
-        startLine={startLine}
-      />
-    )
-  }
-
-  const isNumbered = lineNumbers
-
-  if (isNumbered) {
-    return <NodeLines startLine={startLine}>{children}</NodeLines>
-  }
-
-  return children
-}
-
-interface CodeBlockScrollerProps {
-  children: ReactNode
-  style?: StyleProp<ViewStyle>
-  wrap: boolean
-}
-
-function CodeBlockScroller({ children, style, wrap }: CodeBlockScrollerProps) {
-  const isWrapped = wrap
-  const scrollsSideways = isWrapped == false
-  const columnLook = pickColumnLook(isWrapped)
-
-  return (
-    <ScrollView
-      contentContainerStyle={columnLook}
-      dir="ltr"
-      horizontal={scrollsSideways}
-      style={style}
-    >
-      {children}
-    </ScrollView>
-  )
-}
-
-interface CopyFaceProps {
-  label: string
-  isCopied: boolean
-}
-
 function pickShownCopyLabel(
   isCopied: boolean,
   idleLabel: string,
@@ -537,214 +744,7 @@ function pickShownCopyLabel(
   return idleLabel
 }
 
-function CopyFace({ label, isCopied }: CopyFaceProps) {
-  const isMarkCopied = isCopied
-
-  if (isMarkCopied) {
-    return (
-      <View style={looks.copiedFace}>
-        <CheckMark />
-        <Text style={looks.copyLabel}>{label}</Text>
-      </View>
-    )
-  }
-
-  return <Text style={looks.copyLabel}>{label}</Text>
-}
-
-interface CodeBlockProps {
-  children: ReactNode
-  variant?: CodeBlockVariant
-  size?: CodeBlockSize
-  style?: StyleProp<ViewStyle>
-  entrance?: EntrancePreset
-}
-
-export function CodeBlock({
-  children,
-  variant = 'default',
-  size = 'default',
-  style,
-  entrance = 'rise',
-}: CodeBlockProps) {
-  const reading = useContext(sharedCodeBlockReading)
-  const borderLook = pickCodeBlockBorder(variant)
-  const blockLook = [looks.block, borderLook, style]
-  const nextReading = { size, wrap: reading.wrap }
-
-  return (
-    <Entrance preset={entrance} style={blockLook}>
-      <sharedCodeBlockReading.Provider value={nextReading}>
-        <View style={blockLook}>{children}</View>
-      </sharedCodeBlockReading.Provider>
-    </Entrance>
-  )
-}
-
-interface CodeBlockHeaderProps {
-  children: ReactNode
-  style?: StyleProp<ViewStyle>
-}
-
-export function CodeBlockHeader({ children, style }: CodeBlockHeaderProps) {
-  const headerLook = [looks.header, style]
-
-  return <View style={headerLook}>{children}</View>
-}
-
-interface CodeBlockTitleProps {
-  children: ReactNode
-  style?: StyleProp<TextStyle>
-}
-
-export function CodeBlockTitle({ children, style }: CodeBlockTitleProps) {
-  const titleLineCount = 1
-  const titleLook = [looks.title, style]
-
-  return (
-    <Text numberOfLines={titleLineCount} style={titleLook}>
-      {children}
-    </Text>
-  )
-}
-
-interface CodeBlockActionsProps {
-  children: ReactNode
-  style?: StyleProp<ViewStyle>
-}
-
-export function CodeBlockActions({ children, style }: CodeBlockActionsProps) {
-  const actionsLook = [looks.actions, style]
-
-  return <View style={actionsLook}>{children}</View>
-}
-
-interface CodeBlockCopyButtonProps {
-  value: string
-  label: string
-  copiedLabel: string
-  style?: StyleProp<ViewStyle>
-}
-
-export function CodeBlockCopyButton({
-  value: heldCode,
-  label,
-  copiedLabel,
-  style,
-}: CodeBlockCopyButtonProps) {
-  const [isCopied, setIsCopied] = useState(false)
-
-  useEffect(
-    function holdCopiedMark() {
-      const isStillIdle = isCopied == false
-
-      if (isStillIdle) {
-        return
-      }
-
-      const copiedHoldMilliseconds = 2000
-
-      function showIdleMark() {
-        setIsCopied(false)
-      }
-
-      const copiedTimer = setTimeout(showIdleMark, copiedHoldMilliseconds)
-
-      function stopCopiedHold() {
-        clearTimeout(copiedTimer)
-      }
-
-      return stopCopiedHold
-    },
-    [isCopied],
-  )
-
-  function handleCopyPress() {
-    setIsCopied(true)
-  }
-
-  const copyLook = [looks.copyButton, style]
-  const shownLabel = pickShownCopyLabel(isCopied, label, copiedLabel)
-
-  return (
-    <Pressable
-      accessibilityLabel={shownLabel}
-      accessibilityRole="button"
-      accessibilityValue={{ text: heldCode }}
-      onPress={handleCopyPress}
-      style={copyLook}
-    >
-      <CopyFace isCopied={isCopied} label={shownLabel} />
-    </Pressable>
-  )
-}
-
-interface CodeBlockContentProps {
-  children: ReactNode
-  wrap?: boolean
-  lineNumbers?: boolean
-  startLine?: number
-  style?: StyleProp<ViewStyle>
-}
-
-export function CodeBlockContent({
-  children,
-  wrap = false,
-  lineNumbers = false,
-  startLine = 1,
-  style,
-}: CodeBlockContentProps) {
-  const reading = useContext(sharedCodeBlockReading)
-  const nextReading = { size: reading.size, wrap }
-
-  return (
-    <sharedCodeBlockReading.Provider value={nextReading}>
-      <CodeBlockScroller style={style} wrap={wrap}>
-        <CodeBlockLines lineNumbers={lineNumbers} startLine={startLine}>
-          {children}
-        </CodeBlockLines>
-      </CodeBlockScroller>
-    </sharedCodeBlockReading.Provider>
-  )
-}
-
-interface CodeBlockLineProps {
-  children: ReactNode
-  variant?: CodeBlockLineVariant
-  style?: StyleProp<ViewStyle>
-}
-
-export function CodeBlockLine({
-  children,
-  variant = 'default',
-  style,
-}: CodeBlockLineProps) {
-  const reading = useContext(sharedCodeBlockReading)
-  const metrics = pickCodeMetrics(reading.size)
-  const lineLook = pickLineLook(variant)
-  const isEmpty = isLineEmpty(children)
-
-  const shownLine = pickShownLine(children, isEmpty)
-  const isWrapped = reading.wrap
-  const chosenLineFrame = pickLineFrame(isWrapped, metrics, lineLook)
-  const chosenFace = pickCodeFace(isWrapped, metrics, lineLook)
-
-  return (
-    <View dir="ltr" style={[chosenLineFrame, style]}>
-      <CodeLineText isWrapped={isWrapped} style={chosenFace}>
-        {shownLine}
-      </CodeLineText>
-    </View>
-  )
-}
-
-interface CodeBlockFooterProps {
-  children: ReactNode
-  style?: StyleProp<ViewStyle>
-}
-
-export function CodeBlockFooter({ children, style }: CodeBlockFooterProps) {
-  const footerLook = [looks.footer, style]
-
-  return <View style={footerLook}>{children}</View>
-}
+const sharedCodeBlockReading = createContext<CodeBlockReading>({
+  size: 'default',
+  wrap: false,
+})

@@ -10,14 +10,6 @@ interface AspectRatioProps {
   entrance?: EntrancePreset
 }
 
-// Width gives the ratio a side to measure. Overflow keeps children inside.
-const looks = StyleSheet.create({
-  frame: {
-    width: '100%',
-    overflow: 'hidden',
-  },
-})
-
 export function AspectRatio({
   ratio = 1,
   children,
@@ -36,3 +28,11 @@ export function AspectRatio({
     </Entrance>
   )
 }
+
+// Width gives the ratio a side to measure. Overflow keeps children inside.
+const looks = StyleSheet.create({
+  frame: {
+    width: '100%',
+    overflow: 'hidden',
+  },
+})

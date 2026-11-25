@@ -13,8 +13,6 @@ import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 import { Toggle } from './toggle'
 
-const JOINED_SPACING = 0
-
 type ToggleGroupKind = 'single' | 'multiple'
 
 type ToggleGroupOrientation = 'horizontal' | 'vertical'
@@ -34,8 +32,163 @@ interface ToggleGroupShare {
   variant: ToggleVariant
 }
 
-const sharedToggleGroup = createContext<ToggleGroupShare | null>(null)
-const sharedTogglePlace = createContext<TogglePlace>('separate')
+interface ToggleGroupSharedProps {
+  children: ReactNode
+  disabled?: boolean
+  orientation?: ToggleGroupOrientation
+  size?: ToggleSize
+  spacing?: number
+  style?: StyleProp<ViewStyle>
+  variant?: ToggleVariant
+  entrance?: EntrancePreset
+}
+
+interface ToggleGroupSingleProps extends ToggleGroupSharedProps {
+  defaultValue?: string
+  onValueChange?: (selected: string) => void
+  type: 'single'
+  value?: string
+}
+
+interface ToggleGroupMultipleProps extends ToggleGroupSharedProps {
+  defaultValue?: string[]
+  onValueChange?: (selected: string[]) => void
+  type: 'multiple'
+  value?: string[]
+}
+
+type ToggleGroupProps = ToggleGroupSingleProps | ToggleGroupMultipleProps
+
+interface ToggleGroupItemProps {
+  children: ReactNode
+  disabled?: boolean
+  size?: ToggleSize
+  style?: StyleProp<ViewStyle>
+  value: string
+  variant?: ToggleVariant
+}
+
+function placeChoices(children: ReactNode, isJoined: boolean): ReactNode {
+  const childList = Children.toArray(children)
+  const childCount = childList.length
+
+  function wrapChoice(child: ReactNode, index: number) {
+    const place = pickPlace(index, childCount, isJoined)
+    const isElement = isValidElement(child)
+
+    const isNotElement = isElement == false
+
+    if (isNotElement) {
+      return child
+    }
+
+    const childKey = readChildKey(child, index)
+
+    return (
+      <sharedTogglePlace.Provider key={childKey} value={place}>
+        {child}
+      </sharedTogglePlace.Provider>
+    )
+  }
+
+  return childList.map(wrapChoice)
+}
+
+export function ToggleGroup(groupProps: ToggleGroupProps) {
+  const entrance = groupProps.entrance ?? 'rise'
+
+  function createStoredKeys() {
+    return readInitialKeys(groupProps)
+  }
+
+  const [storedKeys, setStoredKeys] = useState(createStoredKeys)
+  const selectedKeys = readShownKeys(groupProps, storedKeys)
+  const isGroupDisabled = groupProps.disabled == true
+
+  const variant = groupProps.variant ?? 'default'
+  const size = groupProps.size ?? 'default'
+  const orientation = groupProps.orientation ?? 'horizontal'
+  const spacing = groupProps.spacing ?? JOINED_SPACING
+  const isJoined = spacing == JOINED_SPACING
+
+  function pressChoice(choice: string) {
+    const nextKeys = pickNextKeys(groupProps.type, selectedKeys, choice)
+    const isUncontrolled = groupProps.value == null
+
+    if (isUncontrolled) {
+      setStoredKeys(nextKeys)
+    }
+
+    publishKeys(groupProps, nextKeys)
+  }
+
+  const share: ToggleGroupShare = {
+    isGroupDisabled,
+    orientation,
+    pressChoice,
+    selectedKeys,
+    size,
+    variant,
+  }
+
+  const direction = pickGroupDirection(orientation)
+  const gapLook = pickGapLook(spacing, isJoined)
+  const placedChildren = placeChoices(groupProps.children, isJoined)
+
+  return (
+    <Entrance preset={entrance}>
+      <sharedToggleGroup.Provider value={share}>
+        <View style={[direction, gapLook, groupProps.style]}>
+          {placedChildren}
+        </View>
+      </sharedToggleGroup.Provider>
+    </Entrance>
+  )
+}
+
+export function ToggleGroupItem({
+  children,
+  disabled = false,
+  size,
+  style,
+  value: choice,
+  variant,
+}: ToggleGroupItemProps) {
+  const share = useToggleGroupShare()
+  const place = useContext(sharedTogglePlace)
+  const chosenVariant = pickChoiceVariant(share.variant, variant)
+  const chosenSize = pickChoiceSize(share.size, size)
+
+  const isChoiceDisabled = readIsChoiceDisabled(share.isGroupDisabled, disabled)
+  const isPressed = share.selectedKeys.includes(choice)
+  const joinedLook = pickJoinedLook(share.orientation, place, chosenVariant)
+  const choiceLook = readChoiceLook(joinedLook, style)
+
+  function handlePressedChange() {
+    const isPressBlocked = isChoiceDisabled
+
+    if (isPressBlocked) {
+      return
+    }
+
+    share.pressChoice(choice)
+  }
+
+  return (
+    <Toggle
+      disabled={isChoiceDisabled}
+      pressed={isPressed}
+      size={chosenSize}
+      style={choiceLook}
+      variant={chosenVariant}
+      onPressedChange={handlePressedChange}
+    >
+      {children}
+    </Toggle>
+  )
+}
+
+const JOINED_SPACING = 0
 
 const looks = StyleSheet.create({
   row: {
@@ -431,32 +584,6 @@ function readChildKey(child: ReactElement, index: number): string {
   return String(child.key)
 }
 
-function placeChoices(children: ReactNode, isJoined: boolean): ReactNode {
-  const childList = Children.toArray(children)
-  const childCount = childList.length
-
-  function wrapChoice(child: ReactNode, index: number) {
-    const place = pickPlace(index, childCount, isJoined)
-    const isElement = isValidElement(child)
-
-    const isNotElement = isElement == false
-
-    if (isNotElement) {
-      return child
-    }
-
-    const childKey = readChildKey(child, index)
-
-    return (
-      <sharedTogglePlace.Provider key={childKey} value={place}>
-        {child}
-      </sharedTogglePlace.Provider>
-    )
-  }
-
-  return childList.map(wrapChoice)
-}
-
 function pickChoiceVariant(
   groupVariant: ToggleVariant,
   choiceVariant: ToggleVariant | undefined,
@@ -539,132 +666,5 @@ function useToggleGroupShare(): ToggleGroupShare {
   return share
 }
 
-interface ToggleGroupSharedProps {
-  children: ReactNode
-  disabled?: boolean
-  orientation?: ToggleGroupOrientation
-  size?: ToggleSize
-  spacing?: number
-  style?: StyleProp<ViewStyle>
-  variant?: ToggleVariant
-  entrance?: EntrancePreset
-}
-
-interface ToggleGroupSingleProps extends ToggleGroupSharedProps {
-  defaultValue?: string
-  onValueChange?: (selected: string) => void
-  type: 'single'
-  value?: string
-}
-
-interface ToggleGroupMultipleProps extends ToggleGroupSharedProps {
-  defaultValue?: string[]
-  onValueChange?: (selected: string[]) => void
-  type: 'multiple'
-  value?: string[]
-}
-
-type ToggleGroupProps = ToggleGroupSingleProps | ToggleGroupMultipleProps
-
-export function ToggleGroup(groupProps: ToggleGroupProps) {
-  const entrance = groupProps.entrance ?? 'rise'
-
-  function createStoredKeys() {
-    return readInitialKeys(groupProps)
-  }
-
-  const [storedKeys, setStoredKeys] = useState(createStoredKeys)
-  const selectedKeys = readShownKeys(groupProps, storedKeys)
-  const isGroupDisabled = groupProps.disabled == true
-
-  const variant = groupProps.variant ?? 'default'
-  const size = groupProps.size ?? 'default'
-  const orientation = groupProps.orientation ?? 'horizontal'
-  const spacing = groupProps.spacing ?? JOINED_SPACING
-  const isJoined = spacing == JOINED_SPACING
-
-  function pressChoice(choice: string) {
-    const nextKeys = pickNextKeys(groupProps.type, selectedKeys, choice)
-    const isUncontrolled = groupProps.value == null
-
-    if (isUncontrolled) {
-      setStoredKeys(nextKeys)
-    }
-
-    publishKeys(groupProps, nextKeys)
-  }
-
-  const share: ToggleGroupShare = {
-    isGroupDisabled,
-    orientation,
-    pressChoice,
-    selectedKeys,
-    size,
-    variant,
-  }
-
-  const direction = pickGroupDirection(orientation)
-  const gapLook = pickGapLook(spacing, isJoined)
-  const placedChildren = placeChoices(groupProps.children, isJoined)
-
-  return (
-    <Entrance preset={entrance}>
-      <sharedToggleGroup.Provider value={share}>
-        <View style={[direction, gapLook, groupProps.style]}>
-          {placedChildren}
-        </View>
-      </sharedToggleGroup.Provider>
-    </Entrance>
-  )
-}
-
-interface ToggleGroupItemProps {
-  children: ReactNode
-  disabled?: boolean
-  size?: ToggleSize
-  style?: StyleProp<ViewStyle>
-  value: string
-  variant?: ToggleVariant
-}
-
-export function ToggleGroupItem({
-  children,
-  disabled = false,
-  size,
-  style,
-  value: choice,
-  variant,
-}: ToggleGroupItemProps) {
-  const share = useToggleGroupShare()
-  const place = useContext(sharedTogglePlace)
-  const chosenVariant = pickChoiceVariant(share.variant, variant)
-  const chosenSize = pickChoiceSize(share.size, size)
-
-  const isChoiceDisabled = readIsChoiceDisabled(share.isGroupDisabled, disabled)
-  const isPressed = share.selectedKeys.includes(choice)
-  const joinedLook = pickJoinedLook(share.orientation, place, chosenVariant)
-  const choiceLook = readChoiceLook(joinedLook, style)
-
-  function handlePressedChange() {
-    const isPressBlocked = isChoiceDisabled
-
-    if (isPressBlocked) {
-      return
-    }
-
-    share.pressChoice(choice)
-  }
-
-  return (
-    <Toggle
-      disabled={isChoiceDisabled}
-      pressed={isPressed}
-      size={chosenSize}
-      style={choiceLook}
-      variant={chosenVariant}
-      onPressedChange={handlePressedChange}
-    >
-      {children}
-    </Toggle>
-  )
-}
+const sharedToggleGroup = createContext<ToggleGroupShare | null>(null)
+const sharedTogglePlace = createContext<TogglePlace>('separate')

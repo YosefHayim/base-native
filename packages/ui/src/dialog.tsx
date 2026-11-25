@@ -18,12 +18,6 @@ import {
 import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
-const DIALOG_FADE_MILLISECONDS = 200
-const dialogClosedScale = 0.95
-const horizontalPlateWidth = 160
-const sideFill = 1
-const tightEdge = 0
-
 type DialogLayout = 'stacked' | 'horizontal'
 
 interface DialogProps {
@@ -44,105 +38,17 @@ interface CloseButtonProps {
   onPress: () => void
 }
 
-const looks = StyleSheet.create({
-  fill: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    padding: theme.dialogGap,
-  },
-  scrim: {
-    ...StyleSheet.absoluteFill,
-    backgroundColor: theme.scrim,
-  },
-  scrimPress: {
-    flex: 1,
-  },
-  card: {
-    width: '100%',
-    maxWidth: theme.dialogMaxWidth,
-    gap: theme.dialogGap,
-    padding: theme.dialogPadding,
-    borderRadius: theme.radiusLarge,
-    borderWidth: 1,
-    borderColor: theme.border,
-    backgroundColor: theme.card,
-  },
-  heading: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    gap: theme.actionGap,
-  },
-  title: {
-    flexShrink: 1,
-    color: theme.foreground,
-    fontSize: theme.titleSize,
-    fontWeight: '600',
-  },
-  closeButton: {
-    paddingHorizontal: theme.actionGap,
-    paddingVertical: theme.captionGap,
-  },
-  closeLabel: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-    fontWeight: '500',
-  },
-  message: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-  },
-  actions: {
-    flexDirection: 'row',
-    justifyContent: 'flex-end',
-    gap: theme.actionGap,
-  },
-  cardHorizontal: {
-    flexDirection: 'row',
-    alignItems: 'stretch',
-    gap: tightEdge,
-    padding: tightEdge,
-    overflow: 'hidden',
-  },
-  plate: {
-    width: horizontalPlateWidth,
-    backgroundColor: theme.secondary,
-  },
-  side: {
-    flex: sideFill,
-    gap: theme.dialogGap,
-    padding: theme.dialogPadding,
-  },
-})
-
-function shouldMountNow(isOpen: boolean, isMounted: boolean) {
-  const isClosed = isOpen == false
-
-  if (isClosed) {
-    return false
-  }
-
-  const isAlreadyMounted = isMounted
-
-  if (isAlreadyMounted) {
-    return false
-  }
-
-  return true
-}
-
-function pickCardArrangement(layout: DialogLayout): ViewStyle | null {
-  switch (layout) {
-    case 'horizontal':
-      return looks.cardHorizontal
-
-    case 'stacked':
-      return null
-  }
-}
-
 interface DialogWordsProps {
+  title: string
+  message: string
+  closeLabel: string
+  isCloseShown: boolean
+  onClose: () => void
+  children: ReactNode
+}
+
+interface DialogFaceProps {
+  layout: DialogLayout
   title: string
   message: string
   closeLabel: string
@@ -168,16 +74,6 @@ function DialogWords(words: DialogWordsProps) {
       <View style={looks.actions}>{words.children}</View>
     </>
   )
-}
-
-interface DialogFaceProps {
-  layout: DialogLayout
-  title: string
-  message: string
-  closeLabel: string
-  isCloseShown: boolean
-  onClose: () => void
-  children: ReactNode
 }
 
 function DialogFace(face: DialogFaceProps): ReactElement {
@@ -341,3 +237,107 @@ export function Dialog({
     </Entrance>
   )
 }
+const horizontalPlateWidth = 160
+const sideFill = 1
+const tightEdge = 0
+
+const looks = StyleSheet.create({
+  fill: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: theme.dialogGap,
+  },
+  scrim: {
+    ...StyleSheet.absoluteFill,
+    backgroundColor: theme.scrim,
+  },
+  scrimPress: {
+    flex: 1,
+  },
+  card: {
+    width: '100%',
+    maxWidth: theme.dialogMaxWidth,
+    gap: theme.dialogGap,
+    padding: theme.dialogPadding,
+    borderRadius: theme.radiusLarge,
+    borderWidth: 1,
+    borderColor: theme.border,
+    backgroundColor: theme.card,
+  },
+  heading: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: theme.actionGap,
+  },
+  title: {
+    flexShrink: 1,
+    color: theme.foreground,
+    fontSize: theme.titleSize,
+    fontWeight: '600',
+  },
+  closeButton: {
+    paddingHorizontal: theme.actionGap,
+    paddingVertical: theme.captionGap,
+  },
+  closeLabel: {
+    color: theme.mutedForeground,
+    fontSize: theme.labelSize,
+    fontWeight: '500',
+  },
+  message: {
+    color: theme.mutedForeground,
+    fontSize: theme.labelSize,
+  },
+  actions: {
+    flexDirection: 'row',
+    justifyContent: 'flex-end',
+    gap: theme.actionGap,
+  },
+  cardHorizontal: {
+    flexDirection: 'row',
+    alignItems: 'stretch',
+    gap: tightEdge,
+    padding: tightEdge,
+    overflow: 'hidden',
+  },
+  plate: {
+    width: horizontalPlateWidth,
+    backgroundColor: theme.secondary,
+  },
+  side: {
+    flex: sideFill,
+    gap: theme.dialogGap,
+    padding: theme.dialogPadding,
+  },
+})
+
+function shouldMountNow(isOpen: boolean, isMounted: boolean) {
+  const isClosed = isOpen == false
+
+  if (isClosed) {
+    return false
+  }
+
+  const isAlreadyMounted = isMounted
+
+  if (isAlreadyMounted) {
+    return false
+  }
+
+  return true
+}
+
+function pickCardArrangement(layout: DialogLayout): ViewStyle | null {
+  switch (layout) {
+    case 'horizontal':
+      return looks.cardHorizontal
+
+    case 'stacked':
+      return null
+  }
+}
+
+const DIALOG_FADE_MILLISECONDS = 200
+const dialogClosedScale = 0.95

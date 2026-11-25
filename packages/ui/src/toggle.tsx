@@ -12,75 +12,9 @@ import {
 import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
-export function pickTogglePressed(
-  pressed: boolean | null,
-  fallbackPressed: boolean,
-): boolean {
-  const isPressedMissing = pressed == null
-
-  if (isPressedMissing) {
-    return fallbackPressed
-  }
-
-  return pressed
-}
-
 type ToggleVariant = 'default' | 'outline'
 
 type ToggleSize = 'default' | 'sm' | 'lg'
-
-const OUTLINE_BORDER_WIDTH = 1
-
-const looks = StyleSheet.create({
-  plate: {
-    alignSelf: 'flex-start',
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: theme.actionGap,
-    borderRadius: theme.radiusMedium,
-  },
-  sizeDefault: {
-    height: theme.controlHeight,
-    minWidth: theme.controlHeight,
-    paddingHorizontal: theme.buttonPaddingHorizontal,
-  },
-  sizeSmall: {
-    height: theme.controlHeightSmall,
-    minWidth: theme.controlHeightSmall,
-    paddingHorizontal: theme.buttonPaddingSmall,
-  },
-  sizeLarge: {
-    height: theme.controlHeightLarge,
-    minWidth: theme.controlHeightLarge,
-    paddingHorizontal: theme.buttonPaddingHorizontal,
-  },
-  defaultOff: {
-    backgroundColor: theme.transparent,
-  },
-  outlineOff: {
-    backgroundColor: theme.transparent,
-    borderWidth: OUTLINE_BORDER_WIDTH,
-    borderColor: theme.border,
-  },
-  fill: {
-    position: 'absolute',
-    top: 0,
-    right: 0,
-    bottom: 0,
-    left: 0,
-    backgroundColor: theme.accent,
-    borderRadius: theme.radiusMedium,
-  },
-  label: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-    fontWeight: '500',
-  },
-  disabled: {
-    opacity: theme.disabledOpacity,
-  },
-})
 
 type TogglePlate = (typeof looks)['defaultOff'] | (typeof looks)['outlineOff']
 
@@ -89,57 +23,8 @@ type ToggleSizeLook =
   | (typeof looks)['sizeSmall']
   | (typeof looks)['sizeLarge']
 
-function pickTogglePlate(variant: ToggleVariant): TogglePlate {
-  switch (variant) {
-    case 'default':
-      return looks.defaultOff
-
-    case 'outline':
-      return looks.outlineOff
-  }
-}
-
-function readPressedFill(isPressed: boolean): number {
-  const isOn = isPressed
-
-  if (isOn) {
-    return 1
-  }
-
-  return 0
-}
-
-function createPressedFill(startPressed: boolean) {
-  const startFill = readPressedFill(startPressed)
-
-  return new Animated.Value(startFill)
-}
-
-function pickToggleSize(size: ToggleSize): ToggleSizeLook {
-  switch (size) {
-    case 'default':
-      return looks.sizeDefault
-
-    case 'sm':
-      return looks.sizeSmall
-
-    case 'lg':
-      return looks.sizeLarge
-  }
-}
-
 interface ToggleLabelProps {
   children: ReactNode
-}
-
-function ToggleLabel({ children }: ToggleLabelProps) {
-  const isStringChild = typeof children == 'string'
-
-  if (isStringChild) {
-    return <Text style={looks.label}>{children}</Text>
-  }
-
-  return children
 }
 
 interface ToggleProps {
@@ -152,6 +37,16 @@ interface ToggleProps {
   children: ReactNode
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
+}
+
+function ToggleLabel({ children }: ToggleLabelProps) {
+  const isStringChild = typeof children == 'string'
+
+  if (isStringChild) {
+    return <Text style={looks.label}>{children}</Text>
+  }
+
+  return children
 }
 
 export function Toggle({
@@ -248,4 +143,109 @@ export function Toggle({
       </Pressable>
     </Entrance>
   )
+}
+
+const OUTLINE_BORDER_WIDTH = 1
+
+const looks = StyleSheet.create({
+  plate: {
+    alignSelf: 'flex-start',
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: theme.actionGap,
+    borderRadius: theme.radiusMedium,
+  },
+  sizeDefault: {
+    height: theme.controlHeight,
+    minWidth: theme.controlHeight,
+    paddingHorizontal: theme.buttonPaddingHorizontal,
+  },
+  sizeSmall: {
+    height: theme.controlHeightSmall,
+    minWidth: theme.controlHeightSmall,
+    paddingHorizontal: theme.buttonPaddingSmall,
+  },
+  sizeLarge: {
+    height: theme.controlHeightLarge,
+    minWidth: theme.controlHeightLarge,
+    paddingHorizontal: theme.buttonPaddingHorizontal,
+  },
+  defaultOff: {
+    backgroundColor: theme.transparent,
+  },
+  outlineOff: {
+    backgroundColor: theme.transparent,
+    borderWidth: OUTLINE_BORDER_WIDTH,
+    borderColor: theme.border,
+  },
+  fill: {
+    position: 'absolute',
+    top: 0,
+    right: 0,
+    bottom: 0,
+    left: 0,
+    backgroundColor: theme.accent,
+    borderRadius: theme.radiusMedium,
+  },
+  label: {
+    color: theme.foreground,
+    fontSize: theme.labelSize,
+    fontWeight: '500',
+  },
+  disabled: {
+    opacity: theme.disabledOpacity,
+  },
+})
+
+export function pickTogglePressed(
+  pressed: boolean | null,
+  fallbackPressed: boolean,
+): boolean {
+  const isPressedMissing = pressed == null
+
+  if (isPressedMissing) {
+    return fallbackPressed
+  }
+
+  return pressed
+}
+
+function pickTogglePlate(variant: ToggleVariant): TogglePlate {
+  switch (variant) {
+    case 'default':
+      return looks.defaultOff
+
+    case 'outline':
+      return looks.outlineOff
+  }
+}
+
+function readPressedFill(isPressed: boolean): number {
+  const isOn = isPressed
+
+  if (isOn) {
+    return 1
+  }
+
+  return 0
+}
+
+function createPressedFill(startPressed: boolean) {
+  const startFill = readPressedFill(startPressed)
+
+  return new Animated.Value(startFill)
+}
+
+function pickToggleSize(size: ToggleSize): ToggleSizeLook {
+  switch (size) {
+    case 'default':
+      return looks.sizeDefault
+
+    case 'sm':
+      return looks.sizeSmall
+
+    case 'lg':
+      return looks.sizeLarge
+  }
 }

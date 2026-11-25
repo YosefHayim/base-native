@@ -9,16 +9,6 @@ import {
 import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
-const PULSE_HALF_MILLISECONDS = 1000
-const PULSE_FULL_OPACITY = 1
-
-const looks = StyleSheet.create({
-  plate: {
-    backgroundColor: theme.accent,
-    borderRadius: theme.radiusMedium,
-  },
-})
-
 interface SkeletonProps {
   children?: ReactNode
   style?: StyleProp<ViewStyle>
@@ -76,3 +66,13 @@ export function Skeleton({
     </Entrance>
   )
 }
+
+const looks = StyleSheet.create({
+  plate: {
+    backgroundColor: theme.accent,
+    borderRadius: theme.radiusMedium,
+  },
+})
+
+const PULSE_HALF_MILLISECONDS = 1000
+const PULSE_FULL_OPACITY = 1

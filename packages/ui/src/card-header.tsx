@@ -18,9 +18,6 @@ import {
 import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
-const headerBorderWidth = 1
-const headerTextFlex = 1
-
 interface CardHeaderMenuAction {
   id: string
   label: string
@@ -50,69 +47,6 @@ interface HeaderButton {
   label: string
   variant: 'primary' | 'secondary'
 }
-
-const looks = StyleSheet.create({
-  fill: {
-    width: '100%',
-  },
-  header: {
-    alignSelf: 'stretch',
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: theme.dialogGap,
-    width: '100%',
-    padding: theme.dialogPadding,
-    borderWidth: headerBorderWidth,
-    borderColor: theme.border,
-    borderRadius: theme.radiusLarge,
-    backgroundColor: theme.card,
-  },
-  identity: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    flexGrow: headerTextFlex,
-    flexShrink: headerTextFlex,
-    gap: theme.dialogGap,
-  },
-  copyBlock: {
-    flexGrow: headerTextFlex,
-    flexShrink: headerTextFlex,
-    gap: theme.captionGap,
-  },
-  titleRow: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    alignItems: 'center',
-    gap: theme.actionGap,
-  },
-  title: {
-    color: theme.foreground,
-    fontSize: theme.titleSize,
-    fontWeight: '600',
-  },
-  supporting: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-  },
-  actions: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: theme.actionGap,
-  },
-  overflow: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    minWidth: theme.controlHeightSmall,
-    minHeight: theme.controlHeightSmall,
-    paddingHorizontal: theme.actionGap,
-    borderRadius: theme.radiusMedium,
-  },
-  overflowLabel: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-    fontWeight: '500',
-  },
-})
 
 function showPicture(picture: CardHeaderPicture | null) {
   const isPictureMissing = picture == null
@@ -204,3 +138,69 @@ export function CardHeader({
     </Entrance>
   )
 }
+
+const headerBorderWidth = 1
+const headerTextFlex = 1
+
+const looks = StyleSheet.create({
+  fill: {
+    width: '100%',
+  },
+  header: {
+    alignSelf: 'stretch',
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: theme.dialogGap,
+    width: '100%',
+    padding: theme.dialogPadding,
+    borderWidth: headerBorderWidth,
+    borderColor: theme.border,
+    borderRadius: theme.radiusLarge,
+    backgroundColor: theme.card,
+  },
+  identity: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    flexGrow: headerTextFlex,
+    flexShrink: headerTextFlex,
+    gap: theme.dialogGap,
+  },
+  copyBlock: {
+    flexGrow: headerTextFlex,
+    flexShrink: headerTextFlex,
+    gap: theme.captionGap,
+  },
+  titleRow: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    alignItems: 'center',
+    gap: theme.actionGap,
+  },
+  title: {
+    color: theme.foreground,
+    fontSize: theme.titleSize,
+    fontWeight: '600',
+  },
+  supporting: {
+    color: theme.mutedForeground,
+    fontSize: theme.labelSize,
+  },
+  actions: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: theme.actionGap,
+  },
+  overflow: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    minWidth: theme.controlHeightSmall,
+    minHeight: theme.controlHeightSmall,
+    paddingHorizontal: theme.actionGap,
+    borderRadius: theme.radiusMedium,
+  },
+  overflowLabel: {
+    color: theme.foreground,
+    fontSize: theme.labelSize,
+    fontWeight: '500',
+  },
+})

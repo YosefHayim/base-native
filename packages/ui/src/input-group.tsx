@@ -24,12 +24,6 @@ import {
 import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
-const ADDON_LINE = '100%'
-const BORDER_WIDTH = 1
-const ICON_PADDING = 0
-const fieldBorderWidth = 0
-const textareaMinHeight = 64
-
 type InputGroupAddonAlign =
   | 'inline-start'
   | 'inline-end'
@@ -87,10 +81,331 @@ interface InputGroupButtonFace {
   label: TextStyle
 }
 
-const InputGroupSlot = createContext<InputGroupShare | null>(null)
-const InputGroupFieldHost = createContext<
-  ((field: TextInputInstance | null) => void) | null
->(null)
+interface AddonWordsProps {
+  children: ReactNode
+}
+
+interface ButtonWordsProps {
+  children: ReactNode
+  labelLook: StyleProp<TextStyle>
+}
+
+interface InputGroupProps {
+  children: ReactNode
+  disabled?: boolean
+  invalid?: boolean
+  style?: StyleProp<ViewStyle>
+  entrance?: EntrancePreset
+}
+
+interface InputGroupAddonProps {
+  children: ReactNode
+  align?: InputGroupAddonAlign
+  style?: StyleProp<ViewStyle>
+}
+
+interface InputGroupButtonProps {
+  children: ReactNode
+  variant?: InputGroupButtonVariant
+  size?: InputGroupButtonSize
+  onPress?: () => void
+  disabled?: boolean
+  style?: StyleProp<ViewStyle>
+}
+
+interface InputGroupTextProps {
+  children: ReactNode
+  style?: StyleProp<TextStyle>
+}
+
+interface InputGroupInputProps {
+  value?: string
+  onChangeText?: (typed: string) => void
+  placeholder?: string
+  disabled?: boolean
+  style?: StyleProp<TextStyle>
+}
+
+interface InputGroupTextareaProps {
+  value?: string
+  onChangeText?: (typed: string) => void
+  placeholder?: string
+  disabled?: boolean
+  style?: StyleProp<TextStyle>
+}
+
+function AddonWords({ children }: AddonWordsProps) {
+  const isWords = typeof children == 'string'
+
+  if (isWords) {
+    return <Text style={looks.mutedLabel}>{children}</Text>
+  }
+
+  return children
+}
+
+function ButtonWords({ children, labelLook }: ButtonWordsProps) {
+  const isWords = typeof children == 'string'
+
+  if (isWords) {
+    return <Text style={labelLook}>{children}</Text>
+  }
+
+  return children
+}
+
+export function InputGroup({
+  children,
+  disabled = false,
+  invalid = false,
+  style,
+  entrance = 'rise',
+}: InputGroupProps) {
+  const [isFocused, setIsFocused] = useState(false)
+  const [isFieldEditable, setIsFieldEditable] = useState(true)
+  const fieldHost = useRef<TextInputInstance | null>(null)
+
+  function markFocused() {
+    setIsFocused(true)
+  }
+
+  function markBlurred() {
+    setIsFocused(false)
+  }
+
+  function keepField(field: TextInputInstance | null) {
+    fieldHost.current = field
+  }
+
+  function noteFieldEditable(isEditable: boolean) {
+    setIsFieldEditable(isEditable)
+  }
+
+  function askFieldFocus() {
+    const field = fieldHost.current
+    const isFieldMissing = field == null
+
+    if (isFieldMissing) {
+      return
+    }
+
+    const isFieldBlocked = isFieldEditable == false
+
+    if (isFieldBlocked) {
+      return
+    }
+
+    field.focus()
+  }
+
+  const shared: InputGroupShare = {
+    askFieldFocus,
+    isDisabled: disabled,
+    isFocused,
+    markBlurred,
+    markFocused,
+    noteFieldEditable,
+  }
+
+  const borderLook = pickGroupBorder(invalid, isFocused)
+  const disabledLook = pickGroupDisabled(disabled)
+  const buckets = placeChildren(children)
+  const groupStyle = [looks.group, borderLook, disabledLook, style]
+
+  return (
+    <Entrance preset={entrance} style={looks.fill}>
+      <InputGroupSlot.Provider value={shared}>
+        <InputGroupFieldHost.Provider value={keepField}>
+          <View
+            accessibilityState={{ disabled }}
+            role="group"
+            style={groupStyle}
+          >
+            {buckets.blockStart}
+            {buckets.inlineStart}
+            {buckets.field}
+            {buckets.inlineEnd}
+            {buckets.blockEnd}
+          </View>
+        </InputGroupFieldHost.Provider>
+      </InputGroupSlot.Provider>
+    </Entrance>
+  )
+}
+
+export function InputGroupAddon({
+  children,
+  align = 'inline-start',
+  style,
+}: InputGroupAddonProps) {
+  const shared = useInputGroupShare()
+  const alignLook = pickAddonAlign(align)
+
+  function handleAddonPress() {
+    const isGroupDisabled = shared.isDisabled
+
+    if (isGroupDisabled) {
+      return
+    }
+
+    shared.askFieldFocus()
+  }
+
+  return (
+    <Pressable
+      onPress={handleAddonPress}
+      role="group"
+      style={[looks.addon, alignLook, style]}
+    >
+      <AddonWords>{children}</AddonWords>
+    </Pressable>
+  )
+}
+
+export function InputGroupButton({
+  children,
+  variant = 'ghost',
+  size = 'xs',
+  onPress,
+  disabled = false,
+  style,
+}: InputGroupButtonProps) {
+  const shared = useInputGroupShare()
+  const face = pickButtonFace(variant)
+  const sizeLook = pickButtonSize(size)
+  const isBlocked = readIsControlBlocked(shared.isDisabled, disabled)
+  const disabledLook = pickButtonDisabledLook(disabled, shared.isDisabled)
+  const labelLook = [looks.buttonLabel, face.label]
+
+  function handlePress() {
+    const isPressBlocked = isBlocked
+
+    if (isPressBlocked) {
+      return
+    }
+
+    const isMissingPress = onPress == null
+
+    if (isMissingPress) {
+      return
+    }
+
+    onPress()
+  }
+
+  // A blocked button still takes the press, so the addon does not focus.
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityState={{ disabled: isBlocked }}
+      onPress={handlePress}
+      style={[looks.button, sizeLook, face.plate, disabledLook, style]}
+    >
+      <ButtonWords labelLook={labelLook}>{children}</ButtonWords>
+    </Pressable>
+  )
+}
+
+export function InputGroupText({ children, style }: InputGroupTextProps) {
+  return <Text style={[looks.mutedLabel, style]}>{children}</Text>
+}
+
+export function InputGroupInput({
+  value: typed,
+  onChangeText,
+  placeholder,
+  disabled = false,
+  style,
+}: InputGroupInputProps) {
+  const shared = useInputGroupShare()
+  const keepField = useInputGroupFieldHost()
+  const isEditable = readIsFieldEditable(shared.isDisabled, disabled)
+  const isFieldDisabled = isEditable == false
+
+  useEffect(function rememberFieldEditable() {
+    shared.noteFieldEditable(isEditable)
+  })
+
+  const writing = readFieldWriting({
+    onChangeText,
+    placeholder,
+    typed,
+  })
+
+  function handleFocus() {
+    shared.markFocused()
+  }
+
+  function handleBlur() {
+    shared.markBlurred()
+  }
+
+  return (
+    <TextInput
+      accessibilityState={{ disabled: isFieldDisabled }}
+      editable={isEditable}
+      placeholderTextColor={theme.mutedForeground}
+      ref={keepField}
+      style={[looks.field, style]}
+      underlineColorAndroid={theme.transparent}
+      onBlur={handleBlur}
+      onFocus={handleFocus}
+      {...writing}
+    />
+  )
+}
+
+export function InputGroupTextarea({
+  value: typed,
+  onChangeText,
+  placeholder,
+  disabled = false,
+  style,
+}: InputGroupTextareaProps) {
+  const shared = useInputGroupShare()
+  const keepField = useInputGroupFieldHost()
+  const isEditable = readIsFieldEditable(shared.isDisabled, disabled)
+  const isFieldDisabled = isEditable == false
+
+  useEffect(function rememberFieldEditable() {
+    shared.noteFieldEditable(isEditable)
+  })
+
+  const writing = readFieldWriting({
+    onChangeText,
+    placeholder,
+    typed,
+  })
+
+  function handleFocus() {
+    shared.markFocused()
+  }
+
+  function handleBlur() {
+    shared.markBlurred()
+  }
+
+  return (
+    <TextInput
+      accessibilityState={{ disabled: isFieldDisabled }}
+      editable={isEditable}
+      multiline={true}
+      placeholderTextColor={theme.mutedForeground}
+      ref={keepField}
+      style={[looks.field, looks.textarea, style]}
+      underlineColorAndroid={theme.transparent}
+      onBlur={handleBlur}
+      onFocus={handleFocus}
+      {...writing}
+    />
+  )
+}
+
+const ADDON_LINE = '100%'
+const BORDER_WIDTH = 1
+const ICON_PADDING = 0
+const fieldBorderWidth = 0
+const textareaMinHeight = 64
 
 const looks = StyleSheet.create({
   fill: {
@@ -513,322 +828,7 @@ function readFieldWriting(writingParts: FieldWritingParts): FieldWriting {
   return includePlaceholder(withChange, writingParts.placeholder)
 }
 
-interface AddonWordsProps {
-  children: ReactNode
-}
-
-function AddonWords({ children }: AddonWordsProps) {
-  const isWords = typeof children == 'string'
-
-  if (isWords) {
-    return <Text style={looks.mutedLabel}>{children}</Text>
-  }
-
-  return children
-}
-
-interface ButtonWordsProps {
-  children: ReactNode
-  labelLook: StyleProp<TextStyle>
-}
-
-function ButtonWords({ children, labelLook }: ButtonWordsProps) {
-  const isWords = typeof children == 'string'
-
-  if (isWords) {
-    return <Text style={labelLook}>{children}</Text>
-  }
-
-  return children
-}
-
-interface InputGroupProps {
-  children: ReactNode
-  disabled?: boolean
-  invalid?: boolean
-  style?: StyleProp<ViewStyle>
-  entrance?: EntrancePreset
-}
-
-export function InputGroup({
-  children,
-  disabled = false,
-  invalid = false,
-  style,
-  entrance = 'rise',
-}: InputGroupProps) {
-  const [isFocused, setIsFocused] = useState(false)
-  const [isFieldEditable, setIsFieldEditable] = useState(true)
-  const fieldHost = useRef<TextInputInstance | null>(null)
-
-  function markFocused() {
-    setIsFocused(true)
-  }
-
-  function markBlurred() {
-    setIsFocused(false)
-  }
-
-  function keepField(field: TextInputInstance | null) {
-    fieldHost.current = field
-  }
-
-  function noteFieldEditable(isEditable: boolean) {
-    setIsFieldEditable(isEditable)
-  }
-
-  function askFieldFocus() {
-    const field = fieldHost.current
-    const isFieldMissing = field == null
-
-    if (isFieldMissing) {
-      return
-    }
-
-    const isFieldBlocked = isFieldEditable == false
-
-    if (isFieldBlocked) {
-      return
-    }
-
-    field.focus()
-  }
-
-  const shared: InputGroupShare = {
-    askFieldFocus,
-    isDisabled: disabled,
-    isFocused,
-    markBlurred,
-    markFocused,
-    noteFieldEditable,
-  }
-
-  const borderLook = pickGroupBorder(invalid, isFocused)
-  const disabledLook = pickGroupDisabled(disabled)
-  const buckets = placeChildren(children)
-  const groupStyle = [looks.group, borderLook, disabledLook, style]
-
-  return (
-    <Entrance preset={entrance} style={looks.fill}>
-      <InputGroupSlot.Provider value={shared}>
-        <InputGroupFieldHost.Provider value={keepField}>
-          <View
-            accessibilityState={{ disabled }}
-            role="group"
-            style={groupStyle}
-          >
-            {buckets.blockStart}
-            {buckets.inlineStart}
-            {buckets.field}
-            {buckets.inlineEnd}
-            {buckets.blockEnd}
-          </View>
-        </InputGroupFieldHost.Provider>
-      </InputGroupSlot.Provider>
-    </Entrance>
-  )
-}
-
-interface InputGroupAddonProps {
-  children: ReactNode
-  align?: InputGroupAddonAlign
-  style?: StyleProp<ViewStyle>
-}
-
-export function InputGroupAddon({
-  children,
-  align = 'inline-start',
-  style,
-}: InputGroupAddonProps) {
-  const shared = useInputGroupShare()
-  const alignLook = pickAddonAlign(align)
-
-  function handleAddonPress() {
-    const isGroupDisabled = shared.isDisabled
-
-    if (isGroupDisabled) {
-      return
-    }
-
-    shared.askFieldFocus()
-  }
-
-  return (
-    <Pressable
-      onPress={handleAddonPress}
-      role="group"
-      style={[looks.addon, alignLook, style]}
-    >
-      <AddonWords>{children}</AddonWords>
-    </Pressable>
-  )
-}
-
-interface InputGroupButtonProps {
-  children: ReactNode
-  variant?: InputGroupButtonVariant
-  size?: InputGroupButtonSize
-  onPress?: () => void
-  disabled?: boolean
-  style?: StyleProp<ViewStyle>
-}
-
-export function InputGroupButton({
-  children,
-  variant = 'ghost',
-  size = 'xs',
-  onPress,
-  disabled = false,
-  style,
-}: InputGroupButtonProps) {
-  const shared = useInputGroupShare()
-  const face = pickButtonFace(variant)
-  const sizeLook = pickButtonSize(size)
-  const isBlocked = readIsControlBlocked(shared.isDisabled, disabled)
-  const disabledLook = pickButtonDisabledLook(disabled, shared.isDisabled)
-  const labelLook = [looks.buttonLabel, face.label]
-
-  function handlePress() {
-    const isPressBlocked = isBlocked
-
-    if (isPressBlocked) {
-      return
-    }
-
-    const isMissingPress = onPress == null
-
-    if (isMissingPress) {
-      return
-    }
-
-    onPress()
-  }
-
-  // A blocked button still takes the press, so the addon does not focus.
-  return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityState={{ disabled: isBlocked }}
-      onPress={handlePress}
-      style={[looks.button, sizeLook, face.plate, disabledLook, style]}
-    >
-      <ButtonWords labelLook={labelLook}>{children}</ButtonWords>
-    </Pressable>
-  )
-}
-
-interface InputGroupTextProps {
-  children: ReactNode
-  style?: StyleProp<TextStyle>
-}
-
-export function InputGroupText({ children, style }: InputGroupTextProps) {
-  return <Text style={[looks.mutedLabel, style]}>{children}</Text>
-}
-
-interface InputGroupInputProps {
-  value?: string
-  onChangeText?: (typed: string) => void
-  placeholder?: string
-  disabled?: boolean
-  style?: StyleProp<TextStyle>
-}
-
-export function InputGroupInput({
-  value: typed,
-  onChangeText,
-  placeholder,
-  disabled = false,
-  style,
-}: InputGroupInputProps) {
-  const shared = useInputGroupShare()
-  const keepField = useInputGroupFieldHost()
-  const isEditable = readIsFieldEditable(shared.isDisabled, disabled)
-  const isFieldDisabled = isEditable == false
-
-  useEffect(function rememberFieldEditable() {
-    shared.noteFieldEditable(isEditable)
-  })
-
-  const writing = readFieldWriting({
-    onChangeText,
-    placeholder,
-    typed,
-  })
-
-  function handleFocus() {
-    shared.markFocused()
-  }
-
-  function handleBlur() {
-    shared.markBlurred()
-  }
-
-  return (
-    <TextInput
-      accessibilityState={{ disabled: isFieldDisabled }}
-      editable={isEditable}
-      placeholderTextColor={theme.mutedForeground}
-      ref={keepField}
-      style={[looks.field, style]}
-      underlineColorAndroid={theme.transparent}
-      onBlur={handleBlur}
-      onFocus={handleFocus}
-      {...writing}
-    />
-  )
-}
-
-interface InputGroupTextareaProps {
-  value?: string
-  onChangeText?: (typed: string) => void
-  placeholder?: string
-  disabled?: boolean
-  style?: StyleProp<TextStyle>
-}
-
-export function InputGroupTextarea({
-  value: typed,
-  onChangeText,
-  placeholder,
-  disabled = false,
-  style,
-}: InputGroupTextareaProps) {
-  const shared = useInputGroupShare()
-  const keepField = useInputGroupFieldHost()
-  const isEditable = readIsFieldEditable(shared.isDisabled, disabled)
-  const isFieldDisabled = isEditable == false
-
-  useEffect(function rememberFieldEditable() {
-    shared.noteFieldEditable(isEditable)
-  })
-
-  const writing = readFieldWriting({
-    onChangeText,
-    placeholder,
-    typed,
-  })
-
-  function handleFocus() {
-    shared.markFocused()
-  }
-
-  function handleBlur() {
-    shared.markBlurred()
-  }
-
-  return (
-    <TextInput
-      accessibilityState={{ disabled: isFieldDisabled }}
-      editable={isEditable}
-      multiline={true}
-      placeholderTextColor={theme.mutedForeground}
-      ref={keepField}
-      style={[looks.field, looks.textarea, style]}
-      underlineColorAndroid={theme.transparent}
-      onBlur={handleBlur}
-      onFocus={handleFocus}
-      {...writing}
-    />
-  )
-}
+const InputGroupSlot = createContext<InputGroupShare | null>(null)
+const InputGroupFieldHost = createContext<
+  ((field: TextInputInstance | null) => void) | null
+>(null)

@@ -52,9 +52,136 @@ interface MetricProps {
   entrance?: EntrancePreset
 }
 
+function showMark(mark: string | null) {
+  const isMarkMissing = mark == null
+
+  if (isMarkMissing) {
+    return null
+  }
+
+  return (
+    <FeaturedIcon size="s" tone="light">
+      <Text style={looks.markGlyph}>{mark}</Text>
+    </FeaturedIcon>
+  )
+}
+
+function showMenuAction(action: MetricMenuAction) {
+  return <DropdownMenuItem key={action.id}>{action.label}</DropdownMenuItem>
+}
+
+function showMenu(menu: MetricMenu | null) {
+  const isMenuMissing = menu == null
+
+  if (isMenuMissing) {
+    return null
+  }
+
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger style={looks.overflow}>
+        <Text style={looks.overflowLabel}>{menu.overflowLabel}</Text>
+      </DropdownMenuTrigger>
+
+      <DropdownMenuContent>
+        {menu.actions.map(showMenuAction)}
+      </DropdownMenuContent>
+    </DropdownMenu>
+  )
+}
+
+function showChange(change: MetricChange | null) {
+  const isChangeMissing = change == null
+
+  if (isChangeMissing) {
+    return null
+  }
+
+  const changeLook = pickChangeLook(change.trend)
+  const arrow = readTrendArrow(change.trend)
+  const changeLabel = `${arrow} ${change.amount}`
+
+  return (
+    <View style={looks.changeLine}>
+      <Text style={changeLook}>{changeLabel}</Text>
+      <Text style={looks.comparison}>{change.comparison}</Text>
+    </View>
+  )
+}
+
+function showSparkline(line: MetricLine | null) {
+  const isLineMissing = line == null
+
+  if (isLineMissing) {
+    return null
+  }
+
+  const isLineEmpty = line.amounts.length == 0
+
+  if (isLineEmpty) {
+    return null
+  }
+
+  const points = joinSparklinePoints(line.amounts)
+
+  return (
+    <View style={looks.lineSlot}>
+      <Svg
+        accessibilityLabel={line.label}
+        height={sparklineHeight}
+        width={sparklineWidth}
+      >
+        <Polyline
+          fill="none"
+          points={points}
+          stroke={theme.primary}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth={sparklineStroke}
+        />
+      </Svg>
+    </View>
+  )
+}
+
+export function Metric({
+  change,
+  figure,
+  label,
+  line,
+  mark,
+  menu,
+  style,
+  entrance = 'rise',
+}: MetricProps) {
+  const shownMark = showMark(mark)
+  const shownMenu = showMenu(menu)
+  const shownChange = showChange(change)
+  const shownLine = showSparkline(line)
+
+  return (
+    <Entrance preset={entrance} style={looks.frame}>
+      <View style={[looks.card, style]}>
+        {shownMark}
+
+        <View style={looks.copy}>
+          <View style={looks.labelLine}>
+            <Text style={looks.label}>{label}</Text>
+            {shownMenu}
+          </View>
+
+          <Text style={looks.figure}>{figure}</Text>
+          {shownChange}
+        </View>
+
+        {shownLine}
+      </View>
+    </Entrance>
+  )
+}
+
 const sparklineWidth = 96
 const sparklineHeight = 40
-const sparklineStroke = 2
 const cardBorderWidth = 1
 const cardMaxWidth = 320
 const copyFlex = 1
@@ -211,131 +338,4 @@ function readTrendArrow(trend: MetricTrend): string {
       return '↓'
   }
 }
-
-function showMark(mark: string | null) {
-  const isMarkMissing = mark == null
-
-  if (isMarkMissing) {
-    return null
-  }
-
-  return (
-    <FeaturedIcon size="s" tone="light">
-      <Text style={looks.markGlyph}>{mark}</Text>
-    </FeaturedIcon>
-  )
-}
-
-function showMenuAction(action: MetricMenuAction) {
-  return <DropdownMenuItem key={action.id}>{action.label}</DropdownMenuItem>
-}
-
-function showMenu(menu: MetricMenu | null) {
-  const isMenuMissing = menu == null
-
-  if (isMenuMissing) {
-    return null
-  }
-
-  return (
-    <DropdownMenu>
-      <DropdownMenuTrigger style={looks.overflow}>
-        <Text style={looks.overflowLabel}>{menu.overflowLabel}</Text>
-      </DropdownMenuTrigger>
-
-      <DropdownMenuContent>
-        {menu.actions.map(showMenuAction)}
-      </DropdownMenuContent>
-    </DropdownMenu>
-  )
-}
-
-function showChange(change: MetricChange | null) {
-  const isChangeMissing = change == null
-
-  if (isChangeMissing) {
-    return null
-  }
-
-  const changeLook = pickChangeLook(change.trend)
-  const arrow = readTrendArrow(change.trend)
-  const changeLabel = `${arrow} ${change.amount}`
-
-  return (
-    <View style={looks.changeLine}>
-      <Text style={changeLook}>{changeLabel}</Text>
-      <Text style={looks.comparison}>{change.comparison}</Text>
-    </View>
-  )
-}
-
-function showSparkline(line: MetricLine | null) {
-  const isLineMissing = line == null
-
-  if (isLineMissing) {
-    return null
-  }
-
-  const isLineEmpty = line.amounts.length == 0
-
-  if (isLineEmpty) {
-    return null
-  }
-
-  const points = joinSparklinePoints(line.amounts)
-
-  return (
-    <View style={looks.lineSlot}>
-      <Svg
-        accessibilityLabel={line.label}
-        height={sparklineHeight}
-        width={sparklineWidth}
-      >
-        <Polyline
-          fill="none"
-          points={points}
-          stroke={theme.primary}
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth={sparklineStroke}
-        />
-      </Svg>
-    </View>
-  )
-}
-
-export function Metric({
-  change,
-  figure,
-  label,
-  line,
-  mark,
-  menu,
-  style,
-  entrance = 'rise',
-}: MetricProps) {
-  const shownMark = showMark(mark)
-  const shownMenu = showMenu(menu)
-  const shownChange = showChange(change)
-  const shownLine = showSparkline(line)
-
-  return (
-    <Entrance preset={entrance} style={looks.frame}>
-      <View style={[looks.card, style]}>
-        {shownMark}
-
-        <View style={looks.copy}>
-          <View style={looks.labelLine}>
-            <Text style={looks.label}>{label}</Text>
-            {shownMenu}
-          </View>
-
-          <Text style={looks.figure}>{figure}</Text>
-          {shownChange}
-        </View>
-
-        {shownLine}
-      </View>
-    </Entrance>
-  )
-}
+const sparklineStroke = 2

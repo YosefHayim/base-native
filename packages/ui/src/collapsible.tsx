@@ -16,59 +16,6 @@ interface CollapsibleOpen {
   changeOpen: (nextOpen: boolean) => void
 }
 
-// A missing parent is a bug, so the parts throw instead of guessing a flag.
-const sharedCollapsibleOpen = createContext<CollapsibleOpen | null>(null)
-
-const looks = StyleSheet.create({
-  root: {
-    alignItems: 'stretch',
-    gap: theme.captionGap,
-  },
-  trigger: {
-    alignSelf: 'flex-start',
-    justifyContent: 'center',
-    minHeight: theme.controlHeight,
-  },
-  disabled: {
-    opacity: theme.disabledOpacity,
-  },
-})
-
-function readOpenFlag(passedOpen: boolean | undefined, storedOpen: boolean) {
-  const isControlled = passedOpen != null
-
-  if (isControlled) {
-    return passedOpen
-  }
-
-  return storedOpen
-}
-
-function useCollapsibleOpen(): CollapsibleOpen {
-  const openFlags = useContext(sharedCollapsibleOpen)
-
-  const isMissingOpen = openFlags == null
-
-  if (isMissingOpen) {
-    throw new Error('Collapsible parts must sit inside Collapsible')
-  }
-
-  return openFlags
-}
-
-function pickTriggerLook(
-  isDisabled: boolean,
-  style: StyleProp<ViewStyle> | undefined,
-) {
-  const isPressBlocked = isDisabled
-
-  if (isPressBlocked) {
-    return [looks.trigger, looks.disabled, style]
-  }
-
-  return [looks.trigger, style]
-}
-
 interface CollapsibleProps {
   open?: boolean
   defaultOpen?: boolean
@@ -77,6 +24,16 @@ interface CollapsibleProps {
   children: ReactNode
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
+}
+
+interface CollapsibleTriggerProps {
+  children: ReactNode
+  style?: StyleProp<ViewStyle>
+}
+
+interface CollapsibleContentProps {
+  children: ReactNode
+  style?: StyleProp<ViewStyle>
 }
 
 export function Collapsible({
@@ -128,11 +85,6 @@ export function Collapsible({
   )
 }
 
-interface CollapsibleTriggerProps {
-  children: ReactNode
-  style?: StyleProp<ViewStyle>
-}
-
 export function CollapsibleTrigger({
   children,
   style,
@@ -163,11 +115,6 @@ export function CollapsibleTrigger({
   )
 }
 
-interface CollapsibleContentProps {
-  children: ReactNode
-  style?: StyleProp<ViewStyle>
-}
-
 export function CollapsibleContent({
   children,
   style,
@@ -187,3 +134,56 @@ export function CollapsibleContent({
 
   return <View style={style}>{children}</View>
 }
+
+const looks = StyleSheet.create({
+  root: {
+    alignItems: 'stretch',
+    gap: theme.captionGap,
+  },
+  trigger: {
+    alignSelf: 'flex-start',
+    justifyContent: 'center',
+    minHeight: theme.controlHeight,
+  },
+  disabled: {
+    opacity: theme.disabledOpacity,
+  },
+})
+
+function readOpenFlag(passedOpen: boolean | undefined, storedOpen: boolean) {
+  const isControlled = passedOpen != null
+
+  if (isControlled) {
+    return passedOpen
+  }
+
+  return storedOpen
+}
+
+function useCollapsibleOpen(): CollapsibleOpen {
+  const openFlags = useContext(sharedCollapsibleOpen)
+
+  const isMissingOpen = openFlags == null
+
+  if (isMissingOpen) {
+    throw new Error('Collapsible parts must sit inside Collapsible')
+  }
+
+  return openFlags
+}
+
+function pickTriggerLook(
+  isDisabled: boolean,
+  style: StyleProp<ViewStyle> | undefined,
+) {
+  const isPressBlocked = isDisabled
+
+  if (isPressBlocked) {
+    return [looks.trigger, looks.disabled, style]
+  }
+
+  return [looks.trigger, style]
+}
+
+// A missing parent is a bug, so the parts throw instead of guessing a flag.
+const sharedCollapsibleOpen = createContext<CollapsibleOpen | null>(null)

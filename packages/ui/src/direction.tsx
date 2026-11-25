@@ -12,10 +12,6 @@ declare module 'react-native' {
   }
 }
 
-const DEFAULT_DIRECTION: Direction = 'ltr'
-
-const sharedDirection = createContext<Direction>(DEFAULT_DIRECTION)
-
 interface DirectionProviderProps {
   children: ReactNode
   direction?: Direction
@@ -43,3 +39,7 @@ export function DirectionProvider({
 export function useDirection(): Direction {
   return useContext(sharedDirection)
 }
+
+const DEFAULT_DIRECTION: Direction = 'ltr'
+
+const sharedDirection = createContext<Direction>(DEFAULT_DIRECTION)

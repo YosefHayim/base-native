@@ -12,23 +12,6 @@ import Svg, { Circle, Line, Path, Rect } from 'react-native-svg'
 import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
-const MARK_SIZE = 8
-
-const chartHeight = 200
-const lineThickness = 2
-const tooltipBorderWidth = 1
-const plotWidth = 264
-const plotHeight = 144
-const sideColumnWidth = 48
-const plotPad = 8
-const labelLineHeight = 16
-const gridStroke = 1
-
-const innerHeight = plotHeight - plotPad - plotPad
-const innerWidth = plotWidth - plotPad - plotPad
-const tickHalf = labelLineHeight / 2
-const chartWidth = sideColumnWidth + plotWidth
-
 interface ChartSeriesLabel {
   label: string
 }
@@ -37,191 +20,16 @@ export type ChartConfig = Record<string, ChartSeriesLabel>
 
 type ChartIndicator = 'line' | 'dot' | 'dashed'
 
-const sharedChart = createContext<ChartConfig | null>(null)
-
-const looks = StyleSheet.create({
-  column: {
-    flexDirection: 'column',
-    width: '100%',
-    height: chartHeight,
-  },
-  tooltip: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    alignSelf: 'flex-start',
-    gap: theme.captionGap,
-    padding: theme.captionGap,
-    borderWidth: tooltipBorderWidth,
-    borderColor: theme.border,
-    borderRadius: theme.radiusMedium,
-    backgroundColor: theme.background,
-  },
-  mark: {
-    width: MARK_SIZE,
-    height: MARK_SIZE,
-    backgroundColor: theme.primary,
-  },
-  line: {
-    width: lineThickness,
-    height: MARK_SIZE,
-    backgroundColor: theme.primary,
-  },
-  label: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-  },
-  amount: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-  },
-  legend: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: theme.dialogGap,
-  },
-  nameGroup: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: theme.captionGap,
-  },
-  name: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-  },
-  chart: {
-    gap: theme.captionGap,
-    width: chartWidth,
-  },
-  plotRow: {
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-  },
-  tickColumn: {
-    height: plotHeight,
-    width: sideColumnWidth,
-  },
-  tick: {
-    position: 'absolute',
-    right: theme.captionGap,
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-    lineHeight: labelLineHeight,
-    textAlign: 'right',
-  },
-  categoryRow: {
-    flexDirection: 'row',
-    height: labelLineHeight,
-    marginLeft: sideColumnWidth,
-    width: plotWidth,
-  },
-  categoryLabel: {
-    color: theme.mutedForeground,
-    flex: 1,
-    fontSize: theme.labelSize,
-    lineHeight: labelLineHeight,
-    textAlign: 'center',
-  },
-  sideColumn: {
-    height: plotHeight,
-    paddingRight: theme.captionGap,
-    width: sideColumnWidth,
-  },
-  sideLabelSlot: {
-    flex: 1,
-    justifyContent: 'center',
-  },
-  sideLabel: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-    textAlign: 'right',
-  },
-  tickRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    marginLeft: sideColumnWidth,
-    paddingHorizontal: plotPad,
-    width: plotWidth,
-  },
-  spreadTick: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-    lineHeight: labelLineHeight,
-  },
-})
-
 type IndicatorLook = (typeof looks)['mark'] | (typeof looks)['line']
-
-function readSeriesLabel(series: ChartSeriesLabel) {
-  return series.label
-}
-
-function joinSeriesLabels(series: ChartConfig) {
-  const seriesLabels = Object.values(series).map(readSeriesLabel)
-
-  return seriesLabels.join(', ')
-}
-
-function pickIndicatorLook(indicator: ChartIndicator): IndicatorLook {
-  switch (indicator) {
-    case 'dot':
-      return looks.mark
-
-    case 'line':
-      return looks.line
-
-    case 'dashed':
-      return looks.line
-  }
-}
-
-function isBothMissing(label: string | undefined, amount: string | undefined) {
-  const isLabelPresent = label != null
-
-  if (isLabelPresent) {
-    return false
-  }
-
-  const isAmountMissing = amount == null
-
-  return isAmountMissing
-}
 
 interface TooltipWordsProps {
   copy: string | undefined
   wordLook: StyleProp<TextStyle>
 }
 
-function TooltipWords({ copy, wordLook }: TooltipWordsProps) {
-  const isCopyMissing = copy == null
-
-  if (isCopyMissing) {
-    return null
-  }
-
-  return <Text style={wordLook}>{copy}</Text>
-}
-
 interface ChartLegendNameProps {
   name: string
   swatch?: string
-}
-
-function ChartLegendName({
-  name,
-  swatch = theme.primary,
-}: ChartLegendNameProps) {
-  const markLook = { backgroundColor: swatch }
-
-  return (
-    <View style={looks.nameGroup}>
-      <View style={[looks.mark, markLook]} />
-      <Text style={looks.name}>{name}</Text>
-    </View>
-  )
-}
-
-function showLegendName(name: string) {
-  return <ChartLegendName key={name} name={name} />
 }
 
 interface ChartContainerProps {
@@ -231,32 +39,8 @@ interface ChartContainerProps {
   entrance?: EntrancePreset
 }
 
-export function ChartContainer({
-  config,
-  children,
-  style,
-  entrance = 'rise',
-}: ChartContainerProps) {
-  const seriesLabels = joinSeriesLabels(config)
-  const columnStyle = [looks.column, style]
-
-  return (
-    <Entrance preset={entrance} style={columnStyle}>
-      <sharedChart.Provider value={config}>
-        <View accessibilityLabel={seriesLabels} style={columnStyle}>
-          {children}
-        </View>
-      </sharedChart.Provider>
-    </Entrance>
-  )
-}
-
 interface ChartTooltipProps {
   children: ReactNode
-}
-
-export function ChartTooltip({ children }: ChartTooltipProps) {
-  return children
 }
 
 interface ChartTooltipContentProps {
@@ -266,54 +50,13 @@ interface ChartTooltipContentProps {
   style?: StyleProp<ViewStyle>
 }
 
-export function ChartTooltipContent({
-  label,
-  value,
-  indicator = 'dot',
-  style,
-}: ChartTooltipContentProps) {
-  const isTooltipEmpty = isBothMissing(label, value)
-
-  if (isTooltipEmpty) {
-    return null
-  }
-
-  const indicatorLook = pickIndicatorLook(indicator)
-
-  return (
-    <View style={[looks.tooltip, style]}>
-      <View style={indicatorLook} />
-      <TooltipWords copy={label} wordLook={looks.label} />
-      <TooltipWords copy={value} wordLook={looks.amount} />
-    </View>
-  )
-}
-
 interface ChartLegendProps {
   children: ReactNode
-}
-
-export function ChartLegend({ children }: ChartLegendProps) {
-  return children
 }
 
 interface ChartLegendContentProps {
   names: readonly string[]
   style?: StyleProp<ViewStyle>
-}
-
-export function ChartLegendContent({ names, style }: ChartLegendContentProps) {
-  const isThereNoName = names.length == 0
-
-  if (isThereNoName) {
-    return null
-  }
-
-  return <View style={[looks.legend, style]}>{names.map(showLegendName)}</View>
-}
-
-export function ChartStyle(): null {
-  return null
 }
 
 export interface ChartReading {
@@ -427,6 +170,604 @@ interface ChartBarsProps {
   axis?: ChartBarsAxis
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
+}
+
+function TooltipWords({ copy, wordLook }: TooltipWordsProps) {
+  const isCopyMissing = copy == null
+
+  if (isCopyMissing) {
+    return null
+  }
+
+  return <Text style={wordLook}>{copy}</Text>
+}
+
+function ChartLegendName({
+  name,
+  swatch = theme.primary,
+}: ChartLegendNameProps) {
+  const markLook = { backgroundColor: swatch }
+
+  return (
+    <View style={looks.nameGroup}>
+      <View style={[looks.mark, markLook]} />
+      <Text style={looks.name}>{name}</Text>
+    </View>
+  )
+}
+
+function showLegendName(name: string) {
+  return <ChartLegendName key={name} name={name} />
+}
+
+export function ChartContainer({
+  config,
+  children,
+  style,
+  entrance = 'rise',
+}: ChartContainerProps) {
+  const seriesLabels = joinSeriesLabels(config)
+  const columnStyle = [looks.column, style]
+
+  return (
+    <Entrance preset={entrance} style={columnStyle}>
+      <sharedChart.Provider value={config}>
+        <View accessibilityLabel={seriesLabels} style={columnStyle}>
+          {children}
+        </View>
+      </sharedChart.Provider>
+    </Entrance>
+  )
+}
+
+export function ChartTooltipContent({
+  label,
+  value,
+  indicator = 'dot',
+  style,
+}: ChartTooltipContentProps) {
+  const isTooltipEmpty = isBothMissing(label, value)
+
+  if (isTooltipEmpty) {
+    return null
+  }
+
+  const indicatorLook = pickIndicatorLook(indicator)
+
+  return (
+    <View style={[looks.tooltip, style]}>
+      <View style={indicatorLook} />
+      <TooltipWords copy={label} wordLook={looks.label} />
+      <TooltipWords copy={value} wordLook={looks.amount} />
+    </View>
+  )
+}
+
+export function ChartLegendContent({ names, style }: ChartLegendContentProps) {
+  const isThereNoName = names.length == 0
+
+  if (isThereNoName) {
+    return null
+  }
+
+  return <View style={[looks.legend, style]}>{names.map(showLegendName)}</View>
+}
+
+function showNamedSwatch(namedSwatch: NamedSwatch) {
+  return (
+    <ChartLegendName
+      key={namedSwatch.name}
+      name={namedSwatch.name}
+      swatch={namedSwatch.swatch}
+    />
+  )
+}
+
+function showVerticalTick(tick: PlacedTick) {
+  const place = { top: tick.offset }
+
+  return (
+    <Text key={tick.name} style={[looks.tick, place]}>
+      {tick.label}
+    </Text>
+  )
+}
+
+function showSpreadTick(tick: NamedTick) {
+  return (
+    <Text key={tick.name} style={looks.spreadTick}>
+      {tick.label}
+    </Text>
+  )
+}
+
+function showCategoryLabel(label: string) {
+  return (
+    <Text key={label} style={looks.categoryLabel}>
+      {label}
+    </Text>
+  )
+}
+
+function showSideLabel(label: string) {
+  return (
+    <View key={label} style={looks.sideLabelSlot}>
+      <Text style={looks.sideLabel}>{label}</Text>
+    </View>
+  )
+}
+
+function showHorizontalGrid(offset: number) {
+  return (
+    <Line
+      key={offset}
+      stroke={theme.border}
+      strokeWidth={gridStroke}
+      x1={0}
+      x2={plotWidth}
+      y1={offset}
+      y2={offset}
+    />
+  )
+}
+
+function showVerticalGrid(offset: number) {
+  return (
+    <Line
+      key={offset}
+      stroke={theme.border}
+      strokeWidth={gridStroke}
+      x1={offset}
+      x2={offset}
+      y1={0}
+      y2={plotHeight}
+    />
+  )
+}
+
+function showSeriesLine(line: DrawnLine) {
+  const isPathEmpty = line.path == ''
+
+  if (isPathEmpty) {
+    return null
+  }
+
+  return (
+    <Path
+      key={line.name}
+      d={line.path}
+      fill={theme.transparent}
+      stroke={line.swatch}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      strokeWidth={lineThickness}
+    />
+  )
+}
+
+function showSeriesDot(dot: DrawnDot) {
+  const markRadius = 3
+
+  return (
+    <Circle
+      key={dot.name}
+      cx={dot.x}
+      cy={dot.y}
+      fill={dot.swatch}
+      r={markRadius}
+    />
+  )
+}
+
+function showBar(bar: DrawnBar) {
+  const isThereNoWidth = bar.width <= 0
+
+  if (isThereNoWidth) {
+    return null
+  }
+
+  const isThereNoHeight = bar.height <= 0
+
+  if (isThereNoHeight) {
+    return null
+  }
+
+  return (
+    <Rect
+      key={bar.name}
+      fill={bar.swatch}
+      height={bar.height}
+      width={bar.width}
+      x={bar.x}
+      y={bar.y}
+    />
+  )
+}
+
+function ChartFrame({ children, series, style }: ChartFrameProps) {
+  const chartLabel = readChartSummary(series)
+  const namedSwatches = series.map(readNamedSwatch)
+
+  return (
+    <View
+      accessibilityLabel={chartLabel}
+      accessible={true}
+      style={[looks.chart, style]}
+    >
+      <ChartLegend>
+        <View style={looks.legend}>{namedSwatches.map(showNamedSwatch)}</View>
+      </ChartLegend>
+
+      {children}
+    </View>
+  )
+}
+
+function VerticalAxis({
+  children,
+  gridOffsets,
+  labels,
+  ticks,
+}: VerticalAxisProps) {
+  return (
+    <>
+      <View style={looks.plotRow}>
+        <View style={looks.tickColumn}>{ticks.map(showVerticalTick)}</View>
+
+        <Svg height={plotHeight} width={plotWidth}>
+          {gridOffsets.map(showHorizontalGrid)}
+          {children}
+        </Svg>
+      </View>
+
+      <View style={looks.categoryRow}>{labels.map(showCategoryLabel)}</View>
+    </>
+  )
+}
+
+function LinePlot({ series }: ChartSeriesPlotProps) {
+  const marks = readVerticalMarks(series)
+  const slotCount = marks.labels.length
+
+  function placeSeries(
+    chartSeries: ChartSeries,
+    seriesIndex: number,
+  ): LineBundle {
+    return placeLineSeries({
+      peak: marks.peak,
+      series: chartSeries,
+      seriesIndex,
+      slotCount,
+    })
+  }
+
+  const bundles = series.map(placeSeries)
+
+  function readBundleLine(bundle: LineBundle) {
+    return bundle.line
+  }
+
+  function readBundleDots(bundle: LineBundle) {
+    return bundle.dots
+  }
+
+  const lines = bundles.map(readBundleLine)
+  const dotGroups = bundles.map(readBundleDots)
+  const dots = dotGroups.flat()
+
+  return (
+    <VerticalAxis
+      gridOffsets={marks.gridOffsets}
+      labels={marks.labels}
+      ticks={marks.ticks}
+    >
+      {lines.map(showSeriesLine)}
+      {dots.map(showSeriesDot)}
+    </VerticalAxis>
+  )
+}
+
+function GroupedPlot({ series }: ChartSeriesPlotProps) {
+  const marks = readVerticalMarks(series)
+  const slotCount = marks.labels.length
+  const seriesCount = series.length
+
+  function placeSeries(chartSeries: ChartSeries, seriesIndex: number) {
+    return placeVerticalBars({
+      peak: marks.peak,
+      series: chartSeries,
+      seriesCount,
+      seriesIndex,
+      slotCount,
+    })
+  }
+
+  const barGroups = series.map(placeSeries)
+  const bars = barGroups.flat()
+
+  return (
+    <VerticalAxis
+      gridOffsets={marks.gridOffsets}
+      labels={marks.labels}
+      ticks={marks.ticks}
+    >
+      {bars.map(showBar)}
+    </VerticalAxis>
+  )
+}
+
+function SidewaysPlot({ series }: ChartSeriesPlotProps) {
+  const peak = readChartPeak(series)
+  const labels = readChartLabels(series)
+  const slotCount = labels.length
+
+  const seriesCount = series.length
+  const gridOffsets = readHorizontalGrid(peak)
+  const ticks = readSpreadTicks(peak)
+
+  function placeSeries(chartSeries: ChartSeries, seriesIndex: number) {
+    return placeHorizontalBars({
+      peak,
+      series: chartSeries,
+      seriesCount,
+      seriesIndex,
+      slotCount,
+    })
+  }
+
+  const barGroups = series.map(placeSeries)
+  const bars = barGroups.flat()
+
+  return (
+    <>
+      <View style={looks.plotRow}>
+        <View style={looks.sideColumn}>{labels.map(showSideLabel)}</View>
+
+        <Svg height={plotHeight} width={plotWidth}>
+          {gridOffsets.map(showVerticalGrid)}
+          {bars.map(showBar)}
+        </Svg>
+      </View>
+
+      <View style={looks.tickRow}>{ticks.map(showSpreadTick)}</View>
+    </>
+  )
+}
+
+export function ChartLine({
+  series,
+  style,
+  entrance = 'rise',
+}: ChartLineProps) {
+  const slotCount = readSlotCount(series)
+  const isThereNoReading = slotCount == 0
+
+  if (isThereNoReading) {
+    const chartStyle = [looks.chart, style]
+
+    return (
+      <Entrance preset={entrance} style={chartStyle}>
+        <View style={chartStyle} />
+      </Entrance>
+    )
+  }
+
+  return (
+    <Entrance preset={entrance}>
+      <ChartFrame series={series} style={style}>
+        <LinePlot series={series} />
+      </ChartFrame>
+    </Entrance>
+  )
+}
+
+export function ChartBars({
+  series,
+  axis = 'vertical',
+  style,
+  entrance = 'rise',
+}: ChartBarsProps) {
+  const slotCount = readSlotCount(series)
+  const isThereNoReading = slotCount == 0
+
+  if (isThereNoReading) {
+    const chartStyle = [looks.chart, style]
+
+    return (
+      <Entrance preset={entrance} style={chartStyle}>
+        <View style={chartStyle} />
+      </Entrance>
+    )
+  }
+
+  const isHorizontal = axis == 'horizontal'
+
+  if (isHorizontal) {
+    return (
+      <Entrance preset={entrance}>
+        <ChartFrame series={series} style={style}>
+          <SidewaysPlot series={series} />
+        </ChartFrame>
+      </Entrance>
+    )
+  }
+
+  return (
+    <Entrance preset={entrance}>
+      <ChartFrame series={series} style={style}>
+        <GroupedPlot series={series} />
+      </ChartFrame>
+    </Entrance>
+  )
+}
+
+const MARK_SIZE = 8
+
+const chartHeight = 200
+const lineThickness = 2
+const tooltipBorderWidth = 1
+const plotWidth = 264
+const plotHeight = 144
+const sideColumnWidth = 48
+const plotPad = 8
+const labelLineHeight = 16
+const chartWidth = sideColumnWidth + plotWidth
+
+const looks = StyleSheet.create({
+  column: {
+    flexDirection: 'column',
+    width: '100%',
+    height: chartHeight,
+  },
+  tooltip: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    alignSelf: 'flex-start',
+    gap: theme.captionGap,
+    padding: theme.captionGap,
+    borderWidth: tooltipBorderWidth,
+    borderColor: theme.border,
+    borderRadius: theme.radiusMedium,
+    backgroundColor: theme.background,
+  },
+  mark: {
+    width: MARK_SIZE,
+    height: MARK_SIZE,
+    backgroundColor: theme.primary,
+  },
+  line: {
+    width: lineThickness,
+    height: MARK_SIZE,
+    backgroundColor: theme.primary,
+  },
+  label: {
+    color: theme.mutedForeground,
+    fontSize: theme.labelSize,
+  },
+  amount: {
+    color: theme.foreground,
+    fontSize: theme.labelSize,
+  },
+  legend: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: theme.dialogGap,
+  },
+  nameGroup: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: theme.captionGap,
+  },
+  name: {
+    color: theme.foreground,
+    fontSize: theme.labelSize,
+  },
+  chart: {
+    gap: theme.captionGap,
+    width: chartWidth,
+  },
+  plotRow: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+  },
+  tickColumn: {
+    height: plotHeight,
+    width: sideColumnWidth,
+  },
+  tick: {
+    position: 'absolute',
+    right: theme.captionGap,
+    color: theme.mutedForeground,
+    fontSize: theme.labelSize,
+    lineHeight: labelLineHeight,
+    textAlign: 'right',
+  },
+  categoryRow: {
+    flexDirection: 'row',
+    height: labelLineHeight,
+    marginLeft: sideColumnWidth,
+    width: plotWidth,
+  },
+  categoryLabel: {
+    color: theme.mutedForeground,
+    flex: 1,
+    fontSize: theme.labelSize,
+    lineHeight: labelLineHeight,
+    textAlign: 'center',
+  },
+  sideColumn: {
+    height: plotHeight,
+    paddingRight: theme.captionGap,
+    width: sideColumnWidth,
+  },
+  sideLabelSlot: {
+    flex: 1,
+    justifyContent: 'center',
+  },
+  sideLabel: {
+    color: theme.mutedForeground,
+    fontSize: theme.labelSize,
+    textAlign: 'right',
+  },
+  tickRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginLeft: sideColumnWidth,
+    paddingHorizontal: plotPad,
+    width: plotWidth,
+  },
+  spreadTick: {
+    color: theme.mutedForeground,
+    fontSize: theme.labelSize,
+    lineHeight: labelLineHeight,
+  },
+})
+
+function readSeriesLabel(series: ChartSeriesLabel) {
+  return series.label
+}
+
+function joinSeriesLabels(series: ChartConfig) {
+  const seriesLabels = Object.values(series).map(readSeriesLabel)
+
+  return seriesLabels.join(', ')
+}
+
+function pickIndicatorLook(indicator: ChartIndicator): IndicatorLook {
+  switch (indicator) {
+    case 'dot':
+      return looks.mark
+
+    case 'line':
+      return looks.line
+
+    case 'dashed':
+      return looks.line
+  }
+}
+
+function isBothMissing(label: string | undefined, amount: string | undefined) {
+  const isLabelPresent = label != null
+
+  if (isLabelPresent) {
+    return false
+  }
+
+  const isAmountMissing = amount == null
+
+  return isAmountMissing
+}
+
+export function ChartTooltip({ children }: ChartTooltipProps) {
+  return children
+}
+
+export function ChartLegend({ children }: ChartLegendProps) {
+  return children
+}
+
+export function ChartStyle(): null {
+  return null
 }
 
 function readReadingLabel(reading: ChartReading): string {
@@ -786,351 +1127,10 @@ function readChartSummary(seriesList: readonly ChartSeries[]): string {
 
   return summaries.join('. ')
 }
+const gridStroke = 1
 
-function showNamedSwatch(namedSwatch: NamedSwatch) {
-  return (
-    <ChartLegendName
-      key={namedSwatch.name}
-      name={namedSwatch.name}
-      swatch={namedSwatch.swatch}
-    />
-  )
-}
+const innerHeight = plotHeight - plotPad - plotPad
+const innerWidth = plotWidth - plotPad - plotPad
+const tickHalf = labelLineHeight / 2
 
-function showVerticalTick(tick: PlacedTick) {
-  const place = { top: tick.offset }
-
-  return (
-    <Text key={tick.name} style={[looks.tick, place]}>
-      {tick.label}
-    </Text>
-  )
-}
-
-function showSpreadTick(tick: NamedTick) {
-  return (
-    <Text key={tick.name} style={looks.spreadTick}>
-      {tick.label}
-    </Text>
-  )
-}
-
-function showCategoryLabel(label: string) {
-  return (
-    <Text key={label} style={looks.categoryLabel}>
-      {label}
-    </Text>
-  )
-}
-
-function showSideLabel(label: string) {
-  return (
-    <View key={label} style={looks.sideLabelSlot}>
-      <Text style={looks.sideLabel}>{label}</Text>
-    </View>
-  )
-}
-
-function showHorizontalGrid(offset: number) {
-  return (
-    <Line
-      key={offset}
-      stroke={theme.border}
-      strokeWidth={gridStroke}
-      x1={0}
-      x2={plotWidth}
-      y1={offset}
-      y2={offset}
-    />
-  )
-}
-
-function showVerticalGrid(offset: number) {
-  return (
-    <Line
-      key={offset}
-      stroke={theme.border}
-      strokeWidth={gridStroke}
-      x1={offset}
-      x2={offset}
-      y1={0}
-      y2={plotHeight}
-    />
-  )
-}
-
-function showSeriesLine(line: DrawnLine) {
-  const isPathEmpty = line.path == ''
-
-  if (isPathEmpty) {
-    return null
-  }
-
-  return (
-    <Path
-      key={line.name}
-      d={line.path}
-      fill={theme.transparent}
-      stroke={line.swatch}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      strokeWidth={lineThickness}
-    />
-  )
-}
-
-function showSeriesDot(dot: DrawnDot) {
-  const markRadius = 3
-
-  return (
-    <Circle
-      key={dot.name}
-      cx={dot.x}
-      cy={dot.y}
-      fill={dot.swatch}
-      r={markRadius}
-    />
-  )
-}
-
-function showBar(bar: DrawnBar) {
-  const isThereNoWidth = bar.width <= 0
-
-  if (isThereNoWidth) {
-    return null
-  }
-
-  const isThereNoHeight = bar.height <= 0
-
-  if (isThereNoHeight) {
-    return null
-  }
-
-  return (
-    <Rect
-      key={bar.name}
-      fill={bar.swatch}
-      height={bar.height}
-      width={bar.width}
-      x={bar.x}
-      y={bar.y}
-    />
-  )
-}
-
-function ChartFrame({ children, series, style }: ChartFrameProps) {
-  const chartLabel = readChartSummary(series)
-  const namedSwatches = series.map(readNamedSwatch)
-
-  return (
-    <View
-      accessibilityLabel={chartLabel}
-      accessible={true}
-      style={[looks.chart, style]}
-    >
-      <ChartLegend>
-        <View style={looks.legend}>{namedSwatches.map(showNamedSwatch)}</View>
-      </ChartLegend>
-
-      {children}
-    </View>
-  )
-}
-
-function VerticalAxis({
-  children,
-  gridOffsets,
-  labels,
-  ticks,
-}: VerticalAxisProps) {
-  return (
-    <>
-      <View style={looks.plotRow}>
-        <View style={looks.tickColumn}>{ticks.map(showVerticalTick)}</View>
-
-        <Svg height={plotHeight} width={plotWidth}>
-          {gridOffsets.map(showHorizontalGrid)}
-          {children}
-        </Svg>
-      </View>
-
-      <View style={looks.categoryRow}>{labels.map(showCategoryLabel)}</View>
-    </>
-  )
-}
-
-function LinePlot({ series }: ChartSeriesPlotProps) {
-  const marks = readVerticalMarks(series)
-  const slotCount = marks.labels.length
-
-  function placeSeries(
-    chartSeries: ChartSeries,
-    seriesIndex: number,
-  ): LineBundle {
-    return placeLineSeries({
-      peak: marks.peak,
-      series: chartSeries,
-      seriesIndex,
-      slotCount,
-    })
-  }
-
-  const bundles = series.map(placeSeries)
-
-  function readBundleLine(bundle: LineBundle) {
-    return bundle.line
-  }
-
-  function readBundleDots(bundle: LineBundle) {
-    return bundle.dots
-  }
-
-  const lines = bundles.map(readBundleLine)
-  const dotGroups = bundles.map(readBundleDots)
-  const dots = dotGroups.flat()
-
-  return (
-    <VerticalAxis
-      gridOffsets={marks.gridOffsets}
-      labels={marks.labels}
-      ticks={marks.ticks}
-    >
-      {lines.map(showSeriesLine)}
-      {dots.map(showSeriesDot)}
-    </VerticalAxis>
-  )
-}
-
-function GroupedPlot({ series }: ChartSeriesPlotProps) {
-  const marks = readVerticalMarks(series)
-  const slotCount = marks.labels.length
-  const seriesCount = series.length
-
-  function placeSeries(chartSeries: ChartSeries, seriesIndex: number) {
-    return placeVerticalBars({
-      peak: marks.peak,
-      series: chartSeries,
-      seriesCount,
-      seriesIndex,
-      slotCount,
-    })
-  }
-
-  const barGroups = series.map(placeSeries)
-  const bars = barGroups.flat()
-
-  return (
-    <VerticalAxis
-      gridOffsets={marks.gridOffsets}
-      labels={marks.labels}
-      ticks={marks.ticks}
-    >
-      {bars.map(showBar)}
-    </VerticalAxis>
-  )
-}
-
-function SidewaysPlot({ series }: ChartSeriesPlotProps) {
-  const peak = readChartPeak(series)
-  const labels = readChartLabels(series)
-  const slotCount = labels.length
-
-  const seriesCount = series.length
-  const gridOffsets = readHorizontalGrid(peak)
-  const ticks = readSpreadTicks(peak)
-
-  function placeSeries(chartSeries: ChartSeries, seriesIndex: number) {
-    return placeHorizontalBars({
-      peak,
-      series: chartSeries,
-      seriesCount,
-      seriesIndex,
-      slotCount,
-    })
-  }
-
-  const barGroups = series.map(placeSeries)
-  const bars = barGroups.flat()
-
-  return (
-    <>
-      <View style={looks.plotRow}>
-        <View style={looks.sideColumn}>{labels.map(showSideLabel)}</View>
-
-        <Svg height={plotHeight} width={plotWidth}>
-          {gridOffsets.map(showVerticalGrid)}
-          {bars.map(showBar)}
-        </Svg>
-      </View>
-
-      <View style={looks.tickRow}>{ticks.map(showSpreadTick)}</View>
-    </>
-  )
-}
-
-export function ChartLine({
-  series,
-  style,
-  entrance = 'rise',
-}: ChartLineProps) {
-  const slotCount = readSlotCount(series)
-  const isThereNoReading = slotCount == 0
-
-  if (isThereNoReading) {
-    const chartStyle = [looks.chart, style]
-
-    return (
-      <Entrance preset={entrance} style={chartStyle}>
-        <View style={chartStyle} />
-      </Entrance>
-    )
-  }
-
-  return (
-    <Entrance preset={entrance}>
-      <ChartFrame series={series} style={style}>
-        <LinePlot series={series} />
-      </ChartFrame>
-    </Entrance>
-  )
-}
-
-export function ChartBars({
-  series,
-  axis = 'vertical',
-  style,
-  entrance = 'rise',
-}: ChartBarsProps) {
-  const slotCount = readSlotCount(series)
-  const isThereNoReading = slotCount == 0
-
-  if (isThereNoReading) {
-    const chartStyle = [looks.chart, style]
-
-    return (
-      <Entrance preset={entrance} style={chartStyle}>
-        <View style={chartStyle} />
-      </Entrance>
-    )
-  }
-
-  const isHorizontal = axis == 'horizontal'
-
-  if (isHorizontal) {
-    return (
-      <Entrance preset={entrance}>
-        <ChartFrame series={series} style={style}>
-          <SidewaysPlot series={series} />
-        </ChartFrame>
-      </Entrance>
-    )
-  }
-
-  return (
-    <Entrance preset={entrance}>
-      <ChartFrame series={series} style={style}>
-        <GroupedPlot series={series} />
-      </ChartFrame>
-    </Entrance>
-  )
-}
+const sharedChart = createContext<ChartConfig | null>(null)

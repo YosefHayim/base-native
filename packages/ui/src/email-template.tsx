@@ -11,85 +11,6 @@ import { Button } from './button'
 import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
-const messageBorderWidth = 1
-const videoPlateHeight = 160
-const mockupPlateWidth = 88
-const mockupPlateMinHeight = 128
-const codeLetterSpacing = 6
-const copyFlex = 1
-
-const looks = StyleSheet.create({
-  message: {
-    width: '100%',
-    padding: theme.dialogPadding,
-    borderWidth: messageBorderWidth,
-    borderColor: theme.border,
-    borderRadius: theme.radiusLarge,
-    backgroundColor: theme.card,
-  },
-  stack: {
-    alignItems: 'flex-start',
-    gap: theme.dialogGap,
-  },
-  greeting: {
-    alignSelf: 'stretch',
-    color: theme.foreground,
-    fontSize: theme.titleSize,
-    fontWeight: '600',
-  },
-  line: {
-    alignSelf: 'stretch',
-    color: theme.mutedForeground,
-    fontSize: theme.bodySize,
-  },
-  codePlate: {
-    alignSelf: 'flex-start',
-    paddingHorizontal: theme.dialogPadding,
-    paddingVertical: theme.actionGap,
-    borderRadius: theme.radiusMedium,
-    backgroundColor: theme.secondary,
-  },
-  code: {
-    color: theme.secondaryForeground,
-    fontSize: theme.pageTitleSize,
-    fontWeight: '600',
-    letterSpacing: codeLetterSpacing,
-  },
-  confirmation: {
-    alignSelf: 'stretch',
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-  },
-  videoPlate: {
-    alignItems: 'center',
-    alignSelf: 'stretch',
-    justifyContent: 'center',
-    height: videoPlateHeight,
-    borderRadius: theme.radiusLarge,
-    backgroundColor: theme.secondary,
-  },
-  playWord: {
-    color: theme.secondaryForeground,
-    fontSize: theme.titleSize,
-    fontWeight: '600',
-  },
-  mockupRow: {
-    flexDirection: 'row',
-    alignItems: 'stretch',
-    gap: theme.dialogGap,
-    width: '100%',
-  },
-  mockupPlate: {
-    width: mockupPlateWidth,
-    minHeight: mockupPlateMinHeight,
-    borderRadius: theme.radiusLarge,
-    backgroundColor: theme.secondary,
-  },
-  mockupCopy: {
-    flex: copyFlex,
-  },
-})
-
 interface EmailWords {
   actionLabel: string
   greeting: string
@@ -331,3 +252,82 @@ export function EmailTemplate(letter: EmailTemplateProps) {
     </Entrance>
   )
 }
+
+const messageBorderWidth = 1
+const videoPlateHeight = 160
+const mockupPlateWidth = 88
+const mockupPlateMinHeight = 128
+const codeLetterSpacing = 6
+const copyFlex = 1
+
+const looks = StyleSheet.create({
+  message: {
+    width: '100%',
+    padding: theme.dialogPadding,
+    borderWidth: messageBorderWidth,
+    borderColor: theme.border,
+    borderRadius: theme.radiusLarge,
+    backgroundColor: theme.card,
+  },
+  stack: {
+    alignItems: 'flex-start',
+    gap: theme.dialogGap,
+  },
+  greeting: {
+    alignSelf: 'stretch',
+    color: theme.foreground,
+    fontSize: theme.titleSize,
+    fontWeight: '600',
+  },
+  line: {
+    alignSelf: 'stretch',
+    color: theme.mutedForeground,
+    fontSize: theme.bodySize,
+  },
+  codePlate: {
+    alignSelf: 'flex-start',
+    paddingHorizontal: theme.dialogPadding,
+    paddingVertical: theme.actionGap,
+    borderRadius: theme.radiusMedium,
+    backgroundColor: theme.secondary,
+  },
+  code: {
+    color: theme.secondaryForeground,
+    fontSize: theme.pageTitleSize,
+    fontWeight: '600',
+    letterSpacing: codeLetterSpacing,
+  },
+  confirmation: {
+    alignSelf: 'stretch',
+    color: theme.foreground,
+    fontSize: theme.labelSize,
+  },
+  videoPlate: {
+    alignItems: 'center',
+    alignSelf: 'stretch',
+    justifyContent: 'center',
+    height: videoPlateHeight,
+    borderRadius: theme.radiusLarge,
+    backgroundColor: theme.secondary,
+  },
+  playWord: {
+    color: theme.secondaryForeground,
+    fontSize: theme.titleSize,
+    fontWeight: '600',
+  },
+  mockupRow: {
+    flexDirection: 'row',
+    alignItems: 'stretch',
+    gap: theme.dialogGap,
+    width: '100%',
+  },
+  mockupPlate: {
+    width: mockupPlateWidth,
+    minHeight: mockupPlateMinHeight,
+    borderRadius: theme.radiusLarge,
+    backgroundColor: theme.secondary,
+  },
+  mockupCopy: {
+    flex: copyFlex,
+  },
+})

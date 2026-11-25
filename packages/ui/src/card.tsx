@@ -11,6 +11,80 @@ import {
 import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
+interface CardProps {
+  children: ReactNode
+  style?: StyleProp<ViewStyle>
+  entrance?: EntrancePreset
+}
+
+interface CardHeaderProps {
+  children: ReactNode
+  style?: StyleProp<ViewStyle>
+}
+
+interface CardTitleProps {
+  children: ReactNode
+  style?: StyleProp<TextStyle>
+}
+
+interface CardDescriptionProps {
+  children: ReactNode
+  style?: StyleProp<TextStyle>
+}
+
+interface CardActionProps {
+  children: ReactNode
+  style?: StyleProp<ViewStyle>
+}
+
+interface CardContentProps {
+  children: ReactNode
+  style?: StyleProp<ViewStyle>
+}
+
+interface CardFooterProps {
+  children: ReactNode
+  style?: StyleProp<ViewStyle>
+}
+
+export function Card({ children, style, entrance = 'rise' }: CardProps) {
+  return (
+    <Entrance preset={entrance} style={looks.fill}>
+      <View style={[looks.card, style]}>{children}</View>
+    </Entrance>
+  )
+}
+
+export function CardHeader({ children, style }: CardHeaderProps) {
+  return <View style={[looks.header, style]}>{children}</View>
+}
+
+export function CardTitle({ children, style }: CardTitleProps) {
+  return <Text style={[looks.title, style]}>{children}</Text>
+}
+
+export function CardDescription({ children, style }: CardDescriptionProps) {
+  return <Text style={[looks.description, style]}>{children}</Text>
+}
+
+export function CardAction({ children, style }: CardActionProps) {
+  return <View style={[looks.action, style]}>{children}</View>
+}
+
+export function CardContent({ children, style }: CardContentProps) {
+  const isStyleMissing = style == null
+
+  if (isStyleMissing) {
+    return <View>{children}</View>
+  }
+
+  return <View style={style}>{children}</View>
+}
+
+export function CardFooter({ children, style }: CardFooterProps) {
+  return <View style={[looks.footer, style]}>{children}</View>
+}
+
 // The corner action is out of flow, so the title and description keep this much clear.
 const ACTION_SLOT_WIDTH = 64
 
@@ -55,77 +129,3 @@ const looks = StyleSheet.create({
     gap: theme.actionGap,
   },
 })
-
-interface CardProps {
-  children: ReactNode
-  style?: StyleProp<ViewStyle>
-  entrance?: EntrancePreset
-}
-
-export function Card({ children, style, entrance = 'rise' }: CardProps) {
-  return (
-    <Entrance preset={entrance} style={looks.fill}>
-      <View style={[looks.card, style]}>{children}</View>
-    </Entrance>
-  )
-}
-
-interface CardHeaderProps {
-  children: ReactNode
-  style?: StyleProp<ViewStyle>
-}
-
-export function CardHeader({ children, style }: CardHeaderProps) {
-  return <View style={[looks.header, style]}>{children}</View>
-}
-
-interface CardTitleProps {
-  children: ReactNode
-  style?: StyleProp<TextStyle>
-}
-
-export function CardTitle({ children, style }: CardTitleProps) {
-  return <Text style={[looks.title, style]}>{children}</Text>
-}
-
-interface CardDescriptionProps {
-  children: ReactNode
-  style?: StyleProp<TextStyle>
-}
-
-export function CardDescription({ children, style }: CardDescriptionProps) {
-  return <Text style={[looks.description, style]}>{children}</Text>
-}
-
-interface CardActionProps {
-  children: ReactNode
-  style?: StyleProp<ViewStyle>
-}
-
-export function CardAction({ children, style }: CardActionProps) {
-  return <View style={[looks.action, style]}>{children}</View>
-}
-
-interface CardContentProps {
-  children: ReactNode
-  style?: StyleProp<ViewStyle>
-}
-
-export function CardContent({ children, style }: CardContentProps) {
-  const isStyleMissing = style == null
-
-  if (isStyleMissing) {
-    return <View>{children}</View>
-  }
-
-  return <View style={style}>{children}</View>
-}
-
-interface CardFooterProps {
-  children: ReactNode
-  style?: StyleProp<ViewStyle>
-}
-
-export function CardFooter({ children, style }: CardFooterProps) {
-  return <View style={[looks.footer, style]}>{children}</View>
-}

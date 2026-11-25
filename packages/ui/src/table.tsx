@@ -20,6 +20,184 @@ import {
 import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
+type TableSize = 'default' | 'small'
+
+type TableLook = 'plain' | 'divided' | 'striped'
+
+interface TableShare {
+  size: TableSize
+  look: TableLook
+}
+
+interface CellLabelProps {
+  children: ReactNode
+  labelLook: StyleProp<TextStyle>
+}
+
+interface TableRowProps {
+  children: ReactNode
+  style?: StyleProp<ViewStyle>
+  selected?: boolean
+  place?: number
+  isLast?: boolean
+}
+
+interface LinedChild {
+  child: ReactNode
+  index: number
+  lastIndex: number
+}
+
+interface PlacedLine {
+  child: ReactElement<TableRowProps>
+  index: number
+  lastIndex: number
+}
+
+interface TableProps {
+  children: ReactNode
+  style?: StyleProp<ViewStyle>
+  size?: TableSize
+  look?: TableLook
+  entrance?: EntrancePreset
+}
+
+interface TableHeaderProps {
+  children: ReactNode
+  style?: StyleProp<ViewStyle>
+}
+
+interface TableBodyProps {
+  children: ReactNode
+  style?: StyleProp<ViewStyle>
+}
+
+interface TableFooterProps {
+  children: ReactNode
+  style?: StyleProp<ViewStyle>
+}
+
+interface TableHeadProps {
+  children: ReactNode
+  style?: StyleProp<ViewStyle>
+}
+
+interface TableCellProps {
+  children: ReactNode
+  style?: StyleProp<ViewStyle>
+}
+
+interface TableCaptionProps {
+  children: ReactNode
+  style?: StyleProp<TextStyle>
+}
+
+function CellLabel({ children, labelLook }: CellLabelProps) {
+  const isStringChild = typeof children == 'string'
+
+  if (isStringChild) {
+    return <Text style={labelLook}>{children}</Text>
+  }
+
+  return children
+}
+
+export function Table({
+  children,
+  style,
+  size = 'default',
+  look = 'plain',
+  entrance = 'rise',
+}: TableProps) {
+  const share = { look, size }
+  const scrollLook = [looks.scroll, style]
+
+  return (
+    <Entrance preset={entrance} style={scrollLook}>
+      <sharedTable.Provider value={share}>
+        <ScrollView horizontal style={scrollLook}>
+          <View style={looks.column}>{children}</View>
+        </ScrollView>
+      </sharedTable.Provider>
+    </Entrance>
+  )
+}
+
+export function TableHeader({ children, style }: TableHeaderProps) {
+  const isStyleMissing = style == null
+
+  if (isStyleMissing) {
+    return <View>{children}</View>
+  }
+
+  return <View style={style}>{children}</View>
+}
+
+export function TableBody({ children, style }: TableBodyProps) {
+  const share = useContext(sharedTable)
+  const linedChildren = readBodyChildren(children, share.look)
+  const isStyleMissing = style == null
+
+  if (isStyleMissing) {
+    return <View>{linedChildren}</View>
+  }
+
+  return <View style={style}>{linedChildren}</View>
+}
+
+export function TableFooter({ children, style }: TableFooterProps) {
+  return <View style={[looks.footer, style]}>{children}</View>
+}
+
+export function TableRow({
+  children,
+  style,
+  selected = false,
+  place,
+  isLast = false,
+}: TableRowProps) {
+  const share = useContext(sharedTable)
+  const chrome = pickLineChrome(share.look, isLast)
+  const isSelected = selected
+  const isFilled = isFilledBand(share.look, place)
+
+  if (isSelected) {
+    return <View style={[chrome, looks.lineSelected, style]}>{children}</View>
+  }
+
+  if (isFilled) {
+    return <View style={[chrome, looks.lineBand, style]}>{children}</View>
+  }
+
+  return <View style={[chrome, style]}>{children}</View>
+}
+
+export function TableHead({ children, style }: TableHeadProps) {
+  const share = useContext(sharedTable)
+  const headLook = pickHeadLook(share.size)
+
+  return (
+    <View style={[headLook, style]}>
+      <CellLabel labelLook={looks.headLabel}>{children}</CellLabel>
+    </View>
+  )
+}
+
+export function TableCell({ children, style }: TableCellProps) {
+  const share = useContext(sharedTable)
+  const cellLook = pickCellLook(share.size)
+
+  return (
+    <View style={[cellLook, style]}>
+      <CellLabel labelLook={looks.cellLabel}>{children}</CellLabel>
+    </View>
+  )
+}
+
+export function TableCaption({ children, style }: TableCaptionProps) {
+  return <Text style={[looks.caption, style]}>{children}</Text>
+}
+
 const tableBorderWidth = 1
 const smallCellPadding = 2
 
@@ -85,37 +263,6 @@ const looks = StyleSheet.create({
     fontSize: theme.labelSize,
   },
 })
-
-type TableSize = 'default' | 'small'
-
-type TableLook = 'plain' | 'divided' | 'striped'
-
-interface TableShare {
-  size: TableSize
-  look: TableLook
-}
-
-const plainTable: TableShare = {
-  size: 'default',
-  look: 'plain',
-}
-
-const sharedTable = createContext<TableShare>(plainTable)
-
-interface CellLabelProps {
-  children: ReactNode
-  labelLook: StyleProp<TextStyle>
-}
-
-function CellLabel({ children, labelLook }: CellLabelProps) {
-  const isStringChild = typeof children == 'string'
-
-  if (isStringChild) {
-    return <Text style={labelLook}>{children}</Text>
-  }
-
-  return children
-}
 
 function pickHeadLook(size: TableSize): StyleProp<ViewStyle> {
   switch (size) {
@@ -183,26 +330,6 @@ function isFilledBand(look: TableLook, place: number | undefined): boolean {
   return isOddPlace
 }
 
-interface TableRowProps {
-  children: ReactNode
-  style?: StyleProp<ViewStyle>
-  selected?: boolean
-  place?: number
-  isLast?: boolean
-}
-
-interface LinedChild {
-  child: ReactNode
-  index: number
-  lastIndex: number
-}
-
-interface PlacedLine {
-  child: ReactElement<TableRowProps>
-  index: number
-  lastIndex: number
-}
-
 function isTableLine(child: ReactNode): child is ReactElement<TableRowProps> {
   return isValidElement(child)
 }
@@ -257,136 +384,9 @@ function readBodyChildren(children: ReactNode, look: TableLook): ReactNode {
   return readLinedChildren(children)
 }
 
-interface TableProps {
-  children: ReactNode
-  style?: StyleProp<ViewStyle>
-  size?: TableSize
-  look?: TableLook
-  entrance?: EntrancePreset
+const plainTable: TableShare = {
+  size: 'default',
+  look: 'plain',
 }
 
-export function Table({
-  children,
-  style,
-  size = 'default',
-  look = 'plain',
-  entrance = 'rise',
-}: TableProps) {
-  const share = { look, size }
-  const scrollLook = [looks.scroll, style]
-
-  return (
-    <Entrance preset={entrance} style={scrollLook}>
-      <sharedTable.Provider value={share}>
-        <ScrollView horizontal style={scrollLook}>
-          <View style={looks.column}>{children}</View>
-        </ScrollView>
-      </sharedTable.Provider>
-    </Entrance>
-  )
-}
-
-interface TableHeaderProps {
-  children: ReactNode
-  style?: StyleProp<ViewStyle>
-}
-
-export function TableHeader({ children, style }: TableHeaderProps) {
-  const isStyleMissing = style == null
-
-  if (isStyleMissing) {
-    return <View>{children}</View>
-  }
-
-  return <View style={style}>{children}</View>
-}
-
-interface TableBodyProps {
-  children: ReactNode
-  style?: StyleProp<ViewStyle>
-}
-
-export function TableBody({ children, style }: TableBodyProps) {
-  const share = useContext(sharedTable)
-  const linedChildren = readBodyChildren(children, share.look)
-  const isStyleMissing = style == null
-
-  if (isStyleMissing) {
-    return <View>{linedChildren}</View>
-  }
-
-  return <View style={style}>{linedChildren}</View>
-}
-
-interface TableFooterProps {
-  children: ReactNode
-  style?: StyleProp<ViewStyle>
-}
-
-export function TableFooter({ children, style }: TableFooterProps) {
-  return <View style={[looks.footer, style]}>{children}</View>
-}
-
-export function TableRow({
-  children,
-  style,
-  selected = false,
-  place,
-  isLast = false,
-}: TableRowProps) {
-  const share = useContext(sharedTable)
-  const chrome = pickLineChrome(share.look, isLast)
-  const isSelected = selected
-  const isFilled = isFilledBand(share.look, place)
-
-  if (isSelected) {
-    return <View style={[chrome, looks.lineSelected, style]}>{children}</View>
-  }
-
-  if (isFilled) {
-    return <View style={[chrome, looks.lineBand, style]}>{children}</View>
-  }
-
-  return <View style={[chrome, style]}>{children}</View>
-}
-
-interface TableHeadProps {
-  children: ReactNode
-  style?: StyleProp<ViewStyle>
-}
-
-export function TableHead({ children, style }: TableHeadProps) {
-  const share = useContext(sharedTable)
-  const headLook = pickHeadLook(share.size)
-
-  return (
-    <View style={[headLook, style]}>
-      <CellLabel labelLook={looks.headLabel}>{children}</CellLabel>
-    </View>
-  )
-}
-
-interface TableCellProps {
-  children: ReactNode
-  style?: StyleProp<ViewStyle>
-}
-
-export function TableCell({ children, style }: TableCellProps) {
-  const share = useContext(sharedTable)
-  const cellLook = pickCellLook(share.size)
-
-  return (
-    <View style={[cellLook, style]}>
-      <CellLabel labelLook={looks.cellLabel}>{children}</CellLabel>
-    </View>
-  )
-}
-
-interface TableCaptionProps {
-  children: ReactNode
-  style?: StyleProp<TextStyle>
-}
-
-export function TableCaption({ children, style }: TableCaptionProps) {
-  return <Text style={[looks.caption, style]}>{children}</Text>
-}
+const sharedTable = createContext<TableShare>(plainTable)

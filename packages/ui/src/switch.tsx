@@ -14,67 +14,6 @@ interface SwitchProps {
   entrance?: EntrancePreset
 }
 
-const looks = StyleSheet.create({
-  track: {
-    justifyContent: 'center',
-    paddingHorizontal: theme.switchInset,
-  },
-  trackMedium: {
-    width: theme.switchWidth,
-    height: theme.switchHeight,
-    borderRadius: theme.switchHeight,
-  },
-  trackSmall: {
-    width: theme.switchWidthSmall,
-    height: theme.switchHeightSmall,
-    borderRadius: theme.switchHeightSmall,
-  },
-  trackOn: {
-    backgroundColor: theme.primary,
-  },
-  trackOff: {
-    backgroundColor: theme.input,
-  },
-  thumb: {
-    backgroundColor: theme.background,
-  },
-  thumbMedium: {
-    width: theme.switchThumb,
-    height: theme.switchThumb,
-    borderRadius: theme.switchThumb,
-  },
-  thumbSmall: {
-    width: theme.switchThumbSmall,
-    height: theme.switchThumbSmall,
-    borderRadius: theme.switchThumbSmall,
-  },
-  disabled: {
-    opacity: theme.disabledOpacity,
-  },
-})
-
-function readThumbTravel(size: SwitchSize) {
-  const isSmall = size == 'small'
-
-  if (isSmall) {
-    return (
-      theme.switchWidthSmall - theme.switchThumbSmall - theme.switchInset * 2
-    )
-  }
-
-  return theme.switchWidth - theme.switchThumb - theme.switchInset * 2
-}
-
-function readThumbOffset(isOn: boolean, size: SwitchSize) {
-  const isThumbAtEnd = isOn
-
-  if (isThumbAtEnd) {
-    return readThumbTravel(size)
-  }
-
-  return 0
-}
-
 export function Switch({
   isOn,
   onToggle,
@@ -180,4 +119,65 @@ export function Switch({
       </Pressable>
     </Entrance>
   )
+}
+
+const looks = StyleSheet.create({
+  track: {
+    justifyContent: 'center',
+    paddingHorizontal: theme.switchInset,
+  },
+  trackMedium: {
+    width: theme.switchWidth,
+    height: theme.switchHeight,
+    borderRadius: theme.switchHeight,
+  },
+  trackSmall: {
+    width: theme.switchWidthSmall,
+    height: theme.switchHeightSmall,
+    borderRadius: theme.switchHeightSmall,
+  },
+  trackOn: {
+    backgroundColor: theme.primary,
+  },
+  trackOff: {
+    backgroundColor: theme.input,
+  },
+  thumb: {
+    backgroundColor: theme.background,
+  },
+  thumbMedium: {
+    width: theme.switchThumb,
+    height: theme.switchThumb,
+    borderRadius: theme.switchThumb,
+  },
+  thumbSmall: {
+    width: theme.switchThumbSmall,
+    height: theme.switchThumbSmall,
+    borderRadius: theme.switchThumbSmall,
+  },
+  disabled: {
+    opacity: theme.disabledOpacity,
+  },
+})
+
+function readThumbTravel(size: SwitchSize) {
+  const isSmall = size == 'small'
+
+  if (isSmall) {
+    return (
+      theme.switchWidthSmall - theme.switchThumbSmall - theme.switchInset * 2
+    )
+  }
+
+  return theme.switchWidth - theme.switchThumb - theme.switchInset * 2
+}
+
+function readThumbOffset(isOn: boolean, size: SwitchSize) {
+  const isThumbAtEnd = isOn
+
+  if (isThumbAtEnd) {
+    return readThumbTravel(size)
+  }
+
+  return 0
 }
