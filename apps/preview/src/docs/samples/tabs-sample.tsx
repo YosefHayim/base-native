@@ -1,0 +1,64 @@
+import { Tabs, TabsContent, TabsList, TabsTrigger } from 'base-native/tabs'
+import { theme } from 'base-native/theme'
+import { StyleSheet, Text, View } from 'react-native'
+
+import copy from '@/copy/tabs.json'
+
+interface TabPanelCopy {
+  panel: string
+  tab: string
+  title: string
+}
+
+export function TabsSample() {
+  return (
+    <View style={looks.plate}>
+      <Tabs defaultValue={copy.accountTab} entrance="none" style={looks.tabs}>
+        <TabsList>{tabPanels.map(showTabTrigger)}</TabsList>
+        {tabPanels.map(showTabPanel)}
+      </Tabs>
+    </View>
+  )
+}
+
+const looks = StyleSheet.create({
+  plate: {
+    alignSelf: 'stretch',
+  },
+  tabs: {
+    alignSelf: 'stretch',
+  },
+  panelWords: {
+    color: theme.foreground,
+    fontSize: theme.bodySize,
+  },
+})
+
+function showTabTrigger(panelCopy: TabPanelCopy) {
+  return (
+    <TabsTrigger key={panelCopy.tab} value={panelCopy.tab}>
+      {panelCopy.title}
+    </TabsTrigger>
+  )
+}
+
+function showTabPanel(panelCopy: TabPanelCopy) {
+  return (
+    <TabsContent key={panelCopy.tab} value={panelCopy.tab}>
+      <Text style={looks.panelWords}>{panelCopy.panel}</Text>
+    </TabsContent>
+  )
+}
+
+const tabPanels: readonly TabPanelCopy[] = [
+  {
+    panel: copy.accountPanel,
+    tab: copy.accountTab,
+    title: copy.account,
+  },
+  {
+    panel: copy.passwordPanel,
+    tab: copy.passwordTab,
+    title: copy.password,
+  },
+]
