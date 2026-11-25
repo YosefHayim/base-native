@@ -5,6 +5,7 @@ import {
   type ReactElement,
   type ReactNode,
   useContext,
+  useRef,
   useState,
 } from 'react'
 import {
@@ -15,13 +16,22 @@ import {
   Text,
   type TextStyle,
   View,
+  type ViewInstance,
   type ViewStyle,
 } from 'react-native'
 
 import { Entrance, type EntrancePreset } from './entrance'
+import { ChevronDownMark } from './marks'
 import { theme } from './theme'
 
 export type NativeSelectSize = 'sm' | 'default'
+
+interface TriggerFrame {
+  height: number
+  left: number
+  top: number
+  width: number
+}
 
 interface NativeSelectShare {
   isSelectDisabled: boolean
@@ -141,14 +151,18 @@ export function NativeSelect({
   style,
   entrance = 'rise',
 }: NativeSelectProps) {
+  const anchorNode = useRef<ViewInstance | null>(null)
   const [isListOpen, setIsListOpen] = useState(false)
   const [storedChoice, setStoredChoice] = useState(defaultValue ?? null)
+  const [triggerFrame, setTriggerFrame] = useState<TriggerFrame | null>(null)
 
   const selectedChoice = readSelectedChoice(controlledChoice, storedChoice)
   const chosenLabel = readChosenLabel(children, selectedChoice)
   const sizeLook = pickSizeLook(size)
   const borderLook = pickBorderLook(invalid)
   const blockedLook = pickBlockedLook(disabled)
+  const placedList = readPlacedList(triggerFrame)
+  const isListShown = readIsListShown(isListOpen, placedList)
 
   function choose(choice: string) {
     const isUncontrolled = controlledChoice == null
@@ -170,6 +184,48 @@ export function NativeSelect({
     setIsListOpen(false)
   }
 
+  // measureInWindow passes left, top, width, and height as four numbers.
+  function publishWindowFrame(
+    windowLeft: number,
+    windowTop: number,
+    windowWidth: number,
+    windowHeight: number,
+  ) {
+    const nextFrame = {
+      height: windowHeight,
+      left: windowLeft,
+      top: windowTop,
+      width: windowWidth,
+    }
+
+    function keepTriggerFrame(previousFrame: TriggerFrame | null) {
+      const isSameFrame = readIsSameFrame(previousFrame, nextFrame)
+
+      if (isSameFrame) {
+        return previousFrame
+      }
+
+      return nextFrame
+    }
+
+    setTriggerFrame(keepTriggerFrame)
+  }
+
+  function measureAnchor() {
+    const node = anchorNode.current
+    const isMissingNode = node == null
+
+    if (isMissingNode) {
+      return
+    }
+
+    node.measureInWindow(publishWindowFrame)
+  }
+
+  function handleAnchorLayout() {
+    measureAnchor()
+  }
+
   function handleTriggerPress() {
     const isPressBlocked = disabled
 
@@ -177,6 +233,7 @@ export function NativeSelect({
       return
     }
 
+    measureAnchor()
     setIsListOpen(true)
   }
 
@@ -190,28 +247,38 @@ export function NativeSelect({
   return (
     <Entrance preset={entrance}>
       <sharedNativeSelect.Provider value={share}>
-        <Pressable
-          accessibilityRole="combobox"
-          accessibilityState={{ disabled, expanded: isListOpen }}
-          aria-expanded={isListOpen}
-          disabled={disabled}
-          style={[looks.trigger, sizeLook, borderLook, blockedLook, style]}
-          onPress={handleTriggerPress}
+        <View
+          ref={anchorNode}
+          collapsable={false}
+          style={looks.anchor}
+          onLayout={handleAnchorLayout}
         >
-          <PlainWords style={looks.chosen}>{chosenLabel}</PlainWords>
-          <Text style={looks.chevron}>▾</Text>
-        </Pressable>
+          <Pressable
+            accessibilityRole="combobox"
+            accessibilityState={{ disabled, expanded: isListOpen }}
+            aria-expanded={isListOpen}
+            disabled={disabled}
+            style={[looks.trigger, sizeLook, borderLook, blockedLook, style]}
+            onPress={handleTriggerPress}
+          >
+            <PlainWords style={looks.chosen}>{chosenLabel}</PlainWords>
+            <ChevronDownMark color={theme.mutedForeground} />
+          </Pressable>
+        </View>
 
         <Modal
           animationType="fade"
           transparent
-          visible={isListOpen}
+          visible={isListShown}
           onRequestClose={handleRequestClose}
         >
           <View style={looks.frame}>
             <Pressable style={looks.backdrop} onPress={handleRequestClose} />
 
-            <View accessibilityViewIsModal style={looks.list}>
+            <View
+              accessibilityViewIsModal
+              style={[looks.list, placedList]}
+            >
               {children}
             </View>
           </View>
@@ -226,6 +293,9 @@ const FIELD_BORDER_WIDTH = 1
 const listLayer = 1
 
 const looks = StyleSheet.create({
+  anchor: {
+    alignSelf: 'flex-start',
+  },
   trigger: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -253,14 +323,8 @@ const looks = StyleSheet.create({
     color: theme.foreground,
     fontSize: theme.labelSize,
   },
-  chevron: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-  },
   frame: {
-    flex: 1,
-    justifyContent: 'center',
-    padding: theme.dialogGap,
+    ...StyleSheet.absoluteFill,
   },
   backdrop: {
     ...StyleSheet.absoluteFill,
@@ -268,8 +332,7 @@ const looks = StyleSheet.create({
   },
   list: {
     zIndex: listLayer,
-    width: '100%',
-    maxWidth: theme.dialogMaxWidth,
+    alignSelf: 'flex-start',
     overflow: 'hidden',
     borderWidth: FIELD_BORDER_WIDTH,
     borderColor: theme.border,
@@ -338,6 +401,90 @@ function pickSelectedLook(isSelected: boolean) {
   }
 
   return null
+}
+
+function readListTop(frameTop: number, frameHeight: number) {
+  const listGap = 4
+
+  return frameTop + frameHeight + listGap
+}
+
+function placeList(
+  alignedLeft: number,
+  alignedTop: number,
+  triggerWidth: number,
+): ViewStyle {
+  return {
+    position: 'absolute',
+    top: alignedTop,
+    left: alignedLeft,
+    minWidth: triggerWidth,
+  }
+}
+
+function readPlacedList(frame: TriggerFrame | null): ViewStyle | null {
+  const isFrameMissing = frame == null
+
+  if (isFrameMissing) {
+    return null
+  }
+
+  const alignedTop = readListTop(frame.top, frame.height)
+
+  return placeList(frame.left, alignedTop, frame.width)
+}
+
+function readIsListShown(isOpen: boolean, placedList: ViewStyle | null) {
+  const isClosed = isOpen == false
+
+  if (isClosed) {
+    return false
+  }
+
+  const isUnplaced = placedList == null
+
+  if (isUnplaced) {
+    return false
+  }
+
+  return true
+}
+
+function readIsSameFrame(
+  previousFrame: TriggerFrame | null,
+  nextFrame: TriggerFrame,
+) {
+  const isMissingFrame = previousFrame == null
+
+  if (isMissingFrame) {
+    return false
+  }
+
+  const isLeftDifferent = previousFrame.left != nextFrame.left
+
+  if (isLeftDifferent) {
+    return false
+  }
+
+  const isTopDifferent = previousFrame.top != nextFrame.top
+
+  if (isTopDifferent) {
+    return false
+  }
+
+  const isWidthDifferent = previousFrame.width != nextFrame.width
+
+  if (isWidthDifferent) {
+    return false
+  }
+
+  const isHeightDifferent = previousFrame.height != nextFrame.height
+
+  if (isHeightDifferent) {
+    return false
+  }
+
+  return true
 }
 
 function readSelectedChoice(
