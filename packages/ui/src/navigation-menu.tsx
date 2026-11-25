@@ -17,6 +17,7 @@ import {
 } from 'react-native'
 
 import { Entrance, type EntrancePreset } from './entrance'
+import { ChevronDownMark } from './marks'
 import { theme } from './theme'
 
 interface NavigationMenuFace {
@@ -320,9 +321,7 @@ export function NavigationMenuTrigger({
       style={pickTriggerFace}
     >
       <NavigationMenuTriggerLabel>{children}</NavigationMenuTriggerLabel>
-      <Text accessible={false} style={looks.mark}>
-        ▾
-      </Text>
+      <ChevronDownMark />
     </Pressable>
   )
 }
@@ -488,10 +487,6 @@ const looks = StyleSheet.create({
     color: theme.foreground,
     fontSize: theme.labelSize,
     fontWeight: '500',
-  },
-  mark: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
   },
   panel: {
     backgroundColor: theme.background,

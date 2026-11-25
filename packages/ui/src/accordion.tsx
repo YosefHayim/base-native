@@ -17,6 +17,7 @@ import {
 } from 'react-native'
 
 import { Entrance, type EntrancePreset } from './entrance'
+import { ChevronRightMark } from './marks'
 import { theme } from './theme'
 
 type AccordionSelection = 'single' | 'multiple'
@@ -113,9 +114,7 @@ function AccordionChevron({ isOpen }: AccordionChevronProps) {
 
   return (
     <Animated.View style={spinStyle}>
-      <Text accessible={false} style={looks.chevron}>
-        ›
-      </Text>
+      <ChevronRightMark color={theme.mutedForeground} />
     </Animated.View>
   )
 }
@@ -315,10 +314,6 @@ const looks = StyleSheet.create({
     flexShrink: 1,
     fontSize: theme.labelSize,
     fontWeight: '500',
-  },
-  chevron: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
   },
   disabled: {
     opacity: theme.disabledOpacity,

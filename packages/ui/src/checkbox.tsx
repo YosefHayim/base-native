@@ -76,11 +76,17 @@ export function Checkbox({
       return null
     }
 
-    return (
-      <Text accessible={false} style={looks.mark}>
-        {children}
-      </Text>
-    )
+    const isGlyphWords = typeof children == 'string'
+
+    if (isGlyphWords) {
+      return (
+        <Text accessible={false} style={looks.mark}>
+          {children}
+        </Text>
+      )
+    }
+
+    return children
   }
 
   const chosenBoxLook = pickBoxLook()

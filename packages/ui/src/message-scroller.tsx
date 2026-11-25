@@ -16,12 +16,12 @@ import {
   type ScrollViewInstance,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
 
 import { Entrance, type EntrancePreset } from './entrance'
+import { ArrowDownMark } from './marks'
 import { theme } from './theme'
 
 type MessageScrollerDirection = 'start' | 'end'
@@ -102,16 +102,23 @@ interface MessageScrollerCustomFaceProps {
   direction: MessageScrollerDirection
 }
 
-type MarkLook = (typeof looks)['mark'] | (typeof looks)['markTurned']
-
 type ButtonPlace = (typeof looks)['buttonStart'] | (typeof looks)['buttonEnd']
 
 type TurnLook = (typeof looks)['turned'] | null
 
 function MessageScrollerMark({ direction }: MessageScrollerMarkProps) {
-  const markLook = pickMarkLook(direction)
+  const turnLook = pickTurnLook(direction)
+  const isTurnMissing = turnLook == null
 
-  return <Text style={markLook}>↓</Text>
+  if (isTurnMissing) {
+    return <ArrowDownMark />
+  }
+
+  return (
+    <View style={turnLook}>
+      <ArrowDownMark />
+    </View>
+  )
 }
 
 function MessageScrollerCustomFace({
@@ -450,17 +457,6 @@ const looks = StyleSheet.create({
     end: 0,
     alignItems: 'center',
   },
-  mark: {
-    color: theme.foreground,
-    fontSize: theme.titleSize,
-    fontWeight: '500',
-  },
-  markTurned: {
-    color: theme.foreground,
-    fontSize: theme.titleSize,
-    fontWeight: '500',
-    transform: [{ rotate: START_MARK_TURN }],
-  },
   turned: {
     transform: [{ rotate: START_MARK_TURN }],
   },
@@ -620,16 +616,6 @@ function pickButtonPlace(direction: MessageScrollerDirection): ButtonPlace {
 
     case 'end':
       return looks.buttonEnd
-  }
-}
-
-function pickMarkLook(direction: MessageScrollerDirection): MarkLook {
-  switch (direction) {
-    case 'start':
-      return looks.markTurned
-
-    case 'end':
-      return looks.mark
   }
 }
 

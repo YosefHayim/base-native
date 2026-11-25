@@ -17,7 +17,9 @@ import {
   type ViewStyle,
 } from 'react-native'
 
+import { CheckMark } from './check-mark'
 import { Entrance, type EntrancePreset } from './entrance'
+import { CloseMark, InfoMark, WarningMark } from './marks'
 import { theme } from './theme'
 
 export type ToastVariant =
@@ -312,15 +314,10 @@ function ToastProgressTrack({ label, portion }: ToastProgressTrackProps) {
 export function ToastIcon() {
   const share = useToastPart()
   const chosenLook = pickToastLook(share.variant)
-  const mark = pickToastMark(share.variant)
-  const markLook = [looks.iconMark, chosenLook.title]
   const plateLook = [looks.iconPlate, chosenLook.plate]
+  const icon = pickToastIcon(share.variant)
 
-  return (
-    <View style={plateLook}>
-      <Text style={markLook}>{mark}</Text>
-    </View>
-  )
+  return <View style={plateLook}>{icon}</View>
 }
 
 export function Toast({
@@ -412,7 +409,7 @@ export function ToastClose({ style, onPress, label }: ToastCloseProps) {
       onPress={handleClosePress}
       style={closeLook}
     >
-      <Text style={looks.closeMark}>×</Text>
+      <CloseMark />
     </Pressable>
   )
 }
@@ -560,10 +557,6 @@ const looks = StyleSheet.create({
     borderRadius: theme.radiusMedium,
     backgroundColor: theme.card,
   },
-  iconMark: {
-    fontSize: theme.labelSize,
-    fontWeight: '500',
-  },
   progressBlock: {
     alignSelf: 'stretch',
     gap: theme.captionGap,
@@ -597,11 +590,6 @@ const looks = StyleSheet.create({
     minHeight: theme.controlHeightSmall,
     alignItems: 'center',
     justifyContent: 'center',
-  },
-  closeMark: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-    fontWeight: '500',
   },
   action: {
     alignSelf: 'flex-start',
@@ -724,25 +712,25 @@ function pickToastLook(variant: ToastVariant): ToastLook {
   }
 }
 
-function pickToastMark(variant: ToastVariant): string {
+function pickToastIcon(variant: ToastVariant): ReactNode {
   switch (variant) {
     case 'default':
-      return 'i'
+      return <InfoMark color={theme.foreground} />
 
     case 'gray':
-      return 'i'
+      return <InfoMark color={theme.mutedForeground} />
 
     case 'brand':
-      return 'i'
+      return <InfoMark color={theme.primary} />
 
     case 'destructive':
-      return '!'
+      return <WarningMark color={theme.destructive} />
 
     case 'warning':
-      return '!'
+      return <WarningMark color={theme.foreground} />
 
     case 'success':
-      return '✓'
+      return <CheckMark />
   }
 }
 

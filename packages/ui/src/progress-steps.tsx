@@ -8,6 +8,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 
+import { CheckMark } from './check-mark'
 import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
@@ -27,7 +28,6 @@ export type ProgressStepsLayout =
 type ProgressStepStatus = 'complete' | 'current' | 'upcoming'
 
 interface ProgressStepsProps {
-  completeMark: string
   currentLead: string
   layout: ProgressStepsLayout
   startingId: string
@@ -44,7 +44,6 @@ interface StepPlace {
 }
 
 interface MarkerLabelFields {
-  completeMark: string
   layout: ProgressStepsLayout
   status: ProgressStepStatus
   step: ProgressStep
@@ -52,21 +51,18 @@ interface MarkerLabelFields {
 }
 
 interface StepFaceProps {
-  completeMark: string
   place: StepPlace
   status: ProgressStepStatus
   step: ProgressStep
 }
 
 interface ProgressStepControlProps {
-  completeMark: string
   onChoose: (stepId: string) => void
   place: StepPlace
   step: ProgressStep
 }
 
 interface ProgressTrackProps {
-  completeMark: string
   currentIndex: number
   layout: ProgressStepsLayout
   onChoose: (stepId: string) => void
@@ -79,7 +75,7 @@ interface ConnectorProps {
 }
 
 interface StepMarkerProps {
-  label: string
+  label: string | null
   status: ProgressStepStatus
 }
 
@@ -120,6 +116,16 @@ type TrackLook = typeof looks.horizontalTrack | typeof looks.verticalTrack
 
 function StepMarker({ label, status }: StepMarkerProps) {
   const markerLook = pickMarkerLook(status)
+  const isCheck = label == null
+
+  if (isCheck) {
+    return (
+      <View style={[looks.marker, markerLook, looks.markerCheck]}>
+        <CheckMark />
+      </View>
+    )
+  }
+
   const textLook = pickMarkerTextLook(status)
 
   return (
@@ -149,14 +155,13 @@ function VerticalConnector({ isHidden, status }: ConnectorProps) {
   return <View style={[looks.verticalConnector, connectorLook]} />
 }
 
-function HorizontalFace({ completeMark, place, status, step }: StepFaceProps) {
+function HorizontalFace({ place, status, step }: StepFaceProps) {
   const isFirst = place.stepIndex == 0
   const lastIndex = place.stepCount - 1
   const isLast = place.stepIndex == lastIndex
   const earlierStatus = readEarlierStatus(place.stepIndex, place.currentIndex)
 
   const markerLabel = readMarkerLabel({
-    completeMark,
     layout: place.layout,
     status,
     step,
@@ -179,12 +184,11 @@ function HorizontalFace({ completeMark, place, status, step }: StepFaceProps) {
   )
 }
 
-function VerticalFace({ completeMark, place, status, step }: StepFaceProps) {
+function VerticalFace({ place, status, step }: StepFaceProps) {
   const lastIndex = place.stepCount - 1
   const isLast = place.stepIndex == lastIndex
 
   const markerLabel = readMarkerLabel({
-    completeMark,
     layout: place.layout,
     status,
     step,
@@ -219,7 +223,6 @@ function StepFace(face: StepFaceProps) {
   if (isHorizontal) {
     return (
       <HorizontalFace
-        completeMark={face.completeMark}
         place={face.place}
         status={face.status}
         step={face.step}
@@ -231,12 +234,7 @@ function StepFace(face: StepFaceProps) {
 
   if (isVertical) {
     return (
-      <VerticalFace
-        completeMark={face.completeMark}
-        place={face.place}
-        status={face.status}
-        step={face.step}
-      />
+      <VerticalFace place={face.place} status={face.status} step={face.step} />
     )
   }
 
@@ -244,7 +242,6 @@ function StepFace(face: StepFaceProps) {
 }
 
 function ProgressStepControl({
-  completeMark,
   onChoose,
   place,
   step,
@@ -265,18 +262,12 @@ function ProgressStepControl({
       onPress={handleStepPress}
       style={frameLook}
     >
-      <StepFace
-        completeMark={completeMark}
-        place={place}
-        status={status}
-        step={step}
-      />
+      <StepFace place={place} status={status} step={step} />
     </Pressable>
   )
 }
 
 function ProgressTrack({
-  completeMark,
   currentIndex,
   layout,
   onChoose,
@@ -295,7 +286,6 @@ function ProgressTrack({
 
     return (
       <ProgressStepControl
-        completeMark={completeMark}
         key={step.id}
         onChoose={onChoose}
         place={place}
@@ -320,7 +310,6 @@ function CurrentReadout({ currentLead, currentStep }: CurrentReadoutProps) {
 }
 
 export function ProgressSteps({
-  completeMark,
   currentLead,
   layout,
   startingId,
@@ -343,7 +332,6 @@ export function ProgressSteps({
         <CurrentReadout currentLead={currentLead} currentStep={currentStep} />
 
         <ProgressTrack
-          completeMark={completeMark}
           currentIndex={currentIndex}
           layout={layout}
           onChoose={chooseStep}
@@ -415,6 +403,9 @@ const looks = StyleSheet.create({
   markerUpcoming: {
     backgroundColor: theme.background,
     borderColor: theme.mutedForeground,
+  },
+  markerCheck: {
+    backgroundColor: theme.primaryForeground,
   },
   markerText: {
     fontSize: theme.labelSize,
@@ -553,7 +544,7 @@ function isHorizontalLayout(layout: ProgressStepsLayout): boolean {
   return isHorizontalIcons
 }
 
-function readMarkerLabel(marker: MarkerLabelFields): string {
+function readMarkerLabel(marker: MarkerLabelFields): string | null {
   const isIcons = marker.layout == 'horizontalIcons'
 
   if (isIcons) {
@@ -563,7 +554,7 @@ function readMarkerLabel(marker: MarkerLabelFields): string {
   const isComplete = marker.status == 'complete'
 
   if (isComplete) {
-    return marker.completeMark
+    return null
   }
 
   const firstDisplayedNumber = 1

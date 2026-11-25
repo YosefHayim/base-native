@@ -10,6 +10,7 @@ import {
 } from 'react-native'
 
 import { Entrance, type EntrancePreset } from './entrance'
+import { ChevronRightMark, EllipsisMark } from './marks'
 import { theme } from './theme'
 
 type BreadcrumbDivider = 'chevron' | 'slash'
@@ -55,6 +56,10 @@ interface BreadcrumbPageProps {
 
 interface MutedMarkProps {
   mark: ReactNode
+}
+
+interface DividerMarkProps {
+  divider: BreadcrumbDivider
 }
 
 interface BreadcrumbSeparatorProps {
@@ -173,9 +178,7 @@ function pickSeparatorChildren(
   const isChildrenMissing = children == null
 
   if (isChildrenMissing) {
-    const dividerMark = pickDividerMark(divider)
-
-    return <MutedMark mark={dividerMark} />
+    return <DividerMark divider={divider} />
   }
 
   const isStringChild = typeof children == 'string'
@@ -212,9 +215,7 @@ export function BreadcrumbEllipsis({ style }: BreadcrumbEllipsisProps) {
       accessible={true}
       style={[looks.markRow, style]}
     >
-      <Text accessible={false} style={looks.mutedLabel}>
-        …
-      </Text>
+      <EllipsisMark color={theme.mutedForeground} />
     </View>
   )
 }
@@ -296,14 +297,14 @@ function pickCrumbLook(
   return [looks.crumb, style]
 }
 
-function pickDividerMark(divider: BreadcrumbDivider): string {
-  switch (divider) {
-    case 'chevron':
-      return '›'
+function DividerMark({ divider }: DividerMarkProps) {
+  const isChevron = divider == 'chevron'
 
-    case 'slash':
-      return '/'
+  if (isChevron) {
+    return <ChevronRightMark color={theme.mutedForeground} />
   }
+
+  return <MutedMark mark="/" />
 }
 
 // Set once on the trail so each separator and crumb can read them.

@@ -4,12 +4,12 @@ import {
   type StyleProp,
   StyleSheet,
   Text,
-  type TextStyle,
   View,
   type ViewStyle,
 } from 'react-native'
 
 import { Entrance, type EntrancePreset } from './entrance'
+import { ChevronRightMark } from './marks'
 import { theme } from './theme'
 
 type BranchLook =
@@ -78,14 +78,14 @@ function TreeChevron({ hasNoChildren, isOpen }: TreeChevronProps) {
 
   return (
     <View style={looks.chevronSlot}>
-      <Text
+      <View
         accessibilityElementsHidden={true}
         accessible={false}
         importantForAccessibility="no-hide-descendants"
         style={chevronLook}
       >
-        ›
-      </Text>
+        <ChevronRightMark color={theme.mutedForeground} />
+      </View>
     </View>
   )
 }
@@ -299,10 +299,6 @@ const looks = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  chevron: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-  },
   chevronOpen: {
     transform: [{ rotate: '90deg' }],
   },
@@ -352,14 +348,14 @@ function pickBranchLook(density: TreeDensity): BranchLook {
   }
 }
 
-function pickChevronLook(isOpen: boolean): StyleProp<TextStyle> {
+function pickChevronLook(isOpen: boolean): StyleProp<ViewStyle> {
   const isClosed = isOpen == false
 
   if (isClosed) {
-    return looks.chevron
+    return null
   }
 
-  return [looks.chevron, looks.chevronOpen]
+  return looks.chevronOpen
 }
 
 function readShownMark(

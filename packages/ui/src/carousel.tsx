@@ -23,6 +23,7 @@ import {
 } from 'react-native'
 
 import { Entrance, type EntrancePreset } from './entrance'
+import { ChevronLeftMark, ChevronRightMark } from './marks'
 import { theme } from './theme'
 
 type CarouselOrientation = 'horizontal' | 'vertical'
@@ -76,6 +77,10 @@ interface CarouselStepProps {
   mark: string
   onPress: () => void
   style: StyleProp<ViewStyle> | undefined
+}
+
+interface CarouselStepMarkProps {
+  mark: string
 }
 
 interface CarouselDotsProps {
@@ -312,7 +317,7 @@ function CarouselStep({
       style={[chosenLook, style]}
       onPress={onPress}
     >
-      <Text style={looks.mark}>{mark}</Text>
+      <CarouselStepMark mark={mark} />
       {children}
     </Pressable>
   )
@@ -452,11 +457,6 @@ const looks = StyleSheet.create({
   },
   disabled: {
     opacity: theme.disabledOpacity,
-  },
-  mark: {
-    color: theme.foreground,
-    fontSize: theme.titleSize,
-    fontWeight: '500',
   },
   dots: {
     alignItems: 'center',
@@ -679,6 +679,16 @@ function pickDotTone(isCurrent: boolean): StyleProp<ViewStyle> {
   }
 
   return looks.dot
+}
+
+function CarouselStepMark({ mark }: CarouselStepMarkProps) {
+  const isPrevious = mark == '‹'
+
+  if (isPrevious) {
+    return <ChevronLeftMark />
+  }
+
+  return <ChevronRightMark />
 }
 
 function readControlLabel(label: string | undefined, mark: string): string {

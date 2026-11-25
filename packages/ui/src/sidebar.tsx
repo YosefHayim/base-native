@@ -19,6 +19,7 @@ import {
 } from 'react-native'
 
 import { Entrance, type EntrancePreset } from './entrance'
+import { MenuMark } from './marks'
 import { theme } from './theme'
 
 type SidebarOpenness = 'expanded' | 'collapsed'
@@ -592,7 +593,7 @@ export function SidebarTrigger({ children, style }: SidebarTriggerProps) {
       onPress={handleTriggerPress}
       style={[looks.trigger, style]}
     >
-      <Text style={looks.triggerMark}>☰</Text>
+      <MenuMark />
       <SidebarPlainText style={looks.menuLabel}>{children}</SidebarPlainText>
     </Pressable>
   )
@@ -949,10 +950,6 @@ const looks = StyleSheet.create({
     justifyContent: 'center',
     minWidth: theme.controlHeight,
     minHeight: theme.controlHeight,
-  },
-  triggerMark: {
-    color: theme.foreground,
-    fontSize: theme.titleSize,
   },
   rail: {
     position: 'absolute',

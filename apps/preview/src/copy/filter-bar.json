@@ -77,11 +77,6 @@
       "notes": "Required."
     },
     {
-      "name": "Clause removeMark",
-      "kind": "string",
-      "notes": "Required."
-    },
-    {
       "name": "Clause onRemove",
       "kind": "() => void",
       "notes": "Called when it is used."

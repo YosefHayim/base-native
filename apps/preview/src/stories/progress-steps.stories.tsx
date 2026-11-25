@@ -17,7 +17,6 @@ interface ProgressStepsStoryProps {
 function ProgressStepsStory({ layout }: ProgressStepsStoryProps) {
   return (
     <ProgressSteps
-      completeMark={copy.completeMark}
       currentLead={copy.currentLead}
       layout={layout}
       startingId={copy.startingId}

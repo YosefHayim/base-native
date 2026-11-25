@@ -1,3 +1,4 @@
+import { CheckMark } from 'base-native/check-mark'
 import { Checkbox } from 'base-native/checkbox'
 import { theme } from 'base-native/theme'
 import { StyleSheet, Text, View } from 'react-native'
@@ -7,7 +8,9 @@ import copy from '@/copy/checkbox.json'
 export function CheckboxSample() {
   return (
     <View style={looks.line}>
-      <Checkbox entrance="none">{copy.checkedMark}</Checkbox>
+      <Checkbox entrance="none">
+        <CheckMark />
+      </Checkbox>
       <Text style={looks.label}>{copy.acceptLabel}</Text>
     </View>
   )
