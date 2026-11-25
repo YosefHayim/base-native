@@ -8,34 +8,32 @@ import { theme } from 'base-native/theme'
 import { StyleSheet, View } from 'react-native'
 
 import copy from '@/copy/marker.json'
+import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
 interface MarkerSampleProps {
+  api: string
   label: string
+  name: string
   variant: MarkerVariant
 }
-
-const MARKER_SAMPLES: readonly MarkerSampleProps[] = [
-  { label: copy.defaultLabel, variant: 'default' },
-  { label: copy.separatorLabel, variant: 'separator' },
-  { label: copy.borderLabel, variant: 'border' },
-]
 
 function MarkerSample({ label, variant }: MarkerSampleProps) {
   const isDefault = variant == 'default'
 
   if (isDefault) {
     return (
-      <Marker>
+      <Marker entrance="none">
         <MarkerIcon>
           <View style={looks.iconDot} />
         </MarkerIcon>
+
         <MarkerContent>{label}</MarkerContent>
       </Marker>
     )
   }
 
   return (
-    <Marker variant={variant}>
+    <Marker entrance="none" variant={variant}>
       <MarkerContent>{label}</MarkerContent>
     </Marker>
   )
@@ -43,24 +41,37 @@ function MarkerSample({ label, variant }: MarkerSampleProps) {
 
 function showMarkerSample(sample: MarkerSampleProps) {
   return (
-    <MarkerSample
+    <SampleCase
+      api={sample.api}
       key={sample.variant}
-      label={sample.label}
-      variant={sample.variant}
-    />
+      name={sample.name}
+      span="third"
+    >
+      <View style={looks.line}>
+        <MarkerSample
+          api={sample.api}
+          label={sample.label}
+          name={sample.name}
+          variant={sample.variant}
+        />
+      </View>
+    </SampleCase>
   )
 }
 
 export function MarkerPreview() {
-  return <View style={looks.stack}>{MARKER_SAMPLES.map(showMarkerSample)}</View>
+  return (
+    <SampleBoard>
+      <SampleGroup note={copy.variantsNote} title={copy.variantsTitle}>
+        {MARKER_SAMPLES.map(showMarkerSample)}
+      </SampleGroup>
+    </SampleBoard>
+  )
 }
 
-const sampleWidth = 240
-
 const looks = StyleSheet.create({
-  stack: {
-    width: sampleWidth,
-    gap: theme.dialogGap,
+  line: {
+    width: '100%',
   },
   iconDot: {
     width: theme.switchThumbSmall,
@@ -69,3 +80,24 @@ const looks = StyleSheet.create({
     backgroundColor: theme.mutedForeground,
   },
 })
+
+const MARKER_SAMPLES: readonly MarkerSampleProps[] = [
+  {
+    api: copy.defaultApi,
+    label: copy.defaultLabel,
+    name: copy.defaultName,
+    variant: 'default',
+  },
+  {
+    api: copy.separatorApi,
+    label: copy.separatorLabel,
+    name: copy.separatorName,
+    variant: 'separator',
+  },
+  {
+    api: copy.borderApi,
+    label: copy.borderLabel,
+    name: copy.borderName,
+    variant: 'border',
+  },
+]

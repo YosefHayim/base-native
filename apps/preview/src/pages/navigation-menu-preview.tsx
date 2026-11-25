@@ -11,6 +11,7 @@ import { theme } from 'base-native/theme'
 import { StyleSheet, Text, View } from 'react-native'
 
 import copy from '@/copy/navigation-menu.json'
+import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
 interface MenuLinkCopy {
   isActive: boolean
@@ -33,40 +34,11 @@ interface NavigationMenuSampleMenuProps {
   isSharedPanel: boolean
 }
 
-const MENU_SECTIONS: readonly MenuSectionCopy[] = [
-  {
-    links: [
-      {
-        isActive: true,
-        label: copy.introduction,
-        linkName: 'introduction',
-      },
-      {
-        isActive: false,
-        label: copy.installation,
-        linkName: 'installation',
-      },
-    ],
-    sectionName: 'getting-started',
-    title: copy.gettingStarted,
-  },
-  {
-    links: [
-      {
-        isActive: false,
-        label: copy.alert,
-        linkName: 'alert',
-      },
-    ],
-    sectionName: 'components',
-    title: copy.components,
-  },
-]
-
-const MENU_SAMPLES: readonly NavigationMenuSampleProps[] = [
-  { caption: copy.sharedPanel, isSharedPanel: true },
-  { caption: copy.onTheTrigger, isSharedPanel: false },
-]
+interface NavigationMenuTile {
+  api: string
+  caption: string
+  isSharedPanel: boolean
+}
 
 function showMenuLink(linkCopy: MenuLinkCopy) {
   return (
@@ -116,14 +88,14 @@ function NavigationMenuSampleMenu({
 
   if (isOnTheTrigger) {
     return (
-      <NavigationMenu viewport={false}>
+      <NavigationMenu entrance="none" viewport={false}>
         <NavigationMenuSampleList />
       </NavigationMenu>
     )
   }
 
   return (
-    <NavigationMenu>
+    <NavigationMenu entrance="none">
       <NavigationMenuSampleList />
     </NavigationMenu>
   )
@@ -141,25 +113,30 @@ export function NavigationMenuSample({
   )
 }
 
-function showMenuSample(sample: NavigationMenuSampleProps) {
+function showMenuTile(tile: NavigationMenuTile) {
   return (
-    <NavigationMenuSample
-      caption={sample.caption}
-      isSharedPanel={sample.isSharedPanel}
-      key={sample.caption}
-    />
+    <SampleCase
+      api={tile.api}
+      key={tile.caption}
+      name={tile.caption}
+      span="full"
+    >
+      <NavigationMenuSampleMenu isSharedPanel={tile.isSharedPanel} />
+    </SampleCase>
   )
 }
 
 export function NavigationMenuPreview() {
-  return <View style={looks.stack}>{MENU_SAMPLES.map(showMenuSample)}</View>
+  return (
+    <SampleBoard>
+      <SampleGroup note={copy.panelsNote} title={copy.panelsTitle}>
+        {MENU_TILES.map(showMenuTile)}
+      </SampleGroup>
+    </SampleBoard>
+  )
 }
 
 const looks = StyleSheet.create({
-  stack: {
-    alignItems: 'flex-start',
-    gap: theme.dialogGap,
-  },
   sample: {
     alignItems: 'flex-start',
     gap: theme.captionGap,
@@ -169,3 +146,46 @@ const looks = StyleSheet.create({
     fontSize: theme.labelSize,
   },
 })
+
+const MENU_SECTIONS: readonly MenuSectionCopy[] = [
+  {
+    links: [
+      {
+        isActive: true,
+        label: copy.introduction,
+        linkName: 'introduction',
+      },
+      {
+        isActive: false,
+        label: copy.installation,
+        linkName: 'installation',
+      },
+    ],
+    sectionName: 'getting-started',
+    title: copy.gettingStarted,
+  },
+  {
+    links: [
+      {
+        isActive: false,
+        label: copy.alert,
+        linkName: 'alert',
+      },
+    ],
+    sectionName: 'components',
+    title: copy.components,
+  },
+]
+
+const MENU_TILES: readonly NavigationMenuTile[] = [
+  {
+    api: copy.sharedApi,
+    caption: copy.sharedPanel,
+    isSharedPanel: true,
+  },
+  {
+    api: copy.triggerApi,
+    caption: copy.onTheTrigger,
+    isSharedPanel: false,
+  },
+]
