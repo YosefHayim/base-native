@@ -178,10 +178,8 @@ async function applyTheFilters({ canvas, userEvent }: PlayStep) {
 
   await userEvent.click(applyButton)
 
-  await waitFor(async function showTheConfirmation() {
-    const confirmation = screen.getByText(copy.filtersApplied)
-
-    await expect(confirmation).toBeVisible()
+  await waitFor(async function hideTheSheet() {
+    await expect(screen.queryByText(copy.filtersTitle)).toBeNull()
   })
 }
 
