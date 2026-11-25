@@ -273,9 +273,10 @@ export function InputGroupButton({
   const shared = useInputGroupShare()
   const face = pickButtonFace(variant)
   const sizeLook = pickButtonSize(size)
+  const labelSizeLook = pickButtonLabelSize(size)
   const isBlocked = readIsControlBlocked(shared.isDisabled, disabled)
   const disabledLook = pickButtonDisabledLook(disabled, shared.isDisabled)
-  const labelLook = [looks.buttonLabel, face.label]
+  const labelLook = [looks.buttonLabel, labelSizeLook, face.label]
 
   function handlePress() {
     const isPressBlocked = isBlocked
@@ -461,6 +462,14 @@ const looks = StyleSheet.create({
   buttonLabel: {
     fontSize: theme.labelSize,
     fontWeight: '500',
+    textAlignVertical: 'center',
+    includeFontPadding: false,
+  },
+  labelExtraSmall: {
+    lineHeight: theme.controlHeightExtraSmall,
+  },
+  labelSmall: {
+    lineHeight: theme.controlHeightSmall,
   },
   sizeXs: {
     height: theme.controlHeightExtraSmall,
@@ -704,6 +713,22 @@ function pickButtonSize(size: InputGroupButtonSize): ViewStyle {
 
     case 'icon-sm':
       return looks.sizeIconSm
+  }
+}
+
+function pickButtonLabelSize(size: InputGroupButtonSize): TextStyle {
+  switch (size) {
+    case 'xs':
+      return looks.labelExtraSmall
+
+    case 'icon-xs':
+      return looks.labelExtraSmall
+
+    case 'sm':
+      return looks.labelSmall
+
+    case 'icon-sm':
+      return looks.labelSmall
   }
 }
 

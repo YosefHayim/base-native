@@ -6,6 +6,7 @@ import {
   InputGroupText,
   InputGroupTextarea,
 } from 'base-native/input-group'
+import { PlusMark } from 'base-native/marks'
 import { StyleSheet } from 'react-native'
 
 import copy from '@/copy/input-group.json'
@@ -13,11 +14,14 @@ import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
 function ignorePress() {}
 
-const BUTTON_SIZE_SAMPLES = [
+const WORD_SIZE_SAMPLES = [
   { id: 'xs', label: copy.buttonLabel, size: 'xs' },
   { id: 'sm', label: copy.buttonLabel, size: 'sm' },
-  { id: 'icon-xs', label: copy.iconMark, size: 'icon-xs' },
-  { id: 'icon-sm', label: copy.iconMark, size: 'icon-sm' },
+] as const
+
+const ICON_SIZE_SAMPLES = [
+  { id: 'icon-xs', size: 'icon-xs' },
+  { id: 'icon-sm', size: 'icon-sm' },
 ] as const
 
 const BUTTON_VARIANT_SAMPLES = [
@@ -29,10 +33,18 @@ const BUTTON_VARIANT_SAMPLES = [
   { id: 'link', label: copy.variantLink, variant: 'link' },
 ] as const
 
-function showSizeSample(sample: (typeof BUTTON_SIZE_SAMPLES)[number]) {
+function showWordSizeSample(sample: (typeof WORD_SIZE_SAMPLES)[number]) {
   return (
     <InputGroupButton key={sample.id} onPress={ignorePress} size={sample.size}>
       {sample.label}
+    </InputGroupButton>
+  )
+}
+
+function showIconSizeSample(sample: (typeof ICON_SIZE_SAMPLES)[number]) {
+  return (
+    <InputGroupButton key={sample.id} onPress={ignorePress} size={sample.size}>
+      <PlusMark />
     </InputGroupButton>
   )
 }
@@ -99,7 +111,8 @@ function ButtonSizeSample() {
   return (
     <InputGroup entrance="none" style={looks.group}>
       <InputGroupAddon align="inline-start" style={looks.addonWrap}>
-        {BUTTON_SIZE_SAMPLES.map(showSizeSample)}
+        {WORD_SIZE_SAMPLES.map(showWordSizeSample)}
+        {ICON_SIZE_SAMPLES.map(showIconSizeSample)}
       </InputGroupAddon>
       <InputGroupInput placeholder={copy.placeholder} />
     </InputGroup>
