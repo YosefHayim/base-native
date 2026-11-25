@@ -1,6 +1,26 @@
 {
+  "name": "base-native-workspace",
+  "version": "1.0.146",
   "private": true,
-  "packageManager": "pnpm@10.33.2",
+  "description": "Styled React Native controls you copy into the app, written with StyleSheet and Animated.",
+  "keywords": [
+    "react-native",
+    "expo",
+    "ui-components",
+    "typescript",
+    "stylesheet",
+    "react"
+  ],
+  "homepage": "https://github.com/YosefHayim/base-native",
+  "bugs": {
+    "url": "https://github.com/YosefHayim/base-native/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/YosefHayim/base-native.git"
+  },
+  "license": "MIT",
+  "author": "YosefHayim",
   "scripts": {
     "dev": "pnpm --filter preview dev",
     "storybook": "pnpm --filter preview storybook",
@@ -16,5 +36,6 @@
     "eslint-config-expo": "58.0.4",
     "eslint-plugin-react-native": "5.0.0",
     "globals": "16.5.0"
-  }
+  },
+  "packageManager": "pnpm@10.33.2"
 }

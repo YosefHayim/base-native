@@ -1,10 +1,26 @@
 {
   "name": "base-native",
-  "version": "0.0.0",
-  "private": true,
-  "bin": {
-    "base-native": "./src/add-component.mjs"
+  "version": "1.0.0",
+  "description": "Styled React Native controls you copy into the app, written with StyleSheet and Animated.",
+  "keywords": [
+    "react-native",
+    "expo",
+    "ui-components",
+    "typescript",
+    "stylesheet",
+    "react"
+  ],
+  "homepage": "https://github.com/YosefHayim/base-native",
+  "bugs": {
+    "url": "https://github.com/YosefHayim/base-native/issues"
   },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/YosefHayim/base-native.git",
+    "directory": "packages/ui"
+  },
+  "license": "MIT",
+  "author": "YosefHayim",
   "exports": {
     "./button": "./src/button.tsx",
     "./text-field": "./src/text-field.tsx",
@@ -121,9 +137,18 @@
     "./theme-toggle": "./src/theme-toggle.tsx",
     "./theme": "./src/theme.ts"
   },
-  "peerDependencies": {
-    "react": "19.3.0",
-    "react-native": "0.88.1"
+  "bin": {
+    "base-native": "src/add-component.mjs"
+  },
+  "files": [
+    "src"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "react-native-svg": "15.16.0"
   },
   "devDependencies": {
     "@types/react": "19.3.0",
@@ -132,11 +157,8 @@
     "typescript": "6.0.3",
     "vitest": "5.1.0"
   },
-  "scripts": {
-    "typecheck": "tsc --noEmit",
-    "test": "vitest run"
-  },
-  "dependencies": {
-    "react-native-svg": "15.16.0"
+  "peerDependencies": {
+    "react": "19.3.0",
+    "react-native": "0.88.1"
   }
 }
