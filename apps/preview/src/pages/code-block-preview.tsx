@@ -10,19 +10,20 @@ import {
 } from 'base-native/code-block'
 import { theme } from 'base-native/theme'
 import { StyleSheet, Text } from 'react-native'
-
 import copy from '@/copy/code-block.json'
-
-interface CodeBlockPreviewProps {
-  variant?: 'default' | 'destructive'
-  size?: 'default' | 'sm'
-}
+import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
 interface PreviewLine {
   id: string
   label: string
   variant: 'default' | 'added' | 'removed' | 'highlighted'
 }
+
+const PREVIEW_LINES: readonly PreviewLine[] = [
+  { id: 'install', label: copy.lineOne, variant: 'default' },
+  { id: 'dev', label: copy.lineTwo, variant: 'highlighted' },
+  { id: 'gallery', label: copy.lineThree, variant: 'default' },
+]
 
 function showPreviewLine(line: PreviewLine) {
   return (
@@ -32,18 +33,19 @@ function showPreviewLine(line: PreviewLine) {
   )
 }
 
-export function CodeBlockPreview({
-  variant = 'default',
-  size = 'default',
-}: CodeBlockPreviewProps) {
-  const previewLines: readonly PreviewLine[] = [
-    { id: 'install', label: copy.lineOne, variant: 'default' },
-    { id: 'dev', label: copy.lineTwo, variant: 'highlighted' },
-    { id: 'gallery', label: copy.lineThree, variant: 'default' },
-  ]
+interface CodeBlockSampleProps {
+  size: 'default' | 'sm'
+  variant: 'default' | 'destructive'
+}
 
+function CodeBlockSample({ size, variant }: CodeBlockSampleProps) {
   return (
-    <CodeBlock size={size} style={looks.block} variant={variant}>
+    <CodeBlock
+      entrance="none"
+      size={size}
+      style={looks.block}
+      variant={variant}
+    >
       <CodeBlockHeader>
         <CodeBlockTitle>{copy.blockTitle}</CodeBlockTitle>
         <CodeBlockActions>
@@ -56,7 +58,7 @@ export function CodeBlockPreview({
       </CodeBlockHeader>
 
       <CodeBlockContent lineNumbers>
-        {previewLines.map(showPreviewLine)}
+        {PREVIEW_LINES.map(showPreviewLine)}
       </CodeBlockContent>
 
       <CodeBlockFooter>
@@ -66,8 +68,29 @@ export function CodeBlockPreview({
   )
 }
 
+interface CodeBlockPreviewProps {
+  variant?: 'default' | 'destructive'
+  size?: 'default' | 'sm'
+}
+
+export function CodeBlockPreview({
+  variant = 'default',
+  size = 'default',
+}: CodeBlockPreviewProps) {
+  return (
+    <SampleBoard>
+      <SampleGroup note={copy.partsNote} title={copy.partsTitle}>
+        <SampleCase api={copy.composedApi} name={copy.composedName} span="half">
+          <CodeBlockSample size={size} variant={variant} />
+        </SampleCase>
+      </SampleGroup>
+    </SampleBoard>
+  )
+}
+
 const looks = StyleSheet.create({
   block: {
+    width: '100%',
     maxWidth: theme.dialogMaxWidth,
   },
   footer: {

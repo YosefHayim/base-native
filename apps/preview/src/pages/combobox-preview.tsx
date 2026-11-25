@@ -16,11 +16,9 @@ import {
   ComboboxValue,
   useComboboxAnchor,
 } from 'base-native/combobox'
-import { theme } from 'base-native/theme'
 import { type ReactNode, useState } from 'react'
-import { StyleSheet, View } from 'react-native'
-
 import copy from '@/copy/combobox.json'
+import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
 const FRUITS: readonly string[] = [copy.apple, copy.orange, copy.banana]
 const CITRUS: readonly string[] = [copy.lemon, copy.lime]
@@ -57,11 +55,15 @@ function FruitCombobox({
   const isNothingPicked = pickedFruit == null
 
   if (isNothingPicked) {
-    return <Combobox onValueChange={onFruitChange}>{children}</Combobox>
+    return (
+      <Combobox entrance="none" onValueChange={onFruitChange}>
+        {children}
+      </Combobox>
+    )
   }
 
   return (
-    <Combobox value={pickedFruit} onValueChange={onFruitChange}>
+    <Combobox entrance="none" value={pickedFruit} onValueChange={onFruitChange}>
       {children}
     </Combobox>
   )
@@ -158,16 +160,16 @@ function FruitChips() {
 
 export function ComboboxPreview() {
   return (
-    <View style={looks.stack}>
-      <FruitFilter />
-      <FruitChips />
-    </View>
+    <SampleBoard>
+      <SampleGroup note={copy.casesNote} title={copy.casesTitle}>
+        <SampleCase api={copy.filterApi} name={copy.filterName} span="half">
+          <FruitFilter />
+        </SampleCase>
+
+        <SampleCase api={copy.chipsApi} name={copy.chipsName} span="half">
+          <FruitChips />
+        </SampleCase>
+      </SampleGroup>
+    </SampleBoard>
   )
 }
-
-const looks = StyleSheet.create({
-  stack: {
-    alignSelf: 'stretch',
-    gap: theme.dialogGap,
-  },
-})
