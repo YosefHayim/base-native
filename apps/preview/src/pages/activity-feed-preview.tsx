@@ -1,8 +1,10 @@
 import { ActivityFeed, ActivityFeedItem } from 'base-native/activity-feed'
 import { theme } from 'base-native/theme'
 import { StyleSheet } from 'react-native'
-
 import copy from '@/copy/activity-feed.json'
+import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
+
+const DOCUMENT_FILE_KIND = 'document'
 
 interface ConnectedActivity {
   personName: string
@@ -27,7 +29,7 @@ const connectedActivities: readonly ConnectedActivity[] = [
     action: copy.secondAction,
     timeLabel: copy.secondTimeLabel,
     fileName: null,
-    fileKind: 'document',
+    fileKind: DOCUMENT_FILE_KIND,
     isUnread: false,
   },
   {
@@ -35,7 +37,7 @@ const connectedActivities: readonly ConnectedActivity[] = [
     action: copy.thirdAction,
     timeLabel: copy.thirdTimeLabel,
     fileName: null,
-    fileKind: 'document',
+    fileKind: DOCUMENT_FILE_KIND,
     isUnread: false,
   },
 ]
@@ -56,12 +58,20 @@ function showConnectedActivity(activity: ConnectedActivity) {
 }
 
 export function ActivityFeedPreview() {
-  const activities = connectedActivities.map(showConnectedActivity)
-
   return (
-    <ActivityFeed layout="connected" style={looks.feed}>
-      {activities}
-    </ActivityFeed>
+    <SampleBoard>
+      <SampleGroup note={copy.connectedNote} title={copy.connectedTitle}>
+        <SampleCase
+          api={copy.connectedApi}
+          name={copy.connectedName}
+          span="half"
+        >
+          <ActivityFeed entrance="none" layout="connected" style={looks.feed}>
+            {connectedActivities.map(showConnectedActivity)}
+          </ActivityFeed>
+        </SampleCase>
+      </SampleGroup>
+    </SampleBoard>
   )
 }
 

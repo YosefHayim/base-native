@@ -6,19 +6,24 @@ import {
   ToastClose,
   ToastDescription,
   ToastIcon,
-  ToastProvider,
   ToastTitle,
   type ToastVariant,
 } from 'base-native/toast'
-import type { ReactNode } from 'react'
 import { Image, StyleSheet, Text, View } from 'react-native'
-
 import copy from '@/copy/toast.json'
+import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
-const hostMinHeight = 280
-const sampleImageSide = 72
+const SAMPLE_IMAGE_SIDE = 72
 
 function ignorePress() {}
+
+type ToastKind = 'success' | 'image'
+
+interface ToastSample {
+  kind: ToastKind
+  name: string
+  api: string
+}
 
 interface IconToastPlateProps {
   title: string
@@ -27,12 +32,39 @@ interface IconToastPlateProps {
   onClose: () => void
 }
 
+interface ProgressToastPlateProps {
+  portion: number
+}
+
+const TOAST_SAMPLES: readonly ToastSample[] = [
+  {
+    kind: 'success',
+    name: copy.successCaption,
+    api: copy.successApi,
+  },
+  {
+    kind: 'image',
+    name: copy.imageCaption,
+    api: copy.imageApi,
+  },
+]
+
+function showToastAction(actionLabel: string) {
+  return (
+    <ToastAction key={actionLabel} onPress={ignorePress}>
+      {actionLabel}
+    </ToastAction>
+  )
+}
+
 export function IconToastPlate({
   title,
   description,
   variant,
   onClose,
 }: IconToastPlateProps) {
+  const actionLabels = [copy.action, copy.secondAction]
+
   return (
     <Toast variant={variant}>
       <View style={looks.withIcon}>
@@ -43,20 +75,13 @@ export function IconToastPlate({
 
           <ToastDescription>{description}</ToastDescription>
 
-          <View style={looks.actions}>
-            <ToastAction onPress={ignorePress}>{copy.action}</ToastAction>
-            <ToastAction onPress={ignorePress}>{copy.secondAction}</ToastAction>
-          </View>
+          <View style={looks.actions}>{actionLabels.map(showToastAction)}</View>
         </View>
       </View>
 
       <ToastClose label={copy.closeLabel} onPress={onClose} />
     </Toast>
   )
-}
-
-interface ProgressToastPlateProps {
-  portion: number
 }
 
 export function ProgressToastPlate({ portion }: ProgressToastPlateProps) {
@@ -84,10 +109,10 @@ export function ImageToastPlate() {
       <View style={looks.withIcon}>
         <Image
           accessibilityLabel={copy.imageLabel}
-          height={sampleImageSide}
+          height={SAMPLE_IMAGE_SIDE}
           source={picture}
           style={looks.thumbnail}
-          width={sampleImageSide}
+          width={SAMPLE_IMAGE_SIDE}
         />
 
         <View style={looks.lines}>
@@ -105,7 +130,7 @@ export function AvatarToastPlate() {
   return (
     <Toast>
       <View style={looks.withIcon}>
-        <Avatar size="lg">
+        <Avatar entrance="none" size="lg">
           <AvatarFallback>{copy.personInitials}</AvatarFallback>
         </Avatar>
 
@@ -124,59 +149,52 @@ export function AvatarToastPlate() {
   )
 }
 
-interface SampleFrameProps {
-  caption: string
-  children: ReactNode
+function showToastPlate(kind: ToastKind) {
+  const isSuccess = kind == 'success'
+
+  if (isSuccess) {
+    return (
+      <IconToastPlate
+        description={copy.successDescription}
+        onClose={ignorePress}
+        title={copy.successTitle}
+        variant="success"
+      />
+    )
+  }
+
+  return <ImageToastPlate />
 }
 
-function SampleFrame({ caption, children }: SampleFrameProps) {
+function showToastSample(sample: ToastSample) {
+  const plate = showToastPlate(sample.kind)
+
   return (
-    <View style={looks.sample}>
-      <Text style={looks.caption}>{caption}</Text>
-      {children}
-    </View>
+    <SampleCase
+      key={sample.kind}
+      api={sample.api}
+      name={sample.name}
+      span="half"
+    >
+      <View style={looks.fill}>{plate}</View>
+    </SampleCase>
   )
 }
 
 export function ToastPreview() {
   return (
-    <ToastProvider style={looks.host}>
-      <View style={looks.stack}>
-        <SampleFrame caption={copy.successCaption}>
-          <IconToastPlate
-            description={copy.successDescription}
-            onClose={ignorePress}
-            title={copy.successTitle}
-            variant="success"
-          />
-        </SampleFrame>
-
-        <SampleFrame caption={copy.imageCaption}>
-          <ImageToastPlate />
-        </SampleFrame>
-      </View>
-    </ToastProvider>
+    <SampleBoard>
+      <SampleGroup note={copy.looksNote} title={copy.looksTitle}>
+        {TOAST_SAMPLES.map(showToastSample)}
+      </SampleGroup>
+    </SampleBoard>
   )
 }
 
 const looks = StyleSheet.create({
-  host: {
+  fill: {
     alignSelf: 'stretch',
-    minHeight: hostMinHeight,
     width: '100%',
-  },
-  stack: {
-    alignSelf: 'stretch',
-    maxWidth: theme.dialogMaxWidth,
-    gap: theme.dialogGap,
-  },
-  sample: {
-    alignSelf: 'stretch',
-    gap: theme.captionGap,
-  },
-  caption: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
   },
   withIcon: {
     flexDirection: 'row',
@@ -203,8 +221,8 @@ const looks = StyleSheet.create({
     fontSize: theme.labelSize,
   },
   thumbnail: {
-    width: sampleImageSide,
-    height: sampleImageSide,
+    width: SAMPLE_IMAGE_SIDE,
+    height: SAMPLE_IMAGE_SIDE,
     overflow: 'hidden',
     borderRadius: theme.radiusMedium,
     backgroundColor: theme.secondary,

@@ -1,12 +1,9 @@
 import {
   ActivityGauge,
-  type ActivityGaugeRing,
   type ActivityGaugeSize,
 } from 'base-native/activity-gauge'
-import { theme } from 'base-native/theme'
-import { StyleSheet, Text, View } from 'react-native'
-
 import copy from '@/copy/activity-gauge.json'
+import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
 const walkMinutes = 186
 const walkMaximum = 240
@@ -15,57 +12,50 @@ const rideMaximum = 60
 const swimMinutes = 20
 const swimMaximum = 40
 
-const sampleRings: readonly ActivityGaugeRing[] = [
+const gaugeRings = [
   { amount: walkMinutes, label: copy.walkLabel, maximum: walkMaximum },
   { amount: rideMinutes, label: copy.rideLabel, maximum: rideMaximum },
   { amount: swimMinutes, label: copy.swimLabel, maximum: swimMaximum },
 ]
 
-const looks = StyleSheet.create({
-  stack: {
-    alignItems: 'flex-start',
-    gap: theme.dialogGap,
-  },
-  sample: {
-    alignItems: 'flex-start',
-    gap: theme.captionGap,
-  },
-  caption: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-  },
-})
-
-interface ActivityGaugeSample {
-  caption: string
+interface GaugeSample {
+  name: string
+  api: string
   size: ActivityGaugeSize
 }
 
-const activityGaugeSamples: readonly ActivityGaugeSample[] = [
-  { caption: copy.extraSmall, size: 'extraSmall' },
-  { caption: copy.small, size: 'small' },
-  { caption: copy.medium, size: 'medium' },
-  { caption: copy.large, size: 'large' },
+const GAUGE_SAMPLES: readonly GaugeSample[] = [
+  { name: copy.extraSmall, api: copy.extraSmallApi, size: 'extraSmall' },
+  { name: copy.small, api: copy.smallApi, size: 'small' },
+  { name: copy.medium, api: copy.mediumApi, size: 'medium' },
+  { name: copy.large, api: copy.largeApi, size: 'large' },
 ]
 
-function showActivityGaugeSample(sample: ActivityGaugeSample) {
+function showGaugeSample(sample: GaugeSample) {
   return (
-    <View key={sample.size} style={looks.sample}>
-      <Text style={looks.caption}>{sample.caption}</Text>
+    <SampleCase
+      key={sample.size}
+      api={sample.api}
+      name={sample.name}
+      span="half"
+    >
       <ActivityGauge
-        rings={sampleRings}
+        entrance="none"
+        rings={gaugeRings}
         size={sample.size}
         subtitle={copy.centerSubtitle}
         title={copy.centerTitle}
       />
-    </View>
+    </SampleCase>
   )
 }
 
 export function ActivityGaugePreview() {
   return (
-    <View style={looks.stack}>
-      {activityGaugeSamples.map(showActivityGaugeSample)}
-    </View>
+    <SampleBoard>
+      <SampleGroup note={copy.sizesNote} title={copy.sizesTitle}>
+        {GAUGE_SAMPLES.map(showGaugeSample)}
+      </SampleGroup>
+    </SampleBoard>
   )
 }
