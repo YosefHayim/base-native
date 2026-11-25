@@ -1,6 +1,6 @@
 {
   "name": "base-native",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Styled React Native controls you copy into the app, written with StyleSheet and Animated.",
   "keywords": [
     "react-native",
