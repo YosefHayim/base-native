@@ -15,8 +15,15 @@ type Story = StoryObj<typeof meta>
 type PlayStep = Parameters<NonNullable<Story['play']>>[0]
 
 async function typeTheFirstDigit({ canvas, userEvent }: PlayStep) {
-  const field = canvas.getByRole('textbox')
+  const fields = canvas.getAllByRole('textbox')
+  const field = fields[0]
   const typedDigit = '4'
+
+  const isFieldMissing = field == null
+
+  if (isFieldMissing) {
+    throw new Error('The code field is missing')
+  }
 
   await userEvent.click(field)
   await userEvent.type(field, typedDigit)

@@ -1,5 +1,6 @@
 import { createContext, type ReactNode, useContext, useState } from 'react'
 import {
+  type AccessibilityState,
   type StyleProp,
   StyleSheet,
   Text,
@@ -11,10 +12,23 @@ import {
 import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
+// React Native's TextInput types omit aria-required. Web still reads it.
+declare module 'react-native' {
+  interface TextInputProps {
+    'aria-required'?: boolean
+  }
+}
+
 interface CodeFieldShared {
   code: string
   isFocused: boolean
   maxLength: number
+  isInvalid: boolean
+  isSuccess: boolean
+}
+
+type FieldAccess = AccessibilityState & {
+  required: boolean
 }
 
 interface CaretSlotCheck {
@@ -29,9 +43,18 @@ interface InputOTPProps {
   value?: string
   onChange?: (typed: string) => void
   disabled?: boolean
+  invalid?: boolean
+  success?: boolean
+  required?: boolean
   children: ReactNode
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
+}
+
+interface SlotBorderCheck {
+  isCaretSlot: boolean
+  isInvalid: boolean
+  isSuccess: boolean
 }
 
 interface InputOTPGroupProps {
@@ -61,6 +84,9 @@ export function InputOTP({
   value: passedCode,
   onChange,
   disabled = false,
+  invalid = false,
+  success = false,
+  required = false,
   children,
   style,
   entrance = 'rise',
@@ -70,8 +96,12 @@ export function InputOTP({
 
   const shownCode = passedCode ?? keptCode
   const isFieldDisabled = disabled
+  const isFieldInvalid = invalid
+  const isFieldSuccess = success
+  const isFieldRequired = required
   const isEditable = isFieldDisabled == false
   const disabledLook = pickDisabledLook(isFieldDisabled)
+  const fieldAccess = readFieldAccess(isFieldDisabled, isFieldRequired)
 
   function handleFocusEvent() {
     setIsFocused(true)
@@ -103,6 +133,8 @@ export function InputOTP({
     code: shownCode,
     isFocused,
     maxLength,
+    isInvalid: isFieldInvalid,
+    isSuccess: isFieldSuccess,
   }
   const fieldStyle = [looks.field, disabledLook, style]
 
@@ -111,13 +143,13 @@ export function InputOTP({
       <sharedCodeField.Provider value={shared}>
         <View style={fieldStyle}>
           <TextInput
-            accessibilityState={{ disabled: isFieldDisabled }}
+            accessibilityState={fieldAccess}
+            aria-required={isFieldRequired}
             autoCapitalize="none"
             autoComplete="one-time-code"
             autoCorrect={false}
             caretHidden={true}
             editable={isEditable}
-            keyboardType="number-pad"
             maxLength={maxLength}
             selectionColor={theme.transparent}
             spellCheck={false}
@@ -178,7 +210,11 @@ export function InputOTPSlot({ index, style }: InputOTPSlotProps) {
     isFocused: shared.isFocused,
     maxLength: shared.maxLength,
   })
-  const borderLook = pickSlotBorder(isCaretSlot)
+  const borderLook = pickSlotBorder({
+    isCaretSlot,
+    isInvalid: shared.isInvalid,
+    isSuccess: shared.isSuccess,
+  })
 
   return (
     <View style={[looks.slot, borderLook, style]}>
@@ -197,6 +233,7 @@ const caretHeight = 16
 const separatorWidth = 16
 const separatorHeight = 1
 const slotBorderWidth = 1
+const successBorderColor = '#16a34a'
 const SLOT_RING_OFFSET = 0
 
 const looks = StyleSheet.create({
@@ -253,6 +290,12 @@ const looks = StyleSheet.create({
         color: theme.focusRing,
       },
     ],
+  },
+  slotInvalid: {
+    borderColor: theme.destructive,
+  },
+  slotSuccess: {
+    borderColor: successBorderColor,
   },
   character: {
     color: theme.foreground,
@@ -331,14 +374,36 @@ function pickDisabledLook(isDisabled: boolean) {
   return null
 }
 
-function pickSlotBorder(isCaretSlot: boolean) {
-  const isActive = isCaretSlot
+function pickSlotBorder(check: SlotBorderCheck) {
+  const isInvalidBorder = check.isInvalid
+
+  if (isInvalidBorder) {
+    return looks.slotInvalid
+  }
+
+  const isSuccessBorder = check.isSuccess
+
+  if (isSuccessBorder) {
+    return looks.slotSuccess
+  }
+
+  const isActive = check.isCaretSlot
 
   if (isActive) {
     return looks.slotActive
   }
 
   return null
+}
+
+function readFieldAccess(
+  isDisabled: boolean,
+  isRequired: boolean,
+): FieldAccess {
+  return {
+    disabled: isDisabled,
+    required: isRequired,
+  }
 }
 
 function throwMissingCodeField(): never {
