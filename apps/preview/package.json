@@ -2,6 +2,25 @@
   "name": "preview",
   "version": "0.0.0",
   "private": true,
+  "description": "Local gallery and Storybook for the base-native controls.",
+  "keywords": [
+    "react-native",
+    "expo",
+    "ui-components",
+    "typescript",
+    "stylesheet",
+    "react"
+  ],
+  "homepage": "https://github.com/YosefHayim/base-native",
+  "bugs": {
+    "url": "https://github.com/YosefHayim/base-native/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/YosefHayim/base-native.git"
+  },
+  "license": "MIT",
+  "author": "YosefHayim",
   "main": "expo-router/entry",
   "scripts": {
     "dev": "expo start --host localhost --port 8090",
