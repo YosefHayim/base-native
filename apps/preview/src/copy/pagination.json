@@ -1,8 +1,8 @@
 {
   "title": "Pagination",
   "description": "Move through a long list with page numbers, a short page line, or dots.",
-  "previous": "‹ Previous",
-  "next": "Next ›",
+  "previous": "Previous",
+  "next": "Next",
   "pageOne": "1",
   "pageTwo": "2",
   "pageThree": "3",
@@ -15,9 +15,9 @@
   "thirdPageCaption": "Reading page 3",
   "fourthPageCaption": "Reading page 4",
   "kindsTitle": "Kinds",
-  "kindsNote": "Numbered pages keep a break. Dots call onPickPage.",
+  "kindsNote": "Numbered pages keep a break. Numbered pages and dots call onPickPage.",
   "numberedName": "Numbered",
-  "numberedApi": "PaginationNumbered\nshowsBreak",
+  "numberedApi": "PaginationNumbered\nshowsBreak\nonPickPage",
   "dotsName": "Dots",
   "dotsApi": "PaginationDots\nonPickPage",
   "installCommand": "npx base-native add pagination",
@@ -153,6 +153,11 @@
       "name": "PaginationNumbered nextLabel",
       "kind": "string",
       "notes": "Required."
+    },
+    {
+      "name": "PaginationNumbered onPickPage",
+      "kind": "(pageLabel: string) => void",
+      "notes": "Called when it is used."
     },
     {
       "name": "PaginationNumbered pageLabels",

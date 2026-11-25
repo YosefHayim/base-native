@@ -150,18 +150,33 @@ async function turnToTheNextPage({ canvas, userEvent }: PlayStep) {
   await expect(isOutlined).toBe(true)
 }
 
-function PageDefaultStory() {
+interface NumberedStoryProps {
+  isFramed: boolean
+}
+
+function NumberedStory({ isFramed }: NumberedStoryProps) {
+  const [currentPage, setCurrentPage] = useState(copy.pageOne)
+
+  function handlePagePress(pageLabel: string) {
+    setCurrentPage(pageLabel)
+  }
+
   return (
     <PaginationNumbered
-      currentLabel={copy.pageOne}
-      isFramed={false}
+      currentLabel={currentPage}
+      isFramed={isFramed}
       nextLabel={copy.next}
+      onPickPage={handlePagePress}
       pageLabels={numberedPageLabels}
       previousLabel={copy.previous}
       showsBreak={true}
       style={looks.frame}
     />
   )
+}
+
+function PageDefaultStory() {
+  return <NumberedStory isFramed={false} />
 }
 
 function PageMinimalCenterStory() {
@@ -178,17 +193,7 @@ function PageMinimalCenterStory() {
 }
 
 function CardDefaultStory() {
-  return (
-    <PaginationNumbered
-      currentLabel={copy.pageOne}
-      isFramed={true}
-      nextLabel={copy.next}
-      pageLabels={numberedPageLabels}
-      previousLabel={copy.previous}
-      showsBreak={true}
-      style={looks.frame}
-    />
-  )
+  return <NumberedStory isFramed={true} />
 }
 
 function CardMinimal({ align }: AlignedProps) {
