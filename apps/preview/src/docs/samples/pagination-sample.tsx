@@ -23,7 +23,17 @@ export function PaginationSample() {
   )
 }
 
-const paginationSampleWidth = theme.dialogMaxWidth
+const pageCellCount = 5
+const pageGapCount = 4
+const sideGapCount = 2
+const letterWidth = 8
+const paginationSampleWidth =
+  copy.previous.length * letterWidth +
+  copy.next.length * letterWidth +
+  theme.buttonPaddingHorizontal * sideGapCount * 2 +
+  theme.controlHeight * pageCellCount +
+  theme.actionGap * pageGapCount +
+  theme.dialogGap * sideGapCount
 const paginationSampleHeight = theme.controlHeight
 
 const numberedPageLabels: readonly string[] = [
