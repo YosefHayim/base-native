@@ -10,7 +10,6 @@ import Svg, {
 
 import { Button } from './button'
 import { Entrance, type EntrancePreset } from './entrance'
-import { canDropStop } from './gradient-picker-logic'
 import { theme } from './theme'
 
 type GradientKind = 'linear' | 'radial'
@@ -414,3 +413,15 @@ const FULL_STRETCH = '100%'
 const SWATCH_SIDE = 20
 
 let nextStopNumber = 0
+
+export function canDropStop(stopCount: number): boolean {
+  const minimumStopCount = 2
+
+  const isAtMinimum = stopCount <= minimumStopCount
+
+  if (isAtMinimum) {
+    return false
+  }
+
+  return true
+}

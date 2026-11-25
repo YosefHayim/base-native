@@ -1,10 +1,6 @@
 import { describe, expect, test } from 'vitest'
 
-import {
-  type ColorChannels,
-  formatColor,
-  readRgbFromHsl,
-} from './color-picker-logic'
+import { type ColorChannels, formatColor, readRgbFromHsl } from './color-picker'
 
 function opaqueSample(): ColorChannels {
   return {

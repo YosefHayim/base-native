@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 
-import { readQrModules } from './qr-code-logic'
+import { readQrModules } from './qr-code'
 
 function returnsAVersionOneSymbol() {
   const modules = readQrModules('HELLO')

@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 
-import { readRadarPoint } from './radar-chart-logic'
+import { readRadarPoint } from './radar-chart'
 
 function staysOnTheUpSpokeWhenThePortionIsFull() {
   const center = 40

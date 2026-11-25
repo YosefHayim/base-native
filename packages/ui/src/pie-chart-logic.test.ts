@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 
-import { readSliceAngles } from './pie-chart-logic'
+import { readSliceAngles } from './pie-chart'
 
 function splitsOneOneTwoFromTheTop() {
   const amounts = [1, 1, 2]
