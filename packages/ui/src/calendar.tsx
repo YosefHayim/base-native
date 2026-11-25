@@ -10,6 +10,7 @@ import {
 } from 'react-native'
 
 import { Entrance, type EntrancePreset } from './entrance'
+import { ChevronDownMark, ChevronLeftMark, ChevronRightMark } from './marks'
 import { theme } from './theme'
 
 interface CalendarSpan {
@@ -68,6 +69,7 @@ interface OrderedSpan {
 
 type CalendarCaptionLayout = 'label' | 'dropdown'
 type CalendarButtonVariant = 'ghost' | 'default'
+type CalendarNavDirection = 'previous' | 'next'
 type DayFace = 'selected' | 'quiet' | 'plain'
 type DayInk = 'selected' | 'outside' | 'plain'
 
@@ -96,7 +98,7 @@ type WeekdayId =
 
 interface CalendarNavButtonProps {
   accessibilityLabel: string
-  label: string
+  direction: CalendarNavDirection
   onPress: () => void
   variant: CalendarButtonVariant
 }
@@ -187,12 +189,13 @@ type CalendarProps = CalendarSingleProps | CalendarRangeProps
 
 function CalendarNavButton({
   accessibilityLabel,
-  label,
+  direction,
   onPress,
   variant,
 }: CalendarNavButtonProps) {
   const plate = pickNavPlate(variant)
-  const ink = pickNavInk(variant)
+  const navColor = pickNavColor(variant)
+  const mark = pickNavMark(direction, navColor)
 
   return (
     <Pressable
@@ -201,7 +204,7 @@ function CalendarNavButton({
       onPress={onPress}
       style={[looks.navButton, plate]}
     >
-      <Text style={[looks.navLabel, ink]}>{label}</Text>
+      {mark}
     </Pressable>
   )
 }
@@ -241,14 +244,12 @@ function CalendarCaptionLabel({
   const isDropdown = captionLayout == 'dropdown'
 
   if (isDropdown) {
-    const dropdownMark = '▾'
-
     return (
       <View style={looks.dropdownCaption}>
         <Text numberOfLines={1} style={looks.captionLabel}>
           {caption}
         </Text>
-        <Text style={looks.chevron}>{dropdownMark}</Text>
+        <ChevronDownMark color={theme.mutedForeground} />
       </View>
     )
   }
@@ -267,9 +268,6 @@ function CalendarCaption({
   onNextPress,
   onPreviousPress,
 }: CalendarCaptionProps) {
-  const previousMark = '‹'
-  const nextMark = '›'
-
   return (
     <View style={looks.captionFrame}>
       <CalendarCaptionLabel caption={caption} captionLayout={captionLayout} />
@@ -277,13 +275,13 @@ function CalendarCaption({
       <View style={looks.navRow}>
         <CalendarNavButton
           accessibilityLabel="Previous month"
-          label={previousMark}
+          direction="previous"
           onPress={onPreviousPress}
           variant={buttonVariant}
         />
         <CalendarNavButton
           accessibilityLabel="Next month"
-          label={nextMark}
+          direction="next"
           onPress={onNextPress}
           variant={buttonVariant}
         />
@@ -672,9 +670,6 @@ const looks = StyleSheet.create({
   ghostLabel: {
     color: theme.foreground,
   },
-  defaultLabel: {
-    color: theme.primaryForeground,
-  },
   captionLabel: {
     color: theme.foreground,
     fontSize: theme.labelSize,
@@ -689,10 +684,6 @@ const looks = StyleSheet.create({
     gap: theme.captionGap,
     height: theme.controlHeightSmall,
     paddingHorizontal: theme.buttonPaddingExtraSmall,
-  },
-  chevron: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
   },
   grid: {
     gap: theme.actionGap,
@@ -1154,13 +1145,26 @@ function pickNavPlate(variant: CalendarButtonVariant): ViewStyle {
   }
 }
 
-function pickNavInk(variant: CalendarButtonVariant): TextStyle {
+function pickNavColor(variant: CalendarButtonVariant): string {
   switch (variant) {
     case 'ghost':
-      return looks.ghostLabel
+      return theme.foreground
 
     case 'default':
-      return looks.defaultLabel
+      return theme.primaryForeground
+  }
+}
+
+function pickNavMark(
+  direction: CalendarNavDirection,
+  color: string,
+): ReactElement {
+  switch (direction) {
+    case 'previous':
+      return <ChevronLeftMark color={color} />
+
+    case 'next':
+      return <ChevronRightMark color={color} />
   }
 }
 
