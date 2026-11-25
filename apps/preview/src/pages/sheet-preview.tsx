@@ -84,16 +84,26 @@ function AppliedNote({ note }: AppliedNoteProps) {
 
 export function SheetPreview() {
   const [appliedNote, setAppliedNote] = useState<string | null>(null)
+  const [isOpen, setIsOpen] = useState(false)
+
+  function handleOpenChange(nextOpen: boolean) {
+    setIsOpen(nextOpen)
+  }
 
   function handleApplyPress() {
     setAppliedNote(copy.filtersApplied)
+    setIsOpen(false)
   }
 
   return (
     <SampleBoard>
       <SampleGroup note={copy.panelNote} title={copy.panelTitle}>
         <SampleCase api={copy.filtersApi} name={copy.filtersName} span="third">
-          <Sheet entrance={NO_ENTRANCE}>
+          <Sheet
+            entrance={NO_ENTRANCE}
+            onOpenChange={handleOpenChange}
+            open={isOpen}
+          >
             <SheetTrigger style={looks.trigger}>
               <Text style={looks.triggerLabel}>{copy.trigger}</Text>
             </SheetTrigger>
