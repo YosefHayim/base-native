@@ -1,6 +1,6 @@
 import { RadarChart, type RadarScore } from 'base-native/radar-chart'
-
 import copy from '@/copy/radar-chart.json'
+import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
 const clarityPortion = 0.92
 const pacePortion = 0.64
@@ -17,5 +17,13 @@ const sampleScores: readonly RadarScore[] = [
 ]
 
 export function RadarChartPreview() {
-  return <RadarChart scores={sampleScores} />
+  return (
+    <SampleBoard>
+      <SampleGroup note={copy.casesNote} title={copy.casesTitle}>
+        <SampleCase api={copy.scoresApi} name={copy.scoresName} span="half">
+          <RadarChart entrance="none" scores={sampleScores} />
+        </SampleCase>
+      </SampleGroup>
+    </SampleBoard>
+  )
 }

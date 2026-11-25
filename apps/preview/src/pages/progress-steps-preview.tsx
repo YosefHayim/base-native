@@ -3,59 +3,62 @@ import {
   ProgressSteps,
   type ProgressStepsLayout,
 } from 'base-native/progress-steps'
-import { theme } from 'base-native/theme'
-import { StyleSheet, Text, View } from 'react-native'
-
 import copy from '@/copy/progress-steps.json'
+import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
 const sampleSteps: readonly ProgressStep[] = copy.steps
 
-const looks = StyleSheet.create({
-  stack: {
-    alignItems: 'flex-start',
-    gap: theme.dialogGap,
-  },
-  sample: {
-    alignItems: 'flex-start',
-    gap: theme.captionGap,
-  },
-  caption: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-  },
-})
-
 interface ProgressStepsSample {
-  caption: string
+  api: string
   layout: ProgressStepsLayout
+  name: string
 }
 
-const progressStepsSamples: readonly ProgressStepsSample[] = [
-  { caption: copy.horizontal, layout: 'horizontal' },
-  { caption: copy.horizontalIcons, layout: 'horizontalIcons' },
-  { caption: copy.vertical, layout: 'vertical' },
-  { caption: copy.verticalMinimal, layout: 'verticalMinimal' },
+const PROGRESS_STEPS_SAMPLES: readonly ProgressStepsSample[] = [
+  {
+    api: copy.horizontalApi,
+    layout: 'horizontal',
+    name: copy.horizontal,
+  },
+  {
+    api: copy.horizontalIconsApi,
+    layout: 'horizontalIcons',
+    name: copy.horizontalIcons,
+  },
+  { api: copy.verticalApi, layout: 'vertical', name: copy.vertical },
+  {
+    api: copy.verticalMinimalApi,
+    layout: 'verticalMinimal',
+    name: copy.verticalMinimal,
+  },
 ]
 
 function showProgressStepsSample(sample: ProgressStepsSample) {
   return (
-    <View key={sample.layout} style={looks.sample}>
-      <Text style={looks.caption}>{sample.caption}</Text>
+    <SampleCase
+      key={sample.layout}
+      api={sample.api}
+      name={sample.name}
+      span="full"
+    >
       <ProgressSteps
         completeMark={copy.completeMark}
         currentLead={copy.currentLead}
+        entrance="none"
         layout={sample.layout}
         startingId={copy.startingId}
         steps={sampleSteps}
       />
-    </View>
+    </SampleCase>
   )
 }
 
 export function ProgressStepsPreview() {
   return (
-    <View style={looks.stack}>
-      {progressStepsSamples.map(showProgressStepsSample)}
-    </View>
+    <SampleBoard>
+      <SampleGroup note={copy.casesNote} title={copy.casesTitle}>
+        {PROGRESS_STEPS_SAMPLES.map(showProgressStepsSample)}
+      </SampleGroup>
+    </SampleBoard>
   )
 }

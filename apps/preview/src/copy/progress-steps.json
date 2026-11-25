@@ -8,6 +8,12 @@
   "horizontalIcons": "With a mark",
   "vertical": "With a note",
   "verticalMinimal": "Titles only",
+  "casesTitle": "Cases",
+  "casesNote": "layout is a row, a row with marks, a column with notes, or titles only.",
+  "horizontalApi": "layout=\"horizontal\"",
+  "horizontalIconsApi": "layout=\"horizontalIcons\"",
+  "verticalApi": "layout=\"vertical\"",
+  "verticalMinimalApi": "layout=\"verticalMinimal\"",
   "steps": [
     {
       "id": "draft",

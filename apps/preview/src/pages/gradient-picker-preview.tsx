@@ -1,7 +1,15 @@
 import { GradientPicker } from 'base-native/gradient-picker'
-
 import copy from '@/copy/gradient-picker.json'
+import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
 export function GradientPickerPreview() {
-  return <GradientPicker copy={copy} startingKind="linear" />
+  return (
+    <SampleBoard>
+      <SampleGroup note={copy.casesNote} title={copy.casesTitle}>
+        <SampleCase api={copy.linearApi} name={copy.linear} span="half">
+          <GradientPicker copy={copy} entrance="none" startingKind="linear" />
+        </SampleCase>
+      </SampleGroup>
+    </SampleBoard>
+  )
 }
