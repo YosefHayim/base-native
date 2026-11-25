@@ -182,6 +182,7 @@ const looks = StyleSheet.create({
   wide: {
     alignSelf: 'stretch',
     width: '100%',
+    marginTop: 'auto',
     borderTopWidth: 1,
     borderTopColor: theme.border,
     paddingHorizontal: 48,
@@ -191,6 +192,7 @@ const looks = StyleSheet.create({
   narrow: {
     alignSelf: 'stretch',
     width: '100%',
+    marginTop: 'auto',
     borderTopWidth: 1,
     borderTopColor: theme.border,
     paddingHorizontal: 20,

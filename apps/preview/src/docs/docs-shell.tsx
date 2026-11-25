@@ -203,6 +203,7 @@ const looks = StyleSheet.create({
   },
   pageColumn: {
     width: '100%',
+    flexGrow: 1,
   },
   pagePadding: {
     width: '100%',
