@@ -3,25 +3,24 @@ import { Tag } from 'base-native/tag'
 import { TextField } from 'base-native/text-field'
 import { useState } from 'react'
 import { StyleSheet, View } from 'react-native'
-
 import copy from '@/copy/filter-bar.json'
-
-const searchWidth = 220
+import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
 export function FilterSearchField() {
-  const [typedText, setTypedText] = useState('')
+  const [searchWords, setSearchWords] = useState('')
 
-  function handleType(nextTypedText: string) {
-    setTypedText(nextTypedText)
+  function handleSearchType(nextWords: string) {
+    setSearchWords(nextWords)
   }
 
   return (
     <View style={looks.search}>
       <TextField
+        entrance="none"
         label={copy.searchLabel}
-        onType={handleType}
+        onType={handleSearchType}
         placeholder={copy.searchPlaceholder}
-        typedText={typedText}
+        typedText={searchWords}
       />
     </View>
   )
@@ -29,19 +28,33 @@ export function FilterSearchField() {
 
 export function FilterBarPreview() {
   return (
-    <FilterBar.Root>
-      <FilterBar.Content>
-        <FilterSearchField />
-      </FilterBar.Content>
+    <SampleBoard>
+      <SampleGroup note={copy.searchNote} title={copy.searchTitle}>
+        <SampleCase api={copy.searchApi} name={copy.searchName} span="half">
+          <View style={looks.fill}>
+            <FilterBar.Root entrance="none">
+              <FilterBar.Content>
+                <FilterSearchField />
+              </FilterBar.Content>
 
-      <FilterBar.Actions>
-        <Tag label={copy.chipOpen} />
-      </FilterBar.Actions>
-    </FilterBar.Root>
+              <FilterBar.Actions>
+                <Tag entrance="none" label={copy.chipOpen} />
+              </FilterBar.Actions>
+            </FilterBar.Root>
+          </View>
+        </SampleCase>
+      </SampleGroup>
+    </SampleBoard>
   )
 }
 
+const searchWidth = 220
+
 const looks = StyleSheet.create({
+  fill: {
+    alignSelf: 'stretch',
+    width: '100%',
+  },
   search: {
     minWidth: searchWidth,
   },

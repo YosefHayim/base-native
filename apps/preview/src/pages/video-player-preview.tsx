@@ -1,58 +1,54 @@
-import { theme } from 'base-native/theme'
 import { VideoPlayer } from 'base-native/video-player'
-import { StyleSheet, Text, View } from 'react-native'
-
+import { StyleSheet, View } from 'react-native'
 import copy from '@/copy/video-player.json'
+import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
-const playerSamples = [
-  { caption: copy.small, size: 'sm' },
-  { caption: copy.medium, size: 'md' },
-  { caption: copy.large, size: 'lg' },
-] as const
-
-function PlayerSample({
-  caption,
-  size,
-}: {
-  caption: string
-  size: (typeof playerSamples)[number]['size']
-}) {
-  return (
-    <View style={looks.cell}>
-      <Text style={looks.caption}>{caption}</Text>
-      <VideoPlayer
-        showThumbnailOverlay
-        size={size}
-        thumbnailUrl={copy.thumbnailUrl}
-        videoUrl={copy.sampleUrl}
-      />
-    </View>
-  )
+interface PlayerSample {
+  name: string
+  api: string
+  size: 'sm' | 'md' | 'lg'
 }
 
-function showPlayerSample(sample: (typeof playerSamples)[number]) {
+const PLAYER_SAMPLES: readonly PlayerSample[] = [
+  { name: copy.small, api: copy.smallApi, size: 'sm' },
+  { name: copy.medium, api: copy.mediumApi, size: 'md' },
+  { name: copy.large, api: copy.largeApi, size: 'lg' },
+]
+
+function showPlayerSample(sample: PlayerSample) {
   return (
-    <PlayerSample
+    <SampleCase
       key={sample.size}
-      caption={sample.caption}
-      size={sample.size}
-    />
+      api={sample.api}
+      name={sample.name}
+      span="half"
+    >
+      <View style={looks.player}>
+        <VideoPlayer
+          entrance="none"
+          showThumbnailOverlay
+          size={sample.size}
+          thumbnailUrl={copy.thumbnailUrl}
+          videoUrl={copy.sampleUrl}
+        />
+      </View>
+    </SampleCase>
   )
 }
 
 export function VideoPlayerPreview() {
-  return <View style={looks.stack}>{playerSamples.map(showPlayerSample)}</View>
+  return (
+    <SampleBoard>
+      <SampleGroup note={copy.sizesNote} title={copy.sizesTitle}>
+        {PLAYER_SAMPLES.map(showPlayerSample)}
+      </SampleGroup>
+    </SampleBoard>
+  )
 }
 
 const looks = StyleSheet.create({
-  stack: {
-    gap: theme.dialogGap,
-  },
-  cell: {
-    gap: theme.captionGap,
-  },
-  caption: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
+  player: {
+    alignSelf: 'stretch',
+    width: '100%',
   },
 })

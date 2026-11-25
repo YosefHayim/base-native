@@ -1,8 +1,7 @@
 import { CardHeader } from 'base-native/card-header'
-import { theme } from 'base-native/theme'
 import { StyleSheet, View } from 'react-native'
-
 import copy from '@/copy/card-header.json'
+import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
 const menuActions = [
   { id: 'share', label: copy.share },
@@ -18,37 +17,59 @@ const studyPicture = {
 
 interface HeaderSample {
   id: string
+  name: string
+  api: string
   picture: typeof studyPicture | null
 }
 
-const headerSamples: readonly HeaderSample[] = [
-  { id: 'badge', picture: null },
-  { id: 'avatar', picture: studyPicture },
+const HEADER_SAMPLES: readonly HeaderSample[] = [
+  {
+    id: 'plain',
+    name: copy.plainName,
+    api: copy.plainApi,
+    picture: null,
+  },
+  {
+    id: 'picture',
+    name: copy.pictureName,
+    api: copy.pictureApi,
+    picture: studyPicture,
+  },
 ]
 
 function showHeaderSample(sample: HeaderSample) {
   return (
-    <CardHeader
-      key={sample.id}
-      badgeLabel={copy.badge}
-      menuActions={menuActions}
-      overflowLabel={copy.overflow}
-      picture={sample.picture}
-      primaryLabel={copy.primary}
-      secondaryLabel={copy.secondary}
-      supporting={copy.supporting}
-      title={copy.cardTitle}
-    />
+    <SampleCase key={sample.id} api={sample.api} name={sample.name} span="half">
+      <View style={looks.fill}>
+        <CardHeader
+          badgeLabel={copy.badge}
+          entrance="none"
+          menuActions={menuActions}
+          overflowLabel={copy.overflow}
+          picture={sample.picture}
+          primaryLabel={copy.primary}
+          secondaryLabel={copy.secondary}
+          supporting={copy.supporting}
+          title={copy.cardTitle}
+        />
+      </View>
+    </SampleCase>
   )
 }
 
 export function CardHeaderPreview() {
-  return <View style={looks.stack}>{headerSamples.map(showHeaderSample)}</View>
+  return (
+    <SampleBoard>
+      <SampleGroup note={copy.layoutsNote} title={copy.layoutsTitle}>
+        {HEADER_SAMPLES.map(showHeaderSample)}
+      </SampleGroup>
+    </SampleBoard>
+  )
 }
 
 const looks = StyleSheet.create({
-  stack: {
+  fill: {
     alignSelf: 'stretch',
-    gap: theme.dialogGap,
+    width: '100%',
   },
 })
