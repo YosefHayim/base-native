@@ -19,7 +19,7 @@ import {
 
 import { CheckMark } from './check-mark'
 import { Entrance, type EntrancePreset } from './entrance'
-import { CloseMark } from './marks'
+import { CloseMark, InfoMark, WarningMark } from './marks'
 import { theme } from './theme'
 
 export type ToastVariant =
@@ -315,24 +315,9 @@ export function ToastIcon() {
   const share = useToastPart()
   const chosenLook = pickToastLook(share.variant)
   const plateLook = [looks.iconPlate, chosenLook.plate]
-  const isSuccess = share.variant == 'success'
+  const icon = pickToastIcon(share.variant)
 
-  if (isSuccess) {
-    return (
-      <View style={plateLook}>
-        <CheckMark />
-      </View>
-    )
-  }
-
-  const mark = pickToastMark(share.variant)
-  const markLook = [looks.iconMark, chosenLook.title]
-
-  return (
-    <View style={plateLook}>
-      <Text style={markLook}>{mark}</Text>
-    </View>
-  )
+  return <View style={plateLook}>{icon}</View>
 }
 
 export function Toast({
@@ -572,10 +557,6 @@ const looks = StyleSheet.create({
     borderRadius: theme.radiusMedium,
     backgroundColor: theme.card,
   },
-  iconMark: {
-    fontSize: theme.labelSize,
-    fontWeight: '500',
-  },
   progressBlock: {
     alignSelf: 'stretch',
     gap: theme.captionGap,
@@ -731,25 +712,25 @@ function pickToastLook(variant: ToastVariant): ToastLook {
   }
 }
 
-function pickToastMark(variant: ToastVariant): string {
+function pickToastIcon(variant: ToastVariant): ReactNode {
   switch (variant) {
     case 'default':
-      return 'i'
+      return <InfoMark color={theme.foreground} />
 
     case 'gray':
-      return 'i'
+      return <InfoMark color={theme.mutedForeground} />
 
     case 'brand':
-      return 'i'
+      return <InfoMark color={theme.primary} />
 
     case 'destructive':
-      return '!'
+      return <WarningMark color={theme.destructive} />
 
     case 'warning':
-      return '!'
+      return <WarningMark color={theme.foreground} />
 
     case 'success':
-      return '✓'
+      return <CheckMark />
   }
 }
 
