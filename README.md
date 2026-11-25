@@ -1,48 +1,80 @@
 # base-native
 
-Local only. There is no GitHub repo and no npm package yet.
+Styled [React Native](https://reactnative.dev/) controls you keep in your app. One file per control, written with `StyleSheet` and `Animated`.
 
-The controls live in `packages/ui`. The gallery lives in `apps/preview`.
+Docs: https://yosefhayim.github.io/base-native
+
+## Why
+
+I could not find a React Native kit whose peers were **only [React](https://react.dev/) and React Native**. The ones I found were a Material theme, Tailwind classes, or a style compiler.
+
+base-native is the plain version of that kit. Each control is source you can read. The parts, variants, and sizes follow the [shadcn/ui](https://ui.shadcn.com) set, drawn with [`StyleSheet`](https://reactnative.dev/docs/stylesheet) and [`Animated`](https://reactnative.dev/docs/animated).
+
+Flags, icons, charts, and QR codes are paths, so those files use [react-native-svg](https://github.com/software-mansion/react-native-svg). Button, text field, switch, and dialog do not.
+
+## Quick start
+
+Needs [Node.js](https://nodejs.org/), [pnpm](https://pnpm.io/) 10, React 19.3.0, and React Native 0.88.1.
+
+The package is **not on npm**. Clone the repo and open the gallery.
 
 ```bash
+git clone https://github.com/YosefHayim/base-native.git
+cd base-native
 pnpm install
-pnpm dev
+pnpm --filter preview dev:web
 ```
 
-The gallery serves on http://127.0.0.1:8090.
+Open http://127.0.0.1:8090. You get the component list, and a page for each control.
 
-Sidebar groups match the shadcn docs shape: Sections, then Components. On the web, the bordered frame is an iframe of `/preview/button` (and the other preview routes). On a phone, that same frame renders the native control.
+## Usage
 
-The benchmark page times `requestAnimationFrame` gaps on the JavaScript thread of this machine. It does not time the GPU, the UI thread, or a phone.
+Copy a control into the app:
 
-## Checks
+```bash
+npx base-native add button
+```
 
-Biome formats. ESLint uses the Expo flat config, plus the React Native StyleSheet rules `no-unused-styles`, `no-inline-styles`, `no-color-literals`, `no-raw-text`, `no-single-element-style-arrays`, and `split-platform-components`. Prettier is not installed. Playwright is not installed.
+That writes the control, and the files it imports, into `components/ui/`. Until the package is on npm, run this from a project that already depends on this repo.
+
+Or import it:
+
+```tsx
+import { Button } from 'base-native/button'
+
+function SaveButton() {
+  return <Button label="Save" />
+}
+```
+
+That draws a primary button. `variant` is `primary`, `destructive`, `outline`, `secondary`, `ghost`, or `link`. `size` is `medium`, `extraSmall`, `small`, `large`, or an icon size.
+
+A text field takes `label`, `typedText`, `placeholder`, and `onType`. A switch takes `isOn` and `onToggle`. A dialog takes `isOpen`, `onOpenChange`, `title`, and `message`. There is no `className` and no `asChild`.
+
+## How it works
+
+`packages/ui` holds the controls. Each one is imported as `base-native/<name>`. `apps/preview` is the gallery.
+
+On the web, the frame on a component page is an iframe of that control's preview route. On a phone, the same frame renders the native control.
+
+A control is a `View`, `Text`, `Pressable`, or `Modal`. Motion is `Animated`. There is no NativeWind, no Reanimated, no Material theme, and no SwiftUI or Jetpack Compose layer.
+
+## Status and scope
+
+Active. Nothing is published to npm.
+
+It does not style with Tailwind, and it does not wrap platform controls from SwiftUI or Jetpack Compose.
+
+The benchmark page times `requestAnimationFrame` gaps on the JavaScript thread of the machine you run it on. It does not time the GPU, the UI thread, or a phone.
+
+## Development
 
 ```bash
 pnpm lint
 pnpm lint:eslint
-pnpm --filter preview exec expo lint
+pnpm typecheck
+pnpm test
+pnpm storybook
 ```
 
-## Storybook
-
-On-device Storybook is `@storybook/react-native` with the lite UI, so Reanimated is not installed. The controls addon is not installed, because it needs the community slider and date picker.
-
-```bash
-pnpm --filter preview storybook
-```
-
-That serves on http://127.0.0.1:8091. The gallery script does not set `STORYBOOK_ENABLED`, so the gallery bundle stays free of Storybook.
-
-## Props
-
-Button: `label`, `variant` (`primary`, `destructive`, `outline`, `secondary`, `ghost`, `link`), `size` (`medium`, `extraSmall`, `small`, `large`, `icon`, `iconExtraSmall`, `iconSmall`, `iconLarge`), `isDisabled`, `onPress`. Skipped from the web button: `className`, `asChild`, and the rest of the HTML button attributes.
-
-Text field: `label`, `typedText`, `placeholder`, `onType`, `fieldKind` (`text`, `email`, `password`, `number`, `telephone`, `url`), `isDisabled`, `isInvalid`. The web input also accepts every input attribute. A file input is not in React Native.
-
-Switch: `isOn`, `onToggle`, `isDisabled`, `size` (`medium`, `small`).
-
-Dialog: `isOpen`, `onOpenChange`, `title`, `message`, `showCloseButton`, `closeLabel`, `children`. One modal. Not a set of portal parts.
-
-The rest of the shadcn catalogue is not built yet.
+Storybook serves on http://127.0.0.1:6006. The gallery command does not load it, so the gallery bundle stays free of Storybook.
