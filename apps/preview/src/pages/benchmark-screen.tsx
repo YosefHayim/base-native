@@ -5,6 +5,11 @@ import { StyleSheet, Text, View } from 'react-native'
 
 import type { FrameReport } from '../benchmark/frame-report'
 import {
+  findFewestPackages,
+  KIT_WEIGHTS,
+  type KitWeight,
+} from '../benchmark/kit-weight'
+import {
   type FrameSampleRequest,
   useFrameSample,
 } from '../benchmark/use-frame-sample'
@@ -35,6 +40,14 @@ interface ReportLineProps {
 interface CopyListProps {
   kind: SampleKind
   renderTick: number
+}
+
+interface WeightRowProps {
+  kit: KitWeight
+}
+
+interface WeightNoteProps {
+  note: string | null
 }
 
 interface FinishedSample {
@@ -95,6 +108,83 @@ function readMilliseconds(duration: number) {
   const rounded = duration.toFixed(1)
 
   return `${rounded} ms`
+}
+
+function readPackageReading(addedPackageCount: number) {
+  return `${addedPackageCount} ${en.packagesWord}`
+}
+
+function readMegabytes(unpackedBytes: number) {
+  const bytesPerMegabyte = 1000000
+  const megabytes = unpackedBytes / bytesPerMegabyte
+  const rounded = megabytes.toFixed(1)
+
+  return `${rounded} ${en.megabyteWord}`
+}
+
+function readKitNote(kitName: string) {
+  const isBaseNative = kitName == 'base-native'
+
+  if (isBaseNative) {
+    return en.baseNativeWeightNote
+  }
+
+  const isExpoUi = kitName == 'Expo UI'
+
+  if (isExpoUi) {
+    return en.expoUiWeightNote
+  }
+
+  return null
+}
+
+function WeightNote({ note }: WeightNoteProps) {
+  const isMissing = note == null
+
+  if (isMissing) {
+    return null
+  }
+
+  return <Text style={looks.note}>{note}</Text>
+}
+
+function WeightRow({ kit }: WeightRowProps) {
+  const packageReading = readPackageReading(kit.addedPackageCount)
+  const byteReading = readMegabytes(kit.unpackedBytes)
+  const note = readKitNote(kit.kitName)
+
+  return (
+    <View style={looks.weightRow}>
+      <Text style={looks.cardTitle}>{kit.kitName}</Text>
+
+      <View style={looks.weightFigures}>
+        <Text style={looks.reading}>{packageReading}</Text>
+        <Text style={looks.reading}>{byteReading}</Text>
+      </View>
+
+      <WeightNote note={note} />
+    </View>
+  )
+}
+
+function renderWeightRow(kit: KitWeight) {
+  return <WeightRow key={kit.kitName} kit={kit} />
+}
+
+function renderFewestLine(fewestKit: KitWeight | null) {
+  const isMissing = fewestKit == null
+
+  if (isMissing) {
+    return null
+  }
+
+  const isNotBaseNative = fewestKit.kitName != 'base-native'
+
+  if (isNotBaseNative) {
+    return null
+  }
+
+  return <Text style={looks.paragraph}>{en.fewestPackages}</Text>
 }
 
 function ReportLine({ label, reading }: ReportLineProps) {
@@ -266,12 +356,19 @@ export function BenchmarkScreen() {
   const buttonsLabel = pickButtonsLabel()
   const viewsLabel = pickViewsLabel()
   const isSampling = request != null
+  const fewestKit = findFewestPackages(KIT_WEIGHTS)
 
   return (
     <View style={looks.page}>
       <Text style={looks.title}>{en.benchmarkTitle}</Text>
       <Text style={looks.paragraph}>{en.benchmarkBody}</Text>
       <Text style={looks.limit}>{en.benchmarkLimit}</Text>
+      <Text style={looks.cardTitle}>{en.weightTitle}</Text>
+      <Text style={looks.paragraph}>{en.weightBody}</Text>
+
+      <View style={looks.weights}>{KIT_WEIGHTS.map(renderWeightRow)}</View>
+
+      {renderFewestLine(fewestKit)}
 
       <View style={looks.actions}>
         <Button
@@ -315,6 +412,21 @@ const looks = StyleSheet.create({
     fontSize: theme.bodySize,
   },
   limit: {
+    color: theme.mutedForeground,
+    fontSize: theme.labelSize,
+  },
+  weights: {
+    gap: theme.dialogGap,
+  },
+  weightRow: {
+    gap: theme.captionGap,
+  },
+  weightFigures: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: theme.actionGap,
+  },
+  note: {
     color: theme.mutedForeground,
     fontSize: theme.labelSize,
   },
