@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { Platform } from 'react-native'
 import Svg, { Circle, Path } from 'react-native-svg'
 
 import { theme } from './theme'
@@ -232,6 +233,16 @@ export function WarningMark({
 }
 
 function MarkFrame({ children, size }: MarkFrameProps) {
+  const isWeb = Platform.OS == 'web'
+
+  if (isWeb) {
+    return (
+      <Svg fill={FILL_NONE} height={size} viewBox={VIEW_BOX} width={size}>
+        {children}
+      </Svg>
+    )
+  }
+
   return (
     <Svg
       accessible={false}
