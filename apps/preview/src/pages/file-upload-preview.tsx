@@ -1,9 +1,8 @@
 import { FileUpload, type UploadFile } from 'base-native/file-upload'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
-import { StyleSheet, View } from 'react-native'
 
 import copy from '@/copy/file-upload.json'
+import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
 const notesByteCount = 24_576
 const fullProgress = 100
@@ -64,6 +63,7 @@ function dropUpload(
 export function ProgressBarUpload() {
   return (
     <FileUpload
+      entrance="none"
       files={[progressBarFile]}
       hint={copy.hint}
       onPress={leaveZonePress}
@@ -78,6 +78,7 @@ export function ProgressBarUpload() {
 export function ProgressFillUpload() {
   return (
     <FileUpload
+      entrance="none"
       files={[progressFillFile]}
       hint={copy.hint}
       onPress={leaveZonePress}
@@ -118,6 +119,7 @@ export function DisabledUpload() {
 
   return (
     <FileUpload
+      entrance="none"
       files={files}
       hint={copy.hint}
       isDisabled
@@ -161,6 +163,7 @@ export function ImagesOnlyUpload() {
 
   return (
     <FileUpload
+      entrance="none"
       files={files}
       hint={copy.imagesOnlyHint}
       onPress={handleAddPress}
@@ -203,6 +206,7 @@ export function TooLargeUpload() {
 
   return (
     <FileUpload
+      entrance="none"
       files={files}
       hint={copy.hint}
       onPress={leaveZonePress}
@@ -216,17 +220,16 @@ export function TooLargeUpload() {
 
 export function FileUploadPreview() {
   return (
-    <View style={looks.gallery}>
-      <ProgressBarUpload />
-      <TooLargeUpload />
-    </View>
+    <SampleBoard>
+      <SampleGroup note={copy.filesNote} title={copy.filesTitle}>
+        <SampleCase api={copy.progressApi} name={copy.progressName} span="full">
+          <ProgressBarUpload />
+        </SampleCase>
+
+        <SampleCase api={copy.failedApi} name={copy.failedName} span="full">
+          <TooLargeUpload />
+        </SampleCase>
+      </SampleGroup>
+    </SampleBoard>
   )
 }
-
-const looks = StyleSheet.create({
-  gallery: {
-    alignSelf: 'stretch',
-    gap: theme.dialogGap,
-    width: '100%',
-  },
-})
