@@ -2,34 +2,35 @@ import { Tag } from 'base-native/tag'
 import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, View } from 'react-native'
-
 import copy from '@/copy/tag.json'
+import {
+  SampleBoard,
+  SampleCase,
+  SampleGroup,
+  type SampleSpan,
+} from '@/docs/sample-case'
 
-const startingLabels = [copy.design, copy.research]
+const NARROW_SPAN: SampleSpan = 'third'
 
-function ClosableTag({
-  label,
-  onClose,
-}: {
+interface ClosableTagProps {
   label: string
   onClose: (label: string) => void
-}) {
+}
+
+function ClosableTag({ label, onClose }: ClosableTagProps) {
   function handleClosePress() {
     onClose(label)
   }
 
-  return <Tag label={label} onClose={handleClosePress} />
+  return <Tag entrance="none" label={label} onClose={handleClosePress} />
 }
 
-function showClosableTag(row: {
-  label: string
-  onClose: (label: string) => void
-}) {
-  return <ClosableTag key={row.label} label={row.label} onClose={row.onClose} />
+function createStartingLabels(): readonly string[] {
+  return [copy.design, copy.research]
 }
 
-export function TagPreview() {
-  const [labels, setLabels] = useState(startingLabels)
+function ClosableTags() {
+  const [labels, setLabels] = useState(createStartingLabels)
 
   function handleClose(label: string) {
     function keepLabel(current: string) {
@@ -41,22 +42,43 @@ export function TagPreview() {
     setLabels(remaining)
   }
 
-  function pickRow(label: string) {
-    return { label, onClose: handleClose }
+  function showClosableTag(label: string) {
+    return <ClosableTag key={label} label={label} onClose={handleClose} />
   }
 
-  const rows = labels.map(pickRow)
+  return <View style={looks.line}>{labels.map(showClosableTag)}</View>
+}
 
+function PlainTag() {
+  return <Tag entrance="none" label={copy.plain} />
+}
+
+export function TagPreview() {
   return (
-    <View style={looks.row}>
-      {rows.map(showClosableTag)}
-      <Tag label={copy.plain} />
-    </View>
+    <SampleBoard>
+      <SampleGroup note={copy.dismissNote} title={copy.dismissTitle}>
+        <SampleCase
+          api={copy.closableApi}
+          name={copy.closableName}
+          span={NARROW_SPAN}
+        >
+          <ClosableTags />
+        </SampleCase>
+
+        <SampleCase
+          api={copy.plainApi}
+          name={copy.plainName}
+          span={NARROW_SPAN}
+        >
+          <PlainTag />
+        </SampleCase>
+      </SampleGroup>
+    </SampleBoard>
   )
 }
 
 const looks = StyleSheet.create({
-  row: {
+  line: {
     flexDirection: 'row',
     flexWrap: 'wrap',
     gap: theme.actionGap,

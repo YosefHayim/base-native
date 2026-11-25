@@ -1,88 +1,119 @@
 import { type FieldKind, TextField } from 'base-native/text-field'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, View } from 'react-native'
-
+import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 import en from '../en.json'
 
-interface FieldSampleProps {
+const EMPTY_TYPED = ''
+const FIELD_VALID = false
+
+interface FieldSample {
+  name: string
+  label: string
+  placeholder: string
+  api: string
+  fieldKind: FieldKind
+  isInvalid: boolean
+  initialWords: string
+}
+
+interface FieldControlProps {
   label: string
   placeholder: string
   fieldKind: FieldKind
   isInvalid: boolean
-  initialTypedText: string
+  initialWords: string
 }
 
-const FIELD_SAMPLES: readonly FieldSampleProps[] = [
-  {
-    label: en.textFieldLabel,
-    placeholder: en.textFieldPlaceholder,
-    fieldKind: 'text',
-    isInvalid: false,
-    initialTypedText: '',
-  },
-  {
-    label: en.textFieldEmailLabel,
-    placeholder: en.textFieldEmailPlaceholder,
-    fieldKind: 'email',
-    isInvalid: true,
-    initialTypedText: en.textFieldInvalidSample,
-  },
-  {
-    label: en.textFieldPasswordLabel,
-    placeholder: en.textFieldPasswordPlaceholder,
-    fieldKind: 'password',
-    isInvalid: false,
-    initialTypedText: '',
-  },
-]
-
-function FieldSample({
+function FieldControl({
   label,
   placeholder,
   fieldKind,
   isInvalid,
-  initialTypedText,
-}: FieldSampleProps) {
-  const [typedText, setTypedText] = useState(initialTypedText)
+  initialWords,
+}: FieldControlProps) {
+  const [fieldWords, setFieldWords] = useState(initialWords)
 
-  function handleType(nextTypedText: string) {
-    setTypedText(nextTypedText)
+  function handleType(nextWords: string) {
+    setFieldWords(nextWords)
   }
 
   return (
-    <TextField
-      fieldKind={fieldKind}
-      isInvalid={isInvalid}
-      label={label}
-      placeholder={placeholder}
-      typedText={typedText}
-      onType={handleType}
-    />
+    <View style={looks.field}>
+      <TextField
+        entrance="none"
+        fieldKind={fieldKind}
+        isInvalid={isInvalid}
+        label={label}
+        placeholder={placeholder}
+        typedText={fieldWords}
+        onType={handleType}
+      />
+    </View>
   )
 }
 
-function renderFieldSample(sample: FieldSampleProps) {
+function showFieldSample(sample: FieldSample) {
   return (
-    <FieldSample
+    <SampleCase
       key={sample.fieldKind}
-      fieldKind={sample.fieldKind}
-      initialTypedText={sample.initialTypedText}
-      isInvalid={sample.isInvalid}
-      label={sample.label}
-      placeholder={sample.placeholder}
-    />
+      api={sample.api}
+      name={sample.name}
+      span="half"
+    >
+      <FieldControl
+        fieldKind={sample.fieldKind}
+        initialWords={sample.initialWords}
+        isInvalid={sample.isInvalid}
+        label={sample.label}
+        placeholder={sample.placeholder}
+      />
+    </SampleCase>
   )
 }
 
 export function TextFieldPreview() {
-  return <View style={looks.stack}>{FIELD_SAMPLES.map(renderFieldSample)}</View>
+  return (
+    <SampleBoard>
+      <SampleGroup note={en.textFieldKindsNote} title={en.textFieldKindsTitle}>
+        {FIELD_SAMPLES.map(showFieldSample)}
+      </SampleGroup>
+    </SampleBoard>
+  )
 }
 
 const looks = StyleSheet.create({
-  stack: {
-    gap: theme.dialogGap,
+  field: {
     width: '100%',
-    maxWidth: 320,
   },
 })
+
+const FIELD_SAMPLES: readonly FieldSample[] = [
+  {
+    name: en.textFieldTextName,
+    label: en.textFieldLabel,
+    placeholder: en.textFieldPlaceholder,
+    api: en.textFieldTextApi,
+    fieldKind: 'text',
+    isInvalid: FIELD_VALID,
+    initialWords: EMPTY_TYPED,
+  },
+  {
+    name: en.textFieldEmailName,
+    label: en.textFieldEmailLabel,
+    placeholder: en.textFieldEmailPlaceholder,
+    api: en.textFieldEmailApi,
+    fieldKind: 'email',
+    isInvalid: true,
+    initialWords: en.textFieldInvalidSample,
+  },
+  {
+    name: en.textFieldPasswordName,
+    label: en.textFieldPasswordLabel,
+    placeholder: en.textFieldPasswordPlaceholder,
+    api: en.textFieldPasswordApi,
+    fieldKind: 'password',
+    isInvalid: FIELD_VALID,
+    initialWords: EMPTY_TYPED,
+  },
+]
