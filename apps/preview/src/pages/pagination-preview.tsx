@@ -20,11 +20,18 @@ interface PaginationSampleProps {
 }
 
 function NumberedPages() {
+  const [currentPage, setCurrentPage] = useState(copy.pageOne)
+
+  function handlePagePress(pageLabel: string) {
+    setCurrentPage(pageLabel)
+  }
+
   return (
     <PaginationNumbered
-      currentLabel={copy.pageOne}
+      currentLabel={currentPage}
       isFramed={false}
       nextLabel={copy.next}
+      onPickPage={handlePagePress}
       pageLabels={NUMBERED_PAGE_LABELS}
       previousLabel={copy.previous}
       showsBreak={true}

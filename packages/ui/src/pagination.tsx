@@ -9,11 +9,13 @@ import {
 } from 'react-native'
 
 import { Entrance, type EntrancePreset } from './entrance'
+import { ChevronLeftMark, ChevronRightMark, EllipsisMark } from './marks'
 import { theme } from './theme'
 
 type PaginationLinkSize = 'icon' | 'default'
 type PaginationAlign = 'start' | 'center' | 'end'
 type PaginationJustify = PaginationAlign | 'between'
+type PageDirection = 'earlier' | 'later'
 
 interface PaginationFaceProps {
   children: ReactNode
@@ -70,14 +72,22 @@ interface PaginationShellProps {
 
 interface PageLinksProps {
   currentLabel: string
+  onPickPage?: (pageLabel: string) => void
   pageLabels: readonly string[]
   showsBreak: boolean
 }
 
 interface TrailingPageProps {
   currentLabel: string
+  onPickPage?: (pageLabel: string) => void
   pageLabels: readonly string[]
   showsBreak: boolean
+}
+
+interface NumberedPageLinkProps {
+  currentLabel: string
+  onPickPage?: (pageLabel: string) => void
+  pageLabel: string
 }
 
 interface BreakMarkProps {
@@ -89,6 +99,11 @@ interface JoinedCellProps {
   isLast: boolean
   isWide: boolean
   label: string
+}
+
+interface JoinedMarkProps {
+  isLast: boolean
+  isWide: boolean
 }
 
 interface PaginationDotPage {
@@ -112,6 +127,7 @@ interface PaginationNumberedProps {
   currentLabel: string
   isFramed: boolean
   nextLabel: string
+  onPickPage: (pageLabel: string) => void
   pageLabels: readonly string[]
   previousLabel: string
   showsBreak: boolean
@@ -307,7 +323,8 @@ export function PaginationPrevious({
       size={size}
       style={style}
     >
-      <PaginationStepFace fallback="‹ Previous">{children}</PaginationStepFace>
+      <ChevronLeftMark />
+      <PaginationStepFace fallback="Previous">{children}</PaginationStepFace>
     </PaginationControl>
   )
 }
@@ -329,21 +346,20 @@ export function PaginationNext({
       size={size}
       style={style}
     >
-      <PaginationStepFace fallback="Next ›">{children}</PaginationStepFace>
+      <PaginationStepFace fallback="Next">{children}</PaginationStepFace>
+      <ChevronRightMark />
     </PaginationControl>
   )
 }
 
 export function PaginationEllipsis({ style }: PaginationEllipsisProps) {
-  const ellipsisMark = '…'
-
   return (
     <View
       accessibilityLabel="More pages"
       accessible={true}
       style={[looks.ellipsis, style]}
     >
-      <Text style={looks.label}>{ellipsisMark}</Text>
+      <EllipsisMark />
     </View>
   )
 }
@@ -374,8 +390,35 @@ function BreakMark({ showsBreak }: BreakMarkProps) {
   )
 }
 
+function NumberedPageLink({
+  currentLabel,
+  onPickPage,
+  pageLabel,
+}: NumberedPageLinkProps) {
+  function handlePagePress() {
+    const isMissingPick = onPickPage == null
+
+    if (isMissingPick) {
+      return
+    }
+
+    onPickPage(pageLabel)
+  }
+
+  const isCurrent = pageLabel == currentLabel
+
+  return (
+    <PaginationItem>
+      <PaginationLink isActive={isCurrent} onPress={handlePagePress}>
+        {pageLabel}
+      </PaginationLink>
+    </PaginationItem>
+  )
+}
+
 function TrailingPage({
   currentLabel,
+  onPickPage,
   pageLabels,
   showsBreak,
 }: TrailingPageProps) {
@@ -386,23 +429,29 @@ function TrailingPage({
     return null
   }
 
-  const isCurrent = trailingLabel == currentLabel
-
   return (
-    <PaginationItem>
-      <PaginationLink isActive={isCurrent}>{trailingLabel}</PaginationLink>
-    </PaginationItem>
+    <NumberedPageLink
+      currentLabel={currentLabel}
+      onPickPage={onPickPage}
+      pageLabel={trailingLabel}
+    />
   )
 }
 
-function PageLinks({ currentLabel, pageLabels, showsBreak }: PageLinksProps) {
+function PageLinks({
+  currentLabel,
+  onPickPage,
+  pageLabels,
+  showsBreak,
+}: PageLinksProps) {
   function showNumberedPage(pageLabel: string) {
-    const isCurrent = pageLabel == currentLabel
-
     return (
-      <PaginationItem key={pageLabel}>
-        <PaginationLink isActive={isCurrent}>{pageLabel}</PaginationLink>
-      </PaginationItem>
+      <NumberedPageLink
+        currentLabel={currentLabel}
+        key={pageLabel}
+        onPickPage={onPickPage}
+        pageLabel={pageLabel}
+      />
     )
   }
 
@@ -417,11 +466,44 @@ function PageLinks({ currentLabel, pageLabels, showsBreak }: PageLinksProps) {
 
       <TrailingPage
         currentLabel={currentLabel}
+        onPickPage={onPickPage}
         pageLabels={pageLabels}
         showsBreak={showsBreak}
       />
     </View>
   )
+}
+
+function JoinedLeadingMark({ isLast, isWide }: JoinedMarkProps) {
+  const isPageNumber = isWide == false
+
+  if (isPageNumber) {
+    return null
+  }
+
+  const isNextButton = isLast
+
+  if (isNextButton) {
+    return null
+  }
+
+  return <ChevronLeftMark />
+}
+
+function JoinedTrailingMark({ isLast, isWide }: JoinedMarkProps) {
+  const isPageNumber = isWide == false
+
+  if (isPageNumber) {
+    return null
+  }
+
+  const isPreviousButton = isLast == false
+
+  if (isPreviousButton) {
+    return null
+  }
+
+  return <ChevronRightMark />
 }
 
 function JoinedCell({ isCurrent, isLast, isWide, label }: JoinedCellProps) {
@@ -438,7 +520,9 @@ function JoinedCell({ isCurrent, isLast, isWide, label }: JoinedCellProps) {
       accessibilityState={{ selected: isCurrent }}
       style={cellLook}
     >
+      <JoinedLeadingMark isLast={isLast} isWide={isWide} />
       <Text style={[looks.label, labelLook]}>{label}</Text>
+      <JoinedTrailingMark isLast={isLast} isWide={isWide} />
     </Pressable>
   )
 }
@@ -495,25 +579,51 @@ export function PaginationNumbered({
   currentLabel,
   isFramed,
   nextLabel,
+  onPickPage,
   pageLabels,
   previousLabel,
   showsBreak,
   style,
 }: PaginationNumberedProps) {
+  function handlePreviousPress() {
+    const earlierLabel = readNeighborLabel(pageLabels, currentLabel, 'earlier')
+    const isAtStart = earlierLabel == null
+
+    if (isAtStart) {
+      return
+    }
+
+    onPickPage(earlierLabel)
+  }
+
+  function handleNextPress() {
+    const laterLabel = readNeighborLabel(pageLabels, currentLabel, 'later')
+    const isAtEnd = laterLabel == null
+
+    if (isAtEnd) {
+      return
+    }
+
+    onPickPage(laterLabel)
+  }
+
   return (
     <PaginationShell isFramed={isFramed} justify="between" style={style}>
       <PaginationItem>
-        <PaginationPrevious>{previousLabel}</PaginationPrevious>
+        <PaginationPrevious onPress={handlePreviousPress}>
+          {previousLabel}
+        </PaginationPrevious>
       </PaginationItem>
 
       <PageLinks
         currentLabel={currentLabel}
+        onPickPage={onPickPage}
         pageLabels={pageLabels}
         showsBreak={showsBreak}
       />
 
       <PaginationItem>
-        <PaginationNext>{nextLabel}</PaginationNext>
+        <PaginationNext onPress={handleNextPress}>{nextLabel}</PaginationNext>
       </PaginationItem>
     </PaginationShell>
   )
@@ -705,6 +815,7 @@ const looks = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
+    gap: theme.captionGap,
     borderRadius: theme.radiusMedium,
   },
   sizeIcon: {
@@ -782,6 +893,7 @@ const looks = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
+    gap: theme.captionGap,
   },
   joinedCellWide: {
     paddingHorizontal: theme.buttonPaddingHorizontal,
@@ -1010,6 +1122,46 @@ function readTrailingLabel(
   }
 
   return trailingLabel
+}
+
+function shiftPageIndex(
+  currentIndex: number,
+  direction: PageDirection,
+): number {
+  const pageStep = 1
+  const earlierIndex = currentIndex - pageStep
+  const isEarlier = direction == 'earlier'
+
+  if (isEarlier) {
+    return earlierIndex
+  }
+
+  const laterIndex = currentIndex + pageStep
+
+  return laterIndex
+}
+
+function readNeighborLabel(
+  pageLabels: readonly string[],
+  currentLabel: string,
+  direction: PageDirection,
+): string | null {
+  const currentIndex = pageLabels.indexOf(currentLabel)
+  const isMissing = currentIndex == -1
+
+  if (isMissing) {
+    return null
+  }
+
+  const neighborIndex = shiftPageIndex(currentIndex, direction)
+  const neighborLabel = pageLabels[neighborIndex]
+  const isNeighborMissing = neighborLabel == null
+
+  if (isNeighborMissing) {
+    return null
+  }
+
+  return neighborLabel
 }
 
 function readCurrentCaption(
