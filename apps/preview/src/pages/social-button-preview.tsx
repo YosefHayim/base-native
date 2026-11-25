@@ -121,6 +121,51 @@ function readSocialLabel(platform: SocialPlatform): string {
 
     case 'dribble':
       return copy.dribble
+
+    case 'github':
+      return copy.github
+
+    case 'microsoft':
+      return copy.microsoft
+
+    case 'discord':
+      return copy.discord
+
+    case 'slack':
+      return copy.slack
+
+    case 'linkedin':
+      return copy.linkedin
+
+    case 'gitlab':
+      return copy.gitlab
+
+    case 'twitch':
+      return copy.twitch
+
+    case 'spotify':
+      return copy.spotify
+
+    case 'dropbox':
+      return copy.dropbox
+
+    case 'reddit':
+      return copy.reddit
+
+    case 'notion':
+      return copy.notion
+
+    case 'amazon':
+      return copy.amazon
+
+    case 'line':
+      return copy.line
+
+    case 'tiktok':
+      return copy.tiktok
+
+    case 'zoom':
+      return copy.zoom
   }
 }
 
@@ -131,6 +176,21 @@ const SOCIAL_PLATFORMS: readonly SocialPlatform[] = [
   'twitter',
   'figma',
   'dribble',
+  'github',
+  'microsoft',
+  'discord',
+  'slack',
+  'linkedin',
+  'gitlab',
+  'twitch',
+  'spotify',
+  'dropbox',
+  'reddit',
+  'notion',
+  'amazon',
+  'line',
+  'tiktok',
+  'zoom',
 ]
 
 const TONE_SAMPLES: readonly ToneSample[] = [

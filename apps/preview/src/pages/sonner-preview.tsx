@@ -20,6 +20,24 @@ const TOAST_ACTIONS = [
     label: copy.successLabel,
     message: copy.successMessage,
   },
+  {
+    id: 'warning',
+    kind: 'warning',
+    label: copy.warningLabel,
+    message: copy.warningMessage,
+  },
+  {
+    id: 'error',
+    kind: 'error',
+    label: copy.errorLabel,
+    message: copy.errorMessage,
+  },
+  {
+    id: 'destructive',
+    kind: 'destructive',
+    label: copy.destructiveLabel,
+    message: copy.destructiveMessage,
+  },
 ] as const
 
 type ToastActionKind = (typeof TOAST_ACTIONS)[number]['kind']
@@ -38,6 +56,18 @@ function showActionToast(kind: ToastActionKind, message: string): void {
 
     case 'success':
       toast.success(message)
+      return
+
+    case 'warning':
+      toast.warning(message)
+      return
+
+    case 'error':
+      toast.error(message)
+      return
+
+    case 'destructive':
+      toast.destructive(message)
       return
   }
 }

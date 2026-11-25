@@ -1,4 +1,4 @@
-import { useEffect, useState, useSyncExternalStore } from 'react'
+import { type ReactNode, useEffect, useState, useSyncExternalStore } from 'react'
 import {
   Animated,
   Pressable,
@@ -9,7 +9,9 @@ import {
   type ViewStyle,
 } from 'react-native'
 
+import { CheckMark } from './check-mark'
 import { Entrance, type EntrancePreset } from './entrance'
+import { CloseMark, EllipsisMark, InfoMark, WarningMark } from './marks'
 import { theme } from './theme'
 
 export type ToastPosition =
@@ -20,7 +22,14 @@ export type ToastPosition =
   | 'bottom-center'
   | 'bottom-right'
 
-type ToastKind = 'plain' | 'success' | 'info' | 'warning' | 'error' | 'loading'
+type ToastKind =
+  | 'plain'
+  | 'success'
+  | 'info'
+  | 'warning'
+  | 'error'
+  | 'loading'
+  | 'destructive'
 
 interface ToastNote {
   description?: string
@@ -44,6 +53,7 @@ interface ToastCaller {
   warning(message: string, note?: ToastNote): string
   error(message: string, note?: ToastNote): string
   loading(message: string, note?: ToastNote): string
+  destructive(message: string, note?: ToastNote): string
   dismiss(id?: string): void
 }
 
@@ -64,17 +74,14 @@ type ToasterCorner =
   | (typeof looks)['bottomCenter']
   | (typeof looks)['bottomRight']
 
-type ToastTextLook = (typeof looks)['message'] | (typeof looks)['errorText']
+type ToastTextLook =
+  | (typeof looks)['message']
+  | (typeof looks)['errorText']
+  | (typeof looks)['destructiveText']
 
 interface ToastFace {
-  mark: string
+  icon: ReactNode
   text: ToastTextLook
-}
-
-interface ToastMarkProps {
-  kind: ToastKind
-  mark: string
-  textLook: ToastTextLook
 }
 
 interface ToastDetailProps {
@@ -90,18 +97,6 @@ interface SonnerActionProps {
 interface ToastPlateProps {
   duration: number
   shownToast: ShownToast
-}
-
-function ToastMark({ kind, mark, textLook }: ToastMarkProps) {
-  const isPlainToast = kind == 'plain'
-
-  if (isPlainToast) {
-    return null
-  }
-
-  const markLook = [looks.mark, textLook]
-
-  return <Text style={markLook}>{mark}</Text>
 }
 
 function ToastDetail({ description, textLook }: ToastDetailProps) {
@@ -175,21 +170,18 @@ function ToastPlate({ duration, shownToast }: ToastPlateProps) {
   }
 
   const toastFace = pickToastFace(shownToast.kind)
+  const plateLook = readToastPlate(shownToast.kind)
   const entranceLook = { opacity, transform: [{ translateY: slide }] }
 
   return (
     <Animated.View style={entranceLook}>
-      <View style={looks.plate}>
+      <View style={plateLook}>
         <Pressable
           accessibilityRole="alert"
           onPress={handlePlatePress}
           style={looks.messagePress}
         >
-          <ToastMark
-            kind={shownToast.kind}
-            mark={toastFace.mark}
-            textLook={toastFace.text}
-          />
+          {toastFace.icon}
 
           <View style={looks.lines}>
             <Text style={toastFace.text}>{shownToast.message}</Text>
@@ -294,10 +286,9 @@ const looks = StyleSheet.create({
     borderColor: theme.border,
     backgroundColor: theme.card,
   },
-  mark: {
-    fontSize: theme.labelSize,
-    fontWeight: '500',
-    lineHeight: theme.labelSize,
+  destructivePlate: {
+    borderColor: theme.destructive,
+    backgroundColor: theme.destructive,
   },
   lines: {
     flexShrink: 1,
@@ -328,6 +319,11 @@ const looks = StyleSheet.create({
   errorText: {
     flexShrink: 1,
     color: theme.destructive,
+    fontSize: theme.labelSize,
+  },
+  destructiveText: {
+    flexShrink: 1,
+    color: theme.destructiveForeground,
     fontSize: theme.labelSize,
   },
 })
@@ -501,6 +497,20 @@ function showLoadingToast(message: string, note?: ToastNote): string {
   return pushToast(message, 'loading', note)
 }
 
+function showDestructiveToast(message: string, note?: ToastNote): string {
+  return pushToast(message, 'destructive', note)
+}
+
+function readToastPlate(kind: ToastKind) {
+  const isDestructiveToast = kind == 'destructive'
+
+  if (isDestructiveToast) {
+    return [looks.plate, looks.destructivePlate]
+  }
+
+  return looks.plate
+}
+
 function pickToasterCorner(position: ToastPosition): ToasterCorner {
   switch (position) {
     case 'top-left':
@@ -526,22 +536,28 @@ function pickToasterCorner(position: ToastPosition): ToasterCorner {
 function pickToastFace(kind: ToastKind): ToastFace {
   switch (kind) {
     case 'plain':
-      return { mark: '', text: looks.message }
+      return { icon: null, text: looks.message }
 
     case 'success':
-      return { mark: '✓', text: looks.message }
+      return { icon: <CheckMark />, text: looks.message }
 
     case 'info':
-      return { mark: 'i', text: looks.message }
+      return { icon: <InfoMark />, text: looks.message }
 
     case 'warning':
-      return { mark: '!', text: looks.message }
+      return { icon: <WarningMark />, text: looks.message }
 
     case 'error':
-      return { mark: '×', text: looks.errorText }
+      return {
+        icon: <CloseMark color={theme.destructive} />,
+        text: looks.errorText,
+      }
 
     case 'loading':
-      return { mark: '…', text: looks.message }
+      return { icon: <EllipsisMark />, text: looks.message }
+
+    case 'destructive':
+      return { icon: null, text: looks.destructiveText }
   }
 }
 
@@ -557,6 +573,7 @@ export const toast: ToastCaller = Object.assign(showPlainToast, {
   warning: showWarningToast,
   error: showErrorToast,
   loading: showLoadingToast,
+  destructive: showDestructiveToast,
   dismiss: dismissToast,
 })
 

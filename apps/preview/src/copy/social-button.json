@@ -1,12 +1,27 @@
 {
   "title": "Social buttons",
-  "description": "Brand, color, and gray buttons for six services.",
+  "description": "Brand, color, and gray buttons for twenty-one services.",
   "google": "Google",
   "facebook": "Facebook",
   "apple": "Apple",
   "twitter": "X",
   "figma": "Figma",
   "dribble": "Dribbble",
+  "github": "GitHub",
+  "microsoft": "Microsoft",
+  "discord": "Discord",
+  "slack": "Slack",
+  "linkedin": "LinkedIn",
+  "gitlab": "GitLab",
+  "twitch": "Twitch",
+  "spotify": "Spotify",
+  "dropbox": "Dropbox",
+  "reddit": "Reddit",
+  "notion": "Notion",
+  "amazon": "Amazon",
+  "line": "LINE",
+  "tiktok": "TikTok",
+  "zoom": "Zoom",
   "brand": "Brand",
   "color": "Color",
   "gray": "Gray",
@@ -23,7 +38,7 @@
   "api": [
     {
       "name": "platform",
-      "kind": "google | facebook | apple | twitter | figma | dribble",
+      "kind": "google | facebook | apple | twitter | figma | dribble | github | microsoft | discord | slack | linkedin | gitlab | twitch | spotify | dropbox | reddit | notion | amazon | line | tiktok | zoom",
       "notes": "Required."
     },
     {
