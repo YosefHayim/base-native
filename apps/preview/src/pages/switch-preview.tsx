@@ -2,23 +2,28 @@ import { Switch, type SwitchSize } from 'base-native/switch'
 import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
-
+import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 import en from '../en.json'
 
-interface SwitchSampleProps {
+const MEDIUM_SWITCH: SwitchSize = 'medium'
+const SWITCH_ENABLED = false
+
+interface SwitchSample {
+  name: string
+  label: string
+  api: string
+  size: SwitchSize
+  isDisabled: boolean
+}
+
+interface SwitchLineProps {
   label: string
   size: SwitchSize
   isDisabled: boolean
 }
 
-const SWITCH_SAMPLES: readonly SwitchSampleProps[] = [
-  { label: en.switchLabel, size: 'medium', isDisabled: false },
-  { label: en.switchSmallLabel, size: 'small', isDisabled: false },
-  { label: en.switchDisabledLabel, size: 'medium', isDisabled: true },
-]
-
-function SwitchSample({ label, size, isDisabled }: SwitchSampleProps) {
-  const [isOn, setIsOn] = useState(false)
+function SwitchLine({ label, size, isDisabled }: SwitchLineProps) {
+  const [isOn, setIsOn] = useState(SWITCH_ENABLED)
 
   function handleToggle(nextIsOn: boolean) {
     setIsOn(nextIsOn)
@@ -28,6 +33,7 @@ function SwitchSample({ label, size, isDisabled }: SwitchSampleProps) {
     <View style={looks.line}>
       <Text style={looks.label}>{label}</Text>
       <Switch
+        entrance="none"
         isDisabled={isDisabled}
         isOn={isOn}
         size={size}
@@ -37,35 +43,67 @@ function SwitchSample({ label, size, isDisabled }: SwitchSampleProps) {
   )
 }
 
-function renderSwitchSample(sample: SwitchSampleProps) {
+function showSwitchSample(sample: SwitchSample) {
   return (
-    <SwitchSample
-      key={sample.label}
-      isDisabled={sample.isDisabled}
-      label={sample.label}
-      size={sample.size}
-    />
+    <SampleCase
+      key={sample.name}
+      api={sample.api}
+      name={sample.name}
+      span="third"
+    >
+      <SwitchLine
+        isDisabled={sample.isDisabled}
+        label={sample.label}
+        size={sample.size}
+      />
+    </SampleCase>
   )
 }
 
 export function SwitchPreview() {
   return (
-    <View style={looks.stack}>{SWITCH_SAMPLES.map(renderSwitchSample)}</View>
+    <SampleBoard>
+      <SampleGroup note={en.switchStatesNote} title={en.switchStatesTitle}>
+        {SWITCH_SAMPLES.map(showSwitchSample)}
+      </SampleGroup>
+    </SampleBoard>
   )
 }
 
 const looks = StyleSheet.create({
-  stack: {
-    gap: theme.dialogGap,
-  },
   line: {
+    width: '100%',
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    width: 240,
   },
   label: {
+    flexShrink: 1,
     color: theme.foreground,
     fontSize: theme.labelSize,
   },
 })
+
+const SWITCH_SAMPLES: readonly SwitchSample[] = [
+  {
+    name: en.switchMediumName,
+    label: en.switchLabel,
+    api: en.switchMediumApi,
+    size: MEDIUM_SWITCH,
+    isDisabled: SWITCH_ENABLED,
+  },
+  {
+    name: en.switchSmallLabel,
+    label: en.switchSmallLabel,
+    api: en.switchSmallApi,
+    size: 'small',
+    isDisabled: SWITCH_ENABLED,
+  },
+  {
+    name: en.switchDisabledLabel,
+    label: en.switchDisabledLabel,
+    api: en.switchDisabledApi,
+    size: MEDIUM_SWITCH,
+    isDisabled: true,
+  },
+]

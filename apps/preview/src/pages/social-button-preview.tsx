@@ -4,20 +4,103 @@ import {
   type SocialTone,
 } from 'base-native/social-button'
 import { theme } from 'base-native/theme'
-import { StyleSheet, Text, View } from 'react-native'
-
+import { StyleSheet, View } from 'react-native'
 import copy from '@/copy/social-button.json'
+import {
+  SampleBoard,
+  SampleCase,
+  SampleGroup,
+  type SampleSpan,
+} from '@/docs/sample-case'
 
-const socialPlatforms = [
-  'google',
-  'facebook',
-  'apple',
-  'twitter',
-  'figma',
-  'dribble',
-] as const
+const BRAND_TONE: SocialTone = 'brand'
+const WIDE_SPAN: SampleSpan = 'full'
+const LABELED = false
+const ICON_ONLY = true
 
-const socialTones = ['brand', 'color', 'gray'] as const
+interface ToneSample {
+  name: string
+  api: string
+  tone: SocialTone
+  span: SampleSpan
+  isIconOnly: boolean
+}
+
+interface SocialPlateProps {
+  platform: SocialPlatform
+  tone: SocialTone
+  isIconOnly: boolean
+}
+
+function SocialPlate({ platform, tone, isIconOnly }: SocialPlateProps) {
+  const isLabeled = isIconOnly == LABELED
+
+  if (isLabeled) {
+    return (
+      <SocialButton
+        entrance="none"
+        label={readSocialLabel(platform)}
+        platform={platform}
+        tone={tone}
+      />
+    )
+  }
+
+  return <SocialButton entrance="none" platform={platform} tone={tone} />
+}
+
+interface TonePlatesProps {
+  tone: SocialTone
+  isIconOnly: boolean
+}
+
+function TonePlates({ tone, isIconOnly }: TonePlatesProps) {
+  function showPlatform(platform: SocialPlatform) {
+    return (
+      <SocialPlate
+        isIconOnly={isIconOnly}
+        key={platform}
+        platform={platform}
+        tone={tone}
+      />
+    )
+  }
+
+  return <View style={looks.line}>{SOCIAL_PLATFORMS.map(showPlatform)}</View>
+}
+
+function showToneSample(sample: ToneSample) {
+  return (
+    <SampleCase
+      key={sample.name}
+      api={sample.api}
+      name={sample.name}
+      span={sample.span}
+    >
+      <TonePlates isIconOnly={sample.isIconOnly} tone={sample.tone} />
+    </SampleCase>
+  )
+}
+
+export function SocialButtonPreview() {
+  return (
+    <SampleBoard>
+      <SampleGroup note={copy.tonesNote} title={copy.tonesTitle}>
+        {TONE_SAMPLES.map(showToneSample)}
+      </SampleGroup>
+    </SampleBoard>
+  )
+}
+
+const looks = StyleSheet.create({
+  line: {
+    width: '100%',
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    alignItems: 'center',
+    gap: theme.actionGap,
+  },
+})
 
 function readSocialLabel(platform: SocialPlatform): string {
   switch (platform) {
@@ -41,91 +124,42 @@ function readSocialLabel(platform: SocialPlatform): string {
   }
 }
 
-function readToneLabel(tone: SocialTone): string {
-  switch (tone) {
-    case 'brand':
-      return copy.brand
+const SOCIAL_PLATFORMS: readonly SocialPlatform[] = [
+  'google',
+  'facebook',
+  'apple',
+  'twitter',
+  'figma',
+  'dribble',
+]
 
-    case 'color':
-      return copy.color
-
-    case 'gray':
-      return copy.gray
-  }
-}
-
-function SocialSample({
-  platform,
-  tone,
-}: {
-  platform: SocialPlatform
-  tone: SocialTone
-}) {
-  return (
-    <SocialButton
-      label={readSocialLabel(platform)}
-      platform={platform}
-      tone={tone}
-    />
-  )
-}
-
-function showSocialSample(platform: SocialPlatform, tone: SocialTone) {
-  return <SocialSample key={platform} platform={platform} tone={tone} />
-}
-
-function ToneRow({ tone }: { tone: SocialTone }) {
-  function showPlatform(platform: SocialPlatform) {
-    return showSocialSample(platform, tone)
-  }
-
-  return (
-    <View style={looks.block}>
-      <Text style={looks.caption}>{readToneLabel(tone)}</Text>
-      <View style={looks.row}>{socialPlatforms.map(showPlatform)}</View>
-    </View>
-  )
-}
-
-function showToneRow(tone: SocialTone) {
-  return <ToneRow key={tone} tone={tone} />
-}
-
-function IconSample({ platform }: { platform: SocialPlatform }) {
-  return <SocialButton platform={platform} tone="brand" />
-}
-
-function showIconSample(platform: SocialPlatform) {
-  return <IconSample key={platform} platform={platform} />
-}
-
-export function SocialButtonPreview() {
-  return (
-    <View style={looks.stack}>
-      {socialTones.map(showToneRow)}
-      <View style={looks.block}>
-        <Text style={looks.caption}>{copy.iconOnly}</Text>
-        <View style={looks.row}>{socialPlatforms.map(showIconSample)}</View>
-      </View>
-    </View>
-  )
-}
-
-const looks = StyleSheet.create({
-  stack: {
-    gap: theme.dialogGap,
+const TONE_SAMPLES: readonly ToneSample[] = [
+  {
+    name: copy.brand,
+    api: copy.brandApi,
+    tone: BRAND_TONE,
+    span: WIDE_SPAN,
+    isIconOnly: LABELED,
   },
-  block: {
-    gap: theme.captionGap,
+  {
+    name: copy.color,
+    api: copy.colorApi,
+    tone: 'color',
+    span: WIDE_SPAN,
+    isIconOnly: LABELED,
   },
-  row: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    alignItems: 'center',
-    gap: theme.actionGap,
+  {
+    name: copy.gray,
+    api: copy.grayApi,
+    tone: 'gray',
+    span: WIDE_SPAN,
+    isIconOnly: LABELED,
   },
-  caption: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
+  {
+    name: copy.iconOnly,
+    api: copy.iconApi,
+    tone: BRAND_TONE,
+    span: 'half',
+    isIconOnly: ICON_ONLY,
   },
-})
+]

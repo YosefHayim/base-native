@@ -1,47 +1,52 @@
 import { Spinner, type SpinnerSize } from 'base-native/spinner'
-import { theme } from 'base-native/theme'
-import { StyleSheet, Text, View } from 'react-native'
-
 import copy from '@/copy/spinner.json'
+import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
-const looks = StyleSheet.create({
-  stack: {
-    alignItems: 'flex-start',
-    gap: theme.dialogGap,
-  },
-  sample: {
-    alignItems: 'flex-start',
-    gap: theme.captionGap,
-  },
-  caption: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-  },
-})
-
-interface SpinnerSampleProps {
-  caption: string
-  label: string | null
+interface SpinnerSample {
+  name: string
+  api: string
   size: SpinnerSize
+  label?: string
 }
 
-const spinnerSamples: readonly SpinnerSampleProps[] = [
-  { caption: copy.small, label: null, size: 'sm' },
-  { caption: copy.extraLarge, label: null, size: 'xl' },
-  { caption: copy.withLabel, label: copy.loadingLabel, size: 'default' },
-]
-
-function showSpinnerSample(sample: SpinnerSampleProps) {
+function showSpinnerSample(sample: SpinnerSample) {
   return (
-    <View key={sample.caption} style={looks.sample}>
-      <Text style={looks.caption}>{sample.caption}</Text>
-      <Spinner label={sample.label} size={sample.size} />
-    </View>
+    <SampleCase
+      key={sample.size}
+      api={sample.api}
+      name={sample.name}
+      span="third"
+    >
+      <Spinner entrance="none" label={sample.label} size={sample.size} />
+    </SampleCase>
   )
 }
 
 export function SpinnerPreview() {
   return (
-    <View style={looks.stack}>{spinnerSamples.map(showSpinnerSample)}</View>
+    <SampleBoard>
+      <SampleGroup note={copy.sizesNote} title={copy.sizesTitle}>
+        {SPINNER_SAMPLES.map(showSpinnerSample)}
+      </SampleGroup>
+    </SampleBoard>
   )
 }
+
+const SPINNER_SAMPLES: readonly SpinnerSample[] = [
+  {
+    name: copy.small,
+    api: copy.smallApi,
+    size: 'sm',
+  },
+  {
+    name: copy.extraLarge,
+    api: copy.extraLargeApi,
+    size: 'xl',
+  },
+  {
+    name: copy.withLabel,
+    api: copy.labelApi,
+    label: copy.loadingLabel,
+    size: 'default',
+  },
+]
