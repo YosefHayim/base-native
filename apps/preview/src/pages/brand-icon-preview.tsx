@@ -43,7 +43,7 @@ function showOverride(item: BrandCase) {
   )
 }
 
-function showMultiColor(item: BrandCase) {
+function showVendoredSource(item: BrandCase) {
   return (
     <SampleCase key={item.id} api={item.api} name={item.name} span="half">
       <View style={looks.iconWell}>
@@ -64,8 +64,8 @@ export function BrandIconPreview() {
         {OVERRIDE_CASES.map(showOverride)}
       </SampleGroup>
 
-      <SampleGroup note={copy.multiNote} title={copy.multiTitle}>
-        {MULTI_CASES.map(showMultiColor)}
+      <SampleGroup note={copy.sourceNote} title={copy.sourceTitle}>
+        {SOURCE_CASES.map(showVendoredSource)}
       </SampleGroup>
     </SampleBoard>
   )
@@ -95,7 +95,7 @@ const OVERRIDE_CASES: readonly BrandCase[] = [
   },
 ]
 
-const MULTI_CASES: readonly BrandCase[] = [
+const SOURCE_CASES: readonly BrandCase[] = [
   {
     api: copy.googleApi,
     id: 'google',
