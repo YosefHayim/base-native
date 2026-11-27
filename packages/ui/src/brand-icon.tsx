@@ -23,10 +23,8 @@ export function BrandIcon({ color, height, name, width }: BrandIconProps) {
 
   return (
     <SvgXml
-      accessibilityElementsHidden={true}
       fill={color ?? readThemeColor(definition.color)}
       height={iconHeight}
-      importantForAccessibility="no-hide-descendants"
       width={size}
       xml={definition.svg}
     />
