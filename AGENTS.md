@@ -6,7 +6,7 @@
 
 ## Git
 
-The default branch is `feat/gallery`. There is no `main`. Never push to `feat/gallery`.
+The default branch is `main`. `feat/gallery` remains as the previous default. Never push directly to `main` or `feat/gallery`.
 
 Each task starts with a GitHub issue, then a branch in its own worktree under `.worktrees`, with its own `pnpm install`. The PR body starts with `Fixes #n`. Sign off from that worktree, then squash-merge. Keep the branch. Remove the worktree.
 
@@ -29,7 +29,7 @@ A gallery started with `CI=1` does not reload.
 
 ## Check
 
-Building agents run no checks. After the last merge, in a fresh worktree of `origin/feat/gallery`:
+Building agents run no checks. After the last merge, in a fresh worktree of `origin/main`:
 
 ```bash
 pnpm lint
