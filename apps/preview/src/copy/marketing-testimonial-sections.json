@@ -1,0 +1,187 @@
+{
+  "title": "Marketing testimonial sections",
+  "description": "Twenty-six testimonial layouts, from centered quotes and split-image stories to glass cards, social cards and brand-toned compositions.",
+  "eyebrow": "Customer stories",
+  "headline": "Trusted by teams that ship",
+  "supporting": "Real words from people who moved their work to Harbor.",
+  "visualLabel": "Customer portrait",
+  "logoLabel": "Harbor",
+  "ratingLabel": "5 out of 5",
+  "actionLabel": "Read the story",
+  "metric": "42%",
+  "metricLabel": "faster delivery",
+  "initialsOne": "AC",
+  "nameOne": "Ada Chen",
+  "roleOne": "Product lead",
+  "companyOne": "Northstar",
+  "quoteOne": "We cut our release cycle in half and finally have one place to review every customer story.",
+  "initialsTwo": "BR",
+  "nameTwo": "Bo Reyes",
+  "roleTwo": "Design director",
+  "companyTwo": "Fieldwork",
+  "quoteTwo": "The handoff is calm now. Everyone can see the same evidence before we make a call.",
+  "initialsThree": "CM",
+  "nameThree": "Cy Morgan",
+  "roleThree": "Operations manager",
+  "companyThree": "Atlas Labs",
+  "quoteThree": "Setup took an afternoon. Six months later it is still the first tool we open each morning.",
+  "centeredTitle": "Centered",
+  "centeredNote": "One quote at the middle, with a logo, dots or a metric underneath.",
+  "leftTitle": "Left aligned",
+  "leftNote": "Copy starts at the edge, with a note block below the quote.",
+  "splitTitle": "Split image",
+  "splitNote": "A portrait panel sits beside the quote. One version overlays the card.",
+  "cardTitle": "Card families",
+  "cardNote": "Glass, case study, standard and split-image cards in one place.",
+  "socialTitle": "Social cards",
+  "socialNote": "Short quotes in compact cards, in a row or stacked.",
+  "brandTitle": "Brand",
+  "brandNote": "The same card ideas drawn on a dark brand plate.",
+  "centered01Name": "Centered 01",
+  "centered01Api": "variant=\"centered01\"",
+  "centered02Name": "Centered 02",
+  "centered02Api": "variant=\"centered02\"",
+  "centered03Name": "Centered 03",
+  "centered03Api": "variant=\"centered03\"",
+  "additionalCentered01Name": "Additional centered 01",
+  "additionalCentered01Api": "variant=\"additionalCentered01\"",
+  "additionalCentered02Name": "Additional centered 02",
+  "additionalCentered02Api": "variant=\"additionalCentered02\"",
+  "additionalCentered03Name": "Additional centered 03",
+  "additionalCentered03Api": "variant=\"additionalCentered03\"",
+  "leftAlignedName": "Left aligned",
+  "leftAlignedApi": "variant=\"leftAligned\"",
+  "additionalLeftAlignedName": "Additional left aligned",
+  "additionalLeftAlignedApi": "variant=\"additionalLeftAligned\"",
+  "splitImage01Name": "Split image 01",
+  "splitImage01Api": "variant=\"splitImage01\"",
+  "splitImage02Name": "Split image 02",
+  "splitImage02Api": "variant=\"splitImage02\"",
+  "splitImage03Name": "Split image 03",
+  "splitImage03Api": "variant=\"splitImage03\"",
+  "abstractImageName": "Abstract image",
+  "abstractImageApi": "variant=\"abstractImage\"",
+  "glassCards01Name": "Glass cards 01",
+  "glassCards01Api": "variant=\"glassCards01\"",
+  "glassCards02Name": "Glass cards 02",
+  "glassCards02Api": "variant=\"glassCards02\"",
+  "glassCards03Name": "Glass cards 03",
+  "glassCards03Api": "variant=\"glassCards03\"",
+  "caseStudyCardsName": "Case study cards",
+  "caseStudyCardsApi": "variant=\"caseStudyCards\"",
+  "standardCardName": "Standard card",
+  "standardCardApi": "variant=\"standardCard\"",
+  "splitImageCardName": "Split-image card",
+  "splitImageCardApi": "variant=\"splitImageCard\"",
+  "socialCards01Name": "Social cards 01",
+  "socialCards01Api": "variant=\"socialCards01\"",
+  "socialCards02Name": "Social cards 02",
+  "socialCards02Api": "variant=\"socialCards02\"",
+  "socialCards03Name": "Social cards 03",
+  "socialCards03Api": "variant=\"socialCards03\"",
+  "brandedCardName": "Branded card",
+  "brandedCardApi": "variant=\"brandedCard\"",
+  "brandedSplitImageCardName": "Branded split-image card",
+  "brandedSplitImageCardApi": "variant=\"brandedSplitImageCard\"",
+  "brandedSocialCards01Name": "Branded social cards 01",
+  "brandedSocialCards01Api": "variant=\"brandedSocialCards01\"",
+  "brandedSocialCards02Name": "Branded social cards 02",
+  "brandedSocialCards02Api": "variant=\"brandedSocialCards02\"",
+  "brandedSocialCards03Name": "Branded social cards 03",
+  "brandedSocialCards03Api": "variant=\"brandedSocialCards03\"",
+  "installCommand": "npx base-native add marketing-testimonial-sections",
+  "manualImport": "import { MarketingTestimonials } from 'base-native/marketing-testimonial-sections'",
+  "codeSample": "import { MarketingTestimonials } from 'base-native/marketing-testimonial-sections'\n\nexport function TestimonialsSample() {\n  return (\n    <MarketingTestimonials\n      copy={sectionCopy}\n      entries={people}\n      variant=\"centered01\"\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "copy",
+      "kind": "TestimonialSectionCopy",
+      "notes": "Required. Eyebrow, headline, supporting words, visual label, logo, rating, action and metric."
+    },
+    {
+      "name": "entries",
+      "kind": "readonly TestimonialEntry[]",
+      "notes": "Required. Quotes and the people behind them."
+    },
+    {
+      "name": "variant",
+      "kind": "TestimonialVariant",
+      "notes": "Required. One of the twenty-six listed layouts."
+    },
+    {
+      "name": "entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when the section mounts."
+    },
+    {
+      "name": "TestimonialEntry id",
+      "kind": "string",
+      "notes": "Required. Stable key for the quote."
+    },
+    {
+      "name": "TestimonialEntry initials",
+      "kind": "string",
+      "notes": "Required. Fallback letters in the avatar."
+    },
+    {
+      "name": "TestimonialEntry quote",
+      "kind": "string",
+      "notes": "Required. The quoted words."
+    },
+    {
+      "name": "TestimonialEntry name",
+      "kind": "string",
+      "notes": "Required. Who said it."
+    },
+    {
+      "name": "TestimonialEntry role",
+      "kind": "string",
+      "notes": "Required. Their job."
+    },
+    {
+      "name": "TestimonialEntry company",
+      "kind": "string",
+      "notes": "Required. Where they work."
+    },
+    {
+      "name": "TestimonialEntry rating",
+      "kind": "number",
+      "notes": "Required. Drives the stars."
+    },
+    {
+      "name": "TestimonialCard shape",
+      "kind": "outlined | soft | glass | social",
+      "notes": "Default outlined. Exported for custom compositions."
+    },
+    {
+      "name": "TestimonialCard tone",
+      "kind": "plain | brand",
+      "notes": "Default plain."
+    },
+    {
+      "name": "TestimonialCard showVisual",
+      "kind": "boolean",
+      "notes": "Default false. Adds the portrait panel."
+    },
+    {
+      "name": "TestimonialCard showMetric",
+      "kind": "boolean",
+      "notes": "Default false. Adds the metric block."
+    },
+    {
+      "name": "readTestimonialCount",
+      "kind": "(variant: TestimonialVariant) => number",
+      "notes": "How many quotes the layout uses."
+    },
+    {
+      "name": "readVariantTone",
+      "kind": "(variant: TestimonialVariant) => TestimonialTone",
+      "notes": "Brand for the branded layouts, plain otherwise."
+    },
+    {
+      "name": "selectTestimonials",
+      "kind": "(variant, entries) => readonly TestimonialEntry[]",
+      "notes": "Keeps the first quotes up to the layout limit."
+    }
+  ]
+}
