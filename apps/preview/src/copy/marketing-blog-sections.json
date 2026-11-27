@@ -1,0 +1,224 @@
+{
+  "title": "Marketing blog sections",
+  "description": "Twenty-four journal layouts built from one composable section: lead stories, card grids, sidebars, alternating rows, aligned and centered groups, split panels and carousels.",
+  "section": {
+    "eyebrow": "The journal",
+    "heading": "Notes from the studio",
+    "supporting": "Short reads on design, product and the work behind both.",
+    "primaryAction": "Read the journal",
+    "secondaryAction": "Browse topics",
+    "featuredLabel": "Featured post",
+    "latestLabel": "Latest writing",
+    "popularLabel": "Most read",
+    "readLabel": "Read article",
+    "allPostsLabel": "See all posts",
+    "previousLabel": "Previous",
+    "nextLabel": "Next",
+    "posts": [
+      {
+        "id": "design-systems",
+        "title": "Building a design system that lasts",
+        "excerpt": "How we keep tokens small, documented and useful across four products.",
+        "category": "Design",
+        "date": "Nov 12, 2026",
+        "readTime": "6 min read",
+        "author": "Maya Chen",
+        "coverLabel": "Design cover"
+      },
+      {
+        "id": "shipping-notes",
+        "title": "Shipping notes from a small team",
+        "excerpt": "The release ritual that keeps our Fridays calm and our changes small.",
+        "category": "Process",
+        "date": "Nov 08, 2026",
+        "readTime": "4 min read",
+        "author": "Ari Miller",
+        "coverLabel": "Process cover"
+      },
+      {
+        "id": "type-on-screen",
+        "title": "Choosing type for dense screens",
+        "excerpt": "A practical look at scale, rhythm and readable line lengths on mobile.",
+        "category": "Typography",
+        "date": "Oct 29, 2026",
+        "readTime": "8 min read",
+        "author": "Nora Patel",
+        "coverLabel": "Type cover"
+      },
+      {
+        "id": "field-research",
+        "title": "What we learned in the field",
+        "excerpt": "Three customer visits that changed the shape of our onboarding.",
+        "category": "Research",
+        "date": "Oct 21, 2026",
+        "readTime": "5 min read",
+        "author": "Leo Grant",
+        "coverLabel": "Research cover"
+      },
+      {
+        "id": "color-in-code",
+        "title": "Color tokens without the guesswork",
+        "excerpt": "One palette, two themes and a naming scheme the whole team can hold.",
+        "category": "Engineering",
+        "date": "Oct 14, 2026",
+        "readTime": "7 min read",
+        "author": "Sam Rivera",
+        "coverLabel": "Color cover"
+      },
+      {
+        "id": "slower-mornings",
+        "title": "A case for slower mornings",
+        "excerpt": "Why our best planning happens before the first meeting of the day.",
+        "category": "Culture",
+        "date": "Oct 02, 2026",
+        "readTime": "3 min read",
+        "author": "Iris Cole",
+        "coverLabel": "Culture cover"
+      }
+    ]
+  },
+  "featuredTitle": "Featured post",
+  "featuredNote": "One lead story: a full cover, a beside layout, an overlay and a branded feature.",
+  "featured01Name": "Featured post 01",
+  "featured01Api": "design=\"featuredPost01\"",
+  "featured02Name": "Featured post 02",
+  "featured02Api": "design=\"featuredPost02\"",
+  "featured03Name": "Featured post 03",
+  "featured03Api": "design=\"featuredPost03\"",
+  "featured04Name": "Featured post 04",
+  "featured04Api": "design=\"featuredPost04\"",
+  "simpleTitle": "Simple",
+  "simpleNote": "Plain grids and lists. Each one changes the card count, cover shape or row treatment.",
+  "simple01Name": "Simple 01",
+  "simple01Api": "design=\"simple01\"",
+  "simple02Name": "Simple 02",
+  "simple02Api": "design=\"simple02\"",
+  "simple03Name": "Simple 03",
+  "simple03Api": "design=\"simple03\"",
+  "simple04Name": "Simple 04",
+  "simple04Api": "design=\"simple04\"",
+  "simple05Name": "Simple 05",
+  "simple05Api": "design=\"simple05\"",
+  "simple06Name": "Simple 06",
+  "simple06Api": "design=\"simple06\"",
+  "sidebarTitle": "Sidebar",
+  "sidebarNote": "A lead story paired with a narrow rail of shorter reading.",
+  "sidebar01Name": "Sidebar 01",
+  "sidebar01Api": "design=\"sidebar01\"",
+  "sidebar02Name": "Sidebar 02",
+  "sidebar02Api": "design=\"sidebar02\"",
+  "alternativeTitle": "Alternative",
+  "alternativeNote": "Flipped rows, uneven cards, ranked lines and a branded pair.",
+  "alternative01Name": "Alternative 01",
+  "alternative01Api": "design=\"alternative01\"",
+  "alternative02Name": "Alternative 02",
+  "alternative02Api": "design=\"alternative02\"",
+  "alternative03Name": "Alternative 03",
+  "alternative03Api": "design=\"alternative03\"",
+  "alternative04Name": "Alternative 04",
+  "alternative04Api": "design=\"alternative04\"",
+  "leftTitle": "Left aligned",
+  "leftNote": "A left heading over a pair of cards or a longer stack of rows.",
+  "left01Name": "Left aligned 01",
+  "left01Api": "design=\"leftAligned01\"",
+  "left02Name": "Left aligned 02",
+  "left02Api": "design=\"leftAligned02\"",
+  "centeredTitle": "Centered",
+  "centeredNote": "Centered headings and cards, with a centered call to action on the second design.",
+  "centered01Name": "Centered 01",
+  "centered01Api": "design=\"centered01\"",
+  "centered02Name": "Centered 02",
+  "centered02Api": "design=\"centered02\"",
+  "splitTitle": "Split",
+  "splitNote": "Cover and copy share the row. The second design puts the cover on the other side.",
+  "split01Name": "Split 01",
+  "split01Api": "design=\"split01\"",
+  "split02Name": "Split 02",
+  "split02Api": "design=\"split02\"",
+  "carouselTitle": "Carousel",
+  "carouselNote": "Previous and next buttons move a window of posts; the window wraps at both ends.",
+  "carousel01Name": "Carousel 01",
+  "carousel01Api": "design=\"carousel01\"",
+  "carousel02Name": "Carousel 02",
+  "carousel02Api": "design=\"carousel02\"",
+  "installCommand": "npx base-native add marketing-blog-sections",
+  "manualImport": "import { MarketingBlogSections } from 'base-native/marketing-blog-sections'",
+  "codeSample": "import { MarketingBlogSections, type MarketingBlogSectionCopy } from 'base-native/marketing-blog-sections'\n\nconst copy: MarketingBlogSectionCopy = {\n  eyebrow: 'Label',\n  heading: 'Label',\n  supporting: 'Label',\n  primaryAction: 'Label',\n  secondaryAction: 'Label',\n  featuredLabel: 'Label',\n  latestLabel: 'Label',\n  popularLabel: 'Label',\n  readLabel: 'Label',\n  allPostsLabel: 'Label',\n  previousLabel: 'Label',\n  nextLabel: 'Label',\n  posts: [],\n}\n\nexport function BlogSectionSample() {\n  return <MarketingBlogSections copy={copy} design=\"featuredPost01\" />\n}",
+  "api": [
+    {
+      "name": "design",
+      "kind": "MarketingBlogDesign",
+      "notes": "Required. One of the 24 named designs."
+    },
+    {
+      "name": "copy",
+      "kind": "MarketingBlogSectionCopy",
+      "notes": "Required. All visible words and the post list."
+    },
+    {
+      "name": "entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when the section mounts."
+    },
+    {
+      "name": "copy.posts",
+      "kind": "readonly BlogPost[]",
+      "notes": "Required. Six posts render across the six-card design."
+    },
+    {
+      "name": "BlogPost.id",
+      "kind": "string",
+      "notes": "Required. React key for the post."
+    },
+    {
+      "name": "BlogPost.title",
+      "kind": "string",
+      "notes": "Required. Post headline."
+    },
+    {
+      "name": "BlogPost.excerpt",
+      "kind": "string",
+      "notes": "Required. Short summary."
+    },
+    {
+      "name": "BlogPost.category",
+      "kind": "string",
+      "notes": "Required. Kicker above the headline."
+    },
+    {
+      "name": "BlogPost.date",
+      "kind": "string",
+      "notes": "Required. Publication line."
+    },
+    {
+      "name": "BlogPost.readTime",
+      "kind": "string",
+      "notes": "Required. Reading length line."
+    },
+    {
+      "name": "BlogPost.author",
+      "kind": "string",
+      "notes": "Required. Byline."
+    },
+    {
+      "name": "BlogPost.coverLabel",
+      "kind": "string",
+      "notes": "Required. Text shown on the cover plate."
+    },
+    {
+      "name": "pickBlogDesignFamily",
+      "kind": "(design: MarketingBlogDesign) => BlogDesignFamily",
+      "notes": "Returns the family that owns a design."
+    },
+    {
+      "name": "pickNextCarouselIndex",
+      "kind": "(current: number, total: number, direction) => number",
+      "notes": "Wraps the carousel index in either direction."
+    },
+    {
+      "name": "pickCarouselWindow",
+      "kind": "<T>(items: readonly T[], start: number, size: number) => readonly T[]",
+      "notes": "Returns a wrapped window of posts for the carousel."
+    }
+  ]
+}
