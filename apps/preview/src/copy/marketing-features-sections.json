@@ -1,0 +1,334 @@
+{
+  "title": "Marketing features sections",
+  "description": "Ten feature-section families on one board: alternating rows, icon grids, image and screen compositions, tabbed mockups, integration chains, and four inverted brand designs.",
+  "eyebrow": "Platform",
+  "sectionTitle": "Everything your team needs in one place",
+  "supporting": "Bring the work together, keep every step visible, and give each person a clear next move.",
+  "items": [
+    {
+      "id": "routing",
+      "title": "Smart routing",
+      "body": "Send each request to the right person without a manual handoff."
+    },
+    {
+      "id": "insights",
+      "title": "Live insights",
+      "body": "Watch the numbers change as the work happens, not at the end of the week."
+    },
+    {
+      "id": "control",
+      "title": "Fine-grained control",
+      "body": "Set the permissions, the pace, and the rules that fit your team."
+    },
+    {
+      "id": "support",
+      "title": "Always-on support",
+      "body": "Get an answer when you need it, from people who know the product."
+    }
+  ],
+  "primaryLabel": "Start building",
+  "secondaryLabel": "See how it works",
+  "mockupLabel": "Product overview",
+  "imageLabel": "Product image",
+  "integrationLabel": "Your workspace",
+  "integrations": ["Calendar", "Documents", "Messages", "Analytics"],
+  "tabs": ["Overview", "Activity", "Reports", "Settings"],
+  "groups": {
+    "alternating": {
+      "title": "Alternating",
+      "note": "Rows switch sides as the list goes down. Later designs add a second column and different actions."
+    },
+    "simpleIcons": {
+      "title": "Simple icons",
+      "note": "A short heading over a compact icon grid. The column count changes with each design."
+    },
+    "iconsAndImage": {
+      "title": "Icons and image",
+      "note": "An art panel sits beside the icon list. The panel moves side in the later designs."
+    },
+    "iconCards": {
+      "title": "Icon cards",
+      "note": "Each feature gets a bordered card. The second design uses three cards per row."
+    },
+    "centerMockup": {
+      "title": "Center mockup",
+      "note": "A centered heading and screen sit over a short row of icon features."
+    },
+    "iconsAndMockup": {
+      "title": "Icons and mockup",
+      "note": "Eight compositions move the screen left and right and change the grid and panel length."
+    },
+    "largeScreenMockup": {
+      "title": "Large screen mockup",
+      "note": "A wide screen takes the row below the features in the first design and centers in the second."
+    },
+    "tabsMockup": {
+      "title": "Tabs mockup",
+      "note": "Twelve designs pair a pressable tab strip with a screen of a different length."
+    },
+    "integrationIcons": {
+      "title": "Integration icons",
+      "note": "A hub label connects to a grid of connected services. Later designs drop the action row."
+    },
+    "simpleIconsBrand": {
+      "title": "Simple icons brand",
+      "note": "The inverted brand surface keeps the four icon grids on a dark field."
+    }
+  },
+  "designs": {
+    "alternating01": {
+      "name": "Alternating 01",
+      "api": "design=\"alternating01\""
+    },
+    "alternating02": {
+      "name": "Alternating 02",
+      "api": "design=\"alternating02\""
+    },
+    "alternating03": {
+      "name": "Alternating 03",
+      "api": "design=\"alternating03\""
+    },
+    "alternating04": {
+      "name": "Alternating 04",
+      "api": "design=\"alternating04\""
+    },
+    "simpleIcons01": {
+      "name": "Simple icons 01",
+      "api": "design=\"simpleIcons01\""
+    },
+    "simpleIcons02": {
+      "name": "Simple icons 02",
+      "api": "design=\"simpleIcons02\""
+    },
+    "simpleIcons03": {
+      "name": "Simple icons 03",
+      "api": "design=\"simpleIcons03\""
+    },
+    "simpleIcons04": {
+      "name": "Simple icons 04",
+      "api": "design=\"simpleIcons04\""
+    },
+    "iconsAndImage01": {
+      "name": "Icons and image 01",
+      "api": "design=\"iconsAndImage01\""
+    },
+    "iconsAndImage02": {
+      "name": "Icons and image 02",
+      "api": "design=\"iconsAndImage02\""
+    },
+    "iconsAndImage03": {
+      "name": "Icons and image 03",
+      "api": "design=\"iconsAndImage03\""
+    },
+    "iconsAndImage04": {
+      "name": "Icons and image 04",
+      "api": "design=\"iconsAndImage04\""
+    },
+    "iconCards01": {
+      "name": "Icon cards 01",
+      "api": "design=\"iconCards01\""
+    },
+    "iconCards02": {
+      "name": "Icon cards 02",
+      "api": "design=\"iconCards02\""
+    },
+    "centerMockup01": {
+      "name": "Center mockup 01",
+      "api": "design=\"centerMockup01\""
+    },
+    "centerMockup02": {
+      "name": "Center mockup 02",
+      "api": "design=\"centerMockup02\""
+    },
+    "iconsAndMockup01": {
+      "name": "Icons and mockup 01",
+      "api": "design=\"iconsAndMockup01\""
+    },
+    "iconsAndMockup02": {
+      "name": "Icons and mockup 02",
+      "api": "design=\"iconsAndMockup02\""
+    },
+    "iconsAndMockup03": {
+      "name": "Icons and mockup 03",
+      "api": "design=\"iconsAndMockup03\""
+    },
+    "iconsAndMockup04": {
+      "name": "Icons and mockup 04",
+      "api": "design=\"iconsAndMockup04\""
+    },
+    "iconsAndMockup05": {
+      "name": "Icons and mockup 05",
+      "api": "design=\"iconsAndMockup05\""
+    },
+    "iconsAndMockup06": {
+      "name": "Icons and mockup 06",
+      "api": "design=\"iconsAndMockup06\""
+    },
+    "iconsAndMockup07": {
+      "name": "Icons and mockup 07",
+      "api": "design=\"iconsAndMockup07\""
+    },
+    "iconsAndMockup08": {
+      "name": "Icons and mockup 08",
+      "api": "design=\"iconsAndMockup08\""
+    },
+    "largeScreenMockup01": {
+      "name": "Large screen mockup 01",
+      "api": "design=\"largeScreenMockup01\""
+    },
+    "largeScreenMockup02": {
+      "name": "Large screen mockup 02",
+      "api": "design=\"largeScreenMockup02\""
+    },
+    "tabsMockup01": {
+      "name": "Tabs mockup 01",
+      "api": "design=\"tabsMockup01\""
+    },
+    "tabsMockup02": {
+      "name": "Tabs mockup 02",
+      "api": "design=\"tabsMockup02\""
+    },
+    "tabsMockup03": {
+      "name": "Tabs mockup 03",
+      "api": "design=\"tabsMockup03\""
+    },
+    "tabsMockup04": {
+      "name": "Tabs mockup 04",
+      "api": "design=\"tabsMockup04\""
+    },
+    "tabsMockup05": {
+      "name": "Tabs mockup 05",
+      "api": "design=\"tabsMockup05\""
+    },
+    "tabsMockup06": {
+      "name": "Tabs mockup 06",
+      "api": "design=\"tabsMockup06\""
+    },
+    "tabsMockup07": {
+      "name": "Tabs mockup 07",
+      "api": "design=\"tabsMockup07\""
+    },
+    "tabsMockup08": {
+      "name": "Tabs mockup 08",
+      "api": "design=\"tabsMockup08\""
+    },
+    "tabsMockup09": {
+      "name": "Tabs mockup 09",
+      "api": "design=\"tabsMockup09\""
+    },
+    "tabsMockup10": {
+      "name": "Tabs mockup 10",
+      "api": "design=\"tabsMockup10\""
+    },
+    "tabsMockup11": {
+      "name": "Tabs mockup 11",
+      "api": "design=\"tabsMockup11\""
+    },
+    "tabsMockup12": {
+      "name": "Tabs mockup 12",
+      "api": "design=\"tabsMockup12\""
+    },
+    "integrationIcons01": {
+      "name": "Integration icons 01",
+      "api": "design=\"integrationIcons01\""
+    },
+    "integrationIcons02": {
+      "name": "Integration icons 02",
+      "api": "design=\"integrationIcons02\""
+    },
+    "integrationIcons03": {
+      "name": "Integration icons 03",
+      "api": "design=\"integrationIcons03\""
+    },
+    "integrationIcons04": {
+      "name": "Integration icons 04",
+      "api": "design=\"integrationIcons04\""
+    },
+    "simpleIconsBrand01": {
+      "name": "Simple icons brand 01",
+      "api": "design=\"simpleIconsBrand01\""
+    },
+    "simpleIconsBrand02": {
+      "name": "Simple icons brand 02",
+      "api": "design=\"simpleIconsBrand02\""
+    },
+    "simpleIconsBrand03": {
+      "name": "Simple icons brand 03",
+      "api": "design=\"simpleIconsBrand03\""
+    },
+    "simpleIconsBrand04": {
+      "name": "Simple icons brand 04",
+      "api": "design=\"simpleIconsBrand04\""
+    }
+  },
+  "installCommand": "npx base-native add marketing-features-sections",
+  "manualImport": "import { MarketingFeaturesSection } from 'base-native/marketing-features-sections'",
+  "codeSample": "import { MarketingFeaturesSection } from 'base-native/marketing-features-sections'\n\nexport function FeaturesSample() {\n  return (\n    <MarketingFeaturesSection\n      design=\"alternating01\"\n      entrance=\"none\"\n      eyebrow=\"Platform\"\n      title=\"Everything your team needs in one place\"\n      supporting=\"Bring the work together.\"\n      items={[]}\n      primaryLabel=\"Start building\"\n      secondaryLabel={null}\n      mockupLabel=\"Product overview\"\n      imageLabel=\"Product image\"\n      integrationLabel=\"Your workspace\"\n      integrations={null}\n      tabs={null}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "design",
+      "kind": "46 named designs",
+      "notes": "Required. Picks the family, the number, and the tone."
+    },
+    {
+      "name": "eyebrow",
+      "kind": "string",
+      "notes": "Required. Small line above the title."
+    },
+    {
+      "name": "title",
+      "kind": "string",
+      "notes": "Required. Section heading."
+    },
+    {
+      "name": "supporting",
+      "kind": "string",
+      "notes": "Required. Line below the heading."
+    },
+    {
+      "name": "items",
+      "kind": "readonly FeatureItem[]",
+      "notes": "Required. Each item has an id, a title, and a body."
+    },
+    {
+      "name": "primaryLabel",
+      "kind": "string",
+      "notes": "Required. Label on the main action."
+    },
+    {
+      "name": "secondaryLabel",
+      "kind": "string | null",
+      "notes": "Null hides the second action."
+    },
+    {
+      "name": "mockupLabel",
+      "kind": "string",
+      "notes": "Required. Text inside the screen panel."
+    },
+    {
+      "name": "imageLabel",
+      "kind": "string",
+      "notes": "Required. Text inside the image panel."
+    },
+    {
+      "name": "integrationLabel",
+      "kind": "string",
+      "notes": "Required. Text inside the integration hub."
+    },
+    {
+      "name": "integrations",
+      "kind": "readonly string[] | null",
+      "notes": "Required. Labels on the integration nodes."
+    },
+    {
+      "name": "tabs",
+      "kind": "readonly string[] | null",
+      "notes": "Required. Labels on the tabs mockup strip."
+    },
+    {
+      "name": "entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when the section mounts."
+    }
+  ]
+}
