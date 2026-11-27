@@ -1,0 +1,241 @@
+{
+  "title": "Marketing FAQ sections",
+  "description": "Question and answer sections for product pages. Simple designs show every answer; accordion designs open one or several.",
+  "simpleTitle": "Simple",
+  "simpleNote": "Answers stay on the page. The four designs are list, cards, numbered and split.",
+  "accordionTitle": "Accordion",
+  "accordionNote": "A press opens the answer. List and numbered keep one answer open; cards and split keep several.",
+  "simpleBrandTitle": "Simple brand",
+  "simpleBrandNote": "The four simple designs on a dark brand panel.",
+  "accordionBrandTitle": "Accordion brand",
+  "accordionBrandNote": "The four accordion designs on a dark brand panel.",
+  "ordersItems": [
+    {
+      "id": "delivery",
+      "question": "When does my order arrive?",
+      "answer": "Standard orders arrive in three to five working days."
+    },
+    {
+      "id": "tracking",
+      "question": "Can I track a shipment?",
+      "answer": "A tracking link is in the dispatch email."
+    },
+    {
+      "id": "changes",
+      "question": "Can I change a delivery address?",
+      "answer": "The address can change until the parcel is scanned."
+    }
+  ],
+  "billingItems": [
+    {
+      "id": "cycle",
+      "question": "How does billing work?",
+      "answer": "Cards are charged at the start of each monthly cycle."
+    },
+    {
+      "id": "methods",
+      "question": "Which cards do you accept?",
+      "answer": "Visa, Mastercard and Amex are accepted."
+    },
+    {
+      "id": "invoice",
+      "question": "Where is my invoice?",
+      "answer": "Every receipt stays in the billing page."
+    }
+  ],
+  "accountItems": [
+    {
+      "id": "invite",
+      "question": "How do I invite a teammate?",
+      "answer": "Open members and send an invite from the workspace menu."
+    },
+    {
+      "id": "roles",
+      "question": "Can roles change later?",
+      "answer": "An owner can change a role at any time."
+    },
+    {
+      "id": "access",
+      "question": "What if I lose access?",
+      "answer": "Use the recovery link sent to your account email."
+    }
+  ],
+  "supportItems": [
+    {
+      "id": "hours",
+      "question": "When is support open?",
+      "answer": "The team answers on weekdays from nine to six."
+    },
+    {
+      "id": "response",
+      "question": "How fast is a reply?",
+      "answer": "Most messages get a first reply within one working day."
+    },
+    {
+      "id": "docs",
+      "question": "Where are the guides?",
+      "answer": "The help center has setup and troubleshooting guides."
+    }
+  ],
+  "simple01Case": "Simple 01",
+  "simple01Api": "design=\"simple01\"",
+  "simple01Eyebrow": "Before you buy",
+  "simple01Heading": "Delivery questions",
+  "simple01Supporting": "The short answers, all on one page.",
+  "simple01Action": "Read the delivery guide",
+  "simple02Case": "Simple 02",
+  "simple02Api": "design=\"simple02\"",
+  "simple02Eyebrow": "Payments",
+  "simple02Heading": "Billing questions",
+  "simple02Supporting": "Two short answers side by side.",
+  "simple02Action": "See billing details",
+  "simple03Case": "Simple 03",
+  "simple03Api": "design=\"simple03\"",
+  "simple03Eyebrow": "Workspace",
+  "simple03Heading": "Account questions",
+  "simple03Supporting": "Numbered steps for a quick scan.",
+  "simple03Action": "Open the member guide",
+  "simple04Case": "Simple 04",
+  "simple04Api": "design=\"simple04\"",
+  "simple04Eyebrow": "Help",
+  "simple04Heading": "Support questions",
+  "simple04Supporting": "Questions on one side, answers on the other.",
+  "simple04Action": "Visit the help center",
+  "accordion01Case": "Accordion 01",
+  "accordion01Api": "design=\"accordion01\"",
+  "accordion01Eyebrow": "Before you buy",
+  "accordion01Heading": "Delivery FAQs",
+  "accordion01Supporting": "Press a question to see the answer.",
+  "accordion01Action": "Shipping help",
+  "accordion02Case": "Accordion 02",
+  "accordion02Api": "design=\"accordion02\"",
+  "accordion02Eyebrow": "Payments",
+  "accordion02Heading": "Billing FAQs",
+  "accordion02Supporting": "Several answers can stay open at once.",
+  "accordion02Action": "Billing help",
+  "accordion03Case": "Accordion 03",
+  "accordion03Api": "design=\"accordion03\"",
+  "accordion03Eyebrow": "Workspace",
+  "accordion03Heading": "Account FAQs",
+  "accordion03Supporting": "One numbered answer at a time.",
+  "accordion03Action": "Account help",
+  "accordion04Case": "Accordion 04",
+  "accordion04Api": "design=\"accordion04\"",
+  "accordion04Eyebrow": "Help",
+  "accordion04Heading": "Support FAQs",
+  "accordion04Supporting": "Open the questions you need, side by side.",
+  "accordion04Action": "Contact support",
+  "simpleBrand01Case": "Simple brand 01",
+  "simpleBrand01Api": "design=\"simpleBrand01\"",
+  "simpleBrand01Eyebrow": "Delivery",
+  "simpleBrand01Heading": "Answers on delivery",
+  "simpleBrand01Supporting": "Every delivery answer on a brand panel.",
+  "simpleBrand01Action": "Delivery guide",
+  "simpleBrand02Case": "Simple brand 02",
+  "simpleBrand02Api": "design=\"simpleBrand02\"",
+  "simpleBrand02Eyebrow": "Billing",
+  "simpleBrand02Heading": "Answers on billing",
+  "simpleBrand02Supporting": "Billing answers in brand cards.",
+  "simpleBrand02Action": "Billing guide",
+  "simpleBrand03Case": "Simple brand 03",
+  "simpleBrand03Api": "design=\"simpleBrand03\"",
+  "simpleBrand03Eyebrow": "Account",
+  "simpleBrand03Heading": "Answers on accounts",
+  "simpleBrand03Supporting": "Numbered answers on the brand panel.",
+  "simpleBrand03Action": "Account guide",
+  "simpleBrand04Case": "Simple brand 04",
+  "simpleBrand04Api": "design=\"simpleBrand04\"",
+  "simpleBrand04Eyebrow": "Support",
+  "simpleBrand04Heading": "Answers on support",
+  "simpleBrand04Supporting": "Brand split answers, ready to scan.",
+  "simpleBrand04Action": "Support guide",
+  "accordionBrand01Case": "Accordion brand 01",
+  "accordionBrand01Api": "design=\"accordionBrand01\"",
+  "accordionBrand01Eyebrow": "Delivery",
+  "accordionBrand01Heading": "Delivery on the brand panel",
+  "accordionBrand01Supporting": "Open one delivery answer at a time.",
+  "accordionBrand01Action": "Delivery FAQ",
+  "accordionBrand02Case": "Accordion brand 02",
+  "accordionBrand02Api": "design=\"accordionBrand02\"",
+  "accordionBrand02Eyebrow": "Billing",
+  "accordionBrand02Heading": "Billing on the brand panel",
+  "accordionBrand02Supporting": "Brand cards can stay open together.",
+  "accordionBrand02Action": "Billing FAQ",
+  "accordionBrand03Case": "Accordion brand 03",
+  "accordionBrand03Api": "design=\"accordionBrand03\"",
+  "accordionBrand03Eyebrow": "Account",
+  "accordionBrand03Heading": "Accounts on the brand panel",
+  "accordionBrand03Supporting": "Numbered brand questions, one at a time.",
+  "accordionBrand03Action": "Account FAQ",
+  "accordionBrand04Case": "Accordion brand 04",
+  "accordionBrand04Api": "design=\"accordionBrand04\"",
+  "accordionBrand04Eyebrow": "Support",
+  "accordionBrand04Heading": "Support on the brand panel",
+  "accordionBrand04Supporting": "Open several brand answers side by side.",
+  "accordionBrand04Action": "Support FAQ",
+  "installCommand": "npx base-native add marketing-faq-sections",
+  "manualImport": "import { MarketingFaqSection } from 'base-native/marketing-faq-sections'",
+  "codeSample": "import { MarketingFaqSection } from 'base-native/marketing-faq-sections'\n\nexport function ProductFaq() {\n  return (\n    <MarketingFaqSection\n      design=\"accordion02\"\n      title=\"Billing questions\"\n      supporting=\"Several answers can stay open at once.\"\n      items={[\n        {\n          id: 'cycle',\n          question: 'How does billing work?',\n          answer: 'Cards are charged at the start of each monthly cycle.',\n        },\n      ]}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "design",
+      "kind": "simple01 | ... | accordionBrand04",
+      "notes": "Required. Picks one of the sixteen arrangements."
+    },
+    {
+      "name": "items",
+      "kind": "readonly MarketingFaqItem[]",
+      "notes": "Required. Each item has an id, a question and an answer."
+    },
+    {
+      "name": "title",
+      "kind": "string",
+      "notes": "Required. The section heading."
+    },
+    {
+      "name": "eyebrow",
+      "kind": "string",
+      "notes": "Optional label above the heading."
+    },
+    {
+      "name": "supporting",
+      "kind": "string",
+      "notes": "Optional line below the heading."
+    },
+    {
+      "name": "actionLabel",
+      "kind": "string",
+      "notes": "Optional action beside the heading."
+    },
+    {
+      "name": "onActionPress",
+      "kind": "() => void",
+      "notes": "Called when the heading action is pressed."
+    },
+    {
+      "name": "defaultOpenIds",
+      "kind": "readonly string[]",
+      "notes": "Questions open on the first render of an accordion."
+    },
+    {
+      "name": "openIds",
+      "kind": "readonly string[]",
+      "notes": "Controls which accordion questions are open."
+    },
+    {
+      "name": "onOpenIdsChange",
+      "kind": "(nextOpenIds) => void",
+      "notes": "Called with the next open questions after a press."
+    },
+    {
+      "name": "entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when the section mounts."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Applied to the section root."
+    }
+  ]
+}
