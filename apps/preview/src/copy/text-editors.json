@@ -1,0 +1,130 @@
+{
+  "title": "Text editors",
+  "description": "A writing surface with a toolbar above it, a floating bar over its lower edge, or a contextual formatting bubble. The advanced bar adds font, links, and images.",
+  "standardTitle": "Standard editors",
+  "standardNote": "The formatting bar sits above the writing area. Small and medium sizes share the same actions.",
+  "smallName": "Small standard",
+  "standardSmallApi": "TextEditor size=\"sm\"\nTextEditorToolbar\nTextEditorSurface",
+  "mediumName": "Medium standard",
+  "standardMediumApi": "TextEditor\nTextEditorToolbar\nTextEditorSurface",
+  "smallText": "A short note about the launch. Pick a mark to format the whole note.",
+  "mediumText": "Release notes\n\nThe release is ready for review. Summarize the change, list what shipped, and share it with the team before Friday.",
+  "smallPlaceholder": "Write a short note",
+  "mediumPlaceholder": "Write the release notes",
+  "floatingTitle": "Floating toolbar",
+  "floatingNote": "The bar floats over the lower edge of the writing area, so the text keeps the full width.",
+  "floatingSmallName": "Small floating",
+  "floatingSmallApi": "TextEditor size=\"sm\" toolbar=\"floating\"\nTextEditorSurface\nTextEditorToolbar",
+  "floatingMediumName": "Medium floating",
+  "floatingMediumApi": "TextEditor toolbar=\"floating\"\nTextEditorSurface\nTextEditorToolbar",
+  "floatingSmallText": "A floating draft. The bar stays close to where you write.",
+  "floatingMediumText": "Meeting notes\n\nAgenda: review the roadmap, confirm the release date, and collect open questions. Add action items under each topic.",
+  "contextualTitle": "Contextual formatting",
+  "contextualNote": "The bubble shows the active mark above the writing area. Advanced adds font, link, and image actions.",
+  "contextBasicName": "Basic bubble",
+  "contextBasicApi": "TextEditor toolbar=\"contextual\"\nTextEditorTooltip\nTextEditorSurface",
+  "contextAdvancedName": "Advanced bubble",
+  "contextAdvancedApi": "TextEditor level=\"advanced\" toolbar=\"contextual\"\nTextEditorTooltip\nTextEditorSurface",
+  "contextText": "Select a phrase, then choose a mark from the bubble.",
+  "tooltipTitle": "Formatting",
+  "tooltipHint": "The active mark is shown here.",
+  "labels": {
+    "bold": "Bold",
+    "italic": "Italic",
+    "underline": "Underline",
+    "color": "Text color",
+    "alignLeft": "Align left",
+    "alignCenter": "Align center",
+    "alignRight": "Align right",
+    "bulletList": "Bulleted list",
+    "orderedList": "Numbered list",
+    "font": "Font",
+    "link": "Insert link",
+    "image": "Insert image"
+  },
+  "installCommand": "npx base-native add text-editors",
+  "manualImport": "import { TextEditor, TextEditorSurface, TextEditorToolbar } from 'base-native/text-editors'",
+  "codeSample": "import { TextEditor, TextEditorSurface, TextEditorToolbar } from 'base-native/text-editors'\n\nexport function EditorSample() {\n  return (\n    <TextEditor labels={labels} size=\"sm\" toolbar=\"floating\">\n      <TextEditorSurface />\n      <TextEditorToolbar />\n    </TextEditor>\n  )\n}",
+  "api": [
+    {
+      "name": "TextEditor children",
+      "kind": "ReactNode",
+      "notes": "The surface, toolbar, or tooltip parts."
+    },
+    {
+      "name": "TextEditor labels",
+      "kind": "EditorLabels",
+      "notes": "Required. Accessible name for each action."
+    },
+    {
+      "name": "TextEditor size",
+      "kind": "sm | md",
+      "notes": "Default md."
+    },
+    {
+      "name": "TextEditor level",
+      "kind": "basic | advanced",
+      "notes": "Default basic. Advanced adds font, link, and image."
+    },
+    {
+      "name": "TextEditor toolbar",
+      "kind": "static | floating | contextual",
+      "notes": "Default static."
+    },
+    {
+      "name": "TextEditor value",
+      "kind": "string",
+      "notes": "Optional. Controlled text."
+    },
+    {
+      "name": "TextEditor defaultValue",
+      "kind": "string",
+      "notes": "Optional. Initial text."
+    },
+    {
+      "name": "TextEditor onChangeText",
+      "kind": "(text: string) => void",
+      "notes": "Optional. Runs on each edit."
+    },
+    {
+      "name": "TextEditor placeholder",
+      "kind": "string",
+      "notes": "Optional. Hint and accessible name."
+    },
+    {
+      "name": "TextEditor style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "TextEditor entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    },
+    {
+      "name": "TextEditorSurface style",
+      "kind": "StyleProp<TextStyle>",
+      "notes": "Extra text layout."
+    },
+    {
+      "name": "TextEditorToolbar style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the bar."
+    },
+    {
+      "name": "TextEditorTooltip title",
+      "kind": "string",
+      "notes": "Required. Bubble heading."
+    },
+    {
+      "name": "TextEditorTooltip hint",
+      "kind": "string",
+      "notes": "Required. Supporting line."
+    },
+    {
+      "name": "TextEditorTooltip style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the bubble."
+    }
+  ]
+}
