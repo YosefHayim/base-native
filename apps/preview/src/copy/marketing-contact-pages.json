@@ -1,0 +1,146 @@
+{
+  "title": "Contact pages",
+  "description": "Ten complete contact pages: simple and split forms, direct links, maps, icon rows, icon cards and a tabbed support page. Each page keeps its brand bar and footer.",
+  "words": {
+    "brand": "Untitled",
+    "navProduct": "Product",
+    "navCompany": "Company",
+    "navContact": "Contact",
+    "navAction": "Get started",
+    "footerNote": "© 2026 Untitled. Ready when you are.",
+    "formTitle": "Send a message",
+    "nameLabel": "Full name",
+    "namePlaceholder": "Jane Cooper",
+    "emailLabel": "Work email",
+    "emailPlaceholder": "jane@example.com",
+    "messageLabel": "Your message",
+    "messagePlaceholder": "Write a few sentences about what you need.",
+    "sendLabel": "Send message",
+    "sentLine": "Thanks. Your message is with our team.",
+    "channels": [
+      { "id": "email", "label": "Email", "detail": "hello@example.com" },
+      { "id": "phone", "label": "Phone", "detail": "+1 (555) 010-2030" },
+      {
+        "id": "studio",
+        "label": "Studio",
+        "detail": "21 King Street, San Francisco"
+      },
+      { "id": "hours", "label": "Hours", "detail": "Monday to Friday, 9 to 5" }
+    ],
+    "linksTitle": "Direct lines",
+    "linksNote": "Pick the team that can help fastest.",
+    "mapLabel": "Studio map",
+    "mapNote": "21 King Street, San Francisco",
+    "imageLabel": "Inside the studio",
+    "imageNote": "A quiet room for focused work.",
+    "tabs": ["General", "Sales", "Support"],
+    "tabLines": [
+      "General questions go to hello@example.com.",
+      "Sales questions go to sales@example.com.",
+      "Support questions go to support@example.com."
+    ],
+    "tabNote": "Choose a topic to see the details.",
+    "pages": {
+      "simpleForm": {
+        "eyebrow": "Contact us",
+        "title": "Tell us what you need",
+        "supporting": "Write to our team and we will reply on the next business day."
+      },
+      "formWithMap": {
+        "eyebrow": "Find us",
+        "title": "Come by or write in",
+        "supporting": "The studio is easy to reach. Send a note if you would rather plan ahead."
+      },
+      "formWithImage": {
+        "eyebrow": "Say hello",
+        "title": "We would love to hear from you",
+        "supporting": "Tell us about the work and we will point you to the right person."
+      },
+      "simpleLinks": {
+        "eyebrow": "Direct lines",
+        "title": "Reach the right team",
+        "supporting": "Choose the fastest way to get an answer."
+      },
+      "map": {
+        "eyebrow": "Visit",
+        "title": "Find the studio",
+        "supporting": "Our door is open during working hours."
+      },
+      "simpleIcons": {
+        "eyebrow": "Get in touch",
+        "title": "Four ways to reach us",
+        "supporting": "Pick the channel that suits your question."
+      },
+      "iconsWithForm": {
+        "eyebrow": "Support",
+        "title": "We are here to help",
+        "supporting": "Check the quick details first, then send the form."
+      },
+      "iconsWithImage": {
+        "eyebrow": "Our place",
+        "title": "Meet us where we work",
+        "supporting": "A calm studio for focused work and good conversations."
+      },
+      "iconCards": {
+        "eyebrow": "Contact",
+        "title": "Every way to say hello",
+        "supporting": "Details for email, calls, visits and opening hours."
+      },
+      "featureTabsWithMap": {
+        "eyebrow": "Plan a visit",
+        "title": "Questions before you come",
+        "supporting": "Pick a topic and see where to go next."
+      }
+    }
+  },
+  "samples": {
+    "groupTitle": "All contact pages",
+    "groupNote": "Ten complete pages. Every heading, field, channel and panel comes from the shared copy object.",
+    "api": "ContactScreen",
+    "simpleForm": "Simple form",
+    "formWithMap": "Form with map",
+    "formWithImage": "Form with image",
+    "simpleLinks": "Simple links",
+    "map": "Map",
+    "simpleIcons": "Simple icons",
+    "iconsWithForm": "Icons with form",
+    "iconsWithImage": "Icons with image",
+    "iconCards": "Icon cards",
+    "featureTabsWithMap": "Feature tabs with map"
+  },
+  "installCommand": "npx base-native add marketing-contact-pages",
+  "manualImport": "import { ContactScreen } from 'base-native/marketing-contact-pages'",
+  "codeSample": "import { ContactScreen } from 'base-native/marketing-contact-pages'\nimport copy from '@/copy/marketing-contact-pages.json'\n\nexport function ContactPageSample() {\n  return <ContactScreen page=\"simpleForm\" words={copy.words} />\n}",
+  "api": [
+    {
+      "name": "page",
+      "kind": "simpleForm | formWithMap | formWithImage | simpleLinks | map | simpleIcons | iconsWithForm | iconsWithImage | iconCards | featureTabsWithMap",
+      "notes": "Required. Chooses the whole page composition."
+    },
+    {
+      "name": "words",
+      "kind": "ContactWords",
+      "notes": "Required. Every visible word, channel and page heading."
+    },
+    {
+      "name": "words.pages",
+      "kind": "Record<ContactPage, ContactPageWords>",
+      "notes": "Required. One eyebrow, title and supporting line per page."
+    },
+    {
+      "name": "words.channels",
+      "kind": "readonly ContactChannel[]",
+      "notes": "Required. Label and detail pairs shown as icons, cards or links."
+    },
+    {
+      "name": "entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when the page mounts."
+    },
+    {
+      "name": "readContactLayout",
+      "kind": "(page: ContactPage) => ContactLayout",
+      "notes": "Returns the arrangement, centering and split flags for a page."
+    }
+  ]
+}

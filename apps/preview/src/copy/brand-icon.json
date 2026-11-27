@@ -1,0 +1,43 @@
+{
+  "title": "Brand icon",
+  "description": "Exact symbols from the pre-refactor social buttons and store glyphs, with a monochrome variant when a color is supplied.",
+  "namesTitle": "Registered brands",
+  "namesNote": "name picks a mark. Each one renders its registered SVG without redrawing the path.",
+  "overridesTitle": "Color override",
+  "overridesNote": "color switches to the original monochrome geometry and replaces the inherited fill.",
+  "sourceTitle": "Original symbols",
+  "sourceNote": "Google keeps four color paths and TikTok keeps its offset canvas; the mono forms use single-color geometry.",
+  "mono": "Monochrome",
+  "brand": "Brand color",
+  "google": "Google",
+  "figma": "Figma",
+  "monoApi": "color={theme.foreground}",
+  "brandApi": "name=\"github\"",
+  "googleApi": "name=\"google\"",
+  "figmaApi": "name=\"figma\"",
+  "installCommand": "npx base-native add brand-icon",
+  "manualImport": "import { BrandIcon } from 'base-native/brand-icon'",
+  "codeSample": "import { BrandIcon } from 'base-native/brand-icon'\n\nexport function GoogleMark() {\n  return <BrandIcon name=\"google\" width={24} />\n}",
+  "api": [
+    {
+      "name": "name",
+      "kind": "BrandIconName",
+      "notes": "Required. Picks the registered mark."
+    },
+    {
+      "name": "color",
+      "kind": "string",
+      "notes": "Optional. Switches to the monochrome mark and overrides the inherited fill."
+    },
+    {
+      "name": "width",
+      "kind": "number",
+      "notes": "Default 24, or the height when only height is set."
+    },
+    {
+      "name": "height",
+      "kind": "number",
+      "notes": "Default 24, or the width when only width is set."
+    }
+  ]
+}

@@ -1,0 +1,1040 @@
+{
+  "title": "Marketing content and rich-text sections",
+  "description": "Twenty-two article layouts for announcements, help screens, documentation and long-form reading. Large images, split images, compact entries and guided documents share one typed control.",
+  "installCommand": "npx base-native add marketing-content-rich-text-sections",
+  "manualImport": "import { MarketingContentSection } from 'base-native/marketing-content-rich-text-sections'",
+  "codeSample": "import { MarketingContentSection } from 'base-native/marketing-content-rich-text-sections'\n\nexport function ArticleSample({ content }) {\n  return (\n    <MarketingContentSection\n      content={content}\n      variant=\"richText01\"\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "MarketingContentSection variant",
+      "kind": "largeImage01 | largeImage02 | largeImage03 | largeImage04 | splitImage01 | splitImage02 | splitImage03 | splitImage04 | alternative01 | alternative02 | alternative03 | simple | additionalSplitImage01 | additionalSplitImage02 | additionalSplitImage03 | simple01 | simple02 | simple03 | simple04 | simple05 | richText01 | richText02",
+      "notes": "Required. Picks the composition and which supporting blocks appear."
+    },
+    {
+      "name": "MarketingContentSection content",
+      "kind": "MarketingContentCopy",
+      "notes": "Required. Every visible heading, paragraph, link and image label."
+    },
+    {
+      "name": "MarketingContentSection entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when the section mounts."
+    },
+    {
+      "name": "MarketingContentSection style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the section root."
+    },
+    {
+      "name": "MarketingContentCopy paragraphs",
+      "kind": "readonly string[]",
+      "notes": "Article body shown below the summary."
+    },
+    {
+      "name": "MarketingContentCopy bullets",
+      "kind": "readonly string[]",
+      "notes": "Short points drawn with a mark instead of a text glyph."
+    },
+    {
+      "name": "MarketingContentCopy links",
+      "kind": "readonly MarketingContentLink[]",
+      "notes": "Feeds both the contents aside and the related list."
+    },
+    {
+      "name": "MarketingContentCopy blocks",
+      "kind": "readonly MarketingTextBlock[]",
+      "notes": "Named sections for documents and the first callout."
+    },
+    {
+      "name": "readContentLayout",
+      "kind": "(variant: MarketingContentVariant) => MarketingContentLayout",
+      "notes": "Returns the arrangement, image placement and visible blocks for a design."
+    }
+  ],
+  "groups": {
+    "largeImage": {
+      "title": "Large image",
+      "note": "A full-width picture leads the article. Copy, metadata and actions sit below it."
+    },
+    "splitImage": {
+      "title": "Split image",
+      "note": "A portrait or square picture sits beside the article, on the leading or trailing side."
+    },
+    "alternative": {
+      "title": "Alternative",
+      "note": "Mixed compositions: an image between paragraphs, a quoted split and a text-only feature."
+    },
+    "simple": {
+      "title": "Simple",
+      "note": "Compact help entries without a picture. Some carry actions, a quote or a related list."
+    },
+    "additionalSplitImage": {
+      "title": "Additional split image",
+      "note": "Three more split arrangements with related links, quotes and editorial callouts."
+    },
+    "richText": {
+      "title": "Rich text",
+      "note": "Long-form documentation with named blocks, a contents aside and related reading."
+    }
+  },
+  "samples": {
+    "largeImage01": {
+      "name": "Large image 01",
+      "api": "MarketingContentSection\nvariant=\"largeImage01\"",
+      "content": {
+        "eyebrow": "Field notes",
+        "title": "A field guide to patient design",
+        "summary": "How a small studio turned observation into a calmer product.",
+        "imageLabel": "Open notebook on a workbench",
+        "imageCaption": "Sketches from the first workshop",
+        "authorLabel": "By Mara Cole",
+        "publishedLabel": "12 June 2026",
+        "readingTimeLabel": "7 min read",
+        "noteLabel": "Editor's note",
+        "paragraphs": [
+          "We spent three weeks watching how people planned a week before we drew a single screen.",
+          "The notes became a shared reference that kept the team honest about what mattered."
+        ],
+        "bullets": [
+          "Watch the routine before changing the tool.",
+          "Write down the pauses, not only the clicks."
+        ],
+        "quoteText": "The quietest part of the process told us the most.",
+        "quoteSource": "Mara Cole, design lead",
+        "primaryActionLabel": "Read the guide",
+        "secondaryActionLabel": "Save for later",
+        "contentsTitle": "On this page",
+        "relatedTitle": "Keep reading",
+        "links": [
+          { "id": "intro", "label": "Getting started" },
+          { "id": "setup", "label": "Set up a workspace" },
+          { "id": "review", "label": "Review your draft" }
+        ],
+        "blocks": [
+          {
+            "id": "before-you-begin",
+            "heading": "Before you begin",
+            "paragraphs": ["Keep the decisions you already made in one place."]
+          }
+        ]
+      }
+    },
+    "largeImage02": {
+      "name": "Large image 02",
+      "api": "MarketingContentSection\nvariant=\"largeImage02\"",
+      "content": {
+        "eyebrow": "Product story",
+        "title": "Building a quieter dashboard",
+        "summary": "A look at the choices behind a simpler daily view.",
+        "imageLabel": "Desk with a wide display",
+        "imageCaption": "The first full-width layout review",
+        "authorLabel": "By Idan Levi",
+        "publishedLabel": "28 May 2026",
+        "readingTimeLabel": "5 min read",
+        "noteLabel": "From the team",
+        "paragraphs": [
+          "We removed every panel that did not help someone finish a task that morning.",
+          "What remained was easier to scan and much faster to explain."
+        ],
+        "bullets": [
+          "One primary task per view.",
+          "Supporting details stay one step away."
+        ],
+        "quoteText": "A dashboard should answer a question, not start a debate.",
+        "quoteSource": "Idan Levi, product design",
+        "primaryActionLabel": "Read the story",
+        "secondaryActionLabel": "Share this article",
+        "contentsTitle": "On this page",
+        "relatedTitle": "Keep reading",
+        "links": [
+          { "id": "intro", "label": "Getting started" },
+          { "id": "setup", "label": "Set up a workspace" },
+          { "id": "review", "label": "Review your draft" }
+        ],
+        "blocks": [
+          {
+            "id": "scope",
+            "heading": "Scope",
+            "paragraphs": [
+              "We limited the review to views people opened every day."
+            ]
+          }
+        ]
+      }
+    },
+    "largeImage03": {
+      "name": "Large image 03",
+      "api": "MarketingContentSection\nvariant=\"largeImage03\"",
+      "content": {
+        "eyebrow": "Help center",
+        "title": "Make your first shared space",
+        "summary": "A short walkthrough for teams moving their notes out of chat threads.",
+        "imageLabel": "Two people reviewing notes",
+        "imageCaption": "A shared space after the first import",
+        "authorLabel": "By Noa Bar",
+        "publishedLabel": "04 April 2026",
+        "readingTimeLabel": "4 min read",
+        "noteLabel": "Before you start",
+        "paragraphs": [
+          "Create one space for the current project and invite only the people who edit it.",
+          "You can add archived notes later without changing the structure."
+        ],
+        "bullets": [
+          "Name the space after the outcome, not the owner.",
+          "Invite editors first and readers later."
+        ],
+        "quoteText": "A clean start beats a perfect migration.",
+        "quoteSource": "Noa Bar, support lead",
+        "primaryActionLabel": "Open the article",
+        "secondaryActionLabel": "Copy the link",
+        "contentsTitle": "On this page",
+        "relatedTitle": "Keep reading",
+        "links": [
+          { "id": "intro", "label": "Getting started" },
+          { "id": "setup", "label": "Set up a workspace" },
+          { "id": "review", "label": "Review your draft" }
+        ],
+        "blocks": [
+          {
+            "id": "prepare",
+            "heading": "Prepare",
+            "paragraphs": [
+              "Gather the notes you want to keep before you invite anyone."
+            ]
+          }
+        ]
+      }
+    },
+    "largeImage04": {
+      "name": "Large image 04",
+      "api": "MarketingContentSection\nvariant=\"largeImage04\"",
+      "content": {
+        "eyebrow": "Release notes",
+        "title": "What changed in the summer release",
+        "summary": "Faster search, clearer history and a steadier editor.",
+        "imageLabel": "Release board with dated cards",
+        "imageCaption": "The summer release board",
+        "authorLabel": "By Ravi Shah",
+        "publishedLabel": "19 July 2026",
+        "readingTimeLabel": "6 min read",
+        "noteLabel": "Release note",
+        "paragraphs": [
+          "Search now returns a result while you type and keeps the last query when you return.",
+          "History groups edits by session so an afternoon of work reads as one story."
+        ],
+        "bullets": [
+          "Search results open in the same pane.",
+          "History labels each session with its date."
+        ],
+        "quoteText": "Small changes add up when every day starts with search.",
+        "quoteSource": "Ravi Shah, engineering",
+        "primaryActionLabel": "See all notes",
+        "secondaryActionLabel": "Subscribe",
+        "contentsTitle": "On this page",
+        "relatedTitle": "Keep reading",
+        "links": [
+          { "id": "intro", "label": "Getting started" },
+          { "id": "setup", "label": "Set up a workspace" },
+          { "id": "review", "label": "Review your draft" }
+        ],
+        "blocks": [
+          {
+            "id": "highlights",
+            "heading": "Highlights",
+            "paragraphs": [
+              "Each change has a short note and a link to its example."
+            ]
+          }
+        ]
+      }
+    },
+    "splitImage01": {
+      "name": "Split image 01",
+      "api": "MarketingContentSection\nvariant=\"splitImage01\"",
+      "content": {
+        "eyebrow": "Guide",
+        "title": "Write documentation people finish",
+        "summary": "A practical shape for help articles that stay useful.",
+        "imageLabel": "Writer beside a tall window",
+        "imageCaption": "Drafting the first help guide",
+        "authorLabel": "By Mara Cole",
+        "publishedLabel": "02 March 2026",
+        "readingTimeLabel": "8 min read",
+        "noteLabel": "Writing tip",
+        "paragraphs": [
+          "Start with the moment someone opens the article, not with the history of the feature.",
+          "Each paragraph should answer the question that prompted the search."
+        ],
+        "bullets": [
+          "Put the outcome in the first line.",
+          "Keep one example per paragraph."
+        ],
+        "quoteText": "A guide is finished when the reader can stop reading.",
+        "quoteSource": "Mara Cole, design lead",
+        "primaryActionLabel": "Read the guide",
+        "secondaryActionLabel": "Download the checklist",
+        "contentsTitle": "On this page",
+        "relatedTitle": "Keep reading",
+        "links": [
+          { "id": "intro", "label": "Getting started" },
+          { "id": "setup", "label": "Set up a workspace" },
+          { "id": "review", "label": "Review your draft" }
+        ],
+        "blocks": [
+          {
+            "id": "opening",
+            "heading": "Opening",
+            "paragraphs": ["Name the task before you describe the interface."]
+          }
+        ]
+      }
+    },
+    "splitImage02": {
+      "name": "Split image 02",
+      "api": "MarketingContentSection\nvariant=\"splitImage02\"",
+      "content": {
+        "eyebrow": "Handbook",
+        "title": "How we run a design review",
+        "summary": "A predictable meeting that leaves room for disagreement.",
+        "imageLabel": "Wall of printed sketches",
+        "imageCaption": "Sketches pinned before the review",
+        "authorLabel": "By Idan Levi",
+        "publishedLabel": "21 January 2026",
+        "readingTimeLabel": "9 min read",
+        "noteLabel": "Meeting note",
+        "paragraphs": [
+          "Every review starts with the problem written in plain language and a short list of constraints.",
+          "We decide in the room when we can, and write down what remains open."
+        ],
+        "bullets": [
+          "Show the work before you explain it.",
+          "End with named owners and a date."
+        ],
+        "quoteText": "A good review makes the next decision easier.",
+        "quoteSource": "Idan Levi, product design",
+        "primaryActionLabel": "Read the handbook",
+        "secondaryActionLabel": "Copy the agenda",
+        "contentsTitle": "On this page",
+        "relatedTitle": "Keep reading",
+        "links": [
+          { "id": "intro", "label": "Getting started" },
+          { "id": "setup", "label": "Set up a workspace" },
+          { "id": "review", "label": "Review your draft" }
+        ],
+        "blocks": [
+          {
+            "id": "agenda",
+            "heading": "Agenda",
+            "paragraphs": [
+              "Read the problem, inspect the work, then decide what to test."
+            ]
+          }
+        ]
+      }
+    },
+    "splitImage03": {
+      "name": "Split image 03",
+      "api": "MarketingContentSection\nvariant=\"splitImage03\"",
+      "content": {
+        "eyebrow": "Case study",
+        "title": "A smaller onboarding, a clearer start",
+        "summary": "What we learned by removing half of the first-run steps.",
+        "imageLabel": "Square crop of a setup screen",
+        "imageCaption": "The shorter setup flow",
+        "authorLabel": "By Noa Bar",
+        "publishedLabel": "09 February 2026",
+        "readingTimeLabel": "6 min read",
+        "noteLabel": "What we kept",
+        "paragraphs": [
+          "We cut the tour from nine steps to four and let the product explain the rest in context.",
+          "Completion rose without any new incentive or reminder."
+        ],
+        "bullets": ["One idea per step.", "A visible way to skip ahead."],
+        "quoteText": "Less instruction gave people more confidence.",
+        "quoteSource": "Noa Bar, support lead",
+        "primaryActionLabel": "Read the case study",
+        "secondaryActionLabel": "See the flow",
+        "contentsTitle": "On this page",
+        "relatedTitle": "Keep reading",
+        "links": [
+          { "id": "intro", "label": "Getting started" },
+          { "id": "setup", "label": "Set up a workspace" },
+          { "id": "review", "label": "Review your draft" }
+        ],
+        "blocks": [
+          {
+            "id": "change",
+            "heading": "The change",
+            "paragraphs": [
+              "Four steps replaced the guided tour and the old welcome email."
+            ]
+          }
+        ]
+      }
+    },
+    "splitImage04": {
+      "name": "Split image 04",
+      "api": "MarketingContentSection\nvariant=\"splitImage04\"",
+      "content": {
+        "eyebrow": "Tutorial",
+        "title": "Build a reading list that lasts",
+        "summary": "Turn saved links into a habit you can keep.",
+        "imageLabel": "Square crop of a reading list",
+        "imageCaption": "A list after the first week",
+        "authorLabel": "By Ravi Shah",
+        "publishedLabel": "15 August 2026",
+        "readingTimeLabel": "5 min read",
+        "noteLabel": "Practice",
+        "paragraphs": [
+          "Save the link with one sentence about why you want to read it.",
+          "Review the list on Friday and remove anything that no longer earns a place."
+        ],
+        "bullets": [
+          "Write the reason at the moment you save.",
+          "Keep the list short enough to scan."
+        ],
+        "quoteText": "A reading list is a promise to your future self.",
+        "quoteSource": "Ravi Shah, engineering",
+        "primaryActionLabel": "Start the tutorial",
+        "secondaryActionLabel": "Open an example",
+        "contentsTitle": "On this page",
+        "relatedTitle": "Keep reading",
+        "links": [
+          { "id": "intro", "label": "Getting started" },
+          { "id": "setup", "label": "Set up a workspace" },
+          { "id": "review", "label": "Review your draft" }
+        ],
+        "blocks": [
+          {
+            "id": "habit",
+            "heading": "Habit",
+            "paragraphs": [
+              "A regular review matters more than a perfect filing system."
+            ]
+          }
+        ]
+      }
+    },
+    "alternative01": {
+      "name": "Alternative 01",
+      "api": "MarketingContentSection\nvariant=\"alternative01\"",
+      "content": {
+        "eyebrow": "Field notes",
+        "title": "Notes from a quiet launch",
+        "summary": "A launch without a countdown, measured by the questions we answered.",
+        "imageLabel": "Empty meeting room after launch",
+        "imageCaption": "The room after the last review",
+        "authorLabel": "By Mara Cole",
+        "publishedLabel": "30 June 2026",
+        "readingTimeLabel": "7 min read",
+        "noteLabel": "Observation",
+        "paragraphs": [
+          "We opened the release with a short article and no banner.",
+          "Support saw fewer basic questions because the article answered them first."
+        ],
+        "bullets": [
+          "Publish the answer before the announcement.",
+          "Measure the questions you no longer receive."
+        ],
+        "quoteText": "The best launch felt like an ordinary Tuesday.",
+        "quoteSource": "Mara Cole, design lead",
+        "primaryActionLabel": "Read the notes",
+        "secondaryActionLabel": "See the launch plan",
+        "contentsTitle": "On this page",
+        "relatedTitle": "Keep reading",
+        "links": [
+          { "id": "intro", "label": "Getting started" },
+          { "id": "setup", "label": "Set up a workspace" },
+          { "id": "review", "label": "Review your draft" }
+        ],
+        "blocks": [
+          {
+            "id": "measure",
+            "heading": "Measure",
+            "paragraphs": ["We counted repeat questions instead of page views."]
+          }
+        ]
+      }
+    },
+    "alternative02": {
+      "name": "Alternative 02",
+      "api": "MarketingContentSection\nvariant=\"alternative02\"",
+      "content": {
+        "eyebrow": "Product story",
+        "title": "The editor that learned to step aside",
+        "summary": "How a smaller toolbar changed the way people wrote.",
+        "imageLabel": "Close view of a writing desk",
+        "imageCaption": "The toolbar after the redesign",
+        "authorLabel": "By Idan Levi",
+        "publishedLabel": "11 May 2026",
+        "readingTimeLabel": "6 min read",
+        "noteLabel": "Design note",
+        "paragraphs": [
+          "Formatting controls appeared only when text was selected, so the page stayed quiet while people drafted.",
+          "Long-form writing became the most common use of the editor."
+        ],
+        "bullets": [
+          "Hide controls until they are useful.",
+          "Keep the keyboard path intact."
+        ],
+        "quoteText": "The editor got better by showing less of itself.",
+        "quoteSource": "Idan Levi, product design",
+        "primaryActionLabel": "Read the story",
+        "secondaryActionLabel": "Try the editor",
+        "contentsTitle": "On this page",
+        "relatedTitle": "Keep reading",
+        "links": [
+          { "id": "intro", "label": "Getting started" },
+          { "id": "setup", "label": "Set up a workspace" },
+          { "id": "review", "label": "Review your draft" }
+        ],
+        "blocks": [
+          {
+            "id": "toolbar",
+            "heading": "Toolbar",
+            "paragraphs": [
+              "Selection brought back only the controls that could change it."
+            ]
+          }
+        ]
+      }
+    },
+    "alternative03": {
+      "name": "Alternative 03",
+      "api": "MarketingContentSection\nvariant=\"alternative03\"",
+      "content": {
+        "eyebrow": "Opinion",
+        "title": "Why short help pages win",
+        "summary": "A case for answering the first question before listing every option.",
+        "imageLabel": "Unused image area",
+        "imageCaption": "This composition leaves the picture out",
+        "authorLabel": "By Noa Bar",
+        "publishedLabel": "22 April 2026",
+        "readingTimeLabel": "4 min read",
+        "noteLabel": "Rule of thumb",
+        "paragraphs": [
+          "Most readers arrive with one task and a few minutes.",
+          "A page that solves that task first earns the time needed for the rest."
+        ],
+        "bullets": [
+          "Answer in the opening sentence.",
+          "Move details below the first answer."
+        ],
+        "quoteText": "Brevity is a kindness when someone is stuck.",
+        "quoteSource": "Noa Bar, support lead",
+        "primaryActionLabel": "Read the article",
+        "secondaryActionLabel": "Share this article",
+        "contentsTitle": "On this page",
+        "relatedTitle": "Keep reading",
+        "links": [
+          { "id": "intro", "label": "Getting started" },
+          { "id": "setup", "label": "Set up a workspace" },
+          { "id": "review", "label": "Review your draft" }
+        ],
+        "blocks": [
+          {
+            "id": "opening",
+            "heading": "Opening",
+            "paragraphs": [
+              "The first sentence should be the answer, not a definition."
+            ]
+          }
+        ]
+      }
+    },
+    "simple": {
+      "name": "Simple",
+      "api": "MarketingContentSection\nvariant=\"simple\"",
+      "content": {
+        "eyebrow": "Help",
+        "title": "Reset your password",
+        "summary": "A short answer for a locked account.",
+        "imageLabel": "Unused image area",
+        "imageCaption": "No picture in this entry",
+        "authorLabel": "By Noa Bar",
+        "publishedLabel": "03 January 2026",
+        "readingTimeLabel": "2 min read",
+        "noteLabel": "Tip",
+        "paragraphs": [
+          "Open the sign-in page and choose the reset link below the password field.",
+          "The email arrives within a minute and stays valid for one hour."
+        ],
+        "bullets": [
+          "Check your spam folder if the email is missing.",
+          "Request a second email only after the first expires."
+        ],
+        "quoteText": "Keep the answer above the details.",
+        "quoteSource": "Noa Bar, support lead",
+        "primaryActionLabel": "Send reset email",
+        "secondaryActionLabel": "Contact support",
+        "contentsTitle": "On this page",
+        "relatedTitle": "Keep reading",
+        "links": [
+          { "id": "intro", "label": "Getting started" },
+          { "id": "setup", "label": "Set up a workspace" },
+          { "id": "review", "label": "Review your draft" }
+        ],
+        "blocks": [
+          {
+            "id": "steps",
+            "heading": "Steps",
+            "paragraphs": [
+              "Choose the reset link, open the email and set a new password."
+            ]
+          }
+        ]
+      }
+    },
+    "additionalSplitImage01": {
+      "name": "Additional split image 01",
+      "api": "MarketingContentSection\nvariant=\"additionalSplitImage01\"",
+      "content": {
+        "eyebrow": "Documentation",
+        "title": "Connect your first data source",
+        "summary": "A guided example with a snapshot of the finished connection.",
+        "imageLabel": "Square crop of a connected source",
+        "imageCaption": "The source panel after setup",
+        "authorLabel": "By Ravi Shah",
+        "publishedLabel": "07 July 2026",
+        "readingTimeLabel": "8 min read",
+        "noteLabel": "Prerequisite",
+        "paragraphs": [
+          "Give the source a name you will recognise later, then paste the address from your provider.",
+          "The connection is tested before it is saved so mistakes surface immediately."
+        ],
+        "bullets": [
+          "Use a read-only key for the first connection.",
+          "Name the source after its purpose."
+        ],
+        "quoteText": "A clear name saves a future investigation.",
+        "quoteSource": "Ravi Shah, engineering",
+        "primaryActionLabel": "Open the guide",
+        "secondaryActionLabel": "View examples",
+        "contentsTitle": "On this page",
+        "relatedTitle": "Keep reading",
+        "links": [
+          { "id": "intro", "label": "Getting started" },
+          { "id": "setup", "label": "Set up a workspace" },
+          { "id": "review", "label": "Review your draft" }
+        ],
+        "blocks": [
+          {
+            "id": "connection",
+            "heading": "Connection",
+            "paragraphs": [
+              "Keep the key separate from the name so the panel stays readable."
+            ]
+          }
+        ]
+      }
+    },
+    "additionalSplitImage02": {
+      "name": "Additional split image 02",
+      "api": "MarketingContentSection\nvariant=\"additionalSplitImage02\"",
+      "content": {
+        "eyebrow": "Tutorial",
+        "title": "Draft, review, publish",
+        "summary": "A three-part rhythm for teams that write together.",
+        "imageLabel": "Tall crop of a review queue",
+        "imageCaption": "The queue at the end of the day",
+        "authorLabel": "By Mara Cole",
+        "publishedLabel": "16 March 2026",
+        "readingTimeLabel": "7 min read",
+        "noteLabel": "Team habit",
+        "paragraphs": [
+          "Keep drafts private until the author asks for a review, then move the work to a single queue.",
+          "Publish only after one reader has confirmed the opening sentence."
+        ],
+        "bullets": [
+          "One owner for every draft.",
+          "One reviewer for every release."
+        ],
+        "quoteText": "A shared rhythm beats a shared document.",
+        "quoteSource": "Mara Cole, design lead",
+        "primaryActionLabel": "Read the tutorial",
+        "secondaryActionLabel": "Copy the rhythm",
+        "contentsTitle": "On this page",
+        "relatedTitle": "Keep reading",
+        "links": [
+          { "id": "intro", "label": "Getting started" },
+          { "id": "setup", "label": "Set up a workspace" },
+          { "id": "review", "label": "Review your draft" }
+        ],
+        "blocks": [
+          {
+            "id": "queue",
+            "heading": "Queue",
+            "paragraphs": [
+              "Only work waiting for a decision belongs in the queue."
+            ]
+          }
+        ]
+      }
+    },
+    "additionalSplitImage03": {
+      "name": "Additional split image 03",
+      "api": "MarketingContentSection\nvariant=\"additionalSplitImage03\"",
+      "content": {
+        "eyebrow": "Release notes",
+        "title": "A faster path to saved views",
+        "summary": "Saved views now open from the sidebar in one step.",
+        "imageLabel": "Square crop of a sidebar",
+        "imageCaption": "Saved views in the sidebar",
+        "authorLabel": "By Idan Levi",
+        "publishedLabel": "25 August 2026",
+        "readingTimeLabel": "3 min read",
+        "noteLabel": "Changed",
+        "paragraphs": [
+          "The old menu held too many items, so the most used views moved to the top of the sidebar.",
+          "You can reorder them by dragging a view to a new position."
+        ],
+        "bullets": [
+          "Open a saved view without leaving the page.",
+          "Reorder views from the sidebar itself."
+        ],
+        "quoteText": "A shortcut is only useful when it stays visible.",
+        "quoteSource": "Idan Levi, product design",
+        "primaryActionLabel": "Read the notes",
+        "secondaryActionLabel": "Try saved views",
+        "contentsTitle": "On this page",
+        "relatedTitle": "Keep reading",
+        "links": [
+          { "id": "intro", "label": "Getting started" },
+          { "id": "setup", "label": "Set up a workspace" },
+          { "id": "review", "label": "Review your draft" }
+        ],
+        "blocks": [
+          {
+            "id": "sidebar",
+            "heading": "Sidebar",
+            "paragraphs": [
+              "The first three views stay pinned as the window gets narrower."
+            ]
+          }
+        ]
+      }
+    },
+    "simple01": {
+      "name": "Simple 01",
+      "api": "MarketingContentSection\nvariant=\"simple01\"",
+      "content": {
+        "eyebrow": "Getting started",
+        "title": "Create your first workspace",
+        "summary": "Name the space, invite a teammate and add a note.",
+        "imageLabel": "Unused image area",
+        "imageCaption": "No picture in this entry",
+        "authorLabel": "By Noa Bar",
+        "publishedLabel": "18 February 2026",
+        "readingTimeLabel": "3 min read",
+        "noteLabel": "Before you start",
+        "paragraphs": [
+          "A workspace holds the notes and decisions for one project.",
+          "You can create another workspace later without moving anything."
+        ],
+        "bullets": [
+          "Use a name your team will recognise.",
+          "Invite one editor to try the flow with you."
+        ],
+        "quoteText": "Start small and rename later.",
+        "quoteSource": "Noa Bar, support lead",
+        "primaryActionLabel": "Create workspace",
+        "secondaryActionLabel": "Read more",
+        "contentsTitle": "On this page",
+        "relatedTitle": "Keep reading",
+        "links": [
+          { "id": "intro", "label": "Getting started" },
+          { "id": "setup", "label": "Set up a workspace" },
+          { "id": "review", "label": "Review your draft" }
+        ],
+        "blocks": [
+          {
+            "id": "workspace",
+            "heading": "Workspace",
+            "paragraphs": [
+              "The name appears in every invitation and saved link."
+            ]
+          }
+        ]
+      }
+    },
+    "simple02": {
+      "name": "Simple 02",
+      "api": "MarketingContentSection\nvariant=\"simple02\"",
+      "content": {
+        "eyebrow": "FAQ",
+        "title": "Can I export my notes?",
+        "summary": "Yes. Export keeps the text and the order of your sections.",
+        "imageLabel": "Unused image area",
+        "imageCaption": "No picture in this entry",
+        "authorLabel": "By Ravi Shah",
+        "publishedLabel": "26 March 2026",
+        "readingTimeLabel": "2 min read",
+        "noteLabel": "Good to know",
+        "paragraphs": [
+          "Open the workspace menu and choose export to receive a plain text file.",
+          "Images stay in the workspace and are not part of the export."
+        ],
+        "bullets": [
+          "Exports include section headings.",
+          "Each export is dated for easy filing."
+        ],
+        "quoteText": "Your words should leave as easily as they arrived.",
+        "quoteSource": "Ravi Shah, engineering",
+        "primaryActionLabel": "Export notes",
+        "secondaryActionLabel": "Learn more",
+        "contentsTitle": "On this page",
+        "relatedTitle": "Keep reading",
+        "links": [
+          { "id": "intro", "label": "Getting started" },
+          { "id": "setup", "label": "Set up a workspace" },
+          { "id": "review", "label": "Review your draft" }
+        ],
+        "blocks": [
+          {
+            "id": "export",
+            "heading": "Export",
+            "paragraphs": [
+              "The file keeps headings, paragraphs and the order you wrote them in."
+            ]
+          }
+        ]
+      }
+    },
+    "simple03": {
+      "name": "Simple 03",
+      "api": "MarketingContentSection\nvariant=\"simple03\"",
+      "content": {
+        "eyebrow": "Policy",
+        "title": "How long are drafts kept?",
+        "summary": "Drafts stay until you delete them or close the workspace.",
+        "imageLabel": "Unused image area",
+        "imageCaption": "No picture in this entry",
+        "authorLabel": "By Mara Cole",
+        "publishedLabel": "14 May 2026",
+        "readingTimeLabel": "3 min read",
+        "noteLabel": "Retention",
+        "paragraphs": [
+          "Nothing is removed while a workspace is open, even when a draft has not been edited for months.",
+          "Closing a workspace archives its drafts before they are removed."
+        ],
+        "bullets": [
+          "Archived drafts can be restored during the grace period.",
+          "Deleting a draft is immediate."
+        ],
+        "quoteText": "We keep your work until you decide otherwise.",
+        "quoteSource": "Mara Cole, design lead",
+        "primaryActionLabel": "Read the policy",
+        "secondaryActionLabel": "Manage drafts",
+        "contentsTitle": "On this page",
+        "relatedTitle": "Keep reading",
+        "links": [
+          { "id": "intro", "label": "Getting started" },
+          { "id": "setup", "label": "Set up a workspace" },
+          { "id": "review", "label": "Review your draft" }
+        ],
+        "blocks": [
+          {
+            "id": "retention",
+            "heading": "Retention",
+            "paragraphs": [
+              "Archiving starts the grace period and keeps the draft readable."
+            ]
+          }
+        ]
+      }
+    },
+    "simple04": {
+      "name": "Simple 04",
+      "api": "MarketingContentSection\nvariant=\"simple04\"",
+      "content": {
+        "eyebrow": "Support",
+        "title": "Where to find your account settings",
+        "summary": "Open the menu beside your name to reach settings and billing.",
+        "imageLabel": "Unused image area",
+        "imageCaption": "No picture in this entry",
+        "authorLabel": "By Noa Bar",
+        "publishedLabel": "08 April 2026",
+        "readingTimeLabel": "2 min read",
+        "noteLabel": "Shortcut",
+        "paragraphs": [
+          "The menu sits at the top right of every page and opens with a click or a key press.",
+          "Settings are grouped so profile, members and billing stay separate."
+        ],
+        "bullets": [
+          "Profile holds your name and picture.",
+          "Billing holds invoices and the payment method."
+        ],
+        "quoteText": "One menu for every account task.",
+        "quoteSource": "Noa Bar, support lead",
+        "primaryActionLabel": "Open settings",
+        "secondaryActionLabel": "Contact support",
+        "contentsTitle": "On this page",
+        "relatedTitle": "Keep reading",
+        "links": [
+          { "id": "intro", "label": "Getting started" },
+          { "id": "setup", "label": "Set up a workspace" },
+          { "id": "review", "label": "Review your draft" }
+        ],
+        "blocks": [
+          {
+            "id": "menu",
+            "heading": "Menu",
+            "paragraphs": [
+              "The keyboard shortcut opens the same menu as the button."
+            ]
+          }
+        ]
+      }
+    },
+    "simple05": {
+      "name": "Simple 05",
+      "api": "MarketingContentSection\nvariant=\"simple05\"",
+      "content": {
+        "eyebrow": "Announcement",
+        "title": "Weekend maintenance window",
+        "summary": "Reading and writing will pause briefly on Sunday morning.",
+        "imageLabel": "Unused image area",
+        "imageCaption": "No picture in this entry",
+        "authorLabel": "By Ravi Shah",
+        "publishedLabel": "01 August 2026",
+        "readingTimeLabel": "2 min read",
+        "noteLabel": "Timing",
+        "paragraphs": [
+          "The window starts at eight in the morning and should close within thirty minutes.",
+          "Drafts opened before the window will be restored when service returns."
+        ],
+        "bullets": [
+          "Save your draft before the window starts.",
+          "Refresh the page when service returns."
+        ],
+        "quoteText": "A short pause with a clear notice is easier than a slow page.",
+        "quoteSource": "Ravi Shah, engineering",
+        "primaryActionLabel": "Read the notice",
+        "secondaryActionLabel": "Subscribe to updates",
+        "contentsTitle": "On this page",
+        "relatedTitle": "Keep reading",
+        "links": [
+          { "id": "intro", "label": "Getting started" },
+          { "id": "setup", "label": "Set up a workspace" },
+          { "id": "review", "label": "Review your draft" }
+        ],
+        "blocks": [
+          {
+            "id": "window",
+            "heading": "Window",
+            "paragraphs": [
+              "The status page carries updates while work is in progress."
+            ]
+          }
+        ]
+      }
+    },
+    "richText01": {
+      "name": "Rich text 01",
+      "api": "MarketingContentSection\nvariant=\"richText01\"",
+      "content": {
+        "eyebrow": "Documentation",
+        "title": "The long-form writing guide",
+        "summary": "Structure a document so a reader can enter at any section.",
+        "imageLabel": "Unused image area",
+        "imageCaption": "No picture in this document",
+        "authorLabel": "By Mara Cole",
+        "publishedLabel": "10 June 2026",
+        "readingTimeLabel": "12 min read",
+        "noteLabel": "Before you write",
+        "paragraphs": [
+          "Long documents work when every section can be understood on its own.",
+          "Write the heading first, then the answer, then the example that proves it."
+        ],
+        "bullets": [
+          "Keep headings short and specific.",
+          "End each section with a clear next step."
+        ],
+        "quoteText": "A document is a map, not a transcript.",
+        "quoteSource": "Mara Cole, design lead",
+        "primaryActionLabel": "Read the guide",
+        "secondaryActionLabel": "Copy the outline",
+        "contentsTitle": "On this page",
+        "relatedTitle": "Keep reading",
+        "links": [
+          { "id": "intro", "label": "Getting started" },
+          { "id": "setup", "label": "Set up a workspace" },
+          { "id": "review", "label": "Review your draft" }
+        ],
+        "blocks": [
+          {
+            "id": "structure",
+            "heading": "Structure",
+            "paragraphs": [
+              "Begin with the task, follow with the steps and finish with the result."
+            ]
+          },
+          {
+            "id": "examples",
+            "heading": "Examples",
+            "paragraphs": [
+              "Use one short example for each decision the reader has to make."
+            ]
+          },
+          {
+            "id": "review-document",
+            "heading": "Review",
+            "paragraphs": [
+              "Read the headings alone before you publish to check that the path makes sense."
+            ]
+          }
+        ]
+      }
+    },
+    "richText02": {
+      "name": "Rich text 02",
+      "api": "MarketingContentSection\nvariant=\"richText02\"",
+      "content": {
+        "eyebrow": "Help center",
+        "title": "Working with saved sections",
+        "summary": "Group related answers so they stay easy to find and update.",
+        "imageLabel": "Unused image area",
+        "imageCaption": "No picture in this document",
+        "authorLabel": "By Noa Bar",
+        "publishedLabel": "29 September 2026",
+        "readingTimeLabel": "10 min read",
+        "noteLabel": "Keep in mind",
+        "paragraphs": [
+          "A saved section should answer a recurring question without depending on the paragraph above it.",
+          "Name sections after the question a reader would type into search."
+        ],
+        "bullets": [
+          "One question per section.",
+          "Update the name when the answer changes."
+        ],
+        "quoteText": "Findability begins with the words in the heading.",
+        "quoteSource": "Noa Bar, support lead",
+        "primaryActionLabel": "Read the article",
+        "secondaryActionLabel": "Search the help center",
+        "contentsTitle": "On this page",
+        "relatedTitle": "Keep reading",
+        "links": [
+          { "id": "intro", "label": "Getting started" },
+          { "id": "setup", "label": "Set up a workspace" },
+          { "id": "review", "label": "Review your draft" }
+        ],
+        "blocks": [
+          {
+            "id": "naming",
+            "heading": "Naming",
+            "paragraphs": [
+              "Use the words readers use, even when the product calls the feature something else."
+            ]
+          },
+          {
+            "id": "maintenance",
+            "heading": "Maintenance",
+            "paragraphs": [
+              "Review each section after a release and remove steps that no longer exist."
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

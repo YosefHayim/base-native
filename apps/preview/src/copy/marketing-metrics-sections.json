@@ -1,0 +1,136 @@
+{
+  "title": "Marketing metrics sections",
+  "description": "Sixteen ways to present a few decisive numbers: card grids, action-led summaries, image pairings, accent lines, centered statements, and split layouts. Neutral and branded surfaces share one typed props shape.",
+  "eyebrow": "OUR IMPACT",
+  "headline": "Numbers that move with you",
+  "supporting": "Track the signals that matter and share progress with your whole team.",
+  "imageLabel": "Product dashboard preview",
+  "primaryLabel": "View full report",
+  "secondaryLabel": "Learn more",
+  "metrics": [
+    {
+      "id": "revenue",
+      "label": "Monthly revenue",
+      "figure": "$124.8k",
+      "detail": "up 12.4% from last month"
+    },
+    {
+      "id": "customers",
+      "label": "Active customers",
+      "figure": "8,420",
+      "detail": "1,204 new this quarter"
+    },
+    {
+      "id": "conversion",
+      "label": "Conversion rate",
+      "figure": "4.8%",
+      "detail": "above the 3.2% target"
+    }
+  ],
+  "lightTitle": "Light layouts",
+  "lightNote": "Neutral surfaces put the figures first. Each tile keeps its own number, label, and supporting detail.",
+  "brandTitle": "Branded layouts",
+  "brandNote": "Brand counterparts use the primary surface, inverted text, and a light action plate.",
+  "lightGrayCardName": "Light gray metric card",
+  "lightGrayCardApi": "variant=\"lightGrayCard\"",
+  "darkBrandCardName": "Dark branded metric card",
+  "darkBrandCardApi": "variant=\"darkBrandCard\"",
+  "simpleActions01Name": "Simple metrics with actions 01",
+  "simpleActions01Api": "variant=\"simpleActions01\"",
+  "simpleActions02Name": "Simple metrics with actions 02",
+  "simpleActions02Api": "variant=\"simpleActions02\"",
+  "imageCards01Name": "Image with metric cards 01",
+  "imageCards01Api": "variant=\"imageCards01\"",
+  "imageCards02Name": "Image with metric cards 02",
+  "imageCards02Api": "variant=\"imageCards02\"",
+  "accentLineName": "Accent line",
+  "accentLineApi": "variant=\"accentLine\"",
+  "centeredTextName": "Centered text",
+  "centeredTextApi": "variant=\"centeredText\"",
+  "minimalCenteredTextName": "Minimal centered text",
+  "minimalCenteredTextApi": "variant=\"minimalCenteredText\"",
+  "splitImage01Name": "Split image 01",
+  "splitImage01Api": "variant=\"splitImage01\"",
+  "splitImage02Name": "Split image 02",
+  "splitImage02Api": "variant=\"splitImage02\"",
+  "accentLineBrandName": "Accent line brand",
+  "accentLineBrandApi": "variant=\"accentLineBrand\"",
+  "centeredTextBrandName": "Centered text brand",
+  "centeredTextBrandApi": "variant=\"centeredTextBrand\"",
+  "minimalCenteredTextBrandName": "Minimal centered text brand",
+  "minimalCenteredTextBrandApi": "variant=\"minimalCenteredTextBrand\"",
+  "splitImage01BrandName": "Split image 01 brand",
+  "splitImage01BrandApi": "variant=\"splitImage01Brand\"",
+  "splitImage02BrandName": "Split image 02 brand",
+  "splitImage02BrandApi": "variant=\"splitImage02Brand\"",
+  "installCommand": "npx base-native add marketing-metrics-sections",
+  "manualImport": "import { MarketingMetricsSection } from 'base-native/marketing-metrics-sections'",
+  "codeSample": "import { MarketingMetricsSection } from 'base-native/marketing-metrics-sections'\n\nexport function MetricsSample() {\n  return (\n    <MarketingMetricsSection\n      copy={{\n        eyebrow: \"OUR IMPACT\",\n        headline: \"Numbers that move with you\",\n        supporting: \"Track the signals that matter.\",\n        imageLabel: \"Product dashboard preview\",\n        primaryLabel: \"View full report\",\n        secondaryLabel: \"Learn more\",\n        metrics: [\n          {\n            id: \"revenue\",\n            label: \"Monthly revenue\",\n            figure: \"$124.8k\",\n            detail: \"up 12.4% from last month\"\n          }\n        ]\n      }}\n      variant=\"lightGrayCard\"\n      onPrimaryPress={openReport}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "copy",
+      "kind": "MetricsCopy",
+      "notes": "Required. Holds the heading, action labels, image label, and metric entries."
+    },
+    {
+      "name": "MetricsCopy eyebrow",
+      "kind": "string",
+      "notes": "Required. Small line above the headline."
+    },
+    {
+      "name": "MetricsCopy headline",
+      "kind": "string",
+      "notes": "Required. Main section statement."
+    },
+    {
+      "name": "MetricsCopy supporting",
+      "kind": "string",
+      "notes": "Required. Supporting line below the headline."
+    },
+    {
+      "name": "MetricsCopy imageLabel",
+      "kind": "string",
+      "notes": "Required. Names the image panel for readers and assistive tech."
+    },
+    {
+      "name": "MetricsCopy primaryLabel",
+      "kind": "string",
+      "notes": "Required. Primary action label."
+    },
+    {
+      "name": "MetricsCopy secondaryLabel",
+      "kind": "string",
+      "notes": "Required. Secondary action label."
+    },
+    {
+      "name": "MetricsCopy metrics",
+      "kind": "readonly MetricsDatum[]",
+      "notes": "Required. Each datum has an id, label, figure, and detail."
+    },
+    {
+      "name": "variant",
+      "kind": "16 MetricsVariant literals",
+      "notes": "Required. Picks the arrangement, surface, and numbered composition."
+    },
+    {
+      "name": "entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when the section mounts."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "onPrimaryPress",
+      "kind": "() => void",
+      "notes": "Optional. Called by the primary action."
+    },
+    {
+      "name": "onSecondaryPress",
+      "kind": "() => void",
+      "notes": "Optional. Called by the secondary action."
+    }
+  ]
+}

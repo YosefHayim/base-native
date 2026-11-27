@@ -29,7 +29,7 @@ interface ThemeColors {
   codeName: string
 }
 
-type ColorToken = keyof ThemeColors
+export type ColorToken = keyof ThemeColors
 
 const COLOR_TOKENS: readonly ColorToken[] = [
   'background',
@@ -201,4 +201,14 @@ export const theme = {
   switchInset: 2,
   focusRingWidth: 3,
   disabledOpacity: 0.5,
+}
+
+export function readThemeColor(color: ColorToken | string): string {
+  const isToken = COLOR_TOKENS.includes(color as ColorToken)
+
+  if (isToken) {
+    return theme[color as ColorToken]
+  }
+
+  return color
 }

@@ -1,0 +1,85 @@
+{
+  "title": "Illustrations",
+  "description": "Twelve drawings: a box, a cloud, a credit card and documents in small, medium and large scenes. Each size has its own composition, and the center icon can be replaced for empty and error states.",
+  "small": "Small",
+  "medium": "Medium",
+  "large": "Large",
+  "smallNote": "A compact badge with one ring and two sparks.",
+  "mediumNote": "A layered card with two rings and three sparks.",
+  "largeNote": "A wide scene with a ground line and five sparks.",
+  "centersTitle": "Custom centers",
+  "centersNote": "children replaces the center icon. state tints the plate for empty and error states.",
+  "boxSmall": "Box small",
+  "boxSmallApi": "subject=\"box\" size=\"sm\"",
+  "cloudSmall": "Cloud small",
+  "cloudSmallApi": "subject=\"cloud\" size=\"sm\"",
+  "cardSmall": "Credit card small",
+  "cardSmallApi": "subject=\"credit-card\" size=\"sm\"",
+  "documentsSmall": "Documents small",
+  "documentsSmallApi": "subject=\"documents\" size=\"sm\"",
+  "boxMedium": "Box medium",
+  "boxMediumApi": "subject=\"box\" size=\"md\"",
+  "cloudMedium": "Cloud medium",
+  "cloudMediumApi": "subject=\"cloud\" size=\"md\"",
+  "cardMedium": "Credit card medium",
+  "cardMediumApi": "subject=\"credit-card\" size=\"md\"",
+  "documentsMedium": "Documents medium",
+  "documentsMediumApi": "subject=\"documents\" size=\"md\"",
+  "boxLarge": "Box large",
+  "boxLargeApi": "subject=\"box\" size=\"lg\"",
+  "cloudLarge": "Cloud large",
+  "cloudLargeApi": "subject=\"cloud\" size=\"lg\"",
+  "cardLarge": "Credit card large",
+  "cardLargeApi": "subject=\"credit-card\" size=\"lg\"",
+  "documentsLarge": "Documents large",
+  "documentsLargeApi": "subject=\"documents\" size=\"lg\"",
+  "emptyCenter": "Empty center",
+  "emptyCenterApi": "state=\"empty\" children",
+  "errorCenter": "Error center",
+  "errorCenterApi": "state=\"error\" children",
+  "installCommand": "npx base-native add illustration",
+  "manualImport": "import { Illustration } from 'base-native/illustration'",
+  "codeSample": "import { Illustration } from 'base-native/illustration'\n\nexport function IllustrationSample() {\n  return <Illustration subject=\"box\" size=\"md\" />\n}",
+  "api": [
+    {
+      "name": "subject",
+      "kind": "box | cloud | credit-card | documents",
+      "notes": "Required. Picks the drawing in the center."
+    },
+    {
+      "name": "size",
+      "kind": "sm | md | lg",
+      "notes": "Default md. Each size has its own scene."
+    },
+    {
+      "name": "state",
+      "kind": "empty | error",
+      "notes": "Default empty. Error uses the destructive tone."
+    },
+    {
+      "name": "children",
+      "kind": "ReactNode",
+      "notes": "Optional. Replaces the center icon."
+    },
+    {
+      "name": "label",
+      "kind": "string | null",
+      "notes": "Default null. Names the drawing for screen readers."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    },
+    {
+      "name": "IllustrationIcon",
+      "kind": "subject, size, state",
+      "notes": "The default center drawing. Export it to compose your own icon."
+    }
+  ]
+}

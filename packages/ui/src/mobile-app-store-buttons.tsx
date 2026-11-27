@@ -1,0 +1,196 @@
+import type { ReactNode } from 'react'
+import { StyleSheet, Text, View } from 'react-native'
+import { Circle, Path, Rect, Svg } from 'react-native-svg'
+
+import { Entrance, type EntrancePreset } from './entrance'
+import {
+  type MobileAppStore,
+  type MobileAppStoreSize,
+  readStoreButtonMetrics,
+  readStoreGlyphDefinition,
+  type StoreGlyphShape,
+} from './mobile-app-store-registry'
+import { theme } from './theme'
+
+export type MobileAppStoreVariant = 'filled' | 'outlined'
+
+export {
+  type MobileAppStore,
+  type MobileAppStoreSize,
+  readStoreButtonMetrics,
+} from './mobile-app-store-registry'
+
+interface StoreGlyphProps {
+  color: string
+  side: number
+  store: MobileAppStore
+}
+
+interface StorePalette {
+  border: string
+  ink: string
+  plate: string
+}
+
+interface MobileAppStoreButtonProps {
+  eyebrow: string
+  store: MobileAppStore
+  storeName: string
+  entrance?: EntrancePreset
+  size?: MobileAppStoreSize
+  variant?: MobileAppStoreVariant
+}
+
+function StoreGlyph({ color, side, store }: StoreGlyphProps): ReactNode {
+  const definition = readStoreGlyphDefinition(store)
+
+  return (
+    <Svg height={side} viewBox={definition.viewBox} width={side}>
+      {definition.shapes.map(function insertShape(shape, index) {
+        return drawGlyphShape(shape, color, index)
+      })}
+    </Svg>
+  )
+}
+
+export function MobileAppStoreButton({
+  entrance = 'rise',
+  eyebrow,
+  size = 'm',
+  store,
+  storeName,
+  variant = 'filled',
+}: MobileAppStoreButtonProps) {
+  const metrics = readStoreButtonMetrics(size)
+  const palette = readStoreButtonPalette(variant)
+  const plateLook = {
+    backgroundColor: palette.plate,
+    borderColor: palette.border,
+    height: metrics.height,
+    minWidth: metrics.minWidth,
+    paddingHorizontal: metrics.paddingHorizontal,
+  }
+  const entranceLook = { height: metrics.height }
+
+  return (
+    <Entrance preset={entrance} style={entranceLook}>
+      <View
+        accessible
+        accessibilityLabel={`${eyebrow} ${storeName}`}
+        style={[looks.plate, plateLook]}
+      >
+        <StoreGlyph color={palette.ink} side={metrics.markSide} store={store} />
+
+        <View style={looks.words}>
+          <Text
+            style={[
+              looks.eyebrow,
+              { color: palette.ink, fontSize: metrics.eyebrowSize },
+            ]}
+          >
+            {eyebrow}
+          </Text>
+
+          <Text
+            style={[
+              looks.storeName,
+              { color: palette.ink, fontSize: metrics.storeNameSize },
+            ]}
+          >
+            {storeName}
+          </Text>
+        </View>
+      </View>
+    </Entrance>
+  )
+}
+
+const looks = StyleSheet.create({
+  plate: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'flex-start',
+    gap: theme.actionGap,
+    borderWidth: 1,
+    borderRadius: theme.radiusMedium,
+  },
+  words: {
+    flexShrink: 1,
+    gap: 1,
+  },
+  eyebrow: {
+    fontWeight: '500',
+    letterSpacing: 0.4,
+  },
+  storeName: {
+    fontWeight: '700',
+    letterSpacing: -0.2,
+  },
+})
+
+function drawGlyphShape(
+  shape: StoreGlyphShape,
+  color: string,
+  index: number,
+): ReactNode {
+  if (shape.kind === 'rect') {
+    return (
+      <Rect
+        fill={color}
+        height={shape.height}
+        key={index}
+        rx={shape.rx}
+        width={shape.width}
+        x={shape.x}
+        y={shape.y}
+      />
+    )
+  }
+
+  if (shape.kind === 'circle') {
+    return (
+      <Circle
+        cx={shape.cx}
+        cy={shape.cy}
+        fill={color}
+        key={index}
+        r={shape.r}
+      />
+    )
+  }
+
+  const isStroked = shape.stroke == true
+
+  return (
+    <Path
+      d={shape.d}
+      fill={isStroked ? 'none' : color}
+      fillOpacity={shape.fillOpacity}
+      key={index}
+      stroke={isStroked ? color : undefined}
+      strokeLinecap={shape.strokeLinecap}
+      strokeLinejoin={shape.strokeLinejoin}
+      strokeWidth={shape.strokeWidth}
+    />
+  )
+}
+
+export function readStoreButtonPalette(
+  variant: MobileAppStoreVariant,
+): StorePalette {
+  switch (variant) {
+    case 'filled':
+      return {
+        border: theme.foreground,
+        ink: theme.primaryForeground,
+        plate: theme.foreground,
+      }
+
+    case 'outlined':
+      return {
+        border: theme.foreground,
+        ink: theme.foreground,
+        plate: theme.background,
+      }
+  }
+}

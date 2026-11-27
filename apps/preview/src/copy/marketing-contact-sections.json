@@ -1,0 +1,696 @@
+{
+  "title": "Marketing contact sections",
+  "description": "Thirty-six contact section designs across forms, links, icons and maps. Each composition takes its words from typed copy and can switch tone, alignment and map style.",
+  "installCommand": "npx base-native add marketing-contact-sections",
+  "manualImport": "import { MarketingContactSection } from 'base-native/marketing-contact-sections'",
+  "codeSample": "import { MarketingContactSection } from 'base-native/marketing-contact-sections'\nimport copy from '@/copy/marketing-contact-sections.json'\n\nexport function ContactSample() {\n  return (\n    <MarketingContactSection\n      copy={copy.copyPlain}\n      layout=\"formWithMap\"\n      map=\"street\"\n      tone=\"plain\"\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "MarketingContactSection layout",
+      "kind": "MarketingContactLayout",
+      "notes": "Required. One of the thirteen section families."
+    },
+    {
+      "name": "MarketingContactSection copy",
+      "kind": "MarketingContactCopy",
+      "notes": "Required. Every word and data row the section draws."
+    },
+    {
+      "name": "MarketingContactSection tone",
+      "kind": "plain | soft | brand",
+      "notes": "Default plain. Brand paints the section with the primary color."
+    },
+    {
+      "name": "MarketingContactSection align",
+      "kind": "start | center",
+      "notes": "Default start. Centers the heading and body."
+    },
+    {
+      "name": "MarketingContactSection map",
+      "kind": "street | grid | vector",
+      "notes": "Default street. Chooses the original SVG map drawing."
+    },
+    {
+      "name": "MarketingContactSection entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when the section mounts."
+    },
+    {
+      "name": "MarketingContactCopy fields",
+      "kind": "readonly MarketingContactField[]",
+      "notes": "Each field draws a TextField and is required before submit."
+    },
+    {
+      "name": "MarketingContactCopy links",
+      "kind": "readonly MarketingContactLink[]",
+      "notes": "Rows shown by the simple links layout."
+    },
+    {
+      "name": "MarketingContactCopy items",
+      "kind": "readonly MarketingContactItem[]",
+      "notes": "Icon, title and detail for icon layouts."
+    },
+    {
+      "name": "MarketingContactCopy tabs",
+      "kind": "readonly MarketingContactTab[]",
+      "notes": "Panels shown by the feature tabs with map layout."
+    },
+    {
+      "name": "MarketingContactGlyph",
+      "kind": "mail | phone | pin | clock | chat",
+      "notes": "Drawn as an original SVG mark inside each icon plate."
+    },
+    {
+      "name": "isContactDraftComplete",
+      "kind": "(draft, requiredFieldIds) => boolean",
+      "notes": "Blocks submit until every required field and the message have text."
+    }
+  ],
+  "groups": [
+    {
+      "note": "Three compositions per family. The form keeps its own text and only confirms when every field is filled.",
+      "title": "Form layouts"
+    },
+    {
+      "note": "Links, maps and plain icons carry contact details without a form.",
+      "title": "Direct details"
+    },
+    {
+      "note": "Contact icons sit beside a form, an image, a map, or inside individual cards.",
+      "title": "Icon compositions"
+    },
+    {
+      "note": "Focused map sections, tabbed locations and original vector drawings.",
+      "title": "Map compositions"
+    }
+  ],
+  "samples": [
+    {
+      "align": "start",
+      "api": "layout=\"simpleForm\" tone=\"plain\"",
+      "copy": "copyPlain",
+      "group": 0,
+      "layout": "simpleForm",
+      "map": "street",
+      "name": "Simple form 01",
+      "tone": "plain"
+    },
+    {
+      "align": "center",
+      "api": "layout=\"simpleForm\" tone=\"soft\"",
+      "copy": "copySoft",
+      "group": 0,
+      "layout": "simpleForm",
+      "map": "grid",
+      "name": "Simple form 02",
+      "tone": "soft"
+    },
+    {
+      "align": "start",
+      "api": "layout=\"simpleForm\" tone=\"brand\"",
+      "copy": "copyBrand",
+      "group": 0,
+      "layout": "simpleForm",
+      "map": "vector",
+      "name": "Simple form 03",
+      "tone": "brand"
+    },
+    {
+      "align": "start",
+      "api": "layout=\"formWithMap\" tone=\"plain\"",
+      "copy": "copyPlain",
+      "group": 0,
+      "layout": "formWithMap",
+      "map": "street",
+      "name": "Form with map 01",
+      "tone": "plain"
+    },
+    {
+      "align": "center",
+      "api": "layout=\"formWithMap\" tone=\"soft\"",
+      "copy": "copySoft",
+      "group": 0,
+      "layout": "formWithMap",
+      "map": "grid",
+      "name": "Form with map 02",
+      "tone": "soft"
+    },
+    {
+      "align": "start",
+      "api": "layout=\"formWithMap\" tone=\"brand\"",
+      "copy": "copyBrand",
+      "group": 0,
+      "layout": "formWithMap",
+      "map": "vector",
+      "name": "Form with map 03",
+      "tone": "brand"
+    },
+    {
+      "align": "start",
+      "api": "layout=\"formWithImage\" tone=\"plain\"",
+      "copy": "copyPlain",
+      "group": 0,
+      "layout": "formWithImage",
+      "map": "street",
+      "name": "Form with image 01",
+      "tone": "plain"
+    },
+    {
+      "align": "center",
+      "api": "layout=\"formWithImage\" tone=\"soft\"",
+      "copy": "copySoft",
+      "group": 0,
+      "layout": "formWithImage",
+      "map": "grid",
+      "name": "Form with image 02",
+      "tone": "soft"
+    },
+    {
+      "align": "start",
+      "api": "layout=\"formWithImage\" tone=\"brand\"",
+      "copy": "copyBrand",
+      "group": 0,
+      "layout": "formWithImage",
+      "map": "vector",
+      "name": "Form with image 03",
+      "tone": "brand"
+    },
+    {
+      "align": "start",
+      "api": "layout=\"simpleLinks\" tone=\"plain\"",
+      "copy": "copyPlain",
+      "group": 1,
+      "layout": "simpleLinks",
+      "map": "street",
+      "name": "Simple links 01",
+      "tone": "plain"
+    },
+    {
+      "align": "center",
+      "api": "layout=\"simpleLinks\" tone=\"soft\"",
+      "copy": "copySoft",
+      "group": 1,
+      "layout": "simpleLinks",
+      "map": "grid",
+      "name": "Simple links 02",
+      "tone": "soft"
+    },
+    {
+      "align": "start",
+      "api": "layout=\"simpleLinks\" tone=\"brand\"",
+      "copy": "copyBrand",
+      "group": 1,
+      "layout": "simpleLinks",
+      "map": "vector",
+      "name": "Simple links 03",
+      "tone": "brand"
+    },
+    {
+      "align": "start",
+      "api": "layout=\"map\" tone=\"plain\"",
+      "copy": "copyPlain",
+      "group": 1,
+      "layout": "map",
+      "map": "street",
+      "name": "Map 01",
+      "tone": "plain"
+    },
+    {
+      "align": "center",
+      "api": "layout=\"map\" tone=\"soft\"",
+      "copy": "copySoft",
+      "group": 1,
+      "layout": "map",
+      "map": "grid",
+      "name": "Map 02",
+      "tone": "soft"
+    },
+    {
+      "align": "start",
+      "api": "layout=\"map\" tone=\"brand\"",
+      "copy": "copyBrand",
+      "group": 1,
+      "layout": "map",
+      "map": "vector",
+      "name": "Map 03",
+      "tone": "brand"
+    },
+    {
+      "align": "start",
+      "api": "layout=\"simpleIcons\" tone=\"plain\"",
+      "copy": "copyPlain",
+      "group": 1,
+      "layout": "simpleIcons",
+      "map": "street",
+      "name": "Simple icons 01",
+      "tone": "plain"
+    },
+    {
+      "align": "center",
+      "api": "layout=\"simpleIcons\" tone=\"soft\"",
+      "copy": "copySoft",
+      "group": 1,
+      "layout": "simpleIcons",
+      "map": "grid",
+      "name": "Simple icons 02",
+      "tone": "soft"
+    },
+    {
+      "align": "start",
+      "api": "layout=\"simpleIcons\" tone=\"brand\"",
+      "copy": "copyBrand",
+      "group": 1,
+      "layout": "simpleIcons",
+      "map": "vector",
+      "name": "Simple icons 03",
+      "tone": "brand"
+    },
+    {
+      "align": "start",
+      "api": "layout=\"iconsWithForm\" tone=\"plain\"",
+      "copy": "copyPlain",
+      "group": 2,
+      "layout": "iconsWithForm",
+      "map": "street",
+      "name": "Icons with form 01",
+      "tone": "plain"
+    },
+    {
+      "align": "center",
+      "api": "layout=\"iconsWithForm\" tone=\"soft\"",
+      "copy": "copySoft",
+      "group": 2,
+      "layout": "iconsWithForm",
+      "map": "grid",
+      "name": "Icons with form 02",
+      "tone": "soft"
+    },
+    {
+      "align": "start",
+      "api": "layout=\"iconsWithForm\" tone=\"brand\"",
+      "copy": "copyBrand",
+      "group": 2,
+      "layout": "iconsWithForm",
+      "map": "vector",
+      "name": "Icons with form 03",
+      "tone": "brand"
+    },
+    {
+      "align": "start",
+      "api": "layout=\"iconsWithImage\" tone=\"plain\"",
+      "copy": "copyPlain",
+      "group": 2,
+      "layout": "iconsWithImage",
+      "map": "street",
+      "name": "Icons with image 01",
+      "tone": "plain"
+    },
+    {
+      "align": "center",
+      "api": "layout=\"iconsWithImage\" tone=\"soft\"",
+      "copy": "copySoft",
+      "group": 2,
+      "layout": "iconsWithImage",
+      "map": "grid",
+      "name": "Icons with image 02",
+      "tone": "soft"
+    },
+    {
+      "align": "start",
+      "api": "layout=\"iconsWithImage\" tone=\"brand\"",
+      "copy": "copyBrand",
+      "group": 2,
+      "layout": "iconsWithImage",
+      "map": "vector",
+      "name": "Icons with image 03",
+      "tone": "brand"
+    },
+    {
+      "align": "start",
+      "api": "layout=\"iconsWithMap\" tone=\"plain\"",
+      "copy": "copyPlain",
+      "group": 2,
+      "layout": "iconsWithMap",
+      "map": "street",
+      "name": "Icons with map 01",
+      "tone": "plain"
+    },
+    {
+      "align": "center",
+      "api": "layout=\"iconsWithMap\" tone=\"soft\"",
+      "copy": "copySoft",
+      "group": 2,
+      "layout": "iconsWithMap",
+      "map": "grid",
+      "name": "Icons with map 02",
+      "tone": "soft"
+    },
+    {
+      "align": "start",
+      "api": "layout=\"iconsWithMap\" tone=\"brand\"",
+      "copy": "copyBrand",
+      "group": 2,
+      "layout": "iconsWithMap",
+      "map": "vector",
+      "name": "Icons with map 03",
+      "tone": "brand"
+    },
+    {
+      "align": "start",
+      "api": "layout=\"iconCards\" tone=\"plain\"",
+      "copy": "copyPlain",
+      "group": 2,
+      "layout": "iconCards",
+      "map": "street",
+      "name": "Icon cards 01",
+      "tone": "plain"
+    },
+    {
+      "align": "center",
+      "api": "layout=\"iconCards\" tone=\"soft\"",
+      "copy": "copySoft",
+      "group": 2,
+      "layout": "iconCards",
+      "map": "grid",
+      "name": "Icon cards 02",
+      "tone": "soft"
+    },
+    {
+      "align": "start",
+      "api": "layout=\"iconCards\" tone=\"brand\"",
+      "copy": "copyBrand",
+      "group": 2,
+      "layout": "iconCards",
+      "map": "vector",
+      "name": "Icon cards 03",
+      "tone": "brand"
+    },
+    {
+      "align": "center",
+      "api": "layout=\"centeredMap\" tone=\"plain\"",
+      "copy": "copyPlain",
+      "group": 3,
+      "layout": "centeredMap",
+      "map": "street",
+      "name": "Centered map 01",
+      "tone": "plain"
+    },
+    {
+      "align": "center",
+      "api": "layout=\"centeredMap\" tone=\"soft\"",
+      "copy": "copySoft",
+      "group": 3,
+      "layout": "centeredMap",
+      "map": "grid",
+      "name": "Centered map 02",
+      "tone": "soft"
+    },
+    {
+      "align": "start",
+      "api": "layout=\"featureTabsWithMap\" tone=\"plain\"",
+      "copy": "copyPlain",
+      "group": 3,
+      "layout": "featureTabsWithMap",
+      "map": "street",
+      "name": "Feature tabs with map 01",
+      "tone": "plain"
+    },
+    {
+      "align": "center",
+      "api": "layout=\"featureTabsWithMap\" tone=\"soft\"",
+      "copy": "copySoft",
+      "group": 3,
+      "layout": "featureTabsWithMap",
+      "map": "grid",
+      "name": "Feature tabs with map 02",
+      "tone": "soft"
+    },
+    {
+      "align": "start",
+      "api": "layout=\"vectorMap\" tone=\"plain\"",
+      "copy": "copyPlain",
+      "group": 3,
+      "layout": "vectorMap",
+      "map": "vector",
+      "name": "Vector map 01",
+      "tone": "plain"
+    },
+    {
+      "align": "center",
+      "api": "layout=\"vectorMap\" tone=\"soft\"",
+      "copy": "copySoft",
+      "group": 3,
+      "layout": "vectorMap",
+      "map": "vector",
+      "name": "Vector map 02",
+      "tone": "soft"
+    }
+  ],
+  "copyPlain": {
+    "eyebrow": "GET IN TOUCH",
+    "title": "Let's start a conversation",
+    "supporting": "Tell us what you are building and we will reply within one business day.",
+    "submitLabel": "Send message",
+    "linkAction": "Open",
+    "confirmation": "Thanks. Your message is on its way.",
+    "messageLabel": "Your message",
+    "messagePlaceholder": "Share a few details about your project",
+    "imageLabel": "Our studio",
+    "mapLabel": "Brooklyn studio",
+    "mapCaption": "128 Grand Street, Brooklyn",
+    "linksTitle": "Reach us directly",
+    "officeTitle": "Visit the studio",
+    "officeDetail": "128 Grand Street, Brooklyn, NY",
+    "hoursTitle": "Office hours",
+    "hoursDetail": "Monday to Friday, 9am to 6pm",
+    "fields": [
+      {
+        "id": "name",
+        "label": "Full name",
+        "placeholder": "Jane Cooper",
+        "kind": "text"
+      },
+      {
+        "id": "email",
+        "label": "Work email",
+        "placeholder": "jane@example.com",
+        "kind": "email"
+      },
+      {
+        "id": "company",
+        "label": "Company",
+        "placeholder": "Northstar Studio",
+        "kind": "text"
+      }
+    ],
+    "links": [
+      {
+        "id": "email",
+        "label": "hello@example.com",
+        "detail": "General enquiries"
+      },
+      {
+        "id": "phone",
+        "label": "+1 212 555 0148",
+        "detail": "Sales and support"
+      },
+      { "id": "address", "label": "128 Grand Street", "detail": "Brooklyn, NY" }
+    ],
+    "items": [
+      {
+        "id": "email",
+        "glyph": "mail",
+        "title": "Email us",
+        "detail": "hello@example.com"
+      },
+      {
+        "id": "phone",
+        "glyph": "phone",
+        "title": "Call us",
+        "detail": "+1 212 555 0148"
+      },
+      {
+        "id": "address",
+        "glyph": "pin",
+        "title": "Visit us",
+        "detail": "Grand Street, Brooklyn"
+      }
+    ],
+    "tabs": [
+      {
+        "id": "visit",
+        "label": "Visit",
+        "title": "Studio tour",
+        "detail": "Come by and meet the team."
+      },
+      {
+        "id": "warehouse",
+        "label": "Warehouse",
+        "title": "Order pickup",
+        "detail": "Collect samples and orders."
+      }
+    ]
+  },
+  "copySoft": {
+    "eyebrow": "WE ARE HERE",
+    "title": "Questions? We are listening.",
+    "supporting": "Send a note, call the team, or stop by the studio. We are happy to help.",
+    "submitLabel": "Contact us",
+    "linkAction": "View",
+    "confirmation": "Message received. We will be in touch soon.",
+    "messageLabel": "Tell us more",
+    "messagePlaceholder": "What would you like to know?",
+    "imageLabel": "Team at work",
+    "mapLabel": "Downtown office",
+    "mapCaption": "A short walk from the station",
+    "linksTitle": "Other ways to connect",
+    "officeTitle": "Downtown office",
+    "officeDetail": "42 Market Street, San Francisco",
+    "hoursTitle": "Opening hours",
+    "hoursDetail": "Tuesday to Saturday, 10am to 7pm",
+    "fields": [
+      {
+        "id": "name",
+        "label": "Your name",
+        "placeholder": "Sam Rivera",
+        "kind": "text"
+      },
+      {
+        "id": "email",
+        "label": "Email address",
+        "placeholder": "sam@example.com",
+        "kind": "email"
+      },
+      {
+        "id": "company",
+        "label": "Organization",
+        "placeholder": "Fieldwork Labs",
+        "kind": "text"
+      }
+    ],
+    "links": [
+      { "id": "email", "label": "team@example.com", "detail": "Partnerships" },
+      { "id": "phone", "label": "+1 415 555 0192", "detail": "Client care" },
+      {
+        "id": "address",
+        "label": "42 Market Street",
+        "detail": "San Francisco, CA"
+      }
+    ],
+    "items": [
+      {
+        "id": "email",
+        "glyph": "mail",
+        "title": "Write to us",
+        "detail": "team@example.com"
+      },
+      {
+        "id": "phone",
+        "glyph": "phone",
+        "title": "Ring the office",
+        "detail": "+1 415 555 0192"
+      },
+      {
+        "id": "address",
+        "glyph": "pin",
+        "title": "Find the office",
+        "detail": "Market Street, San Francisco"
+      }
+    ],
+    "tabs": [
+      {
+        "id": "visit",
+        "label": "Studio",
+        "title": "Showroom",
+        "detail": "Browse the latest work in person."
+      },
+      {
+        "id": "workshop",
+        "label": "Workshop",
+        "title": "Workshops",
+        "detail": "Join a guided session."
+      }
+    ]
+  },
+  "copyBrand": {
+    "eyebrow": "SAY HELLO",
+    "title": "Let's make it happen",
+    "supporting": "Share your idea with our team and we will get back to you quickly.",
+    "submitLabel": "Get in touch",
+    "linkAction": "Go",
+    "confirmation": "All set. Expect a reply shortly.",
+    "messageLabel": "How can we help?",
+    "messagePlaceholder": "A little about your idea",
+    "imageLabel": "Behind the scenes",
+    "mapLabel": "Headquarters",
+    "mapCaption": "Union Square, New York",
+    "linksTitle": "Direct lines",
+    "officeTitle": "Headquarters",
+    "officeDetail": "200 Park Avenue, New York, NY",
+    "hoursTitle": "Support hours",
+    "hoursDetail": "Every day, 8am to 10pm",
+    "fields": [
+      {
+        "id": "name",
+        "label": "Full name",
+        "placeholder": "Alex Morgan",
+        "kind": "text"
+      },
+      {
+        "id": "email",
+        "label": "Business email",
+        "placeholder": "alex@example.com",
+        "kind": "email"
+      },
+      {
+        "id": "company",
+        "label": "Team name",
+        "placeholder": "Brightside",
+        "kind": "text"
+      }
+    ],
+    "links": [
+      {
+        "id": "email",
+        "label": "hello@brightside.example",
+        "detail": "New business"
+      },
+      { "id": "phone", "label": "+1 646 555 0117", "detail": "24 hour line" },
+      { "id": "address", "label": "200 Park Avenue", "detail": "New York, NY" }
+    ],
+    "items": [
+      {
+        "id": "email",
+        "glyph": "mail",
+        "title": "Send an email",
+        "detail": "hello@brightside.example"
+      },
+      {
+        "id": "phone",
+        "glyph": "phone",
+        "title": "Call the team",
+        "detail": "+1 646 555 0117"
+      },
+      {
+        "id": "address",
+        "glyph": "pin",
+        "title": "Come by",
+        "detail": "Park Avenue, New York"
+      }
+    ],
+    "tabs": [
+      {
+        "id": "visit",
+        "label": "Headquarters",
+        "title": "Main office",
+        "detail": "Meet the leadership team."
+      },
+      {
+        "id": "studio",
+        "label": "Studio",
+        "title": "Design studio",
+        "detail": "See the work in progress."
+      }
+    ]
+  }
+}

@@ -1,0 +1,345 @@
+{
+  "title": "Marketing pricing sections",
+  "description": "Pricing statements, plan cards, comparison tables and a mobile paywall, drawn as composable sections.",
+  "installCommand": "npx base-native add marketing-pricing-sections",
+  "manualImport": "import { MarketingPricingSections } from 'base-native/marketing-pricing-sections'",
+  "codeSample": "import { MarketingPricingSections } from 'base-native/marketing-pricing-sections'\n\nexport function PricingSample() {\n  return (\n    <MarketingPricingSections\n      variant=\"primaryCards01\"\n      title=\"Pick a billing cycle\"\n      supporting=\"Monthly or yearly, with the same controls.\"\n      plans={plans}\n      terms={terms}\n    />\n  )\n}",
+  "statementCasesTitle": "Statements",
+  "statementCasesNote": "variant is simpleIcon, callout, offsetIcon, abstractAngles or accentLine.",
+  "layoutCasesTitle": "Dual layouts and banners",
+  "layoutCasesNote": "variant is dualCheck, dualActions, banner or badges.",
+  "cardCasesTitle": "Plan cards",
+  "cardCasesNote": "variant is primaryCards01, primaryCards02, simpleCards01 through simpleCards04, or featuredCards01 through featuredCards04.",
+  "comparisonCasesTitle": "Comparisons",
+  "comparisonCasesNote": "variant is comparison01 or comparison02.",
+  "paywallCasesTitle": "Mobile paywall",
+  "paywallCasesNote": "variant is mobilePaywall, with one plan and a secondary action.",
+  "monthlyLabel": "Monthly",
+  "monthlyNote": "billed every month",
+  "yearlyLabel": "Yearly",
+  "yearlyNote": "per month, billed yearly",
+  "planFree": {
+    "id": "free",
+    "name": "Free",
+    "monthlyPrice": "$0",
+    "yearlyPrice": "$0",
+    "description": "For a first workspace.",
+    "features": ["One project", "Community support"],
+    "actionLabel": "Start free"
+  },
+  "planStarter": {
+    "id": "starter",
+    "name": "Starter",
+    "monthlyPrice": "$12",
+    "yearlyPrice": "$9",
+    "description": "For a single builder.",
+    "features": ["Three projects", "Basic analytics", "Email support"],
+    "actionLabel": "Choose Starter"
+  },
+  "planStudio": {
+    "id": "studio",
+    "name": "Studio",
+    "monthlyPrice": "$24",
+    "yearlyPrice": "$19",
+    "description": "For a small design team.",
+    "features": ["Ten projects", "Shared boards", "Priority support"],
+    "actionLabel": "Choose Studio",
+    "badge": "Popular",
+    "isFeatured": true
+  },
+  "planScale": {
+    "id": "scale",
+    "name": "Scale",
+    "monthlyPrice": "$49",
+    "yearlyPrice": "$39",
+    "description": "For a growing company.",
+    "features": ["Unlimited projects", "Audit history", "Team roles"],
+    "actionLabel": "Choose Scale"
+  },
+  "planPlus": {
+    "id": "plus",
+    "name": "Plus",
+    "monthlyPrice": "$79",
+    "yearlyPrice": "$64",
+    "description": "For larger teams.",
+    "features": ["Advanced controls", "Custom domains", "Dedicated help"],
+    "actionLabel": "Talk to sales"
+  },
+  "planStarterTag": {
+    "id": "starterTag",
+    "name": "Starter",
+    "monthlyPrice": "$12",
+    "yearlyPrice": "$9",
+    "description": "For a single builder.",
+    "features": ["Three projects", "Basic analytics", "Email support"],
+    "actionLabel": "Choose Starter",
+    "badge": "Good start"
+  },
+  "planScaleTag": {
+    "id": "scaleTag",
+    "name": "Scale",
+    "monthlyPrice": "$49",
+    "yearlyPrice": "$39",
+    "description": "For a growing company.",
+    "features": ["Unlimited projects", "Audit history", "Team roles"],
+    "actionLabel": "Choose Scale",
+    "badge": "Best value"
+  },
+  "planPaywall": {
+    "id": "paywall",
+    "name": "Studio monthly",
+    "monthlyPrice": "$24",
+    "yearlyPrice": "$228",
+    "description": "Unlock the full library on this device.",
+    "features": ["Every control", "Offline access", "Cancel any time"],
+    "actionLabel": "Unlock Studio"
+  },
+  "simpleIconTitle": "One price for the whole kit",
+  "simpleIconSupporting": "Pick a plan once and use every control.",
+  "simpleIconPrice": "$24 a month",
+  "simpleIconGlyph": "$",
+  "simpleIconCheckItems": ["All controls", "Theme tokens", "Updates included"],
+  "simpleIconAction": "See the plans",
+  "calloutTitle": "A clearer way to buy",
+  "calloutSupporting": "Show the price next to the promise.",
+  "calloutPrice": "$19 a month",
+  "calloutGlyph": "24",
+  "calloutCheckItems": ["Yearly saving", "No setup fee"],
+  "calloutAction": "Compare plans",
+  "offsetIconTitle": "Plans that fit the work",
+  "offsetIconSupporting": "Start small, then move up when the team grows.",
+  "offsetIconPrice": "From $9 a month",
+  "offsetIconGlyph": "S",
+  "offsetIconCheckItems": ["Three tiers", "Simple billing"],
+  "offsetIconAction": "View tiers",
+  "abstractAnglesTitle": "A plan with room to grow",
+  "abstractAnglesSupporting": "The details stay clear inside a bold frame.",
+  "abstractAnglesPrice": "$39 a month",
+  "abstractAnglesGlyph": "S",
+  "abstractAnglesCheckItems": ["Team roles", "Audit history"],
+  "abstractAnglesAction": "Choose Scale",
+  "accentLineTitle": "Straight to the price",
+  "accentLineSupporting": "One line, one offer, no distraction.",
+  "accentLinePrice": "$12 a month",
+  "accentLineGlyph": "+",
+  "accentLineCheckItems": ["Three projects", "Email support"],
+  "accentLineAction": "Start with Starter",
+  "dualCheckTitle": "What comes with each plan",
+  "dualCheckSupporting": "Two columns make the differences easy to scan.",
+  "dualCheckGroups": [
+    {
+      "id": "included",
+      "title": "Included today",
+      "items": ["Every control", "Theme tokens", "Yearly updates"]
+    },
+    {
+      "id": "later",
+      "title": "With an upgrade",
+      "items": ["Team roles", "Audit history", "Custom domains"]
+    }
+  ],
+  "dualCheckCompare": "Compare plans",
+  "dualCheckTalk": "Talk to sales",
+  "dualActionsTitle": "Need a closer look",
+  "dualActionsSupporting": "Compare the details or ask a question first.",
+  "dualActionsCompare": "See the table",
+  "dualActionsTalk": "Ask a question",
+  "bannerTitle": "Two months free on yearly billing",
+  "bannerSupporting": "Switch today and keep the same controls.",
+  "bannerLabel": "Special offer",
+  "badgesTitle": "Badges call out the plan that fits",
+  "badgesSupporting": "A short note marks the recommended choice.",
+  "primaryCards01Eyebrow": "Subscriptions",
+  "primaryCards01Title": "Pick a billing cycle",
+  "primaryCards01Supporting": "Monthly or yearly, with the same controls.",
+  "primaryCards02Title": "Three ways to build",
+  "primaryCards02Supporting": "Every tier includes the full component library.",
+  "simpleCards01Title": "Simple cards",
+  "simpleCards01Supporting": "A flat row of plans.",
+  "simpleCards02Title": "Bordered cards",
+  "simpleCards02Supporting": "Each tier gets its own outline.",
+  "simpleCards03Title": "Compact cards",
+  "simpleCards03Supporting": "Dense layouts for long pricing pages.",
+  "simpleCards04Title": "Cards with tags",
+  "simpleCards04Supporting": "Badges mark the tiers people choose most.",
+  "featuredCards01Title": "A featured middle tier",
+  "featuredCards01Supporting": "The recommended plan gets a stronger frame.",
+  "featuredCards02Title": "Three featured tiers",
+  "featuredCards02Supporting": "All three plans share the same strong frame.",
+  "featuredCards03Title": "Featured beside simple",
+  "featuredCards03Supporting": "One plan gets emphasis in a bordered row.",
+  "featuredCards04Title": "A focused upgrade",
+  "featuredCards04Supporting": "One highlighted choice with the details below.",
+  "paywallTitle": "Keep every control",
+  "paywallSupporting": "Unlock the library on this device.",
+  "paywallSecondary": "Maybe later",
+  "comparison01Title": "Compare two plans",
+  "comparison01Supporting": "The recommended column stands out.",
+  "comparison01Rows": [
+    {
+      "id": "projects",
+      "label": "Projects",
+      "values": ["Three", "Ten"]
+    },
+    {
+      "id": "support",
+      "label": "Support",
+      "values": ["Email", "Priority"]
+    },
+    {
+      "id": "roles",
+      "label": "Roles",
+      "values": ["—", "Team roles"]
+    }
+  ],
+  "comparison02Title": "Compare every tier",
+  "comparison02Supporting": "A wider table for three plans.",
+  "comparison02Rows": [
+    {
+      "id": "projects",
+      "label": "Projects",
+      "values": ["One", "Ten", "Unlimited"]
+    },
+    {
+      "id": "history",
+      "label": "History",
+      "values": ["—", "30 days", "One year"]
+    },
+    {
+      "id": "support",
+      "label": "Support",
+      "values": ["Community", "Priority", "Dedicated"]
+    },
+    {
+      "id": "seats",
+      "label": "Seats",
+      "values": ["One", "Five", "Twenty"]
+    }
+  ],
+  "simpleIconName": "Simple icon",
+  "simpleIconApi": "variant=\"simpleIcon\"",
+  "calloutName": "Callout",
+  "calloutApi": "variant=\"callout\"",
+  "offsetIconName": "Offset icon",
+  "offsetIconApi": "variant=\"offsetIcon\"",
+  "dualCheckName": "Dual check items",
+  "dualCheckApi": "variant=\"dualCheck\"",
+  "badgesName": "Badges",
+  "badgesApi": "variant=\"badges\"",
+  "abstractAnglesName": "Abstract angles",
+  "abstractAnglesApi": "variant=\"abstractAngles\"",
+  "accentLineName": "Accent line",
+  "accentLineApi": "variant=\"accentLine\"",
+  "dualActionsName": "Dual actions",
+  "dualActionsApi": "variant=\"dualActions\"",
+  "bannerName": "Banner",
+  "bannerApi": "variant=\"banner\"",
+  "primaryCards01Name": "Primary cards 01",
+  "primaryCards01Api": "variant=\"primaryCards01\" terms={terms}",
+  "primaryCards02Name": "Primary cards 02",
+  "primaryCards02Api": "variant=\"primaryCards02\" defaultTerm=\"yearly\"",
+  "comparison01Name": "Comparison table 01",
+  "comparison01Api": "variant=\"comparison01\"",
+  "comparison02Name": "Comparison table 02",
+  "comparison02Api": "variant=\"comparison02\"",
+  "simpleCards01Name": "Simple cards 01",
+  "simpleCards01Api": "variant=\"simpleCards01\"",
+  "simpleCards02Name": "Simple cards 02",
+  "simpleCards02Api": "variant=\"simpleCards02\" terms={terms}",
+  "simpleCards03Name": "Simple cards 03",
+  "simpleCards03Api": "variant=\"simpleCards03\"",
+  "simpleCards04Name": "Simple cards 04",
+  "simpleCards04Api": "variant=\"simpleCards04\" terms={terms}",
+  "featuredCards01Name": "Featured cards 01",
+  "featuredCards01Api": "variant=\"featuredCards01\"",
+  "featuredCards02Name": "Featured cards 02",
+  "featuredCards02Api": "variant=\"featuredCards02\" tone=\"brand\"",
+  "featuredCards03Name": "Featured cards 03",
+  "featuredCards03Api": "variant=\"featuredCards03\"",
+  "featuredCards04Name": "Featured cards 04",
+  "featuredCards04Api": "variant=\"featuredCards04\" tone=\"brand\"",
+  "mobilePaywallName": "Mobile paywall",
+  "mobilePaywallApi": "variant=\"mobilePaywall\"",
+  "api": [
+    {
+      "name": "variant",
+      "kind": "22 named layouts",
+      "notes": "Required. Selects the statement, card, table or paywall layout."
+    },
+    {
+      "name": "title",
+      "kind": "string",
+      "notes": "Required. Main heading."
+    },
+    {
+      "name": "supporting",
+      "kind": "string",
+      "notes": "Required. Line below the heading."
+    },
+    {
+      "name": "eyebrow",
+      "kind": "string",
+      "notes": "Optional. Small label above the heading."
+    },
+    {
+      "name": "tone",
+      "kind": "default | brand",
+      "notes": "Default default. Brand adds a stronger frame."
+    },
+    {
+      "name": "plans",
+      "kind": "readonly PricingPlan[]",
+      "notes": "Required for cards, badges, banner and tables."
+    },
+    {
+      "name": "PricingPlan",
+      "kind": "id, name, prices, description, features, actionLabel, badge?, isFeatured?",
+      "notes": "Plan data shared by the card and table layouts."
+    },
+    {
+      "name": "terms",
+      "kind": "readonly PricingTerm[] | null",
+      "notes": "Optional monthly and yearly choices for subscriptions."
+    },
+    {
+      "name": "defaultTerm",
+      "kind": "monthly | yearly",
+      "notes": "Default monthly. Sets the first shown price."
+    },
+    {
+      "name": "checkItems",
+      "kind": "readonly string[]",
+      "notes": "Required for the five statement layouts."
+    },
+    {
+      "name": "checkGroups",
+      "kind": "readonly PricingCheckGroup[]",
+      "notes": "Required for dualCheck."
+    },
+    {
+      "name": "actions",
+      "kind": "readonly PricingAction[]",
+      "notes": "Required for dualCheck and dualActions."
+    },
+    {
+      "name": "rows",
+      "kind": "readonly PricingComparisonRow[]",
+      "notes": "Required for comparison tables. Values follow plan order."
+    },
+    {
+      "name": "secondaryLabel",
+      "kind": "string",
+      "notes": "Optional. Used by the mobile paywall."
+    },
+    {
+      "name": "onSelectPlan",
+      "kind": "(planId: string) => void",
+      "notes": "Optional. Called when a plan action is pressed."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Optional. Extra layout on the root."
+    }
+  ]
+}

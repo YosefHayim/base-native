@@ -1,0 +1,145 @@
+{
+  "title": "Marketing banners",
+  "description": "A promotion strip in a standard or full-width shell and a default or brand theme, with a text field, one action, two actions, a slim line, or a countdown.",
+  "eyebrow": "Early access",
+  "headline": "Make room for what comes next",
+  "supporting": "Plan the season with your team in one shared workspace.",
+  "fieldLabel": "Work email",
+  "placeholder": "you@studio.test",
+  "submitLabel": "Join the list",
+  "confirmation": "You are on the list.",
+  "primaryLabel": "Get started",
+  "secondaryLabel": "See details",
+  "slimAction": "Learn more",
+  "countdownLabel": "Offer ends in",
+  "countdownAction": "Claim the offer",
+  "daysUnit": "Days",
+  "hoursUnit": "Hours",
+  "minutesUnit": "Minutes",
+  "secondsUnit": "Seconds",
+  "daysValue": 2,
+  "hoursValue": 14,
+  "minutesValue": 35,
+  "secondsValue": 8,
+  "standardName": "Standard",
+  "standardNote": "A rounded banner with a maximum width.",
+  "fullWidthName": "Full width",
+  "fullWidthNote": "An edge-to-edge banner across the page.",
+  "defaultThemeName": "Default",
+  "brandThemeName": "Brand",
+  "defaultApi": "theme=\"default\"",
+  "brandApi": "theme=\"brand\"",
+  "standardApi": "width=\"standard\"",
+  "fullWidthApi": "width=\"fullWidth\"",
+  "textFieldName": "Text field",
+  "textFieldApi": "content=\"textField\"",
+  "singleActionName": "Single action",
+  "singleActionApi": "content=\"singleAction\"",
+  "dualActionName": "Dual action",
+  "dualActionApi": "content=\"dualAction\"",
+  "slimName": "Slim",
+  "slimApi": "content=\"slim\"",
+  "countdownName": "Countdown",
+  "countdownApi": "content=\"countdown\"",
+  "caseSeparator": " / ",
+  "installCommand": "npx base-native add marketing-banners",
+  "manualImport": "import { MarketingBanner } from 'base-native/marketing-banners'",
+  "codeSample": "import { MarketingBanner } from 'base-native/marketing-banners'\n\nexport function MarketingBannerSample() {\n  return (\n    <MarketingBanner\n      content=\"dualAction\"\n      eyebrow=\"Label\"\n      primaryLabel=\"Label\"\n      secondaryLabel=\"Label\"\n      supporting=\"Label\"\n      theme=\"default\"\n      title=\"Label\"\n      width=\"standard\"\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "width",
+      "kind": "standard | fullWidth",
+      "notes": "Required."
+    },
+    {
+      "name": "theme",
+      "kind": "default | brand",
+      "notes": "Required."
+    },
+    {
+      "name": "content",
+      "kind": "textField | singleAction | dualAction | slim | countdown",
+      "notes": "Required. Chooses the fields below."
+    },
+    {
+      "name": "title",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "supporting",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "eyebrow",
+      "kind": "string",
+      "notes": "Optional."
+    },
+    {
+      "name": "entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    },
+    {
+      "name": "fieldLabel",
+      "kind": "string",
+      "notes": "Required for textField."
+    },
+    {
+      "name": "placeholder",
+      "kind": "string",
+      "notes": "Required for textField."
+    },
+    {
+      "name": "submitLabel",
+      "kind": "string",
+      "notes": "Required for textField."
+    },
+    {
+      "name": "confirmation",
+      "kind": "string",
+      "notes": "Required for textField. Shown after a non-empty submit."
+    },
+    {
+      "name": "primaryLabel",
+      "kind": "string",
+      "notes": "Required for singleAction and dualAction."
+    },
+    {
+      "name": "secondaryLabel",
+      "kind": "string",
+      "notes": "Required for dualAction."
+    },
+    {
+      "name": "onPrimaryPress",
+      "kind": "() => void",
+      "notes": "Optional action callback."
+    },
+    {
+      "name": "onSecondaryPress",
+      "kind": "() => void",
+      "notes": "Optional action callback."
+    },
+    {
+      "name": "actionLabel",
+      "kind": "string",
+      "notes": "Required for slim and countdown."
+    },
+    {
+      "name": "onActionPress",
+      "kind": "() => void",
+      "notes": "Optional action callback."
+    },
+    {
+      "name": "countdownLabel",
+      "kind": "string",
+      "notes": "Required for countdown."
+    },
+    {
+      "name": "parts",
+      "kind": "readonly BannerCountdownPart[]",
+      "notes": "Required for countdown. Each part has an id, a unit, and a number."
+    }
+  ]
+}

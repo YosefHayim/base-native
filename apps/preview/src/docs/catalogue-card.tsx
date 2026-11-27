@@ -20,6 +20,7 @@ import { AvatarSample } from './samples/avatar-sample'
 import { BackgroundPatternSample } from './samples/background-pattern-sample'
 import { BadgeGroupSample } from './samples/badge-group-sample'
 import { BadgeSample } from './samples/badge-sample'
+import { BrandIconSample } from './samples/brand-icon-sample'
 import { BreadcrumbSample } from './samples/breadcrumb-sample'
 import { BubbleSample } from './samples/bubble-sample'
 import { ButtonGroupSample } from './samples/button-group-sample'
@@ -54,6 +55,8 @@ import { FormSample } from './samples/form-sample'
 import { GradientPickerSample } from './samples/gradient-picker-sample'
 import { HeaderNavigationSample } from './samples/header-navigation-sample'
 import { HoverCardSample } from './samples/hover-card-sample'
+import { IconSample } from './samples/icon-sample'
+import { IllustrationSample } from './samples/illustration-sample'
 import { ImagePickerSample } from './samples/image-picker-sample'
 import { InlineCtaSample } from './samples/inline-cta-sample'
 import { InputGroupSample } from './samples/input-group-sample'
@@ -66,6 +69,7 @@ import { MenubarSample } from './samples/menubar-sample'
 import { MessageSample } from './samples/message-sample'
 import { MessageScrollerSample } from './samples/message-scroller-sample'
 import { MetricSample } from './samples/metric-sample'
+import { MobileAppStoreButtonSample } from './samples/mobile-app-store-button-sample'
 import { NativeSelectSample } from './samples/native-select-sample'
 import { NavigationMenuSample } from './samples/navigation-menu-sample'
 import { PageHeaderSample } from './samples/page-header-sample'
@@ -167,6 +171,9 @@ function pickCatalogueSample(href: CatalogueHref): ReactNode {
     case '/components/badge-group':
       return <BadgeGroupSample />
 
+    case '/components/brand-icon':
+      return <BrandIconSample />
+
     case '/components/breadcrumb':
       return <BreadcrumbSample />
 
@@ -250,6 +257,9 @@ function pickCatalogueSample(href: CatalogueHref): ReactNode {
 
     case '/components/hover-card':
       return <HoverCardSample />
+
+    case '/components/icon':
+      return <IconSample />
 
     case '/components/input-group':
       return <InputGroupSample />
@@ -466,6 +476,15 @@ function pickCatalogueSample(href: CatalogueHref): ReactNode {
 
     case '/components/color-picker':
       return <ColorPickerSample />
+
+    case '/components/illustrations':
+      return <IllustrationSample />
+
+    case '/components/mobile-app-store-buttons':
+      return <MobileAppStoreButtonSample />
+
+    default:
+      return null
   }
 }
 

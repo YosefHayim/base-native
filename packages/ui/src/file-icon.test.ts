@@ -1,6 +1,10 @@
 import { describe, expect, test } from 'vitest'
 
-import { readFileArtwork, readFileIconSide } from './file-icon'
+import {
+  listFileIconKinds,
+  readFileArtwork,
+  readFileIconSide,
+} from './file-icon'
 
 function returnsNullWhenTheKindIsUnknown() {
   const artwork = readFileArtwork('not-a-kind', 'default')
@@ -38,6 +42,21 @@ function returnsTheExtraLargeSide() {
   expect(readFileIconSide('xl')).toBe(64)
 }
 
+function listsTheRegisteredKinds() {
+  const kinds = listFileIconKinds()
+
+  expect(kinds).toContain('pdf')
+  expect(kinds.length).toBeGreaterThan(40)
+}
+
+function keepsThreeTonesForEveryKind() {
+  for (const kind of listFileIconKinds()) {
+    for (const tone of ['default', 'gray', 'solid'] as const) {
+      expect(readFileArtwork(kind, tone)?.startsWith('<svg')).toBe(true)
+    }
+  }
+}
+
 function describeReadFileArtwork() {
   test('returns null when the kind is unknown', returnsNullWhenTheKindIsUnknown)
   test('returns the pdf icon', returnsThePdfIcon)
@@ -45,6 +64,8 @@ function describeReadFileArtwork() {
     'keeps gray different from the default tone',
     keepsGrayDifferentFromDefault,
   )
+  test('lists the registered kinds', listsTheRegisteredKinds)
+  test('keeps three tones for every kind', keepsThreeTonesForEveryKind)
 }
 
 function describeReadFileIconSide() {

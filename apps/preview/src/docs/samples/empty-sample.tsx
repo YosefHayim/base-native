@@ -7,8 +7,9 @@ import {
   EmptyMedia,
   EmptyTitle,
 } from 'base-native/empty'
+import { PlusMark } from 'base-native/marks'
 import { theme } from 'base-native/theme'
-import { StyleSheet, Text } from 'react-native'
+import { StyleSheet } from 'react-native'
 
 import copy from '@/copy/empty.json'
 
@@ -23,7 +24,7 @@ export function EmptySample() {
       <Empty entrance="none" style={looks.frame}>
         <EmptyHeader>
           <EmptyMedia variant="icon">
-            <Text style={looks.mark}>{copy.featuredMark}</Text>
+            <PlusMark color={theme.foreground} />
           </EmptyMedia>
           <EmptyTitle>{copy.featuredTitle}</EmptyTitle>
           <EmptyDescription>{copy.featuredDescription}</EmptyDescription>
@@ -40,11 +41,6 @@ export function EmptySample() {
 const looks = StyleSheet.create({
   frame: {
     width: '100%',
-  },
-  mark: {
-    color: theme.foreground,
-    fontSize: theme.titleSize,
-    fontWeight: '500',
   },
 })
 

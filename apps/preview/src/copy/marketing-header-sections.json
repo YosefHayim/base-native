@@ -1,0 +1,131 @@
+{
+  "title": "Marketing header sections",
+  "description": "A compact marketing header band with a wordmark, section links and optional trailing content. Pick center, left or space-between alignment, then none, buttons, tabs, search or email content in a default or brand tone.",
+  "wordmark": "Northstar",
+  "linkProduct": "Product",
+  "linkSolutions": "Solutions",
+  "linkResources": "Resources",
+  "linkPricing": "Pricing",
+  "actionSignIn": "Sign in",
+  "actionStart": "Get started",
+  "tabOverview": "Overview",
+  "tabFeatures": "Features",
+  "tabStories": "Stories",
+  "searchLabel": "Search docs",
+  "searchPlaceholder": "Search guides and articles",
+  "emailLabel": "Work email",
+  "emailPlaceholder": "you@company.com",
+  "emailAction": "Join waitlist",
+  "emailConfirmation": "You are on the list.",
+  "alignments": {
+    "center": {
+      "label": "Center",
+      "api": "alignment=\"center\""
+    },
+    "left": {
+      "label": "Left",
+      "api": "alignment=\"left\""
+    },
+    "spaceBetween": {
+      "label": "Space between",
+      "api": "alignment=\"spaceBetween\""
+    }
+  },
+  "contents": {
+    "none": {
+      "label": "None",
+      "api": "content=\"none\"",
+      "note": "No trailing content. The wordmark and links carry the header."
+    },
+    "buttons": {
+      "label": "Buttons",
+      "api": "content=\"buttons\"",
+      "note": "A quiet sign-in action and a filled primary action."
+    },
+    "tabs": {
+      "label": "Tabs",
+      "api": "content=\"tabs\"",
+      "note": "A short row of tabs with the first one selected."
+    },
+    "search": {
+      "label": "Search",
+      "api": "content=\"search\"",
+      "note": "A labelled search field for a documentation header."
+    },
+    "email": {
+      "label": "Email",
+      "api": "content=\"email\"",
+      "note": "An email field with a subscription action and confirmation."
+    }
+  },
+  "tones": {
+    "default": {
+      "label": "Default",
+      "api": "tone=\"default\""
+    },
+    "brand": {
+      "label": "Brand",
+      "api": "tone=\"brand\""
+    }
+  },
+  "installCommand": "npx base-native add marketing-header-sections",
+  "manualImport": "import { MarketingHeaderSection } from 'base-native/marketing-header-sections'",
+  "codeSample": "import { MarketingHeaderSection } from 'base-native/marketing-header-sections'\n\nexport function HeaderSample() {\n  return (\n    <MarketingHeaderSection\n      alignment=\"spaceBetween\"\n      content=\"buttons\"\n      tone=\"default\"\n      wordmark=\"Label\"\n      links={[{ id: 'product', label: 'Label' }]}\n      actions={[{ id: 'start', label: 'Label', isPrimary: true }]}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "alignment",
+      "kind": "center | left | spaceBetween",
+      "notes": "Required. Places the header group."
+    },
+    {
+      "name": "content",
+      "kind": "none | buttons | tabs | search | email",
+      "notes": "Required. Chooses the trailing content."
+    },
+    {
+      "name": "tone",
+      "kind": "default | brand",
+      "notes": "Required. Brand uses the primary surface."
+    },
+    {
+      "name": "wordmark",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "links",
+      "kind": "readonly MarketingHeaderLink[]",
+      "notes": "Required. The first link starts as current."
+    },
+    {
+      "name": "actions",
+      "kind": "readonly MarketingHeaderAction[]",
+      "notes": "Required for buttons content."
+    },
+    {
+      "name": "tabs",
+      "kind": "readonly MarketingHeaderTab[]",
+      "notes": "Required for tabs content."
+    },
+    {
+      "name": "search",
+      "kind": "MarketingHeaderSearch | null",
+      "notes": "Required for search content."
+    },
+    {
+      "name": "email",
+      "kind": "MarketingHeaderEmail | null",
+      "notes": "Required for email content."
+    },
+    {
+      "name": "currentLinkId",
+      "kind": "string | null",
+      "notes": "Optional. Overrides the current link."
+    },
+    {
+      "name": "entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    }
+  ]
+}

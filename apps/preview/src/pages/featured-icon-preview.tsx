@@ -3,15 +3,11 @@ import {
   type FeaturedIconSize,
   type FeaturedIconTone,
 } from 'base-native/featured-icon'
+import { PlusMark } from 'base-native/marks'
 import { theme } from 'base-native/theme'
-import { StyleSheet, Text } from 'react-native'
 
 import copy from '@/copy/featured-icon.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
-
-interface PlusMarkProps {
-  color: string
-}
 
 interface SizeTile {
   id: string
@@ -26,12 +22,6 @@ interface ToneTile {
   api: string
   tone: FeaturedIconTone
   color: string
-}
-
-function PlusMark({ color }: PlusMarkProps) {
-  const plusLook = [looks.plus, { color }]
-
-  return <Text style={plusLook}>{copy.plusMark}</Text>
 }
 
 function showSizeTile(tile: SizeTile) {
@@ -67,12 +57,6 @@ export function FeaturedIconPreview() {
     </SampleBoard>
   )
 }
-
-const looks = StyleSheet.create({
-  plus: {
-    fontSize: theme.titleSize,
-  },
-})
 
 const SIZE_TILES: readonly SizeTile[] = [
   {
