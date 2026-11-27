@@ -1,0 +1,97 @@
+{
+  "title": "Utility buttons",
+  "description": "Small icon actions for common tasks. A bordered secondary button, a minimal tertiary button, four sizes, a disabled state, and standalone light and dark close buttons.",
+  "secondary": "Secondary",
+  "tertiary": "Tertiary",
+  "copy": "Copy",
+  "edit": "Edit",
+  "expand": "Expand",
+  "more": "More",
+  "settings": "Settings",
+  "dismiss": "Dismiss",
+  "extraSmall": "Extra small",
+  "small": "Small",
+  "medium": "Medium",
+  "large": "Large",
+  "disabledSecondary": "Disabled secondary",
+  "disabledTertiary": "Disabled tertiary",
+  "lightClose": "Light close",
+  "darkClose": "Dark close",
+  "actionsTitle": "Actions",
+  "actionsNote": "Each action has a bordered secondary version and a minimal tertiary version. The label names the button for screen readers.",
+  "sizesTitle": "Sizes",
+  "sizesNote": "Four square plates. The icon grows with the plate.",
+  "statesTitle": "Disabled",
+  "statesNote": "A disabled button keeps its shape and fades. Presses do nothing.",
+  "closeTitle": "Close buttons",
+  "closeNote": "UtilityCloseButton is exported on its own. The light plate suits dark surfaces and the dark plate suits light surfaces.",
+  "copyApi": "action=\"copy\"",
+  "editApi": "action=\"edit\"",
+  "expandApi": "action=\"expand\"",
+  "moreApi": "action=\"more\"",
+  "settingsApi": "action=\"settings\"",
+  "dismissApi": "action=\"dismiss\"",
+  "extraSmallApi": "size=\"extraSmall\"",
+  "smallApi": "size=\"small\"",
+  "mediumApi": "size=\"medium\"",
+  "largeApi": "size=\"large\"",
+  "disabledSecondaryApi": "variant=\"secondary\"\nisDisabled",
+  "disabledTertiaryApi": "variant=\"tertiary\"\nisDisabled",
+  "lightCloseApi": "tone=\"light\"",
+  "darkCloseApi": "tone=\"dark\"",
+  "installCommand": "npx base-native add utility-buttons",
+  "manualImport": "import { UtilityButton } from 'base-native/utility-buttons'",
+  "codeSample": "import { UtilityButton, UtilityCloseButton } from 'base-native/utility-buttons'\n\nexport function UtilityButtonsSample() {\n  return (\n    <>\n      <UtilityButton action=\"copy\" label=\"Copy\" />\n      <UtilityCloseButton tone=\"dark\" label=\"Close\" />\n    </>\n  )\n}",
+  "api": [
+    {
+      "name": "action",
+      "kind": "copy | edit | expand | more | settings | dismiss",
+      "notes": "Required. Picks the icon."
+    },
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "Required. Names the icon button for screen readers."
+    },
+    {
+      "name": "variant",
+      "kind": "secondary | tertiary",
+      "notes": "Default secondary. Secondary has a border, tertiary has none."
+    },
+    {
+      "name": "size",
+      "kind": "extraSmall | small | medium | large",
+      "notes": "Default medium."
+    },
+    {
+      "name": "isDisabled",
+      "kind": "boolean",
+      "notes": "Default false. Fades the button and blocks presses."
+    },
+    {
+      "name": "onPress",
+      "kind": "() => void",
+      "notes": "Called when it is used."
+    },
+    {
+      "name": "entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    },
+    {
+      "name": "UtilityCloseButton tone",
+      "kind": "light | dark",
+      "notes": "Default light. Sets the plate and icon colors."
+    },
+    {
+      "name": "UtilityCloseButton label",
+      "kind": "string",
+      "notes": "Required. Names the close button for screen readers."
+    },
+    {
+      "name": "UtilityCloseButton size",
+      "kind": "extraSmall | small | medium | large",
+      "notes": "Default medium. Shared with UtilityButton."
+    }
+  ]
+}
