@@ -1,0 +1,43 @@
+{
+  "title": "Brand icon",
+  "description": "Vendor marks with controlled brand colors, one shared canvas, and recorded provenance.",
+  "namesTitle": "Registered brands",
+  "namesNote": "name picks a mark. Each one keeps its brand color and native proportions.",
+  "overridesTitle": "Color override",
+  "overridesNote": "color replaces a single-color mark. Multi-color art keeps its own colors.",
+  "multiTitle": "Multi-color art",
+  "multiNote": "Google and Figma keep their official path colors in the registry.",
+  "mono": "Monochrome",
+  "brand": "Brand color",
+  "google": "Google",
+  "figma": "Figma",
+  "monoApi": "color={theme.foreground}",
+  "brandApi": "name=\"github\"",
+  "googleApi": "name=\"google\"",
+  "figmaApi": "name=\"figma\"",
+  "installCommand": "npx base-native add brand-icon",
+  "manualImport": "import { BrandIcon } from 'base-native/brand-icon'",
+  "codeSample": "import { BrandIcon } from 'base-native/brand-icon'\n\nexport function GoogleMark() {\n  return <BrandIcon name=\"google\" width={24} />\n}",
+  "api": [
+    {
+      "name": "name",
+      "kind": "BrandIconName",
+      "notes": "Required. Picks the registered mark."
+    },
+    {
+      "name": "color",
+      "kind": "string",
+      "notes": "Optional. Overrides a single-color mark."
+    },
+    {
+      "name": "width",
+      "kind": "number",
+      "notes": "Default 24, or the height when only height is set."
+    },
+    {
+      "name": "height",
+      "kind": "number",
+      "notes": "Default 24, or the width when only width is set."
+    }
+  ]
+}

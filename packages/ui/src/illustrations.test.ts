@@ -5,6 +5,11 @@ import {
   type IllustrationSize,
   readIllustrationDesign,
 } from './illustrations'
+import {
+  listIllustrationLayers,
+  listIllustrationRings,
+  listIllustrationSparks,
+} from './illustration-registry'
 
 function smallDesign(): IllustrationDesign {
   return readIllustrationDesign('sm')
@@ -70,6 +75,28 @@ function keepsEachPlateWithinItsCanvas() {
   }
 }
 
+function listsOnlyTheDecorationsThatFit() {
+  const sizes = ['sm', 'md', 'lg'] as const
+
+  for (const size of sizes) {
+    const design = readIllustrationDesign(size)
+
+    expect(listIllustrationRings(design).length).toBe(design.rings)
+    expect(listIllustrationLayers(design).length).toBe(design.layers)
+
+    const sparks = listIllustrationSparks(design)
+
+    expect(sparks.length).toBe(design.sparkles)
+
+    for (const spark of sparks) {
+      expect(spark.x).toBeGreaterThan(0)
+      expect(spark.x).toBeLessThan(1)
+      expect(spark.y).toBeGreaterThan(0)
+      expect(spark.y).toBeLessThan(1)
+    }
+  }
+}
+
 function throwsWhenTheSizeIsUnknown() {
   const unknown = 'xl' as IllustrationSize
 
@@ -89,6 +116,7 @@ function describeIllustrationDesign() {
     changesTheHaloAndIconProportionsPerSize,
   )
   test('keeps each plate within its canvas', keepsEachPlateWithinItsCanvas)
+  test('lists only the decorations that fit', listsOnlyTheDecorationsThatFit)
   test('throws when the size is unknown', throwsWhenTheSizeIsUnknown)
 }
 

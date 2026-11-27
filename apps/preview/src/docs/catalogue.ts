@@ -10,6 +10,7 @@ export type CatalogueHref =
   | '/components/background-pattern'
   | '/components/badge'
   | '/components/badge-group'
+  | '/components/brand-icon'
   | '/components/breadcrumb'
   | '/components/bubble'
   | '/components/button'
@@ -38,6 +39,7 @@ export type CatalogueHref =
   | '/components/flag'
   | '/components/form'
   | '/components/hover-card'
+  | '/components/icon'
   | '/components/input-group'
   | '/components/input-otp'
   | '/components/item'
@@ -215,6 +217,7 @@ export const catalogueEntries: CatalogueEntry[] = [
   createLiveCard('Background pattern', '/components/background-pattern'),
   createLiveCard('Badge', '/components/badge'),
   createLiveCard('Badge group', '/components/badge-group'),
+  createLiveCard('Brand icon', '/components/brand-icon'),
   createLiveCard('Breadcrumb', '/components/breadcrumb'),
   createLiveCard('Bubble', '/components/bubble'),
   {
@@ -255,6 +258,7 @@ export const catalogueEntries: CatalogueEntry[] = [
   createLiveCard('Flag', '/components/flag'),
   createLiveCard('Form', '/components/form'),
   createLiveCard('Hover card', '/components/hover-card'),
+  createLiveCard('Icon', '/components/icon'),
   createLiveCard('Input group', '/components/input-group'),
   createLiveCard('Input otp', '/components/input-otp'),
   createLiveCard('Item', '/components/item'),
