@@ -53,7 +53,7 @@ function pickCodeFont(): string {
 
 function showApiRow(row: ApiRow) {
   return (
-    <View key={row.name} style={looks.apiRow}>
+    <View key={`${row.name}:${row.kind}`} style={looks.apiRow}>
       <Text style={looks.apiName}>{row.name}</Text>
       <Text style={looks.apiKind}>{row.kind}</Text>
       <Text style={looks.apiNotes}>{row.notes}</Text>

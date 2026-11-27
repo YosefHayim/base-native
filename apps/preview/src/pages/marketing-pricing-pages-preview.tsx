@@ -70,7 +70,12 @@ const variations: readonly PricingVariation[] = [
 
 function showVariation(variation: PricingVariation) {
   return (
-    <SampleCase api={variation.api} name={variation.name} span="full">
+    <SampleCase
+      key={variation.name}
+      api={variation.api}
+      name={variation.name}
+      span="full"
+    >
       <MarketingPricingPages
         entrance="none"
         variant={variation.variant}
