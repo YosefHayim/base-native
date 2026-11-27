@@ -1,0 +1,180 @@
+{
+  "title": "Marketing social proof sections",
+  "description": "Logo strips, dual proof blocks, masked wordmarks, a quote card, press mentions and a card grid, each with a branded counterpart.",
+  "eyebrow": "Trusted in production",
+  "sectionTitle": "Teams that build with us",
+  "supporting": "Product teams at growing companies use the same components to ship their work.",
+  "brandEyebrow": "In good company",
+  "brandSectionTitle": "Companies we work alongside",
+  "brandSupporting": "The same proof, presented on a branded surface.",
+  "logos": [
+    {
+      "id": "northstar",
+      "label": "Northstar"
+    },
+    {
+      "id": "lumen",
+      "label": "Lumen"
+    },
+    {
+      "id": "arcadia",
+      "label": "Arcadia"
+    },
+    {
+      "id": "halcyon",
+      "label": "Halcyon"
+    },
+    {
+      "id": "monogram",
+      "label": "Monogram"
+    },
+    {
+      "id": "fieldwork",
+      "label": "Fieldwork"
+    }
+  ],
+  "quotes": [
+    {
+      "id": "northstar-quote",
+      "quote": "We replaced three internal tools with one shared board, and onboarding got shorter overnight.",
+      "name": "Mira Chen",
+      "role": "Head of Product at Northstar"
+    },
+    {
+      "id": "lumen-quote",
+      "quote": "The details are considered. Our team found the right pattern without a long review cycle.",
+      "name": "Devon Price",
+      "role": "Design Lead at Lumen"
+    },
+    {
+      "id": "arcadia-quote",
+      "quote": "Every release feels smaller now. We spend more time talking to customers and less time wiring screens.",
+      "name": "Ari Salazar",
+      "role": "Engineering Manager at Arcadia"
+    }
+  ],
+  "featuredQuote": {
+    "id": "featured-quote",
+    "quote": "Our workspace finally looks the way our team works. New teammates understand it on day one.",
+    "name": "Sana Okafor",
+    "role": "VP Operations at Halcyon"
+  },
+  "mentions": [
+    {
+      "id": "design-notes",
+      "publication": "Design Notes",
+      "headline": "How small teams keep a consistent product language",
+      "date": "March 12, 2026"
+    },
+    {
+      "id": "product-weekly",
+      "publication": "Product Weekly",
+      "headline": "A quieter approach to shipping interface work",
+      "date": "April 3, 2026"
+    },
+    {
+      "id": "the-build-log",
+      "publication": "The Build Log",
+      "headline": "One component library, six product surfaces",
+      "date": "May 21, 2026"
+    }
+  ],
+  "standardTitle": "Standard layouts",
+  "standardNote": "Six social proof sections on a neutral surface.",
+  "brandTitle": "Branded layouts",
+  "brandNote": "The same six sections on a brand surface.",
+  "logosCase": "Full-width logos",
+  "logosApi": "variant=\"fullWidthLogos\"",
+  "dualCase": "Full-width dual",
+  "dualApi": "variant=\"fullWidthDual\"",
+  "maskedCase": "Full-width masked",
+  "maskedApi": "variant=\"fullWidthMasked\"",
+  "singleCase": "Single card",
+  "singleApi": "variant=\"singleCard\"",
+  "pressCase": "Press mentions",
+  "pressApi": "variant=\"pressMentions\"",
+  "cardsCase": "Multiple cards",
+  "cardsApi": "variant=\"multipleCards\"",
+  "logosBrandCase": "Full-width logos brand",
+  "logosBrandApi": "variant=\"fullWidthLogos\" appearance=\"brand\"",
+  "dualBrandCase": "Full-width dual brand",
+  "dualBrandApi": "variant=\"fullWidthDual\" appearance=\"brand\"",
+  "maskedBrandCase": "Full-width masked brand",
+  "maskedBrandApi": "variant=\"fullWidthMasked\" appearance=\"brand\"",
+  "singleBrandCase": "Single card brand",
+  "singleBrandApi": "variant=\"singleCard\" appearance=\"brand\"",
+  "pressBrandCase": "Press mentions brand",
+  "pressBrandApi": "variant=\"pressMentions\" appearance=\"brand\"",
+  "cardsBrandCase": "Multiple cards brand",
+  "cardsBrandApi": "variant=\"multipleCards\" appearance=\"brand\"",
+  "installCommand": "npx base-native add marketing-social-proof-sections",
+  "manualImport": "import { MarketingSocialProofSections } from 'base-native/marketing-social-proof-sections'",
+  "codeSample": "import { MarketingSocialProofSections } from 'base-native/marketing-social-proof-sections'\n\nexport function SocialProofSample() {\n  return (\n    <MarketingSocialProofSections\n      variant=\"fullWidthLogos\"\n      eyebrow=\"Trusted in production\"\n      title=\"Teams that build with us\"\n      supporting=\"Product teams at growing companies use the same components to ship their work.\"\n      logos={logos}\n      quote={featuredQuote}\n      quotes={quotes}\n      mentions={mentions}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "variant",
+      "kind": "fullWidthLogos | fullWidthDual | fullWidthMasked | singleCard | pressMentions | multipleCards",
+      "notes": "Required. Picks the section layout."
+    },
+    {
+      "name": "appearance",
+      "kind": "default | brand",
+      "notes": "Default default. Brand puts the section on a colored surface."
+    },
+    {
+      "name": "eyebrow",
+      "kind": "string",
+      "notes": "Required. Small label above the title."
+    },
+    {
+      "name": "title",
+      "kind": "string",
+      "notes": "Required. Section heading."
+    },
+    {
+      "name": "supporting",
+      "kind": "string",
+      "notes": "Required. Line below the heading."
+    },
+    {
+      "name": "logos",
+      "kind": "readonly SocialProofLogo[]",
+      "notes": "Required. Wordmark labels with ids."
+    },
+    {
+      "name": "quote",
+      "kind": "SocialProofQuote",
+      "notes": "Required. Quote for the single card layout."
+    },
+    {
+      "name": "quotes",
+      "kind": "readonly SocialProofQuote[]",
+      "notes": "Required. Quotes for dual and multiple card layouts."
+    },
+    {
+      "name": "mentions",
+      "kind": "readonly SocialProofMention[]",
+      "notes": "Required. Press rows for the mentions layout."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the section."
+    },
+    {
+      "name": "SocialProofLogoStrip",
+      "kind": "component",
+      "notes": "Wordmark rows. masked softens the wordmarks."
+    },
+    {
+      "name": "SocialProofQuoteCard",
+      "kind": "component",
+      "notes": "One quote with an optional wordmark label."
+    },
+    {
+      "name": "SocialProofPressMentions",
+      "kind": "component",
+      "notes": "List of publication rows."
+    }
+  ]
+}
