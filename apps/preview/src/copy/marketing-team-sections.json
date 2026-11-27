@@ -1,0 +1,206 @@
+{
+  "title": "Marketing team sections",
+  "description": "Fourteen ways to introduce the people behind a product: simple directories, image cards, glass-style image panels and photo collages.",
+  "eyebrow": "Our team",
+  "sectionTitle": "People behind the work",
+  "supporting": "A small group of designers, engineers and writers who care about the details.",
+  "primaryAction": "Meet the team",
+  "secondaryAction": "Open roles",
+  "profileAction": "View profile",
+  "heroImageAddress": "https://interactive-examples.mdn.mozilla.net/media/cc0-images/grapefruit-slice-332-332.jpg",
+  "heroImageLabel": "Team at the studio table",
+  "heroInitials": "BN",
+  "members": [
+    {
+      "id": "amara",
+      "name": "Amara Okafor",
+      "role": "Product design lead",
+      "bio": "Turns early research into clear flows that people understand at a glance.",
+      "initials": "AO",
+      "location": "London",
+      "imageAddress": "https://interactive-examples.mdn.mozilla.net/media/cc0-images/grapefruit-slice-332-332.jpg",
+      "imageLabel": "Amara at the studio table"
+    },
+    {
+      "id": "noah",
+      "name": "Noah Bennett",
+      "role": "Engineering manager",
+      "bio": "Keeps the platform steady while the team ships small changes every day.",
+      "initials": "NB",
+      "location": "Berlin",
+      "imageAddress": "https://interactive-examples.mdn.mozilla.net/media/cc0-images/grapefruit-slice-332-332.jpg",
+      "imageLabel": "Noah at the studio table"
+    },
+    {
+      "id": "maya",
+      "name": "Maya Chen",
+      "role": "Brand designer",
+      "bio": "Draws the visual system and writes the notes that keep it consistent.",
+      "initials": "MC",
+      "location": "Toronto",
+      "imageAddress": null,
+      "imageLabel": "Initials for Maya"
+    },
+    {
+      "id": "liam",
+      "name": "Liam Rivera",
+      "role": "Content strategist",
+      "bio": "Finds the plain words for complicated ideas and tests them with readers.",
+      "initials": "LR",
+      "location": "Austin",
+      "imageAddress": "https://interactive-examples.mdn.mozilla.net/media/cc0-images/grapefruit-slice-332-332.jpg",
+      "imageLabel": "Liam at the studio table"
+    }
+  ],
+  "simpleTitle": "Simple",
+  "simpleNote": "Directories and compact collections that put names and roles first.",
+  "imageCardTitle": "Image cards",
+  "imageCardNote": "Portrait cards with overlaid names, wide profiles and a featured member.",
+  "glassTitle": "Glass-style image",
+  "glassNote": "Translucent panels sit over a single wide photograph.",
+  "collageTitle": "Image collage",
+  "collageNote": "Several small photographs form one composition beside or above the copy.",
+  "simple01Name": "Simple 01",
+  "simple01Api": "variant=\"simple01\"",
+  "simple02Name": "Simple 02",
+  "simple02Api": "variant=\"simple02\"",
+  "simple03Name": "Simple 03",
+  "simple03Api": "variant=\"simple03\"",
+  "simple04Name": "Simple 04",
+  "simple04Api": "variant=\"simple04\"",
+  "imageCard01Name": "Image card 01",
+  "imageCard01Api": "variant=\"imageCard01\"",
+  "imageCard02Name": "Image card 02",
+  "imageCard02Api": "variant=\"imageCard02\"",
+  "imageCard03Name": "Image card 03",
+  "imageCard03Api": "variant=\"imageCard03\"",
+  "imageCard04Name": "Image card 04",
+  "imageCard04Api": "variant=\"imageCard04\"",
+  "glass01Name": "Glass-style image 01",
+  "glass01Api": "variant=\"glass01\"",
+  "glass02Name": "Glass-style image 02",
+  "glass02Api": "variant=\"glass02\"",
+  "glass03Name": "Glass-style image 03",
+  "glass03Api": "variant=\"glass03\"",
+  "glass04Name": "Glass-style image 04",
+  "glass04Api": "variant=\"glass04\"",
+  "collage01Name": "Image collage 01",
+  "collage01Api": "variant=\"collage01\"",
+  "collage02Name": "Image collage 02",
+  "collage02Api": "variant=\"collage02\"",
+  "installCommand": "npx base-native add marketing-team-sections",
+  "manualImport": "import { MarketingTeamSections } from 'base-native/marketing-team-sections'",
+  "codeSample": "import { MarketingTeamSections } from 'base-native/marketing-team-sections'\n\nexport function TeamSample() {\n  return (\n    <MarketingTeamSections\n      copy={{\n        eyebrow: 'Label',\n        title: 'Title',\n        supporting: 'Supporting line',\n        primaryAction: 'Label',\n        secondaryAction: 'Label',\n        profileAction: 'Label',\n        heroImageAddress: null,\n        heroImageLabel: 'Label',\n        heroInitials: 'Label',\n        members: []\n      }}\n      variant=\"imageCard01\"\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "copy",
+      "kind": "MarketingTeamCopy",
+      "notes": "Required. All visible words, the hero picture and the member list."
+    },
+    {
+      "name": "copy.eyebrow",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "copy.title",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "copy.supporting",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "copy.primaryAction",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "copy.secondaryAction",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "copy.profileAction",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "copy.heroImageAddress",
+      "kind": "string | null",
+      "notes": "Required. Null shows initials instead of a picture."
+    },
+    {
+      "name": "copy.heroImageLabel",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "copy.heroInitials",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "copy.members",
+      "kind": "readonly TeamMember[]",
+      "notes": "Required. Employee directory entries."
+    },
+    {
+      "name": "TeamMember.id",
+      "kind": "string",
+      "notes": "Required. React key."
+    },
+    {
+      "name": "TeamMember.name",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "TeamMember.role",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "TeamMember.bio",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "TeamMember.initials",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "TeamMember.location",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "TeamMember.imageAddress",
+      "kind": "string | null",
+      "notes": "Required. Null shows initials instead of a picture."
+    },
+    {
+      "name": "TeamMember.imageLabel",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "variant",
+      "kind": "simple01 | simple02 | simple03 | simple04 | imageCard01 | imageCard02 | imageCard03 | imageCard04 | glass01 | glass02 | glass03 | glass04 | collage01 | collage02",
+      "notes": "Required. Picks one of the fourteen designs."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    }
+  ]
+}

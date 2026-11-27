@@ -110,6 +110,38 @@ export type CatalogueHref =
   | '/components/not-found'
   | '/components/date-picker'
   | '/components/color-picker'
+  | '/components/illustrations'
+  | '/components/mobile-app-store-buttons'
+  | '/components/text-editors'
+  | '/components/utility-buttons'
+  | '/components/marketing-banners'
+  | '/components/marketing-blog-sections'
+  | '/components/marketing-careers-sections'
+  | '/components/marketing-contact-sections'
+  | '/components/marketing-content-rich-text-sections'
+  | '/components/marketing-cta-sections'
+  | '/components/marketing-faq-sections'
+  | '/components/marketing-features-sections'
+  | '/components/marketing-footers'
+  | '/components/marketing-header-navigations'
+  | '/components/marketing-hero-headers'
+  | '/components/marketing-header-sections'
+  | '/components/marketing-metrics-sections'
+  | '/components/marketing-newsletter-ctas'
+  | '/components/marketing-pricing-sections'
+  | '/components/marketing-social-proof-sections'
+  | '/components/marketing-team-sections'
+  | '/components/marketing-testimonial-sections'
+  | '/components/marketing-about-pages'
+  | '/components/marketing-blog-post-pages'
+  | '/components/marketing-blog-listing-pages'
+  | '/components/marketing-contact-pages'
+  | '/components/marketing-faq-pages'
+  | '/components/marketing-landing-pages'
+  | '/components/marketing-legal-pages'
+  | '/components/marketing-pricing-pages'
+  | '/components/marketing-team-pages'
+  | '/components/marketing-error-pages'
 
 export interface CatalogueComingEntry {
   kind: 'coming'
@@ -313,4 +345,36 @@ export const catalogueEntries: CatalogueEntry[] = [
   createScreenCard('Header pages', '/components/informational-02'),
   createScreenCard('Missing page', '/components/not-found'),
   createScreenCard('Message plates', '/components/email-template'),
+  createLiveCard('Illustrations', '/components/illustrations'),
+  createLiveCard('App store buttons', '/components/mobile-app-store-buttons'),
+  createLiveCard('Text editors', '/components/text-editors'),
+  createLiveCard('Utility buttons', '/components/utility-buttons'),
+  createLiveCard('Marketing banners', '/components/marketing-banners'),
+  createLiveCard('Marketing blog sections', '/components/marketing-blog-sections'),
+  createLiveCard('Careers sections', '/components/marketing-careers-sections'),
+  createLiveCard('Contact sections', '/components/marketing-contact-sections'),
+  createLiveCard('Rich-text sections', '/components/marketing-content-rich-text-sections'),
+  createLiveCard('CTA sections', '/components/marketing-cta-sections'),
+  createLiveCard('FAQ sections', '/components/marketing-faq-sections'),
+  createLiveCard('Features sections', '/components/marketing-features-sections'),
+  createLiveCard('Marketing footers', '/components/marketing-footers'),
+  createLiveCard('Marketing header menus', '/components/marketing-header-navigations'),
+  createLiveCard('Hero headers', '/components/marketing-hero-headers'),
+  createLiveCard('Header sections', '/components/marketing-header-sections'),
+  createLiveCard('Marketing metrics', '/components/marketing-metrics-sections'),
+  createLiveCard('Newsletter CTAs', '/components/marketing-newsletter-ctas'),
+  createLiveCard('Pricing sections', '/components/marketing-pricing-sections'),
+  createLiveCard('Social proof', '/components/marketing-social-proof-sections'),
+  createLiveCard('Team sections', '/components/marketing-team-sections'),
+  createLiveCard('Testimonials', '/components/marketing-testimonial-sections'),
+  createScreenCard('About pages', '/components/marketing-about-pages'),
+  createScreenCard('Blog post pages', '/components/marketing-blog-post-pages'),
+  createScreenCard('Blog listing pages', '/components/marketing-blog-listing-pages'),
+  createScreenCard('Contact pages', '/components/marketing-contact-pages'),
+  createScreenCard('FAQ pages', '/components/marketing-faq-pages'),
+  createScreenCard('Landing pages', '/components/marketing-landing-pages'),
+  createScreenCard('Legal pages', '/components/marketing-legal-pages'),
+  createScreenCard('Pricing pages', '/components/marketing-pricing-pages'),
+  createScreenCard('Team pages', '/components/marketing-team-pages'),
+  createScreenCard('Marketing error pages', '/components/marketing-error-pages'),
 ]

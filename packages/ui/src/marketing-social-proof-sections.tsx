@@ -1,0 +1,590 @@
+import type { ReactElement } from 'react'
+import {
+  type StyleProp,
+  StyleSheet,
+  Text,
+  type TextStyle,
+  View,
+  type ViewStyle,
+} from 'react-native'
+
+import { theme } from './theme'
+
+export type SocialProofAppearance = 'default' | 'brand'
+
+export type SocialProofVariant =
+  | 'fullWidthLogos'
+  | 'fullWidthDual'
+  | 'fullWidthMasked'
+  | 'singleCard'
+  | 'pressMentions'
+  | 'multipleCards'
+
+export interface SocialProofLogo {
+  id: string
+  label: string
+}
+
+export interface SocialProofQuote {
+  id: string
+  quote: string
+  name: string
+  role: string
+}
+
+export interface SocialProofMention {
+  id: string
+  publication: string
+  headline: string
+  date: string
+}
+
+export interface SocialProofLogoStripProps {
+  logos: readonly SocialProofLogo[]
+  appearance?: SocialProofAppearance
+  masked?: boolean
+  style?: StyleProp<ViewStyle>
+}
+
+export interface SocialProofQuoteCardProps {
+  quote: SocialProofQuote
+  appearance?: SocialProofAppearance
+  logoLabel?: string | null
+  style?: StyleProp<ViewStyle>
+}
+
+export interface SocialProofPressMentionsProps {
+  mentions: readonly SocialProofMention[]
+  appearance?: SocialProofAppearance
+  style?: StyleProp<ViewStyle>
+}
+
+export interface MarketingSocialProofSectionsProps {
+  eyebrow: string
+  logos: readonly SocialProofLogo[]
+  mentions: readonly SocialProofMention[]
+  quote: SocialProofQuote
+  quotes: readonly SocialProofQuote[]
+  supporting: string
+  title: string
+  variant: SocialProofVariant
+  appearance?: SocialProofAppearance
+  style?: StyleProp<ViewStyle>
+}
+
+interface SocialProofPalette {
+  card: ViewStyle
+  eyebrow: TextStyle
+  logo: ViewStyle
+  logoText: TextStyle
+  name: TextStyle
+  quote: TextStyle
+  role: TextStyle
+  rule: ViewStyle
+  section: ViewStyle
+  supporting: TextStyle
+  title: TextStyle
+}
+
+export function SocialProofLogoStrip({
+  appearance = 'default',
+  logos,
+  masked = false,
+  style,
+}: SocialProofLogoStripProps) {
+  const palette = readSocialProofPalette(appearance)
+  const logoRows = groupLogosInRows(logos, LOGO_COLUMNS)
+
+  function showWordmark(logo: SocialProofLogo) {
+    const wordmarkLook = masked
+      ? [looks.logo, palette.logo, looks.logoMasked]
+      : [looks.logo, palette.logo]
+    const textLook = masked
+      ? [looks.logoText, palette.logoText, looks.logoTextMasked]
+      : [looks.logoText, palette.logoText]
+
+    return (
+      <View key={logo.id} style={wordmarkLook}>
+        <Text style={textLook}>{logo.label}</Text>
+      </View>
+    )
+  }
+
+  function showRow(row: readonly SocialProofLogo[]) {
+    const rowKey = row[0]?.id ?? 'more'
+
+    return (
+      <View key={rowKey} style={looks.logoRow}>
+        {row.map(showWordmark)}
+      </View>
+    )
+  }
+
+  return <View style={[looks.logoRows, style]}>{logoRows.map(showRow)}</View>
+}
+
+export function SocialProofQuoteCard({
+  appearance = 'default',
+  logoLabel,
+  quote,
+  style,
+}: SocialProofQuoteCardProps) {
+  const palette = readSocialProofPalette(appearance)
+
+  return (
+    <View style={[looks.card, palette.card, style]}>
+      {logoLabel == null ? null : (
+        <Text style={[looks.cardLogo, palette.logoText]}>{logoLabel}</Text>
+      )}
+
+      <Text style={[looks.quote, palette.quote]}>{quote.quote}</Text>
+
+      <View style={looks.attribution}>
+        <Text style={[looks.name, palette.name]}>{quote.name}</Text>
+        <Text style={[looks.role, palette.role]}>{quote.role}</Text>
+      </View>
+    </View>
+  )
+}
+
+export function SocialProofPressMentions({
+  appearance = 'default',
+  mentions,
+  style,
+}: SocialProofPressMentionsProps) {
+  const palette = readSocialProofPalette(appearance)
+
+  function showMention(mention: SocialProofMention) {
+    return (
+      <View key={mention.id} style={[looks.mention, palette.rule]}>
+        <View style={looks.mentionHead}>
+          <Text style={[looks.publication, palette.name]}>
+            {mention.publication}
+          </Text>
+          <Text style={[looks.date, palette.role]}>{mention.date}</Text>
+        </View>
+
+        <Text style={[looks.headline, palette.quote]}>{mention.headline}</Text>
+      </View>
+    )
+  }
+
+  return (
+    <View style={[looks.mentions, style]}>{mentions.map(showMention)}</View>
+  )
+}
+
+export function MarketingSocialProofSections({
+  appearance = 'default',
+  eyebrow,
+  logos,
+  mentions,
+  quote,
+  quotes,
+  style,
+  supporting,
+  title,
+  variant,
+}: MarketingSocialProofSectionsProps) {
+  const palette = readSocialProofPalette(appearance)
+  const headingLook = pickHeadingLook(variant)
+  const body = showSocialProofBody(
+    appearance,
+    logos,
+    mentions,
+    quote,
+    quotes,
+    variant,
+  )
+
+  return (
+    <View style={[looks.section, palette.section, style]}>
+      <View style={headingLook}>
+        <Text style={[looks.eyebrow, palette.eyebrow]}>{eyebrow}</Text>
+        <Text style={[looks.title, palette.title]}>{title}</Text>
+        <Text style={[looks.supporting, palette.supporting]}>{supporting}</Text>
+      </View>
+
+      {body}
+    </View>
+  )
+}
+
+const brandSurface = '#312e81'
+const brandSurfaceBorder = '#4338ca'
+const brandCard = '#3730a3'
+const brandCardBorder = '#6366f1'
+const brandForeground = '#eef2ff'
+const brandMuted = '#c7d2fe'
+const brandAccent = '#a5b4fc'
+
+const logoColumns = 5
+const cardMinWidth = 220
+const dualMinWidth = 240
+const sectionMaxWidth = 960
+const sectionPadding = 40
+const headlineSize = 24
+const headlineLineHeight = 30
+const wideTracking = 0.8
+const maskedLogoOpacity = 0.5
+const bodyLineHeight = 24
+const borderWidth = 1
+
+const looks = StyleSheet.create({
+  section: {
+    width: '100%',
+    maxWidth: sectionMaxWidth,
+    gap: 28,
+    padding: sectionPadding,
+    borderWidth: borderWidth,
+    borderRadius: theme.radiusLarge,
+  },
+  neutralSection: {
+    borderColor: theme.border,
+    backgroundColor: theme.background,
+  },
+  brandSection: {
+    borderColor: brandSurfaceBorder,
+    backgroundColor: brandSurface,
+  },
+  headingCenter: {
+    alignSelf: 'center',
+    alignItems: 'center',
+    gap: theme.captionGap,
+    maxWidth: 640,
+  },
+  headingStart: {
+    alignItems: 'flex-start',
+    gap: theme.captionGap,
+  },
+  eyebrow: {
+    fontSize: theme.labelSize,
+    fontWeight: '600',
+    letterSpacing: wideTracking,
+  },
+  neutralEyebrow: {
+    color: theme.mutedForeground,
+  },
+  brandEyebrow: {
+    color: brandAccent,
+  },
+  title: {
+    fontSize: headlineSize,
+    fontWeight: '600',
+    lineHeight: headlineLineHeight,
+  },
+  neutralTitle: {
+    color: theme.foreground,
+  },
+  brandTitle: {
+    color: brandForeground,
+  },
+  supporting: {
+    fontSize: theme.bodySize,
+    lineHeight: bodyLineHeight,
+  },
+  neutralSupporting: {
+    color: theme.mutedForeground,
+  },
+  brandSupporting: {
+    color: brandMuted,
+  },
+  logoRows: {
+    width: '100%',
+    gap: theme.actionGap,
+  },
+  logoRow: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'center',
+    gap: theme.actionGap,
+  },
+  logo: {
+    minWidth: 120,
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingHorizontal: theme.buttonPaddingHorizontal,
+    paddingVertical: theme.buttonPaddingSmall,
+    borderWidth: borderWidth,
+    borderRadius: theme.radiusMedium,
+  },
+  neutralLogo: {
+    borderColor: theme.border,
+    backgroundColor: theme.card,
+  },
+  brandLogo: {
+    borderColor: brandCardBorder,
+    backgroundColor: brandCard,
+  },
+  logoMasked: {
+    borderColor: theme.transparent,
+    backgroundColor: theme.transparent,
+  },
+  logoText: {
+    fontSize: theme.titleSize,
+    fontWeight: '600',
+  },
+  neutralLogoText: {
+    color: theme.secondaryForeground,
+  },
+  brandLogoText: {
+    color: brandForeground,
+  },
+  logoTextMasked: {
+    color: theme.mutedForeground,
+    opacity: maskedLogoOpacity,
+  },
+  card: {
+    flexGrow: 1,
+    gap: theme.dialogGap,
+    padding: theme.dialogPadding,
+    borderWidth: borderWidth,
+    borderRadius: theme.radiusLarge,
+  },
+  neutralCard: {
+    borderColor: theme.border,
+    backgroundColor: theme.card,
+  },
+  brandCard: {
+    borderColor: brandCardBorder,
+    backgroundColor: brandCard,
+  },
+  cardLogo: {
+    fontSize: theme.labelSize,
+    fontWeight: '600',
+  },
+  quote: {
+    fontSize: theme.bodySize,
+    lineHeight: bodyLineHeight,
+  },
+  neutralQuote: {
+    color: theme.foreground,
+  },
+  brandQuote: {
+    color: brandForeground,
+  },
+  attribution: {
+    gap: 2,
+  },
+  name: {
+    fontSize: theme.labelSize,
+    fontWeight: '600',
+  },
+  neutralName: {
+    color: theme.foreground,
+  },
+  brandName: {
+    color: brandForeground,
+  },
+  role: {
+    fontSize: theme.labelSize,
+  },
+  neutralRole: {
+    color: theme.mutedForeground,
+  },
+  brandRole: {
+    color: brandMuted,
+  },
+  singleCard: {
+    alignItems: 'center',
+    width: '100%',
+  },
+  dualRow: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: theme.dialogGap,
+  },
+  dualCell: {
+    minWidth: dualMinWidth,
+  },
+  cardGrid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: theme.dialogGap,
+  },
+  cardTile: {
+    minWidth: cardMinWidth,
+  },
+  mentions: {
+    width: '100%',
+    gap: theme.actionGap,
+  },
+  mention: {
+    gap: theme.captionGap,
+    paddingBottom: theme.dialogGap,
+    borderBottomWidth: borderWidth,
+  },
+  neutralRule: {
+    borderBottomColor: theme.border,
+  },
+  brandRule: {
+    borderBottomColor: brandCardBorder,
+  },
+  mentionHead: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'space-between',
+    gap: theme.actionGap,
+  },
+  publication: {
+    fontSize: theme.labelSize,
+    fontWeight: '600',
+  },
+  date: {
+    fontSize: theme.labelSize,
+  },
+  headline: {
+    fontSize: theme.bodySize,
+    lineHeight: 22,
+  },
+})
+
+export function readSocialProofPalette(
+  appearance: SocialProofAppearance,
+): SocialProofPalette {
+  if (appearance == 'brand') {
+    return {
+      card: looks.brandCard,
+      eyebrow: looks.brandEyebrow,
+      logo: looks.brandLogo,
+      logoText: looks.brandLogoText,
+      name: looks.brandName,
+      quote: looks.brandQuote,
+      role: looks.brandRole,
+      rule: looks.brandRule,
+      section: looks.brandSection,
+      supporting: looks.brandSupporting,
+      title: looks.brandTitle,
+    }
+  }
+
+  return {
+    card: looks.neutralCard,
+    eyebrow: looks.neutralEyebrow,
+    logo: looks.neutralLogo,
+    logoText: looks.neutralLogoText,
+    name: looks.neutralName,
+    quote: looks.neutralQuote,
+    role: looks.neutralRole,
+    rule: looks.neutralRule,
+    section: looks.neutralSection,
+    supporting: looks.neutralSupporting,
+    title: looks.neutralTitle,
+  }
+}
+
+export function groupLogosInRows<T>(
+  items: readonly T[],
+  perRow: number,
+): T[][] {
+  const columnCount = perRow < 1 ? 1 : perRow
+  const rows: T[][] = []
+
+  for (let start = 0; start < items.length; start += columnCount) {
+    rows.push(items.slice(start, start + columnCount))
+  }
+
+  return rows
+}
+
+function pickHeadingLook(variant: SocialProofVariant) {
+  const isStartAligned =
+    variant == 'fullWidthDual' || variant == 'pressMentions'
+
+  if (isStartAligned) {
+    return looks.headingStart
+  }
+
+  return looks.headingCenter
+}
+
+function showDualCards(
+  appearance: SocialProofAppearance,
+  logos: readonly SocialProofLogo[],
+  quote: SocialProofQuote,
+  quotes: readonly SocialProofQuote[],
+): ReactElement {
+  const first = quotes[0] ?? quote
+  const second = quotes[1] ?? quotes[0] ?? quote
+
+  return (
+    <View style={looks.dualRow}>
+      <SocialProofQuoteCard
+        appearance={appearance}
+        logoLabel={logos[0]?.label ?? null}
+        quote={first}
+        style={looks.dualCell}
+      />
+      <SocialProofQuoteCard
+        appearance={appearance}
+        logoLabel={logos[1]?.label ?? null}
+        quote={second}
+        style={looks.dualCell}
+      />
+    </View>
+  )
+}
+
+function showQuoteGrid(
+  appearance: SocialProofAppearance,
+  logos: readonly SocialProofLogo[],
+  quotes: readonly SocialProofQuote[],
+): ReactElement {
+  function showCard(quote: SocialProofQuote, cardIndex: number) {
+    return (
+      <SocialProofQuoteCard
+        appearance={appearance}
+        key={quote.id}
+        logoLabel={logos[cardIndex]?.label ?? null}
+        quote={quote}
+        style={looks.cardTile}
+      />
+    )
+  }
+
+  return <View style={looks.cardGrid}>{quotes.map(showCard)}</View>
+}
+
+function showSocialProofBody(
+  appearance: SocialProofAppearance,
+  logos: readonly SocialProofLogo[],
+  mentions: readonly SocialProofMention[],
+  quote: SocialProofQuote,
+  quotes: readonly SocialProofQuote[],
+  variant: SocialProofVariant,
+): ReactElement {
+  switch (variant) {
+    case 'fullWidthLogos':
+      return <SocialProofLogoStrip appearance={appearance} logos={logos} />
+
+    case 'fullWidthMasked':
+      return (
+        <SocialProofLogoStrip appearance={appearance} logos={logos} masked />
+      )
+
+    case 'fullWidthDual':
+      return showDualCards(appearance, logos, quote, quotes)
+
+    case 'singleCard':
+      return (
+        <View style={looks.singleCard}>
+          <SocialProofQuoteCard
+            appearance={appearance}
+            logoLabel={logos[0]?.label ?? null}
+            quote={quote}
+          />
+        </View>
+      )
+
+    case 'pressMentions':
+      return (
+        <SocialProofPressMentions
+          appearance={appearance}
+          mentions={mentions}
+        />
+      )
+
+    case 'multipleCards':
+      return showQuoteGrid(appearance, logos, quotes)
+  }
+}

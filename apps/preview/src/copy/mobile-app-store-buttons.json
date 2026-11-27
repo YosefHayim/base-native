@@ -1,0 +1,59 @@
+{
+  "title": "Mobile app store buttons",
+  "description": "Filled and outlined download badges for four stores, in medium and large sizes.",
+  "filledTitle": "Filled",
+  "filledNote": "A solid plate carries the mark and the two lines of words.",
+  "outlinedTitle": "Outlined",
+  "outlinedNote": "A clear plate keeps the same words inside a border.",
+  "googlePlayEyebrow": "GET IT ON",
+  "googlePlayName": "Google Play",
+  "googlePlayFilledApi": "store=\"google-play\"\nvariant=\"filled\"\nsize=\"m\" | \"l\"",
+  "googlePlayOutlinedApi": "store=\"google-play\"\nvariant=\"outlined\"\nsize=\"m\" | \"l\"",
+  "appleStoreEyebrow": "Download on the",
+  "appleStoreName": "App Store",
+  "appleStoreFilledApi": "store=\"apple-app-store\"\nvariant=\"filled\"\nsize=\"m\" | \"l\"",
+  "appleStoreOutlinedApi": "store=\"apple-app-store\"\nvariant=\"outlined\"\nsize=\"m\" | \"l\"",
+  "galaxyStoreEyebrow": "Available on",
+  "galaxyStoreName": "Galaxy Store",
+  "galaxyStoreFilledApi": "store=\"samsung-galaxy-store\"\nvariant=\"filled\"\nsize=\"m\" | \"l\"",
+  "galaxyStoreOutlinedApi": "store=\"samsung-galaxy-store\"\nvariant=\"outlined\"\nsize=\"m\" | \"l\"",
+  "appGalleryEyebrow": "Explore it on",
+  "appGalleryName": "AppGallery",
+  "appGalleryFilledApi": "store=\"huawei-appgallery\"\nvariant=\"filled\"\nsize=\"m\" | \"l\"",
+  "appGalleryOutlinedApi": "store=\"huawei-appgallery\"\nvariant=\"outlined\"\nsize=\"m\" | \"l\"",
+  "installCommand": "npx base-native add mobile-app-store-buttons",
+  "manualImport": "import { MobileAppStoreButton } from 'base-native/mobile-app-store-buttons'",
+  "codeSample": "import { MobileAppStoreButton } from 'base-native/mobile-app-store-buttons'\n\nexport function StoreButtonSample() {\n  return (\n    <MobileAppStoreButton\n      store=\"apple-app-store\"\n      eyebrow=\"Download on the\"\n      storeName=\"App Store\"\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "store",
+      "kind": "google-play | apple-app-store | samsung-galaxy-store | huawei-appgallery",
+      "notes": "Required."
+    },
+    {
+      "name": "eyebrow",
+      "kind": "string",
+      "notes": "Required. The small line above the store name."
+    },
+    {
+      "name": "storeName",
+      "kind": "string",
+      "notes": "Required. The larger store name."
+    },
+    {
+      "name": "variant",
+      "kind": "filled | outlined",
+      "notes": "Default filled."
+    },
+    {
+      "name": "size",
+      "kind": "m | l",
+      "notes": "Default m."
+    },
+    {
+      "name": "entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    }
+  ]
+}

@@ -1,0 +1,262 @@
+{
+  "title": "Marketing footers",
+  "description": "Full-width navigation and supporting information for the end of a marketing page, with large and small compositions in plain and branded colour.",
+  "brandName": "Northline",
+  "brandCaption": "Steady tools for growing teams",
+  "intro": "Plan the week, share progress, and keep everyone moving in the same direction.",
+  "newsletterTitle": "A short note each Friday",
+  "newsletterNote": "Product updates and one useful idea. Nothing else.",
+  "emailPlaceholder": "name@example.com",
+  "subscribeLabel": "Subscribe",
+  "socialLinks": [
+    "Twitter",
+    "LinkedIn",
+    "GitHub",
+    "Figma"
+  ],
+  "statusLabel": "All systems running",
+  "languageLabel": "English (US)",
+  "regionLabel": "United States",
+  "contactLabel": "Talk to our team",
+  "quote": "The small details are what make the whole thing feel easy.",
+  "quoteAuthor": "Mira Cole, product lead",
+  "groups": [
+    {
+      "id": "product",
+      "title": "Product",
+      "links": [
+        {
+          "id": "product-overview",
+          "label": "Overview"
+        },
+        {
+          "id": "product-features",
+          "label": "Features"
+        },
+        {
+          "id": "product-integrations",
+          "label": "Integrations"
+        },
+        {
+          "id": "product-changelog",
+          "label": "Changelog"
+        }
+      ]
+    },
+    {
+      "id": "company",
+      "title": "Company",
+      "links": [
+        {
+          "id": "company-about",
+          "label": "About"
+        },
+        {
+          "id": "company-careers",
+          "label": "Careers"
+        },
+        {
+          "id": "company-press",
+          "label": "Press"
+        }
+      ]
+    },
+    {
+      "id": "resources",
+      "title": "Resources",
+      "links": [
+        {
+          "id": "resources-guides",
+          "label": "Guides"
+        },
+        {
+          "id": "resources-help",
+          "label": "Help centre"
+        },
+        {
+          "id": "resources-blog",
+          "label": "Journal"
+        }
+      ]
+    },
+    {
+      "id": "solutions",
+      "title": "Solutions",
+      "links": [
+        {
+          "id": "solutions-teams",
+          "label": "For teams"
+        },
+        {
+          "id": "solutions-studio",
+          "label": "For studios"
+        },
+        {
+          "id": "solutions-enterprise",
+          "label": "Enterprise"
+        }
+      ]
+    },
+    {
+      "id": "connect",
+      "title": "Connect",
+      "links": [
+        {
+          "id": "connect-contact",
+          "label": "Contact"
+        },
+        {
+          "id": "connect-partners",
+          "label": "Partners"
+        },
+        {
+          "id": "connect-community",
+          "label": "Community"
+        }
+      ]
+    }
+  ],
+  "legalLinks": [
+    "Privacy",
+    "Terms",
+    "Cookies"
+  ],
+  "secondaryLinks": [
+    "About",
+    "Careers",
+    "Contact"
+  ],
+  "backToTopLabel": "Back to top",
+  "largeTitle": "Large footers",
+  "largeNote": "Sixteen full compositions with link columns, supporting notes and different places for the newsletter, social links, status, language, quote and contact blocks.",
+  "smallTitle": "Small footers",
+  "smallNote": "Four compact compositions that keep the brand, a few links and the legal line.",
+  "largeBrandedTitle": "Large branded footers",
+  "largeBrandedNote": "The same sixteen large compositions on a dark surface with a light accent and softer supporting text.",
+  "smallBrandedTitle": "Small branded footers",
+  "smallBrandedNote": "Four compact compositions with the dark branded surface and accent rule.",
+  "names": {
+    "large": [
+      "Large footer 01",
+      "Large footer 02",
+      "Large footer 03",
+      "Large footer 04",
+      "Large footer 05",
+      "Large footer 06",
+      "Large footer 07",
+      "Large footer 08",
+      "Large footer 09",
+      "Large footer 10",
+      "Large footer 11",
+      "Large footer 12",
+      "Large footer 13",
+      "Large footer 14",
+      "Large footer 15",
+      "Large footer 16"
+    ],
+    "small": [
+      "Small footer 01",
+      "Small footer 02",
+      "Small footer 03",
+      "Small footer 04"
+    ],
+    "largeBranded": [
+      "Large branded footer 01",
+      "Large branded footer 02",
+      "Large branded footer 03",
+      "Large branded footer 04",
+      "Large branded footer 05",
+      "Large branded footer 06",
+      "Large branded footer 07",
+      "Large branded footer 08",
+      "Large branded footer 09",
+      "Large branded footer 10",
+      "Large branded footer 11",
+      "Large branded footer 12",
+      "Large branded footer 13",
+      "Large branded footer 14",
+      "Large branded footer 15",
+      "Large branded footer 16"
+    ],
+    "smallBranded": [
+      "Small branded footer 01",
+      "Small branded footer 02",
+      "Small branded footer 03",
+      "Small branded footer 04"
+    ]
+  },
+  "largeApi": "MarketingFooter variant=\"large-01\"\nMarketingFooterBrand\nMarketingFooterLinks\nMarketingFooterMeta",
+  "smallApi": "MarketingFooter variant=\"small-01\"\nMarketingFooterBrand\nMarketingFooterMeta",
+  "largeBrandedApi": "MarketingFooter variant=\"largeBranded-01\"\npickToneInk('branded')",
+  "smallBrandedApi": "MarketingFooter variant=\"smallBranded-01\"\npickToneInk('branded')",
+  "installCommand": "npx base-native add marketing-footers",
+  "manualImport": "import { MarketingFooter } from 'base-native/marketing-footers'",
+  "codeSample": "import { MarketingFooter } from 'base-native/marketing-footers'\n\nexport function FooterSample({ copy }) {\n  return <MarketingFooter copy={copy} variant=\"large-01\" />\n}",
+  "api": [
+    {
+      "name": "MarketingFooter copy",
+      "kind": "MarketingFooterCopy",
+      "notes": "Required. Every visible word and link group comes from this object."
+    },
+    {
+      "name": "MarketingFooter variant",
+      "kind": "MarketingFooterVariant",
+      "notes": "Required. One of the forty large, small, branded or plain designs."
+    },
+    {
+      "name": "MarketingFooter entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when the footer mounts."
+    },
+    {
+      "name": "MarketingFooter style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root surface."
+    },
+    {
+      "name": "MarketingFooter onLinkPress",
+      "kind": "(label: string) => void",
+      "notes": "Optional. Called with the visible label of a pressed link."
+    },
+    {
+      "name": "MarketingFooter onSubscribePress",
+      "kind": "() => void",
+      "notes": "Optional. Called when the newsletter action is pressed."
+    },
+    {
+      "name": "MarketingFooterBrand",
+      "kind": "component",
+      "notes": "Brand mark, name and optional caption. Reusable on its own."
+    },
+    {
+      "name": "MarketingFooterLinks",
+      "kind": "component",
+      "notes": "Named link groups in a row or a stack. Takes a group count."
+    },
+    {
+      "name": "MarketingFooterNewsletter",
+      "kind": "component",
+      "notes": "Title, note, email hint and subscription action."
+    },
+    {
+      "name": "MarketingFooterFeature",
+      "kind": "component",
+      "notes": "One supporting block: newsletter, social, status, language, quote or contact."
+    },
+    {
+      "name": "MarketingFooterMeta",
+      "kind": "component",
+      "notes": "Legal links and the back-to-top line."
+    },
+    {
+      "name": "MARKETING_FOOTER_VARIANTS",
+      "kind": "readonly MarketingFooterVariant[]",
+      "notes": "All forty variants in catalogue order."
+    },
+    {
+      "name": "pickFooterDesign",
+      "kind": "(variant) => FooterDesign",
+      "notes": "Returns the size, tone, shape, group count and feature for a variant."
+    }
+  ]
+}

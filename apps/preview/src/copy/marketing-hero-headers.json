@@ -1,0 +1,252 @@
+{
+  "title": "Marketing hero headers",
+  "description": "Forty four opening sections. Each variant pairs a headline with a different composition: split images, forms, angled panels, product screens, phones, color cards, card stacks, plain text, or geometric shapes.",
+  "hero": {
+    "eyebrow": "New workspace",
+    "title": "A calmer place to do your best work",
+    "body": "Plan, write, and ship together with one clear space for the whole team.",
+    "primaryAction": "Start free",
+    "secondaryAction": "See how it works",
+    "proofLabel": "Trusted by 4,000 teams",
+    "fieldLabel": "Work email",
+    "fieldPlaceholder": "you@company.com",
+    "submitLabel": "Get early access",
+    "artCaption": "Workspace preview",
+    "artTitle": "Everything in one view",
+    "artBody": "A quiet home for notes, projects, and decisions.",
+    "screenNav": ["Overview", "Projects", "Reports", "Settings"],
+    "cardTitles": ["Launch plan", "Design review", "Weekly report", "Roadmap"],
+    "metricLabels": ["Active projects", "Tasks done", "Cycle time", "Team score"],
+    "metricValues": ["24", "128", "3.2 days", "94%"]
+  },
+  "splitImageTitle": "Split image",
+  "splitImageNote": "Copy sits beside a different image panel in each of the six designs. The panel changes shape, size, framing, and overlay.",
+  "splitFormTitle": "Split form",
+  "splitFormNote": "The email panel takes a side of the hero. Typing an address and submitting swaps the form for a confirmation line.",
+  "abstractAnglesTitle": "Abstract angles",
+  "abstractAnglesNote": "Rotated bands sit behind the copy. Four designs change the band pair, tone, and alignment.",
+  "screenMockupTitle": "Screen mockup",
+  "screenMockupNote": "Eight product screens with dashboard, list, board, and chart content. Screens sit below or beside the copy.",
+  "iphoneMockupTitle": "iPhone mockup",
+  "iphoneMockupNote": "A phone frame holds chat, stats, gallery, and store content. The frame switches side and tone across the four designs.",
+  "colorCardTitle": "Color card",
+  "colorCardNote": "The whole hero lives inside a colored card. Centered, split, stacked, and offset cards carry their own motifs.",
+  "cardMockupTitle": "Card mockup",
+  "cardMockupNote": "Eleven arrangements of two to four cards. Cards stack, form a grid, fan, or run in a rail beside the copy.",
+  "simpleTextTitle": "Simple text",
+  "simpleTextNote": "Two text-only heroes. One stays left aligned, the other centers the copy and adds supporting proof.",
+  "geometricShapesTitle": "Geometric shapes",
+  "geometricShapesNote": "Three compositions use circles, squares, and diamonds. There is no geometric shapes two.",
+  "variantNames": {
+    "split-image-01": "Split image 01",
+    "split-image-02": "Split image 02",
+    "split-image-03": "Split image 03",
+    "split-image-04": "Split image 04",
+    "split-image-05": "Split image 05",
+    "split-image-06": "Split image 06",
+    "split-form-01": "Split form 01",
+    "split-form-02": "Split form 02",
+    "abstract-angles-01": "Abstract angles 01",
+    "abstract-angles-02": "Abstract angles 02",
+    "abstract-angles-03": "Abstract angles 03",
+    "abstract-angles-04": "Abstract angles 04",
+    "screen-mockup-01": "Screen mockup 01",
+    "screen-mockup-02": "Screen mockup 02",
+    "screen-mockup-03": "Screen mockup 03",
+    "screen-mockup-04": "Screen mockup 04",
+    "screen-mockup-05": "Screen mockup 05",
+    "screen-mockup-06": "Screen mockup 06",
+    "screen-mockup-07": "Screen mockup 07",
+    "screen-mockup-08": "Screen mockup 08",
+    "iphone-mockup-01": "iPhone mockup 01",
+    "iphone-mockup-02": "iPhone mockup 02",
+    "iphone-mockup-03": "iPhone mockup 03",
+    "iphone-mockup-04": "iPhone mockup 04",
+    "color-card-01": "Color card 01",
+    "color-card-02": "Color card 02",
+    "color-card-03": "Color card 03",
+    "color-card-04": "Color card 04",
+    "card-mockup-01": "Card mockup 01",
+    "card-mockup-02": "Card mockup 02",
+    "card-mockup-03": "Card mockup 03",
+    "card-mockup-04": "Card mockup 04",
+    "card-mockup-05": "Card mockup 05",
+    "card-mockup-06": "Card mockup 06",
+    "card-mockup-07": "Card mockup 07",
+    "card-mockup-08": "Card mockup 08",
+    "card-mockup-09": "Card mockup 09",
+    "card-mockup-10": "Card mockup 10",
+    "card-mockup-11": "Card mockup 11",
+    "simple-text-01": "Simple text 01",
+    "simple-text-02": "Simple text 02",
+    "geometric-shapes-01": "Geometric shapes 01",
+    "geometric-shapes-03": "Geometric shapes 03",
+    "geometric-shapes-04": "Geometric shapes 04"
+  },
+  "variantApis": {
+    "split-image-01": "variant=\"split-image-01\"",
+    "split-image-02": "variant=\"split-image-02\"",
+    "split-image-03": "variant=\"split-image-03\"",
+    "split-image-04": "variant=\"split-image-04\"",
+    "split-image-05": "variant=\"split-image-05\"",
+    "split-image-06": "variant=\"split-image-06\"",
+    "split-form-01": "variant=\"split-form-01\"",
+    "split-form-02": "variant=\"split-form-02\"",
+    "abstract-angles-01": "variant=\"abstract-angles-01\"",
+    "abstract-angles-02": "variant=\"abstract-angles-02\"",
+    "abstract-angles-03": "variant=\"abstract-angles-03\"",
+    "abstract-angles-04": "variant=\"abstract-angles-04\"",
+    "screen-mockup-01": "variant=\"screen-mockup-01\"",
+    "screen-mockup-02": "variant=\"screen-mockup-02\"",
+    "screen-mockup-03": "variant=\"screen-mockup-03\"",
+    "screen-mockup-04": "variant=\"screen-mockup-04\"",
+    "screen-mockup-05": "variant=\"screen-mockup-05\"",
+    "screen-mockup-06": "variant=\"screen-mockup-06\"",
+    "screen-mockup-07": "variant=\"screen-mockup-07\"",
+    "screen-mockup-08": "variant=\"screen-mockup-08\"",
+    "iphone-mockup-01": "variant=\"iphone-mockup-01\"",
+    "iphone-mockup-02": "variant=\"iphone-mockup-02\"",
+    "iphone-mockup-03": "variant=\"iphone-mockup-03\"",
+    "iphone-mockup-04": "variant=\"iphone-mockup-04\"",
+    "color-card-01": "variant=\"color-card-01\"",
+    "color-card-02": "variant=\"color-card-02\"",
+    "color-card-03": "variant=\"color-card-03\"",
+    "color-card-04": "variant=\"color-card-04\"",
+    "card-mockup-01": "variant=\"card-mockup-01\"",
+    "card-mockup-02": "variant=\"card-mockup-02\"",
+    "card-mockup-03": "variant=\"card-mockup-03\"",
+    "card-mockup-04": "variant=\"card-mockup-04\"",
+    "card-mockup-05": "variant=\"card-mockup-05\"",
+    "card-mockup-06": "variant=\"card-mockup-06\"",
+    "card-mockup-07": "variant=\"card-mockup-07\"",
+    "card-mockup-08": "variant=\"card-mockup-08\"",
+    "card-mockup-09": "variant=\"card-mockup-09\"",
+    "card-mockup-10": "variant=\"card-mockup-10\"",
+    "card-mockup-11": "variant=\"card-mockup-11\"",
+    "simple-text-01": "variant=\"simple-text-01\"",
+    "simple-text-02": "variant=\"simple-text-02\"",
+    "geometric-shapes-01": "variant=\"geometric-shapes-01\"",
+    "geometric-shapes-03": "variant=\"geometric-shapes-03\"",
+    "geometric-shapes-04": "variant=\"geometric-shapes-04\""
+  },
+  "installCommand": "npx base-native add marketing-hero-headers",
+  "manualImport": "import { MarketingHeroHeader } from 'base-native/marketing-hero-headers'",
+  "codeSample": "import { MarketingHeroHeader } from 'base-native/marketing-hero-headers'\n\nexport function MarketingHeroHeaderSample() {\n  return (\n    <MarketingHeroHeader\n      content={{\n        eyebrow: \"Label\",\n        title: \"Label\",\n        body: \"Label\",\n        primaryAction: \"Label\",\n        secondaryAction: \"Label\",\n        proofLabel: \"Label\",\n        fieldLabel: \"Label\",\n        fieldPlaceholder: \"Label\",\n        submitLabel: \"Label\",\n        artCaption: \"Label\",\n        artTitle: \"Label\",\n        artBody: \"Label\",\n        screenNav: [\"Label\"],\n        cardTitles: [\"Label\"],\n        metricLabels: [\"Label\"],\n        metricValues: [\"Label\"],\n      }}\n      variant=\"split-image-01\"\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "MarketingHeroHeader content",
+      "kind": "HeroHeaderContent",
+      "notes": "Required. Every visible word and the copy for mockup surfaces."
+    },
+    {
+      "name": "MarketingHeroHeader variant",
+      "kind": "MarketingHeroHeaderVariant",
+      "notes": "Required. One of the named 44 hero designs."
+    },
+    {
+      "name": "MarketingHeroHeader entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    },
+    {
+      "name": "MarketingHeroHeader onPrimaryPress",
+      "kind": "() => void",
+      "notes": "Optional. Handles the first action."
+    },
+    {
+      "name": "MarketingHeroHeader onSecondaryPress",
+      "kind": "() => void",
+      "notes": "Optional. Handles the second action."
+    },
+    {
+      "name": "MarketingHeroHeader onSubmitEmail",
+      "kind": "(email: string) => void",
+      "notes": "Optional. Receives the split form address."
+    },
+    {
+      "name": "MarketingHeroHeader style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "HeroHeaderContent eyebrow",
+      "kind": "string",
+      "notes": "Required. Small line above the title."
+    },
+    {
+      "name": "HeroHeaderContent title",
+      "kind": "string",
+      "notes": "Required. Main headline."
+    },
+    {
+      "name": "HeroHeaderContent body",
+      "kind": "string",
+      "notes": "Required. Supporting sentence."
+    },
+    {
+      "name": "HeroHeaderContent primaryAction",
+      "kind": "string",
+      "notes": "Required. First button label."
+    },
+    {
+      "name": "HeroHeaderContent secondaryAction",
+      "kind": "string",
+      "notes": "Required. Second button label."
+    },
+    {
+      "name": "HeroHeaderContent proofLabel",
+      "kind": "string",
+      "notes": "Required. Social proof and form confirmation line."
+    },
+    {
+      "name": "HeroHeaderContent fieldLabel",
+      "kind": "string",
+      "notes": "Required. Email field label."
+    },
+    {
+      "name": "HeroHeaderContent fieldPlaceholder",
+      "kind": "string",
+      "notes": "Required. Email field placeholder."
+    },
+    {
+      "name": "HeroHeaderContent submitLabel",
+      "kind": "string",
+      "notes": "Required. Form action label."
+    },
+    {
+      "name": "HeroHeaderContent artCaption",
+      "kind": "string",
+      "notes": "Required. Decorative surface caption."
+    },
+    {
+      "name": "HeroHeaderContent artTitle",
+      "kind": "string",
+      "notes": "Required. Decorative surface heading."
+    },
+    {
+      "name": "HeroHeaderContent artBody",
+      "kind": "string",
+      "notes": "Required. Form panel description."
+    },
+    {
+      "name": "HeroHeaderContent screenNav",
+      "kind": "readonly string[]",
+      "notes": "Required. Screen mockup navigation labels."
+    },
+    {
+      "name": "HeroHeaderContent cardTitles",
+      "kind": "readonly string[]",
+      "notes": "Required. Card and phone item labels."
+    },
+    {
+      "name": "HeroHeaderContent metricLabels",
+      "kind": "readonly string[]",
+      "notes": "Required. Chart and tile captions."
+    },
+    {
+      "name": "HeroHeaderContent metricValues",
+      "kind": "readonly string[]",
+      "notes": "Required. Chart and tile values."
+    }
+  ]
+}

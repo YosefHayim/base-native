@@ -1,0 +1,125 @@
+{
+  "title": "Marketing newsletter CTAs",
+  "description": "Sixteen email capture sections with explanatory words, a subscription action and mockup, card or plain arrangements.",
+  "words": {
+    "eyebrow": "The Sunday letter",
+    "heading": "One useful note, every Sunday",
+    "supporting": "A short email about the work, the tools and the decisions behind them. No filler, no daily inbox.",
+    "emailLabel": "Email address",
+    "emailPlaceholder": "you@studio.test",
+    "submitLabel": "Subscribe",
+    "footnote": "One letter a week. Unsubscribe whenever you like.",
+    "confirmation": "You are on the list. Watch your inbox.",
+    "mockupCaption": "Newsletter signup on a phone"
+  },
+  "iphoneGroupTitle": "iPhone mockups",
+  "iphoneGroupNote": "Four phone frames: a stacked form, a split frame, a banded screen and a reversed split.",
+  "screenGroupTitle": "Screen mockups",
+  "screenGroupNote": "Four browser frames: a split body, a banded hero, a side rail and a bottom strip.",
+  "cardGroupTitle": "Cards",
+  "cardGroupNote": "Horizontal and vertical cards, with default and brand surfaces.",
+  "simpleGroupTitle": "Simple sections",
+  "simpleGroupNote": "Centered and left-aligned sections, with default and brand surfaces.",
+  "iphone01Name": "iPhone 01",
+  "iphone01Api": "layout=\"iphone01\"",
+  "iphone02Name": "iPhone 02",
+  "iphone02Api": "layout=\"iphone02\"",
+  "iphone03Name": "iPhone 03",
+  "iphone03Api": "layout=\"iphone03\"",
+  "iphone04Name": "iPhone 04",
+  "iphone04Api": "layout=\"iphone04\"",
+  "screen01Name": "Screen 01",
+  "screen01Api": "layout=\"screen01\"",
+  "screen02Name": "Screen 02",
+  "screen02Api": "layout=\"screen02\"",
+  "screen03Name": "Screen 03",
+  "screen03Api": "layout=\"screen03\"",
+  "screen04Name": "Screen 04",
+  "screen04Api": "layout=\"screen04\"",
+  "horizontalCardName": "Horizontal card",
+  "horizontalCardApi": "layout=\"horizontalCard\"",
+  "verticalCardName": "Vertical card",
+  "verticalCardApi": "layout=\"verticalCard\"",
+  "horizontalCardBrandName": "Horizontal card brand",
+  "horizontalCardBrandApi": "layout=\"horizontalCardBrand\"",
+  "verticalCardBrandName": "Vertical card brand",
+  "verticalCardBrandApi": "layout=\"verticalCardBrand\"",
+  "simpleCenteredName": "Simple centered",
+  "simpleCenteredApi": "layout=\"simpleCentered\"",
+  "simpleLeftName": "Simple left",
+  "simpleLeftApi": "layout=\"simpleLeft\"",
+  "simpleCenteredBrandName": "Centered brand",
+  "simpleCenteredBrandApi": "layout=\"simpleCenteredBrand\"",
+  "simpleLeftBrandName": "Left brand",
+  "simpleLeftBrandApi": "layout=\"simpleLeftBrand\"",
+  "installCommand": "npx base-native add marketing-newsletter-ctas",
+  "manualImport": "import { MarketingNewsletterCta } from 'base-native/marketing-newsletter-ctas'",
+  "codeSample": "import { MarketingNewsletterCta } from 'base-native/marketing-newsletter-ctas'\n\nexport function NewsletterCtaSample() {\n  return <MarketingNewsletterCta layout=\"simpleCentered\" words={words} />\n}",
+  "api": [
+    {
+      "name": "layout",
+      "kind": "iphone01 | iphone02 | iphone03 | iphone04 | screen01 | screen02 | screen03 | screen04 | horizontalCard | verticalCard | horizontalCardBrand | verticalCardBrand | simpleCentered | simpleLeft | simpleCenteredBrand | simpleLeftBrand",
+      "notes": "Required. Chooses one of the sixteen designs."
+    },
+    {
+      "name": "words",
+      "kind": "NewsletterWords",
+      "notes": "Required. Every visible string in the section."
+    },
+    {
+      "name": "onSubscribe",
+      "kind": "(email: string) => void",
+      "notes": "Optional. Called with the trimmed address after a valid submit."
+    },
+    {
+      "name": "entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    },
+    {
+      "name": "words.eyebrow",
+      "kind": "string",
+      "notes": "Required. Small line above the heading."
+    },
+    {
+      "name": "words.heading",
+      "kind": "string",
+      "notes": "Required. Main heading."
+    },
+    {
+      "name": "words.supporting",
+      "kind": "string",
+      "notes": "Required. Explanatory content under the heading."
+    },
+    {
+      "name": "words.emailLabel",
+      "kind": "string",
+      "notes": "Required. Label for the email field."
+    },
+    {
+      "name": "words.emailPlaceholder",
+      "kind": "string",
+      "notes": "Required. Placeholder for the email field."
+    },
+    {
+      "name": "words.submitLabel",
+      "kind": "string",
+      "notes": "Required. Subscription action label."
+    },
+    {
+      "name": "words.footnote",
+      "kind": "string",
+      "notes": "Required. Note under the form."
+    },
+    {
+      "name": "words.confirmation",
+      "kind": "string",
+      "notes": "Required. Shown instead of the form after a valid submit."
+    },
+    {
+      "name": "words.mockupCaption",
+      "kind": "string",
+      "notes": "Required. Caption inside the screen mockup side rail."
+    }
+  ]
+}
