@@ -438,11 +438,7 @@ function LandingHero({
       return (
         <View style={pickAngledLook(onBrand)}>
           {copy}
-          <LandingPlate
-            caption={words.heroCaption}
-            isTall
-            onBrand={onBrand}
-          />
+          <LandingPlate caption={words.heroCaption} isTall onBrand={onBrand} />
         </View>
       )
   }

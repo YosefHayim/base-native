@@ -1,6 +1,6 @@
 import {
-  MarketingBanner,
   type BannerCountdownPart,
+  MarketingBanner,
   type MarketingBannerContent,
   type MarketingBannerProps,
   type MarketingBannerTheme,

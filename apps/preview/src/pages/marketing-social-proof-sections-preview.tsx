@@ -25,12 +25,7 @@ function showProofCases(
 ) {
   return cases.map(function showProofCase(item) {
     return (
-      <SampleCase
-        api={item.api}
-        key={item.name}
-        name={item.name}
-        span="full"
-      >
+      <SampleCase api={item.api} key={item.name} name={item.name} span="full">
         <MarketingSocialProofSections
           appearance={appearance}
           eyebrow={content.eyebrow}

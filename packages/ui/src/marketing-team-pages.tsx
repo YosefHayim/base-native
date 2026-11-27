@@ -163,11 +163,19 @@ interface CallToActionProps {
 }
 
 function showNavLink(link: string) {
-  return <Text key={link} style={looks.navLink}>{link}</Text>
+  return (
+    <Text key={link} style={looks.navLink}>
+      {link}
+    </Text>
+  )
 }
 
 function showFooterLink(link: string) {
-  return <Text key={link} style={looks.footerLink}>{link}</Text>
+  return (
+    <Text key={link} style={looks.footerLink}>
+      {link}
+    </Text>
+  )
 }
 
 function showValue(value: TeamValue) {
@@ -195,18 +203,15 @@ function showRole(role: TeamRole) {
         <Text style={looks.roleTitle}>{role.title}</Text>
         <Text style={looks.roleMeta}>{role.location}</Text>
       </View>
-      <Button
-        entrance="none"
-        label={role.action}
-        size="small"
-        variant="link"
-      />
+      <Button entrance="none" label={role.action} size="small" variant="link" />
     </View>
   )
 }
 
 function SiteHeader({ copy, isBranded }: HeaderProps) {
-  const headerLook = isBranded ? [looks.header, looks.headerBrand] : looks.header
+  const headerLook = isBranded
+    ? [looks.header, looks.headerBrand]
+    : looks.header
 
   return (
     <View style={headerLook}>
@@ -230,8 +235,10 @@ function SiteHeader({ copy, isBranded }: HeaderProps) {
 function PageHero({ copy, page, plan }: HeroProps) {
   const hero = copy.heroes[page]
   const heroLook = pickHeroLook(plan)
-  const innerLook = plan.align == 'center' ? looks.heroInnerCenter : looks.heroInner
-  const textLook = plan.align == 'center' ? looks.heroTextCenter : looks.heroText
+  const innerLook =
+    plan.align == 'center' ? looks.heroInnerCenter : looks.heroInner
+  const textLook =
+    plan.align == 'center' ? looks.heroTextCenter : looks.heroText
   const primaryVariant = pickHeroActionVariant(plan.branded, true)
   const secondaryVariant = pickHeroActionVariant(plan.branded, false)
 
@@ -240,7 +247,10 @@ function PageHero({ copy, page, plan }: HeroProps) {
       <View style={innerLook}>
         <View style={textLook}>
           <Text style={pickEyebrowLook(plan.branded)}>{hero.eyebrow}</Text>
-          <Text accessibilityRole="header" style={pickHeroTitleLook(plan.branded)}>
+          <Text
+            accessibilityRole="header"
+            style={pickHeroTitleLook(plan.branded)}
+          >
             {hero.title}
           </Text>
           <Text style={pickHeroBodyLook(plan.branded)}>{hero.body}</Text>
@@ -277,7 +287,11 @@ function SectionIntro({ copy, plan }: SectionIntroProps) {
   )
 }
 
-function PortraitPlate({ member, large = false, glass = false }: PortraitProps) {
+function PortraitPlate({
+  member,
+  large = false,
+  glass = false,
+}: PortraitProps) {
   return (
     <View
       accessibilityLabel={member.name}
@@ -409,7 +423,9 @@ function SiteFooter({ copy }: { copy: MarketingTeamCopy }) {
   return (
     <View style={looks.footer}>
       <Text style={looks.footerLine}>{copy.footer.line}</Text>
-      <View style={looks.footerLinks}>{copy.footer.links.map(showFooterLink)}</View>
+      <View style={looks.footerLinks}>
+        {copy.footer.links.map(showFooterLink)}
+      </View>
       <Text style={looks.footerRights}>{copy.footer.rights}</Text>
     </View>
   )
@@ -420,19 +436,13 @@ function TeamBody({ copy, page }: TeamBodyProps) {
 
   switch (page) {
     case 'simpleGrid':
-      return (
-        <View style={looks.grid}>{members.map(showSimpleMember)}</View>
-      )
+      return <View style={looks.grid}>{members.map(showSimpleMember)}</View>
 
     case 'directoryRows':
-      return (
-        <View style={looks.rowList}>{members.map(showMemberRow)}</View>
-      )
+      return <View style={looks.rowList}>{members.map(showMemberRow)}</View>
 
     case 'profileCards':
-      return (
-        <View style={looks.grid}>{members.map(showMemberCard)}</View>
-      )
+      return <View style={looks.grid}>{members.map(showMemberCard)}</View>
 
     case 'glassCards':
       return (
@@ -482,14 +492,14 @@ function TeamBody({ copy, page }: TeamBodyProps) {
       )
 
     case 'compactStrip':
-      return (
-        <View style={looks.chipRow}>{members.map(showCompactChip)}</View>
-      )
+      return <View style={looks.chipRow}>{members.map(showCompactChip)}</View>
 
     case 'brandShowcase':
       return (
         <View style={looks.showcase}>
-          <View style={looks.showcaseGrid}>{members.map(showGlassMemberCard)}</View>
+          <View style={looks.showcaseGrid}>
+            {members.map(showGlassMemberCard)}
+          </View>
           <View style={looks.valueList}>{copy.values.map(showValue)}</View>
           <View style={looks.statsRow}>{copy.stats.map(showStat)}</View>
         </View>
@@ -517,10 +527,7 @@ function PageShell({ copy, page, children }: PageShellProps) {
   )
 }
 
-export function MarketingTeamScreen({
-  copy,
-  page,
-}: MarketingTeamScreenProps) {
+export function MarketingTeamScreen({ copy, page }: MarketingTeamScreenProps) {
   return (
     <PageShell copy={copy} page={page}>
       <TeamBody copy={copy} page={page} />
@@ -1101,7 +1108,10 @@ function pickHeroBodyLook(isBranded: boolean) {
   return isBranded ? [looks.heroBody, looks.heroBodyBrand] : looks.heroBody
 }
 
-function pickPortraitLook(large: boolean, glass: boolean): StyleProp<ViewStyle> {
+function pickPortraitLook(
+  large: boolean,
+  glass: boolean,
+): StyleProp<ViewStyle> {
   if (glass) {
     return large
       ? [looks.portraitPlate, looks.portraitLarge, looks.portraitGlass]
@@ -1116,7 +1126,9 @@ function pickPortraitLook(large: boolean, glass: boolean): StyleProp<ViewStyle> 
 }
 
 function pickPortraitInitialsLook(glass: boolean) {
-  return glass ? [looks.portraitInitials, looks.portraitInitialsGlass] : looks.portraitInitials
+  return glass
+    ? [looks.portraitInitials, looks.portraitInitialsGlass]
+    : looks.portraitInitials
 }
 
 function pickCollageLook(index: number): StyleProp<ViewStyle> {
@@ -1152,25 +1164,65 @@ function showCompactChip(member: TeamMember) {
 export function planTeamPage(page: MarketingTeamPage): TeamPagePlan {
   switch (page) {
     case 'simpleGrid':
-      return { align: 'center', branded: false, layout: 'simple', showRoles: false }
+      return {
+        align: 'center',
+        branded: false,
+        layout: 'simple',
+        showRoles: false,
+      }
     case 'directoryRows':
-      return { align: 'left', branded: false, layout: 'directory', showRoles: true }
+      return {
+        align: 'left',
+        branded: false,
+        layout: 'directory',
+        showRoles: true,
+      }
     case 'profileCards':
-      return { align: 'center', branded: false, layout: 'cards', showRoles: false }
+      return {
+        align: 'center',
+        branded: false,
+        layout: 'cards',
+        showRoles: false,
+      }
     case 'glassCards':
       return { align: 'left', branded: true, layout: 'glass', showRoles: false }
     case 'imageCollage':
-      return { align: 'center', branded: false, layout: 'collage', showRoles: false }
+      return {
+        align: 'center',
+        branded: false,
+        layout: 'collage',
+        showRoles: false,
+      }
     case 'splitStory':
-      return { align: 'left', branded: false, layout: 'story', showRoles: false }
+      return {
+        align: 'left',
+        branded: false,
+        layout: 'story',
+        showRoles: false,
+      }
     case 'spotlight':
-      return { align: 'center', branded: false, layout: 'spotlight', showRoles: false }
+      return {
+        align: 'center',
+        branded: false,
+        layout: 'spotlight',
+        showRoles: false,
+      }
     case 'hiringBoard':
       return { align: 'left', branded: true, layout: 'hiring', showRoles: true }
     case 'compactStrip':
-      return { align: 'center', branded: false, layout: 'strip', showRoles: false }
+      return {
+        align: 'center',
+        branded: false,
+        layout: 'strip',
+        showRoles: false,
+      }
     case 'brandShowcase':
-      return { align: 'left', branded: true, layout: 'showcase', showRoles: true }
+      return {
+        align: 'left',
+        branded: true,
+        layout: 'showcase',
+        showRoles: true,
+      }
   }
 }
 

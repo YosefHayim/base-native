@@ -1,6 +1,6 @@
 import {
   MarketingPricingPages,
-  type MarketingPricingPagesVariant,
+  type MarketingPricingPageVariant,
   type PricingPagesWords,
 } from 'base-native/marketing-pricing-pages'
 
@@ -10,7 +10,7 @@ import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 interface PricingVariation {
   api: string
   name: string
-  variant: MarketingPricingPagesVariant
+  variant: MarketingPricingPageVariant
 }
 
 const words: PricingPagesWords = copy

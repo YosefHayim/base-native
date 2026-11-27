@@ -40,16 +40,13 @@ function keepsEveryVariantVisuallyDistinct() {
   expect(new Set(signatures).size).toBe(landingPagesVariants.length)
 }
 
-describe(
-  'pickLandingPagesComposition',
-  function describePickLandingPagesComposition() {
-    test('covers every listed variant', coversEveryVariantWithAComposition)
-    test(
-      'gives each variant its own composition',
-      keepsEveryVariantVisuallyDistinct,
-    )
-  },
-)
+describe('pickLandingPagesComposition', function describePickLandingPagesComposition() {
+  test('covers every listed variant', coversEveryVariantWithAComposition)
+  test(
+    'gives each variant its own composition',
+    keepsEveryVariantVisuallyDistinct,
+  )
+})
 
 function marksTheBrandedVariantsAsBranded() {
   for (const variant of landingPagesVariants) {
@@ -97,14 +94,11 @@ function keepsTheFeatureOrderStable() {
   ])
 }
 
-describe(
-  'readLandingPagesFeatures',
-  function describeReadLandingPagesFeatures() {
-    test('adds a fourth card to the grid', showsFourFeaturesInTheGrid)
-    test(
-      'keeps three features in the other layouts',
-      showsThreeFeaturesInTheOtherLayouts,
-    )
-    test('keeps the feature order stable', keepsTheFeatureOrderStable)
-  },
-)
+describe('readLandingPagesFeatures', function describeReadLandingPagesFeatures() {
+  test('adds a fourth card to the grid', showsFourFeaturesInTheGrid)
+  test(
+    'keeps three features in the other layouts',
+    showsThreeFeaturesInTheOtherLayouts,
+  )
+  test('keeps the feature order stable', keepsTheFeatureOrderStable)
+})

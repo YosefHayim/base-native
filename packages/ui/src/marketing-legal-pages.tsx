@@ -4,6 +4,7 @@ import {
   type PressableStateCallbackType,
   StyleSheet,
   Text,
+  type TextStyle,
   View,
 } from 'react-native'
 
@@ -18,12 +19,7 @@ export type LegalPage =
   | 'refunds'
   | 'accessibility'
 
-export type LegalLayout =
-  | 'indexed'
-  | 'plain'
-  | 'cards'
-  | 'split'
-  | 'banded'
+export type LegalLayout = 'indexed' | 'plain' | 'cards' | 'split' | 'banded'
 
 export interface LegalSection {
   id: string
@@ -208,8 +204,8 @@ function LegalSectionBlock({
     onPick(section.id)
   }
 
-  function pickTitleLook({ pressed }: PressableStateCallbackType) {
-    return pickSectionTitleLook(isActive, pressed)
+  function pickHeadFaceLook({ pressed }: PressableStateCallbackType) {
+    return [looks.sectionHead, pressed && looks.sectionTitlePressed]
   }
 
   return (
@@ -218,9 +214,9 @@ function LegalSectionBlock({
         accessibilityRole="button"
         accessibilityState={{ selected: isActive }}
         onPress={handlePick}
-        style={looks.sectionHead}
+        style={pickHeadFaceLook}
       >
-        <Text style={pickTitleLook}>{section.title}</Text>
+        <Text style={pickSectionTitleLook(isActive)}>{section.title}</Text>
       </Pressable>
 
       {section.paragraphs.map(showParagraph)}
@@ -238,11 +234,7 @@ function LegalContact({ document, entrance }: LegalContactProps) {
 
       <Text style={looks.contactLead}>{document.contactLead}</Text>
 
-      <Button
-        entrance={entrance}
-        label={document.contactAction}
-        size="small"
-      />
+      <Button entrance={entrance} label={document.contactAction} size="small" />
     </View>
   )
 }
@@ -772,10 +764,10 @@ function pickIndexLabelLook(isActive: boolean) {
 }
 
 function pickSectionLook(layout: LegalLayout, isActive: boolean) {
-  const baseLook = pickBaseSectionLook(layout)
+  const baseLook = [looks.section, pickBaseSectionLook(layout)]
 
   if (isActive) {
-    return [baseLook, looks.sectionActive]
+    return [...baseLook, looks.sectionActive]
   }
 
   return baseLook
@@ -800,13 +792,9 @@ function pickBaseSectionLook(layout: LegalLayout) {
   }
 }
 
-function pickSectionTitleLook(isActive: boolean, pressed: boolean) {
+function pickSectionTitleLook(isActive: boolean): TextStyle {
   if (isActive) {
     return looks.sectionTitleActive
-  }
-
-  if (pressed) {
-    return looks.sectionTitlePressed
   }
 
   return looks.sectionTitle

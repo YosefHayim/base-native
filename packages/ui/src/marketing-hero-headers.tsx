@@ -1,5 +1,5 @@
-import { useState } from 'react'
 import type { ReactNode } from 'react'
+import { useState } from 'react'
 import {
   type StyleProp,
   StyleSheet,
@@ -286,7 +286,7 @@ function HeroAnglesPanel({ content, spec }: HeroHeaderPartProps) {
     <View style={[looks.angleField, toneLook]}>
       <View style={pickAngleOneLook(spec.index)} />
       <View style={pickAngleTwoLook(spec.index)} />
-      <View style={looks.angleThird} />
+      <View style={looks.angleThree} />
 
       <View style={looks.angleCopy}>
         <Text style={inkLook}>{content.artTitle}</Text>
@@ -483,15 +483,11 @@ function showPhoneContent(kind: HeroPhoneKind, content: HeroHeaderContent) {
       <Text style={looks.phoneHeading}>{content.artTitle}</Text>
       <View style={looks.phoneRow}>
         <View style={looks.phoneRowThumb} />
-        <Text style={looks.phoneRowLabel}>
-          {readAt(content.cardTitles, 0)}
-        </Text>
+        <Text style={looks.phoneRowLabel}>{readAt(content.cardTitles, 0)}</Text>
       </View>
       <View style={looks.phoneRow}>
         <View style={looks.phoneRowThumbAlt} />
-        <Text style={looks.phoneRowLabel}>
-          {readAt(content.cardTitles, 1)}
-        </Text>
+        <Text style={looks.phoneRowLabel}>{readAt(content.cardTitles, 1)}</Text>
       </View>
     </View>
   )
@@ -522,7 +518,9 @@ function HeroCardsPanel({ content, spec }: HeroHeaderPartProps) {
     return (
       <View key={index} style={cardLook}>
         <Text style={looks.cardTitle}>{readAt(content.cardTitles, index)}</Text>
-        <Text style={looks.cardValue}>{readAt(content.metricValues, index)}</Text>
+        <Text style={looks.cardValue}>
+          {readAt(content.metricValues, index)}
+        </Text>
         <View style={looks.cardBars}>
           <View style={looks.cardBar} />
           <View style={looks.cardBarTall} />
@@ -561,11 +559,7 @@ function HeroShapesPanel({ content, spec }: HeroHeaderPartProps) {
   )
 }
 
-function HeroArtwork({
-  content,
-  onSubmitEmail,
-  spec,
-}: HeroFormPanelProps) {
+function HeroArtwork({ content, onSubmitEmail, spec }: HeroFormPanelProps) {
   const partProps = { content, spec }
 
   switch (spec.family) {
@@ -588,8 +582,6 @@ function HeroArtwork({
     case 'simpleText':
       return null
   }
-
-  return null
 }
 
 export function MarketingHeroHeader({
@@ -688,8 +680,6 @@ export function MarketingHeroHeader({
           </View>
         )
     }
-
-    return null
   }
 
   return (
@@ -1811,7 +1801,10 @@ function pickCardsPanelLook(index: number): ViewStyle | ViewStyle[] {
   }
 }
 
-function pickCardLook(index: number, cardIndex: number): ViewStyle | ViewStyle[] {
+function pickCardLook(
+  index: number,
+  cardIndex: number,
+): ViewStyle | ViewStyle[] {
   if (index == 2 || index == 6 || index == 11) {
     if (cardIndex == 0) {
       return [looks.card, looks.cardLead]
@@ -1969,10 +1962,16 @@ const HERO_HEADER_SPECS: Readonly<
   'split-form-02': createHeroSpec('splitForm', 2, 'left', 'violet', {
     showProof: true,
   }),
-  'abstract-angles-01': createHeroSpec('abstractAngles', 1, 'right', 'neutral', {
-    motif: 'arcs',
-    place: 'inside',
-  }),
+  'abstract-angles-01': createHeroSpec(
+    'abstractAngles',
+    1,
+    'right',
+    'neutral',
+    {
+      motif: 'arcs',
+      place: 'inside',
+    },
+  ),
   'abstract-angles-02': createHeroSpec('abstractAngles', 2, 'left', 'violet', {
     motif: 'bars',
     place: 'inside',
@@ -2084,13 +2083,9 @@ const HERO_HEADER_SPECS: Readonly<
     place: 'inside',
     showProof: true,
   }),
-  'geometric-shapes-01': createHeroSpec(
-    'geometricShapes',
-    1,
-    'left',
-    'sand',
-    { motif: 'circles' },
-  ),
+  'geometric-shapes-01': createHeroSpec('geometricShapes', 1, 'left', 'sand', {
+    motif: 'circles',
+  }),
   'geometric-shapes-03': createHeroSpec(
     'geometricShapes',
     3,
@@ -2098,11 +2093,7 @@ const HERO_HEADER_SPECS: Readonly<
     'violet',
     { motif: 'squares', showProof: true },
   ),
-  'geometric-shapes-04': createHeroSpec(
-    'geometricShapes',
-    4,
-    'left',
-    'mint',
-    { motif: 'triangles' },
-  ),
+  'geometric-shapes-04': createHeroSpec('geometricShapes', 4, 'left', 'mint', {
+    motif: 'triangles',
+  }),
 }

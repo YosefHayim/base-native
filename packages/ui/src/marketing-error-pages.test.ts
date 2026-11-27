@@ -55,9 +55,15 @@ function assignsEveryVariantALayout() {
 }
 
 function describeReadErrorLayout() {
-  test('uses a split layout for account pages', returnsSplitLayoutForAccountPages)
+  test(
+    'uses a split layout for account pages',
+    returnsSplitLayoutForAccountPages,
+  )
   test('uses a card layout for service pages', returnsCardLayoutForServicePages)
-  test('uses a centered layout for route pages', returnsCenteredLayoutForRoutePages)
+  test(
+    'uses a centered layout for route pages',
+    returnsCenteredLayoutForRoutePages,
+  )
   test('assigns a layout to all ten variants', assignsEveryVariantALayout)
 }
 

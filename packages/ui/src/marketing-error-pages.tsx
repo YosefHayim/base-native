@@ -182,8 +182,8 @@ export interface ErrorSearchProps {
 
 interface ErrorPageProps {
   words: MarketingErrorWords
-  onPrimaryPress?: () => void
-  onSecondaryPress?: () => void
+  onPrimaryPress?: (() => void) | undefined
+  onSecondaryPress?: (() => void) | undefined
 }
 
 export function MarketingErrorHeader({
@@ -211,7 +211,9 @@ export function MarketingErrorFooter({ words }: ErrorFooterProps) {
     <View style={looks.footer}>
       <Text style={looks.footerNote}>{words.footerNote}</Text>
 
-      <View style={looks.footerLinks}>{words.footerLinks.map(showFooterLink)}</View>
+      <View style={looks.footerLinks}>
+        {words.footerLinks.map(showFooterLink)}
+      </View>
     </View>
   )
 }
@@ -260,21 +262,28 @@ export function MarketingErrorActions({
 
   return (
     <View style={[looks.actions, isLeft ? looks.actionsLeft : null]}>
-      <Button entrance="none" label={primary} onPress={onPrimaryPress} />
+      <Button
+        entrance="none"
+        label={primary}
+        {...(onPrimaryPress ? { onPress: onPrimaryPress } : {})}
+      />
 
       {secondary == null ? null : (
         <Button
           entrance="none"
           label={secondary}
           variant="outline"
-          onPress={onSecondaryPress}
+          {...(onSecondaryPress ? { onPress: onSecondaryPress } : {})}
         />
       )}
     </View>
   )
 }
 
-export function MarketingErrorPanel({ children, tone = 'plain' }: ErrorPanelProps) {
+export function MarketingErrorPanel({
+  children,
+  tone = 'plain',
+}: ErrorPanelProps) {
   return <View style={[looks.panel, pickPanelLook(tone)]}>{children}</View>
 }
 
@@ -304,7 +313,9 @@ export function MarketingErrorSearch({
   suggestions,
 }: ErrorSearchProps) {
   const [typedQuery, setTypedQuery] = useState('')
-  const [shownConfirmation, setShownConfirmation] = useState<string | null>(null)
+  const [shownConfirmation, setShownConfirmation] = useState<string | null>(
+    null,
+  )
 
   function handleType(nextTypedText: string) {
     setTypedQuery(nextTypedText)
@@ -352,8 +363,8 @@ function NotFoundPage({
       />
 
       <MarketingErrorActions
-        onPrimaryPress={onPrimaryPress}
-        onSecondaryPress={onSecondaryPress}
+        {...(onPrimaryPress ? { onPrimaryPress } : {})}
+        {...(onSecondaryPress ? { onSecondaryPress } : {})}
         primary={words.homeAction}
         secondary={words.supportAction}
       />
@@ -414,8 +425,8 @@ function ForbiddenPage({
 
         <MarketingErrorActions
           align="left"
-          onPrimaryPress={onPrimaryPress}
-          onSecondaryPress={onSecondaryPress}
+          {...(onPrimaryPress ? { onPrimaryPress } : {})}
+          {...(onSecondaryPress ? { onSecondaryPress } : {})}
           primary={words.switchAccountAction}
           secondary={words.requestAccessAction}
         />
@@ -446,8 +457,8 @@ function ServerErrorPage({
       </MarketingErrorPanel>
 
       <MarketingErrorActions
-        onPrimaryPress={onPrimaryPress}
-        onSecondaryPress={onSecondaryPress}
+        {...(onPrimaryPress ? { onPrimaryPress } : {})}
+        {...(onSecondaryPress ? { onSecondaryPress } : {})}
         primary={words.retryAction}
         secondary={words.statusAction}
       />
@@ -480,8 +491,8 @@ function MaintenancePage({
       />
 
       <MarketingErrorActions
-        onPrimaryPress={onPrimaryPress}
-        onSecondaryPress={onSecondaryPress}
+        {...(onPrimaryPress ? { onPrimaryPress } : {})}
+        {...(onSecondaryPress ? { onSecondaryPress } : {})}
         primary={words.notifyAction}
         secondary={words.homeAction}
       />
@@ -511,8 +522,8 @@ function OfflinePage({
       </MarketingErrorPanel>
 
       <MarketingErrorActions
-        onPrimaryPress={onPrimaryPress}
-        onSecondaryPress={onSecondaryPress}
+        {...(onPrimaryPress ? { onPrimaryPress } : {})}
+        {...(onSecondaryPress ? { onSecondaryPress } : {})}
         primary={words.reconnectAction}
         secondary={words.homeAction}
       />
@@ -540,8 +551,8 @@ function ExpiredPage({
       />
 
       <MarketingErrorActions
-        onPrimaryPress={onPrimaryPress}
-        onSecondaryPress={onSecondaryPress}
+        {...(onPrimaryPress ? { onPrimaryPress } : {})}
+        {...(onSecondaryPress ? { onSecondaryPress } : {})}
         primary={words.resendAction}
         secondary={words.homeAction}
       />
@@ -566,8 +577,8 @@ function RateLimitedPage({
       <MarketingErrorKeyValue label={words.waitLabel} value={words.waitValue} />
 
       <MarketingErrorActions
-        onPrimaryPress={onPrimaryPress}
-        onSecondaryPress={onSecondaryPress}
+        {...(onPrimaryPress ? { onPrimaryPress } : {})}
+        {...(onSecondaryPress ? { onSecondaryPress } : {})}
         primary={words.retryNowAction}
         secondary={words.supportAction}
       />
@@ -592,8 +603,8 @@ function PaymentFailedPage({
 
         <MarketingErrorActions
           align="left"
-          onPrimaryPress={onPrimaryPress}
-          onSecondaryPress={onSecondaryPress}
+          {...(onPrimaryPress ? { onPrimaryPress } : {})}
+          {...(onSecondaryPress ? { onSecondaryPress } : {})}
           primary={words.updatePaymentAction}
           secondary={words.billingAction}
         />
@@ -637,8 +648,8 @@ function UnknownPage({
       </MarketingErrorPanel>
 
       <MarketingErrorActions
-        onPrimaryPress={onPrimaryPress}
-        onSecondaryPress={onSecondaryPress}
+        {...(onPrimaryPress ? { onPrimaryPress } : {})}
+        {...(onSecondaryPress ? { onSecondaryPress } : {})}
         primary={words.reportAction}
         secondary={words.homeAction}
       />
@@ -956,8 +967,8 @@ function showErrorPage({
     case 'notFound':
       return (
         <NotFoundPage
-          onPrimaryPress={onPrimaryPress}
-          onSecondaryPress={onSecondaryPress}
+          {...(onPrimaryPress ? { onPrimaryPress } : {})}
+          {...(onSecondaryPress ? { onSecondaryPress } : {})}
           words={words}
         />
       )
@@ -968,8 +979,8 @@ function showErrorPage({
     case 'forbidden':
       return (
         <ForbiddenPage
-          onPrimaryPress={onPrimaryPress}
-          onSecondaryPress={onSecondaryPress}
+          {...(onPrimaryPress ? { onPrimaryPress } : {})}
+          {...(onSecondaryPress ? { onSecondaryPress } : {})}
           words={words}
         />
       )
@@ -977,8 +988,8 @@ function showErrorPage({
     case 'serverError':
       return (
         <ServerErrorPage
-          onPrimaryPress={onPrimaryPress}
-          onSecondaryPress={onSecondaryPress}
+          {...(onPrimaryPress ? { onPrimaryPress } : {})}
+          {...(onSecondaryPress ? { onSecondaryPress } : {})}
           words={words}
         />
       )
@@ -986,8 +997,8 @@ function showErrorPage({
     case 'maintenance':
       return (
         <MaintenancePage
-          onPrimaryPress={onPrimaryPress}
-          onSecondaryPress={onSecondaryPress}
+          {...(onPrimaryPress ? { onPrimaryPress } : {})}
+          {...(onSecondaryPress ? { onSecondaryPress } : {})}
           words={words}
         />
       )
@@ -995,8 +1006,8 @@ function showErrorPage({
     case 'offline':
       return (
         <OfflinePage
-          onPrimaryPress={onPrimaryPress}
-          onSecondaryPress={onSecondaryPress}
+          {...(onPrimaryPress ? { onPrimaryPress } : {})}
+          {...(onSecondaryPress ? { onSecondaryPress } : {})}
           words={words}
         />
       )
@@ -1004,8 +1015,8 @@ function showErrorPage({
     case 'expired':
       return (
         <ExpiredPage
-          onPrimaryPress={onPrimaryPress}
-          onSecondaryPress={onSecondaryPress}
+          {...(onPrimaryPress ? { onPrimaryPress } : {})}
+          {...(onSecondaryPress ? { onSecondaryPress } : {})}
           words={words}
         />
       )
@@ -1013,8 +1024,8 @@ function showErrorPage({
     case 'rateLimited':
       return (
         <RateLimitedPage
-          onPrimaryPress={onPrimaryPress}
-          onSecondaryPress={onSecondaryPress}
+          {...(onPrimaryPress ? { onPrimaryPress } : {})}
+          {...(onSecondaryPress ? { onSecondaryPress } : {})}
           words={words}
         />
       )
@@ -1022,8 +1033,8 @@ function showErrorPage({
     case 'paymentFailed':
       return (
         <PaymentFailedPage
-          onPrimaryPress={onPrimaryPress}
-          onSecondaryPress={onSecondaryPress}
+          {...(onPrimaryPress ? { onPrimaryPress } : {})}
+          {...(onSecondaryPress ? { onSecondaryPress } : {})}
           words={words}
         />
       )
@@ -1031,8 +1042,8 @@ function showErrorPage({
     case 'unknown':
       return (
         <UnknownPage
-          onPrimaryPress={onPrimaryPress}
-          onSecondaryPress={onSecondaryPress}
+          {...(onPrimaryPress ? { onPrimaryPress } : {})}
+          {...(onSecondaryPress ? { onSecondaryPress } : {})}
           words={words}
         />
       )

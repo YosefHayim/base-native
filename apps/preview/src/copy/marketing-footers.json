@@ -8,12 +8,7 @@
   "newsletterNote": "Product updates and one useful idea. Nothing else.",
   "emailPlaceholder": "name@example.com",
   "subscribeLabel": "Subscribe",
-  "socialLinks": [
-    "Twitter",
-    "LinkedIn",
-    "GitHub",
-    "Figma"
-  ],
+  "socialLinks": ["Twitter", "LinkedIn", "GitHub", "Figma"],
   "statusLabel": "All systems running",
   "languageLabel": "English (US)",
   "regionLabel": "United States",
@@ -116,16 +111,8 @@
       ]
     }
   ],
-  "legalLinks": [
-    "Privacy",
-    "Terms",
-    "Cookies"
-  ],
-  "secondaryLinks": [
-    "About",
-    "Careers",
-    "Contact"
-  ],
+  "legalLinks": ["Privacy", "Terms", "Cookies"],
+  "secondaryLinks": ["About", "Careers", "Contact"],
   "backToTopLabel": "Back to top",
   "largeTitle": "Large footers",
   "largeNote": "Sixteen full compositions with link columns, supporting notes and different places for the newsletter, social links, status, language, quote and contact blocks.",

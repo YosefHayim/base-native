@@ -271,11 +271,7 @@ function ContentRelated({ content }: CopyProps) {
 function ContentActions({ content }: CopyProps) {
   return (
     <View style={looks.actions}>
-      <Button
-        entrance="none"
-        label={content.primaryActionLabel}
-        size="small"
-      />
+      <Button entrance="none" label={content.primaryActionLabel} size="small" />
 
       <Button
         entrance="none"

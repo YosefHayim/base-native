@@ -5,7 +5,7 @@ import Svg, { Circle, Path, Rect } from 'react-native-svg'
 import { Button, type ButtonVariant } from './button'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from './tabs'
-import { TextField, type FieldKind } from './text-field'
+import { type FieldKind, TextField } from './text-field'
 import { Textarea } from './textarea'
 import { theme } from './theme'
 
@@ -288,7 +288,11 @@ function ContactImagePanel({ label }: { label: string }): ReactElement {
   )
 }
 
-function SectionHeading({ align, copy, tone }: SectionHeadingProps): ReactElement {
+function SectionHeading({
+  align,
+  copy,
+  tone,
+}: SectionHeadingProps): ReactElement {
   const alignLook = pickAlignLook(align)
   const textLook = pickTextLook(tone)
   const mutedLook = pickMutedLook(tone)
@@ -304,7 +308,10 @@ function SectionHeading({ align, copy, tone }: SectionHeadingProps): ReactElemen
   )
 }
 
-function ConfirmationLine({ line, tone }: ConfirmationProps): ReactElement | null {
+function ConfirmationLine({
+  line,
+  tone,
+}: ConfirmationProps): ReactElement | null {
   const isLineMissing = line == null
 
   if (isLineMissing) {
@@ -343,11 +350,11 @@ function ContactField({
 }
 
 function ContactForm({ copy, tone }: CopyToneProps): ReactElement {
-  const [typedFields, setTypedFields] = useState<Readonly<Record<string, string>>>(
-    function startFields() {
-      return {}
-    },
-  )
+  const [typedFields, setTypedFields] = useState<
+    Readonly<Record<string, string>>
+  >(function startFields() {
+    return {}
+  })
   const [typedMessage, setTypedMessage] = useState('')
   const [confirmation, setConfirmation] = useState<string | null>(null)
 
@@ -482,7 +489,9 @@ function ContactDetails({ copy, tone }: CopyToneProps): ReactElement {
 
         <View style={looks.detailCopy}>
           <Text style={[looks.detailTitle, textLook]}>{copy.officeTitle}</Text>
-          <Text style={[looks.detailDetail, mutedLook]}>{copy.officeDetail}</Text>
+          <Text style={[looks.detailDetail, mutedLook]}>
+            {copy.officeDetail}
+          </Text>
         </View>
       </View>
 
@@ -491,7 +500,9 @@ function ContactDetails({ copy, tone }: CopyToneProps): ReactElement {
 
         <View style={looks.detailCopy}>
           <Text style={[looks.detailTitle, textLook]}>{copy.hoursTitle}</Text>
-          <Text style={[looks.detailDetail, mutedLook]}>{copy.hoursDetail}</Text>
+          <Text style={[looks.detailDetail, mutedLook]}>
+            {copy.hoursDetail}
+          </Text>
         </View>
       </View>
     </View>
@@ -563,7 +574,11 @@ function showContactBody({ copy, layout, map, tone }: BodyProps): ReactElement {
           </View>
 
           <View style={looks.column}>
-            <ContactMap caption={copy.mapCaption} kind={map} label={copy.mapLabel} />
+            <ContactMap
+              caption={copy.mapCaption}
+              kind={map}
+              label={copy.mapLabel}
+            />
           </View>
         </View>
       )
@@ -588,7 +603,11 @@ function showContactBody({ copy, layout, map, tone }: BodyProps): ReactElement {
       return (
         <View style={looks.twoColumn}>
           <View style={looks.column}>
-            <ContactMap caption={copy.mapCaption} kind={map} label={copy.mapLabel} />
+            <ContactMap
+              caption={copy.mapCaption}
+              kind={map}
+              label={copy.mapLabel}
+            />
           </View>
 
           <View style={looks.column}>
@@ -629,7 +648,11 @@ function showContactBody({ copy, layout, map, tone }: BodyProps): ReactElement {
           </View>
 
           <View style={looks.column}>
-            <ContactMap caption={copy.mapCaption} kind={map} label={copy.mapLabel} />
+            <ContactMap
+              caption={copy.mapCaption}
+              kind={map}
+              label={copy.mapLabel}
+            />
           </View>
         </View>
       )
@@ -640,7 +663,11 @@ function showContactBody({ copy, layout, map, tone }: BodyProps): ReactElement {
     case 'centeredMap':
       return (
         <View style={looks.stackCenter}>
-          <ContactMap caption={copy.mapCaption} kind={map} label={copy.mapLabel} />
+          <ContactMap
+            caption={copy.mapCaption}
+            kind={map}
+            label={copy.mapLabel}
+          />
           <ContactDetails copy={copy} tone={innerTone} />
         </View>
       )
@@ -652,7 +679,11 @@ function showContactBody({ copy, layout, map, tone }: BodyProps): ReactElement {
       return (
         <View style={looks.twoColumn}>
           <View style={looks.column}>
-            <ContactMap caption={copy.mapCaption} kind={map} label={copy.mapLabel} />
+            <ContactMap
+              caption={copy.mapCaption}
+              kind={map}
+              label={copy.mapLabel}
+            />
           </View>
 
           <View style={looks.column}>
@@ -681,6 +712,63 @@ export function MarketingContactSection({
       </View>
     </Entrance>
   )
+}
+
+const HEADING_MAX_WIDTH = 640
+const SUPPORTING_LINE_HEIGHT = 24
+const MUTED_OPACITY = 0.8
+const COPY_FLEX = 1
+const CAPTION_GAP = 6
+const ICON_PLATE_SIZE = 40
+const ICON_ITEM_MIN_WIDTH = 160
+const IMAGE_MIN_HEIGHT = 220
+const IMAGE_BAND_HEIGHT = 64
+const IMAGE_TILE_HEIGHT = 48
+const IMAGE_SMALL_TILE_HEIGHT = 28
+const COLUMN_MIN_WIDTH = 280
+const GLYPH_SIZE = 20
+const GLYPH_STROKE_WIDTH = 1.7
+const GLYPH_VIEW_BOX = '0 0 24 24'
+const MAP_WIDTH = 320
+const MAP_HEIGHT = 180
+const MAP_VIEW_BOX = '0 0 320 180'
+const ROAD_WIDTH = 6
+const NODE_RADIUS = 3
+const PIN_CENTER_X = 160
+const PIN_CENTER_Y = 54
+const PIN_DOT_RADIUS = 3
+const MAP_PIN_PATH =
+  'M160 24c-8 0-14 6-14 14 0 11 14 28 14 28s14-17 14-28c0-8-6-14-14-14Z'
+
+const MAP_ROADS: Readonly<Record<MarketingContactMap, readonly string[]>> = {
+  grid: ['M0 60H320', 'M0 120H320', 'M80 0V180', 'M160 0V180', 'M240 0V180'],
+  street: [
+    'M0 36H320',
+    'M0 108H320',
+    'M0 162H320',
+    'M72 0V180',
+    'M232 0V180',
+    'M-20 150L190 -20',
+  ],
+  vector: [
+    'M0 130C70 70 120 150 190 80S280 40 320 70',
+    'M0 40C60 90 140 20 210 110S280 150 320 120',
+    'M50 180C90 120 170 160 230 90',
+  ],
+}
+
+const MAP_NODES: Readonly<Record<MarketingContactMap, readonly MapNode[]>> = {
+  grid: [],
+  street: [
+    { x: 40, y: 78 },
+    { x: 264, y: 138 },
+  ],
+  vector: [
+    { x: 48, y: 128 },
+    { x: 108, y: 62 },
+    { x: 244, y: 88 },
+    { x: 288, y: 132 },
+  ],
 }
 
 const looks = StyleSheet.create({
@@ -1086,7 +1174,10 @@ function pickInnerTone(tone: MarketingContactTone): MarketingContactTone {
   return tone
 }
 
-function readTabMap(index: number, fallback: MarketingContactMap): MarketingContactMap {
+function readTabMap(
+  index: number,
+  fallback: MarketingContactMap,
+): MarketingContactMap {
   const isSecondTab = index == 1
 
   if (isSecondTab) {
@@ -1094,61 +1185,4 @@ function readTabMap(index: number, fallback: MarketingContactMap): MarketingCont
   }
 
   return fallback
-}
-
-const HEADING_MAX_WIDTH = 640
-const SUPPORTING_LINE_HEIGHT = 24
-const MUTED_OPACITY = 0.8
-const COPY_FLEX = 1
-const CAPTION_GAP = 6
-const ICON_PLATE_SIZE = 40
-const ICON_ITEM_MIN_WIDTH = 160
-const IMAGE_MIN_HEIGHT = 220
-const IMAGE_BAND_HEIGHT = 64
-const IMAGE_TILE_HEIGHT = 48
-const IMAGE_SMALL_TILE_HEIGHT = 28
-const COLUMN_MIN_WIDTH = 280
-const GLYPH_SIZE = 20
-const GLYPH_STROKE_WIDTH = 1.7
-const GLYPH_VIEW_BOX = '0 0 24 24'
-const MAP_WIDTH = 320
-const MAP_HEIGHT = 180
-const MAP_VIEW_BOX = '0 0 320 180'
-const ROAD_WIDTH = 6
-const NODE_RADIUS = 3
-const PIN_CENTER_X = 160
-const PIN_CENTER_Y = 54
-const PIN_DOT_RADIUS = 3
-const MAP_PIN_PATH =
-  'M160 24c-8 0-14 6-14 14 0 11 14 28 14 28s14-17 14-28c0-8-6-14-14-14Z'
-
-const MAP_ROADS: Readonly<Record<MarketingContactMap, readonly string[]>> = {
-  grid: ['M0 60H320', 'M0 120H320', 'M80 0V180', 'M160 0V180', 'M240 0V180'],
-  street: [
-    'M0 36H320',
-    'M0 108H320',
-    'M0 162H320',
-    'M72 0V180',
-    'M232 0V180',
-    'M-20 150L190 -20',
-  ],
-  vector: [
-    'M0 130C70 70 120 150 190 80S280 40 320 70',
-    'M0 40C60 90 140 20 210 110S280 150 320 120',
-    'M50 180C90 120 170 160 230 90',
-  ],
-}
-
-const MAP_NODES: Readonly<Record<MarketingContactMap, readonly MapNode[]>> = {
-  grid: [],
-  street: [
-    { x: 40, y: 78 },
-    { x: 264, y: 138 },
-  ],
-  vector: [
-    { x: 48, y: 128 },
-    { x: 108, y: 62 },
-    { x: 244, y: 88 },
-    { x: 288, y: 132 },
-  ],
 }

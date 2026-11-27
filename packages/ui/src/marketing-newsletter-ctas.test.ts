@@ -95,10 +95,7 @@ function readsCardArrangementsAndBrands() {
     verticalBrand.card,
   ]).toEqual(['horizontal', 'vertical', 'horizontal', 'vertical'])
   expect([horizontal.isBrand, vertical.isBrand]).toEqual([false, false])
-  expect([horizontalBrand.isBrand, verticalBrand.isBrand]).toEqual([
-    true,
-    true,
-  ])
+  expect([horizontalBrand.isBrand, verticalBrand.isBrand]).toEqual([true, true])
 }
 
 function readsSimpleAlignmentsAndBrands() {

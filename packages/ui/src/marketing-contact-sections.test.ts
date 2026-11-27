@@ -39,10 +39,7 @@ function returnsFalseWhenARequiredFieldIsBlank() {
 }
 
 function ignoresWhitespaceOnlyValues() {
-  const draft = makeDraft(
-    { email: '   ', name: 'Jane' },
-    'Please call me',
-  )
+  const draft = makeDraft({ email: '   ', name: 'Jane' }, 'Please call me')
 
   const isComplete = isContactDraftComplete(draft, REQUIRED_IDS)
 
@@ -72,12 +69,24 @@ function returnsTrueWhenEveryRequiredValueHasText() {
 }
 
 function describeIsContactDraftComplete() {
-  test('returns false when every value is missing', returnsFalseWhenEveryValueIsMissing)
-  test('returns false when the message is missing', returnsFalseWhenMessageIsMissing)
-  test('returns false when a required field is blank', returnsFalseWhenARequiredFieldIsBlank)
+  test(
+    'returns false when every value is missing',
+    returnsFalseWhenEveryValueIsMissing,
+  )
+  test(
+    'returns false when the message is missing',
+    returnsFalseWhenMessageIsMissing,
+  )
+  test(
+    'returns false when a required field is blank',
+    returnsFalseWhenARequiredFieldIsBlank,
+  )
   test('ignores whitespace only values', ignoresWhitespaceOnlyValues)
   test('ignores fields that are not required', ignoresFieldsThatAreNotRequired)
-  test('returns true when every required value has text', returnsTrueWhenEveryRequiredValueHasText)
+  test(
+    'returns true when every required value has text',
+    returnsTrueWhenEveryRequiredValueHasText,
+  )
 }
 
 describe('isContactDraftComplete', describeIsContactDraftComplete)

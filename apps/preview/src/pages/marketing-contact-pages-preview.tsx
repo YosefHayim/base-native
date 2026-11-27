@@ -1,6 +1,6 @@
 import {
-  ContactScreen,
   type ContactPage,
+  ContactScreen,
   type ContactWords,
 } from 'base-native/marketing-contact-pages'
 

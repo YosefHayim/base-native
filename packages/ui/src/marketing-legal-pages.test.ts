@@ -1,10 +1,10 @@
 import { describe, expect, test } from 'vitest'
 
 import {
+  type LegalSection,
   listLegalSectionIds,
   pickLegalLayout,
   readCurrentLegalSectionId,
-  type LegalSection,
 } from './marketing-legal-pages'
 
 const SECTIONS: readonly LegalSection[] = [

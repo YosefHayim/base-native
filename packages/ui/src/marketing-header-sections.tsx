@@ -4,6 +4,7 @@ import {
   type StyleProp,
   StyleSheet,
   Text,
+  type TextStyle,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -699,7 +700,7 @@ function pickSymbolLook(tone: MarketingHeaderTone): ViewStyle {
   return looks.defaultSymbol
 }
 
-function pickWordmarkLook(tone: MarketingHeaderTone): ViewStyle {
+function pickWordmarkLook(tone: MarketingHeaderTone): TextStyle {
   const isBrand = tone == 'brand'
 
   if (isBrand) {
@@ -709,7 +710,7 @@ function pickWordmarkLook(tone: MarketingHeaderTone): ViewStyle {
   return looks.defaultWordmark
 }
 
-function pickLinkLabelLook(tone: MarketingHeaderTone): ViewStyle {
+function pickLinkLabelLook(tone: MarketingHeaderTone): TextStyle {
   const isBrand = tone == 'brand'
 
   if (isBrand) {
@@ -743,7 +744,7 @@ function pickChipFaceLook(
 function pickChipLabelLook(
   isPrimary: boolean,
   tone: MarketingHeaderTone,
-): ViewStyle {
+): TextStyle {
   const isBrand = tone == 'brand'
 
   if (isPrimary && isBrand) {
@@ -781,7 +782,7 @@ function pickTabFaceLook(
 function pickTabLabelLook(
   isSelected: boolean,
   tone: MarketingHeaderTone,
-): ViewStyle {
+): TextStyle {
   const isBrand = tone == 'brand'
 
   if (isSelected && isBrand) {

@@ -20,7 +20,11 @@
     "channels": [
       { "id": "email", "label": "Email", "detail": "hello@example.com" },
       { "id": "phone", "label": "Phone", "detail": "+1 (555) 010-2030" },
-      { "id": "studio", "label": "Studio", "detail": "21 King Street, San Francisco" },
+      {
+        "id": "studio",
+        "label": "Studio",
+        "detail": "21 King Street, San Francisco"
+      },
       { "id": "hours", "label": "Hours", "detail": "Monday to Friday, 9 to 5" }
     ],
     "linksTitle": "Direct lines",

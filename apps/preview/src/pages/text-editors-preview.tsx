@@ -1,6 +1,6 @@
 import {
-  TextEditor,
   type EditorLabels,
+  TextEditor,
   TextEditorSurface,
   TextEditorToolbar,
   TextEditorTooltip,

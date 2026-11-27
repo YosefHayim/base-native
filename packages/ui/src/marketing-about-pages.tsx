@@ -255,7 +255,9 @@ export function AboutHero({ hero, tone, words }: AboutHeroProps) {
       </View>
 
       <View style={[looks.heroPlate, tones.surface, looks.outlinedPlate]}>
-        <Text style={[looks.plateCaption, tones.body]}>{words.plateCaption}</Text>
+        <Text style={[looks.plateCaption, tones.body]}>
+          {words.plateCaption}
+        </Text>
       </View>
     </View>
   )

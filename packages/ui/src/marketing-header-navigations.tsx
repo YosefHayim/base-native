@@ -1,11 +1,5 @@
 import { useState } from 'react'
-import {
-  Pressable,
-  StyleSheet,
-  Text,
-  View,
-  type ViewStyle,
-} from 'react-native'
+import { Pressable, StyleSheet, Text, View, type ViewStyle } from 'react-native'
 
 import { Button } from './button'
 import { Entrance, type EntrancePreset } from './entrance'
@@ -217,11 +211,7 @@ export function MarketingHeaderNavigation(
               size="small"
               variant="outline"
             />
-            <Button
-              entrance="none"
-              label={props.primaryAction}
-              size="small"
-            />
+            <Button entrance="none" label={props.primaryAction} size="small" />
           </View>
         </View>
 

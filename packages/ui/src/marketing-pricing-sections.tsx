@@ -98,24 +98,43 @@ interface PricingFields {
 }
 
 interface StatementSection extends PricingFields {
-  variant: 'simpleIcon' | 'callout' | 'offsetIcon' | 'abstractAngles' | 'accentLine'
+  variant:
+    | 'simpleIcon'
+    | 'callout'
+    | 'offsetIcon'
+    | 'abstractAngles'
+    | 'accentLine'
   actionLabel: string
   iconLabel: string
   priceLine: string
   checkItems: readonly string[]
 }
 
-interface DualSection extends PricingFields {
-  variant: 'dualCheck' | 'dualActions'
+interface DualCheckSection extends PricingFields {
+  variant: 'dualCheck'
   checkGroups: readonly PricingCheckGroup[]
   actions: readonly PricingAction[]
 }
 
+interface DualActionsSection extends PricingFields {
+  variant: 'dualActions'
+  actions: readonly PricingAction[]
+}
+
+type DualSection = DualCheckSection | DualActionsSection
+
 interface BannerSection extends PricingFields {
-  variant: 'banner' | 'badges'
+  variant: 'banner'
   plans: readonly PricingPlan[]
   bannerLabel: string
 }
+
+interface BadgesSection extends PricingFields {
+  variant: 'badges'
+  plans: readonly PricingPlan[]
+}
+
+type BannerLikeSection = BannerSection | BadgesSection
 
 interface CardsSection extends PricingFields {
   variant:
@@ -144,7 +163,7 @@ interface ComparisonSection extends PricingFields {
 export type MarketingPricingSectionsProps =
   | StatementSection
   | DualSection
-  | BannerSection
+  | BannerLikeSection
   | CardsSection
   | ComparisonSection
 
@@ -174,13 +193,9 @@ interface HeadingConfig {
 }
 
 function showHeading(config: HeadingConfig) {
-  const columnLook = config.isCentered
-    ? looks.centeredColumn
-    : looks.heading
+  const columnLook = config.isCentered ? looks.centeredColumn : looks.heading
 
-  const titleLook = config.isCentered
-    ? looks.centeredTitle
-    : looks.title
+  const titleLook = config.isCentered ? looks.centeredTitle : looks.title
 
   const supportingLook = config.isCentered
     ? looks.centeredSupporting
@@ -368,9 +383,7 @@ function showDual(section: DualSection) {
           return showCheckGroup(group)
         })}
       </View>
-      <View style={looks.actions}>
-        {section.actions.map(showActionButton)}
-      </View>
+      <View style={looks.actions}>{section.actions.map(showActionButton)}</View>
     </View>
   )
 }
@@ -405,10 +418,7 @@ function showBadge(badge: string | undefined) {
   )
 }
 
-function showBanner(
-  section: BannerSection,
-  state: PricingState,
-) {
+function showBanner(section: BannerLikeSection, state: PricingState) {
   if (section.variant == 'badges') {
     return (
       <View>
@@ -490,9 +500,15 @@ function showTermToggle(
             onPress={function chooseTerm() {
               onChooseTerm(termOption.id)
             }}
-            style={isSelected ? [looks.termPlate, looks.termPlateSelected] : looks.termPlate}
+            style={
+              isSelected
+                ? [looks.termPlate, looks.termPlateSelected]
+                : looks.termPlate
+            }
           >
-            <Text style={isSelected ? looks.selectedTermLabel : looks.termLabel}>
+            <Text
+              style={isSelected ? looks.selectedTermLabel : looks.termLabel}
+            >
               {termOption.label}
             </Text>
           </Pressable>
@@ -504,14 +520,16 @@ function showTermToggle(
 
 function showPlanCard(config: PlanCardConfig) {
   const plateLook = pickCardPlate(config.arrangement)
-  const features = config.plan.features.map(function showFeature(feature, index) {
-    return (
-      <View key={feature + index.toString()} style={looks.checkRow}>
-        <CheckMark />
-        <Text style={looks.checkLabel}>{feature}</Text>
-      </View>
-    )
-  })
+  const features = config.plan.features.map(
+    function showFeature(feature, index) {
+      return (
+        <View key={feature + index.toString()} style={looks.checkRow}>
+          <CheckMark />
+          <Text style={looks.checkLabel}>{feature}</Text>
+        </View>
+      )
+    },
+  )
 
   return (
     <View
@@ -555,11 +573,12 @@ function showPlanCard(config: PlanCardConfig) {
 
 function showCardSection(section: CardsSection, state: PricingState) {
   const arrangement = pickCardArrangement(section.variant)
-  const activeTerm = section.terms == null
-    ? null
-    : section.terms.find(function findTerm(term) {
-        return term.id == state.term
-      }) ?? null
+  const activeTerm =
+    section.terms == null
+      ? null
+      : (section.terms.find(function findTerm(term) {
+          return term.id == state.term
+        }) ?? null)
   const cycleNote = activeTerm == null ? null : activeTerm.note
   const isPaywall = arrangement == 'paywall'
 
@@ -576,11 +595,14 @@ function showCardSection(section: CardsSection, state: PricingState) {
 
   const secondaryLabel = section.secondaryLabel
 
-  const secondary = secondaryLabel == null ? null : showOptionalButton({
-    label: secondaryLabel,
-    onPress: section.onSecondaryAction ?? null,
-    variant: 'link',
-  })
+  const secondary =
+    secondaryLabel == null
+      ? null
+      : showOptionalButton({
+          label: secondaryLabel,
+          onPress: section.onSecondaryAction ?? null,
+          variant: 'link',
+        })
 
   return (
     <View>
@@ -591,16 +613,15 @@ function showCardSection(section: CardsSection, state: PricingState) {
         title: section.title,
       })}
       {showTermToggle(section.terms, state.term, state.onChooseTerm)}
-      <View style={isPaywall ? looks.paywallColumn : looks.planRow}>{cards}</View>
+      <View style={isPaywall ? looks.paywallColumn : looks.planRow}>
+        {cards}
+      </View>
       {secondary}
     </View>
   )
 }
 
-function showComparison(
-  section: ComparisonSection,
-  state: PricingState,
-) {
+function showComparison(section: ComparisonSection, state: PricingState) {
   const featuredIndex = section.plans.findIndex(function findFeatured(plan) {
     return plan.isFeatured == true
   })
@@ -618,9 +639,10 @@ function showComparison(
 
   const rows = section.rows.map(function showRow(row) {
     const values = row.values.map(function showValue(value, index) {
-      const textLook = index == featuredIndex
-        ? [looks.tableValue, looks.tableValueEmphasis]
-        : looks.tableValue
+      const textLook =
+        index == featuredIndex
+          ? [looks.tableValue, looks.tableValueEmphasis]
+          : looks.tableValue
 
       return (
         <Text key={row.id + index.toString()} style={textLook}>
@@ -678,7 +700,9 @@ function showComparison(
 export function MarketingPricingSections(
   section: MarketingPricingSectionsProps,
 ) {
-  const [term, setTerm] = useState<PricingTermId>(section.defaultTerm ?? 'monthly')
+  const [term, setTerm] = useState<PricingTermId>(
+    section.defaultTerm ?? 'monthly',
+  )
   const [selectedPlanId, setSelectedPlanId] = useState<string | null>(null)
 
   function handleSelectPlan(planId: string) {
@@ -1129,7 +1153,9 @@ function pickCardPlate(arrangement: CardArrangement): StyleProp<ViewStyle> {
   }
 }
 
-function pickCardArrangement(variant: CardsSection['variant']): CardArrangement {
+function pickCardArrangement(
+  variant: CardsSection['variant'],
+): CardArrangement {
   switch (variant) {
     case 'primaryCards01':
       return 'bordered'

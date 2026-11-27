@@ -466,6 +466,9 @@ function pickCatalogueSample(href: CatalogueHref): ReactNode {
 
     case '/components/color-picker':
       return <ColorPickerSample />
+
+    default:
+      return null
   }
 }
 

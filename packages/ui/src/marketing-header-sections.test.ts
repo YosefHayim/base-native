@@ -46,8 +46,14 @@ function spacesContentsForSpaceBetweenAlignment() {
 }
 
 function describeReadAlignmentJustify() {
-  test('centers contents for center alignment', centersContentsForCenterAlignment)
-  test('starts contents at the left for left alignment', startsContentsAtTheLeftForLeftAlignment)
+  test(
+    'centers contents for center alignment',
+    centersContentsForCenterAlignment,
+  )
+  test(
+    'starts contents at the left for left alignment',
+    startsContentsAtTheLeftForLeftAlignment,
+  )
   test(
     'spaces contents for space-between alignment',
     spacesContentsForSpaceBetweenAlignment,
@@ -74,13 +80,7 @@ function dropsSuppliedContentForTheNoneVariant() {
 }
 
 function keepsActionsForTheButtonsVariant() {
-  const content = readHeaderContent(
-    'buttons',
-    sampleActions,
-    [],
-    null,
-    null,
-  )
+  const content = readHeaderContent('buttons', sampleActions, [], null, null)
 
   expect(content.actions).toEqual(sampleActions)
   expect(content.tabs).toEqual([])
@@ -140,14 +140,23 @@ function rejectsTheEmailVariantWithoutEmail() {
 }
 
 function describeReadHeaderContent() {
-  test('drops supplied content for the none variant', dropsSuppliedContentForTheNoneVariant)
-  test('keeps actions for the buttons variant', keepsActionsForTheButtonsVariant)
+  test(
+    'drops supplied content for the none variant',
+    dropsSuppliedContentForTheNoneVariant,
+  )
+  test(
+    'keeps actions for the buttons variant',
+    keepsActionsForTheButtonsVariant,
+  )
   test(
     'rejects the buttons variant without actions',
     rejectsTheButtonsVariantWithoutActions,
   )
   test('keeps tabs for the tabs variant', keepsTabsForTheTabsVariant)
-  test('rejects the tabs variant without tabs', rejectsTheTabsVariantWithoutTabs)
+  test(
+    'rejects the tabs variant without tabs',
+    rejectsTheTabsVariantWithoutTabs,
+  )
   test('keeps search for the search variant', keepsSearchForTheSearchVariant)
   test(
     'rejects the search variant without search',
@@ -206,7 +215,10 @@ function describeReadCurrentLinkId() {
     'falls back to the first link when the passed id is unknown',
     fallsBackToTheFirstLinkWhenThePassedIdIsUnknown,
   )
-  test('uses the first link when no id is passed', usesTheFirstLinkWhenNoIdIsPassed)
+  test(
+    'uses the first link when no id is passed',
+    usesTheFirstLinkWhenNoIdIsPassed,
+  )
   test(
     'returns no current link for an empty link list',
     returnsNoCurrentLinkForAnEmptyLinkList,

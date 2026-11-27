@@ -1,10 +1,10 @@
 import {
-  MarketingContactSection,
   type MarketingContactAlign,
   type MarketingContactCopy,
   type MarketingContactGlyph,
   type MarketingContactLayout,
   type MarketingContactMap,
+  MarketingContactSection,
   type MarketingContactTone,
 } from 'base-native/marketing-contact-sections'
 import type { FieldKind } from 'base-native/text-field'
@@ -298,7 +298,12 @@ const SAMPLES: readonly ContactSample[] = copy.samples.map(function keepSample(
 
 function showSample(sample: ContactSample) {
   return (
-    <SampleCase api={sample.api} key={sample.name} name={sample.name} span="full">
+    <SampleCase
+      api={sample.api}
+      key={sample.name}
+      name={sample.name}
+      span="full"
+    >
       <MarketingContactSection
         align={sample.align}
         copy={sample.copy}

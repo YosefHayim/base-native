@@ -308,9 +308,9 @@ export function Illustration({
 }: IllustrationProps) {
   const design = readIllustrationDesign(size)
   const frameLook = pickFrameLook(size)
-  const icon =
-    children ??
+  const icon = children ?? (
     <IllustrationIcon size={size} state={state} subject={subject} />
+  )
   const art = (
     <IllustrationArt design={design} size={size} state={state}>
       {icon}

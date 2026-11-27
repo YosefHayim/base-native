@@ -1,4 +1,4 @@
-import { type ReactElement } from 'react'
+import type { ReactElement } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 
 import { Avatar, AvatarFallback } from './avatar'
@@ -160,13 +160,17 @@ function Attribution({ align, entry, tone }: AttributionProps) {
 
 function SectionHeading({ align, copy, tone }: HeadingProps) {
   const ink = pickToneLooks(tone)
-  const alignLook = align === 'center' ? looks.headingCenter : looks.headingStart
+  const alignLook =
+    align === 'center' ? looks.headingCenter : looks.headingStart
   const titleLook = align === 'center' ? looks.titleCenter : looks.titleStart
 
   return (
     <View style={[looks.heading, alignLook]}>
       <Text style={[looks.eyebrow, ink.muted]}>{copy.eyebrow}</Text>
-      <Text accessibilityRole="header" style={[looks.title, titleLook, ink.text]}>
+      <Text
+        accessibilityRole="header"
+        style={[looks.title, titleLook, ink.text]}
+      >
         {copy.headline}
       </Text>
       <Text style={[looks.supporting, ink.muted]}>{copy.supporting}</Text>
@@ -231,7 +235,8 @@ function ProgressDots() {
 
 function QuoteFeature({ align, copy, entry, tone }: QuoteFeatureProps) {
   const ink = pickToneLooks(tone)
-  const alignLook = align === 'center' ? looks.featureCenter : looks.featureStart
+  const alignLook =
+    align === 'center' ? looks.featureCenter : looks.featureStart
   const quoteLook = align === 'center' ? looks.quoteCenter : looks.quoteStart
 
   return (
@@ -241,7 +246,9 @@ function QuoteFeature({ align, copy, entry, tone }: QuoteFeatureProps) {
         <Text style={[looks.ratingLabel, ink.muted]}>{copy.ratingLabel}</Text>
       </View>
 
-      <Text style={[looks.featureQuote, quoteLook, ink.text]}>{entry.quote}</Text>
+      <Text style={[looks.featureQuote, quoteLook, ink.text]}>
+        {entry.quote}
+      </Text>
 
       <Attribution align={align} entry={entry} tone={tone} />
     </View>
@@ -492,7 +499,12 @@ function showLayout({
       return (
         <View style={looks.centeredStack}>
           <SectionHeading align="center" copy={copy} tone={tone} />
-          <TestimonialCard copy={copy} entry={lead} shape="outlined" tone={tone} />
+          <TestimonialCard
+            copy={copy}
+            entry={lead}
+            shape="outlined"
+            tone={tone}
+          />
         </View>
       )
 
@@ -610,7 +622,12 @@ function showLayout({
       return (
         <View style={looks.stack}>
           <SectionHeading align="center" copy={copy} tone={tone} />
-          <TestimonialCard copy={copy} entry={lead} shape="outlined" tone={tone} />
+          <TestimonialCard
+            copy={copy}
+            entry={lead}
+            shape="outlined"
+            tone={tone}
+          />
           <LogoPlate label={copy.logoLabel} tone={tone} />
         </View>
       )
@@ -698,7 +715,15 @@ export function MarketingTestimonials({
 
   const second = chosen[1] ?? lead
   const third = chosen[2] ?? lead
-  const layout = showLayout({ chosen, copy, lead, second, third, tone, variant })
+  const layout = showLayout({
+    chosen,
+    copy,
+    lead,
+    second,
+    third,
+    tone,
+    variant,
+  })
 
   return (
     <Entrance preset={entrance} style={pickSectionLook(tone)}>

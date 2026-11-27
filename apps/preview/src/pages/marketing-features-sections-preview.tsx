@@ -1,6 +1,6 @@
 import {
-  MarketingFeaturesSection,
   type FeatureDesign,
+  MarketingFeaturesSection,
 } from 'base-native/marketing-features-sections'
 
 import copy from '@/copy/marketing-features-sections.json'

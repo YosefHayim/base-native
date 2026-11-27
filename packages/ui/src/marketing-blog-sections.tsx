@@ -1,10 +1,10 @@
 import { type ReactElement, useState } from 'react'
 import {
-  type TextStyle,
-  type ViewStyle,
   StyleSheet,
   Text,
+  type TextStyle,
   View,
+  type ViewStyle,
 } from 'react-native'
 
 import { Button, type ButtonVariant } from './button'
@@ -196,9 +196,7 @@ function SectionHeading({
       : pickTextLook(tone, 'title')
 
   return (
-    <View
-      style={align == 'center' ? looks.headingCenter : looks.headingStart}
-    >
+    <View style={align == 'center' ? looks.headingCenter : looks.headingStart}>
       <Text style={pickTextLook(tone, 'caption')}>{kicker}</Text>
       <Text style={headingLook}>{copy.heading}</Text>
       <Text style={pickTextLook(tone, 'body')}>{copy.supporting}</Text>
@@ -286,8 +284,8 @@ function PostTile({
       <CoverPlate
         label={post.coverLabel}
         shape={shape}
-        tag={coverTag}
         tone={tone}
+        {...(coverTag == null ? {} : { tag: coverTag })}
       />
 
       <View style={[looks.tileBody, pickBodyAlign(align)]}>
@@ -816,11 +814,7 @@ function showAlternative01(
             style={isFlipped ? looks.rowReverse : looks.rowForward}
           >
             <View style={looks.featureCover}>
-              <CoverPlate
-                label={post.coverLabel}
-                shape="compact"
-                tone={tone}
-              />
+              <CoverPlate label={post.coverLabel} shape="compact" tone={tone} />
             </View>
 
             <View style={looks.grow}>

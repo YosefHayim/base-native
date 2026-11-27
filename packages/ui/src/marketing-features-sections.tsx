@@ -277,19 +277,15 @@ function FeatureImagePanel({ label, tone }: ImagePanelProps) {
 function FeatureMockup({ isWide, label, rows, tone }: MockupProps) {
   const frameLook = pickMockupFrame(tone)
   const labelLook = pickMockupLabelLook(tone)
-  const rowViews = Array.from(
-    { length: rows },
-    function makeRow(_unused, index) {
-      const isAccent = index == 0
-
-      return (
-        <View
-          key={index}
-          style={[looks.mockupRow, isAccent && looks.mockupRowAccent]}
-        />
-      )
-    },
-  )
+  const rowData = MOCKUP_ROWS.slice(0, rows)
+  const rowViews = rowData.map(function showRow(row) {
+    return (
+      <View
+        key={row.id}
+        style={[looks.mockupRow, row.isAccent && looks.mockupRowAccent]}
+      />
+    )
+  })
 
   return (
     <View style={[looks.mockup, isWide && looks.mockupWide, frameLook]}>
@@ -419,9 +415,7 @@ function FeatureActions({
   )
 }
 
-export function MarketingFeaturesSection(
-  props: MarketingFeaturesSectionProps,
-) {
+export function MarketingFeaturesSection(props: MarketingFeaturesSectionProps) {
   const arrangement = readFeatureArrangement(props.design)
   const body = showSectionBody(props, arrangement)
   const rootLook = pickRootLook(arrangement.tone)
@@ -1464,6 +1458,14 @@ const GLYPH_PATHS = [
   'M4 12h6l2-6 2 12 2-6h4',
   'M5 5h14v14H5zM9 9h6v6H9z',
   'M12 3 21 12 12 21 3 12z',
+] as const
+
+const MOCKUP_ROWS = [
+  { id: 'top', isAccent: true },
+  { id: 'body', isAccent: false },
+  { id: 'detail', isAccent: false },
+  { id: 'support', isAccent: false },
+  { id: 'footer', isAccent: false },
 ] as const
 
 const FILL_NONE = 'none'

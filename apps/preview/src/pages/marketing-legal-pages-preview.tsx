@@ -1,4 +1,4 @@
-import { LegalScreen, type LegalPage } from 'base-native/marketing-legal-pages'
+import { type LegalPage, LegalScreen } from 'base-native/marketing-legal-pages'
 import copy from '@/copy/marketing-legal-pages.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 

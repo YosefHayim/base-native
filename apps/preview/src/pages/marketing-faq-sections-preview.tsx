@@ -248,7 +248,5 @@ function showFaqGroup(group: FaqSampleGroup) {
 }
 
 export function MarketingFaqSectionsPreview() {
-  return (
-    <SampleBoard>{FAQ_SAMPLE_GROUPS.map(showFaqGroup)}</SampleBoard>
-  )
+  return <SampleBoard>{FAQ_SAMPLE_GROUPS.map(showFaqGroup)}</SampleBoard>
 }

@@ -190,15 +190,27 @@ interface PricingPaywallProps {
 }
 
 function showNavLink(link: PricingLink) {
-  return <Text key={link.id} style={looks.navLink}>{link.label}</Text>
+  return (
+    <Text key={link.id} style={looks.navLink}>
+      {link.label}
+    </Text>
+  )
 }
 
 function showFooterLink(link: PricingLink) {
-  return <Text key={link.id} style={looks.footerLink}>{link.label}</Text>
+  return (
+    <Text key={link.id} style={looks.footerLink}>
+      {link.label}
+    </Text>
+  )
 }
 
 function showCompareHeading(heading: string) {
-  return <Text key={heading} style={looks.compareHeading}>{heading}</Text>
+  return (
+    <Text key={heading} style={looks.compareHeading}>
+      {heading}
+    </Text>
+  )
 }
 
 function PricingNav({ tone, words }: PricingNavProps) {
@@ -960,7 +972,6 @@ const STRONG_WEIGHT = '600' as const
 const BOLD_WEIGHT = '700' as const
 
 const hairline = 1
-const pageGap = 24
 const sectionGap = 28
 const tileGap = 12
 const wideGap = 40

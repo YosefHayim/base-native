@@ -3,8 +3,8 @@ import { Pressable, StyleSheet, Text, View } from 'react-native'
 
 import { Button } from './button'
 import { Entrance, type EntrancePreset } from './entrance'
-import { Textarea } from './textarea'
 import { TextField } from './text-field'
+import { Textarea } from './textarea'
 import { theme } from './theme'
 
 export type ContactPage =

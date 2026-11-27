@@ -5,9 +5,9 @@ import {
   type MarketingHeaderEmail,
   type MarketingHeaderLink,
   type MarketingHeaderSearch,
+  MarketingHeaderSection,
   type MarketingHeaderTab,
   type MarketingHeaderTone,
-  MarketingHeaderSection,
 } from 'base-native/marketing-header-sections'
 import { StyleSheet, View } from 'react-native'
 

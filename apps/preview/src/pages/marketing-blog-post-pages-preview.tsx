@@ -1,6 +1,6 @@
 import {
-  MarketingBlogPost,
   type BlogPostLayout,
+  MarketingBlogPost,
 } from 'base-native/marketing-blog-post-pages'
 
 import copy from '@/copy/marketing-blog-post-pages.json'
@@ -67,7 +67,12 @@ const SAMPLES: readonly BlogPostSample[] = [
 
 function showBlogPostSample(sample: BlogPostSample) {
   return (
-    <SampleCase api={sample.api} key={sample.layout} name={sample.name} span="full">
+    <SampleCase
+      api={sample.api}
+      key={sample.layout}
+      name={sample.name}
+      span="full"
+    >
       <MarketingBlogPost entrance="none" layout={sample.layout} words={copy} />
     </SampleCase>
   )

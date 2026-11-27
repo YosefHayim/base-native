@@ -1,8 +1,8 @@
 import {
-  MarketingHeaderNavigation,
   type MarketingHeaderCard,
   type MarketingHeaderFooter,
   type MarketingHeaderGroup,
+  MarketingHeaderNavigation,
   type MarketingHeaderNavigationProps,
   type MarketingHeaderPost,
   type MarketingHeaderSpotlight,

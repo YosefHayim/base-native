@@ -155,7 +155,9 @@
           {
             "id": "scope",
             "heading": "Scope",
-            "paragraphs": ["We limited the review to views people opened every day."]
+            "paragraphs": [
+              "We limited the review to views people opened every day."
+            ]
           }
         ]
       }
@@ -196,7 +198,9 @@
           {
             "id": "prepare",
             "heading": "Prepare",
-            "paragraphs": ["Gather the notes you want to keep before you invite anyone."]
+            "paragraphs": [
+              "Gather the notes you want to keep before you invite anyone."
+            ]
           }
         ]
       }
@@ -237,7 +241,9 @@
           {
             "id": "highlights",
             "heading": "Highlights",
-            "paragraphs": ["Each change has a short note and a link to its example."]
+            "paragraphs": [
+              "Each change has a short note and a link to its example."
+            ]
           }
         ]
       }
@@ -319,7 +325,9 @@
           {
             "id": "agenda",
             "heading": "Agenda",
-            "paragraphs": ["Read the problem, inspect the work, then decide what to test."]
+            "paragraphs": [
+              "Read the problem, inspect the work, then decide what to test."
+            ]
           }
         ]
       }
@@ -341,10 +349,7 @@
           "We cut the tour from nine steps to four and let the product explain the rest in context.",
           "Completion rose without any new incentive or reminder."
         ],
-        "bullets": [
-          "One idea per step.",
-          "A visible way to skip ahead."
-        ],
+        "bullets": ["One idea per step.", "A visible way to skip ahead."],
         "quoteText": "Less instruction gave people more confidence.",
         "quoteSource": "Noa Bar, support lead",
         "primaryActionLabel": "Read the case study",
@@ -360,7 +365,9 @@
           {
             "id": "change",
             "heading": "The change",
-            "paragraphs": ["Four steps replaced the guided tour and the old welcome email."]
+            "paragraphs": [
+              "Four steps replaced the guided tour and the old welcome email."
+            ]
           }
         ]
       }
@@ -401,7 +408,9 @@
           {
             "id": "habit",
             "heading": "Habit",
-            "paragraphs": ["A regular review matters more than a perfect filing system."]
+            "paragraphs": [
+              "A regular review matters more than a perfect filing system."
+            ]
           }
         ]
       }
@@ -483,7 +492,9 @@
           {
             "id": "toolbar",
             "heading": "Toolbar",
-            "paragraphs": ["Selection brought back only the controls that could change it."]
+            "paragraphs": [
+              "Selection brought back only the controls that could change it."
+            ]
           }
         ]
       }
@@ -524,7 +535,9 @@
           {
             "id": "opening",
             "heading": "Opening",
-            "paragraphs": ["The first sentence should be the answer, not a definition."]
+            "paragraphs": [
+              "The first sentence should be the answer, not a definition."
+            ]
           }
         ]
       }
@@ -565,7 +578,9 @@
           {
             "id": "steps",
             "heading": "Steps",
-            "paragraphs": ["Choose the reset link, open the email and set a new password."]
+            "paragraphs": [
+              "Choose the reset link, open the email and set a new password."
+            ]
           }
         ]
       }
@@ -606,7 +621,9 @@
           {
             "id": "connection",
             "heading": "Connection",
-            "paragraphs": ["Keep the key separate from the name so the panel stays readable."]
+            "paragraphs": [
+              "Keep the key separate from the name so the panel stays readable."
+            ]
           }
         ]
       }
@@ -647,7 +664,9 @@
           {
             "id": "queue",
             "heading": "Queue",
-            "paragraphs": ["Only work waiting for a decision belongs in the queue."]
+            "paragraphs": [
+              "Only work waiting for a decision belongs in the queue."
+            ]
           }
         ]
       }
@@ -688,7 +707,9 @@
           {
             "id": "sidebar",
             "heading": "Sidebar",
-            "paragraphs": ["The first three views stay pinned as the window gets narrower."]
+            "paragraphs": [
+              "The first three views stay pinned as the window gets narrower."
+            ]
           }
         ]
       }
@@ -729,7 +750,9 @@
           {
             "id": "workspace",
             "heading": "Workspace",
-            "paragraphs": ["The name appears in every invitation and saved link."]
+            "paragraphs": [
+              "The name appears in every invitation and saved link."
+            ]
           }
         ]
       }
@@ -770,7 +793,9 @@
           {
             "id": "export",
             "heading": "Export",
-            "paragraphs": ["The file keeps headings, paragraphs and the order you wrote them in."]
+            "paragraphs": [
+              "The file keeps headings, paragraphs and the order you wrote them in."
+            ]
           }
         ]
       }
@@ -811,7 +836,9 @@
           {
             "id": "retention",
             "heading": "Retention",
-            "paragraphs": ["Archiving starts the grace period and keeps the draft readable."]
+            "paragraphs": [
+              "Archiving starts the grace period and keeps the draft readable."
+            ]
           }
         ]
       }
@@ -852,7 +879,9 @@
           {
             "id": "menu",
             "heading": "Menu",
-            "paragraphs": ["The keyboard shortcut opens the same menu as the button."]
+            "paragraphs": [
+              "The keyboard shortcut opens the same menu as the button."
+            ]
           }
         ]
       }
@@ -893,7 +922,9 @@
           {
             "id": "window",
             "heading": "Window",
-            "paragraphs": ["The status page carries updates while work is in progress."]
+            "paragraphs": [
+              "The status page carries updates while work is in progress."
+            ]
           }
         ]
       }

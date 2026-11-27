@@ -1,6 +1,6 @@
 import {
-  MobileAppStoreButton,
   type MobileAppStore,
+  MobileAppStoreButton,
   type MobileAppStoreVariant,
 } from 'base-native/mobile-app-store-buttons'
 import { theme } from 'base-native/theme'
@@ -22,10 +22,7 @@ interface VariantBoard {
   variant: MobileAppStoreVariant
 }
 
-function showStoreCase(
-  storeCase: StoreCase,
-  variant: MobileAppStoreVariant,
-) {
+function showStoreCase(storeCase: StoreCase, variant: MobileAppStoreVariant) {
   return (
     <SampleCase
       api={storeCase.api}

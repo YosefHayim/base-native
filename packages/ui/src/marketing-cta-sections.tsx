@@ -1,4 +1,4 @@
-import { type ReactElement } from 'react'
+import type { ReactElement } from 'react'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
 
 import { Button } from './button'
@@ -111,7 +111,10 @@ interface CtaLogoProps {
 
 function showLogo({ label, isBrand }: CtaLogoProps): ReactElement {
   return (
-    <Text key={label} style={isBrand ? [looks.logo, looks.brandLogo] : looks.logo}>
+    <Text
+      key={label}
+      style={isBrand ? [looks.logo, looks.brandLogo] : looks.logo}
+    >
       {label}
     </Text>
   )
@@ -139,7 +142,11 @@ function showBrandAction(label: string, isPrimary: boolean): ReactElement {
   )
 }
 
-function showActions({ content, isBrand, isCentered }: CtaCopyProps): ReactElement {
+function showActions({
+  content,
+  isBrand,
+  isCentered,
+}: CtaCopyProps): ReactElement {
   const actionsLook = isCentered ? looks.actionsCenter : looks.actions
 
   if (isBrand) {
@@ -153,11 +160,7 @@ function showActions({ content, isBrand, isCentered }: CtaCopyProps): ReactEleme
 
   return (
     <View style={actionsLook}>
-      <Button
-        entrance="none"
-        label={content.primaryLabel}
-        variant="primary"
-      />
+      <Button entrance="none" label={content.primaryLabel} variant="primary" />
       <Button
         entrance="none"
         label={content.secondaryLabel}
@@ -167,7 +170,11 @@ function showActions({ content, isBrand, isCentered }: CtaCopyProps): ReactEleme
   )
 }
 
-function showCopy({ content, isBrand, isCentered }: CtaCopyProps): ReactElement {
+function showCopy({
+  content,
+  isBrand,
+  isCentered,
+}: CtaCopyProps): ReactElement {
   const wrapLook = isCentered ? looks.copyCenter : looks.copyLeft
   const headlineLook = isCentered ? looks.headlineCenter : looks.headline
   const bodyLook = isCentered ? looks.bodyCenter : looks.body
@@ -181,9 +188,7 @@ function showCopy({ content, isBrand, isCentered }: CtaCopyProps): ReactElement 
       </Text>
       <Text
         accessibilityRole="header"
-        style={
-          isBrand ? [headlineLook, looks.brandHeadline] : headlineLook
-        }
+        style={isBrand ? [headlineLook, looks.brandHeadline] : headlineLook}
       >
         {content.headline}
       </Text>
@@ -551,7 +556,9 @@ function showAbstract({ content, isBrand }: CtaStageProps): ReactElement {
           }
         />
         <View
-          style={isBrand ? [looks.abstractBar, looks.brandBar] : looks.abstractBar}
+          style={
+            isBrand ? [looks.abstractBar, looks.brandBar] : looks.abstractBar
+          }
         />
         <View style={looks.abstractCaption}>
           <Text
@@ -648,7 +655,9 @@ export function MarketingCtaSections({
 }: MarketingCtaSectionsProps): ReactElement {
   const isBrand = isBrandCtaDesign(design)
   const arrangement = pickCtaArrangement(design)
-  const sectionLook = isBrand ? [looks.section, looks.brandSection] : looks.section
+  const sectionLook = isBrand
+    ? [looks.section, looks.brandSection]
+    : looks.section
 
   return (
     <Entrance preset={entrance} style={sectionLook}>
@@ -656,6 +665,16 @@ export function MarketingCtaSections({
     </Entrance>
   )
 }
+
+const CTA_BRAND_BORDER = '#344054'
+const CTA_BRAND_INK = '#101828'
+const CTA_BRAND_PAPER = '#f9fafb'
+const CTA_BRAND_SOFT_TEXT = '#d0d5dd'
+const CTA_BRAND_MUTED = '#98a2b3'
+const CTA_BRAND_LOGO = '#f2f4f7'
+const CTA_BRAND_SHADOW = '#000000'
+const CTA_BRAND_DEEP = '#475467'
+const CTA_BRAND_CARD = '#182230'
 
 const looks = StyleSheet.create({
   section: {
@@ -669,8 +688,8 @@ const looks = StyleSheet.create({
     backgroundColor: theme.background,
   },
   brandSection: {
-    borderColor: '#344054',
-    backgroundColor: '#101828',
+    borderColor: CTA_BRAND_BORDER,
+    backgroundColor: CTA_BRAND_INK,
   },
   copy: {
     flexGrow: 1,
@@ -694,7 +713,7 @@ const looks = StyleSheet.create({
     textTransform: 'uppercase',
   },
   brandEyebrow: {
-    color: '#98a2b3',
+    color: CTA_BRAND_MUTED,
   },
   headline: {
     color: theme.foreground,
@@ -710,7 +729,7 @@ const looks = StyleSheet.create({
     textAlign: 'center',
   },
   brandHeadline: {
-    color: '#f9fafb',
+    color: CTA_BRAND_PAPER,
   },
   body: {
     color: theme.mutedForeground,
@@ -724,7 +743,7 @@ const looks = StyleSheet.create({
     textAlign: 'center',
   },
   brandBody: {
-    color: '#d0d5dd',
+    color: CTA_BRAND_SOFT_TEXT,
   },
   actions: {
     flexDirection: 'row',
@@ -743,10 +762,10 @@ const looks = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: theme.radiusMedium,
-    backgroundColor: '#f9fafb',
+    backgroundColor: CTA_BRAND_PAPER,
   },
   brandButtonLabel: {
-    color: '#101828',
+    color: CTA_BRAND_INK,
     fontSize: 14,
     fontWeight: '600',
   },
@@ -757,7 +776,7 @@ const looks = StyleSheet.create({
     justifyContent: 'center',
   },
   brandLinkLabel: {
-    color: '#d0d5dd',
+    color: CTA_BRAND_SOFT_TEXT,
     fontSize: 14,
     fontWeight: '500',
   },
@@ -781,7 +800,7 @@ const looks = StyleSheet.create({
     backgroundColor: theme.primary,
   },
   brandRule: {
-    backgroundColor: '#98a2b3',
+    backgroundColor: CTA_BRAND_MUTED,
   },
   logosWrap: {
     width: '100%',
@@ -814,14 +833,14 @@ const looks = StyleSheet.create({
     fontWeight: '700',
   },
   brandLogo: {
-    color: '#f2f4f7',
+    color: CTA_BRAND_LOGO,
   },
   footnote: {
     color: theme.mutedForeground,
     fontSize: 12,
   },
   brandFootnote: {
-    color: '#98a2b3',
+    color: CTA_BRAND_MUTED,
   },
   splitBand: {
     width: '100%',
@@ -906,7 +925,7 @@ const looks = StyleSheet.create({
     fontWeight: '600',
   },
   brandImageLabel: {
-    color: '#f9fafb',
+    color: CTA_BRAND_PAPER,
   },
   bandStripeA: {
     position: 'absolute',
@@ -996,7 +1015,7 @@ const looks = StyleSheet.create({
     maxWidth: 480,
     marginTop: -60,
     backgroundColor: theme.card,
-    shadowColor: '#000000',
+    shadowColor: CTA_BRAND_SHADOW,
     shadowOpacity: 0.12,
     shadowRadius: 12,
     elevation: 4,
@@ -1375,14 +1394,14 @@ const looks = StyleSheet.create({
     backgroundColor: theme.card,
   },
   brandBlobA: {
-    backgroundColor: '#475467',
+    backgroundColor: CTA_BRAND_DEEP,
   },
   brandBlobB: {
-    backgroundColor: '#98a2b3',
+    backgroundColor: CTA_BRAND_MUTED,
     opacity: 0.5,
   },
   brandBar: {
-    backgroundColor: '#f9fafb',
+    backgroundColor: CTA_BRAND_PAPER,
   },
   abstractCaption: {
     position: 'absolute',
@@ -1398,8 +1417,8 @@ const looks = StyleSheet.create({
     backgroundColor: theme.card,
   },
   brandCard: {
-    borderColor: '#344054',
-    backgroundColor: '#182230',
+    borderColor: CTA_BRAND_BORDER,
+    backgroundColor: CTA_BRAND_CARD,
   },
   cardHorizontal: {
     width: '100%',
@@ -1427,7 +1446,7 @@ const looks = StyleSheet.create({
     overflow: 'hidden',
   },
   brandCardArt: {
-    backgroundColor: '#344054',
+    backgroundColor: CTA_BRAND_BORDER,
   },
   artBlob: {
     position: 'absolute',
@@ -1439,7 +1458,7 @@ const looks = StyleSheet.create({
     backgroundColor: theme.ring,
   },
   brandArtBlob: {
-    backgroundColor: '#98a2b3',
+    backgroundColor: CTA_BRAND_MUTED,
   },
   artBar: {
     position: 'absolute',
@@ -1456,7 +1475,7 @@ const looks = StyleSheet.create({
     fontWeight: '600',
   },
   brandCardArtCaption: {
-    color: '#f9fafb',
+    color: CTA_BRAND_PAPER,
   },
 })
 
@@ -1468,7 +1487,9 @@ export function pickCtaArrangement(design: MarketingCtaDesign): CtaArrangement {
   return ARRANGEMENT_BY_DESIGN[design]
 }
 
-export function pickCtaPanelVariant(design: MarketingCtaDesign): CtaPanelVariant {
+export function pickCtaPanelVariant(
+  design: MarketingCtaDesign,
+): CtaPanelVariant {
   return PANEL_BY_DESIGN[design]
 }
 
@@ -1599,9 +1620,7 @@ const ARRANGEMENT_BY_DESIGN: Readonly<
   verticalCardBrand: 'card',
 }
 
-const PANEL_BY_DESIGN: Readonly<
-  Record<MarketingCtaDesign, CtaPanelVariant>
-> = {
+const PANEL_BY_DESIGN: Readonly<Record<MarketingCtaDesign, CtaPanelVariant>> = {
   simpleCentered: 'frame',
   simpleLeft: 'frame',
   simpleLogos01: 'frame',
@@ -1634,37 +1653,36 @@ const PANEL_BY_DESIGN: Readonly<
   verticalCardBrand: 'frame',
 }
 
-const MOCKUP_BY_DESIGN: Readonly<
-  Record<MarketingCtaDesign, CtaMockupVariant>
-> = {
-  simpleCentered: 'dashboard',
-  simpleLeft: 'dashboard',
-  simpleLogos01: 'dashboard',
-  simpleLogos02: 'dashboard',
-  splitImage01: 'dashboard',
-  splitImage02: 'dashboard',
-  splitImage03: 'dashboard',
-  splitImage04: 'dashboard',
-  splitImageQuote01: 'dashboard',
-  splitImageQuote02: 'dashboard',
-  splitImageQuote03: 'dashboard',
-  splitImageQuote04: 'dashboard',
-  iphoneMockup01: 'callout',
-  iphoneMockup02: 'checklist',
-  iphoneMockup03: 'chart',
-  iphoneMockup04: 'feed',
-  screenMockup01: 'dashboard',
-  screenMockup02: 'editor',
-  screenMockup03: 'table',
-  screenMockup04: 'gallery',
-  abstractImages: 'dashboard',
-  horizontalCard: 'dashboard',
-  verticalCard: 'dashboard',
-  centeredBrand: 'dashboard',
-  leftBrand: 'dashboard',
-  logosBrand01: 'dashboard',
-  logosBrand02: 'dashboard',
-  abstractImagesBrand: 'dashboard',
-  horizontalCardBrand: 'dashboard',
-  verticalCardBrand: 'dashboard',
-}
+const MOCKUP_BY_DESIGN: Readonly<Record<MarketingCtaDesign, CtaMockupVariant>> =
+  {
+    simpleCentered: 'dashboard',
+    simpleLeft: 'dashboard',
+    simpleLogos01: 'dashboard',
+    simpleLogos02: 'dashboard',
+    splitImage01: 'dashboard',
+    splitImage02: 'dashboard',
+    splitImage03: 'dashboard',
+    splitImage04: 'dashboard',
+    splitImageQuote01: 'dashboard',
+    splitImageQuote02: 'dashboard',
+    splitImageQuote03: 'dashboard',
+    splitImageQuote04: 'dashboard',
+    iphoneMockup01: 'callout',
+    iphoneMockup02: 'checklist',
+    iphoneMockup03: 'chart',
+    iphoneMockup04: 'feed',
+    screenMockup01: 'dashboard',
+    screenMockup02: 'editor',
+    screenMockup03: 'table',
+    screenMockup04: 'gallery',
+    abstractImages: 'dashboard',
+    horizontalCard: 'dashboard',
+    verticalCard: 'dashboard',
+    centeredBrand: 'dashboard',
+    leftBrand: 'dashboard',
+    logosBrand01: 'dashboard',
+    logosBrand02: 'dashboard',
+    abstractImagesBrand: 'dashboard',
+    horizontalCardBrand: 'dashboard',
+    verticalCardBrand: 'dashboard',
+  }

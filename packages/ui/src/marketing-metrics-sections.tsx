@@ -166,14 +166,14 @@ function Actions({
       <Button
         entrance="none"
         label={copy.primaryLabel}
-        onPress={onPrimaryPress}
         variant={buttonVariant}
+        {...(onPrimaryPress ? { onPress: onPrimaryPress } : {})}
       />
       <Button
         entrance="none"
         label={copy.secondaryLabel}
-        onPress={onSecondaryPress}
         variant="outline"
+        {...(onSecondaryPress ? { onPress: onSecondaryPress } : {})}
       />
     </View>
   )
@@ -231,8 +231,8 @@ function showActions(props: ArrangementProps): ReactElement {
       <Actions
         brand={layout.brand}
         copy={copy}
-        onPrimaryPress={onPrimaryPress}
-        onSecondaryPress={onSecondaryPress}
+        {...(onPrimaryPress ? { onPrimaryPress } : {})}
+        {...(onSecondaryPress ? { onSecondaryPress } : {})}
       />
     </View>
   )
@@ -273,8 +273,8 @@ function showAccent(props: ArrangementProps): ReactElement {
       <Actions
         brand={layout.brand}
         copy={copy}
-        onPrimaryPress={onPrimaryPress}
-        onSecondaryPress={onSecondaryPress}
+        {...(onPrimaryPress ? { onPrimaryPress } : {})}
+        {...(onSecondaryPress ? { onSecondaryPress } : {})}
       />
     </View>
   )
@@ -334,8 +334,8 @@ function showSplit(props: ArrangementProps): ReactElement {
         <Actions
           brand={layout.brand}
           copy={copy}
-          onPrimaryPress={onPrimaryPress}
-          onSecondaryPress={onSecondaryPress}
+          {...(onPrimaryPress ? { onPrimaryPress } : {})}
+          {...(onSecondaryPress ? { onSecondaryPress } : {})}
         />
       </View>
     </View>
@@ -381,8 +381,8 @@ export function MarketingMetricsSection({
       {showArrangement({
         copy,
         layout,
-        onPrimaryPress,
-        onSecondaryPress,
+        ...(onPrimaryPress ? { onPrimaryPress } : {}),
+        ...(onSecondaryPress ? { onSecondaryPress } : {}),
       })}
     </Entrance>
   )

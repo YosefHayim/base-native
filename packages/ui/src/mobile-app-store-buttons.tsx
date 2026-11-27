@@ -252,11 +252,9 @@ const playGlyphPath = 'M11.4 11.6 15.6 14l-4.2 2.4v-4.8Z'
 const appleBodyPath =
   'M12.1 7.8C9.6 5.5 5.2 6.7 5.2 11.7c0 3.8 2.5 7.3 5 7.3 1 0 1.6-.6 2.1-.6.6 0 1.2.6 2.2.6 2.5 0 5-3.5 5-7.3 0-5-4.4-6.2-6.9-3.9Z'
 
-const appleLeafPath =
-  'M12.2 7.9c.1-2.2 1.6-3.6 3.8-3.9-.2 2.2-1.6 3.7-3.8 3.9Z'
+const appleLeafPath = 'M12.2 7.9c.1-2.2 1.6-3.6 3.8-3.9-.2 2.2-1.6 3.7-3.8 3.9Z'
 
-const galaxyBagPath =
-  'M5.2 8.4h13.6l.9 11.4H4.3L5.2 8.4Z'
+const galaxyBagPath = 'M5.2 8.4h13.6l.9 11.4H4.3L5.2 8.4Z'
 
 const galaxyHandlePath = 'M8.7 8.4V6.6a3.3 3.3 0 0 1 6.6 0v1.8'
 

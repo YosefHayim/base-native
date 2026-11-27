@@ -53,10 +53,7 @@ function describeMarketingAboutPages() {
     'mission and impact use the dark statement tone',
     usesTheBrandToneForTheStatementPages,
   )
-  test(
-    'pairing stops at the shorter note list',
-    stopsPairingWhenTheNotesRunOut,
-  )
+  test('pairing stops at the shorter note list', stopsPairingWhenTheNotesRunOut)
 }
 
 describe('marketing-about-pages', describeMarketingAboutPages)

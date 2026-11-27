@@ -102,7 +102,7 @@ export function UtilityButton({
       isDisabled={isDisabled}
       label={label}
       look={[looks.plate, plateLook]}
-      onPress={onPress}
+      {...(onPress ? { onPress } : {})}
     >
       <UtilityIcon
         action={action}
@@ -138,7 +138,7 @@ export function UtilityCloseButton({
       isDisabled={isDisabled}
       label={label}
       look={[looks.plate, plateLook]}
-      onPress={onPress}
+      {...(onPress ? { onPress } : {})}
     >
       <UtilityIcon
         action="dismiss"
@@ -225,7 +225,9 @@ const looks = StyleSheet.create({
   },
 })
 
-export function pickUtilityButtonColors(variant: UtilityVariant): UtilityColors {
+export function pickUtilityButtonColors(
+  variant: UtilityVariant,
+): UtilityColors {
   switch (variant) {
     case 'secondary':
       return {
@@ -370,8 +372,7 @@ const LIGHT_CLOSE_PLATE = '#ffffff'
 const LIGHT_CLOSE_INK = '#171717'
 const DARK_CLOSE_PLATE = '#18181b'
 const DARK_CLOSE_INK = '#ffffff'
-const copyBackPath =
-  'M9 8V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2'
+const copyBackPath = 'M9 8V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2'
 const copyFrontPath =
   'M5 10h8a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2Z'
 const editBodyPath = 'M4 20h4L20 8l-4-4L4 16v4Z'

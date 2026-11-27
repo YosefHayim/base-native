@@ -1,4 +1,4 @@
-import { type ReactElement } from 'react'
+import type { ReactElement } from 'react'
 import {
   Image,
   type ImageStyle,
@@ -71,7 +71,13 @@ interface MarketingTeamSectionsProps {
 
 type TeamTone = 'default' | 'glass'
 
-type TeamPictureShape = 'round' | 'square' | 'portrait' | 'wide' | 'hero' | 'fill'
+type TeamPictureShape =
+  | 'round'
+  | 'square'
+  | 'portrait'
+  | 'wide'
+  | 'hero'
+  | 'fill'
 
 interface TeamPictureProps {
   imageAddress: string | null
@@ -153,7 +159,11 @@ function TeamActions({ copy, tone }: TeamActionsProps) {
   return (
     <View style={looks.actions}>
       <Button label={copy.primaryAction} size="small" />
-      <Button label={copy.secondaryAction} size="small" variant={secondaryVariant} />
+      <Button
+        label={copy.secondaryAction}
+        size="small"
+        variant={secondaryVariant}
+      />
     </View>
   )
 }
@@ -372,7 +382,9 @@ function showSimple01(
   return (
     <View style={looks.section}>
       <TeamHeading align="center" copy={copy} showActions tone={tone} />
-      <View style={[looks.grid, gridLook]}>{copy.members.slice(0, 3).map(showCell)}</View>
+      <View style={[looks.grid, gridLook]}>
+        {copy.members.slice(0, 3).map(showCell)}
+      </View>
     </View>
   )
 }
@@ -393,7 +405,9 @@ function showSimple02(
   return (
     <View style={looks.section}>
       <TeamHeading align="left" copy={copy} showActions={false} tone={tone} />
-      <View style={[looks.grid, gridLook]}>{copy.members.slice(0, 4).map(showCell)}</View>
+      <View style={[looks.grid, gridLook]}>
+        {copy.members.slice(0, 4).map(showCell)}
+      </View>
       <TeamActions copy={copy} tone={tone} />
     </View>
   )
@@ -401,7 +415,13 @@ function showSimple02(
 
 function showSimple03(copy: MarketingTeamCopy, tone: TeamTone) {
   function showRow(member: TeamMember) {
-    return <TeamRowMember actionLabel={copy.profileAction} key={member.id} member={member} />
+    return (
+      <TeamRowMember
+        actionLabel={copy.profileAction}
+        key={member.id}
+        member={member}
+      />
+    )
   }
 
   return (
@@ -429,7 +449,9 @@ function showSimple04(
   return (
     <View style={looks.section}>
       <TeamHeading align="center" copy={copy} showActions tone={tone} />
-      <View style={[looks.grid, gridLook]}>{copy.members.slice(0, 4).map(showCell)}</View>
+      <View style={[looks.grid, gridLook]}>
+        {copy.members.slice(0, 4).map(showCell)}
+      </View>
     </View>
   )
 }
@@ -450,7 +472,9 @@ function showImageCard01(
   return (
     <View style={looks.section}>
       <TeamHeading align="center" copy={copy} showActions={false} tone={tone} />
-      <View style={[looks.grid, gridLook]}>{copy.members.slice(0, 3).map(showCell)}</View>
+      <View style={[looks.grid, gridLook]}>
+        {copy.members.slice(0, 3).map(showCell)}
+      </View>
       <TeamActions copy={copy} tone={tone} />
     </View>
   )
@@ -472,12 +496,17 @@ function showImageCard02(
   return (
     <View style={looks.section}>
       <TeamHeading align="left" copy={copy} showActions tone={tone} />
-      <View style={[looks.grid, gridLook]}>{copy.members.slice(0, 4).map(showCell)}</View>
+      <View style={[looks.grid, gridLook]}>
+        {copy.members.slice(0, 4).map(showCell)}
+      </View>
     </View>
   )
 }
 
-function showImageCard03(copy: MarketingTeamCopy, tone: TeamTone): ReactElement {
+function showImageCard03(
+  copy: MarketingTeamCopy,
+  tone: TeamTone,
+): ReactElement {
   const remainingMembers = copy.members.slice(1, 3)
 
   function showSideMember(member: TeamMember) {
@@ -505,7 +534,9 @@ function showImageCard03(copy: MarketingTeamCopy, tone: TeamTone): ReactElement 
       <TeamHeading align="left" copy={copy} showActions={false} tone={tone} />
       <View style={looks.featureRow}>
         {featuredCard}
-        <View style={looks.featureSide}>{remainingMembers.map(showSideMember)}</View>
+        <View style={looks.featureSide}>
+          {remainingMembers.map(showSideMember)}
+        </View>
       </View>
       <TeamActions copy={copy} tone={tone} />
     </View>
@@ -528,7 +559,9 @@ function showImageCard04(
   return (
     <View style={looks.section}>
       <TeamHeading align="center" copy={copy} showActions={false} tone={tone} />
-      <View style={[looks.grid, gridLook]}>{copy.members.slice(0, 4).map(showCell)}</View>
+      <View style={[looks.grid, gridLook]}>
+        {copy.members.slice(0, 4).map(showCell)}
+      </View>
       <TeamActions copy={copy} tone={tone} />
     </View>
   )
@@ -578,7 +611,9 @@ function showGlass02(
         <View style={looks.heroVeil} />
         <View style={looks.heroStack}>
           <TeamHeading align="center" copy={copy} showActions tone={tone} />
-          <View style={[looks.grid, gridLook]}>{copy.members.slice(0, 3).map(showCell)}</View>
+          <View style={[looks.grid, gridLook]}>
+            {copy.members.slice(0, 3).map(showCell)}
+          </View>
         </View>
       </View>
     </View>
@@ -657,8 +692,15 @@ function showGlass04(
         />
         <View style={looks.heroVeil} />
         <View style={looks.heroStack}>
-          <TeamHeading align="center" copy={copy} showActions={false} tone={tone} />
-          <View style={[looks.grid, gridLook]}>{copy.members.slice(2, 4).map(showCell)}</View>
+          <TeamHeading
+            align="center"
+            copy={copy}
+            showActions={false}
+            tone={tone}
+          />
+          <View style={[looks.grid, gridLook]}>
+            {copy.members.slice(2, 4).map(showCell)}
+          </View>
           <TeamActions copy={copy} tone={tone} />
         </View>
       </View>
@@ -690,7 +732,12 @@ function showCollage01(copy: MarketingTeamCopy, tone: TeamTone) {
           </View>
         </View>
         <View style={looks.collageRight}>
-          <TeamHeading align="left" copy={copy} showActions={false} tone={tone} />
+          <TeamHeading
+            align="left"
+            copy={copy}
+            showActions={false}
+            tone={tone}
+          />
           <View style={looks.list}>{collageMembers.map(showListMember)}</View>
           <TeamActions copy={copy} tone={tone} />
         </View>
@@ -714,7 +761,9 @@ function showCollage02(
 
   return (
     <View style={looks.section}>
-      <View style={[looks.grid, gridLook]}>{copy.members.slice(0, 4).map(showTile)}</View>
+      <View style={[looks.grid, gridLook]}>
+        {copy.members.slice(0, 4).map(showTile)}
+      </View>
       <TeamHeading align="center" copy={copy} showActions tone={tone} />
     </View>
   )
@@ -960,7 +1009,7 @@ const looks = StyleSheet.create({
     width: '100%',
   },
   heroVeil: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
     backgroundColor: theme.scrim,
   },
   heroPanel: {
@@ -1103,10 +1152,10 @@ const looks = StyleSheet.create({
     width: 128,
   },
   heroImage: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
   },
   heroPlate: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
     alignItems: 'center',
     justifyContent: 'center',
   },

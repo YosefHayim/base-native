@@ -1,12 +1,12 @@
 import { describe, expect, test } from 'vitest'
 
 import {
+  type PricingPlan,
   pickNextCycle,
   pickPlanLayout,
   pickPlanPrice,
   pickVariantTone,
   readFeaturedPlan,
-  type PricingPlan,
 } from './marketing-pricing-pages'
 
 const plans: readonly PricingPlan[] = [

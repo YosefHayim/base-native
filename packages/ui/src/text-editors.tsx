@@ -266,11 +266,11 @@ function EditorIcon({ format, isActive }: EditorIconProps) {
       viewBox={VIEW_BOX}
       width={ICON_SIZE}
     >
-      {paths.map(function showPath(d, index) {
+      {paths.map(function showPath(d) {
         return (
           <Path
             d={d}
-            key={index}
+            key={d}
             stroke={stroke}
             strokeLinecap={ROUND_CAP}
             strokeLinejoin={ROUND_CAP}
@@ -411,9 +411,7 @@ export function pickEditorMinHeight(size: EditorSize): number {
   return rootMinHeightMedium
 }
 
-export function readEditorActions(
-  level: EditorLevel,
-): readonly EditorFormat[] {
+export function readEditorActions(level: EditorLevel): readonly EditorFormat[] {
   const isAdvanced = level == 'advanced'
 
   if (isAdvanced) {
@@ -427,19 +425,19 @@ export function nextEditorFormats(
   active: readonly EditorFormat[],
   format: EditorFormat,
 ): readonly EditorFormat[] {
-  const isAlignment = isEditorAlignment(format)
-  const kept = isAlignment
+  const isActive = active.includes(format)
+
+  if (isActive) {
+    return active.filter(function dropFormat(item) {
+      return item != format
+    })
+  }
+
+  const kept = isEditorAlignment(format)
     ? active.filter(function dropOtherAlignments(item) {
         return isEditorAlignment(item) == false
       })
     : active
-  const isActive = kept.includes(format)
-
-  if (isActive) {
-    return kept.filter(function dropFormat(item) {
-      return item != format
-    })
-  }
 
   return [...kept, format]
 }

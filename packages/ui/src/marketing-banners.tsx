@@ -109,6 +109,7 @@ function BannerAction({ label, onPress, palette, tone }: BannerActionProps) {
   const plateColor = isQuiet ? palette.quietPlate : palette.actionPlate
   const labelColor = isQuiet ? palette.quietLabel : palette.actionLabel
   const outlineColor = isQuiet ? palette.quietOutline : plateColor
+  const borderLook = isQuiet ? looks.actionQuietBorder : looks.actionSolidBorder
 
   return (
     <Pressable
@@ -116,10 +117,10 @@ function BannerAction({ label, onPress, palette, tone }: BannerActionProps) {
       onPress={onPress}
       style={[
         looks.action,
+        borderLook,
         {
           backgroundColor: plateColor,
           borderColor: outlineColor,
-          borderWidth: isQuiet ? ACTION_BORDER_WIDTH : 0,
         },
       ]}
     >
@@ -241,9 +242,11 @@ function showContent(
         <View style={looks.actions}>
           <BannerAction
             label={banner.primaryLabel}
-            onPress={banner.onPrimaryPress}
             palette={palette}
             tone="solid"
+            {...(banner.onPrimaryPress
+              ? { onPress: banner.onPrimaryPress }
+              : {})}
           />
         </View>
       )
@@ -253,15 +256,19 @@ function showContent(
         <View style={looks.actions}>
           <BannerAction
             label={banner.secondaryLabel}
-            onPress={banner.onSecondaryPress}
             palette={palette}
             tone="quiet"
+            {...(banner.onSecondaryPress
+              ? { onPress: banner.onSecondaryPress }
+              : {})}
           />
           <BannerAction
             label={banner.primaryLabel}
-            onPress={banner.onPrimaryPress}
             palette={palette}
             tone="solid"
+            {...(banner.onPrimaryPress
+              ? { onPress: banner.onPrimaryPress }
+              : {})}
           />
         </View>
       )
@@ -271,9 +278,9 @@ function showContent(
         <View style={looks.actions}>
           <BannerAction
             label={banner.actionLabel}
-            onPress={banner.onActionPress}
             palette={palette}
             tone="quiet"
+            {...(banner.onActionPress ? { onPress: banner.onActionPress } : {})}
           />
         </View>
       )
@@ -287,9 +294,9 @@ function showContent(
           <CountdownStrip parts={banner.parts} palette={palette} />
           <BannerAction
             label={banner.actionLabel}
-            onPress={banner.onActionPress}
             palette={palette}
             tone="solid"
+            {...(banner.onActionPress ? { onPress: banner.onActionPress } : {})}
           />
         </View>
       )
@@ -384,6 +391,12 @@ const looks = StyleSheet.create({
     borderRadius: theme.radiusMedium,
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  actionQuietBorder: {
+    borderWidth: ACTION_BORDER_WIDTH,
+  },
+  actionSolidBorder: {
+    borderWidth: 0,
   },
   actionLabel: {
     fontSize: theme.labelSize,

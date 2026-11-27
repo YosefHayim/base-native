@@ -285,7 +285,7 @@ export function MarketingFooterNewsletter({
           entrance="none"
           label={actionLabel}
           size="small"
-          onPress={onSubscribePress}
+          {...(onSubscribePress ? { onPress: onSubscribePress } : {})}
         />
       </View>
     </View>
@@ -320,7 +320,7 @@ export function MarketingFooterFeature({
           placeholder={copy.emailPlaceholder}
           title={copy.newsletterTitle}
           tone={tone}
-          onSubscribePress={onSubscribePress}
+          {...(onSubscribePress ? { onSubscribePress } : {})}
         />
       )
 
@@ -510,11 +510,16 @@ export function MarketingFooter({
     <Entrance preset={entrance} style={looks.frame}>
       <View style={rootLook}>
         <View style={pickInnerLook(design.shape)}>
-          {isSmall ? (
-            renderSmallBody({ ...body, onLinkPress })
-          ) : (
-            renderLargeBody({ ...body, onLinkPress, onSubscribePress })
-          )}
+          {isSmall
+            ? renderSmallBody({
+                ...body,
+                ...(onLinkPress ? { onLinkPress } : {}),
+              })
+            : renderLargeBody({
+                ...body,
+                ...(onLinkPress ? { onLinkPress } : {}),
+                ...(onSubscribePress ? { onSubscribePress } : {}),
+              })}
         </View>
       </View>
     </Entrance>
@@ -888,14 +893,12 @@ function renderLargeBody({
             placeholder={copy.emailPlaceholder}
             title={copy.newsletterTitle}
             tone={design.tone}
-            onSubscribePress={onSubscribePress}
+            {...(onSubscribePress ? { onSubscribePress } : {})}
           />
         ) : null}
 
         {showIntro ? (
-          <Text style={[looks.intro, { color: ink.muted }]}>
-            {copy.intro}
-          </Text>
+          <Text style={[looks.intro, { color: ink.muted }]}>{copy.intro}</Text>
         ) : null}
       </View>
 
@@ -904,8 +907,8 @@ function renderLargeBody({
           copy={copy}
           feature={design.feature}
           tone={design.tone}
-          onLinkPress={onLinkPress}
-          onSubscribePress={onSubscribePress}
+          {...(onLinkPress ? { onLinkPress } : {})}
+          {...(onSubscribePress ? { onSubscribePress } : {})}
         />
       )}
 
@@ -914,7 +917,7 @@ function renderLargeBody({
         flow={design.shape == 'stacked' ? 'stack' : 'row'}
         groups={copy.groups}
         tone={design.tone}
-        onLinkPress={onLinkPress}
+        {...(onLinkPress ? { onLinkPress } : {})}
       />
 
       {design.showLegal ? (
@@ -923,7 +926,7 @@ function renderLargeBody({
           flow={design.shape == 'stacked' ? 'stack' : 'row'}
           legalLinks={copy.legalLinks}
           tone={design.tone}
-          onLinkPress={onLinkPress}
+          {...(onLinkPress ? { onLinkPress } : {})}
         />
       ) : null}
     </>
@@ -985,7 +988,7 @@ function renderSmallBody({
           copy={copy}
           feature={design.feature}
           tone={design.tone}
-          onLinkPress={onLinkPress}
+          {...(onLinkPress ? { onLinkPress } : {})}
         />
       )}
 
@@ -997,7 +1000,7 @@ function renderSmallBody({
           flow={isStacked ? 'stack' : 'row'}
           legalLinks={copy.legalLinks}
           tone={design.tone}
-          onLinkPress={onLinkPress}
+          {...(onLinkPress ? { onLinkPress } : {})}
         />
       ) : null}
     </>
@@ -1060,15 +1063,7 @@ const FOOTER_DESIGNS: readonly FooterDesign[] = [
     false,
     false,
   ),
-  makeDesign(
-    'largeBranded-12',
-    'centered',
-    4,
-    'newsletter',
-    true,
-    true,
-    true,
-  ),
+  makeDesign('largeBranded-12', 'centered', 4, 'newsletter', true, true, true),
   makeDesign('largeBranded-13', 'split', 3, 'language', false, true, false),
   makeDesign('largeBranded-14', 'stacked', 5, 'none', true, true, false),
   makeDesign('largeBranded-15', 'columns', 3, 'quote', true, false, true),
@@ -1082,15 +1077,7 @@ const FOOTER_DESIGNS: readonly FooterDesign[] = [
     false,
   ),
   makeDesign('smallBranded-01', 'compact', 0, 'none', false, true, true),
-  makeDesign(
-    'smallBranded-02',
-    'compactSplit',
-    0,
-    'social',
-    true,
-    true,
-    false,
-  ),
+  makeDesign('smallBranded-02', 'compactSplit', 0, 'social', true, true, false),
   makeDesign(
     'smallBranded-03',
     'compactCenter',
@@ -1100,7 +1087,15 @@ const FOOTER_DESIGNS: readonly FooterDesign[] = [
     false,
     false,
   ),
-  makeDesign('smallBranded-04', 'compactStack', 0, 'contact', false, true, true),
+  makeDesign(
+    'smallBranded-04',
+    'compactStack',
+    0,
+    'contact',
+    false,
+    true,
+    true,
+  ),
 ]
 
 export const MARKETING_FOOTER_VARIANTS: readonly MarketingFooterVariant[] =

@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 
-import { pickPlanPrice, type PricingPlan } from './marketing-pricing-sections'
+import { type PricingPlan, pickPlanPrice } from './marketing-pricing-sections'
 
 function makePlan(): PricingPlan {
   return {

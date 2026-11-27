@@ -124,9 +124,7 @@ function showIntro(scene: CareersScene, centered: boolean): ReactElement {
         {scene.props.title}
       </Text>
 
-      <Text
-        style={[looks.supporting, scene.palette.supporting, textLook]}
-      >
+      <Text style={[looks.supporting, scene.palette.supporting, textLook]}>
         {scene.props.supporting}
       </Text>
     </View>
@@ -218,9 +216,7 @@ function showOpeningCard(
 
       <Text style={[looks.meta, scene.palette.meta]}>{opening.location}</Text>
 
-      <Text style={[looks.meta, scene.palette.meta]}>
-        {opening.commitment}
-      </Text>
+      <Text style={[looks.meta, scene.palette.meta]}>{opening.commitment}</Text>
 
       {showAction(
         scene.props.viewLabel,
@@ -325,7 +321,10 @@ function showImageCard(
   opening: CareersOpening,
 ): ReactElement {
   return (
-    <View key={opening.id} style={[looks.imageCard, looks.card, scene.palette.card]}>
+    <View
+      key={opening.id}
+      style={[looks.imageCard, looks.card, scene.palette.card]}
+    >
       <View style={[looks.imagePanel, scene.palette.featurePanel]}>
         <Text style={[looks.chipLabel, scene.palette.featureText]}>
           {scene.props.featureLabel}

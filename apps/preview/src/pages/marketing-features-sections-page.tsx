@@ -1,9 +1,7 @@
 import copy from '@/copy/marketing-features-sections.json'
 import { ComponentPage } from '@/docs/component-page'
 import en from '@/en.json'
-import {
-  MarketingFeaturesSectionsPreview,
-} from '@/pages/marketing-features-sections-preview'
+import { MarketingFeaturesSectionsPreview } from '@/pages/marketing-features-sections-preview'
 
 export function MarketingFeaturesSectionsPage() {
   return (

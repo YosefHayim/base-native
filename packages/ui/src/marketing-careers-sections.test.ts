@@ -1,10 +1,10 @@
 import { describe, expect, test } from 'vitest'
 
 import {
-  groupOpeningsByDepartment,
-  isBrandVariant,
   type CareersOpening,
   type CareersOpeningGroup,
+  groupOpeningsByDepartment,
+  isBrandVariant,
   type MarketingCareersVariant,
 } from './marketing-careers-sections'
 

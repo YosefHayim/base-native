@@ -1,7 +1,7 @@
 import {
-  MarketingCtaSections,
   type MarketingCtaContent,
   type MarketingCtaDesign,
+  MarketingCtaSections,
 } from 'base-native/marketing-cta-sections'
 import copy from '@/copy/marketing-cta-sections.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

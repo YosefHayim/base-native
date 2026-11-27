@@ -1,14 +1,14 @@
 import {
-  MARKETING_HERO_HEADER_VARIANTS,
-  MarketingHeroHeader,
-  readHeroHeaderSpec,
   type HeroHeaderContent,
   type HeroHeaderFamily,
+  MARKETING_HERO_HEADER_VARIANTS,
+  MarketingHeroHeader,
   type MarketingHeroHeaderVariant,
+  readHeroHeaderSpec,
 } from 'base-native/marketing-hero-headers'
 import copy from '@/copy/marketing-hero-headers.json'
-import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 import type { SampleSpan } from '@/docs/sample-case'
+import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
 interface HeroGroup {
   family: HeroHeaderFamily

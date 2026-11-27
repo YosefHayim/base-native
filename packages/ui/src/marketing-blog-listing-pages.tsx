@@ -178,7 +178,7 @@ function Cover({ label, style, tone }: CoverProps) {
 
   return (
     <View style={[looks.cover, chosenLook.plate, style]}>
-      <Text style={[looks.coverLabel, chosenLook.label]}>{label}</Text>
+      <Text style={chosenLook.label}>{label}</Text>
     </View>
   )
 }
@@ -357,7 +357,9 @@ function Feed({ flow, screen, showSearch }: FeedProps) {
   }
 
   const filterLine =
-    activeCategory == null ? null : `${screen.filterConfirmation} ${activeCategory}`
+    activeCategory == null
+      ? null
+      : `${screen.filterConfirmation} ${activeCategory}`
 
   return (
     <View style={looks.feed}>
@@ -465,7 +467,9 @@ function Footer({ isDark, screen }: FooterProps) {
       <Text style={isDark ? looks.footerNoteDark : looks.footerNote}>
         {screen.footerNote}
       </Text>
-      <View style={looks.footerLinks}>{screen.footerLinks.map(showFooterLink)}</View>
+      <View style={looks.footerLinks}>
+        {screen.footerLinks.map(showFooterLink)}
+      </View>
     </View>
   )
 }
@@ -513,7 +517,9 @@ function ArchivePage({ screen }: ScreenProps) {
       <View style={looks.pageBodyNarrow}>
         <Intro align="center" screen={screen} tone="light" />
 
-        <View style={looks.archiveGroups}>{screen.archiveGroups.map(showGroup)}</View>
+        <View style={looks.archiveGroups}>
+          {screen.archiveGroups.map(showGroup)}
+        </View>
 
         <View style={looks.tagRow}>{screen.categories.map(showTag)}</View>
 

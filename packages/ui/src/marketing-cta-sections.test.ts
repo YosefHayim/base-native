@@ -72,10 +72,7 @@ function usesAFrameOutsideTheSplitFamilies() {
 }
 
 function describePickCtaPanelVariant() {
-  test(
-    'gives each split design its own panel',
-    givesEachSplitDesignItsOwnPanel,
-  )
+  test('gives each split design its own panel', givesEachSplitDesignItsOwnPanel)
   test(
     'keeps quote panels in step with their splits',
     keepsQuotePanelsInStepWithTheirSplits,

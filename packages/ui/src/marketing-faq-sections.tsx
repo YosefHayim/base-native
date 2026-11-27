@@ -1,9 +1,9 @@
 import { type ReactElement, useState } from 'react'
 import {
   Pressable,
+  type StyleProp,
   StyleSheet,
   Text,
-  type StyleProp,
   type TextStyle,
   View,
   type ViewStyle,
@@ -302,19 +302,11 @@ function FaqRow({
     case 'numbered':
       return (
         <View
-          style={pickPair(
-            isBranded,
-            looks.numberedRow,
-            looks.brandNumberedRow,
-          )}
+          style={pickPair(isBranded, looks.numberedRow, looks.brandNumberedRow)}
         >
           <View style={pickPair(isBranded, looks.badge, looks.brandBadge)}>
             <Text
-              style={pickPair(
-                isBranded,
-                looks.badgeText,
-                looks.brandBadgeText,
-              )}
+              style={pickPair(isBranded, looks.badgeText, looks.brandBadgeText)}
             >
               {index + 1}
             </Text>
@@ -384,7 +376,7 @@ export function MarketingFaqSection({
     )
 
     if (openIds == null) {
-      setStoredOpenIds(nextOpenIds)
+      setStoredOpenIds([...nextOpenIds])
     }
 
     if (onOpenIdsChange != null) {

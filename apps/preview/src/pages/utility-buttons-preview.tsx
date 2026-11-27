@@ -1,8 +1,8 @@
 import { theme } from 'base-native/theme'
 import {
+  type UtilityAction,
   UtilityButton,
   UtilityCloseButton,
-  type UtilityAction,
   type UtilityCloseTone,
   type UtilitySize,
   type UtilityVariant,
@@ -163,6 +163,9 @@ export function UtilityButtonsPreview() {
   )
 }
 
+const CAPTION_GAP = 4
+const CAPTION_SIZE = 12
+
 const looks = StyleSheet.create({
   row: {
     width: '100%',
@@ -180,9 +183,6 @@ const looks = StyleSheet.create({
     fontSize: CAPTION_SIZE,
   },
 })
-
-const CAPTION_GAP = 4
-const CAPTION_SIZE = 12
 
 const ACTION_SAMPLES: readonly ActionSample[] = [
   { id: 'copy', name: copy.copy, api: copy.copyApi },

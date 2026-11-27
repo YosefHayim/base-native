@@ -1,9 +1,7 @@
 import copy from '@/copy/marketing-newsletter-ctas.json'
 import { ComponentPage } from '@/docs/component-page'
 import en from '@/en.json'
-import {
-  MarketingNewsletterCtaPreview,
-} from '@/pages/marketing-newsletter-ctas-preview'
+import { MarketingNewsletterCtaPreview } from '@/pages/marketing-newsletter-ctas-preview'
 
 export function MarketingNewsletterCtaPage() {
   return (

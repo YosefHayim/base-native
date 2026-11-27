@@ -1,9 +1,9 @@
 import { describe, expect, test } from 'vitest'
 
 import {
+  type FaqQuestion,
   pickFaqQuestions,
   pickNextFaqKey,
-  type FaqQuestion,
 } from './marketing-faq-pages'
 
 const questions: readonly FaqQuestion[] = [

@@ -1,10 +1,10 @@
 import { describe, expect, test } from 'vitest'
 
 import {
-  type TestimonialEntry,
   readTestimonialCount,
   readVariantTone,
   selectTestimonials,
+  type TestimonialEntry,
 } from './marketing-testimonial-sections'
 
 function makeEntry(name: string): TestimonialEntry {
@@ -105,7 +105,10 @@ function describeReadTestimonialCount() {
   test('a split image card shows one entry', splitImageCardUsesOneEntry)
   test('case study cards show two entries', caseStudyUsesTwoEntries)
   test('social cards show three entries', socialGridUsesThreeEntries)
-  test('branded social cards show three entries', brandedSocialGridUsesThreeEntries)
+  test(
+    'branded social cards show three entries',
+    brandedSocialGridUsesThreeEntries,
+  )
 }
 
 function describeReadVariantTone() {
@@ -117,7 +120,10 @@ function describeSelectTestimonials() {
   test('keeps the first entries in order', selectionKeepsTheFirstEntriesInOrder)
   test('stops at the variant limit', selectionStopsAtTheVariantLimit)
   test('keeps one entry for a card', selectionKeepsASingleEntryForACard)
-  test('returns nothing when there are no entries', selectionReturnsNothingForNoEntries)
+  test(
+    'returns nothing when there are no entries',
+    selectionReturnsNothingForNoEntries,
+  )
 }
 
 describe('readTestimonialCount', describeReadTestimonialCount)

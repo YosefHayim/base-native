@@ -100,7 +100,11 @@
     "Writing and research"
   ],
   "roleNames": ["Product designer", "Frontend engineer", "Studio lead"],
-  "roleTeams": ["Design, full time", "Engineering, full time", "Studio, full time"],
+  "roleTeams": [
+    "Design, full time",
+    "Engineering, full time",
+    "Studio, full time"
+  ],
   "partnerNames": ["Fieldnote", "Loom Works", "Harbor Type", "Slow Studio"],
   "benefitNotes": [
     "Four-day review weeks",

@@ -1,9 +1,7 @@
 import copy from '@/copy/marketing-landing-pages.json'
 import { ComponentPage } from '@/docs/component-page'
 import en from '@/en.json'
-import {
-  MarketingLandingPagesPreview,
-} from '@/pages/marketing-landing-pages-preview'
+import { MarketingLandingPagesPreview } from '@/pages/marketing-landing-pages-preview'
 
 export function MarketingLandingPagesPage() {
   return (

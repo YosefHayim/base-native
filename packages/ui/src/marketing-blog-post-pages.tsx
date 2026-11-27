@@ -8,6 +8,7 @@ import { Card, CardContent } from './card'
 import { Entrance, type EntrancePreset } from './entrance'
 import { HeaderNavigation } from './header-navigation'
 import { Separator } from './separator'
+import { Tag } from './tag'
 import { TextField } from './text-field'
 import { theme } from './theme'
 
@@ -184,7 +185,9 @@ function BlogPostByline({ isCompact, words }: BylineProps) {
         <Text style={looks.bylineMeta}>{words.authorRole}</Text>
       </View>
 
-      <Text style={looks.bylineMeta}>{words.publishedPrefix} {words.publishedDate}</Text>
+      <Text style={looks.bylineMeta}>
+        {words.publishedPrefix} {words.publishedDate}
+      </Text>
       <Text style={looks.bylineMeta}>{words.readingTime}</Text>
     </View>
   )
@@ -262,7 +265,11 @@ function BlogPostQuote({ words }: WordsProps) {
 }
 
 function showParagraph(paragraph: string) {
-  return <Text key={paragraph} style={looks.paragraph}>{paragraph}</Text>
+  return (
+    <Text key={paragraph} style={looks.paragraph}>
+      {paragraph}
+    </Text>
+  )
 }
 
 function showSection(section: BlogPostSection) {
@@ -459,7 +466,9 @@ function BlogPostFooter({ words }: WordsProps) {
   return (
     <View style={looks.footer}>
       <Text style={looks.footerNote}>{words.footerNote}</Text>
-      <View style={looks.footerLinks}>{words.footerLinks.map(showFooterLink)}</View>
+      <View style={looks.footerLinks}>
+        {words.footerLinks.map(showFooterLink)}
+      </View>
       <Text style={looks.copyright}>{words.copyright}</Text>
     </View>
   )
@@ -516,7 +525,11 @@ export function MarketingBlogPost({
           ]}
         >
           {isHeroLeading == false && (
-            <BlogPostIntro align={isCentered ? 'center' : 'left'} isSplit={false} words={words} />
+            <BlogPostIntro
+              align={isCentered ? 'center' : 'left'}
+              isSplit={false}
+              words={words}
+            />
           )}
 
           {isHeroLeading == false && cover}
@@ -540,6 +553,32 @@ export function MarketingBlogPost({
     </Entrance>
   )
 }
+
+const CIRCLE_DIVISOR = 2
+const HEADLINE_LINE_HEIGHT = 52
+const HEADLINE_SIZE = 40
+const BAND_COVER_HEIGHT = 200
+const COVER_HEIGHT = 180
+const HERO_COVER_HEIGHT = 260
+const INSET_COVER_HEIGHT = 140
+const SPLIT_COVER_HEIGHT = 240
+const LIST_DOT = 6
+const LIST_DOT_OFFSET = 7
+const NARROW_READING = 640
+const PARAGRAPH_LINE_HEIGHT = 26
+const PLATE_BORDER = 1
+const QUOTE_LINE_HEIGHT = 36
+const QUOTE_RULE = 3
+const RAIL_BASIS = 280
+const RAIL_MIN_WIDTH = 240
+const RAIL_WIDTH = 300
+const READING_BASIS = 380
+const RELATED_BASIS = 220
+const RELATED_WIDTH = 280
+const STANDFIRST_LINE_HEIGHT = 36
+const WIDE_READING = 900
+
+const NO_SUBLINKS: readonly string[] = []
 
 const looks = StyleSheet.create({
   page: {
@@ -884,34 +923,94 @@ const looks = StyleSheet.create({
 export function pickBlogPostShape(layout: BlogPostLayout): BlogPostShape {
   switch (layout) {
     case 'centered':
-      return { cover: 'hero', column: 'narrow', quote: false, rail: false, tone: 'default' }
+      return {
+        cover: 'hero',
+        column: 'narrow',
+        quote: false,
+        rail: false,
+        tone: 'default',
+      }
 
     case 'leftAligned':
-      return { cover: 'inset', column: 'narrow', quote: false, rail: false, tone: 'default' }
+      return {
+        cover: 'inset',
+        column: 'narrow',
+        quote: false,
+        rail: false,
+        tone: 'default',
+      }
 
     case 'heroSplit':
-      return { cover: 'split', column: 'narrow', quote: false, rail: false, tone: 'default' }
+      return {
+        cover: 'split',
+        column: 'narrow',
+        quote: false,
+        rail: false,
+        tone: 'default',
+      }
 
     case 'sidebar':
-      return { cover: 'hero', column: 'narrow', quote: false, rail: true, tone: 'default' }
+      return {
+        cover: 'hero',
+        column: 'narrow',
+        quote: false,
+        rail: true,
+        tone: 'default',
+      }
 
     case 'wideCover':
-      return { cover: 'band', column: 'narrow', quote: false, rail: false, tone: 'default' }
+      return {
+        cover: 'band',
+        column: 'narrow',
+        quote: false,
+        rail: false,
+        tone: 'default',
+      }
 
     case 'cardCover':
-      return { cover: 'card', column: 'narrow', quote: false, rail: false, tone: 'default' }
+      return {
+        cover: 'card',
+        column: 'narrow',
+        quote: false,
+        rail: false,
+        tone: 'default',
+      }
 
     case 'quoteLead':
-      return { cover: 'inset', column: 'narrow', quote: true, rail: false, tone: 'default' }
+      return {
+        cover: 'inset',
+        column: 'narrow',
+        quote: true,
+        rail: false,
+        tone: 'default',
+      }
 
     case 'minimal':
-      return { cover: 'none', column: 'narrow', quote: false, rail: false, tone: 'default' }
+      return {
+        cover: 'none',
+        column: 'narrow',
+        quote: false,
+        rail: false,
+        tone: 'default',
+      }
 
     case 'branded':
-      return { cover: 'hero', column: 'narrow', quote: false, rail: false, tone: 'brand' }
+      return {
+        cover: 'hero',
+        column: 'narrow',
+        quote: false,
+        rail: false,
+        tone: 'brand',
+      }
 
     case 'longForm':
-      return { cover: 'hero', column: 'wide', quote: false, rail: false, tone: 'default' }
+      return {
+        cover: 'hero',
+        column: 'wide',
+        quote: false,
+        rail: false,
+        tone: 'default',
+      }
   }
 }
 
@@ -936,32 +1035,6 @@ function pickCoverLook(cover: BlogPostCover) {
       return null
   }
 }
-
-const CIRCLE_DIVISOR = 2
-const HEADLINE_LINE_HEIGHT = 52
-const HEADLINE_SIZE = 40
-const BAND_COVER_HEIGHT = 200
-const COVER_HEIGHT = 180
-const HERO_COVER_HEIGHT = 260
-const INSET_COVER_HEIGHT = 140
-const SPLIT_COVER_HEIGHT = 240
-const LIST_DOT = 6
-const LIST_DOT_OFFSET = 7
-const NARROW_READING = 640
-const PARAGRAPH_LINE_HEIGHT = 26
-const PLATE_BORDER = 1
-const QUOTE_LINE_HEIGHT = 36
-const QUOTE_RULE = 3
-const RAIL_BASIS = 280
-const RAIL_MIN_WIDTH = 240
-const RAIL_WIDTH = 300
-const READING_BASIS = 380
-const RELATED_BASIS = 220
-const RELATED_WIDTH = 280
-const STANDFIRST_LINE_HEIGHT = 36
-const WIDE_READING = 900
-
-const NO_SUBLINKS: readonly string[] = []
 
 export const BLOG_POST_LAYOUTS: readonly BlogPostLayout[] = [
   'centered',

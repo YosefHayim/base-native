@@ -47,13 +47,13 @@ function listsEachFooterFamily() {
     size: 'large' | 'small',
     tone: 'plain' | 'branded',
   ) {
-    const family = MARKETING_FOOTER_VARIANTS.filter(function belongsToFamily(
-      variant,
-    ) {
-      const design = pickFooterDesign(variant)
+    const family = MARKETING_FOOTER_VARIANTS.filter(
+      function belongsToFamily(variant) {
+        const design = pickFooterDesign(variant)
 
-      return design.size == size && design.tone == tone
-    })
+        return design.size == size && design.tone == tone
+      },
+    )
 
     return family.length
   }

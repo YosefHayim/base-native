@@ -343,7 +343,10 @@ function showPricingSample(sample: PricingSample) {
 export function MarketingPricingSectionsPreview() {
   return (
     <SampleBoard>
-      <SampleGroup note={copy.statementCasesNote} title={copy.statementCasesTitle}>
+      <SampleGroup
+        note={copy.statementCasesNote}
+        title={copy.statementCasesTitle}
+      >
         {STATEMENT_SAMPLES.map(showPricingSample)}
       </SampleGroup>
 
@@ -355,7 +358,10 @@ export function MarketingPricingSectionsPreview() {
         {CARD_SAMPLES.map(showPricingSample)}
       </SampleGroup>
 
-      <SampleGroup note={copy.comparisonCasesNote} title={copy.comparisonCasesTitle}>
+      <SampleGroup
+        note={copy.comparisonCasesNote}
+        title={copy.comparisonCasesTitle}
+      >
         {COMPARISON_SAMPLES.map(showPricingSample)}
       </SampleGroup>
 

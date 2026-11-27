@@ -1,10 +1,10 @@
 import {
-  type MarketingTeamVariant,
   MarketingTeamSections,
+  type MarketingTeamVariant,
 } from 'base-native/marketing-team-sections'
+import { StyleSheet, View } from 'react-native'
 import copy from '@/copy/marketing-team-sections.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
-import { StyleSheet, View } from 'react-native'
 
 interface TeamSample {
   api: string
@@ -20,10 +20,26 @@ const SIMPLE_SAMPLES: readonly TeamSample[] = [
 ]
 
 const IMAGE_CARD_SAMPLES: readonly TeamSample[] = [
-  { api: copy.imageCard01Api, name: copy.imageCard01Name, variant: 'imageCard01' },
-  { api: copy.imageCard02Api, name: copy.imageCard02Name, variant: 'imageCard02' },
-  { api: copy.imageCard03Api, name: copy.imageCard03Name, variant: 'imageCard03' },
-  { api: copy.imageCard04Api, name: copy.imageCard04Name, variant: 'imageCard04' },
+  {
+    api: copy.imageCard01Api,
+    name: copy.imageCard01Name,
+    variant: 'imageCard01',
+  },
+  {
+    api: copy.imageCard02Api,
+    name: copy.imageCard02Name,
+    variant: 'imageCard02',
+  },
+  {
+    api: copy.imageCard03Api,
+    name: copy.imageCard03Name,
+    variant: 'imageCard03',
+  },
+  {
+    api: copy.imageCard04Api,
+    name: copy.imageCard04Name,
+    variant: 'imageCard04',
+  },
 ]
 
 const GLASS_SAMPLES: readonly TeamSample[] = [
@@ -47,7 +63,11 @@ function showTeamSample(sample: TeamSample) {
       span="full"
     >
       <View style={looks.fill}>
-        <MarketingTeamSections copy={copy} entrance="none" variant={sample.variant} />
+        <MarketingTeamSections
+          copy={copy}
+          entrance="none"
+          variant={sample.variant}
+        />
       </View>
     </SampleCase>
   )

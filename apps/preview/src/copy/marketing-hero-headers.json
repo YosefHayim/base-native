@@ -16,7 +16,12 @@
     "artBody": "A quiet home for notes, projects, and decisions.",
     "screenNav": ["Overview", "Projects", "Reports", "Settings"],
     "cardTitles": ["Launch plan", "Design review", "Weekly report", "Roadmap"],
-    "metricLabels": ["Active projects", "Tasks done", "Cycle time", "Team score"],
+    "metricLabels": [
+      "Active projects",
+      "Tasks done",
+      "Cycle time",
+      "Team score"
+    ],
     "metricValues": ["24", "128", "3.2 days", "94%"]
   },
   "splitImageTitle": "Split image",

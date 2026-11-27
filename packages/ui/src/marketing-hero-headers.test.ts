@@ -1,12 +1,11 @@
 import { describe, expect, test } from 'vitest'
-
-import {
-  MARKETING_HERO_HEADER_VARIANTS,
-  readHeroHeaderSpec,
-} from './marketing-hero-headers'
 import type {
   HeroHeaderFamily,
   MarketingHeroHeaderVariant,
+} from './marketing-hero-headers'
+import {
+  MARKETING_HERO_HEADER_VARIANTS,
+  readHeroHeaderSpec,
 } from './marketing-hero-headers'
 
 const EXPECTED_FAMILY_COUNTS: Readonly<Record<HeroHeaderFamily, number>> = {
@@ -84,9 +83,8 @@ function keepsElevenCardMockupDesigns() {
     return spec.family == 'cardMockup'
   }
 
-  const cardVariants = MARKETING_HERO_HEADER_VARIANTS.filter(
-    belongsToCardMockup,
-  )
+  const cardVariants =
+    MARKETING_HERO_HEADER_VARIANTS.filter(belongsToCardMockup)
   const cardCounts = cardVariants.map(readCardCount)
 
   expect(cardVariants).toHaveLength(11)

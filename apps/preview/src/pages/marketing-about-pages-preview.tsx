@@ -1,7 +1,7 @@
 import {
   MARKETING_ABOUT_LAYOUTS,
-  MarketingAboutPage,
   type MarketingAboutLayout,
+  MarketingAboutPage,
 } from 'base-native/marketing-about-pages'
 import { StyleSheet, View } from 'react-native'
 

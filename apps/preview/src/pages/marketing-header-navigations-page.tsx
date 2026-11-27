@@ -1,9 +1,7 @@
 import copy from '@/copy/marketing-header-navigations.json'
 import { ComponentPage } from '@/docs/component-page'
 import en from '@/en.json'
-import {
-  MarketingHeaderNavigationsPreview,
-} from '@/pages/marketing-header-navigations-preview'
+import { MarketingHeaderNavigationsPreview } from '@/pages/marketing-header-navigations-preview'
 
 export function MarketingHeaderNavigationsPage() {
   return (

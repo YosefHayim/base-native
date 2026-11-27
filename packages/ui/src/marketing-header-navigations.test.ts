@@ -2,9 +2,9 @@ import { describe, expect, test } from 'vitest'
 
 import {
   chunkGroups,
+  type MarketingHeaderGroup,
   pickColumnCount,
   pickShownGroups,
-  type MarketingHeaderGroup,
 } from './marketing-header-navigations'
 
 const productGroup: MarketingHeaderGroup = {

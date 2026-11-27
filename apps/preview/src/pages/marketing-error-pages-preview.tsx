@@ -1,6 +1,6 @@
 import {
-  MarketingErrorPages,
   type MarketingErrorLink,
+  MarketingErrorPages,
   type MarketingErrorVariant,
 } from 'base-native/marketing-error-pages'
 

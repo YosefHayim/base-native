@@ -86,6 +86,8 @@ interface SocialProofPalette {
   title: TextStyle
 }
 
+const LOGO_COLUMNS = 5
+
 export function SocialProofLogoStrip({
   appearance = 'default',
   logos,
@@ -218,7 +220,6 @@ const brandForeground = '#eef2ff'
 const brandMuted = '#c7d2fe'
 const brandAccent = '#a5b4fc'
 
-const logoColumns = 5
 const cardMinWidth = 220
 const dualMinWidth = 240
 const sectionMaxWidth = 960
@@ -477,7 +478,7 @@ export function groupLogosInRows<T>(
   items: readonly T[],
   perRow: number,
 ): T[][] {
-  const columnCount = perRow < 1 ? 1 : perRow
+  const columnCount = Math.max(perRow, 1)
   const rows: T[][] = []
 
   for (let start = 0; start < items.length; start += columnCount) {
@@ -578,10 +579,7 @@ function showSocialProofBody(
 
     case 'pressMentions':
       return (
-        <SocialProofPressMentions
-          appearance={appearance}
-          mentions={mentions}
-        />
+        <SocialProofPressMentions appearance={appearance} mentions={mentions} />
       )
 
     case 'multipleCards':
