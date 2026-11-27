@@ -1,0 +1,183 @@
+{
+  "title": "Marketing careers sections",
+  "description": "Careers sections for marketing sites: plain job listings, opportunity cards and grouped vacancy lists, with matching brand compositions.",
+  "eyebrow": "Careers",
+  "simpleTitle": "Build with a team that ships",
+  "cardTitle": "Find your next project",
+  "brandTitle": "Come build what is next",
+  "supporting": "Browse teams, locations and current openings.",
+  "primaryLabel": "See all roles",
+  "secondaryLabel": "Meet the team",
+  "viewLabel": "View role",
+  "featureLabel": "Featured role",
+  "roles": [
+    {
+      "id": "design-lead",
+      "title": "Senior product designer",
+      "department": "Design",
+      "location": "New York",
+      "commitment": "Full time"
+    },
+    {
+      "id": "mobile-engineer",
+      "title": "Mobile engineer",
+      "department": "Engineering",
+      "location": "Remote",
+      "commitment": "Full time"
+    },
+    {
+      "id": "researcher",
+      "title": "Design researcher",
+      "department": "Design",
+      "location": "Berlin",
+      "commitment": "Contract"
+    },
+    {
+      "id": "content-strategist",
+      "title": "Content strategist",
+      "department": "Marketing",
+      "location": "Remote",
+      "commitment": "Part time"
+    },
+    {
+      "id": "platform-engineer",
+      "title": "Platform engineer",
+      "department": "Engineering",
+      "location": "London",
+      "commitment": "Full time"
+    },
+    {
+      "id": "community-manager",
+      "title": "Community manager",
+      "department": "Marketing",
+      "location": "Austin",
+      "commitment": "Full time"
+    }
+  ],
+  "casesTitle": "Designs",
+  "casesNote": "Simple 01-04 use job listings and grouped vacancy lists. Card 01-04 use opportunity cards. Simple brand 01-04 reuse the plain layouts on the brand surface.",
+  "simple01Name": "Simple 01",
+  "simple01Api": "variant=\"simple01\"",
+  "simple02Name": "Simple 02",
+  "simple02Api": "variant=\"simple02\"",
+  "simple03Name": "Simple 03",
+  "simple03Api": "variant=\"simple03\"",
+  "simple04Name": "Simple 04",
+  "simple04Api": "variant=\"simple04\"",
+  "card01Name": "Card 01",
+  "card01Api": "variant=\"card01\"",
+  "card02Name": "Card 02",
+  "card02Api": "variant=\"card02\"",
+  "card03Name": "Card 03",
+  "card03Api": "variant=\"card03\"",
+  "card04Name": "Card 04",
+  "card04Api": "variant=\"card04\"",
+  "brand01Name": "Simple brand 01",
+  "brand01Api": "variant=\"simpleBrand01\"",
+  "brand02Name": "Simple brand 02",
+  "brand02Api": "variant=\"simpleBrand02\"",
+  "brand03Name": "Simple brand 03",
+  "brand03Api": "variant=\"simpleBrand03\"",
+  "brand04Name": "Simple brand 04",
+  "brand04Api": "variant=\"simpleBrand04\"",
+  "installCommand": "npx base-native add marketing-careers-sections",
+  "manualImport": "import { MarketingCareersSections } from 'base-native/marketing-careers-sections'",
+  "codeSample": "import { MarketingCareersSections } from 'base-native/marketing-careers-sections'\n\nexport function CareersSample() {\n  return (\n    <MarketingCareersSections\n      variant=\"card01\"\n      eyebrow=\"Careers\"\n      title=\"Find your next project\"\n      supporting=\"Browse teams, locations and current openings.\"\n      openings={[{\n        id: \"design-lead\",\n        title: \"Senior product designer\",\n        department: \"Design\",\n        location: \"New York\",\n        commitment: \"Full time\"\n      }]}\n      primaryLabel=\"See all roles\"\n      secondaryLabel=\"Meet the team\"\n      viewLabel=\"View role\"\n      featureLabel=\"Featured role\"\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "variant",
+      "kind": "simple01 | simple02 | simple03 | simple04 | card01 | card02 | card03 | card04 | simpleBrand01 | simpleBrand02 | simpleBrand03 | simpleBrand04",
+      "notes": "Required. Picks one of the twelve designs."
+    },
+    {
+      "name": "eyebrow",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "title",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "supporting",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "openings",
+      "kind": "readonly CareersOpening[]",
+      "notes": "Required. Needs at least one opening for the featured designs."
+    },
+    {
+      "name": "primaryLabel",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "secondaryLabel",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "viewLabel",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "featureLabel",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "onPrimaryPress",
+      "kind": "() => void",
+      "notes": "Optional. Called when the primary action is pressed."
+    },
+    {
+      "name": "onSecondaryPress",
+      "kind": "() => void",
+      "notes": "Optional. Called when the secondary action is pressed."
+    },
+    {
+      "name": "entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "CareersOpening id",
+      "kind": "string",
+      "notes": "Required. Stable key for the row or card."
+    },
+    {
+      "name": "CareersOpening title",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "CareersOpening department",
+      "kind": "string",
+      "notes": "Required. Grouped designs use it as the group heading."
+    },
+    {
+      "name": "CareersOpening location",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "CareersOpening commitment",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "CareersOpening onPress",
+      "kind": "() => void",
+      "notes": "Optional. Called when the opening action is pressed."
+    }
+  ]
+}
