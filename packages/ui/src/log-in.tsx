@@ -4,6 +4,7 @@ import { StyleSheet, Text, View } from 'react-native'
 import { Button } from './button'
 import { Entrance, type EntrancePreset } from './entrance'
 import { HeaderNavigation } from './header-navigation'
+import { Illustration } from './illustration'
 import { SocialButton, type SocialPlatform } from './social-button'
 import { TextField } from './text-field'
 import { theme } from './theme'
@@ -198,6 +199,8 @@ function LogInIllustrationPage({ screen }: LogInScreenProps) {
       </View>
 
       <View style={looks.plate}>
+        <Illustration entrance="none" size="md" subject="box" />
+
         <Text style={looks.plateLine}>{screen.plateLine}</Text>
       </View>
     </View>
@@ -307,7 +310,9 @@ const looks = StyleSheet.create({
     flexGrow: splitShare,
     flexShrink: splitShare,
     flexBasis: splitBasis,
+    alignItems: 'center',
     justifyContent: 'center',
+    gap: theme.dialogGap,
     minHeight: plateMinHeight,
     padding: theme.dialogPadding,
     backgroundColor: theme.secondary,

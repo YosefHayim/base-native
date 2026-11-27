@@ -1,0 +1,47 @@
+{
+  "title": "Icon",
+  "description": "Themeable line icons drawn from one 24-unit canvas with one stroke weight.",
+  "namesTitle": "Registered names",
+  "namesNote": "name picks an icon from the shared registry.",
+  "sizesTitle": "Sizes",
+  "sizesNote": "width and height default to 24. One value keeps the icon square.",
+  "tonesTitle": "Tones",
+  "tonesNote": "color reads a theme token by default, or takes a literal color.",
+  "small": "Small",
+  "medium": "Medium",
+  "large": "Large",
+  "foreground": "Foreground",
+  "muted": "Muted",
+  "destructive": "Destructive",
+  "smallApi": "height={16}\nwidth={16}",
+  "mediumApi": "height={24}\nwidth={24}",
+  "largeApi": "height={32}\nwidth={32}",
+  "foregroundApi": "color=\"foreground\"",
+  "mutedApi": "color=\"mutedForeground\"",
+  "destructiveApi": "color=\"destructive\"",
+  "installCommand": "npx base-native add icon",
+  "manualImport": "import { Icon } from 'base-native/icon'",
+  "codeSample": "import { Icon } from 'base-native/icon'\n\nexport function SearchIcon() {\n  return <Icon name=\"search\" color=\"mutedForeground\" width={20} />\n}",
+  "api": [
+    {
+      "name": "name",
+      "kind": "IconName",
+      "notes": "Required. Picks the registered path."
+    },
+    {
+      "name": "color",
+      "kind": "ColorToken | string",
+      "notes": "Default foreground."
+    },
+    {
+      "name": "width",
+      "kind": "number",
+      "notes": "Default 24, or the height when only height is set."
+    },
+    {
+      "name": "height",
+      "kind": "number",
+      "notes": "Default 24, or the width when only width is set."
+    }
+  ]
+}

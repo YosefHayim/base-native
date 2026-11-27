@@ -9,6 +9,8 @@ import {
   EmptyTitle,
 } from 'base-native/empty'
 import { FileIcon } from 'base-native/file-icon'
+import { Illustration } from 'base-native/illustration'
+import { PlusMark } from 'base-native/marks'
 import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import {
@@ -98,7 +100,7 @@ export function FeaturedIconEmpty() {
     <Empty entrance="none" style={looks.frame}>
       <EmptyHeader>
         <EmptyMedia variant="icon">
-          <Text style={looks.mediaMark}>{copy.featuredMark}</Text>
+          <PlusMark color={theme.foreground} />
         </EmptyMedia>
 
         <EmptyTitle>{copy.featuredTitle}</EmptyTitle>
@@ -126,7 +128,7 @@ export function IllustrationEmpty() {
   return (
     <Empty entrance="none" style={looks.frame}>
       <EmptyHeader>
-        <View style={looks.illustrationPlate} />
+        <Illustration entrance="none" size="sm" subject="box" />
 
         <EmptyTitle>{copy.illustrationTitle}</EmptyTitle>
 
@@ -222,7 +224,6 @@ export function EmptyPreview() {
   )
 }
 
-const illustrationSide = 96
 const clusterSpreadWidth = 168
 
 const looks = StyleSheet.create({
@@ -230,21 +231,10 @@ const looks = StyleSheet.create({
     width: '100%',
     maxWidth: theme.dialogMaxWidth,
   },
-  mediaMark: {
-    color: theme.foreground,
-    fontSize: theme.titleSize,
-    fontWeight: '500',
-  },
   confirmation: {
     color: theme.foreground,
     fontSize: theme.labelSize,
     textAlign: 'center',
-  },
-  illustrationPlate: {
-    width: illustrationSide,
-    height: illustrationSide,
-    borderRadius: theme.radiusLarge,
-    backgroundColor: theme.secondary,
   },
   cluster: {
     alignItems: 'center',

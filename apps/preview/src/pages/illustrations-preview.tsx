@@ -1,11 +1,11 @@
+import { Icon, type IconName } from 'base-native/icon'
 import {
   Illustration,
   type IllustrationSize,
   type IllustrationState,
   type IllustrationSubject,
-} from 'base-native/illustrations'
+} from 'base-native/illustration'
 import { theme } from 'base-native/theme'
-import { StyleSheet, Text } from 'react-native'
 
 import copy from '@/copy/illustrations.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
@@ -25,17 +25,17 @@ interface CenterCase {
   state: IllustrationState
   name: string
   api: string
-  mark: string
+  icon: IconName
   tone: string
 }
 
 interface CenterMarkProps {
-  mark: string
+  icon: IconName
   tone: string
 }
 
-function CenterMark({ mark, tone }: CenterMarkProps) {
-  return <Text style={[looks.mark, { color: tone }]}>{mark}</Text>
+function CenterMark({ icon, tone }: CenterMarkProps) {
+  return <Icon color={tone} height={24} name={icon} width={24} />
 }
 
 function showExample(item: ExampleCase) {
@@ -55,7 +55,7 @@ function showCenter(item: CenterCase) {
         state={item.state}
         subject={item.subject}
       >
-        <CenterMark mark={item.mark} tone={item.tone} />
+        <CenterMark icon={item.icon} tone={item.tone} />
       </Illustration>
     </SampleCase>
   )
@@ -82,13 +82,6 @@ export function IllustrationsPreview() {
     </SampleBoard>
   )
 }
-
-const looks = StyleSheet.create({
-  mark: {
-    fontSize: theme.titleSize,
-    fontWeight: '600',
-  },
-})
 
 const SMALL_EXAMPLES: readonly ExampleCase[] = [
   {
@@ -191,7 +184,7 @@ const CENTER_CASES: readonly CenterCase[] = [
     state: 'empty',
     name: copy.emptyCenter,
     api: copy.emptyCenterApi,
-    mark: copy.questionMark,
+    icon: 'info',
     tone: theme.foreground,
   },
   {
@@ -201,7 +194,7 @@ const CENTER_CASES: readonly CenterCase[] = [
     state: 'error',
     name: copy.errorCenter,
     api: copy.errorCenterApi,
-    mark: copy.exclamationMark,
+    icon: 'warning',
     tone: theme.destructive,
   },
 ]

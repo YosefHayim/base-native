@@ -37,11 +37,9 @@
   "emptyCenterApi": "state=\"empty\" children",
   "errorCenter": "Error center",
   "errorCenterApi": "state=\"error\" children",
-  "questionMark": "?",
-  "exclamationMark": "!",
-  "installCommand": "npx base-native add illustrations",
-  "manualImport": "import { Illustration } from 'base-native/illustrations'",
-  "codeSample": "import { Illustration } from 'base-native/illustrations'\n\nexport function IllustrationSample() {\n  return <Illustration subject=\"box\" size=\"md\" />\n}",
+  "installCommand": "npx base-native add illustration",
+  "manualImport": "import { Illustration } from 'base-native/illustration'",
+  "codeSample": "import { Illustration } from 'base-native/illustration'\n\nexport function IllustrationSample() {\n  return <Illustration subject=\"box\" size=\"md\" />\n}",
   "api": [
     {
       "name": "subject",
