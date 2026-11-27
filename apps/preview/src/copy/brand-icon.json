@@ -1,12 +1,12 @@
 {
   "title": "Brand icon",
-  "description": "Vendor marks with exact SVG geometry, controlled brand colors, and recorded provenance.",
+  "description": "Exact symbols from the pre-refactor social buttons and store glyphs, with a monochrome variant when a color is supplied.",
   "namesTitle": "Registered brands",
-  "namesNote": "name picks a mark. Each one renders its vendored SVG without redrawing the path.",
+  "namesNote": "name picks a mark. Each one renders its registered SVG without redrawing the path.",
   "overridesTitle": "Color override",
-  "overridesNote": "color replaces the inherited brand color on the vendored SVG.",
-  "sourceTitle": "Vendored source",
-  "sourceNote": "Google and Figma share the same 0 0 24 24 canvas as every other registered mark.",
+  "overridesNote": "color switches to the original monochrome geometry and replaces the inherited fill.",
+  "sourceTitle": "Original symbols",
+  "sourceNote": "Google keeps four color paths and TikTok keeps its offset canvas; the mono forms use single-color geometry.",
   "mono": "Monochrome",
   "brand": "Brand color",
   "google": "Google",
@@ -27,7 +27,7 @@
     {
       "name": "color",
       "kind": "string",
-      "notes": "Optional. Overrides the inherited fill color."
+      "notes": "Optional. Switches to the monochrome mark and overrides the inherited fill."
     },
     {
       "name": "width",
