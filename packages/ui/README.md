@@ -1,83 +1,74 @@
 # base-native
 
-Styled [React Native](https://reactnative.dev/) controls you keep in your app. One file per control, written with `StyleSheet` and `Animated`.
+Plain React Native controls you keep in your app. Each control is TypeScript source drawn with `StyleSheet` and `Animated`. React and React Native are the only peers.
 
-Docs: https://yosefhayim.github.io/base-native
+[![npm version](https://img.shields.io/npm/v/base-native.svg)](https://www.npmjs.com/package/base-native)
+[![license](https://img.shields.io/npm/l/base-native.svg)](https://github.com/YosefHayim/base-native/blob/main/packages/ui/LICENSE)
 
-## Why
-
-I could not find a React Native kit whose peers were **only [React](https://react.dev/) and React Native**. The ones I found were a Material theme, Tailwind classes, or a style compiler.
-
-base-native is the plain version of that kit. Each control is source you can read. The parts, variants, and sizes follow the [shadcn/ui](https://ui.shadcn.com) set, drawn with [`StyleSheet`](https://reactnative.dev/docs/stylesheet) and [`Animated`](https://reactnative.dev/docs/animated).
-
-Flags, icons, charts, and QR codes are paths, so those files use [react-native-svg](https://github.com/software-mansion/react-native-svg). Button, text field, switch, and dialog do not.
-
-## Quick start
-
-Needs [Node.js](https://nodejs.org/), [React](https://react.dev/) 19.3.0, and [React Native](https://reactnative.dev/) 0.88.1.
+## Install
 
 ```bash
 npm install base-native
-npx base-native add button
 ```
 
-That writes the control, and the files it imports, into `components/ui/`.
+Peer dependencies are `react@19.3.0` and `react-native@0.88.1`. Controls that draw flags, icons, charts, QR codes, and similar artwork use `react-native-svg`, which is installed as a direct dependency.
 
-## Usage
+## Use it
 
-Import a control:
+Import a control from its own path:
 
 ```tsx
 import { Button } from 'base-native/button'
 
-function SaveButton() {
-  return <Button label="Save" />
+export function SaveButton() {
+  return <Button label="Save" onPress={() => {}} />
 }
 ```
 
-That draws a primary button. `variant` is `primary`, `destructive`, `outline`, `secondary`, `ghost`, or `link`. `size` is `medium`, `extraSmall`, `small`, `large`, or an icon size.
+`Button` takes `variant` (`primary`, `destructive`, `outline`, `secondary`, `ghost`, or `link`) and `size` (`extraSmall`, `small`, `medium`, `large`, or an icon size). There is no `className` and no `asChild`.
 
-A text field takes `label`, `typedText`, `placeholder`, and `onType`. A switch takes `isOn` and `onToggle`. A dialog takes `isOpen`, `onOpenChange`, `title`, and `message`. There is no `className` and no `asChild`.
+You can also copy the source into your app:
 
-## How it works
+```bash
+npx base-native add button
+```
 
-`packages/ui` holds the controls. Each one is imported as `base-native/<name>`. `apps/preview` is the gallery.
+That writes `components/ui/button.tsx` and the local files it imports, so you can edit the control instead of wrapping it.
 
-On the web, the frame on a component page is an iframe of that control's preview route. On a phone, the same frame renders the native control.
+## Package layout
 
-A control is a `View`, `Text`, `Pressable`, or `Modal`. Motion is `Animated`. There is no NativeWind, no Reanimated, no Material theme, and no SwiftUI or Jetpack Compose layer.
+- `packages/ui` is the npm package. Its `src` files ship as TypeScript source.
+- One export path per control: `base-native/<name>`. There is no index barrel. See `exports` in `package.json` for the current list.
+- Theme values are available from `base-native/theme`.
+- `apps/preview` in the repository is the gallery used to develop the package.
 
-## Status and scope
+This is not a styling runtime. There is no NativeWind, Tailwind, Reanimated, Material theme, SwiftUI layer, or Jetpack Compose layer.
 
-Active. Version 1.0.0 is the first npm release.
+## Gallery and development
 
-It does not style with Tailwind, and it does not wrap platform controls from SwiftUI or Jetpack Compose.
+```bash
+pnpm install
+pnpm --filter preview dev:web
+```
 
-The benchmark page times `requestAnimationFrame` gaps on the JavaScript thread of the machine you run it on. It does not time the GPU, the UI thread, or a phone.
+The gallery runs at http://127.0.0.1:8090. Storybook runs at http://127.0.0.1:6006 after `pnpm storybook`.
 
-## Development
+Checks and the duplication baseline:
 
 ```bash
 pnpm lint
 pnpm lint:eslint
 pnpm typecheck
 pnpm test
-pnpm storybook
+pnpm check:duplication
 ```
 
-Storybook serves on http://127.0.0.1:6006. The gallery command does not load it, so the gallery bundle stays free of Storybook.
+`check:duplication` writes HTML, JSON, and AI-friendly reports to `reports/duplication/`. It does not set a CI threshold.
 
-The gallery needs [pnpm](https://pnpm.io/) 10.
+## Releases
 
-```bash
-git clone https://github.com/YosefHayim/base-native.git
-cd base-native
-pnpm install
-pnpm --filter preview dev:web
-```
-
-Open http://127.0.0.1:8090. You get the component list, and a page for each control.
+The package version lives only in `packages/ui/package.json`. An annotated `v*` tag on the default branch must match that version; the publish workflow runs the checks and publishes the package with npm provenance.
 
 ## License
 
-[MIT](LICENSE)
+[MIT](https://github.com/YosefHayim/base-native/blob/main/packages/ui/LICENSE)
