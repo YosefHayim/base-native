@@ -1,16 +1,12 @@
 import { createHash } from 'node:crypto'
 
 import { describe, expect, test } from 'vitest'
-
-import {
-  BRAND_ICON_PATHS,
-  BRAND_ICON_SVGS,
-} from './brand-icon-svgs'
 import {
   type BrandIconName,
   listBrandIconNames,
   readBrandIconDefinition,
 } from './brand-icon-registry'
+import { BRAND_ICON_PATHS, BRAND_ICON_SVGS } from './brand-icon-svgs'
 import { readStoreGlyphDefinition } from './mobile-app-store-registry'
 
 type BrandPathKey = keyof typeof BRAND_ICON_PATHS
@@ -48,12 +44,7 @@ const PATH_KEYS_BY_BRAND: Record<BrandIconName, readonly BrandPathKey[]> = {
   ],
   notion: ['notionPath'],
   reddit: ['redditPath'],
-  slack: [
-    'slackRedPath',
-    'slackBluePath',
-    'slackGreenPath',
-    'slackYellowPath',
-  ],
+  slack: ['slackRedPath', 'slackBluePath', 'slackGreenPath', 'slackYellowPath'],
   spotify: ['spotifyPath'],
   tiktok: ['tiktokPath', 'tiktokPath', 'tiktokPath'],
   twitch: ['twitchPath'],
@@ -271,9 +262,11 @@ function keepsSpecialPathAttributes() {
   expect(tiktok).toContain('transform="translate(0.8 -0.45)"')
   expect(twitter).toContain('fill-rule="evenodd"')
   expect(dribbleMono).toContain('fill-rule="evenodd"')
-  expect(playPaths.map(function readOpacity(tag) {
-    return readAttribute(tag, 'fill-opacity')
-  })).toEqual(['0.45', '0.7', '0.9', null])
+  expect(
+    playPaths.map(function readOpacity(tag) {
+      return readAttribute(tag, 'fill-opacity')
+    }),
+  ).toEqual(['0.45', '0.7', '0.9', null])
 }
 
 function throwsWhenTheNameIsUnknown() {
@@ -285,13 +278,28 @@ function throwsWhenTheNameIsUnknown() {
 }
 
 function describeListBrandIconNames() {
-  test('lists every social platform and Google Play', listsEverySocialPlatformAndGooglePlay)
-  test('gives every brand a viewBox and provenance', givesEveryBrandAViewBoxAndProvenance)
-  test('uses the registered symbol for every brand', usesTheRegisteredSymbolForEveryBrand)
+  test(
+    'lists every social platform and Google Play',
+    listsEverySocialPlatformAndGooglePlay,
+  )
+  test(
+    'gives every brand a viewBox and provenance',
+    givesEveryBrandAViewBoxAndProvenance,
+  )
+  test(
+    'uses the registered symbol for every brand',
+    usesTheRegisteredSymbolForEveryBrand,
+  )
   test('keeps the original viewBoxes', keepsTheOriginalViewBoxes)
-  test('keeps the pre-refactor path data byte for byte', keepsThePreRefactorPathDataByteForByte)
+  test(
+    'keeps the pre-refactor path data byte for byte',
+    keepsThePreRefactorPathDataByteForByte,
+  )
   test('keeps the original color layout', keepsTheOriginalColorLayout)
-  test('keeps mono geometry without embedded fills', keepsMonoGeometryWithoutEmbeddedFills)
+  test(
+    'keeps mono geometry without embedded fills',
+    keepsMonoGeometryWithoutEmbeddedFills,
+  )
   test('keeps special path attributes', keepsSpecialPathAttributes)
 }
 

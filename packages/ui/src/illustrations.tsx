@@ -1,7 +1,7 @@
 export {
   Illustration,
-  IllustrationIcon,
   type IllustrationDesign,
+  IllustrationIcon,
   type IllustrationIconProps,
   type IllustrationProps,
   type IllustrationSize,

@@ -33,7 +33,7 @@ function showOverride(item: BrandCase) {
     <SampleCase key={item.id} api={item.api} name={item.name} span="half">
       <View style={looks.iconWell}>
         <BrandIcon
-          color={item.id == 'mono' ? theme.foreground : undefined}
+          {...(item.id == 'mono' ? { color: theme.foreground } : {})}
           height={40}
           name={item.target}
           width={40}

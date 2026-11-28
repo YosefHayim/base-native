@@ -30,8 +30,12 @@ function sharesOneGlyphCanvas() {
 }
 
 function pointsToOfficialArtworkGuidanceWhereRequired() {
-  expect(readStoreGlyphDefinition('google-play').source).toContain('play.google.com')
-  expect(readStoreGlyphDefinition('apple-app-store').source).toContain('developer.apple.com')
+  expect(readStoreGlyphDefinition('google-play').source).toContain(
+    'play.google.com',
+  )
+  expect(readStoreGlyphDefinition('apple-app-store').source).toContain(
+    'developer.apple.com',
+  )
 }
 
 function throwsWhenTheStoreIsUnknown() {
