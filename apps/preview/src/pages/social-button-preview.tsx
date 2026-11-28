@@ -2,6 +2,7 @@ import {
   SocialButton,
   type SocialPlatform,
   type SocialTone,
+  listSocialPlatforms,
 } from 'base-native/social-button'
 import { theme } from 'base-native/theme'
 import { StyleSheet, View } from 'react-native'
@@ -39,7 +40,7 @@ function SocialPlate({ platform, tone, isIconOnly }: SocialPlateProps) {
     return (
       <SocialButton
         entrance="none"
-        label={readSocialLabel(platform)}
+        label={copy[platform]}
         platform={platform}
         tone={tone}
       />
@@ -66,7 +67,11 @@ function TonePlates({ tone, isIconOnly }: TonePlatesProps) {
     )
   }
 
-  return <View style={looks.line}>{SOCIAL_PLATFORMS.map(showPlatform)}</View>
+  return (
+    <View style={looks.line}>
+      {listSocialPlatforms().map(showPlatform)}
+    </View>
+  )
 }
 
 function showToneSample(sample: ToneSample) {
@@ -101,97 +106,6 @@ const looks = StyleSheet.create({
     gap: theme.actionGap,
   },
 })
-
-function readSocialLabel(platform: SocialPlatform): string {
-  switch (platform) {
-    case 'google':
-      return copy.google
-
-    case 'facebook':
-      return copy.facebook
-
-    case 'apple':
-      return copy.apple
-
-    case 'twitter':
-      return copy.twitter
-
-    case 'figma':
-      return copy.figma
-
-    case 'dribble':
-      return copy.dribble
-
-    case 'github':
-      return copy.github
-
-    case 'microsoft':
-      return copy.microsoft
-
-    case 'discord':
-      return copy.discord
-
-    case 'slack':
-      return copy.slack
-
-    case 'linkedin':
-      return copy.linkedin
-
-    case 'gitlab':
-      return copy.gitlab
-
-    case 'twitch':
-      return copy.twitch
-
-    case 'spotify':
-      return copy.spotify
-
-    case 'dropbox':
-      return copy.dropbox
-
-    case 'reddit':
-      return copy.reddit
-
-    case 'notion':
-      return copy.notion
-
-    case 'amazon':
-      return copy.amazon
-
-    case 'line':
-      return copy.line
-
-    case 'tiktok':
-      return copy.tiktok
-
-    case 'zoom':
-      return copy.zoom
-  }
-}
-
-const SOCIAL_PLATFORMS: readonly SocialPlatform[] = [
-  'google',
-  'facebook',
-  'apple',
-  'twitter',
-  'figma',
-  'dribble',
-  'github',
-  'microsoft',
-  'discord',
-  'slack',
-  'linkedin',
-  'gitlab',
-  'twitch',
-  'spotify',
-  'dropbox',
-  'reddit',
-  'notion',
-  'amazon',
-  'line',
-  'tiktok',
-  'zoom',
-]
 
 const TONE_SAMPLES: readonly ToneSample[] = [
   {
