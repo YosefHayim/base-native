@@ -26,11 +26,11 @@
     "dev": "expo start --host localhost --port 8090",
     "dev:web": "expo start --web --host localhost --port 8090",
     "lint": "pnpm -w exec eslint .",
-    "typecheck": "tsc --noEmit",
-    "test": "vitest run",
     "storybook": "storybook dev --port 6006 --host 127.0.0.1",
     "storybook:native": "STORYBOOK_ENABLED=true expo start --host localhost --port 8091",
-    "test:storybook": "vitest run --project=storybook"
+    "test": "vitest run",
+    "test:storybook": "vitest run --project=storybook",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@expo/ui": "58.0.29",

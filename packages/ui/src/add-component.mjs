@@ -1,7 +1,13 @@
 #!/usr/bin/env node
-import { copyFileSync, existsSync, mkdirSync, readFileSync } from 'node:fs'
+import {
+  copyFileSync,
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  realpathSync,
+} from 'node:fs'
 import { basename, dirname, join } from 'node:path'
-import { fileURLToPath, pathToFileURL } from 'node:url'
+import { fileURLToPath } from 'node:url'
 
 function pickComponentFile(name, sourceDirectory) {
   // Keeps names like button and context-menu, and rejects paths.
@@ -250,11 +256,11 @@ function isCli() {
   const entry = process.argv[1]
   const isMissing = entry == null
 
-  if (isMissing) {
+  if (isMissing || existsSync(entry) == false) {
     return false
   }
 
-  return import.meta.url == pathToFileURL(entry).href
+  return realpathSync(entry) == realpathSync(fileURLToPath(import.meta.url))
 }
 
 const isDirectRun = isCli()
