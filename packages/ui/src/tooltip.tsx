@@ -25,6 +25,7 @@ import {
 
 import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
+import { useControlledOpen } from './use-controlled-open'
 
 type TooltipShiftAxis = 'x' | 'y'
 
@@ -162,27 +163,14 @@ export function Tooltip({
   children,
   entrance = 'rise',
 }: TooltipProps) {
-  const [storedOpen, setStoredOpen] = useState(defaultOpen)
+  const { isOpen, changeOpen } = useControlledOpen(
+    open,
+    defaultOpen,
+    onOpenChange,
+  )
   const [triggerFrame, setTriggerFrame] = useState<WindowFrame | null>(null)
   const [rootFrame, setRootFrame] = useState<WindowFrame | null>(null)
   const rootRef = useRef<ViewInstance>(null)
-  const isOpen = readOpenFlag(open, storedOpen)
-
-  function changeOpen(nextOpen: boolean) {
-    const isUncontrolled = open == null
-
-    if (isUncontrolled) {
-      setStoredOpen(nextOpen)
-    }
-
-    const isMissingChange = onOpenChange == null
-
-    if (isMissingChange) {
-      return
-    }
-
-    onOpenChange(nextOpen)
-  }
 
   function rememberTriggerFrame(nextFrame: WindowFrame) {
     queueFrame(nextFrame, setTriggerFrame)
@@ -595,16 +583,6 @@ function readEntranceLook(
         ],
       }
   }
-}
-
-function readOpenFlag(passedOpen: boolean | undefined, storedOpen: boolean) {
-  const isControlled = passedOpen != null
-
-  if (isControlled) {
-    return passedOpen
-  }
-
-  return storedOpen
 }
 
 function keepWindowFrame(
