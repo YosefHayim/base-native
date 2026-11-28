@@ -108,31 +108,31 @@ function readWider(left: number, right: number): number {
 }
 
 // The control sets a font size and no line height. The system font adds 3.
-const systemLineExtra = 3
+const SYSTEM_LINE_EXTRA = 3
 
 // A system-font glyph is about half the font size.
-const labelAdvanceRatio = 0.5
-const labelLineHeight = theme.labelSize + systemLineExtra
-const titleLineHeight = theme.titleSize + systemLineExtra
-const labelGlyphWidth = theme.labelSize * labelAdvanceRatio
-const titleGlyphWidth = theme.titleSize * labelAdvanceRatio
-const choiceBorderWidth = 1
-const choiceVerticalChrome = theme.actionGap * 2 + choiceBorderWidth * 2
+
+const labelLineHeight = theme.labelSize + SYSTEM_LINE_EXTRA
+const titleLineHeight = theme.titleSize + SYSTEM_LINE_EXTRA
+const labelGlyphWidth = theme.labelSize * 0.5
+const titleGlyphWidth = theme.titleSize * 0.5
+const CHOICE_BORDER_WIDTH = 1
+const choiceVerticalChrome = theme.actionGap * 2 + CHOICE_BORDER_WIDTH * 2
 const choiceHorizontalChrome =
-  choiceBorderWidth * 2 +
+  CHOICE_BORDER_WIDTH * 2 +
   theme.fieldPaddingHorizontal * 2 +
   theme.actionGap +
   theme.switchThumb
 const choiceWordsHeight = labelLineHeight + theme.captionGap + labelLineHeight
-const choiceCount = 2
-const choiceGapCount = choiceCount - 1
-const stepChildCount = 3
-const stepGapCount = stepChildCount - 1
-const rootChildCount = 3
-const rootGapCount = rootChildCount - 1
+const CHOICE_COUNT = 2
+const choiceGapCount = CHOICE_COUNT - 1
+const STEP_CHILD_COUNT = 3
+const stepGapCount = STEP_CHILD_COUNT - 1
+const ROOT_CHILD_COUNT = 3
+const rootGapCount = ROOT_CHILD_COUNT - 1
 const choiceHeight = readChoiceHeight(choiceWordsHeight)
 const choicesHeight =
-  choiceHeight * choiceCount + theme.actionGap * choiceGapCount
+  choiceHeight * CHOICE_COUNT + theme.actionGap * choiceGapCount
 const stepHeight =
   titleLineHeight +
   labelLineHeight +
@@ -152,15 +152,15 @@ const monthlyChoiceWidth =
 const previousWidth =
   copy.previous.length * labelGlyphWidth +
   theme.buttonPaddingHorizontal * 2 +
-  choiceBorderWidth * 2
+  CHOICE_BORDER_WIDTH * 2
 const skipWidth =
   copy.skip.length * labelGlyphWidth +
   theme.buttonPaddingHorizontal * 2 +
-  choiceBorderWidth * 2
+  CHOICE_BORDER_WIDTH * 2
 const nextWidth =
   copy.next.length * labelGlyphWidth +
   theme.buttonPaddingHorizontal * 2 +
-  choiceBorderWidth * 2
+  CHOICE_BORDER_WIDTH * 2
 const actionRowWidth = previousWidth + skipWidth + nextWidth + theme.actionGap
 const widerChoice = readWider(weeklyChoiceWidth, monthlyChoiceWidth)
 const widerHeading = readWider(titleWidth, descriptionWidth)

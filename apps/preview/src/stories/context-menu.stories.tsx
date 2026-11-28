@@ -26,15 +26,13 @@ import { ContextMenuPreview } from '@/pages/context-menu-preview'
 
 const MENU_CHOICES = [copy.smallChoice, copy.largeChoice] as const
 
-const rowBorderWidth = 1
-
 const looks = StyleSheet.create({
   row: {
     width: '100%',
     justifyContent: 'center',
     minHeight: theme.controlHeightLarge,
     paddingHorizontal: theme.buttonPaddingSmall,
-    borderWidth: rowBorderWidth,
+    borderWidth: 1,
     borderColor: theme.border,
     borderRadius: theme.radiusMedium,
     backgroundColor: theme.background,

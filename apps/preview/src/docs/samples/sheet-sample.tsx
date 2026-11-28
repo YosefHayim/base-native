@@ -14,15 +14,13 @@ export function SheetSample() {
   )
 }
 
-const triggerBorderWidth = 1
-
 const looks = StyleSheet.create({
   trigger: {
     alignSelf: 'flex-start',
     justifyContent: 'center',
     minHeight: theme.controlHeight,
     paddingHorizontal: theme.buttonPaddingSmall,
-    borderWidth: triggerBorderWidth,
+    borderWidth: 1,
     borderColor: theme.border,
     borderRadius: theme.radiusMedium,
     backgroundColor: theme.background,

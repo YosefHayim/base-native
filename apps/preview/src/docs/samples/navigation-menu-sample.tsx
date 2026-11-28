@@ -31,15 +31,15 @@ export function NavigationMenuSample() {
 }
 
 // A 14px label is about 8px wide per letter, plus the trigger padding and mark.
-const labelCharWidth = 8
+
 const chevronWidth = theme.labelSize
 const gettingStartedWidth =
-  copy.gettingStarted.length * labelCharWidth +
+  copy.gettingStarted.length * 8 +
   theme.buttonPaddingHorizontal * 2 +
   theme.actionGap +
   chevronWidth
 const componentsWidth =
-  copy.components.length * labelCharWidth +
+  copy.components.length * 8 +
   theme.buttonPaddingHorizontal * 2 +
   theme.actionGap +
   chevronWidth

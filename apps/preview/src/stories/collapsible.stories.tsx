@@ -15,8 +15,6 @@ interface CollapsibleStoryProps {
   disabled: boolean
 }
 
-const triggerBorderWidth = 1
-
 const looks = StyleSheet.create({
   panel: {
     maxWidth: theme.dialogMaxWidth,
@@ -25,7 +23,7 @@ const looks = StyleSheet.create({
     backgroundColor: theme.background,
     borderColor: theme.border,
     borderRadius: theme.radiusMedium,
-    borderWidth: triggerBorderWidth,
+    borderWidth: 1,
     paddingHorizontal: theme.buttonPaddingSmall,
   },
   triggerLabel: {

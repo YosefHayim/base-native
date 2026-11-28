@@ -98,11 +98,9 @@ function showSingleLine() {
   return <SingleLineDivider />
 }
 
-const storyWidth = 240
-
 const looks = StyleSheet.create({
   hairline: {
-    width: storyWidth,
+    width: 240,
     flexDirection: 'row',
     alignItems: 'center',
     gap: theme.actionGap,

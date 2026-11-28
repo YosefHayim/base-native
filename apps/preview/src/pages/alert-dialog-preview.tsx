@@ -15,8 +15,6 @@ import { StyleSheet, Text } from 'react-native'
 import copy from '@/copy/alert-dialog.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
-const triggerBorderWidth = 1
-
 type AlertDialogContentSize = 'default' | 'sm'
 type AlertDialogLayout = 'stacked' | 'horizontal'
 type AlertDialogActionVariant =
@@ -104,7 +102,7 @@ const looks = StyleSheet.create({
     backgroundColor: theme.background,
     borderColor: theme.border,
     borderRadius: theme.radiusMedium,
-    borderWidth: triggerBorderWidth,
+    borderWidth: 1,
     paddingHorizontal: theme.buttonPaddingSmall,
     paddingVertical: theme.captionGap,
   },

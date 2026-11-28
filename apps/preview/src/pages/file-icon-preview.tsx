@@ -66,14 +66,12 @@ export function FileIconPreview() {
   )
 }
 
-const kindGap = 8
-
 const looks = StyleSheet.create({
   kinds: {
     alignItems: 'flex-start',
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: kindGap,
+    gap: 8,
     width: '100%',
   },
 })

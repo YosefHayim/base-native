@@ -20,10 +20,7 @@ export function VideoPlayerSample() {
   )
 }
 
-const videoFrameWidth = 16
-const videoFrameHeight = 9
 // Card content on the narrow grid, before the frame scales it.
-const narrowCardContentWidth = 220
-const videoSampleWidth = narrowCardContentWidth
-const videoSampleHeight =
-  (videoSampleWidth * videoFrameHeight) / videoFrameWidth
+
+const videoSampleWidth = 220
+const videoSampleHeight = (videoSampleWidth * 9) / 16

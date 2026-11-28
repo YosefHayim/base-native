@@ -6,8 +6,6 @@ interface DocsPageBodyProps {
   children: ReactNode
 }
 
-const enterMilliseconds = '200ms'
-
 export function DocsPageBody({ children }: DocsPageBodyProps) {
   return createElement(
     'div',
@@ -18,7 +16,7 @@ export function DocsPageBody({ children }: DocsPageBodyProps) {
         flexDirection: 'column',
         alignItems: 'center',
         animationName: 'docsPageEnter',
-        animationDuration: enterMilliseconds,
+        animationDuration: '200ms',
         animationTimingFunction: 'ease',
       },
     },

@@ -6,18 +6,15 @@ import { expect } from 'storybook/test'
 import copy from '@/copy/scroll-area.json'
 import { ScrollAreaPreview } from '@/pages/scroll-area-preview'
 
-const barSlotHeight = 176
-const barSlotWidth = 240
-
 const looks = StyleSheet.create({
   verticalSlot: {
     flexDirection: 'row',
     alignItems: 'stretch',
     alignSelf: 'flex-start',
-    height: barSlotHeight,
+    height: 176,
   },
   horizontalSlot: {
-    width: barSlotWidth,
+    width: 240,
     alignItems: 'stretch',
   },
 })

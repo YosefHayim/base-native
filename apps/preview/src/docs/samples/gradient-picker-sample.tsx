@@ -16,22 +16,17 @@ export function GradientPickerSample() {
   )
 }
 
-const previewWidth = 280
-const previewHeight = 140
-const swatchSide = 20
-const openingStopCount = 2
 // 14px copy lays out on an 18px line. The heading does not set a line height.
-const labelLineHeight = 18
-const stopGapCount = openingStopCount - 1
-const stopListHeight =
-  swatchSide * openingStopCount + theme.actionGap * stopGapCount
-const gradientSectionCount = 5
-const gradientGapCount = gradientSectionCount - 1
-const gradientSampleWidth = previewWidth
+
+const stopGapCount = 2 - 1
+const stopListHeight = 20 * 2 + theme.actionGap * stopGapCount
+
+const gradientGapCount = 5 - 1
+const gradientSampleWidth = 280
 const gradientSampleHeight =
-  previewHeight +
+  140 +
   theme.controlHeightSmall +
-  labelLineHeight +
+  18 +
   stopListHeight +
   theme.controlHeightSmall +
   theme.dialogGap * gradientGapCount

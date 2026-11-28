@@ -16,8 +16,6 @@ export function ContextMenuSample() {
   )
 }
 
-const rowBorderWidth = 1
-
 const looks = StyleSheet.create({
   plate: {
     alignSelf: 'stretch',
@@ -27,7 +25,7 @@ const looks = StyleSheet.create({
     justifyContent: 'center',
     minHeight: theme.controlHeightLarge,
     paddingHorizontal: theme.buttonPaddingSmall,
-    borderWidth: rowBorderWidth,
+    borderWidth: 1,
     borderColor: theme.border,
     borderRadius: theme.radiusMedium,
     backgroundColor: theme.background,

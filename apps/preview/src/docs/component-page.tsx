@@ -8,9 +8,6 @@ import { ComponentNeighbors } from './component-neighbors-bar'
 import { CopyCodeButton } from './copy-code-button'
 import { PreviewFrame } from './preview-frame'
 
-const pageMaxWidth = 1040
-const headingMaxWidth = 640
-
 interface ApiRow {
   name: string
   kind: string
@@ -188,14 +185,14 @@ export function ComponentPage({
 const looks = StyleSheet.create({
   page: {
     width: '100%',
-    maxWidth: pageMaxWidth,
+    maxWidth: 1040,
     alignSelf: 'center',
     marginHorizontal: 'auto',
     gap: 28,
   },
   heading: {
     gap: 8,
-    maxWidth: headingMaxWidth,
+    maxWidth: 640,
   },
   screenSlot: {
     alignItems: 'center',

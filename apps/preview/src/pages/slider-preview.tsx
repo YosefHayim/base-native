@@ -5,10 +5,8 @@ import { StyleSheet, Text, View } from 'react-native'
 import copy from '@/copy/slider.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
-const startingThumb = 40
-
 function createStartingThumbs(): readonly number[] {
-  return [startingThumb]
+  return [40]
 }
 
 export function SliderPreview() {

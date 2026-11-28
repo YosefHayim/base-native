@@ -13,7 +13,6 @@ import { Pressable, StyleSheet, Text, View } from 'react-native'
 import copy from '@/copy/sheet.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
-const TRIGGER_BORDER_WIDTH = 1
 const NO_ENTRANCE = 'none' as const
 
 interface ClauseChoice {
@@ -137,7 +136,7 @@ const looks = StyleSheet.create({
     justifyContent: 'center',
     minHeight: theme.controlHeight,
     paddingHorizontal: theme.buttonPaddingSmall,
-    borderWidth: TRIGGER_BORDER_WIDTH,
+    borderWidth: 1,
     borderColor: theme.border,
     borderRadius: theme.radiusMedium,
     backgroundColor: theme.background,
@@ -156,7 +155,7 @@ const looks = StyleSheet.create({
   clause: {
     borderColor: theme.border,
     borderRadius: theme.radiusMedium,
-    borderWidth: TRIGGER_BORDER_WIDTH,
+    borderWidth: 1,
     paddingHorizontal: theme.buttonPaddingSmall,
     paddingVertical: theme.buttonPaddingExtraSmall,
   },

@@ -112,9 +112,9 @@ import { TraceSample } from './samples/trace-sample'
 import { TreeViewSample } from './samples/tree-view-sample'
 import { VideoPlayerSample } from './samples/video-player-sample'
 
-export const cataloguePageGap = 28
-export const cataloguePageMaxWidth = 1040
-export const catalogueGridGap = 16
+export const CATALOGUE_PAGE_GAP = 28
+export const CATALOGUE_PAGE_MAX_WIDTH = 1040
+export const CATALOGUE_GRID_GAP = 16
 
 interface CatalogueCardProps {
   entry: CatalogueEntry
@@ -526,13 +526,11 @@ export function CatalogueCard({ entry }: CatalogueCardProps): ReactElement {
   }
 }
 
-const cardMinWidth = 220
-
 const looks = StyleSheet.create({
   card: {
     flexGrow: 1,
     flexShrink: 1,
-    flexBasis: cardMinWidth,
+    flexBasis: 220,
     gap: theme.captionGap,
     paddingVertical: 20,
     paddingHorizontal: 20,

@@ -22,11 +22,9 @@ export function AspectRatioPreview() {
   )
 }
 
-const frameWidth = 240
-
 const looks = StyleSheet.create({
   frame: {
-    width: frameWidth,
+    width: 240,
     backgroundColor: theme.secondary,
     borderRadius: theme.radiusMedium,
   },

@@ -604,9 +604,6 @@ export const Invite: Story = {
   play: pressInvite,
 }
 
-const cardBorderWidth = 1
-const progressWidth = 120
-
 const looks = StyleSheet.create({
   stack: {
     gap: theme.dialogGap,
@@ -626,7 +623,7 @@ const looks = StyleSheet.create({
     width: '100%',
     maxWidth: theme.dialogMaxWidth,
     padding: theme.dialogPadding,
-    borderWidth: cardBorderWidth,
+    borderWidth: 1,
     borderColor: theme.border,
     borderRadius: theme.radiusLarge,
     backgroundColor: theme.card,
@@ -656,6 +653,6 @@ const looks = StyleSheet.create({
     fontWeight: '500',
   },
   progress: {
-    width: progressWidth,
+    width: 120,
   },
 })

@@ -12,19 +12,14 @@ import {
   TooLargeUpload,
 } from '@/pages/file-upload-preview'
 
-const notesByteCount = 24_000
-const photoByteCount = 1_800_000
-const notesProgress = 40
-const photoProgress = 20
-
 function createSeedFiles(): UploadFile[] {
   return [
     {
       id: 'notes',
       name: copy.notes,
       kind: 'pdf',
-      byteCount: notesByteCount,
-      progress: notesProgress,
+      byteCount: 24_000,
+      progress: 40,
       status: 'uploading',
       statusLabel: copy.uploading,
     },
@@ -32,8 +27,8 @@ function createSeedFiles(): UploadFile[] {
       id: 'photo',
       name: copy.photo,
       kind: 'image',
-      byteCount: photoByteCount,
-      progress: photoProgress,
+      byteCount: 1_800_000,
+      progress: 20,
       status: 'failed',
       statusLabel: copy.failed,
     },
@@ -52,7 +47,7 @@ function ChosenUpload() {
       id: addedId,
       name: copy.notes,
       kind: 'pdf',
-      byteCount: notesByteCount,
+      byteCount: 24_000,
       progress: addedProgress,
       status: 'uploading',
       statusLabel: copy.uploading,

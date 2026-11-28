@@ -4,14 +4,12 @@ import { expect } from 'storybook/test'
 
 import copy from '@/copy/rating.json'
 
-const fullStars = 5
-
 function RatingBadgeStory() {
   return (
     <RatingBadge
       subtitle={copy.badgeSubtitle}
       title={copy.badgeTitle}
-      value={fullStars}
+      value={5}
     />
   )
 }

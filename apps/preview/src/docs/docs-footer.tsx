@@ -6,10 +6,6 @@ import { StyleSheet, Text, View } from 'react-native'
 import en from '../en.json'
 import { type DocsGroup, type DocsLink, docsGroups } from './docs-groups'
 
-const footerMaxWidth = 1040
-const footerScreenCount = 4
-const columnWidth = 160
-
 interface DocsFooterProps {
   isNarrow: boolean
 }
@@ -77,7 +73,7 @@ function createScreenColumn(group: DocsGroup | null): DocsGroup | null {
 
   return {
     title: group.title,
-    links: group.links.slice(0, footerScreenCount),
+    links: group.links.slice(0, 4),
   }
 }
 
@@ -201,7 +197,7 @@ const looks = StyleSheet.create({
   },
   inner: {
     width: '100%',
-    maxWidth: footerMaxWidth,
+    maxWidth: 1040,
     alignSelf: 'center',
     gap: 28,
   },
@@ -247,7 +243,7 @@ const looks = StyleSheet.create({
     gap: 28,
   },
   column: {
-    width: columnWidth,
+    width: 160,
     gap: 2,
   },
   columnTitle: {

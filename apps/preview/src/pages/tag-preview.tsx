@@ -3,14 +3,7 @@ import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, View } from 'react-native'
 import copy from '@/copy/tag.json'
-import {
-  SampleBoard,
-  SampleCase,
-  SampleGroup,
-  type SampleSpan,
-} from '@/docs/sample-case'
-
-const NARROW_SPAN: SampleSpan = 'third'
+import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
 interface ClosableTagProps {
   label: string
@@ -60,16 +53,12 @@ export function TagPreview() {
         <SampleCase
           api={copy.closableApi}
           name={copy.closableName}
-          span={NARROW_SPAN}
+          span={'third'}
         >
           <ClosableTags />
         </SampleCase>
 
-        <SampleCase
-          api={copy.plainApi}
-          name={copy.plainName}
-          span={NARROW_SPAN}
-        >
+        <SampleCase api={copy.plainApi} name={copy.plainName} span={'third'}>
           <PlainTag />
         </SampleCase>
       </SampleGroup>

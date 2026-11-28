@@ -11,14 +11,12 @@ export function AspectRatioSample() {
 const wideFrameRatio = 16 / 9
 
 // Sixteen by nine at the narrow catalogue slot, so the box stays under 168.
-const aspectFrameWidth = 180
-const frameBorderWidth = 1
 
 const looks = StyleSheet.create({
   frame: {
-    width: aspectFrameWidth,
+    width: 180,
     backgroundColor: theme.background,
-    borderWidth: frameBorderWidth,
+    borderWidth: 1,
     borderColor: theme.border,
     borderRadius: theme.radiusMedium,
   },

@@ -8,10 +8,7 @@ import { FittedSample } from './sample-frame'
 
 export function ScrollAreaSample() {
   return (
-    <FittedSample
-      sampleHeight={scrollSampleHeight}
-      sampleWidth={scrollSampleWidth}
-    >
+    <FittedSample sampleHeight={176} sampleWidth={240}>
       <ScrollArea entrance="none" style={looks.frame}>
         <View style={looks.lines}>{copy.lines.map(showScrollLine)}</View>
       </ScrollArea>
@@ -19,18 +16,14 @@ export function ScrollAreaSample() {
   )
 }
 
-const frameBorderWidth = 1
-
 // The preview frame: 240 wide and 176 tall.
-const scrollSampleWidth = 240
-const scrollSampleHeight = 176
 
 const looks = StyleSheet.create({
   frame: {
-    width: scrollSampleWidth,
-    height: scrollSampleHeight,
+    width: 240,
+    height: 176,
     overflow: 'hidden',
-    borderWidth: frameBorderWidth,
+    borderWidth: 1,
     borderColor: theme.border,
     borderRadius: theme.radiusMedium,
   },

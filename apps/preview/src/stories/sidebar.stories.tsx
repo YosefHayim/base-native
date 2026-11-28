@@ -22,8 +22,6 @@ import { expect } from 'storybook/test'
 
 import copy from '@/copy/sidebar.json'
 
-const previewMinHeight = 280
-
 const railMarks = [
   { mark: copy.railInbox, name: copy.firstPage },
   { mark: copy.railReports, name: copy.secondPage },
@@ -273,7 +271,7 @@ export const SectionSubheadings: Story = {
 const looks = StyleSheet.create({
   frame: {
     alignSelf: 'stretch',
-    minHeight: previewMinHeight,
+    minHeight: 280,
   },
   header: {
     color: theme.foreground,

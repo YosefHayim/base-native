@@ -33,32 +33,30 @@ export function ColorPickerSample() {
   )
 }
 
-const frameBorderWidth = 1
-const fieldHeight = 96
-const pickerWidth = 320
+const FRAME_BORDER_WIDTH = 1
+
 // 14px copy lays out on an 18px line. 16px copy lays out on a 20px line.
-const labelLineHeight = 18
-const bodyLineHeight = 20
-const sliderBlockHeight = labelLineHeight + theme.captionGap + theme.switchThumb
+
+const sliderBlockHeight = 18 + theme.captionGap + theme.switchThumb
 const formatRowHeight =
   theme.captionGap +
   theme.captionGap +
-  frameBorderWidth +
-  frameBorderWidth +
-  labelLineHeight
-const pickerChildCount = 5
-const pickerGapCount = pickerChildCount - 1
-const colorPickerSampleWidth = pickerWidth
+  FRAME_BORDER_WIDTH +
+  FRAME_BORDER_WIDTH +
+  18
+
+const pickerGapCount = 5 - 1
+const colorPickerSampleWidth = 320
 const colorPickerSampleHeight =
   theme.dialogPadding +
   theme.dialogPadding +
-  frameBorderWidth +
-  frameBorderWidth +
-  fieldHeight +
+  FRAME_BORDER_WIDTH +
+  FRAME_BORDER_WIDTH +
+  96 +
   sliderBlockHeight +
   sliderBlockHeight +
   formatRowHeight +
-  bodyLineHeight +
+  20 +
   theme.dialogGap * pickerGapCount
 
 const formatLabels = {

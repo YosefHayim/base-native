@@ -23,11 +23,7 @@ export function ProgressStepsSample() {
 }
 
 // 14px copy lays out on an 18px line. The track does not set a line height.
-const labelLineHeight = 18
+
 const progressSampleWidth = theme.dialogMaxWidth
 const progressSampleHeight =
-  labelLineHeight +
-  theme.actionGap +
-  theme.controlHeightSmall +
-  theme.captionGap +
-  labelLineHeight
+  18 + theme.actionGap + theme.controlHeightSmall + theme.captionGap + 18

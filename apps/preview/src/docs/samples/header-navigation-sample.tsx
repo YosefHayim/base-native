@@ -31,11 +31,10 @@ export function HeaderNavigationSample() {
   )
 }
 
-const headerBarMinHeight = 64
-const headerLineWidth = 1
-const headerLinkCount = 4
-const headerActionCount = 3
-const headerClusterCount = 3
+const HEADER_LINE_WIDTH = 1
+
+const HEADER_ACTION_COUNT = 3
+
 const headerChoicePadding = theme.buttonPaddingSmall * 2
 const headerBrandWidth = copy.productName.length * theme.bodySize
 const headerLinkLetters =
@@ -43,19 +42,19 @@ const headerLinkLetters =
   copy.calendar.length +
   copy.tasks.length +
   copy.notes.length
-const headerLinkGapCount = headerLinkCount - 1
+const headerLinkGapCount = 4 - 1
 const headerLinkWidth =
   headerLinkLetters * theme.labelSize +
-  headerLinkCount * headerChoicePadding +
+  4 * headerChoicePadding +
   headerLinkGapCount * theme.captionGap
 const headerActionLetters =
   copy.invite.length + copy.newNote.length + copy.menu.length
-const headerActionGapCount = headerActionCount - 1
+const headerActionGapCount = HEADER_ACTION_COUNT - 1
 const headerActionWidth =
   headerActionLetters * theme.labelSize +
-  headerActionCount * headerChoicePadding +
+  HEADER_ACTION_COUNT * headerChoicePadding +
   headerActionGapCount * theme.actionGap
-const headerClusterGapCount = headerClusterCount - 1
+const headerClusterGapCount = 3 - 1
 const headerSampleWidth =
   theme.dialogPadding +
   theme.dialogPadding +
@@ -63,7 +62,7 @@ const headerSampleWidth =
   headerLinkWidth +
   headerActionWidth +
   headerClusterGapCount * theme.actionGap
-const headerSampleHeight = headerBarMinHeight + headerLineWidth
+const headerSampleHeight = 64 + HEADER_LINE_WIDTH
 
 const harborLinks: readonly HeaderLink[] = [
   {

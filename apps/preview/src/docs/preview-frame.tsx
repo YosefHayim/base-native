@@ -2,11 +2,6 @@ import { theme } from 'base-native/theme'
 import type { ReactNode } from 'react'
 import { StyleSheet, View } from 'react-native'
 
-const canvasMinHeight = 320
-const phoneWidth = 880
-const phoneMinHeight = 480
-const phoneRadius = 28
-
 interface PreviewFrameProps {
   previewPath: string
   title: string
@@ -39,7 +34,7 @@ export function PreviewFrame({
 const looks = StyleSheet.create({
   canvas: {
     width: '100%',
-    minHeight: canvasMinHeight,
+    minHeight: 320,
     paddingVertical: 48,
     paddingHorizontal: 32,
     borderWidth: 1,
@@ -51,13 +46,13 @@ const looks = StyleSheet.create({
   },
   phone: {
     width: '100%',
-    maxWidth: phoneWidth,
-    minHeight: phoneMinHeight,
+    maxWidth: 880,
+    minHeight: 480,
     alignSelf: 'center',
     overflow: 'hidden',
     borderWidth: 1,
     borderColor: theme.border,
-    borderRadius: phoneRadius,
+    borderRadius: 28,
     backgroundColor: theme.background,
   },
 })

@@ -41,11 +41,9 @@ function MarkerStory({ label, variant = 'default' }: MarkerStoryProps) {
   )
 }
 
-const storyWidth = 240
-
 const looks = StyleSheet.create({
   frame: {
-    width: storyWidth,
+    width: 240,
   },
   iconDot: {
     width: theme.switchThumbSmall,

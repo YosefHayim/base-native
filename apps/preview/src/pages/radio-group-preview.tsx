@@ -12,9 +12,6 @@ import {
   type SampleSpan,
 } from '@/docs/sample-case'
 
-const VERTICAL_GROUP: RadioGroupOrientation = 'vertical'
-const HORIZONTAL_GROUP: RadioGroupOrientation = 'horizontal'
-
 const RADIO_CHOICES = [copy.comfortable, copy.compact]
 
 interface RadioCase {
@@ -31,14 +28,14 @@ interface RadioGroupPreviewProps {
 const VERTICAL_CASE: RadioCase = {
   api: copy.verticalApi,
   name: copy.verticalName,
-  orientation: VERTICAL_GROUP,
+  orientation: 'vertical',
   span: 'third',
 }
 
 const HORIZONTAL_CASE: RadioCase = {
   api: copy.horizontalApi,
   name: copy.horizontalName,
-  orientation: HORIZONTAL_GROUP,
+  orientation: 'horizontal',
   span: 'half',
 }
 
@@ -51,7 +48,7 @@ function showRadioChoice(choice: string) {
 }
 
 function pickRadioCase(orientation: RadioGroupOrientation): RadioCase {
-  const isHorizontal = orientation == HORIZONTAL_GROUP
+  const isHorizontal = orientation == 'horizontal'
 
   if (isHorizontal) {
     return HORIZONTAL_CASE
@@ -61,7 +58,7 @@ function pickRadioCase(orientation: RadioGroupOrientation): RadioCase {
 }
 
 export function RadioGroupPreview({
-  orientation = VERTICAL_GROUP,
+  orientation = 'vertical',
 }: RadioGroupPreviewProps) {
   const [pickedChoice, setPickedChoice] = useState(copy.comfortable)
   const radioCase = pickRadioCase(orientation)

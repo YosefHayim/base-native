@@ -18,13 +18,7 @@ import { DocsNavLink } from './docs-nav-link'
 import { DocsPageBody } from './docs-page-body'
 import { readThemeMode, storeThemeMode } from './theme-document'
 
-const sidebarWidth = 260
-const narrowWindowWidth = 768
-const narrowNavHeight = 220
-const groupTitleSize = 12
-const groupTitleTracking = 0.6
-const pagePadding = 48
-const narrowPagePadding = 20
+const NARROW_PAGE_PADDING = 20
 
 interface DocsShellProps {
   children: ReactNode
@@ -72,7 +66,7 @@ function DocsBrand({ onThemeModeChange, themeMode }: DocsBrandProps) {
 function DocsPage({ children }: DocsPageProps) {
   const pathname = usePathname()
   const viewport = useWindowDimensions()
-  const isNarrow = viewport.width < narrowWindowWidth
+  const isNarrow = viewport.width < 768
   const pagePaddingLook = isNarrow ? looks.narrowPagePadding : looks.pagePadding
 
   return (
@@ -91,7 +85,7 @@ function DocsPage({ children }: DocsPageProps) {
 
 export function DocsShell({ children }: DocsShellProps) {
   const viewport = useWindowDimensions()
-  const isNarrow = viewport.width < narrowWindowWidth
+  const isNarrow = viewport.width < 768
   const shellHeight = { height: viewport.height }
   const [themeMode, setThemeMode] = useState(readThemeMode)
 
@@ -148,7 +142,7 @@ const looks = StyleSheet.create({
     backgroundColor: theme.background,
   },
   sidebar: {
-    width: sidebarWidth,
+    width: 260,
     borderRightWidth: 1,
     borderRightColor: theme.border,
     backgroundColor: theme.sidebar,
@@ -174,7 +168,7 @@ const looks = StyleSheet.create({
     flex: 1,
   },
   narrowNav: {
-    maxHeight: narrowNavHeight,
+    maxHeight: 220,
     borderBottomWidth: 1,
     borderBottomColor: theme.border,
     backgroundColor: theme.sidebar,
@@ -190,9 +184,9 @@ const looks = StyleSheet.create({
   },
   groupTitle: {
     color: theme.mutedForeground,
-    fontSize: groupTitleSize,
+    fontSize: 12,
     fontWeight: '600',
-    letterSpacing: groupTitleTracking,
+    letterSpacing: 0.6,
     textTransform: 'uppercase',
     paddingHorizontal: 8,
     paddingBottom: 6,
@@ -208,14 +202,14 @@ const looks = StyleSheet.create({
   pagePadding: {
     width: '100%',
     alignItems: 'center',
-    paddingHorizontal: pagePadding,
+    paddingHorizontal: 48,
     paddingTop: 40,
     paddingBottom: 48,
   },
   narrowPagePadding: {
     width: '100%',
     alignItems: 'center',
-    paddingHorizontal: narrowPagePadding,
+    paddingHorizontal: NARROW_PAGE_PADDING,
     paddingTop: 24,
     paddingBottom: 32,
   },

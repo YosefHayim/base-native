@@ -24,30 +24,26 @@ export function InlineCtaSample() {
 }
 
 // Line boxes and label widths of this copy. The card does not set them.
-const titleLineHeight = 22
-const labelLineHeight = 18
-const supportingLineWidth = 368
-const notNowLabelWidth = 55
-const readNoteLabelWidth = 92
+
 const smallButtonPad = theme.buttonPaddingSmall + theme.buttonPaddingSmall
-const notNowButtonWidth = notNowLabelWidth + smallButtonPad
-const readNoteButtonWidth = readNoteLabelWidth + smallButtonPad
+const notNowButtonWidth = 55 + smallButtonPad
+const readNoteButtonWidth = 92 + smallButtonPad
 const buttonRowWidth = notNowButtonWidth + theme.actionGap + readNoteButtonWidth
-const cardBorderWidth = 1
-const copyWidthSlack = 8
+const CARD_BORDER_WIDTH = 1
+
 const inlineCtaSampleWidth =
   theme.dialogPadding +
   theme.dialogPadding +
-  cardBorderWidth +
-  cardBorderWidth +
-  supportingLineWidth +
+  CARD_BORDER_WIDTH +
+  CARD_BORDER_WIDTH +
+  368 +
   theme.dialogGap +
   buttonRowWidth +
-  copyWidthSlack
-const copyBlockHeight = titleLineHeight + theme.captionGap + labelLineHeight
+  8
+const copyBlockHeight = 22 + theme.captionGap + 18
 const inlineCtaSampleHeight =
   theme.dialogPadding +
   theme.dialogPadding +
-  cardBorderWidth +
-  cardBorderWidth +
+  CARD_BORDER_WIDTH +
+  CARD_BORDER_WIDTH +
   copyBlockHeight

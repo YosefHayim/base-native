@@ -6,10 +6,7 @@ import { FittedSample } from './sample-frame'
 
 export function CreditCardSample() {
   return (
-    <FittedSample
-      sampleHeight={creditCardSampleHeight}
-      sampleWidth={creditCardSampleWidth}
-    >
+    <FittedSample sampleHeight={creditCardSampleHeight} sampleWidth={280}>
       <CreditCard
         company={copy.company}
         entrance="none"
@@ -22,6 +19,6 @@ export function CreditCardSample() {
 }
 
 // The card face draws 280 wide, and 190 tall on a 316 grid.
-const creditCardSampleWidth = 280
+
 const creditCardHeightRatio = 190 / 316
-const creditCardSampleHeight = creditCardSampleWidth * creditCardHeightRatio
+const creditCardSampleHeight = 280 * creditCardHeightRatio

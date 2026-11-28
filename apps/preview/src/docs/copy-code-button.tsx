@@ -3,7 +3,6 @@ import { useEffect, useState } from 'react'
 import { Animated, Platform, Pressable, StyleSheet } from 'react-native'
 import Svg, { Path, Rect } from 'react-native-svg'
 
-const COPY_BUTTON_SIDE = 32
 const COPY_ICON_SIDE = 16
 const ICON_STROKE_WIDTH = 1.5
 
@@ -284,8 +283,8 @@ export function CopyCodeButton({
 
 const looks = StyleSheet.create({
   copyButton: {
-    width: COPY_BUTTON_SIDE,
-    height: COPY_BUTTON_SIDE,
+    width: 32,
+    height: 32,
     alignItems: 'center',
     justifyContent: 'center',
   },

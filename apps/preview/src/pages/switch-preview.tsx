@@ -5,7 +5,6 @@ import { StyleSheet, Text, View } from 'react-native'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 import en from '../en.json'
 
-const MEDIUM_SWITCH: SwitchSize = 'medium'
 const SWITCH_ENABLED = false
 
 interface SwitchSample {
@@ -89,7 +88,7 @@ const SWITCH_SAMPLES: readonly SwitchSample[] = [
     name: en.switchMediumName,
     label: en.switchLabel,
     api: en.switchMediumApi,
-    size: MEDIUM_SWITCH,
+    size: 'medium',
     isDisabled: SWITCH_ENABLED,
   },
   {
@@ -103,7 +102,7 @@ const SWITCH_SAMPLES: readonly SwitchSample[] = [
     name: en.switchDisabledLabel,
     label: en.switchDisabledLabel,
     api: en.switchDisabledApi,
-    size: MEDIUM_SWITCH,
+    size: 'medium',
     isDisabled: true,
   },
 ]

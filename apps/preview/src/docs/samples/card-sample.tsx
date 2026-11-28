@@ -14,7 +14,7 @@ import { FittedSample } from './sample-frame'
 
 export function CardSample() {
   return (
-    <FittedSample sampleHeight={cardSampleHeight} sampleWidth={cardSampleWidth}>
+    <FittedSample sampleHeight={cardSampleHeight} sampleWidth={180}>
       <Card entrance="none" style={looks.card}>
         <CardHeader>
           <CardTitle>{copy.cardTitle}</CardTitle>
@@ -28,26 +28,23 @@ export function CardSample() {
   )
 }
 
-const cardBorderWidth = 1
-const cardSampleWidth = 180
-const cardTitleLineCount = 2
-const cardDescriptionLineCount = 6
-const cardSampleSlack = 8
+const CARD_TITLE_LINE_COUNT = 2
+
 const cardTitleLineHeight = theme.titleSize + theme.switchInset
 const cardDescriptionLineHeight = theme.labelSize + theme.switchInset
 
 // The title and description wrap beside the action inside the 180 slot.
 const cardSampleHeight =
-  cardTitleLineCount * cardTitleLineHeight +
+  CARD_TITLE_LINE_COUNT * cardTitleLineHeight +
   theme.captionGap +
-  cardDescriptionLineCount * cardDescriptionLineHeight +
+  6 * cardDescriptionLineHeight +
   theme.dialogPadding * 2 +
-  cardBorderWidth * 2 +
-  cardSampleSlack
+  1 * 2 +
+  8
 
 const looks = StyleSheet.create({
   card: {
-    width: cardSampleWidth,
+    width: 180,
   },
   action: {
     color: theme.foreground,

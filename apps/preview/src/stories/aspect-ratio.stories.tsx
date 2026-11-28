@@ -6,11 +6,9 @@ import { expect } from 'storybook/test'
 
 import copy from '@/copy/aspect-ratio.json'
 
-const frameWidth = 240
-
 const looks = StyleSheet.create({
   frame: {
-    width: frameWidth,
+    width: 240,
     backgroundColor: theme.secondary,
     borderRadius: theme.radiusMedium,
   },

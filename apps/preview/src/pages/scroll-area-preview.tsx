@@ -4,10 +4,6 @@ import { StyleSheet, Text, View } from 'react-native'
 import copy from '@/copy/scroll-area.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
-const frameHeight = 176
-const frameWidth = 240
-const frameBorderWidth = 1
-
 function showScrollLine(line: string) {
   return (
     <Text key={line} style={looks.line}>
@@ -32,10 +28,10 @@ export function ScrollAreaPreview() {
 
 const looks = StyleSheet.create({
   frame: {
-    height: frameHeight,
-    width: frameWidth,
+    height: 176,
+    width: 240,
     overflow: 'hidden',
-    borderWidth: frameBorderWidth,
+    borderWidth: 1,
     borderColor: theme.border,
     borderRadius: theme.radiusMedium,
   },

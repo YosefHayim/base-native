@@ -14,12 +14,9 @@ export function CalendarSample() {
   )
 }
 
-const dayColumnCount = 7
-const weekRowCount = 6
-const weekdayRowCount = 1
-const calendarRowCount = weekdayRowCount + weekRowCount
+const calendarRowCount = 1 + 6
 const calendarGapCount = calendarRowCount - 1
-const calendarSampleWidth = dayColumnCount * theme.controlHeight
+const calendarSampleWidth = 7 * theme.controlHeight
 const calendarGridHeight =
   calendarRowCount * theme.controlHeight + calendarGapCount * theme.actionGap
 const calendarSampleHeight =

@@ -23,10 +23,6 @@ import {
 import copy from '@/copy/chart.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
-const shortBarHeight = 40
-const middleBarHeight = 80
-const tallBarHeight = 120
-
 const chartSeries = {
   january: { label: copy.january },
   february: { label: copy.february },
@@ -53,13 +49,13 @@ const looks = StyleSheet.create({
     backgroundColor: theme.primary,
   },
   shortBar: {
-    height: shortBarHeight,
+    height: 40,
   },
   middleBar: {
-    height: middleBarHeight,
+    height: 80,
   },
   tallBar: {
-    height: tallBarHeight,
+    height: 120,
   },
 })
 
@@ -72,17 +68,17 @@ interface ChartSample {
 const CHART_BARS: readonly ChartSample[] = [
   {
     name: copy.january,
-    amount: String(shortBarHeight),
+    amount: String(40),
     barLook: [looks.bar, looks.shortBar],
   },
   {
     name: copy.february,
-    amount: String(middleBarHeight),
+    amount: String(80),
     barLook: [looks.bar, looks.middleBar],
   },
   {
     name: copy.march,
-    amount: String(tallBarHeight),
+    amount: String(120),
     barLook: [looks.bar, looks.tallBar],
   },
 ]

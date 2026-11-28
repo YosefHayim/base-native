@@ -163,9 +163,6 @@ export function UtilityButtonsPreview() {
   )
 }
 
-const CAPTION_GAP = 4
-const CAPTION_SIZE = 12
-
 const looks = StyleSheet.create({
   row: {
     width: '100%',
@@ -176,11 +173,11 @@ const looks = StyleSheet.create({
   },
   stack: {
     alignItems: 'center',
-    gap: CAPTION_GAP,
+    gap: 4,
   },
   caption: {
     color: theme.mutedForeground,
-    fontSize: CAPTION_SIZE,
+    fontSize: 12,
   },
 })
 

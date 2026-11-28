@@ -8,16 +8,11 @@ import { expect } from 'storybook/test'
 
 import copy from '@/copy/pie-chart.json'
 
-const designHours = 42
-const researchHours = 28
-const buildHours = 18
-const launchHours = 12
-
 const sampleSlices: readonly PieSlice[] = [
-  { amount: designHours, name: copy.designName },
-  { amount: researchHours, name: copy.researchName },
-  { amount: buildHours, name: copy.buildName },
-  { amount: launchHours, name: copy.launchName },
+  { amount: 42, name: copy.designName },
+  { amount: 28, name: copy.researchName },
+  { amount: 18, name: copy.buildName },
+  { amount: 12, name: copy.launchName },
 ]
 
 interface PieStoryProps {

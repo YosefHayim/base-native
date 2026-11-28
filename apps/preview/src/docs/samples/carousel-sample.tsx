@@ -14,10 +14,7 @@ import { FittedSample } from './sample-frame'
 
 export function CarouselSample() {
   return (
-    <FittedSample
-      sampleHeight={carouselSampleHeight}
-      sampleWidth={carouselSampleWidth}
-    >
+    <FittedSample sampleHeight={carouselSampleHeight} sampleWidth={280}>
       <Carousel entrance="none">
         <View style={looks.frame}>
           <CarouselContent style={looks.viewport}>
@@ -34,20 +31,16 @@ export function CarouselSample() {
   )
 }
 
-const frameBorderWidth = 1
+const FRAME_BORDER_WIDTH = 1
 
 // The preview frame: 280 wide, with a 176 slide viewport.
-const slideFrameHeight = 176
-const carouselSampleWidth = 280
+
 const carouselSampleHeight =
-  slideFrameHeight +
-  frameBorderWidth * 2 +
-  theme.actionGap +
-  theme.controlHeight
+  176 + FRAME_BORDER_WIDTH * 2 + theme.actionGap + theme.controlHeight
 
 const looks = StyleSheet.create({
   frame: {
-    borderWidth: frameBorderWidth,
+    borderWidth: FRAME_BORDER_WIDTH,
     borderColor: theme.border,
     borderRadius: theme.radiusMedium,
     backgroundColor: theme.secondary,
@@ -55,14 +48,14 @@ const looks = StyleSheet.create({
   },
   viewport: {
     width: '100%',
-    height: slideFrameHeight,
+    height: 176,
   },
   plate: {
     flexGrow: 1,
     alignItems: 'center',
     justifyContent: 'center',
     margin: theme.actionGap,
-    borderWidth: frameBorderWidth,
+    borderWidth: FRAME_BORDER_WIDTH,
     borderColor: theme.border,
     borderRadius: theme.radiusMedium,
     backgroundColor: theme.background,

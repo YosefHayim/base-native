@@ -15,7 +15,7 @@ export function RatingSample() {
         entrance="none"
         subtitle={copy.badgeSubtitle}
         title={copy.badgeTitle}
-        value={fullScore}
+        value={5}
       />
     </FittedSample>
   )
@@ -31,22 +31,17 @@ function readWider(left: number, right: number): number {
   return right
 }
 
-const fullScore = 5
-const wreathWidth = 36
-const wreathHeight = 81
-const wreathOverlap = 2
-const starCount = 5
-const starSide = 16
-const starGap = 2
+const WREATH_OVERLAP = 2
+const STAR_COUNT = 5
 
 // A system-font glyph is about half the font size. Size m draws a 16 star.
-const labelAdvanceRatio = 0.5
-const labelGlyphWidth = theme.labelSize * labelAdvanceRatio
-const starGapCount = starCount - 1
-const starRowWidth = starCount * starSide + starGapCount * starGap
+
+const labelGlyphWidth = theme.labelSize * 0.5
+const starGapCount = STAR_COUNT - 1
+const starRowWidth = STAR_COUNT * 16 + starGapCount * 2
 const badgeTitleWidth = copy.badgeTitle.length * labelGlyphWidth
 const badgeMiddleWidth =
   readWider(badgeTitleWidth, starRowWidth) + labelGlyphWidth
 const ratingSampleWidth =
-  wreathWidth + wreathWidth - wreathOverlap - wreathOverlap + badgeMiddleWidth
-const ratingSampleHeight = wreathHeight
+  36 + 36 - WREATH_OVERLAP - WREATH_OVERLAP + badgeMiddleWidth
+const ratingSampleHeight = 81

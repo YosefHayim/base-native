@@ -42,15 +42,11 @@ export function MessageScrollerPreview() {
   )
 }
 
-const previewHeight = 176
-const previewWidth = 280
-const frameBorderWidth = 1
-
 const looks = StyleSheet.create({
   frame: {
-    height: previewHeight,
-    width: previewWidth,
-    borderWidth: frameBorderWidth,
+    height: 176,
+    width: 280,
+    borderWidth: 1,
     borderColor: theme.border,
     borderRadius: theme.radiusMedium,
     backgroundColor: theme.background,

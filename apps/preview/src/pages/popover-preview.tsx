@@ -40,14 +40,12 @@ export function PopoverPreview() {
   )
 }
 
-const triggerBorderWidth = 1
-
 const looks = StyleSheet.create({
   trigger: {
     backgroundColor: theme.background,
     borderColor: theme.border,
     borderRadius: theme.radiusMedium,
-    borderWidth: triggerBorderWidth,
+    borderWidth: 1,
     justifyContent: 'center',
     minHeight: theme.controlHeight,
     paddingHorizontal: theme.buttonPaddingSmall,

@@ -15,10 +15,7 @@ import { FittedSample } from './sample-frame'
 
 export function MessageScrollerSample() {
   return (
-    <FittedSample
-      sampleHeight={scrollerSampleHeight}
-      sampleWidth={scrollerSampleWidth}
-    >
+    <FittedSample sampleHeight={176} sampleWidth={280}>
       <MessageScrollerProvider>
         <MessageScroller entrance="none" style={looks.frame}>
           <MessageScrollerViewport>
@@ -35,15 +32,12 @@ export function MessageScrollerSample() {
 }
 
 // The preview draws this control in a 280 by 176 frame.
-const scrollerSampleWidth = 280
-const scrollerSampleHeight = 176
-const scrollerBorderWidth = 1
 
 const looks = StyleSheet.create({
   frame: {
-    height: scrollerSampleHeight,
-    width: scrollerSampleWidth,
-    borderWidth: scrollerBorderWidth,
+    height: 176,
+    width: 280,
+    borderWidth: 1,
     borderColor: theme.border,
     borderRadius: theme.radiusMedium,
     backgroundColor: theme.background,

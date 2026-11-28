@@ -10,8 +10,6 @@ import {
 import copy from '@/copy/marketing-header-navigations.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
-const ENTRANCE_NONE = 'none'
-
 const workspaceGroup: MarketingHeaderGroup = {
   heading: copy.workspaceHeading,
   links: [
@@ -303,7 +301,7 @@ function showHeaderSample(sample: HeaderSample) {
       name={sample.name}
       span="full"
     >
-      <MarketingHeaderNavigation {...sample.props} entrance={ENTRANCE_NONE} />
+      <MarketingHeaderNavigation {...sample.props} entrance={'none'} />
     </SampleCase>
   )
 }

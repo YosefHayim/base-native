@@ -6,10 +6,7 @@ import { FittedSample } from './sample-frame'
 
 export function BubbleSample() {
   return (
-    <FittedSample
-      sampleHeight={bubbleSampleHeight}
-      sampleWidth={bubbleSampleWidth}
-    >
+    <FittedSample sampleHeight={46} sampleWidth={250}>
       <Bubble entrance="none">
         <BubbleContent>{copy.startMessage}</BubbleContent>
       </Bubble>
@@ -18,5 +15,3 @@ export function BubbleSample() {
 }
 
 // The start message on one line, plus the bubble padding.
-const bubbleSampleWidth = 250
-const bubbleSampleHeight = 46

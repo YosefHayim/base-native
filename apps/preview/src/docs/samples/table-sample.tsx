@@ -45,15 +45,15 @@ export function TableSample() {
 const nameColumnWidth = theme.controlHeight * 4
 const roleColumnWidth = theme.controlHeight * 3
 const deskColumnWidth = theme.controlHeight * 3
-const tablePersonCount = 3
-const tableLineBorderWidth = 1
+const TABLE_PERSON_COUNT = 3
+
 // Extra gap keeps the row inside the horizontal scrollport.
 const tableSampleWidth =
   nameColumnWidth + roleColumnWidth + deskColumnWidth + theme.actionGap
 const tableSampleHeight =
   theme.controlHeightLarge +
-  tablePersonCount * theme.controlHeight +
-  (tablePersonCount + 1) * tableLineBorderWidth +
+  TABLE_PERSON_COUNT * theme.controlHeight +
+  (TABLE_PERSON_COUNT + 1) * 1 +
   theme.actionGap
 
 const looks = StyleSheet.create({

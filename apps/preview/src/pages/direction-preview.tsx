@@ -137,8 +137,6 @@ export function DirectionPreview() {
   )
 }
 
-const hairlineWidth = 1
-
 const looks = StyleSheet.create({
   stack: {
     width: '100%',
@@ -153,7 +151,7 @@ const looks = StyleSheet.create({
     minHeight: theme.controlHeight,
     paddingHorizontal: theme.buttonPaddingHorizontal,
     borderRadius: theme.radiusMedium,
-    borderWidth: hairlineWidth,
+    borderWidth: 1,
     borderColor: theme.border,
     backgroundColor: theme.background,
     alignItems: 'center',
@@ -174,7 +172,7 @@ const looks = StyleSheet.create({
   frame: {
     alignSelf: 'stretch',
     paddingVertical: theme.buttonPaddingSmall,
-    borderWidth: hairlineWidth,
+    borderWidth: 1,
     borderColor: theme.border,
     borderRadius: theme.radiusMedium,
   },

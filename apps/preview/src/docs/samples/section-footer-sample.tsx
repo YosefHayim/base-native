@@ -28,18 +28,15 @@ export function SectionFooterSample() {
 }
 
 // Label widths of the footer copy at 14px medium. The row does not set them.
-const leaveLabelWidth = 51
-const keepLabelWidth = 62
+
 const mediumButtonPad =
   theme.buttonPaddingHorizontal + theme.buttonPaddingHorizontal
-const leaveButtonWidth = leaveLabelWidth + mediumButtonPad
-const keepButtonWidth = keepLabelWidth + mediumButtonPad
-const copyWidthSlack = 8
-const footerBorderWidth = 1
+const leaveButtonWidth = 51 + mediumButtonPad
+const keepButtonWidth = 62 + mediumButtonPad
+
 const footerSampleWidth =
-  leaveButtonWidth + theme.actionGap + keepButtonWidth + copyWidthSlack
-const footerSampleHeight =
-  theme.dialogGap + theme.controlHeight + footerBorderWidth
+  leaveButtonWidth + theme.actionGap + keepButtonWidth + 8
+const footerSampleHeight = theme.dialogGap + theme.controlHeight + 1
 
 function showFooterAction(action: FooterAction) {
   return (

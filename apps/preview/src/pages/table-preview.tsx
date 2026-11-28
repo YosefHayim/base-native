@@ -12,14 +12,7 @@ import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 import copy from '@/copy/table.json'
-import {
-  SampleBoard,
-  SampleCase,
-  SampleGroup,
-  type SampleSpan,
-} from '@/docs/sample-case'
-
-const FULL_TABLE: SampleSpan = 'full'
+import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
 interface DeskPerson {
   name: string
@@ -208,12 +201,12 @@ export function TablePreview() {
         <SampleCase
           api={copy.selectionApi}
           name={copy.selectionName}
-          span={FULL_TABLE}
+          span={'full'}
         >
           <TableSelectionPreview />
         </SampleCase>
 
-        <SampleCase api={copy.emptyApi} name={copy.emptyName} span={FULL_TABLE}>
+        <SampleCase api={copy.emptyApi} name={copy.emptyName} span={'full'}>
           <TableEmptyPreview />
         </SampleCase>
       </SampleGroup>

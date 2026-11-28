@@ -18,12 +18,11 @@ export function ToggleGroupSample() {
   )
 }
 
-const toggleChoiceCount = 3
 const toggleLetterCount =
   copy.left.length + copy.center.length + copy.right.length
 const toggleChoicePadding = theme.buttonPaddingHorizontal * 2
 const toggleSampleWidth =
-  toggleLetterCount * theme.labelSize + toggleChoiceCount * toggleChoicePadding
+  toggleLetterCount * theme.labelSize + 3 * toggleChoicePadding
 const toggleSampleHeight = theme.controlHeight
 
 function showToggleChoice(choice: string) {

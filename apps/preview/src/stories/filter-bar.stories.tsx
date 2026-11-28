@@ -449,9 +449,6 @@ export const DropdownActive: Story = {
   render: showDropdownActive,
 }
 
-const tabsWidth = 280
-const triggerBorderWidth = 1
-
 const looks = StyleSheet.create({
   stack: {
     alignItems: 'flex-start',
@@ -459,7 +456,7 @@ const looks = StyleSheet.create({
     width: '100%',
   },
   tabs: {
-    width: tabsWidth,
+    width: 280,
   },
   trigger: {
     flexDirection: 'row',
@@ -470,7 +467,7 @@ const looks = StyleSheet.create({
     backgroundColor: theme.background,
     borderColor: theme.border,
     borderRadius: theme.radiusMedium,
-    borderWidth: triggerBorderWidth,
+    borderWidth: 1,
   },
   triggerLabel: {
     color: theme.foreground,

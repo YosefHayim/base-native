@@ -5,8 +5,6 @@ import { StyleSheet, Text, View } from 'react-native'
 import copy from '@/copy/tabs.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
-const CAPTION_OFF = false
-
 interface TabCopy {
   tab: string
   label: string
@@ -62,7 +60,7 @@ function showPanel(tabCopy: TabCopy) {
 }
 
 function SampleCaption({ caption, isCaptionShown }: SampleCaptionProps) {
-  const isCaptionHidden = isCaptionShown == CAPTION_OFF
+  const isCaptionHidden = isCaptionShown == false
 
   if (isCaptionHidden) {
     return null
@@ -112,7 +110,7 @@ function showTabsSample(sample: TabsGallerySample) {
     >
       <TabsSample
         caption={sample.caption}
-        isCaptionShown={CAPTION_OFF}
+        isCaptionShown={false}
         orientation={sample.orientation}
         variant={sample.variant}
       />
@@ -130,8 +128,6 @@ export function TabsPreview() {
   )
 }
 
-const tabsWidth = 320
-
 const looks = StyleSheet.create({
   sample: {
     width: '100%',
@@ -143,7 +139,7 @@ const looks = StyleSheet.create({
     fontSize: theme.labelSize,
   },
   tabs: {
-    width: tabsWidth,
+    width: 320,
   },
   panelWords: {
     color: theme.foreground,
