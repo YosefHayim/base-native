@@ -22,6 +22,7 @@ import { CheckMark } from './check-mark'
 import { Entrance, type EntrancePreset } from './entrance'
 import { ChevronRightMark } from './marks'
 import { theme } from './theme'
+import { useControlledOpen } from './use-controlled-open'
 
 type MenuChecked = boolean | 'indeterminate'
 type MenuRowVariant = 'default' | 'destructive'
@@ -268,25 +269,12 @@ export function DropdownMenu({
   style,
   entrance = 'rise',
 }: DropdownMenuProps) {
-  const [storedOpen, setStoredOpen] = useState(defaultOpen)
   const [storedAnchor, setStoredAnchor] = useState<MenuAnchor | null>(null)
-  const isOpen = readOpenFlag(open, storedOpen)
-
-  function changeOpen(nextOpen: boolean) {
-    const isUncontrolled = open == null
-
-    if (isUncontrolled) {
-      setStoredOpen(nextOpen)
-    }
-
-    const isMissingChange = onOpenChange == null
-
-    if (isMissingChange) {
-      return
-    }
-
-    onOpenChange(nextOpen)
-  }
+  const { isOpen, changeOpen } = useControlledOpen(
+    open,
+    defaultOpen,
+    onOpenChange,
+  )
 
   function rememberAnchor(nextAnchor: MenuAnchor) {
     const isSameAnchor = isSameMenuAnchor(storedAnchor, nextAnchor)
@@ -633,24 +621,11 @@ export function DropdownMenuSub({
   children,
   style,
 }: DropdownMenuSubProps) {
-  const [storedOpen, setStoredOpen] = useState(defaultOpen)
-  const isOpen = readOpenFlag(open, storedOpen)
-
-  function changeOpen(nextOpen: boolean) {
-    const isUncontrolled = open == null
-
-    if (isUncontrolled) {
-      setStoredOpen(nextOpen)
-    }
-
-    const isMissingChange = onOpenChange == null
-
-    if (isMissingChange) {
-      return
-    }
-
-    onOpenChange(nextOpen)
-  }
+  const { isOpen, changeOpen } = useControlledOpen(
+    open,
+    defaultOpen,
+    onOpenChange,
+  )
 
   const subFlags: MenuSubOpen = {
     isOpen,
@@ -828,16 +803,6 @@ const looks = StyleSheet.create({
     backgroundColor: theme.primary,
   },
 })
-
-function readOpenFlag(passedOpen: boolean | undefined, storedOpen: boolean) {
-  const isControlled = passedOpen != null
-
-  if (isControlled) {
-    return passedOpen
-  }
-
-  return storedOpen
-}
 
 function isSameMenuAnchor(
   currentAnchor: MenuAnchor | null,

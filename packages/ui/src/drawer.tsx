@@ -1,4 +1,4 @@
-import { createContext, type ReactNode, useContext, useState } from 'react'
+import { createContext, type ReactNode, useContext } from 'react'
 import {
   Modal,
   Pressable,
@@ -12,6 +12,7 @@ import {
 
 import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
+import { useControlledOpen } from './use-controlled-open'
 
 type DrawerDirection = 'top' | 'bottom' | 'left' | 'right'
 
@@ -86,24 +87,11 @@ export function Drawer({
   children,
   entrance = 'rise',
 }: DrawerProps) {
-  const [storedOpen, setStoredOpen] = useState(defaultOpen)
-  const isOpen = readOpenFlag(open, storedOpen)
-
-  function changeOpen(nextOpen: boolean) {
-    const isUncontrolled = open == null
-
-    if (isUncontrolled) {
-      setStoredOpen(nextOpen)
-    }
-
-    const isMissingChange = onOpenChange == null
-
-    if (isMissingChange) {
-      return
-    }
-
-    onOpenChange(nextOpen)
-  }
+  const { isOpen, changeOpen } = useControlledOpen(
+    open,
+    defaultOpen,
+    onOpenChange,
+  )
 
   const drawerShared: DrawerShared = {
     isOpen,
@@ -308,16 +296,6 @@ const looks = StyleSheet.create({
     minHeight: theme.controlHeight,
   },
 })
-
-function readOpenFlag(passedOpen: boolean | undefined, storedOpen: boolean) {
-  const isControlled = passedOpen != null
-
-  if (isControlled) {
-    return passedOpen
-  }
-
-  return storedOpen
-}
 
 function useDrawer(): DrawerShared {
   const drawerShared = useContext(sharedDrawer)
