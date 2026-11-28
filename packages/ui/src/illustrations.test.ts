@@ -1,15 +1,14 @@
 import { describe, expect, test } from 'vitest'
-
-import {
-  type IllustrationDesign,
-  type IllustrationSize,
-  readIllustrationDesign,
-} from './illustrations'
 import {
   listIllustrationLayers,
   listIllustrationRings,
   listIllustrationSparks,
 } from './illustration-registry'
+import {
+  type IllustrationDesign,
+  type IllustrationSize,
+  readIllustrationDesign,
+} from './illustrations'
 
 function smallDesign(): IllustrationDesign {
   return readIllustrationDesign('sm')

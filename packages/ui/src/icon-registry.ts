@@ -70,6 +70,7 @@ function filledCircle(cx: number, cy: number, r: number): IconShape {
     id: `circle-${cx}-${cy}-${r}`,
     isFilled: true,
     kind: 'circle',
+    r,
   }
 }
 
@@ -80,6 +81,7 @@ function strokeCircle(cx: number, cy: number, r: number): IconShape {
     id: `circle-${cx}-${cy}-${r}`,
     isFilled: false,
     kind: 'circle',
+    r,
   }
 }
 
@@ -155,7 +157,11 @@ const iconDefinitions: Record<IconName, IconDefinition> = {
     viewBox: ICON_VIEW_BOX,
   },
   menu: {
-    shapes: [strokePath('M4 6h16'), strokePath('M4 12h16'), strokePath('M4 18h16')],
+    shapes: [
+      strokePath('M4 6h16'),
+      strokePath('M4 12h16'),
+      strokePath('M4 18h16'),
+    ],
     strokeWidth: ICON_STROKE_WIDTH,
     viewBox: ICON_VIEW_BOX,
   },

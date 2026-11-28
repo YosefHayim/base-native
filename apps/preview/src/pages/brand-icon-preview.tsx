@@ -29,15 +29,12 @@ function showBrand(name: BrandIconName) {
 }
 
 function showOverride(item: BrandCase) {
+  const markColor = item.id == 'mono' ? { color: theme.foreground } : {}
+
   return (
     <SampleCase key={item.id} api={item.api} name={item.name} span="half">
       <View style={looks.iconWell}>
-        <BrandIcon
-          color={item.id == 'mono' ? theme.foreground : undefined}
-          height={40}
-          name={item.target}
-          width={40}
-        />
+        <BrandIcon height={40} name={item.target} width={40} {...markColor} />
       </View>
     </SampleCase>
   )
