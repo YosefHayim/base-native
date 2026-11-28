@@ -1,10 +1,10 @@
 import { Circle, Path, Svg } from 'react-native-svg'
 
-import { readIconDefinition, type IconName } from './icon-registry'
+import { type IconName, readIconDefinition } from './icon-registry'
 import { type ColorToken, readThemeColor } from './theme'
 
-export { listIconNames } from './icon-registry'
 export type { IconName } from './icon-registry'
+export { listIconNames } from './icon-registry'
 
 export interface IconProps {
   color?: ColorToken | string

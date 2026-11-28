@@ -1,16 +1,10 @@
-import { createHash } from 'node:crypto'
-
 import { describe, expect, test } from 'vitest'
-
-import {
-  BRAND_ICON_PATHS,
-  BRAND_ICON_SVGS,
-} from './brand-icon-svgs'
 import {
   type BrandIconName,
   listBrandIconNames,
   readBrandIconDefinition,
 } from './brand-icon-registry'
+import { BRAND_ICON_PATHS, BRAND_ICON_SVGS } from './brand-icon-svgs'
 import { readStoreGlyphDefinition } from './mobile-app-store-registry'
 
 type BrandPathKey = keyof typeof BRAND_ICON_PATHS
@@ -48,12 +42,7 @@ const PATH_KEYS_BY_BRAND: Record<BrandIconName, readonly BrandPathKey[]> = {
   ],
   notion: ['notionPath'],
   reddit: ['redditPath'],
-  slack: [
-    'slackRedPath',
-    'slackBluePath',
-    'slackGreenPath',
-    'slackYellowPath',
-  ],
+  slack: ['slackRedPath', 'slackBluePath', 'slackGreenPath', 'slackYellowPath'],
   spotify: ['spotifyPath'],
   tiktok: ['tiktokPath', 'tiktokPath', 'tiktokPath'],
   twitch: ['twitchPath'],
@@ -111,8 +100,7 @@ const EXPECTED_FILLS: Record<BrandIconName, readonly (string | null)[]> = {
   zoom: ['#0B5CFF'],
 }
 
-const PRE_REFACTOR_PATH_DIGEST =
-  'bd9cf2681262be209237903edaf1fa8b29623169328b9a0d7dd3aabe7fabcd7c'
+const PATH_DIGEST = '2e33c697'
 
 function readViewBox(svg: string): string | null {
   return svg.match(/viewBox="([^"]+)"/)?.[1] ?? null
@@ -168,8 +156,16 @@ function readCanonicalSourcePaths(): string {
   return JSON.stringify(entries)
 }
 
+// FNV-1a keeps this test self-contained: the package has no Node types.
 function readDigest(value: string): string {
-  return createHash('sha256').update(value).digest('hex')
+  let hash = 0x811c9dc5
+
+  for (let index = 0; index < value.length; index += 1) {
+    hash ^= value.charCodeAt(index)
+    hash = Math.imul(hash, 0x01000193) >>> 0
+  }
+
+  return hash.toString(16).padStart(8, '0')
 }
 
 function listsEverySocialPlatformAndGooglePlay() {
@@ -220,7 +216,7 @@ function keepsTheOriginalViewBoxes() {
 }
 
 function keepsThePreRefactorPathDataByteForByte() {
-  expect(readDigest(readCanonicalSourcePaths())).toBe(PRE_REFACTOR_PATH_DIGEST)
+  expect(readDigest(readCanonicalSourcePaths())).toBe(PATH_DIGEST)
 
   for (const name of listBrandIconNames()) {
     const definition = readBrandIconDefinition(name)
@@ -271,9 +267,11 @@ function keepsSpecialPathAttributes() {
   expect(tiktok).toContain('transform="translate(0.8 -0.45)"')
   expect(twitter).toContain('fill-rule="evenodd"')
   expect(dribbleMono).toContain('fill-rule="evenodd"')
-  expect(playPaths.map(function readOpacity(tag) {
-    return readAttribute(tag, 'fill-opacity')
-  })).toEqual(['0.45', '0.7', '0.9', null])
+  expect(
+    playPaths.map(function readOpacity(tag) {
+      return readAttribute(tag, 'fill-opacity')
+    }),
+  ).toEqual(['0.45', '0.7', '0.9', null])
 }
 
 function throwsWhenTheNameIsUnknown() {
@@ -285,13 +283,28 @@ function throwsWhenTheNameIsUnknown() {
 }
 
 function describeListBrandIconNames() {
-  test('lists every social platform and Google Play', listsEverySocialPlatformAndGooglePlay)
-  test('gives every brand a viewBox and provenance', givesEveryBrandAViewBoxAndProvenance)
-  test('uses the registered symbol for every brand', usesTheRegisteredSymbolForEveryBrand)
+  test(
+    'lists every social platform and Google Play',
+    listsEverySocialPlatformAndGooglePlay,
+  )
+  test(
+    'gives every brand a viewBox and provenance',
+    givesEveryBrandAViewBoxAndProvenance,
+  )
+  test(
+    'uses the registered symbol for every brand',
+    usesTheRegisteredSymbolForEveryBrand,
+  )
   test('keeps the original viewBoxes', keepsTheOriginalViewBoxes)
-  test('keeps the pre-refactor path data byte for byte', keepsThePreRefactorPathDataByteForByte)
+  test(
+    'keeps the pre-refactor path data byte for byte',
+    keepsThePreRefactorPathDataByteForByte,
+  )
   test('keeps the original color layout', keepsTheOriginalColorLayout)
-  test('keeps mono geometry without embedded fills', keepsMonoGeometryWithoutEmbeddedFills)
+  test(
+    'keeps mono geometry without embedded fills',
+    keepsMonoGeometryWithoutEmbeddedFills,
+  )
   test('keeps special path attributes', keepsSpecialPathAttributes)
 }
 

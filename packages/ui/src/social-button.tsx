@@ -34,12 +34,14 @@ interface SocialButtonProps {
 }
 
 function SocialMark({ color, platform }: SocialMarkProps): ReactNode {
+  const markColor = color == null ? {} : { color }
+
   return (
     <BrandIcon
-      color={color ?? undefined}
       height={SOCIAL_ICON_SIDE}
       name={platform}
       width={SOCIAL_ICON_SIDE}
+      {...markColor}
     />
   )
 }

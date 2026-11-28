@@ -6,8 +6,8 @@ import {
 } from './brand-icon-registry'
 import { readThemeColor } from './theme'
 
-export { listBrandIconNames } from './brand-icon-registry'
 export type { BrandIconDefinition, BrandIconName } from './brand-icon-registry'
+export { listBrandIconNames } from './brand-icon-registry'
 
 export interface BrandIconProps {
   color?: string
@@ -24,7 +24,5 @@ export function BrandIcon({ color, height, name, width }: BrandIconProps) {
   const xml = isMonochrome ? definition.monoSvg : definition.svg
   const fill = color ?? readThemeColor('foreground')
 
-  return (
-    <SvgXml fill={fill} height={iconHeight} width={size} xml={xml} />
-  )
+  return <SvgXml fill={fill} height={iconHeight} width={size} xml={xml} />
 }

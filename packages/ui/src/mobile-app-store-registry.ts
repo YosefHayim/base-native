@@ -86,8 +86,7 @@ export function readStoreGlyphDefinition(
 }
 
 const STORE_GLYPH_VIEW_BOX = '0 0 24 24'
-const GOOGLE_PLAY_SOURCE =
-  'https://play.google.com/intl/en_us/badges/'
+const GOOGLE_PLAY_SOURCE = 'https://play.google.com/intl/en_us/badges/'
 const APPLE_SOURCE =
   'https://developer.apple.com/app-store/marketing/guidelines/'
 

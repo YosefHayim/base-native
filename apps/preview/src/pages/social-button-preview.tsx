@@ -1,8 +1,8 @@
 import {
+  listSocialPlatforms,
   SocialButton,
   type SocialPlatform,
   type SocialTone,
-  listSocialPlatforms,
 } from 'base-native/social-button'
 import { theme } from 'base-native/theme'
 import { StyleSheet, View } from 'react-native'
@@ -68,9 +68,7 @@ function TonePlates({ tone, isIconOnly }: TonePlatesProps) {
   }
 
   return (
-    <View style={looks.line}>
-      {listSocialPlatforms().map(showPlatform)}
-    </View>
+    <View style={looks.line}>{listSocialPlatforms().map(showPlatform)}</View>
   )
 }
 
