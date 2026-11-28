@@ -243,13 +243,11 @@ export function ForgotPassword({
   }
 }
 
-const formMaxWidth = 384
-
 const looks = StyleSheet.create({
   page: {
     alignSelf: 'center',
     gap: theme.dialogGap,
-    maxWidth: formMaxWidth,
+    maxWidth: 384,
     width: '100%',
   },
   heading: {

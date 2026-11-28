@@ -102,9 +102,6 @@ const EXPECTED_FILLS: Record<BrandIconName, readonly (string | null)[]> = {
   zoom: ['#0B5CFF'],
 }
 
-const PRE_REFACTOR_PATH_DIGEST =
-  'bd9cf2681262be209237903edaf1fa8b29623169328b9a0d7dd3aabe7fabcd7c'
-
 function readViewBox(svg: string): string | null {
   return svg.match(/viewBox="([^"]+)"/)?.[1] ?? null
 }
@@ -211,7 +208,9 @@ function keepsTheOriginalViewBoxes() {
 }
 
 function keepsThePreRefactorPathDataByteForByte() {
-  expect(readDigest(readCanonicalSourcePaths())).toBe(PRE_REFACTOR_PATH_DIGEST)
+  expect(readDigest(readCanonicalSourcePaths())).toBe(
+    'bd9cf2681262be209237903edaf1fa8b29623169328b9a0d7dd3aabe7fabcd7c',
+  )
 
   for (const name of listBrandIconNames()) {
     const definition = readBrandIconDefinition(name)

@@ -72,16 +72,15 @@ const codeLines: readonly CodeSampleLine[] = [
   { label: copy.lineThree, lineKey: 'gallery', variant: 'default' },
 ]
 
-const codeBorderWidth = 1
+const CODE_BORDER_WIDTH = 1
 
 // A monospace glyph is about 0.6 of the font size.
-const monoAdvanceRatio = 0.6
 
-const codeGlyphWidth = theme.bodySize * monoAdvanceRatio
+const codeGlyphWidth = theme.bodySize * 0.6
 const codeTextWidth = copy.lineOne.length * codeGlyphWidth
 const codeWidthSlack = codeGlyphWidth
 const codeBlockSampleWidth =
-  codeBorderWidth * 2 +
+  CODE_BORDER_WIDTH * 2 +
   theme.fieldPaddingHorizontal * 2 +
   theme.controlHeightSmall +
   theme.actionGap * 3 +
@@ -89,10 +88,10 @@ const codeBlockSampleWidth =
   codeWidthSlack
 
 const codeBandHeight = theme.captionGap * 2 + theme.labelSize
-const codeHeaderHeight = codeBandHeight + codeBorderWidth
-const codeFooterHeight = codeBandHeight + codeBorderWidth
+const codeHeaderHeight = codeBandHeight + CODE_BORDER_WIDTH
+const codeFooterHeight = codeBandHeight + CODE_BORDER_WIDTH
 const codeLineHeight = theme.switchInset * 2 + theme.bodySize
 const codeColumnHeight =
   theme.captionGap * 2 + codeLineHeight * codeLines.length
 const codeBlockSampleHeight =
-  codeBorderWidth * 2 + codeHeaderHeight + codeColumnHeight + codeFooterHeight
+  CODE_BORDER_WIDTH * 2 + codeHeaderHeight + codeColumnHeight + codeFooterHeight

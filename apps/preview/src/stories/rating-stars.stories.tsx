@@ -6,8 +6,6 @@ import { expect } from 'storybook/test'
 
 import copy from '@/copy/rating.json'
 
-const partialStars = 3.5
-
 const looks = StyleSheet.create({
   stack: {
     gap: theme.captionGap,
@@ -21,7 +19,7 @@ const looks = StyleSheet.create({
 function RatingStarsStory() {
   return (
     <View style={looks.stack}>
-      <RatingStars value={partialStars} />
+      <RatingStars value={3.5} />
       <Text style={looks.caption}>{copy.partial}</Text>
     </View>
   )

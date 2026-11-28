@@ -320,10 +320,6 @@ export function HeaderDashboard(board: HeaderDashboardProps) {
   )
 }
 
-const cellMinWidth = 120
-const figureMinWidth = 200
-const hairlineWidth = 1
-
 const looks = StyleSheet.create({
   page: {
     width: '100%',
@@ -352,7 +348,7 @@ const looks = StyleSheet.create({
     width: '100%',
     gap: theme.captionGap,
     padding: theme.actionGap,
-    borderWidth: hairlineWidth,
+    borderWidth: 1,
     borderColor: theme.border,
     borderRadius: theme.radiusMedium,
     backgroundColor: theme.card,
@@ -373,10 +369,10 @@ const looks = StyleSheet.create({
   },
   figure: {
     alignSelf: 'flex-start',
-    minWidth: figureMinWidth,
+    minWidth: 200,
     gap: theme.captionGap,
     padding: theme.dialogPadding,
-    borderWidth: hairlineWidth,
+    borderWidth: 1,
     borderColor: theme.border,
     borderRadius: theme.radiusLarge,
     backgroundColor: theme.secondary,
@@ -391,6 +387,6 @@ const looks = StyleSheet.create({
     fontWeight: '600',
   },
   cell: {
-    minWidth: cellMinWidth,
+    minWidth: 120,
   },
 })

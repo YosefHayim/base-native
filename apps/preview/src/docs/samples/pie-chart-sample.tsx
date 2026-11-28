@@ -6,22 +6,15 @@ import { FittedSample } from './sample-frame'
 
 export function PieChartSample() {
   return (
-    <FittedSample sampleHeight={pieSide} sampleWidth={pieSide}>
+    <FittedSample sampleHeight={240} sampleWidth={240}>
       <PieChart entrance="none" slices={pieSlices} />
     </FittedSample>
   )
 }
 
-const pieSide = 240
-
-const designHours = 42
-const researchHours = 28
-const buildHours = 18
-const launchHours = 12
-
 const pieSlices = [
-  { amount: designHours, name: copy.designName },
-  { amount: researchHours, name: copy.researchName },
-  { amount: buildHours, name: copy.buildName },
-  { amount: launchHours, name: copy.launchName },
+  { amount: 42, name: copy.designName },
+  { amount: 28, name: copy.researchName },
+  { amount: 18, name: copy.buildName },
+  { amount: 12, name: copy.launchName },
 ] satisfies readonly PieSlice[]

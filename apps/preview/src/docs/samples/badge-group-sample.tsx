@@ -6,15 +6,10 @@ import { FittedSample } from './sample-frame'
 
 export function BadgeGroupSample() {
   return (
-    <FittedSample
-      sampleHeight={badgeGroupSampleHeight}
-      sampleWidth={badgeGroupSampleWidth}
-    >
+    <FittedSample sampleHeight={48} sampleWidth={270}>
       <BadgeGroup badge={copy.badge} entrance="none" label={copy.label} />
     </FittedSample>
   )
 }
 
 // The badge, the release label, the chevron, and the row padding.
-const badgeGroupSampleWidth = 270
-const badgeGroupSampleHeight = 48

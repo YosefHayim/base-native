@@ -356,10 +356,8 @@ export function MarketingHeaderSection({
   )
 }
 
-const bandBorderWidth = 1
-const chipBorderWidth = 1
-const fieldWidth = 220
-const symbolSize = 20
+const BAND_BORDER_WIDTH = 1
+const CHIP_BORDER_WIDTH = 1
 
 const looks = StyleSheet.create({
   fill: {
@@ -369,7 +367,7 @@ const looks = StyleSheet.create({
     width: '100%',
     paddingHorizontal: theme.dialogPadding,
     paddingVertical: theme.actionGap * 2,
-    borderBottomWidth: bandBorderWidth,
+    borderBottomWidth: BAND_BORDER_WIDTH,
   },
   defaultBand: {
     backgroundColor: theme.background,
@@ -403,8 +401,8 @@ const looks = StyleSheet.create({
     gap: theme.actionGap,
   },
   symbol: {
-    width: symbolSize,
-    height: symbolSize,
+    width: 20,
+    height: 20,
     borderRadius: theme.radiusMedium,
   },
   defaultSymbol: {
@@ -462,7 +460,7 @@ const looks = StyleSheet.create({
     paddingHorizontal: theme.buttonPaddingSmall,
     alignItems: 'center',
     justifyContent: 'center',
-    borderWidth: chipBorderWidth,
+    borderWidth: CHIP_BORDER_WIDTH,
     borderRadius: theme.radiusMedium,
   },
   chipLabel: {
@@ -528,7 +526,7 @@ const looks = StyleSheet.create({
     color: theme.primaryForeground,
   },
   field: {
-    width: fieldWidth,
+    width: 220,
   },
   emailLine: {
     flexDirection: 'row',

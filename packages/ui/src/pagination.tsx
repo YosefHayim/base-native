@@ -789,14 +789,11 @@ export function PaginationLine({
   return <View style={[looks.lineRow, style]}>{segments}</View>
 }
 
-const linkBorderWidth = 1
-const dotSide = 8
-const dotRadius = 4
-const lineThickness = 4
-const lineRadius = 2
-const lineFlex = 1
-const squareCellPadding = 0
-const joinedLastBorderWidth = 0
+const LINK_BORDER_WIDTH = 1
+
+const LINE_FLEX = 1
+const SQUARE_CELL_PADDING = 0
+const JOINED_LAST_BORDER_WIDTH = 0
 
 const looks = StyleSheet.create({
   pagination: {
@@ -826,7 +823,7 @@ const looks = StyleSheet.create({
   },
   outline: {
     backgroundColor: theme.background,
-    borderWidth: linkBorderWidth,
+    borderWidth: LINK_BORDER_WIDTH,
     borderColor: theme.border,
   },
   ghost: {
@@ -854,7 +851,7 @@ const looks = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: theme.dialogGap,
-    borderTopWidth: linkBorderWidth,
+    borderTopWidth: LINK_BORDER_WIDTH,
     borderTopColor: theme.border,
     paddingHorizontal: theme.dialogPadding,
     paddingVertical: theme.dialogGap,
@@ -883,7 +880,7 @@ const looks = StyleSheet.create({
   joined: {
     flexDirection: 'row',
     alignItems: 'stretch',
-    borderWidth: linkBorderWidth,
+    borderWidth: LINK_BORDER_WIDTH,
     borderColor: theme.border,
     borderRadius: theme.radiusMedium,
     overflow: 'hidden',
@@ -900,7 +897,7 @@ const looks = StyleSheet.create({
   },
   joinedCellPage: {
     width: theme.controlHeight,
-    paddingHorizontal: squareCellPadding,
+    paddingHorizontal: SQUARE_CELL_PADDING,
   },
   joinedCellRest: {
     backgroundColor: theme.background,
@@ -915,11 +912,11 @@ const looks = StyleSheet.create({
     color: theme.primaryForeground,
   },
   joinedCellOpen: {
-    borderRightWidth: linkBorderWidth,
+    borderRightWidth: LINK_BORDER_WIDTH,
     borderRightColor: theme.border,
   },
   joinedCellLast: {
-    borderRightWidth: joinedLastBorderWidth,
+    borderRightWidth: JOINED_LAST_BORDER_WIDTH,
   },
   dotsColumn: {
     width: '100%',
@@ -938,9 +935,9 @@ const looks = StyleSheet.create({
     justifyContent: 'center',
   },
   dot: {
-    width: dotSide,
-    height: dotSide,
-    borderRadius: dotRadius,
+    width: 8,
+    height: 8,
+    borderRadius: 4,
   },
   dotCurrent: {
     backgroundColor: theme.primary,
@@ -955,13 +952,13 @@ const looks = StyleSheet.create({
     gap: theme.captionGap,
   },
   lineHit: {
-    flex: lineFlex,
+    flex: LINE_FLEX,
     height: theme.controlHeightExtraSmall,
     justifyContent: 'center',
   },
   lineMark: {
-    height: lineThickness,
-    borderRadius: lineRadius,
+    height: 4,
+    borderRadius: 2,
     alignSelf: 'stretch',
   },
   lineCurrent: {

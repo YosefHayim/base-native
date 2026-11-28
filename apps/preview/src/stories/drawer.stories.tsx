@@ -14,14 +14,12 @@ import { expect, screen, waitFor } from 'storybook/test'
 import copy from '@/copy/drawer.json'
 import { DrawerPreview } from '@/pages/drawer-preview'
 
-const triggerBorderWidth = 1
-
 const looks = StyleSheet.create({
   trigger: {
     backgroundColor: theme.background,
     borderColor: theme.border,
     borderRadius: theme.radiusMedium,
-    borderWidth: triggerBorderWidth,
+    borderWidth: 1,
     paddingHorizontal: theme.buttonPaddingSmall,
   },
   triggerLabel: {

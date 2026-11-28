@@ -245,9 +245,8 @@ export function AttachmentTrigger({
   )
 }
 
-const attachmentBorderWidth = 1
-const triggerLayer = 1
-const actionLayer = 2
+const ATTACHMENT_BORDER_WIDTH = 1
+const TRIGGER_LAYER = 1
 
 const looks = StyleSheet.create({
   plate: {
@@ -256,7 +255,7 @@ const looks = StyleSheet.create({
     gap: theme.actionGap,
     paddingHorizontal: theme.fieldPaddingHorizontal,
     paddingVertical: theme.actionGap,
-    borderWidth: attachmentBorderWidth,
+    borderWidth: ATTACHMENT_BORDER_WIDTH,
     borderRadius: theme.radiusLarge,
     backgroundColor: theme.card,
   },
@@ -339,7 +338,7 @@ const looks = StyleSheet.create({
     alignItems: 'center',
     flexShrink: 0,
     gap: theme.actionGap,
-    zIndex: actionLayer,
+    zIndex: 2,
   },
   actionHit: {
     alignItems: 'center',
@@ -351,7 +350,7 @@ const looks = StyleSheet.create({
     start: 0,
     end: 0,
     bottom: 0,
-    zIndex: triggerLayer,
+    zIndex: TRIGGER_LAYER,
   },
 })
 

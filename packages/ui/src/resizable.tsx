@@ -399,7 +399,7 @@ const HANDLE_THICKNESS = 1
 
 const EMPTY_FLEX = 0
 
-const handleLayer = 1
+const HANDLE_LAYER = 1
 
 const looks = StyleSheet.create({
   group: {
@@ -418,7 +418,7 @@ const looks = StyleSheet.create({
     overflow: 'hidden',
   },
   handle: {
-    zIndex: handleLayer,
+    zIndex: HANDLE_LAYER,
     flexGrow: EMPTY_FLEX,
     flexShrink: EMPTY_FLEX,
     backgroundColor: theme.border,
@@ -946,7 +946,7 @@ function readPanelAsk(element: ReactElement<ResizablePanelProps>): PanelAsk {
   const isMinMissing = passedMin == null
 
   if (isMinMissing) {
-    return { defaultSize, minSize: defaultMinSize }
+    return { defaultSize, minSize: 10 }
   }
 
   return { defaultSize, minSize: passedMin }
@@ -1106,5 +1106,3 @@ const EMPTY_MEASURE: GroupMeasure = { width: 0, height: 0 }
 const SharedResizable = createContext<ResizableShare | null>(null)
 const SharedPanelPlace = createContext<PanelPlace | null>(null)
 const SharedHandlePlace = createContext<HandlePlace | null>(null)
-
-const defaultMinSize = 10

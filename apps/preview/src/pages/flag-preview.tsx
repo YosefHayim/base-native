@@ -76,14 +76,12 @@ export function FlagPreview() {
   )
 }
 
-const codeGap = 8
-
 const looks = StyleSheet.create({
   codes: {
     alignItems: 'flex-start',
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: codeGap,
+    gap: 8,
     width: '100%',
   },
 })

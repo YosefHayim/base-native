@@ -48,14 +48,12 @@ export function FilterBarPreview() {
   )
 }
 
-const searchWidth = 220
-
 const looks = StyleSheet.create({
   fill: {
     alignSelf: 'stretch',
     width: '100%',
   },
   search: {
-    minWidth: searchWidth,
+    minWidth: 220,
   },
 })

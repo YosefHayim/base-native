@@ -2,10 +2,8 @@ import { readStoreGlyphDefinition } from './mobile-app-store-registry'
 
 /** Exact symbols from the pre-refactor social buttons and store glyphs. Do not redraw these paths. */
 
-const NS = 'http://www.w3.org/2000/svg'
-
 function svg(viewBox: string, paths: readonly string[]): string {
-  return `<svg viewBox="${viewBox}" xmlns="${NS}">${paths.join('')}</svg>`
+  return `<svg viewBox="${viewBox}" xmlns="http://www.w3.org/2000/svg">${paths.join('')}</svg>`
 }
 
 function path(d: string, fill: string | null, extra = ''): string {

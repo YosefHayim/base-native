@@ -22,7 +22,7 @@ export function InputOtpSample() {
       <View style={looks.code}>
         <Label entrance="none">{copy.fieldLabel}</Label>
 
-        <InputOTP entrance="none" maxLength={codeLength}>
+        <InputOTP entrance="none" maxLength={6}>
           <InputOTPGroup>{openingPlaces.map(showCodePlace)}</InputOTPGroup>
           <InputOTPSeparator />
           <InputOTPGroup>{closingPlaces.map(showCodePlace)}</InputOTPGroup>
@@ -44,11 +44,10 @@ function showCodePlace(codePlace: CodePlace) {
 }
 
 // The control sets a font size and no line height. The system font adds 3.
-const systemLineExtra = 3
-const labelLineHeight = theme.labelSize + systemLineExtra
-const codeLength = 6
-const separatorWidth = 16
-const otpSampleWidth = theme.controlHeight * codeLength + separatorWidth
+
+const labelLineHeight = theme.labelSize + 3
+
+const otpSampleWidth = theme.controlHeight * 6 + 16
 const otpSampleHeight = labelLineHeight + theme.captionGap + theme.controlHeight
 
 const openingPlaces: readonly CodePlace[] = [

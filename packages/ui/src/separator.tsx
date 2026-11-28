@@ -87,22 +87,22 @@ export function ContentDivider({
   }
 }
 
-const separatorThickness = 1
+const SEPARATOR_THICKNESS = 1
 
 const looks = StyleSheet.create({
   horizontal: {
-    height: separatorThickness,
+    height: SEPARATOR_THICKNESS,
     width: '100%',
     backgroundColor: theme.border,
   },
   vertical: {
-    width: separatorThickness,
+    width: SEPARATOR_THICKNESS,
     height: theme.controlHeight,
     backgroundColor: theme.border,
   },
   sideRule: {
     flex: 1,
-    height: separatorThickness,
+    height: SEPARATOR_THICKNESS,
     backgroundColor: theme.border,
   },
   singleLine: {

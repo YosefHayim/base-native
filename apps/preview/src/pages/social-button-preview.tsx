@@ -14,10 +14,8 @@ import {
   type SampleSpan,
 } from '@/docs/sample-case'
 
-const BRAND_TONE: SocialTone = 'brand'
 const WIDE_SPAN: SampleSpan = 'full'
 const LABELED = false
-const ICON_ONLY = true
 
 interface ToneSample {
   name: string
@@ -109,7 +107,7 @@ const TONE_SAMPLES: readonly ToneSample[] = [
   {
     name: copy.brand,
     api: copy.brandApi,
-    tone: BRAND_TONE,
+    tone: 'brand',
     span: WIDE_SPAN,
     isIconOnly: LABELED,
   },
@@ -130,8 +128,8 @@ const TONE_SAMPLES: readonly ToneSample[] = [
   {
     name: copy.iconOnly,
     api: copy.iconApi,
-    tone: BRAND_TONE,
+    tone: 'brand',
     span: 'half',
-    isIconOnly: ICON_ONLY,
+    isIconOnly: true,
   },
 ]

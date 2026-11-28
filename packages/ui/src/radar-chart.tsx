@@ -45,7 +45,7 @@ function showRing(ring: RadarRingDrawn) {
       fill={theme.transparent}
       points={ring.outline}
       stroke={theme.border}
-      strokeWidth={gridStroke}
+      strokeWidth={GRID_STROKE}
     />
   )
 }
@@ -55,7 +55,7 @@ function showSpoke(spoke: RadarSpokeDrawn) {
     <Line
       key={spoke.label}
       stroke={theme.border}
-      strokeWidth={gridStroke}
+      strokeWidth={GRID_STROKE}
       x1={chartCenter}
       x2={spoke.x}
       y1={chartCenter}
@@ -100,7 +100,7 @@ export function RadarChart({
     for (let index = 0; index < scoreCount; index += 1) {
       const point = readRadarPoint({
         center: chartCenter,
-        radius: chartRadius,
+        radius: CHART_RADIUS,
         index,
         count: scoreCount,
         portion,
@@ -120,10 +120,10 @@ export function RadarChart({
   function readSpoke(score: RadarScore, index: number): RadarSpokeDrawn {
     const point = readRadarPoint({
       center: chartCenter,
-      radius: chartRadius,
+      radius: CHART_RADIUS,
       index,
       count: scoreCount,
-      portion: fullReach,
+      portion: FULL_REACH,
     })
 
     return {
@@ -136,7 +136,7 @@ export function RadarChart({
   function readScorePoint(score: RadarScore, index: number): RadarPoint {
     const point = readRadarPoint({
       center: chartCenter,
-      radius: chartRadius,
+      radius: CHART_RADIUS,
       index,
       count: scoreCount,
       portion: score.portion,
@@ -151,7 +151,7 @@ export function RadarChart({
       radius: labelRadius,
       index,
       count: scoreCount,
-      portion: fullReach,
+      portion: FULL_REACH,
     })
 
     const left = point.x - labelBoxHalf
@@ -186,11 +186,11 @@ export function RadarChart({
 
           <Polygon
             fill={theme.primary}
-            fillOpacity={scoreFillOpacity}
+            fillOpacity={0.16}
             points={scoreOutline}
             stroke={theme.primary}
             strokeLinejoin="round"
-            strokeWidth={scoreStroke}
+            strokeWidth={SCORE_STROKE}
           />
         </Svg>
 
@@ -200,16 +200,16 @@ export function RadarChart({
   )
 }
 
-const chartRadius = 104
-const labelBoxWidth = 96
-const labelLineHeight = 18
-const labelGap = 14
-const edgePad = 2
+const CHART_RADIUS = 104
 
-const labelLineHalf = labelLineHeight / 2
-const labelBoxHalf = labelBoxWidth / 2
-const labelRadius = chartRadius + labelGap + labelLineHalf
-const chartSide = (labelRadius + labelBoxHalf + edgePad) * 2
+const LABEL_LINE_HEIGHT = 18
+
+const EDGE_PAD = 2
+
+const labelLineHalf = LABEL_LINE_HEIGHT / 2
+const labelBoxHalf = 96 / 2
+const labelRadius = CHART_RADIUS + 14 + labelLineHalf
+const chartSide = (labelRadius + labelBoxHalf + EDGE_PAD) * 2
 
 const looks = StyleSheet.create({
   chart: {
@@ -219,11 +219,11 @@ const looks = StyleSheet.create({
   label: {
     color: theme.foreground,
     fontSize: theme.labelSize,
-    height: labelLineHeight,
-    lineHeight: labelLineHeight,
+    height: LABEL_LINE_HEIGHT,
+    lineHeight: LABEL_LINE_HEIGHT,
     position: 'absolute',
     textAlign: 'center',
-    width: labelBoxWidth,
+    width: 96,
   },
 })
 
@@ -249,16 +249,13 @@ function readChartLabel(scores: readonly RadarScore[]): string {
 
   return summaries.join('. ')
 }
-const gridStroke = 1
-const scoreStroke = 2
-const scoreFillOpacity = 0.16
-const quarterReach = 0.25
-const halfReach = 0.5
-const threeQuarterReach = 0.75
-const fullReach = 1
+const GRID_STROKE = 1
+const SCORE_STROKE = 2
+
+const FULL_REACH = 1
 const chartCenter = chartSide / 2
 
-const ringPortions = [quarterReach, halfReach, threeQuarterReach, fullReach]
+const ringPortions = [0.25, 0.5, 0.75, FULL_REACH]
 
 interface RadarPoint {
   x: number

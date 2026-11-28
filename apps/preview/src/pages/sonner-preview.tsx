@@ -5,8 +5,6 @@ import { Pressable, StyleSheet, Text, View } from 'react-native'
 import copy from '@/copy/sonner.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
-const CORNER_END: ToastPosition = 'bottom-right'
-
 const TOAST_ACTIONS = [
   {
     id: 'plain',
@@ -113,8 +111,6 @@ function ConfirmedLine({ confirmedLine }: ConfirmedLineProps) {
   return <Text style={looks.confirmed}>{confirmedLine}</Text>
 }
 
-const actionToastStayMilliseconds = 60000
-
 export function SonnerActionPreview() {
   const [confirmedLine, setConfirmedLine] = useState<string | null>(null)
 
@@ -140,11 +136,7 @@ export function SonnerActionPreview() {
   return (
     <View style={looks.stage}>
       <ConfirmedLine confirmedLine={confirmedLine} />
-      <Toaster
-        duration={actionToastStayMilliseconds}
-        entrance="none"
-        position={CORNER_END}
-      />
+      <Toaster duration={60000} entrance="none" position={'bottom-right'} />
     </View>
   )
 }
@@ -157,7 +149,9 @@ function ToastTriggers() {
   return <View style={looks.actions}>{TOAST_ACTIONS.map(showToastAction)}</View>
 }
 
-export function SonnerPreview({ position = CORNER_END }: SonnerPreviewProps) {
+export function SonnerPreview({
+  position = 'bottom-right',
+}: SonnerPreviewProps) {
   return (
     <SampleBoard>
       <SampleGroup note={copy.cornerNote} title={copy.cornerTitle}>

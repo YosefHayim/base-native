@@ -208,7 +208,7 @@ function ToastPlate({ duration, shownToast }: ToastPlateProps) {
 
 export function Toaster({
   position = 'bottom-right',
-  duration = defaultToastDuration,
+  duration = 4000,
   style,
   entrance = 'rise',
 }: ToasterProps) {
@@ -238,13 +238,13 @@ export function Toaster({
   )
 }
 
-const toastBorderWidth = 1
-const toasterLayer = 1
+const TOAST_BORDER_WIDTH = 1
+const TOASTER_LAYER = 1
 
 const looks = StyleSheet.create({
   stack: {
     position: 'absolute',
-    zIndex: toasterLayer,
+    zIndex: TOASTER_LAYER,
     gap: theme.actionGap,
   },
   topLeft: {
@@ -286,7 +286,7 @@ const looks = StyleSheet.create({
     gap: theme.actionGap,
     paddingHorizontal: theme.buttonPaddingHorizontal,
     paddingVertical: theme.buttonPaddingSmall,
-    borderWidth: toastBorderWidth,
+    borderWidth: TOAST_BORDER_WIDTH,
     borderRadius: theme.radiusMedium,
     borderColor: theme.border,
     backgroundColor: theme.card,
@@ -346,13 +346,13 @@ function createEntranceSlide() {
 function playEntrance(opacity: Animated.Value, slide: Animated.Value) {
   const fade = Animated.timing(opacity, {
     toValue: 1,
-    duration: ENTRANCE_MILLISECONDS,
+    duration: 200,
     useNativeDriver: true,
   })
 
   const rise = Animated.timing(slide, {
     toValue: 0,
-    duration: ENTRANCE_MILLISECONDS,
+    duration: 200,
     useNativeDriver: true,
   })
 
@@ -566,8 +566,6 @@ function pickToastFace(kind: ToastKind): ToastFace {
   }
 }
 
-const ENTRANCE_MILLISECONDS = 200
-
 let nextToastCount = 0
 let toastList: ShownToast[] = []
 let toastListeners: ToastListener[] = []
@@ -581,5 +579,3 @@ export const toast: ToastCaller = Object.assign(showPlainToast, {
   destructive: showDestructiveToast,
   dismiss: dismissToast,
 })
-
-const defaultToastDuration = 4000

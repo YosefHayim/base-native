@@ -170,7 +170,7 @@ export function Dialog({
       if (isOpening) {
         Animated.timing(fade, {
           toValue: 1,
-          duration: DIALOG_FADE_MILLISECONDS,
+          duration: 200,
           useNativeDriver: true,
         }).start()
         return
@@ -184,7 +184,7 @@ export function Dialog({
 
       Animated.timing(fade, {
         toValue: 0,
-        duration: DIALOG_FADE_MILLISECONDS,
+        duration: 200,
         useNativeDriver: true,
       }).start(finishClose)
     },
@@ -197,7 +197,7 @@ export function Dialog({
 
   const cardScale = fade.interpolate({
     inputRange: [0, 1],
-    outputRange: [dialogClosedScale, 1],
+    outputRange: [0.95, 1],
   })
   const cardArrangement = pickCardArrangement(layout)
 
@@ -237,9 +237,9 @@ export function Dialog({
     </Entrance>
   )
 }
-const horizontalPlateWidth = 160
-const sideFill = 1
-const tightEdge = 0
+
+const SIDE_FILL = 1
+const TIGHT_EDGE = 0
 
 const looks = StyleSheet.create({
   fill: {
@@ -298,16 +298,16 @@ const looks = StyleSheet.create({
   cardHorizontal: {
     flexDirection: 'row',
     alignItems: 'stretch',
-    gap: tightEdge,
-    padding: tightEdge,
+    gap: TIGHT_EDGE,
+    padding: TIGHT_EDGE,
     overflow: 'hidden',
   },
   plate: {
-    width: horizontalPlateWidth,
+    width: 160,
     backgroundColor: theme.secondary,
   },
   side: {
-    flex: sideFill,
+    flex: SIDE_FILL,
     gap: theme.dialogGap,
     padding: theme.dialogPadding,
   },
@@ -338,6 +338,3 @@ function pickCardArrangement(layout: DialogLayout): ViewStyle | null {
       return null
   }
 }
-
-const DIALOG_FADE_MILLISECONDS = 200
-const dialogClosedScale = 0.95

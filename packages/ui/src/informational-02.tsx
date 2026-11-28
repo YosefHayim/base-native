@@ -489,8 +489,6 @@ export function InformationalScreen({
   )
 }
 
-const hairlineWidth = 1
-
 const looks = StyleSheet.create({
   screen: {
     width: '100%',
@@ -513,7 +511,7 @@ const looks = StyleSheet.create({
     width: '100%',
     gap: theme.dialogGap,
     padding: theme.dialogPadding,
-    borderWidth: hairlineWidth,
+    borderWidth: 1,
     borderColor: theme.border,
     borderRadius: theme.radiusLarge,
     backgroundColor: theme.card,

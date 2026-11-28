@@ -56,12 +56,9 @@ export function listBrandIconNames(): readonly BrandIconName[] {
 
 const SOCIAL_SYMBOL_SOURCE =
   'https://github.com/YosefHayim/base-native/blob/9b96727/packages/ui/src/social-button.tsx'
-const STORE_SYMBOL_SOURCE =
-  'https://github.com/YosefHayim/base-native/blob/9b96727/packages/ui/src/mobile-app-store-buttons.tsx'
+
 const BRAND_USAGE =
   'Brand assets remain trademarks of their owners; follow the linked guidelines.'
-const GOOGLE_PLAY_SOURCE =
-  'https://partnermarketinghub.withgoogle.com/brands/google-play/visual-identity/primary-logos/'
 
 const brandIconDefinitions: Record<BrandIconName, BrandIconDefinition> = {
   amazon: {
@@ -152,9 +149,11 @@ const brandIconDefinitions: Record<BrandIconName, BrandIconDefinition> = {
   },
   'google-play': {
     color: '#414141',
-    guidelines: GOOGLE_PLAY_SOURCE,
+    guidelines:
+      'https://partnermarketinghub.withgoogle.com/brands/google-play/visual-identity/primary-logos/',
     license: BRAND_USAGE,
-    source: STORE_SYMBOL_SOURCE,
+    source:
+      'https://github.com/YosefHayim/base-native/blob/9b96727/packages/ui/src/mobile-app-store-buttons.tsx',
     svg: BRAND_ICON_SVGS['google-play'].svg,
     monoSvg: BRAND_ICON_SVGS['google-play'].monoSvg,
     title: 'Google Play',

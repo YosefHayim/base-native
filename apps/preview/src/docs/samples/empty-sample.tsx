@@ -45,25 +45,23 @@ const looks = StyleSheet.create({
 })
 
 // The control sets a font size and no line height. The system font adds 3.
-const systemLineExtra = 3
-const labelLineHeight = theme.labelSize + systemLineExtra
-const titleLineHeight = theme.titleSize + systemLineExtra
-const emptyBorderWidth = 1
-const emptyMediaSide = 40
-const emptyHeaderChildCount = 3
-const emptyHeaderGapCount = emptyHeaderChildCount - 1
-const descriptionLineCount = 2
+const SYSTEM_LINE_EXTRA = 3
+const labelLineHeight = theme.labelSize + SYSTEM_LINE_EXTRA
+const titleLineHeight = theme.titleSize + SYSTEM_LINE_EXTRA
+
+const emptyHeaderGapCount = 3 - 1
+const DESCRIPTION_LINE_COUNT = 2
 const emptyHeaderHeight =
-  emptyMediaSide +
+  40 +
   titleLineHeight +
-  labelLineHeight * descriptionLineCount +
+  labelLineHeight * DESCRIPTION_LINE_COUNT +
   theme.actionGap * emptyHeaderGapCount
 // Card content on the narrow grid, before the frame scales it.
-const narrowCardContentWidth = 220
-const emptySampleWidth = narrowCardContentWidth
+
+const emptySampleWidth = 220
 const emptySampleHeight =
   theme.dialogPadding * 2 +
-  emptyBorderWidth * 2 +
+  1 * 2 +
   emptyHeaderHeight +
   theme.dialogGap +
   theme.controlHeight

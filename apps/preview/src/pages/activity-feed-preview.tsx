@@ -4,8 +4,6 @@ import { StyleSheet } from 'react-native'
 import copy from '@/copy/activity-feed.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
-const DOCUMENT_FILE_KIND = 'document'
-
 interface ConnectedActivity {
   personName: string
   action: string
@@ -29,7 +27,7 @@ const connectedActivities: readonly ConnectedActivity[] = [
     action: copy.secondAction,
     timeLabel: copy.secondTimeLabel,
     fileName: null,
-    fileKind: DOCUMENT_FILE_KIND,
+    fileKind: 'document',
     isUnread: false,
   },
   {
@@ -37,7 +35,7 @@ const connectedActivities: readonly ConnectedActivity[] = [
     action: copy.thirdAction,
     timeLabel: copy.thirdTimeLabel,
     fileName: null,
-    fileKind: DOCUMENT_FILE_KIND,
+    fileKind: 'document',
     isUnread: false,
   },
 ]

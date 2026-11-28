@@ -36,12 +36,10 @@ export function FittedSample({
   return <View style={fittedLook}>{children}</View>
 }
 
-const sampleFrameHeight = 168
-
 const looks = StyleSheet.create({
   frame: {
     width: '100%',
-    height: sampleFrameHeight,
+    height: 168,
     overflow: 'hidden',
     alignItems: 'center',
     justifyContent: 'center',
@@ -51,11 +49,10 @@ const looks = StyleSheet.create({
 })
 
 function pickFittedScale(sampleWidth: number, sampleHeight: number): number {
-  const widthScale = sampleSlotWidth / sampleWidth
-  const heightScale = sampleFrameHeight / sampleHeight
+  const widthScale = 180 / sampleWidth
+  const heightScale = 168 / sampleHeight
 
   return Math.min(widthScale, heightScale)
 }
 
 // Narrowest card content: the 220 card minus 20 padding on each side.
-const sampleSlotWidth = 180

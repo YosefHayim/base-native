@@ -431,8 +431,8 @@ export function CarouselNext({ children, label, style }: CarouselControlProps) {
   )
 }
 
-const controlBorderWidth = 1
-const dotSide = 8
+const CONTROL_BORDER_WIDTH = 1
+const DOT_SIDE = 8
 
 const looks = StyleSheet.create({
   root: {
@@ -451,7 +451,7 @@ const looks = StyleSheet.create({
     width: theme.controlHeight,
     height: theme.controlHeight,
     borderRadius: theme.radiusMedium,
-    borderWidth: controlBorderWidth,
+    borderWidth: CONTROL_BORDER_WIDTH,
     borderColor: theme.border,
     backgroundColor: theme.background,
   },
@@ -473,9 +473,9 @@ const looks = StyleSheet.create({
     gap: theme.captionGap,
   },
   dot: {
-    width: dotSide,
-    height: dotSide,
-    borderRadius: dotSide / 2,
+    width: DOT_SIDE,
+    height: DOT_SIDE,
+    borderRadius: DOT_SIDE / 2,
     backgroundColor: theme.border,
   },
   currentDot: {

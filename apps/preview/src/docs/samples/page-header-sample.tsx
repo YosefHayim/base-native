@@ -26,27 +26,22 @@ export function PageHeaderSample() {
 }
 
 // Line boxes and label widths of this copy. The header does not set them.
-const labelLineHeight = 18
-const pageTitleLineHeight = 36
-const supportingLineWidth = 339
-const shareLabelWidth = 39
-const publishLabelWidth = 49
+
 const buttonPad = theme.buttonPaddingHorizontal + theme.buttonPaddingHorizontal
-const shareButtonWidth = shareLabelWidth + buttonPad
-const publishButtonWidth = publishLabelWidth + buttonPad
+const shareButtonWidth = 39 + buttonPad
+const publishButtonWidth = 49 + buttonPad
 const actionRowWidth = shareButtonWidth + theme.actionGap + publishButtonWidth
-const headerRowWidth = supportingLineWidth + theme.dialogGap + actionRowWidth
-const copyWidthSlack = 8
+const headerRowWidth = 339 + theme.dialogGap + actionRowWidth
+
 const pageHeaderSampleWidth =
-  theme.dialogPadding + theme.dialogPadding + headerRowWidth + copyWidthSlack
-const titleBlockHeight =
-  pageTitleLineHeight + theme.captionGap + labelLineHeight
-const headerBorderWidth = 1
+  theme.dialogPadding + theme.dialogPadding + headerRowWidth + 8
+const titleBlockHeight = 36 + theme.captionGap + 18
+
 const pageHeaderSampleHeight =
-  headerBorderWidth +
+  1 +
   theme.dialogPadding +
   theme.dialogPadding +
-  labelLineHeight +
+  18 +
   theme.dialogGap +
   titleBlockHeight
 

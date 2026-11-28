@@ -198,8 +198,7 @@ export function TableCaption({ children, style }: TableCaptionProps) {
   return <Text style={[looks.caption, style]}>{children}</Text>
 }
 
-const tableBorderWidth = 1
-const smallCellPadding = 2
+const TABLE_BORDER_WIDTH = 1
 
 const looks = StyleSheet.create({
   scroll: {
@@ -211,14 +210,14 @@ const looks = StyleSheet.create({
     flexDirection: 'column',
   },
   footer: {
-    borderTopWidth: tableBorderWidth,
+    borderTopWidth: TABLE_BORDER_WIDTH,
     borderTopColor: theme.border,
     backgroundColor: theme.secondary,
   },
   line: {
     flexDirection: 'row',
     alignItems: 'center',
-    borderBottomWidth: tableBorderWidth,
+    borderBottomWidth: TABLE_BORDER_WIDTH,
     borderBottomColor: theme.border,
   },
   lineOpen: {
@@ -251,7 +250,7 @@ const looks = StyleSheet.create({
   },
   cellSmall: {
     paddingHorizontal: theme.captionGap,
-    paddingVertical: smallCellPadding,
+    paddingVertical: 2,
   },
   cellLabel: {
     color: theme.foreground,

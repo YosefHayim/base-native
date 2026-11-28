@@ -229,9 +229,7 @@ export function GradientPicker({
   )
 }
 
-const previewWidth = 280
-const previewHeight = 140
-const previewBorderWidth = 1
+const PREVIEW_BORDER_WIDTH = 1
 
 const looks = StyleSheet.create({
   panel: {
@@ -239,11 +237,11 @@ const looks = StyleSheet.create({
     gap: theme.dialogGap,
   },
   previewFrame: {
-    width: previewWidth,
-    height: previewHeight,
+    width: 280,
+    height: 140,
     borderRadius: theme.radiusLarge,
     overflow: 'hidden',
-    borderWidth: previewBorderWidth,
+    borderWidth: PREVIEW_BORDER_WIDTH,
     borderColor: theme.border,
   },
   toolbar: {

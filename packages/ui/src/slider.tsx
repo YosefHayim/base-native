@@ -306,15 +306,15 @@ export function Slider({
 }
 
 const TRACK_THICKNESS = 6
-const VERTICAL_TRACK_MIN_HEIGHT = 176
+
 const FULL_STRETCH = '100%' as const
 const CROSS_START = 0
 const THUMB_HALF = theme.switchThumb / 2
 const THUMB_CENTER_SHIFT = -THUMB_HALF
 
-const thumbBorderWidth = 1
+const THUMB_BORDER_WIDTH = 1
 const trackCornerRadius = TRACK_THICKNESS / 2
-const trackGrow = 1
+const TRACK_GROW = 1
 
 const looks = StyleSheet.create({
   root: {
@@ -327,7 +327,7 @@ const looks = StyleSheet.create({
   },
   rootVertical: {
     width: theme.switchThumb,
-    minHeight: VERTICAL_TRACK_MIN_HEIGHT,
+    minHeight: 176,
     alignItems: 'center',
   },
   track: {
@@ -342,8 +342,8 @@ const looks = StyleSheet.create({
   },
   trackVertical: {
     width: TRACK_THICKNESS,
-    minHeight: VERTICAL_TRACK_MIN_HEIGHT,
-    flexGrow: trackGrow,
+    minHeight: 176,
+    flexGrow: TRACK_GROW,
   },
   range: {
     position: 'absolute',
@@ -364,7 +364,7 @@ const looks = StyleSheet.create({
     borderRadius: THUMB_HALF,
     backgroundColor: theme.background,
     borderColor: theme.primary,
-    borderWidth: thumbBorderWidth,
+    borderWidth: THUMB_BORDER_WIDTH,
   },
   thumbHorizontal: {
     top: CROSS_START,

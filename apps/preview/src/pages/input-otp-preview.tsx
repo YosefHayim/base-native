@@ -12,8 +12,6 @@ import { StyleSheet, View } from 'react-native'
 import copy from '@/copy/input-otp.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
-const codeLength = 6
-
 interface CodeSlotPart {
   slotIndex: number
 }
@@ -156,7 +154,7 @@ function CodeSample({
         disabled={isDisabled}
         entrance="none"
         invalid={isInvalid}
-        maxLength={codeLength}
+        maxLength={6}
         required={isRequired}
         success={isSuccess}
         value={keptCode}

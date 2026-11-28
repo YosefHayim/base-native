@@ -271,9 +271,9 @@ export function TreeView({
   )
 }
 
-const chevronSlotWidth = 16
+const CHEVRON_SLOT_WIDTH = 16
 const hairline = 1
-const platePadding = chevronSlotWidth / 2
+const platePadding = CHEVRON_SLOT_WIDTH / 2
 
 const looks = StyleSheet.create({
   tree: {
@@ -295,7 +295,7 @@ const looks = StyleSheet.create({
     paddingHorizontal: platePadding,
   },
   chevronSlot: {
-    width: chevronSlotWidth,
+    width: CHEVRON_SLOT_WIDTH,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -322,7 +322,7 @@ const looks = StyleSheet.create({
     fontWeight: '500',
   },
   plainNest: {
-    paddingStart: chevronSlotWidth,
+    paddingStart: CHEVRON_SLOT_WIDTH,
   },
   connectedNest: {
     flexDirection: 'row',
@@ -330,7 +330,7 @@ const looks = StyleSheet.create({
   },
   connector: {
     width: hairline,
-    marginStart: chevronSlotWidth,
+    marginStart: CHEVRON_SLOT_WIDTH,
     backgroundColor: theme.border,
   },
   nestBranches: {

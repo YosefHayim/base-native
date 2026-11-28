@@ -35,8 +35,6 @@ export function FormSample() {
   )
 }
 
-const emailBorderWidth = 1
-
 const looks = StyleSheet.create({
   form: {
     width: '100%',
@@ -46,7 +44,7 @@ const looks = StyleSheet.create({
     width: '100%',
     paddingHorizontal: theme.fieldPaddingHorizontal,
     borderRadius: theme.radiusMedium,
-    borderWidth: emailBorderWidth,
+    borderWidth: 1,
     borderColor: theme.destructive,
     backgroundColor: theme.background,
     color: theme.foreground,

@@ -248,20 +248,19 @@ export function PageHeader({
   )
 }
 
-const bannerBandHeight = 160
-const headerBorderWidth = 1
-const headerFill = 1
+const HEADER_BORDER_WIDTH = 1
+const HEADER_FILL = 1
 
 const looks = StyleSheet.create({
   header: {
     alignSelf: 'stretch',
     width: '100%',
-    borderBottomWidth: headerBorderWidth,
+    borderBottomWidth: HEADER_BORDER_WIDTH,
     borderBottomColor: theme.border,
     backgroundColor: theme.background,
   },
   banner: {
-    height: bannerBandHeight,
+    height: 160,
     width: '100%',
     backgroundColor: theme.secondary,
   },
@@ -282,13 +281,13 @@ const looks = StyleSheet.create({
   identity: {
     flexDirection: 'row',
     alignItems: 'center',
-    flexGrow: headerFill,
-    flexShrink: headerFill,
+    flexGrow: HEADER_FILL,
+    flexShrink: HEADER_FILL,
     gap: theme.dialogGap,
   },
   titleBlock: {
-    flexGrow: headerFill,
-    flexShrink: headerFill,
+    flexGrow: HEADER_FILL,
+    flexShrink: HEADER_FILL,
     gap: theme.captionGap,
   },
   titleBlockCentered: {

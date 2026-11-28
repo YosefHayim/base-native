@@ -618,7 +618,7 @@ export function Calendar(props: CalendarProps) {
 }
 
 const cellSide = theme.controlHeight
-const captionBorderWidth = 1
+const CAPTION_BORDER_WIDTH = 1
 
 const looks = StyleSheet.create({
   month: {
@@ -679,7 +679,7 @@ const looks = StyleSheet.create({
     alignItems: 'center',
     borderColor: theme.border,
     borderRadius: theme.radiusMedium,
-    borderWidth: captionBorderWidth,
+    borderWidth: CAPTION_BORDER_WIDTH,
     flexDirection: 'row',
     gap: theme.captionGap,
     height: theme.controlHeightSmall,

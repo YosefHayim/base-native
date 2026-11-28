@@ -86,9 +86,6 @@ export function readStoreGlyphDefinition(
 }
 
 const STORE_GLYPH_VIEW_BOX = '0 0 24 24'
-const GOOGLE_PLAY_SOURCE = 'https://play.google.com/intl/en_us/badges/'
-const APPLE_SOURCE =
-  'https://developer.apple.com/app-store/marketing/guidelines/'
 
 const storeGlyphDefinitions: Record<MobileAppStore, StoreGlyphDefinition> = {
   'google-play': {
@@ -113,7 +110,7 @@ const storeGlyphDefinitions: Record<MobileAppStore, StoreGlyphDefinition> = {
         kind: 'path',
       },
     ],
-    source: GOOGLE_PLAY_SOURCE,
+    source: 'https://play.google.com/intl/en_us/badges/',
     viewBox: STORE_GLYPH_VIEW_BOX,
   },
   'apple-app-store': {
@@ -128,7 +125,7 @@ const storeGlyphDefinitions: Record<MobileAppStore, StoreGlyphDefinition> = {
       },
     ],
     // Recreated mark for the UI kit. Apple requires provided badge artwork for real marketing.
-    source: APPLE_SOURCE,
+    source: 'https://developer.apple.com/app-store/marketing/guidelines/',
     viewBox: STORE_GLYPH_VIEW_BOX,
   },
   'samsung-galaxy-store': {

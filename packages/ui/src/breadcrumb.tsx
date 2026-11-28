@@ -220,8 +220,6 @@ export function BreadcrumbEllipsis({ style }: BreadcrumbEllipsisProps) {
   )
 }
 
-const trailRuleWidth = 1
-
 const looks = StyleSheet.create({
   list: {
     flexDirection: 'row',
@@ -243,8 +241,8 @@ const looks = StyleSheet.create({
   line: {
     alignSelf: 'stretch',
     paddingVertical: theme.actionGap,
-    borderTopWidth: trailRuleWidth,
-    borderBottomWidth: trailRuleWidth,
+    borderTopWidth: 1,
+    borderBottomWidth: 1,
     borderColor: theme.border,
   },
   link: {

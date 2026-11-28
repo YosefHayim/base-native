@@ -14,14 +14,12 @@ export function AlertDialogSample() {
   )
 }
 
-const triggerBorderWidth = 1
-
 const looks = StyleSheet.create({
   trigger: {
     backgroundColor: theme.background,
     borderColor: theme.border,
     borderRadius: theme.radiusMedium,
-    borderWidth: triggerBorderWidth,
+    borderWidth: 1,
     paddingHorizontal: theme.buttonPaddingSmall,
     paddingVertical: theme.captionGap,
   },

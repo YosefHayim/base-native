@@ -613,12 +613,7 @@ export function SettingsScreen(settings: SettingsScreenProps) {
   )
 }
 
-const choiceMinHeight = 72
-const hairlineWidth = 1
-const memberCardMinWidth = 160
-const memberColumnWidth = 180
-const narrowFieldWidth = 280
-const settingsMainMaxWidth = 720
+const HAIRLINE_WIDTH = 1
 
 const looks = StyleSheet.create({
   screen: {
@@ -627,7 +622,7 @@ const looks = StyleSheet.create({
   },
   main: {
     gap: theme.dialogGap,
-    maxWidth: settingsMainMaxWidth,
+    maxWidth: 720,
     padding: theme.dialogPadding,
     width: '100%',
   },
@@ -652,7 +647,7 @@ const looks = StyleSheet.create({
   fieldNarrow: {
     alignSelf: 'center',
     gap: theme.dialogGap,
-    maxWidth: narrowFieldWidth,
+    maxWidth: 280,
     width: '100%',
   },
   fieldShare: {
@@ -662,7 +657,7 @@ const looks = StyleSheet.create({
     backgroundColor: theme.background,
     borderColor: theme.border,
     borderRadius: theme.radiusLarge,
-    borderWidth: hairlineWidth,
+    borderWidth: HAIRLINE_WIDTH,
     gap: theme.captionGap,
     padding: theme.dialogPadding,
   },
@@ -675,7 +670,7 @@ const looks = StyleSheet.create({
   dividedLine: {
     alignItems: 'center',
     borderBottomColor: theme.border,
-    borderBottomWidth: hairlineWidth,
+    borderBottomWidth: HAIRLINE_WIDTH,
     flexDirection: 'row',
     gap: theme.dialogGap,
     justifyContent: 'space-between',
@@ -689,10 +684,10 @@ const looks = StyleSheet.create({
   choice: {
     alignItems: 'center',
     borderRadius: theme.radiusLarge,
-    borderWidth: hairlineWidth,
+    borderWidth: HAIRLINE_WIDTH,
     flex: 1,
     justifyContent: 'center',
-    minHeight: choiceMinHeight,
+    minHeight: 72,
     padding: theme.dialogPadding,
   },
   choicePicked: {
@@ -716,11 +711,11 @@ const looks = StyleSheet.create({
   },
   memberCard: {
     flexGrow: 1,
-    minWidth: memberCardMinWidth,
+    minWidth: 160,
   },
   memberSplit: {
     borderBottomColor: theme.border,
-    borderBottomWidth: hairlineWidth,
+    borderBottomWidth: HAIRLINE_WIDTH,
     gap: theme.captionGap,
     paddingVertical: theme.actionGap,
   },
@@ -734,7 +729,7 @@ const looks = StyleSheet.create({
     fontSize: theme.labelSize,
   },
   memberColumn: {
-    width: memberColumnWidth,
+    width: 180,
   },
   billingBeside: {
     alignItems: 'center',

@@ -14,8 +14,6 @@ import { StyleSheet, Text, View } from 'react-native'
 import copy from '@/copy/drawer.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
-const triggerBorderWidth = 1
-
 export function DrawerPreview() {
   const [isOpen, setIsOpen] = useState(false)
 
@@ -70,7 +68,7 @@ const looks = StyleSheet.create({
     backgroundColor: theme.background,
     borderColor: theme.border,
     borderRadius: theme.radiusMedium,
-    borderWidth: triggerBorderWidth,
+    borderWidth: 1,
     paddingHorizontal: theme.buttonPaddingSmall,
   },
   triggerLabel: {

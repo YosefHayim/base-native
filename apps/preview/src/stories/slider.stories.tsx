@@ -5,12 +5,9 @@ import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 import { expect } from 'storybook/test'
 
-const storyWidth = 240
-const storyThumb = 40
-
 const looks = StyleSheet.create({
   sample: {
-    width: storyWidth,
+    width: 240,
     gap: theme.captionGap,
   },
   caption: {
@@ -20,7 +17,7 @@ const looks = StyleSheet.create({
 })
 
 function createStartingThumbs(): readonly number[] {
-  return [storyThumb]
+  return [40]
 }
 
 function readThumbCaption(thumbs: readonly number[]) {
@@ -63,7 +60,7 @@ type Story = StoryObj<typeof meta>
 type PlayStep = Parameters<NonNullable<Story['play']>>[0]
 
 async function showTheStartingThumb({ canvas }: PlayStep) {
-  await expect(canvas.getByText(String(storyThumb))).toBeVisible()
+  await expect(canvas.getByText(String(40))).toBeVisible()
   await expect(canvas.getByRole('slider')).toBeVisible()
 }
 

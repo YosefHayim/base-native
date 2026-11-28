@@ -218,12 +218,7 @@ export function DrawerDescription({ children, style }: DrawerDescriptionProps) {
   return <Text style={[looks.description, style]}>{children}</Text>
 }
 
-const drawerEdgeMaxHeight = '80%'
-const drawerSideWidth = '75%'
-const drawerSideMaxWidth = 384
-const drawerHandleWidth = 100
-const drawerHandleHeight = 8
-const drawerHandleRadius = drawerHandleHeight / 2
+const drawerHandleRadius = 8 / 2
 
 const looks = StyleSheet.create({
   overlay: {
@@ -254,7 +249,7 @@ const looks = StyleSheet.create({
     padding: theme.dialogPadding,
   },
   edgeCard: {
-    maxHeight: drawerEdgeMaxHeight,
+    maxHeight: '80%',
     width: '100%',
   },
   bottomCard: {
@@ -267,15 +262,15 @@ const looks = StyleSheet.create({
   },
   sideCard: {
     height: '100%',
-    maxWidth: drawerSideMaxWidth,
-    width: drawerSideWidth,
+    maxWidth: 384,
+    width: '75%',
   },
   handle: {
     alignSelf: 'center',
     backgroundColor: theme.border,
     borderRadius: drawerHandleRadius,
-    height: drawerHandleHeight,
-    width: drawerHandleWidth,
+    height: 8,
+    width: 100,
   },
   column: {
     flexDirection: 'column',

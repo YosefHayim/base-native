@@ -13,8 +13,6 @@ export function SliderSample() {
   )
 }
 
-const sliderThumb = 40
-
 const looks = StyleSheet.create({
   plate: {
     alignSelf: 'stretch',
@@ -26,4 +24,4 @@ const looks = StyleSheet.create({
   },
 })
 
-const sliderThumbs = [sliderThumb]
+const sliderThumbs = [40]

@@ -83,9 +83,6 @@ export function RatingBadge({
   )
 }
 
-const mirroredScale = -1
-const wreathOverlap = -2
-
 const looks = StyleSheet.create({
   row: {
     flexDirection: 'row',
@@ -93,11 +90,11 @@ const looks = StyleSheet.create({
     alignSelf: 'flex-start',
   },
   leftWreath: {
-    marginRight: wreathOverlap,
+    marginRight: -2,
   },
   rightWreath: {
-    marginLeft: wreathOverlap,
-    transform: [{ scaleX: mirroredScale }],
+    marginLeft: -2,
+    transform: [{ scaleX: -1 }],
   },
   middle: {
     alignItems: 'center',

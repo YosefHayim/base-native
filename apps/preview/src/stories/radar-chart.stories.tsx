@@ -4,18 +4,12 @@ import { expect } from 'storybook/test'
 
 import copy from '@/copy/radar-chart.json'
 
-const clarityPortion = 0.92
-const pacePortion = 0.64
-const carePortion = 0.78
-const craftPortion = 0.5
-const reachPortion = 0.84
-
 const sampleScores: readonly RadarScore[] = [
-  { label: copy.clarity, portion: clarityPortion },
-  { label: copy.pace, portion: pacePortion },
-  { label: copy.care, portion: carePortion },
-  { label: copy.craft, portion: craftPortion },
-  { label: copy.reach, portion: reachPortion },
+  { label: copy.clarity, portion: 0.92 },
+  { label: copy.pace, portion: 0.64 },
+  { label: copy.care, portion: 0.78 },
+  { label: copy.craft, portion: 0.5 },
+  { label: copy.reach, portion: 0.84 },
 ]
 
 function ScoresStory() {

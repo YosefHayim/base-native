@@ -7,10 +7,10 @@ import {
   pickEntriesInGroup,
 } from '@/docs/catalogue'
 import {
+  CATALOGUE_GRID_GAP,
+  CATALOGUE_PAGE_GAP,
+  CATALOGUE_PAGE_MAX_WIDTH,
   CatalogueCard,
-  catalogueGridGap,
-  cataloguePageGap,
-  cataloguePageMaxWidth,
 } from '@/docs/catalogue-card'
 import en from '@/en.json'
 
@@ -33,9 +33,9 @@ export function ScreensScreen() {
 const looks = StyleSheet.create({
   page: {
     width: '100%',
-    maxWidth: cataloguePageMaxWidth,
+    maxWidth: CATALOGUE_PAGE_MAX_WIDTH,
     alignSelf: 'center',
-    gap: cataloguePageGap,
+    gap: CATALOGUE_PAGE_GAP,
   },
   title: {
     color: theme.foreground,
@@ -52,6 +52,6 @@ const looks = StyleSheet.create({
   grid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: catalogueGridGap,
+    gap: CATALOGUE_GRID_GAP,
   },
 })

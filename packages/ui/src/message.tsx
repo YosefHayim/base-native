@@ -296,7 +296,7 @@ export function MessageComposer({
 }: MessageComposerProps) {
   const [typedNote, setTypedNote] = useState('')
   const [sentLines, setSentLines] = useState<readonly SentLine[]>([])
-  const [nextLineId, setNextLineId] = useState(firstLineId)
+  const [nextLineId, setNextLineId] = useState(FIRST_LINE_ID)
 
   function handleType(nextNote: string) {
     setTypedNote(nextNote)
@@ -341,10 +341,8 @@ export function MessageComposer({
   )
 }
 
-const circleDivisor = 2
-const fieldFlex = 1
-const lineWidth = 1
-const tallComposerMinHeight = 160
+const FIELD_FLEX = 1
+const LINE_WIDTH = 1
 
 const looks = StyleSheet.create({
   group: {
@@ -372,7 +370,7 @@ const looks = StyleSheet.create({
     overflow: 'hidden',
     width: theme.controlHeight,
     height: theme.controlHeight,
-    borderRadius: theme.controlHeight / circleDivisor,
+    borderRadius: theme.controlHeight / 2,
     backgroundColor: theme.secondary,
   },
   avatarMark: {
@@ -421,16 +419,16 @@ const looks = StyleSheet.create({
     width: '100%',
   },
   fieldGrow: {
-    flex: fieldFlex,
+    flex: FIELD_FLEX,
     minWidth: 0,
   },
   tallCard: {
-    minHeight: tallComposerMinHeight,
+    minHeight: 160,
     justifyContent: 'space-between',
     gap: theme.actionGap,
     width: '100%',
     padding: theme.dialogGap,
-    borderWidth: lineWidth,
+    borderWidth: LINE_WIDTH,
     borderColor: theme.border,
     borderRadius: theme.radiusLarge,
     backgroundColor: theme.background,
@@ -458,7 +456,7 @@ const looks = StyleSheet.create({
     gap: theme.captionGap,
     paddingHorizontal: theme.buttonPaddingSmall,
     paddingVertical: theme.captionGap,
-    borderWidth: lineWidth,
+    borderWidth: LINE_WIDTH,
     borderColor: theme.border,
     borderRadius: theme.radiusLarge,
     backgroundColor: theme.secondary,
@@ -502,4 +500,4 @@ function pickReceiptLook(receipt: MessageReceipt): ReceiptLook {
 const messageAlignStart: MessageAlignShare = { align: 'start' }
 
 const sharedMessageAlign = createContext<MessageAlignShare>(messageAlignStart)
-const firstLineId = 0
+const FIRST_LINE_ID = 0

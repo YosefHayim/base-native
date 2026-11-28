@@ -198,7 +198,7 @@ function MarkFrame({ children, size }: MarkFrameProps) {
 
   if (isWeb) {
     return (
-      <Svg fill={FILL_NONE} height={size} viewBox={VIEW_BOX} width={size}>
+      <Svg fill={FILL_NONE} height={size} viewBox={'0 0 24 24'} width={size}>
         {children}
       </Svg>
     )
@@ -209,13 +209,17 @@ function MarkFrame({ children, size }: MarkFrameProps) {
       accessible={false}
       fill={FILL_NONE}
       height={size}
-      viewBox={VIEW_BOX}
+      viewBox={'0 0 24 24'}
       width={size}
     >
       {children}
     </Svg>
   )
 }
+
+const LIGHT_CLOSE_INK = '#171717'
+const DARK_CLOSE_PLATE = '#18181b'
+const DARK_CLOSE_INK = '#ffffff'
 
 const looks = StyleSheet.create({
   plate: {
@@ -282,16 +286,16 @@ export function readUtilitySide(size: UtilitySize): number {
 function readMarkSide(size: UtilitySize): number {
   switch (size) {
     case 'extraSmall':
-      return MARK_EXTRA_SMALL
+      return 14
 
     case 'small':
-      return MARK_SMALL
+      return 16
 
     case 'medium':
-      return MARK_MEDIUM
+      return 20
 
     case 'large':
-      return MARK_LARGE
+      return 24
   }
 }
 
@@ -308,21 +312,34 @@ function renderMark(action: UtilityAction, color: string): ReactNode {
     case 'copy':
       return (
         <>
-          <Path d={copyBackPath} {...strokeProps(color)} />
-          <Path d={copyFrontPath} {...strokeProps(color)} />
+          <Path
+            d={'M9 8V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2'}
+            {...strokeProps(color)}
+          />
+          <Path
+            d={
+              'M5 10h8a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2Z'
+            }
+            {...strokeProps(color)}
+          />
         </>
       )
 
     case 'edit':
       return (
         <>
-          <Path d={editBodyPath} {...strokeProps(color)} />
-          <Path d={editSeamPath} {...strokeProps(color)} />
+          <Path d={'M4 20h4L20 8l-4-4L4 16v4Z'} {...strokeProps(color)} />
+          <Path d={'m14 6 4 4'} {...strokeProps(color)} />
         </>
       )
 
     case 'expand':
-      return <Path d={expandPath} {...strokeProps(color)} />
+      return (
+        <Path
+          d={'M9 4H4v5M15 4h5v5M20 15v5h-5M4 15v5h5'}
+          {...strokeProps(color)}
+        />
+      )
 
     case 'more':
       return (
@@ -336,14 +353,14 @@ function renderMark(action: UtilityAction, color: string): ReactNode {
     case 'settings':
       return (
         <>
-          <Path d={settingsPath} {...strokeProps(color)} />
-          <Circle cx={9} cy={7} {...strokeProps(color)} r={KNOB_RADIUS} />
-          <Circle cx={15} cy={17} {...strokeProps(color)} r={KNOB_RADIUS} />
+          <Path d={'M4 7h16M4 17h16'} {...strokeProps(color)} />
+          <Circle cx={9} cy={7} {...strokeProps(color)} r={2.5} />
+          <Circle cx={15} cy={17} {...strokeProps(color)} r={2.5} />
         </>
       )
 
     case 'dismiss':
-      return <Path d={dismissPath} {...strokeProps(color)} />
+      return <Path d={'M18 6 6 18M6 6l12 12'} {...strokeProps(color)} />
   }
 }
 
@@ -353,30 +370,14 @@ function strokeProps(color: string): StrokeProps {
     stroke: color,
     strokeLinecap: ROUND_CAP,
     strokeLinejoin: ROUND_CAP,
-    strokeWidth: STROKE_WIDTH,
+    strokeWidth: 2,
   }
 }
 
 const FILL_NONE = 'none'
 const FULL_OPACITY = 1
 const DOT_RADIUS = 1
-const KNOB_RADIUS = 2.5
-const MARK_EXTRA_SMALL = 14
-const MARK_SMALL = 16
-const MARK_MEDIUM = 20
-const MARK_LARGE = 24
+
 const ROUND_CAP = 'round'
-const STROKE_WIDTH = 2
-const VIEW_BOX = '0 0 24 24'
-const LIGHT_CLOSE_PLATE = '#ffffff'
-const LIGHT_CLOSE_INK = '#171717'
-const DARK_CLOSE_PLATE = '#18181b'
-const DARK_CLOSE_INK = '#ffffff'
-const copyBackPath = 'M9 8V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2'
-const copyFrontPath =
-  'M5 10h8a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2Z'
-const editBodyPath = 'M4 20h4L20 8l-4-4L4 16v4Z'
-const editSeamPath = 'm14 6 4 4'
-const expandPath = 'M9 4H4v5M15 4h5v5M20 15v5h-5M4 15v5h5'
-const settingsPath = 'M4 7h16M4 17h16'
-const dismissPath = 'M18 6 6 18M6 6l12 12'
+
+const LIGHT_CLOSE_PLATE = DARK_CLOSE_INK

@@ -405,8 +405,6 @@ export function InputGroupTextarea({
 const ADDON_LINE = '100%'
 const BORDER_WIDTH = 1
 const ICON_PADDING = 0
-const fieldBorderWidth = 0
-const textareaMinHeight = 64
 
 const looks = StyleSheet.create({
   fill: {
@@ -524,13 +522,13 @@ const looks = StyleSheet.create({
     flex: 1,
     paddingHorizontal: theme.fieldPaddingHorizontal,
     paddingVertical: theme.captionGap,
-    borderWidth: fieldBorderWidth,
+    borderWidth: 0,
     backgroundColor: theme.transparent,
     color: theme.foreground,
     fontSize: theme.bodySize,
   },
   textarea: {
-    minHeight: textareaMinHeight,
+    minHeight: 64,
     // Android centers a multiline field unless the text starts at the top.
     textAlignVertical: 'top',
   },

@@ -164,7 +164,7 @@ function MarketingHeaderTopLink({ isActive, name, onPick }: TopLinkProps) {
       style={[looks.topLink, pickTopLinkLook(isActive)]}
     >
       <Text style={pickTopLinkLabelLook(isActive)}>{name}</Text>
-      <ChevronDownMark color={theme.mutedForeground} size={chevronSize} />
+      <ChevronDownMark color={theme.mutedForeground} size={12} />
     </Pressable>
   )
 }
@@ -221,12 +221,9 @@ export function MarketingHeaderNavigation(
   )
 }
 
-const chevronSize = 12
 const hairline = 1
-const railWidth = 196
-const spotlightImageHeight = 76
-const spotlightMinHeight = 132
-const columnMinWidth = 132
+
+const COLUMN_MIN_WIDTH = 132
 
 const looks = StyleSheet.create({
   fill: {
@@ -344,7 +341,7 @@ const looks = StyleSheet.create({
   group: {
     flexGrow: 1,
     flexShrink: 1,
-    minWidth: columnMinWidth,
+    minWidth: COLUMN_MIN_WIDTH,
     gap: theme.captionGap,
   },
   groupHeading: {
@@ -376,7 +373,7 @@ const looks = StyleSheet.create({
     fontSize: theme.labelSize - 2,
   },
   spotlight: {
-    width: railWidth,
+    width: 196,
     flexShrink: 0,
     gap: theme.captionGap,
     padding: theme.actionGap,
@@ -384,12 +381,12 @@ const looks = StyleSheet.create({
     backgroundColor: theme.secondary,
   },
   spotlightFeature: {
-    width: railWidth,
-    minHeight: spotlightMinHeight,
+    width: 196,
+    minHeight: 132,
   },
   imageTile: {
     width: '100%',
-    height: spotlightImageHeight,
+    height: 76,
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: theme.radiusMedium,
@@ -423,7 +420,7 @@ const looks = StyleSheet.create({
   card: {
     flexGrow: 1,
     flexShrink: 1,
-    minWidth: columnMinWidth,
+    minWidth: COLUMN_MIN_WIDTH,
     gap: theme.captionGap,
     padding: theme.actionGap,
     borderWidth: hairline,

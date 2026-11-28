@@ -972,16 +972,15 @@ const STRONG_WEIGHT = '600' as const
 const BOLD_WEIGHT = '700' as const
 
 const hairline = 1
-const sectionGap = 28
-const tileGap = 12
-const wideGap = 40
-const navSide = 20
-const blockPadding = 24
-const heroPadding = 32
-const compareLabelWidth = 140
-const compareCellWidth = 88
-const paywallWidth = 360
-const checkSide = 20
+
+const TILE_GAP = 12
+
+const NAV_SIDE = 20
+const BLOCK_PADDING = 24
+
+const COMPARE_CELL_WIDTH = 88
+
+const CHECK_SIDE = 20
 
 const looks = StyleSheet.create({
   page: {
@@ -991,8 +990,8 @@ const looks = StyleSheet.create({
   sheet: {
     alignSelf: 'stretch',
     width: '100%',
-    gap: sectionGap,
-    paddingBottom: blockPadding,
+    gap: 28,
+    paddingBottom: BLOCK_PADDING,
   },
   nav: {
     alignItems: 'center',
@@ -1000,9 +999,9 @@ const looks = StyleSheet.create({
     borderBottomWidth: hairline,
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: tileGap,
-    paddingHorizontal: navSide,
-    paddingVertical: navSide,
+    gap: TILE_GAP,
+    paddingHorizontal: NAV_SIDE,
+    paddingVertical: NAV_SIDE,
   },
   navBrand: {
     backgroundColor: theme.foreground,
@@ -1023,7 +1022,7 @@ const looks = StyleSheet.create({
     flexDirection: 'row',
     flexGrow: 1,
     flexWrap: 'wrap',
-    gap: tileGap,
+    gap: TILE_GAP,
   },
   navLink: {
     color: theme.mutedForeground,
@@ -1039,8 +1038,8 @@ const looks = StyleSheet.create({
   hero: {
     alignSelf: 'stretch',
     gap: theme.actionGap,
-    paddingHorizontal: blockPadding,
-    paddingVertical: heroPadding,
+    paddingHorizontal: BLOCK_PADDING,
+    paddingVertical: 32,
   },
   heroSoft: {
     backgroundColor: theme.secondary,
@@ -1088,7 +1087,7 @@ const looks = StyleSheet.create({
     alignItems: 'center',
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: tileGap,
+    gap: TILE_GAP,
     marginTop: theme.actionGap,
   },
   toggleTrack: {
@@ -1122,8 +1121,8 @@ const looks = StyleSheet.create({
     alignSelf: 'stretch',
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: tileGap,
-    paddingHorizontal: blockPadding,
+    gap: TILE_GAP,
+    paddingHorizontal: BLOCK_PADDING,
   },
   planGridCompact: {
     flexDirection: 'column',
@@ -1136,7 +1135,7 @@ const looks = StyleSheet.create({
     flexGrow: 1,
     gap: theme.actionGap,
     minWidth: 200,
-    padding: blockPadding,
+    padding: BLOCK_PADDING,
   },
   planCardCompact: {
     minWidth: 0,
@@ -1191,9 +1190,9 @@ const looks = StyleSheet.create({
   },
   checkPlate: {
     alignItems: 'center',
-    height: checkSide,
+    height: CHECK_SIDE,
     justifyContent: 'center',
-    width: checkSide,
+    width: CHECK_SIDE,
   },
   bullet: {
     color: theme.mutedForeground,
@@ -1201,7 +1200,7 @@ const looks = StyleSheet.create({
   },
   sectionBlock: {
     gap: theme.actionGap,
-    paddingHorizontal: blockPadding,
+    paddingHorizontal: BLOCK_PADDING,
   },
   sectionHeading: {
     color: theme.foreground,
@@ -1224,7 +1223,7 @@ const looks = StyleSheet.create({
     paddingVertical: theme.actionGap,
   },
   compareSpacer: {
-    width: compareLabelWidth,
+    width: 140,
   },
   compareRow: {
     borderTopColor: theme.border,
@@ -1235,7 +1234,7 @@ const looks = StyleSheet.create({
   rowLabel: {
     color: theme.foreground,
     fontSize: theme.labelSize,
-    width: compareLabelWidth,
+    width: 140,
   },
   rowValues: {
     flexDirection: 'row',
@@ -1246,24 +1245,24 @@ const looks = StyleSheet.create({
     fontSize: theme.labelSize,
     fontWeight: STRONG_WEIGHT,
     textAlign: 'center',
-    width: compareCellWidth,
+    width: COMPARE_CELL_WIDTH,
   },
   compareCell: {
     color: theme.mutedForeground,
     fontSize: theme.labelSize,
     textAlign: 'center',
-    width: compareCellWidth,
+    width: COMPARE_CELL_WIDTH,
   },
   noCell: {
     color: theme.mutedForeground,
     fontSize: theme.labelSize,
     textAlign: 'center',
-    width: compareCellWidth,
+    width: COMPARE_CELL_WIDTH,
   },
   addOnList: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: tileGap,
+    gap: TILE_GAP,
     marginTop: theme.actionGap,
   },
   addOnItem: {
@@ -1272,7 +1271,7 @@ const looks = StyleSheet.create({
     flexGrow: 1,
     gap: theme.captionGap,
     minWidth: 180,
-    padding: blockPadding,
+    padding: BLOCK_PADDING,
   },
   addOnName: {
     color: theme.foreground,
@@ -1309,8 +1308,8 @@ const looks = StyleSheet.create({
   callout: {
     alignItems: 'center',
     gap: theme.actionGap,
-    marginHorizontal: blockPadding,
-    padding: wideGap,
+    marginHorizontal: BLOCK_PADDING,
+    padding: 40,
   },
   calloutSoft: {
     backgroundColor: theme.secondary,
@@ -1340,8 +1339,8 @@ const looks = StyleSheet.create({
     backgroundColor: theme.secondary,
     borderRadius: theme.radiusLarge,
     gap: theme.captionGap,
-    marginHorizontal: blockPadding,
-    padding: blockPadding,
+    marginHorizontal: BLOCK_PADDING,
+    padding: BLOCK_PADDING,
   },
   quote: {
     color: theme.foreground,
@@ -1361,8 +1360,8 @@ const looks = StyleSheet.create({
     backgroundColor: theme.secondary,
     borderRadius: theme.radiusLarge,
     gap: theme.actionGap,
-    marginHorizontal: blockPadding,
-    padding: wideGap,
+    marginHorizontal: BLOCK_PADDING,
+    padding: 40,
   },
   contactNote: {
     color: theme.mutedForeground,
@@ -1375,8 +1374,8 @@ const looks = StyleSheet.create({
     borderRadius: theme.radiusLarge,
     borderWidth: hairline,
     gap: theme.actionGap,
-    maxWidth: paywallWidth,
-    padding: blockPadding,
+    maxWidth: 360,
+    padding: BLOCK_PADDING,
     width: '100%',
   },
   paywallCaption: {
@@ -1417,13 +1416,13 @@ const looks = StyleSheet.create({
     borderTopColor: theme.border,
     borderTopWidth: hairline,
     gap: theme.captionGap,
-    marginHorizontal: blockPadding,
-    paddingTop: blockPadding,
+    marginHorizontal: BLOCK_PADDING,
+    paddingTop: BLOCK_PADDING,
   },
   footerLinks: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: tileGap,
+    gap: TILE_GAP,
   },
   footerLink: {
     color: theme.mutedForeground,

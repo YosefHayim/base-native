@@ -4,15 +4,10 @@ import { FittedSample } from './sample-frame'
 
 export function BackgroundPatternSample() {
   return (
-    <FittedSample
-      sampleHeight={patternSampleHeight}
-      sampleWidth={patternSampleWidth}
-    >
+    <FittedSample sampleHeight={120} sampleWidth={240}>
       <BackgroundPattern entrance="none" />
     </FittedSample>
   )
 }
 
 // The grid draws into this default box.
-const patternSampleWidth = 240
-const patternSampleHeight = 120

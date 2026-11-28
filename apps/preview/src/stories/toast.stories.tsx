@@ -18,9 +18,6 @@ import {
   ProgressToastPlate,
 } from '@/pages/toast-preview'
 
-const triggerBorderWidth = 1
-const hostMinHeight = 280
-
 function ignorePress() {}
 
 interface ToastStoryProps {
@@ -133,7 +130,7 @@ function AvatarToastStory() {
 const looks = StyleSheet.create({
   host: {
     alignSelf: 'stretch',
-    minHeight: hostMinHeight,
+    minHeight: 280,
     width: '100%',
   },
   stage: {
@@ -147,7 +144,7 @@ const looks = StyleSheet.create({
     backgroundColor: theme.background,
     borderColor: theme.border,
     borderRadius: theme.radiusMedium,
-    borderWidth: triggerBorderWidth,
+    borderWidth: 1,
     justifyContent: 'center',
     minHeight: theme.controlHeight,
     paddingHorizontal: theme.buttonPaddingSmall,

@@ -520,13 +520,11 @@ export function ContactScreen({
 const ROW_DIRECTION = 'row' as const
 const CENTER_ALIGN = 'center' as const
 const STRONG_WEIGHT = '600' as const
-const pageMaxWidth = 960
-const contentMaxWidth = 760
-const formMaxWidth = 440
-const headingMaxWidth = 560
-const panelMinHeight = 200
-const channelMinWidth = 180
-const borderWidth = 1
+
+const HEADING_MAX_WIDTH = 560
+
+const CHANNEL_MIN_WIDTH = 180
+const BORDER_WIDTH = 1
 
 const looks = StyleSheet.create({
   screen: {
@@ -542,7 +540,7 @@ const looks = StyleSheet.create({
     gap: theme.actionGap,
     paddingHorizontal: theme.dialogPadding,
     paddingVertical: theme.actionGap,
-    borderBottomWidth: borderWidth,
+    borderBottomWidth: BORDER_WIDTH,
     borderBottomColor: theme.border,
   },
   brand: {
@@ -559,25 +557,25 @@ const looks = StyleSheet.create({
   bodyNarrow: {
     alignSelf: 'center',
     width: '100%',
-    maxWidth: contentMaxWidth,
+    maxWidth: 760,
     padding: theme.dialogPadding,
     gap: theme.dialogGap,
   },
   bodyWide: {
     alignSelf: 'center',
     width: '100%',
-    maxWidth: pageMaxWidth,
+    maxWidth: 960,
     padding: theme.dialogPadding,
     gap: theme.dialogGap,
   },
   heading: {
     width: '100%',
-    maxWidth: headingMaxWidth,
+    maxWidth: HEADING_MAX_WIDTH,
     gap: theme.captionGap,
   },
   headingCentered: {
     width: '100%',
-    maxWidth: headingMaxWidth,
+    maxWidth: HEADING_MAX_WIDTH,
     alignSelf: CENTER_ALIGN,
     alignItems: CENTER_ALIGN,
     gap: theme.captionGap,
@@ -615,7 +613,7 @@ const looks = StyleSheet.create({
   grow: {
     flexGrow: 1,
     flexShrink: 1,
-    minWidth: channelMinWidth,
+    minWidth: CHANNEL_MIN_WIDTH,
   },
   stack: {
     width: '100%',
@@ -623,10 +621,10 @@ const looks = StyleSheet.create({
   },
   form: {
     width: '100%',
-    maxWidth: formMaxWidth,
+    maxWidth: 440,
     gap: theme.dialogGap,
     padding: theme.dialogPadding,
-    borderWidth: borderWidth,
+    borderWidth: BORDER_WIDTH,
     borderColor: theme.border,
     borderRadius: theme.radiusLarge,
     backgroundColor: theme.card,
@@ -648,12 +646,12 @@ const looks = StyleSheet.create({
   },
   panel: {
     flexGrow: 1,
-    minWidth: channelMinWidth,
-    minHeight: panelMinHeight,
+    minWidth: CHANNEL_MIN_WIDTH,
+    minHeight: 200,
     justifyContent: 'center',
     gap: theme.actionGap,
     padding: theme.dialogGap,
-    borderWidth: borderWidth,
+    borderWidth: BORDER_WIDTH,
     borderRadius: theme.radiusLarge,
   },
   panelMap: {
@@ -697,10 +695,10 @@ const looks = StyleSheet.create({
   },
   channelCard: {
     flexGrow: 1,
-    minWidth: channelMinWidth,
+    minWidth: CHANNEL_MIN_WIDTH,
     gap: theme.captionGap,
     padding: theme.dialogGap,
-    borderWidth: borderWidth,
+    borderWidth: BORDER_WIDTH,
     borderColor: theme.border,
     borderRadius: theme.radiusMedium,
     backgroundColor: theme.card,
@@ -716,14 +714,14 @@ const looks = StyleSheet.create({
   },
   linkList: {
     width: '100%',
-    maxWidth: headingMaxWidth,
+    maxWidth: HEADING_MAX_WIDTH,
     alignSelf: CENTER_ALIGN,
     gap: theme.captionGap,
   },
   linkLine: {
     gap: theme.captionGap,
     paddingVertical: theme.actionGap,
-    borderBottomWidth: borderWidth,
+    borderBottomWidth: BORDER_WIDTH,
     borderBottomColor: theme.border,
   },
   sectionTitle: {
@@ -739,7 +737,7 @@ const looks = StyleSheet.create({
     width: '100%',
     gap: theme.dialogGap,
     padding: theme.dialogGap,
-    borderWidth: borderWidth,
+    borderWidth: BORDER_WIDTH,
     borderColor: theme.border,
     borderRadius: theme.radiusLarge,
     backgroundColor: theme.card,
@@ -752,14 +750,14 @@ const looks = StyleSheet.create({
   tab: {
     paddingHorizontal: theme.buttonPaddingSmall,
     paddingVertical: theme.actionGap,
-    borderWidth: borderWidth,
+    borderWidth: BORDER_WIDTH,
     borderColor: theme.border,
     borderRadius: theme.radiusMedium,
   },
   tabSelected: {
     paddingHorizontal: theme.buttonPaddingSmall,
     paddingVertical: theme.actionGap,
-    borderWidth: borderWidth,
+    borderWidth: BORDER_WIDTH,
     borderColor: theme.primary,
     borderRadius: theme.radiusMedium,
     backgroundColor: theme.primary,
@@ -786,7 +784,7 @@ const looks = StyleSheet.create({
   footer: {
     alignItems: CENTER_ALIGN,
     padding: theme.dialogGap,
-    borderTopWidth: borderWidth,
+    borderTopWidth: BORDER_WIDTH,
     borderTopColor: theme.border,
   },
   footerNote: {

@@ -24,10 +24,9 @@ import {
 import copy from '@/copy/empty.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
-const radiusLimit = 5
-const radiusPairCount = 2
-const sideCount = 2
-const gridLineCount = 4
+const RADIUS_PAIR_COUNT = 2
+const SIDE_COUNT = 2
+const GRID_LINE_COUNT = 4
 
 interface PersonMark {
   id: string
@@ -44,19 +43,19 @@ interface ConfirmationLineProps {
   label: string
 }
 
-const radiusPeople = copy.people.slice(0, radiusLimit)
-const radiusTop = radiusPeople.slice(0, radiusPairCount)
+const radiusPeople = copy.people.slice(0, 5)
+const radiusTop = radiusPeople.slice(0, RADIUS_PAIR_COUNT)
 const radiusMiddle = radiusPeople.slice(
-  radiusPairCount,
-  radiusPairCount + radiusPairCount,
+  RADIUS_PAIR_COUNT,
+  RADIUS_PAIR_COUNT + RADIUS_PAIR_COUNT,
 )
-const radiusBottom = radiusPeople.slice(radiusPairCount + radiusPairCount)
-const leftPeople = copy.people.slice(0, sideCount)
-const rightPeople = copy.people.slice(sideCount, sideCount + sideCount)
-const firstGridPeople = copy.people.slice(0, gridLineCount)
+const radiusBottom = radiusPeople.slice(RADIUS_PAIR_COUNT + RADIUS_PAIR_COUNT)
+const leftPeople = copy.people.slice(0, SIDE_COUNT)
+const rightPeople = copy.people.slice(SIDE_COUNT, SIDE_COUNT + SIDE_COUNT)
+const firstGridPeople = copy.people.slice(0, GRID_LINE_COUNT)
 const secondGridPeople = copy.people.slice(
-  gridLineCount,
-  gridLineCount + gridLineCount,
+  GRID_LINE_COUNT,
+  GRID_LINE_COUNT + GRID_LINE_COUNT,
 )
 
 function showPersonMark(personMark: PersonMark) {
@@ -224,8 +223,6 @@ export function EmptyPreview() {
   )
 }
 
-const clusterSpreadWidth = 168
-
 const looks = StyleSheet.create({
   frame: {
     width: '100%',
@@ -249,7 +246,7 @@ const looks = StyleSheet.create({
   clusterSpread: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    width: clusterSpreadWidth,
+    width: 168,
   },
   flank: {
     flexDirection: 'row',

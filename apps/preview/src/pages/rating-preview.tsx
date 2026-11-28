@@ -34,21 +34,18 @@ interface BadgeSampleProps {
   kind: BadgeKind
 }
 
-const emptyScore = 0
-const partialScore = 3.5
-
 const STAR_CASES: readonly StarCase[] = [
   {
     api: copy.emptyApi,
     caption: copy.empty,
     name: copy.empty,
-    score: emptyScore,
+    score: 0,
   },
   {
     api: copy.partialApi,
     caption: copy.partial,
     name: copy.partial,
-    score: partialScore,
+    score: 3.5,
   },
   {
     api: copy.fullApi,

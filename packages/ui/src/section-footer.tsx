@@ -35,9 +35,6 @@ function SectionFooterActions({ children, style }: SectionFooterActionsProps) {
   return <View style={[looks.actions, style]}>{children}</View>
 }
 
-const footerBorderWidth = 1
-const actionsFlex = 1
-
 const looks = StyleSheet.create({
   fill: {
     width: '100%',
@@ -47,7 +44,7 @@ const looks = StyleSheet.create({
     alignItems: 'center',
     gap: theme.dialogGap,
     width: '100%',
-    borderTopWidth: footerBorderWidth,
+    borderTopWidth: 1,
     borderTopColor: theme.border,
   },
   pagePadding: {
@@ -58,7 +55,7 @@ const looks = StyleSheet.create({
     paddingVertical: theme.dialogPadding,
   },
   actions: {
-    flex: actionsFlex,
+    flex: 1,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'flex-end',

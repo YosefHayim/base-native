@@ -27,42 +27,38 @@ export function FileUploadSample() {
 }
 
 // The control sets a font size and no line height. The system font adds 3.
-const systemLineExtra = 3
-const labelLineHeight = theme.labelSize + systemLineExtra
-const uploadBorderWidth = 1
-const uploadZoneLineCount = 2
-const uploadDetailLineCount = 3
-const uploadDetailGapCount = 3
+const SYSTEM_LINE_EXTRA = 3
+const labelLineHeight = theme.labelSize + SYSTEM_LINE_EXTRA
+
+const UPLOAD_ZONE_LINE_COUNT = 2
+const UPLOAD_DETAIL_LINE_COUNT = 3
+const UPLOAD_DETAIL_GAP_COUNT = 3
 const fileMarkSide = readFileIconSide('s')
 const uploadZoneHeight =
   theme.dialogPadding * 2 +
-  uploadBorderWidth * 2 +
-  labelLineHeight * uploadZoneLineCount +
+  1 * 2 +
+  labelLineHeight * UPLOAD_ZONE_LINE_COUNT +
   theme.captionGap
 const uploadTrackHeight = theme.captionGap
 const uploadDetailHeight =
-  labelLineHeight * uploadDetailLineCount +
-  theme.captionGap * uploadDetailGapCount +
+  labelLineHeight * UPLOAD_DETAIL_LINE_COUNT +
+  theme.captionGap * UPLOAD_DETAIL_GAP_COUNT +
   uploadTrackHeight
 const uploadRowContentHeight = Math.max(fileMarkSide, uploadDetailHeight)
-const uploadRowHeight =
-  theme.dialogPadding * 2 + uploadBorderWidth * 2 + uploadRowContentHeight
+const uploadRowHeight = theme.dialogPadding * 2 + 1 * 2 + uploadRowContentHeight
 // Card content on the narrow grid, before the frame scales it.
-const narrowCardContentWidth = 220
-const uploadSampleWidth = narrowCardContentWidth
+
+const uploadSampleWidth = 220
 const uploadSampleHeight = uploadZoneHeight + theme.dialogGap + uploadRowHeight
 
 function leaveUploadPress() {}
-
-const notesByteCount = 24576
-const notesProgress = 40
 
 const notesFile = {
   id: 'notes',
   name: copy.notes,
   kind: 'pdf',
-  byteCount: notesByteCount,
-  progress: notesProgress,
+  byteCount: 24576,
+  progress: 40,
   status: 'uploading',
   statusLabel: copy.uploading,
 } satisfies UploadFile

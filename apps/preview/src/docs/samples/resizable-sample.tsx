@@ -29,10 +29,7 @@ type ResizablePart = PanelPart | HandlePart
 
 export function ResizableSample() {
   return (
-    <FittedSample
-      sampleHeight={resizableSampleHeight}
-      sampleWidth={resizableSampleWidth}
-    >
+    <FittedSample sampleHeight={176} sampleWidth={320}>
       <ResizablePanelGroup entrance="none" style={looks.frame}>
         {resizableParts.map(showResizablePart)}
       </ResizablePanelGroup>
@@ -40,18 +37,14 @@ export function ResizableSample() {
   )
 }
 
-const frameBorderWidth = 1
-
 // The preview frame: 320 wide and 176 tall.
-const resizableSampleWidth = 320
-const resizableSampleHeight = 176
 
 const looks = StyleSheet.create({
   frame: {
-    width: resizableSampleWidth,
-    height: resizableSampleHeight,
+    width: 320,
+    height: 176,
     overflow: 'hidden',
-    borderWidth: frameBorderWidth,
+    borderWidth: 1,
     borderColor: theme.border,
     borderRadius: theme.radiusMedium,
   },

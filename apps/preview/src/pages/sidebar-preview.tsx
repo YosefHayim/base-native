@@ -18,8 +18,6 @@ const SIMPLE_LAYOUT = 'simple' as const
 const DUAL_TIER_LAYOUT = 'dualTier' as const
 const NO_ENTRANCE = 'none' as const
 
-const frameMinHeight = 280
-
 type SidebarCaseLayout = typeof SIMPLE_LAYOUT | typeof DUAL_TIER_LAYOUT
 
 interface SidebarCase {
@@ -131,7 +129,7 @@ const looks = StyleSheet.create({
   frame: {
     alignSelf: 'stretch',
     width: '100%',
-    minHeight: frameMinHeight,
+    minHeight: 280,
   },
   header: {
     color: theme.foreground,

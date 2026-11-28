@@ -12,26 +12,16 @@ export function RadarChartSample() {
   )
 }
 
-const chartRadius = 104
-const labelBoxWidth = 96
-const labelLineHeight = 18
-const labelGap = 14
-const edgePad = 2
-const labelLineHalf = labelLineHeight / 2
-const labelBoxHalf = labelBoxWidth / 2
-const labelRadius = chartRadius + labelGap + labelLineHalf
-const chartSide = (labelRadius + labelBoxHalf + edgePad) * 2
-
-const clarityPortion = 0.92
-const pacePortion = 0.64
-const carePortion = 0.78
-const craftPortion = 0.5
-const reachPortion = 0.84
+const EDGE_PAD = 2
+const labelLineHalf = 18 / 2
+const labelBoxHalf = 96 / 2
+const labelRadius = 104 + 14 + labelLineHalf
+const chartSide = (labelRadius + labelBoxHalf + EDGE_PAD) * 2
 
 const radarScores = [
-  { label: copy.clarity, portion: clarityPortion },
-  { label: copy.pace, portion: pacePortion },
-  { label: copy.care, portion: carePortion },
-  { label: copy.craft, portion: craftPortion },
-  { label: copy.reach, portion: reachPortion },
+  { label: copy.clarity, portion: 0.92 },
+  { label: copy.pace, portion: 0.64 },
+  { label: copy.care, portion: 0.78 },
+  { label: copy.craft, portion: 0.5 },
+  { label: copy.reach, portion: 0.84 },
 ] satisfies readonly RadarScore[]

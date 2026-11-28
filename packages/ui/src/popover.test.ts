@@ -2,18 +2,15 @@ import { describe, expect, test } from 'vitest'
 
 import { pickPopoverOrigin } from './popover'
 
-const ANCHOR_X = 100
 const SIDE_OFFSET = 4
 const CARD_WIDTH = 288
 const CARD_HEIGHT = 80
 const BOTTOM_TOP = 224
-const CENTERED_LEFT = -24
-const CENTERED_TOP = 170
 
 const anchorRect = {
   height: 20,
   width: 40,
-  x: ANCHOR_X,
+  x: 100,
   y: 200,
 }
 
@@ -31,7 +28,7 @@ function placesBottomCenter() {
   )
 
   expect(origin).toEqual({
-    left: CENTERED_LEFT,
+    left: -24,
     top: BOTTOM_TOP,
   })
 }
@@ -50,7 +47,7 @@ function placesTopCenter() {
   )
 
   expect(origin).toEqual({
-    left: CENTERED_LEFT,
+    left: -24,
     top: 116,
   })
 }
@@ -70,7 +67,7 @@ function placesLeftCenter() {
 
   expect(origin).toEqual({
     left: -192,
-    top: CENTERED_TOP,
+    top: 170,
   })
 }
 
@@ -88,7 +85,7 @@ function placesBottomStart() {
   )
 
   expect(origin).toEqual({
-    left: ANCHOR_X,
+    left: 100,
     top: BOTTOM_TOP,
   })
 }
@@ -108,7 +105,7 @@ function placesRightCenter() {
 
   expect(origin).toEqual({
     left: 144,
-    top: CENTERED_TOP,
+    top: 170,
   })
 }
 

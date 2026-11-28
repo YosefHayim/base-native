@@ -16,20 +16,16 @@ export function ImagePickerSample() {
   )
 }
 
-const imagePreviewSide = 240
-const imageAdjustmentCount = 7
-const imagePickerSectionCount = 4
-const imageAdjustmentGapCount = imageAdjustmentCount - 1
-const imagePickerGapCount = imagePickerSectionCount - 1
+const imageAdjustmentGapCount = 7 - 1
+const imagePickerGapCount = 4 - 1
 const adjustmentNameLine = theme.labelSize
 const imageAdjustmentHeight =
   adjustmentNameLine + theme.captionGap + theme.switchThumb
 const imageAdjustmentsHeight =
-  imageAdjustmentCount * imageAdjustmentHeight +
-  imageAdjustmentGapCount * theme.actionGap
+  7 * imageAdjustmentHeight + imageAdjustmentGapCount * theme.actionGap
 const imagePickerSampleWidth = theme.dialogMaxWidth
 const imagePickerSampleHeight =
-  imagePreviewSide +
+  240 +
   theme.controlHeight +
   theme.controlHeightSmall +
   imageAdjustmentsHeight +

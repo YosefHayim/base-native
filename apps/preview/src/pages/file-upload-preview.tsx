@@ -4,16 +4,14 @@ import { useState } from 'react'
 import copy from '@/copy/file-upload.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
-const notesByteCount = 24_576
-const fullProgress = 100
-const partialProgress = 40
+const NOTES_BYTE_COUNT = 24_576
 
 const progressBarFile: UploadFile = {
   id: 'notes',
   name: copy.notes,
   kind: 'pdf',
-  byteCount: notesByteCount,
-  progress: partialProgress,
+  byteCount: NOTES_BYTE_COUNT,
+  progress: 40,
   status: 'uploading',
   statusLabel: copy.uploading,
 }
@@ -22,21 +20,18 @@ const progressFillFile: UploadFile = {
   id: 'filled',
   name: copy.notes,
   kind: 'pdf',
-  byteCount: notesByteCount,
-  progress: fullProgress,
+  byteCount: NOTES_BYTE_COUNT,
+  progress: 100,
   status: 'uploading',
   statusLabel: copy.uploading,
 }
-
-const failedProgress = 20
-const oversizedByteCount = 52_428_800
 
 const tooLargeFile: UploadFile = {
   id: 'oversized',
   name: copy.oversized,
   kind: 'video',
-  byteCount: oversizedByteCount,
-  progress: failedProgress,
+  byteCount: 52_428_800,
+  progress: 20,
   status: 'failed',
   statusLabel: copy.failed,
 }
@@ -100,7 +95,7 @@ export function DisabledUpload() {
       id: 'chosen',
       name: copy.notes,
       kind: 'pdf',
-      byteCount: notesByteCount,
+      byteCount: NOTES_BYTE_COUNT,
       progress: addedProgress,
       status: 'uploading',
       statusLabel: copy.uploading,
@@ -145,7 +140,7 @@ export function ImagesOnlyUpload() {
       name: copy.sampleImage,
       kind: 'png',
       byteCount: sampleByteCount,
-      progress: fullProgress,
+      progress: 100,
       status: 'complete',
       statusLabel: copy.complete,
     }

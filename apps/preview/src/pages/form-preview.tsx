@@ -13,9 +13,6 @@ import { StyleSheet, TextInput } from 'react-native'
 import copy from '@/copy/form.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
-const FULL_WIDTH = '100%'
-const inputBorderWidth = 1
-
 function EmailInput() {
   const fieldShare = useFormField()
 
@@ -58,14 +55,14 @@ export function FormPreview() {
 const looks = StyleSheet.create({
   form: {
     maxWidth: theme.dialogMaxWidth,
-    width: FULL_WIDTH,
+    width: '100%',
   },
   input: {
     height: theme.controlHeight,
-    width: FULL_WIDTH,
+    width: '100%',
     paddingHorizontal: theme.fieldPaddingHorizontal,
     borderRadius: theme.radiusMedium,
-    borderWidth: inputBorderWidth,
+    borderWidth: 1,
     borderColor: theme.destructive,
     backgroundColor: theme.background,
     color: theme.foreground,

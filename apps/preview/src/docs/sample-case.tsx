@@ -10,10 +10,6 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-const CASE_GAP = 12
-const NOTE_LINE_HEIGHT = 20
-const TILE_MIN_WIDTH = 200
-
 export type SampleSpan = 'third' | 'quarter' | 'half' | 'full'
 
 interface SampleCaseProps {
@@ -74,25 +70,18 @@ export function SampleBoard({ children }: SampleBoardProps) {
   return <View style={looks.board}>{children}</View>
 }
 
-const sectionGap = 28
-const headingGap = 4
-const lookTileWidth = '31.5%'
-const sizeTileWidth = '23%'
-const halfTileWidth = '48%'
-const halfTileMinWidth = 320
-
 const looks = StyleSheet.create({
   board: {
     width: '100%',
     alignSelf: 'stretch',
-    gap: sectionGap,
+    gap: 28,
   },
   group: {
     width: '100%',
     gap: theme.dialogGap,
   },
   groupHeading: {
-    gap: headingGap,
+    gap: 4,
   },
   groupTitle: {
     color: theme.foreground,
@@ -102,31 +91,31 @@ const looks = StyleSheet.create({
   note: {
     color: theme.mutedForeground,
     fontSize: theme.labelSize,
-    lineHeight: NOTE_LINE_HEIGHT,
+    lineHeight: 20,
   },
   grid: {
     width: '100%',
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: CASE_GAP,
+    gap: 12,
   },
   tile: {
-    gap: CASE_GAP,
+    gap: 12,
     padding: theme.buttonPaddingHorizontal,
     borderRadius: theme.radiusMedium,
     backgroundColor: theme.secondary,
   },
   tileThird: {
-    width: lookTileWidth,
-    minWidth: TILE_MIN_WIDTH,
+    width: '31.5%',
+    minWidth: 200,
   },
   tileQuarter: {
-    width: sizeTileWidth,
-    minWidth: TILE_MIN_WIDTH,
+    width: '23%',
+    minWidth: 200,
   },
   tileHalf: {
-    width: halfTileWidth,
-    minWidth: halfTileMinWidth,
+    width: '48%',
+    minWidth: 320,
   },
   tileFull: {
     width: '100%',
@@ -141,7 +130,7 @@ const looks = StyleSheet.create({
     color: theme.mutedForeground,
     fontFamily: pickCodeFont(),
     fontSize: theme.labelSize,
-    lineHeight: NOTE_LINE_HEIGHT,
+    lineHeight: 20,
   },
 })
 

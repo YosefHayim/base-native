@@ -97,7 +97,7 @@ function showSlice(slice: DrawnSlice | null) {
       fillRule="evenodd"
       stroke={slice.color}
       strokeLinejoin="round"
-      strokeWidth={sliceStrokeWidth}
+      strokeWidth={SLICE_STROKE_WIDTH}
     />
   )
 }
@@ -119,7 +119,7 @@ function showSliceName(slice: DrawnSlice | null) {
     <G key={slice.name}>
       <Line
         stroke={slice.color}
-        strokeWidth={sliceStrokeWidth}
+        strokeWidth={SLICE_STROKE_WIDTH}
         x1={slice.spot.startLeft}
         x2={slice.spot.endLeft}
         y1={slice.spot.startTop}
@@ -249,8 +249,8 @@ export function PieChart({
     </Entrance>
   )
 }
-const legendDotRadius = 4
-const legendDotSide = legendDotRadius + legendDotRadius
+const LEGEND_DOT_RADIUS = 4
+const legendDotSide = LEGEND_DOT_RADIUS + LEGEND_DOT_RADIUS
 
 const looks = StyleSheet.create({
   chart: {
@@ -266,7 +266,7 @@ const looks = StyleSheet.create({
     gap: theme.actionGap,
   },
   dot: {
-    borderRadius: legendDotRadius,
+    borderRadius: LEGEND_DOT_RADIUS,
     height: legendDotSide,
     width: legendDotSide,
   },
@@ -476,7 +476,7 @@ function readLabelSpot(slice: SliceGeometry): LabelSpot {
   const midDegrees = slice.startDegrees + halfSweep
 
   const leaderGap = 8
-  const nameRadius = slice.outerRadius + labelGap
+  const nameRadius = slice.outerRadius + 28
   const leaderRadius = slice.outerRadius + leaderGap
 
   const namePoint = readCirclePoint(slice.center, nameRadius, midDegrees)
@@ -543,7 +543,7 @@ function readOuterRadius(layout: PieChartLayout, side: number): number {
   if (isLabeled) {
     const labelMargin = 56
 
-    return halfSide - labelGap - labelMargin
+    return halfSide - 28 - labelMargin
   }
 
   const edgeInset = 2
@@ -575,8 +575,7 @@ function readChartLabel(slices: readonly PieSlice[]): string {
   return summaries.join(', ')
 }
 
-const labelGap = 28
-const sliceStrokeWidth = 1
+const SLICE_STROKE_WIDTH = 1
 
 interface SliceTurn {
   startDegrees: number

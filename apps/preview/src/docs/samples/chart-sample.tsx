@@ -19,19 +19,9 @@ export function ChartSample() {
   )
 }
 
-const chartSideWidth = 48
-const chartPlotWidth = 264
-const chartSampleWidth = chartSideWidth + chartPlotWidth
-const legendRowHeight = 24
-const chartPlotHeight = 144
-const chartLabelRowHeight = 16
-const chartRowGap = 6
-const chartGapCount = 2
-const chartSampleHeight =
-  legendRowHeight +
-  chartPlotHeight +
-  chartLabelRowHeight +
-  chartRowGap * chartGapCount
+const chartSampleWidth = 48 + 264
+
+const chartSampleHeight = 24 + 144 + 16 + 6 * 2
 
 const visitReadings = [
   { label: copy.jan, amount: copy.visitJanuary },

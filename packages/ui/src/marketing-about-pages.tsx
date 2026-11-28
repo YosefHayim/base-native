@@ -557,17 +557,16 @@ export function MarketingAboutPage({
   )
 }
 
-const pageMaxWidth = 960
-const sectionPadding = 24
-const heroPlateHeight = 180
-const widePlateHeight = 260
-const personPlateSize = 44
+const SECTION_PADDING = 24
+const HERO_PLATE_HEIGHT = 180
+
+const PERSON_PLATE_SIZE = 44
 const hairline = 1
 
 const looks = StyleSheet.create({
   page: {
     width: '100%',
-    maxWidth: pageMaxWidth,
+    maxWidth: 960,
     alignSelf: 'center',
     backgroundColor: theme.background,
     borderWidth: hairline,
@@ -581,7 +580,7 @@ const looks = StyleSheet.create({
   hero: {
     width: '100%',
     gap: theme.actionGap,
-    padding: sectionPadding * 2,
+    padding: SECTION_PADDING * 2,
   },
   plainSurface: {
     backgroundColor: theme.background,
@@ -634,7 +633,7 @@ const looks = StyleSheet.create({
   },
   heroPlate: {
     width: '100%',
-    height: heroPlateHeight,
+    height: HERO_PLATE_HEIGHT,
     justifyContent: 'flex-end',
     padding: theme.dialogPadding,
     borderRadius: theme.radiusMedium,
@@ -651,7 +650,7 @@ const looks = StyleSheet.create({
   section: {
     width: '100%',
     gap: theme.dialogGap,
-    padding: sectionPadding * 2,
+    padding: SECTION_PADDING * 2,
   },
   sectionHeading: {
     gap: theme.captionGap,
@@ -705,9 +704,9 @@ const looks = StyleSheet.create({
     gap: theme.actionGap,
   },
   personPlate: {
-    width: personPlateSize,
-    height: personPlateSize,
-    borderRadius: personPlateSize / 2,
+    width: PERSON_PLATE_SIZE,
+    height: PERSON_PLATE_SIZE,
+    borderRadius: PERSON_PLATE_SIZE / 2,
     backgroundColor: theme.secondary,
   },
   personWords: {
@@ -754,7 +753,7 @@ const looks = StyleSheet.create({
   quotePlate: {
     width: '100%',
     gap: theme.actionGap,
-    padding: sectionPadding * 2,
+    padding: SECTION_PADDING * 2,
     backgroundColor: theme.secondary,
   },
   quoteText: {
@@ -774,7 +773,7 @@ const looks = StyleSheet.create({
   },
   widePlate: {
     width: '100%',
-    height: widePlateHeight,
+    height: 260,
     justifyContent: 'flex-end',
     padding: theme.dialogPadding,
     borderRadius: theme.radiusMedium,
@@ -823,7 +822,7 @@ const looks = StyleSheet.create({
     width: '100%',
     gap: theme.actionGap,
     alignItems: 'center',
-    padding: sectionPadding * 2,
+    padding: SECTION_PADDING * 2,
   },
   closingTitle: {
     color: theme.foreground,
@@ -841,7 +840,7 @@ const looks = StyleSheet.create({
   footer: {
     width: '100%',
     gap: theme.actionGap,
-    padding: sectionPadding * 2,
+    padding: SECTION_PADDING * 2,
     borderTopWidth: hairline,
     borderTopColor: theme.border,
   },

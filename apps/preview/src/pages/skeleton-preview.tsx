@@ -4,10 +4,6 @@ import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 import copy from '@/copy/skeleton.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
-const CIRCLE_SIZE = 48
-const LINE_HEIGHT = 16
-const PLACEHOLDER_WIDTH = 240
-
 interface SkeletonLine {
   label: string
   plate: StyleProp<ViewStyle>
@@ -42,10 +38,6 @@ export function SkeletonPreview() {
   )
 }
 
-const narrowLineWidth = 200
-const blockHeight = 80
-const circleRadius = 999
-
 const looks = StyleSheet.create({
   card: {
     alignItems: 'flex-start',
@@ -64,21 +56,21 @@ const looks = StyleSheet.create({
     gap: theme.actionGap,
   },
   circle: {
-    width: CIRCLE_SIZE,
-    height: CIRCLE_SIZE,
-    borderRadius: circleRadius,
+    width: 48,
+    height: 48,
+    borderRadius: 999,
   },
   wideLine: {
-    height: LINE_HEIGHT,
-    width: PLACEHOLDER_WIDTH,
+    height: 16,
+    width: 240,
   },
   narrowLine: {
-    height: LINE_HEIGHT,
-    width: narrowLineWidth,
+    height: 16,
+    width: 200,
   },
   block: {
-    height: blockHeight,
-    width: PLACEHOLDER_WIDTH,
+    height: 80,
+    width: 240,
   },
 })
 

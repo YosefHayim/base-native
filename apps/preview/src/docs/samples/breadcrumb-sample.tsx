@@ -19,10 +19,7 @@ interface TrailStep {
 
 export function BreadcrumbSample() {
   return (
-    <FittedSample
-      sampleHeight={breadcrumbSampleHeight}
-      sampleWidth={breadcrumbSampleWidth}
-    >
+    <FittedSample sampleHeight={22} sampleWidth={240}>
       <Breadcrumb entrance="none">
         <BreadcrumbList>{trailSteps.map(showTrailStep)}</BreadcrumbList>
       </Breadcrumb>
@@ -31,8 +28,6 @@ export function BreadcrumbSample() {
 }
 
 // Home, Components, and Breadcrumb, with two chevrons and the list gaps.
-const breadcrumbSampleWidth = 240
-const breadcrumbSampleHeight = 22
 
 function showTrailStep(step: TrailStep) {
   const isLast = step.isLast

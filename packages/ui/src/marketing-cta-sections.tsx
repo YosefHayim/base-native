@@ -667,10 +667,13 @@ export function MarketingCtaSections({
 }
 
 const CTA_BRAND_BORDER = '#344054'
-const CTA_BRAND_INK = '#101828'
+
 const CTA_BRAND_PAPER = '#f9fafb'
-const CTA_BRAND_SOFT_TEXT = '#d0d5dd'
+
 const CTA_BRAND_MUTED = '#98a2b3'
+
+const CTA_BRAND_INK = '#101828'
+const CTA_BRAND_SOFT_TEXT = '#d0d5dd'
 const CTA_BRAND_LOGO = '#f2f4f7'
 const CTA_BRAND_SHADOW = '#000000'
 const CTA_BRAND_DEEP = '#475467'

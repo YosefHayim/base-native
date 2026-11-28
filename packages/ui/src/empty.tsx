@@ -94,9 +94,6 @@ export function EmptyContent({ children, style }: EmptyContentProps) {
   return <View style={[looks.content, style]}>{children}</View>
 }
 
-const emptyBorderWidth = 1
-const EMPTY_MEDIA_ICON_SIZE = 40
-
 const looks = StyleSheet.create({
   empty: {
     flexDirection: 'column',
@@ -105,7 +102,7 @@ const looks = StyleSheet.create({
     gap: theme.dialogGap,
     width: '100%',
     padding: theme.dialogPadding,
-    borderWidth: emptyBorderWidth,
+    borderWidth: 1,
     borderStyle: 'dashed',
     borderColor: theme.border,
     borderRadius: theme.radiusLarge,
@@ -117,8 +114,8 @@ const looks = StyleSheet.create({
     width: '100%',
   },
   mediaIcon: {
-    width: EMPTY_MEDIA_ICON_SIZE,
-    height: EMPTY_MEDIA_ICON_SIZE,
+    width: 40,
+    height: 40,
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: theme.radiusMedium,

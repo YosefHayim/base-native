@@ -158,7 +158,7 @@ function ContactGlyphMark({ color, glyph }: GlyphMarkProps): ReactElement {
     stroke: color,
     strokeLinecap: 'round' as const,
     strokeLinejoin: 'round' as const,
-    strokeWidth: GLYPH_STROKE_WIDTH,
+    strokeWidth: 1.7,
   }
 
   switch (glyph) {
@@ -231,7 +231,7 @@ function ContactMap({ caption, kind, label }: ContactMapProps): ReactElement {
         fill="none"
         key={road}
         stroke={theme.border}
-        strokeWidth={ROAD_WIDTH}
+        strokeWidth={6}
       />
     )
   }
@@ -251,20 +251,19 @@ function ContactMap({ caption, kind, label }: ContactMapProps): ReactElement {
   return (
     <View style={[looks.shell, looks.mapPanel, looks.shellPlain]}>
       <View style={looks.mapFrame}>
-        <Svg height={MAP_HEIGHT} viewBox={MAP_VIEW_BOX} width="100%">
-          <Rect
-            fill={theme.secondary}
-            height={MAP_HEIGHT}
-            width={MAP_WIDTH}
-            x={0}
-            y={0}
-          />
+        <Svg height={180} viewBox={'0 0 320 180'} width="100%">
+          <Rect fill={theme.secondary} height={180} width={320} x={0} y={0} />
           {roads.map(showRoad)}
           {nodes.map(showNode)}
-          <Path d={MAP_PIN_PATH} fill={theme.primary} />
+          <Path
+            d={
+              'M160 24c-8 0-14 6-14 14 0 11 14 28 14 28s14-17 14-28c0-8-6-14-14-14Z'
+            }
+            fill={theme.primary}
+          />
           <Circle
-            cx={PIN_CENTER_X}
-            cy={PIN_CENTER_Y}
+            cx={160}
+            cy={54}
             fill={theme.primaryForeground}
             r={PIN_DOT_RADIUS}
           />
@@ -714,31 +713,18 @@ export function MarketingContactSection({
   )
 }
 
-const HEADING_MAX_WIDTH = 640
-const SUPPORTING_LINE_HEIGHT = 24
-const MUTED_OPACITY = 0.8
 const COPY_FLEX = 1
 const CAPTION_GAP = 6
 const ICON_PLATE_SIZE = 40
 const ICON_ITEM_MIN_WIDTH = 160
-const IMAGE_MIN_HEIGHT = 220
-const IMAGE_BAND_HEIGHT = 64
-const IMAGE_TILE_HEIGHT = 48
-const IMAGE_SMALL_TILE_HEIGHT = 28
-const COLUMN_MIN_WIDTH = 280
+
 const GLYPH_SIZE = 20
-const GLYPH_STROKE_WIDTH = 1.7
+
 const GLYPH_VIEW_BOX = '0 0 24 24'
-const MAP_WIDTH = 320
-const MAP_HEIGHT = 180
-const MAP_VIEW_BOX = '0 0 320 180'
-const ROAD_WIDTH = 6
+
 const NODE_RADIUS = 3
-const PIN_CENTER_X = 160
-const PIN_CENTER_Y = 54
+
 const PIN_DOT_RADIUS = 3
-const MAP_PIN_PATH =
-  'M160 24c-8 0-14 6-14 14 0 11 14 28 14 28s14-17 14-28c0-8-6-14-14-14Z'
 
 const MAP_ROADS: Readonly<Record<MarketingContactMap, readonly string[]>> = {
   grid: ['M0 60H320', 'M0 120H320', 'M80 0V180', 'M160 0V180', 'M240 0V180'],
@@ -803,7 +789,7 @@ const looks = StyleSheet.create({
   },
   heading: {
     width: '100%',
-    maxWidth: HEADING_MAX_WIDTH,
+    maxWidth: 640,
     gap: theme.captionGap,
   },
   eyebrow: {
@@ -817,7 +803,7 @@ const looks = StyleSheet.create({
   },
   supporting: {
     fontSize: theme.bodySize,
-    lineHeight: SUPPORTING_LINE_HEIGHT,
+    lineHeight: 24,
   },
   textPlain: {
     color: theme.foreground,
@@ -836,7 +822,7 @@ const looks = StyleSheet.create({
   },
   mutedBrand: {
     color: theme.primaryForeground,
-    opacity: MUTED_OPACITY,
+    opacity: 0.8,
   },
   shell: {
     width: '100%',
@@ -971,26 +957,26 @@ const looks = StyleSheet.create({
     fontSize: theme.labelSize,
   },
   imageFrame: {
-    minHeight: IMAGE_MIN_HEIGHT,
+    minHeight: 220,
     justifyContent: 'flex-end',
     gap: theme.actionGap,
     backgroundColor: theme.secondary,
   },
   imageBand: {
     width: '70%',
-    height: IMAGE_BAND_HEIGHT,
+    height: 64,
     borderRadius: theme.radiusMedium,
     backgroundColor: theme.border,
   },
   imageTile: {
     width: '45%',
-    height: IMAGE_TILE_HEIGHT,
+    height: 48,
     borderRadius: theme.radiusMedium,
     backgroundColor: theme.input,
   },
   imageTileSmall: {
     width: '25%',
-    height: IMAGE_SMALL_TILE_HEIGHT,
+    height: 28,
     borderRadius: theme.radiusMedium,
     backgroundColor: theme.border,
   },
@@ -1028,7 +1014,7 @@ const looks = StyleSheet.create({
   column: {
     flexGrow: COPY_FLEX,
     flexShrink: COPY_FLEX,
-    minWidth: COLUMN_MIN_WIDTH,
+    minWidth: 280,
   },
   stack: {
     width: '100%',
@@ -1050,7 +1036,7 @@ const looks = StyleSheet.create({
   tabCopy: {
     flexGrow: COPY_FLEX,
     flexShrink: COPY_FLEX,
-    minWidth: COLUMN_MIN_WIDTH,
+    minWidth: 280,
     gap: CAPTION_GAP,
   },
 })

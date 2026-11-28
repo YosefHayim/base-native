@@ -19,8 +19,7 @@ const HORIZONTAL_RULE = 'horizontal' as const
 const VERTICAL_RULE = 'vertical' as const
 const SINGLE_LINE = 'singleLine' as const
 const FILLED_BAND = 'backgroundFill' as const
-const HALF_SPAN: SampleSpan = 'half'
-const FULL_WIDTH = '100%'
+
 const NO_ENTRANCE = 'none' as const
 
 type ShownDividerKind = typeof SINGLE_LINE | typeof FILLED_BAND
@@ -50,7 +49,7 @@ const RULE_CASES: readonly RuleCase[] = [
     label: copy.horizontal,
     name: copy.horizontal,
     orientation: HORIZONTAL_RULE,
-    span: HALF_SPAN,
+    span: 'half',
   },
   {
     api: copy.verticalApi,
@@ -129,7 +128,7 @@ function showDividerCase(dividerCase: DividerCase) {
       key={dividerCase.kind}
       api={dividerCase.api}
       name={dividerCase.name}
-      span={HALF_SPAN}
+      span={'half'}
     >
       <View style={looks.band}>
         <ContentDivider kind={dividerCase.kind}>{dividerChild}</ContentDivider>
@@ -154,7 +153,7 @@ export function SeparatorPreview() {
 
 const looks = StyleSheet.create({
   hairline: {
-    width: FULL_WIDTH,
+    width: '100%',
     flexDirection: 'row',
     alignItems: 'center',
     gap: theme.actionGap,
@@ -168,7 +167,7 @@ const looks = StyleSheet.create({
     fontSize: theme.labelSize,
   },
   band: {
-    width: FULL_WIDTH,
+    width: '100%',
   },
   bandLabel: {
     color: theme.secondaryForeground,

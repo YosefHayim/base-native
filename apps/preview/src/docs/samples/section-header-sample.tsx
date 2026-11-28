@@ -29,21 +29,16 @@ export function SectionHeaderSample() {
 }
 
 // Line boxes and label widths of this copy. The header does not set them.
-const titleLineHeight = 22
-const labelLineHeight = 18
-const supportingLineWidth = 273
-const exportLabelWidth = 44
-const inviteLabelWidth = 37
+
 const smallButtonPad = theme.buttonPaddingSmall + theme.buttonPaddingSmall
-const exportButtonWidth = exportLabelWidth + smallButtonPad
-const inviteButtonWidth = inviteLabelWidth + smallButtonPad
+const exportButtonWidth = 44 + smallButtonPad
+const inviteButtonWidth = 37 + smallButtonPad
 const actionRowWidth = exportButtonWidth + theme.actionGap + inviteButtonWidth
-const copyWidthSlack = 8
-const headerSampleWidth =
-  supportingLineWidth + theme.dialogGap + actionRowWidth + copyWidthSlack
-const titleBlockHeight = titleLineHeight + theme.captionGap + labelLineHeight
-const headerRuleWidth = 1
-const headerSampleHeight = titleBlockHeight + theme.dialogGap + headerRuleWidth
+
+const headerSampleWidth = 273 + theme.dialogGap + actionRowWidth + 8
+const titleBlockHeight = 22 + theme.captionGap + 18
+
+const headerSampleHeight = titleBlockHeight + theme.dialogGap + 1
 
 const headerActions = [
   { id: 'export', label: copy.secondary, variant: 'secondary' },

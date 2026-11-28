@@ -17,15 +17,13 @@ import { expect, screen, waitFor } from 'storybook/test'
 import copy from '@/copy/sheet.json'
 import { SheetPreview } from '@/pages/sheet-preview'
 
-const triggerBorderWidth = 1
-
 const looks = StyleSheet.create({
   trigger: {
     alignSelf: 'flex-start',
     justifyContent: 'center',
     minHeight: theme.controlHeight,
     paddingHorizontal: theme.buttonPaddingSmall,
-    borderWidth: triggerBorderWidth,
+    borderWidth: 1,
     borderColor: theme.border,
     borderRadius: theme.radiusMedium,
     backgroundColor: theme.background,

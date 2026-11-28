@@ -5,18 +5,14 @@ import { expect } from 'storybook/test'
 
 import copy from '@/copy/skeleton.json'
 
-const PLACEHOLDER_WIDTH = 240
-const shortBarHeight = 16
-const tallBlockHeight = 80
-
 const looks = StyleSheet.create({
   shortBar: {
-    height: shortBarHeight,
-    width: PLACEHOLDER_WIDTH,
+    height: 16,
+    width: 240,
   },
   tallBlock: {
-    height: tallBlockHeight,
-    width: PLACEHOLDER_WIDTH,
+    height: 80,
+    width: 240,
   },
 })
 

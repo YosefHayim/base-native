@@ -6,12 +6,9 @@ import { expect } from 'storybook/test'
 
 import copy from '@/copy/progress.json'
 
-const storyWidth = 240
-const storyAmount = 40
-
 const looks = StyleSheet.create({
   sample: {
-    width: storyWidth,
+    width: 240,
     gap: theme.captionGap,
   },
   caption: {
@@ -24,7 +21,7 @@ function ProgressStory() {
   return (
     <View style={looks.sample}>
       <Text style={looks.caption}>{copy.caption}</Text>
-      <Progress value={storyAmount} />
+      <Progress value={40} />
     </View>
   )
 }

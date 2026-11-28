@@ -32,7 +32,7 @@ export function Spinner({
   const [spin] = useState(createSpin)
   const [draw] = useState(createDraw)
   const side = readSpinnerSide(size)
-  const radius = (side - spinnerStroke) / 2
+  const radius = (side - SPINNER_STROKE) / 2
   const center = side / 2
   const circumference = 2 * Math.PI * radius
   const [dashOffset, setDashOffset] = useState(circumference)
@@ -107,7 +107,7 @@ export function Spinner({
         fill="none"
         r={radius}
         stroke={theme.border}
-        strokeWidth={spinnerStroke}
+        strokeWidth={SPINNER_STROKE}
       />
 
       <Circle
@@ -119,7 +119,7 @@ export function Spinner({
         strokeDasharray={dash}
         strokeDashoffset={dashOffset}
         strokeLinecap="round"
-        strokeWidth={spinnerStroke}
+        strokeWidth={SPINNER_STROKE}
       />
     </Svg>
   )
@@ -181,16 +181,16 @@ function readDashOffset(circumference: number, drawn: number): number {
 export function readSpinnerSide(size: SpinnerSize): number {
   switch (size) {
     case 'sm':
-      return SPINNER_SMALL_SIZE
+      return 12
 
     case 'default':
-      return SPINNER_DEFAULT_SIZE
+      return 16
 
     case 'lg':
-      return SPINNER_LARGE_SIZE
+      return 24
 
     case 'xl':
-      return SPINNER_EXTRA_LARGE_SIZE
+      return 32
   }
 }
 
@@ -211,10 +211,6 @@ function createDraw() {
   return new Animated.Value(SPIN_START)
 }
 
-const SPINNER_SMALL_SIZE = 12
-const SPINNER_DEFAULT_SIZE = 16
-const SPINNER_LARGE_SIZE = 24
-const SPINNER_EXTRA_LARGE_SIZE = 32
 const SPIN_START = 0
 const SPIN_END = 1
-const spinnerStroke = 2
+const SPINNER_STROKE = 2

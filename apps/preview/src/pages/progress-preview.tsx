@@ -4,9 +4,6 @@ import { StyleSheet, Text, View } from 'react-native'
 import copy from '@/copy/progress.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
-const filledAmount = 40
-const barWidth = 240
-
 export function ProgressPreview() {
   return (
     <SampleBoard>
@@ -14,7 +11,7 @@ export function ProgressPreview() {
         <SampleCase api={copy.fillApi} name={copy.fillName} span="half">
           <View style={looks.sample}>
             <Text style={looks.caption}>{copy.caption}</Text>
-            <Progress entrance="none" value={filledAmount} />
+            <Progress entrance="none" value={40} />
           </View>
         </SampleCase>
       </SampleGroup>
@@ -24,7 +21,7 @@ export function ProgressPreview() {
 
 const looks = StyleSheet.create({
   sample: {
-    width: barWidth,
+    width: 240,
     gap: theme.captionGap,
   },
   caption: {

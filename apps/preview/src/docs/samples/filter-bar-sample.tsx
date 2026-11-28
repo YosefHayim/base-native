@@ -35,11 +35,9 @@ export function FilterBarSample() {
   )
 }
 
-const searchFieldWidth = 220
-
 const looks = StyleSheet.create({
   search: {
-    minWidth: searchFieldWidth,
+    minWidth: 220,
   },
 })
 
@@ -49,10 +47,7 @@ const searchLabelBlock = theme.labelSize + theme.captionGap
 const searchRingHeight =
   theme.focusRingWidth + theme.controlHeight + theme.focusRingWidth
 const filterBarSampleHeight = searchLabelBlock + searchRingHeight
-const chipLetterWidth = 8
+
 const chipPad = theme.buttonPaddingSmall * 2
 const filterBarSampleWidth =
-  searchFieldWidth +
-  theme.dialogGap +
-  copy.chipOpen.length * chipLetterWidth +
-  chipPad
+  220 + theme.dialogGap + copy.chipOpen.length * 8 + chipPad

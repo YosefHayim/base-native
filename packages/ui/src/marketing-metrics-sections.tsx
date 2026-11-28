@@ -251,7 +251,7 @@ function showImageCards({ copy, layout }: ArrangementProps): ReactElement {
       <ImagePanel brand={layout.brand} label={copy.imageLabel} tone={tone} />
 
       <View style={looks.plateColumn}>
-        {copy.metrics.slice(0, imageCardCount).map(showPlate)}
+        {copy.metrics.slice(0, IMAGE_CARD_COUNT).map(showPlate)}
       </View>
     </View>
   )
@@ -326,7 +326,7 @@ function showSplit(props: ArrangementProps): ReactElement {
         <SectionHeading copy={copy} isCentered={false} tone={tone} />
 
         <Figures
-          metrics={copy.metrics.slice(0, splitMetricCount)}
+          metrics={copy.metrics.slice(0, SPLIT_METRIC_COUNT)}
           tone={tone}
           withDetail={false}
         />
@@ -389,13 +389,8 @@ export function MarketingMetricsSection({
 }
 
 const CENTER_ALIGN = 'center' as const
-const accentHeight = 4
-const accentWidth = 56
-const imageMinHeight = 176
-const plateMinWidth = 148
-const figureMinWidth = 96
-const brandMutedOpacity = 0.78
-const cardBorderWidth = 1
+
+const CARD_BORDER_WIDTH = 1
 
 const looks = StyleSheet.create({
   section: {
@@ -403,7 +398,7 @@ const looks = StyleSheet.create({
     alignSelf: 'stretch',
     gap: theme.dialogGap,
     padding: theme.dialogPadding,
-    borderWidth: cardBorderWidth,
+    borderWidth: CARD_BORDER_WIDTH,
     borderColor: theme.border,
     borderRadius: theme.radiusLarge,
     backgroundColor: theme.card,
@@ -457,7 +452,7 @@ const looks = StyleSheet.create({
     gap: theme.dialogGap,
   },
   figureStack: {
-    minWidth: figureMinWidth,
+    minWidth: 96,
     gap: theme.captionGap,
   },
   actions: {
@@ -480,10 +475,10 @@ const looks = StyleSheet.create({
   plate: {
     flexGrow: 1,
     flexShrink: 1,
-    minWidth: plateMinWidth,
+    minWidth: 148,
     gap: theme.captionGap,
     padding: theme.dialogGap,
-    borderWidth: cardBorderWidth,
+    borderWidth: CARD_BORDER_WIDTH,
     borderRadius: theme.radiusMedium,
   },
   plateLabel: {
@@ -498,8 +493,8 @@ const looks = StyleSheet.create({
   },
   image: {
     width: '42%',
-    minWidth: plateMinWidth,
-    minHeight: imageMinHeight,
+    minWidth: 148,
+    minHeight: 176,
     alignItems: CENTER_ALIGN,
     justifyContent: CENTER_ALIGN,
     gap: theme.actionGap,
@@ -508,14 +503,14 @@ const looks = StyleSheet.create({
   },
   imageBarLong: {
     width: '80%',
-    height: cardBorderWidth,
-    borderRadius: cardBorderWidth,
+    height: CARD_BORDER_WIDTH,
+    borderRadius: CARD_BORDER_WIDTH,
     backgroundColor: theme.primary,
   },
   imageBarShort: {
     width: '52%',
-    height: cardBorderWidth,
-    borderRadius: cardBorderWidth,
+    height: CARD_BORDER_WIDTH,
+    borderRadius: CARD_BORDER_WIDTH,
     backgroundColor: theme.primary,
   },
   imageLabel: {
@@ -524,9 +519,9 @@ const looks = StyleSheet.create({
     textAlign: CENTER_ALIGN,
   },
   accent: {
-    width: accentWidth,
-    height: accentHeight,
-    borderRadius: accentHeight,
+    width: 56,
+    height: 4,
+    borderRadius: 4,
     backgroundColor: theme.primary,
   },
   lightText: {
@@ -540,7 +535,7 @@ const looks = StyleSheet.create({
   },
   brandMuted: {
     color: theme.primaryForeground,
-    opacity: brandMutedOpacity,
+    opacity: 0.78,
   },
   lightPlate: {
     backgroundColor: theme.card,
@@ -684,8 +679,8 @@ function pickButtonVariant(brand: boolean): 'primary' | 'secondary' {
   return 'primary'
 }
 
-const imageCardCount = 2
-const splitMetricCount = 2
+const IMAGE_CARD_COUNT = 2
+const SPLIT_METRIC_COUNT = 2
 
 export const METRICS_VARIANTS: readonly MetricsVariant[] = [
   'lightGrayCard',

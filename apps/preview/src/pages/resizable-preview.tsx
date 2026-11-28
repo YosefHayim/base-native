@@ -47,10 +47,6 @@ const RESIZABLE_PARTS: readonly ResizablePart[] = [
   },
 ]
 
-const frameHeight = 176
-const frameWidth = 320
-const frameBorderWidth = 1
-
 function pickPanelLook(tone: PanelTone): ViewStyle {
   switch (tone) {
     case PLAIN_PANEL:
@@ -103,10 +99,10 @@ export function ResizablePreview() {
 const looks = StyleSheet.create({
   frame: {
     width: '100%',
-    maxWidth: frameWidth,
-    height: frameHeight,
+    maxWidth: 320,
+    height: 176,
     overflow: 'hidden',
-    borderWidth: frameBorderWidth,
+    borderWidth: 1,
     borderColor: theme.border,
     borderRadius: theme.radiusMedium,
   },

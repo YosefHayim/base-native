@@ -732,20 +732,15 @@ export function MarketingBlogListing(
   )
 }
 
-const pageMaxWidth = 960
-const narrowMaxWidth = 640
-const cardBasis = 200
-const compactBasis = 160
-const coverHeight = 120
-const sideMainShare = 2
-const sideRailShare = 1
-const borderWidth = 1
+const SIDE_MAIN_SHARE = 2
+const SIDE_RAIL_SHARE = 1
+const BORDER_WIDTH = 1
 
 const looks = StyleSheet.create({
   screen: {
     alignSelf: 'stretch',
     width: '100%',
-    maxWidth: pageMaxWidth,
+    maxWidth: 960,
     backgroundColor: theme.background,
   },
   page: {
@@ -759,7 +754,7 @@ const looks = StyleSheet.create({
   },
   pageBodyNarrow: {
     width: '100%',
-    maxWidth: narrowMaxWidth,
+    maxWidth: 640,
     alignSelf: 'center',
     gap: theme.dialogGap,
     padding: theme.dialogPadding,
@@ -775,7 +770,7 @@ const looks = StyleSheet.create({
   },
   mastheadLight: {
     backgroundColor: theme.card,
-    borderBottomWidth: borderWidth,
+    borderBottomWidth: BORDER_WIDTH,
     borderColor: theme.border,
   },
   mastheadDark: {
@@ -895,10 +890,10 @@ const looks = StyleSheet.create({
   card: {
     flexGrow: 1,
     flexShrink: 1,
-    flexBasis: cardBasis,
+    flexBasis: 200,
     gap: theme.actionGap,
     padding: theme.actionGap,
-    borderWidth: borderWidth,
+    borderWidth: BORDER_WIDTH,
     borderColor: theme.border,
     borderRadius: theme.radiusLarge,
     backgroundColor: theme.card,
@@ -906,7 +901,7 @@ const looks = StyleSheet.create({
   cardCompact: {
     flexGrow: 1,
     flexShrink: 1,
-    flexBasis: compactBasis,
+    flexBasis: 160,
     gap: theme.actionGap,
     padding: theme.actionGap,
     borderRadius: theme.radiusMedium,
@@ -917,7 +912,7 @@ const looks = StyleSheet.create({
   },
   cover: {
     width: '100%',
-    height: coverHeight,
+    height: 120,
     alignItems: 'center',
     justifyContent: 'center',
     padding: theme.actionGap,
@@ -925,7 +920,7 @@ const looks = StyleSheet.create({
   },
   coverLight: {
     backgroundColor: theme.secondary,
-    borderWidth: borderWidth,
+    borderWidth: BORDER_WIDTH,
     borderColor: theme.border,
   },
   coverAccent: {
@@ -979,7 +974,7 @@ const looks = StyleSheet.create({
     alignItems: 'flex-start',
     gap: theme.dialogGap,
     paddingVertical: theme.actionGap,
-    borderBottomWidth: borderWidth,
+    borderBottomWidth: BORDER_WIDTH,
     borderColor: theme.border,
   },
   rowBody: {
@@ -1001,7 +996,7 @@ const looks = StyleSheet.create({
     width: '100%',
     gap: theme.captionGap,
     paddingVertical: theme.buttonPaddingSmall,
-    borderBottomWidth: borderWidth,
+    borderBottomWidth: BORDER_WIDTH,
     borderColor: theme.border,
   },
   plainTitle: {
@@ -1016,14 +1011,14 @@ const looks = StyleSheet.create({
     gap: theme.dialogGap,
   },
   featureCover: {
-    flexGrow: sideRailShare,
-    flexShrink: sideRailShare,
+    flexGrow: SIDE_RAIL_SHARE,
+    flexShrink: SIDE_RAIL_SHARE,
     flexBasis: 0,
-    minHeight: coverHeight * 2,
+    minHeight: 120 * 2,
   },
   featureBody: {
-    flexGrow: sideMainShare,
-    flexShrink: sideMainShare,
+    flexGrow: SIDE_MAIN_SHARE,
+    flexShrink: SIDE_MAIN_SHARE,
     flexBasis: 0,
     justifyContent: 'center',
     gap: theme.actionGap,
@@ -1040,14 +1035,14 @@ const looks = StyleSheet.create({
     gap: theme.dialogGap,
   },
   sideMain: {
-    flexGrow: sideMainShare,
-    flexShrink: sideMainShare,
+    flexGrow: SIDE_MAIN_SHARE,
+    flexShrink: SIDE_MAIN_SHARE,
     flexBasis: 0,
     gap: theme.dialogGap,
   },
   sidebar: {
-    flexGrow: sideRailShare,
-    flexShrink: sideRailShare,
+    flexGrow: SIDE_RAIL_SHARE,
+    flexShrink: SIDE_RAIL_SHARE,
     flexBasis: 0,
     gap: theme.captionGap,
     padding: theme.buttonPaddingLarge,
@@ -1055,8 +1050,8 @@ const looks = StyleSheet.create({
     backgroundColor: theme.secondary,
   },
   sidebarRail: {
-    flexGrow: sideRailShare,
-    flexShrink: sideRailShare,
+    flexGrow: SIDE_RAIL_SHARE,
+    flexShrink: SIDE_RAIL_SHARE,
     flexBasis: 0,
     gap: theme.captionGap,
   },
@@ -1071,18 +1066,18 @@ const looks = StyleSheet.create({
   },
   newsletter: {
     width: '100%',
-    maxWidth: narrowMaxWidth,
+    maxWidth: 640,
     alignSelf: 'center',
     gap: theme.actionGap,
     padding: theme.dialogPadding,
-    borderWidth: borderWidth,
+    borderWidth: BORDER_WIDTH,
     borderColor: theme.border,
     borderRadius: theme.radiusLarge,
     backgroundColor: theme.card,
   },
   newsletterPanel: {
-    flexGrow: sideRailShare,
-    flexShrink: sideRailShare,
+    flexGrow: SIDE_RAIL_SHARE,
+    flexShrink: SIDE_RAIL_SHARE,
     flexBasis: 0,
     gap: theme.actionGap,
     padding: theme.dialogPadding,
@@ -1108,7 +1103,7 @@ const looks = StyleSheet.create({
     width: '100%',
     gap: theme.captionGap,
     padding: theme.dialogPadding,
-    borderTopWidth: borderWidth,
+    borderTopWidth: BORDER_WIDTH,
     borderColor: theme.border,
     backgroundColor: theme.card,
   },
@@ -1148,7 +1143,7 @@ const looks = StyleSheet.create({
     width: '100%',
     gap: theme.captionGap,
     paddingBottom: theme.buttonPaddingSmall,
-    borderBottomWidth: borderWidth,
+    borderBottomWidth: BORDER_WIDTH,
     borderColor: theme.border,
   },
   archiveLabel: {

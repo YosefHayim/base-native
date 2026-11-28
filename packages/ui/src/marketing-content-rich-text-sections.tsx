@@ -391,15 +391,7 @@ export function MarketingContentSection({
   )
 }
 
-const borderWidth = 1
-const bulletSize = 6
-const dividerSize = 3
-const imageWideHeight = 168
-const imagePortraitHeight = 232
-const imageSquareHeight = 200
-const splitImageWidth = 260
-const articleAsideWidth = 180
-const headingFontSize = 26
+const BULLET_SIZE = 6
 
 const looks = StyleSheet.create({
   section: {
@@ -414,7 +406,7 @@ const looks = StyleSheet.create({
   },
   surfaceCard: {
     backgroundColor: theme.card,
-    borderWidth,
+    borderWidth: 1,
     borderColor: theme.border,
   },
   surfaceAccent: {
@@ -438,7 +430,7 @@ const looks = StyleSheet.create({
     gap: theme.dialogGap,
   },
   splitImage: {
-    width: splitImageWidth,
+    width: 260,
     maxWidth: '100%',
     flexShrink: 1,
   },
@@ -450,7 +442,7 @@ const looks = StyleSheet.create({
     gap: theme.dialogPadding,
   },
   articleAside: {
-    width: articleAsideWidth,
+    width: 180,
     maxWidth: '100%',
     gap: theme.actionGap,
   },
@@ -465,7 +457,7 @@ const looks = StyleSheet.create({
   },
   title: {
     color: theme.foreground,
-    fontSize: headingFontSize,
+    fontSize: 26,
     fontWeight: '600',
   },
   compactTitle: {
@@ -507,10 +499,10 @@ const looks = StyleSheet.create({
     gap: theme.actionGap,
   },
   bulletMark: {
-    width: bulletSize,
-    height: bulletSize,
+    width: BULLET_SIZE,
+    height: BULLET_SIZE,
     marginTop: 7,
-    borderRadius: bulletSize / 2,
+    borderRadius: BULLET_SIZE / 2,
     backgroundColor: theme.primary,
   },
   bulletText: {
@@ -529,19 +521,19 @@ const looks = StyleSheet.create({
     justifyContent: 'center',
     gap: theme.actionGap,
     padding: theme.dialogGap,
-    borderWidth,
+    borderWidth: 1,
     borderColor: theme.border,
     borderRadius: theme.radiusMedium,
     backgroundColor: theme.card,
   },
   imageWide: {
-    height: imageWideHeight,
+    height: 168,
   },
   imagePortrait: {
-    height: imagePortraitHeight,
+    height: 232,
   },
   imageSquare: {
-    height: imageSquareHeight,
+    height: 200,
   },
   imageOrnamentBar: {
     width: '60%',
@@ -594,7 +586,7 @@ const looks = StyleSheet.create({
   quoteBox: {
     gap: theme.captionGap,
     padding: theme.dialogGap,
-    borderLeftWidth: dividerSize,
+    borderLeftWidth: 3,
     borderLeftColor: theme.ring,
     borderRadius: theme.radiusMedium,
     backgroundColor: theme.card,
@@ -612,7 +604,7 @@ const looks = StyleSheet.create({
   callout: {
     gap: theme.captionGap,
     padding: theme.dialogGap,
-    borderWidth,
+    borderWidth: 1,
     borderColor: theme.border,
     borderRadius: theme.radiusMedium,
     backgroundColor: theme.background,

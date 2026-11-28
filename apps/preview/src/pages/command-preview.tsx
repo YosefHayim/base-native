@@ -718,7 +718,7 @@ export function CommandPreview(): ReactElement {
   )
 }
 
-const hairlineWidth = 1
+const HAIRLINE_WIDTH = 1
 
 const looks = StyleSheet.create({
   page: {
@@ -746,7 +746,7 @@ const looks = StyleSheet.create({
     justifyContent: 'center',
     gap: theme.captionGap,
     padding: theme.dialogGap,
-    borderWidth: hairlineWidth,
+    borderWidth: HAIRLINE_WIDTH,
     borderColor: theme.border,
     borderRadius: theme.radiusMedium,
     backgroundColor: theme.card,
@@ -756,7 +756,7 @@ const looks = StyleSheet.create({
     justifyContent: 'center',
     minHeight: theme.controlHeight,
     paddingHorizontal: theme.buttonPaddingSmall,
-    borderWidth: hairlineWidth,
+    borderWidth: HAIRLINE_WIDTH,
     borderColor: theme.border,
     borderRadius: theme.radiusMedium,
     backgroundColor: theme.background,
@@ -818,7 +818,7 @@ const looks = StyleSheet.create({
   footer: {
     paddingHorizontal: theme.fieldPaddingHorizontal,
     paddingVertical: theme.actionGap,
-    borderTopWidth: hairlineWidth,
+    borderTopWidth: HAIRLINE_WIDTH,
     borderTopColor: theme.border,
     color: theme.mutedForeground,
     fontSize: theme.labelSize,

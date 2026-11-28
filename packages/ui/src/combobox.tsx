@@ -400,9 +400,9 @@ export function ComboboxInput({
 export function ComboboxContent({
   children,
   side = 'bottom',
-  sideOffset = defaultSideOffset,
+  sideOffset = 6,
   align = 'start',
-  alignOffset = defaultAlignOffset,
+  alignOffset = DEFAULT_ALIGN_OFFSET,
   style,
 }: ComboboxContentProps) {
   const shared = useComboboxShared()
@@ -966,5 +966,4 @@ export function useComboboxAnchor() {
 // A missing parent is a bug, so the parts throw instead of guessing a flag.
 const sharedCombobox = createContext<ComboboxShared | null>(null)
 
-const defaultSideOffset = 6
-const defaultAlignOffset = 0
+const DEFAULT_ALIGN_OFFSET = 0

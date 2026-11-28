@@ -253,18 +253,11 @@ export function EmailTemplate(letter: EmailTemplateProps) {
   )
 }
 
-const messageBorderWidth = 1
-const videoPlateHeight = 160
-const mockupPlateWidth = 88
-const mockupPlateMinHeight = 128
-const codeLetterSpacing = 6
-const copyFlex = 1
-
 const looks = StyleSheet.create({
   message: {
     width: '100%',
     padding: theme.dialogPadding,
-    borderWidth: messageBorderWidth,
+    borderWidth: 1,
     borderColor: theme.border,
     borderRadius: theme.radiusLarge,
     backgroundColor: theme.card,
@@ -295,7 +288,7 @@ const looks = StyleSheet.create({
     color: theme.secondaryForeground,
     fontSize: theme.pageTitleSize,
     fontWeight: '600',
-    letterSpacing: codeLetterSpacing,
+    letterSpacing: 6,
   },
   confirmation: {
     alignSelf: 'stretch',
@@ -306,7 +299,7 @@ const looks = StyleSheet.create({
     alignItems: 'center',
     alignSelf: 'stretch',
     justifyContent: 'center',
-    height: videoPlateHeight,
+    height: 160,
     borderRadius: theme.radiusLarge,
     backgroundColor: theme.secondary,
   },
@@ -322,12 +315,12 @@ const looks = StyleSheet.create({
     width: '100%',
   },
   mockupPlate: {
-    width: mockupPlateWidth,
-    minHeight: mockupPlateMinHeight,
+    width: 88,
+    minHeight: 128,
     borderRadius: theme.radiusLarge,
     backgroundColor: theme.secondary,
   },
   mockupCopy: {
-    flex: copyFlex,
+    flex: 1,
   },
 })

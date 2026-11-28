@@ -86,9 +86,6 @@ export function CardFooter({ children, style }: CardFooterProps) {
 }
 
 // The corner action is out of flow, so the title and description keep this much clear.
-const ACTION_SLOT_WIDTH = 64
-
-const cardBorderWidth = 1
 
 const looks = StyleSheet.create({
   fill: {
@@ -99,7 +96,7 @@ const looks = StyleSheet.create({
     gap: theme.dialogGap,
     width: '100%',
     padding: theme.dialogPadding,
-    borderWidth: cardBorderWidth,
+    borderWidth: 1,
     borderColor: theme.border,
     borderRadius: theme.radiusLarge,
     backgroundColor: theme.card,
@@ -108,13 +105,13 @@ const looks = StyleSheet.create({
     gap: theme.captionGap,
   },
   title: {
-    paddingEnd: ACTION_SLOT_WIDTH,
+    paddingEnd: 64,
     color: theme.foreground,
     fontSize: theme.titleSize,
     fontWeight: '600',
   },
   description: {
-    paddingEnd: ACTION_SLOT_WIDTH,
+    paddingEnd: 64,
     color: theme.mutedForeground,
     fontSize: theme.labelSize,
   },

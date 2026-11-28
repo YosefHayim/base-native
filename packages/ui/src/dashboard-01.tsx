@@ -395,22 +395,14 @@ export function Dashboard(dashboard: DashboardProps) {
 
 const STRONG_WEIGHT = '600' as const
 
-const frameMinHeight = 520
 const hairline = 1
-const metricBesideWidth = 280
-const listMaxWidth = 360
-const tableCellMinWidth = 128
-const cardPlateWidth = 220
-const cardPlateHeight = 128
-const bandPlateHeight = 72
-const tallPlateWidth = 148
-const tallPlateHeight = 188
-const stampPlateSide = 96
+
+const CARD_PLATE_HEIGHT = 128
 
 const looks = StyleSheet.create({
   frame: {
     alignSelf: 'stretch',
-    minHeight: frameMinHeight,
+    minHeight: 520,
     width: '100%',
   },
   inset: {
@@ -462,13 +454,13 @@ const looks = StyleSheet.create({
     alignSelf: 'stretch',
   },
   metricBeside: {
-    maxWidth: metricBesideWidth,
-    width: metricBesideWidth,
+    maxWidth: 280,
+    width: 280,
   },
   list: {
     alignSelf: 'stretch',
     gap: theme.captionGap,
-    maxWidth: listMaxWidth,
+    maxWidth: 360,
   },
   listLine: {
     borderBottomColor: theme.border,
@@ -486,7 +478,7 @@ const looks = StyleSheet.create({
     fontSize: theme.labelSize,
   },
   tableCell: {
-    minWidth: tableCellMinWidth,
+    minWidth: 128,
   },
   plate: {
     backgroundColor: theme.card,
@@ -498,28 +490,28 @@ const looks = StyleSheet.create({
     padding: theme.dialogPadding,
   },
   plateCard: {
-    minHeight: cardPlateHeight,
-    width: cardPlateWidth,
+    minHeight: CARD_PLATE_HEIGHT,
+    width: 220,
   },
   plateBand: {
     alignSelf: 'stretch',
     backgroundColor: theme.secondary,
-    minHeight: bandPlateHeight,
+    minHeight: 72,
   },
   plateTall: {
-    minHeight: tallPlateHeight,
-    width: tallPlateWidth,
+    minHeight: 188,
+    width: 148,
   },
   plateSplit: {
     backgroundColor: theme.secondary,
-    minHeight: cardPlateHeight,
-    width: cardPlateWidth,
+    minHeight: CARD_PLATE_HEIGHT,
+    width: 220,
   },
   plateStamp: {
     alignItems: 'center',
-    height: stampPlateSide,
+    height: 96,
     justifyContent: 'center',
-    width: stampPlateSide,
+    width: 96,
   },
   plateLabel: {
     color: theme.foreground,

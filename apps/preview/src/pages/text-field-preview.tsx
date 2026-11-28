@@ -4,9 +4,6 @@ import { StyleSheet, View } from 'react-native'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 import en from '../en.json'
 
-const EMPTY_TYPED = ''
-const FIELD_VALID = false
-
 interface FieldSample {
   name: string
   label: string
@@ -95,8 +92,8 @@ const FIELD_SAMPLES: readonly FieldSample[] = [
     placeholder: en.textFieldPlaceholder,
     api: en.textFieldTextApi,
     fieldKind: 'text',
-    isInvalid: FIELD_VALID,
-    initialWords: EMPTY_TYPED,
+    isInvalid: false,
+    initialWords: '',
   },
   {
     name: en.textFieldEmailName,
@@ -113,7 +110,7 @@ const FIELD_SAMPLES: readonly FieldSample[] = [
     placeholder: en.textFieldPasswordPlaceholder,
     api: en.textFieldPasswordApi,
     fieldKind: 'password',
-    isInvalid: FIELD_VALID,
-    initialWords: EMPTY_TYPED,
+    isInvalid: false,
+    initialWords: '',
   },
 ]

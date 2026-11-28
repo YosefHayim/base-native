@@ -24,39 +24,29 @@ export function ActivityGaugeSample() {
   )
 }
 
-const mediumGaugeSide = 300
-const legendRowCount = 3
-const legendGapCount = legendRowCount - 1
+const legendGapCount = 3 - 1
 const legendRowHeight = theme.labelSize
 const gaugeLegendHeight =
-  legendRowCount * legendRowHeight + legendGapCount * theme.captionGap
-const activityGaugeSampleWidth = mediumGaugeSide
-const activityGaugeSampleHeight =
-  mediumGaugeSide + theme.dialogGap + gaugeLegendHeight
-
-const walkMinutes = 186
-const walkMaximum = 240
-const rideMinutes = 42
-const rideMaximum = 60
-const swimMinutes = 20
-const swimMaximum = 40
+  3 * legendRowHeight + legendGapCount * theme.captionGap
+const activityGaugeSampleWidth = 300
+const activityGaugeSampleHeight = 300 + theme.dialogGap + gaugeLegendHeight
 
 const walkRing = {
-  amount: walkMinutes,
+  amount: 186,
   label: copy.walkLabel,
-  maximum: walkMaximum,
+  maximum: 240,
 } satisfies ActivityGaugeRing
 
 const rideRing = {
-  amount: rideMinutes,
+  amount: 42,
   label: copy.rideLabel,
-  maximum: rideMaximum,
+  maximum: 60,
 } satisfies ActivityGaugeRing
 
 const swimRing = {
-  amount: swimMinutes,
+  amount: 20,
   label: copy.swimLabel,
-  maximum: swimMaximum,
+  maximum: 40,
 } satisfies ActivityGaugeRing
 
 const sampleRings = [

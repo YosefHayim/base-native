@@ -8,7 +8,7 @@ export function ProgressSample() {
   return (
     <View style={looks.plate}>
       <Text style={looks.caption}>{copy.caption}</Text>
-      <Progress entrance="none" value={fortyPercent} />
+      <Progress entrance="none" value={40} />
     </View>
   )
 }
@@ -23,5 +23,3 @@ const looks = StyleSheet.create({
     fontSize: theme.labelSize,
   },
 })
-
-const fortyPercent = 40
