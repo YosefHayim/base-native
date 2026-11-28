@@ -7,11 +7,11 @@ import {
   type IllustrationDesign,
   type IllustrationLayout,
   type IllustrationSize,
+  type IllustrationSpot,
   listIllustrationLayers,
   listIllustrationRings,
   listIllustrationSparks,
   readIllustrationDesign,
-  type IllustrationSpot,
 } from './illustration-registry'
 import { theme } from './theme'
 
@@ -46,7 +46,7 @@ interface BackdropProps {
 }
 
 interface ArtProps {
-  design: IllustrationDesign
+  design: IllustrationLayout
   state: IllustrationState
   children: ReactNode
 }
@@ -204,11 +204,7 @@ export function IllustrationIcon({
   const accent = state == 'error' ? theme.destructive : theme.foreground
 
   return (
-    <Svg
-      height={design.mark}
-      viewBox={design.markViewBox}
-      width={design.mark}
-    >
+    <Svg height={design.mark} viewBox={design.markViewBox} width={design.mark}>
       {drawSubjectArt(subject, accent)}
     </Svg>
   )

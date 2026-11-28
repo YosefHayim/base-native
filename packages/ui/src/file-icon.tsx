@@ -1,10 +1,7 @@
 import { SvgXml } from 'react-native-svg'
 
 import { Entrance, type EntrancePreset } from './entrance'
-import {
-  readFileArtwork,
-  type FileIconTones,
-} from './file-icon-registry'
+import { type FileIconTones, readFileArtwork } from './file-icon-registry'
 
 export type FileIconTone = keyof FileIconTones
 export type FileIconSize = 's' | 'm' | 'l' | 'xl'

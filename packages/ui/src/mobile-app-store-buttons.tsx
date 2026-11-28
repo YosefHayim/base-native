@@ -165,12 +165,16 @@ function drawGlyphShape(
     <Path
       d={shape.d}
       fill={isStroked ? 'none' : color}
-      fillOpacity={shape.fillOpacity}
+      {...(shape.fillOpacity == null ? {} : { fillOpacity: shape.fillOpacity })}
       key={index}
-      stroke={isStroked ? color : undefined}
-      strokeLinecap={shape.strokeLinecap}
-      strokeLinejoin={shape.strokeLinejoin}
-      strokeWidth={shape.strokeWidth}
+      {...(isStroked ? { stroke: color } : {})}
+      {...(shape.strokeLinecap == null
+        ? {}
+        : { strokeLinecap: shape.strokeLinecap })}
+      {...(shape.strokeLinejoin == null
+        ? {}
+        : { strokeLinejoin: shape.strokeLinejoin })}
+      {...(shape.strokeWidth == null ? {} : { strokeWidth: shape.strokeWidth })}
     />
   )
 }

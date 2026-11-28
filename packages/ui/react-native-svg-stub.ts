@@ -25,6 +25,6 @@ export const Stop = createHost('Stop')
 export const SvgXml = createHost('SvgXml')
 export const Text = createHost('Text')
 
-const Svg = createHost('Svg')
+export const Svg = createHost('Svg')
 
 export default Svg

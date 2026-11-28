@@ -41,7 +41,9 @@ export function readIllustrationDesign(
   }
 }
 
-export function listIllustrationRings(design: IllustrationDesign): readonly number[] {
+export function listIllustrationRings(
+  design: IllustrationDesign,
+): readonly number[] {
   return RING_INDICES.slice(0, design.rings)
 }
 

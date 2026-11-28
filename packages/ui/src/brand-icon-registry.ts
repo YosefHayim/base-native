@@ -37,7 +37,9 @@ export interface BrandIconDefinition {
   title: string
 }
 
-export function readBrandIconDefinition(name: BrandIconName): BrandIconDefinition {
+export function readBrandIconDefinition(
+  name: BrandIconName,
+): BrandIconDefinition {
   const definition = brandIconDefinitions[name]
   const isMissing = definition == null
 

@@ -15,10 +15,23 @@ type Story = StoryObj<typeof meta>
 
 type PlayStep = Parameters<NonNullable<Story['play']>>[0]
 
+const SAMPLE_NAMES = [
+  copy.small,
+  copy.medium,
+  copy.large,
+  copy.extraLarge,
+  copy.light,
+  copy.dark,
+  copy.outline,
+]
+
 async function showTheIcons({ canvas }: PlayStep) {
   await expect(canvas.getByText(copy.sizesTitle)).toBeVisible()
   await expect(canvas.getByText(copy.tonesTitle)).toBeVisible()
-  await expect(canvas.getAllByText(copy.plusMark)).toHaveLength(7)
+
+  for (const name of SAMPLE_NAMES) {
+    await expect(canvas.getByText(name)).toBeVisible()
+  }
 }
 
 export const Default: Story = {
