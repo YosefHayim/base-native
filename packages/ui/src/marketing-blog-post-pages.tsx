@@ -554,29 +554,11 @@ export function MarketingBlogPost({
   )
 }
 
-const CIRCLE_DIVISOR = 2
-const HEADLINE_LINE_HEIGHT = 52
-const HEADLINE_SIZE = 40
-const BAND_COVER_HEIGHT = 200
-const COVER_HEIGHT = 180
-const HERO_COVER_HEIGHT = 260
-const INSET_COVER_HEIGHT = 140
-const SPLIT_COVER_HEIGHT = 240
 const LIST_DOT = 6
-const LIST_DOT_OFFSET = 7
-const NARROW_READING = 640
-const PARAGRAPH_LINE_HEIGHT = 26
+
 const PLATE_BORDER = 1
-const QUOTE_LINE_HEIGHT = 36
-const QUOTE_RULE = 3
-const RAIL_BASIS = 280
-const RAIL_MIN_WIDTH = 240
-const RAIL_WIDTH = 300
+
 const READING_BASIS = 380
-const RELATED_BASIS = 220
-const RELATED_WIDTH = 280
-const STANDFIRST_LINE_HEIGHT = 36
-const WIDE_READING = 900
 
 const NO_SUBLINKS: readonly string[] = []
 
@@ -602,11 +584,11 @@ const looks = StyleSheet.create({
   column: {
     flexGrow: 1,
     flexBasis: READING_BASIS,
-    maxWidth: NARROW_READING,
+    maxWidth: 640,
     gap: theme.dialogGap,
   },
   columnWide: {
-    maxWidth: WIDE_READING,
+    maxWidth: 900,
   },
   columnCenter: {
     alignSelf: 'center',
@@ -630,18 +612,18 @@ const looks = StyleSheet.create({
   introSplit: {
     flexGrow: 1,
     flexBasis: READING_BASIS,
-    maxWidth: NARROW_READING,
+    maxWidth: 640,
   },
   headline: {
     color: theme.foreground,
-    fontSize: HEADLINE_SIZE,
+    fontSize: 40,
     fontWeight: '700',
-    lineHeight: HEADLINE_LINE_HEIGHT,
+    lineHeight: 52,
   },
   standfirst: {
     color: theme.mutedForeground,
     fontSize: theme.pageTitleSize,
-    lineHeight: STANDFIRST_LINE_HEIGHT,
+    lineHeight: 36,
   },
   byline: {
     width: '100%',
@@ -674,7 +656,7 @@ const looks = StyleSheet.create({
   },
   coverPlate: {
     width: '100%',
-    minHeight: COVER_HEIGHT,
+    minHeight: 180,
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: theme.radiusLarge,
@@ -684,10 +666,10 @@ const looks = StyleSheet.create({
     padding: theme.dialogPadding,
   },
   coverPlateHero: {
-    minHeight: HERO_COVER_HEIGHT,
+    minHeight: 260,
   },
   coverPlateBand: {
-    minHeight: BAND_COVER_HEIGHT,
+    minHeight: 200,
     borderRadius: PLATE_BORDER,
   },
   coverPlateCard: {
@@ -695,13 +677,13 @@ const looks = StyleSheet.create({
     padding: theme.dialogPadding,
   },
   coverPlateInset: {
-    minHeight: INSET_COVER_HEIGHT,
+    minHeight: 140,
     alignItems: 'flex-start',
   },
   coverPlateSplit: {
     flexGrow: 1,
     flexBasis: READING_BASIS,
-    minHeight: SPLIT_COVER_HEIGHT,
+    minHeight: 240,
   },
   coverPlateBrand: {
     backgroundColor: theme.primary,
@@ -723,7 +705,7 @@ const looks = StyleSheet.create({
   quote: {
     width: '100%',
     gap: theme.actionGap,
-    borderStartWidth: QUOTE_RULE,
+    borderStartWidth: 3,
     borderStartColor: theme.primary,
     paddingStart: theme.dialogPadding,
   },
@@ -731,7 +713,7 @@ const looks = StyleSheet.create({
     color: theme.foreground,
     fontSize: theme.pageTitleSize,
     fontStyle: 'italic',
-    lineHeight: QUOTE_LINE_HEIGHT,
+    lineHeight: 36,
   },
   quoteAttribution: {
     color: theme.mutedForeground,
@@ -752,7 +734,7 @@ const looks = StyleSheet.create({
   paragraph: {
     color: theme.foreground,
     fontSize: theme.bodySize,
-    lineHeight: PARAGRAPH_LINE_HEIGHT,
+    lineHeight: 26,
   },
   listTitle: {
     color: theme.foreground,
@@ -770,15 +752,15 @@ const looks = StyleSheet.create({
   listDot: {
     width: LIST_DOT,
     height: LIST_DOT,
-    borderRadius: LIST_DOT / CIRCLE_DIVISOR,
+    borderRadius: LIST_DOT / 2,
     backgroundColor: theme.primary,
-    marginTop: LIST_DOT_OFFSET,
+    marginTop: 7,
   },
   listText: {
     flexShrink: 1,
     color: theme.foreground,
     fontSize: theme.bodySize,
-    lineHeight: PARAGRAPH_LINE_HEIGHT,
+    lineHeight: 26,
   },
   tagRow: {
     width: '100%',
@@ -795,9 +777,9 @@ const looks = StyleSheet.create({
   },
   rail: {
     flexGrow: 0,
-    flexBasis: RAIL_BASIS,
-    maxWidth: RAIL_WIDTH,
-    minWidth: RAIL_MIN_WIDTH,
+    flexBasis: 280,
+    maxWidth: 300,
+    minWidth: 240,
   },
   panel: {
     width: '100%',
@@ -881,8 +863,8 @@ const looks = StyleSheet.create({
   },
   relatedCard: {
     flexGrow: 1,
-    flexBasis: RELATED_BASIS,
-    maxWidth: RELATED_WIDTH,
+    flexBasis: 220,
+    maxWidth: 280,
   },
   relatedCategory: {
     color: theme.mutedForeground,

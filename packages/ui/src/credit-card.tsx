@@ -41,10 +41,6 @@ export function CreditCard({
   )
 }
 
-const chipWidth = 36
-const chipHeight = 26
-const digitSpacing = 2
-
 const looks = StyleSheet.create({
   card: {
     backgroundColor: theme.foreground,
@@ -58,8 +54,8 @@ const looks = StyleSheet.create({
     fontWeight: '600',
   },
   chip: {
-    width: chipWidth,
-    height: chipHeight,
+    width: 36,
+    height: 26,
     borderRadius: theme.captionGap,
     backgroundColor: theme.secondary,
   },
@@ -69,7 +65,7 @@ const looks = StyleSheet.create({
   digits: {
     color: theme.primaryForeground,
     fontSize: theme.bodySize,
-    letterSpacing: digitSpacing,
+    letterSpacing: 2,
   },
   holder: {
     color: theme.primaryForeground,

@@ -147,17 +147,15 @@ export function FormMessage({ children, style }: FormMessageProps) {
   return <Text style={[looks.message, style]}>{children}</Text>
 }
 
-const FULL_WIDTH = '100%'
-
 const looks = StyleSheet.create({
   column: {
     flexDirection: 'column',
-    width: FULL_WIDTH,
+    width: '100%',
   },
   item: {
     flexDirection: 'column',
     gap: theme.captionGap,
-    width: FULL_WIDTH,
+    width: '100%',
   },
   label: {
     color: theme.foreground,

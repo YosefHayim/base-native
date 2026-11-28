@@ -232,10 +232,7 @@ export function AvatarGroupCount({ children, style }: AvatarGroupCountProps) {
 
 const CIRCLE_DIVISOR = 2
 
-const imageLayer = 1
-const ringLayer = 2
-const badgeLayer = 3
-const hiddenOpacity = 0
+const HIDDEN_OPACITY = 0
 const defaultAvatarPixels = pickAvatarSize('default')
 const smallAvatarPixels = pickAvatarSize('sm')
 const largeAvatarPixels = pickAvatarSize('lg')
@@ -260,12 +257,12 @@ const looks = StyleSheet.create({
   },
   image: {
     ...StyleSheet.absoluteFill,
-    zIndex: imageLayer,
+    zIndex: 1,
     overflow: 'hidden',
     borderRadius: avatarRadius,
   },
   imageHidden: {
-    opacity: hiddenOpacity,
+    opacity: HIDDEN_OPACITY,
   },
   fallback: {
     ...StyleSheet.absoluteFill,
@@ -277,7 +274,7 @@ const looks = StyleSheet.create({
   },
   ring: {
     ...StyleSheet.absoluteFill,
-    zIndex: ringLayer,
+    zIndex: 2,
     pointerEvents: 'none',
     borderRadius: avatarRadius,
     borderColor: theme.background,
@@ -295,7 +292,7 @@ const looks = StyleSheet.create({
     position: 'absolute',
     bottom: 0,
     end: 0,
-    zIndex: badgeLayer,
+    zIndex: 3,
     alignItems: 'center',
     justifyContent: 'center',
     overflow: 'hidden',

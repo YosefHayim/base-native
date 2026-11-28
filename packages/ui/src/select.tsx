@@ -609,11 +609,11 @@ export function SelectContent({
   }
 
   function handleScrollUpPress() {
-    shared.scrollList(-LIST_SCROLL_STEP)
+    shared.scrollList(-40)
   }
 
   function handleScrollDownPress() {
-    shared.scrollList(LIST_SCROLL_STEP)
+    shared.scrollList(40)
   }
 
   function handleRequestClose() {
@@ -793,12 +793,11 @@ export function SelectSeparator({ style }: SelectSeparatorProps) {
 
 const HAIRLINE_WIDTH = 1
 
-const listCardLayer = 1
-const listCardMinWidth = 128
+const LIST_CARD_LAYER = 1
 
 // A ScrollView only scrolls when its height is bounded.
-const listRowCount = 6
-const listMaxHeight = theme.controlHeightLarge * listRowCount
+
+const listMaxHeight = theme.controlHeightLarge * 6
 
 const looks = StyleSheet.create({
   anchor: {
@@ -842,8 +841,8 @@ const looks = StyleSheet.create({
     backgroundColor: theme.transparent,
   },
   list: {
-    zIndex: listCardLayer,
-    minWidth: listCardMinWidth,
+    zIndex: LIST_CARD_LAYER,
+    minWidth: 128,
     backgroundColor: theme.background,
     borderWidth: HAIRLINE_WIDTH,
     borderColor: theme.border,
@@ -1197,13 +1196,13 @@ function createEntranceSlide() {
 function playListEntrance(opacity: Animated.Value, slide: Animated.Value) {
   const fade = Animated.timing(opacity, {
     toValue: 1,
-    duration: ENTRANCE_MILLISECONDS,
+    duration: 200,
     useNativeDriver: true,
   })
 
   const rise = Animated.timing(slide, {
     toValue: 0,
-    duration: ENTRANCE_MILLISECONDS,
+    duration: 200,
     useNativeDriver: true,
   })
 
@@ -1269,11 +1268,8 @@ export function SelectScrollDownButton({
 
   return null
 }
-const LIST_SCROLL_STEP = 40
 
 // A missing parent is a bug, so the parts throw instead of guessing a flag.
 const sharedSelect = createContext<SelectShared | null>(null)
 const sharedSelectList =
   createContext<RefObject<ScrollViewInstance | null> | null>(null)
-
-const ENTRANCE_MILLISECONDS = 200

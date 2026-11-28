@@ -90,19 +90,17 @@ export function Progress({ value, style, entrance = 'rise' }: ProgressProps) {
   )
 }
 
-const TRACK_HEIGHT = 8
-
 const looks = StyleSheet.create({
   track: {
     width: '100%',
-    height: TRACK_HEIGHT,
+    height: 8,
     overflow: 'hidden',
     borderRadius: theme.radiusMedium,
     backgroundColor: theme.secondary,
   },
   fill: {
     width: '100%',
-    height: TRACK_HEIGHT,
+    height: 8,
     backgroundColor: theme.primary,
   },
 })

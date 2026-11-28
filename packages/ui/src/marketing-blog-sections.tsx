@@ -1157,17 +1157,10 @@ export function MarketingBlogSections({
   )
 }
 
-const COVER_BAR_SHORT_WIDTH = 56
 const COVER_BAR_HEIGHT = 4
-const COVER_COVER_MIN_HEIGHT = 88
-const COVER_HERO_HEIGHT = 200
-const COVER_TALL_WIDTH = 168
-const COVER_TALL_HEIGHT = 220
-const COVER_MINI_WIDTH = 104
-const COVER_COMPACT_WIDTH = 144
-const COVER_COMPACT_HEIGHT = 108
+
 const CARD_BORDER_WIDTH = 1
-const SECTION_GAP = 16
+
 const HEADING_GAP = 6
 
 const looks = StyleSheet.create({
@@ -1177,7 +1170,7 @@ const looks = StyleSheet.create({
     padding: theme.dialogPadding,
     borderWidth: CARD_BORDER_WIDTH,
     borderRadius: theme.radiusLarge,
-    gap: SECTION_GAP,
+    gap: 16,
   },
   sectionPlain: {
     backgroundColor: theme.background,
@@ -1189,7 +1182,7 @@ const looks = StyleSheet.create({
   },
   stack: {
     width: '100%',
-    gap: SECTION_GAP,
+    gap: 16,
   },
   headingStart: {
     width: '100%',
@@ -1267,29 +1260,29 @@ const looks = StyleSheet.create({
   },
   cover: {
     width: '100%',
-    minHeight: COVER_COVER_MIN_HEIGHT,
+    minHeight: 88,
     justifyContent: 'flex-end',
     overflow: 'hidden',
     padding: theme.dialogGap,
     borderRadius: theme.radiusMedium,
   },
   coverHero: {
-    height: COVER_HERO_HEIGHT,
+    height: 200,
   },
   coverTall: {
-    width: COVER_TALL_WIDTH,
-    height: COVER_TALL_HEIGHT,
+    width: 168,
+    height: 220,
   },
   coverSquare: {
     aspectRatio: 1,
   },
   coverMini: {
-    width: COVER_MINI_WIDTH,
-    height: COVER_COVER_MIN_HEIGHT,
+    width: 104,
+    height: 88,
   },
   coverCompact: {
-    width: COVER_COMPACT_WIDTH,
-    height: COVER_COMPACT_HEIGHT,
+    width: 144,
+    height: 108,
   },
   coverOnPlain: {
     backgroundColor: theme.secondary,
@@ -1331,7 +1324,7 @@ const looks = StyleSheet.create({
     backgroundColor: theme.primary,
   },
   coverBarShort: {
-    width: COVER_BAR_SHORT_WIDTH,
+    width: 56,
   },
   tile: {
     flexGrow: 1,

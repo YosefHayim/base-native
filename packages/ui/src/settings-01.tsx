@@ -913,25 +913,22 @@ export function SettingsScreen({
   )
 }
 
-const screenMinHeight = 560
-const formMaxWidth = 640
-const fillShare = 1
-const hairlineWidth = 1
+const FILL_SHARE = 1
 
 const looks = StyleSheet.create({
   screen: {
     alignSelf: 'stretch',
     width: '100%',
-    minHeight: screenMinHeight,
+    minHeight: 560,
   },
   inset: {
-    flex: fillShare,
+    flex: FILL_SHARE,
     padding: theme.dialogPadding,
     gap: theme.dialogGap,
   },
   main: {
     width: '100%',
-    maxWidth: formMaxWidth,
+    maxWidth: 640,
   },
   sidebarTitle: {
     color: theme.foreground,
@@ -974,7 +971,7 @@ const looks = StyleSheet.create({
     width: '100%',
   },
   fieldShare: {
-    flex: fillShare,
+    flex: FILL_SHARE,
   },
   choiceColumn: {
     width: '100%',
@@ -983,7 +980,7 @@ const looks = StyleSheet.create({
   framed: {
     gap: theme.captionGap,
     padding: theme.dialogGap,
-    borderWidth: hairlineWidth,
+    borderWidth: 1,
     borderColor: theme.border,
     borderRadius: theme.radiusMedium,
     backgroundColor: theme.background,
@@ -1001,7 +998,7 @@ const looks = StyleSheet.create({
     paddingVertical: theme.actionGap,
   },
   splitCopy: {
-    flex: fillShare,
+    flex: FILL_SHARE,
     gap: theme.captionGap,
   },
   personStack: {

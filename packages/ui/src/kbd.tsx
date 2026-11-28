@@ -45,17 +45,13 @@ export function KbdGroup({ children, style }: KbdGroupProps) {
   return <View style={[looks.group, style]}>{children}</View>
 }
 
-const KEYCAP_MIN_SIZE = 20
-
-const keycapRadius = 4
-
 const looks = StyleSheet.create({
   keycap: {
-    minWidth: KEYCAP_MIN_SIZE,
-    minHeight: KEYCAP_MIN_SIZE,
+    minWidth: 20,
+    minHeight: 20,
     paddingHorizontal: theme.captionGap,
     backgroundColor: theme.secondary,
-    borderRadius: keycapRadius,
+    borderRadius: 4,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',

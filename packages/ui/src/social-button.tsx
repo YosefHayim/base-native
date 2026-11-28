@@ -6,8 +6,6 @@ import { readBrandIconDefinition } from './brand-icon-registry'
 import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
-const SOCIAL_ICON_SIDE = 20
-
 export type SocialPlatform = Exclude<BrandIconName, 'google-play'>
 
 export type SocialTone = 'brand' | 'color' | 'gray'
@@ -37,9 +35,9 @@ function SocialMark({ color, platform }: SocialMarkProps): ReactNode {
   return (
     <BrandIcon
       {...(color == null ? {} : { color })}
-      height={SOCIAL_ICON_SIDE}
+      height={20}
       name={platform}
-      width={SOCIAL_ICON_SIDE}
+      width={20}
     />
   )
 }

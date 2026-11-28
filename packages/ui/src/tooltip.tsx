@@ -413,7 +413,6 @@ export function TooltipContent({
 const ARROW_SIDE = 8
 
 const arrowOutset = ARROW_SIDE / 2
-const arrowTurn = '45deg'
 
 const looks = StyleSheet.create({
   alignStart: {
@@ -441,7 +440,7 @@ const looks = StyleSheet.create({
     width: ARROW_SIDE,
     height: ARROW_SIDE,
     backgroundColor: theme.foreground,
-    transform: [{ rotate: arrowTurn }],
+    transform: [{ rotate: '45deg' }],
   },
   arrowOnTop: {
     top: -arrowOutset,

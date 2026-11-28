@@ -48,13 +48,13 @@ export function Entrance({
 
       const fade = Animated.timing(opacity, {
         toValue: 1,
-        duration: ENTRANCE_MILLISECONDS,
+        duration: 200,
         useNativeDriver: isNativeDriver,
       })
 
       const rise = Animated.timing(slide, {
         toValue: 0,
-        duration: ENTRANCE_MILLISECONDS,
+        duration: 200,
         useNativeDriver: isNativeDriver,
       })
 
@@ -96,7 +96,7 @@ export function pickEntranceStart(preset: EntrancePreset): EntranceStart {
       return { opacity: 0, slide: 0 }
 
     case 'rise':
-      return { opacity: 0, slide: RISE_DISTANCE }
+      return { opacity: 0, slide: 8 }
   }
 }
 
@@ -109,6 +109,3 @@ function canUseNativeDriver(): boolean {
 
   return true
 }
-
-const ENTRANCE_MILLISECONDS = 200
-const RISE_DISTANCE = 8

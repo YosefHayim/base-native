@@ -260,32 +260,22 @@ function EditorIcon({ format, isActive }: EditorIconProps) {
   const stroke = pickIconColor(isActive)
 
   return (
-    <Svg
-      fill={FILL_NONE}
-      height={ICON_SIZE}
-      viewBox={VIEW_BOX}
-      width={ICON_SIZE}
-    >
+    <Svg fill={'none'} height={16} viewBox={'0 0 24 24'} width={16}>
       {paths.map(function showPath(d) {
         return (
           <Path
             d={d}
             key={d}
             stroke={stroke}
-            strokeLinecap={ROUND_CAP}
-            strokeLinejoin={ROUND_CAP}
-            strokeWidth={ICON_STROKE}
+            strokeLinecap={'round'}
+            strokeLinejoin={'round'}
+            strokeWidth={1.6}
           />
         )
       })}
     </Svg>
   )
 }
-
-const rootMinHeightSmall = 148
-const rootMinHeightMedium = 224
-const inputLineHeight = 22
-const floatingBarSpace = 48
 
 const looks = StyleSheet.create({
   root: {
@@ -298,13 +288,13 @@ const looks = StyleSheet.create({
     backgroundColor: theme.card,
   },
   rootSmall: {
-    minHeight: rootMinHeightSmall,
+    minHeight: 148,
   },
   rootMedium: {
-    minHeight: rootMinHeightMedium,
+    minHeight: 224,
   },
   rootFloating: {
-    paddingBottom: floatingBarSpace,
+    paddingBottom: 48,
   },
   surface: {
     flexGrow: 1,
@@ -314,7 +304,7 @@ const looks = StyleSheet.create({
     flexGrow: 1,
     color: theme.foreground,
     fontSize: theme.bodySize,
-    lineHeight: inputLineHeight,
+    lineHeight: 22,
     padding: 0,
   },
   inputSmall: {
@@ -405,10 +395,10 @@ export function pickEditorMinHeight(size: EditorSize): number {
   const isSmall = size == 'sm'
 
   if (isSmall) {
-    return rootMinHeightSmall
+    return 148
   }
 
-  return rootMinHeightMedium
+  return 224
 }
 
 export function readEditorActions(level: EditorLevel): readonly EditorFormat[] {
@@ -467,7 +457,7 @@ export function readEditorTextStyle(
   const isUnderlined = active.includes('underline')
   const isColored = active.includes('color')
   const fontLook: TextStyle = active.includes('font')
-    ? { fontFamily: MONO_FONT }
+    ? { fontFamily: 'monospace' }
     : {}
 
   return {
@@ -629,13 +619,6 @@ function readActiveFormatName(
 
   return labels[last]
 }
-
-const FILL_NONE = 'none'
-const ICON_SIZE = 16
-const ICON_STROKE = 1.6
-const MONO_FONT = 'monospace'
-const ROUND_CAP = 'round'
-const VIEW_BOX = '0 0 24 24'
 
 const ALIGNMENT_FORMATS: readonly EditorFormat[] = [
   'alignLeft',

@@ -283,7 +283,7 @@ export function PopoverContent({
   children,
   align = 'center',
   side = 'bottom',
-  sideOffset = defaultSideOffset,
+  sideOffset = 4,
   style,
 }: PopoverContentProps) {
   const shared = usePopoverShared()
@@ -335,7 +335,7 @@ export function PopoverContent({
     side,
     align,
     sideOffset,
-    POPOVER_CARD_WIDTH,
+    288,
     placedHeight,
   )
 
@@ -368,9 +368,7 @@ export function PopoverDescription({
   return <Text style={[looks.description, style]}>{children}</Text>
 }
 
-const POPOVER_CARD_WIDTH = 288
-
-const popoverBorderWidth = 1
+const POPOVER_BORDER_WIDTH = 1
 
 const looks = StyleSheet.create({
   root: {
@@ -396,9 +394,9 @@ const looks = StyleSheet.create({
     backgroundColor: theme.background,
     borderColor: theme.border,
     borderRadius: theme.radiusMedium,
-    borderWidth: popoverBorderWidth,
+    borderWidth: POPOVER_BORDER_WIDTH,
     padding: theme.dialogPadding,
-    width: POPOVER_CARD_WIDTH,
+    width: 288,
   },
   header: {
     flexDirection: 'column',
@@ -428,13 +426,13 @@ function createEntranceSlide() {
 function playEntrance(opacity: Animated.Value, slide: Animated.Value) {
   const fade = Animated.timing(opacity, {
     toValue: 1,
-    duration: ENTRANCE_MILLISECONDS,
+    duration: 200,
     useNativeDriver: true,
   })
 
   const rise = Animated.timing(slide, {
     toValue: 0,
-    duration: ENTRANCE_MILLISECONDS,
+    duration: 200,
     useNativeDriver: true,
   })
 
@@ -587,8 +585,4 @@ function createPlaceLook(origin: PopoverOrigin) {
   return placeLook.place
 }
 
-const ENTRANCE_MILLISECONDS = 200
-
 const PopoverSlot = createContext<PopoverShared | null>(null)
-
-const defaultSideOffset = 4

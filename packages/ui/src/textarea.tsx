@@ -58,17 +58,14 @@ export function Textarea({
   )
 }
 
-const textareaMinHeight = 64
-const textareaBorderWidth = 1
-
 const looks = StyleSheet.create({
   fill: {
     width: '100%',
   },
   field: {
     width: '100%',
-    minHeight: textareaMinHeight,
-    borderWidth: textareaBorderWidth,
+    minHeight: 64,
+    borderWidth: 1,
     borderColor: theme.input,
     borderRadius: theme.radiusMedium,
     backgroundColor: theme.transparent,

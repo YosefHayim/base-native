@@ -545,12 +545,7 @@ export function MarketingCareersSections(props: MarketingCareersProps) {
   )
 }
 
-const CARD_GAP = 12
 const DIVIDER_WIDTH = 1
-const FEATURE_MIN_HEIGHT = 160
-const IMAGE_PANEL_SIZE = 96
-const SPLIT_ASIDE_WIDTH = 220
-const SPLIT_LIST_WIDTH = 260
 
 const looks = StyleSheet.create({
   fill: {
@@ -679,12 +674,12 @@ const looks = StyleSheet.create({
     width: '100%',
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: CARD_GAP,
+    gap: 12,
   },
   card: {
     flexGrow: 1,
     flexShrink: 1,
-    minWidth: SPLIT_ASIDE_WIDTH,
+    minWidth: 220,
     gap: theme.captionGap,
     padding: theme.dialogGap,
     borderWidth: DIVIDER_WIDTH,
@@ -751,7 +746,7 @@ const looks = StyleSheet.create({
   },
   feature: {
     width: '100%',
-    minHeight: FEATURE_MIN_HEIGHT,
+    minHeight: 160,
     justifyContent: 'flex-end',
     gap: theme.captionGap,
     padding: theme.dialogPadding,
@@ -784,8 +779,8 @@ const looks = StyleSheet.create({
     gap: theme.actionGap,
   },
   imagePanel: {
-    width: IMAGE_PANEL_SIZE,
-    height: IMAGE_PANEL_SIZE,
+    width: 96,
+    height: 96,
     alignItems: 'center',
     justifyContent: 'center',
     padding: theme.actionGap,
@@ -800,13 +795,13 @@ const looks = StyleSheet.create({
   splitAside: {
     flexGrow: 1,
     flexShrink: 1,
-    minWidth: SPLIT_ASIDE_WIDTH,
+    minWidth: 220,
     gap: theme.dialogGap,
   },
   splitList: {
     flexGrow: 1,
     flexShrink: 1,
-    minWidth: SPLIT_LIST_WIDTH,
+    minWidth: 260,
     gap: theme.actionGap,
   },
   rule: {

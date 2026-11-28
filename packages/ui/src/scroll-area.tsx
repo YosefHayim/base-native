@@ -48,8 +48,6 @@ export function ScrollBar({ orientation = 'vertical', style }: ScrollBarProps) {
   return <View style={[looks.bar, chosenLook, style]} />
 }
 
-const SCROLL_BAR_THICKNESS = 10
-
 const looks = StyleSheet.create({
   row: {
     flexDirection: 'row',
@@ -64,10 +62,10 @@ const looks = StyleSheet.create({
     backgroundColor: theme.border,
   },
   vertical: {
-    width: SCROLL_BAR_THICKNESS,
+    width: 10,
   },
   horizontal: {
-    height: SCROLL_BAR_THICKNESS,
+    height: 10,
   },
 })
 

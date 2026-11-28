@@ -228,13 +228,14 @@ export function InputOTPSeparator({ style }: InputOTPSeparatorProps) {
   return <View accessible={false} style={[looks.separator, style]} />
 }
 
-const caretWidth = 1
-const caretHeight = 16
-const separatorWidth = 16
-const separatorHeight = 1
-const slotBorderWidth = 1
-const successBorderColor = '#16a34a'
+const CARET_WIDTH = 1
+
+const SEPARATOR_HEIGHT = 1
+const SLOT_BORDER_WIDTH = 1
+
 const SLOT_RING_OFFSET = 0
+
+const SUCCESS_BORDER_COLOR = '#16a34a'
 
 const looks = StyleSheet.create({
   field: {
@@ -274,7 +275,7 @@ const looks = StyleSheet.create({
     height: theme.controlHeight,
     alignItems: 'center',
     justifyContent: 'center',
-    borderWidth: slotBorderWidth,
+    borderWidth: SLOT_BORDER_WIDTH,
     borderColor: theme.input,
     borderRadius: theme.radiusMedium,
     backgroundColor: theme.background,
@@ -295,7 +296,7 @@ const looks = StyleSheet.create({
     borderColor: theme.destructive,
   },
   slotSuccess: {
-    borderColor: successBorderColor,
+    borderColor: SUCCESS_BORDER_COLOR,
   },
   character: {
     color: theme.foreground,
@@ -311,13 +312,13 @@ const looks = StyleSheet.create({
     justifyContent: 'center',
   },
   caret: {
-    width: caretWidth,
-    height: caretHeight,
+    width: CARET_WIDTH,
+    height: 16,
     backgroundColor: theme.foreground,
   },
   separator: {
-    width: separatorWidth,
-    height: separatorHeight,
+    width: 16,
+    height: SEPARATOR_HEIGHT,
     backgroundColor: theme.border,
   },
 })

@@ -1,8 +1,6 @@
 import { Icon, type IconName } from './icon'
 import { theme } from './theme'
 
-const MARK_SIZE = 16
-
 interface MarkProps {
   color?: string
   size?: number
@@ -12,7 +10,7 @@ interface MarkShapeProps extends MarkProps {
   name: IconName
 }
 
-function Mark({ color, name, size = MARK_SIZE }: MarkShapeProps) {
+function Mark({ color, name, size = 16 }: MarkShapeProps) {
   return (
     <Icon
       color={color ?? theme.foreground}

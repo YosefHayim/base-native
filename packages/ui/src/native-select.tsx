@@ -287,8 +287,6 @@ export function NativeSelect({
 
 const FIELD_BORDER_WIDTH = 1
 
-const listLayer = 1
-
 const looks = StyleSheet.create({
   anchor: {
     alignSelf: 'flex-start',
@@ -328,7 +326,7 @@ const looks = StyleSheet.create({
     backgroundColor: theme.transparent,
   },
   list: {
-    zIndex: listLayer,
+    zIndex: 1,
     alignSelf: 'flex-start',
     overflow: 'hidden',
     borderWidth: FIELD_BORDER_WIDTH,

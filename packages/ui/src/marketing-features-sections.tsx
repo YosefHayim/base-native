@@ -187,12 +187,12 @@ function FeatureGlyph({ index, tone }: GlyphProps) {
 
   return (
     <View style={plateLook}>
-      <Svg height={GLYPH_SIDE} viewBox={GLYPH_VIEW_BOX} width={GLYPH_SIDE}>
+      <Svg height={GLYPH_SIDE} viewBox={'0 0 24 24'} width={GLYPH_SIDE}>
         <Path
           d={readGlyphPath(index)}
           fill={FILL_NONE}
           stroke={theme.foreground}
-          strokeWidth={GLYPH_STROKE}
+          strokeWidth={1.8}
         />
       </Svg>
     </View>
@@ -1472,5 +1472,3 @@ const FILL_NONE = 'none'
 const DESIGN_SUFFIX = /(\d+)$/
 const DESIGN_NUMBER_WIDTH = 2
 const GLYPH_SIDE = 20
-const GLYPH_STROKE = 1.8
-const GLYPH_VIEW_BOX = '0 0 24 24'

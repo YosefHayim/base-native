@@ -387,9 +387,8 @@ export function TabsContent({
 
   return <Animated.View style={panelLook}>{children}</Animated.View>
 }
-const listInset = 3
-const lineListGap = 4
-const outlineWidth = 1
+
+const OUTLINE_WIDTH = 1
 
 const looks = StyleSheet.create({
   tabsColumn: {
@@ -404,7 +403,7 @@ const looks = StyleSheet.create({
     alignItems: 'center',
     alignSelf: 'flex-start',
     position: 'relative',
-    padding: listInset,
+    padding: 3,
   },
   listRow: {
     flexDirection: 'row',
@@ -419,7 +418,7 @@ const looks = StyleSheet.create({
   },
   listLine: {
     backgroundColor: theme.transparent,
-    gap: lineListGap,
+    gap: 4,
   },
   listOpen: {
     backgroundColor: theme.transparent,
@@ -468,7 +467,7 @@ const looks = StyleSheet.create({
     backgroundColor: theme.transparent,
     borderColor: theme.border,
     borderRadius: theme.radiusMedium,
-    borderWidth: outlineWidth,
+    borderWidth: OUTLINE_WIDTH,
   },
   minimalIndicator: {
     position: 'absolute',

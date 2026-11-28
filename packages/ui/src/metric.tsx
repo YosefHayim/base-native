@@ -142,8 +142,8 @@ function showSparkline(line: MetricLine | null) {
     <View style={looks.lineSlot}>
       <Svg
         accessibilityLabel={line.label}
-        height={sparklineHeight}
-        width={sparklineWidth}
+        height={SPARKLINE_HEIGHT}
+        width={SPARKLINE_WIDTH}
       >
         <Polyline
           fill="none"
@@ -151,7 +151,7 @@ function showSparkline(line: MetricLine | null) {
           stroke={theme.primary}
           strokeLinecap="round"
           strokeLinejoin="round"
-          strokeWidth={sparklineStroke}
+          strokeWidth={SPARKLINE_STROKE}
         />
       </Svg>
     </View>
@@ -194,16 +194,16 @@ export function Metric({
   )
 }
 
-const sparklineWidth = 96
-const sparklineHeight = 40
-const cardBorderWidth = 1
-const cardMaxWidth = 320
-const copyFlex = 1
+const SPARKLINE_WIDTH = 96
+const SPARKLINE_HEIGHT = 40
+const CARD_BORDER_WIDTH = 1
+
+const COPY_FLEX = 1
 
 const looks = StyleSheet.create({
   frame: {
     width: '100%',
-    maxWidth: cardMaxWidth,
+    maxWidth: 320,
   },
   card: {
     alignSelf: 'stretch',
@@ -211,16 +211,16 @@ const looks = StyleSheet.create({
     alignItems: 'center',
     gap: theme.dialogGap,
     width: '100%',
-    maxWidth: cardMaxWidth,
+    maxWidth: 320,
     padding: theme.dialogPadding,
-    borderWidth: cardBorderWidth,
+    borderWidth: CARD_BORDER_WIDTH,
     borderColor: theme.border,
     borderRadius: theme.radiusLarge,
     backgroundColor: theme.card,
   },
   copy: {
-    flexGrow: copyFlex,
-    flexShrink: copyFlex,
+    flexGrow: COPY_FLEX,
+    flexShrink: COPY_FLEX,
     gap: theme.captionGap,
   },
   labelLine: {
@@ -230,7 +230,7 @@ const looks = StyleSheet.create({
     gap: theme.actionGap,
   },
   label: {
-    flexShrink: copyFlex,
+    flexShrink: COPY_FLEX,
     color: theme.mutedForeground,
     fontSize: theme.labelSize,
   },
@@ -279,8 +279,8 @@ const looks = StyleSheet.create({
     fontWeight: '500',
   },
   lineSlot: {
-    width: sparklineWidth,
-    height: sparklineHeight,
+    width: SPARKLINE_WIDTH,
+    height: SPARKLINE_HEIGHT,
     flexShrink: 0,
   },
 })
@@ -289,12 +289,12 @@ function readPointX(index: number, lastIndex: number): number {
   const isSinglePoint = lastIndex == 0
 
   if (isSinglePoint) {
-    return sparklineWidth / 2
+    return SPARKLINE_WIDTH / 2
   }
 
-  const innerWidth = sparklineWidth - sparklineStroke - sparklineStroke
+  const innerWidth = SPARKLINE_WIDTH - SPARKLINE_STROKE - SPARKLINE_STROKE
   const step = innerWidth / lastIndex
-  const x = sparklineStroke + index * step
+  const x = SPARKLINE_STROKE + index * step
 
   return x
 }
@@ -303,14 +303,14 @@ function readPointY(amount: number, lowest: number, span: number): number {
   const isFlat = span == 0
 
   if (isFlat) {
-    return sparklineHeight / 2
+    return SPARKLINE_HEIGHT / 2
   }
 
-  const innerHeight = sparklineHeight - sparklineStroke - sparklineStroke
+  const innerHeight = SPARKLINE_HEIGHT - SPARKLINE_STROKE - SPARKLINE_STROKE
   const rise = amount - lowest
   const portion = rise / span
   const fromBottom = portion * innerHeight
-  const y = sparklineStroke + innerHeight - fromBottom
+  const y = SPARKLINE_STROKE + innerHeight - fromBottom
 
   return y
 }
@@ -343,4 +343,4 @@ function pickChangeLook(trend: MetricTrend): TextStyle {
   }
 }
 
-const sparklineStroke = 2
+const SPARKLINE_STROKE = 2

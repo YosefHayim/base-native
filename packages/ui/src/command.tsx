@@ -380,8 +380,7 @@ export function CommandSeparator({ style }: CommandSeparatorProps) {
 
 const HAIRLINE_WIDTH = 1
 
-const listMaxHeight = 300
-const fieldVerticalPadding = 0
+const FIELD_VERTICAL_PADDING = 0
 
 const looks = StyleSheet.create({
   command: {
@@ -450,12 +449,12 @@ const looks = StyleSheet.create({
   },
   field: {
     flex: 1,
-    paddingVertical: fieldVerticalPadding,
+    paddingVertical: FIELD_VERTICAL_PADDING,
     color: theme.foreground,
     fontSize: theme.labelSize,
   },
   list: {
-    maxHeight: listMaxHeight,
+    maxHeight: 300,
   },
   empty: {
     paddingVertical: theme.dialogGap,

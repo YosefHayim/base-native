@@ -456,8 +456,6 @@ export function NavigationMenuViewport({
   )
 }
 
-const panelBorderWidth = 1
-
 const looks = StyleSheet.create({
   root: {
     alignItems: 'flex-start',
@@ -492,7 +490,7 @@ const looks = StyleSheet.create({
     backgroundColor: theme.background,
     borderColor: theme.border,
     borderRadius: theme.radiusMedium,
-    borderWidth: panelBorderWidth,
+    borderWidth: 1,
     marginTop: theme.actionGap,
   },
   contentColumn: {

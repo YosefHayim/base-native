@@ -415,8 +415,7 @@ export function MessageScrollerButton({
   )
 }
 
-const START_MARK_TURN = '180deg'
-const buttonBorderWidth = 1
+const BUTTON_BORDER_WIDTH = 1
 
 const looks = StyleSheet.create({
   scroller: {
@@ -439,7 +438,7 @@ const looks = StyleSheet.create({
     width: theme.controlHeightSmall,
     height: theme.controlHeightSmall,
     borderRadius: theme.radiusMedium,
-    borderWidth: buttonBorderWidth,
+    borderWidth: BUTTON_BORDER_WIDTH,
     borderColor: theme.border,
     backgroundColor: theme.background,
   },
@@ -458,7 +457,7 @@ const looks = StyleSheet.create({
     alignItems: 'center',
   },
   turned: {
-    transform: [{ rotate: START_MARK_TURN }],
+    transform: [{ rotate: '180deg' }],
   },
 })
 
@@ -551,7 +550,7 @@ function replaceViewportHeight(
 }
 
 function readIsStartVisible(measure: ScrollerMeasure): boolean {
-  const isAtStart = measure.offsetY <= EDGE_SLOP
+  const isAtStart = measure.offsetY <= 8
 
   return isAtStart
 }
@@ -570,7 +569,7 @@ function readIsEndVisible(measure: ScrollerMeasure): boolean {
   }
 
   const seenBottom = measure.offsetY + measure.viewportHeight
-  const endLine = measure.innerHeight - EDGE_SLOP
+  const endLine = measure.innerHeight - 8
   const isAtEnd = seenBottom >= endLine
 
   return isAtEnd
@@ -682,7 +681,6 @@ export function useMessageScrollerVisibility(): MessageScrollerVisibility {
 }
 
 // The last scroll event often stops a few pixels short of the inner height.
-const EDGE_SLOP = 8
 
 const EMPTY_MEASURE: ScrollerMeasure = {
   offsetY: 0,

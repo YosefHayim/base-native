@@ -86,8 +86,6 @@ interface SocialProofPalette {
   title: TextStyle
 }
 
-const LOGO_COLUMNS = 5
-
 export function SocialProofLogoStrip({
   appearance = 'default',
   logos,
@@ -95,7 +93,7 @@ export function SocialProofLogoStrip({
   style,
 }: SocialProofLogoStripProps) {
   const palette = readSocialProofPalette(appearance)
-  const logoRows = groupLogosInRows(logos, LOGO_COLUMNS)
+  const logoRows = groupLogosInRows(logos, 5)
 
   function showWordmark(logo: SocialProofLogo) {
     const wordmarkLook = masked
@@ -212,32 +210,25 @@ export function MarketingSocialProofSections({
   )
 }
 
-const brandSurface = '#312e81'
-const brandSurfaceBorder = '#4338ca'
-const brandCard = '#3730a3'
-const brandCardBorder = '#6366f1'
-const brandForeground = '#eef2ff'
-const brandMuted = '#c7d2fe'
-const brandAccent = '#a5b4fc'
+const BRAND_CARD_BORDER = '#6366f1'
+const BRAND_FOREGROUND = '#eef2ff'
 
-const cardMinWidth = 220
-const dualMinWidth = 240
-const sectionMaxWidth = 960
-const sectionPadding = 40
-const headlineSize = 24
-const headlineLineHeight = 30
-const wideTracking = 0.8
-const maskedLogoOpacity = 0.5
-const bodyLineHeight = 24
-const borderWidth = 1
+const BODY_LINE_HEIGHT = 24
+const BORDER_WIDTH = 1
+
+const BRAND_SURFACE = '#312e81'
+const BRAND_SURFACE_BORDER = '#4338ca'
+const BRAND_CARD = '#3730a3'
+const BRAND_MUTED = '#c7d2fe'
+const BRAND_ACCENT = '#a5b4fc'
 
 const looks = StyleSheet.create({
   section: {
     width: '100%',
-    maxWidth: sectionMaxWidth,
+    maxWidth: 960,
     gap: 28,
-    padding: sectionPadding,
-    borderWidth: borderWidth,
+    padding: 40,
+    borderWidth: BORDER_WIDTH,
     borderRadius: theme.radiusLarge,
   },
   neutralSection: {
@@ -245,8 +236,8 @@ const looks = StyleSheet.create({
     backgroundColor: theme.background,
   },
   brandSection: {
-    borderColor: brandSurfaceBorder,
-    backgroundColor: brandSurface,
+    borderColor: BRAND_SURFACE_BORDER,
+    backgroundColor: BRAND_SURFACE,
   },
   headingCenter: {
     alignSelf: 'center',
@@ -261,34 +252,34 @@ const looks = StyleSheet.create({
   eyebrow: {
     fontSize: theme.labelSize,
     fontWeight: '600',
-    letterSpacing: wideTracking,
+    letterSpacing: 0.8,
   },
   neutralEyebrow: {
     color: theme.mutedForeground,
   },
   brandEyebrow: {
-    color: brandAccent,
+    color: BRAND_ACCENT,
   },
   title: {
-    fontSize: headlineSize,
+    fontSize: 24,
     fontWeight: '600',
-    lineHeight: headlineLineHeight,
+    lineHeight: 30,
   },
   neutralTitle: {
     color: theme.foreground,
   },
   brandTitle: {
-    color: brandForeground,
+    color: BRAND_FOREGROUND,
   },
   supporting: {
     fontSize: theme.bodySize,
-    lineHeight: bodyLineHeight,
+    lineHeight: BODY_LINE_HEIGHT,
   },
   neutralSupporting: {
     color: theme.mutedForeground,
   },
   brandSupporting: {
-    color: brandMuted,
+    color: BRAND_MUTED,
   },
   logoRows: {
     width: '100%',
@@ -306,7 +297,7 @@ const looks = StyleSheet.create({
     justifyContent: 'center',
     paddingHorizontal: theme.buttonPaddingHorizontal,
     paddingVertical: theme.buttonPaddingSmall,
-    borderWidth: borderWidth,
+    borderWidth: BORDER_WIDTH,
     borderRadius: theme.radiusMedium,
   },
   neutralLogo: {
@@ -314,8 +305,8 @@ const looks = StyleSheet.create({
     backgroundColor: theme.card,
   },
   brandLogo: {
-    borderColor: brandCardBorder,
-    backgroundColor: brandCard,
+    borderColor: BRAND_CARD_BORDER,
+    backgroundColor: BRAND_CARD,
   },
   logoMasked: {
     borderColor: theme.transparent,
@@ -329,17 +320,17 @@ const looks = StyleSheet.create({
     color: theme.secondaryForeground,
   },
   brandLogoText: {
-    color: brandForeground,
+    color: BRAND_FOREGROUND,
   },
   logoTextMasked: {
     color: theme.mutedForeground,
-    opacity: maskedLogoOpacity,
+    opacity: 0.5,
   },
   card: {
     flexGrow: 1,
     gap: theme.dialogGap,
     padding: theme.dialogPadding,
-    borderWidth: borderWidth,
+    borderWidth: BORDER_WIDTH,
     borderRadius: theme.radiusLarge,
   },
   neutralCard: {
@@ -347,8 +338,8 @@ const looks = StyleSheet.create({
     backgroundColor: theme.card,
   },
   brandCard: {
-    borderColor: brandCardBorder,
-    backgroundColor: brandCard,
+    borderColor: BRAND_CARD_BORDER,
+    backgroundColor: BRAND_CARD,
   },
   cardLogo: {
     fontSize: theme.labelSize,
@@ -356,13 +347,13 @@ const looks = StyleSheet.create({
   },
   quote: {
     fontSize: theme.bodySize,
-    lineHeight: bodyLineHeight,
+    lineHeight: BODY_LINE_HEIGHT,
   },
   neutralQuote: {
     color: theme.foreground,
   },
   brandQuote: {
-    color: brandForeground,
+    color: BRAND_FOREGROUND,
   },
   attribution: {
     gap: 2,
@@ -375,7 +366,7 @@ const looks = StyleSheet.create({
     color: theme.foreground,
   },
   brandName: {
-    color: brandForeground,
+    color: BRAND_FOREGROUND,
   },
   role: {
     fontSize: theme.labelSize,
@@ -384,7 +375,7 @@ const looks = StyleSheet.create({
     color: theme.mutedForeground,
   },
   brandRole: {
-    color: brandMuted,
+    color: BRAND_MUTED,
   },
   singleCard: {
     alignItems: 'center',
@@ -396,7 +387,7 @@ const looks = StyleSheet.create({
     gap: theme.dialogGap,
   },
   dualCell: {
-    minWidth: dualMinWidth,
+    minWidth: 240,
   },
   cardGrid: {
     flexDirection: 'row',
@@ -404,7 +395,7 @@ const looks = StyleSheet.create({
     gap: theme.dialogGap,
   },
   cardTile: {
-    minWidth: cardMinWidth,
+    minWidth: 220,
   },
   mentions: {
     width: '100%',
@@ -413,13 +404,13 @@ const looks = StyleSheet.create({
   mention: {
     gap: theme.captionGap,
     paddingBottom: theme.dialogGap,
-    borderBottomWidth: borderWidth,
+    borderBottomWidth: BORDER_WIDTH,
   },
   neutralRule: {
     borderBottomColor: theme.border,
   },
   brandRule: {
-    borderBottomColor: brandCardBorder,
+    borderBottomColor: BRAND_CARD_BORDER,
   },
   mentionHead: {
     flexDirection: 'row',

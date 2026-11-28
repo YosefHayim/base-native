@@ -732,14 +732,11 @@ export function MarketingTestimonials({
   )
 }
 
-const borderWidth = 1
-const fineGap = 2
-const glyphSize = 36
-const dotSize = 6
-const tilePixels = 96
-const tallPixels = 220
-const bannerPixels = 72
-const widePixels = 96
+const FINE_GAP = 2
+const GLYPH_SIZE = 36
+const DOT_SIZE = 6
+const TILE_PIXELS = 96
+const TALL_PIXELS = 220
 
 const looks = StyleSheet.create({
   section: {
@@ -815,11 +812,11 @@ const looks = StyleSheet.create({
     backgroundColor: theme.primaryPressed,
   },
   borderPlain: {
-    borderWidth,
+    borderWidth: 1,
     borderColor: theme.border,
   },
   borderBrand: {
-    borderWidth,
+    borderWidth: 1,
     borderColor: theme.primaryForeground,
   },
   feature: {
@@ -850,7 +847,7 @@ const looks = StyleSheet.create({
     textAlign: 'left',
   },
   attribution: {
-    gap: fineGap,
+    gap: FINE_GAP,
   },
   rowCenter: {
     alignItems: 'center',
@@ -859,7 +856,7 @@ const looks = StyleSheet.create({
     alignItems: 'flex-start',
   },
   attributionCopy: {
-    gap: fineGap,
+    gap: FINE_GAP,
   },
   personName: {
     fontSize: theme.labelSize,
@@ -877,14 +874,14 @@ const looks = StyleSheet.create({
     borderRadius: theme.radiusLarge,
   },
   cardOutlined: {
-    borderWidth,
+    borderWidth: 1,
     borderColor: theme.border,
   },
   cardSoft: {
     backgroundColor: theme.secondary,
   },
   cardGlass: {
-    borderWidth,
+    borderWidth: 1,
     borderColor: theme.ring,
     borderRadius: theme.radiusMedium,
   },
@@ -905,23 +902,23 @@ const looks = StyleSheet.create({
   },
   visualWide: {
     width: '100%',
-    height: widePixels,
+    height: 96,
   },
   visualTall: {
     width: '38%',
-    minHeight: tallPixels,
+    minHeight: TALL_PIXELS,
   },
   visualTallAlt: {
     width: '42%',
-    minHeight: tallPixels,
+    minHeight: TALL_PIXELS,
   },
   visualTile: {
-    width: tilePixels,
-    height: tilePixels,
+    width: TILE_PIXELS,
+    height: TILE_PIXELS,
   },
   visualBanner: {
     width: '100%',
-    height: bannerPixels,
+    height: 72,
   },
   visualPlain: {
     backgroundColor: theme.secondary,
@@ -930,9 +927,9 @@ const looks = StyleSheet.create({
     backgroundColor: theme.primaryPressed,
   },
   visualGlyph: {
-    width: glyphSize,
-    height: glyphSize,
-    borderRadius: glyphSize / fineGap,
+    width: GLYPH_SIZE,
+    height: GLYPH_SIZE,
+    borderRadius: GLYPH_SIZE / FINE_GAP,
   },
   visualBase: {
     width: '60%',
@@ -968,7 +965,7 @@ const looks = StyleSheet.create({
   metricStrip: {
     padding: theme.buttonPaddingHorizontal,
     borderRadius: theme.radiusMedium,
-    gap: fineGap,
+    gap: FINE_GAP,
   },
   metricValue: {
     fontSize: theme.titleSize,
@@ -994,15 +991,15 @@ const looks = StyleSheet.create({
     gap: theme.actionGap,
   },
   dot: {
-    width: dotSize,
-    height: dotSize,
-    borderRadius: dotSize / fineGap,
+    width: DOT_SIZE,
+    height: DOT_SIZE,
+    borderRadius: DOT_SIZE / FINE_GAP,
     backgroundColor: theme.border,
   },
   dotCurrent: {
-    width: dotSize * fineGap,
-    height: dotSize,
-    borderRadius: dotSize / fineGap,
+    width: DOT_SIZE * FINE_GAP,
+    height: DOT_SIZE,
+    borderRadius: DOT_SIZE / FINE_GAP,
     backgroundColor: theme.primary,
   },
   split: {
@@ -1034,21 +1031,21 @@ const looks = StyleSheet.create({
   },
   abstractShapeOne: {
     position: 'absolute',
-    top: -glyphSize,
-    end: -glyphSize,
-    width: tilePixels * fineGap,
-    height: tilePixels * fineGap,
-    borderRadius: tilePixels,
+    top: -GLYPH_SIZE,
+    end: -GLYPH_SIZE,
+    width: TILE_PIXELS * FINE_GAP,
+    height: TILE_PIXELS * FINE_GAP,
+    borderRadius: TILE_PIXELS,
     backgroundColor: theme.ring,
     opacity: theme.disabledOpacity,
   },
   abstractShapeTwo: {
     position: 'absolute',
-    bottom: -glyphSize,
-    start: -glyphSize,
-    width: tilePixels,
-    height: tilePixels,
-    borderRadius: tilePixels / fineGap,
+    bottom: -GLYPH_SIZE,
+    start: -GLYPH_SIZE,
+    width: TILE_PIXELS,
+    height: TILE_PIXELS,
+    borderRadius: TILE_PIXELS / FINE_GAP,
     backgroundColor: theme.ring,
   },
   abstractContent: {

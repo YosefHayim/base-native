@@ -139,8 +139,7 @@ export function CardHeader({
   )
 }
 
-const headerBorderWidth = 1
-const headerTextFlex = 1
+const HEADER_TEXT_FLEX = 1
 
 const looks = StyleSheet.create({
   fill: {
@@ -153,7 +152,7 @@ const looks = StyleSheet.create({
     gap: theme.dialogGap,
     width: '100%',
     padding: theme.dialogPadding,
-    borderWidth: headerBorderWidth,
+    borderWidth: 1,
     borderColor: theme.border,
     borderRadius: theme.radiusLarge,
     backgroundColor: theme.card,
@@ -161,13 +160,13 @@ const looks = StyleSheet.create({
   identity: {
     flexDirection: 'row',
     alignItems: 'center',
-    flexGrow: headerTextFlex,
-    flexShrink: headerTextFlex,
+    flexGrow: HEADER_TEXT_FLEX,
+    flexShrink: HEADER_TEXT_FLEX,
     gap: theme.dialogGap,
   },
   copyBlock: {
-    flexGrow: headerTextFlex,
-    flexShrink: headerTextFlex,
+    flexGrow: HEADER_TEXT_FLEX,
+    flexShrink: HEADER_TEXT_FLEX,
     gap: theme.captionGap,
   },
   titleRow: {

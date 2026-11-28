@@ -330,10 +330,6 @@ export function MarketingBanner(banner: MarketingBannerProps) {
 }
 
 const ACTION_BORDER_WIDTH = 1
-const bannerMaxWidth = 680
-const copyMinWidth = 220
-const fieldMinWidth = 200
-const countTileMinWidth = 48
 
 const looks = StyleSheet.create({
   plate: {
@@ -343,7 +339,7 @@ const looks = StyleSheet.create({
     padding: theme.dialogPadding,
   },
   standardPlate: {
-    maxWidth: bannerMaxWidth,
+    maxWidth: 680,
     alignSelf: 'center',
   },
   fullWidthPlate: {
@@ -365,7 +361,7 @@ const looks = StyleSheet.create({
   copy: {
     flexGrow: 1,
     flexShrink: 1,
-    minWidth: copyMinWidth,
+    minWidth: 220,
     gap: theme.captionGap,
   },
   eyebrow: {
@@ -415,7 +411,7 @@ const looks = StyleSheet.create({
   field: {
     flexGrow: 1,
     flexShrink: 1,
-    minWidth: fieldMinWidth,
+    minWidth: 200,
     gap: theme.captionGap,
   },
   fieldCaption: {
@@ -444,7 +440,7 @@ const looks = StyleSheet.create({
     gap: theme.actionGap,
   },
   countTile: {
-    minWidth: countTileMinWidth,
+    minWidth: 48,
     padding: theme.actionGap,
     borderRadius: theme.radiusMedium,
     borderWidth: ACTION_BORDER_WIDTH,

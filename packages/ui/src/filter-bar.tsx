@@ -141,8 +141,7 @@ function FilterBarMenu({ children }: FilterBarSlotProps) {
   return <View style={looks.menu}>{children}</View>
 }
 
-const hairlineWidth = 1
-const menuMinWidth = 240
+const HAIRLINE_WIDTH = 1
 
 const looks = StyleSheet.create({
   root: {
@@ -178,7 +177,7 @@ const looks = StyleSheet.create({
     justifyContent: 'center',
     minHeight: theme.controlHeight,
     paddingHorizontal: theme.fieldPaddingHorizontal,
-    borderWidth: hairlineWidth,
+    borderWidth: HAIRLINE_WIDTH,
     borderColor: theme.border,
     borderRadius: theme.radiusMedium,
     backgroundColor: theme.background,
@@ -196,9 +195,9 @@ const looks = StyleSheet.create({
   menu: {
     alignSelf: 'flex-start',
     gap: theme.actionGap,
-    minWidth: menuMinWidth,
+    minWidth: 240,
     padding: theme.dialogGap,
-    borderWidth: hairlineWidth,
+    borderWidth: HAIRLINE_WIDTH,
     borderColor: theme.border,
     borderRadius: theme.radiusLarge,
     backgroundColor: theme.background,

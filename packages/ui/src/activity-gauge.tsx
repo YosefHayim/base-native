@@ -210,8 +210,8 @@ export function ActivityGauge({
   )
 }
 
-const legendDotRadius = 4
-const legendDotSide = legendDotRadius + legendDotRadius
+const LEGEND_DOT_RADIUS = 4
+const legendDotSide = LEGEND_DOT_RADIUS + LEGEND_DOT_RADIUS
 
 const looks = StyleSheet.create({
   gauge: {
@@ -246,7 +246,7 @@ const looks = StyleSheet.create({
     gap: theme.actionGap,
   },
   dot: {
-    borderRadius: legendDotRadius,
+    borderRadius: LEGEND_DOT_RADIUS,
     height: legendDotSide,
     width: legendDotSide,
   },

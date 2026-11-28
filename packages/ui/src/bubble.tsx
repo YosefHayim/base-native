@@ -148,13 +148,10 @@ export function BubbleReactions({
   )
 }
 
-const bubbleMaxWidth = '80%'
-const outlineBorderWidth = 1
-const reactionAboveMessage = 1
+const OUTLINE_BORDER_WIDTH = 1
+const REACTION_ABOVE_MESSAGE = 1
 
 // The reaction hangs three quarters of its own height past the bubble edge.
-const reactionHangOut = '75%'
-const reactionHangUp = '-75%'
 
 const looks = StyleSheet.create({
   group: {
@@ -169,7 +166,7 @@ const looks = StyleSheet.create({
     minWidth: 0,
   },
   cappedWidth: {
-    maxWidth: bubbleMaxWidth,
+    maxWidth: '80%',
   },
   fullWidth: {
     alignSelf: 'stretch',
@@ -216,7 +213,7 @@ const looks = StyleSheet.create({
   outlinePlate: {
     backgroundColor: theme.background,
     borderColor: theme.border,
-    borderWidth: outlineBorderWidth,
+    borderWidth: OUTLINE_BORDER_WIDTH,
   },
   outlineLabel: {
     color: theme.foreground,
@@ -235,7 +232,7 @@ const looks = StyleSheet.create({
   },
   reactions: {
     position: 'absolute',
-    zIndex: reactionAboveMessage,
+    zIndex: REACTION_ABOVE_MESSAGE,
     flexDirection: 'row',
     flexShrink: 0,
     alignItems: 'center',
@@ -248,11 +245,11 @@ const looks = StyleSheet.create({
   },
   reactionsTop: {
     top: 0,
-    transform: [{ translateY: reactionHangUp }],
+    transform: [{ translateY: '-75%' }],
   },
   reactionsBottom: {
     bottom: 0,
-    transform: [{ translateY: reactionHangOut }],
+    transform: [{ translateY: '75%' }],
   },
   reactionsStart: {
     start: theme.fieldPaddingHorizontal,

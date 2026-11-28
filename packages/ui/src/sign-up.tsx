@@ -565,15 +565,7 @@ export function SignUp({ layout, words, entrance = 'rise' }: SignUpProps) {
 
   return <Entrance preset={entrance}>{readSignUpLayout(signUp)}</Entrance>
 }
-const formMaxWidth = 400
-const mockupPlateWidth = 320
-const mockupPlateHeight = 280
-const imagePlateWidth = 300
-const imagePlateHeight = 440
-const appPlateWidth = 148
-const appPlateHeight = 300
-const sidebarWidth = 168
-const cardBorderWidth = 1
+const FORM_MAX_WIDTH = 400
 
 const looks = StyleSheet.create({
   screen: {
@@ -596,14 +588,14 @@ const looks = StyleSheet.create({
     gap: theme.dialogGap,
   },
   form: {
-    width: formMaxWidth,
+    width: FORM_MAX_WIDTH,
     gap: theme.actionGap,
   },
   card: {
-    width: formMaxWidth,
+    width: FORM_MAX_WIDTH,
     gap: theme.actionGap,
     padding: theme.dialogGap,
-    borderWidth: cardBorderWidth,
+    borderWidth: 1,
     borderColor: theme.border,
     borderRadius: theme.radiusLarge,
     backgroundColor: theme.card,
@@ -618,7 +610,7 @@ const looks = StyleSheet.create({
     gap: theme.dialogGap,
   },
   sidebar: {
-    width: sidebarWidth,
+    width: 168,
     gap: theme.actionGap,
     padding: theme.dialogGap,
     borderRadius: theme.radiusLarge,
@@ -652,7 +644,7 @@ const looks = StyleSheet.create({
     fontSize: theme.labelSize,
   },
   quoteBlock: {
-    width: formMaxWidth,
+    width: FORM_MAX_WIDTH,
     gap: theme.actionGap,
     justifyContent: 'center',
   },
@@ -677,16 +669,16 @@ const looks = StyleSheet.create({
     backgroundColor: theme.secondary,
   },
   mockupPlate: {
-    width: mockupPlateWidth,
-    height: mockupPlateHeight,
+    width: 320,
+    height: 280,
   },
   imagePlate: {
-    width: imagePlateWidth,
-    height: imagePlateHeight,
+    width: 300,
+    height: 440,
   },
   appPlate: {
-    width: appPlateWidth,
-    height: appPlateHeight,
+    width: 148,
+    height: 300,
   },
   plateCaption: {
     color: theme.secondaryForeground,

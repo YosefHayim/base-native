@@ -254,8 +254,8 @@ export function AlertDescription({ children, style }: AlertTextProps) {
 
 const defaultColors = pickAlertColors('default')
 const destructiveColors = pickAlertColors('destructive')
-const alertBorderWidth = 1
-const alertTextFlex = 1
+const ALERT_BORDER_WIDTH = 1
+const ALERT_TEXT_FLEX = 1
 
 const looks = StyleSheet.create({
   plate: {
@@ -263,7 +263,7 @@ const looks = StyleSheet.create({
     gap: theme.captionGap,
     paddingHorizontal: theme.buttonPaddingHorizontal,
     paddingVertical: theme.buttonPaddingSmall,
-    borderWidth: alertBorderWidth,
+    borderWidth: ALERT_BORDER_WIDTH,
     borderRadius: theme.radiusLarge,
   },
   defaultPlate: {
@@ -287,8 +287,8 @@ const looks = StyleSheet.create({
     gap: theme.dialogGap,
   },
   words: {
-    flexGrow: alertTextFlex,
-    flexShrink: alertTextFlex,
+    flexGrow: ALERT_TEXT_FLEX,
+    flexShrink: ALERT_TEXT_FLEX,
     gap: theme.captionGap,
   },
   actions: {

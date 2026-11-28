@@ -466,7 +466,7 @@ const TOAST_BORDER_WIDTH = 1
 const closeSlotWidth =
   theme.controlHeightSmall + theme.captionGap + theme.actionGap
 
-const progressTrackHeight = 8
+const PROGRESS_TRACK_HEIGHT = 8
 
 const looks = StyleSheet.create({
   host: {
@@ -565,14 +565,14 @@ const looks = StyleSheet.create({
     alignSelf: 'stretch',
     flexDirection: 'row',
     width: '100%',
-    height: progressTrackHeight,
+    height: PROGRESS_TRACK_HEIGHT,
     overflow: 'hidden',
     borderRadius: theme.radiusMedium,
     backgroundColor: theme.secondary,
   },
   progressFill: {
     flexBasis: 0,
-    height: progressTrackHeight,
+    height: PROGRESS_TRACK_HEIGHT,
     backgroundColor: theme.primary,
   },
   progressRest: {
@@ -621,13 +621,13 @@ function createEntranceSlide() {
 function playEntrance(opacity: Animated.Value, slide: Animated.Value) {
   const fade = Animated.timing(opacity, {
     toValue: 1,
-    duration: ENTRANCE_MILLISECONDS,
+    duration: 200,
     useNativeDriver: true,
   })
 
   const rise = Animated.timing(slide, {
     toValue: 0,
-    duration: ENTRANCE_MILLISECONDS,
+    duration: 200,
     useNativeDriver: true,
   })
 
@@ -772,8 +772,6 @@ export function toast(call: ToastCall): string {
 
   return publishToast(call)
 }
-
-const ENTRANCE_MILLISECONDS = 200
 
 // toast() runs after mount, so the latest publisher is kept here.
 let boundToast: ((call: ToastCall) => string) | null = null

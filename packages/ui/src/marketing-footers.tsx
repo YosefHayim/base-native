@@ -526,17 +526,16 @@ export function MarketingFooter({
   )
 }
 
+const MARK_RADIUS = 4
+
+const STATUS_DOT = 6
+
 const BRAND_ACCENT = '#c4b5fd'
 const BRAND_INK = '#fafafa'
 const BRAND_LINE = '#3f3f46'
 const BRAND_MUTED = '#a1a1aa'
 const BRAND_PANEL = '#27272a'
 const BRAND_SURFACE = '#18181b'
-const GROUP_BASIS = 140
-const MARK_RADIUS = 4
-const NEWSLETTER_MIN_WIDTH = 160
-const STATUS_DOT = 6
-const TEXT_LINE_HEIGHT = 20
 
 const looks = StyleSheet.create({
   frame: {
@@ -610,12 +609,12 @@ const looks = StyleSheet.create({
   },
   caption: {
     fontSize: theme.labelSize,
-    lineHeight: TEXT_LINE_HEIGHT,
+    lineHeight: 20,
   },
   intro: {
-    maxWidth: NEWSLETTER_MIN_WIDTH * 2,
+    maxWidth: 160 * 2,
     fontSize: theme.labelSize,
-    lineHeight: TEXT_LINE_HEIGHT,
+    lineHeight: 20,
   },
   columns: {
     width: '100%',
@@ -629,7 +628,7 @@ const looks = StyleSheet.create({
   },
   group: {
     flexGrow: 1,
-    flexBasis: GROUP_BASIS,
+    flexBasis: 140,
     gap: theme.captionGap,
   },
   groupTitle: {
@@ -663,7 +662,7 @@ const looks = StyleSheet.create({
   },
   email: {
     flexGrow: 1,
-    minWidth: NEWSLETTER_MIN_WIDTH,
+    minWidth: 160,
     fontSize: theme.labelSize,
   },
   pillRow: {

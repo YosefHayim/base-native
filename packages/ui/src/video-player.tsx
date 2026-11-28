@@ -34,7 +34,7 @@ interface VideoPlayerProps {
 
 function SpeakerMark({ isMuted }: { isMuted: boolean }) {
   return (
-    <Svg height={barIconSide} viewBox="0 0 16 16" width={barIconSide}>
+    <Svg height={BAR_ICON_SIDE} viewBox="0 0 16 16" width={BAR_ICON_SIDE}>
       <Path d="M2 6 H5 L9 3 V13 L5 10 H2 Z" fill={theme.primaryForeground} />
       <MuteSlash isMuted={isMuted} />
     </Svg>
@@ -58,7 +58,7 @@ function MuteSlash({ isMuted }: { isMuted: boolean }) {
 
 function FullscreenMark() {
   return (
-    <Svg height={barIconSide} viewBox="0 0 16 16" width={barIconSide}>
+    <Svg height={BAR_ICON_SIDE} viewBox="0 0 16 16" width={BAR_ICON_SIDE}>
       <Path
         d="M1 6 V1 H6 M10 1 H15 V6 M15 10 V15 H10 M6 15 H1 V10"
         fill="none"
@@ -448,8 +448,6 @@ export function VideoPlayer({
     </Entrance>
   )
 }
-const posterVeilOpacity = 0.35
-const controlVeilOpacity = 0.72
 
 const looks = StyleSheet.create({
   stage: {
@@ -479,7 +477,7 @@ const looks = StyleSheet.create({
     bottom: 0,
     left: 0,
     backgroundColor: theme.foreground,
-    opacity: posterVeilOpacity,
+    opacity: 0.35,
   },
   bar: {
     position: 'absolute',
@@ -498,7 +496,7 @@ const looks = StyleSheet.create({
     bottom: 0,
     left: 0,
     backgroundColor: theme.foreground,
-    opacity: controlVeilOpacity,
+    opacity: 0.72,
   },
   barButton: {
     width: theme.controlHeightSmall,
@@ -758,4 +756,4 @@ function readSteppedSeconds(step: {
   }
 }
 
-const barIconSide = 16
+const BAR_ICON_SIDE = 16

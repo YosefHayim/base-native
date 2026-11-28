@@ -347,27 +347,25 @@ export function ColorPickerSwatches({
   )
 }
 
-const frameBorderWidth = 1
-const fieldHeight = 96
-const pickerWidth = 320
+const FRAME_BORDER_WIDTH = 1
 
 const looks = StyleSheet.create({
   picker: {
     alignSelf: 'flex-start',
     flexDirection: 'column',
-    width: pickerWidth,
+    width: 320,
     gap: theme.dialogGap,
     padding: theme.dialogPadding,
     backgroundColor: theme.background,
     borderColor: theme.border,
     borderRadius: theme.radiusLarge,
-    borderWidth: frameBorderWidth,
+    borderWidth: FRAME_BORDER_WIDTH,
   },
   field: {
     alignSelf: 'stretch',
-    height: fieldHeight,
+    height: 96,
     borderRadius: theme.radiusLarge,
-    borderWidth: frameBorderWidth,
+    borderWidth: FRAME_BORDER_WIDTH,
     borderColor: theme.border,
   },
   sliderBlock: {
@@ -385,7 +383,7 @@ const looks = StyleSheet.create({
     paddingHorizontal: theme.buttonPaddingSmall,
     paddingVertical: theme.captionGap,
     borderRadius: theme.radiusMedium,
-    borderWidth: frameBorderWidth,
+    borderWidth: FRAME_BORDER_WIDTH,
     borderColor: theme.border,
   },
   formatSelected: {
@@ -515,7 +513,7 @@ function pickSwatchFrame(isChosen: boolean): ViewStyle {
   }
 
   return {
-    borderWidth: frameBorderWidth,
+    borderWidth: FRAME_BORDER_WIDTH,
     borderColor: theme.border,
   }
 }

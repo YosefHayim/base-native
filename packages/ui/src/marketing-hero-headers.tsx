@@ -690,7 +690,7 @@ export function MarketingHeroHeader({
 }
 
 const HERO_VIOLET = '#6941c6'
-const HERO_INK = '#101828'
+
 const HERO_MINT = '#a6f4c5'
 const HERO_SAND = '#f9f0ff'
 const HERO_PINK = '#feb2ce'
@@ -698,8 +698,11 @@ const HERO_WHITE = '#ffffff'
 const HERO_SOFT_WHITE = 'rgba(255, 255, 255, 0.72)'
 const HERO_WASH = 'rgba(255, 255, 255, 0.24)'
 const HERO_SHADE = 'rgba(16, 24, 40, 0.20)'
-const HERO_SOFT_INK = '#475467'
+
 const LINE_WIDTH = 1
+
+const HERO_INK = '#101828'
+const HERO_SOFT_INK = '#475467'
 
 const looks = StyleSheet.create({
   root: {

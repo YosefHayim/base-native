@@ -135,7 +135,7 @@ function ImageAdjustment({
 export function ImagePicker({ labels, entrance = 'rise' }: ImagePickerProps) {
   const neutralAdjustments = createNeutralAdjustments()
   const [pictureUri, setPictureUri] = useState(labels.sampleUrl)
-  const [quarterTurn, setQuarterTurn] = useState<QuarterTurn>(uprightDegrees)
+  const [quarterTurn, setQuarterTurn] = useState<QuarterTurn>(UPRIGHT_DEGREES)
   const [fillMode, setFillMode] = useState<ImageFillMode>('fill')
   const [adjustments, setAdjustments] = useState(neutralAdjustments)
 
@@ -204,11 +204,11 @@ export function ImagePicker({ labels, entrance = 'rise' }: ImagePickerProps) {
         <View style={looks.preview}>
           <Image
             accessibilityLabel={labels.photoLabel}
-            height={previewSide}
+            height={PREVIEW_SIDE}
             resizeMode={resizeMode}
             source={picture}
             style={[looks.previewImage, turnLook]}
-            width={previewSide}
+            width={PREVIEW_SIDE}
           />
         </View>
 
@@ -237,8 +237,7 @@ export function ImagePicker({ labels, entrance = 'rise' }: ImagePickerProps) {
   )
 }
 
-const previewSide = 240
-const previewBorderWidth = 1
+const PREVIEW_SIDE = 240
 
 const looks = StyleSheet.create({
   picker: {
@@ -246,18 +245,18 @@ const looks = StyleSheet.create({
     gap: theme.dialogGap,
   },
   preview: {
-    width: previewSide,
-    height: previewSide,
+    width: PREVIEW_SIDE,
+    height: PREVIEW_SIDE,
     alignSelf: 'center',
     overflow: 'hidden',
-    borderWidth: previewBorderWidth,
+    borderWidth: 1,
     borderColor: theme.border,
     borderRadius: theme.radiusLarge,
     backgroundColor: theme.foreground,
   },
   previewImage: {
-    width: previewSide,
-    height: previewSide,
+    width: PREVIEW_SIDE,
+    height: PREVIEW_SIDE,
   },
   turnUpright: {
     transform: [{ rotate: '0deg' }],
@@ -344,16 +343,16 @@ function pickModeVariant(isChosen: boolean): ButtonVariant {
 
 function pickTurnLook(quarterTurn: QuarterTurn): TurnLook {
   switch (quarterTurn) {
-    case uprightDegrees:
+    case UPRIGHT_DEGREES:
       return looks.turnUpright
 
-    case rightAngleDegrees:
+    case RIGHT_ANGLE_DEGREES:
       return looks.turnRight
 
-    case halfTurnDegrees:
+    case HALF_TURN_DEGREES:
       return looks.turnHalf
 
-    case threeQuarterDegrees:
+    case THREE_QUARTER_DEGREES:
       return looks.turnThreeQuarter
   }
 }
@@ -412,29 +411,29 @@ const adjustmentOrder = [
   'shadows',
 ] as const
 
-const uprightDegrees: 0 = 0
-const rightAngleDegrees: 90 = 90
-const halfTurnDegrees: 180 = 180
-const threeQuarterDegrees: 270 = 270
+const UPRIGHT_DEGREES: 0 = 0
+const RIGHT_ANGLE_DEGREES: 90 = 90
+const HALF_TURN_DEGREES: 180 = 180
+const THREE_QUARTER_DEGREES: 270 = 270
 
 type QuarterTurn =
-  | typeof uprightDegrees
-  | typeof rightAngleDegrees
-  | typeof halfTurnDegrees
-  | typeof threeQuarterDegrees
+  | typeof UPRIGHT_DEGREES
+  | typeof RIGHT_ANGLE_DEGREES
+  | typeof HALF_TURN_DEGREES
+  | typeof THREE_QUARTER_DEGREES
 
 export function nextQuarterTurn(degrees: QuarterTurn): QuarterTurn {
   switch (degrees) {
-    case uprightDegrees:
-      return rightAngleDegrees
+    case UPRIGHT_DEGREES:
+      return RIGHT_ANGLE_DEGREES
 
-    case rightAngleDegrees:
-      return halfTurnDegrees
+    case RIGHT_ANGLE_DEGREES:
+      return HALF_TURN_DEGREES
 
-    case halfTurnDegrees:
-      return threeQuarterDegrees
+    case HALF_TURN_DEGREES:
+      return THREE_QUARTER_DEGREES
 
-    case threeQuarterDegrees:
-      return uprightDegrees
+    case THREE_QUARTER_DEGREES:
+      return UPRIGHT_DEGREES
   }
 }

@@ -302,9 +302,9 @@ function showHorizontalGrid(offset: number) {
     <Line
       key={offset}
       stroke={theme.border}
-      strokeWidth={gridStroke}
+      strokeWidth={GRID_STROKE}
       x1={0}
-      x2={plotWidth}
+      x2={PLOT_WIDTH}
       y1={offset}
       y2={offset}
     />
@@ -316,11 +316,11 @@ function showVerticalGrid(offset: number) {
     <Line
       key={offset}
       stroke={theme.border}
-      strokeWidth={gridStroke}
+      strokeWidth={GRID_STROKE}
       x1={offset}
       x2={offset}
       y1={0}
-      y2={plotHeight}
+      y2={PLOT_HEIGHT}
     />
   )
 }
@@ -340,7 +340,7 @@ function showSeriesLine(line: DrawnLine) {
       stroke={line.swatch}
       strokeLinecap="round"
       strokeLinejoin="round"
-      strokeWidth={lineThickness}
+      strokeWidth={LINE_THICKNESS}
     />
   )
 }
@@ -414,7 +414,7 @@ function VerticalAxis({
       <View style={looks.plotRow}>
         <View style={looks.tickColumn}>{ticks.map(showVerticalTick)}</View>
 
-        <Svg height={plotHeight} width={plotWidth}>
+        <Svg height={PLOT_HEIGHT} width={PLOT_WIDTH}>
           {gridOffsets.map(showHorizontalGrid)}
           {children}
         </Svg>
@@ -523,7 +523,7 @@ function SidewaysPlot({ series }: ChartSeriesPlotProps) {
       <View style={looks.plotRow}>
         <View style={looks.sideColumn}>{labels.map(showSideLabel)}</View>
 
-        <Svg height={plotHeight} width={plotWidth}>
+        <Svg height={PLOT_HEIGHT} width={PLOT_WIDTH}>
           {gridOffsets.map(showVerticalGrid)}
           {bars.map(showBar)}
         </Svg>
@@ -603,21 +603,20 @@ export function ChartBars({
 
 const MARK_SIZE = 8
 
-const chartHeight = 200
-const lineThickness = 2
-const tooltipBorderWidth = 1
-const plotWidth = 264
-const plotHeight = 144
-const sideColumnWidth = 48
-const plotPad = 8
-const labelLineHeight = 16
-const chartWidth = sideColumnWidth + plotWidth
+const LINE_THICKNESS = 2
+const TOOLTIP_BORDER_WIDTH = 1
+const PLOT_WIDTH = 264
+const PLOT_HEIGHT = 144
+const SIDE_COLUMN_WIDTH = 48
+const PLOT_PAD = 8
+const LABEL_LINE_HEIGHT = 16
+const chartWidth = SIDE_COLUMN_WIDTH + PLOT_WIDTH
 
 const looks = StyleSheet.create({
   column: {
     flexDirection: 'column',
     width: '100%',
-    height: chartHeight,
+    height: 200,
   },
   tooltip: {
     flexDirection: 'row',
@@ -625,7 +624,7 @@ const looks = StyleSheet.create({
     alignSelf: 'flex-start',
     gap: theme.captionGap,
     padding: theme.captionGap,
-    borderWidth: tooltipBorderWidth,
+    borderWidth: TOOLTIP_BORDER_WIDTH,
     borderColor: theme.border,
     borderRadius: theme.radiusMedium,
     backgroundColor: theme.background,
@@ -636,7 +635,7 @@ const looks = StyleSheet.create({
     backgroundColor: theme.primary,
   },
   line: {
-    width: lineThickness,
+    width: LINE_THICKNESS,
     height: MARK_SIZE,
     backgroundColor: theme.primary,
   },
@@ -671,34 +670,34 @@ const looks = StyleSheet.create({
     alignItems: 'flex-start',
   },
   tickColumn: {
-    height: plotHeight,
-    width: sideColumnWidth,
+    height: PLOT_HEIGHT,
+    width: SIDE_COLUMN_WIDTH,
   },
   tick: {
     position: 'absolute',
     right: theme.captionGap,
     color: theme.mutedForeground,
     fontSize: theme.labelSize,
-    lineHeight: labelLineHeight,
+    lineHeight: LABEL_LINE_HEIGHT,
     textAlign: 'right',
   },
   categoryRow: {
     flexDirection: 'row',
-    height: labelLineHeight,
-    marginLeft: sideColumnWidth,
-    width: plotWidth,
+    height: LABEL_LINE_HEIGHT,
+    marginLeft: SIDE_COLUMN_WIDTH,
+    width: PLOT_WIDTH,
   },
   categoryLabel: {
     color: theme.mutedForeground,
     flex: 1,
     fontSize: theme.labelSize,
-    lineHeight: labelLineHeight,
+    lineHeight: LABEL_LINE_HEIGHT,
     textAlign: 'center',
   },
   sideColumn: {
-    height: plotHeight,
+    height: PLOT_HEIGHT,
     paddingRight: theme.captionGap,
-    width: sideColumnWidth,
+    width: SIDE_COLUMN_WIDTH,
   },
   sideLabelSlot: {
     flex: 1,
@@ -712,14 +711,14 @@ const looks = StyleSheet.create({
   tickRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    marginLeft: sideColumnWidth,
-    paddingHorizontal: plotPad,
-    width: plotWidth,
+    marginLeft: SIDE_COLUMN_WIDTH,
+    paddingHorizontal: PLOT_PAD,
+    width: PLOT_WIDTH,
   },
   spreadTick: {
     color: theme.mutedForeground,
     fontSize: theme.labelSize,
-    lineHeight: labelLineHeight,
+    lineHeight: LABEL_LINE_HEIGHT,
   },
 })
 
@@ -870,14 +869,14 @@ function readAmountY(amount: number, peak: number): number {
   const portion = amount / peak
   const raised = portion * innerHeight
 
-  return plotPad + innerHeight - raised
+  return PLOT_PAD + innerHeight - raised
 }
 
 function readAmountX(amount: number, peak: number): number {
   const portion = amount / peak
   const span = portion * innerWidth
 
-  return plotPad + span
+  return PLOT_PAD + span
 }
 
 function readSlotCenter(
@@ -997,7 +996,7 @@ function placeLineSeries(place: LineSeriesPlace): LineBundle {
   const readings = readPlacedReadings(place.series, place.slotCount)
 
   function placeReading(reading: ChartReading, index: number): PlacedPoint {
-    const x = readSlotCenter(index, place.slotCount, plotWidth)
+    const x = readSlotCenter(index, place.slotCount, PLOT_WIDTH)
     const y = readAmountY(reading.amount, place.peak)
 
     return {
@@ -1050,7 +1049,7 @@ function readBarSpan(slotSpan: number, seriesCount: number): number {
 
 function placeVerticalBars(place: BarPlace): DrawnBar[] {
   const swatch = readSwatch(place.seriesIndex)
-  const slotSpan = plotWidth / place.slotCount
+  const slotSpan = PLOT_WIDTH / place.slotCount
   const barWidth = readBarSpan(slotSpan, place.seriesCount)
   const gapCount = place.seriesCount - 1
   const groupWidth = barWidth * place.seriesCount + theme.captionGap * gapCount
@@ -1081,7 +1080,7 @@ function placeVerticalBars(place: BarPlace): DrawnBar[] {
 
 function placeHorizontalBars(place: BarPlace): DrawnBar[] {
   const swatch = readSwatch(place.seriesIndex)
-  const slotSpan = plotHeight / place.slotCount
+  const slotSpan = PLOT_HEIGHT / place.slotCount
   const barHeight = readBarSpan(slotSpan, place.seriesCount)
   const gapCount = place.seriesCount - 1
   const groupHeight =
@@ -1127,10 +1126,10 @@ function readChartSummary(seriesList: readonly ChartSeries[]): string {
 
   return summaries.join('. ')
 }
-const gridStroke = 1
+const GRID_STROKE = 1
 
-const innerHeight = plotHeight - plotPad - plotPad
-const innerWidth = plotWidth - plotPad - plotPad
-const tickHalf = labelLineHeight / 2
+const innerHeight = PLOT_HEIGHT - PLOT_PAD - PLOT_PAD
+const innerWidth = PLOT_WIDTH - PLOT_PAD - PLOT_PAD
+const tickHalf = LABEL_LINE_HEIGHT / 2
 
 const sharedChart = createContext<ChartConfig | null>(null)

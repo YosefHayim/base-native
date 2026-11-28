@@ -731,11 +731,9 @@ export function MarketingLandingPages({
   )
 }
 
-const bandGap = 24
-const plateMinHeight = 180
-const tallPlateMinHeight = 260
-const featureCardMinWidth = 180
-const footerLinkGap = 16
+const BAND_GAP = 24
+
+const FEATURE_CARD_MIN_WIDTH = 180
 
 const looks = StyleSheet.create({
   screen: {
@@ -747,7 +745,7 @@ const looks = StyleSheet.create({
   heroBand: {
     width: '100%',
     alignItems: 'center',
-    gap: bandGap,
+    gap: BAND_GAP,
     padding: theme.dialogPadding,
     borderRadius: theme.radiusLarge,
     backgroundColor: theme.secondary,
@@ -758,7 +756,7 @@ const looks = StyleSheet.create({
   heroAngled: {
     width: '100%',
     alignItems: 'center',
-    gap: bandGap,
+    gap: BAND_GAP,
     padding: theme.dialogPadding,
     borderTopLeftRadius: 96,
     borderBottomRightRadius: 96,
@@ -813,7 +811,7 @@ const looks = StyleSheet.create({
     flexWrap: 'wrap',
     alignItems: 'center',
     justifyContent: 'space-between',
-    gap: bandGap,
+    gap: BAND_GAP,
   },
   plateRow: {
     width: '100%',
@@ -825,15 +823,15 @@ const looks = StyleSheet.create({
   },
   plate: {
     flexGrow: 1,
-    minWidth: featureCardMinWidth,
-    minHeight: plateMinHeight,
+    minWidth: FEATURE_CARD_MIN_WIDTH,
+    minHeight: 180,
     justifyContent: 'flex-end',
     padding: theme.dialogGap,
     borderRadius: theme.radiusLarge,
     backgroundColor: theme.secondary,
   },
   plateTall: {
-    minHeight: tallPlateMinHeight,
+    minHeight: 260,
   },
   plateBrand: {
     backgroundColor: theme.background,
@@ -847,7 +845,7 @@ const looks = StyleSheet.create({
   },
   quote: {
     flexGrow: 1,
-    minWidth: featureCardMinWidth,
+    minWidth: FEATURE_CARD_MIN_WIDTH,
     gap: theme.actionGap,
     padding: theme.dialogGap,
     borderLeftWidth: 2,
@@ -870,7 +868,7 @@ const looks = StyleSheet.create({
   },
   capture: {
     flexGrow: 1,
-    minWidth: featureCardMinWidth,
+    minWidth: FEATURE_CARD_MIN_WIDTH,
     gap: theme.actionGap,
     padding: theme.dialogGap,
     borderRadius: theme.radiusLarge,
@@ -897,7 +895,7 @@ const looks = StyleSheet.create({
     flexWrap: 'wrap',
     alignItems: 'center',
     justifyContent: 'space-between',
-    gap: bandGap,
+    gap: BAND_GAP,
   },
   logo: {
     color: theme.mutedForeground,
@@ -908,7 +906,7 @@ const looks = StyleSheet.create({
     flexDirection: 'row',
     flexWrap: 'wrap',
     alignItems: 'center',
-    gap: bandGap,
+    gap: BAND_GAP,
   },
   metric: {
     flexGrow: 1,
@@ -938,7 +936,7 @@ const looks = StyleSheet.create({
     flexDirection: 'row',
     flexWrap: 'wrap',
     alignItems: 'flex-start',
-    gap: bandGap,
+    gap: BAND_GAP,
   },
   featureGrid: {
     width: '100%',
@@ -949,7 +947,7 @@ const looks = StyleSheet.create({
   },
   featureCard: {
     flexGrow: 1,
-    minWidth: featureCardMinWidth,
+    minWidth: FEATURE_CARD_MIN_WIDTH,
     gap: theme.actionGap,
   },
   featureTitle: {
@@ -971,7 +969,7 @@ const looks = StyleSheet.create({
     flexDirection: 'row',
     flexWrap: 'wrap',
     alignItems: 'center',
-    gap: bandGap,
+    gap: BAND_GAP,
     paddingVertical: theme.dialogGap,
   },
   alternatingRowReversed: {
@@ -1001,7 +999,7 @@ const looks = StyleSheet.create({
   },
   planCard: {
     flexGrow: 1,
-    minWidth: featureCardMinWidth,
+    minWidth: FEATURE_CARD_MIN_WIDTH,
     gap: theme.actionGap,
   },
   planName: {
@@ -1041,7 +1039,7 @@ const looks = StyleSheet.create({
     flexDirection: 'row',
     flexWrap: 'wrap',
     justifyContent: 'center',
-    gap: footerLinkGap,
+    gap: 16,
   },
   footerLink: {
     color: theme.mutedForeground,

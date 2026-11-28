@@ -4,7 +4,7 @@ import { theme } from './theme'
 
 export function BrandMark() {
   return (
-    <Svg fill="none" height={MARK_SIZE} viewBox="0 0 16 16" width={MARK_SIZE}>
+    <Svg fill="none" height={16} viewBox="0 0 16 16" width={16}>
       <Rect
         fill={theme.foreground}
         height="14"
@@ -24,5 +24,3 @@ export function BrandMark() {
     </Svg>
   )
 }
-
-const MARK_SIZE = 16

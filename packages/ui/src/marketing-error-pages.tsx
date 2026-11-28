@@ -685,16 +685,15 @@ export function MarketingErrorPages({
   )
 }
 
-const codeFontSize = 64
-const lineWidth = 1
-const screenMinHeight = 420
+const CODE_FONT_SIZE = 64
+const LINE_WIDTH = 1
 
 const looks = StyleSheet.create({
   screen: {
     alignSelf: 'center',
     width: '100%',
-    minHeight: screenMinHeight,
-    borderWidth: lineWidth,
+    minHeight: 420,
+    borderWidth: LINE_WIDTH,
     borderColor: theme.border,
     borderRadius: theme.radiusLarge,
     backgroundColor: theme.background,
@@ -727,7 +726,7 @@ const looks = StyleSheet.create({
     gap: theme.actionGap,
     paddingHorizontal: theme.dialogPadding,
     paddingVertical: theme.actionGap,
-    borderTopWidth: lineWidth,
+    borderTopWidth: LINE_WIDTH,
     borderTopColor: theme.border,
   },
   footerNote: {
@@ -759,9 +758,9 @@ const looks = StyleSheet.create({
   },
   code: {
     color: theme.foreground,
-    fontSize: codeFontSize,
+    fontSize: CODE_FONT_SIZE,
     fontWeight: '700',
-    lineHeight: codeFontSize,
+    lineHeight: CODE_FONT_SIZE,
     textAlign: 'center',
   },
   codeLeft: {
@@ -784,7 +783,7 @@ const looks = StyleSheet.create({
   },
   codePlateText: {
     color: theme.background,
-    fontSize: codeFontSize,
+    fontSize: CODE_FONT_SIZE,
     fontWeight: '700',
   },
   title: {
@@ -820,7 +819,7 @@ const looks = StyleSheet.create({
     maxWidth: 520,
     gap: theme.dialogGap,
     padding: theme.dialogPadding,
-    borderWidth: lineWidth,
+    borderWidth: LINE_WIDTH,
     borderColor: theme.border,
     borderRadius: theme.radiusLarge,
     backgroundColor: theme.card,
@@ -850,7 +849,7 @@ const looks = StyleSheet.create({
     justifyContent: 'space-between',
     gap: theme.actionGap,
     paddingVertical: theme.captionGap,
-    borderBottomWidth: lineWidth,
+    borderBottomWidth: LINE_WIDTH,
     borderBottomColor: theme.border,
   },
   pairLabel: {

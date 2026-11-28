@@ -241,17 +241,12 @@ export function LogIn(screen: LogInProps): ReactElement {
   }
 }
 
-const cardBorderWidth = 1
-const formColumnWidth = 360
-const pageWidth = 720
-const plateMinHeight = 280
-const splitBasis = 0
-const splitShare = 1
+const SPLIT_SHARE = 1
 
 const looks = StyleSheet.create({
   frame: {
     alignSelf: 'stretch',
-    width: pageWidth,
+    width: 720,
     maxWidth: '100%',
   },
   formWell: {
@@ -259,7 +254,7 @@ const looks = StyleSheet.create({
     padding: theme.dialogPadding,
   },
   columnLimit: {
-    width: formColumnWidth,
+    width: 360,
     maxWidth: '100%',
     gap: theme.dialogGap,
   },
@@ -285,11 +280,11 @@ const looks = StyleSheet.create({
     textAlign: 'center',
   },
   card: {
-    width: formColumnWidth,
+    width: 360,
     maxWidth: '100%',
     gap: theme.dialogGap,
     padding: theme.dialogPadding,
-    borderWidth: cardBorderWidth,
+    borderWidth: 1,
     borderColor: theme.border,
     borderRadius: theme.radiusLarge,
     backgroundColor: theme.card,
@@ -299,21 +294,21 @@ const looks = StyleSheet.create({
     alignItems: 'stretch',
   },
   splitForm: {
-    flexGrow: splitShare,
-    flexShrink: splitShare,
-    flexBasis: splitBasis,
+    flexGrow: SPLIT_SHARE,
+    flexShrink: SPLIT_SHARE,
+    flexBasis: 0,
     justifyContent: 'center',
     gap: theme.dialogGap,
     padding: theme.dialogPadding,
   },
   plate: {
-    flexGrow: splitShare,
-    flexShrink: splitShare,
-    flexBasis: splitBasis,
+    flexGrow: SPLIT_SHARE,
+    flexShrink: SPLIT_SHARE,
+    flexBasis: 0,
     alignItems: 'center',
     justifyContent: 'center',
     gap: theme.dialogGap,
-    minHeight: plateMinHeight,
+    minHeight: 280,
     padding: theme.dialogPadding,
     backgroundColor: theme.secondary,
   },

@@ -336,11 +336,8 @@ export function AlertDialogCancel({
 }
 
 const HAIRLINE_BORDER_WIDTH = 1
-const MEDIA_SIDE = 64
-const smallContentMaxWidth = 320
-const horizontalPlateWidth = 160
-const sideFill = 1
-const tightEdge = 0
+
+const SIDE_FILL = 1
 
 const looks = StyleSheet.create({
   stage: {
@@ -369,21 +366,21 @@ const looks = StyleSheet.create({
     maxWidth: theme.dialogMaxWidth,
   },
   contentSmall: {
-    maxWidth: smallContentMaxWidth,
+    maxWidth: 320,
   },
   contentHorizontal: {
     flexDirection: 'row',
     alignItems: 'stretch',
-    gap: tightEdge,
-    padding: tightEdge,
+    gap: 0,
+    padding: 0,
     overflow: 'hidden',
   },
   plate: {
-    width: horizontalPlateWidth,
+    width: 160,
     backgroundColor: theme.secondary,
   },
   side: {
-    flex: sideFill,
+    flex: SIDE_FILL,
     gap: theme.dialogGap,
     padding: theme.dialogPadding,
   },
@@ -410,8 +407,8 @@ const looks = StyleSheet.create({
     alignItems: 'center',
     alignSelf: 'center',
     justifyContent: 'center',
-    width: MEDIA_SIDE,
-    height: MEDIA_SIDE,
+    width: 64,
+    height: 64,
     borderRadius: theme.radiusMedium,
     backgroundColor: theme.secondary,
   },

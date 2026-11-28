@@ -415,23 +415,20 @@ export function CodeBlockFooter({ children, style }: CodeBlockFooterProps) {
 }
 
 // A View does not pass the code size down to its text.
-const CODE_DIRECTION = 'ltr'
-const CODE_FONT_FAMILY = 'monospace'
 
 // Lets a wrapped line shrink to the pane instead of forcing the row wider.
-const codeSlotMinWidth = 0
+const CODE_SLOT_MIN_WIDTH = 0
 
 // numberOfLines caps the line at the pane on web. A wide cap lets it scroll.
-const nowrapWidthCap = 100000
 
-const codeBorderWidth = 1
+const CODE_BORDER_WIDTH = 1
 
 const looks = StyleSheet.create({
   block: {
     flexDirection: 'column',
     width: '100%',
     overflow: 'hidden',
-    borderWidth: codeBorderWidth,
+    borderWidth: CODE_BORDER_WIDTH,
     borderRadius: theme.radiusMedium,
     backgroundColor: theme.background,
   },
@@ -447,7 +444,7 @@ const looks = StyleSheet.create({
     gap: theme.actionGap,
     paddingHorizontal: theme.fieldPaddingHorizontal,
     paddingVertical: theme.captionGap,
-    borderBottomWidth: codeBorderWidth,
+    borderBottomWidth: CODE_BORDER_WIDTH,
     borderBottomColor: theme.border,
   },
   title: {
@@ -498,7 +495,7 @@ const looks = StyleSheet.create({
     gap: theme.actionGap,
     paddingHorizontal: theme.fieldPaddingHorizontal,
     paddingVertical: theme.captionGap,
-    borderTopWidth: codeBorderWidth,
+    borderTopWidth: CODE_BORDER_WIDTH,
     borderTopColor: theme.border,
   },
   numberedLine: {
@@ -513,9 +510,9 @@ const looks = StyleSheet.create({
     flexShrink: 0,
     minWidth: theme.controlHeightSmall,
     color: theme.mutedForeground,
-    fontFamily: CODE_FONT_FAMILY,
+    fontFamily: 'monospace',
     textAlign: 'right',
-    writingDirection: CODE_DIRECTION,
+    writingDirection: 'ltr',
   },
   codeSlot: {
     flexDirection: 'column',
@@ -523,7 +520,7 @@ const looks = StyleSheet.create({
   codeSlotWrap: {
     flexGrow: 1,
     flexShrink: 1,
-    minWidth: codeSlotMinWidth,
+    minWidth: CODE_SLOT_MIN_WIDTH,
   },
   line: {
     alignItems: 'flex-start',
@@ -548,9 +545,9 @@ const looks = StyleSheet.create({
   },
   codeFace: {
     color: theme.foreground,
-    fontFamily: CODE_FONT_FAMILY,
+    fontFamily: 'monospace',
     textAlign: 'left',
-    writingDirection: CODE_DIRECTION,
+    writingDirection: 'ltr',
   },
   codeSize: {
     fontSize: theme.bodySize,
@@ -568,7 +565,7 @@ const looks = StyleSheet.create({
     color: theme.destructiveForeground,
   },
   nowrapFace: {
-    maxWidth: nowrapWidthCap,
+    maxWidth: 100000,
   },
 })
 

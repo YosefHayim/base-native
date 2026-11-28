@@ -695,13 +695,11 @@ export function DropdownMenuSubContent({
   )
 }
 
-const INSET_PADDING_START = 32
 const MENU_SIDE_OFFSET = 4
 const RADIO_MARK_SIZE = theme.switchThumb / 2
 
-const menuMinWidth = 128
-const menuBorderWidth = 1
-const separatorThickness = 1
+const MENU_BORDER_WIDTH = 1
+const SEPARATOR_THICKNESS = 1
 const radioMarkRadius = RADIO_MARK_SIZE / 2
 
 const looks = StyleSheet.create({
@@ -723,10 +721,10 @@ const looks = StyleSheet.create({
   },
   card: {
     flexDirection: 'column',
-    minWidth: menuMinWidth,
+    minWidth: 128,
     backgroundColor: theme.background,
     borderColor: theme.border,
-    borderWidth: menuBorderWidth,
+    borderWidth: MENU_BORDER_WIDTH,
     borderRadius: theme.radiusMedium,
     padding: theme.captionGap,
   },
@@ -734,7 +732,7 @@ const looks = StyleSheet.create({
     marginTop: MENU_SIDE_OFFSET,
   },
   separator: {
-    height: separatorThickness,
+    height: SEPARATOR_THICKNESS,
     width: '100%',
     backgroundColor: theme.border,
   },
@@ -760,7 +758,7 @@ const looks = StyleSheet.create({
     opacity: theme.disabledOpacity,
   },
   inset: {
-    paddingStart: INSET_PADDING_START,
+    paddingStart: 32,
   },
   toneDefault: {
     color: theme.foreground,
@@ -780,7 +778,7 @@ const looks = StyleSheet.create({
     paddingVertical: theme.captionGap,
   },
   labelInset: {
-    paddingStart: INSET_PADDING_START,
+    paddingStart: 32,
   },
   endNote: {
     marginStart: 'auto',
@@ -995,7 +993,7 @@ function createAnchorLook(anchor: MenuAnchor, sideOffset: number): ViewStyle {
     position: 'absolute',
     top: cardTop,
     left: anchor.pageX,
-    zIndex: menuCardLayer,
+    zIndex: MENU_CARD_LAYER,
     alignSelf: 'flex-start',
   }
 }
@@ -1007,7 +1005,7 @@ function claimMenuCard() {
 export function DropdownMenuPortal({ children }: DropdownMenuPortalProps) {
   return children
 }
-const menuCardLayer = 1
+const MENU_CARD_LAYER = 1
 
 // A missing parent is a bug, so the parts throw instead of guessing a flag.
 const sharedMenuOpen = createContext<MenuOpen | null>(null)

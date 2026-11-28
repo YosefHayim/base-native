@@ -21,7 +21,7 @@ export function Skeleton({
   entrance = 'rise',
 }: SkeletonProps) {
   function createOpacity() {
-    return new Animated.Value(PULSE_FULL_OPACITY)
+    return new Animated.Value(1)
   }
 
   const [opacity] = useState(createOpacity)
@@ -32,13 +32,13 @@ export function Skeleton({
 
       const dimStep = Animated.timing(opacity, {
         toValue: pulseDimOpacity,
-        duration: PULSE_HALF_MILLISECONDS,
+        duration: 1000,
         useNativeDriver: true,
       })
 
       const brightenStep = Animated.timing(opacity, {
-        toValue: PULSE_FULL_OPACITY,
-        duration: PULSE_HALF_MILLISECONDS,
+        toValue: 1,
+        duration: 1000,
         useNativeDriver: true,
       })
 
@@ -73,6 +73,3 @@ const looks = StyleSheet.create({
     borderRadius: theme.radiusMedium,
   },
 })
-
-const PULSE_HALF_MILLISECONDS = 1000
-const PULSE_FULL_OPACITY = 1

@@ -23,8 +23,6 @@ import { CloseMark } from './marks'
 import { theme } from './theme'
 import { useControlledOpen } from './use-controlled-open'
 
-const SHEET_FADE_MILLISECONDS = 200
-
 interface SheetOpen {
   isOpen: boolean
   changeOpen: (nextOpen: boolean) => void
@@ -250,7 +248,7 @@ export function SheetContent({
       if (isOpening) {
         Animated.timing(fade, {
           toValue: 1,
-          duration: SHEET_FADE_MILLISECONDS,
+          duration: 200,
           useNativeDriver: true,
         }).start()
         return
@@ -264,7 +262,7 @@ export function SheetContent({
 
       Animated.timing(fade, {
         toValue: 0,
-        duration: SHEET_FADE_MILLISECONDS,
+        duration: 200,
         useNativeDriver: true,
       }).start(finishClose)
     },
@@ -318,11 +316,6 @@ export function SheetDescription({ children, style }: SheetDescriptionProps) {
 }
 
 const SHEET_SIDE_WIDTH = '75%' as const
-const SHEET_SIDE_MAX_WIDTH = 384
-const sheetNarrowWidth = '60%'
-const sheetNarrowMaxWidth = 280
-
-const sheetCardLayer = 1
 
 const looks = StyleSheet.create({
   frame: {
@@ -333,7 +326,7 @@ const looks = StyleSheet.create({
     backgroundColor: theme.scrim,
   },
   card: {
-    zIndex: sheetCardLayer,
+    zIndex: 1,
     backgroundColor: theme.background,
     padding: theme.dialogPadding,
     gap: theme.dialogGap,
@@ -350,7 +343,7 @@ const looks = StyleSheet.create({
     bottom: 0,
     end: 0,
     width: SHEET_SIDE_WIDTH,
-    maxWidth: SHEET_SIDE_MAX_WIDTH,
+    maxWidth: 384,
   },
   cardBottom: {
     position: 'absolute',
@@ -364,11 +357,11 @@ const looks = StyleSheet.create({
     bottom: 0,
     start: 0,
     width: SHEET_SIDE_WIDTH,
-    maxWidth: SHEET_SIDE_MAX_WIDTH,
+    maxWidth: 384,
   },
   narrowSide: {
-    width: sheetNarrowWidth,
-    maxWidth: sheetNarrowMaxWidth,
+    width: '60%',
+    maxWidth: 280,
   },
   closePress: {
     alignItems: 'center',

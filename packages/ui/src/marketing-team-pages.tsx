@@ -535,12 +535,9 @@ export function MarketingTeamScreen({ copy, page }: MarketingTeamScreenProps) {
   )
 }
 
-const pageMaxWidth = 880
-const heroVerticalPadding = 48
-const portraitMinHeight = 140
-const portraitLargeMinHeight = 220
-const collageTileMinHeight = 260
-const sectionVerticalPadding = 32
+const PAGE_MAX_WIDTH = 880
+
+const SECTION_VERTICAL_PADDING = 32
 
 const looks = StyleSheet.create({
   screen: {
@@ -580,20 +577,20 @@ const looks = StyleSheet.create({
   hero: {
     width: '100%',
     paddingHorizontal: theme.dialogPadding,
-    paddingVertical: heroVerticalPadding,
+    paddingVertical: 48,
   },
   heroBrand: {
     backgroundColor: theme.secondary,
   },
   heroInner: {
     width: '100%',
-    maxWidth: pageMaxWidth,
+    maxWidth: PAGE_MAX_WIDTH,
     alignSelf: 'center',
     gap: theme.dialogGap,
   },
   heroInnerCenter: {
     width: '100%',
-    maxWidth: pageMaxWidth,
+    maxWidth: PAGE_MAX_WIDTH,
     alignSelf: 'center',
     alignItems: 'center',
     gap: theme.dialogGap,
@@ -641,11 +638,11 @@ const looks = StyleSheet.create({
   },
   content: {
     width: '100%',
-    maxWidth: pageMaxWidth,
+    maxWidth: PAGE_MAX_WIDTH,
     alignSelf: 'center',
-    gap: sectionVerticalPadding,
+    gap: SECTION_VERTICAL_PADDING,
     paddingHorizontal: theme.dialogPadding,
-    paddingVertical: sectionVerticalPadding,
+    paddingVertical: SECTION_VERTICAL_PADDING,
   },
   intro: {
     width: '100%',
@@ -739,14 +736,14 @@ const looks = StyleSheet.create({
   },
   portraitPlate: {
     width: '100%',
-    minHeight: portraitMinHeight,
+    minHeight: 140,
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: theme.radiusMedium,
     backgroundColor: theme.secondary,
   },
   portraitLarge: {
-    minHeight: portraitLargeMinHeight,
+    minHeight: 220,
   },
   portraitGlass: {
     borderWidth: 1,
@@ -802,7 +799,7 @@ const looks = StyleSheet.create({
     flexGrow: 1,
     flexBasis: 160,
     gap: theme.switchInset,
-    minHeight: collageTileMinHeight,
+    minHeight: 260,
   },
   collageTileWide: {
     flexBasis: 260,
@@ -1009,7 +1006,7 @@ const looks = StyleSheet.create({
   cta: {
     width: '100%',
     paddingHorizontal: theme.dialogPadding,
-    paddingVertical: sectionVerticalPadding,
+    paddingVertical: SECTION_VERTICAL_PADDING,
     borderWidth: 1,
     borderColor: theme.border,
     borderRadius: theme.radiusLarge,

@@ -320,7 +320,7 @@ export function QuestionnaireItem({ children, style }: QuestionnaireItemProps) {
 
       if (isStepHidden) {
         opacity.setValue(0)
-        slide.setValue(STEP_SLIDE_DISTANCE)
+        slide.setValue(8)
         return
       }
 
@@ -861,7 +861,7 @@ function createHiddenOpacity() {
 }
 
 function createStepSlide() {
-  return new Animated.Value(STEP_SLIDE_DISTANCE)
+  return new Animated.Value(8)
 }
 
 function canUseNativeDriver(): boolean {
@@ -1034,7 +1034,6 @@ function useStepIndex(): number {
 }
 
 const ENTRANCE_MILLISECONDS = 200
-const STEP_SLIDE_DISTANCE = 8
 
 const QuestionnaireShareSlot = createContext<QuestionnaireShare | null>(null)
 const QuestionnaireStepSlot = createContext<number | null>(null)

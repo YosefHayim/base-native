@@ -279,20 +279,16 @@ export function InlineCta(cta: InlineCtaProps) {
 const ROW_DIRECTION = 'row' as const
 const CENTER_ALIGN = 'center' as const
 const STRONG_WEIGHT = '600' as const
-const inlineCtaMaxWidth = 640
-const cardBorderWidth = 1
-const copyFlex = 1
-const imagePanelWidth = 120
-const imagePanelHeight = 88
-const cardChipWidth = 36
-const cardChipHeight = 24
+
+const CARD_BORDER_WIDTH = 1
+const COPY_FLEX = 1
 
 const looks = StyleSheet.create({
   card: {
     width: '100%',
-    maxWidth: inlineCtaMaxWidth,
+    maxWidth: 640,
     padding: theme.dialogPadding,
-    borderWidth: cardBorderWidth,
+    borderWidth: CARD_BORDER_WIDTH,
     borderColor: theme.border,
     borderRadius: theme.radiusLarge,
     backgroundColor: theme.card,
@@ -308,8 +304,8 @@ const looks = StyleSheet.create({
     gap: theme.dialogGap,
   },
   copy: {
-    flexGrow: copyFlex,
-    flexShrink: copyFlex,
+    flexGrow: COPY_FLEX,
+    flexShrink: COPY_FLEX,
     gap: theme.captionGap,
   },
   title: {
@@ -327,8 +323,8 @@ const looks = StyleSheet.create({
     gap: theme.actionGap,
   },
   imagePanel: {
-    width: imagePanelWidth,
-    height: imagePanelHeight,
+    width: 120,
+    height: 88,
     alignItems: CENTER_ALIGN,
     justifyContent: CENTER_ALIGN,
     borderRadius: theme.radiusMedium,
@@ -346,8 +342,8 @@ const looks = StyleSheet.create({
     gap: theme.actionGap,
   },
   grow: {
-    flexGrow: copyFlex,
-    flexShrink: copyFlex,
+    flexGrow: COPY_FLEX,
+    flexShrink: COPY_FLEX,
   },
   confirmation: {
     color: theme.foreground,
@@ -359,13 +355,13 @@ const looks = StyleSheet.create({
     alignItems: CENTER_ALIGN,
     gap: theme.dialogGap,
     padding: theme.dialogGap,
-    borderWidth: cardBorderWidth,
+    borderWidth: CARD_BORDER_WIDTH,
     borderColor: theme.border,
     borderRadius: theme.radiusMedium,
   },
   planName: {
-    flexGrow: copyFlex,
-    flexShrink: copyFlex,
+    flexGrow: COPY_FLEX,
+    flexShrink: COPY_FLEX,
     color: theme.foreground,
     fontSize: theme.bodySize,
     fontWeight: STRONG_WEIGHT,
@@ -379,16 +375,16 @@ const looks = StyleSheet.create({
     alignSelf: 'flex-start',
   },
   cardChip: {
-    width: cardChipWidth,
-    height: cardChipHeight,
-    borderWidth: cardBorderWidth,
+    width: 36,
+    height: 24,
+    borderWidth: CARD_BORDER_WIDTH,
     borderColor: theme.border,
     borderRadius: theme.radiusMedium,
     backgroundColor: theme.secondary,
   },
   cardLine: {
-    flexGrow: copyFlex,
-    flexShrink: copyFlex,
+    flexGrow: COPY_FLEX,
+    flexShrink: COPY_FLEX,
     color: theme.foreground,
     fontSize: theme.labelSize,
   },
@@ -401,8 +397,8 @@ const looks = StyleSheet.create({
     backgroundColor: theme.secondary,
   },
   fileName: {
-    flexGrow: copyFlex,
-    flexShrink: copyFlex,
+    flexGrow: COPY_FLEX,
+    flexShrink: COPY_FLEX,
     color: theme.foreground,
     fontSize: theme.labelSize,
   },

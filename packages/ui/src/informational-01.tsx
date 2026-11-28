@@ -385,14 +385,11 @@ export function InformationalScreen({
   )
 }
 
-const narrowMaxWidth = 360
-const screenMinHeight = 560
-
 const looks = StyleSheet.create({
   screen: {
     alignSelf: 'stretch',
     width: '100%',
-    minHeight: screenMinHeight,
+    minHeight: 560,
   },
   inset: {
     flex: 1,
@@ -401,7 +398,7 @@ const looks = StyleSheet.create({
   },
   mainNarrow: {
     width: '100%',
-    maxWidth: narrowMaxWidth,
+    maxWidth: 360,
   },
   mainWide: {
     alignSelf: 'stretch',

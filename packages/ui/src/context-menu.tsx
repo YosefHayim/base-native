@@ -647,11 +647,9 @@ export function ContextMenuRadioGroup({
   )
 }
 
-const menuMinWidth = 128
-const insetStartPadding = 32
-const menuBorderWidth = 1
-const separatorThickness = 1
-const menuCardLayer = 1
+const MENU_BORDER_WIDTH = 1
+const SEPARATOR_THICKNESS = 1
+const MENU_CARD_LAYER = 1
 const radioDotSize = theme.switchThumb / 2
 const radioDotRadius = radioDotSize / 2
 
@@ -664,16 +662,16 @@ const looks = StyleSheet.create({
     backgroundColor: theme.transparent,
   },
   card: {
-    minWidth: menuMinWidth,
+    minWidth: 128,
     backgroundColor: theme.background,
-    borderWidth: menuBorderWidth,
+    borderWidth: MENU_BORDER_WIDTH,
     borderColor: theme.border,
     borderRadius: theme.radiusMedium,
     padding: theme.captionGap,
   },
   cardAnchor: {
     position: 'absolute',
-    zIndex: menuCardLayer,
+    zIndex: MENU_CARD_LAYER,
   },
   subCard: {
     marginTop: theme.captionGap,
@@ -697,7 +695,7 @@ const looks = StyleSheet.create({
     opacity: theme.disabledOpacity,
   },
   inset: {
-    paddingStart: insetStartPadding,
+    paddingStart: 32,
   },
   label: {
     color: theme.foreground,
@@ -737,15 +735,15 @@ const looks = StyleSheet.create({
     marginStart: 'auto',
   },
   separator: {
-    height: separatorThickness,
+    height: SEPARATOR_THICKNESS,
     backgroundColor: theme.border,
   },
 })
 
 function createRestingPressPoint(): PressPoint {
   return {
-    pageX: RESTING_EDGE,
-    pageY: RESTING_EDGE,
+    pageX: 0,
+    pageY: 0,
   }
 }
 
@@ -937,7 +935,6 @@ function useMenuRadio(): MenuRadioSelection {
 export function ContextMenuPortal({ children }: ContextMenuPortalProps) {
   return children
 }
-const RESTING_EDGE = 0
 
 // A missing parent is a bug, so the parts throw instead of guessing a flag.
 const sharedMenuOpen = createContext<MenuOpen | null>(null)

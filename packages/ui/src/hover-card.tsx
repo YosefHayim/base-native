@@ -124,8 +124,8 @@ export function HoverCard({
   open,
   defaultOpen = false,
   onOpenChange,
-  openDelay = openDelayMilliseconds,
-  closeDelay = closeDelayMilliseconds,
+  openDelay = 700,
+  closeDelay = 300,
   children,
   style,
   entrance = 'rise',
@@ -370,7 +370,7 @@ export function HoverCardContent({
   children,
   align = 'center',
   side = 'bottom',
-  sideOffset = sideOffsetGap,
+  sideOffset = 4,
   style,
 }: HoverCardContentProps) {
   const hoverCardShared = useHoverCardShared()
@@ -428,11 +428,6 @@ export function HoverCardContent({
   )
 }
 
-const CARD_WIDTH = 256
-
-const cardBorderWidth = 1
-const cardLayer = 50
-
 const looks = StyleSheet.create({
   // The shift is from this box. Web needs a positioned parent for that.
   root: {
@@ -440,15 +435,15 @@ const looks = StyleSheet.create({
     alignSelf: 'flex-start',
     overflow: 'visible',
     position: 'relative',
-    zIndex: cardLayer,
+    zIndex: 50,
   },
   trigger: {
     alignSelf: 'flex-start',
   },
   card: {
-    width: CARD_WIDTH,
+    width: 256,
     padding: theme.dialogPadding,
-    borderWidth: cardBorderWidth,
+    borderWidth: 1,
     borderColor: theme.border,
     borderRadius: theme.radiusMedium,
     backgroundColor: theme.background,
@@ -468,13 +463,13 @@ function createEntranceSlide() {
 function playEntrance(opacity: Animated.Value, slide: Animated.Value) {
   const fade = Animated.timing(opacity, {
     toValue: 1,
-    duration: ENTRANCE_MILLISECONDS,
+    duration: 200,
     useNativeDriver: true,
   })
 
   const rise = Animated.timing(slide, {
     toValue: 0,
-    duration: ENTRANCE_MILLISECONDS,
+    duration: 200,
     useNativeDriver: true,
   })
 
@@ -593,7 +588,7 @@ function placeHorizontal(anchor: CardAnchor): number {
   switch (anchor.align) {
     case 'center': {
       const extraWidth = anchor.triggerFrame.width - anchor.cardWidth
-      const centered = extraWidth / CENTER_SPLIT
+      const centered = extraWidth / 2
 
       return triggerLeft + centered
     }
@@ -611,10 +606,7 @@ function placeVertical(anchor: CardAnchor): number {
 
   switch (anchor.align) {
     case 'center':
-      return (
-        triggerTop +
-        (anchor.triggerFrame.height - anchor.cardHeight) / CENTER_SPLIT
-      )
+      return triggerTop + (anchor.triggerFrame.height - anchor.cardHeight) / 2
 
     case 'start':
       return triggerTop
@@ -745,7 +737,7 @@ function readShiftLook(
   const anchor: CardAnchor = {
     align: request.align,
     cardHeight: readCardHeight(request.cardHeight),
-    cardWidth: CARD_WIDTH,
+    cardWidth: 256,
     rootFrame: placedFrames.rootFrame,
     sideOffset: request.sideOffset,
     triggerFrame: placedFrames.triggerFrame,
@@ -799,16 +791,9 @@ function pickCardLook(
   return [looks.card, placedLook, style]
 }
 
-const ENTRANCE_MILLISECONDS = 200
-
 // A missing parent is a bug, so the parts throw instead of guessing a flag.
 const sharedHoverCard = createContext<HoverCardShared | null>(null)
 const sharedHoverCardTrigger =
   createContext<RefObject<PressableInstance | null> | null>(null)
-const CENTER_SPLIT = 2
+
 const EMPTY_LENGTH = 0
-
-const openDelayMilliseconds = 700
-const closeDelayMilliseconds = 300
-
-const sideOffsetGap = 4

@@ -342,8 +342,8 @@ export function ProgressSteps({
   )
 }
 
-const connectorThickness = 2
-const markerBorderWidth = 2
+const CONNECTOR_THICKNESS = 2
+const MARKER_BORDER_WIDTH = 2
 
 const looks = StyleSheet.create({
   frame: {
@@ -388,7 +388,7 @@ const looks = StyleSheet.create({
     width: theme.controlHeightSmall,
     height: theme.controlHeightSmall,
     borderRadius: theme.controlHeightSmall / 2,
-    borderWidth: markerBorderWidth,
+    borderWidth: MARKER_BORDER_WIDTH,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -420,7 +420,7 @@ const looks = StyleSheet.create({
   },
   horizontalConnector: {
     flex: 1,
-    height: connectorThickness,
+    height: CONNECTOR_THICKNESS,
   },
   connectorSpacer: {
     flex: 1,
@@ -436,7 +436,7 @@ const looks = StyleSheet.create({
     alignItems: 'center',
   },
   verticalConnector: {
-    width: connectorThickness,
+    width: CONNECTOR_THICKNESS,
     flexGrow: 1,
     minHeight: theme.dialogGap,
   },

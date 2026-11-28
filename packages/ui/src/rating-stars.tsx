@@ -29,7 +29,12 @@ interface RatingStarsProps {
 function StarGlyph({ color, side }: StarGlyphProps) {
   return (
     <Svg height={side} viewBox={starViewBox} width={side}>
-      <Path d={starPath} fill={color} />
+      <Path
+        d={
+          'M10 1.2 12.2 7.1 18.6 7.5 13.6 11.5 15.2 17.8 10 14.4 4.8 17.8 6.4 11.5 1.4 7.5 7.8 7.1Z'
+        }
+        fill={color}
+      />
     </Svg>
   )
 }
@@ -48,7 +53,7 @@ function RatingStar({ color, fill, side, starIndex }: RatingStarProps) {
     return <StarGlyph color={color} side={side} />
   }
 
-  const clipWidth = starViewBoxSide * fill
+  const clipWidth = STAR_VIEW_BOX_SIDE * fill
   const clipId = `${rawClipId}-${starIndex}`.replaceAll(':', '')
 
   return (
@@ -58,11 +63,16 @@ function RatingStar({ color, fill, side, starIndex }: RatingStarProps) {
         <Svg height={side} viewBox={starViewBox} width={side}>
           <Defs>
             <ClipPath id={clipId}>
-              <Rect height={starViewBoxSide} width={clipWidth} />
+              <Rect height={STAR_VIEW_BOX_SIDE} width={clipWidth} />
             </ClipPath>
           </Defs>
           <G clipPath={`url(#${clipId})`}>
-            <Path d={starPath} fill={color} />
+            <Path
+              d={
+                'M10 1.2 12.2 7.1 18.6 7.5 13.6 11.5 15.2 17.8 10 14.4 4.8 17.8 6.4 11.5 1.4 7.5 7.8 7.1Z'
+              }
+              fill={color}
+            />
           </G>
         </Svg>
       </View>
@@ -111,12 +121,10 @@ export function RatingStars({
   )
 }
 
-const starGap = 2
-
 const looks = StyleSheet.create({
   row: {
     flexDirection: 'row',
-    gap: starGap,
+    gap: 2,
   },
   partial: {
     position: 'absolute',
@@ -174,10 +182,7 @@ export function readStarFill(value: number, starIndex: number): number {
 
   return filledUntil
 }
-const starViewBoxSide = 20
-const starViewBox = `0 0 ${starViewBoxSide} ${starViewBoxSide}`
-
-const starPath =
-  'M10 1.2 12.2 7.1 18.6 7.5 13.6 11.5 15.2 17.8 10 14.4 4.8 17.8 6.4 11.5 1.4 7.5 7.8 7.1Z'
+const STAR_VIEW_BOX_SIDE = 20
+const starViewBox = `0 0 ${STAR_VIEW_BOX_SIDE} ${STAR_VIEW_BOX_SIDE}`
 
 const starIndexes = [0, 1, 2, 3, 4]

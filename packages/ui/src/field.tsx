@@ -232,7 +232,7 @@ export function FieldError({ children, errors, style }: FieldErrorProps) {
   )
 }
 const FIELD_FONT_WEIGHT = '500' as const
-const fieldRuleThickness = 1
+const FIELD_RULE_THICKNESS = 1
 
 const looks = StyleSheet.create({
   stack: {
@@ -284,7 +284,7 @@ const looks = StyleSheet.create({
     width: '100%',
   },
   rule: {
-    height: fieldRuleThickness,
+    height: FIELD_RULE_THICKNESS,
     flex: 1,
     backgroundColor: theme.border,
   },

@@ -303,8 +303,8 @@ export function MenubarTrigger({ children, style }: MenubarTriggerProps) {
 export function MenubarContent({
   children,
   align = 'start',
-  alignOffset = contentAlignOffset,
-  sideOffset = contentSideOffset,
+  alignOffset = -4,
+  sideOffset = 8,
   style,
 }: MenubarContentProps) {
   const menu = useMenu()
@@ -594,12 +594,9 @@ export function MenubarSubContent({ children, style }: MenubarSubContentProps) {
   )
 }
 
-const contentMinWidth = 192
-const subContentMinWidth = 128
-const insetStartPadding = 32
-const menuBorderWidth = 1
-const separatorThickness = 1
-const menuCardLayer = 1
+const MENU_BORDER_WIDTH = 1
+const SEPARATOR_THICKNESS = 1
+const MENU_CARD_LAYER = 1
 
 const looks = StyleSheet.create({
   bar: {
@@ -607,7 +604,7 @@ const looks = StyleSheet.create({
     backgroundColor: theme.background,
     borderColor: theme.border,
     borderRadius: theme.radiusMedium,
-    borderWidth: menuBorderWidth,
+    borderWidth: MENU_BORDER_WIDTH,
     flexDirection: 'row',
     gap: theme.actionGap,
     height: theme.controlHeight,
@@ -617,7 +614,7 @@ const looks = StyleSheet.create({
     position: 'relative',
   },
   menuOpen: {
-    zIndex: menuCardLayer,
+    zIndex: MENU_CARD_LAYER,
   },
   trigger: {
     borderRadius: theme.radiusMedium,
@@ -637,19 +634,19 @@ const looks = StyleSheet.create({
     backgroundColor: theme.background,
     borderColor: theme.border,
     borderRadius: theme.radiusMedium,
-    borderWidth: menuBorderWidth,
+    borderWidth: MENU_BORDER_WIDTH,
     flexDirection: 'column',
     padding: theme.captionGap,
   },
   content: {
-    minWidth: contentMinWidth,
+    minWidth: 192,
     position: 'absolute',
     top: '100%',
-    zIndex: menuCardLayer,
+    zIndex: MENU_CARD_LAYER,
   },
   subContent: {
     marginTop: theme.captionGap,
-    minWidth: subContentMinWidth,
+    minWidth: 128,
   },
   group: {
     flexDirection: 'column',
@@ -672,7 +669,7 @@ const looks = StyleSheet.create({
     backgroundColor: theme.accent,
   },
   inset: {
-    paddingStart: insetStartPadding,
+    paddingStart: 32,
   },
   words: {
     color: theme.foreground,
@@ -707,7 +704,7 @@ const looks = StyleSheet.create({
   },
   separator: {
     backgroundColor: theme.border,
-    height: separatorThickness,
+    height: SEPARATOR_THICKNESS,
     width: '100%',
   },
 })
@@ -922,8 +919,6 @@ function readIsBlankWord(node: ReactNode): boolean {
 export function MenubarPortal({ children }: MenubarPortalProps) {
   return children
 }
-const contentAlignOffset = -4
-const contentSideOffset = 8
 
 // A missing parent is a bug, so the parts throw instead of guessing a flag.
 const sharedBar = createContext<BarShare | null>(null)

@@ -734,21 +734,20 @@ const ROW_DIRECTION = 'row' as const
 const CENTER_ALIGN = 'center' as const
 const STRONG_WEIGHT = '600' as const
 const MEDIUM_WEIGHT = '500' as const
-const sectionMaxWidth = 960
-const cardBasis = 200
-const paywallWidth = 300
-const iconPlateSide = 48
-const angleSide = 120
-const accentHeight = 4
-const borderWidth = 1
-const featuredBorderWidth = 2
+
+const CARD_BASIS = 200
+
+const ANGLE_SIDE = 120
+
+const BORDER_WIDTH = 1
+const FEATURED_BORDER_WIDTH = 2
 
 const looks = StyleSheet.create({
   section: {
     width: '100%',
-    maxWidth: sectionMaxWidth,
+    maxWidth: 960,
     padding: theme.dialogPadding,
-    borderWidth,
+    borderWidth: BORDER_WIDTH,
     borderColor: theme.border,
     borderRadius: theme.radiusLarge,
     backgroundColor: theme.card,
@@ -816,11 +815,11 @@ const looks = StyleSheet.create({
     fontSize: theme.labelSize,
   },
   iconPlate: {
-    width: iconPlateSide,
-    height: iconPlateSide,
+    width: 48,
+    height: 48,
     alignItems: CENTER_ALIGN,
     justifyContent: CENTER_ALIGN,
-    borderWidth,
+    borderWidth: BORDER_WIDTH,
     borderColor: theme.border,
     borderRadius: theme.radiusMedium,
     backgroundColor: theme.card,
@@ -838,7 +837,7 @@ const looks = StyleSheet.create({
   calloutPlate: {
     width: 220,
     padding: theme.dialogGap,
-    borderWidth,
+    borderWidth: BORDER_WIDTH,
     borderColor: theme.border,
     borderRadius: theme.radiusMedium,
     backgroundColor: theme.card,
@@ -865,19 +864,19 @@ const looks = StyleSheet.create({
   },
   angleOne: {
     position: 'absolute',
-    top: -angleSide / 2,
-    left: -angleSide / 3,
-    width: angleSide,
-    height: angleSide,
+    top: -ANGLE_SIDE / 2,
+    left: -ANGLE_SIDE / 3,
+    width: ANGLE_SIDE,
+    height: ANGLE_SIDE,
     transform: [{ rotate: '28deg' }],
     backgroundColor: theme.border,
   },
   angleTwo: {
     position: 'absolute',
-    right: -angleSide / 3,
-    bottom: -angleSide / 2,
-    width: angleSide,
-    height: angleSide,
+    right: -ANGLE_SIDE / 3,
+    bottom: -ANGLE_SIDE / 2,
+    width: ANGLE_SIDE,
+    height: ANGLE_SIDE,
     transform: [{ rotate: '28deg' }],
     backgroundColor: theme.border,
   },
@@ -886,8 +885,8 @@ const looks = StyleSheet.create({
   },
   accentLine: {
     width: 64,
-    height: accentHeight,
-    borderRadius: accentHeight / 2,
+    height: 4,
+    borderRadius: 4 / 2,
     backgroundColor: theme.foreground,
   },
   dualPlate: {
@@ -896,9 +895,9 @@ const looks = StyleSheet.create({
   checkGroup: {
     flexGrow: 1,
     flexShrink: 1,
-    flexBasis: cardBasis,
+    flexBasis: CARD_BASIS,
     padding: theme.dialogGap,
-    borderWidth,
+    borderWidth: BORDER_WIDTH,
     borderColor: theme.border,
     borderRadius: theme.radiusMedium,
     gap: theme.actionGap,
@@ -919,7 +918,7 @@ const looks = StyleSheet.create({
     alignItems: CENTER_ALIGN,
     gap: theme.dialogGap,
     padding: theme.dialogGap,
-    borderWidth,
+    borderWidth: BORDER_WIDTH,
     borderColor: theme.foreground,
     borderRadius: theme.radiusMedium,
     backgroundColor: theme.secondary,
@@ -956,7 +955,7 @@ const looks = StyleSheet.create({
     alignSelf: 'flex-start',
     gap: theme.actionGap,
     padding: theme.switchInset,
-    borderWidth,
+    borderWidth: BORDER_WIDTH,
     borderColor: theme.border,
     borderRadius: theme.controlHeight,
   },
@@ -987,7 +986,7 @@ const looks = StyleSheet.create({
   planCard: {
     flexGrow: 1,
     flexShrink: 1,
-    flexBasis: cardBasis,
+    flexBasis: CARD_BASIS,
     gap: theme.actionGap,
     padding: theme.dialogGap,
     borderRadius: theme.radiusMedium,
@@ -996,27 +995,27 @@ const looks = StyleSheet.create({
     borderWidth: 0,
   },
   cardBordered: {
-    borderWidth,
+    borderWidth: BORDER_WIDTH,
     borderColor: theme.border,
     backgroundColor: theme.card,
   },
   cardCompact: {
-    borderWidth,
+    borderWidth: BORDER_WIDTH,
     borderColor: theme.border,
     backgroundColor: theme.secondary,
     padding: theme.buttonPaddingHorizontal,
   },
   cardFeatured: {
-    borderWidth: featuredBorderWidth,
+    borderWidth: FEATURED_BORDER_WIDTH,
     borderColor: theme.foreground,
     backgroundColor: theme.secondary,
     padding: theme.dialogPadding,
   },
   cardPaywall: {
-    width: paywallWidth,
+    width: 300,
     maxWidth: '100%',
     alignSelf: CENTER_ALIGN,
-    borderWidth,
+    borderWidth: BORDER_WIDTH,
     borderColor: theme.foreground,
     backgroundColor: theme.card,
     gap: theme.dialogGap,
@@ -1060,7 +1059,7 @@ const looks = StyleSheet.create({
     gap: theme.actionGap,
   },
   table: {
-    borderWidth,
+    borderWidth: BORDER_WIDTH,
     borderColor: theme.border,
     borderRadius: theme.radiusMedium,
     overflow: 'hidden',
@@ -1071,19 +1070,19 @@ const looks = StyleSheet.create({
   },
   tableRow: {
     flexDirection: ROW_DIRECTION,
-    borderTopWidth: borderWidth,
+    borderTopWidth: BORDER_WIDTH,
     borderColor: theme.border,
   },
   tableLabelCell: {
     flexGrow: 1,
     flexShrink: 1,
-    flexBasis: cardBasis,
+    flexBasis: CARD_BASIS,
     padding: theme.buttonPaddingHorizontal,
   },
   tableHeadCell: {
     flexGrow: 1,
     flexShrink: 1,
-    flexBasis: cardBasis,
+    flexBasis: CARD_BASIS,
     padding: theme.buttonPaddingHorizontal,
     gap: theme.switchInset,
   },
@@ -1103,7 +1102,7 @@ const looks = StyleSheet.create({
   tableValue: {
     flexGrow: 1,
     flexShrink: 1,
-    flexBasis: cardBasis,
+    flexBasis: CARD_BASIS,
     padding: theme.buttonPaddingHorizontal,
     color: theme.foreground,
     fontSize: theme.labelSize,

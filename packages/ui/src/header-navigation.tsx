@@ -325,15 +325,13 @@ export function HeaderNavigation({
   )
 }
 
-const lineWidth = 1
-const headerBarMinHeight = 64
-const menuMinWidth = 220
+const LINE_WIDTH = 1
 
 const looks = StyleSheet.create({
   header: {
     width: '100%',
     backgroundColor: theme.background,
-    borderBottomWidth: lineWidth,
+    borderBottomWidth: LINE_WIDTH,
     borderBottomColor: theme.border,
   },
   bar: {
@@ -341,7 +339,7 @@ const looks = StyleSheet.create({
     flexWrap: 'wrap',
     alignItems: 'center',
     gap: theme.actionGap,
-    minHeight: headerBarMinHeight,
+    minHeight: 64,
     paddingHorizontal: theme.dialogPadding,
     paddingVertical: theme.actionGap,
   },
@@ -408,7 +406,7 @@ const looks = StyleSheet.create({
     gap: theme.captionGap,
     paddingHorizontal: theme.dialogPadding,
     paddingVertical: theme.actionGap,
-    borderTopWidth: lineWidth,
+    borderTopWidth: LINE_WIDTH,
     borderTopColor: theme.border,
   },
   menuFill: {
@@ -425,11 +423,11 @@ const looks = StyleSheet.create({
   },
   menuCard: {
     alignSelf: 'flex-start',
-    minWidth: menuMinWidth,
+    minWidth: 220,
     gap: theme.captionGap,
     padding: theme.actionGap,
     borderRadius: theme.radiusLarge,
-    borderWidth: lineWidth,
+    borderWidth: LINE_WIDTH,
     borderColor: theme.border,
     backgroundColor: theme.card,
   },

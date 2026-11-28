@@ -177,13 +177,11 @@ interface FaqBodyProps {
   onToggleQuestion: (questionId: string) => void
 }
 
-const ALL_FAQ_CATEGORY = 'all'
-const PAGE_GAP = 28
 const SECTION_GAP = 16
 const NARROW_WIDTH = 560
-const SIDEBAR_WIDTH = 190
+
 const CARD_MIN_WIDTH = 240
-const HERO_PADDING = 32
+
 const FOOTER_PADDING = 16
 
 function FaqNav({ copy, isBrand }: FaqNavProps) {
@@ -764,7 +762,7 @@ const looks = StyleSheet.create({
   screen: {
     alignSelf: 'stretch',
     width: '100%',
-    gap: PAGE_GAP,
+    gap: 28,
     paddingBottom: FOOTER_PADDING,
     backgroundColor: theme.background,
   },
@@ -821,14 +819,14 @@ const looks = StyleSheet.create({
     alignItems: 'center',
     gap: theme.dialogGap,
     paddingHorizontal: theme.dialogPadding,
-    paddingVertical: HERO_PADDING,
+    paddingVertical: 32,
   },
   heroBrand: {
     width: '100%',
     alignItems: 'center',
     gap: theme.dialogGap,
     paddingHorizontal: theme.dialogPadding,
-    paddingVertical: HERO_PADDING,
+    paddingVertical: 32,
     backgroundColor: theme.foreground,
   },
   heroBadge: {
@@ -899,7 +897,7 @@ const looks = StyleSheet.create({
     gap: SECTION_GAP,
   },
   sidebar: {
-    width: SIDEBAR_WIDTH,
+    width: 190,
     gap: theme.actionGap,
   },
   splitMain: {
@@ -1071,7 +1069,7 @@ const looks = StyleSheet.create({
     gap: theme.actionGap,
   },
   contactCard: {
-    width: SIDEBAR_WIDTH,
+    width: 190,
     gap: theme.actionGap,
     padding: theme.dialogPadding,
     borderWidth: 1,
@@ -1307,7 +1305,7 @@ function pickCategoryId(
     return selectedCategory
   }
 
-  return ALL_FAQ_CATEGORY
+  return 'all'
 }
 
 function pickQuery(page: MarketingFaqPageVariant, typedQuery: string): string {
@@ -1398,7 +1396,7 @@ export function pickFaqQuestions(
   categoryId: string,
 ): readonly FaqQuestion[] {
   const normalizedQuery = query.trim().toLowerCase()
-  const isEveryCategory = categoryId == ALL_FAQ_CATEGORY
+  const isEveryCategory = categoryId == 'all'
 
   function belongsToCategory(question: FaqQuestion) {
     if (isEveryCategory) {

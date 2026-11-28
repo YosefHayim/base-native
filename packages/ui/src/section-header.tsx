@@ -203,9 +203,7 @@ export function SectionHeader({
   )
 }
 
-const copyFlex = 1
-const headerRuleWidth = 1
-const searchFieldWidth = 220
+const COPY_FLEX = 1
 
 const looks = StyleSheet.create({
   fill: {
@@ -216,7 +214,7 @@ const looks = StyleSheet.create({
     width: '100%',
     gap: theme.dialogGap,
     paddingBottom: theme.dialogGap,
-    borderBottomWidth: headerRuleWidth,
+    borderBottomWidth: 1,
     borderBottomColor: theme.border,
   },
   group: {
@@ -227,8 +225,8 @@ const looks = StyleSheet.create({
     gap: theme.dialogGap,
   },
   copyBlock: {
-    flexGrow: copyFlex,
-    flexShrink: copyFlex,
+    flexGrow: COPY_FLEX,
+    flexShrink: COPY_FLEX,
     gap: theme.captionGap,
   },
   titleRow: {
@@ -262,7 +260,7 @@ const looks = StyleSheet.create({
     gap: theme.actionGap,
   },
   search: {
-    width: searchFieldWidth,
+    width: 220,
   },
 })
 

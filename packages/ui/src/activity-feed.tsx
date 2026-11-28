@@ -242,9 +242,9 @@ export function ActivityFeed({
 }
 
 const hairline = 1
-const unreadDotSide = 8
+const UNREAD_DOT_SIDE = 8
 const avatarSide = pickAvatarSize('default')
-const unreadDotRadius = unreadDotSide / 2
+const unreadDotRadius = UNREAD_DOT_SIDE / 2
 const activityMinHeight = avatarSide + theme.dialogGap
 
 const looks = StyleSheet.create({
@@ -326,8 +326,8 @@ const looks = StyleSheet.create({
     position: 'absolute',
     top: 0,
     end: 0,
-    width: unreadDotSide,
-    height: unreadDotSide,
+    width: UNREAD_DOT_SIDE,
+    height: UNREAD_DOT_SIDE,
     borderRadius: unreadDotRadius,
     backgroundColor: theme.foreground,
   },

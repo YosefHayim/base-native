@@ -145,8 +145,6 @@ export function Toggle({
   )
 }
 
-const OUTLINE_BORDER_WIDTH = 1
-
 const looks = StyleSheet.create({
   plate: {
     alignSelf: 'flex-start',
@@ -176,7 +174,7 @@ const looks = StyleSheet.create({
   },
   outlineOff: {
     backgroundColor: theme.transparent,
-    borderWidth: OUTLINE_BORDER_WIDTH,
+    borderWidth: 1,
     borderColor: theme.border,
   },
   fill: {

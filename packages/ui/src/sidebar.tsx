@@ -576,7 +576,7 @@ export function SidebarTrigger({ children, style }: SidebarTriggerProps) {
 
   return (
     <Pressable
-      accessibilityLabel={TOGGLE_SIDEBAR_LABEL}
+      accessibilityLabel={'Toggle sidebar'}
       accessibilityRole="button"
       onPress={handleTriggerPress}
       style={[looks.trigger, style]}
@@ -596,7 +596,7 @@ export function SidebarRail({ style }: SidebarRailProps) {
 
   return (
     <Pressable
-      accessibilityLabel={TOGGLE_SIDEBAR_LABEL}
+      accessibilityLabel={'Toggle sidebar'}
       accessibilityRole="button"
       onPress={handleRailPress}
       style={[looks.rail, style]}
@@ -861,14 +861,10 @@ export function SidebarMenuSubButton({
 }
 
 const BORDER_WIDTH = 1
-const SIDEBAR_EXPANDED_WIDTH = 256
+
 const SIDEBAR_LAYER = 1
 
-const collapsedOffcanvasWidth = 0
-const sidebarIconWidth = 48
-const iconRailWidth = 64
-const sidebarRailWidth = 16
-const skeletonBarWidth = '70%'
+const COLLAPSED_OFFCANVAS_WIDTH = 0
 
 const looks = StyleSheet.create({
   provider: {
@@ -883,13 +879,13 @@ const looks = StyleSheet.create({
     backgroundColor: theme.sidebar,
   },
   widthExpanded: {
-    width: SIDEBAR_EXPANDED_WIDTH,
+    width: 256,
   },
   widthOffcanvas: {
-    width: collapsedOffcanvasWidth,
+    width: COLLAPSED_OFFCANVAS_WIDTH,
   },
   widthIcon: {
-    width: sidebarIconWidth,
+    width: 48,
   },
   variantSidebar: {
     backgroundColor: theme.sidebar,
@@ -920,7 +916,7 @@ const looks = StyleSheet.create({
     position: 'absolute',
     top: 0,
     bottom: 0,
-    width: SIDEBAR_EXPANDED_WIDTH,
+    width: 256,
     flexDirection: 'column',
     overflow: 'hidden',
     zIndex: SIDEBAR_LAYER,
@@ -944,7 +940,7 @@ const looks = StyleSheet.create({
     top: 0,
     bottom: 0,
     end: 0,
-    width: sidebarRailWidth,
+    width: 16,
     zIndex: SIDEBAR_LAYER,
     borderEndWidth: BORDER_WIDTH,
     borderEndColor: theme.border,
@@ -1089,7 +1085,7 @@ const looks = StyleSheet.create({
   },
   skeletonBar: {
     height: theme.labelSize,
-    width: skeletonBarWidth,
+    width: '70%',
     borderRadius: theme.radiusMedium,
     backgroundColor: theme.border,
   },
@@ -1118,7 +1114,7 @@ const looks = StyleSheet.create({
     alignItems: 'stretch',
   },
   iconRail: {
-    width: iconRailWidth,
+    width: 64,
     alignSelf: 'stretch',
     flexDirection: 'column',
     alignItems: 'center',
@@ -1352,7 +1348,6 @@ export function useSidebar(): SidebarShared {
 
   return sidebar
 }
-const TOGGLE_SIDEBAR_LABEL = 'Toggle sidebar'
 
 // A missing parent is a bug, so the parts throw instead of guessing a flag.
 const sharedSidebar = createContext<SidebarShared | null>(null)
