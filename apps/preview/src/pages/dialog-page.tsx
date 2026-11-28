@@ -9,13 +9,9 @@ export function DialogPage() {
       previewPath="/preview/dialog"
       reference={{
         apiRows: en.dialogApi,
-        apiTitle: en.referenceApi,
         codeSample: en.dialogCodeSample,
-        codeTitle: en.referenceCode,
         installCommand: en.dialogInstallCommand,
-        installTitle: en.referenceInstall,
         manualImport: en.dialogManualImport,
-        manualLead: en.referenceManual,
       }}
       title={en.dialogTitle}
     >

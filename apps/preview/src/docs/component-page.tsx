@@ -19,13 +19,9 @@ interface ApiRow {
 
 export interface ComponentReference {
   apiRows: readonly ApiRow[]
-  apiTitle: string
   codeSample: string
-  codeTitle: string
   installCommand: string
-  installTitle: string
   manualImport: string
-  manualLead: string
 }
 
 interface ComponentPageProps {
@@ -126,19 +122,19 @@ function PageReference({ reference }: PageReferenceProps) {
   return (
     <View style={looks.reference}>
       <View style={looks.section}>
-        <Text style={looks.sectionTitle}>{reference.installTitle}</Text>
+        <Text style={looks.sectionTitle}>{en.referenceInstall}</Text>
         <CodeBox sample={reference.installCommand} />
-        <Text style={looks.manualLead}>{reference.manualLead}</Text>
+        <Text style={looks.manualLead}>{en.referenceManual}</Text>
         <CodeBox sample={reference.manualImport} />
       </View>
 
       <View style={looks.section}>
-        <Text style={looks.sectionTitle}>{reference.codeTitle}</Text>
+        <Text style={looks.sectionTitle}>{en.referenceCode}</Text>
         <CodeBox sample={reference.codeSample} />
       </View>
 
       <View style={looks.section}>
-        <Text style={looks.sectionTitle}>{reference.apiTitle}</Text>
+        <Text style={looks.sectionTitle}>{en.referenceApi}</Text>
         <View style={looks.apiTable}>{reference.apiRows.map(showApiRow)}</View>
       </View>
     </View>
