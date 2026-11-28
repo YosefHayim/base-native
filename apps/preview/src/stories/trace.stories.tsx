@@ -11,6 +11,7 @@ import {
   TraceTitle,
 } from 'base-native/trace'
 import { StyleSheet } from 'react-native'
+import { expect } from 'storybook/test'
 
 import copy from '@/copy/trace.json'
 
@@ -66,4 +67,20 @@ export default meta
 
 type Story = StoryObj<typeof meta>
 
-export const Steps: Story = {}
+type PlayStep = Parameters<NonNullable<Story['play']>>[0]
+
+function namesTheFoldedStep(accessibleName: string) {
+  return accessibleName.includes(copy.foldedTitle)
+}
+
+async function openTheFoldedNote({ canvas, userEvent }: PlayStep) {
+  const trigger = canvas.getByRole('button', { name: namesTheFoldedStep })
+
+  await userEvent.click(trigger)
+
+  await expect(canvas.getByText(copy.foldedNote)).toBeVisible()
+}
+
+export const Steps: Story = {
+  play: openTheFoldedNote,
+}

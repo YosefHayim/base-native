@@ -7,6 +7,7 @@ import {
 } from 'base-native/attachment'
 import { theme } from 'base-native/theme'
 import { StyleSheet, View } from 'react-native'
+import { expect } from 'storybook/test'
 
 import copy from '@/copy/attachment.json'
 
@@ -74,7 +75,17 @@ export default meta
 
 type Story = StoryObj<typeof meta>
 
-export const Composed: Story = {}
+type PlayStep = Parameters<NonNullable<Story['play']>>[0]
+
+async function showBothAttachments({ canvas }: PlayStep) {
+  await expect(canvas.getByText(copy.doneTitle)).toBeVisible()
+  await expect(canvas.getByText(copy.errorTitle)).toBeVisible()
+  await expect(canvas.getByText(copy.errorDescription)).toBeVisible()
+}
+
+export const Composed: Story = {
+  play: showBothAttachments,
+}
 
 const looks = StyleSheet.create({
   stack: {

@@ -7,6 +7,7 @@ import {
 } from 'base-native/field'
 import { theme } from 'base-native/theme'
 import { StyleSheet, Text, View } from 'react-native'
+import { expect } from 'storybook/test'
 
 import copy from '@/copy/field.json'
 
@@ -58,7 +59,21 @@ export default meta
 
 type Story = StoryObj<typeof meta>
 
-export const Orientations: Story = {}
+type PlayStep = Parameters<NonNullable<Story['play']>>[0]
+
+async function showTheErrors({ canvas }: PlayStep) {
+  const errors = canvas.getAllByText(copy.fieldError)
+
+  await expect(errors).toHaveLength(FIELD_SAMPLES.length)
+
+  for (const error of errors) {
+    await expect(error).toBeVisible()
+  }
+}
+
+export const Orientations: Story = {
+  play: showTheErrors,
+}
 
 const looks = StyleSheet.create({
   stack: {

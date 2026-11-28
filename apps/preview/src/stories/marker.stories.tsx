@@ -7,6 +7,7 @@ import {
 } from 'base-native/marker'
 import { theme } from 'base-native/theme'
 import { StyleSheet, View } from 'react-native'
+import { expect } from 'storybook/test'
 
 import copy from '@/copy/marker.json'
 
@@ -66,7 +67,15 @@ export default meta
 
 type Story = StoryObj<typeof meta>
 
-export const Default: Story = {}
+type PlayStep = Parameters<NonNullable<Story['play']>>[0]
+
+async function showTheMarker({ canvas }: PlayStep) {
+  await expect(canvas.getByText(copy.defaultLabel)).toBeVisible()
+}
+
+export const Default: Story = {
+  play: showTheMarker,
+}
 
 export const Separator: Story = {
   args: {

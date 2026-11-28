@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-native'
 import { Progress } from 'base-native/progress'
 import { theme } from 'base-native/theme'
 import { StyleSheet, Text, View } from 'react-native'
+import { expect } from 'storybook/test'
 
 import copy from '@/copy/progress.json'
 
@@ -37,4 +38,13 @@ export default meta
 
 type Story = StoryObj<typeof meta>
 
-export const Forty: Story = {}
+type PlayStep = Parameters<NonNullable<Story['play']>>[0]
+
+async function showTheProgress({ canvas }: PlayStep) {
+  await expect(canvas.getByText(copy.caption)).toBeVisible()
+  await expect(canvas.getByRole('progressbar')).toBeVisible()
+}
+
+export const Forty: Story = {
+  play: showTheProgress,
+}

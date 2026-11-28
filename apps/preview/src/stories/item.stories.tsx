@@ -9,6 +9,7 @@ import {
 } from 'base-native/item'
 import { theme } from 'base-native/theme'
 import { StyleSheet, Text } from 'react-native'
+import { expect } from 'storybook/test'
 
 import copy from '@/copy/item.json'
 
@@ -40,7 +41,16 @@ export default meta
 
 type Story = StoryObj<typeof meta>
 
-export const Composed: Story = {}
+type PlayStep = Parameters<NonNullable<Story['play']>>[0]
+
+async function showTheRow({ canvas }: PlayStep) {
+  await expect(canvas.getByText(copy.rowTitle)).toBeVisible()
+  await expect(canvas.getByText(copy.actionLabel)).toBeVisible()
+}
+
+export const Composed: Story = {
+  play: showTheRow,
+}
 
 const looks = StyleSheet.create({
   row: {

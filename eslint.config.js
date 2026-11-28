@@ -45,4 +45,13 @@ module.exports = defineConfig([
       'react-native/no-single-element-style-arrays': 'error',
     },
   },
+  {
+    files: ['**/*.test.{ts,tsx}'],
+    rules: {
+      // Test fixtures pass literal text and styles as props on purpose.
+      'react-native/no-inline-styles': 'off',
+      'react-native/no-color-literals': 'off',
+      'react-native/no-raw-text': 'off',
+    },
+  },
 ])

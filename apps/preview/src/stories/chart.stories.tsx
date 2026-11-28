@@ -5,6 +5,7 @@ import {
   type ChartReading,
   type ChartSeries,
 } from 'base-native/chart'
+import { expect } from 'storybook/test'
 
 import copy from '@/copy/chart.json'
 import { ChartPressedBars } from '@/pages/chart-preview'
@@ -69,7 +70,21 @@ export default meta
 
 type Story = StoryObj<typeof meta>
 
-export const Bars: Story = {}
+type PlayStep = Parameters<NonNullable<Story['play']>>[0]
+
+async function pressTheFirstBar({ canvas, userEvent }: PlayStep) {
+  const bar = canvas.getByRole('button', { name: copy.january })
+
+  await expect(canvas.getByText(copy.january)).toBeVisible()
+
+  await userEvent.click(bar)
+
+  await expect(canvas.getAllByText(copy.january)).toHaveLength(2)
+}
+
+export const Bars: Story = {
+  play: pressTheFirstBar,
+}
 
 export const Line: Story = {
   render: LineStory,

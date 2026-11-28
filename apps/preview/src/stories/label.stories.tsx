@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 import { Label } from 'base-native/label'
+import { expect } from 'storybook/test'
 
 import copy from '@/copy/label.json'
 
@@ -16,4 +17,12 @@ export default meta
 
 type Story = StoryObj<typeof meta>
 
-export const Email: Story = {}
+type PlayStep = Parameters<NonNullable<Story['play']>>[0]
+
+async function showTheCaption({ canvas }: PlayStep) {
+  await expect(canvas.getByText(copy.words)).toBeVisible()
+}
+
+export const Email: Story = {
+  play: showTheCaption,
+}

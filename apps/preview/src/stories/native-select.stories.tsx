@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
+import { expect } from 'storybook/test'
 
 import { NativeSelectPreview } from '@/pages/native-select-preview'
 
@@ -11,7 +12,25 @@ export default meta
 
 type Story = StoryObj<typeof meta>
 
-export const Default: Story = {}
+type PlayStep = Parameters<NonNullable<Story['play']>>[0]
+
+async function openTheList({ canvas, userEvent }: PlayStep) {
+  const [trigger] = canvas.getAllByRole('combobox')
+
+  if (trigger == null) {
+    throw new Error('trigger missing')
+  }
+
+  await expect(trigger).toHaveAttribute('aria-expanded', 'false')
+
+  await userEvent.click(trigger)
+
+  await expect(trigger).toHaveAttribute('aria-expanded', 'true')
+}
+
+export const Default: Story = {
+  play: openTheList,
+}
 
 export const Small: Story = {
   args: {

@@ -1,5 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
+import { expect } from 'storybook/test'
 
+import copy from '@/copy/social-button.json'
 import { SocialButtonPreview } from '@/pages/social-button-preview'
 
 const meta = {
@@ -11,4 +13,15 @@ export default meta
 
 type Story = StoryObj<typeof meta>
 
-export const Brands: Story = {}
+type PlayStep = Parameters<NonNullable<Story['play']>>[0]
+
+async function showTheBrands({ canvas }: PlayStep) {
+  const googleButtons = canvas.getAllByRole('button', { name: copy.google })
+
+  await expect(canvas.getByText(copy.tonesTitle)).toBeVisible()
+  await expect(googleButtons).toHaveLength(3)
+}
+
+export const Brands: Story = {
+  play: showTheBrands,
+}

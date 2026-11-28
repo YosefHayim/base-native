@@ -9,6 +9,7 @@ import {
 } from 'base-native/message-scroller'
 import { theme } from 'base-native/theme'
 import { StyleSheet, Text } from 'react-native'
+import { expect } from 'storybook/test'
 
 import copy from '@/copy/message-scroller.json'
 
@@ -67,4 +68,19 @@ export default meta
 
 type Story = StoryObj<typeof meta>
 
-export const Scrolling: Story = {}
+type PlayStep = Parameters<NonNullable<Story['play']>>[0]
+
+async function showTheColumn({ canvas }: PlayStep) {
+  const [firstLine] = copy.lines
+
+  if (firstLine == null) {
+    throw new Error('first line missing')
+  }
+
+  await expect(canvas.getByRole('button')).toBeVisible()
+  await expect(canvas.getByText(firstLine)).toBeVisible()
+}
+
+export const Scrolling: Story = {
+  play: showTheColumn,
+}

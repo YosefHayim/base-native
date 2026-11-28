@@ -10,6 +10,7 @@ import {
 } from 'base-native/card'
 import { theme } from 'base-native/theme'
 import { StyleSheet, Text } from 'react-native'
+import { expect } from 'storybook/test'
 
 import copy from '@/copy/card.json'
 
@@ -44,7 +45,17 @@ export default meta
 
 type Story = StoryObj<typeof meta>
 
-export const Composed: Story = {}
+type PlayStep = Parameters<NonNullable<Story['play']>>[0]
+
+async function showTheCard({ canvas }: PlayStep) {
+  await expect(canvas.getByText(copy.cardTitle)).toBeVisible()
+  await expect(canvas.getByText(copy.cardMessage)).toBeVisible()
+  await expect(canvas.getByText(copy.cardFooter)).toBeVisible()
+}
+
+export const Composed: Story = {
+  play: showTheCard,
+}
 
 const looks = StyleSheet.create({
   card: {

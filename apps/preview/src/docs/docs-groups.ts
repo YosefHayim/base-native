@@ -8,7 +8,7 @@ import {
 } from './catalogue'
 
 export interface DocsLink {
-  href: '/' | '/components' | '/screens' | '/benchmark' | CatalogueHref
+  href: '/' | '/components' | '/screens' | CatalogueHref
   label: string
 }
 
@@ -37,7 +37,6 @@ export const docsGroups: DocsGroup[] = [
       { href: '/', label: en.introductionLink },
       { href: '/components', label: en.componentsLink },
       { href: '/screens', label: en.screensLink },
-      { href: '/benchmark', label: en.benchmarkLink },
     ],
   },
   {
