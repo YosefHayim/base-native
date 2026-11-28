@@ -1,0 +1,127 @@
+name: Node LTS update
+
+on:
+  schedule:
+    - cron: "17 6 * * 1"
+      timezone: UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: node-lts-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    name: Check Node LTS
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version-file: .node-version
+          package-manager-cache: false
+
+      - name: Read current Node version
+        id: current
+        run: |
+          current=$(tr -d '[:space:]' < .node-version)
+          case "$current" in
+            ''|*[!0-9.]*) echo "Invalid .node-version: $current" >&2; exit 1 ;;
+          esac
+          echo "major=${current%%.*}" >> "$GITHUB_OUTPUT"
+
+      - name: Fetch Node release index
+        run: curl --fail --silent --show-error --location https://nodejs.org/dist/index.json --output node-releases.json
+
+      - name: Find latest LTS major
+        id: latest
+        run: |
+          node <<'NODE' >> "$GITHUB_OUTPUT"
+          const fs = require('node:fs');
+          const releases = JSON.parse(fs.readFileSync('node-releases.json', 'utf8'));
+          const majors = new Set();
+          for (const release of releases) {
+            if (!release.lts || typeof release.version !== 'string') continue;
+            const match = /^v(\d+)\./.exec(release.version);
+            if (match) majors.add(Number(match[1]));
+          }
+          if (majors.size === 0) throw new Error('No LTS releases found in Node index');
+          process.stdout.write(`major=${Math.max(...majors)}\n`);
+          NODE
+
+      - name: Decide whether to open a PR
+        id: decision
+        env:
+          CURRENT_MAJOR: ${{ steps.current.outputs.major }}
+          LATEST_MAJOR: ${{ steps.latest.outputs.major }}
+        run: |
+          if [ "$LATEST_MAJOR" -gt "$CURRENT_MAJOR" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Open or update Node LTS PR
+        if: steps.decision.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE_BRANCH: ${{ github.event.repository.default_branch }}
+          BRANCH: bot/node-lts
+          CURRENT_MAJOR: ${{ steps.current.outputs.major }}
+          TARGET_MAJOR: ${{ steps.latest.outputs.major }}
+          REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          printf '%s\n' "$TARGET_MAJOR" > .node-version
+          {
+            echo "Node $TARGET_MAJOR is the latest LTS in [nodejs.org/dist/index.json](https://nodejs.org/dist/index.json)."
+            echo
+            echo "This updates \`.node-version\` from $CURRENT_MAJOR to $TARGET_MAJOR. CI and publish use this file."
+            echo
+            echo 'Manual review required. Approve the checks if GitHub asks, then merge only after they pass.'
+            echo
+            echo "Source run: $RUN_URL"
+          } > pr-body.md
+
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git checkout -B "$BRANCH"
+          git add .node-version
+
+          if git diff --cached --quiet; then
+            echo "Node version is already $TARGET_MAJOR on $BRANCH"
+          else
+            git commit -m "chore: bump Node LTS to $TARGET_MAJOR"
+          fi
+
+          git push --force-with-lease origin "$BRANCH"
+
+          pr_number=$(gh pr list --repo "$REPO" --head "$BRANCH" --base "$BASE_BRANCH" --state open --json number --jq '.[0].number // empty')
+          if [ -n "$pr_number" ]; then
+            gh pr edit "$pr_number" --repo "$REPO" --title "chore: bump Node LTS to $TARGET_MAJOR" --body-file pr-body.md
+          else
+            gh pr create --repo "$REPO" --base "$BASE_BRANCH" --head "$BRANCH" --title "chore: bump Node LTS to $TARGET_MAJOR" --body-file pr-body.md
+          fi
+
+      - name: Close resolved Node LTS PR
+        if: steps.decision.outputs.changed == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE_BRANCH: ${{ github.event.repository.default_branch }}
+          BRANCH: bot/node-lts
+          REPO: ${{ github.repository }}
+        run: |
+          pr_number=$(gh pr list --repo "$REPO" --head "$BRANCH" --base "$BASE_BRANCH" --state open --json number --jq '.[0].number // empty')
+          if [ -n "$pr_number" ]; then
+            gh pr close "$pr_number" --repo "$REPO" --comment 'The default branch already uses the latest Node LTS.'
+          fi
