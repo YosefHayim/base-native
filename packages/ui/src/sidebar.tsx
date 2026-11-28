@@ -21,6 +21,7 @@ import {
 import { Entrance, type EntrancePreset } from './entrance'
 import { MenuMark } from './marks'
 import { theme } from './theme'
+import { useControlledOpen } from './use-controlled-open'
 
 type SidebarOpenness = 'expanded' | 'collapsed'
 
@@ -320,26 +321,13 @@ export function SidebarProvider({
   const windowWidth = Dimensions.get('window').width
   const isMobile = windowWidth < phoneBreakpoint
 
-  const [storedOpen, setStoredOpen] = useState(defaultOpen)
+  const { isOpen, changeOpen: setOpen } = useControlledOpen(
+    open,
+    defaultOpen,
+    onOpenChange,
+  )
   const [openMobile, setStoredMobileOpen] = useState(false)
-  const isOpen = readOpenFlag(open, storedOpen)
   const openness = pickSidebarOpenness(isOpen)
-
-  function setOpen(nextOpen: boolean) {
-    const isUncontrolled = open == null
-
-    if (isUncontrolled) {
-      setStoredOpen(nextOpen)
-    }
-
-    const isMissingChange = onOpenChange == null
-
-    if (isMissingChange) {
-      return
-    }
-
-    onOpenChange(nextOpen)
-  }
 
   function setOpenMobile(nextOpen: boolean) {
     setStoredMobileOpen(nextOpen)
@@ -1155,19 +1143,6 @@ const looks = StyleSheet.create({
     fontWeight: '600',
   },
 })
-
-function readOpenFlag(
-  passedOpen: boolean | undefined,
-  storedOpen: boolean,
-): boolean {
-  const isControlled = passedOpen != null
-
-  if (isControlled) {
-    return passedOpen
-  }
-
-  return storedOpen
-}
 
 function pickSidebarOpenness(isOpen: boolean): SidebarOpenness {
   const isExpanded = isOpen

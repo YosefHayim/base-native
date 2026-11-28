@@ -1,4 +1,4 @@
-import { createContext, type ReactNode, useContext, useState } from 'react'
+import { createContext, type ReactNode, useContext } from 'react'
 import {
   Modal,
   Pressable,
@@ -12,6 +12,7 @@ import {
 
 import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
+import { useControlledOpen } from './use-controlled-open'
 
 type AlertDialogContentSize = 'default' | 'sm'
 type AlertDialogContentLayout = 'stacked' | 'horizontal'
@@ -141,24 +142,11 @@ export function AlertDialog({
   children,
   entrance = 'rise',
 }: AlertDialogProps) {
-  const [storedOpen, setStoredOpen] = useState(defaultOpen)
-  const isOpen = readOpenFlag(open, storedOpen)
-
-  function changeOpen(nextOpen: boolean) {
-    const isUncontrolled = open == null
-
-    if (isUncontrolled) {
-      setStoredOpen(nextOpen)
-    }
-
-    const isMissingChange = onOpenChange == null
-
-    if (isMissingChange) {
-      return
-    }
-
-    onOpenChange(nextOpen)
-  }
+  const { isOpen, changeOpen } = useControlledOpen(
+    open,
+    defaultOpen,
+    onOpenChange,
+  )
 
   const openFlags: AlertDialogOpen = {
     isOpen,
@@ -488,16 +476,6 @@ const looks = StyleSheet.create({
     height: theme.controlHeightLarge,
   },
 })
-
-function readOpenFlag(passedOpen: boolean | undefined, storedOpen: boolean) {
-  const isControlled = passedOpen != null
-
-  if (isControlled) {
-    return passedOpen
-  }
-
-  return storedOpen
-}
 
 function pickContentWidth(size: AlertDialogContentSize): ViewStyle {
   switch (size) {
