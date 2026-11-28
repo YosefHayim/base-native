@@ -30,6 +30,7 @@ import { CheckMark } from './check-mark'
 import { Entrance, type EntrancePreset } from './entrance'
 import { ChevronDownMark, ChevronUpMark } from './marks'
 import { theme } from './theme'
+import { useControlledOpen } from './use-controlled-open'
 
 type SelectAlign = 'center' | 'start' | 'end'
 export type SelectPosition = 'item-aligned' | 'popper'
@@ -195,7 +196,11 @@ export function Select({
   const [storedChoice, setStoredChoice] = useState(
     readInitialChoice(defaultValue),
   )
-  const [storedOpen, setStoredOpen] = useState(defaultOpen)
+  const { isOpen, changeOpen } = useControlledOpen(
+    open,
+    defaultOpen,
+    onOpenChange,
+  )
   const [choiceLabels, setChoiceLabels] = useState<
     Readonly<Record<string, string>>
   >({})
@@ -205,7 +210,6 @@ export function Select({
   const [isDownClaimed, setIsDownClaimed] = useState(false)
   const listScroller = useRef<ListScroller | null>(null)
   const listNode = useRef<ScrollViewInstance | null>(null)
-  const isOpen = readOpenFlag(open, storedOpen)
   const selectedChoice = controlledChoice ?? storedChoice
   const selectedLabel = readSelectedLabel(choiceLabels, selectedChoice)
 
@@ -289,22 +293,6 @@ export function Select({
     }
 
     scroller(distance)
-  }
-
-  function changeOpen(nextOpen: boolean) {
-    const isUncontrolled = open == null
-
-    if (isUncontrolled) {
-      setStoredOpen(nextOpen)
-    }
-
-    const isMissingChange = onOpenChange == null
-
-    if (isMissingChange) {
-      return
-    }
-
-    onOpenChange(nextOpen)
   }
 
   function chooseOption(choice: string, label: string | null) {
@@ -906,19 +894,6 @@ function readInitialChoice(defaultChoice: string | undefined): string | null {
   }
 
   return defaultChoice
-}
-
-function readOpenFlag(
-  passedOpen: boolean | undefined,
-  storedOpen: boolean,
-): boolean {
-  const isControlled = passedOpen != null
-
-  if (isControlled) {
-    return passedOpen
-  }
-
-  return storedOpen
 }
 
 function readSelectedLabel(

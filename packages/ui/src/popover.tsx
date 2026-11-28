@@ -22,6 +22,7 @@ import {
 
 import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
+import { useControlledOpen } from './use-controlled-open'
 
 type PopoverSide = 'top' | 'right' | 'bottom' | 'left'
 
@@ -119,13 +120,16 @@ export function Popover({
   style,
   entrance = 'rise',
 }: PopoverProps) {
-  const [storedOpen, setStoredOpen] = useState(defaultOpen)
+  const { isOpen, changeOpen } = useControlledOpen(
+    open,
+    defaultOpen,
+    onOpenChange,
+  )
   const [measuredRect, setMeasuredRect] = useState<PopoverAnchorRect | null>(
     null,
   )
   // The anchor wins, so a later trigger layout does not replace it.
   const isAnchorPlacedRef = useRef(false)
-  const isOpen = readOpenFlag(open, storedOpen)
 
   function storeTriggerRect(nextRect: PopoverAnchorRect) {
     const hasAnchorAlready = isAnchorPlacedRef.current
@@ -140,22 +144,6 @@ export function Popover({
   function storeAnchorRect(nextRect: PopoverAnchorRect) {
     isAnchorPlacedRef.current = true
     setMeasuredRect(nextRect)
-  }
-
-  function changeOpen(nextOpen: boolean) {
-    const isUncontrolled = open == null
-
-    if (isUncontrolled) {
-      setStoredOpen(nextOpen)
-    }
-
-    const isMissingChange = onOpenChange == null
-
-    if (isMissingChange) {
-      return
-    }
-
-    onOpenChange(nextOpen)
   }
 
   const shared: PopoverShared = {
@@ -538,16 +526,6 @@ export function pickPopoverOrigin(
       return { left, top }
     }
   }
-}
-
-function readOpenFlag(passedOpen: boolean | undefined, storedOpen: boolean) {
-  const isControlled = passedOpen != null
-
-  if (isControlled) {
-    return passedOpen
-  }
-
-  return storedOpen
 }
 
 function readCardHeight(storedHeight: number | null) {

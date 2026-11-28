@@ -21,6 +21,7 @@ import { CheckMark } from './check-mark'
 import { Entrance, type EntrancePreset } from './entrance'
 import { ChevronRightMark } from './marks'
 import { theme } from './theme'
+import { useControlledOpen } from './use-controlled-open'
 
 type MenuVariant = 'default' | 'destructive'
 
@@ -48,11 +49,6 @@ interface SubOpen {
 interface MenuRadioSelection {
   selectedChoice: string | null
   pickChoice: (choice: string) => void
-}
-
-interface OpenFlag {
-  isOpen: boolean
-  changeOpen: (nextOpen: boolean) => void
 }
 
 interface MenuFace {
@@ -243,7 +239,7 @@ export function ContextMenu({
   children,
   entrance = 'rise',
 }: ContextMenuProps) {
-  const openFlag = useOpenFlag(open, defaultOpen, onOpenChange)
+  const openFlag = useControlledOpen(open, defaultOpen, onOpenChange)
   const [pressPoint, setPressPoint] = useState<PressPoint>(
     createRestingPressPoint,
   )
@@ -548,7 +544,7 @@ export function ContextMenuSub({
   onOpenChange,
   children,
 }: ContextMenuSubProps) {
-  const subOpen = useOpenFlag(open, defaultOpen, onOpenChange)
+  const subOpen = useControlledOpen(open, defaultOpen, onOpenChange)
 
   return (
     <sharedSubOpen.Provider value={subOpen}>{children}</sharedSubOpen.Provider>
@@ -753,19 +749,6 @@ function createRestingPressPoint(): PressPoint {
   }
 }
 
-function readOpenFlag(
-  passedOpen: boolean | undefined,
-  storedOpen: boolean,
-): boolean {
-  const isControlled = passedOpen != null
-
-  if (isControlled) {
-    return passedOpen
-  }
-
-  return storedOpen
-}
-
 function pickNextMenuChecked(checked: MenuChecked): boolean {
   switch (checked) {
     case 'indeterminate':
@@ -911,36 +894,6 @@ function readIsRadioSelected(
   }
 
   return selectedChoice == choice
-}
-
-function useOpenFlag(
-  open: boolean | undefined,
-  defaultOpen: boolean,
-  onOpenChange: OpenChange | undefined,
-): OpenFlag {
-  const [storedOpen, setStoredOpen] = useState(defaultOpen)
-  const isOpen = readOpenFlag(open, storedOpen)
-
-  function changeOpen(nextOpen: boolean) {
-    const isUncontrolled = open == null
-
-    if (isUncontrolled) {
-      setStoredOpen(nextOpen)
-    }
-
-    const isMissingChange = onOpenChange == null
-
-    if (isMissingChange) {
-      return
-    }
-
-    onOpenChange(nextOpen)
-  }
-
-  return {
-    isOpen,
-    changeOpen,
-  }
 }
 
 function useMenuOpen(): MenuOpen {
