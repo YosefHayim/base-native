@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 import { PageHeader, type PageHeaderLayout } from 'base-native/page-header'
+import { expect } from 'storybook/test'
 
 import copy from '@/copy/page-header.json'
 
@@ -42,10 +43,21 @@ export default meta
 
 type Story = StoryObj<typeof meta>
 
+type PlayStep = Parameters<NonNullable<Story['play']>>[0]
+
+async function showTheActions({ canvas }: PlayStep) {
+  await expect(canvas.getByText(copy.supporting)).toBeVisible()
+  await expect(canvas.getByRole('button', { name: copy.primary })).toBeVisible()
+  await expect(
+    canvas.getByRole('button', { name: copy.secondary }),
+  ).toBeVisible()
+}
+
 export const Simple: Story = {
   args: {
     layout: 'simple',
   },
+  play: showTheActions,
 }
 
 export const Avatar: Story = {

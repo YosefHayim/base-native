@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 import { Kbd, KbdGroup } from 'base-native/kbd'
+import { expect } from 'storybook/test'
 
 import copy from '@/copy/kbd.json'
 
@@ -21,4 +22,13 @@ export default meta
 
 type Story = StoryObj<typeof meta>
 
-export const Shortcut: Story = {}
+type PlayStep = Parameters<NonNullable<Story['play']>>[0]
+
+async function showTheShortcut({ canvas }: PlayStep) {
+  await expect(canvas.getByText(copy.modifier)).toBeVisible()
+  await expect(canvas.getByText(copy.letter)).toBeVisible()
+}
+
+export const Shortcut: Story = {
+  play: showTheShortcut,
+}

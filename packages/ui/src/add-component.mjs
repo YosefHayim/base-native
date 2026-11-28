@@ -136,51 +136,76 @@ function copyComponentFiles(copyRequest) {
   mkdirSync(copyRequest.destinationDirectory, { recursive: true })
 
   const written = []
+  const skipped = []
+  const shouldOverwrite = copyRequest.force == true
 
   for (const filePath of files) {
     const fileName = basename(filePath)
     const destination = join(copyRequest.destinationDirectory, fileName)
     const isAlreadyThere = existsSync(destination)
+    const shouldSkip = isAlreadyThere && shouldOverwrite == false
 
-    if (isAlreadyThere) {
-      throw new Error(`${fileName} is already in the destination`)
+    if (shouldSkip) {
+      skipped.push(destination)
+      continue
     }
 
     copyFileSync(filePath, destination)
     written.push(destination)
   }
 
-  return written
+  return { written, skipped }
 }
 
 function printUsage() {
-  console.error('usage: base-native add <name>')
+  console.error('usage: base-native [add] <name> [--force]')
 }
 
 function readSourceDirectory() {
   return dirname(fileURLToPath(import.meta.url))
 }
 
-function runAdd(name) {
+function readAddArguments(args) {
+  const force = args.includes('--force')
+  const name = args.find(function findName(arg) {
+    return arg != '--force'
+  })
+  const isUnknownFlag = args.some(function findUnknownFlag(arg) {
+    return arg.startsWith('--') && arg != '--force'
+  })
+
+  if (isUnknownFlag) {
+    return { force, name, hasBadFlag: true }
+  }
+
+  return { force, name, hasBadFlag: false }
+}
+
+function runAdd(name, force) {
   const destinationDirectory = join(process.cwd(), 'components', 'ui')
 
   try {
-    const written = copyComponentFiles({
+    const copied = copyComponentFiles({
       sourceDirectory: readSourceDirectory(),
       name,
       destinationDirectory,
+      force,
     })
-    const isUnknown = written == null
+    const isUnknown = copied == null
 
     if (isUnknown) {
-      return { status: 'unknown', files: [] }
+      return { status: 'unknown', written: [], skipped: [] }
     }
 
-    return { status: 'written', files: written }
+    return {
+      status: 'written',
+      written: copied.written,
+      skipped: copied.skipped,
+    }
   } catch (error) {
     console.error({ error })
 
-    return { status: 'failed', files: [] }
+    return { status: 'failed', written: [], skipped: [] }
   }
 }
 
@@ -197,39 +222,46 @@ function readExitCode(outcome) {
   }
 }
 
-function printWritten(outcome) {
-  function printFile(filePath) {
+function printOutcome(outcome) {
+  function printWritten(filePath) {
     console.log(filePath)
   }
 
-  outcome.files.forEach(printFile)
+  function printSkipped(filePath) {
+    console.log(`skipped ${filePath}`)
+  }
+
+  outcome.written.forEach(printWritten)
+  outcome.skipped.forEach(printSkipped)
+
+  const hasSkipped = outcome.skipped.length > 0
+
+  if (hasSkipped) {
+    console.log('existing files kept; use --force to overwrite')
+  }
 }
 
 function runCli() {
   const command = process.argv[2]
-  const name = process.argv[3]
-  const isAdd = command == 'add'
+  const isExplicitAdd = command == 'add'
+  const args = isExplicitAdd ? process.argv.slice(3) : process.argv.slice(2)
 
-  if (isAdd == false) {
+  if (args.length == 0) {
     printUsage()
     process.exit(2)
   }
 
+  const addArguments = readAddArguments(args)
+  const name = addArguments.name
   const isNameMissing = name == null
-
-  if (isNameMissing) {
-    printUsage()
-    process.exit(2)
-  }
-
   const isNameEmpty = name == ''
 
-  if (isNameEmpty) {
+  if (isNameMissing || isNameEmpty || addArguments.hasBadFlag) {
     printUsage()
     process.exit(2)
   }
 
-  const outcome = runAdd(name)
+  const outcome = runAdd(name, addArguments.force)
   const isUnknown = outcome.status == 'unknown'
 
   if (isUnknown) {
@@ -240,7 +272,7 @@ function runCli() {
   const isWritten = outcome.status == 'written'
 
   if (isWritten) {
-    printWritten(outcome)
+    printOutcome(outcome)
   }
 
   process.exit(readExitCode(outcome))
@@ -263,4 +295,9 @@ if (isDirectRun) {
   runCli()
 }
 
-export { copyComponentFiles, listComponentFiles, pickComponentFile }
+export {
+  copyComponentFiles,
+  listComponentFiles,
+  pickComponentFile,
+  readAddArguments,
+}

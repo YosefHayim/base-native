@@ -4,6 +4,7 @@ import {
   type ActivityGaugeRing,
   type ActivityGaugeSize,
 } from 'base-native/activity-gauge'
+import { expect } from 'storybook/test'
 
 import copy from '@/copy/activity-gauge.json'
 
@@ -44,6 +45,14 @@ export default meta
 
 type Story = StoryObj<typeof meta>
 
+type PlayStep = Parameters<NonNullable<Story['play']>>[0]
+
+async function showTheGauge({ canvas }: PlayStep) {
+  await expect(canvas.getByText(copy.centerTitle)).toBeVisible()
+  await expect(canvas.getByText(copy.centerSubtitle)).toBeVisible()
+  await expect(canvas.getByText(copy.walkLabel)).toBeVisible()
+}
+
 export const ExtraSmall: Story = {
   args: {
     size: 'extraSmall',
@@ -60,6 +69,7 @@ export const Medium: Story = {
   args: {
     size: 'medium',
   },
+  play: showTheGauge,
 }
 
 export const Large: Story = {

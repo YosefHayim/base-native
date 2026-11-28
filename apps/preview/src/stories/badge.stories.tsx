@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 import { Badge } from 'base-native/badge'
+import { expect } from 'storybook/test'
 
 import copy from '@/copy/badge.json'
 
@@ -15,7 +16,15 @@ export default meta
 
 type Story = StoryObj<typeof meta>
 
-export const Default: Story = {}
+type PlayStep = Parameters<NonNullable<Story['play']>>[0]
+
+async function showTheBadge({ canvas }: PlayStep) {
+  await expect(canvas.getByText(copy.defaultLabel)).toBeVisible()
+}
+
+export const Default: Story = {
+  play: showTheBadge,
+}
 
 export const Secondary: Story = {
   args: {

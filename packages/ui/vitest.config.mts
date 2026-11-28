@@ -17,8 +17,15 @@ export default defineConfig({
     },
   },
   test: {
+    globals: true,
     deps: {
-      inline: ['react-native', 'react-native-svg'],
+      optimizer: {
+        ssr: {
+          enabled: true,
+          include: ['@testing-library/react-native', 'test-renderer'],
+        },
+      },
     },
+    setupFiles: ['./vitest.setup.ts'],
   },
 })

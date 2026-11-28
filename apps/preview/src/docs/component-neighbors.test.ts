@@ -21,7 +21,7 @@ const colorPicker: DocsLink = {
 const links = [accordion, alert, colorPicker]
 
 function hidesBothWhenThePathIsNotAComponent() {
-  const pair = pickComponentNeighbors(links, '/benchmark')
+  const pair = pickComponentNeighbors(links, '/screens')
 
   expect(pair.previous).toBeNull()
   expect(pair.next).toBeNull()

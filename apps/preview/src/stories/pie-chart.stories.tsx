@@ -4,6 +4,7 @@ import {
   type PieChartLayout,
   type PieSlice,
 } from 'base-native/pie-chart'
+import { expect } from 'storybook/test'
 
 import copy from '@/copy/pie-chart.json'
 
@@ -36,6 +37,13 @@ export default meta
 
 type Story = StoryObj<typeof meta>
 
+type PlayStep = Parameters<NonNullable<Story['play']>>[0]
+
+async function showTheLegend({ canvas }: PlayStep) {
+  await expect(canvas.getByText(copy.designName)).toBeVisible()
+  await expect(canvas.getByText(copy.researchName)).toBeVisible()
+}
+
 export const Pie: Story = {
   args: {
     layout: 'pie',
@@ -52,6 +60,7 @@ export const WithLegend: Story = {
   args: {
     layout: 'legend',
   },
+  play: showTheLegend,
 }
 
 export const Labeled: Story = {

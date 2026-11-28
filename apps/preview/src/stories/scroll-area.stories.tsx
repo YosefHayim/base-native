@@ -1,7 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 import { ScrollBar } from 'base-native/scroll-area'
 import { StyleSheet, View } from 'react-native'
+import { expect } from 'storybook/test'
 
+import copy from '@/copy/scroll-area.json'
 import { ScrollAreaPreview } from '@/pages/scroll-area-preview'
 
 const barSlotHeight = 176
@@ -45,7 +47,22 @@ export default meta
 
 type Story = StoryObj<typeof meta>
 
-export const Scrolling: Story = {}
+type PlayStep = Parameters<NonNullable<Story['play']>>[0]
+
+async function showTheScrollableLines({ canvas }: PlayStep) {
+  const firstLine = copy.lines[0]
+
+  if (firstLine == null) {
+    throw new Error('first line missing')
+  }
+
+  await expect(canvas.getByText(copy.frameTitle)).toBeVisible()
+  await expect(canvas.getByText(firstLine)).toBeVisible()
+}
+
+export const Scrolling: Story = {
+  play: showTheScrollableLines,
+}
 
 export const Vertical: Story = {
   render: showVerticalBar,

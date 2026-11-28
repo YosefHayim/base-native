@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 import { RadarChart, type RadarScore } from 'base-native/radar-chart'
+import { expect } from 'storybook/test'
 
 import copy from '@/copy/radar-chart.json'
 
@@ -30,4 +31,13 @@ export default meta
 
 type Story = StoryObj<typeof meta>
 
-export const Scores: Story = {}
+type PlayStep = Parameters<NonNullable<Story['play']>>[0]
+
+async function showTheScores({ canvas }: PlayStep) {
+  await expect(canvas.getByText(copy.clarity)).toBeVisible()
+  await expect(canvas.getByText(copy.reach)).toBeVisible()
+}
+
+export const Scores: Story = {
+  play: showTheScores,
+}

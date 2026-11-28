@@ -21,7 +21,7 @@ npm install base-native
 npx base-native add button
 ```
 
-That writes the control, and the files it imports, into `components/ui/`.
+`npx base-native button` works too. That writes the control, and the files it imports, into `components/ui/`. Running it again keeps files you already have; pass `--force` to replace them. There is no config file. To change a variant or a size, edit the copied file's `looks` StyleSheet and its `variant` or `size` union.
 
 ## Usage
 
@@ -53,8 +53,6 @@ Active. Version 1.0.0 is the first npm release.
 
 It does not style with Tailwind, and it does not wrap platform controls from SwiftUI or Jetpack Compose.
 
-The benchmark page times `requestAnimationFrame` gaps on the JavaScript thread of the machine you run it on. It does not time the GPU, the UI thread, or a phone.
-
 ## Development
 
 ```bash
@@ -65,7 +63,7 @@ pnpm test
 pnpm storybook
 ```
 
-Storybook serves on http://127.0.0.1:6006. The gallery command does not load it, so the gallery bundle stays free of Storybook.
+Storybook serves on http://127.0.0.1:6006. The gallery command does not load it, so the gallery bundle stays free of Storybook. Component behavior is covered twice: Storybook `play` assertions and Vitest tests with React Native Testing Library.
 
 The gallery needs [pnpm](https://pnpm.io/) 10.
 

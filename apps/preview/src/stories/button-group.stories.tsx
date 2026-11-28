@@ -5,6 +5,7 @@ import {
   ButtonGroupSeparator,
   ButtonGroupText,
 } from 'base-native/button-group'
+import { expect } from 'storybook/test'
 
 import copy from '@/copy/button-group.json'
 
@@ -46,7 +47,16 @@ export default meta
 
 type Story = StoryObj<typeof meta>
 
-export const Horizontal: Story = {}
+type PlayStep = Parameters<NonNullable<Story['play']>>[0]
+
+async function showTheRow({ canvas }: PlayStep) {
+  await expect(canvas.getByText(copy.leading)).toBeVisible()
+  await expect(canvas.getByText(copy.trailing)).toBeVisible()
+}
+
+export const Horizontal: Story = {
+  play: showTheRow,
+}
 
 export const Vertical: Story = {
   args: {
