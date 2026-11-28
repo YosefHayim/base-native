@@ -1,6 +1,6 @@
 {
   "name": "base-native",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "Styled React Native controls you copy into the app, written with StyleSheet and Animated.",
   "keywords": [
     "react-native",
@@ -181,8 +181,8 @@
     "src"
   ],
   "scripts": {
-    "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "react-native-svg": "15.16.0"

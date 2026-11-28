@@ -6,7 +6,11 @@
     "orientation": "portrait",
     "userInterfaceStyle": "light",
     "web": {
-      "favicon": "./public/favicon.png"
+      "favicon": "./public/favicon.png",
+      "output": "static"
+    },
+    "experiments": {
+      "baseUrl": "/base-native"
     },
     "plugins": ["expo-router"],
     "ios": {

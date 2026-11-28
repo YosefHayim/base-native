@@ -23,12 +23,12 @@
   "author": "YosefHayim",
   "scripts": {
     "dev": "pnpm --filter preview dev",
-    "storybook": "pnpm --filter preview storybook",
-    "test:storybook": "pnpm --filter preview test:storybook",
     "lint": "biome check . --error-on-warnings",
     "lint:eslint": "eslint .",
-    "typecheck": "pnpm -r --if-present typecheck",
-    "test": "pnpm -r --if-present test"
+    "storybook": "pnpm --filter preview storybook",
+    "test": "pnpm -r --if-present test",
+    "test:storybook": "pnpm --filter preview test:storybook",
+    "typecheck": "pnpm -r --if-present typecheck"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.8",

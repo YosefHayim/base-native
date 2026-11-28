@@ -1,4 +1,5 @@
-import { mkdtempSync, readFileSync, rmSync } from 'node:fs'
+import { execFileSync } from 'node:child_process'
+import { mkdtempSync, readFileSync, rmSync, symlinkSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -95,4 +96,29 @@ describe('copyComponentFiles', function describeCopyComponentFiles() {
     'copies the button into the destination',
     copiesTheButtonIntoTheDestination,
   )
+})
+
+function runsTheCliThroughASymlink() {
+  const root = mkdtempSync(join(tmpdir(), 'base-native-cli-'))
+  const cliPath = join(sourceDirectory, 'add-component.mjs')
+  const linkPath = join(root, 'base-native')
+
+  try {
+    symlinkSync(cliPath, linkPath)
+
+    execFileSync(process.execPath, [linkPath, 'add', 'button'], { cwd: root })
+
+    const buttonCopy = readFileSync(
+      join(root, 'components', 'ui', 'button.tsx'),
+      'utf8',
+    )
+
+    expect(buttonCopy).toContain('export function Button')
+  } finally {
+    rmSync(root, { recursive: true })
+  }
+}
+
+describe('CLI', function describeCli() {
+  test('runs through an npm-style symlink', runsTheCliThroughASymlink)
 })
