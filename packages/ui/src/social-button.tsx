@@ -8,28 +8,7 @@ import { theme } from './theme'
 
 const SOCIAL_ICON_SIDE = 20
 
-export type SocialPlatform =
-  | 'google'
-  | 'facebook'
-  | 'apple'
-  | 'twitter'
-  | 'figma'
-  | 'dribble'
-  | 'github'
-  | 'microsoft'
-  | 'discord'
-  | 'slack'
-  | 'linkedin'
-  | 'gitlab'
-  | 'twitch'
-  | 'spotify'
-  | 'dropbox'
-  | 'reddit'
-  | 'notion'
-  | 'amazon'
-  | 'line'
-  | 'tiktok'
-  | 'zoom'
+export type SocialPlatform = Exclude<BrandIconName, 'google-play'>
 
 export type SocialTone = 'brand' | 'color' | 'gray'
 export type SocialButtonSize = 'm' | 'l'
@@ -55,13 +34,11 @@ interface SocialButtonProps {
 }
 
 function SocialMark({ color, platform }: SocialMarkProps): ReactNode {
-  const name = readBrandIconName(platform)
-
   return (
     <BrandIcon
       color={color ?? undefined}
       height={SOCIAL_ICON_SIDE}
-      name={name}
+      name={platform}
       width={SOCIAL_ICON_SIDE}
     />
   )
@@ -149,6 +126,10 @@ const looks = StyleSheet.create({
   },
 })
 
+export function listSocialPlatforms(): readonly SocialPlatform[] {
+  return SOCIAL_PLATFORMS
+}
+
 function readControlSide(size: SocialButtonSize): number {
   switch (size) {
     case 'm':
@@ -156,73 +137,6 @@ function readControlSide(size: SocialButtonSize): number {
 
     case 'l':
       return theme.controlHeightLarge
-  }
-}
-
-function readBrandIconName(platform: SocialPlatform): BrandIconName {
-  switch (platform) {
-    case 'google':
-      return 'google'
-
-    case 'facebook':
-      return 'facebook'
-
-    case 'apple':
-      return 'apple'
-
-    case 'twitter':
-      return 'twitter'
-
-    case 'figma':
-      return 'figma'
-
-    case 'dribble':
-      return 'dribble'
-
-    case 'github':
-      return 'github'
-
-    case 'microsoft':
-      return 'microsoft'
-
-    case 'discord':
-      return 'discord'
-
-    case 'slack':
-      return 'slack'
-
-    case 'linkedin':
-      return 'linkedin'
-
-    case 'gitlab':
-      return 'gitlab'
-
-    case 'twitch':
-      return 'twitch'
-
-    case 'spotify':
-      return 'spotify'
-
-    case 'dropbox':
-      return 'dropbox'
-
-    case 'reddit':
-      return 'reddit'
-
-    case 'notion':
-      return 'notion'
-
-    case 'amazon':
-      return 'amazon'
-
-    case 'line':
-      return 'line'
-
-    case 'tiktok':
-      return 'tiktok'
-
-    case 'zoom':
-      return 'zoom'
   }
 }
 
@@ -285,7 +199,7 @@ function readIsForegroundPlate(platform: SocialPlatform): boolean {
 }
 
 function readBrandColor(platform: SocialPlatform): string {
-  const definition = readBrandIconDefinition(readBrandIconName(platform))
+  const definition = readBrandIconDefinition(platform)
 
   return definition.color
 }
@@ -439,3 +353,27 @@ function readBorderColor(platform: SocialPlatform, tone: SocialTone): string {
 
   return readBrandPlate(platform)
 }
+
+const SOCIAL_PLATFORMS = [
+  'google',
+  'facebook',
+  'apple',
+  'twitter',
+  'figma',
+  'dribble',
+  'github',
+  'microsoft',
+  'discord',
+  'slack',
+  'linkedin',
+  'gitlab',
+  'twitch',
+  'spotify',
+  'dropbox',
+  'reddit',
+  'notion',
+  'amazon',
+  'line',
+  'tiktok',
+  'zoom',
+] as const satisfies readonly SocialPlatform[]
