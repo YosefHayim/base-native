@@ -2,7 +2,7 @@ import { Button as ExpoButton, Host } from '@expo/ui'
 import { defaultConfig as tamaguiDefaults } from '@tamagui/config/v6'
 import { Button, type ButtonVariant } from 'base-native/button'
 import { theme } from 'base-native/theme'
-import { useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 import { Button as PaperButton, PaperProvider } from 'react-native-paper'
 import {
@@ -11,7 +11,12 @@ import {
   TamaguiProvider,
 } from 'tamagui'
 
+import {
+  type DeviceReading,
+  readNativeReadings,
+} from '../benchmark/device-readings'
 import type { FrameReport } from '../benchmark/frame-report'
+import type { SampleKind } from '../benchmark/sample-kind'
 import {
   type FrameSampleRequest,
   useFrameSample,
@@ -23,8 +28,6 @@ const pageGap = 28
 const pageMaxWidth = 1040
 const headingGap = 8
 const galleryTamagui = createTamagui(tamaguiDefaults)
-
-type SampleKind = 'buttons' | 'paper' | 'tamagui' | 'expoUi' | 'views'
 
 interface StoredReports {
   buttons: FrameReport | null
@@ -60,9 +63,14 @@ interface SampleFiguresProps {
   report: FrameReport | null
 }
 
+interface NativeFiguresProps {
+  readings: readonly DeviceReading[]
+}
+
 interface SampleRowProps {
   run: SampleRun
   report: FrameReport | null
+  readings: readonly DeviceReading[]
   runningKind: SampleKind | null
   isSampling: boolean
   onStart: (kind: SampleKind) => void
@@ -222,9 +230,65 @@ function SampleFigures({ report }: SampleFiguresProps) {
   return <View style={looks.figures}>{figures.map(showFigure)}</View>
 }
 
+function readDeviceName(reading: DeviceReading) {
+  switch (reading.device) {
+    case 'iosSimulator':
+      return en.iosSimulatorName
+    case 'androidEmulator':
+      return en.androidEmulatorName
+  }
+}
+
+function readGpuLabel(reading: DeviceReading) {
+  switch (reading.device) {
+    case 'iosSimulator':
+      return en.iosNativeGpuLabel
+    case 'androidEmulator':
+      return en.androidNativeGpuLabel
+  }
+}
+
+function showNativeReading(reading: DeviceReading) {
+  const figures = [
+    {
+      label: en.nativeCpuLabel,
+      reading: `${reading.cpuPercent.toFixed(1)}%`,
+    },
+    {
+      label: readGpuLabel(reading),
+      reading: readMilliseconds(reading.renderFrameMilliseconds),
+    },
+  ]
+
+  return (
+    <View key={reading.device} style={looks.nativeReading}>
+      <Text style={looks.nativeDevice}>
+        {`${readDeviceName(reading)} · ${en.releaseBuild}`}
+      </Text>
+      <View style={looks.figures}>{figures.map(showFigure)}</View>
+    </View>
+  )
+}
+
+function NativeFigures({ readings }: NativeFiguresProps) {
+  const isEmpty = readings.length == 0
+
+  if (isEmpty) {
+    return <Text style={looks.waiting}>{en.nativeReadingUnavailable}</Text>
+  }
+
+  return (
+    <View style={looks.nativeReadings}>
+      <Text style={looks.nativeTitle}>{en.nativeReadingsTitle}</Text>
+      {readings.map(showNativeReading)}
+    </View>
+  )
+}
+
 function SampleRow({
   run,
   report,
+  readings,
   runningKind,
   isSampling,
   onStart,
@@ -242,6 +306,7 @@ function SampleRow({
       </View>
 
       <SampleFigures report={report} />
+      <NativeFigures readings={readings} />
     </View>
   )
 }
@@ -365,7 +430,11 @@ function CopyList({ kind, renderTick }: CopyListProps) {
   }
 }
 
-export function BenchmarkScreen() {
+interface BenchmarkScreenProps {
+  profileKind?: SampleKind | null
+}
+
+export function BenchmarkScreen({ profileKind = null }: BenchmarkScreenProps) {
   const nextRunId = useRef(0)
   const [request, setRequest] = useState<FrameSampleRequest | null>(null)
   const [sampleKind, setSampleKind] = useState<SampleKind | null>(null)
@@ -414,18 +483,40 @@ export function BenchmarkScreen() {
 
   saveFinishedSample(finishedSample)
 
-  function startSample(kind: SampleKind) {
-    const isBusy = request != null
+  const startSample = useCallback(
+    function startSample(kind: SampleKind) {
+      const isBusy = request != null
 
-    if (isBusy) {
-      return
-    }
+      if (isBusy) {
+        return
+      }
 
-    const runId = nextRunId.current + 1
-    nextRunId.current = runId
-    setSampleKind(kind)
-    setRequest({ runId })
-  }
+      const runId = nextRunId.current + 1
+      nextRunId.current = runId
+      setSampleKind(kind)
+      setRequest({ runId })
+    },
+    [request],
+  )
+
+  useEffect(
+    function repeatProfileSample() {
+      const isIdle = profileKind == null || request != null
+
+      if (isIdle) {
+        return
+      }
+
+      const timer = setTimeout(function startNextSample() {
+        startSample(profileKind)
+      }, 100)
+
+      return function cancelNextSample() {
+        clearTimeout(timer)
+      }
+    },
+    [profileKind, request, startSample],
+  )
 
   const isSampling = request != null
 
@@ -447,6 +538,7 @@ export function BenchmarkScreen() {
         key={run.kind}
         isSampling={isSampling}
         onStart={startSample}
+        readings={readNativeReadings(run.kind)}
         report={report}
         run={run}
         runningKind={sampleKind}
@@ -459,12 +551,18 @@ export function BenchmarkScreen() {
       <View style={looks.heading}>
         <Text style={looks.title}>{en.benchmarkTitle}</Text>
         <Text style={looks.paragraph}>{en.benchmarkBody}</Text>
+        {profileKind == null ? null : (
+          <Text style={looks.limit}>
+            {`${en.benchmarkProfiling} · ${profileKind}`}
+          </Text>
+        )}
       </View>
 
       <View style={looks.table}>{SAMPLE_RUNS.map(renderSampleRow)}</View>
 
       <View style={looks.notes}>
         <Text style={looks.limit}>{en.benchmarkLimit}</Text>
+        <Text style={looks.limit}>{en.nativeReadingsLimit}</Text>
         <Text style={looks.limit}>{en.nativeWindLimit}</Text>
         <Text style={looks.limit}>{en.tamaguiRuntimeLimit}</Text>
       </View>
@@ -535,6 +633,22 @@ const looks = StyleSheet.create({
     fontSize: theme.bodySize,
   },
   waiting: {
+    color: theme.mutedForeground,
+    fontSize: theme.labelSize,
+  },
+  nativeReadings: {
+    gap: 6,
+    marginTop: 4,
+  },
+  nativeTitle: {
+    color: theme.mutedForeground,
+    fontSize: theme.labelSize,
+    fontWeight: '600',
+  },
+  nativeReading: {
+    gap: 4,
+  },
+  nativeDevice: {
     color: theme.mutedForeground,
     fontSize: theme.labelSize,
   },

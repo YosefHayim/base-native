@@ -51,7 +51,7 @@ Active. Version 1.0.0 is the first npm release.
 
 It does not style with Tailwind, and it does not wrap platform controls from SwiftUI or Jetpack Compose.
 
-The benchmark page times `requestAnimationFrame` gaps on the JavaScript thread of the machine you run it on. It does not time the GPU, the UI thread, or a phone.
+The benchmark page times `requestAnimationFrame` gaps on the JavaScript thread of the machine you run it on. Next to those numbers it shows measured CPU and GPU/render frame readings from release builds on an iOS Simulator and an Android Emulator. Those readings are simulator/emulator results on the host machine, not phone results.
 
 ## Development
 
