@@ -28,15 +28,16 @@ jobs:
 
       - uses: actions/setup-node@v7.1.0
         with:
-          node-version-file: .node-version
+          node-version-file: package.json
           package-manager-cache: false
 
       - name: Read current Node version
         id: current
         run: |
-          current=$(tr -d '[:space:]' < .node-version)
+          current=$(node -p "require('./package.json').engines.node")
           case "$current" in
-            ''|*[!0-9.]*) echo "Invalid .node-version: $current" >&2; exit 1 ;;
+            [0-9]*.x) ;;
+            *) echo "Invalid engines.node in package.json: $current" >&2; exit 1 ;;
           esac
           echo "major=${current%%.*}" >> "$GITHUB_OUTPUT"
 
@@ -82,11 +83,11 @@ jobs:
           REPO: ${{ github.repository }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
-          printf '%s\n' "$TARGET_MAJOR" > .node-version
+          node -e "const fs = require('node:fs'); const packageManifest = JSON.parse(fs.readFileSync('package.json', 'utf8')); packageManifest.engines.node = process.env.TARGET_MAJOR + '.x'; fs.writeFileSync('package.json', JSON.stringify(packageManifest, null, 2) + '\n');"
           {
             echo "Node $TARGET_MAJOR is the latest LTS in [nodejs.org/dist/index.json](https://nodejs.org/dist/index.json)."
             echo
-            echo "This updates \`.node-version\` from $CURRENT_MAJOR to $TARGET_MAJOR. CI and publish use this file."
+            echo "This updates \`engines.node\` in \`package.json\` from $CURRENT_MAJOR to $TARGET_MAJOR. CI and publish use this file."
             echo
             echo 'Manual review required. Approve the checks if GitHub asks, then merge only after they pass.'
             echo
@@ -96,7 +97,7 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git checkout -B "$BRANCH"
-          git add .node-version
+          git add package.json
 
           if git diff --cached --quiet; then
             echo "Node version is already $TARGET_MAJOR on $BRANCH"
