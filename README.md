@@ -101,7 +101,7 @@ A control is a `View`, `Text`, `Pressable`, or `Modal`. Motion is `Animated`. Th
 
 ## Status and scope
 
-Active. Version **2.0.0** is the current npm release. Peer dependencies are **React 19.3.0 and React Native 0.88.1**. Controls that draw flags, icons, charts, QR codes, and similar artwork use `react-native-svg`.
+Active. Version **2.0.1** is the current npm release. Peer dependencies are **React 19.3.0 and React Native 0.88.1**. Controls that draw flags, icons, charts, QR codes, and similar artwork use `react-native-svg`.
 
 It does not style with Tailwind, and it does not wrap platform controls from SwiftUI or Jetpack Compose.
 
@@ -128,7 +128,7 @@ pnpm storybook
 
 Storybook serves on http://127.0.0.1:6006. The gallery command does not load it, so the gallery bundle stays free of Storybook.
 
-The package version lives only in `packages/ui/package.json`. An annotated `v*` tag on the default branch must match that version; the publish workflow ships it. Agents: see [AGENTS.md](AGENTS.md).
+The package version lives only in `packages/ui/package.json`. An annotated `v*` tag on the default branch must match that version; the publish workflow ships it.
 
 ## Credits
 
