@@ -114,7 +114,7 @@ This is not a styling runtime. There is no NativeWind, Tailwind, Reanimated, Mat
 
 ## Status and scope
 
-Active. Version **1.0.4** is the current npm release. Peer dependencies are **React 19.3.0 and React Native 0.88.1**. Controls that draw flags, icons, charts, QR codes, and similar artwork use `react-native-svg`, which is installed as a direct dependency.
+Active. Version **2.0.0** is the current npm release. Peer dependencies are **React 19.3.0 and React Native 0.88.1**. Controls that draw flags, icons, charts, QR codes, and similar artwork use `react-native-svg`, which is installed as a direct dependency.
 
 It does not style with Tailwind, and it does not wrap platform controls from SwiftUI or Jetpack Compose.
 

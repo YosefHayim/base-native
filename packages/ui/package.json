@@ -1,6 +1,6 @@
 {
   "name": "base-native",
-  "version": "1.0.4",
+  "version": "2.0.0",
   "description": "Styled React Native components you copy into the app, written with StyleSheet and Animated. Inspired by Untitled UI.",
   "keywords": [
     "react-native",

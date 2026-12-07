@@ -101,7 +101,7 @@ A control is a `View`, `Text`, `Pressable`, or `Modal`. Motion is `Animated`. Th
 
 ## Status and scope
 
-Active. Version **1.0.4** is the current npm release. Peer dependencies are **React 19.3.0 and React Native 0.88.1**. Controls that draw flags, icons, charts, QR codes, and similar artwork use `react-native-svg`.
+Active. Version **2.0.0** is the current npm release. Peer dependencies are **React 19.3.0 and React Native 0.88.1**. Controls that draw flags, icons, charts, QR codes, and similar artwork use `react-native-svg`.
 
 It does not style with Tailwind, and it does not wrap platform controls from SwiftUI or Jetpack Compose.
 
