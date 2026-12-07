@@ -1,60 +1,38 @@
 import { describe, expect, test } from 'vitest'
 
-import { type CatalogueEntry, pickEntriesInGroup } from './catalogue'
+import { type CatalogueEntry, pickLiveEntries } from './catalogue'
 
 const buttonEntry: CatalogueEntry = {
   kind: 'live',
   name: 'Button',
   line: 'Open the control',
   href: '/components/button',
-  group: 'component',
 }
 
-const logInEntry: CatalogueEntry = {
-  kind: 'live',
-  name: 'Log in',
-  line: 'Open the control',
-  href: '/components/log-in',
-  group: 'screen',
+const laterEntry: CatalogueEntry = {
+  kind: 'coming',
+  name: 'Later',
+  line: 'Not yet',
 }
 
-const entries = [buttonEntry, logInEntry]
+function keepsOnlyTheLiveCards() {
+  const liveEntries = pickLiveEntries([buttonEntry, laterEntry])
 
-function keepsAComponentOffTheScreenList() {
-  const screens = pickEntriesInGroup(entries, 'screen')
-
-  expect(screens).toEqual([logInEntry])
+  expect(liveEntries).toEqual([buttonEntry])
 }
 
-function keepsAScreenOffTheComponentList() {
-  const components = pickEntriesInGroup(entries, 'component')
+function returnsAnEmptyListWhenNoCardIsLive() {
+  const liveEntries = pickLiveEntries([laterEntry])
 
-  expect(components).toEqual([buttonEntry])
+  expect(liveEntries).toEqual([])
 }
 
-function returnsAnEmptyListWhenTheGroupHasNoCards() {
-  const comingOnly: CatalogueEntry[] = [
-    { kind: 'coming', name: 'Later', line: 'Not yet' },
-  ]
-
-  const screens = pickEntriesInGroup(comingOnly, 'screen')
-
-  expect(screens).toEqual([])
-}
-
-function describePickEntriesInGroup() {
+function describePickLiveEntries() {
+  test('keeps only the live cards', keepsOnlyTheLiveCards)
   test(
-    'keeps a component off the screens list',
-    keepsAComponentOffTheScreenList,
-  )
-  test(
-    'keeps a screen off the components list',
-    keepsAScreenOffTheComponentList,
-  )
-  test(
-    'returns an empty list when the group has no cards',
-    returnsAnEmptyListWhenTheGroupHasNoCards,
+    'returns an empty list when no card is live',
+    returnsAnEmptyListWhenNoCardIsLive,
   )
 }
 
-describe('pickEntriesInGroup', describePickEntriesInGroup)
+describe('pickLiveEntries', describePickLiveEntries)

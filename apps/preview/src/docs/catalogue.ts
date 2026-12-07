@@ -96,20 +96,8 @@ export type CatalogueHref =
   | '/components/progress-steps'
   | '/components/pie-chart'
   | '/components/section-header'
-  | '/components/dashboard-01'
-  | '/components/dashboard-02'
-  | '/components/settings-02'
-  | '/components/settings-01'
-  | '/components/informational-01'
-  | '/components/informational-02'
-  | '/components/sign-up'
-  | '/components/log-in'
-  | '/components/verification'
-  | '/components/email-template'
-  | '/components/forgot-password'
   | '/components/tree-view'
   | '/components/gradient-picker'
-  | '/components/not-found'
   | '/components/date-picker'
   | '/components/color-picker'
   | '/components/illustrations'
@@ -134,16 +122,6 @@ export type CatalogueHref =
   | '/components/marketing-social-proof-sections'
   | '/components/marketing-team-sections'
   | '/components/marketing-testimonial-sections'
-  | '/components/marketing-about-pages'
-  | '/components/marketing-blog-post-pages'
-  | '/components/marketing-blog-listing-pages'
-  | '/components/marketing-contact-pages'
-  | '/components/marketing-faq-pages'
-  | '/components/marketing-landing-pages'
-  | '/components/marketing-legal-pages'
-  | '/components/marketing-pricing-pages'
-  | '/components/marketing-team-pages'
-  | '/components/marketing-error-pages'
 
 export interface CatalogueComingEntry {
   kind: 'coming'
@@ -151,16 +129,11 @@ export interface CatalogueComingEntry {
   line: string
 }
 
-export type CatalogueGroup = 'component' | 'screen'
-
-const COMPONENT_GROUP = 'component'
-
 export interface CatalogueLiveEntry {
   kind: 'live'
   name: string
   line: string
   href: CatalogueHref
-  group: CatalogueGroup
 }
 
 export type CatalogueEntry = CatalogueComingEntry | CatalogueLiveEntry
@@ -171,40 +144,17 @@ function createLiveCard(name: string, href: CatalogueHref): CatalogueLiveEntry {
     name,
     line: en.catalogueReadyLine,
     href,
-    group: COMPONENT_GROUP,
   }
 }
 
-function createScreenCard(
-  name: string,
-  href: CatalogueHref,
-): CatalogueLiveEntry {
-  return {
-    kind: 'live',
-    name,
-    line: en.catalogueReadyLine,
-    href,
-    group: 'screen',
-  }
-}
-
-export function pickEntriesInGroup(
+export function pickLiveEntries(
   entries: readonly CatalogueEntry[],
-  group: CatalogueGroup,
 ): CatalogueLiveEntry[] {
-  function isInGroup(entry: CatalogueEntry): entry is CatalogueLiveEntry {
-    const isNotLive = entry.kind != 'live'
-
-    if (isNotLive) {
-      return false
-    }
-
-    const isChosenGroup = entry.group == group
-
-    return isChosenGroup
+  function isLive(entry: CatalogueEntry): entry is CatalogueLiveEntry {
+    return entry.kind == 'live'
   }
 
-  return entries.filter(isInGroup)
+  return entries.filter(isLive)
 }
 
 export const catalogueEntries: CatalogueEntry[] = [
@@ -225,7 +175,6 @@ export const catalogueEntries: CatalogueEntry[] = [
     name: 'Button',
     line: en.buttonCatalogueLine,
     href: '/components/button',
-    group: COMPONENT_GROUP,
   },
   createLiveCard('Button group', '/components/button-group'),
   createLiveCard('Calendar', '/components/calendar'),
@@ -244,7 +193,6 @@ export const catalogueEntries: CatalogueEntry[] = [
     name: 'Dialog',
     line: en.dialogCatalogueLine,
     href: '/components/dialog',
-    group: COMPONENT_GROUP,
   },
   createLiveCard('Direction', '/components/direction'),
   createLiveCard('Dot', '/components/dot'),
@@ -289,7 +237,6 @@ export const catalogueEntries: CatalogueEntry[] = [
     name: 'Skeleton',
     line: en.skeletonCatalogueLine,
     href: '/components/skeleton',
-    group: COMPONENT_GROUP,
   },
   createLiveCard('Slider', '/components/slider'),
   createLiveCard('Social button', '/components/social-button'),
@@ -300,7 +247,6 @@ export const catalogueEntries: CatalogueEntry[] = [
     name: 'Switch',
     line: en.switchCatalogueLine,
     href: '/components/switch',
-    group: COMPONENT_GROUP,
   },
   createLiveCard('Table', '/components/table'),
   createLiveCard('Tabs', '/components/tabs'),
@@ -310,7 +256,6 @@ export const catalogueEntries: CatalogueEntry[] = [
     name: 'Text field',
     line: en.textFieldCatalogueLine,
     href: '/components/text-field',
-    group: COMPONENT_GROUP,
   },
   createLiveCard('Textarea', '/components/textarea'),
   createLiveCard('Toast', '/components/toast'),
@@ -337,18 +282,6 @@ export const catalogueEntries: CatalogueEntry[] = [
   createLiveCard('Gradient picker', '/components/gradient-picker'),
   createLiveCard('Date picker', '/components/date-picker'),
   createLiveCard('Color picker', '/components/color-picker'),
-  createScreenCard('Sign-in layouts', '/components/log-in'),
-  createScreenCard('New desk', '/components/sign-up'),
-  createScreenCard('Email code', '/components/verification'),
-  createScreenCard('Password reset', '/components/forgot-password'),
-  createScreenCard('Morning desk', '/components/dashboard-01'),
-  createScreenCard('Header reports', '/components/dashboard-02'),
-  createScreenCard('Desk settings', '/components/settings-01'),
-  createScreenCard('Account settings', '/components/settings-02'),
-  createScreenCard('Sidebar ledger', '/components/informational-01'),
-  createScreenCard('Header pages', '/components/informational-02'),
-  createScreenCard('Missing page', '/components/not-found'),
-  createScreenCard('Message plates', '/components/email-template'),
   createLiveCard('Illustrations', '/components/illustrations'),
   createLiveCard('App store buttons', '/components/mobile-app-store-buttons'),
   createLiveCard('Text editors', '/components/text-editors'),
@@ -383,20 +316,4 @@ export const catalogueEntries: CatalogueEntry[] = [
   createLiveCard('Social proof', '/components/marketing-social-proof-sections'),
   createLiveCard('Team sections', '/components/marketing-team-sections'),
   createLiveCard('Testimonials', '/components/marketing-testimonial-sections'),
-  createScreenCard('About pages', '/components/marketing-about-pages'),
-  createScreenCard('Blog post pages', '/components/marketing-blog-post-pages'),
-  createScreenCard(
-    'Blog listing pages',
-    '/components/marketing-blog-listing-pages',
-  ),
-  createScreenCard('Contact pages', '/components/marketing-contact-pages'),
-  createScreenCard('FAQ pages', '/components/marketing-faq-pages'),
-  createScreenCard('Landing pages', '/components/marketing-landing-pages'),
-  createScreenCard('Legal pages', '/components/marketing-legal-pages'),
-  createScreenCard('Pricing pages', '/components/marketing-pricing-pages'),
-  createScreenCard('Team pages', '/components/marketing-team-pages'),
-  createScreenCard(
-    'Marketing error pages',
-    '/components/marketing-error-pages',
-  ),
 ]

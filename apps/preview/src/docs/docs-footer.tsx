@@ -4,10 +4,14 @@ import { Link, usePathname } from 'expo-router'
 import { StyleSheet, Text, View } from 'react-native'
 
 import en from '../en.json'
-import { type DocsGroup, type DocsLink, docsGroups } from './docs-groups'
+import {
+  allComponentsLink,
+  type DocsGroup,
+  type DocsLink,
+  docsGroups,
+} from './docs-groups'
 
 const footerMaxWidth = 1040
-const footerScreenCount = 4
 const columnWidth = 160
 
 interface DocsFooterProps {
@@ -57,27 +61,10 @@ function createComponentColumn(group: DocsGroup | null): DocsGroup | null {
   }
 
   const picked = group.links.filter(isFooterComponent)
-  const indexLink: DocsLink = {
-    href: '/components',
-    label: en.componentsLink,
-  }
 
   return {
     title: group.title,
-    links: [indexLink, ...picked],
-  }
-}
-
-function createScreenColumn(group: DocsGroup | null): DocsGroup | null {
-  const isMissing = group == null
-
-  if (isMissing) {
-    return null
-  }
-
-  return {
-    title: group.title,
-    links: group.links.slice(0, footerScreenCount),
+    links: [allComponentsLink, ...picked],
   }
 }
 
@@ -86,13 +73,10 @@ function isGroup(group: DocsGroup | null): group is DocsGroup {
 }
 
 function createFooterColumns(): DocsGroup[] {
-  const documentation = findGroup(en.sectionsGroup)
   const componentGroup = findGroup(en.componentsGroup)
-  const screenGroup = findGroup(en.screensGroup)
   const componentColumn = createComponentColumn(componentGroup)
-  const screenColumn = createScreenColumn(screenGroup)
 
-  return [documentation, componentColumn, screenColumn].filter(isGroup)
+  return [componentColumn].filter(isGroup)
 }
 
 function FooterLink({ link }: FooterLinkProps) {

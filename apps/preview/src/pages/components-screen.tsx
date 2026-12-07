@@ -4,7 +4,7 @@ import { StyleSheet, Text, View } from 'react-native'
 import {
   type CatalogueEntry,
   catalogueEntries,
-  pickEntriesInGroup,
+  pickLiveEntries,
 } from '@/docs/catalogue'
 import {
   CatalogueCard,
@@ -14,7 +14,7 @@ import {
 } from '@/docs/catalogue-card'
 import en from '@/en.json'
 
-const componentEntries = pickEntriesInGroup(catalogueEntries, 'component')
+const componentEntries = pickLiveEntries(catalogueEntries)
 
 function showCatalogueCard(entry: CatalogueEntry) {
   return <CatalogueCard key={entry.name} entry={entry} />

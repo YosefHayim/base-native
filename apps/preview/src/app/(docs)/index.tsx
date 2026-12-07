@@ -1,5 +1,5 @@
-import { IntroductionScreen } from '@/pages/introduction-screen'
+import { ComponentsScreen } from '@/pages/components-screen'
 
-export default function IntroductionRoute() {
-  return <IntroductionScreen />
+export default function ComponentsRoute() {
+  return <ComponentsScreen />
 }
