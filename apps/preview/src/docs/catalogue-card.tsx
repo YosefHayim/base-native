@@ -429,47 +429,11 @@ function pickCatalogueSample(href: CatalogueHref): ReactNode {
     case '/components/section-header':
       return <SectionHeaderSample />
 
-    case '/components/dashboard-01':
-      return null
-
-    case '/components/dashboard-02':
-      return null
-
-    case '/components/settings-02':
-      return null
-
-    case '/components/settings-01':
-      return null
-
-    case '/components/informational-01':
-      return null
-
-    case '/components/informational-02':
-      return null
-
-    case '/components/sign-up':
-      return null
-
-    case '/components/log-in':
-      return null
-
-    case '/components/verification':
-      return null
-
-    case '/components/email-template':
-      return null
-
-    case '/components/forgot-password':
-      return null
-
     case '/components/tree-view':
       return <TreeViewSample />
 
     case '/components/gradient-picker':
       return <GradientPickerSample />
-
-    case '/components/not-found':
-      return null
 
     case '/components/date-picker':
       return <DatePickerSample />

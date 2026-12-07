@@ -2,7 +2,7 @@
   "name": "base-native-workspace",
   "version": "1.0.146",
   "private": true,
-  "description": "Styled React Native controls you copy into the app, written with StyleSheet and Animated.",
+  "description": "Styled React Native components you copy into the app, written with StyleSheet and Animated. Inspired by Untitled UI.",
   "keywords": [
     "react-native",
     "expo",

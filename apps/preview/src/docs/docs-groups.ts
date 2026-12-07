@@ -4,11 +4,11 @@ import {
   type CatalogueHref,
   type CatalogueLiveEntry,
   catalogueEntries,
-  pickEntriesInGroup,
+  pickLiveEntries,
 } from './catalogue'
 
 export interface DocsLink {
-  href: '/' | '/components' | '/screens' | '/benchmark' | CatalogueHref
+  href: '/' | CatalogueHref
   label: string
 }
 
@@ -24,28 +24,17 @@ function createComponentLink(entry: CatalogueLiveEntry): DocsLink {
   }
 }
 
-const componentEntries = pickEntriesInGroup(catalogueEntries, 'component')
+const componentEntries = pickLiveEntries(catalogueEntries)
 export const componentLinks = componentEntries.map(createComponentLink)
 
-const screenEntries = pickEntriesInGroup(catalogueEntries, 'screen')
-const screenLinks = screenEntries.map(createComponentLink)
+export const allComponentsLink: DocsLink = {
+  href: '/',
+  label: en.componentsLink,
+}
 
 export const docsGroups: DocsGroup[] = [
   {
-    title: en.sectionsGroup,
-    links: [
-      { href: '/', label: en.introductionLink },
-      { href: '/components', label: en.componentsLink },
-      { href: '/screens', label: en.screensLink },
-      { href: '/benchmark', label: en.benchmarkLink },
-    ],
-  },
-  {
     title: en.componentsGroup,
-    links: componentLinks,
-  },
-  {
-    title: en.screensGroup,
-    links: screenLinks,
+    links: [allComponentsLink, ...componentLinks],
   },
 ]

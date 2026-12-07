@@ -78,11 +78,7 @@ A text field takes `label`, `typedText`, `placeholder`, and `onType`. A switch t
 | `activity-feed`                   | `npx base-native add activity-feed`                   | `header-navigation`                    | `npx base-native add header-navigation`                    | `radar-chart`                    | `npx base-native add radar-chart`                    |
 | `section-footer`                  | `npx base-native add section-footer`                  | `metric`                               | `npx base-native add metric`                               | `inline-cta`                     | `npx base-native add inline-cta`                     |
 | `page-header`                     | `npx base-native add page-header`                     | `progress-steps`                       | `npx base-native add progress-steps`                       | `pie-chart`                      | `npx base-native add pie-chart`                      |
-| `section-header`                  | `npx base-native add section-header`                  | `dashboard-01`                         | `npx base-native add dashboard-01`                         | `dashboard-02`                   | `npx base-native add dashboard-02`                   |
-| `settings-02`                     | `npx base-native add settings-02`                     | `settings-01`                          | `npx base-native add settings-01`                          | `informational-01`               | `npx base-native add informational-01`               |
-| `informational-02`                | `npx base-native add informational-02`                | `sign-up`                              | `npx base-native add sign-up`                              | `log-in`                         | `npx base-native add log-in`                         |
-| `verification`                    | `npx base-native add verification`                    | `email-template`                       | `npx base-native add email-template`                       | `forgot-password`                | `npx base-native add forgot-password`                |
-| `tree-view`                       | `npx base-native add tree-view`                       | `gradient-picker`                      | `npx base-native add gradient-picker`                      | `not-found`                      | `npx base-native add not-found`                      |
+| `section-header`                  | `npx base-native add section-header`                  | `tree-view`                            | `npx base-native add tree-view`                            | `gradient-picker`                | `npx base-native add gradient-picker`                |
 | `date-picker`                     | `npx base-native add date-picker`                     | `color-picker`                         | `npx base-native add color-picker`                         | `brand-mark`                     | `npx base-native add brand-mark`                     |
 | `entrance`                        | `npx base-native add entrance`                        | `theme-toggle`                         | `npx base-native add theme-toggle`                         | `theme`                          | `npx base-native add theme`                          |
 | `marks`                           | `npx base-native add marks`                           | `icon`                                 | `npx base-native add icon`                                 | `brand-icon`                     | `npx base-native add brand-icon`                     |
@@ -94,10 +90,6 @@ A text field takes `label`, `typedText`, `placeholder`, and `onType`. A switch t
 | `marketing-header-navigations`    | `npx base-native add marketing-header-navigations`    | `marketing-hero-headers`               | `npx base-native add marketing-hero-headers`               | `marketing-header-sections`      | `npx base-native add marketing-header-sections`      |
 | `marketing-metrics-sections`      | `npx base-native add marketing-metrics-sections`      | `marketing-newsletter-ctas`            | `npx base-native add marketing-newsletter-ctas`            | `marketing-pricing-sections`     | `npx base-native add marketing-pricing-sections`     |
 | `marketing-social-proof-sections` | `npx base-native add marketing-social-proof-sections` | `marketing-team-sections`              | `npx base-native add marketing-team-sections`              | `marketing-testimonial-sections` | `npx base-native add marketing-testimonial-sections` |
-| `marketing-about-pages`           | `npx base-native add marketing-about-pages`           | `marketing-blog-post-pages`            | `npx base-native add marketing-blog-post-pages`            | `marketing-blog-listing-pages`   | `npx base-native add marketing-blog-listing-pages`   |
-| `marketing-contact-pages`         | `npx base-native add marketing-contact-pages`         | `marketing-faq-pages`                  | `npx base-native add marketing-faq-pages`                  | `marketing-landing-pages`        | `npx base-native add marketing-landing-pages`        |
-| `marketing-legal-pages`           | `npx base-native add marketing-legal-pages`           | `marketing-pricing-pages`              | `npx base-native add marketing-pricing-pages`              | `marketing-team-pages`           | `npx base-native add marketing-team-pages`           |
-| `marketing-error-pages`           | `npx base-native add marketing-error-pages`           |                                        |                                                            |
 
 ## How it works
 
@@ -109,11 +101,9 @@ A control is a `View`, `Text`, `Pressable`, or `Modal`. Motion is `Animated`. Th
 
 ## Status and scope
 
-Active. Version **1.0.4** is the current npm release. Peer dependencies are **React 19.3.0 and React Native 0.88.1**. Controls that draw flags, icons, charts, QR codes, and similar artwork use `react-native-svg`.
+Active. Version **2.0.0** is the current npm release. Peer dependencies are **React 19.3.0 and React Native 0.88.1**. Controls that draw flags, icons, charts, QR codes, and similar artwork use `react-native-svg`.
 
 It does not style with Tailwind, and it does not wrap platform controls from SwiftUI or Jetpack Compose.
-
-The benchmark page times `requestAnimationFrame` gaps on the JavaScript thread of the machine you run it on. It does not time the GPU, the UI thread, or a phone.
 
 ## Development
 
@@ -139,6 +129,10 @@ pnpm storybook
 Storybook serves on http://127.0.0.1:6006. The gallery command does not load it, so the gallery bundle stays free of Storybook.
 
 The package version lives only in `packages/ui/package.json`. An annotated `v*` tag on the default branch must match that version; the publish workflow ships it. Agents: see [AGENTS.md](AGENTS.md).
+
+## Credits
+
+Many of these components, and their look, were inspired by [Untitled UI](https://www.untitledui.com/). Credit for those designs goes to the Untitled UI team. base-native is an independent project and is not affiliated with Untitled UI.
 
 ## License
 
