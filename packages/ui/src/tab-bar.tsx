@@ -209,12 +209,14 @@ function TabBarTabButton({
       style={pickTabLook}
     >
       <View style={looks.iconSeat}>
-        <Icon
-          color={iconColor}
-          height={theme.controlHeightExtraSmall}
-          name={tab.icon}
-          width={theme.controlHeightExtraSmall}
-        />
+        <View style={looks.iconGlyph}>
+          <Icon
+            color={iconColor}
+            height={theme.controlHeightExtraSmall}
+            name={tab.icon}
+            width={theme.controlHeightExtraSmall}
+          />
+        </View>
         <TabBarMarkPlate count={tab.count} hasDot={tab.hasDot} />
       </View>
       <Text style={labelLook}>{tab.label}</Text>
@@ -479,6 +481,11 @@ const looks = StyleSheet.create({
     backgroundColor: theme.accent,
   },
   iconSeat: {
+    height: theme.controlHeight,
+    position: 'relative',
+    width: theme.controlHeight,
+  },
+  iconGlyph: {
     alignItems: 'center',
     height: theme.controlHeight,
     justifyContent: 'center',
@@ -501,10 +508,11 @@ const looks = StyleSheet.create({
     height: theme.switchHeight,
     justifyContent: 'center',
     minWidth: theme.switchHeight,
-    paddingHorizontal: theme.captionGap,
+    paddingHorizontal: theme.switchInset,
     position: 'absolute',
-    right: 0,
+    right: theme.captionGap,
     top: 0,
+    zIndex: 1,
   },
   countLabel: {
     color: theme.destructiveForeground,
@@ -514,12 +522,13 @@ const looks = StyleSheet.create({
   },
   markDot: {
     backgroundColor: theme.destructive,
-    borderRadius: theme.actionGap,
-    height: theme.actionGap,
+    borderRadius: theme.switchThumbSmall,
+    height: theme.switchThumbSmall,
     position: 'absolute',
-    right: 0,
+    right: theme.captionGap,
     top: 0,
-    width: theme.actionGap,
+    width: theme.switchThumbSmall,
+    zIndex: 1,
   },
   indicator: {
     backgroundColor: theme.foreground,

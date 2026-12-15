@@ -1,9 +1,12 @@
 import { TabBar, type TabBarTab } from 'base-native/tab-bar'
 import { theme } from 'base-native/theme'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 import copy from '@/copy/tab-bar.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
+import { installThemeColors } from '@/docs/theme-document'
+
+installThemeColors()
 
 const ALERT_COUNT = Number(copy.alertCount)
 
@@ -59,6 +62,8 @@ function readPageLabel(activeName: string): string {
 
 function TabBarSample() {
   const [activeName, setActiveName] = useState(copy.homeName)
+
+  useEffect(installThemeColors, [])
 
   function handleChooseTab(nextName: string) {
     setActiveName(nextName)
