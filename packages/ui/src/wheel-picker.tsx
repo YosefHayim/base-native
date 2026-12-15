@@ -1,0 +1,818 @@
+import {
+  type Dispatch,
+  type SetStateAction,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from 'react'
+import {
+  Animated,
+  type GestureResponderEvent,
+  PanResponder,
+  type StyleProp,
+  StyleSheet,
+  Text,
+  View,
+  type ViewStyle,
+} from 'react-native'
+
+import { Button } from './button'
+import { Entrance, type EntrancePreset } from './entrance'
+import { theme } from './theme'
+
+// Five slots keep the resting choice in the middle.
+const VISIBLE_CHOICE_COUNT = 5
+const CENTER_SLOT = 2
+const CHOICE_HEIGHT = theme.controlHeight
+const LANE_HEIGHT = CHOICE_HEIGHT * VISIBLE_CHOICE_COUNT
+const CENTER_OFFSET = CHOICE_HEIGHT * CENTER_SLOT
+const SNAP_MILLISECONDS = 200
+const TOOLBAR_SLOT = 96
+const FAR_CHOICE_OPACITY = 0.45
+
+export interface WheelChoice {
+  id: string
+  label: string
+}
+
+export interface WheelColumn {
+  id: string
+  choices: readonly WheelChoice[]
+}
+
+export interface WheelPickerLabels {
+  title: string
+  cancel: string
+  confirm: string
+}
+
+interface WheelPickerProps {
+  columns: readonly WheelColumn[]
+  labels: WheelPickerLabels
+  chosenIds?: readonly string[]
+  defaultChosenIds?: readonly string[]
+  open?: boolean
+  defaultOpen?: boolean
+  onConfirm?: (chosenIds: readonly string[]) => void
+  onCancel?: () => void
+  onOpenChange?: (nextOpen: boolean) => void
+  entrance?: EntrancePreset
+  style?: StyleProp<ViewStyle>
+}
+
+interface WheelDrag {
+  grantDown: number
+  grantTravel: number
+  isDragging: boolean
+  snap: ReturnType<typeof Animated.timing> | null
+  travel: number
+}
+
+interface WheelLaneSession {
+  choiceCount: number
+  drag: WheelDrag
+  onRestChoice: (nextIndex: number) => void
+  setShownIndex: Dispatch<SetStateAction<number>>
+  shift: Animated.Value
+}
+
+interface WheelColumnLaneProps {
+  choices: readonly WheelChoice[]
+  onRestChoice: (nextIndex: number) => void
+  restingIndex: number
+}
+
+export function WheelPicker({
+  columns,
+  labels,
+  chosenIds,
+  defaultChosenIds,
+  open,
+  defaultOpen = false,
+  onConfirm,
+  onCancel,
+  onOpenChange,
+  entrance = 'rise',
+  style,
+}: WheelPickerProps) {
+  const passedChosen = chosenIds ?? null
+  const passedDefaultChosen = defaultChosenIds ?? null
+  const passedOpen = open ?? null
+  const confirmPick = onConfirm ?? null
+  const cancelPick = onCancel ?? null
+  const changeOpen = onOpenChange ?? null
+  const [heldOpen, setHeldOpen] = useState(function createHeldOpen() {
+    return defaultOpen
+  })
+  const [heldIds, setHeldIds] = useState(function createHeldIds() {
+    return pickInitialIds(columns, passedDefaultChosen)
+  })
+  const [draftIndexes, setDraftIndexes] = useState(
+    function createDraftIndexes() {
+      const startingIds = pickSettledIds(
+        passedChosen,
+        pickInitialIds(columns, passedDefaultChosen),
+      )
+
+      return pickColumnIndexes(columns, startingIds)
+    },
+  )
+
+  const isOpen = pickShownOpen(passedOpen, heldOpen)
+
+  function closePicker() {
+    const isControlled = passedOpen != null
+
+    if (isControlled == false) {
+      setHeldOpen(false)
+    }
+
+    if (changeOpen != null) {
+      changeOpen(false)
+    }
+  }
+
+  function handleConfirmPress() {
+    const nextIds = pickIdsAtIndexes(columns, draftIndexes)
+
+    setHeldIds(nextIds)
+
+    if (confirmPick != null) {
+      confirmPick(nextIds)
+    }
+
+    closePicker()
+  }
+
+  function handleCancelPress() {
+    const settledIds = pickSettledIds(passedChosen, heldIds)
+
+    setDraftIndexes(pickColumnIndexes(columns, settledIds))
+
+    if (cancelPick != null) {
+      cancelPick()
+    }
+
+    closePicker()
+  }
+
+  function showColumn(column: WheelColumn, place: number) {
+    const restingIndex = pickWheelRest(
+      pickIndexAt(draftIndexes, place) * CHOICE_HEIGHT,
+      column.choices.length,
+      CHOICE_HEIGHT,
+    )
+
+    function handleRestChoice(nextIndex: number) {
+      setDraftIndexes(function replaceDraft(currentIndexes: readonly number[]) {
+        return replaceIndexAt(currentIndexes, place, nextIndex)
+      })
+    }
+
+    return (
+      <WheelColumnLane
+        key={column.id}
+        choices={column.choices}
+        onRestChoice={handleRestChoice}
+        restingIndex={restingIndex}
+      />
+    )
+  }
+
+  const isClosed = isOpen == false
+
+  if (isClosed) {
+    return null
+  }
+
+  const panelLook = [looks.panel, style]
+
+  return (
+    <Entrance preset={entrance} style={panelLook}>
+      <View style={looks.toolbar}>
+        <View style={looks.slotStart}>
+          <Button
+            entrance="none"
+            label={labels.cancel}
+            onPress={handleCancelPress}
+            size="small"
+            variant="outline"
+          />
+        </View>
+        <Text numberOfLines={1} style={looks.title}>
+          {labels.title}
+        </Text>
+        <View style={looks.slotEnd}>
+          <Button
+            entrance="none"
+            label={labels.confirm}
+            onPress={handleConfirmPress}
+            size="small"
+            variant="primary"
+          />
+        </View>
+      </View>
+      <View style={looks.lanes}>{columns.map(showColumn)}</View>
+    </Entrance>
+  )
+}
+
+function WheelColumnLane({
+  choices,
+  onRestChoice,
+  restingIndex,
+}: WheelColumnLaneProps) {
+  const [shift] = useState(function createShift() {
+    return new Animated.Value(-restingIndex * CHOICE_HEIGHT)
+  })
+  const [shownIndex, setShownIndex] = useState(restingIndex)
+  const shownRef = useRef(restingIndex)
+  const laneRef = useRef<WheelLaneSession>({
+    choiceCount: choices.length,
+    drag: {
+      grantDown: 0,
+      grantTravel: restingIndex * CHOICE_HEIGHT,
+      isDragging: false,
+      snap: null,
+      travel: restingIndex * CHOICE_HEIGHT,
+    },
+    onRestChoice,
+    setShownIndex,
+    shift,
+  })
+  const [pan, setPan] = useState<ReturnType<typeof PanResponder.create> | null>(
+    null,
+  )
+
+  useLayoutEffect(function rememberLane() {
+    laneRef.current.choiceCount = choices.length
+    laneRef.current.onRestChoice = onRestChoice
+    laneRef.current.setShownIndex = setShownIndex
+    laneRef.current.shift = shift
+  })
+
+  useLayoutEffect(function connectLanePan() {
+    function claimDrag() {
+      return true
+    }
+
+    function beginDrag(event: GestureResponderEvent) {
+      const laneLive = laneRef.current
+
+      laneLive.drag.isDragging = true
+      laneLive.drag.grantDown = event.nativeEvent.pageY
+      laneLive.shift.stopAnimation(
+        function rememberShift(currentShift: number) {
+          const currentTravel = -currentShift
+
+          laneLive.drag.travel = currentTravel
+          laneLive.drag.grantTravel = currentTravel
+        },
+      )
+    }
+
+    function dragLane(event: GestureResponderEvent) {
+      const laneLive = laneRef.current
+      // A finger moving down reveals earlier choices.
+      const pulled = laneLive.drag.grantDown - event.nativeEvent.pageY
+      const nextTravel = clampWheelTravel(
+        laneLive.drag.grantTravel + pulled,
+        laneLive.choiceCount,
+        CHOICE_HEIGHT,
+      )
+      const nextIndex = pickWheelRest(
+        nextTravel,
+        laneLive.choiceCount,
+        CHOICE_HEIGHT,
+      )
+
+      laneLive.drag.travel = nextTravel
+      laneLive.shift.setValue(-nextTravel)
+      publishShownIndex(nextIndex)
+    }
+
+    function endDrag() {
+      const laneLive = laneRef.current
+      const nextIndex = pickWheelRest(
+        laneLive.drag.travel,
+        laneLive.choiceCount,
+        CHOICE_HEIGHT,
+      )
+      const nextTravel = nextIndex * CHOICE_HEIGHT
+
+      laneLive.drag.isDragging = false
+      laneLive.drag.travel = nextTravel
+      publishShownIndex(nextIndex)
+      laneLive.onRestChoice(nextIndex)
+      playSnap(laneLive, -nextTravel)
+    }
+
+    function keepDrag() {
+      return false
+    }
+
+    function publishShownIndex(nextIndex: number) {
+      const isSame = shownRef.current == nextIndex
+
+      if (isSame) {
+        return
+      }
+
+      shownRef.current = nextIndex
+      laneRef.current.setShownIndex(nextIndex)
+    }
+
+    setPan(
+      PanResponder.create({
+        onMoveShouldSetPanResponder: claimDrag,
+        onPanResponderGrant: beginDrag,
+        onPanResponderMove: dragLane,
+        onPanResponderRelease: endDrag,
+        onPanResponderTerminate: endDrag,
+        onPanResponderTerminationRequest: keepDrag,
+        onStartShouldSetPanResponder: claimDrag,
+      }),
+    )
+  }, [])
+
+  useEffect(
+    function followRestingIndex() {
+      const laneLive = laneRef.current
+      const isFingerDown = laneLive.drag.isDragging
+
+      if (isFingerDown) {
+        return
+      }
+
+      const nextIndex = pickWheelRest(
+        restingIndex * CHOICE_HEIGHT,
+        choices.length,
+        CHOICE_HEIGHT,
+      )
+      const nextTravel = nextIndex * CHOICE_HEIGHT
+      const isAlreadyThere = laneLive.drag.travel == nextTravel
+
+      if (isAlreadyThere) {
+        return
+      }
+
+      laneLive.drag.travel = nextTravel
+      shownRef.current = nextIndex
+      setShownIndex(nextIndex)
+      playSnap(laneLive, -nextTravel)
+    },
+    [choices, restingIndex],
+  )
+
+  useEffect(function stopSnapWhenLaneUnmounts() {
+    return function stopLaneSnap() {
+      const previousSnap = laneRef.current.drag.snap
+      const hasPreviousSnap = previousSnap != null
+
+      if (hasPreviousSnap) {
+        previousSnap.stop()
+      }
+    }
+  }, [])
+
+  function showChoice(choice: WheelChoice, place: number) {
+    const distance = Math.abs(place - shownIndex)
+    const choiceLook = pickChoiceLook(distance)
+
+    // The slot height is fixed, so the label cannot grow with the
+    // system text size.
+    return (
+      <Text
+        allowFontScaling={false}
+        key={choice.id}
+        numberOfLines={1}
+        style={choiceLook}
+      >
+        {choice.label}
+      </Text>
+    )
+  }
+
+  const restingChoice = pickChoiceAt(choices, shownIndex)
+  const laneLabel = pickLaneLabel(restingChoice)
+  const lastPlace = pickLastPlace(choices.length)
+  const stackMotion = {
+    transform: [{ translateY: shift }],
+  }
+  const laneChildren = (
+    <>
+      <View pointerEvents="none" style={looks.restBand} />
+      <Animated.View pointerEvents="none" style={[looks.stack, stackMotion]}>
+        {choices.map(showChoice)}
+      </Animated.View>
+    </>
+  )
+  const isMissingLabel = laneLabel == null
+
+  if (isMissingLabel) {
+    return (
+      <View
+        accessibilityRole="adjustable"
+        accessibilityValue={{
+          max: lastPlace,
+          min: 0,
+          now: shownIndex,
+        }}
+        style={looks.lane}
+        {...pickPanHandlers(pan)}
+      >
+        {laneChildren}
+      </View>
+    )
+  }
+
+  return (
+    <View
+      accessibilityLabel={laneLabel}
+      accessibilityRole="adjustable"
+      accessibilityValue={{
+        max: lastPlace,
+        min: 0,
+        now: shownIndex,
+      }}
+      style={looks.lane}
+      {...pickPanHandlers(pan)}
+    >
+      {laneChildren}
+    </View>
+  )
+}
+
+const looks = StyleSheet.create({
+  panel: {
+    alignSelf: 'stretch',
+    backgroundColor: theme.background,
+    borderColor: theme.border,
+    borderRadius: theme.radiusLarge,
+    borderWidth: 1,
+    overflow: 'hidden',
+    width: '100%',
+  },
+  toolbar: {
+    alignItems: 'center',
+    borderBottomColor: theme.border,
+    borderBottomWidth: 1,
+    flexDirection: 'row',
+    gap: theme.actionGap,
+    justifyContent: 'space-between',
+    paddingHorizontal: theme.buttonPaddingSmall,
+    paddingVertical: theme.actionGap,
+  },
+  slotStart: {
+    alignItems: 'flex-start',
+    minWidth: TOOLBAR_SLOT,
+  },
+  slotEnd: {
+    alignItems: 'flex-end',
+    minWidth: TOOLBAR_SLOT,
+  },
+  title: {
+    color: theme.foreground,
+    flex: 1,
+    fontSize: theme.labelSize,
+    fontWeight: '600',
+    textAlign: 'center',
+  },
+  lanes: {
+    flexDirection: 'row',
+    gap: theme.actionGap,
+    paddingBottom: theme.dialogGap,
+    paddingHorizontal: theme.buttonPaddingHorizontal,
+    paddingTop: theme.actionGap,
+  },
+  lane: {
+    flex: 1,
+    height: LANE_HEIGHT,
+    overflow: 'hidden',
+  },
+  restBand: {
+    backgroundColor: theme.secondary,
+    borderBottomWidth: 1,
+    borderColor: theme.border,
+    borderTopWidth: 1,
+    height: CHOICE_HEIGHT,
+    left: 0,
+    position: 'absolute',
+    right: 0,
+    top: CENTER_OFFSET,
+  },
+  stack: {
+    paddingTop: CENTER_OFFSET,
+  },
+  choiceLabel: {
+    fontSize: theme.labelSize,
+    height: CHOICE_HEIGHT,
+    lineHeight: CHOICE_HEIGHT,
+    paddingHorizontal: theme.captionGap,
+    textAlign: 'center',
+  },
+  choiceResting: {
+    color: theme.foreground,
+    fontSize: theme.bodySize,
+    fontWeight: '600',
+  },
+  choiceNear: {
+    color: theme.mutedForeground,
+  },
+  choiceFar: {
+    color: theme.mutedForeground,
+    opacity: FAR_CHOICE_OPACITY,
+  },
+})
+
+// The place a column rests on after a drag.
+// travel is how far the wheel has moved toward later choices.
+export function pickWheelRest(
+  travel: number,
+  choiceCount: number,
+  choiceHeight: number,
+): number {
+  const hasNoChoices = choiceCount < 1
+
+  if (hasNoChoices) {
+    return 0
+  }
+
+  const isHeightFlat = choiceHeight <= 0
+
+  if (isHeightFlat) {
+    return 0
+  }
+
+  const isBeforeFirst = travel <= 0
+
+  if (isBeforeFirst) {
+    return 0
+  }
+
+  const lastPlace = pickLastPlace(choiceCount)
+  const steps = Math.round(travel / choiceHeight)
+  const isPastLast = steps > lastPlace
+
+  if (isPastLast) {
+    return lastPlace
+  }
+
+  return steps
+}
+
+function pickLastPlace(choiceCount: number): number {
+  const hasNoChoices = choiceCount < 1
+
+  if (hasNoChoices) {
+    return 0
+  }
+
+  return choiceCount - 1
+}
+
+function clampWheelTravel(
+  travel: number,
+  choiceCount: number,
+  choiceHeight: number,
+): number {
+  const hasNoChoices = choiceCount < 1
+
+  if (hasNoChoices) {
+    return 0
+  }
+
+  const isBeforeFirst = travel < 0
+
+  if (isBeforeFirst) {
+    return 0
+  }
+
+  const lastTravel = pickLastPlace(choiceCount) * choiceHeight
+  const isPastLast = travel > lastTravel
+
+  if (isPastLast) {
+    return lastTravel
+  }
+
+  return travel
+}
+
+function playSnap(laneLive: WheelLaneSession, nextShift: number) {
+  const previousSnap = laneLive.drag.snap
+  const hasPreviousSnap = previousSnap != null
+
+  if (hasPreviousSnap) {
+    previousSnap.stop()
+  }
+
+  // JS driver: stopAnimation reports the shift now, so the next drag
+  // continues from the pixels on screen. The native driver reports later.
+  const snap = Animated.timing(laneLive.shift, {
+    duration: SNAP_MILLISECONDS,
+    toValue: nextShift,
+    useNativeDriver: false,
+  })
+
+  laneLive.drag.snap = snap
+  snap.start()
+}
+
+function pickShownOpen(passedOpen: boolean | null, heldOpen: boolean): boolean {
+  const isControlled = passedOpen != null
+
+  if (isControlled) {
+    return passedOpen
+  }
+
+  return heldOpen
+}
+
+function pickSettledIds(
+  chosenIds: readonly string[] | null,
+  heldIds: readonly string[],
+): readonly string[] {
+  const hasChosen = chosenIds != null
+
+  if (hasChosen) {
+    return chosenIds
+  }
+
+  return heldIds
+}
+
+function pickInitialIds(
+  columns: readonly WheelColumn[],
+  defaultChosenIds: readonly string[] | null,
+): readonly string[] {
+  const hasDefault = defaultChosenIds != null
+
+  if (hasDefault) {
+    return defaultChosenIds
+  }
+
+  return pickIdsAtIndexes(columns, pickColumnIndexes(columns, null))
+}
+
+function pickColumnIndexes(
+  columns: readonly WheelColumn[],
+  chosenIds: readonly string[] | null,
+): readonly number[] {
+  return columns.map(function pickColumnIndex(
+    column: WheelColumn,
+    place: number,
+  ) {
+    const chosenId = pickChosenId(chosenIds, place)
+
+    return pickChoicePlace(column.choices, chosenId)
+  })
+}
+
+function pickChosenId(
+  chosenIds: readonly string[] | null,
+  place: number,
+): string | null {
+  const isMissingIds = chosenIds == null
+
+  if (isMissingIds) {
+    return null
+  }
+
+  const chosenId = chosenIds[place]
+  const isMissingId = chosenId == null
+
+  if (isMissingId) {
+    return null
+  }
+
+  return chosenId
+}
+
+function pickChoicePlace(
+  choices: readonly WheelChoice[],
+  chosenId: string | null,
+): number {
+  const isMissingId = chosenId == null
+
+  if (isMissingId) {
+    return 0
+  }
+
+  const foundPlace = choices.findIndex(function hasChosenId(
+    choice: WheelChoice,
+  ) {
+    return choice.id == chosenId
+  })
+  const isMissingChoice = foundPlace < 0
+
+  if (isMissingChoice) {
+    return 0
+  }
+
+  return foundPlace
+}
+
+function pickIndexAt(indexes: readonly number[], place: number): number {
+  const restingPlace = indexes[place]
+  const isMissing = restingPlace == null
+
+  if (isMissing) {
+    return 0
+  }
+
+  return restingPlace
+}
+
+function replaceIndexAt(
+  indexes: readonly number[],
+  place: number,
+  nextIndex: number,
+): readonly number[] {
+  const nextIndexes = indexes.slice()
+
+  nextIndexes[place] = nextIndex
+
+  return nextIndexes
+}
+
+function pickIdsAtIndexes(
+  columns: readonly WheelColumn[],
+  indexes: readonly number[],
+): readonly string[] {
+  return columns.map(function pickColumnId(column: WheelColumn, place: number) {
+    const restingPlace = pickIndexAt(indexes, place)
+    const choice = pickRestingChoice(column.choices, restingPlace)
+
+    return choice.id
+  })
+}
+
+function pickRestingChoice(
+  choices: readonly WheelChoice[],
+  place: number,
+): WheelChoice {
+  const clamped = pickWheelRest(
+    place * CHOICE_HEIGHT,
+    choices.length,
+    CHOICE_HEIGHT,
+  )
+  const choice = choices[clamped]
+  const isMissing = choice == null
+
+  if (isMissing) {
+    throw new Error('Wheel column has no choice at the resting place.')
+  }
+
+  return choice
+}
+
+function pickChoiceAt(
+  choices: readonly WheelChoice[],
+  place: number,
+): WheelChoice | null {
+  const choice = choices[place]
+  const isMissing = choice == null
+
+  if (isMissing) {
+    return null
+  }
+
+  return choice
+}
+
+function pickLaneLabel(choice: WheelChoice | null): string | null {
+  const isMissing = choice == null
+
+  if (isMissing) {
+    return null
+  }
+
+  return choice.label
+}
+
+function pickChoiceLook(distance: number) {
+  const isResting = distance == 0
+
+  if (isResting) {
+    return [looks.choiceLabel, looks.choiceResting]
+  }
+
+  const isNear = distance == 1
+
+  if (isNear) {
+    return [looks.choiceLabel, looks.choiceNear]
+  }
+
+  return [looks.choiceLabel, looks.choiceFar]
+}
+
+function pickPanHandlers(pan: ReturnType<typeof PanResponder.create> | null) {
+  const isPanMissing = pan == null
+
+  if (isPanMissing) {
+    return {}
+  }
+
+  return pan.panHandlers
+}

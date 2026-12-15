@@ -159,7 +159,8 @@
     "./image-viewer": "./src/image-viewer.tsx",
     "./nav-bar": "./src/nav-bar.tsx",
     "./tab-bar": "./src/tab-bar.tsx",
-    "./notice-bar": "./src/notice-bar.tsx"
+    "./notice-bar": "./src/notice-bar.tsx",
+    "./wheel-picker": "./src/wheel-picker.tsx"
   },
   "bin": {
     "base-native": "src/add-component.mjs"

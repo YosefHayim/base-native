@@ -1,0 +1,90 @@
+{
+  "title": "Wheel picker",
+  "description": "One or more snapping columns. Confirm returns the pick. Cancel closes without confirming.",
+  "cancel": "Cancel",
+  "confirm": "Confirm",
+  "fruitTitle": "Fruit",
+  "whenTitle": "When",
+  "pickedFruit": "Cherry",
+  "pickedHour": "8",
+  "pickedMinute": "30",
+  "pickedPeriod": "Afternoon",
+  "fruits": [
+    "Apple",
+    "Berry",
+    "Cherry",
+    "Date",
+    "Elderberry",
+    "Fig",
+    "Grape"
+  ],
+  "hours": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"],
+  "minutes": ["00", "15", "30", "45"],
+  "periods": ["Morning", "Afternoon", "Evening"],
+  "casesTitle": "Columns",
+  "casesNote": "Each column snaps to a choice. Confirm keeps the pick. Cancel closes the picker and does not confirm.",
+  "oneName": "One column",
+  "oneApi": "columns={fruit}",
+  "threeName": "Three columns",
+  "threeApi": "columns={hour, minute, period}",
+  "installCommand": "npx base-native add wheel-picker",
+  "manualImport": "import { WheelPicker } from 'base-native/wheel-picker'",
+  "codeSample": "import { WheelPicker } from 'base-native/wheel-picker'\n\nexport function WheelPickerSample() {\n  return (\n    <WheelPicker\n      columns={[\n        {\n          id: 'fruit',\n          choices: [{ id: 'apple', label: 'Apple' }],\n        },\n      ]}\n      defaultOpen\n      labels={{ title: 'Fruit', cancel: 'Cancel', confirm: 'Confirm' }}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "columns",
+      "kind": "readonly WheelColumn[]",
+      "notes": "One or more columns. Each column has an id and choices with an id and a label."
+    },
+    {
+      "name": "labels",
+      "kind": "WheelPickerLabels",
+      "notes": "Title, cancel, and confirm."
+    },
+    {
+      "name": "chosenIds",
+      "kind": "readonly string[]",
+      "notes": "Optional. One id per column, in column order."
+    },
+    {
+      "name": "defaultChosenIds",
+      "kind": "readonly string[]",
+      "notes": "Optional. Used when chosenIds is omitted."
+    },
+    {
+      "name": "open",
+      "kind": "boolean",
+      "notes": "Optional. When set, the parent owns whether the picker is open."
+    },
+    {
+      "name": "defaultOpen",
+      "kind": "boolean",
+      "notes": "Default false."
+    },
+    {
+      "name": "onConfirm",
+      "kind": "(chosenIds: readonly string[]) => void",
+      "notes": "Called with one id per column. Then the picker closes."
+    },
+    {
+      "name": "onCancel",
+      "kind": "() => void",
+      "notes": "Called when cancel closes the picker. The pick is not confirmed."
+    },
+    {
+      "name": "onOpenChange",
+      "kind": "(nextOpen: boolean) => void",
+      "notes": "Called when the picker closes."
+    },
+    {
+      "name": "entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the panel."
+    }
+  ]
+}
