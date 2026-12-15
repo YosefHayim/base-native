@@ -20,46 +20,46 @@ function returnsACardMask() {
   expect(shown).toBe('4242 4242 4242 4242')
 }
 
-function opensThePhoneOnTheFirstDigit() {
+function keepsTheRestOfThePhoneOpen() {
   const shown = fillMask('phone', '4')
 
-  expect(shown).toBe('(4')
+  expect(shown).toBe('(4__) ___-____')
 }
 
-function closesThePhoneAreaCode() {
+function keepsThePhoneLineOpen() {
   const shown = fillMask('phone', '415')
 
-  expect(shown).toBe('(415)')
+  expect(shown).toBe('(415) ___-____')
 }
 
-function addsThePhoneHyphen() {
+function keepsTheLastPhoneDigitsOpen() {
   const shown = fillMask('phone', '415555')
 
-  expect(shown).toBe('(415) 555-')
+  expect(shown).toBe('(415) 555-____')
 }
 
-function addsTheDateSlashAfterTheMonth() {
+function keepsTheDateOpenAfterTheMonth() {
   const shown = fillMask('date', '12')
 
-  expect(shown).toBe('12/')
+  expect(shown).toBe('12/__/____')
 }
 
-function addsTheDateSlashAfterTheDay() {
+function keepsTheYearOpen() {
   const shown = fillMask('date', '1225')
 
-  expect(shown).toBe('12/25/')
+  expect(shown).toBe('12/25/____')
 }
 
-function keepsACardGroupTight() {
+function keepsTheRestOfTheCardOpen() {
   const shown = fillMask('card', '4242')
 
-  expect(shown).toBe('4242')
+  expect(shown).toBe('4242 ____ ____ ____')
 }
 
-function addsACardSpaceWithTheNextDigit() {
+function fillsTheNextCardSlot() {
   const shown = fillMask('card', '42424')
 
-  expect(shown).toBe('4242 4')
+  expect(shown).toBe('4242 4___ ____ ____')
 }
 
 function dropsLettersAndExtraDigits() {
@@ -68,10 +68,10 @@ function dropsLettersAndExtraDigits() {
   expect(shown).toBe('(415) 555-0132')
 }
 
-function staysEmptyWithoutDigits() {
+function showsEveryDateSlotWhenNothingIsADigit() {
   const shown = fillMask('date', 'abc')
 
-  expect(shown).toBe('')
+  expect(shown).toBe('__/__/____')
 }
 
 function keepsACardThatAlreadyHasSpaces() {
@@ -84,18 +84,21 @@ function describeFillMask() {
   test('places phone marks around ten digits', returnsAPhoneMask)
   test('places date slashes around eight digits', returnsADateMask)
   test('groups a card into fours', returnsACardMask)
-  test('opens the phone on the first digit', opensThePhoneOnTheFirstDigit)
-  test('closes the phone area code after three digits', closesThePhoneAreaCode)
-  test('adds the phone hyphen after six digits', addsThePhoneHyphen)
-  test('adds the date slash after the month', addsTheDateSlashAfterTheMonth)
-  test('adds the date slash after the day', addsTheDateSlashAfterTheDay)
-  test('does not leave a trailing space on a card group', keepsACardGroupTight)
-  test('adds a card space with the next digit', addsACardSpaceWithTheNextDigit)
+  test('keeps the rest of the phone open', keepsTheRestOfThePhoneOpen)
+  test('keeps the phone line open after the area code', keepsThePhoneLineOpen)
+  test('keeps the last four phone digits open', keepsTheLastPhoneDigitsOpen)
+  test('keeps the date open after the month', keepsTheDateOpenAfterTheMonth)
+  test('keeps the year open', keepsTheYearOpen)
+  test('keeps the rest of the card open', keepsTheRestOfTheCardOpen)
+  test('fills the next card slot', fillsTheNextCardSlot)
   test(
     'drops letters and digits past the phone length',
     dropsLettersAndExtraDigits,
   )
-  test('stays empty when nothing is a digit', staysEmptyWithoutDigits)
+  test(
+    'shows every date slot when nothing is a digit',
+    showsEveryDateSlotWhenNothingIsADigit,
+  )
   test('keeps a card that already has spaces', keepsACardThatAlreadyHasSpaces)
 }
 

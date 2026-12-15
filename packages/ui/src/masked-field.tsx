@@ -84,7 +84,7 @@ export function MaskedField({
 
 // "#" is one digit. The other marks appear as those digits are typed.
 const DIGIT_SLOT = '#'
-const GROUP_SPACE = ' '
+const OPEN_SLOT = '_'
 const PHONE_MASK = '(###) ###-####'
 const DATE_MASK = '##/##/####'
 const CARD_MASK = '#### #### #### ####'
@@ -162,12 +162,6 @@ function clipDigits(digits: string, digitCapacity: number) {
 }
 
 function placeDigits(maskShape: string, digits: string) {
-  const isEmpty = digits.length == 0
-
-  if (isEmpty) {
-    return ''
-  }
-
   let placed = ''
   let digitIndex = 0
 
@@ -178,26 +172,13 @@ function placeDigits(maskShape: string, digits: string) {
       const isPastDigits = digitIndex >= digits.length
 
       if (isPastDigits) {
-        return placed
+        placed = placed + OPEN_SLOT
+        continue
       }
 
       placed = placed + digits.charAt(digitIndex)
       digitIndex = digitIndex + 1
       continue
-    }
-
-    const hasAnotherDigit = digitIndex < digits.length
-
-    if (hasAnotherDigit) {
-      placed = placed + slot
-      continue
-    }
-
-    // A space waits until the next digit is typed.
-    const isGroupSpace = slot == GROUP_SPACE
-
-    if (isGroupSpace) {
-      return placed
     }
 
     placed = placed + slot
