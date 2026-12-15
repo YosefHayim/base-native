@@ -66,6 +66,8 @@ const NOTICE_STRIPE_WIDTH = 4
 const NOTICE_REPEAT_GAP = theme.dialogGap
 const NOTICE_PIXELS_EACH_SECOND = 48
 const NOTICE_SHORTEST_SCROLL_MILLISECONDS = 8000
+// The lane rests on the opening before the message travels.
+const NOTICE_OPENING_HOLD_MILLISECONDS = 8000
 const MILLISECONDS_EACH_SECOND = 1000
 const MESSAGE_LINE_COUNT = 1
 
@@ -144,13 +146,17 @@ export function NoticeBar({
       shift.setValue(0)
 
       const isWeb = Platform.OS == 'web'
-      const motion = Animated.timing(shift, {
+      const travel = Animated.timing(shift, {
         toValue: -travelDistance,
         duration: readNoticeScrollDuration(travelDistance),
         easing: Easing.linear,
         useNativeDriver: isWeb == false,
       })
-      const noticeLoop = Animated.loop(motion)
+      const openingThenTravel = Animated.sequence([
+        Animated.delay(NOTICE_OPENING_HOLD_MILLISECONDS),
+        travel,
+      ])
+      const noticeLoop = Animated.loop(openingThenTravel)
 
       noticeLoop.start()
 
@@ -284,10 +290,11 @@ const looks = StyleSheet.create({
     borderRadius: theme.radiusMedium,
   },
   lane: {
-    alignItems: 'flex-start',
+    alignItems: 'center',
+    flexDirection: 'row',
     flexGrow: 1,
     flexShrink: 1,
-    justifyContent: 'center',
+    justifyContent: 'flex-start',
     minWidth: 0,
     overflow: 'hidden',
   },
