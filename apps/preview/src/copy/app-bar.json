@@ -1,0 +1,42 @@
+{
+  "title": "App bar",
+  "description": "A title and up to four commands, on the top or the bottom of the screen. This is not the nav bar.",
+  "inboxTitle": "Inbox",
+  "libraryTitle": "Library",
+  "search": "Search",
+  "add": "Add",
+  "menu": "Menu",
+  "more": "More",
+  "about": "About",
+  "casesTitle": "Places",
+  "casesNote": "place is top or bottom. The title stays on the left. At most four commands show, and a quiet command does not run.",
+  "topName": "Top",
+  "topApi": "place=\"top\"",
+  "bottomName": "Bottom",
+  "bottomApi": "place=\"bottom\"",
+  "installCommand": "npx base-native add app-bar",
+  "manualImport": "import { AppBar } from 'base-native/app-bar'",
+  "codeSample": "import { AppBar } from 'base-native/app-bar'\n\nexport function AppBarSample() {\n  return (\n    <AppBar\n      commands={[\n        {\n          icon: \"search\",\n          isDisabled: false,\n          label: \"Search\",\n          name: \"search\",\n          onPress: null,\n        },\n      ]}\n      place=\"top\"\n      title=\"Inbox\"\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "title",
+      "kind": "string",
+      "notes": "Required. Sits on the left."
+    },
+    {
+      "name": "commands",
+      "kind": "readonly AppBarCommand[]",
+      "notes": "Each command has icon, isDisabled, label, name, and onPress. At most four show. Later ones are left off."
+    },
+    {
+      "name": "place",
+      "kind": "top | bottom",
+      "notes": "Default top. Top draws a line under the bar. Bottom draws a line above it."
+    },
+    {
+      "name": "entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    }
+  ]
+}
