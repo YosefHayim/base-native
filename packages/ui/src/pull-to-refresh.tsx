@@ -1,8 +1,15 @@
-import { type ReactNode, useLayoutEffect, useRef, useState } from 'react'
+import {
+  type ReactNode,
+  useCallback,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from 'react'
 import {
   Animated,
   Easing,
   type GestureResponderEvent,
+  type GestureResponderHandlers,
   PanResponder,
   type PanResponderGestureState,
   type StyleProp,
@@ -81,34 +88,13 @@ export function PullToRefresh({
   const holdRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   const isGoneRef = useRef(false)
   const motionRef = useRef<ReturnType<typeof Animated.timing> | null>(null)
-  const panRef = useRef<ReturnType<typeof PanResponder.create> | null>(null)
   const [travel] = useState(function createTravel() {
     return new Animated.Value(0)
   })
   const [livePhase, setLivePhase] = useState<PullPhase>('idle')
-
-  function readPan() {
-    const existing = panRef.current
-    const isMissing = existing == null
-
-    if (isMissing) {
-      const created = PanResponder.create({
-        onStartShouldSetPanResponder: ignorePull,
-        onMoveShouldSetPanResponder: claimPull,
-        onPanResponderGrant: grantPull,
-        onPanResponderMove: followPull,
-        onPanResponderRelease: releasePull,
-        onPanResponderTerminate: cancelPull,
-        onPanResponderTerminationRequest: refuseTakeover,
-      })
-
-      panRef.current = created
-
-      return created
-    }
-
-    return existing
-  }
+  const [pan, setPan] = useState<ReturnType<typeof PanResponder.create> | null>(
+    null,
+  )
 
   useLayoutEffect(
     function rememberPullSession() {
@@ -131,22 +117,7 @@ export function PullToRefresh({
     [frozenPhase, travel],
   )
 
-  useLayoutEffect(function watchPullLife() {
-    return function forgetPull() {
-      isGoneRef.current = true
-      stopTravel()
-
-      const pendingHold = holdRef.current
-      const hasHold = pendingHold != null
-
-      if (hasHold) {
-        clearTimeout(pendingHold)
-        holdRef.current = null
-      }
-    }
-  }, [])
-
-  function stopTravel() {
+  const stopTravel = useCallback(function stopTravel() {
     const running = motionRef.current
     const hasRunning = running != null
 
@@ -156,7 +127,25 @@ export function PullToRefresh({
 
     running.stop()
     motionRef.current = null
-  }
+  }, [])
+
+  useLayoutEffect(
+    function watchPullLife() {
+      return function forgetPull() {
+        isGoneRef.current = true
+        stopTravel()
+
+        const pendingHold = holdRef.current
+        const hasHold = pendingHold != null
+
+        if (hasHold) {
+          clearTimeout(pendingHold)
+          holdRef.current = null
+        }
+      }
+    },
+    [stopTravel],
+  )
 
   function moveTravel(nextDistance: number, afterMove: () => void) {
     stopTravel()
@@ -401,9 +390,79 @@ export function PullToRefresh({
     snapIdle()
   }
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: the gesture is created once and later pulls read the session ref
+  useLayoutEffect(function connectPullPan() {
+    function claimFromSession(
+      event: GestureResponderEvent,
+      gesture: PanResponderGestureState,
+    ) {
+      const pullSession = session.current
+
+      if (pullSession.isFrozen) {
+        return false
+      }
+
+      return claimPull(event, gesture)
+    }
+
+    function grantFromSession() {
+      const pullSession = session.current
+
+      if (pullSession.isFrozen) {
+        return
+      }
+
+      grantPull()
+    }
+
+    function followFromSession(
+      event: GestureResponderEvent,
+      gesture: PanResponderGestureState,
+    ) {
+      const pullSession = session.current
+
+      if (pullSession.isFrozen) {
+        return
+      }
+
+      followPull(event, gesture)
+    }
+
+    function releaseFromSession() {
+      const pullSession = session.current
+
+      if (pullSession.isFrozen) {
+        return
+      }
+
+      releasePull()
+    }
+
+    function cancelFromSession() {
+      const pullSession = session.current
+
+      if (pullSession.isFrozen) {
+        return
+      }
+
+      cancelPull()
+    }
+
+    setPan(
+      PanResponder.create({
+        onStartShouldSetPanResponder: ignorePull,
+        onMoveShouldSetPanResponder: claimFromSession,
+        onPanResponderGrant: grantFromSession,
+        onPanResponderMove: followFromSession,
+        onPanResponderRelease: releaseFromSession,
+        onPanResponderTerminate: cancelFromSession,
+        onPanResponderTerminationRequest: refuseTakeover,
+      }),
+    )
+  }, [])
+
   const shownPhase = readShownPhase(frozenPhase, livePhase)
-  const pan = readPan()
-  const pullHandlers = pan.panHandlers
+  const pullHandlers = readPullHandlers(pan)
   const travelLook = {
     transform: [{ translateY: travel }],
   }
@@ -772,4 +831,16 @@ function refuseTakeover(
   _gesture: PanResponderGestureState,
 ) {
   return false
+}
+
+function readPullHandlers(
+  pan: ReturnType<typeof PanResponder.create> | null,
+): GestureResponderHandlers {
+  const isPanMissing = pan == null
+
+  if (isPanMissing) {
+    return {}
+  }
+
+  return pan.panHandlers
 }

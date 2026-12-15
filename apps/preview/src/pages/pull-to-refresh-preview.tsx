@@ -1,7 +1,7 @@
 import {
-  PullToRefresh,
   type PullCues,
   type PullPhase,
+  PullToRefresh,
 } from 'base-native/pull-to-refresh'
 import { theme } from 'base-native/theme'
 import { useEffect } from 'react'
