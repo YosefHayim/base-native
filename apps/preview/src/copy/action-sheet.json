@@ -1,0 +1,107 @@
+{
+  "title": "Action sheet",
+  "description": "A menu panel that pops up from the bottom. Cancel and a tap on the mask close it. An enabled choice runs, then the panel closes. A disabled choice does nothing.",
+  "panelTitle": "Panel",
+  "panelNote": "The open panel stays on the board, with a destructive choice and a disabled choice. The trigger stays closed until it is pressed.",
+  "openName": "Open panel",
+  "openApi": "isDocked\ntone=\"destructive\"\nisDisabled",
+  "closedName": "Closed trigger",
+  "closedApi": "ActionSheetTrigger",
+  "trigger": "Open",
+  "photoTitle": "Photo",
+  "photoNote": "Pick what to do with this photo.",
+  "share": "Share",
+  "remove": "Delete",
+  "keep": "Archive",
+  "cancel": "Cancel",
+  "installCommand": "npx base-native add action-sheet",
+  "manualImport": "import { ActionSheet } from 'base-native/action-sheet'",
+  "codeSample": "import { ActionSheet, ActionSheetCancel, ActionSheetChoice, ActionSheetPanel, ActionSheetTrigger } from 'base-native/action-sheet'\n\nexport function ActionSheetSample() {\n  return (\n    <ActionSheet>\n      <ActionSheetTrigger>Open</ActionSheetTrigger>\n      <ActionSheetPanel>\n        <ActionSheetChoice label=\"Share\" />\n        <ActionSheetCancel label=\"Cancel\" />\n      </ActionSheetPanel>\n    </ActionSheet>\n  )\n}",
+  "api": [
+    {
+      "name": "ActionSheet open",
+      "kind": "boolean",
+      "notes": "Optional. Holds the panel open or closed."
+    },
+    {
+      "name": "ActionSheet defaultOpen",
+      "kind": "boolean",
+      "notes": "Default false."
+    },
+    {
+      "name": "ActionSheet onOpenChange",
+      "kind": "(nextOpen: boolean) => void",
+      "notes": "Called when the panel opens or closes."
+    },
+    {
+      "name": "ActionSheet children",
+      "kind": "ReactNode",
+      "notes": "The trigger and the panel."
+    },
+    {
+      "name": "ActionSheet entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    },
+    {
+      "name": "ActionSheetTrigger children",
+      "kind": "ReactNode",
+      "notes": "What the trigger draws."
+    },
+    {
+      "name": "ActionSheetTrigger style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the trigger."
+    },
+    {
+      "name": "ActionSheetPanel children",
+      "kind": "ReactNode",
+      "notes": "The choices and the cancel choice."
+    },
+    {
+      "name": "ActionSheetPanel isDocked",
+      "kind": "boolean",
+      "notes": "Default false. Draws the panel in the page instead of a modal."
+    },
+    {
+      "name": "ActionSheetGroup children",
+      "kind": "ReactNode",
+      "notes": "The choices in the top card."
+    },
+    {
+      "name": "ActionSheetGroup title",
+      "kind": "string",
+      "notes": "Optional heading."
+    },
+    {
+      "name": "ActionSheetGroup description",
+      "kind": "string",
+      "notes": "Optional line under the heading."
+    },
+    {
+      "name": "ActionSheetChoice label",
+      "kind": "string",
+      "notes": "The choice name."
+    },
+    {
+      "name": "ActionSheetChoice tone",
+      "kind": "plain | destructive",
+      "notes": "Default plain. Destructive draws in red."
+    },
+    {
+      "name": "ActionSheetChoice isDisabled",
+      "kind": "boolean",
+      "notes": "Default false. A disabled choice does nothing."
+    },
+    {
+      "name": "ActionSheetChoice onPress",
+      "kind": "() => void",
+      "notes": "Runs, then the panel closes. Skipped when the choice is disabled."
+    },
+    {
+      "name": "ActionSheetCancel label",
+      "kind": "string",
+      "notes": "Closes the panel and does not run a choice."
+    }
+  ]
+}
