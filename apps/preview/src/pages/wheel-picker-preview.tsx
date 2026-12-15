@@ -4,8 +4,12 @@ import {
   type WheelColumn,
   type WheelPickerLabels,
 } from 'base-native/wheel-picker'
+import { useEffect } from 'react'
 import copy from '@/copy/wheel-picker.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
+import { installThemeColors } from '@/docs/theme-document'
+
+installThemeColors()
 
 interface WheelPickerSample {
   api: string
@@ -111,6 +115,8 @@ function showWheelPickerSample(sample: WheelPickerSample) {
 }
 
 export function WheelPickerPreview() {
+  useEffect(installThemeColors, [])
+
   return (
     <SampleBoard>
       <SampleGroup note={copy.casesNote} title={copy.casesTitle}>
