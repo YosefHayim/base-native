@@ -45,10 +45,7 @@ function describePickTabBarMark() {
     'returns a count when the number is positive',
     returnsCountWhenTheNumberIsPositive,
   )
-  test(
-    'returns a count when a dot is also set',
-    returnsCountWhenADotIsAlsoSet,
-  )
+  test('returns a count when a dot is also set', returnsCountWhenADotIsAlsoSet)
   test(
     'returns a dot when the number is empty and the dot is set',
     returnsDotWhenTheNumberIsEmpty,

@@ -289,14 +289,13 @@ function TabBarIndicator({ frame }: TabBarIndicatorProps) {
   const motionLook = readIndicatorMotion(shift)
 
   return (
-    <Animated.View
-      pointerEvents="none"
-      style={[looks.indicator, motionLook]}
-    />
+    <Animated.View pointerEvents="none" style={[looks.indicator, motionLook]} />
   )
 }
 
-function readStartingName(defaultActiveName: string | undefined): string | null {
+function readStartingName(
+  defaultActiveName: string | undefined,
+): string | null {
   const isMissingStart = defaultActiveName == null
 
   if (isMissingStart) {
