@@ -1,0 +1,59 @@
+{
+  "title": "Stepper",
+  "description": "Minus, a number, and plus. It increases, decreases, or takes a typed number.",
+  "boundsTitle": "Bounds",
+  "boundsNote": "Minus is quiet at the least number. Plus is quiet at the most number. A typed number is clamped.",
+  "defaultName": "Default",
+  "minimumName": "Minimum",
+  "maximumName": "Maximum",
+  "disabledName": "Disabled",
+  "defaultApi": "defaultAmount={1}",
+  "minimumApi": "defaultAmount={0}",
+  "maximumApi": "defaultAmount={10}",
+  "disabledApi": "isDisabled",
+  "installCommand": "npx base-native add stepper",
+  "manualImport": "import { Stepper } from 'base-native/stepper'",
+  "codeSample": "import { Stepper } from 'base-native/stepper'\n\nexport function StepperSample() {\n  return <Stepper />\n}",
+  "api": [
+    {
+      "name": "amount",
+      "kind": "number",
+      "notes": "Optional. The current number when the parent owns it."
+    },
+    {
+      "name": "defaultAmount",
+      "kind": "number",
+      "notes": "Default 1. Used when amount is omitted."
+    },
+    {
+      "name": "leastAmount",
+      "kind": "number",
+      "notes": "Default 0. Minus is quiet here."
+    },
+    {
+      "name": "mostAmount",
+      "kind": "number",
+      "notes": "Default 10. Plus is quiet here."
+    },
+    {
+      "name": "amountStep",
+      "kind": "number",
+      "notes": "Default 1. Added or removed on each press."
+    },
+    {
+      "name": "isDisabled",
+      "kind": "boolean",
+      "notes": "Default false."
+    },
+    {
+      "name": "onChangeAmount",
+      "kind": "(nextAmount: number) => void",
+      "notes": "Called when the number changes."
+    },
+    {
+      "name": "entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    }
+  ]
+}

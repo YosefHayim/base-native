@@ -1,0 +1,630 @@
+import { useState } from 'react'
+import {
+  Animated,
+  type KeyboardTypeOptions,
+  Platform,
+  Pressable,
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
+} from 'react-native'
+
+import { Entrance, type EntrancePreset } from './entrance'
+import { theme } from './theme'
+
+const LEAST_AMOUNT = 0
+const MOST_AMOUNT = 10
+const AMOUNT_STEP = 1
+const DEFAULT_AMOUNT = 1
+const DECREASE_LABEL = 'Decrease'
+const INCREASE_LABEL = 'Increase'
+const AMOUNT_LABEL = 'Amount'
+const MINUS_MARK = '−'
+const PLUS_MARK = '+'
+const AMOUNT_FIELD_MIN_WIDTH = 48
+const AMOUNT_DIGIT_WIDTH = 10
+const SHORTEST_AMOUNT_LENGTH = 2
+const AMOUNT_DIP_OPACITY = 0.45
+const AMOUNT_DIP_MILLISECONDS = 80
+const AMOUNT_RISE_MILLISECONDS = 120
+
+interface StepperProps {
+  amount?: number
+  defaultAmount?: number
+  leastAmount?: number
+  mostAmount?: number
+  amountStep?: number
+  isDisabled?: boolean
+  onChangeAmount?: (nextAmount: number) => void
+  entrance?: EntrancePreset
+}
+
+interface StepperFace {
+  pressed: boolean
+}
+
+export function Stepper({
+  amount,
+  defaultAmount,
+  leastAmount = LEAST_AMOUNT,
+  mostAmount = MOST_AMOUNT,
+  amountStep = AMOUNT_STEP,
+  isDisabled = false,
+  onChangeAmount,
+  entrance = 'rise',
+}: StepperProps) {
+  function createHeldAmount() {
+    const isDefaultMissing = defaultAmount == null
+
+    if (isDefaultMissing) {
+      return clampStepperAmount(
+        DEFAULT_AMOUNT,
+        leastAmount,
+        mostAmount,
+        amountStep,
+      )
+    }
+
+    return clampStepperAmount(
+      defaultAmount,
+      leastAmount,
+      mostAmount,
+      amountStep,
+    )
+  }
+
+  function createAmountOpacity() {
+    return new Animated.Value(1)
+  }
+
+  const [heldAmount, setHeldAmount] = useState(createHeldAmount)
+  const [typedAmount, setTypedAmount] = useState<string | null>(null)
+  const [isAmountFocused, setIsAmountFocused] = useState(false)
+  const [amountOpacity] = useState(createAmountOpacity)
+
+  function readDraftAmount(): number | null {
+    const isEditing = typedAmount != null
+
+    if (isEditing == false) {
+      return null
+    }
+
+    return readTypedStepperAmount(typedAmount)
+  }
+
+  function readShownAmount(): number {
+    const isControlled = amount != null
+
+    if (isControlled) {
+      return clampStepperAmount(amount, leastAmount, mostAmount, amountStep)
+    }
+
+    return clampStepperAmount(heldAmount, leastAmount, mostAmount, amountStep)
+  }
+
+  const shownAmount = readShownAmount()
+
+  function readBoundAmount(): number {
+    const draftAmount = readDraftAmount()
+    const isDraftMissing = draftAmount == null
+
+    if (isDraftMissing) {
+      return shownAmount
+    }
+
+    return draftAmount
+  }
+
+  function readWorkingAmount(): number {
+    const draftAmount = readDraftAmount()
+    const isDraftMissing = draftAmount == null
+
+    if (isDraftMissing) {
+      return shownAmount
+    }
+
+    return clampStepperAmount(draftAmount, leastAmount, mostAmount, amountStep)
+  }
+
+  const boundAmount = readBoundAmount()
+  const workingAmount = readWorkingAmount()
+  const isAtLeastAmount = boundAmount <= leastAmount
+  const isAtMostAmount = boundAmount >= mostAmount
+  const isMinusQuiet = isAtLeastAmount
+  const isPlusQuiet = isAtMostAmount
+  const isDecreaseBlocked = isDisabled || isMinusQuiet
+  const isIncreaseBlocked = isDisabled || isPlusQuiet
+  const isAmountEditable = isDisabled == false
+
+  function changeAmount(nextAmount: number) {
+    const isSameAmount = nextAmount == shownAmount
+
+    if (isSameAmount) {
+      return
+    }
+
+    const isControlled = amount != null
+
+    if (isControlled == false) {
+      setHeldAmount(nextAmount)
+    }
+
+    const isMissingChange = onChangeAmount == null
+
+    if (isMissingChange) {
+      return
+    }
+
+    onChangeAmount(nextAmount)
+  }
+
+  function moveAmount(amountShift: number): boolean {
+    const steppedAmount = clampStepperAmount(
+      workingAmount + amountShift,
+      leastAmount,
+      mostAmount,
+      amountStep,
+    )
+
+    setTypedAmount(null)
+
+    const isSameAmount = steppedAmount == shownAmount
+
+    if (isSameAmount) {
+      return false
+    }
+
+    changeAmount(steppedAmount)
+
+    return true
+  }
+
+  function playAmountChange() {
+    amountOpacity.stopAnimation()
+
+    const isNativeDriver = canUseNativeDriver()
+    const dip = Animated.timing(amountOpacity, {
+      toValue: AMOUNT_DIP_OPACITY,
+      duration: AMOUNT_DIP_MILLISECONDS,
+      useNativeDriver: isNativeDriver,
+    })
+    const rise = Animated.timing(amountOpacity, {
+      toValue: 1,
+      duration: AMOUNT_RISE_MILLISECONDS,
+      useNativeDriver: isNativeDriver,
+    })
+    const motion = Animated.sequence([dip, rise])
+
+    motion.start()
+  }
+
+  function handleDecreaseAmount() {
+    if (isDecreaseBlocked) {
+      return
+    }
+
+    const hasDecreased = moveAmount(-amountStep)
+
+    if (hasDecreased == false) {
+      return
+    }
+
+    playAmountChange()
+  }
+
+  function handleIncreaseAmount() {
+    if (isIncreaseBlocked) {
+      return
+    }
+
+    const hasIncreased = moveAmount(amountStep)
+
+    if (hasIncreased == false) {
+      return
+    }
+
+    playAmountChange()
+  }
+
+  function handleTypeAmount(nextTypedAmount: string) {
+    const draftAmount = readTypedStepperAmount(nextTypedAmount)
+    const isDraftMissing = draftAmount == null
+
+    if (isDraftMissing) {
+      setTypedAmount(nextTypedAmount)
+
+      return
+    }
+
+    const isBelowLeast = draftAmount < leastAmount
+    const isAboveMost = draftAmount > mostAmount
+    const isOutside = isBelowLeast || isAboveMost
+
+    if (isOutside == false) {
+      setTypedAmount(nextTypedAmount)
+
+      return
+    }
+
+    const nextAmount = clampStepperAmount(
+      draftAmount,
+      leastAmount,
+      mostAmount,
+      amountStep,
+    )
+
+    setTypedAmount(String(nextAmount))
+    changeAmount(nextAmount)
+  }
+
+  function handleFocusAmount() {
+    setIsAmountFocused(true)
+  }
+
+  function handleBlurAmount() {
+    setIsAmountFocused(false)
+
+    const draftAmount = readDraftAmount()
+
+    setTypedAmount(null)
+
+    const isDraftMissing = draftAmount == null
+
+    if (isDraftMissing) {
+      return
+    }
+
+    const nextAmount = clampStepperAmount(
+      draftAmount,
+      leastAmount,
+      mostAmount,
+      amountStep,
+    )
+
+    changeAmount(nextAmount)
+  }
+
+  function pickFrameLook() {
+    const isFrameDisabled = isDisabled
+
+    if (isFrameDisabled) {
+      return [looks.frame, looks.disabled]
+    }
+
+    const isFocused = isAmountFocused
+
+    if (isFocused) {
+      return [looks.frame, looks.frameFocused]
+    }
+
+    return looks.frame
+  }
+
+  function pickMinusPlate({ pressed }: StepperFace) {
+    const isQuiet = isMinusQuiet
+
+    if (isQuiet) {
+      return looks.markPlate
+    }
+
+    const isPressed = pressed
+
+    if (isPressed) {
+      return [looks.markPlate, looks.markPlatePressed]
+    }
+
+    return looks.markPlate
+  }
+
+  function pickPlusPlate({ pressed }: StepperFace) {
+    const isQuiet = isPlusQuiet
+
+    if (isQuiet) {
+      return looks.markPlate
+    }
+
+    const isPressed = pressed
+
+    if (isPressed) {
+      return [looks.markPlate, looks.markPlatePressed]
+    }
+
+    return looks.markPlate
+  }
+
+  function pickMinusMark() {
+    const isQuiet = isMinusQuiet
+
+    if (isQuiet) {
+      return [looks.mark, looks.quietMark]
+    }
+
+    return looks.mark
+  }
+
+  function pickPlusMark() {
+    const isQuiet = isPlusQuiet
+
+    if (isQuiet) {
+      return [looks.mark, looks.quietMark]
+    }
+
+    return looks.mark
+  }
+
+  function readAmountLabel(): string {
+    const isEditing = typedAmount != null
+
+    if (isEditing) {
+      return typedAmount
+    }
+
+    return String(shownAmount)
+  }
+
+  const frameLook = pickFrameLook()
+  const minusMarkLook = pickMinusMark()
+  const plusMarkLook = pickPlusMark()
+  const amountLabel = readAmountLabel()
+  const amountFieldLook = readAmountFieldLook(amountLabel)
+  const amountKeyboard = readAmountKeyboard(leastAmount, amountStep)
+  const amountMotion = { opacity: amountOpacity }
+
+  return (
+    <Entrance preset={entrance}>
+      <View style={frameLook}>
+        <Pressable
+          accessibilityLabel={DECREASE_LABEL}
+          accessibilityRole="button"
+          accessibilityState={{ disabled: isDecreaseBlocked }}
+          disabled={isDecreaseBlocked}
+          style={pickMinusPlate}
+          onPress={handleDecreaseAmount}
+        >
+          <Text style={minusMarkLook}>{MINUS_MARK}</Text>
+        </Pressable>
+
+        <Animated.View style={amountMotion}>
+          <TextInput
+            accessibilityLabel={AMOUNT_LABEL}
+            accessibilityState={{ disabled: isDisabled }}
+            editable={isAmountEditable}
+            keyboardType={amountKeyboard}
+            returnKeyType="done"
+            style={amountFieldLook}
+            underlineColorAndroid="transparent"
+            value={amountLabel}
+            onBlur={handleBlurAmount}
+            onChangeText={handleTypeAmount}
+            onFocus={handleFocusAmount}
+          />
+        </Animated.View>
+
+        <Pressable
+          accessibilityLabel={INCREASE_LABEL}
+          accessibilityRole="button"
+          accessibilityState={{ disabled: isIncreaseBlocked }}
+          disabled={isIncreaseBlocked}
+          style={pickPlusPlate}
+          onPress={handleIncreaseAmount}
+        >
+          <Text style={plusMarkLook}>{PLUS_MARK}</Text>
+        </Pressable>
+      </View>
+    </Entrance>
+  )
+}
+
+const looks = StyleSheet.create({
+  frame: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    alignSelf: 'flex-start',
+    borderWidth: 1,
+    borderColor: theme.border,
+    borderRadius: theme.radiusMedium,
+    backgroundColor: theme.background,
+    overflow: 'hidden',
+  },
+  frameFocused: {
+    borderColor: theme.ring,
+  },
+  disabled: {
+    opacity: theme.disabledOpacity,
+  },
+  markPlate: {
+    width: theme.controlHeight,
+    height: theme.controlHeight,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: theme.transparent,
+  },
+  markPlatePressed: {
+    backgroundColor: theme.accent,
+  },
+  mark: {
+    color: theme.foreground,
+    fontSize: theme.bodySize,
+    fontWeight: '500',
+  },
+  quietMark: {
+    color: theme.mutedForeground,
+  },
+  amountField: {
+    minWidth: AMOUNT_FIELD_MIN_WIDTH,
+    height: theme.controlHeight,
+    margin: 0,
+    paddingVertical: 0,
+    paddingHorizontal: theme.buttonPaddingExtraSmall,
+    borderLeftWidth: 1,
+    borderRightWidth: 1,
+    borderColor: theme.border,
+    backgroundColor: theme.transparent,
+    color: theme.foreground,
+    fontSize: theme.labelSize,
+    fontVariant: ['tabular-nums'],
+    textAlign: 'center',
+    textAlignVertical: 'center',
+    outlineStyle: 'solid',
+    outlineWidth: 0,
+    outlineColor: theme.transparent,
+  },
+})
+
+export function clampStepperAmount(
+  candidate: number,
+  leastAmount: number,
+  mostAmount: number,
+  amountStep: number,
+): number {
+  const isLeastKnown = Number.isFinite(leastAmount)
+  const isMostKnown = Number.isFinite(mostAmount)
+
+  if (isLeastKnown == false || isMostKnown == false) {
+    throw new Error('Stepper least and most amounts must be finite numbers.')
+  }
+
+  const isRangeFlipped = leastAmount > mostAmount
+
+  if (isRangeFlipped) {
+    throw new Error('Stepper least amount is above the most amount.')
+  }
+
+  const isStepKnown = Number.isFinite(amountStep)
+
+  if (isStepKnown == false) {
+    throw new Error('Stepper amount step is not a finite number.')
+  }
+
+  const isStepNegative = amountStep < 0
+
+  if (isStepNegative) {
+    throw new Error('Stepper amount step is below zero.')
+  }
+
+  const isCandidateKnown = Number.isFinite(candidate)
+
+  if (isCandidateKnown == false) {
+    return leastAmount
+  }
+
+  const isBelowLeast = candidate < leastAmount
+
+  if (isBelowLeast) {
+    return leastAmount
+  }
+
+  const isAboveMost = candidate > mostAmount
+
+  if (isAboveMost) {
+    return mostAmount
+  }
+
+  const isStepFlat = amountStep == 0
+
+  if (isStepFlat) {
+    return candidate
+  }
+
+  const stepsFromLeast = Math.round((candidate - leastAmount) / amountStep)
+  const snappedAmount = leastAmount + stepsFromLeast * amountStep
+  const isSnappedAboveMost = snappedAmount > mostAmount
+
+  if (isSnappedAboveMost) {
+    return mostAmount
+  }
+
+  const isSnappedBelowLeast = snappedAmount < leastAmount
+
+  if (isSnappedBelowLeast) {
+    return leastAmount
+  }
+
+  return roundStepperAmount(snappedAmount, amountStep)
+}
+
+function roundStepperAmount(amount: number, amountStep: number): number {
+  const scale = readStepScale(amountStep)
+
+  return Math.round(amount * scale) / scale
+}
+
+function readStepScale(amountStep: number): number {
+  const stepLabel = String(amountStep)
+  const decimalIndex = stepLabel.indexOf('.')
+  const hasNoDecimal = decimalIndex == -1
+
+  if (hasNoDecimal) {
+    return 1
+  }
+
+  const decimalPlaces = stepLabel.length - decimalIndex - 1
+
+  return 10 ** decimalPlaces
+}
+
+function readTypedStepperAmount(typedAmount: string): number | null {
+  const trimmedAmount = typedAmount.trim()
+  const isEmpty = trimmedAmount == ''
+
+  if (isEmpty) {
+    return null
+  }
+
+  const amount = Number(trimmedAmount)
+  const isKnown = Number.isFinite(amount)
+
+  if (isKnown == false) {
+    return null
+  }
+
+  return amount
+}
+
+function readAmountKeyboard(
+  leastAmount: number,
+  amountStep: number,
+): KeyboardTypeOptions {
+  const canBeNegative = leastAmount < 0
+
+  if (canBeNegative) {
+    return 'numbers-and-punctuation'
+  }
+
+  const isWholeStep = amountStep % 1 == 0
+
+  if (isWholeStep) {
+    return 'number-pad'
+  }
+
+  return 'decimal-pad'
+}
+
+function readAmountFieldLook(amountLabel: string) {
+  const amountFieldWidth = readAmountFieldWidth(amountLabel)
+
+  return [looks.amountField, { width: amountFieldWidth }]
+}
+
+function readAmountFieldWidth(amountLabel: string): number {
+  const isShort = amountLabel.length <= SHORTEST_AMOUNT_LENGTH
+
+  if (isShort) {
+    return AMOUNT_FIELD_MIN_WIDTH
+  }
+
+  const extraDigits = amountLabel.length - SHORTEST_AMOUNT_LENGTH
+
+  return AMOUNT_FIELD_MIN_WIDTH + extraDigits * AMOUNT_DIGIT_WIDTH
+}
+
+function canUseNativeDriver(): boolean {
+  const isWeb = Platform.OS == 'web'
+
+  if (isWeb) {
+    return false
+  }
+
+  return true
+}
