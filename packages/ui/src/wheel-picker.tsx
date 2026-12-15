@@ -265,14 +265,14 @@ function WheelColumnLane({
 
       laneLive.drag.isDragging = true
       laneLive.drag.grantDown = event.nativeEvent.pageY
-      laneLive.shift.stopAnimation(
-        function rememberShift(currentShift: number) {
-          const currentTravel = -currentShift
+      laneLive.shift.stopAnimation(function rememberShift(
+        currentShift: number,
+      ) {
+        const currentTravel = -currentShift
 
-          laneLive.drag.travel = currentTravel
-          laneLive.drag.grantTravel = currentTravel
-        },
-      )
+        laneLive.drag.travel = currentTravel
+        laneLive.drag.grantTravel = currentTravel
+      })
     }
 
     function dragLane(event: GestureResponderEvent) {
@@ -804,18 +804,18 @@ function pickLaneShare(choices: readonly WheelChoice[]) {
 }
 
 function pickLongestLabel(choices: readonly WheelChoice[]): string {
-  return choices.reduce(
-    function keepLongerLabel(longestLabel: string, choice: WheelChoice) {
-      const isLonger = choice.label.length > longestLabel.length
+  return choices.reduce(function keepLongerLabel(
+    longestLabel: string,
+    choice: WheelChoice,
+  ) {
+    const isLonger = choice.label.length > longestLabel.length
 
-      if (isLonger) {
-        return choice.label
-      }
+    if (isLonger) {
+      return choice.label
+    }
 
-      return longestLabel
-    },
-    '',
-  )
+    return longestLabel
+  }, '')
 }
 
 function pickLaneLabel(choice: WheelChoice | null): string | null {

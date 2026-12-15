@@ -1,7 +1,7 @@
 import {
-  WheelPicker,
   type WheelChoice,
   type WheelColumn,
+  WheelPicker,
   type WheelPickerLabels,
 } from 'base-native/wheel-picker'
 import { useEffect } from 'react'
