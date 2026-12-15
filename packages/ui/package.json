@@ -155,7 +155,8 @@
     "./swipe-action": "./src/swipe-action.tsx",
     "./stepper": "./src/stepper.tsx",
     "./index-bar": "./src/index-bar.tsx",
-    "./pull-to-refresh": "./src/pull-to-refresh.tsx"
+    "./pull-to-refresh": "./src/pull-to-refresh.tsx",
+    "./image-viewer": "./src/image-viewer.tsx"
   },
   "bin": {
     "base-native": "src/add-component.mjs"
