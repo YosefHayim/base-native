@@ -5,7 +5,6 @@ import {
   type LayoutChangeEvent,
   PanResponder,
   type PanResponderGestureState,
-  Platform,
   Pressable,
   type StyleProp,
   StyleSheet,
@@ -130,7 +129,23 @@ export function SwipeAction({
   }
 
   const [offset] = useState(createOffset)
+  const [leadingInset] = useState(function createLeadingInset() {
+    return new Animated.Value(0)
+  })
+  const [trackShift] = useState(function createTrackShift() {
+    return Animated.add(offset, leadingInset)
+  })
+  const [wordShift] = useState(function createWordShift() {
+    // A negative slide uncovers the trailing menus. Move the words back by the
+    // same distance so they stay on the visible part of the plate.
+    return offset.interpolate({
+      inputRange: [-1, 0, 1],
+      outputRange: [1, 0, 0],
+      extrapolate: 'extend',
+    })
+  })
   const [heldRest, setHeldRest] = useState(createHeldRest)
+  const [clipWidth, setClipWidth] = useState(0)
   const [leadingWidth, setLeadingWidth] = useState(0)
   const [trailingWidth, setTrailingWidth] = useState(0)
   const [isFacePlaced, setIsFacePlaced] = useState(false)
@@ -141,6 +156,8 @@ export function SwipeAction({
   const passedRest = rest ?? null
   const isControlled = passedRest != null
   const shownRest = pickShownRest(passedRest, heldRest)
+  const hasLeadingButtons = leadingButtons.length > 0
+  const hasTrailingButtons = trailingButtons.length > 0
   const sendRest = onRestChange ?? null
   const sendPress = onPressButton ?? null
 
@@ -153,6 +170,13 @@ export function SwipeAction({
       offset.removeListener(listener)
     }
   }, [offset])
+
+  useLayoutEffect(
+    function placeLeadingInset() {
+      leadingInset.setValue(-leadingWidth)
+    },
+    [leadingInset, leadingWidth],
+  )
 
   useLayoutEffect(function connectSwipePan() {
     function claimSwipeStart() {
@@ -335,10 +359,12 @@ export function SwipeAction({
         return
       }
 
-      const isMissingWidth = isRestMissingWidth(
-        shownRest,
+      const isMissingWidth = isSwipeUnmeasured(
+        clipWidth,
         leadingWidth,
         trailingWidth,
+        hasLeadingButtons,
+        hasTrailingButtons,
       )
 
       if (isMissingWidth) {
@@ -366,8 +392,20 @@ export function SwipeAction({
       aimedOffsetRef.current = target
       glideFace(offset, target)
     },
-    [leadingWidth, offset, shownRest, trailingWidth],
+    [
+      clipWidth,
+      hasLeadingButtons,
+      hasTrailingButtons,
+      leadingWidth,
+      offset,
+      shownRest,
+      trailingWidth,
+    ],
   )
+
+  function handleClipLayout(event: LayoutChangeEvent) {
+    setClipWidth(event.nativeEvent.layout.width)
+  }
 
   function handleLeadingLayout(event: LayoutChangeEvent) {
     setLeadingWidth(event.nativeEvent.layout.width)
@@ -428,28 +466,36 @@ export function SwipeAction({
     )
   }
 
-  const faceShift = {
-    transform: [{ translateX: offset }],
+  const trackLook = {
+    transform: [{ translateX: trackShift }],
+  }
+  const wordLook = {
+    transform: [{ translateX: wordShift }],
   }
   const dragHandlers = pickPanHandlers(pan)
   const shellLook = [looks.shell, style]
   const clipLook = [looks.clip, pickFaceVisibility(isFacePlaced)]
+  const faceLook = pickFaceWidth(clipWidth)
 
-  // The face owns the drag. Menus sit under it and show only after it slides.
+  // Menus sit beside the plate. The clip hides whichever side is still shut.
   return (
     <Entrance preset={entrance} style={shellLook}>
-      <View style={clipLook}>
-        <View onLayout={handleLeadingLayout} style={looks.leadingStrip}>
-          {leadingButtons.map(showSwipeButton)}
-        </View>
+      <View onLayout={handleClipLayout} style={clipLook}>
+        <Animated.View style={[looks.track, trackLook]}>
+          <View onLayout={handleLeadingLayout} style={looks.leadingStrip}>
+            {leadingButtons.map(showSwipeButton)}
+          </View>
 
-        <View onLayout={handleTrailingLayout} style={looks.trailingStrip}>
-          {trailingButtons.map(showSwipeButton)}
-        </View>
+          <View {...dragHandlers} style={faceLook}>
+            <Animated.View style={[looks.words, wordLook]}>
+              <Text style={looks.title}>{title}</Text>
+              <Text style={looks.detail}>{detail}</Text>
+            </Animated.View>
+          </View>
 
-        <Animated.View {...dragHandlers} style={[looks.face, faceShift]}>
-          <Text style={looks.title}>{title}</Text>
-          <Text style={looks.detail}>{detail}</Text>
+          <View onLayout={handleTrailingLayout} style={looks.trailingStrip}>
+            {trailingButtons.map(showSwipeButton)}
+          </View>
         </Animated.View>
       </View>
     </Entrance>
@@ -459,16 +505,24 @@ export function SwipeAction({
 const looks = StyleSheet.create({
   shell: {
     width: FULL_STRETCH,
+    maxWidth: FULL_STRETCH,
+    minWidth: 0,
     alignSelf: 'stretch',
   },
   clip: {
     width: FULL_STRETCH,
+    maxWidth: FULL_STRETCH,
+    minWidth: 0,
     overflow: 'hidden',
     position: 'relative',
     borderWidth: BORDER_WIDTH,
     borderColor: theme.border,
     borderRadius: theme.radiusMedium,
     backgroundColor: theme.card,
+  },
+  track: {
+    flexDirection: 'row',
+    alignItems: 'stretch',
   },
   hidden: {
     opacity: 0,
@@ -477,19 +531,13 @@ const looks = StyleSheet.create({
     opacity: 1,
   },
   leadingStrip: {
-    position: 'absolute',
-    left: 0,
-    top: 0,
-    bottom: 0,
     flexDirection: 'row',
+    flexShrink: 0,
     alignItems: 'stretch',
   },
   trailingStrip: {
-    position: 'absolute',
-    right: 0,
-    top: 0,
-    bottom: 0,
     flexDirection: 'row',
+    flexShrink: 0,
     alignItems: 'stretch',
   },
   menuButton: {
@@ -516,12 +564,16 @@ const looks = StyleSheet.create({
     fontWeight: '600',
   },
   face: {
-    width: FULL_STRETCH,
+    flexShrink: 0,
+    overflow: 'hidden',
     zIndex: FACE_LAYER,
+    backgroundColor: theme.background,
+  },
+  words: {
+    width: FULL_STRETCH,
     gap: theme.captionGap,
     paddingHorizontal: theme.buttonPaddingHorizontal,
     paddingVertical: theme.fieldPaddingHorizontal,
-    backgroundColor: theme.background,
   },
   title: {
     color: theme.foreground,
@@ -640,21 +692,48 @@ function clampSwipeOffset(
   return offset
 }
 
-function isRestMissingWidth(
-  rest: SwipeRest,
+function isSwipeUnmeasured(
+  clipWidth: number,
   leadingWidth: number,
   trailingWidth: number,
+  hasLeadingButtons: boolean,
+  hasTrailingButtons: boolean,
 ): boolean {
-  switch (rest) {
-    case 'leading':
-      return leadingWidth <= 0
+  const isClipEmpty = clipWidth <= 0
 
-    case 'trailing':
-      return trailingWidth <= 0
-
-    case 'shut':
-      return false
+  if (isClipEmpty) {
+    return true
   }
+
+  const isLeadingMissing = hasLeadingButtons && leadingWidth <= 0
+
+  if (isLeadingMissing) {
+    return true
+  }
+
+  const isTrailingMissing = hasTrailingButtons && trailingWidth <= 0
+
+  if (isTrailingMissing) {
+    return true
+  }
+
+  return false
+}
+
+function pickFaceWidth(clipWidth: number) {
+  const isClipEmpty = clipWidth <= 0
+
+  if (isClipEmpty) {
+    return looks.face
+  }
+
+  const innerWidth = clipWidth - BORDER_WIDTH * 2
+
+  return [looks.face, placeFaceWidth(innerWidth)]
+}
+
+function placeFaceWidth(innerWidth: number): ViewStyle {
+  return { width: innerWidth }
 }
 
 function pickButtonPlate(tone: SwipeButtonTone) {
@@ -711,21 +790,13 @@ function sendSessionRest(session: SwipeSession, nextRest: SwipeRest) {
 function glideFace(offset: Animated.Value, target: number) {
   offset.stopAnimation()
 
+  // The words slide with the plate in JavaScript, so the native driver cannot run it.
   const motion = Animated.timing(offset, {
     toValue: target,
     duration: SLIDE_MILLISECONDS,
-    useNativeDriver: canUseNativeDriver(),
+    useNativeDriver: false,
   })
 
   motion.start()
 }
 
-function canUseNativeDriver(): boolean {
-  const isWeb = Platform.OS == 'web'
-
-  if (isWeb) {
-    return false
-  }
-
-  return true
-}
