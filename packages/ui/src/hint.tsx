@@ -155,10 +155,7 @@ function HintCallout({
 
   return (
     <Entrance preset={entrance}>
-      <View
-        onPointerDownCapture={onCalloutTap}
-        style={looks.callout}
-      >
+      <View onPointerDownCapture={onCalloutTap} style={looks.callout}>
         <Text style={looks.messageWords}>{message}</Text>
         <View style={looks.tail} />
       </View>
@@ -277,4 +274,3 @@ function findPageTarget(): PageTarget | null {
 
   return documentHost
 }
-

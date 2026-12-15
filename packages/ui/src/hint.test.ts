@@ -22,14 +22,8 @@ function staysOpenWhenTheCalloutIsTapped() {
 
 function describeIsHintClosedByTap() {
   test('closes when the page is tapped', closesWhenThePageIsTapped)
-  test(
-    'stays open when the control is tapped',
-    staysOpenWhenTheControlIsTapped,
-  )
-  test(
-    'stays open when the callout is tapped',
-    staysOpenWhenTheCalloutIsTapped,
-  )
+  test('stays open when the control is tapped', staysOpenWhenTheControlIsTapped)
+  test('stays open when the callout is tapped', staysOpenWhenTheCalloutIsTapped)
 }
 
 describe('isHintClosedByTap', describeIsHintClosedByTap)
