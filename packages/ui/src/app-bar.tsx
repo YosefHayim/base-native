@@ -76,13 +76,13 @@ function AppBarCommandPlate({ command }: AppBarCommandPlateProps) {
       return
     }
 
-    const isMissingPress = command.onPress == null
+    const press = command.onPress
 
-    if (isMissingPress) {
+    if (press == null) {
       return
     }
 
-    command.onPress()
+    press()
   }
 
   const plateLook = pickCommandPlateLook(command.isDisabled)
