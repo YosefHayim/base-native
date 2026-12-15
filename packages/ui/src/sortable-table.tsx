@@ -289,7 +289,7 @@ export function SortableTable({
   }
 
   return (
-    <Table entrance={entrance}>
+    <Table entrance={entrance} style={looks.frame}>
       <TableHeader>
         <TableRow>
           {roster.columns.map((column) => (
@@ -333,8 +333,17 @@ export function SortableTable({
 }
 
 const looks = StyleSheet.create({
+  // Share the card so the last column and the page step stay on screen.
+  frame: {
+    alignSelf: 'stretch',
+    maxWidth: '100%',
+    width: '100%',
+  },
   column: {
-    width: theme.controlHeight * 4,
+    flexBasis: 0,
+    flexGrow: 1,
+    flexShrink: 1,
+    minWidth: 0,
   },
   heading: {
     alignItems: 'center',
