@@ -1,12 +1,5 @@
 import { type ReactNode, useEffect, useRef } from 'react'
-import {
-  Modal,
-  Platform,
-  Pressable,
-  StyleSheet,
-  Text,
-  View,
-} from 'react-native'
+import { Modal, Pressable, StyleSheet, Text, View } from 'react-native'
 
 import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
@@ -174,12 +167,7 @@ function HintCallout({
 }
 
 function HintPageCatcher({ isOpen, onPageTap }: HintPageCatcherProps) {
-  const isWeb = Platform.OS == 'web'
   const isClosed = isOpen == false
-
-  if (isWeb) {
-    return null
-  }
 
   if (isClosed) {
     return null
@@ -231,6 +219,7 @@ const looks = StyleSheet.create({
   pageCatcher: {
     ...StyleSheet.absoluteFill,
     backgroundColor: theme.transparent,
+    flex: 1,
   },
 })
 
