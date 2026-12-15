@@ -1,6 +1,6 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native'
 
-import { Entrance, type EntrancePreset } from './entrance'
+import type { EntrancePreset } from './entrance'
 import { ArrowDownMark, ArrowUpMark } from './marks'
 import {
   Table,
@@ -132,10 +132,7 @@ function SortableColumnHeading({
     ascendingWord,
     descendingWord,
   )
-  const accessibleHeading = getAccessibleHeading(
-    column.heading,
-    directionWord,
-  )
+  const accessibleHeading = getAccessibleHeading(column.heading, directionWord)
 
   function handlePressColumn() {
     const nextSort = pickNextTableSort(sort, column.columnKey)
@@ -182,11 +179,7 @@ function SortableTableLine({ columns, line }: SortableTableLineProps) {
   return (
     <TableRow>
       {columns.map((column) => (
-        <SortableLineCell
-          column={column}
-          key={column.columnKey}
-          line={line}
-        />
+        <SortableLineCell column={column} key={column.columnKey} line={line} />
       ))}
     </TableRow>
   )

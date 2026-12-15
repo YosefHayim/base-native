@@ -1,10 +1,10 @@
 import { describe, expect, test } from 'vitest'
 
 import {
+  pickSortedTablePage,
   type SortableCell,
   type SortableLine,
   type TableSort,
-  pickSortedTablePage,
 } from './sortable-table'
 
 function readLineKeys(lines: readonly SortableLine[]) {
@@ -63,7 +63,12 @@ function keepsTheEarlierLineWhenLabelsTie() {
 }
 
 function keepsAnAbsentLabelLast() {
-  const ascendingPage = pickSortedTablePage(missingNameLines, ascendingName, 2, 1)
+  const ascendingPage = pickSortedTablePage(
+    missingNameLines,
+    ascendingName,
+    2,
+    1,
+  )
   const descendingPage = pickSortedTablePage(
     missingNameLines,
     descendingName,
@@ -101,15 +106,15 @@ function describePickSortedTablePage() {
     returnsTheFirstRolePage,
   )
   test('clamps a late page to the last page', clampsALatePageToTheLastPage)
-  test('clamps an early page to the first page', clampsAnEarlyPageToTheFirstPage)
+  test(
+    'clamps an early page to the first page',
+    clampsAnEarlyPageToTheFirstPage,
+  )
   test(
     'keeps the earlier line first when the labels tie',
     keepsTheEarlierLineWhenLabelsTie,
   )
-  test(
-    'keeps an absent label last in either direction',
-    keepsAnAbsentLabelLast,
-  )
+  test('keeps an absent label last in either direction', keepsAnAbsentLabelLast)
   test(
     'returns nothing when the page size is too small',
     returnsNothingWhenThePageSizeIsTooSmall,

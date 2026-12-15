@@ -1,8 +1,8 @@
 import {
-  SortableTable,
   type SortableCell,
   type SortableColumn,
   type SortableLine,
+  SortableTable,
   type SortableTableLabels,
   type SortableTableRoster,
   type SortableTableSortPage,
