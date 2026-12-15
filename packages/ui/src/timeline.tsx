@@ -1,0 +1,289 @@
+import {
+  type StyleProp,
+  StyleSheet,
+  Text,
+  View,
+  type ViewStyle,
+} from 'react-native'
+
+import { Entrance, type EntrancePreset } from './entrance'
+import { theme } from './theme'
+
+export type TimelineStatus = 'done' | 'current' | 'upcoming'
+
+export interface TimelineMoment {
+  id: string
+  title: string
+  detail: string
+  whenLabel: string
+  status: TimelineStatus
+}
+
+interface TimelineProps {
+  moments: readonly TimelineMoment[]
+  style?: StyleProp<ViewStyle>
+  entrance?: EntrancePreset
+}
+
+interface TimelinePointProps {
+  status: TimelineStatus
+}
+
+interface TimelineConnectorProps {
+  isConnectorShown: boolean
+  status: TimelineStatus
+}
+
+interface TimelineMomentFaceProps {
+  isConnectorShown: boolean
+  moment: TimelineMoment
+}
+
+const haloSide = 18
+const haloRadius = 9
+const pointSide = 10
+const pointRadius = 5
+const pointBorderWidth = 2
+const connectorThickness = 2
+const connectorInset = 8
+
+export function isTimelineConnectorFilled(status: TimelineStatus): boolean {
+  if (status == 'done') {
+    return true
+  }
+
+  return false
+}
+
+function hasTimelineConnector(
+  momentIndex: number,
+  momentCount: number,
+): boolean {
+  const lastIndex = momentCount - 1
+  const isLastMoment = momentIndex == lastIndex
+
+  if (isLastMoment) {
+    return false
+  }
+
+  return true
+}
+
+const looks = StyleSheet.create({
+  frame: {
+    width: '100%',
+    maxWidth: theme.dialogMaxWidth,
+  },
+  moment: {
+    flexDirection: 'row',
+    alignItems: 'stretch',
+    gap: theme.actionGap,
+  },
+  rail: {
+    width: haloSide,
+    alignItems: 'center',
+    position: 'relative',
+  },
+  pointSlot: {
+    width: haloSide,
+    height: haloSide,
+    borderRadius: haloRadius,
+    borderWidth: pointBorderWidth,
+    borderColor: theme.transparent,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  pointSlotCurrent: {
+    borderColor: theme.foreground,
+  },
+  pointFilled: {
+    width: pointSide,
+    height: pointSide,
+    borderRadius: pointRadius,
+    backgroundColor: theme.foreground,
+  },
+  pointUpcoming: {
+    width: pointSide,
+    height: pointSide,
+    borderRadius: pointRadius,
+    borderWidth: pointBorderWidth,
+    backgroundColor: theme.background,
+    borderColor: theme.mutedForeground,
+  },
+  connector: {
+    position: 'absolute',
+    top: haloRadius,
+    bottom: 0,
+    left: connectorInset,
+    width: connectorThickness,
+  },
+  connectorFilled: {
+    backgroundColor: theme.foreground,
+  },
+  connectorQuiet: {
+    backgroundColor: theme.border,
+  },
+  words: {
+    flex: 1,
+    gap: theme.captionGap,
+    paddingBottom: theme.dialogGap,
+  },
+  wordsLast: {
+    flex: 1,
+    gap: theme.captionGap,
+  },
+  heading: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: theme.actionGap,
+  },
+  title: {
+    flexShrink: 1,
+    fontSize: theme.labelSize,
+  },
+  titleDone: {
+    color: theme.foreground,
+    fontWeight: '500',
+  },
+  titleCurrent: {
+    color: theme.foreground,
+    fontWeight: '600',
+  },
+  titleUpcoming: {
+    color: theme.mutedForeground,
+    fontWeight: '500',
+  },
+  whenLabel: {
+    color: theme.mutedForeground,
+    fontSize: theme.labelSize,
+  },
+  detail: {
+    color: theme.mutedForeground,
+    fontSize: theme.labelSize,
+  },
+})
+
+function pickPointLook(status: TimelineStatus) {
+  const isUpcoming = status == 'upcoming'
+
+  if (isUpcoming) {
+    return looks.pointUpcoming
+  }
+
+  return looks.pointFilled
+}
+
+function pickTitleLook(status: TimelineStatus) {
+  switch (status) {
+    case 'done':
+      return looks.titleDone
+
+    case 'current':
+      return looks.titleCurrent
+
+    case 'upcoming':
+      return looks.titleUpcoming
+  }
+}
+
+function pickWordsLook(isConnectorShown: boolean) {
+  if (isConnectorShown) {
+    return looks.words
+  }
+
+  return looks.wordsLast
+}
+
+function TimelinePoint({ status }: TimelinePointProps) {
+  const pointLook = pickPointLook(status)
+  const isCurrent = status == 'current'
+
+  if (isCurrent) {
+    return (
+      <View style={[looks.pointSlot, looks.pointSlotCurrent]}>
+        <View style={pointLook} />
+      </View>
+    )
+  }
+
+  return (
+    <View style={looks.pointSlot}>
+      <View style={pointLook} />
+    </View>
+  )
+}
+
+function TimelineConnector({
+  isConnectorShown,
+  status,
+}: TimelineConnectorProps) {
+  const isConnectorHidden = isConnectorShown == false
+
+  if (isConnectorHidden) {
+    return null
+  }
+
+  const isFilled = isTimelineConnectorFilled(status)
+
+  if (isFilled) {
+    return <View style={[looks.connector, looks.connectorFilled]} />
+  }
+
+  return <View style={[looks.connector, looks.connectorQuiet]} />
+}
+
+function TimelineMomentFace({
+  isConnectorShown,
+  moment,
+}: TimelineMomentFaceProps) {
+  const titleLook = pickTitleLook(moment.status)
+  const wordsLook = pickWordsLook(isConnectorShown)
+
+  return (
+    <View style={looks.moment}>
+      <View style={looks.rail}>
+        <TimelineConnector
+          isConnectorShown={isConnectorShown}
+          status={moment.status}
+        />
+        <TimelinePoint status={moment.status} />
+      </View>
+
+      <View style={wordsLook}>
+        <View style={looks.heading}>
+          <Text style={[looks.title, titleLook]}>{moment.title}</Text>
+          <Text style={looks.whenLabel}>{moment.whenLabel}</Text>
+        </View>
+
+        <Text style={looks.detail}>{moment.detail}</Text>
+      </View>
+    </View>
+  )
+}
+
+export function Timeline({
+  moments,
+  style,
+  entrance = 'rise',
+}: TimelineProps) {
+  const momentCount = moments.length
+
+  function showTimelineMoment(moment: TimelineMoment, momentIndex: number) {
+    const isConnectorShown = hasTimelineConnector(momentIndex, momentCount)
+
+    return (
+      <TimelineMomentFace
+        key={moment.id}
+        isConnectorShown={isConnectorShown}
+        moment={moment}
+      />
+    )
+  }
+
+  return (
+    <Entrance preset={entrance} style={[looks.frame, style]}>
+      <View style={looks.frame}>{moments.map(showTimelineMoment)}</View>
+    </Entrance>
+  )
+}
