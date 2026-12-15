@@ -1,7 +1,11 @@
 import { NoticeBar, type NoticeTone } from 'base-native/notice-bar'
+import { useEffect } from 'react'
 import { StyleSheet } from 'react-native'
 import copy from '@/copy/notice-bar.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
+import { installThemeColors } from '@/docs/theme-document'
+
+installThemeColors()
 
 interface NoticeBoardWords {
   api: string
@@ -140,6 +144,8 @@ function showNoticeSample(sample: NoticeBoardCase) {
 }
 
 export function NoticeBarPreview() {
+  useEffect(installThemeColors, [])
+
   return (
     <SampleBoard>
       <SampleGroup note={copy.tonesNote} title={copy.tonesTitle}>
