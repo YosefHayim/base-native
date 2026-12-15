@@ -14,6 +14,7 @@ import {
 } from 'react-native'
 
 import { Entrance, type EntrancePreset } from './entrance'
+import { Icon, type IconName } from './icon'
 import { CloseMark } from './marks'
 import { theme } from './theme'
 
@@ -27,10 +28,16 @@ export type NoticeTone =
 interface NoticeBarProps {
   message: string
   tone?: NoticeTone
+  icon?: IconName | null
   closeLabel?: string | null
   onCloseNotice?: (() => void) | null
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
+}
+
+interface NoticeMarkProps {
+  icon: IconName | null
+  inkColor: string
 }
 
 interface NoticeLook {
@@ -61,6 +68,7 @@ interface NoticeRepeatProps {
   scrolls: boolean
 }
 
+const NOTICE_MARK_SIZE = 16
 const NOTICE_BORDER_WIDTH = 1
 const NOTICE_STRIPE_WIDTH = 4
 const NOTICE_REPEAT_GAP = theme.dialogGap
@@ -74,6 +82,7 @@ const MESSAGE_LINE_COUNT = 1
 export function NoticeBar({
   message,
   tone = 'neutral',
+  icon = null,
   closeLabel = null,
   onCloseNotice = null,
   style,
@@ -185,6 +194,7 @@ export function NoticeBar({
         accessibilityRole="alert"
         style={[looks.plate, chosenLook.plate]}
       >
+        <NoticeMark icon={icon} inkColor={inkColor} />
         <View onLayout={handleLaneLayout} style={looks.lane}>
           <Animated.View style={[looks.track, shiftLook]}>
             <Text
@@ -208,6 +218,23 @@ export function NoticeBar({
         />
       </View>
     </Entrance>
+  )
+}
+
+function NoticeMark({ icon, inkColor }: NoticeMarkProps) {
+  const isMissing = icon == null
+
+  if (isMissing) {
+    return null
+  }
+
+  return (
+    <Icon
+      color={inkColor}
+      height={NOTICE_MARK_SIZE}
+      name={icon}
+      width={NOTICE_MARK_SIZE}
+    />
   )
 }
 

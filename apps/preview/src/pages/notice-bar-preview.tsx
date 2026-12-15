@@ -1,3 +1,4 @@
+import type { IconName } from 'base-native/icon'
 import { NoticeBar, type NoticeTone } from 'base-native/notice-bar'
 import { useEffect } from 'react'
 import { StyleSheet } from 'react-native'
@@ -15,6 +16,7 @@ interface NoticeBoardWords {
 
 interface NoticeBoardCase {
   closeLabel: string | null
+  icon: IconName
   id: string
   isScrollLane: boolean
   tone: NoticeTone
@@ -24,6 +26,7 @@ interface NoticeBoardCase {
 const NOTICE_SAMPLES: readonly NoticeBoardCase[] = [
   {
     closeLabel: null,
+    icon: 'info',
     id: 'neutral',
     isScrollLane: false,
     tone: 'neutral',
@@ -35,6 +38,7 @@ const NOTICE_SAMPLES: readonly NoticeBoardCase[] = [
   },
   {
     closeLabel: null,
+    icon: 'info',
     id: 'guide',
     isScrollLane: false,
     tone: 'info',
@@ -46,6 +50,7 @@ const NOTICE_SAMPLES: readonly NoticeBoardCase[] = [
   },
   {
     closeLabel: null,
+    icon: 'check',
     id: 'success',
     isScrollLane: false,
     tone: 'success',
@@ -57,6 +62,7 @@ const NOTICE_SAMPLES: readonly NoticeBoardCase[] = [
   },
   {
     closeLabel: copy.closeLabel,
+    icon: 'warning',
     id: 'warning',
     isScrollLane: false,
     tone: 'warning',
@@ -68,6 +74,7 @@ const NOTICE_SAMPLES: readonly NoticeBoardCase[] = [
   },
   {
     closeLabel: null,
+    icon: 'warning',
     id: 'danger',
     isScrollLane: false,
     tone: 'danger',
@@ -79,6 +86,7 @@ const NOTICE_SAMPLES: readonly NoticeBoardCase[] = [
   },
   {
     closeLabel: null,
+    icon: 'info',
     id: 'scrolling',
     isScrollLane: true,
     tone: 'info',
@@ -135,6 +143,7 @@ function showNoticeSample(sample: NoticeBoardCase) {
       <NoticeBar
         closeLabel={sample.closeLabel}
         entrance="none"
+        icon={sample.icon}
         message={sample.words.message}
         style={noticeStyle}
         tone={sample.tone}

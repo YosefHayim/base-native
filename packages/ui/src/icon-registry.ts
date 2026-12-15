@@ -1,6 +1,7 @@
 const ICON_NAMES = [
   'arrow-down',
   'arrow-up',
+  'check',
   'chevron-down',
   'chevron-left',
   'chevron-right',
@@ -109,6 +110,11 @@ const iconDefinitions: Record<IconName, IconDefinition> = {
   },
   'chevron-right': {
     shapes: [strokePath('m9 18 6-6-6-6')],
+    strokeWidth: ICON_STROKE_WIDTH,
+    viewBox: ICON_VIEW_BOX,
+  },
+  check: {
+    shapes: [strokePath('M20 6 9 17l-5-5')],
     strokeWidth: ICON_STROKE_WIDTH,
     viewBox: ICON_VIEW_BOX,
   },
