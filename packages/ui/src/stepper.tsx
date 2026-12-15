@@ -301,11 +301,21 @@ export function Stepper({
     return looks.frame
   }
 
+  function pickAmountLook() {
+    const isFocused = isAmountFocused
+
+    if (isFocused) {
+      return [amountFieldLook, looks.amountFocused]
+    }
+
+    return amountFieldLook
+  }
+
   function pickMinusPlate({ pressed }: StepperFace) {
     const isQuiet = isMinusQuiet
 
     if (isQuiet) {
-      return looks.markPlate
+      return [looks.markPlate, looks.markPlateQuiet]
     }
 
     const isPressed = pressed
@@ -321,7 +331,7 @@ export function Stepper({
     const isQuiet = isPlusQuiet
 
     if (isQuiet) {
-      return looks.markPlate
+      return [looks.markPlate, looks.markPlateQuiet]
     }
 
     const isPressed = pressed
@@ -392,7 +402,7 @@ export function Stepper({
             editable={isAmountEditable}
             keyboardType={amountKeyboard}
             returnKeyType="done"
-            style={amountFieldLook}
+            style={pickAmountLook()}
             underlineColorAndroid="transparent"
             value={amountLabel}
             onBlur={handleBlurAmount}
@@ -421,11 +431,7 @@ const looks = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     alignSelf: 'flex-start',
-    borderWidth: 1,
-    borderColor: theme.border,
-    borderRadius: theme.radiusMedium,
-    backgroundColor: theme.background,
-    overflow: 'hidden',
+    gap: theme.captionGap,
   },
   frameFocused: {
     borderColor: theme.ring,
@@ -438,10 +444,14 @@ const looks = StyleSheet.create({
     height: theme.controlHeight,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: theme.transparent,
+    borderRadius: theme.controlHeight / 2,
+    backgroundColor: theme.secondary,
   },
   markPlatePressed: {
-    backgroundColor: theme.accent,
+    backgroundColor: theme.secondaryPressed,
+  },
+  markPlateQuiet: {
+    opacity: theme.disabledOpacity,
   },
   mark: {
     color: theme.foreground,
@@ -457,18 +467,20 @@ const looks = StyleSheet.create({
     margin: 0,
     paddingVertical: 0,
     paddingHorizontal: theme.buttonPaddingExtraSmall,
-    borderLeftWidth: 1,
-    borderRightWidth: 1,
-    borderColor: theme.border,
+    borderWidth: 0,
     backgroundColor: theme.transparent,
     color: theme.foreground,
-    fontSize: theme.labelSize,
+    fontSize: theme.bodySize,
     fontVariant: ['tabular-nums'],
     textAlign: 'center',
     textAlignVertical: 'center',
     outlineStyle: 'solid',
     outlineWidth: 0,
     outlineColor: theme.transparent,
+  },
+  amountFocused: {
+    borderRadius: theme.radiusMedium,
+    backgroundColor: theme.secondary,
   },
 })
 
