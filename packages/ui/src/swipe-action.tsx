@@ -534,11 +534,15 @@ const looks = StyleSheet.create({
     flexDirection: 'row',
     flexShrink: 0,
     alignItems: 'stretch',
+    overflow: 'hidden',
+    borderRadius: theme.radiusMedium,
   },
   trailingStrip: {
     flexDirection: 'row',
     flexShrink: 0,
     alignItems: 'stretch',
+    overflow: 'hidden',
+    borderRadius: theme.radiusMedium,
   },
   menuButton: {
     flexShrink: 0,
