@@ -1,15 +1,18 @@
 import { type MaskKind, MaskedField } from 'base-native/masked-field'
-import { useState } from 'react'
-import { StyleSheet, View } from 'react-native'
+import { theme } from 'base-native/theme'
+import { useEffect, useState } from 'react'
+import { Platform, StyleSheet, Text, View } from 'react-native'
 import copy from '@/copy/masked-field.json'
-import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
+import { SampleBoard, SampleGroup } from '@/docs/sample-case'
+import { installThemeColors } from '@/docs/theme-document'
+
+installThemeColors()
 
 interface MaskSample {
   api: string
   digits: string
   label: string
   maskKind: MaskKind
-  name: string
   placeholder: string
 }
 
@@ -26,7 +29,6 @@ const MASK_SAMPLES: readonly MaskSample[] = [
     digits: copy.phoneDigits,
     label: copy.phone,
     maskKind: 'phone',
-    name: copy.phone,
     placeholder: copy.phonePlaceholder,
   },
   {
@@ -34,7 +36,6 @@ const MASK_SAMPLES: readonly MaskSample[] = [
     digits: copy.dateDigits,
     label: copy.date,
     maskKind: 'date',
-    name: copy.date,
     placeholder: copy.datePlaceholder,
   },
   {
@@ -42,7 +43,6 @@ const MASK_SAMPLES: readonly MaskSample[] = [
     digits: copy.cardDigits,
     label: copy.card,
     maskKind: 'card',
-    name: copy.card,
     placeholder: copy.cardPlaceholder,
   },
 ]
@@ -73,25 +73,33 @@ function MaskedControl({
   )
 }
 
+function pickCodeFont() {
+  const isIos = Platform.OS == 'ios'
+
+  if (isIos) {
+    return 'Menlo'
+  }
+
+  return 'monospace'
+}
+
 function showMaskSample(sample: MaskSample) {
   return (
-    <SampleCase
-      key={sample.maskKind}
-      api={sample.api}
-      name={sample.name}
-      span="half"
-    >
+    <View key={sample.maskKind} style={looks.tile}>
       <MaskedControl
         digits={sample.digits}
         label={sample.label}
         maskKind={sample.maskKind}
         placeholder={sample.placeholder}
       />
-    </SampleCase>
+      <Text style={looks.apiLine}>{sample.api}</Text>
+    </View>
   )
 }
 
 export function MaskedFieldPreview() {
+  useEffect(installThemeColors, [])
+
   return (
     <SampleBoard>
       <SampleGroup note={copy.masksNote} title={copy.masksTitle}>
@@ -101,8 +109,27 @@ export function MaskedFieldPreview() {
   )
 }
 
+const caseGap = 12
+const noteLineHeight = 20
+const halfTileWidth = '48%'
+const halfTileMinWidth = 320
+
 const looks = StyleSheet.create({
+  tile: {
+    width: halfTileWidth,
+    minWidth: halfTileMinWidth,
+    gap: caseGap,
+    padding: theme.buttonPaddingHorizontal,
+    borderRadius: theme.radiusMedium,
+    backgroundColor: theme.secondary,
+  },
   field: {
     width: '100%',
+  },
+  apiLine: {
+    color: theme.mutedForeground,
+    fontFamily: pickCodeFont(),
+    fontSize: theme.labelSize,
+    lineHeight: noteLineHeight,
   },
 })
