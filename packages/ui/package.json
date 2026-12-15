@@ -151,7 +151,8 @@
     "./marketing-social-proof-sections": "./src/marketing-social-proof-sections.tsx",
     "./marketing-team-sections": "./src/marketing-team-sections.tsx",
     "./marketing-testimonial-sections": "./src/marketing-testimonial-sections.tsx",
-    "./action-sheet": "./src/action-sheet.tsx"
+    "./action-sheet": "./src/action-sheet.tsx",
+    "./swipe-action": "./src/swipe-action.tsx"
   },
   "bin": {
     "base-native": "src/add-component.mjs"

@@ -1,0 +1,76 @@
+{
+  "title": "Swipe action",
+  "description": "A line that slides to reveal menus on the leading and trailing sides.",
+  "boardTitle": "Rest",
+  "boardNote": "Release past half the menu stays open. A shorter drag snaps shut. A press runs and closes.",
+  "shutName": "Shut",
+  "shutApi": "defaultRest=\"shut\"",
+  "shutTitle": "Inbox",
+  "shutDetail": "Slide either way",
+  "trailingName": "Trailing",
+  "trailingApi": "defaultRest=\"trailing\"",
+  "trailingTitle": "Photos",
+  "trailingDetail": "Open on the trailing side",
+  "leadingName": "Leading",
+  "leadingApi": "defaultRest=\"leading\"",
+  "leadingTitle": "Notes",
+  "leadingDetail": "Open on the leading side",
+  "pin": "Pin",
+  "more": "More",
+  "delete": "Delete",
+  "installCommand": "npx base-native add swipe-action",
+  "manualImport": "import { SwipeAction } from 'base-native/swipe-action'",
+  "codeSample": "import { SwipeAction } from 'base-native/swipe-action'\n\nexport function SwipeActionSample() {\n  return (\n    <SwipeAction\n      title=\"Inbox\"\n      detail=\"Slide to reveal the menus\"\n      leadingButtons={[{ name: 'pin', label: 'Pin', tone: 'plain' }]}\n      trailingButtons={[{ name: 'delete', label: 'Delete', tone: 'danger' }]}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "title",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "detail",
+      "kind": "string",
+      "notes": "Required."
+    },
+    {
+      "name": "leadingButtons",
+      "kind": "readonly SwipeButton[]",
+      "notes": "Menus revealed when the line slides right. Default none."
+    },
+    {
+      "name": "trailingButtons",
+      "kind": "readonly SwipeButton[]",
+      "notes": "Menus revealed when the line slides left. Default none."
+    },
+    {
+      "name": "rest",
+      "kind": "shut | leading | trailing",
+      "notes": "Optional. The parent owns the resting side."
+    },
+    {
+      "name": "defaultRest",
+      "kind": "shut | leading | trailing",
+      "notes": "Default shut."
+    },
+    {
+      "name": "onRestChange",
+      "kind": "(nextRest: SwipeRest) => void",
+      "notes": "Called when the resting side changes."
+    },
+    {
+      "name": "onPressButton",
+      "kind": "(buttonName: string) => void",
+      "notes": "Called when a menu is pressed. The line then closes, unless rest is set."
+    },
+    {
+      "name": "entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    }
+  ]
+}
