@@ -14,6 +14,7 @@ import {
 
 import { CheckMark } from './check-mark'
 import { Entrance, type EntrancePreset } from './entrance'
+import { ChevronDownMark, ChevronUpMark } from './marks'
 import { Spinner } from './spinner'
 import { theme } from './theme'
 
@@ -82,12 +83,7 @@ export function PullToRefresh({
   const motionRef = useRef<ReturnType<typeof Animated.timing> | null>(null)
   const panRef = useRef<ReturnType<typeof PanResponder.create> | null>(null)
   const [travel] = useState(function createTravel() {
-    const distance = readCueTravel(
-      readShownPhase(frozenPhase, 'idle'),
-      PULL_READY_DISTANCE,
-    )
-
-    return new Animated.Value(distance)
+    return new Animated.Value(0)
   })
   const [livePhase, setLivePhase] = useState<PullPhase>('idle')
 
@@ -130,9 +126,7 @@ export function PullToRefresh({
         return
       }
 
-      const distance = readCueTravel(frozenPhase, PULL_READY_DISTANCE)
-
-      travel.setValue(distance)
+      travel.setValue(0)
     },
     [frozenPhase, travel],
   )
@@ -438,7 +432,7 @@ export function PullToRefresh({
         }
         style={clipLook}
       >
-        <Animated.View style={[looks.column, travelLook]}>
+        <Animated.View style={[pickColumnLook(frozenPhase), travelLook]}>
           <PullCue cues={cues} phase={shownPhase} />
           {children}
         </Animated.View>
@@ -512,13 +506,13 @@ function PullMark({ phase }: PullMarkProps) {
       return null
 
     case 'pulling':
-      return <View style={looks.chevronDown} />
+      return <ChevronDownMark color={theme.foreground} />
 
     case 'ready':
-      return <View style={looks.chevronUp} />
+      return <ChevronUpMark color={theme.foreground} />
 
     case 'refreshing':
-      return <Spinner entrance="none" size="sm" />
+      return <Spinner entrance="none" size="lg" />
 
     case 'done':
       return <CheckMark />
@@ -545,6 +539,10 @@ const looks = StyleSheet.create({
     marginTop: -PULL_READY_DISTANCE,
     width: '100%',
   },
+  columnOpen: {
+    marginTop: 0,
+    width: '100%',
+  },
   cue: {
     height: PULL_READY_DISTANCE,
     flexDirection: 'row',
@@ -559,24 +557,6 @@ const looks = StyleSheet.create({
   cueArmed: {
     color: theme.foreground,
     fontSize: theme.labelSize,
-  },
-  chevronDown: {
-    width: 10,
-    height: 10,
-    marginTop: -4,
-    borderBottomWidth: 2,
-    borderRightWidth: 2,
-    borderColor: theme.mutedForeground,
-    transform: [{ rotate: '45deg' }],
-  },
-  chevronUp: {
-    width: 10,
-    height: 10,
-    marginTop: 4,
-    borderBottomWidth: 2,
-    borderRightWidth: 2,
-    borderColor: theme.foreground,
-    transform: [{ rotate: '-135deg' }],
   },
 })
 
@@ -602,6 +582,32 @@ function readRefreshCall(
   return onRefresh
 }
 
+function isFrozenCueOpen(frozenPhase: PullPhase | null) {
+  const isLive = frozenPhase == null
+
+  if (isLive) {
+    return false
+  }
+
+  const isIdle = frozenPhase == 'idle'
+
+  if (isIdle) {
+    return false
+  }
+
+  return true
+}
+
+function pickColumnLook(frozenPhase: PullPhase | null) {
+  const showsCueInFlow = isFrozenCueOpen(frozenPhase)
+
+  if (showsCueInFlow) {
+    return looks.columnOpen
+  }
+
+  return looks.column
+}
+
 function readShownPhase(
   frozenPhase: PullPhase | null,
   livePhase: PullPhase,
@@ -613,25 +619,6 @@ function readShownPhase(
   }
 
   return livePhase
-}
-
-function readCueTravel(phase: PullPhase, readyDistance: number): number {
-  switch (phase) {
-    case 'idle':
-      return 0
-
-    case 'pulling':
-      return readyDistance
-
-    case 'ready':
-      return readyDistance
-
-    case 'refreshing':
-      return readyDistance
-
-    case 'done':
-      return readyDistance
-  }
 }
 
 function readCue(phase: PullPhase, cues: PullCues): string | null {
