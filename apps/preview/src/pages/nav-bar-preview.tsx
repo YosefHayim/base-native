@@ -1,6 +1,10 @@
 import { NavBar } from 'base-native/nav-bar'
+import { useEffect } from 'react'
 import copy from '@/copy/nav-bar.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
+import { installThemeColors } from '@/docs/theme-document'
+
+installThemeColors()
 
 interface NavBarSample {
   api: string
@@ -53,6 +57,8 @@ function showNavBarSample(sample: NavBarSample) {
 }
 
 export function NavBarPreview() {
+  useEffect(installThemeColors, [])
+
   return (
     <SampleBoard>
       <SampleGroup note={copy.casesNote} title={copy.casesTitle}>
