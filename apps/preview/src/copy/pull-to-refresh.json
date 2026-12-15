@@ -1,0 +1,54 @@
+{
+  "title": "Pull to refresh",
+  "description": "Pull down, then release, to load the list again. The cue moves through idle, pulling, ready, refreshing, and done.",
+  "idleName": "Idle",
+  "readyName": "Ready",
+  "refreshingName": "Refreshing",
+  "phasesTitle": "Phases",
+  "phasesNote": "Idle hides the cue. Ready asks for a release. Refreshing holds the spinner.",
+  "idleApi": "phase=\"idle\"",
+  "readyApi": "phase=\"ready\"",
+  "refreshingApi": "phase=\"refreshing\"",
+  "pullingCue": "Pull to refresh",
+  "readyCue": "Release to refresh",
+  "refreshingCue": "Refreshing",
+  "doneCue": "Updated",
+  "firstLine": "Morning notes",
+  "secondLine": "Two new replies",
+  "thirdLine": "Calendar is clear",
+  "installCommand": "npx base-native add pull-to-refresh",
+  "manualImport": "import { PullToRefresh } from 'base-native/pull-to-refresh'",
+  "codeSample": "import { Text } from 'react-native'\nimport { PullToRefresh } from 'base-native/pull-to-refresh'\n\nexport function PullToRefreshSample() {\n  return (\n    <PullToRefresh\n      cues={{\n        pullingCue: 'Pull to refresh',\n        readyCue: 'Release to refresh',\n        refreshingCue: 'Refreshing',\n        doneCue: 'Updated',\n      }}\n      onRefresh={function reloadNotes() {\n        return Promise.resolve()\n      }}\n    >\n      <Text>Morning notes</Text>\n    </PullToRefresh>\n  )\n}",
+  "api": [
+    {
+      "name": "children",
+      "kind": "ReactNode",
+      "notes": "What sits under the cue. It moves down with the pull."
+    },
+    {
+      "name": "phase",
+      "kind": "idle | pulling | ready | refreshing | done",
+      "notes": "Omit it for a live pull. Set it to hold one phase still."
+    },
+    {
+      "name": "cues",
+      "kind": "PullCues",
+      "notes": "The four cue lines: pulling, ready, refreshing, and done."
+    },
+    {
+      "name": "onRefresh",
+      "kind": "() => void | Promise<void>",
+      "notes": "Runs after a release at ready. A promise keeps the spinner until it settles."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the frame."
+    },
+    {
+      "name": "entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    }
+  ]
+}

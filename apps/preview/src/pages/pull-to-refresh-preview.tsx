@@ -1,0 +1,88 @@
+import {
+  PullToRefresh,
+  type PullCues,
+  type PullPhase,
+} from 'base-native/pull-to-refresh'
+import { theme } from 'base-native/theme'
+import { StyleSheet, Text, View } from 'react-native'
+import copy from '@/copy/pull-to-refresh.json'
+import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
+
+interface PullSample {
+  api: string
+  name: string
+  phase: PullPhase
+}
+
+const PULL_CUES: PullCues = {
+  pullingCue: copy.pullingCue,
+  readyCue: copy.readyCue,
+  refreshingCue: copy.refreshingCue,
+  doneCue: copy.doneCue,
+}
+
+const PULL_SAMPLES: readonly PullSample[] = [
+  { api: copy.idleApi, name: copy.idleName, phase: 'idle' },
+  { api: copy.readyApi, name: copy.readyName, phase: 'ready' },
+  {
+    api: copy.refreshingApi,
+    name: copy.refreshingName,
+    phase: 'refreshing',
+  },
+]
+
+const FEED_LINES: readonly string[] = [
+  copy.firstLine,
+  copy.secondLine,
+  copy.thirdLine,
+]
+
+function showFeedLine(line: string) {
+  return (
+    <Text key={line} style={looks.line}>
+      {line}
+    </Text>
+  )
+}
+
+function PullFeed() {
+  return <View style={looks.feed}>{FEED_LINES.map(showFeedLine)}</View>
+}
+
+function showPullSample(sample: PullSample) {
+  return (
+    <SampleCase
+      key={sample.phase}
+      api={sample.api}
+      name={sample.name}
+      span="third"
+    >
+      <PullToRefresh cues={PULL_CUES} entrance="none" phase={sample.phase}>
+        <PullFeed />
+      </PullToRefresh>
+    </SampleCase>
+  )
+}
+
+export function PullToRefreshPreview() {
+  return (
+    <SampleBoard>
+      <SampleGroup note={copy.phasesNote} title={copy.phasesTitle}>
+        {PULL_SAMPLES.map(showPullSample)}
+      </SampleGroup>
+    </SampleBoard>
+  )
+}
+
+const looks = StyleSheet.create({
+  feed: {
+    paddingHorizontal: theme.buttonPaddingHorizontal,
+  },
+  line: {
+    color: theme.foreground,
+    fontSize: theme.bodySize,
+    paddingVertical: theme.captionGap,
+    borderBottomWidth: 1,
+    borderBottomColor: theme.border,
+  },
+})
