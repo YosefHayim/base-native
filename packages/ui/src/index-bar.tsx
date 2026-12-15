@@ -1,7 +1,14 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from 'react'
 import {
   Animated,
   type GestureResponderEvent,
+  type GestureResponderHandlers,
   type LayoutChangeEvent,
   PanResponder,
   Platform,
@@ -9,6 +16,7 @@ import {
   type StyleProp,
   StyleSheet,
   Text,
+  type TextStyle,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -45,7 +53,7 @@ interface IndexGroupBlockProps {
 interface IndexRailProps {
   letters: readonly string[]
   shownLetter: string | null
-  handlers: ReturnType<typeof PanResponder.create>['panHandlers']
+  handlers: GestureResponderHandlers
   onPressLetter: (letter: string) => void
   onRailLayout: (event: LayoutChangeEvent) => void
 }
@@ -91,7 +99,13 @@ export function IndexBar({
     return new Animated.Value(1)
   }
 
-  function createRailPan() {
+  const [heldLetter, setHeldLetter] = useState(createHeldLetter)
+  const [listOpacity] = useState(createListOpacity)
+  const [railPan, setRailPan] = useState<ReturnType<
+    typeof PanResponder.create
+  > | null>(null)
+
+  useLayoutEffect(function connectRailPan() {
     function canClaimRailTouch() {
       return true
     }
@@ -131,39 +145,40 @@ export function IndexBar({
       return true
     }
 
-    return PanResponder.create({
-      onMoveShouldSetPanResponder: canClaimRailTouch,
-      onMoveShouldSetPanResponderCapture: canClaimRailTouch,
-      onPanResponderGrant: markLetterAtGrant,
-      onPanResponderMove: markLetterFromEvent,
-      onPanResponderTerminationRequest: canReleaseRail,
-      onStartShouldSetPanResponder: canClaimRailTouch,
-      onStartShouldSetPanResponderCapture: canClaimRailTouch,
-    })
-  }
-
-  const [heldLetter, setHeldLetter] = useState(createHeldLetter)
-  const [listOpacity] = useState(createListOpacity)
-  const [railPan] = useState(createRailPan)
+    setRailPan(
+      PanResponder.create({
+        onMoveShouldSetPanResponder: canClaimRailTouch,
+        onMoveShouldSetPanResponderCapture: canClaimRailTouch,
+        onPanResponderGrant: markLetterAtGrant,
+        onPanResponderMove: markLetterFromEvent,
+        onPanResponderTerminationRequest: canReleaseRail,
+        onStartShouldSetPanResponder: canClaimRailTouch,
+        onStartShouldSetPanResponderCapture: canClaimRailTouch,
+      }),
+    )
+  }, [])
   const letters = readGroupLetters(groups)
   const shownLetter = readShownLetter(markedLetter, heldLetter, groups)
   const orderedGroups = readOrderedGroups(groups, shownLetter)
 
-  function markLetter(letter: string) {
-    const isUncontrolled = markedLetter == null
+  const markLetter = useCallback(
+    function markLetter(letter: string) {
+      const isUncontrolled = markedLetter == null
 
-    if (isUncontrolled) {
-      setHeldLetter(letter)
-    }
+      if (isUncontrolled) {
+        setHeldLetter(letter)
+      }
 
-    const isMissingListener = onMarkLetter == null
+      const isMissingListener = onMarkLetter == null
 
-    if (isMissingListener) {
-      return
-    }
+      if (isMissingListener) {
+        return
+      }
 
-    onMarkLetter(letter)
-  }
+      onMarkLetter(letter)
+    },
+    [markedLetter, onMarkLetter],
+  )
 
   useLayoutEffect(
     function rememberRailSession() {
@@ -256,7 +271,7 @@ export function IndexBar({
 
         <View style={looks.railFrame}>
           <IndexRail
-            handlers={railPan.panHandlers}
+            handlers={readRailHandlers(railPan)}
             letters={letters}
             onPressLetter={markLetter}
             onRailLayout={handleRailLayout}
@@ -592,7 +607,7 @@ function pickGroupLook(isLast: boolean): StyleProp<ViewStyle> {
   return looks.groupDivider
 }
 
-function pickHeadingLook(isMarked: boolean): StyleProp<ViewStyle> {
+function pickHeadingLook(isMarked: boolean): StyleProp<TextStyle> {
   if (isMarked) {
     return [looks.heading, looks.headingMarked]
   }
@@ -608,12 +623,24 @@ function pickLetterPlate(isMarked: boolean): StyleProp<ViewStyle> {
   return looks.letterPlate
 }
 
-function pickLetterLabel(isMarked: boolean): StyleProp<ViewStyle> {
+function pickLetterLabel(isMarked: boolean): StyleProp<TextStyle> {
   if (isMarked) {
     return [looks.letterLabel, looks.letterLabelMarked]
   }
 
   return looks.letterLabel
+}
+
+function readRailHandlers(
+  pan: ReturnType<typeof PanResponder.create> | null,
+): GestureResponderHandlers {
+  const isPanMissing = pan == null
+
+  if (isPanMissing) {
+    return {}
+  }
+
+  return pan.panHandlers
 }
 
 function canUseNativeDriver(): boolean {
