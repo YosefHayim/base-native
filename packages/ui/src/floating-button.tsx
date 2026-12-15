@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
 
 import { Entrance, type EntrancePreset } from './entrance'
@@ -12,10 +13,6 @@ interface FloatingButtonProps {
   onSecondaryPress?: () => void
   isDisabled?: boolean
   entrance?: EntrancePreset
-}
-
-interface PressedFace {
-  pressed: boolean
 }
 
 interface MainButtonProps {
@@ -54,21 +51,58 @@ export function pickFloatingButtonSpan(
   return 'beside'
 }
 
+function pickMainPlate(isDisabled: boolean, isPressed: boolean) {
+  const isPressBlocked = isDisabled
+
+  if (isPressBlocked) {
+    return [looks.mainPlate, looks.disabled]
+  }
+
+  const isDown = isPressed
+
+  if (isDown) {
+    return [looks.mainPlate, looks.mainPressed]
+  }
+
+  return looks.mainPlate
+}
+
+function pickCompanionPlate(isPressed: boolean) {
+  const isDown = isPressed
+
+  if (isDown) {
+    return [looks.companionPlate, looks.companionPressed]
+  }
+
+  return looks.companionPlate
+}
+
+function pickCompanionLabel(isPressed: boolean) {
+  const isDown = isPressed
+
+  if (isDown) {
+    return [looks.companionLabel, looks.companionLabelPressed]
+  }
+
+  return looks.companionLabel
+}
+
 function MainButton({ label, isDisabled, onPress }: MainButtonProps) {
-  function pickPlateLook({ pressed }: PressedFace) {
+  const [isPressed, setIsPressed] = useState(false)
+  const plateLook = pickMainPlate(isDisabled, isPressed)
+
+  function handlePressIn() {
     const isPressBlocked = isDisabled
 
     if (isPressBlocked) {
-      return [looks.mainPlate, looks.disabled]
+      return
     }
 
-    const isPressed = pressed
+    setIsPressed(true)
+  }
 
-    if (isPressed) {
-      return [looks.mainPlate, looks.mainPressed]
-    }
-
-    return looks.mainPlate
+  function handlePressOut() {
+    setIsPressed(false)
   }
 
   return (
@@ -77,7 +111,9 @@ function MainButton({ label, isDisabled, onPress }: MainButtonProps) {
       accessibilityState={{ disabled: isDisabled }}
       disabled={isDisabled}
       onPress={onPress}
-      style={pickPlateLook}
+      onPressIn={handlePressIn}
+      onPressOut={handlePressOut}
+      style={plateLook}
     >
       <Text style={looks.mainLabel}>{label}</Text>
     </Pressable>
@@ -85,39 +121,27 @@ function MainButton({ label, isDisabled, onPress }: MainButtonProps) {
 }
 
 function CompanionButton({ label, onPress }: CompanionButtonProps) {
-  function pickPlateLook({ pressed }: PressedFace) {
-    const isPressed = pressed
+  const [isPressed, setIsPressed] = useState(false)
+  const plateLook = pickCompanionPlate(isPressed)
+  const labelLook = pickCompanionLabel(isPressed)
 
-    if (isPressed) {
-      return [looks.companionPlate, looks.companionPressed]
-    }
-
-    return looks.companionPlate
+  function handlePressIn() {
+    setIsPressed(true)
   }
 
-  function pickLabelLook({ pressed }: PressedFace) {
-    const isPressed = pressed
-
-    if (isPressed) {
-      return [looks.companionLabel, looks.companionLabelPressed]
-    }
-
-    return looks.companionLabel
-  }
-
-  function pickCompanionFace({ pressed }: PressedFace) {
-    const labelLook = pickLabelLook({ pressed })
-
-    return <Text style={labelLook}>{label}</Text>
+  function handlePressOut() {
+    setIsPressed(false)
   }
 
   return (
     <Pressable
       accessibilityRole="button"
       onPress={onPress}
-      style={pickPlateLook}
+      onPressIn={handlePressIn}
+      onPressOut={handlePressOut}
+      style={plateLook}
     >
-      {pickCompanionFace}
+      <Text style={labelLook}>{label}</Text>
     </Pressable>
   )
 }
