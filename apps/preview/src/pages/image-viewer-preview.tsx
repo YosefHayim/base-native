@@ -1,9 +1,12 @@
 import { ImageViewer, type ViewerPicture } from 'base-native/image-viewer'
 import { theme } from 'base-native/theme'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Image, Pressable, StyleSheet, Text, View } from 'react-native'
 import copy from '@/copy/image-viewer.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
+import { installThemeColors } from '@/docs/theme-document'
+
+installThemeColors()
 
 const secondPicturePlace = 1
 const thumbSide = 96
@@ -26,7 +29,7 @@ function ThumbnailPress({
     onOpenPicture(place)
   }
 
-  const thumbLook = pickThumbLook(isCurrent)
+  const frameLook = pickThumbFrameLook(isCurrent)
   const address = { uri: picture.address }
 
   return (
@@ -34,25 +37,27 @@ function ThumbnailPress({
       accessibilityLabel={picture.label}
       accessibilityRole="button"
       onPress={handlePress}
-      style={thumbLook}
+      style={looks.thumb}
     >
-      <Image
-        accessibilityLabel={picture.label}
-        resizeMode="cover"
-        source={address}
-        style={looks.thumbPicture}
-      />
+      <View style={frameLook}>
+        <Image
+          accessibilityLabel={picture.label}
+          resizeMode="cover"
+          source={address}
+          style={looks.thumbPicture}
+        />
+      </View>
       <Text style={looks.thumbLabel}>{picture.label}</Text>
     </Pressable>
   )
 }
 
-function pickThumbLook(isCurrent: boolean) {
+function pickThumbFrameLook(isCurrent: boolean) {
   if (isCurrent) {
-    return [looks.thumb, looks.thumbCurrent]
+    return [looks.thumbFrame, looks.thumbFrameCurrent]
   }
 
-  return looks.thumb
+  return looks.thumbFrame
 }
 
 export function ImageViewerPreview() {
@@ -60,6 +65,8 @@ export function ImageViewerPreview() {
   const [screenPlace, setScreenPlace] = useState(0)
   const [isFrameOpen, setIsFrameOpen] = useState(true)
   const [framePlace, setFramePlace] = useState(secondPicturePlace)
+
+  useEffect(installThemeColors, [])
 
   function handleOpenPicture(nextPlace: number) {
     setScreenPlace(nextPlace)
@@ -146,17 +153,20 @@ const looks = StyleSheet.create({
     width: thumbSide,
     gap: theme.captionGap,
   },
-  thumbCurrent: {
-    borderWidth: thumbBorderWidth,
-    borderColor: theme.primary,
-    borderRadius: theme.radiusMedium,
-    padding: theme.captionGap,
-  },
-  thumbPicture: {
+  thumbFrame: {
     width: thumbSide,
     height: thumbSide,
     borderRadius: theme.radiusMedium,
+    overflow: 'hidden',
     backgroundColor: theme.secondary,
+  },
+  thumbFrameCurrent: {
+    borderWidth: thumbBorderWidth,
+    borderColor: theme.primary,
+  },
+  thumbPicture: {
+    width: '100%',
+    height: '100%',
   },
   thumbLabel: {
     color: theme.foreground,

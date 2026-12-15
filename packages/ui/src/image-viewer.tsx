@@ -200,7 +200,9 @@ function ViewerControl({ label, isQuiet, onPress }: ViewerControlProps) {
       onPress={handlePress}
       style={pickLook}
     >
-      <Text style={looks.controlLabel}>{label}</Text>
+      <Text numberOfLines={1} style={looks.controlLabel}>
+        {label}
+      </Text>
     </Pressable>
   )
 }
@@ -698,19 +700,20 @@ const looks = StyleSheet.create({
   },
   bottomBar: {
     flexDirection: 'row',
-    flexWrap: 'wrap',
     alignItems: 'center',
     justifyContent: 'center',
-    padding: theme.buttonPaddingSmall,
-    gap: theme.actionGap,
+    paddingVertical: theme.buttonPaddingSmall,
+    paddingHorizontal: theme.captionGap,
+    gap: theme.captionGap,
   },
   control: {
     minHeight: theme.controlHeightSmall,
-    paddingHorizontal: theme.buttonPaddingSmall,
+    paddingHorizontal: theme.captionGap,
     borderRadius: theme.radiusMedium,
     backgroundColor: theme.secondary,
     alignItems: 'center',
     justifyContent: 'center',
+    flexShrink: 1,
   },
   controlPressed: {
     backgroundColor: theme.secondaryPressed,
@@ -727,8 +730,8 @@ const looks = StyleSheet.create({
     color: theme.primaryForeground,
     fontSize: theme.labelSize,
     fontWeight: '600',
-    minWidth: theme.controlHeight,
     textAlign: 'center',
+    flexShrink: 0,
   },
 })
 
