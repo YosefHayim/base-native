@@ -3,8 +3,12 @@ import {
   type AppBarCommand,
   type AppBarPlace,
 } from 'base-native/app-bar'
+import { useEffect } from 'react'
 import copy from '@/copy/app-bar.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
+import { installThemeColors } from '@/docs/theme-document'
+
+installThemeColors()
 
 const TOP_PLACE = 'top' as const
 const BOTTOM_PLACE = 'bottom' as const
@@ -117,6 +121,8 @@ function showAppBarSample(sample: AppBarSample) {
 }
 
 export function AppBarPreview() {
+  useEffect(installThemeColors, [])
+
   return (
     <SampleBoard>
       <SampleGroup note={copy.casesNote} title={copy.casesTitle}>
