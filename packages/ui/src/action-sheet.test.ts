@@ -38,10 +38,7 @@ function describePickActionSheetPress() {
     'runs the choice and then closes the panel when it is enabled',
     runsThenClosesOnEnabled,
   )
-  test(
-    'does nothing when a disabled choice is pressed',
-    staysQuietOnDisabled,
-  )
+  test('does nothing when a disabled choice is pressed', staysQuietOnDisabled)
 }
 
 describe('pickActionSheetPress', describePickActionSheetPress)
