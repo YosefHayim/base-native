@@ -1,0 +1,460 @@
+import { useEffect, useState } from 'react'
+import {
+  Animated,
+  Easing,
+  type LayoutChangeEvent,
+  Platform,
+  Pressable,
+  type StyleProp,
+  StyleSheet,
+  Text,
+  type TextStyle,
+  View,
+  type ViewStyle,
+} from 'react-native'
+
+import { Entrance, type EntrancePreset } from './entrance'
+import { CloseMark } from './marks'
+import { theme } from './theme'
+
+export type NoticeTone =
+  | 'neutral'
+  | 'info'
+  | 'success'
+  | 'warning'
+  | 'danger'
+
+interface NoticeBarProps {
+  message: string
+  tone?: NoticeTone
+  closeLabel?: string | null
+  onCloseNotice?: (() => void) | null
+  style?: StyleProp<ViewStyle>
+  entrance?: EntrancePreset
+}
+
+interface NoticeLook {
+  ink: StyleProp<TextStyle>
+  plate: StyleProp<ViewStyle>
+}
+
+interface NoticeTravel {
+  distance: number
+  scrolls: boolean
+}
+
+interface NoticeCloseProps {
+  closeLabel: string
+  inkColor: string
+  onCloseNotice: () => void
+}
+
+interface NoticeCloseSlotProps {
+  closeLabel: string | null
+  inkColor: string
+  onCloseNotice: () => void
+}
+
+interface NoticeRepeatProps {
+  inkLook: StyleProp<TextStyle>
+  message: string
+  scrolls: boolean
+}
+
+// Theme has no plate for these tones, so the notice sets them here.
+const guidePlateColor = '#eff6ff'
+const guideEdgeColor = '#bfdbfe'
+const guideInkColor = '#1e40af'
+const successPlateColor = '#f0fdf4'
+const successEdgeColor = '#bbf7d0'
+const successInkColor = '#166534'
+const warningPlateColor = '#fffbeb'
+const warningEdgeColor = '#fde68a'
+const warningInkColor = '#92400e'
+const dangerPlateColor = '#fef2f2'
+
+const NOTICE_BORDER_WIDTH = 1
+const NOTICE_STRIPE_WIDTH = 4
+const NOTICE_REPEAT_GAP = theme.dialogGap
+const NOTICE_PIXELS_EACH_SECOND = 48
+const NOTICE_SHORTEST_SCROLL_MILLISECONDS = 8000
+const MILLISECONDS_EACH_SECOND = 1000
+const MESSAGE_LINE_COUNT = 1
+
+export function NoticeBar({
+  message,
+  tone = 'neutral',
+  closeLabel = null,
+  onCloseNotice = null,
+  style,
+  entrance = 'rise',
+}: NoticeBarProps) {
+  const [isNoticeShown, setIsNoticeShown] = useState(true)
+  const [laneWidth, setLaneWidth] = useState(0)
+  const [messageWidth, setMessageWidth] = useState(0)
+  const [shift] = useState(createNoticeShift)
+  const chosenLook = pickNoticeLook(tone)
+  const inkColor = readNoticeInkColor(tone)
+  const noticeTravel = pickNoticeTravel(
+    messageWidth,
+    laneWidth,
+    NOTICE_REPEAT_GAP,
+  )
+  const travelDistance = noticeTravel.distance
+  const isTraveling = noticeTravel.scrolls
+
+  function handleLaneLayout(layoutEvent: LayoutChangeEvent) {
+    const nextWidth = Math.round(layoutEvent.nativeEvent.layout.width)
+    const isSameWidth = nextWidth == laneWidth
+
+    if (isSameWidth) {
+      return
+    }
+
+    setLaneWidth(nextWidth)
+  }
+
+  function handleMessageLayout(layoutEvent: LayoutChangeEvent) {
+    const nextWidth = Math.round(layoutEvent.nativeEvent.layout.width)
+    const isSameWidth = nextWidth == messageWidth
+
+    if (isSameWidth) {
+      return
+    }
+
+    setMessageWidth(nextWidth)
+  }
+
+  function hideNotice() {
+    setIsNoticeShown(false)
+
+    const isCloseMissing = onCloseNotice == null
+
+    if (isCloseMissing) {
+      return
+    }
+
+    onCloseNotice()
+  }
+
+  useEffect(
+    function playNoticeScroll() {
+      const isHidden = isNoticeShown == false
+
+      if (isHidden) {
+        shift.setValue(0)
+        return
+      }
+
+      const isStill = isTraveling == false
+
+      if (isStill) {
+        shift.setValue(0)
+        return
+      }
+
+      shift.setValue(0)
+
+      const isWeb = Platform.OS == 'web'
+      const motion = Animated.timing(shift, {
+        toValue: -travelDistance,
+        duration: readNoticeScrollDuration(travelDistance),
+        easing: Easing.linear,
+        useNativeDriver: isWeb == false,
+      })
+      const noticeLoop = Animated.loop(motion)
+
+      noticeLoop.start()
+
+      function stopNoticeScroll() {
+        noticeLoop.stop()
+      }
+
+      return stopNoticeScroll
+    },
+    [isNoticeShown, isTraveling, shift, travelDistance],
+  )
+
+  const isNoticeHidden = isNoticeShown == false
+
+  if (isNoticeHidden) {
+    return null
+  }
+
+  const shiftLook = {
+    transform: [{ translateX: shift }],
+  }
+
+  return (
+    <Entrance preset={entrance} style={[looks.shell, style]}>
+      <View
+        accessibilityRole="alert"
+        style={[looks.plate, chosenLook.plate]}
+      >
+        <View onLayout={handleLaneLayout} style={looks.lane}>
+          <Animated.View style={[looks.track, shiftLook]}>
+            <Text
+              numberOfLines={MESSAGE_LINE_COUNT}
+              onLayout={handleMessageLayout}
+              style={[looks.message, chosenLook.ink]}
+            >
+              {message}
+            </Text>
+            <NoticeRepeat
+              inkLook={chosenLook.ink}
+              message={message}
+              scrolls={isTraveling}
+            />
+          </Animated.View>
+        </View>
+        <NoticeCloseSlot
+          closeLabel={closeLabel}
+          inkColor={inkColor}
+          onCloseNotice={hideNotice}
+        />
+      </View>
+    </Entrance>
+  )
+}
+
+function NoticeCloseSlot({
+  closeLabel,
+  inkColor,
+  onCloseNotice,
+}: NoticeCloseSlotProps) {
+  const isMissingLabel = closeLabel == null
+
+  if (isMissingLabel) {
+    return null
+  }
+
+  return (
+    <NoticeClose
+      closeLabel={closeLabel}
+      inkColor={inkColor}
+      onCloseNotice={onCloseNotice}
+    />
+  )
+}
+
+function NoticeClose({
+  closeLabel,
+  inkColor,
+  onCloseNotice,
+}: NoticeCloseProps) {
+  function handleCloseNotice() {
+    onCloseNotice()
+  }
+
+  return (
+    <Pressable
+      accessibilityLabel={closeLabel}
+      accessibilityRole="button"
+      onPress={handleCloseNotice}
+      style={looks.closePress}
+    >
+      <CloseMark color={inkColor} />
+    </Pressable>
+  )
+}
+
+function NoticeRepeat({ inkLook, message, scrolls }: NoticeRepeatProps) {
+  const isStill = scrolls == false
+
+  if (isStill) {
+    return null
+  }
+
+  return (
+    <View
+      accessibilityElementsHidden={true}
+      importantForAccessibility="no-hide-descendants"
+      style={looks.repeatMessage}
+    >
+      <Text numberOfLines={MESSAGE_LINE_COUNT} style={[looks.message, inkLook]}>
+        {message}
+      </Text>
+    </View>
+  )
+}
+
+const looks = StyleSheet.create({
+  shell: {
+    alignSelf: 'stretch',
+    width: '100%',
+  },
+  plate: {
+    alignItems: 'center',
+    flexDirection: 'row',
+    gap: theme.actionGap,
+    width: '100%',
+    minHeight: theme.controlHeight,
+    paddingHorizontal: theme.buttonPaddingHorizontal,
+    paddingVertical: theme.buttonPaddingExtraSmall,
+    borderWidth: NOTICE_BORDER_WIDTH,
+    borderStartWidth: NOTICE_STRIPE_WIDTH,
+    borderRadius: theme.radiusMedium,
+  },
+  lane: {
+    alignItems: 'flex-start',
+    flexGrow: 1,
+    flexShrink: 1,
+    justifyContent: 'center',
+    minWidth: 0,
+    overflow: 'hidden',
+  },
+  track: {
+    alignItems: 'center',
+    alignSelf: 'flex-start',
+    flexDirection: 'row',
+    flexShrink: 0,
+  },
+  message: {
+    flexShrink: 0,
+    fontSize: theme.labelSize,
+  },
+  repeatMessage: {
+    flexShrink: 0,
+    marginStart: NOTICE_REPEAT_GAP,
+  },
+  closePress: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    minHeight: theme.controlHeightSmall,
+    minWidth: theme.controlHeightSmall,
+  },
+  neutralPlate: {
+    backgroundColor: theme.background,
+    borderColor: theme.border,
+  },
+  neutralInk: {
+    color: theme.foreground,
+  },
+  guidePlate: {
+    backgroundColor: guidePlateColor,
+    borderColor: guideEdgeColor,
+  },
+  guideInk: {
+    color: guideInkColor,
+  },
+  successPlate: {
+    backgroundColor: successPlateColor,
+    borderColor: successEdgeColor,
+  },
+  successInk: {
+    color: successInkColor,
+  },
+  warningPlate: {
+    backgroundColor: warningPlateColor,
+    borderColor: warningEdgeColor,
+  },
+  warningInk: {
+    color: warningInkColor,
+  },
+  dangerPlate: {
+    backgroundColor: dangerPlateColor,
+    borderColor: theme.destructive,
+  },
+  dangerInk: {
+    color: theme.destructive,
+  },
+})
+
+export function pickNoticeTravel(
+  messageWidth: number,
+  laneWidth: number,
+  repeatGap: number,
+): NoticeTravel {
+  const isLaneUnmeasured = laneWidth <= 0
+
+  if (isLaneUnmeasured) {
+    return { distance: 0, scrolls: false }
+  }
+
+  const isMessageUnmeasured = messageWidth <= 0
+
+  if (isMessageUnmeasured) {
+    return { distance: 0, scrolls: false }
+  }
+
+  const isWiderThanTheLane = messageWidth > laneWidth
+
+  if (isWiderThanTheLane) {
+    return {
+      distance: messageWidth + repeatGap,
+      scrolls: true,
+    }
+  }
+
+  return { distance: 0, scrolls: false }
+}
+
+function pickNoticeLook(tone: NoticeTone): NoticeLook {
+  switch (tone) {
+    case 'neutral':
+      return {
+        ink: looks.neutralInk,
+        plate: looks.neutralPlate,
+      }
+
+    case 'info':
+      // Guide colors are the info tone. The theme has no token for it.
+      return {
+        ink: looks.guideInk,
+        plate: looks.guidePlate,
+      }
+
+    case 'success':
+      return {
+        ink: looks.successInk,
+        plate: looks.successPlate,
+      }
+
+    case 'warning':
+      return {
+        ink: looks.warningInk,
+        plate: looks.warningPlate,
+      }
+
+    case 'danger':
+      return {
+        ink: looks.dangerInk,
+        plate: looks.dangerPlate,
+      }
+  }
+}
+
+function readNoticeInkColor(tone: NoticeTone): string {
+  switch (tone) {
+    case 'neutral':
+      return theme.foreground
+
+    case 'info':
+      return guideInkColor
+
+    case 'success':
+      return successInkColor
+
+    case 'warning':
+      return warningInkColor
+
+    case 'danger':
+      return theme.destructive
+  }
+}
+
+function readNoticeScrollDuration(distance: number): number {
+  const duration =
+    (distance / NOTICE_PIXELS_EACH_SECOND) * MILLISECONDS_EACH_SECOND
+  const isShorterThanShortest = duration < NOTICE_SHORTEST_SCROLL_MILLISECONDS
+
+  if (isShorterThanShortest) {
+    return NOTICE_SHORTEST_SCROLL_MILLISECONDS
+  }
+
+  return duration
+}
+
+function createNoticeShift() {
+  return new Animated.Value(0)
+}

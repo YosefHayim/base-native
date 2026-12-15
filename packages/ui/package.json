@@ -158,7 +158,8 @@
     "./pull-to-refresh": "./src/pull-to-refresh.tsx",
     "./image-viewer": "./src/image-viewer.tsx",
     "./nav-bar": "./src/nav-bar.tsx",
-    "./tab-bar": "./src/tab-bar.tsx"
+    "./tab-bar": "./src/tab-bar.tsx",
+    "./notice-bar": "./src/notice-bar.tsx"
   },
   "bin": {
     "base-native": "src/add-component.mjs"

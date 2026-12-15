@@ -1,0 +1,150 @@
+import { NoticeBar, type NoticeTone } from 'base-native/notice-bar'
+import { StyleSheet } from 'react-native'
+import copy from '@/copy/notice-bar.json'
+import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
+
+interface NoticeBoardWords {
+  api: string
+  message: string
+  name: string
+}
+
+interface NoticeBoardCase {
+  closeLabel: string | null
+  id: string
+  isScrollLane: boolean
+  tone: NoticeTone
+  words: NoticeBoardWords
+}
+
+const NOTICE_SAMPLES: readonly NoticeBoardCase[] = [
+  {
+    closeLabel: null,
+    id: 'neutral',
+    isScrollLane: false,
+    tone: 'neutral',
+    words: {
+      api: copy.neutralApi,
+      message: copy.neutralMessage,
+      name: copy.neutral,
+    },
+  },
+  {
+    closeLabel: null,
+    id: 'guide',
+    isScrollLane: false,
+    tone: 'info',
+    words: {
+      api: copy.guideApi,
+      message: copy.guideMessage,
+      name: copy.guide,
+    },
+  },
+  {
+    closeLabel: null,
+    id: 'success',
+    isScrollLane: false,
+    tone: 'success',
+    words: {
+      api: copy.successApi,
+      message: copy.successMessage,
+      name: copy.success,
+    },
+  },
+  {
+    closeLabel: copy.closeLabel,
+    id: 'warning',
+    isScrollLane: false,
+    tone: 'warning',
+    words: {
+      api: copy.warningApi,
+      message: copy.warningMessage,
+      name: copy.warning,
+    },
+  },
+  {
+    closeLabel: null,
+    id: 'danger',
+    isScrollLane: false,
+    tone: 'danger',
+    words: {
+      api: copy.dangerApi,
+      message: copy.dangerMessage,
+      name: copy.danger,
+    },
+  },
+  {
+    closeLabel: null,
+    id: 'scrolling',
+    isScrollLane: true,
+    tone: 'info',
+    words: {
+      api: copy.scrollingApi,
+      message: copy.scrollingMessage,
+      name: copy.scrolling,
+    },
+  },
+]
+
+const SCROLL_WINDOW_WIDTH = 520
+
+const looks = StyleSheet.create({
+  fill: {
+    alignSelf: 'stretch',
+    width: '100%',
+  },
+  scrollWindow: {
+    alignSelf: 'stretch',
+    maxWidth: SCROLL_WINDOW_WIDTH,
+    width: '100%',
+  },
+})
+
+function pickNoticeSpan(isScrollLane: boolean): 'half' | 'full' {
+  if (isScrollLane) {
+    return 'full'
+  }
+
+  return 'half'
+}
+
+function pickNoticeStyle(isScrollLane: boolean) {
+  if (isScrollLane) {
+    return looks.scrollWindow
+  }
+
+  return looks.fill
+}
+
+function showNoticeSample(sample: NoticeBoardCase) {
+  const isScrollLane = sample.isScrollLane
+  const span = pickNoticeSpan(isScrollLane)
+  const noticeStyle = pickNoticeStyle(isScrollLane)
+
+  return (
+    <SampleCase
+      key={sample.id}
+      api={sample.words.api}
+      name={sample.words.name}
+      span={span}
+    >
+      <NoticeBar
+        closeLabel={sample.closeLabel}
+        entrance="none"
+        message={sample.words.message}
+        style={noticeStyle}
+        tone={sample.tone}
+      />
+    </SampleCase>
+  )
+}
+
+export function NoticeBarPreview() {
+  return (
+    <SampleBoard>
+      <SampleGroup note={copy.tonesNote} title={copy.tonesTitle}>
+        {NOTICE_SAMPLES.map(showNoticeSample)}
+      </SampleGroup>
+    </SampleBoard>
+  )
+}
