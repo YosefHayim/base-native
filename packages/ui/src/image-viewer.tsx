@@ -210,9 +210,6 @@ function ViewerControl({ label, mark, isQuiet, onPress }: ViewerControlProps) {
         name={mark}
         width={VIEWER_MARK_SIZE}
       />
-      <Text numberOfLines={1} style={looks.controlLabel}>
-        {label}
-      </Text>
     </Pressable>
   )
 }
@@ -722,23 +719,16 @@ const looks = StyleSheet.create({
     gap: theme.captionGap,
   },
   control: {
-    minHeight: theme.controlHeightSmall,
-    paddingHorizontal: theme.buttonPaddingExtraSmall,
+    width: theme.controlHeight,
+    height: theme.controlHeight,
     borderRadius: theme.radiusMedium,
     backgroundColor: theme.secondary,
     alignItems: 'center',
     justifyContent: 'center',
-    flexDirection: 'row',
-    flexShrink: 1,
-    gap: theme.captionGap,
+    flexShrink: 0,
   },
   controlPressed: {
     backgroundColor: theme.secondaryPressed,
-  },
-  controlLabel: {
-    color: theme.secondaryForeground,
-    fontSize: theme.labelSize,
-    fontWeight: '600',
   },
   quiet: {
     opacity: theme.disabledOpacity,
