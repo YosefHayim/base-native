@@ -61,18 +61,6 @@ interface NoticeRepeatProps {
   scrolls: boolean
 }
 
-// Theme has no plate for these tones, so the notice sets them here.
-const guidePlateColor = '#eff6ff'
-const guideEdgeColor = '#bfdbfe'
-const guideInkColor = '#1e40af'
-const successPlateColor = '#f0fdf4'
-const successEdgeColor = '#bbf7d0'
-const successInkColor = '#166534'
-const warningPlateColor = '#fffbeb'
-const warningEdgeColor = '#fde68a'
-const warningInkColor = '#92400e'
-const dangerPlateColor = '#fef2f2'
-
 const NOTICE_BORDER_WIDTH = 1
 const NOTICE_STRIPE_WIDTH = 4
 const NOTICE_REPEAT_GAP = theme.dialogGap
@@ -331,28 +319,28 @@ const looks = StyleSheet.create({
     color: theme.foreground,
   },
   guidePlate: {
-    backgroundColor: guidePlateColor,
-    borderColor: guideEdgeColor,
+    backgroundColor: theme.secondary,
+    borderColor: theme.border,
   },
   guideInk: {
-    color: guideInkColor,
+    color: theme.foreground,
   },
   successPlate: {
-    backgroundColor: successPlateColor,
-    borderColor: successEdgeColor,
+    backgroundColor: theme.background,
+    borderColor: theme.primary,
   },
   successInk: {
-    color: successInkColor,
+    color: theme.primary,
   },
   warningPlate: {
-    backgroundColor: warningPlateColor,
-    borderColor: warningEdgeColor,
+    backgroundColor: theme.background,
+    borderColor: theme.foreground,
   },
   warningInk: {
-    color: warningInkColor,
+    color: theme.foreground,
   },
   dangerPlate: {
-    backgroundColor: dangerPlateColor,
+    backgroundColor: theme.background,
     borderColor: theme.destructive,
   },
   dangerInk: {
@@ -398,7 +386,7 @@ function pickNoticeLook(tone: NoticeTone): NoticeLook {
       }
 
     case 'info':
-      // Guide colors are the info tone. The theme has no token for it.
+      // Guide colors are the info tone.
       return {
         ink: looks.guideInk,
         plate: looks.guidePlate,
@@ -430,13 +418,13 @@ function readNoticeInkColor(tone: NoticeTone): string {
       return theme.foreground
 
     case 'info':
-      return guideInkColor
+      return theme.foreground
 
     case 'success':
-      return successInkColor
+      return theme.primary
 
     case 'warning':
-      return warningInkColor
+      return theme.foreground
 
     case 'danger':
       return theme.destructive
