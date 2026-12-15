@@ -8,9 +8,12 @@ import {
   type SortableTableSortPage,
   type TableSort,
 } from 'base-native/sortable-table'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import copy from '@/copy/sortable-table.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
+import { installThemeColors } from '@/docs/theme-document'
+
+installThemeColors()
 
 interface LoftPerson {
   desk: string
@@ -99,6 +102,8 @@ const footerLabels: SortableTableLabels = {
 }
 
 export function SortableTablePreview() {
+  useEffect(installThemeColors, [])
+
   const [sort, setSort] = useState(startingSort)
   const [pageNumber, setPageNumber] = useState(firstPage)
   const sortPage: SortableTableSortPage = {

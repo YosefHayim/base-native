@@ -1,6 +1,7 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native'
 
 import { Entrance, type EntrancePreset } from './entrance'
+import { ArrowDownMark, ArrowUpMark } from './marks'
 import {
   Table,
   TableBody,
@@ -85,21 +86,18 @@ interface SortableColumnHeadingProps {
   sort: TableSort
 }
 
-interface HeadingWordsProps {
-  heading: string
-  word: string | null
+interface SortDirectionMarkProps {
+  direction: SortDirection | null
 }
 
 interface SortableLineCellProps {
   column: SortableColumn
   line: SortableLine
-  sort: TableSort
 }
 
 interface SortableTableLineProps {
   columns: readonly SortableColumn[]
   line: SortableLine
-  sort: TableSort
 }
 
 interface SortablePageStepProps {
@@ -134,7 +132,10 @@ function SortableColumnHeading({
     ascendingWord,
     descendingWord,
   )
-  const columnLook = pickColumnLook(isSorted)
+  const accessibleHeading = getAccessibleHeading(
+    column.heading,
+    directionWord,
+  )
 
   function handlePressColumn() {
     const nextSort = pickNextTableSort(sort, column.columnKey)
@@ -143,43 +144,41 @@ function SortableColumnHeading({
   }
 
   return (
-    <TableHead style={columnLook}>
+    <TableHead style={looks.column}>
       <Pressable
+        accessibilityLabel={accessibleHeading}
         accessibilityRole="button"
         accessibilityState={{ selected: isSorted }}
         onPress={handlePressColumn}
         style={pickHeadingLook}
       >
-        <HeadingWords heading={column.heading} word={directionWord} />
+        <Text style={looks.headingLabel}>{column.heading}</Text>
+        <SortDirectionMark direction={direction} />
       </Pressable>
     </TableHead>
   )
 }
 
-function HeadingWords({ heading, word }: HeadingWordsProps) {
-  const isHidden = word == null
+function SortDirectionMark({ direction }: SortDirectionMarkProps) {
+  switch (direction) {
+    case null:
+      return null
 
-  if (isHidden) {
-    return <Text style={looks.headingLabel}>{heading}</Text>
+    case 'ascending':
+      return <ArrowUpMark />
+
+    case 'descending':
+      return <ArrowDownMark />
   }
-
-  return (
-    <Text style={looks.headingLabel}>
-      {heading}
-      <Text style={looks.directionWord}>{` ${word}`}</Text>
-    </Text>
-  )
 }
 
-function SortableLineCell({ column, line, sort }: SortableLineCellProps) {
-  const isSorted = sort.columnKey == column.columnKey
-  const columnLook = pickColumnLook(isSorted)
+function SortableLineCell({ column, line }: SortableLineCellProps) {
   const label = readCellLabel(line, column.columnKey)
 
-  return <TableCell style={columnLook}>{label}</TableCell>
+  return <TableCell style={looks.column}>{label}</TableCell>
 }
 
-function SortableTableLine({ columns, line, sort }: SortableTableLineProps) {
+function SortableTableLine({ columns, line }: SortableTableLineProps) {
   return (
     <TableRow>
       {columns.map((column) => (
@@ -187,7 +186,6 @@ function SortableTableLine({ columns, line, sort }: SortableTableLineProps) {
           column={column}
           key={column.columnKey}
           line={line}
-          sort={sort}
         />
       ))}
     </TableRow>
@@ -313,7 +311,6 @@ export function SortableTable({
             columns={roster.columns}
             key={line.lineKey}
             line={line}
-            sort={sortPage.sort}
           />
         ))}
       </TableBody>
@@ -336,15 +333,13 @@ export function SortableTable({
 }
 
 const looks = StyleSheet.create({
-  plainColumn: {
+  column: {
     width: theme.controlHeight * 4,
-  },
-  sortedColumn: {
-    width: theme.controlHeight * 7,
   },
   heading: {
     alignItems: 'center',
     flexDirection: 'row',
+    gap: theme.captionGap,
     maxWidth: '100%',
   },
   headingPressed: {
@@ -354,10 +349,6 @@ const looks = StyleSheet.create({
     color: theme.foreground,
     fontSize: theme.labelSize,
     fontWeight: '500',
-  },
-  directionWord: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
   },
   footerBar: {
     alignItems: 'center',
@@ -391,12 +382,17 @@ const looks = StyleSheet.create({
   },
 })
 
-function pickColumnLook(isSorted: boolean) {
-  if (isSorted) {
-    return looks.sortedColumn
+function getAccessibleHeading(
+  heading: string,
+  directionWord: string | null,
+): string {
+  const isUnsorted = directionWord == null
+
+  if (isUnsorted) {
+    return heading
   }
 
-  return looks.plainColumn
+  return `${heading}, ${directionWord}`
 }
 
 function pickHeadingLook({ pressed }: PressedFace) {
