@@ -1,6 +1,10 @@
 import { SwipeAction, type SwipeButton } from 'base-native/swipe-action'
+import { useEffect } from 'react'
 import copy from '@/copy/swipe-action.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
+import { installThemeColors } from '@/docs/theme-document'
+
+installThemeColors()
 
 const LEADING_BUTTONS: readonly SwipeButton[] = [
   { name: 'pin', label: copy.pin, tone: 'plain' },
@@ -16,6 +20,8 @@ function handlePressMenuButton() {
 }
 
 export function SwipeActionPreview() {
+  useEffect(installThemeColors, [])
+
   return (
     <SampleBoard>
       <SampleGroup note={copy.boardNote} title={copy.boardTitle}>
