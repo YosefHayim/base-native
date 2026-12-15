@@ -1,14 +1,16 @@
 import {
+  type ReactNode,
+  useCallback,
   useEffect,
   useLayoutEffect,
   useRef,
   useState,
-  type ReactNode,
 } from 'react'
 import {
   Animated,
-  Image,
   type GestureResponderEvent,
+  type GestureResponderHandlers,
+  Image,
   type LayoutChangeEvent,
   Modal,
   PanResponder,
@@ -136,7 +138,7 @@ interface PictureWellProps {
   picture: ViewerPicture | null
   motion: PictureMotion
   onLayout: (event: LayoutChangeEvent) => void
-  panHandlers: ReturnType<typeof PanResponder.create>['panHandlers']
+  panHandlers: GestureResponderHandlers
 }
 
 const MIN_ZOOM = 1
@@ -365,99 +367,124 @@ export function ImageViewer({
   })
   const isOpenRef = useRef(shownOpen)
 
-  function changePlace(nextPlace: number) {
-    const clamped = clampPicturePlace(nextPlace, pictureCount)
-    const isUncontrolled = place == null
+  const changePlace = useCallback(
+    function changePlace(nextPlace: number) {
+      const clamped = clampPicturePlace(nextPlace, pictureCount)
+      const isUncontrolled = place == null
 
-    if (isUncontrolled) {
-      setStoredPlace(clamped)
-    }
+      if (isUncontrolled) {
+        setStoredPlace(clamped)
+      }
 
-    if (onPlaceChange == null) {
-      return
-    }
+      if (onPlaceChange == null) {
+        return
+      }
 
-    onPlaceChange(clamped)
-  }
+      onPlaceChange(clamped)
+    },
+    [onPlaceChange, pictureCount, place],
+  )
 
-  function applyZoom(
-    nextZoom: number,
-    nextShift: PictureShift,
-    shouldAnimate: boolean,
-  ) {
-    const settledZoom = clampPictureZoom(nextZoom)
-    const settledShift = clampPictureShift(
-      nextShift.across,
-      nextShift.down,
-      settledZoom,
-      wellRef.current.width,
-      wellRef.current.height,
-    )
+  const applyZoom = useCallback(
+    function applyZoom(
+      nextZoom: number,
+      nextShift: PictureShift,
+      shouldAnimate: boolean,
+    ) {
+      const settledZoom = clampPictureZoom(nextZoom)
+      const settledShift = clampPictureShift(
+        nextShift.across,
+        nextShift.down,
+        settledZoom,
+        wellRef.current.width,
+        wellRef.current.height,
+      )
 
-    zoomRef.current = settledZoom
-    shiftRef.current = settledShift
-    setZoom(settledZoom)
-    setShift(settledShift)
+      zoomRef.current = settledZoom
+      shiftRef.current = settledShift
+      setZoom(settledZoom)
+      setShift(settledShift)
 
-    if (shouldAnimate == false) {
-      zoomMotion.setValue(settledZoom)
-      acrossMotion.setValue(settledShift.across)
-      downMotion.setValue(settledShift.down)
-      return
-    }
+      if (shouldAnimate == false) {
+        zoomMotion.setValue(settledZoom)
+        acrossMotion.setValue(settledShift.across)
+        downMotion.setValue(settledShift.down)
+        return
+      }
 
-    const driver = canUseNativeDriver()
+      const driver = canUseNativeDriver()
 
-    Animated.parallel([
-      Animated.timing(zoomMotion, {
-        toValue: settledZoom,
-        duration: SNAP_MILLISECONDS,
-        useNativeDriver: driver,
-      }),
-      Animated.timing(acrossMotion, {
-        toValue: settledShift.across,
-        duration: SNAP_MILLISECONDS,
-        useNativeDriver: driver,
-      }),
-      Animated.timing(downMotion, {
-        toValue: settledShift.down,
-        duration: SNAP_MILLISECONDS,
-        useNativeDriver: driver,
-      }),
-    ]).start()
-  }
+      Animated.parallel([
+        Animated.timing(zoomMotion, {
+          toValue: settledZoom,
+          duration: SNAP_MILLISECONDS,
+          useNativeDriver: driver,
+        }),
+        Animated.timing(acrossMotion, {
+          toValue: settledShift.across,
+          duration: SNAP_MILLISECONDS,
+          useNativeDriver: driver,
+        }),
+        Animated.timing(downMotion, {
+          toValue: settledShift.down,
+          duration: SNAP_MILLISECONDS,
+          useNativeDriver: driver,
+        }),
+      ]).start()
+    },
+    [acrossMotion, downMotion, zoomMotion],
+  )
 
-  placeRef.current = shownPlace
-  countRef.current = pictureCount
-  changePlaceRef.current = changePlace
-  applyZoomRef.current = applyZoom
-
-  const isDragging = isDraggingRef.current
-
-  if (isDragging == false) {
-    zoomRef.current = zoom
-    shiftRef.current = shift
-  }
-
-  const panRef = useRef<ReturnType<typeof PanResponder.create> | null>(null)
   const motion = {
     across: acrossMotion,
     down: downMotion,
     zoom: zoomMotion,
   }
-  const pan = readPicturePan(panRef, {
-    placeRef,
-    countRef,
-    zoomRef,
-    shiftRef,
-    wellRef,
-    isDraggingRef,
-    lastTapAtRef,
-    dragStartRef,
-    changePlaceRef,
-    applyZoomRef,
-    motion,
-  })
+  const [pan, setPan] = useState<ReturnType<typeof PanResponder.create> | null>(
+    null,
+  )
+
+  useLayoutEffect(
+    function rememberPictureKit() {
+      placeRef.current = shownPlace
+      countRef.current = pictureCount
+      changePlaceRef.current = changePlace
+      applyZoomRef.current = applyZoom
+
+      const isDragging = isDraggingRef.current
+
+      if (isDragging == false) {
+        zoomRef.current = zoom
+        shiftRef.current = shift
+      }
+    },
+    [applyZoom, changePlace, pictureCount, shift, shownPlace, zoom],
+  )
+
+  useLayoutEffect(
+    function connectPicturePan() {
+      setPan(
+        createPicturePan({
+          placeRef,
+          countRef,
+          zoomRef,
+          shiftRef,
+          wellRef,
+          isDraggingRef,
+          lastTapAtRef,
+          dragStartRef,
+          changePlaceRef,
+          applyZoomRef,
+          motion: {
+            across: acrossMotion,
+            down: downMotion,
+            zoom: zoomMotion,
+          },
+        }),
+      )
+    },
+    [acrossMotion, downMotion, zoomMotion],
+  )
 
   useLayoutEffect(
     function restAfterPictureChange() {
@@ -593,11 +620,7 @@ export function ImageViewer({
 
   return (
     <Entrance preset={entrance}>
-      <PictureShell
-        fade={fade}
-        onRequestClose={handleClosePress}
-        stage={stage}
-      >
+      <PictureShell fade={fade} onRequestClose={handleClosePress} stage={stage}>
         <View style={looks.stage}>
           <View style={looks.topBar}>
             <ViewerControl
@@ -613,7 +636,7 @@ export function ImageViewer({
             label={wellLabel}
             motion={motion}
             onLayout={rememberWell}
-            panHandlers={pan.panHandlers}
+            panHandlers={readPictureHandlers(pan)}
             picture={picture}
           />
 
@@ -1215,19 +1238,14 @@ function endPictureDrag(
   const isResting = kit.zoomRef.current <= MIN_ZOOM
 
   if (isResting == false) {
-    kit.applyZoomRef.current(
-      kit.zoomRef.current,
-      kit.shiftRef.current,
-      false,
-    )
+    kit.applyZoomRef.current(kit.zoomRef.current, kit.shiftRef.current, false)
     return
   }
 
   const across = readDragAcross(event, gesture, start)
   const down = readDragDown(event, gesture, start)
   const step = readSwipeStep(across)
-  const isTap =
-    Math.abs(across) < TAP_SLOP && Math.abs(down) < TAP_SLOP
+  const isTap = Math.abs(across) < TAP_SLOP && Math.abs(down) < TAP_SLOP
 
   if (isTap) {
     const now = Date.now()
@@ -1304,19 +1322,14 @@ function createPicturePan(kit: PictureDragKit) {
   })
 }
 
-function readPicturePan(
-  heldPan: { current: ReturnType<typeof PanResponder.create> | null },
-  kit: PictureDragKit,
-) {
-  const existing = heldPan.current
+function readPictureHandlers(
+  pan: ReturnType<typeof PanResponder.create> | null,
+): GestureResponderHandlers {
+  const isPanMissing = pan == null
 
-  if (existing != null) {
-    return existing
+  if (isPanMissing) {
+    return {}
   }
 
-  const created = createPicturePan(kit)
-
-  heldPan.current = created
-
-  return created
+  return pan.panHandlers
 }
