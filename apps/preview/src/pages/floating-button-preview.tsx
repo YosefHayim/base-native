@@ -1,10 +1,13 @@
 import { FloatingButton } from 'base-native/floating-button'
 import { theme } from 'base-native/theme'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 
 import copy from '@/copy/floating-button.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
+import { installThemeColors } from '@/docs/theme-document'
+
+installThemeColors()
 
 function FullWidthSample() {
   const [pageLine, setPageLine] = useState(copy.waitingLine)
@@ -53,6 +56,8 @@ function BesideSample() {
 }
 
 export function FloatingButtonPreview() {
+  useEffect(installThemeColors, [])
+
   return (
     <SampleBoard>
       <SampleGroup note={copy.placementsNote} title={copy.placementsTitle}>
