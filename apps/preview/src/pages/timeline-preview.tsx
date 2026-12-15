@@ -1,6 +1,10 @@
 import { Timeline, type TimelineMoment } from 'base-native/timeline'
+import { useEffect } from 'react'
 import copy from '@/copy/timeline.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
+import { installThemeColors } from '@/docs/theme-document'
+
+installThemeColors()
 
 const shipmentMoments: readonly TimelineMoment[] = [
   {
@@ -34,6 +38,8 @@ const shipmentMoments: readonly TimelineMoment[] = [
 ]
 
 export function TimelinePreview() {
+  useEffect(installThemeColors, [])
+
   return (
     <SampleBoard>
       <SampleGroup note={copy.casesNote} title={copy.casesTitle}>

@@ -107,7 +107,7 @@ const looks = StyleSheet.create({
     height: pointSide,
     borderRadius: pointRadius,
     borderWidth: pointBorderWidth,
-    backgroundColor: theme.background,
+    backgroundColor: theme.transparent,
     borderColor: theme.mutedForeground,
   },
   connector: {
