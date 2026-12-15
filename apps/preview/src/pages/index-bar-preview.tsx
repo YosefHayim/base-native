@@ -1,7 +1,11 @@
 import { IndexBar, type IndexBarGroup } from 'base-native/index-bar'
+import { useEffect } from 'react'
 import { StyleSheet } from 'react-native'
 import copy from '@/copy/index-bar.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
+import { installThemeColors } from '@/docs/theme-document'
+
+installThemeColors()
 
 const sampleGroups = [
   { letter: copy.letterA, names: [copy.amber, copy.ash] },
@@ -11,6 +15,8 @@ const sampleGroups = [
 ] satisfies readonly IndexBarGroup[]
 
 export function IndexBarPreview() {
+  useEffect(installThemeColors, [])
+
   return (
     <SampleBoard>
       <SampleGroup note={copy.groupsNote} title={copy.groupsTitle}>
