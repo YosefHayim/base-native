@@ -32,6 +32,8 @@ export function MaskedField({
       const isDraftOpen = draft != null
 
       if (isDraftOpen) {
+        // A rejected key must reach the field, then leave before paint.
+        // eslint-disable-next-line react-hooks/set-state-in-effect -- the same mask would leave that key in the input
         setDraft(null)
       }
     },

@@ -1,4 +1,4 @@
-import { type MaskKind, MaskedField } from 'base-native/masked-field'
+import { MaskedField, type MaskKind } from 'base-native/masked-field'
 import { theme } from 'base-native/theme'
 import { useEffect, useState } from 'react'
 import { Platform, StyleSheet, Text, View } from 'react-native'
