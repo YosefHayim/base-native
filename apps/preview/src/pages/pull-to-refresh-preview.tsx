@@ -4,9 +4,13 @@ import {
   type PullPhase,
 } from 'base-native/pull-to-refresh'
 import { theme } from 'base-native/theme'
+import { useEffect } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 import copy from '@/copy/pull-to-refresh.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
+import { installThemeColors } from '@/docs/theme-document'
+
+installThemeColors()
 
 interface PullSample {
   api: string
@@ -65,6 +69,8 @@ function showPullSample(sample: PullSample) {
 }
 
 export function PullToRefreshPreview() {
+  useEffect(installThemeColors, [])
+
   return (
     <SampleBoard>
       <SampleGroup note={copy.phasesNote} title={copy.phasesTitle}>
