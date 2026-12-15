@@ -21,6 +21,7 @@ import {
 } from 'react-native'
 
 import { Entrance, type EntrancePreset } from './entrance'
+import { Icon, type IconName } from './icon'
 import { theme } from './theme'
 import { useControlledOpen } from './use-controlled-open'
 
@@ -114,6 +115,7 @@ interface ControlFace {
 
 interface ViewerControlProps {
   label: string
+  mark: IconName
   isQuiet: boolean
   onPress: () => void
 }
@@ -146,6 +148,7 @@ const DOUBLE_TAP_MILLISECONDS = 280
 const SNAP_MILLISECONDS = 180
 const FADE_MILLISECONDS = 200
 const FRAME_HEIGHT = 360
+const VIEWER_MARK_SIZE = 16
 const controlHitSlop = theme.actionGap
 
 export function stepPicturePlace(
@@ -170,7 +173,7 @@ export function stepPicturePlace(
   }
 }
 
-function ViewerControl({ label, isQuiet, onPress }: ViewerControlProps) {
+function ViewerControl({ label, mark, isQuiet, onPress }: ViewerControlProps) {
   function handlePress() {
     if (isQuiet) {
       return
@@ -193,6 +196,7 @@ function ViewerControl({ label, isQuiet, onPress }: ViewerControlProps) {
 
   return (
     <Pressable
+      accessibilityLabel={label}
       accessibilityRole="button"
       accessibilityState={{ disabled: isQuiet }}
       disabled={isQuiet}
@@ -200,6 +204,12 @@ function ViewerControl({ label, isQuiet, onPress }: ViewerControlProps) {
       onPress={handlePress}
       style={pickLook}
     >
+      <Icon
+        color="secondaryForeground"
+        height={VIEWER_MARK_SIZE}
+        name={mark}
+        width={VIEWER_MARK_SIZE}
+      />
       <Text numberOfLines={1} style={looks.controlLabel}>
         {label}
       </Text>
@@ -596,6 +606,7 @@ export function ImageViewer({
             <ViewerControl
               isQuiet={false}
               label={labels.close}
+              mark="close"
               onPress={handleClosePress}
             />
             <Text style={looks.placeCaption}>{placeCaption}</Text>
@@ -613,22 +624,26 @@ export function ImageViewer({
             <ViewerControl
               isQuiet={isEarlierQuiet}
               label={labels.earlier}
+              mark="chevron-left"
               onPress={handleEarlierPress}
             />
             <ViewerControl
               isQuiet={isZoomOutQuiet}
               label={labels.zoomOut}
+              mark="minus"
               onPress={handleZoomOutPress}
             />
             <Text style={looks.zoomCaption}>{zoomCaption}</Text>
             <ViewerControl
               isQuiet={isZoomInQuiet}
               label={labels.zoomIn}
+              mark="plus"
               onPress={handleZoomInPress}
             />
             <ViewerControl
               isQuiet={isLaterQuiet}
               label={labels.later}
+              mark="chevron-right"
               onPress={handleLaterPress}
             />
           </View>
@@ -708,12 +723,14 @@ const looks = StyleSheet.create({
   },
   control: {
     minHeight: theme.controlHeightSmall,
-    paddingHorizontal: theme.captionGap,
+    paddingHorizontal: theme.buttonPaddingExtraSmall,
     borderRadius: theme.radiusMedium,
     backgroundColor: theme.secondary,
     alignItems: 'center',
     justifyContent: 'center',
+    flexDirection: 'row',
     flexShrink: 1,
+    gap: theme.captionGap,
   },
   controlPressed: {
     backgroundColor: theme.secondaryPressed,
