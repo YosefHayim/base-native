@@ -216,8 +216,8 @@ function TabBarTabButton({
             name={tab.icon}
             width={theme.controlHeightExtraSmall}
           />
+          <TabBarMarkPlate count={tab.count} hasDot={tab.hasDot} />
         </View>
-        <TabBarMarkPlate count={tab.count} hasDot={tab.hasDot} />
       </View>
       <Text style={labelLook}>{tab.label}</Text>
     </Pressable>
@@ -481,15 +481,18 @@ const looks = StyleSheet.create({
     backgroundColor: theme.accent,
   },
   iconSeat: {
+    alignItems: 'center',
     height: theme.controlHeight,
+    justifyContent: 'center',
     position: 'relative',
     width: theme.controlHeight,
   },
   iconGlyph: {
     alignItems: 'center',
-    height: theme.controlHeight,
+    height: theme.controlHeightExtraSmall,
     justifyContent: 'center',
-    width: theme.controlHeight,
+    position: 'relative',
+    width: theme.controlHeightExtraSmall,
   },
   labelActive: {
     color: theme.foreground,
@@ -510,8 +513,8 @@ const looks = StyleSheet.create({
     minWidth: theme.switchHeight,
     paddingHorizontal: theme.switchInset,
     position: 'absolute',
-    right: theme.captionGap,
-    top: 0,
+    right: -theme.captionGap,
+    top: -theme.captionGap,
     zIndex: 1,
   },
   countLabel: {
@@ -525,7 +528,7 @@ const looks = StyleSheet.create({
     borderRadius: theme.switchThumbSmall,
     height: theme.switchThumbSmall,
     position: 'absolute',
-    right: theme.captionGap,
+    right: 0,
     top: 0,
     width: theme.switchThumbSmall,
     zIndex: 1,
