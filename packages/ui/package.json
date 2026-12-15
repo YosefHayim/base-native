@@ -166,7 +166,8 @@
     "./sortable-table": "./src/sortable-table.tsx",
     "./masked-field": "./src/masked-field.tsx",
     "./hint": "./src/hint.tsx",
-    "./timeline": "./src/timeline.tsx"
+    "./timeline": "./src/timeline.tsx",
+    "./floating-button": "./src/floating-button.tsx"
   },
   "bin": {
     "base-native": "src/add-component.mjs"
