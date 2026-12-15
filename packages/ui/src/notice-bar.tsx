@@ -18,12 +18,7 @@ import { Icon, type IconName } from './icon'
 import { CloseMark } from './marks'
 import { theme } from './theme'
 
-export type NoticeTone =
-  | 'neutral'
-  | 'info'
-  | 'success'
-  | 'warning'
-  | 'danger'
+export type NoticeTone = 'neutral' | 'info' | 'success' | 'warning' | 'danger'
 
 interface NoticeBarProps {
   message: string
@@ -190,10 +185,7 @@ export function NoticeBar({
 
   return (
     <Entrance preset={entrance} style={[looks.shell, style]}>
-      <View
-        accessibilityRole="alert"
-        style={[looks.plate, chosenLook.plate]}
-      >
+      <View accessibilityRole="alert" style={[looks.plate, chosenLook.plate]}>
         <NoticeMark icon={icon} inkColor={inkColor} />
         <View onLayout={handleLaneLayout} style={looks.lane}>
           <Animated.View style={[looks.track, shiftLook]}>

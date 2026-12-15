@@ -43,10 +43,7 @@ function describePickNoticeTravel() {
     scrollsWhenTheMessageIsWider,
   )
   test('stays still when the message fits', staysStillWhenTheMessageFits)
-  test(
-    'stays still when the widths are equal',
-    staysStillWhenTheWidthsAreEqual,
-  )
+  test('stays still when the widths are equal', staysStillWhenTheWidthsAreEqual)
   test(
     'stays still before the lane is measured',
     staysStillBeforeTheLaneIsMeasured,
