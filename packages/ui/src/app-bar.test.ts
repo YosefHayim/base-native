@@ -67,10 +67,7 @@ function describeKeepAppBarCommands() {
     'returns the first four when a fifth arrives',
     returnsTheFirstFourWhenAFifthArrives,
   )
-  test(
-    'returns none when no commands arrive',
-    returnsNoneWhenNoCommandsArrive,
-  )
+  test('returns none when no commands arrive', returnsNoneWhenNoCommandsArrive)
 }
 
 describe('keepAppBarCommands', describeKeepAppBarCommands)
