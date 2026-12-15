@@ -1,10 +1,13 @@
 import { SpeedDial, type SpeedDialButton } from 'base-native/speed-dial'
 import { theme } from 'base-native/theme'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 
 import copy from '@/copy/speed-dial.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
+import { installThemeColors } from '@/docs/theme-document'
+
+installThemeColors()
 
 interface DialSampleProps {
   startsOpen: boolean
@@ -82,6 +85,8 @@ function DialSample({ startsOpen }: DialSampleProps) {
 }
 
 export function SpeedDialPreview() {
+  useEffect(installThemeColors, [])
+
   return (
     <SampleBoard>
       <SampleGroup note={copy.dialNote} title={copy.dialTitle}>

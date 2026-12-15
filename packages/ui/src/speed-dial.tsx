@@ -44,10 +44,6 @@ interface SpeedDialProps extends SpeedDialLabels, SpeedDialOpenControl {
   entrance?: EntrancePreset
 }
 
-interface SpeedDialFade {
-  opacity: Animated.Value
-}
-
 interface SpeedDialRise {
   opacity: Animated.Value
   transform: { translateY: Animated.Value }[]
@@ -57,7 +53,6 @@ interface SpeedDialScrimProps {
   isOpen: boolean
   label: string
   onPress: () => void
-  fadeLook: SpeedDialFade
 }
 
 interface SpeedDialStackProps {
@@ -202,9 +197,6 @@ export function SpeedDial({
     changeOpen(afterTap.isOpen)
   }
 
-  const fadeLook = {
-    opacity: reveal,
-  }
   const riseLook = {
     opacity: reveal,
     transform: [{ translateY: rise }],
@@ -216,7 +208,6 @@ export function SpeedDial({
     <Entrance preset={entrance}>
       <View style={stageLook}>
         <SpeedDialScrim
-          fadeLook={fadeLook}
           isOpen={isOpen}
           label={shutLabel}
           onPress={handleScrimPress}
@@ -241,25 +232,20 @@ export function SpeedDial({
   )
 }
 
-function SpeedDialScrim({
-  isOpen,
-  label,
-  onPress,
-  fadeLook,
-}: SpeedDialScrimProps) {
+function SpeedDialScrim({ isOpen, label, onPress }: SpeedDialScrimProps) {
   if (isOpen == false) {
     return null
   }
 
   return (
-    <Animated.View style={[looks.scrim, fadeLook]}>
+    <View style={looks.scrim}>
       <Pressable
         accessibilityLabel={label}
         accessibilityRole="button"
         onPress={onPress}
         style={looks.scrimPress}
       />
-    </Animated.View>
+    </View>
   )
 }
 
