@@ -1,6 +1,10 @@
 import { Stepper } from 'base-native/stepper'
+import { useEffect } from 'react'
 import copy from '@/copy/stepper.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
+import { installThemeColors } from '@/docs/theme-document'
+
+installThemeColors()
 
 interface StepperSample {
   api: string
@@ -59,6 +63,8 @@ function showStepperSample(sample: StepperSample) {
 }
 
 export function StepperPreview() {
+  useEffect(installThemeColors, [])
+
   return (
     <SampleBoard>
       <SampleGroup note={copy.boundsNote} title={copy.boundsTitle}>

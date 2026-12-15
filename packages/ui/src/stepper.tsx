@@ -445,6 +445,8 @@ const looks = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: theme.controlHeight / 2,
+    borderWidth: 1,
+    borderColor: theme.border,
     backgroundColor: theme.secondary,
   },
   markPlatePressed: {
