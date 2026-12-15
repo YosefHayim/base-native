@@ -37,11 +37,7 @@ export function SwipeActionPreview() {
           />
         </SampleCase>
 
-        <SampleCase
-          api={copy.trailingApi}
-          name={copy.trailingName}
-          span="full"
-        >
+        <SampleCase api={copy.trailingApi} name={copy.trailingName} span="full">
           <SwipeAction
             defaultRest="trailing"
             detail={copy.trailingDetail}

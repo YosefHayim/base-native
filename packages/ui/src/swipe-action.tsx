@@ -161,15 +161,18 @@ export function SwipeAction({
   const sendRest = onRestChange ?? null
   const sendPress = onPressButton ?? null
 
-  useLayoutEffect(function listenForOffset() {
-    const listener = offset.addListener(function rememberLive(live) {
-      liveOffsetRef.current = live.value
-    })
+  useLayoutEffect(
+    function listenForOffset() {
+      const listener = offset.addListener(function rememberLive(live) {
+        liveOffsetRef.current = live.value
+      })
 
-    return function stopListening() {
-      offset.removeListener(listener)
-    }
-  }, [offset])
+      return function stopListening() {
+        offset.removeListener(listener)
+      }
+    },
+    [offset],
+  )
 
   useLayoutEffect(
     function placeLeadingInset() {
@@ -226,11 +229,11 @@ export function SwipeAction({
         return
       }
 
-      session.offset.stopAnimation(
-        function rememberStopped(stoppedOffset: number) {
-          liveOffsetRef.current = stoppedOffset
-        },
-      )
+      session.offset.stopAnimation(function rememberStopped(
+        stoppedOffset: number,
+      ) {
+        liveOffsetRef.current = stoppedOffset
+      })
       dragRef.current = true
       grantRef.current = {
         across: event.nativeEvent.pageX,
@@ -345,7 +348,6 @@ export function SwipeAction({
       offset,
       sendPress,
       sendRest,
-      setHeldRest,
       shownRest,
       trailingWidth,
     ],
@@ -803,4 +805,3 @@ function glideFace(offset: Animated.Value, target: number) {
 
   motion.start()
 }
-
