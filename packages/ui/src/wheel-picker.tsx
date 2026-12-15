@@ -30,6 +30,9 @@ const CENTER_OFFSET = CHOICE_HEIGHT * CENTER_SLOT
 const SNAP_MILLISECONDS = 200
 const TOOLBAR_SLOT = 96
 const FAR_CHOICE_OPACITY = 0.45
+// Digits stay in a narrow column. A longer word takes twice that share
+// so the resting label is not clipped on a phone-width preview.
+const SHORT_LABEL_LENGTH = 3
 
 export interface WheelChoice {
   id: string
@@ -396,6 +399,7 @@ function WheelColumnLane({
 
   const restingChoice = pickChoiceAt(choices, shownIndex)
   const laneLabel = pickLaneLabel(restingChoice)
+  const laneLook = [looks.lane, pickLaneShare(choices)]
   const lastPlace = pickLastPlace(choices.length)
   const stackMotion = {
     transform: [{ translateY: shift }],
@@ -419,7 +423,7 @@ function WheelColumnLane({
           min: 0,
           now: shownIndex,
         }}
-        style={looks.lane}
+        style={laneLook}
         {...pickPanHandlers(pan)}
       >
         {laneChildren}
@@ -436,7 +440,7 @@ function WheelColumnLane({
         min: 0,
         now: shownIndex,
       }}
-      style={looks.lane}
+      style={laneLook}
       {...pickPanHandlers(pan)}
     >
       {laneChildren}
@@ -487,9 +491,16 @@ const looks = StyleSheet.create({
     paddingTop: theme.actionGap,
   },
   lane: {
-    flex: 1,
+    flexBasis: 0,
+    flexShrink: 1,
     height: LANE_HEIGHT,
     overflow: 'hidden',
+  },
+  laneShort: {
+    flexGrow: 1,
+  },
+  laneWide: {
+    flexGrow: 2,
   },
   restBand: {
     backgroundColor: theme.secondary,
@@ -779,6 +790,32 @@ function pickChoiceAt(
   }
 
   return choice
+}
+
+function pickLaneShare(choices: readonly WheelChoice[]) {
+  const longestLabel = pickLongestLabel(choices)
+  const isShortLane = longestLabel.length <= SHORT_LABEL_LENGTH
+
+  if (isShortLane) {
+    return looks.laneShort
+  }
+
+  return looks.laneWide
+}
+
+function pickLongestLabel(choices: readonly WheelChoice[]): string {
+  return choices.reduce(
+    function keepLongerLabel(longestLabel: string, choice: WheelChoice) {
+      const isLonger = choice.label.length > longestLabel.length
+
+      if (isLonger) {
+        return choice.label
+      }
+
+      return longestLabel
+    },
+    '',
+  )
 }
 
 function pickLaneLabel(choice: WheelChoice | null): string | null {
