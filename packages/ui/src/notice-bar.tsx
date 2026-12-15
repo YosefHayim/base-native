@@ -229,12 +229,14 @@ function NoticeMark({ icon, inkColor }: NoticeMarkProps) {
   }
 
   return (
-    <Icon
-      color={inkColor}
-      height={NOTICE_MARK_SIZE}
-      name={icon}
-      width={NOTICE_MARK_SIZE}
-    />
+    <View style={looks.noticeMark}>
+      <Icon
+        color={inkColor}
+        height={NOTICE_MARK_SIZE}
+        name={icon}
+        width={NOTICE_MARK_SIZE}
+      />
+    </View>
   )
 }
 
@@ -315,6 +317,13 @@ const looks = StyleSheet.create({
     borderWidth: NOTICE_BORDER_WIDTH,
     borderStartWidth: NOTICE_STRIPE_WIDTH,
     borderRadius: theme.radiusMedium,
+  },
+  noticeMark: {
+    alignItems: 'center',
+    flexShrink: 0,
+    height: NOTICE_MARK_SIZE,
+    justifyContent: 'center',
+    width: NOTICE_MARK_SIZE,
   },
   lane: {
     alignItems: 'center',
