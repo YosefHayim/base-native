@@ -1,7 +1,6 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native'
 
 import { Entrance, type EntrancePreset } from './entrance'
-import { ArrowDownMark, ArrowUpMark } from './marks'
 import {
   Table,
   TableBody,
@@ -86,22 +85,21 @@ interface SortableColumnHeadingProps {
   sort: TableSort
 }
 
-interface SortedColumnMarkProps {
-  direction: SortDirection | null
-}
-
-interface DirectionWordProps {
+interface HeadingWordsProps {
+  heading: string
   word: string | null
 }
 
 interface SortableLineCellProps {
   column: SortableColumn
   line: SortableLine
+  sort: TableSort
 }
 
 interface SortableTableLineProps {
   columns: readonly SortableColumn[]
   line: SortableLine
+  sort: TableSort
 }
 
 interface SortablePageStepProps {
@@ -136,6 +134,7 @@ function SortableColumnHeading({
     ascendingWord,
     descendingWord,
   )
+  const columnLook = pickColumnLook(isSorted)
 
   function handlePressColumn() {
     const nextSort = pickNextTableSort(sort, column.columnKey)
@@ -144,51 +143,43 @@ function SortableColumnHeading({
   }
 
   return (
-    <TableHead>
+    <TableHead style={columnLook}>
       <Pressable
         accessibilityRole="button"
         accessibilityState={{ selected: isSorted }}
         onPress={handlePressColumn}
         style={pickHeadingLook}
       >
-        <Text style={looks.headingLabel}>{column.heading}</Text>
-        <SortedColumnMark direction={direction} />
-        <DirectionWord word={directionWord} />
+        <HeadingWords heading={column.heading} word={directionWord} />
       </Pressable>
     </TableHead>
   )
 }
 
-function SortedColumnMark({ direction }: SortedColumnMarkProps) {
-  switch (direction) {
-    case null:
-      return null
-
-    case 'ascending':
-      return <ArrowUpMark />
-
-    case 'descending':
-      return <ArrowDownMark />
-  }
-}
-
-function DirectionWord({ word }: DirectionWordProps) {
+function HeadingWords({ heading, word }: HeadingWordsProps) {
   const isHidden = word == null
 
   if (isHidden) {
-    return null
+    return <Text style={looks.headingLabel}>{heading}</Text>
   }
 
-  return <Text style={looks.directionWord}>{word}</Text>
+  return (
+    <Text style={looks.headingLabel}>
+      {heading}
+      <Text style={looks.directionWord}>{` ${word}`}</Text>
+    </Text>
+  )
 }
 
-function SortableLineCell({ column, line }: SortableLineCellProps) {
+function SortableLineCell({ column, line, sort }: SortableLineCellProps) {
+  const isSorted = sort.columnKey == column.columnKey
+  const columnLook = pickColumnLook(isSorted)
   const label = readCellLabel(line, column.columnKey)
 
-  return <TableCell>{label}</TableCell>
+  return <TableCell style={columnLook}>{label}</TableCell>
 }
 
-function SortableTableLine({ columns, line }: SortableTableLineProps) {
+function SortableTableLine({ columns, line, sort }: SortableTableLineProps) {
   return (
     <TableRow>
       {columns.map((column) => (
@@ -196,6 +187,7 @@ function SortableTableLine({ columns, line }: SortableTableLineProps) {
           column={column}
           key={column.columnKey}
           line={line}
+          sort={sort}
         />
       ))}
     </TableRow>
@@ -321,6 +313,7 @@ export function SortableTable({
             columns={roster.columns}
             key={line.lineKey}
             line={line}
+            sort={sortPage.sort}
           />
         ))}
       </TableBody>
@@ -343,10 +336,16 @@ export function SortableTable({
 }
 
 const looks = StyleSheet.create({
+  plainColumn: {
+    width: theme.controlHeight * 4,
+  },
+  sortedColumn: {
+    width: theme.controlHeight * 7,
+  },
   heading: {
     alignItems: 'center',
     flexDirection: 'row',
-    gap: theme.captionGap,
+    maxWidth: '100%',
   },
   headingPressed: {
     opacity: theme.disabledOpacity,
@@ -391,6 +390,14 @@ const looks = StyleSheet.create({
     fontWeight: '500',
   },
 })
+
+function pickColumnLook(isSorted: boolean) {
+  if (isSorted) {
+    return looks.sortedColumn
+  }
+
+  return looks.plainColumn
+}
 
 function pickHeadingLook({ pressed }: PressedFace) {
   if (pressed) {
