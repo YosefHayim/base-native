@@ -51,10 +51,7 @@ function describePickSpeedDialTap() {
     'runs a labeled button and stays shut when it was already shut',
     runsFromAButtonWhileShut,
   )
-  test(
-    'closes from the scrim and does not run a button',
-    closesFromTheScrim,
-  )
+  test('closes from the scrim and does not run a button', closesFromTheScrim)
 }
 
 describe('pickSpeedDialTap', describePickSpeedDialTap)
