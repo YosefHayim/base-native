@@ -84,7 +84,7 @@ export function MaskedField({
 
 // "#" is one digit. The other marks appear as those digits are typed.
 const DIGIT_SLOT = '#'
-const OPEN_SLOT = '_'
+const OPEN_SLOT = '*'
 const PHONE_MASK = '(###) ###-####'
 const DATE_MASK = '##/##/####'
 const CARD_MASK = '#### #### #### ####'

@@ -23,43 +23,43 @@ function returnsACardMask() {
 function keepsTheRestOfThePhoneOpen() {
   const shown = fillMask('phone', '4')
 
-  expect(shown).toBe('(4__) ___-____')
+  expect(shown).toBe('(4**) ***-****')
 }
 
 function keepsThePhoneLineOpen() {
   const shown = fillMask('phone', '415')
 
-  expect(shown).toBe('(415) ___-____')
+  expect(shown).toBe('(415) ***-****')
 }
 
 function keepsTheLastPhoneDigitsOpen() {
   const shown = fillMask('phone', '415555')
 
-  expect(shown).toBe('(415) 555-____')
+  expect(shown).toBe('(415) 555-****')
 }
 
 function keepsTheDateOpenAfterTheMonth() {
   const shown = fillMask('date', '12')
 
-  expect(shown).toBe('12/__/____')
+  expect(shown).toBe('12/**/****')
 }
 
 function keepsTheYearOpen() {
   const shown = fillMask('date', '1225')
 
-  expect(shown).toBe('12/25/____')
+  expect(shown).toBe('12/25/****')
 }
 
 function keepsTheRestOfTheCardOpen() {
   const shown = fillMask('card', '4242')
 
-  expect(shown).toBe('4242 ____ ____ ____')
+  expect(shown).toBe('4242 **** **** ****')
 }
 
 function fillsTheNextCardSlot() {
   const shown = fillMask('card', '42424')
 
-  expect(shown).toBe('4242 4___ ____ ____')
+  expect(shown).toBe('4242 4*** **** ****')
 }
 
 function dropsLettersAndExtraDigits() {
@@ -71,7 +71,7 @@ function dropsLettersAndExtraDigits() {
 function showsEveryDateSlotWhenNothingIsADigit() {
   const shown = fillMask('date', 'abc')
 
-  expect(shown).toBe('__/__/____')
+  expect(shown).toBe('**/**/****')
 }
 
 function keepsACardThatAlreadyHasSpaces() {
