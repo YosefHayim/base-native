@@ -7,15 +7,21 @@ import {
   ActionSheetTrigger,
 } from 'base-native/action-sheet'
 import { theme } from 'base-native/theme'
+import { useEffect } from 'react'
 import { StyleSheet, Text } from 'react-native'
 
 import copy from '@/copy/action-sheet.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
+import { installThemeColors } from '@/docs/theme-document'
+
+installThemeColors()
 
 const TRIGGER_BORDER_WIDTH = 1
 const NO_ENTRANCE = 'none' as const
 
 export function ActionSheetPreview() {
+  useEffect(installThemeColors, [])
+
   return (
     <SampleBoard>
       <SampleGroup note={copy.panelNote} title={copy.panelTitle}>
