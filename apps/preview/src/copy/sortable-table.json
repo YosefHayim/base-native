@@ -1,0 +1,63 @@
+{
+  "title": "Sortable table",
+  "description": "Press a column to sort the lines. The footer turns the page.",
+  "nameHeading": "Name",
+  "roleHeading": "Role",
+  "deskHeading": "Desk",
+  "samirName": "Samir Haddad",
+  "samirRole": "Producer",
+  "samirDesk": "South loft",
+  "adaName": "Ada Costa",
+  "adaRole": "Editor",
+  "adaDesk": "North loft",
+  "noaName": "Noa Berg",
+  "noaRole": "Writer",
+  "noaDesk": "West loft",
+  "leahName": "Leah Okonkwo",
+  "leahRole": "Designer",
+  "leahDesk": "East loft",
+  "previousLabel": "Previous",
+  "nextLabel": "Next",
+  "pageJoiner": " of ",
+  "ascendingWord": "Ascending",
+  "descendingWord": "Descending",
+  "sortedTitle": "Sorted page",
+  "sortedNote": "The name column is ascending. The footer reads 1 of 2.",
+  "sortedName": "Name ascending",
+  "sortedApi": "direction=\"ascending\"",
+  "installCommand": "npx base-native add sortable-table",
+  "manualImport": "import { SortableTable } from 'base-native/sortable-table'",
+  "codeSample": "import { SortableTable } from 'base-native/sortable-table'\n\nexport function SortableTableSample() {\n  return <SortableTable />\n}",
+  "api": [
+    {
+      "name": "roster",
+      "kind": "columns, lines",
+      "notes": "The columns and the lines they show."
+    },
+    {
+      "name": "sortPage",
+      "kind": "sort, pageNumber, pageSize",
+      "notes": "The sorted column, the current page, and how many lines a page shows. Page numbers start at 1."
+    },
+    {
+      "name": "labels",
+      "kind": "previousLabel, nextLabel, pageJoiner, ascendingWord, descendingWord",
+      "notes": "Footer words and the sorted-column word. pageJoiner sits between the page number and the page count."
+    },
+    {
+      "name": "onSortColumn",
+      "kind": "(nextSort) => void",
+      "notes": "Runs after a column press. A new column sorts ascending. The same column flips direction."
+    },
+    {
+      "name": "onTurnPage",
+      "kind": "(nextPageNumber) => void",
+      "notes": "Runs when the footer moves to another page."
+    },
+    {
+      "name": "entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    }
+  ]
+}
