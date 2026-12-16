@@ -1,0 +1,58 @@
+{
+  "title": "Speed dial",
+  "description": "A round button that opens a stack of labeled buttons and a scrim.",
+  "dialTitle": "Shut and open",
+  "dialNote": "The shut dial is the round button. The open dial shows three buttons over a scrim. A scrim tap closes. A button press runs, then closes.",
+  "shutName": "Shut",
+  "shutApi": "open={false}",
+  "openName": "Open",
+  "openApi": "open={true}",
+  "openLabel": "Open the speed dial",
+  "shutLabel": "Close the speed dial",
+  "search": "Search",
+  "add": "Add",
+  "more": "More",
+  "searchRan": "Search ran.",
+  "addRan": "Add ran.",
+  "moreRan": "More ran.",
+  "installCommand": "npx base-native add speed-dial",
+  "manualImport": "import { SpeedDial } from 'base-native/speed-dial'",
+  "codeSample": "import { SpeedDial } from 'base-native/speed-dial'\n\nexport function SpeedDialSample() {\n  return (\n    <SpeedDial\n      buttons={[\n        { id: 'search', icon: 'search', label: 'Search' },\n        { id: 'add', icon: 'plus', label: 'Add' },\n        { id: 'more', icon: 'ellipsis', label: 'More' },\n      ]}\n      openLabel=\"Open the speed dial\"\n      shutLabel=\"Close the speed dial\"\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "buttons",
+      "kind": "{ id: string, label: string, icon: IconName, onPress?: () => void }[]",
+      "notes": "Labeled buttons in the open stack."
+    },
+    {
+      "name": "open",
+      "kind": "boolean",
+      "notes": "Optional. Keeps the dial shut or open."
+    },
+    {
+      "name": "defaultOpen",
+      "kind": "boolean",
+      "notes": "Default false."
+    },
+    {
+      "name": "onOpenChange",
+      "kind": "(open: boolean) => void",
+      "notes": "Called when the dial opens or closes."
+    },
+    {
+      "name": "openLabel",
+      "kind": "string",
+      "notes": "Spoken name of the round button while the dial is shut."
+    },
+    {
+      "name": "shutLabel",
+      "kind": "string",
+      "notes": "Spoken name of the round button and the scrim while the dial is open."
+    },
+    {
+      "name": "entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    }
+  ]
+}

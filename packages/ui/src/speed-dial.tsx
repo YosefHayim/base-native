@@ -1,0 +1,499 @@
+import { useEffect, useState } from 'react'
+import {
+  Animated,
+  Platform,
+  Pressable,
+  StyleSheet,
+  Text,
+  View,
+} from 'react-native'
+
+import { Entrance, type EntrancePreset } from './entrance'
+import { Icon, type IconName } from './icon'
+import { CloseMark, PlusMark } from './marks'
+import { theme } from './theme'
+import { useControlledOpen } from './use-controlled-open'
+
+export type SpeedDialTap = 'round' | 'labeled' | 'scrim'
+
+export interface SpeedDialAfterTap {
+  isOpen: boolean
+  runsButton: boolean
+}
+
+export interface SpeedDialButton {
+  id: string
+  label: string
+  icon: IconName
+  onPress?: () => void
+}
+
+interface SpeedDialLabels {
+  openLabel: string
+  shutLabel: string
+}
+
+interface SpeedDialOpenControl {
+  open?: boolean
+  defaultOpen?: boolean
+  onOpenChange?: (nextOpen: boolean) => void
+}
+
+interface SpeedDialProps extends SpeedDialLabels, SpeedDialOpenControl {
+  buttons: readonly SpeedDialButton[]
+  entrance?: EntrancePreset
+}
+
+interface SpeedDialRise {
+  opacity: Animated.Value
+  transform: { translateY: Animated.Value }[]
+}
+
+interface SpeedDialScrimProps {
+  isOpen: boolean
+  label: string
+  onPress: () => void
+}
+
+interface SpeedDialStackProps {
+  buttons: readonly SpeedDialButton[]
+  isOpen: boolean
+  onPressButton: (button: SpeedDialButton) => void
+  riseLook: SpeedDialRise
+}
+
+interface SpeedDialLabeledButtonProps {
+  button: SpeedDialButton
+  onPressButton: (button: SpeedDialButton) => void
+}
+
+interface SpeedDialRoundProps {
+  isOpen: boolean
+  label: string
+  onPress: () => void
+}
+
+interface SpeedDialGlyphProps {
+  isOpen: boolean
+}
+
+interface SpeedDialFace {
+  pressed: boolean
+}
+
+export function pickSpeedDialTap(
+  tap: SpeedDialTap,
+  isOpen: boolean,
+): SpeedDialAfterTap {
+  switch (tap) {
+    case 'round':
+      return pickRoundTap(isOpen)
+
+    case 'labeled':
+      return pickLabeledTap()
+
+    case 'scrim':
+      return pickScrimTap()
+  }
+}
+
+function pickRoundTap(isOpen: boolean): SpeedDialAfterTap {
+  const nextOpen = isOpen == false
+
+  return {
+    isOpen: nextOpen,
+    runsButton: false,
+  }
+}
+
+function pickLabeledTap(): SpeedDialAfterTap {
+  return {
+    isOpen: false,
+    runsButton: true,
+  }
+}
+
+function pickScrimTap(): SpeedDialAfterTap {
+  return {
+    isOpen: false,
+    runsButton: false,
+  }
+}
+
+export function SpeedDial({
+  buttons,
+  open,
+  defaultOpen = false,
+  onOpenChange,
+  openLabel,
+  shutLabel,
+  entrance = 'rise',
+}: SpeedDialProps) {
+  const { isOpen, changeOpen } = useControlledOpen(
+    open,
+    defaultOpen,
+    onOpenChange,
+  )
+  const [reveal] = useState(function createReveal() {
+    return new Animated.Value(pickReveal(isOpen))
+  })
+  const [rise] = useState(function createRise() {
+    return new Animated.Value(pickRise(isOpen))
+  })
+
+  useEffect(
+    function playReveal() {
+      const isNativeDriver = canUseNativeDriver()
+      const nextReveal = pickReveal(isOpen)
+      const nextRise = pickRise(isOpen)
+
+      const fade = Animated.timing(reveal, {
+        toValue: nextReveal,
+        duration: REVEAL_MILLISECONDS,
+        useNativeDriver: isNativeDriver,
+      })
+
+      const lift = Animated.timing(rise, {
+        toValue: nextRise,
+        duration: REVEAL_MILLISECONDS,
+        useNativeDriver: isNativeDriver,
+      })
+
+      const revealMotion = Animated.parallel([fade, lift])
+
+      revealMotion.start()
+
+      return function stopReveal() {
+        revealMotion.stop()
+      }
+    },
+    [isOpen, reveal, rise],
+  )
+
+  function handleRoundPress() {
+    const afterTap = pickSpeedDialTap('round', isOpen)
+
+    changeOpen(afterTap.isOpen)
+  }
+
+  function handleScrimPress() {
+    const afterTap = pickSpeedDialTap('scrim', isOpen)
+
+    changeOpen(afterTap.isOpen)
+  }
+
+  function handleButtonPress(button: SpeedDialButton) {
+    const afterTap = pickSpeedDialTap('labeled', isOpen)
+
+    if (afterTap.runsButton) {
+      const press = button.onPress
+      const isMissingPress = press == null
+
+      if (isMissingPress == false) {
+        press()
+      }
+    }
+
+    changeOpen(afterTap.isOpen)
+  }
+
+  const riseLook = {
+    opacity: reveal,
+    transform: [{ translateY: rise }],
+  }
+  const stageLook = pickStageLook(isOpen)
+  const roundLabel = pickRoundLabel(isOpen, openLabel, shutLabel)
+
+  return (
+    <Entrance preset={entrance}>
+      <View style={stageLook}>
+        <SpeedDialScrim
+          isOpen={isOpen}
+          label={shutLabel}
+          onPress={handleScrimPress}
+        />
+
+        <View style={looks.stackColumn}>
+          <SpeedDialStack
+            buttons={buttons}
+            isOpen={isOpen}
+            onPressButton={handleButtonPress}
+            riseLook={riseLook}
+          />
+
+          <SpeedDialRound
+            isOpen={isOpen}
+            label={roundLabel}
+            onPress={handleRoundPress}
+          />
+        </View>
+      </View>
+    </Entrance>
+  )
+}
+
+function SpeedDialScrim({ isOpen, label, onPress }: SpeedDialScrimProps) {
+  if (isOpen == false) {
+    return null
+  }
+
+  return (
+    <View style={looks.scrim}>
+      <Pressable
+        accessibilityLabel={label}
+        accessibilityRole="button"
+        onPress={onPress}
+        style={looks.scrimPress}
+      />
+    </View>
+  )
+}
+
+function SpeedDialStack({
+  buttons,
+  isOpen,
+  onPressButton,
+  riseLook,
+}: SpeedDialStackProps) {
+  if (isOpen == false) {
+    return null
+  }
+
+  return (
+    <Animated.View style={[looks.stack, riseLook]}>
+      {buttons.map(function showButton(button) {
+        return (
+          <SpeedDialLabeledButton
+            key={button.id}
+            button={button}
+            onPressButton={onPressButton}
+          />
+        )
+      })}
+    </Animated.View>
+  )
+}
+
+function SpeedDialLabeledButton({
+  button,
+  onPressButton,
+}: SpeedDialLabeledButtonProps) {
+  function handlePress() {
+    onPressButton(button)
+  }
+
+  function showFace({ pressed }: SpeedDialFace) {
+    const circleLook = pickCircleLook(pressed)
+    const plateLook = pickPlateLook(pressed)
+
+    return (
+      <View style={looks.labeledButton}>
+        <View style={plateLook}>
+          <Text style={looks.buttonLabel}>{button.label}</Text>
+        </View>
+
+        <View style={circleLook}>
+          <Icon
+            color="foreground"
+            height={ICON_SIZE}
+            name={button.icon}
+            width={ICON_SIZE}
+          />
+        </View>
+      </View>
+    )
+  }
+
+  return (
+    <Pressable accessibilityRole="button" onPress={handlePress}>
+      {showFace}
+    </Pressable>
+  )
+}
+
+function SpeedDialRound({ isOpen, label, onPress }: SpeedDialRoundProps) {
+  function handlePress() {
+    onPress()
+  }
+
+  return (
+    <Pressable
+      accessibilityLabel={label}
+      accessibilityRole="button"
+      accessibilityState={{ expanded: isOpen }}
+      onPress={handlePress}
+      style={pickRoundLook}
+    >
+      <SpeedDialGlyph isOpen={isOpen} />
+    </Pressable>
+  )
+}
+
+function SpeedDialGlyph({ isOpen }: SpeedDialGlyphProps) {
+  if (isOpen) {
+    return <CloseMark color={theme.primaryForeground} size={MARK_SIZE} />
+  }
+
+  return <PlusMark color={theme.primaryForeground} size={MARK_SIZE} />
+}
+
+const OPEN_STAGE_HEIGHT = 300
+const ROUND_SIDE = 56
+const ROUND_RADIUS = 28
+const LABELED_SIDE = 40
+const LABELED_RADIUS = 20
+const MARK_SIZE = 20
+const ICON_SIZE = 18
+const BORDER_WIDTH = 1
+const REVEAL_MILLISECONDS = 200
+const REVEAL_HIDDEN = 0
+const REVEAL_SHOWN = 1
+const RISE_REST = 0
+const RISE_DISTANCE = 8
+const STACK_LAYER = 1
+
+const looks = StyleSheet.create({
+  stage: {
+    width: '100%',
+    position: 'relative',
+    justifyContent: 'flex-end',
+    alignItems: 'flex-end',
+    padding: theme.dialogGap,
+  },
+  stageOpen: {
+    minHeight: OPEN_STAGE_HEIGHT,
+  },
+  scrim: {
+    ...StyleSheet.absoluteFill,
+    zIndex: 0,
+    backgroundColor: theme.scrim,
+  },
+  scrimPress: {
+    ...StyleSheet.absoluteFill,
+  },
+  stackColumn: {
+    zIndex: STACK_LAYER,
+    position: 'relative',
+    alignItems: 'flex-end',
+    gap: theme.actionGap,
+  },
+  stack: {
+    alignItems: 'flex-end',
+    gap: theme.actionGap,
+  },
+  labeledButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: theme.actionGap,
+  },
+  labelPlate: {
+    backgroundColor: theme.card,
+    borderColor: theme.border,
+    borderWidth: BORDER_WIDTH,
+    borderRadius: theme.radiusMedium,
+    paddingHorizontal: theme.buttonPaddingSmall,
+    paddingVertical: theme.captionGap,
+  },
+  labelPlatePressed: {
+    backgroundColor: theme.secondaryPressed,
+  },
+  buttonLabel: {
+    color: theme.foreground,
+    fontSize: theme.labelSize,
+    fontWeight: '500',
+  },
+  circle: {
+    width: LABELED_SIDE,
+    height: LABELED_SIDE,
+    borderRadius: LABELED_RADIUS,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: theme.card,
+    borderColor: theme.border,
+    borderWidth: BORDER_WIDTH,
+  },
+  circlePressed: {
+    backgroundColor: theme.secondaryPressed,
+  },
+  round: {
+    width: ROUND_SIDE,
+    height: ROUND_SIDE,
+    borderRadius: ROUND_RADIUS,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: theme.primary,
+  },
+  roundPressed: {
+    backgroundColor: theme.primaryPressed,
+  },
+})
+
+function pickStageLook(isOpen: boolean) {
+  if (isOpen) {
+    return [looks.stage, looks.stageOpen]
+  }
+
+  return looks.stage
+}
+
+function pickRoundLook({ pressed }: SpeedDialFace) {
+  if (pressed) {
+    return [looks.round, looks.roundPressed]
+  }
+
+  return looks.round
+}
+
+function pickCircleLook(isPressed: boolean) {
+  if (isPressed) {
+    return [looks.circle, looks.circlePressed]
+  }
+
+  return looks.circle
+}
+
+function pickPlateLook(isPressed: boolean) {
+  if (isPressed) {
+    return [looks.labelPlate, looks.labelPlatePressed]
+  }
+
+  return looks.labelPlate
+}
+
+function pickRoundLabel(
+  isOpen: boolean,
+  openLabel: string,
+  shutLabel: string,
+): string {
+  if (isOpen) {
+    return shutLabel
+  }
+
+  return openLabel
+}
+
+function pickReveal(isOpen: boolean): number {
+  if (isOpen) {
+    return REVEAL_SHOWN
+  }
+
+  return REVEAL_HIDDEN
+}
+
+function pickRise(isOpen: boolean): number {
+  if (isOpen) {
+    return RISE_REST
+  }
+
+  return RISE_DISTANCE
+}
+
+function canUseNativeDriver(): boolean {
+  const isWeb = Platform.OS == 'web'
+
+  if (isWeb) {
+    return false
+  }
+
+  return true
+}
