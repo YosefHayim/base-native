@@ -1,0 +1,57 @@
+{
+  "title": "Index bar",
+  "description": "Groups arranged by letter, with a rail that brings a group to the top.",
+  "letterA": "A",
+  "letterB": "B",
+  "letterC": "C",
+  "letterD": "D",
+  "amber": "Amber",
+  "ash": "Ash",
+  "blair": "Blair",
+  "blake": "Blake",
+  "casey": "Casey",
+  "cleo": "Cleo",
+  "drew": "Drew",
+  "devon": "Devon",
+  "groupsTitle": "Letters",
+  "groupsNote": "Press a letter to bring that group to the top. The current letter is marked.",
+  "leadingName": "A at the top",
+  "leadingApi": "groups={groups}",
+  "movedName": "C at the top",
+  "movedApi": "markedLetter=\"C\"",
+  "installCommand": "npx base-native add index-bar",
+  "manualImport": "import { IndexBar } from 'base-native/index-bar'",
+  "codeSample": "import { IndexBar } from 'base-native/index-bar'\n\nexport function IndexBarSample() {\n  return (\n    <IndexBar\n      groups={[{ letter: 'A', names: ['Amber'] }]}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "groups",
+      "kind": "readonly IndexBarGroup[]",
+      "notes": "Required. Each group has a letter and names."
+    },
+    {
+      "name": "markedLetter",
+      "kind": "string",
+      "notes": "Optional. Marks this letter and brings its group to the top."
+    },
+    {
+      "name": "defaultMarkedLetter",
+      "kind": "string",
+      "notes": "Optional. Used on the first render when markedLetter is absent."
+    },
+    {
+      "name": "onMarkLetter",
+      "kind": "(letter: string) => void",
+      "notes": "Called when a letter is pressed or dragged."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    }
+  ]
+}
