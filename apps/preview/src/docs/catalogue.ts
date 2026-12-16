@@ -2,8 +2,10 @@ import en from '../en.json'
 
 export type CatalogueHref =
   | '/components/accordion'
+  | '/components/action-sheet'
   | '/components/alert'
   | '/components/alert-dialog'
+  | '/components/app-bar'
   | '/components/aspect-ratio'
   | '/components/attachment'
   | '/components/avatar'
@@ -37,24 +39,32 @@ export type CatalogueHref =
   | '/components/file-icon'
   | '/components/file-upload'
   | '/components/flag'
+  | '/components/floating-button'
   | '/components/form'
+  | '/components/hint'
   | '/components/hover-card'
   | '/components/icon'
+  | '/components/image-viewer'
+  | '/components/index-bar'
   | '/components/input-group'
   | '/components/input-otp'
   | '/components/item'
   | '/components/kbd'
   | '/components/label'
   | '/components/marker'
+  | '/components/masked-field'
   | '/components/menubar'
   | '/components/message'
   | '/components/message-scroller'
   | '/components/native-select'
+  | '/components/nav-bar'
   | '/components/navigation-menu'
+  | '/components/notice-bar'
   | '/components/pagination'
   | '/components/play-button'
   | '/components/popover'
   | '/components/progress'
+  | '/components/pull-to-refresh'
   | '/components/questionnaire'
   | '/components/qr-code'
   | '/components/radio-group'
@@ -69,19 +79,26 @@ export type CatalogueHref =
   | '/components/slider'
   | '/components/social-button'
   | '/components/sonner'
+  | '/components/sortable-table'
+  | '/components/speed-dial'
+  | '/components/stepper'
   | '/components/spinner'
+  | '/components/swipe-action'
   | '/components/switch'
+  | '/components/tab-bar'
   | '/components/table'
   | '/components/tabs'
   | '/components/tag'
   | '/components/text-field'
   | '/components/textarea'
+  | '/components/timeline'
   | '/components/toast'
   | '/components/toggle'
   | '/components/toggle-group'
   | '/components/tooltip'
   | '/components/trace'
   | '/components/video-player'
+  | '/components/wheel-picker'
   | '/components/card-header'
   | '/components/image-picker'
   | '/components/activity-gauge'
@@ -159,8 +176,10 @@ export function pickLiveEntries(
 
 export const catalogueEntries: CatalogueEntry[] = [
   createLiveCard('Accordion', '/components/accordion'),
+  createLiveCard('Action sheet', '/components/action-sheet'),
   createLiveCard('Alert', '/components/alert'),
   createLiveCard('Alert dialog', '/components/alert-dialog'),
+  createLiveCard('App bar', '/components/app-bar'),
   createLiveCard('Aspect ratio', '/components/aspect-ratio'),
   createLiveCard('Attachment', '/components/attachment'),
   createLiveCard('Avatar', '/components/avatar'),
@@ -204,24 +223,32 @@ export const catalogueEntries: CatalogueEntry[] = [
   createLiveCard('File icon', '/components/file-icon'),
   createLiveCard('File upload', '/components/file-upload'),
   createLiveCard('Flag', '/components/flag'),
+  createLiveCard('Floating button', '/components/floating-button'),
   createLiveCard('Form', '/components/form'),
+  createLiveCard('Hint', '/components/hint'),
   createLiveCard('Hover card', '/components/hover-card'),
   createLiveCard('Icon', '/components/icon'),
+  createLiveCard('Image viewer', '/components/image-viewer'),
+  createLiveCard('Index bar', '/components/index-bar'),
   createLiveCard('Input group', '/components/input-group'),
   createLiveCard('Input otp', '/components/input-otp'),
   createLiveCard('Item', '/components/item'),
   createLiveCard('Kbd', '/components/kbd'),
   createLiveCard('Label', '/components/label'),
   createLiveCard('Marker', '/components/marker'),
+  createLiveCard('Masked field', '/components/masked-field'),
   createLiveCard('Menubar', '/components/menubar'),
   createLiveCard('Message', '/components/message'),
   createLiveCard('Message scroller', '/components/message-scroller'),
   createLiveCard('Native select', '/components/native-select'),
+  createLiveCard('Nav bar', '/components/nav-bar'),
   createLiveCard('Navigation menu', '/components/navigation-menu'),
+  createLiveCard('Notice bar', '/components/notice-bar'),
   createLiveCard('Pagination', '/components/pagination'),
   createLiveCard('Play button', '/components/play-button'),
   createLiveCard('Popover', '/components/popover'),
   createLiveCard('Progress', '/components/progress'),
+  createLiveCard('Pull to refresh', '/components/pull-to-refresh'),
   createLiveCard('Questionnaire', '/components/questionnaire'),
   createLiveCard('QR code', '/components/qr-code'),
   createLiveCard('Radio group', '/components/radio-group'),
@@ -241,13 +268,18 @@ export const catalogueEntries: CatalogueEntry[] = [
   createLiveCard('Slider', '/components/slider'),
   createLiveCard('Social button', '/components/social-button'),
   createLiveCard('Sonner', '/components/sonner'),
+  createLiveCard('Sortable table', '/components/sortable-table'),
+  createLiveCard('Speed dial', '/components/speed-dial'),
+  createLiveCard('Stepper', '/components/stepper'),
   createLiveCard('Spinner', '/components/spinner'),
+  createLiveCard('Swipe actions', '/components/swipe-action'),
   {
     kind: 'live',
     name: 'Switch',
     line: en.switchCatalogueLine,
     href: '/components/switch',
   },
+  createLiveCard('Tab bar', '/components/tab-bar'),
   createLiveCard('Table', '/components/table'),
   createLiveCard('Tabs', '/components/tabs'),
   createLiveCard('Tag', '/components/tag'),
@@ -258,12 +290,14 @@ export const catalogueEntries: CatalogueEntry[] = [
     href: '/components/text-field',
   },
   createLiveCard('Textarea', '/components/textarea'),
+  createLiveCard('Timeline', '/components/timeline'),
   createLiveCard('Toast', '/components/toast'),
   createLiveCard('Toggle', '/components/toggle'),
   createLiveCard('Toggle group', '/components/toggle-group'),
   createLiveCard('Tooltip', '/components/tooltip'),
   createLiveCard('Trace', '/components/trace'),
   createLiveCard('Video player', '/components/video-player'),
+  createLiveCard('Wheel picker', '/components/wheel-picker'),
   createLiveCard('Card header', '/components/card-header'),
   createLiveCard('Image picker', '/components/image-picker'),
   createLiveCard('Activity gauge', '/components/activity-gauge'),
