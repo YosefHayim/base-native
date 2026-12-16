@@ -1,0 +1,53 @@
+{
+  "title": "Masked field",
+  "description": "A field that adds phone, date, and card marks as you type.",
+  "masksTitle": "Masks",
+  "masksNote": "maskKind is phone, date, or card.",
+  "phone": "Phone",
+  "date": "Date",
+  "card": "Card",
+  "phonePlaceholder": "(555) 555-5555",
+  "datePlaceholder": "MM/DD/YYYY",
+  "cardPlaceholder": "4242 4242 4242 4242",
+  "phoneDigits": "415555",
+  "dateDigits": "1225",
+  "cardDigits": "42424242",
+  "phoneApi": "maskKind=\"phone\"",
+  "dateApi": "maskKind=\"date\"",
+  "cardApi": "maskKind=\"card\"",
+  "installCommand": "npx base-native add masked-field",
+  "manualImport": "import { MaskedField } from 'base-native/masked-field'",
+  "codeSample": "import { MaskedField } from 'base-native/masked-field'\n\nfunction notePhoneDigits() {\n  return undefined\n}\n\nexport function MaskedFieldSample() {\n  return (\n    <MaskedField\n      digits=\"4155550132\"\n      label=\"Phone\"\n      maskKind=\"phone\"\n      placeholder=\"(555) 555-5555\"\n      onType={notePhoneDigits}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "Name shown above the field."
+    },
+    {
+      "name": "placeholder",
+      "kind": "string",
+      "notes": "Hint shown when the field is empty."
+    },
+    {
+      "name": "maskKind",
+      "kind": "phone | date | card",
+      "notes": "Phone, date, or card marks."
+    },
+    {
+      "name": "digits",
+      "kind": "string",
+      "notes": "Digits typed so far. Marks are added for display."
+    },
+    {
+      "name": "onType",
+      "kind": "(digits: string) => void",
+      "notes": "Called with the next digits."
+    },
+    {
+      "name": "entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    }
+  ]
+}

@@ -163,7 +163,8 @@
     "./wheel-picker": "./src/wheel-picker.tsx",
     "./app-bar": "./src/app-bar.tsx",
     "./speed-dial": "./src/speed-dial.tsx",
-    "./sortable-table": "./src/sortable-table.tsx"
+    "./sortable-table": "./src/sortable-table.tsx",
+    "./masked-field": "./src/masked-field.tsx"
   },
   "bin": {
     "base-native": "src/add-component.mjs"
