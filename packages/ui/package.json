@@ -156,7 +156,8 @@
     "./stepper": "./src/stepper.tsx",
     "./index-bar": "./src/index-bar.tsx",
     "./pull-to-refresh": "./src/pull-to-refresh.tsx",
-    "./image-viewer": "./src/image-viewer.tsx"
+    "./image-viewer": "./src/image-viewer.tsx",
+    "./nav-bar": "./src/nav-bar.tsx"
   },
   "bin": {
     "base-native": "src/add-component.mjs"

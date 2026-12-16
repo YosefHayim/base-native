@@ -1,0 +1,52 @@
+{
+  "title": "Nav bar",
+  "description": "A screen top bar with a centered title. Back and one trailing control can be left off.",
+  "inboxTitle": "Inbox",
+  "messageTitle": "Message",
+  "threadTitle": "Thread",
+  "back": "Back",
+  "edit": "Edit",
+  "casesTitle": "Cases",
+  "casesNote": "Pass null to hide back or the trailing control. The title stays centered.",
+  "titleOnlyName": "Title",
+  "titleOnlyApi": "title=\"Inbox\"",
+  "backTitleName": "Back and title",
+  "backTitleApi": "backLabel=\"Back\"",
+  "bothEndsName": "Back, title, and trailing",
+  "bothEndsApi": "trailingLabel=\"Edit\"",
+  "installCommand": "npx base-native add nav-bar",
+  "manualImport": "import { NavBar } from 'base-native/nav-bar'",
+  "codeSample": "import { NavBar } from 'base-native/nav-bar'\n\nexport function NavBarSample() {\n  return (\n    <NavBar\n      backLabel=\"Back\"\n      title=\"Thread\"\n      trailingLabel=\"Edit\"\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "title",
+      "kind": "string",
+      "notes": "Required. Centered on the bar."
+    },
+    {
+      "name": "backLabel",
+      "kind": "string | null",
+      "notes": "Default null. Null hides the back control."
+    },
+    {
+      "name": "trailingLabel",
+      "kind": "string | null",
+      "notes": "Default null. Null hides the trailing control."
+    },
+    {
+      "name": "onGoBack",
+      "kind": "(() => void) | null",
+      "notes": "Default null. Runs when back is pressed."
+    },
+    {
+      "name": "onPressTrailing",
+      "kind": "(() => void) | null",
+      "notes": "Default null. Runs when the trailing control is pressed."
+    },
+    {
+      "name": "entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    }
+  ]
+}
