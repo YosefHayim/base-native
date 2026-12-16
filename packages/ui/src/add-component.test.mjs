@@ -1,5 +1,11 @@
 import { execFileSync } from 'node:child_process'
-import { mkdtempSync, readFileSync, rmSync, symlinkSync } from 'node:fs'
+import {
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  symlinkSync,
+  writeFileSync,
+} from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -91,11 +97,65 @@ describe('listComponentFiles', function describeListComponentFiles() {
   )
 })
 
+function copiesTheButtonAgainWhenTheCopyMatches() {
+  const destinationDirectory = mkdtempSync(join(tmpdir(), 'base-native-add-'))
+
+  try {
+    copyComponentFiles({
+      sourceDirectory,
+      name: 'button',
+      destinationDirectory,
+    })
+
+    const writtenAgain = copyComponentFiles({
+      sourceDirectory,
+      name: 'button',
+      destinationDirectory,
+    })
+
+    expect(writtenAgain).toEqual([])
+  } finally {
+    rmSync(destinationDirectory, { recursive: true })
+  }
+}
+
+function refusesAChangedCopy() {
+  const destinationDirectory = mkdtempSync(join(tmpdir(), 'base-native-add-'))
+
+  try {
+    copyComponentFiles({
+      sourceDirectory,
+      name: 'button',
+      destinationDirectory,
+    })
+
+    const buttonCopy = join(destinationDirectory, 'button.tsx')
+    const current = readFileSync(buttonCopy, 'utf8')
+
+    writeFileSync(buttonCopy, `${current}\n`)
+
+    expect(function copyChangedButton() {
+      copyComponentFiles({
+        sourceDirectory,
+        name: 'button',
+        destinationDirectory,
+      })
+    }).toThrow('button.tsx is already in the destination')
+  } finally {
+    rmSync(destinationDirectory, { recursive: true })
+  }
+}
+
 describe('copyComponentFiles', function describeCopyComponentFiles() {
   test(
     'copies the button into the destination',
     copiesTheButtonIntoTheDestination,
   )
+  test(
+    'copies the button again when the copy matches',
+    copiesTheButtonAgainWhenTheCopyMatches,
+  )
+  test('refuses a changed copy', refusesAChangedCopy)
 })
 
 function runsTheCliThroughASymlink() {

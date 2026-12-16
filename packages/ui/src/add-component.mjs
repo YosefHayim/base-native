@@ -149,6 +149,14 @@ function copyComponentFiles(copyRequest) {
     const isAlreadyThere = existsSync(destination)
 
     if (isAlreadyThere) {
+      const kept = readFileSync(destination)
+      const incoming = readFileSync(filePath)
+      const isSameCopy = kept.equals(incoming)
+
+      if (isSameCopy) {
+        continue
+      }
+
       throw new Error(`${fileName} is already in the destination`)
     }
 
