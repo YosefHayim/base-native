@@ -162,7 +162,8 @@
     "./notice-bar": "./src/notice-bar.tsx",
     "./wheel-picker": "./src/wheel-picker.tsx",
     "./app-bar": "./src/app-bar.tsx",
-    "./speed-dial": "./src/speed-dial.tsx"
+    "./speed-dial": "./src/speed-dial.tsx",
+    "./sortable-table": "./src/sortable-table.tsx"
   },
   "bin": {
     "base-native": "src/add-component.mjs"
