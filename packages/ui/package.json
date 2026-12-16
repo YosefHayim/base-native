@@ -160,7 +160,8 @@
     "./nav-bar": "./src/nav-bar.tsx",
     "./tab-bar": "./src/tab-bar.tsx",
     "./notice-bar": "./src/notice-bar.tsx",
-    "./wheel-picker": "./src/wheel-picker.tsx"
+    "./wheel-picker": "./src/wheel-picker.tsx",
+    "./app-bar": "./src/app-bar.tsx"
   },
   "bin": {
     "base-native": "src/add-component.mjs"
