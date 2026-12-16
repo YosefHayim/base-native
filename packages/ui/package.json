@@ -165,7 +165,8 @@
     "./speed-dial": "./src/speed-dial.tsx",
     "./sortable-table": "./src/sortable-table.tsx",
     "./masked-field": "./src/masked-field.tsx",
-    "./hint": "./src/hint.tsx"
+    "./hint": "./src/hint.tsx",
+    "./timeline": "./src/timeline.tsx"
   },
   "bin": {
     "base-native": "src/add-component.mjs"

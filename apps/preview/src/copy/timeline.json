@@ -1,0 +1,40 @@
+{
+  "title": "Timeline",
+  "description": "A vertical line of events. A filled point is done, a ring marks the current event, and an open point is still ahead.",
+  "shipment": "Shipment",
+  "shipmentApi": "status=\"done | current | upcoming\"",
+  "casesTitle": "Events",
+  "casesNote": "Four events cover done, current, and upcoming. The line under a done point is filled.",
+  "placedTitle": "Order placed",
+  "placedDetail": "The shop has the order.",
+  "placedWhen": "Done, Mon",
+  "packedTitle": "Packed",
+  "packedDetail": "It left the packing desk.",
+  "packedWhen": "Done, Tue",
+  "shippedTitle": "On the way",
+  "shippedDetail": "The carrier has it now.",
+  "shippedWhen": "Now, today",
+  "arrivedTitle": "Arrived",
+  "arrivedDetail": "It reaches the door next.",
+  "arrivedWhen": "Later, Fri",
+  "installCommand": "npx base-native add timeline",
+  "manualImport": "import { Timeline } from 'base-native/timeline'",
+  "codeSample": "import { Timeline } from 'base-native/timeline'\n\nexport function TimelineSample() {\n  return (\n    <Timeline\n      moments={[\n        {\n          id: 'placed',\n          title: 'Order placed',\n          detail: 'The shop has the order.',\n          whenLabel: 'Done, Mon',\n          status: 'done',\n        },\n      ]}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "moments",
+      "kind": "readonly TimelineMoment[]",
+      "notes": "Each event has a title, a detail, a when label, and a status of done, current, or upcoming."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    }
+  ]
+}
