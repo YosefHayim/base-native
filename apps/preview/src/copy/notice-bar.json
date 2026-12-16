@@ -1,0 +1,60 @@
+{
+  "title": "Notice bar",
+  "description": "An in-page notice. Neutral, info, success, warning, and danger change the colors. It can close. A long message scrolls.",
+  "tonesTitle": "Tones",
+  "tonesNote": "Each tone has its own colors. Warning can close. A long message scrolls across the bar.",
+  "neutral": "Neutral",
+  "neutralMessage": "The lobby closes at 6.",
+  "guide": "Info",
+  "guideMessage": "Your desk is ready.",
+  "success": "Success",
+  "successMessage": "The file was saved.",
+  "warning": "Warning",
+  "warningMessage": "Your trial ends Friday.",
+  "danger": "Danger",
+  "dangerMessage": "Payment did not go through.",
+  "scrolling": "Scrolling",
+  "scrollingMessage": "The lobby, the gym, and the roof close tonight from 10 pm until 2 am. Use the side door on Pine Street, and bring a key card because the front desk is offline until morning. This notice stays on the page and keeps moving so the rest of the message can be read without opening another screen.",
+  "closeLabel": "Close",
+  "neutralApi": "tone=\"neutral\"",
+  "guideApi": "tone=\"info\"",
+  "successApi": "tone=\"success\"",
+  "warningApi": "tone=\"warning\"\ncloseLabel=\"Close\"",
+  "dangerApi": "tone=\"danger\"",
+  "scrollingApi": "message",
+  "installCommand": "npx base-native add notice-bar",
+  "manualImport": "import { NoticeBar } from 'base-native/notice-bar'",
+  "codeSample": "import { NoticeBar } from 'base-native/notice-bar'\n\nexport function NoticeBarSample() {\n  return <NoticeBar message=\"The lobby closes at 6.\" />\n}",
+  "api": [
+    {
+      "name": "message",
+      "kind": "string",
+      "notes": "The notice the bar shows."
+    },
+    {
+      "name": "tone",
+      "kind": "neutral | info | success | warning | danger",
+      "notes": "Default neutral."
+    },
+    {
+      "name": "closeLabel",
+      "kind": "string | null",
+      "notes": "Default null. When set, a close button hides the bar."
+    },
+    {
+      "name": "onCloseNotice",
+      "kind": "(() => void) | null",
+      "notes": "Default null. Called after the bar hides."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    }
+  ]
+}
