@@ -1,0 +1,276 @@
+import { type ReactNode, useEffect, useRef } from 'react'
+import { Modal, Pressable, StyleSheet, Text, View } from 'react-native'
+
+import { Entrance, type EntrancePreset } from './entrance'
+import { theme } from './theme'
+import { useControlledOpen } from './use-controlled-open'
+
+export type HintPressPlace = 'page' | 'control' | 'callout'
+
+type PageTapName = 'pointerdown'
+
+interface HintProps {
+  children: ReactNode
+  message: string
+  open?: boolean
+  defaultOpen?: boolean
+  onOpenChange?: (nextOpen: boolean) => void
+  entrance?: EntrancePreset
+}
+
+interface HintCalloutProps {
+  entrance: EntrancePreset
+  isHidden: boolean
+  message: string
+  onCalloutTap: () => void
+}
+
+interface HintPageCatcherProps {
+  isOpen: boolean
+  onPageTap: () => void
+}
+
+interface PageTarget {
+  addEventListener: (name: PageTapName, listener: () => void) => void
+  removeEventListener: (name: PageTapName, listener: () => void) => void
+}
+
+export function isHintClosedByTap(place: HintPressPlace): boolean {
+  switch (place) {
+    case 'page':
+      return true
+
+    case 'control':
+      return false
+
+    case 'callout':
+      return false
+  }
+}
+
+export function Hint({
+  children,
+  message,
+  open,
+  defaultOpen = false,
+  onOpenChange,
+  entrance = 'rise',
+}: HintProps) {
+  const { isOpen, changeOpen } = useControlledOpen(
+    open,
+    defaultOpen,
+    onOpenChange,
+  )
+  const changeOpenRef = useRef(changeOpen)
+  const tapPlaceRef = useRef<HintPressPlace>('page')
+
+  useEffect(function rememberChangeOpen() {
+    changeOpenRef.current = changeOpen
+  })
+
+  useEffect(
+    function listenForPageTap() {
+      const isClosed = isOpen == false
+
+      if (isClosed) {
+        return
+      }
+
+      const pageTarget = findPageTarget()
+      const isPageMissing = pageTarget == null
+
+      if (isPageMissing) {
+        return
+      }
+
+      // The control marks its tap before the page hears it.
+      function closeWhenPageTapped() {
+        const place = tapPlaceRef.current
+
+        tapPlaceRef.current = 'page'
+
+        const isClosedByTap = isHintClosedByTap(place)
+
+        if (isClosedByTap == false) {
+          return
+        }
+
+        changeOpenRef.current(false)
+      }
+
+      pageTarget.addEventListener('pointerdown', closeWhenPageTapped)
+
+      return function stopListening() {
+        pageTarget.removeEventListener('pointerdown', closeWhenPageTapped)
+      }
+    },
+    [isOpen],
+  )
+
+  function handleControlTap() {
+    tapPlaceRef.current = 'control'
+  }
+
+  function handleCalloutTap() {
+    tapPlaceRef.current = 'callout'
+  }
+
+  function handlePageTap() {
+    const isClosedByTap = isHintClosedByTap('page')
+
+    if (isClosedByTap == false) {
+      return
+    }
+
+    changeOpen(false)
+  }
+
+  const isHidden = isOpen == false
+
+  return (
+    <View style={looks.anchor}>
+      <HintCallout
+        entrance={entrance}
+        isHidden={isHidden}
+        message={message}
+        onCalloutTap={handleCalloutTap}
+      />
+
+      <View onPointerDownCapture={handleControlTap}>{children}</View>
+
+      <HintPageCatcher isOpen={isOpen} onPageTap={handlePageTap} />
+    </View>
+  )
+}
+
+function HintCallout({
+  entrance,
+  isHidden,
+  message,
+  onCalloutTap,
+}: HintCalloutProps) {
+  if (isHidden) {
+    return null
+  }
+
+  return (
+    <Entrance preset={entrance}>
+      <View onPointerDownCapture={onCalloutTap} style={looks.callout}>
+        <Text style={looks.messageWords}>{message}</Text>
+        <View style={looks.tail} />
+      </View>
+    </Entrance>
+  )
+}
+
+function HintPageCatcher({ isOpen, onPageTap }: HintPageCatcherProps) {
+  const isClosed = isOpen == false
+
+  if (isClosed) {
+    return null
+  }
+
+  return (
+    <Modal animationType="none" onRequestClose={onPageTap} transparent visible>
+      <Pressable onPress={onPageTap} style={looks.pageCatcher} />
+    </Modal>
+  )
+}
+
+const TAIL_SIDE = 8
+const tailOutset = TAIL_SIDE / 2
+const tailTurn = '45deg'
+const HINT_CALLOUT_MAX_WIDTH = 240
+const MESSAGE_LINE_HEIGHT = 20
+
+const looks = StyleSheet.create({
+  anchor: {
+    alignItems: 'flex-start',
+    alignSelf: 'flex-start',
+  },
+  callout: {
+    alignSelf: 'flex-start',
+    backgroundColor: theme.foreground,
+    borderRadius: theme.radiusMedium,
+    marginBottom: theme.buttonPaddingSmall,
+    maxWidth: HINT_CALLOUT_MAX_WIDTH,
+    paddingHorizontal: theme.buttonPaddingSmall,
+    paddingVertical: theme.actionGap,
+  },
+  messageWords: {
+    color: theme.background,
+    fontSize: theme.labelSize,
+    fontWeight: '500',
+    lineHeight: MESSAGE_LINE_HEIGHT,
+  },
+  tail: {
+    backgroundColor: theme.foreground,
+    bottom: -tailOutset,
+    height: TAIL_SIDE,
+    left: '50%',
+    marginLeft: -tailOutset,
+    position: 'absolute',
+    transform: [{ rotate: tailTurn }],
+    width: TAIL_SIDE,
+  },
+  pageCatcher: {
+    ...StyleSheet.absoluteFill,
+    backgroundColor: theme.transparent,
+    flex: 1,
+  },
+})
+
+function pickMember(host: object, memberName: string): unknown {
+  const member: unknown = Reflect.get(host, memberName)
+
+  return member
+}
+
+function isObjectHost(host: unknown): host is object {
+  if (host == null) {
+    return false
+  }
+
+  const isObject = typeof host == 'object'
+
+  if (isObject == false) {
+    return false
+  }
+
+  return true
+}
+
+function isPageTarget(host: object): host is PageTarget {
+  const addListener = pickMember(host, 'addEventListener')
+  const removeListener = pickMember(host, 'removeEventListener')
+  const canAdd = typeof addListener == 'function'
+  const canRemove = typeof removeListener == 'function'
+
+  if (canAdd == false) {
+    return false
+  }
+
+  if (canRemove == false) {
+    return false
+  }
+
+  return true
+}
+
+function findPageTarget(): PageTarget | null {
+  const host: object = globalThis
+  const documentHost = pickMember(host, 'document')
+  const isDocumentObject = isObjectHost(documentHost)
+
+  if (isDocumentObject == false) {
+    return null
+  }
+
+  const isTarget = isPageTarget(documentHost)
+
+  if (isTarget == false) {
+    return null
+  }
+
+  return documentHost
+}

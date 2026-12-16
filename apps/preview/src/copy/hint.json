@@ -1,0 +1,47 @@
+{
+  "title": "Hint",
+  "description": "A callout anchored to a control. It closes when the page is tapped.",
+  "button": "Save",
+  "message": "Save this before you leave.",
+  "shownTitle": "Callout",
+  "shownNote": "The callout sits above the button until the page is tapped. This is not a hover tip.",
+  "shownName": "Above the button",
+  "shownApi": "open={true}",
+  "hiddenName": "Hidden",
+  "hiddenApi": "open={false}",
+  "installCommand": "npx base-native add hint",
+  "manualImport": "import { Hint } from 'base-native/hint'",
+  "codeSample": "import { Button } from 'base-native/button'\nimport { Hint } from 'base-native/hint'\n\nexport function HintSample() {\n  return (\n    <Hint message=\"Save this before you leave.\">\n      <Button label=\"Save\" />\n    </Hint>\n  )\n}",
+  "api": [
+    {
+      "name": "message",
+      "kind": "string",
+      "notes": "Words in the callout."
+    },
+    {
+      "name": "open",
+      "kind": "boolean",
+      "notes": "Optional. Shows or hides the callout."
+    },
+    {
+      "name": "defaultOpen",
+      "kind": "boolean",
+      "notes": "Default false."
+    },
+    {
+      "name": "onOpenChange",
+      "kind": "(open: boolean) => void",
+      "notes": "Called when a page tap closes it."
+    },
+    {
+      "name": "children",
+      "kind": "ReactNode",
+      "notes": "The control the callout points at."
+    },
+    {
+      "name": "entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    }
+  ]
+}
