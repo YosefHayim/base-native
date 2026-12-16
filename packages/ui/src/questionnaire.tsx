@@ -137,8 +137,7 @@ type QuestionnaireWriting = Pick<
 >
 
 type ActionWordsLook =
-  | (typeof looks)['outlineWords']
-  | (typeof looks)['primaryWords']
+  (typeof looks)['outlineWords'] | (typeof looks)['primaryWords']
 
 function wrapStep(nextIndex: number, node: ReactNode): StampPass {
   const stepIndex = nextIndex

@@ -20,10 +20,7 @@ export interface ProgressStep {
 }
 
 export type ProgressStepsLayout =
-  | 'horizontal'
-  | 'horizontalIcons'
-  | 'vertical'
-  | 'verticalMinimal'
+  'horizontal' | 'horizontalIcons' | 'vertical' | 'verticalMinimal'
 
 type ProgressStepStatus = 'complete' | 'current' | 'upcoming'
 
@@ -95,8 +92,7 @@ type MarkerLook =
   | typeof looks.markerUpcoming
 
 type MarkerTextLook =
-  | typeof looks.markerTextFilled
-  | typeof looks.markerTextUpcoming
+  typeof looks.markerTextFilled | typeof looks.markerTextUpcoming
 
 type TitleLook =
   | typeof looks.titleCurrent
@@ -104,8 +100,7 @@ type TitleLook =
   | typeof looks.titleUpcoming
 
 type ConnectorLook =
-  | typeof looks.connectorComplete
-  | typeof looks.connectorWaiting
+  typeof looks.connectorComplete | typeof looks.connectorWaiting
 
 type StepFrameLook =
   | typeof looks.horizontalStep

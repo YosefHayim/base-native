@@ -20,12 +20,7 @@ const triggerBorderWidth = 1
 type AlertDialogContentSize = 'default' | 'sm'
 type AlertDialogLayout = 'stacked' | 'horizontal'
 type AlertDialogActionVariant =
-  | 'default'
-  | 'destructive'
-  | 'outline'
-  | 'secondary'
-  | 'ghost'
-  | 'link'
+  'default' | 'destructive' | 'outline' | 'secondary' | 'ghost' | 'link'
 
 interface AlertDialogPreviewProps {
   defaultOpen?: boolean

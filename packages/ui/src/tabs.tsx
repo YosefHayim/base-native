@@ -23,13 +23,7 @@ import { theme } from './theme'
 
 type TabsOrientation = 'horizontal' | 'vertical'
 type TabsListVariant =
-  | 'default'
-  | 'line'
-  | 'brand'
-  | 'gray'
-  | 'border'
-  | 'minimal'
-  | 'underline'
+  'default' | 'line' | 'brand' | 'gray' | 'border' | 'minimal' | 'underline'
 
 interface TriggerFrame {
   x: number

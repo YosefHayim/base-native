@@ -29,8 +29,7 @@ interface MessageAlignShare {
 type MessageDirection = (typeof looks)['rowStart'] | (typeof looks)['rowEnd']
 
 type MessageFooterAlign =
-  | (typeof looks)['footerStart']
-  | (typeof looks)['footerEnd']
+  (typeof looks)['footerStart'] | (typeof looks)['footerEnd']
 
 interface MessagePlacement {
   direction: MessageDirection

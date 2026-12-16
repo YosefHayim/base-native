@@ -41,8 +41,7 @@ interface NativeSelectShare {
 }
 
 type NativeSelectSizeLook =
-  | (typeof looks)['sizeSmall']
-  | (typeof looks)['sizeDefault']
+  (typeof looks)['sizeSmall'] | (typeof looks)['sizeDefault']
 
 interface PlainWordsProps {
   children: ReactNode

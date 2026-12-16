@@ -13,8 +13,7 @@ import { ChevronRightMark } from './marks'
 import { theme } from './theme'
 
 type BranchLook =
-  | (typeof looks)['simpleBranch']
-  | (typeof looks)['mediumBranch']
+  (typeof looks)['simpleBranch'] | (typeof looks)['mediumBranch']
 
 export interface TreeBranch {
   children: readonly TreeBranch[]

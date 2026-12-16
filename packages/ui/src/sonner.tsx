@@ -28,13 +28,7 @@ export type ToastPosition =
   | 'bottom-right'
 
 type ToastKind =
-  | 'plain'
-  | 'success'
-  | 'info'
-  | 'warning'
-  | 'error'
-  | 'loading'
-  | 'destructive'
+  'plain' | 'success' | 'info' | 'warning' | 'error' | 'loading' | 'destructive'
 
 interface ToastNote {
   description?: string

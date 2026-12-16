@@ -11,12 +11,7 @@ import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
 export type FieldKind =
-  | 'text'
-  | 'email'
-  | 'password'
-  | 'number'
-  | 'telephone'
-  | 'url'
+  'text' | 'email' | 'password' | 'number' | 'telephone' | 'url'
 
 interface TextFieldProps {
   label: string

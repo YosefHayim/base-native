@@ -63,8 +63,7 @@ interface RowLook {
 }
 
 type MenuWordsLook =
-  | (typeof looks)['words']
-  | (typeof looks)['wordsDestructive']
+  (typeof looks)['words'] | (typeof looks)['wordsDestructive']
 
 interface MenuWordProps {
   tone: MenuVariant

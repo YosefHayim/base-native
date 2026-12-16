@@ -32,11 +32,7 @@ type SidebarVariant = 'sidebar' | 'floating' | 'inset'
 type SidebarCollapsible = 'offcanvas' | 'icon' | 'none'
 
 type SidebarLayout =
-  | 'simple'
-  | 'dualTier'
-  | 'slim'
-  | 'sectionDividers'
-  | 'sectionSubheadings'
+  'simple' | 'dualTier' | 'slim' | 'sectionDividers' | 'sectionSubheadings'
 
 type SidebarShell = 'column' | 'railBesideColumn' | 'railOnly'
 
@@ -69,18 +65,15 @@ type SidebarWidthLook =
   | (typeof looks)['widthIcon']
 
 type SidebarVariantLook =
-  | (typeof looks)['variantSidebar']
-  | (typeof looks)['variantFramed']
+  (typeof looks)['variantSidebar'] | (typeof looks)['variantFramed']
 
 type SidebarSideLook = (typeof looks)['sideLeft'] | (typeof looks)['sideRight']
 
 type SidebarPhoneSideLook =
-  | (typeof looks)['phoneSideLeft']
-  | (typeof looks)['phoneSideRight']
+  (typeof looks)['phoneSideLeft'] | (typeof looks)['phoneSideRight']
 
 type MenuButtonVariantLook =
-  | (typeof looks)['menuButtonDefault']
-  | (typeof looks)['menuButtonOutline']
+  (typeof looks)['menuButtonDefault'] | (typeof looks)['menuButtonOutline']
 
 type MenuButtonSizeLook =
   | (typeof looks)['menuButtonSizeDefault']
@@ -88,16 +81,13 @@ type MenuButtonSizeLook =
   | (typeof looks)['menuButtonSizeLarge']
 
 type SubButtonSizeLook =
-  | (typeof looks)['subButtonMedium']
-  | (typeof looks)['subButtonSmall']
+  (typeof looks)['subButtonMedium'] | (typeof looks)['subButtonSmall']
 
 type SubButtonLabelLook =
-  | (typeof looks)['subLabelMedium']
-  | (typeof looks)['subLabelSmall']
+  (typeof looks)['subLabelMedium'] | (typeof looks)['subLabelSmall']
 
 type MenuActionPlace =
-  | (typeof looks)['menuActionInRow']
-  | (typeof looks)['menuActionEdge']
+  (typeof looks)['menuActionInRow'] | (typeof looks)['menuActionEdge']
 
 interface SidebarPlainTextProps {
   children: ReactNode

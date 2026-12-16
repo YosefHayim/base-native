@@ -47,12 +47,10 @@ interface BubbleLook {
 type BubbleAlignLook = (typeof looks)['alignStart'] | (typeof looks)['alignEnd']
 
 type BubbleSideLook =
-  | (typeof looks)['reactionsTop']
-  | (typeof looks)['reactionsBottom']
+  (typeof looks)['reactionsTop'] | (typeof looks)['reactionsBottom']
 
 type BubbleReactionsAlignLook =
-  | (typeof looks)['reactionsStart']
-  | (typeof looks)['reactionsEnd']
+  (typeof looks)['reactionsStart'] | (typeof looks)['reactionsEnd']
 
 interface BubbleTextProps {
   children: ReactNode

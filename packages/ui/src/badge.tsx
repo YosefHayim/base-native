@@ -5,12 +5,7 @@ import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
 export type BadgeVariant =
-  | 'default'
-  | 'secondary'
-  | 'destructive'
-  | 'outline'
-  | 'ghost'
-  | 'link'
+  'default' | 'secondary' | 'destructive' | 'outline' | 'ghost' | 'link'
 
 interface BadgeColors {
   backgroundColor: string

@@ -32,16 +32,13 @@ type AttachmentBorderLook =
   | (typeof looks)['borderError']
 
 type AttachmentDirectionLook =
-  | (typeof looks)['directionRow']
-  | (typeof looks)['directionColumn']
+  (typeof looks)['directionRow'] | (typeof looks)['directionColumn']
 
 type AttachmentTextSize =
-  | (typeof looks)['textDefault']
-  | (typeof looks)['textCompact']
+  (typeof looks)['textDefault'] | (typeof looks)['textCompact']
 
 type DescriptionColor =
-  | (typeof looks)['descriptionQuiet']
-  | (typeof looks)['descriptionError']
+  (typeof looks)['descriptionQuiet'] | (typeof looks)['descriptionError']
 
 interface AttachmentShare {
   phase: AttachmentPhase

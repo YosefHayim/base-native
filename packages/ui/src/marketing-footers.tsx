@@ -26,13 +26,7 @@ export type MarketingFooterShape =
   | 'compactCenter'
   | 'compactStack'
 export type MarketingFooterFeature =
-  | 'none'
-  | 'newsletter'
-  | 'social'
-  | 'status'
-  | 'language'
-  | 'quote'
-  | 'contact'
+  'none' | 'newsletter' | 'social' | 'status' | 'language' | 'quote' | 'contact'
 export type MarketingFooterVariant =
   | `large-${LargeFooterNumber}`
   | `small-${SmallFooterNumber}`
