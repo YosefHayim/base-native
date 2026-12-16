@@ -1,0 +1,86 @@
+{
+  "title": "Image viewer",
+  "description": "A full-screen picture with zoom, close, and previous or next.",
+  "labels": {
+    "close": "Close",
+    "earlier": "Previous",
+    "later": "Next",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "joinWord": "of",
+    "zoomMark": "×"
+  },
+  "pictures": [
+    {
+      "address": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=60",
+      "label": "Shore"
+    },
+    {
+      "address": "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1200&q=60",
+      "label": "Meadow"
+    },
+    {
+      "address": "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1200&q=60",
+      "label": "Forest"
+    }
+  ],
+  "boardTitle": "Pictures",
+  "boardNote": "Press a picture to open it. Below, the viewer is open on the second picture. Close returns to the page.",
+  "boardName": "Second picture",
+  "boardApi": "stage=\"frame\"\nplace={1}",
+  "installCommand": "npx base-native add image-viewer",
+  "manualImport": "import { ImageViewer } from 'base-native/image-viewer'",
+  "codeSample": "import { ImageViewer } from 'base-native/image-viewer'\n\nexport function ImageViewerSample() {\n  return (\n    <ImageViewer\n      defaultOpen\n      labels={{\n        close: 'Close',\n        earlier: 'Previous',\n        later: 'Next',\n        zoomIn: 'Zoom in',\n        zoomOut: 'Zoom out',\n        joinWord: 'of',\n        zoomMark: '×'\n      }}\n      pictures={[\n        { address: 'https://example.com/shore.jpg', label: 'Shore' },\n        { address: 'https://example.com/meadow.jpg', label: 'Meadow' }\n      ]}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "pictures",
+      "kind": "readonly ViewerPicture[]",
+      "notes": "Required. Each picture has an address and a label."
+    },
+    {
+      "name": "labels",
+      "kind": "ImageViewerLabels",
+      "notes": "Required. Words for close, previous, next, and zoom."
+    },
+    {
+      "name": "isOpen",
+      "kind": "boolean",
+      "notes": "Optional. When set, the parent owns whether it is open."
+    },
+    {
+      "name": "defaultOpen",
+      "kind": "boolean",
+      "notes": "Default false."
+    },
+    {
+      "name": "onOpenChange",
+      "kind": "(isOpen: boolean) => void",
+      "notes": "Called when it opens or closes."
+    },
+    {
+      "name": "place",
+      "kind": "number",
+      "notes": "Optional. The picture that is showing, starting at 0."
+    },
+    {
+      "name": "defaultPlace",
+      "kind": "number",
+      "notes": "Default 0."
+    },
+    {
+      "name": "onPlaceChange",
+      "kind": "(place: number) => void",
+      "notes": "Called when the picture changes."
+    },
+    {
+      "name": "stage",
+      "kind": "screen | frame",
+      "notes": "Default screen. frame draws inside the page."
+    },
+    {
+      "name": "entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    }
+  ]
+}
