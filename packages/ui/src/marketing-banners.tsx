@@ -9,11 +9,7 @@ export type MarketingBannerWidth = 'standard' | 'fullWidth'
 export type MarketingBannerTheme = 'default' | 'brand'
 
 export type MarketingBannerContent =
-  | 'textField'
-  | 'singleAction'
-  | 'dualAction'
-  | 'slim'
-  | 'countdown'
+  'textField' | 'singleAction' | 'dualAction' | 'slim' | 'countdown'
 
 export interface BannerCountdownPart {
   id: string

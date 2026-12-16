@@ -7,10 +7,7 @@ import { ChevronDownMark } from './marks'
 import { theme } from './theme'
 
 type GroupMenuDesign =
-  | 'dropdownWide'
-  | 'twoColumn'
-  | 'threeColumn'
-  | 'fourColumn'
+  'dropdownWide' | 'twoColumn' | 'threeColumn' | 'fourColumn'
 
 type FooterMenuDesign =
   | 'dropdownFooter'

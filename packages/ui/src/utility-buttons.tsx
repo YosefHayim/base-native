@@ -12,12 +12,7 @@ import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
 export type UtilityAction =
-  | 'copy'
-  | 'edit'
-  | 'expand'
-  | 'more'
-  | 'settings'
-  | 'dismiss'
+  'copy' | 'edit' | 'expand' | 'more' | 'settings' | 'dismiss'
 
 export type UtilityVariant = 'secondary' | 'tertiary'
 export type UtilitySize = 'extraSmall' | 'small' | 'medium' | 'large'

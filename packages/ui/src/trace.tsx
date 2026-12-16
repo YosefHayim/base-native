@@ -82,8 +82,7 @@ interface TraceCollapsibleUncontrolled extends TraceCollapsibleShared {
 }
 
 type TraceCollapsibleProps =
-  | TraceCollapsibleControlled
-  | TraceCollapsibleUncontrolled
+  TraceCollapsibleControlled | TraceCollapsibleUncontrolled
 
 interface TraceCollapsibleTriggerProps {
   children: ReactNode

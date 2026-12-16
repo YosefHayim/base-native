@@ -23,12 +23,7 @@ import { CloseMark, InfoMark, WarningMark } from './marks'
 import { theme } from './theme'
 
 export type ToastVariant =
-  | 'default'
-  | 'gray'
-  | 'brand'
-  | 'destructive'
-  | 'warning'
-  | 'success'
+  'default' | 'gray' | 'brand' | 'destructive' | 'warning' | 'success'
 
 interface ToastCall {
   title: string

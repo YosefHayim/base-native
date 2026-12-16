@@ -25,27 +25,15 @@ import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
 type InputGroupAddonAlign =
-  | 'inline-start'
-  | 'inline-end'
-  | 'block-start'
-  | 'block-end'
+  'inline-start' | 'inline-end' | 'block-start' | 'block-end'
 
 type InputGroupButtonVariant =
-  | 'default'
-  | 'destructive'
-  | 'outline'
-  | 'secondary'
-  | 'ghost'
-  | 'link'
+  'default' | 'destructive' | 'outline' | 'secondary' | 'ghost' | 'link'
 
 type InputGroupButtonSize = 'xs' | 'sm' | 'icon-xs' | 'icon-sm'
 
 type InputGroupPlace =
-  | 'block-start'
-  | 'inline-start'
-  | 'field'
-  | 'inline-end'
-  | 'block-end'
+  'block-start' | 'inline-start' | 'field' | 'inline-end' | 'block-end'
 
 interface InputGroupShare {
   askFieldFocus: () => void

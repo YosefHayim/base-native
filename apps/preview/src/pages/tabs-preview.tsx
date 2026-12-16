@@ -14,13 +14,7 @@ interface TabCopy {
 }
 
 type TabsSampleVariant =
-  | 'default'
-  | 'line'
-  | 'brand'
-  | 'gray'
-  | 'border'
-  | 'minimal'
-  | 'underline'
+  'default' | 'line' | 'brand' | 'gray' | 'border' | 'minimal' | 'underline'
 
 type TabsSampleOrientation = 'horizontal' | 'vertical'
 

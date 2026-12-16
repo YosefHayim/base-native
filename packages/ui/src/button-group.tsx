@@ -34,12 +34,10 @@ interface ButtonGroupSeparatorProps {
 }
 
 type ButtonGroupDirection =
-  | (typeof looks)['groupHorizontal']
-  | (typeof looks)['groupVertical']
+  (typeof looks)['groupHorizontal'] | (typeof looks)['groupVertical']
 
 type ButtonGroupSeparatorAxis =
-  | (typeof looks)['separatorVertical']
-  | (typeof looks)['separatorHorizontal']
+  (typeof looks)['separatorVertical'] | (typeof looks)['separatorHorizontal']
 
 function ButtonGroupTextChild({ children }: ButtonGroupTextChildProps) {
   const isStringChild = typeof children == 'string'

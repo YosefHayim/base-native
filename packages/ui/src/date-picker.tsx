@@ -32,12 +32,7 @@ interface DatePickerLabels {
 }
 
 type DatePickerLayout =
-  | 'single'
-  | 'dateTime'
-  | 'rangePresets'
-  | 'calendar'
-  | 'calendarCard'
-  | 'range'
+  'single' | 'dateTime' | 'rangePresets' | 'calendar' | 'calendarCard' | 'range'
 
 interface DatePreset {
   dayCount: number

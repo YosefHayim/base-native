@@ -64,8 +64,7 @@ interface ContentPlace {
 }
 
 type MenuWordsLook =
-  | (typeof looks)['words']
-  | (typeof looks)['wordsDestructive']
+  (typeof looks)['words'] | (typeof looks)['wordsDestructive']
 
 interface MenuWordsProps {
   children: ReactNode

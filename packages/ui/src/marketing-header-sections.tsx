@@ -15,11 +15,7 @@ import { theme } from './theme'
 
 export type MarketingHeaderAlignment = 'center' | 'left' | 'spaceBetween'
 export type MarketingHeaderContent =
-  | 'none'
-  | 'buttons'
-  | 'tabs'
-  | 'search'
-  | 'email'
+  'none' | 'buttons' | 'tabs' | 'search' | 'email'
 export type MarketingHeaderTone = 'default' | 'brand'
 export type MarketingHeaderJustify = 'center' | 'flex-start' | 'space-between'
 

@@ -17,12 +17,7 @@ import { useControlledOpen } from './use-controlled-open'
 type AlertDialogContentSize = 'default' | 'sm'
 type AlertDialogContentLayout = 'stacked' | 'horizontal'
 type AlertDialogChoiceVariant =
-  | 'default'
-  | 'destructive'
-  | 'outline'
-  | 'secondary'
-  | 'ghost'
-  | 'link'
+  'default' | 'destructive' | 'outline' | 'secondary' | 'ghost' | 'link'
 type AlertDialogChoiceSize = 'default' | 'sm' | 'lg'
 
 interface AlertDialogOpen {

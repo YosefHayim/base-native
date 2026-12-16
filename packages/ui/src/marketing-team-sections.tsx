@@ -72,12 +72,7 @@ interface MarketingTeamSectionsProps {
 type TeamTone = 'default' | 'glass'
 
 type TeamPictureShape =
-  | 'round'
-  | 'square'
-  | 'portrait'
-  | 'wide'
-  | 'hero'
-  | 'fill'
+  'round' | 'square' | 'portrait' | 'wide' | 'hero' | 'fill'
 
 interface TeamPictureProps {
   imageAddress: string | null

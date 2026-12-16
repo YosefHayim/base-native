@@ -4,12 +4,7 @@ import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
 export type ButtonVariant =
-  | 'primary'
-  | 'destructive'
-  | 'outline'
-  | 'secondary'
-  | 'ghost'
-  | 'link'
+  'primary' | 'destructive' | 'outline' | 'secondary' | 'ghost' | 'link'
 
 export type ButtonSize =
   | 'medium'
