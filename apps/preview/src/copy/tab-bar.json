@@ -1,0 +1,47 @@
+{
+  "title": "Tab bar",
+  "description": "Navigation tabs at the bottom of the page. One tab is active. A tab may show a count or a dot.",
+  "homeLabel": "Home",
+  "searchLabel": "Search",
+  "alertsLabel": "Alerts",
+  "moreLabel": "More",
+  "homeName": "home",
+  "searchName": "search",
+  "alertsName": "alerts",
+  "moreName": "more",
+  "alertCount": "3",
+  "boardTitle": "Bottom tabs",
+  "boardNote": "Home is active. Alerts shows a count. More shows a dot.",
+  "boardName": "Four tabs",
+  "boardApi": "activeName\ncount\nhasDot",
+  "installCommand": "npx base-native add tab-bar",
+  "manualImport": "import { TabBar } from 'base-native/tab-bar'",
+  "codeSample": "import { TabBar } from 'base-native/tab-bar'\n\nexport function TabBarSample() {\n  return (\n    <TabBar\n      activeName=\"home\"\n      tabs={[\n        { name: 'home', label: 'Home', icon: 'menu', count: null, hasDot: false },\n        { name: 'search', label: 'Search', icon: 'search', count: null, hasDot: false },\n        { name: 'alerts', label: 'Alerts', icon: 'warning', count: 3, hasDot: false },\n        { name: 'more', label: 'More', icon: 'ellipsis', count: null, hasDot: true },\n      ]}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "tabs",
+      "kind": "TabBarTab[]",
+      "notes": "Each tab has a name, a label, an icon, a count, and a dot flag."
+    },
+    {
+      "name": "activeName",
+      "kind": "string",
+      "notes": "The active tab. Omit it to keep the choice inside the bar."
+    },
+    {
+      "name": "defaultActiveName",
+      "kind": "string",
+      "notes": "Starting tab when activeName is omitted. Otherwise the first tab."
+    },
+    {
+      "name": "onActiveNameChange",
+      "kind": "(nextName: string) => void",
+      "notes": "Called when a different tab is pressed."
+    },
+    {
+      "name": "entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    }
+  ]
+}
