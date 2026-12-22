@@ -25,6 +25,7 @@
     "dev": "pnpm --filter preview dev",
     "lint": "biome check . --error-on-warnings",
     "lint:eslint": "eslint .",
+    "prepare": "husky",
     "storybook": "pnpm --filter preview storybook",
     "test": "pnpm -r --if-present test",
     "test:storybook": "pnpm --filter preview test:storybook",
@@ -36,6 +37,7 @@
     "eslint-config-expo": "58.0.4",
     "eslint-plugin-react-native": "5.0.0",
     "globals": "17.15.0",
+    "husky": "9.1.7",
     "typescript": "6.0.3"
   },
   "engines": {
