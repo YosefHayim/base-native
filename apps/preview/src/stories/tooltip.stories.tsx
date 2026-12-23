@@ -7,7 +7,7 @@ import {
   TooltipTrigger,
 } from 'base-native/tooltip'
 import { StyleSheet, Text } from 'react-native'
-import { expect, screen } from 'storybook/test'
+import { expect, screen, waitFor } from 'storybook/test'
 
 import copy from '@/copy/tooltip.json'
 
@@ -66,7 +66,9 @@ async function showTheTip({ canvas, userEvent }: PlayStep) {
 
   await userEvent.click(trigger)
 
-  await expect(screen.getByText(copy.tip)).toBeVisible()
+  await waitFor(async function showTheFadedInTip() {
+    await expect(screen.getByText(copy.tip)).toBeVisible()
+  })
 }
 
 export const Closed: Story = {
