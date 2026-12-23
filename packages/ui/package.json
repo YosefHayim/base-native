@@ -183,14 +183,14 @@
     "react-native-svg": "15.16.2"
   },
   "devDependencies": {
-    "@types/react": "19.3.3",
+    "@types/react": "19.3.4",
     "react": "19.3.1",
-    "react-native": "0.89.0",
+    "react-native": "0.89.1",
     "typescript": "6.0.3",
     "vitest": "5.1.2"
   },
   "peerDependencies": {
     "react": "19.3.1",
-    "react-native": "0.89.0"
+    "react-native": "0.89.1"
   }
 }
