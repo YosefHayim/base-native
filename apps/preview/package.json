@@ -35,7 +35,7 @@
   "dependencies": {
     "base-native": "workspace:*",
     "expo": "59.0.5",
-    "expo-constants": "58.0.16",
+    "expo-constants": "59.0.1",
     "expo-linking": "59.0.1",
     "expo-router": "59.0.5",
     "react": "19.3.1",
