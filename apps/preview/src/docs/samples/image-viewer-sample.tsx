@@ -3,6 +3,7 @@ import { StyleSheet, View } from 'react-native'
 
 import copy from '@/copy/image-viewer.json'
 
+import { ThemeScope } from '../theme-scope'
 import { FittedSample } from './sample-frame'
 
 export function ImageViewerSample() {
@@ -12,13 +13,17 @@ export function ImageViewerSample() {
       sampleWidth={viewerSampleSide}
     >
       <View style={looks.viewer}>
-        <ImageViewer
-          entrance="none"
-          isOpen
-          labels={copy.labels}
-          pictures={copy.pictures}
-          stage="frame"
-        />
+        <ThemeScope themeMode="light">
+          <View style={looks.viewer}>
+            <ImageViewer
+              entrance="none"
+              isOpen
+              labels={copy.labels}
+              pictures={copy.pictures}
+              stage="frame"
+            />
+          </View>
+        </ThemeScope>
       </View>
     </FittedSample>
   )

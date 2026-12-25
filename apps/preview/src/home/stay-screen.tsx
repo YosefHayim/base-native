@@ -76,9 +76,7 @@ export function StayScreen({
           <Text numberOfLines={1} style={looks.name}>
             {copy.stayName}
           </Text>
-          <Text numberOfLines={1} style={looks.quiet}>
-            {copy.stayPlace}
-          </Text>
+          <Text style={looks.quiet}>{copy.stayPlace}</Text>
         </View>
 
         <FileMark fileName="badge.tsx" {...marking}>
@@ -116,8 +114,13 @@ export function StayScreen({
       </View>
 
       <View style={looks.line}>
-        <Text style={looks.quiet}>{writeNightCount(nightCount)}</Text>
-        <Text style={looks.price}>{`€${price}`}</Text>
+        {nightCount == 0 && (
+          <Text style={looks.quiet}>{copy.chooseCheckOut}</Text>
+        )}
+        {nightCount > 0 && (
+          <Text style={looks.quiet}>{writeNightCount(nightCount)}</Text>
+        )}
+        {nightCount > 0 && <Text style={looks.price}>{`€${price}`}</Text>}
       </View>
 
       <FileMark fileName="button.tsx" {...marking}>
@@ -167,9 +170,9 @@ function FileMark({
 const looks = StyleSheet.create({
   screen: {
     width: 316,
-    gap: 18,
+    gap: 14,
     padding: 32,
-    paddingTop: 36,
+    paddingVertical: 28,
     borderRadius: 40,
     borderCurve: 'continuous',
     borderWidth: 1,
@@ -202,6 +205,7 @@ const looks = StyleSheet.create({
     lineHeight: 19,
   },
   line: {
+    minHeight: 24,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',

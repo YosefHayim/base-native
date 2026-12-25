@@ -1,33 +1,44 @@
-import { AlertDialog, AlertDialogTrigger } from 'base-native/alert-dialog'
+import { Button } from 'base-native/button'
 import { theme } from 'base-native/theme'
-import { StyleSheet, Text } from 'react-native'
+import { StyleSheet, View } from 'react-native'
 
 import copy from '@/copy/alert-dialog.json'
 
+import { FittedSample } from './sample-frame'
+import { StillCard, StillNote, StillTitle } from './still-parts'
+
 export function AlertDialogSample() {
   return (
-    <AlertDialog entrance="none">
-      <AlertDialogTrigger style={looks.trigger}>
-        <Text style={looks.triggerLabel}>{copy.trigger}</Text>
-      </AlertDialogTrigger>
-    </AlertDialog>
+    <FittedSample sampleHeight={sampleHeight} sampleWidth={sampleWidth}>
+      <StillCard>
+        <StillTitle>{copy.dialogTitle}</StillTitle>
+        <StillNote>{copy.dialogDescription}</StillNote>
+        <View style={looks.actions}>
+          <Button
+            entrance="none"
+            label={copy.cancel}
+            size="small"
+            variant="outline"
+          />
+          <Button
+            entrance="none"
+            label={copy.action}
+            size="small"
+            variant="destructive"
+          />
+        </View>
+      </StillCard>
+    </FittedSample>
   )
 }
 
-const triggerBorderWidth = 1
+const sampleWidth = 280
+const sampleHeight = 184
 
 const looks = StyleSheet.create({
-  trigger: {
-    backgroundColor: theme.background,
-    borderColor: theme.border,
-    borderRadius: theme.radiusMedium,
-    borderWidth: triggerBorderWidth,
-    paddingHorizontal: theme.buttonPaddingSmall,
-    paddingVertical: theme.captionGap,
-  },
-  triggerLabel: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-    fontWeight: '500',
+  actions: {
+    flexDirection: 'row',
+    justifyContent: 'flex-end',
+    gap: theme.actionGap,
   },
 })

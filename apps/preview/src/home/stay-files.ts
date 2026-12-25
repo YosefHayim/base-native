@@ -101,10 +101,5 @@ function writeDay(day: Date | null): string {
     return 'null'
   }
 
-  const monthAndDay = day.toLocaleDateString('en-US', {
-    month: 'short',
-    day: 'numeric',
-  })
-
-  return `'${monthAndDay}'`
+  return `new Date(${day.getFullYear()}, ${day.getMonth()}, ${day.getDate()})`
 }

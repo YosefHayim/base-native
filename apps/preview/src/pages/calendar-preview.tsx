@@ -8,8 +8,11 @@ interface ChosenSpan {
   to: Date | null
 }
 
+const firstDay = new Date(2027, 4, 12)
+const lastDay = new Date(2027, 4, 15)
+
 function SingleCalendar() {
-  const [selectedDay, setSelectedDay] = useState<Date | null>(null)
+  const [selectedDay, setSelectedDay] = useState(firstDay)
 
   function handleDaySelect(day: Date) {
     setSelectedDay(day)
@@ -25,7 +28,10 @@ function SingleCalendar() {
 }
 
 function RangeCalendar() {
-  const [selectedSpan, setSelectedSpan] = useState<ChosenSpan | null>(null)
+  const [selectedSpan, setSelectedSpan] = useState<ChosenSpan>({
+    from: firstDay,
+    to: lastDay,
+  })
 
   function handleSpanSelect(span: ChosenSpan) {
     setSelectedSpan(span)

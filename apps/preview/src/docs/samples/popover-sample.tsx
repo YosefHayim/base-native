@@ -1,34 +1,45 @@
-import { Popover, PopoverTrigger } from 'base-native/popover'
+import { Button } from 'base-native/button'
 import { theme } from 'base-native/theme'
-import { StyleSheet, Text } from 'react-native'
+import { StyleSheet, Text, View } from 'react-native'
 
 import copy from '@/copy/popover.json'
 
+import { StillNote } from './still-parts'
+
 export function PopoverSample() {
   return (
-    <Popover entrance="none">
-      <PopoverTrigger style={looks.trigger}>
-        <Text style={looks.triggerLabel}>{copy.trigger}</Text>
-      </PopoverTrigger>
-    </Popover>
+    <View style={looks.stack}>
+      <Button entrance="none" label={copy.trigger} variant="outline" />
+      <View style={looks.card}>
+        <Text style={looks.title}>{title}</Text>
+        <StillNote>{note}</StillNote>
+      </View>
+    </View>
   )
 }
 
-const triggerBorderWidth = 1
+const title = 'Dimensions'
+const note = 'Set the width and height of the layer.'
+const borderWidth = 1
 
 const looks = StyleSheet.create({
-  trigger: {
-    backgroundColor: theme.background,
+  stack: {
+    alignSelf: 'stretch',
+    alignItems: 'center',
+    gap: theme.captionGap,
+  },
+  card: {
+    alignSelf: 'stretch',
+    gap: theme.captionGap,
+    padding: theme.buttonPaddingHorizontal,
+    borderWidth,
     borderColor: theme.border,
     borderRadius: theme.radiusMedium,
-    borderWidth: triggerBorderWidth,
-    justifyContent: 'center',
-    minHeight: theme.controlHeight,
-    paddingHorizontal: theme.buttonPaddingSmall,
+    backgroundColor: theme.card,
   },
-  triggerLabel: {
+  title: {
     color: theme.foreground,
     fontSize: theme.labelSize,
-    fontWeight: '500',
+    fontWeight: '600',
   },
 })

@@ -1,36 +1,29 @@
 import { ImagePicker } from 'base-native/image-picker'
 import { theme } from 'base-native/theme'
+import { StyleSheet, View } from 'react-native'
 
 import copy from '@/copy/image-picker.json'
 
-import { FittedSample } from './sample-frame'
+import { ClippedSample, clippedSampleWidth } from './clipped-sample'
 
 export function ImagePickerSample() {
   return (
-    <FittedSample
-      sampleHeight={imagePickerSampleHeight}
-      sampleWidth={imagePickerSampleWidth}
-    >
-      <ImagePicker entrance="none" labels={copy.labels} />
-    </FittedSample>
+    <ClippedSample>
+      <View style={looks.centred}>
+        <ImagePicker entrance="none" labels={copy.labels} />
+      </View>
+    </ClippedSample>
   )
 }
 
-const imagePreviewSide = 240
-const imageAdjustmentCount = 7
-const imagePickerSectionCount = 4
-const imageAdjustmentGapCount = imageAdjustmentCount - 1
-const imagePickerGapCount = imagePickerSectionCount - 1
-const adjustmentNameLine = theme.labelSize
-const imageAdjustmentHeight =
-  adjustmentNameLine + theme.captionGap + theme.switchThumb
-const imageAdjustmentsHeight =
-  imageAdjustmentCount * imageAdjustmentHeight +
-  imageAdjustmentGapCount * theme.actionGap
-const imagePickerSampleWidth = theme.dialogMaxWidth
-const imagePickerSampleHeight =
-  imagePreviewSide +
-  theme.controlHeight +
-  theme.controlHeightSmall +
-  imageAdjustmentsHeight +
-  imagePickerGapCount * theme.dialogGap
+// The picker is wider than the thumbnail and its buttons sit under the picture.
+const centringOffset = (clippedSampleWidth - theme.dialogMaxWidth) / 2
+const hiddenPictureTop = -100
+
+const looks = StyleSheet.create({
+  centred: {
+    width: theme.dialogMaxWidth,
+    marginStart: centringOffset,
+    marginTop: hiddenPictureTop,
+  },
+})

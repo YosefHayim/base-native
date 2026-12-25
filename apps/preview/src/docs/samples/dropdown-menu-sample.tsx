@@ -1,34 +1,42 @@
-import { DropdownMenu, DropdownMenuTrigger } from 'base-native/dropdown-menu'
+import { Button } from 'base-native/button'
 import { theme } from 'base-native/theme'
-import { StyleSheet, Text } from 'react-native'
+import { StyleSheet, View } from 'react-native'
 
 import copy from '@/copy/dropdown-menu.json'
 
+import { StillMenu, StillRow } from './still-parts'
+
 export function DropdownMenuSample() {
   return (
-    <DropdownMenu entrance="none">
-      <DropdownMenuTrigger style={looks.trigger}>
-        <Text style={looks.triggerLabel}>{copy.trigger}</Text>
-      </DropdownMenuTrigger>
-    </DropdownMenu>
+    <View style={looks.stack}>
+      <Button
+        entrance="none"
+        label={copy.trigger}
+        size="small"
+        variant="outline"
+      />
+      <View style={looks.menu}>
+        <StillMenu>
+          <StillRow isHighlighted label={rename} />
+          <StillRow label={duplicate} />
+          <StillRow isDestructive label={remove} />
+        </StillMenu>
+      </View>
+    </View>
   )
 }
 
-const triggerBorderWidth = 1
+const rename = 'Rename'
+const duplicate = 'Duplicate'
+const remove = 'Delete'
+const menuWidth = 180
 
 const looks = StyleSheet.create({
-  trigger: {
-    backgroundColor: theme.background,
-    borderColor: theme.border,
-    borderRadius: theme.radiusMedium,
-    borderWidth: triggerBorderWidth,
-    justifyContent: 'center',
-    minHeight: theme.controlHeight,
-    paddingHorizontal: theme.buttonPaddingSmall,
+  stack: {
+    alignItems: 'center',
+    gap: theme.captionGap,
   },
-  triggerLabel: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-    fontWeight: '500',
+  menu: {
+    width: menuWidth,
   },
 })

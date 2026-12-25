@@ -38,6 +38,26 @@ function GroupRow({ group }: GroupRowProps) {
   const viewport = useWindowDimensions()
   const hasRoomForSamples = viewport.width >= windowWidthForSamples
   const sampleHrefs = shownSamples[group.id] ?? []
+  const firstSampleHref = sampleHrefs.slice(0, 1)
+
+  if (hasRoomForSamples == false) {
+    return (
+      <HoverLink
+        accessibilityLabel={group.title}
+        href={`/components#${group.id}`}
+        hoveredStyle={looks.hoveredRow}
+        style={looks.narrowRow}
+      >
+        <View style={looks.narrowHeading}>
+          <Text style={looks.title}>{group.title}</Text>
+          <Text style={looks.count}>{group.hrefs.length}</Text>
+        </View>
+        <Text style={looks.line}>{group.line}</Text>
+
+        {firstSampleHref.map(showSample)}
+      </HoverLink>
+    )
+  }
 
   return (
     <HoverLink
@@ -51,9 +71,7 @@ function GroupRow({ group }: GroupRowProps) {
         <Text style={looks.line}>{group.line}</Text>
       </View>
 
-      {hasRoomForSamples && (
-        <View style={looks.samples}>{sampleHrefs.map(showSample)}</View>
-      )}
+      <View style={looks.samples}>{sampleHrefs.map(showSample)}</View>
 
       <Text style={looks.count}>{group.hrefs.length}</Text>
     </HoverLink>
@@ -85,6 +103,18 @@ const looks = StyleSheet.create({
     borderBottomWidth: 1,
     borderBottomColor: docsColors.hairline,
   },
+  narrowRow: {
+    gap: 4,
+    paddingTop: 28,
+    paddingBottom: 12,
+    borderBottomWidth: 1,
+    borderBottomColor: docsColors.hairline,
+  },
+  narrowHeading: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
   hoveredRow: {
     borderBottomColor: theme.foreground,
   },
@@ -109,6 +139,7 @@ const looks = StyleSheet.create({
   },
   sample: {
     width: 260,
+    alignSelf: 'center',
   },
   count: {
     width: 44,

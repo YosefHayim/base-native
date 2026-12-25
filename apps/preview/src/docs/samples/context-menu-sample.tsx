@@ -1,33 +1,43 @@
-import { ContextMenu, ContextMenuTrigger } from 'base-native/context-menu'
 import { theme } from 'base-native/theme'
 import { StyleSheet, Text, View } from 'react-native'
 
 import copy from '@/copy/context-menu.json'
 
+import { StillMenu, StillRow } from './still-parts'
+
 export function ContextMenuSample() {
   return (
-    <View style={looks.plate}>
-      <ContextMenu entrance="none">
-        <ContextMenuTrigger style={looks.row}>
-          <Text style={looks.rowLabel}>{copy.rowLabel}</Text>
-        </ContextMenuTrigger>
-      </ContextMenu>
+    <View style={looks.stack}>
+      <View style={looks.pressedRow}>
+        <Text style={looks.rowLabel}>{copy.rowLabel}</Text>
+      </View>
+      <View style={looks.menu}>
+        <StillMenu>
+          <StillRow isHighlighted label={open} />
+          <StillRow label={copyLink} />
+          <StillRow isDestructive label={remove} />
+        </StillMenu>
+      </View>
     </View>
   )
 }
 
-const rowBorderWidth = 1
+const open = 'Open'
+const copyLink = 'Copy link'
+const remove = 'Delete'
+const menuWidth = 180
+const menuOverlap = -8
+const borderWidth = 1
 
 const looks = StyleSheet.create({
-  plate: {
+  stack: {
     alignSelf: 'stretch',
   },
-  row: {
-    width: '100%',
+  pressedRow: {
     justifyContent: 'center',
     minHeight: theme.controlHeightLarge,
     paddingHorizontal: theme.buttonPaddingSmall,
-    borderWidth: rowBorderWidth,
+    borderWidth,
     borderColor: theme.border,
     borderRadius: theme.radiusMedium,
     backgroundColor: theme.background,
@@ -35,5 +45,10 @@ const looks = StyleSheet.create({
   rowLabel: {
     color: theme.foreground,
     fontSize: theme.labelSize,
+  },
+  menu: {
+    alignSelf: 'flex-end',
+    width: menuWidth,
+    marginTop: menuOverlap,
   },
 })

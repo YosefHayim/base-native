@@ -127,8 +127,8 @@ const looks = StyleSheet.create({
     paddingVertical: 56,
   },
   opening: {
-    gap: 48,
-    paddingTop: 64,
+    gap: 36,
+    paddingTop: 44,
     paddingBottom: 32,
   },
   claim: {

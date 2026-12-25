@@ -114,7 +114,7 @@ const looks = StyleSheet.create({
     gap: 48,
     width: '100%',
     paddingHorizontal: 56,
-    paddingVertical: 56,
+    paddingVertical: 32,
     borderRadius: 28,
     borderCurve: 'continuous',
     backgroundColor: docsColors.stage,
