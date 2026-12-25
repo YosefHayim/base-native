@@ -1,257 +1,92 @@
 import { BrandMark } from 'base-native/brand-mark'
 import { theme } from 'base-native/theme'
-import { Link, usePathname } from 'expo-router'
+import type { Href } from 'expo-router'
 import { StyleSheet, Text, View } from 'react-native'
 
 import en from '../en.json'
-import {
-  allComponentsLink,
-  type DocsGroup,
-  type DocsLink,
-  docsGroups,
-} from './docs-groups'
-
-const footerMaxWidth = 1040
-const columnWidth = 160
+import { docsColors } from './docs-colors'
+import { githubUrl, npmUrl } from './docs-urls'
+import { HoverLink } from './hover-link'
 
 interface DocsFooterProps {
   isNarrow: boolean
 }
 
 interface FooterLinkProps {
-  link: DocsLink
-}
-
-function isFooterComponent(link: DocsLink) {
-  if (link.href == '/components/accordion') {
-    return true
-  }
-
-  if (link.href == '/components/button') {
-    return true
-  }
-
-  if (link.href == '/components/context-menu') {
-    return true
-  }
-
-  return false
-}
-
-function findGroup(title: string): DocsGroup | null {
-  function hasTitle(group: DocsGroup) {
-    return group.title == title
-  }
-
-  const found = docsGroups.find(hasTitle)
-  const isMissing = found == null
-
-  if (isMissing) {
-    return null
-  }
-
-  return found
-}
-
-function createComponentColumn(group: DocsGroup | null): DocsGroup | null {
-  const isMissing = group == null
-
-  if (isMissing) {
-    return null
-  }
-
-  const picked = group.links.filter(isFooterComponent)
-
-  return {
-    title: group.title,
-    links: [allComponentsLink, ...picked],
-  }
-}
-
-function isGroup(group: DocsGroup | null): group is DocsGroup {
-  return group != null
-}
-
-function createFooterColumns(): DocsGroup[] {
-  const componentGroup = findGroup(en.componentsGroup)
-  const componentColumn = createComponentColumn(componentGroup)
-
-  return [componentColumn].filter(isGroup)
-}
-
-function FooterLink({ link }: FooterLinkProps) {
-  const pathname = usePathname()
-  const isCurrent = pathname == link.href
-
-  function pickLabelLook() {
-    if (isCurrent) {
-      return looks.currentLabel
-    }
-
-    return looks.linkLabel
-  }
-
-  const chosenLabelLook = pickLabelLook()
-
-  return (
-    <Link href={link.href}>
-      <Text style={chosenLabelLook}>{link.label}</Text>
-    </Link>
-  )
-}
-
-function showFooterLink(link: DocsLink) {
-  return <FooterLink key={link.href} link={link} />
-}
-
-function showColumn(group: DocsGroup) {
-  return (
-    <View key={group.title} style={looks.column}>
-      <Text style={looks.columnTitle}>{group.title}</Text>
-      {group.links.map(showFooterLink)}
-    </View>
-  )
-}
-
-function pickFooterLook(isNarrow: boolean) {
-  if (isNarrow) {
-    return looks.narrow
-  }
-
-  return looks.wide
-}
-
-function pickBandLook(isNarrow: boolean) {
-  if (isNarrow) {
-    return looks.bandNarrow
-  }
-
-  return looks.band
-}
-
-function pickColumnsLook(isNarrow: boolean) {
-  if (isNarrow) {
-    return looks.columnsStacked
-  }
-
-  return looks.columns
+  href: Href
+  label: string
 }
 
 export function DocsFooter({ isNarrow }: DocsFooterProps) {
-  const footerLook = pickFooterLook(isNarrow)
-  const bandLook = pickBandLook(isNarrow)
-  const columnsLook = pickColumnsLook(isNarrow)
-  const columns = createFooterColumns()
-
   return (
-    <View style={footerLook}>
-      <View style={looks.inner}>
-        <View style={bandLook}>
-          <View style={looks.brandBlock}>
-            <View style={looks.brandRow}>
-              <BrandMark />
-              <Text style={looks.product}>{en.productName}</Text>
-            </View>
-            <Text style={looks.line}>{en.footerLine}</Text>
-          </View>
-          <View style={columnsLook}>{columns.map(showColumn)}</View>
-        </View>
-        <Text style={looks.bottom}>{en.productName}</Text>
+    <View
+      role="contentinfo"
+      style={[looks.footer, isNarrow && looks.narrowFooter]}
+    >
+      <View style={looks.brand}>
+        <BrandMark />
+        <Text style={looks.line}>{en.footerLine}</Text>
+      </View>
+
+      <View style={looks.links}>
+        <FooterLink href="/getting-started" label={en.gettingStartedLink} />
+        <FooterLink href="/components" label={en.topComponentsLink} />
+        <FooterLink href={githubUrl} label={en.topGithubLink} />
+        <FooterLink href={npmUrl} label={en.npmLink} />
       </View>
     </View>
   )
 }
 
+function FooterLink({ href, label }: FooterLinkProps) {
+  return (
+    <HoverLink href={href} hoveredStyle={looks.hoveredLink} style={looks.link}>
+      <Text style={looks.linkLabel}>{label}</Text>
+    </HoverLink>
+  )
+}
+
 const looks = StyleSheet.create({
-  wide: {
-    alignSelf: 'stretch',
-    width: '100%',
-    marginTop: 'auto',
-    borderTopWidth: 1,
-    borderTopColor: theme.border,
-    paddingHorizontal: 48,
-    paddingTop: 36,
-    paddingBottom: 28,
-  },
-  narrow: {
-    alignSelf: 'stretch',
-    width: '100%',
-    marginTop: 'auto',
-    borderTopWidth: 1,
-    borderTopColor: theme.border,
-    paddingHorizontal: 20,
-    paddingTop: 28,
-    paddingBottom: 24,
-  },
-  inner: {
-    width: '100%',
-    maxWidth: footerMaxWidth,
-    alignSelf: 'center',
-    gap: 28,
-  },
-  band: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    alignItems: 'flex-start',
-    gap: 32,
-    width: '100%',
-  },
-  bandNarrow: {
-    gap: 28,
-    width: '100%',
-  },
-  brandBlock: {
-    gap: 8,
-    maxWidth: 280,
-  },
-  brandRow: {
+  footer: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 10,
+    justifyContent: 'space-between',
+    gap: 20,
+    marginTop: 'auto',
+    paddingHorizontal: 48,
+    paddingVertical: 28,
+    borderTopWidth: 1,
+    borderTopColor: docsColors.hairline,
   },
-  product: {
-    color: theme.foreground,
-    fontSize: theme.bodySize,
-    fontWeight: '600',
+  narrowFooter: {
+    flexDirection: 'column',
+    alignItems: 'flex-start',
+    paddingHorizontal: 20,
+  },
+  brand: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
   },
   line: {
     color: theme.mutedForeground,
     fontSize: theme.labelSize,
-    lineHeight: 20,
   },
-  columns: {
+  links: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: 28,
-    marginLeft: 'auto',
+    gap: 4,
+    marginHorizontal: -10,
   },
-  columnsStacked: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: 28,
+  link: {
+    paddingHorizontal: 10,
+    paddingVertical: 6,
+    borderRadius: theme.radiusMedium,
   },
-  column: {
-    width: columnWidth,
-    gap: 2,
-  },
-  columnTitle: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-    fontWeight: '600',
-    marginBottom: 4,
+  hoveredLink: {
+    backgroundColor: theme.accent,
   },
   linkLabel: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-    lineHeight: 28,
-  },
-  currentLabel: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-    lineHeight: 28,
-    fontWeight: '500',
-  },
-  bottom: {
     color: theme.mutedForeground,
     fontSize: theme.labelSize,
   },

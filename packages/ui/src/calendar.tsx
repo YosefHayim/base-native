@@ -80,7 +80,6 @@ interface WeekdayLabel {
 
 interface DayMarks {
   isSelected: boolean
-  isToday: boolean
   isOutside: boolean
   isRangeStart: boolean
   isRangeEnd: boolean
@@ -303,7 +302,6 @@ export function CalendarDayButton({
 }: CalendarDayButtonProps) {
   const marks = {
     isSelected,
-    isToday,
     isOutside,
     isRangeStart,
     isRangeEnd,
@@ -338,6 +336,9 @@ export function CalendarDayButton({
       style={[looks.dayButton, plate, style]}
     >
       <Text style={[looks.dayLabel, labelLook]}>{dayNumber}</Text>
+      {isToday && (
+        <View style={[looks.todayMark, isChosen && looks.todayMarkChosen]} />
+      )}
     </Pressable>
   )
 }
@@ -359,6 +360,7 @@ function CalendarDayCell({
   })
 
   const isToday = isSameCalendarDay(day, today)
+  const bandLook = pickRangeBand(flags, selectedSpan)
 
   function handleDayPress() {
     onDayPress(day, isOutside)
@@ -366,6 +368,7 @@ function CalendarDayCell({
 
   return (
     <CalendarDayButton
+      style={bandLook}
       day={day}
       isOutside={isOutside}
       isRangeEnd={flags.isRangeEnd}
@@ -686,7 +689,7 @@ const looks = StyleSheet.create({
     paddingHorizontal: theme.buttonPaddingExtraSmall,
   },
   grid: {
-    gap: theme.actionGap,
+    gap: 2,
   },
   week: {
     flexDirection: 'row',
@@ -712,6 +715,28 @@ const looks = StyleSheet.create({
     height: cellSide,
     justifyContent: 'center',
     width: cellSide,
+  },
+  rangeStart: {
+    borderEndEndRadius: 0,
+    borderStartEndRadius: 0,
+  },
+  rangeMiddle: {
+    borderRadius: 0,
+  },
+  rangeEnd: {
+    borderEndStartRadius: 0,
+    borderStartStartRadius: 0,
+  },
+  todayMark: {
+    backgroundColor: theme.foreground,
+    borderRadius: 2,
+    bottom: 5,
+    height: 4,
+    position: 'absolute',
+    width: 4,
+  },
+  todayMarkChosen: {
+    backgroundColor: theme.primaryForeground,
   },
   selectedPlate: {
     backgroundColor: theme.primary,
@@ -1193,13 +1218,34 @@ function pickDayFace(marks: DayMarks): DayFace {
     return 'selected'
   }
 
-  const isCurrentDay = marks.isToday
+  return 'plain'
+}
 
-  if (isCurrentDay) {
-    return 'quiet'
+function pickRangeBand(
+  flags: CalendarDayFlags,
+  selectedSpan: CalendarSpan | null,
+): ViewStyle | null {
+  const isOneDay = flags.isRangeStart && flags.isRangeEnd
+
+  if (isOneDay) {
+    return null
   }
 
-  return 'plain'
+  if (flags.isRangeMiddle) {
+    return looks.rangeMiddle
+  }
+
+  if (flags.isRangeEnd) {
+    return looks.rangeEnd
+  }
+
+  const hasChosenEnd = selectedSpan != null && selectedSpan.to != null
+
+  if (flags.isRangeStart && hasChosenEnd) {
+    return looks.rangeStart
+  }
+
+  return null
 }
 
 function pickDayPlate(face: DayFace): ViewStyle {

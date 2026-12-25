@@ -1,0 +1,55 @@
+import { describe, expect, test } from 'vitest'
+
+import type { DocsGroup } from './docs-groups'
+import { findComponents } from './find-components'
+
+const groups: DocsGroup[] = [
+  {
+    title: 'Actions',
+    links: [
+      { href: '/components/floating-button', label: 'Floating button' },
+      { href: '/components/button', label: 'Button' },
+    ],
+  },
+  {
+    title: 'Forms',
+    links: [{ href: '/components/switch', label: 'Switch' }],
+  },
+]
+
+function listNames(typedText: string) {
+  return findComponents(groups, typedText).map(function readName(component) {
+    return component.link.label
+  })
+}
+
+function putsNamesThatStartWithTheWordsFirst() {
+  expect(listNames('button')).toEqual(['Button', 'Floating button'])
+}
+
+function ignoresCapitalsAndOuterSpaces() {
+  expect(listNames('  SWITCH ')).toEqual(['Switch'])
+}
+
+function findsControlsByTheirGroup() {
+  expect(listNames('forms')).toEqual(['Switch'])
+}
+
+function listsEverythingBeforeTyping() {
+  expect(listNames('')).toHaveLength(3)
+}
+
+function findsNothingForAnUnknownName() {
+  expect(listNames('spaceship')).toEqual([])
+}
+
+describe('findComponents', function describeFindComponents() {
+  test(
+    'puts names that start with the words first',
+    putsNamesThatStartWithTheWordsFirst,
+  )
+  test('ignores capitals and outer spaces', ignoresCapitalsAndOuterSpaces)
+  test('finds controls by their group', findsControlsByTheirGroup)
+  test('lists everything before typing', listsEverythingBeforeTyping)
+  test('finds nothing for an unknown name', findsNothingForAnUnknownName)
+})

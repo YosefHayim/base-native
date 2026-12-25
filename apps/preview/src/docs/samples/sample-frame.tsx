@@ -15,7 +15,7 @@ interface FittedSampleProps {
 export function SampleFrame({ children }: SampleFrameProps) {
   return (
     <View pointerEvents="none" style={looks.frame}>
-      {children}
+      <View style={looks.slot}>{children}</View>
     </View>
   )
 }
@@ -36,26 +36,30 @@ export function FittedSample({
   return <View style={fittedLook}>{children}</View>
 }
 
-const sampleFrameHeight = 168
+const slotWidth = 240
+const slotHeight = 168
+const frameHeight = 200
+const fullScale = 1
 
 const looks = StyleSheet.create({
   frame: {
     width: '100%',
-    height: sampleFrameHeight,
+    height: frameHeight,
     overflow: 'hidden',
     alignItems: 'center',
     justifyContent: 'center',
-    borderRadius: theme.radiusLarge,
-    backgroundColor: theme.accent,
+    backgroundColor: theme.background,
+  },
+  slot: {
+    width: slotWidth,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
 })
 
 function pickFittedScale(sampleWidth: number, sampleHeight: number): number {
-  const widthScale = sampleSlotWidth / sampleWidth
-  const heightScale = sampleFrameHeight / sampleHeight
+  const widthScale = slotWidth / sampleWidth
+  const heightScale = slotHeight / sampleHeight
 
-  return Math.min(widthScale, heightScale)
+  return Math.min(fullScale, widthScale, heightScale)
 }
-
-// Narrowest card content: the 220 card minus 20 padding on each side.
-const sampleSlotWidth = 180

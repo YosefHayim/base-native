@@ -101,7 +101,7 @@ A text field takes `label`, `typedText`, `placeholder`, and `onType`. A switch t
 
 `packages/ui` holds the controls. Each one is imported as `base-native/<name>`. There is one export path per control and no index barrel. `apps/preview` is the gallery.
 
-On the web, the frame on a component page is an iframe of that control's preview route. On a phone, the same frame renders the native control.
+A component page renders the real control on the web and on a phone. Each control also has its own preview route with nothing around it.
 
 A control is a `View`, `Text`, `Pressable`, or `Modal`. Motion is `Animated`. There is no NativeWind, no Reanimated, no Material theme, and no SwiftUI or Jetpack Compose layer.
 

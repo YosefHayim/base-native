@@ -1,6 +1,7 @@
 import copy from '@/copy/calendar.json'
 import { ComponentPage } from '@/docs/component-page'
 import { CalendarPreview } from '@/pages/calendar-preview'
+import { CalendarShowcase } from '@/pages/calendar-showcase'
 
 export function CalendarPage() {
   return (
@@ -13,6 +14,7 @@ export function CalendarPage() {
         installCommand: copy.installCommand,
         manualImport: copy.manualImport,
       }}
+      showcase={<CalendarShowcase />}
       title={copy.title}
     >
       <CalendarPreview />

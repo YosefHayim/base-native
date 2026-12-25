@@ -6,7 +6,6 @@ export function MarketingMetricsSectionsPage() {
   return (
     <ComponentPage
       description={copy.description}
-      frame="screen"
       previewPath="/preview/marketing-metrics-sections"
       reference={{
         apiRows: copy.api,

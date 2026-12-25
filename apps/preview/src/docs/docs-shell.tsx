@@ -1,6 +1,4 @@
-import { BrandMark } from 'base-native/brand-mark'
 import { theme } from 'base-native/theme'
-import { type ThemeMode, ThemeToggle } from 'base-native/theme-toggle'
 import { usePathname } from 'expo-router'
 import { type ReactNode, useState } from 'react'
 import {
@@ -12,35 +10,88 @@ import {
 } from 'react-native'
 
 import en from '../en.json'
+import { docsColors } from './docs-colors'
 import { DocsFooter } from './docs-footer'
 import { type DocsGroup, type DocsLink, docsGroups } from './docs-groups'
 import { DocsNavLink } from './docs-nav-link'
 import { DocsPageBody } from './docs-page-body'
-import { readThemeMode, storeThemeMode } from './theme-document'
-
-const sidebarWidth = 260
-const narrowWindowWidth = 768
-const narrowNavHeight = 220
-const groupTitleSize = 12
-const groupTitleTracking = 0.6
-const pagePadding = 48
-const narrowPagePadding = 20
+import { DocsTopBar } from './docs-top-bar'
+import { narrowestWindowWithMenu } from './window-widths'
 
 interface DocsShellProps {
   children: ReactNode
 }
 
-interface DocsPageProps {
-  children: ReactNode
+export function DocsShell({ children }: DocsShellProps) {
+  const pathname = usePathname()
+  const [menuOpenedOn, setMenuOpenedOn] = useState<string | null>(null)
+
+  const viewport = useWindowDimensions()
+  const isNarrow = viewport.width < narrowestWindowWithMenu
+  const isMenuOpen = isNarrow && menuOpenedOn == pathname
+  const isFrontPage = pathname == '/'
+  const hasSideMenu = isNarrow == false && isFrontPage == false
+
+  function handleMenuToggle() {
+    if (isMenuOpen) {
+      setMenuOpenedOn(null)
+
+      return
+    }
+
+    setMenuOpenedOn(pathname)
+  }
+
+  return (
+    <View style={[looks.shell, { height: viewport.height }]}>
+      <DocsTopBar isMenuOpen={isMenuOpen} onMenuToggle={handleMenuToggle} />
+
+      <View style={looks.columns}>
+        {hasSideMenu && (
+          <View style={looks.sideMenu}>
+            <DocsMenu />
+          </View>
+        )}
+
+        <ScrollView
+          key={pathname}
+          contentContainerStyle={looks.pageColumn}
+          role="main"
+          style={looks.page}
+        >
+          <View
+            style={[
+              looks.pagePadding,
+              isNarrow && looks.narrowPagePadding,
+              isFrontPage && looks.frontPagePadding,
+            ]}
+          >
+            <DocsPageBody>{children}</DocsPageBody>
+          </View>
+
+          <DocsFooter isNarrow={isNarrow} />
+        </ScrollView>
+
+        {isMenuOpen && (
+          <View style={looks.narrowMenu}>
+            <DocsMenu />
+          </View>
+        )}
+      </View>
+    </View>
+  )
 }
 
-interface DocsBrandProps {
-  onThemeModeChange: (themeMode: ThemeMode) => void
-  themeMode: ThemeMode
-}
-
-function showLink(link: DocsLink) {
-  return <DocsNavLink key={link.href} link={link} />
+function DocsMenu() {
+  return (
+    <ScrollView
+      accessibilityLabel={en.mainMenu}
+      contentContainerStyle={looks.menuGroups}
+      role="navigation"
+    >
+      {docsGroups.map(showGroup)}
+    </ScrollView>
+  )
 }
 
 function showGroup(group: DocsGroup) {
@@ -52,154 +103,51 @@ function showGroup(group: DocsGroup) {
   )
 }
 
-function DocsBrand({ onThemeModeChange, themeMode }: DocsBrandProps) {
-  const isDark = themeMode == 'dark'
-  const label = isDark ? en.themeDark : en.themeLight
-
-  return (
-    <View style={looks.brandRow}>
-      <BrandMark />
-      <Text style={looks.brand}>{en.productName}</Text>
-      <ThemeToggle
-        label={label}
-        themeMode={themeMode}
-        onThemeModeChange={onThemeModeChange}
-      />
-    </View>
-  )
-}
-
-function DocsPage({ children }: DocsPageProps) {
-  const pathname = usePathname()
-  const viewport = useWindowDimensions()
-  const isNarrow = viewport.width < narrowWindowWidth
-  const pagePaddingLook = isNarrow ? looks.narrowPagePadding : looks.pagePadding
-
-  return (
-    <ScrollView
-      key={pathname}
-      style={looks.page}
-      contentContainerStyle={looks.pageColumn}
-    >
-      <View style={pagePaddingLook}>
-        <DocsPageBody>{children}</DocsPageBody>
-      </View>
-      <DocsFooter isNarrow={isNarrow} />
-    </ScrollView>
-  )
-}
-
-export function DocsShell({ children }: DocsShellProps) {
-  const viewport = useWindowDimensions()
-  const isNarrow = viewport.width < narrowWindowWidth
-  const shellHeight = { height: viewport.height }
-  const [themeMode, setThemeMode] = useState(readThemeMode)
-
-  function handleThemeModeChange(nextMode: ThemeMode) {
-    storeThemeMode(nextMode)
-    setThemeMode(nextMode)
-  }
-
-  if (isNarrow) {
-    return (
-      <View style={[looks.narrow, shellHeight]}>
-        <DocsBrand
-          themeMode={themeMode}
-          onThemeModeChange={handleThemeModeChange}
-        />
-        <ScrollView
-          style={looks.narrowNav}
-          contentContainerStyle={looks.navPadding}
-        >
-          {docsGroups.map(showGroup)}
-        </ScrollView>
-        <DocsPage>{children}</DocsPage>
-      </View>
-    )
-  }
-
-  return (
-    <View style={[looks.wide, shellHeight]}>
-      <View style={looks.sidebar}>
-        <DocsBrand
-          themeMode={themeMode}
-          onThemeModeChange={handleThemeModeChange}
-        />
-        <ScrollView
-          style={looks.navScroll}
-          contentContainerStyle={looks.navPadding}
-        >
-          {docsGroups.map(showGroup)}
-        </ScrollView>
-      </View>
-      <DocsPage>{children}</DocsPage>
-    </View>
-  )
+function showLink(link: DocsLink) {
+  return <DocsNavLink key={link.href} link={link} />
 }
 
 const looks = StyleSheet.create({
-  wide: {
-    flexDirection: 'row',
+  shell: {
     overflow: 'hidden',
     backgroundColor: theme.background,
   },
-  narrow: {
-    overflow: 'hidden',
+  columns: {
+    flex: 1,
+    minHeight: 0,
+    flexDirection: 'row',
+  },
+  sideMenu: {
+    width: 248,
+    borderEndWidth: 1,
+    borderEndColor: docsColors.hairline,
+  },
+  narrowMenu: {
+    position: 'absolute',
+    top: 0,
+    bottom: 0,
+    start: 0,
+    end: 0,
     backgroundColor: theme.background,
   },
-  sidebar: {
-    width: sidebarWidth,
-    borderRightWidth: 1,
-    borderRightColor: theme.border,
-    backgroundColor: theme.sidebar,
-  },
-  brandRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 10,
-    paddingHorizontal: 16,
-    paddingTop: 20,
-    paddingBottom: 16,
-    borderBottomWidth: 1,
-    borderBottomColor: theme.border,
-    backgroundColor: theme.sidebar,
-  },
-  brand: {
-    flex: 1,
-    color: theme.foreground,
-    fontSize: theme.bodySize,
-    fontWeight: '600',
-  },
-  navScroll: {
-    flex: 1,
-  },
-  narrowNav: {
-    maxHeight: narrowNavHeight,
-    borderBottomWidth: 1,
-    borderBottomColor: theme.border,
-    backgroundColor: theme.sidebar,
-  },
-  navPadding: {
-    paddingHorizontal: 12,
-    paddingTop: 16,
-    paddingBottom: 32,
-    gap: 20,
+  menuGroups: {
+    paddingHorizontal: 14,
+    paddingTop: 24,
+    paddingBottom: 48,
+    gap: 28,
   },
   group: {
-    gap: 2,
+    gap: 1,
   },
   groupTitle: {
-    color: theme.mutedForeground,
-    fontSize: groupTitleSize,
+    color: theme.foreground,
+    fontSize: 13,
     fontWeight: '600',
-    letterSpacing: groupTitleTracking,
-    textTransform: 'uppercase',
-    paddingHorizontal: 8,
+    paddingHorizontal: 10,
     paddingBottom: 6,
   },
   page: {
     flex: 1,
-    backgroundColor: theme.background,
   },
   pageColumn: {
     width: '100%',
@@ -208,15 +156,18 @@ const looks = StyleSheet.create({
   pagePadding: {
     width: '100%',
     alignItems: 'center',
-    paddingHorizontal: pagePadding,
-    paddingTop: 40,
-    paddingBottom: 48,
+    paddingHorizontal: 48,
+    paddingTop: 48,
+    paddingBottom: 80,
   },
   narrowPagePadding: {
-    width: '100%',
-    alignItems: 'center',
-    paddingHorizontal: narrowPagePadding,
-    paddingTop: 24,
-    paddingBottom: 32,
+    paddingHorizontal: 20,
+    paddingTop: 32,
+    paddingBottom: 56,
+  },
+  frontPagePadding: {
+    paddingHorizontal: 0,
+    paddingTop: 0,
+    paddingBottom: 0,
   },
 })

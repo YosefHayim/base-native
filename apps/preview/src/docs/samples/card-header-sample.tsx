@@ -3,6 +3,8 @@ import { StyleSheet, View } from 'react-native'
 
 import copy from '@/copy/card-header.json'
 
+import { FittedSample } from './sample-frame'
+
 interface HeaderMenuAction {
   id: string
   label: string
@@ -10,25 +12,34 @@ interface HeaderMenuAction {
 
 export function CardHeaderSample() {
   return (
-    <View style={looks.plate}>
-      <CardHeader
-        badgeLabel={copy.badge}
-        entrance="none"
-        menuActions={menuActions}
-        overflowLabel={copy.overflow}
-        picture={null}
-        primaryLabel={copy.primary}
-        secondaryLabel={copy.secondary}
-        supporting={copy.supporting}
-        title={copy.cardTitle}
-      />
-    </View>
+    <FittedSample
+      sampleHeight={headerSampleHeight}
+      sampleWidth={headerSampleWidth}
+    >
+      <View style={looks.page}>
+        <CardHeader
+          badgeLabel={copy.badge}
+          entrance="none"
+          menuActions={menuActions}
+          overflowLabel={copy.overflow}
+          picture={null}
+          primaryLabel={copy.primary}
+          secondaryLabel={copy.secondary}
+          supporting="Ready to publish."
+          title={copy.cardTitle}
+        />
+      </View>
+    </FittedSample>
   )
 }
 
+const headerSampleWidth = 400
+const headerSampleHeight = 168
+
 const looks = StyleSheet.create({
-  plate: {
-    alignSelf: 'stretch',
+  page: {
+    flex: 1,
+    justifyContent: 'center',
   },
 })
 

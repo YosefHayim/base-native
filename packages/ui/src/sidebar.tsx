@@ -6,7 +6,6 @@ import {
   useState,
 } from 'react'
 import {
-  Dimensions,
   Modal,
   Pressable,
   type StyleProp,
@@ -14,6 +13,7 @@ import {
   Text,
   TextInput,
   type TextStyle,
+  useWindowDimensions,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -308,8 +308,8 @@ export function SidebarProvider({
   style,
 }: SidebarProviderProps) {
   const phoneBreakpoint = 768
-  const windowWidth = Dimensions.get('window').width
-  const isMobile = windowWidth < phoneBreakpoint
+  const viewport = useWindowDimensions()
+  const isMobile = viewport.width < phoneBreakpoint
 
   const { isOpen, changeOpen: setOpen } = useControlledOpen(
     open,

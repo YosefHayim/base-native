@@ -1,18 +1,10 @@
-import { Label } from 'base-native/label'
 import { theme } from 'base-native/theme'
 import type { ReactNode } from 'react'
-import {
-  Platform,
-  type StyleProp,
-  StyleSheet,
-  Text,
-  View,
-  type ViewStyle,
-} from 'react-native'
+import { StyleSheet, Text, useWindowDimensions, View } from 'react-native'
 
-const CASE_GAP = 12
-const NOTE_LINE_HEIGHT = 20
-const TILE_MIN_WIDTH = 200
+import { docsColors, pickCodeFont } from './docs-colors'
+
+const cellGap = 6
 
 export type SampleSpan = 'third' | 'quarter' | 'half' | 'full'
 
@@ -33,35 +25,17 @@ interface SampleBoardProps {
   children: ReactNode
 }
 
-function pickCodeFont() {
-  const isIos = Platform.OS == 'ios'
-
-  if (isIos) {
-    return 'Menlo'
-  }
-
-  return 'monospace'
-}
-
-export function SampleCase({ name, api, span, children }: SampleCaseProps) {
-  const tileLook = pickSampleSpan(span)
-
-  return (
-    <View style={tileLook}>
-      <Label entrance="none">{name}</Label>
-
-      <View style={looks.well}>{children}</View>
-
-      <Text style={looks.api}>{api}</Text>
-    </View>
-  )
+export function SampleBoard({ children }: SampleBoardProps) {
+  return <View style={looks.board}>{children}</View>
 }
 
 export function SampleGroup({ title, note, children }: SampleGroupProps) {
   return (
     <View style={looks.group}>
       <View style={looks.groupHeading}>
-        <Text style={looks.groupTitle}>{title}</Text>
+        <Text aria-level={3} role="heading" style={looks.groupTitle}>
+          {title}
+        </Text>
         <Text style={looks.note}>{note}</Text>
       </View>
 
@@ -70,90 +44,119 @@ export function SampleGroup({ title, note, children }: SampleGroupProps) {
   )
 }
 
-export function SampleBoard({ children }: SampleBoardProps) {
-  return <View style={looks.board}>{children}</View>
-}
+export function SampleCase({ name, api, span, children }: SampleCaseProps) {
+  const viewport = useWindowDimensions()
 
-const sectionGap = 28
-const headingGap = 4
-const lookTileWidth = '31.5%'
-const sizeTileWidth = '23%'
-const halfTileWidth = '48%'
-const halfTileMinWidth = 320
+  return (
+    <View style={[looks.cell, pickCellWidth(span, viewport.width)]}>
+      <View style={looks.tile}>
+        <View style={looks.well}>{children}</View>
+
+        <View style={looks.caption}>
+          <Text style={looks.name}>{name}</Text>
+          <Text style={looks.api}>{api}</Text>
+        </View>
+      </View>
+    </View>
+  )
+}
 
 const looks = StyleSheet.create({
   board: {
     width: '100%',
-    alignSelf: 'stretch',
-    gap: sectionGap,
+    gap: 40,
   },
   group: {
     width: '100%',
-    gap: theme.dialogGap,
+    gap: 16,
   },
   groupHeading: {
-    gap: headingGap,
+    gap: 4,
   },
   groupTitle: {
     color: theme.foreground,
-    fontSize: theme.titleSize,
+    fontSize: 17,
     fontWeight: '600',
+    letterSpacing: -0.2,
   },
   note: {
     color: theme.mutedForeground,
     fontSize: theme.labelSize,
-    lineHeight: NOTE_LINE_HEIGHT,
+    lineHeight: 21,
   },
   grid: {
-    width: '100%',
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: CASE_GAP,
+    margin: -cellGap,
+  },
+  cell: {
+    padding: cellGap,
+  },
+  quarterCell: {
+    width: '25%',
+  },
+  thirdCell: {
+    width: '33.333%',
+  },
+  halfCell: {
+    width: '50%',
+  },
+  fullCell: {
+    width: '100%',
   },
   tile: {
-    gap: CASE_GAP,
-    padding: theme.buttonPaddingHorizontal,
-    borderRadius: theme.radiusMedium,
-    backgroundColor: theme.secondary,
-  },
-  tileThird: {
-    width: lookTileWidth,
-    minWidth: TILE_MIN_WIDTH,
-  },
-  tileQuarter: {
-    width: sizeTileWidth,
-    minWidth: TILE_MIN_WIDTH,
-  },
-  tileHalf: {
-    width: halfTileWidth,
-    minWidth: halfTileMinWidth,
-  },
-  tileFull: {
-    width: '100%',
+    flexGrow: 1,
+    overflow: 'hidden',
+    borderWidth: 1,
+    borderColor: docsColors.hairline,
+    borderRadius: 14,
+    borderCurve: 'continuous',
+    backgroundColor: theme.background,
   },
   well: {
     flexGrow: 1,
-    minHeight: theme.controlHeightLarge,
-    justifyContent: 'flex-start',
-    alignItems: 'flex-start',
+    minHeight: 112,
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingHorizontal: 20,
+    paddingVertical: 28,
+  },
+  caption: {
+    gap: 2,
+    paddingHorizontal: 12,
+    paddingVertical: 12,
+    borderTopWidth: 1,
+    borderTopColor: docsColors.hairline,
+    backgroundColor: docsColors.stage,
+  },
+  name: {
+    color: theme.foreground,
+    fontSize: 13,
+    fontWeight: '500',
+    lineHeight: 18,
   },
   api: {
     color: theme.mutedForeground,
     fontFamily: pickCodeFont(),
-    fontSize: theme.labelSize,
-    lineHeight: NOTE_LINE_HEIGHT,
+    fontSize: 11.5,
+    lineHeight: 18,
   },
 })
 
-function pickSampleSpan(span: SampleSpan): StyleProp<ViewStyle> {
-  switch (span) {
-    case 'third':
-      return [looks.tile, looks.tileThird]
-    case 'quarter':
-      return [looks.tile, looks.tileQuarter]
-    case 'half':
-      return [looks.tile, looks.tileHalf]
-    case 'full':
-      return [looks.tile, looks.tileFull]
+function pickCellWidth(span: SampleSpan, windowWidth: number) {
+  const isPhone = windowWidth < 640
+
+  if (span == 'full' || isPhone) {
+    return looks.fullCell
   }
+
+  if (span == 'quarter' && windowWidth >= 1240) {
+    return looks.quarterCell
+  }
+
+  if (span == 'third') {
+    return looks.thirdCell
+  }
+
+  return looks.halfCell
 }

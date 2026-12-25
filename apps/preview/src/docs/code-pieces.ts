@@ -303,9 +303,17 @@ function takeQuote(walk: Walk) {
 
 function takeWord(walk: Walk) {
   const letters = readWord(walk.sample, walk.index)
-  const tone = pickWordTone(letters, walk.place)
+  const nextLetter = walk.sample[walk.index + letters.length]
+  const isFieldName = nextLetter == ':' && walk.place != 'text'
 
-  appendPiece(walk, tone, letters)
+  if (isFieldName) {
+    appendPiece(walk, 'name', letters)
+  } else {
+    const tone = pickWordTone(letters, walk.place)
+
+    appendPiece(walk, tone, letters)
+  }
+
   walk.index += letters.length
 }
 

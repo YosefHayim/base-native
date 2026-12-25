@@ -107,6 +107,13 @@ function colorsAButtonSample() {
   })
 }
 
+function treatsAFieldCalledFromAsAName() {
+  const pieces = readCodePieces("<Calendar selected={{ from: 'May 12' }} />")
+
+  expect(findTone(pieces, 'name', 'from')).toBeDefined()
+  expect(findTone(pieces, 'keyword', 'from')).toBeUndefined()
+}
+
 function leavesAShellCommandPlain() {
   const pieces = readCodePieces('npx base-native add accordion')
 
@@ -126,6 +133,7 @@ function leavesAnEmptySampleEmpty() {
 describe('readCodePieces', function describeReadCodePieces() {
   test('colors keywords, strings, and components', colorsASample)
   test('colors a button sample', colorsAButtonSample)
+  test('treats a field called from as a name', treatsAFieldCalledFromAsAName)
   test('leaves a shell command plain', leavesAShellCommandPlain)
   test('leaves an empty sample empty', leavesAnEmptySampleEmpty)
 })

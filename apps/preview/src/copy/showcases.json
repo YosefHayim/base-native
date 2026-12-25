@@ -1,0 +1,16 @@
+{
+  "albumTitle": "Delete this album?",
+  "albumLine": "Lisbon 2027 and its 214 photos will leave all your devices.",
+  "albumDelete": "Delete album",
+  "albumKeep": "Keep it",
+  "albumDeleted": "Album deleted",
+  "albumDeletedLine": "You can bring it back for 30 days.",
+  "albumRestore": "Restore album",
+  "notificationsTitle": "Notifications",
+  "messages": "Messages",
+  "messagesLine": "From people you follow",
+  "reminders": "Trip reminders",
+  "remindersLine": "The evening before you leave",
+  "offers": "Offers",
+  "offersLine": "Turned off by your company"
+}

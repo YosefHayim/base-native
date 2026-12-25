@@ -2,6 +2,8 @@ import { createThemeStyleSheet } from 'base-native/theme'
 
 import type { ThemeMode } from 'base-native/theme-toggle'
 
+import { createDocsStyleSheet } from './docs-colors'
+
 function readStoredThemeName(): string | null {
   try {
     return window.localStorage.getItem('base-native-theme')
@@ -81,7 +83,7 @@ export function installThemeColors() {
   const nextStyle = document.createElement('style')
 
   nextStyle.id = 'bn-theme'
-  nextStyle.textContent = createThemeStyleSheet()
+  nextStyle.textContent = createThemeStyleSheet() + createDocsStyleSheet()
   document.head.append(nextStyle)
 }
 

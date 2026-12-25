@@ -1,0 +1,285 @@
+import type { ComponentType } from 'react'
+
+import type { CatalogueHref } from './catalogue'
+import { AccordionSample } from './samples/accordion-sample'
+import { ActionSheetSample } from './samples/action-sheet-sample'
+import { ActivityFeedSample } from './samples/activity-feed-sample'
+import { ActivityGaugeSample } from './samples/activity-gauge-sample'
+import { AlertDialogSample } from './samples/alert-dialog-sample'
+import { AlertSample } from './samples/alert-sample'
+import { AppBarSample } from './samples/app-bar-sample'
+import { AspectRatioSample } from './samples/aspect-ratio-sample'
+import { AttachmentSample } from './samples/attachment-sample'
+import { AvatarSample } from './samples/avatar-sample'
+import { BackgroundPatternSample } from './samples/background-pattern-sample'
+import { BadgeGroupSample } from './samples/badge-group-sample'
+import { BadgeSample } from './samples/badge-sample'
+import { BrandIconSample } from './samples/brand-icon-sample'
+import { BreadcrumbSample } from './samples/breadcrumb-sample'
+import { BubbleSample } from './samples/bubble-sample'
+import { ButtonGroupSample } from './samples/button-group-sample'
+import { ButtonSample } from './samples/button-sample'
+import { CalendarSample } from './samples/calendar-sample'
+import { CardHeaderSample } from './samples/card-header-sample'
+import { CardSample } from './samples/card-sample'
+import { CarouselSample } from './samples/carousel-sample'
+import { ChartSample } from './samples/chart-sample'
+import { CheckboxSample } from './samples/checkbox-sample'
+import { CodeBlockSample } from './samples/code-block-sample'
+import { CollapsibleSample } from './samples/collapsible-sample'
+import { ColorPickerSample } from './samples/color-picker-sample'
+import { ComboboxSample } from './samples/combobox-sample'
+import { CommandSample } from './samples/command-sample'
+import { ContextMenuSample } from './samples/context-menu-sample'
+import { CreditCardSample } from './samples/credit-card-sample'
+import { DatePickerSample } from './samples/date-picker-sample'
+import { DialogSample } from './samples/dialog-sample'
+import { DirectionSample } from './samples/direction-sample'
+import { DotSample } from './samples/dot-sample'
+import { DrawerSample } from './samples/drawer-sample'
+import { DropdownMenuSample } from './samples/dropdown-menu-sample'
+import { EmptySample } from './samples/empty-sample'
+import { FeaturedIconSample } from './samples/featured-icon-sample'
+import { FieldSample } from './samples/field-sample'
+import { FileIconSample } from './samples/file-icon-sample'
+import { FileUploadSample } from './samples/file-upload-sample'
+import { FilterBarSample } from './samples/filter-bar-sample'
+import { FlagSample } from './samples/flag-sample'
+import { FloatingButtonSample } from './samples/floating-button-sample'
+import { FormSample } from './samples/form-sample'
+import { GradientPickerSample } from './samples/gradient-picker-sample'
+import { HeaderNavigationSample } from './samples/header-navigation-sample'
+import { HintSample } from './samples/hint-sample'
+import { HoverCardSample } from './samples/hover-card-sample'
+import { IconSample } from './samples/icon-sample'
+import { IllustrationSample } from './samples/illustration-sample'
+import { ImagePickerSample } from './samples/image-picker-sample'
+import { ImageViewerSample } from './samples/image-viewer-sample'
+import { IndexBarSample } from './samples/index-bar-sample'
+import { InlineCtaSample } from './samples/inline-cta-sample'
+import { InputGroupSample } from './samples/input-group-sample'
+import { InputOtpSample } from './samples/input-otp-sample'
+import { ItemSample } from './samples/item-sample'
+import { KbdSample } from './samples/kbd-sample'
+import { LabelSample } from './samples/label-sample'
+import { MarkerSample } from './samples/marker-sample'
+import { MarketingBannersSample } from './samples/marketing-banners-sample'
+import { MarketingBlogSectionsSample } from './samples/marketing-blog-sections-sample'
+import { MarketingCareersSectionsSample } from './samples/marketing-careers-sections-sample'
+import { MarketingContactSectionsSample } from './samples/marketing-contact-sections-sample'
+import { MarketingContentRichTextSectionsSample } from './samples/marketing-content-rich-text-sections-sample'
+import { MarketingCtaSectionsSample } from './samples/marketing-cta-sections-sample'
+import { MarketingFaqSectionsSample } from './samples/marketing-faq-sections-sample'
+import { MarketingFeaturesSectionsSample } from './samples/marketing-features-sections-sample'
+import { MarketingFootersSample } from './samples/marketing-footers-sample'
+import { MarketingHeaderNavigationsSample } from './samples/marketing-header-navigations-sample'
+import { MarketingHeaderSectionsSample } from './samples/marketing-header-sections-sample'
+import { MarketingHeroHeadersSample } from './samples/marketing-hero-headers-sample'
+import { MarketingMetricsSectionsSample } from './samples/marketing-metrics-sections-sample'
+import { MarketingNewsletterCtasSample } from './samples/marketing-newsletter-ctas-sample'
+import { MarketingPricingSectionsSample } from './samples/marketing-pricing-sections-sample'
+import { MarketingSocialProofSectionsSample } from './samples/marketing-social-proof-sections-sample'
+import { MarketingTeamSectionsSample } from './samples/marketing-team-sections-sample'
+import { MarketingTestimonialSectionsSample } from './samples/marketing-testimonial-sections-sample'
+import { MaskedFieldSample } from './samples/masked-field-sample'
+import { MenubarSample } from './samples/menubar-sample'
+import { MessageSample } from './samples/message-sample'
+import { MessageScrollerSample } from './samples/message-scroller-sample'
+import { MetricSample } from './samples/metric-sample'
+import { MobileAppStoreButtonSample } from './samples/mobile-app-store-button-sample'
+import { NativeSelectSample } from './samples/native-select-sample'
+import { NavBarSample } from './samples/nav-bar-sample'
+import { NavigationMenuSample } from './samples/navigation-menu-sample'
+import { NoticeBarSample } from './samples/notice-bar-sample'
+import { PageHeaderSample } from './samples/page-header-sample'
+import { PaginationSample } from './samples/pagination-sample'
+import { PieChartSample } from './samples/pie-chart-sample'
+import { PlayButtonSample } from './samples/play-button-sample'
+import { PopoverSample } from './samples/popover-sample'
+import { ProgressSample } from './samples/progress-sample'
+import { ProgressStepsSample } from './samples/progress-steps-sample'
+import { PullToRefreshSample } from './samples/pull-to-refresh-sample'
+import { QrCodeSample } from './samples/qr-code-sample'
+import { QuestionnaireSample } from './samples/questionnaire-sample'
+import { RadarChartSample } from './samples/radar-chart-sample'
+import { RadioGroupSample } from './samples/radio-group-sample'
+import { RatingSample } from './samples/rating-sample'
+import { ResizableSample } from './samples/resizable-sample'
+import { ScrollAreaSample } from './samples/scroll-area-sample'
+import { SectionFooterSample } from './samples/section-footer-sample'
+import { SectionHeaderSample } from './samples/section-header-sample'
+import { SelectSample } from './samples/select-sample'
+import { SeparatorSample } from './samples/separator-sample'
+import { SheetSample } from './samples/sheet-sample'
+import { SidebarSample } from './samples/sidebar-sample'
+import { SkeletonSample } from './samples/skeleton-sample'
+import { SliderSample } from './samples/slider-sample'
+import { SocialButtonSample } from './samples/social-button-sample'
+import { SonnerSample } from './samples/sonner-sample'
+import { SortableTableSample } from './samples/sortable-table-sample'
+import { SpeedDialSample } from './samples/speed-dial-sample'
+import { SpinnerSample } from './samples/spinner-sample'
+import { StepperSample } from './samples/stepper-sample'
+import { SwipeActionSample } from './samples/swipe-action-sample'
+import { SwitchSample } from './samples/switch-sample'
+import { TabBarSample } from './samples/tab-bar-sample'
+import { TableSample } from './samples/table-sample'
+import { TabsSample } from './samples/tabs-sample'
+import { TagSample } from './samples/tag-sample'
+import { TextEditorsSample } from './samples/text-editors-sample'
+import { TextFieldSample } from './samples/text-field-sample'
+import { TextareaSample } from './samples/textarea-sample'
+import { TimelineSample } from './samples/timeline-sample'
+import { ToastSample } from './samples/toast-sample'
+import { ToggleGroupSample } from './samples/toggle-group-sample'
+import { ToggleSample } from './samples/toggle-sample'
+import { TooltipSample } from './samples/tooltip-sample'
+import { TraceSample } from './samples/trace-sample'
+import { TreeViewSample } from './samples/tree-view-sample'
+import { UtilityButtonsSample } from './samples/utility-buttons-sample'
+import { VideoPlayerSample } from './samples/video-player-sample'
+import { WheelPickerSample } from './samples/wheel-picker-sample'
+
+export const catalogueSamples: Record<CatalogueHref, ComponentType> = {
+  '/components/accordion': AccordionSample,
+  '/components/action-sheet': ActionSheetSample,
+  '/components/activity-feed': ActivityFeedSample,
+  '/components/activity-gauge': ActivityGaugeSample,
+  '/components/alert': AlertSample,
+  '/components/alert-dialog': AlertDialogSample,
+  '/components/app-bar': AppBarSample,
+  '/components/aspect-ratio': AspectRatioSample,
+  '/components/attachment': AttachmentSample,
+  '/components/avatar': AvatarSample,
+  '/components/background-pattern': BackgroundPatternSample,
+  '/components/badge': BadgeSample,
+  '/components/badge-group': BadgeGroupSample,
+  '/components/brand-icon': BrandIconSample,
+  '/components/breadcrumb': BreadcrumbSample,
+  '/components/bubble': BubbleSample,
+  '/components/button': ButtonSample,
+  '/components/button-group': ButtonGroupSample,
+  '/components/calendar': CalendarSample,
+  '/components/card': CardSample,
+  '/components/card-header': CardHeaderSample,
+  '/components/carousel': CarouselSample,
+  '/components/chart': ChartSample,
+  '/components/checkbox': CheckboxSample,
+  '/components/code-block': CodeBlockSample,
+  '/components/collapsible': CollapsibleSample,
+  '/components/color-picker': ColorPickerSample,
+  '/components/combobox': ComboboxSample,
+  '/components/command': CommandSample,
+  '/components/context-menu': ContextMenuSample,
+  '/components/credit-card': CreditCardSample,
+  '/components/date-picker': DatePickerSample,
+  '/components/dialog': DialogSample,
+  '/components/direction': DirectionSample,
+  '/components/dot': DotSample,
+  '/components/drawer': DrawerSample,
+  '/components/dropdown-menu': DropdownMenuSample,
+  '/components/empty': EmptySample,
+  '/components/featured-icon': FeaturedIconSample,
+  '/components/field': FieldSample,
+  '/components/file-icon': FileIconSample,
+  '/components/file-upload': FileUploadSample,
+  '/components/filter-bar': FilterBarSample,
+  '/components/flag': FlagSample,
+  '/components/floating-button': FloatingButtonSample,
+  '/components/form': FormSample,
+  '/components/gradient-picker': GradientPickerSample,
+  '/components/header-navigation': HeaderNavigationSample,
+  '/components/hint': HintSample,
+  '/components/hover-card': HoverCardSample,
+  '/components/icon': IconSample,
+  '/components/illustrations': IllustrationSample,
+  '/components/image-picker': ImagePickerSample,
+  '/components/image-viewer': ImageViewerSample,
+  '/components/index-bar': IndexBarSample,
+  '/components/inline-cta': InlineCtaSample,
+  '/components/input-group': InputGroupSample,
+  '/components/input-otp': InputOtpSample,
+  '/components/item': ItemSample,
+  '/components/kbd': KbdSample,
+  '/components/label': LabelSample,
+  '/components/marker': MarkerSample,
+  '/components/marketing-banners': MarketingBannersSample,
+  '/components/marketing-blog-sections': MarketingBlogSectionsSample,
+  '/components/marketing-careers-sections': MarketingCareersSectionsSample,
+  '/components/marketing-contact-sections': MarketingContactSectionsSample,
+  '/components/marketing-content-rich-text-sections':
+    MarketingContentRichTextSectionsSample,
+  '/components/marketing-cta-sections': MarketingCtaSectionsSample,
+  '/components/marketing-faq-sections': MarketingFaqSectionsSample,
+  '/components/marketing-features-sections': MarketingFeaturesSectionsSample,
+  '/components/marketing-footers': MarketingFootersSample,
+  '/components/marketing-header-navigations': MarketingHeaderNavigationsSample,
+  '/components/marketing-header-sections': MarketingHeaderSectionsSample,
+  '/components/marketing-hero-headers': MarketingHeroHeadersSample,
+  '/components/marketing-metrics-sections': MarketingMetricsSectionsSample,
+  '/components/marketing-newsletter-ctas': MarketingNewsletterCtasSample,
+  '/components/marketing-pricing-sections': MarketingPricingSectionsSample,
+  '/components/marketing-social-proof-sections':
+    MarketingSocialProofSectionsSample,
+  '/components/marketing-team-sections': MarketingTeamSectionsSample,
+  '/components/marketing-testimonial-sections':
+    MarketingTestimonialSectionsSample,
+  '/components/masked-field': MaskedFieldSample,
+  '/components/menubar': MenubarSample,
+  '/components/message': MessageSample,
+  '/components/message-scroller': MessageScrollerSample,
+  '/components/metric': MetricSample,
+  '/components/mobile-app-store-buttons': MobileAppStoreButtonSample,
+  '/components/native-select': NativeSelectSample,
+  '/components/nav-bar': NavBarSample,
+  '/components/navigation-menu': NavigationMenuSample,
+  '/components/notice-bar': NoticeBarSample,
+  '/components/page-header': PageHeaderSample,
+  '/components/pagination': PaginationSample,
+  '/components/pie-chart': PieChartSample,
+  '/components/play-button': PlayButtonSample,
+  '/components/popover': PopoverSample,
+  '/components/progress': ProgressSample,
+  '/components/progress-steps': ProgressStepsSample,
+  '/components/pull-to-refresh': PullToRefreshSample,
+  '/components/qr-code': QrCodeSample,
+  '/components/questionnaire': QuestionnaireSample,
+  '/components/radar-chart': RadarChartSample,
+  '/components/radio-group': RadioGroupSample,
+  '/components/rating': RatingSample,
+  '/components/resizable': ResizableSample,
+  '/components/scroll-area': ScrollAreaSample,
+  '/components/section-footer': SectionFooterSample,
+  '/components/section-header': SectionHeaderSample,
+  '/components/select': SelectSample,
+  '/components/separator': SeparatorSample,
+  '/components/sheet': SheetSample,
+  '/components/sidebar': SidebarSample,
+  '/components/skeleton': SkeletonSample,
+  '/components/slider': SliderSample,
+  '/components/social-button': SocialButtonSample,
+  '/components/sonner': SonnerSample,
+  '/components/sortable-table': SortableTableSample,
+  '/components/speed-dial': SpeedDialSample,
+  '/components/spinner': SpinnerSample,
+  '/components/stepper': StepperSample,
+  '/components/swipe-action': SwipeActionSample,
+  '/components/switch': SwitchSample,
+  '/components/tab-bar': TabBarSample,
+  '/components/table': TableSample,
+  '/components/tabs': TabsSample,
+  '/components/tag': TagSample,
+  '/components/text-editors': TextEditorsSample,
+  '/components/text-field': TextFieldSample,
+  '/components/textarea': TextareaSample,
+  '/components/timeline': TimelineSample,
+  '/components/toast': ToastSample,
+  '/components/toggle': ToggleSample,
+  '/components/toggle-group': ToggleGroupSample,
+  '/components/tooltip': TooltipSample,
+  '/components/trace': TraceSample,
+  '/components/tree-view': TreeViewSample,
+  '/components/utility-buttons': UtilityButtonsSample,
+  '/components/video-player': VideoPlayerSample,
+  '/components/wheel-picker': WheelPickerSample,
+}

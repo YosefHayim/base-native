@@ -1,6 +1,7 @@
 import { ComponentPage } from '@/docs/component-page'
 import en from '@/en.json'
 import { SwitchPreview } from '@/pages/switch-preview'
+import { SwitchShowcase } from '@/pages/switch-showcase'
 
 export function SwitchPage() {
   return (
@@ -13,6 +14,7 @@ export function SwitchPage() {
         installCommand: en.switchInstallCommand,
         manualImport: en.switchManualImport,
       }}
+      showcase={<SwitchShowcase />}
       title={en.switchTitle}
     >
       <SwitchPreview />

@@ -1,0 +1,263 @@
+import { Icon } from 'base-native/icon'
+import { theme } from 'base-native/theme'
+import { useRouter } from 'expo-router'
+import { useState } from 'react'
+import {
+  Modal,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TextInput,
+  type TextInputKeyPressEvent,
+  View,
+} from 'react-native'
+
+import en from '../en.json'
+import { docsColors } from './docs-colors'
+import { docsGroups } from './docs-groups'
+import { type FoundComponent, findComponents } from './find-components'
+
+interface ComponentSearchProps {
+  onClose: () => void
+}
+
+interface SearchRowProps {
+  component: FoundComponent
+  isHighlighted: boolean
+  onChoose: (component: FoundComponent) => void
+}
+
+export function ComponentSearch({ onClose }: ComponentSearchProps) {
+  const [typedText, setTypedText] = useState('')
+  const [highlightedPosition, setHighlightedPosition] = useState(0)
+
+  const router = useRouter()
+
+  const foundComponents = findComponents(docsGroups, typedText)
+  const highlightedComponent = foundComponents[highlightedPosition]
+  const isNothingFound = foundComponents.length == 0
+
+  function handleType(nextText: string) {
+    setTypedText(nextText)
+    setHighlightedPosition(0)
+  }
+
+  function handleChoose(component: FoundComponent) {
+    onClose()
+    router.push(component.link.href)
+  }
+
+  function handleSubmit() {
+    if (highlightedComponent == null) {
+      return
+    }
+
+    handleChoose(highlightedComponent)
+  }
+
+  function handleKeyPress(event: TextInputKeyPressEvent) {
+    const pressedKey = event.nativeEvent.key
+    const lastPosition = foundComponents.length - 1
+
+    if (pressedKey == 'ArrowDown') {
+      event.preventDefault()
+      setHighlightedPosition(Math.min(highlightedPosition + 1, lastPosition))
+    }
+
+    if (pressedKey == 'ArrowUp') {
+      event.preventDefault()
+      setHighlightedPosition(Math.max(highlightedPosition - 1, 0))
+    }
+  }
+
+  function showComponent(component: FoundComponent) {
+    return (
+      <SearchRow
+        key={component.link.href}
+        component={component}
+        isHighlighted={component == highlightedComponent}
+        onChoose={handleChoose}
+      />
+    )
+  }
+
+  return (
+    <Modal transparent visible onRequestClose={onClose}>
+      <View style={looks.screen}>
+        <Pressable
+          accessibilityLabel={en.closeMenu}
+          style={looks.scrim}
+          tabIndex={-1}
+          onPress={onClose}
+        />
+
+        <View accessibilityLabel={en.searchButton} style={looks.panel}>
+          <View style={looks.field}>
+            <Icon
+              color="mutedForeground"
+              height={18}
+              name="search"
+              width={18}
+            />
+            <TextInput
+              accessibilityLabel={en.searchButton}
+              autoCapitalize="none"
+              autoCorrect={false}
+              autoFocus
+              placeholder={en.searchPlaceholder}
+              placeholderTextColor={theme.mutedForeground}
+              style={looks.input}
+              value={typedText}
+              onChangeText={handleType}
+              onKeyPress={handleKeyPress}
+              onSubmitEditing={handleSubmit}
+            />
+          </View>
+
+          {isNothingFound && (
+            <View style={looks.empty}>
+              <Text style={looks.emptyTitle}>{en.searchEmptyTitle}</Text>
+              <Text style={looks.emptyLine}>{en.searchEmptyLine}</Text>
+            </View>
+          )}
+
+          {isNothingFound == false && (
+            <ScrollView
+              contentContainerStyle={looks.found}
+              keyboardShouldPersistTaps="handled"
+              style={looks.results}
+            >
+              {foundComponents.map(showComponent)}
+            </ScrollView>
+          )}
+        </View>
+      </View>
+    </Modal>
+  )
+}
+
+function SearchRow({ component, isHighlighted, onChoose }: SearchRowProps) {
+  const [isHovered, setIsHovered] = useState(false)
+
+  function handlePress() {
+    onChoose(component)
+  }
+
+  function handleHoverIn() {
+    setIsHovered(true)
+  }
+
+  function handleHoverOut() {
+    setIsHovered(false)
+  }
+
+  function keepHighlightedRowVisible(row: unknown) {
+    const canScroll = typeof Element != 'undefined' && row instanceof Element
+
+    if (isHighlighted && canScroll) {
+      row.scrollIntoView({ block: 'nearest' })
+    }
+  }
+
+  const isMarked = isHighlighted || isHovered
+
+  return (
+    <Pressable
+      ref={keepHighlightedRowVisible}
+      accessibilityRole="link"
+      style={[looks.row, isMarked && looks.markedRow]}
+      onHoverIn={handleHoverIn}
+      onHoverOut={handleHoverOut}
+      onPress={handlePress}
+    >
+      <Text style={looks.rowName}>{component.link.label}</Text>
+      <Text style={looks.rowGroup}>{component.groupTitle}</Text>
+    </Pressable>
+  )
+}
+
+const looks = StyleSheet.create({
+  screen: {
+    flex: 1,
+    alignItems: 'center',
+    paddingHorizontal: 16,
+    paddingTop: 96,
+  },
+  scrim: {
+    position: 'absolute',
+    top: 0,
+    bottom: 0,
+    start: 0,
+    end: 0,
+    backgroundColor: theme.scrim,
+  },
+  panel: {
+    width: '100%',
+    maxWidth: 560,
+    height: 440,
+    overflow: 'hidden',
+    borderRadius: 16,
+    borderCurve: 'continuous',
+    borderWidth: 1,
+    borderColor: theme.border,
+    backgroundColor: theme.background,
+  },
+  field: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    paddingHorizontal: 18,
+    borderBottomWidth: 1,
+    borderBottomColor: docsColors.hairline,
+  },
+  input: {
+    flex: 1,
+    height: 54,
+    color: theme.foreground,
+    fontSize: theme.bodySize,
+  },
+  results: {
+    flex: 1,
+  },
+  found: {
+    padding: 8,
+  },
+  row: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingHorizontal: 12,
+    paddingVertical: 10,
+    borderRadius: theme.radiusMedium,
+  },
+  markedRow: {
+    backgroundColor: theme.secondary,
+  },
+  rowName: {
+    color: theme.foreground,
+    fontSize: theme.labelSize,
+    fontWeight: '500',
+  },
+  rowGroup: {
+    color: theme.mutedForeground,
+    fontSize: 13,
+  },
+  empty: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 6,
+    padding: 24,
+  },
+  emptyTitle: {
+    color: theme.foreground,
+    fontSize: theme.bodySize,
+    fontWeight: '600',
+  },
+  emptyLine: {
+    color: theme.mutedForeground,
+    fontSize: theme.labelSize,
+    textAlign: 'center',
+  },
+})

@@ -11,6 +11,7 @@ interface ThemeColors {
   mutedForeground: string
   border: string
   input: string
+  switchTrack: string
   ring: string
   focusRing: string
   card: string
@@ -42,6 +43,7 @@ const COLOR_TOKENS: readonly ColorToken[] = [
   'mutedForeground',
   'border',
   'input',
+  'switchTrack',
   'ring',
   'focusRing',
   'card',
@@ -65,22 +67,23 @@ const lightColors: ThemeColors = {
   foreground: '#000000',
   primary: '#000000',
   primaryForeground: '#fafafa',
-  secondary: '#f5f5f5',
+  secondary: '#efeff1',
   secondaryForeground: '#171717',
   accent: '#f5f5f5',
-  mutedForeground: '#737373',
+  mutedForeground: '#6b6b70',
   border: '#e5e5e5',
   input: '#e5e5e5',
+  switchTrack: '#c8c8cd',
   ring: '#a1a1a1',
   focusRing: 'rgba(161, 161, 161, 0.5)',
   card: '#ffffff',
   sidebar: '#fafafa',
   scrim: 'rgba(0, 0, 0, 0.5)',
-  primaryPressed: 'rgba(0, 0, 0, 0.9)',
+  primaryPressed: 'rgba(0, 0, 0, 0.8)',
   destructive: '#dc2626',
   destructiveForeground: '#ffffff',
   destructivePressed: '#b91c1c',
-  secondaryPressed: '#e5e5e5',
+  secondaryPressed: '#e0e0e3',
   transparent: 'transparent',
   codePlain: '#000000',
   codeKeyword: '#AF00DB',
@@ -100,6 +103,7 @@ const darkColors: ThemeColors = {
   mutedForeground: '#a1a1aa',
   border: '#3f3f46',
   input: '#3f3f46',
+  switchTrack: '#52525b',
   ring: '#d4d4d8',
   focusRing: 'rgba(212, 212, 216, 0.45)',
   card: '#09090b',
@@ -142,7 +146,10 @@ export function createThemeStyleSheet(): string {
   const lightBlock = writeColorBlock(lightColors)
   const darkBlock = writeColorBlock(darkColors)
 
-  return `:root{${lightBlock}}:root[data-theme=dark]{${darkBlock}}`
+  return [
+    `[data-theme-scope=light],:root{${lightBlock}}`,
+    `[data-theme-scope=dark],:root[data-theme=dark]{${darkBlock}}`,
+  ].join('')
 }
 
 export const theme = {
@@ -156,6 +163,7 @@ export const theme = {
   mutedForeground: readColor('mutedForeground'),
   border: readColor('border'),
   input: readColor('input'),
+  switchTrack: readColor('switchTrack'),
   ring: readColor('ring'),
   focusRing: readColor('focusRing'),
   card: readColor('card'),

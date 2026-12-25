@@ -1,0 +1,21 @@
+{
+  "title": "Getting started",
+  "description": "From an empty folder to a control you own in three steps.",
+  "needsTitle": "What you need",
+  "needsLine": "A React Native or Expo app with React 19 and React Native 0.88 or newer. 71 of the 138 controls need nothing else. The other 67 draw icons or charts with react-native-svg.",
+  "needsCommand": "npx expo install react-native-svg",
+  "addTitle": "Add a control",
+  "addLine": "Run this in the root of your app.",
+  "addCommand": "npx base-native add button",
+  "addImport": "import { Button } from 'base-native/button'",
+  "filesLine": "The control and the two files it uses are now in your project.",
+  "files": "components/ui/button.tsx\ncomponents/ui/entrance.tsx\ncomponents/ui/theme.ts",
+  "useTitle": "Use it",
+  "useLine": "Import it like any other file of yours.",
+  "useCode": "import { Button } from './components/ui/button'\n\nexport function SaveBar() {\n  return <Button label=\"Save changes\" onPress={saveOrder} />\n}",
+  "useLabel": "Save changes",
+  "ownTitle": "Make it yours",
+  "ownLine": "Colors, corners and sizes live in theme.ts. Change a value there and every control you added follows. To change one control only, edit its file.",
+  "ownCode": "export const theme = {\n  radiusMedium: 8,\n  controlHeight: 36,\n  labelSize: 14,\n}",
+  "browse": "Browse the controls"
+}

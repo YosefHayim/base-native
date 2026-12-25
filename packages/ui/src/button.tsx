@@ -66,7 +66,13 @@ export function Button({
     const isPressed = pressed
 
     if (isPressed) {
-      return [looks.plate, chosenSize, chosenLook.plate, chosenLook.pressed]
+      return [
+        looks.plate,
+        chosenSize,
+        chosenLook.plate,
+        chosenLook.pressed,
+        looks.pressed,
+      ]
     }
 
     return [looks.plate, chosenSize, chosenLook.plate]
@@ -91,7 +97,11 @@ export function Button({
   function renderButtonFace({ pressed }: ButtonFaceProps) {
     const labelLook = pickLabelLook({ pressed })
 
-    return <Text style={labelLook}>{label}</Text>
+    return (
+      <Text numberOfLines={1} style={labelLook}>
+        {label}
+      </Text>
+    )
   }
 
   return (
@@ -100,6 +110,7 @@ export function Button({
         accessibilityRole="button"
         accessibilityState={{ disabled: isDisabled }}
         disabled={isDisabled}
+        hitSlop={readTouchMargin(chosenSize.height)}
         onPress={handlePress}
         style={pickPressedLook}
       >
@@ -110,10 +121,16 @@ export function Button({
 }
 
 const ICON_PADDING = 0
+const COMFORTABLE_TOUCH_HEIGHT = 44
+
+function readTouchMargin(buttonHeight: number) {
+  return (COMFORTABLE_TOUCH_HEIGHT - buttonHeight) / 2
+}
 
 const looks = StyleSheet.create({
   plate: {
     borderRadius: theme.radiusMedium,
+    borderCurve: 'continuous',
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -190,6 +207,9 @@ const looks = StyleSheet.create({
   },
   linkPressed: {
     backgroundColor: theme.transparent,
+  },
+  pressed: {
+    transform: [{ scale: 0.98 }],
   },
   disabled: {
     opacity: theme.disabledOpacity,

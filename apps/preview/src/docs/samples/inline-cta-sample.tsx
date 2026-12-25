@@ -1,7 +1,5 @@
 import { InlineCta } from 'base-native/inline-cta'
-import { theme } from 'base-native/theme'
-
-import copy from '@/copy/inline-cta.json'
+import { StyleSheet, View } from 'react-native'
 
 import { FittedSample } from './sample-frame'
 
@@ -11,43 +9,26 @@ export function InlineCtaSample() {
       sampleHeight={inlineCtaSampleHeight}
       sampleWidth={inlineCtaSampleWidth}
     >
-      <InlineCta
-        entrance="none"
-        layout="actions"
-        primaryLabel={copy.actionsPrimary}
-        secondaryLabel={copy.actionsSecondary}
-        supporting={copy.actionsSupporting}
-        title={copy.actionsTitle}
-      />
+      <View style={looks.page}>
+        <InlineCta
+          entrance="none"
+          layout="actions"
+          primaryLabel="Read"
+          secondaryLabel="Later"
+          supporting="Keep up to date."
+          title="Share notes"
+        />
+      </View>
     </FittedSample>
   )
 }
 
-// Line boxes and label widths of this copy. The card does not set them.
-const titleLineHeight = 22
-const labelLineHeight = 18
-const supportingLineWidth = 368
-const notNowLabelWidth = 55
-const readNoteLabelWidth = 92
-const smallButtonPad = theme.buttonPaddingSmall + theme.buttonPaddingSmall
-const notNowButtonWidth = notNowLabelWidth + smallButtonPad
-const readNoteButtonWidth = readNoteLabelWidth + smallButtonPad
-const buttonRowWidth = notNowButtonWidth + theme.actionGap + readNoteButtonWidth
-const cardBorderWidth = 1
-const copyWidthSlack = 8
-const inlineCtaSampleWidth =
-  theme.dialogPadding +
-  theme.dialogPadding +
-  cardBorderWidth +
-  cardBorderWidth +
-  supportingLineWidth +
-  theme.dialogGap +
-  buttonRowWidth +
-  copyWidthSlack
-const copyBlockHeight = titleLineHeight + theme.captionGap + labelLineHeight
-const inlineCtaSampleHeight =
-  theme.dialogPadding +
-  theme.dialogPadding +
-  cardBorderWidth +
-  cardBorderWidth +
-  copyBlockHeight
+const inlineCtaSampleWidth = 350
+const inlineCtaSampleHeight = 180
+
+const looks = StyleSheet.create({
+  page: {
+    flex: 1,
+    justifyContent: 'center',
+  },
+})
