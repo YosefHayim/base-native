@@ -231,7 +231,7 @@ export const catalogueEntries: CatalogueEntry[] = [
   createLiveCard('Image viewer', '/components/image-viewer'),
   createLiveCard('Index bar', '/components/index-bar'),
   createLiveCard('Input group', '/components/input-group'),
-  createLiveCard('Input otp', '/components/input-otp'),
+  createLiveCard('Input OTP', '/components/input-otp'),
   createLiveCard('Item', '/components/item'),
   createLiveCard('Kbd', '/components/kbd'),
   createLiveCard('Label', '/components/label'),

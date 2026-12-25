@@ -6,9 +6,10 @@ import {
   catalogueEntries,
   pickLiveEntries,
 } from './catalogue'
+import { type ComponentGroup, componentGroups } from './component-groups'
 
 export interface DocsLink {
-  href: '/' | CatalogueHref
+  href: '/' | '/getting-started' | '/components' | CatalogueHref
   label: string
 }
 
@@ -17,24 +18,42 @@ export interface DocsGroup {
   links: DocsLink[]
 }
 
-function createComponentLink(entry: CatalogueLiveEntry): DocsLink {
-  return {
-    href: entry.href,
-    label: entry.name,
-  }
+const liveEntries = pickLiveEntries(catalogueEntries)
+
+export function listGroupEntries(group: ComponentGroup): CatalogueLiveEntry[] {
+  return group.hrefs.flatMap(function findEntry(href) {
+    return liveEntries.filter(function hasHref(entry) {
+      return entry.href == href
+    })
+  })
 }
 
-const componentEntries = pickLiveEntries(catalogueEntries)
-export const componentLinks = componentEntries.map(createComponentLink)
+function createDocsGroup(group: ComponentGroup): DocsGroup {
+  const entries = listGroupEntries(group)
 
-export const allComponentsLink: DocsLink = {
-  href: '/',
-  label: en.componentsLink,
+  const links = entries.map(function createComponentLink(entry) {
+    return { href: entry.href, label: entry.name }
+  })
+
+  return { title: group.title, links }
 }
+
+const componentDocsGroups = componentGroups.map(createDocsGroup)
+
+export const componentLinks = componentDocsGroups.flatMap(
+  function readLinks(group) {
+    return group.links
+  },
+)
 
 export const docsGroups: DocsGroup[] = [
   {
-    title: en.componentsGroup,
-    links: [allComponentsLink, ...componentLinks],
+    title: en.startGroup,
+    links: [
+      { href: '/', label: en.overviewLink },
+      { href: '/getting-started', label: en.gettingStartedLink },
+      { href: '/components', label: en.componentsLink },
+    ],
   },
+  ...componentDocsGroups,
 ]

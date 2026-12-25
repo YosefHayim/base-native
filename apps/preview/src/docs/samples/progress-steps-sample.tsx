@@ -9,25 +9,18 @@ export function ProgressStepsSample() {
   return (
     <FittedSample
       sampleHeight={progressSampleHeight}
-      sampleWidth={progressSampleWidth}
+      sampleWidth={theme.dialogMaxWidth}
     >
       <ProgressSteps
         currentLead={copy.currentLead}
         entrance="none"
         layout="horizontal"
         startingId={copy.startingId}
-        steps={copy.steps}
+        steps={copy.steps.slice(0, shownStepCount)}
       />
     </FittedSample>
   )
 }
 
-// 14px copy lays out on an 18px line. The track does not set a line height.
-const labelLineHeight = 18
-const progressSampleWidth = theme.dialogMaxWidth
-const progressSampleHeight =
-  labelLineHeight +
-  theme.actionGap +
-  theme.controlHeightSmall +
-  theme.captionGap +
-  labelLineHeight
+const shownStepCount = 3
+const progressSampleHeight = 90

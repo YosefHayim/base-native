@@ -11,30 +11,39 @@ import { StyleSheet, Text, View } from 'react-native'
 
 import copy from '@/copy/item.json'
 
+import { FittedSample } from './sample-frame'
+
 export function ItemSample() {
   return (
-    <View style={looks.plate}>
-      <Item entrance="none" variant="outline">
-        <ItemMedia variant="icon">
-          <Text style={looks.words}>{copy.mediaMark}</Text>
-        </ItemMedia>
+    <FittedSample sampleHeight={itemSampleHeight} sampleWidth={itemSampleWidth}>
+      <View style={looks.page}>
+        <Item entrance="none" variant="outline">
+          <ItemMedia variant="icon">
+            <Text style={looks.words}>{copy.mediaMark}</Text>
+          </ItemMedia>
 
-        <ItemContent>
-          <ItemTitle>{copy.rowTitle}</ItemTitle>
-          <ItemDescription>{copy.rowDescription}</ItemDescription>
-        </ItemContent>
+          <ItemContent>
+            <ItemTitle>{copy.rowTitle}</ItemTitle>
+            <ItemDescription>{shortDescription}</ItemDescription>
+          </ItemContent>
 
-        <ItemActions>
-          <Text style={looks.words}>{copy.actionLabel}</Text>
-        </ItemActions>
-      </Item>
-    </View>
+          <ItemActions>
+            <Text style={looks.words}>{copy.actionLabel}</Text>
+          </ItemActions>
+        </Item>
+      </View>
+    </FittedSample>
   )
 }
 
+const shortDescription = 'Updated today.'
+const itemSampleWidth = 280
+const itemSampleHeight = 120
+
 const looks = StyleSheet.create({
-  plate: {
-    alignSelf: 'stretch',
+  page: {
+    flex: 1,
+    justifyContent: 'center',
   },
   words: {
     color: theme.foreground,

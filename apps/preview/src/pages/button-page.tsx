@@ -1,6 +1,7 @@
 import { ComponentPage } from '@/docs/component-page'
 import en from '@/en.json'
 import { ButtonPreview } from '@/pages/button-preview'
+import { ButtonShowcase } from '@/pages/button-showcase'
 
 export function ButtonPage() {
   return (
@@ -13,6 +14,7 @@ export function ButtonPage() {
         installCommand: en.buttonInstallCommand,
         manualImport: en.buttonManualImport,
       }}
+      showcase={<ButtonShowcase />}
       title={en.buttonTitle}
     >
       <ButtonPreview />

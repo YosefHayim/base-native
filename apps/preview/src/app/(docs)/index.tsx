@@ -1,5 +1,5 @@
-import { ComponentsScreen } from '@/pages/components-screen'
+import { HomeScreen } from '@/pages/home-screen'
 
-export default function ComponentsRoute() {
-  return <ComponentsScreen />
+export default function HomeRoute() {
+  return <HomeScreen />
 }

@@ -1,0 +1,39 @@
+import { SwipeAction, type SwipeButton } from 'base-native/swipe-action'
+import { theme } from 'base-native/theme'
+import { StyleSheet, View } from 'react-native'
+
+import copy from '@/copy/swipe-action.json'
+
+export function SwipeActionSample() {
+  return (
+    <View style={looks.list}>
+      <SwipeAction
+        detail="Friday, 08:40"
+        entrance="none"
+        title="Flight to Oslo"
+        trailingButtons={bookingButtons}
+      />
+      <SwipeAction
+        defaultRest="trailing"
+        detail="2 nights"
+        entrance="none"
+        title="Hotel"
+        trailingButtons={bookingButtons}
+      />
+    </View>
+  )
+}
+
+const listWidth = 224
+
+const looks = StyleSheet.create({
+  list: {
+    width: listWidth,
+    gap: theme.actionGap,
+  },
+})
+
+const bookingButtons: readonly SwipeButton[] = [
+  { name: 'more', label: copy.more, tone: 'plain' },
+  { name: 'delete', label: copy.delete, tone: 'danger' },
+]

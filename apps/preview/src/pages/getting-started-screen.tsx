@@ -1,0 +1,135 @@
+import { Button } from 'base-native/button'
+import { theme } from 'base-native/theme'
+import { useRouter } from 'expo-router'
+import type { ReactNode } from 'react'
+import { StyleSheet, Text, View } from 'react-native'
+
+import copy from '@/copy/getting-started.json'
+import { CodeBox } from '@/docs/code-box'
+import { docsColors } from '@/docs/docs-colors'
+import { InstallSection } from '@/docs/install-section'
+import { PageTitle } from '@/docs/page-title'
+
+interface StepProps {
+  title: string
+  line: string
+  children: ReactNode
+}
+
+export function GettingStartedScreen() {
+  const router = useRouter()
+
+  function handleBrowse() {
+    router.push('/components')
+  }
+
+  return (
+    <View style={looks.page}>
+      <PageTitle title={copy.title} />
+
+      <View style={looks.heading}>
+        <Text aria-level={1} role="heading" style={looks.title}>
+          {copy.title}
+        </Text>
+        <Text style={looks.line}>{copy.description}</Text>
+      </View>
+
+      <Step line={copy.needsLine} title={copy.needsTitle}>
+        <CodeBox sample={copy.needsCommand} />
+      </Step>
+
+      <Step line={copy.addLine} title={copy.addTitle}>
+        <InstallSection
+          manualImport={copy.addImport}
+          npmCommand={copy.addCommand}
+        />
+        <Text style={looks.line}>{copy.filesLine}</Text>
+        <CodeBox sample={copy.files} />
+      </Step>
+
+      <Step line={copy.useLine} title={copy.useTitle}>
+        <View style={looks.live}>
+          <Button entrance="none" label={copy.useLabel} />
+        </View>
+        <CodeBox sample={copy.useCode} />
+      </Step>
+
+      <Step line={copy.ownLine} title={copy.ownTitle}>
+        <CodeBox sample={copy.ownCode} />
+      </Step>
+
+      <View style={looks.ending}>
+        <Button
+          entrance="none"
+          label={copy.browse}
+          size="large"
+          onPress={handleBrowse}
+        />
+      </View>
+    </View>
+  )
+}
+
+function Step({ title, line, children }: StepProps) {
+  return (
+    <View style={looks.step}>
+      <View style={looks.stepHeading}>
+        <Text aria-level={2} role="heading" style={looks.stepTitle}>
+          {title}
+        </Text>
+        <Text style={looks.line}>{line}</Text>
+      </View>
+      {children}
+    </View>
+  )
+}
+
+const looks = StyleSheet.create({
+  page: {
+    width: '100%',
+    maxWidth: 1000,
+    alignItems: 'flex-start',
+    gap: 60,
+  },
+  heading: {
+    gap: 12,
+  },
+  title: {
+    color: theme.foreground,
+    fontSize: 40,
+    fontWeight: '600',
+    letterSpacing: -1.2,
+    lineHeight: 46,
+  },
+  line: {
+    color: theme.mutedForeground,
+    fontSize: 16,
+    lineHeight: 26,
+  },
+  step: {
+    width: '100%',
+    maxWidth: 760,
+    gap: 16,
+  },
+  stepHeading: {
+    gap: 6,
+  },
+  stepTitle: {
+    color: theme.foreground,
+    fontSize: 24,
+    fontWeight: '600',
+    letterSpacing: -0.5,
+  },
+  live: {
+    alignItems: 'center',
+    paddingVertical: 48,
+    borderWidth: 1,
+    borderColor: docsColors.hairline,
+    borderRadius: 16,
+    borderCurve: 'continuous',
+    backgroundColor: docsColors.stage,
+  },
+  ending: {
+    alignItems: 'flex-start',
+  },
+})

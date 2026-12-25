@@ -1,32 +1,39 @@
 import { theme } from 'base-native/theme'
-import { Pressable, StyleSheet, Text } from 'react-native'
+import { StyleSheet, View } from 'react-native'
 
-import copy from '@/copy/command.json'
+import { StillMenu, StillNote, StillRow } from './still-parts'
 
 export function CommandSample() {
   return (
-    <Pressable accessibilityRole="button" style={looks.trigger}>
-      <Text style={looks.triggerLabel}>{copy.openLabel}</Text>
-    </Pressable>
+    <View style={looks.palette}>
+      <StillMenu>
+        <View style={looks.search}>
+          <StillNote>{placeholder}</StillNote>
+        </View>
+        <StillRow isHighlighted label={newNote} />
+        <StillRow label={searchNotes} />
+        <StillRow label={openSettings} />
+      </StillMenu>
+    </View>
   )
 }
 
-const triggerBorderWidth = 1
+const placeholder = 'Type a command…'
+const newNote = 'New note'
+const searchNotes = 'Search notes'
+const openSettings = 'Open settings'
+const borderWidth = 1
 
 const looks = StyleSheet.create({
-  trigger: {
-    alignSelf: 'flex-start',
+  palette: {
+    alignSelf: 'stretch',
+  },
+  search: {
     justifyContent: 'center',
     minHeight: theme.controlHeight,
-    paddingHorizontal: theme.buttonPaddingSmall,
-    borderWidth: triggerBorderWidth,
+    marginBottom: theme.captionGap,
+    paddingHorizontal: theme.actionGap,
+    borderBottomWidth: borderWidth,
     borderColor: theme.border,
-    borderRadius: theme.radiusMedium,
-    backgroundColor: theme.background,
-  },
-  triggerLabel: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-    fontWeight: '500',
   },
 })

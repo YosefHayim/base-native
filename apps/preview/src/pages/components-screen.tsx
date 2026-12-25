@@ -1,58 +1,144 @@
 import { theme } from 'base-native/theme'
-import { StyleSheet, Text, View } from 'react-native'
+import { useEffect } from 'react'
+import { StyleSheet, Text, useWindowDimensions, View } from 'react-native'
 
-import {
-  type CatalogueEntry,
-  catalogueEntries,
-  pickLiveEntries,
-} from '@/docs/catalogue'
-import {
-  CatalogueCard,
-  catalogueGridGap,
-  cataloguePageGap,
-  cataloguePageMaxWidth,
-} from '@/docs/catalogue-card'
+import type { CatalogueLiveEntry } from '@/docs/catalogue'
+import { CatalogueCard } from '@/docs/catalogue-card'
+import { type ComponentGroup, componentGroups } from '@/docs/component-groups'
+import { listGroupEntries } from '@/docs/docs-groups'
+import { PageTitle } from '@/docs/page-title'
 import en from '@/en.json'
 
-const componentEntries = pickLiveEntries(catalogueEntries)
-
-function showCatalogueCard(entry: CatalogueEntry) {
-  return <CatalogueCard key={entry.name} entry={entry} />
+interface GalleryCellProps {
+  entry: CatalogueLiveEntry
 }
 
 export function ComponentsScreen() {
+  useEffect(function scrollToLinkedGroup() {
+    if (typeof document == 'undefined') {
+      return
+    }
+
+    const groupId = window.location.hash.slice(1)
+
+    document.getElementById(groupId)?.scrollIntoView({ block: 'start' })
+  }, [])
+
   return (
     <View style={looks.page}>
-      <Text style={looks.title}>{en.componentsTitle}</Text>
-      <Text style={looks.paragraph}>{en.componentsBody}</Text>
-      <View style={looks.grid}>{componentEntries.map(showCatalogueCard)}</View>
+      <PageTitle title={en.componentsTitle} />
+
+      <View style={looks.heading}>
+        <Text aria-level={1} role="heading" style={looks.title}>
+          {en.componentsTitle}
+        </Text>
+        <Text style={looks.paragraph}>{en.componentsBody}</Text>
+      </View>
+
+      {componentGroups.map(showGroup)}
     </View>
   )
 }
 
+function showGroup(group: ComponentGroup) {
+  const entries = listGroupEntries(group)
+
+  return (
+    <View key={group.id} id={group.id} style={looks.group}>
+      <View style={looks.groupHeading}>
+        <Text aria-level={2} role="heading" style={looks.groupTitle}>
+          {group.title}
+        </Text>
+        <Text style={looks.groupLine}>{group.line}</Text>
+      </View>
+
+      <View style={looks.grid}>{entries.map(showCard)}</View>
+    </View>
+  )
+}
+
+function showCard(entry: CatalogueLiveEntry) {
+  return <GalleryCell key={entry.href} entry={entry} />
+}
+
+function GalleryCell({ entry }: GalleryCellProps) {
+  const viewport = useWindowDimensions()
+
+  return (
+    <View style={[looks.cell, pickCellWidth(viewport.width)]}>
+      <CatalogueCard entry={entry} />
+    </View>
+  )
+}
+
+function pickCellWidth(windowWidth: number) {
+  if (windowWidth >= 1180) {
+    return looks.thirdCell
+  }
+
+  if (windowWidth >= 640) {
+    return looks.halfCell
+  }
+
+  return looks.fullCell
+}
+
+const cellGap = 8
+
 const looks = StyleSheet.create({
   page: {
     width: '100%',
-    maxWidth: cataloguePageMaxWidth,
-    alignSelf: 'center',
-    gap: cataloguePageGap,
+    maxWidth: 1100,
+    gap: 40,
+  },
+  heading: {
+    gap: 12,
   },
   title: {
     color: theme.foreground,
-    fontSize: theme.pageTitleSize,
+    fontSize: 40,
     fontWeight: '600',
-    letterSpacing: -0.4,
+    letterSpacing: -1.2,
+    lineHeight: 46,
   },
   paragraph: {
-    color: theme.mutedForeground,
-    fontSize: theme.bodySize,
-    lineHeight: 24,
     maxWidth: 560,
+    color: theme.mutedForeground,
+    fontSize: 17,
+    lineHeight: 27,
+  },
+  group: {
+    gap: 18,
+    paddingTop: 24,
+  },
+  groupHeading: {
+    gap: 4,
+  },
+  groupTitle: {
+    color: theme.foreground,
+    fontSize: 24,
+    fontWeight: '600',
+    letterSpacing: -0.5,
+  },
+  groupLine: {
+    color: theme.mutedForeground,
+    fontSize: 15,
   },
   grid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    alignItems: 'flex-start',
-    gap: catalogueGridGap,
+    margin: -cellGap,
+  },
+  cell: {
+    padding: cellGap,
+  },
+  thirdCell: {
+    width: '33.333%',
+  },
+  halfCell: {
+    width: '50%',
+  },
+  fullCell: {
+    width: '100%',
   },
 })

@@ -1,33 +1,35 @@
+import { Button } from 'base-native/button'
 import { theme } from 'base-native/theme'
-import { Tooltip, TooltipTrigger } from 'base-native/tooltip'
-import { StyleSheet, Text } from 'react-native'
+import { StyleSheet, Text, View } from 'react-native'
 
 import copy from '@/copy/tooltip.json'
 
 export function TooltipSample() {
   return (
-    <Tooltip entrance="none">
-      <TooltipTrigger style={looks.trigger}>
-        <Text style={looks.triggerLabel}>{copy.trigger}</Text>
-      </TooltipTrigger>
-    </Tooltip>
+    <View style={looks.stack}>
+      <View style={looks.bubble}>
+        <Text style={looks.bubbleLabel}>{hint}</Text>
+      </View>
+      <Button entrance="none" label={copy.trigger} variant="outline" />
+    </View>
   )
 }
 
-const triggerBorderWidth = 1
+const hint = 'Add to your library'
 
 const looks = StyleSheet.create({
-  trigger: {
-    backgroundColor: theme.background,
-    borderColor: theme.border,
-    borderRadius: theme.radiusMedium,
-    borderWidth: triggerBorderWidth,
+  stack: {
+    alignItems: 'center',
+    gap: theme.captionGap,
+  },
+  bubble: {
     paddingHorizontal: theme.buttonPaddingSmall,
     paddingVertical: theme.captionGap,
+    borderRadius: theme.radiusMedium,
+    backgroundColor: theme.primary,
   },
-  triggerLabel: {
-    color: theme.foreground,
+  bubbleLabel: {
+    color: theme.primaryForeground,
     fontSize: theme.labelSize,
-    fontWeight: '500',
   },
 })

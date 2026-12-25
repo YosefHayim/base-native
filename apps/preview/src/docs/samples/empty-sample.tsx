@@ -9,7 +9,7 @@ import {
 } from 'base-native/empty'
 import { PlusMark } from 'base-native/marks'
 import { theme } from 'base-native/theme'
-import { StyleSheet } from 'react-native'
+import { StyleSheet, View } from 'react-native'
 
 import copy from '@/copy/empty.json'
 
@@ -21,49 +21,33 @@ export function EmptySample() {
       sampleHeight={emptySampleHeight}
       sampleWidth={emptySampleWidth}
     >
-      <Empty entrance="none" style={looks.frame}>
-        <EmptyHeader>
-          <EmptyMedia variant="icon">
-            <PlusMark color={theme.foreground} />
-          </EmptyMedia>
-          <EmptyTitle>{copy.featuredTitle}</EmptyTitle>
-          <EmptyDescription>{copy.featuredDescription}</EmptyDescription>
-        </EmptyHeader>
+      <View style={looks.page}>
+        <Empty entrance="none">
+          <EmptyHeader>
+            <EmptyMedia variant="icon">
+              <PlusMark color={theme.foreground} />
+            </EmptyMedia>
+            <EmptyTitle>{shortTitle}</EmptyTitle>
+            <EmptyDescription>{shortDescription}</EmptyDescription>
+          </EmptyHeader>
 
-        <EmptyContent>
-          <Button entrance="none" label={copy.featuredAction} />
-        </EmptyContent>
-      </Empty>
+          <EmptyContent>
+            <Button entrance="none" label={copy.featuredAction} />
+          </EmptyContent>
+        </Empty>
+      </View>
     </FittedSample>
   )
 }
 
+const shortTitle = 'No files yet'
+const shortDescription = 'Add one to begin.'
+const emptySampleWidth = 260
+const emptySampleHeight = 228
+
 const looks = StyleSheet.create({
-  frame: {
-    width: '100%',
+  page: {
+    flex: 1,
+    justifyContent: 'center',
   },
 })
-
-// The control sets a font size and no line height. The system font adds 3.
-const systemLineExtra = 3
-const labelLineHeight = theme.labelSize + systemLineExtra
-const titleLineHeight = theme.titleSize + systemLineExtra
-const emptyBorderWidth = 1
-const emptyMediaSide = 40
-const emptyHeaderChildCount = 3
-const emptyHeaderGapCount = emptyHeaderChildCount - 1
-const descriptionLineCount = 2
-const emptyHeaderHeight =
-  emptyMediaSide +
-  titleLineHeight +
-  labelLineHeight * descriptionLineCount +
-  theme.actionGap * emptyHeaderGapCount
-// Card content on the narrow grid, before the frame scales it.
-const narrowCardContentWidth = 220
-const emptySampleWidth = narrowCardContentWidth
-const emptySampleHeight =
-  theme.dialogPadding * 2 +
-  emptyBorderWidth * 2 +
-  emptyHeaderHeight +
-  theme.dialogGap +
-  theme.controlHeight

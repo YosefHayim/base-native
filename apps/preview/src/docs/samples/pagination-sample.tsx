@@ -15,42 +15,26 @@ export function PaginationSample() {
 
   return (
     <FittedSample
-      sampleHeight={paginationSampleHeight}
+      sampleHeight={theme.controlHeight}
       sampleWidth={paginationSampleWidth}
     >
       <PaginationNumbered
         currentLabel={currentPage}
         isFramed={false}
-        nextLabel={copy.next}
+        nextLabel="Next"
         onPickPage={handlePagePress}
         pageLabels={numberedPageLabels}
-        previousLabel={copy.previous}
-        showsBreak={true}
+        previousLabel="Back"
+        showsBreak={false}
       />
     </FittedSample>
   )
 }
 
-const pageCellCount = 5
-const pageGapCount = 4
-const sideGapCount = 2
-const letterWidth = 8
-const stepMarkSide = 16
-const stepMarkCount = 2
-const paginationSampleWidth =
-  copy.previous.length * letterWidth +
-  copy.next.length * letterWidth +
-  stepMarkSide * stepMarkCount +
-  theme.captionGap * stepMarkCount +
-  theme.buttonPaddingHorizontal * sideGapCount * 2 +
-  theme.controlHeight * pageCellCount +
-  theme.actionGap * pageGapCount +
-  theme.dialogGap * sideGapCount
-const paginationSampleHeight = theme.controlHeight
+const paginationSampleWidth = 320
 
 const numberedPageLabels: readonly string[] = [
   copy.pageOne,
   copy.pageTwo,
   copy.pageThree,
-  copy.pageTen,
 ]

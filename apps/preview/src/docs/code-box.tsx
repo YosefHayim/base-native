@@ -1,0 +1,106 @@
+import { theme } from 'base-native/theme'
+import { StyleSheet, Text, type TextStyle, View } from 'react-native'
+
+import en from '../en.json'
+import { type CodePiece, type CodeTone, readCodePieces } from './code-pieces'
+import { CopyCodeButton } from './copy-code-button'
+import { docsColors, pickCodeFont } from './docs-colors'
+
+interface CodeBoxProps {
+  sample: string
+}
+
+export function CodeBox({ sample }: CodeBoxProps) {
+  return (
+    <View style={looks.box}>
+      <View style={looks.body}>
+        <CodeText sample={sample} />
+      </View>
+
+      <CopyCodeButton
+        copiedLabel={en.copiedCode}
+        label={en.copyCode}
+        sample={sample}
+      />
+    </View>
+  )
+}
+
+export function CodeText({ sample }: CodeBoxProps) {
+  const pieces = readCodePieces(sample)
+
+  return (
+    <Text selectable style={looks.code}>
+      {pieces.map(showPiece)}
+    </Text>
+  )
+}
+
+function showPiece(piece: CodePiece) {
+  return (
+    <Text key={piece.start} style={pickPieceLook(piece.tone)}>
+      {piece.letters}
+    </Text>
+  )
+}
+
+const looks = StyleSheet.create({
+  box: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: 12,
+    borderWidth: 1,
+    borderColor: docsColors.hairline,
+    borderRadius: 12,
+    borderCurve: 'continuous',
+    backgroundColor: docsColors.stage,
+    paddingStart: 18,
+    paddingEnd: 8,
+    paddingVertical: 8,
+  },
+  body: {
+    flex: 1,
+    minWidth: 0,
+    paddingVertical: 5,
+  },
+  code: {
+    color: theme.codePlain,
+    fontFamily: pickCodeFont(),
+    fontSize: 13,
+    lineHeight: 22,
+  },
+  codePlain: {
+    color: theme.codePlain,
+  },
+  codeKeyword: {
+    color: theme.codeKeyword,
+  },
+  codeString: {
+    color: theme.codeString,
+  },
+  codeComponent: {
+    color: theme.codeComponent,
+  },
+  codeName: {
+    color: theme.codeName,
+  },
+})
+
+function pickPieceLook(tone: CodeTone): TextStyle {
+  switch (tone) {
+    case 'plain':
+      return looks.codePlain
+
+    case 'keyword':
+      return looks.codeKeyword
+
+    case 'string':
+      return looks.codeString
+
+    case 'component':
+      return looks.codeComponent
+
+    case 'name':
+      return looks.codeName
+  }
+}

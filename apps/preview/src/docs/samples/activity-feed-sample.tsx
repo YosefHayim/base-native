@@ -3,10 +3,10 @@ import { StyleSheet, View } from 'react-native'
 
 import copy from '@/copy/activity-feed.json'
 
+import { FittedSample } from './sample-frame'
+
 interface FeedActivity {
   action: string
-  fileKind: string
-  fileName: string | null
   isUnread: boolean
   personName: string
   timeLabel: string
@@ -14,17 +14,23 @@ interface FeedActivity {
 
 export function ActivityFeedSample() {
   return (
-    <View style={looks.plate}>
-      <ActivityFeed entrance="none" layout="connected">
-        {connectedActivities.map(showFeedActivity)}
-      </ActivityFeed>
-    </View>
+    <FittedSample sampleHeight={feedSampleHeight} sampleWidth={feedSampleWidth}>
+      <View style={looks.page}>
+        <ActivityFeed entrance="none" layout="connected">
+          {connectedActivities.map(showFeedActivity)}
+        </ActivityFeed>
+      </View>
+    </FittedSample>
   )
 }
 
+const feedSampleWidth = 280
+const feedSampleHeight = 168
+
 const looks = StyleSheet.create({
-  plate: {
-    alignSelf: 'stretch',
+  page: {
+    flex: 1,
+    justifyContent: 'center',
   },
 })
 
@@ -33,8 +39,8 @@ function showFeedActivity(activity: FeedActivity) {
     <ActivityFeedItem
       key={activity.personName}
       action={activity.action}
-      fileKind={activity.fileKind}
-      fileName={activity.fileName}
+      fileKind="document"
+      fileName={null}
       isUnread={activity.isUnread}
       personName={activity.personName}
       timeLabel={activity.timeLabel}
@@ -46,26 +52,14 @@ function showFeedActivity(activity: FeedActivity) {
 const connectedActivities: readonly FeedActivity[] = [
   {
     action: copy.firstAction,
-    fileKind: 'pdf',
-    fileName: copy.firstFileName,
     isUnread: true,
     personName: copy.firstPersonName,
     timeLabel: copy.firstTimeLabel,
   },
   {
     action: copy.secondAction,
-    fileKind: 'document',
-    fileName: null,
     isUnread: false,
     personName: copy.secondPersonName,
     timeLabel: copy.secondTimeLabel,
-  },
-  {
-    action: copy.thirdAction,
-    fileKind: 'document',
-    fileName: null,
-    isUnread: false,
-    personName: copy.thirdPersonName,
-    timeLabel: copy.thirdTimeLabel,
   },
 ]

@@ -1,29 +1,13 @@
 import { theme } from 'base-native/theme'
-import { Link, usePathname } from 'expo-router'
+import { usePathname } from 'expo-router'
 import { useEffect } from 'react'
 import { StyleSheet, Text } from 'react-native'
 
 import type { DocsLink } from './docs-groups'
+import { HoverLink } from './hover-link'
 
 interface DocsNavLinkProps {
   link: DocsLink
-}
-
-function scrollSidebarToHref(href: string) {
-  const isDocumentMissing = typeof document == 'undefined'
-
-  if (isDocumentMissing) {
-    return
-  }
-
-  const sidebarLink = document.querySelector(`a[href="${href}"]`)
-  const isMissing = sidebarLink == null
-
-  if (isMissing) {
-    return
-  }
-
-  sidebarLink.scrollIntoView({ block: 'nearest' })
 }
 
 export function DocsNavLink({ link }: DocsNavLinkProps) {
@@ -31,64 +15,55 @@ export function DocsNavLink({ link }: DocsNavLinkProps) {
   const isCurrent = pathname == link.href
 
   useEffect(
-    function scrollSidebarToCurrent() {
-      const isNotCurrent = isCurrent == false
-
-      if (isNotCurrent) {
+    function scrollMenuToCurrentPage() {
+      if (isCurrent == false || typeof document == 'undefined') {
         return
       }
 
-      scrollSidebarToHref(link.href)
+      const menuLink = document.querySelector(
+        `[role="navigation"] a[href$="${link.href}"]`,
+      )
+
+      menuLink?.scrollIntoView({ block: 'nearest' })
     },
     [isCurrent, link.href],
   )
 
-  function pickLinkLook() {
-    if (isCurrent) {
-      return looks.current
-    }
-
-    return looks.rest
-  }
-
-  const chosenLinkLook = pickLinkLook()
-
-  function pickLabelLook() {
-    if (isCurrent) {
-      return looks.currentLabel
-    }
-
-    return looks.restLabel
-  }
-
-  const chosenLabelLook = pickLabelLook()
-
   return (
-    <Link href={link.href} style={chosenLinkLook}>
-      <Text style={chosenLabelLook}>{link.label}</Text>
-    </Link>
+    <HoverLink
+      href={link.href}
+      hoveredStyle={looks.hovered}
+      style={[looks.link, isCurrent && looks.current]}
+    >
+      <Text
+        numberOfLines={1}
+        style={[looks.label, isCurrent && looks.currentLabel]}
+      >
+        {link.label}
+      </Text>
+    </HoverLink>
   )
 }
 
 const looks = StyleSheet.create({
-  rest: {
+  link: {
     paddingVertical: 6,
-    paddingHorizontal: 8,
+    paddingHorizontal: 10,
     borderRadius: theme.radiusMedium,
+  },
+  hovered: {
+    backgroundColor: theme.accent,
   },
   current: {
-    paddingVertical: 6,
-    paddingHorizontal: 8,
-    borderRadius: theme.radiusMedium,
     backgroundColor: theme.secondary,
   },
-  restLabel: {
+  label: {
     color: theme.mutedForeground,
     fontSize: theme.labelSize,
+    lineHeight: 20,
   },
   currentLabel: {
     color: theme.foreground,
-    fontSize: theme.labelSize,
     fontWeight: '500',
   },
 })

@@ -91,18 +91,18 @@
     },
     {
       "name": "Calendar mode",
-      "kind": "single",
-      "notes": "Optional."
+      "kind": "single | range",
+      "notes": "Default single. One day, or a start and an end."
     },
     {
       "name": "Calendar selected",
-      "kind": "Date | null",
-      "notes": "Optional."
+      "kind": "Date | null, or { from, to } for a range",
+      "notes": "The chosen day or range."
     },
     {
       "name": "Calendar onSelect",
-      "kind": "(day: Date) => void",
-      "notes": "Called when it is used."
+      "kind": "(day: Date) => void, or (span: { from, to }) => void",
+      "notes": "Called with the new day or range."
     }
   ]
 }

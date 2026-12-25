@@ -6,23 +6,15 @@ import {
   TableHeader,
   TableRow,
 } from 'base-native/table'
-import { theme } from 'base-native/theme'
-import { type StyleProp, StyleSheet, type ViewStyle } from 'react-native'
+import { StyleSheet, View } from 'react-native'
 
 import copy from '@/copy/table.json'
 
 import { FittedSample } from './sample-frame'
 
-interface DeskPerson {
-  desk: string
-  name: string
-  role: string
-}
-
-interface DeskColumn {
-  columnKey: keyof DeskPerson
-  heading: string
-  look: StyleProp<ViewStyle>
+interface Invoice {
+  invoiceNumber: string
+  status: string
 }
 
 export function TableSample() {
@@ -31,83 +23,46 @@ export function TableSample() {
       sampleHeight={tableSampleHeight}
       sampleWidth={tableSampleWidth}
     >
-      <Table entrance="none">
-        <TableHeader>
-          <TableRow>{deskColumns.map(showHeading)}</TableRow>
-        </TableHeader>
+      <View style={looks.page}>
+        <Table entrance="none">
+          <TableHeader>
+            <TableRow>
+              <TableHead style={looks.column}>{copy.invoiceHeading}</TableHead>
+              <TableHead style={looks.column}>{copy.statusHeading}</TableHead>
+            </TableRow>
+          </TableHeader>
 
-        <TableBody>{deskPeople.map(showPersonLine)}</TableBody>
-      </Table>
+          <TableBody>{invoices.map(showInvoiceLine)}</TableBody>
+        </Table>
+      </View>
     </FittedSample>
   )
 }
 
-const nameColumnWidth = theme.controlHeight * 4
-const roleColumnWidth = theme.controlHeight * 3
-const deskColumnWidth = theme.controlHeight * 3
-const tablePersonCount = 3
-const tableLineBorderWidth = 1
-// Extra gap keeps the row inside the horizontal scrollport.
-const tableSampleWidth =
-  nameColumnWidth + roleColumnWidth + deskColumnWidth + theme.actionGap
-const tableSampleHeight =
-  theme.controlHeightLarge +
-  tablePersonCount * theme.controlHeight +
-  (tablePersonCount + 1) * tableLineBorderWidth +
-  theme.actionGap
+const columnWidth = 132
+const tableSampleWidth = 270
+const tableSampleHeight = 148
 
 const looks = StyleSheet.create({
-  nameColumn: {
-    width: nameColumnWidth,
+  page: {
+    flex: 1,
+    justifyContent: 'center',
   },
-  roleColumn: {
-    width: roleColumnWidth,
-  },
-  deskColumn: {
-    width: deskColumnWidth,
+  column: {
+    width: columnWidth,
   },
 })
 
-function showHeading(column: DeskColumn) {
+function showInvoiceLine(invoice: Invoice) {
   return (
-    <TableHead key={column.columnKey} style={column.look}>
-      {column.heading}
-    </TableHead>
+    <TableRow key={invoice.invoiceNumber}>
+      <TableCell style={looks.column}>{invoice.invoiceNumber}</TableCell>
+      <TableCell style={looks.column}>{invoice.status}</TableCell>
+    </TableRow>
   )
 }
 
-function showPersonLine(person: DeskPerson) {
-  function showCell(column: DeskColumn) {
-    return (
-      <TableCell key={column.columnKey} style={column.look}>
-        {person[column.columnKey]}
-      </TableCell>
-    )
-  }
-
-  return <TableRow key={person.name}>{deskColumns.map(showCell)}</TableRow>
-}
-
-const deskColumns: readonly DeskColumn[] = [
-  { columnKey: 'name', heading: copy.nameHeading, look: looks.nameColumn },
-  { columnKey: 'role', heading: copy.roleHeading, look: looks.roleColumn },
-  { columnKey: 'desk', heading: copy.deskHeading, look: looks.deskColumn },
-]
-
-const deskPeople: readonly DeskPerson[] = [
-  {
-    desk: copy.firstPersonDesk,
-    name: copy.firstPersonName,
-    role: copy.firstPersonRole,
-  },
-  {
-    desk: copy.secondPersonDesk,
-    name: copy.secondPersonName,
-    role: copy.secondPersonRole,
-  },
-  {
-    desk: copy.thirdPersonDesk,
-    name: copy.thirdPersonName,
-    role: copy.thirdPersonRole,
-  },
+const invoices: readonly Invoice[] = [
+  { invoiceNumber: copy.firstInvoice, status: copy.firstStatus },
+  { invoiceNumber: copy.secondInvoice, status: copy.secondStatus },
 ]

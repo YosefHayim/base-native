@@ -1,0 +1,139 @@
+import { theme } from 'base-native/theme'
+import { StyleSheet, Text, useWindowDimensions, View } from 'react-native'
+
+import en from '../en.json'
+import { type ApiPart, type ApiRow, groupApiRows } from './api-parts'
+import { docsColors, pickCodeFont } from './docs-colors'
+
+const narrowWindowWidth = 768
+
+interface ApiTableProps {
+  controlName: string
+  rows: readonly ApiRow[]
+}
+
+export function ApiTable({ controlName, rows }: ApiTableProps) {
+  const viewport = useWindowDimensions()
+  const isNarrow = viewport.width < narrowWindowWidth
+  const parts = groupApiRows(controlName, rows)
+  const hasSeveralParts = parts.length > 1
+
+  function showRow(row: ApiRow) {
+    return (
+      <View
+        key={`${row.name}:${row.kind}`}
+        style={[looks.row, isNarrow && looks.stackedRow]}
+      >
+        <Text style={[looks.name, isNarrow == false && looks.nameColumn]}>
+          {row.name}
+        </Text>
+        <Text style={[looks.kind, isNarrow == false && looks.kindColumn]}>
+          {row.kind}
+        </Text>
+        <Text style={[looks.notes, isNarrow == false && looks.notesColumn]}>
+          {row.notes}
+        </Text>
+      </View>
+    )
+  }
+
+  function showPart(part: ApiPart) {
+    return (
+      <View key={part.partName} style={looks.part}>
+        {hasSeveralParts && <Text style={looks.partName}>{part.partName}</Text>}
+
+        <View style={looks.table}>
+          {isNarrow == false && (
+            <View style={[looks.row, looks.headingRow]}>
+              <Text style={[looks.heading, looks.nameColumn]}>
+                {en.apiProp}
+              </Text>
+              <Text style={[looks.heading, looks.kindColumn]}>
+                {en.apiType}
+              </Text>
+              <Text style={[looks.heading, looks.notesColumn]}>
+                {en.apiNotes}
+              </Text>
+            </View>
+          )}
+
+          {part.rows.map(showRow)}
+        </View>
+      </View>
+    )
+  }
+
+  return <View style={looks.parts}>{parts.map(showPart)}</View>
+}
+
+const looks = StyleSheet.create({
+  parts: {
+    gap: 28,
+  },
+  part: {
+    gap: 12,
+  },
+  partName: {
+    color: theme.foreground,
+    fontFamily: pickCodeFont(),
+    fontSize: theme.labelSize,
+    fontWeight: '600',
+  },
+  table: {
+    overflow: 'hidden',
+    borderWidth: 1,
+    borderColor: docsColors.hairline,
+    borderRadius: 12,
+    borderCurve: 'continuous',
+  },
+  row: {
+    flexDirection: 'row',
+    gap: 16,
+    paddingHorizontal: 18,
+    paddingVertical: 13,
+    borderBottomWidth: 1,
+    borderBottomColor: docsColors.hairline,
+    marginBottom: -1,
+  },
+  stackedRow: {
+    flexDirection: 'column',
+    gap: 4,
+  },
+  headingRow: {
+    paddingVertical: 10,
+    marginBottom: 0,
+    backgroundColor: docsColors.stage,
+  },
+  heading: {
+    color: theme.mutedForeground,
+    fontSize: 13,
+    fontWeight: '500',
+  },
+  nameColumn: {
+    width: 128,
+  },
+  kindColumn: {
+    flex: 5,
+  },
+  notesColumn: {
+    flex: 6,
+  },
+  name: {
+    color: theme.foreground,
+    fontFamily: pickCodeFont(),
+    fontSize: 13,
+    fontWeight: '600',
+    lineHeight: 20,
+  },
+  kind: {
+    color: docsColors.accent,
+    fontFamily: pickCodeFont(),
+    fontSize: 13,
+    lineHeight: 20,
+  },
+  notes: {
+    color: theme.mutedForeground,
+    fontSize: theme.labelSize,
+    lineHeight: 20,
+  },
+})
