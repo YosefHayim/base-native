@@ -1,0 +1,223 @@
+import { useEffect, useState } from 'react'
+import { Animated, Easing, StyleSheet, Text, View } from 'react-native'
+
+import { type ApprovalValue, RAIL_GAP, RAIL_WIDTH } from './approval-card-rules'
+import { CheckMark } from './check-mark'
+import { CloseMark } from './marks'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks, useTheme } from './theme-provider'
+import { useReducedMotion } from './use-reduced-motion'
+
+interface AnswerWordsProps {
+  value: ApprovalValue
+  words: string
+  timeLabel: string
+}
+
+interface HoldColors {
+  plate: string
+  ink: string
+}
+
+interface ApprovalAnswerProps extends AnswerWordsProps {
+  colors: HoldColors
+  // How wide the buttons were together. Zero when there were none.
+  buttonsWidth: number
+}
+
+interface ColoredWordsProps extends AnswerWordsProps {
+  color: string
+  quietColor: string
+}
+
+interface InkSweepProps extends AnswerWordsProps {
+  colors: HoldColors
+  rowWidth: number
+}
+
+// Stands where the buttons were, in the same height.
+export function ApprovalAnswer({
+  colors,
+  buttonsWidth,
+  ...answer
+}: ApprovalAnswerProps) {
+  const theme = useTheme()
+  const looks = useLooks(describeLooks)
+  const isMotionReduced = useReducedMotion()
+
+  const isJustApproved = answer.value == 'approved' && buttonsWidth > 0
+  const showsInk = isJustApproved && isMotionReduced == false
+
+  return (
+    <View style={looks.row}>
+      <ColoredWords
+        {...answer}
+        color={theme.foreground}
+        quietColor={theme.mutedForeground}
+      />
+
+      {showsInk && (
+        <InkSweep {...answer} colors={colors} rowWidth={buttonsWidth} />
+      )}
+    </View>
+  )
+}
+
+function ColoredWords({
+  value,
+  words,
+  timeLabel,
+  color,
+  quietColor,
+}: ColoredWordsProps) {
+  const looks = useLooks(describeLooks)
+
+  return (
+    <>
+      <View style={looks.mark}>
+        {value == 'approved' && <CheckMark color={color} />}
+        {value != 'approved' && <CloseMark color={quietColor} size={14} />}
+      </View>
+
+      <View style={looks.wordsAndTime}>
+        <Text style={[looks.words, { color }]}>{words}</Text>
+        <Text style={[looks.time, { color: quietColor }]}>{timeLabel}</Text>
+      </View>
+    </>
+  )
+}
+
+// The full button runs out over the whole row and leaves at its start. It
+// carries its own light words and never fades, so every moment can be read.
+function InkSweep({ colors, rowWidth, ...answer }: InkSweepProps) {
+  const looks = useLooks(describeLooks)
+  const rowSize = { width: rowWidth }
+
+  const [sweep] = useState(function createSweep() {
+    return new Animated.Value(0)
+  })
+
+  useEffect(
+    function sweepOnce() {
+      const move = Animated.timing(sweep, {
+        toValue: 1,
+        duration: SWEEP_MILLISECONDS,
+        easing: Easing.inOut(Easing.quad),
+        useNativeDriver: false,
+      })
+
+      move.start()
+    },
+    [sweep],
+  )
+
+  const arrivingWidth = sweep.interpolate({
+    inputRange: [0, 0.4],
+    outputRange: ['60%', '100%'],
+    extrapolate: 'clamp',
+  })
+
+  const leavingWidth = sweep.interpolate({
+    inputRange: [0.5, 1],
+    outputRange: ['100%', '0%'],
+    extrapolate: 'clamp',
+  })
+
+  return (
+    <Animated.View
+      aria-hidden={true}
+      pointerEvents="none"
+      style={[looks.arrivingInk, { width: arrivingWidth }]}
+    >
+      <View style={[looks.inkPlace, rowSize]}>
+        <Animated.View
+          style={[
+            looks.leavingInk,
+            { backgroundColor: colors.plate, width: leavingWidth },
+          ]}
+        >
+          <View style={[looks.row, looks.inkRow, rowSize]}>
+            <ColoredWords
+              {...answer}
+              color={colors.ink}
+              quietColor={colors.ink}
+            />
+          </View>
+        </Animated.View>
+      </View>
+    </Animated.View>
+  )
+}
+
+const SWEEP_MILLISECONDS = 720
+
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    row: {
+      flex: 1,
+      height: theme.controlHeightLarge,
+      flexDirection: 'row',
+      alignItems: 'center',
+      overflow: 'hidden',
+      gap: RAIL_GAP,
+      paddingEnd: 14,
+      borderRadius: theme.radiusMedium,
+      borderCurve: 'continuous',
+      backgroundColor: theme.secondary,
+    },
+    mark: {
+      width: RAIL_WIDTH,
+      alignItems: 'center',
+    },
+    // On a narrow card the time moves below the words, still in one button height.
+    wordsAndTime: {
+      flex: 1,
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      columnGap: 8,
+    },
+    words: {
+      fontSize: theme.labelSize,
+      fontWeight: '600',
+      lineHeight: theme.labelSize + 4,
+    },
+    time: {
+      fontSize: theme.labelSize - 1,
+      fontVariant: ['tabular-nums'],
+      lineHeight: theme.labelSize + 3,
+    },
+    arrivingInk: {
+      position: 'absolute',
+      top: 0,
+      bottom: 0,
+      end: 0,
+      overflow: 'hidden',
+    },
+    inkPlace: {
+      position: 'absolute',
+      top: 0,
+      bottom: 0,
+      end: 0,
+    },
+    leavingInk: {
+      position: 'absolute',
+      top: 0,
+      bottom: 0,
+      start: 0,
+      overflow: 'hidden',
+    },
+    inkRow: {
+      flexGrow: 0,
+      flexShrink: 0,
+      flexBasis: 'auto',
+      borderRadius: 0,
+      backgroundColor: theme.transparent,
+    },
+  })
+
+  return looks
+}
+
+prepareLooks(describeLooks)

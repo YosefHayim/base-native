@@ -48,6 +48,10 @@ function listTriedValues({ kind }: Setting): unknown[] {
     case 'choice':
       return [...kind.choices]
 
+    // Every control hands the name on to Entrance, so a few names are enough.
+    case 'entrance':
+      return ['none', 'fade', 'slide-start']
+
     case 'yes-no':
       return [true, false]
 
@@ -163,6 +167,18 @@ function hasSettingsToTry(_href: string, playground: Playground) {
   expect(listPanelSettings(playground).length).toBeGreaterThan(0)
 }
 
+function offersEveryEntrance(_href: string, playground: Playground) {
+  const entranceSettings = listAllSettings(playground).filter(
+    function isNamedEntrance(setting) {
+      return setting.name == 'entrance'
+    },
+  )
+
+  for (const setting of entranceSettings) {
+    expect(setting.kind, setting.id).toEqual({ type: 'entrance' })
+  }
+}
+
 function showsAnAmountForEveryNumber(_href: string, playground: Playground) {
   const startValues = readStartValues(playground)
 
@@ -265,6 +281,7 @@ function describePlaygrounds() {
     namesOnlyDocumentedSettings,
   )
   test.each(playgrounds)('%s has settings to try', hasSettingsToTry)
+  test.each(playgrounds)('%s offers every entrance', offersEveryEntrance)
   test.each(playgrounds)(
     '%s shows an amount for every number',
     showsAnAmountForEveryNumber,

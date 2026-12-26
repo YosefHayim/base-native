@@ -1,14 +1,123 @@
 {
   "title": "Time zone ribbon",
   "description": "Slide one line through the day of several cities to find an hour that suits all.",
-  "exampleTitle": "Example",
-  "exampleNote": "As it starts.",
-  "exampleName": "Default",
-  "exampleApi": "<TimeZoneRibbon />",
+  "showcaseTitle": "Kitchen plans, review call",
+  "showcaseDate": "Thursday, 14 January 2027",
+  "showcaseLabel": "Time of the review call",
+  "showcaseCities": [
+    { "name": "Tel Aviv", "offset": 120 },
+    { "name": "Lisbon", "offset": 0 },
+    { "name": "Mumbai", "offset": 330, "workStart": 600, "workEnd": 1140 },
+    { "name": "São Paulo", "offset": -180 }
+  ],
+  "showcaseSuits": "suits all four",
+  "showcaseOffWork": "Outside working hours in",
+  "showcaseSend": "Send the invitation",
+  "showcaseSent": "Invited all four for",
+  "showcaseChange": "Change the time",
+  "wednesday": "Wed",
+  "friday": "Fri",
+  "homeCity": { "name": "Tel Aviv", "offset": 120 },
+  "awayCity": { "name": "Mumbai", "offset": 330 },
+  "thirdCity": { "name": "São Paulo", "offset": -180 },
+  "daysTitle": "Across midnight",
+  "daysNote": "The first city is home. A city in another day says which one.",
+  "nextDayName": "Already tomorrow",
+  "nextDayApi": "nextDayLabel=\"Fri\"",
+  "nextDayCities": [
+    { "name": "San Francisco", "offset": -480 },
+    { "name": "Tokyo", "offset": 540 }
+  ],
+  "previousDayName": "Still yesterday",
+  "previousDayApi": "previousDayLabel=\"Wed\"",
+  "previousDayCities": [
+    { "name": "Auckland", "offset": 780 },
+    { "name": "Honolulu", "offset": -600 }
+  ],
+  "clockTitle": "Clock and workday",
+  "clockNote": "Offsets and working hours are minutes, so half and quarter hours fit.",
+  "twelveName": "12-hour clock",
+  "twelveApi": "hourCycle=\"h12\"\nstep={15}",
+  "twelveCities": [
+    { "name": "Boston", "offset": -300 },
+    { "name": "London", "offset": 0 },
+    { "name": "Kathmandu", "offset": 345 }
+  ],
+  "ownHoursName": "Own working hours",
+  "ownHoursApi": "workStart: 420, workEnd: 900",
+  "ownHoursCities": [
+    { "name": "Bakery, Porto", "offset": 0, "workStart": 300, "workEnd": 780 },
+    { "name": "Office, Berlin", "offset": 60 }
+  ],
   "installCommand": "npx base-native add time-zone-ribbon",
   "manualImport": "import { TimeZoneRibbon } from 'base-native/time-zone-ribbon'",
-  "codeSample": "import { TimeZoneRibbon } from 'base-native/time-zone-ribbon'\n\nexport function TimeZoneRibbonSample() {\n  return <TimeZoneRibbon />\n}",
+  "codeSample": "import {\n  listCitiesOffWork,\n  TimeZoneRibbon,\n} from 'base-native/time-zone-ribbon'\nimport { useState } from 'react'\nimport { Text, View } from 'react-native'\n\nconst cities = [\n  { name: 'Tel Aviv', offset: 120 },\n  { name: 'Lisbon', offset: 0 },\n  { name: 'Mumbai', offset: 330, workStart: 600, workEnd: 1140 },\n]\n\nexport function CallTime() {\n  const [minutes, setMinutes] = useState(870)\n  const citiesOffWork = listCitiesOffWork(cities, minutes)\n\n  return (\n    <View>\n      <TimeZoneRibbon\n        cities={cities}\n        label=\"Time of the call\"\n        value={minutes}\n        onValueChange={setMinutes}\n      />\n      {citiesOffWork.length == 0 && <Text>This suits everyone</Text>}\n    </View>\n  )\n}",
   "api": [
+    {
+      "name": "cities",
+      "kind": "{ name, offset, workStart?, workEnd? }[]",
+      "notes": "One ribbon each. The first city is home. offset is minutes ahead of UTC on that date: 330 is Mumbai. workStart and workEnd are minutes after midnight there, 540 and 1080 by default. Required."
+    },
+    {
+      "name": "value",
+      "kind": "number",
+      "notes": "The time in the first city, in minutes after midnight, when your app decides. 870 is 14:30."
+    },
+    {
+      "name": "defaultValue",
+      "kind": "number",
+      "notes": "The time at the start, when the ribbon decides. Default 720."
+    },
+    {
+      "name": "onValueChange",
+      "kind": "(minutesAfterMidnight: number) => void",
+      "notes": "Runs at every step while a finger, a mouse or a key moves the ribbons."
+    },
+    {
+      "name": "step",
+      "kind": "number",
+      "notes": "Minutes between two times. Default 30."
+    },
+    {
+      "name": "hourCycle",
+      "kind": "h23 | h12",
+      "notes": "14:30 or 2:30 PM. Default h23."
+    },
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "What a screen reader calls the ribbon. Default Time."
+    },
+    {
+      "name": "sharedLabel",
+      "kind": "string",
+      "notes": "What a screen reader adds in the marked hours. Default Everyone is at work."
+    },
+    {
+      "name": "previousDayLabel",
+      "kind": "string",
+      "notes": "Stands beside a time in the day before the first city's. Default Day before."
+    },
+    {
+      "name": "nextDayLabel",
+      "kind": "string",
+      "notes": "Stands beside a time in the day after the first city's. Default Next day."
+    },
+    {
+      "name": "morningLabel",
+      "kind": "string",
+      "notes": "The word for the morning on a 12-hour clock. Default AM."
+    },
+    {
+      "name": "afternoonLabel",
+      "kind": "string",
+      "notes": "The word for the afternoon on a 12-hour clock. Default PM."
+    },
+    {
+      "name": "disabled",
+      "kind": "boolean",
+      "notes": "Shows the time but does not move. Off by default."
+    },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",

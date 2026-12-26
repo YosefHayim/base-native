@@ -1,3 +1,4 @@
+import { entrancePresets } from 'base-native/entrance'
 import {
   Select,
   SelectContent,
@@ -17,6 +18,7 @@ import { type LayoutChangeEvent, StyleSheet, Text, View } from 'react-native'
 
 import en from '@/en.json'
 
+import { EntranceTiles } from '../entrance-tiles'
 import type { Setting, SettingKind } from './settings'
 
 const FIRST_FIELD_WIDTH = 232
@@ -36,6 +38,8 @@ interface FieldProps<Kind> {
   shownValue: unknown
   onChange: (nextValue: unknown) => void
 }
+
+type EntranceFieldProps = Omit<FieldProps<never>, 'kind'>
 
 interface FieldRowProps {
   name: string
@@ -71,6 +75,15 @@ export function SettingField({
       return (
         <ChoiceField
           kind={kind}
+          name={label}
+          shownValue={shownValue}
+          onChange={onChange}
+        />
+      )
+
+    case 'entrance':
+      return (
+        <EntranceField
           name={label}
           shownValue={shownValue}
           onChange={onChange}
@@ -186,6 +199,26 @@ function ChoiceField({
         </SelectContent>
       </Select>
     </StackedField>
+  )
+}
+
+function EntranceField({ name, shownValue, onChange }: EntranceFieldProps) {
+  const looks = useLooks(describeLooks)
+
+  const chosenPreset = entrancePresets.find(function isShown(preset) {
+    return preset == shownValue
+  })
+
+  return (
+    <View style={looks.choiceField}>
+      <Text style={looks.name}>{name}</Text>
+      <EntranceTiles
+        chosenPreset={chosenPreset}
+        label={name}
+        size="sm"
+        onPress={onChange}
+      />
+    </View>
   )
 }
 

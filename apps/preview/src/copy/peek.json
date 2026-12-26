@@ -1,14 +1,94 @@
 {
   "title": "Peek",
-  "description": "Private words stay blurred and sharpen only under your finger.",
-  "exampleTitle": "Example",
-  "exampleNote": "As it starts.",
-  "exampleName": "Default",
-  "exampleApi": "<Peek />",
+  "description": "Private words stay soft and unreadable. A small lens sharpens only the part you point at.",
+  "showcaseAccount": "Everyday account",
+  "showcaseOwner": "Inês Valadares",
+  "showcaseBalanceLabel": "Balance",
+  "showcaseBalance": "€12,480.50",
+  "showcaseBank": "Halden",
+  "showcaseNumberLabel": "Card number",
+  "showcaseNumber": "4929 1877 0463 2208",
+  "showcaseExpiryLabel": "Expires",
+  "showcaseExpiry": "09/29",
+  "showcaseCodeLabel": "Security code",
+  "showcaseCode": "614",
+  "showcaseShowAll": "Show everything",
+  "showcaseHideAll": "Hide everything",
+  "showcaseHint": "Point or hold to peek, press to show",
+  "sampleLabel": "Balance",
+  "sampleWords": "€12,480.50",
+  "sampleLensWords": "480",
+  "wordsTitle": "What it hides",
+  "wordsNote": "The words keep their own size and color. The lens grows with them.",
+  "codeName": "A code",
+  "codeApi": "textStyle={largeCode}",
+  "codeLabel": "Sign-in code",
+  "code": "482 913",
+  "addressName": "More than one line",
+  "addressApi": "{'Rua das Flores 28\\n1200-195 Lisboa'}",
+  "addressLabel": "Home address",
+  "address": "Rua das Flores 28, 3º\n1200-195 Lisboa\nPortugal",
+  "openTitle": "Who shows it",
+  "openNote": "The person, or your app with open.",
+  "openFirstName": "Shown at the start",
+  "openFirstApi": "defaultOpen",
+  "openFirstLabel": "Wi-Fi password",
+  "openFirstWords": "tangerine-lamp-52",
+  "appName": "Held by the app",
+  "appApi": "open={areAmountsShown}\nonOpenChange={setAreAmountsShown}",
+  "appSwitch": "Show amounts",
+  "appLabel": "Salary, March 2027",
+  "appWords": "€4,315.00",
+  "playgroundWords": "€12,480.50",
   "installCommand": "npx base-native add peek",
   "manualImport": "import { Peek } from 'base-native/peek'",
-  "codeSample": "import { Peek } from 'base-native/peek'\n\nexport function PeekSample() {\n  return <Peek />\n}",
+  "codeSample": "import { Peek } from 'base-native/peek'\n\nconst large = { fontSize: 32 }\n\nexport function Balance() {\n  return (\n    <Peek label=\"Balance\" textStyle={large}>\n      €12,480.50\n    </Peek>\n  )\n}",
   "api": [
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "What the words are, such as Balance. A screen reader says this instead of the hidden words. Required."
+    },
+    {
+      "name": "children",
+      "kind": "string",
+      "notes": "The private words. A new line in them starts a new line. Required."
+    },
+    {
+      "name": "open",
+      "kind": "boolean",
+      "notes": "Whether all the words show, when your app decides."
+    },
+    {
+      "name": "defaultOpen",
+      "kind": "boolean",
+      "notes": "Whether all the words show at the start, when the control decides. Off by default."
+    },
+    {
+      "name": "onOpenChange",
+      "kind": "(isOpen: boolean) => void",
+      "notes": "Runs when a press shows or hides all the words, and with false when the person leaves the app or the page. A peek through the lens does not count."
+    },
+    {
+      "name": "textStyle",
+      "kind": "StyleProp<TextStyle>",
+      "notes": "Size, weight and color of the words. The soft shapes take the same color."
+    },
+    {
+      "name": "hiddenLabel",
+      "kind": "string",
+      "notes": "What a screen reader says before the label while the words are hidden. Default Hidden."
+    },
+    {
+      "name": "revealLabel",
+      "kind": "string",
+      "notes": "What a screen reader says a press will do while the words are hidden. Default Reveal."
+    },
+    {
+      "name": "hideLabel",
+      "kind": "string",
+      "notes": "The same while the words show. Default Hide."
+    },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",

@@ -1,14 +1,112 @@
 {
   "title": "Price tug",
   "description": "Your offer against theirs on one rope. Pull it to find the price between.",
-  "exampleTitle": "Example",
-  "exampleNote": "As it starts.",
-  "exampleName": "Default",
-  "exampleApi": "<PriceTug />",
+  "showcase": {
+    "item": "Peugeot PX-10, 1974",
+    "seller": "Ines, Porto · 56 cm, new chain",
+    "you": "Your offer",
+    "likely": "Likely yes",
+    "send": "Send",
+    "sent": "Sent",
+    "sentNote": "Ines answers within the hour.",
+    "change": "Change my offer"
+  },
+  "offerLabel": "Your new offer",
+  "likelyTitle": "The likely part",
+  "likelyNote": "Give it likelyFrom and likelyTo. Inside it, the tag takes the accent.",
+  "insideName": "Inside the likely part",
+  "insideApi": "defaultValue={390}",
+  "outsideName": "Outside it",
+  "outsideApi": "defaultValue={350}",
+  "sidesTitle": "Sides and amounts",
+  "sidesNote": "Your price is always at the start, higher or lower than theirs.",
+  "sellerName": "You are the seller",
+  "sellerApi": "yourPrice={1850}\ntheirPrice={1500}\nstep={25}",
+  "sellerYours": "You ask",
+  "sellerTheirs": "Noah offers",
+  "formatName": "Amounts your way",
+  "formatApi": "formatPrice={writeRate}\ndefaultValue={3.5}\nstep={0.5}",
+  "formatYours": "Your rate",
+  "formatTheirs": "Their rate",
   "installCommand": "npx base-native add price-tug",
   "manualImport": "import { PriceTug } from 'base-native/price-tug'",
-  "codeSample": "import { PriceTug } from 'base-native/price-tug'\n\nexport function PriceTugSample() {\n  return <PriceTug />\n}",
+  "codeSample": "import { PriceTug } from 'base-native/price-tug'\nimport { useState } from 'react'\n\nexport function BikeOffer() {\n  const [price, setPrice] = useState(385)\n\n  return (\n    <PriceTug\n      currency=\"€\"\n      label=\"Your new offer\"\n      likelyFrom={375}\n      likelyTo={395}\n      onValueChange={setPrice}\n      theirPrice={420}\n      value={price}\n      yourPrice={340}\n    />\n  )\n}",
   "api": [
+    {
+      "name": "yourPrice",
+      "kind": "number",
+      "notes": "The price at the start of the rope. Required."
+    },
+    {
+      "name": "theirPrice",
+      "kind": "number",
+      "notes": "The price at the other end, higher or lower. Required."
+    },
+    {
+      "name": "value",
+      "kind": "number",
+      "notes": "The price on the tag, when your app holds it."
+    },
+    {
+      "name": "defaultValue",
+      "kind": "number",
+      "notes": "The price at the start, when the control holds it. Default halfway."
+    },
+    {
+      "name": "onValueChange",
+      "kind": "(price: number) => void",
+      "notes": "Runs with every new price, also while the knot is pulled, and when a changed yourPrice or theirPrice leaves the old price outside."
+    },
+    {
+      "name": "step",
+      "kind": "number",
+      "notes": "Prices are this far apart, counted from yours. Default 5."
+    },
+    {
+      "name": "likelyFrom",
+      "kind": "number",
+      "notes": "The lowest price that is likely to be accepted. Colors the rope together with likelyTo."
+    },
+    {
+      "name": "likelyTo",
+      "kind": "number",
+      "notes": "The highest price that is likely to be accepted."
+    },
+    {
+      "name": "currency",
+      "kind": "string",
+      "notes": "A sign in front of every amount. None by default."
+    },
+    {
+      "name": "formatPrice",
+      "kind": "(price: number) => string",
+      "notes": "Writes the amounts your own way, such as 1.250 kr. Default the currency, then the number with commas."
+    },
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "The name a screen reader says. Default Price."
+    },
+    {
+      "name": "yourLabel",
+      "kind": "string",
+      "notes": "The words over your price. Default You offer."
+    },
+    {
+      "name": "theirLabel",
+      "kind": "string",
+      "notes": "The words over their price. Default They ask."
+    },
+    {
+      "name": "likelyLabel",
+      "kind": "string",
+      "notes": "The words over the likely prices. Default Likely."
+    },
+    {
+      "name": "disabled",
+      "kind": "boolean",
+      "notes": "Fades it and lets nobody pull. Off by default."
+    },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",

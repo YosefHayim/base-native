@@ -171,6 +171,40 @@ function typesWhatTheAppHolds() {
   expect(code).toContain("import { Door } from 'base-native/door'")
 }
 
+function namesLongListsTheAppHolds() {
+  const saturdayGuests = ['Maya Levin', 'Tomás Pereira', 'Ines Carvalho']
+  const sundayGuests = ['Noa Friedman', 'Rui Almeida', 'Clara Oliveira']
+
+  const partyPlayground = createPlayground({
+    control: Door,
+    apiRows: [{ name: 'guests', kind: 'string[]', notes: '' }],
+    importsByPath: { 'base-native/door': { Door } },
+    dataTypes: { guests: 'string[]' },
+    start: (
+      <Door
+        guests={saturdayGuests}
+        onGuestsChange={changesSettingTo(
+          'guests',
+          sundayGuests,
+          'handleSundayPress',
+        )}
+        onOpenChange={changesSetting('open')}
+      />
+    ),
+  })
+
+  const code = writeCodeSample(partyPlayground, partyPlayground.start)
+
+  expect(code).toContain(
+    "const startGuests: string[] = ['Maya Levin', 'Tomás Pereira', 'Ines Carvalho']",
+  )
+  expect(code).toContain(
+    "const nextGuests: string[] = ['Noa Friedman', 'Rui Almeida', 'Clara Oliveira']",
+  )
+  expect(code).toContain('useState<string[]>(startGuests)')
+  expect(code).toContain('setGuests(nextGuests)')
+}
+
 function writesPartsOfAGroup() {
   const shelfPlayground = createPlayground({
     control: Shelf.Root,
@@ -232,6 +266,7 @@ function describeCodeSample() {
     keepsAHeldSettingAtItsDefault,
   )
   test('types a list the app holds, without an import', typesWhatTheAppHolds)
+  test('gives a long list the app holds a name', namesLongListsTheAppHolds)
   test('writes a part of a group with its group', writesPartsOfAGroup)
   test('quotes typed words safely', quotesTypedWords)
   test('puts long data above the component', liftsLongDataOutOfTheDrawing)

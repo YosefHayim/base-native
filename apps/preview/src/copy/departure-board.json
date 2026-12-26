@@ -1,18 +1,153 @@
 {
   "title": "Departure board",
-  "description": "Letters that flip over one by one when the words change.",
-  "exampleTitle": "Example",
-  "exampleNote": "As it starts.",
-  "exampleName": "Default",
-  "exampleApi": "<DepartureBoard />",
+  "description": "Rows of split flaps that turn over, letter by letter, when the text changes.",
+  "showcaseTitle": "Porto Campanhã",
+  "showcaseDay": "Thursday 15 April 2027",
+  "showcaseBoardLabel": "Departures from Porto Campanhã",
+  "showcaseNext": "Next update",
+  "showcaseAgain": "Start again",
+  "timeTitle": "Time",
+  "toTitle": "To",
+  "platformTitle": "Plat",
+  "platformLabel": "Platform",
+  "delayTitle": "Delay",
+  "showcaseUpdates": [
+    {
+      "clock": "14:36",
+      "news": "Lisboa is 12 minutes late.",
+      "rows": [
+        ["14:40", "Aveiro", "3", ""],
+        ["14:52", "Lisboa", "5", "+12"],
+        ["15:05", "Braga", "1", ""],
+        ["15:15", "Valença", "8", ""]
+      ]
+    },
+    {
+      "clock": "14:39",
+      "news": "Braga moved to platform 11.",
+      "rows": [
+        ["14:40", "Aveiro", "3", ""],
+        ["14:52", "Lisboa", "5", "+20"],
+        ["15:05", "Braga", "11", ""],
+        ["15:15", "Valença", "8", "+5"]
+      ]
+    },
+    {
+      "clock": "14:44",
+      "news": "Aveiro has left. Régua is new.",
+      "rows": [
+        ["14:52", "Lisboa", "5", "+20"],
+        ["15:05", "Braga", "11", ""],
+        ["15:15", "Valença", "8", "+5"],
+        ["15:22", "Régua", "2", ""]
+      ]
+    },
+    {
+      "clock": "14:58",
+      "news": "Lisboa is catching up, on platform 7.",
+      "rows": [
+        ["14:52", "Lisboa", "7", "+9"],
+        ["15:05", "Braga", "11", ""],
+        ["15:15", "Valença", "8", ""],
+        ["15:22", "Régua", "2", "+3"]
+      ]
+    }
+  ],
+  "sampleRows": [["Lisboa", "5"], ["Braga", "1"], ["Valença", "8"]],
+  "sampleLabel": "Trains and their platforms",
+  "useTitle": "What it can say",
+  "useNote": "Only the letters that change turn over.",
+  "messageName": "One line",
+  "messageApi": "columns={[{ cells: 13 }]}\nrows={[[line]]}",
+  "messageLabel": "Sign on the door",
+  "messageLines": ["Open until 22", "Back at 16:30", "Kitchen shut"],
+  "messageNext": "Change the sign",
+  "pricesName": "A price list",
+  "pricesApi": "{ cells: 4, align: 'end', accent: true }",
+  "pricesLabel": "Coffee prices",
+  "coffeeTitle": "Coffee",
+  "priceTitle": "Euro",
+  "prices": [["Espresso", "1.10"], ["Galão", "1.80"], ["Flat white", "2.60"]],
+  "sizeTitle": "Size",
+  "sizeNote": "size is sm, md or lg. On a narrow screen the cells get narrower together.",
+  "smallName": "Small",
+  "smallApi": "size=\"sm\"",
+  "smallText": "Gate B14 open",
+  "mediumName": "Medium",
+  "mediumApi": "size=\"md\"",
+  "mediumText": "Gate B14",
+  "largeName": "Large",
+  "largeApi": "size=\"lg\"",
+  "largeText": "20:45",
+  "languageTitle": "Right to left",
+  "languageNote": "Hebrew and Arabic fill the cells from the right. Times still read from the left.",
+  "hebrewName": "Hebrew",
+  "hebrewApi": "<DirectionProvider direction=\"rtl\">",
+  "hebrewLabel": "רכבות מתל אביב",
+  "hebrewTimeTitle": "שעה",
+  "hebrewToTitle": "אל",
+  "hebrewPlatformTitle": "רציף",
+  "hebrewRows": [
+    ["18:04", "חיפה", "3"],
+    ["18:12", "ירושלים", "1"],
+    ["18:21", "באר שבע", "6"]
+  ],
+  "playgroundUpdate": "Next update",
+  "playgroundRows": [["14:52", "Lisboa", "5"], ["15:05", "Braga", "1"]],
+  "playgroundNextRows": [["15:05", "Braga", "11"], ["15:22", "Régua", "2"]],
   "installCommand": "npx base-native add departure-board",
   "manualImport": "import { DepartureBoard } from 'base-native/departure-board'",
-  "codeSample": "import { DepartureBoard } from 'base-native/departure-board'\n\nexport function DepartureBoardSample() {\n  return <DepartureBoard />\n}",
+  "codeSample": "import { DepartureBoard } from 'base-native/departure-board'\n\nexport function TrainBoard() {\n  return (\n    <DepartureBoard\n      columns={[\n        { title: 'Time', cells: 5 },\n        { title: 'To', cells: 7 },\n        { title: 'Delay', cells: 3, accent: true },\n      ]}\n      label=\"Departures from Porto\"\n      rows={[\n        ['14:52', 'Lisboa', '+12'],\n        ['15:05', 'Braga', ''],\n      ]}\n    />\n  )\n}",
   "api": [
+    {
+      "name": "rows",
+      "kind": "string[][]",
+      "notes": "The text of every row, one string for each column. Letters turn over when it changes. Required."
+    },
+    {
+      "name": "columns",
+      "kind": "DepartureBoardColumn[]",
+      "notes": "How many cells each column has. A longer text is cut off. Required."
+    },
+    {
+      "name": "DepartureBoardColumn cells",
+      "kind": "number",
+      "notes": "How many letters fit in the column. Required."
+    },
+    {
+      "name": "DepartureBoardColumn title",
+      "kind": "string",
+      "notes": "Small words above the column."
+    },
+    {
+      "name": "DepartureBoardColumn label",
+      "kind": "string",
+      "notes": "What a screen reader says before the text, when the title is short. The title by default."
+    },
+    {
+      "name": "DepartureBoardColumn align",
+      "kind": "start | end",
+      "notes": "Which side a short text sits on. Default start."
+    },
+    {
+      "name": "DepartureBoardColumn accent",
+      "kind": "boolean",
+      "notes": "Amber letters, for the column that matters. Off by default."
+    },
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "The name of the board for a screen reader."
+    },
+    {
+      "name": "size",
+      "kind": "sm | md | lg",
+      "notes": "How large the cells are. Default md."
+    },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
-      "notes": "Extra layout on the outside, such as a width."
+      "notes": "Extra layout on the outside, such as a margin."
     }
   ]
 }

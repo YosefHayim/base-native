@@ -1,4 +1,8 @@
 import { Peek } from 'base-native/peek'
+import { Switch } from 'base-native/switch'
+import { theme } from 'base-native/theme'
+import { useState } from 'react'
+import { StyleSheet, Text, View } from 'react-native'
 
 import copy from '@/copy/peek.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
@@ -6,11 +10,118 @@ import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 export function PeekPreview() {
   return (
     <SampleBoard>
-      <SampleGroup note={copy.exampleNote} title={copy.exampleTitle}>
-        <SampleCase api={copy.exampleApi} name={copy.exampleName} span="half">
-          <Peek />
+      <SampleGroup note={copy.wordsNote} title={copy.wordsTitle}>
+        <SampleCase api={copy.codeApi} name={copy.codeName} span="half">
+          <View style={looks.lensRoom}>
+            <Peek label={copy.codeLabel} textStyle={looks.code}>
+              {copy.code}
+            </Peek>
+          </View>
+        </SampleCase>
+
+        <SampleCase api={copy.addressApi} name={copy.addressName} span="half">
+          <View style={looks.lensRoom}>
+            <Peek label={copy.addressLabel}>{copy.address}</Peek>
+          </View>
+        </SampleCase>
+      </SampleGroup>
+
+      <SampleGroup note={copy.openNote} title={copy.openTitle}>
+        <SampleCase
+          api={copy.openFirstApi}
+          name={copy.openFirstName}
+          span="half"
+        >
+          <View style={looks.lensRoom}>
+            <Peek
+              defaultOpen
+              label={copy.openFirstLabel}
+              textStyle={looks.password}
+            >
+              {copy.openFirstWords}
+            </Peek>
+          </View>
+        </SampleCase>
+
+        <SampleCase api={copy.appApi} name={copy.appName} span="half">
+          <View style={looks.lensRoom}>
+            <SalaryRow />
+          </View>
         </SampleCase>
       </SampleGroup>
     </SampleBoard>
   )
 }
+
+function SalaryRow() {
+  const [areAmountsShown, setAreAmountsShown] = useState(false)
+
+  return (
+    <View style={looks.salary}>
+      <View style={looks.salaryRow}>
+        <Text style={looks.salaryLabel}>{copy.appLabel}</Text>
+        <Peek
+          label={copy.appLabel}
+          onOpenChange={setAreAmountsShown}
+          open={areAmountsShown}
+          textStyle={looks.amount}
+        >
+          {copy.appWords}
+        </Peek>
+      </View>
+
+      <View style={looks.salaryRow}>
+        <Text style={looks.switchLabel}>{copy.appSwitch}</Text>
+        <Switch
+          checked={areAmountsShown}
+          entrance="none"
+          onCheckedChange={setAreAmountsShown}
+        />
+      </View>
+    </View>
+  )
+}
+
+const looks = StyleSheet.create({
+  // A lens above a finger needs room, and the tile cuts off what leaves it.
+  lensRoom: {
+    width: '100%',
+    minHeight: 104,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  code: {
+    fontSize: 36,
+    fontVariant: ['tabular-nums'],
+    fontWeight: '600',
+    letterSpacing: 1,
+  },
+  password: {
+    fontSize: 20,
+    fontWeight: '500',
+  },
+  salary: {
+    width: '100%',
+    maxWidth: 280,
+    gap: 16,
+  },
+  salaryRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 12,
+  },
+  salaryLabel: {
+    color: theme.mutedForeground,
+    fontSize: 14,
+  },
+  switchLabel: {
+    color: theme.foreground,
+    fontSize: 14,
+  },
+  amount: {
+    fontSize: 18,
+    fontVariant: ['tabular-nums'],
+    fontWeight: '600',
+  },
+})

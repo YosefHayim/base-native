@@ -49,6 +49,7 @@ import { dotPlayground } from './playgrounds/dot'
 import { drawerPlayground } from './playgrounds/drawer'
 import { dropdownMenuPlayground } from './playgrounds/dropdown-menu'
 import { emptyPlayground } from './playgrounds/empty'
+import { entrancePlayground } from './playgrounds/entrance'
 import { envelopePlayground } from './playgrounds/envelope'
 import { featureTourPlayground } from './playgrounds/feature-tour'
 import { featuredIconPlayground } from './playgrounds/featured-icon'
@@ -233,6 +234,7 @@ export const cataloguePlaygrounds: CataloguePlaygrounds = {
   '/components/drawer': drawerPlayground,
   '/components/dropdown-menu': dropdownMenuPlayground,
   '/components/empty': emptyPlayground,
+  '/components/entrance': entrancePlayground,
   '/components/envelope': envelopePlayground,
   '/components/feature-tour': featureTourPlayground,
   '/components/featured-icon': featuredIconPlayground,

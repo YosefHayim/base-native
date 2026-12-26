@@ -1,7 +1,8 @@
-import { createContext, type ReactNode, useContext } from 'react'
+import { type ReactNode, useContext } from 'react'
 import { type StyleProp, View, type ViewStyle } from 'react-native'
 
 import { Entrance, type EntrancePreset } from './entrance'
+import { sharedDirection } from './shared-direction'
 
 export type Direction = 'ltr' | 'rtl'
 
@@ -21,25 +22,21 @@ interface DirectionProviderProps {
 
 export function DirectionProvider({
   children,
-  direction = DEFAULT_DIRECTION,
+  direction = 'ltr',
   style,
   entrance = 'rise',
 }: DirectionProviderProps) {
   return (
-    <Entrance preset={entrance}>
-      <sharedDirection.Provider value={direction}>
+    <sharedDirection.Provider value={direction}>
+      <Entrance preset={entrance}>
         <View dir={direction} style={style}>
           {children}
         </View>
-      </sharedDirection.Provider>
-    </Entrance>
+      </Entrance>
+    </sharedDirection.Provider>
   )
 }
 
 export function useDirection(): Direction {
   return useContext(sharedDirection)
 }
-
-const DEFAULT_DIRECTION: Direction = 'ltr'
-
-const sharedDirection = createContext<Direction>(DEFAULT_DIRECTION)

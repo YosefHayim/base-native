@@ -148,6 +148,7 @@ export const componentGroups: readonly ComponentGroup[] = [
     title: 'Motion',
     line: 'Movement that says something',
     hrefs: [
+      '/components/entrance',
       '/components/number-ticker',
       '/components/typewriter',
       '/components/shimmer-text',

@@ -2,7 +2,12 @@ import { BillSplitter } from 'base-native/bill-splitter'
 
 import copy from '@/copy/bill-splitter.json'
 
-import { createPlayground } from '../playground-section/playground'
+import {
+  changesSetting,
+  createPlayground,
+} from '../playground-section/playground'
+
+const billWidth = { width: 300 }
 
 export const billSplitterPlayground = createPlayground({
   control: BillSplitter,
@@ -10,5 +15,20 @@ export const billSplitterPlayground = createPlayground({
   importsByPath: {
     'base-native/bill-splitter': { BillSplitter },
   },
-  start: <BillSplitter />,
+  start: (
+    <BillSplitter
+      people={copy.samplePeople}
+      step={50}
+      style={billWidth}
+      total={copy.sampleTotal}
+      value={copy.sampleShares}
+      onValueChange={changesSetting('value')}
+    />
+  ),
+  kinds: {
+    total: { type: 'number', least: 1000, most: 40000, step: 1000 },
+    step: { type: 'number', least: 10, most: 500, step: 10 },
+  },
+  dataTypes: { value: 'BillShares' },
+  leavesOut: ['defaultValue'],
 })

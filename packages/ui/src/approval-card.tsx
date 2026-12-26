@@ -1,24 +1,420 @@
-import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
+import { type ReactNode, useEffect, useState } from 'react'
+import {
+  Animated,
+  Easing,
+  type LayoutChangeEvent,
+  type StyleProp,
+  StyleSheet,
+  Text,
+  View,
+  type ViewStyle,
+} from 'react-native'
+import Svg, { Path } from 'react-native-svg'
 
+import { Announcement } from './announcement'
+import { ApprovalAnswer } from './approval-card-answer'
+import { ChangeRow, HoldLine } from './approval-card-change-row'
+import { HoldButton, pickHoldColors } from './approval-card-hold-button'
+import {
+  type ApprovalChange,
+  type ApprovalLabels,
+  type ApprovalRisk,
+  type ApprovalValue,
+  countRiskBars,
+  RAIL_GAP,
+  RAIL_WIDTH,
+} from './approval-card-rules'
+import { Button } from './button'
+import { canUseNativeDriver } from './native-driver'
 import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
+import { prepareLooks, useLooks, useTheme } from './theme-provider'
+import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+
+export type { ApprovalChange, ApprovalLabels, ApprovalRisk, ApprovalValue }
 
 interface ApprovalCardProps {
+  title: string
+  changes: readonly ApprovalChange[]
+  description?: string
+  icon?: ReactNode
+  risk?: ApprovalRisk
+  riskLabel?: string
+  value?: ApprovalValue
+  defaultValue?: ApprovalValue
+  onValueChange?: (value: ApprovalValue) => void
+  timeLabel?: string
+  labels?: Partial<ApprovalLabels>
   style?: StyleProp<ViewStyle>
 }
 
-export function ApprovalCard({ style }: ApprovalCardProps) {
-  const looks = useLooks(describeLooks)
+interface RiskLineProps {
+  risk: ApprovalRisk
+  words: string
+}
 
-  return <View style={[looks.frame, style]} />
+export function ApprovalCard({
+  title,
+  changes,
+  description,
+  icon = <PencilMark />,
+  risk = 'low',
+  riskLabel = pickRiskWords(risk),
+  value,
+  defaultValue = 'waiting',
+  onValueChange,
+  timeLabel,
+  labels,
+  style,
+}: ApprovalCardProps) {
+  const theme = useTheme()
+  const looks = useLooks(describeLooks)
+  const isMotionReduced = useReducedMotion()
+
+  const [storedValue, setStoredValue] = useState(defaultValue)
+  const [pressTime, setPressTime] = useState('')
+  const [buttonsWidth, setButtonsWidth] = useState(0)
+
+  const shownValue = value ?? storedValue
+  const shownLabels = { ...ENGLISH_LABELS, ...labels }
+  const answerWords = pickAnswerWords(shownValue, shownLabels)
+  const isWaiting = shownValue == 'waiting'
+  const isApproved = shownValue == 'approved'
+  const holdColors = pickHoldColors(risk, theme)
+  const changeWords = changes.map(listChangeWords)
+  const question = JSON.stringify([
+    title,
+    description,
+    risk,
+    riskLabel,
+    changeWords,
+  ])
+
+  // How much of the hold is done. The button, the line and the ticks follow it.
+  const [progress] = useState(function createProgress() {
+    return new Animated.Value(Number(isApproved))
+  })
+
+  useEffect(
+    function followAnswer() {
+      const settling = Animated.timing(progress, {
+        toValue: Number(isApproved),
+        duration: pickMotionMilliseconds(isMotionReduced, SETTLE_MILLISECONDS),
+        easing: Easing.out(Easing.cubic),
+        useNativeDriver: canUseNativeDriver(),
+      })
+
+      settling.start()
+    },
+    [isApproved, isMotionReduced, progress],
+  )
+
+  function rememberButtonsWidth(event: LayoutChangeEvent) {
+    if (isWaiting) {
+      setButtonsWidth(event.nativeEvent.layout.width)
+    }
+  }
+
+  function pickTime() {
+    if (timeLabel != null) {
+      return timeLabel
+    }
+
+    // Nobody pressed anything when a card expires.
+    if (shownValue == 'expired') {
+      return ''
+    }
+
+    return pressTime
+  }
+
+  function answer(nextValue: ApprovalValue) {
+    setStoredValue(nextValue)
+    setPressTime(readClock())
+
+    if (onValueChange != null) {
+      onValueChange(nextValue)
+    }
+  }
+
+  function handleApprove() {
+    answer('approved')
+  }
+
+  function handleDecline() {
+    answer('declined')
+  }
+
+  function showChange(change: ApprovalChange, place: number) {
+    return (
+      <ChangeRow
+        change={change}
+        changeCount={changes.length}
+        color={holdColors.plate}
+        key={change.label}
+        labels={shownLabels}
+        markColor={holdColors.ink}
+        place={place}
+        progress={progress}
+        value={shownValue}
+      />
+    )
+  }
+
+  return (
+    <View style={[looks.card, style]}>
+      <View style={looks.head}>
+        <View style={looks.rail}>
+          <View style={looks.agent}>{icon}</View>
+          {changes.length > 0 && (
+            <HoldLine
+              changeCount={changes.length}
+              color={holdColors.plate}
+              place={0}
+              progress={progress}
+            />
+          )}
+        </View>
+
+        <View style={looks.heading}>
+          <Text style={looks.title}>{title}</Text>
+          {description != null && (
+            <Text style={looks.description}>{description}</Text>
+          )}
+        </View>
+      </View>
+
+      {changes.map(showChange)}
+
+      <RiskLine risk={risk} words={riskLabel} />
+
+      <View onLayout={rememberButtonsWidth} style={looks.footer}>
+        {isWaiting && (
+          <>
+            <Button
+              entrance="none"
+              label={shownLabels.decline}
+              onPress={handleDecline}
+              size="lg"
+              style={looks.decline}
+              variant="outline"
+            />
+            <HoldButton
+              labels={shownLabels}
+              onApprove={handleApprove}
+              progress={progress}
+              question={question}
+              risk={risk}
+            />
+          </>
+        )}
+
+        {isWaiting == false && (
+          <ApprovalAnswer
+            buttonsWidth={buttonsWidth}
+            colors={holdColors}
+            timeLabel={pickTime()}
+            value={shownValue}
+            words={answerWords}
+          />
+        )}
+      </View>
+
+      <Announcement words={answerWords} />
+    </View>
+  )
+}
+
+function RiskLine({ risk, words }: RiskLineProps) {
+  const theme = useTheme()
+  const looks = useLooks(describeLooks)
+  const filledBarCount = countRiskBars(risk)
+
+  let filledColor = theme.foreground
+
+  if (risk == 'high') {
+    filledColor = theme.destructive
+  }
+
+  function showBar(barHeight: number, place: number) {
+    const isFilled = place < filledBarCount
+
+    return (
+      <View
+        key={barHeight}
+        style={[
+          looks.riskBar,
+          { height: barHeight },
+          isFilled && { backgroundColor: filledColor },
+        ]}
+      />
+    )
+  }
+
+  return (
+    <View style={looks.risk}>
+      <View style={looks.riskBars}>{RISK_BAR_HEIGHTS.map(showBar)}</View>
+      <Text style={looks.riskWords}>{words}</Text>
+    </View>
+  )
+}
+
+function PencilMark() {
+  const theme = useTheme()
+
+  return (
+    <Svg fill="none" height={18} viewBox="0 0 24 24" width={18}>
+      <Path
+        d="M4 20l1-4.5L16.2 4.3a1.8 1.8 0 0 1 2.5 0l1 1a1.8 1.8 0 0 1 0 2.5L8.5 19 4 20zM14 6.5l3.5 3.5"
+        stroke={theme.foreground}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth={1.75}
+      />
+    </Svg>
+  )
+}
+
+const ENGLISH_LABELS: ApprovalLabels = {
+  hold: 'Hold to approve',
+  pressAgain: 'Press again',
+  hint: 'Press and hold to approve',
+  decline: 'Decline',
+  approved: 'Approved',
+  declined: 'Declined',
+  expired: 'Expired',
+  before: 'Before',
+  after: 'After',
+}
+
+const SETTLE_MILLISECONDS = 320
+const SPACE_BELOW_HEADING = 20
+const RISK_BAR_HEIGHTS = [5, 9, 13]
+
+function listChangeWords({ label, before, after }: ApprovalChange) {
+  return [label, before, after]
+}
+
+function pickRiskWords(risk: ApprovalRisk): string {
+  switch (risk) {
+    case 'low':
+      return 'Low risk'
+
+    case 'medium':
+      return 'Medium risk'
+
+    case 'high':
+      return 'High risk'
+  }
+}
+
+function pickAnswerWords(value: ApprovalValue, labels: ApprovalLabels): string {
+  switch (value) {
+    case 'waiting':
+      return ''
+
+    case 'approved':
+      return labels.approved
+
+    case 'declined':
+      return labels.declined
+
+    case 'expired':
+      return labels.expired
+  }
+}
+
+function readClock(): string {
+  const clock = new Intl.DateTimeFormat(undefined, {
+    hour: 'numeric',
+    minute: '2-digit',
+  })
+
+  return clock.format(new Date())
 }
 
 function describeLooks(theme: Theme) {
+  const riskLineHeight = theme.labelSize + 4
+
   const looks = StyleSheet.create({
-    frame: {
-      minHeight: 120,
+    card: {
+      alignSelf: 'stretch',
+      padding: theme.dialogGap,
+      borderWidth: 1,
+      borderColor: theme.border,
       borderRadius: theme.radiusExtraLarge,
+      borderCurve: 'continuous',
+      backgroundColor: theme.card,
+    },
+    decline: {
+      flexGrow: 1,
+    },
+    head: {
+      flexDirection: 'row',
+      gap: RAIL_GAP,
+    },
+    rail: {
+      width: RAIL_WIDTH,
+      alignItems: 'center',
+    },
+    agent: {
+      width: RAIL_WIDTH,
+      height: RAIL_WIDTH,
+      alignItems: 'center',
+      justifyContent: 'center',
+      borderRadius: theme.radiusLarge,
+      borderCurve: 'continuous',
       backgroundColor: theme.secondary,
+    },
+    heading: {
+      flex: 1,
+      minHeight: RAIL_WIDTH + SPACE_BELOW_HEADING,
+      justifyContent: 'center',
+      gap: theme.captionGap,
+      paddingBottom: SPACE_BELOW_HEADING,
+    },
+    title: {
+      color: theme.foreground,
+      fontSize: theme.bodySize,
+      fontWeight: '600',
+      letterSpacing: -0.2,
+      lineHeight: theme.bodySize + 6,
+    },
+    description: {
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+      lineHeight: theme.labelSize + 6,
+    },
+    risk: {
+      flexDirection: 'row',
+      gap: RAIL_GAP,
+      marginTop: 20,
+    },
+    riskBars: {
+      width: RAIL_WIDTH,
+      height: riskLineHeight,
+      flexDirection: 'row',
+      alignItems: 'flex-end',
+      justifyContent: 'center',
+      gap: 2,
+      paddingBottom: 3,
+    },
+    riskBar: {
+      width: 3,
+      borderRadius: 1.5,
+      backgroundColor: theme.border,
+    },
+    riskWords: {
+      flex: 1,
+      color: theme.foreground,
+      fontSize: theme.labelSize - 1,
+      lineHeight: riskLineHeight,
+    },
+    // On a narrow card the two buttons stand on two lines, approving on top.
+    footer: {
+      flexDirection: 'row',
+      flexWrap: 'wrap-reverse',
+      gap: theme.actionGap,
+      marginTop: theme.dialogGap,
     },
   })
 
