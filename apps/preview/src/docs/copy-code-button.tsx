@@ -87,7 +87,7 @@ function isClipboardHost(host: object): host is ClipboardHost {
   return true
 }
 
-async function writeClipboardSample(sample: string): Promise<boolean> {
+export async function writeClipboardSample(sample: string): Promise<boolean> {
   const isBrowser = Platform.OS == 'web'
 
   if (isBrowser == false) {

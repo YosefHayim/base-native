@@ -86,6 +86,7 @@ export function Checkbox({
             color="primaryForeground"
             height={MIXED_MARK_SIDE}
             name="minus"
+            strokeWidth={MIXED_MARK_STROKE_WIDTH}
             width={MIXED_MARK_SIDE}
           />
         )
@@ -126,6 +127,7 @@ export function Checkbox({
 }
 
 const MIXED_MARK_SIDE = 14
+const MIXED_MARK_STROKE_WIDTH = 2.5
 
 function describeLooks(theme: Theme) {
   // The shadcn box is 16px. This theme keeps that length on the switch thumb.
