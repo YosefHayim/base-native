@@ -1,6 +1,7 @@
 import copy from '@/copy/scroll-area.json'
 import { ComponentPage } from '@/docs/component-page'
 import { ScrollAreaPreview } from '@/pages/scroll-area-preview'
+import { ScrollAreaShowcase } from '@/pages/scroll-area-showcase'
 
 export function ScrollAreaPage() {
   return (
@@ -13,6 +14,7 @@ export function ScrollAreaPage() {
         installCommand: copy.installCommand,
         manualImport: copy.manualImport,
       }}
+      showcase={<ScrollAreaShowcase />}
       title={copy.title}
     >
       <ScrollAreaPreview />

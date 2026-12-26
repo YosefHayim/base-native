@@ -1,6 +1,12 @@
 {
   "title": "Dropdown menu",
-  "description": "A menu that opens under a trigger. It holds a label, actions, a separator, and a checkbox that stays open.",
+  "showcase": {
+    "issue": "Checkout rounds totals wrong",
+    "owner": "Reported by Daniel Ortiz on 2 March 2027",
+    "heading": "Status",
+    "statuses": ["To do", "In progress", "Done"]
+  },
+  "description": "A short menu that opens under a button. Use it to pick an action or a setting without taking up room on the page.",
   "trigger": "Open menu",
   "accountLabel": "My account",
   "profile": "Profile",
@@ -12,12 +18,12 @@
   "accountApi": "DropdownMenuLabel\nDropdownMenuItem\nDropdownMenuCheckboxItem",
   "installCommand": "npx base-native add dropdown-menu",
   "manualImport": "import { DropdownMenu } from 'base-native/dropdown-menu'",
-  "codeSample": "import { DropdownMenu } from 'base-native/dropdown-menu'\n\nexport function DropdownMenuSample() {\n  return <DropdownMenu>Label</DropdownMenu>\n}",
+  "codeSample": "import {\n  DropdownMenu,\n  DropdownMenuContent,\n  DropdownMenuItem,\n  DropdownMenuTrigger,\n} from 'base-native/dropdown-menu'\nimport { Text } from 'react-native'\n\nexport function DropdownMenuSample() {\n  return (\n    <DropdownMenu>\n      <DropdownMenuTrigger>\n        <Text>Status</Text>\n      </DropdownMenuTrigger>\n      <DropdownMenuContent>\n        <DropdownMenuItem>In progress</DropdownMenuItem>\n        <DropdownMenuItem>Done</DropdownMenuItem>\n      </DropdownMenuContent>\n    </DropdownMenu>\n  )\n}",
   "api": [
     {
       "name": "DropdownMenu open",
       "kind": "boolean",
-      "notes": "Optional."
+      "notes": "Shows or hides the menu when you control it yourself."
     },
     {
       "name": "DropdownMenu defaultOpen",
@@ -27,7 +33,7 @@
     {
       "name": "DropdownMenu onOpenChange",
       "kind": "(open: boolean) => void",
-      "notes": "Called when it is used."
+      "notes": "Runs with true or false when the menu opens or closes."
     },
     {
       "name": "DropdownMenu children",
@@ -67,7 +73,7 @@
     {
       "name": "DropdownMenuContent sideOffset",
       "kind": "number",
-      "notes": "Default MENU_SIDE_OFFSET."
+      "notes": "Default 4."
     },
     {
       "name": "DropdownMenuContent style",
@@ -112,7 +118,7 @@
     {
       "name": "DropdownMenuItem variant",
       "kind": "default | destructive",
-      "notes": "Default default."
+      "notes": "Uses the size or look named default when left out."
     },
     {
       "name": "DropdownMenuItem disabled",
@@ -122,7 +128,7 @@
     {
       "name": "DropdownMenuItem onSelect",
       "kind": "() => void",
-      "notes": "Called when it is used."
+      "notes": "Runs when someone picks this row."
     },
     {
       "name": "DropdownMenuItem style",
@@ -136,13 +142,13 @@
     },
     {
       "name": "DropdownMenuCheckboxItem checked",
-      "kind": "MenuChecked",
+      "kind": "boolean | indeterminate",
       "notes": "Default false."
     },
     {
       "name": "DropdownMenuCheckboxItem onCheckedChange",
       "kind": "(checked: boolean) => void",
-      "notes": "Called when it is used."
+      "notes": "Runs with the new checked state when someone presses it."
     },
     {
       "name": "DropdownMenuCheckboxItem disabled",
@@ -157,12 +163,12 @@
     {
       "name": "DropdownMenuRadioGroup value",
       "kind": "string",
-      "notes": "Optional."
+      "notes": "The choice that is marked as picked."
     },
     {
       "name": "DropdownMenuRadioGroup onValueChange",
       "kind": "(selected: string) => void",
-      "notes": "Called when it is used."
+      "notes": "Runs with the new choice when someone picks a row."
     },
     {
       "name": "DropdownMenuRadioGroup children",
@@ -177,7 +183,7 @@
     {
       "name": "DropdownMenuRadioItem value",
       "kind": "string",
-      "notes": "Required."
+      "notes": "The choice this row stands for. Required."
     },
     {
       "name": "DropdownMenuRadioItem children",
@@ -212,7 +218,7 @@
     {
       "name": "DropdownMenuSub open",
       "kind": "boolean",
-      "notes": "Optional."
+      "notes": "Shows or hides the submenu when you control it yourself."
     },
     {
       "name": "DropdownMenuSub defaultOpen",
@@ -222,7 +228,7 @@
     {
       "name": "DropdownMenuSub onOpenChange",
       "kind": "(open: boolean) => void",
-      "notes": "Called when it is used."
+      "notes": "Runs with true or false when the submenu opens or closes."
     },
     {
       "name": "DropdownMenuSub children",

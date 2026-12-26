@@ -21,17 +21,21 @@
     {
       "name": "width",
       "kind": "number",
-      "notes": "Optional."
+      "notes": "How wide the pattern is. Default 240."
     },
     {
       "name": "height",
       "kind": "number",
-      "notes": "Optional."
+      "notes": "How tall the pattern is. Default 120."
     },
     {
       "name": "entrance",
       "kind": "none | fade | rise",
       "notes": "Default rise. Plays when it mounts."
     }
-  ]
+  ],
+  "showcaseTitle": "Notebook paper",
+  "showcaseGrid": "Grid",
+  "showcaseDots": "Dots",
+  "showcaseCircles": "Rings"
 }

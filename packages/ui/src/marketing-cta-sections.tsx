@@ -1,5 +1,12 @@
-import type { ReactElement } from 'react'
-import { Pressable, StyleSheet, Text, View } from 'react-native'
+import { createContext, type ReactElement, useContext } from 'react'
+import {
+  Pressable,
+  type StyleProp,
+  StyleSheet,
+  Text,
+  View,
+  type ViewStyle,
+} from 'react-native'
 
 import { Button } from './button'
 import { Entrance, type EntrancePreset } from './entrance'
@@ -80,7 +87,20 @@ export interface MarketingCtaSectionsProps {
   content: MarketingCtaContent
   design: MarketingCtaDesign
   entrance?: EntrancePreset
+  onPrimaryPress?: () => void
+  onSecondaryPress?: () => void
+  style?: StyleProp<ViewStyle>
 }
+
+interface CtaHandlers {
+  onPrimaryPress: (() => void) | undefined
+  onSecondaryPress: (() => void) | undefined
+}
+
+const CtaHandlersContext = createContext<CtaHandlers>({
+  onPrimaryPress: undefined,
+  onSecondaryPress: undefined,
+})
 
 interface CtaStageProps {
   content: MarketingCtaContent
@@ -128,11 +148,16 @@ function showScreenLine(line: string): ReactElement {
   )
 }
 
-function showBrandAction(label: string, isPrimary: boolean): ReactElement {
+function showBrandAction(
+  label: string,
+  isPrimary: boolean,
+  onPress: () => void,
+): ReactElement {
   return (
     <Pressable
       accessibilityRole="button"
       key={label}
+      onPress={onPress}
       style={isPrimary ? looks.brandButton : looks.brandLink}
     >
       <Text style={isPrimary ? looks.brandButtonLabel : looks.brandLinkLabel}>
@@ -142,28 +167,39 @@ function showBrandAction(label: string, isPrimary: boolean): ReactElement {
   )
 }
 
-function showActions({
-  content,
-  isBrand,
-  isCentered,
-}: CtaCopyProps): ReactElement {
+function CtaActions({ content, isBrand, isCentered }: CtaCopyProps) {
+  const handlers = useContext(CtaHandlersContext)
   const actionsLook = isCentered ? looks.actionsCenter : looks.actions
+
+  function handlePrimaryPress() {
+    handlers.onPrimaryPress?.()
+  }
+
+  function handleSecondaryPress() {
+    handlers.onSecondaryPress?.()
+  }
 
   if (isBrand) {
     return (
       <View style={actionsLook}>
-        {showBrandAction(content.primaryLabel, true)}
-        {showBrandAction(content.secondaryLabel, false)}
+        {showBrandAction(content.primaryLabel, true, handlePrimaryPress)}
+        {showBrandAction(content.secondaryLabel, false, handleSecondaryPress)}
       </View>
     )
   }
 
   return (
     <View style={actionsLook}>
-      <Button entrance="none" label={content.primaryLabel} variant="primary" />
+      <Button
+        entrance="none"
+        label={content.primaryLabel}
+        onPress={handlePrimaryPress}
+        variant="primary"
+      />
       <Button
         entrance="none"
         label={content.secondaryLabel}
+        onPress={handleSecondaryPress}
         variant="outline"
       />
     </View>
@@ -196,7 +232,11 @@ function showCopy({
         {content.body}
       </Text>
       <View style={looks.copyActions}>
-        {showActions({ content, isBrand, isCentered })}
+        <CtaActions
+          content={content}
+          isBrand={isBrand}
+          isCentered={isCentered}
+        />
       </View>
     </View>
   )
@@ -268,12 +308,7 @@ function showSimple({ content, design, isBrand }: CtaStageProps): ReactElement {
   const wrapLook = isCentered ? looks.simpleCentered : looks.simpleLeft
 
   return (
-    <View style={wrapLook}>
-      {showCopy({ content, isBrand, isCentered })}
-      <View
-        style={isBrand ? [looks.simpleRule, looks.brandRule] : looks.simpleRule}
-      />
-    </View>
+    <View style={wrapLook}>{showCopy({ content, isBrand, isCentered })}</View>
   )
 }
 
@@ -560,7 +595,9 @@ function showAbstract({ content, isBrand }: CtaStageProps): ReactElement {
             isBrand ? [looks.abstractBar, looks.brandBar] : looks.abstractBar
           }
         />
-        <View style={looks.abstractCaption}>
+        <View
+          style={[looks.abstractCaption, isBrand && looks.brandCaptionPlate]}
+        >
           <Text
             style={
               isBrand
@@ -652,7 +689,11 @@ export function MarketingCtaSections({
   content,
   design,
   entrance = 'rise',
+  onPrimaryPress,
+  onSecondaryPress,
+  style,
 }: MarketingCtaSectionsProps): ReactElement {
+  const handlers = { onPrimaryPress, onSecondaryPress }
   const isBrand = isBrandCtaDesign(design)
   const arrangement = pickCtaArrangement(design)
   const sectionLook = isBrand
@@ -660,8 +701,10 @@ export function MarketingCtaSections({
     : looks.section
 
   return (
-    <Entrance preset={entrance} style={sectionLook}>
-      {showStage({ arrangement, content, design, isBrand })}
+    <Entrance preset={entrance} style={[sectionLook, style]}>
+      <CtaHandlersContext.Provider value={handlers}>
+        {showStage({ arrangement, content, design, isBrand })}
+      </CtaHandlersContext.Provider>
     </Entrance>
   )
 }
@@ -717,15 +760,15 @@ const looks = StyleSheet.create({
   },
   headline: {
     color: theme.foreground,
-    fontSize: 28,
+    fontSize: theme.pageTitleSize,
     fontWeight: '600',
-    lineHeight: 34,
+    lineHeight: 36,
   },
   headlineCenter: {
     color: theme.foreground,
-    fontSize: 28,
+    fontSize: theme.pageTitleSize,
     fontWeight: '600',
-    lineHeight: 34,
+    lineHeight: 36,
     textAlign: 'center',
   },
   brandHeadline: {
@@ -792,15 +835,6 @@ const looks = StyleSheet.create({
     maxWidth: 620,
     alignItems: 'flex-start',
     gap: 20,
-  },
-  simpleRule: {
-    width: 72,
-    height: 3,
-    borderRadius: 2,
-    backgroundColor: theme.primary,
-  },
-  brandRule: {
-    backgroundColor: CTA_BRAND_MUTED,
   },
   logosWrap: {
     width: '100%',
@@ -1407,6 +1441,13 @@ const looks = StyleSheet.create({
     position: 'absolute',
     left: 16,
     bottom: 16,
+    paddingHorizontal: 10,
+    paddingVertical: 6,
+    borderRadius: theme.radiusMedium,
+    backgroundColor: theme.card,
+  },
+  brandCaptionPlate: {
+    backgroundColor: CTA_BRAND_INK,
   },
   card: {
     width: '100%',

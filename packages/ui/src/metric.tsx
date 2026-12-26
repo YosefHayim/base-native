@@ -40,6 +40,7 @@ interface MetricMenuAction {
 interface MetricMenu {
   actions: readonly MetricMenuAction[]
   overflowLabel: string
+  onSelectAction?: (actionId: string) => void
 }
 
 interface TrendMarkProps {
@@ -71,15 +72,27 @@ function showMark(mark: string | null) {
   )
 }
 
-function showMenuAction(action: MetricMenuAction) {
-  return <DropdownMenuItem key={action.id}>{action.label}</DropdownMenuItem>
-}
-
 function showMenu(menu: MetricMenu | null) {
   const isMenuMissing = menu == null
 
   if (isMenuMissing) {
     return null
+  }
+
+  const onSelectAction = menu.onSelectAction
+
+  function showMenuAction(action: MetricMenuAction) {
+    function selectAction() {
+      if (onSelectAction != null) {
+        onSelectAction(action.id)
+      }
+    }
+
+    return (
+      <DropdownMenuItem key={action.id} onSelect={selectAction}>
+        {action.label}
+      </DropdownMenuItem>
+    )
   }
 
   return (
@@ -221,6 +234,7 @@ const looks = StyleSheet.create({
   copy: {
     flexGrow: copyFlex,
     flexShrink: copyFlex,
+    minWidth: 0,
     gap: theme.captionGap,
   },
   labelLine: {
@@ -238,6 +252,7 @@ const looks = StyleSheet.create({
     color: theme.foreground,
     fontSize: theme.pageTitleSize,
     fontWeight: '600',
+    fontVariant: ['tabular-nums'],
   },
   changeLine: {
     flexDirection: 'row',

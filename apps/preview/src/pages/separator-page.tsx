@@ -1,6 +1,7 @@
 import copy from '@/copy/separator.json'
 import { ComponentPage } from '@/docs/component-page'
 import { SeparatorPreview } from '@/pages/separator-preview'
+import { SeparatorShowcase } from '@/pages/separator-showcase'
 
 export function SeparatorPage() {
   return (
@@ -13,6 +14,7 @@ export function SeparatorPage() {
         installCommand: copy.installCommand,
         manualImport: copy.manualImport,
       }}
+      showcase={<SeparatorShowcase />}
       title={copy.title}
     >
       <SeparatorPreview />

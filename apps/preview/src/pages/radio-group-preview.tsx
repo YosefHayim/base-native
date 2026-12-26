@@ -32,7 +32,7 @@ const VERTICAL_CASE: RadioCase = {
   api: copy.verticalApi,
   name: copy.verticalName,
   orientation: VERTICAL_GROUP,
-  span: 'third',
+  span: 'half',
 }
 
 const HORIZONTAL_CASE: RadioCase = {
@@ -50,44 +50,47 @@ function showRadioChoice(choice: string) {
   )
 }
 
-function pickRadioCase(orientation: RadioGroupOrientation): RadioCase {
-  const isHorizontal = orientation == HORIZONTAL_GROUP
-
-  if (isHorizontal) {
-    return HORIZONTAL_CASE
+function listRadioCases(
+  orientation: RadioGroupOrientation | undefined,
+): readonly RadioCase[] {
+  if (orientation == HORIZONTAL_GROUP) {
+    return [HORIZONTAL_CASE]
   }
 
-  return VERTICAL_CASE
+  if (orientation == VERTICAL_GROUP) {
+    return [VERTICAL_CASE]
+  }
+
+  return [VERTICAL_CASE, HORIZONTAL_CASE]
 }
 
-export function RadioGroupPreview({
-  orientation = VERTICAL_GROUP,
-}: RadioGroupPreviewProps) {
-  const [pickedChoice, setPickedChoice] = useState(copy.comfortable)
-  const radioCase = pickRadioCase(orientation)
-
-  function handleChoiceChange(selected: string) {
-    setPickedChoice(selected)
-  }
+export function RadioGroupPreview({ orientation }: RadioGroupPreviewProps) {
+  const radioCases = listRadioCases(orientation)
 
   return (
     <SampleBoard>
       <SampleGroup note={copy.choiceNote} title={copy.choiceTitle}>
-        <SampleCase
-          api={radioCase.api}
-          name={radioCase.name}
-          span={radioCase.span}
-        >
-          <RadioGroup
-            entrance="none"
-            orientation={orientation}
-            value={pickedChoice}
-            onValueChange={handleChoiceChange}
-          >
-            {RADIO_CHOICES.map(showRadioChoice)}
-          </RadioGroup>
-        </SampleCase>
+        {radioCases.map(function showCase(radioCase) {
+          return <RadioSample key={radioCase.name} radioCase={radioCase} />
+        })}
       </SampleGroup>
     </SampleBoard>
+  )
+}
+
+function RadioSample({ radioCase }: { radioCase: RadioCase }) {
+  const [pickedChoice, setPickedChoice] = useState(copy.comfortable)
+
+  return (
+    <SampleCase api={radioCase.api} name={radioCase.name} span={radioCase.span}>
+      <RadioGroup
+        entrance="none"
+        orientation={radioCase.orientation}
+        value={pickedChoice}
+        onValueChange={setPickedChoice}
+      >
+        {RADIO_CHOICES.map(showRadioChoice)}
+      </RadioGroup>
+    </SampleCase>
   )
 }

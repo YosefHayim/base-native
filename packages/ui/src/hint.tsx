@@ -1,5 +1,18 @@
-import { type ReactNode, useEffect, useRef } from 'react'
-import { Modal, Pressable, StyleSheet, Text, View } from 'react-native'
+import {
+  type ReactNode,
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from 'react'
+import {
+  type LayoutChangeEvent,
+  Modal,
+  Pressable,
+  StyleSheet,
+  Text,
+  View,
+} from 'react-native'
 
 import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
@@ -19,6 +32,7 @@ interface HintProps {
 }
 
 interface HintCalloutProps {
+  controlWidth: number | null
   entrance: EntrancePreset
   isHidden: boolean
   message: string
@@ -61,6 +75,7 @@ export function Hint({
     defaultOpen,
     onOpenChange,
   )
+  const [controlWidth, setControlWidth] = useState<number | null>(null)
   const changeOpenRef = useRef(changeOpen)
   const tapPlaceRef = useRef<HintPressPlace>('page')
 
@@ -125,18 +140,28 @@ export function Hint({
     changeOpen(false)
   }
 
+  function handleControlLayout(layoutEvent: LayoutChangeEvent) {
+    setControlWidth(layoutEvent.nativeEvent.layout.width)
+  }
+
   const isHidden = isOpen == false
 
   return (
     <View style={looks.anchor}>
       <HintCallout
+        controlWidth={controlWidth}
         entrance={entrance}
         isHidden={isHidden}
         message={message}
         onCalloutTap={handleCalloutTap}
       />
 
-      <View onPointerDownCapture={handleControlTap}>{children}</View>
+      <View
+        onLayout={handleControlLayout}
+        onPointerDownCapture={handleControlTap}
+      >
+        {children}
+      </View>
 
       <HintPageCatcher isOpen={isOpen} onPageTap={handlePageTap} />
     </View>
@@ -144,6 +169,7 @@ export function Hint({
 }
 
 function HintCallout({
+  controlWidth,
   entrance,
   isHidden,
   message,
@@ -155,18 +181,55 @@ function HintCallout({
 
   return (
     <Entrance preset={entrance}>
-      <View onPointerDownCapture={onCalloutTap} style={looks.callout}>
+      <View
+        onPointerDownCapture={onCalloutTap}
+        style={[looks.callout, readCalloutWidth(controlWidth)]}
+      >
         <Text style={looks.messageWords}>{message}</Text>
-        <View style={looks.tail} />
+        <View style={[looks.tail, readTailPlace(controlWidth)]} />
       </View>
     </Entrance>
   )
 }
 
-function HintPageCatcher({ isOpen, onPageTap }: HintPageCatcherProps) {
-  const isClosed = isOpen == false
+// The callout is never narrower than its control, so the tail can reach the middle.
+function readCalloutWidth(controlWidth: number | null) {
+  if (controlWidth == null) {
+    return null
+  }
 
-  if (isClosed) {
+  return { minWidth: controlWidth }
+}
+
+function readTailPlace(controlWidth: number | null) {
+  if (controlWidth == null) {
+    return null
+  }
+
+  return { left: controlWidth / 2 }
+}
+
+function subscribeToNothing() {
+  return function stopListening() {}
+}
+
+function readOnScreen() {
+  return true
+}
+
+function readInBuiltPage() {
+  return false
+}
+
+function HintPageCatcher({ isOpen, onPageTap }: HintPageCatcherProps) {
+  // A web page built ahead of time cannot hold a modal, so there it waits for the screen.
+  const isOnScreen = useSyncExternalStore(
+    subscribeToNothing,
+    readOnScreen,
+    readInBuiltPage,
+  )
+
+  if (isOpen == false || isOnScreen == false) {
     return null
   }
 

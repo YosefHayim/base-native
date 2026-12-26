@@ -1,10 +1,12 @@
 import copy from '@/copy/notice-bar.json'
 import { ComponentPage } from '@/docs/component-page'
 import { NoticeBarPreview } from '@/pages/notice-bar-preview'
+import { NoticeBarShowcase } from '@/pages/notice-bar-showcase'
 
 export function NoticeBarPage() {
   return (
     <ComponentPage
+      showcase={<NoticeBarShowcase />}
       description={copy.description}
       previewPath="/preview/notice-bar"
       reference={{

@@ -1,6 +1,64 @@
 {
   "title": "Marketing metrics sections",
-  "description": "Sixteen ways to present a few decisive numbers: card grids, action-led summaries, image pairings, accent lines, centered statements, and split layouts. Neutral and branded surfaces share one typed props shape.",
+  "showcase": {
+    "firstQuarter": {
+      "eyebrow": "Northstar, January to March 2027",
+      "headline": "A steady first quarter",
+      "supporting": "What small teams finished with a weekly plan.",
+      "imageLabel": "",
+      "primaryLabel": "Last quarter",
+      "secondaryLabel": "This quarter",
+      "metrics": [
+        {
+          "id": "teams",
+          "label": "Active teams",
+          "figure": "840",
+          "detail": "Planning weekly"
+        },
+        {
+          "id": "done",
+          "label": "Plans finished",
+          "figure": "71%",
+          "detail": "By Friday"
+        },
+        {
+          "id": "time",
+          "label": "Planning time",
+          "figure": "34 min",
+          "detail": "Per week"
+        }
+      ]
+    },
+    "secondQuarter": {
+      "eyebrow": "Northstar, April to June 2027",
+      "headline": "More weeks finished",
+      "supporting": "What small teams finished with a weekly plan.",
+      "imageLabel": "",
+      "primaryLabel": "Last quarter",
+      "secondaryLabel": "This quarter",
+      "metrics": [
+        {
+          "id": "teams",
+          "label": "Active teams",
+          "figure": "1,120",
+          "detail": "Planning weekly"
+        },
+        {
+          "id": "done",
+          "label": "Plans finished",
+          "figure": "78%",
+          "detail": "By Friday"
+        },
+        {
+          "id": "time",
+          "label": "Planning time",
+          "figure": "26 min",
+          "detail": "Per week"
+        }
+      ]
+    }
+  },
+  "description": "Sixteen ways to show a few important numbers: in cards, beside a picture, under an accent line or centred, in a plain or brand look.",
   "eyebrow": "OUR IMPACT",
   "headline": "Numbers that move with you",
   "supporting": "Track the signals that matter and share progress with your whole team.",
@@ -65,7 +123,7 @@
   "splitImage02BrandApi": "variant=\"splitImage02Brand\"",
   "installCommand": "npx base-native add marketing-metrics-sections",
   "manualImport": "import { MarketingMetricsSection } from 'base-native/marketing-metrics-sections'",
-  "codeSample": "import { MarketingMetricsSection } from 'base-native/marketing-metrics-sections'\n\nexport function MetricsSample() {\n  return (\n    <MarketingMetricsSection\n      copy={{\n        eyebrow: \"OUR IMPACT\",\n        headline: \"Numbers that move with you\",\n        supporting: \"Track the signals that matter.\",\n        imageLabel: \"Product dashboard preview\",\n        primaryLabel: \"View full report\",\n        secondaryLabel: \"Learn more\",\n        metrics: [\n          {\n            id: \"revenue\",\n            label: \"Monthly revenue\",\n            figure: \"$124.8k\",\n            detail: \"up 12.4% from last month\"\n          }\n        ]\n      }}\n      variant=\"lightGrayCard\"\n      onPrimaryPress={openReport}\n    />\n  )\n}",
+  "codeSample": "import { MarketingMetricsSection } from 'base-native/marketing-metrics-sections'\n\nexport function MetricsSample() {\n  return (\n    <MarketingMetricsSection\n      copy={{\n        eyebrow: \"Northstar in 2027\",\n        headline: \"More weeks finished\",\n        supporting: \"What small teams get done with a weekly plan.\",\n        imageLabel: \"Product dashboard preview\",\n        primaryLabel: \"View full report\",\n        secondaryLabel: \"Learn more\",\n        metrics: [\n          {\n            id: \"revenue\",\n            label: \"Monthly revenue\",\n            figure: \"$124.8k\",\n            detail: \"up 12.4% from last month\"\n          }\n        ]\n      }}\n      variant=\"lightGrayCard\"\n    />\n  )\n}",
   "api": [
     {
       "name": "copy",

@@ -1,0 +1,81 @@
+import { Button } from 'base-native/button'
+import { Hint } from 'base-native/hint'
+import { theme } from 'base-native/theme'
+import { useState } from 'react'
+import { StyleSheet, Text, View } from 'react-native'
+
+import copy from '@/copy/hint.json'
+import { ShowcaseSheet } from '@/docs/showcase-sheet'
+
+export function HintShowcase() {
+  const [isHintOpen, setIsHintOpen] = useState(true)
+  const [isExported, setIsExported] = useState(false)
+
+  function handleExportPress() {
+    setIsExported(isExported == false)
+    setIsHintOpen(false)
+  }
+
+  function handleTipPress() {
+    setIsHintOpen(true)
+  }
+
+  let status = copy.showcase.ready
+  let buttonWords = copy.showcase.exportWords
+
+  if (isExported) {
+    status = copy.showcase.exported
+    buttonWords = copy.showcase.undo
+  }
+
+  return (
+    <ShowcaseSheet>
+      <View style={looks.words}>
+        <Text style={looks.title}>{copy.showcase.title}</Text>
+        <Text style={looks.line}>{status}</Text>
+      </View>
+
+      <View style={looks.anchor}>
+        <Hint
+          entrance="none"
+          message={copy.showcase.tip}
+          open={isHintOpen}
+          onOpenChange={setIsHintOpen}
+        >
+          <Button
+            entrance="none"
+            label={buttonWords}
+            variant="primary"
+            onPress={handleExportPress}
+          />
+        </Hint>
+      </View>
+
+      <Button
+        entrance="none"
+        label={copy.showcase.again}
+        variant="ghost"
+        onPress={handleTipPress}
+      />
+    </ShowcaseSheet>
+  )
+}
+
+const looks = StyleSheet.create({
+  words: {
+    gap: 4,
+  },
+  title: {
+    color: theme.foreground,
+    fontSize: 17,
+    fontWeight: '600',
+  },
+  line: {
+    color: theme.mutedForeground,
+    fontSize: 13,
+  },
+  anchor: {
+    minHeight: 100,
+    justifyContent: 'flex-end',
+  },
+})

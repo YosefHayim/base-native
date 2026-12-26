@@ -1,4 +1,9 @@
+import { writeControlMetadata } from '@/docs/page-metadata'
 import { IndexBarPage } from '@/pages/index-bar-page'
+
+export function generateMetadata() {
+  return writeControlMetadata('Index bar')
+}
 
 export default function IndexBarRoute() {
   return <IndexBarPage />

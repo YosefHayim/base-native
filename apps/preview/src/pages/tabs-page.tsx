@@ -1,6 +1,7 @@
 import copy from '@/copy/tabs.json'
 import { ComponentPage } from '@/docs/component-page'
 import { TabsPreview } from '@/pages/tabs-preview'
+import { TabsShowcase } from '@/pages/tabs-showcase'
 
 export function TabsPage() {
   return (
@@ -13,6 +14,7 @@ export function TabsPage() {
         installCommand: copy.installCommand,
         manualImport: copy.manualImport,
       }}
+      showcase={<TabsShowcase />}
       title={copy.title}
     >
       <TabsPreview />

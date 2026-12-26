@@ -1,0 +1,151 @@
+import {
+  Sidebar,
+  SidebarContent,
+  SidebarGroup,
+  SidebarGroupLabel,
+  SidebarInset,
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
+  SidebarProvider,
+  SidebarTrigger,
+  useSidebar,
+} from 'base-native/sidebar'
+import { theme } from 'base-native/theme'
+import { useState } from 'react'
+import { StyleSheet, Text, View } from 'react-native'
+
+import copy from '@/copy/sidebar.json'
+import { docsColors } from '@/docs/docs-colors'
+
+interface Folder {
+  name: string
+  notes: readonly string[]
+}
+
+interface FolderButtonProps {
+  folderName: string
+  isChosen: boolean
+  onChoose: (folderName: string) => void
+}
+
+export function SidebarShowcase() {
+  const [chosenName, setChosenName] = useState('Recipes')
+  const chosenFolder = copy.showcaseFolders.find(function isChosen(folder) {
+    return folder.name == chosenName
+  })
+
+  function showFolderButton(folder: Folder) {
+    return (
+      <FolderButton
+        folderName={folder.name}
+        isChosen={folder.name == chosenName}
+        key={folder.name}
+        onChoose={setChosenName}
+      />
+    )
+  }
+
+  return (
+    <View style={looks.window}>
+      <SidebarProvider style={looks.frame}>
+        <Sidebar entrance="none">
+          <SidebarContent>
+            <SidebarGroup>
+              <SidebarGroupLabel style={looks.groupLabel}>
+                {copy.showcaseGroup}
+              </SidebarGroupLabel>
+              <SidebarMenu>
+                {copy.showcaseFolders.map(showFolderButton)}
+              </SidebarMenu>
+            </SidebarGroup>
+          </SidebarContent>
+        </Sidebar>
+
+        <SidebarInset style={looks.page}>
+          <SidebarTrigger style={looks.trigger}>
+            {copy.showcaseToggle}
+          </SidebarTrigger>
+          <Text style={looks.title}>{chosenName}</Text>
+          {chosenFolder?.notes.map(showNote)}
+        </SidebarInset>
+      </SidebarProvider>
+    </View>
+  )
+}
+
+function FolderButton({ folderName, isChosen, onChoose }: FolderButtonProps) {
+  const sidebar = useSidebar()
+
+  function handlePress() {
+    onChoose(folderName)
+    sidebar.setOpenMobile(false)
+  }
+
+  return (
+    <SidebarMenuItem>
+      <SidebarMenuButton isActive={isChosen} onPress={handlePress}>
+        {folderName}
+      </SidebarMenuButton>
+    </SidebarMenuItem>
+  )
+}
+
+function showNote(note: string, position: number) {
+  const hasLineAbove = position > 0
+
+  return (
+    <Text key={note} style={[looks.note, hasLineAbove && looks.lineAbove]}>
+      {note}
+    </Text>
+  )
+}
+
+const looks = StyleSheet.create({
+  window: {
+    width: '100%',
+    maxWidth: 640,
+    overflow: 'hidden',
+    borderWidth: 1,
+    borderColor: docsColors.hairline,
+    borderRadius: 24,
+    borderCurve: 'continuous',
+    backgroundColor: theme.background,
+    boxShadow: docsColors.sheetShadow,
+  },
+  frame: {
+    minHeight: 300,
+  },
+  // As tall as the button beside it, so their words sit on one line.
+  groupLabel: {
+    lineHeight: 36,
+  },
+  page: {
+    padding: 20,
+    paddingTop: 16,
+    gap: 4,
+  },
+  trigger: {
+    paddingHorizontal: 12,
+    marginBottom: 12,
+    borderWidth: 1,
+    borderColor: theme.border,
+    borderRadius: theme.radiusMedium,
+  },
+  title: {
+    color: theme.foreground,
+    fontSize: 20,
+    fontWeight: '600',
+    letterSpacing: -0.4,
+    marginBottom: 8,
+  },
+  note: {
+    color: theme.foreground,
+    fontSize: 15,
+    paddingVertical: 8,
+  },
+  lineAbove: {
+    borderTopWidth: 1,
+    borderTopColor: theme.border,
+  },
+})

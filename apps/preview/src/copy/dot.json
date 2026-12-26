@@ -1,5 +1,25 @@
 {
   "title": "Dot",
+  "showcaseUnread": "unread",
+  "showcaseMarkRead": "Mark all as read",
+  "showcaseMarkUnread": "Mark all as unread",
+  "showcaseMessages": [
+    {
+      "sender": "Tom Alvarez",
+      "preview": "The tiles arrive Monday morning",
+      "time": "09:12"
+    },
+    {
+      "sender": "Lina Park",
+      "preview": "Can you send the floor plan?",
+      "time": "08:40"
+    },
+    {
+      "sender": "Priya Nair",
+      "preview": "Paint samples look great",
+      "time": "Tue"
+    }
+  ],
   "description": "A status dot in four sizes.",
   "small": "S",
   "medium": "M",

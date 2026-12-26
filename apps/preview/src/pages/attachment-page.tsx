@@ -1,6 +1,7 @@
 import copy from '@/copy/attachment.json'
 import { ComponentPage } from '@/docs/component-page'
 import { AttachmentPreview } from '@/pages/attachment-preview'
+import { AttachmentShowcase } from '@/pages/attachment-showcase'
 
 export function AttachmentPage() {
   return (
@@ -13,6 +14,7 @@ export function AttachmentPage() {
         installCommand: copy.installCommand,
         manualImport: copy.manualImport,
       }}
+      showcase={<AttachmentShowcase />}
       title={copy.title}
     >
       <AttachmentPreview />

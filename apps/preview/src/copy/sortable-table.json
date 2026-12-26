@@ -1,5 +1,14 @@
 {
   "title": "Sortable table",
+  "showcaseTitle": "Spring 10K, 11 April 2027",
+  "showcaseRunner": "Runner",
+  "showcaseTime": "Time",
+  "showcaseGroup": "Group",
+  "showcaseAscending": "Ascending",
+  "showcaseDescending": "Descending",
+  "showcaseNext": "Next",
+  "showcasePrevious": "Back",
+  "showcaseJoiner": " of ",
   "description": "Press a column to sort the lines. The footer turns the page.",
   "nameHeading": "Name",
   "roleHeading": "Role",
@@ -27,12 +36,17 @@
   "sortedApi": "direction=\"ascending\"",
   "installCommand": "npx base-native add sortable-table",
   "manualImport": "import { SortableTable } from 'base-native/sortable-table'",
-  "codeSample": "import { SortableTable } from 'base-native/sortable-table'\n\nexport function SortableTableSample() {\n  return <SortableTable />\n}",
+  "codeSample": "import { SortableTable, type TableSort } from 'base-native/sortable-table'\nimport { useState } from 'react'\n\nconst roster = {\n  columns: [{ columnKey: 'runner', heading: 'Runner' }],\n  lines: [\n    { lineKey: 'priya', cells: [{ columnKey: 'runner', label: 'Priya Nair' }] },\n  ],\n}\n\nconst labels = {\n  ascendingWord: 'Ascending',\n  descendingWord: 'Descending',\n  nextLabel: 'Next',\n  pageJoiner: ' of ',\n  previousLabel: 'Back',\n}\n\nexport function SortableTableSample() {\n  const [sort, setSort] = useState<TableSort>({\n    columnKey: 'runner',\n    direction: 'ascending',\n  })\n  const [pageNumber, setPageNumber] = useState(1)\n\n  return (\n    <SortableTable\n      labels={labels}\n      onSortColumn={setSort}\n      onTurnPage={setPageNumber}\n      roster={roster}\n      sortPage={{ pageNumber, pageSize: 4, sort }}\n    />\n  )\n}",
   "api": [
     {
       "name": "roster",
       "kind": "columns, lines",
       "notes": "The columns and the lines they show."
+    },
+    {
+      "name": "roster.columns widthShare",
+      "kind": "number",
+      "notes": "Optional. How much of the row a column takes next to the others. Default 1."
     },
     {
       "name": "sortPage",

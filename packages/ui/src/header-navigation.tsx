@@ -1,11 +1,15 @@
-import { useState } from 'react'
+import { type ComponentRef, useRef, useState } from 'react'
 import {
+  type LayoutChangeEvent,
   Modal,
   Pressable,
   type PressableStateCallbackType,
+  type StyleProp,
   StyleSheet,
   Text,
+  useWindowDimensions,
   View,
+  type ViewStyle,
 } from 'react-native'
 
 import { Button, type ButtonVariant } from './button'
@@ -26,7 +30,9 @@ interface HeaderNavigationProps {
   menuLabel: string
   primaryAction: string
   productName: string
-  secondaryAction: string
+  secondaryAction?: string
+  onPrimaryAction?: () => void
+  onSecondaryAction?: () => void
   tier: HeaderNavigationTier
   entrance?: EntrancePreset
 }
@@ -34,13 +40,18 @@ interface HeaderNavigationProps {
 interface HeaderNavigationAction {
   label: string
   variant: ButtonVariant
+  onPress: (() => void) | undefined
+}
+
+interface HeaderNavigationMenuPlace {
+  top: number
+  left: number
 }
 
 interface HeaderNavigationActionsProps {
+  actions: readonly HeaderNavigationAction[]
   menuLabel: string
-  onOpenMenu: () => void
-  primaryAction: string
-  secondaryAction: string
+  onOpenMenu: (place: HeaderNavigationMenuPlace) => void
 }
 
 interface HeaderNavigationLinkPlateProps {
@@ -48,6 +59,7 @@ interface HeaderNavigationLinkPlateProps {
   name: string
   onPick: (nextName: string) => void
   role: 'link' | 'menuitem'
+  tone?: 'strong' | 'soft'
 }
 
 interface HeaderNavigationSecondTierProps {
@@ -58,12 +70,13 @@ interface HeaderNavigationSecondTierProps {
 }
 
 interface HeaderNavigationMenuProps {
+  actions: readonly HeaderNavigationAction[]
   closeMenuLabel: string
   currentName: string
-  isOpen: boolean
   links: readonly HeaderNavigationLink[]
   onDismiss: () => void
   onPick: (nextName: string) => void
+  place: HeaderNavigationMenuPlace | null
 }
 
 function HeaderNavigationLinkPlate({
@@ -71,12 +84,19 @@ function HeaderNavigationLinkPlate({
   name,
   onPick,
   role,
+  tone = 'strong',
 }: HeaderNavigationLinkPlateProps) {
+  const isSoftCurrent = isCurrent && tone == 'soft'
+
   function handleLinkPress() {
     onPick(name)
   }
 
   function pickFaceLook({ pressed }: PressableStateCallbackType) {
+    if (isSoftCurrent) {
+      return [looks.link, looks.softCurrentPlate]
+    }
+
     const isPressed = pressed
 
     if (isPressed) {
@@ -86,7 +106,15 @@ function HeaderNavigationLinkPlate({
     return pickRestingLinkLook(isCurrent)
   }
 
-  const labelLook = pickLinkLabelLook(isCurrent)
+  function pickNameLook() {
+    if (isSoftCurrent) {
+      return [looks.linkLabel, looks.restingPlateLabel]
+    }
+
+    return pickLinkLabelLook(isCurrent)
+  }
+
+  const labelLook = pickNameLook()
 
   return (
     <Pressable
@@ -101,21 +129,48 @@ function HeaderNavigationLinkPlate({
 }
 
 function HeaderNavigationActions({
+  actions,
   menuLabel,
   onOpenMenu,
-  primaryAction,
-  secondaryAction,
 }: HeaderNavigationActionsProps) {
-  const headerActions: readonly HeaderNavigationAction[] = [
-    { label: secondaryAction, variant: 'outline' },
-    { label: primaryAction, variant: 'primary' },
-  ]
+  const menuButtonRef = useRef<ComponentRef<typeof View>>(null)
+  const viewport = useWindowDimensions()
+
+  function openBelowButton(
+    left: number,
+    top: number,
+    width: number,
+    height: number,
+  ) {
+    const alignedLeft = left + width - menuMinWidth
+    const furthestLeft = viewport.width - menuMinWidth - theme.actionGap
+    const keptLeft = Math.min(alignedLeft, furthestLeft)
+
+    // measureInWindow gives the physical left edge, as in DropdownMenu.
+    onOpenMenu({
+      top: top + height + theme.captionGap,
+      left: Math.max(keptLeft, theme.actionGap),
+    })
+  }
+
+  function handleMenuPress() {
+    if (menuButtonRef.current != null) {
+      menuButtonRef.current.measureInWindow(openBelowButton)
+    }
+  }
 
   function showAction(action: HeaderNavigationAction) {
+    function handleActionPress() {
+      if (action.onPress != null) {
+        action.onPress()
+      }
+    }
+
     return (
       <Button
         key={action.label}
         label={action.label}
+        onPress={handleActionPress}
         size="small"
         variant={action.variant}
       />
@@ -124,14 +179,16 @@ function HeaderNavigationActions({
 
   return (
     <View style={looks.actions}>
-      {headerActions.map(showAction)}
+      {actions.map(showAction)}
 
-      <Button
-        label={menuLabel}
-        onPress={onOpenMenu}
-        size="small"
-        variant="outline"
-      />
+      <View ref={menuButtonRef} collapsable={false}>
+        <Button
+          label={menuLabel}
+          onPress={handleMenuPress}
+          size="small"
+          variant="outline"
+        />
+      </View>
     </View>
   )
 }
@@ -164,6 +221,7 @@ function HeaderNavigationSecondTier({
         name={sublinkName}
         onPick={onPick}
         role="link"
+        tone="soft"
       />
     )
   }
@@ -172,14 +230,15 @@ function HeaderNavigationSecondTier({
 }
 
 function HeaderNavigationMenu({
+  actions,
   closeMenuLabel,
   currentName,
-  isOpen,
   links,
   onDismiss,
   onPick,
+  place,
 }: HeaderNavigationMenuProps) {
-  const isClosed = isOpen == false
+  const isClosed = place == null
 
   if (isClosed) {
     return null
@@ -199,6 +258,26 @@ function HeaderNavigationMenu({
     )
   }
 
+  function showMenuAction(action: HeaderNavigationAction) {
+    function handleActionPress() {
+      onDismiss()
+
+      if (action.onPress != null) {
+        action.onPress()
+      }
+    }
+
+    return (
+      <Button
+        key={action.label}
+        label={action.label}
+        onPress={handleActionPress}
+        size="small"
+        variant={action.variant}
+      />
+    )
+  }
+
   return (
     <Modal animationType="fade" onRequestClose={onDismiss} transparent visible>
       <View style={looks.menuFill}>
@@ -214,9 +293,10 @@ function HeaderNavigationMenu({
         <View
           accessibilityRole="menu"
           accessibilityViewIsModal
-          style={looks.menuCard}
+          style={[looks.menuCard, place]}
         >
           {links.map(showMenuLink)}
+          {actions.map(showMenuAction)}
         </View>
       </View>
     </Modal>
@@ -231,6 +311,8 @@ export function HeaderNavigation({
   primaryAction,
   productName,
   secondaryAction,
+  onPrimaryAction,
+  onSecondaryAction,
   tier,
   entrance = 'rise',
 }: HeaderNavigationProps) {
@@ -240,7 +322,13 @@ export function HeaderNavigation({
   const [pickedSublinkName, setPickedSublinkName] = useState<string | null>(
     null,
   )
-  const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const [menuPlace, setMenuPlace] = useState<HeaderNavigationMenuPlace | null>(
+    null,
+  )
+  const [headerWidth, setHeaderWidth] = useState(0)
+
+  // The width is zero until the header has been measured.
+  const isNarrow = headerWidth > 0 && headerWidth < NARROW_HEADER_WIDTH
 
   const currentLink = readCurrentLink(links, currentName)
   const shownSublinkName = readShownSublinkName(
@@ -248,12 +336,36 @@ export function HeaderNavigation({
     pickedSublinkName,
   )
 
-  function closeMenu() {
-    setIsMenuOpen(false)
+  function measureHeader(event: LayoutChangeEvent) {
+    setHeaderWidth(event.nativeEvent.layout.width)
   }
 
-  function openMenu() {
-    setIsMenuOpen(true)
+  function listHeaderActions() {
+    const headerActions: HeaderNavigationAction[] = []
+
+    if (secondaryAction != null) {
+      headerActions.push({
+        label: secondaryAction,
+        variant: 'outline',
+        onPress: onSecondaryAction,
+      })
+    }
+
+    headerActions.push({
+      label: primaryAction,
+      variant: 'primary',
+      onPress: onPrimaryAction,
+    })
+
+    return headerActions
+  }
+
+  function closeMenu() {
+    setMenuPlace(null)
+  }
+
+  function openMenu(place: HeaderNavigationMenuPlace) {
+    setMenuPlace(place)
   }
 
   function pickLink(nextName: string) {
@@ -279,11 +391,44 @@ export function HeaderNavigation({
     )
   }
 
+  const headerActions = listHeaderActions()
+  let barActions = headerActions
+  let menuActions: HeaderNavigationAction[] = []
+  let brandLook: StyleProp<ViewStyle> = looks.brand
+  let linksLook: StyleProp<ViewStyle> = looks.links
+
+  // A narrow header keeps only the menu button beside the name.
+  if (isNarrow) {
+    barActions = []
+    menuActions = headerActions
+    brandLook = [looks.brand, looks.brandNarrow]
+    linksLook = [looks.links, looks.linksNarrow]
+  }
+
+  const linkRow = (
+    <View key="links" style={linksLook}>
+      {links.map(showLink)}
+    </View>
+  )
+  const actionRow = (
+    <HeaderNavigationActions
+      key="actions"
+      actions={barActions}
+      menuLabel={menuLabel}
+      onOpenMenu={openMenu}
+    />
+  )
+  let barRows = [linkRow, actionRow]
+
+  if (isNarrow) {
+    barRows = [actionRow, linkRow]
+  }
+
   return (
-    <Entrance preset={entrance} style={looks.header}>
-      <View style={looks.header}>
+    <Entrance preset={entrance} style={looks.entrance}>
+      <View style={looks.header} onLayout={measureHeader}>
         <View style={looks.bar}>
-          <View style={looks.brand}>
+          <View style={brandLook}>
             <Text style={looks.productName}>{productName}</Text>
 
             <Text
@@ -295,14 +440,7 @@ export function HeaderNavigation({
             </Text>
           </View>
 
-          <View style={looks.links}>{links.map(showLink)}</View>
-
-          <HeaderNavigationActions
-            menuLabel={menuLabel}
-            onOpenMenu={openMenu}
-            primaryAction={primaryAction}
-            secondaryAction={secondaryAction}
-          />
+          {barRows}
         </View>
 
         <HeaderNavigationSecondTier
@@ -313,23 +451,28 @@ export function HeaderNavigation({
         />
 
         <HeaderNavigationMenu
+          actions={menuActions}
           closeMenuLabel={closeMenuLabel}
           currentName={currentName}
-          isOpen={isMenuOpen}
           links={links}
           onDismiss={closeMenu}
           onPick={pickLink}
+          place={menuPlace}
         />
       </View>
     </Entrance>
   )
 }
 
+const NARROW_HEADER_WIDTH = 520
 const lineWidth = 1
 const headerBarMinHeight = 64
 const menuMinWidth = 220
 
 const looks = StyleSheet.create({
+  entrance: {
+    width: '100%',
+  },
   header: {
     width: '100%',
     backgroundColor: theme.background,
@@ -340,15 +483,24 @@ const looks = StyleSheet.create({
     flexDirection: 'row',
     flexWrap: 'wrap',
     alignItems: 'center',
-    gap: theme.actionGap,
+    columnGap: theme.actionGap,
+    rowGap: theme.buttonPaddingSmall,
     minHeight: headerBarMinHeight,
-    paddingHorizontal: theme.dialogPadding,
-    paddingVertical: theme.actionGap,
+    padding: theme.dialogGap,
   },
   brand: {
     flexDirection: 'column',
     flexShrink: 0,
     gap: theme.captionGap,
+    // With the bar's own gap this leaves 24 between the name and the links.
+    marginEnd: theme.dialogGap,
+  },
+  brandNarrow: {
+    flexGrow: 1,
+    marginEnd: 0,
+  },
+  linksNarrow: {
+    width: '100%',
   },
   productName: {
     color: theme.foreground,
@@ -367,6 +519,7 @@ const looks = StyleSheet.create({
     gap: theme.captionGap,
   },
   actions: {
+    marginStart: 'auto',
     flexDirection: 'row',
     flexShrink: 0,
     alignItems: 'center',
@@ -384,6 +537,9 @@ const looks = StyleSheet.create({
   },
   currentPlatePressed: {
     backgroundColor: theme.primaryPressed,
+  },
+  softCurrentPlate: {
+    backgroundColor: theme.secondary,
   },
   restingPlate: {
     backgroundColor: theme.transparent,
@@ -406,15 +562,13 @@ const looks = StyleSheet.create({
     flexWrap: 'wrap',
     alignItems: 'center',
     gap: theme.captionGap,
-    paddingHorizontal: theme.dialogPadding,
+    paddingHorizontal: theme.dialogGap,
     paddingVertical: theme.actionGap,
     borderTopWidth: lineWidth,
     borderTopColor: theme.border,
   },
   menuFill: {
     flex: 1,
-    justifyContent: 'flex-start',
-    padding: theme.dialogPadding,
   },
   scrim: {
     ...StyleSheet.absoluteFill,
@@ -424,8 +578,8 @@ const looks = StyleSheet.create({
     flex: 1,
   },
   menuCard: {
-    alignSelf: 'flex-start',
-    minWidth: menuMinWidth,
+    position: 'absolute',
+    width: menuMinWidth,
     gap: theme.captionGap,
     padding: theme.actionGap,
     borderRadius: theme.radiusLarge,

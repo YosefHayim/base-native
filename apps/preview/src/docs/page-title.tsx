@@ -1,13 +1,13 @@
 import Head from 'expo-router/head'
 
-import en from '../en.json'
+import { writeTabTitle } from './page-metadata'
 
 interface PageTitleProps {
   title: string
 }
 
 export function PageTitle({ title }: PageTitleProps) {
-  const tabTitle = `${title} | ${en.productName}`
+  const tabTitle = writeTabTitle(title)
 
   return (
     <Head>

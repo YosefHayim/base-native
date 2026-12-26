@@ -1,6 +1,6 @@
 {
   "title": "Item",
-  "description": "A row made of media, a title, a description, and actions. The caller nests the parts.",
+  "description": "One row of a list: a picture or icon, a title, a short line and its actions.",
   "mediaMark": "P",
   "rowTitle": "Project notes",
   "rowDescription": "What changed since the last check-in.",
@@ -11,7 +11,7 @@
   "outlineApi": "variant=\"outline\"\nItemMedia variant=\"icon\"\nItemContent\nItemActions",
   "installCommand": "npx base-native add item",
   "manualImport": "import { Item } from 'base-native/item'",
-  "codeSample": "import { Item } from 'base-native/item'\n\nexport function ItemSample() {\n  return <Item>Label</Item>\n}",
+  "codeSample": "import { Item, ItemContent, ItemTitle } from 'base-native/item'\n\nexport function ItemSample() {\n  return (\n    <Item variant=\"outline\">\n      <ItemContent>\n        <ItemTitle>Project notes</ItemTitle>\n      </ItemContent>\n    </Item>\n  )\n}",
   "api": [
     {
       "name": "ItemGroup children",
@@ -36,12 +36,12 @@
     {
       "name": "Item variant",
       "kind": "default | outline | muted",
-      "notes": "Default default."
+      "notes": "Uses the size or look named default when left out."
     },
     {
       "name": "Item size",
       "kind": "default | sm",
-      "notes": "Default default."
+      "notes": "Uses the size or look named default when left out."
     },
     {
       "name": "Item style",
@@ -61,7 +61,7 @@
     {
       "name": "ItemMedia variant",
       "kind": "default | icon | image",
-      "notes": "Default default."
+      "notes": "Uses the size or look named default when left out."
     },
     {
       "name": "ItemMedia style",
@@ -127,6 +127,26 @@
       "name": "ItemFooter style",
       "kind": "StyleProp<ViewStyle>",
       "notes": "Extra layout on the root."
+    }
+  ],
+  "showcaseTitle": "Signed-in devices",
+  "showcaseSignOut": "Sign out",
+  "showcaseRestore": "Bring them back",
+  "showcaseDevices": [
+    {
+      "name": "MacBook Air",
+      "mark": "Mb",
+      "lastSeen": "Haifa · active now"
+    },
+    {
+      "name": "iPad mini",
+      "mark": "iP",
+      "lastSeen": "Haifa · 2 April 2027"
+    },
+    {
+      "name": "Pixel 9",
+      "mark": "Px",
+      "lastSeen": "Lisbon · 18 March 2027"
     }
   ]
 }

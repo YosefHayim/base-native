@@ -1,5 +1,39 @@
 {
   "title": "Marketing header navigations",
+  "showcase": {
+    "brand": "Northstar",
+    "links": ["Product", "Teams"],
+    "primaryAction": "Start free",
+    "secondaryAction": "Log in",
+    "trialStarted": "Trial on",
+    "signedIn": "Signed in",
+    "groups": [
+      {
+        "name": "Product",
+        "heading": "Plan",
+        "links": [
+          { "name": "Weekly plan", "description": "Goals and owners" },
+          { "name": "Timeline", "description": "Dates at a glance" }
+        ]
+      },
+      {
+        "name": "Product",
+        "heading": "Review",
+        "links": [
+          { "name": "Friday check-in", "description": "What moved" },
+          { "name": "Reports", "description": "One page a month" }
+        ]
+      },
+      {
+        "name": "Teams",
+        "heading": "By team",
+        "links": [
+          { "name": "Design studios", "description": "Client deadlines" },
+          { "name": "Product teams", "description": "Release weeks" }
+        ]
+      }
+    ]
+  },
   "description": "Twenty website headers with open menus: columns, side rails, feature cards, posts, floating panels and slim bars.",
   "casesTitle": "Designs",
   "casesNote": "design selects one of twenty layouts. Each menu panel is shown open so the composition is easy to compare.",
@@ -121,7 +155,7 @@
   "blogPostsApi": "design=\"blogPosts\"",
   "installCommand": "npx base-native add marketing-header-navigations",
   "manualImport": "import { MarketingHeaderNavigation } from 'base-native/marketing-header-navigations'",
-  "codeSample": "import { MarketingHeaderNavigation } from 'base-native/marketing-header-navigations'\n\nexport function HeaderSample() {\n  return (\n    <MarketingHeaderNavigation\n      design=\"twoColumnFooter\"\n      brand=\"Northstar\"\n      links={['Product', 'Solutions']}\n      primaryAction=\"Start free\"\n      secondaryAction=\"Sign in\"\n      groups={[{ name: 'Product', heading: 'Workspace', links: [{ name: 'Overview' }] }]}\n      footer={{ note: 'Note', primaryLabel: 'See pricing', secondaryLabel: 'Book a demo' }}\n    />\n  )\n}",
+  "codeSample": "import { MarketingHeaderNavigation } from 'base-native/marketing-header-navigations'\n\nexport function HeaderSample() {\n  return (\n    <MarketingHeaderNavigation\n      design=\"twoColumnFooter\"\n      brand=\"Northstar\"\n      links={['Product', 'Solutions']}\n      primaryAction=\"Start free\"\n      secondaryAction=\"Sign in\"\n      groups={[{ name: 'Product', heading: 'Workspace', links: [{ name: 'Overview' }] }]}\n      footer={{ note: 'Free for 30 days',primaryLabel: 'See pricing', secondaryLabel: 'Book a demo' }}\n    />\n  )\n}",
   "api": [
     {
       "name": "design",
@@ -182,6 +216,21 @@
       "name": "entrance",
       "kind": "none | fade | rise",
       "notes": "Default rise. Plays when the header mounts."
+    },
+    {
+      "name": "onPrimaryPress",
+      "kind": "(from?: string) => void",
+      "notes": "Optional. Called by the main button, and by menu buttons with their title or words."
+    },
+    {
+      "name": "onSecondaryPress",
+      "kind": "(from?: string) => void",
+      "notes": "Optional. Called by the quiet button, and by the menu footer's quiet button with its words."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Optional. Extra layout on the root."
     }
   ]
 }

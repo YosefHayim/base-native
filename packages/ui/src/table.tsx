@@ -27,6 +27,7 @@ type TableLook = 'plain' | 'divided' | 'striped'
 interface TableShare {
   size: TableSize
   look: TableLook
+  isFooter?: boolean
 }
 
 interface CellLabelProps {
@@ -40,6 +41,14 @@ interface TableRowProps {
   selected?: boolean
   place?: number
   isLast?: boolean
+}
+
+interface RowState {
+  look: TableLook
+  isFooter: boolean
+  isSelected: boolean
+  place: number | undefined
+  isLast: boolean
 }
 
 interface LinedChild {
@@ -93,9 +102,10 @@ interface TableCaptionProps {
 }
 
 function CellLabel({ children, labelLook }: CellLabelProps) {
-  const isStringChild = typeof children == 'string'
+  const isPlainWords =
+    typeof children == 'string' || typeof children == 'number'
 
-  if (isStringChild) {
+  if (isPlainWords) {
     return <Text style={labelLook}>{children}</Text>
   }
 
@@ -115,7 +125,11 @@ export function Table({
   return (
     <Entrance preset={entrance} style={scrollLook}>
       <sharedTable.Provider value={share}>
-        <ScrollView horizontal style={scrollLook}>
+        <ScrollView
+          contentContainerStyle={looks.scrollContent}
+          horizontal
+          style={scrollLook}
+        >
           <View style={looks.column}>{children}</View>
         </ScrollView>
       </sharedTable.Provider>
@@ -146,7 +160,16 @@ export function TableBody({ children, style }: TableBodyProps) {
 }
 
 export function TableFooter({ children, style }: TableFooterProps) {
-  return <View style={[looks.footer, style]}>{children}</View>
+  const share = useContext(sharedTable)
+  const footerShare = { ...share, isFooter: true }
+
+  return (
+    <View style={[looks.footer, style]}>
+      <sharedTable.Provider value={footerShare}>
+        {children}
+      </sharedTable.Provider>
+    </View>
+  )
 }
 
 export function TableRow({
@@ -157,19 +180,34 @@ export function TableRow({
   isLast = false,
 }: TableRowProps) {
   const share = useContext(sharedTable)
-  const chrome = pickLineChrome(share.look, isLast)
-  const isSelected = selected
-  const isFilled = isFilledBand(share.look, place)
+  const rowLooks = pickRowLooks({
+    look: share.look,
+    isFooter: share.isFooter == true,
+    isSelected: selected,
+    place,
+    isLast,
+  })
 
-  if (isSelected) {
-    return <View style={[chrome, looks.lineSelected, style]}>{children}</View>
+  return <View style={[rowLooks, style]}>{children}</View>
+}
+
+export function pickRowLooks(row: RowState): StyleProp<ViewStyle> {
+  let chrome = pickLineChrome(row.look, row.isLast)
+
+  // The footer already draws the one line above its rows.
+  if (row.isFooter) {
+    chrome = looks.lineOpen
   }
 
-  if (isFilled) {
-    return <View style={[chrome, looks.lineBand, style]}>{children}</View>
+  if (row.isSelected) {
+    return [chrome, looks.lineSelected]
   }
 
-  return <View style={[chrome, style]}>{children}</View>
+  if (isFilledBand(row.look, row.place)) {
+    return [chrome, looks.lineBand]
+  }
+
+  return [chrome]
 }
 
 export function TableHead({ children, style }: TableHeadProps) {
@@ -177,7 +215,7 @@ export function TableHead({ children, style }: TableHeadProps) {
   const headLook = pickHeadLook(share.size)
 
   return (
-    <View style={[headLook, style]}>
+    <View style={[headLook, pickColumnShare(style), style]}>
       <CellLabel labelLook={looks.headLabel}>{children}</CellLabel>
     </View>
   )
@@ -186,10 +224,11 @@ export function TableHead({ children, style }: TableHeadProps) {
 export function TableCell({ children, style }: TableCellProps) {
   const share = useContext(sharedTable)
   const cellLook = pickCellLook(share.size)
+  const labelLook = [looks.cellLabel, share.isFooter && looks.footerLabel]
 
   return (
-    <View style={[cellLook, style]}>
-      <CellLabel labelLook={looks.cellLabel}>{children}</CellLabel>
+    <View style={[cellLook, pickColumnShare(style), style]}>
+      <CellLabel labelLook={labelLook}>{children}</CellLabel>
     </View>
   )
 }
@@ -200,20 +239,46 @@ export function TableCaption({ children, style }: TableCaptionProps) {
 
 const tableBorderWidth = 1
 const smallCellPadding = 2
+const narrowestColumn = 72
+
+// A column the caller gave a width keeps it. The others share the row evenly,
+// so headings and cells line up.
+function pickColumnShare(style: StyleProp<ViewStyle>) {
+  const callerLook = StyleSheet.flatten(style)
+
+  if (callerLook?.width != null) {
+    return null
+  }
+
+  return looks.sharedColumn
+}
 
 const looks = StyleSheet.create({
   scroll: {
     width: '100%',
     alignSelf: 'stretch',
   },
+  scrollContent: {
+    flexGrow: 1,
+  },
   column: {
     width: '100%',
     flexDirection: 'column',
   },
+  sharedColumn: {
+    flexBasis: 0,
+    flexGrow: 1,
+    flexShrink: 1,
+    minWidth: narrowestColumn,
+  },
   footer: {
     borderTopWidth: tableBorderWidth,
     borderTopColor: theme.border,
-    backgroundColor: theme.secondary,
+    // Sits on the last row's line, so the two never draw as a double line.
+    marginTop: -tableBorderWidth,
+  },
+  footerLabel: {
+    fontWeight: '600',
   },
   line: {
     flexDirection: 'row',
@@ -256,6 +321,7 @@ const looks = StyleSheet.create({
   cellLabel: {
     color: theme.foreground,
     fontSize: theme.labelSize,
+    fontVariant: ['tabular-nums'],
   },
   caption: {
     marginTop: theme.dialogGap,

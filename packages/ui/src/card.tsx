@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { Children, isValidElement, type ReactNode } from 'react'
 import {
   type StyleProp,
   StyleSheet,
@@ -56,6 +56,20 @@ export function Card({ children, style, entrance = 'rise' }: CardProps) {
 }
 
 export function CardHeader({ children, style }: CardHeaderProps) {
+  const hasAction = Children.toArray(children).some(
+    function isCardAction(child) {
+      return isValidElement(child) && child.type == CardAction
+    },
+  )
+
+  if (hasAction) {
+    return (
+      <View style={[looks.header, looks.headerWithAction, style]}>
+        {children}
+      </View>
+    )
+  }
+
   return <View style={[looks.header, style]}>{children}</View>
 }
 
@@ -107,14 +121,15 @@ const looks = StyleSheet.create({
   header: {
     gap: theme.captionGap,
   },
-  title: {
+  headerWithAction: {
     paddingEnd: ACTION_SLOT_WIDTH,
+  },
+  title: {
     color: theme.foreground,
     fontSize: theme.titleSize,
     fontWeight: '600',
   },
   description: {
-    paddingEnd: ACTION_SLOT_WIDTH,
     color: theme.mutedForeground,
     fontSize: theme.labelSize,
   },

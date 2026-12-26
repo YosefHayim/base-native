@@ -1,5 +1,29 @@
 {
   "title": "Marketing testimonial sections",
+  "showcase": {
+    "section": {
+      "eyebrow": "Customer story",
+      "headline": "Mondays got quieter",
+      "supporting": "How a team of nine plans its week in Northstar.",
+      "visualLabel": "Portrait of Priya",
+      "logoLabel": "",
+      "ratingLabel": "5 out of 5",
+      "actionLabel": "Read the story",
+      "metric": "3 hours",
+      "metricLabel": "saved in meetings each week"
+    },
+    "entries": [
+      {
+        "id": "priya",
+        "initials": "PN",
+        "quote": "We open one plan on Monday and everyone knows what comes first. The status meeting is gone.",
+        "name": "Priya Nair",
+        "role": "Studio lead",
+        "company": "Juniper Studio",
+        "rating": 5
+      }
+    ]
+  },
   "description": "Twenty-six testimonial layouts, from centered quotes and split-image stories to glass cards, social cards and brand-toned compositions.",
   "eyebrow": "Customer stories",
   "headline": "Trusted by teams that ship",
@@ -13,7 +37,7 @@
   "initialsOne": "AC",
   "nameOne": "Ada Chen",
   "roleOne": "Product lead",
-  "companyOne": "Northstar",
+  "companyOne": "Juniper",
   "quoteOne": "We cut our release cycle in half and finally have one place to review every customer story.",
   "initialsTwo": "BR",
   "nameTwo": "Bo Reyes",
@@ -91,7 +115,7 @@
   "brandedSocialCards03Api": "variant=\"brandedSocialCards03\"",
   "installCommand": "npx base-native add marketing-testimonial-sections",
   "manualImport": "import { MarketingTestimonials } from 'base-native/marketing-testimonial-sections'",
-  "codeSample": "import { MarketingTestimonials } from 'base-native/marketing-testimonial-sections'\n\nexport function TestimonialsSample() {\n  return (\n    <MarketingTestimonials\n      copy={sectionCopy}\n      entries={people}\n      variant=\"centered01\"\n    />\n  )\n}",
+  "codeSample": "import {\n  MarketingTestimonials,\n  type TestimonialEntry,\n  type TestimonialSectionCopy,\n} from 'base-native/marketing-testimonial-sections'\n\ninterface TestimonialsSampleProps {\n  sectionCopy: TestimonialSectionCopy\n  people: readonly TestimonialEntry[]\n}\n\nexport function TestimonialsSample({ sectionCopy, people }: TestimonialsSampleProps) {\n  return (\n    <MarketingTestimonials\n      copy={sectionCopy}\n      entries={people}\n      variant=\"centered01\"\n    />\n  )\n}",
   "api": [
     {
       "name": "copy",
@@ -169,6 +193,21 @@
       "notes": "Default false. Adds the metric block."
     },
     {
+      "name": "TestimonialCard copy",
+      "kind": "TestimonialSectionCopy",
+      "notes": "Required. The section words the card reads."
+    },
+    {
+      "name": "TestimonialCard entry",
+      "kind": "TestimonialEntry",
+      "notes": "Required. The quote the card shows."
+    },
+    {
+      "name": "TestimonialCard entrance",
+      "kind": "none | fade | rise",
+      "notes": "Optional. Plays when the card mounts."
+    },
+    {
       "name": "readTestimonialCount",
       "kind": "(variant: TestimonialVariant) => number",
       "notes": "How many quotes the layout uses."
@@ -182,6 +221,11 @@
       "name": "selectTestimonials",
       "kind": "(variant, entries) => readonly TestimonialEntry[]",
       "notes": "Keeps the first quotes up to the layout limit."
+    },
+    {
+      "name": "onPrimaryPress",
+      "kind": "() => void",
+      "notes": "Optional. Called by the section's action button."
     }
   ]
 }

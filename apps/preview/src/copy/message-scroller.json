@@ -1,6 +1,6 @@
 {
   "title": "Message scroller",
-  "description": "A chat column that jumps to the latest line when that line is below the frame.",
+  "description": "A scrolling chat column with a button that jumps to the newest message. Use it when a conversation is taller than its space.",
   "columnTitle": "Column",
   "columnNote": "MessageScrollerButton jumps to the latest line when that line is below the frame.",
   "columnName": "Default",
@@ -17,22 +17,22 @@
   ],
   "installCommand": "npx base-native add message-scroller",
   "manualImport": "import { MessageScroller } from 'base-native/message-scroller'",
-  "codeSample": "import { MessageScroller } from 'base-native/message-scroller'\n\nexport function MessageScrollerSample() {\n  return <MessageScroller>Label</MessageScroller>\n}",
+  "codeSample": "import {\n  MessageScroller,\n  MessageScrollerButton,\n  MessageScrollerContent,\n  MessageScrollerProvider,\n  MessageScrollerViewport,\n} from 'base-native/message-scroller'\nimport { Text } from 'react-native'\n\nexport function MessageScrollerSample() {\n  return (\n    <MessageScrollerProvider>\n      <MessageScroller style={{ height: 240 }}>\n        <MessageScrollerViewport>\n          <MessageScrollerContent>\n            <Text>The courier is on the way.</Text>\n          </MessageScrollerContent>\n        </MessageScrollerViewport>\n        <MessageScrollerButton />\n      </MessageScroller>\n    </MessageScrollerProvider>\n  )\n}",
   "api": [
     {
       "name": "MessageScrollerProvider children",
       "kind": "ReactNode",
-      "notes": "What the control draws."
+      "notes": "The scroller and anything that scrolls it."
     },
     {
       "name": "MessageScroller children",
       "kind": "ReactNode",
-      "notes": "What the control draws."
+      "notes": "The viewport and the buttons."
     },
     {
       "name": "MessageScroller style",
       "kind": "StyleProp<ViewStyle>",
-      "notes": "Extra layout on the root."
+      "notes": "Optional. Extra layout for the frame. Give it a height."
     },
     {
       "name": "MessageScroller entrance",
@@ -42,57 +42,69 @@
     {
       "name": "MessageScrollerViewport children",
       "kind": "ReactNode",
-      "notes": "What the control draws."
+      "notes": "The content that scrolls."
     },
     {
       "name": "MessageScrollerViewport style",
       "kind": "StyleProp<ViewStyle>",
-      "notes": "Extra layout on the root."
+      "notes": "Optional. Extra layout for the scroll view."
     },
     {
       "name": "MessageScrollerContent children",
       "kind": "ReactNode",
-      "notes": "What the control draws."
+      "notes": "The items."
     },
     {
       "name": "MessageScrollerContent style",
       "kind": "StyleProp<ViewStyle>",
-      "notes": "Extra layout on the root."
+      "notes": "Optional. Extra layout for the column of items."
     },
     {
       "name": "MessageScrollerItem children",
       "kind": "ReactNode",
-      "notes": "What the control draws."
+      "notes": "One line of the conversation."
     },
     {
       "name": "MessageScrollerItem scrollAnchor",
       "kind": "boolean",
-      "notes": "Default false."
+      "notes": "Default false. The list scrolls to this item once, when it first appears."
     },
     {
       "name": "MessageScrollerItem style",
       "kind": "StyleProp<ViewStyle>",
-      "notes": "Extra layout on the root."
+      "notes": "Optional. Extra layout for the item."
     },
     {
       "name": "MessageScrollerButton children",
       "kind": "ReactNode",
-      "notes": "What the control draws."
+      "notes": "Optional. Replaces the arrow."
     },
     {
       "name": "MessageScrollerButton direction",
       "kind": "start | end",
-      "notes": "Default end."
+      "notes": "Default end. Which end it jumps to. Hidden while that end is in view."
     },
     {
       "name": "MessageScrollerButton onPress",
       "kind": "() => void",
-      "notes": "Called when it is used."
+      "notes": "Optional. Called after the list starts to scroll."
     },
     {
       "name": "MessageScrollerButton style",
       "kind": "StyleProp<ViewStyle>",
-      "notes": "Extra layout on the root."
+      "notes": "Optional. Extra layout for the round button."
     }
-  ]
+  ],
+  "showcaseUpdates": [
+    "Your order left the print shop at 08:10.",
+    "The courier picked up 2 boxes.",
+    "Box 1 holds 200 menus.",
+    "Box 2 holds 40 table cards.",
+    "The courier is crossing the river.",
+    "Traffic on Mill Road adds 10 minutes.",
+    "The courier is 3 stops away."
+  ],
+  "showcaseArrival": "Delivered to the front desk at 11:42.",
+  "showcaseAdvance": "Deliver the order",
+  "showcaseRewind": "Start over"
 }

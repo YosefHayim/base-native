@@ -1,5 +1,16 @@
 {
   "title": "Form",
+  "showcaseTitle": "File an expense",
+  "showcaseMerchantLabel": "Merchant",
+  "showcaseMerchant": "Blue Bottle Coffee",
+  "showcaseMerchantError": "is required",
+  "showcaseAmountLabel": "Amount",
+  "showcaseAmountPlaceholder": "0.00",
+  "showcaseAmountError": "is required",
+  "showcaseCurrency": "$",
+  "showcaseSubmit": "File expense",
+  "showcaseFiled": "Filed for 3 March 2027:",
+  "showcaseAnother": "File another",
   "description": "A label, a text field, a short note, and an error.",
   "fieldName": "email",
   "fieldLabel": "Email",
@@ -13,7 +24,7 @@
   "errorApi": "error",
   "installCommand": "npx base-native add form",
   "manualImport": "import { Form } from 'base-native/form'",
-  "codeSample": "import { Form } from 'base-native/form'\n\nexport function FormSample() {\n  return <Form>Label</Form>\n}",
+  "codeSample": "import { Form, FormField, FormItem, FormLabel } from 'base-native/form'\n\nexport function FormSample() {\n  return (\n    <Form>\n      <FormField error=\"Enter an email address.\" name=\"email\">\n        <FormItem>\n          <FormLabel>Email</FormLabel>\n        </FormItem>\n      </FormField>\n    </Form>\n  )\n}",
   "api": [
     {
       "name": "Form children",
@@ -33,12 +44,12 @@
     {
       "name": "FormField name",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Name of this field, shared with the parts inside it. Required."
     },
     {
       "name": "FormField error",
       "kind": "string | null",
-      "notes": "Default null."
+      "notes": "Empty when left out."
     },
     {
       "name": "FormField children",

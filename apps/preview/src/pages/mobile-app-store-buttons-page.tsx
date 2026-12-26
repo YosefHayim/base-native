@@ -1,6 +1,7 @@
 import copy from '@/copy/mobile-app-store-buttons.json'
 import { ComponentPage } from '@/docs/component-page'
 import { MobileAppStoreButtonsPreview } from '@/pages/mobile-app-store-buttons-preview'
+import { MobileAppStoreButtonsShowcase } from '@/pages/mobile-app-store-buttons-showcase'
 
 export function MobileAppStoreButtonsPage() {
   return (
@@ -13,6 +14,7 @@ export function MobileAppStoreButtonsPage() {
         installCommand: copy.installCommand,
         manualImport: copy.manualImport,
       }}
+      showcase={<MobileAppStoreButtonsShowcase />}
       title={copy.title}
     >
       <MobileAppStoreButtonsPreview />

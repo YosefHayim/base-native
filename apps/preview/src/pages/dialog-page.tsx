@@ -1,18 +1,21 @@
+import copy from '@/copy/dialog.json'
 import { ComponentPage } from '@/docs/component-page'
 import en from '@/en.json'
 import { DialogPreview } from '@/pages/dialog-preview'
+import { DialogShowcase } from '@/pages/dialog-showcase'
 
 export function DialogPage() {
   return (
     <ComponentPage
-      description={en.dialogDescription}
+      description={copy.description}
       previewPath="/preview/dialog"
       reference={{
         apiRows: en.dialogApi,
-        codeSample: en.dialogCodeSample,
+        codeSample: copy.codeSample,
         installCommand: en.dialogInstallCommand,
         manualImport: en.dialogManualImport,
       }}
+      showcase={<DialogShowcase />}
       title={en.dialogTitle}
     >
       <DialogPreview startsOpen={false} />

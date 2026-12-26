@@ -2,6 +2,7 @@ import { useState } from 'react'
 import copy from '@/copy/toggle-group.json'
 import { ComponentPage } from '@/docs/component-page'
 import { ToggleGroupPreview } from '@/pages/toggle-group-preview'
+import { ToggleGroupShowcase } from '@/pages/toggle-group-showcase'
 
 export function ToggleGroupPage() {
   const [pickedChoice, setPickedChoice] = useState(copy.left)
@@ -20,6 +21,7 @@ export function ToggleGroupPage() {
         installCommand: copy.installCommand,
         manualImport: copy.manualImport,
       }}
+      showcase={<ToggleGroupShowcase />}
       title={copy.title}
     >
       <ToggleGroupPreview

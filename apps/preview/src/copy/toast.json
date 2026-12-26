@@ -1,6 +1,14 @@
 {
   "title": "Toast",
   "description": "A note at the bottom of the screen. It leaves on its own, or you can close it.",
+  "showcaseTitle": "Invoices",
+  "showcaseInvoices": [
+    { "company": "Juniper Bakery", "amount": "$1,450 · paid 4 March 2027" },
+    { "company": "Tidewell Dental", "amount": "$620 · paid 9 March 2027" },
+    { "company": "Marlow Print", "amount": "$85 · paid 12 March 2027" }
+  ],
+  "showcaseArchive": "Archive",
+  "showcaseToastTitle": "Invoice archived",
   "showDefault": "Show toast",
   "showGray": "Show gray toast",
   "showBrand": "Show brand toast",
@@ -40,7 +48,7 @@
   "imageApi": "Toast",
   "installCommand": "npx base-native add toast",
   "manualImport": "import { Toast } from 'base-native/toast'",
-  "codeSample": "import { Toast } from 'base-native/toast'\n\nexport function ToastSample() {\n  return <Toast>Label</Toast>\n}",
+  "codeSample": "import { Toast, ToastTitle } from 'base-native/toast'\n\nexport function ToastSample() {\n  return (\n    <Toast>\n      <ToastTitle>Changes saved</ToastTitle>\n    </Toast>\n  )\n}",
   "api": [
     {
       "name": "ToastProvider children",
@@ -75,22 +83,22 @@
     {
       "name": "Toast toastId",
       "kind": "string",
-      "notes": "Optional."
+      "notes": "Lets the close button remove this notice."
     },
     {
       "name": "Toast variant",
       "kind": "default | gray | brand | destructive | warning | success",
-      "notes": "Default default."
+      "notes": "Uses the size or look named default when left out."
     },
     {
       "name": "Toast progressPortion",
       "kind": "number | null",
-      "notes": "Default null."
+      "notes": "Empty when left out."
     },
     {
       "name": "Toast progressLabel",
       "kind": "string | null",
-      "notes": "Default null."
+      "notes": "Empty when left out."
     },
     {
       "name": "ToastTitle children",
@@ -120,12 +128,12 @@
     {
       "name": "ToastClose onPress",
       "kind": "() => void",
-      "notes": "Called when it is used."
+      "notes": "Runs on press, only when the notice has no id."
     },
     {
       "name": "ToastClose label",
       "kind": "string",
-      "notes": "Optional."
+      "notes": "Name read aloud by screen readers. Not shown."
     },
     {
       "name": "ToastAction children",
@@ -135,7 +143,7 @@
     {
       "name": "ToastAction onPress",
       "kind": "() => void",
-      "notes": "Called when it is used."
+      "notes": "Runs when someone presses the action button. Required."
     },
     {
       "name": "ToastAction style",

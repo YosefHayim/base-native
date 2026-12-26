@@ -1,6 +1,10 @@
 {
   "title": "Mobile app store buttons",
-  "description": "Filled and outlined download badges for four stores, in medium and large sizes. Recreated for the UI kit; use provider artwork for real marketing.",
+  "showcaseTitle": "Harbour ferry times",
+  "showcaseLine": "Live departures and your ticket on your phone.",
+  "showcaseOpening": "Opening",
+  "showcaseBack": "Go back",
+  "description": "Download badges for four app stores. Use them to send people to your app. The artwork is redrawn, so use each store's official badge in real marketing.",
   "filledTitle": "Filled",
   "filledNote": "A solid plate carries the mark and the two lines of words.",
   "outlinedTitle": "Outlined",
@@ -28,7 +32,7 @@
     {
       "name": "store",
       "kind": "google-play | apple-app-store | samsung-galaxy-store | huawei-appgallery",
-      "notes": "Required."
+      "notes": "Picks which store's logo shows. Required."
     },
     {
       "name": "eyebrow",

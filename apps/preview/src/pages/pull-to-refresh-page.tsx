@@ -1,10 +1,12 @@
 import copy from '@/copy/pull-to-refresh.json'
 import { ComponentPage } from '@/docs/component-page'
 import { PullToRefreshPreview } from '@/pages/pull-to-refresh-preview'
+import { PullToRefreshShowcase } from '@/pages/pull-to-refresh-showcase'
 
 export function PullToRefreshPage() {
   return (
     <ComponentPage
+      showcase={<PullToRefreshShowcase />}
       description={copy.description}
       previewPath="/preview/pull-to-refresh"
       reference={{

@@ -1,6 +1,6 @@
 {
   "title": "Illustrations",
-  "description": "Twelve drawings: a box, a cloud, a credit card and documents in small, medium and large scenes. Each size has its own composition, and the center icon can be replaced for empty and error states.",
+  "description": "Small drawings of a box, a cloud, a credit card and documents. Use them for empty screens and errors.",
   "small": "Small",
   "medium": "Medium",
   "large": "Large",
@@ -69,7 +69,7 @@
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
-      "notes": "Extra layout on the root."
+      "notes": "Optional. Extra layout for the frame."
     },
     {
       "name": "entrance",
@@ -81,5 +81,11 @@
       "kind": "subject, size, state",
       "notes": "The default center drawing. Export it to compose your own icon."
     }
-  ]
+  ],
+  "showcaseEmpty": "No receipts yet",
+  "showcaseEmptyLine": "Add one and it shows up here.",
+  "showcaseAdd": "Add a receipt",
+  "showcaseReceipt": "Hardware store, $48.20",
+  "showcaseReceiptLine": "Added for 3 April 2027",
+  "showcaseRemove": "Remove"
 }

@@ -61,7 +61,7 @@ interface FormMessageProps {
 export function Form({ children, style, entrance = 'rise' }: FormProps) {
   return (
     <Entrance preset={entrance} style={[looks.column, style]}>
-      <View style={[looks.column, style]}>{children}</View>
+      <View style={[looks.column, looks.rows, style]}>{children}</View>
     </Entrance>
   )
 }
@@ -153,6 +153,9 @@ const looks = StyleSheet.create({
   column: {
     flexDirection: 'column',
     width: FULL_WIDTH,
+  },
+  rows: {
+    gap: theme.dialogGap,
   },
   item: {
     flexDirection: 'column',

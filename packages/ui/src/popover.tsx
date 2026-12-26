@@ -372,6 +372,8 @@ const POPOVER_CARD_WIDTH = 288
 
 const popoverBorderWidth = 1
 
+const PANEL_RADIUS = 14
+
 const looks = StyleSheet.create({
   root: {
     alignItems: 'flex-start',
@@ -395,9 +397,10 @@ const looks = StyleSheet.create({
   card: {
     backgroundColor: theme.background,
     borderColor: theme.border,
-    borderRadius: theme.radiusMedium,
+    borderRadius: PANEL_RADIUS,
     borderWidth: popoverBorderWidth,
-    padding: theme.dialogPadding,
+    boxShadow: theme.panelShadow,
+    padding: theme.dialogGap,
     width: POPOVER_CARD_WIDTH,
   },
   header: {

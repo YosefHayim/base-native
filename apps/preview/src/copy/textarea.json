@@ -1,5 +1,16 @@
 {
   "title": "Textarea",
+  "invalidName": "Invalid",
+  "invalidApi": "invalid",
+  "invalidWords": "Too short",
+  "showcaseTitle": "Reply to a review",
+  "showcaseReview": "“The sourdough was wonderful, but we waited 25 minutes for a table.” Marco, 3 stars",
+  "showcaseReply": "Thank you, Marco. Saturdays get busy, so we now hold two tables for bookings.",
+  "showcasePlaceholder": "Write your reply",
+  "showcaseLimit": "/ 200",
+  "showcasePost": "Post reply",
+  "showcasePosted": "Posted",
+  "showcaseEdit": "Edit reply",
   "description": "A multiline field for a longer message.",
   "placeholder": "Type your message here.",
   "messageTitle": "Message",
@@ -13,22 +24,22 @@
     {
       "name": "value",
       "kind": "string",
-      "notes": "Optional."
+      "notes": "Text in the field. Leave out to let it manage itself."
     },
     {
       "name": "defaultValue",
       "kind": "string",
-      "notes": "Optional."
+      "notes": "Text in the field at first."
     },
     {
       "name": "onChangeText",
       "kind": "(typedText: string) => void",
-      "notes": "Called when it is used."
+      "notes": "Runs with the typed text after each change."
     },
     {
       "name": "placeholder",
       "kind": "string",
-      "notes": "Optional."
+      "notes": "Hint shown while the field is empty."
     },
     {
       "name": "disabled",

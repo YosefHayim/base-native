@@ -1,0 +1,107 @@
+import { Flag } from 'base-native/flag'
+import { theme } from 'base-native/theme'
+import { useState } from 'react'
+import { Pressable, StyleSheet, Text, View } from 'react-native'
+
+import copy from '@/copy/flag.json'
+import { ShowcaseSheet } from '@/docs/showcase-sheet'
+
+interface Currency {
+  code: string
+  title: string
+  received: string
+}
+
+interface CurrencyRowProps {
+  currency: Currency
+  isChosen: boolean
+  onChoose: (currency: Currency) => void
+}
+
+export function FlagShowcase() {
+  const [chosenCurrency, setChosenCurrency] = useState(
+    copy.showcaseStartCurrency,
+  )
+
+  return (
+    <ShowcaseSheet>
+      <View style={looks.amount}>
+        <Text style={looks.caption}>{copy.showcaseSending}</Text>
+        <Text style={looks.total}>{chosenCurrency.received}</Text>
+      </View>
+
+      <View style={looks.list}>
+        {copy.showcaseCurrencies.map(function showCurrency(currency) {
+          return (
+            <CurrencyRow
+              currency={currency}
+              isChosen={currency.code == chosenCurrency.code}
+              key={currency.code}
+              onChoose={setChosenCurrency}
+            />
+          )
+        })}
+      </View>
+    </ShowcaseSheet>
+  )
+}
+
+function CurrencyRow({ currency, isChosen, onChoose }: CurrencyRowProps) {
+  function handlePress() {
+    onChoose(currency)
+  }
+
+  function pickRowLook() {
+    if (isChosen) {
+      return [looks.row, looks.chosen]
+    }
+
+    return looks.row
+  }
+
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityState={{ selected: isChosen }}
+      style={pickRowLook()}
+      onPress={handlePress}
+    >
+      <Flag code={currency.code} entrance="none" shape="circle" size="l" />
+      <Text style={looks.name}>{currency.title}</Text>
+    </Pressable>
+  )
+}
+
+const looks = StyleSheet.create({
+  amount: {
+    gap: 4,
+  },
+  caption: {
+    color: theme.mutedForeground,
+    fontSize: 13,
+  },
+  total: {
+    color: theme.foreground,
+    fontSize: 30,
+    fontWeight: '600',
+    letterSpacing: -0.6,
+  },
+  list: {
+    gap: 4,
+  },
+  row: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    padding: 8,
+    borderRadius: 12,
+  },
+  chosen: {
+    backgroundColor: theme.secondary,
+  },
+  name: {
+    color: theme.foreground,
+    fontSize: 15,
+    fontWeight: '500',
+  },
+})

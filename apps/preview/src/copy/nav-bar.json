@@ -1,5 +1,33 @@
 {
   "title": "Nav bar",
+  "showcaseListTitle": "Invoices",
+  "showcaseBack": "Invoices",
+  "showcaseMarkPaid": "Mark paid",
+  "showcaseUndo": "Undo",
+  "showcasePaid": "Paid",
+  "showcaseInvoices": [
+    {
+      "number": "INV-2041",
+      "shortNumber": "#2041",
+      "client": "Juniper Studio",
+      "amount": "$1,840.00",
+      "due": "Due April 2"
+    },
+    {
+      "number": "INV-2042",
+      "shortNumber": "#2042",
+      "client": "Marlow & Sons",
+      "amount": "$620.00",
+      "due": "Due April 9"
+    },
+    {
+      "number": "INV-2043",
+      "shortNumber": "#2043",
+      "client": "Kite Bakery",
+      "amount": "$295.00",
+      "due": "Due April 16"
+    }
+  ],
   "description": "A screen top bar with a centered title. Back and one trailing control can be left off.",
   "inboxTitle": "Inbox",
   "messageTitle": "Message",

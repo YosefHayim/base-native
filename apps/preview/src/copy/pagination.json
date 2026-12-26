@@ -1,5 +1,18 @@
 {
   "title": "Pagination",
+  "showcaseTitle": "Your orders",
+  "showcasePages": ["1", "2", "3"],
+  "showcaseOrders": [
+    { "name": "Linen apron", "date": "May 28, 2027", "amount": "$38.00" },
+    { "name": "Cast iron pan", "date": "May 14, 2027", "amount": "$72.00" },
+    { "name": "Olive wood board", "date": "May 2, 2027", "amount": "$45.00" },
+    { "name": "Stoneware mugs", "date": "April 19, 2027", "amount": "$56.00" },
+    { "name": "Bread basket", "date": "April 6, 2027", "amount": "$24.00" },
+    { "name": "Pepper mill", "date": "March 22, 2027", "amount": "$41.00" },
+    { "name": "Tea towels", "date": "March 9, 2027", "amount": "$18.00" },
+    { "name": "Enamel pot", "date": "February 24, 2027", "amount": "$89.00" },
+    { "name": "Spice jars", "date": "February 3, 2027", "amount": "$29.00" }
+  ],
   "description": "Move through a long list with page numbers, a short page line, or dots.",
   "previous": "Previous",
   "next": "Next",
@@ -15,14 +28,22 @@
   "thirdPageCaption": "Reading page 3",
   "fourthPageCaption": "Reading page 4",
   "kindsTitle": "Kinds",
-  "kindsNote": "Numbered pages keep a break. Numbered pages and dots call onPickPage.",
+  "kindsNote": "Numbered pages keep a break. Every layout changes the page when pressed.",
+  "minimalName": "Minimal",
+  "minimalApi": "PaginationMinimal\nonPressPrevious\nonPressNext",
+  "buttonGroupName": "Button group",
+  "buttonGroupApi": "PaginationButtonGroup\nonPickPage",
+  "advancedName": "Advanced",
+  "advancedApi": "PaginationAdvanced\nonPickPage",
+  "pageWord": "Page",
+  "ofWord": "of",
   "numberedName": "Numbered",
   "numberedApi": "PaginationNumbered\nshowsBreak\nonPickPage",
   "dotsName": "Dots",
   "dotsApi": "PaginationDots\nonPickPage",
   "installCommand": "npx base-native add pagination",
   "manualImport": "import { Pagination } from 'base-native/pagination'",
-  "codeSample": "import { Pagination } from 'base-native/pagination'\n\nexport function PaginationSample() {\n  return <Pagination>Label</Pagination>\n}",
+  "codeSample": "import { PaginationNumbered } from 'base-native/pagination'\nimport { useState } from 'react'\n\nexport function PaginationSample() {\n  const [currentPage, setCurrentPage] = useState('1')\n\n  return (\n    <PaginationNumbered\n      currentLabel={currentPage}\n      isFramed={false}\n      nextLabel=\"Next\"\n      onPickPage={setCurrentPage}\n      pageLabels={['1', '2', '3']}\n      previousLabel=\"Previous\"\n      showsBreak={false}\n    />\n  )\n}",
   "api": [
     {
       "name": "Pagination children",
@@ -67,12 +88,12 @@
     {
       "name": "PaginationLink onPress",
       "kind": "() => void",
-      "notes": "Called when it is used."
+      "notes": "Runs when someone presses the page link."
     },
     {
       "name": "PaginationLink isActive",
       "kind": "boolean",
-      "notes": "Optional."
+      "notes": "Outlines the link as the current page. Off by default."
     },
     {
       "name": "PaginationLink size",
@@ -92,17 +113,17 @@
     {
       "name": "PaginationPrevious onPress",
       "kind": "() => void",
-      "notes": "Called when it is used."
+      "notes": "Runs when someone presses the previous button."
     },
     {
       "name": "PaginationPrevious isActive",
       "kind": "boolean",
-      "notes": "Optional."
+      "notes": "Outlines the button as selected. Off by default."
     },
     {
       "name": "PaginationPrevious size",
       "kind": "icon | default",
-      "notes": "Default default."
+      "notes": "Uses the size or look named default when left out."
     },
     {
       "name": "PaginationPrevious style",
@@ -117,17 +138,17 @@
     {
       "name": "PaginationNext onPress",
       "kind": "() => void",
-      "notes": "Called when it is used."
+      "notes": "Runs when someone presses the next button."
     },
     {
       "name": "PaginationNext isActive",
       "kind": "boolean",
-      "notes": "Optional."
+      "notes": "Outlines the button as selected. Off by default."
     },
     {
       "name": "PaginationNext size",
       "kind": "icon | default",
-      "notes": "Default default."
+      "notes": "Uses the size or look named default when left out."
     },
     {
       "name": "PaginationNext style",
@@ -142,37 +163,37 @@
     {
       "name": "PaginationNumbered currentLabel",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Page that is highlighted as current. Required."
     },
     {
       "name": "PaginationNumbered isFramed",
       "kind": "boolean",
-      "notes": "Required."
+      "notes": "Adds a top line and padding around the row. Required."
     },
     {
       "name": "PaginationNumbered nextLabel",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Words on the next button. Required."
     },
     {
       "name": "PaginationNumbered onPickPage",
       "kind": "(pageLabel: string) => void",
-      "notes": "Called when it is used."
+      "notes": "Runs with the new page name when someone picks a page. Required."
     },
     {
       "name": "PaginationNumbered pageLabels",
       "kind": "readonly string[]",
-      "notes": "Required."
+      "notes": "Page names to show, in order. Required."
     },
     {
       "name": "PaginationNumbered previousLabel",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Words on the previous button. Required."
     },
     {
       "name": "PaginationNumbered showsBreak",
       "kind": "boolean",
-      "notes": "Required."
+      "notes": "Shows three dots before the last page. Required."
     },
     {
       "name": "PaginationNumbered style",
@@ -182,27 +203,37 @@
     {
       "name": "PaginationMinimal align",
       "kind": "start | center | end",
-      "notes": "Required."
+      "notes": "Places the row at the start, middle or end. Required."
     },
     {
       "name": "PaginationMinimal caption",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Text shown between the two buttons. Required."
     },
     {
       "name": "PaginationMinimal isFramed",
       "kind": "boolean",
-      "notes": "Required."
+      "notes": "Adds a top line and padding around the row. Required."
     },
     {
       "name": "PaginationMinimal nextLabel",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Words on the next button. Required."
     },
     {
       "name": "PaginationMinimal previousLabel",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Words on the previous button. Required."
+    },
+    {
+      "name": "PaginationMinimal onPressPrevious",
+      "kind": "() => void",
+      "notes": "Runs when the previous button is pressed."
+    },
+    {
+      "name": "PaginationMinimal onPressNext",
+      "kind": "() => void",
+      "notes": "Runs when the next button is pressed."
     },
     {
       "name": "PaginationMinimal style",
@@ -212,27 +243,32 @@
     {
       "name": "PaginationButtonGroup align",
       "kind": "start | center | end",
-      "notes": "Required."
+      "notes": "Places the row at the start, middle or end. Required."
     },
     {
       "name": "PaginationButtonGroup currentLabel",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Page that is highlighted as current. Required."
     },
     {
       "name": "PaginationButtonGroup nextLabel",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Words on the next button. Required."
     },
     {
       "name": "PaginationButtonGroup pageLabels",
       "kind": "readonly string[]",
-      "notes": "Required."
+      "notes": "Page names to show, in order. Required."
     },
     {
       "name": "PaginationButtonGroup previousLabel",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Words on the previous button. Required."
+    },
+    {
+      "name": "PaginationButtonGroup onPickPage",
+      "kind": "(pageLabel: string) => void",
+      "notes": "Receives the page picked by a number, previous or next."
     },
     {
       "name": "PaginationButtonGroup style",
@@ -242,37 +278,42 @@
     {
       "name": "PaginationAdvanced caption",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Text shown beside the page buttons. Required."
     },
     {
       "name": "PaginationAdvanced currentLabel",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Page that is highlighted as current. Required."
     },
     {
       "name": "PaginationAdvanced isCentered",
       "kind": "boolean",
-      "notes": "Required."
+      "notes": "Centers the content instead of spreading it apart. Required."
     },
     {
       "name": "PaginationAdvanced nextLabel",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Words on the next button. Required."
     },
     {
       "name": "PaginationAdvanced pageLabels",
       "kind": "readonly string[]",
-      "notes": "Required."
+      "notes": "Page names to show, in order. Required."
     },
     {
       "name": "PaginationAdvanced previousLabel",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Words on the previous button. Required."
     },
     {
       "name": "PaginationAdvanced showsBreak",
       "kind": "boolean",
-      "notes": "Required."
+      "notes": "Shows three dots before the last page. Required."
+    },
+    {
+      "name": "PaginationAdvanced onPickPage",
+      "kind": "(pageLabel: string) => void",
+      "notes": "Receives the page picked by a number, previous or next."
     },
     {
       "name": "PaginationAdvanced style",
@@ -282,17 +323,17 @@
     {
       "name": "PaginationDots currentLabel",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Page that is highlighted as current. Required."
     },
     {
       "name": "PaginationDots onPickPage",
       "kind": "(pageLabel: string) => void",
-      "notes": "Called when it is used."
+      "notes": "Runs with the new page name when someone picks a page. Required."
     },
     {
       "name": "PaginationDots pages",
       "kind": "readonly PaginationDotPage[]",
-      "notes": "Required."
+      "notes": "One dot per page, with its name and caption. Required."
     },
     {
       "name": "PaginationDots style",
@@ -302,17 +343,17 @@
     {
       "name": "PaginationLine currentLabel",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Page that is highlighted as current. Required."
     },
     {
       "name": "PaginationLine onPickPage",
       "kind": "(pageLabel: string) => void",
-      "notes": "Called when it is used."
+      "notes": "Runs with the new page name when someone picks a page. Required."
     },
     {
       "name": "PaginationLine pageLabels",
       "kind": "readonly string[]",
-      "notes": "Required."
+      "notes": "One line segment per page name, in order. Required."
     },
     {
       "name": "PaginationLine style",

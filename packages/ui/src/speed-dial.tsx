@@ -382,6 +382,7 @@ const looks = StyleSheet.create({
     gap: theme.actionGap,
   },
   labeledButton: {
+    marginEnd: (ROUND_SIDE - LABELED_SIDE) / 2,
     flexDirection: 'row',
     alignItems: 'center',
     gap: theme.actionGap,

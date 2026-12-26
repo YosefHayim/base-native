@@ -28,7 +28,7 @@ function CheckboxStory({ label, checked, disabled }: CheckboxStoryProps) {
       return copy.mixedMark
     }
 
-    return <CheckMark />
+    return <CheckMark color={theme.primaryForeground} />
   }
 
   const markCharacter = pickMarkCharacter()

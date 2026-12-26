@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { Pressable, View } from 'react-native'
+import { Pressable, StyleSheet, View } from 'react-native'
 import Svg, { Path, Rect } from 'react-native-svg'
 
 import { Entrance, type EntrancePreset } from './entrance'
@@ -7,6 +7,10 @@ import { theme } from './theme'
 
 export type PlayButtonSize = 's' | 'm' | 'l' | 'xl'
 export type PlayMarkKind = 'play' | 'pause'
+
+interface PlayFaceProps {
+  pressed: boolean
+}
 
 interface PlayMarkProps {
   side: number
@@ -88,10 +92,25 @@ export function PlayButton({
     justifyContent: 'center' as const,
   }
 
+  const frame = { width: side, height: side }
+
+  function pickPressedLook({ pressed }: PlayFaceProps) {
+    if (pressed) {
+      return [plate, looks.pressed]
+    }
+
+    return plate
+  }
+
   if (hasPress) {
     return (
-      <Entrance preset={entrance} style={plate}>
-        <Pressable accessibilityRole="button" onPress={press} style={plate}>
+      <Entrance preset={entrance} style={frame}>
+        <Pressable
+          accessibilityLabel={readMarkName(mark)}
+          accessibilityRole="button"
+          onPress={press}
+          style={pickPressedLook}
+        >
           <PlayGlyph mark={mark} side={side} />
         </Pressable>
       </Entrance>
@@ -99,12 +118,29 @@ export function PlayButton({
   }
 
   return (
-    <Entrance preset={entrance} style={plate}>
+    <Entrance preset={entrance} style={frame}>
       <View style={plate}>
         <PlayGlyph mark={mark} side={side} />
       </View>
     </Entrance>
   )
+}
+
+const looks = StyleSheet.create({
+  pressed: {
+    opacity: 0.85,
+    transform: [{ scale: 0.96 }],
+  },
+})
+
+function readMarkName(mark: PlayMarkKind): string {
+  switch (mark) {
+    case 'play':
+      return 'Play'
+
+    case 'pause':
+      return 'Pause'
+  }
 }
 
 function readPlayButtonSide(size: PlayButtonSize): number {

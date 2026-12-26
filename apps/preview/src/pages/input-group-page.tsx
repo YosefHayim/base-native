@@ -1,6 +1,7 @@
 import copy from '@/copy/input-group.json'
 import { ComponentPage } from '@/docs/component-page'
 import { InputGroupPreview } from '@/pages/input-group-preview'
+import { InputGroupShowcase } from '@/pages/input-group-showcase'
 
 export function InputGroupPage() {
   return (
@@ -13,6 +14,7 @@ export function InputGroupPage() {
         installCommand: copy.installCommand,
         manualImport: copy.manualImport,
       }}
+      showcase={<InputGroupShowcase />}
       title={copy.title}
     >
       <InputGroupPreview />

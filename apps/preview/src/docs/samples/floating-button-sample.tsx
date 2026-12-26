@@ -4,22 +4,27 @@ import { StyleSheet, Text, View } from 'react-native'
 
 import copy from '@/copy/floating-button.json'
 
+import { FittedSample } from './sample-frame'
+
 export function FloatingButtonSample() {
   return (
-    <View style={looks.screen}>
-      <Text style={looks.heading}>Your order</Text>
-      <Text style={looks.summary}>2 items, ready today</Text>
-      <FloatingButton
-        entrance="none"
-        label={copy.continueLabel}
-        secondaryLabel={copy.saveLabel}
-      />
-    </View>
+    <FittedSample sampleHeight={screenHeight} sampleWidth={screenWidth}>
+      <View style={looks.screen}>
+        <Text style={looks.heading}>Your order</Text>
+        <Text style={looks.summary}>2 items, ready today</Text>
+        <FloatingButton
+          entrance="none"
+          label={copy.continueLabel}
+          secondaryLabel={copy.saveLabel}
+        />
+      </View>
+    </FittedSample>
   )
 }
 
-const screenWidth = 224
-const screenHeight = 144
+// Wide enough for both labels in full, then scaled down into the card.
+const screenWidth = 280
+const screenHeight = 168
 
 const looks = StyleSheet.create({
   screen: {

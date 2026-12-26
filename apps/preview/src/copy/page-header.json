@@ -32,27 +32,27 @@
     {
       "name": "crumbs",
       "kind": "readonly PageHeaderCrumb[]",
-      "notes": "Required."
+      "notes": "Trail of page names; the last one is this page. Required."
     },
     {
       "name": "layout",
       "kind": "PageHeaderLayout",
-      "notes": "Required."
+      "notes": "Chooses the banner, the picture and whether content is centered. Required."
     },
     {
       "name": "picture",
       "kind": "PageHeaderPicture | null",
-      "notes": "Required."
+      "notes": "Round picture, shown only in avatar layouts. Required."
     },
     {
       "name": "primaryLabel",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Words on the main button. Required."
     },
     {
       "name": "secondaryLabel",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Words on the second button. Required."
     },
     {
       "name": "style",
@@ -62,17 +62,61 @@
     {
       "name": "supporting",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Smaller line of text under the title. Required."
     },
     {
       "name": "title",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Main heading text. Required."
+    },
+    {
+      "name": "onPressPrimary",
+      "kind": "() => void",
+      "notes": "Called when the primary button is pressed."
+    },
+    {
+      "name": "onPressSecondary",
+      "kind": "() => void",
+      "notes": "Called when the secondary button is pressed."
     },
     {
       "name": "entrance",
       "kind": "none | fade | rise",
       "notes": "Default rise. Plays when it mounts."
+    }
+  ],
+  "showcaseCrumbs": [
+    {
+      "id": "projects",
+      "label": "Projects"
+    },
+    {
+      "id": "library",
+      "label": "Library"
+    }
+  ],
+  "showcaseTitle": "Riverside reading room",
+  "showcaseOpenLine": "Fit-out, 1 of 3 tasks done. Due 30 June 2027.",
+  "showcaseDoneLine": "All 3 tasks done. Ready to hand over.",
+  "showcaseComplete": "Mark complete",
+  "showcaseReopen": "Reopen",
+  "showcaseShowOpen": "Open only",
+  "showcaseShowAll": "Show all",
+  "showcaseDone": "Done",
+  "showcaseOpen": "Open",
+  "showcaseNothingOpen": "Nothing left open",
+  "showcaseTasks": [
+    {
+      "name": "Build the window bench",
+      "isDone": true
+    },
+    {
+      "name": "Fit the shelving",
+      "isDone": false
+    },
+    {
+      "name": "Hang the reading lamps",
+      "isDone": false
     }
   ]
 }

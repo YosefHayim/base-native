@@ -78,6 +78,7 @@ interface CareersPalette {
   meta: TextStyle
   role: TextStyle
   root: ViewStyle
+  rowVariant: ButtonVariant
   secondaryVariant: ButtonVariant
   supporting: TextStyle
   title: TextStyle
@@ -185,7 +186,7 @@ function showOpeningRow(
 
       {showAction(
         scene.props.viewLabel,
-        scene.palette.actionVariant,
+        scene.palette.rowVariant,
         opening.onPress,
       )}
     </View>
@@ -220,7 +221,7 @@ function showOpeningCard(
 
       {showAction(
         scene.props.viewLabel,
-        scene.palette.actionVariant,
+        scene.palette.rowVariant,
         opening.onPress,
       )}
     </View>
@@ -342,7 +343,7 @@ function showImageCard(
 
         {showAction(
           scene.props.viewLabel,
-          scene.palette.actionVariant,
+          scene.palette.rowVariant,
           opening.onPress,
         )}
       </View>
@@ -962,6 +963,7 @@ function pickPalette(variant: MarketingCareersVariant): CareersPalette {
       meta: looks.metaBrand,
       role: looks.roleBrand,
       root: looks.rootBrand,
+      rowVariant: 'secondary',
       secondaryVariant: 'secondary',
       supporting: looks.supportingBrand,
       title: looks.titleBrand,
@@ -982,6 +984,7 @@ function pickPalette(variant: MarketingCareersVariant): CareersPalette {
     meta: looks.metaDefault,
     role: looks.roleDefault,
     root: looks.rootDefault,
+    rowVariant: 'outline',
     secondaryVariant: 'outline',
     supporting: looks.supportingDefault,
     title: looks.titleDefault,

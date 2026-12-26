@@ -1,6 +1,7 @@
 import copy from '@/copy/card-header.json'
 import { ComponentPage } from '@/docs/component-page'
 import { CardHeaderPreview } from '@/pages/card-header-preview'
+import { CardHeaderShowcase } from '@/pages/card-header-showcase'
 
 export function CardHeaderPage() {
   return (
@@ -13,6 +14,7 @@ export function CardHeaderPage() {
         installCommand: copy.installCommand,
         manualImport: copy.manualImport,
       }}
+      showcase={<CardHeaderShowcase />}
       title={copy.title}
     >
       <CardHeaderPreview />

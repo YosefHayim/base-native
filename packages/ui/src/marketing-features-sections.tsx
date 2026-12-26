@@ -120,6 +120,9 @@ export interface MarketingFeaturesSectionProps {
   integrations: readonly string[] | null
   tabs: readonly string[] | null
   entrance?: EntrancePreset
+  onPrimaryPress?: () => void
+  onSecondaryPress?: () => void
+  style?: StyleProp<ViewStyle>
 }
 
 interface GlyphProps {
@@ -180,6 +183,8 @@ interface ActionsProps {
   primaryLabel: string
   secondaryLabel: string | null
   tone: FeatureTone
+  onPrimaryPress: (() => void) | undefined
+  onSecondaryPress: (() => void) | undefined
 }
 
 function FeatureGlyph({ index, tone }: GlyphProps) {
@@ -248,18 +253,19 @@ function FeatureGrid({ items, arrangement, isCard, tone }: GridProps) {
   const columnsLook = pickColumnsLook(arrangement.columns)
   const lines = items.map(function showGridItem(item, index) {
     return (
-      <FeatureItemLine
-        index={index}
-        isCard={isCard}
-        isReversed={false}
-        item={item}
-        key={item.id}
-        tone={tone}
-      />
+      <View key={item.id} style={[looks.gridCell, columnsLook]}>
+        <FeatureItemLine
+          index={index}
+          isCard={isCard}
+          isReversed={false}
+          item={item}
+          tone={tone}
+        />
+      </View>
     )
   })
 
-  return <View style={[looks.grid, columnsLook]}>{lines}</View>
+  return <View style={looks.grid}>{lines}</View>
 }
 
 function FeatureImagePanel({ label, tone }: ImagePanelProps) {
@@ -355,7 +361,10 @@ function FeatureIntegrations({
   const titleLook = pickItemTitleLook(tone)
   const nodes = labels.map(function showIntegration(label, index) {
     return (
-      <View key={label} style={[looks.integrationNode, nodeLook]}>
+      <View
+        key={label}
+        style={[looks.integrationNode, nodeLook, looks.gridCell, columnsLook]}
+      >
         <FeatureGlyph index={index} tone={tone} />
         <Text style={[looks.integrationLabel, titleLook]}>{label}</Text>
       </View>
@@ -372,7 +381,7 @@ function FeatureIntegrations({
 
       <View style={looks.integrationLine} />
 
-      <View style={[looks.grid, columnsLook]}>{nodes}</View>
+      <View style={looks.grid}>{nodes}</View>
     </View>
   )
 }
@@ -382,7 +391,17 @@ function FeatureActions({
   primaryLabel,
   secondaryLabel,
   tone,
+  onPrimaryPress,
+  onSecondaryPress,
 }: ActionsProps) {
+  function handlePrimaryPress() {
+    onPrimaryPress?.()
+  }
+
+  function handleSecondaryPress() {
+    onSecondaryPress?.()
+  }
+
   const hasSecondary = secondaryLabel != null
   const hasAnyAction = arrangement.hasButton || hasSecondary
 
@@ -397,6 +416,7 @@ function FeatureActions({
       <Button
         key="secondary"
         label={secondaryLabel}
+        onPress={handleSecondaryPress}
         size="small"
         variant={secondaryVariant}
       />
@@ -408,6 +428,7 @@ function FeatureActions({
       <Button
         key="primary"
         label={primaryLabel}
+        onPress={handlePrimaryPress}
         size="small"
         variant={primaryVariant}
       />
@@ -421,7 +442,10 @@ export function MarketingFeaturesSection(props: MarketingFeaturesSectionProps) {
   const rootLook = pickRootLook(arrangement.tone)
 
   return (
-    <Entrance preset={props.entrance ?? 'rise'} style={[looks.root, rootLook]}>
+    <Entrance
+      preset={props.entrance ?? 'rise'}
+      style={[looks.root, rootLook, props.style]}
+    >
       {body}
     </Entrance>
   )
@@ -503,17 +527,20 @@ const looks = StyleSheet.create({
     flexWrap: 'wrap',
     gap: theme.actionGap,
   },
+  gridCell: {
+    flexGrow: 1,
+  },
   gridTwo: {
-    width: '48%',
-    minWidth: 140,
+    flexBasis: '40%',
+    minWidth: 220,
   },
   gridThree: {
-    width: '31%',
-    minWidth: 120,
+    flexBasis: '30%',
+    minWidth: 170,
   },
   gridFour: {
-    width: '23%',
-    minWidth: 100,
+    flexBasis: '22%',
+    minWidth: 140,
   },
   itemLine: {
     flexGrow: 1,
@@ -818,6 +845,8 @@ function showSectionBody(
   const actions = (
     <FeatureActions
       arrangement={arrangement}
+      onPrimaryPress={props.onPrimaryPress}
+      onSecondaryPress={props.onSecondaryPress}
       primaryLabel={props.primaryLabel}
       secondaryLabel={props.secondaryLabel}
       tone={tone}

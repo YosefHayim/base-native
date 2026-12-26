@@ -1,6 +1,18 @@
 {
   "title": "Menubar",
-  "description": "A bar of menus. One menu holds an action, a checkbox, a label, and a submenu. The other holds a radio group.",
+  "showcaseFile": "File",
+  "showcaseView": "View",
+  "showcaseSignOff": "Mark as final",
+  "showcaseReopen": "Reopen as draft",
+  "showcaseAttendance": "Show attendance",
+  "showcaseSmall": "Small text",
+  "showcaseLarge": "Large text",
+  "showcaseDraft": "Draft",
+  "showcaseFinal": "Final",
+  "showcaseHeading": "Garden club, 14 April 2027",
+  "showcaseBody": "We agreed to order 40 tomato seedlings and to repair the north fence before May.",
+  "showcasePresent": "Present: Dana, Omar, Priya and Luis",
+  "description": "A row of menus, like the one at the top of a desktop app. Use it to keep many actions and settings close without filling the screen.",
   "file": "File",
   "newTab": "New tab",
   "newTabShortcut": "⌘T",
@@ -17,7 +29,7 @@
   "menusApi": "MenubarMenu\nMenubarCheckboxItem\nMenubarRadioGroup",
   "installCommand": "npx base-native add menubar",
   "manualImport": "import { Menubar } from 'base-native/menubar'",
-  "codeSample": "import { Menubar } from 'base-native/menubar'\n\nexport function MenubarSample() {\n  return <Menubar>Label</Menubar>\n}",
+  "codeSample": "import {\n  Menubar,\n  MenubarContent,\n  MenubarItem,\n  MenubarMenu,\n  MenubarTrigger,\n} from 'base-native/menubar'\n\nexport function MenubarSample() {\n  return (\n    <Menubar>\n      <MenubarMenu>\n        <MenubarTrigger>File</MenubarTrigger>\n        <MenubarContent>\n          <MenubarItem>New tab</MenubarItem>\n        </MenubarContent>\n      </MenubarMenu>\n    </Menubar>\n  )\n}",
   "api": [
     {
       "name": "Menubar children",
@@ -72,12 +84,12 @@
     {
       "name": "MenubarContent alignOffset",
       "kind": "number",
-      "notes": "Default contentAlignOffset."
+      "notes": "Default -4."
     },
     {
       "name": "MenubarContent sideOffset",
       "kind": "number",
-      "notes": "Default contentSideOffset."
+      "notes": "Default 8."
     },
     {
       "name": "MenubarContent style",
@@ -127,12 +139,12 @@
     {
       "name": "MenubarItem variant",
       "kind": "default | destructive",
-      "notes": "Default default."
+      "notes": "Uses the size or look named default when left out."
     },
     {
       "name": "MenubarItem onSelect",
       "kind": "() => void",
-      "notes": "Called when it is used."
+      "notes": "Runs when someone picks the item; the menu then closes."
     },
     {
       "name": "MenubarItem style",
@@ -157,12 +169,12 @@
     {
       "name": "MenubarCheckboxItem checked",
       "kind": "MenuChecked",
-      "notes": "Required."
+      "notes": "Whether the item is ticked: yes, no, or partly. Required."
     },
     {
       "name": "MenubarCheckboxItem onCheckedChange",
       "kind": "(next: boolean) => void",
-      "notes": "Called when it is used."
+      "notes": "Runs with the new tick state when someone presses the item."
     },
     {
       "name": "MenubarCheckboxItem style",
@@ -177,12 +189,12 @@
     {
       "name": "MenubarRadioGroup value",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Value of the choice that is marked. Required."
     },
     {
       "name": "MenubarRadioGroup onValueChange",
       "kind": "(picked: string) => void",
-      "notes": "Called when it is used."
+      "notes": "Runs with the chosen value when someone picks a choice."
     },
     {
       "name": "MenubarRadioGroup style",
@@ -197,7 +209,7 @@
     {
       "name": "MenubarRadioItem value",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Value this choice stands for. Required."
     },
     {
       "name": "MenubarRadioItem style",

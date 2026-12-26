@@ -46,32 +46,47 @@
   "receiptApi": "layout=\"receipt\"",
   "installCommand": "npx base-native add inline-cta",
   "manualImport": "import { InlineCta } from 'base-native/inline-cta'",
-  "codeSample": "import { InlineCta } from 'base-native/inline-cta'\n\nexport function InlineCtaSample() {\n  return (\n    <InlineCta\n      layout=\"actions\"\n      title=\"Title\"\n      supporting=\"Label\"\n      secondaryLabel=\"Label\"\n      primaryLabel=\"Label\"\n      imageLabel=\"Label\"\n      fieldLabel=\"Label\"\n      placeholder=\"Type here\"\n      submitLabel=\"Label\"\n      confirmation=\"Label\"\n      planName=\"Label\"\n      priceLine=\"Label\"\n      cardLine=\"Label\"\n      fileName=\"Label\"\n    />\n  )\n}",
+  "codeSample": "import { InlineCta } from 'base-native/inline-cta'\n\nexport function InlineCtaSample() {\n  return (\n    <InlineCta\n      layout=\"actions\"\n      title=\"Title\"\n      supporting=\"Label\"\n      secondaryLabel=\"Label\"\n      primaryLabel=\"Label\"\n    />\n  )\n}",
   "api": [
     {
       "name": "layout",
-      "kind": "actions",
-      "notes": "Required."
+      "kind": "actions | image | email | changePlan | upgrade | payment | receipt",
+      "notes": "Picks which of the seven arrangements shows. Required."
     },
     {
       "name": "title",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Heading of the box. Required."
     },
     {
       "name": "supporting",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Text under the heading. Actions, image and email layouts. Required."
     },
     {
       "name": "secondaryLabel",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Words on the second button. Actions layout. Required."
     },
     {
       "name": "primaryLabel",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Words on the main button. Every layout but email. Required."
+    },
+    {
+      "name": "onPressPrimary",
+      "kind": "() => void",
+      "notes": "Called when the primary button is pressed. Every layout but email."
+    },
+    {
+      "name": "onPressSecondary",
+      "kind": "() => void",
+      "notes": "Called when the secondary button is pressed. Actions layout."
+    },
+    {
+      "name": "onSubmitAddress",
+      "kind": "(address: string) => void",
+      "notes": "Called when a typed address is sent. Email layout."
     },
     {
       "name": "entrance",
@@ -81,47 +96,54 @@
     {
       "name": "imageLabel",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Words in the picture placeholder. Image layout. Required."
     },
     {
       "name": "fieldLabel",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Name of the email field. Email layout. Required."
     },
     {
       "name": "placeholder",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Faint hint in the empty field. Email layout. Required."
     },
     {
       "name": "submitLabel",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Words on the send button. Email layout. Required."
     },
     {
       "name": "confirmation",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Message shown after sending. Email layout. Required."
     },
     {
       "name": "planName",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Name of the plan shown. Change plan layout. Required."
     },
     {
       "name": "priceLine",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Price text shown. Upgrade layout. Required."
     },
     {
       "name": "cardLine",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Payment card details shown. Payment layout. Required."
     },
     {
       "name": "fileName",
       "kind": "string",
-      "notes": "Required."
+      "notes": "File name shown. Receipt layout. Required."
     }
-  ]
+  ],
+  "showcaseTitle": "The harvest box",
+  "showcaseSupporting": "One email each Friday with what is in this week’s box.",
+  "showcaseField": "Email",
+  "showcasePlaceholder": "you@example.com",
+  "showcaseSubmit": "Subscribe",
+  "showcaseConfirmation": "You are on the list. First email on 4 June 2027.",
+  "showcaseAgain": "Start over"
 }

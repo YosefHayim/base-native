@@ -1,6 +1,7 @@
 import copy from '@/copy/play-button.json'
 import { ComponentPage } from '@/docs/component-page'
 import { PlayButtonPreview } from '@/pages/play-button-preview'
+import { PlayButtonShowcase } from '@/pages/play-button-showcase'
 
 export function PlayButtonPage() {
   return (
@@ -13,6 +14,7 @@ export function PlayButtonPage() {
         installCommand: copy.installCommand,
         manualImport: copy.manualImport,
       }}
+      showcase={<PlayButtonShowcase />}
       title={copy.title}
     >
       <PlayButtonPreview />

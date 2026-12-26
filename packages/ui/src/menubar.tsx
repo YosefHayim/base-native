@@ -232,8 +232,19 @@ export function Menubar({ children, style, entrance = 'rise' }: MenubarProps) {
     openMenuKey,
   }
 
+  function pickEntranceLook() {
+    const isAnyMenuOpen = openMenuKey != null
+
+    if (isAnyMenuOpen) {
+      return looks.raised
+    }
+
+    return undefined
+  }
+
   return (
-    <Entrance preset={entrance}>
+    // The open panel hangs below the bar, so it must sit above what follows.
+    <Entrance preset={entrance} style={pickEntranceLook()}>
       <sharedBar.Provider value={barShare}>
         <View accessibilityRole="menubar" style={[looks.bar, style]}>
           {children}
@@ -601,6 +612,9 @@ const separatorThickness = 1
 const menuCardLayer = 1
 
 const looks = StyleSheet.create({
+  raised: {
+    zIndex: menuCardLayer,
+  },
   bar: {
     alignItems: 'stretch',
     backgroundColor: theme.background,
@@ -608,8 +622,9 @@ const looks = StyleSheet.create({
     borderRadius: theme.radiusMedium,
     borderWidth: menuBorderWidth,
     flexDirection: 'row',
-    gap: theme.actionGap,
+    gap: theme.switchInset,
     height: theme.controlHeight,
+    padding: theme.switchInset,
   },
   menu: {
     justifyContent: 'center',

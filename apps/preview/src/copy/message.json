@@ -1,6 +1,6 @@
 {
   "title": "Message",
-  "description": "A conversation row with an avatar, a header, a note, and a footer. Start keeps the avatar on the left. End moves it to the right. A composer adds a typed line, and a reaction press raises its count.",
+  "description": "One entry in a chat, with a picture or initials, a name, the words and a time. Use it wherever people or an assistant write to each other.",
   "startAvatar": "A",
   "startHeader": "Alex",
   "startNote": "The notes are ready to share.",
@@ -34,32 +34,32 @@
   "reactionsApi": "align=\"start\"\nMessageReaction",
   "installCommand": "npx base-native add message",
   "manualImport": "import { Message } from 'base-native/message'",
-  "codeSample": "import { Message } from 'base-native/message'\n\nexport function MessageSample() {\n  return <Message>Label</Message>\n}",
+  "codeSample": "import { Message, MessageContent } from 'base-native/message'\nimport { Text } from 'react-native'\n\nexport function MessageSample() {\n  return (\n    <Message>\n      <MessageContent>\n        <Text>The menu proofs are in.</Text>\n      </MessageContent>\n    </Message>\n  )\n}",
   "api": [
     {
       "name": "MessageGroup children",
       "kind": "ReactNode",
-      "notes": "What the control draws."
+      "notes": "The messages, stacked from top to bottom."
     },
     {
       "name": "MessageGroup style",
       "kind": "StyleProp<ViewStyle>",
-      "notes": "Extra layout on the root."
+      "notes": "Optional. Extra layout for the column of messages."
     },
     {
       "name": "Message children",
       "kind": "ReactNode",
-      "notes": "What the control draws."
+      "notes": "The avatar and the content of one message."
     },
     {
       "name": "Message align",
       "kind": "start | end",
-      "notes": "Default start."
+      "notes": "Default start. end puts the avatar on the right and moves the footer there."
     },
     {
       "name": "Message style",
       "kind": "StyleProp<ViewStyle>",
-      "notes": "Extra layout on the root."
+      "notes": "Optional. Extra layout for the message row."
     },
     {
       "name": "Message entrance",
@@ -69,92 +69,111 @@
     {
       "name": "MessageAvatar children",
       "kind": "ReactNode",
-      "notes": "What the control draws."
+      "notes": "Initials as text, or a picture. Drawn in a circle."
     },
     {
       "name": "MessageAvatar style",
       "kind": "StyleProp<ViewStyle>",
-      "notes": "Extra layout on the root."
+      "notes": "Optional. Extra layout for the circle."
     },
     {
       "name": "MessageContent children",
       "kind": "ReactNode",
-      "notes": "What the control draws."
+      "notes": "The header, the note and the footer of one message."
     },
     {
       "name": "MessageContent style",
       "kind": "StyleProp<ViewStyle>",
-      "notes": "Extra layout on the root."
+      "notes": "Optional. Extra layout for the column next to the avatar."
     },
     {
       "name": "MessageHeader children",
       "kind": "ReactNode",
-      "notes": "What the control draws."
+      "notes": "Usually the sender. Text is drawn small and quiet."
     },
     {
       "name": "MessageHeader style",
       "kind": "StyleProp<ViewStyle>",
-      "notes": "Extra layout on the root."
+      "notes": "Optional. Extra layout for the header row."
     },
     {
       "name": "MessageFooter children",
       "kind": "ReactNode",
-      "notes": "What the control draws."
+      "notes": "Usually the time. Text is drawn small and quiet."
     },
     {
       "name": "MessageFooter style",
       "kind": "StyleProp<ViewStyle>",
-      "notes": "Extra layout on the root."
+      "notes": "Optional. Extra layout for the footer row."
     },
     {
       "name": "MessageStatus receipt",
       "kind": "sent | read",
-      "notes": "Required."
+      "notes": "Required. read draws the label in the primary color, sent in the quiet color."
     },
     {
       "name": "MessageStatus label",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Required. The word that is shown, such as Read."
     },
     {
       "name": "MessageReaction label",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Required. The word or emoji on the chip."
     },
     {
       "name": "MessageReaction count",
       "kind": "number",
-      "notes": "Required."
+      "notes": "Required. The starting count. Each press adds one."
     },
     {
       "name": "MessageComposer layout",
       "kind": "minimal | textarea | advanced",
-      "notes": "Required."
+      "notes": "Required. minimal is one row, textarea is a card, advanced adds a second button."
     },
     {
       "name": "MessageComposer fieldLabel",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Required. The label above the field."
     },
     {
       "name": "MessageComposer placeholder",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Required. Shown while the field is empty."
     },
     {
       "name": "MessageComposer sendLabel",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Required. The button that adds the typed line above the field."
     },
     {
       "name": "MessageComposer secondaryLabel",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Required. The second button, shown only in advanced."
+    },
+    {
+      "name": "MessageComposer onSend",
+      "kind": "(note: string) => void",
+      "notes": "Runs with the typed note when someone sends it."
+    },
+    {
+      "name": "MessageComposer onSecondaryPress",
+      "kind": "() => void",
+      "notes": "Runs when someone presses the second button."
     },
     {
       "name": "MessageComposer style",
       "kind": "StyleProp<ViewStyle>",
-      "notes": "Extra layout on the root."
+      "notes": "Optional. Extra layout for the composer."
     }
-  ]
+  ],
+  "showcaseInitials": "NH",
+  "showcaseSender": "Nora Haddad",
+  "showcaseNote": "The menu proofs are in. Can you sign them off before Friday?",
+  "showcaseReaction": "👍",
+  "showcaseField": "Reply to Nora",
+  "showcasePlaceholder": "Write a reply",
+  "showcaseSend": "Send",
+  "showcaseSent": "Sent at 14:06",
+  "showcaseUnsend": "Unsend"
 }

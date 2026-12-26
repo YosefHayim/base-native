@@ -1,9 +1,9 @@
 import { BrandMark } from 'base-native/brand-mark'
 import { Icon } from 'base-native/icon'
 import { theme } from 'base-native/theme'
-import { type ThemeMode, ThemeToggle } from 'base-native/theme-toggle'
+import { ThemeToggle } from 'base-native/theme-toggle'
 import { type Href, usePathname } from 'expo-router'
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useSyncExternalStore } from 'react'
 import {
   Pressable,
   StyleSheet,
@@ -17,7 +17,12 @@ import { ComponentSearch } from './component-search'
 import { docsColors } from './docs-colors'
 import { githubUrl } from './docs-urls'
 import { HoverLink } from './hover-link'
-import { readThemeMode, storeThemeMode } from './theme-document'
+import {
+  readBuiltPageTheme,
+  readThemeMode,
+  storeThemeMode,
+  subscribeToTheme,
+} from './theme-document'
 import { narrowestWindowWithMenu } from './window-widths'
 
 const iconSide = 16
@@ -141,12 +146,11 @@ function TopLink({ href, label, isCurrent }: TopLinkProps) {
 }
 
 function ThemeSwitcher() {
-  const [themeMode, setThemeMode] = useState(readThemeMode)
-
-  function handleThemeModeChange(nextMode: ThemeMode) {
-    storeThemeMode(nextMode)
-    setThemeMode(nextMode)
-  }
+  const themeMode = useSyncExternalStore(
+    subscribeToTheme,
+    readThemeMode,
+    readBuiltPageTheme,
+  )
 
   const labels = { light: en.themeDark, dark: en.themeLight }
 
@@ -154,7 +158,7 @@ function ThemeSwitcher() {
     <ThemeToggle
       label={labels[themeMode]}
       themeMode={themeMode}
-      onThemeModeChange={handleThemeModeChange}
+      onThemeModeChange={storeThemeMode}
     />
   )
 }

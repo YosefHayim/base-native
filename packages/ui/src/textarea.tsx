@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import {
   type StyleProp,
   StyleSheet,
@@ -34,8 +35,10 @@ export function Textarea({
   style,
   entrance = 'rise',
 }: TextareaProps) {
+  const [isFocused, setIsFocused] = useState(false)
   const isFieldDisabled = disabled
   const isEditable = isFieldDisabled == false
+  const focusLook = pickFocusLook(isFocused)
   const invalidLook = pickInvalidLook(invalid)
   const disabledLook = pickDisabledLook(isFieldDisabled)
 
@@ -44,6 +47,14 @@ export function Textarea({
   const withChange = includeChange(withDefault, onChangeText)
   const writing = includePlaceholder(withChange, placeholder)
 
+  function handleFocus() {
+    setIsFocused(true)
+  }
+
+  function handleBlur() {
+    setIsFocused(false)
+  }
+
   return (
     <Entrance preset={entrance} style={looks.fill}>
       <TextInput
@@ -51,7 +62,9 @@ export function Textarea({
         editable={isEditable}
         multiline={true}
         placeholderTextColor={theme.mutedForeground}
-        style={[looks.field, invalidLook, disabledLook, style]}
+        style={[looks.field, focusLook, invalidLook, disabledLook, style]}
+        onBlur={handleBlur}
+        onFocus={handleFocus}
         {...writing}
       />
     </Entrance>
@@ -60,6 +73,7 @@ export function Textarea({
 
 const textareaMinHeight = 64
 const textareaBorderWidth = 1
+const textareaLineHeight = 20
 
 const looks = StyleSheet.create({
   fill: {
@@ -71,13 +85,29 @@ const looks = StyleSheet.create({
     borderWidth: textareaBorderWidth,
     borderColor: theme.input,
     borderRadius: theme.radiusMedium,
-    backgroundColor: theme.transparent,
+    backgroundColor: theme.background,
     paddingHorizontal: theme.fieldPaddingHorizontal,
     paddingVertical: theme.actionGap,
-    fontSize: theme.bodySize,
+    fontSize: theme.labelSize,
+    lineHeight: textareaLineHeight,
     color: theme.foreground,
     // Android centers a multiline field unless the text starts at the top.
     textAlignVertical: 'top',
+    // The ring below replaces the browser's own focus outline.
+    outlineStyle: 'solid',
+    outlineWidth: 0,
+  },
+  focused: {
+    borderColor: theme.ring,
+    boxShadow: [
+      {
+        offsetX: 0,
+        offsetY: 0,
+        blurRadius: 0,
+        spreadDistance: theme.focusRingWidth,
+        color: theme.focusRing,
+      },
+    ],
   },
   invalid: {
     borderColor: theme.destructive,
@@ -150,6 +180,14 @@ function includePlaceholder(
     ...writing,
     placeholder,
   }
+}
+
+function pickFocusLook(isFocused: boolean) {
+  if (isFocused) {
+    return looks.focused
+  }
+
+  return null
 }
 
 function pickInvalidLook(isInvalid: boolean) {

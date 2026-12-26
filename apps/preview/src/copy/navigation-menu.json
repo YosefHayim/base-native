@@ -1,6 +1,17 @@
 {
   "title": "Navigation menu",
-  "description": "Triggers that open a panel of links. The panel can sit under the row, or stay on its trigger.",
+  "showcaseMuseum": "Harrow Museum",
+  "showcaseVisit": "Visit",
+  "showcaseShows": "Exhibitions",
+  "showcaseHours": "Opening hours",
+  "showcaseHoursLine": "Tuesday to Sunday, 10:00 to 17:30. Late opening on Fridays.",
+  "showcaseTickets": "Tickets",
+  "showcaseTicketsLine": "Adults £14, students £9. Under 12s come in free.",
+  "showcaseMaps": "Sea Charts",
+  "showcaseMapsLine": "Sixty hand-drawn charts, 6 March to 30 August 2027.",
+  "showcaseGlass": "River Glass",
+  "showcaseGlassLine": "Vessels blown from Thames sand, from 12 June 2027.",
+  "description": "Headings that open a short list of links. Use it when a site has more pages than fit in one row.",
   "sharedPanel": "Shared panel",
   "onTheTrigger": "On the trigger",
   "gettingStarted": "Getting started",
@@ -14,7 +25,7 @@
   "triggerApi": "viewport={false}",
   "installCommand": "npx base-native add navigation-menu",
   "manualImport": "import { NavigationMenu } from 'base-native/navigation-menu'",
-  "codeSample": "import { NavigationMenu } from 'base-native/navigation-menu'\n\nexport function NavigationMenuSample() {\n  return <NavigationMenu>Label</NavigationMenu>\n}",
+  "codeSample": "import {\n  NavigationMenu,\n  NavigationMenuContent,\n  NavigationMenuItem,\n  NavigationMenuLink,\n  NavigationMenuList,\n  NavigationMenuTrigger,\n} from 'base-native/navigation-menu'\n\nexport function NavigationMenuSample() {\n  return (\n    <NavigationMenu>\n      <NavigationMenuList>\n        <NavigationMenuItem value=\"visit\">\n          <NavigationMenuTrigger>Visit</NavigationMenuTrigger>\n          <NavigationMenuContent>\n            <NavigationMenuLink>Opening hours</NavigationMenuLink>\n          </NavigationMenuContent>\n        </NavigationMenuItem>\n      </NavigationMenuList>\n    </NavigationMenu>\n  )\n}",
   "api": [
     {
       "name": "NavigationMenu children",
@@ -54,7 +65,7 @@
     {
       "name": "NavigationMenuItem value",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Unique name that tracks which section is open. Required."
     },
     {
       "name": "NavigationMenuItem style",
@@ -90,6 +101,11 @@
       "name": "NavigationMenuLink active",
       "kind": "boolean",
       "notes": "Default false."
+    },
+    {
+      "name": "NavigationMenuLink onPress",
+      "kind": "() => void",
+      "notes": "Called when the link is pressed."
     },
     {
       "name": "NavigationMenuLink style",

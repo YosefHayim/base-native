@@ -1,6 +1,7 @@
 import copy from '@/copy/hint.json'
 import { ComponentPage } from '@/docs/component-page'
 import { HintPreview } from '@/pages/hint-preview'
+import { HintShowcase } from '@/pages/hint-showcase'
 
 export function HintPage() {
   return (
@@ -13,6 +14,7 @@ export function HintPage() {
         installCommand: copy.installCommand,
         manualImport: copy.manualImport,
       }}
+      showcase={<HintShowcase />}
       title={copy.title}
     >
       <HintPreview />

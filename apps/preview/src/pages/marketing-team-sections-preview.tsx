@@ -54,6 +54,17 @@ const COLLAGE_SAMPLES: readonly TeamSample[] = [
   { api: copy.collage02Api, name: copy.collage02Name, variant: 'collage02' },
 ]
 
+const MEMBERS_WITH_INITIALS = copy.members.map(function withoutPicture(member) {
+  return { ...member, imageAddress: null }
+})
+
+const TEAM_COPY = {
+  ...copy,
+  title: copy.sectionTitle,
+  heroImageAddress: null,
+  members: MEMBERS_WITH_INITIALS,
+}
+
 function showTeamSample(sample: TeamSample) {
   return (
     <SampleCase
@@ -64,7 +75,7 @@ function showTeamSample(sample: TeamSample) {
     >
       <View style={looks.fill}>
         <MarketingTeamSections
-          copy={copy}
+          copy={TEAM_COPY}
           entrance="none"
           variant={sample.variant}
         />

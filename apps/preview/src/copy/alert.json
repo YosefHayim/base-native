@@ -1,6 +1,13 @@
 {
   "title": "Alert",
-  "description": "A title and a description. The default look uses the card colors. The destructive look uses the destructive text color. Stacked is the block. Floating is a card with confirm and dismiss. Banner puts the words on the left and the buttons on the right.",
+  "description": "A short message that stands out on the page, shown in place, as a floating card or as a wide banner, with a red look for errors.",
+  "showcaseTitle": "Billing",
+  "showcaseFailedTitle": "Payment failed",
+  "showcaseFailedLine": "The card ending 4242 expired. $24 was due on 1 April 2027.",
+  "showcaseFixedTitle": "Payment sent",
+  "showcaseFixedLine": "$24 was paid with the card ending 8801.",
+  "showcaseUseCard": "Pay with card ending 8801",
+  "showcaseUndo": "Start over",
   "defaultCaption": "Default",
   "defaultTitle": "Heads up",
   "defaultMessage": "You can still change this.",
@@ -16,14 +23,14 @@
   "confirm": "Confirm",
   "dismiss": "Dismiss",
   "layoutsTitle": "Layouts",
-  "layoutsNote": "Stacked is the block. Floating and banner add confirm and dismiss.",
+  "layoutsNote": "Stacked shows only the message, while floating and banner also have buttons to confirm or dismiss it.",
   "defaultApi": "variant=\"default\"\nlayout=\"stacked\"",
   "destructiveApi": "variant=\"destructive\"\nlayout=\"stacked\"",
   "floatingApi": "layout=\"floating\"\nconfirmLabel\ndismissLabel\nonDismiss",
   "bannerApi": "layout=\"banner\"\nconfirmLabel\ndismissLabel\nonDismiss",
   "installCommand": "npx base-native add alert",
   "manualImport": "import { Alert } from 'base-native/alert'",
-  "codeSample": "import { Alert } from 'base-native/alert'\n\nexport function AlertSample() {\n  return <Alert>Label</Alert>\n}",
+  "codeSample": "import { Alert, AlertDescription, AlertTitle } from 'base-native/alert'\n\nexport function AlertSample() {\n  return (\n    <Alert>\n      <AlertTitle>Heads up</AlertTitle>\n      <AlertDescription>You can still change this.</AlertDescription>\n    </Alert>\n  )\n}",
   "api": [
     {
       "name": "Alert children",
@@ -33,12 +40,12 @@
     {
       "name": "Alert confirmLabel",
       "kind": "string | null",
-      "notes": "Default null."
+      "notes": "Empty when left out."
     },
     {
       "name": "Alert dismissLabel",
       "kind": "string | null",
-      "notes": "Default null."
+      "notes": "Empty when left out."
     },
     {
       "name": "Alert layout",
@@ -48,12 +55,12 @@
     {
       "name": "Alert onConfirm",
       "kind": "(() => void) | null",
-      "notes": "Called when it is used."
+      "notes": "Runs when someone presses the confirm button."
     },
     {
       "name": "Alert onDismiss",
       "kind": "(() => void) | null",
-      "notes": "Called when it is used."
+      "notes": "Runs when someone presses the dismiss button."
     },
     {
       "name": "Alert style",
@@ -63,7 +70,7 @@
     {
       "name": "Alert variant",
       "kind": "default | destructive",
-      "notes": "Default default."
+      "notes": "Uses the size or look named default when left out."
     },
     {
       "name": "Alert entrance",

@@ -1,6 +1,19 @@
 {
   "title": "Toggle group",
-  "description": "One choice stays pressed. Press the pressed choice again to clear it.",
+  "showcaseTitle": "Water the fig tree",
+  "showcaseNever": "No watering planned.",
+  "showcaseOnce": "Once a week.",
+  "showcaseTimes": "times a week.",
+  "showcaseDays": [
+    { "id": "Mon", "short": "Mo" },
+    { "id": "Tue", "short": "Tu" },
+    { "id": "Wed", "short": "We" },
+    { "id": "Thu", "short": "Th" },
+    { "id": "Fri", "short": "Fr" },
+    { "id": "Sat", "short": "Sa" },
+    { "id": "Sun", "short": "Su" }
+  ],
+  "description": "A row of choices that stay pressed. Use it to pick one option, or several, like days of the week.",
   "left": "Left",
   "center": "Center",
   "right": "Right",
@@ -10,7 +23,7 @@
   "singleApi": "type=\"single\"\nonValueChange",
   "installCommand": "npx base-native add toggle-group",
   "manualImport": "import { ToggleGroup } from 'base-native/toggle-group'",
-  "codeSample": "import { ToggleGroup } from 'base-native/toggle-group'\n\nexport function ToggleGroupSample() {\n  return <ToggleGroup type=\"single\">Label</ToggleGroup>\n}",
+  "codeSample": "import { ToggleGroup, ToggleGroupItem } from 'base-native/toggle-group'\n\nexport function ToggleGroupSample() {\n  return (\n    <ToggleGroup type=\"single\" defaultValue=\"left\">\n      <ToggleGroupItem value=\"left\">Left</ToggleGroupItem>\n      <ToggleGroupItem value=\"right\">Right</ToggleGroupItem>\n    </ToggleGroup>\n  )\n}",
   "api": [
     {
       "name": "ToggleGroup children",
@@ -20,7 +33,7 @@
     {
       "name": "ToggleGroup disabled",
       "kind": "boolean",
-      "notes": "Optional."
+      "notes": "Stops every button from being pressed. Off by default."
     },
     {
       "name": "ToggleGroup orientation",
@@ -30,12 +43,12 @@
     {
       "name": "ToggleGroup size",
       "kind": "default | sm | lg",
-      "notes": "Default default."
+      "notes": "Uses the size or look named default when left out."
     },
     {
       "name": "ToggleGroup spacing",
       "kind": "number",
-      "notes": "Default JOINED_SPACING."
+      "notes": "Space between the toggles. Default 0, which joins them into one bar."
     },
     {
       "name": "ToggleGroup style",
@@ -45,7 +58,7 @@
     {
       "name": "ToggleGroup variant",
       "kind": "default | outline",
-      "notes": "Default default."
+      "notes": "Uses the size or look named default when left out."
     },
     {
       "name": "ToggleGroup entrance",
@@ -54,23 +67,23 @@
     },
     {
       "name": "ToggleGroup defaultValue",
-      "kind": "string",
-      "notes": "Optional."
+      "kind": "string | string[]",
+      "notes": "Buttons that are on at first. None by default."
     },
     {
       "name": "ToggleGroup onValueChange",
-      "kind": "(selected: string) => void",
-      "notes": "Called when it is used."
+      "kind": "(selected: string) => void | (selected: string[]) => void",
+      "notes": "Runs with what is on after someone presses a button."
     },
     {
       "name": "ToggleGroup type",
-      "kind": "single",
-      "notes": "Required."
+      "kind": "single | multiple",
+      "notes": "Lets one button or several be on. Required."
     },
     {
       "name": "ToggleGroup value",
-      "kind": "string",
-      "notes": "Optional."
+      "kind": "string | string[]",
+      "notes": "Buttons that are on. Leave out to self-manage."
     },
     {
       "name": "ToggleGroupItem children",
@@ -85,7 +98,7 @@
     {
       "name": "ToggleGroupItem size",
       "kind": "default | sm | lg",
-      "notes": "Optional."
+      "notes": "Button size. Uses the group's size by default."
     },
     {
       "name": "ToggleGroupItem style",
@@ -95,12 +108,12 @@
     {
       "name": "ToggleGroupItem value",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Name that identifies this button. Required."
     },
     {
       "name": "ToggleGroupItem variant",
       "kind": "default | outline",
-      "notes": "Optional."
+      "notes": "Plain or outlined. Uses the group's choice by default."
     }
   ]
 }

@@ -14,7 +14,7 @@
   "cardApi": "isCard",
   "installCommand": "npx base-native add section-footer",
   "manualImport": "import { SectionFooter } from 'base-native/section-footer'",
-  "codeSample": "import { SectionFooter } from 'base-native/section-footer'\n\nexport function SectionFooterSample() {\n  return <SectionFooter.Root>Label</SectionFooter.Root>\n}",
+  "codeSample": "import { Button } from 'base-native/button'\nimport { SectionFooter } from 'base-native/section-footer'\n\nexport function SectionFooterSample() {\n  return (\n    <SectionFooter.Root>\n      <SectionFooter.Actions>\n        <Button label=\"Save\" />\n      </SectionFooter.Actions>\n    </SectionFooter.Root>\n  )\n}",
   "api": [
     {
       "name": "Root children",
@@ -46,5 +46,12 @@
       "kind": "StyleProp<ViewStyle>",
       "notes": "Extra layout on the root."
     }
-  ]
+  ],
+  "showcaseTitle": "Public profile",
+  "showcaseLabel": "Display name",
+  "showcaseName": "Maya Stein",
+  "showcaseCancel": "Cancel",
+  "showcaseSave": "Save",
+  "showcaseSaved": "All saved",
+  "showcaseEdited": "Not saved"
 }

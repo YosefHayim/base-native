@@ -1,5 +1,19 @@
 {
   "title": "Activity feed",
+  "showcaseTitle": "Maya and Tom’s wedding",
+  "showcaseFlorist": "Inès Moreau",
+  "showcaseFloristAction": "sent a quote",
+  "showcaseFloristTime": "09:12",
+  "showcaseFloristFile": "flowers-quote-1840-eur.pdf",
+  "showcaseCouple": "Maya Levin",
+  "showcaseCoupleAction": "added a note",
+  "showcaseCoupleTime": "10:40",
+  "showcaseCoupleNote": "White ranunculus for the tables, please.",
+  "showcaseYou": "Tom Adler",
+  "showcaseYouAction": "approved the quote",
+  "showcaseYouTime": "11:05",
+  "showcaseApprove": "Approve quote",
+  "showcaseUndo": "Undo approval",
   "description": "A list of what people changed. Each row has a name, an action, a time, and an unread dot. A note and a file name are optional.",
   "unreadLabel": "Unread",
   "firstPersonName": "Maya Chen",
@@ -21,37 +35,37 @@
   "connectedApi": "layout=\"connected\"",
   "installCommand": "npx base-native add activity-feed",
   "manualImport": "import { ActivityFeed } from 'base-native/activity-feed'",
-  "codeSample": "import { ActivityFeed } from 'base-native/activity-feed'\n\nexport function ActivityFeedSample() {\n  return <ActivityFeed layout=\"divided\">Label</ActivityFeed>\n}",
+  "codeSample": "import { ActivityFeed, ActivityFeedItem } from 'base-native/activity-feed'\n\nexport function ActivityFeedSample() {\n  return (\n    <ActivityFeed layout=\"divided\">\n      <ActivityFeedItem\n        action=\"added a note\"\n        personName=\"Maya Levin\"\n        timeLabel=\"10:40\"\n        unreadLabel=\"Unread\"\n      />\n    </ActivityFeed>\n  )\n}",
   "api": [
     {
       "name": "ActivityFeedItem personName",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Name shown in the row; its first letter fills the avatar. Required."
     },
     {
       "name": "ActivityFeedItem action",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Words after the name saying what the person did. Required."
     },
     {
       "name": "ActivityFeedItem timeLabel",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Words saying when it happened. Required."
     },
     {
       "name": "ActivityFeedItem unreadLabel",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Words a screen reader says for the unread dot. Required."
     },
     {
       "name": "ActivityFeedItem message",
       "kind": "string | null",
-      "notes": "Default null."
+      "notes": "Empty when left out."
     },
     {
       "name": "ActivityFeedItem fileName",
       "kind": "string | null",
-      "notes": "Default null."
+      "notes": "Empty when left out."
     },
     {
       "name": "ActivityFeedItem fileKind",
@@ -76,7 +90,7 @@
     {
       "name": "ActivityFeed layout",
       "kind": "divided | connected | spaced",
-      "notes": "Required."
+      "notes": "Divider lines, a line joining avatars, or spaced rows. Required."
     },
     {
       "name": "ActivityFeed style",

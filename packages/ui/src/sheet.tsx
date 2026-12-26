@@ -324,6 +324,10 @@ const sheetNarrowMaxWidth = 280
 
 const sheetCardLayer = 1
 
+const SHEET_RADIUS = 16
+const SHEET_EDGE_MAX_WIDTH = 560
+const DESCRIPTION_LINE_HEIGHT = 21
+
 const looks = StyleSheet.create({
   frame: {
     ...StyleSheet.absoluteFill,
@@ -337,12 +341,17 @@ const looks = StyleSheet.create({
     backgroundColor: theme.background,
     padding: theme.dialogPadding,
     gap: theme.dialogGap,
+    boxShadow: theme.sheetShadow,
   },
   cardTop: {
     position: 'absolute',
     top: 0,
     start: 0,
     end: 0,
+    maxWidth: SHEET_EDGE_MAX_WIDTH,
+    marginHorizontal: 'auto',
+    borderBottomStartRadius: SHEET_RADIUS,
+    borderBottomEndRadius: SHEET_RADIUS,
   },
   cardRight: {
     position: 'absolute',
@@ -357,6 +366,10 @@ const looks = StyleSheet.create({
     bottom: 0,
     start: 0,
     end: 0,
+    maxWidth: SHEET_EDGE_MAX_WIDTH,
+    marginHorizontal: 'auto',
+    borderTopStartRadius: SHEET_RADIUS,
+    borderTopEndRadius: SHEET_RADIUS,
   },
   cardLeft: {
     position: 'absolute',
@@ -397,6 +410,7 @@ const looks = StyleSheet.create({
   description: {
     color: theme.mutedForeground,
     fontSize: theme.labelSize,
+    lineHeight: DESCRIPTION_LINE_HEIGHT,
   },
 })
 

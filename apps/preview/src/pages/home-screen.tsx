@@ -11,6 +11,7 @@ import { StayScene } from '@/home/stay-scene'
 import { ThemeComparison } from '@/home/theme-comparison'
 
 const narrowWindowWidth = 768
+const narrowestWindowForTwoColumns = 1190
 
 interface SectionHeadingProps {
   title: string
@@ -22,6 +23,7 @@ export function HomeScreen() {
 
   const viewport = useWindowDimensions()
   const isNarrow = viewport.width < narrowWindowWidth
+  const isStacked = viewport.width < narrowestWindowForTwoColumns
   const narrowSection = isNarrow && looks.narrowSection
 
   function handleBrowse() {
@@ -37,7 +39,7 @@ export function HomeScreen() {
       <PageTitle title={copy.title} />
 
       <View style={[looks.section, looks.opening, narrowSection]}>
-        <View style={[looks.claim, isNarrow && looks.narrowClaim]}>
+        <View style={[looks.claim, isStacked && looks.stackedClaim]}>
           <Text
             aria-level={1}
             role="heading"
@@ -137,7 +139,7 @@ const looks = StyleSheet.create({
     justifyContent: 'space-between',
     gap: 48,
   },
-  narrowClaim: {
+  stackedClaim: {
     flexDirection: 'column',
     alignItems: 'flex-start',
     gap: 20,

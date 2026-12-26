@@ -1,6 +1,7 @@
 import copy from '@/copy/marketing-footers.json'
 import { ComponentPage } from '@/docs/component-page'
 import { MarketingFootersPreview } from '@/pages/marketing-footers-preview'
+import { MarketingFootersShowcase } from '@/pages/marketing-footers-showcase'
 
 export function MarketingFootersPage() {
   return (
@@ -13,6 +14,7 @@ export function MarketingFootersPage() {
         installCommand: copy.installCommand,
         manualImport: copy.manualImport,
       }}
+      showcase={<MarketingFootersShowcase />}
       title={copy.title}
     >
       <MarketingFootersPreview />

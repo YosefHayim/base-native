@@ -4,6 +4,7 @@ import {
   ProgressSteps,
   type ProgressStepsLayout,
 } from 'base-native/progress-steps'
+import { StyleSheet, View } from 'react-native'
 import { expect, waitFor } from 'storybook/test'
 
 import copy from '@/copy/progress-steps.json'
@@ -84,3 +85,56 @@ export const VerticalMinimal: Story = {
     layout: 'verticalMinimal',
   },
 }
+
+function ProgressStepsInARow() {
+  return (
+    <View style={looks.row} testID="row">
+      <ProgressSteps
+        currentLead={copy.currentLead}
+        entrance="none"
+        layout="vertical"
+        startingId={copy.startingId}
+        steps={sampleSteps}
+        style={looks.sharing}
+      />
+      <View style={looks.neighbour} />
+    </View>
+  )
+}
+
+async function takeTheRoomTheStyleAsksFor({ canvas }: PlayStep) {
+  const row = canvas.getByTestId('row')
+  const root = row.firstElementChild
+
+  if (root == null) {
+    throw new Error('The progress steps were not drawn')
+  }
+
+  const rootTop = root.getBoundingClientRect().top
+  const firstWords = canvas.getByText(`${copy.currentLead}`, { exact: false })
+  const wordsTop = firstWords.getBoundingClientRect().top
+
+  await expect(root.getBoundingClientRect().width).toBe(500)
+  await expect(rootTop - row.getBoundingClientRect().top).toBe(10)
+  await expect(wordsTop).toBe(rootTop)
+}
+
+export const StyleShapesTheRoot: Story = {
+  render: ProgressStepsInARow,
+  play: takeTheRoomTheStyleAsksFor,
+}
+
+const looks = StyleSheet.create({
+  row: {
+    width: 600,
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+  },
+  sharing: {
+    flex: 1,
+    marginTop: 10,
+  },
+  neighbour: {
+    width: 100,
+  },
+})

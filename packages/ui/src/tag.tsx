@@ -12,18 +12,25 @@ interface TagProps {
 }
 
 interface TagCloseProps {
+  label: string
   onClose: () => void
 }
 
-function TagClose({ onClose }: TagCloseProps) {
+interface PressState {
+  pressed: boolean
+}
+
+function TagClose({ label, onClose }: TagCloseProps) {
   const closeSide = 12
   const closeStrokeWidth = 1.5
 
   return (
     <Pressable
+      accessibilityLabel={`Remove ${label}`}
       accessibilityRole="button"
       hitSlop={theme.actionGap}
       onPress={onClose}
+      style={pickCloseLook}
     >
       <Svg height={closeSide} viewBox="0 0 12 12" width={closeSide}>
         <Path
@@ -37,6 +44,14 @@ function TagClose({ onClose }: TagCloseProps) {
   )
 }
 
+function pickCloseLook({ pressed }: PressState) {
+  if (pressed) {
+    return [looks.close, looks.closePressed]
+  }
+
+  return looks.close
+}
+
 function TagFrame({ children }: { children: ReactNode }) {
   return <View style={looks.tag}>{children}</View>
 }
@@ -48,10 +63,12 @@ export function Tag({ label, onClose, entrance = 'rise' }: TagProps) {
   if (hasClose) {
     return (
       <Entrance preset={entrance}>
-        <TagFrame>
-          <Text style={looks.label}>{label}</Text>
-          <TagClose onClose={closePress} />
-        </TagFrame>
+        <View style={[looks.tag, looks.closableTag]}>
+          <Text numberOfLines={1} style={looks.label}>
+            {label}
+          </Text>
+          <TagClose label={label} onClose={closePress} />
+        </View>
       </Entrance>
     )
   }
@@ -59,25 +76,45 @@ export function Tag({ label, onClose, entrance = 'rise' }: TagProps) {
   return (
     <Entrance preset={entrance}>
       <TagFrame>
-        <Text style={looks.label}>{label}</Text>
+        <Text numberOfLines={1} style={looks.label}>
+          {label}
+        </Text>
       </TagFrame>
     </Entrance>
   )
 }
+
+const CLOSE_SIZE = 18
 
 const looks = StyleSheet.create({
   tag: {
     flexDirection: 'row',
     alignItems: 'center',
     alignSelf: 'flex-start',
+    maxWidth: '100%',
+    minHeight: 26,
     gap: theme.captionGap,
-    backgroundColor: theme.accent,
-    borderRadius: theme.radiusLarge,
-    paddingHorizontal: theme.fieldPaddingHorizontal,
-    paddingVertical: theme.captionGap,
+    backgroundColor: theme.secondary,
+    borderRadius: 13,
+    paddingHorizontal: 11,
+  },
+  closableTag: {
+    paddingEnd: 4,
   },
   label: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
+    flexShrink: 1,
+    color: theme.secondaryForeground,
+    fontSize: 13,
+    fontWeight: '500',
+  },
+  close: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    width: CLOSE_SIZE,
+    height: CLOSE_SIZE,
+    borderRadius: CLOSE_SIZE / 2,
+  },
+  closePressed: {
+    backgroundColor: theme.secondaryPressed,
   },
 })

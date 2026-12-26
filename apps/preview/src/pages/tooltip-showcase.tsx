@@ -1,0 +1,69 @@
+import { theme } from 'base-native/theme'
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from 'base-native/tooltip'
+import { StyleSheet, Text, View } from 'react-native'
+
+import copy from '@/copy/tooltip.json'
+import { ShowcaseSheet } from '@/docs/showcase-sheet'
+
+interface Figure {
+  term: string
+  amount: string
+  meaning: string
+}
+
+function showFigure(figure: Figure) {
+  return (
+    <View key={figure.term} style={looks.row}>
+      <Tooltip entrance="none">
+        <TooltipTrigger>
+          <Text style={looks.term}>{figure.term}</Text>
+        </TooltipTrigger>
+
+        <TooltipContent side="right">{figure.meaning}</TooltipContent>
+      </Tooltip>
+
+      <Text style={looks.amount}>{figure.amount}</Text>
+    </View>
+  )
+}
+
+export function TooltipShowcase() {
+  return (
+    <ShowcaseSheet>
+      <Text style={looks.title}>{copy.showcase.month}</Text>
+
+      <TooltipProvider>{copy.showcase.figures.map(showFigure)}</TooltipProvider>
+    </ShowcaseSheet>
+  )
+}
+
+const looks = StyleSheet.create({
+  title: {
+    color: theme.foreground,
+    fontSize: 17,
+    fontWeight: '600',
+  },
+  row: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 12,
+  },
+  term: {
+    color: theme.foreground,
+    fontSize: 15,
+    textDecorationLine: 'underline',
+    textDecorationStyle: 'dotted',
+  },
+  amount: {
+    color: theme.foreground,
+    fontSize: 15,
+    fontWeight: '600',
+    fontVariant: ['tabular-nums'],
+  },
+})

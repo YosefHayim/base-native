@@ -1,21 +1,28 @@
 {
   "title": "Hover card",
+  "showcase": {
+    "comment": "The new checkout copy is ready for review. I changed only the second step.",
+    "name": "Priya Shah",
+    "role": "Content lead. London, GMT.",
+    "follow": "Follow",
+    "following": "Following"
+  },
   "description": "Opens a card beside a name after a hover, or after a press on a phone.",
   "name": "Ada Lovelace",
   "firstLine": "Mathematician and writer.",
   "secondLine": "Noted the first algorithm meant for a machine.",
   "cardTitle": "Card",
-  "cardNote": "The card stays in the tile and opens beside the name.",
+  "cardNote": "The card opens beside the name.",
   "defaultName": "Default",
   "defaultApi": "HoverCardTrigger\nHoverCardContent",
   "installCommand": "npx base-native add hover-card",
   "manualImport": "import { HoverCard } from 'base-native/hover-card'",
-  "codeSample": "import { HoverCard } from 'base-native/hover-card'\n\nexport function HoverCardSample() {\n  return <HoverCard>Label</HoverCard>\n}",
+  "codeSample": "import {\n  HoverCard,\n  HoverCardContent,\n  HoverCardTrigger,\n} from 'base-native/hover-card'\nimport { Text } from 'react-native'\n\nexport function HoverCardSample() {\n  return (\n    <HoverCard>\n      <HoverCardTrigger>\n        <Text>Priya Shah</Text>\n      </HoverCardTrigger>\n      <HoverCardContent>\n        <Text>Content lead</Text>\n      </HoverCardContent>\n    </HoverCard>\n  )\n}",
   "api": [
     {
       "name": "HoverCard open",
       "kind": "boolean",
-      "notes": "Optional."
+      "notes": "Shows or hides the card when your code controls it."
     },
     {
       "name": "HoverCard defaultOpen",
@@ -25,17 +32,17 @@
     {
       "name": "HoverCard onOpenChange",
       "kind": "(open: boolean) => void",
-      "notes": "Called when it is used."
+      "notes": "Runs with true or false when the card opens or closes."
     },
     {
       "name": "HoverCard openDelay",
       "kind": "number",
-      "notes": "Default openDelayMilliseconds."
+      "notes": "Milliseconds. Default 700."
     },
     {
       "name": "HoverCard closeDelay",
       "kind": "number",
-      "notes": "Default closeDelayMilliseconds."
+      "notes": "Milliseconds. Default 300."
     },
     {
       "name": "HoverCard children",
@@ -80,7 +87,7 @@
     {
       "name": "HoverCardContent sideOffset",
       "kind": "number",
-      "notes": "Default sideOffsetGap."
+      "notes": "Default 4."
     },
     {
       "name": "HoverCardContent style",

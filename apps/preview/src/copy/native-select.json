@@ -20,12 +20,26 @@
   "disabledApi": "disabled",
   "installCommand": "npx base-native add native-select",
   "manualImport": "import { NativeSelect } from 'base-native/native-select'",
-  "codeSample": "import { NativeSelect } from 'base-native/native-select'\n\nexport function NativeSelectSample() {\n  return <NativeSelect>Label</NativeSelect>\n}",
+  "codeSample": "import { NativeSelect, NativeSelectOption } from 'base-native/native-select'\n\nexport function NativeSelectSample() {\n  return (\n    <NativeSelect defaultValue=\"lemon\">\n      <NativeSelectOption value=\"lemon\">Lemon</NativeSelectOption>\n      <NativeSelectOption value=\"lime\">Lime</NativeSelectOption>\n    </NativeSelect>\n  )\n}",
+  "showcaseTitle": "Flat white",
+  "showcaseSize": "Size",
+  "showcaseMilk": "Milk",
+  "showcaseTotal": "To pay",
+  "showcaseSizes": [
+    { "name": "Small", "cents": 320 },
+    { "name": "Medium", "cents": 380 },
+    { "name": "Large", "cents": 440 }
+  ],
+  "showcaseMilks": [
+    { "name": "Whole", "cents": 0 },
+    { "name": "Oat", "cents": 50 },
+    { "name": "Almond", "cents": 60 }
+  ],
   "api": [
     {
       "name": "NativeSelectOption value",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Value this choice stands for. Required."
     },
     {
       "name": "NativeSelectOption children",
@@ -45,7 +59,7 @@
     {
       "name": "NativeSelectOptGroup label",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Heading over this group of choices. Required."
     },
     {
       "name": "NativeSelectOptGroup children",
@@ -60,22 +74,22 @@
     {
       "name": "NativeSelect value",
       "kind": "string",
-      "notes": "Optional."
+      "notes": "The chosen value when your code controls it."
     },
     {
       "name": "NativeSelect defaultValue",
       "kind": "string",
-      "notes": "Optional."
+      "notes": "Value chosen at the start."
     },
     {
       "name": "NativeSelect onValueChange",
       "kind": "(selected: string) => void",
-      "notes": "Called when it is used."
+      "notes": "Runs with the chosen value when someone picks a choice."
     },
     {
       "name": "NativeSelect size",
       "kind": "sm | default",
-      "notes": "Default default."
+      "notes": "Uses the size or look named default when left out."
     },
     {
       "name": "NativeSelect disabled",

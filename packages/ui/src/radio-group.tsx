@@ -163,7 +163,7 @@ export function RadioGroupItem({
 }
 
 // The selected mark is half the ring, matching the shadcn size-2 dot.
-const circleBorderWidth = 1
+const circleBorderWidth = 1.5
 const circleRadius = theme.switchThumb / 2
 const selectedDotRadius = circleRadius / 2
 
@@ -191,7 +191,7 @@ const looks = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: circleBorderWidth,
-    borderColor: theme.border,
+    borderColor: theme.switchTrack,
     borderRadius: circleRadius,
     backgroundColor: theme.transparent,
   },

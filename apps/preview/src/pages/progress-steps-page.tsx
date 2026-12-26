@@ -1,6 +1,7 @@
 import copy from '@/copy/progress-steps.json'
 import { ComponentPage } from '@/docs/component-page'
 import { ProgressStepsPreview } from '@/pages/progress-steps-preview'
+import { ProgressStepsShowcase } from '@/pages/progress-steps-showcase'
 
 export function ProgressStepsPage() {
   return (
@@ -13,6 +14,7 @@ export function ProgressStepsPage() {
         installCommand: copy.installCommand,
         manualImport: copy.manualImport,
       }}
+      showcase={<ProgressStepsShowcase />}
       title={copy.title}
     >
       <ProgressStepsPreview />

@@ -10,9 +10,14 @@ import {
   TraceLine,
   TraceTitle,
 } from 'base-native/trace'
-import { StyleSheet } from 'react-native'
+import { StyleSheet, View } from 'react-native'
+import { expect, waitFor } from 'storybook/test'
 
 import copy from '@/copy/trace.json'
+
+const FRAME_HEIGHT = 400
+const PLACED_MARGIN = 12
+const PLACED_GAP = 40
 
 const TRACE_SAMPLES = [
   { id: 'running', status: 'running', title: copy.runningTitle },
@@ -24,6 +29,15 @@ const looks = StyleSheet.create({
   trace: {
     alignSelf: 'stretch',
     maxWidth: theme.dialogMaxWidth,
+  },
+  frame: {
+    height: FRAME_HEIGHT,
+  },
+  placed: {
+    flex: 1,
+    gap: PLACED_GAP,
+    margin: PLACED_MARGIN,
+    width: 'auto',
   },
 })
 
@@ -67,3 +81,44 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 export const Steps: Story = {}
+
+function PlacedTraceStory() {
+  return (
+    <View style={looks.frame} testID="trace-frame">
+      <Trace style={looks.placed}>
+        <TraceTitle>{copy.runningTitle}</TraceTitle>
+        <TraceTitle>{copy.errorTitle}</TraceTitle>
+      </Trace>
+    </View>
+  )
+}
+
+type PlayStep = Parameters<NonNullable<Story['play']>>[0]
+
+async function checkTracePlacement({ canvas }: PlayStep) {
+  const frame = canvas.getByTestId('trace-frame')
+  const trace = frame.firstElementChild
+  const firstTitle = canvas.getByText(copy.runningTitle)
+  const secondTitle = canvas.getByText(copy.errorTitle)
+
+  if (trace == null) {
+    throw new Error('trace missing')
+  }
+
+  await waitFor(function expectFilledFrameInsideOneMargin() {
+    const frameBox = frame.getBoundingClientRect()
+    const traceBox = trace.getBoundingClientRect()
+    const firstBox = firstTitle.getBoundingClientRect()
+    const secondBox = secondTitle.getBoundingClientRect()
+
+    expect(traceBox.top - frameBox.top).toBe(PLACED_MARGIN)
+    expect(traceBox.height).toBe(FRAME_HEIGHT - PLACED_MARGIN * 2)
+    expect(firstBox.top).toBe(traceBox.top)
+    expect(secondBox.top - firstBox.bottom).toBe(PLACED_GAP)
+  })
+}
+
+export const KeepsItsPlace: Story = {
+  render: PlacedTraceStory,
+  play: checkTracePlacement,
+}

@@ -1,4 +1,9 @@
+import { writeControlMetadata } from '@/docs/page-metadata'
 import { ColorPickerPage } from '@/pages/color-picker-page'
+
+export function generateMetadata() {
+  return writeControlMetadata('Color picker')
+}
 
 export default function ColorPickerRoute() {
   return <ColorPickerPage />

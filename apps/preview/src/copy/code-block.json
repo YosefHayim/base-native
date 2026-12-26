@@ -1,5 +1,17 @@
 {
   "title": "Code block",
+  "showcaseSamples": [
+    {
+      "language": "cURL",
+      "fileName": "send-receipt.sh",
+      "code": "curl example.com/send \\\n  -d to=noa@example.com \\\n  -d amount=4200"
+    },
+    {
+      "language": "JavaScript",
+      "fileName": "send-receipt.js",
+      "code": "await receipts.send({\n  to: 'noa@example.com',\n  amount: 4200,\n})"
+    }
+  ],
   "description": "A column of code with a title, a copy button, numbered lines, and a footer.",
   "blockTitle": "Install",
   "copyWord": "Copy",
@@ -17,7 +29,7 @@
   "composedApi": "lineNumbers\nCodeBlockHeader\nCodeBlockFooter",
   "installCommand": "npx base-native add code-block",
   "manualImport": "import { CodeBlock } from 'base-native/code-block'",
-  "codeSample": "import { CodeBlock } from 'base-native/code-block'\n\nexport function CodeBlockSample() {\n  return <CodeBlock>Label</CodeBlock>\n}",
+  "codeSample": "import {\n  CodeBlock,\n  CodeBlockContent,\n  CodeBlockCopyButton,\n} from 'base-native/code-block'\n// Native apps need a clipboard package: npx expo install expo-clipboard\nimport { setStringAsync } from 'expo-clipboard'\n\nasync function copyOnDevice(code: string) {\n  await setStringAsync(code)\n}\n\nexport function CodeBlockSample() {\n  return (\n    <CodeBlock>\n      <CodeBlockCopyButton\n        copiedLabel=\"Copied\"\n        label=\"Copy\"\n        onCopy={copyOnDevice}\n        value=\"pnpm add base-native\"\n      />\n      <CodeBlockContent>pnpm add base-native</CodeBlockContent>\n    </CodeBlock>\n  )\n}",
   "api": [
     {
       "name": "CodeBlock children",
@@ -27,12 +39,12 @@
     {
       "name": "CodeBlock variant",
       "kind": "default | destructive",
-      "notes": "Default default."
+      "notes": "Uses the size or look named default when left out."
     },
     {
       "name": "CodeBlock size",
       "kind": "default | sm",
-      "notes": "Default default."
+      "notes": "Uses the size or look named default when left out."
     },
     {
       "name": "CodeBlock style",
@@ -77,17 +89,22 @@
     {
       "name": "CodeBlockCopyButton value",
       "kind": "string",
-      "notes": "Required."
+      "notes": "The text that gets copied. Required."
     },
     {
       "name": "CodeBlockCopyButton label",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Words on the button before copying. Required."
     },
     {
       "name": "CodeBlockCopyButton copiedLabel",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Words shown for two seconds after copying. Required."
+    },
+    {
+      "name": "CodeBlockCopyButton onCopy",
+      "kind": "(code: string) => void | Promise<void>",
+      "notes": "Native apps need this: React Native itself has no clipboard. On the web the browser copies without it."
     },
     {
       "name": "CodeBlockCopyButton style",
@@ -127,7 +144,7 @@
     {
       "name": "CodeBlockLine variant",
       "kind": "default | added | removed | highlighted",
-      "notes": "Default default."
+      "notes": "Uses the size or look named default when left out."
     },
     {
       "name": "CodeBlockLine style",

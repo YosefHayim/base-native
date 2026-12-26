@@ -1,9 +1,37 @@
 {
   "title": "Marketing pricing sections",
-  "description": "Pricing statements, plan cards, comparison tables and a mobile paywall, drawn as composable sections.",
+  "showcase": {
+    "title": "Simple Northstar pricing",
+    "supporting": "Per person. Change or cancel any month.",
+    "monthly": { "label": "Monthly", "note": "per person, monthly" },
+    "yearly": { "label": "Yearly", "note": "per person, billed yearly" },
+    "plans": [
+      {
+        "id": "team",
+        "name": "Team",
+        "monthlyPrice": "$8",
+        "yearlyPrice": "$6",
+        "description": "For up to 10 people.",
+        "features": ["Weekly plans", "Shared timeline", "Friday review"],
+        "actionLabel": "Choose Team",
+        "isFeatured": false
+      },
+      {
+        "id": "studio",
+        "name": "Studio",
+        "monthlyPrice": "$14",
+        "yearlyPrice": "$11",
+        "description": "For studios with clients.",
+        "features": ["Everything in Team", "Client guests", "Monthly reports"],
+        "actionLabel": "Choose Studio",
+        "isFeatured": true
+      }
+    ]
+  },
+  "description": "Ways to show what your product costs: one price, plan cards, comparison tables and a paywall for phones.",
   "installCommand": "npx base-native add marketing-pricing-sections",
   "manualImport": "import { MarketingPricingSections } from 'base-native/marketing-pricing-sections'",
-  "codeSample": "import { MarketingPricingSections } from 'base-native/marketing-pricing-sections'\n\nexport function PricingSample() {\n  return (\n    <MarketingPricingSections\n      variant=\"primaryCards01\"\n      title=\"Pick a billing cycle\"\n      supporting=\"Monthly or yearly, with the same controls.\"\n      plans={plans}\n      terms={terms}\n    />\n  )\n}",
+  "codeSample": "import { MarketingPricingSections } from 'base-native/marketing-pricing-sections'\n\nexport function PricingSample() {\n  return (\n    <MarketingPricingSections\n      variant=\"primaryCards01\"\n      title=\"Simple Northstar pricing\"\n      supporting=\"Per person. Change or cancel any month.\"\n      plans={[{ id: 'team', name: 'Team', monthlyPrice: '$8', yearlyPrice: '$6', description: 'For up to 10 people.', features: ['Weekly plans'], actionLabel: 'Choose Team' }]}\n      terms={[{ id: 'monthly', label: 'Monthly', note: 'per person' }, { id: 'yearly', label: 'Yearly', note: 'billed yearly' }]}\n    />\n  )\n}",
   "statementCasesTitle": "Statements",
   "statementCasesNote": "variant is simpleIcon, callout, offsetIcon, abstractAngles or accentLine.",
   "layoutCasesTitle": "Dual layouts and banners",
@@ -340,6 +368,36 @@
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
       "notes": "Optional. Extra layout on the root."
+    },
+    {
+      "name": "actionLabel",
+      "kind": "string",
+      "notes": "Required for the five statement layouts."
+    },
+    {
+      "name": "iconLabel",
+      "kind": "string",
+      "notes": "Required for the five statement layouts."
+    },
+    {
+      "name": "priceLine",
+      "kind": "string",
+      "notes": "Required for the five statement layouts."
+    },
+    {
+      "name": "bannerLabel",
+      "kind": "string",
+      "notes": "Required for the banner layout."
+    },
+    {
+      "name": "onPrimaryAction",
+      "kind": "() => void",
+      "notes": "Optional. Called by the action of a statement layout."
+    },
+    {
+      "name": "onSecondaryAction",
+      "kind": "() => void",
+      "notes": "Optional. Called by the second link on card layouts."
     }
   ]
 }

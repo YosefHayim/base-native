@@ -1,0 +1,72 @@
+import { BadgeGroup } from 'base-native/badge-group'
+import { theme } from 'base-native/theme'
+import { useState } from 'react'
+import { StyleSheet, Text, View } from 'react-native'
+
+import copy from '@/copy/badge-group.json'
+import { ShowcaseSheet } from '@/docs/showcase-sheet'
+
+interface Notice {
+  headline: string
+  detail: string
+}
+
+function showNotice(notice: Notice) {
+  return <NoticeRow key={notice.headline} notice={notice} />
+}
+
+export function BadgeGroupShowcase() {
+  return (
+    <ShowcaseSheet>
+      <Text style={looks.title}>{copy.showcaseTitle}</Text>
+      {copy.showcaseNotices.map(showNotice)}
+    </ShowcaseSheet>
+  )
+}
+
+function NoticeRow({ notice }: { notice: Notice }) {
+  const [isOpen, setIsOpen] = useState(false)
+  const [isRead, setIsRead] = useState(false)
+
+  function toggleDetail() {
+    setIsOpen(isOpen == false)
+    setIsRead(true)
+  }
+
+  return (
+    <View style={looks.notice}>
+      <BadgeGroup
+        badge={pickBadgeWord(isRead)}
+        entrance="none"
+        label={notice.headline}
+        onPress={toggleDetail}
+      />
+      {isOpen && <Text style={looks.detail}>{notice.detail}</Text>}
+    </View>
+  )
+}
+
+function pickBadgeWord(isRead: boolean) {
+  if (isRead) {
+    return copy.showcaseRead
+  }
+
+  return copy.showcaseNew
+}
+
+const looks = StyleSheet.create({
+  title: {
+    color: theme.foreground,
+    fontSize: 20,
+    fontWeight: '600',
+    letterSpacing: -0.4,
+  },
+  notice: {
+    gap: 8,
+  },
+  detail: {
+    color: theme.mutedForeground,
+    fontSize: 13,
+    lineHeight: 19,
+  },
+})

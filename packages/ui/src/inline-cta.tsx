@@ -1,5 +1,5 @@
 import { type ReactElement, useState } from 'react'
-import { StyleSheet, Text, View } from 'react-native'
+import { type LayoutChangeEvent, StyleSheet, Text, View } from 'react-native'
 
 import { Button } from './button'
 import { Entrance, type EntrancePreset } from './entrance'
@@ -7,6 +7,8 @@ import { TextField } from './text-field'
 import { theme } from './theme'
 
 interface InlineCtaActions {
+  onPressSecondary?: () => void
+  onPressPrimary?: () => void
   layout: 'actions'
   title: string
   supporting: string
@@ -16,6 +18,7 @@ interface InlineCtaActions {
 }
 
 interface InlineCtaImage {
+  onPressPrimary?: () => void
   layout: 'image'
   title: string
   supporting: string
@@ -25,6 +28,7 @@ interface InlineCtaImage {
 }
 
 interface InlineCtaEmail {
+  onSubmitAddress?: (address: string) => void
   layout: 'email'
   title: string
   supporting: string
@@ -36,6 +40,7 @@ interface InlineCtaEmail {
 }
 
 interface InlineCtaChangePlan {
+  onPressPrimary?: () => void
   layout: 'changePlan'
   title: string
   planName: string
@@ -44,6 +49,7 @@ interface InlineCtaChangePlan {
 }
 
 interface InlineCtaUpgrade {
+  onPressPrimary?: () => void
   layout: 'upgrade'
   title: string
   priceLine: string
@@ -52,6 +58,7 @@ interface InlineCtaUpgrade {
 }
 
 interface InlineCtaPayment {
+  onPressPrimary?: () => void
   layout: 'payment'
   title: string
   cardLine: string
@@ -60,6 +67,7 @@ interface InlineCtaPayment {
 }
 
 interface InlineCtaReceipt {
+  onPressPrimary?: () => void
   layout: 'receipt'
   title: string
   fileName: string
@@ -79,6 +87,8 @@ export type InlineCtaProps =
 interface EmailDraft {
   typedAddress: string
   isAddressSent: boolean
+  fieldLineHeight: number
+  onFieldLineLayout: (event: LayoutChangeEvent) => void
   onTypeAddress: (nextAddress: string) => void
   onSubmitAddress: () => void
 }
@@ -86,14 +96,18 @@ interface EmailDraft {
 interface CtaButton {
   id: string
   label: string
+  onPress: () => void
   variant: 'primary' | 'secondary'
 }
+
+function ignorePress() {}
 
 function showCtaButton(actionButton: CtaButton) {
   return (
     <Button
       key={actionButton.id}
       label={actionButton.label}
+      onPress={actionButton.onPress}
       size="small"
       variant={actionButton.variant}
     />
@@ -105,11 +119,13 @@ function showActions(actions: InlineCtaActions): ReactElement {
     {
       id: 'secondary',
       label: actions.secondaryLabel,
+      onPress: actions.onPressSecondary ?? ignorePress,
       variant: 'secondary',
     },
     {
       id: 'primary',
       label: actions.primaryLabel,
+      onPress: actions.onPressPrimary ?? ignorePress,
       variant: 'primary',
     },
   ]
@@ -140,7 +156,11 @@ function showImage(image: InlineCtaImage): ReactElement {
         <Text style={looks.supporting}>{image.supporting}</Text>
       </View>
 
-      <Button label={image.primaryLabel} size="small" />
+      <Button
+        label={image.primaryLabel}
+        onPress={image.onPressPrimary ?? ignorePress}
+        size="small"
+      />
     </View>
   )
 }
@@ -152,11 +172,20 @@ function showEmailFollowUp(
   const isNoteSent = draft.isAddressSent
 
   if (isNoteSent) {
-    return <Text style={looks.confirmation}>{email.confirmation}</Text>
+    // The message takes the field's room, so the box keeps its height.
+    const room = StyleSheet.create({
+      held: { minHeight: draft.fieldLineHeight },
+    })
+
+    return (
+      <View style={[looks.sentLine, room.held]}>
+        <Text style={looks.confirmation}>{email.confirmation}</Text>
+      </View>
+    )
   }
 
   return (
-    <View style={looks.fieldLine}>
+    <View onLayout={draft.onFieldLineLayout} style={looks.fieldLine}>
       <View style={looks.grow}>
         <TextField
           fieldKind="email"
@@ -191,7 +220,11 @@ function showChangePlan(plan: InlineCtaChangePlan): ReactElement {
 
       <View style={looks.inset}>
         <Text style={looks.planName}>{plan.planName}</Text>
-        <Button label={plan.primaryLabel} size="small" />
+        <Button
+          label={plan.primaryLabel}
+          onPress={plan.onPressPrimary ?? ignorePress}
+          size="small"
+        />
       </View>
     </View>
   )
@@ -204,7 +237,11 @@ function showUpgrade(upgrade: InlineCtaUpgrade): ReactElement {
       <Text style={looks.price}>{upgrade.priceLine}</Text>
 
       <View style={looks.buttonStart}>
-        <Button label={upgrade.primaryLabel} size="small" />
+        <Button
+          label={upgrade.primaryLabel}
+          onPress={upgrade.onPressPrimary ?? ignorePress}
+          size="small"
+        />
       </View>
     </View>
   )
@@ -218,7 +255,11 @@ function showPayment(payment: InlineCtaPayment): ReactElement {
       <View style={looks.inset}>
         <View accessible={false} style={looks.cardChip} />
         <Text style={looks.cardLine}>{payment.cardLine}</Text>
-        <Button label={payment.primaryLabel} size="small" />
+        <Button
+          label={payment.primaryLabel}
+          onPress={payment.onPressPrimary ?? ignorePress}
+          size="small"
+        />
       </View>
     </View>
   )
@@ -231,7 +272,11 @@ function showReceipt(receipt: InlineCtaReceipt): ReactElement {
 
       <View style={looks.fileLine}>
         <Text style={looks.fileName}>{receipt.fileName}</Text>
-        <Button label={receipt.primaryLabel} size="small" />
+        <Button
+          label={receipt.primaryLabel}
+          onPress={receipt.onPressPrimary ?? ignorePress}
+          size="small"
+        />
       </View>
     </View>
   )
@@ -241,6 +286,11 @@ export function InlineCta(cta: InlineCtaProps) {
   const entrance = cta.entrance ?? 'rise'
   const [typedAddress, setTypedAddress] = useState('')
   const [isAddressSent, setIsAddressSent] = useState(false)
+  const [fieldLineHeight, setFieldLineHeight] = useState(0)
+
+  function handleFieldLineLayout(event: LayoutChangeEvent) {
+    setFieldLineHeight(event.nativeEvent.layout.height)
+  }
 
   function handleTypeAddress(nextAddress: string) {
     setTypedAddress(nextAddress)
@@ -260,11 +310,17 @@ export function InlineCta(cta: InlineCtaProps) {
     }
 
     setIsAddressSent(true)
+
+    if (cta.layout == 'email') {
+      cta.onSubmitAddress?.(typedAddress)
+    }
   }
 
   const draft = {
+    fieldLineHeight,
     isAddressSent,
     typedAddress,
+    onFieldLineLayout: handleFieldLineLayout,
     onSubmitAddress: handleSubmitAddress,
     onTypeAddress: handleTypeAddress,
   }
@@ -282,6 +338,9 @@ const STRONG_WEIGHT = '600' as const
 const inlineCtaMaxWidth = 640
 const cardBorderWidth = 1
 const copyFlex = 1
+// With less room than this, the buttons wrap below instead of squeezing text.
+const copyComfortWidth = 220
+const fieldComfortWidth = 200
 const imagePanelWidth = 120
 const imagePanelHeight = 88
 const cardChipWidth = 36
@@ -299,6 +358,7 @@ const looks = StyleSheet.create({
   },
   beside: {
     flexDirection: ROW_DIRECTION,
+    flexWrap: 'wrap',
     alignItems: CENTER_ALIGN,
     gap: theme.dialogGap,
   },
@@ -310,6 +370,7 @@ const looks = StyleSheet.create({
   copy: {
     flexGrow: copyFlex,
     flexShrink: copyFlex,
+    flexBasis: copyComfortWidth,
     gap: theme.captionGap,
   },
   title: {
@@ -342,12 +403,17 @@ const looks = StyleSheet.create({
   },
   fieldLine: {
     flexDirection: ROW_DIRECTION,
+    flexWrap: 'wrap',
     alignItems: 'flex-end',
     gap: theme.actionGap,
   },
   grow: {
     flexGrow: copyFlex,
     flexShrink: copyFlex,
+    flexBasis: fieldComfortWidth,
+  },
+  sentLine: {
+    justifyContent: CENTER_ALIGN,
   },
   confirmation: {
     color: theme.foreground,
@@ -355,6 +421,7 @@ const looks = StyleSheet.create({
     fontWeight: STRONG_WEIGHT,
   },
   inset: {
+    flexWrap: 'wrap',
     flexDirection: ROW_DIRECTION,
     alignItems: CENTER_ALIGN,
     gap: theme.dialogGap,
@@ -393,6 +460,7 @@ const looks = StyleSheet.create({
     fontSize: theme.labelSize,
   },
   fileLine: {
+    flexWrap: 'wrap',
     flexDirection: ROW_DIRECTION,
     alignItems: CENTER_ALIGN,
     gap: theme.dialogGap,

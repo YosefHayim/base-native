@@ -4,6 +4,7 @@ import type {
   MarketingHeroHeaderVariant,
 } from './marketing-hero-headers'
 import {
+  canSubmitHeroEmail,
   MARKETING_HERO_HEADER_VARIANTS,
   readHeroHeaderSpec,
 } from './marketing-hero-headers'
@@ -128,3 +129,15 @@ function describeMarketingHeroHeaderVariants() {
 }
 
 describe('marketing hero header variants', describeMarketingHeroHeaderVariants)
+
+function refusesABlankEmail() {
+  expect(canSubmitHeroEmail('')).toBe(false)
+  expect(canSubmitHeroEmail('   ')).toBe(false)
+  expect(canSubmitHeroEmail('maya@studio.co')).toBe(true)
+}
+
+function describeMarketingHeroSignUp() {
+  test('does not sign up a blank email', refusesABlankEmail)
+}
+
+describe('marketing hero header sign up', describeMarketingHeroSignUp)

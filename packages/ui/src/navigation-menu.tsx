@@ -85,6 +85,7 @@ interface NavigationMenuContentProps {
 interface NavigationMenuLinkProps {
   children: ReactNode
   active?: boolean
+  onPress?: () => void
   style?: StyleProp<ViewStyle>
 }
 
@@ -313,6 +314,14 @@ export function NavigationMenuTrigger({
     return [looks.trigger, style]
   }
 
+  function pickChevronLook() {
+    if (isSectionOpen) {
+      return looks.chevronOpen
+    }
+
+    return undefined
+  }
+
   return (
     <Pressable
       accessibilityRole="button"
@@ -321,7 +330,9 @@ export function NavigationMenuTrigger({
       style={pickTriggerFace}
     >
       <NavigationMenuTriggerLabel>{children}</NavigationMenuTriggerLabel>
-      <ChevronDownMark />
+      <View style={pickChevronLook()}>
+        <ChevronDownMark />
+      </View>
     </Pressable>
   )
 }
@@ -385,6 +396,7 @@ export function NavigationMenuContent({
 export function NavigationMenuLink({
   children,
   active = false,
+  onPress,
   style,
 }: NavigationMenuLinkProps) {
   function pickLinkFace({ pressed }: NavigationMenuFace) {
@@ -407,6 +419,7 @@ export function NavigationMenuLink({
     <Pressable
       accessibilityRole="link"
       accessibilityState={{ selected: active }}
+      onPress={onPress}
       style={pickLinkFace}
     >
       <NavigationMenuLinkLabel>{children}</NavigationMenuLinkLabel>
@@ -457,6 +470,7 @@ export function NavigationMenuViewport({
 }
 
 const panelBorderWidth = 1
+const PANEL_MIN_WIDTH = 200
 
 const looks = StyleSheet.create({
   root: {
@@ -488,7 +502,11 @@ const looks = StyleSheet.create({
     fontSize: theme.labelSize,
     fontWeight: '500',
   },
+  chevronOpen: {
+    transform: [{ rotate: '180deg' }],
+  },
   panel: {
+    minWidth: PANEL_MIN_WIDTH,
     backgroundColor: theme.background,
     borderColor: theme.border,
     borderRadius: theme.radiusMedium,
@@ -504,6 +522,9 @@ const looks = StyleSheet.create({
     borderRadius: theme.radiusMedium,
     paddingHorizontal: theme.buttonPaddingSmall,
     paddingVertical: theme.captionGap,
+    minHeight: theme.controlHeightSmall,
+    justifyContent: 'center',
+    alignSelf: 'stretch',
   },
   linkActive: {
     backgroundColor: theme.accent,

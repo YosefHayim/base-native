@@ -1,6 +1,7 @@
 import copy from '@/copy/filter-bar.json'
 import { ComponentPage } from '@/docs/component-page'
 import { FilterBarPreview } from '@/pages/filter-bar-preview'
+import { FilterBarShowcase } from '@/pages/filter-bar-showcase'
 
 export function FilterBarPage() {
   return (
@@ -13,6 +14,7 @@ export function FilterBarPage() {
         installCommand: copy.installCommand,
         manualImport: copy.manualImport,
       }}
+      showcase={<FilterBarShowcase />}
       title={copy.title}
     >
       <FilterBarPreview />

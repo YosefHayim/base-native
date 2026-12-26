@@ -1,6 +1,7 @@
 import copy from '@/copy/kbd.json'
 import { ComponentPage } from '@/docs/component-page'
 import { KbdPreview } from '@/pages/kbd-preview'
+import { KbdShowcase } from '@/pages/kbd-showcase'
 
 export function KbdPage() {
   return (
@@ -13,6 +14,7 @@ export function KbdPage() {
         installCommand: copy.installCommand,
         manualImport: copy.manualImport,
       }}
+      showcase={<KbdShowcase />}
       title={copy.title}
     >
       <KbdPreview />

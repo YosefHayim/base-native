@@ -8,5 +8,16 @@
   "noteTitle": "Dialog",
   "noteNote": "The trigger opens a note with cancel and share.",
   "noteName": "Note",
-  "noteApi": "layout=\"horizontal\""
+  "noteApi": "layout=\"horizontal\"",
+  "showcase": {
+    "menu": "Spring menu 2027",
+    "draft": "Draft. Only your team can see it.",
+    "published": "Published. Guests see it from 3 April.",
+    "publish": "Publish",
+    "unpublish": "Unpublish",
+    "question": "Publish the spring menu?",
+    "message": "Guests will see the 14 new dishes from Saturday, 3 April 2027."
+  },
+  "codeSample": "import { Button } from 'base-native/button'\nimport { Dialog } from 'base-native/dialog'\nimport { useState } from 'react'\n\nexport function DialogSample() {\n  const [isOpen, setIsOpen] = useState(false)\n\n  function handleOpenPress() {\n    setIsOpen(true)\n  }\n\n  function handleDonePress() {\n    setIsOpen(false)\n  }\n\n  return (\n    <>\n      <Button label=\"Publish\" onPress={handleOpenPress} />\n\n      <Dialog\n        isOpen={isOpen}\n        title=\"Publish the menu?\"\n        message=\"Guests will see the new dishes.\"\n        closeLabel=\"Close\"\n        onOpenChange={setIsOpen}\n      >\n        <Button label=\"Publish\" onPress={handleDonePress} />\n      </Dialog>\n    </>\n  )\n}",
+  "description": "A small window over the page for one short question or message. Use it when the person should answer before going on. They can close it, or press outside it."
 }

@@ -49,7 +49,15 @@
     {
       "name": "ContentDivider kind",
       "kind": "singleLine | dualLine | backgroundFill",
-      "notes": "Required."
+      "notes": "Lines beside, lines above and below, or filled band. Required."
     }
-  ]
+  ],
+  "showcaseTitle": "City Museum",
+  "showcaseAddress": "12 Orchard Street",
+  "showcaseHours": "Hours",
+  "showcaseTickets": "Tickets",
+  "showcaseAccess": "Access",
+  "showcaseHoursLine": "Tuesday to Sunday, 10:00 to 18:00.",
+  "showcaseTicketsLine": "Adults €12. Under 16 free.",
+  "showcaseAccessLine": "Step-free entrance on Mill Lane."
 }

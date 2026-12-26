@@ -1,9 +1,11 @@
 import type { ReactNode } from 'react'
 import {
   Pressable,
+  type PressableStateCallbackType,
   type StyleProp,
   StyleSheet,
   Text,
+  useWindowDimensions,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -53,7 +55,7 @@ interface PaginationItemProps {
 
 interface PaginationLinkProps {
   children?: ReactNode
-  onPress?: () => void
+  onPress?: (() => void) | undefined
   isActive?: boolean
   size?: PaginationLinkSize
   style?: StyleProp<ViewStyle>
@@ -72,7 +74,7 @@ interface PaginationShellProps {
 
 interface PageLinksProps {
   currentLabel: string
-  onPickPage?: (pageLabel: string) => void
+  onPickPage?: ((pageLabel: string) => void) | undefined
   pageLabels: readonly string[]
   showsBreak: boolean
 }
@@ -99,6 +101,13 @@ interface JoinedCellProps {
   isLast: boolean
   isWide: boolean
   label: string
+  onPress: () => void
+}
+
+interface PagePicking {
+  currentLabel: string
+  onPickPage: ((pageLabel: string) => void) | undefined
+  pageLabels: readonly string[]
 }
 
 interface JoinedMarkProps {
@@ -139,6 +148,8 @@ interface PaginationMinimalProps {
   caption: string
   isFramed: boolean
   nextLabel: string
+  onPressNext?: () => void
+  onPressPrevious?: () => void
   previousLabel: string
   style?: StyleProp<ViewStyle>
 }
@@ -147,6 +158,7 @@ interface PaginationButtonGroupProps {
   align: PaginationAlign
   currentLabel: string
   nextLabel: string
+  onPickPage?: (pageLabel: string) => void
   pageLabels: readonly string[]
   previousLabel: string
   style?: StyleProp<ViewStyle>
@@ -157,6 +169,7 @@ interface PaginationAdvancedProps {
   currentLabel: string
   isCentered: boolean
   nextLabel: string
+  onPickPage?: (pageLabel: string) => void
   pageLabels: readonly string[]
   previousLabel: string
   showsBreak: boolean
@@ -194,13 +207,40 @@ function PaginationFace({ children }: PaginationFaceProps) {
 }
 
 function PaginationStepFace({ children, fallback }: PaginationStepFaceProps) {
-  const isChildrenMissing = children == null
+  const isNarrow = useIsNarrowScreen()
 
-  if (isChildrenMissing) {
+  if (hasOwnWords(children)) {
+    return <PaginationFace>{children}</PaginationFace>
+  }
+
+  // Our words do not fit beside the page numbers on a phone; the arrow stays.
+  if (isNarrow) {
+    return null
+  }
+
+  if (children == null) {
     return <Text style={looks.label}>{fallback}</Text>
   }
 
   return <PaginationFace>{children}</PaginationFace>
+}
+
+function hasOwnWords(children: ReactNode) {
+  return children != null && children != ''
+}
+
+// A previous or next button with nothing but its arrow is a square like a page.
+function useStepSize(
+  children: ReactNode,
+  size: PaginationLinkSize,
+): PaginationLinkSize {
+  const isNarrow = useIsNarrowScreen()
+
+  if (isNarrow && hasOwnWords(children) == false) {
+    return 'icon'
+  }
+
+  return size
 }
 
 function PaginationControl({
@@ -213,7 +253,14 @@ function PaginationControl({
 }: PaginationControlProps) {
   const plate = pickLinkPlate(isSelected)
   const sizeLook = pickLinkSize(size)
-  const linkLook = [looks.link, sizeLook, plate, style]
+
+  function pickPressLook({ pressed }: PressableStateCallbackType) {
+    if (pressed) {
+      return [looks.link, sizeLook, plate, looks.pressed, style]
+    }
+
+    return [looks.link, sizeLook, plate, style]
+  }
 
   function handleLinkPress() {
     const isMissingPress = onPress == null
@@ -233,7 +280,7 @@ function PaginationControl({
         accessibilityRole="link"
         accessibilityState={{ selected: isSelected }}
         onPress={handleLinkPress}
-        style={linkLook}
+        style={pickPressLook}
       >
         {children}
       </Pressable>
@@ -246,7 +293,7 @@ function PaginationControl({
       accessibilityRole="link"
       accessibilityState={{ selected: isSelected }}
       onPress={handleLinkPress}
-      style={linkLook}
+      style={pickPressLook}
     >
       {children}
     </Pressable>
@@ -314,13 +361,14 @@ export function PaginationPrevious({
   style,
 }: PaginationLinkProps) {
   const isSelected = isActive == true
+  const stepSize = useStepSize(children, size)
 
   return (
     <PaginationControl
       accessibilityLabel="Go to previous page"
       isSelected={isSelected}
       onPress={onPress}
-      size={size}
+      size={stepSize}
       style={style}
     >
       <ChevronLeftMark />
@@ -337,13 +385,14 @@ export function PaginationNext({
   style,
 }: PaginationLinkProps) {
   const isSelected = isActive == true
+  const stepSize = useStepSize(children, size)
 
   return (
     <PaginationControl
       accessibilityLabel="Go to next page"
       isSelected={isSelected}
       onPress={onPress}
-      size={size}
+      size={stepSize}
       style={style}
     >
       <PaginationStepFace fallback="Next">{children}</PaginationStepFace>
@@ -506,7 +555,13 @@ function JoinedTrailingMark({ isLast, isWide }: JoinedMarkProps) {
   return <ChevronRightMark />
 }
 
-function JoinedCell({ isCurrent, isLast, isWide, label }: JoinedCellProps) {
+function JoinedCell({
+  isCurrent,
+  isLast,
+  isWide,
+  label,
+  onPress,
+}: JoinedCellProps) {
   const fillLook = pickJoinedFill(isCurrent)
   const edgeLook = pickJoinedEdge(isLast)
   const widthLook = pickJoinedWidth(isWide)
@@ -518,6 +573,7 @@ function JoinedCell({ isCurrent, isLast, isWide, label }: JoinedCellProps) {
       accessibilityLabel={label}
       accessibilityRole="button"
       accessibilityState={{ selected: isCurrent }}
+      onPress={onPress}
       style={cellLook}
     >
       <JoinedLeadingMark isLast={isLast} isWide={isWide} />
@@ -585,26 +641,14 @@ export function PaginationNumbered({
   showsBreak,
   style,
 }: PaginationNumberedProps) {
+  const picking = { currentLabel, onPickPage, pageLabels }
+
   function handlePreviousPress() {
-    const earlierLabel = readNeighborLabel(pageLabels, currentLabel, 'earlier')
-    const isAtStart = earlierLabel == null
-
-    if (isAtStart) {
-      return
-    }
-
-    onPickPage(earlierLabel)
+    pickNeighborPage(picking, 'earlier')
   }
 
   function handleNextPress() {
-    const laterLabel = readNeighborLabel(pageLabels, currentLabel, 'later')
-    const isAtEnd = laterLabel == null
-
-    if (isAtEnd) {
-      return
-    }
-
-    onPickPage(laterLabel)
+    pickNeighborPage(picking, 'later')
   }
 
   return (
@@ -634,19 +678,23 @@ export function PaginationMinimal({
   caption,
   isFramed,
   nextLabel,
+  onPressNext,
+  onPressPrevious,
   previousLabel,
   style,
 }: PaginationMinimalProps) {
   return (
     <PaginationShell isFramed={isFramed} justify={align} style={style}>
       <PaginationItem>
-        <PaginationPrevious>{previousLabel}</PaginationPrevious>
+        <PaginationPrevious onPress={onPressPrevious}>
+          {previousLabel}
+        </PaginationPrevious>
       </PaginationItem>
 
       <Text style={looks.caption}>{caption}</Text>
 
       <PaginationItem>
-        <PaginationNext>{nextLabel}</PaginationNext>
+        <PaginationNext onPress={onPressNext}>{nextLabel}</PaginationNext>
       </PaginationItem>
     </PaginationShell>
   )
@@ -656,12 +704,31 @@ export function PaginationButtonGroup({
   align,
   currentLabel,
   nextLabel,
+  onPickPage,
   pageLabels,
   previousLabel,
   style,
 }: PaginationButtonGroupProps) {
+  const picking = { currentLabel, onPickPage, pageLabels }
+
+  function handlePreviousPress() {
+    pickNeighborPage(picking, 'earlier')
+  }
+
+  function handleNextPress() {
+    pickNeighborPage(picking, 'later')
+  }
+
   function showJoinedPage(pageLabel: string) {
     const isCurrent = pageLabel == currentLabel
+
+    function handlePagePress() {
+      if (onPickPage == null) {
+        return
+      }
+
+      onPickPage(pageLabel)
+    }
 
     return (
       <JoinedCell
@@ -670,6 +737,7 @@ export function PaginationButtonGroup({
         isWide={false}
         key={pageLabel}
         label={pageLabel}
+        onPress={handlePagePress}
       />
     )
   }
@@ -684,6 +752,7 @@ export function PaginationButtonGroup({
           isLast={false}
           isWide={true}
           label={previousLabel}
+          onPress={handlePreviousPress}
         />
 
         {joinedPages}
@@ -693,6 +762,7 @@ export function PaginationButtonGroup({
           isLast={true}
           isWide={true}
           label={nextLabel}
+          onPress={handleNextPress}
         />
       </View>
     </PaginationShell>
@@ -704,12 +774,22 @@ export function PaginationAdvanced({
   currentLabel,
   isCentered,
   nextLabel,
+  onPickPage,
   pageLabels,
   previousLabel,
   showsBreak,
   style,
 }: PaginationAdvancedProps) {
   const justify = pickAdvancedJustify(isCentered)
+  const picking = { currentLabel, onPickPage, pageLabels }
+
+  function handlePreviousPress() {
+    pickNeighborPage(picking, 'earlier')
+  }
+
+  function handleNextPress() {
+    pickNeighborPage(picking, 'later')
+  }
 
   return (
     <PaginationShell isFramed={true} justify={justify} style={style}>
@@ -717,17 +797,20 @@ export function PaginationAdvanced({
 
       <View style={looks.cluster}>
         <PaginationItem>
-          <PaginationPrevious>{previousLabel}</PaginationPrevious>
+          <PaginationPrevious onPress={handlePreviousPress}>
+            {previousLabel}
+          </PaginationPrevious>
         </PaginationItem>
 
         <PageLinks
           currentLabel={currentLabel}
+          onPickPage={onPickPage}
           pageLabels={pageLabels}
           showsBreak={showsBreak}
         />
 
         <PaginationItem>
-          <PaginationNext>{nextLabel}</PaginationNext>
+          <PaginationNext onPress={handleNextPress}>{nextLabel}</PaginationNext>
         </PaginationItem>
       </View>
     </PaginationShell>
@@ -789,6 +872,13 @@ export function PaginationLine({
   return <View style={[looks.lineRow, style]}>{segments}</View>
 }
 
+function useIsNarrowScreen() {
+  const viewport = useWindowDimensions()
+
+  return viewport.width < NARROW_SCREEN_WIDTH
+}
+
+const NARROW_SCREEN_WIDTH = 480
 const linkBorderWidth = 1
 const dotSide = 8
 const dotRadius = 4
@@ -817,6 +907,9 @@ const looks = StyleSheet.create({
     justifyContent: 'center',
     gap: theme.captionGap,
     borderRadius: theme.radiusMedium,
+  },
+  pressed: {
+    opacity: 0.6,
   },
   sizeIcon: {
     width: theme.controlHeight,
@@ -1162,6 +1255,18 @@ function readNeighborLabel(
   }
 
   return neighborLabel
+}
+
+// Does nothing before the first page and after the last one.
+function pickNeighborPage(picking: PagePicking, direction: PageDirection) {
+  const { currentLabel, onPickPage, pageLabels } = picking
+  const neighborLabel = readNeighborLabel(pageLabels, currentLabel, direction)
+
+  if (neighborLabel == null || onPickPage == null) {
+    return
+  }
+
+  onPickPage(neighborLabel)
 }
 
 function readCurrentCaption(

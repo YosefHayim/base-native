@@ -53,5 +53,21 @@
       "kind": "none | fade | rise",
       "notes": "Default rise. Plays when the accordion mounts."
     }
+  ],
+  "showcaseTitle": "Monstera care",
+  "showcaseLine": "Living room, by the east window",
+  "showcaseSections": [
+    {
+      "title": "Water",
+      "body": "Once a week. Let the top three centimetres of soil dry first."
+    },
+    {
+      "title": "Light",
+      "body": "Bright, indirect light. Turn the pot a quarter each month."
+    },
+    {
+      "title": "Repot",
+      "body": "Next in March 2027, into a pot one size up."
+    }
   ]
 }

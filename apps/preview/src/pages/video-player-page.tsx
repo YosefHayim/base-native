@@ -1,6 +1,7 @@
 import copy from '@/copy/video-player.json'
 import { ComponentPage } from '@/docs/component-page'
 import { VideoPlayerPreview } from '@/pages/video-player-preview'
+import { VideoPlayerShowcase } from '@/pages/video-player-showcase'
 
 export function VideoPlayerPage() {
   return (
@@ -13,6 +14,7 @@ export function VideoPlayerPage() {
         installCommand: copy.installCommand,
         manualImport: copy.manualImport,
       }}
+      showcase={<VideoPlayerShowcase />}
       title={copy.title}
     >
       <VideoPlayerPreview />

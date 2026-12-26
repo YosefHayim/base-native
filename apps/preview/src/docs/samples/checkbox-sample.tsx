@@ -9,7 +9,7 @@ export function CheckboxSample() {
   return (
     <View style={looks.line}>
       <Checkbox entrance="none">
-        <CheckMark />
+        <CheckMark color={theme.primaryForeground} />
       </Checkbox>
       <Text style={looks.label}>{copy.acceptLabel}</Text>
     </View>

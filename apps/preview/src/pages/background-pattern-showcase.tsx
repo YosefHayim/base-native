@@ -1,0 +1,99 @@
+import {
+  BackgroundPattern,
+  type BackgroundPatternKind,
+} from 'base-native/background-pattern'
+import { Button, type ButtonVariant } from 'base-native/button'
+import { theme } from 'base-native/theme'
+import { useState } from 'react'
+import { type LayoutChangeEvent, StyleSheet, Text, View } from 'react-native'
+
+import copy from '@/copy/background-pattern.json'
+import { ShowcaseSheet } from '@/docs/showcase-sheet'
+
+interface Paper {
+  kind: BackgroundPatternKind
+  label: string
+}
+
+const PAGE_HEIGHT = 144
+const PAGE_BORDER = 1
+
+const PAPERS: readonly Paper[] = [
+  { kind: 'grid', label: copy.showcaseGrid },
+  { kind: 'dots', label: copy.showcaseDots },
+  { kind: 'circles', label: copy.showcaseCircles },
+]
+
+export function BackgroundPatternShowcase() {
+  const [chosenKind, setChosenKind] = useState<BackgroundPatternKind>('dots')
+
+  const [pageWidth, setPageWidth] = useState(0)
+
+  function rememberPageWidth(event: LayoutChangeEvent) {
+    const borderlessWidth = event.nativeEvent.layout.width - PAGE_BORDER * 2
+
+    setPageWidth(borderlessWidth)
+  }
+
+  function showPaperButton(paper: Paper) {
+    function choosePaper() {
+      setChosenKind(paper.kind)
+    }
+
+    return (
+      <Button
+        key={paper.kind}
+        label={paper.label}
+        onPress={choosePaper}
+        size="small"
+        variant={pickVariant(paper.kind == chosenKind)}
+      />
+    )
+  }
+
+  return (
+    <ShowcaseSheet>
+      <Text style={looks.title}>{copy.showcaseTitle}</Text>
+
+      <View onLayout={rememberPageWidth} style={looks.page}>
+        <BackgroundPattern
+          entrance="none"
+          height={PAGE_HEIGHT}
+          kind={chosenKind}
+          width={pageWidth}
+        />
+      </View>
+
+      <View style={looks.papers}>{PAPERS.map(showPaperButton)}</View>
+    </ShowcaseSheet>
+  )
+}
+
+function pickVariant(isChosen: boolean): ButtonVariant {
+  if (isChosen) {
+    return 'primary'
+  }
+
+  return 'outline'
+}
+
+const looks = StyleSheet.create({
+  title: {
+    color: theme.foreground,
+    fontSize: 20,
+    fontWeight: '600',
+    letterSpacing: -0.4,
+  },
+  page: {
+    height: PAGE_HEIGHT + PAGE_BORDER * 2,
+    overflow: 'hidden',
+    borderWidth: PAGE_BORDER,
+    borderColor: theme.border,
+    borderRadius: theme.radiusLarge,
+  },
+  papers: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    gap: 8,
+  },
+})

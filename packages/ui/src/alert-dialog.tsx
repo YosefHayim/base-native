@@ -336,6 +336,8 @@ const smallContentMaxWidth = 320
 const horizontalPlateWidth = 160
 const sideFill = 1
 const tightEdge = 0
+const DIALOG_RADIUS = 16
+const DESCRIPTION_LINE_HEIGHT = 21
 
 const looks = StyleSheet.create({
   stage: {
@@ -357,8 +359,9 @@ const looks = StyleSheet.create({
     padding: theme.dialogPadding,
     borderWidth: HAIRLINE_BORDER_WIDTH,
     borderColor: theme.border,
-    borderRadius: theme.radiusLarge,
+    borderRadius: DIALOG_RADIUS,
     backgroundColor: theme.background,
+    boxShadow: theme.dialogShadow,
   },
   contentDefault: {
     maxWidth: theme.dialogMaxWidth,
@@ -400,6 +403,7 @@ const looks = StyleSheet.create({
   description: {
     color: theme.mutedForeground,
     fontSize: theme.labelSize,
+    lineHeight: DESCRIPTION_LINE_HEIGHT,
   },
   media: {
     alignItems: 'center',

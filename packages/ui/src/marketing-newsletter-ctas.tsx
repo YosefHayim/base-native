@@ -1,5 +1,5 @@
 import { type ReactElement, type ReactNode, useState } from 'react'
-import { StyleSheet, Text, View } from 'react-native'
+import { type LayoutChangeEvent, StyleSheet, Text, View } from 'react-native'
 
 import { Button } from './button'
 import { Entrance, type EntrancePreset } from './entrance'
@@ -34,6 +34,7 @@ export interface NewsletterWords {
   footnote: string
   confirmation: string
   mockupCaption: string
+  startOverLabel?: string
 }
 
 interface NewsletterCtaProps {
@@ -49,6 +50,9 @@ interface NewsletterDraft {
   onTypeEmail: (nextEmail: string) => void
   onSubmitEmail: () => void
   words: NewsletterWords
+  formHeight: number
+  onFormLayout: (event: LayoutChangeEvent) => void
+  onStartOver: () => void
 }
 
 interface NewsletterPattern {
@@ -63,11 +67,10 @@ function showNewsletterFootnote(
   pattern: NewsletterPattern,
   words: NewsletterWords,
 ): ReactElement {
-  return (
-    <Text style={pattern.isBrand ? looks.footnoteBrand : looks.footnote}>
-      {words.footnote}
-    </Text>
-  )
+  const centerLook = pattern.alignment == 'center' && looks.textCentered
+  const footnoteLook = pattern.isBrand ? looks.footnoteBrand : looks.footnote
+
+  return <Text style={[footnoteLook, centerLook]}>{words.footnote}</Text>
 }
 
 function showNewsletterWords(
@@ -77,6 +80,7 @@ function showNewsletterWords(
 ): ReactElement {
   const alignLook =
     pattern.alignment == 'center' ? looks.wordsCenter : looks.wordsLeft
+  const centerLook = pattern.alignment == 'center' && looks.textCentered
 
   return (
     <View style={[looks.words, alignLook]}>
@@ -86,7 +90,11 @@ function showNewsletterWords(
         {words.eyebrow}
       </Text>
       <Text
-        style={[looks.heading, pattern.isBrand ? looks.headingBrand : null]}
+        style={[
+          looks.heading,
+          pattern.isBrand ? looks.headingBrand : null,
+          centerLook,
+        ]}
       >
         {words.heading}
       </Text>
@@ -95,6 +103,7 @@ function showNewsletterWords(
           style={[
             looks.supporting,
             pattern.isBrand ? looks.supportingBrand : null,
+            centerLook,
           ]}
         >
           {words.supporting}
@@ -109,12 +118,34 @@ function showNewsletterForm(
   draft: NewsletterDraft,
 ): ReactElement {
   if (draft.isSubscribed) {
+    const sentHeight = { minHeight: draft.formHeight }
+    const startOverLabel = draft.words.startOverLabel
+    let startOverButton = null
+
+    if (startOverLabel != null) {
+      startOverButton = (
+        <Button
+          entrance="none"
+          label={startOverLabel}
+          onPress={draft.onStartOver}
+          size="small"
+          variant={pattern.isBrand ? 'secondary' : 'outline'}
+        />
+      )
+    }
+
     return (
-      <Text
-        style={pattern.isBrand ? looks.confirmationBrand : looks.confirmation}
-      >
-        {draft.words.confirmation}
-      </Text>
+      <View style={[looks.sent, sentHeight]}>
+        <Text
+          style={[
+            pattern.isBrand ? looks.confirmationBrand : looks.confirmation,
+            pattern.alignment == 'center' && looks.textCentered,
+          ]}
+        >
+          {draft.words.confirmation}
+        </Text>
+        {startOverButton}
+      </View>
     )
   }
 
@@ -132,7 +163,7 @@ function showNewsletterForm(
   )
 
   return (
-    <View style={looks.form}>
+    <View onLayout={draft.onFormLayout} style={looks.form}>
       {field}
       <Button
         entrance="none"
@@ -428,6 +459,16 @@ export function MarketingNewsletterCta({
   const [typedEmail, setTypedEmail] = useState('')
   const [isSubscribed, setIsSubscribed] = useState(false)
   const pattern = readNewsletterPattern(layout)
+  const [formHeight, setFormHeight] = useState(0)
+
+  function rememberFormHeight(event: LayoutChangeEvent) {
+    setFormHeight(event.nativeEvent.layout.height)
+  }
+
+  function startOver() {
+    setTypedEmail('')
+    setIsSubscribed(false)
+  }
 
   function handleTypeEmail(nextEmail: string) {
     setTypedEmail(nextEmail)
@@ -453,6 +494,9 @@ export function MarketingNewsletterCta({
     onTypeEmail: handleTypeEmail,
     onSubmitEmail: handleSubmitEmail,
     words,
+    formHeight,
+    onFormLayout: rememberFormHeight,
+    onStartOver: startOver,
   }
 
   return (
@@ -470,6 +514,15 @@ const looks = StyleSheet.create({
   words: {
     gap: theme.captionGap,
   },
+  textCentered: {
+    textAlign: 'center',
+  },
+  sent: {
+    width: '100%',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: theme.actionGap,
+  },
   wordsCenter: {
     alignItems: 'center',
   },
@@ -483,7 +536,7 @@ const looks = StyleSheet.create({
   },
   heading: {
     color: theme.foreground,
-    fontSize: 26,
+    fontSize: theme.pageTitleSize,
     fontWeight: '700',
   },
   supporting: {
@@ -520,12 +573,14 @@ const looks = StyleSheet.create({
   form: {
     width: '100%',
     flexDirection: 'row',
+    flexWrap: 'wrap',
     alignItems: 'flex-end',
     gap: theme.actionGap,
   },
   grow: {
     flexGrow: 1,
     flexShrink: 1,
+    minWidth: 180,
   },
   fieldPanel: {
     flexGrow: 1,
@@ -546,6 +601,8 @@ const looks = StyleSheet.create({
   iphoneSplit: {
     width: '100%',
     flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'center',
     alignItems: 'center',
     gap: theme.dialogGap,
   },
@@ -554,6 +611,7 @@ const looks = StyleSheet.create({
   },
   iphoneShell: {
     width: 320,
+    maxWidth: '100%',
     padding: 10,
     borderWidth: 2,
     borderColor: theme.border,
@@ -614,6 +672,7 @@ const looks = StyleSheet.create({
   },
   screenSplit: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
     alignItems: 'center',
     gap: theme.dialogGap,
   },
@@ -623,6 +682,7 @@ const looks = StyleSheet.create({
   screenPane: {
     flexGrow: 1,
     flexShrink: 1,
+    flexBasis: 180,
     gap: theme.dialogGap,
   },
   screenRail: {
@@ -664,6 +724,7 @@ const looks = StyleSheet.create({
   },
   cardHorizontal: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
     alignItems: 'center',
     justifyContent: 'space-between',
     gap: theme.dialogGap,
@@ -675,11 +736,15 @@ const looks = StyleSheet.create({
   cardWords: {
     flexGrow: 1,
     flexShrink: 1,
+    flexBasis: 200,
     gap: theme.captionGap,
     maxWidth: 360,
   },
   cardForm: {
-    minWidth: 260,
+    flexGrow: 1,
+    flexShrink: 1,
+    flexBasis: 220,
+    maxWidth: '100%',
   },
   simple: {
     width: '100%',

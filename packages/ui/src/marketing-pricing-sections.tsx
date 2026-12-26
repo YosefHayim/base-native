@@ -518,6 +518,18 @@ function showTermToggle(
   )
 }
 
+function pickPlanButtonVariant(config: PlanCardConfig): ButtonVariant {
+  if (config.isSelected) {
+    return 'secondary'
+  }
+
+  if (config.plan.isFeatured == false) {
+    return 'outline'
+  }
+
+  return 'primary'
+}
+
 function showPlanCard(config: PlanCardConfig) {
   const plateLook = pickCardPlate(config.arrangement)
   const features = config.plan.features.map(
@@ -565,7 +577,7 @@ function showPlanCard(config: PlanCardConfig) {
           config.onSelect(config.plan.id)
         }}
         size="small"
-        variant={config.isSelected ? 'secondary' : 'primary'}
+        variant={pickPlanButtonVariant(config)}
       />
     </View>
   )
@@ -605,7 +617,7 @@ function showCardSection(section: CardsSection, state: PricingState) {
         })
 
   return (
-    <View>
+    <View style={looks.dualPlate}>
       {showHeading({
         eyebrow: section.eyebrow ?? null,
         isCentered: isPaywall || section.variant == 'featuredCards02',
@@ -994,6 +1006,7 @@ const looks = StyleSheet.create({
   },
   cardPlain: {
     borderWidth: 0,
+    paddingHorizontal: 0,
   },
   cardBordered: {
     borderWidth,
@@ -1013,6 +1026,10 @@ const looks = StyleSheet.create({
     padding: theme.dialogPadding,
   },
   cardPaywall: {
+    // In the paywall column the row basis would become a fixed height.
+    flexGrow: 0,
+    flexShrink: 0,
+    flexBasis: 'auto',
     width: paywallWidth,
     maxWidth: '100%',
     alignSelf: CENTER_ALIGN,
@@ -1058,6 +1075,7 @@ const looks = StyleSheet.create({
   planFeatures: {
     flexGrow: 1,
     gap: theme.actionGap,
+    marginBottom: theme.actionGap,
   },
   table: {
     borderWidth,

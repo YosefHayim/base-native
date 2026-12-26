@@ -1,6 +1,8 @@
-import { describe, expect, test } from 'vitest'
+import { describe, expect, test, vi } from 'vitest'
 
+import { pressButton } from '../press-button'
 import {
+  MarketingTestimonials,
   readTestimonialCount,
   readVariantTone,
   selectTestimonials,
@@ -125,6 +127,47 @@ function describeSelectTestimonials() {
     selectionReturnsNothingForNoEntries,
   )
 }
+
+// The stars need a real renderer, and they have no part in pressing the button.
+function drawNothing() {
+  return null
+}
+
+function hideRatingStars() {
+  return { RatingStars: drawNothing }
+}
+
+vi.mock('./rating-stars', hideRatingStars)
+
+function tellsTheAppWhenTheMainButtonIsPressed() {
+  const onPrimaryPress = vi.fn()
+  const copy = {
+    eyebrow: 'Stories',
+    headline: 'Trusted by teams',
+    supporting: 'Real words.',
+    visualLabel: 'Portrait',
+    logoLabel: 'Harbor',
+    ratingLabel: '5 out of 5',
+    actionLabel: 'Read more stories',
+    metric: '42%',
+    metricLabel: 'faster',
+  }
+  const section = MarketingTestimonials({
+    copy,
+    entries: [makeEntry('Ada Chen')],
+    onPrimaryPress,
+    variant: 'centered03',
+  })
+
+  pressButton(section, 'Read more stories')
+
+  expect(onPrimaryPress).toHaveBeenCalledOnce()
+}
+
+test(
+  'tells the app when the main button is pressed',
+  tellsTheAppWhenTheMainButtonIsPressed,
+)
 
 describe('readTestimonialCount', describeReadTestimonialCount)
 describe('readVariantTone', describeReadVariantTone)

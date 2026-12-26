@@ -19,44 +19,59 @@
   "progressApi": "files",
   "failedName": "Failed",
   "failedApi": "onRetry",
+  "showcaseTitle": "Expense claim",
+  "showcaseLine": "Porto client visit, 12 March 2027",
+  "showcasePrompt": "Add a receipt",
+  "showcaseHint": "PDF up to 10 MB",
+  "showcaseTrain": "train-porto.pdf",
+  "showcaseHotel": "hotel-invoice.pdf",
+  "showcaseDinner": "dinner.pdf",
+  "showcaseDropped": "Offline",
+  "showcaseSend": "Send claim",
+  "showcaseSent": "Sent to Noa Levi",
   "installCommand": "npx base-native add file-upload",
   "manualImport": "import { FileUpload } from 'base-native/file-upload'",
-  "codeSample": "import { FileUpload } from 'base-native/file-upload'\n\nfunction handlePress() {}\nfunction handleRemove() {}\nfunction handleRetry() {}\n\nexport function FileUploadSample() {\n  return (\n    <FileUpload\n      prompt=\"Label\"\n      hint=\"Label\"\n      retryLabel=\"Label\"\n      files={[{\n          id: \"Label\",\n          name: \"Label\",\n          kind: \"Label\",\n          byteCount: 0,\n          progress: 0,\n          status: \"uploading\",\n          statusLabel: \"Label\"\n        }]}\n      onPress={handlePress}\n      onRemove={handleRemove}\n      onRetry={handleRetry}\n    />\n  )\n}",
+  "codeSample": "import { FileUpload } from 'base-native/file-upload'\n\nfunction handlePress() {}\nfunction handleRemove() {}\nfunction handleRetry() {}\n\nexport function FileUploadSample() {\n  return (\n    <FileUpload\n      prompt=\"Add a receipt\"\n      hint=\"PDF up to 10 MB\"\n      retryLabel=\"Try again\"\n      files={[{\n          id: \"train\",\n          name: \"train-porto.pdf\",\n          kind: \"pdf\",\n          byteCount: 188416,\n          progress: 40,\n          status: \"uploading\",\n          statusLabel: \"Uploading\"\n        }]}\n      onPress={handlePress}\n      onRemove={handleRemove}\n      onRetry={handleRetry}\n    />\n  )\n}",
   "api": [
     {
       "name": "prompt",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Main words inside the upload area. Required."
     },
     {
       "name": "hint",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Smaller line under the main words. Required."
     },
     {
       "name": "retryLabel",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Words on the retry link for a failed file. Required."
+    },
+    {
+      "name": "removeLabel",
+      "kind": "string",
+      "notes": "Default Remove. Read out with the file name."
     },
     {
       "name": "files",
       "kind": "readonly UploadFile[]",
-      "notes": "Required."
+      "notes": "Files listed under the upload area, with their progress. Required."
     },
     {
       "name": "onPress",
       "kind": "() => void",
-      "notes": "Called when it is used."
+      "notes": "Runs when someone presses the upload area. Required."
     },
     {
       "name": "onRemove",
       "kind": "(fileId: string) => void",
-      "notes": "Called when it is used."
+      "notes": "Runs with the file's id when someone removes it. Required."
     },
     {
       "name": "onRetry",
       "kind": "(fileId: string) => void",
-      "notes": "Called when it is used."
+      "notes": "Runs with the file's id when someone retries it. Required."
     },
     {
       "name": "isDisabled",

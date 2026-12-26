@@ -1,0 +1,100 @@
+import { Button } from 'base-native/button'
+import { theme } from 'base-native/theme'
+import { Timeline, type TimelineStatus } from 'base-native/timeline'
+import { useState } from 'react'
+import { StyleSheet, Text, View } from 'react-native'
+
+import copy from '@/copy/timeline.json'
+import { ShowcaseSheet } from '@/docs/showcase-sheet'
+
+const STEPS = [
+  {
+    id: 'drop',
+    title: copy.showcaseDrop,
+    detail: copy.showcaseDropDetail,
+    whenLabel: copy.showcaseDropWhen,
+  },
+  {
+    id: 'check',
+    title: copy.showcaseCheck,
+    detail: copy.showcaseCheckDetail,
+    whenLabel: copy.showcaseCheckWhen,
+  },
+  {
+    id: 'repair',
+    title: copy.showcaseRepair,
+    detail: copy.showcaseRepairDetail,
+    whenLabel: copy.showcaseRepairWhen,
+  },
+  {
+    id: 'ready',
+    title: copy.showcaseReady,
+    detail: copy.showcaseReadyDetail,
+    whenLabel: copy.showcaseReadyWhen,
+  },
+]
+
+export function TimelineShowcase() {
+  const [currentStep, setCurrentStep] = useState(2)
+
+  const moments = STEPS.map(function toMoment(step, stepIndex) {
+    const status = readStatus(stepIndex, currentStep)
+
+    return { ...step, status }
+  })
+
+  function finishStep() {
+    setCurrentStep(currentStep + 1)
+  }
+
+  function stepBack() {
+    setCurrentStep(currentStep - 1)
+  }
+
+  return (
+    <ShowcaseSheet>
+      <Text style={looks.title}>{copy.showcaseTitle}</Text>
+      <Timeline entrance="none" moments={moments} />
+
+      <View style={looks.actions}>
+        <Button
+          entrance="none"
+          isDisabled={currentStep == STEPS.length}
+          label={copy.showcaseAdvance}
+          onPress={finishStep}
+        />
+        <Button
+          entrance="none"
+          isDisabled={currentStep == 0}
+          label={copy.showcaseBack}
+          onPress={stepBack}
+          variant="secondary"
+        />
+      </View>
+    </ShowcaseSheet>
+  )
+}
+
+const looks = StyleSheet.create({
+  title: {
+    color: theme.foreground,
+    fontSize: theme.titleSize,
+    fontWeight: '600',
+  },
+  actions: {
+    flexDirection: 'row',
+    gap: 8,
+  },
+})
+
+function readStatus(stepIndex: number, currentStep: number): TimelineStatus {
+  if (stepIndex < currentStep) {
+    return 'done'
+  }
+
+  if (stepIndex == currentStep) {
+    return 'current'
+  }
+
+  return 'upcoming'
+}

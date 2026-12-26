@@ -1,21 +1,28 @@
 {
   "title": "Popover",
+  "showcase": {
+    "bill": "Dinner at Nonna's, $96.00",
+    "each": "each",
+    "trigger": "Split the bill",
+    "heading": "Split between",
+    "hint": "Everyone pays the same."
+  },
   "description": "A card that opens next to a trigger. It closes when the empty area is pressed.",
   "trigger": "Open popover",
   "popoverTitle": "Dimensions",
   "popoverDescription": "Set the dimensions for the layer.",
   "cardTitle": "Card",
-  "cardNote": "PopoverTrigger opens PopoverContent. The empty area closes it.",
+  "cardNote": "Press the button to open the card. Press outside to close it.",
   "cardName": "Default",
   "cardApi": "PopoverTrigger\nPopoverContent",
   "installCommand": "npx base-native add popover",
   "manualImport": "import { Popover } from 'base-native/popover'",
-  "codeSample": "import { Popover } from 'base-native/popover'\n\nexport function PopoverSample() {\n  return <Popover>Label</Popover>\n}",
+  "codeSample": "import {\n  Popover,\n  PopoverContent,\n  PopoverTitle,\n  PopoverTrigger,\n} from 'base-native/popover'\nimport { Text } from 'react-native'\n\nexport function PopoverSample() {\n  return (\n    <Popover>\n      <PopoverTrigger>\n        <Text>Split the bill</Text>\n      </PopoverTrigger>\n      <PopoverContent align=\"start\">\n        <PopoverTitle>Split between</PopoverTitle>\n      </PopoverContent>\n    </Popover>\n  )\n}",
   "api": [
     {
       "name": "Popover open",
       "kind": "boolean",
-      "notes": "Optional."
+      "notes": "Whether it is open. Leave out to let it manage itself."
     },
     {
       "name": "Popover defaultOpen",
@@ -25,7 +32,7 @@
     {
       "name": "Popover onOpenChange",
       "kind": "(open: boolean) => void",
-      "notes": "Called when it is used."
+      "notes": "Runs with true or false when it should open or close."
     },
     {
       "name": "Popover children",
@@ -80,7 +87,7 @@
     {
       "name": "PopoverContent sideOffset",
       "kind": "number",
-      "notes": "Default defaultSideOffset."
+      "notes": "Default 4."
     },
     {
       "name": "PopoverContent style",

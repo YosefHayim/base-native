@@ -3,6 +3,7 @@ import { expect, screen } from 'storybook/test'
 
 import copy from '@/copy/select.json'
 import { SelectPreview } from '@/pages/select-preview'
+import { SelectShowcase } from '@/pages/select-showcase'
 
 const meta = {
   title: 'Select',
@@ -43,6 +44,15 @@ async function pickApple({ canvas, userEvent }: PlayStep) {
 
 export const ItemAligned: Story = {
   play: pickApple,
+}
+
+async function showsThePresetLabel({ canvas }: PlayStep) {
+  await expect(canvas.getByText(copy.showcaseStart)).toBeVisible()
+}
+
+export const PresetValue: Story = {
+  render: SelectShowcase,
+  play: showsThePresetLabel,
 }
 
 export const Small: Story = {

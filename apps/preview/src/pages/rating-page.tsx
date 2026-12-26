@@ -1,6 +1,7 @@
 import copy from '@/copy/rating.json'
 import { ComponentPage } from '@/docs/component-page'
 import { RatingPreview } from '@/pages/rating-preview'
+import { RatingShowcase } from '@/pages/rating-showcase'
 
 export function RatingPage() {
   return (
@@ -13,6 +14,7 @@ export function RatingPage() {
         installCommand: copy.installCommand,
         manualImport: copy.manualImport,
       }}
+      showcase={<RatingShowcase />}
       title={copy.title}
     >
       <RatingPreview />

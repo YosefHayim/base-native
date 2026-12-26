@@ -1,6 +1,14 @@
 {
   "title": "Breadcrumb",
-  "description": "A path of links back to the start. Text is the plain trail, a line adds a rule above and below, and a button sets each step on a plate. The mark between steps is a chevron or a slash. The last step can open an account menu.",
+  "showcaseTrail": [
+    {
+      "name": "Drive",
+      "rows": ["Design", "Invoices 2027.pdf", "Team photo.jpg"]
+    },
+    { "name": "Design", "rows": ["Brand", "Wireframes.fig"] },
+    { "name": "Brand", "rows": ["Logo.svg", "Colours.pdf", "Voice guide.doc"] }
+  ],
+  "description": "A row of links that shows where you are and lets you go back to any earlier page.",
   "home": "Home",
   "components": "Components",
   "current": "Breadcrumb",
@@ -9,7 +17,7 @@
   "northwindInitials": "NW",
   "harborInitials": "HS",
   "trailsTitle": "Trails",
-  "trailsNote": "look is text, line, or button. divider is a chevron or a slash. The last step can open an account menu.",
+  "trailsNote": "Choose how the trail looks and which mark separates its steps, and let the last step open an account menu if you need one.",
   "plainName": "Text",
   "plainApi": "look=\"text\"",
   "lineName": "Line",
@@ -22,7 +30,7 @@
   "slashApi": "divider=\"slash\"\nDropdownMenu",
   "installCommand": "npx base-native add breadcrumb",
   "manualImport": "import { Breadcrumb } from 'base-native/breadcrumb'",
-  "codeSample": "import { Breadcrumb } from 'base-native/breadcrumb'\n\nexport function BreadcrumbSample() {\n  return <Breadcrumb>Label</Breadcrumb>\n}",
+  "codeSample": "import {\n  Breadcrumb,\n  BreadcrumbItem,\n  BreadcrumbLink,\n  BreadcrumbList,\n  BreadcrumbPage,\n  BreadcrumbSeparator,\n} from 'base-native/breadcrumb'\n\nexport function BreadcrumbSample() {\n  return (\n    <Breadcrumb>\n      <BreadcrumbList>\n        <BreadcrumbItem>\n          <BreadcrumbLink>Drive</BreadcrumbLink>\n        </BreadcrumbItem>\n        <BreadcrumbSeparator />\n        <BreadcrumbItem>\n          <BreadcrumbPage>Design</BreadcrumbPage>\n        </BreadcrumbItem>\n      </BreadcrumbList>\n    </Breadcrumb>\n  )\n}",
   "api": [
     {
       "name": "Breadcrumb children",
@@ -77,7 +85,7 @@
     {
       "name": "BreadcrumbLink onPress",
       "kind": "() => void",
-      "notes": "Called when it is used."
+      "notes": "Runs when someone presses the link."
     },
     {
       "name": "BreadcrumbLink style",

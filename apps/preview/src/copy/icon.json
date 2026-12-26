@@ -1,6 +1,6 @@
 {
   "title": "Icon",
-  "description": "Themeable line icons drawn from one 24-unit canvas with one stroke weight.",
+  "description": "A set of simple line icons that follow the theme colors. Use them in buttons, rows and messages.",
   "namesTitle": "Registered names",
   "namesNote": "name picks an icon from the shared registry.",
   "sizesTitle": "Sizes",
@@ -43,5 +43,9 @@
       "kind": "number",
       "notes": "Default 24, or the width when only width is set."
     }
-  ]
+  ],
+  "showcaseProduct": "House blend, 250 g",
+  "showcasePrice": 14,
+  "showcaseLess": "One bag less",
+  "showcaseMore": "One bag more"
 }

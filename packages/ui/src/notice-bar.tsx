@@ -65,7 +65,7 @@ interface NoticeRepeatProps {
 
 const NOTICE_MARK_SIZE = 16
 const NOTICE_BORDER_WIDTH = 1
-const NOTICE_STRIPE_WIDTH = 4
+const NOTICE_RADIUS = 12
 const NOTICE_REPEAT_GAP = theme.dialogGap
 const NOTICE_PIXELS_EACH_SECOND = 48
 const NOTICE_SHORTEST_SCROLL_MILLISECONDS = 8000
@@ -307,8 +307,7 @@ const looks = StyleSheet.create({
     paddingHorizontal: theme.buttonPaddingHorizontal,
     paddingVertical: theme.buttonPaddingExtraSmall,
     borderWidth: NOTICE_BORDER_WIDTH,
-    borderStartWidth: NOTICE_STRIPE_WIDTH,
-    borderRadius: theme.radiusMedium,
+    borderRadius: NOTICE_RADIUS,
   },
   noticeMark: {
     alignItems: 'center',
@@ -345,9 +344,11 @@ const looks = StyleSheet.create({
     justifyContent: 'center',
     minHeight: theme.controlHeightSmall,
     minWidth: theme.controlHeightSmall,
+    // The 32px target overhangs so the 16px mark sits on the plate padding.
+    marginEnd: -theme.actionGap,
   },
   neutralPlate: {
-    backgroundColor: theme.background,
+    backgroundColor: theme.card,
     borderColor: theme.border,
   },
   neutralInk: {
@@ -361,22 +362,22 @@ const looks = StyleSheet.create({
     color: theme.foreground,
   },
   successPlate: {
-    backgroundColor: theme.background,
-    borderColor: theme.primary,
+    backgroundColor: theme.card,
+    borderColor: theme.border,
   },
   successInk: {
     color: theme.primary,
   },
   warningPlate: {
-    backgroundColor: theme.background,
-    borderColor: theme.foreground,
+    backgroundColor: theme.card,
+    borderColor: theme.border,
   },
   warningInk: {
     color: theme.foreground,
   },
   dangerPlate: {
-    backgroundColor: theme.background,
-    borderColor: theme.destructive,
+    backgroundColor: theme.card,
+    borderColor: theme.border,
   },
   dangerInk: {
     color: theme.destructive,

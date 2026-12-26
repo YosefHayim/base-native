@@ -2,7 +2,11 @@ import Svg, { Path } from 'react-native-svg'
 
 import { theme } from './theme'
 
-export function CheckMark() {
+interface CheckMarkProps {
+  color?: string
+}
+
+export function CheckMark({ color = theme.foreground }: CheckMarkProps) {
   const checkStrokeWidth = 1.5
 
   return (
@@ -14,7 +18,7 @@ export function CheckMark() {
     >
       <Path
         d="M3.2 8.4 6.4 11.6 12.8 4.4"
-        stroke={theme.foreground}
+        stroke={color}
         strokeLinecap="round"
         strokeLinejoin="round"
         strokeWidth={checkStrokeWidth}

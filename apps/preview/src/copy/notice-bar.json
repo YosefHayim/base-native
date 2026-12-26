@@ -1,6 +1,11 @@
 {
   "title": "Notice bar",
   "description": "An in-page notice. Neutral, info, success, warning, and danger change the colors. It can close. A long message scrolls.",
+  "showcaseTitle": "Flat 4B",
+  "showcaseNotice": "Water off 9 March, 10–12.",
+  "showcaseVisit": "Boiler check",
+  "showcaseVisitTime": "Thu 11 March 2027, 09:30",
+  "showcaseAgain": "Show notice again",
   "tonesTitle": "Tones",
   "tonesNote": "Each tone has its own colors. Warning can close. A long message scrolls across the bar.",
   "neutral": "Neutral",

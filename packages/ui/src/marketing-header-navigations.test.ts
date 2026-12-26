@@ -1,8 +1,10 @@
-import { describe, expect, test } from 'vitest'
+import { describe, expect, test, vi } from 'vitest'
 
+import { pressButton } from '../press-button'
 import {
   chunkGroups,
   type MarketingHeaderGroup,
+  MarketingHeaderNavigation,
   pickColumnCount,
   pickShownGroups,
 } from './marketing-header-navigations'
@@ -123,5 +125,39 @@ function describeChunkGroups() {
   test('returns no rows for an empty menu', returnsNoRowsForAnEmptyMenu)
   test('treats zero columns as one', treatsZeroColumnsAsOne)
 }
+
+// Tests have no renderer, so the menu keeps the state it starts with.
+function readStartingState(start: () => string) {
+  return [start(), vi.fn()]
+}
+
+async function freezeState(readReact: () => Promise<object>) {
+  const react = await readReact()
+
+  return { ...react, useState: readStartingState }
+}
+
+vi.mock('react', freezeState)
+
+function tellsTheAppWhichCardWasPressed() {
+  const onPrimaryPress = vi.fn()
+  const menu = MarketingHeaderNavigation({
+    brand: 'Northstar',
+    cards: [
+      { actionLabel: 'Open plans', body: 'Plan.', mark: 'P', title: 'Plans' },
+    ],
+    design: 'featureCards',
+    links: ['Product'],
+    onPrimaryPress,
+    primaryAction: 'Start',
+    secondaryAction: 'Sign in',
+  })
+
+  pressButton(menu, 'Open plans')
+
+  expect(onPrimaryPress).toHaveBeenCalledWith('Plans')
+}
+
+test('tells the app which card was pressed', tellsTheAppWhichCardWasPressed)
 
 describe('chunkGroups', describeChunkGroups)

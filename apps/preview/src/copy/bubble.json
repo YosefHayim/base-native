@@ -1,6 +1,6 @@
 {
   "title": "Bubble",
-  "description": "A column of messages. One sits at the start. One sits at the end, with a reaction.",
+  "description": "The rounded shape behind a chat message, with an optional emoji reaction. Use it to show who said what.",
   "startMessage": "The first message sits at the start.",
   "endMessage": "The reply sits at the end.",
   "reaction": "👍",
@@ -12,27 +12,27 @@
   "endApi": "align=\"end\"\nvariant=\"secondary\"\nBubbleReactions",
   "installCommand": "npx base-native add bubble",
   "manualImport": "import { Bubble } from 'base-native/bubble'",
-  "codeSample": "import { Bubble } from 'base-native/bubble'\n\nexport function BubbleSample() {\n  return <Bubble>Label</Bubble>\n}",
+  "codeSample": "import { Bubble, BubbleContent } from 'base-native/bubble'\n\nexport function BubbleSample() {\n  return (\n    <Bubble>\n      <BubbleContent>See you at 9:30.</BubbleContent>\n    </Bubble>\n  )\n}",
   "api": [
     {
       "name": "BubbleGroup children",
       "kind": "ReactNode",
-      "notes": "What the control draws."
+      "notes": "The bubbles, stacked from top to bottom."
     },
     {
       "name": "BubbleGroup style",
       "kind": "StyleProp<ViewStyle>",
-      "notes": "Extra layout on the root."
+      "notes": "Optional. Extra layout for the column of bubbles."
     },
     {
       "name": "Bubble children",
       "kind": "ReactNode",
-      "notes": "What the control draws."
+      "notes": "The content and, if wanted, the reactions."
     },
     {
       "name": "Bubble variant",
       "kind": "default | secondary | muted | tinted | outline | ghost | destructive",
-      "notes": "Default default."
+      "notes": "Default default. The colors of the bubble. ghost also takes the full width."
     },
     {
       "name": "Bubble align",
@@ -42,7 +42,7 @@
     {
       "name": "Bubble style",
       "kind": "StyleProp<ViewStyle>",
-      "notes": "Extra layout on the root."
+      "notes": "Optional. Extra layout for the bubble."
     },
     {
       "name": "Bubble entrance",
@@ -52,32 +52,37 @@
     {
       "name": "BubbleContent children",
       "kind": "ReactNode",
-      "notes": "What the control draws."
+      "notes": "Text is colored to match the variant. Other elements are drawn as they are."
     },
     {
       "name": "BubbleContent style",
       "kind": "StyleProp<ViewStyle>",
-      "notes": "Extra layout on the root."
+      "notes": "Optional. Extra layout for the colored plate."
     },
     {
       "name": "BubbleReactions children",
       "kind": "ReactNode",
-      "notes": "What the control draws."
+      "notes": "The emoji or short text on the chip."
     },
     {
       "name": "BubbleReactions side",
       "kind": "top | bottom",
-      "notes": "Default bottom."
+      "notes": "Default bottom. The edge the chip hangs on."
     },
     {
       "name": "BubbleReactions align",
       "kind": "start | end",
-      "notes": "Default end."
+      "notes": "Default end. The end of that edge."
     },
     {
       "name": "BubbleReactions style",
       "kind": "StyleProp<ViewStyle>",
-      "notes": "Extra layout on the root."
+      "notes": "Optional. Extra layout for the chip."
     }
-  ]
+  ],
+  "showcaseQuestion": "I can drop the proofs off on 12 May. When suits you?",
+  "showcaseMorning": "9:30 in the morning",
+  "showcaseAfternoon": "3:00 in the afternoon",
+  "showcaseConfirmed": "Booked. I will bring both paper samples.",
+  "showcaseChange": "Change time"
 }

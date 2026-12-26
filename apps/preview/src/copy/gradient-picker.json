@@ -11,19 +11,23 @@
   "casesTitle": "Cases",
   "casesNote": "startingKind is linear. The press on the picker switches to radial.",
   "linearApi": "startingKind=\"linear\"",
+  "radialApi": "startingKind=\"radial\"",
+  "showcaseTitle": "Poster backdrop",
+  "showcaseLine": "Spring market, 17 April 2027",
+  "showcaseColors": ["#FFB38A", "#C2487A", "#4B2A6B", "#1B1F4A"],
   "installCommand": "npx base-native add gradient-picker",
   "manualImport": "import { GradientPicker } from 'base-native/gradient-picker'",
-  "codeSample": "import { GradientPicker } from 'base-native/gradient-picker'\n\nexport function GradientPickerSample() {\n  return (\n    <GradientPicker\n      copy={{\n        addStop: \"Label\",\n        colors: [\"Label\"],\n        linear: \"Label\",\n        radial: \"Label\",\n        removeStop: \"Label\",\n        stopCountLabel: \"Label\",\n        stopsHeading: \"Label\"\n      }}\n      startingKind=\"linear\"\n    />\n  )\n}",
+  "codeSample": "import { GradientPicker } from 'base-native/gradient-picker'\n\nexport function GradientPickerSample() {\n  return (\n    <GradientPicker\n      copy={{\n        addStop: \"Add\",\n        colors: [\"#12355B\", \"#F2A541\", \"#D64545\"],\n        linear: \"Linear\",\n        radial: \"Radial\",\n        removeStop: \"Remove\",\n        stopCountLabel: \"Stop count\",\n        stopsHeading: \"Stops\"\n      }}\n      startingKind=\"linear\"\n    />\n  )\n}",
   "api": [
     {
       "name": "copy",
       "kind": "GradientPickerCopy",
-      "notes": "Required."
+      "notes": "All the words shown, plus the colors to use. Required."
     },
     {
       "name": "startingKind",
       "kind": "linear | radial",
-      "notes": "Required."
+      "notes": "Shows a straight or a circular color blend first. Required."
     },
     {
       "name": "entrance",

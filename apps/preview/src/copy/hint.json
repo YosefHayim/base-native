@@ -1,6 +1,15 @@
 {
   "title": "Hint",
-  "description": "A callout anchored to a control. It closes when the page is tapped.",
+  "showcase": {
+    "title": "April expenses",
+    "ready": "32 receipts, $2,914.60",
+    "exported": "Exported as april-2027.csv",
+    "tip": "New: get April as a CSV file.",
+    "exportWords": "Export",
+    "undo": "Undo export",
+    "again": "Show the tip again"
+  },
+  "description": "A small note above a button that points something out, such as a new feature. It goes away when the person presses somewhere else.",
   "button": "Save",
   "message": "Save this before you leave.",
   "shownTitle": "Callout",

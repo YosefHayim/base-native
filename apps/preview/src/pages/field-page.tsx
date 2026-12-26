@@ -1,6 +1,7 @@
 import copy from '@/copy/field.json'
 import { ComponentPage } from '@/docs/component-page'
 import { FieldPreview } from '@/pages/field-preview'
+import { FieldShowcase } from '@/pages/field-showcase'
 
 export function FieldPage() {
   return (
@@ -13,6 +14,7 @@ export function FieldPage() {
         installCommand: copy.installCommand,
         manualImport: copy.manualImport,
       }}
+      showcase={<FieldShowcase />}
       title={copy.title}
     >
       <FieldPreview />

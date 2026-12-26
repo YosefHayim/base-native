@@ -1,5 +1,14 @@
 {
   "title": "Chart",
+  "showcaseTitle": "Corner bakery, March 2027",
+  "showcaseBars": "Bars",
+  "showcaseLines": "Lines",
+  "showcaseLoaves": "Loaves",
+  "showcasePastries": "Pastries",
+  "showcaseFirstWeek": "1 Mar",
+  "showcaseSecondWeek": "8 Mar",
+  "showcaseThirdWeek": "15 Mar",
+  "showcaseFourthWeek": "22 Mar",
   "description": "A line or a row of bars for amounts across a few months.",
   "january": "January",
   "february": "February",
@@ -31,13 +40,13 @@
   "signupMay": 33,
   "signupJune": 58,
   "installCommand": "npx base-native add chart",
-  "manualImport": "import { ChartContainer } from 'base-native/chart'",
-  "codeSample": "import { ChartContainer } from 'base-native/chart'\n\nexport function ChartContainerSample() {\n  return <ChartContainer config={{ one: { label: \"Name\" } }}>Label</ChartContainer>\n}",
+  "manualImport": "import { ChartLine } from 'base-native/chart'",
+  "codeSample": "import { ChartLine } from 'base-native/chart'\n\nconst series = [\n  {\n    name: 'Loaves',\n    readings: [\n      { label: '1 Mar', amount: 320 },\n      { label: '8 Mar', amount: 355 },\n    ],\n  },\n]\n\nexport function ChartLineSample() {\n  return <ChartLine series={series} />\n}",
   "api": [
     {
       "name": "ChartContainer config",
       "kind": "ChartConfig",
-      "notes": "Required."
+      "notes": "Name of each series, read by screen readers. Required."
     },
     {
       "name": "ChartContainer children",
@@ -62,12 +71,12 @@
     {
       "name": "ChartTooltipContent label",
       "kind": "string",
-      "notes": "Optional."
+      "notes": "Name shown in the tooltip."
     },
     {
       "name": "ChartTooltipContent value",
       "kind": "string",
-      "notes": "Optional."
+      "notes": "Amount shown in the tooltip."
     },
     {
       "name": "ChartTooltipContent indicator",
@@ -87,7 +96,7 @@
     {
       "name": "ChartLegendContent names",
       "kind": "readonly string[]",
-      "notes": "Required."
+      "notes": "Series names listed in the key. Required."
     },
     {
       "name": "ChartLegendContent style",
@@ -97,7 +106,7 @@
     {
       "name": "ChartLine series",
       "kind": "readonly ChartSeries[]",
-      "notes": "Required."
+      "notes": "Named sets of labelled amounts to draw as lines. Required."
     },
     {
       "name": "ChartLine style",
@@ -112,7 +121,7 @@
     {
       "name": "ChartBars series",
       "kind": "readonly ChartSeries[]",
-      "notes": "Required."
+      "notes": "Named sets of labelled amounts to draw as bars. Required."
     },
     {
       "name": "ChartBars axis",

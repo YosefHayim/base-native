@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import {
   Animated,
+  type LayoutChangeEvent,
   Platform,
   Pressable,
   StyleSheet,
@@ -15,7 +16,7 @@ import { theme } from './theme'
 // A phone screen bar is taller than a button.
 const navBarHeight = 44
 
-// Both ends use this width so the title stays centered.
+// The most room one end may take.
 const sideSlotWidth = 112
 
 const washMilliseconds = 120
@@ -42,12 +43,14 @@ interface NavBarProps {
 interface NavBarBackProps {
   hasBack: boolean
   label: string | null
+  onMeasure: (layoutEvent: LayoutChangeEvent) => void
   onPress: (() => void) | null
 }
 
 interface NavBarTrailingProps {
   hasTrailing: boolean
   label: string | null
+  onMeasure: (layoutEvent: LayoutChangeEvent) => void
   onPress: (() => void) | null
 }
 
@@ -66,13 +69,26 @@ export function NavBar({
   entrance = 'rise',
 }: NavBarProps) {
   const layout = pickNavBarLayout(backLabel, trailingLabel)
-  const titleLook = pickTitleLook(layout.titlePlace)
+  const [backWidth, setBackWidth] = useState(sideSlotWidth)
+  const [trailingWidth, setTrailingWidth] = useState(sideSlotWidth)
+
+  function measureBack(layoutEvent: LayoutChangeEvent) {
+    setBackWidth(layoutEvent.nativeEvent.layout.width)
+  }
+
+  function measureTrailing(layoutEvent: LayoutChangeEvent) {
+    setTrailingWidth(layoutEvent.nativeEvent.layout.width)
+  }
+
+  const titleInset = readTitleInset(layout, backWidth, trailingWidth)
+  const titleLook = [looks.title, { left: titleInset, right: titleInset }]
 
   return (
     <Entrance preset={entrance} style={looks.bar}>
       <NavBarBack
         hasBack={layout.hasBack}
         label={backLabel}
+        onMeasure={measureBack}
         onPress={onGoBack}
       />
       <Text accessibilityRole="header" numberOfLines={1} style={titleLook}>
@@ -81,13 +97,33 @@ export function NavBar({
       <NavBarTrailing
         hasTrailing={layout.hasTrailing}
         label={trailingLabel}
+        onMeasure={measureTrailing}
         onPress={onPressTrailing}
       />
     </Entrance>
   )
 }
 
-function NavBarBack({ hasBack, label, onPress }: NavBarBackProps) {
+// Both sides give up the wider end's width, so the title stays centered.
+function readTitleInset(
+  layout: NavBarLayout,
+  backWidth: number,
+  trailingWidth: number,
+): number {
+  let widestEnd = 0
+
+  if (layout.hasBack) {
+    widestEnd = backWidth
+  }
+
+  if (layout.hasTrailing) {
+    widestEnd = Math.max(widestEnd, trailingWidth)
+  }
+
+  return widestEnd
+}
+
+function NavBarBack({ hasBack, label, onMeasure, onPress }: NavBarBackProps) {
   const isBackHidden = hasBack == false
 
   if (isBackHidden) {
@@ -101,13 +137,18 @@ function NavBarBack({ hasBack, label, onPress }: NavBarBackProps) {
   }
 
   return (
-    <View style={looks.leading}>
+    <View onLayout={onMeasure} style={looks.leading}>
       <NavBarControl isBack={true} label={label} onPress={onPress} />
     </View>
   )
 }
 
-function NavBarTrailing({ hasTrailing, label, onPress }: NavBarTrailingProps) {
+function NavBarTrailing({
+  hasTrailing,
+  label,
+  onMeasure,
+  onPress,
+}: NavBarTrailingProps) {
   const isTrailingHidden = hasTrailing == false
 
   if (isTrailingHidden) {
@@ -121,7 +162,7 @@ function NavBarTrailing({ hasTrailing, label, onPress }: NavBarTrailingProps) {
   }
 
   return (
-    <View style={looks.trailing}>
+    <View onLayout={onMeasure} style={looks.trailing}>
       <NavBarControl isBack={false} label={label} onPress={onPress} />
     </View>
   )
@@ -193,7 +234,7 @@ const looks = StyleSheet.create({
     top: 0,
     bottom: 0,
     left: 0,
-    width: sideSlotWidth,
+    maxWidth: sideSlotWidth,
     justifyContent: 'center',
     alignItems: 'flex-start',
     paddingLeft: theme.buttonPaddingSmall,
@@ -203,7 +244,7 @@ const looks = StyleSheet.create({
     top: 0,
     bottom: 0,
     right: 0,
-    width: sideSlotWidth,
+    maxWidth: sideSlotWidth,
     justifyContent: 'center',
     alignItems: 'flex-end',
     paddingRight: theme.buttonPaddingSmall,
@@ -217,14 +258,6 @@ const looks = StyleSheet.create({
     color: theme.foreground,
     fontSize: theme.bodySize,
     fontWeight: '600',
-  },
-  titleFull: {
-    left: 0,
-    right: 0,
-  },
-  titleInset: {
-    left: sideSlotWidth,
-    right: sideSlotWidth,
   },
   control: {
     minHeight: theme.controlHeightSmall,
@@ -252,16 +285,6 @@ const looks = StyleSheet.create({
     fontWeight: '500',
   },
 })
-
-function pickTitleLook(titlePlace: NavBarTitlePlace) {
-  switch (titlePlace) {
-    case 'full':
-      return [looks.title, looks.titleFull]
-
-    case 'inset':
-      return [looks.title, looks.titleInset]
-  }
-}
 
 function fadeNavBarWash(wash: Animated.Value, nextWash: number) {
   const isWeb = Platform.OS == 'web'

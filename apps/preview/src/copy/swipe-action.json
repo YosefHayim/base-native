@@ -25,12 +25,12 @@
     {
       "name": "title",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Bold first line of the row. Required."
     },
     {
       "name": "detail",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Smaller second line of the row. Required."
     },
     {
       "name": "leadingButtons",
@@ -71,6 +71,24 @@
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
       "notes": "Extra layout on the root."
+    }
+  ],
+  "showcaseTitle": "Voice memos",
+  "showcaseHint": "Swipe a line left or right.",
+  "showcaseRestore": "Restore all",
+  "showcasePinned": "Pinned",
+  "showcaseMemos": [
+    {
+      "title": "Garden ideas",
+      "detail": "2:14 · 9 April 2027"
+    },
+    {
+      "title": "Call with Amir",
+      "detail": "11:02 · 7 April 2027"
+    },
+    {
+      "title": "Song sketch",
+      "detail": "0:48 · 1 April 2027"
     }
   ]
 }

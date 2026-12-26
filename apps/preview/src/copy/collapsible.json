@@ -9,12 +9,12 @@
   "closedApi": "CollapsibleTrigger\nCollapsibleContent",
   "installCommand": "npx base-native add collapsible",
   "manualImport": "import { Collapsible } from 'base-native/collapsible'",
-  "codeSample": "import { Collapsible } from 'base-native/collapsible'\n\nexport function CollapsibleSample() {\n  return <Collapsible>Label</Collapsible>\n}",
+  "codeSample": "import {\n  Collapsible,\n  CollapsibleContent,\n  CollapsibleTrigger,\n} from 'base-native/collapsible'\nimport { Text } from 'react-native'\n\nexport function CollapsibleSample() {\n  return (\n    <Collapsible>\n      <CollapsibleTrigger>\n        <Text>Show the note</Text>\n      </CollapsibleTrigger>\n      <CollapsibleContent>\n        <Text>Ring the bell twice.</Text>\n      </CollapsibleContent>\n    </Collapsible>\n  )\n}",
   "api": [
     {
       "name": "Collapsible open",
       "kind": "boolean",
-      "notes": "Optional."
+      "notes": "Shows or hides the content when you control it yourself."
     },
     {
       "name": "Collapsible defaultOpen",
@@ -24,7 +24,7 @@
     {
       "name": "Collapsible onOpenChange",
       "kind": "(open: boolean) => void",
-      "notes": "Called when it is used."
+      "notes": "Runs with true or false when the content opens or closes."
     },
     {
       "name": "Collapsible disabled",
@@ -66,5 +66,26 @@
       "kind": "StyleProp<ViewStyle>",
       "notes": "Extra layout on the root."
     }
-  ]
+  ],
+  "showcaseTitle": "Your order",
+  "showcaseFood": "Two ramen, one gyoza",
+  "showcaseFoodAmount": "€38.00",
+  "showcaseCharges": [
+    {
+      "name": "Delivery",
+      "amount": "€3.50"
+    },
+    {
+      "name": "Service fee",
+      "amount": "€1.90"
+    },
+    {
+      "name": "Tip",
+      "amount": "€4.00"
+    }
+  ],
+  "showcaseShow": "Show 3 more charges",
+  "showcaseHide": "Hide charges",
+  "showcaseTotal": "Total",
+  "showcaseTotalAmount": "€47.40"
 }

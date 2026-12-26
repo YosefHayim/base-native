@@ -1,0 +1,96 @@
+import { Bubble, BubbleContent, BubbleGroup } from 'base-native/bubble'
+import { Button } from 'base-native/button'
+import { useState } from 'react'
+import { StyleSheet, View } from 'react-native'
+
+import copy from '@/copy/bubble.json'
+import { ShowcaseSheet } from '@/docs/showcase-sheet'
+
+export function BubbleShowcase() {
+  const [chosenTime, setChosenTime] = useState('')
+
+  function handleMorning() {
+    setChosenTime(copy.showcaseMorning)
+  }
+
+  function handleAfternoon() {
+    setChosenTime(copy.showcaseAfternoon)
+  }
+
+  function handleChange() {
+    setChosenTime('')
+  }
+
+  return (
+    <ShowcaseSheet>
+      <BubbleGroup>
+        <Bubble entrance="none" variant="secondary">
+          <BubbleContent>{copy.showcaseQuestion}</BubbleContent>
+        </Bubble>
+
+        <Answer
+          chosenTime={chosenTime}
+          onAfternoon={handleAfternoon}
+          onChange={handleChange}
+          onMorning={handleMorning}
+        />
+      </BubbleGroup>
+    </ShowcaseSheet>
+  )
+}
+
+interface AnswerProps {
+  chosenTime: string
+  onMorning: () => void
+  onAfternoon: () => void
+  onChange: () => void
+}
+
+function Answer({ chosenTime, onMorning, onAfternoon, onChange }: AnswerProps) {
+  if (chosenTime == '') {
+    return (
+      <View style={looks.choices}>
+        <Button
+          label={copy.showcaseMorning}
+          variant="outline"
+          onPress={onMorning}
+        />
+        <Button
+          label={copy.showcaseAfternoon}
+          variant="outline"
+          onPress={onAfternoon}
+        />
+      </View>
+    )
+  }
+
+  return (
+    <BubbleGroup>
+      <Bubble align="end" entrance="fade">
+        <BubbleContent>{chosenTime}</BubbleContent>
+      </Bubble>
+
+      <Bubble entrance="fade" variant="secondary">
+        <BubbleContent>{copy.showcaseConfirmed}</BubbleContent>
+      </Bubble>
+
+      <View style={looks.choices}>
+        <Button
+          label={copy.showcaseChange}
+          size="small"
+          variant="ghost"
+          onPress={onChange}
+        />
+      </View>
+    </BubbleGroup>
+  )
+}
+
+const looks = StyleSheet.create({
+  choices: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'flex-end',
+    gap: 8,
+  },
+})

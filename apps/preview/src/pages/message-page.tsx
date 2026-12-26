@@ -1,6 +1,7 @@
 import copy from '@/copy/message.json'
 import { ComponentPage } from '@/docs/component-page'
 import { MessagePreview } from '@/pages/message-preview'
+import { MessageShowcase } from '@/pages/message-showcase'
 
 export function MessagePage() {
   return (
@@ -13,6 +14,7 @@ export function MessagePage() {
         installCommand: copy.installCommand,
         manualImport: copy.manualImport,
       }}
+      showcase={<MessageShowcase />}
       title={copy.title}
     >
       <MessagePreview />

@@ -12,7 +12,7 @@ import {
 } from 'base-native/message'
 import { theme } from 'base-native/theme'
 import { StyleSheet, Text, View } from 'react-native'
-import { expect } from 'storybook/test'
+import { expect, fn } from 'storybook/test'
 
 import copy from '@/copy/message.json'
 
@@ -168,11 +168,16 @@ function TextareaStory() {
   )
 }
 
+const receiveSentNote = fn()
+const attachFile = fn()
+
 function AdvancedStory() {
   return (
     <MessageComposer
       fieldLabel={copy.fieldLabel}
       layout="advanced"
+      onSecondaryPress={attachFile}
+      onSend={receiveSentNote}
       placeholder={copy.placeholder}
       secondaryLabel={copy.secondaryLabel}
       sendLabel={copy.sendLabel}
@@ -232,6 +237,23 @@ async function sendALine({ canvas, userEvent }: PlayStep) {
   await expect(sentLine).toBeVisible()
 }
 
+async function tellsTheAppWhatWasSent(step: PlayStep) {
+  receiveSentNote.mockClear()
+  attachFile.mockClear()
+
+  await sendALine(step)
+
+  await expect(receiveSentNote).toHaveBeenCalledExactlyOnceWith(copy.typedLine)
+
+  const attachButton = step.canvas.getByRole('button', {
+    name: copy.secondaryLabel,
+  })
+
+  await step.userEvent.click(attachButton)
+
+  await expect(attachFile).toHaveBeenCalledOnce()
+}
+
 async function raiseTheFirstReaction({ canvas, userEvent }: PlayStep) {
   const likeStartName = `${copy.likeLabel} ${copy.likeStart}`
   const likeButton = canvas.getByRole('button', { name: likeStartName })
@@ -263,6 +285,7 @@ export const Textarea: Story = {
 
 export const Advanced: Story = {
   render: AdvancedStory,
+  play: tellsTheAppWhatWasSent,
 }
 
 export const Reactions: Story = {

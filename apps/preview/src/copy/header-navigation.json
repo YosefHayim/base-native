@@ -1,6 +1,21 @@
 {
   "title": "Header navigation",
-  "description": "A product name, a row of section links, and two actions. The current link uses the primary plate. Dual tier adds a second row under that link.",
+  "showcaseName": "Northside Cycling",
+  "showcaseRides": "Rides",
+  "showcaseMembers": "Members",
+  "showcaseRoutes": "Routes",
+  "showcaseUpcoming": "Upcoming",
+  "showcasePast": "Past",
+  "showcaseRiders": "Riders",
+  "showcaseLeaders": "Leaders",
+  "showcaseRoad": "Road",
+  "showcaseGravel": "Gravel",
+  "showcaseAdded": "Added: hill repeats, Sunday 25 April",
+  "showcaseRemove": "Remove",
+  "showcaseNew": "Add ride",
+  "showcaseNext": "Next ride: Saturday 17 April 2027",
+  "showcaseNextLine": "Reservoir loop, 42 km. Meet at the Elm Street bakery at 08:30.",
+  "description": "The bar at the top of a site or app, with its name, main sections and key actions. Use it to show people where they are and let them move around.",
   "productName": "Harbor",
   "desk": "Desk",
   "calendar": "Calendar",
@@ -31,47 +46,57 @@
   "dualApi": "tier=\"dualTier\"",
   "installCommand": "npx base-native add header-navigation",
   "manualImport": "import { HeaderNavigation } from 'base-native/header-navigation'",
-  "codeSample": "import { HeaderNavigation } from 'base-native/header-navigation'\n\nexport function HeaderNavigationSample() {\n  return (\n    <HeaderNavigation\n      closeMenuLabel=\"Label\"\n      currentCaption=\"Label\"\n      links={[{ name: \"Label\", sublinks: [\"Label\"] }]}\n      menuLabel=\"Label\"\n      primaryAction=\"Label\"\n      productName=\"Label\"\n      secondaryAction=\"Label\"\n      tier=\"simple\"\n    />\n  )\n}",
+  "codeSample": "import { HeaderNavigation } from 'base-native/header-navigation'\n\nexport function HeaderNavigationSample() {\n  return (\n    <HeaderNavigation\n      closeMenuLabel=\"Close menu\"\n      currentCaption=\"Current section\"\n      links={[{ name: 'Rides', sublinks: ['Upcoming', 'Past'] }]}\n      menuLabel=\"Menu\"\n      primaryAction=\"Add ride\"\n      productName=\"Northside Cycling\"\n      secondaryAction=\"Share\"\n      tier=\"dualTier\"\n    />\n  )\n}",
   "api": [
     {
       "name": "closeMenuLabel",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Name read aloud for closing the menu. Required."
     },
     {
       "name": "currentCaption",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Name read aloud for the current page line. Required."
     },
     {
       "name": "links",
       "kind": "readonly HeaderNavigationLink[]",
-      "notes": "Required."
+      "notes": "Page links, each with its own smaller links. Required."
     },
     {
       "name": "menuLabel",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Words on the menu button on narrow screens. Required."
     },
     {
       "name": "primaryAction",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Words on the main button. Required."
     },
     {
       "name": "productName",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Product name shown at the top. Required."
     },
     {
       "name": "secondaryAction",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Optional. A second, quieter button."
+    },
+    {
+      "name": "onPrimaryAction",
+      "kind": "() => void",
+      "notes": "Called when the primary button is pressed."
+    },
+    {
+      "name": "onSecondaryAction",
+      "kind": "() => void",
+      "notes": "Called when the second button is pressed."
     },
     {
       "name": "tier",
       "kind": "simple | dualTier",
-      "notes": "Required."
+      "notes": "\"dualTier\" adds a row of smaller links; \"simple\" hides it. Required."
     },
     {
       "name": "entrance",

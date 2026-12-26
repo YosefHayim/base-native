@@ -1,6 +1,7 @@
 import copy from '@/copy/text-editors.json'
 import { ComponentPage } from '@/docs/component-page'
 import { TextEditorsPreview } from '@/pages/text-editors-preview'
+import { TextEditorsShowcase } from '@/pages/text-editors-showcase'
 
 export function TextEditorsPage() {
   return (
@@ -13,6 +14,7 @@ export function TextEditorsPage() {
         installCommand: copy.installCommand,
         manualImport: copy.manualImport,
       }}
+      showcase={<TextEditorsShowcase />}
       title={copy.title}
     >
       <TextEditorsPreview />

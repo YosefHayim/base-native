@@ -36,7 +36,6 @@ export function ScrollArea({
         <ScrollView showsVerticalScrollIndicator style={looks.viewport}>
           {children}
         </ScrollView>
-        <ScrollBar orientation="vertical" />
       </View>
     </Entrance>
   )

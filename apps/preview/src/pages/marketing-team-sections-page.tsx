@@ -1,6 +1,7 @@
 import copy from '@/copy/marketing-team-sections.json'
 import { ComponentPage } from '@/docs/component-page'
 import { MarketingTeamSectionsPreview } from '@/pages/marketing-team-sections-preview'
+import { MarketingTeamSectionsShowcase } from '@/pages/marketing-team-sections-showcase'
 
 export function MarketingTeamSectionsPage() {
   return (
@@ -13,6 +14,7 @@ export function MarketingTeamSectionsPage() {
         installCommand: copy.installCommand,
         manualImport: copy.manualImport,
       }}
+      showcase={<MarketingTeamSectionsShowcase />}
       title={copy.title}
     >
       <MarketingTeamSectionsPreview />

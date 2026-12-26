@@ -1,0 +1,219 @@
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableFooter,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from 'base-native/table'
+import { theme } from 'base-native/theme'
+import { useState } from 'react'
+import { Pressable, StyleSheet, Text, View } from 'react-native'
+
+import copy from '@/copy/table.json'
+import { ShowcaseSheet } from '@/docs/showcase-sheet'
+
+interface Sack {
+  name: string
+  price: number
+}
+
+const SACKS: readonly Sack[] = [
+  { name: copy.showcaseBread, price: 24 },
+  { name: copy.showcaseRye, price: 31 },
+  { name: copy.showcaseSpelt, price: 38 },
+]
+
+const FIRST_COUNTS: Record<string, number> = {
+  [copy.showcaseBread]: 6,
+  [copy.showcaseRye]: 2,
+  [copy.showcaseSpelt]: 1,
+}
+
+interface SackRowProps {
+  sack: Sack
+  count: number
+  onCountChange: (sackName: string, count: number) => void
+}
+
+export function TableShowcase() {
+  const [counts, setCounts] = useState(FIRST_COUNTS)
+
+  function changeCount(sackName: string, count: number) {
+    setCounts({ ...counts, [sackName]: count })
+  }
+
+  let total = 0
+
+  for (const sack of SACKS) {
+    total += sack.price * readCount(counts, sack.name)
+  }
+
+  const totalCost = `€${total}`
+
+  function showSack(sack: Sack) {
+    const count = readCount(counts, sack.name)
+
+    return (
+      <SackRow
+        count={count}
+        key={sack.name}
+        onCountChange={changeCount}
+        sack={sack}
+      />
+    )
+  }
+
+  return (
+    <ShowcaseSheet>
+      <View style={looks.heading}>
+        <Text style={looks.title}>{copy.showcaseTitle}</Text>
+        <Text style={looks.note}>{copy.showcaseSupplier}</Text>
+      </View>
+
+      <Table entrance="none" size="small">
+        <TableHeader>
+          <TableRow>
+            <TableHead style={looks.nameColumn}>{copy.showcaseItem}</TableHead>
+            <TableHead style={looks.countColumn}>
+              {copy.showcaseCount}
+            </TableHead>
+            <TableHead style={looks.costColumn}>{copy.showcaseCost}</TableHead>
+          </TableRow>
+        </TableHeader>
+
+        <TableBody>{SACKS.map(showSack)}</TableBody>
+
+        <TableFooter>
+          <TableRow style={looks.row}>
+            <TableCell style={looks.nameColumn}>{copy.showcaseTotal}</TableCell>
+            <TableCell style={looks.costColumn}>{totalCost}</TableCell>
+          </TableRow>
+        </TableFooter>
+      </Table>
+    </ShowcaseSheet>
+  )
+}
+
+function SackRow({ sack, count, onCountChange }: SackRowProps) {
+  const fewer = Math.max(count - 1, 0)
+  const more = count + 1
+  const cost = `€${sack.price * count}`
+
+  function handleRemove() {
+    onCountChange(sack.name, fewer)
+  }
+
+  function handleAdd() {
+    onCountChange(sack.name, more)
+  }
+
+  return (
+    <TableRow style={looks.row}>
+      <TableCell style={looks.nameColumn}>{sack.name}</TableCell>
+
+      <TableCell style={looks.countColumn}>
+        <View style={looks.stepper}>
+          <Pressable
+            accessibilityLabel={`${copy.showcaseRemove}, ${sack.name}`}
+            accessibilityRole="button"
+            onPress={handleRemove}
+            style={pickStepLook}
+          >
+            <Text style={looks.stepSign}>{copy.showcaseFewer}</Text>
+          </Pressable>
+
+          <Text style={looks.count}>{count}</Text>
+
+          <Pressable
+            accessibilityLabel={`${copy.showcaseAdd}, ${sack.name}`}
+            accessibilityRole="button"
+            onPress={handleAdd}
+            style={pickStepLook}
+          >
+            <Text style={looks.stepSign}>{copy.showcaseMore}</Text>
+          </Pressable>
+        </View>
+      </TableCell>
+
+      <TableCell style={looks.costColumn}>{cost}</TableCell>
+    </TableRow>
+  )
+}
+
+const stepSide = 28
+
+const looks = StyleSheet.create({
+  heading: {
+    gap: 4,
+    paddingHorizontal: theme.captionGap,
+  },
+  title: {
+    color: theme.foreground,
+    fontSize: theme.titleSize,
+    fontWeight: '600',
+  },
+  note: {
+    color: theme.mutedForeground,
+    fontSize: theme.labelSize,
+  },
+  row: {
+    minHeight: theme.controlHeightLarge,
+  },
+  nameColumn: {
+    flex: 1,
+  },
+  countColumn: {
+    width: 116,
+  },
+  costColumn: {
+    width: 64,
+    alignItems: 'flex-end',
+  },
+  stepper: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: theme.captionGap,
+  },
+  step: {
+    width: stepSide,
+    height: stepSide,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: theme.radiusMedium,
+    backgroundColor: theme.secondary,
+  },
+  stepPressed: {
+    backgroundColor: theme.secondaryPressed,
+  },
+  stepSign: {
+    color: theme.foreground,
+    fontSize: theme.bodySize,
+  },
+  count: {
+    minWidth: 24,
+    textAlign: 'center',
+    color: theme.foreground,
+    fontSize: theme.labelSize,
+    fontVariant: ['tabular-nums'],
+  },
+})
+
+function readCount(counts: Record<string, number>, sackName: string): number {
+  const count = counts[sackName]
+
+  if (count == null) {
+    return 0
+  }
+
+  return count
+}
+
+function pickStepLook({ pressed }: { pressed: boolean }) {
+  if (pressed) {
+    return [looks.step, looks.stepPressed]
+  }
+
+  return looks.step
+}

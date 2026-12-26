@@ -1,6 +1,17 @@
 {
   "title": "App bar",
-  "description": "A title and up to four commands, on the top or the bottom of the screen. This is not the nav bar.",
+  "showcaseTitle": "Saturday market",
+  "showcaseAdd": "Add the next item",
+  "showcaseRemove": "Remove the last item",
+  "showcaseItems": [
+    "Tomatoes",
+    "Sourdough loaf",
+    "Goat cheese",
+    "Basil",
+    "Peaches",
+    "Honey"
+  ],
+  "description": "A title and up to four commands, at the top or the bottom of the screen. For going back, use the nav bar.",
   "inboxTitle": "Inbox",
   "libraryTitle": "Library",
   "search": "Search",

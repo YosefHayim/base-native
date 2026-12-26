@@ -69,7 +69,7 @@ export function Skeleton({
 
 const looks = StyleSheet.create({
   plate: {
-    backgroundColor: theme.ring,
+    backgroundColor: theme.secondary,
     borderRadius: theme.radiusMedium,
   },
 })

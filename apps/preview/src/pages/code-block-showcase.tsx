@@ -1,0 +1,94 @@
+import { Button } from 'base-native/button'
+import {
+  CodeBlock,
+  CodeBlockActions,
+  CodeBlockContent,
+  CodeBlockCopyButton,
+  CodeBlockHeader,
+  CodeBlockTitle,
+} from 'base-native/code-block'
+import { useState } from 'react'
+import { StyleSheet, View } from 'react-native'
+
+import copy from '@/copy/code-block.json'
+import { copyOnDevice } from '@/docs/copy-on-device'
+
+interface Sample {
+  language: string
+  fileName: string
+  code: string
+}
+
+export function CodeBlockShowcase() {
+  const [chosenLanguage, setChosenLanguage] = useState('cURL')
+
+  const sample = copy.showcaseSamples.find(function isChosen(candidate) {
+    return candidate.language == chosenLanguage
+  })
+
+  function showLanguage(candidate: Sample) {
+    return (
+      <Button
+        key={candidate.language}
+        entrance="none"
+        label={candidate.language}
+        onPress={function chooseLanguage() {
+          setChosenLanguage(candidate.language)
+        }}
+        size="small"
+        variant={pickChoiceVariant(candidate.language == chosenLanguage)}
+      />
+    )
+  }
+
+  if (sample == null) {
+    return null
+  }
+
+  return (
+    <View style={looks.stage}>
+      <View style={looks.choices}>
+        {copy.showcaseSamples.map(showLanguage)}
+      </View>
+
+      <CodeBlock entrance="none" size="sm">
+        <CodeBlockHeader>
+          <CodeBlockTitle>{sample.fileName}</CodeBlockTitle>
+          <CodeBlockActions>
+            <CodeBlockCopyButton
+              key={sample.language}
+              copiedLabel={copy.copiedWord}
+              label={copy.copyWord}
+              onCopy={copyOnDevice}
+              value={sample.code}
+            />
+          </CodeBlockActions>
+        </CodeBlockHeader>
+
+        <CodeBlockContent lineNumbers wrap>
+          {sample.code}
+        </CodeBlockContent>
+      </CodeBlock>
+    </View>
+  )
+}
+
+function pickChoiceVariant(isChosen: boolean) {
+  if (isChosen) {
+    return 'secondary'
+  }
+
+  return 'ghost'
+}
+
+const looks = StyleSheet.create({
+  stage: {
+    width: '100%',
+    maxWidth: 520,
+    gap: 12,
+  },
+  choices: {
+    flexDirection: 'row',
+    gap: 8,
+  },
+})

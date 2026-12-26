@@ -409,10 +409,19 @@ const looks = StyleSheet.create({
     borderWidth: BORDER_WIDTH,
     borderColor: theme.input,
     borderRadius: theme.radiusMedium,
-    backgroundColor: theme.transparent,
+    backgroundColor: theme.background,
   },
   focused: {
     borderColor: theme.ring,
+    boxShadow: [
+      {
+        offsetX: 0,
+        offsetY: 0,
+        blurRadius: 0,
+        spreadDistance: theme.focusRingWidth,
+        color: theme.focusRing,
+      },
+    ],
   },
   invalid: {
     borderColor: theme.destructive,
@@ -427,6 +436,14 @@ const looks = StyleSheet.create({
     gap: theme.actionGap,
     paddingHorizontal: theme.fieldPaddingHorizontal,
     paddingVertical: theme.captionGap,
+  },
+  // The field has its own padding on the side that faces the addon.
+  addonStart: {
+    paddingEnd: 0,
+  },
+  addonEnd: {
+    paddingStart: 0,
+    paddingEnd: theme.captionGap,
   },
   addonBlock: {
     alignSelf: 'stretch',
@@ -510,12 +527,17 @@ const looks = StyleSheet.create({
   },
   field: {
     flex: 1,
+    minWidth: 0,
+    minHeight: theme.controlHeight - BORDER_WIDTH * 2,
     paddingHorizontal: theme.fieldPaddingHorizontal,
     paddingVertical: theme.captionGap,
     borderWidth: fieldBorderWidth,
     backgroundColor: theme.transparent,
     color: theme.foreground,
-    fontSize: theme.bodySize,
+    fontSize: theme.labelSize,
+    // The group draws the focus ring, not the browser.
+    outlineStyle: 'solid',
+    outlineWidth: 0,
   },
   textarea: {
     minHeight: textareaMinHeight,
@@ -675,10 +697,10 @@ function pickGroupDisabled(isDisabled: boolean): ViewStyle | null {
 function pickAddonAlign(align: InputGroupAddonAlign): ViewStyle | null {
   switch (align) {
     case 'inline-start':
-      return null
+      return looks.addonStart
 
     case 'inline-end':
-      return null
+      return looks.addonEnd
 
     case 'block-start':
       return looks.addonBlock

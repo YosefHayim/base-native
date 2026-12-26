@@ -3,6 +3,7 @@ import { expect } from 'storybook/test'
 
 import copy from '@/copy/combobox.json'
 import { ComboboxPreview } from '@/pages/combobox-preview'
+import { ComboboxShowcase } from '@/pages/combobox-showcase'
 
 const meta = {
   title: 'Combobox',
@@ -50,4 +51,15 @@ async function filterThenPickApple({ canvas, userEvent }: PlayStep) {
 
 export const Fruit: Story = {
   play: filterThenPickApple,
+}
+
+async function showsThePresetLabel({ canvas }: PlayStep) {
+  const field = canvas.getByDisplayValue(copy.showcaseReviewer)
+
+  await expect(field).toBeVisible()
+}
+
+export const PresetValue: Story = {
+  render: ComboboxShowcase,
+  play: showsThePresetLabel,
 }

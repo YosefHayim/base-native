@@ -26,7 +26,7 @@ export function FeaturedIcon({
   const plateStyle = [looks.plate, chosenLook, { width: side, height: side }]
 
   return (
-    <Entrance preset={entrance} style={plateStyle}>
+    <Entrance preset={entrance} style={{ width: side, height: side }}>
       <View style={plateStyle}>{children}</View>
     </Entrance>
   )

@@ -1,6 +1,7 @@
 import copy from '@/copy/navigation-menu.json'
 import { ComponentPage } from '@/docs/component-page'
 import { NavigationMenuPreview } from '@/pages/navigation-menu-preview'
+import { NavigationMenuShowcase } from '@/pages/navigation-menu-showcase'
 
 export function NavigationMenuPage() {
   return (
@@ -13,6 +14,7 @@ export function NavigationMenuPage() {
         installCommand: copy.installCommand,
         manualImport: copy.manualImport,
       }}
+      showcase={<NavigationMenuShowcase />}
       title={copy.title}
     >
       <NavigationMenuPreview />

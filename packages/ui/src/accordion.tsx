@@ -202,7 +202,15 @@ export function AccordionTrigger({ children, style }: AccordionTriggerProps) {
     accordionOpen.applyOpenKeys(nextOpenKeys)
   }
 
-  const triggerLook = pickTriggerLook(isBlocked, style)
+  const restingLook = pickTriggerLook(isBlocked, style)
+
+  function pickPressedLook({ pressed }: { pressed: boolean }) {
+    if (pressed) {
+      return [restingLook, looks.pressed]
+    }
+
+    return restingLook
+  }
 
   return (
     <Pressable
@@ -210,7 +218,7 @@ export function AccordionTrigger({ children, style }: AccordionTriggerProps) {
       accessibilityState={{ disabled: isBlocked, expanded: isOpen }}
       aria-expanded={isOpen}
       disabled={isBlocked}
-      style={triggerLook}
+      style={pickPressedLook}
       onPress={handleTriggerPress}
     >
       <Text style={looks.triggerLabel}>{children}</Text>
@@ -294,6 +302,9 @@ export function AccordionContent({ children, style }: AccordionContentProps) {
   )
 }
 
+const PRESSED_OPACITY = 0.6
+const PANEL_LINE_HEIGHT = 21
+
 const looks = StyleSheet.create({
   root: {
     width: '100%',
@@ -318,6 +329,9 @@ const looks = StyleSheet.create({
   disabled: {
     opacity: theme.disabledOpacity,
   },
+  pressed: {
+    opacity: PRESSED_OPACITY,
+  },
   panel: {
     paddingBottom: theme.buttonPaddingSmall,
   },
@@ -329,6 +343,7 @@ const looks = StyleSheet.create({
   panelText: {
     color: theme.mutedForeground,
     fontSize: theme.labelSize,
+    lineHeight: PANEL_LINE_HEIGHT,
   },
 })
 

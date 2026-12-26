@@ -1,6 +1,12 @@
 {
   "title": "Spinner",
   "description": "A spinning arc shown while content is still loading.",
+  "showcaseTitle": "Bank feed",
+  "showcaseAccount": "Business account ending 7310",
+  "showcaseSyncing": "Syncing 48 payments",
+  "showcaseStopped": "Stopped. Last synced 2 February 2027",
+  "showcaseStop": "Stop",
+  "showcaseSync": "Sync now",
   "small": "Small",
   "extraLarge": "Extra large",
   "withLabel": "With a label",
@@ -17,12 +23,12 @@
     {
       "name": "size",
       "kind": "sm | default | lg | xl",
-      "notes": "Default default."
+      "notes": "Uses the size or look named default when left out."
     },
     {
       "name": "label",
       "kind": "string | null",
-      "notes": "Default null."
+      "notes": "Empty when left out."
     },
     {
       "name": "style",

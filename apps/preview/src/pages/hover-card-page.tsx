@@ -1,6 +1,7 @@
 import copy from '@/copy/hover-card.json'
 import { ComponentPage } from '@/docs/component-page'
 import { HoverCardPreview } from '@/pages/hover-card-preview'
+import { HoverCardShowcase } from '@/pages/hover-card-showcase'
 
 export function HoverCardPage() {
   return (
@@ -13,6 +14,7 @@ export function HoverCardPage() {
         installCommand: copy.installCommand,
         manualImport: copy.manualImport,
       }}
+      showcase={<HoverCardShowcase />}
       title={copy.title}
     >
       <HoverCardPreview />

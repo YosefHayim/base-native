@@ -1,5 +1,57 @@
 {
   "title": "Marketing footers",
+  "showcase": {
+    "subscribedNote": "You are on the list. First note arrives Friday.",
+    "openedNote": "Opened:",
+    "footer": {
+      "brandName": "Northstar",
+      "brandCaption": "Planning for small teams",
+      "intro": "Plan the week, share progress and keep everyone moving.",
+      "newsletterTitle": "A short note each Friday",
+      "newsletterNote": "One useful planning idea. Nothing else.",
+      "emailPlaceholder": "name@example.com",
+      "subscribeLabel": "Subscribe",
+      "socialLinks": [],
+      "statusLabel": "All systems running",
+      "languageLabel": "English",
+      "regionLabel": "Europe",
+      "contactLabel": "hello@northstar.example",
+      "quote": "The status meeting is gone.",
+      "quoteAuthor": "Priya Nair",
+      "groups": [
+        {
+          "id": "product",
+          "title": "Product",
+          "links": [
+            { "id": "week", "label": "Week view" },
+            { "id": "goals", "label": "Goals" },
+            { "id": "pricing", "label": "Pricing" }
+          ]
+        },
+        {
+          "id": "learn",
+          "title": "Learn",
+          "links": [
+            { "id": "guides", "label": "Guides" },
+            { "id": "journal", "label": "Journal" },
+            { "id": "help", "label": "Help" }
+          ]
+        },
+        {
+          "id": "company",
+          "title": "Company",
+          "links": [
+            { "id": "team", "label": "Team" },
+            { "id": "careers", "label": "Careers" },
+            { "id": "contact", "label": "Contact" }
+          ]
+        }
+      ],
+      "legalLinks": ["Privacy", "Terms"],
+      "secondaryLinks": ["Status"],
+      "backToTopLabel": "Back to top"
+    }
+  },
   "description": "Full-width navigation and supporting information for the end of a marketing page, with large and small compositions in plain and branded colour.",
   "brandName": "Northline",
   "brandCaption": "Steady tools for growing teams",
@@ -178,7 +230,7 @@
   "smallBrandedApi": "MarketingFooter variant=\"smallBranded-01\"\npickToneInk('branded')",
   "installCommand": "npx base-native add marketing-footers",
   "manualImport": "import { MarketingFooter } from 'base-native/marketing-footers'",
-  "codeSample": "import { MarketingFooter } from 'base-native/marketing-footers'\n\nexport function FooterSample({ copy }) {\n  return <MarketingFooter copy={copy} variant=\"large-01\" />\n}",
+  "codeSample": "import { MarketingFooter, type MarketingFooterCopy } from 'base-native/marketing-footers'\n\nexport function FooterSample({ copy }: { copy: MarketingFooterCopy }) {\n  return <MarketingFooter copy={copy} variant=\"large-01\" />\n}",
   "api": [
     {
       "name": "MarketingFooter copy",
@@ -234,6 +286,41 @@
       "name": "MarketingFooterMeta",
       "kind": "component",
       "notes": "Legal links and the back-to-top line."
+    },
+    {
+      "name": "MarketingFooterBrand brandName, caption, isCentered",
+      "kind": "string, string | null, boolean",
+      "notes": "Brand name, line under it, and whether to center them. Required."
+    },
+    {
+      "name": "MarketingFooterLinks groups, count, flow",
+      "kind": "FooterLinkGroup[], number, row | stack",
+      "notes": "Link groups, how many show, and side by side or stacked. Required."
+    },
+    {
+      "name": "MarketingFooterNewsletter title, note, placeholder, actionLabel",
+      "kind": "string",
+      "notes": "Heading, note, sample email text and button words. Required."
+    },
+    {
+      "name": "MarketingFooterFeature feature, copy",
+      "kind": "MarketingFooterFeature, MarketingFooterCopy",
+      "notes": "Which extra block shows, and the words for it. Required."
+    },
+    {
+      "name": "MarketingFooterMeta legalLinks, backToTopLabel, flow",
+      "kind": "string[], string, row | stack",
+      "notes": "Legal links, back-to-top words, and side by side or stacked. Required."
+    },
+    {
+      "name": "Footer block tone",
+      "kind": "MarketingFooterTone",
+      "notes": "Required on each exported footer block."
+    },
+    {
+      "name": "Footer block onLinkPress, onSubscribePress",
+      "kind": "function",
+      "notes": "Optional, on the blocks that hold links or a subscribe action."
     },
     {
       "name": "MARKETING_FOOTER_VARIANTS",

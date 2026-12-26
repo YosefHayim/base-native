@@ -1,6 +1,7 @@
 import copy from '@/copy/page-header.json'
 import { ComponentPage } from '@/docs/component-page'
 import { PageHeaderPreview } from '@/pages/page-header-preview'
+import { PageHeaderShowcase } from '@/pages/page-header-showcase'
 
 export function PageHeaderPage() {
   return (
@@ -13,6 +14,7 @@ export function PageHeaderPage() {
         installCommand: copy.installCommand,
         manualImport: copy.manualImport,
       }}
+      showcase={<PageHeaderShowcase />}
       title={copy.title}
     >
       <PageHeaderPreview />

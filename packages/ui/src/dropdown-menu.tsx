@@ -704,6 +704,8 @@ const menuBorderWidth = 1
 const separatorThickness = 1
 const radioMarkRadius = RADIO_MARK_SIZE / 2
 
+const PANEL_RADIUS = 14
+
 const looks = StyleSheet.create({
   root: {
     alignItems: 'flex-start',
@@ -727,13 +729,15 @@ const looks = StyleSheet.create({
     backgroundColor: theme.background,
     borderColor: theme.border,
     borderWidth: menuBorderWidth,
-    borderRadius: theme.radiusMedium,
-    padding: theme.captionGap,
+    borderRadius: PANEL_RADIUS,
+    boxShadow: theme.panelShadow,
+    padding: theme.actionGap,
   },
   flowGap: {
     marginTop: MENU_SIDE_OFFSET,
   },
   separator: {
+    marginVertical: theme.captionGap,
     height: separatorThickness,
     width: '100%',
     backgroundColor: theme.border,

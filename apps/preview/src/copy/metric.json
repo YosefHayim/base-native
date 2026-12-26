@@ -1,5 +1,15 @@
 {
   "title": "Metric",
+  "showcaseWeek": "Week",
+  "showcaseMonth": "Month",
+  "showcaseLabel": "Newsletter readers",
+  "showcaseWeekFigure": "4,318",
+  "showcaseWeekChange": "+86",
+  "showcaseWeekComparison": "since 8 March",
+  "showcaseMonthFigure": "4,318",
+  "showcaseMonthChange": "+512",
+  "showcaseMonthComparison": "since 15 February",
+  "showcaseLineLabel": "Readers over time",
   "description": "A compact card for one figure: a label, the number, and a change. Other layouts add a mark, a menu, or a short line.",
   "ordersLabel": "Open orders",
   "ordersFigure": "148",
@@ -23,37 +33,42 @@
   "walkInsApi": "line",
   "installCommand": "npx base-native add metric",
   "manualImport": "import { Metric } from 'base-native/metric'",
-  "codeSample": "import { Metric } from 'base-native/metric'\n\nexport function MetricSample() {\n  return (\n    <Metric\n      change={{\n        amount: \"Label\",\n        comparison: \"Label\",\n        trend: \"positive\"\n      }}\n      figure=\"Label\"\n      label=\"Name\"\n      line={{ amounts: [0], label: \"Name\" }}\n      mark=\"Label\"\n      menu={{\n        actions: [{ id: \"Label\", label: \"Name\" }],\n        overflowLabel: \"Label\"\n      }}\n    />\n  )\n}",
+  "codeSample": "import { Metric } from 'base-native/metric'\n\nexport function MetricSample() {\n  return (\n    <Metric\n      change={{\n        amount: '+86',\n        comparison: 'since 8 March',\n        trend: 'positive',\n      }}\n      figure=\"4,318\"\n      label=\"Readers\"\n      line={{ amounts: [4232, 4278, 4318], label: 'Readers over time' }}\n      mark={null}\n      menu={null}\n    />\n  )\n}",
   "api": [
     {
       "name": "change",
       "kind": "MetricChange | null",
-      "notes": "Required."
+      "notes": "Rise or fall under the number; null hides it. Required."
     },
     {
       "name": "figure",
       "kind": "string",
-      "notes": "Required."
+      "notes": "The large number shown. Required."
     },
     {
       "name": "label",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Name of what the number counts. Required."
     },
     {
       "name": "line",
       "kind": "MetricLine | null",
-      "notes": "Required."
+      "notes": "Small trend line beside the number; null hides it. Required."
     },
     {
       "name": "mark",
       "kind": "string | null",
-      "notes": "Required."
+      "notes": "Short symbol in an icon box; null hides it. Required."
     },
     {
       "name": "menu",
       "kind": "MetricMenu | null",
-      "notes": "Required."
+      "notes": "Extra actions in a menu; null hides it. Required."
+    },
+    {
+      "name": "menu.onSelectAction",
+      "kind": "(actionId: string) => void",
+      "notes": "Optional. Runs after a menu action is chosen."
     },
     {
       "name": "style",

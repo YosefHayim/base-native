@@ -1,4 +1,3 @@
-import { CheckMark } from 'base-native/check-mark'
 import { Checkbox } from 'base-native/checkbox'
 import { theme } from 'base-native/theme'
 import { useState } from 'react'
@@ -47,7 +46,11 @@ function CheckboxSample({ kind, label }: CheckboxSampleProps) {
     const isDisabledSample = kind == 'disabled'
 
     if (isDisabledSample) {
-      return <Checkbox disabled entrance="none" />
+      return (
+        <Checkbox checked disabled entrance="none">
+          {copy.checkedMark}
+        </Checkbox>
+      )
     }
 
     const isMixedSample = kind == 'mixed'
@@ -66,7 +69,7 @@ function CheckboxSample({ kind, label }: CheckboxSampleProps) {
         entrance="none"
         onCheckedChange={handleCheckedChange}
       >
-        <CheckMark />
+        {copy.checkedMark}
       </Checkbox>
     )
   }

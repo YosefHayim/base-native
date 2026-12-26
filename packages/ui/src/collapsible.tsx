@@ -90,7 +90,15 @@ export function CollapsibleTrigger({
   style,
 }: CollapsibleTriggerProps) {
   const openFlags = useCollapsibleOpen()
-  const triggerLook = pickTriggerLook(openFlags.isDisabled, style)
+  const restingLook = pickTriggerLook(openFlags.isDisabled, style)
+
+  function pickPressedLook({ pressed }: { pressed: boolean }) {
+    if (pressed) {
+      return [restingLook, looks.pressed]
+    }
+
+    return restingLook
+  }
 
   function handleTriggerPress() {
     const nextOpen = openFlags.isOpen == false
@@ -108,7 +116,7 @@ export function CollapsibleTrigger({
       aria-expanded={openFlags.isOpen}
       disabled={openFlags.isDisabled}
       onPress={handleTriggerPress}
-      style={triggerLook}
+      style={pickPressedLook}
     >
       {children}
     </Pressable>
@@ -135,6 +143,8 @@ export function CollapsibleContent({
   return <View style={style}>{children}</View>
 }
 
+const PRESSED_OPACITY = 0.6
+
 const looks = StyleSheet.create({
   root: {
     alignItems: 'stretch',
@@ -147,6 +157,9 @@ const looks = StyleSheet.create({
   },
   disabled: {
     opacity: theme.disabledOpacity,
+  },
+  pressed: {
+    opacity: PRESSED_OPACITY,
   },
 })
 

@@ -48,6 +48,12 @@ interface OutlinePress {
   style: StyleProp<ViewStyle> | undefined
 }
 
+interface ChoicePress {
+  isChosen: boolean
+  isPressed: boolean
+  style: StyleProp<ViewStyle> | undefined
+}
+
 type ActionTone = 'outline' | 'primary'
 
 interface QuestionnaireProps {
@@ -167,7 +173,11 @@ function ChoiceMark({ isChosen }: ChoiceMarkProps) {
   const isMarkHidden = isChosen == false
 
   if (isMarkHidden) {
-    return <View style={looks.markSlot} />
+    return (
+      <View style={looks.markSlot}>
+        <View style={looks.emptyMark} />
+      </View>
+    )
   }
 
   return (
@@ -390,11 +400,15 @@ export function QuestionnaireChoice({
     shared.storeAnswer(stepIndex, choice)
   }
 
+  function pickPressedChoiceLook({ pressed }: PressableStateCallbackType) {
+    return pickChoiceLook({ isChosen, isPressed: pressed, style })
+  }
+
   return (
     <Pressable
       accessibilityRole="radio"
       accessibilityState={{ checked: isChosen }}
-      style={[looks.choice, style]}
+      style={pickPressedChoiceLook}
       onPress={handleChoicePress}
     >
       <Animated.View
@@ -611,6 +625,19 @@ const looks = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
+  emptyMark: {
+    width: 16,
+    height: 16,
+    borderRadius: 8,
+    borderWidth: HAIRLINE_WIDTH,
+    borderColor: theme.ring,
+  },
+  choiceChosen: {
+    borderColor: theme.foreground,
+  },
+  choicePressed: {
+    opacity: 0.7,
+  },
   choiceWords: {
     flexGrow: 1,
     flexShrink: 1,
@@ -619,6 +646,7 @@ const looks = StyleSheet.create({
   choiceLabel: {
     color: theme.foreground,
     fontSize: theme.labelSize,
+    lineHeight: theme.switchThumb,
     fontWeight: LABEL_WEIGHT,
   },
   choiceDetail: {
@@ -919,6 +947,22 @@ function fadeChosenFill(fill: Animated.Value, isChosen: boolean) {
   })
 
   fade.start()
+}
+
+function pickChoiceLook({
+  isChosen,
+  isPressed,
+  style,
+}: ChoicePress): StyleProp<ViewStyle> {
+  if (isPressed) {
+    return [looks.choice, looks.choicePressed, style]
+  }
+
+  if (isChosen) {
+    return [looks.choice, looks.choiceChosen, style]
+  }
+
+  return [looks.choice, style]
 }
 
 function pickOutlinePressLook(plate: OutlinePress): StyleProp<ViewStyle> {

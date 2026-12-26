@@ -8,7 +8,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import { Button } from './button'
+import { Button, type ButtonVariant } from './button'
 import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
@@ -274,11 +274,16 @@ export function MarketingFooterNewsletter({
       </Text>
       <Text style={[looks.caption, { color: ink.muted }]}>{note}</Text>
       <View style={looks.newsletterLine}>
-        <Text style={[looks.email, { color: ink.muted }]}>{placeholder}</Text>
+        <Text
+          style={[looks.email, { color: ink.muted, borderColor: ink.line }]}
+        >
+          {placeholder}
+        </Text>
         <Button
           entrance="none"
           label={actionLabel}
           size="small"
+          variant={pickSubscribeVariant(tone)}
           {...(onSubscribePress ? { onPress: onSubscribePress } : {})}
         />
       </View>
@@ -350,7 +355,7 @@ export function MarketingFooterFeature({
           <Text style={[looks.statusText, { color: ink.foreground }]}>
             {copy.statusLabel}
           </Text>
-          <Text style={[looks.caption, { color: ink.muted }]}>
+          <Text style={[looks.caption, looks.statusNote, { color: ink.muted }]}>
             {copy.intro}
           </Text>
         </View>
@@ -608,6 +613,7 @@ const looks = StyleSheet.create({
   },
   intro: {
     maxWidth: NEWSLETTER_MIN_WIDTH * 2,
+    flexShrink: 1,
     fontSize: theme.labelSize,
     lineHeight: TEXT_LINE_HEIGHT,
   },
@@ -658,7 +664,12 @@ const looks = StyleSheet.create({
   email: {
     flexGrow: 1,
     minWidth: NEWSLETTER_MIN_WIDTH,
+    height: theme.controlHeight,
+    paddingHorizontal: theme.fieldPaddingHorizontal,
+    borderWidth: 1,
+    borderRadius: theme.radiusMedium,
     fontSize: theme.labelSize,
+    lineHeight: theme.controlHeight - 2,
   },
   pillRow: {
     width: '100%',
@@ -688,7 +699,11 @@ const looks = StyleSheet.create({
     height: STATUS_DOT,
     borderRadius: STATUS_DOT / 2,
   },
+  statusNote: {
+    flexShrink: 1,
+  },
   statusText: {
+    flexShrink: 1,
     fontSize: theme.labelSize,
     fontWeight: '600',
   },
@@ -742,6 +757,15 @@ export function pickToneInk(tone: MarketingFooterTone): FooterInk {
     line: theme.border,
     accent: theme.primary,
   }
+}
+
+function pickSubscribeVariant(tone: MarketingFooterTone): ButtonVariant {
+  // A primary button is black in the light theme and vanishes on the dark branded panel.
+  if (tone == 'branded') {
+    return 'outline'
+  }
+
+  return 'primary'
 }
 
 export function pickFooterDesign(

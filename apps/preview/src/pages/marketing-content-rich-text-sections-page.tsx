@@ -1,6 +1,7 @@
 import copy from '@/copy/marketing-content-rich-text-sections.json'
 import { ComponentPage } from '@/docs/component-page'
 import { MarketingContentRichTextSectionsPreview } from '@/pages/marketing-content-rich-text-sections-preview'
+import { MarketingContentRichTextSectionsShowcase } from '@/pages/marketing-content-rich-text-sections-showcase'
 
 export function MarketingContentRichTextSectionsPage() {
   return (
@@ -13,6 +14,7 @@ export function MarketingContentRichTextSectionsPage() {
         installCommand: copy.installCommand,
         manualImport: copy.manualImport,
       }}
+      showcase={<MarketingContentRichTextSectionsShowcase />}
       title={copy.title}
     >
       <MarketingContentRichTextSectionsPreview />

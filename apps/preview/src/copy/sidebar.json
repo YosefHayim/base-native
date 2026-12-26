@@ -1,5 +1,15 @@
 {
   "title": "Sidebar",
+  "showcaseGroup": "Notes",
+  "showcaseToggle": "Folders",
+  "showcaseFolders": [
+    {
+      "name": "Recipes",
+      "notes": ["Sunday ragu", "Miso dressing", "Plum jam"]
+    },
+    { "name": "Garden", "notes": ["Seed order", "Prune the pear tree"] },
+    { "name": "Reading", "notes": ["Books for June", "Lines worth keeping"] }
+  ],
   "description": "A column of pages beside the screen. The trigger collapses it, and on a phone it opens over the page.",
   "header": "Workspace",
   "firstPage": "Inbox",
@@ -21,7 +31,7 @@
   "dualApi": "layout=\"dualTier\"\nrailMarks\nchosenRailName",
   "installCommand": "npx base-native add sidebar",
   "manualImport": "import { Sidebar } from 'base-native/sidebar'",
-  "codeSample": "import { Sidebar } from 'base-native/sidebar'\n\nexport function SidebarSample() {\n  return <Sidebar>Label</Sidebar>\n}",
+  "codeSample": "import {\n  Sidebar,\n  SidebarContent,\n  SidebarInset,\n  SidebarMenu,\n  SidebarMenuButton,\n  SidebarMenuItem,\n  SidebarProvider,\n  SidebarTrigger,\n} from 'base-native/sidebar'\n\nexport function SidebarSample() {\n  return (\n    <SidebarProvider>\n      <Sidebar>\n        <SidebarContent>\n          <SidebarMenu>\n            <SidebarMenuItem>\n              <SidebarMenuButton isActive>Recipes</SidebarMenuButton>\n            </SidebarMenuItem>\n          </SidebarMenu>\n        </SidebarContent>\n      </Sidebar>\n\n      <SidebarInset>\n        <SidebarTrigger>Folders</SidebarTrigger>\n      </SidebarInset>\n    </SidebarProvider>\n  )\n}",
   "api": [
     {
       "name": "SidebarProvider children",
@@ -36,12 +46,12 @@
     {
       "name": "SidebarProvider open",
       "kind": "boolean",
-      "notes": "Optional."
+      "notes": "Whether it is open. Leave out to let it manage itself."
     },
     {
       "name": "SidebarProvider onOpenChange",
       "kind": "(nextOpen: boolean) => void",
-      "notes": "Called when it is used."
+      "notes": "Runs with true or false when it should open or close."
     },
     {
       "name": "SidebarProvider style",
@@ -81,12 +91,12 @@
     {
       "name": "Sidebar chosenRailName",
       "kind": "string | null",
-      "notes": "Default null."
+      "notes": "Empty when left out."
     },
     {
       "name": "Sidebar onRailPress",
       "kind": "SidebarRailPress",
-      "notes": "Optional."
+      "notes": "Runs with the icon's name when someone presses it."
     },
     {
       "name": "Sidebar style",
@@ -191,7 +201,7 @@
     {
       "name": "SidebarGroupAction onPress",
       "kind": "() => void",
-      "notes": "Called when it is used."
+      "notes": "Runs when someone presses the group's button."
     },
     {
       "name": "SidebarGroupAction style",
@@ -236,12 +246,12 @@
     {
       "name": "SidebarMenuButton variant",
       "kind": "default | outline",
-      "notes": "Default default."
+      "notes": "Uses the size or look named default when left out."
     },
     {
       "name": "SidebarMenuButton size",
       "kind": "default | sm | lg",
-      "notes": "Default default."
+      "notes": "Uses the size or look named default when left out."
     },
     {
       "name": "SidebarMenuButton isActive",
@@ -251,12 +261,12 @@
     {
       "name": "SidebarMenuButton tooltip",
       "kind": "string",
-      "notes": "Optional."
+      "notes": "Name read aloud by screen readers. Not shown."
     },
     {
       "name": "SidebarMenuButton onPress",
       "kind": "() => void",
-      "notes": "Called when it is used."
+      "notes": "Runs when someone presses the menu row."
     },
     {
       "name": "SidebarMenuButton style",
@@ -276,7 +286,7 @@
     {
       "name": "SidebarMenuAction onPress",
       "kind": "() => void",
-      "notes": "Called when it is used."
+      "notes": "Runs when someone presses the row's extra button."
     },
     {
       "name": "SidebarMenuAction style",
@@ -341,7 +351,7 @@
     {
       "name": "SidebarMenuSubButton onPress",
       "kind": "() => void",
-      "notes": "Called when it is used."
+      "notes": "Runs when someone presses the nested row."
     },
     {
       "name": "SidebarMenuSubButton style",

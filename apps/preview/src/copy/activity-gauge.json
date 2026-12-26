@@ -1,5 +1,10 @@
 {
   "title": "Activity gauge",
+  "showcaseSubtitle": "pages today",
+  "showcasePages": "Pages",
+  "showcaseMinutes": "Minutes",
+  "showcaseRead": "Log 10 pages",
+  "showcaseUndo": "Undo",
   "description": "Concentric rings for a few goals that each have their own maximum. The center names the period, and each ring names its goal.",
   "centerTitle": "248",
   "centerSubtitle": "Minutes moved",
@@ -18,12 +23,12 @@
   "largeApi": "size=\"large\"",
   "installCommand": "npx base-native add activity-gauge",
   "manualImport": "import { ActivityGauge } from 'base-native/activity-gauge'",
-  "codeSample": "import { ActivityGauge } from 'base-native/activity-gauge'\n\nexport function ActivityGaugeSample() {\n  return (\n    <ActivityGauge\n      rings={[{\n          amount: 0,\n          label: \"Name\",\n          maximum: 0\n        }]}\n      subtitle=\"Label\"\n      title=\"Title\"\n    />\n  )\n}",
+  "codeSample": "import { ActivityGauge } from 'base-native/activity-gauge'\n\nexport function ActivityGaugeSample() {\n  return (\n    <ActivityGauge\n      rings={[{ amount: 20, label: 'Pages', maximum: 40 }]}\n      subtitle=\"pages today\"\n      title=\"20\"\n    />\n  )\n}",
   "api": [
     {
       "name": "rings",
       "kind": "readonly ActivityGaugeRing[]",
-      "notes": "Required."
+      "notes": "Each ring's name, amount and maximum, outermost first. Required."
     },
     {
       "name": "size",
@@ -38,12 +43,12 @@
     {
       "name": "subtitle",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Small words under the title, inside the rings. Required."
     },
     {
       "name": "title",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Large words in the middle of the rings. Required."
     },
     {
       "name": "entrance",

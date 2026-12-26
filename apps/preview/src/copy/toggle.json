@@ -1,6 +1,10 @@
 {
   "title": "Toggle",
-  "description": "A button that stays on or off. The first is controlled. The second uses the outline look.",
+  "showcaseTitle": "Door sign",
+  "showcaseNote": "Back at 14:30. Leave parcels with the bakery next door.",
+  "showcaseBold": "Bold",
+  "showcaseItalic": "Italic",
+  "description": "A button that stays on or off. Use it for something you switch in place, like bold text.",
   "controlledLabel": "Bold",
   "outlineLabel": "Italic",
   "looksTitle": "Looks",
@@ -11,12 +15,12 @@
   "outlineApi": "defaultPressed\nvariant=\"outline\"",
   "installCommand": "npx base-native add toggle",
   "manualImport": "import { Toggle } from 'base-native/toggle'",
-  "codeSample": "import { Toggle } from 'base-native/toggle'\n\nexport function ToggleSample() {\n  return <Toggle>Label</Toggle>\n}",
+  "codeSample": "import { Toggle } from 'base-native/toggle'\n\nexport function ToggleSample() {\n  return <Toggle>Bold</Toggle>\n}",
   "api": [
     {
       "name": "pressed",
       "kind": "boolean",
-      "notes": "Optional."
+      "notes": "Whether it is on. Leave out to let it manage itself."
     },
     {
       "name": "defaultPressed",
@@ -26,17 +30,17 @@
     {
       "name": "onPressedChange",
       "kind": "(pressed: boolean) => void",
-      "notes": "Called when it is used."
+      "notes": "Runs with true or false when someone presses it."
     },
     {
       "name": "variant",
       "kind": "default | outline",
-      "notes": "Default default."
+      "notes": "Uses the size or look named default when left out."
     },
     {
       "name": "size",
       "kind": "default | sm | lg",
-      "notes": "Default default."
+      "notes": "Uses the size or look named default when left out."
     },
     {
       "name": "disabled",

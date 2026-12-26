@@ -44,6 +44,16 @@ function showVerticalLine(line: { height: number; offset: number }) {
   )
 }
 
+// Centres the marks, so both edges of the frame get the same margin.
+function listCentredOffsets(length: number, spacing: number): number[] {
+  const count = Math.floor(length / spacing)
+  const firstOffset = (length - (count - 1) * spacing) / 2
+
+  return Array.from({ length: count }, function placeOffset(_, position) {
+    return firstOffset + position * spacing
+  })
+}
+
 function BackgroundGrid({ width, height }: PatternBox) {
   function pickHorizontal(offset: number) {
     return { offset, width }
@@ -53,6 +63,8 @@ function BackgroundGrid({ width, height }: PatternBox) {
     return { height, offset }
   }
 
+  const horizontalOffsets = listCentredOffsets(height, GRID_SPACING)
+  const verticalOffsets = listCentredOffsets(width, GRID_SPACING)
   const horizontalLines = horizontalOffsets.map(pickHorizontal)
   const verticalLines = verticalOffsets.map(pickVertical)
 
@@ -79,18 +91,13 @@ function showDot(dot: { column: number; rowOffset: number }) {
 }
 
 function BackgroundDots({ width, height }: PatternBox) {
-  function pickDot(column: number) {
-    return { column }
-  }
+  const dotColumns = listCentredOffsets(width, DOT_SPACING)
+  const dotRows = listCentredOffsets(height, DOT_SPACING)
 
   function pickRowDots(rowOffset: number) {
-    const columns = dotColumns.map(pickDot)
-
-    function placeDot(column: { column: number }) {
-      return { column: column.column, rowOffset }
-    }
-
-    return columns.map(placeDot)
+    return dotColumns.map(function placeDot(column) {
+      return { column, rowOffset }
+    })
   }
 
   const dots = dotRows.flatMap(pickRowDots)
@@ -102,32 +109,36 @@ function BackgroundDots({ width, height }: PatternBox) {
   )
 }
 
-function showRing(ring: { radius: number }) {
-  const ringCenterX = 80
-  const ringCenterY = 60
-
-  return (
-    <Circle
-      key={ring.radius}
-      cx={ringCenterX}
-      cy={ringCenterY}
-      fill="none"
-      r={ring.radius}
-      stroke={theme.border}
-    />
-  )
-}
-
 function BackgroundCircles({ width, height }: PatternBox) {
-  function pickRing(radius: number) {
-    return { radius }
-  }
+  const centerX = width / 2
+  const centerY = height / 2
+  // Rings run out to the corners, so the whole frame is covered.
+  const cornerDistance = Math.hypot(centerX, centerY)
+  const ringCount = Math.floor(cornerDistance / RING_SPACING)
 
-  const rings = circleRadii.map(pickRing)
+  const radii = Array.from(
+    { length: ringCount },
+    function sizeRing(_, position) {
+      return (position + 1) * RING_SPACING
+    },
+  )
+
+  function showRing(radius: number) {
+    return (
+      <Circle
+        key={radius}
+        cx={centerX}
+        cy={centerY}
+        fill="none"
+        r={radius}
+        stroke={theme.border}
+      />
+    )
+  }
 
   return (
     <Svg height={height} width={width}>
-      {rings.map(showRing)}
+      {radii.map(showRing)}
     </Svg>
   )
 }
@@ -170,8 +181,6 @@ export function BackgroundPattern({
   )
 }
 
-const horizontalOffsets = [20, 40, 60, 80, 100]
-const verticalOffsets = [20, 40, 60, 80, 100, 120, 140, 160, 180, 200, 220]
-const dotColumns = [16, 40, 64, 88, 112, 136, 160, 184, 208]
-const dotRows = [24, 48, 72, 96]
-const circleRadii = [28, 48, 72]
+const GRID_SPACING = 20
+const DOT_SPACING = 24
+const RING_SPACING = 24

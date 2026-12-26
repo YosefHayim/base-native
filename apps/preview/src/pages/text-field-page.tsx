@@ -1,6 +1,7 @@
 import { ComponentPage } from '@/docs/component-page'
 import en from '@/en.json'
 import { TextFieldPreview } from '@/pages/text-field-preview'
+import { TextFieldShowcase } from '@/pages/text-field-showcase'
 
 export function TextFieldPage() {
   return (
@@ -13,6 +14,7 @@ export function TextFieldPage() {
         installCommand: en.textFieldInstallCommand,
         manualImport: en.textFieldManualImport,
       }}
+      showcase={<TextFieldShowcase />}
       title={en.textFieldTitle}
     >
       <TextFieldPreview />

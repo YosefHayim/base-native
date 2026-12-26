@@ -1,6 +1,6 @@
 {
   "title": "Card",
-  "description": "A bordered surface made of a header, content, and a footer. The caller nests the title, description, and action.",
+  "description": "A framed surface for one thing, with a header, content and a footer. Use only the parts you need.",
   "cardTitle": "Project update",
   "cardDescription": "What changed since the last check-in.",
   "cardAction": "Edit",
@@ -14,7 +14,7 @@
   "fullApi": "CardHeader\nCardContent\nCardFooter",
   "installCommand": "npx base-native add card",
   "manualImport": "import { Card } from 'base-native/card'",
-  "codeSample": "import { Card } from 'base-native/card'\n\nexport function CardSample() {\n  return <Card>Label</Card>\n}",
+  "codeSample": "import { Card, CardHeader, CardTitle } from 'base-native/card'\n\nexport function CardSample() {\n  return (\n    <Card>\n      <CardHeader>\n        <CardTitle>Project update</CardTitle>\n      </CardHeader>\n    </Card>\n  )\n}",
   "api": [
     {
       "name": "Card children",
@@ -91,5 +91,13 @@
       "kind": "StyleProp<ViewStyle>",
       "notes": "Extra layout on the root."
     }
-  ]
+  ],
+  "showcaseTitle": "Invoice 1042",
+  "showcaseClient": "Harbor Studio · brand photos",
+  "showcaseTotal": "€1,240.00",
+  "showcaseDue": "Due 14 March 2027",
+  "showcasePaid": "Paid",
+  "showcaseOpen": "Open",
+  "showcasePay": "Mark as paid",
+  "showcaseUndo": "Mark as open"
 }

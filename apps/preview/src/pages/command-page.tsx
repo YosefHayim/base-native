@@ -1,6 +1,7 @@
 import copy from '@/copy/command.json'
 import { ComponentPage } from '@/docs/component-page'
 import { CommandPreview } from '@/pages/command-preview'
+import { CommandShowcase } from '@/pages/command-showcase'
 
 export function CommandPage() {
   return (
@@ -13,6 +14,7 @@ export function CommandPage() {
         installCommand: copy.installCommand,
         manualImport: copy.manualImport,
       }}
+      showcase={<CommandShowcase />}
       title={copy.title}
     >
       <CommandPreview />

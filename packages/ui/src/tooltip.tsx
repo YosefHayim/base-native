@@ -11,6 +11,7 @@ import {
 } from 'react'
 import {
   Animated,
+  type LayoutChangeEvent,
   Platform,
   Pressable,
   type StyleProp,
@@ -33,8 +34,8 @@ interface TooltipEntrance {
   opacity: Animated.Value
   transform: (
     | { scale: Animated.Value }
-    | { translateX: Animated.Value | typeof CARD_CENTER_SHIFT }
-    | { translateY: Animated.Value | typeof CARD_CENTER_SHIFT }
+    | { translateX: Animated.Value }
+    | { translateY: Animated.Value }
   )[]
 }
 
@@ -65,18 +66,29 @@ interface TooltipAnchor {
   windowHeight: number
 }
 
+interface CardSize {
+  width: number
+  height: number
+}
+
+interface TooltipOrigin {
+  left: number
+  top: number
+}
+
 interface PlacedAnchor {
   side: TooltipSide
   sideOffset: number
   triggerFrame: WindowFrame
-  windowWidth: number
-  windowHeight: number
+  cardSize: CardSize
+  windowSize: CardSize
 }
+
+type TooltipCardAnchor = Omit<PlacedAnchor, 'cardSize'>
 
 interface TooltipCardProps {
   children: ReactNode
-  side: TooltipSide
-  placement: ViewStyle
+  anchor: TooltipCardAnchor
   style: StyleProp<ViewStyle>
 }
 
@@ -115,12 +127,19 @@ function readTooltipChild(children: ReactNode, labelLook: TextStyle) {
   return children
 }
 
-function TooltipCard({ children, side, placement, style }: TooltipCardProps) {
+function TooltipCard({ children, anchor, style }: TooltipCardProps) {
+  const [cardSize, setCardSize] = useState<CardSize | null>(null)
   const [opacity] = useState(createHiddenOpacity)
   const [scale] = useState(createHiddenScale)
   const [shift] = useState(function createStoredShift() {
-    return createEntranceShift(side)
+    return createEntranceShift(anchor.side)
   })
+
+  function handleCardLayout(layoutEvent: LayoutChangeEvent) {
+    const { width, height } = layoutEvent.nativeEvent.layout
+
+    setCardSize({ width, height })
+  }
 
   useEffect(
     function fadeCardIn() {
@@ -129,18 +148,19 @@ function TooltipCard({ children, side, placement, style }: TooltipCardProps) {
     [opacity, scale, shift],
   )
 
-  const arrowLook = pickArrowLook(side)
-  const entranceLook = readEntranceLook(side, opacity, scale, shift)
+  const place = readCardLooks(anchor, cardSize)
+  const entranceLook = readEntranceLook(anchor.side, opacity, scale, shift)
   const tipChild = readTooltipChild(children, looks.tip)
 
   return (
     <Animated.View
       // Moving onto the tip must not count as leaving the trigger.
       pointerEvents="none"
-      style={[looks.card, placement, style, entranceLook]}
+      onLayout={handleCardLayout}
+      style={[looks.card, place.card, style, entranceLook]}
     >
       {tipChild}
-      <View style={[looks.arrow, arrowLook]} />
+      <View style={[looks.arrow, place.arrow]} />
     </Animated.View>
   )
 }
@@ -371,7 +391,7 @@ export function TooltipContent({
     return null
   }
 
-  const placement = readCardPlacement({
+  const anchor = readCardAnchor({
     side,
     sideOffset,
     triggerFrame: tooltip.triggerFrame,
@@ -380,9 +400,9 @@ export function TooltipContent({
     windowHeight: windowSize.height,
   })
 
-  const isPlacementMissing = placement == null
+  const isAnchorMissing = anchor == null
 
-  if (isPlacementMissing) {
+  if (isAnchorMissing) {
     return null
   }
 
@@ -403,7 +423,7 @@ export function TooltipContent({
 
   return (
     <View pointerEvents="none" style={overlayLook}>
-      <TooltipCard placement={placement} side={side} style={cardStyle}>
+      <TooltipCard anchor={anchor} style={cardStyle}>
         {children}
       </TooltipCard>
     </View>
@@ -445,23 +465,15 @@ const looks = StyleSheet.create({
   },
   arrowOnTop: {
     top: -arrowOutset,
-    left: '50%',
-    marginLeft: -arrowOutset,
   },
   arrowOnRight: {
     right: -arrowOutset,
-    top: '50%',
-    marginTop: -arrowOutset,
   },
   arrowOnBottom: {
     bottom: -arrowOutset,
-    left: '50%',
-    marginLeft: -arrowOutset,
   },
   arrowOnLeft: {
     left: -arrowOutset,
-    top: '50%',
-    marginTop: -arrowOutset,
   },
 })
 
@@ -566,21 +578,13 @@ function readEntranceLook(
     case 'y':
       return {
         opacity,
-        transform: [
-          { translateX: CARD_CENTER_SHIFT },
-          { translateY: shift },
-          { scale },
-        ],
+        transform: [{ translateY: shift }, { scale }],
       }
 
     case 'x':
       return {
         opacity,
-        transform: [
-          { translateY: CARD_CENTER_SHIFT },
-          { translateX: shift },
-          { scale },
-        ],
+        transform: [{ translateX: shift }, { scale }],
       }
   }
 }
@@ -649,49 +653,96 @@ function isFrameEmpty(frame: WindowFrame) {
   return false
 }
 
-function placeCard(anchor: PlacedAnchor): ViewStyle {
-  const triggerCenterX =
-    anchor.triggerFrame.left + anchor.triggerFrame.width / 2
-  const triggerCenterY =
-    anchor.triggerFrame.top + anchor.triggerFrame.height / 2
+function pickPreferredOrigin(anchor: PlacedAnchor): TooltipOrigin {
+  const { triggerFrame, cardSize, sideOffset } = anchor
+  const centeredLeft =
+    triggerFrame.left + triggerFrame.width / 2 - cardSize.width / 2
+  const centeredTop =
+    triggerFrame.top + triggerFrame.height / 2 - cardSize.height / 2
 
   switch (anchor.side) {
     case 'top':
       return {
-        position: 'absolute',
-        left: triggerCenterX,
-        bottom:
-          anchor.windowHeight - anchor.triggerFrame.top + anchor.sideOffset,
+        left: centeredLeft,
+        top: triggerFrame.top - sideOffset - cardSize.height,
       }
 
     case 'right':
       return {
-        position: 'absolute',
-        left:
-          anchor.triggerFrame.left +
-          anchor.triggerFrame.width +
-          anchor.sideOffset,
-        top: triggerCenterY,
+        left: triggerFrame.left + triggerFrame.width + sideOffset,
+        top: centeredTop,
       }
 
     case 'bottom':
       return {
-        position: 'absolute',
-        left: triggerCenterX,
-        top:
-          anchor.triggerFrame.top +
-          anchor.triggerFrame.height +
-          anchor.sideOffset,
+        left: centeredLeft,
+        top: triggerFrame.top + triggerFrame.height + sideOffset,
       }
 
     case 'left':
       return {
-        position: 'absolute',
-        right:
-          anchor.windowWidth - anchor.triggerFrame.left + anchor.sideOffset,
-        top: triggerCenterY,
+        left: triggerFrame.left - sideOffset - cardSize.width,
+        top: centeredTop,
       }
   }
+}
+
+function keepInside(start: number, size: number, screenSize: number) {
+  const furthestStart = screenSize - size - SCREEN_ROOM
+  const notPastTheEnd = Math.min(start, furthestStart)
+
+  return Math.max(notPastTheEnd, SCREEN_ROOM)
+}
+
+export function pickTooltipOrigin(anchor: PlacedAnchor): TooltipOrigin {
+  const preferred = pickPreferredOrigin(anchor)
+  const { cardSize, windowSize } = anchor
+  const left = keepInside(preferred.left, cardSize.width, windowSize.width)
+  const top = keepInside(preferred.top, cardSize.height, windowSize.height)
+
+  return { left, top }
+}
+
+// The arrow keeps pointing at the trigger after the card was pushed inwards.
+function placeArrow(anchor: PlacedAnchor, origin: TooltipOrigin): ViewStyle {
+  const { triggerFrame } = anchor
+  const alongLeft =
+    triggerFrame.left + triggerFrame.width / 2 - origin.left - arrowOutset
+  const alongTop =
+    triggerFrame.top + triggerFrame.height / 2 - origin.top - arrowOutset
+
+  switch (anchor.side) {
+    case 'top':
+      return { ...looks.arrowOnBottom, left: alongLeft }
+
+    case 'right':
+      return { ...looks.arrowOnLeft, top: alongTop }
+
+    case 'bottom':
+      return { ...looks.arrowOnTop, left: alongLeft }
+
+    case 'left':
+      return { ...looks.arrowOnRight, top: alongTop }
+  }
+}
+
+function readCardLooks(anchor: TooltipCardAnchor, cardSize: CardSize | null) {
+  const maxWidth = anchor.windowSize.width - SCREEN_ROOM * 2
+  const isUnmeasured = cardSize == null
+
+  // The first pass sits in the corner, so the words measure at their full width.
+  if (isUnmeasured) {
+    const card: ViewStyle = { position: 'absolute', left: 0, top: 0, maxWidth }
+
+    return { card, arrow: null }
+  }
+
+  const placedAnchor = { ...anchor, cardSize }
+  const origin = pickTooltipOrigin(placedAnchor)
+  const card: ViewStyle = { position: 'absolute', maxWidth, ...origin }
+  const arrow = placeArrow(placedAnchor, origin)
+
+  return { card, arrow }
 }
 
 function readOverlayLook(
@@ -708,7 +759,7 @@ function readOverlayLook(
   }
 }
 
-function readCardPlacement(anchor: TooltipAnchor): ViewStyle | null {
+function readCardAnchor(anchor: TooltipAnchor): TooltipCardAnchor | null {
   const triggerFrame = anchor.triggerFrame
   const rootFrame = anchor.rootFrame
 
@@ -736,30 +787,11 @@ function readCardPlacement(anchor: TooltipAnchor): ViewStyle | null {
     return null
   }
 
-  const placedAnchor: PlacedAnchor = {
+  return {
     side: anchor.side,
     sideOffset: anchor.sideOffset,
     triggerFrame,
-    windowWidth: anchor.windowWidth,
-    windowHeight: anchor.windowHeight,
-  }
-
-  return placeCard(placedAnchor)
-}
-
-function pickArrowLook(side: TooltipSide): ViewStyle {
-  switch (side) {
-    case 'top':
-      return looks.arrowOnBottom
-
-    case 'right':
-      return looks.arrowOnLeft
-
-    case 'bottom':
-      return looks.arrowOnTop
-
-    case 'left':
-      return looks.arrowOnRight
+    windowSize: { width: anchor.windowWidth, height: anchor.windowHeight },
   }
 }
 
@@ -810,7 +842,7 @@ function useTooltip(): TooltipFlags {
   return tooltip
 }
 const TOOLTIP_GAP = 8
-const CARD_CENTER_SHIFT = '-50%' as const
+const SCREEN_ROOM = 8
 
 // A missing parent is a bug, so the parts throw instead of guessing a flag.
 const sharedTooltip = createContext<TooltipFlags | null>(null)

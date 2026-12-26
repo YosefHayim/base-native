@@ -1,8 +1,10 @@
 import { type ReactElement, useState } from 'react'
 import {
+  Image,
   StyleSheet,
   Text,
   type TextStyle,
+  useWindowDimensions,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -62,6 +64,8 @@ export interface BlogPost {
   readTime: string
   author: string
   coverLabel: string
+  // A photo address shows the photo, null shows no picture, left out shows a drawn plate.
+  coverImageAddress?: string | null
 }
 
 export interface MarketingBlogSectionCopy {
@@ -84,6 +88,27 @@ interface MarketingBlogSectionsProps {
   design: MarketingBlogDesign
   copy: MarketingBlogSectionCopy
   entrance?: EntrancePreset
+  isFramed?: boolean
+  onPrimaryPress?: (postId?: string) => void
+  onSecondaryPress?: (postId?: string) => void
+  onAllPostsPress?: () => void
+}
+
+// The handlers travel with the words, so every design hands them to its buttons.
+interface BlogContent extends MarketingBlogSectionCopy {
+  onPrimaryPress?: ((postId?: string) => void) | undefined
+  onSecondaryPress?: ((postId?: string) => void) | undefined
+  onAllPostsPress?: (() => void) | undefined
+}
+
+interface AllPostsActionProps {
+  copy: BlogContent
+  variant: ButtonVariant
+}
+
+interface LatestActionProps {
+  copy: BlogContent
+  tone: BlogTone
 }
 
 interface BlogDesignSpec {
@@ -94,11 +119,12 @@ interface BlogDesignSpec {
 interface SectionShellProps {
   tone: BlogTone
   entrance: EntrancePreset
+  isFramed: boolean
   children: ReactElement
 }
 
 interface SectionHeadingProps {
-  copy: MarketingBlogSectionCopy
+  copy: BlogContent
   tone: BlogTone
   align?: BlogAlign
   label?: string
@@ -116,6 +142,8 @@ interface CoverPlateProps {
   shape: BlogCoverShape
   tone: BlogTone
   tag?: string
+  imageAddress: string | null | undefined
+  isCardWide?: boolean
 }
 
 interface MetaLineProps {
@@ -148,7 +176,7 @@ interface PostLineProps {
 
 interface FeatureBesideProps {
   post: BlogPost
-  copy: MarketingBlogSectionCopy
+  copy: BlogContent
   tone: BlogTone
   showSecondaryAction?: boolean
   reverse?: boolean
@@ -169,11 +197,20 @@ interface CarouselBoardProps {
   showExcerpt: boolean
 }
 
-function SectionShell({ tone, entrance, children }: SectionShellProps) {
-  const plateLook =
+function SectionShell({
+  tone,
+  entrance,
+  isFramed,
+  children,
+}: SectionShellProps) {
+  const plateLook: ViewStyle[] =
     tone == 'brand'
       ? [looks.section, looks.sectionBrand]
       : [looks.section, looks.sectionPlain]
+
+  if (isFramed == false) {
+    plateLook.push(looks.unframed)
+  }
 
   return (
     <Entrance preset={entrance} style={plateLook}>
@@ -195,17 +232,28 @@ function SectionHeading({
       ? [pickTextLook(tone, 'title'), looks.centerText]
       : pickTextLook(tone, 'title')
 
+  function handlePrimaryPress() {
+    copy.onPrimaryPress?.()
+  }
+
+  function handleSecondaryPress() {
+    copy.onSecondaryPress?.()
+  }
+
   return (
     <View style={align == 'center' ? looks.headingCenter : looks.headingStart}>
       <Text style={pickTextLook(tone, 'caption')}>{kicker}</Text>
       <Text style={headingLook}>{copy.heading}</Text>
-      <Text style={pickTextLook(tone, 'body')}>{copy.supporting}</Text>
+      <Text style={[pickTextLook(tone, 'muted'), looks.intro]}>
+        {copy.supporting}
+      </Text>
 
       {showActions ? (
         <View style={looks.actionRow}>
           <Button
             entrance="none"
             label={copy.primaryAction}
+            onPress={handlePrimaryPress}
             size="small"
             variant={pickActionVariant(tone)}
           />
@@ -213,6 +261,7 @@ function SectionHeading({
           <Button
             entrance="none"
             label={copy.secondaryAction}
+            onPress={handleSecondaryPress}
             size="small"
             variant="outline"
           />
@@ -232,8 +281,71 @@ function SectionFooter({ copy, tone, label }: SectionFooterProps) {
   )
 }
 
-function CoverPlate({ label, shape, tone, tag }: CoverPlateProps) {
-  const shapeLook = pickCoverShape(shape)
+function AllPostsAction({ copy, variant }: AllPostsActionProps) {
+  function handleAllPostsPress() {
+    copy.onAllPostsPress?.()
+  }
+
+  return (
+    <Button
+      entrance="none"
+      label={copy.allPostsLabel}
+      onPress={handleAllPostsPress}
+      size="small"
+      variant={variant}
+    />
+  )
+}
+
+function LatestAction({ copy, tone }: LatestActionProps) {
+  function handlePrimaryPress() {
+    copy.onPrimaryPress?.()
+  }
+
+  return (
+    <Button
+      entrance="none"
+      label={copy.primaryAction}
+      onPress={handlePrimaryPress}
+      size="small"
+      variant={pickActionVariant(tone)}
+    />
+  )
+}
+
+function CoverPlate({
+  label,
+  shape,
+  tone,
+  tag,
+  imageAddress,
+  isCardWide,
+}: CoverPlateProps) {
+  let shapeLook = pickCoverShape(shape)
+
+  if (isCardWide) {
+    shapeLook = looks.coverCardWide
+  }
+
+  if (imageAddress === null) {
+    // Strict on purpose: a post that leaves the address out keeps its drawn plate.
+    return null
+  }
+
+  if (imageAddress != undefined) {
+    const photoSource = { uri: imageAddress }
+
+    return (
+      <View style={[looks.cover, shapeLook]}>
+        <Image
+          accessibilityLabel={label}
+          resizeMode="cover"
+          source={photoSource}
+          style={looks.photo}
+        />
+      </View>
+    )
+  }
 
   return (
     <View
@@ -282,6 +394,7 @@ function PostTile({
   return (
     <View style={[looks.tile, pickPlateLook(tone)]}>
       <CoverPlate
+        imageAddress={post.coverImageAddress}
         label={post.coverLabel}
         shape={shape}
         tone={tone}
@@ -290,7 +403,9 @@ function PostTile({
 
       <View style={[looks.tileBody, pickBodyAlign(align)]}>
         <Text style={pickTextLook(tone, 'caption')}>{post.category}</Text>
-        <Text style={pickTextLook(tone, 'title')}>{post.title}</Text>
+        <Text style={[pickTextLook(tone, 'title'), looks.postTitle]}>
+          {post.title}
+        </Text>
 
         {showExcerpt ? (
           <Text style={pickTextLook(tone, 'body')}>{post.excerpt}</Text>
@@ -307,13 +422,25 @@ function PostTile({
 }
 
 function PostRow({ post, tone, shape, showExcerpt = false }: PostRowProps) {
-  return (
-    <View style={[looks.row, pickPlateLook(tone)]}>
-      <CoverPlate label={post.coverLabel} shape={shape} tone={tone} />
+  const { width } = useWindowDimensions()
+  const isCardWide =
+    width < PHONE_WIDTH_LIMIT && typeof post.coverImageAddress == 'string'
 
-      <View style={looks.grow}>
+  return (
+    <View style={[looks.row, pickPlateLook(tone), looks.rowWraps]}>
+      <CoverPlate
+        isCardWide={isCardWide}
+        imageAddress={post.coverImageAddress}
+        label={post.coverLabel}
+        shape={shape}
+        tone={tone}
+      />
+
+      <View style={[looks.grow, looks.rowWords]}>
         <Text style={pickTextLook(tone, 'caption')}>{post.category}</Text>
-        <Text style={pickTextLook(tone, 'title')}>{post.title}</Text>
+        <Text style={[pickTextLook(tone, 'title'), looks.postTitle]}>
+          {post.title}
+        </Text>
 
         {showExcerpt ? (
           <Text style={pickTextLook(tone, 'body')}>{post.excerpt}</Text>
@@ -329,7 +456,9 @@ function PostLine({ post, tone }: PostLineProps) {
   return (
     <View style={[looks.line, pickPlateLook(tone)]}>
       <Text style={pickTextLook(tone, 'caption')}>{post.category}</Text>
-      <Text style={pickTextLook(tone, 'title')}>{post.title}</Text>
+      <Text style={[pickTextLook(tone, 'title'), looks.postTitle]}>
+        {post.title}
+      </Text>
       <MetaLine post={post} tone={tone} />
     </View>
   )
@@ -343,19 +472,34 @@ function FeatureBeside({
   reverse = false,
   badge,
 }: FeatureBesideProps) {
+  function handlePrimaryPress() {
+    copy.onPrimaryPress?.(post.id)
+  }
+
+  function handleSecondaryPress() {
+    copy.onSecondaryPress?.(post.id)
+  }
+
   return (
     <View style={[looks.row, reverse ? looks.rowReverse : looks.rowForward]}>
       <View style={looks.featureCover}>
-        <CoverPlate label={post.coverLabel} shape="tall" tone={tone} />
+        <CoverPlate
+          imageAddress={post.coverImageAddress}
+          label={post.coverLabel}
+          shape="tall"
+          tone={tone}
+        />
       </View>
 
-      <View style={looks.grow}>
+      <View style={[looks.grow, looks.rowWords]}>
         {badge == null ? null : (
           <Text style={pickTextLook(tone, 'link')}>{badge}</Text>
         )}
 
         <Text style={pickTextLook(tone, 'caption')}>{post.category}</Text>
-        <Text style={pickTextLook(tone, 'title')}>{post.title}</Text>
+        <Text style={[pickTextLook(tone, 'title'), looks.postTitle]}>
+          {post.title}
+        </Text>
         <Text style={pickTextLook(tone, 'body')}>{post.excerpt}</Text>
         <MetaLine post={post} tone={tone} />
 
@@ -363,6 +507,7 @@ function FeatureBeside({
           <Button
             entrance="none"
             label={copy.primaryAction}
+            onPress={handlePrimaryPress}
             size="small"
             variant={pickActionVariant(tone)}
           />
@@ -371,6 +516,7 @@ function FeatureBeside({
             <Button
               entrance="none"
               label={copy.secondaryAction}
+              onPress={handleSecondaryPress}
               size="small"
               variant="outline"
             />
@@ -386,11 +532,18 @@ function OverlayFeature({ post, copy, tone }: OverlayFeatureProps) {
 
   return (
     <View style={[looks.overlayPlate, overlayLook]}>
-      <CoverPlate label={post.coverLabel} shape="hero" tone={tone} />
+      <CoverPlate
+        imageAddress={post.coverImageAddress}
+        label={post.coverLabel}
+        shape="hero"
+        tone={tone}
+      />
 
       <View style={looks.overlayCopy}>
         <Text style={pickTextLook(tone, 'caption')}>{copy.featuredLabel}</Text>
-        <Text style={pickTextLook(tone, 'title')}>{post.title}</Text>
+        <Text style={[pickTextLook(tone, 'title'), looks.postTitle]}>
+          {post.title}
+        </Text>
         <Text style={pickTextLook(tone, 'body')}>{post.excerpt}</Text>
         <MetaLine post={post} tone={tone} />
       </View>
@@ -785,12 +938,7 @@ function showSidebar02(
             )
           })}
 
-          <Button
-            entrance="none"
-            label={copy.allPostsLabel}
-            size="small"
-            variant="outline"
-          />
+          <AllPostsAction copy={copy} variant="outline" />
         </View>
       </View>
     </View>
@@ -814,12 +962,19 @@ function showAlternative01(
             style={isFlipped ? looks.rowReverse : looks.rowForward}
           >
             <View style={looks.featureCover}>
-              <CoverPlate label={post.coverLabel} shape="compact" tone={tone} />
+              <CoverPlate
+                imageAddress={post.coverImageAddress}
+                label={post.coverLabel}
+                shape="compact"
+                tone={tone}
+              />
             </View>
 
-            <View style={looks.grow}>
+            <View style={[looks.grow, looks.rowWords]}>
               <Text style={pickTextLook(tone, 'caption')}>{post.category}</Text>
-              <Text style={pickTextLook(tone, 'title')}>{post.title}</Text>
+              <Text style={[pickTextLook(tone, 'title'), looks.postTitle]}>
+                {post.title}
+              </Text>
               <Text style={pickTextLook(tone, 'body')}>{post.excerpt}</Text>
               <MetaLine post={post} tone={tone} />
             </View>
@@ -884,12 +1039,19 @@ function showAlternative03(
               </Text>
             </View>
 
-            <View style={looks.grow}>
-              <Text style={pickTextLook(tone, 'title')}>{post.title}</Text>
+            <View style={[looks.grow, looks.rowWords]}>
+              <Text style={[pickTextLook(tone, 'title'), looks.postTitle]}>
+                {post.title}
+              </Text>
               <MetaLine post={post} tone={tone} />
             </View>
 
-            <CoverPlate label={post.coverLabel} shape="mini" tone={tone} />
+            <CoverPlate
+              imageAddress={post.coverImageAddress}
+              label={post.coverLabel}
+              shape="mini"
+              tone={tone}
+            />
           </View>
         )
       })}
@@ -971,12 +1133,7 @@ function showLeftAligned02(
       })}
 
       <View style={looks.actionRow}>
-        <Button
-          entrance="none"
-          label={copy.primaryAction}
-          size="small"
-          variant={pickActionVariant(tone)}
-        />
+        <LatestAction copy={copy} tone={tone} />
       </View>
     </View>
   )
@@ -1032,12 +1189,7 @@ function showCentered02(
       </View>
 
       <View style={looks.centeredRow}>
-        <Button
-          entrance="none"
-          label={copy.allPostsLabel}
-          size="small"
-          variant={pickActionVariant(tone)}
-        />
+        <AllPostsAction copy={copy} variant={pickActionVariant(tone)} />
       </View>
     </View>
   )
@@ -1053,6 +1205,7 @@ function showSplit01(
         return (
           <CoverPlate
             key={post.id}
+            imageAddress={post.coverImageAddress}
             label={post.coverLabel}
             shape="hero"
             tone={tone}
@@ -1060,7 +1213,7 @@ function showSplit01(
         )
       })}
 
-      <View style={looks.grow}>
+      <View style={[looks.grow, looks.rowWords]}>
         <SectionHeading
           copy={copy}
           tone={tone}
@@ -1083,7 +1236,7 @@ function showSplit02(
 ): ReactElement {
   return (
     <View style={looks.splitEqual}>
-      <View style={looks.grow}>
+      <View style={[looks.grow, looks.rowWords]}>
         <SectionHeading copy={copy} tone={tone} align="start" />
 
         {copy.posts.slice(0, 2).map(function showRow(post) {
@@ -1103,6 +1256,7 @@ function showSplit02(
         return (
           <CoverPlate
             key={post.id}
+            imageAddress={post.coverImageAddress}
             label={post.coverLabel}
             shape="tall"
             tone={tone}
@@ -1147,12 +1301,22 @@ export function MarketingBlogSections({
   design,
   copy,
   entrance = 'rise',
+  isFramed = true,
+  onPrimaryPress,
+  onSecondaryPress,
+  onAllPostsPress,
 }: MarketingBlogSectionsProps): ReactElement {
   const tone = pickBlogTone(design)
+  const content: BlogContent = {
+    ...copy,
+    onPrimaryPress,
+    onSecondaryPress,
+    onAllPostsPress,
+  }
 
   return (
-    <SectionShell tone={tone} entrance={entrance}>
-      {showDesign(design, copy, tone)}
+    <SectionShell tone={tone} entrance={entrance} isFramed={isFramed}>
+      {showDesign(design, content, tone)}
     </SectionShell>
   )
 }
@@ -1160,6 +1324,7 @@ export function MarketingBlogSections({
 const COVER_BAR_SHORT_WIDTH = 56
 const COVER_BAR_HEIGHT = 4
 const COVER_COVER_MIN_HEIGHT = 88
+const PHONE_WIDTH_LIMIT = 600
 const COVER_HERO_HEIGHT = 200
 const COVER_TALL_WIDTH = 168
 const COVER_TALL_HEIGHT = 220
@@ -1178,6 +1343,20 @@ const looks = StyleSheet.create({
     borderWidth: CARD_BORDER_WIDTH,
     borderRadius: theme.radiusLarge,
     gap: SECTION_GAP,
+  },
+  unframed: {
+    padding: 0,
+    borderWidth: 0,
+    borderRadius: 0,
+  },
+  intro: {
+    fontSize: 15,
+    lineHeight: 22,
+  },
+  photo: {
+    ...StyleSheet.absoluteFill,
+    width: '100%',
+    height: '100%',
   },
   sectionPlain: {
     backgroundColor: theme.background,
@@ -1204,22 +1383,31 @@ const looks = StyleSheet.create({
     textAlign: 'center',
   },
   title: {
+    color: theme.foreground,
     fontSize: theme.pageTitleSize,
     fontWeight: '600',
   },
+  postTitle: {
+    fontSize: 20,
+    lineHeight: 26,
+  },
   body: {
+    color: theme.foreground,
     fontSize: theme.labelSize,
     lineHeight: 20,
   },
   muted: {
+    color: theme.mutedForeground,
     fontSize: theme.labelSize,
   },
   caption: {
+    color: theme.mutedForeground,
     fontSize: theme.labelSize,
     fontWeight: '600',
     letterSpacing: 0.4,
   },
   link: {
+    color: theme.foreground,
     fontSize: theme.labelSize,
     fontWeight: '600',
     textDecorationLine: 'underline',
@@ -1354,11 +1542,27 @@ const looks = StyleSheet.create({
     alignItems: 'stretch',
     gap: theme.dialogGap,
   },
+  rowWraps: {
+    flexWrap: 'wrap',
+    gap: theme.dialogGap,
+  },
+  coverCardWide: {
+    width: '100%',
+    minHeight: 0,
+    aspectRatio: 16 / 9,
+  },
+  rowWords: {
+    flexBasis: 200,
+  },
   rowForward: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: theme.dialogGap,
   },
   rowReverse: {
     flexDirection: 'row-reverse',
+    flexWrap: 'wrap',
+    gap: theme.dialogGap,
   },
   grow: {
     flexGrow: 1,
@@ -1412,6 +1616,7 @@ const looks = StyleSheet.create({
   rankedRow: {
     width: '100%',
     flexDirection: 'row',
+    flexWrap: 'wrap',
     alignItems: 'center',
     gap: theme.dialogGap,
     paddingVertical: theme.captionGap,

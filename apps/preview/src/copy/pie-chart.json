@@ -1,5 +1,12 @@
 {
   "title": "Pie chart",
+  "showcaseTitle": "Home power 2027, kWh",
+  "showcaseJanuary": "January",
+  "showcaseJuly": "July",
+  "showcaseHeating": "Heating",
+  "showcaseCooling": "Cooling",
+  "showcaseKitchen": "Kitchen",
+  "showcaseLights": "Lights",
   "description": "A whole split into slices. A pie is solid, a donut leaves a hole, a legend names the slices, and labels sit outside the ring.",
   "designName": "Design",
   "researchName": "Research",
@@ -13,12 +20,12 @@
   "donutApi": "layout=\"donut\"",
   "installCommand": "npx base-native add pie-chart",
   "manualImport": "import { PieChart } from 'base-native/pie-chart'",
-  "codeSample": "import { PieChart } from 'base-native/pie-chart'\n\nexport function PieChartSample() {\n  return <PieChart slices={[{ amount: 0, name: \"Label\" }]} />\n}",
+  "codeSample": "import { PieChart } from 'base-native/pie-chart'\n\nexport function PieChartSample() {\n  return <PieChart slices={[{ amount: 410, name: 'Heating' }]} />\n}",
   "api": [
     {
       "name": "slices",
       "kind": "readonly PieSlice[]",
-      "notes": "Required."
+      "notes": "Name and amount for each slice. Required."
     },
     {
       "name": "layout",

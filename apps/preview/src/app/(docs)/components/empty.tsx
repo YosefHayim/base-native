@@ -1,4 +1,9 @@
+import { writeControlMetadata } from '@/docs/page-metadata'
 import { EmptyPage } from '@/pages/empty-page'
+
+export function generateMetadata() {
+  return writeControlMetadata('Empty')
+}
 
 export default function EmptyRoute() {
   return <EmptyPage />

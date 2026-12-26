@@ -1,5 +1,12 @@
 {
   "title": "Kbd",
+  "showcaseModifier": "Ctrl",
+  "showcaseSentence": "Doors open at seven. Bring a warm layer.",
+  "showcaseShortcuts": [
+    { "name": "Bold", "letter": "B" },
+    { "name": "Italic", "letter": "I" },
+    { "name": "Underline", "letter": "U" }
+  ],
   "description": "A keycap that shows a keyboard shortcut.",
   "modifier": "Ctrl",
   "letter": "K",

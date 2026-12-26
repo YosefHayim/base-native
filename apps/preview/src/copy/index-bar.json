@@ -1,6 +1,15 @@
 {
   "title": "Index bar",
-  "description": "Groups arranged by letter, with a rail that brings a group to the top.",
+  "showcaseTitle": "Choir contacts",
+  "showcaseLine": "Press a letter on the right.",
+  "showcaseShowing": "Showing from",
+  "showcaseGroups": [
+    { "letter": "A", "names": ["Amara Okafor", "Aron Feld"] },
+    { "letter": "H", "names": ["Hana Sato"] },
+    { "letter": "M", "names": ["Mateo Ruiz", "Mira Haddad"] },
+    { "letter": "T", "names": ["Tom Becker"] }
+  ],
+  "description": "A grouped list with letters down its side. Use it to jump through a long list of names or places.",
   "letterA": "A",
   "letterB": "B",
   "letterC": "C",

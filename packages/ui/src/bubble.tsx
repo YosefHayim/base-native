@@ -186,6 +186,7 @@ const looks = StyleSheet.create({
   message: {
     flexShrink: 1,
     fontSize: theme.labelSize,
+    lineHeight: 20,
   },
   defaultPlate: {
     backgroundColor: theme.primary,
@@ -239,6 +240,9 @@ const looks = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: theme.secondary,
+    // A ring in the page colour cuts the reaction out of the bubble under it.
+    borderWidth: theme.switchInset,
+    borderColor: theme.background,
     borderRadius: theme.radiusLarge,
     gap: theme.captionGap,
     paddingHorizontal: theme.captionGap,

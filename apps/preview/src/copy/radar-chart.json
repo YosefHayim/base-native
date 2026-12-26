@@ -1,5 +1,13 @@
 {
   "title": "Radar chart",
+  "showcaseTitle": "Tasting notes, 2 June 2027",
+  "showcaseEthiopia": "Ethiopia",
+  "showcaseBrazil": "Brazil",
+  "showcaseSweet": "Sweet",
+  "showcaseAcid": "Acidity",
+  "showcaseBody": "Body",
+  "showcaseAroma": "Aroma",
+  "showcaseFinish": "Finish",
   "description": "One shape across a handful of scores. Each spoke names a score, and the polygon shows how far that score reaches.",
   "clarity": "Clarity",
   "pace": "Pace",
@@ -12,12 +20,12 @@
   "scoresApi": "scores",
   "installCommand": "npx base-native add radar-chart",
   "manualImport": "import { RadarChart } from 'base-native/radar-chart'",
-  "codeSample": "import { RadarChart } from 'base-native/radar-chart'\n\nexport function RadarChartSample() {\n  return <RadarChart scores={[{ label: \"Name\", portion: 0 }]} />\n}",
+  "codeSample": "import { RadarChart } from 'base-native/radar-chart'\n\nexport function RadarChartSample() {\n  return (\n    <RadarChart\n      scores={[\n        { label: 'Sweet', portion: 0.7 },\n        { label: 'Acidity', portion: 0.9 },\n        { label: 'Body', portion: 0.4 },\n      ]}\n    />\n  )\n}",
   "api": [
     {
       "name": "scores",
       "kind": "readonly RadarScore[]",
-      "notes": "Required."
+      "notes": "Label and size for each corner of the chart. Required."
     },
     {
       "name": "style",

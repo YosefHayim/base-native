@@ -17,19 +17,22 @@
   "darkName": "Dark",
   "darkApi": "value={5}",
   "lightApi": "tone=\"light\"",
+  "showcaseTitle": "Ridgeline trail shoe",
+  "showcaseReviews": "reviews",
+  "showcaseQuestion": "How did yours fit?",
   "installCommand": "npx base-native add rating-stars\nnpx base-native add rating-badge",
   "manualImport": "import { RatingStars } from 'base-native/rating-stars'\nimport { RatingBadge } from 'base-native/rating-badge'",
-  "codeSample": "import { RatingBadge } from 'base-native/rating-badge'\nimport { RatingStars } from 'base-native/rating-stars'\n\nexport function RatingSample() {\n  return (\n    <>\n      <RatingStars value={0} />\n      <RatingBadge title=\"Title\" subtitle=\"Label\" value={0} />\n    </>\n  )\n}",
+  "codeSample": "import { RatingBadge } from 'base-native/rating-badge'\nimport { RatingStars } from 'base-native/rating-stars'\n\nexport function RatingSample() {\n  return (\n    <>\n      <RatingStars value={4.5} />\n      <RatingBadge title=\"Best Design Tool\" subtitle=\"2,000+ reviews\" value={5} />\n    </>\n  )\n}",
   "api": [
     {
       "name": "RatingStars value",
       "kind": "number",
-      "notes": "Required."
+      "notes": "Score from 0 to 5; part stars show. Required."
     },
     {
       "name": "RatingStars color",
       "kind": "string",
-      "notes": "Optional."
+      "notes": "Color of the filled stars. Text color by default."
     },
     {
       "name": "RatingStars size",
@@ -44,17 +47,17 @@
     {
       "name": "RatingBadge title",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Bold line under the stars. Required."
     },
     {
       "name": "RatingBadge subtitle",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Second line under the title. Required."
     },
     {
       "name": "RatingBadge value",
       "kind": "number",
-      "notes": "Required."
+      "notes": "Score from 0 to 5; part stars show. Required."
     },
     {
       "name": "RatingBadge size",

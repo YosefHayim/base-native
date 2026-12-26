@@ -1,5 +1,40 @@
 {
   "title": "Marketing careers sections",
+  "showcase": {
+    "eyebrow": "Careers",
+    "title": "Help small teams plan",
+    "supporting": "Remote roles, four days a week in summer.",
+    "primaryLabel": "Send an open application",
+    "secondaryLabel": "How we hire",
+    "viewLabel": "View role",
+    "featureLabel": "Featured role",
+    "chosenNote": "You opened:",
+    "openApplicationNote": "Open application started.",
+    "hiringNote": "Two calls and one paid trial day.",
+    "openings": [
+      {
+        "id": "ios",
+        "title": "iOS engineer",
+        "department": "Engineering",
+        "location": "Remote, Europe",
+        "commitment": "Full time"
+      },
+      {
+        "id": "design",
+        "title": "Product designer",
+        "department": "Design",
+        "location": "Lisbon",
+        "commitment": "Full time"
+      },
+      {
+        "id": "support",
+        "title": "Support writer",
+        "department": "Support",
+        "location": "Remote",
+        "commitment": "Part time"
+      }
+    ]
+  },
   "description": "Careers sections for marketing sites: plain job listings, opportunity cards and grouped vacancy lists, with matching brand compositions.",
   "eyebrow": "Careers",
   "simpleTitle": "Build with a team that ships",
@@ -92,17 +127,17 @@
     {
       "name": "eyebrow",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Small badge above the heading. Required."
     },
     {
       "name": "title",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Heading of the section. Required."
     },
     {
       "name": "supporting",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Text under the heading. Required."
     },
     {
       "name": "openings",
@@ -112,22 +147,22 @@
     {
       "name": "primaryLabel",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Words on the main button. Required."
     },
     {
       "name": "secondaryLabel",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Words on the second button. Required."
     },
     {
       "name": "viewLabel",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Words on the button for each job. Required."
     },
     {
       "name": "featureLabel",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Words on a highlighted job or picture area. Required."
     },
     {
       "name": "onPrimaryPress",
@@ -157,7 +192,7 @@
     {
       "name": "CareersOpening title",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Name of the job. Required."
     },
     {
       "name": "CareersOpening department",
@@ -167,12 +202,12 @@
     {
       "name": "CareersOpening location",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Where the job is. Required."
     },
     {
       "name": "CareersOpening commitment",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Type of work, such as full time. Required."
     },
     {
       "name": "CareersOpening onPress",

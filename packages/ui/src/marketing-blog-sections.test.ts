@@ -1,8 +1,10 @@
-import { describe, expect, test } from 'vitest'
+import { describe, expect, test, vi } from 'vitest'
 
+import { pressButton } from '../press-button'
 import {
   type BlogDesignFamily,
   type MarketingBlogDesign,
+  MarketingBlogSections,
   pickBlogDesignFamily,
   pickCarouselWindow,
   pickNextCarouselIndex,
@@ -96,6 +98,39 @@ function describePickCarouselWindow() {
     returnsNoPostsForAnEmptyCarousel,
   )
 }
+
+function tellsTheAppWhenTheMainButtonIsPressed() {
+  const onPrimaryPress = vi.fn()
+  const copy = {
+    eyebrow: 'Journal',
+    heading: 'Plain words',
+    supporting: 'Short reads.',
+    primaryAction: 'Read the journal',
+    secondaryAction: 'Topics',
+    featuredLabel: 'Featured',
+    latestLabel: 'Latest',
+    popularLabel: 'Most read',
+    readLabel: 'Read article',
+    allPostsLabel: 'All articles',
+    previousLabel: 'Previous',
+    nextLabel: 'Next',
+    posts: [],
+  }
+  const section = MarketingBlogSections({
+    copy,
+    design: 'simple02',
+    onPrimaryPress,
+  })
+
+  pressButton(section, 'Read the journal')
+
+  expect(onPrimaryPress).toHaveBeenCalledOnce()
+}
+
+test(
+  'tells the app when the main button is pressed',
+  tellsTheAppWhenTheMainButtonIsPressed,
+)
 
 describe('pickBlogDesignFamily', describePickBlogDesignFamily)
 describe('pickNextCarouselIndex', describePickNextCarouselIndex)

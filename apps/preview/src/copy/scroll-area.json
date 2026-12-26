@@ -1,6 +1,6 @@
 {
   "title": "Scroll area",
-  "description": "A framed list that scrolls when the lines are taller than the frame. A bar sits at the end.",
+  "description": "A framed list that scrolls when the lines are taller than the frame.",
   "lines": [
     "The first note stays at the top.",
     "A second note follows it.",
@@ -12,12 +12,12 @@
     "The last note is only reached by scrolling."
   ],
   "frameTitle": "Frame",
-  "frameNote": "The lines scroll when they are taller than the frame. A bar sits at the end.",
+  "frameNote": "The lines scroll when they are taller than the frame.",
   "frameName": "Vertical",
   "frameApi": "ScrollArea",
   "installCommand": "npx base-native add scroll-area",
   "manualImport": "import { ScrollArea } from 'base-native/scroll-area'",
-  "codeSample": "import { ScrollArea } from 'base-native/scroll-area'\n\nexport function ScrollAreaSample() {\n  return <ScrollArea>Label</ScrollArea>\n}",
+  "codeSample": "import { ScrollArea } from 'base-native/scroll-area'\nimport { StyleSheet, Text } from 'react-native'\n\nexport function ScrollAreaSample() {\n  return (\n    <ScrollArea style={looks.frame}>\n      <Text>The first note stays at the top.</Text>\n    </ScrollArea>\n  )\n}\n\nconst looks = StyleSheet.create({\n  frame: { height: 160 },\n})",
   "api": [
     {
       "name": "ScrollArea children",
@@ -43,6 +43,46 @@
       "name": "ScrollBar style",
       "kind": "StyleProp<ViewStyle>",
       "notes": "Extra layout on the root."
+    }
+  ],
+  "showcaseTitle": "Ferry departures",
+  "showcaseChosen": "Your boat:",
+  "showcaseDepartures": [
+    {
+      "time": "07:30",
+      "place": "North pier"
+    },
+    {
+      "time": "08:10",
+      "place": "Lighthouse island"
+    },
+    {
+      "time": "08:45",
+      "place": "Old harbour"
+    },
+    {
+      "time": "09:20",
+      "place": "North pier"
+    },
+    {
+      "time": "10:00",
+      "place": "Lighthouse island"
+    },
+    {
+      "time": "10:40",
+      "place": "Old harbour"
+    },
+    {
+      "time": "11:15",
+      "place": "North pier"
+    },
+    {
+      "time": "12:05",
+      "place": "Lighthouse island"
+    },
+    {
+      "time": "13:30",
+      "place": "Old harbour"
     }
   ]
 }

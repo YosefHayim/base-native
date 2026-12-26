@@ -1,6 +1,7 @@
 import copy from '@/copy/pie-chart.json'
 import { ComponentPage } from '@/docs/component-page'
 import { PieChartPreview } from '@/pages/pie-chart-preview'
+import { PieChartShowcase } from '@/pages/pie-chart-showcase'
 
 export function PieChartPage() {
   return (
@@ -13,6 +14,7 @@ export function PieChartPage() {
         installCommand: copy.installCommand,
         manualImport: copy.manualImport,
       }}
+      showcase={<PieChartShowcase />}
       title={copy.title}
     >
       <PieChartPreview />

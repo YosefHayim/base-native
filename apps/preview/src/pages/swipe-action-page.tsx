@@ -1,6 +1,7 @@
 import copy from '@/copy/swipe-action.json'
 import { ComponentPage } from '@/docs/component-page'
 import { SwipeActionPreview } from '@/pages/swipe-action-preview'
+import { SwipeActionShowcase } from '@/pages/swipe-action-showcase'
 
 export function SwipeActionPage() {
   return (
@@ -13,6 +14,7 @@ export function SwipeActionPage() {
         installCommand: copy.installCommand,
         manualImport: copy.manualImport,
       }}
+      showcase={<SwipeActionShowcase />}
       title={copy.title}
     >
       <SwipeActionPreview />

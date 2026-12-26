@@ -1,6 +1,7 @@
 import copy from '@/copy/marketing-cta-sections.json'
 import { ComponentPage } from '@/docs/component-page'
 import { MarketingCtaSectionsPreview } from '@/pages/marketing-cta-sections-preview'
+import { MarketingCtaSectionsShowcase } from '@/pages/marketing-cta-sections-showcase'
 
 export function MarketingCtaSectionsPage() {
   return (
@@ -13,6 +14,7 @@ export function MarketingCtaSectionsPage() {
         installCommand: copy.installCommand,
         manualImport: copy.manualImport,
       }}
+      showcase={<MarketingCtaSectionsShowcase />}
       title={copy.title}
     >
       <MarketingCtaSectionsPreview />

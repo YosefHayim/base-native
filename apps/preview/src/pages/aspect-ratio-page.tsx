@@ -1,6 +1,7 @@
 import copy from '@/copy/aspect-ratio.json'
 import { ComponentPage } from '@/docs/component-page'
 import { AspectRatioPreview } from '@/pages/aspect-ratio-preview'
+import { AspectRatioShowcase } from '@/pages/aspect-ratio-showcase'
 
 export function AspectRatioPage() {
   return (
@@ -13,6 +14,7 @@ export function AspectRatioPage() {
         installCommand: copy.installCommand,
         manualImport: copy.manualImport,
       }}
+      showcase={<AspectRatioShowcase />}
       title={copy.title}
     >
       <AspectRatioPreview />

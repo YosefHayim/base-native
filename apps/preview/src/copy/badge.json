@@ -1,6 +1,30 @@
 {
   "title": "Badge",
-  "description": "Six looks, the same set as the shadcn badge. A string is drawn as text. An element is left as it is.",
+  "showcaseTitle": "Today's orders",
+  "showcaseBaking": "Baking",
+  "showcaseReady": "Ready",
+  "showcaseCollected": "Collected",
+  "showcaseMarkReady": "Mark ready",
+  "showcaseHandOver": "Hand over",
+  "showcaseStartAgain": "Bake again",
+  "showcaseOrders": [
+    {
+      "name": "Sourdough, 2 loaves",
+      "line": "Noa Friedman · pickup 09:30",
+      "startStage": 1
+    },
+    {
+      "name": "Lemon tart",
+      "line": "Daniel Cohen · pickup 11:00",
+      "startStage": 0
+    },
+    {
+      "name": "Cinnamon buns, 6",
+      "line": "Sara Klein · pickup 08:15",
+      "startStage": 2
+    }
+  ],
+  "description": "A short status beside a name or a title, in six looks. It holds a word or an icon.",
   "defaultLabel": "Default",
   "secondaryLabel": "Secondary",
   "destructiveLabel": "Destructive",
@@ -32,7 +56,7 @@
     {
       "name": "variant",
       "kind": "default | secondary | destructive | outline | ghost | link",
-      "notes": "Default default."
+      "notes": "Uses the size or look named default when left out."
     },
     {
       "name": "entrance",

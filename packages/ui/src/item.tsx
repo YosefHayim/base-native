@@ -142,6 +142,8 @@ export function ItemFooter({ children, style }: ItemFooterProps) {
 }
 
 const RULE_THICKNESS = 1
+// With less room than this, the actions wrap below instead of squeezing text.
+const TEXT_COMFORT_WIDTH = 120
 
 const looks = StyleSheet.create({
   group: {
@@ -199,7 +201,9 @@ const looks = StyleSheet.create({
     borderRadius: theme.radiusMedium,
   },
   content: {
-    flex: 1,
+    flexGrow: 1,
+    flexShrink: 1,
+    flexBasis: TEXT_COMFORT_WIDTH,
     flexDirection: 'column',
     gap: theme.captionGap,
   },

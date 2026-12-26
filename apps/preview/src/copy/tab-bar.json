@@ -1,5 +1,17 @@
 {
   "title": "Tab bar",
+  "showcaseTodayTab": "Today",
+  "showcasePlantsTab": "Plants",
+  "showcaseFindTab": "Find",
+  "showcaseMoreTab": "More",
+  "showcasePlant": "Water the fern",
+  "showcaseDue": "Due Tuesday, March 9",
+  "showcaseDone": "Watered. Next on March 16.",
+  "showcaseWater": "Mark as watered",
+  "showcaseUndo": "Undo",
+  "showcasePlants": ["Boston fern", "Fiddle-leaf fig", "Snake plant"],
+  "showcaseFinds": ["Low light", "Safe for cats", "Easy to keep"],
+  "showcaseMore": ["Watering history", "Help"],
   "description": "Navigation tabs at the bottom of the page. One tab is active. A tab may show a count or a dot.",
   "homeLabel": "Home",
   "searchLabel": "Search",
@@ -16,7 +28,7 @@
   "boardApi": "activeName\ncount\nhasDot",
   "installCommand": "npx base-native add tab-bar",
   "manualImport": "import { TabBar } from 'base-native/tab-bar'",
-  "codeSample": "import { TabBar } from 'base-native/tab-bar'\n\nexport function TabBarSample() {\n  return (\n    <TabBar\n      activeName=\"home\"\n      tabs={[\n        { name: 'home', label: 'Home', icon: 'menu', count: null, hasDot: false },\n        { name: 'search', label: 'Search', icon: 'search', count: null, hasDot: false },\n        { name: 'alerts', label: 'Alerts', icon: 'warning', count: 3, hasDot: false },\n        { name: 'more', label: 'More', icon: 'ellipsis', count: null, hasDot: true },\n      ]}\n    />\n  )\n}",
+  "codeSample": "import { TabBar } from 'base-native/tab-bar'\n\nexport function TabBarSample() {\n  return (\n    <TabBar\n      defaultActiveName=\"home\"\n      tabs={[\n        { name: 'home', label: 'Home', icon: 'menu', count: null, hasDot: false },\n        { name: 'search', label: 'Search', icon: 'search', count: null, hasDot: false },\n        { name: 'alerts', label: 'Alerts', icon: 'warning', count: 3, hasDot: false },\n        { name: 'more', label: 'More', icon: 'ellipsis', count: null, hasDot: true },\n      ]}\n    />\n  )\n}",
   "api": [
     {
       "name": "tabs",

@@ -1,6 +1,7 @@
 import copy from '@/copy/brand-icon.json'
 import { ComponentPage } from '@/docs/component-page'
 import { BrandIconPreview } from '@/pages/brand-icon-preview'
+import { BrandIconShowcase } from '@/pages/brand-icon-showcase'
 
 export function BrandIconPage() {
   return (
@@ -13,6 +14,7 @@ export function BrandIconPage() {
         installCommand: copy.installCommand,
         manualImport: copy.manualImport,
       }}
+      showcase={<BrandIconShowcase />}
       title={copy.title}
     >
       <BrandIconPreview />

@@ -125,9 +125,19 @@ function TreeBranchPlate({
       <View style={branchLook}>
         <TreeChevron hasNoChildren={hasNoChildren} isOpen={isOpen} />
         <TreeMark mark={mark} />
-        <Text style={looks.label}>{label}</Text>
+        <Text numberOfLines={1} style={looks.label}>
+          {label}
+        </Text>
       </View>
     )
+  }
+
+  function pickPressLook({ pressed }: { pressed: boolean }) {
+    if (pressed) {
+      return [branchLook, looks.pressedBranch]
+    }
+
+    return branchLook
   }
 
   return (
@@ -137,11 +147,13 @@ function TreeBranchPlate({
       accessibilityState={{ expanded: isOpen }}
       aria-expanded={isOpen}
       onPress={onPress}
-      style={branchLook}
+      style={pickPressLook}
     >
       <TreeChevron hasNoChildren={hasNoChildren} isOpen={isOpen} />
       <TreeMark mark={mark} />
-      <Text style={looks.label}>{label}</Text>
+      <Text numberOfLines={1} style={looks.label}>
+        {label}
+      </Text>
     </Pressable>
   )
 }
@@ -265,7 +277,7 @@ export function TreeView({
 
   return (
     <Entrance preset={entrance} style={[looks.tree, style]}>
-      <View style={[looks.tree, style]}>{faces}</View>
+      {faces}
     </Entrance>
   )
 }
@@ -279,7 +291,11 @@ const looks = StyleSheet.create({
     alignSelf: 'stretch',
     width: '100%',
   },
+  pressedBranch: {
+    backgroundColor: theme.accent,
+  },
   simpleBranch: {
+    borderRadius: theme.radiusMedium,
     flexDirection: 'row',
     alignItems: 'center',
     gap: theme.actionGap,
@@ -287,6 +303,7 @@ const looks = StyleSheet.create({
     paddingHorizontal: platePadding,
   },
   mediumBranch: {
+    borderRadius: theme.radiusMedium,
     flexDirection: 'row',
     alignItems: 'center',
     gap: theme.actionGap,

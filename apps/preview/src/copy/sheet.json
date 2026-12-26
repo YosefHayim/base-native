@@ -1,6 +1,14 @@
 {
   "title": "Sheet",
-  "description": "A panel that slides in from the side. This preview lists three clauses and applies them.",
+  "showcase": {
+    "task": "Order the new menu cards",
+    "due": "Due Friday, 16 April 2027",
+    "trigger": "Change owner",
+    "heading": "Who takes this?",
+    "hint": "The new owner is told right away.",
+    "people": ["Maya Cohen", "Daniel Ortiz", "Priya Shah"]
+  },
+  "description": "A panel that slides in from an edge of the screen. Use it for a short task or a few choices without leaving the page.",
   "trigger": "Open sheet",
   "sheetTitle": "Edit profile",
   "sheetDescription": "Make changes here. Press the close mark when you are done.",
@@ -25,12 +33,12 @@
   "filtersApi": "SheetTrigger\nSheetContent",
   "installCommand": "npx base-native add sheet",
   "manualImport": "import { Sheet } from 'base-native/sheet'",
-  "codeSample": "import { Sheet } from 'base-native/sheet'\n\nexport function SheetSample() {\n  return <Sheet>Label</Sheet>\n}",
+  "codeSample": "import {\n  Sheet,\n  SheetContent,\n  SheetTitle,\n  SheetTrigger,\n} from 'base-native/sheet'\nimport { Text } from 'react-native'\n\nexport function SheetSample() {\n  return (\n    <Sheet>\n      <SheetTrigger>\n        <Text>Change owner</Text>\n      </SheetTrigger>\n      <SheetContent side=\"bottom\">\n        <SheetTitle>Who takes this?</SheetTitle>\n      </SheetContent>\n    </Sheet>\n  )\n}",
   "api": [
     {
       "name": "Sheet open",
       "kind": "boolean",
-      "notes": "Optional."
+      "notes": "Whether it is open. Leave out to let it manage itself."
     },
     {
       "name": "Sheet defaultOpen",
@@ -40,7 +48,7 @@
     {
       "name": "Sheet onOpenChange",
       "kind": "(open: boolean) => void",
-      "notes": "Called when it is used."
+      "notes": "Runs with true or false when it should open or close."
     },
     {
       "name": "Sheet children",
@@ -95,7 +103,7 @@
     {
       "name": "SheetContent size",
       "kind": "default | narrow",
-      "notes": "Default default."
+      "notes": "Uses the size or look named default when left out."
     },
     {
       "name": "SheetContent showCloseButton",

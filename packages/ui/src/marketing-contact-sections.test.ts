@@ -1,8 +1,12 @@
-import { describe, expect, test } from 'vitest'
+import { describe, expect, test, vi } from 'vitest'
 
+import { pressButton } from '../press-button'
 import {
   isContactDraftComplete,
+  isContactEmailUsable,
   type MarketingContactDraft,
+  MarketingContactSection,
+  pickContactProblem,
 } from './marketing-contact-sections'
 
 const REQUIRED_IDS = ['name', 'email']
@@ -90,3 +94,86 @@ function describeIsContactDraftComplete() {
 }
 
 describe('isContactDraftComplete', describeIsContactDraftComplete)
+
+function refusesAnAddressThatCannotBeAnswered() {
+  expect(isContactEmailUsable('priya')).toBe(false)
+  expect(isContactEmailUsable('priya@juniper')).toBe(false)
+  expect(isContactEmailUsable('@juniper.example')).toBe(false)
+  expect(isContactEmailUsable('priya nair@juniper.example')).toBe(false)
+}
+
+function acceptsAnAddressThatCanBeAnswered() {
+  expect(isContactEmailUsable(' priya@juniper.example ')).toBe(true)
+}
+
+function describeIsContactEmailUsable() {
+  test(
+    'refuses an address that cannot be answered',
+    refusesAnAddressThatCannotBeAnswered,
+  )
+  test(
+    'accepts an address that can be answered',
+    acceptsAnAddressThatCanBeAnswered,
+  )
+}
+
+describe('isContactEmailUsable', describeIsContactEmailUsable)
+
+function tellsWhyWhenTheCopyHasNoSentence() {
+  const sentence = pickContactProblem(undefined)
+
+  expect(sentence).toBe('Fill in every field with a working email.')
+}
+
+function keepsTheSentenceFromTheCopy() {
+  expect(pickContactProblem('Please check your email.')).toBe(
+    'Please check your email.',
+  )
+}
+
+function describeRefusedContactForm() {
+  test(
+    'tells the person why when the copy has no sentence',
+    tellsWhyWhenTheCopyHasNoSentence,
+  )
+  test('keeps the sentence from the copy', keepsTheSentenceFromTheCopy)
+}
+
+function tellsTheAppWhichLinkWasPressed() {
+  const onLinkPress = vi.fn()
+  const copy = {
+    eyebrow: 'Hello',
+    title: 'Write to us',
+    supporting: 'We answer.',
+    submitLabel: 'Send',
+    linkAction: 'Go',
+    confirmation: 'Sent.',
+    messageLabel: 'Message',
+    messagePlaceholder: 'Say hello',
+    imageLabel: 'Studio',
+    mapLabel: 'Office',
+    mapCaption: 'Lisbon',
+    linksTitle: 'Direct lines',
+    officeTitle: 'Office',
+    officeDetail: 'Lisbon',
+    hoursTitle: 'Hours',
+    hoursDetail: '9 to 5',
+    fields: [],
+    links: [{ id: 'sales', label: 'Sales', detail: 'New business' }],
+    items: [],
+    tabs: [],
+  }
+  const section = MarketingContactSection({
+    copy,
+    layout: 'simpleLinks',
+    onLinkPress,
+  })
+
+  pressButton(section, 'Go')
+
+  expect(onLinkPress).toHaveBeenCalledWith('sales')
+}
+
+test('tells the app which link was pressed', tellsTheAppWhichLinkWasPressed)
+
+describe('a refused contact form', describeRefusedContactForm)

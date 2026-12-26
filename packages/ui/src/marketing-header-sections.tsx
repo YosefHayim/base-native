@@ -5,6 +5,7 @@ import {
   StyleSheet,
   Text,
   type TextStyle,
+  useWindowDimensions,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -45,9 +46,11 @@ export interface MarketingHeaderEmail {
   confirmation: string
   label: string
   placeholder: string
+  startOverLabel?: string
 }
 
 export interface MarketingHeaderSectionProps {
+  style?: StyleProp<ViewStyle>
   alignment: MarketingHeaderAlignment
   content: MarketingHeaderContent
   tone: MarketingHeaderTone
@@ -69,6 +72,7 @@ export interface MarketingHeaderContentParts {
 }
 
 interface ChipProps {
+  isTall?: boolean
   isPrimary: boolean
   label: string
   tone: MarketingHeaderTone
@@ -86,6 +90,7 @@ interface HeaderEmailDraft {
   typedAddress: string
   onSubmit: () => void
   onType: (nextAddress: string) => void
+  onStartOver: () => void
 }
 
 interface HeaderContentAreaProps {
@@ -99,7 +104,13 @@ interface HeaderContentAreaProps {
   variant: MarketingHeaderContent
 }
 
-function HeaderChip({ isPrimary, label, onPress = null, tone }: ChipProps) {
+function HeaderChip({
+  isPrimary,
+  isTall = false,
+  label,
+  onPress = null,
+  tone,
+}: ChipProps) {
   const faceLook = pickChipFaceLook(isPrimary, tone)
   const labelLook = pickChipLabelLook(isPrimary, tone)
   const isPressMissing = onPress == null
@@ -118,7 +129,7 @@ function HeaderChip({ isPrimary, label, onPress = null, tone }: ChipProps) {
       accessibilityState={{ disabled: isPressMissing }}
       disabled={isPressMissing}
       onPress={handlePress}
-      style={[looks.chip, faceLook]}
+      style={[looks.chip, faceLook, isTall && looks.chipTall]}
     >
       <Text style={[looks.chipLabel, labelLook]}>{label}</Text>
     </Pressable>
@@ -206,7 +217,7 @@ function HeaderContentArea({
     }
 
     return (
-      <View style={looks.field}>
+      <View style={[looks.field, tone == 'brand' && looks.brandFieldPlate]}>
         <TextField
           entrance="none"
           label={search.label}
@@ -225,16 +236,32 @@ function HeaderContentArea({
   }
 
   if (emailDraft.isSent) {
+    let startOverChip = null
+
+    if (email.startOverLabel != null) {
+      startOverChip = (
+        <HeaderChip
+          isPrimary={false}
+          label={email.startOverLabel}
+          onPress={emailDraft.onStartOver}
+          tone={tone}
+        />
+      )
+    }
+
     return (
-      <Text style={[looks.confirmation, pickWordmarkLook(tone)]}>
-        {email.confirmation}
-      </Text>
+      <View style={looks.sent}>
+        <Text style={[looks.confirmation, pickWordmarkLook(tone)]}>
+          {email.confirmation}
+        </Text>
+        {startOverChip}
+      </View>
     )
   }
 
   return (
     <View style={looks.emailLine}>
-      <View style={looks.field}>
+      <View style={[looks.field, tone == 'brand' && looks.brandFieldPlate]}>
         <TextField
           entrance="none"
           fieldKind="email"
@@ -247,6 +274,7 @@ function HeaderContentArea({
 
       <HeaderChip
         isPrimary
+        isTall
         label={email.actionLabel}
         tone={tone}
         onPress={emailDraft.onSubmit}
@@ -264,6 +292,7 @@ export function MarketingHeaderSection({
   entrance = 'rise',
   links,
   search = null,
+  style,
   tabs = [],
   tone,
   wordmark,
@@ -308,7 +337,15 @@ export function MarketingHeaderSection({
     typedAddress,
     onSubmit: handleSubmitEmail,
     onType: handleTypeAddress,
+    onStartOver: startOver,
   }
+
+  function startOver() {
+    setTypedAddress('')
+    setIsEmailSent(false)
+  }
+
+  const viewport = useWindowDimensions()
 
   function showLink(link: MarketingHeaderLink) {
     return (
@@ -321,9 +358,11 @@ export function MarketingHeaderSection({
     )
   }
 
+  const isNarrow = viewport.width < phoneWidthLimit
+
   return (
     <Entrance preset={entrance} style={looks.fill}>
-      <View style={[looks.band, pickBandLook(tone)]}>
+      <View style={[looks.band, pickBandLook(tone), style]}>
         <View style={[looks.bar, pickAlignmentLook(alignment)]}>
           <View style={looks.brandCluster}>
             <View style={[looks.symbol, pickSymbolLook(tone)]} />
@@ -332,7 +371,13 @@ export function MarketingHeaderSection({
             </Text>
           </View>
 
-          <View style={[looks.links, pickLinksLook(alignment)]}>
+          <View
+            style={[
+              looks.links,
+              pickLinksLook(alignment),
+              isNarrow && looks.linksNarrow,
+            ]}
+          >
             {links.map(showLink)}
           </View>
 
@@ -352,6 +397,7 @@ export function MarketingHeaderSection({
   )
 }
 
+const phoneWidthLimit = 700
 const bandBorderWidth = 1
 const chipBorderWidth = 1
 const fieldWidth = 220
@@ -424,6 +470,10 @@ const looks = StyleSheet.create({
     flexWrap: 'wrap',
     alignItems: 'center',
     gap: theme.captionGap,
+  },
+  linksNarrow: {
+    width: '100%',
+    marginStart: -theme.buttonPaddingExtraSmall,
   },
   linksSpread: {
     flexGrow: 1,
@@ -527,10 +577,30 @@ const looks = StyleSheet.create({
     width: fieldWidth,
   },
   emailLine: {
+    flexShrink: 1,
+    maxWidth: '100%',
     flexDirection: 'row',
     flexWrap: 'wrap',
     alignItems: 'flex-end',
     gap: theme.actionGap,
+  },
+  // The field draws its label in the page ink, so on brand it needs page paper.
+  brandFieldPlate: {
+    padding: theme.actionGap,
+    borderRadius: theme.radiusMedium,
+    backgroundColor: theme.background,
+  },
+  chipTall: {
+    height: theme.controlHeight,
+  },
+  sent: {
+    flexShrink: 1,
+    maxWidth: '100%',
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    alignItems: 'center',
+    gap: theme.actionGap,
+    minHeight: 60,
   },
   confirmation: {
     fontSize: theme.labelSize,

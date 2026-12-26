@@ -1,4 +1,5 @@
 import { StyleSheet, Text, View } from 'react-native'
+import Svg, { Path, Rect } from 'react-native-svg'
 
 import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
@@ -21,62 +22,151 @@ export function CreditCard({
   entrance = 'rise',
 }: CreditCardProps) {
   const defaultCardWidth = 280
-  const cardHeightRatio = 190 / 316
+  // The ISO ID-1 size of a bank card, height over width.
+  const cardHeightRatio = 53.98 / 85.6
   const drawnWidth = width ?? defaultCardWidth
   const drawnHeight = drawnWidth * cardHeightRatio
-  const cardStyle = [looks.card, { width: drawnWidth, height: drawnHeight }]
+  const cardSize = { width: drawnWidth, height: drawnHeight }
+  const cardStyle = [looks.card, cardSize]
 
   return (
-    <Entrance preset={entrance} style={cardStyle}>
+    <Entrance preset={entrance} style={cardSize}>
       <View style={cardStyle}>
-        <Text style={looks.company}>{company}</Text>
-        <View style={looks.chip} />
+        <View style={looks.largeGlow} />
+        <View style={looks.smallGlow} />
+
+        <View style={looks.header}>
+          <Text numberOfLines={1} style={looks.company}>
+            {company}
+          </Text>
+          <ContactlessMark />
+        </View>
+
+        <CardChip />
+
         <View style={looks.footer}>
-          <Text style={looks.digits}>{lastDigits}</Text>
-          <Text style={looks.holder}>{holder}</Text>
-          <Text style={looks.expiry}>{expiry}</Text>
+          <Text numberOfLines={1} style={looks.digits}>
+            {lastDigits}
+          </Text>
+
+          <View style={looks.ownerRow}>
+            <Text numberOfLines={1} style={looks.holder}>
+              {holder}
+            </Text>
+            <Text style={looks.expiry}>{expiry}</Text>
+          </View>
         </View>
       </View>
     </Entrance>
   )
 }
 
-const chipWidth = 36
-const chipHeight = 26
-const digitSpacing = 2
+function ContactlessMark() {
+  return (
+    <Svg height={18} viewBox="0 0 16 18" width={16}>
+      <Path
+        d="M2 6 Q4.5 9 2 12 M6 3.5 Q10.5 9 6 14.5 M10 1 Q16.5 9 10 17"
+        fill="none"
+        stroke={theme.primaryForeground}
+        strokeLinecap="round"
+        strokeWidth={1.5}
+      />
+    </Svg>
+  )
+}
+
+function CardChip() {
+  return (
+    <Svg height={28} viewBox="0 0 38 28" width={38}>
+      <Rect fill={theme.switchTrack} height={28} rx={6} width={38} />
+      <Path
+        d="M0 9.5 H12 M0 18.5 H12 M26 9.5 H38 M26 18.5 H38 M12 0 V28 M26 0 V28 M12 14 H26"
+        fill="none"
+        stroke={theme.mutedForeground}
+        strokeWidth={1}
+      />
+    </Svg>
+  )
+}
+
+const CARD_CORNER = 16
+const SOFT_INK_OPACITY = 0.72
+const GLOW_OPACITY = 0.07
+const LARGE_GLOW_SIZE = 240
+const SMALL_GLOW_SIZE = 160
 
 const looks = StyleSheet.create({
   card: {
-    backgroundColor: theme.foreground,
-    borderRadius: theme.radiusLarge,
+    overflow: 'hidden',
     justifyContent: 'space-between',
-    padding: theme.dialogPadding,
+    padding: 20,
+    maxWidth: '100%',
+    borderWidth: 1,
+    borderColor: theme.border,
+    borderRadius: CARD_CORNER,
+    backgroundColor: theme.foreground,
+  },
+  largeGlow: {
+    position: 'absolute',
+    top: -130,
+    end: -60,
+    width: LARGE_GLOW_SIZE,
+    height: LARGE_GLOW_SIZE,
+    borderRadius: LARGE_GLOW_SIZE / 2,
+    backgroundColor: theme.primaryForeground,
+    opacity: GLOW_OPACITY,
+  },
+  smallGlow: {
+    position: 'absolute',
+    bottom: -110,
+    end: 30,
+    width: SMALL_GLOW_SIZE,
+    height: SMALL_GLOW_SIZE,
+    borderRadius: SMALL_GLOW_SIZE / 2,
+    backgroundColor: theme.primaryForeground,
+    opacity: GLOW_OPACITY,
+  },
+  header: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: theme.actionGap,
   },
   company: {
+    flexShrink: 1,
     color: theme.primaryForeground,
-    fontSize: theme.titleSize,
+    fontSize: theme.bodySize,
     fontWeight: '600',
-  },
-  chip: {
-    width: chipWidth,
-    height: chipHeight,
-    borderRadius: theme.captionGap,
-    backgroundColor: theme.secondary,
+    letterSpacing: -0.2,
   },
   footer: {
-    gap: theme.captionGap,
+    gap: 10,
   },
   digits: {
     color: theme.primaryForeground,
-    fontSize: theme.bodySize,
-    letterSpacing: digitSpacing,
+    fontSize: 17,
+    fontVariant: ['tabular-nums'],
+    letterSpacing: 1.5,
+  },
+  ownerRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: theme.dialogGap,
   },
   holder: {
+    flexShrink: 1,
     color: theme.primaryForeground,
-    fontSize: theme.labelSize,
+    fontSize: 12,
+    letterSpacing: 1,
+    opacity: SOFT_INK_OPACITY,
+    textTransform: 'uppercase',
   },
   expiry: {
     color: theme.primaryForeground,
-    fontSize: theme.labelSize,
+    fontSize: 12,
+    fontVariant: ['tabular-nums'],
+    letterSpacing: 1,
+    opacity: SOFT_INK_OPACITY,
   },
 })

@@ -1,6 +1,7 @@
 import copy from '@/copy/qr-code.json'
 import { ComponentPage } from '@/docs/component-page'
 import { QrCodePreview } from '@/pages/qr-code-preview'
+import { QrCodeShowcase } from '@/pages/qr-code-showcase'
 
 export function QrCodePage() {
   return (
@@ -13,6 +14,7 @@ export function QrCodePage() {
         installCommand: copy.installCommand,
         manualImport: copy.manualImport,
       }}
+      showcase={<QrCodeShowcase />}
       title={copy.title}
     >
       <QrCodePreview />

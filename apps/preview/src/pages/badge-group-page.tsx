@@ -1,6 +1,7 @@
 import copy from '@/copy/badge-group.json'
 import { ComponentPage } from '@/docs/component-page'
 import { BadgeGroupPreview } from '@/pages/badge-group-preview'
+import { BadgeGroupShowcase } from '@/pages/badge-group-showcase'
 
 export function BadgeGroupPage() {
   return (
@@ -13,6 +14,7 @@ export function BadgeGroupPage() {
         installCommand: copy.installCommand,
         manualImport: copy.manualImport,
       }}
+      showcase={<BadgeGroupShowcase />}
       title={copy.title}
     >
       <BadgeGroupPreview />

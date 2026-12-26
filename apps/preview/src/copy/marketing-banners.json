@@ -1,5 +1,17 @@
 {
   "title": "Marketing banners",
+  "showcase": {
+    "banner": {
+      "startOverLabel": "Start over",
+      "eyebrow": "New in Northstar",
+      "title": "Timelines arrive on 12 January",
+      "supporting": "Leave your email and we'll tell you the day they open.",
+      "fieldLabel": "Work email",
+      "placeholder": "maya@studio.co",
+      "submitLabel": "Tell me",
+      "confirmation": "Done. We'll write on 12 January."
+    }
+  },
   "description": "A promotion strip in a standard or full-width shell and a default or brand theme, with a text field, one action, two actions, a slim line, or a countdown.",
   "eyebrow": "Early access",
   "headline": "Make room for what comes next",
@@ -44,17 +56,17 @@
   "caseSeparator": " / ",
   "installCommand": "npx base-native add marketing-banners",
   "manualImport": "import { MarketingBanner } from 'base-native/marketing-banners'",
-  "codeSample": "import { MarketingBanner } from 'base-native/marketing-banners'\n\nexport function MarketingBannerSample() {\n  return (\n    <MarketingBanner\n      content=\"dualAction\"\n      eyebrow=\"Label\"\n      primaryLabel=\"Label\"\n      secondaryLabel=\"Label\"\n      supporting=\"Label\"\n      theme=\"default\"\n      title=\"Label\"\n      width=\"standard\"\n    />\n  )\n}",
+  "codeSample": "import { MarketingBanner } from 'base-native/marketing-banners'\n\nexport function MarketingBannerSample() {\n  return (\n    <MarketingBanner\n      content=\"dualAction\"\n      eyebrow=\"New in Northstar\"\n      primaryLabel=\"Try timelines\"\n      secondaryLabel=\"Read more\"\n      supporting=\"See launches and leave on one line.\"\n      theme=\"default\"\n      title=\"Timelines arrive on 12 January\"\n      width=\"standard\"\n    />\n  )\n}",
   "api": [
     {
       "name": "width",
       "kind": "standard | fullWidth",
-      "notes": "Required."
+      "notes": "Keeps the banner narrow and centered, or edge to edge. Required."
     },
     {
       "name": "theme",
       "kind": "default | brand",
-      "notes": "Required."
+      "notes": "Uses plain card colors or your main brand color. Required."
     },
     {
       "name": "content",
@@ -64,17 +76,17 @@
     {
       "name": "title",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Heading of the banner. Required."
     },
     {
       "name": "supporting",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Text under the heading. Required."
     },
     {
       "name": "eyebrow",
       "kind": "string",
-      "notes": "Optional."
+      "notes": "Short line above the heading."
     },
     {
       "name": "entrance",
@@ -100,6 +112,16 @@
       "name": "confirmation",
       "kind": "string",
       "notes": "Required for textField. Shown after a non-empty submit."
+    },
+    {
+      "name": "startOverLabel",
+      "kind": "string",
+      "notes": "Optional, textField. Adds a button that brings the form back."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Optional. Extra layout on the root."
     },
     {
       "name": "primaryLabel",

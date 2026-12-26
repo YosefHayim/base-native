@@ -1,5 +1,18 @@
 {
   "title": "Avatar",
+  "showcaseTitle": "Spring menu",
+  "showcasePictureAddress": "https://interactive-examples.mdn.mozilla.net/media/cc0-images/grapefruit-slice-332-332.jpg",
+  "showcasePictureLabel": "Grapefruit slice",
+  "showcasePictureLetters": "SM",
+  "showcaseCountLine": "reviewing",
+  "showcaseAdd": "Add",
+  "showcaseRemove": "Remove",
+  "showcasePeople": [
+    { "name": "Maya Levin", "initials": "ML", "role": "Head chef" },
+    { "name": "Omar Haddad", "initials": "OH", "role": "Manager" },
+    { "name": "Elena Rossi", "initials": "ER", "role": "Pastry" },
+    { "name": "Jonas Berg", "initials": "JB", "role": "Bar" }
+  ],
   "description": "A round picture, initials when that picture fails, a badge on the corner, and an overlapping group with a count.",
   "brokenImageAddress": "data:image/png;base64,aaaa",
   "brokenImageLabel": "Person whose picture failed",
@@ -15,7 +28,7 @@
   "badgeApi": "AvatarBadge",
   "installCommand": "npx base-native add avatar",
   "manualImport": "import { Avatar } from 'base-native/avatar'",
-  "codeSample": "import { Avatar } from 'base-native/avatar'\n\nexport function AvatarSample() {\n  return <Avatar>Label</Avatar>\n}",
+  "codeSample": "import { Avatar, AvatarFallback } from 'base-native/avatar'\n\nexport function AvatarSample() {\n  return (\n    <Avatar>\n      <AvatarFallback>ML</AvatarFallback>\n    </Avatar>\n  )\n}",
   "api": [
     {
       "name": "Avatar children",
@@ -30,7 +43,7 @@
     {
       "name": "Avatar size",
       "kind": "default | sm | lg",
-      "notes": "Default default."
+      "notes": "Uses the size or look named default when left out."
     },
     {
       "name": "Avatar entrance",
@@ -40,12 +53,12 @@
     {
       "name": "AvatarImage src",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Web address of the picture. Required."
     },
     {
       "name": "AvatarImage alt",
       "kind": "string",
-      "notes": "Optional."
+      "notes": "Words a screen reader says for the picture."
     },
     {
       "name": "AvatarImage style",
