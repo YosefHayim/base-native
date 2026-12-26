@@ -1,0 +1,158 @@
+{
+  "title": "Expanding card",
+  "description": "A card that grows from its own place into a full page, and goes back into it.",
+  "showcaseTitle": "Walks in Madeira",
+  "showcaseLine": "Three for the week of 12 April",
+  "close": "Close",
+  "plan": "Plan for Saturday",
+  "removePlan": "Remove from Saturday",
+  "planned": "On Sat 17 April",
+  "walks": {
+    "waterfall": {
+      "title": "Caldeirão Verde",
+      "description": "13 km by the water",
+      "lead": "A level path beside a water channel from the 18th century, cut into a cliff of ferns and laurel. It ends at a green pool under a waterfall of a hundred metres.",
+      "facts": [
+        { "label": "There and back", "amount": "13 km" },
+        { "label": "Walking", "amount": "5 h 30" },
+        { "label": "Highest point", "amount": "980 m" }
+      ],
+      "parts": [
+        {
+          "title": "Bring a light",
+          "words": "Four tunnels on the way are low, wet and completely dark. A head torch keeps both hands free."
+        },
+        {
+          "title": "Getting there",
+          "words": "Start at the Queimadas forest house above Santana. The car park is full by nine, so take the 7:40 from Funchal."
+        }
+      ]
+    },
+    "peaks": {
+      "title": "Pico Ruivo",
+      "description": "7 km on a ridge",
+      "lead": "From Pico do Areeiro to the highest point of the island, over stairs cut into the ridge. Start in the dark and the sun comes up through the clouds below you.",
+      "facts": [
+        { "label": "One way", "amount": "7 km" },
+        { "label": "Walking", "amount": "3 h 30" },
+        { "label": "Highest point", "amount": "1,862 m" }
+      ],
+      "parts": [
+        {
+          "title": "Before sunrise",
+          "words": "The sun is up at 7:09 that week. Be on the ridge half an hour earlier, with a warm layer for the wind."
+        },
+        {
+          "title": "The way back",
+          "words": "Go down to Achada do Teixeira, where a taxi from Santana waits, or keep three more hours for the same path."
+        }
+      ]
+    },
+    "headland": {
+      "title": "São Lourenço",
+      "description": "8 km by the sea",
+      "lead": "The dry eastern tip of the island: red and yellow rock, no trees, and the ocean on both sides of the path the whole way.",
+      "facts": [
+        { "label": "There and back", "amount": "8 km" },
+        { "label": "Walking", "amount": "2 h 30" },
+        { "label": "Highest point", "amount": "160 m" }
+      ],
+      "parts": [
+        {
+          "title": "No shade",
+          "words": "Carry two litres of water each. The small house near the end sells coffee, but not every day."
+        },
+        {
+          "title": "A swim at the end",
+          "words": "Steps lead down to a landing place below the house. The water is calm on the south side."
+        }
+      ]
+    }
+  },
+  "layoutTitle": "Layout",
+  "layoutNote": "The picture and the words travel from wherever they stand on the card.",
+  "columnName": "Picture on top",
+  "columnApi": "ratio={1.8}",
+  "rowName": "Picture beside the words",
+  "rowApi": "layout=\"row\"",
+  "controlTitle": "Who opens it",
+  "controlNote": "A press on the card, or your app with open.",
+  "appName": "Opened by its own button",
+  "appApi": "open={isOpen}\nonOpenChange={setIsOpen}",
+  "appButton": "Surprise me",
+  "playgroundTitle": "Pink grapefruit",
+  "playgroundDescription": "In season until May",
+  "playgroundWords": "Sweeter than the yellow one, with a thin skin. Keeps for two weeks in a cool place.",
+  "playgroundPhotoLabel": "A slice of pink grapefruit",
+  "playgroundPhotoAddress": "https://interactive-examples.mdn.mozilla.net/media/cc0-images/grapefruit-slice-332-332.jpg",
+  "installCommand": "npx base-native add expanding-card",
+  "manualImport": "import { ExpandingCard } from 'base-native/expanding-card'",
+  "codeSample": "import { ExpandingCard } from 'base-native/expanding-card'\nimport { Image, StyleSheet, Text } from 'react-native'\n\nexport function WalkCard() {\n  return (\n    <ExpandingCard\n      description=\"7 km above the clouds\"\n      picture={\n        <Image\n          accessibilityLabel=\"A ridge above the clouds at sunrise\"\n          source={{ uri: 'https://example.com/pico-ruivo.jpg' }}\n          style={looks.picture}\n        />\n      }\n      title=\"Pico Ruivo\"\n    >\n      <Text>From Pico do Areeiro to the highest point of the island.</Text>\n    </ExpandingCard>\n  )\n}\n\nconst looks = StyleSheet.create({\n  picture: {\n    width: '100%',\n    height: '100%',\n  },\n})",
+  "api": [
+    {
+      "name": "title",
+      "kind": "string",
+      "notes": "The title on the card. It grows and travels to the page. Required."
+    },
+    {
+      "name": "description",
+      "kind": "string",
+      "notes": "One short line under the title. It travels too."
+    },
+    {
+      "name": "picture",
+      "kind": "ReactNode",
+      "notes": "Fills the picture's frame, which changes its shape on the way. Give an image a width and height of 100%. Required."
+    },
+    {
+      "name": "children",
+      "kind": "ReactNode",
+      "notes": "The rest of the page. It arrives after the picture and is not on the screen while the card is closed. Required."
+    },
+    {
+      "name": "open",
+      "kind": "boolean",
+      "notes": "Whether the page is open, when your app decides."
+    },
+    {
+      "name": "defaultOpen",
+      "kind": "boolean",
+      "notes": "Whether the page is open at the start, when the card decides. Off by default."
+    },
+    {
+      "name": "onOpenChange",
+      "kind": "(nextOpen: boolean) => void",
+      "notes": "Runs when a person opens or closes the page: a press, a pull down, Escape or the back button."
+    },
+    {
+      "name": "layout",
+      "kind": "column | row",
+      "notes": "The picture above the words or beside them. Default column."
+    },
+    {
+      "name": "ratio",
+      "kind": "number",
+      "notes": "Width of the picture on the card divided by its height, for the column layout. Default 1.5."
+    },
+    {
+      "name": "closeLabel",
+      "kind": "string",
+      "notes": "What a screen reader says for the close button. Default Close."
+    },
+    {
+      "name": "topInset",
+      "kind": "number",
+      "notes": "Room for the phone's status bar above the close button. Default 0."
+    },
+    {
+      "name": "bottomInset",
+      "kind": "number",
+      "notes": "Room for the phone's home bar under the last words. Default 0."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a width."
+    }
+  ]
+}

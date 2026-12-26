@@ -77,6 +77,7 @@ export function writeUsageCode(fileName: StayFileName, stay: Stay): string {
     case 'calendar.tsx':
       return [
         '<Calendar',
+        '  captionLayout="dropdown"',
         '  mode="range"',
         '  value={{',
         `    from: ${writeDay(stay.dates.from)},`,

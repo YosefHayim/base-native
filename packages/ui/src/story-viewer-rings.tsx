@@ -1,0 +1,239 @@
+import {
+  Pressable,
+  type PressableStateCallbackType,
+  ScrollView,
+  type StyleProp,
+  StyleSheet,
+  Text,
+  View,
+  type ViewStyle,
+} from 'react-native'
+import Svg, { Circle } from 'react-native-svg'
+
+import { StoryAvatar } from './story-viewer-face'
+import {
+  isStorySeen,
+  listStoriesWithSlides,
+  type Story,
+} from './story-viewer-rules'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks, useTheme } from './theme-provider'
+
+export type StoryRingsSize = 'sm' | 'md' | 'lg'
+
+interface StoryRingsProps {
+  stories: readonly Story[]
+  seen?: readonly string[]
+  onPress: (storyId: string) => void
+  size?: StoryRingsSize
+  newLabel?: string
+  seenLabel?: string
+  style?: StyleProp<ViewStyle>
+}
+
+interface RingProps {
+  story: Story
+  seen: readonly string[]
+  side: number
+}
+
+export function StoryRings({
+  stories,
+  seen = NOTHING_SEEN,
+  onPress,
+  size = 'md',
+  newLabel = 'New',
+  seenLabel = 'Seen',
+  style,
+}: StoryRingsProps) {
+  const looks = useLooks(describeLooks)
+  const storiesWithSlides = listStoriesWithSlides(stories)
+  const side = RING_SIDES[size]
+
+  return (
+    <ScrollView
+      contentContainerStyle={looks.rings}
+      horizontal
+      showsHorizontalScrollIndicator={false}
+      style={[looks.ringRow, style]}
+    >
+      {storiesWithSlides.map(function showRing(story) {
+        const isSeen = isStorySeen(story, seen)
+
+        function openStory() {
+          onPress(story.id)
+        }
+
+        function pickStateLabel() {
+          if (isSeen) {
+            return seenLabel
+          }
+
+          return newLabel
+        }
+
+        return (
+          <Pressable
+            accessibilityLabel={`${story.name}, ${pickStateLabel()}`}
+            accessibilityRole="button"
+            key={story.id}
+            onPress={openStory}
+            style={pickRingLook}
+          >
+            <Ring seen={seen} side={side} story={story} />
+            <Text
+              numberOfLines={1}
+              style={[
+                looks.name,
+                { maxWidth: side + 12 },
+                isSeen && looks.seenName,
+              ]}
+            >
+              {story.name}
+            </Text>
+          </Pressable>
+        )
+      })}
+    </ScrollView>
+  )
+}
+
+// One part for each slide. A new one is thick and in the brand color, a seen
+// one is only a thin line, so it can be told apart without color.
+function Ring({ story, seen, side }: RingProps) {
+  const looks = useLooks(describeLooks)
+  const theme = useTheme()
+  const middle = side / 2
+  const radius = middle - NEW_LINE / 2
+  const wholeLength = Math.PI * radius * 2
+  const partLength = wholeLength / story.slides.length
+  const gap = pickGap(story.slides.length)
+  const pictureSide = side - RING_DISTANCE * 2
+
+  return (
+    <View style={{ width: side, height: side }}>
+      <Svg fill="none" height={side} width={side}>
+        {story.slides.map(function drawPart(slide, slidePlace) {
+          const isSeen = seen.includes(slide.id)
+
+          return (
+            <Circle
+              cx={middle}
+              cy={middle}
+              key={slide.id}
+              r={radius}
+              stroke={pickInk(isSeen, theme)}
+              strokeDasharray={[
+                partLength - gap,
+                wholeLength - partLength + gap,
+              ]}
+              strokeDashoffset={-(slidePlace * partLength + gap / 2)}
+              strokeLinecap="round"
+              strokeWidth={pickLine(isSeen)}
+              transform={`rotate(-90 ${middle} ${middle})`}
+            />
+          )
+        })}
+      </Svg>
+
+      <View
+        style={[
+          looks.picture,
+          {
+            width: pictureSide,
+            height: pictureSide,
+            borderRadius: pictureSide / 2,
+          },
+          isStorySeen(story, seen) && looks.seenPicture,
+        ]}
+      >
+        <StoryAvatar story={story} />
+      </View>
+    </View>
+  )
+}
+
+function pickRingLook({ pressed }: PressableStateCallbackType) {
+  return [ringPress.ring, pressed && ringPress.pressed]
+}
+
+function pickGap(slideCount: number) {
+  if (slideCount == 1) {
+    return 0
+  }
+
+  return NEW_LINE + 4
+}
+
+function pickInk(isSeen: boolean, theme: Theme) {
+  if (isSeen) {
+    return theme.ring
+  }
+
+  return theme.primary
+}
+
+function pickLine(isSeen: boolean) {
+  if (isSeen) {
+    return 1
+  }
+
+  return NEW_LINE
+}
+
+const NOTHING_SEEN: readonly string[] = []
+const RING_SIDES = { sm: 56, md: 72, lg: 88 }
+const RING_DISTANCE = 6
+const NEW_LINE = 3
+
+// A row that scrolls cuts off the focus outline of a ring at its edge.
+const FOCUS_ROOM = 6
+
+const ringPress = StyleSheet.create({
+  ring: {
+    alignItems: 'center',
+    gap: 8,
+  },
+  pressed: {
+    opacity: 0.7,
+  },
+})
+
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    ringRow: {
+      flexGrow: 0,
+      alignSelf: 'stretch',
+      margin: -FOCUS_ROOM,
+    },
+    rings: {
+      gap: 16,
+      padding: FOCUS_ROOM,
+    },
+    picture: {
+      position: 'absolute',
+      top: RING_DISTANCE,
+      start: RING_DISTANCE,
+      overflow: 'hidden',
+      backgroundColor: theme.secondary,
+    },
+    // The face steps back into the page and keeps its own colors.
+    seenPicture: {
+      opacity: 0.55,
+    },
+    name: {
+      color: theme.foreground,
+      fontSize: 13,
+      fontWeight: '500',
+      textAlign: 'center',
+    },
+    seenName: {
+      color: theme.mutedForeground,
+      fontWeight: '400',
+    },
+  })
+
+  return looks
+}
+
+prepareLooks(describeLooks)

@@ -1,0 +1,194 @@
+{
+  "title": "Reorder list",
+  "description": "Hold a row and carry it to its new place. The others make room as it passes.",
+  "showcaseTitle": "Saturday bread round",
+  "showcaseListLabel": "Stops of the bread round",
+  "showcaseStart": "06:30",
+  "showcaseStops": [
+    {
+      "id": "load",
+      "label": "Load the van",
+      "driveMinutes": 0,
+      "stayMinutes": 20,
+      "dueAt": "",
+      "disabled": true
+    },
+    {
+      "id": "harbour",
+      "label": "Harbour Hotel",
+      "driveMinutes": 15,
+      "stayMinutes": 10,
+      "dueAt": "08:30",
+      "disabled": false
+    },
+    {
+      "id": "aurora",
+      "label": "Café Aurora",
+      "driveMinutes": 10,
+      "stayMinutes": 5,
+      "dueAt": "07:30",
+      "disabled": false
+    },
+    {
+      "id": "linden",
+      "label": "Linden School",
+      "driveMinutes": 15,
+      "stayMinutes": 10,
+      "dueAt": "07:40",
+      "disabled": false
+    },
+    {
+      "id": "deli",
+      "label": "Corner Deli",
+      "driveMinutes": 10,
+      "stayMinutes": 5,
+      "dueAt": "08:15",
+      "disabled": false
+    }
+  ],
+  "showcaseLoadNote": "Always first",
+  "showcaseDue": "Due by",
+  "showcaseLate": "Late, due by",
+  "showcaseOnTime": "Every stop is on time",
+  "showcaseOneLate": "1 stop would be late",
+  "showcaseManyLate": "stops would be late",
+  "showcaseAgain": "First plan",
+  "layoutTitle": "Layout",
+  "layoutNote": "A handle for rows that hold buttons, or the whole row to hold.",
+  "handleName": "Handle",
+  "handleApi": "layout=\"handle\"",
+  "handleLabel": "Sections of the home screen",
+  "handleItems": [
+    { "id": "balance", "label": "Balance", "description": "All accounts" },
+    { "id": "cards", "label": "Cards", "description": "2 cards" },
+    { "id": "goals", "label": "Savings goals", "description": "Lisbon, 62%" }
+  ],
+  "rowName": "Whole row",
+  "rowApi": "layout=\"row\"",
+  "rowLabel": "What matters most in a flat",
+  "rowItems": [
+    { "id": "light", "label": "Morning light" },
+    { "id": "quiet", "label": "A quiet street" },
+    { "id": "tram", "label": "Near the tram" },
+    { "id": "balcony", "label": "A balcony" }
+  ],
+  "lengthTitle": "Longer lists",
+  "lengthNote": "Rows can be of any height, and a long list scrolls while you carry.",
+  "scrollName": "Scrolls near its edges",
+  "scrollApi": "maxHeight={264}\nrenderItem={drawSong}",
+  "scrollLabel": "Songs for the drive",
+  "songs": [
+    { "id": "slow", "label": "Slow Harbour", "length": "3:42" },
+    { "id": "paper", "label": "Paper Lanterns", "length": "4:05" },
+    { "id": "north", "label": "North of Here", "length": "2:58" },
+    { "id": "copper", "label": "Copper Rain", "length": "3:31" },
+    { "id": "late", "label": "Late Bus Home", "length": "5:12" },
+    { "id": "salt", "label": "Salt on the Window", "length": "3:20" },
+    { "id": "maria", "label": "Maria, Dancing", "length": "4:47" },
+    { "id": "field", "label": "Field Notes", "length": "2:36" },
+    { "id": "last", "label": "Last Light", "length": "6:03" }
+  ],
+  "heightsName": "Different heights, one fixed",
+  "heightsApi": "{ id: 'oven', disabled: true }",
+  "heightsLabel": "Steps for shakshuka",
+  "heightsItems": [
+    {
+      "id": "oven",
+      "label": "Heat the pan",
+      "description": "Always the first step",
+      "disabled": true
+    },
+    {
+      "id": "onion",
+      "label": "Soften the onion",
+      "description": "Low heat, a pinch of salt, and time. It should be sweet and glassy, never brown."
+    },
+    { "id": "spice", "label": "Add cumin and paprika" },
+    {
+      "id": "tomato",
+      "label": "Pour in the tomatoes",
+      "description": "Let them thicken for 12 minutes."
+    }
+  ],
+  "sampleLabels": ["Café Aurora", "Harbour Hotel", "Corner Deli"],
+  "installCommand": "npx base-native add reorder-list",
+  "manualImport": "import { ReorderList } from 'base-native/reorder-list'",
+  "codeSample": "import { ReorderList } from 'base-native/reorder-list'\nimport { useState } from 'react'\n\nconst FIRST_STOPS = [\n  { id: 'load', label: 'Load the van', disabled: true },\n  { id: 'aurora', label: 'Café Aurora', description: 'Due by 07:30' },\n  { id: 'harbour', label: 'Harbour Hotel', description: 'Due by 08:30' },\n]\n\nexport function BreadRound() {\n  const [stops, setStops] = useState(FIRST_STOPS)\n\n  return (\n    <ReorderList items={stops} label=\"Stops\" onItemsChange={setStops} />\n  )\n}",
+  "api": [
+    {
+      "name": "items",
+      "kind": "ReorderListItem[]",
+      "notes": "The rows in their order, when your app holds them. Each has an id and a label, and may have a description and disabled, which keeps the row in its place. Add any fields of your own."
+    },
+    {
+      "name": "defaultItems",
+      "kind": "ReorderListItem[]",
+      "notes": "The rows at the start, when the list holds the order itself. Default none."
+    },
+    {
+      "name": "onItemsChange",
+      "kind": "(items: ReorderListItem[]) => void",
+      "notes": "Runs once with the new order when a row is put down in another place."
+    },
+    {
+      "name": "onLiftedChange",
+      "kind": "(lifted: boolean) => void",
+      "notes": "Runs when a row is picked up and when it is let go. On an iPhone, set scrollEnabled of the ScrollView around the list to false while it is true. Android and the web need nothing."
+    },
+    {
+      "name": "renderItem",
+      "kind": "(item: ReorderListItem, place: ReorderPlace) => ReactNode",
+      "notes": "Draws what is inside a row. place has the position from 1, all items in the order now on screen, and lifted. Without it a row shows its label and description."
+    },
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "What the list is, for a screen reader. Required."
+    },
+    {
+      "name": "layout",
+      "kind": "handle | row",
+      "notes": "Where to take a row: at its handle, or anywhere after a short hold. Default handle."
+    },
+    {
+      "name": "maxHeight",
+      "kind": "number",
+      "notes": "How high the list may be. A longer one scrolls, also by itself while a row is carried to an edge. Without it the list shows every row, and on the web the page scrolls instead."
+    },
+    {
+      "name": "disabled",
+      "kind": "boolean",
+      "notes": "Whether every row stays where it is. Off by default."
+    },
+    {
+      "name": "hint",
+      "kind": "string",
+      "notes": "How to move a row, for a screen reader. By default it names the keys on the web and the hold on a phone."
+    },
+    {
+      "name": "moveUpLabel",
+      "kind": "string",
+      "notes": "The name of the screen reader action that moves a row up. Default Move up."
+    },
+    {
+      "name": "moveDownLabel",
+      "kind": "string",
+      "notes": "The name of the screen reader action that moves a row down. Default Move down."
+    },
+    {
+      "name": "describeMove",
+      "kind": "(move: ReorderMove) => string",
+      "notes": "Everything the list says. move has the step (resting, lifted, moved, placed or returned), the label, the position and the count. Default English, such as Moved to 3 of 6."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a width."
+    },
+    {
+      "name": "entrance",
+      "kind": "EntrancePreset",
+      "notes": "How the list appears. Default rise."
+    }
+  ]
+}

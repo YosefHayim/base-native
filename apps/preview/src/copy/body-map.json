@@ -1,0 +1,126 @@
+{
+  "title": "Body map",
+  "description": "Press where it hurts or what you trained, on the front and the back.",
+  "showcaseTitle": "Where does it hurt?",
+  "showcaseLine": "Ines reads it before your visit on 9 March",
+  "showcaseEmpty": "Press a place. Press it again if it hurts more.",
+  "showcaseLevels": ["", "a little", "quite a lot", "strongly"],
+  "showcaseClear": "Start again",
+  "levelsTitle": "Levels",
+  "levelsNote": "One press for yes or no, or up to three for how much.",
+  "trainedName": "What you trained",
+  "trainedApi": "levels={1}\ndefaultSide=\"back\"",
+  "trainedLabel": "Pull day, 6 March",
+  "threeName": "How sore it is",
+  "threeApi": "levels={3}",
+  "threeLabel": "Two days after the half marathon",
+  "useTitle": "In an app",
+  "useNote": "Only to read, or in another language.",
+  "readName": "Only to read",
+  "readApi": "disabled",
+  "readLabel": "Report of 2 March",
+  "wordsName": "Your own words",
+  "wordsApi": "areaLabels={…}\nlevelLabels={…}\nshowBackLabel=\"Ver as costas\"",
+  "wordsLabel": "Onde dói?",
+  "wordsAreas": {
+    "head": "Cabeça",
+    "neck": "Pescoço",
+    "left-knee": "Joelho esquerdo",
+    "right-knee": "Joelho direito"
+  },
+  "wordsLevels": ["Sem dor", "Pouco", "Médio", "Forte"],
+  "wordsBack": "Ver as costas",
+  "wordsFront": "Ver a frente",
+  "wordsLeft": "E",
+  "wordsRight": "D",
+  "installCommand": "npx base-native add body-map",
+  "manualImport": "import { BodyMap } from 'base-native/body-map'",
+  "codeSample": "import { BodyMap, type BodyMapValue } from 'base-native/body-map'\nimport { useState } from 'react'\n\nexport function PainMap() {\n  const [pain, setPain] = useState<BodyMapValue>({ 'right-knee': 3 })\n\n  return (\n    <BodyMap\n      label=\"Where does it hurt?\"\n      onValueChange={setPain}\n      value={pain}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "value",
+      "kind": "BodyMapValue",
+      "notes": "The level of each marked area by its id, such as { 'right-knee': 3 }, when your app holds it. Left and right are the person's own."
+    },
+    {
+      "name": "defaultValue",
+      "kind": "BodyMapValue",
+      "notes": "What is marked at the start, when the control holds it. Nothing by default."
+    },
+    {
+      "name": "onValueChange",
+      "kind": "(value: BodyMapValue) => void",
+      "notes": "Runs after each press with all marked areas. A cleared area is left out."
+    },
+    {
+      "name": "levels",
+      "kind": "1 | 2 | 3",
+      "notes": "How many presses go from light to strong. The next one clears. Default 3."
+    },
+    {
+      "name": "side",
+      "kind": "front | back",
+      "notes": "Which side shows, when your app decides."
+    },
+    {
+      "name": "defaultSide",
+      "kind": "front | back",
+      "notes": "Which side shows at the start. Default front."
+    },
+    {
+      "name": "onSideChange",
+      "kind": "(side: BodySide) => void",
+      "notes": "Runs when the turn button is pressed."
+    },
+    {
+      "name": "size",
+      "kind": "sm | md | lg",
+      "notes": "The figure is 320, 440 or 580 high. Default md."
+    },
+    {
+      "name": "disabled",
+      "kind": "boolean",
+      "notes": "Shows the marks without letting anyone change them. The body can still be turned."
+    },
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "What a screen reader says for the whole map. Default Body map."
+    },
+    {
+      "name": "areaLabels",
+      "kind": "Partial<Record<BodyAreaId, string>>",
+      "notes": "Your words for the areas, by id. The others keep their English name, such as Left upper arm."
+    },
+    {
+      "name": "levelLabels",
+      "kind": "readonly string[]",
+      "notes": "The spoken words for the levels, beginning with none. Default Not marked, Light, Medium, Strong."
+    },
+    {
+      "name": "showBackLabel",
+      "kind": "string",
+      "notes": "The turn button while the front shows. Default Show the back."
+    },
+    {
+      "name": "showFrontLabel",
+      "kind": "string",
+      "notes": "The turn button while the back shows. Default Show the front."
+    },
+    {
+      "name": "leftLabel",
+      "kind": "string",
+      "notes": "The small mark under the person's left. Default L."
+    },
+    {
+      "name": "rightLabel",
+      "kind": "string",
+      "notes": "The small mark under the person's right. Default R."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a margin."
+    }
+  ]
+}
