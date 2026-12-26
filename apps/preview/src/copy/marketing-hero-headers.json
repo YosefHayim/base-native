@@ -22,7 +22,7 @@
       "metricValues": []
     }
   },
-  "description": "Forty four opening sections. Each variant pairs a headline with a different composition: split images, forms, angled panels, product screens, phones, color cards, card stacks, plain text, or geometric shapes.",
+  "description": "Forty four opening sections. Each layout pairs a headline with a different composition: split images, forms, angled panels, product screens, phones, color cards, card stacks, plain text, or geometric shapes.",
   "groupWords": {
     "splitImage": {
       "title": "A calmer place to do your best work",
@@ -234,7 +234,7 @@
       "notes": "Extra layout on the root."
     },
     {
-      "name": "HeroHeaderContent showsProofDots",
+      "name": "HeroHeaderContent showProofDots",
       "kind": "boolean",
       "notes": "Optional. False leaves the dots out beside the proof line."
     },

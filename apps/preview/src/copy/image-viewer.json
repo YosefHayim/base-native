@@ -87,7 +87,7 @@
     },
     {
       "name": "onIndexChange",
-      "kind": "(place: number) => void",
+      "kind": "(index: number) => void",
       "notes": "Called when the picture changes."
     },
     {

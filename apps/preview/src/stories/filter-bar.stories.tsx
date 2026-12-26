@@ -265,7 +265,7 @@ function PeriodPress({ period, chosenLabel, onChoose }: PeriodPressProps) {
 
   return (
     <FilterBar.Period
-      isChosen={isChosen}
+      selected={isChosen}
       label={period.label}
       onPress={handlePress}
     />

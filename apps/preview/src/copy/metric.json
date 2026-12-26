@@ -66,7 +66,7 @@
       "notes": "Extra actions in a menu; null hides it. Required."
     },
     {
-      "name": "menu.onSelectAction",
+      "name": "menu.onActionPress",
       "kind": "(actionId: string) => void",
       "notes": "Optional. Runs after a menu action is chosen."
     },

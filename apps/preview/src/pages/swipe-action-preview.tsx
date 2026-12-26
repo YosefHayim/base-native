@@ -7,12 +7,12 @@ import { installThemeColors } from '@/docs/theme-document'
 installThemeColors()
 
 const LEADING_BUTTONS: readonly SwipeButton[] = [
-  { name: 'pin', label: copy.pin, tone: 'plain' },
+  { name: 'pin', label: copy.pin, variant: 'default' },
 ]
 
 const TRAILING_BUTTONS: readonly SwipeButton[] = [
-  { name: 'more', label: copy.more, tone: 'plain' },
-  { name: 'delete', label: copy.delete, tone: 'danger' },
+  { name: 'more', label: copy.more, variant: 'default' },
+  { name: 'delete', label: copy.delete, variant: 'destructive' },
 ]
 
 function handlePressMenuButton() {

@@ -14,7 +14,7 @@
   "tonesTitle": "Tones",
   "tonesNote": "variant is default, gray, or solid. The kinds are pdf, mp4, and mp3.",
   "sizesTitle": "Sizes",
-  "sizesNote": "size is s, m, l, or xl. The kind is pdf.",
+  "sizesNote": "size is sm, md, lg, or xl. The kind is pdf.",
   "kindsTitle": "Kinds",
   "kindsNote": "kind names the file type. The variant stays default.",
   "kindsName": "Every type",

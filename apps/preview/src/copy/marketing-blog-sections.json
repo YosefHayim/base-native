@@ -271,8 +271,8 @@
     },
     {
       "name": "pickBlogDesignFamily",
-      "kind": "(design: MarketingBlogLayout) => BlogDesignFamily",
-      "notes": "Returns the family that owns a design."
+      "kind": "(layout: MarketingBlogLayout) => BlogDesignFamily",
+      "notes": "Returns the family that owns a layout."
     },
     {
       "name": "pickNextCarouselIndex",

@@ -20,7 +20,7 @@
   "more": "More",
   "about": "About",
   "casesTitle": "Places",
-  "casesNote": "place is top or bottom. The title stays on the left. At most four commands show, and a quiet command does not run.",
+  "casesNote": "side is top or bottom. The title stays on the left. At most four commands show, and a quiet command does not run.",
   "topName": "Top",
   "topApi": "side=\"top\"",
   "bottomName": "Bottom",

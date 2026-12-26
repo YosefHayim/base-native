@@ -9,7 +9,7 @@
   "dark": "Dark",
   "outline": "Outline",
   "sizesTitle": "Sizes",
-  "sizesNote": "size is s, m, l, or xl.",
+  "sizesNote": "size is sm, md, lg, or xl.",
   "tonesTitle": "Tones",
   "tonesNote": "variant is light, dark, or outline.",
   "smallApi": "size=\"sm\"",
@@ -26,7 +26,7 @@
     {
       "name": "children",
       "kind": "ReactNode",
-      "notes": "The icon in the middle of the plate. Give it a color that shows on the tone."
+      "notes": "The icon in the middle of the plate. Give it a color that shows on the plate."
     },
     {
       "name": "size",

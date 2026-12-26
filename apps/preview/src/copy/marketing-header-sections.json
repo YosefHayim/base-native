@@ -94,7 +94,7 @@
   },
   "installCommand": "npx base-native add marketing-header-sections",
   "manualImport": "import { MarketingHeaderSection } from 'base-native/marketing-header-sections'",
-  "codeSample": "import { MarketingHeaderSection } from 'base-native/marketing-header-sections'\n\nexport function HeaderSample() {\n  return (\n    <MarketingHeaderSection\n      align=\"spaceBetween\"\n      content=\"buttons\"\n      variant=\"default\"\n      wordmark=\"Northstar\"\n      links={[{ id: 'product', label: 'Product' }]}\n      actions={[{ id: 'start', label: 'Start free', isPrimary: true }]}\n    />\n  )\n}",
+  "codeSample": "import { MarketingHeaderSection } from 'base-native/marketing-header-sections'\n\nexport function HeaderSample() {\n  return (\n    <MarketingHeaderSection\n      align=\"spaceBetween\"\n      content=\"buttons\"\n      variant=\"default\"\n      wordmark=\"Northstar\"\n      links={[{ id: 'product', label: 'Product' }]}\n      actions={[{ id: 'start', label: 'Start free', primary: true }]}\n    />\n  )\n}",
   "api": [
     {
       "name": "align",

@@ -45,7 +45,7 @@
   "clayMark": "C",
   "glazeMark": "G",
   "casesTitle": "Cases",
-  "casesNote": "density is simple. Connectors and marks stay off, and a branch starts closed.",
+  "casesNote": "size is sm. Connectors and marks stay off, and a branch starts closed.",
   "simpleName": "Simple",
   "simpleApi": "size=\"sm\"\nshowConnectors={false}\nshowMarks={false}",
   "installCommand": "npx base-native add tree-view",

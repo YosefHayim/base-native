@@ -8,7 +8,7 @@
   "showcaseShow": "Show the Wi-Fi card",
   "description": "Small icon buttons for everyday actions. Use them for copy, edit, more and close, where a word would take too much room.",
   "secondary": "Secondary",
-  "tertiary": "Tertiary",
+  "tertiary": "Ghost",
   "copy": "Copy",
   "edit": "Edit",
   "expand": "Expand",
@@ -20,11 +20,11 @@
   "medium": "Medium",
   "large": "Large",
   "disabledSecondary": "Disabled secondary",
-  "disabledTertiary": "Disabled tertiary",
+  "disabledTertiary": "Disabled ghost",
   "lightClose": "Light close",
   "darkClose": "Dark close",
   "actionsTitle": "Actions",
-  "actionsNote": "Each action has a bordered secondary version and a minimal tertiary version. The label names the button for screen readers.",
+  "actionsNote": "Each action has a bordered secondary version and a minimal ghost version. The label names the button for screen readers.",
   "sizesTitle": "Sizes",
   "sizesNote": "Four square plates. The icon grows with the plate.",
   "statesTitle": "Disabled",
@@ -62,7 +62,7 @@
     {
       "name": "variant",
       "kind": "secondary | ghost",
-      "notes": "Default secondary. Secondary has a border, tertiary has none."
+      "notes": "Default secondary. Secondary has a border, ghost has none."
     },
     {
       "name": "size",

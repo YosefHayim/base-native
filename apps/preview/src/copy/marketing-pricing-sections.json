@@ -20,7 +20,7 @@
         "description": "For up to 10 people.",
         "features": ["Weekly plans", "Shared timeline", "Friday review"],
         "actionLabel": "Choose Team",
-        "isFeatured": false
+        "featured": false
       },
       {
         "id": "studio",
@@ -30,7 +30,7 @@
         "description": "For studios with clients.",
         "features": ["Everything in Team", "Client guests", "Monthly reports"],
         "actionLabel": "Choose Studio",
-        "isFeatured": true
+        "featured": true
       }
     ]
   },
@@ -39,15 +39,15 @@
   "manualImport": "import { MarketingPricingSections } from 'base-native/marketing-pricing-sections'",
   "codeSample": "import { MarketingPricingSections } from 'base-native/marketing-pricing-sections'\n\nexport function PricingSample() {\n  return (\n    <MarketingPricingSections\n      layout=\"primaryCards01\"\n      title=\"Simple Northstar pricing\"\n      description=\"Per person. Change or cancel any month.\"\n      plans={[{ id: 'team', name: 'Team', monthlyPrice: '$8', yearlyPrice: '$6', description: 'For up to 10 people.', features: ['Weekly plans'], actionLabel: 'Choose Team' }]}\n      terms={[{ id: 'monthly', label: 'Monthly', note: 'per person' }, { id: 'yearly', label: 'Yearly', note: 'billed yearly' }]}\n    />\n  )\n}",
   "statementCasesTitle": "Statements",
-  "statementCasesNote": "variant is simpleIcon, callout, offsetIcon, abstractAngles or accentLine.",
+  "statementCasesNote": "layout is simpleIcon, callout, offsetIcon, abstractAngles or accentLine.",
   "layoutCasesTitle": "Dual layouts and banners",
-  "layoutCasesNote": "variant is dualCheck, dualActions, banner or badges.",
+  "layoutCasesNote": "layout is dualCheck, dualActions, banner or badges.",
   "cardCasesTitle": "Plan cards",
-  "cardCasesNote": "variant is primaryCards01, primaryCards02, simpleCards01 through simpleCards04, or featuredCards01 through featuredCards04.",
+  "cardCasesNote": "layout is primaryCards01, primaryCards02, simpleCards01 through simpleCards04, or featuredCards01 through featuredCards04.",
   "comparisonCasesTitle": "Comparisons",
-  "comparisonCasesNote": "variant is comparison01 or comparison02.",
+  "comparisonCasesNote": "layout is comparison01 or comparison02.",
   "paywallCasesTitle": "Mobile paywall",
-  "paywallCasesNote": "variant is mobilePaywall, with one plan and a secondary action.",
+  "paywallCasesNote": "layout is mobilePaywall, with one plan and a secondary action.",
   "monthlyLabel": "Monthly",
   "monthlyNote": "billed every month",
   "yearlyLabel": "Yearly",
@@ -79,7 +79,7 @@
     "features": ["Ten projects", "Shared boards", "Priority support"],
     "actionLabel": "Choose Studio",
     "badge": "Popular",
-    "isFeatured": true
+    "featured": true
   },
   "planScale": {
     "id": "scale",
@@ -327,7 +327,7 @@
     },
     {
       "name": "PricingPlan",
-      "kind": "id, name, prices, description, features, actionLabel, badge?, isFeatured?",
+      "kind": "id, name, prices, description, features, actionLabel, badge?, featured?",
       "notes": "Plan data shared by the card and table layouts."
     },
     {

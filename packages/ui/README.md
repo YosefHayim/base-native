@@ -38,7 +38,7 @@ You get a primary button. Browse every control in the [gallery](https://yosefhay
 
 ### Add a control
 
-Run `npx base-native add <name>` from your app root. Every published name is listed below. Each command copies that file and its local imports into `components/ui/`, so you can edit the control instead of wrapping it. Files you already changed stay as they are, and the command lists them. Add `--replace` to take the new version of those too.
+Run `npx base-native add <name>` from your app root. Every published name is listed below. Each command copies that file and its local imports into `components/ui/`, so you can edit the control instead of wrapping it. A file you changed, or copied from an older version, stays as it is, and the command lists it. Add `--replace` to take the new version of those too.
 
 ### Use a control
 

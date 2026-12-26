@@ -82,8 +82,8 @@
     },
     {
       "name": "readContentLayout",
-      "kind": "(variant: MarketingContentLayout) => MarketingContentPlan",
-      "notes": "Returns the arrangement, image placement and visible blocks for a design."
+      "kind": "(layout: MarketingContentLayout) => MarketingContentPlan",
+      "notes": "Returns the arrangement, image placement and visible blocks for a layout."
     },
     {
       "name": "MarketingContentSection onPrimaryPress",

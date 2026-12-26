@@ -57,7 +57,7 @@ export interface PricingPlan {
   features: readonly string[]
   actionLabel: string
   badge?: string
-  isFeatured?: boolean
+  featured?: boolean
 }
 
 export interface PricingCheckGroup {
@@ -555,7 +555,7 @@ function pickPlanButtonVariant(config: PlanCardConfig): ButtonVariant {
     return 'secondary'
   }
 
-  if (config.plan.isFeatured == false) {
+  if (config.plan.featured == false) {
     return 'outline'
   }
 
@@ -676,7 +676,7 @@ function showComparison(
   looks: Looks,
 ) {
   const featuredIndex = section.plans.findIndex(function findFeatured(plan) {
-    return plan.isFeatured == true
+    return plan.featured == true
   })
 
   const headerCells = section.plans.map(function showHeaderCell(plan) {

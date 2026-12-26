@@ -113,7 +113,7 @@ export interface HeroHeaderContent {
   metricValues: readonly string[]
   sentMessage?: string
   startOverLabel?: string
-  showsProofDots?: boolean
+  showProofDots?: boolean
 }
 
 export interface HeroHeaderSpec {
@@ -325,7 +325,7 @@ function HeroCopy({
           dotColor={dotColor}
           label={content.proofLabel}
           labelLook={wordsLook}
-          showsDots={content.showsProofDots ?? true}
+          showsDots={content.showProofDots ?? true}
         />
       ) : null}
     </View>

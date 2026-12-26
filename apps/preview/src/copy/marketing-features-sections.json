@@ -309,7 +309,7 @@
     {
       "name": "layout",
       "kind": "46 named designs",
-      "notes": "Required. Picks the family, the number, and the tone."
+      "notes": "Required. Picks the family, the number, and the color."
     },
     {
       "name": "eyebrow",

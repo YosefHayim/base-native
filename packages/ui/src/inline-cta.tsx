@@ -36,7 +36,7 @@ interface InlineCtaImage {
 }
 
 interface InlineCtaEmail {
-  onSubmitAddress?: (address: string) => void
+  onSubmit?: (address: string) => void
   layout: 'email'
   title: string
   description: string
@@ -332,7 +332,7 @@ export function InlineCta(cta: InlineCtaProps) {
     setIsAddressSent(true)
 
     if (cta.layout == 'email') {
-      cta.onSubmitAddress?.(typedAddress)
+      cta.onSubmit?.(typedAddress)
     }
   }
 

@@ -5,7 +5,7 @@
   "dots": "Dots",
   "circles": "Circles",
   "patternsTitle": "Patterns",
-  "patternsNote": "kind is a grid, a row of dots, or a set of rings.",
+  "patternsNote": "variant is a grid, a row of dots, or a set of rings.",
   "gridApi": "variant=\"grid\"",
   "dotsApi": "variant=\"dots\"",
   "circlesApi": "variant=\"circles\"",

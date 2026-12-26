@@ -34,6 +34,6 @@ const looks = StyleSheet.create({
 })
 
 const bookingButtons: readonly SwipeButton[] = [
-  { name: 'more', label: copy.more, tone: 'plain' },
-  { name: 'delete', label: copy.delete, tone: 'danger' },
+  { name: 'more', label: copy.more, variant: 'default' },
+  { name: 'delete', label: copy.delete, variant: 'destructive' },
 ]

@@ -29,7 +29,7 @@ export interface MarketingHeaderLink {
 export interface MarketingHeaderAction {
   id: string
   label: string
-  isPrimary?: boolean
+  primary?: boolean
 }
 
 export interface MarketingHeaderTab {
@@ -176,7 +176,7 @@ function HeaderContentArea({
       return (
         <HeaderChip
           key={action.id}
-          isPrimary={action.isPrimary == true}
+          isPrimary={action.primary == true}
           label={action.label}
           tone={tone}
         />

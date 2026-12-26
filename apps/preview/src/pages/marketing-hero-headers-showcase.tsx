@@ -9,7 +9,7 @@ export function MarketingHeroHeadersShowcase() {
   return (
     <MarketingSheet isFlush>
       <MarketingHeroHeader
-        content={{ ...copy.showcase.content, showsProofDots: false }}
+        content={{ ...copy.showcase.content, showProofDots: false }}
         entrance="none"
         style={sectionLooks.section}
         layout="split-form-02"

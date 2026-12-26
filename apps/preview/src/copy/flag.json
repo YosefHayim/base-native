@@ -14,7 +14,7 @@
   "shapesTitle": "Shapes",
   "shapesNote": "shape is rectangle, square, or circle. The samples are Israel, the United States, and Japan.",
   "sizesTitle": "Sizes",
-  "sizesNote": "size is s, m, l, or xl. The sample is Israel.",
+  "sizesNote": "size is sm, md, lg, or xl. The sample is Israel.",
   "codesTitle": "Codes",
   "codesNote": "code is the country. The shape stays rectangle.",
   "codesName": "Every country",

@@ -37,7 +37,7 @@ const headerLinks: readonly MarketingHeaderLink[] = [
 
 const headerActions: readonly MarketingHeaderAction[] = [
   { id: 'signIn', label: copy.actionSignIn },
-  { id: 'start', label: copy.actionStart, isPrimary: true },
+  { id: 'start', label: copy.actionStart, primary: true },
 ]
 
 const headerTabs: readonly MarketingHeaderTab[] = [

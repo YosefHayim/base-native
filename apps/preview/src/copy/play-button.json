@@ -23,7 +23,7 @@
   "playbackName": "Toggle",
   "playbackApi": "mark\nonPress",
   "sizesTitle": "Sizes",
-  "sizesNote": "size is s, m, l, or xl.",
+  "sizesNote": "size is sm, md, lg, or xl.",
   "smallName": "Small",
   "smallApi": "size=\"sm\"",
   "mediumName": "Medium",

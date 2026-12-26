@@ -236,11 +236,18 @@ function printKept(name, kept) {
     return
   }
 
-  console.log('\nYou changed these files, so they stay as they are:')
+  console.log(`\nKept ${countFiles(kept)} different from this version:`)
   kept.forEach(printFile)
-  console.log(
-    `\nTo take the new version instead: npx base-native add ${name} --replace`,
-  )
+  console.log('\nYou changed them, or they come from an older version.')
+  console.log(`To take the new ones: npx base-native add ${name} --replace`)
+}
+
+function countFiles(files) {
+  if (files.length == 1) {
+    return '1 file that is'
+  }
+
+  return `${files.length} files that are`
 }
 
 function runCli() {

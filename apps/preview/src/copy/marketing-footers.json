@@ -253,8 +253,8 @@
   },
   "largeApi": "MarketingFooter layout=\"large-01\"\nMarketingFooterBrand\nMarketingFooterLinks\nMarketingFooterMeta",
   "smallApi": "MarketingFooter layout=\"small-01\"\nMarketingFooterBrand\nMarketingFooterMeta",
-  "largeBrandedApi": "MarketingFooter layout=\"largeBranded-01\"\npickToneInk('branded')",
-  "smallBrandedApi": "MarketingFooter layout=\"smallBranded-01\"\npickToneInk('branded')",
+  "largeBrandedApi": "MarketingFooter layout=\"largeBranded-01\"\npickToneInk('brand')",
+  "smallBrandedApi": "MarketingFooter layout=\"smallBranded-01\"\npickToneInk('brand')",
   "installCommand": "npx base-native add marketing-footers",
   "manualImport": "import { MarketingFooter } from 'base-native/marketing-footers'",
   "codeSample": "import { MarketingFooter, type MarketingFooterCopy } from 'base-native/marketing-footers'\n\nexport function FooterSample({ copy }: { copy: MarketingFooterCopy }) {\n  return <MarketingFooter copy={copy} layout=\"large-01\" />\n}",
@@ -357,12 +357,12 @@
     {
       "name": "MARKETING_FOOTER_VARIANTS",
       "kind": "readonly MarketingFooterLayout[]",
-      "notes": "All forty variants in catalogue order."
+      "notes": "All forty layouts in catalogue order."
     },
     {
       "name": "pickFooterDesign",
-      "kind": "(variant) => FooterDesign",
-      "notes": "Returns the size, tone, shape, group count and feature for a variant."
+      "kind": "(layout) => FooterDesign",
+      "notes": "Returns the size, tone, shape, group count and feature for a layout."
     }
   ]
 }

@@ -31,7 +31,7 @@ const headerLinks = [
 
 const headerActions = [
   { id: 'sign-in', label: copy.actionSignIn },
-  { id: 'start', isPrimary: true, label: copy.actionStart },
+  { id: 'start', primary: true, label: copy.actionStart },
 ]
 
 const headerSampleWidth = 320

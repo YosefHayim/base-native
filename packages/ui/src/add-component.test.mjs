@@ -218,8 +218,33 @@ function saysWhichFilesItKept() {
       encoding: 'utf8',
     })
 
+    expect(messages).toContain('Kept 1 file')
     expect(messages).toContain('theme.ts')
     expect(messages).toContain('npx base-native add switch --replace')
+  } finally {
+    rmSync(root, { recursive: true })
+  }
+}
+
+function saysAKeptFileCanBeFromAnOlderVersion() {
+  const root = mkdtempSync(join(tmpdir(), 'base-native-cli-'))
+  const cliPath = join(sourceDirectory, 'add-component.mjs')
+  const copiedFolder = join(root, 'components', 'ui')
+
+  try {
+    mkdirSync(copiedFolder, { recursive: true })
+    writeFileSync(join(copiedFolder, 'button.tsx'), '// from version 2\n')
+    writeFileSync(join(copiedFolder, 'theme.ts'), '// from version 2\n')
+
+    const messages = execFileSync(process.execPath, [cliPath, 'add', 'alert'], {
+      cwd: root,
+      encoding: 'utf8',
+    })
+
+    expect(messages).toContain('Kept 2 files')
+    expect(messages).toContain(
+      'You changed them, or they come from an older version.',
+    )
   } finally {
     rmSync(root, { recursive: true })
   }
@@ -228,4 +253,8 @@ function saysWhichFilesItKept() {
 describe('CLI', function describeCli() {
   test('runs through an npm-style symlink', runsTheCliThroughASymlink)
   test('says which of your files it kept', saysWhichFilesItKept)
+  test(
+    'says a kept file can come from an older version',
+    saysAKeptFileCanBeFromAnOlderVersion,
+  )
 })

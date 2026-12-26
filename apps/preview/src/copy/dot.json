@@ -26,7 +26,7 @@
   "large": "L",
   "extraLarge": "XL",
   "sizesTitle": "Sizes",
-  "sizesNote": "size is s, m, l, or xl.",
+  "sizesNote": "size is sm, md, lg, or xl.",
   "smallApi": "size=\"sm\"",
   "mediumApi": "size=\"md\"",
   "largeApi": "size=\"lg\"",

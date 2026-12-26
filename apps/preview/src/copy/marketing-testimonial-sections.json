@@ -219,17 +219,17 @@
     },
     {
       "name": "readTestimonialCount",
-      "kind": "(variant: TestimonialsLayout) => number",
+      "kind": "(layout: TestimonialsLayout) => number",
       "notes": "How many quotes the layout uses."
     },
     {
       "name": "readVariantTone",
-      "kind": "(variant: TestimonialsLayout) => TestimonialVariant",
-      "notes": "Brand for the branded layouts, plain otherwise."
+      "kind": "(layout: TestimonialsLayout) => TestimonialVariant",
+      "notes": "Brand for the branded layouts, default otherwise."
     },
     {
       "name": "selectTestimonials",
-      "kind": "(variant, entries) => readonly TestimonialEntry[]",
+      "kind": "(layout, entries) => readonly TestimonialEntry[]",
       "notes": "Keeps the first quotes up to the layout limit."
     },
     {

@@ -53,7 +53,7 @@ export function SwipeActionShowcase() {
         onButtonPress={runButton}
         title={memo.title}
         trailingButtons={[
-          { name: 'delete', label: copy.delete, tone: 'danger' },
+          { name: 'delete', label: copy.delete, variant: 'destructive' },
         ]}
       />
     )

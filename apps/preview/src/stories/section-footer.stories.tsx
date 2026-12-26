@@ -16,11 +16,11 @@ interface FooterButton {
 }
 
 interface ActionsFooterProps {
-  isCard: boolean
+  card: boolean
 }
 
 interface GroupedFooterProps {
-  isCard: boolean
+  card: boolean
 }
 
 interface SavedNoteProps {
@@ -87,7 +87,7 @@ function SavedNote({ note }: SavedNoteProps) {
   return <Text style={looks.note}>{note}</Text>
 }
 
-function ActionsFooter({ isCard }: ActionsFooterProps) {
+function ActionsFooter({ card }: ActionsFooterProps) {
   const [keptNote, setKeptNote] = useState<string | null>(null)
 
   function handleKeepPress() {
@@ -111,7 +111,7 @@ function ActionsFooter({ isCard }: ActionsFooterProps) {
 
   return (
     <View style={looks.frame}>
-      <SectionFooter.Root isCard={isCard}>
+      <SectionFooter.Root card={card}>
         <SavedNote note={keptNote} />
 
         <SectionFooter.Actions>
@@ -122,10 +122,10 @@ function ActionsFooter({ isCard }: ActionsFooterProps) {
   )
 }
 
-function GroupedFooter({ isCard }: GroupedFooterProps) {
+function GroupedFooter({ card }: GroupedFooterProps) {
   return (
     <View style={looks.frame}>
-      <SectionFooter.Root isCard={isCard}>
+      <SectionFooter.Root card={card}>
         <View style={looks.leading}>
           {leadingButtons.map(showFooterButton)}
         </View>
@@ -139,18 +139,18 @@ function GroupedFooter({ isCard }: GroupedFooterProps) {
 }
 
 function PageGroupedFooter() {
-  return <GroupedFooter isCard={false} />
+  return <GroupedFooter card={false} />
 }
 
 function CardGroupedFooter() {
-  return <GroupedFooter isCard={true} />
+  return <GroupedFooter card={true} />
 }
 
 const meta = {
   title: 'Section footer',
   component: ActionsFooter,
   args: {
-    isCard: false,
+    card: false,
   },
 } satisfies Meta<typeof ActionsFooter>
 
@@ -187,7 +187,7 @@ export const ButtonGroup: Story = {
 
 export const Card: Story = {
   args: {
-    isCard: true,
+    card: true,
   },
 }
 

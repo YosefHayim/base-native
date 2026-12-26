@@ -50,7 +50,7 @@
     {
       "name": "status",
       "kind": "idle | pulling | ready | refreshing | done",
-      "notes": "Omit it for a live pull. Set it to hold one phase still."
+      "notes": "Omit it for a live pull. Set it to hold one status still."
     },
     {
       "name": "cues",

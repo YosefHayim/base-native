@@ -84,7 +84,7 @@
       "notes": "Called when the secondary button is pressed. Actions layout."
     },
     {
-      "name": "onSubmitAddress",
+      "name": "onSubmit",
       "kind": "(address: string) => void",
       "notes": "Called when a typed address is sent. Email layout."
     },

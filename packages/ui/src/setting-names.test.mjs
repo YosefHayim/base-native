@@ -16,6 +16,8 @@ const wordsWithOneOtherName = [
   'look',
   'onDismiss',
   'onSelect',
+  'onSelectAction',
+  'onSubmitAddress',
   'onToggle',
   'onType',
   'shutLabel',
@@ -73,32 +75,96 @@ function listSettings() {
     return checker
       .getExportsOfModule(control)
       .filter(isComponent)
+      .flatMap(function listExportedComponents(exported) {
+        return listComponents(exported, checker, source)
+      })
       .flatMap(function listComponentSettings(component) {
-        const componentType = checker.getTypeOfSymbolAtLocation(
-          component,
-          source,
-        )
-        const [signature] = componentType.getCallSignatures()
+        const [signature] = component.type.getCallSignatures()
+        const [props] = signature.getParameters()
 
-        if (signature == null || signature.getParameters().length == 0) {
+        if (props == null) {
           return []
         }
 
-        const [props] = signature.getParameters()
         const propsType = checker.getTypeOfSymbolAtLocation(props, source)
+        const paths = listSettingPaths({ checker, source, type: propsType })
 
-        return listOwnProperties(propsType).map(function toSetting(property) {
+        return paths.map(function toSetting(path) {
           return {
+            ...path,
             control: basename(controlFile, '.tsx'),
             component: component.name,
-            name: property.name,
-            words: listAllowedWords(
-              checker.getTypeOfSymbolAtLocation(property, source),
-            ),
           }
         })
       })
   })
+}
+
+// FilterBar is an object of components, such as FilterBar.Period.
+function listComponents(exported, checker, source) {
+  const exportedType = checker.getTypeOfSymbolAtLocation(exported, source)
+
+  if (exportedType.getCallSignatures().length > 0) {
+    return [{ name: exported.name, type: exportedType }]
+  }
+
+  return exportedType
+    .getProperties()
+    .filter(isComponent)
+    .map(function toComponent(part) {
+      return {
+        name: `${exported.name}.${part.name}`,
+        type: checker.getTypeOfSymbolAtLocation(part, source),
+      }
+    })
+    .filter(function isCallable(part) {
+      return part.type.getCallSignatures().length > 0
+    })
+}
+
+// A setting can hold a list of objects, and their names are settings too.
+function listSettingPaths({ checker, source, type, outerNames = [] }) {
+  return listOwnProperties(type).flatMap(function readProperty(property) {
+    const propertyType = checker.getTypeOfSymbolAtLocation(property, source)
+    const names = [...outerNames, property.name]
+
+    const setting = {
+      name: property.name,
+      path: names.join('.'),
+      words: listAllowedWords(propertyType),
+    }
+
+    if (outerNames.includes(property.name)) {
+      return [setting]
+    }
+
+    const innerSettings = listInnerTypes(propertyType, checker).flatMap(
+      function listInnerSettings(innerType) {
+        return listSettingPaths({
+          checker,
+          source,
+          type: innerType,
+          outerNames: names,
+        })
+      },
+    )
+
+    return [setting, ...innerSettings]
+  })
+}
+
+function listInnerTypes(settingType, checker) {
+  return splitUnion(settingType)
+    .flatMap(function openList(choice) {
+      if (checker.isArrayType(choice) || checker.isTupleType(choice)) {
+        return checker.getTypeArguments(choice).flatMap(splitUnion)
+      }
+
+      return [choice]
+    })
+    .filter(function isPlainObject(choice) {
+      return choice.getCallSignatures().length == 0
+    })
 }
 
 function isComponent(exported) {
@@ -142,7 +208,7 @@ function listAllowedWords(settingType) {
 }
 
 function describeSetting(setting) {
-  return `${setting.control}: ${setting.component} ${setting.name}`
+  return `${setting.control}: ${setting.component} ${setting.path}`
 }
 
 describe('the names of the settings', function describeNames() {
@@ -156,20 +222,17 @@ describe('the names of the settings', function describeNames() {
     expect(settingsWithAnotherName.map(describeSetting)).toEqual([])
   })
 
-  test('a yes or no setting does not start with is', function skipsIs() {
-    const settingsStartingWithIs = settings.filter(function startsWithIs({
-      name,
-    }) {
-      const letterAfterIs = name.slice(2, 3)
+  test('a yes or no setting does not start with is or shows', function skipsIsAndShows() {
+    const settingsWithExtraWord = settings.filter(
+      function hasExtraWord(setting) {
+        return (
+          startsWithWord(setting.name, 'is') ||
+          startsWithWord(setting.name, 'shows')
+        )
+      },
+    )
 
-      return (
-        name.startsWith('is') &&
-        letterAfterIs != '' &&
-        letterAfterIs == letterAfterIs.toUpperCase()
-      )
-    })
-
-    expect(settingsStartingWithIs.map(describeSetting)).toEqual([])
+    expect(settingsWithExtraWord.map(describeSetting)).toEqual([])
   })
 
   test('every size uses the same words', function usesSizeWords() {
@@ -191,7 +254,7 @@ describe('the names of the settings', function describeNames() {
   test('every control can be styled from outside', function takesStyle() {
     const styledComponents = settings
       .filter(function isStyle(setting) {
-        return setting.name == 'style'
+        return setting.path == 'style'
       })
       .map(readComponentName)
 
@@ -207,6 +270,16 @@ describe('the names of the settings', function describeNames() {
     expect([...new Set(componentsWithoutStyle)]).toEqual([])
   })
 })
+
+function startsWithWord(name, word) {
+  const nextLetter = name.slice(word.length, word.length + 1)
+
+  return (
+    name.startsWith(word) &&
+    nextLetter != '' &&
+    nextLetter == nextLetter.toUpperCase()
+  )
+}
 
 function readComponentName(setting) {
   return setting.component

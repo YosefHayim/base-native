@@ -26,7 +26,7 @@ export function InlineCtaShowcase() {
         fieldLabel={copy.showcaseField}
         key={attempt}
         layout="email"
-        onSubmitAddress={rememberSubscription}
+        onSubmit={rememberSubscription}
         placeholder={copy.showcasePlaceholder}
         submitLabel={copy.showcaseSubmit}
         description={copy.showcaseSupporting}

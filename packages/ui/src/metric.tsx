@@ -41,7 +41,7 @@ interface MetricMenuAction {
 interface MetricMenu {
   actions: readonly MetricMenuAction[]
   overflowLabel: string
-  onSelectAction?: (actionId: string) => void
+  onActionPress?: (actionId: string) => void
 }
 
 interface TrendMarkProps {
@@ -80,17 +80,17 @@ function showMenu(menu: MetricMenu | null, looks: Looks) {
     return null
   }
 
-  const onSelectAction = menu.onSelectAction
+  const onActionPress = menu.onActionPress
 
   function showMenuAction(action: MetricMenuAction) {
-    function selectAction() {
-      if (onSelectAction != null) {
-        onSelectAction(action.id)
+    function pressAction() {
+      if (onActionPress != null) {
+        onActionPress(action.id)
       }
     }
 
     return (
-      <DropdownMenuItem key={action.id} onPress={selectAction}>
+      <DropdownMenuItem key={action.id} onPress={pressAction}>
         {action.label}
       </DropdownMenuItem>
     )

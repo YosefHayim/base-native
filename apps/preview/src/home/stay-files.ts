@@ -49,7 +49,7 @@ export function writeUsageCode(fileName: StayFileName, stay: Stay): string {
 
     case 'badge.tsx':
       if (stay.isBooked) {
-        return '<Badge variant="default">\n  Booked\n</Badge>'
+        return '<Badge variant="primary">\n  Booked\n</Badge>'
       }
 
       return '<Badge variant="outline">\n  Free\n</Badge>'
@@ -60,7 +60,7 @@ export function writeUsageCode(fileName: StayFileName, stay: Stay): string {
           '<Button',
           '  label="Cancel booking"',
           '  variant="outline"',
-          '  size="large"',
+          '  size="lg"',
           '  onPress={cancelStay}',
           '/>',
         ].join('\n')
@@ -69,7 +69,7 @@ export function writeUsageCode(fileName: StayFileName, stay: Stay): string {
       return [
         '<Button',
         '  label="Book the stay"',
-        '  size="large"',
+        '  size="lg"',
         '  onPress={bookStay}',
         '/>',
       ].join('\n')
@@ -78,19 +78,19 @@ export function writeUsageCode(fileName: StayFileName, stay: Stay): string {
       return [
         '<Calendar',
         '  mode="range"',
-        '  selected={{',
+        '  value={{',
         `    from: ${writeDay(stay.dates.from)},`,
         `    to: ${writeDay(stay.dates.to)},`,
         '  }}',
-        '  onSelect={setDates}',
+        '  onValueChange={setDates}',
         '/>',
       ].join('\n')
 
     case 'switch.tsx':
       return [
         '<Switch',
-        `  isOn={${stay.hasPickup}}`,
-        '  onToggle={setPickup}',
+        `  checked={${stay.hasPickup}}`,
+        '  onCheckedChange={setPickup}',
         '/>',
       ].join('\n')
   }

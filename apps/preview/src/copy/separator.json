@@ -14,7 +14,7 @@
   "horizontalApi": "orientation=\"horizontal\"",
   "verticalApi": "orientation=\"vertical\"",
   "dividersTitle": "Content divider",
-  "dividersNote": "kind is singleLine or backgroundFill.",
+  "dividersNote": "variant is singleLine or backgroundFill.",
   "singleLineApi": "variant=\"singleLine\"",
   "filledApi": "variant=\"backgroundFill\"",
   "installCommand": "npx base-native add separator",
