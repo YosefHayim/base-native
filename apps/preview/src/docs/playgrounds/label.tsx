@@ -6,6 +6,8 @@ import copy from '@/copy/label.json'
 
 import { createPlayground } from '../playground-section/playground'
 
+const labelledField = { width: 300, gap: 8 }
+
 export const labelPlayground = createPlayground({
   control: Label,
   apiRows: copy.api,
@@ -15,7 +17,7 @@ export const labelPlayground = createPlayground({
     'react-native': { View },
   },
   start: (
-    <View style={{ width: 300, gap: 8 }}>
+    <View style={labelledField}>
       <Label>{copy.playgroundWords}</Label>
       <Textarea placeholder={copy.playgroundPlaceholder} />
     </View>

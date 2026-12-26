@@ -7,6 +7,8 @@ import {
   createPlayground,
 } from '../playground-section/playground'
 
+const sliderWidth = { width: 300 }
+
 export const confirmSliderPlayground = createPlayground({
   control: ConfirmSlider,
   apiRows: copy.api,
@@ -16,7 +18,7 @@ export const confirmSliderPlayground = createPlayground({
       confirmed={false}
       confirmedLabel={copy.showcase.paid}
       label={copy.showcase.pay}
-      style={{ width: 300 }}
+      style={sliderWidth}
       onConfirm={changesSettingTo('confirmed', true, 'handleConfirm')}
     />
   ),

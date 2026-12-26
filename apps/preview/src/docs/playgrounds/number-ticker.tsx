@@ -11,6 +11,8 @@ import {
 
 const showNext = changesSettingTo('value', 49500, 'handleNextPress')
 
+const numberAndButton = { width: 200, gap: 16 }
+
 export const numberTickerPlayground = createPlayground({
   control: NumberTicker,
   apiRows: copy.api,
@@ -20,7 +22,7 @@ export const numberTickerPlayground = createPlayground({
     'react-native': { View },
   },
   start: (
-    <View style={{ width: 200, gap: 16 }}>
+    <View style={numberAndButton}>
       <NumberTicker value={copy.sampleAmount} />
       <Button label={copy.next} variant="outline" onPress={showNext} />
     </View>

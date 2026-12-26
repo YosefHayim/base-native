@@ -18,6 +18,8 @@ const pickerLabels = {
   confirm: copy.confirm,
 }
 
+const buttonAndPicker = { width: 316, gap: 12 }
+
 export const wheelPickerPlayground = createPlayground({
   control: WheelPicker,
   apiRows: copy.api,
@@ -27,7 +29,7 @@ export const wheelPickerPlayground = createPlayground({
     'react-native': { View },
   },
   start: (
-    <View style={{ width: 320, gap: 12 }}>
+    <View style={buttonAndPicker}>
       <Button label={copy.showcaseChange} onPress={openPicker} />
       <WheelPicker
         columns={copy.playgroundColumns}

@@ -12,6 +12,8 @@ import copy from '@/copy/card.json'
 
 import { createPlayground } from '../playground-section/playground'
 
+const cardWidth = { width: 300 }
+
 export const cardPlayground = createPlayground({
   control: Card,
   apiRows: copy.api,
@@ -27,7 +29,7 @@ export const cardPlayground = createPlayground({
     },
   },
   start: (
-    <Card style={{ width: 300 }}>
+    <Card style={cardWidth}>
       <CardHeader>
         <CardTitle>{copy.showcaseTitle}</CardTitle>
         <CardDescription>{copy.showcaseClient}</CardDescription>

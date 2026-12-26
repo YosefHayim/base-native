@@ -1,10 +1,12 @@
 import { RatingBadge } from 'base-native/rating-badge'
 import { RatingStars } from 'base-native/rating-stars'
-import { View } from 'react-native'
+import { View, type ViewStyle } from 'react-native'
 
 import copy from '@/copy/rating.json'
 
 import { createPlayground } from '../playground-section/playground'
+
+const starsAndBadge: ViewStyle = { alignItems: 'center', gap: 24 }
 
 export const ratingPlayground = createPlayground({
   control: RatingStars,
@@ -15,7 +17,7 @@ export const ratingPlayground = createPlayground({
     'react-native': { View },
   },
   start: (
-    <View style={{ alignItems: 'center', gap: 24 }}>
+    <View style={starsAndBadge}>
       <RatingStars value={4.5} size="lg" />
       <RatingBadge
         title={copy.badgeTitle}

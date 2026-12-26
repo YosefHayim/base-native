@@ -12,6 +12,8 @@ import { createPlayground } from '../playground-section/playground'
 
 const swatches = copy.showcaseSwatches.slice(0, 3)
 
+const pickerWidth = { width: 300 }
+
 export const colorPickerPlayground = createPlayground({
   control: ColorPicker,
   apiRows: copy.api,
@@ -27,7 +29,7 @@ export const colorPickerPlayground = createPlayground({
   start: (
     <ColorPicker
       defaultValue={copy.showcaseStartingName}
-      style={{ width: 300 }}
+      style={pickerWidth}
       swatches={swatches}
     >
       <ColorPickerField />

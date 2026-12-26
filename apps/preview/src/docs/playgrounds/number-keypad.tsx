@@ -7,6 +7,8 @@ import {
   createPlayground,
 } from '../playground-section/playground'
 
+const keypadWidth = { width: 300 }
+
 export const numberKeypadPlayground = createPlayground({
   control: NumberKeypad,
   apiRows: copy.api,
@@ -16,7 +18,7 @@ export const numberKeypadPlayground = createPlayground({
       value=""
       onValueChange={changesSetting('value')}
       maxLength={6}
-      style={{ width: 300 }}
+      style={keypadWidth}
     />
   ),
   kinds: {
