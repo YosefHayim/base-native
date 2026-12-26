@@ -1,0 +1,18 @@
+{
+  "title": "Receipt printer",
+  "description": "A receipt that prints line by line until you tear it off.",
+  "exampleTitle": "Example",
+  "exampleNote": "As it starts.",
+  "exampleName": "Default",
+  "exampleApi": "<ReceiptPrinter />",
+  "installCommand": "npx base-native add receipt-printer",
+  "manualImport": "import { ReceiptPrinter } from 'base-native/receipt-printer'",
+  "codeSample": "import { ReceiptPrinter } from 'base-native/receipt-printer'\n\nexport function ReceiptPrinterSample() {\n  return <ReceiptPrinter />\n}",
+  "api": [
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a width."
+    }
+  ]
+}

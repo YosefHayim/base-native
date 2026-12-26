@@ -1,0 +1,18 @@
+{
+  "title": "Photo pile",
+  "description": "A loose pile of photos that spreads into a fan under your finger.",
+  "exampleTitle": "Example",
+  "exampleNote": "As it starts.",
+  "exampleName": "Default",
+  "exampleApi": "<PhotoPile />",
+  "installCommand": "npx base-native add photo-pile",
+  "manualImport": "import { PhotoPile } from 'base-native/photo-pile'",
+  "codeSample": "import { PhotoPile } from 'base-native/photo-pile'\n\nexport function PhotoPileSample() {\n  return <PhotoPile />\n}",
+  "api": [
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a width."
+    }
+  ]
+}

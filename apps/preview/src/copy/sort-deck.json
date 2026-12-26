@@ -1,0 +1,18 @@
+{
+  "title": "Sort deck",
+  "description": "A deck you decide card by card, with a throw to the left, right or up.",
+  "exampleTitle": "Example",
+  "exampleNote": "As it starts.",
+  "exampleName": "Default",
+  "exampleApi": "<SortDeck />",
+  "installCommand": "npx base-native add sort-deck",
+  "manualImport": "import { SortDeck } from 'base-native/sort-deck'",
+  "codeSample": "import { SortDeck } from 'base-native/sort-deck'\n\nexport function SortDeckSample() {\n  return <SortDeck />\n}",
+  "api": [
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a width."
+    }
+  ]
+}

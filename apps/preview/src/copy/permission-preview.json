@@ -1,0 +1,18 @@
+{
+  "title": "Permission preview",
+  "description": "Shows what an app will and will not see before the phone asks.",
+  "exampleTitle": "Example",
+  "exampleNote": "As it starts.",
+  "exampleName": "Default",
+  "exampleApi": "<PermissionPreview />",
+  "installCommand": "npx base-native add permission-preview",
+  "manualImport": "import { PermissionPreview } from 'base-native/permission-preview'",
+  "codeSample": "import { PermissionPreview } from 'base-native/permission-preview'\n\nexport function PermissionPreviewSample() {\n  return <PermissionPreview />\n}",
+  "api": [
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a width."
+    }
+  ]
+}

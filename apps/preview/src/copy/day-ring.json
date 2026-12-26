@@ -1,0 +1,18 @@
+{
+  "title": "Day ring",
+  "description": "A day as a ring with two ends you drag, from bedtime to waking up.",
+  "exampleTitle": "Example",
+  "exampleNote": "As it starts.",
+  "exampleName": "Default",
+  "exampleApi": "<DayRing />",
+  "installCommand": "npx base-native add day-ring",
+  "manualImport": "import { DayRing } from 'base-native/day-ring'",
+  "codeSample": "import { DayRing } from 'base-native/day-ring'\n\nexport function DayRingSample() {\n  return <DayRing />\n}",
+  "api": [
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a width."
+    }
+  ]
+}

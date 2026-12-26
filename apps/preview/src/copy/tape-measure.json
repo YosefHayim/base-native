@@ -1,0 +1,18 @@
+{
+  "title": "Tape measure",
+  "description": "A tape you pull to set a height, a weight or any length.",
+  "exampleTitle": "Example",
+  "exampleNote": "As it starts.",
+  "exampleName": "Default",
+  "exampleApi": "<TapeMeasure />",
+  "installCommand": "npx base-native add tape-measure",
+  "manualImport": "import { TapeMeasure } from 'base-native/tape-measure'",
+  "codeSample": "import { TapeMeasure } from 'base-native/tape-measure'\n\nexport function TapeMeasureSample() {\n  return <TapeMeasure />\n}",
+  "api": [
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a width."
+    }
+  ]
+}

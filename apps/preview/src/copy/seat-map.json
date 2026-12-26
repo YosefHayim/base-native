@@ -1,0 +1,18 @@
+{
+  "title": "Seat map",
+  "description": "Pick places in a hall, a plane or a restaurant, alone or together.",
+  "exampleTitle": "Example",
+  "exampleNote": "As it starts.",
+  "exampleName": "Default",
+  "exampleApi": "<SeatMap />",
+  "installCommand": "npx base-native add seat-map",
+  "manualImport": "import { SeatMap } from 'base-native/seat-map'",
+  "codeSample": "import { SeatMap } from 'base-native/seat-map'\n\nexport function SeatMapSample() {\n  return <SeatMap />\n}",
+  "api": [
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a width."
+    }
+  ]
+}

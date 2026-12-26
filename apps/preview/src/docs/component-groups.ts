@@ -26,6 +26,7 @@ export const componentGroups: readonly ComponentGroup[] = [
       '/components/mobile-app-store-buttons',
       '/components/play-button',
       '/components/undo-button',
+      '/components/thumb-menu',
     ],
   },
   {
@@ -67,6 +68,9 @@ export const componentGroups: readonly ComponentGroup[] = [
       '/components/bill-splitter',
       '/components/time-zone-ribbon',
       '/components/price-tug',
+      '/components/tape-measure',
+      '/components/day-ring',
+      '/components/seat-map',
     ],
   },
   {
@@ -128,6 +132,8 @@ export const componentGroups: readonly ComponentGroup[] = [
       '/components/pull-to-refresh',
       '/components/confetti',
       '/components/live-pill',
+      '/components/offline-outbox',
+      '/components/permission-preview',
     ],
   },
   {
@@ -140,6 +146,9 @@ export const componentGroups: readonly ComponentGroup[] = [
       '/components/scratch-card',
       '/components/envelope',
       '/components/habit-garden',
+      '/components/sort-deck',
+      '/components/receipt-printer',
+      '/components/photo-pile',
     ],
   },
   {
@@ -186,6 +195,7 @@ export const componentGroups: readonly ComponentGroup[] = [
       '/components/peek',
       '/components/savings-jar',
       '/components/sun-path',
+      '/components/journey-line',
     ],
   },
   {
@@ -229,6 +239,8 @@ export const componentGroups: readonly ComponentGroup[] = [
       '/components/voice-orb',
       '/components/source-peek',
       '/components/confidence-text',
+      '/components/voice-note',
+      '/components/memory-shelf',
     ],
   },
   {

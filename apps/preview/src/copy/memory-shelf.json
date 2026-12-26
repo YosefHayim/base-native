@@ -1,0 +1,18 @@
+{
+  "title": "Memory shelf",
+  "description": "What an assistant remembers, as notes you can correct, pause or throw away.",
+  "exampleTitle": "Example",
+  "exampleNote": "As it starts.",
+  "exampleName": "Default",
+  "exampleApi": "<MemoryShelf />",
+  "installCommand": "npx base-native add memory-shelf",
+  "manualImport": "import { MemoryShelf } from 'base-native/memory-shelf'",
+  "codeSample": "import { MemoryShelf } from 'base-native/memory-shelf'\n\nexport function MemoryShelfSample() {\n  return <MemoryShelf />\n}",
+  "api": [
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a width."
+    }
+  ]
+}
