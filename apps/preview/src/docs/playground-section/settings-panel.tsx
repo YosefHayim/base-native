@@ -15,7 +15,6 @@ interface SettingsPanelProps {
   settings: readonly Setting[]
   shownValues: SettingValues
   layout: PanelLayout
-  hasChanges: boolean
   onChange: (settingId: string, nextValue: unknown) => void
   onReset: () => void
 }
@@ -28,7 +27,6 @@ export function SettingsPanel({
   settings,
   shownValues,
   layout,
-  hasChanges,
   onChange,
   onReset,
 }: SettingsPanelProps) {
@@ -63,7 +61,7 @@ export function SettingsPanel({
         <Text aria-level={3} role="heading" style={looks.title}>
           {en.playgroundSettings}
         </Text>
-        {hasChanges && <ResetButton onPress={onReset} />}
+        <ResetButton onPress={onReset} />
       </View>
 
       <View style={[looks.settings, layout == 'above' && looks.settingsInRows]}>
@@ -114,9 +112,7 @@ function describeLooks(theme: Theme) {
     panelBelow: {
       borderTopWidth: 1,
     },
-    // As tall as the reset button, so the settings stay put when it appears.
     header: {
-      height: 28,
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'space-between',

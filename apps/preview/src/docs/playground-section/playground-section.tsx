@@ -39,12 +39,6 @@ export function PlaygroundSection({ playground }: PlaygroundSectionProps) {
   const drawing = drawWithSettings(playground, changedValues)
   const codeSample = writeCodeSample(playground, drawing)
 
-  const hasChanges = Object.keys(changedValues).some(
-    function differsFromStart(settingId) {
-      return changedValues[settingId] != startValues[settingId]
-    },
-  )
-
   function handleChange(settingId: string, nextValue: unknown) {
     setChangedValues(function keepOtherChanges(currentValues) {
       return { ...currentValues, [settingId]: nextValue }
@@ -86,7 +80,6 @@ export function PlaygroundSection({ playground }: PlaygroundSectionProps) {
         </View>
 
         <SettingsPanel
-          hasChanges={hasChanges}
           layout={pickPanelLayout(isNarrow, isWide)}
           settings={listPanelSettings(playground)}
           shownValues={shownValues}

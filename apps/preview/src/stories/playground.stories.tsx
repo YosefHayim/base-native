@@ -6,6 +6,7 @@ import { PlaygroundSection } from '@/docs/playground-section/playground-section'
 import { buttonPlayground } from '@/docs/playgrounds/button'
 import { dialogPlayground } from '@/docs/playgrounds/dialog'
 import { switchPlayground } from '@/docs/playgrounds/switch'
+import { tagsInputPlayground } from '@/docs/playgrounds/tags-input'
 
 import en from '../en.json'
 
@@ -22,8 +23,6 @@ type PlayStep = Parameters<NonNullable<Story['play']>>[0]
 async function changeThenReset({ canvas, userEvent }: PlayStep) {
   const label = canvas.getByRole('textbox')
 
-  await expect(canvas.queryByText(en.playgroundReset)).toBeNull()
-
   await userEvent.clear(label)
   await userEvent.type(label, 'Pay now')
 
@@ -37,12 +36,30 @@ async function changeThenReset({ canvas, userEvent }: PlayStep) {
   await expect(
     canvas.getByRole('button', { name: en.dialogSave }),
   ).toBeVisible()
-  await expect(canvas.queryByText(en.playgroundReset)).toBeNull()
 }
 
 export const ChangeThenReset: Story = {
   args: { playground: buttonPlayground },
   play: changeThenReset,
+}
+
+async function addATagThenReset({ canvas, userEvent }: PlayStep) {
+  const [tagField] = canvas.getAllByRole('textbox')
+
+  if (tagField == null) {
+    throw new Error('The field for a new tag is missing on the stage.')
+  }
+
+  await userEvent.type(tagField, 'zebra{Enter}')
+  await expect(canvas.getByText('zebra')).toBeVisible()
+
+  await userEvent.click(canvas.getByText(en.playgroundReset))
+  await expect(canvas.queryByText('zebra')).toBeNull()
+}
+
+export const UseTheControlThenReset: Story = {
+  args: { playground: tagsInputPlayground },
+  play: addATagThenReset,
 }
 
 async function pressOnStageAndInPanel({ canvas, userEvent }: PlayStep) {
