@@ -50,6 +50,11 @@
       "name": "ContentDivider kind",
       "kind": "singleLine | dualLine | backgroundFill",
       "notes": "Lines beside, lines above and below, or filled band. Required."
+    },
+    {
+      "name": "ContentDivider style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside of the divider."
     }
   ],
   "showcaseTitle": "City Museum",

@@ -1,4 +1,11 @@
-import { Pressable, StyleSheet, Text, View } from 'react-native'
+import {
+  Pressable,
+  type StyleProp,
+  StyleSheet,
+  Text,
+  View,
+  type ViewStyle,
+} from 'react-native'
 
 import type { EntrancePreset } from './entrance'
 import { ArrowDownMark, ArrowUpMark } from './marks'
@@ -69,6 +76,7 @@ interface SortableTableProps {
   onTurnPage: (nextPageNumber: number) => void
   roster: SortableTableRoster
   sortPage: SortableTableSortPage
+  style?: StyleProp<ViewStyle>
 }
 
 interface RankedLine {
@@ -270,6 +278,7 @@ export function SortableTable({
   onTurnPage,
   roster,
   sortPage,
+  style,
 }: SortableTableProps) {
   const looks = useLooks(describeLooks)
   const sortedPage = pickSortedTablePage(
@@ -303,7 +312,7 @@ export function SortableTable({
   }
 
   return (
-    <Table entrance={entrance} style={looks.frame}>
+    <Table entrance={entrance} style={[looks.frame, style]}>
       <TableHeader>
         <TableRow>
           {roster.columns.map((column) => (

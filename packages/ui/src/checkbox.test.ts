@@ -1,6 +1,43 @@
+import type { ReactElement } from 'react'
 import { describe, expect, test } from 'vitest'
 
-import { pickCheckboxMark, pickNextChecked } from './checkbox'
+import { CheckMark } from './check-mark'
+import { Checkbox, pickCheckboxMark, pickNextChecked } from './checkbox'
+import { Icon } from './icon'
+
+interface DrawnBranch {
+  children: ReactElement<DrawnBranch>
+}
+
+function readDrawnMark(checked: boolean | 'indeterminate') {
+  const entrance = Checkbox({ checked }) as ReactElement<DrawnBranch>
+  const box = entrance.props.children
+
+  return box.props.children
+}
+
+function drawsACheckWhenCheckedWithoutChildren() {
+  const mark = readDrawnMark(true)
+
+  expect(mark.type).toBe(CheckMark)
+}
+
+function drawsADashWhenIndeterminateWithoutChildren() {
+  const mark = readDrawnMark('indeterminate')
+
+  expect(mark.type).toBe(Icon)
+  expect(mark.props).toMatchObject({ name: 'minus' })
+}
+
+function describeCheckboxWithoutChildren() {
+  test('draws a check when checked', drawsACheckWhenCheckedWithoutChildren)
+  test(
+    'draws a dash when indeterminate',
+    drawsADashWhenIndeterminateWithoutChildren,
+  )
+}
+
+describe('Checkbox without children', describeCheckboxWithoutChildren)
 
 function returnsEmptyWhenUnchecked() {
   const mark = pickCheckboxMark(false)

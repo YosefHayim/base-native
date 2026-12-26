@@ -570,6 +570,41 @@
       "notes": "Default rise. Plays when it mounts."
     },
     {
+      "name": "ColorPicker style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout around the picker."
+    },
+    {
+      "name": "ColorPickerField style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the color field."
+    },
+    {
+      "name": "ColorPickerHueSlider style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout around the hue slider."
+    },
+    {
+      "name": "ColorPickerAlphaSlider style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout around the see-through slider."
+    },
+    {
+      "name": "ColorPickerFormats style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the row of buttons."
+    },
+    {
+      "name": "ColorPickerReadout style",
+      "kind": "StyleProp<TextStyle>",
+      "notes": "Extra style on the color code."
+    },
+    {
+      "name": "ColorPickerSwatches style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout around the swatches."
+    },
+    {
       "name": "ColorPickerHueSlider label",
       "kind": "string",
       "notes": "Name of the hue slider. Required."

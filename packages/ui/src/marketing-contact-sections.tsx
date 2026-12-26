@@ -1,5 +1,11 @@
 import { type ReactElement, useState } from 'react'
-import { StyleSheet, Text, View, type ViewStyle } from 'react-native'
+import {
+  type StyleProp,
+  StyleSheet,
+  Text,
+  View,
+  type ViewStyle,
+} from 'react-native'
 import Svg, { Circle, Path, Rect } from 'react-native-svg'
 
 import { Button, type ButtonVariant } from './button'
@@ -92,6 +98,7 @@ export interface MarketingContactDraft {
 export interface MarketingContactSectionProps {
   align?: MarketingContactAlign
   copy: MarketingContactCopy
+  style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
   isFramed?: boolean
   layout: MarketingContactLayout
@@ -751,6 +758,7 @@ function showContactBody(
 export function MarketingContactSection({
   align = 'start',
   copy,
+  style,
   entrance = 'rise',
   isFramed = true,
   layout,
@@ -771,7 +779,7 @@ export function MarketingContactSection({
   }
 
   return (
-    <Entrance preset={entrance} style={sectionLooks}>
+    <Entrance preset={entrance} style={[sectionLooks, style]}>
       <View style={[looks.inner, pickAlignLook(align, looks)]}>
         <SectionHeading align={align} copy={copy} tone={tone} />
         {body}

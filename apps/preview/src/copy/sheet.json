@@ -56,6 +56,11 @@
       "notes": "What the control draws."
     },
     {
+      "name": "Sheet style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra style on the panel that opens."
+    },
+    {
       "name": "Sheet entrance",
       "kind": "none | fade | rise",
       "notes": "Default rise. Plays when it mounts."

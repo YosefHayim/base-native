@@ -17,9 +17,11 @@ import {
   type PanResponderGestureState,
   Platform,
   Pressable,
+  type StyleProp,
   StyleSheet,
   Text,
   View,
+  type ViewStyle,
 } from 'react-native'
 
 import { Entrance, type EntrancePreset } from './entrance'
@@ -57,6 +59,7 @@ interface ImageViewerProps {
   defaultPlace?: number
   onPlaceChange?: (nextPlace: number) => void
   stage?: ImageViewerStage
+  style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
 
@@ -129,6 +132,7 @@ interface PictureShellProps {
   stage: ImageViewerStage
   fade: Animated.Value
   onRequestClose: () => void
+  screenStyle: StyleProp<ViewStyle> | undefined
   children: ReactNode
 }
 
@@ -288,6 +292,7 @@ function PictureShell({
   stage,
   fade,
   onRequestClose,
+  screenStyle,
   children,
 }: PictureShellProps) {
   const looks = useLooks(describeLooks)
@@ -302,7 +307,7 @@ function PictureShell({
           transparent
           visible
         >
-          <Animated.View style={[looks.screen, stageFade]}>
+          <Animated.View style={[looks.screen, stageFade, screenStyle]}>
             {children}
           </Animated.View>
         </Modal>
@@ -327,6 +332,7 @@ export function ImageViewer({
   defaultPlace = 0,
   onPlaceChange,
   stage = 'screen',
+  style,
   entrance = 'rise',
 }: ImageViewerProps) {
   const looks = useLooks(describeLooks)
@@ -638,9 +644,25 @@ export function ImageViewer({
     return null
   }
 
+  let frameStyle: StyleProp<ViewStyle> = null
+  let screenStyle: StyleProp<ViewStyle> = null
+
+  if (stage == 'frame') {
+    frameStyle = style
+  }
+
+  if (stage == 'screen') {
+    screenStyle = style
+  }
+
   return (
-    <Entrance preset={entrance}>
-      <PictureShell fade={fade} onRequestClose={handleClosePress} stage={stage}>
+    <Entrance preset={entrance} style={frameStyle}>
+      <PictureShell
+        fade={fade}
+        onRequestClose={handleClosePress}
+        screenStyle={screenStyle}
+        stage={stage}
+      >
         <View style={looks.stage}>
           <View style={looks.topBar}>
             <ViewerControl

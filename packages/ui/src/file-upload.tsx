@@ -1,9 +1,11 @@
 import {
   Pressable,
   type PressableStateCallbackType,
+  type StyleProp,
   StyleSheet,
   Text,
   View,
+  type ViewStyle,
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
 
@@ -34,6 +36,7 @@ interface FileUploadProps {
   onRemove: (fileId: string) => void
   onRetry: (fileId: string) => void
   isDisabled?: boolean
+  style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
 
@@ -196,6 +199,7 @@ export function FileUpload({
   onRemove,
   onRetry,
   isDisabled = false,
+  style,
   entrance = 'rise',
 }: FileUploadProps) {
   const looks = useLooks(describeLooks)
@@ -221,7 +225,7 @@ export function FileUpload({
   const listedFiles = files.map(showFile)
 
   return (
-    <Entrance preset={entrance} style={looks.stack}>
+    <Entrance preset={entrance} style={[looks.stack, style]}>
       <View style={looks.stack}>
         <Pressable
           accessibilityLabel={prompt}

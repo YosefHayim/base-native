@@ -95,6 +95,7 @@ interface SelectProps {
   onOpenChange?: (open: boolean) => void
   disabled?: boolean
   children: ReactNode
+  style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
 
@@ -201,6 +202,7 @@ export function Select({
   onOpenChange,
   disabled = false,
   children,
+  style,
   entrance = 'rise',
 }: SelectProps) {
   const [storedChoice, setStoredChoice] = useState(
@@ -351,7 +353,7 @@ export function Select({
   }
 
   return (
-    <Entrance preset={entrance}>
+    <Entrance preset={entrance} style={style}>
       <sharedSelect.Provider value={shared}>
         <sharedSelectList.Provider value={listNode}>
           {children}

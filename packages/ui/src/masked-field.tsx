@@ -1,4 +1,5 @@
 import { useLayoutEffect, useState } from 'react'
+import type { StyleProp, ViewStyle } from 'react-native'
 
 import type { EntrancePreset } from './entrance'
 import { type FieldKind, TextField } from './text-field'
@@ -11,6 +12,7 @@ interface MaskedFieldProps {
   maskKind: MaskKind
   digits: string
   onType: (digits: string) => void
+  style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
 
@@ -20,6 +22,7 @@ export function MaskedField({
   maskKind,
   digits,
   onType,
+  style,
   entrance = 'rise',
 }: MaskedFieldProps) {
   const masked = fillMask(maskKind, digits)
@@ -78,6 +81,7 @@ export function MaskedField({
       fieldKind={fieldKind}
       label={label}
       placeholder={placeholder}
+      style={style}
       typedText={shown}
       onType={handleType}
     />

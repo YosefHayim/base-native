@@ -9,6 +9,7 @@ import {
   Animated,
   Modal,
   Pressable,
+  type StyleProp,
   StyleSheet,
   Text,
   View,
@@ -31,6 +32,7 @@ interface DialogProps {
   showCloseButton?: boolean
   layout?: DialogLayout
   children: ReactNode
+  style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
 
@@ -136,6 +138,7 @@ export function Dialog({
   showCloseButton = true,
   layout = 'stacked',
   children,
+  style,
   entrance = 'rise',
 }: DialogProps) {
   const looks = useLooks(describeLooks)
@@ -228,6 +231,7 @@ export function Dialog({
               looks.card,
               cardArrangement,
               { opacity: fade, transform: [{ scale: cardScale }] },
+              style,
             ]}
           >
             <DialogFace

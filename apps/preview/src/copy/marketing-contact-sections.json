@@ -67,6 +67,11 @@
       "notes": "Default street. Chooses the original SVG map drawing."
     },
     {
+      "name": "MarketingContactSection style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outer section."
+    },
+    {
       "name": "MarketingContactSection entrance",
       "kind": "none | fade | rise",
       "notes": "Default rise. Plays when the section mounts."

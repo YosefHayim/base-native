@@ -1,3 +1,4 @@
+import type { StyleProp, ViewStyle } from 'react-native'
 import { SvgXml } from 'react-native-svg'
 
 import { Entrance, type EntrancePreset } from './entrance'
@@ -14,6 +15,7 @@ interface FileIconProps {
   size?: FileIconSize
   width?: number
   height?: number
+  style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
 
@@ -23,6 +25,7 @@ export function FileIcon({
   size = 'm',
   width,
   height,
+  style,
   entrance = 'rise',
 }: FileIconProps) {
   const artwork = readFileArtwork(kind, tone)
@@ -39,7 +42,7 @@ export function FileIcon({
   const drawnArtwork = artwork.replaceAll(' aria-hidden="true"', '')
 
   return (
-    <Entrance preset={entrance}>
+    <Entrance preset={entrance} style={style}>
       <SvgXml height={drawnHeight} width={drawnWidth} xml={drawnArtwork} />
     </Entrance>
   )

@@ -4,9 +4,11 @@ import {
   type LayoutChangeEvent,
   Platform,
   Pressable,
+  type StyleProp,
   StyleSheet,
   Text,
   View,
+  type ViewStyle,
 } from 'react-native'
 
 import { Entrance, type EntrancePreset } from './entrance'
@@ -32,6 +34,7 @@ interface TabBarProps {
   activeName?: string
   defaultActiveName?: string
   onActiveNameChange?: (nextName: string) => void
+  style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
 
@@ -107,6 +110,7 @@ export function TabBar({
   activeName: passedName,
   defaultActiveName,
   onActiveNameChange,
+  style,
   entrance = 'rise',
 }: TabBarProps) {
   const looks = useLooks(describeLooks)
@@ -157,7 +161,7 @@ export function TabBar({
   }
 
   return (
-    <Entrance preset={entrance} style={looks.entrance}>
+    <Entrance preset={entrance} style={[looks.entrance, style]}>
       <View accessibilityRole="tablist" style={looks.bar}>
         <TabBarIndicatorSlot frame={activeFrame} />
         {tabs.map(showTab)}

@@ -130,7 +130,7 @@ export function Table({
         <ScrollView
           contentContainerStyle={looks.scrollContent}
           horizontal
-          style={scrollLook}
+          style={looks.scroll}
         >
           <View style={looks.column}>{children}</View>
         </ScrollView>

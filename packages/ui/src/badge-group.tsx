@@ -1,4 +1,11 @@
-import { Pressable, StyleSheet, Text, View } from 'react-native'
+import {
+  Pressable,
+  type StyleProp,
+  StyleSheet,
+  Text,
+  View,
+  type ViewStyle,
+} from 'react-native'
 import Svg, { Path } from 'react-native-svg'
 
 import { Entrance, type EntrancePreset } from './entrance'
@@ -9,6 +16,7 @@ interface BadgeGroupProps {
   badge: string
   label: string
   onPress?: () => void
+  style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
 
@@ -55,6 +63,7 @@ export function BadgeGroup({
   badge,
   label,
   onPress,
+  style,
   entrance = 'rise',
 }: BadgeGroupProps) {
   const looks = useLooks(describeLooks)
@@ -71,7 +80,7 @@ export function BadgeGroup({
 
   if (hasPress) {
     return (
-      <Entrance preset={entrance}>
+      <Entrance preset={entrance} style={style}>
         <Pressable
           accessibilityRole="button"
           onPress={press}
@@ -84,7 +93,7 @@ export function BadgeGroup({
   }
 
   return (
-    <Entrance preset={entrance}>
+    <Entrance preset={entrance} style={style}>
       <View style={looks.row}>
         <BadgeGroupBody badge={badge} label={label} />
       </View>

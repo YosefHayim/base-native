@@ -20,6 +20,11 @@
   "codeSample": "import { BrandIcon } from 'base-native/brand-icon'\n\nexport function GoogleMark() {\n  return <BrandIcon name=\"google\" width={24} />\n}",
   "api": [
     {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the icon."
+    },
+    {
       "name": "name",
       "kind": "BrandIconName",
       "notes": "Required. Picks the registered mark."

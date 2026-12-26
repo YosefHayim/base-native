@@ -80,6 +80,11 @@
       "notes": "Runs when someone presses the button."
     },
     {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside of the button."
+    },
+    {
       "name": "entrance",
       "kind": "none | fade | rise",
       "notes": "Default rise. Plays when it mounts."
@@ -98,6 +103,11 @@
       "name": "UtilityCloseButton size",
       "kind": "extraSmall | small | medium | large",
       "notes": "Default medium. Shared with UtilityButton."
+    },
+    {
+      "name": "UtilityCloseButton style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside of the close button."
     }
   ]
 }

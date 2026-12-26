@@ -313,6 +313,11 @@
       "notes": "Legal links, back-to-top words, and side by side or stacked. Required."
     },
     {
+      "name": "Footer block style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside of each footer block."
+    },
+    {
       "name": "Footer block tone",
       "kind": "MarketingFooterTone",
       "notes": "Required on each exported footer block."

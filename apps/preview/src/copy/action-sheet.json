@@ -51,6 +51,31 @@
       "notes": "The trigger and the panel."
     },
     {
+      "name": "ActionSheet style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout around the trigger and panel in the page."
+    },
+    {
+      "name": "ActionSheetPanel style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the panel."
+    },
+    {
+      "name": "ActionSheetGroup style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the card of choices."
+    },
+    {
+      "name": "ActionSheetChoice style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the choice."
+    },
+    {
+      "name": "ActionSheetCancel style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the cancel choice."
+    },
+    {
       "name": "ActionSheet entrance",
       "kind": "none | fade | rise",
       "notes": "Default rise. Plays when it mounts."

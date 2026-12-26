@@ -1,5 +1,11 @@
 import type { ReactNode } from 'react'
-import { Pressable, StyleSheet, View } from 'react-native'
+import {
+  Pressable,
+  type StyleProp,
+  StyleSheet,
+  View,
+  type ViewStyle,
+} from 'react-native'
 import Svg, { Path, Rect } from 'react-native-svg'
 
 import { Entrance, type EntrancePreset } from './entrance'
@@ -25,6 +31,7 @@ interface PlayButtonProps {
   mark?: PlayMarkKind
   size?: PlayButtonSize
   onPress?: () => void
+  style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
 
@@ -80,6 +87,7 @@ export function PlayButton({
   mark = 'play',
   size = 'm',
   onPress,
+  style,
   entrance = 'rise',
 }: PlayButtonProps) {
   const theme = useTheme()
@@ -108,7 +116,7 @@ export function PlayButton({
 
   if (hasPress) {
     return (
-      <Entrance preset={entrance} style={frame}>
+      <Entrance preset={entrance} style={[frame, style]}>
         <Pressable
           accessibilityLabel={readMarkName(mark)}
           accessibilityRole="button"
@@ -122,7 +130,7 @@ export function PlayButton({
   }
 
   return (
-    <Entrance preset={entrance} style={frame}>
+    <Entrance preset={entrance} style={[frame, style]}>
       <View style={plate}>
         <PlayGlyph mark={mark} side={side} />
       </View>

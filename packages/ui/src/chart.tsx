@@ -44,6 +44,7 @@ interface ChartContainerProps {
 
 interface ChartTooltipProps {
   children: ReactNode
+  style?: StyleProp<ViewStyle>
 }
 
 interface ChartTooltipContentProps {
@@ -55,6 +56,7 @@ interface ChartTooltipContentProps {
 
 interface ChartLegendProps {
   children: ReactNode
+  style?: StyleProp<ViewStyle>
 }
 
 interface ChartLegendContentProps {
@@ -229,7 +231,7 @@ export function ChartContainer({
   return (
     <Entrance preset={entrance} style={columnStyle}>
       <sharedChart.Provider value={config}>
-        <View accessibilityLabel={seriesLabels} style={columnStyle}>
+        <View accessibilityLabel={seriesLabels} style={looks.column}>
           {children}
         </View>
       </sharedChart.Provider>
@@ -908,12 +910,24 @@ function isBothMissing(label: string | undefined, amount: string | undefined) {
   return isAmountMissing
 }
 
-export function ChartTooltip({ children }: ChartTooltipProps) {
-  return children
+export function ChartTooltip({ children, style }: ChartTooltipProps) {
+  const isStyleMissing = style == null
+
+  if (isStyleMissing) {
+    return children
+  }
+
+  return <View style={style}>{children}</View>
 }
 
-export function ChartLegend({ children }: ChartLegendProps) {
-  return children
+export function ChartLegend({ children, style }: ChartLegendProps) {
+  const isStyleMissing = style == null
+
+  if (isStyleMissing) {
+    return children
+  }
+
+  return <View style={style}>{children}</View>
 }
 
 export function ChartStyle(): null {

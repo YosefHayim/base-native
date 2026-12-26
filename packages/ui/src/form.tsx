@@ -28,6 +28,7 @@ interface FormFieldProps {
   name: string
   error?: string | null
   children: ReactNode
+  style?: StyleProp<ViewStyle>
 }
 
 interface FormItemProps {
@@ -64,19 +65,33 @@ export function Form({ children, style, entrance = 'rise' }: FormProps) {
 
   return (
     <Entrance preset={entrance} style={[looks.column, style]}>
-      <View style={[looks.column, looks.rows, style]}>{children}</View>
+      <View style={[looks.column, looks.rows]}>{children}</View>
     </Entrance>
   )
 }
 
-export function FormField({ name, error = null, children }: FormFieldProps) {
+export function FormField({
+  name,
+  error = null,
+  children,
+  style,
+}: FormFieldProps) {
   const id = useId()
 
   const fieldShare: FormFieldShare = { name, error, id }
+  const isStyleMissing = style == null
+
+  if (isStyleMissing) {
+    return (
+      <sharedFormField.Provider value={fieldShare}>
+        {children}
+      </sharedFormField.Provider>
+    )
+  }
 
   return (
     <sharedFormField.Provider value={fieldShare}>
-      {children}
+      <View style={style}>{children}</View>
     </sharedFormField.Provider>
   )
 }

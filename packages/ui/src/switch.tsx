@@ -1,5 +1,11 @@
 import { useEffect, useState } from 'react'
-import { Animated, Pressable, StyleSheet } from 'react-native'
+import {
+  Animated,
+  Pressable,
+  type StyleProp,
+  StyleSheet,
+  type ViewStyle,
+} from 'react-native'
 
 import { Entrance, type EntrancePreset } from './entrance'
 import type { Theme } from './theme'
@@ -13,6 +19,7 @@ interface SwitchProps {
   onToggle: (nextIsOn: boolean) => void
   isDisabled?: boolean
   size?: SwitchSize
+  style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
 
@@ -21,6 +28,7 @@ export function Switch({
   onToggle,
   isDisabled = false,
   size = 'medium',
+  style,
   entrance = 'rise',
 }: SwitchProps) {
   const looks = useLooks(describeLooks)
@@ -67,7 +75,7 @@ export function Switch({
   )
 
   return (
-    <Entrance preset={entrance} style={chosenSize.track}>
+    <Entrance preset={entrance} style={[chosenSize.track, style]}>
       <Pressable
         accessibilityRole="switch"
         accessibilityState={{ checked: isOn, disabled: isDisabled }}

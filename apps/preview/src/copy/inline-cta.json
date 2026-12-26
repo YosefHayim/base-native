@@ -89,6 +89,11 @@
       "notes": "Called when a typed address is sent. Email layout."
     },
     {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outer card."
+    },
+    {
       "name": "entrance",
       "kind": "none | fade | rise",
       "notes": "Default rise. Plays when it mounts."

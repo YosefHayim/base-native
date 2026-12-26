@@ -74,6 +74,7 @@ interface ActionSheetProps {
   defaultOpen?: boolean
   onOpenChange?: (nextOpen: boolean) => void
   children: ReactNode
+  style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
 
@@ -82,6 +83,7 @@ export function ActionSheet({
   defaultOpen = false,
   onOpenChange,
   children,
+  style,
   entrance = 'rise',
 }: ActionSheetProps) {
   const { isOpen, changeOpen } = useControlledOpen(
@@ -96,7 +98,7 @@ export function ActionSheet({
   }
 
   return (
-    <Entrance preset={entrance}>
+    <Entrance preset={entrance} style={style}>
       <sharedActionSheetOpen.Provider value={openFlags}>
         {children}
       </sharedActionSheetOpen.Provider>
@@ -143,24 +145,27 @@ export function ActionSheetTrigger({
 interface ActionSheetPanelProps {
   children: ReactNode
   isDocked?: boolean
+  style?: StyleProp<ViewStyle>
 }
 
 export function ActionSheetPanel({
   children,
   isDocked = false,
+  style,
 }: ActionSheetPanelProps) {
   if (isDocked) {
-    return <ActionSheetDock>{children}</ActionSheetDock>
+    return <ActionSheetDock style={style}>{children}</ActionSheetDock>
   }
 
-  return <ActionSheetOverlay>{children}</ActionSheetOverlay>
+  return <ActionSheetOverlay style={style}>{children}</ActionSheetOverlay>
 }
 
 interface ActionSheetDockProps {
   children: ReactNode
+  style: StyleProp<ViewStyle> | undefined
 }
 
-function ActionSheetDock({ children }: ActionSheetDockProps) {
+function ActionSheetDock({ children, style }: ActionSheetDockProps) {
   const looks = useLooks(describeLooks)
   const openFlags = useActionSheetOpen()
   const isClosed = openFlags.isOpen == false
@@ -174,7 +179,7 @@ function ActionSheetDock({ children }: ActionSheetDockProps) {
   }
 
   return (
-    <View style={looks.dockedFrame}>
+    <View style={[looks.dockedFrame, style]}>
       <Pressable onPress={handleMaskPress} style={looks.mask} />
       <View pointerEvents="box-none" style={looks.panel}>
         {children}
@@ -185,9 +190,10 @@ function ActionSheetDock({ children }: ActionSheetDockProps) {
 
 interface ActionSheetOverlayProps {
   children: ReactNode
+  style: StyleProp<ViewStyle> | undefined
 }
 
-function ActionSheetOverlay({ children }: ActionSheetOverlayProps) {
+function ActionSheetOverlay({ children, style }: ActionSheetOverlayProps) {
   const looks = useLooks(describeLooks)
   const openFlags = useActionSheetOpen()
   const isOpen = openFlags.isOpen
@@ -277,7 +283,11 @@ function ActionSheetOverlay({ children }: ActionSheetOverlayProps) {
         <Animated.View
           accessibilityViewIsModal
           pointerEvents="box-none"
-          style={[looks.panel, { transform: [{ translateY: panelTravel }] }]}
+          style={[
+            looks.panel,
+            { transform: [{ translateY: panelTravel }] },
+            style,
+          ]}
         >
           {children}
         </Animated.View>
@@ -298,19 +308,21 @@ interface ActionSheetGroupProps {
   children: ReactNode
   title?: string
   description?: string
+  style?: StyleProp<ViewStyle>
 }
 
 export function ActionSheetGroup({
   children,
   title,
   description,
+  style,
 }: ActionSheetGroupProps) {
   const looks = useLooks(describeLooks)
   const headingTitle = title ?? null
   const headingDescription = description ?? null
 
   return (
-    <View style={looks.group}>
+    <View style={[looks.group, style]}>
       <ActionSheetHeading
         description={headingDescription}
         title={headingTitle}
@@ -384,6 +396,7 @@ interface ActionSheetChoiceProps {
   tone?: ActionSheetTone
   isDisabled?: boolean
   onPress?: () => void
+  style?: StyleProp<ViewStyle>
 }
 
 export function ActionSheetChoice({
@@ -391,6 +404,7 @@ export function ActionSheetChoice({
   tone = 'plain',
   isDisabled = false,
   onPress,
+  style,
 }: ActionSheetChoiceProps) {
   const looks = useLooks(describeLooks)
   const openFlags = useActionSheetOpen()
@@ -425,16 +439,16 @@ export function ActionSheetChoice({
     const isBlocked = isDisabled
 
     if (isBlocked) {
-      return [looks.choice, looks.choiceDisabled]
+      return [looks.choice, looks.choiceDisabled, style]
     }
 
     const isPressed = pressed
 
     if (isPressed) {
-      return [looks.choice, looks.pressedPlate]
+      return [looks.choice, looks.pressedPlate, style]
     }
 
-    return looks.choice
+    return [looks.choice, style]
   }
 
   return (
@@ -452,9 +466,10 @@ export function ActionSheetChoice({
 
 interface ActionSheetCancelProps {
   label: string
+  style?: StyleProp<ViewStyle>
 }
 
-export function ActionSheetCancel({ label }: ActionSheetCancelProps) {
+export function ActionSheetCancel({ label, style }: ActionSheetCancelProps) {
   const looks = useLooks(describeLooks)
   const openFlags = useActionSheetOpen()
 
@@ -473,10 +488,10 @@ export function ActionSheetCancel({ label }: ActionSheetCancelProps) {
     const isPressed = pressed
 
     if (isPressed) {
-      return [looks.cancel, looks.pressedPlate]
+      return [looks.cancel, looks.pressedPlate, style]
     }
 
-    return looks.cancel
+    return [looks.cancel, style]
   }
 
   return (

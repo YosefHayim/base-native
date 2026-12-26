@@ -7,9 +7,11 @@ import {
   type ViewStyle,
 } from 'react-native'
 
+import { CheckMark } from './check-mark'
 import { Entrance, type EntrancePreset } from './entrance'
+import { Icon } from './icon'
 import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
+import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
 type CheckboxChecked = boolean | 'indeterminate'
 
@@ -33,6 +35,7 @@ export function Checkbox({
   entrance = 'rise',
 }: CheckboxProps) {
   const looks = useLooks(describeLooks)
+  const theme = useTheme()
   const mark = pickCheckboxMark(checked)
   const accessibilityChecked = pickAccessibilityChecked(mark)
 
@@ -59,10 +62,10 @@ export function Checkbox({
     const isPressBlocked = disabled
 
     if (isPressBlocked) {
-      return [looks.box, boxFill, looks.disabled, style]
+      return [looks.box, boxFill, looks.disabled]
     }
 
-    return [looks.box, boxFill, style]
+    return [looks.box, boxFill]
   }
 
   function showCheckboxMark() {
@@ -75,7 +78,20 @@ export function Checkbox({
     const isThereNoMark = children == null
 
     if (isThereNoMark) {
-      return null
+      const isMixed = mark == 'mixed'
+
+      if (isMixed) {
+        return (
+          <Icon
+            color="primaryForeground"
+            height={MIXED_MARK_SIDE}
+            name="minus"
+            width={MIXED_MARK_SIDE}
+          />
+        )
+      }
+
+      return <CheckMark color={theme.primaryForeground} />
     }
 
     const isGlyphWords = typeof children == 'string'
@@ -108,6 +124,8 @@ export function Checkbox({
     </Entrance>
   )
 }
+
+const MIXED_MARK_SIDE = 14
 
 function describeLooks(theme: Theme) {
   // The shadcn box is 16px. This theme keeps that length on the switch thumb.

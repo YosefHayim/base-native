@@ -99,6 +99,11 @@
       "notes": "\"dualTier\" adds a row of smaller links; \"simple\" hides it. Required."
     },
     {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout around the header."
+    },
+    {
       "name": "entrance",
       "kind": "none | fade | rise",
       "notes": "Default rise. Plays when it mounts."

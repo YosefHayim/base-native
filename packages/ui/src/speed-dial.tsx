@@ -3,9 +3,11 @@ import {
   Animated,
   Platform,
   Pressable,
+  type StyleProp,
   StyleSheet,
   Text,
   View,
+  type ViewStyle,
 } from 'react-native'
 
 import { Entrance, type EntrancePreset } from './entrance'
@@ -43,6 +45,7 @@ interface SpeedDialOpenControl {
 
 interface SpeedDialProps extends SpeedDialLabels, SpeedDialOpenControl {
   buttons: readonly SpeedDialButton[]
+  style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
 
@@ -129,6 +132,7 @@ export function SpeedDial({
   onOpenChange,
   openLabel,
   shutLabel,
+  style,
   entrance = 'rise',
 }: SpeedDialProps) {
   const looks = useLooks(describeLooks)
@@ -209,7 +213,7 @@ export function SpeedDial({
   const roundLabel = pickRoundLabel(isOpen, openLabel, shutLabel)
 
   return (
-    <Entrance preset={entrance}>
+    <Entrance preset={entrance} style={style}>
       <View style={stageLook}>
         <SpeedDialScrim
           isOpen={isOpen}

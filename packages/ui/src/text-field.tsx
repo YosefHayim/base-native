@@ -1,10 +1,12 @@
 import { useId, useState } from 'react'
 import {
   type KeyboardTypeOptions,
+  type StyleProp,
   StyleSheet,
   Text,
   TextInput,
   View,
+  type ViewStyle,
 } from 'react-native'
 
 import { Entrance, type EntrancePreset } from './entrance'
@@ -22,6 +24,7 @@ interface TextFieldProps {
   fieldKind?: FieldKind
   isDisabled?: boolean
   isInvalid?: boolean
+  style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
 
@@ -33,6 +36,7 @@ export function TextField({
   fieldKind = 'text',
   isDisabled = false,
   isInvalid = false,
+  style,
   entrance = 'rise',
 }: TextFieldProps) {
   const looks = useLooks(describeLooks)
@@ -87,7 +91,7 @@ export function TextField({
   const shellLook = pickShellLook()
 
   return (
-    <Entrance preset={entrance}>
+    <Entrance preset={entrance} style={style}>
       <View style={shellLook}>
         <Text nativeID={labelId} style={looks.caption}>
           {label}

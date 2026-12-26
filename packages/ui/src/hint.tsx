@@ -9,9 +9,11 @@ import {
   type LayoutChangeEvent,
   Modal,
   Pressable,
+  type StyleProp,
   StyleSheet,
   Text,
   View,
+  type ViewStyle,
 } from 'react-native'
 
 import { Entrance, type EntrancePreset } from './entrance'
@@ -29,6 +31,7 @@ interface HintProps {
   open?: boolean
   defaultOpen?: boolean
   onOpenChange?: (nextOpen: boolean) => void
+  style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
 
@@ -69,6 +72,7 @@ export function Hint({
   open,
   defaultOpen = false,
   onOpenChange,
+  style,
   entrance = 'rise',
 }: HintProps) {
   const looks = useLooks(describeLooks)
@@ -149,7 +153,7 @@ export function Hint({
   const isHidden = isOpen == false
 
   return (
-    <View style={looks.anchor}>
+    <View style={[looks.anchor, style]}>
       <HintCallout
         controlWidth={controlWidth}
         entrance={entrance}

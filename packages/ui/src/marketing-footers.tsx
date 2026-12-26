@@ -111,6 +111,7 @@ interface FooterBrandProps {
   caption: string | null
   tone: MarketingFooterTone
   isCentered: boolean
+  style?: StyleProp<ViewStyle>
 }
 
 interface FooterLinksProps {
@@ -118,6 +119,7 @@ interface FooterLinksProps {
   count: number
   tone: MarketingFooterTone
   flow: 'row' | 'stack'
+  style?: StyleProp<ViewStyle>
   onLinkPress?: (label: string) => void
 }
 
@@ -127,6 +129,7 @@ interface FooterNewsletterProps {
   placeholder: string
   actionLabel: string
   tone: MarketingFooterTone
+  style?: StyleProp<ViewStyle>
   onSubscribePress?: () => void
 }
 
@@ -134,6 +137,7 @@ interface FooterFeatureProps {
   feature: MarketingFooterFeature
   copy: MarketingFooterCopy
   tone: MarketingFooterTone
+  style?: StyleProp<ViewStyle>
   onLinkPress?: (label: string) => void
   onSubscribePress?: () => void
 }
@@ -143,6 +147,7 @@ interface FooterMetaProps {
   backToTopLabel: string
   tone: MarketingFooterTone
   flow: 'row' | 'stack'
+  style?: StyleProp<ViewStyle>
   onLinkPress?: (label: string) => void
 }
 
@@ -185,13 +190,14 @@ export function MarketingFooterBrand({
   caption,
   tone,
   isCentered,
+  style,
 }: FooterBrandProps) {
   const looks = useLooks(describeLooks)
   const theme = useTheme()
   const ink = pickToneInk(tone, theme)
 
   return (
-    <View style={isCentered ? looks.brandCenter : looks.brandBlock}>
+    <View style={[isCentered ? looks.brandCenter : looks.brandBlock, style]}>
       <View style={looks.brandLine}>
         <View style={[looks.mark, { backgroundColor: ink.accent }]} />
         <Text style={[looks.brandName, { color: ink.foreground }]}>
@@ -211,6 +217,7 @@ export function MarketingFooterLinks({
   count,
   tone,
   flow,
+  style,
   onLinkPress,
 }: FooterLinksProps) {
   const looks = useLooks(describeLooks)
@@ -255,7 +262,7 @@ export function MarketingFooterLinks({
   }
 
   return (
-    <View style={flow == 'stack' ? looks.linkStack : looks.columns}>
+    <View style={[flow == 'stack' ? looks.linkStack : looks.columns, style]}>
       {shownGroups.map(showGroup)}
     </View>
   )
@@ -267,6 +274,7 @@ export function MarketingFooterNewsletter({
   placeholder,
   actionLabel,
   tone,
+  style,
   onSubscribePress,
 }: FooterNewsletterProps) {
   const looks = useLooks(describeLooks)
@@ -278,6 +286,7 @@ export function MarketingFooterNewsletter({
       style={[
         looks.feature,
         { backgroundColor: ink.panel, borderColor: ink.panelLine },
+        style,
       ]}
     >
       <Text style={[looks.featureTitle, { color: ink.foreground }]}>
@@ -311,6 +320,7 @@ export function MarketingFooterFeature({
   feature,
   copy,
   tone,
+  style,
   onLinkPress,
   onSubscribePress,
 }: FooterFeatureProps) {
@@ -337,13 +347,14 @@ export function MarketingFooterFeature({
           placeholder={copy.emailPlaceholder}
           title={copy.newsletterTitle}
           tone={tone}
+          style={style}
           {...(onSubscribePress ? { onSubscribePress } : {})}
         />
       )
 
     case 'social':
       return (
-        <View style={looks.pillRow}>
+        <View style={[looks.pillRow, style]}>
           {copy.socialLinks.map(function showSocial(label) {
             return (
               <Pressable
@@ -368,7 +379,7 @@ export function MarketingFooterFeature({
 
     case 'status':
       return (
-        <View style={looks.statusLine}>
+        <View style={[looks.statusLine, style]}>
           <View style={[looks.statusDot, { backgroundColor: ink.accent }]} />
           <Text style={[looks.statusText, { color: ink.foreground }]}>
             {copy.statusLabel}
@@ -381,7 +392,7 @@ export function MarketingFooterFeature({
 
     case 'language':
       return (
-        <View style={looks.pillRow}>
+        <View style={[looks.pillRow, style]}>
           <Text style={[looks.pillText, { color: ink.muted }]}>
             {copy.regionLabel}
           </Text>
@@ -408,6 +419,7 @@ export function MarketingFooterFeature({
           style={[
             looks.feature,
             { backgroundColor: ink.panel, borderColor: ink.panelLine },
+            style,
           ]}
         >
           <Text style={[looks.quote, { color: ink.foreground }]}>
@@ -425,6 +437,7 @@ export function MarketingFooterFeature({
           style={[
             looks.feature,
             { backgroundColor: ink.panel, borderColor: ink.panelLine },
+            style,
           ]}
         >
           <Text style={[looks.caption, { color: ink.muted }]}>
@@ -452,6 +465,7 @@ export function MarketingFooterMeta({
   backToTopLabel,
   tone,
   flow,
+  style,
   onLinkPress,
 }: FooterMetaProps) {
   const looks = useLooks(describeLooks)
@@ -482,7 +496,7 @@ export function MarketingFooterMeta({
   }
 
   return (
-    <View style={flow == 'stack' ? looks.metaStack : looks.meta}>
+    <View style={[flow == 'stack' ? looks.metaStack : looks.meta, style]}>
       <View
         style={[
           looks.metaLine,

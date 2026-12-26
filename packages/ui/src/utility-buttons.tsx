@@ -32,6 +32,7 @@ interface UtilityButtonProps {
   size?: UtilitySize
   isDisabled?: boolean
   onPress?: () => void
+  style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
 
@@ -41,11 +42,13 @@ interface UtilityCloseButtonProps {
   size?: UtilitySize
   isDisabled?: boolean
   onPress?: () => void
+  style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
 
 interface UtilityPressableProps {
   label: string
+  style: StyleProp<ViewStyle>
   look: StyleProp<ViewStyle>
   isDisabled: boolean
   entrance: EntrancePreset
@@ -83,6 +86,7 @@ export function UtilityButton({
   size = 'medium',
   isDisabled = false,
   onPress,
+  style,
   entrance = 'rise',
 }: UtilityButtonProps) {
   const theme = useTheme()
@@ -103,6 +107,7 @@ export function UtilityButton({
       isDisabled={isDisabled}
       label={label}
       look={[looks.plate, plateLook]}
+      style={style}
       {...(onPress ? { onPress } : {})}
     >
       <UtilityIcon
@@ -120,6 +125,7 @@ export function UtilityCloseButton({
   size = 'medium',
   isDisabled = false,
   onPress,
+  style,
   entrance = 'rise',
 }: UtilityCloseButtonProps) {
   const theme = useTheme()
@@ -140,6 +146,7 @@ export function UtilityCloseButton({
       isDisabled={isDisabled}
       label={label}
       look={[looks.plate, plateLook]}
+      style={style}
       {...(onPress ? { onPress } : {})}
     >
       <UtilityIcon
@@ -154,6 +161,7 @@ export function UtilityCloseButton({
 function UtilityPressable({
   label,
   look,
+  style,
   isDisabled,
   entrance,
   children,
@@ -184,7 +192,7 @@ function UtilityPressable({
   }
 
   return (
-    <Entrance preset={entrance}>
+    <Entrance preset={entrance} style={style}>
       <Pressable
         accessibilityLabel={label}
         accessibilityRole="button"

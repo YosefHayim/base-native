@@ -45,6 +45,11 @@
       "notes": "Default top. Top draws a line under the bar. Bottom draws a line above it."
     },
     {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout around the bar."
+    },
+    {
       "name": "entrance",
       "kind": "none | fade | rise",
       "notes": "Default rise. Plays when it mounts."

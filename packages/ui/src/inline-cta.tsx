@@ -1,5 +1,12 @@
 import { type ReactElement, useState } from 'react'
-import { type LayoutChangeEvent, StyleSheet, Text, View } from 'react-native'
+import {
+  type LayoutChangeEvent,
+  type StyleProp,
+  StyleSheet,
+  Text,
+  View,
+  type ViewStyle,
+} from 'react-native'
 
 import { Button } from './button'
 import { Entrance, type EntrancePreset } from './entrance'
@@ -76,14 +83,20 @@ interface InlineCtaReceipt {
   entrance?: EntrancePreset
 }
 
-export type InlineCtaProps =
-  | InlineCtaActions
-  | InlineCtaImage
-  | InlineCtaEmail
-  | InlineCtaChangePlan
-  | InlineCtaUpgrade
-  | InlineCtaPayment
-  | InlineCtaReceipt
+interface InlineCtaPlacement {
+  style?: StyleProp<ViewStyle>
+}
+
+export type InlineCtaProps = InlineCtaPlacement &
+  (
+    | InlineCtaActions
+    | InlineCtaImage
+    | InlineCtaEmail
+    | InlineCtaChangePlan
+    | InlineCtaUpgrade
+    | InlineCtaPayment
+    | InlineCtaReceipt
+  )
 
 interface EmailDraft {
   typedAddress: string
@@ -333,7 +346,7 @@ export function InlineCta(cta: InlineCtaProps) {
   }
 
   return (
-    <Entrance preset={entrance} style={looks.card}>
+    <Entrance preset={entrance} style={[looks.card, cta.style]}>
       {showArrangement(cta, draft, looks)}
     </Entrance>
   )

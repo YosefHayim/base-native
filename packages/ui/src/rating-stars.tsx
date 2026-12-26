@@ -1,5 +1,5 @@
 import { useId } from 'react'
-import { StyleSheet, View } from 'react-native'
+import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 import Svg, { ClipPath, Defs, G, Path, Rect } from 'react-native-svg'
 
 import { Entrance, type EntrancePreset } from './entrance'
@@ -23,6 +23,7 @@ interface RatingStarsProps {
   value: number
   color?: string
   size?: RatingSize
+  style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
 
@@ -92,6 +93,7 @@ export function RatingStars({
   color,
   size = 'm',
   value,
+  style,
   entrance = 'rise',
 }: RatingStarsProps) {
   const theme = useTheme()
@@ -107,7 +109,7 @@ export function RatingStars({
   const stars = starIndexes.map(pickStar)
 
   return (
-    <Entrance preset={entrance}>
+    <Entrance preset={entrance} style={style}>
       <View style={looks.row}>{stars.map(showRatingStar)}</View>
     </Entrance>
   )

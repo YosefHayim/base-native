@@ -3,9 +3,11 @@ import {
   Animated,
   Platform,
   Pressable,
+  type StyleProp,
   StyleSheet,
   Text,
   View,
+  type ViewStyle,
 } from 'react-native'
 
 import { Entrance, type EntrancePreset } from './entrance'
@@ -38,6 +40,7 @@ interface AppBarProps {
   commands: readonly AppBarCommand[]
   entrance?: EntrancePreset
   place?: AppBarPlace
+  style?: StyleProp<ViewStyle>
   title: string
 }
 
@@ -122,6 +125,7 @@ export function AppBar({
   commands,
   entrance = 'rise',
   place = 'top',
+  style,
   title,
 }: AppBarProps) {
   const looks = useLooks(describeLooks)
@@ -129,7 +133,7 @@ export function AppBar({
   const barLook = pickBarLook(place, looks)
 
   return (
-    <Entrance preset={entrance} style={looks.frame}>
+    <Entrance preset={entrance} style={[looks.frame, style]}>
       <View accessibilityRole="toolbar" style={barLook}>
         <Text accessibilityRole="header" numberOfLines={1} style={looks.title}>
           {title}

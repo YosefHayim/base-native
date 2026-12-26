@@ -1,4 +1,9 @@
-import { Pressable, StyleSheet } from 'react-native'
+import {
+  Pressable,
+  type StyleProp,
+  StyleSheet,
+  type ViewStyle,
+} from 'react-native'
 import Svg, { Circle, Path } from 'react-native-svg'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
@@ -9,6 +14,7 @@ interface ThemeToggleProps {
   label: string
   onThemeModeChange: (themeMode: ThemeMode) => void
   themeMode: ThemeMode
+  style?: StyleProp<ViewStyle>
 }
 
 interface ThemeIconProps {
@@ -66,6 +72,7 @@ export function ThemeToggle({
   label,
   onThemeModeChange,
   themeMode,
+  style,
 }: ThemeToggleProps) {
   const looks = useLooks(describeLooks)
 
@@ -86,7 +93,7 @@ export function ThemeToggle({
       accessibilityLabel={label}
       accessibilityRole="button"
       onPress={handlePress}
-      style={looks.hit}
+      style={[looks.hit, style]}
     >
       <ThemeIcon themeMode={themeMode} />
     </Pressable>

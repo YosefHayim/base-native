@@ -1,4 +1,4 @@
-import { StyleSheet, View } from 'react-native'
+import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 import { SvgXml } from 'react-native-svg'
 
 import { Entrance, type EntrancePreset } from './entrance'
@@ -26,6 +26,7 @@ interface FlagProps {
   size?: FlagSize
   width?: number
   height?: number
+  style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
 
@@ -35,6 +36,7 @@ export function Flag({
   size = 'm',
   width,
   height,
+  style,
   entrance = 'rise',
 }: FlagProps) {
   const artwork = readFlagArtwork(code, shape)
@@ -49,7 +51,7 @@ export function Flag({
   const drawnHeight = height ?? box.height
 
   return (
-    <Entrance preset={entrance}>
+    <Entrance preset={entrance} style={style}>
       <SvgXml height={drawnHeight} width={drawnWidth} xml={artwork} />
       <RoundEdge height={drawnHeight} shape={shape} width={drawnWidth} />
     </Entrance>

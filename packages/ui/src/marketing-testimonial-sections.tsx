@@ -72,6 +72,7 @@ export interface MarketingTestimonialsProps {
   copy: TestimonialSectionCopy
   entries: readonly TestimonialEntry[]
   variant: TestimonialVariant
+  style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
   onPrimaryPress?: () => void
 }
@@ -92,6 +93,7 @@ export interface TestimonialCardProps {
   tone?: TestimonialTone
   showVisual?: boolean
   showMetric?: boolean
+  style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
 
@@ -333,6 +335,7 @@ export function TestimonialCard({
   tone = 'plain',
   showVisual = false,
   showMetric = false,
+  style,
   entrance = 'none',
 }: TestimonialCardProps): ReactElement {
   const looks = useLooks(describeLooks)
@@ -345,7 +348,7 @@ export function TestimonialCard({
   const metric = showMetric ? <MetricStrip copy={copy} tone={tone} /> : null
 
   return (
-    <Entrance preset={entrance}>
+    <Entrance preset={entrance} style={style}>
       <View style={[looks.card, shapeLook, ink.plate, ink.border]}>
         {visual}
 
@@ -780,6 +783,7 @@ export function MarketingTestimonials({
   copy,
   entries,
   variant,
+  style,
   entrance = 'rise',
   onPrimaryPress,
 }: MarketingTestimonialsProps): ReactElement | null {
@@ -809,7 +813,7 @@ export function MarketingTestimonials({
   )
 
   return (
-    <Entrance preset={entrance} style={pickSectionLook(tone, looks)}>
+    <Entrance preset={entrance} style={[pickSectionLook(tone, looks), style]}>
       {layout}
     </Entrance>
   )

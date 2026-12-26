@@ -54,6 +54,7 @@ interface ActivityFeedItemProps {
   fileKind?: string
   isUnread?: boolean
   isConnectorShown?: boolean
+  style?: StyleProp<ViewStyle>
 }
 
 interface ActivityFeedProps {
@@ -130,6 +131,7 @@ export function ActivityFeedItem({
   fileKind = 'document',
   isUnread = false,
   isConnectorShown = false,
+  style,
 }: ActivityFeedItemProps) {
   const looks = useLooks(describeLooks)
   const [isStillUnread, setIsStillUnread] = useState(isUnread)
@@ -141,10 +143,10 @@ export function ActivityFeedItem({
 
   function pickActivityLook({ pressed }: { pressed: boolean }) {
     if (pressed) {
-      return [looks.activity, looks.activityPressed]
+      return [looks.activity, looks.activityPressed, style]
     }
 
-    return looks.activity
+    return [looks.activity, style]
   }
 
   return (

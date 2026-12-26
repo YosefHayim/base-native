@@ -4,9 +4,11 @@ import {
   Image,
   type LayoutChangeEvent,
   Pressable,
+  type StyleProp,
   StyleSheet,
   Text,
   View,
+  type ViewStyle,
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
 
@@ -35,6 +37,7 @@ interface VideoPlayerProps {
   size?: VideoPlayerSize
   thumbnailUrl?: string
   showThumbnailOverlay?: boolean
+  style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
 
@@ -444,6 +447,7 @@ export function VideoPlayer({
   size = 'md',
   thumbnailUrl,
   videoUrl,
+  style,
   entrance = 'rise',
 }: VideoPlayerProps) {
   const looks = useLooks(describeLooks)
@@ -540,7 +544,7 @@ export function VideoPlayer({
   }
 
   return (
-    <Entrance preset={entrance}>
+    <Entrance preset={entrance} style={style}>
       <AspectRatio ratio={16 / 9}>
         <View style={looks.stage}>
           <VideoSurface

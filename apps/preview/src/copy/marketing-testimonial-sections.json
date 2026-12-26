@@ -133,6 +133,11 @@
       "notes": "Required. One of the twenty-six listed layouts."
     },
     {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outer section."
+    },
+    {
       "name": "entrance",
       "kind": "none | fade | rise",
       "notes": "Default rise. Plays when the section mounts."
@@ -201,6 +206,11 @@
       "name": "TestimonialCard entry",
       "kind": "TestimonialEntry",
       "notes": "Required. The quote the card shows."
+    },
+    {
+      "name": "TestimonialCard style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside of the card."
     },
     {
       "name": "TestimonialCard entrance",

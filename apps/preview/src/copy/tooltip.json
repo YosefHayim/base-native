@@ -62,6 +62,11 @@
       "notes": "What the control draws."
     },
     {
+      "name": "Tooltip style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra style on the bubble."
+    },
+    {
       "name": "Tooltip entrance",
       "kind": "none | fade | rise",
       "notes": "Default rise. Plays when it mounts."

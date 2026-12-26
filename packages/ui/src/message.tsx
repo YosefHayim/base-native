@@ -80,11 +80,13 @@ type ReceiptLook = Looks['receiptSent'] | Looks['receiptRead']
 interface MessageStatusProps {
   receipt: MessageReceipt
   label: string
+  style?: StyleProp<ViewStyle>
 }
 
 interface MessageReactionProps {
   label: string
   count: number
+  style?: StyleProp<ViewStyle>
 }
 
 interface SentLine {
@@ -195,14 +197,14 @@ export function MessageFooter({ children, style }: MessageFooterProps) {
   )
 }
 
-export function MessageStatus({ receipt, label }: MessageStatusProps) {
+export function MessageStatus({ receipt, label, style }: MessageStatusProps) {
   const looks = useLooks(describeLooks)
   const receiptLook = pickReceiptLook(receipt, looks)
 
-  return <Text style={receiptLook}>{label}</Text>
+  return <Text style={[receiptLook, style]}>{label}</Text>
 }
 
-export function MessageReaction({ label, count }: MessageReactionProps) {
+export function MessageReaction({ label, count, style }: MessageReactionProps) {
   const looks = useLooks(describeLooks)
   const [shownCount, setShownCount] = useState(count)
 
@@ -218,10 +220,10 @@ export function MessageReaction({ label, count }: MessageReactionProps) {
 
   function pickPressedLook({ pressed }: { pressed: boolean }) {
     if (pressed) {
-      return [looks.reaction, looks.reactionPressed]
+      return [looks.reaction, looks.reactionPressed, style]
     }
 
-    return looks.reaction
+    return [looks.reaction, style]
   }
 
   return (

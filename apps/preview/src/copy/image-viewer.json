@@ -96,6 +96,11 @@
       "notes": "Default screen. frame draws inside the page."
     },
     {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the viewer, whether it covers the screen or sits in the page."
+    },
+    {
       "name": "entrance",
       "kind": "none | fade | rise",
       "notes": "Default rise. Plays when it mounts."

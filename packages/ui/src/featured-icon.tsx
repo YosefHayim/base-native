@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { StyleSheet, View } from 'react-native'
+import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 
 import { Entrance, type EntrancePreset } from './entrance'
 import type { Theme } from './theme'
@@ -13,6 +13,7 @@ interface FeaturedIconProps {
   children: ReactNode
   size?: FeaturedIconSize
   tone?: FeaturedIconTone
+  style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
 
@@ -20,6 +21,7 @@ export function FeaturedIcon({
   children,
   size = 'm',
   tone = 'light',
+  style,
   entrance = 'rise',
 }: FeaturedIconProps) {
   const looks = useLooks(describeLooks)
@@ -28,7 +30,7 @@ export function FeaturedIcon({
   const plateStyle = [looks.plate, chosenLook, { width: side, height: side }]
 
   return (
-    <Entrance preset={entrance} style={{ width: side, height: side }}>
+    <Entrance preset={entrance} style={[{ width: side, height: side }, style]}>
       <View style={plateStyle}>{children}</View>
     </Entrance>
   )

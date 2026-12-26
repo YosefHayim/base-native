@@ -1,5 +1,11 @@
 import { type ReactElement, useId, useState } from 'react'
-import { StyleSheet, Text, View } from 'react-native'
+import {
+  type StyleProp,
+  StyleSheet,
+  Text,
+  View,
+  type ViewStyle,
+} from 'react-native'
 import Svg, {
   Defs,
   LinearGradient,
@@ -39,6 +45,7 @@ interface GradientPickerCopy {
 interface GradientPickerProps {
   copy: GradientPickerCopy
   startingKind: GradientKind
+  style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
 
@@ -158,6 +165,7 @@ function showStopLine(stop: PlacedStop) {
 export function GradientPicker({
   copy,
   startingKind,
+  style,
   entrance = 'rise',
 }: GradientPickerProps) {
   const looks = useLooks(describeLooks)
@@ -195,7 +203,7 @@ export function GradientPicker({
   const paintId = readPaintId(reactId)
 
   return (
-    <Entrance preset={entrance} style={looks.frame}>
+    <Entrance preset={entrance} style={[looks.frame, style]}>
       <View style={looks.panel}>
         <GradientPreview kind={kind} paintId={paintId} stops={placed} />
 

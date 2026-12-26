@@ -1,5 +1,11 @@
 import type { ReactNode } from 'react'
-import { Pressable, StyleSheet, Text } from 'react-native'
+import {
+  Pressable,
+  type StyleProp,
+  StyleSheet,
+  Text,
+  type ViewStyle,
+} from 'react-native'
 
 import { BrandIcon, type BrandIconName } from './brand-icon'
 import { readBrandIconDefinition } from './brand-icon-registry'
@@ -35,6 +41,7 @@ interface SocialButtonProps {
   size?: SocialButtonSize
   isDisabled?: boolean
   onPress?: () => void
+  style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
 
@@ -73,6 +80,7 @@ export function SocialButton({
   platform,
   size = 'l',
   tone = 'brand',
+  style,
   entrance = 'rise',
 }: SocialButtonProps) {
   const looks = useLooks(describeLooks)
@@ -117,7 +125,7 @@ export function SocialButton({
   const entranceSize = isSquare ? squareSize : lineSize
 
   return (
-    <Entrance preset={entrance} style={entranceSize}>
+    <Entrance preset={entrance} style={[entranceSize, style]}>
       <Pressable
         accessibilityRole="button"
         accessibilityState={{ disabled: isDisabled }}

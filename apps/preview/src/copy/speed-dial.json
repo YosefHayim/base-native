@@ -59,6 +59,11 @@
       "notes": "Spoken name of the round button and the scrim while the dial is open."
     },
     {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outer place that holds the dial."
+    },
+    {
       "name": "entrance",
       "kind": "none | fade | rise",
       "notes": "Default rise. Plays when it mounts."

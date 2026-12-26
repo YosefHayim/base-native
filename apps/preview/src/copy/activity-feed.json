@@ -83,6 +83,11 @@
       "notes": "Default false."
     },
     {
+      "name": "ActivityFeedItem style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the row."
+    },
+    {
       "name": "ActivityFeed children",
       "kind": "ReactNode",
       "notes": "What the control draws."

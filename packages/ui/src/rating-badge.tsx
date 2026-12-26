@@ -1,4 +1,10 @@
-import { StyleSheet, Text, View } from 'react-native'
+import {
+  type StyleProp,
+  StyleSheet,
+  Text,
+  View,
+  type ViewStyle,
+} from 'react-native'
 import Svg, { Path } from 'react-native-svg'
 
 import { Entrance, type EntrancePreset } from './entrance'
@@ -18,6 +24,7 @@ interface RatingBadgeProps {
   value: number
   size?: RatingSize
   tone?: RatingBadgeTone
+  style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
 
@@ -54,6 +61,7 @@ export function RatingBadge({
   title,
   tone = 'dark',
   value,
+  style,
   entrance = 'rise',
 }: RatingBadgeProps) {
   const looks = useLooks(describeLooks)
@@ -64,7 +72,7 @@ export function RatingBadge({
   const wreathStarColor = '#facc15'
 
   return (
-    <Entrance preset={entrance}>
+    <Entrance preset={entrance} style={style}>
       <View style={looks.row}>
         <View style={looks.leftWreath}>
           <Wreath color={wreathColor} />

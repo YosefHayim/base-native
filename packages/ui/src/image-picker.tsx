@@ -2,9 +2,11 @@ import { useState } from 'react'
 import {
   Image,
   type ImageResizeMode,
+  type StyleProp,
   StyleSheet,
   Text,
   View,
+  type ViewStyle,
 } from 'react-native'
 
 import { Button, type ButtonVariant } from './button'
@@ -48,6 +50,7 @@ interface ImagePickerLabels {
 
 interface ImagePickerProps {
   labels: ImagePickerLabels
+  style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
 
@@ -134,7 +137,11 @@ function ImageAdjustment({
   )
 }
 
-export function ImagePicker({ labels, entrance = 'rise' }: ImagePickerProps) {
+export function ImagePicker({
+  labels,
+  style,
+  entrance = 'rise',
+}: ImagePickerProps) {
   const looks = useLooks(describeLooks)
   const neutralAdjustments = createNeutralAdjustments()
   const [pictureUri, setPictureUri] = useState(labels.sampleUrl)
@@ -202,7 +209,7 @@ export function ImagePicker({ labels, entrance = 'rise' }: ImagePickerProps) {
   const shownAdjustments = adjustmentOrder.map(showAdjustment)
 
   return (
-    <Entrance preset={entrance} style={looks.picker}>
+    <Entrance preset={entrance} style={[looks.picker, style]}>
       <View style={looks.picker}>
         <View style={looks.preview}>
           <Image

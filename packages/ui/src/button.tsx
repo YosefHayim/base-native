@@ -1,5 +1,11 @@
 import { useContext } from 'react'
-import { Pressable, StyleSheet, Text, type ViewStyle } from 'react-native'
+import {
+  Pressable,
+  type StyleProp,
+  StyleSheet,
+  Text,
+  type ViewStyle,
+} from 'react-native'
 
 import { readJoinedLook, sharedButtonJoint } from './button-joint'
 import { Entrance, type EntrancePreset } from './entrance'
@@ -25,6 +31,7 @@ interface ButtonProps {
   variant?: ButtonVariant
   size?: ButtonSize
   isDisabled?: boolean
+  style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
 
@@ -38,6 +45,7 @@ export function Button({
   variant = 'primary',
   size = 'medium',
   isDisabled = false,
+  style,
   entrance = 'rise',
 }: ButtonProps) {
   const looks = useLooks(describeLooks)
@@ -130,7 +138,7 @@ export function Button({
   }
 
   return (
-    <Entrance preset={entrance}>
+    <Entrance preset={entrance} style={style}>
       <Pressable
         accessibilityRole="button"
         accessibilityState={{ disabled: isDisabled }}

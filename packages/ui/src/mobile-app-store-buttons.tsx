@@ -1,5 +1,11 @@
 import type { ReactNode } from 'react'
-import { StyleSheet, Text, View } from 'react-native'
+import {
+  type StyleProp,
+  StyleSheet,
+  Text,
+  View,
+  type ViewStyle,
+} from 'react-native'
 import { Circle, Path, Rect, Svg } from 'react-native-svg'
 
 import { Entrance, type EntrancePreset } from './entrance'
@@ -37,6 +43,7 @@ interface MobileAppStoreButtonProps {
   eyebrow: string
   store: MobileAppStore
   storeName: string
+  style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
   size?: MobileAppStoreSize
   variant?: MobileAppStoreVariant
@@ -60,6 +67,7 @@ export function MobileAppStoreButton({
   size = 'm',
   store,
   storeName,
+  style,
   variant = 'filled',
 }: MobileAppStoreButtonProps) {
   const looks = useLooks(describeLooks)
@@ -76,7 +84,7 @@ export function MobileAppStoreButton({
   const entranceLook = { height: metrics.height }
 
   return (
-    <Entrance preset={entrance} style={entranceLook}>
+    <Entrance preset={entrance} style={[entranceLook, style]}>
       <View
         accessible
         accessibilityLabel={`${eyebrow} ${storeName}`}

@@ -1,3 +1,4 @@
+import type { StyleProp, ViewStyle } from 'react-native'
 import { SvgXml } from 'react-native-svg'
 
 import {
@@ -13,10 +14,17 @@ export interface BrandIconProps {
   color?: string
   height?: number
   name: BrandIconName
+  style?: StyleProp<ViewStyle>
   width?: number
 }
 
-export function BrandIcon({ color, height, name, width }: BrandIconProps) {
+export function BrandIcon({
+  color,
+  height,
+  name,
+  style,
+  width,
+}: BrandIconProps) {
   const theme = useTheme()
   const definition = readBrandIconDefinition(name)
   const size = width ?? height ?? 24
@@ -25,5 +33,13 @@ export function BrandIcon({ color, height, name, width }: BrandIconProps) {
   const xml = isMonochrome ? definition.monoSvg : definition.svg
   const fill = color ?? theme.foreground
 
-  return <SvgXml fill={fill} height={iconHeight} width={size} xml={xml} />
+  return (
+    <SvgXml
+      fill={fill}
+      height={iconHeight}
+      style={style}
+      width={size}
+      xml={xml}
+    />
+  )
 }

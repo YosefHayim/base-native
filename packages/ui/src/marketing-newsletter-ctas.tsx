@@ -1,5 +1,12 @@
 import { type ReactElement, type ReactNode, useState } from 'react'
-import { type LayoutChangeEvent, StyleSheet, Text, View } from 'react-native'
+import {
+  type LayoutChangeEvent,
+  type StyleProp,
+  StyleSheet,
+  Text,
+  View,
+  type ViewStyle,
+} from 'react-native'
 
 import { Button } from './button'
 import { Entrance, type EntrancePreset } from './entrance'
@@ -42,6 +49,7 @@ interface NewsletterCtaProps {
   layout: MarketingNewsletterCtaLayout
   words: NewsletterWords
   onSubscribe?: (email: string) => void
+  style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
 
@@ -503,6 +511,7 @@ export function MarketingNewsletterCta({
   layout,
   onSubscribe,
   words,
+  style,
 }: NewsletterCtaProps) {
   const looks = useLooks(describeLooks)
   const [typedEmail, setTypedEmail] = useState('')
@@ -549,7 +558,7 @@ export function MarketingNewsletterCta({
   }
 
   return (
-    <Entrance preset={entrance} style={looks.frame}>
+    <Entrance preset={entrance} style={[looks.frame, style]}>
       {showNewsletterCta(pattern, draft, looks)}
     </Entrance>
   )

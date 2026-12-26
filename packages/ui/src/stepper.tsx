@@ -4,10 +4,12 @@ import {
   type KeyboardTypeOptions,
   Platform,
   Pressable,
+  type StyleProp,
   StyleSheet,
   Text,
   TextInput,
   View,
+  type ViewStyle,
 } from 'react-native'
 
 import { Entrance, type EntrancePreset } from './entrance'
@@ -41,6 +43,7 @@ interface StepperProps {
   amountStep?: number
   isDisabled?: boolean
   onChangeAmount?: (nextAmount: number) => void
+  style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
 
@@ -56,6 +59,7 @@ export function Stepper({
   amountStep = AMOUNT_STEP,
   isDisabled = false,
   onChangeAmount,
+  style,
   entrance = 'rise',
 }: StepperProps) {
   const looks = useLooks(describeLooks)
@@ -388,7 +392,7 @@ export function Stepper({
   const amountMotion = { opacity: amountOpacity }
 
   return (
-    <Entrance preset={entrance}>
+    <Entrance preset={entrance} style={style}>
       <View style={frameLook}>
         <Pressable
           accessibilityLabel={DECREASE_LABEL}

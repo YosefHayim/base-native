@@ -4,9 +4,11 @@ import {
   type LayoutChangeEvent,
   Platform,
   Pressable,
+  type StyleProp,
   StyleSheet,
   Text,
   View,
+  type ViewStyle,
 } from 'react-native'
 
 import { Entrance, type EntrancePreset } from './entrance'
@@ -38,6 +40,7 @@ interface NavBarProps {
   trailingLabel?: string | null
   onGoBack?: (() => void) | null
   onPressTrailing?: (() => void) | null
+  style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
 
@@ -67,6 +70,7 @@ export function NavBar({
   trailingLabel = null,
   onGoBack = null,
   onPressTrailing = null,
+  style,
   entrance = 'rise',
 }: NavBarProps) {
   const looks = useLooks(describeLooks)
@@ -86,7 +90,7 @@ export function NavBar({
   const titleLook = [looks.title, { left: titleInset, right: titleInset }]
 
   return (
-    <Entrance preset={entrance} style={looks.bar}>
+    <Entrance preset={entrance} style={[looks.bar, style]}>
       <NavBarBack
         hasBack={layout.hasBack}
         label={backLabel}

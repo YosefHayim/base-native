@@ -35,6 +35,7 @@ interface HeaderNavigationProps {
   onPrimaryAction?: () => void
   onSecondaryAction?: () => void
   tier: HeaderNavigationTier
+  style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
 
@@ -320,6 +321,7 @@ export function HeaderNavigation({
   onPrimaryAction,
   onSecondaryAction,
   tier,
+  style,
   entrance = 'rise',
 }: HeaderNavigationProps) {
   const looks = useLooks(describeLooks)
@@ -432,7 +434,7 @@ export function HeaderNavigation({
   }
 
   return (
-    <Entrance preset={entrance} style={looks.entrance}>
+    <Entrance preset={entrance} style={[looks.entrance, style]}>
       <View style={looks.header} onLayout={measureHeader}>
         <View style={looks.bar}>
           <View style={brandLook}>

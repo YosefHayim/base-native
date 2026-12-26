@@ -296,7 +296,7 @@ export function CodeBlock({
   const looks = useLooks(describeLooks)
   const reading = useContext(sharedCodeBlockReading)
   const borderLook = pickCodeBlockBorder(variant, looks)
-  const blockLook = [looks.block, borderLook, style]
+  const blockLook = [looks.block, borderLook]
   const nextReading = { size, wrap: reading.wrap }
 
   return (

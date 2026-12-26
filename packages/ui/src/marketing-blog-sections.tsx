@@ -1,6 +1,7 @@
 import { type ReactElement, useState } from 'react'
 import {
   Image,
+  type StyleProp,
   StyleSheet,
   Text,
   type TextStyle,
@@ -88,6 +89,7 @@ export interface MarketingBlogSectionCopy {
 interface MarketingBlogSectionsProps {
   design: MarketingBlogDesign
   copy: MarketingBlogSectionCopy
+  style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
   isFramed?: boolean
   onPrimaryPress?: (postId?: string) => void
@@ -121,6 +123,7 @@ interface SectionShellProps {
   tone: BlogTone
   entrance: EntrancePreset
   isFramed: boolean
+  style: StyleProp<ViewStyle>
   children: ReactElement
 }
 
@@ -202,6 +205,7 @@ function SectionShell({
   tone,
   entrance,
   isFramed,
+  style,
   children,
 }: SectionShellProps) {
   const looks = useLooks(describeLooks)
@@ -215,7 +219,7 @@ function SectionShell({
   }
 
   return (
-    <Entrance preset={entrance} style={plateLook}>
+    <Entrance preset={entrance} style={[plateLook, style]}>
       {children}
     </Entrance>
   )
@@ -1363,6 +1367,7 @@ function showCarousel02(
 export function MarketingBlogSections({
   design,
   copy,
+  style,
   entrance = 'rise',
   isFramed = true,
   onPrimaryPress,
@@ -1379,7 +1384,12 @@ export function MarketingBlogSections({
   }
 
   return (
-    <SectionShell tone={tone} entrance={entrance} isFramed={isFramed}>
+    <SectionShell
+      tone={tone}
+      entrance={entrance}
+      isFramed={isFramed}
+      style={style}
+    >
       {showDesign(design, content, looks)}
     </SectionShell>
   )
