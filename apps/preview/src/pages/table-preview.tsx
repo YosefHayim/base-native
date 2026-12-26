@@ -106,13 +106,13 @@ function SelectablePerson({
 
   return (
     <TableRow selected={isChecked}>
-      <TableCell>
+      <TableCell style={looks.pickColumn}>
         <Checkbox
           checked={isChecked}
           entrance="none"
           onCheckedChange={handleCheckedChange}
         >
-          <CheckMark />
+          <CheckMark color={theme.primaryForeground} />
         </Checkbox>
       </TableCell>
 
@@ -168,7 +168,7 @@ export function TableSelectionPreview() {
       <Table entrance="none">
         <TableHeader>
           <TableRow>
-            <TableHead>{copy.selectHeading}</TableHead>
+            <TableHead style={looks.pickColumn}>{copy.selectHeading}</TableHead>
             <TableHead>{copy.nameHeading}</TableHead>
             <TableHead>{copy.roleHeading}</TableHead>
             <TableHead>{copy.deskHeading}</TableHead>
@@ -222,6 +222,9 @@ export function TablePreview() {
 }
 
 const looks = StyleSheet.create({
+  pickColumn: {
+    width: 52,
+  },
   stack: {
     gap: theme.dialogGap,
     width: '100%',

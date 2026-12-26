@@ -21,9 +21,42 @@
   "stepsNote": "The first step is a choice. The second is a short note. Submit replaces next on the last step.",
   "stepsName": "Default",
   "stepsApi": "QuestionnaireProgress\nQuestionnaireItem\nQuestionnaireActions",
+  "showcasePullTitle": "Does Biscuit pull on the lead?",
+  "showcasePullChoices": [
+    {
+      "value": "rarely",
+      "label": "Rarely",
+      "detail": "Walks beside you most of the way."
+    },
+    {
+      "value": "squirrels",
+      "label": "Only for squirrels",
+      "detail": "A firm hand near the park."
+    }
+  ],
+  "showcasePaceTitle": "What pace suits Biscuit?",
+  "showcasePaceChoices": [
+    {
+      "value": "stroll",
+      "label": "Slow sniffing",
+      "detail": "About 2 km in 40 minutes."
+    },
+    {
+      "value": "brisk",
+      "label": "Brisk",
+      "detail": "About 4 km in 40 minutes."
+    }
+  ],
+  "showcaseNoteTitle": "How does the walker get in?",
+  "showcaseNoteLine": "Only your walker sees this.",
+  "showcaseNotePlaceholder": "Key is with the neighbour at 4B",
+  "showcaseSend": "Send to Maya",
+  "showcaseSentTitle": "Maya has your notes",
+  "showcaseSentLine": "First walk: Tuesday 16 March 2027 at 12:30.",
+  "showcaseRestart": "Answer again",
   "installCommand": "npx base-native add questionnaire",
   "manualImport": "import { Questionnaire } from 'base-native/questionnaire'",
-  "codeSample": "import { Questionnaire } from 'base-native/questionnaire'\n\nexport function QuestionnaireSample() {\n  return <Questionnaire>Label</Questionnaire>\n}",
+  "codeSample": "import {\n  Questionnaire,\n  QuestionnaireActions,\n  QuestionnaireChoice,\n  QuestionnaireChoices,\n  QuestionnaireItem,\n  QuestionnaireProgress,\n  QuestionnaireSubmit,\n  QuestionnaireTitle,\n} from 'base-native/questionnaire'\n\nexport function QuestionnaireSample() {\n  return (\n    <Questionnaire>\n      <QuestionnaireProgress />\n      <QuestionnaireItem>\n        <QuestionnaireTitle>How often should this run?</QuestionnaireTitle>\n        <QuestionnaireChoices>\n          <QuestionnaireChoice value=\"weekly\">Weekly</QuestionnaireChoice>\n          <QuestionnaireChoice value=\"monthly\">Monthly</QuestionnaireChoice>\n        </QuestionnaireChoices>\n      </QuestionnaireItem>\n      <QuestionnaireActions>\n        <QuestionnaireSubmit>Submit</QuestionnaireSubmit>\n      </QuestionnaireActions>\n    </Questionnaire>\n  )\n}",
   "api": [
     {
       "name": "Questionnaire children",
@@ -98,7 +131,7 @@
     {
       "name": "QuestionnaireChoice value",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Name saved as the answer when this choice is picked. Required."
     },
     {
       "name": "QuestionnaireChoiceDescription children",
@@ -113,12 +146,12 @@
     {
       "name": "QuestionnaireInput onChangeText",
       "kind": "(typed: string) => void",
-      "notes": "Called when it is used."
+      "notes": "Runs with the typed text after each change."
     },
     {
       "name": "QuestionnaireInput placeholder",
       "kind": "string",
-      "notes": "Optional."
+      "notes": "Hint shown while the field is empty."
     },
     {
       "name": "QuestionnaireInput style",
@@ -128,7 +161,7 @@
     {
       "name": "QuestionnaireInput value",
       "kind": "string",
-      "notes": "Optional."
+      "notes": "Text in the field. Leave out to let it manage itself."
     },
     {
       "name": "QuestionnaireError children",
@@ -158,7 +191,7 @@
     {
       "name": "QuestionnairePrevious onPress",
       "kind": "() => void",
-      "notes": "Called when it is used."
+      "notes": "Runs after the form goes back one step."
     },
     {
       "name": "QuestionnairePrevious style",
@@ -173,7 +206,7 @@
     {
       "name": "QuestionnaireSkip onPress",
       "kind": "() => void",
-      "notes": "Called when it is used."
+      "notes": "Runs after the form skips to the next step."
     },
     {
       "name": "QuestionnaireSkip style",
@@ -188,7 +221,7 @@
     {
       "name": "QuestionnaireNext onPress",
       "kind": "() => void",
-      "notes": "Called when it is used."
+      "notes": "Runs after the form moves to the next step."
     },
     {
       "name": "QuestionnaireNext style",
@@ -203,7 +236,7 @@
     {
       "name": "QuestionnaireSubmit onPress",
       "kind": "() => void",
-      "notes": "Called when it is used."
+      "notes": "Runs when someone presses submit on the last step."
     },
     {
       "name": "QuestionnaireSubmit style",

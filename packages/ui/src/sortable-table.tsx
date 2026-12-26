@@ -18,6 +18,7 @@ export type SortDirection = 'ascending' | 'descending'
 export interface SortableColumn {
   columnKey: string
   heading: string
+  widthShare?: number
 }
 
 export interface SortableCell {
@@ -141,7 +142,7 @@ function SortableColumnHeading({
   }
 
   return (
-    <TableHead style={looks.column}>
+    <TableHead style={[looks.column, readColumnShare(column)]}>
       <Pressable
         accessibilityLabel={accessibleHeading}
         accessibilityRole="button"
@@ -172,7 +173,11 @@ function SortDirectionMark({ direction }: SortDirectionMarkProps) {
 function SortableLineCell({ column, line }: SortableLineCellProps) {
   const label = readCellLabel(line, column.columnKey)
 
-  return <TableCell style={looks.column}>{label}</TableCell>
+  return (
+    <TableCell style={[looks.column, readColumnShare(column)]}>
+      {label}
+    </TableCell>
+  )
 }
 
 function SortableTableLine({ columns, line }: SortableTableLineProps) {
@@ -357,7 +362,7 @@ const looks = StyleSheet.create({
     flexDirection: 'row',
     gap: theme.actionGap,
     justifyContent: 'space-between',
-    padding: theme.actionGap,
+    paddingVertical: theme.actionGap,
   },
   pageStep: {
     alignItems: 'center',
@@ -365,7 +370,7 @@ const looks = StyleSheet.create({
     borderRadius: theme.radiusMedium,
     justifyContent: 'center',
     minHeight: theme.controlHeightSmall,
-    paddingHorizontal: theme.buttonPaddingSmall,
+    paddingHorizontal: theme.actionGap,
   },
   pageStepPressed: {
     backgroundColor: theme.secondaryPressed,
@@ -381,8 +386,17 @@ const looks = StyleSheet.create({
     color: theme.foreground,
     fontSize: theme.labelSize,
     fontWeight: '500',
+    fontVariant: ['tabular-nums'],
   },
 })
+
+function readColumnShare(column: SortableColumn) {
+  if (column.widthShare == null) {
+    return null
+  }
+
+  return { flexGrow: column.widthShare }
+}
 
 function getAccessibleHeading(
   heading: string,

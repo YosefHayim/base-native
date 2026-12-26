@@ -9,6 +9,10 @@ export function GradientPickerPreview() {
         <SampleCase api={copy.linearApi} name={copy.linear} span="half">
           <GradientPicker copy={copy} entrance="none" startingKind="linear" />
         </SampleCase>
+
+        <SampleCase api={copy.radialApi} name={copy.radial} span="half">
+          <GradientPicker copy={copy} entrance="none" startingKind="radial" />
+        </SampleCase>
       </SampleGroup>
     </SampleBoard>
   )

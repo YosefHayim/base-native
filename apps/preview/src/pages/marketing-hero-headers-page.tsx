@@ -1,6 +1,7 @@
 import copy from '@/copy/marketing-hero-headers.json'
 import { ComponentPage } from '@/docs/component-page'
 import { MarketingHeroHeadersPreview } from '@/pages/marketing-hero-headers-preview'
+import { MarketingHeroHeadersShowcase } from '@/pages/marketing-hero-headers-showcase'
 
 export function MarketingHeroHeadersPage() {
   return (
@@ -13,6 +14,7 @@ export function MarketingHeroHeadersPage() {
         installCommand: copy.installCommand,
         manualImport: copy.manualImport,
       }}
+      showcase={<MarketingHeroHeadersShowcase />}
       title={copy.title}
     >
       <MarketingHeroHeadersPreview />

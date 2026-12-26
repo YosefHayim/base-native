@@ -471,6 +471,9 @@ export function ActionSheetCancel({ label }: ActionSheetCancelProps) {
   )
 }
 
+const CHOICES_MAX_WIDTH = 480
+const CHOICES_RADIUS = 14
+
 const looks = StyleSheet.create({
   dockedFrame: {
     width: DOCKED_FRAME_WIDTH,
@@ -498,8 +501,12 @@ const looks = StyleSheet.create({
   },
   group: {
     width: '100%',
+    maxWidth: CHOICES_MAX_WIDTH,
+    alignSelf: 'center',
     overflow: 'hidden',
-    borderRadius: theme.radiusLarge,
+    borderWidth: 1,
+    borderColor: theme.border,
+    borderRadius: CHOICES_RADIUS,
     backgroundColor: theme.background,
   },
   heading: {
@@ -547,11 +554,15 @@ const looks = StyleSheet.create({
   },
   cancel: {
     width: '100%',
+    maxWidth: CHOICES_MAX_WIDTH,
+    alignSelf: 'center',
     minHeight: CHOICE_MIN_HEIGHT,
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: theme.buttonPaddingHorizontal,
-    borderRadius: theme.radiusLarge,
+    borderWidth: 1,
+    borderColor: theme.border,
+    borderRadius: CHOICES_RADIUS,
     backgroundColor: theme.background,
   },
   cancelLabel: {

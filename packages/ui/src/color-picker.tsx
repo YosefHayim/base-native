@@ -355,7 +355,8 @@ const looks = StyleSheet.create({
   picker: {
     alignSelf: 'flex-start',
     flexDirection: 'column',
-    width: pickerWidth,
+    width: '100%',
+    maxWidth: pickerWidth,
     gap: theme.dialogGap,
     padding: theme.dialogPadding,
     backgroundColor: theme.background,
@@ -503,14 +504,17 @@ function pickSwatchFlow(flow: SwatchFlow): StyleProp<ViewStyle> {
 }
 
 function pickSwatchFrame(isChosen: boolean): ViewStyle {
-  const chosenBorderWidth = 2
+  const chosenRingWidth = 2
 
-  const isMarked = isChosen
-
-  if (isMarked) {
+  // The ring sits outside the swatch, so it also shows around a black one.
+  if (isChosen) {
     return {
-      borderWidth: chosenBorderWidth,
-      borderColor: theme.foreground,
+      borderWidth: frameBorderWidth,
+      borderColor: theme.border,
+      outlineStyle: 'solid',
+      outlineWidth: chosenRingWidth,
+      outlineOffset: chosenRingWidth,
+      outlineColor: theme.foreground,
     }
   }
 

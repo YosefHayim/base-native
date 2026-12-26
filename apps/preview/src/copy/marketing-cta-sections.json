@@ -1,5 +1,25 @@
 {
   "title": "Marketing CTA sections",
+  "showcase": {
+    "workspaceCreated": "Workspace created",
+    "walkthroughBooked": "Booked for 12 January",
+    "content": {
+      "eyebrow": "Northstar",
+      "headline": "Start Monday with a plan",
+      "body": "Set up your team in ten minutes. The first 30 days are free.",
+      "primaryLabel": "Start free",
+      "secondaryLabel": "Book a walkthrough",
+      "logos": [],
+      "quote": "",
+      "attribution": "",
+      "imageLabel": "",
+      "screenTitle": "",
+      "screenLines": [],
+      "metricFigure": "",
+      "metricLabel": "",
+      "footnote": ""
+    }
+  },
   "description": "Thirty call-to-action sections for sign-ups, demos and brand moments, from quiet text blocks to device mockups and dark cards.",
   "eyebrow": "New workspace",
   "headline": "Give every good idea a place to land",
@@ -130,6 +150,21 @@
       "name": "entrance",
       "kind": "none | fade | rise",
       "notes": "Default rise. Plays when it mounts."
+    },
+    {
+      "name": "onPrimaryPress",
+      "kind": "() => void",
+      "notes": "Optional. Called by the main button."
+    },
+    {
+      "name": "onSecondaryPress",
+      "kind": "() => void",
+      "notes": "Optional. Called by the second button."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Optional. Extra layout on the root."
     }
   ]
 }

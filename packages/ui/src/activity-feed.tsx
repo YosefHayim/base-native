@@ -82,7 +82,9 @@ function ActivityFileName({ fileName, fileKind }: ActivityFileNameProps) {
   return (
     <View style={looks.fileLine}>
       <FileIcon kind={fileKind} size="s" />
-      <Text style={looks.fileName}>{fileName}</Text>
+      <Text numberOfLines={1} style={looks.fileName}>
+        {fileName}
+      </Text>
     </View>
   )
 }
@@ -135,7 +137,7 @@ export function ActivityFeedItem({
     <Pressable
       accessibilityLabel={personName}
       accessibilityRole="button"
-      style={looks.activity}
+      style={pickActivityLook}
       onPress={markRead}
     >
       <View style={looks.rail}>
@@ -145,10 +147,16 @@ export function ActivityFeedItem({
         <ActivityConnector isConnectorShown={isConnectorShown} />
       </View>
 
-      <View style={looks.details}>
+      <View style={[looks.details, isConnectorShown && looks.connectedDetails]}>
         <View style={looks.heading}>
-          <Text style={looks.personName}>{personName}</Text>
-          <Text style={looks.action}>{action}</Text>
+          <Text style={looks.sentence}>
+            <Text style={looks.personName}>{personName}</Text>{' '}
+            <Text style={looks.action}>{action}</Text>
+          </Text>
+          <ActivityUnreadDot
+            isUnread={isStillUnread}
+            unreadLabel={unreadLabel}
+          />
           <Text style={looks.timeLabel}>{timeLabel}</Text>
         </View>
 
@@ -156,8 +164,6 @@ export function ActivityFeedItem({
 
         <ActivityFileName fileKind={fileKind} fileName={fileName} />
       </View>
-
-      <ActivityUnreadDot isUnread={isStillUnread} unreadLabel={unreadLabel} />
     </Pressable>
   )
 }
@@ -213,7 +219,7 @@ export function ActivityFeed({
 
     if (isSeparatorShown) {
       return (
-        <View key={child.props.personName} style={looks.dividedActivity}>
+        <View key={child.key} style={looks.dividedActivity}>
           <Separator />
           {activity}
         </View>
@@ -246,6 +252,15 @@ const unreadDotSide = 8
 const avatarSide = pickAvatarSize('default')
 const unreadDotRadius = unreadDotSide / 2
 const activityMinHeight = avatarSide + theme.dialogGap
+const pressedOpacity = 0.7
+
+function pickActivityLook({ pressed }: { pressed: boolean }) {
+  if (pressed) {
+    return [looks.activity, looks.activityPressed]
+  }
+
+  return looks.activity
+}
 
 const looks = StyleSheet.create({
   stacked: {
@@ -267,6 +282,9 @@ const looks = StyleSheet.create({
     gap: theme.dialogGap,
     minHeight: activityMinHeight,
   },
+  activityPressed: {
+    opacity: pressedOpacity,
+  },
   rail: {
     width: avatarSide,
     flexShrink: 0,
@@ -282,13 +300,19 @@ const looks = StyleSheet.create({
   details: {
     flex: 1,
     gap: theme.actionGap,
-    paddingEnd: theme.dialogGap,
+  },
+  connectedDetails: {
+    paddingBottom: theme.dialogGap,
   },
   heading: {
     flexDirection: 'row',
-    flexWrap: 'wrap',
-    alignItems: 'baseline',
+    alignItems: 'flex-start',
     gap: theme.captionGap,
+  },
+  sentence: {
+    flex: 1,
+    minWidth: 0,
+    fontSize: theme.labelSize,
   },
   personName: {
     color: theme.foreground,
@@ -300,7 +324,7 @@ const looks = StyleSheet.create({
     fontSize: theme.labelSize,
   },
   timeLabel: {
-    marginStart: 'auto',
+    fontVariant: ['tabular-nums'],
     color: theme.mutedForeground,
     fontSize: theme.labelSize,
   },
@@ -312,6 +336,7 @@ const looks = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     alignSelf: 'flex-start',
+    maxWidth: '100%',
     gap: theme.actionGap,
     padding: theme.actionGap,
     borderWidth: hairline,
@@ -319,13 +344,12 @@ const looks = StyleSheet.create({
     borderRadius: theme.radiusMedium,
   },
   fileName: {
+    flexShrink: 1,
     color: theme.foreground,
     fontSize: theme.labelSize,
   },
   unreadDot: {
-    position: 'absolute',
-    top: 0,
-    end: 0,
+    marginTop: theme.captionGap,
     width: unreadDotSide,
     height: unreadDotSide,
     borderRadius: unreadDotRadius,

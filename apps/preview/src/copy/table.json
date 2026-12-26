@@ -1,6 +1,19 @@
 {
   "title": "Table",
-  "description": "Rows and cells inside a horizontal scroller. Lines can sit tighter, with a rule between them or a striped fill. The caller nests the heading, the lines, and a caption.",
+  "showcaseTitle": "Friday flour order",
+  "showcaseSupplier": "Harbor Mill, delivery 5 March 2027",
+  "showcaseItem": "Sack",
+  "showcaseCount": "Count",
+  "showcaseCost": "Cost",
+  "showcaseBread": "Bread flour",
+  "showcaseRye": "Dark rye",
+  "showcaseSpelt": "Spelt",
+  "showcaseTotal": "Total",
+  "showcaseMore": "+",
+  "showcaseFewer": "−",
+  "showcaseAdd": "Add one",
+  "showcaseRemove": "Remove one",
+  "description": "Rows and columns that scroll sideways when they need more room. Rows can sit tighter, with a line between them or a striped fill.",
   "caption": "Two recent invoices.",
   "invoiceHeading": "Invoice",
   "statusHeading": "Status",
@@ -53,7 +66,7 @@
   "inviteConfirmation": "The invite is ready to send.",
   "installCommand": "npx base-native add table",
   "manualImport": "import { Table } from 'base-native/table'",
-  "codeSample": "import { Table } from 'base-native/table'\n\nexport function TableSample() {\n  return <Table>Label</Table>\n}",
+  "codeSample": "import { Table, TableBody, TableCell, TableRow } from 'base-native/table'\n\nexport function TableSample() {\n  return (\n    <Table>\n      <TableBody>\n        <TableRow>\n          <TableCell>Bread flour</TableCell>\n          <TableCell>6 sacks</TableCell>\n        </TableRow>\n      </TableBody>\n    </Table>\n  )\n}",
   "api": [
     {
       "name": "Table children",
@@ -68,7 +81,7 @@
     {
       "name": "Table size",
       "kind": "default | small",
-      "notes": "Default default."
+      "notes": "Uses the size or look named default when left out."
     },
     {
       "name": "Table look",
@@ -128,7 +141,7 @@
     {
       "name": "TableRow place",
       "kind": "number",
-      "notes": "Optional."
+      "notes": "Row position used for stripes. The table body sets it."
     },
     {
       "name": "TableRow isLast",

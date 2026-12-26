@@ -1,5 +1,13 @@
 {
   "title": "Masked field",
+  "showcaseTitle": "Clinic check-in",
+  "showcaseDateLabel": "Date of birth",
+  "showcaseDate": "04181991",
+  "showcasePhoneLabel": "Mobile",
+  "showcasePhone": "4155550132",
+  "showcaseCheckIn": "Check in",
+  "showcaseDone": "Checked in. We will text",
+  "showcaseUndo": "Edit details",
   "description": "A field that adds phone, date, and card marks as you type.",
   "masksTitle": "Masks",
   "masksNote": "maskKind is phone, date, or card.",

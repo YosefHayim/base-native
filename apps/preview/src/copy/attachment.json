@@ -1,6 +1,6 @@
 {
   "title": "Attachment",
-  "description": "A file chip with a title and a short line under it. Done keeps the quiet border. Error uses the destructive border and description.",
+  "description": "A small card for a file, with its name, size and state. Use it in a chat or a form to show what is being sent.",
   "doneTitle": "Notes.pdf",
   "doneDescription": "Ready to send",
   "errorTitle": "Photo.jpg",
@@ -17,32 +17,32 @@
   "errorApi": "state=\"error\"",
   "installCommand": "npx base-native add attachment",
   "manualImport": "import { Attachment } from 'base-native/attachment'",
-  "codeSample": "import { Attachment } from 'base-native/attachment'\n\nexport function AttachmentSample() {\n  return <Attachment>Label</Attachment>\n}",
+  "codeSample": "import {\n  Attachment,\n  AttachmentContent,\n  AttachmentTitle,\n} from 'base-native/attachment'\n\nexport function AttachmentSample() {\n  return (\n    <Attachment>\n      <AttachmentContent>\n        <AttachmentTitle>Quote-2027-041.pdf</AttachmentTitle>\n      </AttachmentContent>\n    </Attachment>\n  )\n}",
   "api": [
     {
       "name": "Attachment children",
       "kind": "ReactNode",
-      "notes": "What the control draws."
+      "notes": "The media, the words and the actions."
     },
     {
       "name": "Attachment state",
       "kind": "idle | uploading | processing | error | done",
-      "notes": "Default done."
+      "notes": "Default done. idle has a dashed border, error turns the border and description red."
     },
     {
       "name": "Attachment size",
       "kind": "default | sm | xs",
-      "notes": "Default default."
+      "notes": "Default default. sm and xs make the title smaller."
     },
     {
       "name": "Attachment orientation",
       "kind": "horizontal | vertical",
-      "notes": "Default horizontal."
+      "notes": "Default horizontal. vertical stacks the parts."
     },
     {
       "name": "Attachment style",
       "kind": "StyleProp<ViewStyle>",
-      "notes": "Extra layout on the root."
+      "notes": "Optional. Extra layout for the card."
     },
     {
       "name": "Attachment entrance",
@@ -52,97 +52,101 @@
     {
       "name": "AttachmentGroup children",
       "kind": "ReactNode",
-      "notes": "What the control draws."
+      "notes": "Several attachments in a row that scrolls sideways."
     },
     {
       "name": "AttachmentGroup style",
       "kind": "StyleProp<ViewStyle>",
-      "notes": "Extra layout on the root."
+      "notes": "Optional. Extra layout for the row."
     },
     {
       "name": "AttachmentMedia children",
       "kind": "ReactNode",
-      "notes": "What the control draws."
+      "notes": "A file icon or a picture."
     },
     {
       "name": "AttachmentMedia variant",
       "kind": "icon | image",
-      "notes": "Default icon."
+      "notes": "Default icon. icon centers it on a plate, image fills the square."
     },
     {
       "name": "AttachmentMedia style",
       "kind": "StyleProp<ViewStyle>",
-      "notes": "Extra layout on the root."
+      "notes": "Optional. Extra layout for the square."
     },
     {
       "name": "AttachmentContent children",
       "kind": "ReactNode",
-      "notes": "What the control draws."
+      "notes": "The title and the description."
     },
     {
       "name": "AttachmentContent style",
       "kind": "StyleProp<ViewStyle>",
-      "notes": "Extra layout on the root."
+      "notes": "Optional. Extra layout for the column of words."
     },
     {
       "name": "AttachmentTitle children",
       "kind": "ReactNode",
-      "notes": "What the control draws."
+      "notes": "The file name, cut off after one line."
     },
     {
       "name": "AttachmentTitle style",
       "kind": "StyleProp<TextStyle>",
-      "notes": "Extra layout on the root."
+      "notes": "Optional. Extra layout for the title text."
     },
     {
       "name": "AttachmentDescription children",
       "kind": "ReactNode",
-      "notes": "What the control draws."
+      "notes": "A short line such as the size, cut off after one line."
     },
     {
       "name": "AttachmentDescription style",
       "kind": "StyleProp<TextStyle>",
-      "notes": "Extra layout on the root."
+      "notes": "Optional. Extra layout for the description text."
     },
     {
       "name": "AttachmentActions children",
       "kind": "ReactNode",
-      "notes": "What the control draws."
+      "notes": "The action buttons at the end."
     },
     {
       "name": "AttachmentActions style",
       "kind": "StyleProp<ViewStyle>",
-      "notes": "Extra layout on the root."
+      "notes": "Optional. Extra layout for the row of actions."
     },
     {
       "name": "AttachmentAction children",
       "kind": "ReactNode",
-      "notes": "What the control draws."
+      "notes": "What the button shows, usually an icon."
     },
     {
       "name": "AttachmentAction onPress",
       "kind": "() => void",
-      "notes": "Called when it is used."
+      "notes": "Optional. Called on press."
     },
     {
       "name": "AttachmentAction style",
       "kind": "StyleProp<ViewStyle>",
-      "notes": "Extra layout on the root."
+      "notes": "Optional. Extra layout for the button."
     },
     {
       "name": "AttachmentTrigger children",
       "kind": "ReactNode",
-      "notes": "What the control draws."
+      "notes": "Content of a press area that covers the whole card."
     },
     {
       "name": "AttachmentTrigger onPress",
       "kind": "() => void",
-      "notes": "Called when it is used."
+      "notes": "Optional. Called when the card is pressed."
     },
     {
       "name": "AttachmentTrigger style",
       "kind": "StyleProp<ViewStyle>",
-      "notes": "Extra layout on the root."
+      "notes": "Optional. Extra layout for the press area."
     }
-  ]
+  ],
+  "showcaseRequest": "Could you send me the signed quote?",
+  "showcaseFile": "Quote-041.pdf",
+  "showcaseSize": "PDF · 184 KB",
+  "showcaseAttach": "Attach the quote"
 }

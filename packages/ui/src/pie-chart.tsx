@@ -1,4 +1,6 @@
+import { useState } from 'react'
 import {
+  type LayoutChangeEvent,
   type StyleProp,
   StyleSheet,
   Text,
@@ -55,7 +57,7 @@ interface LabelSpot {
 
 interface DrawnSlice {
   amount: number
-  color: string
+  strength: number
   name: string
   path: string
   spot: LabelSpot
@@ -93,11 +95,12 @@ function showSlice(slice: DrawnSlice | null) {
     <Path
       key={slice.name}
       d={slice.path}
-      fill={slice.color}
+      fill={theme.primary}
+      fillOpacity={slice.strength}
       fillRule="evenodd"
-      stroke={slice.color}
+      stroke={theme.background}
       strokeLinejoin="round"
-      strokeWidth={sliceStrokeWidth}
+      strokeWidth={sliceGapWidth}
     />
   )
 }
@@ -118,7 +121,8 @@ function showSliceName(slice: DrawnSlice | null) {
   return (
     <G key={slice.name}>
       <Line
-        stroke={slice.color}
+        stroke={theme.primary}
+        strokeOpacity={slice.strength}
         strokeWidth={sliceStrokeWidth}
         x1={slice.spot.startLeft}
         x2={slice.spot.endLeft}
@@ -151,7 +155,7 @@ function PieChartNames({ isVisible, slices }: PieChartNamesProps) {
 }
 
 function PieChartLegendRow({ slice }: PieChartLegendRowProps) {
-  const dotLook = { backgroundColor: slice.color }
+  const dotLook = { backgroundColor: theme.primary, opacity: slice.strength }
 
   return (
     <View style={looks.legendRow}>
@@ -179,7 +183,11 @@ function PieChartLegend({ isVisible, slices }: PieChartLegendProps) {
     return null
   }
 
-  return <View style={looks.legend}>{slices.map(showLegendRow)}</View>
+  return (
+    <View style={[looks.legend, looks.legendWidth]}>
+      {slices.map(showLegendRow)}
+    </View>
+  )
 }
 
 export function PieChart({
@@ -188,7 +196,26 @@ export function PieChart({
   style,
   entrance = 'rise',
 }: PieChartProps) {
-  const side = readChartSide(layout)
+  const widestSide = readChartSide(layout)
+  const [side, setSide] = useState(widestSide)
+
+  function measureSide(event: LayoutChangeEvent) {
+    const roomWidth = event.nativeEvent.layout.width
+
+    if (roomWidth > 0) {
+      setSide(Math.min(roomWidth, widestSide))
+    }
+  }
+
+  const callerLook = StyleSheet.flatten(style)
+  const boxSpan = readBoxSpan(callerLook, widestSide)
+
+  // These two arrange the drawing and the legend, which sit in the inner view.
+  const callerRows = {
+    alignItems: callerLook?.alignItems ?? 'flex-start',
+    gap: callerLook?.gap ?? theme.dialogGap,
+  }
+
   const outerRadius = readOuterRadius(layout, side)
   const innerRadius = readInnerRadius(layout, outerRadius)
   const center = side / 2
@@ -219,11 +246,11 @@ export function PieChart({
 
     const path = readSlicePath(geometry)
     const spot = readLabelSpot(geometry)
-    const color = readSliceColor(sliceIndex)
+    const strength = readSliceStrength(sliceIndex)
 
     return {
       amount: slice.amount,
-      color,
+      strength,
       name: slice.name,
       path,
       spot,
@@ -233,11 +260,12 @@ export function PieChart({
   const drawnSlices = slices.map(drawSlice)
 
   return (
-    <Entrance preset={entrance}>
+    <Entrance preset={entrance} style={[looks.chart, boxSpan, style]}>
       <View
         accessibilityLabel={chartLabel}
         accessible={true}
-        style={[looks.chart, style]}
+        onLayout={measureSide}
+        style={[looks.drawing, callerRows]}
       >
         <Svg height={side} width={side}>
           {drawnSlices.map(showSlice)}
@@ -254,8 +282,11 @@ const legendDotSide = legendDotRadius + legendDotRadius
 
 const looks = StyleSheet.create({
   chart: {
-    alignItems: 'flex-start',
-    gap: theme.dialogGap,
+    width: '100%',
+  },
+  drawing: {
+    width: '100%',
+    flexGrow: 1,
   },
   legend: {
     gap: theme.captionGap,
@@ -270,13 +301,19 @@ const looks = StyleSheet.create({
     height: legendDotSide,
     width: legendDotSide,
   },
+  legendWidth: {
+    width: '100%',
+    maxWidth: 240,
+  },
   legendName: {
+    flex: 1,
     color: theme.foreground,
     fontSize: theme.labelSize,
   },
   legendAmount: {
     color: theme.mutedForeground,
     fontSize: theme.labelSize,
+    fontVariant: ['tabular-nums'],
   },
 })
 
@@ -497,34 +534,21 @@ function readLabelSpot(slice: SliceGeometry): LabelSpot {
   }
 }
 
-function readSliceColor(sliceIndex: number): string {
-  const sliceColorCount = 4
-  const colorSlot = sliceIndex % sliceColorCount
+// Steps of one colour stay apart in light and dark, which theme greys do not.
+function readSliceStrength(sliceIndex: number): number {
+  const sliceStrengths = [1, 0.64, 0.4, 0.2]
+  const strength = sliceStrengths[sliceIndex % sliceStrengths.length]
 
-  const isPrimary = colorSlot == 0
-
-  if (isPrimary) {
-    return theme.primary
+  if (strength == null) {
+    return 1
   }
 
-  const isForeground = colorSlot == 1
-
-  if (isForeground) {
-    return theme.foreground
-  }
-
-  const isMuted = colorSlot == 2
-
-  if (isMuted) {
-    return theme.mutedForeground
-  }
-
-  return theme.border
+  return strength
 }
 
 function readChartSide(layout: PieChartLayout): number {
   const pieSide = 240
-  const labeledSide = 400
+  const labeledSide = 340
 
   const isLabeled = layout == 'labeled'
 
@@ -577,6 +601,7 @@ function readChartLabel(slices: readonly PieSlice[]): string {
 
 const labelGap = 28
 const sliceStrokeWidth = 1
+const sliceGapWidth = 2
 
 interface SliceTurn {
   startDegrees: number
@@ -609,6 +634,18 @@ function appendSliceTurn(walk: AngleWalk, amount: number): AngleWalk {
     total: walk.total,
     turns,
   }
+}
+
+// A width from the user replaces the cap, so the frame is the box they see.
+export function readBoxSpan(
+  callerLook: ViewStyle | null | undefined,
+  widestSide: number,
+) {
+  if (callerLook?.width != null) {
+    return null
+  }
+
+  return { maxWidth: widestSide }
 }
 
 export function readSliceAngles(amounts: readonly number[]): SliceTurn[] {

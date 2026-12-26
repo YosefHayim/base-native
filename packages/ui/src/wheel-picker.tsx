@@ -28,7 +28,7 @@ const CHOICE_HEIGHT = theme.controlHeight
 const LANE_HEIGHT = CHOICE_HEIGHT * VISIBLE_CHOICE_COUNT
 const CENTER_OFFSET = CHOICE_HEIGHT * CENTER_SLOT
 const SNAP_MILLISECONDS = 200
-const TOOLBAR_SLOT = 96
+const TOOLBAR_SLOT = 80
 const FAR_CHOICE_OPACITY = 0.45
 // Digits stay in a narrow column. A longer word takes twice that share
 // so the resting label is not clipped on a phone-width preview.

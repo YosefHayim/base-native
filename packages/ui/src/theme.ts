@@ -28,6 +28,8 @@ interface ThemeColors {
   codeString: string
   codeComponent: string
   codeName: string
+  qrInk: string
+  qrPlate: string
 }
 
 export type ColorToken = keyof ThemeColors
@@ -60,6 +62,8 @@ const COLOR_TOKENS: readonly ColorToken[] = [
   'codeString',
   'codeComponent',
   'codeName',
+  'qrInk',
+  'qrPlate',
 ]
 
 const lightColors: ThemeColors = {
@@ -90,6 +94,8 @@ const lightColors: ThemeColors = {
   codeString: '#A31515',
   codeComponent: '#267F99',
   codeName: '#001080',
+  qrInk: '#000000',
+  qrPlate: '#ffffff',
 }
 
 const darkColors: ThemeColors = {
@@ -120,6 +126,8 @@ const darkColors: ThemeColors = {
   codeString: '#CE9178',
   codeComponent: '#4EC9B0',
   codeName: '#9CDCFE',
+  qrInk: '#000000',
+  qrPlate: '#ffffff',
 }
 
 function readColor(token: ColorToken): string {
@@ -180,6 +188,8 @@ export const theme = {
   codeString: readColor('codeString'),
   codeComponent: readColor('codeComponent'),
   codeName: readColor('codeName'),
+  qrInk: readColor('qrInk'),
+  qrPlate: readColor('qrPlate'),
   radiusMedium: 8,
   radiusLarge: 10,
   controlHeightExtraSmall: 24,
@@ -209,6 +219,14 @@ export const theme = {
   switchInset: 2,
   focusRingWidth: 3,
   disabledOpacity: 0.5,
+  panelShadow: '0 12px 32px rgba(0, 0, 0, 0.12), 0 2px 8px rgba(0, 0, 0, 0.08)',
+  dialogShadow: '0 24px 64px rgba(0, 0, 0, 0.2)',
+  sheetShadow: '0 0 48px rgba(0, 0, 0, 0.16)',
+  // A picture is viewed on black in both themes, so these do not follow the theme.
+  viewerBackground: '#000000',
+  viewerInk: '#fafafa',
+  viewerControl: '#27272a',
+  viewerControlPressed: '#3f3f46',
 }
 
 export function readThemeColor(color: ColorToken | string): string {

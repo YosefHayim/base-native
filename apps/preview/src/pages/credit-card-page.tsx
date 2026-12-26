@@ -1,6 +1,7 @@
 import copy from '@/copy/credit-card.json'
 import { ComponentPage } from '@/docs/component-page'
 import { CreditCardPreview } from '@/pages/credit-card-preview'
+import { CreditCardShowcase } from '@/pages/credit-card-showcase'
 
 export function CreditCardPage() {
   return (
@@ -13,6 +14,7 @@ export function CreditCardPage() {
         installCommand: copy.installCommand,
         manualImport: copy.manualImport,
       }}
+      showcase={<CreditCardShowcase />}
       title={copy.title}
     >
       <CreditCardPreview />

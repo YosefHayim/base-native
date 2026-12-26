@@ -1,13 +1,13 @@
 {
   "title": "Aspect ratio",
-  "description": "A frame that keeps a width-to-height ratio. The sample is sixteen by nine.",
+  "description": "A frame that keeps a width-to-height ratio. Use it for photos and video that must not stretch.",
   "ratioTitle": "Ratio",
   "ratioNote": "ratio is the width divided by the height.",
   "wideName": "Sixteen by nine",
   "wideApi": "ratio",
   "installCommand": "npx base-native add aspect-ratio",
   "manualImport": "import { AspectRatio } from 'base-native/aspect-ratio'",
-  "codeSample": "import { AspectRatio } from 'base-native/aspect-ratio'\n\nexport function AspectRatioSample() {\n  return <AspectRatio>Label</AspectRatio>\n}",
+  "codeSample": "import { AspectRatio } from 'base-native/aspect-ratio'\nimport { Text } from 'react-native'\n\nexport function AspectRatioSample() {\n  return (\n    <AspectRatio ratio={16 / 9}>\n      <Text>Sixteen by nine</Text>\n    </AspectRatio>\n  )\n}",
   "api": [
     {
       "name": "ratio",
@@ -29,5 +29,8 @@
       "kind": "none | fade | rise",
       "notes": "Default rise. Plays when it mounts."
     }
-  ]
+  ],
+  "showcaseTitle": "Crop photo",
+  "showcasePhotoAddress": "https://interactive-examples.mdn.mozilla.net/media/cc0-images/grapefruit-slice-332-332.jpg",
+  "showcasePhotoLabel": "Grapefruit slices"
 }

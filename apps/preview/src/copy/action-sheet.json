@@ -1,8 +1,20 @@
 {
   "title": "Action sheet",
-  "description": "A menu panel that pops up from the bottom. Cancel and a tap on the mask close it. An enabled choice runs, then the panel closes. A disabled choice does nothing.",
+  "showcase": {
+    "memo": "Interview with Dana",
+    "saved": "12 min. Recorded on 8 February 2027.",
+    "shared": "Shared with the editors.",
+    "copied": "Transcript copied.",
+    "deleted": "Moved to the bin for 30 days.",
+    "trigger": "Memo options",
+    "share": "Share with editors",
+    "copyText": "Copy transcript",
+    "remove": "Delete memo",
+    "cancel": "Cancel"
+  },
+  "description": "A list of actions that rises from the bottom of the screen. Use it when one item can be shared, copied or deleted.",
   "panelTitle": "Panel",
-  "panelNote": "The open panel stays on the board, with a destructive choice and a disabled choice. The trigger stays closed until it is pressed.",
+  "panelNote": "The open list, with a delete choice and one that is turned off. The button opens it again.",
   "openName": "Open panel",
   "openApi": "isDocked\ntone=\"destructive\"\nisDisabled",
   "closedName": "Closed trigger",

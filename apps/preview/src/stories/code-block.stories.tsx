@@ -6,7 +6,7 @@ import {
 } from 'base-native/code-block'
 import { theme } from 'base-native/theme'
 import { StyleSheet } from 'react-native'
-import { expect } from 'storybook/test'
+import { expect, spyOn } from 'storybook/test'
 
 import copy from '@/copy/code-block.json'
 import { CodeBlockPreview } from '@/pages/code-block-preview'
@@ -48,6 +48,18 @@ function showLineLooks() {
   )
 }
 
+const indentedLine = "  to: 'noa@example.com',"
+
+function showIndentedLine() {
+  return (
+    <CodeBlock style={looks.block}>
+      <CodeBlockContent>
+        <CodeBlockLine>{indentedLine}</CodeBlockLine>
+      </CodeBlockContent>
+    </CodeBlock>
+  )
+}
+
 const meta = {
   title: 'CodeBlock',
   component: CodeBlockPreview,
@@ -60,13 +72,29 @@ type Story = StoryObj<typeof meta>
 type PlayStep = Parameters<NonNullable<Story['play']>>[0]
 
 async function copyTheSnippet({ canvas, userEvent }: PlayStep) {
+  // The test browser refuses real clipboard writes.
+  spyOn(navigator.clipboard, 'writeText').mockResolvedValue()
   const copyButton = canvas.getByRole('button', { name: copy.copyWord })
 
   await userEvent.click(copyButton)
 
-  const copiedButton = canvas.getByRole('button', { name: copy.copiedWord })
+  const copiedButton = await canvas.findByRole('button', {
+    name: copy.copiedWord,
+  })
 
   await expect(copiedButton).toBeVisible()
+}
+
+async function keepTheIndent({ canvas }: PlayStep) {
+  const line = canvas.getByText(indentedLine.trim())
+
+  // Any other value makes the browser drop the spaces before the code.
+  await expect(line).toHaveStyle({ whiteSpace: 'pre' })
+}
+
+export const Indented: Story = {
+  render: showIndentedLine,
+  play: keepTheIndent,
 }
 
 export const Composed: Story = {

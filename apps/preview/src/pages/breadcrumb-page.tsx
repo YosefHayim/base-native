@@ -1,6 +1,7 @@
 import copy from '@/copy/breadcrumb.json'
 import { ComponentPage } from '@/docs/component-page'
 import { BreadcrumbPreview } from '@/pages/breadcrumb-preview'
+import { BreadcrumbShowcase } from '@/pages/breadcrumb-showcase'
 
 export function BreadcrumbPage() {
   return (
@@ -13,6 +14,7 @@ export function BreadcrumbPage() {
         installCommand: copy.installCommand,
         manualImport: copy.manualImport,
       }}
+      showcase={<BreadcrumbShowcase />}
       title={copy.title}
     >
       <BreadcrumbPreview />

@@ -1,6 +1,7 @@
 import copy from '@/copy/illustrations.json'
 import { ComponentPage } from '@/docs/component-page'
 import { IllustrationsPreview } from '@/pages/illustrations-preview'
+import { IllustrationsShowcase } from '@/pages/illustrations-showcase'
 
 export function IllustrationsPage() {
   return (
@@ -13,6 +14,7 @@ export function IllustrationsPage() {
         installCommand: copy.installCommand,
         manualImport: copy.manualImport,
       }}
+      showcase={<IllustrationsShowcase />}
       title={copy.title}
     >
       <IllustrationsPreview />

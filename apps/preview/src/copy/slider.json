@@ -8,22 +8,49 @@
   "defaultApi": "onValueChange",
   "installCommand": "npx base-native add slider",
   "manualImport": "import { Slider } from 'base-native/slider'",
-  "codeSample": "import { Slider } from 'base-native/slider'\n\nexport function SliderSample() {\n  return <Slider />\n}",
+  "codeSample": "import { Slider } from 'base-native/slider'\n\nexport function SliderSample() {\n  return <Slider defaultValue={[40]} />\n}",
+  "rangeName": "Two thumbs",
+  "rangeApi": "value={[20, 70]}",
+  "disabledName": "Disabled",
+  "disabledApi": "disabled",
+  "showcaseGoal": "New bike, €900",
+  "showcaseEachMonth": "a month",
+  "showcaseReady": "Ready in",
+  "showcaseMonths": [
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November",
+    "December",
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June"
+  ],
   "api": [
     {
       "name": "value",
       "kind": "readonly number[]",
-      "notes": "Optional."
+      "notes": "One number per handle. Leave out to let it manage itself."
     },
     {
       "name": "defaultValue",
       "kind": "readonly number[]",
-      "notes": "Optional."
+      "notes": "Where the handles start."
     },
     {
       "name": "onValueChange",
       "kind": "(nextThumbs: readonly number[]) => void",
-      "notes": "Called when it is used."
+      "notes": "Runs with all handle values when one moves."
     },
     {
       "name": "min",

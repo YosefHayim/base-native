@@ -11,6 +11,10 @@ interface BadgeGroupProps {
   entrance?: EntrancePreset
 }
 
+interface PressState {
+  pressed: boolean
+}
+
 function BadgeChevron() {
   const chevronSide = 14
   const chevronStrokeWidth = 1.5
@@ -20,7 +24,7 @@ function BadgeChevron() {
       <Path
         d="M5 3 L9 7 L5 11"
         fill="none"
-        stroke={theme.foreground}
+        stroke={theme.mutedForeground}
         strokeLinecap="round"
         strokeLinejoin="round"
         strokeWidth={chevronStrokeWidth}
@@ -32,8 +36,12 @@ function BadgeChevron() {
 function BadgeGroupBody({ badge, label }: BadgeGroupProps) {
   return (
     <>
-      <Text style={looks.badge}>{badge}</Text>
-      <Text style={looks.label}>{label}</Text>
+      <View style={looks.badgePlate}>
+        <Text style={looks.badge}>{badge}</Text>
+      </View>
+      <Text numberOfLines={1} style={looks.label}>
+        {label}
+      </Text>
       <BadgeChevron />
     </>
   )
@@ -51,7 +59,11 @@ export function BadgeGroup({
   if (hasPress) {
     return (
       <Entrance preset={entrance}>
-        <Pressable accessibilityRole="button" onPress={press} style={looks.row}>
+        <Pressable
+          accessibilityRole="button"
+          onPress={press}
+          style={pickRowLook}
+        >
           <BadgeGroupBody badge={badge} label={label} />
         </Pressable>
       </Entrance>
@@ -67,30 +79,46 @@ export function BadgeGroup({
   )
 }
 
+function pickRowLook({ pressed }: PressState) {
+  if (pressed) {
+    return [looks.row, looks.rowPressed]
+  }
+
+  return looks.row
+}
+
 const looks = StyleSheet.create({
   row: {
     flexDirection: 'row',
     alignItems: 'center',
     alignSelf: 'flex-start',
+    maxWidth: '100%',
+    minHeight: 26,
     gap: theme.actionGap,
     borderColor: theme.border,
-    borderRadius: theme.radiusLarge,
+    borderRadius: 13,
     borderWidth: 1,
-    paddingHorizontal: theme.fieldPaddingHorizontal,
-    paddingVertical: theme.captionGap,
+    paddingStart: 2,
+    paddingEnd: theme.captionGap,
+  },
+  rowPressed: {
+    backgroundColor: theme.accent,
+  },
+  badgePlate: {
+    justifyContent: 'center',
+    minHeight: 20,
+    paddingHorizontal: theme.actionGap,
+    borderRadius: 10,
+    backgroundColor: theme.secondary,
   },
   badge: {
-    color: theme.foreground,
-    backgroundColor: theme.accent,
-    borderRadius: theme.radiusMedium,
-    fontSize: theme.labelSize,
+    color: theme.secondaryForeground,
+    fontSize: 13,
     fontWeight: '600',
-    overflow: 'hidden',
-    paddingHorizontal: theme.actionGap,
-    paddingVertical: theme.captionGap,
   },
   label: {
+    flexShrink: 1,
     color: theme.foreground,
-    fontSize: theme.labelSize,
+    fontSize: 13,
   },
 })

@@ -219,7 +219,7 @@ export function InputOTPSlot({ index, style }: InputOTPSlotProps) {
   return (
     <View style={[looks.slot, borderLook, style]}>
       <SlotCharacter character={character} />
-      <SlotCaret isShown={isCaretSlot} />
+      <SlotCaret isShown={isCaretSlot && character == null} />
     </View>
   )
 }
@@ -230,7 +230,8 @@ export function InputOTPSeparator({ style }: InputOTPSeparatorProps) {
 
 const caretWidth = 1
 const caretHeight = 16
-const separatorWidth = 16
+const separatorWidth = 8
+const slotGap = 4
 const separatorHeight = 1
 const slotBorderWidth = 1
 const successBorderColor = '#16a34a'
@@ -244,6 +245,7 @@ const looks = StyleSheet.create({
   slots: {
     flexDirection: 'row',
     alignItems: 'center',
+    gap: theme.captionGap,
   },
   hiddenField: {
     position: 'absolute',
@@ -267,6 +269,7 @@ const looks = StyleSheet.create({
   group: {
     flexDirection: 'row',
     alignItems: 'center',
+    gap: slotGap,
   },
   slot: {
     position: 'relative',
@@ -299,7 +302,8 @@ const looks = StyleSheet.create({
   },
   character: {
     color: theme.foreground,
-    fontSize: theme.bodySize,
+    fontSize: theme.labelSize,
+    fontWeight: '500',
   },
   caretFrame: {
     position: 'absolute',

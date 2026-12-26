@@ -6,8 +6,68 @@
   "colorLabel": "Chosen color",
   "savedLabel": "Saved",
   "hexFormat": "Hex",
-  "rgbFormat": "Rgb",
-  "hslFormat": "Hsl",
+  "rgbFormat": "RGB",
+  "hslFormat": "HSL",
+  "showcaseTitle": "Invoice accent",
+  "showcaseCaption": "Studio colours",
+  "showcaseStartingName": "Pine",
+  "showcaseSwatches": [
+    {
+      "name": "Pine",
+      "hex": "#1F6F5C",
+      "red": 31,
+      "green": 111,
+      "blue": 92,
+      "hue": 166,
+      "saturation": 56,
+      "lightness": 28,
+      "alpha": 1
+    },
+    {
+      "name": "Harbour",
+      "hex": "#24527A",
+      "red": 36,
+      "green": 82,
+      "blue": 122,
+      "hue": 208,
+      "saturation": 54,
+      "lightness": 31,
+      "alpha": 1
+    },
+    {
+      "name": "Clay",
+      "hex": "#B5573A",
+      "red": 181,
+      "green": 87,
+      "blue": 58,
+      "hue": 14,
+      "saturation": 51,
+      "lightness": 47,
+      "alpha": 1
+    },
+    {
+      "name": "Plum",
+      "hex": "#6B3A6E",
+      "red": 107,
+      "green": 58,
+      "blue": 110,
+      "hue": 297,
+      "saturation": 31,
+      "lightness": 33,
+      "alpha": 1
+    },
+    {
+      "name": "Graphite",
+      "hex": "#2E3033",
+      "red": 46,
+      "green": 48,
+      "blue": 51,
+      "hue": 216,
+      "saturation": 5,
+      "lightness": 19,
+      "alpha": 1
+    }
+  ],
   "playSwatchName": "Yellow",
   "casesTitle": "Cases",
   "casesNote": "One picker holds the field, the hue and alpha sliders, the formats, and the readout.",
@@ -487,7 +547,7 @@
   ],
   "installCommand": "npx base-native add color-picker",
   "manualImport": "import { ColorPicker } from 'base-native/color-picker'",
-  "codeSample": "import { ColorPicker } from 'base-native/color-picker'\n\nexport function ColorPickerSample() {\n  return (\n    <ColorPicker\n      startingName=\"Label\"\n      swatches={[{\n          name: \"Label\",\n          hex: \"Label\",\n          red: 0,\n          green: 0,\n          blue: 0,\n          hue: 0,\n          saturation: 0,\n          lightness: 0,\n          alpha: 0\n        }]}\n    >\n      Label\n    </ColorPicker>\n  )\n}",
+  "codeSample": "import {\n  ColorPicker,\n  ColorPickerField,\n  ColorPickerHueSlider,\n  ColorPickerReadout,\n} from 'base-native/color-picker'\n\nconst pine = {\n  name: 'Pine',\n  hex: '#1F6F5C',\n  red: 31,\n  green: 111,\n  blue: 92,\n  hue: 166,\n  saturation: 56,\n  lightness: 28,\n  alpha: 1,\n}\n\nexport function ColorPickerSample() {\n  return (\n    <ColorPicker startingName=\"Pine\" swatches={[pine]}>\n      <ColorPickerField />\n      <ColorPickerHueSlider label=\"Hue\" />\n      <ColorPickerReadout label=\"Chosen color\" />\n    </ColorPicker>\n  )\n}",
   "api": [
     {
       "name": "ColorPicker children",
@@ -497,12 +557,12 @@
     {
       "name": "ColorPicker startingName",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Name of the swatch chosen at the start. Required."
     },
     {
       "name": "ColorPicker swatches",
       "kind": "readonly ColorSwatch[]",
-      "notes": "Required."
+      "notes": "Ready-made colors people can pick. Required."
     },
     {
       "name": "ColorPicker entrance",
@@ -512,37 +572,37 @@
     {
       "name": "ColorPickerHueSlider label",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Name of the hue slider. Required."
     },
     {
       "name": "ColorPickerAlphaSlider label",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Name of the see-through slider. Required."
     },
     {
       "name": "ColorPickerFormats labels",
       "kind": "ColorFormatLabels",
-      "notes": "Required."
+      "notes": "Words on the hex, rgb and hsl buttons. Required."
     },
     {
       "name": "ColorPickerReadout label",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Words a screen reader says for the color code. Required."
     },
     {
       "name": "ColorPickerSwatches caption",
       "kind": "string | null",
-      "notes": "Required."
+      "notes": "Heading above the swatches, or null for none. Required."
     },
     {
       "name": "ColorPickerSwatches flow",
       "kind": "grid | strip",
-      "notes": "Required."
+      "notes": "Arranges the swatches as a grid or a strip. Required."
     },
     {
       "name": "ColorPickerSwatches size",
       "kind": "small | medium",
-      "notes": "Required."
+      "notes": "How big each swatch is. Required."
     }
   ]
 }

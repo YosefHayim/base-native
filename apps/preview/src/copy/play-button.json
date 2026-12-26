@@ -1,6 +1,12 @@
 {
   "title": "Play button",
-  "description": "A round play control in four sizes.",
+  "showcaseTitle": "Ordering coffee",
+  "showcasePhrases": [
+    { "spoken": "Um café, por favor.", "meaning": "A coffee, please." },
+    { "spoken": "Com leite.", "meaning": "With milk." },
+    { "spoken": "Quanto é?", "meaning": "How much is it?" }
+  ],
+  "description": "A round button that starts or pauses. Use it for sound or video.",
   "paused": "Paused",
   "playing": "Playing",
   "playbackTitle": "Playback",
@@ -34,7 +40,7 @@
     {
       "name": "onPress",
       "kind": "() => void",
-      "notes": "Called when it is used."
+      "notes": "Runs on press. Without it, the button cannot be pressed."
     },
     {
       "name": "entrance",

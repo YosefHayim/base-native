@@ -1,5 +1,11 @@
 {
   "title": "Label",
+  "showcaseTitle": "Before you leave for the airport",
+  "showcasePassport": "Passport",
+  "showcasePass": "Boarding pass for BA 117",
+  "showcaseCharger": "Power bank in the cabin bag",
+  "showcaseLeft": "still to pack",
+  "showcaseReady": "All packed",
   "description": "A caption that names a control.",
   "words": "Email",
   "controlId": "email",
@@ -24,7 +30,7 @@
     {
       "name": "htmlFor",
       "kind": "string",
-      "notes": "Optional."
+      "notes": "Accepted but does nothing; it links no field."
     },
     {
       "name": "entrance",

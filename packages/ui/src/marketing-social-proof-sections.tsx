@@ -77,6 +77,7 @@ interface SocialProofPalette {
   eyebrow: TextStyle
   logo: ViewStyle
   logoText: TextStyle
+  logoTextMasked: TextStyle
   name: TextStyle
   quote: TextStyle
   role: TextStyle
@@ -102,7 +103,7 @@ export function SocialProofLogoStrip({
       ? [looks.logo, palette.logo, looks.logoMasked]
       : [looks.logo, palette.logo]
     const textLook = masked
-      ? [looks.logoText, palette.logoText, looks.logoTextMasked]
+      ? [looks.logoText, palette.logoTextMasked]
       : [looks.logoText, palette.logoText]
 
     return (
@@ -190,6 +191,12 @@ export function MarketingSocialProofSections({
 }: MarketingSocialProofSectionsProps) {
   const palette = readSocialProofPalette(appearance)
   const headingLook = pickHeadingLook(variant)
+  const headingTextLooks: TextStyle[] = []
+
+  if (headingLook == looks.headingCenter) {
+    headingTextLooks.push(looks.centeredText)
+  }
+
   const body = showSocialProofBody(
     appearance,
     logos,
@@ -203,8 +210,12 @@ export function MarketingSocialProofSections({
     <View style={[looks.section, palette.section, style]}>
       <View style={headingLook}>
         <Text style={[looks.eyebrow, palette.eyebrow]}>{eyebrow}</Text>
-        <Text style={[looks.title, palette.title]}>{title}</Text>
-        <Text style={[looks.supporting, palette.supporting]}>{supporting}</Text>
+        <Text style={[looks.title, palette.title, headingTextLooks]}>
+          {title}
+        </Text>
+        <Text style={[looks.supporting, palette.supporting, headingTextLooks]}>
+          {supporting}
+        </Text>
       </View>
 
       {body}
@@ -223,11 +234,10 @@ const brandAccent = '#a5b4fc'
 const cardMinWidth = 220
 const dualMinWidth = 240
 const sectionMaxWidth = 960
-const sectionPadding = 40
-const headlineSize = 24
-const headlineLineHeight = 30
+const sectionPadding = 24
+const headlineSize = 30
+const headlineLineHeight = 36
 const wideTracking = 0.8
-const maskedLogoOpacity = 0.5
 const bodyLineHeight = 24
 const borderWidth = 1
 
@@ -253,6 +263,9 @@ const looks = StyleSheet.create({
     alignItems: 'center',
     gap: theme.captionGap,
     maxWidth: 640,
+  },
+  centeredText: {
+    textAlign: 'center',
   },
   headingStart: {
     alignItems: 'flex-start',
@@ -331,9 +344,11 @@ const looks = StyleSheet.create({
   brandLogoText: {
     color: brandForeground,
   },
-  logoTextMasked: {
+  neutralLogoTextMasked: {
     color: theme.mutedForeground,
-    opacity: maskedLogoOpacity,
+  },
+  brandLogoTextMasked: {
+    color: brandMuted,
   },
   card: {
     flexGrow: 1,
@@ -396,7 +411,8 @@ const looks = StyleSheet.create({
     gap: theme.dialogGap,
   },
   dualCell: {
-    minWidth: dualMinWidth,
+    flexBasis: dualMinWidth,
+    flexShrink: 1,
   },
   cardGrid: {
     flexDirection: 'row',
@@ -404,7 +420,8 @@ const looks = StyleSheet.create({
     gap: theme.dialogGap,
   },
   cardTile: {
-    minWidth: cardMinWidth,
+    flexBasis: cardMinWidth,
+    flexShrink: 1,
   },
   mentions: {
     width: '100%',
@@ -449,6 +466,7 @@ export function readSocialProofPalette(
       eyebrow: looks.brandEyebrow,
       logo: looks.brandLogo,
       logoText: looks.brandLogoText,
+      logoTextMasked: looks.brandLogoTextMasked,
       name: looks.brandName,
       quote: looks.brandQuote,
       role: looks.brandRole,
@@ -464,6 +482,7 @@ export function readSocialProofPalette(
     eyebrow: looks.neutralEyebrow,
     logo: looks.neutralLogo,
     logoText: looks.neutralLogoText,
+    logoTextMasked: looks.neutralLogoTextMasked,
     name: looks.neutralName,
     quote: looks.neutralQuote,
     role: looks.neutralRole,

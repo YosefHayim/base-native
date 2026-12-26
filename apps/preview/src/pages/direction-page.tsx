@@ -1,6 +1,7 @@
 import copy from '@/copy/direction.json'
 import { ComponentPage } from '@/docs/component-page'
 import { DirectionPreview } from '@/pages/direction-preview'
+import { DirectionShowcase } from '@/pages/direction-showcase'
 
 export function DirectionPage() {
   return (
@@ -13,6 +14,7 @@ export function DirectionPage() {
         installCommand: copy.installCommand,
         manualImport: copy.manualImport,
       }}
+      showcase={<DirectionShowcase />}
       title={copy.title}
     >
       <DirectionPreview />

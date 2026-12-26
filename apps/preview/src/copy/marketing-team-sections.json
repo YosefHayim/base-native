@@ -1,5 +1,59 @@
 {
   "title": "Marketing team sections",
+  "showcase": {
+    "eyebrow": "Our team",
+    "title": "Who builds Northstar",
+    "supporting": "Four people, one plan, and a short meeting on Mondays.",
+    "primaryAction": "See open roles",
+    "primaryPressed": "2 roles open",
+    "secondaryAction": "Say hello",
+    "profileAction": "View profile",
+    "heroImageAddress": null,
+    "heroImageLabel": "The Northstar team",
+    "heroInitials": "N",
+    "members": [
+      {
+        "id": "lena",
+        "name": "Lena Ortiz",
+        "role": "Product",
+        "bio": "Keeps the week view simple.",
+        "initials": "LO",
+        "location": "Lisbon",
+        "imageAddress": null,
+        "imageLabel": "Lena Ortiz"
+      },
+      {
+        "id": "omar",
+        "name": "Omar Haddad",
+        "role": "Engineering",
+        "bio": "Makes changes show up at once.",
+        "initials": "OH",
+        "location": "Amman",
+        "imageAddress": null,
+        "imageLabel": "Omar Haddad"
+      },
+      {
+        "id": "june",
+        "name": "June Park",
+        "role": "Design",
+        "bio": "Cuts every screen to what matters.",
+        "initials": "JP",
+        "location": "Seoul",
+        "imageAddress": null,
+        "imageLabel": "June Park"
+      },
+      {
+        "id": "ben",
+        "name": "Ben Adler",
+        "role": "Support",
+        "bio": "Answers within one working day.",
+        "initials": "BA",
+        "location": "Leeds",
+        "imageAddress": null,
+        "imageLabel": "Ben Adler"
+      }
+    ]
+  },
   "description": "Fourteen ways to introduce the people behind a product: simple directories, image cards, glass-style image panels and photo collages.",
   "eyebrow": "Our team",
   "sectionTitle": "People behind the work",
@@ -90,7 +144,7 @@
   "collage02Api": "variant=\"collage02\"",
   "installCommand": "npx base-native add marketing-team-sections",
   "manualImport": "import { MarketingTeamSections } from 'base-native/marketing-team-sections'",
-  "codeSample": "import { MarketingTeamSections } from 'base-native/marketing-team-sections'\n\nexport function TeamSample() {\n  return (\n    <MarketingTeamSections\n      copy={{\n        eyebrow: 'Label',\n        title: 'Title',\n        supporting: 'Supporting line',\n        primaryAction: 'Label',\n        secondaryAction: 'Label',\n        profileAction: 'Label',\n        heroImageAddress: null,\n        heroImageLabel: 'Label',\n        heroInitials: 'Label',\n        members: []\n      }}\n      variant=\"imageCard01\"\n    />\n  )\n}",
+  "codeSample": "import { MarketingTeamSections } from 'base-native/marketing-team-sections'\n\nexport function TeamSample() {\n  return (\n    <MarketingTeamSections\n      copy={{\n        eyebrow: 'Our team',\n        title: 'Who builds it',\n        supporting: 'A small team with one plan.',\n        primaryAction: 'See open roles',\n        secondaryAction: 'Say hello',\n        profileAction: 'View profile',\n        heroImageAddress: null,\n        heroImageLabel: 'The team',\n        heroInitials: 'NS',\n        members: [\n          {\n            id: 'lena',\n            name: 'Lena Ortiz',\n            role: 'Product',\n            bio: 'Keeps the week view simple.',\n            initials: 'LO',\n            location: 'Lisbon',\n            imageAddress: null,\n            imageLabel: 'Lena Ortiz'\n          }\n        ]\n      }}\n      variant=\"imageCard01\"\n    />\n  )\n}",
   "api": [
     {
       "name": "copy",
@@ -100,32 +154,32 @@
     {
       "name": "copy.eyebrow",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Short line above the heading. Required."
     },
     {
       "name": "copy.title",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Heading of the section. Required."
     },
     {
       "name": "copy.supporting",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Text under the heading. Required."
     },
     {
       "name": "copy.primaryAction",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Words on the main button. Required."
     },
     {
       "name": "copy.secondaryAction",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Words on the second button. Required."
     },
     {
       "name": "copy.profileAction",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Link-style words on a person's card; not pressable. Required."
     },
     {
       "name": "copy.heroImageAddress",
@@ -135,12 +189,12 @@
     {
       "name": "copy.heroImageLabel",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Describes the large picture for screen readers. Required."
     },
     {
       "name": "copy.heroInitials",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Letters shown when there is no large picture. Required."
     },
     {
       "name": "copy.members",
@@ -155,27 +209,27 @@
     {
       "name": "TeamMember.name",
       "kind": "string",
-      "notes": "Required."
+      "notes": "The person's name. Required."
     },
     {
       "name": "TeamMember.role",
       "kind": "string",
-      "notes": "Required."
+      "notes": "The person's job title. Required."
     },
     {
       "name": "TeamMember.bio",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Short text about the person, on some designs. Required."
     },
     {
       "name": "TeamMember.initials",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Letters shown when the person has no picture. Required."
     },
     {
       "name": "TeamMember.location",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Where the person is, on some designs. Required."
     },
     {
       "name": "TeamMember.imageAddress",
@@ -185,7 +239,7 @@
     {
       "name": "TeamMember.imageLabel",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Describes the person's picture for screen readers. Required."
     },
     {
       "name": "variant",
@@ -201,6 +255,16 @@
       "name": "entrance",
       "kind": "none | fade | rise",
       "notes": "Default rise. Plays when it mounts."
+    },
+    {
+      "name": "onPrimaryPress",
+      "kind": "() => void",
+      "notes": "Optional. Called by the main button."
+    },
+    {
+      "name": "onSecondaryPress",
+      "kind": "() => void",
+      "notes": "Optional. Called by the second button."
     }
   ]
 }

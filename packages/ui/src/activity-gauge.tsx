@@ -53,7 +53,7 @@ interface ActivityGaugeRingDrawn {
   portion: number
   radius: number
   stroke: number
-  strokeColor: string
+  strength: number
 }
 
 interface ActivityGaugeLegendRowProps {
@@ -93,7 +93,8 @@ function showArc(ring: ActivityGaugeRingDrawn) {
         cy={ring.center}
         fill="none"
         r={ring.radius}
-        stroke={ring.strokeColor}
+        stroke={theme.primary}
+        strokeOpacity={ring.strength}
         strokeWidth={ring.stroke}
       />
     )
@@ -109,7 +110,8 @@ function showArc(ring: ActivityGaugeRingDrawn) {
       cy={ring.center}
       fill="none"
       r={ring.radius}
-      stroke={ring.strokeColor}
+      stroke={theme.primary}
+      strokeOpacity={ring.strength}
       strokeDasharray={dash}
       strokeLinecap="round"
       strokeWidth={ring.stroke}
@@ -120,7 +122,7 @@ function showArc(ring: ActivityGaugeRingDrawn) {
 
 function ActivityGaugeLegendRow({ ring }: ActivityGaugeLegendRowProps) {
   const amountLine = readAmountLine(ring)
-  const dotLook = { backgroundColor: ring.strokeColor }
+  const dotLook = { backgroundColor: theme.primary, opacity: ring.strength }
 
   return (
     <View style={looks.legendRow}>
@@ -162,7 +164,7 @@ export function ActivityGauge({
   ): ActivityGaugeRingDrawn {
     const radius = readRingRadius({ ringIndex, side, stroke })
     const portion = readRingPortion(ring)
-    const strokeColor = readRingStrokeColor(ringIndex)
+    const strength = readRingStrength(ringIndex)
 
     return {
       amount: ring.amount,
@@ -172,7 +174,7 @@ export function ActivityGauge({
       portion,
       radius,
       stroke,
-      strokeColor,
+      strength,
     }
   }
 
@@ -258,6 +260,7 @@ const looks = StyleSheet.create({
   legendAmount: {
     color: theme.mutedForeground,
     fontSize: theme.labelSize,
+    fontVariant: ['tabular-nums'],
   },
 })
 
@@ -366,23 +369,16 @@ function readRingPortion(ring: ActivityGaugeRing): number {
   return portion
 }
 
-function readRingStrokeColor(ringIndex: number): string {
-  const ringColorCount = 3
-  const colorSlot = ringIndex % ringColorCount
+// Steps of one colour stay apart in light and dark, which theme greys do not.
+function readRingStrength(ringIndex: number): number {
+  const ringStrengths = [1, 0.55, 0.32]
+  const strength = ringStrengths[ringIndex % ringStrengths.length]
 
-  const isPrimaryRing = colorSlot == 0
-
-  if (isPrimaryRing) {
-    return theme.primary
+  if (strength == null) {
+    return 1
   }
 
-  const isForegroundRing = colorSlot == 1
-
-  if (isForegroundRing) {
-    return theme.foreground
-  }
-
-  return theme.mutedForeground
+  return strength
 }
 
 function readArcDash(radius: number, portion: number): string | null {

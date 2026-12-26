@@ -1,10 +1,22 @@
 {
   "title": "Field",
+  "showcaseTitle": "Team card limits",
+  "showcaseMealsLabel": "Meals per day",
+  "showcaseMeals": "45",
+  "showcaseMealsNote": "Up to $75 without a manager.",
+  "showcaseMealsError": "Enter $75 or less.",
+  "showcaseReceiptLabel": "Ask for receipts",
+  "showcaseReceiptNote": "For any purchase over $25.",
+  "showcaseCurrency": "$",
+  "showcaseSave": "Save limits",
+  "showcaseSaved": "Saved",
   "description": "The layout around a control: a label, a short note, and an error.",
   "fieldLabel": "Email",
   "fieldDescription": "Used to send the receipt.",
   "fieldError": "Enter an email address.",
   "verticalCaption": "Vertical",
+  "verticalApi": "orientation=\"vertical\"",
+  "fieldPlaceholder": "you@example.com",
   "horizontalCaption": "Horizontal",
   "responsiveCaption": "Responsive",
   "layoutTitle": "Layout",
@@ -13,7 +25,7 @@
   "invalidApi": "invalid\norientation=\"vertical\"",
   "installCommand": "npx base-native add field",
   "manualImport": "import { Field } from 'base-native/field'",
-  "codeSample": "import { Field } from 'base-native/field'\n\nexport function FieldSample() {\n  return <Field>Label</Field>\n}",
+  "codeSample": "import { Field, FieldDescription, FieldLabel } from 'base-native/field'\n\nexport function FieldSample() {\n  return (\n    <Field>\n      <FieldLabel>Email</FieldLabel>\n      <FieldDescription>Used to send the receipt.</FieldDescription>\n    </Field>\n  )\n}",
   "api": [
     {
       "name": "FieldSet children",
@@ -138,7 +150,7 @@
     {
       "name": "FieldError errors",
       "kind": "readonly (FieldErrorNote | null)[]",
-      "notes": "Optional."
+      "notes": "Error messages to show when you give no content of your own."
     },
     {
       "name": "FieldError style",

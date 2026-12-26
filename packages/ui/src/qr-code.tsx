@@ -22,7 +22,7 @@ function showQrCell(cell: QrCell) {
   return (
     <Rect
       key={cell.key}
-      fill={theme.foreground}
+      fill={theme.qrInk}
       height={1}
       width={1}
       x={cell.x}
@@ -62,7 +62,8 @@ export function QrCode({ size = 'm', text, entrance = 'rise' }: QrCodeProps) {
   }
 
   const codeLook = {
-    backgroundColor: theme.background,
+    backgroundColor: theme.qrPlate,
+    borderRadius: theme.radiusMedium,
     height: side,
     width: side,
   }

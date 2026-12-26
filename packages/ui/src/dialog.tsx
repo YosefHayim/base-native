@@ -240,6 +240,8 @@ export function Dialog({
 const horizontalPlateWidth = 160
 const sideFill = 1
 const tightEdge = 0
+const DIALOG_RADIUS = 16
+const MESSAGE_LINE_HEIGHT = 21
 
 const looks = StyleSheet.create({
   fill: {
@@ -260,10 +262,11 @@ const looks = StyleSheet.create({
     maxWidth: theme.dialogMaxWidth,
     gap: theme.dialogGap,
     padding: theme.dialogPadding,
-    borderRadius: theme.radiusLarge,
+    borderRadius: DIALOG_RADIUS,
     borderWidth: 1,
     borderColor: theme.border,
     backgroundColor: theme.card,
+    boxShadow: theme.dialogShadow,
   },
   heading: {
     flexDirection: 'row',
@@ -278,6 +281,8 @@ const looks = StyleSheet.create({
     fontWeight: '600',
   },
   closeButton: {
+    // The word, not its press padding, lines up with the card's right edge.
+    marginEnd: -theme.actionGap,
     paddingHorizontal: theme.actionGap,
     paddingVertical: theme.captionGap,
   },
@@ -289,6 +294,7 @@ const looks = StyleSheet.create({
   message: {
     color: theme.mutedForeground,
     fontSize: theme.labelSize,
+    lineHeight: MESSAGE_LINE_HEIGHT,
   },
   actions: {
     flexDirection: 'row',

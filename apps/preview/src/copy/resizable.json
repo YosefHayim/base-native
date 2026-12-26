@@ -9,7 +9,7 @@
   "splitApi": "orientation=\"horizontal\"\nwithHandle",
   "installCommand": "npx base-native add resizable",
   "manualImport": "import { ResizablePanelGroup } from 'base-native/resizable'",
-  "codeSample": "import { ResizablePanelGroup } from 'base-native/resizable'\n\nexport function ResizablePanelGroupSample() {\n  return <ResizablePanelGroup>Label</ResizablePanelGroup>\n}",
+  "codeSample": "import {\n  ResizableHandle,\n  ResizablePanel,\n  ResizablePanelGroup,\n} from 'base-native/resizable'\nimport { StyleSheet, Text } from 'react-native'\n\nexport function ResizableSample() {\n  return (\n    <ResizablePanelGroup style={looks.group}>\n      <ResizablePanel defaultSize={40}>\n        <Text>One</Text>\n      </ResizablePanel>\n      <ResizableHandle withHandle />\n      <ResizablePanel defaultSize={60}>\n        <Text>Two</Text>\n      </ResizablePanel>\n    </ResizablePanelGroup>\n  )\n}\n\nconst looks = StyleSheet.create({\n  group: { height: 200 },\n})",
   "api": [
     {
       "name": "ResizablePanelGroup children",
@@ -39,12 +39,12 @@
     {
       "name": "ResizablePanel defaultSize",
       "kind": "number",
-      "notes": "Optional."
+      "notes": "Starting size in percent. Otherwise it shares the space."
     },
     {
       "name": "ResizablePanel minSize",
       "kind": "number",
-      "notes": "Optional."
+      "notes": "Smallest size in percent. Default 10."
     },
     {
       "name": "ResizablePanel style",
@@ -60,6 +60,20 @@
       "name": "ResizableHandle style",
       "kind": "StyleProp<ViewStyle>",
       "notes": "Extra layout on the root."
+    }
+  ],
+  "showcaseNotes": [
+    {
+      "title": "Seed order",
+      "body": "Basil, chard and two kinds of tomato. Order before 12 February 2027."
+    },
+    {
+      "title": "Fence",
+      "body": "Measure the north side. Nine posts should do it."
+    },
+    {
+      "title": "Compost",
+      "body": "Turn the left bin on Sunday."
     }
   ]
 }

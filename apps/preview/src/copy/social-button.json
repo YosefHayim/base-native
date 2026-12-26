@@ -1,6 +1,14 @@
 {
   "title": "Social buttons",
-  "description": "Brand, color, and gray buttons for twenty-one services.",
+  "showcaseTitle": "Join the choir",
+  "showcaseLine": "Sign in to see rehearsal dates and sheet music.",
+  "showcaseGoogle": "Continue with Google",
+  "showcaseApple": "Continue with Apple",
+  "showcaseGithub": "Continue with GitHub",
+  "showcaseWelcome": "You're in",
+  "showcaseSignedIn": "Signed in with",
+  "showcaseSignOut": "Sign out",
+  "description": "Buttons with a service's logo. Use them to sign in or share with Google, Apple and nineteen others.",
   "google": "Google",
   "facebook": "Facebook",
   "apple": "Apple",
@@ -39,12 +47,12 @@
     {
       "name": "platform",
       "kind": "google | facebook | apple | twitter | figma | dribble | github | microsoft | discord | slack | linkedin | gitlab | twitch | spotify | dropbox | reddit | notion | amazon | line | tiktok | zoom",
-      "notes": "Required."
+      "notes": "Which company's logo and color the button shows. Required."
     },
     {
       "name": "label",
       "kind": "string",
-      "notes": "Optional."
+      "notes": "Words on the button. Without them, only the logo shows."
     },
     {
       "name": "tone",
@@ -64,7 +72,7 @@
     {
       "name": "onPress",
       "kind": "() => void",
-      "notes": "Called when it is used."
+      "notes": "Runs when someone presses the button."
     },
     {
       "name": "entrance",

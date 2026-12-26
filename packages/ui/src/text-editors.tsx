@@ -1,6 +1,7 @@
 import { createContext, type ReactNode, useContext, useState } from 'react'
 import {
   Pressable,
+  type PressableStateCallbackType,
   type StyleProp,
   StyleSheet,
   Text,
@@ -242,13 +243,23 @@ function TextEditorButton({ format }: TextEditorButtonProps) {
     share.toggleFormat(format)
   }
 
+  function pickPressedButtonLook({ pressed }: PressableStateCallbackType) {
+    const activeLook = pickButtonLook(isActive)
+
+    if (pressed) {
+      return [looks.button, activeLook, looks.buttonPressed]
+    }
+
+    return [looks.button, activeLook]
+  }
+
   return (
     <Pressable
       accessibilityLabel={share.labels[format]}
       accessibilityRole="button"
       accessibilityState={{ selected: isActive }}
       onPress={handlePress}
-      style={[looks.button, pickButtonLook(isActive)]}
+      style={pickPressedButtonLook}
     >
       <EditorIcon format={format} isActive={isActive} />
     </Pressable>
@@ -291,7 +302,7 @@ const looks = StyleSheet.create({
   root: {
     width: '100%',
     gap: theme.actionGap,
-    padding: theme.buttonPaddingSmall,
+    padding: theme.actionGap,
     borderWidth: 1,
     borderColor: theme.border,
     borderRadius: theme.radiusLarge,
@@ -315,7 +326,9 @@ const looks = StyleSheet.create({
     color: theme.foreground,
     fontSize: theme.bodySize,
     lineHeight: inputLineHeight,
-    padding: 0,
+    paddingVertical: 0,
+    // Lines the words up with the icons, which sit this far inside their buttons.
+    paddingHorizontal: 5,
   },
   inputSmall: {
     minHeight: 80,
@@ -330,13 +343,15 @@ const looks = StyleSheet.create({
     flexDirection: 'row',
     flexWrap: 'wrap',
     alignItems: 'center',
-    gap: 2,
     paddingVertical: 4,
     borderBottomWidth: 1,
     borderColor: theme.border,
   },
   toolbarStatic: {
     borderBottomWidth: 1,
+    // Cancels the root padding, so the line runs from border to border.
+    marginHorizontal: -theme.actionGap,
+    paddingHorizontal: theme.actionGap,
   },
   toolbarFloating: {
     position: 'absolute',
@@ -357,7 +372,7 @@ const looks = StyleSheet.create({
     paddingVertical: 0,
   },
   button: {
-    width: 28,
+    width: 26,
     height: 28,
     alignItems: 'center',
     justifyContent: 'center',
@@ -365,6 +380,9 @@ const looks = StyleSheet.create({
   },
   buttonActive: {
     backgroundColor: theme.primary,
+  },
+  buttonPressed: {
+    opacity: 0.6,
   },
   tooltip: {
     alignSelf: 'flex-start',

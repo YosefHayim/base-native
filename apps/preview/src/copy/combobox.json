@@ -20,7 +20,15 @@
   "chipsApi": "ComboboxChips\nComboboxChip",
   "installCommand": "npx base-native add combobox",
   "manualImport": "import { Combobox } from 'base-native/combobox'",
-  "codeSample": "import { Combobox } from 'base-native/combobox'\n\nexport function ComboboxSample() {\n  return <Combobox>Label</Combobox>\n}",
+  "codeSample": "import {\n  Combobox,\n  ComboboxContent,\n  ComboboxInput,\n  ComboboxItem,\n  ComboboxList,\n} from 'base-native/combobox'\n\nexport function ComboboxSample() {\n  return (\n    <Combobox>\n      <ComboboxInput placeholder=\"Pick a fruit\" />\n      <ComboboxContent>\n        <ComboboxList>\n          <ComboboxItem value=\"apple\">Apple</ComboboxItem>\n          <ComboboxItem value=\"orange\">Orange</ComboboxItem>\n        </ComboboxList>\n      </ComboboxContent>\n    </Combobox>\n  )\n}",
+  "showcaseTitle": "Who should review this?",
+  "showcaseChange": "Fix rounding on invoice totals",
+  "showcaseHint": "Search the team",
+  "showcaseReviewer": "Maya Cohen",
+  "showcaseEmpty": "Nobody by that name.",
+  "showcaseAsk": "Request review",
+  "showcaseAsked": "Asked",
+  "showcasePeople": ["Maya Cohen", "Jonas Weber", "Priya Nair", "Tomás Ruiz"],
   "api": [
     {
       "name": "Combobox children",
@@ -30,17 +38,17 @@
     {
       "name": "Combobox value",
       "kind": "string | null",
-      "notes": "Optional."
+      "notes": "The picked choice when you control it; null means none."
     },
     {
       "name": "Combobox onValueChange",
       "kind": "(picked: string | null) => void",
-      "notes": "Called when it is used."
+      "notes": "Runs with the picked choice, or null when cleared."
     },
     {
       "name": "Combobox disabled",
       "kind": "boolean",
-      "notes": "Optional."
+      "notes": "Blocks opening and picking. Off by default."
     },
     {
       "name": "Combobox entrance",
@@ -70,7 +78,7 @@
     {
       "name": "ComboboxInput placeholder",
       "kind": "string",
-      "notes": "Optional."
+      "notes": "Grey hint shown while the field is empty."
     },
     {
       "name": "ComboboxInput style",
@@ -120,7 +128,7 @@
     {
       "name": "ComboboxItem value",
       "kind": "string",
-      "notes": "Required."
+      "notes": "The choice reported when this row is picked. Required."
     },
     {
       "name": "ComboboxItem children",
@@ -205,7 +213,7 @@
     {
       "name": "ComboboxChipsInput placeholder",
       "kind": "string",
-      "notes": "Optional."
+      "notes": "Grey hint shown while the field is empty."
     },
     {
       "name": "ComboboxChipsInput style",

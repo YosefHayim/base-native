@@ -1,42 +1,57 @@
 {
   "title": "Credit card",
+  "showcaseFreeze": "Freeze card",
+  "showcaseActiveLine": "Ready for payments",
+  "showcaseFrozenLine": "Payments are paused",
+  "showcaseCards": [
+    {
+      "company": "Northwind",
+      "lastDigits": "•••• •••• •••• 4821",
+      "expiry": "08 / 29"
+    },
+    {
+      "company": "Studio",
+      "lastDigits": "•••• •••• •••• 1176",
+      "expiry": "03 / 30"
+    }
+  ],
   "description": "A card face with the holder, the last digits, and the expiry.",
   "company": "Northwind",
   "holder": "Ada Lovelace",
-  "lastDigits": "4242",
-  "expiry": "08 / 28",
+  "lastDigits": "•••• •••• •••• 4242",
+  "expiry": "08 / 29",
   "faceTitle": "Card",
   "faceNote": "The face shows the holder, the last digits, and the expiry.",
   "faceName": "Face",
   "faceApi": "company\nholder\nlastDigits\nexpiry",
   "installCommand": "npx base-native add credit-card",
   "manualImport": "import { CreditCard } from 'base-native/credit-card'",
-  "codeSample": "import { CreditCard } from 'base-native/credit-card'\n\nexport function CreditCardSample() {\n  return (\n    <CreditCard\n      company=\"Label\"\n      holder=\"Label\"\n      lastDigits=\"Label\"\n      expiry=\"Label\"\n    />\n  )\n}",
+  "codeSample": "import { CreditCard } from 'base-native/credit-card'\n\nexport function CreditCardSample() {\n  return (\n    <CreditCard\n      company=\"Northwind\"\n      holder=\"Ada Lovelace\"\n      lastDigits=\"•••• 4242\"\n      expiry=\"08 / 29\"\n    />\n  )\n}",
   "api": [
     {
       "name": "company",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Company name at the top of the card. Required."
     },
     {
       "name": "holder",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Card owner's name. Required."
     },
     {
       "name": "lastDigits",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Card number text, usually only the last digits. Required."
     },
     {
       "name": "expiry",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Expiry date shown on the card. Required."
     },
     {
       "name": "width",
       "kind": "number",
-      "notes": "Optional."
+      "notes": "Card width; height follows it. Default 280."
     },
     {
       "name": "entrance",

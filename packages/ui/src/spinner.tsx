@@ -135,7 +135,7 @@ export function Spinner({
           accessibilityLabel="Loading"
           accessible={true}
           role="status"
-          style={[chosenSize, style, spinLook]}
+          style={[chosenSize, spinLook]}
         >
           {arcs}
         </Animated.View>

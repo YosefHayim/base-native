@@ -308,13 +308,21 @@ function CarouselStep({
   const chosenLook = pickControlLook(isDisabled)
   const accessibleLabel = readControlLabel(label, mark)
 
+  function pickPressedLook({ pressed }: { pressed: boolean }) {
+    if (pressed) {
+      return [chosenLook, looks.pressed, style]
+    }
+
+    return [chosenLook, style]
+  }
+
   return (
     <Pressable
       accessibilityLabel={accessibleLabel}
       accessibilityRole="button"
       accessibilityState={{ disabled: isDisabled }}
       disabled={isDisabled}
-      style={[chosenLook, style]}
+      style={pickPressedLook}
       onPress={onPress}
     >
       <CarouselStepMark mark={mark} />
@@ -476,7 +484,10 @@ const looks = StyleSheet.create({
     width: dotSide,
     height: dotSide,
     borderRadius: dotSide / 2,
-    backgroundColor: theme.border,
+    backgroundColor: theme.switchTrack,
+  },
+  pressed: {
+    backgroundColor: theme.secondary,
   },
   currentDot: {
     backgroundColor: theme.primary,

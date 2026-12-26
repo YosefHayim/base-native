@@ -4,6 +4,7 @@ import {
   StyleSheet,
   Text,
   type TextStyle,
+  useWindowDimensions,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -180,10 +181,15 @@ function Actions({
 }
 
 function Figures({ metrics, tone, withDetail }: FiguresProps) {
+  const viewport = useWindowDimensions()
+  const isNarrow = viewport.width < phoneWidthLimit
+  const stackLook = [looks.figureStack, isNarrow && looks.figureLine]
+  const figureLook = [looks.figure, tone.text, isNarrow && looks.figureBeside]
+
   function showPlainFigure(datum: MetricsDatum) {
     return (
-      <View key={datum.id} style={looks.figureStack}>
-        <Text style={[looks.figure, tone.text]}>{datum.figure}</Text>
+      <View key={datum.id} style={stackLook}>
+        <Text style={figureLook}>{datum.figure}</Text>
         <Text style={[looks.plateLabel, tone.muted]}>{datum.label}</Text>
       </View>
     )
@@ -191,10 +197,12 @@ function Figures({ metrics, tone, withDetail }: FiguresProps) {
 
   function showDetailedFigure(datum: MetricsDatum) {
     return (
-      <View key={datum.id} style={looks.figureStack}>
-        <Text style={[looks.figure, tone.text]}>{datum.figure}</Text>
-        <Text style={[looks.plateLabel, tone.muted]}>{datum.label}</Text>
-        <Text style={[looks.detail, tone.muted]}>{datum.detail}</Text>
+      <View key={datum.id} style={stackLook}>
+        <Text style={figureLook}>{datum.figure}</Text>
+        <View style={looks.figureWords}>
+          <Text style={[looks.plateLabel, tone.muted]}>{datum.label}</Text>
+          <Text style={[looks.detail, tone.muted]}>{datum.detail}</Text>
+        </View>
       </View>
     )
   }
@@ -393,7 +401,8 @@ const accentHeight = 4
 const accentWidth = 56
 const imageMinHeight = 176
 const plateMinWidth = 148
-const figureMinWidth = 96
+const figureMinWidth = 120
+const phoneWidthLimit = 700
 const brandMutedOpacity = 0.78
 const cardBorderWidth = 1
 
@@ -428,6 +437,7 @@ const looks = StyleSheet.create({
   row: {
     width: '100%',
     flexDirection: 'row',
+    flexWrap: 'wrap',
     alignItems: 'stretch',
     gap: theme.dialogGap,
   },
@@ -437,6 +447,7 @@ const looks = StyleSheet.create({
   grow: {
     flexGrow: 1,
     flexShrink: 1,
+    flexBasis: 220,
     gap: theme.actionGap,
   },
   plateRow: {
@@ -455,9 +466,26 @@ const looks = StyleSheet.create({
     flexDirection: 'row',
     flexWrap: 'wrap',
     gap: theme.dialogGap,
+    marginTop: theme.actionGap,
+    marginBottom: theme.dialogPadding,
   },
   figureStack: {
+    flexGrow: 1,
+    flexBasis: 0,
     minWidth: figureMinWidth,
+    gap: theme.captionGap,
+  },
+  figureLine: {
+    flexBasis: '100%',
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: theme.dialogGap,
+  },
+  figureBeside: {
+    width: figureMinWidth,
+  },
+  figureWords: {
+    flexShrink: 1,
     gap: theme.captionGap,
   },
   actions: {
@@ -474,8 +502,8 @@ const looks = StyleSheet.create({
     fontWeight: '600',
   },
   supporting: {
-    fontSize: theme.labelSize,
-    lineHeight: theme.controlHeight,
+    fontSize: theme.bodySize,
+    lineHeight: 24,
   },
   plate: {
     flexGrow: 1,
@@ -490,13 +518,14 @@ const looks = StyleSheet.create({
     fontSize: theme.labelSize,
   },
   figure: {
-    fontSize: theme.titleSize,
+    fontSize: 32,
     fontWeight: '600',
   },
   detail: {
     fontSize: theme.labelSize,
   },
   image: {
+    flexGrow: 1,
     width: '42%',
     minWidth: plateMinWidth,
     minHeight: imageMinHeight,
@@ -639,13 +668,13 @@ export function readMetricsLayout(variant: MetricsVariant): MetricsLayout {
 
 function pickSurfaceLook(variant: MetricsVariant): StyleProp<ViewStyle> {
   const isLightGray = variant == 'lightGrayCard'
-  const isDarkBrand = variant == 'darkBrandCard'
+  const layout = readMetricsLayout(variant)
 
   if (isLightGray) {
     return looks.graySurface
   }
 
-  if (isDarkBrand) {
+  if (layout.brand) {
     return looks.brandSurface
   }
 

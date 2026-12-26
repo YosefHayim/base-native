@@ -11,22 +11,44 @@
   "horizontalApi": "orientation=\"horizontal\"",
   "installCommand": "npx base-native add radio-group",
   "manualImport": "import { RadioGroup } from 'base-native/radio-group'",
-  "codeSample": "import { RadioGroup } from 'base-native/radio-group'\n\nexport function RadioGroupSample() {\n  return <RadioGroup>Label</RadioGroup>\n}",
+  "codeSample": "import { RadioGroup, RadioGroupItem } from 'base-native/radio-group'\n\nexport function RadioGroupSample() {\n  return (\n    <RadioGroup defaultValue=\"comfortable\">\n      <RadioGroupItem value=\"comfortable\">Comfortable</RadioGroupItem>\n      <RadioGroupItem value=\"compact\">Compact</RadioGroupItem>\n    </RadioGroup>\n  )\n}",
+  "showcaseTitle": "How should we send it?",
+  "showcaseTotal": "Order total",
+  "showcaseShipping": [
+    {
+      "name": "Standard",
+      "arrives": "Arrives Thursday, 11 March",
+      "price": "€4.90",
+      "total": "€52.90"
+    },
+    {
+      "name": "Express",
+      "arrives": "Arrives Tuesday, 9 March",
+      "price": "€12.00",
+      "total": "€60.00"
+    },
+    {
+      "name": "Collect in store",
+      "arrives": "Ready Monday, 8 March",
+      "price": "Free",
+      "total": "€48.00"
+    }
+  ],
   "api": [
     {
       "name": "RadioGroup value",
       "kind": "string",
-      "notes": "Optional."
+      "notes": "The picked choice. Leave out to let it manage itself."
     },
     {
       "name": "RadioGroup defaultValue",
       "kind": "string",
-      "notes": "Optional."
+      "notes": "Choice picked at first. Nothing is picked by default."
     },
     {
       "name": "RadioGroup onValueChange",
       "kind": "(selected: string) => void",
-      "notes": "Called when it is used."
+      "notes": "Runs with the choice's value when someone picks it."
     },
     {
       "name": "RadioGroup disabled",
@@ -56,7 +78,7 @@
     {
       "name": "RadioGroupItem value",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Name that identifies this choice. Required."
     },
     {
       "name": "RadioGroupItem disabled",

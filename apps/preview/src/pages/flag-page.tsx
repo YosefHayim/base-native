@@ -1,6 +1,7 @@
 import copy from '@/copy/flag.json'
 import { ComponentPage } from '@/docs/component-page'
 import { FlagPreview } from '@/pages/flag-preview'
+import { FlagShowcase } from '@/pages/flag-showcase'
 
 export function FlagPage() {
   return (
@@ -13,6 +14,7 @@ export function FlagPage() {
         installCommand: copy.installCommand,
         manualImport: copy.manualImport,
       }}
+      showcase={<FlagShowcase />}
       title={copy.title}
     >
       <FlagPreview />

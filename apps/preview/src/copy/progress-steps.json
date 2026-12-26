@@ -1,6 +1,36 @@
 {
   "title": "Progress steps",
-  "description": "Steps in the order a note goes out. Finished steps stay strong, the current step is marked, and the ones still ahead stay quiet.",
+  "showcaseTitle": "Bicycle repair 2041",
+  "showcaseLead": "Now:",
+  "showcaseNext": "Move to the next stage",
+  "showcaseRestart": "Start over",
+  "showcaseSteps": [
+    {
+      "id": "received",
+      "name": "Dropped off",
+      "supporting": "Monday 12 April, rear brake and chain",
+      "mark": "1"
+    },
+    {
+      "id": "workshop",
+      "name": "In the workshop",
+      "supporting": "Sam is fitting a new chain",
+      "mark": "2"
+    },
+    {
+      "id": "testing",
+      "name": "Test ride",
+      "supporting": "A short loop to check the brakes",
+      "mark": "3"
+    },
+    {
+      "id": "ready",
+      "name": "Ready to collect",
+      "supporting": "$68.00, open until 18:00",
+      "mark": "4"
+    }
+  ],
+  "description": "The stages of a task in order, showing which are done, which is current and which are left. Use it for orders, sign-ups and other step-by-step work.",
   "currentLead": "Current step",
   "completeMark": "✓",
   "startingId": "review",
@@ -42,27 +72,27 @@
   ],
   "installCommand": "npx base-native add progress-steps",
   "manualImport": "import { ProgressSteps } from 'base-native/progress-steps'",
-  "codeSample": "import { ProgressSteps } from 'base-native/progress-steps'\n\nexport function ProgressStepsSample() {\n  return (\n    <ProgressSteps\n      currentLead=\"Label\"\n      layout=\"horizontal\"\n      startingId=\"Label\"\n      steps={[{\n          id: \"Label\",\n          mark: \"Label\",\n          name: \"Label\",\n          supporting: \"Label\"\n        }]}\n    />\n  )\n}",
+  "codeSample": "import { ProgressSteps } from 'base-native/progress-steps'\n\nconst steps = [\n  { id: 'draft', mark: 'D', name: 'Draft', supporting: 'Write the note' },\n  { id: 'send', mark: 'S', name: 'Send', supporting: 'Share it' },\n]\n\nexport function ProgressStepsSample() {\n  return (\n    <ProgressSteps\n      currentLead=\"Current step\"\n      layout=\"horizontal\"\n      startingId=\"draft\"\n      steps={steps}\n    />\n  )\n}",
   "api": [
     {
       "name": "currentLead",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Words shown before the current step's name. Required."
     },
     {
       "name": "layout",
       "kind": "horizontal | horizontalIcons | vertical | verticalMinimal",
-      "notes": "Required."
+      "notes": "Lays the steps across or down, and picks their look. Required."
     },
     {
       "name": "startingId",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Id of the step that is current at first. Required."
     },
     {
       "name": "steps",
       "kind": "readonly ProgressStep[]",
-      "notes": "Required."
+      "notes": "The steps to show, in order. Required."
     },
     {
       "name": "style",

@@ -1,5 +1,18 @@
 {
   "title": "QR code",
+  "showcaseLine": "Scan to join the guest Wi-Fi",
+  "showcaseNetworks": [
+    {
+      "place": "Dining room",
+      "networkName": "Fig and Oak",
+      "password": "olive-tree-27"
+    },
+    {
+      "place": "Garden",
+      "networkName": "Fig and Oak Garden",
+      "password": "lemon-grove-27"
+    }
+  ],
   "description": "A scannable code in four sizes.",
   "sample": "https://example.com",
   "hello": "Hello",
@@ -24,7 +37,7 @@
     {
       "name": "text",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Text or web address the code holds. Required."
     },
     {
       "name": "size",

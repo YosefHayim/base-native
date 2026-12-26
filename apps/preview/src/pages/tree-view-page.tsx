@@ -1,6 +1,7 @@
 import copy from '@/copy/tree-view.json'
 import { ComponentPage } from '@/docs/component-page'
 import { TreeViewPreview } from '@/pages/tree-view-preview'
+import { TreeViewShowcase } from '@/pages/tree-view-showcase'
 
 export function TreeViewPage() {
   return (
@@ -13,6 +14,7 @@ export function TreeViewPage() {
         installCommand: copy.installCommand,
         manualImport: copy.manualImport,
       }}
+      showcase={<TreeViewShowcase />}
       title={copy.title}
     >
       <TreeViewPreview />

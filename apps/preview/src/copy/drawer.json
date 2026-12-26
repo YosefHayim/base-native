@@ -1,6 +1,14 @@
 {
   "title": "Drawer",
-  "description": "A panel parked on the bottom edge, with cancel and save. It closes when the dim area is pressed.",
+  "showcase": {
+    "drink": "Oat flat white",
+    "price": "$4.50 a cup. Ready in about 6 minutes.",
+    "trigger": "Change amount",
+    "fewer": "Fewer",
+    "more": "More",
+    "done": "Update order"
+  },
+  "description": "A panel that comes up from the bottom edge, with a grab handle. Use it on phones to change something small, then carry on.",
   "trigger": "Open drawer",
   "drawerTitle": "Edit the profile",
   "drawerDescription": "The panel stays on the bottom edge until you press the dim area.",
@@ -16,12 +24,12 @@
   "actionsApi": "DrawerHeader\nDrawerFooter",
   "installCommand": "npx base-native add drawer",
   "manualImport": "import { Drawer } from 'base-native/drawer'",
-  "codeSample": "import { Drawer } from 'base-native/drawer'\n\nexport function DrawerSample() {\n  return <Drawer>Label</Drawer>\n}",
+  "codeSample": "import {\n  Drawer,\n  DrawerContent,\n  DrawerTitle,\n  DrawerTrigger,\n} from 'base-native/drawer'\nimport { Text } from 'react-native'\n\nexport function DrawerSample() {\n  return (\n    <Drawer>\n      <DrawerTrigger>\n        <Text>Change amount</Text>\n      </DrawerTrigger>\n      <DrawerContent>\n        <DrawerTitle>Oat flat white</DrawerTitle>\n      </DrawerContent>\n    </Drawer>\n  )\n}",
   "api": [
     {
       "name": "Drawer open",
       "kind": "boolean",
-      "notes": "Optional."
+      "notes": "Shows or hides the drawer when you control it yourself."
     },
     {
       "name": "Drawer defaultOpen",
@@ -31,7 +39,7 @@
     {
       "name": "Drawer onOpenChange",
       "kind": "(open: boolean) => void",
-      "notes": "Called when it is used."
+      "notes": "Runs with true or false when the drawer opens or closes."
     },
     {
       "name": "Drawer direction",

@@ -1,5 +1,14 @@
 {
   "title": "Input group",
+  "showcaseTitle": "Claim your shop link",
+  "showcasePrefix": "shop.link/",
+  "showcasePlaceholder": "your-shop",
+  "showcaseStart": "maple-bakery",
+  "showcaseTaken": "maple is taken. Try maple-bakery.",
+  "showcaseFree": "Letters and dashes work best.",
+  "showcaseClaim": "Claim",
+  "showcaseClaimed": "Your shop is live at",
+  "showcaseChange": "Change link",
   "description": "A field with an addon at the start, the end, or on its own line. The addon can hold text or a button.",
   "inlineStartCaption": "Addon at the start",
   "inlineEndCaption": "Addon at the end",
@@ -35,7 +44,7 @@
   "invalidApi": "invalid",
   "installCommand": "npx base-native add input-group",
   "manualImport": "import { InputGroup } from 'base-native/input-group'",
-  "codeSample": "import { InputGroup } from 'base-native/input-group'\n\nexport function InputGroupSample() {\n  return <InputGroup>Label</InputGroup>\n}",
+  "codeSample": "import {\n  InputGroup,\n  InputGroupAddon,\n  InputGroupInput,\n  InputGroupText,\n} from 'base-native/input-group'\n\nexport function InputGroupSample() {\n  return (\n    <InputGroup>\n      <InputGroupAddon>\n        <InputGroupText>https://</InputGroupText>\n      </InputGroupAddon>\n      <InputGroupInput placeholder=\"example.com\" />\n    </InputGroup>\n  )\n}",
   "api": [
     {
       "name": "InputGroup children",
@@ -95,7 +104,7 @@
     {
       "name": "InputGroupButton onPress",
       "kind": "() => void",
-      "notes": "Called when it is used."
+      "notes": "Runs when someone presses the button, unless it is disabled."
     },
     {
       "name": "InputGroupButton disabled",
@@ -120,17 +129,17 @@
     {
       "name": "InputGroupInput value",
       "kind": "string",
-      "notes": "Optional."
+      "notes": "Text in the field when your code controls it."
     },
     {
       "name": "InputGroupInput onChangeText",
       "kind": "(typed: string) => void",
-      "notes": "Called when it is used."
+      "notes": "Runs with the new text each time someone types."
     },
     {
       "name": "InputGroupInput placeholder",
       "kind": "string",
-      "notes": "Optional."
+      "notes": "Faint hint shown while the field is empty."
     },
     {
       "name": "InputGroupInput disabled",
@@ -145,17 +154,17 @@
     {
       "name": "InputGroupTextarea value",
       "kind": "string",
-      "notes": "Optional."
+      "notes": "Text in the field when your code controls it."
     },
     {
       "name": "InputGroupTextarea onChangeText",
       "kind": "(typed: string) => void",
-      "notes": "Called when it is used."
+      "notes": "Runs with the new text each time someone types."
     },
     {
       "name": "InputGroupTextarea placeholder",
       "kind": "string",
-      "notes": "Optional."
+      "notes": "Faint hint shown while the field is empty."
     },
     {
       "name": "InputGroupTextarea disabled",

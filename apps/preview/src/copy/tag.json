@@ -1,5 +1,9 @@
 {
   "title": "Tag",
+  "showcaseTitle": "Friday dinner",
+  "showcaseCountLine": "guests invited",
+  "showcaseRestore": "Invite everyone again",
+  "showcaseGuests": ["Amira", "Ben", "Chloe", "Dmitri", "Grandma Ruth", "Yuki"],
   "description": "A label you can dismiss.",
   "design": "Design",
   "research": "Research",
@@ -17,12 +21,12 @@
     {
       "name": "label",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Words on the tag. Required."
     },
     {
       "name": "onClose",
       "kind": "() => void",
-      "notes": "Called when it is used."
+      "notes": "Adds a remove button that runs this when pressed."
     },
     {
       "name": "entrance",

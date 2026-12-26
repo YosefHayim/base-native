@@ -17,7 +17,7 @@
     {
       "name": "CalendarDayButton day",
       "kind": "Date",
-      "notes": "Required."
+      "notes": "The date this button shows. Required."
     },
     {
       "name": "CalendarDayButton isSelected",
@@ -52,7 +52,7 @@
     {
       "name": "CalendarDayButton onPress",
       "kind": "() => void",
-      "notes": "Called when it is used."
+      "notes": "Runs when someone presses the day."
     },
     {
       "name": "CalendarDayButton style",
@@ -62,22 +62,22 @@
     {
       "name": "Calendar showOutsideDays",
       "kind": "boolean",
-      "notes": "Optional."
+      "notes": "Shows days from neighbouring months. On by default."
     },
     {
       "name": "Calendar captionLayout",
       "kind": "label | dropdown",
-      "notes": "Optional."
+      "notes": "dropdown adds a down arrow beside the month. Default label."
     },
     {
       "name": "Calendar buttonVariant",
       "kind": "ghost | default",
-      "notes": "Optional."
+      "notes": "Look of the month arrow buttons. Default ghost."
     },
     {
       "name": "Calendar showToday",
       "kind": "boolean",
-      "notes": "Optional."
+      "notes": "Adds a button that picks today. Off by default."
     },
     {
       "name": "Calendar style",

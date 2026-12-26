@@ -1,6 +1,7 @@
 import copy from '@/copy/combobox.json'
 import { ComponentPage } from '@/docs/component-page'
 import { ComboboxPreview } from '@/pages/combobox-preview'
+import { ComboboxShowcase } from '@/pages/combobox-showcase'
 
 export function ComboboxPage() {
   return (
@@ -13,6 +14,7 @@ export function ComboboxPage() {
         installCommand: copy.installCommand,
         manualImport: copy.manualImport,
       }}
+      showcase={<ComboboxShowcase />}
       title={copy.title}
     >
       <ComboboxPreview />

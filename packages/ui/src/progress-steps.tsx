@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import {
   Pressable,
+  type PressableStateCallbackType,
   type StyleProp,
   StyleSheet,
   Text,
@@ -199,7 +200,9 @@ function VerticalFace({ place, status, step }: StepFaceProps) {
       </View>
 
       <View style={looks.words}>
-        <Text style={[looks.title, titleLook]}>{step.name}</Text>
+        <Text style={[looks.title, looks.titleBesideMarker, titleLook]}>
+          {step.name}
+        </Text>
         <Text style={looks.supporting}>{step.supporting}</Text>
       </View>
     </>
@@ -249,13 +252,28 @@ function ProgressStepControl({
     onChoose(step.id)
   }
 
+  function pickStepLook({ pressed }: PressableStateCallbackType) {
+    const isReached = place.layout == 'verticalMinimal' && status != 'upcoming'
+    const stepLooks: StyleProp<ViewStyle>[] = [frameLook]
+
+    if (isReached) {
+      stepLooks.push(looks.minimalStepReached)
+    }
+
+    if (pressed) {
+      stepLooks.push(looks.stepPressed)
+    }
+
+    return stepLooks
+  }
+
   return (
     <Pressable
       accessibilityLabel={step.name}
       accessibilityRole="button"
       accessibilityState={{ selected: isCurrent }}
       onPress={handleStepPress}
-      style={frameLook}
+      style={pickStepLook}
     >
       <StepFace place={place} status={status} step={step} />
     </Pressable>
@@ -322,33 +340,34 @@ export function ProgressSteps({
   const currentStep = readStepAt(steps, currentIndex)
 
   return (
+    // One box carries the look and the given style, so margins apply once.
     <Entrance preset={entrance} style={[looks.frame, style]}>
-      <View style={[looks.frame, style]}>
-        <CurrentReadout currentLead={currentLead} currentStep={currentStep} />
+      <CurrentReadout currentLead={currentLead} currentStep={currentStep} />
 
-        <ProgressTrack
-          currentIndex={currentIndex}
-          layout={layout}
-          onChoose={chooseStep}
-          steps={steps}
-        />
-      </View>
+      <ProgressTrack
+        currentIndex={currentIndex}
+        layout={layout}
+        onChoose={chooseStep}
+        steps={steps}
+      />
     </Entrance>
   )
 }
 
+const PROGRESS_TITLE_SIZE = 15
 const connectorThickness = 2
 const markerBorderWidth = 2
 
 const looks = StyleSheet.create({
   frame: {
     width: theme.dialogMaxWidth,
-    gap: theme.actionGap,
+    maxWidth: '100%',
+    gap: theme.dialogGap,
   },
   readout: {
     color: theme.foreground,
-    fontSize: theme.labelSize,
-    fontWeight: '500',
+    fontSize: theme.bodySize,
+    fontWeight: '600',
   },
   horizontalTrack: {
     flexDirection: 'row',
@@ -372,7 +391,16 @@ const looks = StyleSheet.create({
   },
   minimalStep: {
     alignItems: 'flex-start',
-    paddingVertical: theme.captionGap,
+    paddingVertical: theme.actionGap,
+    paddingStart: theme.buttonPaddingSmall,
+    borderStartWidth: 3,
+    borderStartColor: theme.border,
+  },
+  minimalStepReached: {
+    borderStartColor: theme.foreground,
+  },
+  stepPressed: {
+    opacity: theme.disabledOpacity,
   },
   markerRow: {
     flexDirection: 'row',
@@ -437,11 +465,15 @@ const looks = StyleSheet.create({
   },
   words: {
     flex: 1,
-    gap: theme.captionGap,
-    paddingBottom: theme.actionGap,
+    gap: theme.switchInset,
+    paddingBottom: theme.dialogGap,
+  },
+  // As tall as the marker, so the title sits on the middle of the circle.
+  titleBesideMarker: {
+    lineHeight: theme.controlHeightSmall,
   },
   title: {
-    fontSize: theme.labelSize,
+    fontSize: PROGRESS_TITLE_SIZE,
     fontWeight: '500',
   },
   titleCentered: {
@@ -449,6 +481,7 @@ const looks = StyleSheet.create({
   },
   titleCurrent: {
     color: theme.primary,
+    fontWeight: '700',
   },
   titleComplete: {
     color: theme.foreground,
@@ -459,6 +492,7 @@ const looks = StyleSheet.create({
   supporting: {
     color: theme.mutedForeground,
     fontSize: theme.labelSize,
+    lineHeight: 20,
   },
 })
 

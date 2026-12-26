@@ -10,6 +10,7 @@ import {
 
 import { Calendar } from './calendar'
 import { Entrance, type EntrancePreset } from './entrance'
+import { ChevronDownMark } from './marks'
 import { theme } from './theme'
 
 interface DateSpan {
@@ -138,7 +139,11 @@ function OpenMonth({ isOpen, onDaySelect, pickedDay }: OpenMonthProps) {
     return null
   }
 
-  return <Calendar mode="single" onSelect={onDaySelect} selected={pickedDay} />
+  return (
+    <View style={looks.openMonth}>
+      <Calendar mode="single" onSelect={onDaySelect} selected={pickedDay} />
+    </View>
+  )
 }
 
 function DateFieldColumn({
@@ -162,7 +167,10 @@ function DateFieldColumn({
           onPress={onFieldPress}
           style={looks.field}
         >
-          <Text style={fieldInk}>{fieldText}</Text>
+          <Text numberOfLines={1} style={[looks.fieldWords, fieldInk]}>
+            {fieldText}
+          </Text>
+          <ChevronDownMark color={theme.mutedForeground} />
         </Pressable>
 
         <TimeLine showsTime={showsTime} timeLabel={labels.timeLabel} />
@@ -439,6 +447,9 @@ const looks = StyleSheet.create({
     maxWidth: theme.dialogMaxWidth,
     width: '100%',
   },
+  openMonth: {
+    alignItems: 'center',
+  },
   fieldRow: {
     alignItems: 'center',
     flexDirection: 'row',
@@ -451,8 +462,13 @@ const looks = StyleSheet.create({
     borderWidth: hairline,
     flexGrow: 1,
     height: theme.controlHeight,
-    justifyContent: 'center',
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: theme.actionGap,
     paddingHorizontal: theme.fieldPaddingHorizontal,
+  },
+  fieldWords: {
+    flex: 1,
   },
   fieldLabel: {
     color: theme.foreground,

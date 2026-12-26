@@ -31,22 +31,22 @@
     {
       "name": "actions",
       "kind": "readonly SectionHeaderAction[]",
-      "notes": "Required."
+      "notes": "Buttons beside the title; search layouts hide them. Required."
     },
     {
       "name": "layout",
       "kind": "SectionHeaderLayout",
-      "notes": "Required."
+      "notes": "Chooses buttons, search, tabs or a small label style. Required."
     },
     {
       "name": "requiredMark",
       "kind": "string | null",
-      "notes": "Required."
+      "notes": "Red mark beside the title in the label layout. Required."
     },
     {
       "name": "search",
       "kind": "SectionHeaderSearch | null",
-      "notes": "Required."
+      "notes": "Label and hint for the field in search layouts. Required."
     },
     {
       "name": "style",
@@ -56,22 +56,44 @@
     {
       "name": "supporting",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Smaller line of text under the title. Required."
     },
     {
       "name": "tabs",
       "kind": "readonly SectionHeaderTab[] | null",
-      "notes": "Required."
+      "notes": "Tabs shown below in tab layouts. Required."
     },
     {
       "name": "title",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Main heading text. Required."
     },
     {
       "name": "entrance",
       "kind": "none | fade | rise",
       "notes": "Default rise. Plays when it mounts."
+    }
+  ],
+  "showcaseTitle": "Saturday shifts",
+  "showcaseSupporting": "Food bank, 8 May 2027",
+  "showcaseAdd": "Add shift",
+  "showcaseRemove": "Remove",
+  "showcaseShifts": [
+    {
+      "time": "08:00 – 10:00",
+      "person": "Dana Levi"
+    },
+    {
+      "time": "10:00 – 12:00",
+      "person": "Marco Ruiz"
+    },
+    {
+      "time": "12:00 – 14:00",
+      "person": "Priya Nair"
+    },
+    {
+      "time": "14:00 – 16:00",
+      "person": "Tom Okafor"
     }
   ]
 }

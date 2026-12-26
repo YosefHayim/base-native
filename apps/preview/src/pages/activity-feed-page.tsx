@@ -1,6 +1,7 @@
 import copy from '@/copy/activity-feed.json'
 import { ComponentPage } from '@/docs/component-page'
 import { ActivityFeedPreview } from '@/pages/activity-feed-preview'
+import { ActivityFeedShowcase } from '@/pages/activity-feed-showcase'
 
 export function ActivityFeedPage() {
   return (
@@ -13,6 +14,7 @@ export function ActivityFeedPage() {
         installCommand: copy.installCommand,
         manualImport: copy.manualImport,
       }}
+      showcase={<ActivityFeedShowcase />}
       title={copy.title}
     >
       <ActivityFeedPreview />

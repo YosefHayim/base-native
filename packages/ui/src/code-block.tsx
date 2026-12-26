@@ -7,6 +7,7 @@ import {
   useState,
 } from 'react'
 import {
+  Platform,
   Pressable,
   ScrollView,
   type StyleProp,
@@ -106,7 +107,16 @@ interface CodeBlockCopyButtonProps {
   value: string
   label: string
   copiedLabel: string
+  onCopy?: (code: string) => void | Promise<void>
   style?: StyleProp<ViewStyle>
+}
+
+interface BrowserClipboardHost {
+  navigator: {
+    clipboard: {
+      writeText: (code: string) => Promise<void>
+    }
+  }
 }
 
 interface CodeBlockContentProps {
@@ -279,7 +289,7 @@ export function CodeBlock({
   const nextReading = { size, wrap: reading.wrap }
 
   return (
-    <Entrance preset={entrance} style={blockLook}>
+    <Entrance preset={entrance} style={[looks.frame, style]}>
       <sharedCodeBlockReading.Provider value={nextReading}>
         <View style={blockLook}>{children}</View>
       </sharedCodeBlockReading.Provider>
@@ -310,10 +320,71 @@ export function CodeBlockActions({ children, style }: CodeBlockActionsProps) {
   return <View style={actionsLook}>{children}</View>
 }
 
+function hasBrowserClipboard(host: object): host is BrowserClipboardHost {
+  if (Platform.OS != 'web') {
+    return false
+  }
+
+  if ('navigator' in host == false) {
+    return false
+  }
+
+  const browser = host.navigator
+
+  if (typeof browser != 'object' || browser == null) {
+    return false
+  }
+
+  if ('clipboard' in browser == false) {
+    return false
+  }
+
+  const clipboard = browser.clipboard
+
+  if (typeof clipboard != 'object' || clipboard == null) {
+    return false
+  }
+
+  return 'writeText' in clipboard && typeof clipboard.writeText == 'function'
+}
+
+export async function copyCode(
+  code: string,
+  onCopy?: (code: string) => void | Promise<void>,
+): Promise<boolean> {
+  const host: object = globalThis
+
+  if (hasBrowserClipboard(host)) {
+    try {
+      await host.navigator.clipboard.writeText(code)
+
+      return true
+    } catch (error) {
+      // The browser can refuse, so the handler still gets its turn.
+      console.error({ error })
+    }
+  }
+
+  if (onCopy == null) {
+    return false
+  }
+
+  try {
+    await onCopy(code)
+
+    return true
+  } catch (error) {
+    console.error({ error })
+
+    return false
+  }
+}
+
 export function CodeBlockCopyButton({
   value: heldCode,
   label,
   copiedLabel,
+  onCopy,
   style,
 }: CodeBlockCopyButtonProps) {
   const [isCopied, setIsCopied] = useState(false)
@@ -343,8 +414,12 @@ export function CodeBlockCopyButton({
     [isCopied],
   )
 
-  function handleCopyPress() {
-    setIsCopied(true)
+  async function handleCopyPress() {
+    const didCopy = await copyCode(heldCode, onCopy)
+
+    if (didCopy) {
+      setIsCopied(true)
+    }
   }
 
   const copyLook = [looks.copyButton, style]
@@ -424,9 +499,15 @@ const codeSlotMinWidth = 0
 // numberOfLines caps the line at the pane on web. A wide cap lets it scroll.
 const nowrapWidthCap = 100000
 
+// On web a one-line text drops the spaces that indent the code.
+const webIndentLook = { fontFamily: CODE_FONT_FAMILY, whiteSpace: 'pre' }
+
 const codeBorderWidth = 1
 
 const looks = StyleSheet.create({
+  frame: {
+    width: '100%',
+  },
   block: {
     flexDirection: 'column',
     width: '100%',
@@ -486,7 +567,8 @@ const looks = StyleSheet.create({
     paddingVertical: theme.captionGap,
   },
   columnStart: {
-    alignItems: 'flex-start',
+    alignItems: 'stretch',
+    minWidth: '100%',
   },
   columnStretch: {
     alignItems: 'stretch',
@@ -503,7 +585,7 @@ const looks = StyleSheet.create({
   },
   numberedLine: {
     flexDirection: 'row',
-    alignItems: 'flex-start',
+    alignItems: 'baseline',
     gap: theme.actionGap,
   },
   numberedLineWrap: {
@@ -519,6 +601,7 @@ const looks = StyleSheet.create({
   },
   codeSlot: {
     flexDirection: 'column',
+    flexGrow: 1,
   },
   codeSlotWrap: {
     flexGrow: 1,
@@ -660,7 +743,13 @@ function pickCodeFace(
   const staysOnOneLine = isWrapped == false
 
   if (staysOnOneLine) {
-    return [looks.codeFace, looks.nowrapFace, metrics.sizeLook, lineLook.face]
+    return [
+      looks.codeFace,
+      looks.nowrapFace,
+      Platform.OS == 'web' && webIndentLook,
+      metrics.sizeLook,
+      lineLook.face,
+    ]
   }
 
   return [looks.codeFace, metrics.sizeLook, lineLook.face]

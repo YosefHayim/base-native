@@ -1,6 +1,7 @@
 import copy from '@/copy/form.json'
 import { ComponentPage } from '@/docs/component-page'
 import { FormPreview } from '@/pages/form-preview'
+import { FormShowcase } from '@/pages/form-showcase'
 
 export function FormPage() {
   return (
@@ -13,6 +14,7 @@ export function FormPage() {
         installCommand: copy.installCommand,
         manualImport: copy.manualImport,
       }}
+      showcase={<FormShowcase />}
       title={copy.title}
     >
       <FormPreview />

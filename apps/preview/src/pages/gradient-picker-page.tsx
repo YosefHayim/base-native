@@ -1,6 +1,7 @@
 import copy from '@/copy/gradient-picker.json'
 import { ComponentPage } from '@/docs/component-page'
 import { GradientPickerPreview } from '@/pages/gradient-picker-preview'
+import { GradientPickerShowcase } from '@/pages/gradient-picker-showcase'
 
 export function GradientPickerPage() {
   return (
@@ -13,6 +14,7 @@ export function GradientPickerPage() {
         installCommand: copy.installCommand,
         manualImport: copy.manualImport,
       }}
+      showcase={<GradientPickerShowcase />}
       title={copy.title}
     >
       <GradientPickerPreview />

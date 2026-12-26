@@ -18,6 +18,10 @@ interface SocialMarkProps {
   platform: SocialPlatform
 }
 
+interface SocialFaceProps {
+  pressed: boolean
+}
+
 interface SocialLabelProps {
   color: string
   label: string | null
@@ -53,7 +57,11 @@ function SocialLabel({ color, label }: SocialLabelProps) {
     return null
   }
 
-  return <Text style={[looks.words, { color }]}>{label}</Text>
+  return (
+    <Text numberOfLines={1} style={[looks.words, { color }]}>
+      {label}
+    </Text>
+  )
 }
 
 export function SocialButton({
@@ -91,7 +99,14 @@ export function SocialButton({
     onPress()
   }
 
-  const buttonLook = [looks.plate, sizedLook]
+  function pickPressedLook({ pressed }: SocialFaceProps) {
+    if (pressed) {
+      return [looks.plate, sizedLook, looks.pressed]
+    }
+
+    return [looks.plate, sizedLook]
+  }
+
   const squareSize = { height: side, width: side }
   const lineSize = { height: side }
   const isSquare = isIconOnly
@@ -103,7 +118,7 @@ export function SocialButton({
         accessibilityRole="button"
         accessibilityState={{ disabled: isDisabled }}
         disabled={isDisabled}
-        style={buttonLook}
+        style={pickPressedLook}
         onPress={handlePress}
       >
         <SocialMark color={markColor} platform={platform} />
@@ -124,9 +139,25 @@ const looks = StyleSheet.create({
   },
   words: {
     fontSize: theme.labelSize,
+    flexShrink: 1,
     fontWeight: '600',
   },
+  pressed: {
+    opacity: 0.85,
+    transform: [{ scale: 0.98 }],
+  },
 })
+
+// A brand colour is the same in light and dark, so its ink must be too.
+const BRAND_PLATE_INK = '#ffffff'
+
+function readBrandInk(platform: SocialPlatform): string {
+  if (readIsForegroundPlate(platform)) {
+    return theme.primaryForeground
+  }
+
+  return BRAND_PLATE_INK
+}
 
 export function listSocialPlatforms(): readonly SocialPlatform[] {
   return SOCIAL_PLATFORMS
@@ -260,7 +291,7 @@ function readMarkColor(
         return null
       }
 
-      return theme.primaryForeground
+      return readBrandInk(platform)
     }
 
     case 'color': {
@@ -317,7 +348,7 @@ function readWordsColor(platform: SocialPlatform, tone: SocialTone): string {
     return theme.foreground
   }
 
-  return theme.primaryForeground
+  return readBrandInk(platform)
 }
 
 function readPlateOpacity(isDisabled: boolean): number {

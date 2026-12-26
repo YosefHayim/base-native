@@ -26,32 +26,32 @@
     {
       "name": "badgeLabel",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Short word inside the badge. Required."
     },
     {
       "name": "menuActions",
       "kind": "readonly CardHeaderMenuAction[]",
-      "notes": "Required."
+      "notes": "Choices in the menu, each with an id and words. Required."
     },
     {
       "name": "overflowLabel",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Words for the button that opens the menu. Required."
     },
     {
       "name": "picture",
       "kind": "CardHeaderPicture | null",
-      "notes": "Required."
+      "notes": "Picture shown on the left, or null for none. Required."
     },
     {
       "name": "primaryLabel",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Words on the main button. Required."
     },
     {
       "name": "secondaryLabel",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Words on the second button. Required."
     },
     {
       "name": "style",
@@ -61,17 +61,41 @@
     {
       "name": "supporting",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Short line of detail under the title. Required."
     },
     {
       "name": "title",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Heading of the card. Required."
+    },
+    {
+      "name": "onPressPrimary",
+      "kind": "() => void",
+      "notes": "Called when the primary button is pressed."
+    },
+    {
+      "name": "onPressSecondary",
+      "kind": "() => void",
+      "notes": "Called when the secondary button is pressed."
+    },
+    {
+      "name": "onSelectMenuAction",
+      "kind": "(actionId: string) => void",
+      "notes": "Called when a menu row is chosen."
     },
     {
       "name": "entrance",
       "kind": "none | fade | rise",
       "notes": "Default rise. Plays when it mounts."
     }
-  ]
+  ],
+  "showcaseTitle": "Spring menu",
+  "showcaseSupporting": "Twelve dishes, priced and proofread. Goes live for guests when published.",
+  "showcaseDraft": "Draft",
+  "showcaseLive": "Published",
+  "showcaseUnpublish": "Unpublish",
+  "showcaseNote": "Last edited by Noa on 3 April 2027",
+  "showcasePreviewNote": "Preview sent to your phone",
+  "showcaseDuplicateNote": "Copy saved as Spring menu 2",
+  "showcaseLinkNote": "Link copied"
 }

@@ -1,4 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
+import { Command, CommandInput } from 'base-native/command'
+import { StyleSheet, View } from 'react-native'
 import { expect, screen, waitFor } from 'storybook/test'
 
 import copy from '@/copy/command.json'
@@ -120,3 +122,51 @@ export const IntegrationsMenu: Story = {
 export const IntegrationsMenuStacked: Story = {
   render: IntegrationsMenuStackedCommand,
 }
+
+function CommandInARow() {
+  return (
+    <View style={looks.row} testID="row">
+      <Command entrance="none" style={looks.sharing}>
+        <CommandInput />
+      </Command>
+      <View style={looks.neighbour} />
+    </View>
+  )
+}
+
+async function takeTheRoomTheStyleAsksFor({ canvas }: PlayStep) {
+  const row = canvas.getByTestId('row')
+  const root = row.firstElementChild
+
+  if (root == null) {
+    throw new Error('The command was not drawn')
+  }
+
+  const rootTop = root.getBoundingClientRect().top
+  const field = canvas.getByRole('textbox')
+  const fieldTop = field.getBoundingClientRect().top
+
+  await expect(root.getBoundingClientRect().width).toBe(500)
+  await expect(rootTop - row.getBoundingClientRect().top).toBe(10)
+  await expect(fieldTop - rootTop).toBeLessThan(20)
+}
+
+export const StyleShapesTheRoot: Story = {
+  render: CommandInARow,
+  play: takeTheRoomTheStyleAsksFor,
+}
+
+const looks = StyleSheet.create({
+  row: {
+    width: 600,
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+  },
+  sharing: {
+    flex: 1,
+    marginTop: 10,
+  },
+  neighbour: {
+    width: 100,
+  },
+})

@@ -1,6 +1,47 @@
 {
   "title": "Marketing features sections",
-  "description": "Ten feature-section families on one board: alternating rows, icon grids, image and screen compositions, tabbed mockups, integration chains, and four inverted brand designs.",
+  "showcase": {
+    "eyebrow": "Northstar",
+    "title": "Everything a small team plans",
+    "supporting": "One calm page for the week, from the first goal to the Friday review.",
+    "startTrial": "Start free",
+    "trialStarted": "Trial started",
+    "showAll": "Show all six",
+    "showFewer": "Show fewer",
+    "items": [
+      {
+        "id": "owners",
+        "title": "Clear owners",
+        "body": "Every task has one name next to it."
+      },
+      {
+        "id": "weeks",
+        "title": "Weekly plans",
+        "body": "Pick five things and leave the rest."
+      },
+      {
+        "id": "dates",
+        "title": "Shared dates",
+        "body": "Launches and leave on one timeline."
+      },
+      {
+        "id": "review",
+        "title": "Friday review",
+        "body": "See what moved and what slipped."
+      },
+      {
+        "id": "notes",
+        "title": "Decision notes",
+        "body": "Keep the why beside the task."
+      },
+      {
+        "id": "export",
+        "title": "Easy export",
+        "body": "Take your plans with you as CSV."
+      }
+    ]
+  },
+  "description": "Sections that show what your product does: rows, icon grids, pictures and screens, tabs and connected apps, in light and dark brand looks.",
   "eyebrow": "Platform",
   "sectionTitle": "Everything your team needs in one place",
   "supporting": "Bring the work together, keep every step visible, and give each person a clear next move.",
@@ -263,7 +304,7 @@
   },
   "installCommand": "npx base-native add marketing-features-sections",
   "manualImport": "import { MarketingFeaturesSection } from 'base-native/marketing-features-sections'",
-  "codeSample": "import { MarketingFeaturesSection } from 'base-native/marketing-features-sections'\n\nexport function FeaturesSample() {\n  return (\n    <MarketingFeaturesSection\n      design=\"alternating01\"\n      entrance=\"none\"\n      eyebrow=\"Platform\"\n      title=\"Everything your team needs in one place\"\n      supporting=\"Bring the work together.\"\n      items={[]}\n      primaryLabel=\"Start building\"\n      secondaryLabel={null}\n      mockupLabel=\"Product overview\"\n      imageLabel=\"Product image\"\n      integrationLabel=\"Your workspace\"\n      integrations={null}\n      tabs={null}\n    />\n  )\n}",
+  "codeSample": "import { MarketingFeaturesSection } from 'base-native/marketing-features-sections'\n\nexport function FeaturesSample() {\n  return (\n    <MarketingFeaturesSection\n      design=\"alternating01\"\n      entrance=\"none\"\n      eyebrow=\"Platform\"\n      title=\"Everything your team needs in one place\"\n      supporting=\"Bring the work together.\"\n      items={[{ id: 'owners', title: 'Clear owners', body: 'Every task has one name next to it.' }]}\n      primaryLabel=\"Start free\"\n      secondaryLabel={null}\n      mockupLabel=\"Product overview\"\n      imageLabel=\"Product image\"\n      integrationLabel=\"Your workspace\"\n      integrations={null}\n      tabs={null}\n    />\n  )\n}",
   "api": [
     {
       "name": "design",
@@ -329,6 +370,21 @@
       "name": "entrance",
       "kind": "none | fade | rise",
       "notes": "Default rise. Plays when the section mounts."
+    },
+    {
+      "name": "onPrimaryPress",
+      "kind": "() => void",
+      "notes": "Optional. Called by the main action."
+    },
+    {
+      "name": "onSecondaryPress",
+      "kind": "() => void",
+      "notes": "Optional. Called by the second action."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Optional. Extra layout on the root."
     }
   ]
 }

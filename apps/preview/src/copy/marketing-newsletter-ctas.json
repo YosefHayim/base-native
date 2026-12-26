@@ -1,5 +1,19 @@
 {
   "title": "Marketing newsletter CTAs",
+  "showcase": {
+    "words": {
+      "startOverLabel": "Start over",
+      "eyebrow": "Northstar notes",
+      "heading": "One planning idea a month",
+      "supporting": "A short email on running a calmer week with a small team.",
+      "emailLabel": "Work email",
+      "emailPlaceholder": "maya@studio.co",
+      "submitLabel": "Subscribe",
+      "footnote": "Next issue: 5 January 2027. Unsubscribe any time.",
+      "confirmation": "You're subscribed. See you on 5 January.",
+      "mockupCaption": ""
+    }
+  },
   "description": "Sixteen email capture sections with explanatory words, a subscription action and mockup, card or plain arrangements.",
   "words": {
     "eyebrow": "The Sunday letter",
@@ -54,7 +68,7 @@
   "simpleLeftBrandApi": "layout=\"simpleLeftBrand\"",
   "installCommand": "npx base-native add marketing-newsletter-ctas",
   "manualImport": "import { MarketingNewsletterCta } from 'base-native/marketing-newsletter-ctas'",
-  "codeSample": "import { MarketingNewsletterCta } from 'base-native/marketing-newsletter-ctas'\n\nexport function NewsletterCtaSample() {\n  return <MarketingNewsletterCta layout=\"simpleCentered\" words={words} />\n}",
+  "codeSample": "import { MarketingNewsletterCta } from 'base-native/marketing-newsletter-ctas'\n\nconst words = {\n  eyebrow: 'Northstar notes',\n  heading: 'One planning idea a month',\n  supporting: 'A short email on running a calmer week.',\n  emailLabel: 'Work email',\n  emailPlaceholder: 'maya@studio.co',\n  submitLabel: 'Subscribe',\n  footnote: 'Unsubscribe any time.',\n  confirmation: 'You are subscribed.',\n  mockupCaption: 'This month',\n}\n\nexport function NewsletterCtaSample() {\n  return <MarketingNewsletterCta layout=\"simpleCentered\" words={words} />\n}",
   "api": [
     {
       "name": "layout",
@@ -75,6 +89,11 @@
       "name": "entrance",
       "kind": "none | fade | rise",
       "notes": "Default rise. Plays when it mounts."
+    },
+    {
+      "name": "words.startOverLabel",
+      "kind": "string",
+      "notes": "Optional. Adds a button that brings the form back."
     },
     {
       "name": "words.eyebrow",

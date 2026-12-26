@@ -157,6 +157,7 @@ const looks = StyleSheet.create({
   whenLabel: {
     color: theme.mutedForeground,
     fontSize: theme.labelSize,
+    fontVariant: ['tabular-nums'],
   },
   detail: {
     color: theme.mutedForeground,

@@ -11,6 +11,11 @@
   "showingFirst": "Harbor",
   "showingSecond": "Market",
   "showingThird": "Studio",
+  "slides": [
+    { "name": "Harbor", "line": "Boats leave at 9:00" },
+    { "name": "Market", "line": "Open until 14:00" },
+    { "name": "Studio", "line": "Class starts at 18:30" }
+  ],
   "currentSlide": "Current slide",
   "previous": "Previous slide",
   "next": "Next slide",
@@ -22,7 +27,7 @@
   "peekApi": "visibleCount={2}",
   "installCommand": "npx base-native add carousel",
   "manualImport": "import { Carousel } from 'base-native/carousel'",
-  "codeSample": "import { Carousel } from 'base-native/carousel'\n\nexport function CarouselSample() {\n  return <Carousel>Label</Carousel>\n}",
+  "codeSample": "import {\n  Carousel,\n  CarouselContent,\n  CarouselItem,\n} from 'base-native/carousel'\nimport { StyleSheet, Text } from 'react-native'\n\nexport function CarouselSample() {\n  return (\n    <Carousel>\n      <CarouselContent style={looks.track}>\n        <CarouselItem>\n          <Text>Harbor</Text>\n        </CarouselItem>\n        <CarouselItem>\n          <Text>Market</Text>\n        </CarouselItem>\n      </CarouselContent>\n    </Carousel>\n  )\n}\n\nconst looks = StyleSheet.create({\n  track: { height: 160 },\n})",
   "api": [
     {
       "name": "Carousel children",
@@ -72,12 +77,12 @@
     {
       "name": "CarouselDots currentLabel",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Words a screen reader says for the dots. Required."
     },
     {
       "name": "CarouselDots labels",
       "kind": "readonly string[]",
-      "notes": "Required."
+      "notes": "One name per slide; the open one is shown. Required."
     },
     {
       "name": "CarouselDots style",
@@ -92,7 +97,7 @@
     {
       "name": "CarouselPrevious label",
       "kind": "string",
-      "notes": "Optional."
+      "notes": "Words a screen reader says for this button."
     },
     {
       "name": "CarouselPrevious style",
@@ -107,12 +112,30 @@
     {
       "name": "CarouselNext label",
       "kind": "string",
-      "notes": "Optional."
+      "notes": "Words a screen reader says for this button."
     },
     {
       "name": "CarouselNext style",
       "kind": "StyleProp<ViewStyle>",
       "notes": "Extra layout on the root."
+    }
+  ],
+  "showcaseTitle": "Flatbread, 3 steps",
+  "showcaseSteps": [
+    {
+      "number": "1",
+      "title": "Mix",
+      "line": "Stir 250 g flour, 150 ml water and a pinch of salt."
+    },
+    {
+      "number": "2",
+      "title": "Rest",
+      "line": "Cover the dough and leave it for 20 minutes."
+    },
+    {
+      "number": "3",
+      "title": "Bake",
+      "line": "Roll thin, then cook on a hot pan, a minute a side."
     }
   ]
 }

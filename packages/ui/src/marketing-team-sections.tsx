@@ -11,7 +11,7 @@ import {
 } from 'react-native'
 
 import { Badge } from './badge'
-import { Button } from './button'
+import { Button, type ButtonVariant } from './button'
 import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
@@ -67,6 +67,14 @@ interface MarketingTeamSectionsProps {
   variant: MarketingTeamVariant
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
+  onPrimaryPress?: () => void
+  onSecondaryPress?: () => void
+}
+
+// The handlers travel with the words, so every layout hands them to its actions.
+interface TeamContent extends MarketingTeamCopy {
+  onPrimaryPress?: (() => void) | undefined
+  onSecondaryPress?: (() => void) | undefined
 }
 
 type TeamTone = 'default' | 'glass'
@@ -95,7 +103,7 @@ interface TeamHeadingProps {
 }
 
 interface TeamActionsProps {
-  copy: MarketingTeamCopy
+  copy: TeamContent
   tone: TeamTone
 }
 
@@ -148,16 +156,34 @@ function TeamPicture({
 }
 
 function TeamActions({ copy, tone }: TeamActionsProps) {
-  const isGlass = tone == 'glass'
-  const secondaryVariant = isGlass ? 'outline' : 'secondary'
+  // Glass actions sit on a dark picture in both themes, where a primary button vanishes in light.
+  let primaryVariant: ButtonVariant = 'primary'
+
+  if (tone == 'glass') {
+    primaryVariant = 'outline'
+  }
+
+  function handlePrimaryPress() {
+    copy.onPrimaryPress?.()
+  }
+
+  function handleSecondaryPress() {
+    copy.onSecondaryPress?.()
+  }
 
   return (
     <View style={looks.actions}>
-      <Button label={copy.primaryAction} size="small" />
+      <Button
+        label={copy.primaryAction}
+        onPress={handlePrimaryPress}
+        size="small"
+        variant={primaryVariant}
+      />
       <Button
         label={copy.secondaryAction}
+        onPress={handleSecondaryPress}
         size="small"
-        variant={secondaryVariant}
+        variant="secondary"
       />
     </View>
   )
@@ -361,11 +387,7 @@ function showCollagePicture({ member }: OptionalPictureProps) {
   )
 }
 
-function showSimple01(
-  copy: MarketingTeamCopy,
-  gridLook: StyleProp<ViewStyle>,
-  tone: TeamTone,
-) {
+function showSimple01(copy: MarketingTeamCopy, tone: TeamTone) {
   function showCell(member: TeamMember) {
     return (
       <View key={member.id} style={looks.cellThree}>
@@ -377,18 +399,12 @@ function showSimple01(
   return (
     <View style={looks.section}>
       <TeamHeading align="center" copy={copy} showActions tone={tone} />
-      <View style={[looks.grid, gridLook]}>
-        {copy.members.slice(0, 3).map(showCell)}
-      </View>
+      <View style={looks.grid}>{copy.members.slice(0, 3).map(showCell)}</View>
     </View>
   )
 }
 
-function showSimple02(
-  copy: MarketingTeamCopy,
-  gridLook: StyleProp<ViewStyle>,
-  tone: TeamTone,
-) {
+function showSimple02(copy: MarketingTeamCopy, tone: TeamTone) {
   function showCell(member: TeamMember) {
     return (
       <View key={member.id} style={looks.cellTwo}>
@@ -400,9 +416,7 @@ function showSimple02(
   return (
     <View style={looks.section}>
       <TeamHeading align="left" copy={copy} showActions={false} tone={tone} />
-      <View style={[looks.grid, gridLook]}>
-        {copy.members.slice(0, 4).map(showCell)}
-      </View>
+      <View style={looks.grid}>{copy.members.slice(0, 4).map(showCell)}</View>
       <TeamActions copy={copy} tone={tone} />
     </View>
   )
@@ -428,11 +442,7 @@ function showSimple03(copy: MarketingTeamCopy, tone: TeamTone) {
   )
 }
 
-function showSimple04(
-  copy: MarketingTeamCopy,
-  gridLook: StyleProp<ViewStyle>,
-  tone: TeamTone,
-) {
+function showSimple04(copy: MarketingTeamCopy, tone: TeamTone) {
   function showCell(member: TeamMember) {
     return (
       <View key={member.id} style={looks.cellTwo}>
@@ -444,18 +454,12 @@ function showSimple04(
   return (
     <View style={looks.section}>
       <TeamHeading align="center" copy={copy} showActions tone={tone} />
-      <View style={[looks.grid, gridLook]}>
-        {copy.members.slice(0, 4).map(showCell)}
-      </View>
+      <View style={looks.grid}>{copy.members.slice(0, 4).map(showCell)}</View>
     </View>
   )
 }
 
-function showImageCard01(
-  copy: MarketingTeamCopy,
-  gridLook: StyleProp<ViewStyle>,
-  tone: TeamTone,
-) {
+function showImageCard01(copy: MarketingTeamCopy, tone: TeamTone) {
   function showCell(member: TeamMember) {
     return (
       <View key={member.id} style={looks.cellThree}>
@@ -467,19 +471,13 @@ function showImageCard01(
   return (
     <View style={looks.section}>
       <TeamHeading align="center" copy={copy} showActions={false} tone={tone} />
-      <View style={[looks.grid, gridLook]}>
-        {copy.members.slice(0, 3).map(showCell)}
-      </View>
+      <View style={looks.grid}>{copy.members.slice(0, 3).map(showCell)}</View>
       <TeamActions copy={copy} tone={tone} />
     </View>
   )
 }
 
-function showImageCard02(
-  copy: MarketingTeamCopy,
-  gridLook: StyleProp<ViewStyle>,
-  tone: TeamTone,
-) {
+function showImageCard02(copy: MarketingTeamCopy, tone: TeamTone) {
   function showCell(member: TeamMember) {
     return (
       <View key={member.id} style={looks.cellTwo}>
@@ -491,9 +489,7 @@ function showImageCard02(
   return (
     <View style={looks.section}>
       <TeamHeading align="left" copy={copy} showActions tone={tone} />
-      <View style={[looks.grid, gridLook]}>
-        {copy.members.slice(0, 4).map(showCell)}
-      </View>
+      <View style={looks.grid}>{copy.members.slice(0, 4).map(showCell)}</View>
     </View>
   )
 }
@@ -538,11 +534,7 @@ function showImageCard03(
   )
 }
 
-function showImageCard04(
-  copy: MarketingTeamCopy,
-  gridLook: StyleProp<ViewStyle>,
-  tone: TeamTone,
-) {
+function showImageCard04(copy: MarketingTeamCopy, tone: TeamTone) {
   function showCell(member: TeamMember) {
     return (
       <View key={member.id} style={looks.cellFour}>
@@ -554,9 +546,7 @@ function showImageCard04(
   return (
     <View style={looks.section}>
       <TeamHeading align="center" copy={copy} showActions={false} tone={tone} />
-      <View style={[looks.grid, gridLook]}>
-        {copy.members.slice(0, 4).map(showCell)}
-      </View>
+      <View style={looks.grid}>{copy.members.slice(0, 4).map(showCell)}</View>
       <TeamActions copy={copy} tone={tone} />
     </View>
   )
@@ -581,11 +571,7 @@ function showGlass01(copy: MarketingTeamCopy, tone: TeamTone) {
   )
 }
 
-function showGlass02(
-  copy: MarketingTeamCopy,
-  gridLook: StyleProp<ViewStyle>,
-  tone: TeamTone,
-) {
+function showGlass02(copy: MarketingTeamCopy, tone: TeamTone) {
   function showCell(member: TeamMember) {
     return (
       <View key={member.id} style={looks.cellThree}>
@@ -606,7 +592,7 @@ function showGlass02(
         <View style={looks.heroVeil} />
         <View style={looks.heroStack}>
           <TeamHeading align="center" copy={copy} showActions tone={tone} />
-          <View style={[looks.grid, gridLook]}>
+          <View style={looks.grid}>
             {copy.members.slice(0, 3).map(showCell)}
           </View>
         </View>
@@ -663,11 +649,7 @@ function showGlass03(copy: MarketingTeamCopy, tone: TeamTone) {
   )
 }
 
-function showGlass04(
-  copy: MarketingTeamCopy,
-  gridLook: StyleProp<ViewStyle>,
-  tone: TeamTone,
-) {
+function showGlass04(copy: MarketingTeamCopy, tone: TeamTone) {
   function showCell(member: TeamMember) {
     return (
       <View key={member.id} style={looks.cellTwo}>
@@ -693,7 +675,7 @@ function showGlass04(
             showActions={false}
             tone={tone}
           />
-          <View style={[looks.grid, gridLook]}>
+          <View style={looks.grid}>
             {copy.members.slice(2, 4).map(showCell)}
           </View>
           <TeamActions copy={copy} tone={tone} />
@@ -741,11 +723,7 @@ function showCollage01(copy: MarketingTeamCopy, tone: TeamTone) {
   )
 }
 
-function showCollage02(
-  copy: MarketingTeamCopy,
-  gridLook: StyleProp<ViewStyle>,
-  tone: TeamTone,
-) {
+function showCollage02(copy: MarketingTeamCopy, tone: TeamTone) {
   function showTile(member: TeamMember) {
     return (
       <View key={member.id} style={looks.collageTile}>
@@ -756,9 +734,7 @@ function showCollage02(
 
   return (
     <View style={looks.section}>
-      <View style={[looks.grid, gridLook]}>
-        {copy.members.slice(0, 4).map(showTile)}
-      </View>
+      <View style={looks.grid}>{copy.members.slice(0, 4).map(showTile)}</View>
       <TeamHeading align="center" copy={copy} showActions tone={tone} />
     </View>
   )
@@ -769,12 +745,14 @@ export function MarketingTeamSections({
   variant,
   style,
   entrance = 'rise',
+  onPrimaryPress,
+  onSecondaryPress,
 }: MarketingTeamSectionsProps) {
   const layout = readTeamLayout(variant)
-  const gridLook = pickGridLook(layout.columns)
   const tone: TeamTone = layout.family == 'glass' ? 'glass' : 'default'
+  const content: TeamContent = { ...copy, onPrimaryPress, onSecondaryPress }
 
-  const body = showTeamBody(variant, copy, gridLook, tone)
+  const body = showTeamBody(variant, content, tone)
 
   return (
     <Entrance preset={entrance} style={[looks.fill, style]}>
@@ -797,18 +775,19 @@ const looks = StyleSheet.create({
     flexWrap: 'wrap',
     gap: theme.dialogGap,
     width: '100%',
-  },
-  cellOne: {
-    width: '100%',
+    marginTop: theme.actionGap,
   },
   cellTwo: {
-    width: '48%',
+    flexBasis: 260,
+    flexGrow: 1,
   },
   cellThree: {
-    width: '31%',
+    flexBasis: 180,
+    flexGrow: 1,
   },
   cellFour: {
-    width: '23%',
+    flexBasis: 140,
+    flexGrow: 1,
   },
   heading: {
     gap: theme.captionGap,
@@ -833,7 +812,7 @@ const looks = StyleSheet.create({
     fontWeight: '600',
   },
   eyebrowGlass: {
-    color: theme.primaryForeground,
+    color: theme.viewerInk,
     fontSize: theme.labelSize,
     fontWeight: '600',
   },
@@ -843,7 +822,7 @@ const looks = StyleSheet.create({
     fontWeight: '600',
   },
   titleGlass: {
-    color: theme.primaryForeground,
+    color: theme.viewerInk,
     fontSize: theme.pageTitleSize,
     fontWeight: '600',
   },
@@ -853,7 +832,7 @@ const looks = StyleSheet.create({
     lineHeight: 20,
   },
   supportingGlass: {
-    color: theme.primaryForeground,
+    color: theme.viewerInk,
     fontSize: theme.labelSize,
     lineHeight: 20,
   },
@@ -879,6 +858,7 @@ const looks = StyleSheet.create({
   memberRole: {
     color: theme.mutedForeground,
     fontSize: theme.labelSize,
+    marginBottom: 4,
   },
   memberBio: {
     color: theme.mutedForeground,
@@ -887,7 +867,8 @@ const looks = StyleSheet.create({
   },
   memberLocation: {
     color: theme.mutedForeground,
-    fontSize: theme.labelSize,
+    fontSize: 12,
+    marginTop: 4,
   },
   link: {
     color: theme.primary,
@@ -919,6 +900,7 @@ const looks = StyleSheet.create({
     width: '100%',
   },
   rowMember: {
+    flexWrap: 'wrap',
     alignItems: 'center',
     borderBottomWidth: 1,
     borderBottomColor: theme.border,
@@ -934,7 +916,7 @@ const looks = StyleSheet.create({
     width: '100%',
   },
   darkOverlay: {
-    backgroundColor: theme.scrim,
+    backgroundColor: theme.viewerControl,
     bottom: 0,
     gap: theme.captionGap,
     padding: theme.dialogGap,
@@ -946,7 +928,7 @@ const looks = StyleSheet.create({
     borderColor: theme.ring,
     borderRadius: theme.radiusMedium,
     borderWidth: 1,
-    backgroundColor: theme.scrim,
+    backgroundColor: theme.viewerControl,
     bottom: theme.actionGap,
     gap: theme.captionGap,
     padding: theme.dialogGap,
@@ -955,12 +937,12 @@ const looks = StyleSheet.create({
     end: theme.actionGap,
   },
   overlayName: {
-    color: theme.primaryForeground,
+    color: theme.viewerInk,
     fontSize: theme.bodySize,
     fontWeight: '600',
   },
   overlayRole: {
-    color: theme.primaryForeground,
+    color: theme.viewerInk,
     fontSize: theme.labelSize,
   },
   wideCard: {
@@ -982,16 +964,19 @@ const looks = StyleSheet.create({
   },
   featureRow: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
     gap: theme.dialogGap,
     width: '100%',
   },
   featureMain: {
     gap: theme.actionGap,
-    width: '60%',
+    flexBasis: 280,
+    flexGrow: 3,
   },
   featureSide: {
     gap: theme.dialogGap,
-    width: '38%',
+    flexBasis: 200,
+    flexGrow: 2,
   },
   hero: {
     alignItems: 'center',
@@ -1031,16 +1016,17 @@ const looks = StyleSheet.create({
     width: '100%',
   },
   glassName: {
-    color: theme.primaryForeground,
+    color: theme.viewerInk,
     fontSize: theme.labelSize,
     fontWeight: '600',
   },
   glassRole: {
-    color: theme.primaryForeground,
+    color: theme.viewerInk,
     fontSize: theme.labelSize,
   },
   splitRow: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
     gap: theme.dialogGap,
     width: '100%',
   },
@@ -1051,7 +1037,8 @@ const looks = StyleSheet.create({
     overflow: 'hidden',
     padding: theme.dialogPadding,
     position: 'relative',
-    width: '50%',
+    flexBasis: 260,
+    flexGrow: 1,
   },
   splitPlate: {
     backgroundColor: theme.scrim,
@@ -1066,13 +1053,15 @@ const looks = StyleSheet.create({
   },
   splitCopy: {
     gap: theme.dialogGap,
-    width: '48%',
+    flexBasis: 260,
+    flexGrow: 1,
   },
   collageLeft: {
     flexDirection: 'row',
     gap: theme.actionGap,
     height: 280,
-    width: '48%',
+    flexBasis: 260,
+    flexGrow: 1,
   },
   collageLarge: {
     borderRadius: theme.radiusLarge,
@@ -1091,9 +1080,12 @@ const looks = StyleSheet.create({
   },
   collageRight: {
     gap: theme.dialogGap,
-    width: '48%',
+    flexBasis: 260,
+    flexGrow: 1,
   },
   collageTile: {
+    flexBasis: 140,
+    flexGrow: 1,
     borderRadius: theme.radiusMedium,
     height: 160,
     overflow: 'hidden',
@@ -1104,6 +1096,7 @@ const looks = StyleSheet.create({
     width: 80,
   },
   roundPlate: {
+    backgroundColor: theme.secondary,
     alignItems: 'center',
     borderRadius: 40,
     height: 80,
@@ -1116,6 +1109,7 @@ const looks = StyleSheet.create({
     width: 88,
   },
   squarePlate: {
+    backgroundColor: theme.secondary,
     alignItems: 'center',
     borderRadius: theme.radiusMedium,
     height: 88,
@@ -1128,6 +1122,7 @@ const looks = StyleSheet.create({
     width: '100%',
   },
   portraitPlate: {
+    backgroundColor: theme.secondary,
     alignItems: 'center',
     borderRadius: theme.radiusMedium,
     height: 180,
@@ -1149,10 +1144,18 @@ const looks = StyleSheet.create({
   heroImage: {
     ...StyleSheet.absoluteFill,
   },
+  // The heading sits over the middle of this plate, so the initials stay in the corner.
   heroPlate: {
     ...StyleSheet.absoluteFill,
-    alignItems: 'center',
-    justifyContent: 'center',
+    alignItems: 'flex-start',
+    backgroundColor: theme.viewerBackground,
+    paddingHorizontal: theme.dialogGap,
+    paddingTop: theme.switchInset,
+  },
+  heroLetters: {
+    color: theme.viewerInk,
+    fontSize: theme.labelSize,
+    fontWeight: '600',
   },
   fillImage: {
     height: '100%',
@@ -1208,19 +1211,6 @@ export function readTeamLayout(variant: MarketingTeamVariant): TeamLayout {
   }
 }
 
-function pickGridLook(columns: 1 | 2 | 3 | 4): StyleProp<ViewStyle> {
-  switch (columns) {
-    case 1:
-      return looks.cellOne
-    case 2:
-      return looks.cellTwo
-    case 3:
-      return looks.cellThree
-    case 4:
-      return looks.cellFour
-  }
-}
-
 function pickPictureLooks(shape: TeamPictureShape): PictureLooks {
   switch (shape) {
     case 'round':
@@ -1251,7 +1241,7 @@ function pickPictureLooks(shape: TeamPictureShape): PictureLooks {
       return {
         image: looks.heroImage,
         plate: looks.heroPlate,
-        letters: looks.pictureLetters,
+        letters: looks.heroLetters,
       }
     case 'fill':
       return {
@@ -1265,40 +1255,39 @@ function pickPictureLooks(shape: TeamPictureShape): PictureLooks {
 function showTeamBody(
   variant: MarketingTeamVariant,
   copy: MarketingTeamCopy,
-  gridLook: StyleProp<ViewStyle>,
   tone: TeamTone,
 ): ReactElement {
   switch (variant) {
     case 'simple01':
-      return showSimple01(copy, gridLook, tone)
+      return showSimple01(copy, tone)
     case 'simple02':
-      return showSimple02(copy, gridLook, tone)
+      return showSimple02(copy, tone)
     case 'simple03':
       return showSimple03(copy, tone)
     case 'simple04':
-      return showSimple04(copy, gridLook, tone)
+      return showSimple04(copy, tone)
 
     case 'imageCard01':
-      return showImageCard01(copy, gridLook, tone)
+      return showImageCard01(copy, tone)
     case 'imageCard02':
-      return showImageCard02(copy, gridLook, tone)
+      return showImageCard02(copy, tone)
     case 'imageCard03':
       return showImageCard03(copy, tone)
     case 'imageCard04':
-      return showImageCard04(copy, gridLook, tone)
+      return showImageCard04(copy, tone)
 
     case 'glass01':
       return showGlass01(copy, tone)
     case 'glass02':
-      return showGlass02(copy, gridLook, tone)
+      return showGlass02(copy, tone)
     case 'glass03':
       return showGlass03(copy, tone)
     case 'glass04':
-      return showGlass04(copy, gridLook, tone)
+      return showGlass04(copy, tone)
 
     case 'collage01':
       return showCollage01(copy, tone)
     case 'collage02':
-      return showCollage02(copy, gridLook, tone)
+      return showCollage02(copy, tone)
   }
 }

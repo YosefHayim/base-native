@@ -1,6 +1,16 @@
 {
   "title": "Pull to refresh",
   "description": "Pull down, then release, to load the list again. The cue moves through idle, pulling, ready, refreshing, and done.",
+  "showcaseTitle": "Deliveries",
+  "showcaseHint": "Drag the list down to update it.",
+  "showcaseDeliveries": [
+    { "name": "Oat flour, 10 kg", "status": "Packed at the warehouse" },
+    { "name": "Paper cups, 500", "status": "Arrives Fri 16 April" }
+  ],
+  "showcaseLaterDeliveries": [
+    { "name": "Oat flour, 10 kg", "status": "Out for delivery" },
+    { "name": "Paper cups, 500", "status": "Arrives Fri 16 April" }
+  ],
   "idleName": "Idle",
   "readyName": "Ready",
   "refreshingName": "Refreshing",

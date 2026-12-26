@@ -74,6 +74,14 @@ export interface MarketingContentSectionProps {
   content: MarketingContentCopy
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
+  onPrimaryPress?: () => void
+  onSecondaryPress?: () => void
+}
+
+interface ContentActionsProps {
+  content: MarketingContentCopy
+  onPrimaryPress: (() => void) | undefined
+  onSecondaryPress: (() => void) | undefined
 }
 
 type ContentArrangement = 'stack' | 'split' | 'article'
@@ -268,14 +276,32 @@ function ContentRelated({ content }: CopyProps) {
   )
 }
 
-function ContentActions({ content }: CopyProps) {
+function ContentActions({
+  content,
+  onPrimaryPress,
+  onSecondaryPress,
+}: ContentActionsProps) {
+  function handlePrimaryPress() {
+    onPrimaryPress?.()
+  }
+
+  function handleSecondaryPress() {
+    onSecondaryPress?.()
+  }
+
   return (
     <View style={looks.actions}>
-      <Button entrance="none" label={content.primaryActionLabel} size="small" />
+      <Button
+        entrance="none"
+        label={content.primaryActionLabel}
+        onPress={handlePrimaryPress}
+        size="small"
+      />
 
       <Button
         entrance="none"
         label={content.secondaryActionLabel}
+        onPress={handleSecondaryPress}
         size="small"
         variant="outline"
       />
@@ -288,6 +314,8 @@ export function MarketingContentSection({
   entrance = 'rise',
   style,
   variant,
+  onPrimaryPress,
+  onSecondaryPress,
 }: MarketingContentSectionProps): ReactElement {
   const layout = readContentLayout(variant)
   const surfaceLook = pickSurfaceLook(layout.surface)
@@ -324,7 +352,11 @@ export function MarketingContentSection({
     <ContentRelated content={content} />
   ) : null
   const actions = layout.showActions ? (
-    <ContentActions content={content} />
+    <ContentActions
+      content={content}
+      onPrimaryPress={onPrimaryPress}
+      onSecondaryPress={onSecondaryPress}
+    />
   ) : null
 
   if (layout.arrangement == 'article') {
@@ -470,7 +502,7 @@ const looks = StyleSheet.create({
   },
   compactTitle: {
     color: theme.foreground,
-    fontSize: theme.titleSize,
+    fontSize: theme.pageTitleSize,
     fontWeight: '600',
   },
   summary: {

@@ -52,6 +52,10 @@ interface UtilityPressableProps {
   onPress?: () => void
 }
 
+interface UtilityFaceProps {
+  pressed: boolean
+}
+
 interface UtilityIconProps {
   action: UtilityAction
   color: string
@@ -168,6 +172,14 @@ function UtilityPressable({
     onPress()
   }
 
+  function pickPressedLook({ pressed }: UtilityFaceProps) {
+    if (pressed) {
+      return [look, looks.pressed]
+    }
+
+    return look
+  }
+
   return (
     <Entrance preset={entrance}>
       <Pressable
@@ -176,7 +188,7 @@ function UtilityPressable({
         accessibilityState={{ disabled: isDisabled }}
         disabled={isDisabled}
         onPress={handlePress}
-        style={look}
+        style={pickPressedLook}
       >
         {children}
       </Pressable>
@@ -217,6 +229,10 @@ const looks = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 1,
+  },
+  pressed: {
+    opacity: 0.7,
+    transform: [{ scale: 0.96 }],
   },
 })
 

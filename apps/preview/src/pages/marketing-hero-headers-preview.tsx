@@ -99,7 +99,22 @@ function pickSpan(variant: MarketingHeroHeaderVariant): SampleSpan {
   return 'half'
 }
 
+function readExampleContent(family: HeroHeaderFamily): HeroHeaderContent {
+  const words = copy.groupWords[family]
+  const content = { ...HERO_CONTENT, title: words.title, body: words.body }
+
+  // The angled hero has its copy over the art, so the art carries no caption here.
+  if (family == 'abstractAngles') {
+    content.artTitle = ''
+    content.artCaption = ''
+  }
+
+  return content
+}
+
 function showVariant(variant: MarketingHeroHeaderVariant) {
+  const spec = readHeroHeaderSpec(variant)
+
   return (
     <SampleCase
       api={copy.variantApis[variant]}
@@ -108,7 +123,7 @@ function showVariant(variant: MarketingHeroHeaderVariant) {
       span={pickSpan(variant)}
     >
       <MarketingHeroHeader
-        content={HERO_CONTENT}
+        content={readExampleContent(spec.family)}
         entrance="none"
         variant={variant}
       />

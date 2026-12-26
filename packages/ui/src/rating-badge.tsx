@@ -100,6 +100,7 @@ const looks = StyleSheet.create({
     transform: [{ scaleX: mirroredScale }],
   },
   middle: {
+    flexShrink: 1,
     alignItems: 'center',
     gap: theme.captionGap,
   },

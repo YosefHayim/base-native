@@ -263,12 +263,9 @@ export function ResizablePanelGroup({
   }
 
   return (
-    <Entrance preset={entrance} style={[looks.group, groupLook, style]}>
+    <Entrance preset={entrance} style={[looks.group, style]}>
       <SharedResizable.Provider value={shared}>
-        <View
-          onLayout={rememberGroupLayout}
-          style={[looks.group, groupLook, style]}
-        >
+        <View onLayout={rememberGroupLayout} style={[looks.fill, groupLook]}>
           {placements.map(showPlacement)}
         </View>
       </SharedResizable.Provider>
@@ -303,6 +300,9 @@ export function ResizableHandle({
     }
 
     function rememberSplitGrant(event: GestureResponderEvent) {
+      // On the web a mouse drag also highlights text unless the press is taken.
+      event.preventDefault()
+
       const handleSession = sessionRef.current
 
       const isMissingSession = handleSession == null
@@ -388,6 +388,8 @@ export function ResizableHandle({
       style={[looks.handle, handleLook, style]}
       {...readPanHandlers(pan)}
     >
+      {/* A 1px line is too thin to grab, and web ignores hitSlop. */}
+      <View style={pickGrabZoneLook(shared.orientation)} />
       <ResizableHandleGrip
         orientation={shared.orientation}
         withHandle={withHandle}
@@ -400,11 +402,18 @@ const HANDLE_THICKNESS = 1
 const EMPTY_FLEX = 0
 
 const handleLayer = 1
+const GRAB_REACH = 8
 
 const looks = StyleSheet.create({
   group: {
     width: '100%',
     overflow: 'hidden',
+  },
+  fill: {
+    width: '100%',
+    flexGrow: 1,
+    flexShrink: 1,
+    minHeight: EMPTY_FLEX,
   },
   groupAcross: {
     flexDirection: 'row',
@@ -428,6 +437,20 @@ const looks = StyleSheet.create({
   },
   handleDown: {
     height: HANDLE_THICKNESS,
+  },
+  grabAcross: {
+    position: 'absolute',
+    top: 0,
+    bottom: 0,
+    left: -GRAB_REACH,
+    right: -GRAB_REACH,
+  },
+  grabDown: {
+    position: 'absolute',
+    left: 0,
+    right: 0,
+    top: -GRAB_REACH,
+    bottom: -GRAB_REACH,
   },
   // The grip is out of flow so the handle line stays 1px.
   gripAnchor: {
@@ -467,6 +490,16 @@ function pickGroupLook(orientation: ResizableOrientation): ViewStyle {
 
     case 'vertical':
       return looks.groupDown
+  }
+}
+
+function pickGrabZoneLook(orientation: ResizableOrientation): ViewStyle {
+  switch (orientation) {
+    case 'horizontal':
+      return looks.grabAcross
+
+    case 'vertical':
+      return looks.grabDown
   }
 }
 

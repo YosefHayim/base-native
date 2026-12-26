@@ -27,6 +27,7 @@ interface NotedCommand {
   commandId: string
   commandLabel: string
   isDisabled: boolean
+  isChosen: boolean
 }
 
 interface CommandWriters {
@@ -73,6 +74,7 @@ interface CommandDialogProps {
 
 interface CommandInputProps {
   disabled?: boolean
+  placeholder?: string
   style?: StyleProp<TextStyle>
 }
 
@@ -102,6 +104,7 @@ interface CommandChoiceFace {
 interface CommandItemProps {
   children: ReactNode
   disabled?: boolean
+  chosen?: boolean
   onSelect?: () => void
   style?: StyleProp<ViewStyle>
   value: string
@@ -146,10 +149,9 @@ export function Command({
   const commandStyle = [looks.command, style]
 
   return (
+    // One box carries the look and the given style, so margins apply once.
     <Entrance preset={entrance} style={commandStyle}>
-      <sharedCommand.Provider value={shared}>
-        <View style={commandStyle}>{children}</View>
-      </sharedCommand.Provider>
+      <sharedCommand.Provider value={shared}>{children}</sharedCommand.Provider>
     </Entrance>
   )
 }
@@ -218,7 +220,11 @@ export function CommandDialog({
   )
 }
 
-export function CommandInput({ disabled = false, style }: CommandInputProps) {
+export function CommandInput({
+  disabled = false,
+  placeholder = '',
+  style,
+}: CommandInputProps) {
   const shared = useCommandShared()
   const isEditable = disabled == false
   const fieldLineLook = pickFieldLineLook(disabled)
@@ -236,6 +242,8 @@ export function CommandInput({ disabled = false, style }: CommandInputProps) {
         autoCapitalize="none"
         autoCorrect={false}
         editable={isEditable}
+        placeholder={placeholder}
+        placeholderTextColor={theme.mutedForeground}
         style={[looks.field, style]}
         value={shared.query}
         onChangeText={handleQueryChange}
@@ -284,6 +292,7 @@ function CommandChoiceWords({ children }: CommandChoiceWordsProps) {
 export function CommandItem({
   children,
   disabled = false,
+  chosen = false,
   onSelect,
   style,
   value: commandLabel,
@@ -303,13 +312,14 @@ export function CommandItem({
         commandId,
         commandLabel,
         isDisabled: disabled,
+        isChosen: chosen,
       })
 
       return function forgetThisCommand() {
         forgetCommand(commandId)
       }
     },
-    [commandId, commandLabel, disabled, forgetCommand, noteCommand],
+    [commandId, commandLabel, disabled, chosen, forgetCommand, noteCommand],
   )
 
   function handleChoicePress() {
@@ -584,7 +594,9 @@ function replaceNotedCommand(
 
   const isSameDisabled = previous.isDisabled == noted.isDisabled
 
-  if (isSameDisabled) {
+  const isSameChosen = previous.isChosen == noted.isChosen
+
+  if (isSameDisabled && isSameChosen) {
     return notedCommands
   }
 
@@ -633,7 +645,17 @@ function readHighlightedCommandId(
     return isHighlightCandidate(noted, query)
   }
 
+  function isChosenCandidate(noted: NotedCommand) {
+    return noted.isChosen
+  }
+
   const candidates = notedCommands.filter(keepCandidate)
+  const chosenCandidate = candidates.find(isChosenCandidate)
+
+  if (chosenCandidate != null) {
+    return chosenCandidate.commandId
+  }
+
   const firstCandidate = candidates[0]
   const isNone = firstCandidate == null
 

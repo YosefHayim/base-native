@@ -1,6 +1,7 @@
 import copy from '@/copy/bubble.json'
 import { ComponentPage } from '@/docs/component-page'
 import { BubblePreview } from '@/pages/bubble-preview'
+import { BubbleShowcase } from '@/pages/bubble-showcase'
 
 export function BubblePage() {
   return (
@@ -13,6 +14,7 @@ export function BubblePage() {
         installCommand: copy.installCommand,
         manualImport: copy.manualImport,
       }}
+      showcase={<BubbleShowcase />}
       title={copy.title}
     >
       <BubblePreview />

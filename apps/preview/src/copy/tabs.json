@@ -1,5 +1,28 @@
 {
   "title": "Tabs",
+  "showcaseTitle": "Lemon olive oil cake",
+  "showcaseSummary": "Serves 8 · 55 minutes",
+  "showcaseParts": [
+    {
+      "name": "ingredients",
+      "label": "Ingredients",
+      "lines": ["200 g flour", "3 eggs", "150 ml olive oil"]
+    },
+    {
+      "name": "method",
+      "label": "Method",
+      "lines": [
+        "Whisk eggs and sugar",
+        "Fold in oil and flour",
+        "Bake at 170 °C"
+      ]
+    },
+    {
+      "name": "notes",
+      "label": "Notes",
+      "lines": ["Keeps for three days", "Better the next morning"]
+    }
+  ],
   "description": "Triggers that show one panel at a time.",
   "defaultLook": "Default",
   "lineLook": "Line",
@@ -24,7 +47,7 @@
   "underlineApi": "variant=\"underline\"",
   "installCommand": "npx base-native add tabs",
   "manualImport": "import { Tabs } from 'base-native/tabs'",
-  "codeSample": "import { Tabs } from 'base-native/tabs'\n\nexport function TabsSample() {\n  return <Tabs>Label</Tabs>\n}",
+  "codeSample": "import { Tabs, TabsContent, TabsList, TabsTrigger } from 'base-native/tabs'\nimport { Text } from 'react-native'\n\nexport function TabsSample() {\n  return (\n    <Tabs defaultValue=\"method\">\n      <TabsList>\n        <TabsTrigger value=\"method\">Method</TabsTrigger>\n        <TabsTrigger value=\"notes\">Notes</TabsTrigger>\n      </TabsList>\n\n      <TabsContent value=\"method\">\n        <Text>Whisk eggs and sugar.</Text>\n      </TabsContent>\n      <TabsContent value=\"notes\">\n        <Text>Keeps for three days.</Text>\n      </TabsContent>\n    </Tabs>\n  )\n}",
   "api": [
     {
       "name": "Tabs children",
@@ -39,17 +62,17 @@
     {
       "name": "Tabs value",
       "kind": "string",
-      "notes": "Optional."
+      "notes": "The open tab. Leave out to let it manage itself."
     },
     {
       "name": "Tabs defaultValue",
       "kind": "string",
-      "notes": "Optional."
+      "notes": "Tab that is open at first."
     },
     {
       "name": "Tabs onValueChange",
       "kind": "(selected: string) => void",
-      "notes": "Called when it is used."
+      "notes": "Runs with the tab's value when someone presses it."
     },
     {
       "name": "Tabs orientation",
@@ -74,12 +97,12 @@
     {
       "name": "TabsList variant",
       "kind": "default | line | brand | gray | border | minimal | underline",
-      "notes": "Default default."
+      "notes": "Uses the size or look named default when left out."
     },
     {
       "name": "TabsTrigger value",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Name of the tab this button opens. Required."
     },
     {
       "name": "TabsTrigger children",
@@ -94,12 +117,12 @@
     {
       "name": "TabsTrigger disabled",
       "kind": "boolean",
-      "notes": "Optional."
+      "notes": "Stops the tab from being pressed. Off by default."
     },
     {
       "name": "TabsContent value",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Name of the tab that shows this content. Required."
     },
     {
       "name": "TabsContent children",

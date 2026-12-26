@@ -13,6 +13,8 @@ import { Entrance, type EntrancePreset } from './entrance'
 import { Icon, type IconName } from './icon'
 import { type ColorToken, theme } from './theme'
 
+const INDICATOR_WIDTH = 56
+
 export type TabBarMark = 'count' | 'dot' | 'plain'
 
 export interface TabBarTab {
@@ -219,7 +221,9 @@ function TabBarTabButton({
           <TabBarMarkPlate count={tab.count} hasDot={tab.hasDot} />
         </View>
       </View>
-      <Text style={labelLook}>{tab.label}</Text>
+      <Text numberOfLines={1} style={labelLook}>
+        {tab.label}
+      </Text>
     </Pressable>
   )
 }
@@ -422,7 +426,7 @@ function pickLabelLook(isActive: boolean) {
 }
 
 function readIndicatorShift(frame: TabBarFrame): number {
-  const spare = frame.width - theme.controlHeightExtraSmall
+  const spare = frame.width - INDICATOR_WIDTH
   const centered = spare / 2
 
   return frame.left + centered
@@ -477,7 +481,7 @@ const looks = StyleSheet.create({
     paddingTop: theme.actionGap,
   },
   tabPressed: {
-    backgroundColor: theme.accent,
+    opacity: 0.6,
   },
   iconSeat: {
     alignItems: 'center',
@@ -512,8 +516,9 @@ const looks = StyleSheet.create({
     minWidth: theme.switchHeight,
     paddingHorizontal: theme.switchInset,
     position: 'absolute',
-    right: -theme.captionGap,
-    top: -theme.captionGap,
+    // Far enough out that the icon under the count stays readable.
+    right: -theme.fieldPaddingHorizontal,
+    top: -theme.actionGap,
     zIndex: 1,
   },
   countLabel: {
@@ -524,22 +529,23 @@ const looks = StyleSheet.create({
   },
   markDot: {
     backgroundColor: theme.destructive,
-    borderRadius: theme.switchThumbSmall,
-    height: theme.switchThumbSmall,
+    borderRadius: theme.actionGap,
+    height: theme.actionGap,
     position: 'absolute',
-    right: 0,
-    top: 0,
-    width: theme.switchThumbSmall,
+    right: -theme.switchInset,
+    top: -theme.switchInset,
+    width: theme.actionGap,
     zIndex: 1,
   },
   indicator: {
-    backgroundColor: theme.foreground,
-    borderRadius: theme.switchInset,
-    height: theme.switchInset,
+    backgroundColor: theme.secondary,
+    borderRadius: theme.controlHeightSmall,
+    height: theme.controlHeightSmall,
     left: 0,
     position: 'absolute',
-    top: 0,
-    width: theme.controlHeightExtraSmall,
+    // Centers the pill on the icon seat, which sits below the tab's top padding.
+    top: theme.actionGap + (theme.controlHeight - theme.controlHeightSmall) / 2,
+    width: INDICATOR_WIDTH,
   },
 })
 

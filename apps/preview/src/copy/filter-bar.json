@@ -1,5 +1,43 @@
 {
   "title": "Filter bar",
+  "showcaseTitle": "Team expenses",
+  "showcaseMonths": ["March", "April"],
+  "showcaseField": "Type",
+  "showcasePicked": "Travel",
+  "showcaseAddFilter": "Travel only",
+  "showcaseTotal": "Total",
+  "showcaseExpenses": [
+    {
+      "name": "Train to Berlin",
+      "month": "March",
+      "category": "Travel",
+      "amount": 420
+    },
+    {
+      "name": "Hotel, two nights",
+      "month": "March",
+      "category": "Travel",
+      "amount": 980
+    },
+    {
+      "name": "Design software",
+      "month": "March",
+      "category": "Tools",
+      "amount": 210
+    },
+    {
+      "name": "Airport taxi",
+      "month": "April",
+      "category": "Travel",
+      "amount": 165
+    },
+    {
+      "name": "Team lunch",
+      "month": "April",
+      "category": "Food",
+      "amount": 340
+    }
+  ],
   "description": "A row for search, tabs, and filters. Each clause names a field, an operator, and a choice, and a press removes it.",
   "searchLabel": "Search",
   "searchPlaceholder": "Search orders",
@@ -34,7 +72,7 @@
   "searchApi": "FilterBar.Content\nFilterBar.Actions",
   "installCommand": "npx base-native add filter-bar",
   "manualImport": "import { FilterBar } from 'base-native/filter-bar'",
-  "codeSample": "import { FilterBar } from 'base-native/filter-bar'\n\nexport function FilterBarSample() {\n  return <FilterBar.Root>Label</FilterBar.Root>\n}",
+  "codeSample": "import { FilterBar } from 'base-native/filter-bar'\n\nexport function FilterBarSample() {\n  return (\n    <FilterBar.Root>\n      <FilterBar.Clause\n        fieldLabel=\"Status\"\n        operatorLabel=\"is\"\n        pickedLabel=\"Open\"\n        removeLabel=\"Remove filter\"\n        onRemove={function removeFilter() {}}\n      />\n    </FilterBar.Root>\n  )\n}",
   "api": [
     {
       "name": "Root children",
@@ -59,52 +97,52 @@
     {
       "name": "Clause fieldLabel",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Name of the thing being filtered. Required."
     },
     {
       "name": "Clause operatorLabel",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Word linking the name and value, such as \"is\". Required."
     },
     {
       "name": "Clause pickedLabel",
       "kind": "string",
-      "notes": "Required."
+      "notes": "The value chosen for this filter. Required."
     },
     {
       "name": "Clause removeLabel",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Name read aloud for the remove button. Required."
     },
     {
       "name": "Clause onRemove",
       "kind": "() => void",
-      "notes": "Called when it is used."
+      "notes": "Runs when someone presses the remove button. Required."
     },
     {
       "name": "Date label",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Words on the date button. Required."
     },
     {
       "name": "Date onPress",
       "kind": "() => void",
-      "notes": "Called when it is used."
+      "notes": "Runs when someone presses the date button."
     },
     {
       "name": "Period label",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Words on the time period button. Required."
     },
     {
       "name": "Period isChosen",
       "kind": "boolean",
-      "notes": "Required."
+      "notes": "Marks this time period as the chosen one. Required."
     },
     {
       "name": "Period onPress",
       "kind": "() => void",
-      "notes": "Called when it is used."
+      "notes": "Runs when someone presses this time period. Required."
     },
     {
       "name": "Menu children",

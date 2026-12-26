@@ -40,13 +40,19 @@ interface CardHeaderProps {
   supporting: string
   title: string
   entrance?: EntrancePreset
+  onPressPrimary?: () => void
+  onPressSecondary?: () => void
+  onSelectMenuAction?: (actionId: string) => void
 }
 
 interface HeaderButton {
   id: string
   label: string
+  onPress: () => void
   variant: 'primary' | 'secondary'
 }
+
+function ignorePress() {}
 
 function showPicture(picture: CardHeaderPicture | null) {
   const isPictureMissing = picture == null
@@ -68,14 +74,11 @@ function showHeaderButton(button: HeaderButton) {
     <Button
       key={button.id}
       label={button.label}
+      onPress={button.onPress}
       size="small"
       variant={button.variant}
     />
   )
-}
-
-function showMenuAction(action: CardHeaderMenuAction) {
-  return <DropdownMenuItem key={action.id}>{action.label}</DropdownMenuItem>
 }
 
 export function CardHeader({
@@ -89,18 +92,35 @@ export function CardHeader({
   supporting,
   title,
   entrance = 'rise',
+  onPressPrimary = ignorePress,
+  onPressSecondary = ignorePress,
+  onSelectMenuAction = ignorePress,
 }: CardHeaderProps) {
   const shownPicture = showPicture(picture)
+
+  function showMenuAction(action: CardHeaderMenuAction) {
+    function selectAction() {
+      onSelectMenuAction(action.id)
+    }
+
+    return (
+      <DropdownMenuItem key={action.id} onSelect={selectAction}>
+        {action.label}
+      </DropdownMenuItem>
+    )
+  }
 
   const headerButtons: readonly HeaderButton[] = [
     {
       id: 'secondary',
       label: secondaryLabel,
+      onPress: onPressSecondary,
       variant: 'secondary',
     },
     {
       id: 'primary',
       label: primaryLabel,
+      onPress: onPressPrimary,
       variant: 'primary',
     },
   ]
@@ -141,6 +161,8 @@ export function CardHeader({
 
 const headerBorderWidth = 1
 const headerTextFlex = 1
+// With less room than this, the buttons wrap below instead of squeezing text.
+const identityComfortWidth = 280
 
 const looks = StyleSheet.create({
   fill: {
@@ -149,6 +171,7 @@ const looks = StyleSheet.create({
   header: {
     alignSelf: 'stretch',
     flexDirection: 'row',
+    flexWrap: 'wrap',
     alignItems: 'center',
     gap: theme.dialogGap,
     width: '100%',
@@ -163,6 +186,7 @@ const looks = StyleSheet.create({
     alignItems: 'center',
     flexGrow: headerTextFlex,
     flexShrink: headerTextFlex,
+    flexBasis: identityComfortWidth,
     gap: theme.dialogGap,
   },
   copyBlock: {

@@ -83,13 +83,13 @@
   "skeletonCatalogueLine": "Pulsing placeholder",
   "skeletonLink": "Skeleton",
   "buttonTitle": "Button",
-  "buttonDescription": "Six looks and eight sizes, the same set as the shadcn button. Icon sizes are square. The web-only asChild slot is not included.",
+  "buttonDescription": "Something you press to do an action, in six looks and eight sizes.",
   "buttonLooks": "Looks",
-  "buttonLooksNote": "The variant prop picks the look. Disabled sets isDisabled.",
+  "buttonLooksNote": "The variant prop picks the look, and isDisabled turns the button off.",
   "buttonSizes": "Sizes",
-  "buttonSizesNote": "The word size sits beside the square icon size of the same step.",
+  "buttonSizesNote": "Each button with text is shown next to the square icon button of the same height.",
   "buttonCombinations": "Combinations",
-  "buttonCombinationsNote": "A look and a size on one button.",
+  "buttonCombinationsNote": "Any look works with any size.",
   "buttonApiPrimary": "variant=\"primary\"",
   "buttonApiDestructive": "variant=\"destructive\"",
   "buttonApiOutline": "variant=\"outline\"",
@@ -137,12 +137,12 @@
   "textFieldPasswordName": "Password",
   "textFieldPasswordApi": "fieldKind=\"password\"",
   "switchTitle": "Switch",
-  "switchDescription": "A drawn track and thumb, medium or small. The phone's own switch keeps the phone's shape, so this one is painted to match the shadcn pill.",
+  "switchDescription": "An on and off toggle for a setting that takes effect as soon as you press it, looking the same on every phone.",
   "switchLabel": "Airplane mode",
   "switchSmallLabel": "Small",
   "switchDisabledLabel": "Disabled",
   "switchStatesTitle": "States",
-  "switchStatesNote": "size is medium or small. isDisabled blocks the press.",
+  "switchStatesNote": "It comes in medium and small, and isDisabled stops it from being pressed.",
   "switchMediumName": "Medium",
   "switchMediumApi": "size=\"medium\"",
   "switchSmallApi": "size=\"small\"",
@@ -162,27 +162,27 @@
     {
       "name": "isOpen",
       "kind": "boolean",
-      "notes": "Required."
+      "notes": "Whether the dialog is showing. Required."
     },
     {
       "name": "title",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Main heading text. Required."
     },
     {
       "name": "message",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Text under the title. Required."
     },
     {
       "name": "closeLabel",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Words on the close button. Required."
     },
     {
       "name": "onOpenChange",
       "kind": "(nextIsOpen: boolean) => void",
-      "notes": "Called when it is used."
+      "notes": "Runs with false when someone closes the dialog. Required."
     },
     {
       "name": "showCloseButton",
@@ -212,12 +212,12 @@
     {
       "name": "isOn",
       "kind": "boolean",
-      "notes": "Required."
+      "notes": "Whether the switch is on. Required."
     },
     {
       "name": "onToggle",
       "kind": "(nextIsOn: boolean) => void",
-      "notes": "Called when it is used."
+      "notes": "Runs with true or false when someone flips it. Required."
     },
     {
       "name": "isDisabled",
@@ -237,27 +237,27 @@
   ],
   "textFieldInstallCommand": "npx base-native add text-field",
   "textFieldManualImport": "import { TextField } from 'base-native/text-field'",
-  "textFieldCodeSample": "import { TextField } from 'base-native/text-field'\n\nfunction handleType() {}\n\nexport function TextFieldSample() {\n  return (\n    <TextField\n      label=\"Name\"\n      typedText=\"Label\"\n      placeholder=\"Type here\"\n      onType={handleType}\n    />\n  )\n}",
+  "textFieldCodeSample": "import { TextField } from 'base-native/text-field'\n\nfunction handleType() {}\n\nexport function TextFieldSample() {\n  return (\n    <TextField\n      label=\"Name\"\n      typedText=\"Priya Raman\"\n      placeholder=\"Full name\"\n      onType={handleType}\n    />\n  )\n}",
   "textFieldApi": [
     {
       "name": "label",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Name shown with the field. Required."
     },
     {
       "name": "typedText",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Text in the field. Required."
     },
     {
       "name": "placeholder",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Hint shown while the field is empty. Required."
     },
     {
       "name": "onType",
       "kind": "(typedText: string) => void",
-      "notes": "Called when it is used."
+      "notes": "Runs with the typed text after each change. Required."
     },
     {
       "name": "fieldKind",

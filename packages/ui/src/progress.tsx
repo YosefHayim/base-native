@@ -82,7 +82,7 @@ export function Progress({ value, style, entrance = 'rise' }: ProgressProps) {
           now: clampedProgress,
         }}
         onLayout={handleTrackLayout}
-        style={[looks.track, style]}
+        style={looks.measure}
       >
         <Animated.View style={[looks.fill, shiftLook]} />
       </View>
@@ -100,9 +100,17 @@ const looks = StyleSheet.create({
     borderRadius: theme.radiusMedium,
     backgroundColor: theme.secondary,
   },
+  // Fills the track, so a height or color from `style` still shows.
+  measure: {
+    width: '100%',
+    height: '100%',
+    overflow: 'hidden',
+    borderRadius: theme.radiusMedium,
+  },
   fill: {
     width: '100%',
-    height: TRACK_HEIGHT,
+    height: '100%',
+    borderRadius: theme.radiusMedium,
     backgroundColor: theme.primary,
   },
 })

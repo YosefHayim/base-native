@@ -28,11 +28,6 @@ type TraceLineStatus = 'running' | 'error' | 'pending'
 
 type TraceInk = (typeof looks)['quietInk'] | (typeof looks)['errorInk']
 
-interface TraceLineLook {
-  ink: TraceInk
-  isFaded: boolean
-}
-
 interface TraceOpenFlags {
   isOpen: boolean
 }
@@ -107,19 +102,18 @@ function showTraceLineChild(children: ReactNode, ink: TraceInk) {
 export function Trace({ children, style, entrance = 'rise' }: TraceProps) {
   return (
     <Entrance preset={entrance} style={[looks.trace, style]}>
-      <View style={[looks.trace, style]}>{children}</View>
+      {children}
     </Entrance>
   )
 }
 
 export function TraceLine({ children, status, style }: TraceLineProps) {
-  const lineLook = pickTraceLineLook(status)
-  const shownChild = showTraceLineChild(children, lineLook.ink)
-  const lineStyle = pickLineStyle(lineLook.isFaded, style)
+  const ink = pickTraceLineInk(status)
+  const shownChild = showTraceLineChild(children, ink)
 
   return (
-    <sharedTraceInk.Provider value={lineLook.ink}>
-      <View style={lineStyle}>{shownChild}</View>
+    <sharedTraceInk.Provider value={ink}>
+      <View style={[looks.line, style]}>{shownChild}</View>
     </sharedTraceInk.Provider>
   )
 }
@@ -285,13 +279,11 @@ export function TraceCollapsibleContent({
 }: TraceCollapsibleContentProps) {
   const shownChild = showTraceCollapsibleChild(children)
 
-  const isStyleMissing = style == null
-
-  if (isStyleMissing) {
-    return <CollapsibleContent>{shownChild}</CollapsibleContent>
-  }
-
-  return <CollapsibleContent style={style}>{shownChild}</CollapsibleContent>
+  return (
+    <CollapsibleContent style={[looks.content, style]}>
+      {shownChild}
+    </CollapsibleContent>
+  )
 }
 
 const looks = StyleSheet.create({
@@ -304,12 +296,18 @@ const looks = StyleSheet.create({
   traceCollapsible: {
     width: '100%',
   },
+  // The note starts under the step title, past the mark and its gap.
+  content: {
+    paddingStart: theme.dialogGap + theme.captionGap,
+  },
   line: {
     alignItems: 'center',
     flexDirection: 'row',
     flexShrink: 1,
     gap: theme.captionGap,
     maxWidth: '100%',
+    // A still line is as tall as a folding one, so the steps keep one rhythm.
+    minHeight: theme.controlHeight,
   },
   quietInk: {
     color: theme.mutedForeground,
@@ -317,13 +315,12 @@ const looks = StyleSheet.create({
   errorInk: {
     color: theme.destructive,
   },
-  pending: {
-    opacity: theme.disabledOpacity,
-  },
   icon: {
     alignItems: 'center',
     flexShrink: 0,
     justifyContent: 'center',
+    // Every step title starts at the same edge, whatever its mark is.
+    width: theme.dialogGap,
   },
   title: {
     flexShrink: 1,
@@ -345,33 +342,20 @@ const looks = StyleSheet.create({
   },
 })
 
-function pickTraceLineLook(status: TraceLineStatus | undefined): TraceLineLook {
+function pickTraceLineInk(status: TraceLineStatus | undefined): TraceInk {
   switch (status) {
     case 'running':
-      return { ink: looks.quietInk, isFaded: false }
+      return looks.quietInk
 
     case 'error':
-      return { ink: looks.errorInk, isFaded: false }
+      return looks.errorInk
 
     case 'pending':
-      return { ink: looks.quietInk, isFaded: true }
+      return looks.quietInk
 
     case undefined:
-      return { ink: looks.quietInk, isFaded: false }
+      return looks.quietInk
   }
-}
-
-function pickLineStyle(
-  isFaded: boolean,
-  style: StyleProp<ViewStyle> | undefined,
-) {
-  const isPending = isFaded
-
-  if (isPending) {
-    return [looks.line, looks.pending, style]
-  }
-
-  return [looks.line, style]
 }
 
 function readShownOpen(passedOpen: boolean | undefined, storedOpen: boolean) {

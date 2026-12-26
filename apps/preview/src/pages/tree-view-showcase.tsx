@@ -1,0 +1,57 @@
+import { Switch } from 'base-native/switch'
+import { theme } from 'base-native/theme'
+import { TreeView } from 'base-native/tree-view'
+import { useState } from 'react'
+import { StyleSheet, Text, View } from 'react-native'
+
+import copy from '@/copy/tree-view.json'
+import { ShowcaseSheet } from '@/docs/showcase-sheet'
+
+export function TreeViewShowcase() {
+  const [showsGuides, setShowsGuides] = useState(true)
+
+  return (
+    <ShowcaseSheet>
+      <Text style={looks.title}>{copy.showcaseTitle}</Text>
+
+      <View style={looks.files}>
+        <TreeView
+          branches={copy.showcaseFolders}
+          density="medium"
+          entrance="none"
+          showsConnectors={showsGuides}
+          showsMarks={false}
+          startsOpen
+        />
+      </View>
+
+      <View style={looks.setting}>
+        <Text style={looks.label}>{copy.showcaseGuides}</Text>
+        <Switch entrance="none" isOn={showsGuides} onToggle={setShowsGuides} />
+      </View>
+    </ShowcaseSheet>
+  )
+}
+
+const looks = StyleSheet.create({
+  title: {
+    color: theme.foreground,
+    fontSize: 20,
+    fontWeight: '600',
+    letterSpacing: -0.4,
+  },
+  // Pulls the chevrons, which sit inside their rows, onto the title's edge.
+  files: {
+    marginHorizontal: -12,
+  },
+  setting: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 16,
+  },
+  label: {
+    color: theme.mutedForeground,
+    fontSize: 13,
+  },
+})

@@ -1,0 +1,142 @@
+import { Button } from 'base-native/button'
+import { CreditCard } from 'base-native/credit-card'
+import { Switch } from 'base-native/switch'
+import { theme } from 'base-native/theme'
+import { useState } from 'react'
+import { type LayoutChangeEvent, StyleSheet, Text, View } from 'react-native'
+
+import copy from '@/copy/credit-card.json'
+import { ShowcaseSheet } from '@/docs/showcase-sheet'
+
+interface WalletCard {
+  company: string
+  lastDigits: string
+  expiry: string
+}
+
+const PHONE_CARD_WIDTH = 256
+
+export function CreditCardShowcase() {
+  const [chosenCompany, setChosenCompany] = useState('Northwind')
+  const [frozenCompanies, setFrozenCompanies] = useState<string[]>([])
+  const [cardWidth, setCardWidth] = useState(PHONE_CARD_WIDTH)
+  const isFrozen = frozenCompanies.includes(chosenCompany)
+
+  function measureCard(event: LayoutChangeEvent) {
+    setCardWidth(event.nativeEvent.layout.width)
+  }
+
+  const chosenCard = copy.showcaseCards.find(function isChosen(card) {
+    return card.company == chosenCompany
+  })
+
+  function toggleFreeze(shouldFreeze: boolean) {
+    const otherCompanies = frozenCompanies.filter(function isOther(company) {
+      return company != chosenCompany
+    })
+
+    if (shouldFreeze) {
+      setFrozenCompanies([...otherCompanies, chosenCompany])
+      return
+    }
+
+    setFrozenCompanies(otherCompanies)
+  }
+
+  function showCardChoice(card: WalletCard) {
+    return (
+      <Button
+        key={card.company}
+        entrance="none"
+        label={card.company}
+        onPress={function chooseCard() {
+          setChosenCompany(card.company)
+        }}
+        size="small"
+        variant={pickChoiceVariant(card.company == chosenCompany)}
+      />
+    )
+  }
+
+  if (chosenCard == null) {
+    return null
+  }
+
+  return (
+    <ShowcaseSheet>
+      <View style={looks.choices}>
+        {copy.showcaseCards.map(showCardChoice)}
+      </View>
+
+      <View
+        onLayout={measureCard}
+        style={[looks.card, isFrozen && looks.frozenCard]}
+      >
+        <CreditCard
+          company={chosenCard.company}
+          entrance="none"
+          expiry={chosenCard.expiry}
+          holder={copy.holder}
+          lastDigits={chosenCard.lastDigits}
+          width={cardWidth}
+        />
+      </View>
+
+      <View style={looks.setting}>
+        <View style={looks.words}>
+          <Text style={looks.label}>{copy.showcaseFreeze}</Text>
+          <Text style={looks.line}>{pickStatusLine(isFrozen)}</Text>
+        </View>
+        <Switch entrance="none" isOn={isFrozen} onToggle={toggleFreeze} />
+      </View>
+    </ShowcaseSheet>
+  )
+}
+
+function pickChoiceVariant(isChosen: boolean) {
+  if (isChosen) {
+    return 'secondary'
+  }
+
+  return 'ghost'
+}
+
+function pickStatusLine(isFrozen: boolean) {
+  if (isFrozen) {
+    return copy.showcaseFrozenLine
+  }
+
+  return copy.showcaseActiveLine
+}
+
+const looks = StyleSheet.create({
+  choices: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    gap: 8,
+  },
+  card: {
+    alignSelf: 'stretch',
+  },
+  frozenCard: {
+    opacity: 0.4,
+  },
+  setting: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 16,
+  },
+  words: {
+    flex: 1,
+    gap: 2,
+  },
+  label: {
+    color: theme.foreground,
+    fontSize: 15,
+    fontWeight: '500',
+  },
+  line: {
+    color: theme.mutedForeground,
+    fontSize: 13,
+  },
+})

@@ -1,6 +1,66 @@
 {
   "title": "Marketing hero headers",
+  "showcase": {
+    "content": {
+      "eyebrow": "Northstar",
+      "title": "Plan the week in one sitting",
+      "body": "Northstar gives a small team one page for goals, owners and dates.",
+      "primaryAction": "Start free",
+      "secondaryAction": "See a sample plan",
+      "proofLabel": "Free for the first 30 days",
+      "sentMessage": "You're on the list. Your invite arrives on 4 January.",
+      "startOverLabel": "Start over",
+      "fieldLabel": "Work email",
+      "fieldPlaceholder": "maya@studio.co",
+      "submitLabel": "Get early access",
+      "artCaption": "",
+      "artTitle": "Join the January group",
+      "artBody": "We open 40 new workspaces each month.",
+      "screenNav": [],
+      "cardTitles": [],
+      "metricLabels": [],
+      "metricValues": []
+    }
+  },
   "description": "Forty four opening sections. Each variant pairs a headline with a different composition: split images, forms, angled panels, product screens, phones, color cards, card stacks, plain text, or geometric shapes.",
+  "groupWords": {
+    "splitImage": {
+      "title": "A calmer place to do your best work",
+      "body": "Plan, write, and ship together with one clear space for the whole team."
+    },
+    "splitForm": {
+      "title": "Join the teams that finish on Friday",
+      "body": "Leave your work email and we will open a space for your team this month."
+    },
+    "abstractAngles": {
+      "title": "Turn a busy week into a short list",
+      "body": "Pick what matters, give each task one owner, and leave the rest for later."
+    },
+    "screenMockup": {
+      "title": "See every project on a single page",
+      "body": "Owners, dates, and progress stay in one view that the whole team can read."
+    },
+    "iphoneMockup": {
+      "title": "Your plan goes wherever the team goes",
+      "body": "Check a date, tick off a task, or add a note from your phone in seconds."
+    },
+    "colorCard": {
+      "title": "Start Monday knowing what comes next",
+      "body": "A ten minute weekly plan keeps everyone pointed in the same direction."
+    },
+    "cardMockup": {
+      "title": "Small teams deserve clearer numbers",
+      "body": "Follow finished work, open tasks, and cycle time without a spreadsheet."
+    },
+    "simpleText": {
+      "title": "Fewer meetings, more finished things",
+      "body": "Write the update once and let people read it when it suits their day."
+    },
+    "geometricShapes": {
+      "title": "Fewer meetings, more finished things",
+      "body": "Write the update once and let people read it when it suits their day."
+    }
+  },
   "hero": {
     "eyebrow": "New workspace",
     "title": "A calmer place to do your best work",
@@ -136,7 +196,7 @@
   },
   "installCommand": "npx base-native add marketing-hero-headers",
   "manualImport": "import { MarketingHeroHeader } from 'base-native/marketing-hero-headers'",
-  "codeSample": "import { MarketingHeroHeader } from 'base-native/marketing-hero-headers'\n\nexport function MarketingHeroHeaderSample() {\n  return (\n    <MarketingHeroHeader\n      content={{\n        eyebrow: \"Label\",\n        title: \"Label\",\n        body: \"Label\",\n        primaryAction: \"Label\",\n        secondaryAction: \"Label\",\n        proofLabel: \"Label\",\n        fieldLabel: \"Label\",\n        fieldPlaceholder: \"Label\",\n        submitLabel: \"Label\",\n        artCaption: \"Label\",\n        artTitle: \"Label\",\n        artBody: \"Label\",\n        screenNav: [\"Label\"],\n        cardTitles: [\"Label\"],\n        metricLabels: [\"Label\"],\n        metricValues: [\"Label\"],\n      }}\n      variant=\"split-image-01\"\n    />\n  )\n}",
+  "codeSample": "import { MarketingHeroHeader } from 'base-native/marketing-hero-headers'\n\nexport function MarketingHeroHeaderSample() {\n  return (\n    <MarketingHeroHeader\n      content={{\n        eyebrow: \"Northstar\",\n        title: \"Plan the week in one sitting\",\n        body: \"One page for goals, owners and dates.\",\n        primaryAction: \"Start free\",\n        secondaryAction: \"See a sample plan\",\n        proofLabel: \"Free for 30 days\",\n        fieldLabel: \"Work email\",\n        fieldPlaceholder: \"maya@studio.co\",\n        submitLabel: \"Get early access\",\n        artCaption: \"Week of 4 January\",\n        artTitle: \"This week\",\n        artBody: \"Five things, one owner each.\",\n        screenNav: [\"Plan\", \"Timeline\", \"Review\"],\n        cardTitles: [\"Launch page\", \"Client review\", \"Budget\"],\n        metricLabels: [\"Done\", \"Open\"],\n        metricValues: [\"12\", \"3\"],\n      }}\n      variant=\"split-image-01\"\n    />\n  )\n}",
   "api": [
     {
       "name": "MarketingHeroHeader content",
@@ -172,6 +232,21 @@
       "name": "MarketingHeroHeader style",
       "kind": "StyleProp<ViewStyle>",
       "notes": "Extra layout on the root."
+    },
+    {
+      "name": "HeroHeaderContent showsProofDots",
+      "kind": "boolean",
+      "notes": "Optional. False leaves the dots out beside the proof line."
+    },
+    {
+      "name": "HeroHeaderContent sentMessage",
+      "kind": "string",
+      "notes": "Optional. Shown after the form is sent. Default proofLabel."
+    },
+    {
+      "name": "HeroHeaderContent startOverLabel",
+      "kind": "string",
+      "notes": "Optional. Adds a button that brings the form back."
     },
     {
       "name": "HeroHeaderContent eyebrow",

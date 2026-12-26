@@ -1,13 +1,17 @@
 {
   "title": "Skeleton",
   "description": "A pulsing placeholder shown while content is still loading.",
+  "showcaseInitials": "PN",
+  "showcaseName": "Dr. Priya Nair",
+  "showcaseVisit": "Dentist · Mon 14 June, 08:40",
+  "showcaseReload": "Load again",
   "placeholder": "Placeholder",
   "shapesTitle": "Shapes",
   "shapesNote": "style sets the box. The pulse runs while content is still loading.",
   "shapesApi": "style",
   "installCommand": "npx base-native add skeleton",
   "manualImport": "import { Skeleton } from 'base-native/skeleton'",
-  "codeSample": "import { Skeleton } from 'base-native/skeleton'\n\nexport function SkeletonSample() {\n  return <Skeleton>Label</Skeleton>\n}",
+  "codeSample": "import { Skeleton } from 'base-native/skeleton'\n\nexport function SkeletonSample() {\n  return <Skeleton style={{ width: 160, height: 12 }} />\n}",
   "api": [
     {
       "name": "children",

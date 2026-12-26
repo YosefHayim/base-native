@@ -9,6 +9,7 @@ import {
 import {
   Animated,
   Pressable,
+  type PressableStateCallbackType,
   type StyleProp,
   StyleSheet,
   Text,
@@ -47,23 +48,6 @@ interface ToastShelf {
 interface ToastShare {
   toastId: string | null
   variant: ToastVariant
-}
-
-interface ToastLook {
-  plate:
-    | (typeof looks)['defaultPlate']
-    | (typeof looks)['grayPlate']
-    | (typeof looks)['brandPlate']
-    | (typeof looks)['destructivePlate']
-    | (typeof looks)['warningPlate']
-    | (typeof looks)['successPlate']
-  title:
-    | (typeof looks)['defaultTitle']
-    | (typeof looks)['grayTitle']
-    | (typeof looks)['brandTitle']
-    | (typeof looks)['destructiveTitle']
-    | (typeof looks)['warningTitle']
-    | (typeof looks)['successTitle']
 }
 
 interface ToastWordsProps {
@@ -308,11 +292,9 @@ function ToastProgressTrack({ label, portion }: ToastProgressTrackProps) {
 
 export function ToastIcon() {
   const share = useToastPart()
-  const chosenLook = pickToastLook(share.variant)
-  const plateLook = [looks.iconPlate, chosenLook.plate]
   const icon = pickToastIcon(share.variant)
 
-  return <View style={plateLook}>{icon}</View>
+  return <View style={looks.iconSlot}>{icon}</View>
 }
 
 export function Toast({
@@ -333,8 +315,7 @@ export function Toast({
     [opacity, slide],
   )
 
-  const chosenLook = pickToastLook(variant)
-  const plateLook = [looks.plate, chosenLook.plate, style]
+  const plateLook = [looks.plate, style]
   const entranceLook = { opacity, transform: [{ translateY: slide }] }
 
   const share: ToastShare = {
@@ -358,8 +339,8 @@ export function Toast({
 
 export function ToastTitle({ children, style }: ToastTextProps) {
   const share = useToastPart()
-  const chosenLook = pickToastLook(share.variant)
-  const titleLook = [looks.title, chosenLook.title, style]
+  const variantTitleLook = pickToastTitleLook(share.variant)
+  const titleLook = [looks.title, variantTitleLook, style]
 
   return <ToastWords style={titleLook}>{children}</ToastWords>
 }
@@ -404,16 +385,26 @@ export function ToastClose({ style, onPress, label }: ToastCloseProps) {
       onPress={handleClosePress}
       style={closeLook}
     >
-      <CloseMark />
+      <CloseMark color={theme.mutedForeground} />
     </Pressable>
   )
 }
 
 export function ToastAction({ children, onPress, style }: ToastActionProps) {
-  const actionLook = [looks.action, style]
+  function readActionLook({ pressed }: PressableStateCallbackType) {
+    if (pressed) {
+      return [looks.action, looks.actionPressed, style]
+    }
+
+    return [looks.action, style]
+  }
 
   return (
-    <Pressable accessibilityRole="button" onPress={onPress} style={actionLook}>
+    <Pressable
+      accessibilityRole="button"
+      onPress={onPress}
+      style={readActionLook}
+    >
       <ToastWords style={looks.actionLabel}>{children}</ToastWords>
     </Pressable>
   )
@@ -462,6 +453,8 @@ const closeSlotWidth =
   theme.controlHeightSmall + theme.captionGap + theme.actionGap
 
 const progressTrackHeight = 8
+const TOAST_RADIUS = 12
+const TOAST_LINE_HEIGHT = 20
 
 const looks = StyleSheet.create({
   host: {
@@ -489,32 +482,15 @@ const looks = StyleSheet.create({
     paddingEnd: closeSlotWidth,
     paddingVertical: theme.buttonPaddingSmall,
     borderWidth: TOAST_BORDER_WIDTH,
-    borderRadius: theme.radiusMedium,
+    borderRadius: TOAST_RADIUS,
     backgroundColor: theme.card,
     borderColor: theme.border,
-  },
-  defaultPlate: {
-    borderColor: theme.border,
-  },
-  grayPlate: {
-    borderColor: theme.mutedForeground,
-  },
-  brandPlate: {
-    borderColor: theme.primary,
-  },
-  destructivePlate: {
-    borderColor: theme.destructive,
-  },
-  warningPlate: {
-    borderColor: theme.foreground,
-  },
-  successPlate: {
-    borderColor: theme.primary,
   },
   title: {
     color: theme.foreground,
     fontSize: theme.labelSize,
-    fontWeight: '500',
+    fontWeight: '600',
+    lineHeight: TOAST_LINE_HEIGHT,
   },
   defaultTitle: {
     color: theme.foreground,
@@ -541,16 +517,13 @@ const looks = StyleSheet.create({
   },
   lines: {
     flexShrink: 1,
-    gap: theme.captionGap,
+    gap: 2,
   },
-  iconPlate: {
-    width: theme.controlHeightLarge,
-    height: theme.controlHeightLarge,
+  iconSlot: {
+    width: TOAST_LINE_HEIGHT,
+    height: TOAST_LINE_HEIGHT,
     alignItems: 'center',
     justifyContent: 'center',
-    borderWidth: TOAST_BORDER_WIDTH,
-    borderRadius: theme.radiusMedium,
-    backgroundColor: theme.card,
   },
   progressBlock: {
     alignSelf: 'stretch',
@@ -574,8 +547,9 @@ const looks = StyleSheet.create({
     flexBasis: 0,
   },
   description: {
-    color: theme.foreground,
+    color: theme.mutedForeground,
     fontSize: theme.labelSize,
+    lineHeight: TOAST_LINE_HEIGHT,
   },
   closeButton: {
     position: 'absolute',
@@ -595,6 +569,9 @@ const looks = StyleSheet.create({
     borderColor: theme.border,
     borderRadius: theme.radiusMedium,
     backgroundColor: theme.card,
+  },
+  actionPressed: {
+    backgroundColor: theme.secondary,
   },
   actionLabel: {
     color: theme.foreground,
@@ -667,43 +644,25 @@ function readVariant(call: ToastCall): ToastVariant {
   return variant
 }
 
-function pickToastLook(variant: ToastVariant): ToastLook {
+function pickToastTitleLook(variant: ToastVariant) {
   switch (variant) {
     case 'default':
-      return {
-        plate: looks.defaultPlate,
-        title: looks.defaultTitle,
-      }
+      return looks.defaultTitle
 
     case 'gray':
-      return {
-        plate: looks.grayPlate,
-        title: looks.grayTitle,
-      }
+      return looks.grayTitle
 
     case 'brand':
-      return {
-        plate: looks.brandPlate,
-        title: looks.brandTitle,
-      }
+      return looks.brandTitle
 
     case 'destructive':
-      return {
-        plate: looks.destructivePlate,
-        title: looks.destructiveTitle,
-      }
+      return looks.destructiveTitle
 
     case 'warning':
-      return {
-        plate: looks.warningPlate,
-        title: looks.warningTitle,
-      }
+      return looks.warningTitle
 
     case 'success':
-      return {
-        plate: looks.successPlate,
-        title: looks.successTitle,
-      }
+      return looks.successTitle
   }
 }
 

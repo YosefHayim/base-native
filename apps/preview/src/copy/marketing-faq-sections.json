@@ -1,5 +1,32 @@
 {
   "title": "Marketing FAQ sections",
+  "showcase": {
+    "eyebrow": "Questions",
+    "title": "Before you switch",
+    "supporting": "What small teams ask us most.",
+    "items": [
+      {
+        "id": "import",
+        "question": "Can we bring our spreadsheet?",
+        "answer": "Yes. Upload a CSV and Northstar turns each row into a task with an owner and a date."
+      },
+      {
+        "id": "price",
+        "question": "What does it cost for nine people?",
+        "answer": "6 dollars a person each month, so 54 dollars. The first 30 days are free."
+      },
+      {
+        "id": "guests",
+        "question": "Can clients see the plan?",
+        "answer": "Invite them as guests. They can read and comment, and guests are free."
+      },
+      {
+        "id": "leave",
+        "question": "What happens if we leave?",
+        "answer": "Export everything at any time. We delete your data 30 days after you close the account."
+      }
+    ]
+  },
   "description": "Question and answer sections for product pages. Simple designs show every answer; accordion designs open one or several.",
   "simpleTitle": "Simple",
   "simpleNote": "Answers stay on the page. The four designs are list, cards, numbered and split.",
@@ -236,6 +263,11 @@
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
       "notes": "Applied to the section root."
+    },
+    {
+      "name": "isFramed",
+      "kind": "boolean",
+      "notes": "Default true. False drops the section's own padding and border."
     }
   ]
 }

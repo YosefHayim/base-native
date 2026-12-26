@@ -88,7 +88,7 @@ interface FieldErrorProps {
 }
 
 export function FieldSet({ children, style }: FieldSetProps) {
-  return <View style={[looks.stack, style]}>{children}</View>
+  return <View style={[looks.set, style]}>{children}</View>
 }
 
 export function FieldLegend({
@@ -119,7 +119,7 @@ export function Field({
   const fieldStyle = [chosenDirection, disabledLook, style]
 
   return (
-    <Entrance preset={entrance} style={fieldStyle}>
+    <Entrance preset={entrance} style={[looks.fill, style]}>
       <sharedFieldInvalid.Provider value={fieldInvalid}>
         <View
           accessibilityRole="group"
@@ -235,9 +235,17 @@ const FIELD_FONT_WEIGHT = '500' as const
 const fieldRuleThickness = 1
 
 const looks = StyleSheet.create({
-  stack: {
+  fill: {
+    width: '100%',
+  },
+  set: {
     flexDirection: 'column',
     gap: theme.dialogGap,
+    width: '100%',
+  },
+  stack: {
+    flexDirection: 'column',
+    gap: theme.actionGap,
     width: '100%',
   },
   group: {

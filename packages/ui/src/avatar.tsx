@@ -1,4 +1,10 @@
-import { Children, type ReactNode, useState } from 'react'
+import {
+  Children,
+  createContext,
+  type ReactNode,
+  useContext,
+  useState,
+} from 'react'
 import {
   Image,
   type ImageStyle,
@@ -68,6 +74,8 @@ interface LettersProps {
   look: StyleProp<TextStyle>
 }
 
+const SharedAvatarSize = createContext<AvatarSize>('default')
+
 function shiftLaterAvatar(child: ReactNode, index: number) {
   const isFirst = index == 0
 
@@ -133,12 +141,14 @@ export function Avatar({
   const avatarLook = joinViewLook([looks.avatar, chosenSize], style)
 
   return (
-    <Entrance preset={entrance} style={[looks.avatar, chosenSize]}>
-      <View style={avatarLook}>
-        {children}
-        <View style={looks.ring} />
-      </View>
-    </Entrance>
+    <SharedAvatarSize.Provider value={size}>
+      <Entrance preset={entrance} style={[looks.avatar, chosenSize]}>
+        <View style={avatarLook}>
+          {children}
+          <View style={looks.ring} />
+        </View>
+      </Entrance>
+    </SharedAvatarSize.Provider>
   )
 }
 
@@ -188,13 +198,23 @@ export function AvatarImage({ src, alt, style }: AvatarImageProps) {
 }
 
 export function AvatarFallback({ children, style }: AvatarFallbackProps) {
+  const size = useContext(SharedAvatarSize)
   const fallbackLook = joinViewLook(looks.fallback, style)
+  const lettersLook = pickLettersLook(size)
 
   return (
     <View style={fallbackLook}>
-      <Letters look={looks.letters}>{children}</Letters>
+      <Letters look={lettersLook}>{children}</Letters>
     </View>
   )
+}
+
+function pickLettersLook(size: AvatarSize): StyleProp<TextStyle> {
+  if (size == 'sm') {
+    return [looks.letters, looks.smallLetters]
+  }
+
+  return looks.letters
 }
 
 export function AvatarBadge({ children, style }: AvatarBadgeProps) {
@@ -203,7 +223,9 @@ export function AvatarBadge({ children, style }: AvatarBadgeProps) {
   const isChildMissing = children == null
 
   if (isChildMissing) {
-    return <View style={badgeLook} />
+    const dotLook = joinViewLook([looks.badge, looks.emptyBadge], style)
+
+    return <View style={dotLook} />
   }
 
   return (
@@ -287,9 +309,18 @@ const looks = StyleSheet.create({
   letters: {
     color: theme.mutedForeground,
     fontSize: theme.labelSize,
+    fontWeight: '500',
     textAlign: 'center',
     textAlignVertical: 'center',
     includeFontPadding: false,
+  },
+  smallLetters: {
+    fontSize: 10,
+  },
+  emptyBadge: {
+    width: theme.switchThumbSmall,
+    height: theme.switchThumbSmall,
+    borderRadius: theme.switchThumbSmall / CIRCLE_DIVISOR,
   },
   badge: {
     position: 'absolute',
@@ -318,7 +349,7 @@ const looks = StyleSheet.create({
     alignItems: 'center',
   },
   overlap: {
-    marginStart: -theme.actionGap,
+    marginStart: -theme.captionGap,
     flexShrink: 0,
   },
   count: {

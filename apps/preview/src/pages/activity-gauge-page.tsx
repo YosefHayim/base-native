@@ -1,6 +1,7 @@
 import copy from '@/copy/activity-gauge.json'
 import { ComponentPage } from '@/docs/component-page'
 import { ActivityGaugePreview } from '@/pages/activity-gauge-preview'
+import { ActivityGaugeShowcase } from '@/pages/activity-gauge-showcase'
 
 export function ActivityGaugePage() {
   return (
@@ -13,6 +14,7 @@ export function ActivityGaugePage() {
         installCommand: copy.installCommand,
         manualImport: copy.manualImport,
       }}
+      showcase={<ActivityGaugeShowcase />}
       title={copy.title}
     >
       <ActivityGaugePreview />

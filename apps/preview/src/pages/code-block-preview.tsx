@@ -11,6 +11,7 @@ import {
 import { theme } from 'base-native/theme'
 import { StyleSheet, Text } from 'react-native'
 import copy from '@/copy/code-block.json'
+import { copyOnDevice } from '@/docs/copy-on-device'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
 interface PreviewLine {
@@ -52,6 +53,7 @@ function CodeBlockSample({ size, variant }: CodeBlockSampleProps) {
           <CodeBlockCopyButton
             copiedLabel={copy.copiedWord}
             label={copy.copyWord}
+            onCopy={copyOnDevice}
             value={copy.sampleCode}
           />
         </CodeBlockActions>

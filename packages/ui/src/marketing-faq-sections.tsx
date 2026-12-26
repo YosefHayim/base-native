@@ -51,6 +51,7 @@ export interface MarketingFaqSectionProps {
   design: MarketingFaqDesign
   entrance?: EntrancePreset
   eyebrow?: string
+  isFramed?: boolean
   items: readonly MarketingFaqItem[]
   onActionPress?: () => void
   onOpenIdsChange?: (nextOpenIds: readonly string[]) => void
@@ -342,6 +343,7 @@ export function MarketingFaqSection({
   design,
   entrance,
   eyebrow,
+  isFramed = true,
   items,
   onActionPress,
   onOpenIdsChange,
@@ -351,6 +353,13 @@ export function MarketingFaqSection({
   title,
 }: MarketingFaqSectionProps) {
   const traits = readFaqTraits(design)
+  const panelLooks: ViewStyle[] = [
+    pickPair(traits.isBranded, looks.panel, looks.brandPanel),
+  ]
+
+  if (isFramed == false) {
+    panelLooks.push(looks.unframed)
+  }
   const [storedOpenIds, setStoredOpenIds] = useState(
     function createStoredOpenIds() {
       return [...(defaultOpenIds ?? [])]
@@ -405,7 +414,7 @@ export function MarketingFaqSection({
 
   return (
     <Entrance preset={entrance ?? 'rise'} style={[looks.section, style]}>
-      <View style={pickPair(traits.isBranded, looks.panel, looks.brandPanel)}>
+      <View style={panelLooks}>
         <FaqIntro
           actionLabel={actionLabel}
           eyebrow={eyebrow}
@@ -435,6 +444,12 @@ const looks = StyleSheet.create({
     borderRadius: theme.radiusLarge,
     backgroundColor: theme.card,
   },
+  unframed: {
+    padding: 0,
+    borderWidth: 0,
+    borderRadius: 0,
+    backgroundColor: theme.background,
+  },
   brandPanel: {
     width: '100%',
     gap: theme.dialogGap,
@@ -444,17 +459,20 @@ const looks = StyleSheet.create({
   },
   intro: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
     alignItems: 'flex-end',
     justifyContent: 'space-between',
     gap: theme.dialogGap,
   },
   brandIntro: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
     alignItems: 'flex-end',
     justifyContent: 'space-between',
     gap: theme.dialogGap,
   },
   introCopy: {
+    flexBasis: 220,
     flexGrow: 1,
     flexShrink: 1,
     gap: theme.captionGap,
@@ -471,12 +489,12 @@ const looks = StyleSheet.create({
   },
   introTitle: {
     color: theme.foreground,
-    fontSize: theme.titleSize,
+    fontSize: theme.pageTitleSize,
     fontWeight: '600',
   },
   brandIntroTitle: {
     color: theme.primaryForeground,
-    fontSize: theme.titleSize,
+    fontSize: theme.pageTitleSize,
     fontWeight: '600',
   },
   supporting: {

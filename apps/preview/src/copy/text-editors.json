@@ -42,9 +42,15 @@
     "link": "Insert link",
     "image": "Insert image"
   },
+  "showcaseTitle": "Note to volunteers",
+  "showcaseLine": "Elm Street community garden",
+  "showcaseNote": "Planting day is Saturday 20 March 2027. Bring gloves; we have seedlings and soup.",
+  "showcasePlaceholder": "Write to the volunteers",
+  "showcasePost": "Post note",
+  "showcasePosted": "Posted to 34 volunteers",
   "installCommand": "npx base-native add text-editors",
   "manualImport": "import { TextEditor, TextEditorSurface, TextEditorToolbar } from 'base-native/text-editors'",
-  "codeSample": "import { TextEditor, TextEditorSurface, TextEditorToolbar } from 'base-native/text-editors'\n\nexport function EditorSample() {\n  return (\n    <TextEditor labels={labels} size=\"sm\" toolbar=\"floating\">\n      <TextEditorSurface />\n      <TextEditorToolbar />\n    </TextEditor>\n  )\n}",
+  "codeSample": "import { TextEditor, TextEditorSurface, TextEditorToolbar } from 'base-native/text-editors'\n\nconst labels = {\n  bold: 'Bold',\n  italic: 'Italic',\n  underline: 'Underline',\n  color: 'Text color',\n  alignLeft: 'Align left',\n  alignCenter: 'Align center',\n  alignRight: 'Align right',\n  bulletList: 'Bulleted list',\n  orderedList: 'Numbered list',\n  font: 'Font',\n  link: 'Insert link',\n  image: 'Insert image',\n}\n\nexport function EditorSample() {\n  return (\n    <TextEditor labels={labels} size=\"sm\" toolbar=\"floating\">\n      <TextEditorSurface />\n      <TextEditorToolbar />\n    </TextEditor>\n  )\n}",
   "api": [
     {
       "name": "TextEditor children",

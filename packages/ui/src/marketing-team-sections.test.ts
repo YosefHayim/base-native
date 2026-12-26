@@ -1,6 +1,40 @@
-import { describe, expect, test } from 'vitest'
+import { describe, expect, test, vi } from 'vitest'
 
-import { readTeamLayout } from './marketing-team-sections'
+import { pressButton } from '../press-button'
+import {
+  MarketingTeamSections,
+  readTeamLayout,
+} from './marketing-team-sections'
+
+function tellsTheAppWhenTheMainButtonIsPressed() {
+  const onPrimaryPress = vi.fn()
+  const copy = {
+    eyebrow: 'Team',
+    title: 'Who builds it',
+    supporting: 'A small team.',
+    primaryAction: 'See open roles',
+    secondaryAction: 'Say hello',
+    profileAction: 'View profile',
+    heroImageAddress: null,
+    heroImageLabel: 'The team',
+    heroInitials: 'NS',
+    members: [],
+  }
+  const section = MarketingTeamSections({
+    copy,
+    onPrimaryPress,
+    variant: 'simple01',
+  })
+
+  pressButton(section, 'See open roles')
+
+  expect(onPrimaryPress).toHaveBeenCalledOnce()
+}
+
+test(
+  'tells the app when the main button is pressed',
+  tellsTheAppWhenTheMainButtonIsPressed,
+)
 
 function readsTheSimpleLayouts() {
   expect(readTeamLayout('simple01')).toEqual({ family: 'simple', columns: 3 })

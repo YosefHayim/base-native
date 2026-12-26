@@ -1,0 +1,91 @@
+import { Bubble, BubbleContent } from 'base-native/bubble'
+import { Button } from 'base-native/button'
+import {
+  MessageScroller,
+  MessageScrollerButton,
+  MessageScrollerContent,
+  MessageScrollerItem,
+  MessageScrollerProvider,
+  MessageScrollerViewport,
+} from 'base-native/message-scroller'
+import { useState } from 'react'
+import { StyleSheet } from 'react-native'
+
+import copy from '@/copy/message-scroller.json'
+import { ShowcaseSheet } from '@/docs/showcase-sheet'
+
+export function MessageScrollerShowcase() {
+  const [isDelivered, setIsDelivered] = useState(false)
+
+  function handleToggle() {
+    const willBeDelivered = isDelivered == false
+
+    setIsDelivered(willBeDelivered)
+  }
+
+  function readButtonLabel() {
+    if (isDelivered) {
+      return copy.showcaseRewind
+    }
+
+    return copy.showcaseAdvance
+  }
+
+  const buttonLabel = readButtonLabel()
+
+  return (
+    <ShowcaseSheet>
+      <MessageScrollerProvider>
+        <MessageScroller entrance="none" style={looks.frame}>
+          <MessageScrollerViewport>
+            <MessageScrollerContent style={looks.lines}>
+              {copy.showcaseUpdates.map(showUpdate)}
+              <Arrival isDelivered={isDelivered} />
+            </MessageScrollerContent>
+          </MessageScrollerViewport>
+
+          <MessageScrollerButton style={looks.jump} />
+        </MessageScroller>
+      </MessageScrollerProvider>
+
+      <Button label={buttonLabel} variant="secondary" onPress={handleToggle} />
+    </ShowcaseSheet>
+  )
+}
+
+function showUpdate(update: string) {
+  return (
+    <MessageScrollerItem key={update}>
+      <Bubble entrance="none" variant="secondary">
+        <BubbleContent>{update}</BubbleContent>
+      </Bubble>
+    </MessageScrollerItem>
+  )
+}
+
+function Arrival({ isDelivered }: { isDelivered: boolean }) {
+  if (isDelivered == false) {
+    return null
+  }
+
+  return (
+    <MessageScrollerItem>
+      <Bubble entrance="fade">
+        <BubbleContent>{copy.showcaseArrival}</BubbleContent>
+      </Bubble>
+    </MessageScrollerItem>
+  )
+}
+
+const looks = StyleSheet.create({
+  frame: {
+    height: 260,
+  },
+  lines: {
+    gap: 8,
+  },
+  // Bubbles stop short of the end edge, so the button there covers no words.
+  jump: {
+    alignSelf: 'flex-end',
+  },
+})

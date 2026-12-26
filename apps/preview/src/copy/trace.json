@@ -1,6 +1,6 @@
 {
   "title": "Trace",
-  "description": "A column of steps. One line can stay put, and another can fold a note under a chevron.",
+  "description": "A list of the steps a task has taken, each with an optional note that opens. Use it to show what an assistant did.",
   "runningTitle": "Reading the page",
   "stepMark": "•",
   "foldedTitle": "Checked the link",
@@ -13,17 +13,17 @@
   "stepsApi": "status=\"running\"\nTraceCollapsible",
   "installCommand": "npx base-native add trace",
   "manualImport": "import { Trace } from 'base-native/trace'",
-  "codeSample": "import { Trace } from 'base-native/trace'\n\nexport function TraceSample() {\n  return <Trace>Label</Trace>\n}",
+  "codeSample": "import { Trace, TraceLine } from 'base-native/trace'\n\nexport function TraceSample() {\n  return (\n    <Trace>\n      <TraceLine status=\"running\">Reading the quote</TraceLine>\n    </Trace>\n  )\n}",
   "api": [
     {
       "name": "Trace children",
       "kind": "ReactNode",
-      "notes": "What the control draws."
+      "notes": "The steps, stacked from top to bottom."
     },
     {
       "name": "Trace style",
       "kind": "StyleProp<ViewStyle>",
-      "notes": "Extra layout on the root."
+      "notes": "Optional. Extra layout for the column of steps."
     },
     {
       "name": "Trace entrance",
@@ -33,97 +33,108 @@
     {
       "name": "TraceLine children",
       "kind": "ReactNode",
-      "notes": "What the control draws."
+      "notes": "The mark and the title of one step. Plain text is drawn as a title."
     },
     {
       "name": "TraceLine status",
       "kind": "running | error | pending",
-      "notes": "Optional."
+      "notes": "Optional. error turns the step red. running and pending use the quiet color."
     },
     {
       "name": "TraceLine style",
       "kind": "StyleProp<ViewStyle>",
-      "notes": "Extra layout on the root."
+      "notes": "Optional. Extra layout for the row."
     },
     {
       "name": "TraceIcon children",
       "kind": "ReactNode",
-      "notes": "What the control draws."
+      "notes": "A short text mark or an icon. Hidden from screen readers."
     },
     {
       "name": "TraceIcon style",
       "kind": "StyleProp<ViewStyle>",
-      "notes": "Extra layout on the root."
+      "notes": "Optional. Extra layout for the mark."
     },
     {
       "name": "TraceTitle children",
       "kind": "ReactNode",
-      "notes": "What the control draws."
+      "notes": "The name of the step, cut off after one line."
     },
     {
       "name": "TraceTitle style",
       "kind": "StyleProp<TextStyle>",
-      "notes": "Extra layout on the root."
+      "notes": "Optional. Extra layout for the title text."
     },
     {
       "name": "TraceDescription children",
       "kind": "ReactNode",
-      "notes": "What the control draws."
+      "notes": "A longer note in quiet text."
     },
     {
       "name": "TraceDescription style",
       "kind": "StyleProp<TextStyle>",
-      "notes": "Extra layout on the root."
+      "notes": "Optional. Extra layout for the note text."
     },
     {
       "name": "TraceCollapsible children",
       "kind": "ReactNode",
-      "notes": "What the control draws."
+      "notes": "The trigger and the content."
     },
     {
       "name": "TraceCollapsible defaultOpen",
       "kind": "boolean",
-      "notes": "Default false."
+      "notes": "Default false. Open on first show."
     },
     {
       "name": "TraceCollapsible disabled",
       "kind": "boolean",
-      "notes": "Default false."
+      "notes": "Default false. A press does nothing."
     },
     {
       "name": "TraceCollapsible style",
       "kind": "StyleProp<ViewStyle>",
-      "notes": "Extra layout on the root."
+      "notes": "Optional. Extra layout for the folding step."
     },
     {
       "name": "TraceCollapsible open",
       "kind": "boolean",
-      "notes": "Required."
+      "notes": "Optional. Controls the open state. Pass onOpenChange with it."
     },
     {
       "name": "TraceCollapsible onOpenChange",
       "kind": "(open: boolean) => void",
-      "notes": "Called when it is used."
+      "notes": "Called with the new state after a press. Required when open is set."
     },
     {
       "name": "TraceCollapsibleTrigger children",
       "kind": "ReactNode",
-      "notes": "What the control draws."
+      "notes": "The line that is pressed. A chevron is added after it."
     },
     {
       "name": "TraceCollapsibleTrigger style",
       "kind": "StyleProp<ViewStyle>",
-      "notes": "Extra layout on the root."
+      "notes": "Optional. Extra layout for the pressed row."
     },
     {
       "name": "TraceCollapsibleContent children",
       "kind": "ReactNode",
-      "notes": "What the control draws."
+      "notes": "Shown only while open, indented under the title."
     },
     {
       "name": "TraceCollapsibleContent style",
       "kind": "StyleProp<ViewStyle>",
-      "notes": "Extra layout on the root."
+      "notes": "Optional. Extra layout for the content."
     }
-  ]
+  ],
+  "showcaseDoneMark": "✓",
+  "showcaseWaitingMark": "•",
+  "showcaseRead": "Read the signed quote",
+  "showcaseReadNote": "Quote 2027-041, total $1,240.",
+  "showcaseMatch": "Matched it to the order",
+  "showcaseMatchNote": "Same 200 menus and 40 table cards.",
+  "showcaseWaiting": "Waiting for you to approve",
+  "showcaseSent": "Sent the invoice",
+  "showcaseSentNote": "Sent to accounts@juniper.cafe.",
+  "showcaseApprove": "Approve invoice",
+  "showcaseUndo": "Recall invoice"
 }

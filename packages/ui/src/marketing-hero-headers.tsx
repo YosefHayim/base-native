@@ -1,10 +1,12 @@
 import type { ReactNode } from 'react'
 import { useState } from 'react'
 import {
+  type LayoutChangeEvent,
   type StyleProp,
   StyleSheet,
   Text,
   type TextStyle,
+  useWindowDimensions,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -107,6 +109,9 @@ export interface HeroHeaderContent {
   cardTitles: readonly string[]
   metricLabels: readonly string[]
   metricValues: readonly string[]
+  sentMessage?: string
+  startOverLabel?: string
+  showsProofDots?: boolean
 }
 
 export interface HeroHeaderSpec {
@@ -126,8 +131,11 @@ interface HeroHeaderPartProps {
   spec: HeroHeaderSpec
 }
 
+// 'page' follows the theme. 'light' and 'dark' stay fixed on art with a fixed colour.
+type HeroInk = 'page' | 'light' | 'dark'
+
 interface HeroCopyProps extends HeroHeaderPartProps {
-  isOnDark: boolean
+  ink: HeroInk
   onPrimaryPress: () => void
   onSecondaryPress: () => void
 }
@@ -138,7 +146,8 @@ interface HeroFormPanelProps extends HeroHeaderPartProps {
 
 interface HeroProofProps {
   label: string
-  tone: HeroHeaderTone
+  ink: HeroInk
+  showsDots: boolean
 }
 
 export interface MarketingHeroHeaderProps {
@@ -151,14 +160,23 @@ export interface MarketingHeroHeaderProps {
   style?: StyleProp<ViewStyle>
 }
 
-function HeroProof({ label, tone }: HeroProofProps) {
-  const labelLook = pickProofLabelLook(tone)
+function HeroProof({ label, ink, showsDots }: HeroProofProps) {
+  const labelLook = [looks.proofLabel, pickCopyInkLook(ink)]
+  let dots = null
+
+  if (showsDots) {
+    dots = (
+      <>
+        <View style={looks.proofDot} />
+        <View style={looks.proofDotAlt} />
+        <View style={[looks.proofDot, looks.proofDotOverlap]} />
+      </>
+    )
+  }
 
   return (
     <View style={looks.proof}>
-      <View style={looks.proofDot} />
-      <View style={looks.proofDotAlt} />
-      <View style={looks.proofDot} />
+      {dots}
       <Text style={labelLook}>{label}</Text>
     </View>
   )
@@ -166,23 +184,35 @@ function HeroProof({ label, tone }: HeroProofProps) {
 
 function HeroCopy({
   content,
-  isOnDark,
+  ink,
   onPrimaryPress,
   onSecondaryPress,
   spec,
 }: HeroCopyProps) {
-  const titleLook = pickTitleLook(spec.isCentered, isOnDark)
-  const bodyLook = pickBodyLook(spec.isCentered, isOnDark)
-  const eyebrowLook = pickEyebrowLook(spec.isCentered, isOnDark)
+  const inkLook = pickCopyInkLook(ink)
+  const titleLook = [
+    looks.title,
+    spec.isCentered && looks.titleCentered,
+    inkLook,
+  ]
+  const bodyLook = [looks.body, spec.isCentered && looks.bodyCentered, inkLook]
+  const eyebrowLook = pickEyebrowLook(spec.isCentered, ink)
   const actionsLook = pickActionsLook(spec.isCentered)
+  const viewport = useWindowDimensions()
+
+  let titleSizeLook = looks.titleWide
+
+  if (viewport.width < PHONE_WIDTH_LIMIT) {
+    titleSizeLook = looks.titleNarrow
+  }
 
   return (
-    <View style={pickCopyLook(spec.isCentered)}>
+    <View style={[pickCopyLook(spec.isCentered), pickPlaceLook(spec.place)]}>
       <View style={eyebrowLook}>
-        <Text style={pickEyebrowLabelLook(isOnDark)}>{content.eyebrow}</Text>
+        <Text style={[looks.eyebrow, inkLook]}>{content.eyebrow}</Text>
       </View>
 
-      <Text style={titleLook}>{content.title}</Text>
+      <Text style={[titleLook, titleSizeLook]}>{content.title}</Text>
       <Text style={bodyLook}>{content.body}</Text>
 
       <View style={actionsLook}>
@@ -202,7 +232,11 @@ function HeroCopy({
       </View>
 
       {spec.showProof ? (
-        <HeroProof label={content.proofLabel} tone={spec.tone} />
+        <HeroProof
+          label={content.proofLabel}
+          ink={ink}
+          showsDots={content.showsProofDots ?? true}
+        />
       ) : null}
     </View>
   )
@@ -230,9 +264,11 @@ function HeroImagePanel({ content, spec }: HeroHeaderPartProps) {
         </View>
       ) : null}
 
-      <View style={looks.imageCaption}>
-        <Text style={inkLook}>{content.artCaption}</Text>
-      </View>
+      {hasOverlay ? null : (
+        <View style={[looks.imageCaption, isSplit && looks.imageCaptionInRow]}>
+          <Text style={inkLook}>{content.artCaption}</Text>
+        </View>
+      )}
     </View>
   )
 }
@@ -240,10 +276,48 @@ function HeroImagePanel({ content, spec }: HeroHeaderPartProps) {
 function HeroFormPanel({ content, onSubmitEmail, spec }: HeroFormPanelProps) {
   const [email, setEmail] = useState('')
   const [isSent, setIsSent] = useState(false)
+  const [isEmailMissing, setIsEmailMissing] = useState(false)
+  const [formHeight, setFormHeight] = useState(0)
+
+  function rememberFormHeight(event: LayoutChangeEvent) {
+    setFormHeight(event.nativeEvent.layout.height)
+  }
+
+  function startOver() {
+    setEmail('')
+    setIsSent(false)
+  }
+
+  function handleType(typedEmail: string) {
+    setEmail(typedEmail)
+    setIsEmailMissing(false)
+  }
 
   function handleSubmit() {
+    if (canSubmitHeroEmail(email) == false) {
+      setIsEmailMissing(true)
+      return
+    }
+
     setIsSent(true)
     onSubmitEmail(email)
+  }
+
+  const sentHeight = { minHeight: formHeight }
+  const sentMessage = content.sentMessage ?? content.proofLabel
+
+  let startOverButton = null
+
+  if (content.startOverLabel != null) {
+    startOverButton = (
+      <Button
+        entrance="none"
+        label={content.startOverLabel}
+        onPress={startOver}
+        size="small"
+        variant="outline"
+      />
+    )
   }
 
   return (
@@ -254,14 +328,18 @@ function HeroFormPanel({ content, onSubmitEmail, spec }: HeroFormPanelProps) {
       </View>
 
       {isSent ? (
-        <Text style={looks.formSent}>{content.proofLabel}</Text>
+        <View style={[looks.formDone, sentHeight]}>
+          <Text style={looks.formSent}>{sentMessage}</Text>
+          {startOverButton}
+        </View>
       ) : (
-        <View style={looks.formFields}>
+        <View onLayout={rememberFormHeight} style={looks.formFields}>
           <TextField
             entrance="none"
             fieldKind="email"
+            isInvalid={isEmailMissing}
             label={content.fieldLabel}
-            onType={setEmail}
+            onType={handleType}
             placeholder={content.fieldPlaceholder}
             typedText={email}
           />
@@ -280,17 +358,18 @@ function HeroFormPanel({ content, onSubmitEmail, spec }: HeroFormPanelProps) {
 function HeroAnglesPanel({ content, spec }: HeroHeaderPartProps) {
   const toneLook = pickTonePlateLook(spec.tone)
   const inkLook = pickInkLook(spec.tone)
-  const softLook = pickSoftInkLook(spec.tone)
+  // White text would fade into a pale shape on violet, so those shapes darken it.
+  const shadeLook = spec.tone == 'violet' && looks.angleShaded
 
   return (
     <View style={[looks.angleField, toneLook]}>
-      <View style={pickAngleOneLook(spec.index)} />
-      <View style={pickAngleTwoLook(spec.index)} />
-      <View style={looks.angleThree} />
+      <View style={[pickAngleOneLook(spec.index), shadeLook]} />
+      <View style={[pickAngleTwoLook(spec.index), shadeLook]} />
+      <View style={[looks.angleThree, shadeLook]} />
 
       <View style={looks.angleCopy}>
         <Text style={inkLook}>{content.artTitle}</Text>
-        <Text style={softLook}>{content.artCaption}</Text>
+        <Text style={inkLook}>{content.artCaption}</Text>
       </View>
     </View>
   )
@@ -406,7 +485,7 @@ function HeroScreenPanel({ content, spec }: HeroHeaderPartProps) {
   const hasChip = spec.index % 2 == 0
 
   return (
-    <View style={looks.screenShell}>
+    <View style={[looks.screenShell, pickPlaceLook(spec.place)]}>
       <View style={looks.screenBar}>
         <View style={looks.screenDot} />
         <View style={looks.screenDotAlt} />
@@ -457,7 +536,7 @@ function showPhoneContent(kind: HeroPhoneKind, content: HeroHeaderContent) {
           </Text>
         </View>
         <View style={looks.phoneTileAlt}>
-          <Text style={looks.phoneTileValue}>
+          <Text style={[looks.phoneTileValue, looks.inkFixedDark]}>
             {readAt(content.metricValues, 1)}
           </Text>
           <Text style={looks.phoneTileLabelAlt}>
@@ -514,11 +593,17 @@ function HeroCardsPanel({ content, spec }: HeroHeaderPartProps) {
 
   function showCard(index: number) {
     const cardLook = pickCardLook(spec.index, index)
+    // The lead card keeps its pale colour in both themes, so its ink is fixed.
+    const isLeadCard =
+      Array.isArray(cardLook) && cardLook.includes(looks.cardLead)
+    const leadInkLook = isLeadCard && looks.inkFixedDark
 
     return (
       <View key={index} style={cardLook}>
-        <Text style={looks.cardTitle}>{readAt(content.cardTitles, index)}</Text>
-        <Text style={looks.cardValue}>
+        <Text style={[looks.cardTitle, leadInkLook]}>
+          {readAt(content.cardTitles, index)}
+        </Text>
+        <Text style={[looks.cardValue, leadInkLook]}>
           {readAt(content.metricValues, index)}
         </Text>
         <View style={looks.cardBars}>
@@ -530,7 +615,11 @@ function HeroCardsPanel({ content, spec }: HeroHeaderPartProps) {
     )
   }
 
-  return <View style={panelLook}>{shownIndices.map(showCard)}</View>
+  return (
+    <View style={[panelLook, pickPlaceLook(spec.place)]}>
+      {shownIndices.map(showCard)}
+    </View>
+  )
 }
 
 function HeroMotif({ content, spec }: HeroHeaderPartProps) {
@@ -554,7 +643,9 @@ function HeroShapesPanel({ content, spec }: HeroHeaderPartProps) {
       <View style={pickShapeLook(spec.motif, 0)} />
       <View style={pickShapeLook(spec.motif, 1)} />
       <View style={pickShapeLook(spec.motif, 2)} />
-      <Text style={looks.shapeCaption}>{content.artCaption}</Text>
+      <Text style={[looks.shapeCaption, spec.index == 3 && looks.inkFixedDark]}>
+        {content.artCaption}
+      </Text>
     </View>
   )
 }
@@ -608,11 +699,11 @@ export function MarketingHeroHeader({
     onSubmitEmail?.(email)
   }
 
-  const isOnDark = spec.family == 'colorCard' && isDarkTone(spec.tone)
+  const ink = readCopyInk(spec)
   const copy = (
     <HeroCopy
       content={content}
-      isOnDark={isOnDark}
+      ink={ink}
       onPrimaryPress={handlePrimaryPress}
       onSecondaryPress={handleSecondaryPress}
       spec={spec}
@@ -628,11 +719,13 @@ export function MarketingHeroHeader({
 
   function showComposedBody() {
     switch (spec.family) {
-      case 'splitImage':
       case 'splitForm':
+        return showRowBody(copy, art, looks.rowTopAligned)
+
+      case 'splitImage':
       case 'iphoneMockup':
       case 'geometricShapes':
-        return showRowBody(spec, copy, art)
+        return showRowBody(copy, art)
 
       case 'screenMockup':
       case 'cardMockup':
@@ -645,13 +738,15 @@ export function MarketingHeroHeader({
           )
         }
 
-        return showRowBody(spec, copy, art)
+        return showRowBody(copy, art)
 
       case 'abstractAngles': {
-        const wrapLook =
-          spec.index == 2 || spec.index == 4
-            ? [looks.angleWrap, looks.angleWrapAlt]
-            : looks.angleWrap
+        const hasArtWords = content.artTitle != '' || content.artCaption != ''
+        const wrapLook = [
+          looks.angleWrap,
+          (spec.index == 2 || spec.index == 4) && looks.angleWrapAlt,
+          hasArtWords && looks.angleWrapWithArtWords,
+        ]
 
         return (
           <View style={wrapLook}>
@@ -666,7 +761,14 @@ export function MarketingHeroHeader({
 
         return (
           <View style={[cardLook, pickTonePlateLook(spec.tone)]}>
-            <View style={looks.colorInner}>{copy}</View>
+            <View
+              style={[
+                looks.colorInner,
+                spec.index != 2 && looks.colorInnerStacked,
+              ]}
+            >
+              {copy}
+            </View>
             {art}
           </View>
         )
@@ -695,11 +797,11 @@ const HERO_MINT = '#a6f4c5'
 const HERO_SAND = '#f9f0ff'
 const HERO_PINK = '#feb2ce'
 const HERO_WHITE = '#ffffff'
-const HERO_SOFT_WHITE = 'rgba(255, 255, 255, 0.72)'
 const HERO_WASH = 'rgba(255, 255, 255, 0.24)'
 const HERO_SHADE = 'rgba(16, 24, 40, 0.20)'
 const HERO_SOFT_INK = '#475467'
 const LINE_WIDTH = 1
+const PHONE_WIDTH_LIMIT = 700
 
 const looks = StyleSheet.create({
   root: {
@@ -714,9 +816,6 @@ const looks = StyleSheet.create({
     alignItems: 'center',
     gap: theme.dialogPadding,
   },
-  rowReverse: {
-    flexDirection: 'row-reverse',
-  },
   column: {
     width: '100%',
     flexDirection: 'column',
@@ -730,6 +829,11 @@ const looks = StyleSheet.create({
   copyCentered: {
     alignItems: 'center',
   },
+  // In a column the widths above would become fixed heights and leave a gap.
+  stackedPart: {
+    flexGrow: 0,
+    flexBasis: 'auto',
+  },
   title: {
     color: theme.foreground,
     fontSize: theme.pageTitleSize,
@@ -739,9 +843,6 @@ const looks = StyleSheet.create({
   titleCentered: {
     textAlign: 'center',
   },
-  titleOnDark: {
-    color: HERO_WHITE,
-  },
   body: {
     color: theme.mutedForeground,
     fontSize: theme.bodySize,
@@ -749,9 +850,6 @@ const looks = StyleSheet.create({
   },
   bodyCentered: {
     textAlign: 'center',
-  },
-  bodyOnDark: {
-    color: HERO_SOFT_WHITE,
   },
   eyebrowPlate: {
     alignSelf: 'flex-start',
@@ -764,15 +862,15 @@ const looks = StyleSheet.create({
     alignSelf: 'center',
   },
   eyebrowPlateOnDark: {
+    backgroundColor: HERO_SHADE,
+  },
+  eyebrowPlateOnLight: {
     backgroundColor: HERO_WASH,
   },
   eyebrow: {
     color: theme.secondaryForeground,
     fontSize: theme.labelSize,
     fontWeight: '600',
-  },
-  eyebrowOnDark: {
-    color: HERO_WHITE,
   },
   actions: {
     flexDirection: 'row',
@@ -806,12 +904,12 @@ const looks = StyleSheet.create({
     borderColor: HERO_WHITE,
     marginLeft: -theme.actionGap,
   },
+  proofDotOverlap: {
+    marginLeft: -theme.actionGap,
+  },
   proofLabel: {
     color: theme.mutedForeground,
     fontSize: theme.labelSize,
-  },
-  proofLabelOnDark: {
-    color: HERO_SOFT_WHITE,
   },
   artPanel: {
     flexGrow: 1,
@@ -843,11 +941,11 @@ const looks = StyleSheet.create({
   inkOnDark: {
     color: HERO_WHITE,
   },
-  inkSoft: {
-    color: HERO_SOFT_INK,
+  inkFixedDark: {
+    color: HERO_INK,
   },
-  inkSoftOnDark: {
-    color: HERO_SOFT_WHITE,
+  angleShaded: {
+    backgroundColor: HERO_SHADE,
   },
   imageTall: {
     minHeight: 320,
@@ -912,7 +1010,7 @@ const looks = StyleSheet.create({
     gap: theme.captionGap,
     padding: theme.buttonPaddingSmall,
     borderRadius: theme.radiusMedium,
-    backgroundColor: HERO_WASH,
+    backgroundColor: HERO_INK,
   },
   imageQuoteLabel: {
     color: HERO_WHITE,
@@ -931,9 +1029,14 @@ const looks = StyleSheet.create({
     borderRadius: theme.radiusMedium,
     backgroundColor: HERO_SHADE,
   },
+  // The split panel is a row, so its caption is held at the bottom, clear of the sun.
+  imageCaptionInRow: {
+    alignSelf: 'flex-end',
+  },
   formPanel: {
     flexGrow: 1,
-    flexBasis: 280,
+    flexShrink: 1,
+    flexBasis: 240,
     gap: theme.actionGap,
     padding: theme.dialogPadding,
     borderRadius: theme.radiusLarge,
@@ -962,6 +1065,21 @@ const looks = StyleSheet.create({
     gap: theme.actionGap,
     marginTop: theme.actionGap,
   },
+  rowTopAligned: {
+    alignItems: 'flex-start',
+  },
+  titleWide: {
+    fontSize: 36,
+    lineHeight: 44,
+  },
+  titleNarrow: {
+    fontSize: 30,
+    lineHeight: 38,
+  },
+  formDone: {
+    alignItems: 'flex-start',
+    gap: theme.actionGap,
+  },
   formSent: {
     color: theme.foreground,
     fontSize: theme.labelSize,
@@ -977,13 +1095,21 @@ const looks = StyleSheet.create({
     overflow: 'hidden',
     justifyContent: 'center',
   },
+  // Room under the copy for the art's two lines, so they never meet the buttons.
+  angleWrapWithArtWords: {
+    paddingBottom: theme.dialogPadding * 2 + theme.controlHeight,
+  },
   angleWrapAlt: {
     alignItems: 'flex-end',
   },
+  // A row, so the copy's basis stays a width and the slot grows with the text.
   angleCopySlot: {
+    flexDirection: 'row',
     position: 'relative',
     zIndex: 1,
     width: '72%',
+    minWidth: 260,
+    maxWidth: '100%',
   },
   angleField: {
     position: 'absolute',
@@ -1477,6 +1603,12 @@ const looks = StyleSheet.create({
     flexBasis: 260,
     gap: theme.actionGap,
   },
+  // In a stacked card the basis above would become a fixed height.
+  colorInnerStacked: {
+    flexDirection: 'row',
+    flexBasis: 'auto',
+    alignSelf: 'stretch',
+  },
   colorMotif: {
     flexGrow: 0,
     alignSelf: 'flex-end',
@@ -1503,13 +1635,17 @@ const looks = StyleSheet.create({
     borderRadius: theme.actionGap,
     backgroundColor: HERO_WASH,
   },
+  // A row, so the copy's basis stays a width and never becomes a fixed height.
   simplePanel: {
     width: '100%',
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    rowGap: theme.dialogGap,
     paddingHorizontal: theme.buttonPaddingLarge,
     paddingVertical: theme.dialogGap,
   },
   simplePanelCentered: {
-    alignItems: 'center',
+    justifyContent: 'center',
   },
   simpleDivider: {
     width: 96,
@@ -1554,27 +1690,19 @@ const looks = StyleSheet.create({
   },
 })
 
+export function canSubmitHeroEmail(email: string) {
+  return email.trim() != ''
+}
+
 export function readHeroHeaderSpec(
   variant: MarketingHeroHeaderVariant,
 ): HeroHeaderSpec {
   return HERO_HEADER_SPECS[variant]
 }
 
-function showRowBody(spec: HeroHeaderSpec, copy: ReactNode, art: ReactNode) {
-  const rowLook =
-    spec.side == 'right' ? [looks.row, looks.rowReverse] : looks.row
-
-  if (spec.side == 'right') {
-    return (
-      <View style={rowLook}>
-        {art}
-        {copy}
-      </View>
-    )
-  }
-
+function showRowBody(copy: ReactNode, art: ReactNode, alignLook?: ViewStyle) {
   return (
-    <View style={rowLook}>
+    <View style={[looks.row, alignLook]}>
       {copy}
       {art}
     </View>
@@ -1617,79 +1745,56 @@ function pickTonePlateLook(tone: HeroHeaderTone): ViewStyle {
 }
 
 function pickInkLook(tone: HeroHeaderTone): TextStyle {
+  if (tone == 'neutral') {
+    return looks.inkNeutral
+  }
+
   if (isDarkTone(tone)) {
     return looks.inkOnDark
   }
 
-  return looks.inkNeutral
+  return looks.inkFixedDark
 }
 
-function pickSoftInkLook(tone: HeroHeaderTone): TextStyle {
-  if (isDarkTone(tone)) {
-    return looks.inkSoftOnDark
+function readCopyInk(spec: HeroHeaderSpec): HeroInk {
+  const isCopyOnArt =
+    spec.family == 'colorCard' || spec.family == 'abstractAngles'
+
+  if (isCopyOnArt == false || spec.tone == 'neutral') {
+    return 'page'
   }
 
-  return looks.inkSoft
+  if (isDarkTone(spec.tone)) {
+    return 'light'
+  }
+
+  return 'dark'
 }
 
-function pickTitleLook(isCentered: boolean, isOnDark: boolean) {
-  if (isCentered && isOnDark) {
-    return [looks.title, looks.titleCentered, looks.titleOnDark]
+function pickCopyInkLook(ink: HeroInk): TextStyle | null {
+  switch (ink) {
+    case 'page':
+      return null
+    case 'light':
+      return looks.inkOnDark
+    case 'dark':
+      return looks.inkFixedDark
   }
-
-  if (isCentered) {
-    return [looks.title, looks.titleCentered]
-  }
-
-  if (isOnDark) {
-    return [looks.title, looks.titleOnDark]
-  }
-
-  return looks.title
 }
 
-function pickBodyLook(isCentered: boolean, isOnDark: boolean) {
-  if (isCentered && isOnDark) {
-    return [looks.body, looks.bodyCentered, looks.bodyOnDark]
+function pickEyebrowLook(isCentered: boolean, ink: HeroInk) {
+  const centerLook = isCentered && looks.eyebrowPlateCentered
+  const plateLook = [looks.eyebrowPlate, centerLook]
+
+  if (ink == 'light') {
+    return [...plateLook, looks.eyebrowPlateOnDark]
   }
 
-  if (isCentered) {
-    return [looks.body, looks.bodyCentered]
+  if (ink == 'dark') {
+    return [...plateLook, looks.eyebrowPlateOnLight]
   }
 
-  if (isOnDark) {
-    return [looks.body, looks.bodyOnDark]
-  }
-
-  return looks.body
-}
-
-function pickEyebrowLook(isCentered: boolean, isOnDark: boolean) {
-  if (isCentered && isOnDark) {
-    return [
-      looks.eyebrowPlate,
-      looks.eyebrowPlateCentered,
-      looks.eyebrowPlateOnDark,
-    ]
-  }
-
-  if (isCentered) {
-    return [looks.eyebrowPlate, looks.eyebrowPlateCentered]
-  }
-
-  if (isOnDark) {
-    return [looks.eyebrowPlate, looks.eyebrowPlateOnDark]
-  }
-
-  return looks.eyebrowPlate
-}
-
-function pickEyebrowLabelLook(isOnDark: boolean): TextStyle {
-  if (isOnDark) {
-    return looks.eyebrowOnDark
-  }
-
-  return looks.eyebrow
+  return plateLook
 }
 
 function pickActionsLook(isCentered: boolean) {
@@ -1700,20 +1805,20 @@ function pickActionsLook(isCentered: boolean) {
   return looks.actions
 }
 
+function pickPlaceLook(place: HeroHeaderPlace) {
+  if (place == 'below') {
+    return looks.stackedPart
+  }
+
+  return null
+}
+
 function pickCopyLook(isCentered: boolean) {
   if (isCentered) {
     return [looks.copy, looks.copyCentered]
   }
 
   return looks.copy
-}
-
-function pickProofLabelLook(tone: HeroHeaderTone): TextStyle {
-  if (isDarkTone(tone)) {
-    return looks.proofLabelOnDark
-  }
-
-  return looks.proofLabel
 }
 
 function pickImagePanelLook(index: number): ViewStyle | ViewStyle[] {

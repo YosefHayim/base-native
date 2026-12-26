@@ -12,7 +12,9 @@ import {
   type SelectTriggerSize,
   SelectValue,
 } from 'base-native/select'
+import { theme } from 'base-native/theme'
 import { useState } from 'react'
+import { StyleSheet, Text } from 'react-native'
 import copy from '@/copy/select.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
@@ -48,6 +50,7 @@ interface SelectCase {
   api: string
   fruits: readonly string[]
   name: string
+  openLine: string
   position: SelectPosition
 }
 
@@ -56,18 +59,21 @@ const SELECT_CASES: readonly SelectCase[] = [
     api: copy.itemAlignedApi,
     fruits: FRUITS,
     name: copy.itemAligned,
+    openLine: copy.itemAlignedLine,
     position: ALIGNED_POSITION,
   },
   {
     api: copy.popperApi,
     fruits: FRUITS,
     name: copy.popper,
+    openLine: copy.popperLine,
     position: 'popper',
   },
   {
     api: copy.longListApi,
     fruits: LONG_FRUITS,
     name: copy.longList,
+    openLine: copy.longListLine,
     position: ALIGNED_POSITION,
   },
 ]
@@ -146,6 +152,8 @@ function showSelectCase(selectCase: SelectCase) {
         fruits={selectCase.fruits}
         position={selectCase.position}
       />
+
+      <Text style={looks.openLine}>{selectCase.openLine}</Text>
     </SampleCase>
   )
 }
@@ -159,3 +167,12 @@ export function SelectSamples() {
     </SampleBoard>
   )
 }
+
+const looks = StyleSheet.create({
+  openLine: {
+    marginTop: theme.actionGap,
+    color: theme.mutedForeground,
+    fontSize: theme.labelSize,
+    textAlign: 'center',
+  },
+})

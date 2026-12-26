@@ -1,4 +1,10 @@
-import { Pressable, StyleSheet, Text, View } from 'react-native'
+import {
+  Pressable,
+  type PressableStateCallbackType,
+  StyleSheet,
+  Text,
+  View,
+} from 'react-native'
 import Svg, { Path } from 'react-native-svg'
 
 import { Entrance, type EntrancePreset } from './entrance'
@@ -21,6 +27,7 @@ interface FileUploadProps {
   prompt: string
   hint: string
   retryLabel: string
+  removeLabel?: string
   files: readonly UploadFile[]
   onPress: () => void
   onRemove: (fileId: string) => void
@@ -35,9 +42,15 @@ interface FileUploadRetryProps {
   onPress: () => void
 }
 
+interface FileUploadProgressProps {
+  status: UploadStatus
+  width: `${number}%`
+}
+
 interface FileUploadRowProps {
   file: UploadFile
   retryLabel: string
+  removeLabel: string
   onRemove: (fileId: string) => void
   onRetry: (fileId: string) => void
 }
@@ -45,7 +58,12 @@ interface FileUploadRowProps {
 function FileUploadRetry({ isFailed, label, onPress }: FileUploadRetryProps) {
   if (isFailed) {
     return (
-      <Pressable accessibilityRole="button" onPress={onPress}>
+      <Pressable
+        accessibilityRole="button"
+        hitSlop={8}
+        onPress={onPress}
+        style={pickQuietPressLook}
+      >
         <Text style={looks.retry}>{label}</Text>
       </Pressable>
     )
@@ -73,6 +91,7 @@ function FileUploadClose() {
 function FileUploadRow({
   file,
   retryLabel,
+  removeLabel,
   onRemove,
   onRetry,
 }: FileUploadRowProps) {
@@ -87,28 +106,54 @@ function FileUploadRow({
   const isFailed = file.status == 'failed'
   const progressWidth = readProgressWidth(file.progress)
   const byteLabel = readByteLabel(file.byteCount)
+  const statusLook = pickStatusLook(isFailed)
 
   return (
     <View style={looks.row}>
       <FileIcon kind={file.kind} size="s" />
 
       <View style={looks.details}>
-        <Text style={looks.name}>{file.name}</Text>
-        <Text style={looks.meta}>{byteLabel}</Text>
-        <Text style={looks.meta}>{file.statusLabel}</Text>
-        <FileUploadRetry
-          isFailed={isFailed}
-          label={retryLabel}
-          onPress={handleRetryPress}
-        />
-        <View style={looks.track}>
-          <View style={[looks.fill, { width: progressWidth }]} />
+        <Text numberOfLines={1} style={looks.name}>
+          {file.name}
+        </Text>
+
+        <View style={looks.facts}>
+          <Text style={looks.meta}>{byteLabel}</Text>
+          <Text style={looks.meta}>·</Text>
+          <Text style={statusLook}>{file.statusLabel}</Text>
+          <FileUploadRetry
+            isFailed={isFailed}
+            label={retryLabel}
+            onPress={handleRetryPress}
+          />
         </View>
+
+        <FileUploadProgress status={file.status} width={progressWidth} />
       </View>
 
-      <Pressable accessibilityRole="button" onPress={handleRemovePress}>
+      <Pressable
+        accessibilityLabel={`${removeLabel} ${file.name}`}
+        accessibilityRole="button"
+        hitSlop={8}
+        onPress={handleRemovePress}
+        style={pickCloseLook}
+      >
         <FileUploadClose />
       </Pressable>
+    </View>
+  )
+}
+
+function FileUploadProgress({ status, width }: FileUploadProgressProps) {
+  if (status == 'complete') {
+    return null
+  }
+
+  const fillLook = pickFillLook(status)
+
+  return (
+    <View style={looks.track}>
+      <View style={[fillLook, { width }]} />
     </View>
   )
 }
@@ -121,6 +166,7 @@ export function FileUpload({
   prompt,
   hint,
   retryLabel,
+  removeLabel = 'Remove',
   files,
   onPress,
   onRemove,
@@ -129,7 +175,7 @@ export function FileUpload({
   entrance = 'rise',
 }: FileUploadProps) {
   function showFile(file: UploadFile) {
-    return { file, retryLabel, onRemove, onRetry }
+    return { file, retryLabel, removeLabel, onRemove, onRetry }
   }
 
   function handleZonePress() {
@@ -143,7 +189,9 @@ export function FileUpload({
   }
 
   const listedFiles = files.map(showFile)
-  const zoneLook = pickZoneLook(isDisabled)
+  function pickPressedZoneLook({ pressed }: PressableStateCallbackType) {
+    return pickZoneLook(isDisabled, pressed)
+  }
 
   return (
     <Entrance preset={entrance} style={looks.stack}>
@@ -154,7 +202,7 @@ export function FileUpload({
           accessibilityState={{ disabled: isDisabled }}
           disabled={isDisabled}
           onPress={handleZonePress}
-          style={zoneLook}
+          style={pickPressedZoneLook}
         >
           <Text style={looks.prompt}>{prompt}</Text>
           <Text style={looks.hint}>{hint}</Text>
@@ -184,6 +232,9 @@ const looks = StyleSheet.create({
   zoneClosed: {
     opacity: theme.disabledOpacity,
   },
+  zonePressed: {
+    backgroundColor: theme.accent,
+  },
   prompt: {
     color: theme.foreground,
     fontSize: theme.labelSize,
@@ -204,7 +255,28 @@ const looks = StyleSheet.create({
   },
   details: {
     flex: 1,
+    minWidth: 0,
     gap: theme.captionGap,
+  },
+  facts: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    alignItems: 'center',
+    columnGap: 6,
+  },
+  close: {
+    width: 24,
+    height: 24,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: theme.radiusMedium,
+  },
+  quietPressed: {
+    opacity: 0.6,
+  },
+  failedStatus: {
+    color: theme.destructive,
+    fontSize: theme.labelSize,
   },
   name: {
     color: theme.foreground,
@@ -216,8 +288,10 @@ const looks = StyleSheet.create({
     fontSize: theme.labelSize,
   },
   retry: {
-    color: theme.destructive,
+    color: theme.foreground,
     fontSize: theme.labelSize,
+    fontWeight: '600',
+    textDecorationLine: 'underline',
   },
   track: {
     height: theme.captionGap,
@@ -229,7 +303,43 @@ const looks = StyleSheet.create({
     height: theme.captionGap,
     backgroundColor: theme.foreground,
   },
+  failedFill: {
+    height: theme.captionGap,
+    backgroundColor: theme.destructive,
+  },
 })
+
+function pickStatusLook(isFailed: boolean) {
+  if (isFailed) {
+    return looks.failedStatus
+  }
+
+  return looks.meta
+}
+
+function pickFillLook(status: UploadStatus) {
+  if (status == 'failed') {
+    return looks.failedFill
+  }
+
+  return looks.fill
+}
+
+function pickQuietPressLook({ pressed }: PressableStateCallbackType) {
+  if (pressed) {
+    return looks.quietPressed
+  }
+
+  return null
+}
+
+function pickCloseLook({ pressed }: PressableStateCallbackType) {
+  if (pressed) {
+    return [looks.close, looks.quietPressed]
+  }
+
+  return looks.close
+}
 
 export function readByteLabel(byteCount: number): string {
   const byteStep = 1024
@@ -258,11 +368,13 @@ function readProgressWidth(progress: number): `${number}%` {
   return `${progress}%`
 }
 
-function pickZoneLook(isDisabled: boolean) {
-  const isZoneClosed = isDisabled
-
-  if (isZoneClosed) {
+function pickZoneLook(isDisabled: boolean, isPressed: boolean) {
+  if (isDisabled) {
     return [looks.zone, looks.zoneClosed]
+  }
+
+  if (isPressed) {
+    return [looks.zone, looks.zonePressed]
   }
 
   return looks.zone

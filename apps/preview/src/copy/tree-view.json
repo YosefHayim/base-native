@@ -1,5 +1,28 @@
 {
   "title": "Tree view",
+  "showcaseTitle": "Studio files",
+  "showcaseGuides": "Guide lines",
+  "showcaseFolders": [
+    {
+      "label": "Weddings",
+      "mark": null,
+      "children": [
+        {
+          "label": "Ava and Noam",
+          "mark": null,
+          "children": [
+            { "label": "Contract.pdf", "mark": null, "children": [] },
+            { "label": "Shot list.pdf", "mark": null, "children": [] }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Portraits",
+      "mark": null,
+      "children": [{ "label": "Price list.pdf", "mark": null, "children": [] }]
+    }
+  ],
   "description": "A nested list. A branch starts closed. Press it to show what sits under it. A leaf does not open.",
   "workshop": "Workshop",
   "clay": "Clay",
@@ -13,27 +36,27 @@
   "simpleApi": "density=\"simple\"\nshowsConnectors={false}\nshowsMarks={false}",
   "installCommand": "npx base-native add tree-view",
   "manualImport": "import { TreeView } from 'base-native/tree-view'",
-  "codeSample": "import { TreeView } from 'base-native/tree-view'\n\nexport function TreeViewSample() {\n  return (\n    <TreeView\n      branches={[{\n          children: [],\n          label: \"Name\",\n          mark: \"Label\"\n        }]}\n      density=\"simple\"\n      showsConnectors={true}\n      showsMarks={true}\n    />\n  )\n}",
+  "codeSample": "import { TreeView } from 'base-native/tree-view'\n\nexport function TreeViewSample() {\n  return (\n    <TreeView\n      branches={[{\n          children: [],\n          label: \"Name\",\n          mark: \"N\"\n        }]}\n      density=\"simple\"\n      showsConnectors={true}\n      showsMarks={true}\n    />\n  )\n}",
   "api": [
     {
       "name": "branches",
       "kind": "readonly TreeBranch[]",
-      "notes": "Required."
+      "notes": "Rows of the tree, each with its own nested rows. Required."
     },
     {
       "name": "density",
       "kind": "simple | medium",
-      "notes": "Required."
+      "notes": "Row height: simple is shorter than medium. Required."
     },
     {
       "name": "showsConnectors",
       "kind": "boolean",
-      "notes": "Required."
+      "notes": "Draws a line beside nested rows. Required."
     },
     {
       "name": "showsMarks",
       "kind": "boolean",
-      "notes": "Required."
+      "notes": "Shows each row's small letter badge. Required."
     },
     {
       "name": "startsOpen",

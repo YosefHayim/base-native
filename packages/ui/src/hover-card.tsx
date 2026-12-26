@@ -433,6 +433,8 @@ const CARD_WIDTH = 256
 const cardBorderWidth = 1
 const cardLayer = 50
 
+const PANEL_RADIUS = 14
+
 const looks = StyleSheet.create({
   // The shift is from this box. Web needs a positioned parent for that.
   root: {
@@ -447,11 +449,12 @@ const looks = StyleSheet.create({
   },
   card: {
     width: CARD_WIDTH,
-    padding: theme.dialogPadding,
+    padding: theme.dialogGap,
     borderWidth: cardBorderWidth,
     borderColor: theme.border,
-    borderRadius: theme.radiusMedium,
+    borderRadius: PANEL_RADIUS,
     backgroundColor: theme.background,
+    boxShadow: theme.panelShadow,
   },
 })
 

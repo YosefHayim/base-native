@@ -1,5 +1,7 @@
-import { Pressable, StyleSheet, Text } from 'react-native'
+import { useContext } from 'react'
+import { Pressable, StyleSheet, Text, type ViewStyle } from 'react-native'
 
+import { readJoinedLook, sharedButtonJoint } from './button-joint'
 import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 
@@ -39,6 +41,21 @@ export function Button({
 }: ButtonProps) {
   const chosenSize = pickButtonSize(size)
   const chosenLook = pickButtonLook(variant)
+  const joint = useContext(sharedButtonJoint)
+
+  function joinWithGroup(plateLooks: ViewStyle[]) {
+    if (joint == null) {
+      return plateLooks
+    }
+
+    const joinedLook = readJoinedLook(joint)
+    // The group's outline takes one pixel above and one below. The focus ring is
+    // drawn inward so a neighbour cannot hide it, and set here rather than in
+    // `looks` so that a page-wide focus style on the web cannot push it out.
+    const joinedSize = { height: chosenSize.height - 2, outlineOffset: -3 }
+
+    return [...plateLooks, joinedLook, joinedSize]
+  }
 
   function handlePress() {
     const isPressBlocked = isDisabled
@@ -60,22 +77,27 @@ export function Button({
     const isPressBlocked = isDisabled
 
     if (isPressBlocked) {
-      return [looks.plate, chosenSize, chosenLook.plate, looks.disabled]
+      return joinWithGroup([
+        looks.plate,
+        chosenSize,
+        chosenLook.plate,
+        looks.disabled,
+      ])
     }
 
     const isPressed = pressed
 
     if (isPressed) {
-      return [
+      return joinWithGroup([
         looks.plate,
         chosenSize,
         chosenLook.plate,
         chosenLook.pressed,
         looks.pressed,
-      ]
+      ])
     }
 
-    return [looks.plate, chosenSize, chosenLook.plate]
+    return joinWithGroup([looks.plate, chosenSize, chosenLook.plate])
   }
 
   function pickLabelLook({ pressed }: ButtonFaceProps) {
@@ -118,6 +140,10 @@ export function Button({
       </Pressable>
     </Entrance>
   )
+}
+
+export function readButtonHeight(size: ButtonSize = 'medium') {
+  return pickButtonSize(size).height
 }
 
 const ICON_PADDING = 0

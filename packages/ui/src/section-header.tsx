@@ -204,6 +204,8 @@ export function SectionHeader({
 }
 
 const copyFlex = 1
+// With less room than this, the actions wrap below instead of squeezing text.
+const copyComfortWidth = 240
 const headerRuleWidth = 1
 const searchFieldWidth = 220
 
@@ -229,6 +231,7 @@ const looks = StyleSheet.create({
   copyBlock: {
     flexGrow: copyFlex,
     flexShrink: copyFlex,
+    flexBasis: copyComfortWidth,
     gap: theme.captionGap,
   },
   titleRow: {

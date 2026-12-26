@@ -48,7 +48,7 @@ interface EmptyContentProps {
 export function Empty({ children, style, entrance = 'rise' }: EmptyProps) {
   return (
     <Entrance preset={entrance} style={[looks.empty, style]}>
-      <View style={[looks.empty, style]}>{children}</View>
+      {children}
     </Entrance>
   )
 }

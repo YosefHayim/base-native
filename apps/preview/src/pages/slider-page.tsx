@@ -1,6 +1,7 @@
 import copy from '@/copy/slider.json'
 import { ComponentPage } from '@/docs/component-page'
 import { SliderPreview } from '@/pages/slider-preview'
+import { SliderShowcase } from '@/pages/slider-showcase'
 
 export function SliderPage() {
   return (
@@ -13,6 +14,7 @@ export function SliderPage() {
         installCommand: copy.installCommand,
         manualImport: copy.manualImport,
       }}
+      showcase={<SliderShowcase />}
       title={copy.title}
     >
       <SliderPreview />

@@ -1,6 +1,7 @@
 import { type FieldKind, TextField } from 'base-native/text-field'
 import { useState } from 'react'
 import { StyleSheet, View } from 'react-native'
+import copy from '@/copy/text-field.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 import en from '../en.json'
 
@@ -96,7 +97,7 @@ const FIELD_SAMPLES: readonly FieldSample[] = [
     api: en.textFieldTextApi,
     fieldKind: 'text',
     isInvalid: FIELD_VALID,
-    initialWords: EMPTY_TYPED,
+    initialWords: copy.showcaseName,
   },
   {
     name: en.textFieldEmailName,

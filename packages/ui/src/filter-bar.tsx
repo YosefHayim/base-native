@@ -5,6 +5,10 @@ import { Entrance, type EntrancePreset } from './entrance'
 import { CloseMark } from './marks'
 import { theme } from './theme'
 
+interface PressState {
+  pressed: boolean
+}
+
 interface FilterBarSlotProps {
   children: ReactNode
 }
@@ -62,10 +66,28 @@ function FilterBarActions({ children }: FilterBarSlotProps) {
 
 function showSegment(segment: ClauseSegment) {
   return (
-    <View key={segment.key} style={looks.segment}>
-      <Text style={looks.segmentLabel}>{segment.label}</Text>
+    <View key={segment.key} style={looks.clauseSegment}>
+      <Text numberOfLines={1} style={looks.segmentLabel}>
+        {segment.label}
+      </Text>
     </View>
   )
+}
+
+function pickRemoveLook({ pressed }: PressState) {
+  if (pressed) {
+    return [looks.remove, looks.pressed]
+  }
+
+  return looks.remove
+}
+
+function pickDateLook({ pressed }: PressState) {
+  if (pressed) {
+    return [looks.segment, looks.pressed]
+  }
+
+  return looks.segment
 }
 
 function FilterBarClause({
@@ -89,7 +111,7 @@ function FilterBarClause({
         accessibilityLabel={removeLabel}
         accessibilityRole="button"
         onPress={onRemove}
-        style={looks.segment}
+        style={pickRemoveLook}
       >
         <CloseMark color={theme.mutedForeground} />
       </Pressable>
@@ -113,7 +135,7 @@ function FilterBarDate({ label, onPress }: FilterBarDateProps) {
       accessibilityLabel={label}
       accessibilityRole="button"
       onPress={handlePress}
-      style={looks.segment}
+      style={pickDateLook}
     >
       <Text style={looks.segmentLabel}>{label}</Text>
     </Pressable>
@@ -122,7 +144,6 @@ function FilterBarDate({ label, onPress }: FilterBarDateProps) {
 
 function FilterBarPeriod({ label, isChosen, onPress }: FilterBarPeriodProps) {
   const plateLook = pickPeriodPlate(isChosen)
-  const labelLook = pickPeriodLabel(isChosen)
 
   return (
     <Pressable
@@ -132,7 +153,7 @@ function FilterBarPeriod({ label, isChosen, onPress }: FilterBarPeriodProps) {
       onPress={onPress}
       style={plateLook}
     >
-      <Text style={labelLook}>{label}</Text>
+      <Text style={looks.segmentLabel}>{label}</Text>
     </Pressable>
   )
 }
@@ -169,9 +190,29 @@ const looks = StyleSheet.create({
   },
   clause: {
     flexDirection: 'row',
-    flexWrap: 'wrap',
+    alignItems: 'stretch',
+    maxWidth: '100%',
+    minHeight: theme.controlHeight,
+    overflow: 'hidden',
+    borderWidth: hairlineWidth,
+    borderColor: theme.border,
+    borderRadius: theme.radiusMedium,
+    backgroundColor: theme.background,
+  },
+  clauseSegment: {
+    flexShrink: 1,
+    justifyContent: 'center',
+    paddingHorizontal: 10,
+    borderEndWidth: hairlineWidth,
+    borderColor: theme.border,
+  },
+  remove: {
     alignItems: 'center',
-    gap: theme.actionGap,
+    justifyContent: 'center',
+    width: theme.controlHeightSmall,
+  },
+  pressed: {
+    backgroundColor: theme.secondary,
   },
   segment: {
     alignItems: 'center',
@@ -189,9 +230,7 @@ const looks = StyleSheet.create({
   },
   periodChosen: {
     backgroundColor: theme.secondary,
-  },
-  periodChosenLabel: {
-    fontWeight: '500',
+    borderColor: theme.foreground,
   },
   menu: {
     alignSelf: 'flex-start',
@@ -221,16 +260,6 @@ function pickPeriodPlate(isChosen: boolean) {
   }
 
   return looks.segment
-}
-
-function pickPeriodLabel(isChosen: boolean) {
-  const isPeriodChosen = isChosen
-
-  if (isPeriodChosen) {
-    return [looks.segmentLabel, looks.periodChosenLabel]
-  }
-
-  return looks.segmentLabel
 }
 
 export const FilterBar = {

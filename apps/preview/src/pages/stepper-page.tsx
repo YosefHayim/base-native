@@ -1,6 +1,7 @@
 import copy from '@/copy/stepper.json'
 import { ComponentPage } from '@/docs/component-page'
 import { StepperPreview } from '@/pages/stepper-preview'
+import { StepperShowcase } from '@/pages/stepper-showcase'
 
 export function StepperPage() {
   return (
@@ -13,6 +14,7 @@ export function StepperPage() {
         installCommand: copy.installCommand,
         manualImport: copy.manualImport,
       }}
+      showcase={<StepperShowcase />}
       title={copy.title}
     >
       <StepperPreview />

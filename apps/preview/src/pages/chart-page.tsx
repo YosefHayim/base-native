@@ -1,6 +1,7 @@
 import copy from '@/copy/chart.json'
 import { ComponentPage } from '@/docs/component-page'
 import { ChartPreview } from '@/pages/chart-preview'
+import { ChartShowcase } from '@/pages/chart-showcase'
 
 export function ChartPage() {
   return (
@@ -13,6 +14,7 @@ export function ChartPage() {
         installCommand: copy.installCommand,
         manualImport: copy.manualImport,
       }}
+      showcase={<ChartShowcase />}
       title={copy.title}
     >
       <ChartPreview />

@@ -1,5 +1,11 @@
 import type { ReactElement } from 'react'
-import { StyleSheet, Text, View } from 'react-native'
+import {
+  type StyleProp,
+  StyleSheet,
+  Text,
+  View,
+  type ViewStyle,
+} from 'react-native'
 
 import { Avatar, AvatarFallback } from './avatar'
 import { Button } from './button'
@@ -66,6 +72,16 @@ export interface MarketingTestimonialsProps {
   entries: readonly TestimonialEntry[]
   variant: TestimonialVariant
   entrance?: EntrancePreset
+  onPrimaryPress?: () => void
+}
+
+// The handler travels with the words, so every layout hands it to its action.
+interface TestimonialContent extends TestimonialSectionCopy {
+  onPrimaryPress?: (() => void) | undefined
+}
+
+interface TestimonialActionProps {
+  copy: TestimonialContent
 }
 
 export interface TestimonialCardProps {
@@ -81,6 +97,10 @@ export interface TestimonialCardProps {
 interface HeadingProps {
   align: 'center' | 'start'
   copy: TestimonialSectionCopy
+  tone: TestimonialTone
+}
+
+interface ProgressDotsProps {
   tone: TestimonialTone
 }
 
@@ -131,7 +151,7 @@ interface CardGridProps {
 
 interface LayoutProps {
   chosen: readonly TestimonialEntry[]
-  copy: TestimonialSectionCopy
+  copy: TestimonialContent
   lead: TestimonialEntry
   second: TestimonialEntry
   third: TestimonialEntry
@@ -145,11 +165,11 @@ function Attribution({ align, entry, tone }: AttributionProps) {
 
   return (
     <View style={[looks.attribution, rowLook]}>
-      <Avatar entrance="none" size="sm">
+      <Avatar entrance="none" size="lg">
         <AvatarFallback>{entry.initials}</AvatarFallback>
       </Avatar>
 
-      <View style={looks.attributionCopy}>
+      <View style={[looks.attributionCopy, rowLook]}>
         <Text style={[looks.personName, ink.text]}>{entry.name}</Text>
         <Text style={[looks.personRole, ink.muted]}>{entry.role}</Text>
         <Text style={[looks.personCompany, ink.muted]}>{entry.company}</Text>
@@ -173,7 +193,9 @@ function SectionHeading({ align, copy, tone }: HeadingProps) {
       >
         {copy.headline}
       </Text>
-      <Text style={[looks.supporting, ink.muted]}>{copy.supporting}</Text>
+      <Text style={[looks.supporting, titleLook, ink.muted]}>
+        {copy.supporting}
+      </Text>
     </View>
   )
 }
@@ -193,6 +215,10 @@ function VisualPanel({ label, shape, tone }: VisualPanelProps) {
 
 function LogoPlate({ label, tone }: LabelPlateProps) {
   const ink = pickToneLooks(tone)
+
+  if (label == '') {
+    return null
+  }
 
   return (
     <View style={[looks.logoPlate, ink.border]}>
@@ -217,18 +243,47 @@ function RatingPill({ label, rating, tone }: RatingPillProps) {
 
   return (
     <View style={[looks.ratingPill, ink.border]}>
-      <RatingStars entrance="none" size="s" value={rating} />
+      <RatingStars
+        color={pickStarColor(tone)}
+        entrance="none"
+        size="s"
+        value={rating}
+      />
       <Text style={[looks.ratingPillLabel, ink.muted]}>{label}</Text>
     </View>
   )
 }
 
-function ProgressDots() {
+function TestimonialAction({ copy }: TestimonialActionProps) {
+  function handlePrimaryPress() {
+    copy.onPrimaryPress?.()
+  }
+
+  return (
+    <Button
+      entrance="none"
+      label={copy.actionLabel}
+      onPress={handlePrimaryPress}
+      size="small"
+    />
+  )
+}
+
+function ProgressDots({ tone }: ProgressDotsProps) {
+  const currentLooks: StyleProp<ViewStyle>[] = [looks.dotCurrent]
+  const otherLooks: StyleProp<ViewStyle>[] = [looks.dot]
+
+  // The primary dot is the same color as the brand surface.
+  if (tone == 'brand') {
+    currentLooks.push(looks.dotCurrentBrand)
+    otherLooks.push(looks.dotBrand)
+  }
+
   return (
     <View style={looks.dots}>
-      <View style={looks.dotCurrent} />
-      <View style={looks.dot} />
-      <View style={looks.dot} />
+      <View style={currentLooks} />
+      <View style={otherLooks} />
+      <View style={otherLooks} />
     </View>
   )
 }
@@ -242,7 +297,12 @@ function QuoteFeature({ align, copy, entry, tone }: QuoteFeatureProps) {
   return (
     <View style={[looks.feature, alignLook]}>
       <View style={looks.ratingRow}>
-        <RatingStars entrance="none" size="s" value={entry.rating} />
+        <RatingStars
+          color={pickStarColor(tone)}
+          entrance="none"
+          size="s"
+          value={entry.rating}
+        />
         <Text style={[looks.ratingLabel, ink.muted]}>{copy.ratingLabel}</Text>
       </View>
 
@@ -277,7 +337,12 @@ export function TestimonialCard({
         {visual}
 
         <View style={looks.ratingRow}>
-          <RatingStars entrance="none" size="s" value={entry.rating} />
+          <RatingStars
+            color={pickStarColor(tone)}
+            entrance="none"
+            size="s"
+            value={entry.rating}
+          />
           <Text style={[looks.ratingLabel, ink.muted]}>{copy.ratingLabel}</Text>
         </View>
 
@@ -300,17 +365,20 @@ function CardGrid({
 }: CardGridProps) {
   const gridLook = pickGridLook(columns, stacked)
 
+  const tileLook = pickGridTileLook(columns, stacked)
+
   function showCard(entry: TestimonialEntry) {
     return (
-      <TestimonialCard
-        copy={copy}
-        entrance="none"
-        entry={entry}
-        key={entry.id}
-        shape={shape}
-        showMetric={showMetric}
-        tone={tone}
-      />
+      <View key={entry.id} style={tileLook}>
+        <TestimonialCard
+          copy={copy}
+          entrance="none"
+          entry={entry}
+          shape={shape}
+          showMetric={showMetric}
+          tone={tone}
+        />
+      </View>
     )
   }
 
@@ -341,7 +409,7 @@ function showLayout({
         <View style={looks.centeredStack}>
           <SectionHeading align="center" copy={copy} tone={tone} />
           <TestimonialCard copy={copy} entry={lead} tone={tone} />
-          <ProgressDots />
+          <ProgressDots tone={tone} />
         </View>
       )
 
@@ -351,7 +419,7 @@ function showLayout({
           <SectionHeading align="center" copy={copy} tone={tone} />
           <MetricStrip copy={copy} tone={tone} />
           <QuoteFeature align="center" copy={copy} entry={lead} tone={tone} />
-          <Button entrance="none" label={copy.actionLabel} size="small" />
+          <TestimonialAction copy={copy} />
         </View>
       )
 
@@ -474,7 +542,7 @@ function showLayout({
             stacked={false}
             tone={tone}
           />
-          <Button entrance="none" label={copy.actionLabel} size="small" />
+          <TestimonialAction copy={copy} />
         </View>
       )
 
@@ -552,7 +620,7 @@ function showLayout({
             stacked={false}
             tone={tone}
           />
-          <Button entrance="none" label={copy.actionLabel} size="small" />
+          <TestimonialAction copy={copy} />
         </View>
       )
 
@@ -593,7 +661,7 @@ function showLayout({
           <SectionHeading align="center" copy={copy} tone={tone} />
           <VisualPanel label={copy.visualLabel} shape="wide" tone={tone} />
           <QuoteFeature align="center" copy={copy} entry={lead} tone={tone} />
-          <ProgressDots />
+          <ProgressDots tone={tone} />
         </View>
       )
 
@@ -602,8 +670,8 @@ function showLayout({
         <View style={looks.centeredStack}>
           <SectionHeading align="center" copy={copy} tone={tone} />
           <TestimonialCard copy={copy} entry={lead} shape="soft" tone={tone} />
-          <Button entrance="none" label={copy.actionLabel} size="small" />
-          <ProgressDots />
+          <TestimonialAction copy={copy} />
+          <ProgressDots tone={tone} />
         </View>
       )
 
@@ -614,7 +682,7 @@ function showLayout({
           <QuoteFeature align="start" copy={copy} entry={lead} tone={tone} />
           <VisualPanel label={copy.visualLabel} shape="tile" tone={tone} />
           <MetricStrip copy={copy} tone={tone} />
-          <Button entrance="none" label={copy.actionLabel} size="small" />
+          <TestimonialAction copy={copy} />
         </View>
       )
 
@@ -693,7 +761,7 @@ function showLayout({
             stacked
             tone={tone}
           />
-          <ProgressDots />
+          <ProgressDots tone={tone} />
         </View>
       )
   }
@@ -704,6 +772,7 @@ export function MarketingTestimonials({
   entries,
   variant,
   entrance = 'rise',
+  onPrimaryPress,
 }: MarketingTestimonialsProps): ReactElement | null {
   const tone = readVariantTone(variant)
   const chosen = selectTestimonials(variant, entries)
@@ -715,9 +784,10 @@ export function MarketingTestimonials({
 
   const second = chosen[1] ?? lead
   const third = chosen[2] ?? lead
+  const content: TestimonialContent = { ...copy, onPrimaryPress }
   const layout = showLayout({
     chosen,
-    copy,
+    copy: content,
     lead,
     second,
     third,
@@ -740,6 +810,7 @@ const tilePixels = 96
 const tallPixels = 220
 const bannerPixels = 72
 const widePixels = 96
+const BRAND_MUTED_OPACITY = 0.8
 
 const looks = StyleSheet.create({
   section: {
@@ -783,7 +854,7 @@ const looks = StyleSheet.create({
     textTransform: 'uppercase',
   },
   title: {
-    fontSize: theme.titleSize,
+    fontSize: theme.pageTitleSize,
     fontWeight: '600',
   },
   titleCenter: {
@@ -806,7 +877,7 @@ const looks = StyleSheet.create({
   },
   mutedBrand: {
     color: theme.primaryForeground,
-    opacity: theme.disabledOpacity,
+    opacity: BRAND_MUTED_OPACITY,
   },
   platePlain: {
     backgroundColor: theme.card,
@@ -841,7 +912,10 @@ const looks = StyleSheet.create({
     fontSize: theme.labelSize,
   },
   featureQuote: {
-    fontSize: theme.bodySize,
+    fontSize: 24,
+    fontWeight: '500',
+    lineHeight: 32,
+    marginVertical: 12,
   },
   quoteCenter: {
     textAlign: 'center',
@@ -894,7 +968,7 @@ const looks = StyleSheet.create({
   },
   cardQuote: {
     fontSize: theme.labelSize,
-    lineHeight: theme.controlHeightLarge,
+    lineHeight: 22,
   },
   visual: {
     alignItems: 'center',
@@ -1005,18 +1079,27 @@ const looks = StyleSheet.create({
     borderRadius: dotSize / fineGap,
     backgroundColor: theme.primary,
   },
+  dotBrand: {
+    backgroundColor: theme.mutedForeground,
+  },
+  dotCurrentBrand: {
+    backgroundColor: theme.primaryForeground,
+  },
   split: {
     width: '100%',
     flexDirection: 'row',
+    flexWrap: 'wrap',
     alignItems: 'stretch',
     gap: theme.dialogGap,
   },
   splitCopy: {
+    flexBasis: 260,
     flexGrow: 1,
     flexShrink: 1,
     gap: theme.dialogGap,
   },
   overlayWrap: {
+    flexBasis: 260,
     flexGrow: 1,
     flexShrink: 1,
     justifyContent: 'center',
@@ -1102,6 +1185,14 @@ function pickToneLooks(tone: TestimonialTone) {
   }
 }
 
+function pickStarColor(tone: TestimonialTone): string {
+  if (tone == 'brand') {
+    return theme.primaryForeground
+  }
+
+  return theme.foreground
+}
+
 function pickSectionLook(tone: TestimonialTone) {
   if (tone === 'brand') {
     return [looks.section, looks.sectionBrand]
@@ -1150,11 +1241,23 @@ function pickGridLook(columns: CardGridProps['columns'], stacked: boolean) {
     return looks.gridStacked
   }
 
-  if (columns === 'three') {
-    return [looks.gridThree, looks.gridTileThree]
+  if (columns == 'three') {
+    return looks.gridThree
   }
 
-  return [looks.gridTwo, looks.gridTileTwo]
+  return looks.gridTwo
+}
+
+function pickGridTileLook(columns: CardGridProps['columns'], stacked: boolean) {
+  if (stacked) {
+    return null
+  }
+
+  if (columns == 'three') {
+    return looks.gridTileThree
+  }
+
+  return looks.gridTileTwo
 }
 
 export function readVariantTone(variant: TestimonialVariant): TestimonialTone {

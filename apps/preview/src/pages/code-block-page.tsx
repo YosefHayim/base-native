@@ -1,6 +1,7 @@
 import copy from '@/copy/code-block.json'
 import { ComponentPage } from '@/docs/component-page'
 import { CodeBlockPreview } from '@/pages/code-block-preview'
+import { CodeBlockShowcase } from '@/pages/code-block-showcase'
 
 export function CodeBlockPage() {
   return (
@@ -13,6 +14,7 @@ export function CodeBlockPage() {
         installCommand: copy.installCommand,
         manualImport: copy.manualImport,
       }}
+      showcase={<CodeBlockShowcase />}
       title={copy.title}
     >
       <CodeBlockPreview />

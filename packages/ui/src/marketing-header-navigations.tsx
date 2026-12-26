@@ -1,5 +1,13 @@
 import { useState } from 'react'
-import { Pressable, StyleSheet, Text, View, type ViewStyle } from 'react-native'
+import {
+  Pressable,
+  type StyleProp,
+  StyleSheet,
+  Text,
+  useWindowDimensions,
+  View,
+  type ViewStyle,
+} from 'react-native'
 
 import { Button } from './button'
 import { Entrance, type EntrancePreset } from './entrance'
@@ -83,6 +91,15 @@ interface MarketingHeaderBase {
   primaryAction: string
   secondaryAction: string
   entrance?: EntrancePreset
+  // A button inside the menu passes the title or words it belongs to.
+  onPrimaryPress?: (from?: string) => void
+  onSecondaryPress?: (from?: string) => void
+  style?: StyleProp<ViewStyle>
+}
+
+interface PanelHandlers {
+  onPrimaryPress: (from: string) => void
+  onSecondaryPress: (from: string) => void
 }
 
 interface GroupMenuProps extends MarketingHeaderBase {
@@ -175,9 +192,27 @@ export function MarketingHeaderNavigation(
   })
 
   const panel = readPanel(props, activeName)
+  const viewport = useWindowDimensions()
 
   function pickLink(nextName: string) {
     setActiveName(nextName)
+  }
+
+  function handlePrimaryPress() {
+    props.onPrimaryPress?.()
+  }
+
+  function handleSecondaryPress() {
+    props.onSecondaryPress?.()
+  }
+
+  const panelHandlers: PanelHandlers = {
+    onPrimaryPress(from) {
+      props.onPrimaryPress?.(from)
+    },
+    onSecondaryPress(from) {
+      props.onSecondaryPress?.(from)
+    },
   }
 
   function showLink(name: string) {
@@ -191,33 +226,66 @@ export function MarketingHeaderNavigation(
     )
   }
 
+  const isNarrow = viewport.width < phoneWidthLimit
+
+  const linkRow = (
+    <View style={[looks.linkRow, isNarrow && looks.linkRowNarrow]}>
+      {props.links.map(showLink)}
+    </View>
+  )
+
+  const actions = (
+    <View style={looks.actions}>
+      <Button
+        entrance="none"
+        label={props.secondaryAction}
+        onPress={handleSecondaryPress}
+        size="small"
+        variant="outline"
+      />
+      <Button
+        entrance="none"
+        label={props.primaryAction}
+        onPress={handlePrimaryPress}
+        size="small"
+      />
+    </View>
+  )
+
+  let barEnd = (
+    <>
+      {linkRow}
+      {actions}
+    </>
+  )
+
+  if (isNarrow) {
+    barEnd = (
+      <>
+        {actions}
+        {linkRow}
+      </>
+    )
+  }
+
   return (
     <Entrance preset={entrance} style={looks.fill}>
-      <View style={[looks.root, pickRootLook(props.design)]}>
+      <View style={[looks.root, pickRootLook(props.design), props.style]}>
         <View style={looks.bar}>
           <Text accessibilityRole="header" style={looks.brand}>
             {props.brand}
           </Text>
 
-          <View style={looks.linkRow}>{props.links.map(showLink)}</View>
-
-          <View style={looks.actions}>
-            <Button
-              entrance="none"
-              label={props.secondaryAction}
-              size="small"
-              variant="outline"
-            />
-            <Button entrance="none" label={props.primaryAction} size="small" />
-          </View>
+          {barEnd}
         </View>
 
-        {showPanel(panel, props.design)}
+        {showPanel(panel, props.design, panelHandlers)}
       </View>
     </Entrance>
   )
 }
 
+const phoneWidthLimit = 700
 const chevronSize = 12
 const hairline = 1
 const railWidth = 196
@@ -273,6 +341,10 @@ const looks = StyleSheet.create({
     alignItems: 'center',
     gap: theme.actionGap,
   },
+  linkRowNarrow: {
+    width: '100%',
+    marginStart: -theme.buttonPaddingSmall,
+  },
   actions: {
     flexDirection: 'row',
     flexWrap: 'wrap',
@@ -305,7 +377,8 @@ const looks = StyleSheet.create({
   },
   panel: {
     width: '100%',
-    padding: theme.dialogGap,
+    paddingVertical: theme.dialogGap,
+    paddingHorizontal: theme.buttonPaddingLarge,
     backgroundColor: theme.card,
   },
   panelFloating: {
@@ -322,12 +395,14 @@ const looks = StyleSheet.create({
   panelBody: {
     width: '100%',
     flexDirection: 'row',
+    flexWrap: 'wrap',
     alignItems: 'flex-start',
     gap: theme.dialogGap,
   },
   panelMain: {
     flexGrow: 1,
     flexShrink: 1,
+    flexBasis: 200,
   },
   groupRows: {
     gap: theme.dialogGap,
@@ -571,7 +646,12 @@ function showGroupRows(panel: PanelModel) {
 function showSpotlight(
   spotlight: MarketingHeaderSpotlight,
   extraLook: ViewStyle | null,
+  handlers: PanelHandlers,
 ) {
+  function handleActionPress() {
+    handlers.onPrimaryPress(spotlight.title)
+  }
+
   return (
     <View style={[looks.spotlight, extraLook]}>
       <View style={looks.imageTile}>
@@ -583,6 +663,7 @@ function showSpotlight(
       <Button
         entrance="none"
         label={spotlight.actionLabel}
+        onPress={handleActionPress}
         size="small"
         variant="link"
       />
@@ -590,23 +671,31 @@ function showSpotlight(
   )
 }
 
-function showCard(card: MarketingHeaderCard) {
-  return (
-    <View key={card.title} style={looks.card}>
-      <Text style={looks.cardMark}>{card.mark}</Text>
-      <Text style={looks.cardTitle}>{card.title}</Text>
-      <Text style={looks.cardBody}>{card.body}</Text>
-      <Button
-        entrance="none"
-        label={card.actionLabel}
-        size="small"
-        variant="link"
-      />
-    </View>
-  )
-}
+function showCards(
+  cards: readonly MarketingHeaderCard[],
+  handlers: PanelHandlers,
+) {
+  function showCard(card: MarketingHeaderCard) {
+    function handleActionPress() {
+      handlers.onPrimaryPress(card.title)
+    }
 
-function showCards(cards: readonly MarketingHeaderCard[]) {
+    return (
+      <View key={card.title} style={looks.card}>
+        <Text style={looks.cardMark}>{card.mark}</Text>
+        <Text style={looks.cardTitle}>{card.title}</Text>
+        <Text style={looks.cardBody}>{card.body}</Text>
+        <Button
+          entrance="none"
+          label={card.actionLabel}
+          onPress={handleActionPress}
+          size="small"
+          variant="link"
+        />
+      </View>
+    )
+  }
+
   return <View style={looks.cardGrid}>{cards.map(showCard)}</View>
 }
 
@@ -650,7 +739,15 @@ function showPosts(posts: readonly MarketingHeaderPost[], isFeatured: boolean) {
   )
 }
 
-function showFooter(footer: MarketingHeaderFooter) {
+function showFooter(footer: MarketingHeaderFooter, handlers: PanelHandlers) {
+  function handlePrimaryPress() {
+    handlers.onPrimaryPress(footer.primaryLabel)
+  }
+
+  function handleSecondaryPress() {
+    handlers.onSecondaryPress(footer.secondaryLabel)
+  }
+
   return (
     <View style={looks.footer}>
       <Text style={looks.footerNote}>{footer.note}</Text>
@@ -658,12 +755,14 @@ function showFooter(footer: MarketingHeaderFooter) {
         <Button
           entrance="none"
           label={footer.secondaryLabel}
+          onPress={handleSecondaryPress}
           size="small"
           variant="ghost"
         />
         <Button
           entrance="none"
           label={footer.primaryLabel}
+          onPress={handlePrimaryPress}
           size="small"
           variant="link"
         />
@@ -672,20 +771,28 @@ function showFooter(footer: MarketingHeaderFooter) {
   )
 }
 
-function showPanel(panel: PanelModel, design: MarketingHeaderDesign) {
+function showPanel(
+  panel: PanelModel,
+  design: MarketingHeaderDesign,
+  handlers: PanelHandlers,
+) {
   const cards = panel.cards
   const feature = panel.feature
   const posts = panel.posts
   const sidebar = panel.sidebar
 
   const shownGroups = panel.groups.length > 0 ? showGroupRows(panel) : null
-  const shownCards = cards == null ? null : showCards(cards)
+  const shownCards = cards == null ? null : showCards(cards, handlers)
   const shownPosts =
     posts == null ? null : showPosts(posts, design == 'featuredPosts')
   const shownFeature =
-    feature == null ? null : showSpotlight(feature, looks.spotlightFeature)
-  const shownSidebar = sidebar == null ? null : showSpotlight(sidebar, null)
-  const shownFooter = panel.footer == null ? null : showFooter(panel.footer)
+    feature == null
+      ? null
+      : showSpotlight(feature, looks.spotlightFeature, handlers)
+  const shownSidebar =
+    sidebar == null ? null : showSpotlight(sidebar, null, handlers)
+  const shownFooter =
+    panel.footer == null ? null : showFooter(panel.footer, handlers)
 
   return (
     <View style={[looks.panel, pickPanelLook(design)]}>

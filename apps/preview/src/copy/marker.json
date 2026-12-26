@@ -1,6 +1,13 @@
 {
   "title": "Marker",
-  "description": "A status row, a labeled separator, or a bordered row. The same three variants as the shadcn marker.",
+  "showcaseTitle": "Parcel to Haifa",
+  "showcaseEarlierDay": "Monday 8 March",
+  "showcaseEarlierSteps": ["Order packed in Lyon", "Left the Lyon depot"],
+  "showcaseLatestDay": "Wednesday 10 March",
+  "showcaseLatestSteps": ["Cleared customs", "Out for delivery"],
+  "showcaseShow": "Show earlier steps",
+  "showcaseHide": "Hide earlier steps",
+  "description": "A small line between other things: a status, a labeled separator or a row with a border.",
   "defaultLabel": "Explored 4 files",
   "separatorLabel": "Today",
   "borderLabel": "Conversation compacted",
@@ -24,7 +31,7 @@
     {
       "name": "Marker variant",
       "kind": "default | separator | border",
-      "notes": "Default default."
+      "notes": "Uses the size or look named default when left out."
     },
     {
       "name": "Marker style",

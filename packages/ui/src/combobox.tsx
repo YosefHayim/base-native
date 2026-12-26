@@ -1,5 +1,7 @@
 import {
+  Children,
   createContext,
+  isValidElement,
   type ReactNode,
   useContext,
   useEffect,
@@ -41,6 +43,12 @@ interface ComboboxShared {
   rememberChoice: (choice: string, label: string) => void
   tellTyped: (typed: string) => void
   typedWords: string
+  untouchedLabel: string | null
+}
+
+interface LabelSearchProps {
+  value?: string
+  children?: ReactNode
 }
 
 interface PickedLabelParts {
@@ -207,6 +215,7 @@ export function Combobox(props: ComboboxProps) {
   const [storedLabel, setStoredLabel] = useState<string | null>(null)
   const [typedWords, setTypedWords] = useState('')
   const [isOpen, setIsOpen] = useState(false)
+  const [isFieldUntouched, setIsFieldUntouched] = useState(true)
   const [knownChoices, setKnownChoices] = useState<readonly KnownChoice[]>([])
   const pickedChoice = readPickedChoice(isControlled, props.value, storedChoice)
   const pickedLabel = readPickedLabel({
@@ -216,6 +225,11 @@ export function Combobox(props: ComboboxProps) {
     storedLabel,
   })
   const isListEmpty = readIsListEmpty(knownChoices, typedWords)
+  let untouchedLabel: string | null = null
+
+  if (isFieldUntouched) {
+    untouchedLabel = findPresetLabel(props.children, pickedChoice)
+  }
 
   function rememberChoice(choice: string, label: string) {
     function keepKnown(previous: readonly KnownChoice[]) {
@@ -272,6 +286,7 @@ export function Combobox(props: ComboboxProps) {
     setStoredChoice(choice)
     setStoredLabel(label)
     setTypedWords(label)
+    setIsFieldUntouched(false)
     publishPicked(props.onValueChange, choice)
     setIsOpen(false)
   }
@@ -286,6 +301,7 @@ export function Combobox(props: ComboboxProps) {
     setStoredChoice(null)
     setStoredLabel(null)
     setTypedWords('')
+    setIsFieldUntouched(false)
     publishPicked(props.onValueChange, null)
     setIsOpen(true)
   }
@@ -298,6 +314,7 @@ export function Combobox(props: ComboboxProps) {
     }
 
     setTypedWords(typed)
+    setIsFieldUntouched(false)
     setIsOpen(true)
   }
 
@@ -313,6 +330,7 @@ export function Combobox(props: ComboboxProps) {
     rememberChoice,
     tellTyped,
     typedWords,
+    untouchedLabel,
   }
 
   return (
@@ -337,6 +355,7 @@ export function ComboboxInput({
   const isEditable = isBlocked == false
   const blockedLook = pickBlockedLook(isBlocked)
   const hint = readHint(placeholder)
+  const buttonEndLook = pickButtonEndLook(showTrigger || showClear)
 
   function handleTypedChangeEvent(typed: string) {
     shared.tellTyped(typed)
@@ -363,7 +382,7 @@ export function ComboboxInput({
   }
 
   return (
-    <View style={[looks.field, blockedLook, style]}>
+    <View style={[looks.field, buttonEndLook, blockedLook, style]}>
       <TextInput
         autoCapitalize="none"
         autoCorrect={false}
@@ -373,7 +392,7 @@ export function ComboboxInput({
         selectionColor={theme.foreground}
         style={looks.query}
         underlineColorAndroid={theme.transparent}
-        value={shared.typedWords}
+        value={shared.untouchedLabel ?? shared.typedWords}
         onChangeText={handleTypedChangeEvent}
         onFocus={handleFieldFocusEvent}
       />
@@ -630,6 +649,7 @@ export function ComboboxValue({ children, style }: ComboboxValueProps) {
 const FIELD_CHROME = 0
 const FILL_FLEX = 1
 const HAIRLINE_WIDTH = 1
+const CHEVRON_SIZE = 16
 
 const looks = StyleSheet.create({
   anchor: {
@@ -647,6 +667,13 @@ const looks = StyleSheet.create({
     borderRadius: theme.radiusMedium,
     paddingHorizontal: theme.fieldPaddingHorizontal,
     backgroundColor: theme.background,
+  },
+  // The mark button is wider than its icon, so the field gives that room back
+  // and the chevron lines up with the other closed fields.
+  fieldEndingInButton: {
+    paddingRight:
+      theme.fieldPaddingHorizontal -
+      (theme.controlHeightExtraSmall - CHEVRON_SIZE) / 2,
   },
   query: {
     flexGrow: FILL_FLEX,
@@ -859,6 +886,31 @@ function readWords(children: ReactNode): string | null {
   return null
 }
 
+// The rows are not mounted until the list opens, so a value that was set
+// from the start finds its words in the elements themselves.
+export function findPresetLabel(
+  children: ReactNode,
+  choice: string | null,
+): string | null {
+  for (const child of Children.toArray(children)) {
+    if (isValidElement<LabelSearchProps>(child) == false) {
+      continue
+    }
+
+    if (child.type == ComboboxItem && child.props.value == choice) {
+      return readChoiceLabel(child.props.children, child.props.value)
+    }
+
+    const nestedLabel = findPresetLabel(child.props.children, choice)
+
+    if (nestedLabel != null) {
+      return nestedLabel
+    }
+  }
+
+  return null
+}
+
 function readChoiceLabel(children: ReactNode, choice: string): string {
   const words = readWords(children)
   const isMissing = words == null
@@ -911,6 +963,14 @@ function pickBlockedLook(isBlocked: boolean) {
 
   if (isLookBlocked) {
     return looks.disabled
+  }
+
+  return null
+}
+
+function pickButtonEndLook(endsInButton: boolean) {
+  if (endsInButton) {
+    return looks.fieldEndingInButton
   }
 
   return null

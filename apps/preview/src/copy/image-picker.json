@@ -23,14 +23,18 @@
   "pickerNote": "A square photo with fill modes, a quarter turn, and light adjustments.",
   "pickerName": "Default",
   "pickerApi": "labels",
+  "showcaseTitle": "Recipe cover",
+  "showcaseLine": "Grapefruit and fennel salad",
+  "showcasePublish": "Publish recipe",
+  "showcaseUnpublish": "Published · Take it down",
   "installCommand": "npx base-native add image-picker",
   "manualImport": "import { ImagePicker } from 'base-native/image-picker'",
-  "codeSample": "import { ImagePicker } from 'base-native/image-picker'\n\nexport function ImagePickerSample() {\n  return (\n    <ImagePicker\n      labels={{\n        choose: \"Label\",\n        sampleUrl: \"Label\",\n        photoLabel: \"Label\",\n        fill: \"Label\",\n        fit: \"Label\",\n        crop: \"Label\",\n        tile: \"Label\",\n        rotate: \"Label\",\n        degreeMark: \"Label\",\n        exposure: \"Label\",\n        contrast: \"Label\",\n        saturation: \"Label\",\n        temperature: \"Label\",\n        tint: \"Label\",\n        highlights: \"Label\",\n        shadows: \"Label\"\n      }}\n    />\n  )\n}",
+  "codeSample": "import { ImagePicker } from 'base-native/image-picker'\n\nexport function ImagePickerSample() {\n  return (\n    <ImagePicker\n      labels={{\n        choose: \"Choose a photo\",\n        sampleUrl: \"https://interactive-examples.mdn.mozilla.net/media/cc0-images/grapefruit-slice-332-332.jpg\",\n        photoLabel: \"Grapefruit slices\",\n        fill: \"Fill\",\n        fit: \"Fit\",\n        crop: \"Crop\",\n        tile: \"Tile\",\n        rotate: \"Rotate\",\n        degreeMark: \"°\",\n        exposure: \"Exposure\",\n        contrast: \"Contrast\",\n        saturation: \"Saturation\",\n        temperature: \"Temperature\",\n        tint: \"Tint\",\n        highlights: \"Highlights\",\n        shadows: \"Shadows\"\n      }}\n    />\n  )\n}",
   "api": [
     {
       "name": "labels",
       "kind": "ImagePickerLabels",
-      "notes": "Required."
+      "notes": "All the words shown, plus the sample photo's address. Required."
     },
     {
       "name": "entrance",

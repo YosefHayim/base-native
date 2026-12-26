@@ -1,6 +1,6 @@
 {
   "title": "Flag",
-  "description": "Every country flag, as a rectangle, a square, or a circle, in four sizes.",
+  "description": "Country flags as a rectangle, a square or a circle. Use them to pick a country, a language or a currency.",
   "small": "S",
   "medium": "M",
   "large": "L",
@@ -43,12 +43,12 @@
   "extraLargeApi": "code=\"IL\"\nsize=\"xl\"",
   "installCommand": "npx base-native add flag",
   "manualImport": "import { Flag } from 'base-native/flag'",
-  "codeSample": "import { Flag } from 'base-native/flag'\n\nexport function FlagSample() {\n  return <Flag code=\"Label\" />\n}",
+  "codeSample": "import { Flag } from 'base-native/flag'\n\nexport function FlagSample() {\n  return <Flag code=\"JP\" />\n}",
   "api": [
     {
       "name": "code",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Required. Two-letter country code, such as JP. An unknown code draws nothing."
     },
     {
       "name": "shape",
@@ -63,17 +63,40 @@
     {
       "name": "width",
       "kind": "number",
-      "notes": "Optional."
+      "notes": "Optional. Overrides the width that size gives."
     },
     {
       "name": "height",
       "kind": "number",
-      "notes": "Optional."
+      "notes": "Optional. Overrides the height that size gives."
     },
     {
       "name": "entrance",
       "kind": "none | fade | rise",
       "notes": "Default rise. Plays when it mounts."
+    }
+  ],
+  "showcaseSending": "Mika receives",
+  "showcaseStartCurrency": {
+    "code": "JP",
+    "title": "Japanese yen",
+    "received": "¥40,250"
+  },
+  "showcaseCurrencies": [
+    {
+      "code": "JP",
+      "title": "Japanese yen",
+      "received": "¥40,250"
+    },
+    {
+      "code": "BR",
+      "title": "Brazilian real",
+      "received": "R$1,540"
+    },
+    {
+      "code": "IN",
+      "title": "Indian rupee",
+      "received": "₹22,600"
     }
   ]
 }

@@ -16,6 +16,9 @@
   "itemAligned": "Item aligned",
   "popper": "Popper",
   "longList": "Long list",
+  "itemAlignedLine": "Opens over the trigger.",
+  "popperLine": "Opens below, as wide as the trigger.",
+  "longListLine": "Scrolls, with arrows at both ends.",
   "listsTitle": "Lists",
   "listsNote": "position is item-aligned or popper. A long list shows the scroll buttons.",
   "itemAlignedApi": "position=\"item-aligned\"",
@@ -23,27 +26,35 @@
   "longListApi": "SelectScrollUpButton\nSelectScrollDownButton",
   "installCommand": "npx base-native add select",
   "manualImport": "import { Select } from 'base-native/select'",
-  "codeSample": "import { Select } from 'base-native/select'\n\nexport function SelectSample() {\n  return <Select>Label</Select>\n}",
+  "codeSample": "import {\n  Select,\n  SelectContent,\n  SelectItem,\n  SelectTrigger,\n  SelectValue,\n} from 'base-native/select'\n\nexport function SelectSample() {\n  return (\n    <Select>\n      <SelectTrigger>\n        <SelectValue placeholder=\"Pick a fruit\" />\n      </SelectTrigger>\n      <SelectContent>\n        <SelectItem value=\"apple\">Apple</SelectItem>\n        <SelectItem value=\"orange\">Orange</SelectItem>\n      </SelectContent>\n    </Select>\n  )\n}",
+  "showcaseAmount": "€42.50",
+  "showcaseExpense": "Taxi from the airport, 14 May 2027",
+  "showcaseCategory": "Category",
+  "showcasePlaceholder": "Pick one",
+  "showcaseStart": "Travel",
+  "showcaseSave": "Save expense",
+  "showcaseSaved": "Saved to",
+  "showcaseCategories": ["Travel", "Meals", "Software", "Office"],
   "api": [
     {
       "name": "Select value",
       "kind": "string",
-      "notes": "Optional."
+      "notes": "The picked choice. Leave out to let it manage itself."
     },
     {
       "name": "Select defaultValue",
       "kind": "string",
-      "notes": "Optional."
+      "notes": "Choice picked at first. Nothing is picked by default."
     },
     {
       "name": "Select onValueChange",
       "kind": "(selected: string) => void",
-      "notes": "Called when it is used."
+      "notes": "Runs with the choice's value when someone picks it."
     },
     {
       "name": "Select open",
       "kind": "boolean",
-      "notes": "Optional."
+      "notes": "Whether it is open. Leave out to let it manage itself."
     },
     {
       "name": "Select defaultOpen",
@@ -53,7 +64,7 @@
     {
       "name": "Select onOpenChange",
       "kind": "(open: boolean) => void",
-      "notes": "Called when it is used."
+      "notes": "Runs with true or false when it should open or close."
     },
     {
       "name": "Select disabled",
@@ -83,7 +94,7 @@
     {
       "name": "SelectValue placeholder",
       "kind": "string",
-      "notes": "Optional."
+      "notes": "Hint shown while nothing is picked."
     },
     {
       "name": "SelectValue style",
@@ -98,7 +109,7 @@
     {
       "name": "SelectTrigger size",
       "kind": "sm | default",
-      "notes": "Default default."
+      "notes": "Uses the size or look named default when left out."
     },
     {
       "name": "SelectTrigger disabled",
@@ -143,7 +154,7 @@
     {
       "name": "SelectItem value",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Name that identifies this choice. Required."
     },
     {
       "name": "SelectItem children",

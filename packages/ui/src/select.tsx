@@ -1,5 +1,7 @@
 import {
+  Children,
   createContext,
+  isValidElement,
   type ReactNode,
   type RefObject,
   useContext,
@@ -147,6 +149,11 @@ interface SelectItemProps {
   style?: StyleProp<ViewStyle>
 }
 
+interface LabelSearchProps {
+  value?: string
+  children?: ReactNode
+}
+
 interface SelectSeparatorProps {
   style?: StyleProp<ViewStyle>
 }
@@ -211,7 +218,9 @@ export function Select({
   const listScroller = useRef<ListScroller | null>(null)
   const listNode = useRef<ScrollViewInstance | null>(null)
   const selectedChoice = controlledChoice ?? storedChoice
-  const selectedLabel = readSelectedLabel(choiceLabels, selectedChoice)
+  const rememberedLabel = readSelectedLabel(choiceLabels, selectedChoice)
+  const selectedLabel =
+    rememberedLabel ?? findItemLabel(children, selectedChoice)
 
   function rememberLabel(choice: string, label: string) {
     function keepKnownLabel(previousLabels: Readonly<Record<string, string>>) {
@@ -364,11 +373,17 @@ export function SelectValue({ placeholder, style }: SelectValueProps) {
   const isNothingSelected = shared.selectedLabel == null
 
   if (isNothingSelected) {
-    return <Text style={[looks.placeholderWords, style]}>{placeholder}</Text>
+    return (
+      <Text numberOfLines={1} style={[looks.placeholderWords, style]}>
+        {placeholder}
+      </Text>
+    )
   }
 
   return (
-    <Text style={[looks.selectedWords, style]}>{shared.selectedLabel}</Text>
+    <Text numberOfLines={1} style={[looks.selectedWords, style]}>
+      {shared.selectedLabel}
+    </Text>
   )
 }
 
@@ -813,7 +828,7 @@ const looks = StyleSheet.create({
     borderColor: theme.input,
     borderRadius: theme.radiusMedium,
     paddingHorizontal: theme.fieldPaddingHorizontal,
-    backgroundColor: theme.transparent,
+    backgroundColor: theme.background,
   },
   sizeDefault: {
     height: theme.controlHeight,
@@ -854,6 +869,9 @@ const looks = StyleSheet.create({
     maxHeight: listMaxHeight,
   },
   groupLabel: {
+    // Starts where the rows' words start: past their padding, mark and gap.
+    paddingStart: theme.actionGap + theme.labelSize + theme.actionGap,
+    paddingEnd: theme.actionGap,
     color: theme.mutedForeground,
     fontSize: theme.labelSize,
   },
@@ -951,6 +969,31 @@ function readIsSameFrame(
   }
 
   return true
+}
+
+// The rows are not mounted until the list opens, so a value that was set
+// from the start finds its words in the elements themselves.
+export function findItemLabel(
+  children: ReactNode,
+  choice: string | null,
+): string | null {
+  for (const child of Children.toArray(children)) {
+    if (isValidElement<LabelSearchProps>(child) == false) {
+      continue
+    }
+
+    if (child.type == SelectItem && child.props.value == choice) {
+      return readChoiceLabel(child.props.children)
+    }
+
+    const nestedLabel = findItemLabel(child.props.children, choice)
+
+    if (nestedLabel != null) {
+      return nestedLabel
+    }
+  }
+
+  return null
 }
 
 function readChoiceLabel(children: ReactNode): string | null {

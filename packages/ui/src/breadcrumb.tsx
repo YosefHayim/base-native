@@ -1,6 +1,7 @@
 import { createContext, type ReactNode, useContext } from 'react'
 import {
   Pressable,
+  type PressableStateCallbackType,
   type StyleProp,
   StyleSheet,
   Text,
@@ -140,11 +141,19 @@ export function BreadcrumbLink({
     onPress()
   }
 
+  function pickLinkLook({ pressed }: PressableStateCallbackType) {
+    if (pressed) {
+      return [looks.link, looks.linkPressed, style]
+    }
+
+    return [looks.link, style]
+  }
+
   return (
     <Pressable
       accessibilityRole="link"
       onPress={handleLinkPress}
-      style={[looks.link, style]}
+      style={pickLinkLook}
     >
       <BreadcrumbLinkLabel>{children}</BreadcrumbLinkLabel>
     </Pressable>
@@ -251,6 +260,9 @@ const looks = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
   },
+  linkPressed: {
+    opacity: 0.6,
+  },
   markRow: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -262,6 +274,7 @@ const looks = StyleSheet.create({
   pageLabel: {
     color: theme.foreground,
     fontSize: theme.labelSize,
+    fontWeight: '500',
   },
 })
 

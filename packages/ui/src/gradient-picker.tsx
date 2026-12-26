@@ -141,6 +141,7 @@ function StopLine({ stop }: StopLineProps) {
   return (
     <View style={looks.stopLine}>
       <StopSwatch color={stop.color} />
+      <Text style={looks.color}>{stop.color}</Text>
       <Text style={looks.offset}>{offsetLabel}</Text>
     </View>
   )
@@ -188,7 +189,7 @@ export function GradientPicker({
   const paintId = readPaintId(reactId)
 
   return (
-    <Entrance preset={entrance}>
+    <Entrance preset={entrance} style={looks.frame}>
       <View style={looks.panel}>
         <GradientPreview kind={kind} paintId={paintId} stops={placed} />
 
@@ -199,13 +200,14 @@ export function GradientPicker({
             size="small"
             variant="outline"
           />
+        </View>
 
+        <View style={looks.headingLine}>
+          <Text style={looks.heading}>{copy.stopsHeading}</Text>
           <Text accessibilityLabel={copy.stopCountLabel} style={looks.count}>
             {stopCountText}
           </Text>
         </View>
-
-        <Text style={looks.heading}>{copy.stopsHeading}</Text>
 
         <View style={looks.stopList}>{placed.map(showStopLine)}</View>
 
@@ -234,12 +236,16 @@ const previewHeight = 140
 const previewBorderWidth = 1
 
 const looks = StyleSheet.create({
+  frame: {
+    width: '100%',
+    maxWidth: previewWidth,
+  },
   panel: {
-    alignSelf: 'flex-start',
+    width: '100%',
     gap: theme.dialogGap,
   },
   previewFrame: {
-    width: previewWidth,
+    width: '100%',
     height: previewHeight,
     borderRadius: theme.radiusLarge,
     overflow: 'hidden',
@@ -251,10 +257,14 @@ const looks = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
   },
+  headingLine: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
   count: {
-    color: theme.foreground,
-    fontSize: theme.titleSize,
-    fontWeight: '600',
+    color: theme.mutedForeground,
+    fontSize: theme.labelSize,
   },
   heading: {
     color: theme.foreground,
@@ -269,9 +279,16 @@ const looks = StyleSheet.create({
     alignItems: 'center',
     gap: theme.actionGap,
   },
+  color: {
+    flex: 1,
+    color: theme.foreground,
+    fontSize: theme.labelSize,
+    fontVariant: ['tabular-nums'],
+  },
   offset: {
     color: theme.mutedForeground,
     fontSize: theme.labelSize,
+    fontVariant: ['tabular-nums'],
   },
   actions: {
     flexDirection: 'row',

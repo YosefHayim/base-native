@@ -48,6 +48,25 @@ export function storeThemeMode(themeMode: ThemeMode) {
   document.documentElement.setAttribute('data-theme', themeMode)
   document.documentElement.style.colorScheme = themeMode
   writeStoredThemeName(themeMode)
+
+  for (const showNewTheme of themeListeners) {
+    showNewTheme()
+  }
+}
+
+const themeListeners = new Set<() => void>()
+
+export function subscribeToTheme(showNewTheme: () => void) {
+  themeListeners.add(showNewTheme)
+
+  return function stopListening() {
+    themeListeners.delete(showNewTheme)
+  }
+}
+
+// Pages are built ahead of time in the light theme, before the reader is known.
+export function readBuiltPageTheme(): ThemeMode {
+  return 'light'
 }
 
 function applyStoredThemeMode() {

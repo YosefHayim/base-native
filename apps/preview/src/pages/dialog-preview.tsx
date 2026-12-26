@@ -1,6 +1,7 @@
 import { Button } from 'base-native/button'
 import { Dialog } from 'base-native/dialog'
 import { useState } from 'react'
+import { useWindowDimensions } from 'react-native'
 import copy from '@/copy/dialog.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
@@ -10,6 +11,7 @@ interface DialogPreviewProps {
 
 export function DialogPreview({ startsOpen = true }: DialogPreviewProps) {
   const [isOpen, setIsOpen] = useState(startsOpen)
+  const viewport = useWindowDimensions()
 
   function handleOpenPress() {
     setIsOpen(true)
@@ -38,7 +40,7 @@ export function DialogPreview({ startsOpen = true }: DialogPreviewProps) {
             closeLabel={copy.close}
             entrance="none"
             isOpen={isOpen}
-            layout="horizontal"
+            layout={pickNoteLayout(viewport.width)}
             message={copy.message}
             title={copy.cardTitle}
             onOpenChange={handleOpenChange}
@@ -61,3 +63,14 @@ export function DialogPreview({ startsOpen = true }: DialogPreviewProps) {
     </SampleBoard>
   )
 }
+
+// The side plate leaves too little room for the words on a phone.
+function pickNoteLayout(windowWidth: number) {
+  if (windowWidth < PHONE_WIDTH_LIMIT) {
+    return 'stacked'
+  }
+
+  return 'horizontal'
+}
+
+const PHONE_WIDTH_LIMIT = 640

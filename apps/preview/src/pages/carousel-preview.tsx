@@ -30,12 +30,6 @@ interface CarouselCase {
   visibleCount?: number | undefined
 }
 
-const SLIDE_LABELS: readonly string[] = [
-  copy.slideOne,
-  copy.slideTwo,
-  copy.slideThree,
-]
-
 const SLIDE_CAPTIONS: readonly string[] = [
   copy.showingFirst,
   copy.showingSecond,
@@ -104,26 +98,65 @@ const looks = StyleSheet.create({
     borderRadius: theme.radiusMedium,
     backgroundColor: theme.background,
   },
-  slideLabel: {
+  slideName: {
     color: theme.foreground,
     fontSize: theme.pageTitleSize,
     fontWeight: '600',
+  },
+  slideLine: {
+    paddingHorizontal: theme.captionGap,
+    color: theme.mutedForeground,
+    fontSize: theme.labelSize,
+    textAlign: 'center',
   },
   controls: {
     flexDirection: 'row',
     justifyContent: 'center',
     gap: theme.actionGap,
   },
+  // A vertical carousel has its buttons beside it, pointing up and down.
+  sideBySide: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  besideFrame: {
+    flex: 1,
+  },
+  stackedControls: {
+    gap: theme.actionGap,
+  },
+  turnedButton: {
+    transform: [{ rotate: '90deg' }],
+  },
 })
 
-function showSlide(label: string) {
+function showSlide(slide: (typeof copy.slides)[number]) {
   return (
-    <CarouselItem key={label}>
+    <CarouselItem key={slide.name}>
       <View style={looks.plate}>
-        <Text style={looks.slideLabel}>{label}</Text>
+        <Text style={looks.slideName}>{slide.name}</Text>
+        <Text style={looks.slideLine}>{slide.line}</Text>
       </View>
     </CarouselItem>
   )
+}
+
+function pickDirectionLooks(orientation: CarouselSampleOrientation) {
+  if (orientation == 'vertical') {
+    return {
+      carousel: looks.sideBySide,
+      frame: [looks.frame, looks.besideFrame],
+      controls: looks.stackedControls,
+      button: looks.turnedButton,
+    }
+  }
+
+  return {
+    carousel: undefined,
+    frame: looks.frame,
+    controls: looks.controls,
+    button: undefined,
+  }
 }
 
 function showSampleCaption(caption: string, showsCaption: boolean) {
@@ -169,23 +202,31 @@ export function CarouselSample({
   const isDotRowShown = showsDots == true
   const shownCaption = showSampleCaption(caption, showsCaption)
   const sampleLook = pickSampleLook(fillsTile)
+  const directionLooks = pickDirectionLooks(orientation)
 
   return (
     <View style={sampleLook}>
       {shownCaption}
 
-      <Carousel orientation={orientation} visibleCount={visibleCount}>
-        <View style={looks.frame}>
+      <Carousel
+        orientation={orientation}
+        style={directionLooks.carousel}
+        visibleCount={visibleCount}
+      >
+        <View style={directionLooks.frame}>
           <CarouselContent style={looks.viewport}>
-            {SLIDE_LABELS.map(showSlide)}
+            {copy.slides.map(showSlide)}
           </CarouselContent>
         </View>
 
         {showDotRow(isDotRowShown)}
 
-        <View style={looks.controls}>
-          <CarouselPrevious label={copy.previous} />
-          <CarouselNext label={copy.next} />
+        <View style={directionLooks.controls}>
+          <CarouselPrevious
+            label={copy.previous}
+            style={directionLooks.button}
+          />
+          <CarouselNext label={copy.next} style={directionLooks.button} />
         </View>
       </Carousel>
     </View>

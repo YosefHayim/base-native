@@ -83,7 +83,7 @@ function SidebarLayout({ layout }: SidebarLayoutProps) {
         </Sidebar>
 
         <SidebarInset style={looks.inset}>
-          <SidebarTrigger />
+          <SidebarTrigger style={looks.trigger} />
           <Text style={looks.page}>{copy.pageTitle}</Text>
         </SidebarInset>
       </SidebarProvider>
@@ -97,7 +97,7 @@ function SidebarLayout({ layout }: SidebarLayoutProps) {
       </Sidebar>
 
       <SidebarInset style={looks.inset}>
-        <SidebarTrigger />
+        <SidebarTrigger style={looks.trigger} />
         <Text style={looks.page}>{copy.pageTitle}</Text>
       </SidebarInset>
     </SidebarProvider>
@@ -137,6 +137,11 @@ const looks = StyleSheet.create({
     color: theme.foreground,
     fontSize: theme.labelSize,
     fontWeight: '600',
+    paddingHorizontal: theme.fieldPaddingHorizontal,
+  },
+  trigger: {
+    // Lines the menu icon up with the page title under it.
+    marginStart: -10,
   },
   inset: {
     padding: theme.dialogPadding,

@@ -50,13 +50,18 @@ interface PageHeaderProps {
   supporting: string
   title: string
   entrance?: EntrancePreset
+  onPressPrimary?: () => void
+  onPressSecondary?: () => void
 }
 
 interface PageHeaderButton {
   id: string
   label: string
+  onPress: () => void
   variant: 'primary' | 'secondary'
 }
+
+function ignorePress() {}
 
 interface PageHeaderCopy {
   isCentered: boolean
@@ -141,7 +146,12 @@ function showAvatar(picture: PageHeaderPicture | null, showsAvatar: boolean) {
 
 function showHeaderButton(button: PageHeaderButton) {
   return (
-    <Button key={button.id} label={button.label} variant={button.variant} />
+    <Button
+      key={button.id}
+      label={button.label}
+      onPress={button.onPress}
+      variant={button.variant}
+    />
   )
 }
 
@@ -211,6 +221,8 @@ export function PageHeader({
   supporting,
   title,
   entrance = 'rise',
+  onPressPrimary = ignorePress,
+  onPressSecondary = ignorePress,
 }: PageHeaderProps) {
   const showsBanner = layoutShowsBanner(layout)
   const showsAvatar = layoutShowsAvatar(layout)
@@ -221,8 +233,18 @@ export function PageHeader({
   const shownCrumbs = showCrumbs(crumbs, isCentered)
 
   const headerButtons: readonly PageHeaderButton[] = [
-    { id: 'secondary', label: secondaryLabel, variant: 'secondary' },
-    { id: 'primary', label: primaryLabel, variant: 'primary' },
+    {
+      id: 'secondary',
+      label: secondaryLabel,
+      onPress: onPressSecondary,
+      variant: 'secondary',
+    },
+    {
+      id: 'primary',
+      label: primaryLabel,
+      onPress: onPressPrimary,
+      variant: 'primary',
+    },
   ]
 
   const shownHeader = showBesideOrCentered({
@@ -251,6 +273,8 @@ export function PageHeader({
 const bannerBandHeight = 160
 const headerBorderWidth = 1
 const headerFill = 1
+// With less room than this, the buttons wrap below instead of squeezing text.
+const identityComfortWidth = 280
 
 const looks = StyleSheet.create({
   header: {
@@ -274,6 +298,7 @@ const looks = StyleSheet.create({
   },
   beside: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
     alignItems: 'center',
     justifyContent: 'space-between',
     gap: theme.dialogGap,
@@ -284,6 +309,7 @@ const looks = StyleSheet.create({
     alignItems: 'center',
     flexGrow: headerFill,
     flexShrink: headerFill,
+    flexBasis: identityComfortWidth,
     gap: theme.dialogGap,
   },
   titleBlock: {

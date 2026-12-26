@@ -1,4 +1,6 @@
+import { useState } from 'react'
 import {
+  type LayoutChangeEvent,
   type StyleProp,
   StyleSheet,
   Text,
@@ -38,43 +40,24 @@ interface RadarLabelPlaced {
   top: number
 }
 
-function showRing(ring: RadarRingDrawn) {
-  return (
-    <Polygon
-      key={ring.portion}
-      fill={theme.transparent}
-      points={ring.outline}
-      stroke={theme.border}
-      strokeWidth={gridStroke}
-    />
-  )
+interface RadarPoint {
+  x: number
+  y: number
 }
 
-function showSpoke(spoke: RadarSpokeDrawn) {
-  return (
-    <Line
-      key={spoke.label}
-      stroke={theme.border}
-      strokeWidth={gridStroke}
-      x1={chartCenter}
-      x2={spoke.x}
-      y1={chartCenter}
-      y2={spoke.y}
-    />
-  )
+interface RadarPointPlace {
+  center: number
+  radius: number
+  index: number
+  count: number
+  portion: number
 }
 
-function showScoreLabel(placed: RadarLabelPlaced) {
-  const place = {
-    left: placed.left,
-    top: placed.top,
-  }
-
-  return (
-    <Text key={placed.label} style={[looks.label, place]}>
-      {placed.label}
-    </Text>
-  )
+interface RadarShape {
+  radius: number
+  labelRadius: number
+  center: number
+  labelBoxWidth: number
 }
 
 export function RadarChart({
@@ -82,104 +65,137 @@ export function RadarChart({
   style,
   entrance = 'rise',
 }: RadarChartProps) {
-  const hasNoScores = scores.length == 0
+  const [side, setSide] = useState(widestSide)
 
-  if (hasNoScores) {
+  function measureSide(event: LayoutChangeEvent) {
+    const roomWidth = event.nativeEvent.layout.width
+
+    if (roomWidth > 0) {
+      setSide(Math.min(roomWidth, widestSide))
+    }
+  }
+
+  const callerLook = StyleSheet.flatten(style)
+  const boxSpan = readBoxSpan(callerLook, widestSide)
+
+  if (scores.length == 0) {
     return (
-      <Entrance preset={entrance} style={[looks.chart, style]}>
-        <View style={[looks.chart, style]} />
+      <Entrance preset={entrance} style={[looks.chart, boxSpan, style]}>
+        <View style={looks.drawing} />
       </Entrance>
     )
   }
 
+  const shape = readRadarShape(side)
   const scoreCount = scores.length
 
+  function readScorePlace(index: number, portion: number): RadarPoint {
+    return readRadarPoint({
+      center: shape.center,
+      radius: shape.radius,
+      index,
+      count: scoreCount,
+      portion,
+    })
+  }
+
   function readRing(portion: number): RadarRingDrawn {
-    const points: RadarPoint[] = []
-
-    for (let index = 0; index < scoreCount; index += 1) {
-      const point = readRadarPoint({
-        center: chartCenter,
-        radius: chartRadius,
-        index,
-        count: scoreCount,
-        portion,
-      })
-
-      points.push(point)
-    }
+    const spokePlaces = Array.from(scores.keys())
+    const points = spokePlaces.map(function readRingCorner(index) {
+      return readScorePlace(index, portion)
+    })
 
     const outline = joinRadarPoints(points)
 
-    return {
-      outline,
-      portion,
-    }
+    return { outline, portion }
   }
 
   function readSpoke(score: RadarScore, index: number): RadarSpokeDrawn {
-    const point = readRadarPoint({
-      center: chartCenter,
-      radius: chartRadius,
-      index,
-      count: scoreCount,
-      portion: fullReach,
-    })
+    const point = readScorePlace(index, fullReach)
 
-    return {
-      label: score.label,
-      x: point.x,
-      y: point.y,
-    }
+    return { label: score.label, x: point.x, y: point.y }
   }
 
   function readScorePoint(score: RadarScore, index: number): RadarPoint {
-    const point = readRadarPoint({
-      center: chartCenter,
-      radius: chartRadius,
-      index,
-      count: scoreCount,
-      portion: score.portion,
-    })
-
-    return point
+    return readScorePlace(index, score.portion)
   }
 
   function placeScoreLabel(score: RadarScore, index: number): RadarLabelPlaced {
     const point = readRadarPoint({
-      center: chartCenter,
-      radius: labelRadius,
+      center: shape.center,
+      radius: shape.labelRadius,
       index,
       count: scoreCount,
       portion: fullReach,
     })
 
-    const left = point.x - labelBoxHalf
-    const top = point.y - labelLineHalf
-
     return {
       label: score.label,
-      left,
-      top,
+      left: point.x - shape.labelBoxWidth / 2,
+      top: point.y - labelLineHalf,
     }
   }
 
   const rings = ringPortions.map(readRing)
   const spokes = scores.map(readSpoke)
-  const scorePointList = scores.map(readScorePoint)
-  const scoreOutline = joinRadarPoints(scorePointList)
-
+  const scorePoints = scores.map(readScorePoint)
+  const scoreOutline = joinRadarPoints(scorePoints)
   const labels = scores.map(placeScoreLabel)
   const chartLabel = readChartLabel(scores)
 
+  // The shape rarely reaches the top and bottom of its square, so the box is
+  // cut down to what is drawn.
+  const labelTops = labels.map(function readLabelTop(label) {
+    return label.top
+  })
+  const cropTop = Math.min(...labelTops, shape.center - shape.radius)
+  const labelBottoms = labels.map(function readLabelBottom(label) {
+    return label.top + labelLineHeight
+  })
+  const cropBottom = Math.max(...labelBottoms)
+  const height = cropBottom - cropTop
+
+  function showSpoke(spoke: RadarSpokeDrawn) {
+    return (
+      <Line
+        key={spoke.label}
+        stroke={theme.border}
+        strokeWidth={gridStroke}
+        x1={shape.center}
+        x2={spoke.x}
+        y1={shape.center}
+        y2={spoke.y}
+      />
+    )
+  }
+
+  function showScoreLabel(placed: RadarLabelPlaced) {
+    const place = {
+      left: placed.left,
+      top: placed.top - cropTop,
+      width: shape.labelBoxWidth,
+    }
+
+    return (
+      <Text key={placed.label} numberOfLines={1} style={[looks.label, place]}>
+        {placed.label}
+      </Text>
+    )
+  }
+
   return (
-    <Entrance preset={entrance} style={[looks.chart, style]}>
+    <Entrance preset={entrance} style={[looks.chart, boxSpan, style]}>
       <View
         accessibilityLabel={chartLabel}
         accessible={true}
-        style={[looks.chart, style]}
+        onLayout={measureSide}
+        style={looks.drawing}
       >
-        <Svg height={chartSide} width={chartSide}>
+        <Svg
+          height={height}
+          viewBox={`0 ${cropTop} ${side} ${height}`}
+          width={side}
+        >
           {rings.map(showRing)}
 
           {spokes.map(showSpoke)}
@@ -200,21 +216,46 @@ export function RadarChart({
   )
 }
 
-const chartRadius = 104
-const labelBoxWidth = 96
+function showRing(ring: RadarRingDrawn) {
+  return (
+    <Polygon
+      key={ring.portion}
+      fill={theme.transparent}
+      points={ring.outline}
+      stroke={theme.border}
+      strokeWidth={gridStroke}
+    />
+  )
+}
+
+const widestSide = 312
+const wideLabelBox = 72
+const narrowLabelBox = 50
+const narrowSide = 220
 const labelLineHeight = 18
-const labelGap = 14
+const wideLabelGap = 14
+const narrowLabelGap = 6
 const edgePad = 2
 
 const labelLineHalf = labelLineHeight / 2
-const labelBoxHalf = labelBoxWidth / 2
-const labelRadius = chartRadius + labelGap + labelLineHalf
-const chartSide = (labelRadius + labelBoxHalf + edgePad) * 2
+
+const gridStroke = 1
+const scoreStroke = 2
+const scoreFillOpacity = 0.16
+const quarterReach = 0.25
+const halfReach = 0.5
+const threeQuarterReach = 0.75
+const fullReach = 1
+
+const ringPortions = [quarterReach, halfReach, threeQuarterReach, fullReach]
 
 const looks = StyleSheet.create({
   chart: {
-    height: chartSide,
-    width: chartSide,
+    width: '100%',
+  },
+  drawing: {
+    width: '100%',
+    flexGrow: 1,
   },
   label: {
     color: theme.foreground,
@@ -223,9 +264,25 @@ const looks = StyleSheet.create({
     lineHeight: labelLineHeight,
     position: 'absolute',
     textAlign: 'center',
-    width: labelBoxWidth,
   },
 })
+
+function readRadarShape(side: number): RadarShape {
+  const center = side / 2
+  let labelBoxWidth = wideLabelBox
+  let labelGap = wideLabelGap
+
+  // A narrow chart gives the labels less room, so the shape stays readable.
+  if (side < narrowSide) {
+    labelBoxWidth = narrowLabelBox
+    labelGap = narrowLabelGap
+  }
+
+  const labelRadius = center - labelBoxWidth / 2 - edgePad
+  const radius = labelRadius - labelGap - labelLineHalf
+
+  return { radius, labelRadius, center, labelBoxWidth }
+}
 
 function joinCoordinate(point: RadarPoint): string {
   return `${point.x},${point.y}`
@@ -249,28 +306,17 @@ function readChartLabel(scores: readonly RadarScore[]): string {
 
   return summaries.join('. ')
 }
-const gridStroke = 1
-const scoreStroke = 2
-const scoreFillOpacity = 0.16
-const quarterReach = 0.25
-const halfReach = 0.5
-const threeQuarterReach = 0.75
-const fullReach = 1
-const chartCenter = chartSide / 2
 
-const ringPortions = [quarterReach, halfReach, threeQuarterReach, fullReach]
+// A width from the user replaces the cap, so the frame is the box they see.
+export function readBoxSpan(
+  callerLook: ViewStyle | null | undefined,
+  widest: number,
+) {
+  if (callerLook?.width != null) {
+    return null
+  }
 
-interface RadarPoint {
-  x: number
-  y: number
-}
-
-interface RadarPointPlace {
-  center: number
-  radius: number
-  index: number
-  count: number
-  portion: number
+  return { maxWidth: widest }
 }
 
 export function readRadarPoint(place: RadarPointPlace): RadarPoint {

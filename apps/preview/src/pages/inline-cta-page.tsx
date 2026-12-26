@@ -1,6 +1,7 @@
 import copy from '@/copy/inline-cta.json'
 import { ComponentPage } from '@/docs/component-page'
 import { InlineCtaPreview } from '@/pages/inline-cta-preview'
+import { InlineCtaShowcase } from '@/pages/inline-cta-showcase'
 
 export function InlineCtaPage() {
   return (
@@ -13,6 +14,7 @@ export function InlineCtaPage() {
         installCommand: copy.installCommand,
         manualImport: copy.manualImport,
       }}
+      showcase={<InlineCtaShowcase />}
       title={copy.title}
     >
       <InlineCtaPreview />

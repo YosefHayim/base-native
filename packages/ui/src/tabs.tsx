@@ -11,6 +11,7 @@ import {
   type LayoutChangeEvent,
   Platform,
   Pressable,
+  type PressableStateCallbackType,
   type StyleProp,
   StyleSheet,
   Text,
@@ -119,7 +120,11 @@ function TriggerLabel({
 
   const labelLook = pickTriggerLabel(isSelected, variant)
 
-  return <Text style={labelLook}>{children}</Text>
+  return (
+    <Text numberOfLines={1} style={labelLook}>
+      {children}
+    </Text>
+  )
 }
 
 export function Tabs({
@@ -315,7 +320,9 @@ export function TabsTrigger({
     })
   }
 
-  function pickPressableLook(): StyleProp<ViewStyle> {
+  function pickPressableLook({
+    pressed,
+  }: PressableStateCallbackType): StyleProp<ViewStyle> {
     const isPressBlocked = isDisabled
 
     if (isPressBlocked) {
@@ -328,10 +335,12 @@ export function TabsTrigger({
       ]
     }
 
+    if (pressed) {
+      return [looks.trigger, looks.triggerClear, axis, looks.pressed, extraLook]
+    }
+
     return [looks.trigger, looks.triggerClear, axis, extraLook]
   }
-
-  const triggerLook = pickPressableLook()
 
   return (
     <Pressable
@@ -339,7 +348,7 @@ export function TabsTrigger({
       accessibilityState={{ disabled: isDisabled, selected: isSelected }}
       disabled={isDisabled}
       onLayout={handleTriggerLayout}
-      style={triggerLook}
+      style={pickPressableLook}
       onPress={handleTriggerPress}
     >
       <TriggerLabel isSelected={isSelected} variant={listFields.variant}>
@@ -474,6 +483,9 @@ const looks = StyleSheet.create({
   },
   disabled: {
     opacity: theme.disabledOpacity,
+  },
+  pressed: {
+    opacity: 0.6,
   },
   label: {
     fontSize: theme.labelSize,

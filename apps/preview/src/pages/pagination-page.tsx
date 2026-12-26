@@ -1,6 +1,7 @@
 import copy from '@/copy/pagination.json'
 import { ComponentPage } from '@/docs/component-page'
 import { PaginationPreview } from '@/pages/pagination-preview'
+import { PaginationShowcase } from '@/pages/pagination-showcase'
 
 export function PaginationPage() {
   return (
@@ -13,6 +14,7 @@ export function PaginationPage() {
         installCommand: copy.installCommand,
         manualImport: copy.manualImport,
       }}
+      showcase={<PaginationShowcase />}
       title={copy.title}
     >
       <PaginationPreview />

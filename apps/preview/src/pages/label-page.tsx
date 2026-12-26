@@ -1,6 +1,7 @@
 import copy from '@/copy/label.json'
 import { ComponentPage } from '@/docs/component-page'
 import { LabelPreview } from '@/pages/label-preview'
+import { LabelShowcase } from '@/pages/label-showcase'
 
 export function LabelPage() {
   return (
@@ -13,6 +14,7 @@ export function LabelPage() {
         installCommand: copy.installCommand,
         manualImport: copy.manualImport,
       }}
+      showcase={<LabelShowcase />}
       title={copy.title}
     >
       <LabelPreview />

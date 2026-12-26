@@ -438,6 +438,14 @@ export function SwipeAction({
     const plate = pickButtonPlate(tone)
     const labelLook = pickButtonLabel(tone)
 
+    function pickPressedLook({ pressed }: { pressed: boolean }) {
+      if (pressed) {
+        return [looks.menuButton, plate, looks.pressed]
+      }
+
+      return [looks.menuButton, plate]
+    }
+
     function handlePressMenuButton() {
       const session = sessionRef.current
       const isMissingSession = session == null
@@ -461,7 +469,7 @@ export function SwipeAction({
         accessibilityRole="button"
         key={button.name}
         onPress={handlePressMenuButton}
-        style={[looks.menuButton, plate]}
+        style={pickPressedLook}
       >
         <Text style={labelLook}>{button.label}</Text>
       </Pressable>
@@ -559,6 +567,9 @@ const looks = StyleSheet.create({
   dangerPlate: {
     backgroundColor: theme.destructive,
   },
+  pressed: {
+    opacity: 0.8,
+  },
   plainLabel: {
     color: theme.primaryForeground,
     fontSize: theme.labelSize,
@@ -580,6 +591,7 @@ const looks = StyleSheet.create({
     gap: theme.captionGap,
     paddingHorizontal: theme.buttonPaddingHorizontal,
     paddingVertical: theme.fieldPaddingHorizontal,
+    userSelect: 'none',
   },
   title: {
     color: theme.foreground,

@@ -1,7 +1,9 @@
-import { describe, expect, test } from 'vitest'
+import { describe, expect, test, vi } from 'vitest'
 
+import { pressButton } from '../press-button'
 import {
   MARKETING_CONTENT_VARIANTS,
+  MarketingContentSection,
   type MarketingContentVariant,
   readContentLayout,
 } from './marketing-content-rich-text-sections'
@@ -99,5 +101,44 @@ function describesLayoutTable() {
     givesTheSecondRichTextDesignACalloutButNoAside,
   )
 }
+
+function tellsTheAppWhenTheMainButtonIsPressed() {
+  const onPrimaryPress = vi.fn()
+  const content = {
+    eyebrow: 'Notes',
+    title: 'The week view',
+    summary: 'One screen.',
+    imageLabel: 'Week view',
+    imageCaption: 'The week view',
+    authorLabel: 'Lena',
+    publishedLabel: '8 Feb 2027',
+    readingTimeLabel: '4 min',
+    noteLabel: 'Note',
+    paragraphs: [],
+    bullets: [],
+    quoteText: 'Calm.',
+    quoteSource: 'Lena',
+    primaryActionLabel: 'Open week view',
+    secondaryActionLabel: 'Read the guide',
+    contentsTitle: 'Contents',
+    relatedTitle: 'Related',
+    links: [],
+    blocks: [],
+  }
+  const section = MarketingContentSection({
+    content,
+    onPrimaryPress,
+    variant: 'simple05',
+  })
+
+  pressButton(section, 'Open week view')
+
+  expect(onPrimaryPress).toHaveBeenCalledOnce()
+}
+
+test(
+  'tells the app when the main button is pressed',
+  tellsTheAppWhenTheMainButtonIsPressed,
+)
 
 describe('marketing content section layouts', describesLayoutTable)

@@ -207,7 +207,7 @@ function ViewerControl({ label, mark, isQuiet, onPress }: ViewerControlProps) {
       style={pickLook}
     >
       <Icon
-        color="secondaryForeground"
+        color={theme.viewerInk}
         height={VIEWER_MARK_SIZE}
         name={mark}
         width={VIEWER_MARK_SIZE}
@@ -239,8 +239,10 @@ function PictureCaption({ picture }: ShownPictureProps) {
   }
 
   return (
-    <View style={looks.captionPlate}>
-      <Text style={looks.caption}>{picture.label}</Text>
+    <View style={looks.captionLine}>
+      <View style={looks.captionPlate}>
+        <Text style={looks.caption}>{picture.label}</Text>
+      </View>
     </View>
   )
 }
@@ -673,10 +675,13 @@ export function ImageViewer({
   )
 }
 
+// Weaker than other disabled controls: on black, half strength still looks ready.
+const QUIET_CONTROL_OPACITY = 0.3
+
 const looks = StyleSheet.create({
   screen: {
     flex: 1,
-    backgroundColor: theme.primary,
+    backgroundColor: theme.viewerBackground,
   },
   frame: {
     alignSelf: 'stretch',
@@ -684,11 +689,11 @@ const looks = StyleSheet.create({
     height: FRAME_HEIGHT,
     borderRadius: theme.radiusLarge,
     overflow: 'hidden',
-    backgroundColor: theme.primary,
+    backgroundColor: theme.viewerBackground,
   },
   stage: {
     flex: 1,
-    backgroundColor: theme.primary,
+    backgroundColor: theme.viewerBackground,
   },
   topBar: {
     flexDirection: 'row',
@@ -698,7 +703,7 @@ const looks = StyleSheet.create({
     gap: theme.actionGap,
   },
   placeCaption: {
-    color: theme.primaryForeground,
+    color: theme.viewerInk,
     fontSize: theme.labelSize,
     fontWeight: '600',
   },
@@ -717,11 +722,14 @@ const looks = StyleSheet.create({
     width: '100%',
     height: '100%',
   },
-  captionPlate: {
+  captionLine: {
     position: 'absolute',
     start: theme.dialogGap,
     end: theme.dialogGap,
     bottom: theme.dialogGap,
+    alignItems: 'center',
+  },
+  captionPlate: {
     paddingVertical: theme.captionGap,
     paddingHorizontal: theme.buttonPaddingSmall,
     borderRadius: theme.radiusMedium,
@@ -729,7 +737,7 @@ const looks = StyleSheet.create({
     alignItems: 'center',
   },
   caption: {
-    color: theme.primaryForeground,
+    color: theme.viewerInk,
     fontSize: theme.titleSize,
     fontWeight: '600',
   },
@@ -745,19 +753,19 @@ const looks = StyleSheet.create({
     width: theme.controlHeight,
     height: theme.controlHeight,
     borderRadius: theme.radiusMedium,
-    backgroundColor: theme.secondary,
+    backgroundColor: theme.viewerControl,
     alignItems: 'center',
     justifyContent: 'center',
     flexShrink: 0,
   },
   controlPressed: {
-    backgroundColor: theme.secondaryPressed,
+    backgroundColor: theme.viewerControlPressed,
   },
   quiet: {
-    opacity: theme.disabledOpacity,
+    opacity: QUIET_CONTROL_OPACITY,
   },
   zoomCaption: {
-    color: theme.primaryForeground,
+    color: theme.viewerInk,
     fontSize: theme.labelSize,
     fontWeight: '600',
     textAlign: 'center',

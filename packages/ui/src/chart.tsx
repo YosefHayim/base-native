@@ -1,5 +1,6 @@
-import { createContext, type ReactNode } from 'react'
+import { createContext, type ReactNode, useContext, useState } from 'react'
 import {
+  type LayoutChangeEvent,
   type StyleProp,
   StyleSheet,
   Text,
@@ -30,6 +31,7 @@ interface TooltipWordsProps {
 interface ChartLegendNameProps {
   name: string
   swatch?: string
+  isHollow?: boolean
 }
 
 interface ChartContainerProps {
@@ -74,6 +76,7 @@ type ChartBarsAxis = 'vertical' | 'horizontal'
 interface NamedSwatch {
   name: string
   swatch: string
+  isHollow: boolean
 }
 
 interface PlacedPoint {
@@ -97,6 +100,7 @@ interface DrawnLine {
   name: string
   path: string
   swatch: string
+  dash: string
 }
 
 interface DrawnDot {
@@ -112,6 +116,7 @@ interface LineBundle {
 }
 
 interface DrawnBar {
+  isHollow: boolean
   height: number
   name: string
   swatch: string
@@ -121,6 +126,7 @@ interface DrawnBar {
 }
 
 interface LineSeriesPlace {
+  plotWidth: number
   peak: number
   series: ChartSeries
   seriesIndex: number
@@ -128,6 +134,7 @@ interface LineSeriesPlace {
 }
 
 interface BarPlace {
+  plotWidth: number
   peak: number
   series: ChartSeries
   seriesCount: number
@@ -144,8 +151,8 @@ interface VerticalMarks {
 
 interface ChartFrameProps {
   children: ReactNode
+  gap: ViewStyle['gap']
   series: readonly ChartSeries[]
-  style?: StyleProp<ViewStyle>
 }
 
 interface ChartSeriesPlotProps {
@@ -185,8 +192,9 @@ function TooltipWords({ copy, wordLook }: TooltipWordsProps) {
 function ChartLegendName({
   name,
   swatch = theme.primary,
+  isHollow = false,
 }: ChartLegendNameProps) {
-  const markLook = { backgroundColor: swatch }
+  const markLook = readLegendMarkLook(swatch, isHollow)
 
   return (
     <View style={looks.nameGroup}>
@@ -259,6 +267,7 @@ function showNamedSwatch(namedSwatch: NamedSwatch) {
       key={namedSwatch.name}
       name={namedSwatch.name}
       swatch={namedSwatch.swatch}
+      isHollow={namedSwatch.isHollow}
     />
   )
 }
@@ -281,33 +290,11 @@ function showSpreadTick(tick: NamedTick) {
   )
 }
 
-function showCategoryLabel(label: string) {
-  return (
-    <Text key={label} style={looks.categoryLabel}>
-      {label}
-    </Text>
-  )
-}
-
 function showSideLabel(label: string) {
   return (
     <View key={label} style={looks.sideLabelSlot}>
       <Text style={looks.sideLabel}>{label}</Text>
     </View>
-  )
-}
-
-function showHorizontalGrid(offset: number) {
-  return (
-    <Line
-      key={offset}
-      stroke={theme.border}
-      strokeWidth={gridStroke}
-      x1={0}
-      x2={plotWidth}
-      y1={offset}
-      y2={offset}
-    />
   )
 }
 
@@ -338,6 +325,7 @@ function showSeriesLine(line: DrawnLine) {
       d={line.path}
       fill={theme.transparent}
       stroke={line.swatch}
+      strokeDasharray={line.dash}
       strokeLinecap="round"
       strokeLinejoin="round"
       strokeWidth={lineThickness}
@@ -372,6 +360,24 @@ function showBar(bar: DrawnBar) {
     return null
   }
 
+  if (bar.isHollow) {
+    // The outline is drawn inside the bar so hollow and solid bars match.
+    const halfOutline = barOutline / 2
+
+    return (
+      <Rect
+        key={bar.name}
+        fill={theme.background}
+        height={Math.max(bar.height - barOutline, 0)}
+        stroke={bar.swatch}
+        strokeWidth={barOutline}
+        width={Math.max(bar.width - barOutline, 0)}
+        x={bar.x + halfOutline}
+        y={bar.y + halfOutline}
+      />
+    )
+  }
+
   return (
     <Rect
       key={bar.name}
@@ -384,21 +390,39 @@ function showBar(bar: DrawnBar) {
   )
 }
 
-function ChartFrame({ children, series, style }: ChartFrameProps) {
+function ChartFrame({
+  children,
+  gap = theme.captionGap,
+  series,
+}: ChartFrameProps) {
   const chartLabel = readChartSummary(series)
   const namedSwatches = series.map(readNamedSwatch)
+  const [width, setWidth] = useState(widestChart)
+
+  function measureWidth(event: LayoutChangeEvent) {
+    const roomWidth = event.nativeEvent.layout.width
+
+    if (roomWidth > sideColumnWidth) {
+      setWidth(Math.min(roomWidth, widestChart))
+    }
+  }
 
   return (
     <View
       accessibilityLabel={chartLabel}
       accessible={true}
-      style={[looks.chart, style]}
+      onLayout={measureWidth}
+      style={[looks.drawing, { gap }]}
     >
       <ChartLegend>
-        <View style={looks.legend}>{namedSwatches.map(showNamedSwatch)}</View>
+        <View style={[looks.legend, looks.plotLegend]}>
+          {namedSwatches.map(showNamedSwatch)}
+        </View>
       </ChartLegend>
 
-      {children}
+      <sharedPlotWidth.Provider value={width - sideColumnWidth}>
+        {children}
+      </sharedPlotWidth.Provider>
     </View>
   )
 }
@@ -409,6 +433,47 @@ function VerticalAxis({
   labels,
   ticks,
 }: VerticalAxisProps) {
+  const plotWidth = useContext(sharedPlotWidth)
+  const plotSpan = { width: plotWidth }
+  const slotWidth = plotWidth / labels.length
+  const isCrowded = slotWidth < narrowestCategory
+  const doubleSlot = { width: slotWidth + slotWidth }
+
+  // A narrow plot names every second category, each across two slots.
+  function showCategoryLabel(label: string, labelIndex: number) {
+    if (!isCrowded) {
+      return (
+        <Text key={label} style={looks.categoryLabel}>
+          {label}
+        </Text>
+      )
+    }
+
+    const isNamed = labelIndex % 2 == 0
+
+    return (
+      <View key={label} style={looks.crowdedSlot}>
+        {isNamed && (
+          <Text style={[looks.crowdedLabel, doubleSlot]}>{label}</Text>
+        )}
+      </View>
+    )
+  }
+
+  function showHorizontalGrid(offset: number) {
+    return (
+      <Line
+        key={offset}
+        stroke={theme.border}
+        strokeWidth={gridStroke}
+        x1={0}
+        x2={plotWidth}
+        y1={offset}
+        y2={offset}
+      />
+    )
+  }
+
   return (
     <>
       <View style={looks.plotRow}>
@@ -420,12 +485,15 @@ function VerticalAxis({
         </Svg>
       </View>
 
-      <View style={looks.categoryRow}>{labels.map(showCategoryLabel)}</View>
+      <View style={[looks.categoryRow, plotSpan]}>
+        {labels.map(showCategoryLabel)}
+      </View>
     </>
   )
 }
 
 function LinePlot({ series }: ChartSeriesPlotProps) {
+  const plotWidth = useContext(sharedPlotWidth)
   const marks = readVerticalMarks(series)
   const slotCount = marks.labels.length
 
@@ -434,6 +502,7 @@ function LinePlot({ series }: ChartSeriesPlotProps) {
     seriesIndex: number,
   ): LineBundle {
     return placeLineSeries({
+      plotWidth,
       peak: marks.peak,
       series: chartSeries,
       seriesIndex,
@@ -468,12 +537,14 @@ function LinePlot({ series }: ChartSeriesPlotProps) {
 }
 
 function GroupedPlot({ series }: ChartSeriesPlotProps) {
+  const plotWidth = useContext(sharedPlotWidth)
   const marks = readVerticalMarks(series)
   const slotCount = marks.labels.length
   const seriesCount = series.length
 
   function placeSeries(chartSeries: ChartSeries, seriesIndex: number) {
     return placeVerticalBars({
+      plotWidth,
       peak: marks.peak,
       series: chartSeries,
       seriesCount,
@@ -497,16 +568,19 @@ function GroupedPlot({ series }: ChartSeriesPlotProps) {
 }
 
 function SidewaysPlot({ series }: ChartSeriesPlotProps) {
+  const plotWidth = useContext(sharedPlotWidth)
+  const plotSpan = { width: plotWidth }
   const peak = readChartPeak(series)
   const labels = readChartLabels(series)
   const slotCount = labels.length
 
   const seriesCount = series.length
-  const gridOffsets = readHorizontalGrid(peak)
+  const gridOffsets = readHorizontalGrid(peak, plotWidth)
   const ticks = readSpreadTicks(peak)
 
   function placeSeries(chartSeries: ChartSeries, seriesIndex: number) {
     return placeHorizontalBars({
+      plotWidth,
       peak,
       series: chartSeries,
       seriesCount,
@@ -529,7 +603,7 @@ function SidewaysPlot({ series }: ChartSeriesPlotProps) {
         </Svg>
       </View>
 
-      <View style={looks.tickRow}>{ticks.map(showSpreadTick)}</View>
+      <View style={[looks.tickRow, plotSpan]}>{ticks.map(showSpreadTick)}</View>
     </>
   )
 }
@@ -541,20 +615,21 @@ export function ChartLine({
 }: ChartLineProps) {
   const slotCount = readSlotCount(series)
   const isThereNoReading = slotCount == 0
+  const callerLook = StyleSheet.flatten(style)
+  const boxSpan = readBoxSpan(callerLook, widestChart)
+  const boxLook = [looks.chart, boxSpan, style]
 
   if (isThereNoReading) {
-    const chartStyle = [looks.chart, style]
-
     return (
-      <Entrance preset={entrance} style={chartStyle}>
-        <View style={chartStyle} />
+      <Entrance preset={entrance} style={boxLook}>
+        <View style={looks.drawing} />
       </Entrance>
     )
   }
 
   return (
-    <Entrance preset={entrance}>
-      <ChartFrame series={series} style={style}>
+    <Entrance preset={entrance} style={boxLook}>
+      <ChartFrame gap={callerLook?.gap} series={series}>
         <LinePlot series={series} />
       </ChartFrame>
     </Entrance>
@@ -570,12 +645,14 @@ export function ChartBars({
   const slotCount = readSlotCount(series)
   const isThereNoReading = slotCount == 0
 
-  if (isThereNoReading) {
-    const chartStyle = [looks.chart, style]
+  const callerLook = StyleSheet.flatten(style)
+  const boxSpan = readBoxSpan(callerLook, widestChart)
+  const boxLook = [looks.chart, boxSpan, style]
 
+  if (isThereNoReading) {
     return (
-      <Entrance preset={entrance} style={chartStyle}>
-        <View style={chartStyle} />
+      <Entrance preset={entrance} style={boxLook}>
+        <View style={looks.drawing} />
       </Entrance>
     )
   }
@@ -584,8 +661,8 @@ export function ChartBars({
 
   if (isHorizontal) {
     return (
-      <Entrance preset={entrance}>
-        <ChartFrame series={series} style={style}>
+      <Entrance preset={entrance} style={boxLook}>
+        <ChartFrame gap={callerLook?.gap} series={series}>
           <SidewaysPlot series={series} />
         </ChartFrame>
       </Entrance>
@@ -593,25 +670,39 @@ export function ChartBars({
   }
 
   return (
-    <Entrance preset={entrance}>
-      <ChartFrame series={series} style={style}>
+    <Entrance preset={entrance} style={boxLook}>
+      <ChartFrame gap={callerLook?.gap} series={series}>
         <GroupedPlot series={series} />
       </ChartFrame>
     </Entrance>
   )
 }
 
+// A width from the user replaces the cap, so the frame is the box they see.
+export function readBoxSpan(
+  callerLook: ViewStyle | null | undefined,
+  widest: number,
+) {
+  if (callerLook?.width != null) {
+    return null
+  }
+
+  return { maxWidth: widest }
+}
+
 const MARK_SIZE = 8
 
 const chartHeight = 200
 const lineThickness = 2
+const barOutline = 2
 const tooltipBorderWidth = 1
-const plotWidth = 264
+const widestPlot = 264
+const narrowestCategory = 46
 const plotHeight = 144
 const sideColumnWidth = 48
 const plotPad = 8
 const labelLineHeight = 16
-const chartWidth = sideColumnWidth + plotWidth
+const widestChart = sideColumnWidth + widestPlot
 
 const looks = StyleSheet.create({
   column: {
@@ -650,8 +741,12 @@ const looks = StyleSheet.create({
   },
   legend: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
     alignItems: 'center',
     gap: theme.dialogGap,
+  },
+  plotLegend: {
+    marginLeft: sideColumnWidth,
   },
   nameGroup: {
     flexDirection: 'row',
@@ -663,8 +758,11 @@ const looks = StyleSheet.create({
     fontSize: theme.labelSize,
   },
   chart: {
-    gap: theme.captionGap,
-    width: chartWidth,
+    width: '100%',
+  },
+  drawing: {
+    width: '100%',
+    flexGrow: 1,
   },
   plotRow: {
     flexDirection: 'row',
@@ -679,6 +777,7 @@ const looks = StyleSheet.create({
     right: theme.captionGap,
     color: theme.mutedForeground,
     fontSize: theme.labelSize,
+    fontVariant: ['tabular-nums'],
     lineHeight: labelLineHeight,
     textAlign: 'right',
   },
@@ -686,11 +785,20 @@ const looks = StyleSheet.create({
     flexDirection: 'row',
     height: labelLineHeight,
     marginLeft: sideColumnWidth,
-    width: plotWidth,
   },
   categoryLabel: {
     color: theme.mutedForeground,
     flex: 1,
+    fontSize: theme.labelSize,
+    lineHeight: labelLineHeight,
+    textAlign: 'center',
+  },
+  crowdedSlot: {
+    alignItems: 'center',
+    flex: 1,
+  },
+  crowdedLabel: {
+    color: theme.mutedForeground,
     fontSize: theme.labelSize,
     lineHeight: labelLineHeight,
     textAlign: 'center',
@@ -714,9 +822,9 @@ const looks = StyleSheet.create({
     justifyContent: 'space-between',
     marginLeft: sideColumnWidth,
     paddingHorizontal: plotPad,
-    width: plotWidth,
   },
   spreadTick: {
+    fontVariant: ['tabular-nums'],
     color: theme.mutedForeground,
     fontSize: theme.labelSize,
     lineHeight: labelLineHeight,
@@ -839,31 +947,62 @@ function readSwatch(seriesIndex: number): string {
   const isForeground = swatchSlot == 1
 
   if (isForeground) {
-    return theme.foreground
+    return theme.mutedForeground
   }
 
   const isMuted = swatchSlot == 2
 
   if (isMuted) {
-    return theme.mutedForeground
+    return theme.foreground
   }
 
-  return theme.border
+  return theme.ring
+}
+
+// Every second series is outlined, so two series never differ by colour alone.
+function isHollowSeries(seriesIndex: number): boolean {
+  return seriesIndex % 2 == 1
+}
+
+// A dash pattern of "0" draws a solid line.
+function readLineDash(seriesIndex: number): string {
+  const lineDashes = ['0', '6 4', '2 4', '10 4']
+  const dash = lineDashes[seriesIndex % lineDashes.length]
+
+  if (dash == null) {
+    return '0'
+  }
+
+  return dash
+}
+
+function readLegendMarkLook(swatch: string, isHollow: boolean): ViewStyle {
+  if (isHollow) {
+    return {
+      backgroundColor: theme.background,
+      borderColor: swatch,
+      borderWidth: barOutline,
+    }
+  }
+
+  return { backgroundColor: swatch }
 }
 
 function readNamedSwatch(series: ChartSeries, index: number): NamedSwatch {
   const swatch = readSwatch(index)
+  const isHollow = isHollowSeries(index)
 
   return {
     name: series.name,
     swatch,
+    isHollow,
   }
 }
 
 function readTickLabel(amount: number): string {
-  const rounded = Math.round(amount)
+  const tenths = Math.round(amount * 10)
 
-  return String(rounded)
+  return String(tenths / 10)
 }
 
 function readAmountY(amount: number, peak: number): number {
@@ -873,7 +1012,8 @@ function readAmountY(amount: number, peak: number): number {
   return plotPad + innerHeight - raised
 }
 
-function readAmountX(amount: number, peak: number): number {
+function readAmountX(amount: number, peak: number, plotWidth: number): number {
+  const innerWidth = plotWidth - plotPad - plotPad
   const portion = amount / peak
   const span = portion * innerWidth
 
@@ -925,10 +1065,12 @@ function readVerticalGrid(peak: number): number[] {
   return [readAmountY(peak, peak), readAmountY(mid, peak), readAmountY(0, peak)]
 }
 
-function readHorizontalGrid(peak: number): number[] {
-  const mid = peak / 2
+function readHorizontalGrid(peak: number, plotWidth: number): number[] {
+  const amounts = [0, peak / 2, peak]
 
-  return [readAmountX(0, peak), readAmountX(mid, peak), readAmountX(peak, peak)]
+  return amounts.map(function placeGridLine(amount) {
+    return readAmountX(amount, peak, plotWidth)
+  })
 }
 
 function readSpreadTicks(peak: number): NamedTick[] {
@@ -997,7 +1139,7 @@ function placeLineSeries(place: LineSeriesPlace): LineBundle {
   const readings = readPlacedReadings(place.series, place.slotCount)
 
   function placeReading(reading: ChartReading, index: number): PlacedPoint {
-    const x = readSlotCenter(index, place.slotCount, plotWidth)
+    const x = readSlotCenter(index, place.slotCount, place.plotWidth)
     const y = readAmountY(reading.amount, place.peak)
 
     return {
@@ -1027,6 +1169,7 @@ function placeLineSeries(place: LineSeriesPlace): LineBundle {
       name: `${place.seriesIndex}-${place.series.name}`,
       path,
       swatch,
+      dash: readLineDash(place.seriesIndex),
     },
   }
 }
@@ -1050,7 +1193,7 @@ function readBarSpan(slotSpan: number, seriesCount: number): number {
 
 function placeVerticalBars(place: BarPlace): DrawnBar[] {
   const swatch = readSwatch(place.seriesIndex)
-  const slotSpan = plotWidth / place.slotCount
+  const slotSpan = place.plotWidth / place.slotCount
   const barWidth = readBarSpan(slotSpan, place.seriesCount)
   const gapCount = place.seriesCount - 1
   const groupWidth = barWidth * place.seriesCount + theme.captionGap * gapCount
@@ -1068,6 +1211,7 @@ function placeVerticalBars(place: BarPlace): DrawnBar[] {
 
     return {
       height,
+      isHollow: isHollowSeries(place.seriesIndex),
       name: `${place.seriesIndex}-${index}`,
       swatch,
       width: barWidth,
@@ -1094,12 +1238,13 @@ function placeHorizontalBars(place: BarPlace): DrawnBar[] {
     const groupTop = slotTop + (slotSpan - groupHeight) / 2
     const y = groupTop + place.seriesIndex * (barHeight + theme.captionGap)
 
-    const x = readAmountX(0, place.peak)
-    const end = readAmountX(reading.amount, place.peak)
+    const x = readAmountX(0, place.peak, place.plotWidth)
+    const end = readAmountX(reading.amount, place.peak, place.plotWidth)
     const width = end - x
 
     return {
       height: barHeight,
+      isHollow: isHollowSeries(place.seriesIndex),
       name: `${place.seriesIndex}-${index}`,
       swatch,
       width,
@@ -1130,7 +1275,7 @@ function readChartSummary(seriesList: readonly ChartSeries[]): string {
 const gridStroke = 1
 
 const innerHeight = plotHeight - plotPad - plotPad
-const innerWidth = plotWidth - plotPad - plotPad
+const sharedPlotWidth = createContext(widestPlot)
 const tickHalf = labelLineHeight / 2
 
 const sharedChart = createContext<ChartConfig | null>(null)

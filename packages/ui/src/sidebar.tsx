@@ -8,6 +8,7 @@ import {
 import {
   Modal,
   Pressable,
+  type PressableStateCallbackType,
   type StyleProp,
   StyleSheet,
   Text,
@@ -683,13 +684,21 @@ function SidebarMenuButtonPress({
 }: SidebarMenuButtonPressProps) {
   const isLabelMissing = accessibilityLabel == null
 
+  function pickPressLook({ pressed }: PressableStateCallbackType) {
+    if (pressed) {
+      return [style, looks.pressed]
+    }
+
+    return style
+  }
+
   if (isLabelMissing) {
     return (
       <Pressable
         accessibilityRole="button"
         accessibilityState={{ selected: isActive }}
         onPress={onPress}
-        style={style}
+        style={pickPressLook}
       >
         <SidebarPlainText style={labelStyle}>{children}</SidebarPlainText>
       </Pressable>
@@ -702,7 +711,7 @@ function SidebarMenuButtonPress({
       accessibilityRole="button"
       accessibilityState={{ selected: isActive }}
       onPress={onPress}
-      style={style}
+      style={pickPressLook}
     >
       <SidebarPlainText style={labelStyle}>{children}</SidebarPlainText>
     </Pressable>
@@ -868,6 +877,7 @@ const looks = StyleSheet.create({
     width: '100%',
   },
   column: {
+    flexGrow: 1,
     flexDirection: 'column',
     overflow: 'hidden',
     backgroundColor: theme.sidebar,
@@ -922,10 +932,15 @@ const looks = StyleSheet.create({
   phoneSideRight: {
     end: 0,
   },
+  pressed: {
+    opacity: 0.6,
+  },
   trigger: {
     alignSelf: 'flex-start',
+    flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
+    gap: theme.actionGap,
     minWidth: theme.controlHeight,
     minHeight: theme.controlHeight,
   },
@@ -971,6 +986,7 @@ const looks = StyleSheet.create({
     padding: theme.actionGap,
   },
   groupLabel: {
+    paddingHorizontal: theme.fieldPaddingHorizontal,
     color: theme.mutedForeground,
     fontSize: theme.labelSize,
     fontWeight: '500',
@@ -1104,6 +1120,7 @@ const looks = StyleSheet.create({
     fontSize: theme.labelSize,
   },
   dualTier: {
+    flexGrow: 1,
     flexDirection: 'row',
     alignItems: 'stretch',
   },

@@ -1,6 +1,7 @@
 import copy from '@/copy/questionnaire.json'
 import { ComponentPage } from '@/docs/component-page'
 import { QuestionnairePreview } from '@/pages/questionnaire-preview'
+import { QuestionnaireShowcase } from '@/pages/questionnaire-showcase'
 
 export function QuestionnairePage() {
   return (
@@ -13,6 +14,7 @@ export function QuestionnairePage() {
         installCommand: copy.installCommand,
         manualImport: copy.manualImport,
       }}
+      showcase={<QuestionnaireShowcase />}
       title={copy.title}
     >
       <QuestionnairePreview />

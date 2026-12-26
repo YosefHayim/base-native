@@ -1,13 +1,13 @@
 {
   "title": "Checkbox",
-  "description": "A square box for checked, unchecked, or indeterminate. The label is the text beside it, and the mark is the character inside.",
+  "description": "A small square you press to tick or untick a choice, which can also show that only some items are ticked.",
   "acceptLabel": "Accept terms and conditions",
   "disabledLabel": "Enable notifications",
   "mixedLabel": "Select all",
   "checkedMark": "✓",
   "mixedMark": "−",
   "statesTitle": "States",
-  "statesNote": "checked is true, false, or indeterminate. disabled blocks the press.",
+  "statesNote": "A box can be ticked, empty or partly ticked, and a disabled one cannot be pressed.",
   "choiceName": "Default",
   "choiceApi": "onCheckedChange",
   "disabledName": "Disabled",
@@ -16,7 +16,18 @@
   "mixedApi": "checked=\"indeterminate\"",
   "installCommand": "npx base-native add checkbox",
   "manualImport": "import { Checkbox } from 'base-native/checkbox'",
-  "codeSample": "import { Checkbox } from 'base-native/checkbox'\n\nexport function CheckboxSample() {\n  return <Checkbox>Label</Checkbox>\n}",
+  "codeSample": "import { Checkbox } from 'base-native/checkbox'\nimport { useState } from 'react'\n\nexport function CheckboxSample() {\n  const [isAccepted, setIsAccepted] = useState(false)\n\n  return (\n    <Checkbox checked={isAccepted} onCheckedChange={setIsAccepted}>\n      ✓\n    </Checkbox>\n  )\n}",
+  "showcaseTitle": "Before you hand back the flat",
+  "showcaseOf": "of",
+  "showcaseDone": "done",
+  "showcaseAll": "Everything",
+  "showcaseKeys": "Return both keys",
+  "showcaseChores": [
+    "Return both keys",
+    "Photograph the meter",
+    "Patch the nail holes",
+    "Empty the freezer"
+  ],
   "api": [
     {
       "name": "checked",
@@ -26,7 +37,7 @@
     {
       "name": "onCheckedChange",
       "kind": "(checked: boolean) => void",
-      "notes": "Called when it is used."
+      "notes": "Runs with the new checked state when someone presses it."
     },
     {
       "name": "disabled",

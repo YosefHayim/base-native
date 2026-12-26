@@ -73,6 +73,10 @@ export const PanResponder = {
   },
 }
 
+export function useWindowDimensions() {
+  return { width: 1000, height: 800 }
+}
+
 export const Platform = {
   OS: 'web',
 }

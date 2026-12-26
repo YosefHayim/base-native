@@ -1,0 +1,102 @@
+import { Button } from 'base-native/button'
+import {
+  InputOTP,
+  InputOTPGroup,
+  InputOTPSeparator,
+  InputOTPSlot,
+} from 'base-native/input-otp'
+import { theme } from 'base-native/theme'
+import { useState } from 'react'
+import { StyleSheet, Text, View } from 'react-native'
+
+import copy from '@/copy/input-otp.json'
+import { ShowcaseSheet } from '@/docs/showcase-sheet'
+
+const CORRECT_CODE = '482913'
+
+export function InputOTPShowcase() {
+  const [code, setCode] = useState('48')
+  const isComplete = code.length == CORRECT_CODE.length
+  const isCorrect = code == CORRECT_CODE
+  const isWrong = isComplete && isCorrect == false
+
+  function handleAgain() {
+    setCode('')
+  }
+
+  return (
+    <ShowcaseSheet>
+      <Text style={looks.title}>{copy.showcaseTitle}</Text>
+      <Text style={looks.line}>{copy.showcaseNote}</Text>
+
+      <View style={looks.code}>
+        <InputOTP
+          entrance="none"
+          invalid={isWrong}
+          maxLength={CORRECT_CODE.length}
+          success={isCorrect}
+          value={code}
+          onChange={setCode}
+        >
+          <InputOTPGroup>
+            <InputOTPSlot index={0} />
+            <InputOTPSlot index={1} />
+            <InputOTPSlot index={2} />
+          </InputOTPGroup>
+          <InputOTPSeparator />
+          <InputOTPGroup>
+            <InputOTPSlot index={3} />
+            <InputOTPSlot index={4} />
+            <InputOTPSlot index={5} />
+          </InputOTPGroup>
+        </InputOTP>
+      </View>
+
+      {isCorrect && <Text style={looks.sent}>{copy.showcaseSent}</Text>}
+
+      {isWrong && <Text style={looks.error}>{copy.showcaseWrong}</Text>}
+
+      {isComplete == false && (
+        <Text style={looks.line}>{copy.showcaseWaiting}</Text>
+      )}
+
+      <Button
+        entrance="none"
+        isDisabled={code == ''}
+        label={copy.showcaseAgain}
+        variant="outline"
+        onPress={handleAgain}
+      />
+    </ShowcaseSheet>
+  )
+}
+
+const looks = StyleSheet.create({
+  title: {
+    color: theme.foreground,
+    fontSize: 20,
+    fontWeight: '600',
+    letterSpacing: -0.4,
+    textAlign: 'center',
+  },
+  line: {
+    color: theme.mutedForeground,
+    fontSize: 13,
+    lineHeight: 19,
+    textAlign: 'center',
+  },
+  code: {
+    alignSelf: 'center',
+  },
+  sent: {
+    color: theme.foreground,
+    fontSize: theme.labelSize,
+    fontWeight: '500',
+    textAlign: 'center',
+  },
+  error: {
+    color: theme.destructive,
+    fontSize: 13,
+    textAlign: 'center',
+  },
+})

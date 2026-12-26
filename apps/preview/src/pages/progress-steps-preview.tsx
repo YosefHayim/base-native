@@ -3,6 +3,7 @@ import {
   ProgressSteps,
   type ProgressStepsLayout,
 } from 'base-native/progress-steps'
+import { StyleSheet } from 'react-native'
 import copy from '@/copy/progress-steps.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
@@ -47,6 +48,7 @@ function showProgressStepsSample(sample: ProgressStepsSample) {
         layout={sample.layout}
         startingId={copy.startingId}
         steps={sampleSteps}
+        style={pickColumnWidth(sample.layout)}
       />
     </SampleCase>
   )
@@ -61,3 +63,25 @@ export function ProgressStepsPreview() {
     </SampleBoard>
   )
 }
+
+// A column as wide as its words sits in the middle of the box.
+function pickColumnWidth(layout: ProgressStepsLayout) {
+  if (layout == 'vertical') {
+    return looks.columnWithNotes
+  }
+
+  if (layout == 'verticalMinimal') {
+    return looks.columnOfTitles
+  }
+
+  return null
+}
+
+const looks = StyleSheet.create({
+  columnWithNotes: {
+    width: 300,
+  },
+  columnOfTitles: {
+    width: 160,
+  },
+})

@@ -43,18 +43,14 @@ export function Separator({
   if (isDecorative) {
     return (
       <Entrance preset={entrance} style={[chosenLook, style]}>
-        <View
-          accessibilityRole="none"
-          accessible={false}
-          style={[chosenLook, style]}
-        />
+        <View accessibilityRole="none" accessible={false} />
       </Entrance>
     )
   }
 
   return (
     <Entrance preset={entrance} style={[chosenLook, style]}>
-      <View accessibilityRole="none" style={[chosenLook, style]} />
+      <View accessibilityRole="none" />
     </Entrance>
   )
 }

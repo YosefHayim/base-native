@@ -1,5 +1,5 @@
 import { type ReactElement, useState } from 'react'
-import { StyleSheet, Text, View } from 'react-native'
+import { StyleSheet, Text, View, type ViewStyle } from 'react-native'
 import Svg, { Circle, Path, Rect } from 'react-native-svg'
 
 import { Button, type ButtonVariant } from './button'
@@ -66,6 +66,7 @@ export interface MarketingContactCopy {
   submitLabel: string
   linkAction: string
   confirmation: string
+  problem?: string
   messageLabel: string
   messagePlaceholder: string
   imageLabel: string
@@ -91,9 +92,21 @@ export interface MarketingContactSectionProps {
   align?: MarketingContactAlign
   copy: MarketingContactCopy
   entrance?: EntrancePreset
+  isFramed?: boolean
   layout: MarketingContactLayout
   map?: MarketingContactMap
   tone?: MarketingContactTone
+  onLinkPress?: (linkId: string) => void
+}
+
+// The handler travels with the words, so every layout hands it to its links.
+interface ContactContent extends MarketingContactCopy {
+  onLinkPress?: ((linkId: string) => void) | undefined
+}
+
+interface ContactLinksProps {
+  copy: ContactContent
+  tone: MarketingContactTone
 }
 
 interface GlyphMarkProps {
@@ -121,6 +134,7 @@ interface ContactFieldProps {
   field: MarketingContactField
   onType: (fieldId: string, nextText: string) => void
   typedText: string
+  isInvalid: boolean
 }
 
 interface ContactItemsProps {
@@ -332,6 +346,7 @@ function ContactField({
   field,
   onType,
   typedText,
+  isInvalid,
 }: ContactFieldProps): ReactElement {
   function handleType(nextText: string) {
     onType(field.id, nextText)
@@ -341,6 +356,7 @@ function ContactField({
     <TextField
       entrance="none"
       fieldKind={field.kind}
+      isInvalid={isInvalid}
       label={field.label}
       placeholder={field.placeholder}
       typedText={typedText}
@@ -357,6 +373,7 @@ function ContactForm({ copy, tone }: CopyToneProps): ReactElement {
   })
   const [typedMessage, setTypedMessage] = useState('')
   const [confirmation, setConfirmation] = useState<string | null>(null)
+  const [wasRefused, setWasRefused] = useState(false)
 
   function rememberTyped(fieldId: string, nextText: string) {
     function keepTyped(current: Readonly<Record<string, string>>) {
@@ -380,18 +397,33 @@ function ContactForm({ copy, tone }: CopyToneProps): ReactElement {
     })
     const isComplete = isContactDraftComplete(draft, requiredIds)
 
-    if (isComplete == false) {
+    const hasUnusableEmail = copy.fields.some(function isUnusableEmail(field) {
+      const typedText = typedFields[field.id] ?? ''
+
+      return field.kind == 'email' && isContactEmailUsable(typedText) == false
+    })
+
+    if (isComplete == false || hasUnusableEmail) {
+      setWasRefused(true)
+      setConfirmation(pickContactProblem(copy.problem))
       return
     }
 
+    setWasRefused(false)
     setConfirmation(copy.confirmation)
   }
 
   const shownFields = copy.fields.map(function showField(field) {
     const typedText = typedFields[field.id] ?? ''
 
+    const isRefusedEmail =
+      wasRefused &&
+      field.kind == 'email' &&
+      isContactEmailUsable(typedText) == false
+
     return (
       <ContactField
+        isInvalid={isRefusedEmail}
         field={field}
         key={field.id}
         onType={rememberTyped}
@@ -428,7 +460,7 @@ function ContactForm({ copy, tone }: CopyToneProps): ReactElement {
   )
 }
 
-function ContactLinks({ copy, tone }: CopyToneProps): ReactElement {
+function ContactLinks({ copy, tone }: ContactLinksProps): ReactElement {
   const textLook = pickTextLook(tone)
   const mutedLook = pickMutedLook(tone)
 
@@ -437,6 +469,10 @@ function ContactLinks({ copy, tone }: CopyToneProps): ReactElement {
       <Text style={[looks.linksTitle, textLook]}>{copy.linksTitle}</Text>
 
       {copy.links.map(function showLink(link) {
+        function handleLinkPress() {
+          copy.onLinkPress?.(link.id)
+        }
+
         return (
           <View key={link.id} style={looks.linkRow}>
             <View style={looks.linkCopy}>
@@ -447,6 +483,7 @@ function ContactLinks({ copy, tone }: CopyToneProps): ReactElement {
             <Button
               entrance="none"
               label={copy.linkAction}
+              onPress={handleLinkPress}
               size="small"
               variant="outline"
             />
@@ -698,14 +735,22 @@ export function MarketingContactSection({
   align = 'start',
   copy,
   entrance = 'rise',
+  isFramed = true,
   layout,
   map = 'street',
   tone = 'plain',
+  onLinkPress,
 }: MarketingContactSectionProps): ReactElement {
-  const body = showContactBody({ copy, layout, map, tone })
+  const content: ContactContent = { ...copy, onLinkPress }
+  const body = showContactBody({ copy: content, layout, map, tone })
+  const sectionLooks: ViewStyle[] = [looks.section, pickSurfaceLook(tone)]
+
+  if (isFramed == false) {
+    sectionLooks.push(looks.unframed)
+  }
 
   return (
-    <Entrance preset={entrance} style={[looks.section, pickSurfaceLook(tone)]}>
+    <Entrance preset={entrance} style={sectionLooks}>
       <View style={[looks.inner, pickAlignLook(align)]}>
         <SectionHeading align={align} copy={copy} tone={tone} />
         {body}
@@ -719,6 +764,7 @@ const SUPPORTING_LINE_HEIGHT = 24
 const MUTED_OPACITY = 0.8
 const COPY_FLEX = 1
 const CAPTION_GAP = 6
+const DEFAULT_CONTACT_PROBLEM = 'Fill in every field with a working email.'
 const ICON_PLATE_SIZE = 40
 const ICON_ITEM_MIN_WIDTH = 160
 const IMAGE_MIN_HEIGHT = 220
@@ -844,6 +890,16 @@ const looks = StyleSheet.create({
     borderRadius: theme.radiusMedium,
     borderWidth: 1,
     gap: theme.dialogGap,
+  },
+  unframed: {
+    padding: 0,
+    borderWidth: 0,
+    borderRadius: 0,
+  },
+  // The plain section is already a card, so what sits in it draws no second one.
+  shellFlat: {
+    padding: 0,
+    borderWidth: 0,
   },
   shellPlain: {
     borderColor: theme.border,
@@ -1071,6 +1127,34 @@ export function isContactDraftComplete(
   return hasEveryField && hasMessage
 }
 
+export function pickContactProblem(givenSentence: string | undefined): string {
+  if (givenSentence == undefined) {
+    return DEFAULT_CONTACT_PROBLEM
+  }
+
+  return givenSentence
+}
+
+export function isContactEmailUsable(typedEmail: string): boolean {
+  const address = typedEmail.trim()
+  const addressParts = address.split('@')
+
+  if (address.includes(' ') || addressParts.length != 2) {
+    return false
+  }
+
+  const [mailbox, domain = ''] = addressParts
+  const domainParts = domain.split('.')
+
+  return (
+    mailbox != '' &&
+    domainParts.length > 1 &&
+    domainParts.every(function isNamed(part) {
+      return part != ''
+    })
+  )
+}
+
 function pickAlignLook(align: MarketingContactAlign) {
   switch (align) {
     case 'start':
@@ -1097,6 +1181,8 @@ function pickSurfaceLook(tone: MarketingContactTone) {
 function pickShellLook(tone: MarketingContactTone) {
   switch (tone) {
     case 'plain':
+      return looks.shellFlat
+
     case 'brand':
       return looks.shellPlain
 
@@ -1167,8 +1253,9 @@ function pickSubmitVariant(tone: MarketingContactTone): ButtonVariant {
 function pickInnerTone(tone: MarketingContactTone): MarketingContactTone {
   const isBrand = tone == 'brand'
 
+  // The panels need their own card, because theme ink cannot be read on the brand surface.
   if (isBrand) {
-    return 'plain'
+    return 'soft'
   }
 
   return tone

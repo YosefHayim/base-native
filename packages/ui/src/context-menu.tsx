@@ -654,6 +654,8 @@ const menuCardLayer = 1
 const radioDotSize = theme.switchThumb / 2
 const radioDotRadius = radioDotSize / 2
 
+const PANEL_RADIUS = 14
+
 const looks = StyleSheet.create({
   frame: {
     flex: 1,
@@ -667,8 +669,9 @@ const looks = StyleSheet.create({
     backgroundColor: theme.background,
     borderWidth: menuBorderWidth,
     borderColor: theme.border,
-    borderRadius: theme.radiusMedium,
-    padding: theme.captionGap,
+    borderRadius: PANEL_RADIUS,
+    boxShadow: theme.panelShadow,
+    padding: theme.actionGap,
   },
   cardAnchor: {
     position: 'absolute',
@@ -684,7 +687,7 @@ const looks = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: theme.actionGap,
-    borderRadius: theme.radiusMedium / 2,
+    borderRadius: theme.radiusMedium,
     paddingStart: theme.actionGap,
     paddingEnd: theme.actionGap,
     paddingVertical: theme.captionGap,
@@ -736,6 +739,7 @@ const looks = StyleSheet.create({
     marginStart: 'auto',
   },
   separator: {
+    marginVertical: theme.captionGap,
     height: separatorThickness,
     backgroundColor: theme.border,
   },

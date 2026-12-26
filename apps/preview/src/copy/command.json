@@ -1,6 +1,20 @@
 {
   "title": "Command",
-  "description": "Searchable menus for commands, people, and connections. Type to filter, then press one to run it.",
+  "showcaseDay": "Thursday, 8 April 2027",
+  "showcaseNothing": "Dinner is not chosen",
+  "showcaseSearch": "Search 4 dinners",
+  "showcaseEmpty": "No recipe by that name.",
+  "showcaseQuick": "Under 30 minutes",
+  "showcaseSlow": "Worth the wait",
+  "showcaseShakshuka": "Shakshuka",
+  "showcaseShakshukaTime": "25 min",
+  "showcaseNoodles": "Sesame noodles",
+  "showcaseNoodlesTime": "20 min",
+  "showcaseRisotto": "Mushroom risotto",
+  "showcaseRisottoTime": "50 min",
+  "showcaseSoup": "Red lentil soup",
+  "showcaseSoupTime": "45 min",
+  "description": "A list you search by typing. Use it when there are too many choices or actions to scan by eye.",
   "openLabel": "Open command palette",
   "dialogTitle": "Command palette",
   "dialogDescription": "Search for a command to run.",
@@ -93,7 +107,7 @@
   "groupsApi": "CommandSeparator",
   "installCommand": "npx base-native add command",
   "manualImport": "import { Command } from 'base-native/command'",
-  "codeSample": "import { Command } from 'base-native/command'\n\nexport function CommandSample() {\n  return <Command>Label</Command>\n}",
+  "codeSample": "import {\n  Command,\n  CommandInput,\n  CommandItem,\n  CommandList,\n} from 'base-native/command'\n\nexport function CommandSample() {\n  return (\n    <Command>\n      <CommandInput />\n      <CommandList>\n        <CommandItem value=\"Calendar\">Calendar</CommandItem>\n        <CommandItem value=\"Calculator\">Calculator</CommandItem>\n      </CommandList>\n    </Command>\n  )\n}",
   "api": [
     {
       "name": "Command children",
@@ -103,7 +117,7 @@
     {
       "name": "Command startingQuery",
       "kind": "string",
-      "notes": "Default ."
+      "notes": "Default empty."
     },
     {
       "name": "Command style",
@@ -123,17 +137,17 @@
     {
       "name": "CommandDialog description",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Short line under the dialog heading. Required."
     },
     {
       "name": "CommandDialog onOpenChange",
       "kind": "(nextOpen: boolean) => void",
-      "notes": "Called when it is used."
+      "notes": "Runs with false when someone closes the dialog. Required."
     },
     {
       "name": "CommandDialog open",
       "kind": "boolean",
-      "notes": "Required."
+      "notes": "Shows or hides the dialog. Required."
     },
     {
       "name": "CommandDialog showCloseButton",
@@ -148,7 +162,7 @@
     {
       "name": "CommandDialog title",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Heading of the dialog. Required."
     },
     {
       "name": "CommandInput disabled",
@@ -196,6 +210,16 @@
       "notes": "What the control draws."
     },
     {
+      "name": "CommandInput placeholder",
+      "kind": "string",
+      "notes": "Default empty. Shown until something is typed."
+    },
+    {
+      "name": "CommandItem chosen",
+      "kind": "boolean",
+      "notes": "Default false. Highlights this row instead of the first one."
+    },
+    {
       "name": "CommandItem disabled",
       "kind": "boolean",
       "notes": "Default false."
@@ -203,7 +227,7 @@
     {
       "name": "CommandItem onSelect",
       "kind": "() => void",
-      "notes": "Called when it is used."
+      "notes": "Runs when someone picks this row."
     },
     {
       "name": "CommandItem style",
@@ -213,7 +237,7 @@
     {
       "name": "CommandItem value",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Words the search matches this row against. Required."
     },
     {
       "name": "CommandShortcut children",

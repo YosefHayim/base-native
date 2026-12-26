@@ -221,9 +221,14 @@ export function DrawerDescription({ children, style }: DrawerDescriptionProps) {
 const drawerEdgeMaxHeight = '80%'
 const drawerSideWidth = '75%'
 const drawerSideMaxWidth = 384
+const drawerEdgeMaxWidth = 560
 const drawerHandleWidth = 100
 const drawerHandleHeight = 8
 const drawerHandleRadius = drawerHandleHeight / 2
+
+// Matches the dialog and sheet corners.
+const DRAWER_RADIUS = 16
+const DESCRIPTION_LINE_HEIGHT = 21
 
 const looks = StyleSheet.create({
   overlay: {
@@ -255,15 +260,17 @@ const looks = StyleSheet.create({
   },
   edgeCard: {
     maxHeight: drawerEdgeMaxHeight,
+    maxWidth: drawerEdgeMaxWidth,
     width: '100%',
+    alignSelf: 'center',
   },
   bottomCard: {
-    borderTopEndRadius: theme.radiusLarge,
-    borderTopStartRadius: theme.radiusLarge,
+    borderTopEndRadius: DRAWER_RADIUS,
+    borderTopStartRadius: DRAWER_RADIUS,
   },
   topCard: {
-    borderBottomEndRadius: theme.radiusLarge,
-    borderBottomStartRadius: theme.radiusLarge,
+    borderBottomEndRadius: DRAWER_RADIUS,
+    borderBottomStartRadius: DRAWER_RADIUS,
   },
   sideCard: {
     height: '100%',
@@ -289,6 +296,7 @@ const looks = StyleSheet.create({
   description: {
     color: theme.mutedForeground,
     fontSize: theme.labelSize,
+    lineHeight: DESCRIPTION_LINE_HEIGHT,
   },
   pressable: {
     alignSelf: 'flex-start',

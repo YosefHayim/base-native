@@ -31,6 +31,18 @@ export function SliderPreview() {
             />
           </View>
         </SampleCase>
+
+        <SampleCase api={copy.rangeApi} name={copy.rangeName} span="half">
+          <View style={looks.sample}>
+            <Slider defaultValue={[20, 70]} entrance="none" />
+          </View>
+        </SampleCase>
+
+        <SampleCase api={copy.disabledApi} name={copy.disabledName} span="half">
+          <View style={looks.sample}>
+            <Slider defaultValue={[60]} disabled entrance="none" />
+          </View>
+        </SampleCase>
       </SampleGroup>
     </SampleBoard>
   )

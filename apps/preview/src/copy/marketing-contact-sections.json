@@ -1,9 +1,45 @@
 {
   "title": "Marketing contact sections",
+  "showcase": {
+    "eyebrow": "Contact",
+    "title": "Talk to the Northstar team",
+    "supporting": "Ask about moving your plans over. We answer within one working day.",
+    "submitLabel": "Send message",
+    "linkAction": "Open",
+    "confirmation": "Thanks. We will write back by tomorrow.",
+    "problem": "Fill in every field with a working email.",
+    "messageLabel": "How can we help?",
+    "messagePlaceholder": "How you plan today",
+    "imageLabel": "Northstar office",
+    "mapLabel": "Office map",
+    "mapCaption": "12 Canal Street",
+    "linksTitle": "Other ways",
+    "officeTitle": "Office",
+    "officeDetail": "12 Canal Street",
+    "hoursTitle": "Hours",
+    "hoursDetail": "Monday to Friday, 9 to 5",
+    "fields": [
+      {
+        "id": "name",
+        "label": "Name",
+        "placeholder": "Priya Nair",
+        "kind": "name"
+      },
+      {
+        "id": "email",
+        "label": "Work email",
+        "placeholder": "priya@juniper.example",
+        "kind": "email"
+      }
+    ],
+    "links": [],
+    "items": [],
+    "tabs": []
+  },
   "description": "Thirty-six contact section designs across forms, links, icons and maps. Each composition takes its words from typed copy and can switch tone, alignment and map style.",
   "installCommand": "npx base-native add marketing-contact-sections",
   "manualImport": "import { MarketingContactSection } from 'base-native/marketing-contact-sections'",
-  "codeSample": "import { MarketingContactSection } from 'base-native/marketing-contact-sections'\nimport copy from '@/copy/marketing-contact-sections.json'\n\nexport function ContactSample() {\n  return (\n    <MarketingContactSection\n      copy={copy.copyPlain}\n      layout=\"formWithMap\"\n      map=\"street\"\n      tone=\"plain\"\n    />\n  )\n}",
+  "codeSample": "import {\n  type MarketingContactCopy,\n  MarketingContactSection,\n} from 'base-native/marketing-contact-sections'\n\nexport function ContactSample({ copy }: { copy: MarketingContactCopy }) {\n  return (\n    <MarketingContactSection\n      copy={copy}\n      layout=\"formWithMap\"\n      map=\"street\"\n      tone=\"plain\"\n    />\n  )\n}",
   "api": [
     {
       "name": "MarketingContactSection layout",
@@ -36,6 +72,26 @@
       "notes": "Default rise. Plays when the section mounts."
     },
     {
+      "name": "MarketingContactCopy problem",
+      "kind": "string",
+      "notes": "Optional. Shown when the form is refused. Defaults to: Fill in every field with a working email."
+    },
+    {
+      "name": "pickContactProblem",
+      "kind": "(givenSentence: string | undefined) => string",
+      "notes": "The sentence a refused form shows."
+    },
+    {
+      "name": "isContactEmailUsable",
+      "kind": "(typedEmail: string) => boolean",
+      "notes": "True for an address with a mailbox and a dotted domain."
+    },
+    {
+      "name": "MarketingContactSection isFramed",
+      "kind": "boolean",
+      "notes": "Default true. False drops the section's own padding and border."
+    },
+    {
       "name": "MarketingContactCopy fields",
       "kind": "readonly MarketingContactField[]",
       "notes": "Each field draws a TextField and is required before submit."
@@ -64,6 +120,11 @@
       "name": "isContactDraftComplete",
       "kind": "(draft, requiredFieldIds) => boolean",
       "notes": "Blocks submit until every required field and the message have text."
+    },
+    {
+      "name": "MarketingContactSection onLinkPress",
+      "kind": "(linkId: string) => void",
+      "notes": "Optional. Called by a link row's button with that link's id."
     }
   ],
   "groups": [
@@ -479,7 +540,7 @@
       {
         "id": "company",
         "label": "Company",
-        "placeholder": "Northstar Studio",
+        "placeholder": "Juniper Studio",
         "kind": "text"
       }
     ],

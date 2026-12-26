@@ -1,5 +1,14 @@
 import { type ReactElement, useState } from 'react'
-import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native'
+import {
+  type LayoutChangeEvent,
+  Pressable,
+  type StyleProp,
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
+  type ViewStyle,
+} from 'react-native'
 
 import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
@@ -24,6 +33,7 @@ interface BannerBase {
   title: string
   supporting: string
   entrance?: EntrancePreset
+  style?: StyleProp<ViewStyle>
 }
 
 interface BannerTextField extends BannerBase {
@@ -32,6 +42,7 @@ interface BannerTextField extends BannerBase {
   placeholder: string
   submitLabel: string
   confirmation: string
+  startOverLabel?: string
 }
 
 interface BannerSingleAction extends BannerBase {
@@ -150,6 +161,16 @@ function CountdownStrip({ parts, palette }: CountdownStripProps) {
 function BannerField({ banner, palette }: BannerFieldProps) {
   const [typedText, setTypedText] = useState('')
   const [isSubmitted, setIsSubmitted] = useState(false)
+  const [formHeight, setFormHeight] = useState(0)
+
+  function rememberFormHeight(event: LayoutChangeEvent) {
+    setFormHeight(event.nativeEvent.layout.height)
+  }
+
+  function startOver() {
+    setTypedText('')
+    setIsSubmitted(false)
+  }
 
   function handleType(nextText: string) {
     setTypedText(nextText)
@@ -166,15 +187,32 @@ function BannerField({ banner, palette }: BannerFieldProps) {
   }
 
   if (isSubmitted) {
+    const sentHeight = { minHeight: formHeight }
+    let startOverButton = null
+
+    if (banner.startOverLabel != null) {
+      startOverButton = (
+        <BannerAction
+          label={banner.startOverLabel}
+          onPress={startOver}
+          palette={palette}
+          tone="quiet"
+        />
+      )
+    }
+
     return (
-      <Text style={[looks.confirmation, { color: palette.title }]}>
-        {banner.confirmation}
-      </Text>
+      <View style={[looks.sent, sentHeight]}>
+        <Text style={[looks.confirmation, { color: palette.title }]}>
+          {banner.confirmation}
+        </Text>
+        {startOverButton}
+      </View>
     )
   }
 
   return (
-    <View style={looks.fieldLine}>
+    <View onLayout={rememberFormHeight} style={looks.fieldLine}>
       <View style={looks.field}>
         <Text style={[looks.fieldCaption, { color: palette.supporting }]}>
           {banner.fieldLabel}
@@ -315,6 +353,7 @@ export function MarketingBanner(banner: MarketingBannerProps) {
           backgroundColor: palette.plate,
           borderColor: palette.outline,
         },
+        banner.style,
       ]}
     >
       <View style={innerLook}>
@@ -398,11 +437,18 @@ const looks = StyleSheet.create({
     fontSize: theme.labelSize,
     fontWeight: '600',
   },
+  sent: {
+    alignItems: 'flex-start',
+    justifyContent: 'center',
+    gap: theme.actionGap,
+  },
   confirmation: {
     fontSize: theme.labelSize,
     fontWeight: '600',
   },
   fieldLine: {
+    flexShrink: 1,
+    maxWidth: '100%',
     flexDirection: 'row',
     flexWrap: 'wrap',
     alignItems: 'flex-end',

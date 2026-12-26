@@ -1,5 +1,54 @@
 {
   "title": "Marketing blog sections",
+  "showcase": {
+    "eyebrow": "Northstar journal",
+    "heading": "Planning, in plain words",
+    "supporting": "Short reads for teams of two to twenty.",
+    "primaryAction": "All articles",
+    "secondaryAction": "Topics",
+    "featuredLabel": "Featured",
+    "latestLabel": "Latest",
+    "popularLabel": "Most read",
+    "readLabel": "Read article",
+    "allPostsLabel": "All articles",
+    "previousLabel": "Previous",
+    "nextLabel": "Next",
+    "posts": [
+      {
+        "id": "monday",
+        "title": "Our shared Friday lunch",
+        "excerpt": "One table a week, planned like any other task.",
+        "category": "Team life",
+        "date": "8 Feb 2027",
+        "readTime": "4 min",
+        "author": "Lena Ortiz",
+        "coverLabel": "Grapefruit slices",
+        "coverImageAddress": "https://interactive-examples.mdn.mozilla.net/media/cc0-images/grapefruit-slice-332-332.jpg"
+      },
+      {
+        "id": "fewer",
+        "title": "Fewer goals, finished",
+        "excerpt": "Why a team of six should carry three goals, not ten.",
+        "category": "Goals",
+        "date": "25 Jan 2027",
+        "readTime": "5 min",
+        "author": "Omar Haddad",
+        "coverLabel": "Three goals",
+        "coverImageAddress": null
+      },
+      {
+        "id": "handover",
+        "title": "Handovers without a call",
+        "excerpt": "Write the next step where the work already lives.",
+        "category": "Teamwork",
+        "date": "11 Jan 2027",
+        "readTime": "3 min",
+        "author": "Lena Ortiz",
+        "coverLabel": "Next step",
+        "coverImageAddress": null
+      }
+    ]
+  },
   "description": "Twenty-four journal layouts built from one composable section: lead stories, card grids, sidebars, alternating rows, aligned and centered groups, split panels and carousels.",
   "section": {
     "eyebrow": "The journal",
@@ -143,7 +192,7 @@
   "carousel02Api": "design=\"carousel02\"",
   "installCommand": "npx base-native add marketing-blog-sections",
   "manualImport": "import { MarketingBlogSections } from 'base-native/marketing-blog-sections'",
-  "codeSample": "import { MarketingBlogSections, type MarketingBlogSectionCopy } from 'base-native/marketing-blog-sections'\n\nconst copy: MarketingBlogSectionCopy = {\n  eyebrow: 'Label',\n  heading: 'Label',\n  supporting: 'Label',\n  primaryAction: 'Label',\n  secondaryAction: 'Label',\n  featuredLabel: 'Label',\n  latestLabel: 'Label',\n  popularLabel: 'Label',\n  readLabel: 'Label',\n  allPostsLabel: 'Label',\n  previousLabel: 'Label',\n  nextLabel: 'Label',\n  posts: [],\n}\n\nexport function BlogSectionSample() {\n  return <MarketingBlogSections copy={copy} design=\"featuredPost01\" />\n}",
+  "codeSample": "import { MarketingBlogSections, type MarketingBlogSectionCopy } from 'base-native/marketing-blog-sections'\n\nconst copy: MarketingBlogSectionCopy = {\n  eyebrow: 'Journal',\n  heading: 'Planning, in plain words',\n  supporting: 'Short reads for small teams.',\n  primaryAction: 'All articles',\n  secondaryAction: 'Topics',\n  featuredLabel: 'Featured',\n  latestLabel: 'Latest',\n  popularLabel: 'Most read',\n  readLabel: 'Read article',\n  allPostsLabel: 'All articles',\n  previousLabel: 'Previous',\n  nextLabel: 'Next',\n  posts: [\n    {\n      id: 'monday',\n      title: 'A Monday plan in fifteen minutes',\n      excerpt: 'Three questions that replace the status meeting.',\n      category: 'Habits',\n      date: '8 Feb 2027',\n      readTime: '4 min',\n      author: 'Lena Ortiz',\n      coverLabel: 'Weekly plan',\n    },\n  ],\n}\n\nexport function BlogSectionSample() {\n  return <MarketingBlogSections copy={copy} design=\"featuredPost01\" />\n}",
   "api": [
     {
       "name": "design",
@@ -206,6 +255,16 @@
       "notes": "Required. Text shown on the cover plate."
     },
     {
+      "name": "BlogPost.coverImageAddress",
+      "kind": "string | null",
+      "notes": "Optional. A photo address shows the photo, null shows no picture, left out draws a plate."
+    },
+    {
+      "name": "isFramed",
+      "kind": "boolean",
+      "notes": "Default true. False drops the section's own padding and border."
+    },
+    {
       "name": "pickBlogDesignFamily",
       "kind": "(design: MarketingBlogDesign) => BlogDesignFamily",
       "notes": "Returns the family that owns a design."
@@ -219,6 +278,21 @@
       "name": "pickCarouselWindow",
       "kind": "<T>(items: readonly T[], start: number, size: number) => readonly T[]",
       "notes": "Returns a wrapped window of posts for the carousel."
+    },
+    {
+      "name": "onPrimaryPress",
+      "kind": "(postId?: string) => void",
+      "notes": "Optional. Called by the main button, with the post's id when the button belongs to a post."
+    },
+    {
+      "name": "onSecondaryPress",
+      "kind": "(postId?: string) => void",
+      "notes": "Optional. Called by the second button, with the post's id when the button belongs to a post."
+    },
+    {
+      "name": "onAllPostsPress",
+      "kind": "() => void",
+      "notes": "Optional. Called by the all posts button."
     }
   ]
 }

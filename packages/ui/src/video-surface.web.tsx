@@ -38,6 +38,7 @@ interface PlayableClip {
 }
 
 interface SurfaceCalls {
+  onTime: (clock: VideoClock) => void
   onPlayFailed: () => void
   onSeekStep: (direction: SeekDirection) => void
   onToggleMute: () => void
@@ -73,13 +74,38 @@ export function VideoSurface({
       callsRef.current = {
         onPlayFailed,
         onSeekStep,
+        onTime,
         onToggleMute,
         onTogglePlay,
         onVolumeStep,
       }
     },
-    [onPlayFailed, onSeekStep, onToggleMute, onTogglePlay, onVolumeStep],
+    [
+      onPlayFailed,
+      onSeekStep,
+      onTime,
+      onToggleMute,
+      onTogglePlay,
+      onVolumeStep,
+    ],
   )
+
+  // The clip can load its length before the page is ready to hear about it.
+  useEffect(function reportLoadedLength() {
+    const clip = readClip(clipRef)
+    const calls = callsRef.current
+
+    if (clip == null || calls == null) {
+      return
+    }
+
+    if (Number.isFinite(clip.duration)) {
+      calls.onTime({
+        currentSeconds: clip.currentTime,
+        durationSeconds: clip.duration,
+      })
+    }
+  }, [])
 
   function handleTime(event: ClipTimeEvent) {
     const clock: VideoClock = {
@@ -308,6 +334,8 @@ export function VideoSurface({
         },
         onDoubleClick: onFullscreen,
         onEnded,
+        onDurationChange: handleTime,
+        onLoadedMetadata: handleTime,
         onTimeUpdate: handleTime,
       })}
     </View>

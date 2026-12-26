@@ -1,6 +1,7 @@
 import copy from '@/copy/metric.json'
 import { ComponentPage } from '@/docs/component-page'
 import { MetricPreview } from '@/pages/metric-preview'
+import { MetricShowcase } from '@/pages/metric-showcase'
 
 export function MetricPage() {
   return (
@@ -13,6 +14,7 @@ export function MetricPage() {
         installCommand: copy.installCommand,
         manualImport: copy.manualImport,
       }}
+      showcase={<MetricShowcase />}
       title={copy.title}
     >
       <MetricPreview />

@@ -1,6 +1,6 @@
 {
   "title": "Video player",
-  "description": "Play, mute, seek, and fullscreen. The large size adds volume and speed.",
+  "description": "A video with its own controls to play, seek, mute and fill the screen. The large size adds volume and speed.",
   "sampleUrl": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
   "thumbnailUrl": "https://interactive-examples.mdn.mozilla.net/media/cc0-images/grapefruit-slice-332-332.jpg",
   "small": "Small",
@@ -13,32 +13,34 @@
   "largeApi": "size=\"lg\"",
   "installCommand": "npx base-native add video-player",
   "manualImport": "import { VideoPlayer } from 'base-native/video-player'",
-  "codeSample": "import { VideoPlayer } from 'base-native/video-player'\n\nexport function VideoPlayerSample() {\n  return <VideoPlayer videoUrl=\"Label\" />\n}",
+  "codeSample": "import { VideoPlayer } from 'base-native/video-player'\n\nexport function VideoPlayerSample() {\n  return <VideoPlayer videoUrl=\"https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4\" />\n}",
   "api": [
     {
       "name": "videoUrl",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Required. The address of the video file."
     },
     {
       "name": "size",
       "kind": "sm | md | lg",
-      "notes": "Default md."
+      "notes": "Default md. sm has no time or seek bar, lg adds volume and speed."
     },
     {
       "name": "thumbnailUrl",
       "kind": "string",
-      "notes": "Optional."
+      "notes": "Optional. A picture shown before play and after the end."
     },
     {
       "name": "showThumbnailOverlay",
       "kind": "boolean",
-      "notes": "Default false."
+      "notes": "Default false. Darkens that picture."
     },
     {
       "name": "entrance",
       "kind": "none | fade | rise",
       "notes": "Default rise. Plays when it mounts."
     }
-  ]
+  ],
+  "showcaseLesson": "Lesson 3: Macro flowers",
+  "showcaseLessonLine": "Hold still, focus close and let the light come from the side."
 }

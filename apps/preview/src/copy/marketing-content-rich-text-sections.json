@@ -1,9 +1,44 @@
 {
   "title": "Marketing content and rich-text sections",
+  "showcase": {
+    "eyebrow": "Release notes",
+    "title": "The week view is here",
+    "summary": "See who is doing what from Monday to Friday, on one screen.",
+    "imageLabel": "Week view",
+    "imageCaption": "The new week view in Northstar",
+    "authorLabel": "Lena Ortiz",
+    "publishedLabel": "8 February 2027",
+    "readingTimeLabel": "2 min read",
+    "noteLabel": "Good to know",
+    "paragraphs": [
+      "Until now you opened each project to learn what was due. The week view gathers every task with a date and lays it out by day.",
+      "Drag a task to another day and its owner sees the change right away."
+    ],
+    "bullets": [
+      "One row for each person",
+      "Days off are shaded",
+      "Late tasks stay on Monday"
+    ],
+    "quoteText": "I stopped asking who is free on Thursday.",
+    "quoteSource": "Priya Nair, studio lead",
+    "primaryActionLabel": "Open week view",
+    "primaryActionPressed": "Week view opened",
+    "secondaryActionLabel": "Read the guide",
+    "contentsTitle": "Contents",
+    "relatedTitle": "Related",
+    "links": [],
+    "blocks": [
+      {
+        "id": "note",
+        "heading": "Good to know",
+        "paragraphs": ["Tasks without a date stay in your project list."]
+      }
+    ]
+  },
   "description": "Twenty-two article layouts for announcements, help screens, documentation and long-form reading. Large images, split images, compact entries and guided documents share one typed control.",
   "installCommand": "npx base-native add marketing-content-rich-text-sections",
   "manualImport": "import { MarketingContentSection } from 'base-native/marketing-content-rich-text-sections'",
-  "codeSample": "import { MarketingContentSection } from 'base-native/marketing-content-rich-text-sections'\n\nexport function ArticleSample({ content }) {\n  return (\n    <MarketingContentSection\n      content={content}\n      variant=\"richText01\"\n    />\n  )\n}",
+  "codeSample": "import {\n  type MarketingContentCopy,\n  MarketingContentSection,\n} from 'base-native/marketing-content-rich-text-sections'\n\nexport function ArticleSample({ content }: { content: MarketingContentCopy }) {\n  return (\n    <MarketingContentSection\n      content={content}\n      variant=\"richText01\"\n    />\n  )\n}",
   "api": [
     {
       "name": "MarketingContentSection variant",
@@ -49,6 +84,16 @@
       "name": "readContentLayout",
       "kind": "(variant: MarketingContentVariant) => MarketingContentLayout",
       "notes": "Returns the arrangement, image placement and visible blocks for a design."
+    },
+    {
+      "name": "MarketingContentSection onPrimaryPress",
+      "kind": "() => void",
+      "notes": "Optional. Called by the main button."
+    },
+    {
+      "name": "MarketingContentSection onSecondaryPress",
+      "kind": "() => void",
+      "notes": "Optional. Called by the second button."
     }
   ],
   "groups": {

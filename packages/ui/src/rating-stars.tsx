@@ -39,7 +39,7 @@ function RatingStar({ color, fill, side, starIndex }: RatingStarProps) {
   const isEmpty = fill == 0
 
   if (isEmpty) {
-    return <StarGlyph color={theme.border} side={side} />
+    return <StarGlyph color={theme.switchTrack} side={side} />
   }
 
   const isFull = fill == 1
@@ -53,7 +53,7 @@ function RatingStar({ color, fill, side, starIndex }: RatingStarProps) {
 
   return (
     <View style={{ width: side, height: side }}>
-      <StarGlyph color={theme.border} side={side} />
+      <StarGlyph color={theme.switchTrack} side={side} />
       <View style={looks.partial}>
         <Svg height={side} viewBox={starViewBox} width={side}>
           <Defs>

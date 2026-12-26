@@ -1,4 +1,9 @@
+import { writeControlMetadata } from '@/docs/page-metadata'
 import { SheetPage } from '@/pages/sheet-page'
+
+export function generateMetadata() {
+  return writeControlMetadata('Sheet')
+}
 
 export default function SheetRoute() {
   return <SheetPage />

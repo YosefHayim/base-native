@@ -1,6 +1,7 @@
 import copy from '@/copy/section-header.json'
 import { ComponentPage } from '@/docs/component-page'
 import { SectionHeaderPreview } from '@/pages/section-header-preview'
+import { SectionHeaderShowcase } from '@/pages/section-header-showcase'
 
 export function SectionHeaderPage() {
   return (
@@ -13,6 +14,7 @@ export function SectionHeaderPage() {
         installCommand: copy.installCommand,
         manualImport: copy.manualImport,
       }}
+      showcase={<SectionHeaderShowcase />}
       title={copy.title}
     >
       <SectionHeaderPreview />

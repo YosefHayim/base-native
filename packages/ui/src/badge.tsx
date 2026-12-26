@@ -35,7 +35,11 @@ function BadgeChild({ children, labelLook }: BadgeChildProps) {
   const isStringChild = typeof children == 'string'
 
   if (isStringChild) {
-    return <Text style={[looks.label, labelLook]}>{children}</Text>
+    return (
+      <Text numberOfLines={1} style={[looks.label, labelLook]}>
+        {children}
+      </Text>
+    )
   }
 
   return children
@@ -73,16 +77,16 @@ const looks = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     overflow: 'hidden',
-    // Shorter than this height, so the radius reads as the shadcn pill.
-    borderRadius: theme.controlHeightExtraSmall,
+    maxWidth: '100%',
+    minHeight: 26,
+    borderRadius: 13,
     borderWidth: 1,
     gap: theme.captionGap,
-    paddingHorizontal: theme.actionGap,
-    // The shadcn badge pads 2px vertically, and this is the 2px token.
-    paddingVertical: theme.switchInset,
+    paddingHorizontal: 10,
   },
   label: {
-    fontSize: theme.labelSize,
+    flexShrink: 1,
+    fontSize: 13,
     fontWeight: '500',
   },
   defaultPlate: {

@@ -1,6 +1,12 @@
 {
   "title": "Utility buttons",
-  "description": "Small icon actions for common tasks. A bordered secondary button, a minimal tertiary button, four sizes, a disabled state, and standalone light and dark close buttons.",
+  "showcaseTitle": "Studio Wi-Fi",
+  "showcasePassword": "maple-river-42",
+  "showcaseHint": "For guests of the pottery studio.",
+  "showcaseCopied": "Password copied.",
+  "showcaseNotCopied": "Could not copy. Select the password instead.",
+  "showcaseShow": "Show the Wi-Fi card",
+  "description": "Small icon buttons for everyday actions. Use them for copy, edit, more and close, where a word would take too much room.",
   "secondary": "Secondary",
   "tertiary": "Tertiary",
   "copy": "Copy",
@@ -71,7 +77,7 @@
     {
       "name": "onPress",
       "kind": "() => void",
-      "notes": "Called when it is used."
+      "notes": "Runs when someone presses the button."
     },
     {
       "name": "entrance",

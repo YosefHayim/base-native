@@ -1,6 +1,7 @@
 import copy from '@/copy/social-button.json'
 import { ComponentPage } from '@/docs/component-page'
 import { SocialButtonPreview } from '@/pages/social-button-preview'
+import { SocialButtonShowcase } from '@/pages/social-button-showcase'
 
 export function SocialButtonPage() {
   return (
@@ -13,6 +14,7 @@ export function SocialButtonPage() {
         installCommand: copy.installCommand,
         manualImport: copy.manualImport,
       }}
+      showcase={<SocialButtonShowcase />}
       title={copy.title}
     >
       <SocialButtonPreview />

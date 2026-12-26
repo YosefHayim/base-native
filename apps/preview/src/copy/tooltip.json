@@ -1,5 +1,25 @@
 {
   "title": "Tooltip",
+  "showcase": {
+    "month": "March 2027",
+    "figures": [
+      {
+        "term": "MRR",
+        "amount": "$18,420",
+        "meaning": "Recurring revenue"
+      },
+      {
+        "term": "Churn",
+        "amount": "2.1%",
+        "meaning": "Customers who left"
+      },
+      {
+        "term": "ARPU",
+        "amount": "$41.00",
+        "meaning": "Per customer"
+      }
+    ]
+  },
   "description": "A short note that appears beside a trigger after a hover or a press.",
   "trigger": "Hover",
   "tip": "Add to library",
@@ -9,7 +29,7 @@
   "tipApi": "TooltipContent",
   "installCommand": "npx base-native add tooltip",
   "manualImport": "import { Tooltip } from 'base-native/tooltip'",
-  "codeSample": "import { Tooltip } from 'base-native/tooltip'\n\nexport function TooltipSample() {\n  return <Tooltip>Label</Tooltip>\n}",
+  "codeSample": "import {\n  Tooltip,\n  TooltipContent,\n  TooltipProvider,\n  TooltipTrigger,\n} from 'base-native/tooltip'\n\nexport function TooltipSample() {\n  return (\n    <TooltipProvider>\n      <Tooltip>\n        <TooltipTrigger>MRR</TooltipTrigger>\n        <TooltipContent>Monthly revenue</TooltipContent>\n      </Tooltip>\n    </TooltipProvider>\n  )\n}",
   "api": [
     {
       "name": "TooltipProvider delayDuration",
@@ -24,7 +44,7 @@
     {
       "name": "Tooltip open",
       "kind": "boolean",
-      "notes": "Optional."
+      "notes": "Whether it is open. Leave out to let it manage itself."
     },
     {
       "name": "Tooltip defaultOpen",
@@ -34,7 +54,7 @@
     {
       "name": "Tooltip onOpenChange",
       "kind": "(open: boolean) => void",
-      "notes": "Called when it is used."
+      "notes": "Runs with true or false when it should open or close."
     },
     {
       "name": "Tooltip children",
@@ -69,7 +89,7 @@
     {
       "name": "TooltipContent sideOffset",
       "kind": "number",
-      "notes": "Default TOOLTIP_GAP."
+      "notes": "Default 8."
     },
     {
       "name": "TooltipContent style",

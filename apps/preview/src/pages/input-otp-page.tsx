@@ -1,6 +1,7 @@
 import copy from '@/copy/input-otp.json'
 import { ComponentPage } from '@/docs/component-page'
 import { InputOTPPreview } from '@/pages/input-otp-preview'
+import { InputOTPShowcase } from '@/pages/input-otp-showcase'
 
 export function InputOTPPage() {
   return (
@@ -13,6 +14,7 @@ export function InputOTPPage() {
         installCommand: copy.installCommand,
         manualImport: copy.manualImport,
       }}
+      showcase={<InputOTPShowcase />}
       title={copy.title}
     >
       <InputOTPPreview />

@@ -1,6 +1,6 @@
 {
   "title": "Featured icon",
-  "description": "A framed icon in four sizes and three tones.",
+  "description": "An icon on a square plate. Use it to lead the eye to an empty state, a result or a warning.",
   "small": "S",
   "medium": "M",
   "large": "L",
@@ -21,12 +21,12 @@
   "outlineApi": "tone=\"outline\"",
   "installCommand": "npx base-native add featured-icon",
   "manualImport": "import { FeaturedIcon } from 'base-native/featured-icon'",
-  "codeSample": "import { FeaturedIcon } from 'base-native/featured-icon'\n\nexport function FeaturedIconSample() {\n  return <FeaturedIcon>Label</FeaturedIcon>\n}",
+  "codeSample": "import { FeaturedIcon } from 'base-native/featured-icon'\nimport { Icon } from 'base-native/icon'\n\nexport function FeaturedIconSample() {\n  return (\n    <FeaturedIcon>\n      <Icon name=\"check\" />\n    </FeaturedIcon>\n  )\n}",
   "api": [
     {
       "name": "children",
       "kind": "ReactNode",
-      "notes": "What the control draws."
+      "notes": "The icon in the middle of the plate. Give it a color that shows on the tone."
     },
     {
       "name": "size",
@@ -43,5 +43,11 @@
       "kind": "none | fade | rise",
       "notes": "Default rise. Plays when it mounts."
     }
-  ]
+  ],
+  "showcaseDueTitle": "Invoice 1043 is due",
+  "showcaseDueLine": "$320 to Alder Studio by 8 March 2027",
+  "showcasePay": "Pay $320",
+  "showcasePaidTitle": "Paid",
+  "showcasePaidLine": "A receipt is on its way to you.",
+  "showcaseUndo": "Undo payment"
 }

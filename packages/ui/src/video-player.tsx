@@ -24,6 +24,11 @@ import {
 type PlaybackRate = 1 | 1.5 | 2
 type VideoPlayerSize = 'sm' | 'md' | 'lg'
 
+interface TrackPress {
+  locationX: number
+  offsetX?: number
+}
+
 interface VideoPlayerProps {
   videoUrl: string
   size?: VideoPlayerSize
@@ -35,7 +40,10 @@ interface VideoPlayerProps {
 function SpeakerMark({ isMuted }: { isMuted: boolean }) {
   return (
     <Svg height={barIconSide} viewBox="0 0 16 16" width={barIconSide}>
-      <Path d="M2 6 H5 L9 3 V13 L5 10 H2 Z" fill={theme.primaryForeground} />
+      <Path
+        d="M2 6 H5 L9 3 V13 L5 10 H2 Z"
+        fill={theme.destructiveForeground}
+      />
       <MuteSlash isMuted={isMuted} />
     </Svg>
   )
@@ -50,10 +58,65 @@ function MuteSlash({ isMuted }: { isMuted: boolean }) {
     <Path
       d="M11 5 L15 11"
       fill="none"
-      stroke={theme.primaryForeground}
+      stroke={theme.destructiveForeground}
       strokeWidth={1.5}
     />
   )
+}
+
+function VolumeMark({ volume }: { volume: number }) {
+  const litBars = readLitVolumeBars(volume)
+  const shortOpacity = pickVolumeBarOpacity(litBars >= 1)
+  const middleOpacity = pickVolumeBarOpacity(litBars >= 2)
+  const tallOpacity = pickVolumeBarOpacity(litBars >= 3)
+
+  return (
+    <Svg height={barIconSide} viewBox="0 0 16 16" width={barIconSide}>
+      <Path
+        d="M2 10 H5 V14 H2 Z"
+        fill={theme.destructiveForeground}
+        opacity={shortOpacity}
+      />
+      <Path
+        d="M6.5 6 H9.5 V14 H6.5 Z"
+        fill={theme.destructiveForeground}
+        opacity={middleOpacity}
+      />
+      <Path
+        d="M11 2 H14 V14 H11 Z"
+        fill={theme.destructiveForeground}
+        opacity={tallOpacity}
+      />
+    </Svg>
+  )
+}
+
+function readLitVolumeBars(volume: number): number {
+  if (volume > 0.5) {
+    return 3
+  }
+
+  if (volume > 0) {
+    return 2
+  }
+
+  return 0
+}
+
+function pickVolumeBarOpacity(isLit: boolean): number {
+  if (isLit) {
+    return 1
+  }
+
+  return 0.35
+}
+
+function readMuteLabel(isMuted: boolean): string {
+  if (isMuted) {
+    return 'Unmute'
+  }
+
+  return 'Mute'
 }
 
 function FullscreenMark() {
@@ -62,7 +125,7 @@ function FullscreenMark() {
       <Path
         d="M1 6 V1 H6 M10 1 H15 V6 M15 10 V15 H10 M6 15 H1 V10"
         fill="none"
-        stroke={theme.primaryForeground}
+        stroke={theme.destructiveForeground}
         strokeWidth={1.5}
       />
     </Svg>
@@ -97,19 +160,23 @@ function Poster({
   isVisible,
   onPlay,
   showVeil,
+  size,
   thumbnailUrl,
 }: {
   isVisible: boolean
   onPlay: () => void
   showVeil: boolean
+  size: VideoPlayerSize
   thumbnailUrl: string | null
 }) {
   if (isVisible == false) {
     return null
   }
 
+  const posterLook = pickPosterLook(size)
+
   return (
-    <Pressable accessibilityRole="button" style={looks.poster} onPress={onPlay}>
+    <Pressable accessibilityRole="button" style={posterLook} onPress={onPlay}>
       <PosterImage thumbnailUrl={thumbnailUrl} />
       <PosterVeil isVisible={showVeil} />
       <PlayButton mark="play" size="l" />
@@ -151,9 +218,17 @@ function ProgressTrack({
   }
 
   function handleTrackPress(event: GestureResponderEvent) {
+    const press: TrackPress = event.nativeEvent
+    let pressedX = press.locationX
+
+    // On the web a press is a mouse click, which has offsetX and no locationX.
+    if (press.offsetX != null) {
+      pressedX = press.offsetX
+    }
+
     const nextSeconds = readSeekSeconds({
       durationSeconds,
-      locationX: event.nativeEvent.locationX,
+      locationX: pressedX,
       trackWidth,
     })
 
@@ -168,12 +243,15 @@ function ProgressTrack({
 
   return (
     <Pressable
+      accessibilityLabel="Seek"
       accessibilityRole="button"
-      style={looks.track}
+      style={looks.trackHit}
       onLayout={handleTrackLayout}
       onPress={handleTrackPress}
     >
-      <View style={[looks.fill, { width: fillSide }]} />
+      <View pointerEvents="none" style={looks.track}>
+        <View style={[looks.fill, { width: fillSide }]} />
+      </View>
     </Pressable>
   )
 }
@@ -181,9 +259,11 @@ function ProgressTrack({
 function VolumeButton({
   isVisible,
   onPress,
+  volume,
 }: {
   isVisible: boolean
   onPress: () => void
+  volume: number
 }) {
   if (isVisible == false) {
     return null
@@ -191,11 +271,12 @@ function VolumeButton({
 
   return (
     <Pressable
+      accessibilityLabel="Volume"
       accessibilityRole="button"
       style={looks.barButton}
       onPress={onPress}
     >
-      <SpeakerMark isMuted={false} />
+      <VolumeMark volume={volume} />
     </Pressable>
   )
 }
@@ -239,7 +320,9 @@ function ControlBar({
   playbackRate,
   size,
   trackWidth,
+  volume,
 }: {
+  volume: number
   currentSeconds: number
   durationSeconds: number
   isMuted: boolean
@@ -259,11 +342,13 @@ function ControlBar({
   const showsVolume = readShowsVolume(size)
   const mark = readPlayMark(isPlaying)
   const ratio = readProgressRatio(currentSeconds, durationSeconds)
+  const isLengthKnown = Number.isFinite(durationSeconds) && durationSeconds > 0
+  const showsLength = showsTime && isLengthKnown
 
-  return (
-    <View style={looks.bar}>
-      <View pointerEvents="none" style={looks.barVeil} />
-      <PlayButton mark={mark} size="s" onPress={onPlay} />
+  const playButton = <PlayButton mark={mark} size="s" onPress={onPlay} />
+
+  const seekLine = (
+    <>
       <ClockWords isVisible={showsTime} seconds={currentSeconds} />
       <ProgressTrack
         durationSeconds={durationSeconds}
@@ -273,15 +358,25 @@ function ControlBar({
         onSeek={onSeek}
         onTrackWidth={onTrackWidth}
       />
-      <ClockWords isVisible={showsTime} seconds={durationSeconds} />
+      <ClockWords isVisible={showsLength} seconds={durationSeconds} />
+    </>
+  )
+
+  const endButtons = (
+    <>
       <Pressable
+        accessibilityLabel={readMuteLabel(isMuted)}
         accessibilityRole="button"
         style={looks.barButton}
         onPress={onMute}
       >
         <SpeakerMark isMuted={isMuted} />
       </Pressable>
-      <VolumeButton isVisible={showsVolume} onPress={onVolume} />
+      <VolumeButton
+        isVisible={showsVolume}
+        volume={volume}
+        onPress={onVolume}
+      />
       <SpeedButton
         isVisible={showsVolume}
         rate={playbackRate}
@@ -294,6 +389,30 @@ function ControlBar({
       >
         <FullscreenMark />
       </Pressable>
+    </>
+  )
+
+  // The large player has too many buttons to share a row with the seek line.
+  if (size == 'lg') {
+    return (
+      <View style={[looks.bar, looks.tallBar]}>
+        <View pointerEvents="none" style={looks.barVeil} />
+        <View style={looks.barRow}>{seekLine}</View>
+        <View style={looks.barRow}>
+          {playButton}
+          <View style={looks.barSpace} />
+          {endButtons}
+        </View>
+      </View>
+    )
+  }
+
+  return (
+    <View style={looks.bar}>
+      <View pointerEvents="none" style={looks.barVeil} />
+      {playButton}
+      {seekLine}
+      {endButtons}
     </View>
   )
 }
@@ -423,6 +542,7 @@ export function VideoPlayer({
           <Poster
             isVisible={showsPoster}
             showVeil={showThumbnailOverlay}
+            size={size}
             thumbnailUrl={posterUrl}
             onPlay={handlePlayPress}
           />
@@ -435,6 +555,7 @@ export function VideoPlayer({
             playbackRate={playbackRate}
             size={size}
             trackWidth={trackWidth}
+            volume={volume}
             onFullscreen={handleFullscreenPress}
             onMute={handleMutePress}
             onPlay={handlePlayPress}
@@ -448,13 +569,14 @@ export function VideoPlayer({
     </Entrance>
   )
 }
-const posterVeilOpacity = 0.35
-const controlVeilOpacity = 0.72
+const posterVeilOpacity = 0.7
 
+// The scrim and destructiveForeground stay dark and white in both themes,
+// which is what controls over a video need.
 const looks = StyleSheet.create({
   stage: {
     flex: 1,
-    backgroundColor: theme.foreground,
+    backgroundColor: theme.scrim,
   },
   poster: {
     position: 'absolute',
@@ -478,7 +600,7 @@ const looks = StyleSheet.create({
     right: 0,
     bottom: 0,
     left: 0,
-    backgroundColor: theme.foreground,
+    backgroundColor: theme.scrim,
     opacity: posterVeilOpacity,
   },
   bar: {
@@ -488,8 +610,26 @@ const looks = StyleSheet.create({
     left: 0,
     flexDirection: 'row',
     alignItems: 'center',
-    gap: theme.actionGap,
+    // Small gaps give the seek line more of a narrow player.
+    gap: theme.switchInset,
     padding: theme.actionGap,
+  },
+  tallBar: {
+    flexDirection: 'column',
+    alignItems: 'stretch',
+  },
+  barRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: theme.switchInset,
+  },
+  barSpace: {
+    flex: 1,
+  },
+  // Keeps the middle play button clear of the two-row bar.
+  posterAboveTallBar: {
+    paddingBottom:
+      theme.controlHeightSmall * 2 + theme.actionGap * 2 + theme.switchInset,
   },
   barVeil: {
     position: 'absolute',
@@ -497,8 +637,7 @@ const looks = StyleSheet.create({
     right: 0,
     bottom: 0,
     left: 0,
-    backgroundColor: theme.foreground,
-    opacity: controlVeilOpacity,
+    backgroundColor: theme.scrim,
   },
   barButton: {
     width: theme.controlHeightSmall,
@@ -506,28 +645,41 @@ const looks = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  track: {
+  // The hit area is as tall as the buttons, so the thin line is easy to press.
+  trackHit: {
     flex: 1,
+    height: theme.controlHeightSmall,
+    justifyContent: 'center',
+  },
+  track: {
     height: 4,
     borderRadius: 2,
-    backgroundColor: theme.border,
-    justifyContent: 'center',
+    backgroundColor: theme.mutedForeground,
   },
   fill: {
     height: 4,
     borderRadius: 2,
-    backgroundColor: theme.primaryForeground,
+    backgroundColor: theme.destructiveForeground,
   },
   time: {
-    color: theme.primaryForeground,
+    marginHorizontal: theme.switchInset,
+    color: theme.destructiveForeground,
     fontSize: theme.labelSize,
   },
   speed: {
-    color: theme.primaryForeground,
+    color: theme.destructiveForeground,
     fontSize: theme.labelSize,
     fontWeight: '600',
   },
 })
+
+function pickPosterLook(size: VideoPlayerSize) {
+  if (size == 'lg') {
+    return [looks.poster, looks.posterAboveTallBar]
+  }
+
+  return looks.poster
+}
 
 export function readClockLabel(seconds: number): string {
   const isFiniteSeconds = Number.isFinite(seconds)

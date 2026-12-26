@@ -1,6 +1,7 @@
 import copy from '@/copy/date-picker.json'
 import { ComponentPage } from '@/docs/component-page'
 import { DatePickerPreview } from '@/pages/date-picker-preview'
+import { DatePickerShowcase } from '@/pages/date-picker-showcase'
 
 export function DatePickerPage() {
   return (
@@ -13,6 +14,7 @@ export function DatePickerPage() {
         installCommand: copy.installCommand,
         manualImport: copy.manualImport,
       }}
+      showcase={<DatePickerShowcase />}
       title={copy.title}
     >
       <DatePickerPreview />

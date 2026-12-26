@@ -1,9 +1,8 @@
 import { MaskedField, type MaskKind } from 'base-native/masked-field'
-import { theme } from 'base-native/theme'
 import { useEffect, useState } from 'react'
-import { Platform, StyleSheet, Text, View } from 'react-native'
+import { StyleSheet, View } from 'react-native'
 import copy from '@/copy/masked-field.json'
-import { SampleBoard, SampleGroup } from '@/docs/sample-case'
+import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 import { installThemeColors } from '@/docs/theme-document'
 
 installThemeColors()
@@ -73,27 +72,21 @@ function MaskedControl({
   )
 }
 
-function pickCodeFont() {
-  const isIos = Platform.OS == 'ios'
-
-  if (isIos) {
-    return 'Menlo'
-  }
-
-  return 'monospace'
-}
-
 function showMaskSample(sample: MaskSample) {
   return (
-    <View key={sample.maskKind} style={looks.tile}>
+    <SampleCase
+      key={sample.maskKind}
+      api={sample.api}
+      name={sample.label}
+      span="half"
+    >
       <MaskedControl
         digits={sample.digits}
         label={sample.label}
         maskKind={sample.maskKind}
         placeholder={sample.placeholder}
       />
-      <Text style={looks.apiLine}>{sample.api}</Text>
-    </View>
+    </SampleCase>
   )
 }
 
@@ -109,27 +102,8 @@ export function MaskedFieldPreview() {
   )
 }
 
-const caseGap = 12
-const noteLineHeight = 20
-const halfTileWidth = '48%'
-const halfTileMinWidth = 320
-
 const looks = StyleSheet.create({
-  tile: {
-    width: halfTileWidth,
-    minWidth: halfTileMinWidth,
-    gap: caseGap,
-    padding: theme.buttonPaddingHorizontal,
-    borderRadius: theme.radiusMedium,
-    backgroundColor: theme.secondary,
-  },
   field: {
     width: '100%',
-  },
-  apiLine: {
-    color: theme.mutedForeground,
-    fontFamily: pickCodeFont(),
-    fontSize: theme.labelSize,
-    lineHeight: noteLineHeight,
   },
 })

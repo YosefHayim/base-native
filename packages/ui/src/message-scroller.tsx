@@ -394,6 +394,14 @@ export function MessageScrollerButton({
     onPress()
   }
 
+  function pickPressedLook({ pressed }: { pressed: boolean }) {
+    if (pressed) {
+      return [looks.button, looks.pressed, style]
+    }
+
+    return [looks.button, style]
+  }
+
   if (isHidden) {
     return null
   }
@@ -404,7 +412,7 @@ export function MessageScrollerButton({
     <View pointerEvents="box-none" style={place}>
       <Pressable
         accessibilityRole="button"
-        style={[looks.button, style]}
+        style={pickPressedLook}
         onPress={handlePress}
       >
         <MessageScrollerButtonFace direction={direction}>
@@ -438,10 +446,13 @@ const looks = StyleSheet.create({
     justifyContent: 'center',
     width: theme.controlHeightSmall,
     height: theme.controlHeightSmall,
-    borderRadius: theme.radiusMedium,
+    borderRadius: theme.controlHeightSmall,
     borderWidth: buttonBorderWidth,
     borderColor: theme.border,
     backgroundColor: theme.background,
+  },
+  pressed: {
+    backgroundColor: theme.secondary,
   },
   buttonStart: {
     position: 'absolute',

@@ -205,11 +205,19 @@ export function AttachmentAction({
     onPress()
   }
 
+  function pickPressedLook({ pressed }: { pressed: boolean }) {
+    if (pressed) {
+      return [looks.actionHit, looks.actionPressed, style]
+    }
+
+    return [looks.actionHit, style]
+  }
+
   return (
     <Pressable
       accessibilityRole="button"
       onPress={handleActionPress}
-      style={[looks.actionHit, style]}
+      style={pickPressedLook}
     >
       {children}
     </Pressable>
@@ -341,6 +349,12 @@ const looks = StyleSheet.create({
   actionHit: {
     alignItems: 'center',
     justifyContent: 'center',
+    minWidth: theme.controlHeightSmall,
+    minHeight: theme.controlHeightSmall,
+    borderRadius: theme.radiusMedium,
+  },
+  actionPressed: {
+    backgroundColor: theme.secondary,
   },
   trigger: {
     position: 'absolute',

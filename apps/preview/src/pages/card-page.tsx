@@ -1,6 +1,7 @@
 import copy from '@/copy/card.json'
 import { ComponentPage } from '@/docs/component-page'
 import { CardPreview } from '@/pages/card-preview'
+import { CardShowcase } from '@/pages/card-showcase'
 
 export function CardPage() {
   return (
@@ -13,6 +14,7 @@ export function CardPage() {
         installCommand: copy.installCommand,
         manualImport: copy.manualImport,
       }}
+      showcase={<CardShowcase />}
       title={copy.title}
     >
       <CardPreview />

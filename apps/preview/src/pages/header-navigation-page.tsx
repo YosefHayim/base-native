@@ -1,6 +1,7 @@
 import copy from '@/copy/header-navigation.json'
 import { ComponentPage } from '@/docs/component-page'
 import { HeaderNavigationPreview } from '@/pages/header-navigation-preview'
+import { HeaderNavigationShowcase } from '@/pages/header-navigation-showcase'
 
 export function HeaderNavigationPage() {
   return (
@@ -13,6 +14,7 @@ export function HeaderNavigationPage() {
         installCommand: copy.installCommand,
         manualImport: copy.manualImport,
       }}
+      showcase={<HeaderNavigationShowcase />}
       title={copy.title}
     >
       <HeaderNavigationPreview />

@@ -115,7 +115,9 @@ function MainButton({ label, isDisabled, onPress }: MainButtonProps) {
       onPressOut={handlePressOut}
       style={plateLook}
     >
-      <Text style={looks.mainLabel}>{label}</Text>
+      <Text numberOfLines={1} style={looks.mainLabel}>
+        {label}
+      </Text>
     </Pressable>
   )
 }
@@ -141,7 +143,9 @@ function CompanionButton({ label, onPress }: CompanionButtonProps) {
       onPressOut={handlePressOut}
       style={plateLook}
     >
-      <Text style={labelLook}>{label}</Text>
+      <Text numberOfLines={1} style={labelLook}>
+        {label}
+      </Text>
     </Pressable>
   )
 }
@@ -261,6 +265,7 @@ const looks = StyleSheet.create({
     opacity: theme.disabledOpacity,
   },
   companionPlate: {
+    flexShrink: 1,
     height: theme.controlHeightLarge,
     paddingHorizontal: theme.buttonPaddingHorizontal,
     borderRadius: theme.radiusMedium,

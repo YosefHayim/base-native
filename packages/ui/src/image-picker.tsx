@@ -204,11 +204,9 @@ export function ImagePicker({ labels, entrance = 'rise' }: ImagePickerProps) {
         <View style={looks.preview}>
           <Image
             accessibilityLabel={labels.photoLabel}
-            height={previewSide}
             resizeMode={resizeMode}
             source={picture}
             style={[looks.previewImage, turnLook]}
-            width={previewSide}
           />
         </View>
 
@@ -221,14 +219,16 @@ export function ImagePicker({ labels, entrance = 'rise' }: ImagePickerProps) {
         <View style={looks.controls}>
           {fillModeButtons}
 
-          <Button
-            label={labels.rotate}
-            onPress={handleRotatePress}
-            size="small"
-            variant="outline"
-          />
+          <View style={looks.turn}>
+            <Button
+              label={labels.rotate}
+              onPress={handleRotatePress}
+              size="small"
+              variant="outline"
+            />
 
-          <Text style={looks.degrees}>{degreeText}</Text>
+            <Text style={looks.degrees}>{degreeText}</Text>
+          </View>
         </View>
 
         <View style={looks.adjustments}>{shownAdjustments}</View>
@@ -237,27 +237,26 @@ export function ImagePicker({ labels, entrance = 'rise' }: ImagePickerProps) {
   )
 }
 
-const previewSide = 240
 const previewBorderWidth = 1
 
 const looks = StyleSheet.create({
   picker: {
-    width: theme.dialogMaxWidth,
+    width: '100%',
+    maxWidth: theme.dialogMaxWidth,
     gap: theme.dialogGap,
   },
   preview: {
-    width: previewSide,
-    height: previewSide,
-    alignSelf: 'center',
+    width: '100%',
+    aspectRatio: 1,
     overflow: 'hidden',
     borderWidth: previewBorderWidth,
     borderColor: theme.border,
     borderRadius: theme.radiusLarge,
-    backgroundColor: theme.foreground,
+    backgroundColor: theme.secondary,
   },
   previewImage: {
-    width: previewSide,
-    height: previewSide,
+    width: '100%',
+    height: '100%',
   },
   turnUpright: {
     transform: [{ rotate: '0deg' }],
@@ -277,9 +276,15 @@ const looks = StyleSheet.create({
     alignItems: 'center',
     gap: theme.actionGap,
   },
+  turn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: theme.actionGap,
+  },
   degrees: {
-    color: theme.foreground,
+    color: theme.mutedForeground,
     fontSize: theme.labelSize,
+    fontVariant: ['tabular-nums'],
   },
   adjustments: {
     gap: theme.actionGap,

@@ -28,6 +28,9 @@ const SHORTEST_AMOUNT_LENGTH = 2
 const AMOUNT_DIP_OPACITY = 0.45
 const AMOUNT_DIP_MILLISECONDS = 80
 const AMOUNT_RISE_MILLISECONDS = 120
+const PRESSED_SCALE = 0.92
+const MARK_SIZE = 20
+const MARK_LINE_HEIGHT = 22
 
 interface StepperProps {
   amount?: number
@@ -315,7 +318,7 @@ export function Stepper({
     const isQuiet = isMinusQuiet
 
     if (isQuiet) {
-      return [looks.markPlate, looks.markPlateQuiet]
+      return [looks.markPlate, looks.markPlateAtLimit]
     }
 
     const isPressed = pressed
@@ -331,7 +334,7 @@ export function Stepper({
     const isQuiet = isPlusQuiet
 
     if (isQuiet) {
-      return [looks.markPlate, looks.markPlateQuiet]
+      return [looks.markPlate, looks.markPlateAtLimit]
     }
 
     const isPressed = pressed
@@ -446,22 +449,26 @@ const looks = StyleSheet.create({
     justifyContent: 'center',
     borderRadius: theme.controlHeight / 2,
     borderWidth: 1,
-    borderColor: theme.border,
+    borderColor: theme.secondaryPressed,
     backgroundColor: theme.secondary,
   },
   markPlatePressed: {
     backgroundColor: theme.secondaryPressed,
+    transform: [{ scale: PRESSED_SCALE }],
   },
-  markPlateQuiet: {
-    opacity: theme.disabledOpacity,
+  markPlateAtLimit: {
+    borderColor: theme.border,
+    backgroundColor: theme.transparent,
   },
   mark: {
     color: theme.foreground,
-    fontSize: theme.bodySize,
+    fontSize: MARK_SIZE,
+    lineHeight: MARK_LINE_HEIGHT,
     fontWeight: '500',
   },
   quietMark: {
     color: theme.mutedForeground,
+    opacity: theme.disabledOpacity,
   },
   amountField: {
     minWidth: AMOUNT_FIELD_MIN_WIDTH,

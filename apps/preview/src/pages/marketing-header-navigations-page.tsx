@@ -1,6 +1,7 @@
 import copy from '@/copy/marketing-header-navigations.json'
 import { ComponentPage } from '@/docs/component-page'
 import { MarketingHeaderNavigationsPreview } from '@/pages/marketing-header-navigations-preview'
+import { MarketingHeaderNavigationsShowcase } from '@/pages/marketing-header-navigations-showcase'
 
 export function MarketingHeaderNavigationsPage() {
   return (
@@ -13,6 +14,7 @@ export function MarketingHeaderNavigationsPage() {
         installCommand: copy.installCommand,
         manualImport: copy.manualImport,
       }}
+      showcase={<MarketingHeaderNavigationsShowcase />}
       title={copy.title}
     >
       <MarketingHeaderNavigationsPreview />

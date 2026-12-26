@@ -10,7 +10,7 @@
   "readingApi": "direction",
   "installCommand": "npx base-native add direction",
   "manualImport": "import { DirectionProvider } from 'base-native/direction'",
-  "codeSample": "import { DirectionProvider } from 'base-native/direction'\n\nexport function DirectionProviderSample() {\n  return <DirectionProvider>Label</DirectionProvider>\n}",
+  "codeSample": "import { DirectionProvider } from 'base-native/direction'\nimport { Text } from 'react-native'\n\nexport function DirectionSample() {\n  return (\n    <DirectionProvider direction=\"rtl\">\n      <Text>המפתחות אצל השכנה.</Text>\n    </DirectionProvider>\n  )\n}",
   "api": [
     {
       "name": "children",
@@ -20,7 +20,7 @@
     {
       "name": "direction",
       "kind": "ltr | rtl",
-      "notes": "Default DEFAULT_DIRECTION."
+      "notes": "Which way the text reads. Default ltr, left to right."
     },
     {
       "name": "style",
@@ -32,5 +32,17 @@
       "kind": "none | fade | rise",
       "notes": "Default rise. Plays when it mounts."
     }
-  ]
+  ],
+  "showcaseEnglish": {
+    "sender": "Yael",
+    "words": "The keys are with the neighbour on the second floor.",
+    "time": "18:40",
+    "switchLabel": "Read in Hebrew"
+  },
+  "showcaseHebrew": {
+    "sender": "יעל",
+    "words": "המפתחות אצל השכנה בקומה השנייה.",
+    "time": "18:40",
+    "switchLabel": "Read in English"
+  }
 }

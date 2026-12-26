@@ -1,6 +1,17 @@
 {
   "title": "Alert dialog",
-  "description": "A dialog that stays open until the person presses cancel or the action. The overlay does not close it.",
+  "showcase": {
+    "file": "Q3 budget.xlsx",
+    "fileLine": "48 KB. Edited by Maya Cohen on 12 March 2027.",
+    "trigger": "Delete file",
+    "question": "Delete this file?",
+    "warning": "Q3 budget.xlsx is removed for all 6 people on the project.",
+    "keep": "Keep it",
+    "confirm": "Delete",
+    "deleted": "Q3 budget.xlsx was deleted.",
+    "restore": "Restore file"
+  },
+  "description": "A window that stays open until the person chooses. Use it before something that cannot be undone, such as deleting a file.",
   "trigger": "Delete the note",
   "dialogTitle": "Delete this note?",
   "dialogDescription": "This cannot be undone. The note is removed for good.",
@@ -17,17 +28,17 @@
   "destructiveDescription": "People who can open the note will lose it. This cannot be undone.",
   "confirm": "Remove the note",
   "dialogCasesTitle": "Dialog",
-  "dialogNote": "Cancel or the action closes it. The overlay does not.",
+  "dialogNote": "Cancel or the action closes it. A press outside does not.",
   "dialogName": "Confirm",
   "dialogApi": "defaultOpen\nlayout\nsize\nvariant",
   "installCommand": "npx base-native add alert-dialog",
   "manualImport": "import { AlertDialog } from 'base-native/alert-dialog'",
-  "codeSample": "import { AlertDialog } from 'base-native/alert-dialog'\n\nexport function AlertDialogSample() {\n  return <AlertDialog>Label</AlertDialog>\n}",
+  "codeSample": "import {\n  AlertDialog,\n  AlertDialogAction,\n  AlertDialogCancel,\n  AlertDialogContent,\n  AlertDialogFooter,\n  AlertDialogTitle,\n  AlertDialogTrigger,\n} from 'base-native/alert-dialog'\nimport { Text } from 'react-native'\n\nexport function AlertDialogSample() {\n  return (\n    <AlertDialog>\n      <AlertDialogTrigger>\n        <Text>Delete file</Text>\n      </AlertDialogTrigger>\n      <AlertDialogContent>\n        <AlertDialogTitle>Delete this file?</AlertDialogTitle>\n        <AlertDialogFooter>\n          <AlertDialogCancel>Keep it</AlertDialogCancel>\n          <AlertDialogAction variant=\"destructive\">Delete</AlertDialogAction>\n        </AlertDialogFooter>\n      </AlertDialogContent>\n    </AlertDialog>\n  )\n}",
   "api": [
     {
       "name": "AlertDialog open",
       "kind": "boolean",
-      "notes": "Optional."
+      "notes": "Shows or hides the dialog when you control it yourself."
     },
     {
       "name": "AlertDialog defaultOpen",
@@ -37,7 +48,7 @@
     {
       "name": "AlertDialog onOpenChange",
       "kind": "(open: boolean) => void",
-      "notes": "Called when it is used."
+      "notes": "Runs with true or false when the dialog opens or closes."
     },
     {
       "name": "AlertDialog children",
@@ -77,7 +88,7 @@
     {
       "name": "AlertDialogContent size",
       "kind": "default | sm",
-      "notes": "Default default."
+      "notes": "Uses the size or look named default when left out."
     },
     {
       "name": "AlertDialogContent layout",
@@ -147,17 +158,17 @@
     {
       "name": "AlertDialogAction onPress",
       "kind": "() => void",
-      "notes": "Called when it is used."
+      "notes": "Runs when pressed, just before the dialog closes."
     },
     {
       "name": "AlertDialogAction variant",
       "kind": "default | destructive | outline | secondary | ghost | link",
-      "notes": "Default default."
+      "notes": "Uses the size or look named default when left out."
     },
     {
       "name": "AlertDialogAction size",
       "kind": "default | sm | lg",
-      "notes": "Default default."
+      "notes": "Uses the size or look named default when left out."
     },
     {
       "name": "AlertDialogAction style",
@@ -172,7 +183,7 @@
     {
       "name": "AlertDialogCancel onPress",
       "kind": "() => void",
-      "notes": "Called when it is used."
+      "notes": "Runs when pressed, just before the dialog closes."
     },
     {
       "name": "AlertDialogCancel variant",
@@ -182,7 +193,7 @@
     {
       "name": "AlertDialogCancel size",
       "kind": "default | sm | lg",
-      "notes": "Default default."
+      "notes": "Uses the size or look named default when left out."
     },
     {
       "name": "AlertDialogCancel style",

@@ -1,5 +1,11 @@
 {
   "title": "Input OTP",
+  "showcaseTitle": "Send $420.00 to Dana Reyes",
+  "showcaseNote": "Type the code we texted you. For this demo it is 482913.",
+  "showcaseWrong": "That code does not match.",
+  "showcaseWaiting": "Six digits",
+  "showcaseSent": "$420.00 sent to Dana Reyes",
+  "showcaseAgain": "Send again",
   "description": "A one-time code field split into slots.",
   "fieldLabel": "One-time code",
   "codeTitle": "Code",
@@ -17,22 +23,22 @@
   "letterCode": "AB12",
   "installCommand": "npx base-native add input-otp",
   "manualImport": "import { InputOTP } from 'base-native/input-otp'",
-  "codeSample": "import { InputOTP } from 'base-native/input-otp'\n\nexport function InputOTPSample() {\n  return <InputOTP maxLength={0}>Label</InputOTP>\n}",
+  "codeSample": "import {\n  InputOTP,\n  InputOTPGroup,\n  InputOTPSlot,\n} from 'base-native/input-otp'\n\nexport function InputOTPSample() {\n  return (\n    <InputOTP maxLength={4}>\n      <InputOTPGroup>\n        <InputOTPSlot index={0} />\n        <InputOTPSlot index={1} />\n        <InputOTPSlot index={2} />\n        <InputOTPSlot index={3} />\n      </InputOTPGroup>\n    </InputOTP>\n  )\n}",
   "api": [
     {
       "name": "InputOTP maxLength",
       "kind": "number",
-      "notes": "Required."
+      "notes": "Most characters the code can have. Required."
     },
     {
       "name": "InputOTP value",
       "kind": "string",
-      "notes": "Optional."
+      "notes": "The code shown when your code controls it."
     },
     {
       "name": "InputOTP onChange",
       "kind": "(typed: string) => void",
-      "notes": "Called when it is used."
+      "notes": "Runs with the new code each time someone types."
     },
     {
       "name": "InputOTP disabled",
@@ -82,7 +88,7 @@
     {
       "name": "InputOTPSlot index",
       "kind": "number",
-      "notes": "Required."
+      "notes": "Which character this box shows, counting from 0. Required."
     },
     {
       "name": "InputOTPSlot style",

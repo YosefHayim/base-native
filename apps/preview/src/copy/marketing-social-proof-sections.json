@@ -1,5 +1,36 @@
 {
   "title": "Marketing social proof sections",
+  "showcase": {
+    "eyebrow": "In good company",
+    "title": "Small teams plan here",
+    "supporting": "Studios, clinics and workshops run their week in Northstar.",
+    "logos": [
+      { "id": "juniper", "label": "Juniper" },
+      { "id": "tallpine", "label": "Tallpine" },
+      { "id": "harborlight", "label": "Harborlight" },
+      { "id": "brightwell", "label": "Brightwell" }
+    ],
+    "featuredQuote": {
+      "id": "june",
+      "quote": "We plan the week in one sitting.",
+      "name": "June Alvarez",
+      "role": "Manager, Brightwell"
+    },
+    "quotes": [
+      {
+        "id": "priya",
+        "quote": "The status meeting is gone. We read the plan instead.",
+        "name": "Priya Nair",
+        "role": "Studio lead, Juniper"
+      },
+      {
+        "id": "tom",
+        "quote": "New people see what matters on their first morning.",
+        "name": "Tom Keller",
+        "role": "Owner, Tallpine"
+      }
+    ]
+  },
   "description": "Logo strips, dual proof blocks, masked wordmarks, a quote card, press mentions and a card grid, each with a branded counterpart.",
   "eyebrow": "Trusted in production",
   "sectionTitle": "Teams that build with us",
@@ -9,8 +40,8 @@
   "brandSupporting": "The same proof, presented on a branded surface.",
   "logos": [
     {
-      "id": "northstar",
-      "label": "Northstar"
+      "id": "juniper",
+      "label": "Juniper"
     },
     {
       "id": "lumen",
@@ -38,7 +69,7 @@
       "id": "northstar-quote",
       "quote": "We replaced three internal tools with one shared board, and onboarding got shorter overnight.",
       "name": "Mira Chen",
-      "role": "Head of Product at Northstar"
+      "role": "Head of Product at Juniper"
     },
     {
       "id": "lumen-quote",
@@ -109,7 +140,7 @@
   "cardsBrandApi": "variant=\"multipleCards\" appearance=\"brand\"",
   "installCommand": "npx base-native add marketing-social-proof-sections",
   "manualImport": "import { MarketingSocialProofSections } from 'base-native/marketing-social-proof-sections'",
-  "codeSample": "import { MarketingSocialProofSections } from 'base-native/marketing-social-proof-sections'\n\nexport function SocialProofSample() {\n  return (\n    <MarketingSocialProofSections\n      variant=\"fullWidthLogos\"\n      eyebrow=\"Trusted in production\"\n      title=\"Teams that build with us\"\n      supporting=\"Product teams at growing companies use the same components to ship their work.\"\n      logos={logos}\n      quote={featuredQuote}\n      quotes={quotes}\n      mentions={mentions}\n    />\n  )\n}",
+  "codeSample": "import { MarketingSocialProofSections } from 'base-native/marketing-social-proof-sections'\n\nconst LOGOS = [\n  { id: 'juniper', label: 'Juniper' },\n  { id: 'tallpine', label: 'Tallpine' },\n]\n\nconst QUOTE = {\n  id: 'priya',\n  quote: 'The status meeting is gone.',\n  name: 'Priya Nair',\n  role: 'Studio lead',\n}\n\nexport function SocialProofSample() {\n  return (\n    <MarketingSocialProofSections\n      variant=\"fullWidthLogos\"\n      eyebrow=\"In good company\"\n      title=\"Small teams plan here\"\n      supporting=\"Studios and workshops run their week in Northstar.\"\n      logos={LOGOS}\n      quote={QUOTE}\n      quotes={[QUOTE]}\n      mentions={[]}\n    />\n  )\n}",
   "api": [
     {
       "name": "variant",
@@ -165,6 +196,16 @@
       "name": "SocialProofLogoStrip",
       "kind": "component",
       "notes": "Wordmark rows. masked softens the wordmarks."
+    },
+    {
+      "name": "SocialProofLogoStrip masked",
+      "kind": "boolean",
+      "notes": "Default false. Softens the wordmarks."
+    },
+    {
+      "name": "SocialProofQuoteCard logoLabel",
+      "kind": "string | null",
+      "notes": "Optional wordmark above the quote."
     },
     {
       "name": "SocialProofQuoteCard",

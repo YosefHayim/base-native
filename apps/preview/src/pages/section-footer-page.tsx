@@ -1,6 +1,7 @@
 import copy from '@/copy/section-footer.json'
 import { ComponentPage } from '@/docs/component-page'
 import { SectionFooterPreview } from '@/pages/section-footer-preview'
+import { SectionFooterShowcase } from '@/pages/section-footer-showcase'
 
 export function SectionFooterPage() {
   return (
@@ -13,6 +14,7 @@ export function SectionFooterPage() {
         installCommand: copy.installCommand,
         manualImport: copy.manualImport,
       }}
+      showcase={<SectionFooterShowcase />}
       title={copy.title}
     >
       <SectionFooterPreview />

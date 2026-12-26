@@ -1,6 +1,7 @@
 import copy from '@/copy/image-picker.json'
 import { ComponentPage } from '@/docs/component-page'
 import { ImagePickerPreview } from '@/pages/image-picker-preview'
+import { ImagePickerShowcase } from '@/pages/image-picker-showcase'
 
 export function ImagePickerPage() {
   return (
@@ -13,6 +14,7 @@ export function ImagePickerPage() {
         installCommand: copy.installCommand,
         manualImport: copy.manualImport,
       }}
+      showcase={<ImagePickerShowcase />}
       title={copy.title}
     >
       <ImagePickerPreview />

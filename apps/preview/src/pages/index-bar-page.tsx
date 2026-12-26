@@ -1,6 +1,7 @@
 import copy from '@/copy/index-bar.json'
 import { ComponentPage } from '@/docs/component-page'
 import { IndexBarPreview } from '@/pages/index-bar-preview'
+import { IndexBarShowcase } from '@/pages/index-bar-showcase'
 
 export function IndexBarPage() {
   return (
@@ -13,6 +14,7 @@ export function IndexBarPage() {
         installCommand: copy.installCommand,
         manualImport: copy.manualImport,
       }}
+      showcase={<IndexBarShowcase />}
       title={copy.title}
     >
       <IndexBarPreview />

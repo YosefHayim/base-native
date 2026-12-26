@@ -1,0 +1,13 @@
+{
+  "showcaseTitle": "Invite a teammate",
+  "showcaseNameLabel": "Name",
+  "showcaseName": "Priya Raman",
+  "showcaseNamePlaceholder": "Full name",
+  "showcaseEmailLabel": "Work email",
+  "showcaseEmail": "priya@northwind.com",
+  "showcaseEmailPlaceholder": "name@company.com",
+  "showcaseEmailError": "Add the ending, like .com",
+  "showcaseSend": "Send invite",
+  "showcaseSent": "Invite sent to",
+  "showcaseUndo": "Undo invite"
+}

@@ -110,7 +110,7 @@ function BlockEndSample() {
 function ButtonSizeSample() {
   return (
     <InputGroup entrance="none" style={looks.group}>
-      <InputGroupAddon align="inline-start" style={looks.addonWrap}>
+      <InputGroupAddon align="block-start" style={looks.addonWrap}>
         {WORD_SIZE_SAMPLES.map(showWordSizeSample)}
         {ICON_SIZE_SAMPLES.map(showIconSizeSample)}
       </InputGroupAddon>

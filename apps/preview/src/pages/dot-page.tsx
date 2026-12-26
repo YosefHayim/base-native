@@ -1,6 +1,7 @@
 import copy from '@/copy/dot.json'
 import { ComponentPage } from '@/docs/component-page'
 import { DotPreview } from '@/pages/dot-preview'
+import { DotShowcase } from '@/pages/dot-showcase'
 
 export function DotPage() {
   return (
@@ -13,6 +14,7 @@ export function DotPage() {
         installCommand: copy.installCommand,
         manualImport: copy.manualImport,
       }}
+      showcase={<DotShowcase />}
       title={copy.title}
     >
       <DotPreview />

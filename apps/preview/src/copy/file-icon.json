@@ -1,6 +1,6 @@
 {
   "title": "File icon",
-  "description": "A file type icon in the default, gray, or solid tone, in four sizes.",
+  "description": "A small picture of a file with its type written on it. Use it in file lists and attachments.",
   "small": "S",
   "medium": "M",
   "large": "L",
@@ -43,17 +43,17 @@
   "extraLargeApi": "kind=\"pdf\"\nsize=\"xl\"",
   "installCommand": "npx base-native add file-icon",
   "manualImport": "import { FileIcon } from 'base-native/file-icon'",
-  "codeSample": "import { FileIcon } from 'base-native/file-icon'\n\nexport function FileIconSample() {\n  return <FileIcon kind=\"Label\" />\n}",
+  "codeSample": "import { FileIcon } from 'base-native/file-icon'\n\nexport function FileIconSample() {\n  return <FileIcon kind=\"pdf\" />\n}",
   "api": [
     {
       "name": "kind",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Required. The file type, such as pdf or xlsx. An unknown kind draws nothing."
     },
     {
       "name": "tone",
       "kind": "default | gray | solid",
-      "notes": "Default default."
+      "notes": "Uses the size or look named default when left out."
     },
     {
       "name": "size",
@@ -63,17 +63,39 @@
     {
       "name": "width",
       "kind": "number",
-      "notes": "Optional."
+      "notes": "Optional. Overrides the width that size gives."
     },
     {
       "name": "height",
       "kind": "number",
-      "notes": "Optional."
+      "notes": "Optional. Overrides the height that size gives."
     },
     {
       "name": "entrance",
       "kind": "none | fade | rise",
       "notes": "Default rise. Plays when it mounts."
+    }
+  ],
+  "showcaseFiles": [
+    {
+      "kind": "pdf",
+      "title": "Lease agreement.pdf",
+      "size": "1.2 MB"
+    },
+    {
+      "kind": "xlsx",
+      "title": "Running costs 2027.xlsx",
+      "size": "86 KB"
+    },
+    {
+      "kind": "jpg",
+      "title": "Shopfront.jpg",
+      "size": "3.4 MB"
+    },
+    {
+      "kind": "zip",
+      "title": "Logo files.zip",
+      "size": "12 MB"
     }
   ]
 }

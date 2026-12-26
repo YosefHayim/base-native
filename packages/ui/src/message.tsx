@@ -106,6 +106,7 @@ interface MessageComposerControlsProps {
   onType: (typedNote: string) => void
   sendLabel: string
   secondaryLabel: string
+  onSecondaryPress: () => void
   onSend: () => void
 }
 
@@ -115,6 +116,8 @@ interface MessageComposerProps {
   placeholder: string
   sendLabel: string
   secondaryLabel: string
+  onSecondaryPress?: () => void
+  onSend?: (note: string) => void
   style?: StyleProp<ViewStyle>
 }
 
@@ -201,12 +204,20 @@ export function MessageReaction({ label, count }: MessageReactionProps) {
   const shownCountLabel = String(shownCount)
   const pressLabel = `${label} ${shownCountLabel}`
 
+  function pickPressedLook({ pressed }: { pressed: boolean }) {
+    if (pressed) {
+      return [looks.reaction, looks.reactionPressed]
+    }
+
+    return looks.reaction
+  }
+
   return (
     <Pressable
       accessibilityLabel={pressLabel}
       accessibilityRole="button"
       onPress={handlePress}
-      style={looks.reaction}
+      style={pickPressedLook}
     >
       <Text style={looks.reactionLabel}>{label}</Text>
       <Text style={looks.reactionCount}>{shownCountLabel}</Text>
@@ -240,6 +251,7 @@ function MessageComposerControls({
   onType,
   sendLabel,
   secondaryLabel,
+  onSecondaryPress,
   onSend,
 }: MessageComposerControlsProps): ReactElement {
   const typedField = (
@@ -277,7 +289,11 @@ function MessageComposerControls({
           {typedField}
 
           <View style={looks.actionsSpread}>
-            <Button label={secondaryLabel} variant="secondary" />
+            <Button
+              label={secondaryLabel}
+              onPress={onSecondaryPress}
+              variant="secondary"
+            />
             <Button label={sendLabel} onPress={onSend} />
           </View>
         </View>
@@ -291,6 +307,8 @@ export function MessageComposer({
   placeholder,
   sendLabel,
   secondaryLabel,
+  onSecondaryPress,
+  onSend,
   style,
 }: MessageComposerProps) {
   const [typedNote, setTypedNote] = useState('')
@@ -320,6 +338,16 @@ export function MessageComposer({
     setSentLines(nextLines)
     setNextLineId(followingLineId)
     setTypedNote('')
+
+    if (onSend != null) {
+      onSend(typedNote)
+    }
+  }
+
+  function handleSecondaryPress() {
+    if (onSecondaryPress != null) {
+      onSecondaryPress()
+    }
   }
 
   return (
@@ -333,6 +361,7 @@ export function MessageComposer({
         secondaryLabel={secondaryLabel}
         sendLabel={sendLabel}
         typedNote={typedNote}
+        onSecondaryPress={handleSecondaryPress}
         onSend={handleSend}
         onType={handleType}
       />
@@ -461,6 +490,9 @@ const looks = StyleSheet.create({
     borderColor: theme.border,
     borderRadius: theme.radiusLarge,
     backgroundColor: theme.secondary,
+  },
+  reactionPressed: {
+    backgroundColor: theme.secondaryPressed,
   },
   reactionLabel: {
     color: theme.foreground,

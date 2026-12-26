@@ -54,23 +54,19 @@ export function TextField({
   }
 
   function pickRingLook() {
-    const isRingShown = isFocused
-
-    if (isRingShown) {
-      return looks.ringOn
+    if (isFocused) {
+      return looks.fieldFocused
     }
 
-    return looks.ringOff
+    return null
   }
 
-  function pickFieldLook() {
-    const isFieldInvalid = isInvalid
-
-    if (isFieldInvalid) {
-      return [looks.field, looks.fieldInvalid]
+  function pickInvalidLook() {
+    if (isInvalid) {
+      return looks.fieldInvalid
     }
 
-    return looks.field
+    return null
   }
 
   function pickShellLook() {
@@ -84,7 +80,7 @@ export function TextField({
   }
 
   const ringLook = pickRingLook()
-  const fieldLook = pickFieldLook()
+  const invalidLook = pickInvalidLook()
   const shellLook = pickShellLook()
 
   return (
@@ -93,25 +89,23 @@ export function TextField({
         <Text nativeID={labelId} style={looks.caption}>
           {label}
         </Text>
-        <View style={[looks.ring, ringLook]}>
-          <TextInput
-            accessibilityLabel={label}
-            accessibilityLabelledBy={labelId}
-            accessibilityState={{ disabled: isDisabled }}
-            aria-invalid={isInvalid}
-            autoCapitalize={autoCapitalize}
-            editable={isFieldEditable}
-            keyboardType={keyboardType}
-            placeholder={placeholder}
-            placeholderTextColor={theme.mutedForeground}
-            secureTextEntry={isPassword}
-            style={fieldLook}
-            value={typedText}
-            onBlur={handleBlur}
-            onChangeText={handleType}
-            onFocus={handleFocus}
-          />
-        </View>
+        <TextInput
+          accessibilityLabel={label}
+          accessibilityLabelledBy={labelId}
+          accessibilityState={{ disabled: isDisabled }}
+          aria-invalid={isInvalid}
+          autoCapitalize={autoCapitalize}
+          editable={isFieldEditable}
+          keyboardType={keyboardType}
+          placeholder={placeholder}
+          placeholderTextColor={theme.mutedForeground}
+          secureTextEntry={isPassword}
+          style={[looks.field, ringLook, invalidLook]}
+          value={typedText}
+          onBlur={handleBlur}
+          onChangeText={handleType}
+          onFocus={handleFocus}
+        />
       </View>
     </Entrance>
   )
@@ -124,16 +118,6 @@ const looks = StyleSheet.create({
     fontSize: theme.labelSize,
     fontWeight: '500',
   },
-  ring: {
-    borderRadius: theme.radiusMedium + theme.focusRingWidth,
-    borderWidth: theme.focusRingWidth,
-  },
-  ringOff: {
-    borderColor: theme.transparent,
-  },
-  ringOn: {
-    borderColor: theme.focusRing,
-  },
   field: {
     height: theme.controlHeight,
     paddingHorizontal: theme.fieldPaddingHorizontal,
@@ -143,6 +127,21 @@ const looks = StyleSheet.create({
     backgroundColor: theme.background,
     color: theme.foreground,
     fontSize: theme.labelSize,
+    // The ring below replaces the browser's own focus outline.
+    outlineStyle: 'solid',
+    outlineWidth: 0,
+  },
+  fieldFocused: {
+    borderColor: theme.ring,
+    boxShadow: [
+      {
+        offsetX: 0,
+        offsetY: 0,
+        blurRadius: 0,
+        spreadDistance: theme.focusRingWidth,
+        color: theme.focusRing,
+      },
+    ],
   },
   fieldInvalid: {
     borderColor: theme.destructive,

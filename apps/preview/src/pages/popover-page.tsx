@@ -1,6 +1,7 @@
 import copy from '@/copy/popover.json'
 import { ComponentPage } from '@/docs/component-page'
 import { PopoverPreview } from '@/pages/popover-preview'
+import { PopoverShowcase } from '@/pages/popover-showcase'
 
 export function PopoverPage() {
   return (
@@ -13,6 +14,7 @@ export function PopoverPage() {
         installCommand: copy.installCommand,
         manualImport: copy.manualImport,
       }}
+      showcase={<PopoverShowcase />}
       title={copy.title}
     >
       <PopoverPreview />

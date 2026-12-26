@@ -15,7 +15,7 @@ import { theme } from './theme'
 // A phone app bar is taller than a button.
 const appBarHeight = 56
 
-const commandIconSide = 16
+const commandIconSide = 20
 const washMilliseconds = 120
 const washResting = 0
 const washPressed = 1

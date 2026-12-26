@@ -23,6 +23,10 @@ type ToggleSizeLook =
   | (typeof looks)['sizeSmall']
   | (typeof looks)['sizeLarge']
 
+interface ToggleFaceProps {
+  pressed: boolean
+}
+
 interface ToggleLabelProps {
   children: ReactNode
 }
@@ -110,17 +114,18 @@ export function Toggle({
     onPressedChange(nextPressed)
   }
 
-  function pickChosenStyle() {
-    const isToggleDisabled = disabled
-
-    if (isToggleDisabled) {
+  function pickChosenStyle({ pressed: isHeld }: ToggleFaceProps) {
+    if (disabled) {
       return [looks.plate, sizeLook, plate, looks.disabled, style]
+    }
+
+    if (isHeld) {
+      return [looks.plate, sizeLook, plate, looks.held, style]
     }
 
     return [looks.plate, sizeLook, plate, style]
   }
 
-  const chosenStyle = pickChosenStyle()
   const entranceSize = {
     height: sizeLook.height,
     minWidth: sizeLook.minWidth,
@@ -133,7 +138,7 @@ export function Toggle({
         accessibilityState={{ disabled, selected: shownPressed }}
         disabled={disabled}
         onPress={handlePress}
-        style={chosenStyle}
+        style={pickChosenStyle}
       >
         <Animated.View
           pointerEvents="none"
@@ -155,6 +160,10 @@ const looks = StyleSheet.create({
     justifyContent: 'center',
     gap: theme.actionGap,
     borderRadius: theme.radiusMedium,
+    overflow: 'hidden',
+  },
+  held: {
+    transform: [{ scale: 0.98 }],
   },
   sizeDefault: {
     height: theme.controlHeight,
@@ -185,8 +194,7 @@ const looks = StyleSheet.create({
     right: 0,
     bottom: 0,
     left: 0,
-    backgroundColor: theme.accent,
-    borderRadius: theme.radiusMedium,
+    backgroundColor: theme.secondary,
   },
   label: {
     color: theme.foreground,

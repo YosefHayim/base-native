@@ -1,6 +1,7 @@
 import copy from '@/copy/file-icon.json'
 import { ComponentPage } from '@/docs/component-page'
 import { FileIconPreview } from '@/pages/file-icon-preview'
+import { FileIconShowcase } from '@/pages/file-icon-showcase'
 
 export function FileIconPage() {
   return (
@@ -13,6 +14,7 @@ export function FileIconPage() {
         installCommand: copy.installCommand,
         manualImport: copy.manualImport,
       }}
+      showcase={<FileIconShowcase />}
       title={copy.title}
     >
       <FileIconPreview />

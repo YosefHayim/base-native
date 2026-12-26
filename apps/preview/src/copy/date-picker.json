@@ -14,6 +14,9 @@
     "presetCaption": "Chosen preset",
     "noPreset": "None"
   },
+  "showcaseTitle": "Miso's next vaccine",
+  "showcaseLine": "The clinic sends a reminder the week before.",
+  "showcasePlaceholder": "Choose a day",
   "casesTitle": "Cases",
   "casesNote": "layout=\"single\" picks one day. layout=\"range\" picks a start and an end.",
   "singleName": "One day",
@@ -22,17 +25,17 @@
   "rangeApi": "layout=\"range\"",
   "installCommand": "npx base-native add date-picker",
   "manualImport": "import { DatePicker } from 'base-native/date-picker'",
-  "codeSample": "import { DatePicker } from 'base-native/date-picker'\n\nexport function DatePickerSample() {\n  return (\n    <DatePicker\n      labels={{\n        openCalendar: \"Label\",\n        placeholder: \"Type here\",\n        timeLabel: \"Label\",\n        startCaption: \"Label\",\n        endCaption: \"Label\",\n        emptyDay: \"Label\",\n        today: \"Label\",\n        lastSevenDays: \"Label\",\n        lastThirtyDays: \"Label\",\n        presetCaption: \"Label\",\n        noPreset: \"Label\"\n      }}\n      layout=\"single\"\n    />\n  )\n}",
+  "codeSample": "import { DatePicker } from 'base-native/date-picker'\n\nexport function DatePickerSample() {\n  return (\n    <DatePicker\n      labels={{\n        openCalendar: \"Open calendar\",\n        placeholder: \"Pick a day\",\n        timeLabel: \"9:00 AM\",\n        startCaption: \"Start\",\n        endCaption: \"End\",\n        emptyDay: \"No day yet\",\n        today: \"Today\",\n        lastSevenDays: \"Last 7 days\",\n        lastThirtyDays: \"Last 30 days\",\n        presetCaption: \"Chosen preset\",\n        noPreset: \"None\"\n      }}\n      layout=\"single\"\n    />\n  )\n}",
   "api": [
     {
       "name": "labels",
       "kind": "DatePickerLabels",
-      "notes": "Required."
+      "notes": "All the words the picker shows or reads aloud. Required."
     },
     {
       "name": "layout",
       "kind": "single | dateTime | rangePresets | calendar | calendarCard | range",
-      "notes": "Required."
+      "notes": "Picks one day or a span, and how it looks. Required."
     },
     {
       "name": "entrance",

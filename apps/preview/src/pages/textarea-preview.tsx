@@ -14,6 +14,15 @@ export function TextareaPreview() {
             style={looks.field}
           />
         </SampleCase>
+
+        <SampleCase api={copy.invalidApi} name={copy.invalidName} span="half">
+          <Textarea
+            defaultValue={copy.invalidWords}
+            entrance="none"
+            invalid
+            style={looks.field}
+          />
+        </SampleCase>
       </SampleGroup>
     </SampleBoard>
   )

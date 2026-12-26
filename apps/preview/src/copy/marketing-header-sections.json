@@ -1,6 +1,21 @@
 {
   "title": "Marketing header sections",
-  "description": "A compact marketing header band with a wordmark, section links and optional trailing content. Pick center, left or space-between alignment, then none, buttons, tabs, search or email content in a default or brand tone.",
+  "showcase": {
+    "wordmark": "Northstar",
+    "links": [
+      { "id": "product", "label": "Product" },
+      { "id": "pricing", "label": "Pricing" },
+      { "id": "changelog", "label": "Changelog" }
+    ],
+    "email": {
+      "label": "Work email",
+      "placeholder": "maya@studio.co",
+      "actionLabel": "Get invite",
+      "confirmation": "Invite sent. Check your inbox.",
+      "startOverLabel": "Start over"
+    }
+  },
+  "description": "A website header with your product name and links. Add buttons, tabs, a search box or an email sign-up, and line it up in the centre, to the left or across the full width.",
   "wordmark": "Northstar",
   "linkProduct": "Product",
   "linkSolutions": "Solutions",
@@ -70,7 +85,7 @@
   },
   "installCommand": "npx base-native add marketing-header-sections",
   "manualImport": "import { MarketingHeaderSection } from 'base-native/marketing-header-sections'",
-  "codeSample": "import { MarketingHeaderSection } from 'base-native/marketing-header-sections'\n\nexport function HeaderSample() {\n  return (\n    <MarketingHeaderSection\n      alignment=\"spaceBetween\"\n      content=\"buttons\"\n      tone=\"default\"\n      wordmark=\"Label\"\n      links={[{ id: 'product', label: 'Label' }]}\n      actions={[{ id: 'start', label: 'Label', isPrimary: true }]}\n    />\n  )\n}",
+  "codeSample": "import { MarketingHeaderSection } from 'base-native/marketing-header-sections'\n\nexport function HeaderSample() {\n  return (\n    <MarketingHeaderSection\n      alignment=\"spaceBetween\"\n      content=\"buttons\"\n      tone=\"default\"\n      wordmark=\"Northstar\"\n      links={[{ id: 'product', label: 'Product' }]}\n      actions={[{ id: 'start', label: 'Start free', isPrimary: true }]}\n    />\n  )\n}",
   "api": [
     {
       "name": "alignment",
@@ -90,7 +105,7 @@
     {
       "name": "wordmark",
       "kind": "string",
-      "notes": "Required."
+      "notes": "Brand name shown beside the logo square. Required."
     },
     {
       "name": "links",
@@ -116,6 +131,16 @@
       "name": "email",
       "kind": "MarketingHeaderEmail | null",
       "notes": "Required for email content."
+    },
+    {
+      "name": "email.startOverLabel",
+      "kind": "string",
+      "notes": "Optional. Adds a button that brings the form back."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Optional. Extra layout on the header band."
     },
     {
       "name": "currentLinkId",

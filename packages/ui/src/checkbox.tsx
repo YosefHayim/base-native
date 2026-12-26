@@ -92,7 +92,7 @@ export function Checkbox({
   const chosenBoxLook = pickBoxLook()
 
   return (
-    <Entrance preset={entrance} style={chosenBoxLook}>
+    <Entrance preset={entrance} style={[looks.root, style]}>
       <Pressable
         accessibilityRole="checkbox"
         accessibilityState={{ checked: accessibilityChecked, disabled }}
@@ -114,17 +114,21 @@ const boxSize = theme.switchThumb
 const boxCornerRadius = theme.radiusMedium / 2
 
 const looks = StyleSheet.create({
+  root: {
+    width: boxSize,
+    height: boxSize,
+  },
   box: {
     width: boxSize,
     height: boxSize,
     alignItems: 'center',
     justifyContent: 'center',
-    borderWidth: 1,
+    borderWidth: 1.5,
     borderRadius: boxCornerRadius,
   },
   boxEmpty: {
     backgroundColor: theme.background,
-    borderColor: theme.border,
+    borderColor: theme.switchTrack,
   },
   boxFilled: {
     backgroundColor: theme.primary,

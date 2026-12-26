@@ -1,6 +1,18 @@
 {
   "title": "Sonner",
   "description": "A stack of toasts in a corner. Each toast leaves on its own, and a press dismisses it.",
+  "showcaseTitle": "June rota",
+  "showcaseDraft": "Draft, only you can see it",
+  "showcasePublished": "Published to the kitchen team",
+  "showcasePublish": "Publish rota",
+  "showcaseToast": "Rota published",
+  "showcaseToastLine": "6 people can see it now.",
+  "showcaseShifts": [
+    { "day": "Mon 7 June", "crew": "Priya and Marco, 07:00" },
+    { "day": "Tue 8 June", "crew": "Lena and Sam, 07:00" },
+    { "day": "Wed 9 June", "crew": "Priya and Theo, 11:00" },
+    { "day": "Thu 10 June", "crew": "Marco and Ana, 11:00" }
+  ],
   "plainLabel": "Show toast",
   "plainMessage": "Saved in the background",
   "successLabel": "Show success",

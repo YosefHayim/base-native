@@ -256,6 +256,8 @@ const defaultColors = pickAlertColors('default')
 const destructiveColors = pickAlertColors('destructive')
 const alertBorderWidth = 1
 const alertTextFlex = 1
+const alertRadius = 12
+const alertLineHeight = 20
 
 const looks = StyleSheet.create({
   plate: {
@@ -264,7 +266,7 @@ const looks = StyleSheet.create({
     paddingHorizontal: theme.buttonPaddingHorizontal,
     paddingVertical: theme.buttonPaddingSmall,
     borderWidth: alertBorderWidth,
-    borderRadius: theme.radiusLarge,
+    borderRadius: alertRadius,
   },
   defaultPlate: {
     backgroundColor: defaultColors.backgroundColor,
@@ -281,6 +283,7 @@ const looks = StyleSheet.create({
   },
   banner: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
     alignItems: 'center',
     justifyContent: 'space-between',
     width: '100%',
@@ -289,7 +292,7 @@ const looks = StyleSheet.create({
   words: {
     flexGrow: alertTextFlex,
     flexShrink: alertTextFlex,
-    gap: theme.captionGap,
+    gap: 2,
   },
   actions: {
     flexDirection: 'row',
@@ -301,10 +304,12 @@ const looks = StyleSheet.create({
   },
   title: {
     fontSize: theme.labelSize,
-    fontWeight: '500',
+    fontWeight: '600',
+    lineHeight: alertLineHeight,
   },
   description: {
     fontSize: theme.labelSize,
+    lineHeight: alertLineHeight,
   },
   defaultTitle: {
     color: defaultColors.titleColor,
