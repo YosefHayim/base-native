@@ -85,11 +85,11 @@ export function Surface({
 
 function LightLayer({ path, color, strengths, direction }: LightLayerProps) {
   const lightId = useLightId()
-  const isDark = strengths.every(function isNothing(strength) {
+  const isInvisible = strengths.every(function isNothing(strength) {
     return strength == 0
   })
 
-  if (isDark) {
+  if (isInvisible) {
     return null
   }
 

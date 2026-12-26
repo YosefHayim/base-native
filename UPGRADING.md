@@ -132,6 +132,12 @@ Take care with these. The name still exists, but it now means something else:
 TypeScript doesn't mark these.
 
 - **Checkbox:** without `children` it now draws a check mark, or a dash for `indeterminate`. Before, the box was only filled.
+- **Illustration:** the picture is a drawn scene that moves. `animated={false}` keeps it still.
+  - It is no longer square: 96 × 77, 176 × 141 and 280 × 224. Before, it was 112, 176 and 248 on each side.
+  - The plate for your own `children` is smaller: 36, 65 and 104. Before, it was 56, 88 and 124.
+  - `IllustrationIcon` is 18, 30 and 48 wide. Before, it was 28, 40 and 52. Its colored part follows `primary`, not `foreground`.
+  - A picture with a `label` is now one stop for a screen reader. Without a `label` the screen reader skips it.
+  - `readIllustrationDesign` returns `canvas`, `height`, `plate`, `mark` and `isDetailed`. The numbers of the old rings, sparks and frame are gone.
 - **`style` reaches one element, the outer frame.** In form, field, checkbox, table, hover card, code block and chart it used to reach an inner element too.
   - **Form and field:** `gap` and `flexDirection` in `style` no longer arrange the children. Put the children in your own `View` with that style.
   - **Checkbox:** `width`, `height`, `borderColor` and `backgroundColor` in `style` no longer change the box. Use `style` for the place and margin of the checkbox. To change the box, copy the control with `npx base-native add checkbox` and edit it.

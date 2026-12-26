@@ -1,10 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
+import { DirectionProvider } from 'base-native/direction'
 import {
   Illustration,
   type IllustrationSubject,
 } from 'base-native/illustration'
-import { Pressable } from 'react-native'
-import { expect, fn } from 'storybook/test'
+import { Pressable, Text } from 'react-native'
+import { expect, fn, isInaccessible } from 'storybook/test'
 
 import copy from '@/copy/illustrations.json'
 import { IllustrationsPreview } from '@/pages/illustrations-preview'
@@ -153,6 +154,69 @@ async function colorsOnePart({ canvas }: PlayStep) {
   }
 }
 
+function showTheSameTwice() {
+  return (
+    <>
+      <Illustration label={copy.cloudName} subject="cloud" />
+      <Illustration
+        label={copy.errorCloudName}
+        status="error"
+        subject="cloud"
+      />
+    </>
+  )
+}
+
+// Two paints with one address would give the second picture the first's light.
+async function keepsPaintsApart({ canvasElement }: PlayStep) {
+  const paints = [...canvasElement.querySelectorAll('defs [id]')]
+
+  const addresses = new Set(
+    paints.map(function readAddress(paint) {
+      return paint.id
+    }),
+  )
+
+  await expect(paints.length).toBeGreaterThan(0)
+  await expect(addresses.size).toBe(paints.length)
+}
+
+function showOwnContent() {
+  return (
+    <Illustration subject="box">
+      <Text>{copy.ownIconName}</Text>
+    </Illustration>
+  )
+}
+
+async function readsOwnContentAloud({ canvas }: PlayStep) {
+  await expect(isInaccessible(canvas.getByText(copy.ownIconName))).toBe(false)
+}
+
+function showRightToLeft() {
+  return (
+    <DirectionProvider direction="rtl" entrance="none">
+      <Illustration
+        animated={false}
+        entrance="none"
+        label={copy.boxName}
+        subject="box"
+      />
+    </DirectionProvider>
+  )
+}
+
+async function staysInItsFrame({ canvas }: PlayStep) {
+  const picture = canvas.getByRole('img', { name: copy.boxName })
+  const frameLeft = picture.getBoundingClientRect().left
+
+  for (const drawing of picture.querySelectorAll('svg')) {
+    const drawingLeft = drawing.getBoundingClientRect().left
+
+    await expect(Math.abs(drawingLeft - frameLeft)).toBeLessThan(1)
+  }
+}
+
 function showPreview() {
   return <IllustrationsPreview />
 }
@@ -163,6 +227,21 @@ function showCardWithPicture({ onOpen }: StoryProps) {
       <Illustration label={copy.boxName} subject="box" />
     </Pressable>
   )
+}
+
+export const TwoOnOnePage: Story = {
+  render: showTheSameTwice,
+  play: keepsPaintsApart,
+}
+
+export const OwnContentIsRead: Story = {
+  render: showOwnContent,
+  play: readsOwnContentAloud,
+}
+
+export const RightToLeft: Story = {
+  render: showRightToLeft,
+  play: staysInItsFrame,
 }
 
 export const ThroughEveryMoment: Story = {

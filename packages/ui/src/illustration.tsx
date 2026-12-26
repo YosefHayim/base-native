@@ -1,5 +1,11 @@
-import { type ReactNode, useMemo } from 'react'
-import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
+import { type ReactNode, useMemo, useRef } from 'react'
+import {
+  type StyleProp,
+  StyleSheet,
+  View,
+  type ViewInstance,
+  type ViewStyle,
+} from 'react-native'
 
 import { Entrance, type EntrancePreset } from './entrance'
 import { bellScene } from './illustration-bell'
@@ -14,6 +20,7 @@ import { doneScene } from './illustration-done'
 import { inboxScene } from './illustration-inbox'
 import { lockScene } from './illustration-lock'
 import { mapScene } from './illustration-map'
+import { useIsOnScreen } from './illustration-on-screen'
 import { IllustrationPlate, PLATE_ROUND_SECONDS } from './illustration-plate'
 import {
   type IllustrationSize,
@@ -94,6 +101,8 @@ export function Illustration({
 }: IllustrationProps) {
   const theme = useTheme()
   const isMotionReduced = useReducedMotion()
+  const sceneFrame = useRef<ViewInstance>(null)
+  const isOnScreen = useIsOnScreen(sceneFrame)
   const { canvas, height, isDetailed } = readIllustrationDesign(size)
   const { Picture, roundSeconds } = illustrationScenes[subject]
   const hasOwnContent = children != null
@@ -101,6 +110,7 @@ export function Illustration({
 
   const { story, answer, playAnswer } = useSceneClock({
     isMoving: animated && isMotionReduced == false,
+    isOnScreen,
     roundSeconds: shownRoundSeconds,
   })
 
@@ -129,6 +139,7 @@ export function Illustration({
     <Entrance preset={entrance} style={[looks.frame, style]}>
       <View
         {...describeForReaders(label, hasOwnContent)}
+        ref={sceneFrame}
         style={{ width: canvas, height }}
         onStartShouldSetResponder={answerTouch}
       >
@@ -158,7 +169,11 @@ export function IllustrationIcon({
   const theme = useTheme()
   const { mark } = readIllustrationDesign(size)
   const { Picture, roundSeconds } = illustrationScenes[subject]
-  const { story, answer } = useSceneClock({ isMoving: false, roundSeconds })
+  const { story, answer } = useSceneClock({
+    isMoving: false,
+    isOnScreen: true,
+    roundSeconds,
+  })
 
   const stage = useMemo(
     function describeStage() {

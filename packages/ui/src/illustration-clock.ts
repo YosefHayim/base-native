@@ -7,6 +7,8 @@ export const ANSWER_SECONDS = 1.2
 
 interface SceneClockProps {
   isMoving: boolean
+  // Off screen the story waits, and goes on where it was.
+  isOnScreen: boolean
   roundSeconds: number
 }
 
@@ -23,9 +25,11 @@ function createClock() {
 
 export function useSceneClock({
   isMoving,
+  isOnScreen,
   roundSeconds,
 }: SceneClockProps): SceneClock {
   const isAppShown = useIsAppShown()
+  const isPlaying = isMoving && isOnScreen && isAppShown
   const [story] = useState(createClock)
   const [answer] = useState(createClock)
   const stoppedAt = useRef(0)
@@ -37,16 +41,21 @@ export function useSceneClock({
         return
       }
 
-      stoppedAt.current = 0
       story.setValue(0)
       answer.setValue(0)
+
+      // A phone tells the place a moment later. Asking again after the reset
+      // makes sure the last thing it tells is the beginning.
+      story.stopAnimation(function rememberBeginning(share) {
+        stoppedAt.current = share
+      })
     },
     [answer, isMoving, story],
   )
 
   useEffect(
     function playStory() {
-      if (isMoving == false || isAppShown == false) {
+      if (isPlaying == false) {
         return
       }
 
@@ -79,7 +88,7 @@ export function useSceneClock({
         nextRounds.stop()
       }
     },
-    [isAppShown, isMoving, roundSeconds, story],
+    [isPlaying, roundSeconds, story],
   )
 
   function playAnswer() {
@@ -94,6 +103,7 @@ export function useSceneClock({
       toValue: 1,
       duration: ANSWER_SECONDS * 1000,
       easing: Easing.linear,
+      isInteraction: false,
       useNativeDriver: canUseNativeDriver(),
     })
 
