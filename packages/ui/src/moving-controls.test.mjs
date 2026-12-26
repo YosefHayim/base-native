@@ -1,0 +1,53 @@
+import { readdirSync, readFileSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
+
+import { expect, test } from 'vitest'
+
+const folder = fileURLToPath(new URL('.', import.meta.url))
+
+// These two only shrink a little under a finger. Nothing travels.
+const CONTROLS_THAT_ONLY_SHRINK_WHEN_PRESSED = ['stepper.tsx', 'toggle.tsx']
+
+function isMoving(source) {
+  const isAnimated =
+    source.includes('Animated.timing') ||
+    source.includes('Animated.spring') ||
+    source.includes('Animated.decay')
+
+  const changesPlaceOrSize =
+    source.includes('translateX') ||
+    source.includes('translateY') ||
+    source.includes('scale') ||
+    source.includes('rotate')
+
+  return isAnimated && changesPlaceOrSize
+}
+
+const movingControls = readdirSync(folder).filter(
+  function isMovingControl(fileName) {
+    if (fileName.endsWith('.tsx') == false) {
+      return false
+    }
+
+    if (CONTROLS_THAT_ONLY_SHRINK_WHEN_PRESSED.includes(fileName)) {
+      return false
+    }
+
+    const source = readFileSync(`${folder}${fileName}`, 'utf8')
+
+    return isMoving(source)
+  },
+)
+
+test('every control that moves asks whether the person wants less motion', function asksForLessMotion() {
+  const controlsThatNeverAsk = movingControls.filter(
+    function neverAsks(fileName) {
+      const source = readFileSync(`${folder}${fileName}`, 'utf8')
+
+      return source.includes('useReducedMotion()') == false
+    },
+  )
+
+  expect(movingControls).toContain('entrance.tsx')
+  expect(controlsThatNeverAsk).toEqual([])
+})
