@@ -16,6 +16,7 @@ import {
   type JourneyRow,
   type JourneyStop,
   readArrival,
+  readDelay,
   readRoute,
 } from './journey-line-route'
 import type { Theme } from './theme'
@@ -26,6 +27,9 @@ export type { JourneyStop } from './journey-line-route'
 
 const GLIDE_MILLISECONDS = 800
 const TIME_WIDTH = 46
+// 14:52 fits that width. Every letter more, as in 2:52 PM, needs its own room.
+const CLOCK_LETTERS = 5
+const LETTER_WIDTH = 7
 const TRACK_WIDTH = 36
 const DOT_CENTER = 10
 
@@ -205,13 +209,21 @@ function VerticalLine({ route, words }: VerticalLineProps) {
   const doneSize = { height: travelled }
   const travellerPlace = { transform: [{ translateY: travelled }] }
 
+  const timeLengths = route.rows.map(function measureTime(row) {
+    return words.formatTime(readArrival(row.stop)).length
+  })
+  const longestTime = Math.max(CLOCK_LETTERS, ...timeLengths)
+  const extraTimeWidth = (longestTime - CLOCK_LETTERS) * LETTER_WIDTH
+  const timeRoom = { paddingStart: extraTimeWidth }
+
   return (
-    <View>
+    <View style={timeRoom}>
       <Animated.View style={[looks.track, trackSize]} />
 
       {route.rows.map(function showRow(row) {
         return (
           <StopRow
+            extraTimeWidth={extraTimeWidth}
             isUpcoming={row.stop.id == route.upcoming?.id}
             key={row.stop.id}
             row={row}
@@ -270,23 +282,34 @@ function Dot({ row, isUpcoming, stopsKey }: DotProps) {
 
 interface StopRowProps {
   row: JourneyRow
+  extraTimeWidth: number
   isUpcoming: boolean
   stopsKey: string
   words: JourneyWords
 }
 
-function StopRow({ row, isUpcoming, stopsKey, words }: StopRowProps) {
+function StopRow({
+  row,
+  extraTimeWidth,
+  isUpcoming,
+  stopsKey,
+  words,
+}: StopRowProps) {
   const looks = useLooks(describeLooks)
   const height = useGlide(row.height, stopsKey)
   const { stop, leg, isPassed } = row
   const rowSize = { height }
+  const timesSize = {
+    width: TIME_WIDTH + extraTimeWidth,
+    marginStart: -extraTimeWidth,
+  }
   const lateSize = { height: Math.max(0, leg.lateLength - 4) }
-  const isTimeChanged = readArrival(stop) != stop.planned
+  const isTimeChanged = readDelay(stop) != 0
 
   if (stop.skipped) {
     return (
       <Animated.View style={[looks.row, rowSize]}>
-        <View style={looks.times}>
+        <View style={[looks.times, timesSize]}>
           <Text style={[looks.oldTime, looks.struck]}>
             {words.formatTime(stop.planned)}
           </Text>
@@ -304,7 +327,7 @@ function StopRow({ row, isUpcoming, stopsKey, words }: StopRowProps) {
 
   return (
     <Animated.View style={[looks.row, rowSize]}>
-      <View style={looks.times}>
+      <View style={[looks.times, timesSize]}>
         <Text style={[looks.time, isPassed && looks.quiet]}>
           {words.formatTime(readArrival(stop))}
         </Text>
@@ -363,8 +386,11 @@ function HorizontalLine({ route, words }: HorizontalLineProps) {
   })
   const doneSize = { width: share }
   const travellerPlace = { width: share }
-  const first = route.rows[0]
-  const last = route.rows.at(-1)
+  const servedRows = route.rows.filter(function isRowServed(row) {
+    return row.stop.skipped != true
+  })
+  const first = servedRows[0]
+  const last = servedRows.at(-1)
 
   return (
     <View>
@@ -520,7 +546,6 @@ function describeLooks(theme: Theme) {
       gap: TRACK_WIDTH,
     },
     times: {
-      width: TIME_WIDTH,
       alignItems: 'flex-end',
     },
     time: {

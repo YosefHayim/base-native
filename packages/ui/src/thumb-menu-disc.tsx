@@ -25,7 +25,10 @@ export function ActionIcon({ action, color }: ActionIconProps) {
   const looks = useLooks(describeLooks)
 
   if (action.icon == null) {
-    return <Text style={[looks.letter, { color }]}>{action.label[0]}</Text>
+    // Split into whole characters, so an emoji isn't cut in half.
+    const [firstLetter] = Array.from(action.label)
+
+    return <Text style={[looks.letter, { color }]}>{firstLetter}</Text>
   }
 
   return (
@@ -45,13 +48,15 @@ interface FanDiscProps {
   action: ThumbMenuAction
   from: Point
   to: Point
+  // Where its left style puts it. A right-to-left phone counts differently.
+  left: number
   highlighted: boolean
   onHighlight: (id: string) => void
   onPick: (id: string) => void
 }
 
 export function FanDisc(props: FanDiscProps) {
-  const { action, from, to, highlighted, onHighlight, onPick } = props
+  const { action, from, to, left, highlighted, onHighlight, onPick } = props
   const looks = useLooks(describeLooks)
   const theme = useTheme()
   const isMotionReduced = useReducedMotion()
@@ -139,7 +144,7 @@ export function FanDisc(props: FanDiscProps) {
     ],
   }
   const place = {
-    left: to.x - DISC_SIZE / 2,
+    left,
     top: to.y - DISC_SIZE / 2,
   }
 

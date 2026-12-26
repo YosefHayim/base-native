@@ -3,7 +3,7 @@ import { Button } from 'base-native/button'
 import { TapeMeasure } from 'base-native/tape-measure'
 import { useState } from 'react'
 import { Text, View } from 'react-native'
-import { expect, fireEvent, waitFor } from 'storybook/test'
+import { expect, fireEvent, fn, waitFor } from 'storybook/test'
 
 import copy from '@/copy/tape-measure.json'
 import { TapeMeasureShowcase } from '@/pages/tape-measure-showcase'
@@ -109,6 +109,34 @@ async function narrowTheLimits({ canvas, userEvent }: PlayStep) {
     expect(tape).toHaveAttribute('aria-valuenow', '150')
     expect(tape).toHaveAttribute('aria-valuetext', '150')
   })
+}
+
+const heardMeasure = fn()
+
+function showLockedTape() {
+  return (
+    <TapeMeasure
+      defaultValue={80}
+      disabled
+      label={copy.offLabel}
+      onValueChange={heardMeasure}
+    />
+  )
+}
+
+async function pressKeysOnLockedTape({ canvas, userEvent }: PlayStep) {
+  const tape = canvas.getByRole('slider', { name: copy.offLabel })
+
+  tape.focus()
+  await userEvent.keyboard('{ArrowRight}{End}')
+
+  await expect(tape).toHaveAttribute('aria-valuenow', '80')
+  await expect(heardMeasure).not.toHaveBeenCalled()
+}
+
+export const LockedTapeStaysPut: Story = {
+  render: showLockedTape,
+  play: pressKeysOnLockedTape,
 }
 
 export const NewLimitsAreTold: Story = {

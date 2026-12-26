@@ -24,6 +24,34 @@ interface FanAsk {
   measures: PileMeasures
 }
 
+interface HeightAsk {
+  order: number
+  isOpen: boolean
+  // Put back, but still on its way down to the pile.
+  isLanding: boolean
+  isMotionReduced: boolean
+}
+
+const TOP_HEIGHT = 100
+
+export function findHeight({
+  order,
+  isOpen,
+  isLanding,
+  isMotionReduced,
+}: HeightAsk): number {
+  if (isOpen) {
+    return TOP_HEIGHT
+  }
+
+  // With less motion a print is back at once, so there is no landing.
+  if (isLanding && isMotionReduced == false) {
+    return TOP_HEIGHT - 1
+  }
+
+  return order
+}
+
 // Fixed, so a pile looks the same on the server and every time it is drawn.
 const PILE_ANGLES = [-8, 6, -3, 9, -6, 2, 7, -9, 4, -2, 5, -7]
 const PILE_SHIFTS_X = [-7, 6, 3, -5, 8, -3, -8, 5, 2, -6, 7, -2]

@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
+import { DirectionProvider } from 'base-native/direction'
 import { VoiceNote } from 'base-native/voice-note'
 import { useState } from 'react'
 import { View } from 'react-native'
@@ -21,6 +22,7 @@ type PlayStep = Parameters<NonNullable<Story['play']>>[0]
 const heardCancel = fn()
 const heardStop = fn()
 const heardSend = fn()
+const heardSeek = fn()
 
 async function recordAndSend({ canvas, userEvent }: PlayStep) {
   const record = canvas.getByRole('button', { name: 'Record a voice note' })
@@ -187,10 +189,111 @@ function showRestartedRecorder() {
   return <RestartedRecorder />
 }
 
+const keptPart = { start: 2, end: 8 }
+
+function showTrimmedNote() {
+  return (
+    <VoiceNote
+      defaultState="review"
+      levels={[0.5]}
+      onSeek={heardSeek}
+      onSend={heardSend}
+      position={8}
+      seconds={10}
+      trim={keptPart}
+    />
+  )
+}
+
+async function seekInTheKeptPart({ canvas, userEvent }: PlayStep) {
+  canvas.getByRole('slider', { name: 'Place in the note' }).focus()
+
+  await userEvent.keyboard('{ArrowRight}')
+  await expect(heardSeek).toHaveBeenLastCalledWith(8)
+
+  await userEvent.keyboard('{Home}')
+  await expect(heardSeek).toHaveBeenLastCalledWith(2)
+}
+
+async function sendTheKeptPart({ canvas, userEvent }: PlayStep) {
+  await userEvent.dblClick(canvas.getByRole('button', { name: 'Send' }))
+
+  await expect(heardSend).toHaveBeenCalledTimes(1)
+  await expect(heardSend).toHaveBeenCalledWith(keptPart)
+}
+
+async function deleteByKeyboard({ canvas, userEvent }: PlayStep) {
+  canvas.getByRole('button', { name: 'Delete' }).focus()
+  await userEvent.keyboard('{Enter}')
+
+  await expect(
+    canvas.getByRole('button', { name: 'Record a voice note' }),
+  ).toHaveFocus()
+  await expect(heardSend).not.toHaveBeenCalled()
+}
+
+async function cancelByKeyboard({ canvas, userEvent }: PlayStep) {
+  const record = canvas.getByRole('button', { name: 'Record a voice note' })
+
+  record.focus()
+  await userEvent.keyboard(' ')
+  canvas.getByRole('button', { name: 'Cancel recording' }).focus()
+  await userEvent.keyboard('{Enter}')
+
+  await expect(record).toHaveFocus()
+  await expect(heardCancel).toHaveBeenCalledTimes(1)
+}
+
+function showRightToLeftNote() {
+  return (
+    <DirectionProvider direction="rtl" entrance="none">
+      {showTrimmedNote()}
+    </DirectionProvider>
+  )
+}
+
+async function seekRightToLeft({ canvas, userEvent }: PlayStep) {
+  canvas.getByRole('slider', { name: 'Place in the note' }).focus()
+
+  await userEvent.keyboard('{ArrowRight}')
+  await expect(heardSeek).toHaveBeenLastCalledWith(7)
+}
+
 function forgetCalls() {
   heardCancel.mockClear()
   heardStop.mockClear()
   heardSend.mockClear()
+  heardSeek.mockClear()
+}
+
+export const SeekingStaysInTheKeptPart: Story = {
+  beforeEach: forgetCalls,
+  render: showTrimmedNote,
+  play: seekInTheKeptPart,
+}
+
+export const SendingOnceWithTheKeptPart: Story = {
+  beforeEach: forgetCalls,
+  render: showTrimmedNote,
+  play: sendTheKeptPart,
+}
+
+export const DeletingKeepsTheKeyboardOnTheRecorder: Story = {
+  beforeEach: forgetCalls,
+  render: showTrimmedNote,
+  play: deleteByKeyboard,
+}
+
+export const CancellingKeepsTheKeyboardOnTheRecorder: Story = {
+  beforeEach: forgetCalls,
+  render: showRecorder,
+  play: cancelByKeyboard,
+}
+
+export const SeekingRightToLeft: Story = {
+  beforeEach: forgetCalls,
+  render: showRightToLeftNote,
+  play: seekRightToLeft,
 }
 
 export const RecordingAndSending: Story = {

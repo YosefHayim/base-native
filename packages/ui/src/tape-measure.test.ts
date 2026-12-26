@@ -20,6 +20,24 @@ describe('tape measure', function describeTapeMeasure() {
     expect(settleOnStep(3, height)).toBe(100)
   })
 
+  it('rests on the last whole step before an end', function restsBeforeEnd() {
+    const oddEnds = { min: 5, max: 33, step: 10 }
+    const oddKeys = { ...oddEnds, pageSteps: 10, isRightToLeft: false }
+
+    expect(settleOnStep(100, oddEnds)).toBe(30)
+    expect(settleOnStep(5, oddEnds)).toBe(10)
+    expect(readKeyTarget('End', 20, oddKeys)).toBe(30)
+    expect(readKeyTarget('Home', 20, oddKeys)).toBe(10)
+  })
+
+  it('stays inside when no whole step fits between the ends', function fits() {
+    expect(settleOnStep(2, { min: 1, max: 3, step: 10 })).toBe(1)
+  })
+
+  it('reaches an end that is a small step', function reachesSmallStep() {
+    expect(settleOnStep(9, { min: 0, max: 0.3, step: 0.1 })).toBe(0.3)
+  })
+
   it('gives only a little when pulled past an end', function resists() {
     expect(resistAtEnds(238, height)).toBe(232)
     expect(resistAtEnds(900, height)).toBe(234)

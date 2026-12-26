@@ -16,7 +16,11 @@ import {
 } from 'react-native'
 
 import { canUseNativeDriver } from './native-driver'
-import type { PileMeasures, PrintPlace } from './photo-pile-places'
+import {
+  findHeight,
+  type PileMeasures,
+  type PrintPlace,
+} from './photo-pile-places'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
@@ -73,6 +77,7 @@ export function PhotoPrint({
   onHoverOut,
 }: PhotoPrintProps) {
   const looks = useLooks(describeLooks)
+  const isMotionReduced = useReducedMotion()
   const opening = useGlide(open)
   const veil = useGlide(dimmed)
   const rise = useGlide(raised && open == false && dimmed == false)
@@ -138,7 +143,12 @@ export function PhotoPrint({
     height: measures.printHeight,
     start: (measures.stageWidth - measures.printWidth) / 2,
     top: (measures.stageHeight - measures.printHeight) / 2,
-    zIndex: pickHeight(order, open, isStillAbove),
+    zIndex: findHeight({
+      order,
+      isOpen: open,
+      isLanding: isStillAbove,
+      isMotionReduced,
+    }),
     transform: [
       { translateX: across },
       { translateY: down },
@@ -209,18 +219,6 @@ function useGlide(isOn: boolean): Animated.Value {
   return glide
 }
 
-function pickHeight(order: number, isOpen: boolean, isStillAbove: boolean) {
-  if (isOpen) {
-    return TOP_HEIGHT
-  }
-
-  if (isStillAbove) {
-    return TOP_HEIGHT - 1
-  }
-
-  return order
-}
-
 function pickTabIndex(isTabStop: boolean): 0 | -1 {
   if (isTabStop) {
     return 0
@@ -230,7 +228,6 @@ function pickTabIndex(isTabStop: boolean): 0 | -1 {
 }
 
 const GLIDE_MILLISECONDS = 340
-const TOP_HEIGHT = 100
 const VEIL_STRENGTH = 0.68
 // Photo paper is white in light and in dark.
 const PAPER_COLOR = '#fbfaf7'

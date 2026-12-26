@@ -2,6 +2,7 @@ import { describe, expect, test } from 'vitest'
 
 import {
   findFanPlace,
+  findHeight,
   findNeighbour,
   isPulledFarEnough,
   measurePile,
@@ -43,7 +44,20 @@ function arrowsStopAtTheEnds() {
   expect(findNeighbour(2, 'a', 7)).toBeNull()
 }
 
+function photoPutBackLiesInItsPlace() {
+  const closing = { order: 2, isOpen: false, isLanding: true }
+  const nextToTop = 99
+
+  expect(findHeight({ ...closing, isMotionReduced: false })).toBe(nextToTop)
+  // Without movement there is no landing to wait for.
+  expect(findHeight({ ...closing, isMotionReduced: true })).toBe(2)
+}
+
 describe('photo pile', function describePhotoPile() {
+  test(
+    'a photo put back returns to its place, at once with less motion',
+    photoPutBackLiesInItsPlace,
+  )
   test('an open photo fits a narrow stage', openPhotoFitsTheStage)
   test('a fan of twelve stays on the stage', fanStaysOnTheStage)
   test('a drag opens a closed pile and folds a fan', dragOpensAndFolds)

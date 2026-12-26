@@ -270,10 +270,36 @@ export function SeatMap({
 
     shouldFocus.current = true
     setWalkedId(nextId)
+    moveSeatToMiddle(next)
+  }
+
+  function moveSeatToMiddle(placed: PlacedSeat) {
     setWantedShift({
-      left: windowSize.width / 2 - next.left * scale,
-      top: windowSize.height / 2 - next.top * scale,
+      left: windowSize.width / 2 - placed.left * scale,
+      top: windowSize.height / 2 - placed.top * scale,
     })
+  }
+
+  // The Tab key can land on a seat outside the window of a closer room. A seat
+  // in view stays where it is, so a press never slides away under the pointer.
+  function showFocusedSeat(id: string) {
+    const focused = plan.seats.find(function isFocused(placed) {
+      return placed.seat.id == id
+    })
+
+    if (focused == null) {
+      return
+    }
+
+    const left = shift.left + focused.left * scale
+    const top = shift.top + focused.top * scale
+    const side = SEAT_SIDE * scale
+    const isOutsideAcross = left + side <= 0 || left >= windowSize.width
+    const isOutsideDown = top + side <= 0 || top >= windowSize.height
+
+    if (isOutsideAcross || isOutsideDown) {
+      moveSeatToMiddle(focused)
+    }
   }
 
   function rememberSeatView(
@@ -509,6 +535,7 @@ export function SeatMap({
                   left={placed.left * scale}
                   look={look}
                   name={nameSeat(placed, look)}
+                  onSeatFocus={showFocusedSeat}
                   onSeatKey={pressSeatKey}
                   onSeatMount={rememberSeatView}
                   onSeatPress={pressSeat}

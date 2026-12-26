@@ -2,8 +2,10 @@ import { useRef, useState } from 'react'
 import {
   Animated,
   type GestureResponderEvent,
+  I18nManager,
   type KeyDownEvent,
   type LayoutChangeEvent,
+  Platform,
   type StyleProp,
   StyleSheet,
   View,
@@ -137,7 +139,7 @@ export function VoiceNoteWaveTrack({
   describeSeconds,
 }: WaveTrackProps) {
   const looks = useLooks(describeLooks)
-  const isRightToLeft = useDirection() == 'rtl'
+  const isRightToLeft = useIsRightToLeft()
   const [width, setWidth] = useState(0)
   const grab = useRef<{ what: Grabbed; pageX: number; seconds: number }>({
     what: 'position',
@@ -267,7 +269,9 @@ export function VoiceNoteWaveTrack({
           label={positionLabel}
           most={seconds}
           now={position}
-          onChange={onSeek}
+          onChange={function seekInside(wanted) {
+            moveTo('position', wanted)
+          }}
           step={1}
           valueText={describeSeconds(position)}
         />
@@ -314,6 +318,7 @@ function VoiceNoteSlider({
   handleAt,
 }: VoiceNoteSliderProps) {
   const looks = useLooks(describeLooks)
+  const isRightToLeft = useIsRightToLeft()
   const [isFocused, setIsFocused] = useState(false)
   let handlePlace: StyleProp<ViewStyle> = null
 
@@ -323,10 +328,17 @@ function VoiceNoteSlider({
 
   function handleKeyDown(event: KeyDownEvent) {
     const { key } = event.nativeEvent
+    let towardRight = step
+
+    // The wave is mirrored, so its later part lies on the left.
+    if (isRightToLeft) {
+      towardRight = -step
+    }
+
     const places = new Map([
-      ['ArrowLeft', now - step],
+      ['ArrowLeft', now - towardRight],
       ['ArrowDown', now - step],
-      ['ArrowRight', now + step],
+      ['ArrowRight', now + towardRight],
       ['ArrowUp', now + step],
       ['Home', 0],
       ['End', most],
@@ -379,6 +391,17 @@ function VoiceNoteSlider({
       tabIndex={0}
     />
   )
+}
+
+// A phone follows its own language, the web follows the DirectionProvider.
+export function useIsRightToLeft(): boolean {
+  const direction = useDirection()
+
+  if (Platform.OS == 'web') {
+    return direction == 'rtl'
+  }
+
+  return I18nManager.getConstants().isRTL
 }
 
 const WAVE_HEIGHT = 36

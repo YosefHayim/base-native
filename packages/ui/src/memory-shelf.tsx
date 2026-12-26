@@ -105,6 +105,16 @@ export function MemoryShelf({
     )
   })
 
+  // The app may have put a thrown note back by itself.
+  const isRemovedBack = memories.some(function isRemovedOne(memory) {
+    return memory.id == removed?.memory.id
+  })
+  let thrownMemory: Memory | null = null
+
+  if (removed != null && isRemovedBack == false) {
+    thrownMemory = removed.memory
+  }
+
   function changeMemories(changed: Memory[]) {
     setOwnMemories(changed)
 
@@ -148,7 +158,7 @@ export function MemoryShelf({
       textWhenTyped = earlierDraft.textWhenTyped
     }
 
-    if (words == textWhenTyped) {
+    if (words == memory.text) {
       changedDrafts.delete(memory.id)
     } else {
       changedDrafts.set(memory.id, { words, textWhenTyped })
@@ -175,7 +185,16 @@ export function MemoryShelf({
     closeNote()
   }
 
+  function forgetReturn() {
+    setReturnId(null)
+  }
+
   function throwAway(id: string) {
+    // The note thrown before this one can't be undone anymore.
+    if (thrownMemory != null) {
+      dropDraft(thrownMemory.id)
+    }
+
     for (const [place, memory] of memories.entries()) {
       if (memory.id == id) {
         setRemoved({ memory, place })
@@ -254,7 +273,7 @@ export function MemoryShelf({
           >
             <Text style={looks.themeName}>{shelf.theme}</Text>
 
-            {rows.map(function showRow(row, rowPlace) {
+            {rows.flatMap(function showRow(row, rowPlace) {
               const openMemory = row.find(function isOpenOne(memory) {
                 return memory.id == openId
               })
@@ -277,7 +296,7 @@ export function MemoryShelf({
                 },
               )
 
-              return (
+              const shelfRow = (
                 <View key={row[0]?.id} style={looks.row}>
                   <View style={looks.notes}>
                     {row.map(function showNote(memory, place) {
@@ -293,6 +312,7 @@ export function MemoryShelf({
                           isUnsaved={drafts.has(memory.id)}
                           newLabel={newLabel}
                           unsavedLabel={unsavedLabel}
+                          onFocusTaken={forgetReturn}
                           onPress={pressNote}
                           pausedLabel={pausedLabel}
                           shouldFocus={memory.id == returnId}
@@ -307,25 +327,33 @@ export function MemoryShelf({
 
                   <View style={looks.board} />
                   <View style={looks.boardEdge} />
-
-                  {openMemory != null && (
-                    <MemoryEditor
-                      changedText={changedText}
-                      draft={openDraft}
-                      key={openMemory.id}
-                      memory={openMemory}
-                      onClose={closeNote}
-                      onDraftChange={function keepTypedWords(words) {
-                        keepDraft(openMemory, words)
-                      }}
-                      onPauseToggle={togglePause}
-                      onRemove={throwAway}
-                      onSave={saveWords}
-                      words={editorWords}
-                    />
-                  )}
                 </View>
               )
+
+              if (openMemory == null) {
+                return [shelfRow]
+              }
+
+              // Beside its row, not in it: a note that moves to another row
+              // would take the field away from under the typing person.
+              const editor = (
+                <MemoryEditor
+                  changedText={changedText}
+                  draft={openDraft}
+                  key={`editor-${openMemory.id}`}
+                  memory={openMemory}
+                  onClose={closeNote}
+                  onDraftChange={function keepTypedWords(words) {
+                    keepDraft(openMemory, words)
+                  }}
+                  onPauseToggle={togglePause}
+                  onRemove={throwAway}
+                  onSave={saveWords}
+                  words={editorWords}
+                />
+              )
+
+              return [shelfRow, editor]
             })}
           </View>
         )
@@ -348,10 +376,10 @@ export function MemoryShelf({
       })}
 
       <View accessibilityLiveRegion="polite">
-        {removed != null && (
-          <View style={looks.removed}>
+        {thrownMemory != null && (
+          <View key={thrownMemory.id} style={looks.removed}>
             <Text numberOfLines={1} style={looks.removedWords}>
-              {`${removedLabel}: ${removed.memory.text}`}
+              {`${removedLabel}: ${thrownMemory.text}`}
             </Text>
             <ShelfButton label={undoLabel} onPress={undoRemoval} shouldFocus />
           </View>

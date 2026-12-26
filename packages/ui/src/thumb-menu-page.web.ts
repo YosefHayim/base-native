@@ -1,3 +1,7 @@
+import type { ReactNode } from 'react'
+
+import type { ScreenPlace } from './thumb-menu-arc'
+
 interface PageTouch {
   preventDefault: () => void
 }
@@ -56,6 +60,19 @@ export function watchHeldClicks(
   return function stopWatching() {
     host.removeEventListener('click', stopHeldClick, true)
   }
+}
+
+// The browser's click is stopped above, so the children stay as they are.
+export function holdBackPresses(
+  children: ReactNode,
+  _openedByThisPress: { current: boolean },
+) {
+  return children
+}
+
+// In a browser `left` is the left side in every language.
+export function readStyleLeft({ left }: ScreenPlace) {
+  return left
 }
 
 export function readPageScroll() {

@@ -67,6 +67,19 @@ describe('the plan of the room', () => {
     expect(walkSeats(plan, 'A1', 'ArrowLeft')).toBe('A1')
   })
 
+  it('walks to the nearest seat over a gangway without seats', () => {
+    const hall: SeatRow[] = [
+      ...rows,
+      { id: 'gangway', label: '', seats: [] },
+      { id: 'b', label: 'B', seats: [{ id: 'B1', label: '1', state: 'free' }] },
+    ]
+    const plan = placeSeats(hall, 'straight')
+
+    expect(walkSeats(plan, 'A4', 'ArrowDown')).toBe('B1')
+    expect(walkSeats(plan, 'B1', 'ArrowUp')).toBe('A4')
+    expect(walkSeats(plan, 'B1', 'ArrowDown')).toBe('B1')
+  })
+
   it('bends the ends of a row toward the stage', () => {
     const [first, , , middle] = placeSeats(rows, 'curved').seats
 

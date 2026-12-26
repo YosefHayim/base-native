@@ -280,10 +280,13 @@ export function ContactsPicture({
           )
         }
 
+        // Split into whole characters, so an emoji isn't cut in half.
+        const [initial] = Array.from(contact.name)
+
         return (
           <View key={contact.id} style={looks.row}>
             <View style={looks.face}>
-              <Text style={looks.initial}>{contact.name.slice(0, 1)}</Text>
+              <Text style={looks.initial}>{initial}</Text>
             </View>
             <Text style={looks.name}>{contact.name}</Text>
             <Text style={looks.use}>{contact.use}</Text>

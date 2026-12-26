@@ -220,8 +220,10 @@ export function ShelfButton({
 
 function describeEditorLooks(theme: Theme) {
   const looks = StyleSheet.create({
+    // The shelf's own gap is 2 wider than the sheet's distance to its row.
     sheet: {
-      marginTop: 12,
+      marginTop: -2,
+      marginBottom: 4,
       padding: 10,
       gap: 8,
       overflow: 'hidden',

@@ -94,11 +94,20 @@ export function OfflineOutbox({
     return item.state == 'failed' && retriedItems.includes(item) == false
   })
 
+  // A busy phone can hand over two presses before the first one is drawn, while
+  // the button is still there.
+  const hasAsked = useRef(false)
+
+  useEffect(function acceptTheNextRetry() {
+    hasAsked.current = false
+  })
+
   function retry(askedItems: OutboxItem[]) {
-    if (onRetry == null) {
+    if (onRetry == null || hasAsked.current) {
       return
     }
 
+    hasAsked.current = true
     setRetriedItems([...retriedItems, ...askedItems])
 
     for (const item of askedItems) {

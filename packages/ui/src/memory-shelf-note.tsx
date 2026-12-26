@@ -26,6 +26,7 @@ interface MemoryNoteProps {
   newLabel: string
   unsavedLabel: string
   isUnsaved: boolean
+  onFocusTaken: () => void
   onPress: (id: string) => void
 }
 
@@ -43,6 +44,7 @@ export function MemoryNote({
   newLabel,
   unsavedLabel,
   isUnsaved,
+  onFocusTaken,
   onPress,
 }: MemoryNoteProps) {
   const looks = useLooks(describeNoteLooks)
@@ -88,9 +90,10 @@ export function MemoryNote({
     function takeFocusBack() {
       if (shouldFocus) {
         noteRef.current?.focus()
+        onFocusTaken()
       }
     },
-    [shouldFocus],
+    [shouldFocus, onFocusTaken],
   )
 
   function handlePress() {

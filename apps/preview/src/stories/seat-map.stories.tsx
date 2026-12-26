@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 import { Button } from 'base-native/button'
-import { SeatMap, type SeatState } from 'base-native/seat-map'
+import { SeatMap, type SeatRow, type SeatState } from 'base-native/seat-map'
 import { useState } from 'react'
 import { Text, View } from 'react-native'
-import { expect } from 'storybook/test'
+import { expect, fn, waitFor } from 'storybook/test'
 
 import { SeatMapShowcase } from '@/pages/seat-map-showcase'
 
@@ -99,6 +99,61 @@ async function loseChosenSeat({ canvas, userEvent }: PlayStep) {
 
   await userEvent.click(sell)
   await expect(canvas.getByRole('button', { name: free })).toBeVisible()
+}
+
+async function tabIntoTheCloserRoom({ canvas, userEvent }: PlayStep) {
+  const seat = await canvas.findByRole('button', {
+    name: 'Row A, seat 1, €11.50, taken',
+  })
+
+  await userEvent.click(canvas.getByRole('button', { name: 'Closer' }))
+  await userEvent.tab({ shift: true })
+  await expect(seat).toHaveFocus()
+
+  const room = seat.parentElement?.parentElement
+
+  if (room == null) {
+    throw new Error('The room is missing')
+  }
+
+  await waitFor(function seatIsInsideTheRoom() {
+    const seatPlace = seat.getBoundingClientRect()
+    const roomPlace = room.getBoundingClientRect()
+
+    expect(seatPlace.left).toBeGreaterThanOrEqual(roomPlace.left)
+    expect(seatPlace.top).toBeGreaterThanOrEqual(roomPlace.top)
+  })
+}
+
+const heardSeats = fn()
+
+const oneRow = [
+  { id: 'a', label: 'A', seats: [{ id: 'A1', label: '1', state: 'free' }] },
+] satisfies SeatRow[]
+
+function showClosedSale() {
+  return <SeatMap disabled onValueChange={heardSeats} rows={oneRow} />
+}
+
+async function pressInClosedSale({ canvas, userEvent }: PlayStep) {
+  const seat = await canvas.findByRole('button', {
+    name: 'Row A, seat 1, free',
+  })
+
+  await userEvent.click(seat)
+
+  await expect(seat).toHaveAttribute('aria-pressed', 'false')
+  await expect(seat).toHaveAttribute('aria-disabled', 'true')
+  await expect(heardSeats).not.toHaveBeenCalled()
+}
+
+export const FocusStaysInViewWhenCloser: Story = {
+  play: tabIntoTheCloserRoom,
+}
+
+export const NothingIsChosenWhenClosed: Story = {
+  render: showClosedSale,
+  play: pressInClosedSale,
 }
 
 export const LosingAChosenSeat: Story = {

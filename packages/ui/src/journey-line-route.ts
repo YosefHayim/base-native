@@ -32,8 +32,9 @@ export function readArrival(stop: JourneyStop) {
   return stop.expected
 }
 
-function readDelay(stop: JourneyStop) {
-  return readArrival(stop) - stop.planned
+// A live guess falls between two minutes. People read whole ones.
+export function readDelay(stop: JourneyStop) {
+  return Math.round(readArrival(stop) - stop.planned)
 }
 
 function isServed(stop: JourneyStop) {
@@ -175,9 +176,11 @@ export type JourneyRow = JourneyRoute['rows'][number]
 
 export function formatClockTime(minutes: number) {
   const minutesInDay = 24 * 60
-  const minuteOfDay = ((minutes % minutesInDay) + minutesInDay) % minutesInDay
+  const wholeMinutes = Math.round(minutes)
+  const minuteOfDay =
+    ((wholeMinutes % minutesInDay) + minutesInDay) % minutesInDay
   const hours = Math.floor(minuteOfDay / 60)
-  const restMinutes = Math.round(minuteOfDay % 60)
+  const restMinutes = minuteOfDay % 60
 
   return `${String(hours).padStart(2, '0')}:${String(restMinutes).padStart(2, '0')}`
 }

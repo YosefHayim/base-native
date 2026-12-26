@@ -24,12 +24,7 @@ import {
   TapeDrawing,
   type TapeMeasureLayout,
 } from './tape-measure-drawing'
-import {
-  keepInside,
-  readKeyTarget,
-  resistAtEnds,
-  settleOnStep,
-} from './tape-measure-scale'
+import { readKeyTarget, resistAtEnds, settleOnStep } from './tape-measure-scale'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
@@ -361,6 +356,15 @@ export function TapeMeasure({
     }
   }
 
+  // A phone takes only whole numbers here, so it gets the words alone.
+  function describeForScreenReader() {
+    if (Platform.OS == 'web') {
+      return { min, max, now: shownValue, text: spokenWords }
+    }
+
+    return { text: spokenWords }
+  }
+
   function rememberWidth(event: LayoutChangeEvent) {
     setWidth(event.nativeEvent.layout.width)
   }
@@ -407,13 +411,10 @@ export function TapeMeasure({
 
       <View
         accessibilityActions={ADJUST_ACTIONS}
+        accessibilityValue={describeForScreenReader()}
         accessible={true}
         aria-disabled={disabled}
         aria-label={label}
-        aria-valuemax={max}
-        aria-valuemin={min}
-        aria-valuenow={keepInside(shownValue, scale)}
-        aria-valuetext={spokenWords}
         onAccessibilityAction={handleAccessibilityAction}
         onKeyDown={handleKeyDown}
         onLayout={rememberWidth}

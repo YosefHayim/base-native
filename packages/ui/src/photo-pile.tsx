@@ -279,6 +279,11 @@ export function PhotoPile({
   }
 
   function foldPile() {
+    // The end of a drag is not a press.
+    if (isDragging.current) {
+      return
+    }
+
     if (isOneOpen) {
       putBack()
       return
@@ -292,9 +297,18 @@ export function PhotoPile({
   const caption = namedItem ?? { label, description }
   const tabStopItem = openItem ?? focusedItem ?? items.at(-1)
   const tabStopId = tabStopItem?.id
+  // With nothing open, VoiceOver's back gesture has to leave the screen.
+  let handleBackGesture: (() => void) | undefined
+
+  if (isOneOpen) {
+    handleBackGesture = putBack
+  }
 
   return (
-    <View onAccessibilityEscape={putBack} style={[looks.outside, style]}>
+    <View
+      onAccessibilityEscape={handleBackGesture}
+      style={[looks.outside, style]}
+    >
       <View
         aria-label={label}
         onKeyDown={handleKeyDown}

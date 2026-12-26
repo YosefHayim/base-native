@@ -32,6 +32,7 @@ interface SeatButtonProps extends SeatMarkProps {
   isLocked: boolean
   onSeatPress: (id: string) => void
   onSeatKey: (id: string, event: KeyDownEvent) => void
+  onSeatFocus: (id: string) => void
   onSeatMount: (id: string, view: ComponentRef<typeof View> | null) => void
 }
 
@@ -139,6 +140,7 @@ export function SeatButton({
   isLocked,
   onSeatPress,
   onSeatKey,
+  onSeatFocus,
   onSeatMount,
 }: SeatButtonProps) {
   const looks = useLooks(describeLooks)
@@ -180,6 +182,10 @@ export function SeatButton({
     onSeatKey(id, event)
   }
 
+  function takeFocus() {
+    onSeatFocus(id)
+  }
+
   function mount(view: ComponentRef<typeof View> | null) {
     onSeatMount(id, view)
   }
@@ -199,6 +205,7 @@ export function SeatButton({
       accessibilityState={{ disabled: isUnavailable, selected: isChosen }}
       aria-disabled={isUnavailable}
       aria-pressed={isChosen}
+      onFocus={takeFocus}
       onKeyDown={pressKey}
       onPress={press}
       ref={mount}

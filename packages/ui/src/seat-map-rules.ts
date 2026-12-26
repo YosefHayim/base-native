@@ -253,6 +253,19 @@ export function chooseSeat(choice: SeatChoice): SeatAnswer {
   return { chosenIds: [...chosenIds, choice.pressedId] }
 }
 
+// The seats stand in the order of their rows, so a row without seats is skipped.
+function findNextRowIndex(plan: SeatPlan, fromRowIndex: number, key: string) {
+  if (key == 'ArrowUp') {
+    return plan.seats.findLast(function isAbove(placed) {
+      return placed.rowIndex < fromRowIndex
+    })?.rowIndex
+  }
+
+  return plan.seats.find(function isBelow(placed) {
+    return placed.rowIndex > fromRowIndex
+  })?.rowIndex
+}
+
 // The seat an arrow key leads to, or the same one at the edge of the room.
 export function walkSeats(plan: SeatPlan, fromId: string, key: string) {
   const from = plan.seats.find(function isFrom(placed) {
@@ -282,14 +295,9 @@ export function walkSeats(plan: SeatPlan, fromId: string, key: string) {
     return next.seat.id
   }
 
-  let rowStep = 1
-
-  if (key == 'ArrowUp') {
-    rowStep = -1
-  }
-
-  const nextRow = plan.seats.filter(function isNextRow(placed) {
-    return placed.rowIndex == from.rowIndex + rowStep
+  const nextRowIndex = findNextRowIndex(plan, from.rowIndex, key)
+  const nextRow = plan.seats.filter(function isInNextRow(placed) {
+    return placed.rowIndex == nextRowIndex
   })
 
   nextRow.sort(function byDistance(first, second) {

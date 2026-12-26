@@ -16,9 +16,13 @@ interface TickWindow {
 const RESISTANCE = 0.25
 const MOST_STRETCH_STEPS = 4
 
-// Steps count from zero, like the lines printed on a tape.
+// Steps count from zero, like the lines printed on a tape. An end that is not
+// on a line itself is out of reach: the tape rests on the last line before it.
 export function settleOnStep(position: number, scale: TapeScale): number {
-  const wholeSteps = Math.round(position / scale.step)
+  const nearestStep = Math.round(position / scale.step)
+  const firstStep = Math.ceil(roundAway(scale.min / scale.step))
+  const lastStep = Math.floor(roundAway(scale.max / scale.step))
+  const wholeSteps = Math.min(Math.max(nearestStep, firstStep), lastStep)
   const onStep = roundAway(wholeSteps * scale.step)
 
   return keepInside(onStep, scale)
@@ -90,11 +94,11 @@ export function readKeyTarget(
   }
 
   if (key == 'Home') {
-    return scale.min
+    return settleOnStep(scale.min, scale)
   }
 
   if (key == 'End') {
-    return scale.max
+    return settleOnStep(scale.max, scale)
   }
 
   return null

@@ -19,6 +19,7 @@ import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import {
   type Arc,
+  DISC_SIZE,
   NAME_HEIGHT,
   NAME_WIDTH,
   type Point,
@@ -34,8 +35,10 @@ import {
   LIST_WIDTH,
 } from './thumb-menu-list'
 import {
+  holdBackPresses,
   holdPageStill,
   readPageScroll,
+  readStyleLeft,
   watchHeldClicks,
 } from './thumb-menu-page'
 
@@ -43,6 +46,7 @@ export type { ThumbMenuAction }
 
 const HOLD_MILLISECONDS = 350
 const SCROLL_DISTANCE = 8
+const MIDDLE_SIZE = 14
 
 interface Place {
   x: number
@@ -140,6 +144,13 @@ export function ThumbMenu(props: ThumbMenuProps) {
     return watchHeldClicks(frame.current, openedByThisPress)
   }, [])
 
+  // A busy phone can hand over two presses before the menu is drawn closed.
+  const hasPicked = useRef(false)
+
+  useEffect(function acceptTheNextPick() {
+    hasPicked.current = false
+  })
+
   useEffect(function stopHoldWhenGone() {
     return function stopHold() {
       clearTimeout(holdTimer.current)
@@ -170,6 +181,11 @@ export function ThumbMenu(props: ThumbMenuProps) {
     openedByThisPress.current = held
 
     measureThen(function showFan(place) {
+      // The finger can lift before the place is known.
+      if (held && isHeldOpen.current == false) {
+        return
+      }
+
       const arc = placeArc({ finger, screen, count: actions.length })
 
       setMenu({
@@ -191,6 +207,11 @@ export function ThumbMenu(props: ThumbMenuProps) {
   }
 
   function pick(id: string) {
+    if (hasPicked.current) {
+      return
+    }
+
+    hasPicked.current = true
     close()
     onAction(id)
   }
@@ -268,8 +289,7 @@ export function ThumbMenu(props: ThumbMenuProps) {
 
       // A finger that moves before the hold is over wants to scroll.
       if (distance > SCROLL_DISTANCE) {
-        clearTimeout(holdTimer.current)
-        touchStart.current = null
+        forgetHold()
       }
 
       return
@@ -286,9 +306,19 @@ export function ThumbMenu(props: ThumbMenuProps) {
     })
   }
 
-  function lift(event: PagePoint) {
+  function forgetHold() {
     clearTimeout(holdTimer.current)
     touchStart.current = null
+  }
+
+  function lift(event: PagePoint) {
+    forgetHold()
+
+    // A phone has already offered the child its press. In a browser the click
+    // that must be stopped is still to come.
+    if (Platform.OS != 'web') {
+      openedByThisPress.current = false
+    }
 
     if (isHeldOpen.current == false) {
       return
@@ -351,7 +381,13 @@ export function ThumbMenu(props: ThumbMenuProps) {
       onPointerMove: follow,
       onPointerUp: lift,
       onPointerCancel: close,
+      // A mouse that drags away is no longer followed, so it can't be a hold.
+      onPointerLeave: forgetHold,
     }
+  }
+
+  function readLeft(left: number, width: number) {
+    return readStyleLeft({ left, width, screenWidth: screen.width })
   }
 
   function showOpenMenu() {
@@ -361,7 +397,7 @@ export function ThumbMenu(props: ThumbMenuProps) {
 
     const { place } = shownMenu
     const lifted = {
-      left: place.x,
+      left: readLeft(place.x, place.width),
       top: place.y,
       width: place.width,
       height: place.height,
@@ -399,7 +435,9 @@ export function ThumbMenu(props: ThumbMenuProps) {
         top = Math.max(8, place.y - height - 8)
       }
 
-      const left = Math.max(8, Math.min(place.x, screen.width - LIST_WIDTH - 8))
+      const furthest = screen.width - LIST_WIDTH - 8
+      const listLeft = Math.max(8, Math.min(place.x, furthest))
+      const left = readLeft(listLeft, LIST_WIDTH)
 
       return (
         <View style={[looks.floating, { left, top }]}>
@@ -411,11 +449,16 @@ export function ThumbMenu(props: ThumbMenuProps) {
     const highlighted = actions.find(function isHighlighted(action) {
       return action.id == shown.highlightedId
     })
-    const namePlace = placeName({
+    const name = placeName({
       finger: shown.finger,
       arc: shown.arc,
       screenWidth: screen.width,
     })
+    const namePlace = { top: name.top, left: readLeft(name.left, NAME_WIDTH) }
+    const middlePlace = {
+      top: shown.finger.y - MIDDLE_SIZE / 2,
+      left: readLeft(shown.finger.x - MIDDLE_SIZE / 2, MIDDLE_SIZE),
+    }
 
     return (
       <View
@@ -426,13 +469,7 @@ export function ThumbMenu(props: ThumbMenuProps) {
         style={StyleSheet.absoluteFill}
         tabIndex={-1}
       >
-        <View
-          pointerEvents="none"
-          style={[
-            looks.middle,
-            { left: shown.finger.x - 7, top: shown.finger.y - 7 },
-          ]}
-        />
+        <View pointerEvents="none" style={[looks.middle, middlePlace]} />
 
         {actions.map(function showDisc(action, index) {
           const discPlace = shown.arc.places[index]
@@ -447,6 +484,7 @@ export function ThumbMenu(props: ThumbMenuProps) {
               from={shown.finger}
               highlighted={action.id == shown.highlightedId}
               key={action.id}
+              left={readLeft(discPlace.x - DISC_SIZE / 2, DISC_SIZE)}
               onHighlight={highlight}
               onPick={pick}
               to={discPlace}
@@ -486,7 +524,7 @@ export function ThumbMenu(props: ThumbMenuProps) {
         style={looks.held}
         {...(Platform.OS == 'web' && webEvents)}
       >
-        {children}
+        {holdBackPresses(children, openedByThisPress)}
       </View>
 
       <Pressable
@@ -557,9 +595,9 @@ function describeLooks(theme: Theme) {
     },
     middle: {
       position: 'absolute',
-      width: 14,
-      height: 14,
-      borderRadius: 7,
+      width: MIDDLE_SIZE,
+      height: MIDDLE_SIZE,
+      borderRadius: MIDDLE_SIZE / 2,
       borderWidth: 2,
       borderColor: theme.background,
       // A second ring, so the mark shows on light and dark pictures alike.

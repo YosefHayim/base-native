@@ -26,7 +26,9 @@ function ChangingDeck() {
   }
 
   function remember(id: string) {
-    setDecided([...decided, id])
+    setDecided(function addDecided(earlier) {
+      return [...earlier, id]
+    })
   }
 
   return (

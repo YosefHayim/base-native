@@ -47,7 +47,7 @@
     {
       "name": "children",
       "kind": "ReactNode",
-      "notes": "What can be held. It is drawn a second time, lifted, while the menu is open. Required."
+      "notes": "What can be held. It is drawn a second time, lifted, while the menu is open. On a phone, a hold silences the onPress of what you wrap directly, not of something deeper inside. Required."
     },
     {
       "name": "actions",

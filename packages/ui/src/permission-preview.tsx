@@ -104,12 +104,21 @@ export function PermissionPreview({
     caption = exactCaption
   }
 
-  let summary = `${seesLabel}: ${sees.join(', ')}. `
-  summary += `${neverSeesLabel}: ${neverSees.join(', ')}.`
+  const spokenParts: string[] = []
 
   if (kind == 'location') {
-    summary = `${caption} ${summary}`
+    spokenParts.push(caption)
   }
+
+  if (sees.length > 0) {
+    spokenParts.push(`${seesLabel}: ${sees.join(', ')}.`)
+  }
+
+  if (neverSees.length > 0) {
+    spokenParts.push(`${neverSeesLabel}: ${neverSees.join(', ')}.`)
+  }
+
+  const summary = spokenParts.join(' ')
 
   const [firstSummary] = useState(summary)
   const [hasChanged, setHasChanged] = useState(false)

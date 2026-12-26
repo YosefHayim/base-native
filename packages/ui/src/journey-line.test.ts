@@ -19,6 +19,17 @@ function readHeights(stops: JourneyStop[]) {
 }
 
 describe('a journey', function describeJourney() {
+  test('a live guess with seconds is told in whole minutes', function roundsMinutes() {
+    const lateAveiro = { ...aveiro, expected: 912.4 }
+    const route = readRoute([porto, lateAveiro], 880)
+
+    expect(route.delayMinutes).toBe(12)
+    expect(route.rows[0]?.leg.addedMinutes).toBe(12)
+    expect(formatClockTime(912.4)).toBe('15:12')
+    expect(formatClockTime(899.7)).toBe('15:00')
+    expect(formatClockTime(1439.7)).toBe('00:00')
+  })
+
   test('the longer leg is drawn longer', function lengthsFollowTime() {
     const [first, second] = readHeights([porto, aveiro, lisboa])
 

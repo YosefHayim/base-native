@@ -3,7 +3,7 @@ import { Button } from 'base-native/button'
 import { DayRing } from 'base-native/day-ring'
 import { useState } from 'react'
 import { Text, View } from 'react-native'
-import { expect } from 'storybook/test'
+import { expect, fn } from 'storybook/test'
 
 import copy from '@/copy/day-ring.json'
 import { DayRingShowcase } from '@/pages/day-ring-showcase'
@@ -179,6 +179,45 @@ export const ChangedMidDrag: Story = {
 
     await expect(wake).toHaveAttribute('aria-valuetext', '23:00, 10 h')
     await expect(canvas.getByText('app 780 840')).toBeVisible()
+  },
+}
+
+const heardTimes = fn()
+
+export const LockedRingStaysPut: Story = {
+  render() {
+    return (
+      <DayRing
+        defaultValue={NIGHT}
+        disabled
+        endLabel={copy.wakeLabel}
+        onValueChange={heardTimes}
+      />
+    )
+  },
+  async play({ canvas, userEvent }) {
+    const wake = canvas.getByRole('slider', { name: copy.wakeLabel })
+    const ring = readRing(wake)
+
+    await waitForTwoFrames()
+    await userEvent.pointer([
+      {
+        keys: '[MouseLeft>]',
+        target: ring,
+        coords: readSpot({ ring, hour: 7 }),
+      },
+      { target: ring, coords: readSpot({ ring, hour: 9 }) },
+      {
+        keys: '[/MouseLeft]',
+        target: ring,
+        coords: readSpot({ ring, hour: 9 }),
+      },
+    ])
+    wake.focus()
+    await userEvent.keyboard('{ArrowUp}')
+
+    await expect(wake).toHaveAttribute('aria-valuetext', '07:00, 8 h')
+    await expect(heardTimes).not.toHaveBeenCalled()
   },
 }
 

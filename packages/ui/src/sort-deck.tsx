@@ -1,9 +1,7 @@
-import { type ReactNode, useState } from 'react'
+import { type ReactNode, useEffect, useRef, useState } from 'react'
 import {
-  I18nManager,
   type KeyDownEvent,
   type LayoutChangeEvent,
-  Platform,
   Pressable,
   type StyleProp,
   StyleSheet,
@@ -13,7 +11,7 @@ import {
 } from 'react-native'
 
 import type { Direction } from './direction'
-import { SortDeckCard } from './sort-deck-card'
+import { isFlippedByPhone, SortDeckCard } from './sort-deck-card'
 import {
   findLastUndoable,
   listWaitingItems,
@@ -81,15 +79,25 @@ export function SortDeck({
   const canDecide = topItem != null && disabled == false
   const count = countLabel(waitingItems.length)
 
+  // A busy phone can hand over two throws before the first one is drawn. The
+  // second would decide the same card again, so it waits for the new picture.
+  const hasActed = useRef(false)
+
+  useEffect(function acceptTheNextAction() {
+    hasActed.current = false
+  })
+
   function changeDecisions(nextDecisions: SortDeckDecision[]) {
     setStoredDecisions(nextDecisions)
     onValueChange?.(nextDecisions)
   }
 
   function decide(side: SortDeckSide) {
-    if (canDecide == false || sides[side] == null) {
+    if (canDecide == false || hasActed.current || sides[side] == null) {
       return
     }
+
+    hasActed.current = true
 
     const decision = { id: topItem.id, side }
 
@@ -105,9 +113,11 @@ export function SortDeck({
   }
 
   function undo() {
-    if (canUndo == false) {
+    if (canUndo == false || hasActed.current) {
       return
     }
+
+    hasActed.current = true
 
     const keptDecisions = decisions.filter(function isAnother(decision) {
       return decision.id != lastDecision.id
@@ -127,9 +137,14 @@ export function SortDeck({
   }
 
   function handleKeyDown(event: KeyDownEvent) {
-    const { key, repeat } = event.nativeEvent
+    const { key, repeat, altKey, ctrlKey, metaKey } = event.nativeEvent
     const isUndoKey = key == 'Backspace'
-    const side = readKeySide(key)
+    const side = readKeySide(key, sides)
+
+    // With one of these held down it is a shortcut, such as going back.
+    if (altKey || ctrlKey || metaKey) {
+      return
+    }
 
     if (isUndoKey == false && side == null) {
       return
@@ -313,11 +328,6 @@ export function SortDeck({
   )
 }
 
-// A phone in a right-to-left language turns every row around by itself.
-function isFlippedByPhone() {
-  return Platform.OS != 'web' && I18nManager.getConstants().isRTL
-}
-
 function writeCount(count: number) {
   return `${count} left`
 }
@@ -335,12 +345,19 @@ function writeButtonText(side: SortDeckSide, word: string) {
   }
 }
 
-function readKeySide(key: string): SortDeckSide | undefined {
+function readKeySide(
+  key: string,
+  sides: SortDeckSides,
+): SortDeckSide | undefined {
   switch (key) {
     case 'ArrowLeft':
       return 'left'
 
     case 'ArrowUp':
+      if (sides.up == null) {
+        return undefined
+      }
+
       return 'up'
 
     case 'ArrowRight':
@@ -409,6 +426,7 @@ function describeLooks(theme: Theme) {
     },
     buttons: {
       flexDirection: 'row',
+      flexWrap: 'wrap',
       gap: theme.actionGap,
     },
     unflipped: {

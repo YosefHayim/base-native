@@ -74,7 +74,9 @@ function PressableMessage() {
   }, [])
 
   function countPress() {
-    setPresses(presses + 1)
+    setPresses(function addPress(earlier) {
+      return earlier + 1
+    })
   }
 
   return (
@@ -117,6 +119,150 @@ async function changeWhileOpen({ canvas }: PlayStep) {
     return expect(screen.queryByRole('menuitem')).toBeNull()
   })
   await expect(canvas.getByText(`${copy.picked} 0`)).toBeVisible()
+}
+
+function waitMilliseconds(milliseconds: number) {
+  return new Promise(function afterWaiting(resolve) {
+    setTimeout(resolve, milliseconds)
+  })
+}
+
+const HOLD_MILLISECONDS = 350
+
+async function dragOutOfTheCard({ canvas, userEvent }: PlayStep) {
+  const card = canvas.getByText(`${copy.picked} 0`)
+
+  await userEvent.pointer({ keys: '[MouseLeft>]', target: card })
+  await userEvent.pointer({ target: document.body })
+  await userEvent.pointer({ keys: '[/MouseLeft]', target: document.body })
+  await waitMilliseconds(HOLD_MILLISECONDS + 100)
+
+  await expect(screen.queryByRole('menuitem')).toBeNull()
+}
+
+// The menu measures its place just before it opens. This lets go in between.
+async function letGoWhileOpening({ canvas }: PlayStep) {
+  const card = canvas.getByText(`${copy.picked} 0`)
+
+  fireEvent.mouseDown(card, { button: 0 })
+  await waitMilliseconds(HOLD_MILLISECONDS)
+  fireEvent.pointerUp(card)
+  await waitMilliseconds(100)
+
+  await expect(screen.queryByRole('menuitem')).toBeNull()
+}
+
+async function slideAndLetGo({ canvas }: PlayStep, wantsToPick: boolean) {
+  const card = canvas.getByText(`${copy.picked} 0`)
+  const start = { clientX: 300, clientY: 300, button: 0, bubbles: true }
+
+  fireEvent.mouseDown(card, start)
+
+  const reply = await screen.findByRole('menuitem', { name: copy.reply })
+
+  // Past the end of the spring that brings the actions out.
+  await waitMilliseconds(600)
+
+  const place = reply.getBoundingClientRect()
+  const onReply = {
+    clientX: place.left + place.width / 2,
+    clientY: place.top + place.height / 2,
+  }
+
+  fireEvent.pointerMove(card, onReply)
+  await expect(await screen.findByText(copy.reply)).toBeVisible()
+
+  if (wantsToPick) {
+    fireEvent.pointerUp(card, onReply)
+    return
+  }
+
+  fireEvent.pointerMove(card, start)
+  fireEvent.pointerUp(card, start)
+}
+
+async function slideToReply(step: PlayStep) {
+  await slideAndLetGo(step, true)
+
+  await expect(await step.canvas.findByText(`${copy.picked} 1`)).toBeVisible()
+  await expect(screen.queryByRole('menuitem')).toBeNull()
+}
+
+async function slideBack(step: PlayStep) {
+  await slideAndLetGo(step, false)
+
+  await waitFor(function menuIsGone() {
+    return expect(screen.queryByRole('menuitem')).toBeNull()
+  })
+  await expect(step.canvas.getByText(`${copy.picked} 0`)).toBeVisible()
+}
+
+function showTurnedOff() {
+  return (
+    <ThumbMenu
+      actions={FIRST_ACTIONS}
+      disabled
+      label={copy.message}
+      onAction={function runNothing() {}}
+    >
+      <Text>{copy.off}</Text>
+    </ThumbMenu>
+  )
+}
+
+async function holdWhatIsOff({ canvas }: PlayStep) {
+  const card = canvas.getByText(copy.off)
+
+  fireEvent.mouseDown(card, { button: 0 })
+  await waitMilliseconds(HOLD_MILLISECONDS + 100)
+  fireEvent.contextMenu(card, { clientX: 150, clientY: 250 })
+  await waitMilliseconds(100)
+
+  await expect(screen.queryByRole('menuitem')).toBeNull()
+}
+
+export const SlidingToAnActionRunsIt: Story = {
+  render: showPressable,
+  play: slideToReply,
+}
+
+export const SlidingBackRunsNothing: Story = {
+  render: showPressable,
+  play: slideBack,
+}
+
+export const TurnedOffOpensNothing: Story = {
+  render: showTurnedOff,
+  play: holdWhatIsOff,
+}
+
+// A busy phone hands over two waiting presses before it draws the first one.
+async function pickTwiceInOneMoment({ canvas }: PlayStep) {
+  const card = canvas.getByText(`${copy.picked} 0`)
+
+  fireEvent.contextMenu(card, { clientX: 150, clientY: 250 })
+
+  const reply = await screen.findByRole('menuitem', { name: copy.reply })
+
+  reply.click()
+  reply.click()
+
+  await expect(await canvas.findByText(`${copy.picked} 1`)).toBeVisible()
+}
+
+export const AnActionRunsOnce: Story = {
+  render: showPressable,
+  play: pickTwiceInOneMoment,
+}
+
+export const DraggingAwayOpensNothing: Story = {
+  render: showPressable,
+  play: dragOutOfTheCard,
+}
+
+export const LettingGoWhileItOpensClosesIt: Story = {
+  render: showPressable,
+  play: letGoWhileOpening,
 }
 
 export const TapPressesHoldDoesNot: Story = {

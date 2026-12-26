@@ -3,7 +3,7 @@ import { Button } from 'base-native/button'
 import { PhotoPile } from 'base-native/photo-pile'
 import { useState } from 'react'
 import { View } from 'react-native'
-import { expect, waitFor } from 'storybook/test'
+import { expect, waitFor, within } from 'storybook/test'
 
 import copy from '@/copy/photo-pile.json'
 import { PhotoPileShowcase } from '@/pages/photo-pile-showcase'
@@ -114,6 +114,91 @@ async function followTheOpenPhoto({ canvas, userEvent }: PlayStep) {
     'aria-expanded',
     'false',
   )
+}
+
+function measureFan(pile: HTMLElement) {
+  const photos = within(pile).getAllByRole('button')
+  const starts = photos.map(function readStart(photo) {
+    return photo.getBoundingClientRect().left
+  })
+
+  return Math.max(...starts) - Math.min(...starts)
+}
+
+// Beside the photos, where the pile has only its empty ground.
+async function dragOnTheGround(step: PlayStep, pile: HTMLElement) {
+  const ground = pile.firstElementChild
+  const { left, top } = pile.getBoundingClientRect()
+
+  if (ground == null) {
+    throw new Error('The pile has no ground')
+  }
+
+  function readSpot(moved: number) {
+    const across = left + 4 + moved
+    const down = top + 4
+
+    return { clientX: across, pageX: across, clientY: down, pageY: down }
+  }
+
+  await step.userEvent.pointer([
+    { keys: '[MouseLeft>]', target: ground, coords: readSpot(0) },
+    { target: ground, coords: readSpot(90) },
+    { target: ground, coords: readSpot(200) },
+    { keys: '[/MouseLeft]', target: ground, coords: readSpot(200) },
+  ])
+}
+
+async function dragBesideThePhotos(step: PlayStep) {
+  const pile = step.canvas.getByRole('group', { name: copy.tripName })
+
+  async function waitForSpread() {
+    await waitFor(function pileIsSpread() {
+      expect(measureFan(pile)).toBeGreaterThan(80)
+    })
+  }
+
+  // The mouse alone spreads the pile, so the first drag folds it.
+  await step.userEvent.hover(pile)
+  await waitForSpread()
+
+  await dragOnTheGround(step, pile)
+  await waitFor(function pileIsFolded() {
+    expect(measureFan(pile)).toBeLessThan(40)
+  })
+
+  await dragOnTheGround(step, pile)
+  await waitForSpread()
+}
+
+async function dragAPhoto({ canvas, userEvent }: PlayStep) {
+  const harbour = canvas.getByRole('button', { name: HARBOUR })
+  const { left, top } = harbour.getBoundingClientRect()
+
+  function readSpot(moved: number) {
+    const across = left + 20 + moved
+    const down = top + 20
+
+    return { clientX: across, pageX: across, clientY: down, pageY: down }
+  }
+
+  await userEvent.pointer([
+    { keys: '[MouseLeft>]', target: harbour, coords: readSpot(0) },
+    { target: harbour, coords: readSpot(40) },
+    { target: harbour, coords: readSpot(80) },
+    { keys: '[/MouseLeft]', target: harbour, coords: readSpot(80) },
+  ])
+
+  // The end of a drag is not a press.
+  await expect(harbour).toHaveAttribute('aria-expanded', 'false')
+}
+
+export const DraggedByAPhoto: Story = {
+  play: dragAPhoto,
+}
+
+export const DraggedBesideThePhotos: Story = {
+  play: dragBesideThePhotos,
 }
 
 export const FollowsPhotosById: Story = {

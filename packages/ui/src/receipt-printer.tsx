@@ -194,7 +194,8 @@ export function ReceiptPrinter({
 
   const pullMove = { transform: [{ translateY: pull }, { rotate: tilt }] }
 
-  const isPullable = isComplete && isTorn == false
+  // An app that is still loading has no lines, so nothing to tear yet.
+  const isPullable = isComplete && isTorn == false && lines.length > 0
 
   // A browser scrolls with a finger unless its movement is refused. Only a
   // finger that pulls finished paper down is refused.
@@ -233,7 +234,7 @@ export function ReceiptPrinter({
   )
 
   function tear() {
-    if (isTorn || isComplete == false) {
+    if (isPullable == false) {
       return
     }
 
@@ -243,6 +244,11 @@ export function ReceiptPrinter({
   }
 
   function letGo() {
+    if (isMotionReduced) {
+      pull.setValue(0)
+      return
+    }
+
     Animated.spring(pull, {
       toValue: 0,
       useNativeDriver: canUseNativeDriver(),
@@ -344,7 +350,7 @@ export function ReceiptPrinter({
           <Animated.View
             style={[
               looks.window,
-              isComplete && isTorn == false && looks.pullable,
+              isPullable && looks.pullable,
               windowHeight != null && { height: windowHeight },
             ]}
           >
@@ -391,7 +397,7 @@ export function ReceiptPrinter({
       <View style={looks.under}>
         {isTorn && <Text style={looks.quiet}>{tornLabel}</Text>}
 
-        {isTorn == false && isComplete && (
+        {isPullable && (
           <Pressable
             accessibilityRole="button"
             onPress={tear}
@@ -526,6 +532,8 @@ const PAPER = '#fbfaf5'
 const INK = '#1f1d1a'
 const FADED_INK = '#6a665e'
 const SLOT = '#161618'
+// Not opacity 0: a phone's screen reader skips words that have none.
+const UNSEEN_INK = 'transparent'
 
 const EDGE_DEPTH = 7
 const LINE_MARGIN = 9
@@ -674,7 +682,7 @@ function describeLooks(theme: Theme) {
       width: 1,
       height: 1,
       overflow: 'hidden',
-      opacity: 0,
+      color: UNSEEN_INK,
     },
     under: {
       minHeight: theme.controlHeight,

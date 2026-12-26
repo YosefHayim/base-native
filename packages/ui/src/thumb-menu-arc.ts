@@ -8,6 +8,13 @@ interface ScreenSize {
   height: number
 }
 
+// Something on the screen, counted from the left side.
+export interface ScreenPlace {
+  left: number
+  width: number
+  screenWidth: number
+}
+
 interface ArcRequest {
   finger: Point
   screen: ScreenSize
@@ -28,7 +35,7 @@ const HALF_DISC_ROOM = 30
 const EDGE_ROOM = 8
 const UP = -90
 const LEAN_FROM_THE_HAND = 30
-const TURN_STEP = 15
+const TURNS_TO_TRY = [0, 15, 30, 45, 60, 75, 90, 105, 120, 135, 150, 165, 180]
 const DEAD_MIDDLE = 40
 const REACH_PAST_RING = 80
 const SIDE_SLACK_DEGREES = 10
@@ -42,7 +49,7 @@ export function placeArc({ finger, screen, count }: ArcRequest): Arc {
   }
 
   for (const radius of RADII) {
-    for (let turn = 0; turn <= 180; turn += TURN_STEP) {
+    for (const turn of TURNS_TO_TRY) {
       for (const middle of [preferred - turn, preferred + turn]) {
         const arc = drawArc({ finger, count, radius, middle })
 

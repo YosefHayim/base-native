@@ -3,12 +3,15 @@ import {
   Animated,
   Easing,
   type GestureResponderEvent,
+  I18nManager,
+  Platform,
   StyleSheet,
   Text,
   View,
   type ViewStyle,
 } from 'react-native'
 
+import type { Direction } from './direction'
 import { canUseNativeDriver } from './native-driver'
 import {
   readThrownSide,
@@ -57,6 +60,7 @@ export function SortDeckCard({
   const [grabbedAs, setGrabbedAs] = useState(seenAs)
 
   const finger = useRef({
+    identifier: 0,
     start: NO_TOUCH,
     previous: NO_TOUCH,
     latest: NO_TOUCH,
@@ -118,10 +122,11 @@ export function SortDeckCard({
   )
 
   function takeHold(event: GestureResponderEvent) {
-    const { locationX, locationY, pageX, pageY, timestamp } = event.nativeEvent
+    const { locationX, locationY, pageX, pageY } = event.nativeEvent
+    const { identifier, timestamp } = event.nativeEvent
     const start = { pageX, pageY, timestamp }
 
-    finger.current = { start, previous: start, latest: start }
+    finger.current = { identifier, start, previous: start, latest: start }
     position.stopAnimation()
     setGrabbedAs(seenAs)
     setGrab({ x: locationX - width / 2, y: locationY - height / 2 })
@@ -129,9 +134,15 @@ export function SortDeckCard({
 
   function follow(event: GestureResponderEvent) {
     const { pageX, pageY, timestamp } = event.nativeEvent
-    const { start, latest } = finger.current
+    const { identifier, start, latest } = finger.current
+
+    // A second finger on the card doesn't move it.
+    if (event.nativeEvent.identifier != identifier) {
+      return
+    }
 
     finger.current = {
+      identifier,
       start,
       previous: latest,
       latest: { pageX, pageY, timestamp },
@@ -145,15 +156,21 @@ export function SortDeckCard({
   }
 
   function letGo(event: GestureResponderEvent) {
-    const { pageX, pageY, timestamp } = event.nativeEvent
-    const { start, previous } = finger.current
-    const elapsed = Math.max(timestamp - previous.timestamp, 1)
+    const { identifier, start, previous, latest } = finger.current
+    let end: Touch = event.nativeEvent
+
+    // Another finger left last, so ours ended where it was last seen.
+    if (event.nativeEvent.identifier != identifier) {
+      end = latest
+    }
+
+    const elapsed = Math.max(end.timestamp - previous.timestamp, 1)
 
     const side = readThrownSide({
-      movedRight: pageX - start.pageX,
-      movedDown: pageY - start.pageY,
-      speedRight: (pageX - previous.pageX) / elapsed,
-      speedDown: (pageY - previous.pageY) / elapsed,
+      movedRight: end.pageX - start.pageX,
+      movedDown: end.pageY - start.pageY,
+      speedRight: (end.pageX - previous.pageX) / elapsed,
+      speedDown: (end.pageY - previous.pageY) / elapsed,
       width,
       height,
       hasUp: sides.up != null,
@@ -219,12 +236,21 @@ export function SortDeckCard({
     outputRange: [1, 1 - 3 * SHRINK_STEP],
   })
 
+  const leftLooks = { wordStyle: looks.left, edgeStyle: looks.leftEdge }
+  const rightLooks = { wordStyle: looks.right, edgeStyle: looks.rightEdge }
+  let leftStyles: SideStyles = leftLooks
+  let rightStyles: SideStyles = rightLooks
+
+  if (isFlippedByPhone()) {
+    leftStyles = rightLooks
+    rightStyles = leftLooks
+  }
+
   const marks: SideMark[] = [
     {
       side: 'left',
       word: sides.left,
-      wordStyle: looks.left,
-      edgeStyle: looks.leftEdge,
+      ...leftStyles,
       clearness: position.x.interpolate({
         inputRange: [-width * CLEAR_SHARE, -QUIET_DISTANCE],
         outputRange: [1, 0],
@@ -234,8 +260,7 @@ export function SortDeckCard({
     {
       side: 'right',
       word: sides.right,
-      wordStyle: looks.right,
-      edgeStyle: looks.rightEdge,
+      ...rightStyles,
       clearness: position.x.interpolate({
         inputRange: [QUIET_DISTANCE, width * CLEAR_SHARE],
         outputRange: [0, 1],
@@ -303,7 +328,8 @@ export function SortDeckCard({
         />
 
         <View pointerEvents="none" style={looks.face}>
-          <View style={looks.strip}>
+          {/* The word stands at the end that stays in sight, in any language. */}
+          <View dir={WORDS_DIRECTION} style={looks.strip}>
             {marks.map(function drawWord(mark) {
               return (
                 <Animated.View
@@ -342,11 +368,20 @@ export function SortDeckCard({
   )
 }
 
-interface SideMark {
-  side: SortDeckSide
-  word?: string | undefined
+interface Touch {
+  pageX: number
+  pageY: number
+  timestamp: number
+}
+
+interface SideStyles {
   wordStyle: ViewStyle
   edgeStyle: ViewStyle
+}
+
+interface SideMark extends SideStyles {
+  side: SortDeckSide
+  word?: string | undefined
   clearness: Animated.AnimatedInterpolation<number>
 }
 
@@ -404,6 +439,12 @@ function pickPointerEvents(isTop: boolean) {
   return 'none'
 }
 
+// A phone in a right-to-left language turns every row and side around by itself.
+export function isFlippedByPhone() {
+  return Platform.OS != 'web' && I18nManager.getConstants().isRTL
+}
+
+const WORDS_DIRECTION: Direction = 'ltr'
 const NO_TOUCH = { pageX: 0, pageY: 0, timestamp: 0 }
 const FLIGHT_MILLISECONDS = 320
 const RISE_MILLISECONDS = 260

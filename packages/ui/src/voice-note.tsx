@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { type ComponentRef, useEffect, useRef, useState } from 'react'
 import {
   Animated,
   Easing,
@@ -12,7 +12,6 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import { useDirection } from './direction'
 import { canUseNativeDriver } from './native-driver'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
@@ -30,7 +29,11 @@ import {
   readLatestLevels,
   type VoiceNoteTrim,
 } from './voice-note-rules'
-import { VoiceNoteWave, VoiceNoteWaveTrack } from './voice-note-wave'
+import {
+  useIsRightToLeft,
+  VoiceNoteWave,
+  VoiceNoteWaveTrack,
+} from './voice-note-wave'
 
 export type { VoiceNoteTrim } from './voice-note-rules'
 
@@ -90,6 +93,7 @@ interface HoldButtonProps {
   onHandsFree: () => void
   onStop: () => void
   isLocked: boolean
+  takesFocus: boolean
 }
 
 const STILL: HoldMove = { towardCancel: 0, upward: 0 }
@@ -158,6 +162,9 @@ export function VoiceNote({
   // What this recording has delivered, to notice the app starting it over.
   const heard = useRef({ count: 0, hasGrown: false })
   const [isJustStopped, setIsJustStopped] = useState(false)
+  // The pressed button leaves the screen after sending, deleting or cancelling,
+  // so the keyboard goes to the recorder.
+  const [recorderTakesFocus, setRecorderTakesFocus] = useState(false)
 
   useEffect(function cancelWhenTheAppStops() {
     if (isRecordingNow() == false) {
@@ -240,6 +247,7 @@ export function VoiceNote({
     scatter.setValue(0)
     setNotice('none')
     setIsJustStopped(false)
+    setRecorderTakesFocus(false)
     heard.current = { count: 0, hasGrown: false }
     setOwnTrim({ start: 0, end: Infinity })
     setOwnPosition(0)
@@ -295,6 +303,7 @@ export function VoiceNote({
   function leaveNote() {
     changePlaying(false)
     changeState('idle')
+    setRecorderTakesFocus(true)
     scatter.setValue(1)
   }
 
@@ -380,6 +389,7 @@ export function VoiceNote({
 
   function cancelByPerson() {
     cancelRecording('cancelled')
+    setRecorderTakesFocus(true)
   }
 
   function togglePlaying() {
@@ -587,6 +597,7 @@ export function VoiceNote({
           startRecording('holding')
         }}
         onStop={stopRecording}
+        takesFocus={recorderTakesFocus}
       />
     </View>
   )
@@ -622,16 +633,27 @@ function HoldButton({
   onHandsFree,
   onStop,
   isLocked,
+  takesFocus,
 }: HoldButtonProps) {
   const theme = useTheme()
   const looks = useLooks(describeLooks)
-  const isRightToLeft = useDirection() == 'rtl'
+  const button = useRef<ComponentRef<typeof View>>(null)
+  const isRightToLeft = useIsRightToLeft()
   const isMotionReduced = useReducedMotion()
   const grab = useRef({ pageX: 0, pageY: 0, time: 0, wasLocked: false })
   const hasPointerPressed = useRef(false)
   const [growth] = useState(function createGrowth() {
     return new Animated.Value(0)
   })
+
+  useEffect(
+    function takeFocus() {
+      if (takesFocus && button.current != null) {
+        button.current.focus()
+      }
+    },
+    [takesFocus],
+  )
 
   useEffect(
     function growUnderFinger() {
@@ -775,6 +797,7 @@ function HoldButton({
       onResponderTerminate={onHoldLost}
       onResponderTerminationRequest={keepTouch}
       onStartShouldSetResponder={canTakeTouch}
+      ref={button}
       style={[looks.hold, follows, disabled && looks.disabled]}
       tabIndex={0}
       {...(Platform.OS == 'web' && webClicks)}
