@@ -1,14 +1,152 @@
 {
   "title": "Seat map",
-  "description": "Pick places in a hall, a plane or a restaurant, alone or together.",
-  "exampleTitle": "Example",
-  "exampleNote": "As it starts.",
-  "exampleName": "Default",
-  "exampleApi": "<SeatMap />",
+  "description": "Pick places in a hall, a cinema or a plane, alone or together.",
+  "showcaseTitle": "Cinema Aurora",
+  "showcaseLine": "Paper Boats · Tue 9 March 2027, 20:45",
+  "showcasePlan": [
+    "xx|.xx...|..",
+    "..|..xx..|x.",
+    "w.|xxxx..|..",
+    "..|.xxx.x|..",
+    "x.|x....x|xx",
+    "..|xx....|..",
+    "..|......|x.",
+    "ll|llllll|ll",
+    "w.|...xx.|.w"
+  ],
+  "showcaseRows": "ABCDEFGHI",
+  "showcasePrice": 11.5,
+  "showcaseChosen": ["F7", "F8"],
+  "showcaseScreen": "Screen",
+  "showcaseBook": "Book",
+  "showcaseAnd": "and",
+  "showcaseEmpty": "Choose your seats",
+  "showcaseBooked": "Booked:",
+  "showcaseAgain": "Start again",
+  "showcaseCurrency": "€",
+  "rowLabel": "Row",
+  "seatLabel": "seat",
+  "screenLabel": "Screen",
+  "aloneTitle": "One at a time",
+  "aloneNote": "Up to max seats, each pressed on its own.",
+  "aloneName": "A plane, straight rows",
+  "aloneApi": "layout=\"straight\"\nmax={2}",
+  "aloneFront": "Front",
+  "togetherTitle": "Together",
+  "togetherNote": "One press takes the free neighbours too.",
+  "togetherName": "Three friends",
+  "togetherApi": "together={3}",
+  "closedName": "Sales closed",
+  "closedApi": "disabled",
   "installCommand": "npx base-native add seat-map",
   "manualImport": "import { SeatMap } from 'base-native/seat-map'",
-  "codeSample": "import { SeatMap } from 'base-native/seat-map'\n\nexport function SeatMapSample() {\n  return <SeatMap />\n}",
+  "codeSample": "import { SeatMap, type SeatRow } from 'base-native/seat-map'\nimport { useState } from 'react'\n\nconst rows: SeatRow[] = [\n  {\n    id: 'a',\n    label: 'A',\n    seats: [\n      { id: 'A1', label: '1', state: 'free', price: 11.5 },\n      { id: 'A2', label: '2', state: 'taken', price: 11.5 },\n      { id: 'A3', label: '3', state: 'free', aisleBefore: true },\n    ],\n  },\n]\n\nexport function HallPlan() {\n  const [seatIds, setSeatIds] = useState<string[]>([])\n\n  return <SeatMap onValueChange={setSeatIds} rows={rows} value={seatIds} />\n}",
   "api": [
+    {
+      "name": "rows",
+      "kind": "readonly SeatRow[]",
+      "notes": "Rows from the stage back. Each seat has id, label, state free or taken, and may have kind legroom or wheelchair, price and aisleBefore. Required."
+    },
+    {
+      "name": "value",
+      "kind": "readonly string[]",
+      "notes": "Ids of the chosen seats, when your app holds them."
+    },
+    {
+      "name": "defaultValue",
+      "kind": "readonly string[]",
+      "notes": "Chosen at the start, when the map holds them. None by default."
+    },
+    {
+      "name": "onValueChange",
+      "kind": "(seatIds: string[]) => void",
+      "notes": "Runs when the chosen seats change, also when your app takes one of them away."
+    },
+    {
+      "name": "max",
+      "kind": "number",
+      "notes": "Most seats chosen one by one. Default 6."
+    },
+    {
+      "name": "together",
+      "kind": "number",
+      "notes": "Above 1, one press takes that many free neighbours in place of the earlier choice. Default 1."
+    },
+    {
+      "name": "layout",
+      "kind": "curved | straight",
+      "notes": "Rows bend toward the stage or stand straight. Default curved."
+    },
+    {
+      "name": "disabled",
+      "kind": "boolean",
+      "notes": "Nothing can be chosen. Off by default."
+    },
+    {
+      "name": "formatPrice",
+      "kind": "(price: number) => string",
+      "notes": "How a screen reader says a price. Default two decimals."
+    },
+    {
+      "name": "stageLabel",
+      "kind": "string",
+      "notes": "Word under the arc. Default Stage."
+    },
+    {
+      "name": "rowLabel",
+      "kind": "string",
+      "notes": "Spoken before a row's name. Default Row."
+    },
+    {
+      "name": "seatLabel",
+      "kind": "string",
+      "notes": "Spoken before a seat's name. Default seat."
+    },
+    {
+      "name": "freeLabel",
+      "kind": "string",
+      "notes": "Default free."
+    },
+    {
+      "name": "takenLabel",
+      "kind": "string",
+      "notes": "Default taken."
+    },
+    {
+      "name": "chosenLabel",
+      "kind": "string",
+      "notes": "Default chosen."
+    },
+    {
+      "name": "legroomLabel",
+      "kind": "string",
+      "notes": "Default extra legroom."
+    },
+    {
+      "name": "wheelchairLabel",
+      "kind": "string",
+      "notes": "Default wheelchair place."
+    },
+    {
+      "name": "closerLabel",
+      "kind": "string",
+      "notes": "The button that brings the room closer. Default Closer."
+    },
+    {
+      "name": "wholeLabel",
+      "kind": "string",
+      "notes": "The same button while closer. Default Whole room."
+    },
+    {
+      "name": "fullLabel",
+      "kind": "string",
+      "notes": "Shown past max. Default No more seats can be chosen."
+    },
+    {
+      "name": "noRoomLabel",
+      "kind": "string",
+      "notes": "Shown when the neighbours are not free. Default No free seats together here."
+    },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",

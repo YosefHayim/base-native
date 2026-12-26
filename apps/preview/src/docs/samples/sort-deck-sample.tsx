@@ -1,5 +1,83 @@
-import { SortDeck } from 'base-native/sort-deck'
+import { theme } from 'base-native/theme'
+import { StyleSheet, Text, View } from 'react-native'
 
+import copy from '@/copy/sort-deck.json'
+
+// A still picture: the top card held on its way to Approve.
 export function SortDeckSample() {
-  return <SortDeck />
+  const topExpense = copy.showcaseExpenses[0]
+
+  return (
+    <View style={looks.deck}>
+      <View style={[looks.card, looks.third]} />
+      <View style={[looks.card, looks.second]} />
+
+      <View style={[looks.card, looks.top]}>
+        <Text style={looks.word}>{copy.showcaseSides.right}</Text>
+        <Text style={looks.amount}>€218.40</Text>
+        <Text numberOfLines={1} style={looks.line}>
+          {topExpense?.merchant}
+        </Text>
+        <View style={looks.edge} />
+      </View>
+    </View>
+  )
 }
+
+const looks = StyleSheet.create({
+  deck: {
+    width: 200,
+    height: 140,
+  },
+  card: {
+    position: 'absolute',
+    width: 164,
+    height: 112,
+    left: 18,
+    top: 8,
+    overflow: 'hidden',
+    borderWidth: 1,
+    borderBottomWidth: 2,
+    borderColor: theme.border,
+    borderRadius: theme.radiusExtraLarge,
+    backgroundColor: theme.card,
+    boxShadow: '0 8px 18px rgba(0, 0, 0, 0.10)',
+  },
+  third: {
+    transform: [{ translateY: 16 }, { scale: 0.9 }],
+  },
+  second: {
+    transform: [{ translateY: 8 }, { scale: 0.95 }],
+  },
+  top: {
+    padding: 14,
+    gap: 4,
+    transform: [{ translateX: 18 }, { translateY: -2 }, { rotate: '9deg' }],
+  },
+  word: {
+    color: theme.primaryInk,
+    fontSize: 11,
+    fontWeight: '700',
+    letterSpacing: 1.2,
+    textTransform: 'uppercase',
+  },
+  amount: {
+    marginTop: 14,
+    color: theme.foreground,
+    fontSize: 26,
+    fontWeight: '600',
+    letterSpacing: -0.8,
+  },
+  line: {
+    color: theme.mutedForeground,
+    fontSize: 12,
+  },
+  edge: {
+    position: 'absolute',
+    top: 0,
+    bottom: 0,
+    right: 0,
+    width: 3,
+    backgroundColor: theme.primaryInk,
+  },
+})

@@ -1,14 +1,101 @@
 {
   "title": "Day ring",
   "description": "A day as a ring with two ends you drag, from bedtime to waking up.",
-  "exampleTitle": "Example",
-  "exampleNote": "As it starts.",
-  "exampleName": "Default",
-  "exampleApi": "<DayRing />",
+  "showcaseTitle": "Sleep schedule",
+  "showcaseDays": "Sunday to Thursday",
+  "bedtimeLabel": "Bedtime",
+  "wakeLabel": "Wake up",
+  "goalMet": "Exactly your goal",
+  "goalLess": "less than your goal",
+  "goalMore": "more than your goal",
+  "minutesWord": "min",
+  "hoursWord": "h",
+  "exampleTitle": "Uses",
+  "exampleNote": "Any stretch of the day, past midnight too.",
+  "quietName": "Quiet hours",
+  "quietApi": "size=\"sm\"",
+  "shiftName": "A shift, at most 10 hours",
+  "shiftApi": "longest={600} startSign endSign",
+  "openSign": "▶",
+  "closeSign": "■",
+  "shiftStartLabel": "Shift starts",
+  "shiftEndLabel": "Shift ends",
+  "lockedName": "Set by someone else",
+  "lockedApi": "disabled",
   "installCommand": "npx base-native add day-ring",
   "manualImport": "import { DayRing } from 'base-native/day-ring'",
-  "codeSample": "import { DayRing } from 'base-native/day-ring'\n\nexport function DayRingSample() {\n  return <DayRing />\n}",
+  "codeSample": "import { DayRing, type DayRange } from 'base-native/day-ring'\nimport { useState } from 'react'\n\nexport function DayRingSample() {\n  const [sleep, setSleep] = useState<DayRange>({ start: 1395, end: 420 })\n\n  return (\n    <DayRing\n      endLabel=\"Wake up\"\n      onValueChange={setSleep}\n      startLabel=\"Bedtime\"\n      step={15}\n      value={sleep}\n    />\n  )\n}",
   "api": [
+    {
+      "name": "value",
+      "kind": "{ start: number; end: number }",
+      "notes": "Both ends in minutes after midnight. An end before the start is the next day."
+    },
+    {
+      "name": "defaultValue",
+      "kind": "{ start: number; end: number }",
+      "notes": "Where the ends start when the ring holds them itself. From 23:00 to 07:00 by default."
+    },
+    {
+      "name": "onValueChange",
+      "kind": "(value: DayRange) => void",
+      "notes": "Called each time an end or the whole band moves to a new time."
+    },
+    {
+      "name": "step",
+      "kind": "number",
+      "notes": "Minutes a moved end settles on. 5 by default."
+    },
+    {
+      "name": "shortest",
+      "kind": "number",
+      "notes": "The fewest minutes between the ends. 30 by default."
+    },
+    {
+      "name": "longest",
+      "kind": "number",
+      "notes": "The most minutes between the ends. 23 and a half hours by default."
+    },
+    {
+      "name": "startSign",
+      "kind": "ReactNode",
+      "notes": "What the first end carries. A moon by default."
+    },
+    {
+      "name": "endSign",
+      "kind": "ReactNode",
+      "notes": "What the second end carries. A sun by default."
+    },
+    {
+      "name": "startLabel",
+      "kind": "string",
+      "notes": "The screen reader's name for the first end. From by default."
+    },
+    {
+      "name": "endLabel",
+      "kind": "string",
+      "notes": "The screen reader's name for the second end. To by default."
+    },
+    {
+      "name": "formatTime",
+      "kind": "(minute: number) => string",
+      "notes": "How a time is written and spoken. 23:15 by default."
+    },
+    {
+      "name": "formatLength",
+      "kind": "(minutes: number) => string",
+      "notes": "How the length is written and spoken. 7 h 45 by default."
+    },
+    {
+      "name": "size",
+      "kind": "'sm' | 'md' | 'lg'",
+      "notes": "240, 280 or 328 wide. md by default."
+    },
+    {
+      "name": "disabled",
+      "kind": "boolean",
+      "notes": "Shows the times and takes no changes. Off by default."
+    },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",

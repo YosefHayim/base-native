@@ -1,14 +1,185 @@
 {
   "title": "Permission preview",
   "description": "Shows what an app will and will not see before the phone asks.",
-  "exampleTitle": "Example",
-  "exampleNote": "As it starts.",
-  "exampleName": "Default",
-  "exampleApi": "<PermissionPreview />",
+  "exampleTitle": "Four kinds",
+  "exampleNote": "Each one draws what the permission gives, before the system asks.",
+  "cameraName": "Camera",
+  "cameraApi": "kind=\"camera\"",
+  "contactsName": "Contacts",
+  "contactsApi": "kind=\"contacts\"",
+  "notificationsName": "Notifications",
+  "notificationsApi": "kind=\"notifications\"",
+  "cameraTitle": "Scan your receipts",
+  "cameraSees": ["The receipt in the frame", "The photo you take"],
+  "cameraNever": ["Your photo library", "Sound"],
+  "contactsTitle": "Split the bill with friends",
+  "contacts": [
+    { "id": "noa", "name": "Noa Levi", "use": "Owes you €18" },
+    { "id": "sam", "name": "Sam Ortiz" },
+    { "id": "ines", "name": "Inês Duarte", "use": "At dinner Friday" },
+    { "id": "omar", "name": "Omar Haddad" },
+    { "id": "lena", "name": "Lena Fischer" }
+  ],
+  "contactsNever": ["Phone numbers of others", "Your messages"],
+  "notificationsTitle": "Only about your parcel",
+  "messages": [
+    {
+      "id": "left",
+      "time": "08:10",
+      "title": "On its way",
+      "text": "Your parcel left Porto."
+    },
+    {
+      "id": "near",
+      "time": "13:45",
+      "title": "3 stops away",
+      "text": "Rui arrives in about 20 minutes."
+    },
+    {
+      "id": "done",
+      "time": "14:05",
+      "title": "Delivered",
+      "text": "Left at your front door."
+    }
+  ],
+  "notificationsNever": ["Offers or news", "Anything at night"],
+  "showcaseTitle": "Weather where you are",
+  "showcaseDescription": "Mare only needs your town to show the forecast.",
+  "showcaseApproximateSees": ["Your town", "Its weather"],
+  "showcaseApproximateNever": ["Your street", "Where you sleep"],
+  "showcaseExactSees": ["Your street and building", "Where you sleep and work"],
+  "showcaseExactNever": ["Where you are when closed"],
+  "showcaseApproximateCaption": "Mare sees this area, about 3 km across.",
+  "showcaseExactCaption": "Mare sees the very building you are in.",
+  "showcaseContinued": "Now your phone asks. Your answer there is what counts.",
+  "showcaseDeclined": "No location shared. Search for a town instead.",
+  "showcaseAgain": "Show it again",
+  "playgroundTitle": "Weather where you are",
   "installCommand": "npx base-native add permission-preview",
   "manualImport": "import { PermissionPreview } from 'base-native/permission-preview'",
-  "codeSample": "import { PermissionPreview } from 'base-native/permission-preview'\n\nexport function PermissionPreviewSample() {\n  return <PermissionPreview />\n}",
+  "codeSample": "import { PermissionPreview } from 'base-native/permission-preview'\n\nexport function PermissionPreviewSample() {\n  function askTheSystem() {}\n\n  return (\n    <PermissionPreview\n      kind=\"location\"\n      title=\"Weather where you are\"\n      sees={['Your town']}\n      neverSees={['Your street']}\n      onContinue={askTheSystem}\n    />\n  )\n}",
   "api": [
+    {
+      "name": "kind",
+      "kind": "'location' | 'camera' | 'contacts' | 'notifications'",
+      "notes": "Which permission is explained, and which picture is drawn. Required."
+    },
+    {
+      "name": "title",
+      "kind": "string",
+      "notes": "Heading above the picture. Without it there is no heading."
+    },
+    {
+      "name": "description",
+      "kind": "string",
+      "notes": "One line under the title saying why the app asks."
+    },
+    {
+      "name": "sees",
+      "kind": "string[]",
+      "notes": "What the app gets. Empty by default."
+    },
+    {
+      "name": "neverSees",
+      "kind": "string[]",
+      "notes": "What the app never gets. Empty by default."
+    },
+    {
+      "name": "precision",
+      "kind": "'approximate' | 'exact'",
+      "notes": "Location only: the choice, when the app holds it."
+    },
+    {
+      "name": "defaultPrecision",
+      "kind": "'approximate' | 'exact'",
+      "notes": "Location only: the first choice. 'approximate' by default."
+    },
+    {
+      "name": "onPrecisionChange",
+      "kind": "(precision: LocationPrecision) => void",
+      "notes": "Called when the person picks the other precision."
+    },
+    {
+      "name": "contacts",
+      "kind": "PreviewContact[]",
+      "notes": "Contacts only: id, name and use. A name without a use is never shown. Empty by default."
+    },
+    {
+      "name": "messages",
+      "kind": "PreviewMessage[]",
+      "notes": "Notifications only: the messages of one day, with id, time, title and text. Empty by default."
+    },
+    {
+      "name": "onContinue",
+      "kind": "() => void",
+      "notes": "The person wants to continue. Ask the system now."
+    },
+    {
+      "name": "onDecline",
+      "kind": "() => void",
+      "notes": "The person said not now."
+    },
+    {
+      "name": "seesLabel",
+      "kind": "string",
+      "notes": "Heading of the first column. 'Sees' by default."
+    },
+    {
+      "name": "neverSeesLabel",
+      "kind": "string",
+      "notes": "Heading of the second column. 'Never sees' by default."
+    },
+    {
+      "name": "precisionLabel",
+      "kind": "string",
+      "notes": "Spoken name of the precision choice. 'How precise' by default."
+    },
+    {
+      "name": "approximateLabel",
+      "kind": "string",
+      "notes": "'Approximate' by default."
+    },
+    { "name": "exactLabel", "kind": "string", "notes": "'Exact' by default." },
+    {
+      "name": "approximateCaption",
+      "kind": "string",
+      "notes": "Under the map. 'The app sees this area, not where you stand in it.' by default."
+    },
+    {
+      "name": "exactCaption",
+      "kind": "string",
+      "notes": "Under the map. 'The app sees the exact spot where you stand.' by default."
+    },
+    {
+      "name": "frameLabel",
+      "kind": "string",
+      "notes": "Camera only. 'In the frame: the app sees it' by default."
+    },
+    {
+      "name": "outsideLabel",
+      "kind": "string",
+      "notes": "Camera only. 'Outside: it does not' by default."
+    },
+    {
+      "name": "hiddenLabel",
+      "kind": "string",
+      "notes": "Contacts only, after the count. 'others stay hidden' by default."
+    },
+    {
+      "name": "countLabel",
+      "kind": "string",
+      "notes": "Notifications only, after the count. 'notifications in a day' by default."
+    },
+    {
+      "name": "continueLabel",
+      "kind": "string",
+      "notes": "'Continue' by default."
+    },
+    {
+      "name": "declineLabel",
+      "kind": "string",
+      "notes": "'Not now' by default."
+    },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",

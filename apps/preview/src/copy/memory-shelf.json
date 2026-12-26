@@ -1,14 +1,200 @@
 {
   "title": "Memory shelf",
   "description": "What an assistant remembers, as notes you can correct, pause or throw away.",
-  "exampleTitle": "Example",
-  "exampleNote": "As it starts.",
-  "exampleName": "Default",
-  "exampleApi": "<MemoryShelf />",
+  "showcaseTitle": "What I know about you",
+  "showcaseMemories": [
+    {
+      "id": "diet",
+      "text": "Vegetarian",
+      "theme": "Food",
+      "source": "You said it on 3 March"
+    },
+    {
+      "id": "peanuts",
+      "text": "Allergic to peanuts",
+      "theme": "Food",
+      "source": "From your Porto booking"
+    },
+    {
+      "id": "home",
+      "text": "Lives in Haifa",
+      "theme": "Home",
+      "source": "You said it on 12 January"
+    },
+    {
+      "id": "cat",
+      "text": "A neighbour feeds the cat",
+      "theme": "Home",
+      "source": "You said it on 2 April"
+    },
+    {
+      "id": "seat",
+      "text": "Aisle seat on long flights",
+      "theme": "Travel",
+      "source": "You chose it 3 times"
+    },
+    {
+      "id": "bag",
+      "text": "Carry-on only",
+      "theme": "Travel",
+      "source": "You said it on 8 February"
+    },
+    {
+      "id": "mornings",
+      "text": "No flights before 9:00",
+      "theme": "Travel",
+      "source": "You said it on 21 March"
+    }
+  ],
+  "showcaseNewMemory": {
+    "id": "rooms",
+    "text": "Likes a quiet room",
+    "theme": "Travel",
+    "source": "You said it just now",
+    "state": "new"
+  },
+  "showcaseTell": "Say: I like a quiet room",
+  "showcaseAnswerTitle": "Used for your next answer",
+  "showcaseAnswerEmpty": "Nothing. Memory is paused.",
+  "playgroundMemories": [
+    {
+      "id": "diet",
+      "text": "Vegetarian",
+      "theme": "Food",
+      "source": "You said it on 3 March"
+    },
+    {
+      "id": "peanuts",
+      "text": "Allergic to peanuts",
+      "theme": "Food",
+      "source": "From your Porto booking"
+    },
+    {
+      "id": "home",
+      "text": "Lives in Haifa",
+      "theme": "Home",
+      "source": "You said it on 12 January"
+    }
+  ],
+  "startTitle": "As it starts",
+  "startNote": "Press a note to correct it, pause it or throw it away.",
+  "newName": "One new, one paused",
+  "newApi": "state: 'new' | 'paused'",
+  "newMemories": [
+    {
+      "id": "tea",
+      "text": "Tea, no sugar",
+      "theme": "Kitchen",
+      "source": "You said it on 5 May",
+      "state": "new"
+    },
+    {
+      "id": "milk",
+      "text": "Oat milk",
+      "theme": "Kitchen",
+      "source": "From your shopping list",
+      "state": "paused"
+    }
+  ],
+  "allName": "Everything paused",
+  "allApi": "defaultAllPaused",
+  "emptyName": "Nothing yet",
+  "emptyApi": "defaultValue={[]}",
   "installCommand": "npx base-native add memory-shelf",
   "manualImport": "import { MemoryShelf } from 'base-native/memory-shelf'",
-  "codeSample": "import { MemoryShelf } from 'base-native/memory-shelf'\n\nexport function MemoryShelfSample() {\n  return <MemoryShelf />\n}",
+  "codeSample": "import { MemoryShelf } from 'base-native/memory-shelf'\n\nconst memories = [\n  {\n    id: 'diet',\n    text: 'Vegetarian',\n    theme: 'Food',\n    source: 'You said it on 3 March',\n  },\n]\n\nexport function AssistantMemory() {\n  return <MemoryShelf defaultValue={memories} title=\"What I know about you\" />\n}",
   "api": [
+    {
+      "name": "value",
+      "kind": "Memory[]",
+      "notes": "The notes, when your app holds them: id, text, theme, source and state (new or paused)."
+    },
+    {
+      "name": "defaultValue",
+      "kind": "Memory[]",
+      "notes": "The notes at the start, when the shelf holds them. Empty by default."
+    },
+    {
+      "name": "onValueChange",
+      "kind": "(memories: Memory[]) => void",
+      "notes": "Runs when a note is corrected, paused, thrown away or brought back."
+    },
+    {
+      "name": "allPaused",
+      "kind": "boolean",
+      "notes": "Whether every note faces the wall, when your app decides."
+    },
+    {
+      "name": "defaultAllPaused",
+      "kind": "boolean",
+      "notes": "The same at the start. Off by default."
+    },
+    {
+      "name": "onAllPausedChange",
+      "kind": "(isAllPaused: boolean) => void",
+      "notes": "Runs when everything is paused or used again."
+    },
+    {
+      "name": "title",
+      "kind": "string",
+      "notes": "The heading over the shelves. None by default."
+    },
+    {
+      "name": "pauseAllLabel",
+      "kind": "string",
+      "notes": "Default Pause all."
+    },
+    {
+      "name": "resumeAllLabel",
+      "kind": "string",
+      "notes": "Default Use again."
+    },
+    {
+      "name": "wordsLabel",
+      "kind": "string",
+      "notes": "The name of the text field. Default What is remembered."
+    },
+    { "name": "saveLabel", "kind": "string", "notes": "Default Save." },
+    { "name": "closeLabel", "kind": "string", "notes": "Default Close." },
+    { "name": "pauseLabel", "kind": "string", "notes": "Default Pause." },
+    { "name": "resumeLabel", "kind": "string", "notes": "Default Use again." },
+    { "name": "removeLabel", "kind": "string", "notes": "Default Throw away." },
+    {
+      "name": "removedLabel",
+      "kind": "string",
+      "notes": "Said before the words of a thrown note. Default Thrown away."
+    },
+    { "name": "undoLabel", "kind": "string", "notes": "Default Undo." },
+    {
+      "name": "pausedLabel",
+      "kind": "string",
+      "notes": "Shown on the back of a paused note. Default Paused."
+    },
+    {
+      "name": "newLabel",
+      "kind": "string",
+      "notes": "The mark on a new note. Default New."
+    },
+    {
+      "name": "emptyLabel",
+      "kind": "string",
+      "notes": "Default Nothing is remembered yet."
+    },
+    {
+      "name": "unsavedLabel",
+      "kind": "string",
+      "notes": "Marks a note with words typed and not saved. Default Not saved."
+    },
+    {
+      "name": "changedLabel",
+      "kind": "string",
+      "notes": "Said before the app's new words, when it rewords a note being corrected. Default Changed to."
+    },
+    {
+      "name": "discardLabel",
+      "kind": "string",
+      "notes": "Drops unsaved words whose note the app took away. Default Discard."
+    },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",

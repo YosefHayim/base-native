@@ -1,24 +1,434 @@
-import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
+import { type ComponentRef, type RefObject, useRef, useState } from 'react'
+import {
+  type KeyDownEvent,
+  Pressable,
+  type StyleProp,
+  StyleSheet,
+  Text,
+  View,
+  type ViewStyle,
+} from 'react-native'
 
+import { SightColumn } from './permission-preview-lines'
+import {
+  CameraPicture,
+  ContactsPicture,
+  LocationPicture,
+  type LocationPrecision,
+  NotificationsPicture,
+  type PreviewContact,
+  type PreviewMessage,
+} from './permission-preview-picture'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 
+export type { LocationPrecision, PreviewContact, PreviewMessage }
+
+export type PermissionKind =
+  'location' | 'camera' | 'contacts' | 'notifications'
+
 interface PermissionPreviewProps {
+  kind: PermissionKind
+  title?: string
+  description?: string
+  sees?: string[]
+  neverSees?: string[]
+  precision?: LocationPrecision
+  defaultPrecision?: LocationPrecision
+  onPrecisionChange?: (precision: LocationPrecision) => void
+  contacts?: PreviewContact[]
+  messages?: PreviewMessage[]
+  onContinue?: () => void
+  onDecline?: () => void
+  seesLabel?: string
+  neverSeesLabel?: string
+  precisionLabel?: string
+  approximateLabel?: string
+  exactLabel?: string
+  approximateCaption?: string
+  exactCaption?: string
+  frameLabel?: string
+  outsideLabel?: string
+  hiddenLabel?: string
+  countLabel?: string
+  continueLabel?: string
+  declineLabel?: string
   style?: StyleProp<ViewStyle>
 }
 
-export function PermissionPreview({ style }: PermissionPreviewProps) {
+interface GivenAnswer {
+  kind: PermissionKind
+  answer: 'continue' | 'decline'
+}
+
+export function PermissionPreview({
+  kind,
+  title,
+  description,
+  sees = [],
+  neverSees = [],
+  precision,
+  defaultPrecision = 'approximate',
+  onPrecisionChange,
+  contacts = [],
+  messages = [],
+  onContinue,
+  onDecline,
+  seesLabel = 'Sees',
+  neverSeesLabel = 'Never sees',
+  precisionLabel = 'How precise',
+  approximateLabel = 'Approximate',
+  exactLabel = 'Exact',
+  approximateCaption = 'The app sees this area, not where you stand in it.',
+  exactCaption = 'The app sees the exact spot where you stand.',
+  frameLabel = 'In the frame: the app sees it',
+  outsideLabel = 'Outside: it does not',
+  hiddenLabel = 'others stay hidden',
+  countLabel = 'notifications in a day',
+  continueLabel = 'Continue',
+  declineLabel = 'Not now',
+  style,
+}: PermissionPreviewProps) {
+  const looks = useLooks(describeLooks)
+  const [ownPrecision, setOwnPrecision] = useState(defaultPrecision)
+  const [given, setGiven] = useState<GivenAnswer>()
+  const approximateChoice = useRef<ComponentRef<typeof View>>(null)
+  const exactChoice = useRef<ComponentRef<typeof View>>(null)
+
+  const shownPrecision = precision ?? ownPrecision
+  const isAnswered = given?.kind == kind
+
+  let caption = approximateCaption
+
+  if (shownPrecision == 'exact') {
+    caption = exactCaption
+  }
+
+  let summary = `${seesLabel}: ${sees.join(', ')}. `
+  summary += `${neverSeesLabel}: ${neverSees.join(', ')}.`
+
+  if (kind == 'location') {
+    summary = `${caption} ${summary}`
+  }
+
+  const [firstSummary] = useState(summary)
+  const [hasChanged, setHasChanged] = useState(false)
+
+  if (hasChanged == false && summary != firstSummary) {
+    setHasChanged(true)
+  }
+
+  let announcement = ''
+
+  if (hasChanged) {
+    announcement = summary
+  }
+
+  function choosePrecision(chosenPrecision: LocationPrecision) {
+    if (chosenPrecision == shownPrecision) {
+      return
+    }
+
+    setOwnPrecision(chosenPrecision)
+    onPrecisionChange?.(chosenPrecision)
+  }
+
+  // With two choices, every arrow key means the other one.
+  function chooseWithArrow(event: KeyDownEvent) {
+    if (event.nativeEvent.key.startsWith('Arrow') == false) {
+      return
+    }
+
+    event.preventDefault()
+
+    if (shownPrecision == 'exact') {
+      approximateChoice.current?.focus()
+      choosePrecision('approximate')
+      return
+    }
+
+    exactChoice.current?.focus()
+    choosePrecision('exact')
+  }
+
+  function continueToTheSystem() {
+    setGiven({ kind, answer: 'continue' })
+    onContinue?.()
+  }
+
+  function declineForNow() {
+    setGiven({ kind, answer: 'decline' })
+    onDecline?.()
+  }
+
+  function drawPicture() {
+    switch (kind) {
+      case 'location':
+        return <LocationPicture caption={caption} precision={shownPrecision} />
+
+      case 'camera':
+        return (
+          <CameraPicture frameLabel={frameLabel} outsideLabel={outsideLabel} />
+        )
+
+      case 'contacts':
+        return <ContactsPicture contacts={contacts} hiddenLabel={hiddenLabel} />
+
+      case 'notifications':
+        return (
+          <NotificationsPicture countLabel={countLabel} messages={messages} />
+        )
+    }
+  }
+
+  return (
+    <View style={[looks.frame, style]}>
+      {title != null && (
+        <View style={looks.heading}>
+          <Text role="heading" style={looks.title}>
+            {title}
+          </Text>
+          {description != null && (
+            <Text style={looks.description}>{description}</Text>
+          )}
+        </View>
+      )}
+
+      {drawPicture()}
+
+      {kind == 'location' && (
+        <View
+          accessibilityLabel={precisionLabel}
+          role="radiogroup"
+          onKeyDown={chooseWithArrow}
+          style={looks.choices}
+        >
+          <PrecisionChoice
+            choiceRef={approximateChoice}
+            isChosen={shownPrecision == 'approximate'}
+            label={approximateLabel}
+            precision="approximate"
+            onChoose={choosePrecision}
+          />
+          <PrecisionChoice
+            choiceRef={exactChoice}
+            isChosen={shownPrecision == 'exact'}
+            label={exactLabel}
+            precision="exact"
+            onChoose={choosePrecision}
+          />
+        </View>
+      )}
+
+      {(sees.length > 0 || neverSees.length > 0) && (
+        <View style={looks.columns}>
+          <SightColumn
+            heading={seesLabel}
+            lines={sees}
+            settlesNewLines={hasChanged}
+            isSeen
+          />
+          <SightColumn
+            heading={neverSeesLabel}
+            lines={neverSees}
+            settlesNewLines={hasChanged}
+            isSeen={false}
+          />
+        </View>
+      )}
+
+      <Text accessibilityLiveRegion="polite" style={looks.spokenOnly}>
+        {announcement}
+      </Text>
+
+      <View style={looks.actions}>
+        <AnswerButton
+          disabled={isAnswered}
+          isChosen={isAnswered && given?.answer == 'decline'}
+          label={declineLabel}
+          onPress={declineForNow}
+        />
+        <AnswerButton
+          disabled={isAnswered}
+          isChosen={isAnswered && given?.answer == 'continue'}
+          label={continueLabel}
+          onPress={continueToTheSystem}
+        />
+      </View>
+    </View>
+  )
+}
+
+interface PrecisionChoiceProps {
+  choiceRef: RefObject<ComponentRef<typeof View> | null>
+  precision: LocationPrecision
+  label: string
+  isChosen: boolean
+  onChoose: (precision: LocationPrecision) => void
+}
+
+function PrecisionChoice({
+  choiceRef,
+  precision,
+  label,
+  isChosen,
+  onChoose,
+}: PrecisionChoiceProps) {
   const looks = useLooks(describeLooks)
 
-  return <View style={[looks.frame, style]} />
+  function choose() {
+    onChoose(precision)
+  }
+
+  // A radio group is one stop for the Tab key: the chosen one.
+  let tabPlace: 0 | -1 = -1
+
+  if (isChosen) {
+    tabPlace = 0
+  }
+
+  return (
+    <Pressable
+      aria-checked={isChosen}
+      onPress={choose}
+      ref={choiceRef}
+      role="radio"
+      style={[looks.choice, isChosen && looks.chosenChoice]}
+      tabIndex={tabPlace}
+    >
+      <Text style={[looks.choiceWords, isChosen && looks.chosenWords]}>
+        {label}
+      </Text>
+    </Pressable>
+  )
+}
+
+interface AnswerButtonProps {
+  label: string
+  disabled: boolean
+  isChosen: boolean
+  onPress: () => void
+}
+
+// Both answers look the same on purpose: nothing pushes toward yes.
+function AnswerButton({
+  label,
+  disabled,
+  isChosen,
+  onPress,
+}: AnswerButtonProps) {
+  const looks = useLooks(describeLooks)
+  const chosenState = { 'aria-pressed': isChosen }
+
+  return (
+    <Pressable
+      aria-disabled={disabled}
+      disabled={disabled}
+      onPress={onPress}
+      role="button"
+      style={function styleAnswer({ pressed }) {
+        return [
+          looks.answer,
+          pressed && looks.pressedAnswer,
+          disabled && looks.disabledAnswer,
+          isChosen && looks.chosenAnswer,
+        ]
+      }}
+      {...chosenState}
+    >
+      <Text style={looks.answerWords}>{label}</Text>
+    </Pressable>
+  )
 }
 
 function describeLooks(theme: Theme) {
   const looks = StyleSheet.create({
     frame: {
-      minHeight: 120,
-      borderRadius: theme.radiusExtraLarge,
+      width: '100%',
+      gap: 14,
+    },
+    heading: {
+      gap: 4,
+    },
+    title: {
+      color: theme.foreground,
+      fontSize: theme.titleSize,
+      fontWeight: '600',
+      letterSpacing: -0.3,
+    },
+    description: {
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+      lineHeight: 20,
+    },
+    choices: {
+      flexDirection: 'row',
+      padding: 3,
+      borderRadius: theme.radiusLarge,
       backgroundColor: theme.secondary,
+    },
+    choice: {
+      flex: 1,
+      minHeight: theme.controlHeightSmall,
+      alignItems: 'center',
+      justifyContent: 'center',
+      borderRadius: theme.radiusMedium,
+    },
+    chosenChoice: {
+      backgroundColor: theme.background,
+      boxShadow: '0 1px 4px rgba(0, 0, 0, 0.16)',
+    },
+    choiceWords: {
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+      fontWeight: '500',
+    },
+    chosenWords: {
+      color: theme.foreground,
+    },
+    columns: {
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      gap: 16,
+    },
+    spokenOnly: {
+      position: 'absolute',
+      width: 1,
+      height: 1,
+      overflow: 'hidden',
+      opacity: 0,
+    },
+    actions: {
+      flexDirection: 'row',
+      gap: theme.actionGap,
+    },
+    answer: {
+      flex: 1,
+      minHeight: theme.controlHeightLarge,
+      alignItems: 'center',
+      justifyContent: 'center',
+      paddingHorizontal: theme.buttonPaddingSmall,
+      borderRadius: theme.radiusLarge,
+      borderWidth: 1,
+      borderColor: theme.border,
+      backgroundColor: theme.background,
+    },
+    pressedAnswer: {
+      backgroundColor: theme.secondary,
+    },
+    disabledAnswer: {
+      opacity: theme.disabledOpacity,
+    },
+    chosenAnswer: {
+      opacity: 1,
+      borderWidth: 2,
+      borderColor: theme.foreground,
+      backgroundColor: theme.secondary,
+    },
+    answerWords: {
+      color: theme.foreground,
+      fontSize: theme.labelSize,
+      fontWeight: '600',
     },
   })
 

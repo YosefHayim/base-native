@@ -1,11 +1,182 @@
-import { SortDeck } from 'base-native/sort-deck'
+import { Button } from 'base-native/button'
+import {
+  SortDeck,
+  type SortDeckDecision,
+  type SortDeckSide,
+} from 'base-native/sort-deck'
+import { theme } from 'base-native/theme'
+import { useState } from 'react'
+import { StyleSheet, Text, View } from 'react-native'
 
+import copy from '@/copy/sort-deck.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
 
+function toCard(expense: (typeof copy.showcaseExpenses)[number]) {
+  const amount = writeEuros(expense.cents)
+
+  return {
+    id: expense.id,
+    label: `${expense.merchant}, ${amount}, ${expense.details}, ${expense.note}`,
+    content: (
+      <View style={looks.expense}>
+        <View>
+          <Text style={looks.merchant}>{expense.merchant}</Text>
+          <Text style={looks.line}>{expense.details}</Text>
+        </View>
+
+        <Text style={looks.amount}>{amount}</Text>
+        <Text style={looks.note}>{expense.note}</Text>
+      </View>
+    ),
+  }
+}
+
 export function SortDeckShowcase() {
+  const [decisions, setDecisions] = useState<SortDeckDecision[]>([])
+  const approvedTotal = writeEuros(sumCents(decisions, 'right'))
+
+  function startAgain() {
+    setDecisions([])
+  }
+
   return (
     <ShowcaseSheet>
-      <SortDeck />
+      <View style={looks.heading}>
+        <Text style={looks.title}>{copy.showcaseTitle}</Text>
+        <Text style={looks.line}>
+          {`${approvedTotal} ${copy.showcaseApproved}`}
+        </Text>
+      </View>
+
+      <SortDeck
+        empty={<Summary decisions={decisions} onRestart={startAgain} />}
+        items={copy.showcaseExpenses.map(toCard)}
+        onValueChange={setDecisions}
+        sides={copy.showcaseSides}
+        value={decisions}
+      />
     </ShowcaseSheet>
   )
 }
+
+interface SummaryProps {
+  decisions: SortDeckDecision[]
+  onRestart: () => void
+}
+
+const SUMMARY_SIDES: SortDeckSide[] = ['right', 'up', 'left']
+
+function Summary({ decisions, onRestart }: SummaryProps) {
+  return (
+    <View style={looks.summary}>
+      <Text style={looks.merchant}>{copy.showcaseDone}</Text>
+
+      <View style={looks.rows}>
+        {SUMMARY_SIDES.map(function drawRow(side) {
+          const sideDecisions = decisions.filter(function isOnSide(decision) {
+            return decision.side == side
+          })
+          const total = writeEuros(sumCents(decisions, side))
+
+          return (
+            <View key={side} style={looks.row}>
+              <Text style={looks.rowWord}>
+                {`${copy.showcaseResults[side]} ${sideDecisions.length}`}
+              </Text>
+              <Text style={looks.rowSum}>{total}</Text>
+            </View>
+          )
+        })}
+      </View>
+
+      <Button
+        entrance="none"
+        label={copy.showcaseRestart}
+        onPress={onRestart}
+        variant="outline"
+      />
+    </View>
+  )
+}
+
+function sumCents(decisions: SortDeckDecision[], side: SortDeckSide) {
+  let total = 0
+
+  for (const expense of copy.showcaseExpenses) {
+    const isOnSide = decisions.some(function matches(decision) {
+      return decision.id == expense.id && decision.side == side
+    })
+
+    if (isOnSide) {
+      total += expense.cents
+    }
+  }
+
+  return total
+}
+
+function writeEuros(cents: number) {
+  return `€${(cents / 100).toFixed(2)}`
+}
+
+const looks = StyleSheet.create({
+  heading: {
+    gap: 2,
+  },
+  title: {
+    color: theme.foreground,
+    fontSize: 18,
+    fontWeight: '600',
+    letterSpacing: -0.4,
+  },
+  line: {
+    color: theme.mutedForeground,
+    fontSize: 13,
+    fontVariant: ['tabular-nums'],
+  },
+  expense: {
+    flex: 1,
+    justifyContent: 'space-between',
+  },
+  merchant: {
+    color: theme.foreground,
+    fontSize: 18,
+    fontWeight: '600',
+    letterSpacing: -0.3,
+  },
+  amount: {
+    color: theme.foreground,
+    fontSize: 40,
+    fontWeight: '600',
+    letterSpacing: -1.2,
+    fontVariant: ['tabular-nums'],
+  },
+  note: {
+    paddingTop: 12,
+    borderTopWidth: 1,
+    borderTopColor: theme.border,
+    color: theme.mutedForeground,
+    fontSize: 14,
+  },
+  summary: {
+    alignSelf: 'stretch',
+    gap: 12,
+  },
+  rows: {
+    gap: 6,
+  },
+  row: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+  },
+  rowWord: {
+    color: theme.mutedForeground,
+    fontSize: 14,
+  },
+  rowSum: {
+    color: theme.foreground,
+    fontSize: 14,
+    fontWeight: '600',
+    fontVariant: ['tabular-nums'],
+  },
+})

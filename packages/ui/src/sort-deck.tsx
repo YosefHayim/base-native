@@ -1,24 +1,448 @@
-import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
+import { type ReactNode, useState } from 'react'
+import {
+  I18nManager,
+  type KeyDownEvent,
+  type LayoutChangeEvent,
+  Platform,
+  Pressable,
+  type StyleProp,
+  StyleSheet,
+  Text,
+  View,
+  type ViewStyle,
+} from 'react-native'
 
+import type { Direction } from './direction'
+import { SortDeckCard } from './sort-deck-card'
+import {
+  findLastUndoable,
+  listWaitingItems,
+  type SortDeckDecision,
+  type SortDeckSide,
+  type SortDeckSides,
+} from './sort-deck-rules'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 
+export type { SortDeckDecision, SortDeckSide, SortDeckSides }
+
+export interface SortDeckItem {
+  id: string
+  // Everything the card shows, in words, for a screen reader.
+  label: string
+  content: ReactNode
+}
+
 interface SortDeckProps {
+  items: SortDeckItem[]
+  sides: SortDeckSides
+  value?: SortDeckDecision[]
+  defaultValue?: SortDeckDecision[]
+  onValueChange?: (decisions: SortDeckDecision[]) => void
+  onDecide?: (id: string, side: SortDeckSide) => void
+  onUndo?: (id: string, side: SortDeckSide) => void
+  empty?: ReactNode
+  cardHeight?: number
+  label?: string
+  undoLabel?: string
+  countLabel?: (count: number) => string
+  disabled?: boolean
   style?: StyleProp<ViewStyle>
 }
 
-export function SortDeck({ style }: SortDeckProps) {
+export function SortDeck({
+  items,
+  sides,
+  value,
+  defaultValue = [],
+  onValueChange,
+  onDecide,
+  onUndo,
+  empty,
+  cardHeight = 220,
+  label = 'Cards to sort',
+  undoLabel = 'Undo',
+  countLabel = writeCount,
+  disabled = false,
+  style,
+}: SortDeckProps) {
   const looks = useLooks(describeLooks)
 
-  return <View style={[looks.frame, style]} />
+  const [storedDecisions, setStoredDecisions] = useState(defaultValue)
+  const [flights, setFlights] = useState<SortDeckDecision[]>([])
+  const [returning, setReturning] = useState<SortDeckDecision>()
+  const [width, setWidth] = useState(0)
+
+  const decisions = value ?? storedDecisions
+  const waitingItems = listWaitingItems(items, decisions)
+  const topItem = waitingItems[0]
+  const lastDecision = findLastUndoable(items, decisions)
+  const canUndo = lastDecision != null && disabled == false
+  const canDecide = topItem != null && disabled == false
+  const count = countLabel(waitingItems.length)
+
+  function changeDecisions(nextDecisions: SortDeckDecision[]) {
+    setStoredDecisions(nextDecisions)
+    onValueChange?.(nextDecisions)
+  }
+
+  function decide(side: SortDeckSide) {
+    if (canDecide == false || sides[side] == null) {
+      return
+    }
+
+    const decision = { id: topItem.id, side }
+
+    setReturning(undefined)
+    setFlights([
+      ...flights.filter(function isAnother(flight) {
+        return flight.id != decision.id
+      }),
+      decision,
+    ])
+    changeDecisions([...decisions, decision])
+    onDecide?.(topItem.id, side)
+  }
+
+  function undo() {
+    if (canUndo == false) {
+      return
+    }
+
+    const keptDecisions = decisions.filter(function isAnother(decision) {
+      return decision.id != lastDecision.id
+    })
+
+    setReturning(lastDecision)
+    changeDecisions(keptDecisions)
+    onUndo?.(lastDecision.id, lastDecision.side)
+  }
+
+  function endFlight(id: string) {
+    setFlights(function dropLanded(current) {
+      return current.filter(function isAnother(flight) {
+        return flight.id != id
+      })
+    })
+  }
+
+  function handleKeyDown(event: KeyDownEvent) {
+    const { key, repeat } = event.nativeEvent
+    const isUndoKey = key == 'Backspace'
+    const side = readKeySide(key)
+
+    if (isUndoKey == false && side == null) {
+      return
+    }
+
+    // The arrows would also scroll the page.
+    event.preventDefault()
+
+    if (repeat == true) {
+      return
+    }
+
+    if (side == null) {
+      undo()
+      return
+    }
+
+    decide(side)
+  }
+
+  function rememberWidth(event: LayoutChangeEvent) {
+    setWidth(event.nativeEvent.layout.width)
+  }
+
+  const leaving = flights.filter(function isStillDecided(flight) {
+    return decisions.some(function isSame(decision) {
+      return decision.id == flight.id
+    })
+  })
+
+  const shownItems = items.filter(function isDrawn(card) {
+    const isNearTop = waitingItems.slice(0, DRAWN_CARDS).includes(card)
+    const isLeaving = leaving.some(function hasSameId(flight) {
+      return flight.id == card.id
+    })
+
+    return isNearTop || isLeaving
+  })
+
+  let stageLabel = `${label}, ${count}`
+
+  if (topItem != null) {
+    stageLabel = `${label}. ${topItem.label}`
+  }
+
+  const stageSize = { height: cardHeight }
+
+  // A finished deck offers no throws, only Undo.
+  let shownSides = SIDE_ORDER
+
+  if (topItem == null) {
+    shownSides = []
+  }
+
+  return (
+    <View onKeyDown={handleKeyDown} style={[looks.outside, style]}>
+      <View
+        accessibilityActions={listActions(sides, undoLabel)}
+        accessibilityLabel={stageLabel}
+        accessible={true}
+        aria-live="polite"
+        onAccessibilityAction={function runAction(event) {
+          const { actionName } = event.nativeEvent
+
+          if (actionName == 'undo') {
+            undo()
+            return
+          }
+
+          const side = SIDE_ORDER.find(function isNamed(candidate) {
+            return candidate == actionName
+          })
+
+          if (side != null) {
+            decide(side)
+          }
+        }}
+        onLayout={rememberWidth}
+        role="group"
+        style={[looks.stage, stageSize]}
+        tabIndex={0}
+      >
+        {topItem == null && <View style={looks.empty}>{empty}</View>}
+
+        {width > 0 &&
+          shownItems.map(function drawCard(card) {
+            const flight = leaving.find(function hasSameId(candidate) {
+              return candidate.id == card.id
+            })
+
+            let arrivingSide: SortDeckSide | undefined
+
+            if (returning?.id == card.id) {
+              arrivingSide = returning.side
+            }
+
+            return (
+              <SortDeckCard
+                arrivingSide={arrivingSide}
+                content={card.content}
+                depth={Math.max(waitingItems.indexOf(card), 0)}
+                disabled={disabled}
+                height={cardHeight}
+                key={card.id}
+                leavingSide={flight?.side}
+                onGone={function land() {
+                  endFlight(card.id)
+                }}
+                onThrow={function throwCard(side) {
+                  // A card buried under a new one mid-drag decides nothing.
+                  if (card.id == topItem?.id) {
+                    decide(side)
+                  }
+                }}
+                seenAs={`${card.id} ${card.label} ${Object.values(sides).join()}`}
+                sides={sides}
+                width={width}
+              />
+            )
+          })}
+      </View>
+
+      <View style={looks.status}>
+        <Text style={looks.count}>{count}</Text>
+
+        <Pressable
+          accessibilityRole="button"
+          aria-disabled={canUndo == false}
+          disabled={canUndo == false}
+          onPress={undo}
+          style={[looks.undo, canUndo == false && looks.faded]}
+        >
+          <Text style={looks.undoText}>{`↺ ${undoLabel}`}</Text>
+        </Pressable>
+      </View>
+
+      {/* A throw to the right stays on the right in every language. */}
+      <View
+        dir={BUTTONS_DIRECTION}
+        style={[looks.buttons, isFlippedByPhone() && looks.unflipped]}
+      >
+        {shownSides.map(function drawButton(side) {
+          const word = sides[side]
+
+          if (word == null) {
+            return null
+          }
+
+          const isMain = side == 'right'
+
+          return (
+            <Pressable
+              accessibilityLabel={word}
+              accessibilityRole="button"
+              aria-disabled={canDecide == false}
+              disabled={canDecide == false}
+              key={side}
+              onPress={function throwCard() {
+                decide(side)
+              }}
+              style={function pickStyle({ pressed }) {
+                return [
+                  looks.button,
+                  isMain && looks.mainButton,
+                  pressed && looks.pressed,
+                  canDecide == false && looks.faded,
+                ]
+              }}
+            >
+              <Text
+                numberOfLines={1}
+                style={[looks.buttonText, isMain && looks.mainText]}
+              >
+                {writeButtonText(side, word)}
+              </Text>
+            </Pressable>
+          )
+        })}
+      </View>
+    </View>
+  )
 }
+
+// A phone in a right-to-left language turns every row around by itself.
+function isFlippedByPhone() {
+  return Platform.OS != 'web' && I18nManager.getConstants().isRTL
+}
+
+function writeCount(count: number) {
+  return `${count} left`
+}
+
+function writeButtonText(side: SortDeckSide, word: string) {
+  switch (side) {
+    case 'left':
+      return `← ${word}`
+
+    case 'up':
+      return `↑ ${word}`
+
+    case 'right':
+      return `${word} →`
+  }
+}
+
+function readKeySide(key: string): SortDeckSide | undefined {
+  switch (key) {
+    case 'ArrowLeft':
+      return 'left'
+
+    case 'ArrowUp':
+      return 'up'
+
+    case 'ArrowRight':
+      return 'right'
+
+    default:
+      return undefined
+  }
+}
+
+function listActions(sides: SortDeckSides, undoLabel: string) {
+  const offeredSides = SIDE_ORDER.filter(function hasWord(side) {
+    return sides[side] != null
+  })
+
+  const sideActions = offeredSides.map(function toAction(side) {
+    return { name: side, label: sides[side] }
+  })
+
+  return [...sideActions, { name: 'undo', label: undoLabel }]
+}
+
+const BUTTONS_DIRECTION: Direction = 'ltr'
+const SIDE_ORDER: SortDeckSide[] = ['left', 'up', 'right']
+const DRAWN_CARDS = 3
+// Room under the top card for the edges of the two below it.
+const EDGES_HEIGHT = 18
 
 function describeLooks(theme: Theme) {
   const looks = StyleSheet.create({
-    frame: {
-      minHeight: 120,
+    outside: {
+      width: '100%',
+      gap: 10,
+    },
+    stage: {
+      marginBottom: EDGES_HEIGHT,
+      borderRadius: theme.radiusExtraLarge,
+    },
+    empty: {
+      flex: 1,
+      alignItems: 'center',
+      justifyContent: 'center',
+      padding: 20,
       borderRadius: theme.radiusExtraLarge,
       backgroundColor: theme.secondary,
+    },
+    status: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+    },
+    count: {
+      color: theme.mutedForeground,
+      fontSize: 13,
+      fontVariant: ['tabular-nums'],
+    },
+    undo: {
+      minHeight: theme.controlHeightSmall,
+      justifyContent: 'center',
+      paddingHorizontal: 8,
+    },
+    undoText: {
+      color: theme.foreground,
+      fontSize: 13,
+      fontWeight: '600',
+    },
+    buttons: {
+      flexDirection: 'row',
+      gap: theme.actionGap,
+    },
+    unflipped: {
+      flexDirection: 'row-reverse',
+    },
+    button: {
+      // Each button is as wide as its word needs, then they share the rest.
+      flexGrow: 1,
+      height: theme.controlHeightLarge,
+      alignItems: 'center',
+      justifyContent: 'center',
+      paddingHorizontal: 8,
+      borderWidth: 1,
+      borderColor: theme.border,
+      borderRadius: theme.radiusLarge,
+      backgroundColor: theme.background,
+    },
+    mainButton: {
+      borderColor: theme.primary,
+      backgroundColor: theme.primary,
+    },
+    pressed: {
+      opacity: 0.8,
+    },
+    faded: {
+      opacity: theme.disabledOpacity,
+    },
+    buttonText: {
+      color: theme.foreground,
+      fontSize: theme.labelSize,
+      fontWeight: '600',
+    },
+    mainText: {
+      color: theme.primaryForeground,
     },
   })
 

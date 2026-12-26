@@ -1,14 +1,92 @@
 {
   "title": "Tape measure",
   "description": "A tape you pull to set a height, a weight or any length.",
-  "exampleTitle": "Example",
-  "exampleNote": "As it starts.",
-  "exampleName": "Default",
-  "exampleApi": "<TapeMeasure />",
+  "showcaseTitle": "How tall are you?",
+  "showcaseNote": "Pull the tape to your height.",
+  "showcaseLabel": "Your height",
+  "centimetres": "cm",
+  "feet": "ft",
+  "exampleTitle": "What it measures",
+  "exampleNote": "Your own steps, ends, unit and words.",
+  "weightName": "Half kilos",
+  "weightApi": "step={0.5}",
+  "weightLabel": "Parcel weight",
+  "weightUnit": "kg",
+  "uprightName": "Upright",
+  "uprightApi": "layout=\"vertical\"",
+  "uprightLabel": "Plant height",
+  "offName": "Disabled",
+  "offApi": "disabled",
+  "offLabel": "Shelf width",
   "installCommand": "npx base-native add tape-measure",
   "manualImport": "import { TapeMeasure } from 'base-native/tape-measure'",
-  "codeSample": "import { TapeMeasure } from 'base-native/tape-measure'\n\nexport function TapeMeasureSample() {\n  return <TapeMeasure />\n}",
+  "codeSample": "import { TapeMeasure } from 'base-native/tape-measure'\nimport { useState } from 'react'\n\nexport function HeightField() {\n  const [height, setHeight] = useState(172)\n\n  return (\n    <TapeMeasure\n      label=\"Your height\"\n      max={230}\n      min={100}\n      onValueChange={setHeight}\n      unitLabel=\"cm\"\n      value={height}\n    />\n  )\n}",
   "api": [
+    {
+      "name": "value",
+      "kind": "number",
+      "notes": "The measure, when your app holds it."
+    },
+    {
+      "name": "defaultValue",
+      "kind": "number",
+      "notes": "The measure at the start, when the tape holds it. Default min."
+    },
+    {
+      "name": "onValueChange",
+      "kind": "(value: number) => void",
+      "notes": "Runs each time the shown step changes."
+    },
+    {
+      "name": "min",
+      "kind": "number",
+      "notes": "The lowest measure. Default 0."
+    },
+    {
+      "name": "max",
+      "kind": "number",
+      "notes": "The highest measure. Default 300."
+    },
+    {
+      "name": "step",
+      "kind": "number",
+      "notes": "The size of one printed line, counted from zero. Default 1."
+    },
+    {
+      "name": "majorEvery",
+      "kind": "number",
+      "notes": "Lines from one number to the next, and the reach of the Page keys. Default 10."
+    },
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "What a screen reader calls the tape. Default Length."
+    },
+    {
+      "name": "unitLabel",
+      "kind": "string",
+      "notes": "The unit beside the figure. Empty by default."
+    },
+    {
+      "name": "formatValue",
+      "kind": "(value: number) => string",
+      "notes": "Writes the large figure, such as feet and inches. Default the number."
+    },
+    {
+      "name": "formatTick",
+      "kind": "(value: number) => string",
+      "notes": "Writes the numbers printed on the tape. Default the number."
+    },
+    {
+      "name": "layout",
+      "kind": "horizontal | vertical",
+      "notes": "Which way the tape comes out. Default horizontal."
+    },
+    {
+      "name": "disabled",
+      "kind": "boolean",
+      "notes": "Whether the tape is locked. Off by default."
+    },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",

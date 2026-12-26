@@ -1,0 +1,198 @@
+import { useEffect, useState } from 'react'
+import { Animated, Pressable, StyleSheet, Text } from 'react-native'
+import Svg, { Path } from 'react-native-svg'
+
+import { canUseNativeDriver } from './native-driver'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks, useTheme } from './theme-provider'
+import { DISC_SIZE, type Point } from './thumb-menu-arc'
+import { useReducedMotion } from './use-reduced-motion'
+
+export interface ThumbMenuAction {
+  id: string
+  label: string
+  // An SVG path on a 24 by 24 field, drawn as a line.
+  icon?: string
+  destructive?: boolean
+}
+
+interface ActionIconProps {
+  action: ThumbMenuAction
+  color: string
+}
+
+export function ActionIcon({ action, color }: ActionIconProps) {
+  const looks = useLooks(describeLooks)
+
+  if (action.icon == null) {
+    return <Text style={[looks.letter, { color }]}>{action.label[0]}</Text>
+  }
+
+  return (
+    <Svg fill="none" height={22} viewBox="0 0 24 24" width={22}>
+      <Path
+        d={action.icon}
+        stroke={color}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth={1.5}
+      />
+    </Svg>
+  )
+}
+
+interface FanDiscProps {
+  action: ThumbMenuAction
+  from: Point
+  to: Point
+  highlighted: boolean
+  onHighlight: (id: string) => void
+  onPick: (id: string) => void
+}
+
+export function FanDisc(props: FanDiscProps) {
+  const { action, from, to, highlighted, onHighlight, onPick } = props
+  const looks = useLooks(describeLooks)
+  const theme = useTheme()
+  const isMotionReduced = useReducedMotion()
+
+  const [opened] = useState(function createOpened() {
+    return new Animated.Value(Number(isMotionReduced))
+  })
+  const [forward] = useState(function createForward() {
+    return new Animated.Value(0)
+  })
+
+  useEffect(
+    function fanOut() {
+      if (isMotionReduced) {
+        opened.setValue(1)
+        return
+      }
+
+      Animated.spring(opened, {
+        toValue: 1,
+        speed: 24,
+        bounciness: 6,
+        useNativeDriver: canUseNativeDriver(),
+      }).start()
+    },
+    [isMotionReduced, opened],
+  )
+
+  useEffect(
+    function comeForward() {
+      if (isMotionReduced) {
+        forward.setValue(Number(highlighted))
+        return
+      }
+
+      Animated.spring(forward, {
+        toValue: Number(highlighted),
+        speed: 40,
+        bounciness: 8,
+        useNativeDriver: canUseNativeDriver(),
+      }).start()
+    },
+    [highlighted, isMotionReduced, forward],
+  )
+
+  // A step off the background, so a disc stands out from the dimmed dark page.
+  let discColor = theme.secondary
+  let iconColor = theme.foreground
+
+  if (action.destructive) {
+    iconColor = theme.destructive
+  }
+
+  if (highlighted) {
+    discColor = theme.primary
+    iconColor = theme.primaryForeground
+  }
+
+  if (highlighted && action.destructive) {
+    discColor = theme.destructive
+    iconColor = theme.destructiveForeground
+  }
+
+  const movement = {
+    opacity: opened,
+    transform: [
+      {
+        translateX: opened.interpolate({
+          inputRange: [0, 1],
+          outputRange: [from.x - to.x, 0],
+        }),
+      },
+      {
+        translateY: opened.interpolate({
+          inputRange: [0, 1],
+          outputRange: [from.y - to.y, 0],
+        }),
+      },
+      {
+        scale: forward.interpolate({
+          inputRange: [0, 1],
+          outputRange: [1, 1.22],
+        }),
+      },
+    ],
+  }
+  const place = {
+    left: to.x - DISC_SIZE / 2,
+    top: to.y - DISC_SIZE / 2,
+  }
+
+  function highlight() {
+    onHighlight(action.id)
+  }
+
+  function pick() {
+    onPick(action.id)
+  }
+
+  return (
+    // Not hover: the discs fly out from under a resting pointer, and only a
+    // pointer that moves means to pick one.
+    <Animated.View
+      onPointerMove={highlight}
+      style={[looks.slot, place, movement]}
+    >
+      <Pressable
+        accessibilityLabel={action.label}
+        accessibilityRole="menuitem"
+        onFocus={highlight}
+        onPress={pick}
+        style={[looks.disc, { backgroundColor: discColor }]}
+      >
+        <ActionIcon action={action} color={iconColor} />
+      </Pressable>
+    </Animated.View>
+  )
+}
+
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    slot: {
+      position: 'absolute',
+    },
+    disc: {
+      width: DISC_SIZE,
+      height: DISC_SIZE,
+      borderRadius: DISC_SIZE / 2,
+      borderWidth: 1,
+      borderColor: theme.border,
+      alignItems: 'center',
+      justifyContent: 'center',
+      boxShadow: theme.panelShadow,
+    },
+    letter: {
+      fontSize: theme.titleSize,
+      fontWeight: '600',
+    },
+  })
+
+  return looks
+}
+
+prepareLooks(describeLooks)

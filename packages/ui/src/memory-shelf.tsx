@@ -1,24 +1,439 @@
-import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
+import { useState } from 'react'
+import {
+  type LayoutChangeEvent,
+  type StyleProp,
+  StyleSheet,
+  Text,
+  View,
+  type ViewStyle,
+} from 'react-native'
 
+import { MemoryEditor, ShelfButton } from './memory-shelf-editor'
+import {
+  countNotesPerShelf,
+  groupByTheme,
+  type Memory,
+  type RemovedMemory,
+  removeMemory,
+  restoreMemory,
+  rewordMemory,
+  splitIntoRows,
+  toggleMemoryPause,
+} from './memory-shelf-list'
+import { MemoryNote } from './memory-shelf-note'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 
+export type { Memory } from './memory-shelf-list'
+
 interface MemoryShelfProps {
+  value?: Memory[]
+  defaultValue?: Memory[]
+  onValueChange?: (memories: Memory[]) => void
+  allPaused?: boolean
+  defaultAllPaused?: boolean
+  onAllPausedChange?: (isAllPaused: boolean) => void
+  title?: string
+  pauseAllLabel?: string
+  resumeAllLabel?: string
+  wordsLabel?: string
+  saveLabel?: string
+  closeLabel?: string
+  pauseLabel?: string
+  resumeLabel?: string
+  removeLabel?: string
+  removedLabel?: string
+  undoLabel?: string
+  pausedLabel?: string
+  newLabel?: string
+  emptyLabel?: string
+  unsavedLabel?: string
+  changedLabel?: string
+  discardLabel?: string
   style?: StyleProp<ViewStyle>
 }
 
-export function MemoryShelf({ style }: MemoryShelfProps) {
-  const looks = useLooks(describeLooks)
+interface Draft {
+  words: string
+  textWhenTyped: string
+}
 
-  return <View style={[looks.frame, style]} />
+const NO_MEMORIES: Memory[] = []
+const TURN_STEP_MILLISECONDS = 45
+
+export function MemoryShelf({
+  value,
+  defaultValue = NO_MEMORIES,
+  onValueChange,
+  allPaused,
+  defaultAllPaused = false,
+  onAllPausedChange,
+  title,
+  pauseAllLabel = 'Pause all',
+  resumeAllLabel = 'Use again',
+  wordsLabel = 'What is remembered',
+  saveLabel = 'Save',
+  closeLabel = 'Close',
+  pauseLabel = 'Pause',
+  resumeLabel = 'Use again',
+  removeLabel = 'Throw away',
+  removedLabel = 'Thrown away',
+  undoLabel = 'Undo',
+  pausedLabel = 'Paused',
+  newLabel = 'New',
+  emptyLabel = 'Nothing is remembered yet.',
+  unsavedLabel = 'Not saved',
+  changedLabel = 'Changed to',
+  discardLabel = 'Discard',
+  style,
+}: MemoryShelfProps) {
+  const looks = useLooks(describeLooks)
+  const [ownMemories, setOwnMemories] = useState(defaultValue)
+  const [isOwnAllPaused, setIsOwnAllPaused] = useState(defaultAllPaused)
+  const [openId, setOpenId] = useState<string | null>(null)
+  const [returnId, setReturnId] = useState<string | null>(null)
+  const [removed, setRemoved] = useState<RemovedMemory | null>(null)
+  const [drafts, setDrafts] = useState(new Map<string, Draft>())
+  const [notesPerShelf, setNotesPerShelf] = useState(2)
+  const memories = value ?? ownMemories
+  const isAllPaused = allPaused ?? isOwnAllPaused
+  const [firstIds] = useState(function rememberFirstIds() {
+    return new Set(
+      memories.map(function readId(memory) {
+        return memory.id
+      }),
+    )
+  })
+
+  function changeMemories(changed: Memory[]) {
+    setOwnMemories(changed)
+
+    if (onValueChange != null) {
+      onValueChange(changed)
+    }
+  }
+
+  function toggleAllPaused() {
+    const isNowPaused = isAllPaused == false
+
+    setIsOwnAllPaused(isNowPaused)
+
+    if (onAllPausedChange != null) {
+      onAllPausedChange(isNowPaused)
+    }
+  }
+
+  function closeNote() {
+    setReturnId(openId)
+    setOpenId(null)
+  }
+
+  function pressNote(id: string) {
+    setReturnId(null)
+
+    if (id == openId) {
+      setOpenId(null)
+      return
+    }
+
+    setOpenId(id)
+  }
+
+  function keepDraft(memory: Memory, words: string) {
+    const changedDrafts = new Map(drafts)
+    const earlierDraft = drafts.get(memory.id)
+    let textWhenTyped = memory.text
+
+    if (earlierDraft != null) {
+      textWhenTyped = earlierDraft.textWhenTyped
+    }
+
+    if (words == textWhenTyped) {
+      changedDrafts.delete(memory.id)
+    } else {
+      changedDrafts.set(memory.id, { words, textWhenTyped })
+    }
+
+    setDrafts(changedDrafts)
+  }
+
+  function dropDraft(id: string) {
+    const changedDrafts = new Map(drafts)
+
+    changedDrafts.delete(id)
+    setDrafts(changedDrafts)
+  }
+
+  function saveWords(reworded: Memory) {
+    dropDraft(reworded.id)
+    changeMemories(rewordMemory(memories, reworded))
+    closeNote()
+  }
+
+  function togglePause(id: string) {
+    changeMemories(toggleMemoryPause(memories, id))
+    closeNote()
+  }
+
+  function throwAway(id: string) {
+    for (const [place, memory] of memories.entries()) {
+      if (memory.id == id) {
+        setRemoved({ memory, place })
+      }
+    }
+
+    setOpenId(null)
+    changeMemories(removeMemory(memories, id))
+  }
+
+  function undoRemoval() {
+    if (removed == null) {
+      return
+    }
+
+    changeMemories(restoreMemory(memories, removed))
+    setReturnId(removed.memory.id)
+    setRemoved(null)
+  }
+
+  function measureShelf(event: LayoutChangeEvent) {
+    const { width } = event.nativeEvent.layout
+
+    setNotesPerShelf(countNotesPerShelf(width))
+  }
+
+  const editorWords = {
+    wordsLabel,
+    saveLabel,
+    closeLabel,
+    pauseLabel,
+    resumeLabel,
+    removeLabel,
+    pausedLabel,
+    changedLabel,
+  }
+
+  // Typed words whose note the app has taken away stay readable.
+  const orphanDrafts = Array.from(drafts).filter(function hasNoNote([id]) {
+    const isOnShelf = memories.some(function isSame(memory) {
+      return memory.id == id
+    })
+
+    return isOnShelf == false && removed?.memory.id != id
+  })
+
+  let allPausedWord = pauseAllLabel
+
+  if (isAllPaused) {
+    allPausedWord = resumeAllLabel
+  }
+
+  return (
+    <View onLayout={measureShelf} style={[looks.frame, style]}>
+      <View style={looks.heading}>
+        <Text role="heading" style={looks.title}>
+          {title}
+        </Text>
+
+        {memories.length > 0 && (
+          <ShelfButton label={allPausedWord} onPress={toggleAllPaused} />
+        )}
+      </View>
+
+      {memories.length == 0 && <Text style={looks.empty}>{emptyLabel}</Text>}
+
+      {groupByTheme(memories).map(function showTheme(shelf) {
+        const rows = splitIntoRows(shelf.memories, notesPerShelf)
+
+        return (
+          <View
+            aria-label={shelf.theme}
+            key={shelf.theme}
+            role="list"
+            style={looks.theme}
+          >
+            <Text style={looks.themeName}>{shelf.theme}</Text>
+
+            {rows.map(function showRow(row, rowPlace) {
+              const openMemory = row.find(function isOpenOne(memory) {
+                return memory.id == openId
+              })
+              let openDraft = ''
+              let changedText: string | null = null
+
+              if (openMemory != null) {
+                const draft = drafts.get(openMemory.id)
+                openDraft = draft?.words ?? openMemory.text
+
+                if (draft != null && draft.textWhenTyped != openMemory.text) {
+                  changedText = openMemory.text
+                }
+              }
+
+              const emptySpots = Array.from(
+                { length: notesPerShelf - row.length },
+                function nameSpot(_, spot) {
+                  return `spot-${spot}`
+                },
+              )
+
+              return (
+                <View key={row[0]?.id} style={looks.row}>
+                  <View style={looks.notes}>
+                    {row.map(function showNote(memory, place) {
+                      const order = rowPlace * notesPerShelf + place
+
+                      return (
+                        <MemoryNote
+                          isArriving={firstIds.has(memory.id) == false}
+                          isOpen={memory.id == openId}
+                          isTurned={isAllPaused || memory.state == 'paused'}
+                          key={memory.id}
+                          memory={memory}
+                          isUnsaved={drafts.has(memory.id)}
+                          newLabel={newLabel}
+                          unsavedLabel={unsavedLabel}
+                          onPress={pressNote}
+                          pausedLabel={pausedLabel}
+                          shouldFocus={memory.id == returnId}
+                          turnDelay={order * TURN_STEP_MILLISECONDS}
+                        />
+                      )
+                    })}
+                    {emptySpots.map(function showSpot(spot) {
+                      return <View key={spot} style={looks.spot} />
+                    })}
+                  </View>
+
+                  <View style={looks.board} />
+                  <View style={looks.boardEdge} />
+
+                  {openMemory != null && (
+                    <MemoryEditor
+                      changedText={changedText}
+                      draft={openDraft}
+                      key={openMemory.id}
+                      memory={openMemory}
+                      onClose={closeNote}
+                      onDraftChange={function keepTypedWords(words) {
+                        keepDraft(openMemory, words)
+                      }}
+                      onPauseToggle={togglePause}
+                      onRemove={throwAway}
+                      onSave={saveWords}
+                      words={editorWords}
+                    />
+                  )}
+                </View>
+              )
+            })}
+          </View>
+        )
+      })}
+
+      {orphanDrafts.map(function showOrphan([id, draft]) {
+        return (
+          <View key={id} style={looks.removed}>
+            <Text style={looks.removedWords}>
+              {`${unsavedLabel}: ${draft.words}`}
+            </Text>
+            <ShelfButton
+              label={discardLabel}
+              onPress={function discardDraft() {
+                dropDraft(id)
+              }}
+            />
+          </View>
+        )
+      })}
+
+      <View accessibilityLiveRegion="polite">
+        {removed != null && (
+          <View style={looks.removed}>
+            <Text numberOfLines={1} style={looks.removedWords}>
+              {`${removedLabel}: ${removed.memory.text}`}
+            </Text>
+            <ShelfButton label={undoLabel} onPress={undoRemoval} shouldFocus />
+          </View>
+        )}
+      </View>
+    </View>
+  )
 }
 
 function describeLooks(theme: Theme) {
   const looks = StyleSheet.create({
     frame: {
-      minHeight: 120,
-      borderRadius: theme.radiusExtraLarge,
+      alignSelf: 'stretch',
+      gap: 18,
+    },
+    heading: {
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      gap: 8,
+    },
+    title: {
+      flexShrink: 1,
+      color: theme.foreground,
+      fontSize: theme.bodySize,
+      fontWeight: '600',
+      letterSpacing: -0.4,
+    },
+    empty: {
+      paddingVertical: 32,
+      color: theme.mutedForeground,
+      fontSize: 14,
+      textAlign: 'center',
+      borderBottomWidth: 5,
+      borderBottomColor: theme.border,
+    },
+    theme: {
+      gap: 10,
+    },
+    themeName: {
+      color: theme.mutedForeground,
+      fontSize: 13,
+      fontWeight: '500',
+    },
+    row: {
+      marginBottom: 4,
+    },
+    notes: {
+      flexDirection: 'row',
+      alignItems: 'stretch',
+      gap: 8,
+      paddingHorizontal: 12,
+    },
+    spot: {
+      flex: 1,
+    },
+    // The top of the board, lit, and below it the edge that casts the shadow.
+    board: {
+      height: 4,
+      borderTopStartRadius: 2,
+      borderTopEndRadius: 2,
       backgroundColor: theme.secondary,
+    },
+    boardEdge: {
+      height: 5,
+      borderBottomStartRadius: 2,
+      borderBottomEndRadius: 2,
+      backgroundColor: theme.input,
+      boxShadow:
+        '0 6px 10px rgba(0, 0, 0, 0.12), 0 2px 3px rgba(0, 0, 0, 0.08)',
+    },
+    removed: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      gap: 12,
+    },
+    removedWords: {
+      flexShrink: 1,
+      color: theme.mutedForeground,
+      fontSize: 13,
     },
   })
 

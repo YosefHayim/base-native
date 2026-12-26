@@ -1,14 +1,130 @@
 {
   "title": "Offline outbox",
   "description": "What you did without internet waits on a line and leaves once you are back.",
-  "exampleTitle": "Example",
-  "exampleNote": "As it starts.",
-  "exampleName": "Default",
-  "exampleApi": "<OfflineOutbox />",
+  "showcaseTitle": "Alder Court",
+  "showcasePlace": "Cellar visit, 12 March 2027",
+  "showcaseConnection": "Connection",
+  "showcaseRestart": "Start the visit again",
+  "showcaseVisits": [
+    {
+      "id": "boiler",
+      "title": "Boiler pressure",
+      "description": "1.4 bar, within range"
+    },
+    {
+      "id": "photo",
+      "title": "Photo of the gas meter",
+      "description": "2.8 MB"
+    },
+    {
+      "id": "leak",
+      "title": "Damp on the north wall",
+      "description": "Marked for a follow-up"
+    },
+    {
+      "id": "signature",
+      "title": "Caretaker's signature",
+      "description": "Rui Matos, 10:42"
+    }
+  ],
+  "layoutTitle": "Layout",
+  "layoutNote": "layout is list or bar.",
+  "listName": "List",
+  "listApi": "layout=\"list\"",
+  "barName": "Bar",
+  "barApi": "layout=\"bar\"",
+  "statesTitle": "What happened",
+  "statesNote": "Your app says what each change is doing.",
+  "failedName": "One did not go",
+  "failedApi": "state: 'failed'",
+  "sentName": "All sent, folded",
+  "sentApi": "state: 'sent'",
+  "sampleTitle": "Order 2041",
+  "sampleSecond": "Delivery note",
   "installCommand": "npx base-native add offline-outbox",
   "manualImport": "import { OfflineOutbox } from 'base-native/offline-outbox'",
-  "codeSample": "import { OfflineOutbox } from 'base-native/offline-outbox'\n\nexport function OfflineOutboxSample() {\n  return <OfflineOutbox />\n}",
+  "codeSample": "import { OfflineOutbox } from 'base-native/offline-outbox'\n\nexport function Outbox() {\n  return (\n    <OfflineOutbox\n      items={[{ id: 'note', title: 'Delivery note', state: 'waiting' }]}\n      online={false}\n    />\n  )\n}",
   "api": [
+    {
+      "name": "items",
+      "kind": "OutboxItem[]",
+      "notes": "What the person did: id, title, description and state (waiting, sending, sent or failed). Required."
+    },
+    {
+      "name": "online",
+      "kind": "boolean",
+      "notes": "Whether there is a connection. The line closes when it is on. Required."
+    },
+    {
+      "name": "layout",
+      "kind": "list | bar",
+      "notes": "Every change, or one small row for the top of a screen. Default list."
+    },
+    {
+      "name": "onRetry",
+      "kind": "(id: string) => void",
+      "notes": "Runs once for a failed change. Without it there is no retry button."
+    },
+    {
+      "name": "onRemove",
+      "kind": "(id: string) => void",
+      "notes": "Drops a waiting or failed change in the list. Without it there is no remove button."
+    },
+    {
+      "name": "offlineLabel",
+      "kind": "string",
+      "notes": "The headline without a connection. Default Offline."
+    },
+    {
+      "name": "sendingLabel",
+      "kind": "string",
+      "notes": "The headline and row word while sending. Default Sending."
+    },
+    {
+      "name": "waitingLabel",
+      "kind": "string",
+      "notes": "Row word of a waiting change. Default Waiting."
+    },
+    {
+      "name": "sentLabel",
+      "kind": "string",
+      "notes": "Row word of a sent change. Default Sent."
+    },
+    {
+      "name": "failedLabel",
+      "kind": "string",
+      "notes": "Row word of a failed change. Default Not sent."
+    },
+    {
+      "name": "retryLabel",
+      "kind": "string",
+      "notes": "The retry button. Default Try again."
+    },
+    {
+      "name": "removeLabel",
+      "kind": "string",
+      "notes": "The remove button. Default Remove."
+    },
+    {
+      "name": "emptyLabel",
+      "kind": "string",
+      "notes": "Said when there is nothing. Default Nothing to send."
+    },
+    {
+      "name": "waitingCountLabel",
+      "kind": "(count: number) => string",
+      "notes": "How many still wait. Default 3 waiting."
+    },
+    {
+      "name": "failedCountLabel",
+      "kind": "(count: number) => string",
+      "notes": "How many did not go. Default 1 not sent."
+    },
+    {
+      "name": "allSentLabel",
+      "kind": "(count: number) => string",
+      "notes": "Said when all went. Default All 4 sent."
+    },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",

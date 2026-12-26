@@ -1,14 +1,166 @@
 {
   "title": "Sort deck",
   "description": "A deck you decide card by card, with a throw to the left, right or up.",
-  "exampleTitle": "Example",
-  "exampleNote": "As it starts.",
-  "exampleName": "Default",
-  "exampleApi": "<SortDeck />",
+  "showcaseTitle": "Lisbon offsite, expenses",
+  "showcaseApproved": "approved",
+  "showcaseSides": { "left": "Reject", "up": "Ask", "right": "Approve" },
+  "showcaseExpenses": [
+    {
+      "id": "flight",
+      "merchant": "TAP Air Portugal",
+      "cents": 21840,
+      "details": "Noa Levi · 8 March 2027",
+      "note": "Return flight, economy"
+    },
+    {
+      "id": "hotel",
+      "merchant": "Hotel do Chiado",
+      "cents": 46200,
+      "details": "Daniel Reis · 11 March 2027",
+      "note": "3 nights, breakfast included"
+    },
+    {
+      "id": "dinner",
+      "merchant": "Taberna da Rua",
+      "cents": 18650,
+      "details": "Maya Cohen · 9 March 2027",
+      "note": "Team dinner for 6"
+    },
+    {
+      "id": "taxi",
+      "merchant": "Airport taxi",
+      "cents": 2375,
+      "details": "Noa Levi · 8 March 2027",
+      "note": "Airport to the hotel"
+    },
+    {
+      "id": "minibar",
+      "merchant": "Minibar",
+      "cents": 3400,
+      "details": "Daniel Reis · 10 March 2027",
+      "note": "Room 214, no receipt"
+    },
+    {
+      "id": "tram",
+      "merchant": "Carris day passes",
+      "cents": 4260,
+      "details": "Maya Cohen · 10 March 2027",
+      "note": "6 day tickets"
+    }
+  ],
+  "showcaseDone": "All 6 decided",
+  "showcaseResults": {
+    "right": "Approved",
+    "up": "Asked about",
+    "left": "Rejected"
+  },
+  "showcaseRestart": "Start again",
+  "previewTitle": "Two answers or three",
+  "previewNote": "sides takes left and right, and up if you need a third.",
+  "twoName": "Two sides",
+  "twoApi": "sides={{ left, right }}",
+  "twoSides": { "left": "Skip", "right": "Save" },
+  "threeName": "Three sides",
+  "threeApi": "sides={{ left, up, right }}",
+  "threeSides": { "left": "Archive", "up": "Today", "right": "Later" },
+  "emptyName": "Finished",
+  "emptyApi": "empty",
+  "emptyWords": "Inbox is clear",
+  "recipes": [
+    {
+      "id": "shakshuka",
+      "name": "Green shakshuka",
+      "line": "25 minutes, one pan"
+    },
+    {
+      "id": "soup",
+      "name": "Lemon lentil soup",
+      "line": "40 minutes, serves 4"
+    },
+    { "id": "salad", "name": "Fennel and orange salad", "line": "10 minutes" }
+  ],
+  "tasks": [
+    {
+      "id": "lease",
+      "name": "Sign the studio lease",
+      "line": "From Ana, due 3 May 2027"
+    },
+    {
+      "id": "invoice",
+      "name": "Send April invoice",
+      "line": "To Meridian, 1,240.00"
+    },
+    { "id": "dentist", "name": "Move the dentist", "line": "Booked for 14:30" }
+  ],
   "installCommand": "npx base-native add sort-deck",
   "manualImport": "import { SortDeck } from 'base-native/sort-deck'",
-  "codeSample": "import { SortDeck } from 'base-native/sort-deck'\n\nexport function SortDeckSample() {\n  return <SortDeck />\n}",
+  "codeSample": "import { SortDeck } from 'base-native/sort-deck'\nimport { Text } from 'react-native'\n\nconst recipes = [\n  { id: 'soup', label: 'Lemon lentil soup', content: <Text>Lemon lentil soup</Text> },\n  { id: 'salad', label: 'Fennel salad', content: <Text>Fennel salad</Text> },\n]\n\nexport function RecipeDeck() {\n  return <SortDeck items={recipes} sides={{ left: 'Skip', right: 'Save' }} />\n}",
   "api": [
+    {
+      "name": "items",
+      "kind": "SortDeckItem[]",
+      "notes": "The cards, each with an id, a label for screen readers and content to show. Content is not pressable. Required."
+    },
+    {
+      "name": "sides",
+      "kind": "SortDeckSides",
+      "notes": "The word for left, right and, if wanted, up. Required."
+    },
+    {
+      "name": "value",
+      "kind": "SortDeckDecision[]",
+      "notes": "What has been decided, when your app holds it."
+    },
+    {
+      "name": "defaultValue",
+      "kind": "SortDeckDecision[]",
+      "notes": "What is decided at the start. Default none."
+    },
+    {
+      "name": "onValueChange",
+      "kind": "(decisions: SortDeckDecision[]) => void",
+      "notes": "Runs after a decision or an undo."
+    },
+    {
+      "name": "onDecide",
+      "kind": "(id: string, side: SortDeckSide) => void",
+      "notes": "Runs once for each decided card."
+    },
+    {
+      "name": "onUndo",
+      "kind": "(id: string, side: SortDeckSide) => void",
+      "notes": "Runs when a card comes back."
+    },
+    {
+      "name": "empty",
+      "kind": "ReactNode",
+      "notes": "Shown when no card is left."
+    },
+    {
+      "name": "cardHeight",
+      "kind": "number",
+      "notes": "Height of a card. Default 220."
+    },
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "What a screen reader calls the deck. Default Cards to sort."
+    },
+    {
+      "name": "undoLabel",
+      "kind": "string",
+      "notes": "The word on the undo button. Default Undo."
+    },
+    {
+      "name": "countLabel",
+      "kind": "(count: number) => string",
+      "notes": "Words for the cards left. Default the number and left."
+    },
+    {
+      "name": "disabled",
+      "kind": "boolean",
+      "notes": "Stops every decision and undo. Off by default."
+    },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",

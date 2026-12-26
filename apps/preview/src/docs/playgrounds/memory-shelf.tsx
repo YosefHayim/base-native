@@ -2,7 +2,12 @@ import { MemoryShelf } from 'base-native/memory-shelf'
 
 import copy from '@/copy/memory-shelf.json'
 
-import { createPlayground } from '../playground-section/playground'
+import {
+  changesSetting,
+  createPlayground,
+} from '../playground-section/playground'
+
+const shelfWidth = { maxWidth: 420 }
 
 export const memoryShelfPlayground = createPlayground({
   control: MemoryShelf,
@@ -10,5 +15,16 @@ export const memoryShelfPlayground = createPlayground({
   importsByPath: {
     'base-native/memory-shelf': { MemoryShelf },
   },
-  start: <MemoryShelf />,
+  dataTypes: { value: 'Memory[]' },
+  start: (
+    <MemoryShelf
+      allPaused={false}
+      style={shelfWidth}
+      title={copy.showcaseTitle}
+      value={copy.playgroundMemories}
+      onAllPausedChange={changesSetting('allPaused')}
+      onValueChange={changesSetting('value')}
+    />
+  ),
+  leavesOut: ['defaultValue', 'defaultAllPaused'],
 })
