@@ -1,0 +1,107 @@
+import { theme } from 'base-native/theme'
+import type { ReactNode } from 'react'
+import { StyleSheet, Text, View } from 'react-native'
+
+import { docsColors } from '@/docs/docs-colors'
+import { WindowBox, WindowText } from '@/docs/window-box'
+import type { WindowLook } from '@/docs/window-look'
+
+import { mediumWindow, narrowWindow } from './window-widths'
+
+interface FrontSectionProps {
+  name: string
+  title: string
+  titleEnd: string
+  children: ReactNode
+  // A sentence under the title.
+  line?: string
+  lineLooks?: readonly WindowLook[]
+}
+
+export function FrontSection({
+  name,
+  title,
+  titleEnd,
+  children,
+  line,
+  lineLooks = [],
+}: FrontSectionProps) {
+  return (
+    <WindowBox
+      id={`front-${name}`}
+      style={looks.section}
+      windowLooks={sectionLooks}
+    >
+      <View style={looks.words}>
+        <WindowText
+          aria-level={2}
+          id={`front-${name}-title`}
+          role="heading"
+          style={looks.title}
+          windowLooks={titleLooks}
+        >
+          <Text>{`${title}\n`}</Text>
+          <Text style={looks.titleEnd}>{titleEnd}</Text>
+        </WindowText>
+
+        {line != null && (
+          <WindowText
+            id={`front-${name}-line`}
+            style={looks.line}
+            windowLooks={lineLooks}
+          >
+            {line}
+          </WindowText>
+        )}
+      </View>
+
+      {children}
+    </WindowBox>
+  )
+}
+
+const looks = StyleSheet.create({
+  section: {
+    width: '100%',
+    maxWidth: 1240,
+    alignSelf: 'center',
+    paddingHorizontal: 28,
+    paddingTop: 120,
+  },
+  words: {
+    gap: 18,
+    marginBottom: 48,
+  },
+  title: {
+    color: theme.foreground,
+    fontSize: 46,
+    fontWeight: '600',
+    letterSpacing: -1.6,
+    lineHeight: 50,
+  },
+  titleEnd: {
+    color: docsColors.faint,
+  },
+  line: {
+    maxWidth: 480,
+    color: theme.mutedForeground,
+    fontSize: 17,
+    lineHeight: 26,
+  },
+})
+
+export const titleLooks: WindowLook[] = [
+  { below: 1350, look: { fontSize: 40, lineHeight: 44, letterSpacing: -1.4 } },
+  {
+    below: mediumWindow,
+    look: { fontSize: 35, lineHeight: 38, letterSpacing: -1.2 },
+  },
+  {
+    below: narrowWindow,
+    look: { fontSize: 30, lineHeight: 33, letterSpacing: -1 },
+  },
+]
+
+const sectionLooks: WindowLook[] = [
+  { below: narrowWindow, look: { paddingInline: 20, paddingTop: 88 } },
+]
