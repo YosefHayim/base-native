@@ -41,11 +41,24 @@ export interface IconGroup {
 export interface IconDefinition {
   shapes: readonly IconShape[]
   strokeWidth: number
+  turnsInRightToLeft: boolean
   viewBox: string
 }
 
 const ICON_VIEW_BOX = '0 0 24 24'
 const ICON_STROKE_WIDTH = 1.5
+
+// These point the way people read. A name with left or right in it stays put,
+// because the app already chose that side.
+const iconsThatFollowReading: readonly IconName[] = [
+  'external-link',
+  'list',
+  'log-in',
+  'log-out',
+  'redo',
+  'send',
+  'undo',
+]
 
 export function readIconDefinition(name: IconName): IconDefinition {
   if (isIconName(name) == false) {
@@ -55,6 +68,7 @@ export function readIconDefinition(name: IconName): IconDefinition {
   return {
     shapes: drawings[name],
     strokeWidth: ICON_STROKE_WIDTH,
+    turnsInRightToLeft: iconsThatFollowReading.includes(name),
     viewBox: ICON_VIEW_BOX,
   }
 }

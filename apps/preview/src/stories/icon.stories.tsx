@@ -1,5 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { listIconNames } from 'base-native/icon'
+import { DirectionProvider } from 'base-native/direction'
+import { Icon, type IconName, listIconNames } from 'base-native/icon'
+import { View } from 'react-native'
 import { expect, spyOn } from 'storybook/test'
 
 import copy from '@/copy/icon.json'
@@ -86,8 +88,93 @@ async function sayThatCopyingFailed({ canvas, userEvent }: PlayStep) {
   await expect(canvas.queryByText(copy.copied)).toBeNull()
 }
 
+async function drawEveryLineEquallyThick({ canvas }: PlayStep) {
+  for (const iconName of listIconNames()) {
+    const icon = canvas.getByTestId(iconName)
+
+    for (const shape of icon.querySelectorAll('path, rect, circle')) {
+      const { stroke, strokeWidth } = getComputedStyle(shape)
+
+      if (stroke != 'none') {
+        await expect(strokeWidth, iconName).toBe('1.5px')
+      }
+    }
+  }
+}
+
+async function chooseSizeAndLine({ canvas, userEvent }: PlayStep) {
+  await userEvent.click(canvas.getByText('32'))
+  await userEvent.click(canvas.getByText('2.5'))
+
+  const drawing = findIconButton(canvas, 'bell').querySelector('svg')
+  const line = drawing?.querySelector('path')
+
+  await expect(drawing).toHaveAttribute('width', '32')
+  await expect(drawing).toHaveAttribute('height', '32')
+  await expect(line).toHaveStyle({ strokeWidth: '2.5px' })
+}
+
+const NAMES_THAT_TURN: readonly IconName[] = [
+  'external-link',
+  'list',
+  'log-in',
+  'log-out',
+  'redo',
+  'send',
+  'undo',
+]
+
+function showPlainIcons() {
+  return (
+    <View>
+      {listIconNames().map(function showIcon(iconName) {
+        return (
+          <View key={iconName} testID={iconName}>
+            <Icon name={iconName} />
+          </View>
+        )
+      })}
+    </View>
+  )
+}
+
+function showIconsRightToLeft() {
+  return (
+    <DirectionProvider direction="rtl" entrance="none">
+      {showPlainIcons()}
+    </DirectionProvider>
+  )
+}
+
+async function turnOnlyIconsThatFollowReading({ canvas }: PlayStep) {
+  const turnedNames = listIconNames().filter(function isTurned(iconName) {
+    const shape = canvas
+      .getByTestId(iconName)
+      .querySelector<SVGGraphicsElement>('path, rect, circle')
+    const drawnMatrix = shape?.getScreenCTM()
+
+    return drawnMatrix != null && drawnMatrix.a < 0
+  })
+
+  await expect(turnedNames.toSorted()).toEqual(NAMES_THAT_TURN)
+}
+
 export const Examples: Story = {
   render: IconPreview,
+}
+
+export const EveryLineIsEquallyThick: Story = {
+  render: showPlainIcons,
+  play: drawEveryLineEquallyThick,
+}
+
+export const SizeAndLineCanBeChosen: Story = {
+  play: chooseSizeAndLine,
+}
+
+export const RightToLeftTurnsIconsThatFollowReading: Story = {
+  render: showIconsRightToLeft,
+  play: turnOnlyIconsThatFollowReading,
 }
 
 export const EveryShapeStaysInsideTheGrid: Story = {

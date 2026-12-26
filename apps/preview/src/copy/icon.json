@@ -53,7 +53,7 @@
     {
       "name": "name",
       "kind": "IconName",
-      "notes": "Required. Any name from the set above."
+      "notes": "Required. Any name from the set above. In right-to-left, external-link, list, log-in, log-out, redo, send and undo turn around. Names with left or right keep their side."
     },
     {
       "name": "color",
