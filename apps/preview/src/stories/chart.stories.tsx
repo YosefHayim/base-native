@@ -9,7 +9,7 @@ import {
 } from 'base-native/chart'
 import { DirectionProvider } from 'base-native/direction'
 import { useState } from 'react'
-import { View } from 'react-native'
+import { StyleSheet, View } from 'react-native'
 import { expect, fireEvent, waitFor } from 'storybook/test'
 
 import copy from '@/copy/chart.json'
@@ -122,11 +122,17 @@ function RightToLeftStory() {
 function WideBoxStory() {
   return (
     <View>
-      <ChartLine entrance="none" series={oneSeries} style={{ width: 500 }} />
-      <Chart entrance="none" series={oneSeries} style={{ width: 500 }} />
+      <ChartLine entrance="none" series={oneSeries} style={looks.wideBox} />
+      <Chart entrance="none" series={oneSeries} style={looks.wideBox} />
     </View>
   )
 }
+
+const looks = StyleSheet.create({
+  wideBox: {
+    width: 500,
+  },
+})
 
 function writeVisits(amount: number) {
   return `${amount} people`
