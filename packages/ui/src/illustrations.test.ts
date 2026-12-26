@@ -12,7 +12,7 @@ import {
   readVisit,
   sampleMotion,
 } from './illustration-motion'
-import { readIllustrationDesign } from './illustrations'
+import { type IllustrationSize, readIllustrationDesign } from './illustrations'
 
 const scenes = Object.values(illustrationScenes)
 
@@ -148,6 +148,14 @@ test('own content fits on its plate, and the plate in the picture', function fit
     expect(plate).toBeLessThan(height)
     expect(height).toBeLessThan(canvas)
   }
+})
+
+test('an unknown size is refused by name', function refusesUnknownSize() {
+  const unknownSize = 'xl' as IllustrationSize
+
+  expect(function readUnknownDesign() {
+    readIllustrationDesign(unknownSize)
+  }).toThrow('illustration size is unknown')
 })
 
 test('only the small picture leaves out fine parts', function staysClear() {
