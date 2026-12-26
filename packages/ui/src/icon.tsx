@@ -1,25 +1,34 @@
-import { Platform } from 'react-native'
-import { Circle, Path, Svg } from 'react-native-svg'
+import { useContext } from 'react'
+import { I18nManager, Platform, StyleSheet } from 'react-native'
+import { Circle, G, Path, Rect, Svg } from 'react-native-svg'
 
-import {
-  type IconDefinition,
-  type IconName,
-  readIconDefinition,
-} from './icon-registry'
+import { type IconName, readIconDefinition } from './icon-registry'
+import type { IconShape } from './icon-shapes'
+import { sharedDirection } from './shared-direction'
 import { type ColorToken, readThemeColor } from './theme'
 import { useTheme } from './theme-provider'
 
-export type { IconName } from './icon-registry'
-export { listIconNames } from './icon-registry'
+export type { IconGroup, IconName } from './icon-registry'
+export { listIconGroups, listIconNames } from './icon-registry'
 
 export interface IconProps {
   color?: ColorToken | string
   height?: number
   name: IconName
+  strokeWidth?: number
   width?: number
 }
 
-function pickShapeFill(isFilled: boolean, stroke: string) {
+interface IconShapeDrawingProps {
+  shape: IconShape
+  stroke: string
+  strokeWidth: number
+}
+
+// A dot is a little wider than the line beside it, at every thickness.
+const DOT_RADIUS_PER_STROKE_WIDTH = 0.8
+
+function pickCircleFill(isFilled: boolean, stroke: string) {
   if (isFilled) {
     return stroke
   }
@@ -27,58 +36,96 @@ function pickShapeFill(isFilled: boolean, stroke: string) {
   return 'none'
 }
 
-function drawIconShapes(definition: IconDefinition, stroke: string) {
-  return definition.shapes.map(function drawShape(shape) {
-    const isCircle = shape.kind == 'circle'
+function IconShapeDrawing({
+  shape,
+  stroke,
+  strokeWidth,
+}: IconShapeDrawingProps) {
+  switch (shape.kind) {
+    case 'path':
+      return <Path d={shape.d} />
 
-    if (isCircle) {
+    case 'box':
+      return (
+        <Rect
+          height={shape.height}
+          rx={shape.corner}
+          width={shape.width}
+          x={shape.x}
+          y={shape.y}
+        />
+      )
+
+    case 'circle':
       return (
         <Circle
           cx={shape.cx}
           cy={shape.cy}
-          fill={pickShapeFill(shape.isFilled, stroke)}
-          key={shape.id}
+          fill={pickCircleFill(shape.isFilled, stroke)}
           r={shape.r}
-          stroke={stroke}
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth={definition.strokeWidth}
         />
       )
-    }
 
-    return (
-      <Path
-        d={shape.d}
-        fill="none"
-        key={shape.id}
-        stroke={stroke}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth={definition.strokeWidth}
-      />
-    )
-  })
+    case 'dot':
+      return (
+        <Circle
+          cx={shape.cx}
+          cy={shape.cy}
+          fill={stroke}
+          r={strokeWidth * DOT_RADIUS_PER_STROKE_WIDTH}
+          stroke="none"
+        />
+      )
+  }
 }
 
-export function Icon({ color = 'foreground', height, name, width }: IconProps) {
+export function Icon({
+  color = 'foreground',
+  height,
+  name,
+  strokeWidth,
+  width,
+}: IconProps) {
   const theme = useTheme()
   const definition = readIconDefinition(name)
   const size = width ?? height ?? 24
   const iconHeight = height ?? width ?? size
   const stroke = readThemeColor(color, theme)
+  const lineWidth = strokeWidth ?? definition.strokeWidth
+  const isRightToLeft = useIsRightToLeft()
+  const isTurned = isRightToLeft && definition.turnsInRightToLeft
   const isWeb = Platform.OS == 'web'
-  const drawingShapes = drawIconShapes(definition, stroke)
+  const drawing = (
+    <G
+      fill="none"
+      stroke={stroke}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      strokeWidth={lineWidth}
+    >
+      {definition.shapes.map(function drawShape(shape) {
+        return (
+          <IconShapeDrawing
+            key={shape.id}
+            shape={shape}
+            stroke={stroke}
+            strokeWidth={lineWidth}
+          />
+        )
+      })}
+    </G>
+  )
 
   if (isWeb) {
     return (
       <Svg
         fill="none"
         height={iconHeight}
+        style={isTurned && looks.turned}
         viewBox={definition.viewBox}
         width={size}
       >
-        {drawingShapes}
+        {drawing}
       </Svg>
     )
   }
@@ -89,10 +136,28 @@ export function Icon({ color = 'foreground', height, name, width }: IconProps) {
       fill="none"
       height={iconHeight}
       importantForAccessibility="no-hide-descendants"
+      style={isTurned && looks.turned}
       viewBox={definition.viewBox}
       width={size}
     >
-      {drawingShapes}
+      {drawing}
     </Svg>
   )
 }
+
+// A phone follows its own language, the web follows the DirectionProvider.
+function useIsRightToLeft(): boolean {
+  const direction = useContext(sharedDirection)
+
+  if (Platform.OS == 'web') {
+    return direction == 'rtl'
+  }
+
+  return I18nManager.getConstants().isRTL
+}
+
+const looks = StyleSheet.create({
+  turned: {
+    transform: [{ scaleX: -1 }],
+  },
+})

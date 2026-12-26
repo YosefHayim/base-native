@@ -8,11 +8,22 @@ export const iconPlayground = createPlayground({
   control: Icon,
   apiRows: copy.api,
   importsByPath: { 'base-native/icon': { Icon } },
-  start: <Icon name="search" width={32} height={32} />,
+  start: <Icon name="home" width={48} height={48} strokeWidth={1.5} />,
   kinds: {
     name: {
       type: 'choice',
-      choices: ['search', 'check', 'close', 'plus', 'info', 'warning', 'menu'],
+      choices: [
+        'home',
+        'search',
+        'bell',
+        'heart',
+        'calendar',
+        'person',
+        'camera',
+        'bag',
+        'send',
+        'spark',
+      ],
     },
     color: {
       type: 'choice',
@@ -20,5 +31,6 @@ export const iconPlayground = createPlayground({
     },
     width: { type: 'number', least: 16, most: 96, step: 4 },
     height: { type: 'number', least: 16, most: 96, step: 4 },
+    strokeWidth: { type: 'number', least: 0.5, most: 3.5, step: 0.125 },
   },
 })
