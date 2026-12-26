@@ -1,18 +1,199 @@
 {
   "title": "Cascade picker",
-  "description": "Choose step by step, such as a country, then a city, then an area.",
-  "exampleTitle": "Example",
-  "exampleNote": "As it starts.",
-  "exampleName": "Default",
-  "exampleApi": "<CascadePicker />",
+  "description": "Choose step by step, such as a district, then a city, then an area.",
   "installCommand": "npx base-native add cascade-picker",
   "manualImport": "import { CascadePicker } from 'base-native/cascade-picker'",
-  "codeSample": "import { CascadePicker } from 'base-native/cascade-picker'\n\nexport function CascadePickerSample() {\n  return <CascadePicker />\n}",
+  "codeSample": "import { CascadePicker } from 'base-native/cascade-picker'\n\nconst places = [\n  {\n    id: 'porto',\n    label: 'Porto',\n    children: [\n      { id: 'matosinhos', label: 'Matosinhos' },\n      { id: 'maia', label: 'Maia' },\n    ],\n  },\n]\n\nexport function CascadePickerSample() {\n  return <CascadePicker options={places} search />\n}",
   "api": [
+    {
+      "name": "options",
+      "kind": "CascadeOption[]",
+      "notes": "The tree of choices: id, label, description, children, hasChildren."
+    },
+    {
+      "name": "value",
+      "kind": "string[]",
+      "notes": "The chosen ids from the top down, when your app holds them."
+    },
+    {
+      "name": "defaultValue",
+      "kind": "string[]",
+      "notes": "The ids chosen at the start. Default []."
+    },
+    {
+      "name": "onValueChange",
+      "kind": "(value: string[]) => void",
+      "notes": "Called with the new path after every choice."
+    },
+    {
+      "name": "onLoadChildren",
+      "kind": "(option: CascadeOption) => Promise<CascadeOption[]>",
+      "notes": "Fetches the choices under an option marked hasChildren."
+    },
+    {
+      "name": "layout",
+      "kind": "'inline' | 'sheet'",
+      "notes": "On the page, or in a sheet from the bottom. Default 'inline'."
+    },
+    {
+      "name": "search",
+      "kind": "boolean",
+      "notes": "Shows a field that finds a choice at any level. Default false."
+    },
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "Names the list and the sheet. Default 'Choose'."
+    },
+    {
+      "name": "placeholder",
+      "kind": "string",
+      "notes": "Shown before the first choice. Default 'Nothing chosen yet'."
+    },
+    {
+      "name": "searchLabel",
+      "kind": "string",
+      "notes": "Words in the search field. Default 'Search'."
+    },
+    {
+      "name": "emptyLabel",
+      "kind": "string",
+      "notes": "Shown when a search or a step has nothing in it. Default 'Nothing found'."
+    },
+    {
+      "name": "loadingLabel",
+      "kind": "string",
+      "notes": "Shown while choices are fetched. Default 'Loading'."
+    },
+    {
+      "name": "failedLabel",
+      "kind": "string",
+      "notes": "Shown when fetching failed. Default 'This list did not load'."
+    },
+    {
+      "name": "retryLabel",
+      "kind": "string",
+      "notes": "The button that fetches again. Default 'Try again'."
+    },
+    {
+      "name": "disabled",
+      "kind": "boolean",
+      "notes": "Stops every choice. Default false."
+    },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
       "notes": "Extra layout on the outside, such as a width."
     }
-  ]
+  ],
+  "label": "Delivery area",
+  "placeholder": "Choose your district",
+  "searchLabel": "Search district, city or area",
+  "shopTitle": "Where should we deliver?",
+  "shopLine": "Bread and coffee, 2 January 2027",
+  "shopWaiting": "Choose an area to see the delivery fee",
+  "shopReady": "Delivery to",
+  "places": [
+    {
+      "id": "lisboa",
+      "label": "Lisboa",
+      "children": [
+        {
+          "id": "lisbon",
+          "label": "Lisbon",
+          "children": [
+            { "id": "alfama", "label": "Alfama", "description": "3,50 €" },
+            { "id": "estrela", "label": "Estrela", "description": "2,90 €" },
+            { "id": "belem", "label": "Belém", "description": "4,20 €" },
+            { "id": "arroios", "label": "Arroios", "description": "2,50 €" }
+          ]
+        },
+        {
+          "id": "cascais",
+          "label": "Cascais",
+          "children": [
+            { "id": "estoril", "label": "Estoril", "description": "5,40 €" },
+            { "id": "parede", "label": "Parede", "description": "5,10 €" }
+          ]
+        },
+        {
+          "id": "sintra",
+          "label": "Sintra",
+          "children": [
+            { "id": "queluz", "label": "Queluz", "description": "5,80 €" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "porto",
+      "label": "Porto",
+      "children": [
+        {
+          "id": "porto-city",
+          "label": "Porto",
+          "children": [
+            {
+              "id": "cedofeita",
+              "label": "Cedofeita",
+              "description": "2,70 €"
+            },
+            { "id": "foz", "label": "Foz do Douro", "description": "3,80 €" }
+          ]
+        },
+        {
+          "id": "matosinhos",
+          "label": "Matosinhos",
+          "children": [
+            {
+              "id": "leca",
+              "label": "Leça da Palmeira",
+              "description": "4,60 €"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "faro",
+      "label": "Faro",
+      "children": [
+        {
+          "id": "lagos",
+          "label": "Lagos",
+          "children": [
+            { "id": "luz", "label": "Praia da Luz", "description": "6,20 €" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "evora",
+      "label": "Évora",
+      "children": [
+        {
+          "id": "evora-city",
+          "label": "Évora",
+          "children": [
+            {
+              "id": "malagueira",
+              "label": "Malagueira",
+              "description": "4,00 €"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "columnsTitle": "Columns",
+  "columnsNote": "Given room, each step stands beside the one before.",
+  "columnsName": "Side by side",
+  "columnsApi": "search defaultValue={['lisboa', 'lisbon']}",
+  "waysTitle": "Other ways in",
+  "waysNote": "In a sheet, and with choices that arrive later.",
+  "sheetName": "In a sheet",
+  "sheetApi": "layout=\"sheet\"",
+  "loadName": "Loads each step",
+  "loadApi": "onLoadChildren",
+  "loadPlaceholder": "Choose a district"
 }

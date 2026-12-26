@@ -1,11 +1,109 @@
-import { ImageCropper } from 'base-native/image-cropper'
+import { Button } from 'base-native/button'
+import { CroppedImage, ImageCropper } from 'base-native/image-cropper'
+import { theme } from 'base-native/theme'
+import { useState } from 'react'
+import { StyleSheet, Text, View } from 'react-native'
 
+import copy from '@/copy/image-cropper.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
+import { RIDGE_PHOTO_RATIO, RidgePhoto } from '@/pages/image-cropper-photo'
 
 export function ImageCropperShowcase() {
+  const [crop, setCrop] = useState(copy.showcaseCrop)
+  const [isSaved, setIsSaved] = useState(false)
+
+  function savePhoto() {
+    setIsSaved(true)
+  }
+
+  function editAgain() {
+    setIsSaved(false)
+  }
+
   return (
     <ShowcaseSheet>
-      <ImageCropper />
+      <View style={looks.person}>
+        <CroppedImage
+          label={copy.showcasePreview}
+          photoRatio={RIDGE_PHOTO_RATIO}
+          picture={<RidgePhoto />}
+          shape="circle"
+          style={looks.face}
+          value={crop}
+        />
+        <View style={looks.words}>
+          <Text style={looks.name}>{copy.showcaseName}</Text>
+          <Text accessibilityLiveRegion="polite" style={looks.line}>
+            {pickLine(isSaved)}
+          </Text>
+        </View>
+      </View>
+
+      <ImageCropper
+        disabled={isSaved}
+        labels={{ photo: copy.showcasePhoto }}
+        onValueChange={setCrop}
+        photoRatio={RIDGE_PHOTO_RATIO}
+        picture={<RidgePhoto />}
+        shape="circle"
+        value={crop}
+      />
+
+      <SaveButton isSaved={isSaved} onEdit={editAgain} onSave={savePhoto} />
     </ShowcaseSheet>
   )
 }
+
+interface SaveButtonProps {
+  isSaved: boolean
+  onSave: () => void
+  onEdit: () => void
+}
+
+function SaveButton({ isSaved, onSave, onEdit }: SaveButtonProps) {
+  if (isSaved) {
+    return (
+      <Button
+        entrance="none"
+        label={copy.showcaseEdit}
+        onPress={onEdit}
+        variant="outline"
+      />
+    )
+  }
+
+  return <Button entrance="none" label={copy.showcaseSave} onPress={onSave} />
+}
+
+function pickLine(isSaved: boolean) {
+  if (isSaved) {
+    return copy.showcaseSaved
+  }
+
+  return copy.showcaseLine
+}
+
+const looks = StyleSheet.create({
+  person: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 14,
+  },
+  face: {
+    width: 56,
+  },
+  words: {
+    flex: 1,
+    gap: 2,
+  },
+  name: {
+    color: theme.foreground,
+    fontSize: 18,
+    fontWeight: '600',
+    letterSpacing: -0.3,
+  },
+  line: {
+    color: theme.mutedForeground,
+    fontSize: 14,
+  },
+})

@@ -1,14 +1,118 @@
 {
   "title": "Developing photo",
-  "description": "A photo that appears slowly like an instant print while it loads.",
-  "exampleTitle": "Example",
-  "exampleNote": "As it starts.",
-  "exampleName": "Default",
-  "exampleApi": "<DevelopingPhoto />",
+  "description": "An instant print. The picture comes up slowly while it loads or is being made.",
+  "pictureLabel": "A lighthouse in the fog, seen from a boat",
+  "showcase": {
+    "title": "Picture from words",
+    "prompt": "A lighthouse in the fog, seen from a boat",
+    "caption": "First light, 14 March 2027",
+    "waiting": "Finding the light",
+    "making": "Drawing it",
+    "shake": "Shake it to hurry it along",
+    "ready": "Ready to keep",
+    "again": "Make it again"
+  },
+  "timeTitle": "Who sets the pace",
+  "timeNote": "The print by itself, or your app with progress.",
+  "ownName": "On its own time",
+  "ownApi": "seconds={5}",
+  "ownCaption": "Cabo da Roca",
+  "ownAgain": "Develop again",
+  "progressName": "Follows your app",
+  "progressApi": "progress={progress}",
+  "progressCaption": "Move the slider",
+  "stateTitle": "When it isn't there",
+  "stateNote": "state is loading, ready or failed.",
+  "loadingName": "Still being made",
+  "loadingApi": "state=\"loading\"",
+  "loadingCaption": "Table 6, Saturday",
+  "failedName": "Didn't arrive",
+  "failedApi": "state=\"failed\"\nonRetry={tryAgain}",
+  "failedCaption": "Boat trip, 9:40",
   "installCommand": "npx base-native add developing-photo",
   "manualImport": "import { DevelopingPhoto } from 'base-native/developing-photo'",
-  "codeSample": "import { DevelopingPhoto } from 'base-native/developing-photo'\n\nexport function DevelopingPhotoSample() {\n  return <DevelopingPhoto />\n}",
+  "codeSample": "import { DevelopingPhoto } from 'base-native/developing-photo'\n\ninterface TripPhotoProps {\n  address: string\n}\n\nexport function TripPhoto({ address }: TripPhotoProps) {\n  return (\n    <DevelopingPhoto\n      caption=\"Cabo da Roca, 14 March\"\n      label=\"A lighthouse in the fog, seen from a boat\"\n      source={{ uri: address }}\n    />\n  )\n}",
   "api": [
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "What the picture shows, in words for a screen reader. Required."
+    },
+    {
+      "name": "source",
+      "kind": "ImageSourcePropType",
+      "notes": "The photo. The print stays grey until it has loaded, and offers another try when it fails. A new source starts from grey again."
+    },
+    {
+      "name": "children",
+      "kind": "ReactNode",
+      "notes": "Any drawing or view in place of a source. Leave both out while there is nothing to show yet."
+    },
+    {
+      "name": "caption",
+      "kind": "string",
+      "notes": "Words on the wider lower edge."
+    },
+    {
+      "name": "progress",
+      "kind": "number",
+      "notes": "How far your app is, from 0 to 1. The picture never comes up further than this. Without it the print develops by itself. A print that starts at 1 is finished at once."
+    },
+    {
+      "name": "state",
+      "kind": "loading | ready | failed",
+      "notes": "Whether the picture can come up. Default ready."
+    },
+    {
+      "name": "seconds",
+      "kind": "number",
+      "notes": "How long the whole picture takes to come up. Default 7. Shaking makes it shorter once everything has loaded."
+    },
+    {
+      "name": "onDeveloped",
+      "kind": "() => void",
+      "notes": "Runs once when the picture is finished."
+    },
+    {
+      "name": "onRetry",
+      "kind": "() => void",
+      "notes": "Runs when Try again is pressed. With state failed the button only shows when you give this."
+    },
+    {
+      "name": "ratio",
+      "kind": "number",
+      "notes": "Width of the picture divided by its height. Default 1."
+    },
+    {
+      "name": "size",
+      "kind": "sm | md | lg",
+      "notes": "160, 240 or 320 wide, and never wider than its place. Default md."
+    },
+    {
+      "name": "shakeLabel",
+      "kind": "string",
+      "notes": "What a screen reader says for the press that shakes. Default Shake the print."
+    },
+    {
+      "name": "developedLabel",
+      "kind": "string",
+      "notes": "Said once when the picture is finished. Default The picture is ready."
+    },
+    {
+      "name": "failedLabel",
+      "kind": "string",
+      "notes": "Shown on the grey surface when the picture failed. Default The picture didn’t come through."
+    },
+    {
+      "name": "retryLabel",
+      "kind": "string",
+      "notes": "Words on the button under it. Default Try again."
+    },
+    {
+      "name": "describeDeveloping",
+      "kind": "(percent: number) => string",
+      "notes": "What follows the label while the picture comes up. Default Still developing, 40 percent."
+    },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",

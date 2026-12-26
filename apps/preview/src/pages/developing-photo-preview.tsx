@@ -1,16 +1,126 @@
-import { DevelopingPhoto } from 'base-native/developing-photo'
+import { Button } from 'base-native/button'
+import {
+  DevelopingPhoto,
+  type DevelopingPhotoState,
+} from 'base-native/developing-photo'
+import { Slider } from 'base-native/slider'
+import { useState } from 'react'
+import { StyleSheet, View } from 'react-native'
 
 import copy from '@/copy/developing-photo.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
+import { LighthousePicture } from '@/pages/developing-photo-lighthouse'
 
 export function DevelopingPhotoPreview() {
   return (
     <SampleBoard>
-      <SampleGroup note={copy.exampleNote} title={copy.exampleTitle}>
-        <SampleCase api={copy.exampleApi} name={copy.exampleName} span="half">
-          <DevelopingPhoto />
+      <SampleGroup note={copy.timeNote} title={copy.timeTitle}>
+        <SampleCase api={copy.ownApi} name={copy.ownName} span="half">
+          <PrintOnItsOwnTime />
+        </SampleCase>
+
+        <SampleCase api={copy.progressApi} name={copy.progressName} span="half">
+          <PrintWithSlider />
+        </SampleCase>
+      </SampleGroup>
+
+      <SampleGroup note={copy.stateNote} title={copy.stateTitle}>
+        <SampleCase api={copy.loadingApi} name={copy.loadingName} span="half">
+          <View style={looks.example}>
+            <DevelopingPhoto
+              caption={copy.loadingCaption}
+              label={copy.pictureLabel}
+              state="loading"
+            />
+          </View>
+        </SampleCase>
+
+        <SampleCase api={copy.failedApi} name={copy.failedName} span="half">
+          <PrintThatFailed />
         </SampleCase>
       </SampleGroup>
     </SampleBoard>
   )
 }
+
+function PrintOnItsOwnTime() {
+  const [printNumber, setPrintNumber] = useState(1)
+
+  function developAgain() {
+    setPrintNumber(printNumber + 1)
+  }
+
+  return (
+    <View style={looks.example}>
+      <DevelopingPhoto
+        caption={copy.ownCaption}
+        key={printNumber}
+        label={copy.pictureLabel}
+        seconds={5}
+      >
+        <LighthousePicture />
+      </DevelopingPhoto>
+      <Button
+        entrance="none"
+        label={copy.ownAgain}
+        onPress={developAgain}
+        size="sm"
+        variant="outline"
+      />
+    </View>
+  )
+}
+
+function PrintWithSlider() {
+  const [thumbs, setThumbs] = useState<readonly number[]>([45])
+  const [percent = 0] = thumbs
+
+  return (
+    <View style={looks.example}>
+      <DevelopingPhoto
+        caption={copy.progressCaption}
+        label={copy.pictureLabel}
+        progress={percent / 100}
+        seconds={1}
+      >
+        <LighthousePicture />
+      </DevelopingPhoto>
+      <View style={looks.slider}>
+        <Slider entrance="none" onValueChange={setThumbs} value={thumbs} />
+      </View>
+    </View>
+  )
+}
+
+function PrintThatFailed() {
+  const [state, setState] = useState<DevelopingPhotoState>('failed')
+
+  function tryAgain() {
+    setState('ready')
+  }
+
+  return (
+    <View style={looks.example}>
+      <DevelopingPhoto
+        caption={copy.failedCaption}
+        label={copy.pictureLabel}
+        onRetry={tryAgain}
+        state={state}
+      >
+        <LighthousePicture />
+      </DevelopingPhoto>
+    </View>
+  )
+}
+
+const looks = StyleSheet.create({
+  example: {
+    width: '100%',
+    alignItems: 'center',
+    gap: 20,
+  },
+  slider: {
+    width: 240,
+    maxWidth: '100%',
+  },
+})

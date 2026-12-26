@@ -1,18 +1,128 @@
 {
   "title": "Floor plan",
-  "description": "The rooms of a home, an office or a restaurant, each one to press.",
-  "exampleTitle": "Example",
-  "exampleNote": "As it starts.",
-  "exampleName": "Default",
-  "exampleApi": "<FloorPlan />",
+  "description": "A home, an office or a restaurant from above. Press a room to turn on its light, or a table to choose it.",
+  "showcaseTitle": "Home at 19:40",
+  "showcaseNoneOn": "All lights off",
+  "showcaseOneOn": "1 light on",
+  "showcaseManyOn": "lights on",
+  "showcaseAllOff": "Turn all lights off",
+  "showcaseEvening": "Turn on the evening lights",
+  "livingRoom": "Living room",
+  "kitchen": "Kitchen",
+  "hall": "Hall",
+  "bedroom": "Bedroom",
+  "bath": "Bath",
+  "study": "Study",
+  "placesTitle": "Places to choose",
+  "placesNote": "With switchable off, a press chooses a room or a table. Busy and closed ones look and sound different.",
+  "restaurantName": "Tables of a restaurant",
+  "restaurantApi": "switchable={false}\nitems={tables}",
+  "restaurantLabel": "Tables tonight at 20:00",
+  "diningRoom": "Dining room",
+  "terrace": "Terrace",
+  "officeName": "Rooms of an office",
+  "officeApi": "state=\"free | busy | closed\"",
+  "officeLabel": "Second floor",
+  "oakRoom": "Oak",
+  "oakSeats": "8 seats",
+  "birchRoom": "Birch",
+  "birchUntil": "Until 11:30",
+  "desks": "Open desks",
+  "desksFree": "5 of 12 free",
+  "phoneRoom": "Phone room",
   "installCommand": "npx base-native add floor-plan",
   "manualImport": "import { FloorPlan } from 'base-native/floor-plan'",
-  "codeSample": "import { FloorPlan } from 'base-native/floor-plan'\n\nexport function FloorPlanSample() {\n  return <FloorPlan />\n}",
+  "codeSample": "import {\n  type FloorDoor,\n  FloorPlan,\n  type FloorRoom,\n} from 'base-native/floor-plan'\n\nconst rooms: FloorRoom[] = [\n  {\n    id: 'living',\n    label: 'Living room',\n    points: [\n      [0, 0],\n      [5, 0],\n      [5, 4],\n      [0, 4],\n    ],\n  },\n  {\n    id: 'bedroom',\n    label: 'Bedroom',\n    points: [\n      [5, 0],\n      [8, 0],\n      [8, 4],\n      [5, 4],\n    ],\n  },\n]\n\nconst doors: FloorDoor[] = [{ from: [5, 1], to: [5, 2], swing: 'left' }]\n\nexport function HomeLights() {\n  return (\n    <FloorPlan\n      defaultValue={{ living: 0.7 }}\n      doors={doors}\n      rooms={rooms}\n      windows={[{ from: [1, 0], to: [4, 0] }]}\n    />\n  )\n}",
   "api": [
+    {
+      "name": "rooms",
+      "kind": "FloorRoom[]",
+      "notes": "Each room has an id, a label and points: its corners in order, as [left, top] in meters or any other unit. Optional: description for a short text such as 21.5°, state (free, busy or closed) and lamp, the place of its light. Rooms side by side share the same wall line. Required."
+    },
+    {
+      "name": "doors",
+      "kind": "FloorDoor[]",
+      "notes": "Openings in the walls, from the hinge to the other end. swing is left or right, seen from the hinge, or none for an open passage. Default right."
+    },
+    {
+      "name": "windows",
+      "kind": "FloorOpening[]",
+      "notes": "Windows in the walls, each with from and to."
+    },
+    {
+      "name": "items",
+      "kind": "FloorItem[]",
+      "notes": "Tables to choose: id, label, shape (round or long), center, width, height, and optional seats and state."
+    },
+    {
+      "name": "value",
+      "kind": "Record<string, number>",
+      "notes": "How bright each room is by its id, from 0 to 1, when your app holds it."
+    },
+    {
+      "name": "defaultValue",
+      "kind": "Record<string, number>",
+      "notes": "How bright each room is at the start, when the plan holds it. Dark by default."
+    },
+    {
+      "name": "onValueChange",
+      "kind": "(lights: Record<string, number>) => void",
+      "notes": "Runs when a press turns a light on or off. A room comes back as bright as it was."
+    },
+    {
+      "name": "selected",
+      "kind": "string | null",
+      "notes": "The id of the chosen room or table, when your app holds it."
+    },
+    {
+      "name": "defaultSelected",
+      "kind": "string | null",
+      "notes": "The room or table that is chosen at the start. None by default."
+    },
+    {
+      "name": "onSelectedChange",
+      "kind": "(id: string | null) => void",
+      "notes": "Runs when another room or table is chosen, and with null when a press takes the choice back."
+    },
+    {
+      "name": "switchable",
+      "kind": "boolean",
+      "notes": "Whether a press on a room turns its light on and off. On by default. Turned off, the lamps go away and a press only chooses."
+    },
+    {
+      "name": "disabled",
+      "kind": "boolean",
+      "notes": "Shows the plan without letting anything be pressed. Off by default."
+    },
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "What a screen reader calls the whole plan. Default Floor plan."
+    },
+    {
+      "name": "chosenLabel",
+      "kind": "string",
+      "notes": "What a screen reader adds to the chosen place. Default Chosen."
+    },
+    {
+      "name": "busyLabel",
+      "kind": "string",
+      "notes": "The word for a busy place. Default Busy."
+    },
+    {
+      "name": "closedLabel",
+      "kind": "string",
+      "notes": "The word for a closed place. Default Closed."
+    },
+    {
+      "name": "formatLight",
+      "kind": "(level: number) => string",
+      "notes": "What a screen reader says for the light of a room, such as light 70%."
+    },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
-      "notes": "Extra layout on the outside, such as a width."
+      "notes": "Extra layout on the outside, such as a width. The height follows."
     }
   ]
 }

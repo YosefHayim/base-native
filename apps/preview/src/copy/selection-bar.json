@@ -1,14 +1,88 @@
 {
   "title": "Selection bar",
-  "description": "Actions for everything that is selected, with the count.",
-  "exampleTitle": "Example",
-  "exampleNote": "As it starts.",
-  "exampleName": "Default",
-  "exampleApi": "<SelectionBar />",
+  "description": "Select a few things and a bar comes up with what you can do to all of them. The list makes room for it, so the last row stays in reach.",
+  "exampleTitle": "Actions",
+  "exampleNote": "Two actions, four actions, and your own words.",
+  "shortName": "Two actions",
+  "shortApi": "count={2}",
+  "fullName": "Four actions",
+  "fullApi": "variant: 'destructive'",
+  "wordsName": "Own words",
+  "wordsApi": "formatCount",
+  "share": "Share",
+  "move": "Move",
+  "favorite": "Favorite",
+  "delete": "Delete",
+  "archive": "Archive",
+  "markRead": "Read",
+  "photosSelected": "photos chosen",
+  "inbox": "Inbox",
+  "messagesDeleted": "deleted",
+  "messagesArchived": "archived",
+  "undo": "Undo",
+  "restore": "Bring them back",
+  "empty": "No messages left",
+  "hint": "Tap messages to select them",
+  "unread": "Unread",
+  "selectedAtFirst": ["studio", "omar"],
+  "readAtFirst": ["omar", "bank", "rail"],
+  "messages": [
+    { "id": "noa", "sender": "Noa Levi", "subject": "Saturday's hike, 8:30?" },
+    {
+      "id": "studio",
+      "sender": "Clay Studio",
+      "subject": "Your class on May 14, 2027"
+    },
+    {
+      "id": "omar",
+      "sender": "Omar Haddad",
+      "subject": "The photos from Lisbon"
+    },
+    {
+      "id": "bank",
+      "sender": "Northwind Bank",
+      "subject": "April statement is ready"
+    },
+    {
+      "id": "maya",
+      "sender": "Maya Chen",
+      "subject": "Recipe for the lemon cake"
+    },
+    {
+      "id": "rail",
+      "sender": "Coast Rail",
+      "subject": "Ticket: June 2, seat 24A"
+    }
+  ],
   "installCommand": "npx base-native add selection-bar",
   "manualImport": "import { SelectionBar } from 'base-native/selection-bar'",
-  "codeSample": "import { SelectionBar } from 'base-native/selection-bar'\n\nexport function SelectionBarSample() {\n  return <SelectionBar />\n}",
+  "codeSample": "import { SelectionBar } from 'base-native/selection-bar'\nimport { useState } from 'react'\n\nexport function SelectionBarSample() {\n  const [count, setCount] = useState(3)\n\n  function clearSelection() {\n    setCount(0)\n  }\n\n  return (\n    <SelectionBar\n      actions={[\n        { id: 'share', label: 'Share', icon: 'share' },\n        { id: 'delete', label: 'Delete', icon: 'delete', variant: 'destructive' },\n      ]}\n      count={count}\n      onClear={clearSelection}\n    />\n  )\n}",
   "api": [
+    {
+      "name": "count",
+      "kind": "number",
+      "notes": "How many things are selected. The bar is there while it is above 0."
+    },
+    {
+      "name": "actions",
+      "kind": "SelectionBarAction[]",
+      "notes": "Up to 4, each with id, label, icon and optionally variant 'destructive', disabled and onPress. None by default."
+    },
+    {
+      "name": "onClear",
+      "kind": "() => void",
+      "notes": "The person pressed the cross, or Escape on the web. Set your selection to nothing."
+    },
+    {
+      "name": "formatCount",
+      "kind": "(count: number) => string",
+      "notes": "The words of the count. Default '3 selected'."
+    },
+    {
+      "name": "clearLabel",
+      "kind": "string",
+      "notes": "The name of the cross for a screen reader. Default 'Clear selection'."
+    },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",

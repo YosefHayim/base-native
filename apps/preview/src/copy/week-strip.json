@@ -1,14 +1,154 @@
 {
   "title": "Week strip",
-  "description": "Pick a day from a row of weeks you swipe.",
-  "exampleTitle": "Example",
-  "exampleNote": "As it starts.",
-  "exampleName": "Default",
-  "exampleApi": "<WeekStrip />",
+  "description": "One week in a row. Swipe for the next, press a day, and the mark slides to it.",
+  "statesTitle": "What a day can show",
+  "statesNote": "The chosen day, today, marked days and days out of reach.",
+  "marksName": "Marks under days",
+  "marksApi": "<WeekStrip marks={marks} />",
+  "marksFormat": "events",
+  "limitsName": "Between two dates",
+  "limitsApi": "<WeekStrip minDate={first} maxDate={last} />",
+  "startName": "Week from Sunday",
+  "startApi": "<WeekStrip weekStartsOn={0} />",
+  "localeName": "Another language",
+  "localeApi": "<WeekStrip locale=\"pt-PT\" />",
+  "localePrevious": "Semana anterior",
+  "localeNext": "Semana seguinte",
+  "showcaseTitle": "Still Water Yoga",
+  "showcaseBook": "Book",
+  "showcaseBooked": "Booked",
+  "showcaseRest": "No classes on this day",
+  "showcaseMark": "class",
+  "showcaseMarks": "classes",
+  "showcaseClasses": [
+    {
+      "id": "sun",
+      "date": "2027-03-08",
+      "time": "07:30",
+      "name": "Sunrise flow",
+      "teacher": "Noa Levi"
+    },
+    {
+      "id": "yin",
+      "date": "2027-03-09",
+      "time": "08:00",
+      "name": "Slow yin",
+      "teacher": "Amara Okafor"
+    },
+    {
+      "id": "vin",
+      "date": "2027-03-09",
+      "time": "18:30",
+      "name": "Vinyasa",
+      "teacher": "Noa Levi"
+    },
+    {
+      "id": "back",
+      "date": "2027-03-10",
+      "time": "12:15",
+      "name": "Back care",
+      "teacher": "Jonas Weber"
+    },
+    {
+      "id": "flow",
+      "date": "2027-03-11",
+      "time": "07:30",
+      "name": "Sunrise flow",
+      "teacher": "Noa Levi"
+    },
+    {
+      "id": "rest",
+      "date": "2027-03-11",
+      "time": "19:30",
+      "name": "Evening rest",
+      "teacher": "Jonas Weber"
+    },
+    {
+      "id": "long",
+      "date": "2027-03-13",
+      "time": "10:00",
+      "name": "Long practice",
+      "teacher": "Amara Okafor"
+    },
+    {
+      "id": "next",
+      "date": "2027-03-16",
+      "time": "18:30",
+      "name": "Vinyasa",
+      "teacher": "Noa Levi"
+    },
+    {
+      "id": "after",
+      "date": "2027-03-18",
+      "time": "08:00",
+      "name": "Slow yin",
+      "teacher": "Amara Okafor"
+    }
+  ],
   "installCommand": "npx base-native add week-strip",
   "manualImport": "import { WeekStrip } from 'base-native/week-strip'",
-  "codeSample": "import { WeekStrip } from 'base-native/week-strip'\n\nexport function WeekStripSample() {\n  return <WeekStrip />\n}",
+  "codeSample": "import { WeekStrip } from 'base-native/week-strip'\nimport { useState } from 'react'\n\nexport function WeekStripSample() {\n  const [day, setDay] = useState(new Date(2027, 2, 9))\n\n  return <WeekStrip value={day} onValueChange={setDay} />\n}",
   "api": [
+    {
+      "name": "value",
+      "kind": "Date | null",
+      "notes": "The chosen day, when the app holds it."
+    },
+    {
+      "name": "defaultValue",
+      "kind": "Date | null",
+      "notes": "The day chosen at first. None by default."
+    },
+    {
+      "name": "onValueChange",
+      "kind": "(day: Date) => void",
+      "notes": "Told when another day is chosen."
+    },
+    {
+      "name": "marks",
+      "kind": "{ date: Date; count: number }[]",
+      "notes": "Dots under days, three at most. None by default."
+    },
+    {
+      "name": "formatMarks",
+      "kind": "(count: number) => string",
+      "notes": "How a screen reader says the marks. '2 marked' by default."
+    },
+    {
+      "name": "minDate",
+      "kind": "Date",
+      "notes": "The first day that can be chosen. No limit by default."
+    },
+    {
+      "name": "maxDate",
+      "kind": "Date",
+      "notes": "The last day that can be chosen. No limit by default."
+    },
+    {
+      "name": "weekStartsOn",
+      "kind": "0 | 1 | 2 | 3 | 4 | 5 | 6",
+      "notes": "First day of the week, 0 is Sunday. Monday (1) by default."
+    },
+    {
+      "name": "locale",
+      "kind": "string",
+      "notes": "Language of the day and month names. The device's by default."
+    },
+    {
+      "name": "previousLabel",
+      "kind": "string",
+      "notes": "Name of the back arrow. 'Previous week' by default."
+    },
+    {
+      "name": "nextLabel",
+      "kind": "string",
+      "notes": "Name of the forward arrow. 'Next week' by default."
+    },
+    {
+      "name": "todayLabel",
+      "kind": "string",
+      "notes": "What a screen reader adds to today. 'today' by default."
+    },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",

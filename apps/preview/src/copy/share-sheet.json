@@ -1,18 +1,116 @@
 {
   "title": "Share sheet",
-  "description": "People, apps and actions to send something to.",
-  "exampleTitle": "Example",
-  "exampleNote": "As it starts.",
-  "exampleName": "Default",
-  "exampleApi": "<ShareSheet />",
+  "description": "Send something to a person or an app without leaving the screen. Whoever you press shows when it was sent.",
+  "exampleTitle": "What the sheet holds",
+  "exampleNote": "Press a button to open each one.",
+  "peopleName": "People and places",
+  "peopleApi": "people, targets",
+  "actionsName": "Only actions",
+  "actionsApi": "actions",
+  "open": "Share",
+  "more": "Photo options",
+  "recipe": "Lemon olive oil cake",
+  "recipeAbout": "Maya's recipe, 1 hour",
+  "cakePicture": "A lemon cake with one piece taken out",
+  "sentTo": "Sent to",
+  "address": "https://supper.club/recipes/lemon-cake",
+  "photo": "Lisbon, May 9, 2027",
+  "noa": "Noa",
+  "omar": "Omar",
+  "maya": "Maya Chen",
+  "dad": "Dad",
+  "lior": "Lior",
+  "priya": "Priya",
+  "tom": "Tom",
+  "messages": "Messages",
+  "mail": "Mail",
+  "notes": "Notes",
+  "print": "Print",
+  "save": "Save recipe",
+  "download": "Download",
+  "delete": "Delete photo",
+  "shoppingList": "Add to shopping list",
   "installCommand": "npx base-native add share-sheet",
   "manualImport": "import { ShareSheet } from 'base-native/share-sheet'",
-  "codeSample": "import { ShareSheet } from 'base-native/share-sheet'\n\nexport function ShareSheetSample() {\n  return <ShareSheet />\n}",
+  "codeSample": "import { Button } from 'base-native/button'\nimport { ShareSheet } from 'base-native/share-sheet'\nimport { useState } from 'react'\n\nexport function ShareSheetSample() {\n  const [isOpen, setIsOpen] = useState(false)\n\n  function openSheet() {\n    setIsOpen(true)\n  }\n\n  return (\n    <>\n      <Button label=\"Share\" onPress={openSheet} />\n      <ShareSheet\n        onOpenChange={setIsOpen}\n        open={isOpen}\n        people={[{ id: 'noa', name: 'Noa' }]}\n        targets={[{ id: 'mail', label: 'Mail', icon: 'mail' }]}\n        title=\"Lemon olive oil cake\"\n        url=\"https://supper.club/recipes/lemon-cake\"\n      />\n    </>\n  )\n}",
   "api": [
+    {
+      "name": "title",
+      "kind": "string",
+      "notes": "What is being shared. Required."
+    },
+    {
+      "name": "url",
+      "kind": "string",
+      "notes": "Its address, shown with a copy button. None by default."
+    },
+    {
+      "name": "description",
+      "kind": "string",
+      "notes": "A quiet line under the title."
+    },
+    {
+      "name": "picture",
+      "kind": "ReactNode",
+      "notes": "A small picture of what is shared."
+    },
+    {
+      "name": "people",
+      "kind": "SharePerson[]",
+      "notes": "Each with id, name and optionally picture and onPress. A promise from onPress shows Sending until it ends. A long row swipes on phones and goes on in a second line on the web."
+    },
+    {
+      "name": "targets",
+      "kind": "ShareTarget[]",
+      "notes": "Apps or places, each with id, label, icon and onPress."
+    },
+    {
+      "name": "actions",
+      "kind": "ShareAction[]",
+      "notes": "Plain actions, each with id, label, icon and optionally variant 'destructive' and onPress."
+    },
+    {
+      "name": "open",
+      "kind": "boolean",
+      "notes": "Whether the sheet is open, when your app holds that."
+    },
+    {
+      "name": "defaultOpen",
+      "kind": "boolean",
+      "notes": "Whether it starts open. Default false."
+    },
+    {
+      "name": "onOpenChange",
+      "kind": "(open: boolean) => void",
+      "notes": "The person closed it."
+    },
+    { "name": "sendingLabel", "kind": "string", "notes": "Default 'Sending'." },
+    {
+      "name": "sentLabel",
+      "kind": "string",
+      "notes": "Under a person or app that got it. Default 'Sent'."
+    },
+    {
+      "name": "doneLabel",
+      "kind": "string",
+      "notes": "Beside a finished action. Default 'Done'."
+    },
+    {
+      "name": "failedLabel",
+      "kind": "string",
+      "notes": "When the promise fails. Default 'Try again'."
+    },
+    { "name": "copyLabel", "kind": "string", "notes": "Default 'Copy'." },
+    { "name": "copiedLabel", "kind": "string", "notes": "Default 'Copied'." },
+    {
+      "name": "formatSent",
+      "kind": "(name: string) => string",
+      "notes": "What a screen reader hears. Default 'Sent to Noa'."
+    },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
-      "notes": "Extra layout on the outside, such as a width."
+      "notes": "Extra layout on the content of the sheet."
     }
   ]
 }

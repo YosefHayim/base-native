@@ -2,7 +2,12 @@ import { PasswordField } from 'base-native/password-field'
 
 import copy from '@/copy/password-field.json'
 
-import { createPlayground } from '../playground-section/playground'
+import {
+  changesSetting,
+  createPlayground,
+} from '../playground-section/playground'
+
+const fieldWidth = { width: 260 }
 
 export const passwordFieldPlayground = createPlayground({
   control: PasswordField,
@@ -10,5 +15,14 @@ export const passwordFieldPlayground = createPlayground({
   importsByPath: {
     'base-native/password-field': { PasswordField },
   },
-  start: <PasswordField />,
+  start: (
+    <PasswordField
+      label={copy.playgroundLabel}
+      purpose="new"
+      style={fieldWidth}
+      value=""
+      onValueChange={changesSetting('value')}
+    />
+  ),
+  leavesOut: ['defaultValue', 'strength'],
 })

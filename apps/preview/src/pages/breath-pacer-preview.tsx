@@ -1,16 +1,117 @@
 import { BreathPacer } from 'base-native/breath-pacer'
+import { Button } from 'base-native/button'
+import { createTheme } from 'base-native/theme'
+import { ThemeProvider } from 'base-native/theme-provider'
+import { useState, useSyncExternalStore } from 'react'
+import { StyleSheet, View } from 'react-native'
 
 import copy from '@/copy/breath-pacer.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
+import {
+  readBuiltPageTheme,
+  readThemeMode,
+  subscribeToTheme,
+} from '@/docs/theme-document'
+
+const boxPattern = { in: 4, holdFull: 4, out: 4, holdEmpty: 4 }
+const evenPattern = { in: 5.5, out: 5.5 }
+const greenTheme = createTheme({ brand: '#0f7b6c' })
+
+const spanishLabels = {
+  in: copy.wordsIn,
+  holdFull: copy.wordsHold,
+  out: copy.wordsOut,
+}
 
 export function BreathPacerPreview() {
   return (
     <SampleBoard>
-      <SampleGroup note={copy.exampleNote} title={copy.exampleTitle}>
-        <SampleCase api={copy.exampleApi} name={copy.exampleName} span="half">
-          <BreathPacer />
+      <SampleGroup note={copy.patternNote} title={copy.patternTitle}>
+        <SampleCase api={copy.boxApi} name={copy.boxName} span="half">
+          <BreathPacer pattern={boxPattern} />
+        </SampleCase>
+
+        <SampleCase api={copy.evenApi} name={copy.evenName} span="half">
+          <GreenPacer />
+        </SampleCase>
+      </SampleGroup>
+
+      <SampleGroup note={copy.useNote} title={copy.useTitle}>
+        <SampleCase api={copy.wordsApi} name={copy.wordsName} span="half">
+          <BreathPacer
+            pauseLabel={copy.wordsPause}
+            phaseLabels={spanishLabels}
+            size="sm"
+            startLabel={copy.wordsStart}
+          />
+        </SampleCase>
+
+        <SampleCase api={copy.appApi} name={copy.appName} span="half">
+          <OneCalmBreath />
         </SampleCase>
       </SampleGroup>
     </SampleBoard>
   )
 }
+
+// The outermost theme colors the whole web page. This one repeats the docs' own
+// colors, so the green stays inside this example.
+function GreenPacer() {
+  const docsMode = useSyncExternalStore(
+    subscribeToTheme,
+    readThemeMode,
+    readBuiltPageTheme,
+  )
+
+  return (
+    <ThemeProvider colorMode="system">
+      <ThemeProvider colorMode={docsMode} theme={greenTheme}>
+        <BreathPacer pattern={evenPattern} />
+      </ThemeProvider>
+    </ThemeProvider>
+  )
+}
+
+function OneCalmBreath() {
+  const [isRunning, setIsRunning] = useState(false)
+
+  function startOrPause() {
+    setIsRunning(isRunning == false)
+  }
+
+  function pickButtonLabel() {
+    if (isRunning) {
+      return copy.appPause
+    }
+
+    return copy.appStart
+  }
+
+  return (
+    <View style={looks.pacerAndButton}>
+      <BreathPacer
+        onRunningChange={setIsRunning}
+        pattern={evenPattern}
+        pressable={false}
+        rounds={1}
+        running={isRunning}
+        size="sm"
+      />
+
+      <Button
+        entrance="none"
+        label={pickButtonLabel()}
+        onPress={startOrPause}
+        size="sm"
+        variant="outline"
+      />
+    </View>
+  )
+}
+
+const looks = StyleSheet.create({
+  pacerAndButton: {
+    alignItems: 'center',
+    gap: 18,
+  },
+})

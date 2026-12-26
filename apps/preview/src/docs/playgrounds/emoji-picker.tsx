@@ -4,11 +4,13 @@ import copy from '@/copy/emoji-picker.json'
 
 import { createPlayground } from '../playground-section/playground'
 
+const pickerWidth = { width: 320 }
+
 export const emojiPickerPlayground = createPlayground({
   control: EmojiPicker,
   apiRows: copy.api,
   importsByPath: {
     'base-native/emoji-picker': { EmojiPicker },
   },
-  start: <EmojiPicker />,
+  start: <EmojiPicker style={pickerWidth} />,
 })

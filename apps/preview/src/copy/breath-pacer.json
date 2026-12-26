@@ -1,18 +1,111 @@
 {
   "title": "Breath pacer",
-  "description": "A soft shape that opens and closes, to breathe along with.",
-  "exampleTitle": "Example",
-  "exampleNote": "As it starts.",
-  "exampleName": "Default",
-  "exampleApi": "<BreathPacer />",
+  "description": "A flower that opens and folds so slowly that you breathe along without reading.",
+  "showcaseTitle": "Before you sleep",
+  "showcaseLine": "In for 4, hold for 7, out for 8",
+  "showcaseReady": "Four rounds",
+  "showcaseReadyHint": "A little over a minute",
+  "showcaseRound": "Round",
+  "showcaseOf": "of",
+  "showcaseBreathingHint": "Press the flower to pause",
+  "showcasePausedHint": "It waits where you stopped",
+  "showcaseDone": "Four rounds done",
+  "showcaseDoneHint": "Good night",
+  "showcaseBegin": "Begin",
+  "showcaseGoOn": "Go on",
+  "showcaseAgain": "Once more",
+  "patternTitle": "Pattern",
+  "patternNote": "Seconds for each part. The ring shows the whole round, each part as long as it lasts.",
+  "boxName": "Box breathing",
+  "boxApi": "pattern={{ in: 4, holdFull: 4,\n  out: 4, holdEmpty: 4 }}",
+  "evenName": "Slow and even, in green",
+  "evenApi": "pattern={{ in: 5.5, out: 5.5 }}",
+  "useTitle": "Words and buttons",
+  "useNote": "Every word is yours, and so is the button if you want it elsewhere.",
+  "wordsName": "Small, in Spanish",
+  "wordsApi": "size=\"sm\"\nphaseLabels={{ in: 'Inspira', … }}",
+  "wordsIn": "Inspira",
+  "wordsHold": "Mantén",
+  "wordsOut": "Espira",
+  "wordsStart": "Empezar",
+  "wordsPause": "Pausar",
+  "appName": "Started by its own button",
+  "appApi": "pressable={false}\nrunning={isRunning}",
+  "appStart": "One calm breath",
+  "appPause": "Pause",
   "installCommand": "npx base-native add breath-pacer",
   "manualImport": "import { BreathPacer } from 'base-native/breath-pacer'",
-  "codeSample": "import { BreathPacer } from 'base-native/breath-pacer'\n\nexport function BreathPacerSample() {\n  return <BreathPacer />\n}",
+  "codeSample": "import { BreathPacer } from 'base-native/breath-pacer'\n\nconst sleepPattern = { in: 4, holdFull: 7, out: 8 }\n\nexport function BeforeYouSleep() {\n  return <BreathPacer pattern={sleepPattern} rounds={4} />\n}",
   "api": [
+    {
+      "name": "pattern",
+      "kind": "BreathPattern",
+      "notes": "Seconds for each part of a round: in, holdFull, out and holdEmpty. A hold that is left out is skipped, in and out last at least 1 second. Default 4, 7 and 8."
+    },
+    {
+      "name": "rounds",
+      "kind": "number",
+      "notes": "How many rounds until it stops by itself. Without it, it goes on until it is paused."
+    },
+    {
+      "name": "running",
+      "kind": "boolean",
+      "notes": "Whether it moves, when your app decides. Off means paused: it goes on where it stopped."
+    },
+    {
+      "name": "defaultRunning",
+      "kind": "boolean",
+      "notes": "Whether it moves at the start, when the control decides. Off by default."
+    },
+    {
+      "name": "onRunningChange",
+      "kind": "(isRunning: boolean) => void",
+      "notes": "Runs when a press starts or pauses it, and when the last round ends."
+    },
+    {
+      "name": "onRoundEnd",
+      "kind": "(finishedRounds: number) => void",
+      "notes": "Runs after each round, with how many are done."
+    },
+    {
+      "name": "onFinish",
+      "kind": "() => void",
+      "notes": "Runs once after the last round."
+    },
+    {
+      "name": "pressable",
+      "kind": "boolean",
+      "notes": "Whether the flower is the button that starts and pauses. On by default."
+    },
+    {
+      "name": "quiet",
+      "kind": "boolean",
+      "notes": "Keeps a screen reader from saying each part, for when your app plays its own voice. Off by default."
+    },
+    {
+      "name": "size",
+      "kind": "sm | md | lg",
+      "notes": "168, 244 or 304 wide. Default md."
+    },
+    {
+      "name": "phaseLabels",
+      "kind": "Partial<Record<BreathPhase, string>>",
+      "notes": "One short word each for in, holdFull, out and holdEmpty. Default In, Hold, Out and Hold."
+    },
+    {
+      "name": "startLabel",
+      "kind": "string",
+      "notes": "The word in the middle while it stands still, and the name of the button. Default Start."
+    },
+    {
+      "name": "pauseLabel",
+      "kind": "string",
+      "notes": "What a screen reader calls the button while it moves. Default Pause."
+    },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
-      "notes": "Extra layout on the outside, such as a width."
+      "notes": "Extra layout on the outside, such as a margin."
     }
   ]
 }

@@ -1,14 +1,132 @@
 {
   "title": "Sticker peel",
-  "description": "Peel a sticker off its sheet and put it anywhere.",
-  "exampleTitle": "Example",
-  "exampleNote": "As it starts.",
-  "exampleName": "Default",
-  "exampleApi": "<StickerPeel />",
+  "description": "A sheet of stickers to peel off and press onto anything: a page, a photo, a card.",
+  "stickers": {
+    "tile": "Blue tile",
+    "bridge": "Dom Luís bridge",
+    "boat": "Rabelo boat",
+    "port": "Port wine",
+    "tram": "Tram",
+    "sardine": "Sardine"
+  },
+  "showcaseTitle": "Porto",
+  "showcaseDates": "14 and 15 May 2027",
+  "showcaseDays": [
+    {
+      "day": "Fri",
+      "words": "Tram 1 to the sea, sardines for lunch."
+    },
+    {
+      "day": "Sat",
+      "words": "Three ports in Gaia before noon."
+    }
+  ],
+  "showcaseHint": "Peel one off and press it on the page",
+  "showcaseOf": "of",
+  "showcaseUsed": "stickers used",
+  "showcaseClear": "Clear the page",
+  "contentTitle": "What it goes on",
+  "contentNote": "children is the page. Any view works. Stickers stick to its whole width and height.",
+  "lidName": "A picnic box",
+  "lidApi": "defaultPlaced={[…]}",
+  "lidWords": "Douro picnics, since 2027",
+  "maxName": "Only two fit",
+  "maxApi": "max={2}",
+  "maxTitle": "Pick your two",
+  "maxNote": "The rest waits until one comes back.",
+  "sizeTitle": "Size and shape",
+  "sizeNote": "size is sm, md or lg. outline cuts the paper: square, circle or your own path.",
+  "smallName": "Small",
+  "smallApi": "size=\"sm\"",
+  "smallWords": "Sm. notebook, no. 4",
+  "largeName": "Large",
+  "largeApi": "size=\"lg\"",
+  "largeWords": "Suitcase",
+  "playgroundWords": "Trip to Lisbon",
   "installCommand": "npx base-native add sticker-peel",
   "manualImport": "import { StickerPeel } from 'base-native/sticker-peel'",
-  "codeSample": "import { StickerPeel } from 'base-native/sticker-peel'\n\nexport function StickerPeelSample() {\n  return <StickerPeel />\n}",
+  "codeSample": "import { Flag } from 'base-native/flag'\nimport { Icon } from 'base-native/icon'\nimport { StickerPeel } from 'base-native/sticker-peel'\nimport { StyleSheet, View } from 'react-native'\n\nconst stickers = [\n  {\n    id: 'flag',\n    label: 'Portugal',\n    outline: 'circle',\n    content: <Flag code=\"PT\" height={56} shape=\"circle\" width={56} />,\n  },\n  {\n    id: 'train',\n    label: 'Train',\n    content: <Icon color=\"#1d2f4a\" height={40} name=\"train\" width={40} />,\n  },\n]\n\nexport function StickerPeelSample() {\n  return (\n    <StickerPeel stickers={stickers}>\n      <View style={looks.page} />\n    </StickerPeel>\n  )\n}\n\nconst looks = StyleSheet.create({\n  page: {\n    height: 240,\n    borderRadius: 16,\n    backgroundColor: '#f7eedb',\n  },\n})",
   "api": [
+    {
+      "name": "stickers",
+      "kind": "Sticker[]",
+      "notes": "The stickers on the sheet, each with an id, a label for screen readers, content to draw and an outline: square, circle or an SVG path in a box of 100 by 100. Each can be used once. Required."
+    },
+    {
+      "name": "children",
+      "kind": "ReactNode",
+      "notes": "What the stickers go on. Required."
+    },
+    {
+      "name": "placed",
+      "kind": "PlacedSticker[]",
+      "notes": "The stickers on the page, when your app holds them: the sticker's id, x and y of its middle as shares of the page from 0 to 1, and its angle in degrees. The last one lies on top."
+    },
+    {
+      "name": "defaultPlaced",
+      "kind": "PlacedSticker[]",
+      "notes": "The stickers on the page at the start. Default none."
+    },
+    {
+      "name": "onPlacedChange",
+      "kind": "(placed: PlacedSticker[]) => void",
+      "notes": "Runs when a sticker is put on, moved, turned or taken off."
+    },
+    {
+      "name": "max",
+      "kind": "number",
+      "notes": "The most stickers on the page. Default all of them."
+    },
+    {
+      "name": "freePlaces",
+      "kind": "StickerPlace[]",
+      "notes": "Where a press may put a sticker, so it stays off your words. It takes the emptiest one. Dragging goes anywhere. Default all nine: topLeft, top, topRight, left, middle, right, bottomLeft, bottom and bottomRight."
+    },
+    {
+      "name": "size",
+      "kind": "sm | md | lg",
+      "notes": "Side of a sticker: 56, 72 or 100. Default md."
+    },
+    {
+      "name": "disabled",
+      "kind": "boolean",
+      "notes": "Keeps every sticker where it is. Off by default."
+    },
+    {
+      "name": "sheetLabel",
+      "kind": "string",
+      "notes": "What a screen reader calls the sheet. Default Sticker sheet."
+    },
+    {
+      "name": "hint",
+      "kind": "string",
+      "notes": "What a screen reader says about a sticker on the sheet. Default that a press puts it on the page and the arrow keys move it."
+    },
+    {
+      "name": "placeLabels",
+      "kind": "Partial<Record<StickerPlace, string>>",
+      "notes": "Words for the nine places: topLeft, top, topRight, left, middle, right, bottomLeft, bottom and bottomRight. Default in English."
+    },
+    {
+      "name": "placedLabel",
+      "kind": "(label: string, place: string) => string",
+      "notes": "Words for a sticker on the page. Default its label and its place."
+    },
+    {
+      "name": "returnedLabel",
+      "kind": "(label: string) => string",
+      "notes": "Said when a sticker is back. Default its label and back on the sheet."
+    },
+    {
+      "name": "putLabel",
+      "kind": "(place: string) => string",
+      "notes": "The name of the screen reader action for each place. Default Put on the page and the place."
+    },
+    {
+      "name": "takeOffLabel",
+      "kind": "string",
+      "notes": "The name of the screen reader action that takes a sticker off. Default Put back on the sheet."
+    },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",

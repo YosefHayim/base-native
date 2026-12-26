@@ -2,7 +2,12 @@ import { CascadePicker } from 'base-native/cascade-picker'
 
 import copy from '@/copy/cascade-picker.json'
 
-import { createPlayground } from '../playground-section/playground'
+import {
+  changesSetting,
+  createPlayground,
+} from '../playground-section/playground'
+
+const pickerWidth = { width: 320 }
 
 export const cascadePickerPlayground = createPlayground({
   control: CascadePicker,
@@ -10,5 +15,30 @@ export const cascadePickerPlayground = createPlayground({
   importsByPath: {
     'base-native/cascade-picker': { CascadePicker },
   },
-  start: <CascadePicker />,
+  start: (
+    <CascadePicker
+      label={copy.label}
+      options={[
+        {
+          id: 'lisboa',
+          label: 'Lisboa',
+          children: [
+            { id: 'alfama', label: 'Alfama' },
+            { id: 'estrela', label: 'Estrela' },
+          ],
+        },
+        {
+          id: 'porto',
+          label: 'Porto',
+          children: [{ id: 'cedofeita', label: 'Cedofeita' }],
+        },
+      ]}
+      placeholder={copy.placeholder}
+      search={false}
+      style={pickerWidth}
+      value={['lisboa']}
+      onValueChange={changesSetting('value')}
+    />
+  ),
+  leavesOut: ['defaultValue'],
 })

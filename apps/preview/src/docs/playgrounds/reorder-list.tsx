@@ -2,7 +2,12 @@ import { ReorderList } from 'base-native/reorder-list'
 
 import copy from '@/copy/reorder-list.json'
 
-import { createPlayground } from '../playground-section/playground'
+import {
+  changesSetting,
+  createPlayground,
+} from '../playground-section/playground'
+
+const stageWidth = { width: 300 }
 
 export const reorderListPlayground = createPlayground({
   control: ReorderList,
@@ -10,5 +15,19 @@ export const reorderListPlayground = createPlayground({
   importsByPath: {
     'base-native/reorder-list': { ReorderList },
   },
-  start: <ReorderList />,
+  start: (
+    <ReorderList
+      items={copy.heightsItems}
+      label={copy.heightsLabel}
+      layout="handle"
+      maxHeight={320}
+      onItemsChange={changesSetting('items')}
+      style={stageWidth}
+    />
+  ),
+  leavesOut: ['defaultItems'],
+  kinds: {
+    maxHeight: { type: 'number', least: 160, most: 400, step: 20 },
+  },
+  dataTypes: { items: 'ReorderListItem[]' },
 })

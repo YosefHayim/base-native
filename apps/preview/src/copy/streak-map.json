@@ -1,14 +1,100 @@
 {
   "title": "Streak map",
-  "description": "Months of days at a glance, darker where more was done.",
-  "exampleTitle": "Example",
-  "exampleNote": "As it starts.",
-  "exampleName": "Default",
-  "exampleApi": "<StreakMap />",
+  "description": "Months of days at a glance, stronger where more was done. Press a day, or slide over the map to read one after the other.",
+  "sizesTitle": "Sizes",
+  "sizesNote": "As many weeks as fit the width, the newest always in sight.",
+  "smallName": "Small",
+  "smallApi": "<StreakMap days={days} size=\"sm\" />",
+  "mediumName": "Medium",
+  "mediumApi": "<StreakMap days={days} />",
+  "largeName": "Large",
+  "largeApi": "<StreakMap days={days} size=\"lg\" />",
+  "levelsName": "Your own steps",
+  "levelsApi": "<StreakMap days={days} levels={[2, 4, 6, 8]} />",
+  "showcaseTitle": "Reading, 2027",
+  "showcaseStreak": "Longest streak",
+  "showcaseDays": "days",
+  "showcasePages": "pages on",
+  "showcaseNoRecord": "No record on",
   "installCommand": "npx base-native add streak-map",
   "manualImport": "import { StreakMap } from 'base-native/streak-map'",
-  "codeSample": "import { StreakMap } from 'base-native/streak-map'\n\nexport function StreakMapSample() {\n  return <StreakMap />\n}",
+  "codeSample": "import { StreakMap } from 'base-native/streak-map'\n\nconst workouts = { '2027-03-10': 1, '2027-03-11': 0, '2027-03-12': 3 }\n\nexport function StreakMapSample() {\n  return <StreakMap days={workouts} />\n}",
   "api": [
+    {
+      "name": "days",
+      "kind": "Record<string, number>",
+      "notes": "Amounts by date, written '2027-03-12'. A date left out is drawn differently from 0."
+    },
+    {
+      "name": "from",
+      "kind": "Date",
+      "notes": "The first day shown. The earliest date in days by default."
+    },
+    {
+      "name": "to",
+      "kind": "Date",
+      "notes": "The last day shown. The latest date in days by default."
+    },
+    {
+      "name": "value",
+      "kind": "Date | null",
+      "notes": "The chosen day, when the app holds it."
+    },
+    {
+      "name": "defaultValue",
+      "kind": "Date | null",
+      "notes": "The day chosen at first. None by default."
+    },
+    {
+      "name": "onValueChange",
+      "kind": "(day: Date) => void",
+      "notes": "Told when another day is chosen, also for each day a finger slides over."
+    },
+    {
+      "name": "levels",
+      "kind": "number[]",
+      "notes": "The amounts where steps 2 to 5 begin. Spread up to the largest day by default."
+    },
+    {
+      "name": "formatDay",
+      "kind": "(day: Date, amount: number | undefined) => string",
+      "notes": "The line under the map. '3 on 12 March' by default."
+    },
+    {
+      "name": "formatSummary",
+      "kind": "(activeDays: number) => string",
+      "notes": "The line when no day is chosen. '12 active days' by default."
+    },
+    {
+      "name": "weekStartsOn",
+      "kind": "0 | 1 | 2 | 3 | 4 | 5 | 6",
+      "notes": "First day of the week, 0 is Sunday. Monday (1) by default."
+    },
+    {
+      "name": "locale",
+      "kind": "string",
+      "notes": "Language of the month and day names. The device's by default."
+    },
+    {
+      "name": "size",
+      "kind": "'sm' | 'md' | 'lg'",
+      "notes": "Size of a square. 'md' by default."
+    },
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "Name a screen reader says. 'Activity' by default."
+    },
+    {
+      "name": "lessLabel",
+      "kind": "string",
+      "notes": "Start of the key. 'Less' by default."
+    },
+    {
+      "name": "moreLabel",
+      "kind": "string",
+      "notes": "End of the key. 'More' by default."
+    },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",

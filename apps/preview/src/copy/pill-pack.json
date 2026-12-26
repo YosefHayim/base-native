@@ -1,14 +1,124 @@
 {
   "title": "Pill pack",
-  "description": "A pack of pills you press out of the foil, day by day.",
-  "exampleTitle": "Example",
-  "exampleNote": "As it starts.",
-  "exampleName": "Default",
-  "exampleApi": "<PillPack />",
+  "description": "A blister pack you press pill by pill. One look tells which days are done.",
+  "showcaseTitle": "Vitamin D",
+  "showcaseSchedule": "One a day, with breakfast",
+  "showcasePack": "Vitamin D3, 1000 IU",
+  "showcaseMonth": "January",
+  "showcaseOf": "of",
+  "showcaseTaken": "taken",
+  "showcaseRefill": "Next pack by",
+  "showcaseNextDay": "Next day",
+  "showcaseAgain": "Back to Thursday",
+  "weekdays": [
+    { "label": "Mon", "name": "Monday" },
+    { "label": "Tue", "name": "Tuesday" },
+    { "label": "Wed", "name": "Wednesday" },
+    { "label": "Thu", "name": "Thursday" },
+    { "label": "Fri", "name": "Friday" },
+    { "label": "Sat", "name": "Saturday" },
+    { "label": "Sun", "name": "Sunday" }
+  ],
+  "sampleLabel": "Vitamin D3",
+  "shapeTitle": "Pills",
+  "shapeNote": "shape and color belong to each dose, so one pack can hold several kinds.",
+  "mixedName": "Four shapes",
+  "mixedApi": "shape: 'round' | 'capsule' | 'softgel' | 'pair'",
+  "mixedLabel": "Travel box, one day",
+  "mixedMorning": "Morning",
+  "mixedNoon": "Noon",
+  "mixedEvening": "Evening",
+  "mixedNight": "Night",
+  "largeName": "Large",
+  "largeApi": "size=\"lg\"\ncolumns={3}",
+  "largeLabel": "Antibiotic, day 2 of 7",
+  "lockTitle": "What can be pressed",
+  "lockNote": "A dose that is waiting stays closed until your app says it is due.",
+  "freeName": "Without a schedule",
+  "freeApi": "lockWaiting={false}",
+  "freeLabel": "Allergy tablets, when needed",
+  "disabledName": "To look at",
+  "disabledApi": "disabled",
+  "disabledLabel": "Last week, Noa",
   "installCommand": "npx base-native add pill-pack",
   "manualImport": "import { PillPack } from 'base-native/pill-pack'",
-  "codeSample": "import { PillPack } from 'base-native/pill-pack'\n\nexport function PillPackSample() {\n  return <PillPack />\n}",
+  "codeSample": "import { PillPack, type PillDose } from 'base-native/pill-pack'\nimport { useState } from 'react'\n\nconst doses: PillDose[] = [\n  { id: 'mon', label: 'Mon', spokenLabel: 'Monday', state: 'missed' },\n  { id: 'tue', label: 'Tue', spokenLabel: 'Tuesday', state: 'due' },\n  { id: 'wed', label: 'Wed', spokenLabel: 'Wednesday' },\n]\n\nexport function VitaminPack() {\n  const [takenIds, setTakenIds] = useState<string[]>([])\n\n  return (\n    <PillPack\n      columns={3}\n      doses={doses}\n      label=\"Vitamin D3\"\n      onValueChange={setTakenIds}\n      value={takenIds}\n    />\n  )\n}",
   "api": [
+    {
+      "name": "doses",
+      "kind": "PillDose[]",
+      "notes": "Each blister in order: id, label, and if you like spokenLabel, state (waiting, due or missed, default waiting), shape (round, capsule, softgel or pair, default round) and color. Required."
+    },
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "What the pack holds, printed on its lower edge and spoken as its name. Required."
+    },
+    {
+      "name": "value",
+      "kind": "string[]",
+      "notes": "The ids of the doses that were taken, when your app holds them."
+    },
+    {
+      "name": "defaultValue",
+      "kind": "string[]",
+      "notes": "The taken doses at the start, when the pack holds them. Empty by default."
+    },
+    {
+      "name": "onValueChange",
+      "kind": "(takenIds: string[]) => void",
+      "notes": "Runs when a pill is pressed out or put back."
+    },
+    {
+      "name": "columns",
+      "kind": "number",
+      "notes": "Blisters in a row. Default 7, a week."
+    },
+    {
+      "name": "size",
+      "kind": "sm | md | lg",
+      "notes": "The largest a blister may grow. It shrinks to fit a narrow place. Default md."
+    },
+    {
+      "name": "lockWaiting",
+      "kind": "boolean",
+      "notes": "Whether doses that are not due yet stay closed. On by default."
+    },
+    {
+      "name": "undoSeconds",
+      "kind": "number",
+      "notes": "How long a pressed pill can be put back. Default 8. With 0 there is no way back."
+    },
+    {
+      "name": "disabled",
+      "kind": "boolean",
+      "notes": "Only shows the pack. Off by default."
+    },
+    {
+      "name": "dueLabel",
+      "kind": "string",
+      "notes": "What a screen reader says after a dose that is due. Default due now, not taken."
+    },
+    {
+      "name": "missedLabel",
+      "kind": "string",
+      "notes": "The same for a missed dose. Default missed, not taken."
+    },
+    {
+      "name": "waitingLabel",
+      "kind": "string",
+      "notes": "The same for a dose that is still to come. Default not yet due."
+    },
+    {
+      "name": "takenLabel",
+      "kind": "string",
+      "notes": "The word after a taken dose, spoken and shown on the lower edge. Default taken."
+    },
+    {
+      "name": "putBackLabel",
+      "kind": "string",
+      "notes": "The button that puts the last pill back. Default Put back."
+    },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
