@@ -22,6 +22,7 @@ import { CheckMark } from './check-mark'
 import { Entrance, type EntrancePreset } from './entrance'
 import { type LeaveTimer, startLeaveTimer } from './leave-timer'
 import { CloseMark, InfoMark, WarningMark } from './marks'
+import { canUseNativeDriver } from './native-driver'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
@@ -692,13 +693,13 @@ function playEntrance(
   const fade = Animated.timing(opacity, {
     toValue: 1,
     duration: ENTRANCE_MILLISECONDS,
-    useNativeDriver: true,
+    useNativeDriver: canUseNativeDriver(),
   })
 
   const rise = Animated.timing(slide, {
     toValue: 0,
     duration: pickMotionMilliseconds(isMotionReduced, ENTRANCE_MILLISECONDS),
-    useNativeDriver: true,
+    useNativeDriver: canUseNativeDriver(),
   })
 
   Animated.parallel([fade, rise]).start()

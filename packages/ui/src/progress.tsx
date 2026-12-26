@@ -9,6 +9,7 @@ import {
 } from 'react-native'
 
 import { Entrance, type EntrancePreset } from './entrance'
+import { canUseNativeDriver } from './native-driver'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
@@ -68,7 +69,7 @@ export function Progress({ value, style, entrance = 'rise' }: ProgressProps) {
       Animated.timing(shift, {
         toValue: nextShift,
         duration: pickMotionMilliseconds(isMotionReduced, splashMilliseconds),
-        useNativeDriver: true,
+        useNativeDriver: canUseNativeDriver(),
       }).start()
     },
     [clampedProgress, isMotionReduced, shift, trackWidth],

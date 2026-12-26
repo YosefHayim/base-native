@@ -35,7 +35,8 @@ interface SignaturePadProps {
   value?: readonly SignatureStroke[]
   defaultValue?: readonly SignatureStroke[]
   onValueChange?: (strokes: readonly SignatureStroke[]) => void
-  onEnd?: (strokes: readonly SignatureStroke[]) => void
+  onStrokeStart?: () => void
+  onStrokeEnd?: (strokes: readonly SignatureStroke[]) => void
   disabled?: boolean
   invalid?: boolean
   placeholder?: string
@@ -61,7 +62,8 @@ export function SignaturePad({
   value,
   defaultValue = NO_STROKES,
   onValueChange,
-  onEnd,
+  onStrokeStart,
+  onStrokeEnd,
   disabled = false,
   invalid = false,
   placeholder = 'Sign here',
@@ -107,6 +109,7 @@ export function SignaturePad({
 
     pointsInHand.current = [firstPoint]
     setStrokeInHand([firstPoint])
+    onStrokeStart?.()
 
     // On Android this stops the page from scrolling under the finger.
     return true
@@ -139,7 +142,7 @@ export function SignaturePad({
     pointsInHand.current = []
     setStrokeInHand([])
     changeStrokes(nextStrokes)
-    onEnd?.(nextStrokes)
+    onStrokeEnd?.(nextStrokes)
   }
 
   function undoStroke() {

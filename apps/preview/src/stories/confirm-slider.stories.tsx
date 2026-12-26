@@ -69,11 +69,33 @@ async function bookOnSecondTry({ canvas, userEvent }: PlayStep) {
   await userEvent.keyboard('{/Enter}')
 }
 
+async function confirmWithAScreenReader({ canvas, userEvent }: PlayStep) {
+  const album = canvas.getByRole('button', { name: copy.albumLabel })
+
+  await userEvent.pointer([
+    { target: album, keys: '[MouseLeft>]' },
+    { target: document.body, keys: '[/MouseLeft]' },
+  ])
+  await expect(album).toHaveAccessibleName(copy.albumLabel)
+
+  // A screen reader presses like this, without a mouse or a finger.
+  album.click()
+
+  await waitFor(function expectDeleted() {
+    expect(album).toHaveAccessibleName(copy.albumDone)
+  })
+}
+
 const LONG_WAIT = { timeout: 6000 }
 
 export const PayBill: Story = { play: payByHoldingEnter }
 
 export const HoldToDelete: Story = { render: showExamples, play: deleteAlbum }
+
+export const ScreenReaderAfterLetGo: Story = {
+  render: showExamples,
+  play: confirmWithAScreenReader,
+}
 
 export const BackAfterError: Story = {
   render: showExamples,

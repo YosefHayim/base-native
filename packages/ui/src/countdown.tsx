@@ -144,6 +144,12 @@ function useMillisecondsLeft(
       // Reads the clock on every tick. Counting the ticks would go wrong when the
       // phone or the browser tab sleeps.
       function tick() {
+        // Without a real date it shows zeros, but nothing has ended.
+        if (Number.isNaN(endsAt)) {
+          setMillisecondsLeft(0)
+          return
+        }
+
         const timeLeft = readTimeLeft(endsAt, Date.now())
 
         setMillisecondsLeft(timeLeft)

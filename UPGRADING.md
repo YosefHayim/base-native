@@ -96,6 +96,8 @@ Every control uses `xs`, `sm`, `md`, `lg` and `xl`.
 | Tree view                            | `density` → `size`                                                                                                                                                                          |
 | Wheel picker                         | `chosenIds` → `value`, `defaultChosenIds` → `defaultValue`                                                                                                                                  |
 
+The code block no longer exports `copyCode`. For a button that copies, use `CopyButton` from `base-native/copy-button`. In copied files the function is now `copyText`, in the `copy-text.ts` that comes with the code block.
+
 ## Page sections
 
 | Section                                                                  | Before → now                                 |

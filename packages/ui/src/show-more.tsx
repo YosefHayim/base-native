@@ -1,4 +1,4 @@
-import { type ReactNode, useEffect, useId, useState } from 'react'
+import { Children, type ReactNode, useEffect, useId, useState } from 'react'
 import {
   Animated,
   Easing,
@@ -183,11 +183,25 @@ function useOpenProgress(isOpen: boolean): Animated.Value {
 function ShowMoreContent({ children }: ShowMoreContentProps) {
   const looks = useLooks(describeLooks)
 
-  if (typeof children == 'string') {
+  if (areOnlyWords(children)) {
     return <Text style={looks.words}>{children}</Text>
   }
 
   return children
+}
+
+// `Hello {name}` reaches this as a list of words, and a phone only shows words
+// inside a Text.
+export function areOnlyWords(children: ReactNode): boolean {
+  const pieces = Children.toArray(children)
+
+  if (pieces.length == 0) {
+    return false
+  }
+
+  return pieces.every(function isWordOrNumber(piece) {
+    return typeof piece == 'string' || typeof piece == 'number'
+  })
 }
 
 function Fade({ color }: FadeProps) {
