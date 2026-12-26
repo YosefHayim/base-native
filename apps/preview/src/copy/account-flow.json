@@ -1,0 +1,20 @@
+{
+  "title": "Account screens",
+  "line": "The first phone is one working flow. The right password is bread-and-butter and the right code is 204060. Anything else shows how a mistake looks.",
+  "flowName": "The whole flow, click through it",
+  "signInName": "Sign in",
+  "signUpName": "Sign up",
+  "forgotName": "Forgot password",
+  "codeName": "Code from email",
+  "passwordName": "New password",
+  "email": "noa.levi@example.com",
+  "codeLine": "Type your email and we'll send you a code to choose a new one.",
+  "sendCode": "Send the code",
+  "rightPassword": "bread-and-butter",
+  "wrongPassword": "That password isn't right",
+  "rightCode": "204060",
+  "wrongCode": "That code isn't right. Check the newest email",
+  "homeTitle": "You're in",
+  "homeLine": "This is where your app begins.",
+  "again": "Start again"
+}

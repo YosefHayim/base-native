@@ -1,0 +1,122 @@
+import {
+  ActivityIndicator,
+  Pressable,
+  type PressableStateCallbackType,
+  StyleSheet,
+  Text,
+  View,
+} from 'react-native'
+
+import type { Theme } from './theme'
+import { prepareLooks, useLooks, useTheme } from './theme-provider'
+import { writeSecondsLeft } from './use-resend-wait'
+
+export interface ScreenSendAgainWords {
+  sendAgain: string
+  // Takes the time that is left, such as 0:24.
+  sendAgainIn: (timeLeft: string) => string
+  otherEmail: string
+}
+
+interface ScreenSendAgainProps {
+  words: ScreenSendAgainWords
+  secondsLeft: number
+  isSending: boolean
+  onSendAgain: () => void
+  onOtherEmail?: (() => void) | undefined
+}
+
+interface QuietLinkProps {
+  label: string
+  onPress: () => void
+}
+
+// What someone needs when the email doesn't come: send it again, or a different address.
+export function ScreenSendAgain({
+  words,
+  secondsLeft,
+  isSending,
+  onSendAgain,
+  onOtherEmail,
+}: ScreenSendAgainProps) {
+  const theme = useTheme()
+  const looks = useLooks(describeLooks)
+  const isCounting = secondsLeft > 0
+  const canSendAgain = isCounting == false && isSending == false
+
+  return (
+    <View style={looks.row}>
+      {isCounting && isSending == false && (
+        <View style={looks.link}>
+          <Text style={looks.counting}>
+            {words.sendAgainIn(writeSecondsLeft(secondsLeft))}
+          </Text>
+        </View>
+      )}
+
+      {isSending && (
+        <View style={looks.link}>
+          <ActivityIndicator color={theme.mutedForeground} />
+        </View>
+      )}
+
+      {canSendAgain && (
+        <QuietLink label={words.sendAgain} onPress={onSendAgain} />
+      )}
+
+      {onOtherEmail != null && (
+        <QuietLink label={words.otherEmail} onPress={onOtherEmail} />
+      )}
+    </View>
+  )
+}
+
+function QuietLink({ label, onPress }: QuietLinkProps) {
+  const looks = useLooks(describeLooks)
+
+  function pickLinkLook({ pressed }: PressableStateCallbackType) {
+    return [looks.link, pressed && looks.pressed]
+  }
+
+  return (
+    <Pressable
+      accessibilityRole="button"
+      style={pickLinkLook}
+      onPress={onPress}
+    >
+      <Text style={looks.linkWords}>{label}</Text>
+    </Pressable>
+  )
+}
+
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    row: {
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      justifyContent: 'space-between',
+      columnGap: 24,
+    },
+    link: {
+      minHeight: 44,
+      justifyContent: 'center',
+    },
+    pressed: {
+      opacity: 0.6,
+    },
+    linkWords: {
+      color: theme.foreground,
+      fontSize: 15,
+      fontWeight: '600',
+    },
+    counting: {
+      color: theme.mutedForeground,
+      fontSize: 15,
+      fontVariant: ['tabular-nums'],
+    },
+  })
+
+  return looks
+}
+
+prepareLooks(describeLooks)
