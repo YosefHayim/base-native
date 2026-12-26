@@ -142,59 +142,75 @@ function copyComponentFiles(copyRequest) {
   mkdirSync(copyRequest.destinationDirectory, { recursive: true })
 
   const written = []
+  const kept = []
 
   for (const filePath of files) {
-    const fileName = basename(filePath)
-    const destination = join(copyRequest.destinationDirectory, fileName)
-    const isAlreadyThere = existsSync(destination)
+    const destination = join(
+      copyRequest.destinationDirectory,
+      basename(filePath),
+    )
+    const copyState = readCopyState(filePath, destination)
 
-    if (isAlreadyThere) {
-      const kept = readFileSync(destination)
-      const incoming = readFileSync(filePath)
-      const isSameCopy = kept.equals(incoming)
+    if (copyState == 'same') {
+      continue
+    }
 
-      if (isSameCopy) {
-        continue
-      }
-
-      throw new Error(`${fileName} is already in the destination`)
+    if (copyState == 'changed' && copyRequest.isReplacing != true) {
+      kept.push(destination)
+      continue
     }
 
     copyFileSync(filePath, destination)
     written.push(destination)
   }
 
-  return written
+  return { written, kept }
+}
+
+function readCopyState(filePath, destination) {
+  if (existsSync(destination) == false) {
+    return 'missing'
+  }
+
+  const copy = readFileSync(destination)
+  const original = readFileSync(filePath)
+
+  if (copy.equals(original)) {
+    return 'same'
+  }
+
+  return 'changed'
 }
 
 function printUsage() {
-  console.error('usage: base-native add <name>')
+  console.error('usage: base-native add <name> [--replace]')
 }
 
 function readSourceDirectory() {
   return dirname(fileURLToPath(import.meta.url))
 }
 
-function runAdd(name) {
+function runAdd(name, isReplacing) {
   const destinationDirectory = join(process.cwd(), 'components', 'ui')
 
   try {
-    const written = copyComponentFiles({
+    const added = copyComponentFiles({
       sourceDirectory: readSourceDirectory(),
       name,
       destinationDirectory,
+      isReplacing,
     })
-    const isUnknown = written == null
+    const isUnknown = added == null
 
     if (isUnknown) {
-      return { status: 'unknown', files: [] }
+      return { status: 'unknown' }
     }
 
-    return { status: 'written', files: written }
+    return { status: 'written', written: added.written, kept: added.kept }
   } catch (error) {
     console.error({ error })
 
-    return { status: 'failed', files: [] }
+    return { status: 'failed' }
   }
 }
 
@@ -211,12 +227,20 @@ function readExitCode(outcome) {
   }
 }
 
-function printWritten(outcome) {
-  function printFile(filePath) {
-    console.log(filePath)
+function printFile(filePath) {
+  console.log(filePath)
+}
+
+function printKept(name, kept) {
+  if (kept.length == 0) {
+    return
   }
 
-  outcome.files.forEach(printFile)
+  console.log('\nYou changed these files, so they stay as they are:')
+  kept.forEach(printFile)
+  console.log(
+    `\nTo take the new version instead: npx base-native add ${name} --replace`,
+  )
 }
 
 function runCli() {
@@ -243,7 +267,8 @@ function runCli() {
     process.exit(2)
   }
 
-  const outcome = runAdd(name)
+  const isReplacing = process.argv.includes('--replace')
+  const outcome = runAdd(name, isReplacing)
   const isUnknown = outcome.status == 'unknown'
 
   if (isUnknown) {
@@ -254,7 +279,8 @@ function runCli() {
   const isWritten = outcome.status == 'written'
 
   if (isWritten) {
-    printWritten(outcome)
+    outcome.written.forEach(printFile)
+    printKept(name, outcome.kept)
   }
 
   process.exit(readExitCode(outcome))

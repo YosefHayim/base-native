@@ -1,5 +1,6 @@
 import { execFileSync } from 'node:child_process'
 import {
+  mkdirSync,
   mkdtempSync,
   readFileSync,
   rmSync,
@@ -113,34 +114,50 @@ function copiesTheButtonAgainWhenTheCopyMatches() {
       destinationDirectory,
     })
 
-    expect(writtenAgain).toEqual([])
+    expect(writtenAgain).toEqual({ written: [], kept: [] })
   } finally {
     rmSync(destinationDirectory, { recursive: true })
   }
 }
 
-function refusesAChangedCopy() {
+function keepsAChangedCopyAndAddsTheRest() {
   const destinationDirectory = mkdtempSync(join(tmpdir(), 'base-native-add-'))
+  const themeCopy = join(destinationDirectory, 'theme.ts')
+  const switchCopy = join(destinationDirectory, 'switch.tsx')
 
   try {
-    copyComponentFiles({
+    writeFileSync(themeCopy, '// my own brand\n')
+
+    const added = copyComponentFiles({
       sourceDirectory,
-      name: 'button',
+      name: 'switch',
       destinationDirectory,
     })
 
-    const buttonCopy = join(destinationDirectory, 'button.tsx')
-    const current = readFileSync(buttonCopy, 'utf8')
+    expect(readFileSync(themeCopy, 'utf8')).toBe('// my own brand\n')
+    expect(added?.kept).toEqual([themeCopy])
+    expect(added?.written).toContain(switchCopy)
+  } finally {
+    rmSync(destinationDirectory, { recursive: true })
+  }
+}
 
-    writeFileSync(buttonCopy, `${current}\n`)
+function replacesAChangedCopyWhenAsked() {
+  const destinationDirectory = mkdtempSync(join(tmpdir(), 'base-native-add-'))
+  const themeCopy = join(destinationDirectory, 'theme.ts')
 
-    expect(function copyChangedButton() {
-      copyComponentFiles({
-        sourceDirectory,
-        name: 'button',
-        destinationDirectory,
-      })
-    }).toThrow('button.tsx is already in the destination')
+  try {
+    writeFileSync(themeCopy, '// my own brand\n')
+
+    const added = copyComponentFiles({
+      sourceDirectory,
+      name: 'switch',
+      destinationDirectory,
+      isReplacing: true,
+    })
+
+    expect(readFileSync(themeCopy, 'utf8')).toContain('createTheme')
+    expect(added?.kept).toEqual([])
   } finally {
     rmSync(destinationDirectory, { recursive: true })
   }
@@ -155,7 +172,14 @@ describe('copyComponentFiles', function describeCopyComponentFiles() {
     'copies the button again when the copy matches',
     copiesTheButtonAgainWhenTheCopyMatches,
   )
-  test('refuses a changed copy', refusesAChangedCopy)
+  test(
+    'keeps a file you changed and adds the rest',
+    keepsAChangedCopyAndAddsTheRest,
+  )
+  test(
+    'replaces a file you changed when you ask for it',
+    replacesAChangedCopyWhenAsked,
+  )
 })
 
 function runsTheCliThroughASymlink() {
@@ -179,6 +203,29 @@ function runsTheCliThroughASymlink() {
   }
 }
 
+function saysWhichFilesItKept() {
+  const root = mkdtempSync(join(tmpdir(), 'base-native-cli-'))
+  const cliPath = join(sourceDirectory, 'add-component.mjs')
+  const themeCopy = join(root, 'components', 'ui', 'theme.ts')
+
+  try {
+    mkdirSync(join(root, 'components', 'ui'), { recursive: true })
+    writeFileSync(themeCopy, '// my own brand\n')
+
+    const addSwitch = [cliPath, 'add', 'switch']
+    const messages = execFileSync(process.execPath, addSwitch, {
+      cwd: root,
+      encoding: 'utf8',
+    })
+
+    expect(messages).toContain('theme.ts')
+    expect(messages).toContain('npx base-native add switch --replace')
+  } finally {
+    rmSync(root, { recursive: true })
+  }
+}
+
 describe('CLI', function describeCli() {
   test('runs through an npm-style symlink', runsTheCliThroughASymlink)
+  test('says which of your files it kept', saysWhichFilesItKept)
 })
