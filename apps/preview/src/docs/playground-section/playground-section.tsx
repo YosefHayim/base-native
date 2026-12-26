@@ -1,6 +1,6 @@
 import type { Theme } from 'base-native/theme'
 import { prepareLooks, useLooks } from 'base-native/theme-provider'
-import { Fragment, useState } from 'react'
+import { useState } from 'react'
 import { StyleSheet, useWindowDimensions, View } from 'react-native'
 
 import en from '@/en.json'
@@ -74,9 +74,15 @@ export function PlaygroundSection({ playground }: PlaygroundSectionProps) {
             isWide && looks.wideStage,
           ]}
         >
-          <Fragment key={mountKey}>
+          <View
+            key={mountKey}
+            style={[
+              looks.drawing,
+              playground.isWide == true && looks.wideDrawing,
+            ]}
+          >
             {connectControls(playground, drawing, handleChange)}
-          </Fragment>
+          </View>
         </View>
 
         <SettingsPanel
@@ -154,6 +160,12 @@ function describeLooks(theme: Theme) {
       flexBasis: 'auto',
       alignItems: 'stretch',
       padding: 24,
+    },
+    drawing: {
+      maxWidth: '100%',
+    },
+    wideDrawing: {
+      alignSelf: 'stretch',
     },
     code: {
       flexDirection: 'row',

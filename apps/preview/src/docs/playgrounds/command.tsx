@@ -11,8 +11,6 @@ import copy from '@/copy/command.json'
 
 import { createPlayground } from '../playground-section/playground'
 
-const paletteWidth = { maxWidth: 360 }
-
 export const commandPlayground = createPlayground({
   control: Command,
   apiRows: copy.api,
@@ -27,7 +25,7 @@ export const commandPlayground = createPlayground({
     },
   },
   start: (
-    <Command style={paletteWidth}>
+    <Command style={{ width: 300 }}>
       <CommandInput placeholder={copy.showcaseSearch} />
       <CommandList>
         <CommandEmpty>{copy.showcaseEmpty}</CommandEmpty>

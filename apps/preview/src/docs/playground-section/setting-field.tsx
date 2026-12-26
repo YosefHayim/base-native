@@ -21,6 +21,7 @@ import type { Setting, SettingKind } from './settings'
 
 const FIRST_FIELD_WIDTH = 232
 const MOST_LETTERS_IN_A_ROW = 22
+const MOST_CHOICES_IN_A_ROW = 4
 const MOST_STEPS_IN_A_STEPPER = 20
 
 interface SettingFieldProps {
@@ -53,7 +54,7 @@ export function SettingField({
   shownValue,
   onChange,
 }: SettingFieldProps) {
-  const { name, kind } = setting
+  const { label, kind } = setting
 
   function handleType(typedText: string) {
     if (typedText == '' && setting.isRequired == false) {
@@ -70,7 +71,7 @@ export function SettingField({
       return (
         <ChoiceField
           kind={kind}
-          name={name}
+          name={label}
           shownValue={shownValue}
           onChange={onChange}
         />
@@ -80,7 +81,7 @@ export function SettingField({
       return (
         <NumberField
           kind={kind}
-          name={name}
+          name={label}
           shownValue={shownValue}
           onChange={onChange}
         />
@@ -88,7 +89,7 @@ export function SettingField({
 
     case 'yes-no':
       return (
-        <FieldRow name={name}>
+        <FieldRow name={label}>
           <Switch
             checked={shownValue == true}
             entrance="none"
@@ -101,7 +102,7 @@ export function SettingField({
       return (
         <TextField
           entrance="none"
-          label={name}
+          label={label}
           placeholder={en.playgroundEmpty}
           value={String(shownValue ?? '')}
           onChangeText={handleType}
@@ -141,7 +142,10 @@ function ChoiceField({
     }
   }
 
-  if (longestRow <= MOST_LETTERS_IN_A_ROW) {
+  const isShortRow = longestRow <= MOST_LETTERS_IN_A_ROW
+  const hasFewChoices = choices.length <= MOST_CHOICES_IN_A_ROW
+
+  if (isShortRow && hasFewChoices) {
     const segmentLook = { width: fieldWidth / choices.length }
 
     return (
@@ -281,6 +285,7 @@ function describeLooks(theme: Theme) {
       justifyContent: 'space-between',
     },
     name: {
+      flexShrink: 1,
       color: theme.foreground,
       fontSize: theme.labelSize,
       fontWeight: '500',

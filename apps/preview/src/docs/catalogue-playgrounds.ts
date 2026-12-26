@@ -24,6 +24,7 @@ import { cardPlayground } from './playgrounds/card'
 import { cardHeaderPlayground } from './playgrounds/card-header'
 import { carouselPlayground } from './playgrounds/carousel'
 import { chartPlayground } from './playgrounds/chart'
+import { chatInputPlayground } from './playgrounds/chat-input'
 import { checkboxPlayground } from './playgrounds/checkbox'
 import { codeBlockPlayground } from './playgrounds/code-block'
 import { collapsiblePlayground } from './playgrounds/collapsible'
@@ -184,6 +185,7 @@ export const cataloguePlaygrounds: CataloguePlaygrounds = {
   '/components/card-header': cardHeaderPlayground,
   '/components/carousel': carouselPlayground,
   '/components/chart': chartPlayground,
+  '/components/chat-input': chatInputPlayground,
   '/components/checkbox': checkboxPlayground,
   '/components/code-block': codeBlockPlayground,
   '/components/collapsible': collapsiblePlayground,

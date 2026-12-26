@@ -10,6 +10,7 @@ export interface Setting {
   id: string
   partName: string
   name: string
+  label: string
   kind: SettingKind | null
   isRequired: boolean
   defaultValue: unknown
@@ -77,6 +78,7 @@ export function readSettings({
       id,
       partName,
       name,
+      label: writeLabel(id, name, partName == controlName),
       kind,
       isRequired: row.notes.includes('Required'),
       defaultValue: readDefault(kind, row.notes),
@@ -84,6 +86,15 @@ export function readSettings({
   }
 
   return [...settings.values()]
+}
+
+// Two parts can both have a size, so another part's setting names its part.
+function writeLabel(id: string, name: string, isOfTheControl: boolean) {
+  if (isOfTheControl) {
+    return name
+  }
+
+  return id
 }
 
 function readKind(writtenKind: string): SettingKind | null {

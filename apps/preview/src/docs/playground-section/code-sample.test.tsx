@@ -6,6 +6,7 @@ import {
   changesSetting,
   changesSettingTo,
   createPlayground,
+  runsLine,
 } from './playground'
 import type { SettingValues } from './settings'
 
@@ -189,7 +190,39 @@ export function ShelfSample() {
   )
 }
 
+function writesWhatAPressDoes() {
+  function ringBell(_sound: string) {}
+
+  function ringTwice() {
+    ringBell('ding dong')
+  }
+
+  const bellPlayground = createPlayground({
+    control: Knob,
+    apiRows: [],
+    importsByPath: { 'base-native/bell': { Knob, ringBell } },
+    start: (
+      <Knob
+        onPress={runsLine(ringTwice, {
+          handlerName: 'handlePress',
+          line: "ringBell('ding dong')",
+          uses: ringBell,
+        })}
+      />
+    ),
+  })
+
+  const code = writeCodeSample(bellPlayground, bellPlayground.start)
+
+  expect(code).toContain("import { Knob, ringBell } from 'base-native/bell'")
+  expect(code).toContain(`  function handlePress() {
+    ringBell('ding dong')
+  }`)
+  expect(code).toContain('<Knob onPress={handlePress} />')
+}
+
 function describeCodeSample() {
+  test('writes what a press does', writesWhatAPressDoes)
   test('shows the parts, state and handlers', showsPartsStateAndHandlers)
   test('leaves a setting at its default out', leavesDefaultsOut)
   test('keeps the order of the docs table', keepsTheOrderOfTheTable)

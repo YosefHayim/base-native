@@ -1,5 +1,6 @@
 import { Button } from 'base-native/button'
 import { WheelPicker } from 'base-native/wheel-picker'
+import { View } from 'react-native'
 
 import copy from '@/copy/wheel-picker.json'
 
@@ -23,9 +24,10 @@ export const wheelPickerPlayground = createPlayground({
   importsByPath: {
     'base-native/button': { Button },
     'base-native/wheel-picker': { WheelPicker },
+    'react-native': { View },
   },
   start: (
-    <>
+    <View style={{ width: 320, gap: 12 }}>
       <Button label={copy.showcaseChange} onPress={openPicker} />
       <WheelPicker
         columns={copy.playgroundColumns}
@@ -33,6 +35,6 @@ export const wheelPickerPlayground = createPlayground({
         open={true}
         onOpenChange={changesSetting('open')}
       />
-    </>
+    </View>
   ),
 })

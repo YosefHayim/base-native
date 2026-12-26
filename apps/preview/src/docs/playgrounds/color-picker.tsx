@@ -25,7 +25,11 @@ export const colorPickerPlayground = createPlayground({
     },
   },
   start: (
-    <ColorPicker defaultValue={copy.showcaseStartingName} swatches={swatches}>
+    <ColorPicker
+      defaultValue={copy.showcaseStartingName}
+      style={{ width: 300 }}
+      swatches={swatches}
+    >
       <ColorPickerField />
       <ColorPickerHueSlider label={copy.hueLabel} />
       <ColorPickerSwatches

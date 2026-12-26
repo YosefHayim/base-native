@@ -1,5 +1,6 @@
 import { Button } from 'base-native/button'
 import { NumberTicker } from 'base-native/number-ticker'
+import { View } from 'react-native'
 
 import copy from '@/copy/number-ticker.json'
 
@@ -16,12 +17,13 @@ export const numberTickerPlayground = createPlayground({
   importsByPath: {
     'base-native/button': { Button },
     'base-native/number-ticker': { NumberTicker },
+    'react-native': { View },
   },
   start: (
-    <>
+    <View style={{ width: 200, gap: 16 }}>
       <NumberTicker value={copy.sampleAmount} />
       <Button label={copy.next} variant="outline" onPress={showNext} />
-    </>
+    </View>
   ),
   kinds: { value: { type: 'number', least: 0, most: 100000, step: 250 } },
 })

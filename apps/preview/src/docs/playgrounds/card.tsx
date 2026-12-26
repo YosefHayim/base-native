@@ -27,7 +27,7 @@ export const cardPlayground = createPlayground({
     },
   },
   start: (
-    <Card>
+    <Card style={{ width: 300 }}>
       <CardHeader>
         <CardTitle>{copy.showcaseTitle}</CardTitle>
         <CardDescription>{copy.showcaseClient}</CardDescription>

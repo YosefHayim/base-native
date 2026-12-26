@@ -1,5 +1,6 @@
 import { Label } from 'base-native/label'
 import { Textarea } from 'base-native/textarea'
+import { View } from 'react-native'
 
 import copy from '@/copy/label.json'
 
@@ -11,12 +12,13 @@ export const labelPlayground = createPlayground({
   importsByPath: {
     'base-native/label': { Label },
     'base-native/textarea': { Textarea },
+    'react-native': { View },
   },
   start: (
-    <>
+    <View style={{ width: 300, gap: 8 }}>
       <Label>{copy.playgroundWords}</Label>
       <Textarea placeholder={copy.playgroundPlaceholder} />
-    </>
+    </View>
   ),
   kinds: { children: { type: 'words' } },
   leavesOut: ['htmlFor'],

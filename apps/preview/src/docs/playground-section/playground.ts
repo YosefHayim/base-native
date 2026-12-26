@@ -66,6 +66,29 @@ function markChange(change: SettingChange) {
   return changeMark
 }
 
+interface WrittenHandler {
+  handlerName: string
+  line: string
+  uses: unknown
+}
+
+const writtenHandlers = new WeakMap<object, WrittenHandler>()
+
+// The code under the playground shows this line instead of an empty function.
+export function runsLine(run: () => void, handler: WrittenHandler) {
+  writtenHandlers.set(run, handler)
+
+  return run
+}
+
+export function readWrittenHandler(handler: unknown) {
+  if (typeof handler == 'function') {
+    return writtenHandlers.get(handler)
+  }
+
+  return undefined
+}
+
 export function readSettingChange(handler: unknown) {
   if (typeof handler == 'function') {
     return settingChanges.get(handler)

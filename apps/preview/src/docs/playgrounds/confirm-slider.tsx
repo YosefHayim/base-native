@@ -2,11 +2,10 @@ import { ConfirmSlider } from 'base-native/confirm-slider'
 
 import copy from '@/copy/confirm-slider.json'
 
-import { createPlayground } from '../playground-section/playground'
-
-const sliderWidth = { maxWidth: 320 }
-
-function handleConfirm() {}
+import {
+  changesSettingTo,
+  createPlayground,
+} from '../playground-section/playground'
 
 export const confirmSliderPlayground = createPlayground({
   control: ConfirmSlider,
@@ -14,10 +13,11 @@ export const confirmSliderPlayground = createPlayground({
   importsByPath: { 'base-native/confirm-slider': { ConfirmSlider } },
   start: (
     <ConfirmSlider
+      confirmed={false}
       confirmedLabel={copy.showcase.paid}
       label={copy.showcase.pay}
-      style={sliderWidth}
-      onConfirm={handleConfirm}
+      style={{ width: 300 }}
+      onConfirm={changesSettingTo('confirmed', true, 'handleConfirm')}
     />
   ),
 })

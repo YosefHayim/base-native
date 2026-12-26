@@ -1,7 +1,12 @@
 import { Fragment, type ReactNode } from 'react'
 
 import { type DrawnElement, isElement } from './drawing'
-import { nameSample, type Playground, readSettingChange } from './playground'
+import {
+  nameSample,
+  type Playground,
+  readSettingChange,
+  readWrittenHandler,
+} from './playground'
 import {
   createSampleNotes,
   nameData,
@@ -275,6 +280,20 @@ function writeHandlerName(
   notes: SampleNotes,
 ) {
   const change = readSettingChange(handler)
+  const writtenHandler = readWrittenHandler(handler)
+
+  if (writtenHandler != null) {
+    const usedName = notes.knownNames.get(writtenHandler.uses)
+
+    if (usedName == null) {
+      throw new Error('What a press uses is missing in the playground imports.')
+    }
+
+    noteImport(notes, usedName.path, usedName.importedAs)
+    notes.handlerBodies.set(writtenHandler.handlerName, [writtenHandler.line])
+
+    return writtenHandler.handlerName
+  }
 
   if (change == null) {
     const eventName = propName.replace('on', '')

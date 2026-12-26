@@ -16,6 +16,7 @@ export const numberKeypadPlayground = createPlayground({
       value=""
       onValueChange={changesSetting('value')}
       maxLength={6}
+      style={{ width: 300 }}
     />
   ),
   kinds: {

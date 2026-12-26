@@ -43,6 +43,7 @@ export function listPanelSettings(playground: Playground): Setting[] {
   const controlName = readControlName(playground)
   const leftOutNames = playground.leavesOut ?? []
   const otherPartSettings = playground.alsoTries ?? []
+  const ignoredFirstValues = listIgnoredFirstValues(playground)
 
   return listAllSettings(playground).filter(function isInPanel(setting) {
     if (setting.kind == null) {
@@ -50,11 +51,33 @@ export function listPanelSettings(playground: Playground): Setting[] {
     }
 
     if (setting.partName == controlName) {
-      return leftOutNames.includes(setting.name) == false
+      const isLeftOut = leftOutNames.includes(setting.name)
+      const isIgnored = ignoredFirstValues.includes(setting.name)
+
+      return isLeftOut == false && isIgnored == false
     }
 
     return otherPartSettings.includes(setting.id)
   })
+}
+
+// A control ignores defaultOpen while the app holds open.
+function listIgnoredFirstValues(playground: Playground): string[] {
+  const firstValueNames: string[] = []
+
+  for (const element of listElements(playground.start)) {
+    for (const propValue of Object.values(element.props)) {
+      const heldName = readSettingChange(propValue)?.settingName
+
+      if (heldName != null) {
+        const firstLetter = heldName.charAt(0).toUpperCase()
+
+        firstValueNames.push(`default${firstLetter}${heldName.slice(1)}`)
+      }
+    }
+  }
+
+  return firstValueNames
 }
 
 export function readStartValues(playground: Playground): SettingValues {

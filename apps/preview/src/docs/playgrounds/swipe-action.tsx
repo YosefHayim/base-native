@@ -9,11 +9,11 @@ import {
 } from '../playground-section/playground'
 
 const leadingButtons: readonly SwipeButton[] = [
-  { name: 'pin', label: copy.pin, tone: 'plain' },
+  { name: 'pin', label: copy.pin, variant: 'default' },
 ]
 
 const trailingButtons: readonly SwipeButton[] = [
-  { name: 'delete', label: copy.delete, tone: 'danger' },
+  { name: 'delete', label: copy.delete, variant: 'destructive' },
 ]
 
 const stageWidth = { width: 300 }
