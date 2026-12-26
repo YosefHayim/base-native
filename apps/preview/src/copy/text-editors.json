@@ -10,6 +10,7 @@
   "smallText": "A short note about the launch. Pick a mark to format the whole note.",
   "mediumText": "Release notes\n\nThe release is ready for review. Summarize the change, list what shipped, and share it with the team before Friday.",
   "smallPlaceholder": "Write a short note",
+  "playgroundText": "Thanks for helping on Saturday.",
   "mediumPlaceholder": "Write the release notes",
   "floatingTitle": "Floating toolbar",
   "floatingNote": "The bar floats over the lower edge of the writing area, so the text keeps the full width.",

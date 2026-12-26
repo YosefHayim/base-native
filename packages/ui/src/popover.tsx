@@ -3,6 +3,7 @@ import {
   type ReactNode,
   useContext,
   useEffect,
+  useEffectEvent,
   useRef,
   useState,
 } from 'react'
@@ -184,6 +185,8 @@ export function PopoverTrigger({ children, style }: PopoverTriggerProps) {
     measureHost(triggerHost.current, storeTriggerWindow)
   }
 
+  useMeasureWhenOpened(shared.isOpen, measureTrigger)
+
   function handleTriggerPress() {
     const nextOpen = shared.isOpen == false
 
@@ -222,6 +225,8 @@ export function PopoverAnchor({ children, style }: PopoverAnchorProps) {
   function measureAnchor() {
     measureHost(anchorHost.current, storeAnchorWindow)
   }
+
+  useMeasureWhenOpened(shared.isOpen, measureAnchor)
 
   const isStyleMissing = style == null
 
@@ -573,6 +578,20 @@ function usePopoverShared(): PopoverShared {
   }
 
   return shared
+}
+
+// The page may have scrolled since the first layout.
+function useMeasureWhenOpened(isOpen: boolean, measure: () => void) {
+  const measureAgain = useEffectEvent(measure)
+
+  useEffect(
+    function followThePage() {
+      if (isOpen) {
+        measureAgain()
+      }
+    },
+    [isOpen],
+  )
 }
 
 function measureHost(host: ViewInstance | null, storeWindow: WindowMeasure) {

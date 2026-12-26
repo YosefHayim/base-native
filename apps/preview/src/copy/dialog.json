@@ -3,6 +3,7 @@
   "close": "Close",
   "cardTitle": "Share this note",
   "message": "Anyone with the link can read the note. You can turn the link off later.",
+  "playgroundMessage": "Anyone with the link can read the note.",
   "cancel": "Not now",
   "save": "Share the link",
   "noteTitle": "Dialog",

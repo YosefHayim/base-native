@@ -1,0 +1,23 @@
+import { TagsInput } from 'base-native/tags-input'
+
+import copy from '@/copy/tags-input.json'
+
+import { createPlayground } from '../playground-section/playground'
+
+const stageWidth = { width: 300 }
+
+export const tagsInputPlayground = createPlayground({
+  control: TagsInput,
+  apiRows: copy.api,
+  importsByPath: { 'base-native/tags-input': { TagsInput } },
+  start: (
+    <TagsInput
+      label={copy.showcaseLabel}
+      defaultValue={copy.showcaseTags}
+      placeholder={copy.showcasePlaceholder}
+      maxTags={6}
+      style={stageWidth}
+    />
+  ),
+  kinds: { maxTags: { type: 'number', least: 2, most: 10, step: 1 } },
+})
