@@ -1,91 +1,105 @@
 {
   "title": "Illustrations",
-  "description": "Small drawings of a box, a cloud, a credit card and documents. Use them for empty screens and errors.",
-  "small": "Small",
-  "medium": "Medium",
-  "large": "Large",
-  "smallNote": "A compact badge with one ring and two sparks.",
-  "mediumNote": "A layered card with two rings and three sparks.",
-  "largeNote": "A wide scene with a ground line and five sparks.",
-  "centersTitle": "Custom centers",
-  "centersNote": "children replaces the center icon. status tints the plate for empty and error states.",
-  "boxSmall": "Box small",
-  "boxSmallApi": "subject=\"box\" size=\"sm\"",
-  "cloudSmall": "Cloud small",
-  "cloudSmallApi": "subject=\"cloud\" size=\"sm\"",
-  "cardSmall": "Credit card small",
-  "cardSmallApi": "subject=\"credit-card\" size=\"sm\"",
-  "documentsSmall": "Documents small",
-  "documentsSmallApi": "subject=\"documents\" size=\"sm\"",
-  "boxMedium": "Box medium",
-  "boxMediumApi": "subject=\"box\" size=\"md\"",
-  "cloudMedium": "Cloud medium",
-  "cloudMediumApi": "subject=\"cloud\" size=\"md\"",
-  "cardMedium": "Credit card medium",
-  "cardMediumApi": "subject=\"credit-card\" size=\"md\"",
-  "documentsMedium": "Documents medium",
-  "documentsMediumApi": "subject=\"documents\" size=\"md\"",
-  "boxLarge": "Box large",
-  "boxLargeApi": "subject=\"box\" size=\"lg\"",
-  "cloudLarge": "Cloud large",
-  "cloudLargeApi": "subject=\"cloud\" size=\"lg\"",
-  "cardLarge": "Credit card large",
-  "cardLargeApi": "subject=\"credit-card\" size=\"lg\"",
-  "documentsLarge": "Documents large",
-  "documentsLargeApi": "subject=\"documents\" size=\"lg\"",
-  "emptyCenter": "Empty center",
-  "emptyCenterApi": "status=\"empty\" children",
-  "errorCenter": "Error center",
-  "errorCenterApi": "status=\"error\" children",
+  "description": "Small scenes for the moments when a screen has nothing to show or something went wrong. Each one plays a short story, and answers when you tap it.",
+  "scenesTitle": "One scene for each moment",
+  "scenesNote": "The scene tells people what happened before they read a word. Tap one to see it answer.",
+  "documentsName": "No documents yet",
+  "documentsApi": "subject=\"documents\"",
+  "boxName": "Nothing in here yet",
+  "boxApi": "subject=\"box\"",
+  "cloudName": "No connection",
+  "cloudApi": "subject=\"cloud\"",
+  "cardName": "Waiting for a card",
+  "cardApi": "subject=\"credit-card\"",
+  "searchName": "Nothing found",
+  "searchApi": "subject=\"search\"",
+  "inboxName": "All read",
+  "inboxApi": "subject=\"inbox\"",
+  "bellName": "No news today",
+  "bellApi": "subject=\"bell\"",
+  "calendarName": "A free day",
+  "calendarApi": "subject=\"calendar\"",
+  "chatName": "Say something first",
+  "chatApi": "subject=\"chat\"",
+  "mapName": "Nothing near you",
+  "mapApi": "subject=\"map\"",
+  "lockName": "Sign in first",
+  "lockApi": "subject=\"lock\"",
+  "doneName": "All done",
+  "doneApi": "subject=\"done\"",
+  "sizesTitle": "Three sizes",
+  "sizesNote": "It is the same drawing each time. The small one leaves out the fine parts, so it stays clear.",
+  "sizesName": "Small, medium and large",
+  "sizesApi": "size=\"sm\" | \"md\" | \"lg\"",
+  "errorTitle": "When something went wrong",
+  "errorNote": "The one colored part turns red. Tap the card and the reader refuses it.",
+  "errorCardName": "The payment didn't go through",
+  "errorCardApi": "subject=\"credit-card\" status=\"error\"",
+  "errorCloudName": "We lost the connection",
+  "errorCloudApi": "subject=\"cloud\" status=\"error\"",
+  "ownTitle": "Your own picture in the middle",
+  "ownNote": "Put an icon or a logo inside, and it stands on a small plate in the same light.",
+  "ownIconName": "Your icon",
+  "ownIconApi": "children",
+  "ownErrorName": "Your icon, with an error",
+  "ownErrorApi": "status=\"error\" children",
   "installCommand": "npx base-native add illustration",
   "manualImport": "import { Illustration } from 'base-native/illustration'",
-  "codeSample": "import { Illustration } from 'base-native/illustration'\n\nexport function IllustrationSample() {\n  return <Illustration subject=\"box\" size=\"md\" />\n}",
+  "codeSample": "import {\n  Empty,\n  EmptyDescription,\n  EmptyHeader,\n  EmptyTitle,\n} from 'base-native/empty'\nimport { Illustration } from 'base-native/illustration'\n\nexport function NoDocuments() {\n  return (\n    <Empty>\n      <EmptyHeader>\n        <Illustration subject=\"documents\" />\n        <EmptyTitle>No documents yet</EmptyTitle>\n        <EmptyDescription>Files you add show up here.</EmptyDescription>\n      </EmptyHeader>\n    </Empty>\n  )\n}",
   "api": [
     {
       "name": "subject",
-      "kind": "box | cloud | credit-card | documents",
-      "notes": "Required. Picks the drawing in the center."
+      "kind": "bell | box | calendar | chat | cloud | credit-card | documents | done | inbox | lock | map | search",
+      "notes": "Required. Which scene to show."
     },
     {
       "name": "size",
       "kind": "sm | md | lg",
-      "notes": "Default md. Each size has its own scene."
+      "notes": "Default md. 96, 176 or 280 wide."
     },
     {
       "name": "status",
       "kind": "empty | error",
-      "notes": "Default empty. Error uses the destructive color."
+      "notes": "Default empty. Error turns the colored part red, and the reader refuses the card."
+    },
+    {
+      "name": "animated",
+      "kind": "boolean",
+      "notes": "Default true. Turn it off for a still picture. People who asked for less motion always get the still one."
     },
     {
       "name": "children",
       "kind": "ReactNode",
-      "notes": "Optional. Replaces the center icon."
+      "notes": "Optional. Your own picture, on a plate, instead of the scene."
     },
     {
       "name": "label",
       "kind": "string | null",
-      "notes": "Default null. Names the drawing for screen readers."
+      "notes": "Default null. The name a screen reader says. Without it the scene is skipped, which is right when a title below says the same."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
-      "notes": "Optional. Extra layout for the frame."
+      "notes": "Optional. Extra layout for the outside."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default rise. Plays when it mounts."
+      "notes": "Default rise. How it appears."
     },
     {
       "name": "IllustrationIcon",
       "kind": "subject, size, status",
-      "notes": "The default center drawing. Export it to compose your own icon."
+      "notes": "The same scene, tiny and still, to put in a place of your own."
     }
   ],
-  "showcaseEmpty": "No receipts yet",
-  "showcaseEmptyLine": "Add one and it shows up here.",
-  "showcaseAdd": "Add a receipt",
-  "showcaseReceipt": "Hardware store, $48.20",
-  "showcaseReceiptLine": "Added for 3 April 2027",
-  "showcaseRemove": "Remove"
+  "showcaseEmptyTitle": "No receipts yet",
+  "showcaseEmptyLine": "Add one and we'll pay you back.",
+  "showcaseEmptyAction": "Add a receipt",
+  "showcaseOfflineTitle": "You're offline",
+  "showcaseOfflineLine": "Your $48.20 receipt is safe. We'll send it when you're back.",
+  "showcaseOfflineAction": "Try again",
+  "showcaseDoneTitle": "$48.20 is on its way",
+  "showcaseDoneLine": "It goes back to your card ending in 4417 by Tuesday, 6 April.",
+  "showcaseDoneAction": "Start over"
 }
