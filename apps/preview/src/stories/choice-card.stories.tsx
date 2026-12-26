@@ -103,3 +103,30 @@ export const BuildingAPlan: Story = {
 export const ByKeyboard: Story = {
   play: walkByArrows,
 }
+
+function renderClosedRoom() {
+  return (
+    <ChoiceCardGroup
+      choices={[
+        { id: 'garden', title: copy.gardenTitle },
+        { id: 'attic', title: copy.atticTitle, disabled: true },
+      ]}
+      label={copy.gridLabel}
+    />
+  )
+}
+
+async function findClosedRoomShut({ canvas }: PlayStep) {
+  const attic = canvas.getByRole('radio', { name: copy.atticTitle })
+
+  await expect(attic).toHaveAttribute('aria-disabled', 'true')
+
+  attic.click()
+
+  await expect(attic).not.toBeChecked()
+}
+
+export const ClosedChoiceStaysClosed: Story = {
+  render: renderClosedRoom,
+  play: findClosedRoomShut,
+}

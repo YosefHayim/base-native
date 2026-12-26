@@ -176,3 +176,25 @@ export const SwipedRightToLeft: Story = {
   render: showRightToLeft,
   play: swipeRightToTheNextWeek,
 }
+
+function showLastAllowedDay() {
+  return (
+    <WeekStrip defaultValue={MARCH_DAY} locale="en-GB" maxDate={MARCH_DAY} />
+  )
+}
+
+async function walkPastTheLastDay({ canvas, userEvent }: PlayStep) {
+  const lastDay = canvas.getByRole('button', { name: /Tuesday 9 March/ })
+
+  lastDay.focus()
+  await userEvent.keyboard('{ArrowRight}')
+  await waitForWidth()
+
+  await expect(lastDay).toHaveFocus()
+  await expect(lastDay).toHaveAttribute('aria-pressed', 'true')
+}
+
+export const KeysStopAtTheLastDay: Story = {
+  render: showLastAllowedDay,
+  play: walkPastTheLastDay,
+}

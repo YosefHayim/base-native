@@ -14,7 +14,9 @@ function TeaTimer({ seconds }: TeaTimerProps) {
   const [timesFinished, setTimesFinished] = useState(0)
 
   function countFinish() {
-    setTimesFinished(timesFinished + 1)
+    setTimesFinished(function addOne(earlierTimes) {
+      return earlierTimes + 1
+    })
   }
 
   return (

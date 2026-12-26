@@ -42,6 +42,13 @@ describe('cascade picker', () => {
     expect(findOpenStep(path)).toBe(1)
   })
 
+  it('follows the path into choices that were loaded later', function check() {
+    const loaded = { porto: [{ id: 'foz', label: 'Foz' }] }
+    const path = findPath({ ...tree, loaded }, ['porto', 'foz'])
+
+    expect(path.length).toBe(2)
+  })
+
   it('finds a place at any level, with or without accents', () => {
     expect(searchTree(tree, 'evora')[0]?.length).toBe(1)
     expect(searchTree(tree, 'malag')[0]?.length).toBe(2)

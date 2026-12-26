@@ -32,6 +32,10 @@ describe('password strength', function describeStrength() {
     expect(readStrength({ typedPassword: 'abcdefghijk7', rules })).toBe(4)
   })
 
+  it('is not full for a long password that misses a rule', function check() {
+    expect(readStrength({ typedPassword: 'abcdefghijkl', rules })).toBe(1)
+  })
+
   it('judges length and variety without rules', function check() {
     expect(readStrength({ typedPassword: 'abc', rules: [] })).toBe(1)
     expect(readStrength({ typedPassword: 'abcdefgH', rules: [] })).toBe(2)
