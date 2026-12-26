@@ -8,6 +8,8 @@ import copy from '@/copy/theme-toggle.json'
 import { storeThemeMode } from '@/docs/theme-document'
 import { ThemeToggleShowcase } from '@/pages/theme-toggle-showcase'
 
+import { rememberBrowser, removeViewTransitions } from './old-browser'
+
 const quickMilliseconds = 300
 const longerThanTheMovement = 1200
 
@@ -22,13 +24,13 @@ const meta = {
   component: TwoToggles,
   args: { onThemeChange: rememberTheme },
   beforeEach() {
-    const startTransition = document.startViewTransition
+    const restoreBrowser = rememberBrowser()
 
     rememberTheme.mockClear()
     storeThemeMode('light')
 
-    return function restoreBrowser() {
-      document.startViewTransition = startTransition
+    return function restorePage() {
+      restoreBrowser()
       storeThemeMode('light')
     }
   },
@@ -67,14 +69,6 @@ function TwoToggles({ onThemeChange }: TwoTogglesProps) {
       />
     </View>
   )
-}
-
-function removeViewTransitions() {
-  Object.defineProperty(document, 'startViewTransition', {
-    configurable: true,
-    value: undefined,
-    writable: true,
-  })
 }
 
 async function waitForMovementToEnd() {

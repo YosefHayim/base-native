@@ -1,6 +1,7 @@
 import {
   type ReactNode,
   type RefObject,
+  useEffect,
   useLayoutEffect,
   useRef,
   useState,
@@ -52,7 +53,12 @@ export function useThemeSpread({
   const isRightToLeft = useIsRightToLeft()
   const buttonRef = useRef<ViewInstance>(null)
   const waitingPress = useRef<ThemePress | null>(null)
+  const latestOnColorModeChange = useRef(onColorModeChange)
   const [covering, setCovering] = useState<CoveringPress | null>(null)
+
+  useLayoutEffect(function rememberOnColorModeChange() {
+    latestOnColorModeChange.current = onColorModeChange
+  })
 
   useLayoutEffect(
     function finishShownPress() {
@@ -66,8 +72,21 @@ export function useThemeSpread({
     [colorMode],
   )
 
+  // A button that leaves its screen takes the cover with it, so nothing else
+  // would tell the app. A browser finishes the press without the button.
+  useEffect(function finishPressOfLeavingButton() {
+    return function tellAppBeforeLeaving() {
+      if (canSpreadOverPage() == false) {
+        waitingPress.current?.tellApp()
+      }
+    }
+  }, [])
+
   function changeTheme() {
-    if (spread == 'none' || isMotionReduced) {
+    const button = buttonRef.current
+
+    // Without the button there is no place to start from.
+    if (spread == 'none' || isMotionReduced || button == null) {
       onColorModeChange(pickOtherMode(colorMode))
 
       return
@@ -75,35 +94,33 @@ export function useThemeSpread({
 
     const press = startPress()
 
-    buttonRef.current?.measureInWindow(
-      function spreadFromButton(left, top, width, height) {
-        if (waitingPress.current != press) {
-          return
-        }
+    button.measureInWindow(function spreadFromButton(left, top, width, height) {
+      if (waitingPress.current != press) {
+        return
+      }
 
-        const start = {
-          buttonX: left + width / 2,
-          buttonY: top + height / 2,
-          isRightToLeft,
-          isGettingDark: press.newMode == 'dark',
-        }
+      const start = {
+        buttonX: left + width / 2,
+        buttonY: top + height / 2,
+        isRightToLeft,
+        isGettingDark: press.newMode == 'dark',
+      }
 
-        if (canSpreadOverPage()) {
-          setCovering(null)
-          spreadOverPage({
-            milliseconds: duration,
-            spread,
-            start,
-            onEnd: forgetPress,
-            showNewTheme,
-          })
+      if (canSpreadOverPage()) {
+        setCovering(null)
+        spreadOverPage({
+          milliseconds: duration,
+          spread,
+          start,
+          onEnd: forgetPress,
+          showNewTheme,
+        })
 
-          return
-        }
+        return
+      }
 
-        setCovering({ press, start })
-      },
-    )
+      setCovering({ press, start })
+    })
 
     function showNewTheme() {
       return new Promise<void>(function waitForNewTheme(resolve) {
@@ -138,7 +155,7 @@ export function useThemeSpread({
       }
 
       isAppTold = true
-      onColorModeChange(newMode)
+      latestOnColorModeChange.current(newMode)
     }
 
     const press = { newMode, tellApp, onShown: doNothing }
