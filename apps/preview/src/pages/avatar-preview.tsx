@@ -1,55 +1,112 @@
 import {
   Avatar,
   AvatarBadge,
+  type AvatarDrawingFamily,
   AvatarFallback,
   AvatarGroup,
   AvatarGroupCount,
   AvatarImage,
 } from 'base-native/avatar'
+import { StyleSheet, View } from 'react-native'
+
 import copy from '@/copy/avatar.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
+
+interface FamilySampleProps {
+  drawing: AvatarDrawingFamily
+}
+
+function FamilySample({ drawing }: FamilySampleProps) {
+  return (
+    <View style={looks.people}>
+      {copy.samplePeople.map(function showPerson(name) {
+        return (
+          <Avatar
+            drawing={drawing}
+            entrance="none"
+            key={name}
+            name={name}
+            size="lg"
+          />
+        )
+      })}
+    </View>
+  )
+}
 
 function AvatarGroupSample() {
   return (
     <AvatarGroup>
-      <Avatar entrance="none">
-        <AvatarImage
-          alt={copy.brokenImageLabel}
-          src={copy.brokenImageAddress}
-        />
-        <AvatarFallback>{copy.fallbackLetters}</AvatarFallback>
-      </Avatar>
-
-      <Avatar entrance="none">
-        <AvatarFallback>{copy.secondLetters}</AvatarFallback>
-      </Avatar>
+      {copy.samplePeople.slice(0, 3).map(function showPerson(name) {
+        return <Avatar entrance="none" key={name} name={name} />
+      })}
 
       <AvatarGroupCount>{copy.extraCount}</AvatarGroupCount>
     </AvatarGroup>
   )
 }
 
-function AvatarBadgeSample() {
-  return (
-    <Avatar entrance="none">
-      <AvatarFallback>{copy.badgeLetters}</AvatarFallback>
-      <AvatarBadge />
-    </Avatar>
-  )
-}
-
 export function AvatarPreview() {
   return (
     <SampleBoard>
+      <SampleGroup note={copy.drawingsNote} title={copy.drawingsTitle}>
+        <SampleCase
+          api={copy.charactersApi}
+          name={copy.showcaseCharacters}
+          span="half"
+        >
+          <FamilySample drawing="characters" />
+        </SampleCase>
+
+        <SampleCase api={copy.formsApi} name={copy.showcaseForms} span="half">
+          <FamilySample drawing="forms" />
+        </SampleCase>
+
+        <SampleCase api={copy.worldsApi} name={copy.showcaseWorlds} span="half">
+          <FamilySample drawing="worlds" />
+        </SampleCase>
+
+        <SampleCase
+          api={copy.signalsApi}
+          name={copy.showcaseSignals}
+          span="half"
+        >
+          <FamilySample drawing="signals" />
+        </SampleCase>
+      </SampleGroup>
+
       <SampleGroup note={copy.picturesNote} title={copy.picturesTitle}>
-        <SampleCase api={copy.groupApi} name={copy.groupName} span="third">
-          <AvatarGroupSample />
+        <SampleCase api={copy.photoApi} name={copy.photoName} span="third">
+          <Avatar entrance="none" name={copy.brokenImageLabel} size="lg">
+            <AvatarImage src={copy.brokenImageAddress} />
+          </Avatar>
+        </SampleCase>
+
+        <SampleCase api={copy.lettersApi} name={copy.lettersName} span="third">
+          <Avatar entrance="none" size="lg">
+            <AvatarFallback>{copy.fallbackLetters}</AvatarFallback>
+          </Avatar>
         </SampleCase>
 
         <SampleCase api={copy.badgeApi} name={copy.badgeName} span="third">
-          <AvatarBadgeSample />
+          <Avatar entrance="none" name={copy.badgePerson} size="lg">
+            <AvatarBadge />
+          </Avatar>
+        </SampleCase>
+
+        <SampleCase api={copy.groupApi} name={copy.groupName} span="third">
+          <AvatarGroupSample />
         </SampleCase>
       </SampleGroup>
     </SampleBoard>
   )
 }
+
+const looks = StyleSheet.create({
+  people: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'center',
+    gap: 8,
+  },
+})

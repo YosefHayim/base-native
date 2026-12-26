@@ -16,14 +16,19 @@ import {
   type ViewStyle,
 } from 'react-native'
 
+import { AvatarDrawing, type AvatarDrawingFamily } from './avatar-drawing'
 import { Entrance, type EntrancePreset } from './entrance'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 
-type AvatarSize = 'md' | 'sm' | 'lg'
+export type { AvatarDrawingFamily } from './avatar-drawing'
+
+type AvatarSize = 'md' | 'sm' | 'lg' | 'xl'
 
 interface AvatarProps {
-  children: ReactNode
+  name?: string
+  drawing?: AvatarDrawingFamily
+  children?: ReactNode
   style?: StyleProp<ViewStyle>
   size?: AvatarSize
   entrance?: EntrancePreset
@@ -123,6 +128,8 @@ function LabeledPicture({
 }
 
 export function Avatar({
+  name,
+  drawing = 'characters',
   children,
   style,
   size = 'md',
@@ -132,10 +139,22 @@ export function Avatar({
   const chosenSize = pickAvatarPlate(size, looks)
   const avatarLook = joinViewLook([looks.avatar, chosenSize], style)
 
+  let avatarRole: 'img' | undefined
+
+  if (name != null) {
+    avatarRole = 'img'
+  }
+
+  // The drawing lies at the bottom, so a photo or letters cover it.
   return (
     <SharedAvatarSize.Provider value={size}>
       <Entrance preset={entrance} style={[looks.avatar, chosenSize]}>
-        <View style={avatarLook}>
+        <View aria-label={name} role={avatarRole} style={avatarLook}>
+          {name != null && (
+            <View style={looks.drawing}>
+              <AvatarDrawing family={drawing} personName={name} />
+            </View>
+          )}
           {children}
           <View style={looks.ring} />
         </View>
@@ -208,6 +227,10 @@ function pickLettersLook(size: AvatarSize, looks: Looks): StyleProp<TextStyle> {
     return [looks.letters, looks.smallLetters]
   }
 
+  if (size == 'xl') {
+    return [looks.letters, looks.extraLargeLetters]
+  }
+
   return looks.letters
 }
 
@@ -271,7 +294,8 @@ function describeLooks(theme: Theme) {
   const defaultAvatarPixels = pickAvatarSize('md', theme)
   const smallAvatarPixels = pickAvatarSize('sm', theme)
   const largeAvatarPixels = pickAvatarSize('lg', theme)
-  const avatarRadius = largeAvatarPixels / CIRCLE_DIVISOR
+  const extraLargeAvatarPixels = pickAvatarSize('xl', theme)
+  const avatarRadius = extraLargeAvatarPixels / CIRCLE_DIVISOR
 
   const looks = StyleSheet.create({
     avatar: {
@@ -289,6 +313,15 @@ function describeLooks(theme: Theme) {
     sizeLarge: {
       width: largeAvatarPixels,
       height: largeAvatarPixels,
+    },
+    sizeExtraLarge: {
+      width: extraLargeAvatarPixels,
+      height: extraLargeAvatarPixels,
+    },
+    drawing: {
+      ...StyleSheet.absoluteFill,
+      overflow: 'hidden',
+      borderRadius: avatarRadius,
     },
     image: {
       ...StyleSheet.absoluteFill,
@@ -326,6 +359,9 @@ function describeLooks(theme: Theme) {
     },
     smallLetters: {
       fontSize: 10,
+    },
+    extraLargeLetters: {
+      fontSize: 26,
     },
     emptyBadge: {
       width: theme.switchThumbSmall,
@@ -388,6 +424,9 @@ export function pickAvatarSize(size: AvatarSize, theme: Theme): number {
 
     case 'lg':
       return theme.controlHeightLarge
+
+    case 'xl':
+      return theme.controlHeightLarge * 2
   }
 }
 
@@ -427,6 +466,9 @@ function pickAvatarPlate(size: AvatarSize, looks: Looks): ViewStyle {
 
     case 'lg':
       return looks.sizeLarge
+
+    case 'xl':
+      return looks.sizeExtraLarge
   }
 }
 

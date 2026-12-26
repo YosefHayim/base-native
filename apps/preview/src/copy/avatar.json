@@ -1,55 +1,79 @@
 {
   "title": "Avatar",
-  "showcaseTitle": "Spring menu",
-  "showcasePictureAddress": "https://interactive-examples.mdn.mozilla.net/media/cc0-images/grapefruit-slice-332-332.jpg",
-  "showcasePictureLabel": "Grapefruit slice",
-  "showcasePictureLetters": "SM",
-  "showcaseCountLine": "reviewing",
-  "showcaseAdd": "Add",
-  "showcaseRemove": "Remove",
+  "showcaseCharacters": "Characters",
+  "showcaseForms": "Forms",
+  "showcaseWorlds": "Worlds",
+  "showcaseSignals": "Signals",
   "showcasePeople": [
     {
       "name": "Maya Levin",
-      "initials": "ML",
       "role": "Head chef"
     },
     {
       "name": "Omar Haddad",
-      "initials": "OH",
       "role": "Manager"
     },
     {
       "name": "Elena Rossi",
-      "initials": "ER",
       "role": "Pastry"
     },
     {
       "name": "Jonas Berg",
-      "initials": "JB",
       "role": "Bar"
+    },
+    {
+      "name": "Noa Kim",
+      "role": "Front of house"
     }
   ],
-  "description": "A round picture, initials when that picture fails, a badge on the corner, and an overlapping group with a count.",
+  "description": "A person's photo, or a drawing of their own made from their name. The same name always gets the same drawing.",
+  "samplePeople": [
+    "Inês Costa",
+    "Tom Whitfield",
+    "דנה לוי",
+    "Kenji Arai",
+    "Amara Okafor",
+    "Lucas Weber"
+  ],
+  "drawingsTitle": "Drawings",
+  "drawingsNote": "name is all it needs. drawing picks the family.",
+  "charactersApi": "name=\"Inês Costa\"",
+  "formsApi": "drawing=\"forms\"",
+  "worldsApi": "drawing=\"worlds\"",
+  "signalsApi": "drawing=\"signals\"",
   "brokenImageAddress": "data:image/png;base64,aaaa",
-  "brokenImageLabel": "Person whose picture failed",
+  "brokenImageLabel": "Marta Silva",
   "fallbackLetters": "CN",
-  "secondLetters": "LR",
   "extraCount": "+3",
-  "badgeLetters": "ER",
-  "picturesTitle": "Pictures",
-  "picturesNote": "Initials show when the picture fails. The badge sits on the corner. The count closes the group.",
+  "badgePerson": "Jonas Berg",
+  "picturesTitle": "Photos, letters and groups",
+  "picturesNote": "A photo covers the drawing. When the photo fails, the drawing is there. Letters stay where you write them.",
+  "photoName": "Photo that failed",
+  "photoApi": "AvatarImage",
+  "lettersName": "Letters",
+  "lettersApi": "AvatarFallback",
   "groupName": "Group",
-  "groupApi": "AvatarImage\nAvatarFallback\nAvatarGroupCount",
+  "groupApi": "AvatarGroup\nAvatarGroupCount",
   "badgeName": "Badge",
   "badgeApi": "AvatarBadge",
   "installCommand": "npx base-native add avatar",
   "manualImport": "import { Avatar } from 'base-native/avatar'",
-  "codeSample": "import { Avatar, AvatarFallback } from 'base-native/avatar'\n\nexport function AvatarSample() {\n  return (\n    <Avatar>\n      <AvatarFallback>ML</AvatarFallback>\n    </Avatar>\n  )\n}",
+  "codeSample": "import { Avatar, AvatarImage } from 'base-native/avatar'\n\nexport function MemberPicture() {\n  return (\n    <Avatar name=\"Maya Levin\" size=\"lg\">\n      <AvatarImage src=\"https://example.com/maya.jpg\" />\n    </Avatar>\n  )\n}",
   "api": [
+    {
+      "name": "Avatar name",
+      "kind": "string",
+      "notes": "The person's name. It makes their drawing, and a screen reader says it."
+    },
+    {
+      "name": "Avatar drawing",
+      "kind": "characters | forms | worlds | signals",
+      "notes": "Default characters. Which family to draw when there is a name."
+    },
     {
       "name": "Avatar children",
       "kind": "ReactNode",
-      "notes": "What the control draws."
+      "notes": "A photo, letters or a badge, on top of the drawing."
     },
     {
       "name": "Avatar style",
@@ -58,8 +82,8 @@
     },
     {
       "name": "Avatar size",
-      "kind": "sm | md | lg",
-      "notes": "Default md."
+      "kind": "sm | md | lg | xl",
+      "notes": "Default md. From 24 to 80 pixels."
     },
     {
       "name": "Avatar entrance",
