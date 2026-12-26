@@ -151,7 +151,7 @@ If your web pages are built ahead of time (Expo static export or Next.js), also 
 | `envelope`                        | `npx base-native add envelope`                        | `habit-garden`                         | `npx base-native add habit-garden`                         | `peek`                           | `npx base-native add peek`                           |
 | `savings-jar`                     | `npx base-native add savings-jar`                     | `sun-path`                             | `npx base-native add sun-path`                             | `departure-board`                | `npx base-native add departure-board`                |
 | `approval-card`                   | `npx base-native add approval-card`                   | `thinking-trail`                       | `npx base-native add thinking-trail`                       | `voice-orb`                      | `npx base-native add voice-orb`                      |
-| `source-peek`                     | `npx base-native add source-peek`                     | `confidence-text`                      | `npx base-native add confidence-text`                      |                                  |                                                      |
+| `source-peek`                     | `npx base-native add source-peek`                     | `confidence-text`                      | `npx base-native add confidence-text`                      | `use-theme-spread`               | `npx base-native add use-theme-spread`               |
 
 ## How it works
 

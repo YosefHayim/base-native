@@ -20,6 +20,7 @@ export const componentGroups: readonly ComponentGroup[] = [
       '/components/confirm-slider',
       '/components/toggle',
       '/components/toggle-group',
+      '/components/theme-toggle',
       '/components/copy-button',
       '/components/utility-buttons',
       '/components/social-button',

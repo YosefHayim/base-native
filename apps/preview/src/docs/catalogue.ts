@@ -130,6 +130,7 @@ export type CatalogueHref =
   | '/components/tags-input'
   | '/components/text-field'
   | '/components/textarea'
+  | '/components/theme-toggle'
   | '/components/timeline'
   | '/components/toast'
   | '/components/toggle'
@@ -369,6 +370,7 @@ export const catalogueEntries: CatalogueEntry[] = [
     href: '/components/text-field',
   },
   createLiveCard('Textarea', '/components/textarea'),
+  createLiveCard('Theme toggle', '/components/theme-toggle'),
   createLiveCard('Timeline', '/components/timeline'),
   createLiveCard('Toast', '/components/toast'),
   createLiveCard('Toggle', '/components/toggle'),
