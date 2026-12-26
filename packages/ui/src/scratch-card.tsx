@@ -1,24 +1,408 @@
-import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
+import {
+  type ComponentRef,
+  type ReactNode,
+  useEffect,
+  useRef,
+  useState,
+} from 'react'
+import {
+  Animated,
+  Easing,
+  type GestureResponderEvent,
+  type LayoutChangeEvent,
+  type StyleProp,
+  StyleSheet,
+  View,
+  type ViewStyle,
+} from 'react-native'
 
+import { Button } from './button'
+import { canUseNativeDriver } from './native-driver'
+import { FallingFlakes, useFlakes } from './scratch-card-flakes'
+import {
+  pickFoilColors,
+  type ScratchCardVariant,
+  ScratchFoil,
+} from './scratch-card-foil'
+import {
+  FOIL_SIZE,
+  findScratchedCells,
+  pickCoinWidth,
+  placeOnFoil,
+  readFoilScale,
+  readScratchedShare,
+  type ScratchCardSize,
+  type ScratchPoint,
+} from './scratch-card-grid'
 import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
+import { prepareLooks, useLooks, useTheme } from './theme-provider'
+import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+
+export type { ScratchCardVariant } from './scratch-card-foil'
+export type { ScratchPoint } from './scratch-card-grid'
+
+// React Native's types leave out inert, which keeps the keyboard out, and
+// touchAction, which stops the page from scrolling under the finger. React
+// Native Web gives both to the browser.
+declare module 'react-native' {
+  interface ViewProps {
+    inert?: boolean
+  }
+
+  interface ViewStyle {
+    touchAction?: 'none' | 'pan-y'
+  }
+}
 
 interface ScratchCardProps {
+  children: ReactNode
+  revealed?: boolean
+  defaultRevealed?: boolean
+  onReveal?: () => void
+  revealAt?: number
+  defaultScratch?: readonly ScratchPoint[]
+  variant?: ScratchCardVariant
+  label?: string
+  revealLabel?: string
   style?: StyleProp<ViewStyle>
 }
 
-export function ScratchCard({ style }: ScratchCardProps) {
-  const looks = useLooks(describeLooks)
+interface ScratchCoverProps {
+  isRevealed: boolean
+  onScratchedEnough: () => void
+  onRevealPress: () => void
+  revealAt: number
+  defaultScratch: readonly ScratchPoint[]
+  variant: ScratchCardVariant
+  label: string
+  revealLabel: string
+}
 
-  return <View style={[looks.frame, style]} />
+export function ScratchCard({
+  children,
+  revealed,
+  defaultRevealed = false,
+  onReveal,
+  revealAt = 0.55,
+  defaultScratch = NO_SCRATCH,
+  variant = 'secondary',
+  label = 'Scratch here',
+  revealLabel = 'Reveal',
+  style,
+}: ScratchCardProps) {
+  const looks = useLooks(describeLooks)
+  const [storedRevealed, setStoredRevealed] = useState(defaultRevealed)
+  const contentPlace = useRef<ComponentRef<typeof View>>(null)
+  const hasPressedButton = useRef(false)
+  const isRevealed = revealed ?? storedRevealed
+
+  // The button goes away with the cover, so the keyboard and the screen reader
+  // move on to what was under it.
+  useEffect(
+    function moveFocusToContent() {
+      if (isRevealed && hasPressedButton.current) {
+        contentPlace.current?.focus()
+      }
+
+      hasPressedButton.current = false
+    },
+    [isRevealed],
+  )
+
+  function reveal() {
+    setStoredRevealed(true)
+    onReveal?.()
+  }
+
+  function revealByButton() {
+    hasPressedButton.current = true
+    reveal()
+  }
+
+  return (
+    <View style={[looks.frame, style]}>
+      <View accessibilityLiveRegion="polite" style={looks.card}>
+        <View
+          aria-hidden={isRevealed == false}
+          inert={isRevealed == false}
+          ref={contentPlace}
+          style={looks.content}
+          tabIndex={-1}
+        >
+          {children}
+        </View>
+      </View>
+
+      <ScratchCover
+        defaultScratch={defaultScratch}
+        isRevealed={isRevealed}
+        label={label}
+        onRevealPress={revealByButton}
+        onScratchedEnough={reveal}
+        revealAt={revealAt}
+        revealLabel={revealLabel}
+        variant={variant}
+      />
+    </View>
+  )
+}
+
+function ScratchCover({
+  isRevealed,
+  onScratchedEnough,
+  onRevealPress,
+  revealAt,
+  defaultScratch,
+  variant,
+  label,
+  revealLabel,
+}: ScratchCoverProps) {
+  const theme = useTheme()
+  const looks = useLooks(describeLooks)
+  const isMotionReduced = useReducedMotion()
+  const { flakes, dropFlake } = useFlakes()
+
+  const [cardSize, setCardSize] = useState<ScratchCardSize>(NOT_MEASURED)
+  const [scratches, setScratches] = useState('')
+  // The finger moves faster than the screen is drawn again, so the last point
+  // and the count are kept outside the drawing.
+  const lastPoint = useRef<ScratchPoint>({ x: 0, y: 0 })
+  const scratchedCells = useRef(new Set<number>())
+
+  const [cover] = useState(function createCover() {
+    return new Animated.Value(Number(isRevealed == false))
+  })
+
+  const coinWidth = pickCoinWidth(cardSize)
+
+  useEffect(
+    function followState() {
+      const fading = Animated.timing(cover, {
+        toValue: Number(isRevealed == false),
+        duration: pickMotionMilliseconds(isMotionReduced, FADE_MILLISECONDS),
+        easing: Easing.out(Easing.cubic),
+        useNativeDriver: canUseNativeDriver(),
+      })
+
+      fading.start(function makeCoverWhole() {
+        if (isRevealed) {
+          scratchedCells.current.clear()
+          setScratches('')
+        }
+      })
+    },
+    [cover, isMotionReduced, isRevealed],
+  )
+
+  function rememberSize(event: LayoutChangeEvent) {
+    const { width, height } = event.nativeEvent.layout
+
+    setCardSize({ width, height })
+  }
+
+  function canScratch() {
+    return isRevealed == false
+  }
+
+  function keepScratching() {
+    return false
+  }
+
+  function startScratch(event: GestureResponderEvent) {
+    const finger = readFinger(event)
+    const start = placeOnFoil(finger, cardSize)
+
+    lastPoint.current = finger
+    // A line without length is not drawn everywhere.
+    addToScratches(`M${start.x} ${start.y}l0.1 0`)
+    scratchTo(finger)
+
+    // On Android this stops the page from scrolling under the finger.
+    return true
+  }
+
+  function growScratch(event: GestureResponderEvent) {
+    // A second finger, or the side of the hand, would pull the line away.
+    if (event.nativeEvent.touches.length > 1 || isRevealed) {
+      return
+    }
+
+    const finger = readFinger(event)
+    const movedAcross = finger.x - lastPoint.current.x
+    const movedDown = finger.y - lastPoint.current.y
+
+    if (Math.hypot(movedAcross, movedDown) < SHORTEST_STEP) {
+      return
+    }
+
+    const next = placeOnFoil(finger, cardSize)
+
+    addToScratches(`L${next.x} ${next.y}`)
+    scratchTo(finger)
+    dropFlake(finger)
+  }
+
+  function addToScratches(line: string) {
+    setScratches(function addLine(earlierScratches) {
+      return `${earlierScratches}${line}`
+    })
+  }
+
+  function scratchTo(finger: ScratchPoint) {
+    const newCells = findScratchedCells({
+      from: lastPoint.current,
+      to: finger,
+      cardSize,
+      coinWidth,
+    })
+    const shareBefore = readScratchedShare(scratchedCells.current.size)
+
+    for (const cellNumber of newCells) {
+      scratchedCells.current.add(cellNumber)
+    }
+
+    const shareNow = readScratchedShare(scratchedCells.current.size)
+
+    lastPoint.current = finger
+
+    if (shareBefore < revealAt && shareNow >= revealAt) {
+      onScratchedEnough()
+    }
+  }
+
+  const lift = cover.interpolate({
+    inputRange: [0, 1],
+    outputRange: [1.04, 1],
+  })
+
+  return (
+    <View
+      aria-hidden={isRevealed}
+      inert={isRevealed}
+      style={[looks.cover, isRevealed && looks.coverGone]}
+    >
+      <Animated.View style={[looks.cover, { opacity: cover }]}>
+        <View
+          accessibilityLabel={label}
+          accessibilityRole="image"
+          accessible
+          onLayout={rememberSize}
+          onResponderGrant={startScratch}
+          onResponderMove={growScratch}
+          onResponderTerminationRequest={keepScratching}
+          onStartShouldSetResponder={canScratch}
+          style={looks.pad}
+        >
+          <Animated.View style={[looks.foil, { transform: [{ scale: lift }] }]}>
+            <ScratchFoil
+              coinWidth={coinWidth / readFoilScale(cardSize)}
+              label={label}
+              scratches={
+                writeDefaultScratch(defaultScratch, cardSize) + scratches
+              }
+              variant={variant}
+            />
+          </Animated.View>
+        </View>
+
+        <Button
+          entrance="none"
+          label={revealLabel}
+          onPress={onRevealPress}
+          size="xs"
+          style={looks.button}
+          variant="outline"
+        />
+      </Animated.View>
+
+      <FallingFlakes
+        color={pickFoilColors(variant, theme).foil}
+        flakes={flakes}
+      />
+    </View>
+  )
+}
+
+const FADE_MILLISECONDS = 520
+const SHORTEST_STEP = 3
+const NO_SCRATCH: readonly ScratchPoint[] = []
+const NOT_MEASURED: ScratchCardSize = { width: 0, height: 0 }
+
+function readFinger(event: GestureResponderEvent): ScratchPoint {
+  const { locationX, locationY } = event.nativeEvent
+
+  return { x: locationX, y: locationY }
+}
+
+function writeDefaultScratch(
+  defaultScratch: readonly ScratchPoint[],
+  cardSize: ScratchCardSize,
+): string {
+  if (defaultScratch.length == 0 || cardSize.width == 0) {
+    return ''
+  }
+
+  const places = defaultScratch.map(function writePlace(shareOfCard) {
+    const pointOnCard = {
+      x: shareOfCard.x * cardSize.width,
+      y: shareOfCard.y * cardSize.height,
+    }
+    const pointOnFoil = placeOnFoil(pointOnCard, cardSize)
+
+    return `${pointOnFoil.x} ${pointOnFoil.y}`
+  })
+
+  return `M${places.join('L')}`
 }
 
 function describeLooks(theme: Theme) {
   const looks = StyleSheet.create({
     frame: {
-      minHeight: 120,
+      alignSelf: 'stretch',
+      minHeight: 160,
+    },
+    card: {
+      flexGrow: 1,
+      borderWidth: 1,
+      borderColor: theme.border,
       borderRadius: theme.radiusExtraLarge,
-      backgroundColor: theme.secondary,
+      borderCurve: 'continuous',
+      backgroundColor: theme.card,
+    },
+    content: {
+      flexGrow: 1,
+      justifyContent: 'center',
+      padding: theme.dialogPadding,
+      borderRadius: theme.radiusExtraLarge,
+    },
+    cover: {
+      ...StyleSheet.absoluteFill,
+    },
+    coverGone: {
+      pointerEvents: 'none',
+    },
+    pad: {
+      ...StyleSheet.absoluteFill,
+      alignItems: 'center',
+      justifyContent: 'center',
+      overflow: 'hidden',
+      borderRadius: theme.radiusExtraLarge,
+      borderCurve: 'continuous',
+      touchAction: 'none',
+      userSelect: 'none',
+    },
+    foil: {
+      width: FOIL_SIZE.width,
+      height: FOIL_SIZE.height,
+      minWidth: '100%',
+      minHeight: '100%',
+      flexShrink: 0,
+      pointerEvents: 'none',
+    },
+    button: {
+      position: 'absolute',
+      end: 12,
+      bottom: 12,
     },
   })
 

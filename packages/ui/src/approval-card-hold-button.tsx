@@ -1,0 +1,317 @@
+import { useEffect, useRef, useState } from 'react'
+import {
+  Animated,
+  Easing,
+  type GestureResponderEvent,
+  I18nManager,
+  type KeyDownEvent,
+  type LayoutChangeEvent,
+  Platform,
+  StyleSheet,
+  Text,
+  View,
+} from 'react-native'
+
+import {
+  type ApprovalLabels,
+  type ApprovalRisk,
+  hasSlidAway,
+  pickHoldMilliseconds,
+} from './approval-card-rules'
+import { isScreenReaderClick } from './confirm-slider'
+import { useDirection } from './direction'
+import { canUseNativeDriver } from './native-driver'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks, useTheme } from './theme-provider'
+import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+
+interface HoldButtonProps {
+  labels: ApprovalLabels
+  risk: ApprovalRisk
+  progress: Animated.Value
+  onApprove: () => void
+}
+
+export function HoldButton({
+  labels,
+  risk,
+  progress,
+  onApprove,
+}: HoldButtonProps) {
+  const theme = useTheme()
+  const looks = useLooks(describeLooks)
+  const isRightToLeft = useIsRightToLeft()
+  const isMotionReduced = useReducedMotion()
+
+  const [width, setWidth] = useState(0)
+  const [isAskingAgain, setIsAskingAgain] = useState(false)
+  const holdTimer = useRef<ReturnType<typeof setTimeout>>(undefined)
+  const fingerStart = useRef({ pageX: 0, pageY: 0 })
+  const hasFingerPressed = useRef(false)
+
+  const colors = pickHoldColors(risk, theme)
+  const label = pickLabel()
+
+  let hiddenShift = -width
+
+  if (isRightToLeft) {
+    hiddenShift = width
+  }
+
+  const plateShift = progress.interpolate({
+    inputRange: [0, 1],
+    outputRange: [hiddenShift, 0],
+  })
+
+  // The words on the plate stand still while the plate moves under them.
+  const wordShift = progress.interpolate({
+    inputRange: [0, 1],
+    outputRange: [-hiddenShift, 0],
+  })
+
+  useEffect(function stopHoldWhenGone() {
+    return function stopHold() {
+      clearTimeout(holdTimer.current)
+    }
+  }, [])
+
+  function pickLabel() {
+    if (isAskingAgain) {
+      return labels.pressAgain
+    }
+
+    return labels.hold
+  }
+
+  function letGo() {
+    clearTimeout(holdTimer.current)
+    holdTimer.current = undefined
+
+    const emptying = Animated.timing(progress, {
+      toValue: 0,
+      duration: pickMotionMilliseconds(isMotionReduced, EMPTY_MILLISECONDS),
+      easing: Easing.out(Easing.cubic),
+      useNativeDriver: canUseNativeDriver(),
+    })
+
+    emptying.start()
+  }
+
+  function approve() {
+    letGo()
+    onApprove()
+  }
+
+  function startHolding() {
+    const holdMilliseconds = pickHoldMilliseconds(risk)
+
+    // Not hurried by reduced motion: the filling shows how long is left.
+    const filling = Animated.timing(progress, {
+      toValue: 1,
+      duration: holdMilliseconds,
+      easing: Easing.linear,
+      useNativeDriver: canUseNativeDriver(),
+    })
+
+    filling.start()
+
+    // The clock decides, not the movement: where movement is off, one tap would
+    // be enough.
+    clearTimeout(holdTimer.current)
+    holdTimer.current = setTimeout(approve, holdMilliseconds)
+  }
+
+  function handleTouchStart(event: GestureResponderEvent) {
+    const { pageX, pageY } = event.nativeEvent
+
+    fingerStart.current = { pageX, pageY }
+    startHolding()
+  }
+
+  function handleTouchMove(event: GestureResponderEvent) {
+    const isHolding = holdTimer.current != null
+
+    if (isHolding && hasSlidAway(fingerStart.current, event.nativeEvent)) {
+      letGo()
+    }
+  }
+
+  function handleKeyDown(event: KeyDownEvent) {
+    const { key, repeat } = event.nativeEvent
+
+    if (key != 'Enter' && key != ' ') {
+      return
+    }
+
+    // The space bar would also scroll the page.
+    event.preventDefault()
+
+    if (repeat != true) {
+      startHolding()
+    }
+  }
+
+  function handleBlur() {
+    setIsAskingAgain(false)
+    letGo()
+  }
+
+  // A screen reader cannot hold, so it presses twice.
+  function pressWithoutHolding() {
+    if (isAskingAgain) {
+      approve()
+      return
+    }
+
+    setIsAskingAgain(true)
+  }
+
+  function rememberFinger() {
+    hasFingerPressed.current = true
+  }
+
+  // A click that no mouse or finger started comes from a screen reader.
+  function handleWebClick(event: GestureResponderEvent) {
+    const isAfterPress = hasFingerPressed.current
+
+    hasFingerPressed.current = false
+
+    if (isAfterPress && isScreenReaderClick(event.nativeEvent) == false) {
+      return
+    }
+
+    pressWithoutHolding()
+  }
+
+  const webClicks = { onClick: handleWebClick, onPointerDown: rememberFinger }
+
+  function rememberWidth(event: LayoutChangeEvent) {
+    setWidth(event.nativeEvent.layout.width)
+  }
+
+  return (
+    <View
+      accessibilityActions={[{ name: 'activate', label }]}
+      accessibilityHint={labels.hint}
+      accessibilityLabel={label}
+      accessibilityRole="button"
+      accessible={true}
+      onAccessibilityAction={pressWithoutHolding}
+      onBlur={handleBlur}
+      onKeyDown={handleKeyDown}
+      onKeyUp={letGo}
+      onLayout={rememberWidth}
+      onResponderGrant={handleTouchStart}
+      onResponderMove={handleTouchMove}
+      onResponderRelease={letGo}
+      onResponderTerminate={letGo}
+      onResponderTerminationRequest={giveTouchToScrolling}
+      onStartShouldSetResponder={takeTouch}
+      style={[looks.button, { borderColor: colors.plate }]}
+      tabIndex={0}
+      {...(Platform.OS == 'web' && webClicks)}
+    >
+      <Text numberOfLines={1} style={looks.label}>
+        {label}
+      </Text>
+
+      {width > 0 && (
+        <Animated.View
+          aria-hidden={true}
+          pointerEvents="none"
+          style={[
+            looks.plate,
+            {
+              backgroundColor: colors.plate,
+              transform: [{ translateX: plateShift }],
+            },
+          ]}
+        >
+          <Animated.View
+            style={[looks.words, { transform: [{ translateX: wordShift }] }]}
+          >
+            <Text
+              numberOfLines={1}
+              style={[looks.label, { color: colors.ink }]}
+            >
+              {label}
+            </Text>
+          </Animated.View>
+        </Animated.View>
+      )}
+    </View>
+  )
+}
+
+const EMPTY_MILLISECONDS = 320
+
+export function pickHoldColors(risk: ApprovalRisk, theme: Theme) {
+  if (risk == 'high') {
+    return { plate: theme.destructive, ink: theme.destructiveForeground }
+  }
+
+  return { plate: theme.primary, ink: theme.primaryForeground }
+}
+
+function takeTouch() {
+  return true
+}
+
+// In a browser a long press asks for the touch too, and that is not scrolling.
+function giveTouchToScrolling() {
+  return Platform.OS != 'web'
+}
+
+// A phone follows its own language, the web follows the DirectionProvider.
+function useIsRightToLeft(): boolean {
+  const direction = useDirection()
+
+  if (Platform.OS == 'web') {
+    return direction == 'rtl'
+  }
+
+  return I18nManager.getConstants().isRTL
+}
+
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    button: {
+      flexGrow: 6,
+      maxWidth: '100%',
+      height: theme.controlHeightLarge,
+      overflow: 'hidden',
+      alignItems: 'center',
+      justifyContent: 'center',
+      paddingHorizontal: 8,
+      borderWidth: 1.5,
+      borderRadius: theme.radiusMedium,
+      borderCurve: 'continuous',
+      backgroundColor: theme.secondary,
+      cursor: 'pointer',
+      userSelect: 'none',
+    },
+    plate: {
+      position: 'absolute',
+      top: 0,
+      bottom: 0,
+      start: 0,
+      end: 0,
+      overflow: 'hidden',
+    },
+    words: {
+      flex: 1,
+      alignItems: 'center',
+      justifyContent: 'center',
+      paddingHorizontal: 8,
+    },
+    label: {
+      color: theme.secondaryForeground,
+      fontSize: theme.labelSize,
+      fontWeight: '600',
+    },
+  })
+
+  return looks
+}
+
+prepareLooks(describeLooks)

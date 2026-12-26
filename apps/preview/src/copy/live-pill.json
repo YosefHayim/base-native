@@ -1,18 +1,159 @@
 {
   "title": "Live pill",
   "description": "A small status that grows to show what is happening, then shrinks again.",
-  "exampleTitle": "Example",
-  "exampleNote": "As it starts.",
-  "exampleName": "Default",
-  "exampleApi": "<LivePill />",
+  "showcase": {
+    "restaurant": "Mirin & Salt",
+    "orderLine": "Order 4071, 14 March 2027",
+    "dishes": [
+      { "name": "Miso ramen, twice", "price": "€27.00" },
+      { "name": "Smashed cucumber", "price": "€6.50" },
+      { "name": "Delivery", "price": "€2.90" }
+    ],
+    "totalName": "Paid",
+    "totalPrice": "€36.40",
+    "details": "Delivery details",
+    "progress": "Delivery progress",
+    "map": "Map from the restaurant to your door",
+    "rider": "Tomás Reyes",
+    "riderInitials": "TR",
+    "calling": "Calling…",
+    "call": "Call",
+    "endCall": "End call",
+    "steps": [
+      {
+        "mark": "pot",
+        "title": "Cooking",
+        "description": "18 min",
+        "progress": 0.3,
+        "way": 0,
+        "riderLine": "At the restaurant",
+        "next": "Skip to 19:19"
+      },
+      {
+        "mark": "bike",
+        "title": "On its way",
+        "description": "11 min",
+        "progress": 0.6,
+        "way": 0.42,
+        "riderLine": "2.1 km away",
+        "next": "Skip to 19:28"
+      },
+      {
+        "mark": "bike",
+        "title": "Almost there",
+        "description": "2 min",
+        "progress": 0.9,
+        "way": 0.84,
+        "riderLine": "On your street",
+        "next": "Skip to 19:30"
+      },
+      {
+        "mark": "door",
+        "title": "At the door",
+        "description": "Arrived 19:30",
+        "progress": 1,
+        "way": 1,
+        "riderLine": "Waits downstairs",
+        "next": "Order again"
+      }
+    ]
+  },
+  "sizesTitle": "Sizes",
+  "sizesNote": "layout is resting or compact. A press opens the card.",
+  "restingName": "Resting",
+  "restingApi": "layout=\"resting\"",
+  "restingTitle": "All photos saved",
+  "compactName": "Compact",
+  "compactApi": "layout=\"compact\"\nprogress={0.38}",
+  "compactTitle": "Uploading",
+  "compactDescription": "3 of 8",
+  "openName": "Open, with its own buttons",
+  "openApi": "open={isOpen}\nonOpenChange={setIsOpen}",
+  "openTitle": "Deep work",
+  "openDescription": "24 min left",
+  "openLine": "Messages wait until 11:30. Maya and Jonas can still call you.",
+  "openLonger": "10 min more",
+  "openEnd": "End now",
+  "trailingName": "Its own ending",
+  "trailingApi": "trailing={<SoundBars />}",
+  "trailingTitle": "Recording",
+  "trailingDescription": "0:42",
+  "sampleTitle": "Cooking",
+  "sampleDescription": "18 min",
+  "playgroundAction": "Hide the details",
   "installCommand": "npx base-native add live-pill",
   "manualImport": "import { LivePill } from 'base-native/live-pill'",
-  "codeSample": "import { LivePill } from 'base-native/live-pill'\n\nexport function LivePillSample() {\n  return <LivePill />\n}",
+  "codeSample": "import { Button } from 'base-native/button'\nimport { Icon } from 'base-native/icon'\nimport { LivePill } from 'base-native/live-pill'\nimport { StyleSheet } from 'react-native'\n\nexport function UploadPill() {\n  return (\n    <LivePill\n      description=\"3 of 8\"\n      layout=\"compact\"\n      leading={<Icon color=\"#ffffff\" name=\"arrow-up\" width={18} />}\n      progress={0.38}\n      style={looks.topOfTheScreen}\n      title=\"Uploading\"\n    >\n      <Button label=\"Pause\" variant=\"secondary\" />\n    </LivePill>\n  )\n}\n\nconst looks = StyleSheet.create({\n  topOfTheScreen: {\n    position: 'absolute',\n    top: 56,\n    zIndex: 1,\n  },\n})",
   "api": [
+    {
+      "name": "title",
+      "kind": "string",
+      "notes": "The word it always shows. New words fade in and the pill fits itself to them. Required."
+    },
+    {
+      "name": "description",
+      "kind": "string",
+      "notes": "The second words: beside the title when compact, below it when open. Hidden while resting."
+    },
+    {
+      "name": "leading",
+      "kind": "ReactNode",
+      "notes": "A small mark before the words. The pill is dark in both themes, so draw it light."
+    },
+    {
+      "name": "trailing",
+      "kind": "ReactNode",
+      "notes": "Your own ending, in place of the progress ring. Hidden while resting."
+    },
+    {
+      "name": "progress",
+      "kind": "number",
+      "notes": "How far it is, from 0 to 1. Draws a ring at the end. Hidden while resting."
+    },
+    {
+      "name": "color",
+      "kind": "ColorToken | string",
+      "notes": "The color of the ring: a theme color or your own. Default white."
+    },
+    {
+      "name": "layout",
+      "kind": "resting | compact",
+      "notes": "How much the closed pill says. Default resting."
+    },
+    {
+      "name": "children",
+      "kind": "ReactNode",
+      "notes": "What the open card shows below the words. Without it the pill cannot be pressed."
+    },
+    {
+      "name": "open",
+      "kind": "boolean",
+      "notes": "Whether the card is open, when your app decides."
+    },
+    {
+      "name": "defaultOpen",
+      "kind": "boolean",
+      "notes": "Whether the card is open at the start, when the pill decides. Off by default."
+    },
+    {
+      "name": "onOpenChange",
+      "kind": "(isOpen: boolean) => void",
+      "notes": "Runs when a press or the Escape key opens or closes it."
+    },
+    {
+      "name": "detailsLabel",
+      "kind": "string",
+      "notes": "What a screen reader calls the press. Default Details."
+    },
+    {
+      "name": "progressLabel",
+      "kind": "string",
+      "notes": "What a screen reader calls the ring. Default Progress."
+    },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
-      "notes": "Extra layout on the outside, such as a width."
+      "notes": "Extra layout on the outside, such as a place above the screen."
     }
   ]
 }

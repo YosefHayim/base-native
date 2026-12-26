@@ -1,14 +1,151 @@
 {
   "title": "Habit garden",
-  "description": "Days you kept grow plants, so a streak becomes a garden.",
-  "exampleTitle": "Example",
-  "exampleNote": "As it starts.",
-  "exampleName": "Default",
-  "exampleApi": "<HabitGarden />",
+  "description": "Every kept day grows a plant, from seed to flower. A missed day only makes a leaf droop.",
+  "showcaseTitle": "Marta's March",
+  "showcaseMonth": "March",
+  "showcaseWeekdays": [
+    "Monday",
+    "Tuesday",
+    "Wednesday",
+    "Thursday",
+    "Friday",
+    "Saturday",
+    "Sunday"
+  ],
+  "showcaseHabits": [
+    {
+      "id": "read",
+      "label": "Read",
+      "goal": "20 pages",
+      "days": 11,
+      "missedDays": 0
+    },
+    {
+      "id": "cello",
+      "label": "Cello",
+      "goal": "15 minutes",
+      "days": 17,
+      "missedDays": 0
+    },
+    {
+      "id": "swim",
+      "label": "Swim",
+      "goal": "Before work",
+      "days": 6,
+      "missedDays": 1
+    }
+  ],
+  "showcaseToday": "today",
+  "showcaseNoneKept": "Nothing kept yet today",
+  "showcaseSomeKept": "of 3 kept today",
+  "showcaseAllKept": "All 3 kept. Rest well.",
+  "showcaseNextDay": "Next day",
+  "showcaseRestart": "Start again",
+  "growthTitle": "Growth",
+  "growthNote": "Worked out from the days kept. daysToFlower sets the pace, 12 by default.",
+  "growthName": "Seed to flower",
+  "growthApi": "habits={[{ id: 'read', label: 'Read', days: 12 }]}",
+  "growthHabits": [
+    { "id": "seed", "label": "Seed", "days": 0 },
+    { "id": "sprout", "label": "Sprout", "days": 2 },
+    { "id": "leaf", "label": "Leaf", "days": 5 },
+    { "id": "bud", "label": "Bud", "days": 10 },
+    { "id": "flower", "label": "Flower", "days": 12 }
+  ],
+  "plantsTitle": "Plants",
+  "plantsNote": "Four kinds take turns, or choose one with plant. Twice the days brings more flowers.",
+  "plantsName": "Fully grown",
+  "plantsApi": "plant: 'poppy' | 'bellflower' | 'daisy' | 'tulip'",
+  "plantsHabits": [
+    { "id": "poppy", "label": "Poppy", "days": 24 },
+    { "id": "bellflower", "label": "Bellflower", "days": 24 },
+    { "id": "daisy", "label": "Daisy", "days": 24 },
+    { "id": "tulip", "label": "Tulip", "days": 24 }
+  ],
+  "missedName": "Missed days",
+  "missedApi": "missedDays: 3",
+  "missedHabits": [
+    { "id": "kept", "label": "None missed", "days": 9 },
+    { "id": "missed", "label": "3 missed", "days": 9, "missedDays": 3 }
+  ],
+  "inkName": "In the ink of your theme",
+  "inkApi": "variant=\"ink\"",
+  "inkHabits": [
+    { "id": "write", "label": "Write", "days": 13 },
+    { "id": "stretch", "label": "Stretch", "days": 16 },
+    { "id": "sketch", "label": "Sketch", "days": 19 }
+  ],
+  "useTitle": "Use",
+  "useNote": "Shows how things stand, or takes the press itself.",
+  "pressName": "Press a plant to keep the day",
+  "pressApi": "onHabitPress={keepDay}",
+  "pressHabits": [
+    { "id": "water", "label": "Water", "days": 3 },
+    { "id": "walk", "label": "Walk", "days": 0 },
+    { "id": "sleep", "label": "Sleep", "days": 11 }
+  ],
+  "smallName": "Small, one plant a week",
+  "smallApi": "size=\"sm\" daysToFlower={7}",
+  "smallHabits": [
+    { "id": "week-9", "label": "W 9", "days": 7 },
+    { "id": "week-10", "label": "W 10", "days": 5 },
+    { "id": "week-11", "label": "W 11", "days": 7 },
+    { "id": "week-12", "label": "W 12", "days": 3 }
+  ],
+  "sampleHabits": [
+    { "id": "read", "label": "Read", "days": 18 },
+    { "id": "cello", "label": "Cello", "days": 20 },
+    { "id": "swim", "label": "Swim", "days": 6 }
+  ],
+  "playgroundHabits": [
+    { "id": "read", "label": "Read", "days": 12 },
+    { "id": "cello", "label": "Cello", "days": 20 },
+    { "id": "swim", "label": "Swim", "days": 7, "missedDays": 1 }
+  ],
   "installCommand": "npx base-native add habit-garden",
   "manualImport": "import { HabitGarden } from 'base-native/habit-garden'",
-  "codeSample": "import { HabitGarden } from 'base-native/habit-garden'\n\nexport function HabitGardenSample() {\n  return <HabitGarden />\n}",
+  "codeSample": "import { HabitGarden } from 'base-native/habit-garden'\n\nconst habits = [\n  { id: 'read', label: 'Read', days: 12 },\n  { id: 'cello', label: 'Cello', days: 17 },\n  { id: 'swim', label: 'Swim', days: 6, missedDays: 1 },\n]\n\nexport function MarchGarden() {\n  return <HabitGarden habits={habits} />\n}",
   "api": [
+    {
+      "name": "habits",
+      "kind": "GardenHabit[]",
+      "notes": "One plant each: id, label and days kept. missedDays makes that many leaves droop, plant chooses the kind. Required."
+    },
+    {
+      "name": "daysToFlower",
+      "kind": "number",
+      "notes": "Kept days until the first flower opens. The last ones open at twice as many. Default 12."
+    },
+    {
+      "name": "onHabitPress",
+      "kind": "(habitId: string) => void",
+      "notes": "Makes every plant a button and runs with the id of the one pressed. Raise its days to see it grow."
+    },
+    {
+      "name": "variant",
+      "kind": "natural | ink",
+      "notes": "Colors of real plants, or your theme's own ink and brand color. Default natural."
+    },
+    {
+      "name": "size",
+      "kind": "sm | md | lg",
+      "notes": "How high the garden is. Default md."
+    },
+    {
+      "name": "formatDays",
+      "kind": "(days: number) => string",
+      "notes": "Writes the days under the plant and for a screen reader. Default 12 days."
+    },
+    {
+      "name": "formatMissedDays",
+      "kind": "(missedDays: number) => string",
+      "notes": "Writes the missed days for a screen reader. Default 1 day missed."
+    },
+    {
+      "name": "stageLabels",
+      "kind": "Record<HabitStage, string>",
+      "notes": "What a screen reader says for seed, sprout, leaf, bud and flower. Default a seed, sprouting, in leaf, in bud, in flower."
+    },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",

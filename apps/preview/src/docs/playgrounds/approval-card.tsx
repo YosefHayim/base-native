@@ -2,7 +2,12 @@ import { ApprovalCard } from 'base-native/approval-card'
 
 import copy from '@/copy/approval-card.json'
 
-import { createPlayground } from '../playground-section/playground'
+import {
+  changesSetting,
+  createPlayground,
+} from '../playground-section/playground'
+
+const cardWidth = { width: 300 }
 
 export const approvalCardPlayground = createPlayground({
   control: ApprovalCard,
@@ -10,5 +15,17 @@ export const approvalCardPlayground = createPlayground({
   importsByPath: {
     'base-native/approval-card': { ApprovalCard },
   },
-  start: <ApprovalCard />,
+  start: (
+    <ApprovalCard
+      changes={copy.showcaseChanges}
+      description={copy.showcaseReason}
+      risk="medium"
+      style={cardWidth}
+      title={copy.showcaseTitle}
+      value="waiting"
+      onValueChange={changesSetting('value')}
+    />
+  ),
+  dataTypes: { value: 'ApprovalValue' },
+  leavesOut: ['defaultValue'],
 })
