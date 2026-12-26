@@ -76,25 +76,25 @@ export function AvatarPreview() {
       </SampleGroup>
 
       <SampleGroup note={copy.picturesNote} title={copy.picturesTitle}>
-        <SampleCase api={copy.photoApi} name={copy.photoName} span="third">
+        <SampleCase api={copy.photoApi} name={copy.photoName} span="half">
           <Avatar entrance="none" name={copy.brokenImageLabel} size="lg">
             <AvatarImage src={copy.brokenImageAddress} />
           </Avatar>
         </SampleCase>
 
-        <SampleCase api={copy.lettersApi} name={copy.lettersName} span="third">
+        <SampleCase api={copy.lettersApi} name={copy.lettersName} span="half">
           <Avatar entrance="none" size="lg">
             <AvatarFallback>{copy.fallbackLetters}</AvatarFallback>
           </Avatar>
         </SampleCase>
 
-        <SampleCase api={copy.badgeApi} name={copy.badgeName} span="third">
+        <SampleCase api={copy.badgeApi} name={copy.badgeName} span="half">
           <Avatar entrance="none" name={copy.badgePerson} size="lg">
             <AvatarBadge />
           </Avatar>
         </SampleCase>
 
-        <SampleCase api={copy.groupApi} name={copy.groupName} span="third">
+        <SampleCase api={copy.groupApi} name={copy.groupName} span="half">
           <AvatarGroupSample />
         </SampleCase>
       </SampleGroup>

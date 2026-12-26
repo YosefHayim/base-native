@@ -90,7 +90,11 @@ export function AvatarShowcase() {
         >
           {DRAWING_CHOICES.map(function showChoice(choice) {
             return (
-              <ToggleGroupItem key={choice.family} value={choice.family}>
+              <ToggleGroupItem
+                key={choice.family}
+                style={looks.choice}
+                value={choice.family}
+              >
                 {choice.word}
               </ToggleGroupItem>
             )
@@ -137,5 +141,8 @@ const looks = StyleSheet.create({
   },
   choices: {
     alignItems: 'center',
+  },
+  choice: {
+    paddingHorizontal: 6,
   },
 })

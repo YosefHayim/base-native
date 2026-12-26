@@ -95,17 +95,18 @@ export const BROWS = [
   '',
   'M32 47H42M54 47H64',
   'M32 49L42 48M54 46Q59 42 64 46',
-  'M32 49Q37 45 42 47M54 47Q59 45 64 49',
+  'M32 48Q37 44 42 48M54 48Q59 44 64 48',
 ]
 
 export const NOSES = ['', 'M49 58V66H45', 'M45 66Q49 69 53 65']
 
+// Nobody chose their drawing, so nobody gets a sad or an angry one.
 export const MOUTHS = [
   { path: 'M42 76H54', thickness: 4 },
   { path: 'M40 74Q48 81 56 74', thickness: 4 },
   { path: 'M41 77Q50 78 56 72', thickness: 4 },
   { path: 'M48 76h.1', thickness: 8 },
-  { path: 'M41 78Q48 73 55 77', thickness: 4 },
+  { path: 'M40 73H56Q55 81 48 81T40 73Z', thickness: 4 },
 ]
 
 export const GLASSES = [

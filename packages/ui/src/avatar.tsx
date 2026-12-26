@@ -236,12 +236,14 @@ function pickLettersLook(size: AvatarSize, looks: Looks): StyleProp<TextStyle> {
 
 export function AvatarBadge({ children, style }: AvatarBadgeProps) {
   const looks = useLooks(describeLooks)
-  const badgeLook = joinViewLook(looks.badge, style)
+  const isExtraLarge = useContext(SharedAvatarSize) == 'xl'
+  const badgePlace = [looks.badge, isExtraLarge && looks.extraLargeBadge]
+  const badgeLook = joinViewLook(badgePlace, style)
 
   const isChildMissing = children == null
 
   if (isChildMissing) {
-    const dotLook = joinViewLook([looks.badge, looks.emptyBadge], style)
+    const dotLook = joinViewLook([badgePlace, looks.emptyBadge], style)
 
     return <View style={dotLook} />
   }
@@ -382,6 +384,11 @@ function describeLooks(theme: Theme) {
       backgroundColor: theme.primary,
       borderColor: theme.background,
       borderWidth: theme.switchInset,
+    },
+    // A larger circle curves further away from its corner.
+    extraLargeBadge: {
+      bottom: 5,
+      end: 5,
     },
     badgeMark: {
       color: theme.primaryForeground,
