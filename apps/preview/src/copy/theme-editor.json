@@ -1,0 +1,50 @@
+{
+  "title": "Theme",
+  "description": "Set your color, corners and spacing, and see them on real controls. The address of this page keeps your theme, so you can send it.",
+  "settings": "Theme settings",
+  "reset": "Reset",
+  "colorTitle": "Color",
+  "ownColorLabel": "Your own color",
+  "ownColorShortLabel": "Your own",
+  "ownColorHint": "#2563eb",
+  "ownColorProblem": "Write six digits, like #2563eb.",
+  "blackAndWhite": "Black and white",
+  "cornersTitle": "Corners",
+  "densityTitle": "Density",
+  "colorModeTitle": "Mode",
+  "controlsTab": "Controls",
+  "codeTab": "Code",
+  "board": "Controls in your theme",
+  "adjustedInLight": "In light, buttons use {color} so they stay visible.",
+  "adjustedInDark": "In dark, buttons use {color} so they stay visible.",
+  "codeLine": "Wrap your app once. Every control inside follows.",
+  "staticLine": "Are your web pages built ahead of time? Also call prepareTheme(theme) from base-native/theme-provider, right after createTheme.",
+  "corners": {
+    "square": "Square",
+    "soft": "Soft",
+    "round": "Round"
+  },
+  "densities": {
+    "compact": "Compact",
+    "regular": "Regular",
+    "roomy": "Roomy"
+  },
+  "colorModes": {
+    "system": "Device",
+    "light": "Light",
+    "dark": "Dark"
+  },
+  "brands": [
+    { "name": "Slate", "color": "#475569" },
+    { "name": "Blue", "color": "#2563eb" },
+    { "name": "Sky", "color": "#0284c7" },
+    { "name": "Teal", "color": "#0f766e" },
+    { "name": "Green", "color": "#15803d" },
+    { "name": "Lime", "color": "#a3e635" },
+    { "name": "Yellow", "color": "#facc15" },
+    { "name": "Orange", "color": "#ea580c" },
+    { "name": "Wine", "color": "#9f1239" },
+    { "name": "Pink", "color": "#db2777" },
+    { "name": "Violet", "color": "#6d28d9" }
+  ]
+}
