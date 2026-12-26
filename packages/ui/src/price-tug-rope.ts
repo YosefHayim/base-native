@@ -36,6 +36,12 @@ interface RopeMove {
   seconds: number
 }
 
+interface RopeWait {
+  pose: RopePose
+  goal: RopeGoal
+  isMotionReduced: boolean
+}
+
 interface RopePoint {
   across: number
   down: number
@@ -68,7 +74,7 @@ export function useRopePose({ place, pulledDown, isHeld }: RopeGoal): RopePose {
     function moveUntilStill() {
       const goal = { place, pulledDown, isHeld }
 
-      if (isMotionReduced || isAtRest(pose, goal)) {
+      if (needsNextFrame({ pose, goal, isMotionReduced }) == false) {
         lastFrameTime.current = null
         return
       }
@@ -92,6 +98,14 @@ export function useRopePose({ place, pulledDown, isHeld }: RopeGoal): RopePose {
   }
 
   return pose
+}
+
+export function needsNextFrame({
+  pose,
+  goal,
+  isMotionReduced,
+}: RopeWait): boolean {
+  return isMotionReduced == false && isAtRest(pose, goal) == false
 }
 
 export function createRestingPose(goal: RopeGoal): RopePose {

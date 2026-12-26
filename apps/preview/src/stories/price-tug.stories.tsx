@@ -1,6 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
+import { Button } from 'base-native/button'
 import { DirectionProvider } from 'base-native/direction'
-import { expect } from 'storybook/test'
+import { PriceTug } from 'base-native/price-tug'
+import { useState } from 'react'
+import { Text, View } from 'react-native'
+import { expect, within } from 'storybook/test'
 
 import copy from '@/copy/price-tug.json'
 import { PriceTugPreview } from '@/pages/price-tug-preview'
@@ -101,6 +105,74 @@ async function keepOwnPrice({ canvas, userEvent }: PlayStep) {
   await expect(rope).toHaveAttribute('aria-valuetext', '$1,725, −$125, +$225')
 }
 
+interface CounterofferProps {
+  heldByApp: boolean
+  firstPrice: number
+}
+
+function Counteroffer({ heldByApp, firstPrice }: CounterofferProps) {
+  const [theirPrice, setTheirPrice] = useState(420)
+  const [price, setPrice] = useState(firstPrice)
+
+  function lowerTheirPrice() {
+    setTheirPrice(360)
+  }
+
+  function raiseTheirPrice() {
+    setTheirPrice(420)
+  }
+
+  return (
+    <View>
+      <PriceTug
+        currency="€"
+        defaultValue={firstPrice}
+        onValueChange={setPrice}
+        theirPrice={theirPrice}
+        yourPrice={340}
+        {...(heldByApp && { value: price })}
+      />
+      <Button label="They ask €360" onPress={lowerTheirPrice} />
+      <Button label="They ask €420" onPress={raiseTheirPrice} />
+      <Text>{`Send €${price}`}</Text>
+    </View>
+  )
+}
+
+async function fitTheCounteroffer({ canvas, userEvent }: PlayStep) {
+  const rope = canvas.getByRole('slider')
+
+  await userEvent.click(canvas.getByRole('button', { name: 'They ask €360' }))
+  await expect(rope).toHaveAttribute('aria-valuetext', '€360, +€20')
+  await expect(rope).toHaveAttribute('aria-valuenow', '360')
+  await expect(within(rope).getByText('€360')).toBeVisible()
+  await expect(canvas.getByText('Send €360')).toBeVisible()
+
+  await userEvent.click(canvas.getByRole('button', { name: 'They ask €420' }))
+  await expect(rope).toHaveAttribute('aria-valuetext', '€360, +€20, −€60')
+  await expect(canvas.getByText('Send €360')).toBeVisible()
+}
+
+async function fitThePriceOfTheApp({ canvas }: PlayStep) {
+  await expect(canvas.getByRole('slider')).toHaveAttribute(
+    'aria-valuetext',
+    '€420, +€80',
+  )
+  await expect(canvas.getByText('Send €420')).toBeVisible()
+}
+
+function showCounteroffer() {
+  return <Counteroffer firstPrice={380} heldByApp={false} />
+}
+
+function showCounterofferHeldByApp() {
+  return <Counteroffer firstPrice={380} heldByApp />
+}
+
+function showPriceOutsideTheLimits() {
+  return <Counteroffer firstPrice={500} heldByApp />
+}
+
 function showExamples() {
   return <PriceTugPreview />
 }
@@ -125,4 +197,19 @@ export const WithTheKeyboard: Story = { play: moveWithTheKeyboard }
 export const SellerHoldsNothing: Story = {
   render: showExamples,
   play: keepOwnPrice,
+}
+
+export const LowerCounteroffer: Story = {
+  render: showCounteroffer,
+  play: fitTheCounteroffer,
+}
+
+export const LowerCounterofferHeldByApp: Story = {
+  render: showCounterofferHeldByApp,
+  play: fitTheCounteroffer,
+}
+
+export const AppHoldsTooMuch: Story = {
+  render: showPriceOutsideTheLimits,
+  play: fitThePriceOfTheApp,
 }

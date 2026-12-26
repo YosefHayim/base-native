@@ -1,4 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
+import { ApprovalCard, type ApprovalValue } from 'base-native/approval-card'
+import { Button } from 'base-native/button'
+import { useState } from 'react'
 import { expect, waitFor } from 'storybook/test'
 
 import copy from '@/copy/approval-card.json'
@@ -100,6 +103,132 @@ async function readAnswers({ canvas }: PlayStep) {
 
 const CROSSED_OUT = { textDecorationLine: 'line-through' }
 
+// An app that changes its mind while a person is still answering.
+function RestlessApp() {
+  const [answer, setAnswer] = useState<ApprovalValue>('waiting')
+  const [changes, setChanges] = useState(copy.showcaseChanges)
+
+  function expire() {
+    setAnswer('expired')
+  }
+
+  function replaceChanges() {
+    setChanges([
+      { label: 'Dentist, Dr. Levin', before: 'Thu 11, 14:30', after: 'Never' },
+    ])
+  }
+
+  function sendSameChangesAgain() {
+    setChanges(
+      changes.map(function copyChange(change) {
+        return { ...change }
+      }),
+    )
+  }
+
+  return (
+    <>
+      <ApprovalCard
+        changes={changes}
+        onValueChange={setAnswer}
+        title={copy.showcaseTitle}
+        value={answer}
+      />
+      <Button label={EXPIRE.name} onPress={expire} />
+      <Button label={REPLACE.name} onPress={replaceChanges} />
+      <Button label={SEND_AGAIN.name} onPress={sendSameChangesAgain} />
+    </>
+  )
+}
+
+const EXPIRE = { name: 'Expire' }
+const REPLACE = { name: 'Replace the changes' }
+const SEND_AGAIN = { name: 'Send the same changes again' }
+
+function showRestlessApp() {
+  return <RestlessApp />
+}
+
+async function holdHalfway({ canvas, userEvent }: PlayStep) {
+  const hold = canvas.getByRole('button', HOLD)
+
+  await userEvent.pointer({ target: hold, keys: '[MouseLeft>]' })
+  await waitMilliseconds(HALF_OF_LOW_RISK_HOLD)
+}
+
+async function expectNothingTicked(canvasElement: HTMLElement) {
+  const tickMarks = canvasElement.querySelectorAll('path[d^="M2.8 6.3"]')
+
+  await expect(tickMarks.length).toBeGreaterThan(0)
+
+  for (const tickMark of tickMarks) {
+    const tick = tickMark.closest('div')
+
+    await expect(tick).toHaveStyle({ opacity: '0' })
+  }
+}
+
+async function expireDuringHold(step: PlayStep) {
+  await holdHalfway(step)
+  step.canvas.getByRole('button', EXPIRE).click()
+  await waitMilliseconds(WHOLE_LOW_RISK_HOLD)
+
+  await expectNothingTicked(step.canvasElement)
+}
+
+async function declineDuringHold(step: PlayStep) {
+  await holdHalfway(step)
+  step.canvas.getByRole('button', { name: 'Decline' }).click()
+  await waitMilliseconds(WHOLE_LOW_RISK_HOLD)
+
+  await expectNothingTicked(step.canvasElement)
+}
+
+async function replaceDuringHold(step: PlayStep) {
+  const { canvas, userEvent } = step
+
+  await holdHalfway(step)
+  canvas.getByRole('button', REPLACE).click()
+  await waitMilliseconds(WHOLE_LOW_RISK_HOLD)
+
+  await expect(canvas.getByRole('button', HOLD)).toBeVisible()
+  await expectNothingTicked(step.canvasElement)
+  await userEvent.pointer({ keys: '[/MouseLeft]' })
+
+  await holdHalfway(step)
+  await waitFor(function expectApproved() {
+    expect(canvas.queryByRole('button', HOLD)).toBeNull()
+  }, LONG_WAIT)
+}
+
+async function replaceBetweenPresses({ canvas }: PlayStep) {
+  const hold = canvas.getByRole('button', HOLD)
+
+  hold.click()
+  await waitFor(function expectQuestion() {
+    expect(hold).toHaveAccessibleName('Press again')
+  })
+
+  canvas.getByRole('button', REPLACE).click()
+  await waitFor(function expectFreshStart() {
+    expect(hold).toHaveAccessibleName(HOLD.name)
+  })
+
+  hold.click()
+  await waitFor(function expectQuestionAgain() {
+    expect(hold).toHaveAccessibleName('Press again')
+  })
+}
+
+async function sendAgainDuringHold(step: PlayStep) {
+  await holdHalfway(step)
+  step.canvas.getByRole('button', SEND_AGAIN).click()
+
+  await waitFor(function expectApproved() {
+    expect(step.canvas.queryByRole('button', HOLD)).toBeNull()
+  }, LONG_WAIT)
+}
+
 function showPreview() {
   return <ApprovalCardPreview />
 }
@@ -112,6 +241,31 @@ export const Declined: Story = { play: decline }
 
 export const PressedByAScreenReader: Story = {
   play: pressTwiceWithAScreenReader,
+}
+
+export const ExpiredDuringHold: Story = {
+  render: showRestlessApp,
+  play: expireDuringHold,
+}
+
+export const DeclinedDuringHold: Story = {
+  render: showRestlessApp,
+  play: declineDuringHold,
+}
+
+export const NewChangesCancelTheHold: Story = {
+  render: showRestlessApp,
+  play: replaceDuringHold,
+}
+
+export const NewChangesCancelTheFirstPress: Story = {
+  render: showRestlessApp,
+  play: replaceBetweenPresses,
+}
+
+export const SameChangesKeepTheHold: Story = {
+  render: showRestlessApp,
+  play: sendAgainDuringHold,
 }
 
 export const WhatIsTrueStaysClear: Story = {

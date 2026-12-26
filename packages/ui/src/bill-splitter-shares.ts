@@ -1,6 +1,11 @@
+import type { BillShares } from './bill-splitter'
 import type { Direction } from './direction'
 
 // Every amount here is a whole number of cents, so no cent can get lost.
+
+interface Person {
+  id: string
+}
 
 interface BorderMove {
   shares: readonly number[]
@@ -84,21 +89,46 @@ export function isSplitEvenly(shares: readonly number[]): boolean {
   return Math.max(...shares) - Math.min(...shares) <= 1
 }
 
-// Shares for another total keep their proportions, as when a tip is added.
+// A new person starts with nothing. When somebody left or the total changed, the
+// others share the difference in proportion.
 export function fitShares(
-  shares: readonly number[] | undefined,
+  sharesById: BillShares | undefined,
   total: number,
-  peopleCount: number,
-): readonly number[] {
-  if (shares == null || shares.length != peopleCount) {
-    return splitEvenly(total, peopleCount)
+  people: readonly Person[],
+): number[] {
+  if (sharesById == null) {
+    return splitEvenly(total, people.length)
   }
+
+  const shares = people.map(function readShare(person) {
+    return sharesById[person.id] ?? 0
+  })
 
   if (sumOf(shares) == total) {
     return shares
   }
 
   return splitByWeight(total, shares)
+}
+
+export function writeSharesById(
+  shares: readonly number[],
+  people: readonly Person[],
+): BillShares {
+  const entries = people.map(function writeEntry(person, personIndex) {
+    return [person.id, shares[personIndex] ?? 0]
+  })
+
+  return Object.fromEntries(entries)
+}
+
+export function holdsShares(
+  knownShares: BillShares,
+  sharesById: BillShares,
+): boolean {
+  return Object.entries(sharesById).every(function isKnown([personId, share]) {
+    return knownShares[personId] == share
+  })
 }
 
 // Only the two people beside the border change: what one gives, the other gets.

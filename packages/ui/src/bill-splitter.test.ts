@@ -15,6 +15,7 @@ import {
   splitByWeight,
   splitEvenly,
   sumOf,
+  writeSharesById,
 } from './bill-splitter-shares'
 
 const dinner = [5240, 4480, 4820, 4100]
@@ -33,12 +34,26 @@ function givesLeftCentsToTheLargestRemainders() {
 }
 
 function keepsProportionsForAnotherTotal() {
-  const withTip = fitShares(dinner, 20504, 4)
+  const diners = [{ id: 'you' }, { id: 'ines' }, { id: 'tomas' }, { id: 'jo' }]
+  const withTip = fitShares(writeSharesById(dinner, diners), 20504, diners)
 
   expect(withTip).toEqual([5764, 4928, 5302, 4510])
   expect(sumOf(withTip)).toBe(20504)
-  expect(fitShares([0, 0], 900, 2)).toEqual([450, 450])
-  expect(fitShares([900], 900, 2)).toEqual([450, 450])
+}
+
+function keepsAmountsWithTheirPeople() {
+  const noa = { id: 'noa' }
+  const ben = { id: 'ben' }
+  const ida = { id: 'ida' }
+  const shares = { noa: 600, ben: 200, ida: 100 }
+
+  expect(fitShares(shares, 900, [ida, noa, ben])).toEqual([100, 600, 200])
+  expect(fitShares(shares, 900, [noa, { id: 'kim' }, ben, ida])).toEqual([
+    600, 0, 200, 100,
+  ])
+  expect(fitShares(shares, 900, [ben, ida])).toEqual([600, 300])
+  expect(fitShares({ noa: 900 }, 900, [ben, ida])).toEqual([450, 450])
+  expect(fitShares(undefined, 900, [noa, ben, ida])).toEqual([300, 300, 300])
 }
 
 function changesOnlyTheTwoNeighbours() {
@@ -167,6 +182,10 @@ describe('the money of a shared bill', function describeMoney() {
   test(
     'shares keep their proportions when the total changes',
     keepsProportionsForAnotherTotal,
+  )
+  test(
+    'amounts stay with their people when somebody moves, comes or leaves',
+    keepsAmountsWithTheirPeople,
   )
   test(
     'a border changes the two people beside it and nobody else',

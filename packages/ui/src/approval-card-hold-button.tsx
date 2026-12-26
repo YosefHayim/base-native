@@ -26,6 +26,8 @@ import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
 
 interface HoldButtonProps {
+  // Everything the card asks, in one text that changes when the words do.
+  question: string
   labels: ApprovalLabels
   risk: ApprovalRisk
   progress: Animated.Value
@@ -33,6 +35,7 @@ interface HoldButtonProps {
 }
 
 export function HoldButton({
+  question,
   labels,
   risk,
   progress,
@@ -44,11 +47,12 @@ export function HoldButton({
   const isMotionReduced = useReducedMotion()
 
   const [width, setWidth] = useState(0)
-  const [isAskingAgain, setIsAskingAgain] = useState(false)
+  const [pressedQuestion, setPressedQuestion] = useState<string | null>(null)
   const holdTimer = useRef<ReturnType<typeof setTimeout>>(undefined)
   const fingerStart = useRef({ pageX: 0, pageY: 0 })
   const hasFingerPressed = useRef(false)
 
+  const isAskingAgain = pressedQuestion == question
   const colors = pickHoldColors(risk, theme)
   const label = pickLabel()
 
@@ -69,11 +73,17 @@ export function HoldButton({
     outputRange: [-hiddenShift, 0],
   })
 
-  useEffect(function stopHoldWhenGone() {
-    return function stopHold() {
-      clearTimeout(holdTimer.current)
-    }
-  }, [])
+  // biome-ignore lint/correctness/useExhaustiveDependencies: a hold counts only for the question it began with, so another question ends it
+  useEffect(
+    function followQuestion() {
+      return function endHold() {
+        clearTimeout(holdTimer.current)
+        holdTimer.current = undefined
+        emptyHold(progress, isMotionReduced)
+      }
+    },
+    [question, progress, isMotionReduced],
+  )
 
   function pickLabel() {
     if (isAskingAgain) {
@@ -86,15 +96,7 @@ export function HoldButton({
   function letGo() {
     clearTimeout(holdTimer.current)
     holdTimer.current = undefined
-
-    const emptying = Animated.timing(progress, {
-      toValue: 0,
-      duration: pickMotionMilliseconds(isMotionReduced, EMPTY_MILLISECONDS),
-      easing: Easing.out(Easing.cubic),
-      useNativeDriver: canUseNativeDriver(),
-    })
-
-    emptying.start()
+    emptyHold(progress, isMotionReduced)
   }
 
   function approve() {
@@ -152,7 +154,7 @@ export function HoldButton({
   }
 
   function handleBlur() {
-    setIsAskingAgain(false)
+    setPressedQuestion(null)
     letGo()
   }
 
@@ -163,7 +165,7 @@ export function HoldButton({
       return
     }
 
-    setIsAskingAgain(true)
+    setPressedQuestion(question)
   }
 
   function rememberFinger() {
@@ -244,6 +246,17 @@ export function HoldButton({
 }
 
 const EMPTY_MILLISECONDS = 320
+
+function emptyHold(progress: Animated.Value, isMotionReduced: boolean) {
+  const emptying = Animated.timing(progress, {
+    toValue: 0,
+    duration: pickMotionMilliseconds(isMotionReduced, EMPTY_MILLISECONDS),
+    easing: Easing.out(Easing.cubic),
+    useNativeDriver: canUseNativeDriver(),
+  })
+
+  emptying.start()
+}
 
 export function pickHoldColors(risk: ApprovalRisk, theme: Theme) {
   if (risk == 'high') {
