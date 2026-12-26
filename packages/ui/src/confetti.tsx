@@ -105,7 +105,6 @@ export function Confetti({
   onEnd,
   style,
 }: ConfettiProps) {
-  const isMotionReduced = useReducedMotion()
   const [showers, setShowers] = useState<readonly Shower[]>([])
   const stageRef = useRef<StageSize | null>(null)
   const waitingShowersRef = useRef(0)
@@ -155,11 +154,6 @@ export function Confetti({
   }
 
   function fire() {
-    if (isMotionReduced) {
-      onEnd?.()
-      return
-    }
-
     const stage = stageRef.current
 
     if (stage == null) {
@@ -206,6 +200,7 @@ export function Confetti({
 }
 
 function ConfettiShower({ onFinish, shower }: ConfettiShowerProps) {
+  const isMotionReduced = useReducedMotion()
   const [progress] = useState(function createProgress() {
     return new Animated.Value(0)
   })
@@ -258,6 +253,11 @@ function ConfettiShower({ onFinish, shower }: ConfettiShowerProps) {
         progress={progress}
       />
     )
+  }
+
+  // The shower still takes its time, so what the app does next stays the same.
+  if (isMotionReduced) {
+    return null
   }
 
   return shower.flights.map(showPiece)

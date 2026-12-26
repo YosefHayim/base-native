@@ -20,7 +20,9 @@ function isMoving(source) {
     source.includes('scale') ||
     source.includes('rotate')
 
-  return isAnimated && changesPlaceOrSize
+  const scrollsByItself = source.includes('scrollTo')
+
+  return scrollsByItself || (isAnimated && changesPlaceOrSize)
 }
 
 const movingControls = readdirSync(folder).filter(

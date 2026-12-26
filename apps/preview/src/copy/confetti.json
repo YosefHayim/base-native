@@ -69,7 +69,7 @@
     {
       "name": "onEnd",
       "kind": "() => void",
-      "notes": "Runs when a shower is over and its pieces are gone. With reduced motion nothing flies, and it runs right away."
+      "notes": "Runs when a shower is over and its pieces are gone. With reduced motion nothing flies, and it still runs after the same time."
     },
     {
       "name": "style",
