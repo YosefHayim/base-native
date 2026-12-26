@@ -19,6 +19,9 @@ type PlayStep = Parameters<NonNullable<Story['play']>>[0]
 const FIRST_GIFT = 'A free flat white'
 const SECOND_GIFT = 'A warm pastel de nata'
 
+// The cover fades first, and that takes longer while all tests run together.
+const SLOW_COMPUTER_MILLISECONDS = 5000
+
 async function scratchRows(
   { canvas, userEvent }: PlayStep,
   rows: readonly number[],
@@ -49,9 +52,14 @@ async function scratchUntilTheGiftShows(step: PlayStep) {
   ).toBeVisible()
 
   await scratchRows(step, [0.4, 0.65])
-  await waitFor(function expectNoCover() {
-    expect(canvas.queryByRole('button', { name: copy.revealLabel })).toBeNull()
-  })
+  await waitFor(
+    function expectNoCover() {
+      expect(
+        canvas.queryByRole('button', { name: copy.revealLabel }),
+      ).toBeNull()
+    },
+    { timeout: SLOW_COMPUTER_MILLISECONDS },
+  )
 
   await userEvent.click(canvas.getByText(copy.showcaseAgain))
   await expect(canvas.getByText(SECOND_GIFT)).toBeInTheDocument()
