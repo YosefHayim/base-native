@@ -86,6 +86,7 @@ export function AvatarShowcase() {
           onValueChange={chooseDrawing}
           size="sm"
           spacing={0}
+          style={looks.families}
           type="single"
           value={drawing}
         >
@@ -143,7 +144,12 @@ const looks = StyleSheet.create({
   choices: {
     alignItems: 'center',
   },
+  families: {
+    flexWrap: 'wrap',
+    justifyContent: 'center',
+    maxWidth: 260,
+  },
   choice: {
-    paddingHorizontal: 6,
+    paddingHorizontal: 10,
   },
 })
