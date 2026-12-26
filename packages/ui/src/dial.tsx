@@ -25,6 +25,7 @@ import {
   readValueAfterKey,
   readValueAtTurn,
 } from './dial-turn'
+import { MovingNumber, type NumberEffect } from './moving-number'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'
@@ -49,6 +50,7 @@ interface DialProps {
   step?: number
   unit?: string
   format?: (value: number) => string
+  numberEffect?: NumberEffect
   sweep?: number
   size?: DialSize
   disabled?: boolean
@@ -77,6 +79,7 @@ export function Dial({
   step = 1,
   unit = '',
   format,
+  numberEffect = 'none',
   sweep = 270,
   size = 'md',
   disabled = false,
@@ -274,12 +277,13 @@ export function Dial({
         <View style={looks.layer}>
           <View style={[looks.middle, middleShape]}>
             <View style={looks.amount}>
-              <Text
+              <MovingNumber
                 allowFontScaling={false}
+                effect={numberEffect}
                 style={[looks.number, numberShape]}
               >
                 {words}
-              </Text>
+              </MovingNumber>
               {unit != '' && (
                 <Text
                   allowFontScaling={false}

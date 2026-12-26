@@ -88,6 +88,11 @@
       "notes": "Whether the tape is locked. Off by default."
     },
     {
+      "name": "numberEffect",
+      "kind": "none | roll | slide | flip | fade | bounce | count",
+      "notes": "How the large figure moves when it changes. Default none."
+    },
+    {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
       "notes": "Extra layout on the outside, such as a width."

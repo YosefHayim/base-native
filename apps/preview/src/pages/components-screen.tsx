@@ -2,7 +2,10 @@ import { theme } from 'base-native/theme'
 import { useEffect } from 'react'
 import { StyleSheet, Text, useWindowDimensions, View } from 'react-native'
 
-import type { CatalogueLiveEntry } from '@/docs/catalogue'
+import {
+  type CatalogueLiveEntry,
+  writeWithComponentCount,
+} from '@/docs/catalogue'
 import { CatalogueCard } from '@/docs/catalogue-card'
 import { type ComponentGroup, componentGroups } from '@/docs/component-groups'
 import { listGroupEntries } from '@/docs/docs-groups'
@@ -32,7 +35,9 @@ export function ComponentsScreen() {
         <Text aria-level={1} role="heading" style={looks.title}>
           {en.componentsTitle}
         </Text>
-        <Text style={looks.paragraph}>{en.componentsBody}</Text>
+        <Text style={looks.paragraph}>
+          {writeWithComponentCount(en.componentsBody)}
+        </Text>
       </View>
 
       {componentGroups.map(showGroup)}

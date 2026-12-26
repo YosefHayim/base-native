@@ -13,6 +13,7 @@ import {
 } from 'react-native'
 
 import { Entrance, type EntrancePreset } from './entrance'
+import { MovingNumber, type NumberEffect } from './moving-number'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 
@@ -43,6 +44,7 @@ interface StepperProps {
   step?: number
   disabled?: boolean
   onValueChange?: (nextAmount: number) => void
+  numberEffect?: NumberEffect
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
@@ -59,6 +61,7 @@ export function Stepper({
   step = AMOUNT_STEP,
   disabled: isDisabled = false,
   onValueChange,
+  numberEffect = 'none',
   style,
   entrance = 'rise',
 }: StepperProps) {
@@ -137,6 +140,10 @@ export function Stepper({
   const isIncreaseBlocked = isDisabled || isPlusQuiet
   const isAmountEditable = isDisabled == false
 
+  // A field can't move its digits, so the number is drawn on top of it until a
+  // person types.
+  const isNumberMoving = numberEffect != 'none' && isAmountFocused == false
+
   function changeAmount(nextAmount: number) {
     const isSameAmount = nextAmount == shownAmount
 
@@ -181,6 +188,10 @@ export function Stepper({
   }
 
   function playAmountChange() {
+    if (isNumberMoving) {
+      return
+    }
+
     amountOpacity.stopAnimation()
 
     const isNativeDriver = canUseNativeDriver()
@@ -298,6 +309,10 @@ export function Stepper({
       return [amountFieldLook, looks.amountFocused]
     }
 
+    if (isNumberMoving) {
+      return [amountFieldLook, looks.hiddenAmount]
+    }
+
     return amountFieldLook
   }
 
@@ -399,6 +414,14 @@ export function Stepper({
             onChangeText={handleTypeAmount}
             onFocus={handleFocusAmount}
           />
+
+          {isNumberMoving && (
+            <View aria-hidden pointerEvents="none" style={looks.movingAmount}>
+              <MovingNumber effect={numberEffect} style={looks.movingNumber}>
+                {amountLabel}
+              </MovingNumber>
+            </View>
+          )}
         </Animated.View>
 
         <Pressable
@@ -474,6 +497,23 @@ function describeLooks(theme: Theme) {
       outlineStyle: 'solid',
       outlineWidth: 0,
       outlineColor: theme.transparent,
+    },
+    hiddenAmount: {
+      color: theme.transparent,
+    },
+    movingAmount: {
+      position: 'absolute',
+      top: 0,
+      bottom: 0,
+      start: 0,
+      end: 0,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    movingNumber: {
+      color: theme.foreground,
+      fontSize: theme.bodySize,
+      fontVariant: ['tabular-nums'],
     },
     amountFocused: {
       borderRadius: theme.radiusMedium,

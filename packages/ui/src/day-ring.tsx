@@ -39,6 +39,7 @@ import {
   writeLength,
   writeTime,
 } from './day-ring-time'
+import { MovingNumber, type NumberEffect } from './moving-number'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
@@ -59,6 +60,7 @@ interface DayRingProps {
   endLabel?: string
   formatTime?: (minute: number) => string
   formatLength?: (minutes: number) => string
+  numberEffect?: NumberEffect
   size?: DayRingSize
   disabled?: boolean
   style?: StyleProp<ViewStyle>
@@ -132,6 +134,7 @@ export function DayRing({
   endLabel = 'To',
   formatTime = writeTime,
   formatLength = writeLength,
+  numberEffect = 'none',
   size = 'md',
   disabled = false,
   style,
@@ -347,9 +350,13 @@ export function DayRing({
         </View>
 
         <View style={looks.layer}>
-          <Text allowFontScaling={false} style={[looks.length, lengthSize]}>
+          <MovingNumber
+            allowFontScaling={false}
+            effect={numberEffect}
+            style={[looks.length, lengthSize]}
+          >
             {lengthWords}
-          </Text>
+          </MovingNumber>
           <Text allowFontScaling={false} style={looks.times}>
             {`${startWords} – ${endWords}`}
           </Text>

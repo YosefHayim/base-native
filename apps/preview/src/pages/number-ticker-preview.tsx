@@ -1,5 +1,9 @@
 import { Button } from 'base-native/button'
-import { NumberTicker, type NumberTickerSize } from 'base-native/number-ticker'
+import {
+  NumberTicker,
+  type NumberTickerSize,
+  writeWithCommas,
+} from 'base-native/number-ticker'
 import { useState } from 'react'
 import { StyleSheet, View } from 'react-native'
 
@@ -12,9 +16,56 @@ interface ChangingNumberProps {
   size?: NumberTickerSize
 }
 
+const movingEffects = [
+  'roll',
+  'slide',
+  'flip',
+  'fade',
+  'bounce',
+  'count',
+] as const
+
+const effectPrices = [1240.5, 1318, 986.25]
+
 export function NumberTickerPreview() {
+  const [priceIndex, setPriceIndex] = useState(0)
+
+  function showNextPrice() {
+    setPriceIndex((priceIndex + 1) % effectPrices.length)
+  }
+
   return (
     <SampleBoard>
+      <SampleGroup note={copy.effectsNote} title={copy.effectsTitle}>
+        {movingEffects.map(function showEffect(effect) {
+          return (
+            <SampleCase
+              api={`${copy.effectsApi}="${effect}"`}
+              key={effect}
+              name={copy.effectNames[effect]}
+              span="third"
+            >
+              <NumberTicker
+                format={writeEuros}
+                numberEffect={effect}
+                style={looks.centered}
+                value={effectPrices[priceIndex] ?? 0}
+              />
+            </SampleCase>
+          )
+        })}
+
+        <View style={looks.effectButton}>
+          <Button
+            entrance="none"
+            label={copy.effectsNext}
+            onPress={showNextPrice}
+            size="sm"
+            variant="outline"
+          />
+        </View>
+      </SampleGroup>
+
       <SampleGroup note={copy.formatsNote} title={copy.formatsTitle}>
         <SampleCase api={copy.priceApi} name={copy.priceName} span="third">
           <ChangingNumber format={writePrice} numbers={[89.5, 104.9, 79]} />
@@ -74,6 +125,12 @@ function writePrice(price: number): string {
   return `$${price.toFixed(2)}`
 }
 
+function writeEuros(price: number): string {
+  const cents = String(Math.round((price % 1) * 100)).padStart(2, '0')
+
+  return `€${writeWithCommas(Math.floor(price))}.${cents}`
+}
+
 function writeShare(share: number): string {
   return `${share}%`
 }
@@ -82,5 +139,13 @@ const looks = StyleSheet.create({
   sample: {
     alignItems: 'center',
     gap: 16,
+  },
+  centered: {
+    alignSelf: 'center',
+  },
+  effectButton: {
+    width: '100%',
+    alignItems: 'center',
+    paddingTop: 12,
   },
 })

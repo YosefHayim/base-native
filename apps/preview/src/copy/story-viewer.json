@@ -1,0 +1,227 @@
+{
+  "title": "Story viewer",
+  "description": "Full-screen moments that move on by themselves. Press to go on or back, hold to stay, swipe to the next person.",
+  "studio": {
+    "ines": {
+      "name": "Inês",
+      "note": "2 h",
+      "wheel": {
+        "label": "A wide clay bowl on the wheel, light from the window",
+        "caption": "Two kilos of clay, centered on the third try."
+      },
+      "shelf": {
+        "label": "Six unfired vases on two wooden shelves",
+        "caption": "Drying until Thursday. Nobody touches them."
+      }
+    },
+    "paulo": {
+      "name": "Paulo",
+      "note": "5 h",
+      "glazes": {
+        "label": "Four bowls of glaze from above, with a brush",
+        "caption": "Celadon, cobalt, iron and oat."
+      },
+      "dipped": {
+        "label": "A tall vase with green glaze running down its side",
+        "caption": "Three seconds under, then hands off."
+      }
+    },
+    "marta": {
+      "name": "Marta",
+      "note": "Yesterday",
+      "kiln": {
+        "label": "The kiln glowing orange behind dark pots",
+        "caption": "1,240 degrees at 4 in the morning."
+      },
+      "table": {
+        "label": "A white vase with a blue line and an olive branch",
+        "caption": "Out of the kiln and home. Yours on Saturday."
+      }
+    }
+  },
+  "playgroundStories": [
+    {
+      "id": "lena",
+      "name": "Lena",
+      "note": "1 h",
+      "slides": [
+        {
+          "id": "shore",
+          "label": "A wave on a sandy shore",
+          "caption": "First swim of the year.",
+          "source": {
+            "uri": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=60"
+          }
+        },
+        {
+          "id": "meadow",
+          "label": "A valley in the evening sun",
+          "caption": "And then we went up.",
+          "source": {
+            "uri": "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1200&q=60"
+          }
+        }
+      ]
+    },
+    {
+      "id": "omar",
+      "name": "Omar",
+      "note": "3 h",
+      "slides": [
+        {
+          "id": "forest",
+          "label": "Light between tall trees",
+          "caption": "Nobody here but us.",
+          "source": {
+            "uri": "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1200&q=60"
+          }
+        }
+      ]
+    }
+  ],
+  "showcaseTitle": "Barro Studio",
+  "showcasePlace": "Rua do Olival 12, Porto",
+  "showcaseEvent": "Kiln opening",
+  "showcaseTime": "Saturday 13 March 2027, 10:00",
+  "showcaseWatch": "Watch the week",
+  "showcaseAgain": "Watch again",
+  "showcaseReset": "Mark all as new",
+  "whereTitle": "Where it plays",
+  "whereNote": "Over the whole screen, or inside your page.",
+  "screenName": "Whole screen",
+  "screenApi": "stage=\"screen\"",
+  "screenOpen": "Open the stories",
+  "frameName": "In the page",
+  "frameApi": "stage=\"frame\"\nopen",
+  "ringsTitle": "Story rings",
+  "ringsNote": "One part for each slide. Thick and in your color is new, thin is seen.",
+  "ringsMixedName": "Some seen and some new",
+  "ringsMixedApi": "<StoryRings\n  stories={stories}\n  seen={seen}\n  onPress={openStory}\n/>",
+  "ringsSmallName": "Small",
+  "ringsSmallApi": "<StoryRings size=\"sm\" />",
+  "installCommand": "npx base-native add story-viewer",
+  "manualImport": "import { StoryRings, StoryViewer } from 'base-native/story-viewer'",
+  "codeSample": "import { StoryRings, StoryViewer } from 'base-native/story-viewer'\nimport { useState } from 'react'\n\nconst stories = [\n  {\n    id: 'ines',\n    name: 'Inês',\n    note: '2 h',\n    slides: [\n      {\n        id: 'wheel',\n        label: 'A clay bowl on the wheel',\n        source: { uri: 'https://example.com/wheel.jpg' },\n        caption: 'Centered on the third try.',\n      },\n    ],\n  },\n]\n\nexport function StudioStories() {\n  const [storyId, setStoryId] = useState('ines')\n  const [isOpen, setIsOpen] = useState(false)\n  const [seen, setSeen] = useState<string[]>([])\n\n  function openStory(pressedId: string) {\n    setStoryId(pressedId)\n    setIsOpen(true)\n  }\n\n  function rememberSeen(slideId: string) {\n    setSeen([...seen, slideId])\n  }\n\n  return (\n    <>\n      <StoryRings stories={stories} seen={seen} onPress={openStory} />\n      <StoryViewer\n        stories={stories}\n        value={storyId}\n        onValueChange={setStoryId}\n        open={isOpen}\n        onOpenChange={setIsOpen}\n        seen={seen}\n        onSeen={rememberSeen}\n      />\n    </>\n  )\n}",
+  "api": [
+    {
+      "name": "stories",
+      "kind": "Story[]",
+      "notes": "Each has an id, a name and its slides, and may have an avatar and a note such as the time. A slide has an id, a label that says what is on it, and content (any element) or source (a picture). It may have a caption and seconds, usually 5. Give every slide its own id across all stories. Required."
+    },
+    {
+      "name": "value",
+      "kind": "string",
+      "notes": "The id of the story that shows, when your app decides."
+    },
+    {
+      "name": "defaultValue",
+      "kind": "string",
+      "notes": "The story it starts with, when the viewer decides. The first one without it."
+    },
+    {
+      "name": "onValueChange",
+      "kind": "(storyId: string) => void",
+      "notes": "Runs when another person's story shows."
+    },
+    {
+      "name": "open",
+      "kind": "boolean",
+      "notes": "Whether the viewer shows, when your app decides."
+    },
+    {
+      "name": "defaultOpen",
+      "kind": "boolean",
+      "notes": "Whether it shows at the start, when the viewer decides. Off by default."
+    },
+    {
+      "name": "onOpenChange",
+      "kind": "(nextOpen: boolean) => void",
+      "notes": "Runs with false on close, on a swipe down and after the last slide."
+    },
+    {
+      "name": "seen",
+      "kind": "string[]",
+      "notes": "Ids of the slides already seen. A story opens at its first new slide."
+    },
+    {
+      "name": "onSeen",
+      "kind": "(slideId: string, storyId: string) => void",
+      "notes": "Runs once for each slide that shows, each time the viewer opens."
+    },
+    {
+      "name": "stage",
+      "kind": "screen | frame",
+      "notes": "Over the whole screen, or inside your page. In a frame a swipe down scrolls the page. Default screen."
+    },
+    {
+      "name": "closeLabel",
+      "kind": "string",
+      "notes": "The words of the close button. Default Close."
+    },
+    {
+      "name": "pauseLabel",
+      "kind": "string",
+      "notes": "The words of the pause button. Default Pause."
+    },
+    {
+      "name": "playLabel",
+      "kind": "string",
+      "notes": "The same button while the story is paused. Default Play."
+    },
+    {
+      "name": "earlierLabel",
+      "kind": "string",
+      "notes": "The words of the button that goes back. Default Back."
+    },
+    {
+      "name": "laterLabel",
+      "kind": "string",
+      "notes": "The words of the button that goes on. Default Next."
+    },
+    {
+      "name": "formatPlace",
+      "kind": "(slideNumber: number, slideCount: number) => string",
+      "notes": "What a screen reader says for the place, such as 2 of 4."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside. On a phone with a notch, give paddingTop here."
+    },
+    {
+      "name": "StoryRings stories",
+      "kind": "Story[]",
+      "notes": "The same stories. Required."
+    },
+    {
+      "name": "StoryRings seen",
+      "kind": "string[]",
+      "notes": "Ids of the slides already seen. Their part of the ring becomes a thin line."
+    },
+    {
+      "name": "StoryRings onPress",
+      "kind": "(storyId: string) => void",
+      "notes": "Runs with the id of the pressed story. Required."
+    },
+    {
+      "name": "StoryRings size",
+      "kind": "sm | md | lg",
+      "notes": "Rings of 56, 72 or 88. Default md."
+    },
+    {
+      "name": "StoryRings newLabel",
+      "kind": "string",
+      "notes": "Said after the name while a slide is new. Default New."
+    },
+    {
+      "name": "StoryRings seenLabel",
+      "kind": "string",
+      "notes": "Said after the name when all slides were seen. Default Seen."
+    },
+    {
+      "name": "StoryRings style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside of the row."
+    }
+  ]
+}

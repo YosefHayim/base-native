@@ -12,6 +12,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 
+import { MovingNumber, type NumberEffect } from './moving-number'
 import { canUseNativeDriver } from './native-driver'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
@@ -74,6 +75,7 @@ interface VoiceNoteProps extends Partial<VoiceNoteLabels> {
   onStop?: () => void
   onCancel?: () => void
   onSend?: (trim: VoiceNoteTrim) => void
+  numberEffect?: NumberEffect
   disabled?: boolean
   style?: StyleProp<ViewStyle>
 }
@@ -113,6 +115,7 @@ export function VoiceNote({
   onStop,
   onCancel,
   onSend,
+  numberEffect = 'none',
   disabled = false,
   style,
   recordLabel = 'Record a voice note',
@@ -448,12 +451,18 @@ export function VoiceNote({
       <View style={[looks.frame, looks.noteRow, style]}>
         {playButton}
         {track}
-        <Text style={looks.time}>{formatSeconds(seconds)}</Text>
+        <MovingNumber effect={numberEffect} style={looks.time}>
+          {formatSeconds(seconds)}
+        </MovingNumber>
       </View>
     )
   }
 
   if (state == 'review') {
+    const playedTime = formatSeconds(shownPosition - shownTrim.start)
+    const keptTime = formatSeconds(shownTrim.end - shownTrim.start)
+    const reviewTime = `${playedTime} / ${keptTime}`
+
     return (
       <View style={[looks.frame, looks.review, style]}>
         <View style={looks.trimRow}>
@@ -466,9 +475,13 @@ export function VoiceNote({
             onPress={deleteNote}
             sign="bin"
           />
-          <Text style={[looks.time, looks.grow]}>
-            {`${formatSeconds(shownPosition - shownTrim.start)} / ${formatSeconds(shownTrim.end - shownTrim.start)}`}
-          </Text>
+          <MovingNumber
+            effect={numberEffect}
+            frameStyle={looks.grow}
+            style={[looks.time, looks.grow]}
+          >
+            {reviewTime}
+          </MovingNumber>
           <VoiceNoteButton
             disabled={disabled}
             label={sendLabel}
@@ -543,7 +556,9 @@ export function VoiceNote({
         {isRecording && (
           <>
             <View style={looks.liveRow}>
-              <Text style={looks.time}>{formatSeconds(seconds)}</Text>
+              <MovingNumber effect={numberEffect} style={looks.time}>
+                {formatSeconds(seconds)}
+              </MovingNumber>
               <View style={looks.grow}>
                 <VoiceNoteWave
                   bars={liveBars}
