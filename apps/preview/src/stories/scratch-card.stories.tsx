@@ -19,9 +19,6 @@ type PlayStep = Parameters<NonNullable<Story['play']>>[0]
 const FIRST_GIFT = 'A free flat white'
 const SECOND_GIFT = 'A warm pastel de nata'
 
-// The cover fades first, and that takes longer while all tests run together.
-const SLOW_COMPUTER_MILLISECONDS = 5000
-
 async function scratchRows(
   { canvas, userEvent }: PlayStep,
   rows: readonly number[],
@@ -42,8 +39,18 @@ async function scratchRows(
   }
 }
 
+function waitForNextPicture() {
+  return new Promise(function askForPicture(finishWaiting) {
+    requestAnimationFrame(finishWaiting)
+  })
+}
+
 async function scratchUntilTheGiftShows(step: PlayStep) {
   const { canvas, userEvent } = step
+
+  // The card knows its own size only after its first picture.
+  await waitForNextPicture()
+  await waitForNextPicture()
 
   await scratchRows(step, [0.15])
   await expect(canvas.getByText(copy.showcaseCovered)).toBeVisible()
@@ -52,14 +59,9 @@ async function scratchUntilTheGiftShows(step: PlayStep) {
   ).toBeVisible()
 
   await scratchRows(step, [0.4, 0.65])
-  await waitFor(
-    function expectNoCover() {
-      expect(
-        canvas.queryByRole('button', { name: copy.revealLabel }),
-      ).toBeNull()
-    },
-    { timeout: SLOW_COMPUTER_MILLISECONDS },
-  )
+  await waitFor(function expectNoCover() {
+    expect(canvas.queryByRole('button', { name: copy.revealLabel })).toBeNull()
+  })
 
   await userEvent.click(canvas.getByText(copy.showcaseAgain))
   await expect(canvas.getByText(SECOND_GIFT)).toBeInTheDocument()
