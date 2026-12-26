@@ -20,10 +20,12 @@ import {
 
 import { CheckMark } from './check-mark'
 import { Entrance, type EntrancePreset } from './entrance'
+import { type LeaveTimer, startLeaveTimer } from './leave-timer'
 import { CloseMark, InfoMark, WarningMark } from './marks'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { swipePlateLook, swipeWordsLook, useSwipeAway } from './use-swipe-away'
 
 export type ToastVariant =
   'default' | 'gray' | 'brand' | 'destructive' | 'warning' | 'success'
@@ -45,6 +47,11 @@ interface ToastShelf {
   toasts: readonly ToastNotice[]
   toast: (call: ToastCall) => string
   dismiss: (toastId?: string) => void
+}
+
+interface ToastTimes {
+  pause: (toastId: string) => void
+  resume: (toastId: string) => void
 }
 
 interface ToastShare {
@@ -83,6 +90,7 @@ interface ToastProps {
   variant?: ToastVariant
   progressPortion?: number | null
   progressLabel?: string | null
+  onDismiss?: () => void
 }
 
 interface ToastTextProps {
@@ -124,7 +132,7 @@ function ToastWords({ children, style }: ToastWordsProps) {
 export function ToastProvider({ children, style }: ToastProviderProps) {
   const looks = useLooks(describeLooks)
   const [toasts, setToasts] = useState<readonly ToastNotice[]>([])
-  const leaveTimers = useRef(new Map<string, ReturnType<typeof setTimeout>>())
+  const leaveTimers = useRef(new Map<string, LeaveTimer>())
   const publishRef = useRef<(call: ToastCall) => string>(publishUnreadyToast)
 
   useEffect(function stopLeaveTimersOnUnmount() {
@@ -162,7 +170,7 @@ export function ToastProvider({ children, style }: ToastProviderProps) {
       return
     }
 
-    clearTimeout(pendingLeave)
+    pendingLeave.stop()
     leaveTimers.current.delete(toastId)
   }
 
@@ -198,9 +206,17 @@ export function ToastProvider({ children, style }: ToastProviderProps) {
       dismiss(toastId)
     }
 
-    const pendingLeave = setTimeout(leaveToast, toastStayMilliseconds)
+    const pendingLeave = startLeaveTimer(toastStayMilliseconds, leaveToast)
 
     leaveTimers.current.set(toastId, pendingLeave)
+  }
+
+  function pauseLeave(toastId: string) {
+    leaveTimers.current.get(toastId)?.pause()
+  }
+
+  function resumeLeave(toastId: string) {
+    leaveTimers.current.get(toastId)?.resume()
   }
 
   function publish(call: ToastCall) {
@@ -235,16 +251,20 @@ export function ToastProvider({ children, style }: ToastProviderProps) {
     dismiss,
   }
 
+  const times: ToastTimes = { pause: pauseLeave, resume: resumeLeave }
+
   return (
     <sharedToastShelf.Provider value={shelf}>
-      <View
-        // The host is the anchor for the bottom stack, so layout must keep it.
-        collapsable={false}
-        pointerEvents="box-none"
-        style={[looks.host, style]}
-      >
-        {children}
-      </View>
+      <sharedToastTimes.Provider value={times}>
+        <View
+          // The host is the anchor for the bottom stack, so layout must keep it.
+          collapsable={false}
+          pointerEvents="box-none"
+          style={[looks.host, style]}
+        >
+          {children}
+        </View>
+      </sharedToastTimes.Provider>
     </sharedToastShelf.Provider>
   )
 }
@@ -312,11 +332,38 @@ export function Toast({
   variant = 'default',
   progressPortion = null,
   progressLabel = null,
+  onDismiss,
 }: ToastProps) {
   const looks = useLooks(describeLooks)
+  const shelf = useContext(sharedToastShelf)
+  const times = useContext(sharedToastTimes)
   const isMotionReduced = useReducedMotion()
   const [opacity] = useState(createHiddenOpacity)
   const [slide] = useState(createEntranceSlide)
+  const isOnShelf = toastId != null && shelf != null
+  const canBeSwiped = isOnShelf || onDismiss != null
+
+  function handleSwipeAway() {
+    if (isOnShelf) {
+      shelf.dismiss(toastId)
+    }
+
+    onDismiss?.()
+  }
+
+  function pickSwipeAnswer() {
+    if (canBeSwiped) {
+      return handleSwipeAway
+    }
+
+    return null
+  }
+
+  const { isHeld, moves, plateHandlers, pointerEvents } = useSwipeAway({
+    edge: 'bottom',
+    opacity,
+    onSwipeAway: pickSwipeAnswer(),
+  })
 
   useEffect(
     function fadeCardIn() {
@@ -325,8 +372,27 @@ export function Toast({
     [isMotionReduced, opacity, slide],
   )
 
-  const plateLook = [looks.plate, style]
-  const entranceLook = { opacity, transform: [{ translateY: slide }] }
+  useEffect(
+    function waitWhileHeld() {
+      if (toastId == null || times == null) {
+        return
+      }
+
+      if (isHeld) {
+        times.pause(toastId)
+        return
+      }
+
+      times.resume(toastId)
+    },
+    [isHeld, times, toastId],
+  )
+
+  const plateLook = [looks.plate, canBeSwiped && swipePlateLook, style]
+  const entranceLook = {
+    opacity,
+    transform: [...moves, { translateY: slide }],
+  }
 
   const share: ToastShare = {
     toastId: toastId ?? null,
@@ -336,8 +402,9 @@ export function Toast({
   return (
     <sharedToast.Provider value={share}>
       <Animated.View
+        {...plateHandlers}
         accessibilityRole="alert"
-        pointerEvents="auto"
+        pointerEvents={pointerEvents}
         style={[plateLook, entranceLook]}
       >
         {children}
@@ -351,7 +418,7 @@ export function ToastTitle({ children, style }: ToastTextProps) {
   const looks = useLooks(describeLooks)
   const share = useToastPart()
   const variantTitleLook = pickToastTitleLook(share.variant, looks)
-  const titleLook = [looks.title, variantTitleLook, style]
+  const titleLook = [looks.title, variantTitleLook, swipeWordsLook, style]
 
   return <ToastWords style={titleLook}>{children}</ToastWords>
 }
@@ -364,7 +431,11 @@ export function ToastDescription({ children, style }: ToastTextProps) {
     return null
   }
 
-  return <ToastWords style={[looks.description, style]}>{children}</ToastWords>
+  return (
+    <ToastWords style={[looks.description, swipeWordsLook, style]}>
+      {children}
+    </ToastWords>
+  )
 }
 
 export function ToastClose({ style, onPress, label }: ToastCloseProps) {
@@ -639,11 +710,9 @@ function createToastId() {
   return String(nextToastNumber)
 }
 
-function clearLeaveTimers(
-  pendingLeaves: Map<string, ReturnType<typeof setTimeout>>,
-) {
+function clearLeaveTimers(pendingLeaves: Map<string, LeaveTimer>) {
   for (const pendingLeave of pendingLeaves.values()) {
-    clearTimeout(pendingLeave)
+    pendingLeave.stop()
   }
 
   pendingLeaves.clear()
@@ -762,6 +831,7 @@ let boundToast: ((call: ToastCall) => string) | null = null
 let nextToastNumber = 0
 
 const sharedToastShelf = createContext<ToastShelf | null>(null)
+const sharedToastTimes = createContext<ToastTimes | null>(null)
 const sharedToast = createContext<ToastShare | null>(null)
 
 prepareLooks(describeLooks)
