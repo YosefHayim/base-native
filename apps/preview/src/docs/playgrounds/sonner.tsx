@@ -1,5 +1,6 @@
 import { Button } from 'base-native/button'
 import { Toaster, toast } from 'base-native/sonner'
+import { View, type ViewStyle } from 'react-native'
 
 import copy from '@/copy/sonner.json'
 
@@ -13,6 +14,13 @@ const positions = [
   'bottom-center',
   'bottom-right',
 ]
+
+const smallScreen: ViewStyle = {
+  width: 316,
+  height: 260,
+  alignItems: 'center',
+  justifyContent: 'center',
+}
 
 const showSavedToast = runsLine(
   function postSavedLine() {
@@ -31,12 +39,13 @@ export const sonnerPlayground = createPlayground({
   importsByPath: {
     'base-native/button': { Button },
     'base-native/sonner': { Toaster, toast },
+    'react-native': { View },
   },
   start: (
-    <>
+    <View style={smallScreen}>
       <Button label={copy.successLabel} onPress={showSavedToast} />
       <Toaster duration={4000} position="bottom-center" />
-    </>
+    </View>
   ),
   kinds: {
     position: { type: 'choice', choices: positions },
