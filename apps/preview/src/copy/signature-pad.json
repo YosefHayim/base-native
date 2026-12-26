@@ -1,6 +1,6 @@
 {
   "title": "Signature pad",
-  "description": "A place to sign with a finger or a mouse. The strokes can be saved, shown again and sent as a picture.",
+  "description": "A place to sign with a finger or a mouse. The strokes can be saved, shown again and sent as a picture. In a page that scrolls, stop the page from onStrokeStart to onStrokeEnd, or it moves under the finger on an iPhone.",
   "label": "Signature",
   "showcase": {
     "title": "Parcel for flat 4B",
@@ -64,6 +64,16 @@
       "name": "onEnd",
       "kind": "(strokes: readonly SignatureStroke[]) => void",
       "notes": "Runs only when the finger or the mouse button is lifted."
+    },
+    {
+      "name": "onStrokeStart",
+      "kind": "() => void",
+      "notes": "Runs when a stroke begins. Give the ScrollView around the pad scrollEnabled={false} here."
+    },
+    {
+      "name": "onStrokeEnd",
+      "kind": "() => void",
+      "notes": "Runs when a stroke ends, also when the phone interrupts it. Let the page scroll again here."
     },
     {
       "name": "disabled",

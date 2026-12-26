@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 
-import { addTypedTags } from './tags-input'
+import { addTypedTags, isBackspaceHeld } from './tags-input'
 
 const NO_LIMIT = Number.POSITIVE_INFINITY
 
@@ -93,4 +93,28 @@ describe('adding tags', function describeAddingTags() {
     'does not complain when the last free place is used',
     isNotOverTheLimitWhenExactlyFull,
   )
+})
+
+function hearsAHeldKeyOnAComputer() {
+  const heldKey = { isRepeated: true, millisecondsSinceLast: 500 }
+  const quickSecondPress = { isRepeated: false, millisecondsSinceLast: 80 }
+
+  expect(isBackspaceHeld({ ...heldKey, isOnPhone: false })).toBe(true)
+  expect(isBackspaceHeld({ ...quickSecondPress, isOnPhone: false })).toBe(false)
+}
+
+function hearsAHeldKeyOnAPhone() {
+  const phoneKey = { isRepeated: false, isOnPhone: true }
+
+  expect(isBackspaceHeld({ ...phoneKey, millisecondsSinceLast: 100 })).toBe(
+    true,
+  )
+  expect(isBackspaceHeld({ ...phoneKey, millisecondsSinceLast: 600 })).toBe(
+    false,
+  )
+}
+
+describe('holding Backspace', function describeHoldingBackspace() {
+  test('a computer says that a key is held', hearsAHeldKeyOnAComputer)
+  test('a phone only sends the key again very quickly', hearsAHeldKeyOnAPhone)
 })

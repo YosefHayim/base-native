@@ -65,6 +65,11 @@ async function staysAtZero({ canvas }: PlayStep) {
   await expect(canvas.getByText('Ended 1 times')).toBeVisible()
 }
 
+async function showsZerosWithoutEnding({ canvas }: PlayStep) {
+  await expect(await canvas.findAllByText('00')).toHaveLength(4)
+  await expect(canvas.getByText('Ended 0 times')).toBeVisible()
+}
+
 async function saysTheTimeInWords({ canvas }: PlayStep) {
   await waitFor(function hasWords() {
     expect(canvas.getByRole('timer')).toHaveAccessibleName(
@@ -80,6 +85,11 @@ export const Ending: Story = {
 export const LongOver: Story = {
   args: { secondsLeft: -60 },
   play: staysAtZero,
+}
+
+export const UnknownDate: Story = {
+  args: { secondsLeft: Number.NaN },
+  play: showsZerosWithoutEnding,
 }
 
 export const ScreenReader: Story = {

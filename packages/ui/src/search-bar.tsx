@@ -44,6 +44,12 @@ interface SearchBarProps {
   style?: StyleProp<ViewStyle>
 }
 
+interface PressedKey {
+  key: string
+  isComposing?: boolean
+  keyCode?: number
+}
+
 interface SearchBarMarkProps {
   busy: boolean
   busyLabel: string
@@ -162,7 +168,7 @@ export function SearchBar({
   }
 
   function handleKeyPress(event: TextInputKeyPressEvent) {
-    if (event.nativeEvent.key == 'Escape') {
+    if (isCancelKey(event.nativeEvent)) {
       cancelSearch()
     }
   }
@@ -242,6 +248,22 @@ export function SearchBar({
       </Animated.View>
     </Entrance>
   )
+}
+
+// While a Japanese or Chinese word is composed, Escape only closes the suggested
+// words. Safari doesn't say that it is composing, but still sends this code.
+const COMPOSING_KEY_CODE = 229
+
+export function isCancelKey({
+  key,
+  isComposing = false,
+  keyCode,
+}: PressedKey): boolean {
+  if (isComposing || keyCode == COMPOSING_KEY_CODE) {
+    return false
+  }
+
+  return key == 'Escape'
 }
 
 // Tab or a press on Cancel leaves the field first. The short wait keeps the

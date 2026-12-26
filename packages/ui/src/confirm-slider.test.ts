@@ -1,6 +1,10 @@
 import { describe, expect, test } from 'vitest'
 
-import { isFarEnough, readSlideProgress } from './confirm-slider'
+import {
+  isFarEnough,
+  isScreenReaderClick,
+  readSlideProgress,
+} from './confirm-slider'
 
 function slideRight(movedRight: number, isRightToLeft: boolean) {
   return readSlideProgress({
@@ -45,5 +49,21 @@ describe('letting go', function describeLettingGo() {
 
   test('three quarters of the way is not', function refusesEarlyRelease() {
     expect(isFarEnough(0.75)).toBe(false)
+  })
+})
+
+describe('a click in a browser', function describeClicks() {
+  test('a screen reader clicks without a mouse or a finger', function hears() {
+    expect(isScreenReaderClick({ pointerType: '', detail: 0 })).toBe(true)
+  })
+
+  test('a mouse or a finger never counts as a screen reader', function waits() {
+    const slowMouseClick = { pointerType: 'mouse', detail: 0 }
+    const fingerClick = { pointerType: 'touch', detail: 1 }
+    const clickInAnOlderBrowser = { detail: 0 }
+
+    expect(isScreenReaderClick(slowMouseClick)).toBe(false)
+    expect(isScreenReaderClick(fingerClick)).toBe(false)
+    expect(isScreenReaderClick(clickInAnOlderBrowser)).toBe(false)
   })
 })

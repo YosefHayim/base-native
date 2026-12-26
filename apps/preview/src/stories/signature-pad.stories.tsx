@@ -1,4 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
+import { SignaturePad } from 'base-native/signature-pad'
+import { useState } from 'react'
+import { Text, View } from 'react-native'
 import { expect } from 'storybook/test'
 
 import copy from '@/copy/signature-pad.json'
@@ -17,6 +20,7 @@ type PlayStep = Parameters<NonNullable<Story['play']>>[0]
 
 const EMPTY_PAD = 'Signature, not signed'
 const SIGNED_PAD = 'Signature, signed'
+const PAGE_STANDS_STILL = 'The page stands still'
 
 async function drawStroke({ canvas, userEvent }: PlayStep) {
   const pad = canvas.getByLabelText('Signature', { exact: false })
@@ -35,6 +39,42 @@ async function drawStroke({ canvas, userEvent }: PlayStep) {
     { target: pad, coords: readSpot(140, 70) },
     { keys: '[/MouseLeft]', target: pad, coords: readSpot(140, 70) },
   ])
+}
+
+function ScrollingForm() {
+  const [isPageStill, setIsPageStill] = useState(false)
+
+  function stopThePage() {
+    setIsPageStill(true)
+  }
+
+  function releaseThePage() {
+    setIsPageStill(false)
+  }
+
+  return (
+    <View>
+      {isPageStill && <Text>{PAGE_STANDS_STILL}</Text>}
+      <SignaturePad
+        entrance="none"
+        label="Signature"
+        onStrokeEnd={releaseThePage}
+        onStrokeStart={stopThePage}
+      />
+    </View>
+  )
+}
+
+async function holdsThePageDuringAStroke({ canvas, userEvent }: PlayStep) {
+  const pad = canvas.getByLabelText(EMPTY_PAD)
+
+  await expect(canvas.queryByText(PAGE_STANDS_STILL)).toBeNull()
+
+  await userEvent.pointer({ keys: '[MouseLeft>]', target: pad })
+  await expect(canvas.getByText(PAGE_STANDS_STILL)).toBeVisible()
+
+  await userEvent.pointer({ keys: '[/MouseLeft]', target: pad })
+  await expect(canvas.queryByText(PAGE_STANDS_STILL)).toBeNull()
 }
 
 async function asksForASignature({ canvas, userEvent }: PlayStep) {
@@ -77,6 +117,11 @@ export const MissingSignature: Story = {
 
 export const Signed: Story = {
   play: signsAndConfirms,
+}
+
+export const InAScrollingPage: Story = {
+  render: ScrollingForm,
+  play: holdsThePageDuringAStroke,
 }
 
 export const UndoAndClear: Story = {

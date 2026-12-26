@@ -63,6 +63,12 @@ interface FieldState {
   isInvalid: boolean
 }
 
+interface BackspacePress {
+  isRepeated: boolean
+  millisecondsSinceLast: number
+  isOnPhone: boolean
+}
+
 interface SpokenWords {
   message: string
   selectedTag: string | null
@@ -88,6 +94,7 @@ export function TagsInput({
   const theme = useTheme()
   const labelId = useId()
   const field = useRef<TextInputInstance>(null)
+  const lastBackspaceAt = useRef(0)
   const [storedTags, setStoredTags] = useState(defaultValue)
   const [typedText, setTypedText] = useState('')
   const [isFocused, setIsFocused] = useState(false)
@@ -163,7 +170,15 @@ export function TagsInput({
       return
     }
 
-    if (typedText != '' || lastTag == null || isHeldDown(event.nativeEvent)) {
+    const isHeld = isBackspaceHeld({
+      isRepeated: isRepeatedKey(event.nativeEvent),
+      millisecondsSinceLast: event.timeStamp - lastBackspaceAt.current,
+      isOnPhone: Platform.OS != 'web',
+    })
+
+    lastBackspaceAt.current = event.timeStamp
+
+    if (typedText != '' || lastTag == null || isHeld) {
       return
     }
 
@@ -369,8 +384,21 @@ function findSameTag(
   })
 }
 
-// Holding Backspace to clear a word must not go on to clear the tags.
-function isHeldDown(keyPress: object): boolean {
+// Holding Backspace to clear a word must not go on to clear the tags. A phone
+// doesn't say that a key is held, it only sends the key again very quickly.
+export function isBackspaceHeld({
+  isRepeated,
+  millisecondsSinceLast,
+  isOnPhone,
+}: BackspacePress): boolean {
+  if (isOnPhone) {
+    return millisecondsSinceLast < HELD_KEY_MILLISECONDS
+  }
+
+  return isRepeated
+}
+
+function isRepeatedKey(keyPress: object): boolean {
   return 'repeat' in keyPress && keyPress.repeat == true
 }
 
@@ -427,6 +455,7 @@ const BORDER_WIDTH = 1
 const CROSS_SIDE = 12
 const CROSS_STROKE_WIDTH = 1.5
 const REMOVE_TOUCH_MARGIN = 8
+const HELD_KEY_MILLISECONDS = 300
 const EMPTY_WORDS_WIDTH = 32
 const LETTER_SHARE = 0.6
 

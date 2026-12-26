@@ -1,4 +1,5 @@
 import {
+  type ComponentRef,
   type RefObject,
   useEffect,
   useRef,
@@ -11,6 +12,7 @@ import {
   type LayoutChangeEvent,
   Modal,
   Platform,
+  ScrollView,
   type StyleProp,
   StyleSheet,
   Text,
@@ -195,6 +197,7 @@ function TourStage({
   const looks = useLooks(describeLooks)
   const direction = useDirection()
   const stageRef = useRef<ViewInstance | null>(null)
+  const scrollRef = useRef<ComponentRef<typeof ScrollView>>(null)
   const wordsRef = useRef<ViewInstance | null>(null)
   const [stageSize, setStageSize] = useState<TourSize | null>(null)
   const [cardHeight, setCardHeight] = useState(0)
@@ -229,6 +232,7 @@ function TourStage({
         keepReaderOnCard(wordsRef.current)
       }
 
+      scrollRef.current?.scrollTo({ y: 0, animated: false })
       measureStep()
 
       return followPageMoves(measureStep)
@@ -280,7 +284,7 @@ function TourStage({
         accessibilityViewIsModal
         dir={direction}
         onLayout={rememberCardHeight}
-        style={[looks.card, cardLook, style]}
+        style={[looks.card, cardLook, pickTallestCard(stageSize), style]}
       >
         <View style={looks.top}>
           <Text style={looks.progress}>{progress}</Text>
@@ -295,16 +299,22 @@ function TourStage({
           )}
         </View>
 
-        <View
-          accessibilityLiveRegion="polite"
-          accessible
-          ref={wordsRef}
-          style={looks.words}
-          tabIndex={-1}
+        <ScrollView
+          alwaysBounceVertical={false}
+          ref={scrollRef}
+          style={looks.scrolledWords}
         >
-          <Text style={looks.title}>{shownStep.title}</Text>
-          <Text style={looks.text}>{shownStep.text}</Text>
-        </View>
+          <View
+            accessibilityLiveRegion="polite"
+            accessible
+            ref={wordsRef}
+            style={looks.words}
+            tabIndex={-1}
+          >
+            <Text style={looks.title}>{shownStep.title}</Text>
+            <Text style={looks.text}>{shownStep.text}</Text>
+          </View>
+        </ScrollView>
 
         <View style={looks.actions}>
           {place > 0 && (
@@ -444,6 +454,11 @@ function describeLooks(theme: Theme) {
       fontSize: 13,
       fontVariant: ['tabular-nums'],
     },
+    // Long words give way first, so the buttons stay on the screen.
+    scrolledWords: {
+      flexGrow: 0,
+      flexShrink: 1,
+    },
     words: {
       gap: theme.captionGap,
       outlineWidth: 0,
@@ -484,6 +499,14 @@ function describeInEnglish(stepNumber: number, stepCount: number): string {
 
 function readCardWidth(stageWidth: number): number {
   return Math.min(WIDEST_CARD, stageWidth - SCREEN_MARGIN * 2)
+}
+
+function pickTallestCard(stageSize: TourSize | null) {
+  if (stageSize == null) {
+    return null
+  }
+
+  return { maxHeight: stageSize.height - SCREEN_MARGIN * 2 }
 }
 
 interface TourCardRoom {

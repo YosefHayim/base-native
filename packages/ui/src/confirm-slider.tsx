@@ -259,10 +259,14 @@ export function ConfirmSlider({
     hasFingerPressed.current = true
   }
 
-  // A click that no mouse or finger started comes from a screen reader.
-  function handleWebClick() {
-    if (hasFingerPressed.current) {
-      hasFingerPressed.current = false
+  // A click that no mouse or finger started comes from a screen reader. A press
+  // that let go beside the slider leaves its mark, so the click itself tells too.
+  function handleWebClick(event: GestureResponderEvent) {
+    const isAfterPress = hasFingerPressed.current
+
+    hasFingerPressed.current = false
+
+    if (isAfterPress && isScreenReaderClick(event.nativeEvent) == false) {
       return
     }
 
@@ -481,6 +485,16 @@ export function readSlideProgress({
   const nextProgress = startProgress + movedForward / travel
 
   return Math.min(Math.max(nextProgress, 0), 1)
+}
+
+// A browser counts the presses of a mouse or a finger in `detail` and names them
+// in `pointerType`. An older browser names nothing, and then it is not sure.
+export function isScreenReaderClick(click: object): boolean {
+  if ('pointerType' in click == false || 'detail' in click == false) {
+    return false
+  }
+
+  return click.pointerType == '' && click.detail == 0
 }
 
 export function isFarEnough(progress: number): boolean {
