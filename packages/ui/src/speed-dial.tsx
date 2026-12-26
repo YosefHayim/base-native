@@ -11,7 +11,8 @@ import {
 import { Entrance, type EntrancePreset } from './entrance'
 import { Icon, type IconName } from './icon'
 import { CloseMark, PlusMark } from './marks'
-import { theme } from './theme'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useControlledOpen } from './use-controlled-open'
 import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
 
@@ -130,6 +131,7 @@ export function SpeedDial({
   shutLabel,
   entrance = 'rise',
 }: SpeedDialProps) {
+  const looks = useLooks(describeLooks)
   const { isOpen, changeOpen } = useControlledOpen(
     open,
     defaultOpen,
@@ -203,7 +205,7 @@ export function SpeedDial({
     opacity: reveal,
     transform: [{ translateY: rise }],
   }
-  const stageLook = pickStageLook(isOpen)
+  const stageLook = pickStageLook(isOpen, looks)
   const roundLabel = pickRoundLabel(isOpen, openLabel, shutLabel)
 
   return (
@@ -235,6 +237,8 @@ export function SpeedDial({
 }
 
 function SpeedDialScrim({ isOpen, label, onPress }: SpeedDialScrimProps) {
+  const looks = useLooks(describeLooks)
+
   if (isOpen == false) {
     return null
   }
@@ -257,6 +261,8 @@ function SpeedDialStack({
   onPressButton,
   riseLook,
 }: SpeedDialStackProps) {
+  const looks = useLooks(describeLooks)
+
   if (isOpen == false) {
     return null
   }
@@ -280,13 +286,15 @@ function SpeedDialLabeledButton({
   button,
   onPressButton,
 }: SpeedDialLabeledButtonProps) {
+  const looks = useLooks(describeLooks)
+
   function handlePress() {
     onPressButton(button)
   }
 
   function showFace({ pressed }: SpeedDialFace) {
-    const circleLook = pickCircleLook(pressed)
-    const plateLook = pickPlateLook(pressed)
+    const circleLook = pickCircleLook(pressed, looks)
+    const plateLook = pickPlateLook(pressed, looks)
 
     return (
       <View style={looks.labeledButton}>
@@ -314,8 +322,18 @@ function SpeedDialLabeledButton({
 }
 
 function SpeedDialRound({ isOpen, label, onPress }: SpeedDialRoundProps) {
+  const looks = useLooks(describeLooks)
+
   function handlePress() {
     onPress()
+  }
+
+  function pickRoundLook({ pressed }: SpeedDialFace) {
+    if (pressed) {
+      return [looks.round, looks.roundPressed]
+    }
+
+    return looks.round
   }
 
   return (
@@ -332,6 +350,8 @@ function SpeedDialRound({ isOpen, label, onPress }: SpeedDialRoundProps) {
 }
 
 function SpeedDialGlyph({ isOpen }: SpeedDialGlyphProps) {
+  const theme = useTheme()
+
   if (isOpen) {
     return <CloseMark color={theme.primaryForeground} size={MARK_SIZE} />
   }
@@ -354,84 +374,90 @@ const RISE_REST = 0
 const RISE_DISTANCE = 8
 const STACK_LAYER = 1
 
-const looks = StyleSheet.create({
-  stage: {
-    width: '100%',
-    position: 'relative',
-    justifyContent: 'flex-end',
-    alignItems: 'flex-end',
-    padding: theme.dialogGap,
-  },
-  stageOpen: {
-    minHeight: OPEN_STAGE_HEIGHT,
-  },
-  scrim: {
-    ...StyleSheet.absoluteFill,
-    zIndex: 0,
-    backgroundColor: theme.scrim,
-  },
-  scrimPress: {
-    ...StyleSheet.absoluteFill,
-  },
-  stackColumn: {
-    zIndex: STACK_LAYER,
-    position: 'relative',
-    alignItems: 'flex-end',
-    gap: theme.actionGap,
-  },
-  stack: {
-    alignItems: 'flex-end',
-    gap: theme.actionGap,
-  },
-  labeledButton: {
-    marginEnd: (ROUND_SIDE - LABELED_SIDE) / 2,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: theme.actionGap,
-  },
-  labelPlate: {
-    backgroundColor: theme.card,
-    borderColor: theme.border,
-    borderWidth: BORDER_WIDTH,
-    borderRadius: theme.radiusMedium,
-    paddingHorizontal: theme.buttonPaddingSmall,
-    paddingVertical: theme.captionGap,
-  },
-  labelPlatePressed: {
-    backgroundColor: theme.secondaryPressed,
-  },
-  buttonLabel: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-    fontWeight: '500',
-  },
-  circle: {
-    width: LABELED_SIDE,
-    height: LABELED_SIDE,
-    borderRadius: LABELED_RADIUS,
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: theme.card,
-    borderColor: theme.border,
-    borderWidth: BORDER_WIDTH,
-  },
-  circlePressed: {
-    backgroundColor: theme.secondaryPressed,
-  },
-  round: {
-    width: ROUND_SIDE,
-    height: ROUND_SIDE,
-    borderRadius: ROUND_RADIUS,
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: theme.primary,
-  },
-  roundPressed: {
-    backgroundColor: theme.primaryPressed,
-  },
-})
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    stage: {
+      width: '100%',
+      position: 'relative',
+      justifyContent: 'flex-end',
+      alignItems: 'flex-end',
+      padding: theme.dialogGap,
+    },
+    stageOpen: {
+      minHeight: OPEN_STAGE_HEIGHT,
+    },
+    scrim: {
+      ...StyleSheet.absoluteFill,
+      zIndex: 0,
+      backgroundColor: theme.scrim,
+    },
+    scrimPress: {
+      ...StyleSheet.absoluteFill,
+    },
+    stackColumn: {
+      zIndex: STACK_LAYER,
+      position: 'relative',
+      alignItems: 'flex-end',
+      gap: theme.actionGap,
+    },
+    stack: {
+      alignItems: 'flex-end',
+      gap: theme.actionGap,
+    },
+    labeledButton: {
+      marginEnd: (ROUND_SIDE - LABELED_SIDE) / 2,
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: theme.actionGap,
+    },
+    labelPlate: {
+      backgroundColor: theme.card,
+      borderColor: theme.border,
+      borderWidth: BORDER_WIDTH,
+      borderRadius: theme.radiusMedium,
+      paddingHorizontal: theme.buttonPaddingSmall,
+      paddingVertical: theme.captionGap,
+    },
+    labelPlatePressed: {
+      backgroundColor: theme.secondaryPressed,
+    },
+    buttonLabel: {
+      color: theme.foreground,
+      fontSize: theme.labelSize,
+      fontWeight: '500',
+    },
+    circle: {
+      width: LABELED_SIDE,
+      height: LABELED_SIDE,
+      borderRadius: LABELED_RADIUS,
+      alignItems: 'center',
+      justifyContent: 'center',
+      backgroundColor: theme.card,
+      borderColor: theme.border,
+      borderWidth: BORDER_WIDTH,
+    },
+    circlePressed: {
+      backgroundColor: theme.secondaryPressed,
+    },
+    round: {
+      width: ROUND_SIDE,
+      height: ROUND_SIDE,
+      borderRadius: ROUND_RADIUS,
+      alignItems: 'center',
+      justifyContent: 'center',
+      backgroundColor: theme.primary,
+    },
+    roundPressed: {
+      backgroundColor: theme.primaryPressed,
+    },
+  })
 
-function pickStageLook(isOpen: boolean) {
+  return looks
+}
+
+type Looks = ReturnType<typeof describeLooks>
+
+function pickStageLook(isOpen: boolean, looks: Looks) {
   if (isOpen) {
     return [looks.stage, looks.stageOpen]
   }
@@ -439,15 +465,7 @@ function pickStageLook(isOpen: boolean) {
   return looks.stage
 }
 
-function pickRoundLook({ pressed }: SpeedDialFace) {
-  if (pressed) {
-    return [looks.round, looks.roundPressed]
-  }
-
-  return looks.round
-}
-
-function pickCircleLook(isPressed: boolean) {
+function pickCircleLook(isPressed: boolean, looks: Looks) {
   if (isPressed) {
     return [looks.circle, looks.circlePressed]
   }
@@ -455,7 +473,7 @@ function pickCircleLook(isPressed: boolean) {
   return looks.circle
 }
 
-function pickPlateLook(isPressed: boolean) {
+function pickPlateLook(isPressed: boolean, looks: Looks) {
   if (isPressed) {
     return [looks.labelPlate, looks.labelPlatePressed]
   }
@@ -500,3 +518,5 @@ function canUseNativeDriver(): boolean {
 
   return true
 }
+
+prepareLooks(describeLooks)

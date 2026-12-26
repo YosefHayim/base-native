@@ -2,7 +2,8 @@ import { useState } from 'react'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
 
 import { Entrance, type EntrancePreset } from './entrance'
-import { theme } from './theme'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks } from './theme-provider'
 
 export type FloatingButtonSpan = 'full' | 'beside'
 
@@ -51,7 +52,7 @@ export function pickFloatingButtonSpan(
   return 'beside'
 }
 
-function pickMainPlate(isDisabled: boolean, isPressed: boolean) {
+function pickMainPlate(isDisabled: boolean, isPressed: boolean, looks: Looks) {
   const isPressBlocked = isDisabled
 
   if (isPressBlocked) {
@@ -67,7 +68,7 @@ function pickMainPlate(isDisabled: boolean, isPressed: boolean) {
   return looks.mainPlate
 }
 
-function pickCompanionPlate(isPressed: boolean) {
+function pickCompanionPlate(isPressed: boolean, looks: Looks) {
   const isDown = isPressed
 
   if (isDown) {
@@ -77,7 +78,7 @@ function pickCompanionPlate(isPressed: boolean) {
   return looks.companionPlate
 }
 
-function pickCompanionLabel(isPressed: boolean) {
+function pickCompanionLabel(isPressed: boolean, looks: Looks) {
   const isDown = isPressed
 
   if (isDown) {
@@ -88,8 +89,9 @@ function pickCompanionLabel(isPressed: boolean) {
 }
 
 function MainButton({ label, isDisabled, onPress }: MainButtonProps) {
+  const looks = useLooks(describeLooks)
   const [isPressed, setIsPressed] = useState(false)
-  const plateLook = pickMainPlate(isDisabled, isPressed)
+  const plateLook = pickMainPlate(isDisabled, isPressed, looks)
 
   function handlePressIn() {
     const isPressBlocked = isDisabled
@@ -123,9 +125,10 @@ function MainButton({ label, isDisabled, onPress }: MainButtonProps) {
 }
 
 function CompanionButton({ label, onPress }: CompanionButtonProps) {
+  const looks = useLooks(describeLooks)
   const [isPressed, setIsPressed] = useState(false)
-  const plateLook = pickCompanionPlate(isPressed)
-  const labelLook = pickCompanionLabel(isPressed)
+  const plateLook = pickCompanionPlate(isPressed, looks)
+  const labelLook = pickCompanionLabel(isPressed, looks)
 
   function handlePressIn() {
     setIsPressed(true)
@@ -174,6 +177,7 @@ export function FloatingButton({
   isDisabled = false,
   entrance = 'rise',
 }: FloatingButtonProps) {
+  const looks = useLooks(describeLooks)
   const companionLabel = secondaryLabel ?? null
   const span = pickFloatingButtonSpan(companionLabel)
 
@@ -225,63 +229,71 @@ const barBorderWidth = 1
 const dockLayer = 2
 const mainFill = 1
 
-const looks = StyleSheet.create({
-  dock: {
-    position: 'absolute',
-    bottom: 0,
-    start: 0,
-    end: 0,
-    zIndex: dockLayer,
-  },
-  bar: {
-    width: '100%',
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: theme.actionGap,
-    paddingHorizontal: theme.dialogPadding,
-    paddingVertical: theme.dialogGap,
-    backgroundColor: theme.background,
-    borderTopWidth: barBorderWidth,
-    borderTopColor: theme.border,
-  },
-  mainPlate: {
-    flex: mainFill,
-    height: theme.controlHeightLarge,
-    paddingHorizontal: theme.buttonPaddingLarge,
-    borderRadius: theme.radiusMedium,
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: theme.primary,
-  },
-  mainPressed: {
-    backgroundColor: theme.primaryPressed,
-  },
-  mainLabel: {
-    color: theme.primaryForeground,
-    fontSize: theme.labelSize,
-    fontWeight: '500',
-  },
-  disabled: {
-    opacity: theme.disabledOpacity,
-  },
-  companionPlate: {
-    flexShrink: 1,
-    height: theme.controlHeightLarge,
-    paddingHorizontal: theme.buttonPaddingHorizontal,
-    borderRadius: theme.radiusMedium,
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: theme.transparent,
-  },
-  companionPressed: {
-    backgroundColor: theme.accent,
-  },
-  companionLabel: {
-    color: theme.primary,
-    fontSize: theme.labelSize,
-    fontWeight: '500',
-  },
-  companionLabelPressed: {
-    textDecorationLine: 'underline',
-  },
-})
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    dock: {
+      position: 'absolute',
+      bottom: 0,
+      start: 0,
+      end: 0,
+      zIndex: dockLayer,
+    },
+    bar: {
+      width: '100%',
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: theme.actionGap,
+      paddingHorizontal: theme.dialogPadding,
+      paddingVertical: theme.dialogGap,
+      backgroundColor: theme.background,
+      borderTopWidth: barBorderWidth,
+      borderTopColor: theme.border,
+    },
+    mainPlate: {
+      flex: mainFill,
+      height: theme.controlHeightLarge,
+      paddingHorizontal: theme.buttonPaddingLarge,
+      borderRadius: theme.radiusMedium,
+      alignItems: 'center',
+      justifyContent: 'center',
+      backgroundColor: theme.primary,
+    },
+    mainPressed: {
+      backgroundColor: theme.primaryPressed,
+    },
+    mainLabel: {
+      color: theme.primaryForeground,
+      fontSize: theme.labelSize,
+      fontWeight: '500',
+    },
+    disabled: {
+      opacity: theme.disabledOpacity,
+    },
+    companionPlate: {
+      flexShrink: 1,
+      height: theme.controlHeightLarge,
+      paddingHorizontal: theme.buttonPaddingHorizontal,
+      borderRadius: theme.radiusMedium,
+      alignItems: 'center',
+      justifyContent: 'center',
+      backgroundColor: theme.transparent,
+    },
+    companionPressed: {
+      backgroundColor: theme.accent,
+    },
+    companionLabel: {
+      color: theme.primaryInk,
+      fontSize: theme.labelSize,
+      fontWeight: '500',
+    },
+    companionLabelPressed: {
+      textDecorationLine: 'underline',
+    },
+  })
+
+  return looks
+}
+
+type Looks = ReturnType<typeof describeLooks>
+
+prepareLooks(describeLooks)

@@ -1,5 +1,7 @@
 import { Platform } from 'react-native'
 
+import { pickBrandColors } from './brand-colors'
+
 interface ThemeColors {
   background: string
   foreground: string
@@ -18,6 +20,7 @@ interface ThemeColors {
   sidebar: string
   scrim: string
   primaryPressed: string
+  primaryInk: string
   destructive: string
   destructiveForeground: string
   destructivePressed: string
@@ -52,6 +55,7 @@ const COLOR_TOKENS: readonly ColorToken[] = [
   'sidebar',
   'scrim',
   'primaryPressed',
+  'primaryInk',
   'destructive',
   'destructiveForeground',
   'destructivePressed',
@@ -84,6 +88,7 @@ const lightColors: ThemeColors = {
   sidebar: '#fafafa',
   scrim: 'rgba(0, 0, 0, 0.5)',
   primaryPressed: 'rgba(0, 0, 0, 0.8)',
+  primaryInk: '#000000',
   destructive: '#dc2626',
   destructiveForeground: '#ffffff',
   destructivePressed: '#b91c1c',
@@ -116,6 +121,7 @@ const darkColors: ThemeColors = {
   sidebar: '#09090b',
   scrim: 'rgba(0, 0, 0, 0.7)',
   primaryPressed: 'rgba(250, 250, 250, 0.85)',
+  primaryInk: '#fafafa',
   destructive: '#dc2626',
   destructiveForeground: '#fafafa',
   destructivePressed: '#b91c1c',
@@ -130,68 +136,51 @@ const darkColors: ThemeColors = {
   qrPlate: '#ffffff',
 }
 
-function readColor(token: ColorToken): string {
-  const isWeb = Platform.OS == 'web'
-
-  if (isWeb) {
-    return `var(--bn-${token})`
-  }
-
-  return lightColors[token]
+const squareCorners = {
+  radiusMedium: 0,
+  radiusLarge: 0,
+  radiusNotice: 0,
+  radiusPanel: 0,
+  radiusExtraLarge: 0,
 }
 
-function writeColorBlock(colors: ThemeColors): string {
-  function writeToken(token: ColorToken) {
-    return `--bn-${token}:${colors[token]}`
-  }
-
-  const lines = COLOR_TOKENS.map(writeToken)
-
-  return lines.join(';')
-}
-
-export function createThemeStyleSheet(): string {
-  const lightBlock = writeColorBlock(lightColors)
-  const darkBlock = writeColorBlock(darkColors)
-
-  return [
-    `[data-theme-scope=light],:root{${lightBlock}}`,
-    `[data-theme-scope=dark],:root[data-theme=dark]{${darkBlock}}`,
-  ].join('')
-}
-
-export const theme = {
-  background: readColor('background'),
-  foreground: readColor('foreground'),
-  primary: readColor('primary'),
-  primaryForeground: readColor('primaryForeground'),
-  secondary: readColor('secondary'),
-  secondaryForeground: readColor('secondaryForeground'),
-  accent: readColor('accent'),
-  mutedForeground: readColor('mutedForeground'),
-  border: readColor('border'),
-  input: readColor('input'),
-  switchTrack: readColor('switchTrack'),
-  ring: readColor('ring'),
-  focusRing: readColor('focusRing'),
-  card: readColor('card'),
-  sidebar: readColor('sidebar'),
-  scrim: readColor('scrim'),
-  primaryPressed: readColor('primaryPressed'),
-  destructive: readColor('destructive'),
-  destructiveForeground: readColor('destructiveForeground'),
-  destructivePressed: readColor('destructivePressed'),
-  secondaryPressed: readColor('secondaryPressed'),
-  transparent: readColor('transparent'),
-  codePlain: readColor('codePlain'),
-  codeKeyword: readColor('codeKeyword'),
-  codeString: readColor('codeString'),
-  codeComponent: readColor('codeComponent'),
-  codeName: readColor('codeName'),
-  qrInk: readColor('qrInk'),
-  qrPlate: readColor('qrPlate'),
+const softCorners: typeof squareCorners = {
   radiusMedium: 8,
   radiusLarge: 10,
+  radiusNotice: 12,
+  radiusPanel: 14,
+  radiusExtraLarge: 16,
+}
+
+const roundCorners: typeof squareCorners = {
+  radiusMedium: 14,
+  radiusLarge: 18,
+  radiusNotice: 20,
+  radiusPanel: 24,
+  radiusExtraLarge: 28,
+}
+
+const compactSizes = {
+  controlHeightExtraSmall: 22,
+  controlHeightSmall: 28,
+  controlHeight: 32,
+  controlHeightLarge: 36,
+  buttonPaddingExtraSmall: 6,
+  buttonPaddingSmall: 10,
+  buttonPaddingHorizontal: 12,
+  buttonPaddingLarge: 20,
+  fieldPaddingHorizontal: 10,
+  labelSize: 13,
+  titleSize: 16,
+  pageTitleSize: 26,
+  bodySize: 15,
+  dialogPadding: 16,
+  dialogGap: 12,
+  actionGap: 6,
+  captionGap: 4,
+}
+
+const regularSizes: typeof compactSizes = {
   controlHeightExtraSmall: 24,
   controlHeightSmall: 32,
   controlHeight: 36,
@@ -209,6 +198,29 @@ export const theme = {
   dialogGap: 16,
   actionGap: 8,
   captionGap: 6,
+}
+
+const roomySizes: typeof compactSizes = {
+  controlHeightExtraSmall: 28,
+  controlHeightSmall: 36,
+  controlHeight: 44,
+  controlHeightLarge: 50,
+  buttonPaddingExtraSmall: 10,
+  buttonPaddingSmall: 14,
+  buttonPaddingHorizontal: 20,
+  buttonPaddingLarge: 28,
+  fieldPaddingHorizontal: 14,
+  labelSize: 16,
+  titleSize: 20,
+  pageTitleSize: 32,
+  bodySize: 17,
+  dialogPadding: 28,
+  dialogGap: 20,
+  actionGap: 10,
+  captionGap: 8,
+}
+
+const fixedSizes = {
   dialogMaxWidth: 512,
   switchWidth: 32,
   switchHeight: 18,
@@ -229,7 +241,163 @@ export const theme = {
   viewerControlPressed: '#3f3f46',
 }
 
-export function readThemeColor(color: ColorToken | string): string {
+export type Theme = ThemeColors &
+  typeof squareCorners &
+  typeof compactSizes &
+  typeof fixedSizes
+
+export type ColorMode = 'light' | 'dark' | 'system'
+export type Corners = 'square' | 'soft' | 'round'
+export type Density = 'compact' | 'regular' | 'roomy'
+
+interface ThemeChoices {
+  brand?: string
+  corners?: Corners
+  density?: Density
+  light?: Partial<ThemeColors>
+  dark?: Partial<ThemeColors>
+}
+
+export interface AppTheme {
+  light: Theme
+  dark: Theme
+  lightColors: ThemeColors
+  darkColors: ThemeColors
+}
+
+export function createTheme({
+  brand,
+  corners = 'soft',
+  density = 'regular',
+  light,
+  dark,
+}: ThemeChoices = {}): AppTheme {
+  const appLightColors = {
+    ...lightColors,
+    ...readBrandColors(brand, lightColors.background),
+    ...light,
+  }
+
+  const appDarkColors = {
+    ...darkColors,
+    ...readBrandColors(brand, darkColors.background),
+    ...dark,
+  }
+
+  const sizes = {
+    ...pickCorners(corners),
+    ...pickSizes(density),
+    ...fixedSizes,
+  }
+
+  // On the web the page's style sheet holds the colors, so a page that is built
+  // ahead of time shows the right ones before any code runs.
+  if (Platform.OS == 'web') {
+    const webTheme = { ...nameWebColors(), ...sizes }
+
+    return {
+      light: webTheme,
+      dark: webTheme,
+      lightColors: appLightColors,
+      darkColors: appDarkColors,
+    }
+  }
+
+  return {
+    light: { ...appLightColors, ...sizes },
+    dark: { ...appDarkColors, ...sizes },
+    lightColors: appLightColors,
+    darkColors: appDarkColors,
+  }
+}
+
+function readBrandColors(brand: string | undefined, background: string) {
+  if (brand == null) {
+    return {}
+  }
+
+  return pickBrandColors({ brand, background })
+}
+
+function pickCorners(corners: Corners) {
+  switch (corners) {
+    case 'square':
+      return squareCorners
+
+    case 'soft':
+      return softCorners
+
+    case 'round':
+      return roundCorners
+  }
+}
+
+function pickSizes(density: Density) {
+  switch (density) {
+    case 'compact':
+      return compactSizes
+
+    case 'regular':
+      return regularSizes
+
+    case 'roomy':
+      return roomySizes
+  }
+}
+
+function nameWebColors(): ThemeColors {
+  const webColors = { ...lightColors }
+
+  for (const token of COLOR_TOKENS) {
+    webColors[token] = `var(--bn-${token})`
+  }
+
+  return webColors
+}
+
+function writeColorBlock(colors: ThemeColors): string {
+  function writeToken(token: ColorToken) {
+    return `--bn-${token}:${colors[token]}`
+  }
+
+  const lines = COLOR_TOKENS.map(writeToken)
+
+  return lines.join(';')
+}
+
+export const defaultTheme = createTheme()
+
+// The light look, for styles outside a component. It never changes on a phone:
+// inside a component, use useTheme.
+export const theme = defaultTheme.light
+
+export function createThemeStyleSheet(
+  appTheme: AppTheme = defaultTheme,
+  colorMode: ColorMode = 'light',
+): string {
+  const lightBlock = writeColorBlock(appTheme.lightColors)
+  const darkBlock = writeColorBlock(appTheme.darkColors)
+  const scopes = [
+    `[data-theme-scope=light]{${lightBlock}}`,
+    `[data-theme-scope=dark],:root[data-theme=dark]{${darkBlock}}`,
+  ].join('')
+
+  switch (colorMode) {
+    case 'light':
+      return `:root{${lightBlock}}${scopes}`
+
+    case 'dark':
+      return `:root{${darkBlock}}${scopes}`
+
+    case 'system':
+      return `:root{${lightBlock}}@media (prefers-color-scheme: dark){:root:not([data-theme=light]){${darkBlock}}}${scopes}`
+  }
+}
+
+export function readThemeColor(
+  color: ColorToken | string,
+  theme: Theme,
+): string {
   const isToken = COLOR_TOKENS.includes(color as ColorToken)
 
   if (isToken) {

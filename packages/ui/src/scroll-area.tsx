@@ -8,11 +8,12 @@ import {
 } from 'react-native'
 
 import { Entrance, type EntrancePreset } from './entrance'
-import { theme } from './theme'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks } from './theme-provider'
 
 type ScrollBarOrientation = 'vertical' | 'horizontal'
 
-type ScrollBarLook = (typeof looks)['vertical'] | (typeof looks)['horizontal']
+type ScrollBarLook = Looks['vertical'] | Looks['horizontal']
 
 interface ScrollAreaProps {
   children: ReactNode
@@ -30,6 +31,8 @@ export function ScrollArea({
   style,
   entrance = 'rise',
 }: ScrollAreaProps) {
+  const looks = useLooks(describeLooks)
+
   return (
     <Entrance preset={entrance}>
       <View style={[looks.row, style]}>
@@ -42,35 +45,45 @@ export function ScrollArea({
 }
 
 export function ScrollBar({ orientation = 'vertical', style }: ScrollBarProps) {
-  const chosenLook = pickScrollBarLook(orientation)
+  const looks = useLooks(describeLooks)
+  const chosenLook = pickScrollBarLook(orientation, looks)
 
   return <View style={[looks.bar, chosenLook, style]} />
 }
 
 const SCROLL_BAR_THICKNESS = 10
 
-const looks = StyleSheet.create({
-  row: {
-    flexDirection: 'row',
-    alignItems: 'stretch',
-  },
-  viewport: {
-    flex: 1,
-  },
-  bar: {
-    alignSelf: 'stretch',
-    borderRadius: theme.radiusLarge,
-    backgroundColor: theme.border,
-  },
-  vertical: {
-    width: SCROLL_BAR_THICKNESS,
-  },
-  horizontal: {
-    height: SCROLL_BAR_THICKNESS,
-  },
-})
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    row: {
+      flexDirection: 'row',
+      alignItems: 'stretch',
+    },
+    viewport: {
+      flex: 1,
+    },
+    bar: {
+      alignSelf: 'stretch',
+      borderRadius: theme.radiusLarge,
+      backgroundColor: theme.border,
+    },
+    vertical: {
+      width: SCROLL_BAR_THICKNESS,
+    },
+    horizontal: {
+      height: SCROLL_BAR_THICKNESS,
+    },
+  })
 
-function pickScrollBarLook(orientation: ScrollBarOrientation): ScrollBarLook {
+  return looks
+}
+
+type Looks = ReturnType<typeof describeLooks>
+
+function pickScrollBarLook(
+  orientation: ScrollBarOrientation,
+  looks: Looks,
+): ScrollBarLook {
   switch (orientation) {
     case 'vertical':
       return looks.vertical
@@ -79,3 +92,5 @@ function pickScrollBarLook(orientation: ScrollBarOrientation): ScrollBarLook {
       return looks.horizontal
   }
 }
+
+prepareLooks(describeLooks)

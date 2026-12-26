@@ -11,7 +11,8 @@ import {
 import { Badge, type BadgeVariant } from './badge'
 import { Button, type ButtonVariant } from './button'
 import { Entrance, type EntrancePreset } from './entrance'
-import { theme } from './theme'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks } from './theme-provider'
 
 export type MarketingCareersVariant =
   | 'simple01'
@@ -84,6 +85,18 @@ interface CareersPalette {
   title: TextStyle
 }
 
+interface OpeningRowParts {
+  scene: CareersScene
+  opening: CareersOpening
+  compact: boolean
+}
+
+interface GroupBlockParts {
+  scene: CareersScene
+  group: CareersOpeningGroup
+  asCards: boolean
+}
+
 function showAction(
   label: string,
   variant: ButtonVariant,
@@ -108,7 +121,11 @@ function showAction(
   )
 }
 
-function showIntro(scene: CareersScene, centered: boolean): ReactElement {
+function showIntro(
+  scene: CareersScene,
+  centered: boolean,
+  looks: Looks,
+): ReactElement {
   const placementLook = centered ? looks.introCentered : looks.introStart
   const textLook = centered ? looks.textCenter : looks.textStart
 
@@ -135,6 +152,7 @@ function showIntro(scene: CareersScene, centered: boolean): ReactElement {
 function showIntroActions(
   scene: CareersScene,
   centered: boolean,
+  looks: Looks,
 ): ReactElement {
   const placementLook = centered ? looks.actionsCentered : looks.actionsStart
 
@@ -156,9 +174,8 @@ function showIntroActions(
 }
 
 function showOpeningRow(
-  scene: CareersScene,
-  opening: CareersOpening,
-  compact: boolean,
+  { scene, opening, compact }: OpeningRowParts,
+  looks: Looks,
 ): ReactElement {
   const densityLook = compact ? looks.rowCompact : looks.rowFull
 
@@ -193,9 +210,13 @@ function showOpeningRow(
   )
 }
 
-function showRows(scene: CareersScene, compact: boolean): ReactElement[] {
+function showRows(
+  scene: CareersScene,
+  compact: boolean,
+  looks: Looks,
+): ReactElement[] {
   function showOneRow(opening: CareersOpening) {
-    return showOpeningRow(scene, opening, compact)
+    return showOpeningRow({ scene, opening, compact }, looks)
   }
 
   return scene.openings.map(showOneRow)
@@ -204,6 +225,7 @@ function showRows(scene: CareersScene, compact: boolean): ReactElement[] {
 function showOpeningCard(
   scene: CareersScene,
   opening: CareersOpening,
+  looks: Looks,
 ): ReactElement {
   return (
     <View key={opening.id} style={[looks.card, scene.palette.card]}>
@@ -228,31 +250,30 @@ function showOpeningCard(
   )
 }
 
-function showCards(scene: CareersScene): ReactElement[] {
+function showCards(scene: CareersScene, looks: Looks): ReactElement[] {
   function showOneCard(opening: CareersOpening) {
-    return showOpeningCard(scene, opening)
+    return showOpeningCard(scene, opening, looks)
   }
 
   return scene.openings.map(showOneCard)
 }
 
-function showRestCards(scene: CareersScene): ReactElement[] {
+function showRestCards(scene: CareersScene, looks: Looks): ReactElement[] {
   function showRestCard(opening: CareersOpening) {
-    return showOpeningCard(scene, opening)
+    return showOpeningCard(scene, opening, looks)
   }
 
   return scene.openings.slice(1).map(showRestCard)
 }
 
 function showGroupBlock(
-  scene: CareersScene,
-  group: CareersOpeningGroup,
-  asCards: boolean,
+  { scene, group, asCards }: GroupBlockParts,
+  looks: Looks,
 ): ReactElement {
   const surfaceLook = asCards ? looks.groupCard : looks.groupFlat
 
   function showGroupOpening(opening: CareersOpening) {
-    return showOpeningRow(scene, opening, asCards == false)
+    return showOpeningRow({ scene, opening, compact: asCards == false }, looks)
   }
 
   return (
@@ -277,15 +298,23 @@ function showGroupBlock(
   )
 }
 
-function showGroups(scene: CareersScene, asCards: boolean): ReactElement[] {
+function showGroups(
+  scene: CareersScene,
+  asCards: boolean,
+  looks: Looks,
+): ReactElement[] {
   function showOneGroup(group: CareersOpeningGroup) {
-    return showGroupBlock(scene, group, asCards)
+    return showGroupBlock({ scene, group, asCards }, looks)
   }
 
   return scene.groups.map(showOneGroup)
 }
 
-function showFeature(scene: CareersScene, opening: CareersOpening) {
+function showFeature(
+  scene: CareersScene,
+  opening: CareersOpening,
+  looks: Looks,
+) {
   return (
     <View style={[looks.feature, scene.palette.featurePanel]}>
       <Text style={[looks.featureLabel, scene.palette.featureText]}>
@@ -320,6 +349,7 @@ function showFeature(scene: CareersScene, opening: CareersOpening) {
 function showImageCard(
   scene: CareersScene,
   opening: CareersOpening,
+  looks: Looks,
 ): ReactElement {
   return (
     <View
@@ -351,62 +381,62 @@ function showImageCard(
   )
 }
 
-function showImageCards(scene: CareersScene): ReactElement[] {
+function showImageCards(scene: CareersScene, looks: Looks): ReactElement[] {
   function showOneImageCard(opening: CareersOpening) {
-    return showImageCard(scene, opening)
+    return showImageCard(scene, opening, looks)
   }
 
   return scene.openings.map(showOneImageCard)
 }
 
-function showSimpleList(scene: CareersScene): ReactElement {
+function showSimpleList(scene: CareersScene, looks: Looks): ReactElement {
   return (
     <View style={looks.content}>
-      {showIntro(scene, false)}
-      {showIntroActions(scene, false)}
+      {showIntro(scene, false, looks)}
+      {showIntroActions(scene, false, looks)}
 
-      <View style={looks.rows}>{showRows(scene, false)}</View>
+      <View style={looks.rows}>{showRows(scene, false, looks)}</View>
     </View>
   )
 }
 
-function showSimpleSplit(scene: CareersScene): ReactElement {
+function showSimpleSplit(scene: CareersScene, looks: Looks): ReactElement {
   return (
     <View style={looks.content}>
       <View style={looks.split}>
         <View style={looks.splitAside}>
-          {showIntro(scene, false)}
-          {showIntroActions(scene, false)}
+          {showIntro(scene, false, looks)}
+          {showIntroActions(scene, false, looks)}
         </View>
 
-        <View style={looks.splitList}>{showRows(scene, true)}</View>
+        <View style={looks.splitList}>{showRows(scene, true, looks)}</View>
       </View>
     </View>
   )
 }
 
-function showSimpleGroups(scene: CareersScene): ReactElement {
+function showSimpleGroups(scene: CareersScene, looks: Looks): ReactElement {
   return (
     <View style={looks.content}>
-      {showIntro(scene, false)}
-      {showIntroActions(scene, false)}
-      <View style={looks.stack}>{showGroups(scene, false)}</View>
+      {showIntro(scene, false, looks)}
+      {showIntroActions(scene, false, looks)}
+      <View style={looks.stack}>{showGroups(scene, false, looks)}</View>
     </View>
   )
 }
 
-function showSimpleFeatured(scene: CareersScene): ReactElement {
+function showSimpleFeatured(scene: CareersScene, looks: Looks): ReactElement {
   const firstOpening = pickFirstOpening(scene.openings)
 
   function showRestOpening(opening: CareersOpening) {
-    return showOpeningRow(scene, opening, false)
+    return showOpeningRow({ scene, opening, compact: false }, looks)
   }
 
   return (
     <View style={looks.content}>
-      {showIntro(scene, false)}
-      {showIntroActions(scene, false)}
-      {showFeature(scene, firstOpening)}
+      {showIntro(scene, false, looks)}
+      {showIntroActions(scene, false, looks)}
+      {showFeature(scene, firstOpening, looks)}
 
       <View style={looks.rows}>
         {scene.openings.slice(1).map(showRestOpening)}
@@ -415,70 +445,70 @@ function showSimpleFeatured(scene: CareersScene): ReactElement {
   )
 }
 
-function showCardGrid(scene: CareersScene): ReactElement {
+function showCardGrid(scene: CareersScene, looks: Looks): ReactElement {
   return (
     <View style={looks.content}>
-      {showIntro(scene, false)}
-      {showIntroActions(scene, false)}
+      {showIntro(scene, false, looks)}
+      {showIntroActions(scene, false, looks)}
 
-      <View style={looks.cards}>{showCards(scene)}</View>
+      <View style={looks.cards}>{showCards(scene, looks)}</View>
     </View>
   )
 }
 
-function showFeaturedCards(scene: CareersScene): ReactElement {
+function showFeaturedCards(scene: CareersScene, looks: Looks): ReactElement {
   const firstOpening = pickFirstOpening(scene.openings)
 
   return (
     <View style={looks.content}>
-      {showIntro(scene, false)}
-      {showIntroActions(scene, false)}
-      {showFeature(scene, firstOpening)}
+      {showIntro(scene, false, looks)}
+      {showIntroActions(scene, false, looks)}
+      {showFeature(scene, firstOpening, looks)}
 
-      <View style={looks.cards}>{showRestCards(scene)}</View>
+      <View style={looks.cards}>{showRestCards(scene, looks)}</View>
     </View>
   )
 }
 
-function showGroupCards(scene: CareersScene): ReactElement {
+function showGroupCards(scene: CareersScene, looks: Looks): ReactElement {
   return (
     <View style={looks.content}>
-      {showIntro(scene, false)}
-      {showIntroActions(scene, false)}
-      <View style={looks.stack}>{showGroups(scene, true)}</View>
+      {showIntro(scene, false, looks)}
+      {showIntroActions(scene, false, looks)}
+      <View style={looks.stack}>{showGroups(scene, true, looks)}</View>
     </View>
   )
 }
 
-function showImageCardGrid(scene: CareersScene): ReactElement {
+function showImageCardGrid(scene: CareersScene, looks: Looks): ReactElement {
   return (
     <View style={looks.content}>
-      {showIntro(scene, false)}
-      {showIntroActions(scene, false)}
+      {showIntro(scene, false, looks)}
+      {showIntroActions(scene, false, looks)}
 
-      <View style={looks.cards}>{showImageCards(scene)}</View>
+      <View style={looks.cards}>{showImageCards(scene, looks)}</View>
     </View>
   )
 }
 
-function showBrandStack(scene: CareersScene): ReactElement {
+function showBrandStack(scene: CareersScene, looks: Looks): ReactElement {
   return (
     <View style={looks.content}>
-      {showIntro(scene, true)}
-      {showIntroActions(scene, true)}
+      {showIntro(scene, true, looks)}
+      {showIntroActions(scene, true, looks)}
 
-      <View style={looks.rows}>{showRows(scene, true)}</View>
+      <View style={looks.rows}>{showRows(scene, true, looks)}</View>
     </View>
   )
 }
 
-function showBrandSplit(scene: CareersScene): ReactElement {
+function showBrandSplit(scene: CareersScene, looks: Looks): ReactElement {
   return (
     <View style={looks.content}>
       <View style={looks.split}>
         <View style={looks.splitAside}>
-          {showIntro(scene, false)}
-          {showIntroActions(scene, false)}
+          {showIntro(scene, false, looks)}
+          {showIntroActions(scene, false, looks)}
 
           <View style={[looks.countPlate, scene.palette.countPlate]}>
             <Text style={[looks.countLabel, scene.palette.countLabel]}>
@@ -489,34 +519,34 @@ function showBrandSplit(scene: CareersScene): ReactElement {
 
         <View style={[looks.rule, scene.palette.chip]} />
 
-        <View style={looks.splitList}>{showRows(scene, true)}</View>
+        <View style={looks.splitList}>{showRows(scene, true, looks)}</View>
       </View>
     </View>
   )
 }
 
-function showBrandGroups(scene: CareersScene): ReactElement {
+function showBrandGroups(scene: CareersScene, looks: Looks): ReactElement {
   return (
     <View style={looks.content}>
-      {showIntro(scene, true)}
-      {showIntroActions(scene, true)}
-      <View style={looks.stack}>{showGroups(scene, true)}</View>
+      {showIntro(scene, true, looks)}
+      {showIntroActions(scene, true, looks)}
+      <View style={looks.stack}>{showGroups(scene, true, looks)}</View>
     </View>
   )
 }
 
-function showBrandFeature(scene: CareersScene): ReactElement {
+function showBrandFeature(scene: CareersScene, looks: Looks): ReactElement {
   const firstOpening = pickFirstOpening(scene.openings)
 
   function showRestOpening(opening: CareersOpening) {
-    return showOpeningRow(scene, opening, true)
+    return showOpeningRow({ scene, opening, compact: true }, looks)
   }
 
   return (
     <View style={looks.content}>
-      {showIntro(scene, true)}
-      {showIntroActions(scene, true)}
-      {showFeature(scene, firstOpening)}
+      {showIntro(scene, true, looks)}
+      {showIntroActions(scene, true, looks)}
+      {showFeature(scene, firstOpening, looks)}
 
       <View style={looks.rows}>
         {scene.openings.slice(1).map(showRestOpening)}
@@ -526,7 +556,8 @@ function showBrandFeature(scene: CareersScene): ReactElement {
 }
 
 export function MarketingCareersSections(props: MarketingCareersProps) {
-  const palette = pickPalette(props.variant)
+  const looks = useLooks(describeLooks)
+  const palette = pickPalette(props.variant, looks)
   const groups = groupOpeningsByDepartment(props.openings)
   const entrance = props.entrance ?? 'rise'
   const scene: CareersScene = {
@@ -541,7 +572,7 @@ export function MarketingCareersSections(props: MarketingCareersProps) {
       preset={entrance}
       style={[looks.fill, looks.rootBase, palette.root, props.style]}
     >
-      {showArrangement(scene)}
+      {showArrangement(scene, looks)}
     </Entrance>
   )
 }
@@ -553,336 +584,342 @@ const IMAGE_PANEL_SIZE = 96
 const SPLIT_ASIDE_WIDTH = 220
 const SPLIT_LIST_WIDTH = 260
 
-const looks = StyleSheet.create({
-  fill: {
-    alignSelf: 'stretch',
-    width: '100%',
-  },
-  rootBase: {
-    width: '100%',
-    gap: theme.dialogGap * 2,
-    padding: theme.dialogPadding,
-  },
-  rootDefault: {
-    backgroundColor: theme.background,
-  },
-  rootBrand: {
-    backgroundColor: theme.primary,
-  },
-  content: {
-    width: '100%',
-    gap: theme.dialogGap * 2,
-  },
-  intro: {
-    width: '100%',
-    gap: theme.actionGap,
-  },
-  introCentered: {
-    alignItems: 'center',
-  },
-  introStart: {
-    alignItems: 'flex-start',
-  },
-  textCenter: {
-    textAlign: 'center',
-  },
-  textStart: {
-    textAlign: 'left',
-  },
-  title: {
-    fontSize: theme.pageTitleSize,
-    fontWeight: '600',
-    lineHeight: 38,
-  },
-  supporting: {
-    fontSize: theme.bodySize,
-    lineHeight: 24,
-  },
-  actions: {
-    width: '100%',
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: theme.actionGap,
-  },
-  actionsCentered: {
-    justifyContent: 'center',
-  },
-  actionsStart: {
-    justifyContent: 'flex-start',
-  },
-  stack: {
-    width: '100%',
-    gap: theme.dialogGap,
-  },
-  rows: {
-    width: '100%',
-    gap: theme.actionGap,
-  },
-  row: {
-    width: '100%',
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    gap: theme.actionGap,
-    borderWidth: DIVIDER_WIDTH,
-    borderRadius: theme.radiusMedium,
-    padding: theme.dialogGap,
-  },
-  rowFull: {
-    padding: theme.dialogGap,
-  },
-  rowCompact: {
-    paddingVertical: theme.actionGap,
-  },
-  rowCopy: {
-    flexGrow: 1,
-    flexShrink: 1,
-    gap: theme.captionGap,
-  },
-  role: {
-    fontSize: theme.titleSize,
-    fontWeight: '600',
-  },
-  metaRow: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    alignItems: 'center',
-    gap: theme.actionGap,
-  },
-  meta: {
-    fontSize: theme.labelSize,
-    lineHeight: 20,
-  },
-  chip: {
-    alignSelf: 'flex-start',
-    paddingHorizontal: theme.actionGap,
-    paddingVertical: theme.switchInset,
-    borderRadius: theme.controlHeightExtraSmall,
-  },
-  chipLabel: {
-    fontSize: theme.labelSize,
-    fontWeight: '500',
-  },
-  chipDefault: {
-    backgroundColor: theme.secondary,
-  },
-  chipBrand: {
-    backgroundColor: theme.primaryForeground,
-  },
-  chipLabelDefault: {
-    color: theme.secondaryForeground,
-  },
-  chipLabelBrand: {
-    color: theme.primary,
-  },
-  cards: {
-    width: '100%',
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: CARD_GAP,
-  },
-  card: {
-    flexGrow: 1,
-    flexShrink: 1,
-    minWidth: SPLIT_ASIDE_WIDTH,
-    gap: theme.captionGap,
-    padding: theme.dialogGap,
-    borderWidth: DIVIDER_WIDTH,
-    borderRadius: theme.radiusMedium,
-  },
-  cardDefault: {
-    backgroundColor: theme.card,
-    borderColor: theme.border,
-  },
-  cardBrand: {
-    backgroundColor: theme.transparent,
-    borderColor: theme.primaryForeground,
-  },
-  group: {
-    width: '100%',
-    gap: theme.actionGap,
-    padding: theme.dialogGap,
-    borderWidth: DIVIDER_WIDTH,
-    borderRadius: theme.radiusMedium,
-  },
-  groupCard: {
-    padding: theme.dialogGap,
-  },
-  groupFlat: {
-    paddingHorizontal: 0,
-    paddingVertical: theme.actionGap,
-    borderWidth: 0,
-    borderRadius: 0,
-  },
-  groupHeading: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: theme.actionGap,
-  },
-  groupTitle: {
-    flexGrow: 1,
-    flexShrink: 1,
-    fontSize: theme.titleSize,
-    fontWeight: '600',
-  },
-  countPlate: {
-    minWidth: theme.controlHeightSmall,
-    height: theme.controlHeightSmall,
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingHorizontal: theme.actionGap,
-    borderRadius: theme.controlHeightExtraSmall,
-  },
-  countLabel: {
-    fontSize: theme.labelSize,
-    fontWeight: '600',
-  },
-  countPlateDefault: {
-    backgroundColor: theme.secondary,
-  },
-  countPlateBrand: {
-    backgroundColor: theme.primaryForeground,
-  },
-  countLabelDefault: {
-    color: theme.secondaryForeground,
-  },
-  countLabelBrand: {
-    color: theme.primary,
-  },
-  feature: {
-    width: '100%',
-    minHeight: FEATURE_MIN_HEIGHT,
-    justifyContent: 'flex-end',
-    gap: theme.captionGap,
-    padding: theme.dialogPadding,
-    borderRadius: theme.radiusMedium,
-  },
-  featureDefault: {
-    backgroundColor: theme.secondary,
-  },
-  featureBrand: {
-    backgroundColor: theme.primaryForeground,
-  },
-  featureTextDefault: {
-    color: theme.secondaryForeground,
-  },
-  featureTextBrand: {
-    color: theme.primary,
-  },
-  featureLabel: {
-    fontSize: theme.labelSize,
-    fontWeight: '600',
-  },
-  featureTitle: {
-    fontSize: theme.pageTitleSize,
-    fontWeight: '600',
-  },
-  imageCard: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    alignItems: 'center',
-    gap: theme.actionGap,
-  },
-  imagePanel: {
-    width: IMAGE_PANEL_SIZE,
-    height: IMAGE_PANEL_SIZE,
-    alignItems: 'center',
-    justifyContent: 'center',
-    padding: theme.actionGap,
-    borderRadius: theme.radiusMedium,
-  },
-  split: {
-    width: '100%',
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: theme.dialogGap,
-  },
-  splitAside: {
-    flexGrow: 1,
-    flexShrink: 1,
-    minWidth: SPLIT_ASIDE_WIDTH,
-    gap: theme.dialogGap,
-  },
-  splitList: {
-    flexGrow: 1,
-    flexShrink: 1,
-    minWidth: SPLIT_LIST_WIDTH,
-    gap: theme.actionGap,
-  },
-  rule: {
-    width: DIVIDER_WIDTH,
-    alignSelf: 'stretch',
-  },
-  titleDefault: {
-    color: theme.foreground,
-  },
-  titleBrand: {
-    color: theme.primaryForeground,
-  },
-  supportingDefault: {
-    color: theme.mutedForeground,
-  },
-  supportingBrand: {
-    color: theme.primaryForeground,
-  },
-  roleDefault: {
-    color: theme.foreground,
-  },
-  roleBrand: {
-    color: theme.primaryForeground,
-  },
-  metaDefault: {
-    color: theme.mutedForeground,
-  },
-  metaBrand: {
-    color: theme.primaryForeground,
-  },
-  groupTitleDefault: {
-    color: theme.foreground,
-  },
-  groupTitleBrand: {
-    color: theme.primaryForeground,
-  },
-})
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    fill: {
+      alignSelf: 'stretch',
+      width: '100%',
+    },
+    rootBase: {
+      width: '100%',
+      gap: theme.dialogGap * 2,
+      padding: theme.dialogPadding,
+    },
+    rootDefault: {
+      backgroundColor: theme.background,
+    },
+    rootBrand: {
+      backgroundColor: theme.primary,
+    },
+    content: {
+      width: '100%',
+      gap: theme.dialogGap * 2,
+    },
+    intro: {
+      width: '100%',
+      gap: theme.actionGap,
+    },
+    introCentered: {
+      alignItems: 'center',
+    },
+    introStart: {
+      alignItems: 'flex-start',
+    },
+    textCenter: {
+      textAlign: 'center',
+    },
+    textStart: {
+      textAlign: 'left',
+    },
+    title: {
+      fontSize: theme.pageTitleSize,
+      fontWeight: '600',
+      lineHeight: 38,
+    },
+    supporting: {
+      fontSize: theme.bodySize,
+      lineHeight: 24,
+    },
+    actions: {
+      width: '100%',
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      gap: theme.actionGap,
+    },
+    actionsCentered: {
+      justifyContent: 'center',
+    },
+    actionsStart: {
+      justifyContent: 'flex-start',
+    },
+    stack: {
+      width: '100%',
+      gap: theme.dialogGap,
+    },
+    rows: {
+      width: '100%',
+      gap: theme.actionGap,
+    },
+    row: {
+      width: '100%',
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      gap: theme.actionGap,
+      borderWidth: DIVIDER_WIDTH,
+      borderRadius: theme.radiusMedium,
+      padding: theme.dialogGap,
+    },
+    rowFull: {
+      padding: theme.dialogGap,
+    },
+    rowCompact: {
+      paddingVertical: theme.actionGap,
+    },
+    rowCopy: {
+      flexGrow: 1,
+      flexShrink: 1,
+      gap: theme.captionGap,
+    },
+    role: {
+      fontSize: theme.titleSize,
+      fontWeight: '600',
+    },
+    metaRow: {
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      alignItems: 'center',
+      gap: theme.actionGap,
+    },
+    meta: {
+      fontSize: theme.labelSize,
+      lineHeight: 20,
+    },
+    chip: {
+      alignSelf: 'flex-start',
+      paddingHorizontal: theme.actionGap,
+      paddingVertical: theme.switchInset,
+      borderRadius: theme.controlHeightExtraSmall,
+    },
+    chipLabel: {
+      fontSize: theme.labelSize,
+      fontWeight: '500',
+    },
+    chipDefault: {
+      backgroundColor: theme.secondary,
+    },
+    chipBrand: {
+      backgroundColor: theme.primaryForeground,
+    },
+    chipLabelDefault: {
+      color: theme.secondaryForeground,
+    },
+    chipLabelBrand: {
+      color: theme.primary,
+    },
+    cards: {
+      width: '100%',
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      gap: CARD_GAP,
+    },
+    card: {
+      flexGrow: 1,
+      flexShrink: 1,
+      minWidth: SPLIT_ASIDE_WIDTH,
+      gap: theme.captionGap,
+      padding: theme.dialogGap,
+      borderWidth: DIVIDER_WIDTH,
+      borderRadius: theme.radiusMedium,
+    },
+    cardDefault: {
+      backgroundColor: theme.card,
+      borderColor: theme.border,
+    },
+    cardBrand: {
+      backgroundColor: theme.transparent,
+      borderColor: theme.primaryForeground,
+    },
+    group: {
+      width: '100%',
+      gap: theme.actionGap,
+      padding: theme.dialogGap,
+      borderWidth: DIVIDER_WIDTH,
+      borderRadius: theme.radiusMedium,
+    },
+    groupCard: {
+      padding: theme.dialogGap,
+    },
+    groupFlat: {
+      paddingHorizontal: 0,
+      paddingVertical: theme.actionGap,
+      borderWidth: 0,
+      borderRadius: 0,
+    },
+    groupHeading: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: theme.actionGap,
+    },
+    groupTitle: {
+      flexGrow: 1,
+      flexShrink: 1,
+      fontSize: theme.titleSize,
+      fontWeight: '600',
+    },
+    countPlate: {
+      minWidth: theme.controlHeightSmall,
+      height: theme.controlHeightSmall,
+      alignItems: 'center',
+      justifyContent: 'center',
+      paddingHorizontal: theme.actionGap,
+      borderRadius: theme.controlHeightExtraSmall,
+    },
+    countLabel: {
+      fontSize: theme.labelSize,
+      fontWeight: '600',
+    },
+    countPlateDefault: {
+      backgroundColor: theme.secondary,
+    },
+    countPlateBrand: {
+      backgroundColor: theme.primaryForeground,
+    },
+    countLabelDefault: {
+      color: theme.secondaryForeground,
+    },
+    countLabelBrand: {
+      color: theme.primary,
+    },
+    feature: {
+      width: '100%',
+      minHeight: FEATURE_MIN_HEIGHT,
+      justifyContent: 'flex-end',
+      gap: theme.captionGap,
+      padding: theme.dialogPadding,
+      borderRadius: theme.radiusMedium,
+    },
+    featureDefault: {
+      backgroundColor: theme.secondary,
+    },
+    featureBrand: {
+      backgroundColor: theme.primaryForeground,
+    },
+    featureTextDefault: {
+      color: theme.secondaryForeground,
+    },
+    featureTextBrand: {
+      color: theme.primary,
+    },
+    featureLabel: {
+      fontSize: theme.labelSize,
+      fontWeight: '600',
+    },
+    featureTitle: {
+      fontSize: theme.pageTitleSize,
+      fontWeight: '600',
+    },
+    imageCard: {
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      alignItems: 'center',
+      gap: theme.actionGap,
+    },
+    imagePanel: {
+      width: IMAGE_PANEL_SIZE,
+      height: IMAGE_PANEL_SIZE,
+      alignItems: 'center',
+      justifyContent: 'center',
+      padding: theme.actionGap,
+      borderRadius: theme.radiusMedium,
+    },
+    split: {
+      width: '100%',
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      gap: theme.dialogGap,
+    },
+    splitAside: {
+      flexGrow: 1,
+      flexShrink: 1,
+      minWidth: SPLIT_ASIDE_WIDTH,
+      gap: theme.dialogGap,
+    },
+    splitList: {
+      flexGrow: 1,
+      flexShrink: 1,
+      minWidth: SPLIT_LIST_WIDTH,
+      gap: theme.actionGap,
+    },
+    rule: {
+      width: DIVIDER_WIDTH,
+      alignSelf: 'stretch',
+    },
+    titleDefault: {
+      color: theme.foreground,
+    },
+    titleBrand: {
+      color: theme.primaryForeground,
+    },
+    supportingDefault: {
+      color: theme.mutedForeground,
+    },
+    supportingBrand: {
+      color: theme.primaryForeground,
+    },
+    roleDefault: {
+      color: theme.foreground,
+    },
+    roleBrand: {
+      color: theme.primaryForeground,
+    },
+    metaDefault: {
+      color: theme.mutedForeground,
+    },
+    metaBrand: {
+      color: theme.primaryForeground,
+    },
+    groupTitleDefault: {
+      color: theme.foreground,
+    },
+    groupTitleBrand: {
+      color: theme.primaryForeground,
+    },
+  })
 
-function showArrangement(scene: CareersScene): ReactElement {
+  return looks
+}
+
+type Looks = ReturnType<typeof describeLooks>
+
+function showArrangement(scene: CareersScene, looks: Looks): ReactElement {
   switch (scene.props.variant) {
     case 'simple01':
-      return showSimpleList(scene)
+      return showSimpleList(scene, looks)
 
     case 'simple02':
-      return showSimpleSplit(scene)
+      return showSimpleSplit(scene, looks)
 
     case 'simple03':
-      return showSimpleGroups(scene)
+      return showSimpleGroups(scene, looks)
 
     case 'simple04':
-      return showSimpleFeatured(scene)
+      return showSimpleFeatured(scene, looks)
 
     case 'card01':
-      return showCardGrid(scene)
+      return showCardGrid(scene, looks)
 
     case 'card02':
-      return showFeaturedCards(scene)
+      return showFeaturedCards(scene, looks)
 
     case 'card03':
-      return showGroupCards(scene)
+      return showGroupCards(scene, looks)
 
     case 'card04':
-      return showImageCardGrid(scene)
+      return showImageCardGrid(scene, looks)
 
     case 'simpleBrand01':
-      return showBrandStack(scene)
+      return showBrandStack(scene, looks)
 
     case 'simpleBrand02':
-      return showBrandSplit(scene)
+      return showBrandSplit(scene, looks)
 
     case 'simpleBrand03':
-      return showBrandGroups(scene)
+      return showBrandGroups(scene, looks)
 
     case 'simpleBrand04':
-      return showBrandFeature(scene)
+      return showBrandFeature(scene, looks)
   }
 }
 
@@ -945,7 +982,10 @@ function pickFirstOpening(openings: readonly CareersOpening[]): CareersOpening {
   return firstOpening
 }
 
-function pickPalette(variant: MarketingCareersVariant): CareersPalette {
+function pickPalette(
+  variant: MarketingCareersVariant,
+  looks: Looks,
+): CareersPalette {
   const isBrand = isBrandVariant(variant)
 
   if (isBrand) {
@@ -990,3 +1030,5 @@ function pickPalette(variant: MarketingCareersVariant): CareersPalette {
     title: looks.titleDefault,
   }
 }
+
+prepareLooks(describeLooks)

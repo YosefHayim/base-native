@@ -7,7 +7,8 @@ import {
 } from 'react-native'
 
 import { Entrance, type EntrancePreset } from './entrance'
-import { theme } from './theme'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks } from './theme-provider'
 
 export type TimelineStatus = 'done' | 'current' | 'upcoming'
 
@@ -69,103 +70,109 @@ function hasTimelineConnector(
   return true
 }
 
-const looks = StyleSheet.create({
-  frame: {
-    width: '100%',
-    maxWidth: theme.dialogMaxWidth,
-  },
-  moment: {
-    flexDirection: 'row',
-    alignItems: 'stretch',
-    gap: theme.actionGap,
-  },
-  rail: {
-    width: haloSide,
-    alignItems: 'center',
-    position: 'relative',
-  },
-  pointSlot: {
-    width: haloSide,
-    height: haloSide,
-    borderRadius: haloRadius,
-    borderWidth: pointBorderWidth,
-    borderColor: theme.transparent,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  pointSlotCurrent: {
-    borderColor: theme.foreground,
-  },
-  pointFilled: {
-    width: pointSide,
-    height: pointSide,
-    borderRadius: pointRadius,
-    backgroundColor: theme.foreground,
-  },
-  pointUpcoming: {
-    width: pointSide,
-    height: pointSide,
-    borderRadius: pointRadius,
-    borderWidth: pointBorderWidth,
-    backgroundColor: theme.transparent,
-    borderColor: theme.mutedForeground,
-  },
-  connector: {
-    position: 'absolute',
-    top: haloRadius,
-    bottom: 0,
-    left: connectorInset,
-    width: connectorThickness,
-  },
-  connectorFilled: {
-    backgroundColor: theme.foreground,
-  },
-  connectorQuiet: {
-    backgroundColor: theme.border,
-  },
-  words: {
-    flex: 1,
-    gap: theme.captionGap,
-    paddingBottom: theme.dialogGap,
-  },
-  wordsLast: {
-    flex: 1,
-    gap: theme.captionGap,
-  },
-  heading: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    gap: theme.actionGap,
-  },
-  title: {
-    flexShrink: 1,
-    fontSize: theme.labelSize,
-  },
-  titleDone: {
-    color: theme.foreground,
-    fontWeight: '500',
-  },
-  titleCurrent: {
-    color: theme.foreground,
-    fontWeight: '600',
-  },
-  titleUpcoming: {
-    color: theme.mutedForeground,
-    fontWeight: '500',
-  },
-  whenLabel: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-    fontVariant: ['tabular-nums'],
-  },
-  detail: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-  },
-})
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    frame: {
+      width: '100%',
+      maxWidth: theme.dialogMaxWidth,
+    },
+    moment: {
+      flexDirection: 'row',
+      alignItems: 'stretch',
+      gap: theme.actionGap,
+    },
+    rail: {
+      width: haloSide,
+      alignItems: 'center',
+      position: 'relative',
+    },
+    pointSlot: {
+      width: haloSide,
+      height: haloSide,
+      borderRadius: haloRadius,
+      borderWidth: pointBorderWidth,
+      borderColor: theme.transparent,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    pointSlotCurrent: {
+      borderColor: theme.primary,
+    },
+    pointFilled: {
+      width: pointSide,
+      height: pointSide,
+      borderRadius: pointRadius,
+      backgroundColor: theme.primary,
+    },
+    pointUpcoming: {
+      width: pointSide,
+      height: pointSide,
+      borderRadius: pointRadius,
+      borderWidth: pointBorderWidth,
+      backgroundColor: theme.transparent,
+      borderColor: theme.mutedForeground,
+    },
+    connector: {
+      position: 'absolute',
+      top: haloRadius,
+      bottom: 0,
+      left: connectorInset,
+      width: connectorThickness,
+    },
+    connectorFilled: {
+      backgroundColor: theme.primary,
+    },
+    connectorQuiet: {
+      backgroundColor: theme.border,
+    },
+    words: {
+      flex: 1,
+      gap: theme.captionGap,
+      paddingBottom: theme.dialogGap,
+    },
+    wordsLast: {
+      flex: 1,
+      gap: theme.captionGap,
+    },
+    heading: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      gap: theme.actionGap,
+    },
+    title: {
+      flexShrink: 1,
+      fontSize: theme.labelSize,
+    },
+    titleDone: {
+      color: theme.foreground,
+      fontWeight: '500',
+    },
+    titleCurrent: {
+      color: theme.foreground,
+      fontWeight: '600',
+    },
+    titleUpcoming: {
+      color: theme.mutedForeground,
+      fontWeight: '500',
+    },
+    whenLabel: {
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+      fontVariant: ['tabular-nums'],
+    },
+    detail: {
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+    },
+  })
 
-function pickPointLook(status: TimelineStatus) {
+  return looks
+}
+
+type Looks = ReturnType<typeof describeLooks>
+
+function pickPointLook(status: TimelineStatus, looks: Looks) {
   const isUpcoming = status == 'upcoming'
 
   if (isUpcoming) {
@@ -175,7 +182,7 @@ function pickPointLook(status: TimelineStatus) {
   return looks.pointFilled
 }
 
-function pickTitleLook(status: TimelineStatus) {
+function pickTitleLook(status: TimelineStatus, looks: Looks) {
   switch (status) {
     case 'done':
       return looks.titleDone
@@ -188,7 +195,7 @@ function pickTitleLook(status: TimelineStatus) {
   }
 }
 
-function pickWordsLook(isConnectorShown: boolean) {
+function pickWordsLook(isConnectorShown: boolean, looks: Looks) {
   if (isConnectorShown) {
     return looks.words
   }
@@ -197,7 +204,8 @@ function pickWordsLook(isConnectorShown: boolean) {
 }
 
 function TimelinePoint({ status }: TimelinePointProps) {
-  const pointLook = pickPointLook(status)
+  const looks = useLooks(describeLooks)
+  const pointLook = pickPointLook(status, looks)
   const isCurrent = status == 'current'
 
   if (isCurrent) {
@@ -219,6 +227,7 @@ function TimelineConnector({
   isConnectorShown,
   status,
 }: TimelineConnectorProps) {
+  const looks = useLooks(describeLooks)
   const isConnectorHidden = isConnectorShown == false
 
   if (isConnectorHidden) {
@@ -238,8 +247,9 @@ function TimelineMomentFace({
   isConnectorShown,
   moment,
 }: TimelineMomentFaceProps) {
-  const titleLook = pickTitleLook(moment.status)
-  const wordsLook = pickWordsLook(isConnectorShown)
+  const looks = useLooks(describeLooks)
+  const titleLook = pickTitleLook(moment.status, looks)
+  const wordsLook = pickWordsLook(isConnectorShown, looks)
 
   return (
     <View style={looks.moment}>
@@ -264,6 +274,7 @@ function TimelineMomentFace({
 }
 
 export function Timeline({ moments, style, entrance = 'rise' }: TimelineProps) {
+  const looks = useLooks(describeLooks)
   const momentCount = moments.length
 
   function showTimelineMoment(moment: TimelineMoment, momentIndex: number) {
@@ -284,3 +295,5 @@ export function Timeline({ moments, style, entrance = 'rise' }: TimelineProps) {
     </Entrance>
   )
 }
+
+prepareLooks(describeLooks)

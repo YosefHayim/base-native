@@ -2,7 +2,7 @@ import { View } from 'react-native'
 import Svg, { Circle, Line } from 'react-native-svg'
 
 import { Entrance, type EntrancePreset } from './entrance'
-import { theme } from './theme'
+import { useTheme } from './theme-provider'
 
 export type BackgroundPatternKind = 'grid' | 'dots' | 'circles'
 
@@ -18,32 +18,6 @@ interface BackgroundPatternProps {
   entrance?: EntrancePreset
 }
 
-function showHorizontalLine(line: { offset: number; width: number }) {
-  return (
-    <Line
-      key={`h-${line.offset}`}
-      stroke={theme.border}
-      x1={0}
-      x2={line.width}
-      y1={line.offset}
-      y2={line.offset}
-    />
-  )
-}
-
-function showVerticalLine(line: { height: number; offset: number }) {
-  return (
-    <Line
-      key={`v-${line.offset}`}
-      stroke={theme.border}
-      x1={line.offset}
-      x2={line.offset}
-      y1={0}
-      y2={line.height}
-    />
-  )
-}
-
 // Centres the marks, so both edges of the frame get the same margin.
 function listCentredOffsets(length: number, spacing: number): number[] {
   const count = Math.floor(length / spacing)
@@ -55,42 +29,43 @@ function listCentredOffsets(length: number, spacing: number): number[] {
 }
 
 function BackgroundGrid({ width, height }: PatternBox) {
-  function pickHorizontal(offset: number) {
-    return { offset, width }
-  }
-
-  function pickVertical(offset: number) {
-    return { height, offset }
-  }
-
+  const theme = useTheme()
   const horizontalOffsets = listCentredOffsets(height, GRID_SPACING)
   const verticalOffsets = listCentredOffsets(width, GRID_SPACING)
-  const horizontalLines = horizontalOffsets.map(pickHorizontal)
-  const verticalLines = verticalOffsets.map(pickVertical)
 
   return (
     <Svg height={height} width={width}>
-      {horizontalLines.map(showHorizontalLine)}
-      {verticalLines.map(showVerticalLine)}
+      {horizontalOffsets.map(function showHorizontalLine(offset) {
+        return (
+          <Line
+            key={`h-${offset}`}
+            stroke={theme.border}
+            x1={0}
+            x2={width}
+            y1={offset}
+            y2={offset}
+          />
+        )
+      })}
+      {verticalOffsets.map(function showVerticalLine(offset) {
+        return (
+          <Line
+            key={`v-${offset}`}
+            stroke={theme.border}
+            x1={offset}
+            x2={offset}
+            y1={0}
+            y2={height}
+          />
+        )
+      })}
     </Svg>
   )
 }
 
-function showDot(dot: { column: number; rowOffset: number }) {
-  const dotRadius = 3
-
-  return (
-    <Circle
-      key={`${dot.rowOffset}-${dot.column}`}
-      cx={dot.column}
-      cy={dot.rowOffset}
-      fill={theme.border}
-      r={dotRadius}
-    />
-  )
-}
-
 function BackgroundDots({ width, height }: PatternBox) {
+  const theme = useTheme()
+  const dotRadius = 3
   const dotColumns = listCentredOffsets(width, DOT_SPACING)
   const dotRows = listCentredOffsets(height, DOT_SPACING)
 
@@ -104,12 +79,23 @@ function BackgroundDots({ width, height }: PatternBox) {
 
   return (
     <Svg height={height} width={width}>
-      {dots.map(showDot)}
+      {dots.map(function showDot(dot) {
+        return (
+          <Circle
+            key={`${dot.rowOffset}-${dot.column}`}
+            cx={dot.column}
+            cy={dot.rowOffset}
+            fill={theme.border}
+            r={dotRadius}
+          />
+        )
+      })}
     </Svg>
   )
 }
 
 function BackgroundCircles({ width, height }: PatternBox) {
+  const theme = useTheme()
   const centerX = width / 2
   const centerY = height / 2
   // Rings run out to the corners, so the whole frame is covered.

@@ -124,6 +124,7 @@
     "./entrance": "./src/entrance.tsx",
     "./theme-toggle": "./src/theme-toggle.tsx",
     "./theme": "./src/theme.ts",
+    "./theme-provider": "./src/theme-provider.tsx",
     "./marks": "./src/marks.tsx",
     "./icon": "./src/icon.tsx",
     "./brand-icon": "./src/brand-icon.tsx",

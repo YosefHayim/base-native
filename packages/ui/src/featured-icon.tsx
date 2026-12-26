@@ -2,7 +2,8 @@ import type { ReactNode } from 'react'
 import { StyleSheet, View } from 'react-native'
 
 import { Entrance, type EntrancePreset } from './entrance'
-import { theme } from './theme'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks } from './theme-provider'
 
 export type FeaturedIconSize = 's' | 'm' | 'l' | 'xl'
 
@@ -21,8 +22,9 @@ export function FeaturedIcon({
   tone = 'light',
   entrance = 'rise',
 }: FeaturedIconProps) {
+  const looks = useLooks(describeLooks)
   const side = readFeaturedIconSide(size)
-  const chosenLook = pickFeaturedIconLook(tone)
+  const chosenLook = pickFeaturedIconLook(tone, looks)
   const plateStyle = [looks.plate, chosenLook, { width: side, height: side }]
 
   return (
@@ -32,24 +34,30 @@ export function FeaturedIcon({
   )
 }
 
-const looks = StyleSheet.create({
-  plate: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderRadius: theme.radiusMedium,
-  },
-  light: {
-    backgroundColor: theme.accent,
-  },
-  dark: {
-    backgroundColor: theme.foreground,
-  },
-  outline: {
-    backgroundColor: theme.background,
-    borderColor: theme.border,
-    borderWidth: 1,
-  },
-})
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    plate: {
+      alignItems: 'center',
+      justifyContent: 'center',
+      borderRadius: theme.radiusMedium,
+    },
+    light: {
+      backgroundColor: theme.accent,
+    },
+    dark: {
+      backgroundColor: theme.foreground,
+    },
+    outline: {
+      backgroundColor: theme.background,
+      borderColor: theme.border,
+      borderWidth: 1,
+    },
+  })
+
+  return looks
+}
+
+type Looks = ReturnType<typeof describeLooks>
 
 function readFeaturedIconSide(size: FeaturedIconSize): number {
   switch (size) {
@@ -67,7 +75,7 @@ function readFeaturedIconSide(size: FeaturedIconSize): number {
   }
 }
 
-function pickFeaturedIconLook(tone: FeaturedIconTone) {
+function pickFeaturedIconLook(tone: FeaturedIconTone, looks: Looks) {
   switch (tone) {
     case 'light':
       return looks.light
@@ -79,3 +87,5 @@ function pickFeaturedIconLook(tone: FeaturedIconTone) {
       return looks.outline
   }
 }
+
+prepareLooks(describeLooks)

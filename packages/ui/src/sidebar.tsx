@@ -21,7 +21,8 @@ import {
 
 import { Entrance, type EntrancePreset } from './entrance'
 import { MenuMark } from './marks'
-import { theme } from './theme'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks } from './theme-provider'
 import { useControlledOpen } from './use-controlled-open'
 
 type SidebarOpenness = 'expanded' | 'collapsed'
@@ -61,34 +62,27 @@ interface SidebarShared {
 }
 
 type SidebarWidthLook =
-  | (typeof looks)['widthExpanded']
-  | (typeof looks)['widthOffcanvas']
-  | (typeof looks)['widthIcon']
+  Looks['widthExpanded'] | Looks['widthOffcanvas'] | Looks['widthIcon']
 
-type SidebarVariantLook =
-  (typeof looks)['variantSidebar'] | (typeof looks)['variantFramed']
+type SidebarVariantLook = Looks['variantSidebar'] | Looks['variantFramed']
 
-type SidebarSideLook = (typeof looks)['sideLeft'] | (typeof looks)['sideRight']
+type SidebarSideLook = Looks['sideLeft'] | Looks['sideRight']
 
-type SidebarPhoneSideLook =
-  (typeof looks)['phoneSideLeft'] | (typeof looks)['phoneSideRight']
+type SidebarPhoneSideLook = Looks['phoneSideLeft'] | Looks['phoneSideRight']
 
 type MenuButtonVariantLook =
-  (typeof looks)['menuButtonDefault'] | (typeof looks)['menuButtonOutline']
+  Looks['menuButtonDefault'] | Looks['menuButtonOutline']
 
 type MenuButtonSizeLook =
-  | (typeof looks)['menuButtonSizeDefault']
-  | (typeof looks)['menuButtonSizeSmall']
-  | (typeof looks)['menuButtonSizeLarge']
+  | Looks['menuButtonSizeDefault']
+  | Looks['menuButtonSizeSmall']
+  | Looks['menuButtonSizeLarge']
 
-type SubButtonSizeLook =
-  (typeof looks)['subButtonMedium'] | (typeof looks)['subButtonSmall']
+type SubButtonSizeLook = Looks['subButtonMedium'] | Looks['subButtonSmall']
 
-type SubButtonLabelLook =
-  (typeof looks)['subLabelMedium'] | (typeof looks)['subLabelSmall']
+type SubButtonLabelLook = Looks['subLabelMedium'] | Looks['subLabelSmall']
 
-type MenuActionPlace =
-  (typeof looks)['menuActionInRow'] | (typeof looks)['menuActionEdge']
+type MenuActionPlace = Looks['menuActionInRow'] | Looks['menuActionEdge']
 
 interface SidebarPlainTextProps {
   children: ReactNode
@@ -308,6 +302,7 @@ export function SidebarProvider({
   onOpenChange,
   style,
 }: SidebarProviderProps) {
+  const looks = useLooks(describeLooks)
   const phoneBreakpoint = 768
   const viewport = useWindowDimensions()
   const isMobile = viewport.width < phoneBreakpoint
@@ -357,9 +352,10 @@ export function SidebarProvider({
 }
 
 function SidebarPhone({ children, side, variant, style }: SidebarPhoneProps) {
+  const looks = useLooks(describeLooks)
   const sidebar = useSidebar()
-  const sideLook = pickPhoneSideLook(side)
-  const variantLook = pickSidebarVariantLook(variant)
+  const sideLook = pickPhoneSideLook(side, looks)
+  const variantLook = pickSidebarVariantLook(variant, looks)
 
   function handleClosePress() {
     sidebar.setOpenMobile(false)
@@ -395,10 +391,11 @@ function SidebarColumn({
   variant,
   style,
 }: SidebarColumnProps) {
+  const looks = useLooks(describeLooks)
   const sidebar = useSidebar()
-  const widthLook = pickSidebarWidthLook(collapsible, sidebar.open)
-  const variantLook = pickSidebarVariantLook(variant)
-  const sideLook = pickSidebarSideLook(side)
+  const widthLook = pickSidebarWidthLook(collapsible, sidebar.open, looks)
+  const variantLook = pickSidebarVariantLook(variant, looks)
+  const sideLook = pickSidebarSideLook(side, looks)
 
   return (
     <View style={[looks.column, widthLook, variantLook, sideLook, style]}>
@@ -413,6 +410,8 @@ function SidebarRailButton({
   name,
   onRailPress,
 }: SidebarRailButtonProps) {
+  const looks = useLooks(describeLooks)
+
   function handleRailPress() {
     const isMissingPress = onRailPress == null
 
@@ -423,7 +422,7 @@ function SidebarRailButton({
     onRailPress(name)
   }
 
-  const markLook = pickRailMarkLook(isChosen)
+  const markLook = pickRailMarkLook(isChosen, looks)
 
   return (
     <Pressable
@@ -444,6 +443,8 @@ function SidebarIconRail({
   onRailPress,
   style,
 }: SidebarIconRailProps) {
+  const looks = useLooks(describeLooks)
+
   function showRailMark(railMark: SidebarRailMark) {
     const isChosen = railMark.name == chosenRailName
 
@@ -504,6 +505,7 @@ export function Sidebar({
   style,
   entrance = 'rise',
 }: SidebarProps): ReactElement {
+  const looks = useLooks(describeLooks)
   const columnChildren = children ?? null
   const shell = pickSidebarShell(layout)
 
@@ -559,6 +561,7 @@ export function Sidebar({
 }
 
 export function SidebarTrigger({ children, style }: SidebarTriggerProps) {
+  const looks = useLooks(describeLooks)
   const sidebar = useSidebar()
 
   function handleTriggerPress() {
@@ -579,6 +582,7 @@ export function SidebarTrigger({ children, style }: SidebarTriggerProps) {
 }
 
 export function SidebarRail({ style }: SidebarRailProps) {
+  const looks = useLooks(describeLooks)
   const sidebar = useSidebar()
 
   function handleRailPress() {
@@ -596,22 +600,32 @@ export function SidebarRail({ style }: SidebarRailProps) {
 }
 
 export function SidebarInset({ children, style }: SidebarInsetProps) {
+  const looks = useLooks(describeLooks)
+
   return <View style={[looks.inset, style]}>{children}</View>
 }
 
 export function SidebarInput({ style }: SidebarInputProps) {
+  const looks = useLooks(describeLooks)
+
   return <TextInput style={[looks.input, style]} />
 }
 
 export function SidebarHeader({ children, style }: SidebarHeaderProps) {
+  const looks = useLooks(describeLooks)
+
   return <View style={[looks.section, style]}>{children}</View>
 }
 
 export function SidebarFooter({ children, style }: SidebarFooterProps) {
+  const looks = useLooks(describeLooks)
+
   return <View style={[looks.section, style]}>{children}</View>
 }
 
 export function SidebarSeparator({ style }: SidebarSeparatorProps) {
+  const looks = useLooks(describeLooks)
+
   return (
     <View
       accessibilityRole="none"
@@ -622,14 +636,20 @@ export function SidebarSeparator({ style }: SidebarSeparatorProps) {
 }
 
 export function SidebarContent({ children, style }: SidebarContentProps) {
+  const looks = useLooks(describeLooks)
+
   return <View style={[looks.content, style]}>{children}</View>
 }
 
 export function SidebarGroup({ children, style }: SidebarGroupProps) {
+  const looks = useLooks(describeLooks)
+
   return <View style={[looks.group, style]}>{children}</View>
 }
 
 export function SidebarGroupLabel({ children, style }: SidebarGroupLabelProps) {
+  const looks = useLooks(describeLooks)
+
   return <Text style={[looks.groupLabel, style]}>{children}</Text>
 }
 
@@ -638,6 +658,8 @@ export function SidebarGroupAction({
   onPress,
   style,
 }: SidebarGroupActionProps) {
+  const looks = useLooks(describeLooks)
+
   function handleActionPress() {
     const isMissingPress = onPress == null
 
@@ -663,14 +685,20 @@ export function SidebarGroupContent({
   children,
   style,
 }: SidebarGroupContentProps) {
+  const looks = useLooks(describeLooks)
+
   return <View style={[looks.groupContent, style]}>{children}</View>
 }
 
 export function SidebarMenu({ children, style }: SidebarMenuProps) {
+  const looks = useLooks(describeLooks)
+
   return <View style={[looks.menu, style]}>{children}</View>
 }
 
 export function SidebarMenuItem({ children, style }: SidebarMenuItemProps) {
+  const looks = useLooks(describeLooks)
+
   return <View style={[looks.menuRow, style]}>{children}</View>
 }
 
@@ -682,6 +710,7 @@ function SidebarMenuButtonPress({
   onPress,
   style,
 }: SidebarMenuButtonPressProps) {
+  const looks = useLooks(describeLooks)
   const isLabelMissing = accessibilityLabel == null
 
   function pickPressLook({ pressed }: PressableStateCallbackType) {
@@ -727,9 +756,17 @@ export function SidebarMenuButton({
   onPress,
   style,
 }: SidebarMenuButtonProps) {
-  const variantLook = pickMenuButtonVariantLook(variant)
-  const sizeLook = pickMenuButtonSizeLook(size)
-  const buttonLook = pickMenuButtonLook(variantLook, sizeLook, isActive, style)
+  const looks = useLooks(describeLooks)
+  const variantLook = pickMenuButtonVariantLook(variant, looks)
+  const sizeLook = pickMenuButtonSizeLook(size, looks)
+  const activeLook = pickActiveLook(isActive, looks)
+  const buttonLook = [
+    looks.menuButton,
+    variantLook,
+    sizeLook,
+    activeLook,
+    style,
+  ]
   const accessibilityLabel = tooltip ?? null
 
   function handleButtonPress() {
@@ -761,7 +798,8 @@ export function SidebarMenuAction({
   onPress,
   style,
 }: SidebarMenuActionProps) {
-  const placeLook = pickMenuActionPlace(showOnHover)
+  const looks = useLooks(describeLooks)
+  const placeLook = pickMenuActionPlace(showOnHover, looks)
 
   function handleActionPress() {
     const isMissingPress = onPress == null
@@ -785,6 +823,8 @@ export function SidebarMenuAction({
 }
 
 export function SidebarMenuBadge({ children, style }: SidebarMenuBadgeProps) {
+  const looks = useLooks(describeLooks)
+
   return (
     <View style={[looks.badge, style]}>
       <SidebarPlainText style={looks.badgeLabel}>{children}</SidebarPlainText>
@@ -793,6 +833,7 @@ export function SidebarMenuBadge({ children, style }: SidebarMenuBadgeProps) {
 }
 
 function SidebarMenuSkeletonIcon({ showIcon }: SidebarMenuSkeletonIconProps) {
+  const looks = useLooks(describeLooks)
   const isIconHidden = showIcon == false
 
   if (isIconHidden) {
@@ -806,6 +847,8 @@ export function SidebarMenuSkeleton({
   showIcon = false,
   style,
 }: SidebarMenuSkeletonProps) {
+  const looks = useLooks(describeLooks)
+
   return (
     <View style={[looks.skeletonRow, style]}>
       <SidebarMenuSkeletonIcon showIcon={showIcon} />
@@ -815,6 +858,8 @@ export function SidebarMenuSkeleton({
 }
 
 export function SidebarMenuSub({ children, style }: SidebarMenuSubProps) {
+  const looks = useLooks(describeLooks)
+
   return <View style={[looks.menuSub, style]}>{children}</View>
 }
 
@@ -822,6 +867,8 @@ export function SidebarMenuSubItem({
   children,
   style,
 }: SidebarMenuSubItemProps) {
+  const looks = useLooks(describeLooks)
+
   return <View style={[looks.menuRow, style]}>{children}</View>
 }
 
@@ -832,9 +879,11 @@ export function SidebarMenuSubButton({
   onPress,
   style,
 }: SidebarMenuSubButtonProps) {
-  const sizeLook = pickSubButtonSizeLook(size)
-  const labelLook = pickSubButtonLabelLook(size)
-  const buttonLook = pickSubButtonLook(sizeLook, isActive, style)
+  const looks = useLooks(describeLooks)
+  const sizeLook = pickSubButtonSizeLook(size, looks)
+  const labelLook = pickSubButtonLabelLook(size, looks)
+  const activeLook = pickActiveLook(isActive, looks)
+  const buttonLook = [looks.menuButton, sizeLook, activeLook, style]
 
   function handleSubButtonPress() {
     const isMissingPress = onPress == null
@@ -869,287 +918,293 @@ const iconRailWidth = 64
 const sidebarRailWidth = 16
 const skeletonBarWidth = '70%'
 
-const looks = StyleSheet.create({
-  provider: {
-    flexDirection: 'row',
-    position: 'relative',
-    alignItems: 'stretch',
-    width: '100%',
-  },
-  column: {
-    flexGrow: 1,
-    flexDirection: 'column',
-    overflow: 'hidden',
-    backgroundColor: theme.sidebar,
-  },
-  widthExpanded: {
-    width: SIDEBAR_EXPANDED_WIDTH,
-  },
-  widthOffcanvas: {
-    width: collapsedOffcanvasWidth,
-  },
-  widthIcon: {
-    width: sidebarIconWidth,
-  },
-  variantSidebar: {
-    backgroundColor: theme.sidebar,
-  },
-  variantFramed: {
-    borderRadius: theme.radiusMedium,
-    borderWidth: BORDER_WIDTH,
-    borderColor: theme.border,
-  },
-  sideLeft: {
-    position: 'relative',
-  },
-  sideRight: {
-    position: 'absolute',
-    top: 0,
-    bottom: 0,
-    end: 0,
-    zIndex: SIDEBAR_LAYER,
-  },
-  phoneFrame: {
-    ...StyleSheet.absoluteFill,
-  },
-  scrim: {
-    ...StyleSheet.absoluteFill,
-    backgroundColor: theme.scrim,
-  },
-  phoneColumn: {
-    position: 'absolute',
-    top: 0,
-    bottom: 0,
-    width: SIDEBAR_EXPANDED_WIDTH,
-    flexDirection: 'column',
-    overflow: 'hidden',
-    zIndex: SIDEBAR_LAYER,
-    backgroundColor: theme.sidebar,
-  },
-  phoneSideLeft: {
-    start: 0,
-  },
-  phoneSideRight: {
-    end: 0,
-  },
-  pressed: {
-    opacity: 0.6,
-  },
-  trigger: {
-    alignSelf: 'flex-start',
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: theme.actionGap,
-    minWidth: theme.controlHeight,
-    minHeight: theme.controlHeight,
-  },
-  rail: {
-    position: 'absolute',
-    top: 0,
-    bottom: 0,
-    end: 0,
-    width: sidebarRailWidth,
-    zIndex: SIDEBAR_LAYER,
-    borderEndWidth: BORDER_WIDTH,
-    borderEndColor: theme.border,
-  },
-  inset: {
-    flex: 1,
-    flexDirection: 'column',
-    backgroundColor: theme.background,
-  },
-  input: {
-    height: theme.controlHeightSmall,
-    paddingHorizontal: theme.fieldPaddingHorizontal,
-    borderRadius: theme.radiusMedium,
-    borderWidth: BORDER_WIDTH,
-    borderColor: theme.input,
-    backgroundColor: theme.background,
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-  },
-  section: {
-    flexDirection: 'column',
-    gap: theme.actionGap,
-    padding: theme.actionGap,
-  },
-  content: {
-    flex: 1,
-    flexDirection: 'column',
-    gap: theme.actionGap,
-    padding: theme.actionGap,
-  },
-  group: {
-    flexDirection: 'column',
-    gap: theme.captionGap,
-    padding: theme.actionGap,
-  },
-  groupLabel: {
-    paddingHorizontal: theme.fieldPaddingHorizontal,
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-    fontWeight: '500',
-  },
-  groupAction: {
-    alignSelf: 'flex-start',
-    alignItems: 'center',
-    justifyContent: 'center',
-    minWidth: theme.controlHeightSmall,
-    minHeight: theme.controlHeightSmall,
-  },
-  groupContent: {
-    flexDirection: 'column',
-  },
-  menu: {
-    flexDirection: 'column',
-    gap: theme.captionGap,
-    width: '100%',
-  },
-  menuRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    width: '100%',
-  },
-  menuSub: {
-    flexDirection: 'column',
-    gap: theme.captionGap,
-    marginStart: theme.actionGap,
-    paddingStart: theme.actionGap,
-    borderStartWidth: BORDER_WIDTH,
-    borderStartColor: theme.border,
-  },
-  separator: {
-    height: BORDER_WIDTH,
-    width: '100%',
-    backgroundColor: theme.border,
-  },
-  menuButton: {
-    flexGrow: 1,
-    flexDirection: 'row',
-    alignItems: 'center',
-    borderRadius: theme.radiusMedium,
-    paddingHorizontal: theme.fieldPaddingHorizontal,
-    gap: theme.actionGap,
-  },
-  menuButtonDefault: {
-    backgroundColor: theme.transparent,
-  },
-  menuButtonOutline: {
-    backgroundColor: theme.background,
-    borderWidth: BORDER_WIDTH,
-    borderColor: theme.border,
-  },
-  menuButtonSizeDefault: {
-    minHeight: theme.controlHeightSmall,
-  },
-  menuButtonSizeSmall: {
-    minHeight: theme.controlHeightExtraSmall,
-  },
-  menuButtonSizeLarge: {
-    minHeight: theme.controlHeightLarge,
-  },
-  menuButtonActive: {
-    backgroundColor: theme.accent,
-  },
-  menuLabel: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-  },
-  menuActionInRow: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    minWidth: theme.controlHeightSmall,
-    minHeight: theme.controlHeightSmall,
-  },
-  menuActionEdge: {
-    position: 'absolute',
-    top: 0,
-    end: 0,
-    alignItems: 'center',
-    justifyContent: 'center',
-    minWidth: theme.controlHeightSmall,
-    minHeight: theme.controlHeightSmall,
-  },
-  badge: {
-    minWidth: theme.controlHeightExtraSmall,
-    minHeight: theme.controlHeightExtraSmall,
-    paddingHorizontal: theme.actionGap,
-    borderRadius: theme.radiusMedium,
-    borderWidth: BORDER_WIDTH,
-    borderColor: theme.border,
-    backgroundColor: theme.background,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  badgeLabel: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-  },
-  skeletonRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: theme.actionGap,
-    minHeight: theme.controlHeightSmall,
-    paddingHorizontal: theme.fieldPaddingHorizontal,
-  },
-  skeletonBar: {
-    height: theme.labelSize,
-    width: skeletonBarWidth,
-    borderRadius: theme.radiusMedium,
-    backgroundColor: theme.border,
-  },
-  skeletonSquare: {
-    width: theme.controlHeightExtraSmall,
-    height: theme.controlHeightExtraSmall,
-    borderRadius: theme.radiusMedium,
-    backgroundColor: theme.border,
-  },
-  subButtonMedium: {
-    minHeight: theme.controlHeightSmall,
-  },
-  subButtonSmall: {
-    minHeight: theme.controlHeightExtraSmall,
-  },
-  subLabelMedium: {
-    color: theme.foreground,
-    fontSize: theme.bodySize,
-  },
-  subLabelSmall: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-  },
-  dualTier: {
-    flexGrow: 1,
-    flexDirection: 'row',
-    alignItems: 'stretch',
-  },
-  iconRail: {
-    width: iconRailWidth,
-    alignSelf: 'stretch',
-    flexDirection: 'column',
-    alignItems: 'center',
-    gap: theme.actionGap,
-    paddingVertical: theme.actionGap,
-    backgroundColor: theme.secondary,
-  },
-  railMark: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    width: theme.controlHeight,
-    height: theme.controlHeight,
-    borderRadius: theme.radiusMedium,
-    backgroundColor: theme.transparent,
-  },
-  railMarkChosen: {
-    backgroundColor: theme.background,
-  },
-  railMarkLabel: {
-    color: theme.secondaryForeground,
-    fontSize: theme.labelSize,
-    fontWeight: '600',
-  },
-})
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    provider: {
+      flexDirection: 'row',
+      position: 'relative',
+      alignItems: 'stretch',
+      width: '100%',
+    },
+    column: {
+      flexGrow: 1,
+      flexDirection: 'column',
+      overflow: 'hidden',
+      backgroundColor: theme.sidebar,
+    },
+    widthExpanded: {
+      width: SIDEBAR_EXPANDED_WIDTH,
+    },
+    widthOffcanvas: {
+      width: collapsedOffcanvasWidth,
+    },
+    widthIcon: {
+      width: sidebarIconWidth,
+    },
+    variantSidebar: {
+      backgroundColor: theme.sidebar,
+    },
+    variantFramed: {
+      borderRadius: theme.radiusMedium,
+      borderWidth: BORDER_WIDTH,
+      borderColor: theme.border,
+    },
+    sideLeft: {
+      position: 'relative',
+    },
+    sideRight: {
+      position: 'absolute',
+      top: 0,
+      bottom: 0,
+      end: 0,
+      zIndex: SIDEBAR_LAYER,
+    },
+    phoneFrame: {
+      ...StyleSheet.absoluteFill,
+    },
+    scrim: {
+      ...StyleSheet.absoluteFill,
+      backgroundColor: theme.scrim,
+    },
+    phoneColumn: {
+      position: 'absolute',
+      top: 0,
+      bottom: 0,
+      width: SIDEBAR_EXPANDED_WIDTH,
+      flexDirection: 'column',
+      overflow: 'hidden',
+      zIndex: SIDEBAR_LAYER,
+      backgroundColor: theme.sidebar,
+    },
+    phoneSideLeft: {
+      start: 0,
+    },
+    phoneSideRight: {
+      end: 0,
+    },
+    pressed: {
+      opacity: 0.6,
+    },
+    trigger: {
+      alignSelf: 'flex-start',
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'center',
+      gap: theme.actionGap,
+      minWidth: theme.controlHeight,
+      minHeight: theme.controlHeight,
+    },
+    rail: {
+      position: 'absolute',
+      top: 0,
+      bottom: 0,
+      end: 0,
+      width: sidebarRailWidth,
+      zIndex: SIDEBAR_LAYER,
+      borderEndWidth: BORDER_WIDTH,
+      borderEndColor: theme.border,
+    },
+    inset: {
+      flex: 1,
+      flexDirection: 'column',
+      backgroundColor: theme.background,
+    },
+    input: {
+      height: theme.controlHeightSmall,
+      paddingHorizontal: theme.fieldPaddingHorizontal,
+      borderRadius: theme.radiusMedium,
+      borderWidth: BORDER_WIDTH,
+      borderColor: theme.input,
+      backgroundColor: theme.background,
+      color: theme.foreground,
+      fontSize: theme.labelSize,
+    },
+    section: {
+      flexDirection: 'column',
+      gap: theme.actionGap,
+      padding: theme.actionGap,
+    },
+    content: {
+      flex: 1,
+      flexDirection: 'column',
+      gap: theme.actionGap,
+      padding: theme.actionGap,
+    },
+    group: {
+      flexDirection: 'column',
+      gap: theme.captionGap,
+      padding: theme.actionGap,
+    },
+    groupLabel: {
+      paddingHorizontal: theme.fieldPaddingHorizontal,
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+      fontWeight: '500',
+    },
+    groupAction: {
+      alignSelf: 'flex-start',
+      alignItems: 'center',
+      justifyContent: 'center',
+      minWidth: theme.controlHeightSmall,
+      minHeight: theme.controlHeightSmall,
+    },
+    groupContent: {
+      flexDirection: 'column',
+    },
+    menu: {
+      flexDirection: 'column',
+      gap: theme.captionGap,
+      width: '100%',
+    },
+    menuRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      width: '100%',
+    },
+    menuSub: {
+      flexDirection: 'column',
+      gap: theme.captionGap,
+      marginStart: theme.actionGap,
+      paddingStart: theme.actionGap,
+      borderStartWidth: BORDER_WIDTH,
+      borderStartColor: theme.border,
+    },
+    separator: {
+      height: BORDER_WIDTH,
+      width: '100%',
+      backgroundColor: theme.border,
+    },
+    menuButton: {
+      flexGrow: 1,
+      flexDirection: 'row',
+      alignItems: 'center',
+      borderRadius: theme.radiusMedium,
+      paddingHorizontal: theme.fieldPaddingHorizontal,
+      gap: theme.actionGap,
+    },
+    menuButtonDefault: {
+      backgroundColor: theme.transparent,
+    },
+    menuButtonOutline: {
+      backgroundColor: theme.background,
+      borderWidth: BORDER_WIDTH,
+      borderColor: theme.border,
+    },
+    menuButtonSizeDefault: {
+      minHeight: theme.controlHeightSmall,
+    },
+    menuButtonSizeSmall: {
+      minHeight: theme.controlHeightExtraSmall,
+    },
+    menuButtonSizeLarge: {
+      minHeight: theme.controlHeightLarge,
+    },
+    menuButtonActive: {
+      backgroundColor: theme.accent,
+    },
+    menuLabel: {
+      color: theme.foreground,
+      fontSize: theme.labelSize,
+    },
+    menuActionInRow: {
+      alignItems: 'center',
+      justifyContent: 'center',
+      minWidth: theme.controlHeightSmall,
+      minHeight: theme.controlHeightSmall,
+    },
+    menuActionEdge: {
+      position: 'absolute',
+      top: 0,
+      end: 0,
+      alignItems: 'center',
+      justifyContent: 'center',
+      minWidth: theme.controlHeightSmall,
+      minHeight: theme.controlHeightSmall,
+    },
+    badge: {
+      minWidth: theme.controlHeightExtraSmall,
+      minHeight: theme.controlHeightExtraSmall,
+      paddingHorizontal: theme.actionGap,
+      borderRadius: theme.radiusMedium,
+      borderWidth: BORDER_WIDTH,
+      borderColor: theme.border,
+      backgroundColor: theme.background,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    badgeLabel: {
+      color: theme.foreground,
+      fontSize: theme.labelSize,
+    },
+    skeletonRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: theme.actionGap,
+      minHeight: theme.controlHeightSmall,
+      paddingHorizontal: theme.fieldPaddingHorizontal,
+    },
+    skeletonBar: {
+      height: theme.labelSize,
+      width: skeletonBarWidth,
+      borderRadius: theme.radiusMedium,
+      backgroundColor: theme.border,
+    },
+    skeletonSquare: {
+      width: theme.controlHeightExtraSmall,
+      height: theme.controlHeightExtraSmall,
+      borderRadius: theme.radiusMedium,
+      backgroundColor: theme.border,
+    },
+    subButtonMedium: {
+      minHeight: theme.controlHeightSmall,
+    },
+    subButtonSmall: {
+      minHeight: theme.controlHeightExtraSmall,
+    },
+    subLabelMedium: {
+      color: theme.foreground,
+      fontSize: theme.bodySize,
+    },
+    subLabelSmall: {
+      color: theme.foreground,
+      fontSize: theme.labelSize,
+    },
+    dualTier: {
+      flexGrow: 1,
+      flexDirection: 'row',
+      alignItems: 'stretch',
+    },
+    iconRail: {
+      width: iconRailWidth,
+      alignSelf: 'stretch',
+      flexDirection: 'column',
+      alignItems: 'center',
+      gap: theme.actionGap,
+      paddingVertical: theme.actionGap,
+      backgroundColor: theme.secondary,
+    },
+    railMark: {
+      alignItems: 'center',
+      justifyContent: 'center',
+      width: theme.controlHeight,
+      height: theme.controlHeight,
+      borderRadius: theme.radiusMedium,
+      backgroundColor: theme.transparent,
+    },
+    railMarkChosen: {
+      backgroundColor: theme.background,
+    },
+    railMarkLabel: {
+      color: theme.secondaryForeground,
+      fontSize: theme.labelSize,
+      fontWeight: '600',
+    },
+  })
+
+  return looks
+}
+
+type Looks = ReturnType<typeof describeLooks>
 
 function pickSidebarOpenness(isOpen: boolean): SidebarOpenness {
   const isExpanded = isOpen
@@ -1164,6 +1219,7 @@ function pickSidebarOpenness(isOpen: boolean): SidebarOpenness {
 function pickWidthWhenOpen(
   isOpen: boolean,
   collapsedLook: SidebarWidthLook,
+  looks: Looks,
 ): SidebarWidthLook {
   const isExpanded = isOpen
 
@@ -1177,20 +1233,24 @@ function pickWidthWhenOpen(
 function pickSidebarWidthLook(
   collapsible: SidebarCollapsible,
   isOpen: boolean,
+  looks: Looks,
 ): SidebarWidthLook {
   switch (collapsible) {
     case 'none':
       return looks.widthExpanded
 
     case 'offcanvas':
-      return pickWidthWhenOpen(isOpen, looks.widthOffcanvas)
+      return pickWidthWhenOpen(isOpen, looks.widthOffcanvas, looks)
 
     case 'icon':
-      return pickWidthWhenOpen(isOpen, looks.widthIcon)
+      return pickWidthWhenOpen(isOpen, looks.widthIcon, looks)
   }
 }
 
-function pickSidebarVariantLook(variant: SidebarVariant): SidebarVariantLook {
+function pickSidebarVariantLook(
+  variant: SidebarVariant,
+  looks: Looks,
+): SidebarVariantLook {
   switch (variant) {
     case 'sidebar':
       return looks.variantSidebar
@@ -1222,7 +1282,10 @@ function pickSidebarShell(layout: SidebarLayout): SidebarShell {
   }
 }
 
-function pickRailMarkLook(isChosen: boolean): StyleProp<ViewStyle> {
+function pickRailMarkLook(
+  isChosen: boolean,
+  looks: Looks,
+): StyleProp<ViewStyle> {
   const isCurrent = isChosen
 
   if (isCurrent) {
@@ -1232,7 +1295,7 @@ function pickRailMarkLook(isChosen: boolean): StyleProp<ViewStyle> {
   return looks.railMark
 }
 
-function pickSidebarSideLook(side: SidebarSide): SidebarSideLook {
+function pickSidebarSideLook(side: SidebarSide, looks: Looks): SidebarSideLook {
   switch (side) {
     case 'left':
       return looks.sideLeft
@@ -1242,7 +1305,10 @@ function pickSidebarSideLook(side: SidebarSide): SidebarSideLook {
   }
 }
 
-function pickPhoneSideLook(side: SidebarSide): SidebarPhoneSideLook {
+function pickPhoneSideLook(
+  side: SidebarSide,
+  looks: Looks,
+): SidebarPhoneSideLook {
   switch (side) {
     case 'left':
       return looks.phoneSideLeft
@@ -1254,6 +1320,7 @@ function pickPhoneSideLook(side: SidebarSide): SidebarPhoneSideLook {
 
 function pickMenuButtonVariantLook(
   variant: SidebarMenuButtonVariant,
+  looks: Looks,
 ): MenuButtonVariantLook {
   switch (variant) {
     case 'default':
@@ -1266,6 +1333,7 @@ function pickMenuButtonVariantLook(
 
 function pickMenuButtonSizeLook(
   size: SidebarMenuButtonSize,
+  looks: Looks,
 ): MenuButtonSizeLook {
   switch (size) {
     case 'default':
@@ -1279,29 +1347,17 @@ function pickMenuButtonSizeLook(
   }
 }
 
-function pickMenuButtonLook(
-  variantLook: MenuButtonVariantLook,
-  sizeLook: MenuButtonSizeLook,
-  isActive: boolean,
-  style: StyleProp<ViewStyle>,
-): StyleProp<ViewStyle> {
-  const isChosen = isActive
-
-  if (isChosen) {
-    return [
-      looks.menuButton,
-      variantLook,
-      sizeLook,
-      looks.menuButtonActive,
-      style,
-    ]
+function pickActiveLook(isActive: boolean, looks: Looks) {
+  if (isActive) {
+    return looks.menuButtonActive
   }
 
-  return [looks.menuButton, variantLook, sizeLook, style]
+  return null
 }
 
 function pickSubButtonSizeLook(
   size: SidebarMenuSubButtonSize,
+  looks: Looks,
 ): SubButtonSizeLook {
   switch (size) {
     case 'md':
@@ -1314,6 +1370,7 @@ function pickSubButtonSizeLook(
 
 function pickSubButtonLabelLook(
   size: SidebarMenuSubButtonSize,
+  looks: Looks,
 ): SubButtonLabelLook {
   switch (size) {
     case 'md':
@@ -1324,21 +1381,10 @@ function pickSubButtonLabelLook(
   }
 }
 
-function pickSubButtonLook(
-  sizeLook: SubButtonSizeLook,
-  isActive: boolean,
-  style: StyleProp<ViewStyle>,
-): StyleProp<ViewStyle> {
-  const isChosen = isActive
-
-  if (isChosen) {
-    return [looks.menuButton, sizeLook, looks.menuButtonActive, style]
-  }
-
-  return [looks.menuButton, sizeLook, style]
-}
-
-function pickMenuActionPlace(showOnHover: boolean): MenuActionPlace {
+function pickMenuActionPlace(
+  showOnHover: boolean,
+  looks: Looks,
+): MenuActionPlace {
   const staysInRow = showOnHover
 
   if (staysInRow) {
@@ -1364,3 +1410,5 @@ const TOGGLE_SIDEBAR_LABEL = 'Toggle sidebar'
 // A missing parent is a bug, so the parts throw instead of guessing a flag.
 const sharedSidebar = createContext<SidebarShared | null>(null)
 const noRailMarks: readonly SidebarRailMark[] = []
+
+prepareLooks(describeLooks)

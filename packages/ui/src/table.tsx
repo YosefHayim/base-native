@@ -18,7 +18,8 @@ import {
 } from 'react-native'
 
 import { Entrance, type EntrancePreset } from './entrance'
-import { theme } from './theme'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks } from './theme-provider'
 
 type TableSize = 'default' | 'small'
 
@@ -119,6 +120,7 @@ export function Table({
   look = 'plain',
   entrance = 'rise',
 }: TableProps) {
+  const looks = useLooks(describeLooks)
   const share = { look, size }
   const scrollLook = [looks.scroll, style]
 
@@ -160,6 +162,7 @@ export function TableBody({ children, style }: TableBodyProps) {
 }
 
 export function TableFooter({ children, style }: TableFooterProps) {
+  const looks = useLooks(describeLooks)
   const share = useContext(sharedTable)
   const footerShare = { ...share, isFooter: true }
 
@@ -179,20 +182,27 @@ export function TableRow({
   place,
   isLast = false,
 }: TableRowProps) {
+  const looks = useLooks(describeLooks)
   const share = useContext(sharedTable)
-  const rowLooks = pickRowLooks({
-    look: share.look,
-    isFooter: share.isFooter == true,
-    isSelected: selected,
-    place,
-    isLast,
-  })
+  const rowLooks = pickRowLooks(
+    {
+      look: share.look,
+      isFooter: share.isFooter == true,
+      isSelected: selected,
+      place,
+      isLast,
+    },
+    looks,
+  )
 
   return <View style={[rowLooks, style]}>{children}</View>
 }
 
-export function pickRowLooks(row: RowState): StyleProp<ViewStyle> {
-  let chrome = pickLineChrome(row.look, row.isLast)
+export function pickRowLooks(
+  row: RowState,
+  looks: Looks,
+): StyleProp<ViewStyle> {
+  let chrome = pickLineChrome(row.look, row.isLast, looks)
 
   // The footer already draws the one line above its rows.
   if (row.isFooter) {
@@ -211,29 +221,33 @@ export function pickRowLooks(row: RowState): StyleProp<ViewStyle> {
 }
 
 export function TableHead({ children, style }: TableHeadProps) {
+  const looks = useLooks(describeLooks)
   const share = useContext(sharedTable)
-  const headLook = pickHeadLook(share.size)
+  const headLook = pickHeadLook(share.size, looks)
 
   return (
-    <View style={[headLook, pickColumnShare(style), style]}>
+    <View style={[headLook, pickColumnShare(style, looks), style]}>
       <CellLabel labelLook={looks.headLabel}>{children}</CellLabel>
     </View>
   )
 }
 
 export function TableCell({ children, style }: TableCellProps) {
+  const looks = useLooks(describeLooks)
   const share = useContext(sharedTable)
-  const cellLook = pickCellLook(share.size)
+  const cellLook = pickCellLook(share.size, looks)
   const labelLook = [looks.cellLabel, share.isFooter && looks.footerLabel]
 
   return (
-    <View style={[cellLook, pickColumnShare(style), style]}>
+    <View style={[cellLook, pickColumnShare(style, looks), style]}>
       <CellLabel labelLook={labelLook}>{children}</CellLabel>
     </View>
   )
 }
 
 export function TableCaption({ children, style }: TableCaptionProps) {
+  const looks = useLooks(describeLooks)
+
   return <Text style={[looks.caption, style]}>{children}</Text>
 }
 
@@ -243,7 +257,7 @@ const narrowestColumn = 72
 
 // A column the caller gave a width keeps it. The others share the row evenly,
 // so headings and cells line up.
-function pickColumnShare(style: StyleProp<ViewStyle>) {
+function pickColumnShare(style: StyleProp<ViewStyle>, looks: Looks) {
   const callerLook = StyleSheet.flatten(style)
 
   if (callerLook?.width != null) {
@@ -253,84 +267,90 @@ function pickColumnShare(style: StyleProp<ViewStyle>) {
   return looks.sharedColumn
 }
 
-const looks = StyleSheet.create({
-  scroll: {
-    width: '100%',
-    alignSelf: 'stretch',
-  },
-  scrollContent: {
-    flexGrow: 1,
-  },
-  column: {
-    width: '100%',
-    flexDirection: 'column',
-  },
-  sharedColumn: {
-    flexBasis: 0,
-    flexGrow: 1,
-    flexShrink: 1,
-    minWidth: narrowestColumn,
-  },
-  footer: {
-    borderTopWidth: tableBorderWidth,
-    borderTopColor: theme.border,
-    // Sits on the last row's line, so the two never draw as a double line.
-    marginTop: -tableBorderWidth,
-  },
-  footerLabel: {
-    fontWeight: '600',
-  },
-  line: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    borderBottomWidth: tableBorderWidth,
-    borderBottomColor: theme.border,
-  },
-  lineOpen: {
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
-  lineSelected: {
-    backgroundColor: theme.secondary,
-  },
-  lineBand: {
-    backgroundColor: theme.secondary,
-  },
-  head: {
-    height: theme.controlHeightLarge,
-    paddingHorizontal: theme.actionGap,
-    justifyContent: 'center',
-  },
-  headSmall: {
-    height: theme.controlHeightSmall,
-    paddingHorizontal: theme.captionGap,
-    justifyContent: 'center',
-  },
-  headLabel: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-    fontWeight: '500',
-  },
-  cell: {
-    padding: theme.actionGap,
-  },
-  cellSmall: {
-    paddingHorizontal: theme.captionGap,
-    paddingVertical: smallCellPadding,
-  },
-  cellLabel: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-    fontVariant: ['tabular-nums'],
-  },
-  caption: {
-    marginTop: theme.dialogGap,
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-  },
-})
+export function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    scroll: {
+      width: '100%',
+      alignSelf: 'stretch',
+    },
+    scrollContent: {
+      flexGrow: 1,
+    },
+    column: {
+      width: '100%',
+      flexDirection: 'column',
+    },
+    sharedColumn: {
+      flexBasis: 0,
+      flexGrow: 1,
+      flexShrink: 1,
+      minWidth: narrowestColumn,
+    },
+    footer: {
+      borderTopWidth: tableBorderWidth,
+      borderTopColor: theme.border,
+      // Sits on the last row's line, so the two never draw as a double line.
+      marginTop: -tableBorderWidth,
+    },
+    footerLabel: {
+      fontWeight: '600',
+    },
+    line: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      borderBottomWidth: tableBorderWidth,
+      borderBottomColor: theme.border,
+    },
+    lineOpen: {
+      flexDirection: 'row',
+      alignItems: 'center',
+    },
+    lineSelected: {
+      backgroundColor: theme.secondary,
+    },
+    lineBand: {
+      backgroundColor: theme.secondary,
+    },
+    head: {
+      height: theme.controlHeightLarge,
+      paddingHorizontal: theme.actionGap,
+      justifyContent: 'center',
+    },
+    headSmall: {
+      height: theme.controlHeightSmall,
+      paddingHorizontal: theme.captionGap,
+      justifyContent: 'center',
+    },
+    headLabel: {
+      color: theme.foreground,
+      fontSize: theme.labelSize,
+      fontWeight: '500',
+    },
+    cell: {
+      padding: theme.actionGap,
+    },
+    cellSmall: {
+      paddingHorizontal: theme.captionGap,
+      paddingVertical: smallCellPadding,
+    },
+    cellLabel: {
+      color: theme.foreground,
+      fontSize: theme.labelSize,
+      fontVariant: ['tabular-nums'],
+    },
+    caption: {
+      marginTop: theme.dialogGap,
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+    },
+  })
 
-function pickHeadLook(size: TableSize): StyleProp<ViewStyle> {
+  return looks
+}
+
+type Looks = ReturnType<typeof describeLooks>
+
+function pickHeadLook(size: TableSize, looks: Looks): StyleProp<ViewStyle> {
   switch (size) {
     case 'default':
       return looks.head
@@ -340,7 +360,7 @@ function pickHeadLook(size: TableSize): StyleProp<ViewStyle> {
   }
 }
 
-function pickCellLook(size: TableSize): StyleProp<ViewStyle> {
+function pickCellLook(size: TableSize, looks: Looks): StyleProp<ViewStyle> {
   switch (size) {
     case 'default':
       return looks.cell
@@ -351,7 +371,10 @@ function pickCellLook(size: TableSize): StyleProp<ViewStyle> {
 }
 
 // Divided omits the trailing line so the rule sits only between rows.
-function pickDividedChrome(isLast: boolean): StyleProp<ViewStyle> {
+function pickDividedChrome(
+  isLast: boolean,
+  looks: Looks,
+): StyleProp<ViewStyle> {
   const isTrailingOpen = isLast
 
   if (isTrailingOpen) {
@@ -364,6 +387,7 @@ function pickDividedChrome(isLast: boolean): StyleProp<ViewStyle> {
 function pickLineChrome(
   look: TableLook,
   isLast: boolean,
+  looks: Looks,
 ): StyleProp<ViewStyle> {
   switch (look) {
     case 'plain':
@@ -373,7 +397,7 @@ function pickLineChrome(
       return looks.line
 
     case 'divided':
-      return pickDividedChrome(isLast)
+      return pickDividedChrome(isLast, looks)
   }
 }
 
@@ -456,3 +480,5 @@ const plainTable: TableShare = {
 }
 
 const sharedTable = createContext<TableShare>(plainTable)
+
+prepareLooks(describeLooks)

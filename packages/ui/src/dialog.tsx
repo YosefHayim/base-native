@@ -16,7 +16,8 @@ import {
 } from 'react-native'
 
 import { Entrance, type EntrancePreset } from './entrance'
-import { theme } from './theme'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks } from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'
 
 type DialogLayout = 'stacked' | 'horizontal'
@@ -59,6 +60,8 @@ interface DialogFaceProps {
 }
 
 function DialogWords(words: DialogWordsProps) {
+  const looks = useLooks(describeLooks)
+
   return (
     <>
       <View style={looks.heading}>
@@ -78,6 +81,7 @@ function DialogWords(words: DialogWordsProps) {
 }
 
 function DialogFace(face: DialogFaceProps): ReactElement {
+  const looks = useLooks(describeLooks)
   const words = (
     <DialogWords
       closeLabel={face.closeLabel}
@@ -105,6 +109,7 @@ function DialogFace(face: DialogFaceProps): ReactElement {
 }
 
 function CloseButton({ isShown, label, onPress }: CloseButtonProps) {
+  const looks = useLooks(describeLooks)
   const isCloseHidden = isShown == false
 
   if (isCloseHidden) {
@@ -133,6 +138,7 @@ export function Dialog({
   children,
   entrance = 'rise',
 }: DialogProps) {
+  const looks = useLooks(describeLooks)
   const isMotionReduced = useReducedMotion()
 
   function createFade() {
@@ -202,7 +208,7 @@ export function Dialog({
     inputRange: [0, 1],
     outputRange: [pickClosedScale(isMotionReduced), 1],
   })
-  const cardArrangement = pickCardArrangement(layout)
+  const cardArrangement = pickCardArrangement(layout, looks)
 
   return (
     <Entrance preset={entrance}>
@@ -243,84 +249,89 @@ export function Dialog({
 const horizontalPlateWidth = 160
 const sideFill = 1
 const tightEdge = 0
-const DIALOG_RADIUS = 16
 const MESSAGE_LINE_HEIGHT = 21
 
-const looks = StyleSheet.create({
-  fill: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    padding: theme.dialogGap,
-  },
-  scrim: {
-    ...StyleSheet.absoluteFill,
-    backgroundColor: theme.scrim,
-  },
-  scrimPress: {
-    flex: 1,
-  },
-  card: {
-    width: '100%',
-    maxWidth: theme.dialogMaxWidth,
-    gap: theme.dialogGap,
-    padding: theme.dialogPadding,
-    borderRadius: DIALOG_RADIUS,
-    borderWidth: 1,
-    borderColor: theme.border,
-    backgroundColor: theme.card,
-    boxShadow: theme.dialogShadow,
-  },
-  heading: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    gap: theme.actionGap,
-  },
-  title: {
-    flexShrink: 1,
-    color: theme.foreground,
-    fontSize: theme.titleSize,
-    fontWeight: '600',
-  },
-  closeButton: {
-    // The word, not its press padding, lines up with the card's right edge.
-    marginEnd: -theme.actionGap,
-    paddingHorizontal: theme.actionGap,
-    paddingVertical: theme.captionGap,
-  },
-  closeLabel: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-    fontWeight: '500',
-  },
-  message: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-    lineHeight: MESSAGE_LINE_HEIGHT,
-  },
-  actions: {
-    flexDirection: 'row',
-    justifyContent: 'flex-end',
-    gap: theme.actionGap,
-  },
-  cardHorizontal: {
-    flexDirection: 'row',
-    alignItems: 'stretch',
-    gap: tightEdge,
-    padding: tightEdge,
-    overflow: 'hidden',
-  },
-  plate: {
-    width: horizontalPlateWidth,
-    backgroundColor: theme.secondary,
-  },
-  side: {
-    flex: sideFill,
-    gap: theme.dialogGap,
-    padding: theme.dialogPadding,
-  },
-})
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    fill: {
+      flex: 1,
+      alignItems: 'center',
+      justifyContent: 'center',
+      padding: theme.dialogGap,
+    },
+    scrim: {
+      ...StyleSheet.absoluteFill,
+      backgroundColor: theme.scrim,
+    },
+    scrimPress: {
+      flex: 1,
+    },
+    card: {
+      width: '100%',
+      maxWidth: theme.dialogMaxWidth,
+      gap: theme.dialogGap,
+      padding: theme.dialogPadding,
+      borderRadius: theme.radiusExtraLarge,
+      borderWidth: 1,
+      borderColor: theme.border,
+      backgroundColor: theme.card,
+      boxShadow: theme.dialogShadow,
+    },
+    heading: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      gap: theme.actionGap,
+    },
+    title: {
+      flexShrink: 1,
+      color: theme.foreground,
+      fontSize: theme.titleSize,
+      fontWeight: '600',
+    },
+    closeButton: {
+      // The word, not its press padding, lines up with the card's right edge.
+      marginEnd: -theme.actionGap,
+      paddingHorizontal: theme.actionGap,
+      paddingVertical: theme.captionGap,
+    },
+    closeLabel: {
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+      fontWeight: '500',
+    },
+    message: {
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+      lineHeight: MESSAGE_LINE_HEIGHT,
+    },
+    actions: {
+      flexDirection: 'row',
+      justifyContent: 'flex-end',
+      gap: theme.actionGap,
+    },
+    cardHorizontal: {
+      flexDirection: 'row',
+      alignItems: 'stretch',
+      gap: tightEdge,
+      padding: tightEdge,
+      overflow: 'hidden',
+    },
+    plate: {
+      width: horizontalPlateWidth,
+      backgroundColor: theme.secondary,
+    },
+    side: {
+      flex: sideFill,
+      gap: theme.dialogGap,
+      padding: theme.dialogPadding,
+    },
+  })
+
+  return looks
+}
+
+type Looks = ReturnType<typeof describeLooks>
 
 function shouldMountNow(isOpen: boolean, isMounted: boolean) {
   const isClosed = isOpen == false
@@ -346,7 +357,10 @@ function pickClosedScale(isMotionReduced: boolean): number {
   return dialogClosedScale
 }
 
-function pickCardArrangement(layout: DialogLayout): ViewStyle | null {
+function pickCardArrangement(
+  layout: DialogLayout,
+  looks: Looks,
+): ViewStyle | null {
   switch (layout) {
     case 'horizontal':
       return looks.cardHorizontal
@@ -358,3 +372,5 @@ function pickCardArrangement(layout: DialogLayout): ViewStyle | null {
 
 const DIALOG_FADE_MILLISECONDS = 200
 const dialogClosedScale = 0.95
+
+prepareLooks(describeLooks)

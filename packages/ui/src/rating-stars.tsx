@@ -3,7 +3,7 @@ import { StyleSheet, View } from 'react-native'
 import Svg, { ClipPath, Defs, G, Path, Rect } from 'react-native-svg'
 
 import { Entrance, type EntrancePreset } from './entrance'
-import { theme } from './theme'
+import { useTheme } from './theme-provider'
 
 export type RatingSize = 's' | 'm' | 'l' | 'xl'
 
@@ -35,6 +35,7 @@ function StarGlyph({ color, side }: StarGlyphProps) {
 }
 
 function RatingStar({ color, fill, side, starIndex }: RatingStarProps) {
+  const theme = useTheme()
   const rawClipId = useId()
   const isEmpty = fill == 0
 
@@ -93,6 +94,7 @@ export function RatingStars({
   value,
   entrance = 'rise',
 }: RatingStarsProps) {
+  const theme = useTheme()
   const side = readRatingSide(size)
   const ink = color ?? theme.foreground
 

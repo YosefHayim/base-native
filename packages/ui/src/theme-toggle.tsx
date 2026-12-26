@@ -1,7 +1,7 @@
 import { Pressable, StyleSheet } from 'react-native'
 import Svg, { Circle, Path } from 'react-native-svg'
-
-import { theme } from './theme'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
 export type ThemeMode = 'light' | 'dark'
 
@@ -16,6 +16,8 @@ interface ThemeIconProps {
 }
 
 function SunIcon() {
+  const theme = useTheme()
+
   return (
     <Svg fill="none" height={16} viewBox="0 0 16 16" width={16}>
       <Circle
@@ -36,6 +38,8 @@ function SunIcon() {
 }
 
 function MoonIcon() {
+  const theme = useTheme()
+
   return (
     <Svg fill="none" height={16} viewBox="0 0 16 16" width={16}>
       <Path
@@ -63,6 +67,8 @@ export function ThemeToggle({
   onThemeModeChange,
   themeMode,
 }: ThemeToggleProps) {
+  const looks = useLooks(describeLooks)
+
   function handlePress() {
     const isLight = themeMode == 'light'
 
@@ -87,15 +93,21 @@ export function ThemeToggle({
   )
 }
 
-const looks = StyleSheet.create({
-  hit: {
-    width: theme.controlHeightSmall,
-    height: theme.controlHeightSmall,
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderRadius: theme.radiusMedium,
-    borderWidth: 1,
-    borderColor: theme.border,
-    backgroundColor: theme.background,
-  },
-})
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    hit: {
+      width: theme.controlHeightSmall,
+      height: theme.controlHeightSmall,
+      alignItems: 'center',
+      justifyContent: 'center',
+      borderRadius: theme.radiusMedium,
+      borderWidth: 1,
+      borderColor: theme.border,
+      backgroundColor: theme.background,
+    },
+  })
+
+  return looks
+}
+
+prepareLooks(describeLooks)

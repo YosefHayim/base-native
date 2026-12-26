@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'vitest'
 
 import {
+  describeLooks,
   groupLogosInRows,
   readSocialProofPalette,
 } from './marketing-social-proof-sections'
@@ -26,26 +27,26 @@ function readLogoId(logo: TestLogo): string {
 }
 
 function usesNeutralInkForTheDefaultAppearance() {
-  const palette = readSocialProofPalette('default')
+  const palette = readSocialProofPalette('default', describeLooks(theme))
 
   expect(palette.title.color).toBe(theme.foreground)
   expect(palette.section.backgroundColor).toBe(theme.background)
 }
 
 function usesBrandSurfaceForTheBrandAppearance() {
-  const palette = readSocialProofPalette('brand')
+  const palette = readSocialProofPalette('brand', describeLooks(theme))
 
-  expect(palette.section.backgroundColor).toBe('#312e81')
-  expect(palette.card.backgroundColor).toBe('#3730a3')
-  expect(palette.title.color).toBe('#eef2ff')
+  expect(palette.section.backgroundColor).toBe(theme.primary)
+  expect(palette.plate.backgroundColor).toBe(theme.primaryForeground)
+  expect(palette.title.color).toBe(theme.primaryForeground)
 }
 
 function keepsBrandTextOffTheNeutralPalette() {
-  const neutral = readSocialProofPalette('default')
-  const brand = readSocialProofPalette('brand')
+  const neutral = readSocialProofPalette('default', describeLooks(theme))
+  const brand = readSocialProofPalette('brand', describeLooks(theme))
 
   expect(brand.title.color).not.toBe(neutral.title.color)
-  expect(brand.rule.borderBottomColor).not.toBe(neutral.rule.borderBottomColor)
+  expect(brand.rule.backgroundColor).not.toBe(neutral.rule.backgroundColor)
 }
 
 function groupsSixLogosIntoRowsOfFour() {

@@ -28,7 +28,7 @@ import {
   planConfettiFlights,
   readConfettiMilliseconds,
 } from './confetti-flight'
-import { theme } from './theme'
+import { useTheme } from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'
 
 export type { ConfettiOrigin, ConfettiPattern } from './confetti-flight'
@@ -200,6 +200,7 @@ export function Confetti({
 }
 
 function ConfettiShower({ onFinish, shower }: ConfettiShowerProps) {
+  const theme = useTheme()
   const isMotionReduced = useReducedMotion()
   const [progress] = useState(function createProgress() {
     return new Animated.Value(0)

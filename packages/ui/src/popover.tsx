@@ -21,7 +21,8 @@ import {
 } from 'react-native'
 
 import { Entrance, type EntrancePreset } from './entrance'
-import { theme } from './theme'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks } from './theme-provider'
 import { useControlledOpen } from './use-controlled-open'
 import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
 
@@ -121,6 +122,7 @@ export function Popover({
   style,
   entrance = 'rise',
 }: PopoverProps) {
+  const looks = useLooks(describeLooks)
   const { isOpen, changeOpen } = useControlledOpen(
     open,
     defaultOpen,
@@ -165,6 +167,7 @@ export function Popover({
 }
 
 export function PopoverTrigger({ children, style }: PopoverTriggerProps) {
+  const looks = useLooks(describeLooks)
   const shared = usePopoverShared()
   const triggerHost = useRef<ViewInstance | null>(null)
 
@@ -249,6 +252,7 @@ function PopoverShell({
   onCardLayout,
   isCentered,
 }: PopoverShellProps) {
+  const looks = useLooks(describeLooks)
   const isMotionReduced = useReducedMotion()
   const [opacity] = useState(createHiddenOpacity)
   const [slide] = useState(createEntranceSlide)
@@ -260,7 +264,7 @@ function PopoverShell({
     [isMotionReduced, opacity, slide],
   )
 
-  const frameLook = pickFrameLook(isCentered)
+  const frameLook = pickFrameLook(isCentered, looks)
   const entranceLook = { opacity, transform: [{ translateY: slide }] }
 
   return (
@@ -288,6 +292,7 @@ export function PopoverContent({
   sideOffset = defaultSideOffset,
   style,
 }: PopoverContentProps) {
+  const looks = useLooks(describeLooks)
   const shared = usePopoverShared()
   const [cardHeight, setCardHeight] = useState<number | null>(null)
 
@@ -356,10 +361,14 @@ export function PopoverContent({
 }
 
 export function PopoverHeader({ children, style }: PopoverHeaderProps) {
+  const looks = useLooks(describeLooks)
+
   return <View style={[looks.header, style]}>{children}</View>
 }
 
 export function PopoverTitle({ children, style }: PopoverTitleProps) {
+  const looks = useLooks(describeLooks)
+
   return <Text style={[looks.title, style]}>{children}</Text>
 }
 
@@ -367,6 +376,8 @@ export function PopoverDescription({
   children,
   style,
 }: PopoverDescriptionProps) {
+  const looks = useLooks(describeLooks)
+
   return <Text style={[looks.description, style]}>{children}</Text>
 }
 
@@ -374,51 +385,55 @@ const POPOVER_CARD_WIDTH = 288
 
 const popoverBorderWidth = 1
 
-const PANEL_RADIUS = 14
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    root: {
+      alignItems: 'flex-start',
+      alignSelf: 'flex-start',
+    },
+    trigger: {
+      alignSelf: 'flex-start',
+    },
+    backdrop: {
+      ...StyleSheet.absoluteFill,
+      backgroundColor: theme.transparent,
+    },
+    fill: {
+      flex: 1,
+    },
+    centerFill: {
+      alignItems: 'center',
+      flex: 1,
+      justifyContent: 'center',
+    },
+    card: {
+      backgroundColor: theme.background,
+      borderColor: theme.border,
+      borderRadius: theme.radiusPanel,
+      borderWidth: popoverBorderWidth,
+      boxShadow: theme.panelShadow,
+      padding: theme.dialogGap,
+      width: POPOVER_CARD_WIDTH,
+    },
+    header: {
+      flexDirection: 'column',
+      gap: theme.captionGap,
+    },
+    title: {
+      color: theme.foreground,
+      fontSize: theme.labelSize,
+      fontWeight: '500',
+    },
+    description: {
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+    },
+  })
 
-const looks = StyleSheet.create({
-  root: {
-    alignItems: 'flex-start',
-    alignSelf: 'flex-start',
-  },
-  trigger: {
-    alignSelf: 'flex-start',
-  },
-  backdrop: {
-    ...StyleSheet.absoluteFill,
-    backgroundColor: theme.transparent,
-  },
-  fill: {
-    flex: 1,
-  },
-  centerFill: {
-    alignItems: 'center',
-    flex: 1,
-    justifyContent: 'center',
-  },
-  card: {
-    backgroundColor: theme.background,
-    borderColor: theme.border,
-    borderRadius: PANEL_RADIUS,
-    borderWidth: popoverBorderWidth,
-    boxShadow: theme.panelShadow,
-    padding: theme.dialogGap,
-    width: POPOVER_CARD_WIDTH,
-  },
-  header: {
-    flexDirection: 'column',
-    gap: theme.captionGap,
-  },
-  title: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-    fontWeight: '500',
-  },
-  description: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-  },
-})
+  return looks
+}
+
+type Looks = ReturnType<typeof describeLooks>
 
 function createHiddenOpacity() {
   return new Animated.Value(0)
@@ -574,7 +589,7 @@ function claimCardPress() {
   return true
 }
 
-function pickFrameLook(isCentered: boolean) {
+function pickFrameLook(isCentered: boolean, looks: Looks) {
   const isCardCentered = isCentered
 
   if (isCardCentered) {
@@ -601,3 +616,5 @@ const ENTRANCE_MILLISECONDS = 200
 const PopoverSlot = createContext<PopoverShared | null>(null)
 
 const defaultSideOffset = 4
+
+prepareLooks(describeLooks)

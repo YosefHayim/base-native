@@ -25,7 +25,8 @@ import {
 } from 'react-native'
 
 import { Entrance, type EntrancePreset } from './entrance'
-import { theme } from './theme'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks } from './theme-provider'
 import { useControlledOpen } from './use-controlled-open'
 import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
 
@@ -136,6 +137,7 @@ function readTooltipChild(children: ReactNode, labelLook: TextStyle) {
 }
 
 function TooltipCard({ children, anchor, style }: TooltipCardProps) {
+  const looks = useLooks(describeLooks)
   const isMotionReduced = useReducedMotion()
   const [cardSize, setCardSize] = useState<CardSize | null>(null)
   const [opacity] = useState(createHiddenOpacity)
@@ -157,7 +159,7 @@ function TooltipCard({ children, anchor, style }: TooltipCardProps) {
     [isMotionReduced, opacity, scale, shift],
   )
 
-  const place = readCardLooks(anchor, cardSize)
+  const place = readCardLooks(anchor, cardSize, looks)
   const entranceLook = readEntranceLook(anchor.side, opacity, scale, shift)
   const tipChild = readTooltipChild(children, looks.tip)
 
@@ -192,6 +194,7 @@ export function Tooltip({
   children,
   entrance = 'rise',
 }: TooltipProps) {
+  const looks = useLooks(describeLooks)
   const { isOpen, changeOpen } = useControlledOpen(
     open,
     defaultOpen,
@@ -261,6 +264,7 @@ export function Tooltip({
 }
 
 export function TooltipTrigger({ children, style }: TooltipTriggerProps) {
+  const looks = useLooks(describeLooks)
   const delayDuration = useContext(sharedTooltipDelay)
   const triggerRef = useRef<ViewInstance>(null)
   const openTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
@@ -275,7 +279,7 @@ export function TooltipTrigger({ children, style }: TooltipTriggerProps) {
   }, [])
 
   const tooltip = useTooltip()
-  const triggerLook = pickTriggerLook(style)
+  const triggerLook = pickTriggerLook(style, looks)
   const triggerChild = readTooltipChild(children, looks.triggerWords)
 
   useEffect(function rememberChangeOpen() {
@@ -444,47 +448,53 @@ const ARROW_SIDE = 8
 const arrowOutset = ARROW_SIDE / 2
 const arrowTurn = '45deg'
 
-const looks = StyleSheet.create({
-  alignStart: {
-    alignSelf: 'flex-start',
-  },
-  card: {
-    alignSelf: 'flex-start',
-    backgroundColor: theme.foreground,
-    borderRadius: theme.radiusMedium,
-    paddingHorizontal: theme.fieldPaddingHorizontal,
-    paddingVertical: theme.captionGap,
-  },
-  tip: {
-    color: theme.background,
-    fontSize: theme.labelSize,
-    fontWeight: '500',
-  },
-  triggerWords: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-    fontWeight: '500',
-  },
-  arrow: {
-    position: 'absolute',
-    width: ARROW_SIDE,
-    height: ARROW_SIDE,
-    backgroundColor: theme.foreground,
-    transform: [{ rotate: arrowTurn }],
-  },
-  arrowOnTop: {
-    top: -arrowOutset,
-  },
-  arrowOnRight: {
-    right: -arrowOutset,
-  },
-  arrowOnBottom: {
-    bottom: -arrowOutset,
-  },
-  arrowOnLeft: {
-    left: -arrowOutset,
-  },
-})
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    alignStart: {
+      alignSelf: 'flex-start',
+    },
+    card: {
+      alignSelf: 'flex-start',
+      backgroundColor: theme.foreground,
+      borderRadius: theme.radiusMedium,
+      paddingHorizontal: theme.fieldPaddingHorizontal,
+      paddingVertical: theme.captionGap,
+    },
+    tip: {
+      color: theme.background,
+      fontSize: theme.labelSize,
+      fontWeight: '500',
+    },
+    triggerWords: {
+      color: theme.foreground,
+      fontSize: theme.labelSize,
+      fontWeight: '500',
+    },
+    arrow: {
+      position: 'absolute',
+      width: ARROW_SIDE,
+      height: ARROW_SIDE,
+      backgroundColor: theme.foreground,
+      transform: [{ rotate: arrowTurn }],
+    },
+    arrowOnTop: {
+      top: -arrowOutset,
+    },
+    arrowOnRight: {
+      right: -arrowOutset,
+    },
+    arrowOnBottom: {
+      bottom: -arrowOutset,
+    },
+    arrowOnLeft: {
+      left: -arrowOutset,
+    },
+  })
+
+  return looks
+}
+
+type Looks = ReturnType<typeof describeLooks>
 
 function createHiddenOpacity() {
   return new Animated.Value(0)
@@ -718,7 +728,11 @@ export function pickTooltipOrigin(anchor: PlacedAnchor): TooltipOrigin {
 }
 
 // The arrow keeps pointing at the trigger after the card was pushed inwards.
-function placeArrow(anchor: PlacedAnchor, origin: TooltipOrigin): ViewStyle {
+function placeArrow(
+  anchor: PlacedAnchor,
+  origin: TooltipOrigin,
+  looks: Looks,
+): ViewStyle {
   const { triggerFrame } = anchor
   const alongLeft =
     triggerFrame.left + triggerFrame.width / 2 - origin.left - arrowOutset
@@ -740,7 +754,11 @@ function placeArrow(anchor: PlacedAnchor, origin: TooltipOrigin): ViewStyle {
   }
 }
 
-function readCardLooks(anchor: TooltipCardAnchor, cardSize: CardSize | null) {
+function readCardLooks(
+  anchor: TooltipCardAnchor,
+  cardSize: CardSize | null,
+  looks: Looks,
+) {
   const maxWidth = anchor.windowSize.width - SCREEN_ROOM * 2
   const isUnmeasured = cardSize == null
 
@@ -754,7 +772,7 @@ function readCardLooks(anchor: TooltipCardAnchor, cardSize: CardSize | null) {
   const placedAnchor = { ...anchor, cardSize }
   const origin = pickTooltipOrigin(placedAnchor)
   const card: ViewStyle = { position: 'absolute', maxWidth, ...origin }
-  const arrow = placeArrow(placedAnchor, origin)
+  const arrow = placeArrow(placedAnchor, origin, looks)
 
   return { card, arrow }
 }
@@ -809,7 +827,10 @@ function readCardAnchor(anchor: TooltipAnchor): TooltipCardAnchor | null {
   }
 }
 
-function pickTriggerLook(style: StyleProp<ViewStyle> | undefined) {
+function pickTriggerLook(
+  style: StyleProp<ViewStyle> | undefined,
+  looks: Looks,
+) {
   const isStyleMissing = style == null
 
   if (isStyleMissing) {
@@ -861,3 +882,5 @@ const SCREEN_ROOM = 8
 // A missing parent is a bug, so the parts throw instead of guessing a flag.
 const sharedTooltip = createContext<TooltipFlags | null>(null)
 const sharedTooltipDelay = createContext(0)
+
+prepareLooks(describeLooks)

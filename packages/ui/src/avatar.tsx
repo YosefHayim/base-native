@@ -17,7 +17,8 @@ import {
 } from 'react-native'
 
 import { Entrance, type EntrancePreset } from './entrance'
-import { theme } from './theme'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks } from './theme-provider'
 
 type AvatarSize = 'default' | 'sm' | 'lg'
 
@@ -76,16 +77,6 @@ interface LettersProps {
 
 const SharedAvatarSize = createContext<AvatarSize>('default')
 
-function shiftLaterAvatar(child: ReactNode, index: number) {
-  const isFirst = index == 0
-
-  if (isFirst) {
-    return child
-  }
-
-  return <View style={looks.overlap}>{child}</View>
-}
-
 function Letters({ children, look }: LettersProps) {
   const isStringChild = typeof children == 'string'
 
@@ -137,7 +128,8 @@ export function Avatar({
   size = 'default',
   entrance = 'rise',
 }: AvatarProps) {
-  const chosenSize = pickAvatarPlate(size)
+  const looks = useLooks(describeLooks)
+  const chosenSize = pickAvatarPlate(size, looks)
   const avatarLook = joinViewLook([looks.avatar, chosenSize], style)
 
   return (
@@ -153,6 +145,7 @@ export function Avatar({
 }
 
 export function AvatarImage({ src, alt, style }: AvatarImageProps) {
+  const looks = useLooks(describeLooks)
   const [hasFailed, setHasFailed] = useState(false)
   const [hasLoaded, setHasLoaded] = useState(false)
 
@@ -171,7 +164,7 @@ export function AvatarImage({ src, alt, style }: AvatarImageProps) {
   }
 
   const isStillLoading = hasLoaded == false
-  const pictureStyle = readPictureStyle(isStillLoading, style)
+  const pictureStyle = readPictureStyle(isStillLoading, style, looks)
 
   const isAltMissing = alt == null
 
@@ -198,9 +191,10 @@ export function AvatarImage({ src, alt, style }: AvatarImageProps) {
 }
 
 export function AvatarFallback({ children, style }: AvatarFallbackProps) {
+  const looks = useLooks(describeLooks)
   const size = useContext(SharedAvatarSize)
   const fallbackLook = joinViewLook(looks.fallback, style)
-  const lettersLook = pickLettersLook(size)
+  const lettersLook = pickLettersLook(size, looks)
 
   return (
     <View style={fallbackLook}>
@@ -209,7 +203,7 @@ export function AvatarFallback({ children, style }: AvatarFallbackProps) {
   )
 }
 
-function pickLettersLook(size: AvatarSize): StyleProp<TextStyle> {
+function pickLettersLook(size: AvatarSize, looks: Looks): StyleProp<TextStyle> {
   if (size == 'sm') {
     return [looks.letters, looks.smallLetters]
   }
@@ -218,6 +212,7 @@ function pickLettersLook(size: AvatarSize): StyleProp<TextStyle> {
 }
 
 export function AvatarBadge({ children, style }: AvatarBadgeProps) {
+  const looks = useLooks(describeLooks)
   const badgeLook = joinViewLook(looks.badge, style)
 
   const isChildMissing = children == null
@@ -236,13 +231,26 @@ export function AvatarBadge({ children, style }: AvatarBadgeProps) {
 }
 
 export function AvatarGroup({ children, style }: AvatarGroupProps) {
+  const looks = useLooks(describeLooks)
   const groupLook = joinViewLook(looks.group, style)
-  const groupedChildren = Children.map(children, shiftLaterAvatar)
+  const groupedChildren = Children.map(
+    children,
+    function shiftLaterAvatar(child, index) {
+      const isFirst = index == 0
+
+      if (isFirst) {
+        return child
+      }
+
+      return <View style={looks.overlap}>{child}</View>
+    },
+  )
 
   return <View style={groupLook}>{groupedChildren}</View>
 }
 
 export function AvatarGroupCount({ children, style }: AvatarGroupCountProps) {
+  const looks = useLooks(describeLooks)
   const countLook = joinViewLook([looks.count, looks.sizeDefault], style)
 
   return (
@@ -258,112 +266,119 @@ const imageLayer = 1
 const ringLayer = 2
 const badgeLayer = 3
 const hiddenOpacity = 0
-const defaultAvatarPixels = pickAvatarSize('default')
-const smallAvatarPixels = pickAvatarSize('sm')
-const largeAvatarPixels = pickAvatarSize('lg')
-const avatarRadius = largeAvatarPixels / CIRCLE_DIVISOR
 
-const looks = StyleSheet.create({
-  avatar: {
-    flexShrink: 0,
-    position: 'relative',
-  },
-  sizeDefault: {
-    width: defaultAvatarPixels,
-    height: defaultAvatarPixels,
-  },
-  sizeSmall: {
-    width: smallAvatarPixels,
-    height: smallAvatarPixels,
-  },
-  sizeLarge: {
-    width: largeAvatarPixels,
-    height: largeAvatarPixels,
-  },
-  image: {
-    ...StyleSheet.absoluteFill,
-    zIndex: imageLayer,
-    overflow: 'hidden',
-    borderRadius: avatarRadius,
-  },
-  imageHidden: {
-    opacity: hiddenOpacity,
-  },
-  fallback: {
-    ...StyleSheet.absoluteFill,
-    alignItems: 'center',
-    justifyContent: 'center',
-    overflow: 'hidden',
-    borderRadius: avatarRadius,
-    backgroundColor: theme.secondary,
-  },
-  ring: {
-    ...StyleSheet.absoluteFill,
-    zIndex: ringLayer,
-    pointerEvents: 'none',
-    borderRadius: avatarRadius,
-    borderColor: theme.background,
-    // switchInset is the only 2px token. It is the ring between overlapping avatars.
-    borderWidth: theme.switchInset,
-  },
-  letters: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-    fontWeight: '500',
-    textAlign: 'center',
-    textAlignVertical: 'center',
-    includeFontPadding: false,
-  },
-  smallLetters: {
-    fontSize: 10,
-  },
-  emptyBadge: {
-    width: theme.switchThumbSmall,
-    height: theme.switchThumbSmall,
-    borderRadius: theme.switchThumbSmall / CIRCLE_DIVISOR,
-  },
-  badge: {
-    position: 'absolute',
-    bottom: 0,
-    end: 0,
-    zIndex: badgeLayer,
-    alignItems: 'center',
-    justifyContent: 'center',
-    overflow: 'hidden',
-    width: theme.switchThumb,
-    height: theme.switchThumb,
-    borderRadius: theme.switchThumb / CIRCLE_DIVISOR,
-    backgroundColor: theme.primary,
-    borderColor: theme.background,
-    borderWidth: theme.switchInset,
-  },
-  badgeMark: {
-    color: theme.primaryForeground,
-    fontSize: theme.labelSize,
-    textAlign: 'center',
-    textAlignVertical: 'center',
-    includeFontPadding: false,
-  },
-  group: {
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
-  overlap: {
-    marginStart: -theme.captionGap,
-    flexShrink: 0,
-  },
-  count: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    overflow: 'hidden',
-    borderRadius: avatarRadius,
-    backgroundColor: theme.secondary,
-    borderColor: theme.background,
-    borderWidth: theme.switchInset,
-  },
-})
+function describeLooks(theme: Theme) {
+  const defaultAvatarPixels = pickAvatarSize('default', theme)
+  const smallAvatarPixels = pickAvatarSize('sm', theme)
+  const largeAvatarPixels = pickAvatarSize('lg', theme)
+  const avatarRadius = largeAvatarPixels / CIRCLE_DIVISOR
 
-export function pickAvatarSize(size: AvatarSize): number {
+  const looks = StyleSheet.create({
+    avatar: {
+      flexShrink: 0,
+      position: 'relative',
+    },
+    sizeDefault: {
+      width: defaultAvatarPixels,
+      height: defaultAvatarPixels,
+    },
+    sizeSmall: {
+      width: smallAvatarPixels,
+      height: smallAvatarPixels,
+    },
+    sizeLarge: {
+      width: largeAvatarPixels,
+      height: largeAvatarPixels,
+    },
+    image: {
+      ...StyleSheet.absoluteFill,
+      zIndex: imageLayer,
+      overflow: 'hidden',
+      borderRadius: avatarRadius,
+    },
+    imageHidden: {
+      opacity: hiddenOpacity,
+    },
+    fallback: {
+      ...StyleSheet.absoluteFill,
+      alignItems: 'center',
+      justifyContent: 'center',
+      overflow: 'hidden',
+      borderRadius: avatarRadius,
+      backgroundColor: theme.secondary,
+    },
+    ring: {
+      ...StyleSheet.absoluteFill,
+      zIndex: ringLayer,
+      pointerEvents: 'none',
+      borderRadius: avatarRadius,
+      borderColor: theme.background,
+      // switchInset is the only 2px token. It is the ring between overlapping avatars.
+      borderWidth: theme.switchInset,
+    },
+    letters: {
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+      fontWeight: '500',
+      textAlign: 'center',
+      textAlignVertical: 'center',
+      includeFontPadding: false,
+    },
+    smallLetters: {
+      fontSize: 10,
+    },
+    emptyBadge: {
+      width: theme.switchThumbSmall,
+      height: theme.switchThumbSmall,
+      borderRadius: theme.switchThumbSmall / CIRCLE_DIVISOR,
+    },
+    badge: {
+      position: 'absolute',
+      bottom: 0,
+      end: 0,
+      zIndex: badgeLayer,
+      alignItems: 'center',
+      justifyContent: 'center',
+      overflow: 'hidden',
+      width: theme.switchThumb,
+      height: theme.switchThumb,
+      borderRadius: theme.switchThumb / CIRCLE_DIVISOR,
+      backgroundColor: theme.primary,
+      borderColor: theme.background,
+      borderWidth: theme.switchInset,
+    },
+    badgeMark: {
+      color: theme.primaryForeground,
+      fontSize: theme.labelSize,
+      textAlign: 'center',
+      textAlignVertical: 'center',
+      includeFontPadding: false,
+    },
+    group: {
+      flexDirection: 'row',
+      alignItems: 'center',
+    },
+    overlap: {
+      marginStart: -theme.captionGap,
+      flexShrink: 0,
+    },
+    count: {
+      alignItems: 'center',
+      justifyContent: 'center',
+      overflow: 'hidden',
+      borderRadius: avatarRadius,
+      backgroundColor: theme.secondary,
+      borderColor: theme.background,
+      borderWidth: theme.switchInset,
+    },
+  })
+
+  return looks
+}
+
+type Looks = ReturnType<typeof describeLooks>
+
+export function pickAvatarSize(size: AvatarSize, theme: Theme): number {
   switch (size) {
     case 'default':
       return theme.controlHeightSmall
@@ -402,7 +417,7 @@ function joinImageLook(
   return [look, extra]
 }
 
-function pickAvatarPlate(size: AvatarSize): ViewStyle {
+function pickAvatarPlate(size: AvatarSize, looks: Looks): ViewStyle {
   switch (size) {
     case 'default':
       return looks.sizeDefault
@@ -418,6 +433,7 @@ function pickAvatarPlate(size: AvatarSize): ViewStyle {
 function readPictureStyle(
   isStillLoading: boolean,
   extra: StyleProp<ImageStyle> | undefined,
+  looks: Looks,
 ) {
   const shown = joinImageLook(looks.image, extra)
 
@@ -429,3 +445,5 @@ function readPictureStyle(
 
   return shown
 }
+
+prepareLooks(describeLooks)

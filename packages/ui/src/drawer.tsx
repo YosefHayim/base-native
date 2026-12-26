@@ -11,7 +11,8 @@ import {
 } from 'react-native'
 
 import { Entrance, type EntrancePreset } from './entrance'
-import { theme } from './theme'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks } from './theme-provider'
 import { useControlledOpen } from './use-controlled-open'
 
 type DrawerDirection = 'top' | 'bottom' | 'left' | 'right'
@@ -109,6 +110,7 @@ export function Drawer({
 }
 
 export function DrawerTrigger({ children, style }: DrawerTriggerProps) {
+  const looks = useLooks(describeLooks)
   const drawerShared = useDrawer()
 
   function handleTriggerPress() {
@@ -127,6 +129,7 @@ export function DrawerTrigger({ children, style }: DrawerTriggerProps) {
 }
 
 export function DrawerClose({ children, style }: DrawerCloseProps) {
+  const looks = useLooks(describeLooks)
   const drawerShared = useDrawer()
 
   function handleClosePress() {
@@ -145,6 +148,7 @@ export function DrawerClose({ children, style }: DrawerCloseProps) {
 }
 
 export function DrawerOverlay({ style }: DrawerOverlayProps) {
+  const looks = useLooks(describeLooks)
   const drawerShared = useDrawer()
 
   function handleOverlayPress() {
@@ -161,6 +165,7 @@ export function DrawerOverlay({ style }: DrawerOverlayProps) {
 }
 
 function DrawerHandle() {
+  const looks = useLooks(describeLooks)
   const drawerShared = useDrawer()
   const isNotBottom = drawerShared.direction != 'bottom'
 
@@ -172,8 +177,9 @@ function DrawerHandle() {
 }
 
 export function DrawerContent({ children, style }: DrawerContentProps) {
+  const looks = useLooks(describeLooks)
   const drawerShared = useDrawer()
-  const placement = pickDrawerPlacement(drawerShared.direction)
+  const placement = pickDrawerPlacement(drawerShared.direction, looks)
 
   function handleRequestClose() {
     drawerShared.changeOpen(false)
@@ -199,14 +205,20 @@ export function DrawerContent({ children, style }: DrawerContentProps) {
 }
 
 export function DrawerHeader({ children, style }: DrawerHeaderProps) {
+  const looks = useLooks(describeLooks)
+
   return <View style={[looks.column, style]}>{children}</View>
 }
 
 export function DrawerFooter({ children, style }: DrawerFooterProps) {
+  const looks = useLooks(describeLooks)
+
   return <View style={[looks.column, style]}>{children}</View>
 }
 
 export function DrawerTitle({ children, style }: DrawerTitleProps) {
+  const looks = useLooks(describeLooks)
+
   return (
     <Text accessibilityRole="header" style={[looks.title, style]}>
       {children}
@@ -215,6 +227,8 @@ export function DrawerTitle({ children, style }: DrawerTitleProps) {
 }
 
 export function DrawerDescription({ children, style }: DrawerDescriptionProps) {
+  const looks = useLooks(describeLooks)
+
   return <Text style={[looks.description, style]}>{children}</Text>
 }
 
@@ -225,85 +239,88 @@ const drawerEdgeMaxWidth = 560
 const drawerHandleWidth = 100
 const drawerHandleHeight = 8
 const drawerHandleRadius = drawerHandleHeight / 2
-
-// Matches the dialog and sheet corners.
-const DRAWER_RADIUS = 16
 const DESCRIPTION_LINE_HEIGHT = 21
 
-const looks = StyleSheet.create({
-  overlay: {
-    ...StyleSheet.absoluteFill,
-    backgroundColor: theme.scrim,
-  },
-  topFrame: {
-    flex: 1,
-    justifyContent: 'flex-start',
-  },
-  bottomFrame: {
-    flex: 1,
-    justifyContent: 'flex-end',
-  },
-  startFrame: {
-    flex: 1,
-    flexDirection: 'row',
-    justifyContent: 'flex-start',
-  },
-  endFrame: {
-    flex: 1,
-    flexDirection: 'row',
-    justifyContent: 'flex-end',
-  },
-  card: {
-    backgroundColor: theme.background,
-    gap: theme.dialogGap,
-    padding: theme.dialogPadding,
-  },
-  edgeCard: {
-    maxHeight: drawerEdgeMaxHeight,
-    maxWidth: drawerEdgeMaxWidth,
-    width: '100%',
-    alignSelf: 'center',
-  },
-  bottomCard: {
-    borderTopEndRadius: DRAWER_RADIUS,
-    borderTopStartRadius: DRAWER_RADIUS,
-  },
-  topCard: {
-    borderBottomEndRadius: DRAWER_RADIUS,
-    borderBottomStartRadius: DRAWER_RADIUS,
-  },
-  sideCard: {
-    height: '100%',
-    maxWidth: drawerSideMaxWidth,
-    width: drawerSideWidth,
-  },
-  handle: {
-    alignSelf: 'center',
-    backgroundColor: theme.border,
-    borderRadius: drawerHandleRadius,
-    height: drawerHandleHeight,
-    width: drawerHandleWidth,
-  },
-  column: {
-    flexDirection: 'column',
-    gap: theme.captionGap,
-  },
-  title: {
-    color: theme.foreground,
-    fontSize: theme.titleSize,
-    fontWeight: '600',
-  },
-  description: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-    lineHeight: DESCRIPTION_LINE_HEIGHT,
-  },
-  pressable: {
-    alignSelf: 'flex-start',
-    justifyContent: 'center',
-    minHeight: theme.controlHeight,
-  },
-})
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    overlay: {
+      ...StyleSheet.absoluteFill,
+      backgroundColor: theme.scrim,
+    },
+    topFrame: {
+      flex: 1,
+      justifyContent: 'flex-start',
+    },
+    bottomFrame: {
+      flex: 1,
+      justifyContent: 'flex-end',
+    },
+    startFrame: {
+      flex: 1,
+      flexDirection: 'row',
+      justifyContent: 'flex-start',
+    },
+    endFrame: {
+      flex: 1,
+      flexDirection: 'row',
+      justifyContent: 'flex-end',
+    },
+    card: {
+      backgroundColor: theme.background,
+      gap: theme.dialogGap,
+      padding: theme.dialogPadding,
+    },
+    edgeCard: {
+      maxHeight: drawerEdgeMaxHeight,
+      maxWidth: drawerEdgeMaxWidth,
+      width: '100%',
+      alignSelf: 'center',
+    },
+    bottomCard: {
+      borderTopEndRadius: theme.radiusExtraLarge,
+      borderTopStartRadius: theme.radiusExtraLarge,
+    },
+    topCard: {
+      borderBottomEndRadius: theme.radiusExtraLarge,
+      borderBottomStartRadius: theme.radiusExtraLarge,
+    },
+    sideCard: {
+      height: '100%',
+      maxWidth: drawerSideMaxWidth,
+      width: drawerSideWidth,
+    },
+    handle: {
+      alignSelf: 'center',
+      backgroundColor: theme.border,
+      borderRadius: drawerHandleRadius,
+      height: drawerHandleHeight,
+      width: drawerHandleWidth,
+    },
+    column: {
+      flexDirection: 'column',
+      gap: theme.captionGap,
+    },
+    title: {
+      color: theme.foreground,
+      fontSize: theme.titleSize,
+      fontWeight: '600',
+    },
+    description: {
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+      lineHeight: DESCRIPTION_LINE_HEIGHT,
+    },
+    pressable: {
+      alignSelf: 'flex-start',
+      justifyContent: 'center',
+      minHeight: theme.controlHeight,
+    },
+  })
+
+  return looks
+}
+
+type Looks = ReturnType<typeof describeLooks>
 
 function useDrawer(): DrawerShared {
   const drawerShared = useContext(sharedDrawer)
@@ -316,7 +333,10 @@ function useDrawer(): DrawerShared {
   return drawerShared
 }
 
-function pickDrawerPlacement(direction: DrawerDirection): DrawerPlacement {
+function pickDrawerPlacement(
+  direction: DrawerDirection,
+  looks: Looks,
+): DrawerPlacement {
   switch (direction) {
     case 'top':
       return {
@@ -350,3 +370,5 @@ export function DrawerPortal({ children }: DrawerPortalProps) {
 
 // A missing parent is a bug, so the parts throw instead of guessing a flag.
 const sharedDrawer = createContext<DrawerShared | null>(null)
+
+prepareLooks(describeLooks)

@@ -10,7 +10,8 @@ import {
 import Svg, { Line, Polygon } from 'react-native-svg'
 
 import { Entrance, type EntrancePreset } from './entrance'
-import { theme } from './theme'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
 export interface RadarScore {
   label: string
@@ -65,6 +66,8 @@ export function RadarChart({
   style,
   entrance = 'rise',
 }: RadarChartProps) {
+  const looks = useLooks(describeLooks)
+  const theme = useTheme()
   const [side, setSide] = useState(widestSide)
 
   function measureSide(event: LayoutChangeEvent) {
@@ -196,7 +199,17 @@ export function RadarChart({
           viewBox={`0 ${cropTop} ${side} ${height}`}
           width={side}
         >
-          {rings.map(showRing)}
+          {rings.map(function showRing(ring) {
+            return (
+              <Polygon
+                key={ring.portion}
+                fill={theme.transparent}
+                points={ring.outline}
+                stroke={theme.border}
+                strokeWidth={gridStroke}
+              />
+            )
+          })}
 
           {spokes.map(showSpoke)}
 
@@ -204,7 +217,7 @@ export function RadarChart({
             fill={theme.primary}
             fillOpacity={scoreFillOpacity}
             points={scoreOutline}
-            stroke={theme.primary}
+            stroke={theme.primaryInk}
             strokeLinejoin="round"
             strokeWidth={scoreStroke}
           />
@@ -213,18 +226,6 @@ export function RadarChart({
         {labels.map(showScoreLabel)}
       </View>
     </Entrance>
-  )
-}
-
-function showRing(ring: RadarRingDrawn) {
-  return (
-    <Polygon
-      key={ring.portion}
-      fill={theme.transparent}
-      points={ring.outline}
-      stroke={theme.border}
-      strokeWidth={gridStroke}
-    />
   )
 }
 
@@ -249,23 +250,27 @@ const fullReach = 1
 
 const ringPortions = [quarterReach, halfReach, threeQuarterReach, fullReach]
 
-const looks = StyleSheet.create({
-  chart: {
-    width: '100%',
-  },
-  drawing: {
-    width: '100%',
-    flexGrow: 1,
-  },
-  label: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-    height: labelLineHeight,
-    lineHeight: labelLineHeight,
-    position: 'absolute',
-    textAlign: 'center',
-  },
-})
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    chart: {
+      width: '100%',
+    },
+    drawing: {
+      width: '100%',
+      flexGrow: 1,
+    },
+    label: {
+      color: theme.foreground,
+      fontSize: theme.labelSize,
+      height: labelLineHeight,
+      lineHeight: labelLineHeight,
+      position: 'absolute',
+      textAlign: 'center',
+    },
+  })
+
+  return looks
+}
 
 function readRadarShape(side: number): RadarShape {
   const center = side / 2
@@ -330,3 +335,5 @@ export function readRadarPoint(place: RadarPointPlace): RadarPoint {
 
   return { x, y }
 }
+
+prepareLooks(describeLooks)

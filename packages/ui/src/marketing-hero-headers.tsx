@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import { useState } from 'react'
 import {
   type LayoutChangeEvent,
+  Pressable,
   type StyleProp,
   StyleSheet,
   Text,
@@ -14,7 +15,8 @@ import {
 import { Button } from './button'
 import { Entrance, type EntrancePreset } from './entrance'
 import { TextField } from './text-field'
-import { theme } from './theme'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
 export type MarketingHeroHeaderVariant =
   | 'split-image-01'
@@ -87,7 +89,7 @@ export type HeroHeaderMotif =
 
 export type HeroHeaderPlace = 'beside' | 'below' | 'inside'
 export type HeroHeaderSide = 'left' | 'right'
-export type HeroHeaderTone = 'neutral' | 'violet' | 'ink' | 'mint' | 'sand'
+export type HeroHeaderTone = 'neutral' | 'brand' | 'ink'
 
 type HeroPhoneKind = 'chat' | 'stats' | 'gallery' | 'store'
 type HeroScreenKind = 'dashboard' | 'list' | 'kanban' | 'chart'
@@ -131,11 +133,16 @@ interface HeroHeaderPartProps {
   spec: HeroHeaderSpec
 }
 
-// 'page' follows the theme. 'light' and 'dark' stay fixed on art with a fixed colour.
-type HeroInk = 'page' | 'light' | 'dark'
+interface HeroPalette {
+  plate: string
+  words: string
+  shapes: string
+  mainAction: string
+  mainActionWords: string
+}
 
 interface HeroCopyProps extends HeroHeaderPartProps {
-  ink: HeroInk
+  isOnPlate: boolean
   onPrimaryPress: () => void
   onSecondaryPress: () => void
 }
@@ -145,9 +152,17 @@ interface HeroFormPanelProps extends HeroHeaderPartProps {
 }
 
 interface HeroProofProps {
+  dotColor: string
   label: string
-  ink: HeroInk
+  labelLook: StyleProp<TextStyle>
   showsDots: boolean
+}
+
+interface HeroPlateActionProps {
+  label: string
+  isMain: boolean
+  onPress: () => void
+  palette: HeroPalette
 }
 
 export interface MarketingHeroHeaderProps {
@@ -160,16 +175,18 @@ export interface MarketingHeroHeaderProps {
   style?: StyleProp<ViewStyle>
 }
 
-function HeroProof({ label, ink, showsDots }: HeroProofProps) {
-  const labelLook = [looks.proofLabel, pickCopyInkLook(ink)]
+function HeroProof({ dotColor, label, labelLook, showsDots }: HeroProofProps) {
+  const looks = useLooks(describeLooks)
   let dots = null
 
   if (showsDots) {
+    const dotLook = [looks.proofDot, { backgroundColor: dotColor }]
+
     dots = (
       <>
-        <View style={looks.proofDot} />
-        <View style={looks.proofDotAlt} />
-        <View style={[looks.proofDot, looks.proofDotOverlap]} />
+        <View style={dotLook} />
+        <View style={[dotLook, looks.proofDotMiddle]} />
+        <View style={[dotLook, looks.proofDotLast]} />
       </>
     )
   }
@@ -177,27 +194,73 @@ function HeroProof({ label, ink, showsDots }: HeroProofProps) {
   return (
     <View style={looks.proof}>
       {dots}
-      <Text style={labelLook}>{label}</Text>
+      <Text style={[looks.proofLabel, labelLook]}>{label}</Text>
     </View>
+  )
+}
+
+// A plain Button has the colour of the plate and would vanish on it.
+function HeroPlateAction({
+  label,
+  isMain,
+  onPress,
+  palette,
+}: HeroPlateActionProps) {
+  const looks = useLooks(describeLooks)
+  let plateColor = palette.plate
+  let lineColor = palette.words
+  let wordsColor = palette.words
+
+  if (isMain) {
+    plateColor = palette.mainAction
+    lineColor = palette.mainAction
+    wordsColor = palette.mainActionWords
+  }
+
+  return (
+    <Pressable
+      accessibilityRole="button"
+      hitSlop={6}
+      onPress={onPress}
+      style={[
+        looks.plateAction,
+        { backgroundColor: plateColor, borderColor: lineColor },
+      ]}
+    >
+      <Text style={[looks.plateActionLabel, { color: wordsColor }]}>
+        {label}
+      </Text>
+    </Pressable>
   )
 }
 
 function HeroCopy({
   content,
-  ink,
+  isOnPlate,
   onPrimaryPress,
   onSecondaryPress,
   spec,
 }: HeroCopyProps) {
-  const inkLook = pickCopyInkLook(ink)
+  const looks = useLooks(describeLooks)
+  const theme = useTheme()
+  const palette = pickTonePalette(spec.tone, theme)
+  const wordsLook = isOnPlate && { color: palette.words }
   const titleLook = [
     looks.title,
     spec.isCentered && looks.titleCentered,
-    inkLook,
+    wordsLook,
   ]
-  const bodyLook = [looks.body, spec.isCentered && looks.bodyCentered, inkLook]
-  const eyebrowLook = pickEyebrowLook(spec.isCentered, ink)
-  const actionsLook = pickActionsLook(spec.isCentered)
+  const bodyLook = [
+    looks.body,
+    spec.isCentered && looks.bodyCentered,
+    wordsLook,
+  ]
+  const eyebrowLook = [
+    looks.eyebrowPlate,
+    spec.isCentered && looks.eyebrowPlateCentered,
+    isOnPlate && [looks.eyebrowOutline, { borderColor: palette.words }],
+  ]
+  const actionsLook = pickActionsLook(spec.isCentered, looks)
   const viewport = useWindowDimensions()
 
   let titleSizeLook = looks.titleWide
@@ -206,35 +269,66 @@ function HeroCopy({
     titleSizeLook = looks.titleNarrow
   }
 
+  let dotColor = theme.primary
+  let actions = (
+    <>
+      <Button
+        entrance="none"
+        label={content.primaryAction}
+        onPress={onPrimaryPress}
+        size="small"
+      />
+      <Button
+        entrance="none"
+        label={content.secondaryAction}
+        onPress={onSecondaryPress}
+        size="small"
+        variant="secondary"
+      />
+    </>
+  )
+
+  if (isOnPlate) {
+    dotColor = palette.shapes
+    actions = (
+      <>
+        <HeroPlateAction
+          isMain={true}
+          label={content.primaryAction}
+          onPress={onPrimaryPress}
+          palette={palette}
+        />
+        <HeroPlateAction
+          isMain={false}
+          label={content.secondaryAction}
+          onPress={onSecondaryPress}
+          palette={palette}
+        />
+      </>
+    )
+  }
+
   return (
-    <View style={[pickCopyLook(spec.isCentered), pickPlaceLook(spec.place)]}>
+    <View
+      style={[
+        pickCopyLook(spec.isCentered, looks),
+        pickPlaceLook(spec.place, looks),
+      ]}
+    >
       <View style={eyebrowLook}>
-        <Text style={[looks.eyebrow, inkLook]}>{content.eyebrow}</Text>
+        <Text style={[looks.eyebrow, wordsLook]}>{content.eyebrow}</Text>
       </View>
 
       <Text style={[titleLook, titleSizeLook]}>{content.title}</Text>
       <Text style={bodyLook}>{content.body}</Text>
 
-      <View style={actionsLook}>
-        <Button
-          entrance="none"
-          label={content.primaryAction}
-          onPress={onPrimaryPress}
-          size="small"
-        />
-        <Button
-          entrance="none"
-          label={content.secondaryAction}
-          onPress={onSecondaryPress}
-          size="small"
-          variant="secondary"
-        />
-      </View>
+      <View style={actionsLook}>{actions}</View>
 
       {spec.showProof ? (
         <HeroProof
+          dotColor={dotColor}
           label={content.proofLabel}
-          ink={ink}
+          labelLook={wordsLook}
           showsDots={content.showsProofDots ?? true}
         />
       ) : null}
@@ -243,19 +337,22 @@ function HeroCopy({
 }
 
 function HeroImagePanel({ content, spec }: HeroHeaderPartProps) {
-  const panelLook = pickImagePanelLook(spec.index)
-  const toneLook = pickTonePlateLook(spec.tone)
-  const inkLook = pickInkLook(spec.tone)
+  const looks = useLooks(describeLooks)
+  const panelLook = pickImagePanelLook(spec.index, looks)
+  const theme = useTheme()
+  const palette = pickTonePalette(spec.tone, theme)
+  const plateLook = { backgroundColor: palette.plate }
+  const shapeLook = { backgroundColor: palette.shapes }
   const isSplit = spec.index == 5
   const hasOverlay = spec.index == 4 || spec.index == 6
 
   return (
-    <View style={[panelLook, toneLook]}>
-      <View style={looks.imageSky} />
-      <View style={looks.imageHill} />
-      <View style={looks.imageSun} />
+    <View style={[panelLook, plateLook]}>
+      <View style={[looks.imageSky, shapeLook]} />
+      <View style={[looks.imageHill, shapeLook]} />
+      <View style={[looks.imageSun, shapeLook]} />
 
-      {isSplit ? <View style={looks.imageSplit} /> : null}
+      {isSplit ? <View style={[looks.imageSplit, shapeLook]} /> : null}
 
       {hasOverlay ? (
         <View style={looks.imageQuote}>
@@ -265,8 +362,14 @@ function HeroImagePanel({ content, spec }: HeroHeaderPartProps) {
       ) : null}
 
       {hasOverlay ? null : (
-        <View style={[looks.imageCaption, isSplit && looks.imageCaptionInRow]}>
-          <Text style={inkLook}>{content.artCaption}</Text>
+        <View
+          style={[
+            looks.imageCaption,
+            isSplit && looks.imageCaptionInRow,
+            plateLook,
+          ]}
+        >
+          <Text style={{ color: palette.words }}>{content.artCaption}</Text>
         </View>
       )}
     </View>
@@ -274,6 +377,7 @@ function HeroImagePanel({ content, spec }: HeroHeaderPartProps) {
 }
 
 function HeroFormPanel({ content, onSubmitEmail, spec }: HeroFormPanelProps) {
+  const looks = useLooks(describeLooks)
   const [email, setEmail] = useState('')
   const [isSent, setIsSent] = useState(false)
   const [isEmailMissing, setIsEmailMissing] = useState(false)
@@ -321,7 +425,7 @@ function HeroFormPanel({ content, onSubmitEmail, spec }: HeroFormPanelProps) {
   }
 
   return (
-    <View style={pickFormPanelLook(spec.index)}>
+    <View style={pickFormPanelLook(spec.index, looks)}>
       <View style={looks.formHead}>
         <Text style={looks.formTitle}>{content.artTitle}</Text>
         <Text style={looks.formBody}>{content.artBody}</Text>
@@ -356,26 +460,31 @@ function HeroFormPanel({ content, onSubmitEmail, spec }: HeroFormPanelProps) {
 }
 
 function HeroAnglesPanel({ content, spec }: HeroHeaderPartProps) {
-  const toneLook = pickTonePlateLook(spec.tone)
-  const inkLook = pickInkLook(spec.tone)
-  // White text would fade into a pale shape on violet, so those shapes darken it.
-  const shadeLook = spec.tone == 'violet' && looks.angleShaded
+  const looks = useLooks(describeLooks)
+  const theme = useTheme()
+  const palette = pickTonePalette(spec.tone, theme)
+  const wordsLook = { color: palette.words }
+  const shapeLook = [looks.angleShape, { backgroundColor: palette.shapes }]
 
   return (
-    <View style={[looks.angleField, toneLook]}>
-      <View style={[pickAngleOneLook(spec.index), shadeLook]} />
-      <View style={[pickAngleTwoLook(spec.index), shadeLook]} />
-      <View style={[looks.angleThree, shadeLook]} />
+    <View style={[looks.angleField, { backgroundColor: palette.plate }]}>
+      <View style={[pickAngleOneLook(spec.index, looks), shapeLook]} />
+      <View style={[pickAngleTwoLook(spec.index, looks), shapeLook]} />
+      <View style={[looks.angleThree, shapeLook]} />
 
       <View style={looks.angleCopy}>
-        <Text style={inkLook}>{content.artTitle}</Text>
-        <Text style={inkLook}>{content.artCaption}</Text>
+        <Text style={wordsLook}>{content.artTitle}</Text>
+        <Text style={wordsLook}>{content.artCaption}</Text>
       </View>
     </View>
   )
 }
 
-function showScreenContent(kind: HeroScreenKind, content: HeroHeaderContent) {
+function showScreenContent(
+  kind: HeroScreenKind,
+  content: HeroHeaderContent,
+  looks: Looks,
+) {
   if (kind == 'dashboard') {
     return (
       <View style={looks.screenRows}>
@@ -481,11 +590,12 @@ function showScreenContent(kind: HeroScreenKind, content: HeroHeaderContent) {
 }
 
 function HeroScreenPanel({ content, spec }: HeroHeaderPartProps) {
+  const looks = useLooks(describeLooks)
   const kind = readScreenKind(spec.index)
   const hasChip = spec.index % 2 == 0
 
   return (
-    <View style={[looks.screenShell, pickPlaceLook(spec.place)]}>
+    <View style={[looks.screenShell, pickPlaceLook(spec.place, looks)]}>
       <View style={looks.screenBar}>
         <View style={looks.screenDot} />
         <View style={looks.screenDotAlt} />
@@ -495,7 +605,9 @@ function HeroScreenPanel({ content, spec }: HeroHeaderPartProps) {
         <Text style={looks.screenNavAlt}>{readAt(content.screenNav, 2)}</Text>
       </View>
 
-      <View style={looks.screenBody}>{showScreenContent(kind, content)}</View>
+      <View style={looks.screenBody}>
+        {showScreenContent(kind, content, looks)}
+      </View>
 
       {hasChip ? (
         <View style={looks.screenChip}>
@@ -506,7 +618,11 @@ function HeroScreenPanel({ content, spec }: HeroHeaderPartProps) {
   )
 }
 
-function showPhoneContent(kind: HeroPhoneKind, content: HeroHeaderContent) {
+function showPhoneContent(
+  kind: HeroPhoneKind,
+  content: HeroHeaderContent,
+  looks: Looks,
+) {
   if (kind == 'chat') {
     return (
       <View style={looks.phoneChat}>
@@ -536,7 +652,7 @@ function showPhoneContent(kind: HeroPhoneKind, content: HeroHeaderContent) {
           </Text>
         </View>
         <View style={looks.phoneTileAlt}>
-          <Text style={[looks.phoneTileValue, looks.inkFixedDark]}>
+          <Text style={[looks.phoneTileValue, looks.phoneTileValueAlt]}>
             {readAt(content.metricValues, 1)}
           </Text>
           <Text style={looks.phoneTileLabelAlt}>
@@ -573,37 +689,36 @@ function showPhoneContent(kind: HeroPhoneKind, content: HeroHeaderContent) {
 }
 
 function HeroPhonePanel({ content, spec }: HeroHeaderPartProps) {
+  const looks = useLooks(describeLooks)
   const kind = readPhoneKind(spec.index)
-  const toneLook = pickTonePlateLook(spec.tone)
-  const statusLook = pickInkLook(spec.tone)
+  const theme = useTheme()
+  const palette = pickTonePalette(spec.tone, theme)
+  const shapeLook = { backgroundColor: palette.words }
 
   return (
-    <View style={[looks.phoneFrame, toneLook]}>
-      <View style={looks.phoneNotch} />
-      <Text style={[looks.phoneStatus, statusLook]}>{content.artCaption}</Text>
-      <View style={looks.phoneScreen}>{showPhoneContent(kind, content)}</View>
-      <View style={looks.phoneHome} />
+    <View style={[looks.phoneFrame, { backgroundColor: palette.plate }]}>
+      <View style={[looks.phoneNotch, shapeLook]} />
+      <Text style={[looks.phoneStatus, { color: palette.words }]}>
+        {content.artCaption}
+      </Text>
+      <View style={looks.phoneScreen}>
+        {showPhoneContent(kind, content, looks)}
+      </View>
+      <View style={[looks.phoneHome, shapeLook]} />
     </View>
   )
 }
 
 function HeroCardsPanel({ content, spec }: HeroHeaderPartProps) {
-  const panelLook = pickCardsPanelLook(spec.index)
+  const looks = useLooks(describeLooks)
+  const panelLook = pickCardsPanelLook(spec.index, looks)
   const shownIndices = HERO_CARD_INDICES.slice(0, spec.cardCount)
 
   function showCard(index: number) {
-    const cardLook = pickCardLook(spec.index, index)
-    // The lead card keeps its pale colour in both themes, so its ink is fixed.
-    const isLeadCard =
-      Array.isArray(cardLook) && cardLook.includes(looks.cardLead)
-    const leadInkLook = isLeadCard && looks.inkFixedDark
-
     return (
-      <View key={index} style={cardLook}>
-        <Text style={[looks.cardTitle, leadInkLook]}>
-          {readAt(content.cardTitles, index)}
-        </Text>
-        <Text style={[looks.cardValue, leadInkLook]}>
+      <View key={index} style={pickCardLook(spec.index, index, looks)}>
+        <Text style={looks.cardTitle}>{readAt(content.cardTitles, index)}</Text>
+        <Text style={looks.cardValue}>
           {readAt(content.metricValues, index)}
         </Text>
         <View style={looks.cardBars}>
@@ -616,34 +731,40 @@ function HeroCardsPanel({ content, spec }: HeroHeaderPartProps) {
   }
 
   return (
-    <View style={[panelLook, pickPlaceLook(spec.place)]}>
+    <View style={[panelLook, pickPlaceLook(spec.place, looks)]}>
       {shownIndices.map(showCard)}
     </View>
   )
 }
 
 function HeroMotif({ content, spec }: HeroHeaderPartProps) {
-  const inkLook = pickInkLook(spec.tone)
+  const looks = useLooks(describeLooks)
+  const theme = useTheme()
+  const palette = pickTonePalette(spec.tone, theme)
+  const lineLook = { backgroundColor: palette.shapes }
 
   return (
     <View style={looks.colorMotif}>
-      <View style={looks.colorMotifRing} />
-      <View style={looks.colorMotifLine} />
-      <View style={looks.colorMotifLineShort} />
-      <Text style={inkLook}>{content.artCaption}</Text>
+      <View style={[looks.colorMotifRing, { borderColor: palette.shapes }]} />
+      <View style={[looks.colorMotifLine, lineLook]} />
+      <View style={[looks.colorMotifLineShort, lineLook]} />
+      <Text style={{ color: palette.words }}>{content.artCaption}</Text>
     </View>
   )
 }
 
 function HeroShapesPanel({ content, spec }: HeroHeaderPartProps) {
-  const panelLook = pickShapePanelLook(spec.index)
+  const looks = useLooks(describeLooks)
+  const theme = useTheme()
+  const palette = pickTonePalette(spec.tone, theme)
+  const colorLook = { backgroundColor: palette.shapes }
 
   return (
-    <View style={panelLook}>
-      <View style={pickShapeLook(spec.motif, 0)} />
-      <View style={pickShapeLook(spec.motif, 1)} />
-      <View style={pickShapeLook(spec.motif, 2)} />
-      <Text style={[looks.shapeCaption, spec.index == 3 && looks.inkFixedDark]}>
+    <View style={[looks.shapesPanel, { backgroundColor: palette.plate }]}>
+      <View style={[pickShapeLook(spec.motif, 0, looks), colorLook]} />
+      <View style={[pickShapeLook(spec.motif, 1, looks), colorLook]} />
+      <View style={[pickShapeLook(spec.motif, 2, looks), colorLook]} />
+      <Text style={[looks.shapeCaption, { color: palette.words }]}>
         {content.artCaption}
       </Text>
     </View>
@@ -684,6 +805,8 @@ export function MarketingHeroHeader({
   style,
   variant,
 }: MarketingHeroHeaderProps) {
+  const looks = useLooks(describeLooks)
+  const theme = useTheme()
   const spec = readHeroHeaderSpec(variant)
   const rootLook = style == null ? looks.root : [looks.root, style]
 
@@ -699,13 +822,14 @@ export function MarketingHeroHeader({
     onSubmitEmail?.(email)
   }
 
-  const ink = readCopyInk(spec)
+  const isCopyOnPlate =
+    spec.family == 'colorCard' || spec.family == 'abstractAngles'
   const copy = (
     <HeroCopy
       content={content}
-      ink={ink}
       onPrimaryPress={handlePrimaryPress}
       onSecondaryPress={handleSecondaryPress}
+      isOnPlate={isCopyOnPlate}
       spec={spec}
     />
   )
@@ -720,12 +844,12 @@ export function MarketingHeroHeader({
   function showComposedBody() {
     switch (spec.family) {
       case 'splitForm':
-        return showRowBody(copy, art, looks.rowTopAligned)
+        return showRowBody({ copy, art, alignLook: looks.rowTopAligned }, looks)
 
       case 'splitImage':
       case 'iphoneMockup':
       case 'geometricShapes':
-        return showRowBody(copy, art)
+        return showRowBody({ copy, art }, looks)
 
       case 'screenMockup':
       case 'cardMockup':
@@ -738,7 +862,7 @@ export function MarketingHeroHeader({
           )
         }
 
-        return showRowBody(copy, art)
+        return showRowBody({ copy, art }, looks)
 
       case 'abstractAngles': {
         const hasArtWords = content.artTitle != '' || content.artCaption != ''
@@ -757,10 +881,11 @@ export function MarketingHeroHeader({
       }
 
       case 'colorCard': {
-        const cardLook = pickColorCardLook(spec.index)
+        const cardLook = pickColorCardLook(spec.index, looks)
+        const palette = pickTonePalette(spec.tone, theme)
 
         return (
-          <View style={[cardLook, pickTonePlateLook(spec.tone)]}>
+          <View style={[cardLook, { backgroundColor: palette.plate }]}>
             <View
               style={[
                 looks.colorInner,
@@ -776,7 +901,7 @@ export function MarketingHeroHeader({
 
       case 'simpleText':
         return (
-          <View style={pickSimplePanelLook(spec.index)}>
+          <View style={pickSimplePanelLook(spec.index, looks)}>
             {copy}
             <View style={looks.simpleDivider} />
           </View>
@@ -791,904 +916,878 @@ export function MarketingHeroHeader({
   )
 }
 
-const HERO_VIOLET = '#6941c6'
-const HERO_INK = '#101828'
-const HERO_MINT = '#a6f4c5'
-const HERO_SAND = '#f9f0ff'
-const HERO_PINK = '#feb2ce'
-const HERO_WHITE = '#ffffff'
-const HERO_WASH = 'rgba(255, 255, 255, 0.24)'
-const HERO_SHADE = 'rgba(16, 24, 40, 0.20)'
-const HERO_SOFT_INK = '#475467'
+const MIDDLE_TINT_OPACITY = 0.5
+const LIGHT_TINT_OPACITY = 0.25
 const LINE_WIDTH = 1
 const PHONE_WIDTH_LIMIT = 700
 
-const looks = StyleSheet.create({
-  root: {
-    width: '100%',
-    alignSelf: 'stretch',
-    gap: theme.dialogGap,
-  },
-  row: {
-    width: '100%',
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    alignItems: 'center',
-    gap: theme.dialogPadding,
-  },
-  column: {
-    width: '100%',
-    flexDirection: 'column',
-    gap: theme.dialogGap,
-  },
-  copy: {
-    flexGrow: 1,
-    flexBasis: 260,
-    gap: theme.actionGap,
-  },
-  copyCentered: {
-    alignItems: 'center',
-  },
-  // In a column the widths above would become fixed heights and leave a gap.
-  stackedPart: {
-    flexGrow: 0,
-    flexBasis: 'auto',
-  },
-  title: {
-    color: theme.foreground,
-    fontSize: theme.pageTitleSize,
-    fontWeight: '700',
-    lineHeight: 38,
-  },
-  titleCentered: {
-    textAlign: 'center',
-  },
-  body: {
-    color: theme.mutedForeground,
-    fontSize: theme.bodySize,
-    lineHeight: 24,
-  },
-  bodyCentered: {
-    textAlign: 'center',
-  },
-  eyebrowPlate: {
-    alignSelf: 'flex-start',
-    paddingHorizontal: theme.buttonPaddingSmall,
-    paddingVertical: theme.switchInset,
-    borderRadius: theme.controlHeightExtraSmall,
-    backgroundColor: theme.secondary,
-  },
-  eyebrowPlateCentered: {
-    alignSelf: 'center',
-  },
-  eyebrowPlateOnDark: {
-    backgroundColor: HERO_SHADE,
-  },
-  eyebrowPlateOnLight: {
-    backgroundColor: HERO_WASH,
-  },
-  eyebrow: {
-    color: theme.secondaryForeground,
-    fontSize: theme.labelSize,
-    fontWeight: '600',
-  },
-  actions: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: theme.actionGap,
-    marginTop: theme.actionGap,
-  },
-  actionsCentered: {
-    justifyContent: 'center',
-  },
-  proof: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: theme.captionGap,
-    marginTop: theme.actionGap,
-  },
-  proofDot: {
-    width: theme.switchThumbSmall,
-    height: theme.switchThumbSmall,
-    borderRadius: theme.switchThumbSmall,
-    backgroundColor: HERO_VIOLET,
-    borderWidth: LINE_WIDTH,
-    borderColor: HERO_WHITE,
-  },
-  proofDotAlt: {
-    width: theme.switchThumbSmall,
-    height: theme.switchThumbSmall,
-    borderRadius: theme.switchThumbSmall,
-    backgroundColor: HERO_MINT,
-    borderWidth: LINE_WIDTH,
-    borderColor: HERO_WHITE,
-    marginLeft: -theme.actionGap,
-  },
-  proofDotOverlap: {
-    marginLeft: -theme.actionGap,
-  },
-  proofLabel: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-  },
-  artPanel: {
-    flexGrow: 1,
-    flexBasis: 260,
-    minHeight: 240,
-    padding: theme.dialogPadding,
-    borderRadius: theme.radiusLarge,
-    overflow: 'hidden',
-    justifyContent: 'flex-end',
-  },
-  toneNeutral: {
-    backgroundColor: theme.secondary,
-  },
-  toneViolet: {
-    backgroundColor: HERO_VIOLET,
-  },
-  toneInk: {
-    backgroundColor: HERO_INK,
-  },
-  toneMint: {
-    backgroundColor: HERO_MINT,
-  },
-  toneSand: {
-    backgroundColor: HERO_SAND,
-  },
-  inkNeutral: {
-    color: theme.foreground,
-  },
-  inkOnDark: {
-    color: HERO_WHITE,
-  },
-  inkFixedDark: {
-    color: HERO_INK,
-  },
-  angleShaded: {
-    backgroundColor: HERO_SHADE,
-  },
-  imageTall: {
-    minHeight: 320,
-  },
-  imageWide: {
-    minHeight: 200,
-  },
-  imageRound: {
-    minHeight: 260,
-    borderRadius: 96,
-  },
-  imageOffset: {
-    minHeight: 280,
-    marginTop: theme.buttonPaddingLarge,
-  },
-  imageSplitPanel: {
-    minHeight: 260,
-    flexDirection: 'row',
-    alignItems: 'flex-end',
-  },
-  imageShort: {
-    minHeight: 220,
-    marginBottom: theme.buttonPaddingLarge,
-  },
-  imageSky: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    right: 0,
-    height: '58%',
-    backgroundColor: HERO_WASH,
-  },
-  imageHill: {
-    position: 'absolute',
-    width: 220,
-    height: 140,
-    borderRadius: 110,
-    right: -50,
-    bottom: 30,
-    backgroundColor: HERO_SHADE,
-  },
-  imageSun: {
-    position: 'absolute',
-    width: 56,
-    height: 56,
-    borderRadius: 28,
-    top: 28,
-    right: 32,
-    backgroundColor: HERO_WHITE,
-  },
-  imageSplit: {
-    position: 'absolute',
-    top: 0,
-    left: '52%',
-    bottom: 0,
-    width: LINE_WIDTH,
-    backgroundColor: HERO_WASH,
-  },
-  imageQuote: {
-    alignSelf: 'flex-start',
-    maxWidth: 220,
-    gap: theme.captionGap,
-    padding: theme.buttonPaddingSmall,
-    borderRadius: theme.radiusMedium,
-    backgroundColor: HERO_INK,
-  },
-  imageQuoteLabel: {
-    color: HERO_WHITE,
-    fontSize: theme.labelSize,
-  },
-  imageQuoteText: {
-    color: HERO_WHITE,
-    fontSize: theme.titleSize,
-    fontWeight: '600',
-  },
-  imageCaption: {
-    alignSelf: 'flex-start',
-    marginTop: theme.actionGap,
-    paddingHorizontal: theme.actionGap,
-    paddingVertical: theme.switchInset,
-    borderRadius: theme.radiusMedium,
-    backgroundColor: HERO_SHADE,
-  },
-  // The split panel is a row, so its caption is held at the bottom, clear of the sun.
-  imageCaptionInRow: {
-    alignSelf: 'flex-end',
-  },
-  formPanel: {
-    flexGrow: 1,
-    flexShrink: 1,
-    flexBasis: 240,
-    gap: theme.actionGap,
-    padding: theme.dialogPadding,
-    borderRadius: theme.radiusLarge,
-    borderWidth: LINE_WIDTH,
-    borderColor: theme.border,
-    backgroundColor: theme.card,
-  },
-  formPanelAlt: {
-    backgroundColor: theme.secondary,
-    borderColor: theme.transparent,
-  },
-  formHead: {
-    gap: theme.captionGap,
-  },
-  formTitle: {
-    color: theme.foreground,
-    fontSize: theme.titleSize,
-    fontWeight: '600',
-  },
-  formBody: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-    lineHeight: 20,
-  },
-  formFields: {
-    gap: theme.actionGap,
-    marginTop: theme.actionGap,
-  },
-  rowTopAligned: {
-    alignItems: 'flex-start',
-  },
-  titleWide: {
-    fontSize: 36,
-    lineHeight: 44,
-  },
-  titleNarrow: {
-    fontSize: 30,
-    lineHeight: 38,
-  },
-  formDone: {
-    alignItems: 'flex-start',
-    gap: theme.actionGap,
-  },
-  formSent: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-    fontWeight: '600',
-    marginTop: theme.dialogGap,
-  },
-  angleWrap: {
-    position: 'relative',
-    width: '100%',
-    minHeight: 300,
-    padding: theme.dialogPadding,
-    borderRadius: theme.radiusLarge,
-    overflow: 'hidden',
-    justifyContent: 'center',
-  },
-  // Room under the copy for the art's two lines, so they never meet the buttons.
-  angleWrapWithArtWords: {
-    paddingBottom: theme.dialogPadding * 2 + theme.controlHeight,
-  },
-  angleWrapAlt: {
-    alignItems: 'flex-end',
-  },
-  // A row, so the copy's basis stays a width and the slot grows with the text.
-  angleCopySlot: {
-    flexDirection: 'row',
-    position: 'relative',
-    zIndex: 1,
-    width: '72%',
-    minWidth: 260,
-    maxWidth: '100%',
-  },
-  angleField: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    right: 0,
-    bottom: 0,
-    overflow: 'hidden',
-  },
-  angleBand: {
-    position: 'absolute',
-    width: 320,
-    height: 160,
-    top: -40,
-    right: -60,
-    borderRadius: theme.radiusLarge,
-    backgroundColor: HERO_WASH,
-    transform: [{ rotate: '-18deg' }],
-  },
-  angleBandAlt: {
-    position: 'absolute',
-    width: 280,
-    height: 140,
-    bottom: -30,
-    left: -50,
-    borderRadius: theme.radiusLarge,
-    backgroundColor: HERO_SHADE,
-    transform: [{ rotate: '14deg' }],
-  },
-  angleOne: {
-    position: 'absolute',
-    width: 240,
-    height: 200,
-    top: 40,
-    right: 20,
-    borderRadius: theme.radiusLarge,
-    backgroundColor: HERO_WASH,
-    transform: [{ rotate: '12deg' }],
-  },
-  angleTwo: {
-    position: 'absolute',
-    width: 260,
-    height: 180,
-    bottom: 30,
-    right: 80,
-    borderRadius: theme.radiusLarge,
-    backgroundColor: HERO_SHADE,
-    transform: [{ rotate: '-24deg' }],
-  },
-  angleThree: {
-    position: 'absolute',
-    width: 120,
-    height: 220,
-    bottom: -40,
-    left: 90,
-    borderRadius: theme.radiusLarge,
-    backgroundColor: HERO_WASH,
-    transform: [{ rotate: '34deg' }],
-  },
-  angleCopy: {
-    position: 'absolute',
-    left: theme.dialogPadding,
-    bottom: theme.dialogPadding,
-    gap: theme.captionGap,
-  },
-  screenShell: {
-    position: 'relative',
-    flexGrow: 1,
-    flexBasis: 360,
-    minHeight: 240,
-    borderRadius: theme.radiusLarge,
-    borderWidth: LINE_WIDTH,
-    borderColor: theme.border,
-    backgroundColor: theme.card,
-    overflow: 'hidden',
-  },
-  screenBar: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: theme.captionGap,
-    paddingHorizontal: theme.buttonPaddingSmall,
-    paddingVertical: theme.actionGap,
-    borderBottomWidth: LINE_WIDTH,
-    borderBottomColor: theme.border,
-  },
-  screenDot: {
-    width: theme.switchThumbSmall,
-    height: theme.switchThumbSmall,
-    borderRadius: theme.switchThumbSmall,
-    backgroundColor: theme.border,
-  },
-  screenDotAlt: {
-    width: theme.switchThumbSmall,
-    height: theme.switchThumbSmall,
-    borderRadius: theme.switchThumbSmall,
-    backgroundColor: HERO_VIOLET,
-  },
-  screenNav: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-    fontWeight: '600',
-    marginLeft: theme.actionGap,
-  },
-  screenNavAlt: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-  },
-  screenBody: {
-    padding: theme.buttonPaddingSmall,
-  },
-  screenRows: {
-    gap: theme.actionGap,
-  },
-  screenMetricRow: {
-    flexDirection: 'row',
-    gap: theme.actionGap,
-  },
-  screenMetric: {
-    flex: 1,
-    gap: theme.captionGap,
-    padding: theme.actionGap,
-    borderRadius: theme.radiusMedium,
-    backgroundColor: theme.secondary,
-  },
-  screenMetricValue: {
-    color: theme.foreground,
-    fontSize: theme.titleSize,
-    fontWeight: '700',
-  },
-  screenMetricLabel: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-  },
-  screenBars: {
-    flexDirection: 'row',
-    alignItems: 'flex-end',
-    gap: theme.actionGap,
-    height: 72,
-    paddingHorizontal: theme.actionGap,
-    borderRadius: theme.radiusMedium,
-    backgroundColor: theme.secondary,
-  },
-  screenBarItem: {
-    flex: 1,
-    height: 24,
-    borderRadius: theme.radiusMedium,
-    backgroundColor: HERO_VIOLET,
-  },
-  screenBarTall: {
-    flex: 1,
-    height: 52,
-    borderRadius: theme.radiusMedium,
-    backgroundColor: HERO_MINT,
-  },
-  screenBarMid: {
-    flex: 1,
-    height: 38,
-    borderRadius: theme.radiusMedium,
-    backgroundColor: HERO_PINK,
-  },
-  screenLine: {
-    height: theme.actionGap,
-    borderRadius: theme.actionGap,
-    backgroundColor: theme.secondary,
-  },
-  screenLineShort: {
-    width: '58%',
-    height: theme.actionGap,
-    borderRadius: theme.actionGap,
-    backgroundColor: theme.secondary,
-  },
-  screenList: {
-    gap: theme.actionGap,
-  },
-  screenListItem: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: theme.actionGap,
-    padding: theme.actionGap,
-    borderRadius: theme.radiusMedium,
-    backgroundColor: theme.secondary,
-  },
-  screenListSquare: {
-    width: theme.controlHeightSmall,
-    height: theme.controlHeightSmall,
-    borderRadius: theme.radiusMedium,
-    backgroundColor: HERO_VIOLET,
-  },
-  screenListSquareAlt: {
-    width: theme.controlHeightSmall,
-    height: theme.controlHeightSmall,
-    borderRadius: theme.radiusMedium,
-    backgroundColor: HERO_MINT,
-  },
-  screenListLabel: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-  },
-  screenColumns: {
-    flexDirection: 'row',
-    gap: theme.actionGap,
-  },
-  screenColumn: {
-    flex: 1,
-    gap: theme.captionGap,
-    padding: theme.actionGap,
-    borderRadius: theme.radiusMedium,
-    backgroundColor: theme.secondary,
-  },
-  screenColumnTitle: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-    fontWeight: '600',
-  },
-  screenColumnCard: {
-    height: 44,
-    borderRadius: theme.radiusMedium,
-    backgroundColor: theme.card,
-  },
-  screenColumnCardShort: {
-    height: 28,
-    borderRadius: theme.radiusMedium,
-    backgroundColor: theme.card,
-  },
-  screenChartLabel: {
-    color: theme.foreground,
-    fontSize: theme.titleSize,
-    fontWeight: '600',
-  },
-  screenLineLabel: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-  },
-  screenChip: {
-    position: 'absolute',
-    right: -theme.actionGap,
-    bottom: -theme.actionGap,
-    paddingHorizontal: theme.buttonPaddingSmall,
-    paddingVertical: theme.actionGap,
-    borderRadius: theme.radiusMedium,
-    backgroundColor: theme.primary,
-  },
-  screenChipLabel: {
-    color: theme.primaryForeground,
-    fontSize: theme.labelSize,
-  },
-  phoneFrame: {
-    flexGrow: 0,
-    alignSelf: 'center',
-    width: 220,
-    minHeight: 300,
-    paddingHorizontal: theme.actionGap,
-    paddingTop: theme.actionGap,
-    borderRadius: 32,
-    borderWidth: theme.switchInset + 2,
-    borderColor: theme.border,
-  },
-  phoneNotch: {
-    alignSelf: 'center',
-    width: 64,
-    height: theme.actionGap,
-    borderRadius: theme.actionGap,
-    backgroundColor: theme.foreground,
-  },
-  phoneStatus: {
-    color: HERO_WHITE,
-    fontSize: theme.labelSize,
-    textAlign: 'center',
-    marginTop: theme.captionGap,
-  },
-  phoneScreen: {
-    flexGrow: 1,
-    marginTop: theme.actionGap,
-    padding: theme.actionGap,
-    borderRadius: theme.radiusLarge,
-    backgroundColor: theme.background,
-  },
-  phoneHome: {
-    alignSelf: 'center',
-    width: 72,
-    height: theme.switchInset * 2,
-    borderRadius: theme.switchInset,
-    backgroundColor: HERO_WHITE,
-    marginTop: theme.actionGap,
-    marginBottom: theme.actionGap,
-  },
-  phoneChat: {
-    gap: theme.actionGap,
-  },
-  phoneBubble: {
-    alignSelf: 'flex-start',
-    maxWidth: '84%',
-    padding: theme.actionGap,
-    borderRadius: theme.radiusMedium,
-    backgroundColor: theme.secondary,
-  },
-  phoneBubbleAlt: {
-    alignSelf: 'flex-end',
-    maxWidth: '84%',
-    padding: theme.actionGap,
-    borderRadius: theme.radiusMedium,
-    backgroundColor: HERO_VIOLET,
-  },
-  phoneBubbleLabel: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-  },
-  phoneBubbleLabelAlt: {
-    color: HERO_WHITE,
-    fontSize: theme.labelSize,
-  },
-  phoneTiles: {
-    flexDirection: 'row',
-    gap: theme.actionGap,
-  },
-  phoneTile: {
-    flex: 1,
-    gap: theme.captionGap,
-    padding: theme.actionGap,
-    borderRadius: theme.radiusMedium,
-    backgroundColor: theme.secondary,
-  },
-  phoneTileAlt: {
-    flex: 1,
-    gap: theme.captionGap,
-    padding: theme.actionGap,
-    borderRadius: theme.radiusMedium,
-    backgroundColor: HERO_SAND,
-  },
-  phoneTileValue: {
-    color: theme.foreground,
-    fontSize: theme.titleSize,
-    fontWeight: '700',
-  },
-  phoneTileLabel: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-  },
-  phoneTileLabelAlt: {
-    color: HERO_SOFT_INK,
-    fontSize: theme.labelSize,
-  },
-  phoneGallery: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: theme.actionGap,
-  },
-  phoneGalleryTile: {
-    width: '46%',
-    height: 88,
-    borderRadius: theme.radiusMedium,
-    backgroundColor: HERO_VIOLET,
-  },
-  phoneGalleryTileAlt: {
-    width: '46%',
-    height: 88,
-    borderRadius: theme.radiusMedium,
-    backgroundColor: HERO_MINT,
-  },
-  phoneGalleryTileWide: {
-    width: '100%',
-    height: 48,
-    borderRadius: theme.radiusMedium,
-    backgroundColor: HERO_PINK,
-  },
-  phoneStore: {
-    gap: theme.actionGap,
-  },
-  phoneHeading: {
-    color: theme.foreground,
-    fontSize: theme.titleSize,
-    fontWeight: '600',
-  },
-  phoneRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: theme.actionGap,
-    padding: theme.actionGap,
-    borderRadius: theme.radiusMedium,
-    backgroundColor: theme.secondary,
-  },
-  phoneRowThumb: {
-    width: theme.controlHeightSmall,
-    height: theme.controlHeightSmall,
-    borderRadius: theme.radiusMedium,
-    backgroundColor: HERO_VIOLET,
-  },
-  phoneRowThumbAlt: {
-    width: theme.controlHeightSmall,
-    height: theme.controlHeightSmall,
-    borderRadius: theme.radiusMedium,
-    backgroundColor: HERO_MINT,
-  },
-  phoneRowLabel: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-  },
-  cardsPanel: {
-    flexGrow: 1,
-    flexBasis: 280,
-    gap: theme.actionGap,
-  },
-  cardsStack: {
-    justifyContent: 'center',
-  },
-  cardsGrid: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-  },
-  cardsFan: {
-    justifyContent: 'center',
-    transform: [{ rotate: '-3deg' }],
-  },
-  cardsRail: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    overflow: 'hidden',
-  },
-  card: {
-    flexGrow: 1,
-    flexBasis: 120,
-    gap: theme.captionGap,
-    padding: theme.buttonPaddingSmall,
-    borderRadius: theme.radiusMedium,
-    borderWidth: LINE_WIDTH,
-    borderColor: theme.border,
-    backgroundColor: theme.card,
-  },
-  cardLead: {
-    backgroundColor: HERO_SAND,
-    borderColor: HERO_VIOLET,
-  },
-  cardTitle: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-    fontWeight: '600',
-  },
-  cardValue: {
-    color: theme.foreground,
-    fontSize: theme.titleSize,
-    fontWeight: '700',
-  },
-  cardBars: {
-    flexDirection: 'row',
-    alignItems: 'flex-end',
-    gap: theme.switchInset,
-    height: 28,
-  },
-  cardBar: {
-    width: theme.actionGap,
-    height: 12,
-    borderRadius: theme.switchInset,
-    backgroundColor: HERO_VIOLET,
-  },
-  cardBarTall: {
-    width: theme.actionGap,
-    height: 26,
-    borderRadius: theme.switchInset,
-    backgroundColor: HERO_MINT,
-  },
-  cardBarMid: {
-    width: theme.actionGap,
-    height: 18,
-    borderRadius: theme.switchInset,
-    backgroundColor: HERO_PINK,
-  },
-  colorCard: {
-    width: '100%',
-    alignSelf: 'stretch',
-    gap: theme.dialogGap,
-    padding: theme.dialogPadding,
-    borderRadius: theme.radiusLarge,
-  },
-  colorCardCentered: {
-    alignItems: 'center',
-  },
-  colorCardSplit: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    flexWrap: 'wrap',
-  },
-  colorCardStacked: {
-    justifyContent: 'flex-end',
-    minHeight: 340,
-  },
-  colorCardOffset: {
-    marginLeft: theme.buttonPaddingLarge,
-  },
-  colorInner: {
-    flexGrow: 1,
-    flexBasis: 260,
-    gap: theme.actionGap,
-  },
-  // In a stacked card the basis above would become a fixed height.
-  colorInnerStacked: {
-    flexDirection: 'row',
-    flexBasis: 'auto',
-    alignSelf: 'stretch',
-  },
-  colorMotif: {
-    flexGrow: 0,
-    alignSelf: 'flex-end',
-    width: 160,
-    height: 120,
-  },
-  colorMotifRing: {
-    width: 96,
-    height: 96,
-    borderRadius: 48,
-    borderWidth: theme.controlHeightSmall,
-    borderColor: HERO_WASH,
-  },
-  colorMotifLine: {
-    height: theme.actionGap,
-    marginTop: theme.actionGap,
-    borderRadius: theme.actionGap,
-    backgroundColor: HERO_WASH,
-  },
-  colorMotifLineShort: {
-    width: '60%',
-    height: theme.actionGap,
-    marginTop: theme.switchInset,
-    borderRadius: theme.actionGap,
-    backgroundColor: HERO_WASH,
-  },
-  // A row, so the copy's basis stays a width and never becomes a fixed height.
-  simplePanel: {
-    width: '100%',
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    rowGap: theme.dialogGap,
-    paddingHorizontal: theme.buttonPaddingLarge,
-    paddingVertical: theme.dialogGap,
-  },
-  simplePanelCentered: {
-    justifyContent: 'center',
-  },
-  simpleDivider: {
-    width: 96,
-    height: theme.switchInset * 2,
-    borderRadius: theme.switchInset,
-    backgroundColor: HERO_VIOLET,
-  },
-  shapesPanel: {
-    flexGrow: 1,
-    flexBasis: 240,
-    minHeight: 220,
-    padding: theme.buttonPaddingLarge,
-    borderRadius: theme.radiusLarge,
-    backgroundColor: theme.secondary,
-  },
-  shapesPanelRight: {
-    backgroundColor: HERO_SAND,
-  },
-  shapeCircle: {
-    width: 72,
-    height: 72,
-    borderRadius: 36,
-    backgroundColor: HERO_VIOLET,
-  },
-  shapeSquare: {
-    width: 64,
-    height: 64,
-    borderRadius: theme.radiusMedium,
-    backgroundColor: HERO_MINT,
-  },
-  shapeDiamond: {
-    width: 64,
-    height: 64,
-    borderRadius: theme.radiusMedium,
-    backgroundColor: HERO_VIOLET,
-    transform: [{ rotate: '45deg' }],
-  },
-  shapeCaption: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-    marginTop: theme.dialogGap,
-  },
-})
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    root: {
+      width: '100%',
+      alignSelf: 'stretch',
+      gap: theme.dialogGap,
+    },
+    row: {
+      width: '100%',
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      alignItems: 'center',
+      gap: theme.dialogPadding,
+    },
+    column: {
+      width: '100%',
+      flexDirection: 'column',
+      gap: theme.dialogGap,
+    },
+    copy: {
+      flexGrow: 1,
+      flexBasis: 260,
+      gap: theme.actionGap,
+    },
+    copyCentered: {
+      alignItems: 'center',
+    },
+    // In a column the widths above would become fixed heights and leave a gap.
+    stackedPart: {
+      flexGrow: 0,
+      flexBasis: 'auto',
+    },
+    title: {
+      color: theme.foreground,
+      fontSize: theme.pageTitleSize,
+      fontWeight: '700',
+      lineHeight: 38,
+    },
+    titleCentered: {
+      textAlign: 'center',
+    },
+    body: {
+      color: theme.mutedForeground,
+      fontSize: theme.bodySize,
+      lineHeight: 24,
+    },
+    bodyCentered: {
+      textAlign: 'center',
+    },
+    eyebrowPlate: {
+      alignSelf: 'flex-start',
+      paddingHorizontal: theme.buttonPaddingSmall,
+      paddingVertical: theme.switchInset,
+      borderRadius: theme.controlHeightExtraSmall,
+      backgroundColor: theme.secondary,
+    },
+    eyebrowPlateCentered: {
+      alignSelf: 'center',
+    },
+    eyebrowOutline: {
+      borderWidth: LINE_WIDTH,
+      backgroundColor: theme.transparent,
+    },
+    plateAction: {
+      height: theme.controlHeightSmall,
+      alignItems: 'center',
+      justifyContent: 'center',
+      paddingHorizontal: theme.buttonPaddingSmall,
+      borderWidth: LINE_WIDTH,
+      borderRadius: theme.radiusMedium,
+    },
+    plateActionLabel: {
+      fontSize: theme.labelSize,
+      fontWeight: '500',
+    },
+    eyebrow: {
+      color: theme.secondaryForeground,
+      fontSize: theme.labelSize,
+      fontWeight: '600',
+    },
+    actions: {
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      gap: theme.actionGap,
+      marginTop: theme.actionGap,
+    },
+    actionsCentered: {
+      justifyContent: 'center',
+    },
+    proof: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: theme.captionGap,
+      marginTop: theme.actionGap,
+    },
+    proofDot: {
+      width: theme.switchThumbSmall,
+      height: theme.switchThumbSmall,
+      borderRadius: theme.switchThumbSmall,
+    },
+    proofDotMiddle: {
+      marginLeft: -theme.actionGap,
+      opacity: MIDDLE_TINT_OPACITY,
+    },
+    proofDotLast: {
+      marginLeft: -theme.actionGap,
+      opacity: LIGHT_TINT_OPACITY,
+    },
+    proofLabel: {
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+    },
+    artPanel: {
+      flexGrow: 1,
+      flexBasis: 260,
+      minHeight: 240,
+      padding: theme.dialogPadding,
+      borderRadius: theme.radiusLarge,
+      overflow: 'hidden',
+      justifyContent: 'flex-end',
+    },
+    // Faint enough that the words on top of the shapes stay easy to read.
+    angleShape: {
+      opacity: 0.1,
+    },
+    imageTall: {
+      minHeight: 320,
+    },
+    imageWide: {
+      minHeight: 200,
+    },
+    imageRound: {
+      minHeight: 260,
+      borderRadius: 96,
+    },
+    imageOffset: {
+      minHeight: 280,
+      marginTop: theme.buttonPaddingLarge,
+    },
+    imageSplitPanel: {
+      minHeight: 260,
+      flexDirection: 'row',
+      alignItems: 'flex-end',
+    },
+    imageShort: {
+      minHeight: 220,
+      marginBottom: theme.buttonPaddingLarge,
+    },
+    imageSky: {
+      position: 'absolute',
+      top: 0,
+      left: 0,
+      right: 0,
+      height: '58%',
+      opacity: 0.12,
+    },
+    imageHill: {
+      position: 'absolute',
+      width: 220,
+      height: 140,
+      borderRadius: 110,
+      right: -50,
+      bottom: 30,
+      opacity: LIGHT_TINT_OPACITY,
+    },
+    imageSun: {
+      position: 'absolute',
+      width: 56,
+      height: 56,
+      borderRadius: 28,
+      top: 28,
+      right: 32,
+    },
+    imageSplit: {
+      position: 'absolute',
+      top: 0,
+      left: '52%',
+      bottom: 0,
+      width: LINE_WIDTH,
+      opacity: LIGHT_TINT_OPACITY,
+    },
+    imageQuote: {
+      alignSelf: 'flex-start',
+      maxWidth: 220,
+      gap: theme.captionGap,
+      padding: theme.buttonPaddingSmall,
+      borderRadius: theme.radiusMedium,
+      backgroundColor: theme.card,
+    },
+    imageQuoteLabel: {
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+    },
+    imageQuoteText: {
+      color: theme.foreground,
+      fontSize: theme.titleSize,
+      fontWeight: '600',
+    },
+    imageCaption: {
+      alignSelf: 'flex-start',
+      marginTop: theme.actionGap,
+      paddingHorizontal: theme.actionGap,
+      paddingVertical: theme.switchInset,
+      borderRadius: theme.radiusMedium,
+    },
+    // The split panel is a row, so its caption is held at the bottom, clear of the sun.
+    imageCaptionInRow: {
+      alignSelf: 'flex-end',
+    },
+    formPanel: {
+      flexGrow: 1,
+      flexShrink: 1,
+      flexBasis: 240,
+      gap: theme.actionGap,
+      padding: theme.dialogPadding,
+      borderRadius: theme.radiusLarge,
+      borderWidth: LINE_WIDTH,
+      borderColor: theme.border,
+      backgroundColor: theme.card,
+    },
+    formPanelAlt: {
+      backgroundColor: theme.secondary,
+      borderColor: theme.transparent,
+    },
+    formHead: {
+      gap: theme.captionGap,
+    },
+    formTitle: {
+      color: theme.foreground,
+      fontSize: theme.titleSize,
+      fontWeight: '600',
+    },
+    formBody: {
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+      lineHeight: 20,
+    },
+    formFields: {
+      gap: theme.actionGap,
+      marginTop: theme.actionGap,
+    },
+    rowTopAligned: {
+      alignItems: 'flex-start',
+    },
+    titleWide: {
+      fontSize: 36,
+      lineHeight: 44,
+    },
+    titleNarrow: {
+      fontSize: 30,
+      lineHeight: 38,
+    },
+    formDone: {
+      alignItems: 'flex-start',
+      gap: theme.actionGap,
+    },
+    formSent: {
+      color: theme.foreground,
+      fontSize: theme.labelSize,
+      fontWeight: '600',
+      marginTop: theme.dialogGap,
+    },
+    angleWrap: {
+      position: 'relative',
+      width: '100%',
+      minHeight: 300,
+      padding: theme.dialogPadding,
+      borderRadius: theme.radiusLarge,
+      overflow: 'hidden',
+      justifyContent: 'center',
+    },
+    // Room under the copy for the art's two lines, so they never meet the buttons.
+    angleWrapWithArtWords: {
+      paddingBottom: theme.dialogPadding * 2 + theme.controlHeight,
+    },
+    angleWrapAlt: {
+      alignItems: 'flex-end',
+    },
+    // A row, so the copy's basis stays a width and the slot grows with the text.
+    angleCopySlot: {
+      flexDirection: 'row',
+      position: 'relative',
+      zIndex: 1,
+      width: '72%',
+      minWidth: 260,
+      maxWidth: '100%',
+    },
+    angleField: {
+      position: 'absolute',
+      top: 0,
+      left: 0,
+      right: 0,
+      bottom: 0,
+      overflow: 'hidden',
+    },
+    angleBand: {
+      position: 'absolute',
+      width: 320,
+      height: 160,
+      top: -40,
+      right: -60,
+      borderRadius: theme.radiusLarge,
+      transform: [{ rotate: '-18deg' }],
+    },
+    angleBandAlt: {
+      position: 'absolute',
+      width: 280,
+      height: 140,
+      bottom: -30,
+      left: -50,
+      borderRadius: theme.radiusLarge,
+      transform: [{ rotate: '14deg' }],
+    },
+    angleOne: {
+      position: 'absolute',
+      width: 240,
+      height: 200,
+      top: 40,
+      right: 20,
+      borderRadius: theme.radiusLarge,
+      transform: [{ rotate: '12deg' }],
+    },
+    angleTwo: {
+      position: 'absolute',
+      width: 260,
+      height: 180,
+      bottom: 30,
+      right: 80,
+      borderRadius: theme.radiusLarge,
+      transform: [{ rotate: '-24deg' }],
+    },
+    angleThree: {
+      position: 'absolute',
+      width: 120,
+      height: 220,
+      bottom: -40,
+      left: 90,
+      borderRadius: theme.radiusLarge,
+      transform: [{ rotate: '34deg' }],
+    },
+    angleCopy: {
+      position: 'absolute',
+      left: theme.dialogPadding,
+      bottom: theme.dialogPadding,
+      gap: theme.captionGap,
+    },
+    screenShell: {
+      position: 'relative',
+      flexGrow: 1,
+      flexBasis: 360,
+      minHeight: 240,
+      borderRadius: theme.radiusLarge,
+      borderWidth: LINE_WIDTH,
+      borderColor: theme.border,
+      backgroundColor: theme.card,
+      overflow: 'hidden',
+    },
+    screenBar: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: theme.captionGap,
+      paddingHorizontal: theme.buttonPaddingSmall,
+      paddingVertical: theme.actionGap,
+      borderBottomWidth: LINE_WIDTH,
+      borderBottomColor: theme.border,
+    },
+    screenDot: {
+      width: theme.switchThumbSmall,
+      height: theme.switchThumbSmall,
+      borderRadius: theme.switchThumbSmall,
+      backgroundColor: theme.border,
+    },
+    screenDotAlt: {
+      width: theme.switchThumbSmall,
+      height: theme.switchThumbSmall,
+      borderRadius: theme.switchThumbSmall,
+      backgroundColor: theme.primary,
+    },
+    screenNav: {
+      color: theme.foreground,
+      fontSize: theme.labelSize,
+      fontWeight: '600',
+      marginLeft: theme.actionGap,
+    },
+    screenNavAlt: {
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+    },
+    screenBody: {
+      padding: theme.buttonPaddingSmall,
+    },
+    screenRows: {
+      gap: theme.actionGap,
+    },
+    screenMetricRow: {
+      flexDirection: 'row',
+      gap: theme.actionGap,
+    },
+    screenMetric: {
+      flex: 1,
+      gap: theme.captionGap,
+      padding: theme.actionGap,
+      borderRadius: theme.radiusMedium,
+      backgroundColor: theme.secondary,
+    },
+    screenMetricValue: {
+      color: theme.foreground,
+      fontSize: theme.titleSize,
+      fontWeight: '700',
+    },
+    screenMetricLabel: {
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+    },
+    screenBars: {
+      flexDirection: 'row',
+      alignItems: 'flex-end',
+      gap: theme.actionGap,
+      height: 72,
+      paddingHorizontal: theme.actionGap,
+      borderRadius: theme.radiusMedium,
+      backgroundColor: theme.secondary,
+    },
+    screenBarItem: {
+      flex: 1,
+      height: 24,
+      borderRadius: theme.radiusMedium,
+      backgroundColor: theme.primary,
+      opacity: LIGHT_TINT_OPACITY,
+    },
+    screenBarTall: {
+      flex: 1,
+      height: 52,
+      borderRadius: theme.radiusMedium,
+      backgroundColor: theme.primary,
+    },
+    screenBarMid: {
+      flex: 1,
+      height: 38,
+      borderRadius: theme.radiusMedium,
+      backgroundColor: theme.primary,
+      opacity: MIDDLE_TINT_OPACITY,
+    },
+    screenLine: {
+      height: theme.actionGap,
+      borderRadius: theme.actionGap,
+      backgroundColor: theme.secondary,
+    },
+    screenLineShort: {
+      width: '58%',
+      height: theme.actionGap,
+      borderRadius: theme.actionGap,
+      backgroundColor: theme.secondary,
+    },
+    screenList: {
+      gap: theme.actionGap,
+    },
+    screenListItem: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: theme.actionGap,
+      padding: theme.actionGap,
+      borderRadius: theme.radiusMedium,
+      backgroundColor: theme.secondary,
+    },
+    screenListSquare: {
+      width: theme.controlHeightSmall,
+      height: theme.controlHeightSmall,
+      borderRadius: theme.radiusMedium,
+      backgroundColor: theme.primary,
+    },
+    screenListSquareAlt: {
+      width: theme.controlHeightSmall,
+      height: theme.controlHeightSmall,
+      borderRadius: theme.radiusMedium,
+      backgroundColor: theme.primary,
+      opacity: MIDDLE_TINT_OPACITY,
+    },
+    screenListLabel: {
+      color: theme.foreground,
+      fontSize: theme.labelSize,
+    },
+    screenColumns: {
+      flexDirection: 'row',
+      gap: theme.actionGap,
+    },
+    screenColumn: {
+      flex: 1,
+      gap: theme.captionGap,
+      padding: theme.actionGap,
+      borderRadius: theme.radiusMedium,
+      backgroundColor: theme.secondary,
+    },
+    screenColumnTitle: {
+      color: theme.foreground,
+      fontSize: theme.labelSize,
+      fontWeight: '600',
+    },
+    screenColumnCard: {
+      height: 44,
+      borderRadius: theme.radiusMedium,
+      backgroundColor: theme.card,
+    },
+    screenColumnCardShort: {
+      height: 28,
+      borderRadius: theme.radiusMedium,
+      backgroundColor: theme.card,
+    },
+    screenChartLabel: {
+      color: theme.foreground,
+      fontSize: theme.titleSize,
+      fontWeight: '600',
+    },
+    screenLineLabel: {
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+    },
+    screenChip: {
+      position: 'absolute',
+      right: theme.actionGap,
+      bottom: theme.actionGap,
+      paddingHorizontal: theme.buttonPaddingSmall,
+      paddingVertical: theme.actionGap,
+      borderRadius: theme.radiusMedium,
+      backgroundColor: theme.primary,
+    },
+    screenChipLabel: {
+      color: theme.primaryForeground,
+      fontSize: theme.labelSize,
+    },
+    phoneFrame: {
+      flexGrow: 0,
+      alignSelf: 'center',
+      width: 220,
+      minHeight: 300,
+      paddingHorizontal: theme.actionGap,
+      paddingTop: theme.actionGap,
+      borderRadius: 32,
+      borderWidth: theme.switchInset + 2,
+      borderColor: theme.border,
+    },
+    phoneNotch: {
+      alignSelf: 'center',
+      width: 64,
+      height: theme.actionGap,
+      borderRadius: theme.actionGap,
+    },
+    phoneStatus: {
+      fontSize: theme.labelSize,
+      textAlign: 'center',
+      marginTop: theme.captionGap,
+    },
+    phoneScreen: {
+      flexGrow: 1,
+      marginTop: theme.actionGap,
+      padding: theme.actionGap,
+      borderRadius: theme.radiusLarge,
+      backgroundColor: theme.background,
+    },
+    phoneHome: {
+      alignSelf: 'center',
+      width: 72,
+      height: theme.switchInset * 2,
+      borderRadius: theme.switchInset,
+      marginTop: theme.actionGap,
+      marginBottom: theme.actionGap,
+    },
+    phoneChat: {
+      gap: theme.actionGap,
+    },
+    phoneBubble: {
+      alignSelf: 'flex-start',
+      maxWidth: '84%',
+      padding: theme.actionGap,
+      borderRadius: theme.radiusMedium,
+      backgroundColor: theme.secondary,
+    },
+    phoneBubbleAlt: {
+      alignSelf: 'flex-end',
+      maxWidth: '84%',
+      padding: theme.actionGap,
+      borderRadius: theme.radiusMedium,
+      backgroundColor: theme.primary,
+    },
+    phoneBubbleLabel: {
+      color: theme.foreground,
+      fontSize: theme.labelSize,
+    },
+    phoneBubbleLabelAlt: {
+      color: theme.primaryForeground,
+      fontSize: theme.labelSize,
+    },
+    phoneTiles: {
+      flexDirection: 'row',
+      gap: theme.actionGap,
+    },
+    phoneTile: {
+      flex: 1,
+      gap: theme.captionGap,
+      padding: theme.actionGap,
+      borderRadius: theme.radiusMedium,
+      backgroundColor: theme.secondary,
+    },
+    phoneTileAlt: {
+      flex: 1,
+      gap: theme.captionGap,
+      padding: theme.actionGap,
+      borderRadius: theme.radiusMedium,
+      backgroundColor: theme.primary,
+    },
+    phoneTileValue: {
+      color: theme.foreground,
+      fontSize: theme.titleSize,
+      fontWeight: '700',
+    },
+    phoneTileValueAlt: {
+      color: theme.primaryForeground,
+    },
+    phoneTileLabel: {
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+    },
+    phoneTileLabelAlt: {
+      color: theme.primaryForeground,
+      fontSize: theme.labelSize,
+    },
+    phoneGallery: {
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      gap: theme.actionGap,
+    },
+    phoneGalleryTile: {
+      width: '46%',
+      height: 88,
+      borderRadius: theme.radiusMedium,
+      backgroundColor: theme.primary,
+    },
+    phoneGalleryTileAlt: {
+      width: '46%',
+      height: 88,
+      borderRadius: theme.radiusMedium,
+      backgroundColor: theme.primary,
+      opacity: MIDDLE_TINT_OPACITY,
+    },
+    phoneGalleryTileWide: {
+      width: '100%',
+      height: 48,
+      borderRadius: theme.radiusMedium,
+      backgroundColor: theme.primary,
+      opacity: LIGHT_TINT_OPACITY,
+    },
+    phoneStore: {
+      gap: theme.actionGap,
+    },
+    phoneHeading: {
+      color: theme.foreground,
+      fontSize: theme.titleSize,
+      fontWeight: '600',
+    },
+    phoneRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: theme.actionGap,
+      padding: theme.actionGap,
+      borderRadius: theme.radiusMedium,
+      backgroundColor: theme.secondary,
+    },
+    phoneRowThumb: {
+      width: theme.controlHeightSmall,
+      height: theme.controlHeightSmall,
+      borderRadius: theme.radiusMedium,
+      backgroundColor: theme.primary,
+    },
+    phoneRowThumbAlt: {
+      width: theme.controlHeightSmall,
+      height: theme.controlHeightSmall,
+      borderRadius: theme.radiusMedium,
+      backgroundColor: theme.primary,
+      opacity: MIDDLE_TINT_OPACITY,
+    },
+    phoneRowLabel: {
+      color: theme.foreground,
+      fontSize: theme.labelSize,
+    },
+    cardsPanel: {
+      flexGrow: 1,
+      flexBasis: 280,
+      gap: theme.actionGap,
+    },
+    cardsStack: {
+      justifyContent: 'center',
+    },
+    cardsGrid: {
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+    },
+    cardsFan: {
+      justifyContent: 'center',
+      transform: [{ rotate: '-3deg' }],
+    },
+    cardsRail: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      overflow: 'hidden',
+    },
+    card: {
+      flexGrow: 1,
+      flexBasis: 120,
+      gap: theme.captionGap,
+      padding: theme.buttonPaddingSmall,
+      borderRadius: theme.radiusMedium,
+      borderWidth: LINE_WIDTH,
+      borderColor: theme.border,
+      backgroundColor: theme.card,
+    },
+    cardLead: {
+      backgroundColor: theme.secondary,
+      borderColor: theme.primaryInk,
+    },
+    cardTitle: {
+      color: theme.foreground,
+      fontSize: theme.labelSize,
+      fontWeight: '600',
+    },
+    cardValue: {
+      color: theme.foreground,
+      fontSize: theme.titleSize,
+      fontWeight: '700',
+    },
+    cardBars: {
+      flexDirection: 'row',
+      alignItems: 'flex-end',
+      gap: theme.switchInset,
+      height: 28,
+    },
+    cardBar: {
+      width: theme.actionGap,
+      height: 12,
+      borderRadius: theme.switchInset,
+      backgroundColor: theme.primary,
+      opacity: LIGHT_TINT_OPACITY,
+    },
+    cardBarTall: {
+      width: theme.actionGap,
+      height: 26,
+      borderRadius: theme.switchInset,
+      backgroundColor: theme.primary,
+    },
+    cardBarMid: {
+      width: theme.actionGap,
+      height: 18,
+      borderRadius: theme.switchInset,
+      backgroundColor: theme.primary,
+      opacity: MIDDLE_TINT_OPACITY,
+    },
+    colorCard: {
+      width: '100%',
+      alignSelf: 'stretch',
+      gap: theme.dialogGap,
+      padding: theme.dialogPadding,
+      borderRadius: theme.radiusLarge,
+    },
+    colorCardCentered: {
+      alignItems: 'center',
+    },
+    colorCardSplit: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      flexWrap: 'wrap',
+    },
+    colorCardStacked: {
+      justifyContent: 'flex-end',
+      minHeight: 340,
+    },
+    colorCardOffset: {
+      width: 'auto',
+      marginLeft: theme.buttonPaddingLarge,
+    },
+    colorInner: {
+      flexGrow: 1,
+      flexBasis: 260,
+      gap: theme.actionGap,
+    },
+    // In a stacked card the basis above would become a fixed height.
+    colorInnerStacked: {
+      flexDirection: 'row',
+      flexBasis: 'auto',
+      alignSelf: 'stretch',
+    },
+    colorMotif: {
+      flexGrow: 0,
+      alignSelf: 'flex-end',
+      width: 160,
+      height: 120,
+    },
+    colorMotifRing: {
+      width: 96,
+      height: 96,
+      borderRadius: 48,
+      borderWidth: theme.controlHeightSmall,
+      opacity: LIGHT_TINT_OPACITY,
+    },
+    colorMotifLine: {
+      height: theme.actionGap,
+      marginTop: theme.actionGap,
+      borderRadius: theme.actionGap,
+      opacity: LIGHT_TINT_OPACITY,
+    },
+    colorMotifLineShort: {
+      width: '60%',
+      height: theme.actionGap,
+      marginTop: theme.switchInset,
+      borderRadius: theme.actionGap,
+      opacity: LIGHT_TINT_OPACITY,
+    },
+    // A row, so the copy's basis stays a width and never becomes a fixed height.
+    simplePanel: {
+      width: '100%',
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      rowGap: theme.dialogGap,
+      paddingHorizontal: theme.buttonPaddingLarge,
+      paddingVertical: theme.dialogGap,
+    },
+    simplePanelCentered: {
+      justifyContent: 'center',
+    },
+    simpleDivider: {
+      width: 96,
+      height: theme.switchInset * 2,
+      borderRadius: theme.switchInset,
+      backgroundColor: theme.primaryInk,
+    },
+    shapesPanel: {
+      flexGrow: 1,
+      flexBasis: 240,
+      minHeight: 220,
+      padding: theme.buttonPaddingLarge,
+      borderRadius: theme.radiusLarge,
+    },
+    shapeCircle: {
+      width: 72,
+      height: 72,
+      borderRadius: 36,
+    },
+    shapeSquare: {
+      width: 64,
+      height: 64,
+      borderRadius: theme.radiusMedium,
+      opacity: MIDDLE_TINT_OPACITY,
+    },
+    shapeDiamond: {
+      width: 64,
+      height: 64,
+      borderRadius: theme.radiusMedium,
+      transform: [{ rotate: '45deg' }],
+    },
+    shapeCaption: {
+      fontSize: theme.labelSize,
+      marginTop: theme.dialogGap,
+    },
+  })
+
+  return looks
+}
+
+type Looks = ReturnType<typeof describeLooks>
 
 export function canSubmitHeroEmail(email: string) {
   return email.trim() != ''
@@ -1700,7 +1799,13 @@ export function readHeroHeaderSpec(
   return HERO_HEADER_SPECS[variant]
 }
 
-function showRowBody(copy: ReactNode, art: ReactNode, alignLook?: ViewStyle) {
+interface RowBodyParts {
+  copy: ReactNode
+  art: ReactNode
+  alignLook?: ViewStyle
+}
+
+function showRowBody({ copy, art, alignLook }: RowBodyParts, looks: Looks) {
   return (
     <View style={[looks.row, alignLook]}>
       {copy}
@@ -1725,79 +1830,37 @@ function readAt(words: readonly string[], index: number): string {
   return words[0] ?? ''
 }
 
-function isDarkTone(tone: HeroHeaderTone): boolean {
-  return tone == 'violet' || tone == 'ink'
-}
-
-function pickTonePlateLook(tone: HeroHeaderTone): ViewStyle {
+function pickTonePalette(tone: HeroHeaderTone, theme: Theme): HeroPalette {
   switch (tone) {
-    case 'violet':
-      return looks.toneViolet
-    case 'ink':
-      return looks.toneInk
-    case 'mint':
-      return looks.toneMint
-    case 'sand':
-      return looks.toneSand
     case 'neutral':
-      return looks.toneNeutral
+      return {
+        plate: theme.secondary,
+        words: theme.foreground,
+        shapes: theme.primary,
+        mainAction: theme.primary,
+        mainActionWords: theme.primaryForeground,
+      }
+
+    case 'brand':
+      return {
+        plate: theme.primary,
+        words: theme.primaryForeground,
+        shapes: theme.primaryForeground,
+        mainAction: theme.primaryForeground,
+        mainActionWords: theme.primary,
+      }
+
+    case 'ink':
+      return {
+        plate: theme.foreground,
+        words: theme.background,
+        shapes: theme.background,
+        mainAction: theme.background,
+        mainActionWords: theme.foreground,
+      }
   }
 }
-
-function pickInkLook(tone: HeroHeaderTone): TextStyle {
-  if (tone == 'neutral') {
-    return looks.inkNeutral
-  }
-
-  if (isDarkTone(tone)) {
-    return looks.inkOnDark
-  }
-
-  return looks.inkFixedDark
-}
-
-function readCopyInk(spec: HeroHeaderSpec): HeroInk {
-  const isCopyOnArt =
-    spec.family == 'colorCard' || spec.family == 'abstractAngles'
-
-  if (isCopyOnArt == false || spec.tone == 'neutral') {
-    return 'page'
-  }
-
-  if (isDarkTone(spec.tone)) {
-    return 'light'
-  }
-
-  return 'dark'
-}
-
-function pickCopyInkLook(ink: HeroInk): TextStyle | null {
-  switch (ink) {
-    case 'page':
-      return null
-    case 'light':
-      return looks.inkOnDark
-    case 'dark':
-      return looks.inkFixedDark
-  }
-}
-
-function pickEyebrowLook(isCentered: boolean, ink: HeroInk) {
-  const centerLook = isCentered && looks.eyebrowPlateCentered
-  const plateLook = [looks.eyebrowPlate, centerLook]
-
-  if (ink == 'light') {
-    return [...plateLook, looks.eyebrowPlateOnDark]
-  }
-
-  if (ink == 'dark') {
-    return [...plateLook, looks.eyebrowPlateOnLight]
-  }
-
-  return plateLook
-}
-
-function pickActionsLook(isCentered: boolean) {
+function pickActionsLook(isCentered: boolean, looks: Looks) {
   if (isCentered) {
     return [looks.actions, looks.actionsCentered]
   }
@@ -1805,7 +1868,7 @@ function pickActionsLook(isCentered: boolean) {
   return looks.actions
 }
 
-function pickPlaceLook(place: HeroHeaderPlace) {
+function pickPlaceLook(place: HeroHeaderPlace, looks: Looks) {
   if (place == 'below') {
     return looks.stackedPart
   }
@@ -1813,7 +1876,7 @@ function pickPlaceLook(place: HeroHeaderPlace) {
   return null
 }
 
-function pickCopyLook(isCentered: boolean) {
+function pickCopyLook(isCentered: boolean, looks: Looks) {
   if (isCentered) {
     return [looks.copy, looks.copyCentered]
   }
@@ -1821,7 +1884,10 @@ function pickCopyLook(isCentered: boolean) {
   return looks.copy
 }
 
-function pickImagePanelLook(index: number): ViewStyle | ViewStyle[] {
+function pickImagePanelLook(
+  index: number,
+  looks: Looks,
+): ViewStyle | ViewStyle[] {
   switch (index) {
     case 1:
       return [looks.artPanel, looks.imageTall]
@@ -1838,7 +1904,10 @@ function pickImagePanelLook(index: number): ViewStyle | ViewStyle[] {
   }
 }
 
-function pickFormPanelLook(index: number): ViewStyle | ViewStyle[] {
+function pickFormPanelLook(
+  index: number,
+  looks: Looks,
+): ViewStyle | ViewStyle[] {
   if (index == 1) {
     return looks.formPanel
   }
@@ -1846,7 +1915,7 @@ function pickFormPanelLook(index: number): ViewStyle | ViewStyle[] {
   return [looks.formPanel, looks.formPanelAlt]
 }
 
-function pickAngleOneLook(index: number): ViewStyle {
+function pickAngleOneLook(index: number, looks: Looks): ViewStyle {
   if (index == 2 || index == 4) {
     return looks.angleBand
   }
@@ -1854,7 +1923,7 @@ function pickAngleOneLook(index: number): ViewStyle {
   return looks.angleOne
 }
 
-function pickAngleTwoLook(index: number): ViewStyle {
+function pickAngleTwoLook(index: number, looks: Looks): ViewStyle {
   if (index == 1 || index == 3) {
     return looks.angleBandAlt
   }
@@ -1891,7 +1960,10 @@ function readPhoneKind(index: number): HeroPhoneKind {
   }
 }
 
-function pickCardsPanelLook(index: number): ViewStyle | ViewStyle[] {
+function pickCardsPanelLook(
+  index: number,
+  looks: Looks,
+): ViewStyle | ViewStyle[] {
   switch (index) {
     case 3:
     case 10:
@@ -1909,6 +1981,7 @@ function pickCardsPanelLook(index: number): ViewStyle | ViewStyle[] {
 function pickCardLook(
   index: number,
   cardIndex: number,
+  looks: Looks,
 ): ViewStyle | ViewStyle[] {
   if (index == 2 || index == 6 || index == 11) {
     if (cardIndex == 0) {
@@ -1919,7 +1992,10 @@ function pickCardLook(
   return looks.card
 }
 
-function pickColorCardLook(index: number): ViewStyle | ViewStyle[] {
+function pickColorCardLook(
+  index: number,
+  looks: Looks,
+): ViewStyle | ViewStyle[] {
   switch (index) {
     case 1:
       return [looks.colorCard, looks.colorCardCentered]
@@ -1932,7 +2008,10 @@ function pickColorCardLook(index: number): ViewStyle | ViewStyle[] {
   }
 }
 
-function pickSimplePanelLook(index: number): ViewStyle | ViewStyle[] {
+function pickSimplePanelLook(
+  index: number,
+  looks: Looks,
+): ViewStyle | ViewStyle[] {
   if (index == 1) {
     return looks.simplePanel
   }
@@ -1940,15 +2019,11 @@ function pickSimplePanelLook(index: number): ViewStyle | ViewStyle[] {
   return [looks.simplePanel, looks.simplePanelCentered]
 }
 
-function pickShapePanelLook(index: number): ViewStyle | ViewStyle[] {
-  if (index == 3) {
-    return [looks.shapesPanel, looks.shapesPanelRight]
-  }
-
-  return looks.shapesPanel
-}
-
-function pickShapeLook(motif: HeroHeaderMotif, index: number): ViewStyle {
+function pickShapeLook(
+  motif: HeroHeaderMotif,
+  index: number,
+  looks: Looks,
+): ViewStyle {
   if (motif == 'circles') {
     return looks.shapeCircle
   }
@@ -2048,23 +2123,23 @@ const HERO_HEADER_SPECS: Readonly<
   Record<MarketingHeroHeaderVariant, HeroHeaderSpec>
 > = {
   'split-image-01': createHeroSpec('splitImage', 1, 'left', 'neutral', {}),
-  'split-image-02': createHeroSpec('splitImage', 2, 'right', 'violet', {
+  'split-image-02': createHeroSpec('splitImage', 2, 'right', 'brand', {
     showProof: true,
   }),
-  'split-image-03': createHeroSpec('splitImage', 3, 'left', 'mint', {
+  'split-image-03': createHeroSpec('splitImage', 3, 'left', 'brand', {
     motif: 'rings',
     showProof: true,
   }),
-  'split-image-04': createHeroSpec('splitImage', 4, 'right', 'sand', {}),
+  'split-image-04': createHeroSpec('splitImage', 4, 'right', 'neutral', {}),
   'split-image-05': createHeroSpec('splitImage', 5, 'left', 'ink', {
     motif: 'tiles',
   }),
-  'split-image-06': createHeroSpec('splitImage', 6, 'right', 'violet', {
+  'split-image-06': createHeroSpec('splitImage', 6, 'right', 'brand', {
     motif: 'wave',
     showProof: true,
   }),
-  'split-form-01': createHeroSpec('splitForm', 1, 'right', 'sand', {}),
-  'split-form-02': createHeroSpec('splitForm', 2, 'left', 'violet', {
+  'split-form-01': createHeroSpec('splitForm', 1, 'right', 'neutral', {}),
+  'split-form-02': createHeroSpec('splitForm', 2, 'left', 'brand', {
     showProof: true,
   }),
   'abstract-angles-01': createHeroSpec(
@@ -2077,11 +2152,11 @@ const HERO_HEADER_SPECS: Readonly<
       place: 'inside',
     },
   ),
-  'abstract-angles-02': createHeroSpec('abstractAngles', 2, 'left', 'violet', {
+  'abstract-angles-02': createHeroSpec('abstractAngles', 2, 'left', 'brand', {
     motif: 'bars',
     place: 'inside',
   }),
-  'abstract-angles-03': createHeroSpec('abstractAngles', 3, 'right', 'mint', {
+  'abstract-angles-03': createHeroSpec('abstractAngles', 3, 'right', 'brand', {
     motif: 'arcs',
     place: 'inside',
   }),
@@ -2092,60 +2167,60 @@ const HERO_HEADER_SPECS: Readonly<
   'screen-mockup-01': createHeroSpec('screenMockup', 1, 'right', 'neutral', {
     place: 'below',
   }),
-  'screen-mockup-02': createHeroSpec('screenMockup', 2, 'right', 'violet', {
+  'screen-mockup-02': createHeroSpec('screenMockup', 2, 'right', 'brand', {
     motif: 'dots',
   }),
-  'screen-mockup-03': createHeroSpec('screenMockup', 3, 'left', 'sand', {
+  'screen-mockup-03': createHeroSpec('screenMockup', 3, 'left', 'neutral', {
     motif: 'bars',
     place: 'below',
   }),
-  'screen-mockup-04': createHeroSpec('screenMockup', 4, 'left', 'mint', {
+  'screen-mockup-04': createHeroSpec('screenMockup', 4, 'left', 'brand', {
     motif: 'tiles',
   }),
   'screen-mockup-05': createHeroSpec('screenMockup', 5, 'right', 'ink', {
     motif: 'dots',
   }),
-  'screen-mockup-06': createHeroSpec('screenMockup', 6, 'right', 'violet', {
+  'screen-mockup-06': createHeroSpec('screenMockup', 6, 'right', 'brand', {
     motif: 'wave',
     place: 'below',
   }),
-  'screen-mockup-07': createHeroSpec('screenMockup', 7, 'left', 'sand', {
+  'screen-mockup-07': createHeroSpec('screenMockup', 7, 'left', 'neutral', {
     motif: 'bars',
   }),
-  'screen-mockup-08': createHeroSpec('screenMockup', 8, 'right', 'mint', {
+  'screen-mockup-08': createHeroSpec('screenMockup', 8, 'right', 'brand', {
     motif: 'rings',
     showProof: true,
   }),
   'iphone-mockup-01': createHeroSpec('iphoneMockup', 1, 'right', 'neutral', {}),
-  'iphone-mockup-02': createHeroSpec('iphoneMockup', 2, 'left', 'violet', {}),
+  'iphone-mockup-02': createHeroSpec('iphoneMockup', 2, 'left', 'brand', {}),
   'iphone-mockup-03': createHeroSpec('iphoneMockup', 3, 'right', 'ink', {
     showProof: true,
   }),
-  'iphone-mockup-04': createHeroSpec('iphoneMockup', 4, 'left', 'mint', {
+  'iphone-mockup-04': createHeroSpec('iphoneMockup', 4, 'left', 'brand', {
     motif: 'dots',
   }),
-  'color-card-01': createHeroSpec('colorCard', 1, 'left', 'violet', {
+  'color-card-01': createHeroSpec('colorCard', 1, 'left', 'brand', {
     isCentered: true,
     place: 'inside',
   }),
   'color-card-02': createHeroSpec('colorCard', 2, 'right', 'ink', {
     place: 'inside',
   }),
-  'color-card-03': createHeroSpec('colorCard', 3, 'left', 'mint', {
+  'color-card-03': createHeroSpec('colorCard', 3, 'left', 'brand', {
     isCentered: true,
     place: 'inside',
     showProof: true,
   }),
-  'color-card-04': createHeroSpec('colorCard', 4, 'left', 'sand', {
+  'color-card-04': createHeroSpec('colorCard', 4, 'left', 'neutral', {
     place: 'inside',
   }),
   'card-mockup-01': createHeroSpec('cardMockup', 1, 'right', 'neutral', {
     cardCount: 2,
   }),
-  'card-mockup-02': createHeroSpec('cardMockup', 2, 'left', 'violet', {
+  'card-mockup-02': createHeroSpec('cardMockup', 2, 'left', 'brand', {
     cardCount: 3,
   }),
-  'card-mockup-03': createHeroSpec('cardMockup', 3, 'right', 'sand', {
+  'card-mockup-03': createHeroSpec('cardMockup', 3, 'right', 'neutral', {
     cardCount: 4,
     place: 'below',
   }),
@@ -2153,10 +2228,10 @@ const HERO_HEADER_SPECS: Readonly<
     cardCount: 2,
     showProof: true,
   }),
-  'card-mockup-05': createHeroSpec('cardMockup', 5, 'left', 'mint', {
+  'card-mockup-05': createHeroSpec('cardMockup', 5, 'left', 'brand', {
     cardCount: 3,
   }),
-  'card-mockup-06': createHeroSpec('cardMockup', 6, 'right', 'violet', {
+  'card-mockup-06': createHeroSpec('cardMockup', 6, 'right', 'brand', {
     cardCount: 4,
   }),
   'card-mockup-07': createHeroSpec('cardMockup', 7, 'left', 'neutral', {
@@ -2164,19 +2239,19 @@ const HERO_HEADER_SPECS: Readonly<
     motif: 'dots',
     place: 'below',
   }),
-  'card-mockup-08': createHeroSpec('cardMockup', 8, 'left', 'sand', {
+  'card-mockup-08': createHeroSpec('cardMockup', 8, 'left', 'neutral', {
     cardCount: 3,
   }),
   'card-mockup-09': createHeroSpec('cardMockup', 9, 'right', 'ink', {
     cardCount: 4,
     showProof: true,
   }),
-  'card-mockup-10': createHeroSpec('cardMockup', 10, 'right', 'mint', {
+  'card-mockup-10': createHeroSpec('cardMockup', 10, 'right', 'brand', {
     cardCount: 3,
     motif: 'rings',
     place: 'below',
   }),
-  'card-mockup-11': createHeroSpec('cardMockup', 11, 'right', 'violet', {
+  'card-mockup-11': createHeroSpec('cardMockup', 11, 'right', 'brand', {
     cardCount: 2,
     motif: 'wave',
   }),
@@ -2188,17 +2263,25 @@ const HERO_HEADER_SPECS: Readonly<
     place: 'inside',
     showProof: true,
   }),
-  'geometric-shapes-01': createHeroSpec('geometricShapes', 1, 'left', 'sand', {
-    motif: 'circles',
-  }),
+  'geometric-shapes-01': createHeroSpec(
+    'geometricShapes',
+    1,
+    'left',
+    'neutral',
+    {
+      motif: 'circles',
+    },
+  ),
   'geometric-shapes-03': createHeroSpec(
     'geometricShapes',
     3,
     'right',
-    'violet',
+    'brand',
     { motif: 'squares', showProof: true },
   ),
-  'geometric-shapes-04': createHeroSpec('geometricShapes', 4, 'left', 'mint', {
+  'geometric-shapes-04': createHeroSpec('geometricShapes', 4, 'left', 'brand', {
     motif: 'triangles',
   }),
 }
+
+prepareLooks(describeLooks)

@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react'
 import { Animated, Pressable, StyleSheet } from 'react-native'
 
 import { Entrance, type EntrancePreset } from './entrance'
-import { theme } from './theme'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
 
 export type SwitchSize = 'medium' | 'small'
@@ -22,12 +23,14 @@ export function Switch({
   size = 'medium',
   entrance = 'rise',
 }: SwitchProps) {
+  const looks = useLooks(describeLooks)
+  const theme = useTheme()
   const isMotionReduced = useReducedMotion()
   const [onProgress] = useState(function createOnProgress() {
     return new Animated.Value(readOnProgress(isOn))
   })
 
-  const chosenSize = pickSwitchSize(size)
+  const chosenSize = pickSwitchSize(size, looks, theme)
 
   const thumbSlide = onProgress.interpolate({
     inputRange: [0, 1],
@@ -103,50 +106,56 @@ const TRACK_WIDTH = 36
 const TRACK_HEIGHT = 20
 const THUMB_SIDE = 16
 
-const looks = StyleSheet.create({
-  track: {
-    justifyContent: 'center',
-    overflow: 'hidden',
-    paddingHorizontal: theme.switchInset,
-    backgroundColor: theme.switchTrack,
-  },
-  trackMedium: {
-    width: TRACK_WIDTH,
-    height: TRACK_HEIGHT,
-    borderRadius: TRACK_HEIGHT,
-  },
-  trackSmall: {
-    width: theme.switchWidthSmall,
-    height: theme.switchHeightSmall,
-    borderRadius: theme.switchHeightSmall,
-  },
-  trackOn: {
-    position: 'absolute',
-    top: 0,
-    bottom: 0,
-    start: 0,
-    end: 0,
-    backgroundColor: theme.primary,
-  },
-  thumb: {
-    backgroundColor: theme.background,
-  },
-  thumbMedium: {
-    width: THUMB_SIDE,
-    height: THUMB_SIDE,
-    borderRadius: THUMB_SIDE,
-  },
-  thumbSmall: {
-    width: theme.switchThumbSmall,
-    height: theme.switchThumbSmall,
-    borderRadius: theme.switchThumbSmall,
-  },
-  disabled: {
-    opacity: theme.disabledOpacity,
-  },
-})
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    track: {
+      justifyContent: 'center',
+      overflow: 'hidden',
+      paddingHorizontal: theme.switchInset,
+      backgroundColor: theme.switchTrack,
+    },
+    trackMedium: {
+      width: TRACK_WIDTH,
+      height: TRACK_HEIGHT,
+      borderRadius: TRACK_HEIGHT,
+    },
+    trackSmall: {
+      width: theme.switchWidthSmall,
+      height: theme.switchHeightSmall,
+      borderRadius: theme.switchHeightSmall,
+    },
+    trackOn: {
+      position: 'absolute',
+      top: 0,
+      bottom: 0,
+      start: 0,
+      end: 0,
+      backgroundColor: theme.primary,
+    },
+    thumb: {
+      backgroundColor: theme.background,
+    },
+    thumbMedium: {
+      width: THUMB_SIDE,
+      height: THUMB_SIDE,
+      borderRadius: THUMB_SIDE,
+    },
+    thumbSmall: {
+      width: theme.switchThumbSmall,
+      height: theme.switchThumbSmall,
+      borderRadius: theme.switchThumbSmall,
+    },
+    disabled: {
+      opacity: theme.disabledOpacity,
+    },
+  })
 
-function pickSwitchSize(size: SwitchSize) {
+  return looks
+}
+
+type Looks = ReturnType<typeof describeLooks>
+
+function pickSwitchSize(size: SwitchSize, looks: Looks, theme: Theme) {
   switch (size) {
     case 'small':
       return {
@@ -166,3 +175,5 @@ function pickSwitchSize(size: SwitchSize) {
       }
   }
 }
+
+prepareLooks(describeLooks)

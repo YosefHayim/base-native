@@ -10,7 +10,8 @@ import {
 } from 'react-native'
 
 import { Entrance, type EntrancePreset } from './entrance'
-import { theme } from './theme'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
 // React Native's TextInput types omit aria-required. Web still reads it.
 declare module 'react-native' {
@@ -91,6 +92,8 @@ export function InputOTP({
   style,
   entrance = 'rise',
 }: InputOTPProps) {
+  const looks = useLooks(describeLooks)
+  const theme = useTheme()
   const [keptCode, setKeptCode] = useState('')
   const [isFocused, setIsFocused] = useState(false)
 
@@ -100,7 +103,7 @@ export function InputOTP({
   const isFieldSuccess = success
   const isFieldRequired = required
   const isEditable = isFieldDisabled == false
-  const disabledLook = pickDisabledLook(isFieldDisabled)
+  const disabledLook = pickDisabledLook(isFieldDisabled, looks)
   const fieldAccess = readFieldAccess(isFieldDisabled, isFieldRequired)
 
   function handleFocusEvent() {
@@ -173,10 +176,13 @@ export function InputOTP({
 }
 
 export function InputOTPGroup({ children, style }: InputOTPGroupProps) {
+  const looks = useLooks(describeLooks)
+
   return <View style={[looks.group, style]}>{children}</View>
 }
 
 function SlotCharacter({ character }: SlotCharacterProps) {
+  const looks = useLooks(describeLooks)
   const isSlotEmpty = character == null
 
   if (isSlotEmpty) {
@@ -187,6 +193,7 @@ function SlotCharacter({ character }: SlotCharacterProps) {
 }
 
 function SlotCaret({ isShown }: SlotCaretProps) {
+  const looks = useLooks(describeLooks)
   const isCaretHidden = isShown == false
 
   if (isCaretHidden) {
@@ -201,6 +208,7 @@ function SlotCaret({ isShown }: SlotCaretProps) {
 }
 
 export function InputOTPSlot({ index, style }: InputOTPSlotProps) {
+  const looks = useLooks(describeLooks)
   const shared = useContext(sharedCodeField) ?? throwMissingCodeField()
   const character = readSlotCharacter(shared.code, index)
 
@@ -210,11 +218,14 @@ export function InputOTPSlot({ index, style }: InputOTPSlotProps) {
     isFocused: shared.isFocused,
     maxLength: shared.maxLength,
   })
-  const borderLook = pickSlotBorder({
-    isCaretSlot,
-    isInvalid: shared.isInvalid,
-    isSuccess: shared.isSuccess,
-  })
+  const borderLook = pickSlotBorder(
+    {
+      isCaretSlot,
+      isInvalid: shared.isInvalid,
+      isSuccess: shared.isSuccess,
+    },
+    looks,
+  )
 
   return (
     <View style={[looks.slot, borderLook, style]}>
@@ -225,6 +236,8 @@ export function InputOTPSlot({ index, style }: InputOTPSlotProps) {
 }
 
 export function InputOTPSeparator({ style }: InputOTPSeparatorProps) {
+  const looks = useLooks(describeLooks)
+
   return <View accessible={false} style={[looks.separator, style]} />
 }
 
@@ -237,94 +250,100 @@ const slotBorderWidth = 1
 const successBorderColor = '#16a34a'
 const SLOT_RING_OFFSET = 0
 
-const looks = StyleSheet.create({
-  field: {
-    position: 'relative',
-    alignSelf: 'flex-start',
-  },
-  slots: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: theme.captionGap,
-  },
-  hiddenField: {
-    position: 'absolute',
-    top: 0,
-    right: 0,
-    bottom: 0,
-    left: 0,
-    margin: 0,
-    padding: 0,
-    borderWidth: 0,
-    opacity: 0,
-    outlineStyle: 'solid',
-    outlineWidth: 0,
-    outlineColor: theme.transparent,
-    color: theme.transparent,
-    backgroundColor: theme.transparent,
-  },
-  disabled: {
-    opacity: theme.disabledOpacity,
-  },
-  group: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: slotGap,
-  },
-  slot: {
-    position: 'relative',
-    width: theme.controlHeight,
-    height: theme.controlHeight,
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderWidth: slotBorderWidth,
-    borderColor: theme.input,
-    borderRadius: theme.radiusMedium,
-    backgroundColor: theme.background,
-  },
-  slotActive: {
-    borderColor: theme.ring,
-    boxShadow: [
-      {
-        offsetX: SLOT_RING_OFFSET,
-        offsetY: SLOT_RING_OFFSET,
-        blurRadius: SLOT_RING_OFFSET,
-        spreadDistance: theme.focusRingWidth,
-        color: theme.focusRing,
-      },
-    ],
-  },
-  slotInvalid: {
-    borderColor: theme.destructive,
-  },
-  slotSuccess: {
-    borderColor: successBorderColor,
-  },
-  character: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-    fontWeight: '500',
-  },
-  caretFrame: {
-    position: 'absolute',
-    top: 0,
-    right: 0,
-    bottom: 0,
-    left: 0,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  caret: {
-    width: caretWidth,
-    height: caretHeight,
-    backgroundColor: theme.foreground,
-  },
-  separator: {
-    width: separatorWidth,
-    height: separatorHeight,
-    backgroundColor: theme.border,
-  },
-})
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    field: {
+      position: 'relative',
+      alignSelf: 'flex-start',
+    },
+    slots: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: theme.captionGap,
+    },
+    hiddenField: {
+      position: 'absolute',
+      top: 0,
+      right: 0,
+      bottom: 0,
+      left: 0,
+      margin: 0,
+      padding: 0,
+      borderWidth: 0,
+      opacity: 0,
+      outlineStyle: 'solid',
+      outlineWidth: 0,
+      outlineColor: theme.transparent,
+      color: theme.transparent,
+      backgroundColor: theme.transparent,
+    },
+    disabled: {
+      opacity: theme.disabledOpacity,
+    },
+    group: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: slotGap,
+    },
+    slot: {
+      position: 'relative',
+      width: theme.controlHeight,
+      height: theme.controlHeight,
+      alignItems: 'center',
+      justifyContent: 'center',
+      borderWidth: slotBorderWidth,
+      borderColor: theme.input,
+      borderRadius: theme.radiusMedium,
+      backgroundColor: theme.background,
+    },
+    slotActive: {
+      borderColor: theme.ring,
+      boxShadow: [
+        {
+          offsetX: SLOT_RING_OFFSET,
+          offsetY: SLOT_RING_OFFSET,
+          blurRadius: SLOT_RING_OFFSET,
+          spreadDistance: theme.focusRingWidth,
+          color: theme.focusRing,
+        },
+      ],
+    },
+    slotInvalid: {
+      borderColor: theme.destructive,
+    },
+    slotSuccess: {
+      borderColor: successBorderColor,
+    },
+    character: {
+      color: theme.foreground,
+      fontSize: theme.labelSize,
+      fontWeight: '500',
+    },
+    caretFrame: {
+      position: 'absolute',
+      top: 0,
+      right: 0,
+      bottom: 0,
+      left: 0,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    caret: {
+      width: caretWidth,
+      height: caretHeight,
+      backgroundColor: theme.foreground,
+    },
+    separator: {
+      width: separatorWidth,
+      height: separatorHeight,
+      backgroundColor: theme.border,
+    },
+  })
+
+  return looks
+}
+
+type Looks = ReturnType<typeof describeLooks>
 
 function clipTypedCode(typed: string, maxLength: number): string {
   const isTooLong = typed.length > maxLength
@@ -368,7 +387,7 @@ function readSlotCharacter(code: string, index: number): string | null {
   return code.slice(index, index + 1)
 }
 
-function pickDisabledLook(isDisabled: boolean) {
+function pickDisabledLook(isDisabled: boolean, looks: Looks) {
   const isFieldDisabled = isDisabled
 
   if (isFieldDisabled) {
@@ -378,7 +397,7 @@ function pickDisabledLook(isDisabled: boolean) {
   return null
 }
 
-function pickSlotBorder(check: SlotBorderCheck) {
+function pickSlotBorder(check: SlotBorderCheck, looks: Looks) {
   const isInvalidBorder = check.isInvalid
 
   if (isInvalidBorder) {
@@ -415,3 +434,5 @@ function throwMissingCodeField(): never {
 }
 
 const sharedCodeField = createContext<CodeFieldShared | null>(null)
+
+prepareLooks(describeLooks)

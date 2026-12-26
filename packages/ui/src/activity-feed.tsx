@@ -19,11 +19,12 @@ import { Avatar, AvatarFallback, pickAvatarSize } from './avatar'
 import { Entrance, type EntrancePreset } from './entrance'
 import { FileIcon } from './file-icon'
 import { Separator } from './separator'
-import { theme } from './theme'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks } from './theme-provider'
 
 export type ActivityFeedLayout = 'divided' | 'connected' | 'spaced'
 
-type FeedLook = (typeof looks)['stacked'] | (typeof looks)['spaced']
+type FeedLook = Looks['stacked'] | Looks['spaced']
 
 interface ActivityMessageProps {
   message: string | null
@@ -63,6 +64,7 @@ interface ActivityFeedProps {
 }
 
 function ActivityMessage({ message }: ActivityMessageProps) {
+  const looks = useLooks(describeLooks)
   const isMessageMissing = message == null
 
   if (isMessageMissing) {
@@ -73,6 +75,7 @@ function ActivityMessage({ message }: ActivityMessageProps) {
 }
 
 function ActivityFileName({ fileName, fileKind }: ActivityFileNameProps) {
+  const looks = useLooks(describeLooks)
   const isFileNameMissing = fileName == null
 
   if (isFileNameMissing) {
@@ -90,6 +93,7 @@ function ActivityFileName({ fileName, fileKind }: ActivityFileNameProps) {
 }
 
 function ActivityConnector({ isConnectorShown }: ActivityConnectorProps) {
+  const looks = useLooks(describeLooks)
   const isConnectorHidden = isConnectorShown == false
 
   if (isConnectorHidden) {
@@ -100,6 +104,7 @@ function ActivityConnector({ isConnectorShown }: ActivityConnectorProps) {
 }
 
 function ActivityUnreadDot({ isUnread, unreadLabel }: ActivityUnreadDotProps) {
+  const looks = useLooks(describeLooks)
   const isRead = isUnread == false
 
   if (isRead) {
@@ -126,11 +131,20 @@ export function ActivityFeedItem({
   isUnread = false,
   isConnectorShown = false,
 }: ActivityFeedItemProps) {
+  const looks = useLooks(describeLooks)
   const [isStillUnread, setIsStillUnread] = useState(isUnread)
   const initial = personName.slice(0, 1)
 
   function markRead() {
     setIsStillUnread(false)
+  }
+
+  function pickActivityLook({ pressed }: { pressed: boolean }) {
+    if (pressed) {
+      return [looks.activity, looks.activityPressed]
+    }
+
+    return looks.activity
   }
 
   return (
@@ -174,6 +188,7 @@ export function ActivityFeed({
   style,
   entrance = 'rise',
 }: ActivityFeedProps) {
+  const looks = useLooks(describeLooks)
   const activityCount = Children.count(children)
   const lastIndex = activityCount - 1
 
@@ -238,7 +253,7 @@ export function ActivityFeed({
   }
 
   const activities = Children.map(children, showActivity)
-  const feedLook = pickFeedLook(layout)
+  const feedLook = pickFeedLook(layout, looks)
 
   return (
     <Entrance preset={entrance} style={feedLook}>
@@ -249,115 +264,113 @@ export function ActivityFeed({
 
 const hairline = 1
 const unreadDotSide = 8
-const avatarSide = pickAvatarSize('default')
 const unreadDotRadius = unreadDotSide / 2
-const activityMinHeight = avatarSide + theme.dialogGap
 const pressedOpacity = 0.7
 
-function pickActivityLook({ pressed }: { pressed: boolean }) {
-  if (pressed) {
-    return [looks.activity, looks.activityPressed]
-  }
+function describeLooks(theme: Theme) {
+  const avatarSide = pickAvatarSize('default', theme)
 
-  return looks.activity
+  const looks = StyleSheet.create({
+    stacked: {
+      alignSelf: 'stretch',
+      width: '100%',
+    },
+    spaced: {
+      alignSelf: 'stretch',
+      width: '100%',
+      gap: theme.dialogGap,
+    },
+    dividedActivity: {
+      gap: theme.dialogGap,
+    },
+    activity: {
+      position: 'relative',
+      flexDirection: 'row',
+      alignItems: 'stretch',
+      gap: theme.dialogGap,
+      minHeight: avatarSide + theme.dialogGap,
+    },
+    activityPressed: {
+      opacity: pressedOpacity,
+    },
+    rail: {
+      width: avatarSide,
+      flexShrink: 0,
+      alignItems: 'center',
+      alignSelf: 'stretch',
+    },
+    connector: {
+      width: hairline,
+      flexGrow: 1,
+      marginTop: theme.captionGap,
+      backgroundColor: theme.border,
+    },
+    details: {
+      flex: 1,
+      gap: theme.actionGap,
+    },
+    connectedDetails: {
+      paddingBottom: theme.dialogGap,
+    },
+    heading: {
+      flexDirection: 'row',
+      alignItems: 'flex-start',
+      gap: theme.captionGap,
+    },
+    sentence: {
+      flex: 1,
+      minWidth: 0,
+      fontSize: theme.labelSize,
+    },
+    personName: {
+      color: theme.foreground,
+      fontSize: theme.labelSize,
+      fontWeight: '500',
+    },
+    action: {
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+    },
+    timeLabel: {
+      fontVariant: ['tabular-nums'],
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+    },
+    message: {
+      color: theme.foreground,
+      fontSize: theme.bodySize,
+    },
+    fileLine: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      alignSelf: 'flex-start',
+      maxWidth: '100%',
+      gap: theme.actionGap,
+      padding: theme.actionGap,
+      borderWidth: hairline,
+      borderColor: theme.border,
+      borderRadius: theme.radiusMedium,
+    },
+    fileName: {
+      flexShrink: 1,
+      color: theme.foreground,
+      fontSize: theme.labelSize,
+    },
+    unreadDot: {
+      marginTop: theme.captionGap,
+      width: unreadDotSide,
+      height: unreadDotSide,
+      borderRadius: unreadDotRadius,
+      backgroundColor: theme.primary,
+    },
+  })
+
+  return looks
 }
 
-const looks = StyleSheet.create({
-  stacked: {
-    alignSelf: 'stretch',
-    width: '100%',
-  },
-  spaced: {
-    alignSelf: 'stretch',
-    width: '100%',
-    gap: theme.dialogGap,
-  },
-  dividedActivity: {
-    gap: theme.dialogGap,
-  },
-  activity: {
-    position: 'relative',
-    flexDirection: 'row',
-    alignItems: 'stretch',
-    gap: theme.dialogGap,
-    minHeight: activityMinHeight,
-  },
-  activityPressed: {
-    opacity: pressedOpacity,
-  },
-  rail: {
-    width: avatarSide,
-    flexShrink: 0,
-    alignItems: 'center',
-    alignSelf: 'stretch',
-  },
-  connector: {
-    width: hairline,
-    flexGrow: 1,
-    marginTop: theme.captionGap,
-    backgroundColor: theme.border,
-  },
-  details: {
-    flex: 1,
-    gap: theme.actionGap,
-  },
-  connectedDetails: {
-    paddingBottom: theme.dialogGap,
-  },
-  heading: {
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-    gap: theme.captionGap,
-  },
-  sentence: {
-    flex: 1,
-    minWidth: 0,
-    fontSize: theme.labelSize,
-  },
-  personName: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-    fontWeight: '500',
-  },
-  action: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-  },
-  timeLabel: {
-    fontVariant: ['tabular-nums'],
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-  },
-  message: {
-    color: theme.foreground,
-    fontSize: theme.bodySize,
-  },
-  fileLine: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    alignSelf: 'flex-start',
-    maxWidth: '100%',
-    gap: theme.actionGap,
-    padding: theme.actionGap,
-    borderWidth: hairline,
-    borderColor: theme.border,
-    borderRadius: theme.radiusMedium,
-  },
-  fileName: {
-    flexShrink: 1,
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-  },
-  unreadDot: {
-    marginTop: theme.captionGap,
-    width: unreadDotSide,
-    height: unreadDotSide,
-    borderRadius: unreadDotRadius,
-    backgroundColor: theme.foreground,
-  },
-})
+type Looks = ReturnType<typeof describeLooks>
 
-function pickFeedLook(layout: ActivityFeedLayout): FeedLook {
+function pickFeedLook(layout: ActivityFeedLayout, looks: Looks): FeedLook {
   switch (layout) {
     case 'divided':
       return looks.stacked
@@ -375,3 +388,5 @@ function isActivityElement(
 ): child is ReactElement<ActivityFeedItemProps> {
   return isValidElement(child)
 }
+
+prepareLooks(describeLooks)

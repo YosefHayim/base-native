@@ -13,7 +13,8 @@ import {
 import { Badge } from './badge'
 import { Button, type ButtonVariant } from './button'
 import { Entrance, type EntrancePreset } from './entrance'
-import { theme } from './theme'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks } from './theme-provider'
 
 export type MarketingTeamVariant =
   | 'simple01'
@@ -131,7 +132,8 @@ function TeamPicture({
   initials,
   shape,
 }: TeamPictureProps) {
-  const chosen = pickPictureLooks(shape)
+  const looks = useLooks(describeLooks)
+  const chosen = pickPictureLooks(shape, looks)
 
   const isPictureMissing = imageAddress == null
 
@@ -156,6 +158,7 @@ function TeamPicture({
 }
 
 function TeamActions({ copy, tone }: TeamActionsProps) {
+  const looks = useLooks(describeLooks)
   // Glass actions sit on a dark picture in both themes, where a primary button vanishes in light.
   let primaryVariant: ButtonVariant = 'primary'
 
@@ -190,6 +193,7 @@ function TeamActions({ copy, tone }: TeamActionsProps) {
 }
 
 function TeamHeading({ align, copy, showActions, tone }: TeamHeadingProps) {
+  const looks = useLooks(describeLooks)
   const isCentered = align == 'center'
   const alignedLook = isCentered ? looks.headingCenter : looks.headingLeft
   const textAlignLook = isCentered ? looks.textCenter : looks.textLeft
@@ -212,6 +216,8 @@ function TeamHeading({ align, copy, showActions, tone }: TeamHeadingProps) {
 }
 
 function TeamRoundMember({ member }: NamedMemberProps) {
+  const looks = useLooks(describeLooks)
+
   return (
     <View style={looks.centeredColumn}>
       <TeamPicture
@@ -227,6 +233,8 @@ function TeamRoundMember({ member }: NamedMemberProps) {
 }
 
 function TeamBioMember({ actionLabel, member }: BioMemberProps) {
+  const looks = useLooks(describeLooks)
+
   return (
     <View style={looks.card}>
       <TeamPicture
@@ -246,6 +254,8 @@ function TeamBioMember({ actionLabel, member }: BioMemberProps) {
 }
 
 function TeamPanelMember({ member }: NamedMemberProps) {
+  const looks = useLooks(describeLooks)
+
   return (
     <View style={looks.panel}>
       <TeamPicture
@@ -265,6 +275,8 @@ function TeamPanelMember({ member }: NamedMemberProps) {
 }
 
 function TeamRowMember({ actionLabel, member }: BioMemberProps) {
+  const looks = useLooks(describeLooks)
+
   return (
     <View style={looks.rowMember}>
       <TeamPicture
@@ -284,6 +296,7 @@ function TeamRowMember({ actionLabel, member }: BioMemberProps) {
 }
 
 function TeamOverlayMember({ member, tone }: OverlayMemberProps) {
+  const looks = useLooks(describeLooks)
   const isGlass = tone == 'glass'
   const plateLook = isGlass ? looks.glassOverlay : looks.darkOverlay
 
@@ -304,6 +317,8 @@ function TeamOverlayMember({ member, tone }: OverlayMemberProps) {
 }
 
 function TeamWideMember({ member }: NamedMemberProps) {
+  const looks = useLooks(describeLooks)
+
   return (
     <View style={looks.wideCard}>
       <TeamPicture
@@ -322,6 +337,8 @@ function TeamWideMember({ member }: NamedMemberProps) {
 }
 
 function TeamCompactMember({ member }: NamedMemberProps) {
+  const looks = useLooks(describeLooks)
+
   return (
     <View style={looks.compactRow}>
       <TeamPicture
@@ -339,6 +356,8 @@ function TeamCompactMember({ member }: NamedMemberProps) {
 }
 
 function TeamBadgeMember({ member }: NamedMemberProps) {
+  const looks = useLooks(describeLooks)
+
   return (
     <View style={looks.centeredColumn}>
       <TeamPicture
@@ -356,6 +375,8 @@ function TeamBadgeMember({ member }: NamedMemberProps) {
 }
 
 function TeamGlassMember({ member }: NamedMemberProps) {
+  const looks = useLooks(describeLooks)
+
   return (
     <View style={looks.glassCard}>
       <TeamPicture
@@ -387,7 +408,7 @@ function showCollagePicture({ member }: OptionalPictureProps) {
   )
 }
 
-function showSimple01(copy: MarketingTeamCopy, tone: TeamTone) {
+function showSimple01(copy: MarketingTeamCopy, tone: TeamTone, looks: Looks) {
   function showCell(member: TeamMember) {
     return (
       <View key={member.id} style={looks.cellThree}>
@@ -404,7 +425,7 @@ function showSimple01(copy: MarketingTeamCopy, tone: TeamTone) {
   )
 }
 
-function showSimple02(copy: MarketingTeamCopy, tone: TeamTone) {
+function showSimple02(copy: MarketingTeamCopy, tone: TeamTone, looks: Looks) {
   function showCell(member: TeamMember) {
     return (
       <View key={member.id} style={looks.cellTwo}>
@@ -422,7 +443,7 @@ function showSimple02(copy: MarketingTeamCopy, tone: TeamTone) {
   )
 }
 
-function showSimple03(copy: MarketingTeamCopy, tone: TeamTone) {
+function showSimple03(copy: MarketingTeamCopy, tone: TeamTone, looks: Looks) {
   function showRow(member: TeamMember) {
     return (
       <TeamRowMember
@@ -442,7 +463,7 @@ function showSimple03(copy: MarketingTeamCopy, tone: TeamTone) {
   )
 }
 
-function showSimple04(copy: MarketingTeamCopy, tone: TeamTone) {
+function showSimple04(copy: MarketingTeamCopy, tone: TeamTone, looks: Looks) {
   function showCell(member: TeamMember) {
     return (
       <View key={member.id} style={looks.cellTwo}>
@@ -459,7 +480,11 @@ function showSimple04(copy: MarketingTeamCopy, tone: TeamTone) {
   )
 }
 
-function showImageCard01(copy: MarketingTeamCopy, tone: TeamTone) {
+function showImageCard01(
+  copy: MarketingTeamCopy,
+  tone: TeamTone,
+  looks: Looks,
+) {
   function showCell(member: TeamMember) {
     return (
       <View key={member.id} style={looks.cellThree}>
@@ -477,7 +502,11 @@ function showImageCard01(copy: MarketingTeamCopy, tone: TeamTone) {
   )
 }
 
-function showImageCard02(copy: MarketingTeamCopy, tone: TeamTone) {
+function showImageCard02(
+  copy: MarketingTeamCopy,
+  tone: TeamTone,
+  looks: Looks,
+) {
   function showCell(member: TeamMember) {
     return (
       <View key={member.id} style={looks.cellTwo}>
@@ -497,6 +526,7 @@ function showImageCard02(copy: MarketingTeamCopy, tone: TeamTone) {
 function showImageCard03(
   copy: MarketingTeamCopy,
   tone: TeamTone,
+  looks: Looks,
 ): ReactElement {
   const remainingMembers = copy.members.slice(1, 3)
 
@@ -534,7 +564,11 @@ function showImageCard03(
   )
 }
 
-function showImageCard04(copy: MarketingTeamCopy, tone: TeamTone) {
+function showImageCard04(
+  copy: MarketingTeamCopy,
+  tone: TeamTone,
+  looks: Looks,
+) {
   function showCell(member: TeamMember) {
     return (
       <View key={member.id} style={looks.cellFour}>
@@ -552,7 +586,7 @@ function showImageCard04(copy: MarketingTeamCopy, tone: TeamTone) {
   )
 }
 
-function showGlass01(copy: MarketingTeamCopy, tone: TeamTone) {
+function showGlass01(copy: MarketingTeamCopy, tone: TeamTone, looks: Looks) {
   return (
     <View style={looks.section}>
       <View style={looks.hero}>
@@ -571,7 +605,7 @@ function showGlass01(copy: MarketingTeamCopy, tone: TeamTone) {
   )
 }
 
-function showGlass02(copy: MarketingTeamCopy, tone: TeamTone) {
+function showGlass02(copy: MarketingTeamCopy, tone: TeamTone, looks: Looks) {
   function showCell(member: TeamMember) {
     return (
       <View key={member.id} style={looks.cellThree}>
@@ -601,7 +635,7 @@ function showGlass02(copy: MarketingTeamCopy, tone: TeamTone) {
   )
 }
 
-function showGlass03(copy: MarketingTeamCopy, tone: TeamTone) {
+function showGlass03(copy: MarketingTeamCopy, tone: TeamTone, looks: Looks) {
   function showCopyMember(member: TeamMember) {
     return <TeamCompactMember key={member.id} member={member} />
   }
@@ -649,7 +683,7 @@ function showGlass03(copy: MarketingTeamCopy, tone: TeamTone) {
   )
 }
 
-function showGlass04(copy: MarketingTeamCopy, tone: TeamTone) {
+function showGlass04(copy: MarketingTeamCopy, tone: TeamTone, looks: Looks) {
   function showCell(member: TeamMember) {
     return (
       <View key={member.id} style={looks.cellTwo}>
@@ -685,7 +719,7 @@ function showGlass04(copy: MarketingTeamCopy, tone: TeamTone) {
   )
 }
 
-function showCollage01(copy: MarketingTeamCopy, tone: TeamTone) {
+function showCollage01(copy: MarketingTeamCopy, tone: TeamTone, looks: Looks) {
   const collageMembers = copy.members.slice(0, 3)
 
   function showListMember(member: TeamMember) {
@@ -723,7 +757,7 @@ function showCollage01(copy: MarketingTeamCopy, tone: TeamTone) {
   )
 }
 
-function showCollage02(copy: MarketingTeamCopy, tone: TeamTone) {
+function showCollage02(copy: MarketingTeamCopy, tone: TeamTone, looks: Looks) {
   function showTile(member: TeamMember) {
     return (
       <View key={member.id} style={looks.collageTile}>
@@ -748,11 +782,10 @@ export function MarketingTeamSections({
   onPrimaryPress,
   onSecondaryPress,
 }: MarketingTeamSectionsProps) {
-  const layout = readTeamLayout(variant)
-  const tone: TeamTone = layout.family == 'glass' ? 'glass' : 'default'
+  const looks = useLooks(describeLooks)
   const content: TeamContent = { ...copy, onPrimaryPress, onSecondaryPress }
 
-  const body = showTeamBody(variant, content, tone)
+  const body = showTeamBody(variant, content, looks)
 
   return (
     <Entrance preset={entrance} style={[looks.fill, style]}>
@@ -761,419 +794,425 @@ export function MarketingTeamSections({
   )
 }
 
-const looks = StyleSheet.create({
-  fill: {
-    width: '100%',
-  },
-  section: {
-    alignSelf: 'stretch',
-    gap: theme.dialogGap,
-    width: '100%',
-  },
-  grid: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: theme.dialogGap,
-    width: '100%',
-    marginTop: theme.actionGap,
-  },
-  cellTwo: {
-    flexBasis: 260,
-    flexGrow: 1,
-  },
-  cellThree: {
-    flexBasis: 180,
-    flexGrow: 1,
-  },
-  cellFour: {
-    flexBasis: 140,
-    flexGrow: 1,
-  },
-  heading: {
-    gap: theme.captionGap,
-    maxWidth: 640,
-    width: '100%',
-  },
-  headingCenter: {
-    alignItems: 'center',
-  },
-  headingLeft: {
-    alignItems: 'flex-start',
-  },
-  textLeft: {
-    textAlign: 'left',
-  },
-  textCenter: {
-    textAlign: 'center',
-  },
-  eyebrow: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-    fontWeight: '600',
-  },
-  eyebrowGlass: {
-    color: theme.viewerInk,
-    fontSize: theme.labelSize,
-    fontWeight: '600',
-  },
-  title: {
-    color: theme.foreground,
-    fontSize: theme.pageTitleSize,
-    fontWeight: '600',
-  },
-  titleGlass: {
-    color: theme.viewerInk,
-    fontSize: theme.pageTitleSize,
-    fontWeight: '600',
-  },
-  supporting: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-    lineHeight: 20,
-  },
-  supportingGlass: {
-    color: theme.viewerInk,
-    fontSize: theme.labelSize,
-    lineHeight: 20,
-  },
-  actions: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: theme.actionGap,
-    marginTop: theme.actionGap,
-  },
-  centeredColumn: {
-    alignItems: 'center',
-    gap: theme.captionGap,
-  },
-  grow: {
-    flexGrow: 1,
-    flexShrink: 1,
-  },
-  memberName: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-    fontWeight: '600',
-  },
-  memberRole: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-    marginBottom: 4,
-  },
-  memberBio: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-    lineHeight: 20,
-  },
-  memberLocation: {
-    color: theme.mutedForeground,
-    fontSize: 12,
-    marginTop: 4,
-  },
-  link: {
-    color: theme.primary,
-    fontSize: theme.labelSize,
-    fontWeight: '500',
-  },
-  card: {
-    backgroundColor: theme.card,
-    borderRadius: theme.radiusLarge,
-    borderWidth: 1,
-    borderColor: theme.border,
-    gap: theme.actionGap,
-    padding: theme.dialogGap,
-    width: '100%',
-  },
-  panel: {
-    alignItems: 'center',
-    backgroundColor: theme.card,
-    borderRadius: theme.radiusMedium,
-    borderWidth: 1,
-    borderColor: theme.border,
-    flexDirection: 'row',
-    gap: theme.dialogGap,
-    padding: theme.dialogGap,
-    width: '100%',
-  },
-  list: {
-    gap: theme.actionGap,
-    width: '100%',
-  },
-  rowMember: {
-    flexWrap: 'wrap',
-    alignItems: 'center',
-    borderBottomWidth: 1,
-    borderBottomColor: theme.border,
-    flexDirection: 'row',
-    gap: theme.dialogGap,
-    paddingVertical: theme.actionGap,
-    width: '100%',
-  },
-  overlayCard: {
-    borderRadius: theme.radiusLarge,
-    overflow: 'hidden',
-    position: 'relative',
-    width: '100%',
-  },
-  darkOverlay: {
-    backgroundColor: theme.viewerControl,
-    bottom: 0,
-    gap: theme.captionGap,
-    padding: theme.dialogGap,
-    position: 'absolute',
-    start: 0,
-    end: 0,
-  },
-  glassOverlay: {
-    borderColor: theme.ring,
-    borderRadius: theme.radiusMedium,
-    borderWidth: 1,
-    backgroundColor: theme.viewerControl,
-    bottom: theme.actionGap,
-    gap: theme.captionGap,
-    padding: theme.dialogGap,
-    position: 'absolute',
-    start: theme.actionGap,
-    end: theme.actionGap,
-  },
-  overlayName: {
-    color: theme.viewerInk,
-    fontSize: theme.bodySize,
-    fontWeight: '600',
-  },
-  overlayRole: {
-    color: theme.viewerInk,
-    fontSize: theme.labelSize,
-  },
-  wideCard: {
-    alignItems: 'center',
-    backgroundColor: theme.card,
-    borderRadius: theme.radiusMedium,
-    borderWidth: 1,
-    borderColor: theme.border,
-    flexDirection: 'row',
-    gap: theme.dialogGap,
-    padding: theme.dialogGap,
-    width: '100%',
-  },
-  compactRow: {
-    alignItems: 'center',
-    flexDirection: 'row',
-    gap: theme.actionGap,
-    width: '100%',
-  },
-  featureRow: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: theme.dialogGap,
-    width: '100%',
-  },
-  featureMain: {
-    gap: theme.actionGap,
-    flexBasis: 280,
-    flexGrow: 3,
-  },
-  featureSide: {
-    gap: theme.dialogGap,
-    flexBasis: 200,
-    flexGrow: 2,
-  },
-  hero: {
-    alignItems: 'center',
-    borderRadius: theme.radiusLarge,
-    justifyContent: 'center',
-    minHeight: 320,
-    overflow: 'hidden',
-    padding: theme.dialogPadding,
-    position: 'relative',
-    width: '100%',
-  },
-  heroVeil: {
-    ...StyleSheet.absoluteFill,
-    backgroundColor: theme.scrim,
-  },
-  heroPanel: {
-    borderColor: theme.ring,
-    borderRadius: theme.radiusLarge,
-    borderWidth: 1,
-    gap: theme.captionGap,
-    maxWidth: 560,
-    padding: theme.dialogPadding,
-    width: '100%',
-  },
-  heroStack: {
-    gap: theme.dialogGap,
-    width: '100%',
-  },
-  glassCard: {
-    alignItems: 'center',
-    backgroundColor: theme.scrim,
-    borderColor: theme.ring,
-    borderRadius: theme.radiusMedium,
-    borderWidth: 1,
-    gap: theme.captionGap,
-    padding: theme.dialogGap,
-    width: '100%',
-  },
-  glassName: {
-    color: theme.viewerInk,
-    fontSize: theme.labelSize,
-    fontWeight: '600',
-  },
-  glassRole: {
-    color: theme.viewerInk,
-    fontSize: theme.labelSize,
-  },
-  splitRow: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: theme.dialogGap,
-    width: '100%',
-  },
-  splitPicture: {
-    borderRadius: theme.radiusLarge,
-    justifyContent: 'flex-end',
-    minHeight: 320,
-    overflow: 'hidden',
-    padding: theme.dialogPadding,
-    position: 'relative',
-    flexBasis: 260,
-    flexGrow: 1,
-  },
-  splitPlate: {
-    backgroundColor: theme.scrim,
-    borderColor: theme.border,
-    borderRadius: theme.radiusMedium,
-    borderWidth: 1,
-    gap: theme.captionGap,
-    padding: theme.dialogGap,
-  },
-  splitPlateGlass: {
-    borderColor: theme.ring,
-  },
-  splitCopy: {
-    gap: theme.dialogGap,
-    flexBasis: 260,
-    flexGrow: 1,
-  },
-  collageLeft: {
-    flexDirection: 'row',
-    gap: theme.actionGap,
-    height: 280,
-    flexBasis: 260,
-    flexGrow: 1,
-  },
-  collageLarge: {
-    borderRadius: theme.radiusLarge,
-    overflow: 'hidden',
-    width: '60%',
-  },
-  collageSmallStack: {
-    gap: theme.actionGap,
-    height: '100%',
-    width: '38%',
-  },
-  collageSmall: {
-    borderRadius: theme.radiusMedium,
-    flexGrow: 1,
-    overflow: 'hidden',
-  },
-  collageRight: {
-    gap: theme.dialogGap,
-    flexBasis: 260,
-    flexGrow: 1,
-  },
-  collageTile: {
-    flexBasis: 140,
-    flexGrow: 1,
-    borderRadius: theme.radiusMedium,
-    height: 160,
-    overflow: 'hidden',
-  },
-  roundImage: {
-    borderRadius: 40,
-    height: 80,
-    width: 80,
-  },
-  roundPlate: {
-    backgroundColor: theme.secondary,
-    alignItems: 'center',
-    borderRadius: 40,
-    height: 80,
-    justifyContent: 'center',
-    width: 80,
-  },
-  squareImage: {
-    borderRadius: theme.radiusMedium,
-    height: 88,
-    width: 88,
-  },
-  squarePlate: {
-    backgroundColor: theme.secondary,
-    alignItems: 'center',
-    borderRadius: theme.radiusMedium,
-    height: 88,
-    justifyContent: 'center',
-    width: 88,
-  },
-  portraitImage: {
-    borderRadius: theme.radiusMedium,
-    height: 180,
-    width: '100%',
-  },
-  portraitPlate: {
-    backgroundColor: theme.secondary,
-    alignItems: 'center',
-    borderRadius: theme.radiusMedium,
-    height: 180,
-    justifyContent: 'center',
-    width: '100%',
-  },
-  wideImage: {
-    borderRadius: theme.radiusMedium,
-    height: 144,
-    width: 128,
-  },
-  widePlate: {
-    alignItems: 'center',
-    borderRadius: theme.radiusMedium,
-    height: 144,
-    justifyContent: 'center',
-    width: 128,
-  },
-  heroImage: {
-    ...StyleSheet.absoluteFill,
-  },
-  // The heading sits over the middle of this plate, so the initials stay in the corner.
-  heroPlate: {
-    ...StyleSheet.absoluteFill,
-    alignItems: 'flex-start',
-    backgroundColor: theme.viewerBackground,
-    paddingHorizontal: theme.dialogGap,
-    paddingTop: theme.switchInset,
-  },
-  heroLetters: {
-    color: theme.viewerInk,
-    fontSize: theme.labelSize,
-    fontWeight: '600',
-  },
-  fillImage: {
-    height: '100%',
-    width: '100%',
-  },
-  fillPlate: {
-    alignItems: 'center',
-    height: '100%',
-    justifyContent: 'center',
-    width: '100%',
-  },
-  pictureLetters: {
-    color: theme.mutedForeground,
-    fontSize: theme.titleSize,
-    fontWeight: '600',
-    textAlign: 'center',
-  },
-})
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    fill: {
+      width: '100%',
+    },
+    section: {
+      alignSelf: 'stretch',
+      gap: theme.dialogGap,
+      width: '100%',
+    },
+    grid: {
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      gap: theme.dialogGap,
+      width: '100%',
+      marginTop: theme.actionGap,
+    },
+    cellTwo: {
+      flexBasis: 260,
+      flexGrow: 1,
+    },
+    cellThree: {
+      flexBasis: 180,
+      flexGrow: 1,
+    },
+    cellFour: {
+      flexBasis: 140,
+      flexGrow: 1,
+    },
+    heading: {
+      gap: theme.captionGap,
+      maxWidth: 640,
+      width: '100%',
+    },
+    headingCenter: {
+      alignItems: 'center',
+    },
+    headingLeft: {
+      alignItems: 'flex-start',
+    },
+    textLeft: {
+      textAlign: 'left',
+    },
+    textCenter: {
+      textAlign: 'center',
+    },
+    eyebrow: {
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+      fontWeight: '600',
+    },
+    eyebrowGlass: {
+      color: theme.viewerInk,
+      fontSize: theme.labelSize,
+      fontWeight: '600',
+    },
+    title: {
+      color: theme.foreground,
+      fontSize: theme.pageTitleSize,
+      fontWeight: '600',
+    },
+    titleGlass: {
+      color: theme.viewerInk,
+      fontSize: theme.pageTitleSize,
+      fontWeight: '600',
+    },
+    supporting: {
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+      lineHeight: 20,
+    },
+    supportingGlass: {
+      color: theme.viewerInk,
+      fontSize: theme.labelSize,
+      lineHeight: 20,
+    },
+    actions: {
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      gap: theme.actionGap,
+      marginTop: theme.actionGap,
+    },
+    centeredColumn: {
+      alignItems: 'center',
+      gap: theme.captionGap,
+    },
+    grow: {
+      flexGrow: 1,
+      flexShrink: 1,
+    },
+    memberName: {
+      color: theme.foreground,
+      fontSize: theme.labelSize,
+      fontWeight: '600',
+    },
+    memberRole: {
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+      marginBottom: 4,
+    },
+    memberBio: {
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+      lineHeight: 20,
+    },
+    memberLocation: {
+      color: theme.mutedForeground,
+      fontSize: 12,
+      marginTop: 4,
+    },
+    link: {
+      color: theme.primaryInk,
+      fontSize: theme.labelSize,
+      fontWeight: '500',
+    },
+    card: {
+      backgroundColor: theme.card,
+      borderRadius: theme.radiusLarge,
+      borderWidth: 1,
+      borderColor: theme.border,
+      gap: theme.actionGap,
+      padding: theme.dialogGap,
+      width: '100%',
+    },
+    panel: {
+      alignItems: 'center',
+      backgroundColor: theme.card,
+      borderRadius: theme.radiusMedium,
+      borderWidth: 1,
+      borderColor: theme.border,
+      flexDirection: 'row',
+      gap: theme.dialogGap,
+      padding: theme.dialogGap,
+      width: '100%',
+    },
+    list: {
+      gap: theme.actionGap,
+      width: '100%',
+    },
+    rowMember: {
+      flexWrap: 'wrap',
+      alignItems: 'center',
+      borderBottomWidth: 1,
+      borderBottomColor: theme.border,
+      flexDirection: 'row',
+      gap: theme.dialogGap,
+      paddingVertical: theme.actionGap,
+      width: '100%',
+    },
+    overlayCard: {
+      borderRadius: theme.radiusLarge,
+      overflow: 'hidden',
+      position: 'relative',
+      width: '100%',
+    },
+    darkOverlay: {
+      backgroundColor: theme.viewerControl,
+      bottom: 0,
+      gap: theme.captionGap,
+      padding: theme.dialogGap,
+      position: 'absolute',
+      start: 0,
+      end: 0,
+    },
+    glassOverlay: {
+      borderColor: theme.ring,
+      borderRadius: theme.radiusMedium,
+      borderWidth: 1,
+      backgroundColor: theme.viewerControl,
+      bottom: theme.actionGap,
+      gap: theme.captionGap,
+      padding: theme.dialogGap,
+      position: 'absolute',
+      start: theme.actionGap,
+      end: theme.actionGap,
+    },
+    overlayName: {
+      color: theme.viewerInk,
+      fontSize: theme.bodySize,
+      fontWeight: '600',
+    },
+    overlayRole: {
+      color: theme.viewerInk,
+      fontSize: theme.labelSize,
+    },
+    wideCard: {
+      alignItems: 'center',
+      backgroundColor: theme.card,
+      borderRadius: theme.radiusMedium,
+      borderWidth: 1,
+      borderColor: theme.border,
+      flexDirection: 'row',
+      gap: theme.dialogGap,
+      padding: theme.dialogGap,
+      width: '100%',
+    },
+    compactRow: {
+      alignItems: 'center',
+      flexDirection: 'row',
+      gap: theme.actionGap,
+      width: '100%',
+    },
+    featureRow: {
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      gap: theme.dialogGap,
+      width: '100%',
+    },
+    featureMain: {
+      gap: theme.actionGap,
+      flexBasis: 280,
+      flexGrow: 3,
+    },
+    featureSide: {
+      gap: theme.dialogGap,
+      flexBasis: 200,
+      flexGrow: 2,
+    },
+    hero: {
+      alignItems: 'center',
+      borderRadius: theme.radiusLarge,
+      justifyContent: 'center',
+      minHeight: 320,
+      overflow: 'hidden',
+      padding: theme.dialogPadding,
+      position: 'relative',
+      width: '100%',
+    },
+    heroVeil: {
+      ...StyleSheet.absoluteFill,
+      backgroundColor: theme.scrim,
+    },
+    heroPanel: {
+      borderColor: theme.ring,
+      borderRadius: theme.radiusLarge,
+      borderWidth: 1,
+      gap: theme.captionGap,
+      maxWidth: 560,
+      padding: theme.dialogPadding,
+      width: '100%',
+    },
+    heroStack: {
+      gap: theme.dialogGap,
+      width: '100%',
+    },
+    glassCard: {
+      alignItems: 'center',
+      backgroundColor: theme.scrim,
+      borderColor: theme.ring,
+      borderRadius: theme.radiusMedium,
+      borderWidth: 1,
+      gap: theme.captionGap,
+      padding: theme.dialogGap,
+      width: '100%',
+    },
+    glassName: {
+      color: theme.viewerInk,
+      fontSize: theme.labelSize,
+      fontWeight: '600',
+    },
+    glassRole: {
+      color: theme.viewerInk,
+      fontSize: theme.labelSize,
+    },
+    splitRow: {
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      gap: theme.dialogGap,
+      width: '100%',
+    },
+    splitPicture: {
+      borderRadius: theme.radiusLarge,
+      justifyContent: 'flex-end',
+      minHeight: 320,
+      overflow: 'hidden',
+      padding: theme.dialogPadding,
+      position: 'relative',
+      flexBasis: 260,
+      flexGrow: 1,
+    },
+    splitPlate: {
+      backgroundColor: theme.scrim,
+      borderColor: theme.border,
+      borderRadius: theme.radiusMedium,
+      borderWidth: 1,
+      gap: theme.captionGap,
+      padding: theme.dialogGap,
+    },
+    splitPlateGlass: {
+      borderColor: theme.ring,
+    },
+    splitCopy: {
+      gap: theme.dialogGap,
+      flexBasis: 260,
+      flexGrow: 1,
+    },
+    collageLeft: {
+      flexDirection: 'row',
+      gap: theme.actionGap,
+      height: 280,
+      flexBasis: 260,
+      flexGrow: 1,
+    },
+    collageLarge: {
+      borderRadius: theme.radiusLarge,
+      overflow: 'hidden',
+      width: '60%',
+    },
+    collageSmallStack: {
+      gap: theme.actionGap,
+      height: '100%',
+      width: '38%',
+    },
+    collageSmall: {
+      borderRadius: theme.radiusMedium,
+      flexGrow: 1,
+      overflow: 'hidden',
+    },
+    collageRight: {
+      gap: theme.dialogGap,
+      flexBasis: 260,
+      flexGrow: 1,
+    },
+    collageTile: {
+      flexBasis: 140,
+      flexGrow: 1,
+      borderRadius: theme.radiusMedium,
+      height: 160,
+      overflow: 'hidden',
+    },
+    roundImage: {
+      borderRadius: 40,
+      height: 80,
+      width: 80,
+    },
+    roundPlate: {
+      backgroundColor: theme.secondary,
+      alignItems: 'center',
+      borderRadius: 40,
+      height: 80,
+      justifyContent: 'center',
+      width: 80,
+    },
+    squareImage: {
+      borderRadius: theme.radiusMedium,
+      height: 88,
+      width: 88,
+    },
+    squarePlate: {
+      backgroundColor: theme.secondary,
+      alignItems: 'center',
+      borderRadius: theme.radiusMedium,
+      height: 88,
+      justifyContent: 'center',
+      width: 88,
+    },
+    portraitImage: {
+      borderRadius: theme.radiusMedium,
+      height: 180,
+      width: '100%',
+    },
+    portraitPlate: {
+      backgroundColor: theme.secondary,
+      alignItems: 'center',
+      borderRadius: theme.radiusMedium,
+      height: 180,
+      justifyContent: 'center',
+      width: '100%',
+    },
+    wideImage: {
+      borderRadius: theme.radiusMedium,
+      height: 144,
+      width: 128,
+    },
+    widePlate: {
+      alignItems: 'center',
+      borderRadius: theme.radiusMedium,
+      height: 144,
+      justifyContent: 'center',
+      width: 128,
+    },
+    heroImage: {
+      ...StyleSheet.absoluteFill,
+    },
+    // The heading sits over the middle of this plate, so the initials stay in the corner.
+    heroPlate: {
+      ...StyleSheet.absoluteFill,
+      alignItems: 'flex-start',
+      backgroundColor: theme.viewerBackground,
+      paddingHorizontal: theme.dialogGap,
+      paddingTop: theme.switchInset,
+    },
+    heroLetters: {
+      color: theme.viewerInk,
+      fontSize: theme.labelSize,
+      fontWeight: '600',
+    },
+    fillImage: {
+      height: '100%',
+      width: '100%',
+    },
+    fillPlate: {
+      alignItems: 'center',
+      height: '100%',
+      justifyContent: 'center',
+      width: '100%',
+    },
+    pictureLetters: {
+      color: theme.mutedForeground,
+      fontSize: theme.titleSize,
+      fontWeight: '600',
+      textAlign: 'center',
+    },
+  })
+
+  return looks
+}
+
+type Looks = ReturnType<typeof describeLooks>
 
 export function readTeamLayout(variant: MarketingTeamVariant): TeamLayout {
   switch (variant) {
@@ -1211,7 +1250,7 @@ export function readTeamLayout(variant: MarketingTeamVariant): TeamLayout {
   }
 }
 
-function pickPictureLooks(shape: TeamPictureShape): PictureLooks {
+function pickPictureLooks(shape: TeamPictureShape, looks: Looks): PictureLooks {
   switch (shape) {
     case 'round':
       return {
@@ -1255,39 +1294,44 @@ function pickPictureLooks(shape: TeamPictureShape): PictureLooks {
 function showTeamBody(
   variant: MarketingTeamVariant,
   copy: MarketingTeamCopy,
-  tone: TeamTone,
+  looks: Looks,
 ): ReactElement {
+  const layout = readTeamLayout(variant)
+  const tone: TeamTone = layout.family == 'glass' ? 'glass' : 'default'
+
   switch (variant) {
     case 'simple01':
-      return showSimple01(copy, tone)
+      return showSimple01(copy, tone, looks)
     case 'simple02':
-      return showSimple02(copy, tone)
+      return showSimple02(copy, tone, looks)
     case 'simple03':
-      return showSimple03(copy, tone)
+      return showSimple03(copy, tone, looks)
     case 'simple04':
-      return showSimple04(copy, tone)
+      return showSimple04(copy, tone, looks)
 
     case 'imageCard01':
-      return showImageCard01(copy, tone)
+      return showImageCard01(copy, tone, looks)
     case 'imageCard02':
-      return showImageCard02(copy, tone)
+      return showImageCard02(copy, tone, looks)
     case 'imageCard03':
-      return showImageCard03(copy, tone)
+      return showImageCard03(copy, tone, looks)
     case 'imageCard04':
-      return showImageCard04(copy, tone)
+      return showImageCard04(copy, tone, looks)
 
     case 'glass01':
-      return showGlass01(copy, tone)
+      return showGlass01(copy, tone, looks)
     case 'glass02':
-      return showGlass02(copy, tone)
+      return showGlass02(copy, tone, looks)
     case 'glass03':
-      return showGlass03(copy, tone)
+      return showGlass03(copy, tone, looks)
     case 'glass04':
-      return showGlass04(copy, tone)
+      return showGlass04(copy, tone, looks)
 
     case 'collage01':
-      return showCollage01(copy, tone)
+      return showCollage01(copy, tone, looks)
     case 'collage02':
-      return showCollage02(copy, tone)
+      return showCollage02(copy, tone, looks)
   }
 }
+
+prepareLooks(describeLooks)

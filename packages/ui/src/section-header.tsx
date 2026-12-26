@@ -11,7 +11,8 @@ import { Button, type ButtonVariant } from './button'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Tabs, TabsList, TabsTrigger } from './tabs'
 import { TextField } from './text-field'
-import { theme } from './theme'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks } from './theme-provider'
 
 export type SectionHeaderLayout =
   | 'buttons'
@@ -86,7 +87,7 @@ function showActionButton(action: SectionHeaderAction) {
   )
 }
 
-function showSearchField(headerActions: HeaderActions) {
+function showSearchField(headerActions: HeaderActions, looks: Looks) {
   const search = headerActions.search
   const isSearchMissing = search == null
 
@@ -133,6 +134,7 @@ function showTabRow(tabs: readonly SectionHeaderTab[]) {
 function showRequiredMark(
   layout: SectionHeaderLayout,
   requiredMark: string | null,
+  looks: Looks,
 ) {
   const isLabel = isLabelLayout(layout)
 
@@ -162,21 +164,25 @@ export function SectionHeader({
   title,
   entrance = 'rise',
 }: SectionHeaderProps) {
+  const looks = useLooks(describeLooks)
   const [typedSearch, setTypedSearch] = useState('')
 
   function rememberTypedSearch(typedText: string) {
     setTypedSearch(typedText)
   }
 
-  const titleLook = pickTitleLook(layout)
-  const shownMark = showRequiredMark(layout, requiredMark)
-  const shownActions = showActions({
-    actions,
-    layout,
-    rememberTypedSearch,
-    search,
-    typedSearch,
-  })
+  const titleLook = pickTitleLook(layout, looks)
+  const shownMark = showRequiredMark(layout, requiredMark, looks)
+  const shownActions = showActions(
+    {
+      actions,
+      layout,
+      rememberTypedSearch,
+      search,
+      typedSearch,
+    },
+    looks,
+  )
   const tabRow = readTabRow(layout, tabs)
 
   return (
@@ -209,65 +215,71 @@ const copyComfortWidth = 240
 const headerRuleWidth = 1
 const searchFieldWidth = 220
 
-const looks = StyleSheet.create({
-  fill: {
-    width: '100%',
-  },
-  header: {
-    alignSelf: 'stretch',
-    width: '100%',
-    gap: theme.dialogGap,
-    paddingBottom: theme.dialogGap,
-    borderBottomWidth: headerRuleWidth,
-    borderBottomColor: theme.border,
-  },
-  group: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    gap: theme.dialogGap,
-  },
-  copyBlock: {
-    flexGrow: copyFlex,
-    flexShrink: copyFlex,
-    flexBasis: copyComfortWidth,
-    gap: theme.captionGap,
-  },
-  titleRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: theme.captionGap,
-  },
-  title: {
-    color: theme.foreground,
-    fontSize: theme.titleSize,
-    fontWeight: '600',
-  },
-  titleCompact: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-    fontWeight: '600',
-  },
-  requiredMark: {
-    color: theme.destructive,
-    fontSize: theme.labelSize,
-    fontWeight: '600',
-  },
-  supporting: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-  },
-  actions: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    alignItems: 'center',
-    gap: theme.actionGap,
-  },
-  search: {
-    width: searchFieldWidth,
-  },
-})
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    fill: {
+      width: '100%',
+    },
+    header: {
+      alignSelf: 'stretch',
+      width: '100%',
+      gap: theme.dialogGap,
+      paddingBottom: theme.dialogGap,
+      borderBottomWidth: headerRuleWidth,
+      borderBottomColor: theme.border,
+    },
+    group: {
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      gap: theme.dialogGap,
+    },
+    copyBlock: {
+      flexGrow: copyFlex,
+      flexShrink: copyFlex,
+      flexBasis: copyComfortWidth,
+      gap: theme.captionGap,
+    },
+    titleRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: theme.captionGap,
+    },
+    title: {
+      color: theme.foreground,
+      fontSize: theme.titleSize,
+      fontWeight: '600',
+    },
+    titleCompact: {
+      color: theme.foreground,
+      fontSize: theme.labelSize,
+      fontWeight: '600',
+    },
+    requiredMark: {
+      color: theme.destructive,
+      fontSize: theme.labelSize,
+      fontWeight: '600',
+    },
+    supporting: {
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+    },
+    actions: {
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      alignItems: 'center',
+      gap: theme.actionGap,
+    },
+    search: {
+      width: searchFieldWidth,
+    },
+  })
+
+  return looks
+}
+
+type Looks = ReturnType<typeof describeLooks>
 
 function isSearchLayout(layout: SectionHeaderLayout): boolean {
   switch (layout) {
@@ -314,7 +326,7 @@ function isLabelLayout(layout: SectionHeaderLayout): boolean {
   }
 }
 
-function pickTitleLook(layout: SectionHeaderLayout) {
+function pickTitleLook(layout: SectionHeaderLayout, looks: Looks) {
   switch (layout) {
     case 'label':
       return looks.titleCompact
@@ -329,11 +341,11 @@ function pickTitleLook(layout: SectionHeaderLayout) {
   }
 }
 
-function showActions(headerActions: HeaderActions): ReactNode {
+function showActions(headerActions: HeaderActions, looks: Looks): ReactNode {
   const isSearch = isSearchLayout(headerActions.layout)
 
   if (isSearch) {
-    return showSearchField(headerActions)
+    return showSearchField(headerActions, looks)
   }
 
   return headerActions.actions.map(showActionButton)
@@ -359,3 +371,5 @@ function readTabRow(
 
   return showTabRow(tabs)
 }
+
+prepareLooks(describeLooks)

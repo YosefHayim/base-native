@@ -9,7 +9,8 @@ import {
 } from 'react-native'
 
 import { Entrance, type EntrancePreset } from './entrance'
-import { theme } from './theme'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks } from './theme-provider'
 
 export type RadioGroupOrientation = 'vertical' | 'horizontal'
 
@@ -19,7 +20,7 @@ interface RadioGroupSelection {
   selectedChoice: string | null
 }
 
-type RadioGroupDirection = (typeof looks)['column'] | (typeof looks)['row']
+type RadioGroupDirection = Looks['column'] | Looks['row']
 
 interface ChoiceDotProps {
   isSelected: boolean
@@ -48,6 +49,7 @@ interface RadioGroupItemProps {
 }
 
 function ChoiceDot({ isSelected }: ChoiceDotProps) {
+  const looks = useLooks(describeLooks)
   const isDotHidden = isSelected == false
 
   if (isDotHidden) {
@@ -58,6 +60,7 @@ function ChoiceDot({ isSelected }: ChoiceDotProps) {
 }
 
 function ChoiceWords({ children }: ChoiceWordsProps) {
+  const looks = useLooks(describeLooks)
   const isWords = typeof children == 'string'
 
   if (isWords) {
@@ -77,6 +80,7 @@ export function RadioGroup({
   style,
   entrance = 'rise',
 }: RadioGroupProps) {
+  const looks = useLooks(describeLooks)
   const [storedChoice, setStoredChoice] = useState(defaultValue ?? null)
   const selectedChoice = controlledChoice ?? storedChoice
 
@@ -102,7 +106,7 @@ export function RadioGroup({
     selectedChoice,
   }
 
-  const chosenGroupLook = pickGroupDirection(orientation)
+  const chosenGroupLook = pickGroupDirection(orientation, looks)
 
   return (
     <Entrance preset={entrance}>
@@ -124,6 +128,7 @@ export function RadioGroupItem({
   children,
   style,
 }: RadioGroupItemProps) {
+  const looks = useLooks(describeLooks)
   const sharedSelection = useContext(RadioGroupSelectionSlot)
   const selection = sharedSelection ?? missingRadioGroup()
 
@@ -143,7 +148,7 @@ export function RadioGroupItem({
     selection.pickChoice(choice)
   }
 
-  const chosenChoiceLook = pickChoiceLook(isChoiceBlocked)
+  const chosenChoiceLook = pickChoiceLook(isChoiceBlocked, looks)
 
   return (
     <Pressable
@@ -162,54 +167,61 @@ export function RadioGroupItem({
   )
 }
 
-// The selected mark is half the ring, matching the shadcn size-2 dot.
 const circleBorderWidth = 1.5
-const circleRadius = theme.switchThumb / 2
-const selectedDotRadius = circleRadius / 2
 
-const looks = StyleSheet.create({
-  group: {
-    gap: theme.dialogGap,
-  },
-  column: {
-    flexDirection: 'column',
-    alignItems: 'flex-start',
-  },
-  row: {
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
-  choice: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: theme.actionGap,
-  },
-  circle: {
-    width: theme.switchThumb,
-    height: theme.switchThumb,
-    flexShrink: 0,
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderWidth: circleBorderWidth,
-    borderColor: theme.switchTrack,
-    borderRadius: circleRadius,
-    backgroundColor: theme.transparent,
-  },
-  dot: {
-    width: circleRadius,
-    height: circleRadius,
-    borderRadius: selectedDotRadius,
-    backgroundColor: theme.primary,
-  },
-  blocked: {
-    opacity: theme.disabledOpacity,
-  },
-  words: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-    fontWeight: '500',
-  },
-})
+function describeLooks(theme: Theme) {
+  // The selected mark is half the ring, matching the shadcn size-2 dot.
+  const circleRadius = theme.switchThumb / 2
+  const selectedDotRadius = circleRadius / 2
+
+  const looks = StyleSheet.create({
+    group: {
+      gap: theme.dialogGap,
+    },
+    column: {
+      flexDirection: 'column',
+      alignItems: 'flex-start',
+    },
+    row: {
+      flexDirection: 'row',
+      alignItems: 'center',
+    },
+    choice: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: theme.actionGap,
+    },
+    circle: {
+      width: theme.switchThumb,
+      height: theme.switchThumb,
+      flexShrink: 0,
+      alignItems: 'center',
+      justifyContent: 'center',
+      borderWidth: circleBorderWidth,
+      borderColor: theme.switchTrack,
+      borderRadius: circleRadius,
+      backgroundColor: theme.transparent,
+    },
+    dot: {
+      width: circleRadius,
+      height: circleRadius,
+      borderRadius: selectedDotRadius,
+      backgroundColor: theme.primary,
+    },
+    blocked: {
+      opacity: theme.disabledOpacity,
+    },
+    words: {
+      color: theme.foreground,
+      fontSize: theme.labelSize,
+      fontWeight: '500',
+    },
+  })
+
+  return looks
+}
+
+type Looks = ReturnType<typeof describeLooks>
 
 export function isRadioSelected(
   groupValue: string | null,
@@ -226,6 +238,7 @@ export function isRadioSelected(
 
 function pickGroupDirection(
   orientation: RadioGroupOrientation,
+  looks: Looks,
 ): RadioGroupDirection {
   switch (orientation) {
     case 'vertical':
@@ -253,7 +266,7 @@ function readIsChoiceBlocked(
   return isChoiceDisabled
 }
 
-function pickChoiceLook(isChoiceBlocked: boolean) {
+function pickChoiceLook(isChoiceBlocked: boolean, looks: Looks) {
   const isLookBlocked = isChoiceBlocked
 
   if (isLookBlocked) {
@@ -264,3 +277,5 @@ function pickChoiceLook(isChoiceBlocked: boolean) {
 }
 
 const RadioGroupSelectionSlot = createContext<RadioGroupSelection | null>(null)
+
+prepareLooks(describeLooks)

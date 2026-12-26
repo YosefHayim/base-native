@@ -19,7 +19,8 @@ import {
 } from './breadcrumb'
 import { Button } from './button'
 import { Entrance, type EntrancePreset } from './entrance'
-import { theme } from './theme'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks } from './theme-provider'
 
 export type PageHeaderLayout =
   | 'simple'
@@ -100,10 +101,14 @@ function showCurrentCrumb(crumb: PageHeaderCrumb | null) {
   )
 }
 
-function showCrumbs(crumbs: readonly PageHeaderCrumb[], isCentered: boolean) {
+function showCrumbs(
+  crumbs: readonly PageHeaderCrumb[],
+  isCentered: boolean,
+  looks: Looks,
+) {
   const leadingCrumbs = listLeadingCrumbs(crumbs)
   const currentCrumb = readCurrentCrumb(crumbs)
-  const listLook = pickCrumbListLook(isCentered)
+  const listLook = pickCrumbListLook(isCentered, looks)
 
   return (
     <Breadcrumb>
@@ -115,7 +120,7 @@ function showCrumbs(crumbs: readonly PageHeaderCrumb[], isCentered: boolean) {
   )
 }
 
-function showBanner(showsBanner: boolean) {
+function showBanner(showsBanner: boolean, looks: Looks) {
   if (showsBanner) {
     return <View style={looks.banner} />
   }
@@ -155,10 +160,14 @@ function showHeaderButton(button: PageHeaderButton) {
   )
 }
 
-function showCopy(copyBlock: PageHeaderCopy) {
-  const titleLook = pickLineLook(looks.title, copyBlock.isCentered)
-  const supportingLook = pickLineLook(looks.supporting, copyBlock.isCentered)
-  const blockLook = pickTitleBlockLook(copyBlock.isCentered)
+function showCopy(copyBlock: PageHeaderCopy, looks: Looks) {
+  const titleLook = pickLineLook(looks.title, copyBlock.isCentered, looks)
+  const supportingLook = pickLineLook(
+    looks.supporting,
+    copyBlock.isCentered,
+    looks,
+  )
+  const blockLook = pickTitleBlockLook(copyBlock.isCentered, looks)
 
   return (
     <View style={blockLook}>
@@ -171,18 +180,21 @@ function showCopy(copyBlock: PageHeaderCopy) {
   )
 }
 
-function showActions(buttons: readonly PageHeaderButton[]) {
+function showActions(buttons: readonly PageHeaderButton[], looks: Looks) {
   return <View style={looks.actions}>{buttons.map(showHeaderButton)}</View>
 }
 
-function showBesideOrCentered(parts: PageHeaderParts) {
-  const shownCopy = showCopy({
-    isCentered: parts.isCentered,
-    supporting: parts.supporting,
-    title: parts.title,
-  })
+function showBesideOrCentered(parts: PageHeaderParts, looks: Looks) {
+  const shownCopy = showCopy(
+    {
+      isCentered: parts.isCentered,
+      supporting: parts.supporting,
+      title: parts.title,
+    },
+    looks,
+  )
 
-  const shownActions = showActions(parts.buttons)
+  const shownActions = showActions(parts.buttons, looks)
 
   const isCentered = parts.isCentered
 
@@ -224,13 +236,14 @@ export function PageHeader({
   onPressPrimary = ignorePress,
   onPressSecondary = ignorePress,
 }: PageHeaderProps) {
+  const looks = useLooks(describeLooks)
   const showsBanner = layoutShowsBanner(layout)
   const showsAvatar = layoutShowsAvatar(layout)
   const isCentered = layoutIsCentered(layout)
 
-  const shownBanner = showBanner(showsBanner)
+  const shownBanner = showBanner(showsBanner, looks)
   const shownAvatar = showAvatar(picture, showsAvatar)
-  const shownCrumbs = showCrumbs(crumbs, isCentered)
+  const shownCrumbs = showCrumbs(crumbs, isCentered, looks)
 
   const headerButtons: readonly PageHeaderButton[] = [
     {
@@ -247,13 +260,16 @@ export function PageHeader({
     },
   ]
 
-  const shownHeader = showBesideOrCentered({
-    buttons: headerButtons,
-    isCentered,
-    picture: shownAvatar,
-    supporting,
-    title,
-  })
+  const shownHeader = showBesideOrCentered(
+    {
+      buttons: headerButtons,
+      isCentered,
+      picture: shownAvatar,
+      supporting,
+      title,
+    },
+    looks,
+  )
 
   return (
     <Entrance preset={entrance} style={looks.header}>
@@ -276,74 +292,80 @@ const headerFill = 1
 // With less room than this, the buttons wrap below instead of squeezing text.
 const identityComfortWidth = 280
 
-const looks = StyleSheet.create({
-  header: {
-    alignSelf: 'stretch',
-    width: '100%',
-    borderBottomWidth: headerBorderWidth,
-    borderBottomColor: theme.border,
-    backgroundColor: theme.background,
-  },
-  banner: {
-    height: bannerBandHeight,
-    width: '100%',
-    backgroundColor: theme.secondary,
-  },
-  panel: {
-    gap: theme.dialogGap,
-    padding: theme.dialogPadding,
-  },
-  crumbListCentered: {
-    justifyContent: 'center',
-  },
-  beside: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    gap: theme.dialogGap,
-    width: '100%',
-  },
-  identity: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    flexGrow: headerFill,
-    flexShrink: headerFill,
-    flexBasis: identityComfortWidth,
-    gap: theme.dialogGap,
-  },
-  titleBlock: {
-    flexGrow: headerFill,
-    flexShrink: headerFill,
-    gap: theme.captionGap,
-  },
-  titleBlockCentered: {
-    alignSelf: 'stretch',
-    gap: theme.captionGap,
-  },
-  centeredColumn: {
-    alignItems: 'center',
-    gap: theme.dialogGap,
-    width: '100%',
-  },
-  actions: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: theme.actionGap,
-  },
-  title: {
-    color: theme.foreground,
-    fontSize: theme.pageTitleSize,
-    fontWeight: '600',
-  },
-  centeredLine: {
-    textAlign: 'center',
-  },
-  supporting: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-  },
-})
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    header: {
+      alignSelf: 'stretch',
+      width: '100%',
+      borderBottomWidth: headerBorderWidth,
+      borderBottomColor: theme.border,
+      backgroundColor: theme.background,
+    },
+    banner: {
+      height: bannerBandHeight,
+      width: '100%',
+      backgroundColor: theme.secondary,
+    },
+    panel: {
+      gap: theme.dialogGap,
+      padding: theme.dialogPadding,
+    },
+    crumbListCentered: {
+      justifyContent: 'center',
+    },
+    beside: {
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      gap: theme.dialogGap,
+      width: '100%',
+    },
+    identity: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      flexGrow: headerFill,
+      flexShrink: headerFill,
+      flexBasis: identityComfortWidth,
+      gap: theme.dialogGap,
+    },
+    titleBlock: {
+      flexGrow: headerFill,
+      flexShrink: headerFill,
+      gap: theme.captionGap,
+    },
+    titleBlockCentered: {
+      alignSelf: 'stretch',
+      gap: theme.captionGap,
+    },
+    centeredColumn: {
+      alignItems: 'center',
+      gap: theme.dialogGap,
+      width: '100%',
+    },
+    actions: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: theme.actionGap,
+    },
+    title: {
+      color: theme.foreground,
+      fontSize: theme.pageTitleSize,
+      fontWeight: '600',
+    },
+    centeredLine: {
+      textAlign: 'center',
+    },
+    supporting: {
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+    },
+  })
+
+  return looks
+}
+
+type Looks = ReturnType<typeof describeLooks>
 
 function layoutShowsBanner(layout: PageHeaderLayout): boolean {
   switch (layout) {
@@ -440,7 +462,7 @@ function readCurrentCrumb(
   return currentCrumb
 }
 
-function pickCrumbListLook(isCentered: boolean) {
+function pickCrumbListLook(isCentered: boolean, looks: Looks) {
   if (isCentered) {
     return looks.crumbListCentered
   }
@@ -448,7 +470,11 @@ function pickCrumbListLook(isCentered: boolean) {
   return null
 }
 
-function pickLineLook(lineLook: StyleProp<TextStyle>, isCentered: boolean) {
+function pickLineLook(
+  lineLook: StyleProp<TextStyle>,
+  isCentered: boolean,
+  looks: Looks,
+) {
   if (isCentered) {
     return [lineLook, looks.centeredLine]
   }
@@ -456,10 +482,12 @@ function pickLineLook(lineLook: StyleProp<TextStyle>, isCentered: boolean) {
   return lineLook
 }
 
-function pickTitleBlockLook(isCentered: boolean) {
+function pickTitleBlockLook(isCentered: boolean, looks: Looks) {
   if (isCentered) {
     return looks.titleBlockCentered
   }
 
   return looks.titleBlock
 }
+
+prepareLooks(describeLooks)

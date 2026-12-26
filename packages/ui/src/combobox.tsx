@@ -21,7 +21,8 @@ import {
 import { CheckMark } from './check-mark'
 import { Entrance, type EntrancePreset } from './entrance'
 import { ChevronDownMark, CloseMark } from './marks'
-import { theme } from './theme'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
 type ComboboxSide = 'top' | 'bottom' | 'left' | 'right'
 type ComboboxAlign = 'start' | 'center' | 'end'
@@ -188,6 +189,7 @@ function ComboboxMarkButton({
   mark,
   onPress,
 }: ComboboxMarkButtonProps) {
+  const looks = useLooks(describeLooks)
   const isHidden = isShown == false
 
   if (isHidden) {
@@ -208,6 +210,7 @@ function ComboboxMarkButton({
 }
 
 export function Combobox(props: ComboboxProps) {
+  const looks = useLooks(describeLooks)
   const entrance = props.entrance ?? 'rise'
   const isControlled = Object.hasOwn(props, 'value')
   const isParentDisabled = props.disabled ?? false
@@ -350,12 +353,14 @@ export function ComboboxInput({
   placeholder,
   style,
 }: ComboboxInputProps) {
+  const looks = useLooks(describeLooks)
+  const theme = useTheme()
   const shared = useComboboxShared()
   const isBlocked = readIsBlocked(shared.isParentDisabled, disabled)
   const isEditable = isBlocked == false
-  const blockedLook = pickBlockedLook(isBlocked)
+  const blockedLook = pickBlockedLook(isBlocked, looks)
   const hint = readHint(placeholder)
-  const buttonEndLook = pickButtonEndLook(showTrigger || showClear)
+  const buttonEndLook = pickButtonEndLook(showTrigger || showClear, looks)
 
   function handleTypedChangeEvent(typed: string) {
     shared.tellTyped(typed)
@@ -424,6 +429,7 @@ export function ComboboxContent({
   alignOffset = defaultAlignOffset,
   style,
 }: ComboboxContentProps) {
+  const looks = useLooks(describeLooks)
   const shared = useComboboxShared()
   const isClosed = shared.isOpen == false
 
@@ -454,11 +460,12 @@ export function ComboboxItem({
   children,
   style,
 }: ComboboxItemProps) {
+  const looks = useLooks(describeLooks)
   const shared = useComboboxShared()
   const label = readChoiceLabel(children, choice)
   const isKept = readLabelStays(label, shared.typedWords)
   const isPicked = shared.pickedChoice == choice
-  const blockedLook = pickBlockedLook(shared.isParentDisabled)
+  const blockedLook = pickBlockedLook(shared.isParentDisabled, looks)
 
   function watchChoice() {
     shared.rememberChoice(choice, label)
@@ -510,6 +517,8 @@ export function ComboboxGroup({ children, style }: ComboboxGroupProps) {
 }
 
 export function ComboboxLabel({ children, style }: ComboboxLabelProps) {
+  const looks = useLooks(describeLooks)
+
   return <Text style={[looks.groupLabel, style]}>{children}</Text>
 }
 
@@ -527,6 +536,7 @@ export function ComboboxCollection({
 }
 
 export function ComboboxEmpty({ children, style }: ComboboxEmptyProps) {
+  const looks = useLooks(describeLooks)
   const shared = useComboboxShared()
   const isSomethingKept = shared.isListEmpty == false
 
@@ -538,10 +548,14 @@ export function ComboboxEmpty({ children, style }: ComboboxEmptyProps) {
 }
 
 export function ComboboxSeparator({ style }: ComboboxSeparatorProps) {
+  const looks = useLooks(describeLooks)
+
   return <View style={[looks.rule, style]} />
 }
 
 export function ComboboxChips({ children, style }: ComboboxChipsProps) {
+  const looks = useLooks(describeLooks)
+
   return <View style={[looks.chips, style]}>{children}</View>
 }
 
@@ -550,6 +564,8 @@ export function ComboboxChip({
   showRemove = true,
   style,
 }: ComboboxChipProps) {
+  const looks = useLooks(describeLooks)
+  const theme = useTheme()
   const shared = useComboboxShared()
 
   function handleRemovePressEvent() {
@@ -574,6 +590,8 @@ export function ComboboxChipsInput({
   placeholder,
   style,
 }: ComboboxChipsInputProps) {
+  const looks = useLooks(describeLooks)
+  const theme = useTheme()
   const shared = useComboboxShared()
   const isEditable = shared.isParentDisabled == false
   const hint = readHint(placeholder)
@@ -610,8 +628,10 @@ export function ComboboxChipsInput({
 }
 
 export function ComboboxTrigger({ children, style }: ComboboxTriggerProps) {
+  const looks = useLooks(describeLooks)
+  const theme = useTheme()
   const shared = useComboboxShared()
-  const blockedLook = pickBlockedLook(shared.isParentDisabled)
+  const blockedLook = pickBlockedLook(shared.isParentDisabled, looks)
 
   function handleTriggerPressEvent() {
     const willOpen = shared.isOpen == false
@@ -637,6 +657,7 @@ export function ComboboxTrigger({ children, style }: ComboboxTriggerProps) {
 }
 
 export function ComboboxValue({ children, style }: ComboboxValueProps) {
+  const looks = useLooks(describeLooks)
   const shared = useComboboxShared()
   const isNothingPicked = shared.pickedLabel == null
 
@@ -651,135 +672,141 @@ const FILL_FLEX = 1
 const HAIRLINE_WIDTH = 1
 const CHEVRON_SIZE = 16
 
-const looks = StyleSheet.create({
-  anchor: {
-    alignSelf: 'stretch',
-    gap: theme.captionGap,
-  },
-  field: {
-    alignSelf: 'stretch',
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: theme.actionGap,
-    minHeight: theme.controlHeight,
-    borderWidth: HAIRLINE_WIDTH,
-    borderColor: theme.input,
-    borderRadius: theme.radiusMedium,
-    paddingHorizontal: theme.fieldPaddingHorizontal,
-    backgroundColor: theme.background,
-  },
-  // The mark button is wider than its icon, so the field gives that room back
-  // and the chevron lines up with the other closed fields.
-  fieldEndingInButton: {
-    paddingRight:
-      theme.fieldPaddingHorizontal -
-      (theme.controlHeightExtraSmall - CHEVRON_SIZE) / 2,
-  },
-  query: {
-    flexGrow: FILL_FLEX,
-    flexShrink: FILL_FLEX,
-    margin: FIELD_CHROME,
-    padding: FIELD_CHROME,
-    outlineWidth: FIELD_CHROME,
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-  },
-  disabled: {
-    opacity: theme.disabledOpacity,
-  },
-  markButton: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    minWidth: theme.controlHeightExtraSmall,
-    minHeight: theme.controlHeightExtraSmall,
-  },
-  panel: {
-    alignSelf: 'stretch',
-    backgroundColor: theme.background,
-    borderWidth: HAIRLINE_WIDTH,
-    borderColor: theme.border,
-    borderRadius: theme.radiusMedium,
-    padding: theme.captionGap,
-  },
-  groupLabel: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-    paddingHorizontal: theme.actionGap,
-    paddingVertical: theme.captionGap,
-  },
-  choice: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    gap: theme.actionGap,
-    minHeight: theme.controlHeightSmall,
-    paddingHorizontal: theme.actionGap,
-  },
-  choiceWords: {
-    color: theme.foreground,
-    flexShrink: FILL_FLEX,
-    fontSize: theme.labelSize,
-  },
-  empty: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-    paddingVertical: theme.actionGap,
-    textAlign: 'center',
-  },
-  rule: {
-    height: HAIRLINE_WIDTH,
-    backgroundColor: theme.border,
-  },
-  chips: {
-    alignSelf: 'stretch',
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    alignItems: 'center',
-    gap: theme.actionGap,
-    minHeight: theme.controlHeight,
-    borderWidth: HAIRLINE_WIDTH,
-    borderColor: theme.input,
-    borderRadius: theme.radiusMedium,
-    paddingHorizontal: theme.fieldPaddingHorizontal,
-    paddingVertical: theme.captionGap,
-    backgroundColor: theme.background,
-  },
-  chip: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: theme.captionGap,
-    minHeight: theme.controlHeightExtraSmall,
-    borderRadius: theme.radiusMedium,
-    paddingHorizontal: theme.actionGap,
-    backgroundColor: theme.secondary,
-  },
-  chipWords: {
-    color: theme.secondaryForeground,
-    fontSize: theme.labelSize,
-  },
-  chipsQuery: {
-    flexGrow: FILL_FLEX,
-    flexShrink: FILL_FLEX,
-    minWidth: theme.controlHeightLarge,
-    margin: FIELD_CHROME,
-    padding: FIELD_CHROME,
-    outlineWidth: FIELD_CHROME,
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-  },
-  pickedWords: {
-    color: theme.foreground,
-    flexGrow: FILL_FLEX,
-    flexShrink: FILL_FLEX,
-    fontSize: theme.labelSize,
-  },
-  hintWords: {
-    color: theme.mutedForeground,
-    flexGrow: FILL_FLEX,
-    flexShrink: FILL_FLEX,
-    fontSize: theme.labelSize,
-  },
-})
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    anchor: {
+      alignSelf: 'stretch',
+      gap: theme.captionGap,
+    },
+    field: {
+      alignSelf: 'stretch',
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: theme.actionGap,
+      minHeight: theme.controlHeight,
+      borderWidth: HAIRLINE_WIDTH,
+      borderColor: theme.input,
+      borderRadius: theme.radiusMedium,
+      paddingHorizontal: theme.fieldPaddingHorizontal,
+      backgroundColor: theme.background,
+    },
+    // The mark button is wider than its icon, so the field gives that room back
+    // and the chevron lines up with the other closed fields.
+    fieldEndingInButton: {
+      paddingRight:
+        theme.fieldPaddingHorizontal -
+        (theme.controlHeightExtraSmall - CHEVRON_SIZE) / 2,
+    },
+    query: {
+      flexGrow: FILL_FLEX,
+      flexShrink: FILL_FLEX,
+      margin: FIELD_CHROME,
+      padding: FIELD_CHROME,
+      outlineWidth: FIELD_CHROME,
+      color: theme.foreground,
+      fontSize: theme.labelSize,
+    },
+    disabled: {
+      opacity: theme.disabledOpacity,
+    },
+    markButton: {
+      alignItems: 'center',
+      justifyContent: 'center',
+      minWidth: theme.controlHeightExtraSmall,
+      minHeight: theme.controlHeightExtraSmall,
+    },
+    panel: {
+      alignSelf: 'stretch',
+      backgroundColor: theme.background,
+      borderWidth: HAIRLINE_WIDTH,
+      borderColor: theme.border,
+      borderRadius: theme.radiusMedium,
+      padding: theme.captionGap,
+    },
+    groupLabel: {
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+      paddingHorizontal: theme.actionGap,
+      paddingVertical: theme.captionGap,
+    },
+    choice: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      gap: theme.actionGap,
+      minHeight: theme.controlHeightSmall,
+      paddingHorizontal: theme.actionGap,
+    },
+    choiceWords: {
+      color: theme.foreground,
+      flexShrink: FILL_FLEX,
+      fontSize: theme.labelSize,
+    },
+    empty: {
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+      paddingVertical: theme.actionGap,
+      textAlign: 'center',
+    },
+    rule: {
+      height: HAIRLINE_WIDTH,
+      backgroundColor: theme.border,
+    },
+    chips: {
+      alignSelf: 'stretch',
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      alignItems: 'center',
+      gap: theme.actionGap,
+      minHeight: theme.controlHeight,
+      borderWidth: HAIRLINE_WIDTH,
+      borderColor: theme.input,
+      borderRadius: theme.radiusMedium,
+      paddingHorizontal: theme.fieldPaddingHorizontal,
+      paddingVertical: theme.captionGap,
+      backgroundColor: theme.background,
+    },
+    chip: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: theme.captionGap,
+      minHeight: theme.controlHeightExtraSmall,
+      borderRadius: theme.radiusMedium,
+      paddingHorizontal: theme.actionGap,
+      backgroundColor: theme.secondary,
+    },
+    chipWords: {
+      color: theme.secondaryForeground,
+      fontSize: theme.labelSize,
+    },
+    chipsQuery: {
+      flexGrow: FILL_FLEX,
+      flexShrink: FILL_FLEX,
+      minWidth: theme.controlHeightLarge,
+      margin: FIELD_CHROME,
+      padding: FIELD_CHROME,
+      outlineWidth: FIELD_CHROME,
+      color: theme.foreground,
+      fontSize: theme.labelSize,
+    },
+    pickedWords: {
+      color: theme.foreground,
+      flexGrow: FILL_FLEX,
+      flexShrink: FILL_FLEX,
+      fontSize: theme.labelSize,
+    },
+    hintWords: {
+      color: theme.mutedForeground,
+      flexGrow: FILL_FLEX,
+      flexShrink: FILL_FLEX,
+      fontSize: theme.labelSize,
+    },
+  })
+
+  return looks
+}
+
+type Looks = ReturnType<typeof describeLooks>
 
 function readPickedChoice(
   isControlled: boolean,
@@ -958,7 +985,7 @@ function publishPicked(
   tellPicked(picked)
 }
 
-function pickBlockedLook(isBlocked: boolean) {
+function pickBlockedLook(isBlocked: boolean, looks: Looks) {
   const isLookBlocked = isBlocked
 
   if (isLookBlocked) {
@@ -968,7 +995,7 @@ function pickBlockedLook(isBlocked: boolean) {
   return null
 }
 
-function pickButtonEndLook(endsInButton: boolean) {
+function pickButtonEndLook(endsInButton: boolean, looks: Looks) {
   if (endsInButton) {
     return looks.fieldEndingInButton
   }
@@ -1028,3 +1055,5 @@ const sharedCombobox = createContext<ComboboxShared | null>(null)
 
 const defaultSideOffset = 6
 const defaultAlignOffset = 0
+
+prepareLooks(describeLooks)

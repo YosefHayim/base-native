@@ -4,7 +4,8 @@ import { Pressable, StyleSheet, Text } from 'react-native'
 import { BrandIcon, type BrandIconName } from './brand-icon'
 import { readBrandIconDefinition } from './brand-icon-registry'
 import { Entrance, type EntrancePreset } from './entrance'
-import { theme } from './theme'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
 const SOCIAL_ICON_SIDE = 20
 
@@ -51,6 +52,7 @@ function SocialMark({ color, platform }: SocialMarkProps): ReactNode {
 }
 
 function SocialLabel({ color, label }: SocialLabelProps) {
+  const looks = useLooks(describeLooks)
   const isMissing = label == null
 
   if (isMissing) {
@@ -73,19 +75,21 @@ export function SocialButton({
   tone = 'brand',
   entrance = 'rise',
 }: SocialButtonProps) {
-  const side = readControlSide(size)
+  const looks = useLooks(describeLooks)
+  const theme = useTheme()
+  const side = readControlSide(size, theme)
   const shownLabel = label ?? null
   const isIconOnly = shownLabel == null
-  const plateColor = readPlateColor(platform, tone)
-  const wordsColor = readWordsColor(platform, tone)
-  const borderColor = readBorderColor(platform, tone)
-  const markColor = readMarkColor(platform, tone)
+  const plateColor = readPlateColor(platform, tone, theme)
+  const wordsColor = readWordsColor(platform, tone, theme)
+  const borderColor = readBorderColor(platform, tone, theme)
+  const markColor = readMarkColor(platform, tone, theme)
   const plateLook = {
     backgroundColor: plateColor,
     borderColor,
     height: side,
-    opacity: readPlateOpacity(isDisabled),
-    paddingHorizontal: readHorizontalPadding(isIconOnly),
+    opacity: readPlateOpacity(isDisabled, theme),
+    paddingHorizontal: readHorizontalPadding(isIconOnly, theme),
   }
   const sizedLook = isIconOnly ? { ...plateLook, width: side } : plateLook
 
@@ -128,32 +132,36 @@ export function SocialButton({
   )
 }
 
-const looks = StyleSheet.create({
-  plate: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: theme.actionGap,
-    borderWidth: 1,
-    borderRadius: theme.radiusMedium,
-  },
-  words: {
-    fontSize: theme.labelSize,
-    flexShrink: 1,
-    fontWeight: '600',
-  },
-  pressed: {
-    opacity: 0.85,
-    transform: [{ scale: 0.98 }],
-  },
-})
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    plate: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'center',
+      gap: theme.actionGap,
+      borderWidth: 1,
+      borderRadius: theme.radiusMedium,
+    },
+    words: {
+      fontSize: theme.labelSize,
+      flexShrink: 1,
+      fontWeight: '600',
+    },
+    pressed: {
+      opacity: 0.85,
+      transform: [{ scale: 0.98 }],
+    },
+  })
+
+  return looks
+}
 
 // A brand colour is the same in light and dark, so its ink must be too.
 const BRAND_PLATE_INK = '#ffffff'
 
-function readBrandInk(platform: SocialPlatform): string {
+function readBrandInk(platform: SocialPlatform, theme: Theme): string {
   if (readIsForegroundPlate(platform)) {
-    return theme.primaryForeground
+    return theme.background
   }
 
   return BRAND_PLATE_INK
@@ -163,7 +171,7 @@ export function listSocialPlatforms(): readonly SocialPlatform[] {
   return SOCIAL_PLATFORMS
 }
 
-function readControlSide(size: SocialButtonSize): number {
+function readControlSide(size: SocialButtonSize, theme: Theme): number {
   switch (size) {
     case 'm':
       return theme.controlHeight
@@ -237,7 +245,7 @@ function readBrandColor(platform: SocialPlatform): string {
   return definition.color
 }
 
-function readColorInk(platform: SocialPlatform): string {
+function readColorInk(platform: SocialPlatform, theme: Theme): string {
   const isForeground = readIsForegroundInk(platform)
 
   if (isForeground) {
@@ -279,6 +287,7 @@ function readIsColorfulPlatform(platform: SocialPlatform): boolean {
 function readMarkColor(
   platform: SocialPlatform,
   tone: SocialTone,
+  theme: Theme,
 ): string | null {
   switch (tone) {
     case 'gray':
@@ -291,7 +300,7 @@ function readMarkColor(
         return null
       }
 
-      return readBrandInk(platform)
+      return readBrandInk(platform, theme)
     }
 
     case 'color': {
@@ -301,12 +310,12 @@ function readMarkColor(
         return null
       }
 
-      return readColorInk(platform)
+      return readColorInk(platform, theme)
     }
   }
 }
 
-function readBrandPlate(platform: SocialPlatform): string {
+function readBrandPlate(platform: SocialPlatform, theme: Theme): string {
   const isForeground = readIsForegroundPlate(platform)
 
   if (isForeground) {
@@ -322,10 +331,14 @@ function readBrandPlate(platform: SocialPlatform): string {
   return readBrandColor(platform)
 }
 
-function readPlateColor(platform: SocialPlatform, tone: SocialTone): string {
+function readPlateColor(
+  platform: SocialPlatform,
+  tone: SocialTone,
+  theme: Theme,
+): string {
   switch (tone) {
     case 'brand':
-      return readBrandPlate(platform)
+      return readBrandPlate(platform, theme)
 
     case 'color':
       return theme.background
@@ -335,7 +348,11 @@ function readPlateColor(platform: SocialPlatform, tone: SocialTone): string {
   }
 }
 
-function readWordsColor(platform: SocialPlatform, tone: SocialTone): string {
+function readWordsColor(
+  platform: SocialPlatform,
+  tone: SocialTone,
+  theme: Theme,
+): string {
   const isBrand = tone == 'brand'
 
   if (isBrand == false) {
@@ -348,10 +365,10 @@ function readWordsColor(platform: SocialPlatform, tone: SocialTone): string {
     return theme.foreground
   }
 
-  return readBrandInk(platform)
+  return readBrandInk(platform, theme)
 }
 
-function readPlateOpacity(isDisabled: boolean): number {
+function readPlateOpacity(isDisabled: boolean, theme: Theme): number {
   if (isDisabled) {
     return theme.disabledOpacity
   }
@@ -361,7 +378,7 @@ function readPlateOpacity(isDisabled: boolean): number {
   return fullOpacity
 }
 
-function readHorizontalPadding(isIconOnly: boolean): number {
+function readHorizontalPadding(isIconOnly: boolean, theme: Theme): number {
   if (isIconOnly) {
     const noPadding = 0
 
@@ -371,7 +388,11 @@ function readHorizontalPadding(isIconOnly: boolean): number {
   return theme.fieldPaddingHorizontal
 }
 
-function readBorderColor(platform: SocialPlatform, tone: SocialTone): string {
+function readBorderColor(
+  platform: SocialPlatform,
+  tone: SocialTone,
+  theme: Theme,
+): string {
   const isBrand = tone == 'brand'
 
   if (isBrand == false) {
@@ -384,7 +405,7 @@ function readBorderColor(platform: SocialPlatform, tone: SocialTone): string {
     return theme.border
   }
 
-  return readBrandPlate(platform)
+  return readBrandPlate(platform, theme)
 }
 
 const SOCIAL_PLATFORMS = [
@@ -410,3 +431,5 @@ const SOCIAL_PLATFORMS = [
   'tiktok',
   'zoom',
 ] as const satisfies readonly SocialPlatform[]
+
+prepareLooks(describeLooks)

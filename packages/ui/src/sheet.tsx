@@ -20,7 +20,8 @@ import {
 
 import { Entrance, type EntrancePreset } from './entrance'
 import { CloseMark } from './marks'
-import { theme } from './theme'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useControlledOpen } from './use-controlled-open'
 
 const SHEET_FADE_MILLISECONDS = 200
@@ -32,6 +33,11 @@ interface SheetOpen {
 
 type SheetSide = 'top' | 'right' | 'bottom' | 'left'
 type SheetSize = 'default' | 'narrow'
+
+interface SheetShape {
+  side: SheetSide
+  size: SheetSize
+}
 
 interface SheetProps {
   open?: boolean
@@ -147,6 +153,8 @@ export function SheetTrigger({ children, style }: SheetTriggerProps) {
 }
 
 export function SheetClose({ children, style }: SheetCloseProps) {
+  const looks = useLooks(describeLooks)
+  const theme = useTheme()
   const openFlags = useSheetOpen()
 
   function handleClosePress() {
@@ -180,6 +188,7 @@ export function SheetClose({ children, style }: SheetCloseProps) {
 }
 
 export function SheetOverlay({ style }: SheetOverlayProps) {
+  const looks = useLooks(describeLooks)
   const openFlags = useSheetOpen()
 
   function handleOverlayPress() {
@@ -192,6 +201,7 @@ export function SheetOverlay({ style }: SheetOverlayProps) {
 }
 
 function SheetCloseSlot({ isShown }: SheetCloseSlotProps) {
+  const looks = useLooks(describeLooks)
   const isCloseHidden = isShown == false
 
   if (isCloseHidden) {
@@ -208,9 +218,10 @@ export function SheetContent({
   showCloseButton = true,
   style,
 }: SheetContentProps) {
+  const looks = useLooks(describeLooks)
   const openFlags = useSheetOpen()
   const isOpen = openFlags.isOpen
-  const cardStyle = readSheetCardStyle(side, size, style)
+  const cardStyle = [pickSheetCardLook({ side, size }, looks), style]
 
   function createFade() {
     return new Animated.Value(0)
@@ -298,14 +309,20 @@ export function SheetContent({
 }
 
 export function SheetHeader({ children, style }: SheetHeaderProps) {
+  const looks = useLooks(describeLooks)
+
   return <View style={[looks.header, style]}>{children}</View>
 }
 
 export function SheetFooter({ children, style }: SheetFooterProps) {
+  const looks = useLooks(describeLooks)
+
   return <View style={[looks.footer, style]}>{children}</View>
 }
 
 export function SheetTitle({ children, style }: SheetTitleProps) {
+  const looks = useLooks(describeLooks)
+
   return (
     <Text accessibilityRole="header" style={[looks.title, style]}>
       {children}
@@ -314,6 +331,8 @@ export function SheetTitle({ children, style }: SheetTitleProps) {
 }
 
 export function SheetDescription({ children, style }: SheetDescriptionProps) {
+  const looks = useLooks(describeLooks)
+
   return <Text style={[looks.description, style]}>{children}</Text>
 }
 
@@ -324,95 +343,100 @@ const sheetNarrowMaxWidth = 280
 
 const sheetCardLayer = 1
 
-const SHEET_RADIUS = 16
 const SHEET_EDGE_MAX_WIDTH = 560
 const DESCRIPTION_LINE_HEIGHT = 21
 
-const looks = StyleSheet.create({
-  frame: {
-    ...StyleSheet.absoluteFill,
-  },
-  overlay: {
-    ...StyleSheet.absoluteFill,
-    backgroundColor: theme.scrim,
-  },
-  card: {
-    zIndex: sheetCardLayer,
-    backgroundColor: theme.background,
-    padding: theme.dialogPadding,
-    gap: theme.dialogGap,
-    boxShadow: theme.sheetShadow,
-  },
-  cardTop: {
-    position: 'absolute',
-    top: 0,
-    start: 0,
-    end: 0,
-    maxWidth: SHEET_EDGE_MAX_WIDTH,
-    marginHorizontal: 'auto',
-    borderBottomStartRadius: SHEET_RADIUS,
-    borderBottomEndRadius: SHEET_RADIUS,
-  },
-  cardRight: {
-    position: 'absolute',
-    top: 0,
-    bottom: 0,
-    end: 0,
-    width: SHEET_SIDE_WIDTH,
-    maxWidth: SHEET_SIDE_MAX_WIDTH,
-  },
-  cardBottom: {
-    position: 'absolute',
-    bottom: 0,
-    start: 0,
-    end: 0,
-    maxWidth: SHEET_EDGE_MAX_WIDTH,
-    marginHorizontal: 'auto',
-    borderTopStartRadius: SHEET_RADIUS,
-    borderTopEndRadius: SHEET_RADIUS,
-  },
-  cardLeft: {
-    position: 'absolute',
-    top: 0,
-    bottom: 0,
-    start: 0,
-    width: SHEET_SIDE_WIDTH,
-    maxWidth: SHEET_SIDE_MAX_WIDTH,
-  },
-  narrowSide: {
-    width: sheetNarrowWidth,
-    maxWidth: sheetNarrowMaxWidth,
-  },
-  closePress: {
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  closeButton: {
-    position: 'absolute',
-    top: theme.dialogPadding,
-    end: theme.dialogPadding,
-    minWidth: theme.controlHeight,
-    minHeight: theme.controlHeight,
-  },
-  header: {
-    flexDirection: 'column',
-    gap: theme.captionGap,
-  },
-  footer: {
-    flexDirection: 'column',
-    gap: theme.actionGap,
-  },
-  title: {
-    color: theme.foreground,
-    fontSize: theme.titleSize,
-    fontWeight: '600',
-  },
-  description: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-    lineHeight: DESCRIPTION_LINE_HEIGHT,
-  },
-})
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    frame: {
+      ...StyleSheet.absoluteFill,
+    },
+    overlay: {
+      ...StyleSheet.absoluteFill,
+      backgroundColor: theme.scrim,
+    },
+    card: {
+      zIndex: sheetCardLayer,
+      backgroundColor: theme.background,
+      padding: theme.dialogPadding,
+      gap: theme.dialogGap,
+      boxShadow: theme.sheetShadow,
+    },
+    cardTop: {
+      position: 'absolute',
+      top: 0,
+      start: 0,
+      end: 0,
+      maxWidth: SHEET_EDGE_MAX_WIDTH,
+      marginHorizontal: 'auto',
+      borderBottomStartRadius: theme.radiusExtraLarge,
+      borderBottomEndRadius: theme.radiusExtraLarge,
+    },
+    cardRight: {
+      position: 'absolute',
+      top: 0,
+      bottom: 0,
+      end: 0,
+      width: SHEET_SIDE_WIDTH,
+      maxWidth: SHEET_SIDE_MAX_WIDTH,
+    },
+    cardBottom: {
+      position: 'absolute',
+      bottom: 0,
+      start: 0,
+      end: 0,
+      maxWidth: SHEET_EDGE_MAX_WIDTH,
+      marginHorizontal: 'auto',
+      borderTopStartRadius: theme.radiusExtraLarge,
+      borderTopEndRadius: theme.radiusExtraLarge,
+    },
+    cardLeft: {
+      position: 'absolute',
+      top: 0,
+      bottom: 0,
+      start: 0,
+      width: SHEET_SIDE_WIDTH,
+      maxWidth: SHEET_SIDE_MAX_WIDTH,
+    },
+    narrowSide: {
+      width: sheetNarrowWidth,
+      maxWidth: sheetNarrowMaxWidth,
+    },
+    closePress: {
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    closeButton: {
+      position: 'absolute',
+      top: theme.dialogPadding,
+      end: theme.dialogPadding,
+      minWidth: theme.controlHeight,
+      minHeight: theme.controlHeight,
+    },
+    header: {
+      flexDirection: 'column',
+      gap: theme.captionGap,
+    },
+    footer: {
+      flexDirection: 'column',
+      gap: theme.actionGap,
+    },
+    title: {
+      color: theme.foreground,
+      fontSize: theme.titleSize,
+      fontWeight: '600',
+    },
+    description: {
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+      lineHeight: DESCRIPTION_LINE_HEIGHT,
+    },
+  })
+
+  return looks
+}
+
+type Looks = ReturnType<typeof describeLooks>
 
 function shouldMountSheet(isOpen: boolean, isMounted: boolean) {
   const isClosed = isOpen == false
@@ -442,7 +466,7 @@ function useSheetOpen(): SheetOpen {
   return openFlags
 }
 
-function pickCardLook(side: SheetSide): ViewStyle {
+function pickCardLook(side: SheetSide, looks: Looks): ViewStyle {
   switch (side) {
     case 'top':
       return looks.cardTop
@@ -474,25 +498,17 @@ function isVerticalEdge(side: SheetSide): boolean {
   }
 }
 
-function readSheetCardStyle(
-  side: SheetSide,
-  size: SheetSize,
-  style: StyleProp<ViewStyle>,
+function pickSheetCardLook(
+  { side, size }: SheetShape,
+  looks: Looks,
 ): StyleProp<ViewStyle> {
-  const cardLook = pickCardLook(side)
-  const isDefaultSize = size == 'default'
+  const cardLook = pickCardLook(side, looks)
 
-  if (isDefaultSize) {
-    return [looks.card, cardLook, style]
+  if (size == 'default' || isVerticalEdge(side)) {
+    return [looks.card, cardLook]
   }
 
-  const isAcrossTheEdge = isVerticalEdge(side)
-
-  if (isAcrossTheEdge) {
-    return [looks.card, cardLook, style]
-  }
-
-  return [looks.card, cardLook, looks.narrowSide, style]
+  return [looks.card, cardLook, looks.narrowSide]
 }
 
 export function SheetPortal({ children }: SheetPortalProps) {
@@ -501,3 +517,5 @@ export function SheetPortal({ children }: SheetPortalProps) {
 
 // A missing parent is a bug, so the parts throw instead of guessing a flag.
 const sharedSheetOpen = createContext<SheetOpen | null>(null)
+
+prepareLooks(describeLooks)

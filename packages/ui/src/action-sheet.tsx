@@ -19,7 +19,8 @@ import {
 } from 'react-native'
 
 import { Entrance, type EntrancePreset } from './entrance'
-import { theme } from './theme'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks } from './theme-provider'
 import { useControlledOpen } from './use-controlled-open'
 import { useReducedMotion } from './use-reduced-motion'
 
@@ -160,6 +161,7 @@ interface ActionSheetDockProps {
 }
 
 function ActionSheetDock({ children }: ActionSheetDockProps) {
+  const looks = useLooks(describeLooks)
   const openFlags = useActionSheetOpen()
   const isClosed = openFlags.isOpen == false
 
@@ -186,6 +188,7 @@ interface ActionSheetOverlayProps {
 }
 
 function ActionSheetOverlay({ children }: ActionSheetOverlayProps) {
+  const looks = useLooks(describeLooks)
   const openFlags = useActionSheetOpen()
   const isOpen = openFlags.isOpen
   const isMotionReduced = useReducedMotion()
@@ -302,6 +305,7 @@ export function ActionSheetGroup({
   title,
   description,
 }: ActionSheetGroupProps) {
+  const looks = useLooks(describeLooks)
   const headingTitle = title ?? null
   const headingDescription = description ?? null
 
@@ -322,6 +326,7 @@ interface ActionSheetHeadingProps {
 }
 
 function ActionSheetHeading({ title, description }: ActionSheetHeadingProps) {
+  const looks = useLooks(describeLooks)
   const isTitleMissing = title == null
   const isDescriptionMissing = description == null
   const hasNoHeading = isTitleMissing && isDescriptionMissing
@@ -343,6 +348,7 @@ interface ActionSheetHeadingTitleProps {
 }
 
 function ActionSheetHeadingTitle({ title }: ActionSheetHeadingTitleProps) {
+  const looks = useLooks(describeLooks)
   const isTitleMissing = title == null
 
   if (isTitleMissing) {
@@ -363,6 +369,7 @@ interface ActionSheetHeadingDescriptionProps {
 function ActionSheetHeadingDescription({
   description,
 }: ActionSheetHeadingDescriptionProps) {
+  const looks = useLooks(describeLooks)
   const isDescriptionMissing = description == null
 
   if (isDescriptionMissing) {
@@ -385,8 +392,9 @@ export function ActionSheetChoice({
   isDisabled = false,
   onPress,
 }: ActionSheetChoiceProps) {
+  const looks = useLooks(describeLooks)
   const openFlags = useActionSheetOpen()
-  const labelLook = pickChoiceLabelLook(tone)
+  const labelLook = pickChoiceLabelLook(tone, looks)
 
   function runChoicePress() {
     const isMissingPress = onPress == null
@@ -447,6 +455,7 @@ interface ActionSheetCancelProps {
 }
 
 export function ActionSheetCancel({ label }: ActionSheetCancelProps) {
+  const looks = useLooks(describeLooks)
   const openFlags = useActionSheetOpen()
 
   function handleCancelPress() {
@@ -482,105 +491,110 @@ export function ActionSheetCancel({ label }: ActionSheetCancelProps) {
 }
 
 const CHOICES_MAX_WIDTH = 480
-const CHOICES_RADIUS = 14
 
-const looks = StyleSheet.create({
-  dockedFrame: {
-    width: DOCKED_FRAME_WIDTH,
-    height: DOCKED_FRAME_HEIGHT,
-    overflow: 'hidden',
-    borderRadius: theme.radiusLarge,
-    backgroundColor: theme.secondary,
-  },
-  overlayFrame: {
-    flex: 1,
-  },
-  mask: {
-    ...StyleSheet.absoluteFill,
-    backgroundColor: theme.scrim,
-  },
-  panel: {
-    zIndex: PANEL_LAYER,
-    position: 'absolute',
-    bottom: 0,
-    start: 0,
-    end: 0,
-    gap: theme.actionGap,
-    paddingHorizontal: theme.dialogGap,
-    paddingBottom: theme.dialogGap,
-  },
-  group: {
-    width: '100%',
-    maxWidth: CHOICES_MAX_WIDTH,
-    alignSelf: 'center',
-    overflow: 'hidden',
-    borderWidth: 1,
-    borderColor: theme.border,
-    borderRadius: CHOICES_RADIUS,
-    backgroundColor: theme.background,
-  },
-  heading: {
-    alignItems: 'center',
-    gap: theme.captionGap,
-    paddingHorizontal: theme.buttonPaddingHorizontal,
-    paddingVertical: theme.buttonPaddingSmall,
-    borderBottomWidth: StyleSheet.hairlineWidth,
-    borderBottomColor: theme.border,
-  },
-  headingTitle: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-    fontWeight: '600',
-    textAlign: 'center',
-  },
-  headingDescription: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-    textAlign: 'center',
-  },
-  choice: {
-    width: '100%',
-    minHeight: CHOICE_MIN_HEIGHT,
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingHorizontal: theme.buttonPaddingHorizontal,
-    backgroundColor: theme.background,
-    borderBottomWidth: StyleSheet.hairlineWidth,
-    borderBottomColor: theme.border,
-  },
-  pressedPlate: {
-    backgroundColor: theme.accent,
-  },
-  choiceDisabled: {
-    opacity: theme.disabledOpacity,
-  },
-  choiceLabel: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-    fontWeight: '500',
-  },
-  destructiveLabel: {
-    color: theme.destructive,
-  },
-  cancel: {
-    width: '100%',
-    maxWidth: CHOICES_MAX_WIDTH,
-    alignSelf: 'center',
-    minHeight: CHOICE_MIN_HEIGHT,
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingHorizontal: theme.buttonPaddingHorizontal,
-    borderWidth: 1,
-    borderColor: theme.border,
-    borderRadius: CHOICES_RADIUS,
-    backgroundColor: theme.background,
-  },
-  cancelLabel: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-    fontWeight: '600',
-  },
-})
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    dockedFrame: {
+      width: DOCKED_FRAME_WIDTH,
+      height: DOCKED_FRAME_HEIGHT,
+      overflow: 'hidden',
+      borderRadius: theme.radiusLarge,
+      backgroundColor: theme.secondary,
+    },
+    overlayFrame: {
+      flex: 1,
+    },
+    mask: {
+      ...StyleSheet.absoluteFill,
+      backgroundColor: theme.scrim,
+    },
+    panel: {
+      zIndex: PANEL_LAYER,
+      position: 'absolute',
+      bottom: 0,
+      start: 0,
+      end: 0,
+      gap: theme.actionGap,
+      paddingHorizontal: theme.dialogGap,
+      paddingBottom: theme.dialogGap,
+    },
+    group: {
+      width: '100%',
+      maxWidth: CHOICES_MAX_WIDTH,
+      alignSelf: 'center',
+      overflow: 'hidden',
+      borderWidth: 1,
+      borderColor: theme.border,
+      borderRadius: theme.radiusPanel,
+      backgroundColor: theme.background,
+    },
+    heading: {
+      alignItems: 'center',
+      gap: theme.captionGap,
+      paddingHorizontal: theme.buttonPaddingHorizontal,
+      paddingVertical: theme.buttonPaddingSmall,
+      borderBottomWidth: StyleSheet.hairlineWidth,
+      borderBottomColor: theme.border,
+    },
+    headingTitle: {
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+      fontWeight: '600',
+      textAlign: 'center',
+    },
+    headingDescription: {
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+      textAlign: 'center',
+    },
+    choice: {
+      width: '100%',
+      minHeight: CHOICE_MIN_HEIGHT,
+      alignItems: 'center',
+      justifyContent: 'center',
+      paddingHorizontal: theme.buttonPaddingHorizontal,
+      backgroundColor: theme.background,
+      borderBottomWidth: StyleSheet.hairlineWidth,
+      borderBottomColor: theme.border,
+    },
+    pressedPlate: {
+      backgroundColor: theme.accent,
+    },
+    choiceDisabled: {
+      opacity: theme.disabledOpacity,
+    },
+    choiceLabel: {
+      color: theme.foreground,
+      fontSize: theme.labelSize,
+      fontWeight: '500',
+    },
+    destructiveLabel: {
+      color: theme.destructive,
+    },
+    cancel: {
+      width: '100%',
+      maxWidth: CHOICES_MAX_WIDTH,
+      alignSelf: 'center',
+      minHeight: CHOICE_MIN_HEIGHT,
+      alignItems: 'center',
+      justifyContent: 'center',
+      paddingHorizontal: theme.buttonPaddingHorizontal,
+      borderWidth: 1,
+      borderColor: theme.border,
+      borderRadius: theme.radiusPanel,
+      backgroundColor: theme.background,
+    },
+    cancelLabel: {
+      color: theme.foreground,
+      fontSize: theme.labelSize,
+      fontWeight: '600',
+    },
+  })
+
+  return looks
+}
+
+type Looks = ReturnType<typeof describeLooks>
 
 function pickChoicePress(isDisabled: boolean): ActionSheetPress {
   if (isDisabled) {
@@ -590,7 +604,7 @@ function pickChoicePress(isDisabled: boolean): ActionSheetPress {
   return 'enabled'
 }
 
-function pickChoiceLabelLook(tone: ActionSheetTone) {
+function pickChoiceLabelLook(tone: ActionSheetTone, looks: Looks) {
   switch (tone) {
     case 'plain':
       return looks.choiceLabel
@@ -629,3 +643,5 @@ function useActionSheetOpen(): ActionSheetOpen {
 
 // A missing parent is a bug, so the parts throw instead of guessing a flag.
 const sharedActionSheetOpen = createContext<ActionSheetOpen | null>(null)
+
+prepareLooks(describeLooks)

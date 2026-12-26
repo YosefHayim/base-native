@@ -11,7 +11,8 @@ import { Avatar, AvatarFallback } from './avatar'
 import { Button } from './button'
 import { Entrance, type EntrancePreset } from './entrance'
 import { RatingStars } from './rating-stars'
-import { theme } from './theme'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
 export type TestimonialVariant =
   | 'abstractImage'
@@ -160,7 +161,8 @@ interface LayoutProps {
 }
 
 function Attribution({ align, entry, tone }: AttributionProps) {
-  const ink = pickToneLooks(tone)
+  const looks = useLooks(describeLooks)
+  const ink = pickToneLooks(tone, looks)
   const rowLook = align === 'center' ? looks.rowCenter : looks.rowStart
 
   return (
@@ -179,7 +181,8 @@ function Attribution({ align, entry, tone }: AttributionProps) {
 }
 
 function SectionHeading({ align, copy, tone }: HeadingProps) {
-  const ink = pickToneLooks(tone)
+  const looks = useLooks(describeLooks)
+  const ink = pickToneLooks(tone, looks)
   const alignLook =
     align === 'center' ? looks.headingCenter : looks.headingStart
   const titleLook = align === 'center' ? looks.titleCenter : looks.titleStart
@@ -201,8 +204,9 @@ function SectionHeading({ align, copy, tone }: HeadingProps) {
 }
 
 function VisualPanel({ label, shape, tone }: VisualPanelProps) {
-  const ink = pickToneLooks(tone)
-  const shapeLook = pickVisualShape(shape)
+  const looks = useLooks(describeLooks)
+  const ink = pickToneLooks(tone, looks)
+  const shapeLook = pickVisualShape(shape, looks)
 
   return (
     <View style={[looks.visual, shapeLook, ink.visualPlate]}>
@@ -214,7 +218,8 @@ function VisualPanel({ label, shape, tone }: VisualPanelProps) {
 }
 
 function LogoPlate({ label, tone }: LabelPlateProps) {
-  const ink = pickToneLooks(tone)
+  const looks = useLooks(describeLooks)
+  const ink = pickToneLooks(tone, looks)
 
   if (label == '') {
     return null
@@ -228,7 +233,8 @@ function LogoPlate({ label, tone }: LabelPlateProps) {
 }
 
 function MetricStrip({ copy, tone }: MetricProps) {
-  const ink = pickToneLooks(tone)
+  const looks = useLooks(describeLooks)
+  const ink = pickToneLooks(tone, looks)
 
   return (
     <View style={[looks.metricStrip, ink.border]}>
@@ -239,12 +245,14 @@ function MetricStrip({ copy, tone }: MetricProps) {
 }
 
 function RatingPill({ label, rating, tone }: RatingPillProps) {
-  const ink = pickToneLooks(tone)
+  const looks = useLooks(describeLooks)
+  const theme = useTheme()
+  const ink = pickToneLooks(tone, looks)
 
   return (
     <View style={[looks.ratingPill, ink.border]}>
       <RatingStars
-        color={pickStarColor(tone)}
+        color={pickStarColor(tone, theme)}
         entrance="none"
         size="s"
         value={rating}
@@ -270,6 +278,7 @@ function TestimonialAction({ copy }: TestimonialActionProps) {
 }
 
 function ProgressDots({ tone }: ProgressDotsProps) {
+  const looks = useLooks(describeLooks)
   const currentLooks: StyleProp<ViewStyle>[] = [looks.dotCurrent]
   const otherLooks: StyleProp<ViewStyle>[] = [looks.dot]
 
@@ -289,7 +298,9 @@ function ProgressDots({ tone }: ProgressDotsProps) {
 }
 
 function QuoteFeature({ align, copy, entry, tone }: QuoteFeatureProps) {
-  const ink = pickToneLooks(tone)
+  const looks = useLooks(describeLooks)
+  const theme = useTheme()
+  const ink = pickToneLooks(tone, looks)
   const alignLook =
     align === 'center' ? looks.featureCenter : looks.featureStart
   const quoteLook = align === 'center' ? looks.quoteCenter : looks.quoteStart
@@ -298,7 +309,7 @@ function QuoteFeature({ align, copy, entry, tone }: QuoteFeatureProps) {
     <View style={[looks.feature, alignLook]}>
       <View style={looks.ratingRow}>
         <RatingStars
-          color={pickStarColor(tone)}
+          color={pickStarColor(tone, theme)}
           entrance="none"
           size="s"
           value={entry.rating}
@@ -324,8 +335,10 @@ export function TestimonialCard({
   showMetric = false,
   entrance = 'none',
 }: TestimonialCardProps): ReactElement {
-  const ink = pickToneLooks(tone)
-  const shapeLook = pickCardShape(shape)
+  const looks = useLooks(describeLooks)
+  const theme = useTheme()
+  const ink = pickToneLooks(tone, looks)
+  const shapeLook = pickCardShape(shape, looks)
   const visual = showVisual ? (
     <VisualPanel label={copy.visualLabel} shape="tile" tone={tone} />
   ) : null
@@ -338,7 +351,7 @@ export function TestimonialCard({
 
         <View style={looks.ratingRow}>
           <RatingStars
-            color={pickStarColor(tone)}
+            color={pickStarColor(tone, theme)}
             entrance="none"
             size="s"
             value={entry.rating}
@@ -363,9 +376,10 @@ function CardGrid({
   stacked,
   showMetric,
 }: CardGridProps) {
-  const gridLook = pickGridLook(columns, stacked)
+  const looks = useLooks(describeLooks)
+  const gridLook = pickGridLook(columns, stacked, looks)
 
-  const tileLook = pickGridTileLook(columns, stacked)
+  const tileLook = pickGridTileLook(columns, stacked, looks)
 
   function showCard(entry: TestimonialEntry) {
     return (
@@ -385,15 +399,10 @@ function CardGrid({
   return <View style={gridLook}>{entries.map(showCard)}</View>
 }
 
-function showLayout({
-  chosen,
-  copy,
-  lead,
-  second,
-  third,
-  tone,
-  variant,
-}: LayoutProps): ReactElement {
+function showLayout(
+  { chosen, copy, lead, second, third, tone, variant }: LayoutProps,
+  looks: Looks,
+): ReactElement {
   switch (variant) {
     case 'centered01':
       return (
@@ -774,6 +783,7 @@ export function MarketingTestimonials({
   entrance = 'rise',
   onPrimaryPress,
 }: MarketingTestimonialsProps): ReactElement | null {
+  const looks = useLooks(describeLooks)
   const tone = readVariantTone(variant)
   const chosen = selectTestimonials(variant, entries)
   const lead = chosen[0]
@@ -785,18 +795,21 @@ export function MarketingTestimonials({
   const second = chosen[1] ?? lead
   const third = chosen[2] ?? lead
   const content: TestimonialContent = { ...copy, onPrimaryPress }
-  const layout = showLayout({
-    chosen,
-    copy: content,
-    lead,
-    second,
-    third,
-    tone,
-    variant,
-  })
+  const layout = showLayout(
+    {
+      chosen,
+      copy: content,
+      lead,
+      second,
+      third,
+      tone,
+      variant,
+    },
+    looks,
+  )
 
   return (
-    <Entrance preset={entrance} style={pickSectionLook(tone)}>
+    <Entrance preset={entrance} style={pickSectionLook(tone, looks)}>
       {layout}
     </Entrance>
   )
@@ -812,366 +825,372 @@ const bannerPixels = 72
 const widePixels = 96
 const BRAND_MUTED_OPACITY = 0.8
 
-const looks = StyleSheet.create({
-  section: {
-    width: '100%',
-    gap: theme.dialogGap,
-  },
-  sectionPlain: {
-    backgroundColor: theme.background,
-  },
-  sectionBrand: {
-    padding: theme.dialogPadding,
-    borderRadius: theme.radiusLarge,
-    backgroundColor: theme.primary,
-  },
-  stack: {
-    width: '100%',
-    gap: theme.dialogGap,
-  },
-  centeredStack: {
-    width: '100%',
-    alignItems: 'center',
-    gap: theme.dialogGap,
-  },
-  startStack: {
-    width: '100%',
-    alignItems: 'flex-start',
-    gap: theme.dialogGap,
-  },
-  heading: {
-    gap: theme.captionGap,
-  },
-  headingCenter: {
-    alignItems: 'center',
-  },
-  headingStart: {
-    alignItems: 'flex-start',
-  },
-  eyebrow: {
-    fontSize: theme.labelSize,
-    fontWeight: '600',
-    textTransform: 'uppercase',
-  },
-  title: {
-    fontSize: theme.pageTitleSize,
-    fontWeight: '600',
-  },
-  titleCenter: {
-    textAlign: 'center',
-  },
-  titleStart: {
-    textAlign: 'left',
-  },
-  supporting: {
-    fontSize: theme.labelSize,
-  },
-  textPlain: {
-    color: theme.foreground,
-  },
-  textBrand: {
-    color: theme.primaryForeground,
-  },
-  mutedPlain: {
-    color: theme.mutedForeground,
-  },
-  mutedBrand: {
-    color: theme.primaryForeground,
-    opacity: BRAND_MUTED_OPACITY,
-  },
-  platePlain: {
-    backgroundColor: theme.card,
-  },
-  plateBrand: {
-    backgroundColor: theme.primaryPressed,
-  },
-  borderPlain: {
-    borderWidth,
-    borderColor: theme.border,
-  },
-  borderBrand: {
-    borderWidth,
-    borderColor: theme.primaryForeground,
-  },
-  feature: {
-    width: '100%',
-    gap: theme.actionGap,
-  },
-  featureCenter: {
-    alignItems: 'center',
-  },
-  featureStart: {
-    alignItems: 'flex-start',
-  },
-  ratingRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: theme.actionGap,
-  },
-  ratingLabel: {
-    fontSize: theme.labelSize,
-  },
-  featureQuote: {
-    fontSize: 24,
-    fontWeight: '500',
-    lineHeight: 32,
-    marginVertical: 12,
-  },
-  quoteCenter: {
-    textAlign: 'center',
-  },
-  quoteStart: {
-    textAlign: 'left',
-  },
-  attribution: {
-    gap: fineGap,
-  },
-  rowCenter: {
-    alignItems: 'center',
-  },
-  rowStart: {
-    alignItems: 'flex-start',
-  },
-  attributionCopy: {
-    gap: fineGap,
-  },
-  personName: {
-    fontSize: theme.labelSize,
-    fontWeight: '600',
-  },
-  personRole: {
-    fontSize: theme.labelSize,
-  },
-  personCompany: {
-    fontSize: theme.labelSize,
-  },
-  card: {
-    gap: theme.actionGap,
-    padding: theme.dialogGap,
-    borderRadius: theme.radiusLarge,
-  },
-  cardOutlined: {
-    borderWidth,
-    borderColor: theme.border,
-  },
-  cardSoft: {
-    backgroundColor: theme.secondary,
-  },
-  cardGlass: {
-    borderWidth,
-    borderColor: theme.ring,
-    borderRadius: theme.radiusMedium,
-  },
-  cardSocial: {
-    padding: theme.buttonPaddingHorizontal,
-    borderRadius: theme.radiusMedium,
-  },
-  cardQuote: {
-    fontSize: theme.labelSize,
-    lineHeight: 22,
-  },
-  visual: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: theme.actionGap,
-    overflow: 'hidden',
-    borderRadius: theme.radiusMedium,
-  },
-  visualWide: {
-    width: '100%',
-    height: widePixels,
-  },
-  visualTall: {
-    width: '38%',
-    minHeight: tallPixels,
-  },
-  visualTallAlt: {
-    width: '42%',
-    minHeight: tallPixels,
-  },
-  visualTile: {
-    width: tilePixels,
-    height: tilePixels,
-  },
-  visualBanner: {
-    width: '100%',
-    height: bannerPixels,
-  },
-  visualPlain: {
-    backgroundColor: theme.secondary,
-  },
-  visualBrand: {
-    backgroundColor: theme.primaryPressed,
-  },
-  visualGlyph: {
-    width: glyphSize,
-    height: glyphSize,
-    borderRadius: glyphSize / fineGap,
-  },
-  visualBase: {
-    width: '60%',
-    height: theme.switchInset,
-    borderRadius: theme.switchInset,
-  },
-  visualAccentPlain: {
-    backgroundColor: theme.ring,
-  },
-  visualAccentBrand: {
-    backgroundColor: theme.primaryForeground,
-  },
-  visualLabel: {
-    fontSize: theme.labelSize,
-    textAlign: 'center',
-  },
-  visualInkPlain: {
-    color: theme.secondaryForeground,
-  },
-  visualInkBrand: {
-    color: theme.primaryForeground,
-  },
-  logoPlate: {
-    alignSelf: 'center',
-    paddingHorizontal: theme.buttonPaddingHorizontal,
-    paddingVertical: theme.buttonPaddingExtraSmall,
-    borderRadius: theme.radiusMedium,
-  },
-  logoLabel: {
-    fontSize: theme.labelSize,
-    fontWeight: '600',
-  },
-  metricStrip: {
-    padding: theme.buttonPaddingHorizontal,
-    borderRadius: theme.radiusMedium,
-    gap: fineGap,
-  },
-  metricValue: {
-    fontSize: theme.titleSize,
-    fontWeight: '600',
-  },
-  metricCaption: {
-    fontSize: theme.labelSize,
-  },
-  ratingPill: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: theme.actionGap,
-    paddingHorizontal: theme.buttonPaddingHorizontal,
-    paddingVertical: theme.buttonPaddingExtraSmall,
-    borderRadius: theme.radiusMedium,
-  },
-  ratingPillLabel: {
-    fontSize: theme.labelSize,
-  },
-  dots: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: theme.actionGap,
-  },
-  dot: {
-    width: dotSize,
-    height: dotSize,
-    borderRadius: dotSize / fineGap,
-    backgroundColor: theme.border,
-  },
-  dotCurrent: {
-    width: dotSize * fineGap,
-    height: dotSize,
-    borderRadius: dotSize / fineGap,
-    backgroundColor: theme.primary,
-  },
-  dotBrand: {
-    backgroundColor: theme.mutedForeground,
-  },
-  dotCurrentBrand: {
-    backgroundColor: theme.primaryForeground,
-  },
-  split: {
-    width: '100%',
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    alignItems: 'stretch',
-    gap: theme.dialogGap,
-  },
-  splitCopy: {
-    flexBasis: 260,
-    flexGrow: 1,
-    flexShrink: 1,
-    gap: theme.dialogGap,
-  },
-  overlayWrap: {
-    flexBasis: 260,
-    flexGrow: 1,
-    flexShrink: 1,
-    justifyContent: 'center',
-  },
-  overlayCard: {
-    marginTop: theme.dialogPadding,
-  },
-  abstract: {
-    width: '100%',
-    position: 'relative',
-    overflow: 'hidden',
-    padding: theme.dialogPadding,
-    borderRadius: theme.radiusLarge,
-    backgroundColor: theme.secondary,
-  },
-  abstractShapeOne: {
-    position: 'absolute',
-    top: -glyphSize,
-    end: -glyphSize,
-    width: tilePixels * fineGap,
-    height: tilePixels * fineGap,
-    borderRadius: tilePixels,
-    backgroundColor: theme.ring,
-    opacity: theme.disabledOpacity,
-  },
-  abstractShapeTwo: {
-    position: 'absolute',
-    bottom: -glyphSize,
-    start: -glyphSize,
-    width: tilePixels,
-    height: tilePixels,
-    borderRadius: tilePixels / fineGap,
-    backgroundColor: theme.ring,
-  },
-  abstractContent: {
-    position: 'relative',
-    zIndex: 1,
-    gap: theme.dialogGap,
-  },
-  gridThree: {
-    width: '100%',
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: theme.actionGap,
-  },
-  gridTwo: {
-    width: '100%',
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: theme.actionGap,
-  },
-  gridStacked: {
-    width: '100%',
-    gap: theme.actionGap,
-  },
-  gridTileThree: {
-    width: '31%',
-    minWidth: 180,
-    flexGrow: 1,
-  },
-  gridTileTwo: {
-    width: '48%',
-    minWidth: 220,
-    flexGrow: 1,
-  },
-  staggerFoot: {
-    width: '60%',
-    alignSelf: 'center',
-  },
-})
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    section: {
+      width: '100%',
+      gap: theme.dialogGap,
+    },
+    sectionPlain: {
+      backgroundColor: theme.background,
+    },
+    sectionBrand: {
+      padding: theme.dialogPadding,
+      borderRadius: theme.radiusLarge,
+      backgroundColor: theme.primary,
+    },
+    stack: {
+      width: '100%',
+      gap: theme.dialogGap,
+    },
+    centeredStack: {
+      width: '100%',
+      alignItems: 'center',
+      gap: theme.dialogGap,
+    },
+    startStack: {
+      width: '100%',
+      alignItems: 'flex-start',
+      gap: theme.dialogGap,
+    },
+    heading: {
+      gap: theme.captionGap,
+    },
+    headingCenter: {
+      alignItems: 'center',
+    },
+    headingStart: {
+      alignItems: 'flex-start',
+    },
+    eyebrow: {
+      fontSize: theme.labelSize,
+      fontWeight: '600',
+      textTransform: 'uppercase',
+    },
+    title: {
+      fontSize: theme.pageTitleSize,
+      fontWeight: '600',
+    },
+    titleCenter: {
+      textAlign: 'center',
+    },
+    titleStart: {
+      textAlign: 'left',
+    },
+    supporting: {
+      fontSize: theme.labelSize,
+    },
+    textPlain: {
+      color: theme.foreground,
+    },
+    textBrand: {
+      color: theme.primaryForeground,
+    },
+    mutedPlain: {
+      color: theme.mutedForeground,
+    },
+    mutedBrand: {
+      color: theme.primaryForeground,
+      opacity: BRAND_MUTED_OPACITY,
+    },
+    platePlain: {
+      backgroundColor: theme.card,
+    },
+    plateBrand: {
+      backgroundColor: theme.primaryPressed,
+    },
+    borderPlain: {
+      borderWidth,
+      borderColor: theme.border,
+    },
+    borderBrand: {
+      borderWidth,
+      borderColor: theme.primaryForeground,
+    },
+    feature: {
+      width: '100%',
+      gap: theme.actionGap,
+    },
+    featureCenter: {
+      alignItems: 'center',
+    },
+    featureStart: {
+      alignItems: 'flex-start',
+    },
+    ratingRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: theme.actionGap,
+    },
+    ratingLabel: {
+      fontSize: theme.labelSize,
+    },
+    featureQuote: {
+      fontSize: 24,
+      fontWeight: '500',
+      lineHeight: 32,
+      marginVertical: 12,
+    },
+    quoteCenter: {
+      textAlign: 'center',
+    },
+    quoteStart: {
+      textAlign: 'left',
+    },
+    attribution: {
+      gap: fineGap,
+    },
+    rowCenter: {
+      alignItems: 'center',
+    },
+    rowStart: {
+      alignItems: 'flex-start',
+    },
+    attributionCopy: {
+      gap: fineGap,
+    },
+    personName: {
+      fontSize: theme.labelSize,
+      fontWeight: '600',
+    },
+    personRole: {
+      fontSize: theme.labelSize,
+    },
+    personCompany: {
+      fontSize: theme.labelSize,
+    },
+    card: {
+      gap: theme.actionGap,
+      padding: theme.dialogGap,
+      borderRadius: theme.radiusLarge,
+    },
+    cardOutlined: {
+      borderWidth,
+      borderColor: theme.border,
+    },
+    cardSoft: {
+      backgroundColor: theme.secondary,
+    },
+    cardGlass: {
+      borderWidth,
+      borderColor: theme.ring,
+      borderRadius: theme.radiusMedium,
+    },
+    cardSocial: {
+      padding: theme.buttonPaddingHorizontal,
+      borderRadius: theme.radiusMedium,
+    },
+    cardQuote: {
+      fontSize: theme.labelSize,
+      lineHeight: 22,
+    },
+    visual: {
+      alignItems: 'center',
+      justifyContent: 'center',
+      gap: theme.actionGap,
+      overflow: 'hidden',
+      borderRadius: theme.radiusMedium,
+    },
+    visualWide: {
+      width: '100%',
+      height: widePixels,
+    },
+    visualTall: {
+      width: '38%',
+      minHeight: tallPixels,
+    },
+    visualTallAlt: {
+      width: '42%',
+      minHeight: tallPixels,
+    },
+    visualTile: {
+      width: tilePixels,
+      height: tilePixels,
+    },
+    visualBanner: {
+      width: '100%',
+      height: bannerPixels,
+    },
+    visualPlain: {
+      backgroundColor: theme.secondary,
+    },
+    visualBrand: {
+      backgroundColor: theme.primaryPressed,
+    },
+    visualGlyph: {
+      width: glyphSize,
+      height: glyphSize,
+      borderRadius: glyphSize / fineGap,
+    },
+    visualBase: {
+      width: '60%',
+      height: theme.switchInset,
+      borderRadius: theme.switchInset,
+    },
+    visualAccentPlain: {
+      backgroundColor: theme.ring,
+    },
+    visualAccentBrand: {
+      backgroundColor: theme.primaryForeground,
+    },
+    visualLabel: {
+      fontSize: theme.labelSize,
+      textAlign: 'center',
+    },
+    visualInkPlain: {
+      color: theme.secondaryForeground,
+    },
+    visualInkBrand: {
+      color: theme.primaryForeground,
+    },
+    logoPlate: {
+      alignSelf: 'center',
+      paddingHorizontal: theme.buttonPaddingHorizontal,
+      paddingVertical: theme.buttonPaddingExtraSmall,
+      borderRadius: theme.radiusMedium,
+    },
+    logoLabel: {
+      fontSize: theme.labelSize,
+      fontWeight: '600',
+    },
+    metricStrip: {
+      padding: theme.buttonPaddingHorizontal,
+      borderRadius: theme.radiusMedium,
+      gap: fineGap,
+    },
+    metricValue: {
+      fontSize: theme.titleSize,
+      fontWeight: '600',
+    },
+    metricCaption: {
+      fontSize: theme.labelSize,
+    },
+    ratingPill: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: theme.actionGap,
+      paddingHorizontal: theme.buttonPaddingHorizontal,
+      paddingVertical: theme.buttonPaddingExtraSmall,
+      borderRadius: theme.radiusMedium,
+    },
+    ratingPillLabel: {
+      fontSize: theme.labelSize,
+    },
+    dots: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: theme.actionGap,
+    },
+    dot: {
+      width: dotSize,
+      height: dotSize,
+      borderRadius: dotSize / fineGap,
+      backgroundColor: theme.border,
+    },
+    dotCurrent: {
+      width: dotSize * fineGap,
+      height: dotSize,
+      borderRadius: dotSize / fineGap,
+      backgroundColor: theme.primary,
+    },
+    dotBrand: {
+      backgroundColor: theme.mutedForeground,
+    },
+    dotCurrentBrand: {
+      backgroundColor: theme.primaryForeground,
+    },
+    split: {
+      width: '100%',
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      alignItems: 'stretch',
+      gap: theme.dialogGap,
+    },
+    splitCopy: {
+      flexBasis: 260,
+      flexGrow: 1,
+      flexShrink: 1,
+      gap: theme.dialogGap,
+    },
+    overlayWrap: {
+      flexBasis: 260,
+      flexGrow: 1,
+      flexShrink: 1,
+      justifyContent: 'center',
+    },
+    overlayCard: {
+      marginTop: theme.dialogPadding,
+    },
+    abstract: {
+      width: '100%',
+      position: 'relative',
+      overflow: 'hidden',
+      padding: theme.dialogPadding,
+      borderRadius: theme.radiusLarge,
+      backgroundColor: theme.secondary,
+    },
+    abstractShapeOne: {
+      position: 'absolute',
+      top: -glyphSize,
+      end: -glyphSize,
+      width: tilePixels * fineGap,
+      height: tilePixels * fineGap,
+      borderRadius: tilePixels,
+      backgroundColor: theme.ring,
+      opacity: theme.disabledOpacity,
+    },
+    abstractShapeTwo: {
+      position: 'absolute',
+      bottom: -glyphSize,
+      start: -glyphSize,
+      width: tilePixels,
+      height: tilePixels,
+      borderRadius: tilePixels / fineGap,
+      backgroundColor: theme.ring,
+    },
+    abstractContent: {
+      position: 'relative',
+      zIndex: 1,
+      gap: theme.dialogGap,
+    },
+    gridThree: {
+      width: '100%',
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      gap: theme.actionGap,
+    },
+    gridTwo: {
+      width: '100%',
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      gap: theme.actionGap,
+    },
+    gridStacked: {
+      width: '100%',
+      gap: theme.actionGap,
+    },
+    gridTileThree: {
+      width: '31%',
+      minWidth: 180,
+      flexGrow: 1,
+    },
+    gridTileTwo: {
+      width: '48%',
+      minWidth: 220,
+      flexGrow: 1,
+    },
+    staggerFoot: {
+      width: '60%',
+      alignSelf: 'center',
+    },
+  })
 
-function pickToneLooks(tone: TestimonialTone) {
+  return looks
+}
+
+type Looks = ReturnType<typeof describeLooks>
+
+function pickToneLooks(tone: TestimonialTone, looks: Looks) {
   const isBrand = tone === 'brand'
 
   return {
@@ -1185,7 +1204,7 @@ function pickToneLooks(tone: TestimonialTone) {
   }
 }
 
-function pickStarColor(tone: TestimonialTone): string {
+function pickStarColor(tone: TestimonialTone, theme: Theme): string {
   if (tone == 'brand') {
     return theme.primaryForeground
   }
@@ -1193,7 +1212,7 @@ function pickStarColor(tone: TestimonialTone): string {
   return theme.foreground
 }
 
-function pickSectionLook(tone: TestimonialTone) {
+function pickSectionLook(tone: TestimonialTone, looks: Looks) {
   if (tone === 'brand') {
     return [looks.section, looks.sectionBrand]
   }
@@ -1201,7 +1220,7 @@ function pickSectionLook(tone: TestimonialTone) {
   return [looks.section, looks.sectionPlain]
 }
 
-function pickCardShape(shape: TestimonialShape) {
+function pickCardShape(shape: TestimonialShape, looks: Looks) {
   switch (shape) {
     case 'outlined':
       return looks.cardOutlined
@@ -1217,7 +1236,7 @@ function pickCardShape(shape: TestimonialShape) {
   }
 }
 
-function pickVisualShape(shape: VisualPanelProps['shape']) {
+function pickVisualShape(shape: VisualPanelProps['shape'], looks: Looks) {
   switch (shape) {
     case 'wide':
       return looks.visualWide
@@ -1236,7 +1255,11 @@ function pickVisualShape(shape: VisualPanelProps['shape']) {
   }
 }
 
-function pickGridLook(columns: CardGridProps['columns'], stacked: boolean) {
+function pickGridLook(
+  columns: CardGridProps['columns'],
+  stacked: boolean,
+  looks: Looks,
+) {
   if (stacked) {
     return looks.gridStacked
   }
@@ -1248,7 +1271,11 @@ function pickGridLook(columns: CardGridProps['columns'], stacked: boolean) {
   return looks.gridTwo
 }
 
-function pickGridTileLook(columns: CardGridProps['columns'], stacked: boolean) {
+function pickGridTileLook(
+  columns: CardGridProps['columns'],
+  stacked: boolean,
+  looks: Looks,
+) {
   if (stacked) {
     return null
   }
@@ -1338,3 +1365,5 @@ export function selectTestimonials(
 
   return entries.slice(0, count)
 }
+
+prepareLooks(describeLooks)

@@ -18,7 +18,8 @@ import {
 
 import { Entrance, type EntrancePreset } from './entrance'
 import { ChevronRightMark } from './marks'
-import { theme } from './theme'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
 
 type AccordionSelection = 'single' | 'multiple'
@@ -82,6 +83,7 @@ interface AccordionContentProps {
 }
 
 function AccordionChevron({ isOpen }: AccordionChevronProps) {
+  const theme = useTheme()
   const isMotionReduced = useReducedMotion()
   const [turn] = useState(function createTurn() {
     return createChevronTurn(isOpen)
@@ -125,6 +127,8 @@ function AccordionChevron({ isOpen }: AccordionChevronProps) {
 }
 
 export function Accordion(accordionProps: AccordionProps) {
+  const looks = useLooks(describeLooks)
+
   function createStoredKeys() {
     return readInitialOpenKeys(accordionProps)
   }
@@ -169,6 +173,7 @@ export function AccordionItem({
   style,
   value: sectionKey,
 }: AccordionItemProps) {
+  const looks = useLooks(describeLooks)
   const section: AccordionSection = {
     isSectionDisabled: disabled,
     sectionKey,
@@ -182,6 +187,7 @@ export function AccordionItem({
 }
 
 export function AccordionTrigger({ children, style }: AccordionTriggerProps) {
+  const looks = useLooks(describeLooks)
   const accordionOpen = useAccordionOpen()
   const section = useAccordionSection()
   const isOpen = accordionOpen.openKeys.includes(section.sectionKey)
@@ -207,7 +213,7 @@ export function AccordionTrigger({ children, style }: AccordionTriggerProps) {
     accordionOpen.applyOpenKeys(nextOpenKeys)
   }
 
-  const restingLook = pickTriggerLook(isBlocked, style)
+  const restingLook = pickTriggerLook(isBlocked, style, looks)
 
   function pickPressedLook({ pressed }: { pressed: boolean }) {
     if (pressed) {
@@ -233,6 +239,7 @@ export function AccordionTrigger({ children, style }: AccordionTriggerProps) {
 }
 
 function AccordionPanelBody({ children }: AccordionContentProps) {
+  const looks = useLooks(describeLooks)
   const isStringChild = typeof children == 'string'
 
   if (isStringChild) {
@@ -243,6 +250,7 @@ function AccordionPanelBody({ children }: AccordionContentProps) {
 }
 
 export function AccordionContent({ children, style }: AccordionContentProps) {
+  const looks = useLooks(describeLooks)
   const accordionOpen = useAccordionOpen()
   const section = useAccordionSection()
   const isOpen = accordionOpen.openKeys.includes(section.sectionKey)
@@ -298,7 +306,7 @@ export function AccordionContent({ children, style }: AccordionContentProps) {
     [isOpen, opacity],
   )
 
-  const panelChrome = pickPanelChrome(isOpen, isCollapsed)
+  const panelChrome = pickPanelChrome(isOpen, isCollapsed, looks)
 
   return (
     <Animated.View style={[panelChrome, style, { opacity }]}>
@@ -310,47 +318,53 @@ export function AccordionContent({ children, style }: AccordionContentProps) {
 const PRESSED_OPACITY = 0.6
 const PANEL_LINE_HEIGHT = 21
 
-const looks = StyleSheet.create({
-  root: {
-    width: '100%',
-  },
-  section: {
-    borderBottomColor: theme.border,
-    borderBottomWidth: 1,
-  },
-  trigger: {
-    alignItems: 'center',
-    flexDirection: 'row',
-    gap: theme.actionGap,
-    justifyContent: 'space-between',
-    paddingVertical: theme.buttonPaddingSmall,
-  },
-  triggerLabel: {
-    color: theme.foreground,
-    flexShrink: 1,
-    fontSize: theme.labelSize,
-    fontWeight: '500',
-  },
-  disabled: {
-    opacity: theme.disabledOpacity,
-  },
-  pressed: {
-    opacity: PRESSED_OPACITY,
-  },
-  panel: {
-    paddingBottom: theme.buttonPaddingSmall,
-  },
-  closed: {
-    height: 0,
-    overflow: 'hidden',
-  },
-  // A View does not pass color down to its text.
-  panelText: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-    lineHeight: PANEL_LINE_HEIGHT,
-  },
-})
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    root: {
+      width: '100%',
+    },
+    section: {
+      borderBottomColor: theme.border,
+      borderBottomWidth: 1,
+    },
+    trigger: {
+      alignItems: 'center',
+      flexDirection: 'row',
+      gap: theme.actionGap,
+      justifyContent: 'space-between',
+      paddingVertical: theme.buttonPaddingSmall,
+    },
+    triggerLabel: {
+      color: theme.foreground,
+      flexShrink: 1,
+      fontSize: theme.labelSize,
+      fontWeight: '500',
+    },
+    disabled: {
+      opacity: theme.disabledOpacity,
+    },
+    pressed: {
+      opacity: PRESSED_OPACITY,
+    },
+    panel: {
+      paddingBottom: theme.buttonPaddingSmall,
+    },
+    closed: {
+      height: 0,
+      overflow: 'hidden',
+    },
+    // A View does not pass color down to its text.
+    panelText: {
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+      lineHeight: PANEL_LINE_HEIGHT,
+    },
+  })
+
+  return looks
+}
+
+type Looks = ReturnType<typeof describeLooks>
 
 function pickNextSingleOpenKey(
   current: readonly string[],
@@ -423,7 +437,7 @@ function createPanelOpacity(isOpen: boolean) {
   return new Animated.Value(0)
 }
 
-function pickPanelChrome(isOpen: boolean, isCollapsed: boolean) {
+function pickPanelChrome(isOpen: boolean, isCollapsed: boolean, looks: Looks) {
   const isShown = isOpen
 
   if (isShown) {
@@ -659,6 +673,7 @@ function isTriggerBlocked(
 function pickTriggerLook(
   isBlocked: boolean,
   style: StyleProp<ViewStyle> | undefined,
+  looks: Looks,
 ) {
   const isPressBlocked = isBlocked
 
@@ -673,3 +688,5 @@ const CHEVRON_TURN_MILLISECONDS = 200
 
 const sharedAccordionOpen = createContext<AccordionOpen | null>(null)
 const sharedAccordionSection = createContext<AccordionSection | null>(null)
+
+prepareLooks(describeLooks)

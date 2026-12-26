@@ -11,7 +11,8 @@ import {
 } from 'react-native'
 
 import { Entrance, type EntrancePreset } from './entrance'
-import { theme } from './theme'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks } from './theme-provider'
 
 const LEAST_AMOUNT = 0
 const MOST_AMOUNT = 10
@@ -57,6 +58,8 @@ export function Stepper({
   onChangeAmount,
   entrance = 'rise',
 }: StepperProps) {
+  const looks = useLooks(describeLooks)
+
   function createHeldAmount() {
     const isDefaultMissing = defaultAmount == null
 
@@ -380,7 +383,7 @@ export function Stepper({
   const minusMarkLook = pickMinusMark()
   const plusMarkLook = pickPlusMark()
   const amountLabel = readAmountLabel()
-  const amountFieldLook = readAmountFieldLook(amountLabel)
+  const amountFieldLook = readAmountFieldLook(amountLabel, looks)
   const amountKeyboard = readAmountKeyboard(leastAmount, amountStep)
   const amountMotion = { opacity: amountOpacity }
 
@@ -429,69 +432,75 @@ export function Stepper({
   )
 }
 
-const looks = StyleSheet.create({
-  frame: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    alignSelf: 'flex-start',
-    gap: theme.captionGap,
-  },
-  frameFocused: {
-    borderColor: theme.ring,
-  },
-  disabled: {
-    opacity: theme.disabledOpacity,
-  },
-  markPlate: {
-    width: theme.controlHeight,
-    height: theme.controlHeight,
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderRadius: theme.controlHeight / 2,
-    borderWidth: 1,
-    borderColor: theme.secondaryPressed,
-    backgroundColor: theme.secondary,
-  },
-  markPlatePressed: {
-    backgroundColor: theme.secondaryPressed,
-    transform: [{ scale: PRESSED_SCALE }],
-  },
-  markPlateAtLimit: {
-    borderColor: theme.border,
-    backgroundColor: theme.transparent,
-  },
-  mark: {
-    color: theme.foreground,
-    fontSize: MARK_SIZE,
-    lineHeight: MARK_LINE_HEIGHT,
-    fontWeight: '500',
-  },
-  quietMark: {
-    color: theme.mutedForeground,
-    opacity: theme.disabledOpacity,
-  },
-  amountField: {
-    minWidth: AMOUNT_FIELD_MIN_WIDTH,
-    height: theme.controlHeight,
-    margin: 0,
-    paddingVertical: 0,
-    paddingHorizontal: theme.buttonPaddingExtraSmall,
-    borderWidth: 0,
-    backgroundColor: theme.transparent,
-    color: theme.foreground,
-    fontSize: theme.bodySize,
-    fontVariant: ['tabular-nums'],
-    textAlign: 'center',
-    textAlignVertical: 'center',
-    outlineStyle: 'solid',
-    outlineWidth: 0,
-    outlineColor: theme.transparent,
-  },
-  amountFocused: {
-    borderRadius: theme.radiusMedium,
-    backgroundColor: theme.secondary,
-  },
-})
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    frame: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      alignSelf: 'flex-start',
+      gap: theme.captionGap,
+    },
+    frameFocused: {
+      borderColor: theme.ring,
+    },
+    disabled: {
+      opacity: theme.disabledOpacity,
+    },
+    markPlate: {
+      width: theme.controlHeight,
+      height: theme.controlHeight,
+      alignItems: 'center',
+      justifyContent: 'center',
+      borderRadius: theme.controlHeight / 2,
+      borderWidth: 1,
+      borderColor: theme.secondaryPressed,
+      backgroundColor: theme.secondary,
+    },
+    markPlatePressed: {
+      backgroundColor: theme.secondaryPressed,
+      transform: [{ scale: PRESSED_SCALE }],
+    },
+    markPlateAtLimit: {
+      borderColor: theme.border,
+      backgroundColor: theme.transparent,
+    },
+    mark: {
+      color: theme.foreground,
+      fontSize: MARK_SIZE,
+      lineHeight: MARK_LINE_HEIGHT,
+      fontWeight: '500',
+    },
+    quietMark: {
+      color: theme.mutedForeground,
+      opacity: theme.disabledOpacity,
+    },
+    amountField: {
+      minWidth: AMOUNT_FIELD_MIN_WIDTH,
+      height: theme.controlHeight,
+      margin: 0,
+      paddingVertical: 0,
+      paddingHorizontal: theme.buttonPaddingExtraSmall,
+      borderWidth: 0,
+      backgroundColor: theme.transparent,
+      color: theme.foreground,
+      fontSize: theme.bodySize,
+      fontVariant: ['tabular-nums'],
+      textAlign: 'center',
+      textAlignVertical: 'center',
+      outlineStyle: 'solid',
+      outlineWidth: 0,
+      outlineColor: theme.transparent,
+    },
+    amountFocused: {
+      borderRadius: theme.radiusMedium,
+      backgroundColor: theme.secondary,
+    },
+  })
+
+  return looks
+}
+
+type Looks = ReturnType<typeof describeLooks>
 
 export function clampStepperAmount(
   candidate: number,
@@ -622,7 +631,7 @@ function readAmountKeyboard(
   return 'decimal-pad'
 }
 
-function readAmountFieldLook(amountLabel: string) {
+function readAmountFieldLook(amountLabel: string, looks: Looks) {
   const amountFieldWidth = readAmountFieldWidth(amountLabel)
 
   return [looks.amountField, { width: amountFieldWidth }]
@@ -649,3 +658,5 @@ function canUseNativeDriver(): boolean {
 
   return true
 }
+
+prepareLooks(describeLooks)

@@ -10,7 +10,8 @@ import {
 
 import { Entrance, type EntrancePreset } from './entrance'
 import { Icon, type IconName } from './icon'
-import { theme } from './theme'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks } from './theme-provider'
 
 // A phone app bar is taller than a button.
 const appBarHeight = 56
@@ -51,6 +52,7 @@ export function keepAppBarCommands<Command>(
 }
 
 function AppBarCommandPlate({ command }: AppBarCommandPlateProps) {
+  const looks = useLooks(describeLooks)
   const [wash] = useState(function createWash() {
     return new Animated.Value(washResting)
   })
@@ -85,7 +87,7 @@ function AppBarCommandPlate({ command }: AppBarCommandPlateProps) {
     press()
   }
 
-  const plateLook = pickCommandPlateLook(command.isDisabled)
+  const plateLook = pickCommandPlateLook(command.isDisabled, looks)
   const washLook = {
     opacity: wash,
   }
@@ -122,8 +124,9 @@ export function AppBar({
   place = 'top',
   title,
 }: AppBarProps) {
+  const looks = useLooks(describeLooks)
   const shownCommands = keepAppBarCommands(commands)
-  const barLook = pickBarLook(place)
+  const barLook = pickBarLook(place, looks)
 
   return (
     <Entrance preset={entrance} style={looks.frame}>
@@ -138,66 +141,72 @@ export function AppBar({
   )
 }
 
-const looks = StyleSheet.create({
-  frame: {
-    alignSelf: 'stretch',
-    width: '100%',
-  },
-  bar: {
-    width: '100%',
-    height: appBarHeight,
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingHorizontal: theme.buttonPaddingSmall,
-    gap: theme.actionGap,
-    backgroundColor: theme.background,
-  },
-  topEdge: {
-    borderBottomWidth: 1,
-    borderBottomColor: theme.border,
-  },
-  bottomEdge: {
-    borderTopWidth: 1,
-    borderTopColor: theme.border,
-  },
-  title: {
-    flexGrow: 1,
-    flexShrink: 1,
-    color: theme.foreground,
-    fontSize: theme.titleSize,
-    fontWeight: '600',
-  },
-  commandRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    flexShrink: 0,
-    gap: theme.captionGap,
-  },
-  command: {
-    width: theme.controlHeight,
-    height: theme.controlHeight,
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderRadius: theme.radiusMedium,
-  },
-  commandReady: {
-    opacity: 1,
-  },
-  commandQuiet: {
-    opacity: theme.disabledOpacity,
-  },
-  wash: {
-    position: 'absolute',
-    top: 0,
-    right: 0,
-    bottom: 0,
-    left: 0,
-    backgroundColor: theme.accent,
-    borderRadius: theme.radiusMedium,
-  },
-})
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    frame: {
+      alignSelf: 'stretch',
+      width: '100%',
+    },
+    bar: {
+      width: '100%',
+      height: appBarHeight,
+      flexDirection: 'row',
+      alignItems: 'center',
+      paddingHorizontal: theme.buttonPaddingSmall,
+      gap: theme.actionGap,
+      backgroundColor: theme.background,
+    },
+    topEdge: {
+      borderBottomWidth: 1,
+      borderBottomColor: theme.border,
+    },
+    bottomEdge: {
+      borderTopWidth: 1,
+      borderTopColor: theme.border,
+    },
+    title: {
+      flexGrow: 1,
+      flexShrink: 1,
+      color: theme.foreground,
+      fontSize: theme.titleSize,
+      fontWeight: '600',
+    },
+    commandRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      flexShrink: 0,
+      gap: theme.captionGap,
+    },
+    command: {
+      width: theme.controlHeight,
+      height: theme.controlHeight,
+      alignItems: 'center',
+      justifyContent: 'center',
+      borderRadius: theme.radiusMedium,
+    },
+    commandReady: {
+      opacity: 1,
+    },
+    commandQuiet: {
+      opacity: theme.disabledOpacity,
+    },
+    wash: {
+      position: 'absolute',
+      top: 0,
+      right: 0,
+      bottom: 0,
+      left: 0,
+      backgroundColor: theme.accent,
+      borderRadius: theme.radiusMedium,
+    },
+  })
 
-function pickBarLook(place: AppBarPlace) {
+  return looks
+}
+
+type Looks = ReturnType<typeof describeLooks>
+
+function pickBarLook(place: AppBarPlace, looks: Looks) {
   switch (place) {
     case 'top':
       return [looks.bar, looks.topEdge]
@@ -207,7 +216,7 @@ function pickBarLook(place: AppBarPlace) {
   }
 }
 
-function pickCommandPlateLook(isDisabled: boolean) {
+function pickCommandPlateLook(isDisabled: boolean, looks: Looks) {
   if (isDisabled) {
     return [looks.command, looks.commandQuiet]
   }
@@ -226,3 +235,5 @@ function fadeAppBarWash(wash: Animated.Value, nextWash: number) {
 
   fade.start()
 }
+
+prepareLooks(describeLooks)

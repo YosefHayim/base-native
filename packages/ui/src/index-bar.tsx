@@ -22,7 +22,8 @@ import {
 } from 'react-native'
 
 import { Entrance, type EntrancePreset } from './entrance'
-import { theme } from './theme'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks } from './theme-provider'
 
 export interface IndexBarGroup {
   letter: string
@@ -70,8 +71,6 @@ interface LetterFaceProps {
 
 const LIST_SHIFT_FADE = 0.55
 const LIST_SHIFT_MILLISECONDS = 160
-const LETTER_PLATE = theme.controlHeightExtraSmall
-const LETTER_RADIUS = LETTER_PLATE / 2
 
 export function IndexBar({
   groups,
@@ -81,6 +80,7 @@ export function IndexBar({
   style,
   entrance = 'rise',
 }: IndexBarProps) {
+  const looks = useLooks(describeLooks)
   const session = useRef<IndexBarSession | null>(null)
   const railHeightRef = useRef(0)
   const seenLetter = useRef<string | null>(null)
@@ -260,7 +260,7 @@ export function IndexBar({
   const listMotion = {
     opacity: listOpacity,
   }
-  const rootLook = pickRootLook(style)
+  const rootLook = pickRootLook(style, looks)
 
   return (
     <Entrance preset={entrance} style={looks.entrance}>
@@ -284,6 +284,8 @@ export function IndexBar({
 }
 
 function IndexGroupBlock({ group, isLast, isMarked }: IndexGroupBlockProps) {
+  const looks = useLooks(describeLooks)
+
   function showName(name: string, place: number) {
     return (
       <Text key={`${place}-${name}`} style={looks.name}>
@@ -292,8 +294,8 @@ function IndexGroupBlock({ group, isLast, isMarked }: IndexGroupBlockProps) {
     )
   }
 
-  const groupLook = pickGroupLook(isLast)
-  const headingLook = pickHeadingLook(isMarked)
+  const groupLook = pickGroupLook(isLast, looks)
+  const headingLook = pickHeadingLook(isMarked, looks)
 
   return (
     <View style={groupLook}>
@@ -310,6 +312,8 @@ function IndexRail({
   onPressLetter,
   onRailLayout,
 }: IndexRailProps) {
+  const looks = useLooks(describeLooks)
+
   function showRailLetter(letter: string, place: number) {
     const isMarked = letter == shownLetter
 
@@ -352,6 +356,8 @@ function IndexRailLetter({
   isMarked,
   onPressLetter,
 }: IndexRailLetterProps) {
+  const looks = useLooks(describeLooks)
+
   function handleLetterPress() {
     onPressLetter(letter)
   }
@@ -364,8 +370,8 @@ function IndexRailLetter({
     return looks.letterHit
   }
 
-  const plateLook = pickLetterPlate(isMarked)
-  const labelLook = pickLetterLabel(isMarked)
+  const plateLook = pickLetterPlate(isMarked, looks)
+  const labelLook = pickLetterLabel(isMarked, looks)
 
   return (
     <Pressable
@@ -384,82 +390,88 @@ function IndexRailLetter({
   )
 }
 
-const looks = StyleSheet.create({
-  entrance: {
-    width: '100%',
-  },
-  root: {
-    alignItems: 'stretch',
-    backgroundColor: theme.background,
-    borderColor: theme.border,
-    borderRadius: theme.radiusMedium,
-    borderWidth: 1,
-    flexDirection: 'row',
-    overflow: 'hidden',
-    width: '100%',
-  },
-  list: {
-    flexGrow: 1,
-    flexShrink: 1,
-  },
-  groupDivider: {
-    borderBottomColor: theme.border,
-    borderBottomWidth: 1,
-  },
-  heading: {
-    backgroundColor: theme.secondary,
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-    fontWeight: '600',
-    paddingHorizontal: theme.fieldPaddingHorizontal,
-    paddingVertical: theme.captionGap,
-  },
-  headingMarked: {
-    color: theme.foreground,
-  },
-  name: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-    paddingHorizontal: theme.fieldPaddingHorizontal,
-    paddingVertical: theme.actionGap,
-  },
-  railFrame: {
-    alignSelf: 'stretch',
-    borderLeftColor: theme.border,
-    borderLeftWidth: 1,
-    flexShrink: 0,
-    width: theme.controlHeightSmall,
-  },
-  rail: {
-    flexGrow: 1,
-  },
-  letterHit: {
-    alignItems: 'center',
-    flexGrow: 1,
-    justifyContent: 'center',
-  },
-  letterHitPressed: {
-    backgroundColor: theme.accent,
-  },
-  letterPlate: {
-    alignItems: 'center',
-    height: LETTER_PLATE,
-    justifyContent: 'center',
-    width: LETTER_PLATE,
-  },
-  letterPlateMarked: {
-    backgroundColor: theme.primary,
-    borderRadius: LETTER_RADIUS,
-  },
-  letterLabel: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-    fontWeight: '600',
-  },
-  letterLabelMarked: {
-    color: theme.primaryForeground,
-  },
-})
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    entrance: {
+      width: '100%',
+    },
+    root: {
+      alignItems: 'stretch',
+      backgroundColor: theme.background,
+      borderColor: theme.border,
+      borderRadius: theme.radiusMedium,
+      borderWidth: 1,
+      flexDirection: 'row',
+      overflow: 'hidden',
+      width: '100%',
+    },
+    list: {
+      flexGrow: 1,
+      flexShrink: 1,
+    },
+    groupDivider: {
+      borderBottomColor: theme.border,
+      borderBottomWidth: 1,
+    },
+    heading: {
+      backgroundColor: theme.secondary,
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+      fontWeight: '600',
+      paddingHorizontal: theme.fieldPaddingHorizontal,
+      paddingVertical: theme.captionGap,
+    },
+    headingMarked: {
+      color: theme.foreground,
+    },
+    name: {
+      color: theme.foreground,
+      fontSize: theme.labelSize,
+      paddingHorizontal: theme.fieldPaddingHorizontal,
+      paddingVertical: theme.actionGap,
+    },
+    railFrame: {
+      alignSelf: 'stretch',
+      borderLeftColor: theme.border,
+      borderLeftWidth: 1,
+      flexShrink: 0,
+      width: theme.controlHeightSmall,
+    },
+    rail: {
+      flexGrow: 1,
+    },
+    letterHit: {
+      alignItems: 'center',
+      flexGrow: 1,
+      justifyContent: 'center',
+    },
+    letterHitPressed: {
+      backgroundColor: theme.accent,
+    },
+    letterPlate: {
+      alignItems: 'center',
+      height: theme.controlHeightExtraSmall,
+      justifyContent: 'center',
+      width: theme.controlHeightExtraSmall,
+    },
+    letterPlateMarked: {
+      backgroundColor: theme.primary,
+      borderRadius: theme.controlHeightExtraSmall / 2,
+    },
+    letterLabel: {
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+      fontWeight: '600',
+    },
+    letterLabelMarked: {
+      color: theme.primaryForeground,
+    },
+  })
+
+  return looks
+}
+
+type Looks = ReturnType<typeof describeLooks>
 
 // The chosen group leads. Groups that followed it stay next, then earlier ones.
 export function placeLetterGroupFirst(
@@ -589,6 +601,7 @@ function clampLetterPlace(place: number, lastPlace: number): number {
 
 function pickRootLook(
   style: StyleProp<ViewStyle> | undefined,
+  looks: Looks,
 ): StyleProp<ViewStyle> {
   const isMissing = style == null
 
@@ -599,7 +612,7 @@ function pickRootLook(
   return [looks.root, style]
 }
 
-function pickGroupLook(isLast: boolean): StyleProp<ViewStyle> {
+function pickGroupLook(isLast: boolean, looks: Looks): StyleProp<ViewStyle> {
   if (isLast) {
     return undefined
   }
@@ -607,7 +620,10 @@ function pickGroupLook(isLast: boolean): StyleProp<ViewStyle> {
   return looks.groupDivider
 }
 
-function pickHeadingLook(isMarked: boolean): StyleProp<TextStyle> {
+function pickHeadingLook(
+  isMarked: boolean,
+  looks: Looks,
+): StyleProp<TextStyle> {
   if (isMarked) {
     return [looks.heading, looks.headingMarked]
   }
@@ -615,7 +631,10 @@ function pickHeadingLook(isMarked: boolean): StyleProp<TextStyle> {
   return looks.heading
 }
 
-function pickLetterPlate(isMarked: boolean): StyleProp<ViewStyle> {
+function pickLetterPlate(
+  isMarked: boolean,
+  looks: Looks,
+): StyleProp<ViewStyle> {
   if (isMarked) {
     return [looks.letterPlate, looks.letterPlateMarked]
   }
@@ -623,7 +642,10 @@ function pickLetterPlate(isMarked: boolean): StyleProp<ViewStyle> {
   return looks.letterPlate
 }
 
-function pickLetterLabel(isMarked: boolean): StyleProp<TextStyle> {
+function pickLetterLabel(
+  isMarked: boolean,
+  looks: Looks,
+): StyleProp<TextStyle> {
   if (isMarked) {
     return [looks.letterLabel, looks.letterLabelMarked]
   }
@@ -652,3 +674,5 @@ function canUseNativeDriver(): boolean {
 
   return true
 }
+
+prepareLooks(describeLooks)

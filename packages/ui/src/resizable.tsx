@@ -21,7 +21,8 @@ import {
 
 import { Entrance, type EntrancePreset } from './entrance'
 import { GripMark } from './marks'
-import { theme } from './theme'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
 type ResizableOrientation = 'horizontal' | 'vertical'
 
@@ -181,7 +182,8 @@ function showPlacement(placement: ChildPlacement): ReactNode {
 }
 
 function ResizableGrip({ orientation }: ResizableGripProps) {
-  const gripLook = pickGripLook(orientation)
+  const looks = useLooks(describeLooks)
+  const gripLook = pickGripLook(orientation, looks)
 
   return (
     <View pointerEvents="none" style={looks.gripAnchor}>
@@ -211,6 +213,7 @@ export function ResizablePanelGroup({
   style,
   entrance = 'rise',
 }: ResizablePanelGroupProps) {
+  const looks = useLooks(describeLooks)
   const placements = listChildPlacements(children)
   const handleCount = countHandles(placements)
 
@@ -253,7 +256,7 @@ export function ResizablePanelGroup({
   }
 
   const freeLength = readFreeLength(groupMeasure, orientation, handleCount)
-  const groupLook = pickGroupLook(orientation)
+  const groupLook = pickGroupLook(orientation, looks)
 
   const shared: ResizableShare = {
     orientation,
@@ -274,6 +277,7 @@ export function ResizablePanelGroup({
 }
 
 export function ResizablePanel({ children, style }: ResizablePanelProps) {
+  const looks = useLooks(describeLooks)
   const shared = useResizableShare()
   const place = usePanelPlace()
   const panelSize = readIndexedPanelSize(shared.panelSizes, place.panelIndex)
@@ -286,6 +290,8 @@ export function ResizableHandle({
   withHandle = false,
   style,
 }: ResizableHandleProps) {
+  const looks = useLooks(describeLooks)
+  const theme = useTheme()
   const shared = useResizableShare()
   const place = useHandlePlace()
   const grantRef = useRef<DragGrant | null>(null)
@@ -380,7 +386,7 @@ export function ResizableHandle({
     }
   })
 
-  const handleLook = pickHandleLook(shared.orientation)
+  const handleLook = pickHandleLook(shared.orientation, looks)
 
   return (
     <View
@@ -389,7 +395,7 @@ export function ResizableHandle({
       {...readPanHandlers(pan)}
     >
       {/* A 1px line is too thin to grab, and web ignores hitSlop. */}
-      <View style={pickGrabZoneLook(shared.orientation)} />
+      <View style={pickGrabZoneLook(shared.orientation, looks)} />
       <ResizableHandleGrip
         orientation={shared.orientation}
         withHandle={withHandle}
@@ -404,76 +410,82 @@ const EMPTY_FLEX = 0
 const handleLayer = 1
 const GRAB_REACH = 8
 
-const looks = StyleSheet.create({
-  group: {
-    width: '100%',
-    overflow: 'hidden',
-  },
-  fill: {
-    width: '100%',
-    flexGrow: 1,
-    flexShrink: 1,
-    minHeight: EMPTY_FLEX,
-  },
-  groupAcross: {
-    flexDirection: 'row',
-  },
-  groupDown: {
-    flexDirection: 'column',
-  },
-  panel: {
-    minWidth: EMPTY_FLEX,
-    minHeight: EMPTY_FLEX,
-    overflow: 'hidden',
-  },
-  handle: {
-    zIndex: handleLayer,
-    flexGrow: EMPTY_FLEX,
-    flexShrink: EMPTY_FLEX,
-    backgroundColor: theme.border,
-  },
-  handleAcross: {
-    width: HANDLE_THICKNESS,
-  },
-  handleDown: {
-    height: HANDLE_THICKNESS,
-  },
-  grabAcross: {
-    position: 'absolute',
-    top: 0,
-    bottom: 0,
-    left: -GRAB_REACH,
-    right: -GRAB_REACH,
-  },
-  grabDown: {
-    position: 'absolute',
-    left: 0,
-    right: 0,
-    top: -GRAB_REACH,
-    bottom: -GRAB_REACH,
-  },
-  // The grip is out of flow so the handle line stays 1px.
-  gripAnchor: {
-    position: 'absolute',
-    top: 0,
-    right: 0,
-    bottom: 0,
-    left: 0,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  gripPlate: {
-    width: theme.switchThumb,
-    height: theme.controlHeightExtraSmall,
-    borderRadius: theme.radiusMedium,
-    backgroundColor: theme.border,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  gripTurned: {
-    transform: [{ rotate: '90deg' }],
-  },
-})
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    group: {
+      width: '100%',
+      overflow: 'hidden',
+    },
+    fill: {
+      width: '100%',
+      flexGrow: 1,
+      flexShrink: 1,
+      minHeight: EMPTY_FLEX,
+    },
+    groupAcross: {
+      flexDirection: 'row',
+    },
+    groupDown: {
+      flexDirection: 'column',
+    },
+    panel: {
+      minWidth: EMPTY_FLEX,
+      minHeight: EMPTY_FLEX,
+      overflow: 'hidden',
+    },
+    handle: {
+      zIndex: handleLayer,
+      flexGrow: EMPTY_FLEX,
+      flexShrink: EMPTY_FLEX,
+      backgroundColor: theme.border,
+    },
+    handleAcross: {
+      width: HANDLE_THICKNESS,
+    },
+    handleDown: {
+      height: HANDLE_THICKNESS,
+    },
+    grabAcross: {
+      position: 'absolute',
+      top: 0,
+      bottom: 0,
+      left: -GRAB_REACH,
+      right: -GRAB_REACH,
+    },
+    grabDown: {
+      position: 'absolute',
+      left: 0,
+      right: 0,
+      top: -GRAB_REACH,
+      bottom: -GRAB_REACH,
+    },
+    // The grip is out of flow so the handle line stays 1px.
+    gripAnchor: {
+      position: 'absolute',
+      top: 0,
+      right: 0,
+      bottom: 0,
+      left: 0,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    gripPlate: {
+      width: theme.switchThumb,
+      height: theme.controlHeightExtraSmall,
+      borderRadius: theme.radiusMedium,
+      backgroundColor: theme.border,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    gripTurned: {
+      transform: [{ rotate: '90deg' }],
+    },
+  })
+
+  return looks
+}
+
+type Looks = ReturnType<typeof describeLooks>
 
 function placePanelSize(percent: number): ViewStyle {
   return {
@@ -483,7 +495,10 @@ function placePanelSize(percent: number): ViewStyle {
   }
 }
 
-function pickGroupLook(orientation: ResizableOrientation): ViewStyle {
+function pickGroupLook(
+  orientation: ResizableOrientation,
+  looks: Looks,
+): ViewStyle {
   switch (orientation) {
     case 'horizontal':
       return looks.groupAcross
@@ -493,7 +508,10 @@ function pickGroupLook(orientation: ResizableOrientation): ViewStyle {
   }
 }
 
-function pickGrabZoneLook(orientation: ResizableOrientation): ViewStyle {
+function pickGrabZoneLook(
+  orientation: ResizableOrientation,
+  looks: Looks,
+): ViewStyle {
   switch (orientation) {
     case 'horizontal':
       return looks.grabAcross
@@ -503,7 +521,10 @@ function pickGrabZoneLook(orientation: ResizableOrientation): ViewStyle {
   }
 }
 
-function pickHandleLook(orientation: ResizableOrientation): ViewStyle {
+function pickHandleLook(
+  orientation: ResizableOrientation,
+  looks: Looks,
+): ViewStyle {
   switch (orientation) {
     case 'horizontal':
       return looks.handleAcross
@@ -513,7 +534,10 @@ function pickHandleLook(orientation: ResizableOrientation): ViewStyle {
   }
 }
 
-function pickGripLook(orientation: ResizableOrientation): StyleProp<ViewStyle> {
+function pickGripLook(
+  orientation: ResizableOrientation,
+  looks: Looks,
+): StyleProp<ViewStyle> {
   switch (orientation) {
     case 'horizontal':
       return looks.gripPlate
@@ -1141,3 +1165,5 @@ const SharedPanelPlace = createContext<PanelPlace | null>(null)
 const SharedHandlePlace = createContext<HandlePlace | null>(null)
 
 const defaultMinSize = 10
+
+prepareLooks(describeLooks)

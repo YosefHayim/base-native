@@ -8,7 +8,8 @@ import {
 } from 'react-native'
 
 import { Entrance, type EntrancePreset } from './entrance'
-import { theme } from './theme'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
 export type FieldKind =
   'text' | 'email' | 'password' | 'number' | 'telephone' | 'url'
@@ -34,6 +35,8 @@ export function TextField({
   isInvalid = false,
   entrance = 'rise',
 }: TextFieldProps) {
+  const looks = useLooks(describeLooks)
+  const theme = useTheme()
   const [isFocused, setIsFocused] = useState(false)
   const labelId = useId()
   const keyboardType = readKeyboardType(fieldKind)
@@ -111,45 +114,49 @@ export function TextField({
   )
 }
 
-const looks = StyleSheet.create({
-  caption: {
-    marginBottom: theme.captionGap,
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-    fontWeight: '500',
-  },
-  field: {
-    height: theme.controlHeight,
-    paddingHorizontal: theme.fieldPaddingHorizontal,
-    borderRadius: theme.radiusMedium,
-    borderWidth: 1,
-    borderColor: theme.input,
-    backgroundColor: theme.background,
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-    // The ring below replaces the browser's own focus outline.
-    outlineStyle: 'solid',
-    outlineWidth: 0,
-  },
-  fieldFocused: {
-    borderColor: theme.ring,
-    boxShadow: [
-      {
-        offsetX: 0,
-        offsetY: 0,
-        blurRadius: 0,
-        spreadDistance: theme.focusRingWidth,
-        color: theme.focusRing,
-      },
-    ],
-  },
-  fieldInvalid: {
-    borderColor: theme.destructive,
-  },
-  disabled: {
-    opacity: theme.disabledOpacity,
-  },
-})
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    caption: {
+      marginBottom: theme.captionGap,
+      color: theme.foreground,
+      fontSize: theme.labelSize,
+      fontWeight: '500',
+    },
+    field: {
+      height: theme.controlHeight,
+      paddingHorizontal: theme.fieldPaddingHorizontal,
+      borderRadius: theme.radiusMedium,
+      borderWidth: 1,
+      borderColor: theme.input,
+      backgroundColor: theme.background,
+      color: theme.foreground,
+      fontSize: theme.labelSize,
+      // The ring below replaces the browser's own focus outline.
+      outlineStyle: 'solid',
+      outlineWidth: 0,
+    },
+    fieldFocused: {
+      borderColor: theme.ring,
+      boxShadow: [
+        {
+          offsetX: 0,
+          offsetY: 0,
+          blurRadius: 0,
+          spreadDistance: theme.focusRingWidth,
+          color: theme.focusRing,
+        },
+      ],
+    },
+    fieldInvalid: {
+      borderColor: theme.destructive,
+    },
+    disabled: {
+      opacity: theme.disabledOpacity,
+    },
+  })
+
+  return looks
+}
 
 function readKeyboardType(fieldKind: FieldKind): KeyboardTypeOptions {
   switch (fieldKind) {
@@ -182,3 +189,5 @@ function readCapitalize(fieldKind: FieldKind) {
 
   return 'none' as const
 }
+
+prepareLooks(describeLooks)

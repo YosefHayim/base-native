@@ -11,7 +11,8 @@ import {
 import { Calendar } from './calendar'
 import { Entrance, type EntrancePreset } from './entrance'
 import { ChevronDownMark } from './marks'
-import { theme } from './theme'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
 interface DateSpan {
   from: Date | null
@@ -113,16 +114,8 @@ interface DatePickerProps {
   entrance?: EntrancePreset
 }
 
-function showSpanEdge(edge: SpanEdgeView) {
-  return (
-    <View key={edge.caption} style={looks.spanEdge}>
-      <Text style={looks.caption}>{edge.caption}</Text>
-      <Text style={looks.dayLabel}>{edge.dayLabel}</Text>
-    </View>
-  )
-}
-
 function TimeLine({ showsTime, timeLabel }: TimeLineProps) {
+  const looks = useLooks(describeLooks)
   const isTimeHidden = showsTime == false
 
   if (isTimeHidden) {
@@ -133,6 +126,7 @@ function TimeLine({ showsTime, timeLabel }: TimeLineProps) {
 }
 
 function OpenMonth({ isOpen, onDaySelect, pickedDay }: OpenMonthProps) {
+  const looks = useLooks(describeLooks)
   const isClosed = isOpen == false
 
   if (isClosed) {
@@ -154,9 +148,11 @@ function DateFieldColumn({
   pickedDay,
   showsTime,
 }: DateFieldColumnProps) {
+  const looks = useLooks(describeLooks)
+  const theme = useTheme()
   const isDayMissing = pickedDay == null
   const fieldText = readDayOrEmpty(pickedDay, labels.placeholder)
-  const fieldInk = pickFieldInk(isDayMissing)
+  const fieldInk = pickFieldInk(isDayMissing, looks)
 
   return (
     <View style={looks.column}>
@@ -191,14 +187,15 @@ function PresetButton({
   label,
   onPresetPress,
 }: PresetButtonProps) {
+  const looks = useLooks(describeLooks)
   const isChosen = chosenPreset == label
 
   function handlePresetPress() {
     onPresetPress(label, dayCount)
   }
 
-  const plate = pickPresetPlate(isChosen)
-  const ink = pickPresetInk(isChosen)
+  const plate = pickPresetPlate(isChosen, looks)
+  const ink = pickPresetInk(isChosen, looks)
 
   return (
     <Pressable
@@ -213,6 +210,7 @@ function PresetButton({
 }
 
 function PresetList({ chosenPreset, labels, onPresetPress }: PresetListProps) {
+  const looks = useLooks(describeLooks)
   const todayDayCount = 1
   const lastSevenDayCount = 7
   const lastThirtyDayCount = 30
@@ -243,6 +241,7 @@ function PresetSection({
   onPresetPress,
   showsPresets,
 }: PresetSectionProps) {
+  const looks = useLooks(describeLooks)
   const isPresetHidden = showsPresets == false
 
   if (isPresetHidden) {
@@ -278,6 +277,7 @@ function RangeColumn({
   pickedSpan,
   showsPresets,
 }: RangeColumnProps) {
+  const looks = useLooks(describeLooks)
   const spanQuery = {
     emptyDay: labels.emptyDay,
     endCaption: labels.endCaption,
@@ -288,7 +288,16 @@ function RangeColumn({
 
   return (
     <View style={looks.column}>
-      <View style={looks.spanRow}>{edges.map(showSpanEdge)}</View>
+      <View style={looks.spanRow}>
+        {edges.map(function showSpanEdge(edge) {
+          return (
+            <View key={edge.caption} style={looks.spanEdge}>
+              <Text style={looks.caption}>{edge.caption}</Text>
+              <Text style={looks.dayLabel}>{edge.dayLabel}</Text>
+            </View>
+          )
+        })}
+      </View>
 
       <PresetSection
         chosenPreset={chosenPreset}
@@ -305,6 +314,7 @@ function RangeColumn({
 }
 
 function MonthFrame({ isCard, onDaySelect, pickedDay }: MonthFrameProps) {
+  const looks = useLooks(describeLooks)
   const month = (
     <Calendar mode="single" onSelect={onDaySelect} selected={pickedDay} />
   )
@@ -440,112 +450,118 @@ export function DatePicker({
 
 const hairline = 1
 
-const looks = StyleSheet.create({
-  column: {
-    alignSelf: 'stretch',
-    gap: theme.dialogGap,
-    maxWidth: theme.dialogMaxWidth,
-    width: '100%',
-  },
-  openMonth: {
-    alignItems: 'center',
-  },
-  fieldRow: {
-    alignItems: 'center',
-    flexDirection: 'row',
-    gap: theme.actionGap,
-  },
-  field: {
-    backgroundColor: theme.background,
-    borderColor: theme.input,
-    borderRadius: theme.radiusMedium,
-    borderWidth: hairline,
-    flexGrow: 1,
-    height: theme.controlHeight,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: theme.actionGap,
-    paddingHorizontal: theme.fieldPaddingHorizontal,
-  },
-  fieldWords: {
-    flex: 1,
-  },
-  fieldLabel: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-  },
-  placeholderLabel: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-  },
-  timeLabel: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-  },
-  spanRow: {
-    flexDirection: 'row',
-    gap: theme.dialogGap,
-  },
-  spanEdge: {
-    flexGrow: 1,
-    gap: theme.captionGap,
-  },
-  caption: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-    fontWeight: '500',
-  },
-  dayLabel: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-  },
-  presetBlock: {
-    gap: theme.actionGap,
-  },
-  presetRow: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: theme.actionGap,
-  },
-  preset: {
-    alignItems: 'center',
-    borderRadius: theme.radiusMedium,
-    borderWidth: hairline,
-    height: theme.controlHeightSmall,
-    justifyContent: 'center',
-    paddingHorizontal: theme.buttonPaddingSmall,
-  },
-  restingPreset: {
-    backgroundColor: theme.card,
-    borderColor: theme.border,
-  },
-  chosenPreset: {
-    backgroundColor: theme.primary,
-    borderColor: theme.primary,
-  },
-  presetLabel: {
-    fontSize: theme.labelSize,
-    fontWeight: '500',
-  },
-  restingPresetLabel: {
-    color: theme.foreground,
-  },
-  chosenPresetLabel: {
-    color: theme.primaryForeground,
-  },
-  presetCaption: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-  },
-  card: {
-    alignSelf: 'flex-start',
-    backgroundColor: theme.card,
-    borderColor: theme.border,
-    borderRadius: theme.radiusLarge,
-    borderWidth: hairline,
-    padding: theme.dialogPadding,
-  },
-})
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    column: {
+      alignSelf: 'stretch',
+      gap: theme.dialogGap,
+      maxWidth: theme.dialogMaxWidth,
+      width: '100%',
+    },
+    openMonth: {
+      alignItems: 'center',
+    },
+    fieldRow: {
+      alignItems: 'center',
+      flexDirection: 'row',
+      gap: theme.actionGap,
+    },
+    field: {
+      backgroundColor: theme.background,
+      borderColor: theme.input,
+      borderRadius: theme.radiusMedium,
+      borderWidth: hairline,
+      flexGrow: 1,
+      height: theme.controlHeight,
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: theme.actionGap,
+      paddingHorizontal: theme.fieldPaddingHorizontal,
+    },
+    fieldWords: {
+      flex: 1,
+    },
+    fieldLabel: {
+      color: theme.foreground,
+      fontSize: theme.labelSize,
+    },
+    placeholderLabel: {
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+    },
+    timeLabel: {
+      color: theme.foreground,
+      fontSize: theme.labelSize,
+    },
+    spanRow: {
+      flexDirection: 'row',
+      gap: theme.dialogGap,
+    },
+    spanEdge: {
+      flexGrow: 1,
+      gap: theme.captionGap,
+    },
+    caption: {
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+      fontWeight: '500',
+    },
+    dayLabel: {
+      color: theme.foreground,
+      fontSize: theme.labelSize,
+    },
+    presetBlock: {
+      gap: theme.actionGap,
+    },
+    presetRow: {
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      gap: theme.actionGap,
+    },
+    preset: {
+      alignItems: 'center',
+      borderRadius: theme.radiusMedium,
+      borderWidth: hairline,
+      height: theme.controlHeightSmall,
+      justifyContent: 'center',
+      paddingHorizontal: theme.buttonPaddingSmall,
+    },
+    restingPreset: {
+      backgroundColor: theme.card,
+      borderColor: theme.border,
+    },
+    chosenPreset: {
+      backgroundColor: theme.primary,
+      borderColor: theme.primary,
+    },
+    presetLabel: {
+      fontSize: theme.labelSize,
+      fontWeight: '500',
+    },
+    restingPresetLabel: {
+      color: theme.foreground,
+    },
+    chosenPresetLabel: {
+      color: theme.primaryForeground,
+    },
+    presetCaption: {
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+    },
+    card: {
+      alignSelf: 'flex-start',
+      backgroundColor: theme.card,
+      borderColor: theme.border,
+      borderRadius: theme.radiusLarge,
+      borderWidth: hairline,
+      padding: theme.dialogPadding,
+    },
+  })
+
+  return looks
+}
+
+type Looks = ReturnType<typeof describeLooks>
 
 function readLongDayLabel(day: Date): string {
   const dayFormatter = new Intl.DateTimeFormat(undefined, {
@@ -600,7 +616,7 @@ function readSpanEdges(query: SpanEdgeQuery): readonly SpanEdgeView[] {
   ]
 }
 
-function pickFieldInk(isDayMissing: boolean): TextStyle {
+function pickFieldInk(isDayMissing: boolean, looks: Looks): TextStyle {
   if (isDayMissing) {
     return looks.placeholderLabel
   }
@@ -608,7 +624,7 @@ function pickFieldInk(isDayMissing: boolean): TextStyle {
   return looks.fieldLabel
 }
 
-function pickPresetPlate(isChosen: boolean): ViewStyle {
+function pickPresetPlate(isChosen: boolean, looks: Looks): ViewStyle {
   if (isChosen) {
     return looks.chosenPreset
   }
@@ -616,10 +632,12 @@ function pickPresetPlate(isChosen: boolean): ViewStyle {
   return looks.restingPreset
 }
 
-function pickPresetInk(isChosen: boolean): TextStyle {
+function pickPresetInk(isChosen: boolean, looks: Looks): TextStyle {
   if (isChosen) {
     return looks.chosenPresetLabel
   }
 
   return looks.restingPresetLabel
 }
+
+prepareLooks(describeLooks)

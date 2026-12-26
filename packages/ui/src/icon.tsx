@@ -7,6 +7,7 @@ import {
   readIconDefinition,
 } from './icon-registry'
 import { type ColorToken, readThemeColor } from './theme'
+import { useTheme } from './theme-provider'
 
 export type { IconName } from './icon-registry'
 export { listIconNames } from './icon-registry'
@@ -61,10 +62,11 @@ function drawIconShapes(definition: IconDefinition, stroke: string) {
 }
 
 export function Icon({ color = 'foreground', height, name, width }: IconProps) {
+  const theme = useTheme()
   const definition = readIconDefinition(name)
   const size = width ?? height ?? 24
   const iconHeight = height ?? width ?? size
-  const stroke = readThemeColor(color)
+  const stroke = readThemeColor(color, theme)
   const isWeb = Platform.OS == 'web'
   const drawingShapes = drawIconShapes(definition, stroke)
 

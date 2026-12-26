@@ -8,7 +8,8 @@ import {
 } from 'react-native'
 
 import { Entrance, type EntrancePreset } from './entrance'
-import { theme } from './theme'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks } from './theme-provider'
 
 type CheckboxChecked = boolean | 'indeterminate'
 
@@ -31,6 +32,7 @@ export function Checkbox({
   children,
   entrance = 'rise',
 }: CheckboxProps) {
+  const looks = useLooks(describeLooks)
   const mark = pickCheckboxMark(checked)
   const accessibilityChecked = pickAccessibilityChecked(mark)
 
@@ -53,7 +55,7 @@ export function Checkbox({
   }
 
   function pickBoxLook() {
-    const boxFill = pickBoxFill(mark)
+    const boxFill = pickBoxFill(mark, looks)
     const isPressBlocked = disabled
 
     if (isPressBlocked) {
@@ -107,43 +109,50 @@ export function Checkbox({
   )
 }
 
-// The shadcn box is 16px. This theme keeps that length on the switch thumb.
-const boxSize = theme.switchThumb
+function describeLooks(theme: Theme) {
+  // The shadcn box is 16px. This theme keeps that length on the switch thumb.
+  const boxSize = theme.switchThumb
 
-// shadcn rounds the box by 4, half of the medium radius.
-const boxCornerRadius = theme.radiusMedium / 2
+  // Never rounder than this, or a checkbox looks like a radio button.
+  const roundestCorner = 5
+  const boxCornerRadius = Math.min(theme.radiusMedium / 2, roundestCorner)
 
-const looks = StyleSheet.create({
-  root: {
-    width: boxSize,
-    height: boxSize,
-  },
-  box: {
-    width: boxSize,
-    height: boxSize,
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderWidth: 1.5,
-    borderRadius: boxCornerRadius,
-  },
-  boxEmpty: {
-    backgroundColor: theme.background,
-    borderColor: theme.switchTrack,
-  },
-  boxFilled: {
-    backgroundColor: theme.primary,
-    borderColor: theme.primary,
-  },
-  mark: {
-    color: theme.primaryForeground,
-    fontSize: theme.labelSize,
-    lineHeight: theme.labelSize,
-    textAlign: 'center',
-  },
-  disabled: {
-    opacity: theme.disabledOpacity,
-  },
-})
+  const looks = StyleSheet.create({
+    root: {
+      width: boxSize,
+      height: boxSize,
+    },
+    box: {
+      width: boxSize,
+      height: boxSize,
+      alignItems: 'center',
+      justifyContent: 'center',
+      borderWidth: 1.5,
+      borderRadius: boxCornerRadius,
+    },
+    boxEmpty: {
+      backgroundColor: theme.background,
+      borderColor: theme.switchTrack,
+    },
+    boxFilled: {
+      backgroundColor: theme.primary,
+      borderColor: theme.primary,
+    },
+    mark: {
+      color: theme.primaryForeground,
+      fontSize: theme.labelSize,
+      lineHeight: theme.labelSize,
+      textAlign: 'center',
+    },
+    disabled: {
+      opacity: theme.disabledOpacity,
+    },
+  })
+
+  return looks
+}
+
+type Looks = ReturnType<typeof describeLooks>
 
 export function pickCheckboxMark(checked: CheckboxChecked): CheckboxMark {
   switch (checked) {
@@ -171,7 +180,7 @@ export function pickNextChecked(checked: CheckboxChecked): boolean {
   }
 }
 
-function pickBoxFill(mark: CheckboxMark) {
+function pickBoxFill(mark: CheckboxMark, looks: Looks) {
   const isEmpty = mark == 'empty'
 
   if (isEmpty) {
@@ -193,3 +202,5 @@ function pickAccessibilityChecked(mark: CheckboxMark): boolean | 'mixed' {
       return false
   }
 }
+
+prepareLooks(describeLooks)

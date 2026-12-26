@@ -11,7 +11,8 @@ import {
 
 import { Entrance, type EntrancePreset } from './entrance'
 import { ChevronLeftMark } from './marks'
-import { theme } from './theme'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks } from './theme-provider'
 
 // A phone screen bar is taller than a button.
 const navBarHeight = 44
@@ -68,6 +69,7 @@ export function NavBar({
   onPressTrailing = null,
   entrance = 'rise',
 }: NavBarProps) {
+  const looks = useLooks(describeLooks)
   const layout = pickNavBarLayout(backLabel, trailingLabel)
   const [backWidth, setBackWidth] = useState(sideSlotWidth)
   const [trailingWidth, setTrailingWidth] = useState(sideSlotWidth)
@@ -124,6 +126,7 @@ function readTitleInset(
 }
 
 function NavBarBack({ hasBack, label, onMeasure, onPress }: NavBarBackProps) {
+  const looks = useLooks(describeLooks)
   const isBackHidden = hasBack == false
 
   if (isBackHidden) {
@@ -149,6 +152,7 @@ function NavBarTrailing({
   onMeasure,
   onPress,
 }: NavBarTrailingProps) {
+  const looks = useLooks(describeLooks)
   const isTrailingHidden = hasTrailing == false
 
   if (isTrailingHidden) {
@@ -169,6 +173,7 @@ function NavBarTrailing({
 }
 
 function NavBarControl({ isBack, label, onPress }: NavBarControlProps) {
+  const looks = useLooks(describeLooks)
   const [wash] = useState(function createWash() {
     return new Animated.Value(washResting)
   })
@@ -220,71 +225,75 @@ function NavBarControl({ isBack, label, onPress }: NavBarControlProps) {
   )
 }
 
-const looks = StyleSheet.create({
-  bar: {
-    alignSelf: 'stretch',
-    width: '100%',
-    height: navBarHeight,
-    backgroundColor: theme.background,
-    borderBottomWidth: 1,
-    borderBottomColor: theme.border,
-  },
-  leading: {
-    position: 'absolute',
-    top: 0,
-    bottom: 0,
-    left: 0,
-    maxWidth: sideSlotWidth,
-    justifyContent: 'center',
-    alignItems: 'flex-start',
-    paddingLeft: theme.buttonPaddingSmall,
-  },
-  trailing: {
-    position: 'absolute',
-    top: 0,
-    bottom: 0,
-    right: 0,
-    maxWidth: sideSlotWidth,
-    justifyContent: 'center',
-    alignItems: 'flex-end',
-    paddingRight: theme.buttonPaddingSmall,
-  },
-  title: {
-    position: 'absolute',
-    top: 0,
-    height: navBarHeight,
-    lineHeight: navBarHeight,
-    textAlign: 'center',
-    color: theme.foreground,
-    fontSize: theme.bodySize,
-    fontWeight: '600',
-  },
-  control: {
-    minHeight: theme.controlHeightSmall,
-    maxWidth: sideSlotWidth,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: theme.actionGap,
-    paddingHorizontal: theme.actionGap,
-    borderRadius: theme.radiusMedium,
-  },
-  wash: {
-    position: 'absolute',
-    top: 0,
-    right: 0,
-    bottom: 0,
-    left: 0,
-    backgroundColor: theme.accent,
-    borderRadius: theme.radiusMedium,
-  },
-  controlLabel: {
-    flexShrink: 1,
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-    fontWeight: '500',
-  },
-})
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    bar: {
+      alignSelf: 'stretch',
+      width: '100%',
+      height: navBarHeight,
+      backgroundColor: theme.background,
+      borderBottomWidth: 1,
+      borderBottomColor: theme.border,
+    },
+    leading: {
+      position: 'absolute',
+      top: 0,
+      bottom: 0,
+      left: 0,
+      maxWidth: sideSlotWidth,
+      justifyContent: 'center',
+      alignItems: 'flex-start',
+      paddingLeft: theme.buttonPaddingSmall,
+    },
+    trailing: {
+      position: 'absolute',
+      top: 0,
+      bottom: 0,
+      right: 0,
+      maxWidth: sideSlotWidth,
+      justifyContent: 'center',
+      alignItems: 'flex-end',
+      paddingRight: theme.buttonPaddingSmall,
+    },
+    title: {
+      position: 'absolute',
+      top: 0,
+      height: navBarHeight,
+      lineHeight: navBarHeight,
+      textAlign: 'center',
+      color: theme.foreground,
+      fontSize: theme.bodySize,
+      fontWeight: '600',
+    },
+    control: {
+      minHeight: theme.controlHeightSmall,
+      maxWidth: sideSlotWidth,
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'center',
+      gap: theme.actionGap,
+      paddingHorizontal: theme.actionGap,
+      borderRadius: theme.radiusMedium,
+    },
+    wash: {
+      position: 'absolute',
+      top: 0,
+      right: 0,
+      bottom: 0,
+      left: 0,
+      backgroundColor: theme.accent,
+      borderRadius: theme.radiusMedium,
+    },
+    controlLabel: {
+      flexShrink: 1,
+      color: theme.foreground,
+      fontSize: theme.labelSize,
+      fontWeight: '500',
+    },
+  })
+
+  return looks
+}
 
 function fadeNavBarWash(wash: Animated.Value, nextWash: number) {
   const isWeb = Platform.OS == 'web'
@@ -321,3 +330,5 @@ export function pickNavBarLayout(
     titlePlace: 'full',
   }
 }
+
+prepareLooks(describeLooks)

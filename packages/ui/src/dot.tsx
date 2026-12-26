@@ -1,7 +1,7 @@
 import { View } from 'react-native'
 
 import { Entrance, type EntrancePreset } from './entrance'
-import { theme } from './theme'
+import { useTheme } from './theme-provider'
 
 export type DotSize = 's' | 'm' | 'l' | 'xl'
 
@@ -11,6 +11,7 @@ interface DotProps {
 }
 
 export function Dot({ size = 'm', entrance = 'rise' }: DotProps) {
+  const theme = useTheme()
   const side = readDotSide(size)
   const radius = side / 2
   const dotStyle = {

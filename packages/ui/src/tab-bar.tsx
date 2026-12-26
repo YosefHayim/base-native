@@ -11,7 +11,8 @@ import {
 
 import { Entrance, type EntrancePreset } from './entrance'
 import { Icon, type IconName } from './icon'
-import { type ColorToken, theme } from './theme'
+import type { ColorToken, Theme } from './theme'
+import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
 
 const INDICATOR_WIDTH = 56
@@ -108,6 +109,7 @@ export function TabBar({
   onActiveNameChange,
   entrance = 'rise',
 }: TabBarProps) {
+  const looks = useLooks(describeLooks)
   const startingName = readStartingName(defaultActiveName)
   const [keptName, setKeptName] = useState(startingName)
   const [frames, setFrames] = useState<readonly TabBarFrame[]>([])
@@ -170,6 +172,9 @@ function TabBarTabButton({
   onMeasure,
   tab,
 }: TabBarTabButtonProps) {
+  const looks = useLooks(describeLooks)
+  const theme = useTheme()
+
   function handlePress() {
     const isAlreadyActive = isActive
 
@@ -201,7 +206,7 @@ function TabBarTabButton({
   }
 
   const iconColor = pickIconColor(isActive)
-  const labelLook = pickLabelLook(isActive)
+  const labelLook = pickLabelLook(isActive, looks)
 
   return (
     <Pressable
@@ -230,6 +235,7 @@ function TabBarTabButton({
 }
 
 function TabBarMarkPlate({ count, hasDot }: TabBarMarkPlateProps) {
+  const looks = useLooks(describeLooks)
   const mark = pickTabBarMark(count, hasDot)
 
   switch (mark) {
@@ -245,6 +251,7 @@ function TabBarMarkPlate({ count, hasDot }: TabBarMarkPlateProps) {
 }
 
 function TabBarCount({ count }: TabBarCountProps) {
+  const looks = useLooks(describeLooks)
   const isMissingCount = count == null
 
   if (isMissingCount) {
@@ -271,6 +278,7 @@ function TabBarIndicatorSlot({ frame }: TabBarIndicatorSlotProps) {
 }
 
 function TabBarIndicator({ frame }: TabBarIndicatorProps) {
+  const looks = useLooks(describeLooks)
   const isMotionReduced = useReducedMotion()
   const [shift] = useState(function createShift() {
     return new Animated.Value(readIndicatorShift(frame))
@@ -419,7 +427,7 @@ function pickIconColor(isActive: boolean): ColorToken {
   return 'mutedForeground'
 }
 
-function pickLabelLook(isActive: boolean) {
+function pickLabelLook(isActive: boolean, looks: Looks) {
   if (isActive) {
     return looks.labelActive
   }
@@ -464,95 +472,104 @@ function canUseNativeDriver(): boolean {
   return true
 }
 
-const looks = StyleSheet.create({
-  entrance: {
-    alignSelf: 'stretch',
-    width: '100%',
-  },
-  bar: {
-    alignItems: 'stretch',
-    backgroundColor: theme.background,
-    borderTopColor: theme.border,
-    borderTopWidth: 1,
-    flexDirection: 'row',
-    paddingBottom: theme.actionGap,
-    width: '100%',
-  },
-  tab: {
-    alignItems: 'center',
-    flex: 1,
-    gap: theme.captionGap,
-    justifyContent: 'center',
-    paddingBottom: theme.captionGap,
-    paddingTop: theme.actionGap,
-  },
-  tabPressed: {
-    opacity: 0.6,
-  },
-  iconSeat: {
-    alignItems: 'center',
-    height: theme.controlHeight,
-    justifyContent: 'center',
-    position: 'relative',
-    width: theme.controlHeight,
-  },
-  iconGlyph: {
-    alignItems: 'center',
-    height: theme.controlHeightExtraSmall,
-    justifyContent: 'center',
-    position: 'relative',
-    width: theme.controlHeightExtraSmall,
-  },
-  labelActive: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-    fontWeight: '600',
-  },
-  labelQuiet: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-    fontWeight: '500',
-  },
-  countPlate: {
-    alignItems: 'center',
-    backgroundColor: theme.destructive,
-    borderRadius: theme.switchHeight,
-    height: theme.switchHeight,
-    justifyContent: 'center',
-    minWidth: theme.switchHeight,
-    paddingHorizontal: theme.switchInset,
-    position: 'absolute',
-    // Far enough out that the icon under the count stays readable.
-    right: -theme.fieldPaddingHorizontal,
-    top: -theme.actionGap,
-    zIndex: 1,
-  },
-  countLabel: {
-    color: theme.destructiveForeground,
-    fontSize: theme.labelSize,
-    fontWeight: '600',
-    lineHeight: theme.switchHeight,
-  },
-  markDot: {
-    backgroundColor: theme.destructive,
-    borderRadius: theme.actionGap,
-    height: theme.actionGap,
-    position: 'absolute',
-    right: -theme.switchInset,
-    top: -theme.switchInset,
-    width: theme.actionGap,
-    zIndex: 1,
-  },
-  indicator: {
-    backgroundColor: theme.secondary,
-    borderRadius: theme.controlHeightSmall,
-    height: theme.controlHeightSmall,
-    left: 0,
-    position: 'absolute',
-    // Centers the pill on the icon seat, which sits below the tab's top padding.
-    top: theme.actionGap + (theme.controlHeight - theme.controlHeightSmall) / 2,
-    width: INDICATOR_WIDTH,
-  },
-})
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    entrance: {
+      alignSelf: 'stretch',
+      width: '100%',
+    },
+    bar: {
+      alignItems: 'stretch',
+      backgroundColor: theme.background,
+      borderTopColor: theme.border,
+      borderTopWidth: 1,
+      flexDirection: 'row',
+      paddingBottom: theme.actionGap,
+      width: '100%',
+    },
+    tab: {
+      alignItems: 'center',
+      flex: 1,
+      gap: theme.captionGap,
+      justifyContent: 'center',
+      paddingBottom: theme.captionGap,
+      paddingTop: theme.actionGap,
+    },
+    tabPressed: {
+      opacity: 0.6,
+    },
+    iconSeat: {
+      alignItems: 'center',
+      height: theme.controlHeight,
+      justifyContent: 'center',
+      position: 'relative',
+      width: theme.controlHeight,
+    },
+    iconGlyph: {
+      alignItems: 'center',
+      height: theme.controlHeightExtraSmall,
+      justifyContent: 'center',
+      position: 'relative',
+      width: theme.controlHeightExtraSmall,
+    },
+    labelActive: {
+      color: theme.foreground,
+      fontSize: theme.labelSize,
+      fontWeight: '600',
+    },
+    labelQuiet: {
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+      fontWeight: '500',
+    },
+    countPlate: {
+      alignItems: 'center',
+      backgroundColor: theme.destructive,
+      borderRadius: theme.switchHeight,
+      height: theme.switchHeight,
+      justifyContent: 'center',
+      minWidth: theme.switchHeight,
+      paddingHorizontal: theme.switchInset,
+      position: 'absolute',
+      // Far enough out that the icon under the count stays readable.
+      right: -theme.fieldPaddingHorizontal,
+      top: -theme.actionGap,
+      zIndex: 1,
+    },
+    countLabel: {
+      color: theme.destructiveForeground,
+      fontSize: theme.labelSize,
+      fontWeight: '600',
+      lineHeight: theme.switchHeight,
+    },
+    markDot: {
+      backgroundColor: theme.destructive,
+      borderRadius: theme.actionGap,
+      height: theme.actionGap,
+      position: 'absolute',
+      right: -theme.switchInset,
+      top: -theme.switchInset,
+      width: theme.actionGap,
+      zIndex: 1,
+    },
+    indicator: {
+      backgroundColor: theme.secondary,
+      borderRadius: theme.controlHeightSmall,
+      height: theme.controlHeightSmall,
+      left: 0,
+      position: 'absolute',
+      // Centers the pill on the icon seat, which sits below the tab's top padding.
+      top:
+        theme.actionGap + (theme.controlHeight - theme.controlHeightSmall) / 2,
+      width: INDICATOR_WIDTH,
+    },
+  })
+
+  return looks
+}
+
+type Looks = ReturnType<typeof describeLooks>
 
 const SLIDE_MILLISECONDS = 200
+
+prepareLooks(describeLooks)

@@ -22,7 +22,8 @@ import {
 } from 'react-native'
 
 import { Entrance, type EntrancePreset } from './entrance'
-import { theme } from './theme'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
 type InputGroupAddonAlign =
   'inline-start' | 'inline-end' | 'block-start' | 'block-end'
@@ -123,6 +124,7 @@ interface InputGroupTextareaProps {
 }
 
 function AddonWords({ children }: AddonWordsProps) {
+  const looks = useLooks(describeLooks)
   const isWords = typeof children == 'string'
 
   if (isWords) {
@@ -149,6 +151,7 @@ export function InputGroup({
   style,
   entrance = 'rise',
 }: InputGroupProps) {
+  const looks = useLooks(describeLooks)
   const [isFocused, setIsFocused] = useState(false)
   const [isFieldEditable, setIsFieldEditable] = useState(true)
   const fieldHost = useRef<TextInputInstance | null>(null)
@@ -195,8 +198,8 @@ export function InputGroup({
     noteFieldEditable,
   }
 
-  const borderLook = pickGroupBorder(invalid, isFocused)
-  const disabledLook = pickGroupDisabled(disabled)
+  const borderLook = pickGroupBorder(invalid, isFocused, looks)
+  const disabledLook = pickGroupDisabled(disabled, looks)
   const buckets = placeChildren(children)
   const groupStyle = [looks.group, borderLook, disabledLook, style]
 
@@ -226,8 +229,9 @@ export function InputGroupAddon({
   align = 'inline-start',
   style,
 }: InputGroupAddonProps) {
+  const looks = useLooks(describeLooks)
   const shared = useInputGroupShare()
-  const alignLook = pickAddonAlign(align)
+  const alignLook = pickAddonAlign(align, looks)
 
   function handleAddonPress() {
     const isGroupDisabled = shared.isDisabled
@@ -258,12 +262,17 @@ export function InputGroupButton({
   disabled = false,
   style,
 }: InputGroupButtonProps) {
+  const looks = useLooks(describeLooks)
   const shared = useInputGroupShare()
-  const face = pickButtonFace(variant)
-  const sizeLook = pickButtonSize(size)
-  const labelSizeLook = pickButtonLabelSize(size)
+  const face = pickButtonFace(variant, looks)
+  const sizeLook = pickButtonSize(size, looks)
+  const labelSizeLook = pickButtonLabelSize(size, looks)
   const isBlocked = readIsControlBlocked(shared.isDisabled, disabled)
-  const disabledLook = pickButtonDisabledLook(disabled, shared.isDisabled)
+  const disabledLook = pickButtonDisabledLook(
+    disabled,
+    shared.isDisabled,
+    looks,
+  )
   const labelLook = [looks.buttonLabel, labelSizeLook, face.label]
 
   function handlePress() {
@@ -296,6 +305,8 @@ export function InputGroupButton({
 }
 
 export function InputGroupText({ children, style }: InputGroupTextProps) {
+  const looks = useLooks(describeLooks)
+
   return <Text style={[looks.mutedLabel, style]}>{children}</Text>
 }
 
@@ -306,6 +317,8 @@ export function InputGroupInput({
   disabled = false,
   style,
 }: InputGroupInputProps) {
+  const looks = useLooks(describeLooks)
+  const theme = useTheme()
   const shared = useInputGroupShare()
   const keepField = useInputGroupFieldHost()
   const isEditable = readIsFieldEditable(shared.isDisabled, disabled)
@@ -351,6 +364,8 @@ export function InputGroupTextarea({
   disabled = false,
   style,
 }: InputGroupTextareaProps) {
+  const looks = useLooks(describeLooks)
+  const theme = useTheme()
   const shared = useInputGroupShare()
   const keepField = useInputGroupFieldHost()
   const isEditable = readIsFieldEditable(shared.isDisabled, disabled)
@@ -396,155 +411,161 @@ const ICON_PADDING = 0
 const fieldBorderWidth = 0
 const textareaMinHeight = 64
 
-const looks = StyleSheet.create({
-  fill: {
-    width: ADDON_LINE,
-  },
-  group: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    alignItems: 'center',
-    width: ADDON_LINE,
-    minHeight: theme.controlHeight,
-    borderWidth: BORDER_WIDTH,
-    borderColor: theme.input,
-    borderRadius: theme.radiusMedium,
-    backgroundColor: theme.background,
-  },
-  focused: {
-    borderColor: theme.ring,
-    boxShadow: [
-      {
-        offsetX: 0,
-        offsetY: 0,
-        blurRadius: 0,
-        spreadDistance: theme.focusRingWidth,
-        color: theme.focusRing,
-      },
-    ],
-  },
-  invalid: {
-    borderColor: theme.destructive,
-  },
-  disabled: {
-    opacity: theme.disabledOpacity,
-  },
-  addon: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: theme.actionGap,
-    paddingHorizontal: theme.fieldPaddingHorizontal,
-    paddingVertical: theme.captionGap,
-  },
-  // The field has its own padding on the side that faces the addon.
-  addonStart: {
-    paddingEnd: 0,
-  },
-  addonEnd: {
-    paddingStart: 0,
-    paddingEnd: theme.captionGap,
-  },
-  addonBlock: {
-    alignSelf: 'stretch',
-    flexBasis: ADDON_LINE,
-    justifyContent: 'flex-start',
-    minWidth: ADDON_LINE,
-    width: ADDON_LINE,
-  },
-  mutedLabel: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-    fontWeight: '500',
-  },
-  button: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: theme.captionGap,
-    borderRadius: theme.radiusMedium,
-  },
-  buttonLabel: {
-    fontSize: theme.labelSize,
-    fontWeight: '500',
-    textAlignVertical: 'center',
-    includeFontPadding: false,
-  },
-  labelExtraSmall: {
-    lineHeight: theme.controlHeightExtraSmall,
-  },
-  labelSmall: {
-    lineHeight: theme.controlHeightSmall,
-  },
-  sizeXs: {
-    height: theme.controlHeightExtraSmall,
-    paddingHorizontal: theme.buttonPaddingExtraSmall,
-  },
-  sizeSm: {
-    height: theme.controlHeightSmall,
-    paddingHorizontal: theme.buttonPaddingSmall,
-  },
-  sizeIconXs: {
-    width: theme.controlHeightExtraSmall,
-    height: theme.controlHeightExtraSmall,
-    paddingHorizontal: ICON_PADDING,
-    paddingVertical: ICON_PADDING,
-  },
-  sizeIconSm: {
-    width: theme.controlHeightSmall,
-    height: theme.controlHeightSmall,
-    paddingHorizontal: ICON_PADDING,
-    paddingVertical: ICON_PADDING,
-  },
-  defaultPlate: {
-    backgroundColor: theme.primary,
-  },
-  destructivePlate: {
-    backgroundColor: theme.destructive,
-  },
-  outlinePlate: {
-    backgroundColor: theme.transparent,
-    borderWidth: BORDER_WIDTH,
-    borderColor: theme.border,
-  },
-  secondaryPlate: {
-    backgroundColor: theme.secondary,
-  },
-  clearPlate: {
-    backgroundColor: theme.transparent,
-  },
-  defaultLabel: {
-    color: theme.primaryForeground,
-  },
-  destructiveLabel: {
-    color: theme.destructiveForeground,
-  },
-  secondaryLabel: {
-    color: theme.secondaryForeground,
-  },
-  foregroundLabel: {
-    color: theme.foreground,
-  },
-  field: {
-    flex: 1,
-    minWidth: 0,
-    minHeight: theme.controlHeight - BORDER_WIDTH * 2,
-    paddingHorizontal: theme.fieldPaddingHorizontal,
-    paddingVertical: theme.captionGap,
-    borderWidth: fieldBorderWidth,
-    backgroundColor: theme.transparent,
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-    // The group draws the focus ring, not the browser.
-    outlineStyle: 'solid',
-    outlineWidth: 0,
-  },
-  textarea: {
-    minHeight: textareaMinHeight,
-    // Android centers a multiline field unless the text starts at the top.
-    textAlignVertical: 'top',
-  },
-})
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    fill: {
+      width: ADDON_LINE,
+    },
+    group: {
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      alignItems: 'center',
+      width: ADDON_LINE,
+      minHeight: theme.controlHeight,
+      borderWidth: BORDER_WIDTH,
+      borderColor: theme.input,
+      borderRadius: theme.radiusMedium,
+      backgroundColor: theme.background,
+    },
+    focused: {
+      borderColor: theme.ring,
+      boxShadow: [
+        {
+          offsetX: 0,
+          offsetY: 0,
+          blurRadius: 0,
+          spreadDistance: theme.focusRingWidth,
+          color: theme.focusRing,
+        },
+      ],
+    },
+    invalid: {
+      borderColor: theme.destructive,
+    },
+    disabled: {
+      opacity: theme.disabledOpacity,
+    },
+    addon: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'center',
+      gap: theme.actionGap,
+      paddingHorizontal: theme.fieldPaddingHorizontal,
+      paddingVertical: theme.captionGap,
+    },
+    // The field has its own padding on the side that faces the addon.
+    addonStart: {
+      paddingEnd: 0,
+    },
+    addonEnd: {
+      paddingStart: 0,
+      paddingEnd: theme.captionGap,
+    },
+    addonBlock: {
+      alignSelf: 'stretch',
+      flexBasis: ADDON_LINE,
+      justifyContent: 'flex-start',
+      minWidth: ADDON_LINE,
+      width: ADDON_LINE,
+    },
+    mutedLabel: {
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+      fontWeight: '500',
+    },
+    button: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'center',
+      gap: theme.captionGap,
+      borderRadius: theme.radiusMedium,
+    },
+    buttonLabel: {
+      fontSize: theme.labelSize,
+      fontWeight: '500',
+      textAlignVertical: 'center',
+      includeFontPadding: false,
+    },
+    labelExtraSmall: {
+      lineHeight: theme.controlHeightExtraSmall,
+    },
+    labelSmall: {
+      lineHeight: theme.controlHeightSmall,
+    },
+    sizeXs: {
+      height: theme.controlHeightExtraSmall,
+      paddingHorizontal: theme.buttonPaddingExtraSmall,
+    },
+    sizeSm: {
+      height: theme.controlHeightSmall,
+      paddingHorizontal: theme.buttonPaddingSmall,
+    },
+    sizeIconXs: {
+      width: theme.controlHeightExtraSmall,
+      height: theme.controlHeightExtraSmall,
+      paddingHorizontal: ICON_PADDING,
+      paddingVertical: ICON_PADDING,
+    },
+    sizeIconSm: {
+      width: theme.controlHeightSmall,
+      height: theme.controlHeightSmall,
+      paddingHorizontal: ICON_PADDING,
+      paddingVertical: ICON_PADDING,
+    },
+    defaultPlate: {
+      backgroundColor: theme.primary,
+    },
+    destructivePlate: {
+      backgroundColor: theme.destructive,
+    },
+    outlinePlate: {
+      backgroundColor: theme.transparent,
+      borderWidth: BORDER_WIDTH,
+      borderColor: theme.border,
+    },
+    secondaryPlate: {
+      backgroundColor: theme.secondary,
+    },
+    clearPlate: {
+      backgroundColor: theme.transparent,
+    },
+    defaultLabel: {
+      color: theme.primaryForeground,
+    },
+    destructiveLabel: {
+      color: theme.destructiveForeground,
+    },
+    secondaryLabel: {
+      color: theme.secondaryForeground,
+    },
+    foregroundLabel: {
+      color: theme.foreground,
+    },
+    field: {
+      flex: 1,
+      minWidth: 0,
+      minHeight: theme.controlHeight - BORDER_WIDTH * 2,
+      paddingHorizontal: theme.fieldPaddingHorizontal,
+      paddingVertical: theme.captionGap,
+      borderWidth: fieldBorderWidth,
+      backgroundColor: theme.transparent,
+      color: theme.foreground,
+      fontSize: theme.labelSize,
+      // The group draws the focus ring, not the browser.
+      outlineStyle: 'solid',
+      outlineWidth: 0,
+    },
+    textarea: {
+      minHeight: textareaMinHeight,
+      // Android centers a multiline field unless the text starts at the top.
+      textAlignVertical: 'top',
+    },
+  })
+
+  return looks
+}
+
+type Looks = ReturnType<typeof describeLooks>
 
 function useInputGroupShare(): InputGroupShare {
   const shared = useContext(InputGroupSlot)
@@ -668,6 +689,7 @@ function placeChildren(children: ReactNode): InputGroupBuckets {
 function pickGroupBorder(
   isInvalid: boolean,
   isFocused: boolean,
+  looks: Looks,
 ): ViewStyle | null {
   const isBorderInvalid = isInvalid
 
@@ -684,7 +706,10 @@ function pickGroupBorder(
   return null
 }
 
-function pickGroupDisabled(isDisabled: boolean): ViewStyle | null {
+function pickGroupDisabled(
+  isDisabled: boolean,
+  looks: Looks,
+): ViewStyle | null {
   const isGroupDisabled = isDisabled
 
   if (isGroupDisabled) {
@@ -694,7 +719,10 @@ function pickGroupDisabled(isDisabled: boolean): ViewStyle | null {
   return null
 }
 
-function pickAddonAlign(align: InputGroupAddonAlign): ViewStyle | null {
+function pickAddonAlign(
+  align: InputGroupAddonAlign,
+  looks: Looks,
+): ViewStyle | null {
   switch (align) {
     case 'inline-start':
       return looks.addonStart
@@ -710,7 +738,7 @@ function pickAddonAlign(align: InputGroupAddonAlign): ViewStyle | null {
   }
 }
 
-function pickButtonSize(size: InputGroupButtonSize): ViewStyle {
+function pickButtonSize(size: InputGroupButtonSize, looks: Looks): ViewStyle {
   switch (size) {
     case 'xs':
       return looks.sizeXs
@@ -726,7 +754,10 @@ function pickButtonSize(size: InputGroupButtonSize): ViewStyle {
   }
 }
 
-function pickButtonLabelSize(size: InputGroupButtonSize): TextStyle {
+function pickButtonLabelSize(
+  size: InputGroupButtonSize,
+  looks: Looks,
+): TextStyle {
   switch (size) {
     case 'xs':
       return looks.labelExtraSmall
@@ -744,6 +775,7 @@ function pickButtonLabelSize(size: InputGroupButtonSize): TextStyle {
 
 function pickButtonFace(
   variant: InputGroupButtonVariant,
+  looks: Looks,
 ): InputGroupButtonFace {
   switch (variant) {
     case 'default':
@@ -792,6 +824,7 @@ function readIsFieldEditable(
 function pickButtonDisabledLook(
   isOwnDisabled: boolean,
   isGroupDisabled: boolean,
+  looks: Looks,
 ): ViewStyle | null {
   const isOwnEnabled = isOwnDisabled == false
 
@@ -867,3 +900,5 @@ const InputGroupSlot = createContext<InputGroupShare | null>(null)
 const InputGroupFieldHost = createContext<
   ((field: TextInputInstance | null) => void) | null
 >(null)
+
+prepareLooks(describeLooks)

@@ -16,7 +16,8 @@ import {
 } from 'react-native'
 
 import { Entrance, type EntrancePreset } from './entrance'
-import { theme } from './theme'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks } from './theme-provider'
 
 type AttachmentPhase = 'idle' | 'uploading' | 'processing' | 'error' | 'done'
 
@@ -27,22 +28,17 @@ type AttachmentOrientation = 'horizontal' | 'vertical'
 type AttachmentMediaVariant = 'icon' | 'image'
 
 type AttachmentBorderLook =
-  | (typeof looks)['borderIdle']
-  | (typeof looks)['borderQuiet']
-  | (typeof looks)['borderError']
+  Looks['borderIdle'] | Looks['borderQuiet'] | Looks['borderError']
 
-type AttachmentDirectionLook =
-  (typeof looks)['directionRow'] | (typeof looks)['directionColumn']
+type AttachmentDirectionLook = Looks['directionRow'] | Looks['directionColumn']
 
-type AttachmentTextSize =
-  (typeof looks)['textDefault'] | (typeof looks)['textCompact']
+type AttachmentTextSize = Looks['textDefault'] | Looks['textCompact']
 
-type DescriptionColor =
-  (typeof looks)['descriptionQuiet'] | (typeof looks)['descriptionError']
+type DescriptionColor = Looks['descriptionQuiet'] | Looks['descriptionError']
 
 interface AttachmentShare {
   phase: AttachmentPhase
-  titleSize: AttachmentTextSize
+  size: AttachmentSize
 }
 
 interface AttachmentProps {
@@ -105,16 +101,14 @@ export function Attachment({
   style,
   entrance = 'rise',
 }: AttachmentProps) {
-  const chosenBorder = pickAttachmentBorder(state)
-  const chosenDirection = pickAttachmentDirection(orientation)
-  const chosenTitleSize = pickAttachmentTextSize(size)
+  const looks = useLooks(describeLooks)
+  const chosenBorder = pickAttachmentBorder(state, looks)
+  const chosenDirection = pickAttachmentDirection(orientation, looks)
   const attachmentLook = [looks.plate, chosenDirection, chosenBorder, style]
 
   return (
     <Entrance preset={entrance}>
-      <sharedAttachment.Provider
-        value={{ phase: state, titleSize: chosenTitleSize }}
-      >
+      <sharedAttachment.Provider value={{ phase: state, size }}>
         <View style={attachmentLook}>{children}</View>
       </sharedAttachment.Provider>
     </Entrance>
@@ -122,6 +116,8 @@ export function Attachment({
 }
 
 export function AttachmentGroup({ children, style }: AttachmentGroupProps) {
+  const looks = useLooks(describeLooks)
+
   return (
     <ScrollView
       contentContainerStyle={looks.groupContent}
@@ -139,6 +135,8 @@ export function AttachmentMedia({
   variant = 'icon',
   style,
 }: AttachmentMediaProps): ReactElement {
+  const looks = useLooks(describeLooks)
+
   switch (variant) {
     case 'icon':
       return (
@@ -155,12 +153,16 @@ export function AttachmentMedia({
 }
 
 export function AttachmentContent({ children, style }: AttachmentContentProps) {
+  const looks = useLooks(describeLooks)
+
   return <View style={[looks.content, style]}>{children}</View>
 }
 
 export function AttachmentTitle({ children, style }: AttachmentTitleProps) {
+  const looks = useLooks(describeLooks)
   const attachmentShare = useContext(sharedAttachment)
-  const titleLook = [looks.title, attachmentShare.titleSize, style]
+  const chosenTitleSize = pickAttachmentTextSize(attachmentShare.size, looks)
+  const titleLook = [looks.title, chosenTitleSize, style]
   const titleLineCount = 1
 
   return (
@@ -174,8 +176,9 @@ export function AttachmentDescription({
   children,
   style,
 }: AttachmentDescriptionProps) {
+  const looks = useLooks(describeLooks)
   const attachmentShare = useContext(sharedAttachment)
-  const chosenColor = pickDescriptionColor(attachmentShare.phase)
+  const chosenColor = pickDescriptionColor(attachmentShare.phase, looks)
   const descriptionLook = [looks.description, chosenColor, style]
   const descriptionLineCount = 1
 
@@ -187,6 +190,8 @@ export function AttachmentDescription({
 }
 
 export function AttachmentActions({ children, style }: AttachmentActionsProps) {
+  const looks = useLooks(describeLooks)
+
   return <View style={[looks.actions, style]}>{children}</View>
 }
 
@@ -195,6 +200,8 @@ export function AttachmentAction({
   onPress,
   style,
 }: AttachmentActionProps) {
+  const looks = useLooks(describeLooks)
+
   function handleActionPress() {
     const isMissingPress = onPress == null
 
@@ -229,6 +236,8 @@ export function AttachmentTrigger({
   onPress,
   style,
 }: AttachmentTriggerProps) {
+  const looks = useLooks(describeLooks)
+
   function handleTriggerPress() {
     const isMissingPress = onPress == null
 
@@ -254,119 +263,128 @@ const attachmentBorderWidth = 1
 const triggerLayer = 1
 const actionLayer = 2
 
-const looks = StyleSheet.create({
-  plate: {
-    alignSelf: 'flex-start',
-    maxWidth: '100%',
-    gap: theme.actionGap,
-    paddingHorizontal: theme.fieldPaddingHorizontal,
-    paddingVertical: theme.actionGap,
-    borderWidth: attachmentBorderWidth,
-    borderRadius: theme.radiusLarge,
-    backgroundColor: theme.card,
-  },
-  directionRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
-  directionColumn: {
-    flexDirection: 'column',
-  },
-  borderIdle: {
-    borderStyle: 'dashed',
-    borderColor: theme.border,
-  },
-  borderQuiet: {
-    borderStyle: 'solid',
-    borderColor: theme.border,
-  },
-  borderError: {
-    borderStyle: 'solid',
-    borderColor: theme.destructive,
-  },
-  textDefault: {
-    fontSize: theme.bodySize,
-  },
-  textCompact: {
-    fontSize: theme.labelSize,
-  },
-  group: {
-    alignSelf: 'flex-start',
-    maxWidth: '100%',
-    flexGrow: 0,
-  },
-  groupContent: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: theme.actionGap,
-  },
-  media: {
-    width: theme.controlHeightLarge,
-    height: theme.controlHeightLarge,
-    overflow: 'hidden',
-    borderRadius: theme.radiusMedium,
-  },
-  mediaIcon: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: theme.secondary,
-  },
-  mediaImage: {
-    backgroundColor: theme.transparent,
-  },
-  mediaFill: {
-    flex: 1,
-    alignSelf: 'stretch',
-    width: '100%',
-    height: '100%',
-  },
-  content: {
-    flexDirection: 'column',
-    flexShrink: 1,
-    minWidth: 0,
-    gap: theme.captionGap,
-  },
-  title: {
-    color: theme.foreground,
-    fontWeight: '500',
-  },
-  description: {
-    fontSize: theme.labelSize,
-  },
-  descriptionQuiet: {
-    color: theme.mutedForeground,
-  },
-  descriptionError: {
-    color: theme.destructive,
-  },
-  actions: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    flexShrink: 0,
-    gap: theme.actionGap,
-    zIndex: actionLayer,
-  },
-  actionHit: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    minWidth: theme.controlHeightSmall,
-    minHeight: theme.controlHeightSmall,
-    borderRadius: theme.radiusMedium,
-  },
-  actionPressed: {
-    backgroundColor: theme.secondary,
-  },
-  trigger: {
-    position: 'absolute',
-    top: 0,
-    start: 0,
-    end: 0,
-    bottom: 0,
-    zIndex: triggerLayer,
-  },
-})
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    plate: {
+      alignSelf: 'flex-start',
+      maxWidth: '100%',
+      gap: theme.actionGap,
+      paddingHorizontal: theme.fieldPaddingHorizontal,
+      paddingVertical: theme.actionGap,
+      borderWidth: attachmentBorderWidth,
+      borderRadius: theme.radiusLarge,
+      backgroundColor: theme.card,
+    },
+    directionRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+    },
+    directionColumn: {
+      flexDirection: 'column',
+    },
+    borderIdle: {
+      borderStyle: 'dashed',
+      borderColor: theme.border,
+    },
+    borderQuiet: {
+      borderStyle: 'solid',
+      borderColor: theme.border,
+    },
+    borderError: {
+      borderStyle: 'solid',
+      borderColor: theme.destructive,
+    },
+    textDefault: {
+      fontSize: theme.bodySize,
+    },
+    textCompact: {
+      fontSize: theme.labelSize,
+    },
+    group: {
+      alignSelf: 'flex-start',
+      maxWidth: '100%',
+      flexGrow: 0,
+    },
+    groupContent: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: theme.actionGap,
+    },
+    media: {
+      width: theme.controlHeightLarge,
+      height: theme.controlHeightLarge,
+      overflow: 'hidden',
+      borderRadius: theme.radiusMedium,
+    },
+    mediaIcon: {
+      alignItems: 'center',
+      justifyContent: 'center',
+      backgroundColor: theme.secondary,
+    },
+    mediaImage: {
+      backgroundColor: theme.transparent,
+    },
+    mediaFill: {
+      flex: 1,
+      alignSelf: 'stretch',
+      width: '100%',
+      height: '100%',
+    },
+    content: {
+      flexDirection: 'column',
+      flexShrink: 1,
+      minWidth: 0,
+      gap: theme.captionGap,
+    },
+    title: {
+      color: theme.foreground,
+      fontWeight: '500',
+    },
+    description: {
+      fontSize: theme.labelSize,
+    },
+    descriptionQuiet: {
+      color: theme.mutedForeground,
+    },
+    descriptionError: {
+      color: theme.destructive,
+    },
+    actions: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      flexShrink: 0,
+      gap: theme.actionGap,
+      zIndex: actionLayer,
+    },
+    actionHit: {
+      alignItems: 'center',
+      justifyContent: 'center',
+      minWidth: theme.controlHeightSmall,
+      minHeight: theme.controlHeightSmall,
+      borderRadius: theme.radiusMedium,
+    },
+    actionPressed: {
+      backgroundColor: theme.secondary,
+    },
+    trigger: {
+      position: 'absolute',
+      top: 0,
+      start: 0,
+      end: 0,
+      bottom: 0,
+      zIndex: triggerLayer,
+    },
+  })
 
-function pickAttachmentBorder(phase: AttachmentPhase): AttachmentBorderLook {
+  return looks
+}
+
+type Looks = ReturnType<typeof describeLooks>
+
+function pickAttachmentBorder(
+  phase: AttachmentPhase,
+  looks: Looks,
+): AttachmentBorderLook {
   switch (phase) {
     case 'idle':
       return looks.borderIdle
@@ -387,6 +405,7 @@ function pickAttachmentBorder(phase: AttachmentPhase): AttachmentBorderLook {
 
 function pickAttachmentDirection(
   orientation: AttachmentOrientation,
+  looks: Looks,
 ): AttachmentDirectionLook {
   switch (orientation) {
     case 'horizontal':
@@ -397,7 +416,10 @@ function pickAttachmentDirection(
   }
 }
 
-function pickAttachmentTextSize(size: AttachmentSize): AttachmentTextSize {
+function pickAttachmentTextSize(
+  size: AttachmentSize,
+  looks: Looks,
+): AttachmentTextSize {
   switch (size) {
     case 'default':
       return looks.textDefault
@@ -410,7 +432,10 @@ function pickAttachmentTextSize(size: AttachmentSize): AttachmentTextSize {
   }
 }
 
-function pickDescriptionColor(phase: AttachmentPhase): DescriptionColor {
+function pickDescriptionColor(
+  phase: AttachmentPhase,
+  looks: Looks,
+): DescriptionColor {
   switch (phase) {
     case 'idle':
       return looks.descriptionQuiet
@@ -429,8 +454,10 @@ function pickDescriptionColor(phase: AttachmentPhase): DescriptionColor {
   }
 }
 
-// A View does not pass the phase or the text size down to its text.
+// A View does not pass the phase or the size down to its text.
 const sharedAttachment = createContext<AttachmentShare>({
   phase: 'done',
-  titleSize: looks.textDefault,
+  size: 'default',
 })
+
+prepareLooks(describeLooks)

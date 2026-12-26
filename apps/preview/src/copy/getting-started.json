@@ -8,14 +8,14 @@
   "addLine": "Run this in the root of your app.",
   "addCommand": "npx base-native add button",
   "addImport": "import { Button } from 'base-native/button'",
-  "filesLine": "The control and the three files it uses are now in your project.",
-  "files": "components/ui/button.tsx\ncomponents/ui/entrance.tsx\ncomponents/ui/theme.ts\ncomponents/ui/use-reduced-motion.ts",
+  "filesLine": "The control and the files it uses are now in your project. The next control only adds what is missing. These are the ones you will open:",
+  "files": "components/ui/button.tsx\ncomponents/ui/theme.ts\ncomponents/ui/theme-provider.tsx",
   "useTitle": "Use it",
   "useLine": "Import it like any other file of yours.",
   "useCode": "import { Button } from './components/ui/button'\n\nexport function SaveBar() {\n  return <Button label=\"Save changes\" onPress={saveOrder} />\n}",
   "useLabel": "Save changes",
   "ownTitle": "Make it yours",
-  "ownLine": "Colors, corners and sizes live in theme.ts. Change a value there and every control you added follows. To change one control only, edit its file.",
-  "ownCode": "export const theme = {\n  radiusMedium: 8,\n  controlHeight: 36,\n  labelSize: 14,\n}",
+  "ownLine": "Wrap your app once with your brand color, corners and density. Every control follows, in light and dark, on the web, iPhone and Android. To change one control only, edit its file.",
+  "ownCode": "import { createTheme } from './components/ui/theme'\nimport { ThemeProvider } from './components/ui/theme-provider'\n\nconst theme = createTheme({\n  brand: '#2563eb',\n  corners: 'round',\n  density: 'roomy',\n})\n\nexport function App() {\n  return (\n    <ThemeProvider theme={theme} colorMode=\"system\">\n      <Home />\n    </ThemeProvider>\n  )\n}",
   "browse": "Browse the controls"
 }

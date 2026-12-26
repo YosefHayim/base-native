@@ -8,7 +8,8 @@ import {
 } from 'react-native'
 
 import { Entrance, type EntrancePreset } from './entrance'
-import { theme } from './theme'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks } from './theme-provider'
 
 export type MarkerVariant = 'default' | 'separator' | 'border'
 
@@ -34,6 +35,7 @@ interface MarkerChildProps {
 }
 
 function MarkerChild({ children }: MarkerChildProps) {
+  const looks = useLooks(describeLooks)
   const isStringChild = typeof children == 'string'
 
   if (isStringChild) {
@@ -44,6 +46,8 @@ function MarkerChild({ children }: MarkerChildProps) {
 }
 
 function MarkerRule() {
+  const looks = useLooks(describeLooks)
+
   return <View accessibilityRole="none" accessible={false} style={looks.rule} />
 }
 
@@ -53,6 +57,8 @@ export function Marker({
   style,
   entrance = 'rise',
 }: MarkerProps): ReactElement {
+  const looks = useLooks(describeLooks)
+
   switch (variant) {
     case 'default':
       return (
@@ -86,6 +92,8 @@ export function Marker({
 }
 
 export function MarkerIcon({ children, style }: MarkerIconProps) {
+  const looks = useLooks(describeLooks)
+
   return (
     <View
       accessibilityElementsHidden={true}
@@ -99,6 +107,8 @@ export function MarkerIcon({ children, style }: MarkerIconProps) {
 }
 
 export function MarkerContent({ children, style }: MarkerContentProps) {
+  const looks = useLooks(describeLooks)
+
   return (
     <View style={[looks.content, style]}>
       <MarkerChild>{children}</MarkerChild>
@@ -108,37 +118,43 @@ export function MarkerContent({ children, style }: MarkerContentProps) {
 
 const MARKER_RULE_THICKNESS = 1
 
-const looks = StyleSheet.create({
-  row: {
-    width: '100%',
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: theme.actionGap,
-  },
-  border: {
-    borderBottomWidth: MARKER_RULE_THICKNESS,
-    borderBottomColor: theme.border,
-    paddingBottom: theme.actionGap,
-  },
-  rule: {
-    flex: 1,
-    minWidth: 0,
-    height: MARKER_RULE_THICKNESS,
-    backgroundColor: theme.border,
-  },
-  icon: {
-    width: theme.controlHeightExtraSmall,
-    height: theme.controlHeightExtraSmall,
-    flexShrink: 0,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  content: {
-    flexShrink: 1,
-    minWidth: 0,
-  },
-  words: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-  },
-})
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    row: {
+      width: '100%',
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: theme.actionGap,
+    },
+    border: {
+      borderBottomWidth: MARKER_RULE_THICKNESS,
+      borderBottomColor: theme.border,
+      paddingBottom: theme.actionGap,
+    },
+    rule: {
+      flex: 1,
+      minWidth: 0,
+      height: MARKER_RULE_THICKNESS,
+      backgroundColor: theme.border,
+    },
+    icon: {
+      width: theme.controlHeightExtraSmall,
+      height: theme.controlHeightExtraSmall,
+      flexShrink: 0,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    content: {
+      flexShrink: 1,
+      minWidth: 0,
+    },
+    words: {
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+    },
+  })
+
+  return looks
+}
+
+prepareLooks(describeLooks)

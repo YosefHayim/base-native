@@ -21,7 +21,8 @@ import {
 import { CheckMark } from './check-mark'
 import { Entrance, type EntrancePreset } from './entrance'
 import { CloseMark, InfoMark, WarningMark } from './marks'
-import { theme } from './theme'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
 
 export type ToastVariant =
@@ -121,6 +122,7 @@ function ToastWords({ children, style }: ToastWordsProps) {
 }
 
 export function ToastProvider({ children, style }: ToastProviderProps) {
+  const looks = useLooks(describeLooks)
   const [toasts, setToasts] = useState<readonly ToastNotice[]>([])
   const leaveTimers = useRef(new Map<string, ReturnType<typeof setTimeout>>())
   const publishRef = useRef<(call: ToastCall) => string>(publishUnreadyToast)
@@ -248,6 +250,7 @@ export function ToastProvider({ children, style }: ToastProviderProps) {
 }
 
 export function ToastViewport({ children, style }: ToastViewportProps) {
+  const looks = useLooks(describeLooks)
   const viewportLook = [looks.viewport, style]
 
   return (
@@ -258,6 +261,7 @@ export function ToastViewport({ children, style }: ToastViewportProps) {
 }
 
 function ToastProgressLabel({ label }: ToastProgressLabelProps) {
+  const looks = useLooks(describeLooks)
   const isLabelMissing = label == null
 
   if (isLabelMissing) {
@@ -268,6 +272,7 @@ function ToastProgressLabel({ label }: ToastProgressLabelProps) {
 }
 
 function ToastProgressTrack({ label, portion }: ToastProgressTrackProps) {
+  const looks = useLooks(describeLooks)
   const isPortionMissing = portion == null
 
   if (isPortionMissing) {
@@ -292,8 +297,10 @@ function ToastProgressTrack({ label, portion }: ToastProgressTrackProps) {
 }
 
 export function ToastIcon() {
+  const looks = useLooks(describeLooks)
+  const theme = useTheme()
   const share = useToastPart()
-  const icon = pickToastIcon(share.variant)
+  const icon = pickToastIcon(share.variant, theme)
 
   return <View style={looks.iconSlot}>{icon}</View>
 }
@@ -306,6 +313,7 @@ export function Toast({
   progressPortion = null,
   progressLabel = null,
 }: ToastProps) {
+  const looks = useLooks(describeLooks)
   const isMotionReduced = useReducedMotion()
   const [opacity] = useState(createHiddenOpacity)
   const [slide] = useState(createEntranceSlide)
@@ -340,14 +348,16 @@ export function Toast({
 }
 
 export function ToastTitle({ children, style }: ToastTextProps) {
+  const looks = useLooks(describeLooks)
   const share = useToastPart()
-  const variantTitleLook = pickToastTitleLook(share.variant)
+  const variantTitleLook = pickToastTitleLook(share.variant, looks)
   const titleLook = [looks.title, variantTitleLook, style]
 
   return <ToastWords style={titleLook}>{children}</ToastWords>
 }
 
 export function ToastDescription({ children, style }: ToastTextProps) {
+  const looks = useLooks(describeLooks)
   const isDescriptionMissing = children == null
 
   if (isDescriptionMissing) {
@@ -358,6 +368,8 @@ export function ToastDescription({ children, style }: ToastTextProps) {
 }
 
 export function ToastClose({ style, onPress, label }: ToastCloseProps) {
+  const looks = useLooks(describeLooks)
+  const theme = useTheme()
   const share = useToastPart()
   const shelf = useToast()
   const closeLook = [looks.closeButton, style]
@@ -393,6 +405,8 @@ export function ToastClose({ style, onPress, label }: ToastCloseProps) {
 }
 
 export function ToastAction({ children, onPress, style }: ToastActionProps) {
+  const looks = useLooks(describeLooks)
+
   function readActionLook({ pressed }: PressableStateCallbackType) {
     if (pressed) {
       return [looks.action, looks.actionPressed, style]
@@ -413,6 +427,8 @@ export function ToastAction({ children, onPress, style }: ToastActionProps) {
 }
 
 function ToastCard({ notice }: ToastCardProps) {
+  const looks = useLooks(describeLooks)
+
   return (
     <Toast toastId={notice.id} variant={notice.variant}>
       <View style={looks.withIcon}>
@@ -434,6 +450,7 @@ function showNotice(notice: ToastNotice) {
 }
 
 export function Toaster({ style, entrance = 'rise' }: ToasterProps) {
+  const looks = useLooks(describeLooks)
   const shelf = useToast()
   const isShelfEmpty = shelf.toasts.length == 0
 
@@ -450,137 +467,141 @@ export function Toaster({ style, entrance = 'rise' }: ToasterProps) {
   )
 }
 const TOAST_BORDER_WIDTH = 1
-
-const closeSlotWidth =
-  theme.controlHeightSmall + theme.captionGap + theme.actionGap
-
 const progressTrackHeight = 8
-const TOAST_RADIUS = 12
 const TOAST_LINE_HEIGHT = 20
 
-const looks = StyleSheet.create({
-  host: {
-    flex: 1,
-    alignSelf: 'stretch',
-    width: '100%',
-    position: 'relative',
-  },
-  viewport: {
-    position: 'absolute',
-    start: 0,
-    end: 0,
-    bottom: 0,
-    gap: theme.actionGap,
-    paddingHorizontal: theme.dialogGap,
-    paddingBottom: theme.dialogGap,
-  },
-  plate: {
-    alignSelf: 'center',
-    width: '100%',
-    maxWidth: theme.dialogMaxWidth,
-    position: 'relative',
-    gap: theme.captionGap,
-    paddingStart: theme.buttonPaddingHorizontal,
-    paddingEnd: closeSlotWidth,
-    paddingVertical: theme.buttonPaddingSmall,
-    borderWidth: TOAST_BORDER_WIDTH,
-    borderRadius: TOAST_RADIUS,
-    backgroundColor: theme.card,
-    borderColor: theme.border,
-  },
-  title: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-    fontWeight: '600',
-    lineHeight: TOAST_LINE_HEIGHT,
-  },
-  defaultTitle: {
-    color: theme.foreground,
-  },
-  grayTitle: {
-    color: theme.mutedForeground,
-  },
-  brandTitle: {
-    color: theme.primary,
-  },
-  destructiveTitle: {
-    color: theme.destructive,
-  },
-  warningTitle: {
-    color: theme.foreground,
-  },
-  successTitle: {
-    color: theme.primary,
-  },
-  withIcon: {
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-    gap: theme.actionGap,
-  },
-  lines: {
-    flexShrink: 1,
-    gap: 2,
-  },
-  iconSlot: {
-    width: TOAST_LINE_HEIGHT,
-    height: TOAST_LINE_HEIGHT,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  progressBlock: {
-    alignSelf: 'stretch',
-    gap: theme.captionGap,
-  },
-  progressTrack: {
-    alignSelf: 'stretch',
-    flexDirection: 'row',
-    width: '100%',
-    height: progressTrackHeight,
-    overflow: 'hidden',
-    borderRadius: theme.radiusMedium,
-    backgroundColor: theme.secondary,
-  },
-  progressFill: {
-    flexBasis: 0,
-    height: progressTrackHeight,
-    backgroundColor: theme.primary,
-  },
-  progressRest: {
-    flexBasis: 0,
-  },
-  description: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-    lineHeight: TOAST_LINE_HEIGHT,
-  },
-  closeButton: {
-    position: 'absolute',
-    top: theme.captionGap,
-    end: theme.captionGap,
-    minWidth: theme.controlHeightSmall,
-    minHeight: theme.controlHeightSmall,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  action: {
-    alignSelf: 'flex-start',
-    justifyContent: 'center',
-    minHeight: theme.controlHeightSmall,
-    paddingHorizontal: theme.buttonPaddingSmall,
-    borderWidth: TOAST_BORDER_WIDTH,
-    borderColor: theme.border,
-    borderRadius: theme.radiusMedium,
-    backgroundColor: theme.card,
-  },
-  actionPressed: {
-    backgroundColor: theme.secondary,
-  },
-  actionLabel: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-    fontWeight: '500',
-  },
-})
+function describeLooks(theme: Theme) {
+  const closeSlotWidth =
+    theme.controlHeightSmall + theme.captionGap + theme.actionGap
+
+  const looks = StyleSheet.create({
+    host: {
+      flex: 1,
+      alignSelf: 'stretch',
+      width: '100%',
+      position: 'relative',
+    },
+    viewport: {
+      position: 'absolute',
+      start: 0,
+      end: 0,
+      bottom: 0,
+      gap: theme.actionGap,
+      paddingHorizontal: theme.dialogGap,
+      paddingBottom: theme.dialogGap,
+    },
+    plate: {
+      alignSelf: 'center',
+      width: '100%',
+      maxWidth: theme.dialogMaxWidth,
+      position: 'relative',
+      gap: theme.captionGap,
+      paddingStart: theme.buttonPaddingHorizontal,
+      paddingEnd: closeSlotWidth,
+      paddingVertical: theme.buttonPaddingSmall,
+      borderWidth: TOAST_BORDER_WIDTH,
+      borderRadius: theme.radiusNotice,
+      backgroundColor: theme.card,
+      borderColor: theme.border,
+    },
+    title: {
+      color: theme.foreground,
+      fontSize: theme.labelSize,
+      fontWeight: '600',
+      lineHeight: TOAST_LINE_HEIGHT,
+    },
+    defaultTitle: {
+      color: theme.foreground,
+    },
+    grayTitle: {
+      color: theme.mutedForeground,
+    },
+    brandTitle: {
+      color: theme.primaryInk,
+    },
+    destructiveTitle: {
+      color: theme.destructive,
+    },
+    warningTitle: {
+      color: theme.foreground,
+    },
+    successTitle: {
+      color: theme.primaryInk,
+    },
+    withIcon: {
+      flexDirection: 'row',
+      alignItems: 'flex-start',
+      gap: theme.actionGap,
+    },
+    lines: {
+      flexShrink: 1,
+      gap: 2,
+    },
+    iconSlot: {
+      width: TOAST_LINE_HEIGHT,
+      height: TOAST_LINE_HEIGHT,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    progressBlock: {
+      alignSelf: 'stretch',
+      gap: theme.captionGap,
+    },
+    progressTrack: {
+      alignSelf: 'stretch',
+      flexDirection: 'row',
+      width: '100%',
+      height: progressTrackHeight,
+      overflow: 'hidden',
+      borderRadius: theme.radiusMedium,
+      backgroundColor: theme.secondary,
+    },
+    progressFill: {
+      flexBasis: 0,
+      height: progressTrackHeight,
+      backgroundColor: theme.primary,
+    },
+    progressRest: {
+      flexBasis: 0,
+    },
+    description: {
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+      lineHeight: TOAST_LINE_HEIGHT,
+    },
+    closeButton: {
+      position: 'absolute',
+      top: theme.captionGap,
+      end: theme.captionGap,
+      minWidth: theme.controlHeightSmall,
+      minHeight: theme.controlHeightSmall,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    action: {
+      alignSelf: 'flex-start',
+      justifyContent: 'center',
+      minHeight: theme.controlHeightSmall,
+      paddingHorizontal: theme.buttonPaddingSmall,
+      borderWidth: TOAST_BORDER_WIDTH,
+      borderColor: theme.border,
+      borderRadius: theme.radiusMedium,
+      backgroundColor: theme.card,
+    },
+    actionPressed: {
+      backgroundColor: theme.secondary,
+    },
+    actionLabel: {
+      color: theme.foreground,
+      fontSize: theme.labelSize,
+      fontWeight: '500',
+    },
+  })
+
+  return looks
+}
+
+type Looks = ReturnType<typeof describeLooks>
 
 function createHiddenOpacity() {
   return new Animated.Value(0)
@@ -650,7 +671,7 @@ function readVariant(call: ToastCall): ToastVariant {
   return variant
 }
 
-function pickToastTitleLook(variant: ToastVariant) {
+function pickToastTitleLook(variant: ToastVariant, looks: Looks) {
   switch (variant) {
     case 'default':
       return looks.defaultTitle
@@ -672,7 +693,7 @@ function pickToastTitleLook(variant: ToastVariant) {
   }
 }
 
-function pickToastIcon(variant: ToastVariant): ReactNode {
+function pickToastIcon(variant: ToastVariant, theme: Theme): ReactNode {
   switch (variant) {
     case 'default':
       return <InfoMark color={theme.foreground} />
@@ -681,7 +702,7 @@ function pickToastIcon(variant: ToastVariant): ReactNode {
       return <InfoMark color={theme.mutedForeground} />
 
     case 'brand':
-      return <InfoMark color={theme.primary} />
+      return <InfoMark color={theme.primaryInk} />
 
     case 'destructive':
       return <WarningMark color={theme.destructive} />
@@ -742,3 +763,5 @@ let nextToastNumber = 0
 
 const sharedToastShelf = createContext<ToastShelf | null>(null)
 const sharedToast = createContext<ToastShare | null>(null)
+
+prepareLooks(describeLooks)

@@ -1,16 +1,18 @@
 import { describe, expect, test } from 'vitest'
 
-import { pickRowLooks } from './table'
+import { describeLooks, pickRowLooks } from './table'
 import { theme } from './theme'
 
 function fillsASelectedFooterRow() {
-  const rowLooks = pickRowLooks({
+  const selectedFooterRow = {
     look: 'plain',
     isFooter: true,
     isSelected: true,
     place: undefined,
     isLast: false,
-  })
+  } as const
+
+  const rowLooks = pickRowLooks(selectedFooterRow, describeLooks(theme))
 
   expect(rowLooks).toContainEqual({ backgroundColor: theme.secondary })
 }

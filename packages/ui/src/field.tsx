@@ -9,7 +9,8 @@ import {
 } from 'react-native'
 
 import { Entrance, type EntrancePreset } from './entrance'
-import { theme } from './theme'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks } from './theme-provider'
 
 type FieldOrientation = 'vertical' | 'horizontal' | 'responsive'
 type FieldLegendVariant = 'legend' | 'label'
@@ -22,10 +23,10 @@ interface FieldErrorNote {
   message?: string
 }
 
-type FieldDirection = (typeof looks)['stack'] | (typeof looks)['row']
-type FieldLegendLook = (typeof looks)['legend'] | (typeof looks)['label']
-type MarkedColor = (typeof looks)['marked'] | null
-type DisabledLook = (typeof looks)['disabled'] | null
+type FieldDirection = Looks['stack'] | Looks['row']
+type FieldLegendLook = Looks['legend'] | Looks['label']
+type MarkedColor = Looks['marked'] | null
+type DisabledLook = Looks['disabled'] | null
 
 interface FieldSetProps {
   children: ReactNode
@@ -88,6 +89,8 @@ interface FieldErrorProps {
 }
 
 export function FieldSet({ children, style }: FieldSetProps) {
+  const looks = useLooks(describeLooks)
+
   return <View style={[looks.set, style]}>{children}</View>
 }
 
@@ -96,12 +99,15 @@ export function FieldLegend({
   style,
   variant = 'legend',
 }: FieldLegendProps) {
-  const chosenLook = pickFieldLegendLook(variant)
+  const looks = useLooks(describeLooks)
+  const chosenLook = pickFieldLegendLook(variant, looks)
 
   return <Text style={[chosenLook, style]}>{children}</Text>
 }
 
 export function FieldGroup({ children, style }: FieldGroupProps) {
+  const looks = useLooks(describeLooks)
+
   return <View style={[looks.group, style]}>{children}</View>
 }
 
@@ -113,8 +119,9 @@ export function Field({
   style,
   entrance = 'rise',
 }: FieldProps) {
-  const chosenDirection = pickFieldDirection(orientation)
-  const disabledLook = pickFieldDisabledLook(disabled)
+  const looks = useLooks(describeLooks)
+  const chosenDirection = pickFieldDirection(orientation, looks)
+  const disabledLook = pickFieldDisabledLook(disabled, looks)
   const fieldInvalid: FieldInvalid = { isInvalid: invalid }
   const fieldStyle = [chosenDirection, disabledLook, style]
 
@@ -134,28 +141,34 @@ export function Field({
 }
 
 export function FieldContent({ children, style }: FieldContentProps) {
+  const looks = useLooks(describeLooks)
+
   return <View style={[looks.details, style]}>{children}</View>
 }
 
 export function FieldLabel({ children, style }: FieldLabelProps) {
+  const looks = useLooks(describeLooks)
   const markedColor = useMarkedColor()
 
   return <Text style={[looks.label, markedColor, style]}>{children}</Text>
 }
 
 export function FieldTitle({ children, style }: FieldTitleProps) {
+  const looks = useLooks(describeLooks)
   const markedColor = useMarkedColor()
 
   return <Text style={[looks.label, markedColor, style]}>{children}</Text>
 }
 
 export function FieldDescription({ children, style }: FieldDescriptionProps) {
+  const looks = useLooks(describeLooks)
   const markedColor = useMarkedColor()
 
   return <Text style={[looks.description, markedColor, style]}>{children}</Text>
 }
 
 function FieldSeparatorLabel({ children }: FieldSeparatorLabelProps) {
+  const looks = useLooks(describeLooks)
   const isPlainWords = typeof children == 'string'
 
   if (isPlainWords) {
@@ -166,6 +179,7 @@ function FieldSeparatorLabel({ children }: FieldSeparatorLabelProps) {
 }
 
 export function FieldSeparator({ children, style }: FieldSeparatorProps) {
+  const looks = useLooks(describeLooks)
   // The row keeps flex on the width, so the hairline does not grow taller.
   const hasChildren = children != null
 
@@ -187,6 +201,7 @@ export function FieldSeparator({ children, style }: FieldSeparatorProps) {
 }
 
 export function FieldError({ children, errors, style }: FieldErrorProps) {
+  const looks = useLooks(describeLooks)
   const markedColor = useMarkedColor()
   const messages = listFieldErrorMessages(errors)
   const singleMessage = readSingleMessage(messages)
@@ -234,83 +249,92 @@ export function FieldError({ children, errors, style }: FieldErrorProps) {
 const FIELD_FONT_WEIGHT = '500' as const
 const fieldRuleThickness = 1
 
-const looks = StyleSheet.create({
-  fill: {
-    width: '100%',
-  },
-  set: {
-    flexDirection: 'column',
-    gap: theme.dialogGap,
-    width: '100%',
-  },
-  stack: {
-    flexDirection: 'column',
-    gap: theme.actionGap,
-    width: '100%',
-  },
-  group: {
-    flexDirection: 'column',
-    alignItems: 'stretch',
-    gap: theme.dialogGap,
-    width: '100%',
-  },
-  row: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: theme.dialogGap,
-    width: '100%',
-  },
-  disabled: {
-    opacity: theme.disabledOpacity,
-  },
-  legend: {
-    color: theme.foreground,
-    fontSize: theme.bodySize,
-    fontWeight: FIELD_FONT_WEIGHT,
-  },
-  label: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-    fontWeight: FIELD_FONT_WEIGHT,
-  },
-  details: {
-    flexDirection: 'column',
-    flex: 1,
-    gap: theme.captionGap,
-  },
-  description: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-  },
-  marked: {
-    color: theme.destructive,
-  },
-  separator: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: theme.actionGap,
-    width: '100%',
-  },
-  rule: {
-    height: fieldRuleThickness,
-    flex: 1,
-    backgroundColor: theme.border,
-  },
-  separatorWords: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-  },
-  error: {
-    color: theme.destructive,
-    fontSize: theme.labelSize,
-  },
-  errorColumn: {
-    flexDirection: 'column',
-    gap: theme.captionGap,
-  },
-})
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    fill: {
+      width: '100%',
+    },
+    set: {
+      flexDirection: 'column',
+      gap: theme.dialogGap,
+      width: '100%',
+    },
+    stack: {
+      flexDirection: 'column',
+      gap: theme.actionGap,
+      width: '100%',
+    },
+    group: {
+      flexDirection: 'column',
+      alignItems: 'stretch',
+      gap: theme.dialogGap,
+      width: '100%',
+    },
+    row: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: theme.dialogGap,
+      width: '100%',
+    },
+    disabled: {
+      opacity: theme.disabledOpacity,
+    },
+    legend: {
+      color: theme.foreground,
+      fontSize: theme.bodySize,
+      fontWeight: FIELD_FONT_WEIGHT,
+    },
+    label: {
+      color: theme.foreground,
+      fontSize: theme.labelSize,
+      fontWeight: FIELD_FONT_WEIGHT,
+    },
+    details: {
+      flexDirection: 'column',
+      flex: 1,
+      gap: theme.captionGap,
+    },
+    description: {
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+    },
+    marked: {
+      color: theme.destructive,
+    },
+    separator: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: theme.actionGap,
+      width: '100%',
+    },
+    rule: {
+      height: fieldRuleThickness,
+      flex: 1,
+      backgroundColor: theme.border,
+    },
+    separatorWords: {
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+    },
+    error: {
+      color: theme.destructive,
+      fontSize: theme.labelSize,
+    },
+    errorColumn: {
+      flexDirection: 'column',
+      gap: theme.captionGap,
+    },
+  })
 
-function pickFieldDirection(orientation: FieldOrientation): FieldDirection {
+  return looks
+}
+
+type Looks = ReturnType<typeof describeLooks>
+
+function pickFieldDirection(
+  orientation: FieldOrientation,
+  looks: Looks,
+): FieldDirection {
   switch (orientation) {
     case 'vertical':
       return looks.stack
@@ -323,7 +347,10 @@ function pickFieldDirection(orientation: FieldOrientation): FieldDirection {
   }
 }
 
-function pickFieldLegendLook(variant: FieldLegendVariant): FieldLegendLook {
+function pickFieldLegendLook(
+  variant: FieldLegendVariant,
+  looks: Looks,
+): FieldLegendLook {
   switch (variant) {
     case 'legend':
       return looks.legend
@@ -333,7 +360,7 @@ function pickFieldLegendLook(variant: FieldLegendVariant): FieldLegendLook {
   }
 }
 
-function pickMarkedColor(isInvalid: boolean): MarkedColor {
+function pickMarkedColor(isInvalid: boolean, looks: Looks): MarkedColor {
   const isMarked = isInvalid
 
   if (isMarked) {
@@ -343,7 +370,10 @@ function pickMarkedColor(isInvalid: boolean): MarkedColor {
   return null
 }
 
-function pickFieldDisabledLook(isDisabled: boolean): DisabledLook {
+function pickFieldDisabledLook(
+  isDisabled: boolean,
+  looks: Looks,
+): DisabledLook {
   const isBlocked = isDisabled
 
   if (isBlocked) {
@@ -354,9 +384,10 @@ function pickFieldDisabledLook(isDisabled: boolean): DisabledLook {
 }
 
 function useMarkedColor(): MarkedColor {
+  const looks = useLooks(describeLooks)
   const fieldInvalid = useContext(sharedFieldInvalid)
 
-  return pickMarkedColor(fieldInvalid.isInvalid)
+  return pickMarkedColor(fieldInvalid.isInvalid, looks)
 }
 
 function listFieldErrorMessages(
@@ -416,3 +447,5 @@ function readSingleMessage(messages: readonly string[]): string | null {
 
 // A View does not pass color down to its text.
 const sharedFieldInvalid = createContext<FieldInvalid>({ isInvalid: false })
+
+prepareLooks(describeLooks)

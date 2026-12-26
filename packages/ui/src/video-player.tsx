@@ -13,7 +13,8 @@ import Svg, { Path } from 'react-native-svg'
 import { AspectRatio } from './aspect-ratio'
 import { Entrance, type EntrancePreset } from './entrance'
 import { PlayButton, type PlayMarkKind } from './play-button'
-import { theme } from './theme'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import {
   type SeekDirection,
   type VideoClock,
@@ -38,6 +39,8 @@ interface VideoPlayerProps {
 }
 
 function SpeakerMark({ isMuted }: { isMuted: boolean }) {
+  const theme = useTheme()
+
   return (
     <Svg height={barIconSide} viewBox="0 0 16 16" width={barIconSide}>
       <Path
@@ -50,6 +53,8 @@ function SpeakerMark({ isMuted }: { isMuted: boolean }) {
 }
 
 function MuteSlash({ isMuted }: { isMuted: boolean }) {
+  const theme = useTheme()
+
   if (isMuted == false) {
     return null
   }
@@ -65,6 +70,7 @@ function MuteSlash({ isMuted }: { isMuted: boolean }) {
 }
 
 function VolumeMark({ volume }: { volume: number }) {
+  const theme = useTheme()
   const litBars = readLitVolumeBars(volume)
   const shortOpacity = pickVolumeBarOpacity(litBars >= 1)
   const middleOpacity = pickVolumeBarOpacity(litBars >= 2)
@@ -120,6 +126,8 @@ function readMuteLabel(isMuted: boolean): string {
 }
 
 function FullscreenMark() {
+  const theme = useTheme()
+
   return (
     <Svg height={barIconSide} viewBox="0 0 16 16" width={barIconSide}>
       <Path
@@ -133,6 +141,7 @@ function FullscreenMark() {
 }
 
 function PosterImage({ thumbnailUrl }: { thumbnailUrl: string | null }) {
+  const looks = useLooks(describeLooks)
   const isMissing = thumbnailUrl == null
 
   if (isMissing) {
@@ -149,6 +158,8 @@ function PosterImage({ thumbnailUrl }: { thumbnailUrl: string | null }) {
 }
 
 function PosterVeil({ isVisible }: { isVisible: boolean }) {
+  const looks = useLooks(describeLooks)
+
   if (isVisible == false) {
     return null
   }
@@ -169,11 +180,13 @@ function Poster({
   size: VideoPlayerSize
   thumbnailUrl: string | null
 }) {
+  const looks = useLooks(describeLooks)
+
   if (isVisible == false) {
     return null
   }
 
-  const posterLook = pickPosterLook(size)
+  const posterLook = pickPosterLook(size, looks)
 
   return (
     <Pressable accessibilityRole="button" style={posterLook} onPress={onPlay}>
@@ -191,6 +204,8 @@ function ClockWords({
   isVisible: boolean
   seconds: number
 }) {
+  const looks = useLooks(describeLooks)
+
   if (isVisible == false) {
     return null
   }
@@ -213,6 +228,8 @@ function ProgressTrack({
   onSeek: (seconds: number) => void
   onTrackWidth: (width: number) => void
 }) {
+  const looks = useLooks(describeLooks)
+
   if (isVisible == false) {
     return null
   }
@@ -265,6 +282,8 @@ function VolumeButton({
   onPress: () => void
   volume: number
 }) {
+  const looks = useLooks(describeLooks)
+
   if (isVisible == false) {
     return null
   }
@@ -290,6 +309,8 @@ function SpeedButton({
   onPress: () => void
   rate: PlaybackRate
 }) {
+  const looks = useLooks(describeLooks)
+
   if (isVisible == false) {
     return null
   }
@@ -338,6 +359,7 @@ function ControlBar({
   size: VideoPlayerSize
   trackWidth: number
 }) {
+  const looks = useLooks(describeLooks)
   const showsTime = readShowsTime(size)
   const showsVolume = readShowsVolume(size)
   const mark = readPlayMark(isPlaying)
@@ -424,6 +446,7 @@ export function VideoPlayer({
   videoUrl,
   entrance = 'rise',
 }: VideoPlayerProps) {
+  const looks = useLooks(describeLooks)
   const [isPlaying, setIsPlaying] = useState(false)
   const [hasStarted, setHasStarted] = useState(false)
   const [hasEnded, setHasEnded] = useState(false)
@@ -573,107 +596,113 @@ const posterVeilOpacity = 0.7
 
 // The scrim and destructiveForeground stay dark and white in both themes,
 // which is what controls over a video need.
-const looks = StyleSheet.create({
-  stage: {
-    flex: 1,
-    backgroundColor: theme.scrim,
-  },
-  poster: {
-    position: 'absolute',
-    top: 0,
-    right: 0,
-    bottom: 0,
-    left: 0,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  posterImage: {
-    position: 'absolute',
-    top: 0,
-    right: 0,
-    bottom: 0,
-    left: 0,
-  },
-  veil: {
-    position: 'absolute',
-    top: 0,
-    right: 0,
-    bottom: 0,
-    left: 0,
-    backgroundColor: theme.scrim,
-    opacity: posterVeilOpacity,
-  },
-  bar: {
-    position: 'absolute',
-    right: 0,
-    bottom: 0,
-    left: 0,
-    flexDirection: 'row',
-    alignItems: 'center',
-    // Small gaps give the seek line more of a narrow player.
-    gap: theme.switchInset,
-    padding: theme.actionGap,
-  },
-  tallBar: {
-    flexDirection: 'column',
-    alignItems: 'stretch',
-  },
-  barRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: theme.switchInset,
-  },
-  barSpace: {
-    flex: 1,
-  },
-  // Keeps the middle play button clear of the two-row bar.
-  posterAboveTallBar: {
-    paddingBottom:
-      theme.controlHeightSmall * 2 + theme.actionGap * 2 + theme.switchInset,
-  },
-  barVeil: {
-    position: 'absolute',
-    top: 0,
-    right: 0,
-    bottom: 0,
-    left: 0,
-    backgroundColor: theme.scrim,
-  },
-  barButton: {
-    width: theme.controlHeightSmall,
-    height: theme.controlHeightSmall,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  // The hit area is as tall as the buttons, so the thin line is easy to press.
-  trackHit: {
-    flex: 1,
-    height: theme.controlHeightSmall,
-    justifyContent: 'center',
-  },
-  track: {
-    height: 4,
-    borderRadius: 2,
-    backgroundColor: theme.mutedForeground,
-  },
-  fill: {
-    height: 4,
-    borderRadius: 2,
-    backgroundColor: theme.destructiveForeground,
-  },
-  time: {
-    marginHorizontal: theme.switchInset,
-    color: theme.destructiveForeground,
-    fontSize: theme.labelSize,
-  },
-  speed: {
-    color: theme.destructiveForeground,
-    fontSize: theme.labelSize,
-    fontWeight: '600',
-  },
-})
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    stage: {
+      flex: 1,
+      backgroundColor: theme.scrim,
+    },
+    poster: {
+      position: 'absolute',
+      top: 0,
+      right: 0,
+      bottom: 0,
+      left: 0,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    posterImage: {
+      position: 'absolute',
+      top: 0,
+      right: 0,
+      bottom: 0,
+      left: 0,
+    },
+    veil: {
+      position: 'absolute',
+      top: 0,
+      right: 0,
+      bottom: 0,
+      left: 0,
+      backgroundColor: theme.scrim,
+      opacity: posterVeilOpacity,
+    },
+    bar: {
+      position: 'absolute',
+      right: 0,
+      bottom: 0,
+      left: 0,
+      flexDirection: 'row',
+      alignItems: 'center',
+      // Small gaps give the seek line more of a narrow player.
+      gap: theme.switchInset,
+      padding: theme.actionGap,
+    },
+    tallBar: {
+      flexDirection: 'column',
+      alignItems: 'stretch',
+    },
+    barRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: theme.switchInset,
+    },
+    barSpace: {
+      flex: 1,
+    },
+    // Keeps the middle play button clear of the two-row bar.
+    posterAboveTallBar: {
+      paddingBottom:
+        theme.controlHeightSmall * 2 + theme.actionGap * 2 + theme.switchInset,
+    },
+    barVeil: {
+      position: 'absolute',
+      top: 0,
+      right: 0,
+      bottom: 0,
+      left: 0,
+      backgroundColor: theme.scrim,
+    },
+    barButton: {
+      width: theme.controlHeightSmall,
+      height: theme.controlHeightSmall,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    // The hit area is as tall as the buttons, so the thin line is easy to press.
+    trackHit: {
+      flex: 1,
+      height: theme.controlHeightSmall,
+      justifyContent: 'center',
+    },
+    track: {
+      height: 4,
+      borderRadius: 2,
+      backgroundColor: theme.mutedForeground,
+    },
+    fill: {
+      height: 4,
+      borderRadius: 2,
+      backgroundColor: theme.destructiveForeground,
+    },
+    time: {
+      marginHorizontal: theme.switchInset,
+      color: theme.destructiveForeground,
+      fontSize: theme.labelSize,
+    },
+    speed: {
+      color: theme.destructiveForeground,
+      fontSize: theme.labelSize,
+      fontWeight: '600',
+    },
+  })
 
-function pickPosterLook(size: VideoPlayerSize) {
+  return looks
+}
+
+type Looks = ReturnType<typeof describeLooks>
+
+function pickPosterLook(size: VideoPlayerSize, looks: Looks) {
   if (size == 'lg') {
     return [looks.poster, looks.posterAboveTallBar]
   }
@@ -911,3 +940,5 @@ function readSteppedSeconds(step: {
 }
 
 const barIconSide = 16
+
+prepareLooks(describeLooks)

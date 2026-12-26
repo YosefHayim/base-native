@@ -20,7 +20,8 @@ import {
 } from 'react-native'
 
 import { Entrance, type EntrancePreset } from './entrance'
-import { theme } from './theme'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks } from './theme-provider'
 import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
 
 type TabsOrientation = 'horizontal' | 'vertical'
@@ -113,13 +114,14 @@ function TriggerLabel({
   isSelected,
   variant,
 }: TriggerLabelProps): ReactNode {
+  const looks = useLooks(describeLooks)
   const isStringLabel = typeof children == 'string'
 
   if (isStringLabel == false) {
     return children
   }
 
-  const labelLook = pickTriggerLabel(isSelected, variant)
+  const labelLook = pickTriggerLabel(isSelected, variant, looks)
 
   return (
     <Text numberOfLines={1} style={labelLook}>
@@ -137,6 +139,7 @@ export function Tabs({
   orientation = 'horizontal',
   entrance = 'rise',
 }: TabsProps) {
+  const looks = useLooks(describeLooks)
   const startingTab = readStartingTab(defaultValue)
   const [keptTab, setKeptTab] = useState(startingTab)
 
@@ -157,7 +160,7 @@ export function Tabs({
   }
 
   const selectedTab = readSelectedTab(passedTab, keptTab)
-  const direction = pickTabsDirection(orientation)
+  const direction = pickTabsDirection(orientation, looks)
   const extraLook = style ?? null
   const tabsLook = [direction, extraLook]
 
@@ -181,6 +184,7 @@ function SlidingIndicator({
   orientation,
   variant,
 }: SlidingIndicatorProps) {
+  const looks = useLooks(describeLooks)
   const isMotionReduced = useReducedMotion()
   const [shift] = useState(function createStoredShift() {
     return createIndicatorAmount(readIndicatorShift(frame, orientation))
@@ -212,7 +216,7 @@ function SlidingIndicator({
     [frame, isMotionReduced, orientation, shift, span],
   )
 
-  const chrome = pickIndicatorChrome(variant)
+  const chrome = pickIndicatorChrome(variant, looks)
   const crossPlace = readCrossPlace(frame, orientation, variant)
   const slidingLook = readSlidingLook(orientation, shift, span)
 
@@ -251,10 +255,11 @@ export function TabsList({
   style,
   variant = 'default',
 }: TabsListProps) {
+  const looks = useLooks(describeLooks)
   const shared = useTabsShared()
   const [frames, setFrames] = useState<TriggerFrames>({})
-  const direction = pickListDirection(shared.orientation)
-  const chrome = pickListChrome(variant)
+  const direction = pickListDirection(shared.orientation, looks)
+  const chrome = pickListChrome(variant, looks)
   const extraLook = style ?? null
   const listLook = [looks.list, direction, chrome, extraLook]
 
@@ -293,12 +298,13 @@ export function TabsTrigger({
   style,
   disabled,
 }: TabsTriggerProps) {
+  const looks = useLooks(describeLooks)
   const shared = useTabsShared()
   const listFields = useTabsListFields()
   const isDisabled = disabled == true
 
   const isSelected = readIsTriggerSelected(shared.selectedTab, triggerTab)
-  const axis = pickTriggerAxis(shared.orientation)
+  const axis = pickTriggerAxis(shared.orientation, looks)
   const extraLook = style ?? null
 
   function handleTriggerPress() {
@@ -365,6 +371,7 @@ export function TabsContent({
   children,
   style,
 }: TabsContentProps) {
+  const looks = useLooks(describeLooks)
   const shared = useTabsShared()
   const [opacity] = useState(createHiddenOpacity)
   const isPanelSelected = readIsTriggerSelected(shared.selectedTab, panelTab)
@@ -396,116 +403,122 @@ const listInset = 3
 const lineListGap = 4
 const outlineWidth = 1
 
-const looks = StyleSheet.create({
-  tabsColumn: {
-    flexDirection: 'column',
-    gap: theme.actionGap,
-  },
-  tabsRow: {
-    flexDirection: 'row',
-    gap: theme.actionGap,
-  },
-  list: {
-    alignItems: 'center',
-    alignSelf: 'flex-start',
-    position: 'relative',
-    padding: listInset,
-  },
-  listRow: {
-    flexDirection: 'row',
-  },
-  listColumn: {
-    alignItems: 'stretch',
-    flexDirection: 'column',
-  },
-  listDefault: {
-    backgroundColor: theme.secondary,
-    borderRadius: theme.radiusLarge,
-  },
-  listLine: {
-    backgroundColor: theme.transparent,
-    gap: lineListGap,
-  },
-  listOpen: {
-    backgroundColor: theme.transparent,
-    gap: theme.actionGap,
-    padding: 0,
-  },
-  trigger: {
-    alignItems: 'center',
-    borderRadius: theme.radiusMedium,
-    paddingHorizontal: theme.buttonPaddingExtraSmall,
-    paddingVertical: theme.captionGap,
-    position: 'relative',
-  },
-  triggerHorizontal: {
-    flexGrow: 1,
-    justifyContent: 'center',
-  },
-  triggerVertical: {
-    alignItems: 'flex-start',
-    justifyContent: 'center',
-  },
-  triggerClear: {
-    backgroundColor: theme.transparent,
-  },
-  indicator: {
-    position: 'absolute',
-    backgroundColor: theme.background,
-    borderRadius: theme.radiusMedium,
-  },
-  lineIndicator: {
-    position: 'absolute',
-    backgroundColor: theme.foreground,
-  },
-  brandIndicator: {
-    position: 'absolute',
-    backgroundColor: theme.primary,
-    borderRadius: theme.radiusMedium,
-  },
-  grayIndicator: {
-    position: 'absolute',
-    backgroundColor: theme.secondary,
-    borderRadius: theme.radiusMedium,
-  },
-  borderIndicator: {
-    position: 'absolute',
-    backgroundColor: theme.transparent,
-    borderColor: theme.border,
-    borderRadius: theme.radiusMedium,
-    borderWidth: outlineWidth,
-  },
-  minimalIndicator: {
-    position: 'absolute',
-    backgroundColor: theme.transparent,
-  },
-  underlineIndicator: {
-    position: 'absolute',
-    backgroundColor: theme.primary,
-  },
-  disabled: {
-    opacity: theme.disabledOpacity,
-  },
-  pressed: {
-    opacity: 0.6,
-  },
-  label: {
-    fontSize: theme.labelSize,
-    fontWeight: '500',
-  },
-  labelSelected: {
-    color: theme.foreground,
-  },
-  labelOnBrand: {
-    color: theme.primaryForeground,
-  },
-  labelIdle: {
-    color: theme.mutedForeground,
-  },
-  panel: {
-    flexGrow: 1,
-  },
-})
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    tabsColumn: {
+      flexDirection: 'column',
+      gap: theme.actionGap,
+    },
+    tabsRow: {
+      flexDirection: 'row',
+      gap: theme.actionGap,
+    },
+    list: {
+      alignItems: 'center',
+      alignSelf: 'flex-start',
+      position: 'relative',
+      padding: listInset,
+    },
+    listRow: {
+      flexDirection: 'row',
+    },
+    listColumn: {
+      alignItems: 'stretch',
+      flexDirection: 'column',
+    },
+    listDefault: {
+      backgroundColor: theme.secondary,
+      borderRadius: theme.radiusLarge,
+    },
+    listLine: {
+      backgroundColor: theme.transparent,
+      gap: lineListGap,
+    },
+    listOpen: {
+      backgroundColor: theme.transparent,
+      gap: theme.actionGap,
+      padding: 0,
+    },
+    trigger: {
+      alignItems: 'center',
+      borderRadius: theme.radiusMedium,
+      paddingHorizontal: theme.buttonPaddingExtraSmall,
+      paddingVertical: theme.captionGap,
+      position: 'relative',
+    },
+    triggerHorizontal: {
+      flexGrow: 1,
+      justifyContent: 'center',
+    },
+    triggerVertical: {
+      alignItems: 'flex-start',
+      justifyContent: 'center',
+    },
+    triggerClear: {
+      backgroundColor: theme.transparent,
+    },
+    indicator: {
+      position: 'absolute',
+      backgroundColor: theme.background,
+      borderRadius: theme.radiusMedium,
+    },
+    lineIndicator: {
+      position: 'absolute',
+      backgroundColor: theme.primary,
+    },
+    brandIndicator: {
+      position: 'absolute',
+      backgroundColor: theme.primary,
+      borderRadius: theme.radiusMedium,
+    },
+    grayIndicator: {
+      position: 'absolute',
+      backgroundColor: theme.secondary,
+      borderRadius: theme.radiusMedium,
+    },
+    borderIndicator: {
+      position: 'absolute',
+      backgroundColor: theme.transparent,
+      borderColor: theme.border,
+      borderRadius: theme.radiusMedium,
+      borderWidth: outlineWidth,
+    },
+    minimalIndicator: {
+      position: 'absolute',
+      backgroundColor: theme.transparent,
+    },
+    underlineIndicator: {
+      position: 'absolute',
+      backgroundColor: theme.primary,
+    },
+    disabled: {
+      opacity: theme.disabledOpacity,
+    },
+    pressed: {
+      opacity: 0.6,
+    },
+    label: {
+      fontSize: theme.labelSize,
+      fontWeight: '500',
+    },
+    labelSelected: {
+      color: theme.foreground,
+    },
+    labelOnBrand: {
+      color: theme.primaryForeground,
+    },
+    labelIdle: {
+      color: theme.mutedForeground,
+    },
+    panel: {
+      flexGrow: 1,
+    },
+  })
+
+  return looks
+}
+
+type Looks = ReturnType<typeof describeLooks>
 
 export function isTriggerSelected(
   selectedTab: string,
@@ -552,7 +565,10 @@ function readIsTriggerSelected(
   return isTriggerSelected(selectedTab, triggerTab)
 }
 
-function pickTabsDirection(orientation: TabsOrientation): ViewStyle {
+function pickTabsDirection(
+  orientation: TabsOrientation,
+  looks: Looks,
+): ViewStyle {
   switch (orientation) {
     case 'horizontal':
       return looks.tabsColumn
@@ -562,7 +578,10 @@ function pickTabsDirection(orientation: TabsOrientation): ViewStyle {
   }
 }
 
-function pickListDirection(orientation: TabsOrientation): ViewStyle {
+function pickListDirection(
+  orientation: TabsOrientation,
+  looks: Looks,
+): ViewStyle {
   switch (orientation) {
     case 'horizontal':
       return looks.listRow
@@ -572,7 +591,7 @@ function pickListDirection(orientation: TabsOrientation): ViewStyle {
   }
 }
 
-function pickListChrome(variant: TabsListVariant): ViewStyle {
+function pickListChrome(variant: TabsListVariant, looks: Looks): ViewStyle {
   switch (variant) {
     case 'default':
       return looks.listDefault
@@ -597,7 +616,10 @@ function pickListChrome(variant: TabsListVariant): ViewStyle {
   }
 }
 
-function pickTriggerAxis(orientation: TabsOrientation): ViewStyle {
+function pickTriggerAxis(
+  orientation: TabsOrientation,
+  looks: Looks,
+): ViewStyle {
   switch (orientation) {
     case 'horizontal':
       return looks.triggerHorizontal
@@ -607,7 +629,7 @@ function pickTriggerAxis(orientation: TabsOrientation): ViewStyle {
   }
 }
 
-function pickSelectedLabelLook(variant: TabsListVariant) {
+function pickSelectedLabelLook(variant: TabsListVariant, looks: Looks) {
   switch (variant) {
     case 'default':
       return looks.labelSelected
@@ -632,11 +654,15 @@ function pickSelectedLabelLook(variant: TabsListVariant) {
   }
 }
 
-function pickTriggerLabel(isSelected: boolean, variant: TabsListVariant) {
+function pickTriggerLabel(
+  isSelected: boolean,
+  variant: TabsListVariant,
+  looks: Looks,
+) {
   const isChosen = isSelected
 
   if (isChosen) {
-    const selectedLook = pickSelectedLabelLook(variant)
+    const selectedLook = pickSelectedLabelLook(variant, looks)
 
     return [looks.label, selectedLook]
   }
@@ -832,7 +858,10 @@ function readCrossPlace(
   }
 }
 
-function pickIndicatorChrome(variant: TabsListVariant): ViewStyle {
+function pickIndicatorChrome(
+  variant: TabsListVariant,
+  looks: Looks,
+): ViewStyle {
   switch (variant) {
     case 'default':
       return looks.indicator
@@ -969,3 +998,5 @@ const SLIDE_MILLISECONDS = 200
 
 const TabsSelection = createContext<TabsShared | null>(null)
 const TabsListSelection = createContext<TabsListFields | null>(null)
+
+prepareLooks(describeLooks)

@@ -10,7 +10,8 @@ import Svg, {
 
 import { Button } from './button'
 import { Entrance, type EntrancePreset } from './entrance'
-import { theme } from './theme'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
 type GradientKind = 'linear' | 'radial'
 
@@ -104,6 +105,7 @@ function createGradientPaint(paint: GradientPaintProps): ReactElement {
 }
 
 function GradientPreview({ kind, paintId, stops }: GradientPreviewProps) {
+  const looks = useLooks(describeLooks)
   const paint = createGradientPaint({ kind, paintId, stops })
   const paintRef = `url(#${paintId})`
 
@@ -118,6 +120,7 @@ function GradientPreview({ kind, paintId, stops }: GradientPreviewProps) {
 }
 
 function StopSwatch({ color }: StopSwatchProps) {
+  const theme = useTheme()
   const cornerRadius = 4
   const swatchStrokeWidth = 1
 
@@ -136,6 +139,7 @@ function StopSwatch({ color }: StopSwatchProps) {
 }
 
 function StopLine({ stop }: StopLineProps) {
+  const looks = useLooks(describeLooks)
   const offsetLabel = readOffsetLabel(stop.offset)
 
   return (
@@ -156,6 +160,8 @@ export function GradientPicker({
   startingKind,
   entrance = 'rise',
 }: GradientPickerProps) {
+  const looks = useLooks(describeLooks)
+
   function createStops() {
     return createOpeningStops(copy.colors)
   }
@@ -235,66 +241,70 @@ const previewWidth = 280
 const previewHeight = 140
 const previewBorderWidth = 1
 
-const looks = StyleSheet.create({
-  frame: {
-    width: '100%',
-    maxWidth: previewWidth,
-  },
-  panel: {
-    width: '100%',
-    gap: theme.dialogGap,
-  },
-  previewFrame: {
-    width: '100%',
-    height: previewHeight,
-    borderRadius: theme.radiusLarge,
-    overflow: 'hidden',
-    borderWidth: previewBorderWidth,
-    borderColor: theme.border,
-  },
-  toolbar: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-  },
-  headingLine: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-  },
-  count: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-  },
-  heading: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-    fontWeight: '500',
-  },
-  stopList: {
-    gap: theme.actionGap,
-  },
-  stopLine: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: theme.actionGap,
-  },
-  color: {
-    flex: 1,
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-    fontVariant: ['tabular-nums'],
-  },
-  offset: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-    fontVariant: ['tabular-nums'],
-  },
-  actions: {
-    flexDirection: 'row',
-    gap: theme.actionGap,
-  },
-})
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    frame: {
+      width: '100%',
+      maxWidth: previewWidth,
+    },
+    panel: {
+      width: '100%',
+      gap: theme.dialogGap,
+    },
+    previewFrame: {
+      width: '100%',
+      height: previewHeight,
+      borderRadius: theme.radiusLarge,
+      overflow: 'hidden',
+      borderWidth: previewBorderWidth,
+      borderColor: theme.border,
+    },
+    toolbar: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+    },
+    headingLine: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+    },
+    count: {
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+    },
+    heading: {
+      color: theme.foreground,
+      fontSize: theme.labelSize,
+      fontWeight: '500',
+    },
+    stopList: {
+      gap: theme.actionGap,
+    },
+    stopLine: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: theme.actionGap,
+    },
+    color: {
+      flex: 1,
+      color: theme.foreground,
+      fontSize: theme.labelSize,
+      fontVariant: ['tabular-nums'],
+    },
+    offset: {
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+      fontVariant: ['tabular-nums'],
+    },
+    actions: {
+      flexDirection: 'row',
+      gap: theme.actionGap,
+    },
+  })
+
+  return looks
+}
 
 function createStopId(): string {
   nextStopNumber += 1
@@ -442,3 +452,5 @@ export function canDropStop(stopCount: number): boolean {
 
   return true
 }
+
+prepareLooks(describeLooks)

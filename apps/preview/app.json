@@ -4,7 +4,7 @@
     "slug": "base-native",
     "scheme": "base-native",
     "orientation": "portrait",
-    "userInterfaceStyle": "light",
+    "userInterfaceStyle": "automatic",
     "web": {
       "favicon": "./public/favicon.png",
       "output": "static"

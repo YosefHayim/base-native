@@ -1,7 +1,7 @@
 import { createElement, useEffect, useRef } from 'react'
 import { StyleSheet, View } from 'react-native'
-
-import { theme } from './theme'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import type {
   SeekDirection,
   VideoClock,
@@ -66,6 +66,8 @@ export function VideoSurface({
   videoUrl,
   volume,
 }: VideoSurfaceProps) {
+  const looks = useLooks(describeLooks)
+  const theme = useTheme()
   const callsRef = useRef<SurfaceCalls | null>(null)
   const clipRef = useRef<PlayableClip | null>(null)
 
@@ -342,15 +344,21 @@ export function VideoSurface({
   )
 }
 
-const looks = StyleSheet.create({
-  plate: {
-    flex: 1,
-    backgroundColor: theme.foreground,
-  },
-})
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    plate: {
+      flex: 1,
+      backgroundColor: theme.foreground,
+    },
+  })
+
+  return looks
+}
 
 function readClip(holder: {
   current: PlayableClip | null
 }): PlayableClip | null {
   return holder.current
 }
+
+prepareLooks(describeLooks)

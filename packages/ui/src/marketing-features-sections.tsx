@@ -11,7 +11,8 @@ import { Path, Svg } from 'react-native-svg'
 
 import { Button } from './button'
 import { Entrance, type EntrancePreset } from './entrance'
-import { theme } from './theme'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
 export type FeatureDesign =
   | 'alternating01'
@@ -188,7 +189,9 @@ interface ActionsProps {
 }
 
 function FeatureGlyph({ index, tone }: GlyphProps) {
-  const plateLook = pickGlyphPlate(tone)
+  const looks = useLooks(describeLooks)
+  const theme = useTheme()
+  const plateLook = pickGlyphPlate(tone, looks)
 
   return (
     <View style={plateLook}>
@@ -205,10 +208,11 @@ function FeatureGlyph({ index, tone }: GlyphProps) {
 }
 
 function FeatureIntro({ arrangement, eyebrow, supporting, title }: IntroProps) {
-  const alignment = pickIntroLooks(arrangement.family)
-  const eyebrowLook = pickEyebrowLook(arrangement.tone)
-  const titleLook = pickSectionTitleLook(arrangement.tone)
-  const supportLook = pickSupportLook(arrangement.tone)
+  const looks = useLooks(describeLooks)
+  const alignment = pickIntroLooks(arrangement.family, looks)
+  const eyebrowLook = pickEyebrowLook(arrangement.tone, looks)
+  const titleLook = pickSectionTitleLook(arrangement.tone, looks)
+  const supportLook = pickSupportLook(arrangement.tone, looks)
 
   return (
     <View style={[looks.intro, alignment.view]}>
@@ -232,10 +236,11 @@ function FeatureItemLine({
   isReversed,
   tone,
 }: ItemLineProps) {
-  const plateLook = pickItemPlate(isCard, tone)
+  const looks = useLooks(describeLooks)
+  const plateLook = pickItemPlate(isCard, tone, looks)
   const directionLook = isReversed ? looks.itemReversed : looks.itemNormal
-  const titleLook = pickItemTitleLook(tone)
-  const bodyLook = pickItemBodyLook(tone)
+  const titleLook = pickItemTitleLook(tone, looks)
+  const bodyLook = pickItemBodyLook(tone, looks)
 
   return (
     <View style={[plateLook, directionLook]}>
@@ -250,7 +255,8 @@ function FeatureItemLine({
 }
 
 function FeatureGrid({ items, arrangement, isCard, tone }: GridProps) {
-  const columnsLook = pickColumnsLook(arrangement.columns)
+  const looks = useLooks(describeLooks)
+  const columnsLook = pickColumnsLook(arrangement.columns, looks)
   const lines = items.map(function showGridItem(item, index) {
     return (
       <View key={item.id} style={[looks.gridCell, columnsLook]}>
@@ -269,7 +275,8 @@ function FeatureGrid({ items, arrangement, isCard, tone }: GridProps) {
 }
 
 function FeatureImagePanel({ label, tone }: ImagePanelProps) {
-  const labelLook = pickImageLabelLook(tone)
+  const looks = useLooks(describeLooks)
+  const labelLook = pickImageLabelLook(tone, looks)
 
   return (
     <View style={looks.imagePanel}>
@@ -281,8 +288,9 @@ function FeatureImagePanel({ label, tone }: ImagePanelProps) {
 }
 
 function FeatureMockup({ isWide, label, rows, tone }: MockupProps) {
-  const frameLook = pickMockupFrame(tone)
-  const labelLook = pickMockupLabelLook(tone)
+  const looks = useLooks(describeLooks)
+  const frameLook = pickMockupFrame(tone, looks)
+  const labelLook = pickMockupLabelLook(tone, looks)
   const rowData = MOCKUP_ROWS.slice(0, rows)
   const rowViews = rowData.map(function showRow(row) {
     return (
@@ -318,6 +326,7 @@ function FeatureMockup({ isWide, label, rows, tone }: MockupProps) {
 }
 
 function FeatureTabs({ labels, label, rows, tone }: TabsProps) {
+  const looks = useLooks(describeLooks)
   const [selectedIndex, setSelectedIndex] = useState(0)
 
   function selectTab(index: number) {
@@ -326,8 +335,8 @@ function FeatureTabs({ labels, label, rows, tone }: TabsProps) {
 
   const tabViews = labels.map(function showTab(tabLabel, index) {
     const isSelected = index == selectedIndex
-    const tabLook = pickTabLook(tone, isSelected)
-    const labelLook = pickTabLabelLook(tone, isSelected)
+    const tabLook = pickTabLook(tone, isSelected, looks)
+    const labelLook = pickTabLabelLook(tone, isSelected, looks)
 
     return (
       <Pressable
@@ -354,11 +363,12 @@ function FeatureIntegrations({
   columns,
   tone,
 }: IntegrationsProps) {
-  const columnsLook = pickColumnsLook(columns)
-  const hubLook = pickIntegrationHubLook(tone)
-  const hubLabelLook = pickHubLabelLook(tone)
-  const nodeLook = pickIntegrationNodeLook(tone)
-  const titleLook = pickItemTitleLook(tone)
+  const looks = useLooks(describeLooks)
+  const columnsLook = pickColumnsLook(columns, looks)
+  const hubLook = pickIntegrationHubLook(tone, looks)
+  const hubLabelLook = pickHubLabelLook(tone, looks)
+  const nodeLook = pickIntegrationNodeLook(tone, looks)
+  const titleLook = pickItemTitleLook(tone, looks)
   const nodes = labels.map(function showIntegration(label, index) {
     return (
       <View
@@ -394,6 +404,8 @@ function FeatureActions({
   onPrimaryPress,
   onSecondaryPress,
 }: ActionsProps) {
+  const looks = useLooks(describeLooks)
+
   function handlePrimaryPress() {
     onPrimaryPress?.()
   }
@@ -437,9 +449,10 @@ function FeatureActions({
 }
 
 export function MarketingFeaturesSection(props: MarketingFeaturesSectionProps) {
+  const looks = useLooks(describeLooks)
   const arrangement = readFeatureArrangement(props.design)
-  const body = showSectionBody(props, arrangement)
-  const rootLook = pickRootLook(arrangement.tone)
+  const body = showSectionBody(props, arrangement, looks)
+  const rootLook = pickRootLook(arrangement.tone, looks)
 
   return (
     <Entrance
@@ -451,387 +464,394 @@ export function MarketingFeaturesSection(props: MarketingFeaturesSectionProps) {
   )
 }
 
-const looks = StyleSheet.create({
-  root: {
-    width: '100%',
-    gap: theme.dialogGap,
-    padding: theme.dialogPadding,
-    borderWidth: 1,
-    borderColor: theme.border,
-    borderRadius: theme.radiusLarge,
-    backgroundColor: theme.card,
-  },
-  brandRoot: {
-    borderColor: theme.foreground,
-    backgroundColor: theme.foreground,
-  },
-  body: {
-    width: '100%',
-    gap: theme.dialogGap,
-  },
-  intro: {
-    width: '100%',
-    gap: theme.captionGap,
-  },
-  introCentered: {
-    alignItems: 'center',
-  },
-  introStart: {
-    alignItems: 'flex-start',
-  },
-  textCentered: {
-    textAlign: 'center',
-  },
-  textStart: {
-    textAlign: 'left',
-  },
-  eyebrow: {
-    fontSize: theme.labelSize,
-    fontWeight: '600',
-    letterSpacing: 0.6,
-  },
-  eyebrowDefault: {
-    color: theme.mutedForeground,
-  },
-  eyebrowBrand: {
-    color: theme.background,
-  },
-  sectionTitle: {
-    fontSize: theme.pageTitleSize,
-    fontWeight: '600',
-    letterSpacing: -0.4,
-  },
-  sectionTitleDefault: {
-    color: theme.foreground,
-  },
-  sectionTitleBrand: {
-    color: theme.background,
-  },
-  supporting: {
-    fontSize: theme.bodySize,
-    lineHeight: 24,
-  },
-  supportingDefault: {
-    color: theme.mutedForeground,
-  },
-  supportingBrand: {
-    color: theme.primaryForeground,
-  },
-  stack: {
-    width: '100%',
-    gap: theme.actionGap,
-  },
-  grid: {
-    width: '100%',
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: theme.actionGap,
-  },
-  gridCell: {
-    flexGrow: 1,
-  },
-  gridTwo: {
-    flexBasis: '40%',
-    minWidth: 220,
-  },
-  gridThree: {
-    flexBasis: '30%',
-    minWidth: 170,
-  },
-  gridFour: {
-    flexBasis: '22%',
-    minWidth: 140,
-  },
-  itemLine: {
-    flexGrow: 1,
-    flexShrink: 1,
-    gap: theme.captionGap,
-    padding: theme.buttonPaddingSmall,
-    borderRadius: theme.radiusMedium,
-    backgroundColor: theme.secondary,
-  },
-  itemLineBrand: {
-    borderWidth: 1,
-    borderColor: theme.background,
-    backgroundColor: theme.foreground,
-  },
-  card: {
-    flexGrow: 1,
-    flexShrink: 1,
-    gap: theme.captionGap,
-    padding: theme.buttonPaddingHorizontal,
-    borderWidth: 1,
-    borderColor: theme.border,
-    borderRadius: theme.radiusMedium,
-    backgroundColor: theme.card,
-  },
-  cardBrand: {
-    borderColor: theme.background,
-    backgroundColor: theme.foreground,
-  },
-  itemNormal: {
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-  },
-  itemReversed: {
-    flexDirection: 'row-reverse',
-    alignItems: 'flex-start',
-  },
-  itemCopy: {
-    flexGrow: 1,
-    flexShrink: 1,
-    gap: 2,
-  },
-  itemTitle: {
-    fontSize: theme.bodySize,
-    fontWeight: '600',
-  },
-  itemTitleDefault: {
-    color: theme.foreground,
-  },
-  itemTitleBrand: {
-    color: theme.background,
-  },
-  itemBody: {
-    fontSize: theme.labelSize,
-    lineHeight: 20,
-  },
-  itemBodyDefault: {
-    color: theme.mutedForeground,
-  },
-  itemBodyBrand: {
-    color: theme.primaryForeground,
-  },
-  glyphPlate: {
-    width: 28,
-    height: 28,
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderRadius: theme.radiusMedium,
-    backgroundColor: theme.secondary,
-  },
-  glyphPlateBrand: {
-    backgroundColor: theme.background,
-  },
-  imageWrap: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: theme.dialogGap,
-  },
-  imageWrapReversed: {
-    flexDirection: 'row-reverse',
-  },
-  imageWrapTop: {
-    flexDirection: 'column',
-  },
-  grow: {
-    flexGrow: 1,
-    flexShrink: 1,
-  },
-  imagePanel: {
-    width: 160,
-    height: 140,
-    justifyContent: 'flex-end',
-    gap: theme.actionGap,
-    padding: theme.buttonPaddingSmall,
-    borderRadius: theme.radiusMedium,
-    backgroundColor: theme.secondary,
-    overflow: 'hidden',
-  },
-  imageBlock: {
-    width: 72,
-    height: 72,
-    borderRadius: theme.radiusMedium,
-    backgroundColor: theme.border,
-  },
-  imageAccent: {
-    width: 40,
-    height: 12,
-    borderRadius: theme.radiusMedium,
-    backgroundColor: theme.mutedForeground,
-  },
-  imageLabel: {
-    fontSize: theme.labelSize,
-  },
-  imageLabelDefault: {
-    color: theme.mutedForeground,
-  },
-  imageLabelBrand: {
-    color: theme.foreground,
-  },
-  mockup: {
-    width: 260,
-    gap: theme.actionGap,
-    padding: theme.buttonPaddingSmall,
-    borderWidth: 1,
-    borderColor: theme.border,
-    borderRadius: theme.radiusMedium,
-    backgroundColor: theme.card,
-  },
-  mockupWide: {
-    width: '100%',
-    maxWidth: 420,
-  },
-  mockupBrand: {
-    borderColor: theme.background,
-    backgroundColor: theme.foreground,
-  },
-  mockupTop: {
-    flexDirection: 'row',
-    gap: 4,
-  },
-  mockupDot: {
-    width: 6,
-    height: 6,
-    borderRadius: 3,
-    backgroundColor: theme.mutedForeground,
-  },
-  mockupBody: {
-    flexDirection: 'row',
-    gap: theme.actionGap,
-  },
-  mockupRail: {
-    width: 24,
-    gap: 6,
-  },
-  railLine: {
-    height: 6,
-    borderRadius: 3,
-    backgroundColor: theme.border,
-  },
-  mockupPane: {
-    flexGrow: 1,
-    flexShrink: 1,
-    gap: 6,
-  },
-  mockupLabel: {
-    fontSize: theme.labelSize,
-    fontWeight: '600',
-  },
-  mockupLabelDefault: {
-    color: theme.foreground,
-  },
-  mockupLabelBrand: {
-    color: theme.background,
-  },
-  mockupRow: {
-    height: 10,
-    borderRadius: 5,
-    backgroundColor: theme.border,
-  },
-  mockupRowAccent: {
-    backgroundColor: theme.mutedForeground,
-  },
-  mockupWrap: {
-    width: '100%',
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-    gap: theme.dialogGap,
-  },
-  mockupWrapReversed: {
-    flexDirection: 'row-reverse',
-  },
-  mockupWrapColumn: {
-    flexDirection: 'column',
-    alignItems: 'center',
-  },
-  mockupCentered: {
-    alignSelf: 'center',
-  },
-  tabBlock: {
-    width: '100%',
-    gap: theme.actionGap,
-  },
-  tabStrip: {
-    width: '100%',
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: theme.actionGap,
-  },
-  tab: {
-    paddingHorizontal: theme.buttonPaddingSmall,
-    paddingVertical: theme.captionGap,
-    borderRadius: theme.radiusMedium,
-    backgroundColor: theme.secondary,
-  },
-  tabSelected: {
-    backgroundColor: theme.foreground,
-  },
-  tabSelectedBrand: {
-    backgroundColor: theme.background,
-  },
-  tabLabel: {
-    fontSize: theme.labelSize,
-    color: theme.mutedForeground,
-  },
-  tabLabelSelected: {
-    color: theme.background,
-    fontWeight: '600',
-  },
-  tabLabelSelectedBrand: {
-    color: theme.foreground,
-  },
-  integrationBlock: {
-    width: '100%',
-    alignItems: 'center',
-    gap: theme.actionGap,
-  },
-  integrationHub: {
-    minWidth: 160,
-    paddingHorizontal: theme.buttonPaddingHorizontal,
-    paddingVertical: theme.buttonPaddingSmall,
-    alignItems: 'center',
-    borderRadius: theme.radiusLarge,
-    backgroundColor: theme.secondary,
-  },
-  integrationHubBrand: {
-    backgroundColor: theme.background,
-  },
-  integrationHubLabel: {
-    fontSize: theme.bodySize,
-    fontWeight: '600',
-  },
-  integrationHubLabelDefault: {
-    color: theme.foreground,
-  },
-  integrationHubLabelBrand: {
-    color: theme.foreground,
-  },
-  integrationLine: {
-    width: 1,
-    height: theme.dialogGap,
-    backgroundColor: theme.border,
-  },
-  integrationNode: {
-    flexGrow: 1,
-    flexShrink: 1,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: theme.actionGap,
-    padding: theme.buttonPaddingSmall,
-    borderRadius: theme.radiusMedium,
-    borderWidth: 1,
-    borderColor: theme.border,
-  },
-  integrationNodeBrand: {
-    borderColor: theme.background,
-    backgroundColor: theme.foreground,
-  },
-  integrationLabel: {
-    fontSize: theme.labelSize,
-    fontWeight: '600',
-  },
-  actions: {
-    width: '100%',
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: theme.actionGap,
-  },
-})
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    root: {
+      width: '100%',
+      gap: theme.dialogGap,
+      padding: theme.dialogPadding,
+      borderWidth: 1,
+      borderColor: theme.border,
+      borderRadius: theme.radiusLarge,
+      backgroundColor: theme.card,
+    },
+    brandRoot: {
+      borderColor: theme.primary,
+      backgroundColor: theme.primary,
+    },
+    body: {
+      width: '100%',
+      gap: theme.dialogGap,
+    },
+    intro: {
+      width: '100%',
+      gap: theme.captionGap,
+    },
+    introCentered: {
+      alignItems: 'center',
+    },
+    introStart: {
+      alignItems: 'flex-start',
+    },
+    textCentered: {
+      textAlign: 'center',
+    },
+    textStart: {
+      textAlign: 'left',
+    },
+    eyebrow: {
+      fontSize: theme.labelSize,
+      fontWeight: '600',
+      letterSpacing: 0.6,
+    },
+    eyebrowDefault: {
+      color: theme.mutedForeground,
+    },
+    eyebrowBrand: {
+      color: theme.primaryForeground,
+    },
+    sectionTitle: {
+      fontSize: theme.pageTitleSize,
+      fontWeight: '600',
+      letterSpacing: -0.4,
+    },
+    sectionTitleDefault: {
+      color: theme.foreground,
+    },
+    sectionTitleBrand: {
+      color: theme.primaryForeground,
+    },
+    supporting: {
+      fontSize: theme.bodySize,
+      lineHeight: 24,
+    },
+    supportingDefault: {
+      color: theme.mutedForeground,
+    },
+    supportingBrand: {
+      color: theme.primaryForeground,
+    },
+    stack: {
+      width: '100%',
+      gap: theme.actionGap,
+    },
+    grid: {
+      width: '100%',
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      gap: theme.actionGap,
+    },
+    gridCell: {
+      flexGrow: 1,
+    },
+    gridTwo: {
+      flexBasis: '40%',
+      minWidth: 220,
+    },
+    gridThree: {
+      flexBasis: '30%',
+      minWidth: 170,
+    },
+    gridFour: {
+      flexBasis: '22%',
+      minWidth: 140,
+    },
+    itemLine: {
+      flexGrow: 1,
+      flexShrink: 1,
+      gap: theme.captionGap,
+      padding: theme.buttonPaddingSmall,
+      borderRadius: theme.radiusMedium,
+      backgroundColor: theme.secondary,
+    },
+    itemLineBrand: {
+      borderWidth: 1,
+      borderColor: theme.primaryForeground,
+      backgroundColor: theme.primary,
+    },
+    card: {
+      flexGrow: 1,
+      flexShrink: 1,
+      gap: theme.captionGap,
+      padding: theme.buttonPaddingHorizontal,
+      borderWidth: 1,
+      borderColor: theme.border,
+      borderRadius: theme.radiusMedium,
+      backgroundColor: theme.card,
+    },
+    cardBrand: {
+      borderColor: theme.primaryForeground,
+      backgroundColor: theme.primary,
+    },
+    itemNormal: {
+      flexDirection: 'row',
+      alignItems: 'flex-start',
+    },
+    itemReversed: {
+      flexDirection: 'row-reverse',
+      alignItems: 'flex-start',
+    },
+    itemCopy: {
+      flexGrow: 1,
+      flexShrink: 1,
+      gap: 2,
+    },
+    itemTitle: {
+      fontSize: theme.bodySize,
+      fontWeight: '600',
+    },
+    itemTitleDefault: {
+      color: theme.foreground,
+    },
+    itemTitleBrand: {
+      color: theme.primaryForeground,
+    },
+    itemBody: {
+      fontSize: theme.labelSize,
+      lineHeight: 20,
+    },
+    itemBodyDefault: {
+      color: theme.mutedForeground,
+    },
+    itemBodyBrand: {
+      color: theme.primaryForeground,
+    },
+    glyphPlate: {
+      width: 28,
+      height: 28,
+      alignItems: 'center',
+      justifyContent: 'center',
+      borderRadius: theme.radiusMedium,
+      backgroundColor: theme.secondary,
+    },
+    glyphPlateBrand: {
+      backgroundColor: theme.background,
+    },
+    imageWrap: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: theme.dialogGap,
+    },
+    imageWrapReversed: {
+      flexDirection: 'row-reverse',
+    },
+    imageWrapTop: {
+      flexDirection: 'column',
+    },
+    grow: {
+      flexGrow: 1,
+      flexShrink: 1,
+    },
+    imagePanel: {
+      width: 160,
+      height: 140,
+      justifyContent: 'flex-end',
+      gap: theme.actionGap,
+      padding: theme.buttonPaddingSmall,
+      borderRadius: theme.radiusMedium,
+      backgroundColor: theme.secondary,
+      overflow: 'hidden',
+    },
+    imageBlock: {
+      width: 72,
+      height: 72,
+      borderRadius: theme.radiusMedium,
+      backgroundColor: theme.border,
+    },
+    imageAccent: {
+      width: 40,
+      height: 12,
+      borderRadius: theme.radiusMedium,
+      backgroundColor: theme.mutedForeground,
+    },
+    imageLabel: {
+      fontSize: theme.labelSize,
+    },
+    imageLabelDefault: {
+      color: theme.mutedForeground,
+    },
+    imageLabelBrand: {
+      color: theme.foreground,
+    },
+    mockup: {
+      width: 260,
+      gap: theme.actionGap,
+      padding: theme.buttonPaddingSmall,
+      borderWidth: 1,
+      borderColor: theme.border,
+      borderRadius: theme.radiusMedium,
+      backgroundColor: theme.card,
+    },
+    mockupWide: {
+      width: '100%',
+      maxWidth: 420,
+    },
+    mockupBrand: {
+      borderColor: theme.primaryForeground,
+      backgroundColor: theme.primary,
+    },
+    mockupTop: {
+      flexDirection: 'row',
+      gap: 4,
+    },
+    mockupDot: {
+      width: 6,
+      height: 6,
+      borderRadius: 3,
+      backgroundColor: theme.mutedForeground,
+    },
+    mockupBody: {
+      flexDirection: 'row',
+      gap: theme.actionGap,
+    },
+    mockupRail: {
+      width: 24,
+      gap: 6,
+    },
+    railLine: {
+      height: 6,
+      borderRadius: 3,
+      backgroundColor: theme.border,
+    },
+    mockupPane: {
+      flexGrow: 1,
+      flexShrink: 1,
+      gap: 6,
+    },
+    mockupLabel: {
+      fontSize: theme.labelSize,
+      fontWeight: '600',
+    },
+    mockupLabelDefault: {
+      color: theme.foreground,
+    },
+    mockupLabelBrand: {
+      color: theme.primaryForeground,
+    },
+    mockupRow: {
+      height: 10,
+      borderRadius: 5,
+      backgroundColor: theme.border,
+    },
+    mockupRowAccent: {
+      backgroundColor: theme.mutedForeground,
+    },
+    mockupWrap: {
+      width: '100%',
+      flexDirection: 'row',
+      alignItems: 'flex-start',
+      gap: theme.dialogGap,
+    },
+    mockupWrapReversed: {
+      flexDirection: 'row-reverse',
+    },
+    mockupWrapColumn: {
+      flexDirection: 'column',
+      alignItems: 'center',
+    },
+    mockupCentered: {
+      alignSelf: 'center',
+    },
+    tabBlock: {
+      width: '100%',
+      gap: theme.actionGap,
+    },
+    tabStrip: {
+      width: '100%',
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      gap: theme.actionGap,
+    },
+    tab: {
+      paddingHorizontal: theme.buttonPaddingSmall,
+      paddingVertical: theme.captionGap,
+      borderRadius: theme.radiusMedium,
+      backgroundColor: theme.secondary,
+    },
+    tabSelected: {
+      backgroundColor: theme.primary,
+    },
+    tabSelectedBrand: {
+      backgroundColor: theme.background,
+    },
+    tabLabel: {
+      fontSize: theme.labelSize,
+      color: theme.mutedForeground,
+    },
+    tabLabelSelected: {
+      color: theme.primaryForeground,
+      fontWeight: '600',
+    },
+    tabLabelSelectedBrand: {
+      color: theme.foreground,
+    },
+    integrationBlock: {
+      width: '100%',
+      alignItems: 'center',
+      gap: theme.actionGap,
+    },
+    integrationHub: {
+      minWidth: 160,
+      paddingHorizontal: theme.buttonPaddingHorizontal,
+      paddingVertical: theme.buttonPaddingSmall,
+      alignItems: 'center',
+      borderRadius: theme.radiusLarge,
+      backgroundColor: theme.secondary,
+    },
+    integrationHubBrand: {
+      backgroundColor: theme.background,
+    },
+    integrationHubLabel: {
+      fontSize: theme.bodySize,
+      fontWeight: '600',
+    },
+    integrationHubLabelDefault: {
+      color: theme.foreground,
+    },
+    integrationHubLabelBrand: {
+      color: theme.foreground,
+    },
+    integrationLine: {
+      width: 1,
+      height: theme.dialogGap,
+      backgroundColor: theme.border,
+    },
+    integrationNode: {
+      flexGrow: 1,
+      flexShrink: 1,
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: theme.actionGap,
+      padding: theme.buttonPaddingSmall,
+      borderRadius: theme.radiusMedium,
+      borderWidth: 1,
+      borderColor: theme.border,
+    },
+    integrationNodeBrand: {
+      borderColor: theme.primaryForeground,
+      backgroundColor: theme.primary,
+    },
+    integrationLabel: {
+      fontSize: theme.labelSize,
+      fontWeight: '600',
+    },
+    actions: {
+      width: '100%',
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      gap: theme.actionGap,
+    },
+  })
+
+  return looks
+}
+
+type Looks = ReturnType<typeof describeLooks>
 
 function showSectionBody(
   props: MarketingFeaturesSectionProps,
   arrangement: FeatureArrangement,
+  looks: Looks,
 ) {
   const tone = arrangement.tone
   const intro = (
@@ -909,7 +929,7 @@ function showSectionBody(
       )
 
     case 'iconsAndImage': {
-      const imageWrap = pickImageWrap(arrangement.imageSide)
+      const imageWrap = pickImageWrap(arrangement.imageSide, looks)
 
       return (
         <View style={looks.body}>
@@ -944,7 +964,7 @@ function showSectionBody(
 
     case 'iconsAndMockup':
     case 'largeScreenMockup': {
-      const mockupWrap = pickMockupWrap(arrangement.mockupSide)
+      const mockupWrap = pickMockupWrap(arrangement.mockupSide, looks)
 
       return (
         <View style={looks.body}>
@@ -1000,7 +1020,7 @@ function showSectionBody(
   }
 }
 
-function pickRootLook(tone: FeatureTone) {
+function pickRootLook(tone: FeatureTone, looks: Looks) {
   if (tone == 'brand') {
     return looks.brandRoot
   }
@@ -1008,7 +1028,7 @@ function pickRootLook(tone: FeatureTone) {
   return null
 }
 
-function pickGlyphPlate(tone: FeatureTone) {
+function pickGlyphPlate(tone: FeatureTone, looks: Looks) {
   if (tone == 'brand') {
     return [looks.glyphPlate, looks.glyphPlateBrand]
   }
@@ -1016,7 +1036,7 @@ function pickGlyphPlate(tone: FeatureTone) {
   return looks.glyphPlate
 }
 
-function pickItemPlate(isCard: boolean, tone: FeatureTone) {
+function pickItemPlate(isCard: boolean, tone: FeatureTone, looks: Looks) {
   if (tone == 'brand') {
     if (isCard) {
       return [looks.card, looks.cardBrand]
@@ -1032,7 +1052,7 @@ function pickItemPlate(isCard: boolean, tone: FeatureTone) {
   return looks.itemLine
 }
 
-function pickIntroLooks(family: FeatureFamily) {
+function pickIntroLooks(family: FeatureFamily, looks: Looks) {
   const isCentered =
     family == 'centerMockup' ||
     family == 'tabsMockup' ||
@@ -1045,7 +1065,7 @@ function pickIntroLooks(family: FeatureFamily) {
   return { text: looks.textStart, view: looks.introStart }
 }
 
-function pickEyebrowLook(tone: FeatureTone) {
+function pickEyebrowLook(tone: FeatureTone, looks: Looks) {
   if (tone == 'brand') {
     return looks.eyebrowBrand
   }
@@ -1053,7 +1073,7 @@ function pickEyebrowLook(tone: FeatureTone) {
   return looks.eyebrowDefault
 }
 
-function pickSectionTitleLook(tone: FeatureTone) {
+function pickSectionTitleLook(tone: FeatureTone, looks: Looks) {
   if (tone == 'brand') {
     return looks.sectionTitleBrand
   }
@@ -1061,7 +1081,7 @@ function pickSectionTitleLook(tone: FeatureTone) {
   return looks.sectionTitleDefault
 }
 
-function pickSupportLook(tone: FeatureTone) {
+function pickSupportLook(tone: FeatureTone, looks: Looks) {
   if (tone == 'brand') {
     return looks.supportingBrand
   }
@@ -1069,7 +1089,7 @@ function pickSupportLook(tone: FeatureTone) {
   return looks.supportingDefault
 }
 
-function pickItemTitleLook(tone: FeatureTone) {
+function pickItemTitleLook(tone: FeatureTone, looks: Looks) {
   if (tone == 'brand') {
     return looks.itemTitleBrand
   }
@@ -1077,7 +1097,7 @@ function pickItemTitleLook(tone: FeatureTone) {
   return looks.itemTitleDefault
 }
 
-function pickItemBodyLook(tone: FeatureTone) {
+function pickItemBodyLook(tone: FeatureTone, looks: Looks) {
   if (tone == 'brand') {
     return looks.itemBodyBrand
   }
@@ -1085,7 +1105,7 @@ function pickItemBodyLook(tone: FeatureTone) {
   return looks.itemBodyDefault
 }
 
-function pickImageLabelLook(tone: FeatureTone) {
+function pickImageLabelLook(tone: FeatureTone, looks: Looks) {
   if (tone == 'brand') {
     return looks.imageLabelBrand
   }
@@ -1093,7 +1113,7 @@ function pickImageLabelLook(tone: FeatureTone) {
   return looks.imageLabelDefault
 }
 
-function pickMockupFrame(tone: FeatureTone) {
+function pickMockupFrame(tone: FeatureTone, looks: Looks) {
   if (tone == 'brand') {
     return looks.mockupBrand
   }
@@ -1101,7 +1121,7 @@ function pickMockupFrame(tone: FeatureTone) {
   return null
 }
 
-function pickMockupLabelLook(tone: FeatureTone) {
+function pickMockupLabelLook(tone: FeatureTone, looks: Looks) {
   if (tone == 'brand') {
     return looks.mockupLabelBrand
   }
@@ -1109,7 +1129,7 @@ function pickMockupLabelLook(tone: FeatureTone) {
   return looks.mockupLabelDefault
 }
 
-function pickTabLook(tone: FeatureTone, isSelected: boolean) {
+function pickTabLook(tone: FeatureTone, isSelected: boolean, looks: Looks) {
   if (isSelected == false) {
     return null
   }
@@ -1121,7 +1141,11 @@ function pickTabLook(tone: FeatureTone, isSelected: boolean) {
   return looks.tabSelected
 }
 
-function pickTabLabelLook(tone: FeatureTone, isSelected: boolean) {
+function pickTabLabelLook(
+  tone: FeatureTone,
+  isSelected: boolean,
+  looks: Looks,
+) {
   if (isSelected == false) {
     return looks.tabLabel
   }
@@ -1133,7 +1157,7 @@ function pickTabLabelLook(tone: FeatureTone, isSelected: boolean) {
   return [looks.tabLabel, looks.tabLabelSelected]
 }
 
-function pickIntegrationHubLook(tone: FeatureTone) {
+function pickIntegrationHubLook(tone: FeatureTone, looks: Looks) {
   if (tone == 'brand') {
     return looks.integrationHubBrand
   }
@@ -1141,7 +1165,7 @@ function pickIntegrationHubLook(tone: FeatureTone) {
   return null
 }
 
-function pickHubLabelLook(tone: FeatureTone) {
+function pickHubLabelLook(tone: FeatureTone, looks: Looks) {
   if (tone == 'brand') {
     return looks.integrationHubLabelBrand
   }
@@ -1149,7 +1173,7 @@ function pickHubLabelLook(tone: FeatureTone) {
   return looks.integrationHubLabelDefault
 }
 
-function pickIntegrationNodeLook(tone: FeatureTone) {
+function pickIntegrationNodeLook(tone: FeatureTone, looks: Looks) {
   if (tone == 'brand') {
     return looks.integrationNodeBrand
   }
@@ -1157,7 +1181,7 @@ function pickIntegrationNodeLook(tone: FeatureTone) {
   return null
 }
 
-function pickColumnsLook(columns: number): StyleProp<ViewStyle> {
+function pickColumnsLook(columns: number, looks: Looks): StyleProp<ViewStyle> {
   if (columns == 2) {
     return looks.gridTwo
   }
@@ -1169,7 +1193,10 @@ function pickColumnsLook(columns: number): StyleProp<ViewStyle> {
   return looks.gridFour
 }
 
-function pickImageWrap(side: FeatureImageSide): StyleProp<ViewStyle> {
+function pickImageWrap(
+  side: FeatureImageSide,
+  looks: Looks,
+): StyleProp<ViewStyle> {
   if (side == 'right') {
     return looks.imageWrapReversed
   }
@@ -1181,7 +1208,10 @@ function pickImageWrap(side: FeatureImageSide): StyleProp<ViewStyle> {
   return null
 }
 
-function pickMockupWrap(side: FeatureMockupSide): StyleProp<ViewStyle> {
+function pickMockupWrap(
+  side: FeatureMockupSide,
+  looks: Looks,
+): StyleProp<ViewStyle> {
   if (side == 'left') {
     return looks.mockupWrapReversed
   }
@@ -1503,3 +1533,5 @@ const DESIGN_NUMBER_WIDTH = 2
 const GLYPH_SIDE = 20
 const GLYPH_STROKE = 1.8
 const GLYPH_VIEW_BOX = '0 0 24 24'
+
+prepareLooks(describeLooks)

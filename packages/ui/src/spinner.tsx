@@ -12,7 +12,8 @@ import {
 import Svg, { Circle } from 'react-native-svg'
 
 import { Entrance, type EntrancePreset } from './entrance'
-import { theme } from './theme'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'
 
 export type SpinnerSize = 'sm' | 'default' | 'lg' | 'xl'
@@ -30,6 +31,8 @@ export function Spinner({
   style,
   entrance = 'rise',
 }: SpinnerProps) {
+  const looks = useLooks(describeLooks)
+  const theme = useTheme()
   const isMotionReduced = useReducedMotion()
   const [spin] = useState(createSpin)
   const [draw] = useState(createDraw)
@@ -167,18 +170,22 @@ export function Spinner({
   )
 }
 
-const looks = StyleSheet.create({
-  beside: {
-    alignItems: 'center',
-    alignSelf: 'flex-start',
-    flexDirection: 'row',
-    gap: theme.actionGap,
-  },
-  label: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-  },
-})
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    beside: {
+      alignItems: 'center',
+      alignSelf: 'flex-start',
+      flexDirection: 'row',
+      gap: theme.actionGap,
+    },
+    label: {
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+    },
+  })
+
+  return looks
+}
 
 function pickTurnMilliseconds(isMotionReduced: boolean): number {
   if (isMotionReduced) {
@@ -236,3 +243,5 @@ const CALM_ARC = 0.25
 const SPIN_START = 0
 const SPIN_END = 1
 const spinnerStroke = 2
+
+prepareLooks(describeLooks)

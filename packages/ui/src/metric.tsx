@@ -17,7 +17,8 @@ import {
 import { Entrance, type EntrancePreset } from './entrance'
 import { FeaturedIcon } from './featured-icon'
 import { ArrowDownMark, ArrowUpMark } from './marks'
-import { theme } from './theme'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
 type MetricTrend = 'positive' | 'negative'
 
@@ -58,7 +59,7 @@ interface MetricProps {
   entrance?: EntrancePreset
 }
 
-function showMark(mark: string | null) {
+function showMark(mark: string | null, looks: Looks) {
   const isMarkMissing = mark == null
 
   if (isMarkMissing) {
@@ -72,7 +73,7 @@ function showMark(mark: string | null) {
   )
 }
 
-function showMenu(menu: MetricMenu | null) {
+function showMenu(menu: MetricMenu | null, looks: Looks) {
   const isMenuMissing = menu == null
 
   if (isMenuMissing) {
@@ -108,14 +109,14 @@ function showMenu(menu: MetricMenu | null) {
   )
 }
 
-function showChange(change: MetricChange | null) {
+function showChange(change: MetricChange | null, looks: Looks) {
   const isChangeMissing = change == null
 
   if (isChangeMissing) {
     return null
   }
 
-  const changeLook = pickChangeLook(change.trend)
+  const changeLook = pickChangeLook(change.trend, looks)
 
   return (
     <View style={looks.changeLine}>
@@ -127,6 +128,7 @@ function showChange(change: MetricChange | null) {
 }
 
 function TrendMark({ trend }: TrendMarkProps) {
+  const theme = useTheme()
   const isPositive = trend == 'positive'
 
   if (isPositive) {
@@ -136,7 +138,7 @@ function TrendMark({ trend }: TrendMarkProps) {
   return <ArrowDownMark color={theme.destructive} />
 }
 
-function showSparkline(line: MetricLine | null) {
+function showSparkline(line: MetricLine | null, looks: Looks, theme: Theme) {
   const isLineMissing = line == null
 
   if (isLineMissing) {
@@ -161,7 +163,7 @@ function showSparkline(line: MetricLine | null) {
         <Polyline
           fill="none"
           points={points}
-          stroke={theme.primary}
+          stroke={theme.primaryInk}
           strokeLinecap="round"
           strokeLinejoin="round"
           strokeWidth={sparklineStroke}
@@ -181,10 +183,12 @@ export function Metric({
   style,
   entrance = 'rise',
 }: MetricProps) {
-  const shownMark = showMark(mark)
-  const shownMenu = showMenu(menu)
-  const shownChange = showChange(change)
-  const shownLine = showSparkline(line)
+  const looks = useLooks(describeLooks)
+  const theme = useTheme()
+  const shownMark = showMark(mark, looks)
+  const shownMenu = showMenu(menu, looks)
+  const shownChange = showChange(change, looks)
+  const shownLine = showSparkline(line, looks, theme)
 
   return (
     <Entrance preset={entrance} style={looks.frame}>
@@ -213,92 +217,98 @@ const cardBorderWidth = 1
 const cardMaxWidth = 320
 const copyFlex = 1
 
-const looks = StyleSheet.create({
-  frame: {
-    width: '100%',
-    maxWidth: cardMaxWidth,
-  },
-  card: {
-    alignSelf: 'stretch',
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: theme.dialogGap,
-    width: '100%',
-    maxWidth: cardMaxWidth,
-    padding: theme.dialogPadding,
-    borderWidth: cardBorderWidth,
-    borderColor: theme.border,
-    borderRadius: theme.radiusLarge,
-    backgroundColor: theme.card,
-  },
-  copy: {
-    flexGrow: copyFlex,
-    flexShrink: copyFlex,
-    minWidth: 0,
-    gap: theme.captionGap,
-  },
-  labelLine: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    gap: theme.actionGap,
-  },
-  label: {
-    flexShrink: copyFlex,
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-  },
-  figure: {
-    color: theme.foreground,
-    fontSize: theme.pageTitleSize,
-    fontWeight: '600',
-    fontVariant: ['tabular-nums'],
-  },
-  changeLine: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    flexWrap: 'wrap',
-    gap: theme.captionGap,
-  },
-  changePositive: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-    fontWeight: '500',
-  },
-  changeNegative: {
-    color: theme.destructive,
-    fontSize: theme.labelSize,
-    fontWeight: '500',
-  },
-  comparison: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-  },
-  markGlyph: {
-    color: theme.foreground,
-    fontSize: theme.bodySize,
-    fontWeight: '600',
-  },
-  overflow: {
-    flexShrink: 0,
-    alignItems: 'center',
-    justifyContent: 'center',
-    minWidth: theme.controlHeightSmall,
-    minHeight: theme.controlHeightSmall,
-    paddingHorizontal: theme.actionGap,
-    borderRadius: theme.radiusMedium,
-  },
-  overflowLabel: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-    fontWeight: '500',
-  },
-  lineSlot: {
-    width: sparklineWidth,
-    height: sparklineHeight,
-    flexShrink: 0,
-  },
-})
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    frame: {
+      width: '100%',
+      maxWidth: cardMaxWidth,
+    },
+    card: {
+      alignSelf: 'stretch',
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: theme.dialogGap,
+      width: '100%',
+      maxWidth: cardMaxWidth,
+      padding: theme.dialogPadding,
+      borderWidth: cardBorderWidth,
+      borderColor: theme.border,
+      borderRadius: theme.radiusLarge,
+      backgroundColor: theme.card,
+    },
+    copy: {
+      flexGrow: copyFlex,
+      flexShrink: copyFlex,
+      minWidth: 0,
+      gap: theme.captionGap,
+    },
+    labelLine: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      gap: theme.actionGap,
+    },
+    label: {
+      flexShrink: copyFlex,
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+    },
+    figure: {
+      color: theme.foreground,
+      fontSize: theme.pageTitleSize,
+      fontWeight: '600',
+      fontVariant: ['tabular-nums'],
+    },
+    changeLine: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      flexWrap: 'wrap',
+      gap: theme.captionGap,
+    },
+    changePositive: {
+      color: theme.foreground,
+      fontSize: theme.labelSize,
+      fontWeight: '500',
+    },
+    changeNegative: {
+      color: theme.destructive,
+      fontSize: theme.labelSize,
+      fontWeight: '500',
+    },
+    comparison: {
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+    },
+    markGlyph: {
+      color: theme.foreground,
+      fontSize: theme.bodySize,
+      fontWeight: '600',
+    },
+    overflow: {
+      flexShrink: 0,
+      alignItems: 'center',
+      justifyContent: 'center',
+      minWidth: theme.controlHeightSmall,
+      minHeight: theme.controlHeightSmall,
+      paddingHorizontal: theme.actionGap,
+      borderRadius: theme.radiusMedium,
+    },
+    overflowLabel: {
+      color: theme.foreground,
+      fontSize: theme.labelSize,
+      fontWeight: '500',
+    },
+    lineSlot: {
+      width: sparklineWidth,
+      height: sparklineHeight,
+      flexShrink: 0,
+    },
+  })
+
+  return looks
+}
+
+type Looks = ReturnType<typeof describeLooks>
 
 function readPointX(index: number, lastIndex: number): number {
   const isSinglePoint = lastIndex == 0
@@ -348,7 +358,7 @@ function joinSparklinePoints(amounts: readonly number[]): string {
   return points.join(' ')
 }
 
-function pickChangeLook(trend: MetricTrend): TextStyle {
+function pickChangeLook(trend: MetricTrend, looks: Looks): TextStyle {
   switch (trend) {
     case 'positive':
       return looks.changePositive
@@ -359,3 +369,5 @@ function pickChangeLook(trend: MetricTrend): TextStyle {
 }
 
 const sparklineStroke = 2
+
+prepareLooks(describeLooks)

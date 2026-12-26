@@ -10,7 +10,8 @@ import {
 
 import { Button, type ButtonVariant } from './button'
 import { Entrance, type EntrancePreset } from './entrance'
-import { theme } from './theme'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
 export type MarketingFooterSize = 'large' | 'small'
 export type MarketingFooterTone = 'plain' | 'branded'
@@ -148,10 +149,14 @@ interface FooterMetaProps {
 interface FooterInk {
   surface: string
   panel: string
+  panelOpacity: number
   foreground: string
   muted: string
+  mutedOpacity: number
   line: string
+  lineOpacity: number
   accent: string
+  accentRuleOpacity: number
 }
 
 interface FooterBodyProps {
@@ -175,13 +180,19 @@ interface LabelLineProps {
   onPress?: () => void
 }
 
+interface FooterPlateProps {
+  ink: FooterInk
+}
+
 export function MarketingFooterBrand({
   brandName,
   caption,
   tone,
   isCentered,
 }: FooterBrandProps) {
-  const ink = pickToneInk(tone)
+  const looks = useLooks(describeLooks)
+  const theme = useTheme()
+  const ink = pickToneInk(tone, theme)
 
   return (
     <View style={isCentered ? looks.brandCenter : looks.brandBlock}>
@@ -193,7 +204,14 @@ export function MarketingFooterBrand({
       </View>
 
       {caption == null ? null : (
-        <Text style={[looks.caption, { color: ink.muted }]}>{caption}</Text>
+        <Text
+          style={[
+            looks.caption,
+            { color: ink.muted, opacity: ink.mutedOpacity },
+          ]}
+        >
+          {caption}
+        </Text>
       )}
     </View>
   )
@@ -206,7 +224,9 @@ export function MarketingFooterLinks({
   flow,
   onLinkPress,
 }: FooterLinksProps) {
-  const ink = pickToneInk(tone)
+  const looks = useLooks(describeLooks)
+  const theme = useTheme()
+  const ink = pickToneInk(tone, theme)
   const shownGroups = groups.slice(0, count)
 
   function handleLinkPress(label: string) {
@@ -229,7 +249,11 @@ export function MarketingFooterLinks({
           handleLinkPress(link.label)
         }}
       >
-        <Text style={[looks.link, { color: ink.muted }]}>{link.label}</Text>
+        <Text
+          style={[looks.link, { color: ink.muted, opacity: ink.mutedOpacity }]}
+        >
+          {link.label}
+        </Text>
       </Pressable>
     )
   }
@@ -260,25 +284,33 @@ export function MarketingFooterNewsletter({
   tone,
   onSubscribePress,
 }: FooterNewsletterProps) {
-  const ink = pickToneInk(tone)
+  const looks = useLooks(describeLooks)
+  const theme = useTheme()
+  const ink = pickToneInk(tone, theme)
 
   return (
-    <View
-      style={[
-        looks.feature,
-        { backgroundColor: ink.panel, borderColor: ink.line },
-      ]}
-    >
+    <View style={looks.feature}>
+      <FooterPlate ink={ink} />
       <Text style={[looks.featureTitle, { color: ink.foreground }]}>
         {title}
       </Text>
-      <Text style={[looks.caption, { color: ink.muted }]}>{note}</Text>
+      <Text
+        style={[looks.caption, { color: ink.muted, opacity: ink.mutedOpacity }]}
+      >
+        {note}
+      </Text>
       <View style={looks.newsletterLine}>
-        <Text
-          style={[looks.email, { color: ink.muted, borderColor: ink.line }]}
-        >
-          {placeholder}
-        </Text>
+        <View style={looks.email}>
+          <FooterPlate ink={ink} />
+          <Text
+            style={[
+              looks.emailWords,
+              { color: ink.muted, opacity: ink.mutedOpacity },
+            ]}
+          >
+            {placeholder}
+          </Text>
+        </View>
         <Button
           entrance="none"
           label={actionLabel}
@@ -298,7 +330,9 @@ export function MarketingFooterFeature({
   onLinkPress,
   onSubscribePress,
 }: FooterFeatureProps) {
-  const ink = pickToneInk(tone)
+  const looks = useLooks(describeLooks)
+  const theme = useTheme()
+  const ink = pickToneInk(tone, theme)
 
   function handleLinkPress(label: string) {
     const isMissing = onLinkPress == null
@@ -331,14 +365,12 @@ export function MarketingFooterFeature({
               <Pressable
                 accessibilityRole="link"
                 key={label}
-                style={[
-                  looks.pill,
-                  { backgroundColor: ink.panel, borderColor: ink.line },
-                ]}
+                style={looks.pill}
                 onPress={function pressSocial() {
                   handleLinkPress(label)
                 }}
               >
+                <FooterPlate ink={ink} />
                 <Text style={[looks.pillText, { color: ink.foreground }]}>
                   {label}
                 </Text>
@@ -355,7 +387,13 @@ export function MarketingFooterFeature({
           <Text style={[looks.statusText, { color: ink.foreground }]}>
             {copy.statusLabel}
           </Text>
-          <Text style={[looks.caption, looks.statusNote, { color: ink.muted }]}>
+          <Text
+            style={[
+              looks.caption,
+              looks.statusNote,
+              { color: ink.muted, opacity: ink.mutedOpacity },
+            ]}
+          >
             {copy.intro}
           </Text>
         </View>
@@ -364,19 +402,22 @@ export function MarketingFooterFeature({
     case 'language':
       return (
         <View style={looks.pillRow}>
-          <Text style={[looks.pillText, { color: ink.muted }]}>
+          <Text
+            style={[
+              looks.pillText,
+              { color: ink.muted, opacity: ink.mutedOpacity },
+            ]}
+          >
             {copy.regionLabel}
           </Text>
           <Pressable
             accessibilityRole="link"
-            style={[
-              looks.pill,
-              { backgroundColor: ink.panel, borderColor: ink.line },
-            ]}
+            style={looks.pill}
             onPress={function pressLanguage() {
               handleLinkPress(copy.languageLabel)
             }}
           >
+            <FooterPlate ink={ink} />
             <Text style={[looks.pillText, { color: ink.foreground }]}>
               {copy.languageLabel}
             </Text>
@@ -386,16 +427,17 @@ export function MarketingFooterFeature({
 
     case 'quote':
       return (
-        <View
-          style={[
-            looks.feature,
-            { backgroundColor: ink.panel, borderColor: ink.line },
-          ]}
-        >
+        <View style={looks.feature}>
+          <FooterPlate ink={ink} />
           <Text style={[looks.quote, { color: ink.foreground }]}>
             {copy.quote}
           </Text>
-          <Text style={[looks.caption, { color: ink.muted }]}>
+          <Text
+            style={[
+              looks.caption,
+              { color: ink.muted, opacity: ink.mutedOpacity },
+            ]}
+          >
             {copy.quoteAuthor}
           </Text>
         </View>
@@ -403,13 +445,14 @@ export function MarketingFooterFeature({
 
     case 'contact':
       return (
-        <View
-          style={[
-            looks.feature,
-            { backgroundColor: ink.panel, borderColor: ink.line },
-          ]}
-        >
-          <Text style={[looks.caption, { color: ink.muted }]}>
+        <View style={looks.feature}>
+          <FooterPlate ink={ink} />
+          <Text
+            style={[
+              looks.caption,
+              { color: ink.muted, opacity: ink.mutedOpacity },
+            ]}
+          >
             {copy.intro}
           </Text>
           <Button
@@ -436,7 +479,9 @@ export function MarketingFooterMeta({
   flow,
   onLinkPress,
 }: FooterMetaProps) {
-  const ink = pickToneInk(tone)
+  const looks = useLooks(describeLooks)
+  const theme = useTheme()
+  const ink = pickToneInk(tone, theme)
 
   function handleLinkPress(label: string) {
     const isMissing = onLinkPress == null
@@ -462,12 +507,13 @@ export function MarketingFooterMeta({
   }
 
   return (
-    <View
-      style={[
-        flow == 'stack' ? looks.metaStack : looks.meta,
-        { borderTopColor: ink.line },
-      ]}
-    >
+    <View style={flow == 'stack' ? looks.metaStack : looks.meta}>
+      <View
+        style={[
+          looks.metaLine,
+          { backgroundColor: ink.line, opacity: ink.lineOpacity },
+        ]}
+      />
       <View style={looks.pillRow}>{legalLinks.map(showLegalLink)}</View>
       <LabelLine
         label={backToTopLabel}
@@ -481,10 +527,34 @@ export function MarketingFooterMeta({
 }
 
 function LabelLine({ label, ink, onPress }: LabelLineProps) {
+  const looks = useLooks(describeLooks)
+
   return (
     <Pressable accessibilityRole="link" style={looks.linkHit} onPress={onPress}>
-      <Text style={[looks.link, { color: ink.muted }]}>{label}</Text>
+      <Text
+        style={[looks.link, { color: ink.muted, opacity: ink.mutedOpacity }]}
+      >
+        {label}
+      </Text>
     </Pressable>
+  )
+}
+
+// Its own layer behind the words, so it can be see-through while they are not.
+function FooterPlate({ ink }: FooterPlateProps) {
+  const looks = useLooks(describeLooks)
+
+  return (
+    <View
+      style={[
+        looks.plate,
+        {
+          backgroundColor: ink.panel,
+          borderColor: ink.line,
+          opacity: ink.panelOpacity,
+        },
+      ]}
+    />
   )
 }
 
@@ -496,8 +566,11 @@ export function MarketingFooter({
   onLinkPress,
   onSubscribePress,
 }: MarketingFooterProps) {
+  const looks = useLooks(describeLooks)
+  const theme = useTheme()
   const design = pickFooterDesign(variant)
-  const rootLook = pickRootLook(design, style)
+  const ink = pickToneInk(design.tone, theme)
+  const rootLook = pickRootLook(design, looks)
   const isSmall = design.size == 'small'
   const body: FooterBodyProps = {
     copy,
@@ -507,260 +580,314 @@ export function MarketingFooter({
 
   return (
     <Entrance preset={entrance} style={looks.frame}>
-      <View style={rootLook}>
-        <View style={pickInnerLook(design.shape)}>
+      <View style={[rootLook, { backgroundColor: ink.surface }, style]}>
+        {design.accentRule && (
+          <View
+            style={[
+              looks.accentRule,
+              { backgroundColor: ink.accent, opacity: ink.accentRuleOpacity },
+            ]}
+          />
+        )}
+
+        <View style={pickInnerLook(design.shape, looks)}>
           {isSmall
-            ? renderSmallBody({
-                ...body,
-                ...(onLinkPress ? { onLinkPress } : {}),
-              })
-            : renderLargeBody({
-                ...body,
-                ...(onLinkPress ? { onLinkPress } : {}),
-                ...(onSubscribePress ? { onSubscribePress } : {}),
-              })}
+            ? renderSmallBody(
+                {
+                  ...body,
+                  ...(onLinkPress ? { onLinkPress } : {}),
+                },
+                looks,
+                theme,
+              )
+            : renderLargeBody(
+                {
+                  ...body,
+                  ...(onLinkPress ? { onLinkPress } : {}),
+                  ...(onSubscribePress ? { onSubscribePress } : {}),
+                },
+                looks,
+                theme,
+              )}
         </View>
       </View>
     </Entrance>
   )
 }
 
-const BRAND_ACCENT = '#c4b5fd'
-const BRAND_INK = '#fafafa'
-const BRAND_LINE = '#3f3f46'
-const BRAND_MUTED = '#a1a1aa'
-const BRAND_PANEL = '#27272a'
-const BRAND_SURFACE = '#18181b'
+const ACCENT_RULE_HEIGHT = 2
 const GROUP_BASIS = 140
+const LINE_WIDTH = 1
 const MARK_RADIUS = 4
 const NEWSLETTER_MIN_WIDTH = 160
 const STATUS_DOT = 6
 const TEXT_LINE_HEIGHT = 20
 
-const looks = StyleSheet.create({
-  frame: {
-    width: '100%',
-    alignSelf: 'stretch',
-  },
-  rootLarge: {
-    width: '100%',
-    padding: theme.dialogPadding,
-    gap: theme.dialogGap,
-    borderRadius: theme.radiusLarge,
-    backgroundColor: theme.secondary,
-  },
-  rootSmall: {
-    width: '100%',
-    padding: theme.buttonPaddingHorizontal,
-    gap: theme.actionGap,
-    borderRadius: theme.radiusMedium,
-    backgroundColor: theme.secondary,
-  },
-  accentRule: {
-    borderTopWidth: 2,
-    borderTopColor: BRAND_ACCENT,
-  },
-  inner: {
-    width: '100%',
-    gap: theme.dialogGap,
-  },
-  innerCompact: {
-    width: '100%',
-    gap: theme.actionGap,
-  },
-  innerCenter: {
-    width: '100%',
-    alignItems: 'center',
-    gap: theme.dialogGap,
-  },
-  header: {
-    width: '100%',
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-    justifyContent: 'space-between',
-    flexWrap: 'wrap',
-    gap: theme.dialogGap,
-  },
-  headerCenter: {
-    width: '100%',
-    alignItems: 'center',
-    gap: theme.actionGap,
-  },
-  brandBlock: {
-    gap: theme.captionGap,
-  },
-  brandCenter: {
-    alignItems: 'center',
-    gap: theme.captionGap,
-  },
-  brandLine: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: theme.actionGap,
-  },
-  mark: {
-    width: theme.switchHeight,
-    height: theme.switchHeight,
-    borderRadius: MARK_RADIUS,
-  },
-  brandName: {
-    fontSize: theme.titleSize,
-    fontWeight: '600',
-  },
-  caption: {
-    fontSize: theme.labelSize,
-    lineHeight: TEXT_LINE_HEIGHT,
-  },
-  intro: {
-    maxWidth: NEWSLETTER_MIN_WIDTH * 2,
-    flexShrink: 1,
-    fontSize: theme.labelSize,
-    lineHeight: TEXT_LINE_HEIGHT,
-  },
-  columns: {
-    width: '100%',
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: theme.dialogGap,
-  },
-  linkStack: {
-    width: '100%',
-    gap: theme.actionGap,
-  },
-  group: {
-    flexGrow: 1,
-    flexBasis: GROUP_BASIS,
-    gap: theme.captionGap,
-  },
-  groupTitle: {
-    fontSize: theme.labelSize,
-    fontWeight: '600',
-  },
-  linkHit: {
-    alignSelf: 'flex-start',
-    paddingVertical: theme.switchInset,
-  },
-  link: {
-    fontSize: theme.labelSize,
-  },
-  feature: {
-    width: '100%',
-    padding: theme.buttonPaddingHorizontal,
-    gap: theme.captionGap,
-    borderWidth: 1,
-    borderRadius: theme.radiusMedium,
-  },
-  featureTitle: {
-    fontSize: theme.titleSize,
-    fontWeight: '500',
-  },
-  newsletterLine: {
-    width: '100%',
-    flexDirection: 'row',
-    alignItems: 'center',
-    flexWrap: 'wrap',
-    gap: theme.actionGap,
-  },
-  email: {
-    flexGrow: 1,
-    minWidth: NEWSLETTER_MIN_WIDTH,
-    height: theme.controlHeight,
-    paddingHorizontal: theme.fieldPaddingHorizontal,
-    borderWidth: 1,
-    borderRadius: theme.radiusMedium,
-    fontSize: theme.labelSize,
-    lineHeight: theme.controlHeight - 2,
-  },
-  pillRow: {
-    width: '100%',
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    alignItems: 'center',
-    gap: theme.actionGap,
-  },
-  pill: {
-    paddingHorizontal: theme.buttonPaddingSmall,
-    paddingVertical: theme.switchInset,
-    borderWidth: 1,
-    borderRadius: theme.radiusMedium,
-  },
-  pillText: {
-    fontSize: theme.labelSize,
-  },
-  statusLine: {
-    width: '100%',
-    flexDirection: 'row',
-    alignItems: 'center',
-    flexWrap: 'wrap',
-    gap: theme.actionGap,
-  },
-  statusDot: {
-    width: STATUS_DOT,
-    height: STATUS_DOT,
-    borderRadius: STATUS_DOT / 2,
-  },
-  statusNote: {
-    flexShrink: 1,
-  },
-  statusText: {
-    flexShrink: 1,
-    fontSize: theme.labelSize,
-    fontWeight: '600',
-  },
-  quote: {
-    fontSize: theme.bodySize,
-    fontStyle: 'italic',
-  },
-  meta: {
-    width: '100%',
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    flexWrap: 'wrap',
-    gap: theme.actionGap,
-    borderTopWidth: 1,
-    paddingTop: theme.buttonPaddingHorizontal,
-  },
-  metaStack: {
-    width: '100%',
-    gap: theme.captionGap,
-    borderTopWidth: 1,
-    paddingTop: theme.buttonPaddingHorizontal,
-  },
-  smallLinkRow: {
-    width: '100%',
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: theme.dialogGap,
-  },
-})
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    frame: {
+      width: '100%',
+      alignSelf: 'stretch',
+    },
+    rootLarge: {
+      width: '100%',
+      padding: theme.dialogPadding,
+      gap: theme.dialogGap,
+      borderRadius: theme.radiusLarge,
+      backgroundColor: theme.secondary,
+    },
+    rootSmall: {
+      width: '100%',
+      padding: theme.buttonPaddingHorizontal,
+      gap: theme.actionGap,
+      borderRadius: theme.radiusMedium,
+      backgroundColor: theme.secondary,
+    },
+    rootWithAccentRule: {
+      overflow: 'hidden',
+    },
+    accentRule: {
+      position: 'absolute',
+      top: 0,
+      right: 0,
+      left: 0,
+      height: ACCENT_RULE_HEIGHT,
+    },
+    // One pixel past every side, so it also covers the border of its parent.
+    plate: {
+      position: 'absolute',
+      top: -LINE_WIDTH,
+      right: -LINE_WIDTH,
+      bottom: -LINE_WIDTH,
+      left: -LINE_WIDTH,
+      borderWidth: LINE_WIDTH,
+      borderRadius: theme.radiusMedium,
+    },
+    inner: {
+      width: '100%',
+      gap: theme.dialogGap,
+    },
+    innerCompact: {
+      width: '100%',
+      gap: theme.actionGap,
+    },
+    innerCenter: {
+      width: '100%',
+      alignItems: 'center',
+      gap: theme.dialogGap,
+    },
+    header: {
+      width: '100%',
+      flexDirection: 'row',
+      alignItems: 'flex-start',
+      justifyContent: 'space-between',
+      flexWrap: 'wrap',
+      gap: theme.dialogGap,
+    },
+    headerCenter: {
+      width: '100%',
+      alignItems: 'center',
+      gap: theme.actionGap,
+    },
+    brandBlock: {
+      gap: theme.captionGap,
+    },
+    brandCenter: {
+      alignItems: 'center',
+      gap: theme.captionGap,
+    },
+    brandLine: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: theme.actionGap,
+    },
+    mark: {
+      width: theme.switchHeight,
+      height: theme.switchHeight,
+      borderRadius: MARK_RADIUS,
+    },
+    brandName: {
+      fontSize: theme.titleSize,
+      fontWeight: '600',
+    },
+    caption: {
+      fontSize: theme.labelSize,
+      lineHeight: TEXT_LINE_HEIGHT,
+    },
+    intro: {
+      maxWidth: NEWSLETTER_MIN_WIDTH * 2,
+      flexShrink: 1,
+      fontSize: theme.labelSize,
+      lineHeight: TEXT_LINE_HEIGHT,
+    },
+    columns: {
+      width: '100%',
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      gap: theme.dialogGap,
+    },
+    linkStack: {
+      width: '100%',
+      gap: theme.actionGap,
+    },
+    group: {
+      flexGrow: 1,
+      flexBasis: GROUP_BASIS,
+      gap: theme.captionGap,
+    },
+    groupTitle: {
+      fontSize: theme.labelSize,
+      fontWeight: '600',
+    },
+    linkHit: {
+      alignSelf: 'flex-start',
+      paddingVertical: theme.switchInset,
+    },
+    link: {
+      fontSize: theme.labelSize,
+    },
+    feature: {
+      width: '100%',
+      padding: theme.buttonPaddingHorizontal,
+      gap: theme.captionGap,
+      borderWidth: LINE_WIDTH,
+      borderColor: theme.transparent,
+    },
+    featureTitle: {
+      fontSize: theme.titleSize,
+      fontWeight: '500',
+    },
+    newsletterLine: {
+      width: '100%',
+      flexDirection: 'row',
+      alignItems: 'center',
+      flexWrap: 'wrap',
+      gap: theme.actionGap,
+    },
+    email: {
+      flexGrow: 1,
+      minWidth: NEWSLETTER_MIN_WIDTH,
+      height: theme.controlHeight,
+      justifyContent: 'center',
+      paddingHorizontal: theme.fieldPaddingHorizontal,
+      borderWidth: LINE_WIDTH,
+      borderColor: theme.transparent,
+    },
+    emailWords: {
+      fontSize: theme.labelSize,
+    },
+    pillRow: {
+      width: '100%',
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      alignItems: 'center',
+      gap: theme.actionGap,
+    },
+    pill: {
+      paddingHorizontal: theme.buttonPaddingSmall,
+      paddingVertical: theme.switchInset,
+      borderWidth: LINE_WIDTH,
+      borderColor: theme.transparent,
+      borderRadius: theme.radiusMedium,
+    },
+    pillText: {
+      fontSize: theme.labelSize,
+    },
+    statusLine: {
+      width: '100%',
+      flexDirection: 'row',
+      alignItems: 'center',
+      flexWrap: 'wrap',
+      gap: theme.actionGap,
+    },
+    statusDot: {
+      width: STATUS_DOT,
+      height: STATUS_DOT,
+      borderRadius: STATUS_DOT / 2,
+    },
+    statusNote: {
+      flexShrink: 1,
+    },
+    statusText: {
+      flexShrink: 1,
+      fontSize: theme.labelSize,
+      fontWeight: '600',
+    },
+    quote: {
+      fontSize: theme.bodySize,
+      fontStyle: 'italic',
+    },
+    meta: {
+      width: '100%',
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      flexWrap: 'wrap',
+      gap: theme.actionGap,
+      paddingTop: theme.buttonPaddingHorizontal + LINE_WIDTH,
+    },
+    metaStack: {
+      width: '100%',
+      gap: theme.captionGap,
+      paddingTop: theme.buttonPaddingHorizontal + LINE_WIDTH,
+    },
+    metaLine: {
+      position: 'absolute',
+      top: 0,
+      right: 0,
+      left: 0,
+      height: LINE_WIDTH,
+    },
+    smallLinkRow: {
+      width: '100%',
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      gap: theme.dialogGap,
+    },
+  })
 
-export function pickToneInk(tone: MarketingFooterTone): FooterInk {
+  return looks
+}
+
+type Looks = ReturnType<typeof describeLooks>
+
+export function pickToneInk(
+  tone: MarketingFooterTone,
+  theme: Theme,
+): FooterInk {
   const isBranded = tone == 'branded'
 
   if (isBranded) {
     return {
-      surface: BRAND_SURFACE,
-      panel: BRAND_PANEL,
-      foreground: BRAND_INK,
-      muted: BRAND_MUTED,
-      line: BRAND_LINE,
-      accent: BRAND_ACCENT,
+      surface: theme.primary,
+      panel: theme.primaryForeground,
+      panelOpacity: 0.1,
+      foreground: theme.primaryForeground,
+      muted: theme.primaryForeground,
+      mutedOpacity: 0.9,
+      line: theme.primaryForeground,
+      lineOpacity: 0.25,
+      accent: theme.primaryForeground,
+      accentRuleOpacity: 0.5,
     }
   }
 
   return {
     surface: theme.secondary,
     panel: theme.background,
+    panelOpacity: 1,
     foreground: theme.foreground,
     muted: theme.mutedForeground,
+    mutedOpacity: 1,
     line: theme.border,
-    accent: theme.primary,
+    lineOpacity: 1,
+    accent: theme.primaryInk,
+    accentRuleOpacity: 1,
   }
 }
 
 function pickSubscribeVariant(tone: MarketingFooterTone): ButtonVariant {
-  // A primary button is black in the light theme and vanishes on the dark branded panel.
+  // A primary button has the colour of the branded footer and would vanish on it.
   if (tone == 'branded') {
     return 'outline'
   }
@@ -828,26 +955,18 @@ function makeDesign(
   }
 }
 
-function pickRootLook(
-  design: FooterDesign,
-  style: StyleProp<ViewStyle> | undefined,
-): StyleProp<ViewStyle> {
+function pickRootLook(design: FooterDesign, looks: Looks) {
   const isSmall = design.size == 'small'
   const baseLook = isSmall ? looks.rootSmall : looks.rootLarge
-  const ink = pickToneInk(design.tone)
-  const look: StyleProp<ViewStyle> = [
-    baseLook,
-    { backgroundColor: ink.surface },
-  ]
 
   if (design.accentRule) {
-    return [look, looks.accentRule, style]
+    return [baseLook, looks.rootWithAccentRule]
   }
 
-  return [look, style]
+  return baseLook
 }
 
-function pickInnerLook(shape: MarketingFooterShape) {
+function pickInnerLook(shape: MarketingFooterShape, looks: Looks) {
   const isCentered = shape == 'centered' || shape == 'compactCenter'
   const isCompact = designIsCompact(shape)
 
@@ -876,19 +995,18 @@ function designIsCompact(shape: MarketingFooterShape): boolean {
   }
 }
 
-function pickHeaderLook(shape: MarketingFooterShape) {
+function pickHeaderLook(shape: MarketingFooterShape, looks: Looks) {
   const isCentered = shape == 'centered' || shape == 'compactCenter'
 
   return isCentered ? looks.headerCenter : looks.header
 }
 
-function renderLargeBody({
-  copy,
-  design,
-  onLinkPress,
-  onSubscribePress,
-}: LargeBodyProps): ReactNode {
-  const ink = pickToneInk(design.tone)
+function renderLargeBody(
+  { copy, design, onLinkPress, onSubscribePress }: LargeBodyProps,
+  looks: Looks,
+  theme: Theme,
+): ReactNode {
+  const ink = pickToneInk(design.tone, theme)
   const isSplit = design.shape == 'split'
   const isSideNewsletter = design.shape == 'newsletterSide'
   const showIntro = design.shape == 'newsletterTop' || isSplit
@@ -896,7 +1014,7 @@ function renderLargeBody({
 
   return (
     <>
-      <View style={pickHeaderLook(design.shape)}>
+      <View style={pickHeaderLook(design.shape, looks)}>
         <MarketingFooterBrand
           brandName={copy.brandName}
           caption={design.showCaption ? copy.brandCaption : null}
@@ -916,7 +1034,14 @@ function renderLargeBody({
         ) : null}
 
         {showIntro ? (
-          <Text style={[looks.intro, { color: ink.muted }]}>{copy.intro}</Text>
+          <Text
+            style={[
+              looks.intro,
+              { color: ink.muted, opacity: ink.mutedOpacity },
+            ]}
+          >
+            {copy.intro}
+          </Text>
         ) : null}
       </View>
 
@@ -951,12 +1076,11 @@ function renderLargeBody({
   )
 }
 
-function renderSmallBody({
-  copy,
-  design,
-  smallLinks,
-  onLinkPress,
-}: SmallBodyProps): ReactNode {
+function renderSmallBody(
+  { copy, design, smallLinks, onLinkPress }: SmallBodyProps,
+  looks: Looks,
+  theme: Theme,
+): ReactNode {
   const isCentered = design.shape == 'compactCenter'
   const isSplit = design.shape == 'compactSplit'
   const isStacked = design.shape == 'compactStack'
@@ -966,7 +1090,7 @@ function renderSmallBody({
       <LabelLine
         key={label}
         label={label}
-        ink={pickToneInk(design.tone)}
+        ink={pickToneInk(design.tone, theme)}
         onPress={function pressSmallLink() {
           const isMissing = onLinkPress == null
 
@@ -990,7 +1114,7 @@ function renderSmallBody({
 
   return (
     <>
-      <View style={pickHeaderLook(design.shape)}>
+      <View style={pickHeaderLook(design.shape, looks)}>
         <MarketingFooterBrand
           brandName={copy.brandName}
           caption={design.showCaption ? copy.brandCaption : null}
@@ -1118,3 +1242,5 @@ const FOOTER_DESIGNS: readonly FooterDesign[] = [
 
 export const MARKETING_FOOTER_VARIANTS: readonly MarketingFooterVariant[] =
   FOOTER_DESIGNS.map(readDesignVariant)
+
+prepareLooks(describeLooks)

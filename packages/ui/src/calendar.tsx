@@ -11,7 +11,8 @@ import {
 
 import { Entrance, type EntrancePreset } from './entrance'
 import { ChevronDownMark, ChevronLeftMark, ChevronRightMark } from './marks'
-import { theme } from './theme'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
 interface CalendarSpan {
   from: Date | null
@@ -192,8 +193,10 @@ function CalendarNavButton({
   onPress,
   variant,
 }: CalendarNavButtonProps) {
-  const plate = pickNavPlate(variant)
-  const navColor = pickNavColor(variant)
+  const looks = useLooks(describeLooks)
+  const theme = useTheme()
+  const plate = pickNavPlate(variant, looks)
+  const navColor = pickNavColor(variant, theme)
   const mark = pickNavMark(direction, navColor)
 
   return (
@@ -209,6 +212,7 @@ function CalendarNavButton({
 }
 
 function CalendarTodayButton({ onPress }: CalendarTodayButtonProps) {
+  const looks = useLooks(describeLooks)
   const todayLabel = 'Today'
 
   return (
@@ -240,6 +244,8 @@ function CalendarCaptionLabel({
   caption,
   captionLayout,
 }: CalendarCaptionLabelProps) {
+  const looks = useLooks(describeLooks)
+  const theme = useTheme()
   const isDropdown = captionLayout == 'dropdown'
 
   if (isDropdown) {
@@ -267,6 +273,8 @@ function CalendarCaption({
   onNextPress,
   onPreviousPress,
 }: CalendarCaptionProps) {
+  const looks = useLooks(describeLooks)
+
   return (
     <View style={looks.captionFrame}>
       <CalendarCaptionLabel caption={caption} captionLayout={captionLayout} />
@@ -300,6 +308,7 @@ export function CalendarDayButton({
   onPress,
   style,
 }: CalendarDayButtonProps) {
+  const looks = useLooks(describeLooks)
   const marks = {
     isSelected,
     isOutside,
@@ -309,9 +318,9 @@ export function CalendarDayButton({
   }
 
   const face = pickDayFace(marks)
-  const plate = pickDayPlate(face)
+  const plate = pickDayPlate(face, looks)
   const ink = pickDayInk(marks)
-  const labelLook = pickDayLabel(ink)
+  const labelLook = pickDayLabel(ink, looks)
   const isChosen = readIsDayChosen(marks)
 
   const dayNumber = String(day.getDate())
@@ -352,6 +361,7 @@ function CalendarDayCell({
   selectedSpan,
   today,
 }: CalendarDayCellProps) {
+  const looks = useLooks(describeLooks)
   const flags = readCalendarDayFlags({
     day,
     mode,
@@ -360,7 +370,7 @@ function CalendarDayCell({
   })
 
   const isToday = isSameCalendarDay(day, today)
-  const bandLook = pickRangeBand(flags, selectedSpan)
+  const bandLook = pickRangeBand(flags, selectedSpan, looks)
 
   function handleDayPress() {
     onDayPress(day, isOutside)
@@ -382,6 +392,8 @@ function CalendarDayCell({
 }
 
 function CalendarEmptyDay() {
+  const looks = useLooks(describeLooks)
+
   return <View style={looks.daySlot} />
 }
 
@@ -393,6 +405,8 @@ function CalendarWeek({
   today,
   week,
 }: CalendarWeekProps) {
+  const looks = useLooks(describeLooks)
+
   function showMonthCell(cell: MonthCell): ReactElement {
     switch (cell.kind) {
       case 'empty':
@@ -429,6 +443,7 @@ function CalendarMonth({
   showToday,
   style,
 }: CalendarMonthProps) {
+  const looks = useLooks(describeLooks)
   const today = new Date()
   const openingMonth = readOpeningMonth(selectedDay, selectedSpan, today)
 
@@ -620,146 +635,153 @@ export function Calendar(props: CalendarProps) {
   )
 }
 
-const cellSide = theme.controlHeight
 const captionBorderWidth = 1
 
-const looks = StyleSheet.create({
-  month: {
-    alignSelf: 'flex-start',
-    gap: theme.dialogGap,
-  },
-  captionFrame: {
-    alignItems: 'center',
-    height: cellSide,
-    justifyContent: 'center',
-    paddingHorizontal: cellSide,
-    position: 'relative',
-  },
-  navRow: {
-    alignItems: 'center',
-    end: 0,
-    flexDirection: 'row',
-    height: cellSide,
-    justifyContent: 'space-between',
-    position: 'absolute',
-    start: 0,
-    top: 0,
-  },
-  navButton: {
-    alignItems: 'center',
-    borderRadius: theme.radiusMedium,
-    height: cellSide,
-    justifyContent: 'center',
-    width: cellSide,
-  },
-  todayButton: {
-    alignItems: 'center',
-    alignSelf: 'center',
-    borderRadius: theme.radiusMedium,
-    height: cellSide,
-    justifyContent: 'center',
-    paddingHorizontal: theme.buttonPaddingExtraSmall,
-  },
-  ghostPlate: {
-    backgroundColor: theme.transparent,
-  },
-  defaultPlate: {
-    backgroundColor: theme.primary,
-  },
-  navLabel: {
-    fontSize: theme.labelSize,
-    fontWeight: '500',
-  },
-  ghostLabel: {
-    color: theme.foreground,
-  },
-  captionLabel: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-    fontWeight: '500',
-  },
-  dropdownCaption: {
-    alignItems: 'center',
-    borderColor: theme.border,
-    borderRadius: theme.radiusMedium,
-    borderWidth: captionBorderWidth,
-    flexDirection: 'row',
-    gap: theme.captionGap,
-    height: theme.controlHeightSmall,
-    paddingHorizontal: theme.buttonPaddingExtraSmall,
-  },
-  grid: {
-    gap: 2,
-  },
-  week: {
-    flexDirection: 'row',
-  },
-  weekdayCell: {
-    alignItems: 'center',
-    height: cellSide,
-    justifyContent: 'center',
-    overflow: 'hidden',
-    width: cellSide,
-  },
-  weekdayLabel: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-  },
-  daySlot: {
-    height: cellSide,
-    width: cellSide,
-  },
-  dayButton: {
-    alignItems: 'center',
-    borderRadius: theme.radiusMedium,
-    height: cellSide,
-    justifyContent: 'center',
-    width: cellSide,
-  },
-  rangeStart: {
-    borderEndEndRadius: 0,
-    borderStartEndRadius: 0,
-  },
-  rangeMiddle: {
-    borderRadius: 0,
-  },
-  rangeEnd: {
-    borderEndStartRadius: 0,
-    borderStartStartRadius: 0,
-  },
-  todayMark: {
-    backgroundColor: theme.foreground,
-    borderRadius: 2,
-    bottom: 5,
-    height: 4,
-    position: 'absolute',
-    width: 4,
-  },
-  todayMarkChosen: {
-    backgroundColor: theme.primaryForeground,
-  },
-  selectedPlate: {
-    backgroundColor: theme.primary,
-  },
-  quietPlate: {
-    backgroundColor: theme.secondary,
-  },
-  plainPlate: {
-    backgroundColor: theme.transparent,
-  },
-  dayLabel: {
-    fontSize: theme.labelSize,
-  },
-  selectedLabel: {
-    color: theme.primaryForeground,
-  },
-  outsideLabel: {
-    color: theme.mutedForeground,
-  },
-  plainLabel: {
-    color: theme.foreground,
-  },
-})
+function describeLooks(theme: Theme) {
+  const cellSide = theme.controlHeight
+
+  const looks = StyleSheet.create({
+    month: {
+      alignSelf: 'flex-start',
+      gap: theme.dialogGap,
+    },
+    captionFrame: {
+      alignItems: 'center',
+      height: cellSide,
+      justifyContent: 'center',
+      paddingHorizontal: cellSide,
+      position: 'relative',
+    },
+    navRow: {
+      alignItems: 'center',
+      end: 0,
+      flexDirection: 'row',
+      height: cellSide,
+      justifyContent: 'space-between',
+      position: 'absolute',
+      start: 0,
+      top: 0,
+    },
+    navButton: {
+      alignItems: 'center',
+      borderRadius: theme.radiusMedium,
+      height: cellSide,
+      justifyContent: 'center',
+      width: cellSide,
+    },
+    todayButton: {
+      alignItems: 'center',
+      alignSelf: 'center',
+      borderRadius: theme.radiusMedium,
+      height: cellSide,
+      justifyContent: 'center',
+      paddingHorizontal: theme.buttonPaddingExtraSmall,
+    },
+    ghostPlate: {
+      backgroundColor: theme.transparent,
+    },
+    defaultPlate: {
+      backgroundColor: theme.primary,
+    },
+    navLabel: {
+      fontSize: theme.labelSize,
+      fontWeight: '500',
+    },
+    ghostLabel: {
+      color: theme.foreground,
+    },
+    captionLabel: {
+      color: theme.foreground,
+      fontSize: theme.labelSize,
+      fontWeight: '500',
+    },
+    dropdownCaption: {
+      alignItems: 'center',
+      borderColor: theme.border,
+      borderRadius: theme.radiusMedium,
+      borderWidth: captionBorderWidth,
+      flexDirection: 'row',
+      gap: theme.captionGap,
+      height: theme.controlHeightSmall,
+      paddingHorizontal: theme.buttonPaddingExtraSmall,
+    },
+    grid: {
+      gap: 2,
+    },
+    week: {
+      flexDirection: 'row',
+    },
+    weekdayCell: {
+      alignItems: 'center',
+      height: cellSide,
+      justifyContent: 'center',
+      overflow: 'hidden',
+      width: cellSide,
+    },
+    weekdayLabel: {
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+    },
+    daySlot: {
+      height: cellSide,
+      width: cellSide,
+    },
+    dayButton: {
+      alignItems: 'center',
+      borderRadius: theme.radiusMedium,
+      height: cellSide,
+      justifyContent: 'center',
+      width: cellSide,
+    },
+    rangeStart: {
+      borderEndEndRadius: 0,
+      borderStartEndRadius: 0,
+    },
+    rangeMiddle: {
+      borderRadius: 0,
+    },
+    rangeEnd: {
+      borderEndStartRadius: 0,
+      borderStartStartRadius: 0,
+    },
+    todayMark: {
+      backgroundColor: theme.primaryInk,
+      borderRadius: 2,
+      bottom: 5,
+      height: 4,
+      position: 'absolute',
+      width: 4,
+    },
+    todayMarkChosen: {
+      backgroundColor: theme.primaryForeground,
+    },
+    selectedPlate: {
+      backgroundColor: theme.primary,
+    },
+    quietPlate: {
+      backgroundColor: theme.secondary,
+    },
+    plainPlate: {
+      backgroundColor: theme.transparent,
+    },
+    dayLabel: {
+      fontSize: theme.labelSize,
+    },
+    selectedLabel: {
+      color: theme.primaryForeground,
+    },
+    outsideLabel: {
+      color: theme.mutedForeground,
+    },
+    plainLabel: {
+      color: theme.foreground,
+    },
+  })
+
+  return looks
+}
+
+type Looks = ReturnType<typeof describeLooks>
 
 function listNumbers(count: number, first: number): readonly number[] {
   const isNone = count == 0
@@ -1160,7 +1182,7 @@ function readDayAccessibilityLabel(day: Date): string {
   return dayFormatter.format(day)
 }
 
-function pickNavPlate(variant: CalendarButtonVariant): ViewStyle {
+function pickNavPlate(variant: CalendarButtonVariant, looks: Looks): ViewStyle {
   switch (variant) {
     case 'ghost':
       return looks.ghostPlate
@@ -1170,7 +1192,7 @@ function pickNavPlate(variant: CalendarButtonVariant): ViewStyle {
   }
 }
 
-function pickNavColor(variant: CalendarButtonVariant): string {
+function pickNavColor(variant: CalendarButtonVariant, theme: Theme): string {
   switch (variant) {
     case 'ghost':
       return theme.foreground
@@ -1224,6 +1246,7 @@ function pickDayFace(marks: DayMarks): DayFace {
 function pickRangeBand(
   flags: CalendarDayFlags,
   selectedSpan: CalendarSpan | null,
+  looks: Looks,
 ): ViewStyle | null {
   const isOneDay = flags.isRangeStart && flags.isRangeEnd
 
@@ -1248,7 +1271,7 @@ function pickRangeBand(
   return null
 }
 
-function pickDayPlate(face: DayFace): ViewStyle {
+function pickDayPlate(face: DayFace, looks: Looks): ViewStyle {
   switch (face) {
     case 'selected':
       return looks.selectedPlate
@@ -1295,7 +1318,7 @@ function pickDayInk(marks: DayMarks): DayInk {
   return 'plain'
 }
 
-function pickDayLabel(ink: DayInk): TextStyle {
+function pickDayLabel(ink: DayInk, looks: Looks): TextStyle {
   switch (ink) {
     case 'selected':
       return looks.selectedLabel
@@ -1440,3 +1463,5 @@ const WEEKDAY_IDS: readonly WeekdayId[] = [
 ]
 
 const WEEKDAY_LABELS = listWeekdayLabels()
+
+prepareLooks(describeLooks)

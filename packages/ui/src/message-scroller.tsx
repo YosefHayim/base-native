@@ -22,7 +22,8 @@ import {
 
 import { Entrance, type EntrancePreset } from './entrance'
 import { ArrowDownMark } from './marks'
-import { theme } from './theme'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks } from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'
 
 type MessageScrollerDirection = 'start' | 'end'
@@ -103,12 +104,13 @@ interface MessageScrollerCustomFaceProps {
   direction: MessageScrollerDirection
 }
 
-type ButtonPlace = (typeof looks)['buttonStart'] | (typeof looks)['buttonEnd']
+type ButtonPlace = Looks['buttonStart'] | Looks['buttonEnd']
 
-type TurnLook = (typeof looks)['turned'] | null
+type TurnLook = Looks['turned'] | null
 
 function MessageScrollerMark({ direction }: MessageScrollerMarkProps) {
-  const turnLook = pickTurnLook(direction)
+  const looks = useLooks(describeLooks)
+  const turnLook = pickTurnLook(direction, looks)
   const isTurnMissing = turnLook == null
 
   if (isTurnMissing) {
@@ -126,7 +128,8 @@ function MessageScrollerCustomFace({
   children,
   direction,
 }: MessageScrollerCustomFaceProps) {
-  const turnLook = pickTurnLook(direction)
+  const looks = useLooks(describeLooks)
+  const turnLook = pickTurnLook(direction, looks)
 
   const isTurnMissing = turnLook == null
 
@@ -256,6 +259,8 @@ export function MessageScroller({
   style,
   entrance = 'rise',
 }: MessageScrollerProps) {
+  const looks = useLooks(describeLooks)
+
   return (
     <Entrance preset={entrance}>
       <View style={[looks.scroller, style]}>{children}</View>
@@ -267,6 +272,7 @@ export function MessageScrollerViewport({
   children,
   style,
 }: MessageScrollerViewportProps) {
+  const looks = useLooks(describeLooks)
   const shared = useScrollerShare()
   const scrollerRef = useScrollerHost()
   const scrollFrameMilliseconds = 16
@@ -309,6 +315,8 @@ export function MessageScrollerContent({
   children,
   style,
 }: MessageScrollerContentProps) {
+  const looks = useLooks(describeLooks)
+
   return <View style={[looks.column, style]}>{children}</View>
 }
 
@@ -380,6 +388,7 @@ export function MessageScrollerButton({
   onPress,
   style,
 }: MessageScrollerButtonProps) {
+  const looks = useLooks(describeLooks)
   const controls = useMessageScroller()
   const visibility = useMessageScrollerVisibility()
   const buttonChildren = children ?? null
@@ -409,7 +418,7 @@ export function MessageScrollerButton({
     return null
   }
 
-  const place = pickButtonPlace(direction)
+  const place = pickButtonPlace(direction, looks)
 
   return (
     <View pointerEvents="box-none" style={place}>
@@ -429,52 +438,58 @@ export function MessageScrollerButton({
 const START_MARK_TURN = '180deg'
 const buttonBorderWidth = 1
 
-const looks = StyleSheet.create({
-  scroller: {
-    flexDirection: 'column',
-    overflow: 'hidden',
-  },
-  viewport: {
-    flexGrow: 1,
-    flexShrink: 1,
-    // Basis 0 stops the scroll view from growing with the lines.
-    flexBasis: 0,
-  },
-  column: {
-    flexDirection: 'column',
-    gap: theme.dialogGap,
-  },
-  button: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    width: theme.controlHeightSmall,
-    height: theme.controlHeightSmall,
-    borderRadius: theme.controlHeightSmall,
-    borderWidth: buttonBorderWidth,
-    borderColor: theme.border,
-    backgroundColor: theme.background,
-  },
-  pressed: {
-    backgroundColor: theme.secondary,
-  },
-  buttonStart: {
-    position: 'absolute',
-    top: theme.dialogGap,
-    start: 0,
-    end: 0,
-    alignItems: 'center',
-  },
-  buttonEnd: {
-    position: 'absolute',
-    bottom: theme.dialogGap,
-    start: 0,
-    end: 0,
-    alignItems: 'center',
-  },
-  turned: {
-    transform: [{ rotate: START_MARK_TURN }],
-  },
-})
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    scroller: {
+      flexDirection: 'column',
+      overflow: 'hidden',
+    },
+    viewport: {
+      flexGrow: 1,
+      flexShrink: 1,
+      // Basis 0 stops the scroll view from growing with the lines.
+      flexBasis: 0,
+    },
+    column: {
+      flexDirection: 'column',
+      gap: theme.dialogGap,
+    },
+    button: {
+      alignItems: 'center',
+      justifyContent: 'center',
+      width: theme.controlHeightSmall,
+      height: theme.controlHeightSmall,
+      borderRadius: theme.controlHeightSmall,
+      borderWidth: buttonBorderWidth,
+      borderColor: theme.border,
+      backgroundColor: theme.background,
+    },
+    pressed: {
+      backgroundColor: theme.secondary,
+    },
+    buttonStart: {
+      position: 'absolute',
+      top: theme.dialogGap,
+      start: 0,
+      end: 0,
+      alignItems: 'center',
+    },
+    buttonEnd: {
+      position: 'absolute',
+      bottom: theme.dialogGap,
+      start: 0,
+      end: 0,
+      alignItems: 'center',
+    },
+    turned: {
+      transform: [{ rotate: START_MARK_TURN }],
+    },
+  })
+
+  return looks
+}
+
+type Looks = ReturnType<typeof describeLooks>
 
 function readMeasure(scroll: NativeScrollEvent): ScrollerMeasure {
   return {
@@ -623,7 +638,10 @@ function useScrollerShare(): ScrollerShare {
   return shared
 }
 
-function pickButtonPlace(direction: MessageScrollerDirection): ButtonPlace {
+function pickButtonPlace(
+  direction: MessageScrollerDirection,
+  looks: Looks,
+): ButtonPlace {
   switch (direction) {
     case 'start':
       return looks.buttonStart
@@ -633,7 +651,10 @@ function pickButtonPlace(direction: MessageScrollerDirection): ButtonPlace {
   }
 }
 
-function pickTurnLook(direction: MessageScrollerDirection): TurnLook {
+function pickTurnLook(
+  direction: MessageScrollerDirection,
+  looks: Looks,
+): TurnLook {
   switch (direction) {
     case 'start':
       return looks.turned
@@ -709,3 +730,5 @@ const EMPTY_MEASURE: ScrollerMeasure = {
 const SharedScroller = createContext<ScrollerShare | null>(null)
 const SharedScrollerHost =
   createContext<RefObject<ScrollViewInstance | null> | null>(null)
+
+prepareLooks(describeLooks)
