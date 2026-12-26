@@ -18,6 +18,7 @@ import {
 import type { Playground } from './playground'
 import { isEntrance, type SettingValues, writeMountKey } from './settings'
 import { SettingsPanel } from './settings-panel'
+import { RoundedFrame, StickyDrawing } from './stage-boxes'
 
 const NARROWEST_WINDOW_WITH_SIDE_PANEL = 768
 
@@ -64,53 +65,62 @@ export function PlaygroundSection({ playground }: PlaygroundSectionProps) {
 
   const mountKey = writeMountKey({ settings, values: shownValues, startCount })
 
+  const panelLayout = pickPanelLayout(isNarrow, isWide)
+
+  const drawnControl = (
+    <View
+      key={mountKey}
+      style={[looks.drawing, playground.isWide == true && looks.wideDrawing]}
+    >
+      {connectControls(playground, drawing, handleChange)}
+    </View>
+  )
+
   return (
-    <View style={looks.frame}>
-      <View
-        style={[
-          looks.stageAndPanel,
-          isNarrow && looks.stackedPanel,
-          isWide && looks.panelOnTop,
-        ]}
-      >
+    <RoundedFrame>
+      <View style={looks.frame}>
         <View
           style={[
-            looks.stage,
-            isNarrow && looks.narrowStage,
-            isWide && looks.wideStage,
+            looks.stageAndPanel,
+            isNarrow && looks.stackedPanel,
+            isWide && looks.panelOnTop,
           ]}
         >
           <View
-            key={mountKey}
             style={[
-              looks.drawing,
-              playground.isWide == true && looks.wideDrawing,
+              looks.stage,
+              panelLayout == 'beside' && looks.stageBesidePanel,
+              isNarrow && looks.narrowStage,
+              isWide && looks.wideStage,
             ]}
           >
-            {connectControls(playground, drawing, handleChange)}
+            {panelLayout == 'beside' && (
+              <StickyDrawing>{drawnControl}</StickyDrawing>
+            )}
+            {panelLayout != 'beside' && drawnControl}
           </View>
+
+          <SettingsPanel
+            layout={panelLayout}
+            settings={settings}
+            shownValues={shownValues}
+            onChange={handleChange}
+            onReset={handleReset}
+          />
         </View>
 
-        <SettingsPanel
-          layout={pickPanelLayout(isNarrow, isWide)}
-          settings={settings}
-          shownValues={shownValues}
-          onChange={handleChange}
-          onReset={handleReset}
-        />
-      </View>
-
-      <View style={looks.code}>
-        <View style={looks.codeText}>
-          <CodeText sample={codeSample} />
+        <View style={looks.code}>
+          <View style={looks.codeText}>
+            <CodeText sample={codeSample} />
+          </View>
+          <CopyCodeButton
+            copiedLabel={en.copiedCode}
+            label={en.copyCode}
+            sample={codeSample}
+          />
         </View>
-        <CopyCodeButton
-          copiedLabel={en.copiedCode}
-          label={en.copyCode}
-          sample={codeSample}
-        />
       </View>
-    </View>
+    </RoundedFrame>
   )
 }
 
@@ -129,7 +139,6 @@ function pickPanelLayout(isNarrow: boolean, isWide: boolean) {
 function describeLooks(theme: Theme) {
   const looks = StyleSheet.create({
     frame: {
-      overflow: 'hidden',
       borderWidth: 1,
       borderColor: docsColors.hairline,
       borderRadius: 16,
@@ -155,6 +164,9 @@ function describeLooks(theme: Theme) {
       justifyContent: 'center',
       padding: 32,
       backgroundColor: docsColors.stage,
+    },
+    stageBesidePanel: {
+      justifyContent: 'flex-start',
     },
     narrowStage: {
       flexBasis: 'auto',

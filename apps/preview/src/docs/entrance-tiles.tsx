@@ -217,7 +217,7 @@ function describeLooks(theme: Theme) {
     },
     // Small enough for slide-start to fit a quarter of the narrowest panel.
     name: {
-      fontSize: 10.5,
+      fontSize: 10,
       letterSpacing: -0.2,
     },
     largeName: {
