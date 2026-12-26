@@ -67,7 +67,7 @@
     {
       "name": "onOpenChange",
       "kind": "(isOpen: boolean) => void",
-      "notes": "Runs when a press shows or hides all the words. A peek through the lens does not count."
+      "notes": "Runs when a press shows or hides all the words, and with false when the person leaves the app or the page. A peek through the lens does not count."
     },
     {
       "name": "textStyle",

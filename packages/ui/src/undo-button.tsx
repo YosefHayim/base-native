@@ -87,7 +87,11 @@ export function UndoButton({
 
   const isCounting = counting ?? storedCounting
   const phase = pickPhase(isCounting, isDone)
-  const secondsLeft = useSecondsLeft({ isCounting, seconds, onEnd: finish })
+  const secondsLeft = useSecondsLeft({
+    isCounting: phase == 'counting',
+    seconds,
+    onEnd: finish,
+  })
   const openness = useOpenness(phase)
 
   // Someone who may not start it may still take back what is already running.
@@ -98,22 +102,27 @@ export function UndoButton({
   // All three faces keep their place, so the longest words hold the width open.
   const overFirstFace = { marginTop: -height }
 
+  // What has run can't be undone. While the app still holds the countdown the
+  // button stays done, and only a new start after that ends it early.
   useEffect(
     function goBackAfterDone() {
-      if (isDone == false) {
+      if (isDone == false || isCounting) {
         return
       }
 
-      const doneTimer = setTimeout(function showLabelAgain() {
+      function endDone() {
         setIsDone(false)
         setSpokenWords('')
-      }, DONE_MILLISECONDS)
+      }
 
-      return function stopWaiting() {
+      const doneTimer = setTimeout(endDone, DONE_MILLISECONDS)
+
+      return function endDoneEarly() {
         clearTimeout(doneTimer)
+        endDone()
       }
     },
-    [isDone],
+    [isCounting, isDone],
   )
 
   function changeCounting(isNowCounting: boolean) {
@@ -219,7 +228,7 @@ export function UndoButton({
             color={colors.line}
             cornerRadius={theme.radiusMedium}
             height={height}
-            isCounting={isCounting}
+            isCounting={phase == 'counting'}
             seconds={seconds}
             secondsLeft={secondsLeft}
           />

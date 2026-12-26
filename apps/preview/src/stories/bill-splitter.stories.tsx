@@ -1,7 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { BillSplitter } from 'base-native/bill-splitter'
+import { type BillShares, BillSplitter } from 'base-native/bill-splitter'
+import { Button } from 'base-native/button'
 import { DirectionProvider } from 'base-native/direction'
-import { expect } from 'storybook/test'
+import { useState } from 'react'
+import { Text, View } from 'react-native'
+import { expect, fn } from 'storybook/test'
 
 import copy from '@/copy/bill-splitter.json'
 import { BillSplitterShowcase } from '@/pages/bill-splitter-showcase'
@@ -141,6 +144,173 @@ async function staysFixed(step: PlayStep) {
   await dragRight(border, step)
 
   await expect(border).toHaveAttribute('aria-valuetext', 'Noa 30.00, Ben 30.00')
+}
+
+const noa = { id: 'noa', name: 'Noa' }
+const ben = { id: 'ben', name: 'Ben' }
+const ida = { id: 'ida', name: 'Ida' }
+const tellApp = fn()
+
+interface PartyProps {
+  holdsShares: boolean
+}
+
+// An app whose table changes while the bill is already split.
+function Party({ holdsShares }: PartyProps) {
+  const [people, setPeople] = useState([noa, ben])
+  const [total, setTotal] = useState(6000)
+  const [shares, setShares] = useState<BillShares>({ noa: 6000 })
+
+  const heldShares = holdsShares && { value: shares }
+
+  function rememberShares(nextShares: BillShares) {
+    setShares(nextShares)
+    tellApp(nextShares)
+  }
+
+  function turnAround() {
+    setPeople(people.toReversed())
+  }
+
+  function letIdaIn() {
+    setPeople([...people, ida])
+  }
+
+  function letNoaGo() {
+    setPeople(people.filter(isNotNoa))
+  }
+
+  function addTip() {
+    setTotal(total + 600)
+  }
+
+  return (
+    <View>
+      <BillSplitter
+        onValueChange={rememberShares}
+        people={people}
+        total={total}
+        {...heldShares}
+      />
+      <Button label="Turn around" onPress={turnAround} />
+      <Button label="Ida comes" onPress={letIdaIn} />
+      <Button label="Noa leaves" onPress={letNoaGo} />
+      <Button label="Add a tip" onPress={addTip} />
+    </View>
+  )
+}
+
+function isNotNoa(person: { id: string }) {
+  return person.id != 'noa'
+}
+
+function showParty() {
+  return <Party holdsShares={false} />
+}
+
+function showPartyHeldByApp() {
+  return <Party holdsShares />
+}
+
+async function readBorders({ canvas }: PlayStep) {
+  const borders = canvas.getAllByRole('slider')
+
+  return borders.map(function readShares(border) {
+    return border.getAttribute('aria-valuetext')
+  })
+}
+
+async function keepsAmountsWithTheirPeople(step: PlayStep) {
+  const { canvas, userEvent } = step
+
+  canvas.getByRole('slider').focus()
+  await userEvent.keyboard('{Home}{PageUp}{PageUp}')
+  await expect(await readBorders(step)).toEqual(['Noa 10.00, Ben 50.00'])
+
+  await userEvent.click(canvas.getByRole('button', { name: 'Turn around' }))
+  await expect(await readBorders(step)).toEqual(['Ben 50.00, Noa 10.00'])
+
+  await userEvent.click(canvas.getByRole('button', { name: 'Ida comes' }))
+  await expect(await readBorders(step)).toEqual([
+    'Ben 50.00, Noa 10.00',
+    'Noa 10.00, Ida 0.00',
+  ])
+
+  await userEvent.click(canvas.getByRole('button', { name: 'Noa leaves' }))
+  await expect(await readBorders(step)).toEqual(['Ben 60.00, Ida 0.00'])
+}
+
+async function tellsTheAppAfterATip(step: PlayStep) {
+  const { canvas, userEvent } = step
+
+  tellApp.mockClear()
+  canvas.getByRole('slider').focus()
+  await userEvent.keyboard('{Home}{PageUp}{PageUp}')
+  tellApp.mockClear()
+
+  await userEvent.click(canvas.getByRole('button', { name: 'Add a tip' }))
+
+  await expect(await readBorders(step)).toEqual(['Noa 11.00, Ben 55.00'])
+  await expect(tellApp).toHaveBeenCalledTimes(1)
+  await expect(tellApp).toHaveBeenCalledWith({ noa: 1100, ben: 5500 })
+}
+
+// An app that writes `value` anew on every screen and never takes an answer.
+function StubbornApp() {
+  const [answerCount, setAnswerCount] = useState(0)
+
+  function countAnswer() {
+    setAnswerCount(answerCount + 1)
+  }
+
+  return (
+    <View>
+      <BillSplitter
+        onValueChange={countAnswer}
+        people={[noa, ben]}
+        total={6600}
+        value={{ noa: 1000, ben: 5000 }}
+      />
+      <Text>{`Answers: ${answerCount}`}</Text>
+    </View>
+  )
+}
+
+function showStubbornApp() {
+  return <StubbornApp />
+}
+
+async function tellsAStubbornAppOnce(step: PlayStep) {
+  await waitForWidth()
+  await waitForWidth()
+
+  await expect(step.canvas.getByText('Answers: 1')).toBeVisible()
+  await expect(await readBorders(step)).toEqual(['Noa 11.00, Ben 55.00'])
+}
+
+export const NoEndlessAnswers: Story = {
+  render: showStubbornApp,
+  play: tellsAStubbornAppOnce,
+}
+
+export const PeopleComeAndGo: Story = {
+  render: showParty,
+  play: keepsAmountsWithTheirPeople,
+}
+
+export const PeopleComeAndGoHeldByApp: Story = {
+  render: showPartyHeldByApp,
+  play: keepsAmountsWithTheirPeople,
+}
+
+export const TipAdded: Story = {
+  render: showParty,
+  play: tellsTheAppAfterATip,
+}
+
+export const TipAddedHeldByApp: Story = {
+  render: showPartyHeldByApp,
+  play: tellsTheAppAfterATip,
 }
 
 export const Dragged: Story = {
