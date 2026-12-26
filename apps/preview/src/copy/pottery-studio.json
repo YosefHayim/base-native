@@ -1,0 +1,167 @@
+{
+  "name": "Kiln Street",
+  "today": "Tuesday 6 April",
+  "teacherInitials": ["EI", "JL", "PN"],
+  "newLabel": "New",
+  "newMenuTitle": "Add to the studio",
+  "newChoices": ["Class", "Member", "Kiln firing"],
+  "pauseBookings": "Pause bookings",
+
+  "classesTitle": "Classes",
+  "classesLine": "Two rooms, eight wheels",
+  "todayTab": "Today",
+  "tomorrowTab": "Tomorrow",
+  "classDays": [
+    {
+      "id": "today",
+      "classes": [
+        {
+          "hour": "10:00",
+          "name": "First bowl",
+          "teacher": "Ella Ito",
+          "seats": "3 left",
+          "status": "open"
+        },
+        {
+          "hour": "14:30",
+          "name": "Glaze table",
+          "teacher": "Jonas Lind",
+          "seats": "Full",
+          "status": "full"
+        },
+        {
+          "hour": "18:00",
+          "name": "Open wheel",
+          "teacher": "Priya Nair",
+          "seats": "Cancelled",
+          "status": "cancelled"
+        }
+      ]
+    },
+    {
+      "id": "tomorrow",
+      "classes": [
+        {
+          "hour": "09:00",
+          "name": "Handles and spouts",
+          "teacher": "Jonas Lind",
+          "seats": "5 left",
+          "status": "open"
+        },
+        {
+          "hour": "13:00",
+          "name": "First bowl",
+          "teacher": "Ella Ito",
+          "seats": "1 left",
+          "status": "open"
+        },
+        {
+          "hour": "18:00",
+          "name": "Open wheel",
+          "teacher": "Priya Nair",
+          "seats": "Full",
+          "status": "full"
+        }
+      ]
+    }
+  ],
+
+  "bookTitle": "Book a class",
+  "bookLine": "You can cancel until the evening before.",
+  "nameLabel": "Name",
+  "nameHint": "Who is coming?",
+  "classLabel": "Class",
+  "bookableClasses": ["First bowl", "Glaze table", "Open wheel"],
+  "seatsLabel": "Seats",
+  "payments": [
+    { "id": "now", "name": "Pay now" },
+    { "id": "studio", "name": "Pay at the studio" }
+  ],
+  "apronLabel": "Lend me an apron",
+  "bookButton": "Book",
+  "bookDialogTitle": "Book this class?",
+  "bookDialogMessage": "Tuesday 6 April, 10:00. We hold the seats for you.",
+  "bookDialogClose": "Close",
+  "bookDialogConfirm": "Book it",
+  "bookDialogBack": "Go back",
+
+  "seatsTitle": "Seats taken",
+  "seatsAmount": "86",
+  "seatsChange": "12 more than last week",
+  "seatsWeeks": [
+    {
+      "name": "This week",
+      "readings": [
+        { "label": "Tue", "amount": 14 },
+        { "label": "Wed", "amount": 11 },
+        { "label": "Thu", "amount": 16 },
+        { "label": "Fri", "amount": 17 },
+        { "label": "Sat", "amount": 28 }
+      ]
+    },
+    {
+      "name": "Last week",
+      "readings": [
+        { "label": "Tue", "amount": 12 },
+        { "label": "Wed", "amount": 10 },
+        { "label": "Thu", "amount": 13 },
+        { "label": "Fri", "amount": 15 },
+        { "label": "Sat", "amount": 24 }
+      ]
+    }
+  ],
+
+  "chatName": "Lena Fischer",
+  "chatInitials": "LF",
+  "chatLine": "Member since March",
+  "chatQuestion": "Is my blue bowl out of the kiln?",
+  "chatAnswer": "It is, and it looks great. Shelf 4, by the door.",
+  "chatThanks": "I'll pick it up on Thursday!",
+  "chatFieldLabel": "Message to Lena",
+  "chatPlaceholder": "Write a message",
+  "chatSend": "Send",
+
+  "memberTitle": "Studio member",
+  "memberLine": "Work at your own pace, any day",
+  "monthly": "Monthly",
+  "yearly": "Yearly",
+  "monthlyPrice": "$64",
+  "yearlyPrice": "$54",
+  "monthlyNote": "a month",
+  "yearlyNote": "a month, paid yearly",
+  "memberParts": [
+    "Open wheel, all week",
+    "One shelf of your own",
+    "Two firings a month"
+  ],
+  "memberJoin": "Become a member",
+
+  "kilnTitle": "Kiln 2",
+  "kilnLine": "Glaze firing, 64% done",
+  "kilnAmount": 64,
+  "kilnWarningTitle": "Keep the door closed",
+  "kilnWarning": "It is 640 °C inside. Safe to open at 21:00.",
+  "kilnTop": "Top temperature",
+  "kilnUnit": "°C",
+  "kilnCoolLabel": "Tell me when it's cool",
+  "kilnNightLabel": "Fire at night only",
+
+  "review": "I came for one evening and stayed for a year. My kitchen shelf is full.",
+  "reviewStudent": "Tomás Vidal, student since 2026",
+
+  "visitTitle": "Your first visit",
+  "visitQuestions": [
+    {
+      "question": "What should I wear?",
+      "answer": "Anything that may get wet. We have aprons."
+    },
+    {
+      "question": "When is my bowl ready?",
+      "answer": "About three weeks after your class."
+    },
+    {
+      "question": "Can I bring a friend?",
+      "answer": "Yes. Book two seats, side by side."
+    }
+  ]
+}

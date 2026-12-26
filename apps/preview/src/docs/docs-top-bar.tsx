@@ -99,6 +99,11 @@ export function DocsTopBar({ isMenuOpen, onMenuToggle }: DocsTopBarProps) {
             label={en.topComponentsLink}
           />
           <TopLink
+            href="/theme"
+            isCurrent={pathname == '/theme'}
+            label={en.themeLink}
+          />
+          <TopLink
             href={githubUrl}
             isCurrent={false}
             label={en.topGithubLink}

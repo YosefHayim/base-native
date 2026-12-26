@@ -1,0 +1,27 @@
+import { createElement, type ReactNode } from 'react'
+
+// React Native styles have no sticky position, so the web version is a plain div.
+
+interface StickyBoxProps {
+  place: 'side' | 'top'
+  children: ReactNode
+}
+
+export function StickyBox({ place, children }: StickyBoxProps) {
+  return createElement('div', { style: places[place] }, children)
+}
+
+const places = {
+  side: {
+    alignSelf: 'flex-start',
+    flexShrink: 0,
+    position: 'sticky',
+    top: 24,
+    width: 232,
+  },
+  top: {
+    position: 'sticky',
+    top: 0,
+    zIndex: 1,
+  },
+}
