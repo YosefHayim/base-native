@@ -43,6 +43,25 @@ jobs:
           pnpm typecheck
           pnpm test
 
+      - name: Every copied control fits a new Expo 58 app
+        run: |
+          npm pack ./packages/ui --pack-destination "$RUNNER_TEMP"
+          control_names=$(node -p "Object.keys(require('./packages/ui/package.json').exports).map((path) => path.replace('./', '')).join('\n')")
+
+          cd "$RUNNER_TEMP"
+          npm pack expo-template-blank-typescript@58.0.41
+          mkdir expo-app
+          tar -xzf expo-template-blank-typescript-58.0.41.tgz -C expo-app --strip-components=1
+
+          cd expo-app
+          npm install --no-audit --no-fund "$RUNNER_TEMP"/base-native-*.tgz
+
+          for control_name in $control_names; do
+            ./node_modules/.bin/base-native add "$control_name" > /dev/null
+          done
+
+          npx --no-install tsc --noEmit
+
   notify:
     name: CI notify
     needs: checks

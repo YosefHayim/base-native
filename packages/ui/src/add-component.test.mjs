@@ -61,6 +61,13 @@ function listsTheButtonAndItsLocalImports() {
   expect(names).toContain('entrance.tsx')
 }
 
+function listsTheWebVersionOfAFile() {
+  const files = listComponentFiles(sourceDirectory, 'thumb-menu')
+
+  expect(files).toContain(join(sourceDirectory, 'thumb-menu-page.ts'))
+  expect(files).toContain(join(sourceDirectory, 'thumb-menu-page.web.ts'))
+}
+
 function copiesTheButtonIntoTheDestination() {
   const destinationDirectory = mkdtempSync(join(tmpdir(), 'base-native-add-'))
 
@@ -96,6 +103,7 @@ describe('listComponentFiles', function describeListComponentFiles() {
     'lists the button and its local imports',
     listsTheButtonAndItsLocalImports,
   )
+  test('lists the web version of a file too', listsTheWebVersionOfAFile)
 })
 
 function copiesTheButtonAgainWhenTheCopyMatches() {
