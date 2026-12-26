@@ -35,9 +35,8 @@ interface SignaturePadProps {
   value?: readonly SignatureStroke[]
   defaultValue?: readonly SignatureStroke[]
   onValueChange?: (strokes: readonly SignatureStroke[]) => void
-  onEnd?: (strokes: readonly SignatureStroke[]) => void
   onStrokeStart?: () => void
-  onStrokeEnd?: () => void
+  onStrokeEnd?: (strokes: readonly SignatureStroke[]) => void
   disabled?: boolean
   invalid?: boolean
   placeholder?: string
@@ -63,7 +62,6 @@ export function SignaturePad({
   value,
   defaultValue = NO_STROKES,
   onValueChange,
-  onEnd,
   onStrokeStart,
   onStrokeEnd,
   disabled = false,
@@ -144,8 +142,7 @@ export function SignaturePad({
     pointsInHand.current = []
     setStrokeInHand([])
     changeStrokes(nextStrokes)
-    onEnd?.(nextStrokes)
-    onStrokeEnd?.()
+    onStrokeEnd?.(nextStrokes)
   }
 
   function undoStroke() {

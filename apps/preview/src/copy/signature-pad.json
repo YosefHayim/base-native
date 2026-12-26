@@ -1,6 +1,6 @@
 {
   "title": "Signature pad",
-  "description": "A place to sign with a finger or a mouse. The strokes can be saved, shown again and sent as a picture. In a page that scrolls, stop the page from onStrokeStart to onStrokeEnd, or it moves under the finger on an iPhone.",
+  "description": "A place to sign with a finger or a mouse. The strokes can be saved, shown again and sent as a picture. If the page around it still scrolls while someone signs, stop it from onStrokeStart to onStrokeEnd.",
   "label": "Signature",
   "showcase": {
     "title": "Parcel for flat 4B",
@@ -38,7 +38,7 @@
   },
   "installCommand": "npx base-native add signature-pad",
   "manualImport": "import { SignaturePad } from 'base-native/signature-pad'",
-  "codeSample": "import {\n  SignaturePad,\n  type SignatureStroke,\n  writeSignatureSvg,\n} from 'base-native/signature-pad'\nimport { useState } from 'react'\n\ninterface DeliverySignatureProps {\n  onSigned: (picture: string) => void\n}\n\nexport function DeliverySignature({ onSigned }: DeliverySignatureProps) {\n  const [strokes, setStrokes] = useState<readonly SignatureStroke[]>([])\n\n  function handleEnd(finishedStrokes: readonly SignatureStroke[]) {\n    onSigned(writeSignatureSvg(finishedStrokes))\n  }\n\n  return (\n    <SignaturePad\n      label=\"Signature\"\n      value={strokes}\n      onEnd={handleEnd}\n      onValueChange={setStrokes}\n    />\n  )\n}",
+  "codeSample": "import {\n  SignaturePad,\n  type SignatureStroke,\n  writeSignatureSvg,\n} from 'base-native/signature-pad'\nimport { useState } from 'react'\n\ninterface DeliverySignatureProps {\n  onSigned: (picture: string) => void\n}\n\nexport function DeliverySignature({ onSigned }: DeliverySignatureProps) {\n  const [strokes, setStrokes] = useState<readonly SignatureStroke[]>([])\n\n  function handleStrokeEnd(finishedStrokes: readonly SignatureStroke[]) {\n    onSigned(writeSignatureSvg(finishedStrokes))\n  }\n\n  return (\n    <SignaturePad\n      label=\"Signature\"\n      value={strokes}\n      onStrokeEnd={handleStrokeEnd}\n      onValueChange={setStrokes}\n    />\n  )\n}",
   "api": [
     {
       "name": "label",
@@ -61,19 +61,14 @@
       "notes": "Runs after each finished stroke, and after undo and clear."
     },
     {
-      "name": "onEnd",
-      "kind": "(strokes: readonly SignatureStroke[]) => void",
-      "notes": "Runs only when the finger or the mouse button is lifted."
-    },
-    {
       "name": "onStrokeStart",
       "kind": "() => void",
-      "notes": "Runs when a stroke begins. Give the ScrollView around the pad scrollEnabled={false} here."
+      "notes": "Runs when a stroke begins. This is the place to set scrollEnabled={false} on a ScrollView around the pad."
     },
     {
       "name": "onStrokeEnd",
-      "kind": "() => void",
-      "notes": "Runs when a stroke ends, also when the phone interrupts it. Let the page scroll again here."
+      "kind": "(strokes: readonly SignatureStroke[]) => void",
+      "notes": "Runs when a stroke ends, also when the phone interrupts it, but not after undo or clear."
     },
     {
       "name": "disabled",
