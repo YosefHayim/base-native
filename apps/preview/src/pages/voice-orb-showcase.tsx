@@ -1,0 +1,201 @@
+import { theme } from 'base-native/theme'
+import { VoiceOrb, type VoiceOrbState } from 'base-native/voice-orb'
+import { useEffect, useState } from 'react'
+import { StyleSheet, Text, View } from 'react-native'
+
+import copy from '@/copy/voice-orb.json'
+import { ShowcaseSheet } from '@/docs/showcase-sheet'
+
+interface SpokenWord {
+  word: string
+  levels: readonly number[]
+}
+
+interface RecordedMoment {
+  state: VoiceOrbState
+  level: number
+  question: string
+  answer: string
+}
+
+const MOMENT_MILLISECONDS = 95
+const THINKING_MOMENTS = 24
+
+const restingMoment: RecordedMoment = {
+  state: 'idle',
+  level: 0,
+  question: '',
+  answer: '',
+}
+
+export function VoiceOrbShowcase() {
+  const [momentIndex, setMomentIndex] = useState(0)
+  const [isPlaying, setIsPlaying] = useState(false)
+
+  const moment = recording[momentIndex] ?? restingMoment
+  const isAtEnd = momentIndex == recording.length - 1
+
+  useEffect(
+    function playRecording() {
+      if (isPlaying == false || isAtEnd) {
+        return
+      }
+
+      const nextMoment = setTimeout(function showNextMoment() {
+        setMomentIndex(momentIndex + 1)
+      }, MOMENT_MILLISECONDS)
+
+      return function cancelNextMoment() {
+        clearTimeout(nextMoment)
+      }
+    },
+    [isAtEnd, isPlaying, momentIndex],
+  )
+
+  function startOrStop(nextState: VoiceOrbState) {
+    setMomentIndex(0)
+    setIsPlaying(nextState == 'listening')
+  }
+
+  function pickIdleLabel() {
+    if (isAtEnd) {
+      return copy.showcaseAgain
+    }
+
+    return copy.showcaseStart
+  }
+
+  return (
+    <ShowcaseSheet>
+      <View style={looks.heading}>
+        <Text style={looks.title}>{copy.showcaseTitle}</Text>
+        <Text style={looks.time}>{copy.showcaseTime}</Text>
+      </View>
+
+      <VoiceOrb
+        idleLabel={pickIdleLabel()}
+        level={moment.level}
+        listeningLabel={copy.showcaseListening}
+        onStateChange={startOrStop}
+        size="lg"
+        speakingLabel={copy.showcaseSpeaking}
+        state={moment.state}
+        stopLabel={copy.showcaseStop}
+        thinkingLabel={copy.showcaseThinking}
+      />
+
+      <View style={looks.words}>
+        {momentIndex == 0 && (
+          <Text style={looks.hint}>{copy.showcaseHint}</Text>
+        )}
+
+        <Text style={looks.question}>{moment.question}</Text>
+        <Text style={looks.answer}>{moment.answer}</Text>
+      </View>
+    </ShowcaseSheet>
+  )
+}
+
+const recording = buildRecording()
+
+// Each word appears with the first sound of it.
+function buildRecording(): RecordedMoment[] {
+  const question = joinWords(copy.showcaseQuestion)
+  const answer = joinWords(copy.showcaseAnswer)
+  const moments = [restingMoment]
+
+  for (const heard of listSounds(copy.showcaseQuestion)) {
+    moments.push({
+      state: 'listening',
+      level: heard.level,
+      question: heard.words,
+      answer: '',
+    })
+  }
+
+  const thinking: RecordedMoment = {
+    state: 'thinking',
+    level: 0,
+    question,
+    answer: '',
+  }
+
+  moments.push(...Array(THINKING_MOMENTS).fill(thinking))
+
+  for (const said of listSounds(copy.showcaseAnswer)) {
+    moments.push({
+      state: 'speaking',
+      level: said.level,
+      question,
+      answer: said.words,
+    })
+  }
+
+  moments.push({ state: 'idle', level: 0, question, answer })
+
+  return moments
+}
+
+function listSounds(spokenWords: readonly SpokenWord[]) {
+  const sounds = []
+
+  for (const [wordIndex, spokenWord] of spokenWords.entries()) {
+    const wordsSoFar = spokenWords.slice(0, wordIndex + 1)
+
+    for (const level of spokenWord.levels) {
+      sounds.push({ level, words: joinWords(wordsSoFar) })
+    }
+  }
+
+  return sounds
+}
+
+function joinWords(spokenWords: readonly SpokenWord[]): string {
+  const words = spokenWords.map(function readWord(spokenWord) {
+    return spokenWord.word
+  })
+
+  return words.join(' ')
+}
+
+const looks = StyleSheet.create({
+  heading: {
+    flexDirection: 'row',
+    alignItems: 'baseline',
+    justifyContent: 'space-between',
+  },
+  title: {
+    color: theme.foreground,
+    fontSize: 20,
+    fontWeight: '600',
+    letterSpacing: -0.4,
+  },
+  time: {
+    color: theme.mutedForeground,
+    fontSize: 13,
+    fontVariant: ['tabular-nums'],
+  },
+  words: {
+    minHeight: 128,
+    gap: 8,
+  },
+  hint: {
+    color: theme.mutedForeground,
+    fontSize: 15,
+    lineHeight: 22,
+    textAlign: 'center',
+  },
+  question: {
+    color: theme.foreground,
+    fontSize: 17,
+    fontWeight: '500',
+    letterSpacing: -0.2,
+    lineHeight: 24,
+  },
+  answer: {
+    color: theme.mutedForeground,
+    fontSize: 17,
+    letterSpacing: -0.2,
+    lineHeight: 24,
+  },
+})

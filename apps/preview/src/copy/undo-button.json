@@ -1,0 +1,119 @@
+{
+  "title": "Undo button",
+  "description": "A button that counts down before it acts, so a second press takes it back.",
+  "undo": "Undo",
+  "showcase": {
+    "client": "Halden Studio",
+    "number": "Invoice 0147",
+    "rows": [
+      { "name": "Brand guidelines", "price": "€2,400.00" },
+      { "name": "Icon set, 24 icons", "price": "€960.00" }
+    ],
+    "total": "Due 14 April 2027",
+    "totalPrice": "€3,360.00",
+    "send": "Send invoice to Halden Studio",
+    "sendAgain": "Send it once more",
+    "sent": "Sent",
+    "draftLine": "Goes to accounts@halden.example",
+    "sendingLine": "Leaves when the line has closed",
+    "sentLine": "Sent to accounts@halden.example"
+  },
+  "looksTitle": "Look",
+  "looksNote": "variant sets the color, size the height. The button keeps its width while its words change.",
+  "deleteName": "Destructive",
+  "deleteApi": "variant=\"destructive\"",
+  "deleteLabel": "Delete 12 photos",
+  "deleteDone": "Deleted",
+  "archiveName": "Outline, large, ten seconds",
+  "archiveApi": "variant=\"outline\" size=\"lg\"\nseconds={10}",
+  "archiveLabel": "Archive the Lisbon trip",
+  "archiveDone": "Archived",
+  "leaveName": "Secondary, small",
+  "leaveApi": "variant=\"secondary\" size=\"sm\"",
+  "leaveLabel": "Leave the group",
+  "leaveDone": "You left",
+  "holdTitle": "Held by your app",
+  "holdNote": "With counting your app can take it back too. Here a change to the message does.",
+  "messageName": "Editing stops the sending",
+  "messageApi": "counting={isSending}\nonCountingChange={setIsSending}",
+  "messageLabel": "Message to Inês",
+  "messageText": "Table for four at eight, by the window.",
+  "messagePlaceholder": "Write a message",
+  "messageSend": "Send",
+  "messageSent": "Sent",
+  "sampleLabel": "Send invoice",
+  "sampleSeconds": "3",
+  "playgroundLabel": "Send invoice",
+  "playgroundAgain": "Send it again",
+  "playgroundDone": "Sent",
+  "installCommand": "npx base-native add undo-button",
+  "manualImport": "import { UndoButton } from 'base-native/undo-button'",
+  "codeSample": "import { UndoButton } from 'base-native/undo-button'\nimport { useState } from 'react'\nimport { Text, View } from 'react-native'\n\nexport function SendInvoice() {\n  const [isSent, setIsSent] = useState(false)\n\n  function sendInvoice() {\n    setIsSent(true)\n  }\n\n  return (\n    <View>\n      <UndoButton\n        doneLabel=\"Sent\"\n        label=\"Send invoice\"\n        onCommit={sendInvoice}\n      />\n\n      {isSent && <Text>On its way to Halden Studio</Text>}\n    </View>\n  )\n}",
+  "api": [
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "What the button does. Required."
+    },
+    {
+      "name": "onCommit",
+      "kind": "() => void",
+      "notes": "Runs once, when the time is over and nobody took it back. If the button leaves the screen before that, the countdown stops and this never runs. Required."
+    },
+    {
+      "name": "seconds",
+      "kind": "number",
+      "notes": "How long it waits. Default 5. A change during a countdown starts it over."
+    },
+    {
+      "name": "counting",
+      "kind": "boolean",
+      "notes": "Whether it counts down, when your app decides. After onCommit it shows doneLabel until your app sets this to false."
+    },
+    {
+      "name": "onCountingChange",
+      "kind": "(isCounting: boolean) => void",
+      "notes": "Runs when a press starts the countdown or takes it back, and when the time is over, just before onCommit."
+    },
+    {
+      "name": "undoLabel",
+      "kind": "string",
+      "notes": "The word during the countdown. Default Undo."
+    },
+    {
+      "name": "doneLabel",
+      "kind": "string",
+      "notes": "Shows for a moment when it has run. Default Done."
+    },
+    {
+      "name": "startedLabel",
+      "kind": "string",
+      "notes": "What a screen reader says once when a press starts the countdown. Default \"5 seconds to undo\", with your seconds."
+    },
+    {
+      "name": "undoneLabel",
+      "kind": "string",
+      "notes": "What a screen reader says when a press took it back. Default Undone."
+    },
+    {
+      "name": "variant",
+      "kind": "primary | destructive | outline | secondary",
+      "notes": "The color. Default primary."
+    },
+    {
+      "name": "size",
+      "kind": "sm | md | lg",
+      "notes": "The height, the same as Button. Default md."
+    },
+    {
+      "name": "disabled",
+      "kind": "boolean",
+      "notes": "Blocks the start. A countdown that is already running can still be taken back. Off by default."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a width."
+    }
+  ]
+}

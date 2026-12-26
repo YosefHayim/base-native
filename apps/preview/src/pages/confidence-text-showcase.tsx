@@ -1,0 +1,112 @@
+import { Button } from 'base-native/button'
+import {
+  type ConfidencePart,
+  ConfidenceText,
+} from 'base-native/confidence-text'
+import { theme } from 'base-native/theme'
+import { useState } from 'react'
+import { StyleSheet, Text, View } from 'react-native'
+
+import copy from '@/copy/confidence-text.json'
+import { ShowcaseSheet } from '@/docs/showcase-sheet'
+
+const noticePartIndex = 1
+
+const firstAnswer: ConfidencePart[] = [
+  { text: copy.showcaseStart },
+  { ...copy.showcaseNotice, confidence: 'unsure' },
+  { text: copy.showcaseMiddle },
+  { ...copy.showcasePainting, confidence: 'guess' },
+  { text: copy.end },
+]
+
+export function ConfidenceTextShowcase() {
+  const [answer, setAnswer] = useState(firstAnswer)
+  const [openPart, setOpenPart] = useState<number | null>(null)
+
+  function checkPart(partIndex: number) {
+    const checkedPart = pickCheckedPart(partIndex)
+
+    setAnswer(answer.with(partIndex, checkedPart))
+  }
+
+  function startAgain() {
+    setOpenPart(null)
+    setAnswer(firstAnswer)
+  }
+
+  return (
+    <ShowcaseSheet>
+      <View style={looks.heading}>
+        <Text style={looks.quiet}>{copy.showcaseTitle}</Text>
+        <Text style={looks.question}>{copy.showcaseQuestion}</Text>
+      </View>
+
+      <ConfidenceText
+        onCheck={checkPart}
+        onOpenPartChange={setOpenPart}
+        openPart={openPart}
+        parts={answer}
+      />
+
+      <View style={looks.footer}>
+        <Text style={[looks.quiet, looks.source]}>{copy.showcaseSource}</Text>
+
+        {answer != firstAnswer && (
+          <Button
+            entrance="none"
+            label={copy.showcaseRestart}
+            onPress={startAgain}
+            size="xs"
+            style={looks.restart}
+            variant="ghost"
+          />
+        )}
+      </View>
+    </ShowcaseSheet>
+  )
+}
+
+function pickCheckedPart(partIndex: number): ConfidencePart {
+  if (partIndex == noticePartIndex) {
+    return { ...copy.showcaseNoticeChecked, confidence: 'likely' }
+  }
+
+  return { ...copy.showcasePaintingChecked, confidence: 'likely' }
+}
+
+const looks = StyleSheet.create({
+  heading: {
+    gap: 4,
+  },
+  question: {
+    color: theme.foreground,
+    fontSize: 20,
+    fontWeight: '600',
+    letterSpacing: -0.4,
+    lineHeight: 26,
+  },
+  quiet: {
+    color: theme.mutedForeground,
+    fontSize: 13,
+  },
+  footer: {
+    minHeight: 41,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 8,
+    marginTop: -8,
+    marginBottom: -8,
+    paddingTop: 12,
+    borderTopWidth: StyleSheet.hairlineWidth,
+    borderTopColor: theme.border,
+  },
+  source: {
+    flexShrink: 1,
+  },
+  // The words of a ghost button end at the edge of the sheet, not its plate.
+  restart: {
+    marginEnd: -8,
+  },
+})

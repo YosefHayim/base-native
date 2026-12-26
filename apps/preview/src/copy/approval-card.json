@@ -1,0 +1,130 @@
+{
+  "title": "Approval card",
+  "description": "Shows what an agent wants to change, and waits until you hold to approve.",
+  "showcaseDays": [
+    { "id": "thursday", "name": "Thu 11 March" },
+    { "id": "friday", "name": "Fri 12 March" }
+  ],
+  "showcaseReview": { "time": "10:00", "name": "Budget" },
+  "showcaseLunch": { "time": "13:00", "name": "Lunch, Maya" },
+  "showcaseOldVisit": { "time": "14:30", "name": "Dentist" },
+  "showcaseNewVisit": { "time": "09:15", "name": "Dentist" },
+  "showcaseTitle": "Calendar agent wants to make 2 changes",
+  "showcaseReason": "Dr. Levin is away on Thursday.",
+  "showcaseChanges": [
+    {
+      "label": "Dentist, Dr. Levin",
+      "before": "Thu 11, 14:30",
+      "after": "Fri 12, 09:15"
+    },
+    {
+      "label": "Reminder",
+      "before": "1 hour before",
+      "after": "1 day before"
+    }
+  ],
+  "showcaseRisk": "Low risk. Easy to move again.",
+  "showcaseHint": "Let go early and nothing changes",
+  "showcaseAgain": "Ask me again",
+  "sampleTitle": "Move the dentist",
+  "sampleChanges": [
+    { "label": "Dr. Levin", "before": "Thu 14:30", "after": "Fri 09:15" }
+  ],
+  "sampleTime": "14:32",
+  "riskTitle": "Risk",
+  "riskNote": "It is written out, and it sets how long the hold takes.",
+  "lowName": "Low",
+  "lowApi": "risk=\"low\"",
+  "lowCardTitle": "Mail agent wants to send 1 email",
+  "lowChanges": [
+    { "label": "To", "after": "maya@northwind.example" },
+    { "label": "Message", "after": "Friday works. See you at 13:00." }
+  ],
+  "highName": "High",
+  "highApi": "risk=\"high\"\nriskLabel=\"High risk. This can't be undone.\"",
+  "highCardTitle": "Files agent wants to free 48 GB",
+  "highChanges": [
+    { "label": "Deleted folder", "before": "Raw footage 2024" },
+    { "label": "Free space", "before": "3 GB", "after": "51 GB" }
+  ],
+  "highRisk": "High risk. This can't be undone.",
+  "answerTitle": "Answers",
+  "answerNote": "What is true now stays clear. The rest is crossed out.",
+  "approvedName": "Approved",
+  "approvedApi": "defaultValue=\"approved\"",
+  "declinedName": "Declined",
+  "declinedApi": "defaultValue=\"declined\"",
+  "expiredName": "Expired",
+  "expiredApi": "defaultValue=\"expired\"",
+  "answerCardTitle": "Shop agent wants to change an order",
+  "answerChanges": [
+    { "label": "Oat milk", "before": "2 cartons", "after": "4 cartons" }
+  ],
+  "approvedTime": "9:15",
+  "expiredTime": "9:30",
+  "installCommand": "npx base-native add approval-card",
+  "manualImport": "import { ApprovalCard } from 'base-native/approval-card'",
+  "codeSample": "import { ApprovalCard } from 'base-native/approval-card'\n\nexport function MoveDentist() {\n  return (\n    <ApprovalCard\n      changes={[\n        {\n          label: 'Dentist, Dr. Levin',\n          before: 'Thu 11, 14:30',\n          after: 'Fri 12, 09:15',\n        },\n        {\n          label: 'Reminder',\n          before: '1 hour before',\n          after: '1 day before',\n        },\n      ]}\n      description=\"Dr. Levin is away on Thursday.\"\n      title=\"Calendar agent wants to make 2 changes\"\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "title",
+      "kind": "string",
+      "notes": "Who wants to do what. Required."
+    },
+    {
+      "name": "changes",
+      "kind": "ApprovalChange[]",
+      "notes": "What would change. Each has its own label, and before, after or both: only after is something new, only before is something that goes away. Required."
+    },
+    {
+      "name": "description",
+      "kind": "string",
+      "notes": "Why the agent asks."
+    },
+    {
+      "name": "icon",
+      "kind": "ReactNode",
+      "notes": "The mark of the agent, about 18 wide. A pencil by default."
+    },
+    {
+      "name": "risk",
+      "kind": "low | medium | high",
+      "notes": "How much can go wrong. More risk is a longer hold: 0.8, 1.3 or 2.2 seconds. High is drawn in the destructive color. Default low."
+    },
+    {
+      "name": "riskLabel",
+      "kind": "string",
+      "notes": "The risk in words. Default Low risk, Medium risk or High risk."
+    },
+    {
+      "name": "value",
+      "kind": "waiting | approved | declined | expired",
+      "notes": "The answer, when your app holds it."
+    },
+    {
+      "name": "defaultValue",
+      "kind": "waiting | approved | declined | expired",
+      "notes": "The answer at the start, when the card holds it. Default waiting."
+    },
+    {
+      "name": "onValueChange",
+      "kind": "(value: ApprovalValue) => void",
+      "notes": "Runs with approved after a full hold, and with declined after a press on Decline. The card never expires by itself: your app sets that."
+    },
+    {
+      "name": "timeLabel",
+      "kind": "string",
+      "notes": "The time beside the answer. By default the moment of the press."
+    },
+    {
+      "name": "labels",
+      "kind": "Partial<ApprovalLabels>",
+      "notes": "Your own words: hold, pressAgain, hint, decline, approved, declined, expired, before and after. English by default."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a width."
+    }
+  ]
+}

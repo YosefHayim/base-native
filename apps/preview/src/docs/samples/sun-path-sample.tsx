@@ -1,0 +1,25 @@
+import { SunPath } from 'base-native/sun-path'
+import { StyleSheet } from 'react-native'
+
+import copy from '@/copy/sun-path.json'
+
+export function SunPathSample() {
+  return (
+    <SunPath
+      draggable={false}
+      label={copy.showcaseLabel}
+      size="sm"
+      style={looks.sky}
+      sunrise={371}
+      sunset={1265}
+      value={1200}
+    />
+  )
+}
+
+const looks = StyleSheet.create({
+  sky: {
+    width: 200,
+    alignSelf: 'center',
+  },
+})

@@ -1,0 +1,29 @@
+import { MoodSlider } from 'base-native/mood-slider'
+
+import copy from '@/copy/mood-slider.json'
+
+import {
+  changesSetting,
+  createPlayground,
+} from '../playground-section/playground'
+
+const sliderWidth = { width: 280 }
+
+export const moodSliderPlayground = createPlayground({
+  control: MoodSlider,
+  apiRows: copy.api,
+  importsByPath: {
+    'base-native/mood-slider': { MoodSlider },
+  },
+  start: (
+    <MoodSlider
+      label={copy.freeLabel}
+      value={70}
+      onValueChange={changesSetting('value')}
+      step={1}
+      style={sliderWidth}
+    />
+  ),
+  leavesOut: ['defaultValue'],
+  kinds: { step: { type: 'number', least: 1, most: 50, step: 1 } },
+})

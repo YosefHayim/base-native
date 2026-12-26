@@ -1,0 +1,96 @@
+{
+  "title": "Envelope",
+  "description": "A sealed envelope. A press breaks the seal, the flap turns open, and the letter rises out and unfolds.",
+  "showcaseSender": "From Ida and Jonas",
+  "showcaseDelivered": "Came on 14 May 2027",
+  "showcaseSealLetter": "J",
+  "showcaseOpen": "Open the letter from Ida and Jonas",
+  "showcaseClose": "Put it back",
+  "showcaseGreeting": "Dear Noa, come to",
+  "showcaseTitle": "Dinner on the roof",
+  "showcaseDate": "Saturday 5 June 2027, 19:30",
+  "showcasePlace": "Mill Street 14, fifth floor. Bring a jumper, we have the wine.",
+  "showcaseYes": "I'll be there",
+  "showcaseNo": "I can't",
+  "showcaseChange": "Change",
+  "showcaseYesAnswer": "Ida keeps a chair for you",
+  "showcaseNoAnswer": "Ida knows, maybe next time",
+  "showcaseWaiting": "Please answer by 28 May",
+  "wayTitle": "Who opens it",
+  "wayNote": "The person, or your app with open.",
+  "sealedName": "Sealed",
+  "sealedApi": "sealLetter=\"M\"",
+  "sealedLetter": "M",
+  "sealedTitle": "Thank you, Tomás",
+  "sealedText": "The shelves are straight and the cat approves. Lunch is on me, any Friday in July.",
+  "sealedSender": "Marta",
+  "appName": "Opened by your app",
+  "appApi": "open={isOpen}\nonOpenChange={setIsOpen}",
+  "appLetter": "K",
+  "appTitle": "Seat 12, row F",
+  "appText": "Gift voucher for The Tempest, Halden Theatre, 9 October 2027.",
+  "appCode": "HT-4471-09",
+  "appOpen": "Unwrap the voucher",
+  "appClose": "Seal it again",
+  "letterTitle": "The letter",
+  "letterNote": "The paper is as high as its words, and is folded once to fit.",
+  "longName": "A long letter",
+  "longApi": "defaultOpen",
+  "longLetter": "R",
+  "longTitle": "Porto, 2 March 2027",
+  "longText": "Dear Lia,\n\nThe lemon tree survived the storm. Your grandfather tied it to the drainpipe with his good belt, so he now walks holding his trousers.\n\nThe blue room is yours from the 20th. The window sticks: push at the bottom, not in the middle.\n\nCome hungry.",
+  "longSender": "Your Rosa",
+  "plainName": "Without a letter on the seal",
+  "plainApi": "<Envelope label=\"Open your results\">",
+  "plainOpen": "Open your results",
+  "plainTitle": "You passed",
+  "plainText": "Portuguese B2, 87 of 100 points. Your certificate comes by post before 30 April 2027.",
+  "sampleTitle": "Dinner on the roof",
+  "sampleText": "Saturday 5 June",
+  "playgroundText": "Saturday 5 June 2027, 19:30",
+  "installCommand": "npx base-native add envelope",
+  "manualImport": "import { Envelope } from 'base-native/envelope'",
+  "codeSample": "import { Envelope } from 'base-native/envelope'\nimport { Text } from 'react-native'\n\nexport function Invitation() {\n  return (\n    <Envelope label=\"Open the letter from Jonas\" sealLetter=\"J\">\n      <Text>Dinner on the roof, Saturday 5 June 2027</Text>\n    </Envelope>\n  )\n}",
+  "api": [
+    {
+      "name": "children",
+      "kind": "ReactNode",
+      "notes": "What is on the letter. It can hold buttons, which are out of reach while the envelope is sealed. Required."
+    },
+    {
+      "name": "open",
+      "kind": "boolean",
+      "notes": "Whether the letter is out, when your app decides."
+    },
+    {
+      "name": "defaultOpen",
+      "kind": "boolean",
+      "notes": "Whether the letter is out at the start, when the envelope decides. Off by default."
+    },
+    {
+      "name": "onOpenChange",
+      "kind": "(isOpen: boolean) => void",
+      "notes": "Runs when a press opens or closes the envelope."
+    },
+    {
+      "name": "sealLetter",
+      "kind": "string",
+      "notes": "One letter pressed into the seal. Without it the seal is plain."
+    },
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "What a screen reader says for the sealed envelope. Default Open the letter."
+    },
+    {
+      "name": "closeLabel",
+      "kind": "string",
+      "notes": "The words on the envelope under the open letter. A press there puts it back. Default Put it back."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a width. The envelope is at most 380 wide, and keeps the room it needs to open."
+    }
+  ]
+}

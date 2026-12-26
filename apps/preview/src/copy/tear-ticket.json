@@ -1,0 +1,130 @@
+{
+  "title": "Tear ticket",
+  "description": "A ticket with a stub you tear off along the dots to use it.",
+  "showcase": {
+    "heading": "Tonight",
+    "doors": "Doors open at 20:00",
+    "cinema": "Cinema Aurora",
+    "film": "The Long Thaw",
+    "date": "Fri 12 March 2027",
+    "time": "20:30",
+    "screen": "Screen 2",
+    "seatLabel": "Seat",
+    "seat": "F7",
+    "price": "€11.50",
+    "tear": "Tear off the stub for seat F7",
+    "stamp": "Used 20:14",
+    "hint": "Pull the stub off at the door",
+    "again": "Start with a whole ticket"
+  },
+  "sample": {
+    "title": "Aurora",
+    "detail": "20:30",
+    "seat": "F7"
+  },
+  "layoutTitle": "Layout",
+  "layoutNote": "layout puts the stub at the side or at the bottom.",
+  "horizontalName": "Horizontal",
+  "horizontalApi": "layout=\"horizontal\"",
+  "coatTitle": "Coat check",
+  "coatDetail": "Halden Concert Hall\nWool coat, grey scarf",
+  "coatStubLabel": "Hook",
+  "coatStub": "118",
+  "coatTear": "Tear off the stub for hook 118",
+  "coatStamp": "Collected",
+  "verticalName": "Vertical",
+  "verticalApi": "layout=\"vertical\"",
+  "ferryTitle": "Ferry to Vinga",
+  "ferryDetail": "Fri 14 May 2027, 09:40",
+  "ferryStubLabel": "Pier 4",
+  "ferryStub": "2 adults",
+  "ferryTear": "Tear off the ferry stub",
+  "ferryStamp": "On board",
+  "stateTitle": "State",
+  "stateNote": "The ticket keeps its own state, or your app does with torn.",
+  "usedName": "Already used",
+  "usedApi": "defaultTorn\nstampLabel=\"Used 18:52\"",
+  "usedTitle": "Night swim",
+  "usedDetail": "Tue 9 February 2027",
+  "usedStubLabel": "Locker",
+  "usedStub": "31",
+  "usedStamp": "Used 18:52",
+  "disabledName": "Not open yet",
+  "disabledApi": "disabled",
+  "disabledTitle": "Garden tour",
+  "disabledDetail": "Opens Sat 5 June 2027",
+  "disabledStubLabel": "Group",
+  "disabledStub": "B",
+  "appName": "Torn by your app",
+  "appApi": "torn={isTorn}\nonTornChange={setIsTorn}",
+  "appTitle": "Lunch voucher",
+  "appDetail": "Soup, bread and a drink",
+  "appStubLabel": "Table",
+  "appStub": "12",
+  "appStamp": "Served",
+  "appUse": "Use the voucher",
+  "appBack": "Give it back",
+  "rtlName": "Right to left",
+  "rtlApi": "<DirectionProvider direction=\"rtl\">",
+  "rtlTitle": "קולנוע אורורה",
+  "rtlDetail": "יום שישי, 20:30",
+  "rtlStubLabel": "מושב",
+  "rtlStub": "7",
+  "rtlTear": "תלישת הספח",
+  "rtlStamp": "נוצל",
+  "installCommand": "npx base-native add tear-ticket",
+  "manualImport": "import { TearTicket } from 'base-native/tear-ticket'",
+  "codeSample": "import { TearTicket } from 'base-native/tear-ticket'\nimport { useState } from 'react'\nimport { Text } from 'react-native'\n\nexport function CinemaTicket() {\n  const [isTorn, setIsTorn] = useState(false)\n\n  return (\n    <TearTicket\n      onTornChange={setIsTorn}\n      stampLabel=\"Used 20:14\"\n      stub={<Text>F7</Text>}\n      tearLabel=\"Tear off the stub for seat F7\"\n      torn={isTorn}\n    >\n      <Text>Cinema Aurora</Text>\n      <Text>Fri 12 March 2027, 20:30</Text>\n    </TearTicket>\n  )\n}",
+  "api": [
+    {
+      "name": "children",
+      "kind": "ReactNode",
+      "notes": "The part of the ticket that stays. Required."
+    },
+    {
+      "name": "stub",
+      "kind": "ReactNode",
+      "notes": "What is on the part that comes off. Its size is the size of the stub. Required."
+    },
+    {
+      "name": "torn",
+      "kind": "boolean",
+      "notes": "Whether the stub is off, when your app decides. Back to false makes the ticket whole again."
+    },
+    {
+      "name": "defaultTorn",
+      "kind": "boolean",
+      "notes": "Whether the stub is off at the start, when the ticket decides. Off by default."
+    },
+    {
+      "name": "onTornChange",
+      "kind": "(isTorn: boolean) => void",
+      "notes": "Runs with true at the moment the stub comes off."
+    },
+    {
+      "name": "layout",
+      "kind": "horizontal | vertical",
+      "notes": "The stub at the side or at the bottom. Default horizontal."
+    },
+    {
+      "name": "stampLabel",
+      "kind": "string",
+      "notes": "The words of the stamp on a used ticket. Add the time if you know it. Default Used."
+    },
+    {
+      "name": "tearLabel",
+      "kind": "string",
+      "notes": "What a screen reader says for the stub, which is a button for it and for the keyboard. Default Tear off the stub."
+    },
+    {
+      "name": "disabled",
+      "kind": "boolean",
+      "notes": "Keeps the stub on, for a ticket that is not valid yet. Off by default."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a width."
+    }
+  ]
+}

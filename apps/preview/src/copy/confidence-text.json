@@ -1,0 +1,167 @@
+{
+  "title": "Confidence text",
+  "description": "An answer whose less sure words lie on a thread that comes apart. Press them to see why.",
+  "showcaseTitle": "Your flat in Rua das Flores",
+  "showcaseQuestion": "Can I move out in April 2027?",
+  "showcaseStart": "Yes. The contract runs until 31 August 2027, but you may leave earlier. Write to the landlord ",
+  "showcaseNotice": {
+    "text": "about two months before",
+    "reason": "The scan is blurred right where the number stands.",
+    "howToCheck": "Read clause 9 on page 4."
+  },
+  "showcaseNoticeChecked": {
+    "text": "60 days before",
+    "reason": "Clause 9 on page 4 says “with 60 days’ notice, in writing”."
+  },
+  "showcaseMiddle": " you go. You get your deposit of €1,900 back, ",
+  "showcasePainting": {
+    "text": "less the cost of painting",
+    "reason": "The contract says nothing about painting. Some landlords ask for it.",
+    "howToCheck": "Ask Mrs. Teixeira."
+  },
+  "showcasePaintingChecked": {
+    "text": "all of it",
+    "reason": "Mrs. Teixeira wrote on 14 January 2027: “No need to paint.”"
+  },
+  "showcaseSource": "From Rental contract.pdf",
+  "showcaseRestart": "Start again",
+  "end": ".",
+  "weaveTitle": "The thread",
+  "weaveNote": "confidence sets how far it has come apart. Sure words have none.",
+  "likelyName": "Fairly sure",
+  "likelyApi": "confidence: 'likely'",
+  "likelyStart": "The museum opens at 10:00 ",
+  "likelyPart": {
+    "text": "on public holidays too",
+    "reason": "It did so on every holiday in 2026."
+  },
+  "unsureName": "Less sure",
+  "unsureApi": "confidence: 'unsure'",
+  "unsureStart": "The last ferry leaves the island ",
+  "unsurePart": {
+    "text": "at 21:40",
+    "reason": "Two timetables disagree: 21:40 and 22:10."
+  },
+  "guessName": "A guess",
+  "guessApi": "confidence: 'guess'",
+  "guessStart": "The bowl in your photo was made ",
+  "guessPart": {
+    "text": "around 1960, in Denmark",
+    "reason": "Only the glaze points there. The photo shows no maker’s mark."
+  },
+  "useTitle": "In use",
+  "useNote": "Open from the start, or with only the marks standing out.",
+  "openName": "Open, with a check",
+  "openApi": "defaultOpenPart={1}\nonCheck={…}",
+  "openStart": "Your parcel should arrive ",
+  "openPart": {
+    "text": "on Thursday 11 March",
+    "reason": "It has been in customs since Monday.",
+    "howToCheck": "Ask for today’s scan."
+  },
+  "openPartChecked": {
+    "text": "on Friday 12 March",
+    "reason": "The courier scanned it in Lyon at 08:15 today."
+  },
+  "dimmedName": "Only the marks stand out",
+  "dimmedApi": "size=\"sm\"\ndefaultDimmed",
+  "dimmedStart": "Your plant is a peace lily. It wants shade and ",
+  "dimmedWater": {
+    "text": "water once a week",
+    "reason": "That depends on how warm the room is."
+  },
+  "dimmedMiddle": ". The brown tips come ",
+  "dimmedTips": {
+    "text": "from hard tap water",
+    "reason": "Dry air looks the same."
+  },
+  "sampleStart": "It leaves ",
+  "sampleTime": { "text": "at 21:40" },
+  "sampleMiddle": ", ",
+  "samplePier": { "text": "maybe from pier 3" },
+  "installCommand": "npx base-native add confidence-text",
+  "manualImport": "import { ConfidenceText } from 'base-native/confidence-text'",
+  "codeSample": "import {\n  type ConfidencePart,\n  ConfidenceText,\n} from 'base-native/confidence-text'\n\nconst answer: ConfidencePart[] = [\n  { text: 'The last ferry leaves the island ' },\n  {\n    text: 'at 21:40',\n    confidence: 'unsure',\n    reason: 'Two timetables disagree: 21:40 and 22:10.',\n    howToCheck: 'Call the harbour office.',\n  },\n  { text: '.' },\n]\n\nexport function FerryAnswer() {\n  function callHarbour(partIndex: number) {\n    console.log(answer[partIndex])\n  }\n\n  return <ConfidenceText onCheck={callHarbour} parts={answer} />\n}",
+  "api": [
+    {
+      "name": "parts",
+      "kind": "ConfidencePart[]",
+      "notes": "The answer, cut where the confidence changes. Each part has a text, and if you like a confidence (sure, likely, unsure or guess), a reason and howToCheck. Without a confidence it is sure. Required."
+    },
+    {
+      "name": "openPart",
+      "kind": "number | null",
+      "notes": "The part whose reason shows, when your app decides: its place in the list, counted from 0. null shows none."
+    },
+    {
+      "name": "defaultOpenPart",
+      "kind": "number | null",
+      "notes": "The part whose reason shows at the start, when the text decides. None by default."
+    },
+    {
+      "name": "onOpenPartChange",
+      "kind": "(partIndex: number | null) => void",
+      "notes": "Runs when a press opens a part, or closes it with null."
+    },
+    {
+      "name": "onCheck",
+      "kind": "(partIndex: number) => void",
+      "notes": "Runs when the button beside howToCheck is pressed. Without it there is no button. Give the part a new confidence once you know more."
+    },
+    {
+      "name": "dimmed",
+      "kind": "boolean",
+      "notes": "Whether the sure words are dimmed, when your app decides."
+    },
+    {
+      "name": "defaultDimmed",
+      "kind": "boolean",
+      "notes": "Whether the sure words are dimmed at the start. Off by default."
+    },
+    {
+      "name": "onDimmedChange",
+      "kind": "(isDimmed: boolean) => void",
+      "notes": "Runs when the switch under the text is pressed."
+    },
+    {
+      "name": "filter",
+      "kind": "boolean",
+      "notes": "Whether the switch that dims the sure words shows under the text. On by default."
+    },
+    {
+      "name": "size",
+      "kind": "sm | md | lg",
+      "notes": "The size of the words. Default md."
+    },
+    {
+      "name": "likelyLabel",
+      "kind": "string",
+      "notes": "The words for a likely part. Default Fairly sure."
+    },
+    {
+      "name": "unsureLabel",
+      "kind": "string",
+      "notes": "The words for an unsure part. Default Less sure."
+    },
+    {
+      "name": "guessLabel",
+      "kind": "string",
+      "notes": "The words for a guess. Default A guess."
+    },
+    {
+      "name": "checkLabel",
+      "kind": "string",
+      "notes": "The words on the button that checks a part. Default Check."
+    },
+    {
+      "name": "filterLabel",
+      "kind": "string",
+      "notes": "The words beside the switch. Default Dim what is sure."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a width."
+    }
+  ]
+}

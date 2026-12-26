@@ -1,0 +1,124 @@
+{
+  "title": "Card wallet",
+  "description": "A pocket of cards, each showing its top. Press one and it rises out whole while the rest sink away.",
+  "walletLabel": "Everyday",
+  "putBack": "Put back",
+  "showcaseTitle": "Noa's wallet",
+  "showcaseHint": "Press a card to take it out",
+  "cards": {
+    "train": {
+      "name": "Coast Rail",
+      "kind": "Season pass",
+      "main": "Porto – Aveiro",
+      "detail": "Valid to 30 June 2027",
+      "news": "08:12 to Aveiro",
+      "newsDetail": "Platform 4, on time"
+    },
+    "gym": {
+      "name": "North Gym",
+      "kind": "Member",
+      "main": "Noa Levi",
+      "detail": "Member 0317",
+      "news": "Climbing at 18:30",
+      "newsDetail": "Tonight with Dana, hall 2"
+    },
+    "library": {
+      "name": "City Library",
+      "kind": "Reader",
+      "main": "20 5518 04",
+      "detail": "Noa Levi",
+      "news": "3 books at home",
+      "newsDetail": "Due back on 18 March 2027"
+    },
+    "bank": {
+      "name": "Harbour Bank",
+      "kind": "Debit",
+      "main": "•••• 4821",
+      "detail": "Noa Levi, 09/29",
+      "news": "€1,284.60",
+      "newsDetail": "Balance on 3 March 2027"
+    }
+  },
+  "startTitle": "Look and start",
+  "startNote": "variant colors the pocket. defaultValue is the card that is out at the start.",
+  "outName": "A card is out already",
+  "outApi": "defaultValue=\"library\"",
+  "primaryName": "In your brand color",
+  "primaryApi": "variant=\"primary\"",
+  "countTitle": "How many",
+  "countNote": "The wallet works out every place from the number of cards and cardHeight.",
+  "twoName": "Two lower cards",
+  "twoApi": "cardHeight={132}",
+  "twoLabel": "Hotel",
+  "manyName": "Seven cards",
+  "manyApi": "cards={loyaltyCards}",
+  "manyLabel": "Loyalty",
+  "rooms": [
+    { "id": "room", "name": "Room 412", "kind": "Until 6 May" },
+    { "id": "pool", "name": "Pool and sauna", "kind": "2 guests" }
+  ],
+  "loyalty": [
+    { "id": "bakery", "name": "Rye & Co.", "kind": "7 of 10" },
+    { "id": "books", "name": "Paper Boat", "kind": "120 points" },
+    { "id": "cinema", "name": "Lumen Cinema", "kind": "2 tickets" },
+    { "id": "flowers", "name": "Fig & Fern", "kind": "10% off" },
+    { "id": "coffee", "name": "Third Cup", "kind": "4 of 8" },
+    { "id": "records", "name": "Side B Records", "kind": "35 points" },
+    { "id": "bikes", "name": "Spoke Repair", "kind": "Free check" }
+  ],
+  "installCommand": "npx base-native add card-wallet",
+  "manualImport": "import { CardWallet } from 'base-native/card-wallet'",
+  "codeSample": "import { CardWallet } from 'base-native/card-wallet'\nimport { StyleSheet, Text } from 'react-native'\n\nconst looks = StyleSheet.create({\n  train: { flex: 1, padding: 16, backgroundColor: '#3f6153' },\n  bank: { flex: 1, padding: 16, backgroundColor: '#1f2a3c' },\n  name: { color: '#ffffff', fontWeight: '600' },\n})\n\nconst cards = [\n  {\n    id: 'train',\n    label: 'Coast Rail season pass',\n    content: <Text style={[looks.train, looks.name]}>Coast Rail</Text>,\n  },\n  {\n    id: 'bank',\n    label: 'Harbour Bank debit card',\n    content: <Text style={[looks.bank, looks.name]}>Harbour Bank</Text>,\n  },\n]\n\nexport function EverydayWallet() {\n  return <CardWallet cards={cards} label=\"Everyday\" />\n}",
+  "api": [
+    {
+      "name": "cards",
+      "kind": "readonly CardWalletCard[]",
+      "notes": "The cards, from the back to the front. Each has an id, a label for the screen reader and its content. Required."
+    },
+    {
+      "name": "CardWalletCard content",
+      "kind": "ReactNode",
+      "notes": "What is printed on the card. Its top 42 points show in the closed wallet, so put the name there. It fills the card and takes no presses of its own. Required."
+    },
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "The name of the wallet, on the pocket and for the screen reader. Required."
+    },
+    {
+      "name": "value",
+      "kind": "string | null",
+      "notes": "The id of the card that is out, when your app decides. null is a closed wallet."
+    },
+    {
+      "name": "defaultValue",
+      "kind": "string | null",
+      "notes": "The card that is out at the start, when the wallet decides. Default null."
+    },
+    {
+      "name": "onValueChange",
+      "kind": "(openCardId: string | null) => void",
+      "notes": "Runs when a card is taken out, and with null when it is put back."
+    },
+    {
+      "name": "cardHeight",
+      "kind": "number",
+      "notes": "How high one card is. Default 176."
+    },
+    {
+      "name": "variant",
+      "kind": "secondary | primary",
+      "notes": "The color of the pocket. Default secondary."
+    },
+    {
+      "name": "putBackLabel",
+      "kind": "string",
+      "notes": "The words on the pocket while a card is out. Default Put back."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a width. The wallet is at most 360 wide."
+    }
+  ]
+}

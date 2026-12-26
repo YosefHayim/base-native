@@ -1,0 +1,95 @@
+{
+  "title": "Mood slider",
+  "description": "A face that changes while you slide, to say how something was.",
+  "showcaseTrip": "Alfama to the airport, 9 March 2027",
+  "showcaseTitle": "How was your ride with Tomás?",
+  "showcaseReplies": [
+    "That should not happen. We will call you today.",
+    "Sorry about that. We will look into the trip.",
+    "Thanks. We will ask Tomás for a smoother ride.",
+    "Good to hear. Tomás will be glad to know.",
+    "Lovely. Tomás gets this at the end of his shift."
+  ],
+  "showcaseSend": "Send",
+  "showcaseSent": "Sent, thank you",
+  "sampleLabel": "How was it?",
+  "settleTitle": "How it settles",
+  "settleNote": "The face follows the finger everywhere. With step it comes to rest on a dot.",
+  "freeName": "Anywhere",
+  "freeApi": "defaultValue={64}",
+  "freeLabel": "How was the film?",
+  "stepName": "On five places",
+  "stepApi": "step={25}",
+  "stepLabel": "How was your stay at Casa Oliva?",
+  "ownTitle": "Your words, your look",
+  "ownNote": "Any number of words, from the worst to the best.",
+  "wordsName": "Your own words",
+  "wordsApi": "words={[…]}",
+  "wordsLabel": "How did you sleep?",
+  "wordsList": ["Not at all", "Badly", "On and off", "Well", "Like a stone"],
+  "primaryName": "In your brand color",
+  "primaryApi": "variant=\"primary\"\nsize=\"sm\"",
+  "primaryLabel": "How was the class?",
+  "rtlName": "Right to left",
+  "rtlApi": "<DirectionProvider\n  direction=\"rtl\">",
+  "rtlLabel": "איך היה הקפה?",
+  "rtlWords": ["נורא", "לא טוב", "בסדר", "טוב", "מצוין"],
+  "largeName": "Large",
+  "largeApi": "size=\"lg\"",
+  "largeLabel": "How was your first week?",
+  "installCommand": "npx base-native add mood-slider",
+  "manualImport": "import { MoodSlider } from 'base-native/mood-slider'",
+  "codeSample": "import { MoodSlider } from 'base-native/mood-slider'\nimport { useState } from 'react'\n\nexport function RideRating() {\n  const [mood, setMood] = useState(50)\n\n  return (\n    <MoodSlider\n      label=\"How was your ride?\"\n      onValueChange={setMood}\n      value={mood}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "Required. The question, for a screen reader. Write it above the slider yourself."
+    },
+    {
+      "name": "value",
+      "kind": "number",
+      "notes": "How good it was, from 0 to 100, when the app holds it."
+    },
+    {
+      "name": "defaultValue",
+      "kind": "number",
+      "notes": "Default 50. Where the face starts when the control holds it."
+    },
+    {
+      "name": "onValueChange",
+      "kind": "(mood: number) => void",
+      "notes": "Runs while the face is dragged, after a tap and after a key."
+    },
+    {
+      "name": "words",
+      "kind": "readonly string[]",
+      "notes": "Default Awful, Bad, Okay, Good, Great. From the worst to the best, two or more, all different."
+    },
+    {
+      "name": "step",
+      "kind": "number",
+      "notes": "Default 1. The face comes to rest on a multiple of it. From 10 up, dots show the places. An arrow key goes one step, and at least 5."
+    },
+    {
+      "name": "variant",
+      "kind": "mood | primary",
+      "notes": "Default mood, a light from rainy blue to low sun. With primary the light is your brand color, stronger when it is better."
+    },
+    {
+      "name": "size",
+      "kind": "sm | md | lg",
+      "notes": "Default md. The face is 52, 72 or 92 wide."
+    },
+    {
+      "name": "disabled",
+      "kind": "boolean",
+      "notes": "Default false. The face stays where it is."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a width."
+    }
+  ]
+}

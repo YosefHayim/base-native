@@ -1,0 +1,90 @@
+{
+  "title": "Savings jar",
+  "description": "A glass jar that fills up on the way to a goal. More falls in as a drop, the liquid sloshes, and at the goal the lid goes on.",
+  "showcaseLabel": "Lisbon in May",
+  "showcaseLeft": "to go before Friday, 30 April",
+  "showcaseAddSmall": "+€20",
+  "showcaseAddMiddle": "+€50",
+  "showcaseAddLarge": "+€200",
+  "showcaseDone": "All there. You fly on Saturday, 8 May.",
+  "showcaseAgain": "Start again",
+  "fullnessTitle": "How full",
+  "fullnessNote": "value fills the jar up to the line, and max is the line.",
+  "emptyName": "Empty",
+  "emptyApi": "value={0}",
+  "emptyLabel": "New bicycle",
+  "halfName": "On the way",
+  "halfApi": "value={420}",
+  "halfLabel": "Piano lessons",
+  "fullName": "At the goal",
+  "fullApi": "value={max}",
+  "fullLabel": "Winter coat",
+  "yoursTitle": "Your own amounts",
+  "yoursNote": "Any unit, any marks, and the liquid takes your brand color.",
+  "unitName": "Kilos, a mark every 4",
+  "unitApi": "markEvery={4}",
+  "unitLabel": "Honey, July 2027",
+  "colorName": "Another brand color",
+  "colorApi": "brand: '#0f7b6c'",
+  "colorLabel": "Garden table",
+  "bothWaysName": "In and out",
+  "bothWaysApi": "value={saved}",
+  "bothWaysLabel": "Rainy days",
+  "takeOut": "Take 100",
+  "putIn": "Add 100",
+  "sizesTitle": "Sizes",
+  "sizesNote": "size is sm, md or lg.",
+  "smallName": "Small, without words",
+  "smallApi": "size=\"sm\" showCaption={false}",
+  "mediumName": "Medium",
+  "mediumApi": "size=\"md\"",
+  "largeName": "Large",
+  "largeApi": "size=\"lg\"",
+  "sizesLabel": "Pottery wheel",
+  "playgroundAdd": "Pour in the rest",
+  "installCommand": "npx base-native add savings-jar",
+  "manualImport": "import { SavingsJar } from 'base-native/savings-jar'",
+  "codeSample": "import { Button } from 'base-native/button'\nimport { SavingsJar } from 'base-native/savings-jar'\nimport { useState } from 'react'\nimport { View } from 'react-native'\n\nexport function TripSavings() {\n  const [saved, setSaved] = useState(1240)\n\n  function addFifty() {\n    setSaved(saved + 50)\n  }\n\n  return (\n    <View>\n      <SavingsJar label=\"Lisbon in May\" max={2000} value={saved} />\n      <Button label=\"Add 50\" onPress={addFifty} />\n    </View>\n  )\n}",
+  "api": [
+    {
+      "name": "value",
+      "kind": "number",
+      "notes": "How much is in the jar. When it grows, a drop falls in and the liquid rises. Required."
+    },
+    {
+      "name": "max",
+      "kind": "number",
+      "notes": "The goal, written at the line on the glass. At the goal the lid goes on, and more than that does not rise above the line. Required."
+    },
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "What you save for. It stands under the jar, and a screen reader says it with the amount. Required."
+    },
+    {
+      "name": "markEvery",
+      "kind": "number",
+      "notes": "How far apart the small marks are, in the same unit as max. A quarter of max if you leave it out. 0 draws none, and so do more than 19 marks."
+    },
+    {
+      "name": "format",
+      "kind": "(amount: number) => string",
+      "notes": "Writes the amounts, for example with a currency. Default is 1,240."
+    },
+    {
+      "name": "showCaption",
+      "kind": "boolean",
+      "notes": "Whether the amount and the label stand under the jar. On by default."
+    },
+    {
+      "name": "size",
+      "kind": "sm | md | lg",
+      "notes": "How large the jar is: 120, 192 or 240 wide. Default md."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a margin."
+    }
+  ]
+}

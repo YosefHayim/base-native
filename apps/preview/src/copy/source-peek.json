@@ -1,0 +1,145 @@
+{
+  "title": "Source peek",
+  "description": "A small number in a sentence that shows where it comes from. Press it or rest the mouse on it, and the card grows out of the number.",
+  "showcaseQuestion": "Does coffee after lunch hurt my sleep?",
+  "showcaseLoss": "Usually, and most people don’t notice.",
+  "showcaseHalf": " About half of a cup is still at work five hours later.",
+  "showcaseHabit": " For a bedtime around eleven, have the last one before two.",
+  "showcaseNote": "3 sources, invented for this example",
+  "showcaseOpened": "Your app now opens",
+  "sources": [
+    {
+      "id": "six-hour-cup",
+      "site": "Nightdesk",
+      "title": "The six-hour cup",
+      "quote": "Those who drank coffee six hours before bed slept 41 minutes less. Most of them told us they had slept well.",
+      "markedWords": "slept 41 minutes less",
+      "date": "14 March 2027"
+    },
+    {
+      "id": "cup-at-midnight",
+      "site": "Kettle & Clock",
+      "title": "What is left of a cup at midnight",
+      "quote": "In a healthy adult, about half of the caffeine is still at work after five hours. In some it takes nine.",
+      "markedWords": "half of the caffeine is still at work after five hours",
+      "date": "2 February 2027"
+    },
+    {
+      "id": "light-sleepers",
+      "site": "Halden Sleep Clinic",
+      "title": "Advice for light sleepers",
+      "quote": "Patients who go to bed at eleven are asked to finish their last cup before two in the afternoon.",
+      "markedWords": "last cup before two in the afternoon",
+      "date": "9 January 2027"
+    }
+  ],
+  "groupTitle": "In a sentence",
+  "groupNote": "The line keeps its height, whatever the size of the words.",
+  "oneName": "One source",
+  "oneApi": "<SourcePeek label=\"1\" sources={[source]} />",
+  "oneSentence": "A late cup costs about forty minutes of sleep.",
+  "manyName": "Several sources",
+  "manyApi": "label=\"1–3\"\nsources={sources}",
+  "manySentence": "Sleep clinics agree on an early last cup.",
+  "useTitle": "In your app",
+  "useNote": "Your app can open the card, and it follows the reading direction.",
+  "heldName": "Opened by your app",
+  "heldApi": "open={isOpen}\nonOpenChange={setIsOpen}",
+  "heldSentence": "Half of the caffeine is still there after five hours.",
+  "heldButton": "Show the proof",
+  "rtlName": "Right to left",
+  "rtlApi": "<DirectionProvider direction=\"rtl\">",
+  "rtlSentence": "כוס מאוחרת עולה לנו בכארבעים דקות של שינה.",
+  "rtlSourceLabel": "מקור",
+  "rtlOpenLabel": "לפתוח",
+  "rtlCloseLabel": "סגירה",
+  "rtlPreviousLabel": "המקור הקודם",
+  "rtlNextLabel": "המקור הבא",
+  "rtlSources": [
+    {
+      "id": "night-shift",
+      "site": "יומן לילה",
+      "title": "הכוס של שש שעות",
+      "quote": "מי ששתו קפה שש שעות לפני השינה ישנו 41 דקות פחות, ורובם סיפרו שישנו טוב.",
+      "markedWords": "ישנו 41 דקות פחות",
+      "date": "14 במרץ 2027"
+    },
+    {
+      "id": "kettle",
+      "site": "קומקום ושעון",
+      "title": "מה נשאר מכוס בחצות",
+      "quote": "אצל מבוגר בריא כמחצית מהקפאין עדיין פועלת אחרי חמש שעות.",
+      "markedWords": "כמחצית מהקפאין עדיין פועלת",
+      "date": "2 בפברואר 2027"
+    }
+  ],
+  "sampleBefore": "A late cup costs you sleep.",
+  "sampleQuoteStart": "They slept ",
+  "sampleQuoteMarked": "41 minutes",
+  "sampleQuoteEnd": " less and felt fine.",
+  "installCommand": "npx base-native add source-peek",
+  "manualImport": "import { SourcePeek } from 'base-native/source-peek'",
+  "codeSample": "import { SourcePeek } from 'base-native/source-peek'\nimport { Text } from 'react-native'\n\nconst sources = [\n  {\n    id: 'six-hour-cup',\n    site: 'Nightdesk',\n    title: 'The six-hour cup',\n    quote: 'Those who drank coffee six hours before bed slept 41 minutes less.',\n    markedWords: 'slept 41 minutes less',\n    date: '14 March 2027',\n    url: 'https://example.com/six-hour-cup',\n  },\n]\n\nexport function Answer() {\n  return (\n    <Text>\n      A late cup costs about forty minutes of sleep.\n      <SourcePeek label=\"1\" sources={sources} />\n    </Text>\n  )\n}",
+  "api": [
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "What the number says, such as 1 or 1–3. Required."
+    },
+    {
+      "name": "sources",
+      "kind": "PeekSource[]",
+      "notes": "Each has an id, site, title, quote and date. markedWords are the words of the quote to mark, url is where Open leads. With more than one, arrows turn the page. Required."
+    },
+    {
+      "name": "open",
+      "kind": "boolean",
+      "notes": "Whether the card is open, when your app decides."
+    },
+    {
+      "name": "defaultOpen",
+      "kind": "boolean",
+      "notes": "Whether it starts open, when it decides for itself. Off by default."
+    },
+    {
+      "name": "onOpenChange",
+      "kind": "(open: boolean) => void",
+      "notes": "Runs when the card opens or closes."
+    },
+    {
+      "name": "onSourcePress",
+      "kind": "(source: PeekSource) => void",
+      "notes": "Runs when Open is pressed. Without it, the source's url opens in the browser."
+    },
+    {
+      "name": "sourceLabel",
+      "kind": "string",
+      "notes": "What a screen reader says before the number. Default Source."
+    },
+    {
+      "name": "openLabel",
+      "kind": "string",
+      "notes": "The words of the link to the source. Default Open."
+    },
+    {
+      "name": "closeLabel",
+      "kind": "string",
+      "notes": "What a phone's screen reader says for closing the card. Default Close."
+    },
+    {
+      "name": "previousLabel",
+      "kind": "string",
+      "notes": "What a screen reader says for the arrow back. Default Previous source."
+    },
+    {
+      "name": "nextLabel",
+      "kind": "string",
+      "notes": "What a screen reader says for the arrow on. Default Next source."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<TextStyle>",
+      "notes": "Extra look for the piece of text that holds the number."
+    }
+  ]
+}

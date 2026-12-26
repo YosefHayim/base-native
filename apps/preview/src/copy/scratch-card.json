@@ -1,0 +1,106 @@
+{
+  "title": "Scratch card",
+  "description": "A foil cover you scratch away with your finger to see what is under it.",
+  "showcasePlace": "Café Miradouro",
+  "showcaseLine": "Eight coffees. Your card is full.",
+  "showcaseStampsLabel": "8 of 8 stamps",
+  "showcaseGifts": [
+    {
+      "name": "A free flat white",
+      "until": "until 30 April 2027"
+    },
+    {
+      "name": "A warm pastel de nata",
+      "until": "until 16 May 2027"
+    },
+    {
+      "name": "250 g of house beans",
+      "until": "until 6 June 2027"
+    }
+  ],
+  "showcaseCovered": "Scratch the card for your gift",
+  "showcaseAgain": "Fill another card",
+  "scratchLabel": "Scratch here",
+  "revealLabel": "Reveal",
+  "variantTitle": "Variant",
+  "variantNote": "variant is the color of the foil.",
+  "secondaryName": "Secondary",
+  "secondaryApi": "variant=\"secondary\"",
+  "secondaryBig": "Row 3, by the window",
+  "secondarySmall": "Your new seat to Porto, 12 May 2027",
+  "primaryName": "Primary",
+  "primaryApi": "variant=\"primary\"",
+  "primaryBig": "€25 to spend",
+  "primarySmall": "Code NOA-4417, until 31 August 2027",
+  "startTitle": "How it starts and ends",
+  "startNote": "Show how it works with a first stroke, and keep the cover in your app's hands.",
+  "startedName": "One stroke made already",
+  "startedApi": "defaultScratch={firstStroke}\nrevealAt={0.35}",
+  "startedLabel": "Keep going",
+  "startedBig": "Two for one",
+  "startedSmall": "The late show on Thursday, 21:30",
+  "pinName": "Covered again by your app",
+  "pinApi": "revealed={isPinShown}\nonReveal={showPin}",
+  "pinLabel": "Your PIN",
+  "pinRevealLabel": "Show the PIN",
+  "pinBig": "4 0 7 2",
+  "pinSmall": "Card ending in 8841",
+  "pinCover": "Cover it again",
+  "sampleBig": "Flat white",
+  "sampleSmall": "on the house",
+  "installCommand": "npx base-native add scratch-card",
+  "manualImport": "import { ScratchCard } from 'base-native/scratch-card'",
+  "codeSample": "import { ScratchCard } from 'base-native/scratch-card'\nimport { Text } from 'react-native'\n\nexport function CoffeeGift() {\n  return (\n    <ScratchCard label=\"Scratch here\" revealLabel=\"Reveal\">\n      <Text>A free flat white, until 30 April 2027</Text>\n    </ScratchCard>\n  )\n}",
+  "api": [
+    {
+      "name": "children",
+      "kind": "ReactNode",
+      "notes": "What is under the cover. A screen reader finds it only once it is revealed. Required."
+    },
+    {
+      "name": "revealed",
+      "kind": "boolean",
+      "notes": "Whether the cover is gone, when your app decides. Turn it off again for a new cover."
+    },
+    {
+      "name": "defaultRevealed",
+      "kind": "boolean",
+      "notes": "Whether the cover is gone at the start, when the card decides. Off by default."
+    },
+    {
+      "name": "onReveal",
+      "kind": "() => void",
+      "notes": "Runs once enough is scratched away, or when the button is pressed."
+    },
+    {
+      "name": "revealAt",
+      "kind": "number",
+      "notes": "The share to scratch before the rest fades away, from 0 to 1. Default 0.55."
+    },
+    {
+      "name": "defaultScratch",
+      "kind": "readonly ScratchPoint[]",
+      "notes": "A first stroke that is there from the start, to show how it works. Each x and y is a share of the card, from 0 to 1. It does not count for revealAt. None by default."
+    },
+    {
+      "name": "variant",
+      "kind": "secondary | primary",
+      "notes": "The foil: a quiet metal, or your main color. Default secondary."
+    },
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "The words printed on the foil, also read aloud. Up to about 14 letters fit inside the ring. Default Scratch here."
+    },
+    {
+      "name": "revealLabel",
+      "kind": "string",
+      "notes": "The words on the button that takes the cover away without scratching. Default Reveal."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a width or a height."
+    }
+  ]
+}

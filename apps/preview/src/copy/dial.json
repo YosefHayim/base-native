@@ -1,0 +1,104 @@
+{
+  "title": "Dial",
+  "description": "A knob you turn to set a time, a temperature or an amount.",
+  "showcaseTitle": "Living room",
+  "showcaseNow": "18.0° now",
+  "showcaseLabel": "Heat to",
+  "showcaseReaches": "Reaches",
+  "showcaseAt": "at",
+  "showcaseOff": "The heater stays off",
+  "showcasePresets": [
+    { "name": "Away", "degrees": 12 },
+    { "name": "Night", "degrees": 19 },
+    { "name": "Home", "degrees": 21.5 }
+  ],
+  "degreeUnit": "°",
+  "sampleLabel": "Heat to",
+  "setsTitle": "What it sets",
+  "setsNote": "Any amount between two ends, in steps you choose.",
+  "timerName": "Full circle",
+  "timerApi": "sweep={360}\nunit=\"min\"",
+  "timerLabel": "Oven timer",
+  "timerUnit": "min",
+  "alarmName": "Your own words for the number",
+  "alarmApi": "step={15}\nformat={writeClock}",
+  "alarmLabel": "Wake me at",
+  "feelTitle": "Steps and state",
+  "feelNote": "The knob clings to each step. Few steps get longer ticks.",
+  "fanName": "Few steps, small",
+  "fanApi": "min={1} max={6}\nsweep={200}\nsize=\"sm\"",
+  "fanLabel": "Fan speed",
+  "lockedName": "Can't be turned",
+  "lockedApi": "disabled",
+  "lockedLabel": "Fridge",
+  "installCommand": "npx base-native add dial",
+  "manualImport": "import { Dial } from 'base-native/dial'",
+  "codeSample": "import { Dial } from 'base-native/dial'\nimport { useState } from 'react'\n\nexport function HeaterDial() {\n  const [degrees, setDegrees] = useState(21.5)\n\n  return (\n    <Dial\n      label=\"Heat to\"\n      max={30}\n      min={5}\n      onValueChange={setDegrees}\n      step={0.5}\n      unit=\"°\"\n      value={degrees}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "What the knob sets. Shown under the number and said by a screen reader. Required."
+    },
+    {
+      "name": "value",
+      "kind": "number",
+      "notes": "The number it stands on, when your app decides."
+    },
+    {
+      "name": "defaultValue",
+      "kind": "number",
+      "notes": "The number at the start, when the dial decides. Default is min."
+    },
+    {
+      "name": "onValueChange",
+      "kind": "(value: number) => void",
+      "notes": "Runs at each step the knob passes."
+    },
+    {
+      "name": "min",
+      "kind": "number",
+      "notes": "The number where the ring begins. Default 0."
+    },
+    {
+      "name": "max",
+      "kind": "number",
+      "notes": "The number where the ring ends. Default 100."
+    },
+    {
+      "name": "step",
+      "kind": "number",
+      "notes": "The distance between two numbers it can stand on. Default 1."
+    },
+    {
+      "name": "unit",
+      "kind": "string",
+      "notes": "A short sign or word after the number, such as ° or min. None by default."
+    },
+    {
+      "name": "format",
+      "kind": "(value: number) => string",
+      "notes": "Writes the number your way, such as 7:15. By default it has as many decimals as the step."
+    },
+    {
+      "name": "sweep",
+      "kind": "number",
+      "notes": "How many degrees the ring covers, up to 360. The open part is at the bottom, and a full circle begins at the top. Default 270."
+    },
+    {
+      "name": "size",
+      "kind": "sm | md | lg",
+      "notes": "160, 216 or 280 wide. Default md."
+    },
+    {
+      "name": "disabled",
+      "kind": "boolean",
+      "notes": "Whether it stays as it is and looks faded. Off by default."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a margin."
+    }
+  ]
+}

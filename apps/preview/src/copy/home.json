@@ -1,7 +1,7 @@
 {
   "title": "React Native controls you own",
   "headline": "React Native controls you own",
-  "introduction": "157 controls written with StyleSheet and Animated. Copy one into your app and it is your file, ready to change.",
+  "introduction": "178 controls written with StyleSheet and Animated. Copy one into your app and it is your file, ready to change.",
   "installCommand": "npx base-native add button",
   "browse": "Browse the controls",
   "start": "Get started",
@@ -20,7 +20,7 @@
   "cancel": "Cancel booking",
   "groupsTitle": "Every part of a real app",
   "groupsLine": "Ten groups, from the first button to a whole landing page.",
-  "allGroups": "See all 157 controls",
+  "allGroups": "See all 178 controls",
   "themeTitle": "One theme, light and dark",
   "themeLine": "Set your brand color, corners and density once. Every control follows, even while the app is open.",
   "startTitle": "Start with one control",
