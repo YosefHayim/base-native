@@ -51,6 +51,7 @@ export function DayRingShowcase() {
 
       <DayRing
         endLabel={copy.wakeLabel}
+        numberEffect="flip"
         onValueChange={setSleep}
         startLabel={copy.bedtimeLabel}
         step={15}

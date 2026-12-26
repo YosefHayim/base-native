@@ -8,6 +8,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 
+import type { NumberEffect } from './moving-number'
 import { canUseNativeDriver } from './native-driver'
 import { NumberTicker, writeWithCommas } from './number-ticker'
 import { JarBack, JarFront, JarGlow, JarLid } from './savings-jar-glass'
@@ -31,6 +32,7 @@ interface SavingsJarProps {
   label: string
   markEvery?: number
   format?: (amount: number) => string
+  numberEffect?: NumberEffect
   showCaption?: boolean
   size?: SavingsJarSize
   style?: StyleProp<ViewStyle>
@@ -42,6 +44,7 @@ export function SavingsJar({
   label,
   markEvery = max / 4,
   format = writeWithCommas,
+  numberEffect = 'roll',
   showCaption: isCaptionShown = true,
   size = 'md',
   style,
@@ -119,6 +122,7 @@ export function SavingsJar({
         <View style={looks.caption}>
           <NumberTicker
             format={format}
+            numberEffect={numberEffect}
             size={pickAmountSize(size)}
             style={looks.amount}
             value={value}

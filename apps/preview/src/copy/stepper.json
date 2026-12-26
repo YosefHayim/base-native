@@ -59,6 +59,11 @@
       "notes": "Called when the number changes."
     },
     {
+      "name": "numberEffect",
+      "kind": "none | roll | slide | flip | fade | bounce | count",
+      "notes": "How the number moves when it changes. While a person types it stands still. Default none."
+    },
+    {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
       "notes": "Extra layout on the outside of the stepper."

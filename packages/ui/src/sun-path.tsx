@@ -16,6 +16,7 @@ import {
 import Svg, { Path } from 'react-native-svg'
 
 import { type Direction, useDirection } from './direction'
+import { MovingNumber, type NumberEffect } from './moving-number'
 import {
   dragSun,
   keepInDay,
@@ -61,6 +62,7 @@ interface SunPathProps {
   sunriseLabel?: string
   sunsetLabel?: string
   formatTime?: (minute: number) => string
+  numberEffect?: NumberEffect
   style?: StyleProp<ViewStyle>
 }
 
@@ -105,6 +107,7 @@ export function SunPath({
   sunriseLabel = 'Sunrise',
   sunsetLabel = 'Sunset',
   formatTime = writeTime,
+  numberEffect = 'none',
   style,
 }: SunPathProps) {
   const looks = useLooks(describeLooks)
@@ -117,6 +120,15 @@ export function SunPath({
   const minute = keepInDay(value ?? heldMinute)
   const shownMinute = useGlidingMinute(minute, isDragging)
   const spokenTime = formatTime(minute)
+
+  // The plain time runs along with the sun. A moving one goes there by itself.
+  function pickWrittenMinute() {
+    if (numberEffect == 'none') {
+      return keepInDay(shownMinute)
+    }
+
+    return minute
+  }
 
   const { height, sunRadius } = SIZES[size]
   const plan = { width, height, sunrise, sunset }
@@ -287,15 +299,16 @@ export function SunPath({
             { start: placeTimeStart(placeAcross(shownMinute, width), width) },
           ]}
         >
-          <Text
+          <MovingNumber
+            effect={numberEffect}
             numberOfLines={1}
             style={[
               looks.timeWords,
               { color: pickSkyLight(measureSunHeight(shownMinute, plan)).ink },
             ]}
           >
-            {formatTime(keepInDay(shownMinute))}
-          </Text>
+            {formatTime(pickWrittenMinute())}
+          </MovingNumber>
         </View>
       </View>
 
