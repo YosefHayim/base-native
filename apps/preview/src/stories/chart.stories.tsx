@@ -119,6 +119,15 @@ function RightToLeftStory() {
   )
 }
 
+function WideBoxStory() {
+  return (
+    <View>
+      <ChartLine entrance="none" series={oneSeries} style={{ width: 500 }} />
+      <Chart entrance="none" series={oneSeries} style={{ width: 500 }} />
+    </View>
+  )
+}
+
 function writeVisits(amount: number) {
   return `${amount} people`
 }
@@ -161,7 +170,7 @@ async function changeMonth({ canvas, userEvent }: PlayStep) {
 }
 
 async function drawInAndSettleAway({ canvas, userEvent }: PlayStep) {
-  const endMovements = holdMovements()
+  const { endMovements } = holdMovements()
 
   await userEvent.click(canvas.getByRole('button', { name: 'Show the chart' }))
 
@@ -171,7 +180,7 @@ async function drawInAndSettleAway({ canvas, userEvent }: PlayStep) {
   await waitFor(function checkMeasured() {
     expect(chart.querySelector('svg')).toBeInTheDocument()
   })
-  await expect(canvas.getByText('Jun')).toBeVisible()
+  await expect(canvas.getByText('Mar')).toBeVisible()
   await expect(countDrawn(chart, 'path')).toBe(0)
 
   await endMovements()
@@ -296,6 +305,17 @@ export const AnotherMonth: Story = {
 export const DrawsInAndSettlesAway: Story = {
   render: LateChartStory,
   play: drawInAndSettleAway,
+}
+
+// An app that has a ChartLine in a wide box sees the same size as before.
+export const OnlyTheNewChartFillsAWideBox: Story = {
+  render: WideBoxStory,
+  async play({ canvas }) {
+    const [chartLine, chart] = canvas.getAllByRole('slider')
+
+    await expect(chartLine?.offsetWidth).toBe(312)
+    await expect(chart?.offsetWidth).toBe(500)
+  },
 }
 
 export const RightToLeft: Story = {

@@ -87,7 +87,7 @@ export const RemovedSliceClosesWithoutAName: Story = {
       expect(canvasElement.querySelectorAll('path')).toHaveLength(4)
     })
 
-    const endMovements = holdMovements()
+    const { endMovements } = holdMovements()
 
     await userEvent.click(
       canvas.getByRole('button', { name: 'Remove the last' }),

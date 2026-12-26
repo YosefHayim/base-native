@@ -5,6 +5,8 @@ import { expect, screen, waitFor } from 'storybook/test'
 import copy from '@/copy/metric.json'
 import { MetricShowcase } from '@/pages/metric-showcase'
 
+import { holdMovements } from './held-movements'
+
 const weekCounts = [32, 36, 28, 30, 22, 18, 14]
 
 const risingChange = {
@@ -157,7 +159,31 @@ async function changePeriodAndKind({ canvas, userEvent }: PlayStep) {
   })
 }
 
+// A line becomes any other line. Seven bars can't become twelve, so they fade.
+async function changePeriodOfLineAndBars({ canvas, userEvent }: PlayStep) {
+  const { endMovements } = holdMovements()
+  const drawing = canvas.getByRole('img', { name: copy.showcaseLineLabel })
+
+  await userEvent.click(canvas.getByRole('tab', { name: copy.showcaseYear }))
+  await expect(drawing.querySelectorAll('svg')).toHaveLength(1)
+
+  await userEvent.click(canvas.getByRole('tab', { name: copy.showcaseBars }))
+  await endMovements()
+  await expect(drawing.querySelectorAll('rect')).toHaveLength(12)
+
+  await userEvent.click(canvas.getByRole('tab', { name: copy.showcaseWeek }))
+  await expect(drawing.querySelectorAll('svg')).toHaveLength(2)
+
+  await endMovements()
+  await expect(drawing.querySelectorAll('rect')).toHaveLength(7)
+}
+
 export const Simple: Story = {}
+
+export const LineMovesAndBarsFade: Story = {
+  render: MetricPeriods,
+  play: changePeriodOfLineAndBars,
+}
 
 export const PeriodAndKind: Story = {
   render: MetricPeriods,

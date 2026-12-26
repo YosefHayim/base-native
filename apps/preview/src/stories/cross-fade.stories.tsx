@@ -60,7 +60,7 @@ const looks = StyleSheet.create({
 })
 
 async function hearOnlyTheNewContent({ canvas, userEvent }: PlayStep) {
-  const endMovements = holdMovements()
+  const { endMovements } = holdMovements()
   const send = canvas.getByRole('button', { name: 'Send' })
 
   await userEvent.click(send)
@@ -78,7 +78,7 @@ async function hearOnlyTheNewContent({ canvas, userEvent }: PlayStep) {
 }
 
 async function keepTheFocus({ canvas, userEvent }: PlayStep) {
-  const endMovements = holdMovements()
+  const { endMovements } = holdMovements()
 
   canvas.getByRole('button', { name: 'Send' }).focus()
   await userEvent.keyboard('{Enter}')
@@ -98,7 +98,7 @@ async function keepTheFocus({ canvas, userEvent }: PlayStep) {
 
 // As a menu does that closes a moment after its item was pressed.
 async function takeBackALateFocus({ canvas, userEvent }: PlayStep) {
-  const endMovements = holdMovements()
+  const { endMovements } = holdMovements()
   const send = canvas.getByRole('button', { name: 'Send' })
 
   await userEvent.click(send)
@@ -116,7 +116,7 @@ async function waitUntilMeasured() {
 }
 
 async function holdTheHeight({ canvas, userEvent }: PlayStep) {
-  const endMovements = holdMovements()
+  const { endMovements } = holdMovements()
   const place = canvas.getByTestId('place')
   const toggle = canvas.getByRole('button', { name: 'Toggle' })
 
@@ -148,15 +148,19 @@ async function holdTheHeight({ canvas, userEvent }: PlayStep) {
 }
 
 async function pressAgainDuringTheFade({ canvas, userEvent }: PlayStep) {
-  const endMovements = holdMovements()
+  const { showLastPicture, endMovements } = holdMovements()
   const place = canvas.getByTestId('place')
   const toggle = canvas.getByRole('button', { name: 'Toggle' })
 
   await waitUntilMeasured()
   await userEvent.click(toggle)
+  await waitUntilMeasured()
   await userEvent.click(toggle)
 
   // It goes back from where it is, it doesn't open first and then snap shut.
+  await showLastPicture()
+  await expect(place.offsetHeight).toBe(0)
+
   await endMovements()
   await expect(place.offsetHeight).toBe(0)
   await expect(canvas.queryByText('The detail')).toBeNull()
