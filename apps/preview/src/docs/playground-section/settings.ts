@@ -1,7 +1,10 @@
+import { entrancePresets } from 'base-native/entrance'
+
 import type { ApiRow } from '../api-parts'
 
 export type SettingKind =
   | { type: 'choice'; choices: readonly string[] }
+  | { type: 'entrance' }
   | { type: 'yes-no' }
   | { type: 'words' }
   | { type: 'number'; least: number; most: number; step: number }
@@ -25,6 +28,12 @@ interface SettingsSource {
 // The key is the setting's id: "TabsList variant".
 export type SettingValues = Readonly<Record<string, unknown>>
 
+interface MountedDrawing {
+  settings: readonly Setting[]
+  values: SettingValues
+  startCount: number
+}
+
 const CHOICE_SEPARATOR = ' | '
 const TYPE_NAMES = ['string', 'number', 'boolean', 'null', 'undefined']
 const LOWERCASE_LETTERS = 'abcdefghijklmnopqrstuvwxyz'
@@ -36,16 +45,24 @@ export function createSettingId(partName: string, settingName: string) {
 }
 
 // A control reads these settings once, so it starts over when one changes.
-export function writeMountKey(values: SettingValues, resetCount: number) {
-  const readOnceValues = Object.entries(values).filter(function isReadOnce([
-    settingId,
-  ]) {
-    const settingName = settingId.split(' ').at(-1) ?? ''
-
-    return settingName == 'entrance' || settingName.startsWith('default')
+export function writeMountKey({
+  settings,
+  values,
+  startCount,
+}: MountedDrawing) {
+  const readOnceSettings = settings.filter(function isReadOnce(setting) {
+    return isEntrance(setting) || setting.name.startsWith('default')
   })
 
-  return JSON.stringify([resetCount, readOnceValues])
+  const readOnceValues = readOnceSettings.map(function readValue(setting) {
+    return values[setting.id]
+  })
+
+  return JSON.stringify([startCount, readOnceValues])
+}
+
+export function isEntrance(setting: Setting) {
+  return setting.kind?.type == 'entrance'
 }
 
 export function readSettings({
@@ -110,6 +127,10 @@ function readKind(writtenKind: string): SettingKind | null {
     return USUAL_NUMBERS
   }
 
+  if (writtenKind == 'EntrancePreset') {
+    return { type: 'entrance' }
+  }
+
   const choices = writtenKind.split(CHOICE_SEPARATOR)
 
   if (choices.length > 1 && choices.every(isPlainChoice)) {
@@ -154,6 +175,9 @@ function readDefault(kind: SettingKind | null, notes: string): unknown {
 
     case 'choice':
       return readChoiceDefault(kind.choices, writtenDefault)
+
+    case 'entrance':
+      return readChoiceDefault(entrancePresets, writtenDefault)
 
     // Notes on words often name another setting: "Default proofLabel."
     default:

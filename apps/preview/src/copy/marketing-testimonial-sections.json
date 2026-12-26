@@ -179,7 +179,7 @@
     },
     {
       "name": "entrance",
-      "kind": "none | fade | rise",
+      "kind": "EntrancePreset",
       "notes": "Default rise. Plays when the section mounts."
     },
     {
@@ -254,7 +254,7 @@
     },
     {
       "name": "TestimonialCard entrance",
-      "kind": "none | fade | rise",
+      "kind": "EntrancePreset",
       "notes": "Optional. Plays when the card mounts."
     },
     {

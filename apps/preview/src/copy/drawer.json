@@ -58,7 +58,7 @@
     },
     {
       "name": "Drawer entrance",
-      "kind": "none | fade | rise",
+      "kind": "EntrancePreset",
       "notes": "Default rise. Plays when it mounts."
     },
     {

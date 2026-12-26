@@ -51,6 +51,7 @@ import { DotSample } from './samples/dot-sample'
 import { DrawerSample } from './samples/drawer-sample'
 import { DropdownMenuSample } from './samples/dropdown-menu-sample'
 import { EmptySample } from './samples/empty-sample'
+import { EntranceSample } from './samples/entrance-sample'
 import { EnvelopeSample } from './samples/envelope-sample'
 import { FeatureTourSample } from './samples/feature-tour-sample'
 import { FeaturedIconSample } from './samples/featured-icon-sample'
@@ -225,6 +226,7 @@ export const catalogueSamples: Record<CatalogueHref, ComponentType> = {
   '/components/drawer': DrawerSample,
   '/components/dropdown-menu': DropdownMenuSample,
   '/components/empty': EmptySample,
+  '/components/entrance': EntranceSample,
   '/components/feature-tour': FeatureTourSample,
   '/components/featured-icon': FeaturedIconSample,
   '/components/field': FieldSample,

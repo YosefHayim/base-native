@@ -1,4 +1,5 @@
 import { theme } from 'base-native/theme'
+import { Link } from 'expo-router'
 import { StyleSheet, Text, useWindowDimensions, View } from 'react-native'
 
 import en from '../en.json'
@@ -28,7 +29,7 @@ export function ApiTable({ controlName, rows }: ApiTableProps) {
           {row.name}
         </Text>
         <Text style={[looks.kind, isNarrow == false && looks.kindColumn]}>
-          {row.kind}
+          <KindWords kind={row.kind} />
         </Text>
         <Text style={[looks.notes, isNarrow == false && looks.notesColumn]}>
           {row.notes}
@@ -64,6 +65,23 @@ export function ApiTable({ controlName, rows }: ApiTableProps) {
   }
 
   return <View style={looks.parts}>{parts.map(showPart)}</View>
+}
+
+interface KindWordsProps {
+  kind: string
+}
+
+// The names of all entrances stand on one page instead of in every table.
+function KindWords({ kind }: KindWordsProps) {
+  if (kind == 'EntrancePreset') {
+    return (
+      <Link href="/components/entrance" style={looks.linkedKind}>
+        {kind}
+      </Link>
+    )
+  }
+
+  return kind
 }
 
 const looks = StyleSheet.create({
@@ -130,6 +148,9 @@ const looks = StyleSheet.create({
     fontFamily: pickCodeFont(),
     fontSize: 13,
     lineHeight: 20,
+  },
+  linkedKind: {
+    textDecorationLine: 'underline',
   },
   notes: {
     color: theme.mutedForeground,

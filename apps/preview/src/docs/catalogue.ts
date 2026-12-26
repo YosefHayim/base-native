@@ -40,6 +40,7 @@ export type CatalogueHref =
   | '/components/drawer'
   | '/components/dropdown-menu'
   | '/components/empty'
+  | '/components/entrance'
   | '/components/feature-tour'
   | '/components/featured-icon'
   | '/components/field'
@@ -264,6 +265,7 @@ export const catalogueEntries: CatalogueEntry[] = [
   createLiveCard('Drawer', '/components/drawer'),
   createLiveCard('Dropdown menu', '/components/dropdown-menu'),
   createLiveCard('Empty', '/components/empty'),
+  createLiveCard('Entrance', '/components/entrance'),
   createLiveCard('Feature tour', '/components/feature-tour'),
   createLiveCard('Featured icon', '/components/featured-icon'),
   createLiveCard('Field', '/components/field'),
