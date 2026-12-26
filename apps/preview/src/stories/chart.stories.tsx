@@ -10,7 +10,7 @@ import {
 import { DirectionProvider } from 'base-native/direction'
 import { useState } from 'react'
 import { StyleSheet, View } from 'react-native'
-import { expect, fireEvent, waitFor } from 'storybook/test'
+import { expect, fireEvent, spyOn, waitFor } from 'storybook/test'
 
 import copy from '@/copy/chart.json'
 import { ChartPressedBars } from '@/pages/chart-preview'
@@ -100,6 +100,33 @@ function LateChartStory() {
       <Chart entrance="none" series={series} />
       <Button entrance="none" label="Show the chart" onPress={showChart} />
       <Button entrance="none" label="Fewer months" onPress={showFewerMonths} />
+    </View>
+  )
+}
+
+// The kit has four series colors, so the fifth series repeats the first one.
+const fiveSeries = ['North', 'South', 'East', 'West', 'Online'].map(
+  function describeShop(name) {
+    return { name, readings: visitReadings }
+  },
+)
+
+function FiveShopsStory() {
+  const [type, setType] = useState<'line' | 'steps' | 'bars'>('line')
+
+  function showSteps() {
+    setType('steps')
+  }
+
+  function showBars() {
+    setType('bars')
+  }
+
+  return (
+    <View>
+      <Chart entrance="none" series={fiveSeries} type={type} />
+      <Button entrance="none" label="Steps" onPress={showSteps} />
+      <Button entrance="none" label="Bars" onPress={showBars} />
     </View>
   )
 }
@@ -198,6 +225,27 @@ async function drawInAndSettleAway({ canvas, userEvent }: PlayStep) {
   await expect(chart.querySelectorAll('svg')).toHaveLength(2)
   await endMovements()
   await expect(chart.querySelectorAll('svg')).toHaveLength(1)
+}
+
+async function changeFiveShops({ canvas, userEvent }: PlayStep) {
+  const reactErrors = spyOn(console, 'error')
+  const chart = canvas.getByRole('slider')
+
+  await waitFor(function checkFiveLines() {
+    expect(countDrawn(chart, 'path')).toBe(5)
+  })
+
+  await userEvent.click(canvas.getByRole('button', { name: 'Steps' }))
+  await waitFor(function checkFiveSteps() {
+    expect(countDrawn(chart, 'path')).toBe(5)
+  })
+
+  await userEvent.click(canvas.getByRole('button', { name: 'Bars' }))
+  await waitFor(function checkNoLineIsLeft() {
+    expect(countDrawn(chart, 'path')).toBe(0)
+  })
+
+  await expect(reactErrors).not.toHaveBeenCalled()
 }
 
 function countDrawn(chart: HTMLElement, shapeName: string) {
@@ -322,6 +370,11 @@ export const OnlyTheNewChartFillsAWideBox: Story = {
     await expect(chartLine?.offsetWidth).toBe(312)
     await expect(chart?.offsetWidth).toBe(500)
   },
+}
+
+export const EverySeriesKeepsItsOwnLine: Story = {
+  render: FiveShopsStory,
+  play: changeFiveShops,
 }
 
 export const RightToLeft: Story = {

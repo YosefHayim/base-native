@@ -206,10 +206,11 @@ function ShapeLines({ moment, size, isSmall }: ShapePartProps) {
     <Uncovered part={moment.parts.line} size={size}>
       {moment.amounts.map(function showLine(amounts, seriesIndex) {
         const color = readSeriesColor(seriesIndex, theme)
+        const lineName = `line-${seriesIndex}`
 
         return (
           <Path
-            key={color}
+            key={lineName}
             d={writeSeriesLine({ amounts, size, isSmall })}
             fill="none"
             stroke={color}
@@ -241,10 +242,11 @@ function ShapeSteps({ moment, size }: ShapePartProps) {
     <Uncovered part={moment.parts.steps} size={size}>
       {moment.amounts.map(function showSteps(amounts, seriesIndex) {
         const color = readSeriesColor(seriesIndex, theme)
+        const stepsName = `steps-${seriesIndex}`
 
         return (
           <Path
-            key={color}
+            key={stepsName}
             d={writeStepsPath(amounts, size)}
             fill="none"
             stroke={color}
