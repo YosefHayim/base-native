@@ -97,7 +97,6 @@ More than 200 controls. Each has a page with a working example, a playground and
 - Prefer to keep a control in the package? Import it: `import { Button } from 'base-native/button'`. Then the theme comes from `base-native/theme` and `base-native/theme-provider` too.
 - `brand` is written as `#rrggbb`. `corners` is `square`, `soft` or `round`. `density` is `compact`, `regular` or `roomy`. An Expo app turns dark only with `"userInterfaceStyle": "automatic"` in its `app.json`.
 - Controls share their names: `value` and `onValueChange`, `open` and `onOpenChange`, `variant`, `size`, `label`, `style`. A text field has `onChangeText`, a switch has `checked` and `onCheckedChange`.
-- Coming from version 2? [What changed](https://github.com/YosefHayim/base-native/blob/main/UPGRADING.md).
 - Pages built ahead of time, with Expo static export or Next.js: call `prepareTheme(theme)` once, right after `createTheme`.
 
 <details>
