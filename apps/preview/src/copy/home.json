@@ -24,5 +24,5 @@
   "themeTitle": "One theme, light and dark",
   "themeLine": "Set your brand color, corners and density once. Every control follows, even while the app is open.",
   "startTitle": "Start with one control",
-  "startLine": "No build step and nothing to set up first. 76 controls need only React and React Native, the rest add react-native-svg."
+  "startLine": "No build step and nothing to set up first. 84 controls need only React and React Native, the rest add react-native-svg."
 }
