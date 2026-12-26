@@ -11,5 +11,5 @@ export const switchPlayground = createPlayground({
   control: Switch,
   apiRows: en.switchApi,
   importsByPath: { 'base-native/switch': { Switch } },
-  start: <Switch isOn={true} onToggle={changesSetting('isOn')} />,
+  start: <Switch checked={true} onCheckedChange={changesSetting('checked')} />,
 })

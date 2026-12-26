@@ -10,8 +10,8 @@ import {
   createPlayground,
 } from '../playground-section/playground'
 
-const openDialog = changesSettingTo('isOpen', true, 'handleOpenPress')
-const closeDialog = changesSettingTo('isOpen', false, 'handleClosePress')
+const openDialog = changesSettingTo('open', true, 'handleOpenPress')
+const closeDialog = changesSettingTo('open', false, 'handleClosePress')
 
 export const dialogPlayground = createPlayground({
   control: Dialog,
@@ -25,10 +25,10 @@ export const dialogPlayground = createPlayground({
       <Button label={copy.open} onPress={openDialog} />
       <Dialog
         closeLabel={copy.close}
-        isOpen={false}
-        message={copy.playgroundMessage}
+        description={copy.playgroundMessage}
+        open={false}
         title={copy.cardTitle}
-        onOpenChange={changesSetting('isOpen')}
+        onOpenChange={changesSetting('open')}
       >
         <Button label={copy.save} onPress={closeDialog} />
       </Dialog>

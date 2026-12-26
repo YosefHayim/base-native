@@ -13,7 +13,7 @@ export const marketingCtaSectionsPlayground = createPlayground({
   start: (
     <MarketingCtaSections
       content={copy.playgroundContent}
-      design="simpleLogos01"
+      layout="simpleLogos01"
     />
   ),
   isWide: true,

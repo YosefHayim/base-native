@@ -90,9 +90,9 @@ export function SettingField({
       return (
         <FieldRow name={name}>
           <Switch
+            checked={shownValue == true}
             entrance="none"
-            isOn={shownValue == true}
-            onToggle={onChange}
+            onCheckedChange={onChange}
           />
         </FieldRow>
       )
@@ -103,8 +103,8 @@ export function SettingField({
           entrance="none"
           label={name}
           placeholder={en.playgroundEmpty}
-          typedText={String(shownValue ?? '')}
-          onType={handleType}
+          value={String(shownValue ?? '')}
+          onChangeText={handleType}
         />
       )
 
@@ -204,12 +204,12 @@ function NumberField({
     return (
       <FieldRow name={name}>
         <Stepper
-          amount={amount}
-          amountStep={step}
           entrance="none"
-          leastAmount={least}
-          mostAmount={most}
-          onChangeAmount={onChange}
+          max={most}
+          min={least}
+          step={step}
+          value={amount}
+          onValueChange={onChange}
         />
       </FieldRow>
     )
