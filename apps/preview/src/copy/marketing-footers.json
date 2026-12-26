@@ -271,7 +271,7 @@
     },
     {
       "name": "MarketingFooter entrance",
-      "kind": "none | fade | rise",
+      "kind": "EntrancePreset",
       "notes": "Default rise. Plays when the footer mounts."
     },
     {

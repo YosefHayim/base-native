@@ -19,6 +19,13 @@ function offersTheListedChoices() {
   expect(setting?.defaultValue).toBe('md')
 }
 
+function readsTheDefaultEntrance() {
+  const setting = readOneSetting('EntrancePreset', 'Default rise. Plays once.')
+
+  expect(setting?.kind).toEqual({ type: 'entrance' })
+  expect(setting?.defaultValue).toBe('rise')
+}
+
 function joinsChoicesOfSeveralRows() {
   const [setting] = readSettings({
     controlName: 'Banner',
@@ -59,6 +66,7 @@ function leavesOutWhatNobodyCanPick() {
 
 function describeReadSettings() {
   test('offers the choices listed in the docs table', offersTheListedChoices)
+  test('reads the default entrance from the notes', readsTheDefaultEntrance)
   test('joins choices listed over several rows', joinsChoicesOfSeveralRows)
   test('a yes-no setting is off unless the docs say on', readsYesNoDefaults)
   test('reads the default amount from the notes', readsNumberDefaults)
