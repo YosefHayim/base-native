@@ -77,7 +77,7 @@ export function ListFooter({
         <Button
           entrance="none"
           label={moreLabel}
-          size="small"
+          size="sm"
           variant="outline"
           onPress={onLoadMore}
         />
@@ -114,7 +114,7 @@ function LoadFailure({ message, retryLabel, onRetry }: LoadFailureProps) {
       <Button
         entrance="none"
         label={retryLabel}
-        size="small"
+        size="sm"
         variant="outline"
         onPress={onRetry}
       />

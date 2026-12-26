@@ -19,7 +19,7 @@ interface PageWindow {
 declare const window: PageWindow
 declare const document: { activeElement: unknown }
 
-export function scrollToTarget(target: PageElement) {
+export function bringTargetIntoView(target: PageElement) {
   const { top, bottom } = target.getBoundingClientRect()
   const isWhollyVisible = top >= 0 && bottom <= window.innerHeight
 

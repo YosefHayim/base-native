@@ -162,7 +162,7 @@ function RepeatableSlider({
             entrance="none"
             label={againLabel}
             onPress={startAgain}
-            size="small"
+            size="sm"
             variant="ghost"
           />
         )}
@@ -229,7 +229,7 @@ function BookingSample() {
             entrance="none"
             label={copy.again}
             onPress={startAgain}
-            size="small"
+            size="sm"
             variant="ghost"
           />
         )}

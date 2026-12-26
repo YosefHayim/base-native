@@ -12,7 +12,7 @@ export function FeatureTourSample() {
     <FittedSample sampleHeight={sampleHeight} sampleWidth={sampleWidth}>
       <View style={looks.tour}>
         <View style={looks.part}>
-          <Button entrance="none" label={copy.showcase.create} size="small" />
+          <Button entrance="none" label={copy.showcase.create} size="sm" />
         </View>
 
         <StillCard>

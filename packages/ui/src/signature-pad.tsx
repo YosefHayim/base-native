@@ -197,18 +197,18 @@ export function SignaturePad({
       <View style={looks.actions}>
         <Button
           entrance="none"
-          isDisabled={isErasingBlocked}
+          disabled={isErasingBlocked}
           label={undoLabel}
           onPress={undoStroke}
-          size="small"
+          size="sm"
           variant="ghost"
         />
         <Button
           entrance="none"
-          isDisabled={isErasingBlocked}
+          disabled={isErasingBlocked}
           label={clearLabel}
           onPress={clearStrokes}
-          size="small"
+          size="sm"
           variant="ghost"
         />
       </View>

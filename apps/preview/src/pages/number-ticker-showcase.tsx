@@ -67,7 +67,7 @@ export function NumberTickerShowcase() {
         entrance="none"
         label={copy.showcaseRestart}
         onPress={startOver}
-        size="small"
+        size="sm"
         variant="ghost"
       />
     </ShowcaseSheet>

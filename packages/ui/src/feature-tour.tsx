@@ -22,10 +22,10 @@ import {
 import { Button } from './button'
 import { useDirection } from './direction'
 import {
+  bringTargetIntoView,
   followPageMoves,
   keepReaderOnCard,
   moveReaderToCard,
-  scrollToTarget,
 } from './feature-tour-page'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
@@ -222,7 +222,7 @@ function TourStage({
       }
 
       if (target.current != null) {
-        scrollToTarget(target.current)
+        bringTargetIntoView(target.current)
       }
 
       if (wordsRef.current != null) {
@@ -289,7 +289,7 @@ function TourStage({
               entrance="none"
               label={skipLabel}
               onPress={onSkip}
-              size="small"
+              size="sm"
               variant="ghost"
             />
           )}
@@ -312,7 +312,7 @@ function TourStage({
               entrance="none"
               label={backLabel}
               onPress={onBack}
-              size="small"
+              size="sm"
               variant="outline"
             />
           )}
@@ -320,7 +320,7 @@ function TourStage({
             entrance="none"
             label={forwardLabel}
             onPress={onForward}
-            size="small"
+            size="sm"
           />
         </View>
       </Animated.View>

@@ -1,7 +1,7 @@
 import { AccessibilityInfo, type ViewInstance } from 'react-native'
 
 // On a phone the app shows the right screen itself, before it asks for a step.
-export function scrollToTarget(_target: ViewInstance) {}
+export function bringTargetIntoView(_target: ViewInstance) {}
 
 // A phone screen does not scroll behind an open tour.
 export function followPageMoves(_onMove: () => void) {

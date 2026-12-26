@@ -76,7 +76,7 @@ export function ConfirmSliderShowcase() {
             entrance="none"
             label={copy.showcase.again}
             onPress={openAgain}
-            size="small"
+            size="sm"
             variant="ghost"
           />
         )}

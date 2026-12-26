@@ -81,14 +81,14 @@ function HeldComparison() {
           entrance="none"
           label={copy.heldBefore}
           onPress={showBefore}
-          size="small"
+          size="sm"
           variant="outline"
         />
         <Button
           entrance="none"
           label={copy.heldAfter}
           onPress={showAfter}
-          size="small"
+          size="sm"
           variant="outline"
         />
       </View>

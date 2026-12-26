@@ -72,7 +72,7 @@ function PhotoUpload() {
           entrance="none"
           label={copy.stateFinish}
           onPress={finish}
-          size="small"
+          size="sm"
           variant="outline"
         />
       </View>
@@ -86,7 +86,7 @@ function PhotoUpload() {
         entrance="none"
         label={copy.stateStart}
         onPress={uploadAgain}
-        size="small"
+        size="sm"
         variant="outline"
       />
     </View>

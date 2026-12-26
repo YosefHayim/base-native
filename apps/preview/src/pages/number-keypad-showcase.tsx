@@ -51,7 +51,7 @@ export function NumberKeypadShowcase() {
           entrance="none"
           label={copy.showcase.again}
           onPress={startAgain}
-          size="large"
+          size="lg"
           variant="outline"
         />
       </ShowcaseSheet>
@@ -88,10 +88,10 @@ export function NumberKeypadShowcase() {
 
       <Button
         entrance="none"
-        isDisabled={amountCents == 0 || isTooMuch}
+        disabled={amountCents == 0 || isTooMuch}
         label={copy.showcase.send.replace('{amount}', amountDollars)}
         onPress={send}
-        size="large"
+        size="lg"
       />
     </ShowcaseSheet>
   )

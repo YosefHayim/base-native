@@ -52,7 +52,7 @@ export function ShimmerTextShowcase() {
 
       <Button
         entrance="none"
-        isDisabled={isWorking}
+        disabled={isWorking}
         label={copy.showcaseAsk}
         onPress={askAgain}
         variant="outline"

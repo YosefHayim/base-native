@@ -49,7 +49,7 @@ export function BottomSheetShowcase() {
           <Button
             entrance="none"
             label={copy.showcase.book}
-            size="large"
+            size="lg"
             onPress={bookTable}
           />
         }

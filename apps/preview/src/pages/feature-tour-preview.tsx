@@ -48,7 +48,7 @@ function OneStepTour() {
         entrance="none"
         label={copy.plainStart}
         onPress={handleStart}
-        size="small"
+        size="sm"
         variant="outline"
       />
 
@@ -97,7 +97,7 @@ function LaterStepTour() {
         entrance="none"
         label={copy.laterStart}
         onPress={handleStart}
-        size="small"
+        size="sm"
         variant="outline"
       />
 
@@ -142,7 +142,7 @@ function GermanTour() {
         entrance="none"
         label={copy.german.start}
         onPress={handleStart}
-        size="small"
+        size="sm"
         variant="outline"
       />
 

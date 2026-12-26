@@ -107,7 +107,7 @@ function CardWithButton({ words, buttonLabel, onPress }: CardWithButtonProps) {
         entrance="none"
         label={buttonLabel}
         onPress={onPress}
-        size="small"
+        size="sm"
         variant="outline"
       />
     </View>

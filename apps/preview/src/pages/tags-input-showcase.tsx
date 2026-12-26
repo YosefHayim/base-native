@@ -68,7 +68,7 @@ export function TagsInputShowcase() {
 
       <Button
         entrance="none"
-        isDisabled={searchWords.length == 0}
+        disabled={searchWords.length == 0}
         label={copy.showcasePublish}
         onPress={handlePublish}
       />

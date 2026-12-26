@@ -42,7 +42,7 @@ export function ListFooterShowcase() {
         <Button
           entrance="none"
           label={copy.showcaseAgain}
-          size="small"
+          size="sm"
           variant="ghost"
           onPress={handleStartAgain}
         />

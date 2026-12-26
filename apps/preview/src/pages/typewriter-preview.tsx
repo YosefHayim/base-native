@@ -63,7 +63,7 @@ function TypedAgain(typing: TypedAgainProps) {
         entrance="none"
         label={copy.again}
         onPress={typeAgain}
-        size="small"
+        size="sm"
         variant="outline"
       />
     </View>

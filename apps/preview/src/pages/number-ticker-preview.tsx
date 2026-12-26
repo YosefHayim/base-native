@@ -63,7 +63,7 @@ function ChangingNumber({ numbers, ...ticker }: ChangingNumberProps) {
         entrance="none"
         label={copy.next}
         onPress={showNextNumber}
-        size="small"
+        size="sm"
         variant="outline"
       />
     </View>

@@ -43,7 +43,7 @@ export function TypewriterShowcase() {
 
       <Button
         entrance="none"
-        isDisabled={isAnswered == false}
+        disabled={isAnswered == false}
         label={nextTopic.question}
         onPress={askNext}
         variant="outline"

@@ -62,7 +62,7 @@ export function FeatureTourShowcase() {
           entrance="none"
           label={invitation.action}
           onPress={handleStart}
-          size="small"
+          size="sm"
           variant="outline"
         />
       </View>
@@ -73,10 +73,10 @@ export function FeatureTourShowcase() {
           <View collapsable={false} ref={createButton}>
             <Button
               entrance="none"
-              isDisabled={hasDraft}
+              disabled={hasDraft}
               label={copy.showcase.create}
               onPress={handleCreate}
-              size="small"
+              size="sm"
             />
           </View>
         </View>
@@ -98,10 +98,10 @@ export function FeatureTourShowcase() {
             <View collapsable={false} ref={remindButton} style={looks.remind}>
               <Button
                 entrance="none"
-                isDisabled={isReminded}
+                disabled={isReminded}
                 label={pickRemindLabel(isReminded)}
                 onPress={handleRemind}
-                size="small"
+                size="sm"
                 variant="secondary"
               />
             </View>
