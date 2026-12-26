@@ -7,6 +7,7 @@ import en from '../en.json'
 import type { ApiRow } from './api-parts'
 import { ApiTable } from './api-table'
 import { catalogueEntries, pickLiveEntries } from './catalogue'
+import { cataloguePlaygrounds } from './catalogue-playgrounds'
 import { catalogueSamples } from './catalogue-samples'
 import { CodeBox } from './code-box'
 import { ComponentNeighbors } from './component-neighbors-bar'
@@ -17,6 +18,7 @@ import { InstallSection } from './install-section'
 import { OnThisPage, type PageSection } from './on-this-page'
 import { PageLinksColumn } from './page-links-column'
 import { PageTitle } from './page-title'
+import { PlaygroundSection } from './playground-section/playground-section'
 
 const windowWidthWithPageLinks = 1240
 
@@ -44,16 +46,24 @@ interface PageSectionBlockProps {
 const previewSection = { id: 'preview', title: en.sectionPreview }
 const installSection = { id: 'installation', title: en.referenceInstall }
 const usageSection = { id: 'usage', title: en.referenceCode }
+const playgroundSection = { id: 'playground', title: en.sectionPlayground }
 const examplesSection = { id: 'examples', title: en.sectionExamples }
 const apiSection = { id: 'api-reference', title: en.referenceApi }
 
-const pageSections = [
+const pageSectionsWithPlayground = [
   previewSection,
   installSection,
   usageSection,
+  playgroundSection,
   examplesSection,
   apiSection,
 ]
+
+const pageSections = pageSectionsWithPlayground.filter(
+  function isOnEveryPage(section) {
+    return section.id != playgroundSection.id
+  },
+)
 
 export function ComponentPage({
   title,
@@ -65,6 +75,8 @@ export function ComponentPage({
   const viewport = useWindowDimensions()
   const hasPageLinks = viewport.width >= windowWidthWithPageLinks
   const sourceFileName = reference.installCommand.split(' ').at(-1)
+  const entry = useShownEntry()
+  const playground = entry && cataloguePlaygrounds[entry.href]
 
   return (
     <View style={looks.columns}>
@@ -101,6 +113,12 @@ export function ComponentPage({
           <CodeBox sample={reference.codeSample} />
         </PageSectionBlock>
 
+        {playground != null && (
+          <PageSectionBlock section={playgroundSection}>
+            <PlaygroundSection playground={playground} />
+          </PageSectionBlock>
+        )}
+
         <PageSectionBlock section={examplesSection}>
           {children}
         </PageSectionBlock>
@@ -114,21 +132,26 @@ export function ComponentPage({
 
       {hasPageLinks && (
         <PageLinksColumn>
-          <OnThisPage sections={pageSections} />
+          {playground == null && <OnThisPage sections={pageSections} />}
+          {playground != null && (
+            <OnThisPage sections={pageSectionsWithPlayground} />
+          )}
         </PageLinksColumn>
       )}
     </View>
   )
 }
 
-function GallerySample() {
+function useShownEntry() {
   const pathname = usePathname()
 
-  const shownEntry = pickLiveEntries(catalogueEntries).find(
-    function hasPath(entry) {
-      return entry.href == pathname
-    },
-  )
+  return pickLiveEntries(catalogueEntries).find(function hasPath(entry) {
+    return entry.href == pathname
+  })
+}
+
+function GallerySample() {
+  const shownEntry = useShownEntry()
 
   if (shownEntry == null) {
     return null

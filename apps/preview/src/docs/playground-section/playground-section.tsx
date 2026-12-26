@@ -1,0 +1,178 @@
+import type { Theme } from 'base-native/theme'
+import { prepareLooks, useLooks } from 'base-native/theme-provider'
+import { Fragment, useState } from 'react'
+import { StyleSheet, useWindowDimensions, View } from 'react-native'
+
+import en from '@/en.json'
+
+import { CodeText } from '../code-box'
+import { CopyCodeButton } from '../copy-code-button'
+import { docsColors } from '../docs-colors'
+import { writeCodeSample } from './code-sample'
+import {
+  connectControls,
+  drawWithSettings,
+  listPanelSettings,
+  readStartValues,
+} from './drawing'
+import type { Playground } from './playground'
+import { type SettingValues, writeMountKey } from './settings'
+import { SettingsPanel } from './settings-panel'
+
+const NARROWEST_WINDOW_WITH_SIDE_PANEL = 768
+
+interface PlaygroundSectionProps {
+  playground: Playground
+}
+
+export function PlaygroundSection({ playground }: PlaygroundSectionProps) {
+  const [changedValues, setChangedValues] = useState<SettingValues>({})
+  const [resetCount, setResetCount] = useState(0)
+
+  const looks = useLooks(describeLooks)
+  const viewport = useWindowDimensions()
+
+  const isNarrow = viewport.width < NARROWEST_WINDOW_WITH_SIDE_PANEL
+  const isWide = playground.isWide == true && isNarrow == false
+  const startValues = readStartValues(playground)
+  const shownValues = { ...startValues, ...changedValues }
+  const drawing = drawWithSettings(playground, changedValues)
+  const codeSample = writeCodeSample(playground, drawing)
+
+  const hasChanges = Object.keys(changedValues).some(
+    function differsFromStart(settingId) {
+      return changedValues[settingId] != startValues[settingId]
+    },
+  )
+
+  function handleChange(settingId: string, nextValue: unknown) {
+    setChangedValues(function keepOtherChanges(currentValues) {
+      return { ...currentValues, [settingId]: nextValue }
+    })
+  }
+
+  function handleReset() {
+    setChangedValues({})
+    setResetCount(resetCount + 1)
+  }
+
+  const mountKey = writeMountKey(shownValues, resetCount)
+
+  return (
+    <View style={looks.frame}>
+      <View
+        style={[
+          looks.stageAndPanel,
+          isNarrow && looks.stackedPanel,
+          isWide && looks.panelOnTop,
+        ]}
+      >
+        <View
+          style={[
+            looks.stage,
+            isNarrow && looks.narrowStage,
+            isWide && looks.wideStage,
+          ]}
+        >
+          <Fragment key={mountKey}>
+            {connectControls(playground, drawing, handleChange)}
+          </Fragment>
+        </View>
+
+        <SettingsPanel
+          hasChanges={hasChanges}
+          layout={pickPanelLayout(isNarrow, isWide)}
+          settings={listPanelSettings(playground)}
+          shownValues={shownValues}
+          onChange={handleChange}
+          onReset={handleReset}
+        />
+      </View>
+
+      <View style={looks.code}>
+        <View style={looks.codeText}>
+          <CodeText sample={codeSample} />
+        </View>
+        <CopyCodeButton
+          copiedLabel={en.copiedCode}
+          label={en.copyCode}
+          sample={codeSample}
+        />
+      </View>
+    </View>
+  )
+}
+
+function pickPanelLayout(isNarrow: boolean, isWide: boolean) {
+  if (isNarrow) {
+    return 'below'
+  }
+
+  if (isWide) {
+    return 'above'
+  }
+
+  return 'beside'
+}
+
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    frame: {
+      overflow: 'hidden',
+      borderWidth: 1,
+      borderColor: docsColors.hairline,
+      borderRadius: 16,
+      borderCurve: 'continuous',
+      backgroundColor: theme.background,
+    },
+    stageAndPanel: {
+      flexDirection: 'row',
+    },
+    stackedPanel: {
+      flexDirection: 'column',
+    },
+    // The panel stays where it is when the drawing gets taller or shorter.
+    panelOnTop: {
+      flexDirection: 'column-reverse',
+    },
+    stage: {
+      flexBasis: 0,
+      flexGrow: 1,
+      minWidth: 0,
+      minHeight: 320,
+      alignItems: 'center',
+      justifyContent: 'center',
+      padding: 32,
+      backgroundColor: docsColors.stage,
+    },
+    narrowStage: {
+      flexBasis: 'auto',
+      minHeight: 240,
+      paddingHorizontal: 16,
+    },
+    wideStage: {
+      flexBasis: 'auto',
+      alignItems: 'stretch',
+      padding: 24,
+    },
+    code: {
+      flexDirection: 'row',
+      alignItems: 'flex-start',
+      gap: 12,
+      borderTopWidth: 1,
+      borderTopColor: docsColors.hairline,
+      paddingStart: 20,
+      paddingEnd: 12,
+      paddingVertical: 14,
+    },
+    codeText: {
+      flex: 1,
+      minWidth: 0,
+      paddingVertical: 5,
+    },
+  })
+
+  return looks
+}
+
+prepareLooks(describeLooks)

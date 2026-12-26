@@ -20,6 +20,22 @@
       "footnote": ""
     }
   },
+  "playgroundContent": {
+    "eyebrow": "New workspace",
+    "headline": "Start Monday with a plan",
+    "body": "Notes, files and decisions stay close to the work.",
+    "primaryLabel": "Start free",
+    "secondaryLabel": "Book a walkthrough",
+    "logos": ["Northstar", "Cedar & Co", "Lumen"],
+    "quote": "Planning takes ten minutes now.",
+    "attribution": "Mira Cole, Northstar",
+    "imageLabel": "Week board",
+    "screenTitle": "This week",
+    "screenLines": ["Plan the sprint", "Share the draft"],
+    "metricFigure": "3x",
+    "metricLabel": "faster reviews",
+    "footnote": "No card required"
+  },
   "description": "Thirty call-to-action sections for sign-ups, demos and brand moments, from quiet text blocks to device mockups and dark cards.",
   "eyebrow": "New workspace",
   "headline": "Give every good idea a place to land",

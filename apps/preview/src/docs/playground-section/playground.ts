@@ -1,0 +1,95 @@
+import type { ComponentType, ReactNode } from 'react'
+
+import type { ApiRow } from '../api-parts'
+import type { SettingKind } from './settings'
+
+type NameOf<Props> = Extract<keyof Props, string>
+
+export interface Playground {
+  control: unknown
+  apiRows: readonly ApiRow[]
+  importsByPath: Readonly<Record<string, Readonly<object>>>
+  start: ReactNode
+  leavesOut?: readonly string[]
+  alsoTries?: readonly string[]
+  kinds?: Readonly<Partial<Record<string, SettingKind>>>
+  dataTypes?: Readonly<Partial<Record<string, string>>>
+  isWide?: boolean
+}
+
+interface PlaygroundOf<Props> extends Playground {
+  control: ComponentType<Props>
+  leavesOut?: readonly NameOf<Props>[]
+  kinds?: Readonly<Partial<Record<NameOf<Props>, SettingKind>>>
+  dataTypes?: Readonly<Partial<Record<NameOf<Props>, string>>>
+}
+
+export interface ImportedName {
+  name: string
+  path: string
+}
+
+interface SettingChange {
+  settingName: string
+  fixedValue?: { value: unknown; handlerName: string }
+}
+
+// The control's own props decide which setting names compile.
+export function createPlayground<Props>(
+  playground: PlaygroundOf<Props>,
+): Playground {
+  return playground
+}
+
+const settingChanges = new WeakMap<object, SettingChange>()
+
+export function changesSetting(settingName: string) {
+  return markChange({ settingName })
+}
+
+export function changesSettingTo(
+  settingName: string,
+  value: unknown,
+  handlerName: string,
+) {
+  return markChange({ settingName, fixedValue: { value, handlerName } })
+}
+
+function markChange(change: SettingChange) {
+  // Does nothing by itself: the section on the page swaps it for a real handler.
+  function changeMark(_nextValue?: unknown) {}
+
+  settingChanges.set(changeMark, change)
+
+  return changeMark
+}
+
+export function readSettingChange(handler: unknown) {
+  if (typeof handler == 'function') {
+    return settingChanges.get(handler)
+  }
+
+  return undefined
+}
+
+export function listImportedNames(playground: Playground) {
+  const importedNames = new Map<unknown, ImportedName>()
+
+  for (const [path, parts] of Object.entries(playground.importsByPath)) {
+    for (const [name, part] of Object.entries(parts)) {
+      importedNames.set(part, { name, path })
+    }
+  }
+
+  return importedNames
+}
+
+export function readControlName(playground: Playground): string {
+  const control = listImportedNames(playground).get(playground.control)
+
+  if (control == null) {
+    throw new Error('Add the control to the imports of its playground.')
+  }
+
+  return control.name
+}

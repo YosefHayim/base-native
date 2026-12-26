@@ -4,8 +4,12 @@ import { playwright } from '@vitest/browser-playwright'
 import { defineConfig } from 'vitest/config'
 
 const storybookDir = fileURLToPath(new URL('./.storybook', import.meta.url))
-const reactNativeStub = fileURLToPath(
-  new URL('../../packages/ui/react-native-stub.ts', import.meta.url),
+const sourceFolder = fileURLToPath(new URL('./src', import.meta.url))
+const controlsFolder = fileURLToPath(
+  new URL('../../packages/ui/src', import.meta.url),
+)
+const svgStub = fileURLToPath(
+  new URL('../../packages/ui/react-native-svg-stub.ts', import.meta.url),
 )
 
 export default defineConfig({
@@ -13,11 +17,16 @@ export default defineConfig({
     projects: [
       {
         resolve: {
-          alias: { 'react-native': reactNativeStub },
+          alias: [
+            { find: 'react-native', replacement: 'react-native-web' },
+            { find: 'react-native-svg', replacement: svgStub },
+            { find: '@', replacement: sourceFolder },
+            { find: 'base-native', replacement: controlsFolder },
+          ],
         },
         test: {
           name: 'unit',
-          include: ['src/**/*.test.ts'],
+          include: ['src/**/*.test.{ts,tsx}'],
         },
       },
       {
