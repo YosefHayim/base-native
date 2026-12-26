@@ -90,7 +90,7 @@ interface ToastProps {
   variant?: ToastVariant
   progressPortion?: number | null
   progressLabel?: string | null
-  onDismiss?: () => void
+  onSwipeAway?: () => void
 }
 
 interface ToastTextProps {
@@ -332,7 +332,7 @@ export function Toast({
   variant = 'default',
   progressPortion = null,
   progressLabel = null,
-  onDismiss,
+  onSwipeAway,
 }: ToastProps) {
   const looks = useLooks(describeLooks)
   const shelf = useContext(sharedToastShelf)
@@ -341,14 +341,14 @@ export function Toast({
   const [opacity] = useState(createHiddenOpacity)
   const [slide] = useState(createEntranceSlide)
   const isOnShelf = toastId != null && shelf != null
-  const canBeSwiped = isOnShelf || onDismiss != null
+  const canBeSwiped = isOnShelf || onSwipeAway != null
 
   function handleSwipeAway() {
     if (isOnShelf) {
       shelf.dismiss(toastId)
     }
 
-    onDismiss?.()
+    onSwipeAway?.()
   }
 
   function pickSwipeAnswer() {
