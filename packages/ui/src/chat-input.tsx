@@ -228,13 +228,13 @@ function AttachedFile({
     <Attachment
       entrance="fade"
       size="sm"
-      state={readAttachmentState(file.status)}
+      status={readAttachmentStatus(file.status)}
       style={looks.file}
     >
       <AttachmentMedia style={looks.fileMark}>
         {file.status == 'uploading' && <Spinner entrance="none" size="sm" />}
         {file.status != 'uploading' && (
-          <FileIcon entrance="none" kind={file.kind} size="s" />
+          <FileIcon entrance="none" kind={file.kind} size="sm" />
         )}
       </AttachmentMedia>
 
@@ -661,7 +661,7 @@ function readWordsBehindField(text: string, placeholder: string): string {
   return `${text}${ZERO_WIDTH_SPACE}`
 }
 
-function readAttachmentState(status: ChatFileStatus) {
+function readAttachmentStatus(status: ChatFileStatus) {
   switch (status) {
     case 'uploading':
       return 'uploading'

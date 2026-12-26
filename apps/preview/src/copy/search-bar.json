@@ -31,10 +31,10 @@
   "largePlaceholder": "Where to?",
   "statesTitle": "States",
   "statesNote": "The magnifier turns into a small wheel while the answers are on their way.",
-  "loadingName": "Loading",
-  "loadingApi": "loading",
-  "loadingValue": "Flights to Lisbon",
-  "loadingLabel": "Looking for flights",
+  "busyName": "Loading",
+  "busyApi": "busy",
+  "busyValue": "Flights to Lisbon",
+  "busyLabel": "Looking for flights",
   "plainName": "Without Cancel",
   "plainApi": "showCancel={false}",
   "plainPlaceholder": "Filter 42 invoices",
@@ -99,12 +99,12 @@
       "notes": "Default Clear search. What a screen reader calls the clear button."
     },
     {
-      "name": "loading",
+      "name": "busy",
       "kind": "boolean",
       "notes": "Default false. Shows a turning wheel in place of the magnifier. Typing still works."
     },
     {
-      "name": "loadingLabel",
+      "name": "busyLabel",
       "kind": "string",
       "notes": "Default Searching. What a screen reader says about the wheel."
     },

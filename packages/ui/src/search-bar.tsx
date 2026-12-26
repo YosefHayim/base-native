@@ -36,8 +36,8 @@ interface SearchBarProps {
   showCancel?: boolean
   cancelLabel?: string
   clearLabel?: string
-  loading?: boolean
-  loadingLabel?: string
+  busy?: boolean
+  busyLabel?: string
   disabled?: boolean
   size?: SearchBarSize
   entrance?: EntrancePreset
@@ -45,8 +45,8 @@ interface SearchBarProps {
 }
 
 interface SearchBarMarkProps {
-  loading: boolean
-  loadingLabel: string
+  busy: boolean
+  busyLabel: string
 }
 
 interface ClearButtonProps {
@@ -80,8 +80,8 @@ export function SearchBar({
   showCancel = true,
   cancelLabel = 'Cancel',
   clearLabel = 'Clear search',
-  loading = false,
-  loadingLabel = 'Searching',
+  busy = false,
+  busyLabel = 'Searching',
   disabled = false,
   size = 'md',
   entrance = 'rise',
@@ -200,7 +200,7 @@ export function SearchBar({
       <View style={looks.fieldSlot}>
         <TextInput
           accessibilityLabel={label}
-          accessibilityState={{ busy: loading, disabled }}
+          accessibilityState={{ busy: busy, disabled }}
           autoCapitalize="none"
           autoCorrect={false}
           editable={disabled == false}
@@ -218,7 +218,7 @@ export function SearchBar({
           onSubmitEditing={submitSearch}
         />
 
-        <SearchBarMark loading={loading} loadingLabel={loadingLabel} />
+        <SearchBarMark busy={busy} busyLabel={busyLabel} />
 
         <ClearButton
           isShown={value != '' && disabled == false}
@@ -289,16 +289,16 @@ function CancelButton({
   )
 }
 
-function SearchBarMark({ loading, loadingLabel }: SearchBarMarkProps) {
+function SearchBarMark({ busy, busyLabel }: SearchBarMarkProps) {
   const theme = useTheme()
   const looks = useLooks(describeLooks)
   const isMotionReduced = useReducedMotion()
 
-  if (loading) {
+  if (busy) {
     return (
       <View pointerEvents="none" style={looks.mark}>
         <ActivityIndicator
-          accessibilityLabel={loadingLabel}
+          accessibilityLabel={busyLabel}
           animating={isMotionReduced == false}
           color={theme.mutedForeground}
           hidesWhenStopped={false}

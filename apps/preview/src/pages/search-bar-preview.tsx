@@ -31,7 +31,7 @@ export function SearchBarPreview() {
       </SampleGroup>
 
       <SampleGroup note={copy.statesNote} title={copy.statesTitle}>
-        <SampleCase api={copy.loadingApi} name={copy.loadingName} span="third">
+        <SampleCase api={copy.busyApi} name={copy.busyName} span="third">
           <LoadingSample />
         </SampleCase>
 
@@ -72,13 +72,13 @@ function SizeSample({ placeholder, size }: SizeSampleProps) {
 }
 
 function LoadingSample() {
-  const [typedWords, setTypedWords] = useState(copy.loadingValue)
+  const [typedWords, setTypedWords] = useState(copy.busyValue)
 
   return (
     <SearchBar
       entrance="none"
-      loading
-      loadingLabel={copy.loadingLabel}
+      busy
+      busyLabel={copy.busyLabel}
       value={typedWords}
       onChangeText={setTypedWords}
     />
