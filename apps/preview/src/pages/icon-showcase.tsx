@@ -1,96 +1,408 @@
-import { Icon, type IconName } from 'base-native/icon'
+import {
+  Icon,
+  type IconGroup,
+  type IconName,
+  listIconGroups,
+} from 'base-native/icon'
+import { SearchBar } from 'base-native/search-bar'
 import { theme } from 'base-native/theme'
-import { useState } from 'react'
-import { Pressable, StyleSheet, Text, View } from 'react-native'
+import { ToggleGroup, ToggleGroupItem } from 'base-native/toggle-group'
+import { useEffect, useState } from 'react'
+import {
+  Platform,
+  Pressable,
+  StyleSheet,
+  Text,
+  useWindowDimensions,
+  View,
+} from 'react-native'
 
 import copy from '@/copy/icon.json'
-import { ShowcaseSheet } from '@/docs/showcase-sheet'
+import { writeClipboardSample } from '@/docs/copy-code-button'
+import { copyOnDevice } from '@/docs/copy-on-device'
+import { docsColors } from '@/docs/docs-colors'
+import { findIcons } from '@/docs/find-icons'
+
+const iconGroups = listIconGroups()
+const sizeChoices = ['16', '24', '32']
+const thicknessChoices = ['1.5', '2', '2.5']
+const copiedMilliseconds = 1600
+const phoneWidth = 640
+
+interface CopyAttempt {
+  hasCopied: boolean
+  iconName: IconName
+}
+
+interface IconLook {
+  size: number
+  strokeWidth: number
+}
 
 export function IconShowcase() {
-  const [bags, setBags] = useState(2)
+  const viewport = useWindowDimensions()
+  const [typedText, setTypedText] = useState('')
+  const [size, setSize] = useState('24')
+  const [thickness, setThickness] = useState('1.5')
+  const [copyAttempt, setCopyAttempt] = useState<CopyAttempt | null>(null)
 
-  function handleLess() {
-    const fewerBags = Math.max(1, bags - 1)
+  const foundGroups = findIcons(iconGroups, typedText)
+  const isPhone = viewport.width < phoneWidth
+  const iconLook = { size: Number(size), strokeWidth: Number(thickness) }
 
-    setBags(fewerBags)
+  useEffect(
+    function forgetCopyAfterAWhile() {
+      if (copyAttempt == null) {
+        return
+      }
+
+      const copiedTimer = setTimeout(function forgetCopy() {
+        setCopyAttempt(null)
+      }, copiedMilliseconds)
+
+      return function stopWaiting() {
+        clearTimeout(copiedTimer)
+      }
+    },
+    [copyAttempt],
+  )
+
+  async function handleIconPress(iconName: IconName) {
+    const hasCopied = await copyIconCode(iconName)
+
+    setCopyAttempt({ hasCopied, iconName })
   }
-
-  function handleMore() {
-    const moreBags = bags + 1
-
-    setBags(moreBags)
-  }
-
-  const total = bags * copy.showcasePrice
-  const totalLabel = `$${total}`
 
   return (
-    <ShowcaseSheet>
-      <View style={looks.row}>
-        <View style={looks.words}>
-          <Text style={looks.name}>{copy.showcaseProduct}</Text>
-          <Text style={looks.total}>{totalLabel}</Text>
+    <View style={[looks.sheet, isPhone && looks.phoneSheet]}>
+      <View style={looks.tools}>
+        <SearchBar
+          entrance="none"
+          label={copy.searchLabel}
+          placeholder={copy.searchLabel}
+          showCancel={false}
+          value={typedText}
+          onChangeText={setTypedText}
+        />
+
+        <View style={looks.choices}>
+          <LookChoice
+            choices={sizeChoices}
+            chosen={size}
+            label={copy.sizeLabel}
+            onChoose={setSize}
+          />
+          <LookChoice
+            choices={thicknessChoices}
+            chosen={thickness}
+            label={copy.thicknessLabel}
+            onChoose={setThickness}
+          />
         </View>
 
-        <Step label={copy.showcaseLess} name="minus" onPress={handleLess} />
-        <Text style={looks.count}>{bags}</Text>
-        <Step label={copy.showcaseMore} name="plus" onPress={handleMore} />
+        <Text aria-live="polite" style={looks.hint}>
+          {describeCopy(copyAttempt)}
+        </Text>
       </View>
-    </ShowcaseSheet>
+
+      {foundGroups.map(function showGroup(group) {
+        return (
+          <IconGroupSection
+            copyAttempt={copyAttempt}
+            group={group}
+            iconLook={iconLook}
+            isPhone={isPhone}
+            key={group.name}
+            onIconPress={handleIconPress}
+          />
+        )
+      })}
+
+      {foundGroups.length == 0 && (
+        <View aria-live="polite" style={looks.empty}>
+          <Text style={looks.emptyTitle}>
+            {`${copy.emptyTitle} “${typedText.trim()}”`}
+          </Text>
+          <Text style={looks.hint}>{copy.emptyLine}</Text>
+        </View>
+      )}
+    </View>
   )
 }
 
-interface StepProps {
-  name: IconName
+interface LookChoiceProps {
+  choices: readonly string[]
+  chosen: string
   label: string
-  onPress: () => void
+  onChoose: (choice: string) => void
 }
 
-function Step({ name, label, onPress }: StepProps) {
+function LookChoice({ choices, chosen, label, onChoose }: LookChoiceProps) {
+  function handleValueChange(choice: string) {
+    // Pressing the chosen one again reports no choice at all.
+    if (choice != '') {
+      onChoose(choice)
+    }
+  }
+
+  return (
+    <View accessibilityLabel={label} role="group" style={looks.choice}>
+      <Text style={looks.hint}>{label}</Text>
+
+      <ToggleGroup
+        entrance="none"
+        size="sm"
+        type="single"
+        value={chosen}
+        variant="outline"
+        onValueChange={handleValueChange}
+      >
+        {choices.map(function showChoice(choice) {
+          return (
+            <ToggleGroupItem key={choice} value={choice}>
+              {choice}
+            </ToggleGroupItem>
+          )
+        })}
+      </ToggleGroup>
+    </View>
+  )
+}
+
+interface IconGroupSectionProps {
+  copyAttempt: CopyAttempt | null
+  group: IconGroup
+  iconLook: IconLook
+  isPhone: boolean
+  onIconPress: (iconName: IconName) => void
+}
+
+function IconGroupSection({
+  copyAttempt,
+  group,
+  iconLook,
+  isPhone,
+  onIconPress,
+}: IconGroupSectionProps) {
+  return (
+    <View style={looks.group}>
+      <Text aria-level={2} role="heading" style={looks.groupTitle}>
+        {copy.groupTitles[group.name]}
+      </Text>
+
+      <View style={looks.grid}>
+        {group.iconNames.map(function showIcon(iconName) {
+          return (
+            <View
+              key={iconName}
+              style={[looks.cell, isPhone && looks.phoneCell]}
+            >
+              <IconButton
+                copyAttempt={copyAttempt}
+                iconLook={iconLook}
+                iconName={iconName}
+                onIconPress={onIconPress}
+              />
+            </View>
+          )
+        })}
+      </View>
+    </View>
+  )
+}
+
+interface IconButtonProps {
+  copyAttempt: CopyAttempt | null
+  iconLook: IconLook
+  iconName: IconName
+  onIconPress: (iconName: IconName) => void
+}
+
+function IconButton({
+  copyAttempt,
+  iconLook,
+  iconName,
+  onIconPress,
+}: IconButtonProps) {
+  const [isHovered, setIsHovered] = useState(false)
+  const wasPressed = copyAttempt?.iconName == iconName
+
+  function handleHoverIn() {
+    setIsHovered(true)
+  }
+
+  function handleHoverOut() {
+    setIsHovered(false)
+  }
+
+  function handlePress() {
+    onIconPress(iconName)
+  }
+
   return (
     <Pressable
-      accessibilityLabel={label}
+      accessibilityLabel={`${copy.copyLabel} ${iconName}`}
       accessibilityRole="button"
-      style={looks.step}
-      onPress={onPress}
+      style={[
+        looks.icon,
+        isHovered && looks.hoveredIcon,
+        wasPressed && looks.pressedIcon,
+      ]}
+      onHoverIn={handleHoverIn}
+      onHoverOut={handleHoverOut}
+      onPress={handlePress}
     >
-      <Icon name={name} width={16} />
+      <View style={looks.drawing}>
+        <Icon
+          name={iconName}
+          strokeWidth={iconLook.strokeWidth}
+          width={iconLook.size}
+        />
+      </View>
+
+      {wasPressed && (
+        <Text numberOfLines={1} style={[looks.name, looks.pressedName]}>
+          {pickPressedWord(copyAttempt.hasCopied)}
+        </Text>
+      )}
+
+      {wasPressed == false && (
+        <Text numberOfLines={1} style={looks.name}>
+          {iconName}
+        </Text>
+      )}
     </Pressable>
   )
 }
 
+function writeIconCode(iconName: IconName): string {
+  return `<Icon name="${iconName}" />`
+}
+
+async function copyIconCode(iconName: IconName): Promise<boolean> {
+  const code = writeIconCode(iconName)
+
+  if (Platform.OS == 'web') {
+    return writeClipboardSample(code)
+  }
+
+  copyOnDevice(code)
+
+  return true
+}
+
+function describeCopy(copyAttempt: CopyAttempt | null): string {
+  if (copyAttempt == null) {
+    return copy.pressHint
+  }
+
+  if (copyAttempt.hasCopied) {
+    return `${copy.copied} ${writeIconCode(copyAttempt.iconName)}`
+  }
+
+  return copy.copyFailed
+}
+
+function pickPressedWord(hasCopied: boolean): string {
+  if (hasCopied) {
+    return copy.copied
+  }
+
+  return copy.notCopied
+}
+
 const looks = StyleSheet.create({
-  row: {
+  sheet: {
+    width: '100%',
+    gap: 32,
+    padding: 24,
+    borderWidth: 1,
+    borderColor: docsColors.hairline,
+    borderRadius: 24,
+    borderCurve: 'continuous',
+    backgroundColor: theme.background,
+    boxShadow: docsColors.sheetShadow,
+  },
+  phoneSheet: {
+    paddingHorizontal: 8,
+    paddingVertical: 16,
+  },
+  tools: {
+    gap: 16,
+    paddingHorizontal: 6,
+  },
+  choices: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    columnGap: 28,
+    rowGap: 12,
+  },
+  choice: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 12,
+    gap: 10,
   },
-  words: {
-    flex: 1,
-    gap: 2,
-  },
-  name: {
-    color: theme.foreground,
-    fontSize: 15,
-    fontWeight: '500',
-  },
-  total: {
+  hint: {
     color: theme.mutedForeground,
     fontSize: 13,
+    lineHeight: 19,
   },
-  step: {
-    width: 32,
+  group: {
+    gap: 10,
+  },
+  groupTitle: {
+    paddingHorizontal: 6,
+    color: theme.foreground,
+    fontSize: 14,
+    fontWeight: '600',
+  },
+  grid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+  },
+  cell: {
+    width: '14.285%',
+  },
+  phoneCell: {
+    width: '33.333%',
+  },
+  icon: {
+    alignItems: 'center',
+    gap: 8,
+    paddingTop: 12,
+    paddingBottom: 10,
+    borderRadius: 12,
+    borderCurve: 'continuous',
+  },
+  hoveredIcon: {
+    backgroundColor: theme.secondary,
+  },
+  pressedIcon: {
+    backgroundColor: docsColors.accentSoft,
+  },
+  drawing: {
     height: 32,
     alignItems: 'center',
     justifyContent: 'center',
-    borderRadius: 16,
-    borderWidth: 1,
-    borderColor: theme.border,
   },
-  count: {
-    minWidth: 20,
+  name: {
+    color: theme.mutedForeground,
+    fontSize: 11.5,
+    lineHeight: 16,
+  },
+  pressedName: {
+    color: docsColors.accent,
+    fontWeight: '500',
+  },
+  empty: {
+    alignItems: 'center',
+    gap: 4,
+    paddingVertical: 48,
+  },
+  emptyTitle: {
     color: theme.foreground,
     fontSize: 15,
+    fontWeight: '500',
     textAlign: 'center',
   },
 })

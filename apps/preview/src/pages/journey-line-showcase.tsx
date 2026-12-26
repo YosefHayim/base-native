@@ -1,0 +1,123 @@
+import { Button } from 'base-native/button'
+import { JourneyLine, type JourneyStop } from 'base-native/journey-line'
+import { theme } from 'base-native/theme'
+import { useState } from 'react'
+import { StyleSheet, Text, View } from 'react-native'
+
+import copy from '@/copy/journey-line.json'
+import { ShowcaseSheet } from '@/docs/showcase-sheet'
+
+const FIRST_NOW = 878
+const DELAY_STEP = 12
+
+function readExpected(stop: JourneyStop) {
+  if (stop.expected == null) {
+    return stop.planned
+  }
+
+  return stop.expected
+}
+
+export function JourneyLineShowcase() {
+  const [stops, setStops] = useState<JourneyStop[]>(copy.showcaseStops)
+  const [now, setNow] = useState(FIRST_NOW)
+
+  const stopsAhead = stops.filter(function isAhead(stop) {
+    return stop.skipped != true && readExpected(stop) > now
+  })
+
+  function delayStopsAhead() {
+    const laterStops = stops.map(function delayIfAhead(stop) {
+      if (readExpected(stop) <= now) {
+        return stop
+      }
+
+      return { ...stop, expected: readExpected(stop) + DELAY_STEP }
+    })
+
+    setStops(laterStops)
+  }
+
+  function travelOn() {
+    const [reached, following] = stopsAhead
+
+    if (reached == null) {
+      return
+    }
+
+    if (following == null) {
+      setNow(readExpected(reached))
+      return
+    }
+
+    const halfLeg = (readExpected(following) - readExpected(reached)) / 2
+
+    setNow(readExpected(reached) + halfLeg)
+  }
+
+  function startAgain() {
+    setStops(copy.showcaseStops)
+    setNow(FIRST_NOW)
+  }
+
+  return (
+    <ShowcaseSheet>
+      <View style={looks.heading}>
+        <Text style={looks.title}>{copy.showcaseTitle}</Text>
+        <Text style={looks.date}>{copy.showcaseDate}</Text>
+      </View>
+
+      <JourneyLine label={copy.showcaseTitle} now={now} stops={stops} />
+
+      {stopsAhead.length == 0 && (
+        <Button
+          entrance="none"
+          label={copy.showcaseRestart}
+          onPress={startAgain}
+        />
+      )}
+
+      {stopsAhead.length > 0 && (
+        <View style={looks.buttons}>
+          <View style={looks.button}>
+            <Button
+              entrance="none"
+              label={copy.showcaseDelay}
+              onPress={delayStopsAhead}
+              variant="outline"
+            />
+          </View>
+          <View style={looks.button}>
+            <Button
+              entrance="none"
+              label={copy.showcaseNext}
+              onPress={travelOn}
+            />
+          </View>
+        </View>
+      )}
+    </ShowcaseSheet>
+  )
+}
+
+const looks = StyleSheet.create({
+  heading: {
+    gap: 2,
+  },
+  title: {
+    color: theme.foreground,
+    fontSize: 15,
+    fontWeight: '600',
+  },
+  date: {
+    color: theme.mutedForeground,
+    fontSize: 12,
+  },
+  buttons: {
+    flexDirection: 'row',
+    gap: 8,
+  },
+  button: {
+    flexGrow: 1,
+  },
+})

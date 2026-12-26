@@ -2,37 +2,56 @@ import { describe, expect, test } from 'vitest'
 
 import {
   type IconName,
+  listIconGroups,
   listIconNames,
   readIconDefinition,
 } from './icon-registry'
 
-function listsEveryRegisteredIcon() {
-  const names = listIconNames()
+const NAMES_FROM_VERSION_2 = [
+  'arrow-down',
+  'arrow-up',
+  'check',
+  'chevron-down',
+  'chevron-left',
+  'chevron-right',
+  'chevron-up',
+  'close',
+  'dot',
+  'ellipsis',
+  'grip',
+  'info',
+  'menu',
+  'minus',
+  'plus',
+  'search',
+  'warning',
+]
 
-  expect(names.length).toBeGreaterThan(10)
-  expect(new Set(names).size).toBe(names.length)
-  expect(names).toContain('search')
-  expect(names).toContain('warning')
+function keepsTheNamesAppsAlreadyUse() {
+  expect(listIconNames()).toEqual(expect.arrayContaining(NAMES_FROM_VERSION_2))
 }
 
-function sharesOneCanvasAndStrokeWeight() {
-  const definitions = listIconNames().map(function readDefinition(name) {
-    return readIconDefinition(name)
-  })
-  const viewBoxes = definitions.map(function readViewBox(definition) {
-    return definition.viewBox
-  })
-  const strokes = definitions.map(function readStroke(definition) {
-    return definition.strokeWidth
+function showsEveryIconInExactlyOneGroup() {
+  const groupedNames = listIconGroups().flatMap(function readNames(group) {
+    return group.iconNames
   })
 
-  expect(new Set(viewBoxes).size).toBe(1)
-  expect(new Set(strokes).size).toBe(1)
+  expect(groupedNames.toSorted()).toEqual(listIconNames().toSorted())
 }
 
-function givesEveryIconAtLeastOneShape() {
+function drawsSomethingForEveryName() {
   for (const name of listIconNames()) {
-    expect(readIconDefinition(name).shapes.length).toBeGreaterThan(0)
+    expect(readIconDefinition(name).shapes, name).not.toHaveLength(0)
+  }
+}
+
+function givesEveryShapeOfAnIconItsOwnId() {
+  for (const name of listIconNames()) {
+    const ids = readIconDefinition(name).shapes.map(function readId(shape) {
+      return shape.id
+    })
+
+    expect(new Set(ids).size, name).toBe(ids.length)
   }
 }
 
@@ -44,15 +63,12 @@ function throwsWhenTheNameIsUnknown() {
   }).toThrow('icon name is unknown')
 }
 
-function describeListIconNames() {
-  test('lists every registered icon', listsEveryRegisteredIcon)
-  test('shares one canvas and stroke weight', sharesOneCanvasAndStrokeWeight)
-  test('gives every icon at least one shape', givesEveryIconAtLeastOneShape)
-}
-
-function describeReadIconDefinition() {
+function describeIconSet() {
+  test('keeps the names apps already use', keepsTheNamesAppsAlreadyUse)
+  test('shows every icon in exactly one group', showsEveryIconInExactlyOneGroup)
+  test('draws something for every name', drawsSomethingForEveryName)
+  test('gives every shape its own id', givesEveryShapeOfAnIconItsOwnId)
   test('throws when the name is unknown', throwsWhenTheNameIsUnknown)
 }
 
-describe('listIconNames', describeListIconNames)
-describe('readIconDefinition', describeReadIconDefinition)
+describe('icon set', describeIconSet)

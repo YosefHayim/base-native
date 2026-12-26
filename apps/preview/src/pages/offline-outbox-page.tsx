@@ -1,0 +1,23 @@
+import copy from '@/copy/offline-outbox.json'
+import { ComponentPage } from '@/docs/component-page'
+import { OfflineOutboxPreview } from '@/pages/offline-outbox-preview'
+import { OfflineOutboxShowcase } from '@/pages/offline-outbox-showcase'
+
+export function OfflineOutboxPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      previewPath="/preview/offline-outbox"
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<OfflineOutboxShowcase />}
+      title={copy.title}
+    >
+      <OfflineOutboxPreview />
+    </ComponentPage>
+  )
+}

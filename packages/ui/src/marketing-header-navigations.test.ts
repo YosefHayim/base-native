@@ -131,10 +131,15 @@ function readStartingState(start: () => string) {
   return [start(), vi.fn()]
 }
 
+// The icons in the menu ask which way people read.
+function readLeftToRight() {
+  return 'ltr'
+}
+
 async function freezeState(readReact: () => Promise<object>) {
   const react = await readReact()
 
-  return { ...react, useState: readStartingState }
+  return { ...react, useContext: readLeftToRight, useState: readStartingState }
 }
 
 vi.mock('react', freezeState)
