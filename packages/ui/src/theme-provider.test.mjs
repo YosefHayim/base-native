@@ -1,7 +1,11 @@
 import { readdirSync, readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 
-import { expect, test } from 'vitest'
+import { expect, test, vi } from 'vitest'
+
+import { createTheme } from './theme'
+
+const { prepareLooks, prepareTheme } = await vi.importActual('./theme-provider')
 
 const folder = fileURLToPath(new URL('.', import.meta.url))
 
@@ -32,4 +36,21 @@ test('a page that is built ahead of time has the styles of every control', funct
   )
 
   expect(controlsWithoutStyles).toEqual([])
+})
+
+test("a page that is built ahead of time has the app's own corners and sizes", function preparesTheAppTheme() {
+  const appTheme = createTheme({ brand: '#7c2d42', corners: 'round' })
+  const themesWithStyles = []
+
+  prepareLooks(function describeLooks(theme) {
+    themesWithStyles.push(theme)
+
+    return {}
+  })
+
+  prepareTheme(appTheme)
+
+  expect(themesWithStyles).toContain(appTheme.page)
+  expect(themesWithStyles).toContain(appTheme.light)
+  expect(themesWithStyles).toContain(appTheme.dark)
 })
