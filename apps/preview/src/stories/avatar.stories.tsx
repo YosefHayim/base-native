@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 import { Avatar, AvatarFallback, AvatarImage } from 'base-native/avatar'
-import { View } from 'react-native'
-import { expect, waitFor } from 'storybook/test'
+import { Animated, View } from 'react-native'
+import { expect, spyOn, waitFor } from 'storybook/test'
 
 import copy from '@/copy/avatar.json'
 import { AvatarPreview } from '@/pages/avatar-preview'
@@ -46,6 +46,30 @@ function showLetters() {
   )
 }
 
+// The same person three times, so only the setting and the size differ.
+function showBlinking() {
+  return (
+    <View>
+      <Avatar entrance="none" name="Maya Levin" size="lg" />
+      <Avatar blinks={false} entrance="none" name="Maya Levin" size="lg" />
+      <Avatar entrance="none" name="Maya Levin" size="sm" />
+    </View>
+  )
+}
+
+function watchBlinks() {
+  spyOn(Animated, 'sequence')
+}
+
+// The test browser skips every movement, so this counts who gets one. Each
+// person who blinks has one closing and opening movement of their own.
+async function giveOneBlink({ canvas }: PlayStep) {
+  const people = canvas.getAllByRole('img', { name: 'Maya Levin' })
+
+  await expect(people).toHaveLength(3)
+  await expect(Animated.sequence).toHaveBeenCalledTimes(1)
+}
+
 async function keepOneDrawingPerPerson({ canvas, userEvent }: PlayStep) {
   const [profile, smallOne] = canvas.getAllByRole('img', { name: 'Maya Levin' })
   const profileDrawing = profile?.querySelector('svg')
@@ -86,6 +110,12 @@ export const Everything: Story = {}
 export const EveryPersonKeepsTheirDrawing: Story = {
   render: showShowcase,
   play: keepOneDrawingPerPerson,
+}
+
+export const OnlyLargePeopleWhoMayBlinkDo: Story = {
+  beforeEach: watchBlinks,
+  render: showBlinking,
+  play: giveOneBlink,
 }
 
 export const DrawingShowsWhenPhotoFails: Story = {

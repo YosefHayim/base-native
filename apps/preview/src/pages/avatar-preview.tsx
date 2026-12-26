@@ -58,6 +58,14 @@ export function AvatarPreview() {
           <FamilySample drawing="characters" />
         </SampleCase>
 
+        <SampleCase
+          api={copy.animalsApi}
+          name={copy.showcaseAnimals}
+          span="half"
+        >
+          <FamilySample drawing="animals" />
+        </SampleCase>
+
         <SampleCase api={copy.formsApi} name={copy.showcaseForms} span="half">
           <FamilySample drawing="forms" />
         </SampleCase>

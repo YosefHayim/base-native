@@ -1,6 +1,7 @@
 {
   "title": "Avatar",
   "showcaseCharacters": "Characters",
+  "showcaseAnimals": "Animals",
   "showcaseForms": "Forms",
   "showcaseWorlds": "Worlds",
   "showcaseSignals": "Signals",
@@ -38,6 +39,7 @@
   "drawingsTitle": "Drawings",
   "drawingsNote": "name is all it needs. drawing picks the family.",
   "charactersApi": "name=\"Inês Costa\"",
+  "animalsApi": "drawing=\"animals\"",
   "formsApi": "drawing=\"forms\"",
   "worldsApi": "drawing=\"worlds\"",
   "signalsApi": "drawing=\"signals\"",
@@ -67,8 +69,13 @@
     },
     {
       "name": "Avatar drawing",
-      "kind": "characters | forms | worlds | signals",
+      "kind": "characters | animals | forms | worlds | signals",
       "notes": "Default characters. Which family to draw when there is a name."
+    },
+    {
+      "name": "Avatar blinks",
+      "kind": "boolean",
+      "notes": "Default true. Characters and animals blink now and then. They stay still at sm, and when the phone asks for less motion."
     },
     {
       "name": "Avatar children",

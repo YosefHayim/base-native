@@ -28,6 +28,7 @@ type AvatarSize = 'md' | 'sm' | 'lg' | 'xl'
 interface AvatarProps {
   name?: string
   drawing?: AvatarDrawingFamily
+  blinks?: boolean
   children?: ReactNode
   style?: StyleProp<ViewStyle>
   size?: AvatarSize
@@ -130,6 +131,7 @@ function LabeledPicture({
 export function Avatar({
   name,
   drawing = 'characters',
+  blinks = true,
   children,
   style,
   size = 'md',
@@ -139,6 +141,8 @@ export function Avatar({
   const chosenSize = pickAvatarPlate(size, looks)
   const avatarLook = joinViewLook([looks.avatar, chosenSize], style)
 
+  // Nobody sees a blink on 24 pixels, so a long list saves the work.
+  const isLargeEnoughToBlink = size != 'sm'
   let avatarRole: 'img' | undefined
 
   if (name != null) {
@@ -152,7 +156,11 @@ export function Avatar({
         <View aria-label={name} role={avatarRole} style={avatarLook}>
           {name != null && (
             <View style={looks.drawing}>
-              <AvatarDrawing family={drawing} personName={name} />
+              <AvatarDrawing
+                blinks={blinks && isLargeEnoughToBlink}
+                family={drawing}
+                personName={name}
+              />
             </View>
           )}
           {children}

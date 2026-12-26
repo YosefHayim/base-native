@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
+import { EYES } from './avatar-characters-face'
 import { pickCharacter } from './avatar-characters-parts'
 import { pickAvatarColors } from './avatar-drawing-colors'
 
@@ -61,6 +62,8 @@ function describeLook(personName: string) {
     character.glassesNumber,
     character.eyesNumber,
     character.mouthNumber,
+    character.facialHair,
+    character.collarNumber,
   ].join(' ')
 }
 
@@ -71,6 +74,20 @@ describe('characters', function testCharacters() {
 
     expect(twoHundredNames).toHaveLength(200)
     expect(differentLooks.size).toBeGreaterThanOrEqual(198)
+  })
+
+  it('never blinks eyes that are already closed', function checkBlinking() {
+    const closedEyed = twoHundredNames
+      .map(pickCharacter)
+      .filter(function hasClosedEyes(character) {
+        return EYES[character.eyesNumber]?.isClosed == true
+      })
+    const blinking = closedEyed.filter(function blinks(character) {
+      return character.eyesBlink
+    })
+
+    expect(closedEyed.length).toBeGreaterThan(0)
+    expect(blinking).toHaveLength(0)
   })
 
   it('ignores letter case and outer spaces', function compareSpellings() {

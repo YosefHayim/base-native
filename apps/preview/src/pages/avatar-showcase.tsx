@@ -19,6 +19,7 @@ interface DrawingChoice {
 
 const DRAWING_CHOICES: DrawingChoice[] = [
   { family: 'characters', word: copy.showcaseCharacters },
+  { family: 'animals', word: copy.showcaseAnimals },
   { family: 'forms', word: copy.showcaseForms },
   { family: 'worlds', word: copy.showcaseWorlds },
   { family: 'signals', word: copy.showcaseSignals },
