@@ -71,6 +71,8 @@ interface DrawnSlice {
   amount: number
   strength: number
   nameStrength: number
+  // It was taken away and still closes, so it has no name any more.
+  isGone: boolean
   name: string
   path: string
   spot: LabelSpot
@@ -133,7 +135,7 @@ function PieChartNames({ isVisible, slices }: PieChartNamesProps) {
   return (
     <G>
       {slices.map(function showSliceName(slice) {
-        if (slice == null || slice.path == '') {
+        if (slice == null || slice.path == '' || slice.isGone) {
           return null
         }
 
@@ -181,9 +183,7 @@ function PieChartLegendRow({ slice }: PieChartLegendRowProps) {
 }
 
 function showLegendRow(slice: DrawnSlice | null) {
-  const isMissing = slice == null
-
-  if (isMissing) {
+  if (slice == null || slice.isGone) {
     return null
   }
 
@@ -248,7 +248,6 @@ export function PieChart({
   const isLabeled = layout == 'labeled'
   const isLegend = layout == 'legend'
 
-  // A slice that was taken away has no name any more, but still closes.
   function drawSlice(turn: SliceTurn, sliceIndex: number): DrawnSlice {
     const slice = slices[sliceIndex] ?? {
       name: `gone-${sliceIndex}`,
@@ -271,6 +270,7 @@ export function PieChart({
       amount: slice.amount,
       strength,
       nameStrength: moment.nameStrengths[sliceIndex] ?? 0,
+      isGone: sliceIndex >= slices.length,
       name: slice.name,
       path,
       spot,

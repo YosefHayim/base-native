@@ -91,7 +91,22 @@ describe('pickComponentFile', function describePickComponentFile() {
   test('finds the button file', findsTheButtonFile)
 })
 
+function listsTheFileThatOnlyTheWebUses() {
+  const files = listComponentFiles(sourceDirectory, 'cross-fade')
+  const names = files?.map(function readName(filePath) {
+    return filePath.split('/').at(-1)
+  })
+
+  expect(names).toContain('cross-fade-focus.ts')
+  expect(names).toContain('cross-fade-focus.web.ts')
+}
+
 describe('listComponentFiles', function describeListComponentFiles() {
+  test(
+    'also lists the file that takes its place on the web',
+    listsTheFileThatOnlyTheWebUses,
+  )
+
   test(
     'lists the button and its local imports',
     listsTheButtonAndItsLocalImports,

@@ -18,6 +18,7 @@ import { Entrance, type EntrancePreset } from './entrance'
 import { FeaturedIcon } from './featured-icon'
 import { ArrowDownMark, ArrowUpMark } from './marks'
 import { type MetricChartType, MetricDrawing } from './metric-drawing'
+import { MovingNumber, type NumberEffect } from './moving-number'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
@@ -59,6 +60,7 @@ interface MetricProps {
   chartType?: MetricChartType
   mark: string | null
   menu: MetricMenu | null
+  numberEffect?: NumberEffect
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
@@ -162,6 +164,7 @@ export function Metric({
   chartType = 'line',
   mark,
   menu,
+  numberEffect = 'none',
   style,
   entrance = 'rise',
 }: MetricProps) {
@@ -182,7 +185,9 @@ export function Metric({
             {shownMenu}
           </View>
 
-          <Text style={looks.figure}>{figure}</Text>
+          <MovingNumber effect={numberEffect} style={looks.figure}>
+            {figure}
+          </MovingNumber>
           {shownChange}
         </View>
 

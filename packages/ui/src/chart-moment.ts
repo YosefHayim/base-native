@@ -102,8 +102,16 @@ export function mixMoments({
     return mixParts({ from: from.parts[part], to: to.parts[part], share })
   }
 
+  const isLineShown = to.parts.line.strength == 1
+
   const amounts = to.amounts.map(function mixSeries(toAmounts, seriesIndex) {
     const fromAmounts = from.amounts[seriesIndex] ?? toAmounts
+
+    // A line between two periods has many small pieces, and each of them would
+    // become a bar when bars are chosen just then.
+    if (fromAmounts.length != toAmounts.length && isLineShown == false) {
+      return toAmounts
+    }
 
     return mixLines({ from: fromAmounts, to: toAmounts, share })
   })

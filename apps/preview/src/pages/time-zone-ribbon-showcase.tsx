@@ -57,17 +57,18 @@ export function TimeZoneRibbonShowcase() {
         value={minutes}
       />
 
-      <CrossFade name={String(isSent)}>
-        <View style={looks.footer}>
-          <View style={looks.answerPlace}>
-            <Text
-              accessibilityLiveRegion="polite"
-              style={[looks.answer, suitsEveryone && looks.goodAnswer]}
-            >
-              {describeAnswer()}
-            </Text>
-          </View>
+      <View style={looks.footer}>
+        <View accessibilityLiveRegion="polite">
+          <CrossFade name={String(isSent)}>
+            <View style={looks.answerPlace}>
+              <Text style={[looks.answer, suitsEveryone && looks.goodAnswer]}>
+                {describeAnswer()}
+              </Text>
+            </View>
+          </CrossFade>
+        </View>
 
+        <CrossFade name={String(isSent)}>
           {isSent == false && (
             <Button
               disabled={suitsEveryone == false}
@@ -85,8 +86,8 @@ export function TimeZoneRibbonShowcase() {
               variant="outline"
             />
           )}
-        </View>
-      </CrossFade>
+        </CrossFade>
+      </View>
     </ShowcaseSheet>
   )
 }

@@ -176,6 +176,28 @@ describe('the movement of the shape', function describeMovement() {
     expect(nextFrame.parts).toEqual(onScreen.parts)
   })
 
+  test('bars that are chosen while the period still changes are as many as the new period', function keepsBarCount() {
+    const week = describeMoment({
+      amounts: [[1, 2, 3, 4, 5, 6, 7]],
+      type: 'line',
+      isSmall: true,
+    })
+    const month = { ...week, amounts: [[4, 3, 2, 1]] }
+
+    const lineOnTheWay = mixMoments({ from: week, to: month, share: 0.4 })
+    const barsOnTheWay = mixMoments({
+      from: lineOnTheWay,
+      to: describeMoment({
+        amounts: month.amounts,
+        type: 'bars',
+        isSmall: true,
+      }),
+      share: 0.3,
+    })
+
+    expect(barsOnTheWay.amounts[0]).toHaveLength(4)
+  })
+
   test('stacked bars do not fall apart while they leave', function keepsStack() {
     const between = mixMoments({
       from: describeType('stacked'),

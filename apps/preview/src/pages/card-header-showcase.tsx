@@ -51,11 +51,11 @@ export function CardHeaderShowcase() {
         title={copy.showcaseTitle}
       />
 
-      <CrossFade name={note}>
-        <Text accessibilityLiveRegion="polite" style={looks.note}>
-          {note}
-        </Text>
-      </CrossFade>
+      <View accessibilityLiveRegion="polite">
+        <CrossFade name={note}>
+          <Text style={looks.note}>{note}</Text>
+        </CrossFade>
+      </View>
     </View>
   )
 }

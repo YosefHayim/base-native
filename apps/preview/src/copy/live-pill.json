@@ -151,6 +151,11 @@
       "notes": "What a screen reader calls the ring. Default Progress."
     },
     {
+      "name": "numberEffect",
+      "kind": "none | roll | slide | flip | fade | bounce | count",
+      "notes": "How a number in the words moves when it changes. Default none, which fades new words in."
+    },
+    {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
       "notes": "Extra layout on the outside, such as a place above the screen."

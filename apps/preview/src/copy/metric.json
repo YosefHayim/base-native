@@ -90,6 +90,11 @@
       "notes": "Optional. Runs after a menu action is chosen."
     },
     {
+      "name": "numberEffect",
+      "kind": "none | roll | slide | flip | fade | bounce | count",
+      "notes": "How the large number moves when it changes. Default none."
+    },
+    {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
       "notes": "Extra layout on the root."

@@ -1,12 +1,22 @@
-import { type ReactNode, useCallback, useEffect, useRef, useState } from 'react'
+import {
+  type ComponentRef,
+  type ReactNode,
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from 'react'
 import {
   Animated,
   type LayoutChangeEvent,
   type StyleProp,
   StyleSheet,
+  View,
   type ViewStyle,
 } from 'react-native'
 
+import { keepFocusInNewSheet } from './cross-fade-focus'
 import { canUseNativeDriver } from './native-driver'
 import { glideEase } from './use-glide'
 import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
@@ -26,7 +36,6 @@ interface Sheet {
 
 interface FadingSheetProps extends Sheet {
   isLeaving: boolean
-  isLifted: boolean
   milliseconds: number
   startsVisible: boolean
   onGone: (name: string) => void
@@ -42,6 +51,7 @@ export function CrossFade({
   style,
 }: CrossFadeProps) {
   const isMotionReduced = useReducedMotion()
+  const frame = useRef<ComponentRef<typeof View>>(null)
   const [hasChanged, setHasChanged] = useState(false)
   const [current, setCurrent] = useState<Sheet>({ name, children })
   const [leavingSheets, setLeavingSheets] = useState<readonly Sheet[]>([])
@@ -57,7 +67,7 @@ export function CrossFade({
     })
 
     setLeavingSheets([...otherSheets, current])
-    setIsHeightHeld(hasHeight)
+    setIsHeightHeld(hasHeight && isMotionReduced == false)
     setHasChanged(true)
   }
 
@@ -65,7 +75,19 @@ export function CrossFade({
     setCurrent({ name, children })
   }
 
+  useLayoutEffect(
+    function moveFocusAlong() {
+      if (leavingSheets.length > 0) {
+        keepFocusInNewSheet(frame.current)
+      }
+    },
+    [leavingSheets],
+  )
+
   const forgetSheet = useCallback(function forgetSheet(goneName: string) {
+    // A menu that closed meanwhile may have given the focus back to it.
+    keepFocusInNewSheet(frame.current)
+
     setLeavingSheets(function dropSheet(sheets) {
       return sheets.filter(function staysHere(sheet) {
         return sheet.name != goneName
@@ -101,24 +123,25 @@ export function CrossFade({
   const sheets = [...leavingSheets, { name, children }]
 
   return (
-    <Animated.View style={[style, isHeightHeld && { height }]}>
-      {sheets.map(function showSheet(sheet) {
-        return (
-          <FadingSheet
-            isLeaving={sheet.name != name}
-            isLifted={sheet.name != name || isHeightHeld}
-            key={sheet.name}
-            milliseconds={milliseconds}
-            name={sheet.name}
-            onGone={forgetSheet}
-            onHeightChange={followHeight}
-            startsVisible={hasChanged == false}
-          >
-            {sheet.children}
-          </FadingSheet>
-        )
-      })}
-    </Animated.View>
+    <View style={style}>
+      <Animated.View ref={frame} style={isHeightHeld && { height }}>
+        {sheets.map(function showSheet(sheet) {
+          return (
+            <FadingSheet
+              isLeaving={sheet.name != name}
+              key={sheet.name}
+              milliseconds={milliseconds}
+              name={sheet.name}
+              onGone={forgetSheet}
+              onHeightChange={followHeight}
+              startsVisible={hasChanged == false}
+            >
+              {sheet.children}
+            </FadingSheet>
+          )
+        })}
+      </Animated.View>
+    </View>
   )
 }
 
@@ -126,14 +149,13 @@ function FadingSheet({
   name,
   children,
   isLeaving,
-  isLifted,
   milliseconds,
   startsVisible,
   onGone,
   onHeightChange,
 }: FadingSheetProps) {
   const isMotionReduced = useReducedMotion()
-  const ownHeight = useRef(0)
+  const ownHeight = useRef<number | null>(null)
   const [strength] = useState(function createStrength() {
     return new Animated.Value(Number(startsVisible))
   })
@@ -159,7 +181,7 @@ function FadingSheet({
   // Content that comes back while it was leaving is not measured again.
   useEffect(
     function bringBackHeight() {
-      if (isLeaving == false && ownHeight.current > 0) {
+      if (isLeaving == false && ownHeight.current != null) {
         onHeightChange(ownHeight.current)
       }
     },
@@ -179,9 +201,10 @@ function FadingSheet({
       aria-hidden={isLeaving}
       onLayout={rememberHeight}
       style={[
-        isLifted && looks.lifted,
-        isLeaving && looks.leaving,
         { opacity: strength },
+        isLeaving && looks.leaving,
+        isMotionReduced && isLeaving && looks.gone,
+        isMotionReduced && isLeaving == false && looks.there,
       ]}
     >
       {children}
@@ -190,13 +213,18 @@ function FadingSheet({
 }
 
 const looks = StyleSheet.create({
-  lifted: {
+  leaving: {
     position: 'absolute',
     top: 0,
     start: 0,
     end: 0,
-  },
-  leaving: {
     pointerEvents: 'none',
+  },
+  // With less motion nothing fades, not even for one frame.
+  gone: {
+    opacity: 0,
+  },
+  there: {
+    opacity: 1,
   },
 })

@@ -6,6 +6,7 @@ import {
   ContextMenuSeparator,
   ContextMenuTrigger,
 } from 'base-native/context-menu'
+import { CrossFade } from 'base-native/cross-fade'
 import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
@@ -31,7 +32,7 @@ export function ContextMenuShowcase() {
 
   if (isDeleted) {
     return (
-      <ShowcaseSheet>
+      <ShowcaseSheet view="deleted">
         <Text style={looks.line}>{copy.showcase.deleted}</Text>
         <Button
           entrance="none"
@@ -52,14 +53,16 @@ export function ContextMenuShowcase() {
   }
 
   return (
-    <ShowcaseSheet>
+    <ShowcaseSheet view="file">
       <Text style={looks.line}>{copy.showcase.hint}</Text>
 
       <ContextMenu entrance="none">
         <ContextMenuTrigger style={looks.file}>
           <View style={looks.words}>
             <Text style={looks.title}>{copy.showcase.file}</Text>
-            <Text style={looks.line}>{fileLine}</Text>
+            <CrossFade name={fileLine}>
+              <Text style={looks.line}>{fileLine}</Text>
+            </CrossFade>
           </View>
         </ContextMenuTrigger>
 

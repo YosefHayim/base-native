@@ -111,6 +111,11 @@
       "notes": "Blocks the start. A countdown that is already running can still be taken back. Off by default."
     },
     {
+      "name": "numberEffect",
+      "kind": "none | roll | slide | flip | fade | bounce | count",
+      "notes": "How the seconds move when they change. Default none, which lets each second rise a little."
+    },
+    {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
       "notes": "Extra layout on the outside, such as a width."

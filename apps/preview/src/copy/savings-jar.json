@@ -82,6 +82,11 @@
       "notes": "How large the jar is: 120, 192 or 240 wide. Default md."
     },
     {
+      "name": "numberEffect",
+      "kind": "none | roll | slide | flip | fade | bounce | count",
+      "notes": "How the amount under the jar moves when it changes. Default roll."
+    },
+    {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
       "notes": "Extra layout on the outside, such as a margin."
