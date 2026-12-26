@@ -28,6 +28,7 @@ export const componentGroups: readonly ComponentGroup[] = [
       '/components/play-button',
       '/components/undo-button',
       '/components/thumb-menu',
+      '/components/selection-bar',
     ],
   },
   {
@@ -72,6 +73,15 @@ export const componentGroups: readonly ComponentGroup[] = [
       '/components/tape-measure',
       '/components/day-ring',
       '/components/seat-map',
+      '/components/pill-pack',
+      '/components/body-map',
+      '/components/radio-tuner',
+      '/components/floor-plan',
+      '/components/choice-card',
+      '/components/password-field',
+      '/components/cascade-picker',
+      '/components/emoji-picker',
+      '/components/week-strip',
     ],
   },
   {
@@ -115,6 +125,8 @@ export const componentGroups: readonly ComponentGroup[] = [
       '/components/hint',
       '/components/feature-tour',
       '/components/image-viewer',
+      '/components/expanding-card',
+      '/components/share-sheet',
     ],
   },
   {
@@ -150,6 +162,10 @@ export const componentGroups: readonly ComponentGroup[] = [
       '/components/sort-deck',
       '/components/receipt-printer',
       '/components/photo-pile',
+      '/components/breath-pacer',
+      '/components/candle-timer',
+      '/components/developing-photo',
+      '/components/sticker-peel',
     ],
   },
   {
@@ -197,6 +213,9 @@ export const componentGroups: readonly ComponentGroup[] = [
       '/components/savings-jar',
       '/components/sun-path',
       '/components/journey-line',
+      '/components/reorder-list',
+      '/components/streak-map',
+      '/components/day-agenda',
     ],
   },
   {
@@ -222,6 +241,7 @@ export const componentGroups: readonly ComponentGroup[] = [
       '/components/aspect-ratio',
       '/components/background-pattern',
       '/components/direction',
+      '/components/masonry',
     ],
   },
   {
@@ -257,6 +277,8 @@ export const componentGroups: readonly ComponentGroup[] = [
       '/components/illustrations',
       '/components/image-comparison',
       '/components/video-player',
+      '/components/image-cropper',
+      '/components/story-viewer',
     ],
   },
   {

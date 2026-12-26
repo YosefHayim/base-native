@@ -2,7 +2,7 @@
   "title": "Getting started",
   "description": "From an empty folder to a control you own in three steps.",
   "needsTitle": "What you need",
-  "needsLine": "An app made with Expo 58 or Expo 59. 80 of the 192 controls need nothing else. The others draw icons or charts with react-native-svg.",
+  "needsLine": "An app made with Expo 58 or Expo 59. 84 of the 214 controls need nothing else. The others draw icons or charts with react-native-svg.",
   "needsCommand": "npx expo install react-native-svg",
   "addTitle": "Add a control",
   "addLine": "Run this in the root of your app.",

@@ -99,6 +99,11 @@
       "notes": "Writes a minute of the day as a time. By default 24 hours, such as 18:25."
     },
     {
+      "name": "numberEffect",
+      "kind": "none | roll | slide | flip | fade | bounce | count",
+      "notes": "How the time over the sun moves when it changes. Default none."
+    },
+    {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
       "notes": "Extra layout on the outside, such as a width."

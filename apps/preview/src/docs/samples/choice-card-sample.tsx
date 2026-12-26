@@ -1,0 +1,26 @@
+import { ChoiceCardGroup } from 'base-native/choice-card'
+import { StyleSheet } from 'react-native'
+
+import copy from '@/copy/choice-card.json'
+
+const sampleChoices = [
+  { id: 'light', title: copy.plans[0]?.title ?? '', detail: '€9' },
+  { id: 'everyday', title: copy.plans[1]?.title ?? '', detail: '€15' },
+]
+
+export function ChoiceCardSample() {
+  return (
+    <ChoiceCardGroup
+      choices={sampleChoices}
+      defaultValue="everyday"
+      label={copy.planLabel}
+      style={looks.group}
+    />
+  )
+}
+
+const looks = StyleSheet.create({
+  group: {
+    width: 200,
+  },
+})
