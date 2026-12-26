@@ -1,0 +1,193 @@
+import { StyleSheet, Text, View } from 'react-native'
+
+import { CalendarCell, type CellKeyboard } from './calendar-cell'
+import {
+  type CalendarLimits,
+  type CalendarPage,
+  CHOICES_IN_ROW,
+  isPeriodAllowed,
+  listPageDates,
+  writePeriodKey,
+} from './calendar-periods'
+import { writeMonthAndYear, writeShortMonth, writeYear } from './calendar-words'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks } from './theme-provider'
+
+interface CalendarMonthChoicesProps {
+  page: CalendarPage
+  height: number
+  shownMonth: Date
+  today: Date
+  limits: CalendarLimits
+  createKeyboard: (date: Date) => CellKeyboard
+  onChoose: (month: Date) => void
+}
+
+interface MonthChoiceProps {
+  label: string
+  spokenLabel: string
+  isShown: boolean
+  isToday: boolean
+  isDisabled: boolean
+  keyboard: CellKeyboard
+  onPress: () => void
+}
+
+// The twelve months of a year, or twelve years, in three columns.
+export function CalendarMonthChoices({
+  page,
+  height,
+  shownMonth,
+  today,
+  limits,
+  createKeyboard,
+  onChoose,
+}: CalendarMonthChoicesProps) {
+  const looks = useLooks(describeLooks)
+  const { view } = page
+  const shownKey = writePeriodKey(view, shownMonth)
+  const todayKey = writePeriodKey(view, today)
+  const rows = groupIntoRows(listPageDates(page))
+
+  function showChoice(month: Date) {
+    const choiceKey = writePeriodKey(view, month)
+    let label = writeYear(month)
+    let spokenLabel = label
+
+    if (view == 'months') {
+      label = writeShortMonth(month)
+      spokenLabel = writeMonthAndYear(month)
+    }
+
+    function choose() {
+      onChoose(month)
+    }
+
+    return (
+      <MonthChoice
+        isDisabled={isPeriodAllowed(view, month, limits) == false}
+        isShown={choiceKey == shownKey}
+        isToday={choiceKey == todayKey}
+        key={choiceKey}
+        keyboard={createKeyboard(month)}
+        label={label}
+        spokenLabel={spokenLabel}
+        onPress={choose}
+      />
+    )
+  }
+
+  return (
+    <View style={{ height }}>
+      {rows.map(function showRow(row) {
+        return (
+          <View key={String(row[0])} style={looks.row}>
+            {row.map(showChoice)}
+          </View>
+        )
+      })}
+    </View>
+  )
+}
+
+function MonthChoice({
+  label,
+  spokenLabel,
+  isShown,
+  isToday,
+  isDisabled,
+  keyboard,
+  onPress,
+}: MonthChoiceProps) {
+  const looks = useLooks(describeLooks)
+
+  return (
+    <CalendarCell
+      isChosen={isShown}
+      isDisabled={isDisabled}
+      keyboard={keyboard}
+      label={spokenLabel}
+      style={[
+        looks.choice,
+        isShown && looks.shownChoice,
+        isDisabled && looks.disabledChoice,
+      ]}
+      onPress={onPress}
+    >
+      <Text
+        numberOfLines={1}
+        style={[
+          looks.label,
+          isDisabled && looks.disabledLabel,
+          isShown && looks.shownLabel,
+        ]}
+      >
+        {label}
+      </Text>
+      {isToday && (
+        <View style={[looks.todayMark, isShown && looks.shownTodayMark]} />
+      )}
+    </CalendarCell>
+  )
+}
+
+function groupIntoRows(dates: readonly Date[]): readonly (readonly Date[])[] {
+  const rows: (readonly Date[])[] = []
+  let restingDates = dates
+
+  while (restingDates.length > 0) {
+    rows.push(restingDates.slice(0, CHOICES_IN_ROW))
+    restingDates = restingDates.slice(CHOICES_IN_ROW)
+  }
+
+  return rows
+}
+
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    row: {
+      alignItems: 'center',
+      flex: 1,
+      flexDirection: 'row',
+      gap: theme.captionGap,
+    },
+    choice: {
+      alignItems: 'center',
+      borderRadius: theme.radiusMedium,
+      flex: 1,
+      height: theme.controlHeight,
+      justifyContent: 'center',
+    },
+    shownChoice: {
+      backgroundColor: theme.primary,
+    },
+    disabledChoice: {
+      opacity: theme.disabledOpacity,
+    },
+    label: {
+      color: theme.foreground,
+      fontSize: theme.labelSize,
+    },
+    disabledLabel: {
+      color: theme.mutedForeground,
+    },
+    shownLabel: {
+      color: theme.primaryForeground,
+    },
+    todayMark: {
+      backgroundColor: theme.primaryInk,
+      borderRadius: 2,
+      bottom: 5,
+      height: 4,
+      position: 'absolute',
+      width: 4,
+    },
+    shownTodayMark: {
+      backgroundColor: theme.primaryForeground,
+    },
+  })
+
+  return looks
+}
+
+prepareLooks(describeLooks)

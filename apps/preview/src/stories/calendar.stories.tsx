@@ -33,7 +33,9 @@ function isDayButton(button: HTMLElement) {
     return false
   }
 
-  return true
+  const isTitle = label.endsWith('Choose a month')
+
+  return isTitle == false
 }
 
 async function pickADay({ canvas, userEvent }: PlayStep) {

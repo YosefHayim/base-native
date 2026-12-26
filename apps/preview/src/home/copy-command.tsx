@@ -1,0 +1,69 @@
+import { Icon } from 'base-native/icon'
+import { theme } from 'base-native/theme'
+import { useState } from 'react'
+import { Pressable, StyleSheet, Text } from 'react-native'
+
+import copy from '@/copy/home.json'
+import { writeClipboardSample } from '@/docs/copy-code-button'
+import { docsColors, pickCodeFont } from '@/docs/docs-colors'
+
+interface CopyCommandProps {
+  command: string
+}
+
+export function CopyCommand({ command }: CopyCommandProps) {
+  const [isCopied, setIsCopied] = useState(false)
+
+  async function copyToClipboard() {
+    const didCopy = await writeClipboardSample(command)
+
+    setIsCopied(didCopy)
+  }
+
+  function forgetCopy() {
+    setIsCopied(false)
+  }
+
+  return (
+    <Pressable
+      accessibilityLabel={writeLabel(command, isCopied)}
+      accessibilityRole="button"
+      style={looks.command}
+      onHoverOut={forgetCopy}
+      onPress={copyToClipboard}
+    >
+      <Text style={looks.letters}>{command}</Text>
+      {isCopied && <Icon height={16} name="check" width={16} />}
+      {isCopied == false && <Icon height={16} name="copy" width={16} />}
+    </Pressable>
+  )
+}
+
+function writeLabel(command: string, isCopied: boolean) {
+  if (isCopied) {
+    return copy.copied
+  }
+
+  return copy.copyCommand.replace('{command}', command)
+}
+
+const looks = StyleSheet.create({
+  command: {
+    height: 44,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 14,
+    paddingHorizontal: 16,
+    borderWidth: 1,
+    borderColor: docsColors.hairline,
+    borderRadius: 12,
+    borderCurve: 'continuous',
+    backgroundColor: docsColors.surface,
+  },
+  letters: {
+    color: theme.foreground,
+    fontFamily: pickCodeFont(),
+    fontSize: 14,
+    fontWeight: '500',
+  },
+})
