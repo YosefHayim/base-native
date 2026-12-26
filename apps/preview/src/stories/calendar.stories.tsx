@@ -104,8 +104,8 @@ function RangeCalendar() {
     <View style={looks.story}>
       <Calendar
         mode="range"
-        onSelect={handleSpanSelect}
-        selected={selectedSpan}
+        onValueChange={handleSpanSelect}
+        value={selectedSpan}
       />
       <ChosenSpanLine span={selectedSpan} />
     </View>
@@ -147,7 +147,7 @@ function TodayCalendar() {
 
   return (
     <View style={looks.story}>
-      <Calendar onSelect={handleDaySelect} selected={selectedDay} showToday />
+      <Calendar onValueChange={handleDaySelect} value={selectedDay} showToday />
       <ChosenTodayLine day={selectedDay} />
     </View>
   )

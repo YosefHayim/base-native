@@ -33,7 +33,7 @@ const uploadBorderWidth = 1
 const uploadZoneLineCount = 2
 const uploadDetailLineCount = 3
 const uploadDetailGapCount = 3
-const fileMarkSide = readFileIconSide('s')
+const fileMarkSide = readFileIconSide('sm')
 const uploadZoneHeight =
   theme.dialogPadding * 2 +
   uploadBorderWidth * 2 +

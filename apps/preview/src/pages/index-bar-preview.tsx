@@ -28,7 +28,7 @@ export function IndexBarPreview() {
           <IndexBar
             entrance="none"
             groups={sampleGroups}
-            markedLetter={copy.letterC}
+            value={copy.letterC}
             style={looks.bar}
           />
         </SampleCase>

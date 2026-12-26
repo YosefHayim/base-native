@@ -9,7 +9,7 @@ export function MarketingFaqSectionsSample() {
     <FittedSample sampleHeight={faqSampleHeight} sampleWidth={faqSampleWidth}>
       <MarketingFaqSection
         defaultOpenIds={openQuestionIds}
-        design="accordion01"
+        layout="accordion01"
         entrance="none"
         items={copy.ordersItems}
         title={copy.accordion01Heading}

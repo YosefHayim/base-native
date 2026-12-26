@@ -1,10 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 import { theme } from 'base-native/theme'
-import {
-  type TreeBranch,
-  type TreeDensity,
-  TreeView,
-} from 'base-native/tree-view'
+import { type TreeBranch, type TreeSize, TreeView } from 'base-native/tree-view'
 import { StyleSheet } from 'react-native'
 import { expect } from 'storybook/test'
 
@@ -37,7 +33,7 @@ const looks = StyleSheet.create({
 })
 
 interface TreeViewStoryProps {
-  density: TreeDensity
+  density: TreeSize
   showsConnectors: boolean
   showsMarks: boolean
   startsOpen: boolean
@@ -52,10 +48,10 @@ function TreeViewStory({
   return (
     <TreeView
       branches={workshopBranches}
-      density={density}
-      showsConnectors={showsConnectors}
-      showsMarks={showsMarks}
-      startsOpen={startsOpen}
+      size={density}
+      showConnectors={showsConnectors}
+      showMarks={showsMarks}
+      defaultOpen={startsOpen}
       style={looks.tree}
     />
   )
@@ -65,7 +61,7 @@ const meta = {
   title: 'Tree view',
   component: TreeViewStory,
   args: {
-    density: 'simple',
+    density: 'sm',
     showsConnectors: false,
     showsMarks: false,
     startsOpen: false,
@@ -98,7 +94,7 @@ export const Simple: Story = {
 
 export const Medium: Story = {
   args: {
-    density: 'medium',
+    density: 'md',
   },
 }
 

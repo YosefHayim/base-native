@@ -52,8 +52,8 @@ export function UtilityButtonsShowcase() {
           action="dismiss"
           entrance="none"
           label={copy.dismiss}
-          size="small"
-          variant="tertiary"
+          size="sm"
+          variant="ghost"
           onPress={handleShut}
         />
       </View>

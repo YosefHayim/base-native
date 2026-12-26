@@ -19,7 +19,7 @@ export function PageHeaderSample() {
           picture={null}
           primaryLabel={copy.primary}
           secondaryLabel={copy.secondary}
-          supporting="Ready for the board."
+          description="Ready for the board."
           title={copy.pageTitle}
         />
       </View>

@@ -25,7 +25,7 @@ export function MarketingTeamSectionsShowcase() {
         copy={teamCopy}
         entrance="none"
         onPrimaryPress={handlePrimaryPress}
-        variant="simple04"
+        layout="simple04"
       />
     </MarketingSheet>
   )

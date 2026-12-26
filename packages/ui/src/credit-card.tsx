@@ -1,4 +1,10 @@
-import { StyleSheet, Text, View } from 'react-native'
+import {
+  type StyleProp,
+  StyleSheet,
+  Text,
+  View,
+  type ViewStyle,
+} from 'react-native'
 import Svg, { Path, Rect } from 'react-native-svg'
 
 import { Entrance, type EntrancePreset } from './entrance'
@@ -11,6 +17,7 @@ interface CreditCardProps {
   lastDigits: string
   expiry: string
   width?: number
+  style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
 
@@ -20,6 +27,7 @@ export function CreditCard({
   lastDigits,
   expiry,
   width,
+  style,
   entrance = 'rise',
 }: CreditCardProps) {
   const looks = useLooks(describeLooks)
@@ -32,7 +40,7 @@ export function CreditCard({
   const cardStyle = [looks.card, cardSize]
 
   return (
-    <Entrance preset={entrance} style={cardSize}>
+    <Entrance preset={entrance} style={[cardSize, style]}>
       <View style={cardStyle}>
         <View style={looks.largeGlow} />
         <View style={looks.smallGlow} />

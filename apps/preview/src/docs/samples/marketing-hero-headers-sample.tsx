@@ -10,7 +10,7 @@ export function MarketingHeroHeadersSample() {
       <MarketingHeroHeader
         content={copy.hero}
         entrance="none"
-        variant="simple-text-02"
+        layout="simple-text-02"
       />
     </FittedSample>
   )

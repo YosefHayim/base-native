@@ -1,5 +1,11 @@
 import { type ReactElement, useState } from 'react'
-import { StyleSheet, Text, View, type ViewStyle } from 'react-native'
+import {
+  type StyleProp,
+  StyleSheet,
+  Text,
+  View,
+  type ViewStyle,
+} from 'react-native'
 import Svg, { Circle, Path, Rect } from 'react-native-svg'
 
 import { Button, type ButtonVariant } from './button'
@@ -25,7 +31,7 @@ export type MarketingContactLayout =
   | 'featureTabsWithMap'
   | 'vectorMap'
 
-export type MarketingContactTone = 'plain' | 'soft' | 'brand'
+export type MarketingContactVariant = 'default' | 'soft' | 'brand'
 
 export type MarketingContactAlign = 'start' | 'center'
 
@@ -63,7 +69,7 @@ export interface MarketingContactTab {
 export interface MarketingContactCopy {
   eyebrow: string
   title: string
-  supporting: string
+  description: string
   submitLabel: string
   linkAction: string
   confirmation: string
@@ -92,11 +98,12 @@ export interface MarketingContactDraft {
 export interface MarketingContactSectionProps {
   align?: MarketingContactAlign
   copy: MarketingContactCopy
+  style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
-  isFramed?: boolean
+  framed?: boolean
   layout: MarketingContactLayout
   map?: MarketingContactMap
-  tone?: MarketingContactTone
+  variant?: MarketingContactVariant
   onLinkPress?: (linkId: string) => void
 }
 
@@ -107,7 +114,7 @@ interface ContactContent extends MarketingContactCopy {
 
 interface ContactLinksProps {
   copy: ContactContent
-  tone: MarketingContactTone
+  tone: MarketingContactVariant
 }
 
 interface GlyphMarkProps {
@@ -117,12 +124,12 @@ interface GlyphMarkProps {
 
 interface ContactIconProps {
   glyph: MarketingContactGlyph
-  tone: MarketingContactTone
+  tone: MarketingContactVariant
 }
 
 interface CopyToneProps {
   copy: MarketingContactCopy
-  tone: MarketingContactTone
+  tone: MarketingContactVariant
 }
 
 interface ContactMapProps {
@@ -141,7 +148,7 @@ interface ContactFieldProps {
 interface ContactItemsProps {
   cards: boolean
   items: readonly MarketingContactItem[]
-  tone: MarketingContactTone
+  tone: MarketingContactVariant
 }
 
 interface ContactTabsProps extends CopyToneProps {
@@ -154,7 +161,7 @@ interface SectionHeadingProps extends CopyToneProps {
 
 interface ConfirmationProps {
   line: string | null
-  tone: MarketingContactTone
+  tone: MarketingContactVariant
 }
 
 interface BodyProps extends CopyToneProps {
@@ -325,7 +332,7 @@ function SectionHeading({
       <Text accessibilityRole="header" style={[looks.title, textLook]}>
         {copy.title}
       </Text>
-      <Text style={[looks.supporting, mutedLook]}>{copy.supporting}</Text>
+      <Text style={[looks.supporting, mutedLook]}>{copy.description}</Text>
     </View>
   )
 }
@@ -364,12 +371,12 @@ function ContactField({
   return (
     <TextField
       entrance="none"
-      fieldKind={field.kind}
-      isInvalid={isInvalid}
+      kind={field.kind}
+      invalid={isInvalid}
       label={field.label}
       placeholder={field.placeholder}
-      typedText={typedText}
-      onType={handleType}
+      value={typedText}
+      onChangeText={handleType}
     />
   )
 }
@@ -495,7 +502,7 @@ function ContactLinks({ copy, tone }: ContactLinksProps): ReactElement {
               entrance="none"
               label={copy.linkAction}
               onPress={handleLinkPress}
-              size="small"
+              size="sm"
               variant="outline"
             />
           </View>
@@ -751,19 +758,23 @@ function showContactBody(
 export function MarketingContactSection({
   align = 'start',
   copy,
+  style,
   entrance = 'rise',
-  isFramed = true,
+  framed: isFramed = true,
   layout,
   map = 'street',
-  tone = 'plain',
+  variant = 'default',
   onLinkPress,
 }: MarketingContactSectionProps): ReactElement {
   const looks = useLooks(describeLooks)
   const content: ContactContent = { ...copy, onLinkPress }
-  const body = showContactBody({ copy: content, layout, map, tone }, looks)
+  const body = showContactBody(
+    { copy: content, layout, map, tone: variant },
+    looks,
+  )
   const sectionLooks: ViewStyle[] = [
     looks.section,
-    pickSurfaceLook(tone, looks),
+    pickSurfaceLook(variant, looks),
   ]
 
   if (isFramed == false) {
@@ -771,9 +782,9 @@ export function MarketingContactSection({
   }
 
   return (
-    <Entrance preset={entrance} style={sectionLooks}>
+    <Entrance preset={entrance} style={[sectionLooks, style]}>
       <View style={[looks.inner, pickAlignLook(align, looks)]}>
-        <SectionHeading align={align} copy={copy} tone={tone} />
+        <SectionHeading align={align} copy={copy} tone={variant} />
         {body}
       </View>
     </Entrance>
@@ -1189,9 +1200,9 @@ function pickAlignLook(align: MarketingContactAlign, looks: Looks) {
   }
 }
 
-function pickSurfaceLook(tone: MarketingContactTone, looks: Looks) {
+function pickSurfaceLook(tone: MarketingContactVariant, looks: Looks) {
   switch (tone) {
-    case 'plain':
+    case 'default':
       return looks.surfacePlain
 
     case 'soft':
@@ -1202,9 +1213,9 @@ function pickSurfaceLook(tone: MarketingContactTone, looks: Looks) {
   }
 }
 
-function pickShellLook(tone: MarketingContactTone, looks: Looks) {
+function pickShellLook(tone: MarketingContactVariant, looks: Looks) {
   switch (tone) {
-    case 'plain':
+    case 'default':
       return looks.shellFlat
 
     case 'brand':
@@ -1215,9 +1226,9 @@ function pickShellLook(tone: MarketingContactTone, looks: Looks) {
   }
 }
 
-function pickTextLook(tone: MarketingContactTone, looks: Looks) {
+function pickTextLook(tone: MarketingContactVariant, looks: Looks) {
   switch (tone) {
-    case 'plain':
+    case 'default':
       return looks.textPlain
 
     case 'soft':
@@ -1228,9 +1239,9 @@ function pickTextLook(tone: MarketingContactTone, looks: Looks) {
   }
 }
 
-function pickMutedLook(tone: MarketingContactTone, looks: Looks) {
+function pickMutedLook(tone: MarketingContactVariant, looks: Looks) {
   switch (tone) {
-    case 'plain':
+    case 'default':
       return looks.mutedPlain
 
     case 'soft':
@@ -1241,9 +1252,9 @@ function pickMutedLook(tone: MarketingContactTone, looks: Looks) {
   }
 }
 
-function pickIconPlateLook(tone: MarketingContactTone, looks: Looks) {
+function pickIconPlateLook(tone: MarketingContactVariant, looks: Looks) {
   switch (tone) {
-    case 'plain':
+    case 'default':
       return looks.iconPlatePlain
 
     case 'soft':
@@ -1254,7 +1265,7 @@ function pickIconPlateLook(tone: MarketingContactTone, looks: Looks) {
   }
 }
 
-function pickIconColor(tone: MarketingContactTone, theme: Theme): string {
+function pickIconColor(tone: MarketingContactVariant, theme: Theme): string {
   const isBrand = tone == 'brand'
 
   if (isBrand) {
@@ -1264,7 +1275,7 @@ function pickIconColor(tone: MarketingContactTone, theme: Theme): string {
   return theme.foreground
 }
 
-function pickSubmitVariant(tone: MarketingContactTone): ButtonVariant {
+function pickSubmitVariant(tone: MarketingContactVariant): ButtonVariant {
   const isBrand = tone == 'brand'
 
   if (isBrand) {
@@ -1274,7 +1285,7 @@ function pickSubmitVariant(tone: MarketingContactTone): ButtonVariant {
   return 'primary'
 }
 
-function pickInnerTone(tone: MarketingContactTone): MarketingContactTone {
+function pickInnerTone(tone: MarketingContactVariant): MarketingContactVariant {
   const isBrand = tone == 'brand'
 
   // The panels need their own card, because theme ink cannot be read on the brand surface.

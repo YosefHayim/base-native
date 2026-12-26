@@ -1,14 +1,14 @@
 {
   "title": "Notice bar",
-  "description": "An in-page notice. Neutral, info, success, warning, and danger change the colors. It can close. A long message scrolls.",
+  "description": "An in-page notice. Default, info, success, warning, and destructive change the colors. It can close. A long message scrolls.",
   "showcaseTitle": "Flat 4B",
   "showcaseNotice": "Water off 9 March, 10–12.",
   "showcaseVisit": "Boiler check",
   "showcaseVisitTime": "Thu 11 March 2027, 09:30",
   "showcaseAgain": "Show notice again",
   "tonesTitle": "Tones",
-  "tonesNote": "Each tone has its own colors. Warning can close. A long message scrolls across the bar.",
-  "neutral": "Neutral",
+  "tonesNote": "Each variant has its own colors. Warning can close. A long message scrolls across the bar.",
+  "neutral": "Default",
   "neutralMessage": "The lobby closes at 6.",
   "guide": "Info",
   "guideMessage": "Your desk is ready.",
@@ -16,16 +16,16 @@
   "successMessage": "The file was saved.",
   "warning": "Warning",
   "warningMessage": "Your trial ends Friday.",
-  "danger": "Danger",
+  "danger": "Destructive",
   "dangerMessage": "Payment did not go through.",
   "scrolling": "Scrolling",
   "scrollingMessage": "The lobby, the gym, and the roof close tonight from 10 pm until 2 am. Use the side door on Pine Street, and bring a key card because the front desk is offline until morning. This notice stays on the page and keeps moving so the rest of the message can be read without opening another screen.",
   "closeLabel": "Close",
-  "neutralApi": "tone=\"neutral\"",
-  "guideApi": "tone=\"info\"",
-  "successApi": "tone=\"success\"",
-  "warningApi": "tone=\"warning\"\ncloseLabel=\"Close\"",
-  "dangerApi": "tone=\"danger\"",
+  "neutralApi": "variant=\"default\"",
+  "guideApi": "variant=\"info\"",
+  "successApi": "variant=\"success\"",
+  "warningApi": "variant=\"warning\"\ncloseLabel=\"Close\"",
+  "dangerApi": "variant=\"destructive\"",
   "scrollingApi": "message",
   "installCommand": "npx base-native add notice-bar",
   "manualImport": "import { NoticeBar } from 'base-native/notice-bar'",
@@ -37,9 +37,9 @@
       "notes": "The notice the bar shows."
     },
     {
-      "name": "tone",
-      "kind": "neutral | info | success | warning | danger",
-      "notes": "Default neutral."
+      "name": "variant",
+      "kind": "default | info | success | warning | destructive",
+      "notes": "Default default."
     },
     {
       "name": "closeLabel",
@@ -47,7 +47,7 @@
       "notes": "Default null. When set, a close button hides the bar."
     },
     {
-      "name": "onCloseNotice",
+      "name": "onClose",
       "kind": "(() => void) | null",
       "notes": "Default null. Called after the bar hides."
     },

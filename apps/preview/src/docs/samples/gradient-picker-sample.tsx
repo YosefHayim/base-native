@@ -7,7 +7,7 @@ import { ClippedSample } from './clipped-sample'
 export function GradientPickerSample() {
   return (
     <ClippedSample>
-      <GradientPicker copy={copy} entrance="none" startingKind="linear" />
+      <GradientPicker copy={copy} entrance="none" defaultKind="linear" />
     </ClippedSample>
   )
 }

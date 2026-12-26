@@ -139,7 +139,7 @@ export function FileUploadShowcase() {
 
       <Button
         entrance="none"
-        isDisabled={isReadyToSend == false || isSent}
+        disabled={isReadyToSend == false || isSent}
         label={sendLabel}
         onPress={handleSendPress}
       />

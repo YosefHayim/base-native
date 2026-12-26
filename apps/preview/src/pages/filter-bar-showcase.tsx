@@ -51,7 +51,7 @@ export function FilterBarShowcase() {
     return (
       <FilterBar.Period
         key={monthName}
-        isChosen={month == monthName}
+        selected={month == monthName}
         label={monthName}
         onPress={function chooseMonth() {
           setMonth(monthName)

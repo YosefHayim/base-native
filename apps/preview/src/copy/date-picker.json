@@ -38,6 +38,11 @@
       "notes": "Picks one day or a span, and how it looks. Required."
     },
     {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout around the field or calendar in the page."
+    },
+    {
       "name": "entrance",
       "kind": "none | fade | rise",
       "notes": "Default rise. Plays when it mounts."

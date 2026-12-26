@@ -1,10 +1,10 @@
-import { View } from 'react-native'
+import { type StyleProp, View, type ViewStyle } from 'react-native'
 import Svg, { Circle, Line } from 'react-native-svg'
 
 import { Entrance, type EntrancePreset } from './entrance'
 import { useTheme } from './theme-provider'
 
-export type BackgroundPatternKind = 'grid' | 'dots' | 'circles'
+export type BackgroundPatternVariant = 'grid' | 'dots' | 'circles'
 
 interface PatternBox {
   width: number
@@ -12,9 +12,10 @@ interface PatternBox {
 }
 
 interface BackgroundPatternProps {
-  kind?: BackgroundPatternKind
+  variant?: BackgroundPatternVariant
   width?: number
   height?: number
+  style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
 
@@ -133,7 +134,7 @@ function BackgroundMark({
   kind,
   width,
   height,
-}: PatternBox & { kind: BackgroundPatternKind }) {
+}: PatternBox & { kind: BackgroundPatternVariant }) {
   switch (kind) {
     case 'grid':
       return <BackgroundGrid height={height} width={width} />
@@ -147,9 +148,10 @@ function BackgroundMark({
 }
 
 export function BackgroundPattern({
-  kind = 'grid',
+  variant = 'grid',
   width,
   height,
+  style,
   entrance = 'rise',
 }: BackgroundPatternProps) {
   const defaultPatternWidth = 240
@@ -159,9 +161,13 @@ export function BackgroundPattern({
   const patternFrame = { width: drawnWidth, height: drawnHeight }
 
   return (
-    <Entrance preset={entrance} style={patternFrame}>
+    <Entrance preset={entrance} style={[patternFrame, style]}>
       <View style={patternFrame}>
-        <BackgroundMark height={drawnHeight} kind={kind} width={drawnWidth} />
+        <BackgroundMark
+          height={drawnHeight}
+          kind={variant}
+          width={drawnWidth}
+        />
       </View>
     </Entrance>
   )

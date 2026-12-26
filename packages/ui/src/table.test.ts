@@ -5,7 +5,7 @@ import { theme } from './theme'
 
 function fillsASelectedFooterRow() {
   const selectedFooterRow = {
-    look: 'plain',
+    look: 'default',
     isFooter: true,
     isSelected: true,
     place: undefined,

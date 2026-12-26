@@ -57,7 +57,7 @@ export function TextareaShowcase() {
 
       <Button
         entrance="none"
-        isDisabled={isTooLong || reply == ''}
+        disabled={isTooLong || reply == ''}
         label={copy.showcasePost}
         onPress={handlePost}
       />

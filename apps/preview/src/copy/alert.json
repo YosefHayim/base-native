@@ -26,8 +26,8 @@
   "layoutsNote": "Stacked shows only the message, while floating and banner also have buttons to confirm or dismiss it.",
   "defaultApi": "variant=\"default\"\nlayout=\"stacked\"",
   "destructiveApi": "variant=\"destructive\"\nlayout=\"stacked\"",
-  "floatingApi": "layout=\"floating\"\nconfirmLabel\ndismissLabel\nonDismiss",
-  "bannerApi": "layout=\"banner\"\nconfirmLabel\ndismissLabel\nonDismiss",
+  "floatingApi": "layout=\"floating\"\nconfirmLabel\ncloseLabel\nonClose",
+  "bannerApi": "layout=\"banner\"\nconfirmLabel\ncloseLabel\nonClose",
   "installCommand": "npx base-native add alert",
   "manualImport": "import { Alert } from 'base-native/alert'",
   "codeSample": "import { Alert, AlertDescription, AlertTitle } from 'base-native/alert'\n\nexport function AlertSample() {\n  return (\n    <Alert>\n      <AlertTitle>Heads up</AlertTitle>\n      <AlertDescription>You can still change this.</AlertDescription>\n    </Alert>\n  )\n}",
@@ -43,7 +43,7 @@
       "notes": "Empty when left out."
     },
     {
-      "name": "Alert dismissLabel",
+      "name": "Alert closeLabel",
       "kind": "string | null",
       "notes": "Empty when left out."
     },
@@ -58,7 +58,7 @@
       "notes": "Runs when someone presses the confirm button."
     },
     {
-      "name": "Alert onDismiss",
+      "name": "Alert onClose",
       "kind": "(() => void) | null",
       "notes": "Runs when someone presses the dismiss button."
     },
@@ -70,7 +70,7 @@
     {
       "name": "Alert variant",
       "kind": "default | destructive",
-      "notes": "Uses the size or look named default when left out."
+      "notes": "Default default."
     },
     {
       "name": "Alert entrance",

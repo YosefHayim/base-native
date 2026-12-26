@@ -19,9 +19,9 @@ export interface ColorSwatch extends ColorChannels {
   hex: string
 }
 
-type SwatchFlow = 'grid' | 'strip'
+type SwatchLayout = 'grid' | 'strip'
 
-type SwatchSize = 'small' | 'medium'
+type SwatchSize = 'sm' | 'md'
 
 interface ColorPickerShare {
   swatches: readonly ColorSwatch[]
@@ -36,17 +36,24 @@ interface ColorPickerShare {
 
 interface ColorPickerProps {
   children: ReactNode
-  startingName: string
+  defaultValue: string
   swatches: readonly ColorSwatch[]
+  style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
+}
+
+interface ColorPickerFieldProps {
+  style?: StyleProp<ViewStyle>
 }
 
 interface ColorPickerHueSliderProps {
   label: string
+  style?: StyleProp<ViewStyle>
 }
 
 interface ColorPickerAlphaSliderProps {
   label: string
+  style?: StyleProp<ViewStyle>
 }
 
 interface FormatChoice {
@@ -62,6 +69,7 @@ interface ColorFormatLabels {
 
 interface ColorPickerFormatsProps {
   labels: ColorFormatLabels
+  style?: StyleProp<ViewStyle>
 }
 
 interface FormatChoiceButtonProps {
@@ -70,6 +78,7 @@ interface FormatChoiceButtonProps {
 
 interface ColorPickerReadoutProps {
   label: string
+  style?: StyleProp<TextStyle>
 }
 
 interface ColorSwatchButtonProps {
@@ -83,27 +92,29 @@ interface SwatchCaptionProps {
 
 interface ColorPickerSwatchesProps {
   caption: string | null
-  flow: SwatchFlow
+  layout: SwatchLayout
   size: SwatchSize
+  style?: StyleProp<ViewStyle>
 }
 
 export function ColorPicker({
   children,
-  startingName,
+  defaultValue,
   swatches,
+  style,
   entrance = 'rise',
 }: ColorPickerProps) {
   const looks = useLooks(describeLooks)
 
   function createStartingChannels(): ColorChannels {
-    const starting = readStartingSwatch(swatches, startingName)
+    const starting = readStartingSwatch(swatches, defaultValue)
 
     return readChannelsFromSwatch(starting)
   }
 
   const [channels, setChannels] = useState(createStartingChannels)
   const [colorFormat, setColorFormat] = useState<ColorFormat>('hex')
-  const [chosenName, setChosenName] = useState<string | null>(startingName)
+  const [chosenName, setChosenName] = useState<string | null>(defaultValue)
 
   function chooseSwatch(swatch: ColorSwatch) {
     setChosenName(swatch.name)
@@ -162,7 +173,7 @@ export function ColorPicker({
   }
 
   return (
-    <Entrance preset={entrance} style={looks.picker}>
+    <Entrance preset={entrance} style={[looks.picker, style]}>
       <sharedColorPicker.Provider value={share}>
         {children}
       </sharedColorPicker.Provider>
@@ -170,15 +181,18 @@ export function ColorPicker({
   )
 }
 
-export function ColorPickerField() {
+export function ColorPickerField({ style }: ColorPickerFieldProps) {
   const looks = useLooks(describeLooks)
   const share = useColorPicker()
   const swatchColor = readFieldColor(share.channels)
 
-  return <View style={[looks.field, { backgroundColor: swatchColor }]} />
+  return <View style={[looks.field, { backgroundColor: swatchColor }, style]} />
 }
 
-export function ColorPickerHueSlider({ label }: ColorPickerHueSliderProps) {
+export function ColorPickerHueSlider({
+  label,
+  style,
+}: ColorPickerHueSliderProps) {
   const looks = useLooks(describeLooks)
   const share = useColorPicker()
   const hueTop = 360
@@ -197,14 +211,17 @@ export function ColorPickerHueSlider({ label }: ColorPickerHueSliderProps) {
   }
 
   return (
-    <View style={looks.sliderBlock}>
+    <View style={[looks.sliderBlock, style]}>
       <Text style={looks.sliderLabel}>{label}</Text>
       <Slider max={hueTop} onValueChange={handleHueChange} value={hueThumbs} />
     </View>
   )
 }
 
-export function ColorPickerAlphaSlider({ label }: ColorPickerAlphaSliderProps) {
+export function ColorPickerAlphaSlider({
+  label,
+  style,
+}: ColorPickerAlphaSliderProps) {
   const looks = useLooks(describeLooks)
   const share = useColorPicker()
   const alphaTop = 100
@@ -226,7 +243,7 @@ export function ColorPickerAlphaSlider({ label }: ColorPickerAlphaSliderProps) {
   }
 
   return (
-    <View style={looks.sliderBlock}>
+    <View style={[looks.sliderBlock, style]}>
       <Text style={looks.sliderLabel}>{label}</Text>
       <Slider
         max={alphaTop}
@@ -262,7 +279,7 @@ function FormatChoiceButton({ choice }: FormatChoiceButtonProps) {
   )
 }
 
-export function ColorPickerFormats({ labels }: ColorPickerFormatsProps) {
+export function ColorPickerFormats({ labels, style }: ColorPickerFormatsProps) {
   const looks = useLooks(describeLooks)
   const choices: readonly FormatChoice[] = [
     { id: 'hex', label: labels.hex },
@@ -274,10 +291,14 @@ export function ColorPickerFormats({ labels }: ColorPickerFormatsProps) {
     return <FormatChoiceButton key={choice.id} choice={choice} />
   }
 
-  return <View style={looks.formatRow}>{choices.map(showFormatChoice)}</View>
+  return (
+    <View style={[looks.formatRow, style]}>
+      {choices.map(showFormatChoice)}
+    </View>
+  )
 }
 
-export function ColorPickerReadout({ label }: ColorPickerReadoutProps) {
+export function ColorPickerReadout({ label, style }: ColorPickerReadoutProps) {
   const looks = useLooks(describeLooks)
   const share = useColorPicker()
   const colorText = formatColor(share.channels, share.colorFormat)
@@ -289,7 +310,7 @@ export function ColorPickerReadout({ label }: ColorPickerReadoutProps) {
   }
 
   return (
-    <Text accessibilityLabel={label} style={looks.readout}>
+    <Text accessibilityLabel={label} style={[looks.readout, style]}>
       {colorText}
     </Text>
   )
@@ -340,21 +361,22 @@ function SwatchCaption({ caption }: SwatchCaptionProps) {
 
 export function ColorPickerSwatches({
   caption,
-  flow,
+  layout,
   size,
+  style,
 }: ColorPickerSwatchesProps) {
   const looks = useLooks(describeLooks)
   const theme = useTheme()
   const share = useColorPicker()
   const side = readSwatchSide(size, theme)
-  const flowLook = pickSwatchFlow(flow, looks)
+  const flowLook = pickSwatchFlow(layout, looks)
 
   function showSwatch(swatch: ColorSwatch) {
     return <ColorSwatchButton key={swatch.name} side={side} swatch={swatch} />
   }
 
   return (
-    <View style={looks.swatchBlock}>
+    <View style={[looks.swatchBlock, style]}>
       <SwatchCaption caption={caption} />
       <View style={flowLook}>{share.swatches.map(showSwatch)}</View>
     </View>
@@ -505,15 +527,18 @@ function readFieldColor(channels: ColorChannels): string {
 
 function readSwatchSide(size: SwatchSize, theme: Theme): number {
   switch (size) {
-    case 'small':
+    case 'sm':
       return theme.controlHeightExtraSmall
 
-    case 'medium':
+    case 'md':
       return theme.controlHeight
   }
 }
 
-function pickSwatchFlow(flow: SwatchFlow, looks: Looks): StyleProp<ViewStyle> {
+function pickSwatchFlow(
+  flow: SwatchLayout,
+  looks: Looks,
+): StyleProp<ViewStyle> {
   switch (flow) {
     case 'grid':
       return looks.grid

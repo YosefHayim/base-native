@@ -36,7 +36,7 @@
       "notes": "The code shown when your code controls it."
     },
     {
-      "name": "InputOTP onChange",
+      "name": "InputOTP onChangeText",
       "kind": "(typed: string) => void",
       "notes": "Runs with the new code each time someone types."
     },

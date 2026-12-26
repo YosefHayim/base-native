@@ -8,9 +8,9 @@ function stylesTheElementThatHoldsTheBranches() {
 
   const tree = TreeView({
     branches: [contracts],
-    density: 'simple',
-    showsConnectors: false,
-    showsMarks: false,
+    size: 'sm',
+    showConnectors: false,
+    showMarks: false,
     style: spacing,
   })
 

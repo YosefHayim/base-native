@@ -62,14 +62,19 @@
       "notes": "Default null. Null hides the trailing control."
     },
     {
-      "name": "onGoBack",
+      "name": "onBackPress",
       "kind": "(() => void) | null",
       "notes": "Default null. Runs when back is pressed."
     },
     {
-      "name": "onPressTrailing",
+      "name": "onTrailingPress",
       "kind": "(() => void) | null",
       "notes": "Default null. Runs when the trailing control is pressed."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the bar."
     },
     {
       "name": "entrance",

@@ -46,7 +46,7 @@
   "receiptApi": "layout=\"receipt\"",
   "installCommand": "npx base-native add inline-cta",
   "manualImport": "import { InlineCta } from 'base-native/inline-cta'",
-  "codeSample": "import { InlineCta } from 'base-native/inline-cta'\n\nexport function InlineCtaSample() {\n  return (\n    <InlineCta\n      layout=\"actions\"\n      title=\"Title\"\n      supporting=\"Label\"\n      secondaryLabel=\"Label\"\n      primaryLabel=\"Label\"\n    />\n  )\n}",
+  "codeSample": "import { InlineCta } from 'base-native/inline-cta'\n\nexport function InlineCtaSample() {\n  return (\n    <InlineCta\n      layout=\"actions\"\n      title=\"Title\"\n      description=\"Label\"\n      secondaryLabel=\"Label\"\n      primaryLabel=\"Label\"\n    />\n  )\n}",
   "api": [
     {
       "name": "layout",
@@ -59,7 +59,7 @@
       "notes": "Heading of the box. Required."
     },
     {
-      "name": "supporting",
+      "name": "description",
       "kind": "string",
       "notes": "Text under the heading. Actions, image and email layouts. Required."
     },
@@ -74,19 +74,24 @@
       "notes": "Words on the main button. Every layout but email. Required."
     },
     {
-      "name": "onPressPrimary",
+      "name": "onPrimaryPress",
       "kind": "() => void",
       "notes": "Called when the primary button is pressed. Every layout but email."
     },
     {
-      "name": "onPressSecondary",
+      "name": "onSecondaryPress",
       "kind": "() => void",
       "notes": "Called when the secondary button is pressed. Actions layout."
     },
     {
-      "name": "onSubmitAddress",
+      "name": "onSubmit",
       "kind": "(address: string) => void",
       "notes": "Called when a typed address is sent. Email layout."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outer card."
     },
     {
       "name": "entrance",

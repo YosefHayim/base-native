@@ -107,7 +107,7 @@ interface ContextMenuItemProps {
   inset?: boolean
   variant?: MenuVariant
   disabled?: boolean
-  onSelect?: () => void
+  onPress?: () => void
   style?: StyleProp<ViewStyle>
 }
 
@@ -362,7 +362,7 @@ export function ContextMenuItem({
   inset = false,
   variant = 'default',
   disabled = false,
-  onSelect,
+  onPress,
   style,
 }: ContextMenuItemProps) {
   const looks = useLooks(describeLooks)
@@ -375,10 +375,10 @@ export function ContextMenuItem({
       return
     }
 
-    const hasSelect = onSelect != null
+    const hasSelect = onPress != null
 
     if (hasSelect) {
-      onSelect()
+      onPress()
     }
 
     menuOpen.changeOpen(false)

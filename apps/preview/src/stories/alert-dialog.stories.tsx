@@ -9,8 +9,8 @@ const meta = {
   component: AlertDialogPreview,
   args: {
     defaultOpen: false,
-    size: 'default',
-    actionVariant: 'default',
+    size: 'md',
+    actionVariant: 'primary',
     layout: 'stacked',
   },
 } satisfies Meta<typeof AlertDialogPreview>

@@ -51,6 +51,11 @@
       "notes": "Blocks opening and picking. Off by default."
     },
     {
+      "name": "Combobox style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout around the field in the page."
+    },
+    {
       "name": "Combobox entrance",
       "kind": "none | fade | rise",
       "notes": "Default rise. Plays when it mounts."

@@ -80,6 +80,7 @@ interface ComboboxProps {
   value?: string | null
   onValueChange?: (picked: string | null) => void
   disabled?: boolean
+  style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
 
@@ -337,7 +338,7 @@ export function Combobox(props: ComboboxProps) {
   }
 
   return (
-    <Entrance preset={entrance}>
+    <Entrance preset={entrance} style={props.style}>
       <sharedCombobox.Provider value={shared}>
         <View style={looks.anchor}>{props.children}</View>
       </sharedCombobox.Provider>

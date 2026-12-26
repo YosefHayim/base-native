@@ -38,7 +38,7 @@ function centersContentsForCenterAlignment() {
 }
 
 function startsContentsAtTheLeftForLeftAlignment() {
-  expect(readAlignmentJustify('left')).toBe('flex-start')
+  expect(readAlignmentJustify('start')).toBe('flex-start')
 }
 
 function spacesContentsForSpaceBetweenAlignment() {

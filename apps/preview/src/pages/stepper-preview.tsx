@@ -52,11 +52,11 @@ function showStepperSample(sample: StepperSample) {
       span="quarter"
     >
       <Stepper
-        defaultAmount={sample.defaultAmount}
+        defaultValue={sample.defaultAmount}
         entrance="none"
-        isDisabled={sample.isDisabled}
-        leastAmount={SAMPLE_LEAST_AMOUNT}
-        mostAmount={SAMPLE_MOST_AMOUNT}
+        disabled={sample.isDisabled}
+        min={SAMPLE_LEAST_AMOUNT}
+        max={SAMPLE_MOST_AMOUNT}
       />
     </SampleCase>
   )

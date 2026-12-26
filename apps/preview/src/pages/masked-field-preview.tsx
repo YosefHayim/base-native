@@ -61,12 +61,12 @@ function MaskedControl({
   return (
     <View style={looks.field}>
       <MaskedField
-        digits={typedDigits}
+        value={typedDigits}
         entrance="none"
         label={label}
-        maskKind={maskKind}
+        kind={maskKind}
         placeholder={placeholder}
-        onType={handleType}
+        onChangeText={handleType}
       />
     </View>
   )

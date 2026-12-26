@@ -3,12 +3,24 @@
   "showcase": {
     "eyebrow": "In good company",
     "title": "Small teams plan here",
-    "supporting": "Studios, clinics and workshops run their week in Northstar.",
+    "description": "Studios, clinics and workshops run their week in Northstar.",
     "logos": [
-      { "id": "juniper", "label": "Juniper" },
-      { "id": "tallpine", "label": "Tallpine" },
-      { "id": "harborlight", "label": "Harborlight" },
-      { "id": "brightwell", "label": "Brightwell" }
+      {
+        "id": "juniper",
+        "label": "Juniper"
+      },
+      {
+        "id": "tallpine",
+        "label": "Tallpine"
+      },
+      {
+        "id": "harborlight",
+        "label": "Harborlight"
+      },
+      {
+        "id": "brightwell",
+        "label": "Brightwell"
+      }
     ],
     "featuredQuote": {
       "id": "june",
@@ -115,40 +127,40 @@
   "brandTitle": "Branded layouts",
   "brandNote": "The same six sections on a brand surface.",
   "logosCase": "Full-width logos",
-  "logosApi": "variant=\"fullWidthLogos\"",
+  "logosApi": "layout=\"fullWidthLogos\"",
   "dualCase": "Full-width dual",
-  "dualApi": "variant=\"fullWidthDual\"",
+  "dualApi": "layout=\"fullWidthDual\"",
   "maskedCase": "Full-width masked",
-  "maskedApi": "variant=\"fullWidthMasked\"",
+  "maskedApi": "layout=\"fullWidthMasked\"",
   "singleCase": "Single card",
-  "singleApi": "variant=\"singleCard\"",
+  "singleApi": "layout=\"singleCard\"",
   "pressCase": "Press mentions",
-  "pressApi": "variant=\"pressMentions\"",
+  "pressApi": "layout=\"pressMentions\"",
   "cardsCase": "Multiple cards",
-  "cardsApi": "variant=\"multipleCards\"",
+  "cardsApi": "layout=\"multipleCards\"",
   "logosBrandCase": "Full-width logos brand",
-  "logosBrandApi": "variant=\"fullWidthLogos\" appearance=\"brand\"",
+  "logosBrandApi": "layout=\"fullWidthLogos\" variant=\"brand\"",
   "dualBrandCase": "Full-width dual brand",
-  "dualBrandApi": "variant=\"fullWidthDual\" appearance=\"brand\"",
+  "dualBrandApi": "layout=\"fullWidthDual\" variant=\"brand\"",
   "maskedBrandCase": "Full-width masked brand",
-  "maskedBrandApi": "variant=\"fullWidthMasked\" appearance=\"brand\"",
+  "maskedBrandApi": "layout=\"fullWidthMasked\" variant=\"brand\"",
   "singleBrandCase": "Single card brand",
-  "singleBrandApi": "variant=\"singleCard\" appearance=\"brand\"",
+  "singleBrandApi": "layout=\"singleCard\" variant=\"brand\"",
   "pressBrandCase": "Press mentions brand",
-  "pressBrandApi": "variant=\"pressMentions\" appearance=\"brand\"",
+  "pressBrandApi": "layout=\"pressMentions\" variant=\"brand\"",
   "cardsBrandCase": "Multiple cards brand",
-  "cardsBrandApi": "variant=\"multipleCards\" appearance=\"brand\"",
+  "cardsBrandApi": "layout=\"multipleCards\" variant=\"brand\"",
   "installCommand": "npx base-native add marketing-social-proof-sections",
   "manualImport": "import { MarketingSocialProofSections } from 'base-native/marketing-social-proof-sections'",
-  "codeSample": "import { MarketingSocialProofSections } from 'base-native/marketing-social-proof-sections'\n\nconst LOGOS = [\n  { id: 'juniper', label: 'Juniper' },\n  { id: 'tallpine', label: 'Tallpine' },\n]\n\nconst QUOTE = {\n  id: 'priya',\n  quote: 'The status meeting is gone.',\n  name: 'Priya Nair',\n  role: 'Studio lead',\n}\n\nexport function SocialProofSample() {\n  return (\n    <MarketingSocialProofSections\n      variant=\"fullWidthLogos\"\n      eyebrow=\"In good company\"\n      title=\"Small teams plan here\"\n      supporting=\"Studios and workshops run their week in Northstar.\"\n      logos={LOGOS}\n      quote={QUOTE}\n      quotes={[QUOTE]}\n      mentions={[]}\n    />\n  )\n}",
+  "codeSample": "import { MarketingSocialProofSections } from 'base-native/marketing-social-proof-sections'\n\nconst LOGOS = [\n  { id: 'juniper', label: 'Juniper' },\n  { id: 'tallpine', label: 'Tallpine' },\n]\n\nconst QUOTE = {\n  id: 'priya',\n  quote: 'The status meeting is gone.',\n  name: 'Priya Nair',\n  role: 'Studio lead',\n}\n\nexport function SocialProofSample() {\n  return (\n    <MarketingSocialProofSections\n      layout=\"fullWidthLogos\"\n      eyebrow=\"In good company\"\n      title=\"Small teams plan here\"\n      description=\"Studios and workshops run their week in Northstar.\"\n      logos={LOGOS}\n      quote={QUOTE}\n      quotes={[QUOTE]}\n      mentions={[]}\n    />\n  )\n}",
   "api": [
     {
-      "name": "variant",
+      "name": "layout",
       "kind": "fullWidthLogos | fullWidthDual | fullWidthMasked | singleCard | pressMentions | multipleCards",
       "notes": "Required. Picks the section layout."
     },
     {
-      "name": "appearance",
+      "name": "variant",
       "kind": "default | brand",
       "notes": "Default default. Brand puts the section on a colored surface."
     },
@@ -163,7 +175,7 @@
       "notes": "Required. Section heading."
     },
     {
-      "name": "supporting",
+      "name": "description",
       "kind": "string",
       "notes": "Required. Line below the heading."
     },

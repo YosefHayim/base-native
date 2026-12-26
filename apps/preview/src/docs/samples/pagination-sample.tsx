@@ -20,12 +20,12 @@ export function PaginationSample() {
     >
       <PaginationNumbered
         currentLabel={currentPage}
-        isFramed={false}
+        framed={false}
         nextLabel="Next"
-        onPickPage={handlePagePress}
+        onPageChange={handlePagePress}
         pageLabels={numberedPageLabels}
         previousLabel="Back"
-        showsBreak={false}
+        showBreak={false}
       />
     </FittedSample>
   )

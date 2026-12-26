@@ -35,7 +35,7 @@ export function MarketingHeaderNavigationsShowcase() {
       <MarketingHeaderNavigation
         style={sectionLooks.bar}
         brand={copy.showcase.brand}
-        design="twoColumn"
+        layout="twoColumn"
         entrance="none"
         groups={copy.showcase.groups}
         links={copy.showcase.links}

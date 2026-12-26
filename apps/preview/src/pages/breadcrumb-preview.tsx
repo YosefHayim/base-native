@@ -70,7 +70,7 @@ interface PathTrailProps {
 
 function PathTrail({ look }: PathTrailProps) {
   return (
-    <Breadcrumb entrance="none" look={look}>
+    <Breadcrumb entrance="none" variant={look}>
       <PathSteps />
     </Breadcrumb>
   )

@@ -1,6 +1,7 @@
 import { type ReactElement, useState } from 'react'
 import {
   Image,
+  type StyleProp,
   StyleSheet,
   Text,
   type TextStyle,
@@ -14,7 +15,7 @@ import { Entrance, type EntrancePreset } from './entrance'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 
-export type MarketingBlogDesign =
+export type MarketingBlogLayout =
   | 'featuredPost01'
   | 'featuredPost02'
   | 'featuredPost03'
@@ -50,7 +51,7 @@ export type BlogDesignFamily =
   | 'split'
   | 'carousel'
 
-export type BlogTone = 'plain' | 'brand'
+export type BlogTone = 'default' | 'brand'
 export type BlogCoverShape = 'hero' | 'tall' | 'square' | 'mini' | 'compact'
 type BlogTextRole = 'title' | 'body' | 'muted' | 'caption' | 'link'
 type BlogAlign = 'start' | 'center'
@@ -72,7 +73,7 @@ export interface BlogPost {
 export interface MarketingBlogSectionCopy {
   eyebrow: string
   heading: string
-  supporting: string
+  description: string
   primaryAction: string
   secondaryAction: string
   featuredLabel: string
@@ -86,10 +87,11 @@ export interface MarketingBlogSectionCopy {
 }
 
 interface MarketingBlogSectionsProps {
-  design: MarketingBlogDesign
+  layout: MarketingBlogLayout
   copy: MarketingBlogSectionCopy
+  style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
-  isFramed?: boolean
+  framed?: boolean
   onPrimaryPress?: (postId?: string) => void
   onSecondaryPress?: (postId?: string) => void
   onAllPostsPress?: () => void
@@ -121,6 +123,7 @@ interface SectionShellProps {
   tone: BlogTone
   entrance: EntrancePreset
   isFramed: boolean
+  style: StyleProp<ViewStyle>
   children: ReactElement
 }
 
@@ -202,6 +205,7 @@ function SectionShell({
   tone,
   entrance,
   isFramed,
+  style,
   children,
 }: SectionShellProps) {
   const looks = useLooks(describeLooks)
@@ -215,7 +219,7 @@ function SectionShell({
   }
 
   return (
-    <Entrance preset={entrance} style={plateLook}>
+    <Entrance preset={entrance} style={[plateLook, style]}>
       {children}
     </Entrance>
   )
@@ -248,7 +252,7 @@ function SectionHeading({
       <Text style={pickTextLook(tone, 'caption', looks)}>{kicker}</Text>
       <Text style={headingLook}>{copy.heading}</Text>
       <Text style={[pickTextLook(tone, 'muted', looks), looks.intro]}>
-        {copy.supporting}
+        {copy.description}
       </Text>
 
       {showActions ? (
@@ -257,7 +261,7 @@ function SectionHeading({
             entrance="none"
             label={copy.primaryAction}
             onPress={handlePrimaryPress}
-            size="small"
+            size="sm"
             variant={pickActionVariant(tone)}
           />
 
@@ -265,7 +269,7 @@ function SectionHeading({
             entrance="none"
             label={copy.secondaryAction}
             onPress={handleSecondaryPress}
-            size="small"
+            size="sm"
             variant="outline"
           />
         </View>
@@ -295,7 +299,7 @@ function AllPostsAction({ copy, variant }: AllPostsActionProps) {
       entrance="none"
       label={copy.allPostsLabel}
       onPress={handleAllPostsPress}
-      size="small"
+      size="sm"
       variant={variant}
     />
   )
@@ -311,7 +315,7 @@ function LatestAction({ copy, tone }: LatestActionProps) {
       entrance="none"
       label={copy.primaryAction}
       onPress={handlePrimaryPress}
-      size="small"
+      size="sm"
       variant={pickActionVariant(tone)}
     />
   )
@@ -535,7 +539,7 @@ function FeatureBeside({
             entrance="none"
             label={copy.primaryAction}
             onPress={handlePrimaryPress}
-            size="small"
+            size="sm"
             variant={pickActionVariant(tone)}
           />
 
@@ -544,7 +548,7 @@ function FeatureBeside({
               entrance="none"
               label={copy.secondaryAction}
               onPress={handleSecondaryPress}
-              size="small"
+              size="sm"
               variant="outline"
             />
           ) : null}
@@ -628,7 +632,7 @@ function CarouselBoard({
           entrance="none"
           label={copy.previousLabel}
           onPress={handlePrevious}
-          size="small"
+          size="sm"
           variant="outline"
         />
 
@@ -636,7 +640,7 @@ function CarouselBoard({
           entrance="none"
           label={copy.nextLabel}
           onPress={handleNext}
-          size="small"
+          size="sm"
           variant={pickActionVariant(tone)}
         />
       </View>
@@ -1361,16 +1365,17 @@ function showCarousel02(
 }
 
 export function MarketingBlogSections({
-  design,
+  layout,
   copy,
+  style,
   entrance = 'rise',
-  isFramed = true,
+  framed: isFramed = true,
   onPrimaryPress,
   onSecondaryPress,
   onAllPostsPress,
 }: MarketingBlogSectionsProps): ReactElement {
   const looks = useLooks(describeLooks)
-  const tone = pickBlogTone(design)
+  const tone = pickBlogTone(layout)
   const content: BlogContent = {
     ...copy,
     onPrimaryPress,
@@ -1379,8 +1384,13 @@ export function MarketingBlogSections({
   }
 
   return (
-    <SectionShell tone={tone} entrance={entrance} isFramed={isFramed}>
-      {showDesign(design, content, looks)}
+    <SectionShell
+      tone={tone}
+      entrance={entrance}
+      isFramed={isFramed}
+      style={style}
+    >
+      {showDesign(layout, content, looks)}
     </SectionShell>
   )
 }
@@ -1752,7 +1762,7 @@ function describeLooks(theme: Theme) {
 type Looks = ReturnType<typeof describeLooks>
 
 function showDesign(
-  design: MarketingBlogDesign,
+  design: MarketingBlogLayout,
   copy: MarketingBlogSectionCopy,
   looks: Looks,
 ): ReactElement {
@@ -1871,12 +1881,12 @@ function pickActionVariant(tone: BlogTone): ButtonVariant {
   return tone == 'brand' ? 'secondary' : 'primary'
 }
 
-function pickBlogTone(design: MarketingBlogDesign): BlogTone {
+function pickBlogTone(design: MarketingBlogLayout): BlogTone {
   return BLOG_DESIGN_SPECS[design].tone
 }
 
 export function pickBlogDesignFamily(
-  design: MarketingBlogDesign,
+  design: MarketingBlogLayout,
 ): BlogDesignFamily {
   return BLOG_DESIGN_SPECS[design].family
 }
@@ -1918,30 +1928,30 @@ export function pickCarouselWindow<T>(
   return window
 }
 
-const BLOG_DESIGN_SPECS: Record<MarketingBlogDesign, BlogDesignSpec> = {
-  featuredPost01: { family: 'featuredPost', tone: 'plain' },
-  featuredPost02: { family: 'featuredPost', tone: 'plain' },
-  featuredPost03: { family: 'featuredPost', tone: 'plain' },
+const BLOG_DESIGN_SPECS: Record<MarketingBlogLayout, BlogDesignSpec> = {
+  featuredPost01: { family: 'featuredPost', tone: 'default' },
+  featuredPost02: { family: 'featuredPost', tone: 'default' },
+  featuredPost03: { family: 'featuredPost', tone: 'default' },
   featuredPost04: { family: 'featuredPost', tone: 'brand' },
-  simple01: { family: 'simple', tone: 'plain' },
-  simple02: { family: 'simple', tone: 'plain' },
-  simple03: { family: 'simple', tone: 'plain' },
-  simple04: { family: 'simple', tone: 'plain' },
-  simple05: { family: 'simple', tone: 'plain' },
-  simple06: { family: 'simple', tone: 'plain' },
-  sidebar01: { family: 'sidebar', tone: 'plain' },
-  sidebar02: { family: 'sidebar', tone: 'plain' },
-  alternative01: { family: 'alternative', tone: 'plain' },
-  alternative02: { family: 'alternative', tone: 'plain' },
-  alternative03: { family: 'alternative', tone: 'plain' },
+  simple01: { family: 'simple', tone: 'default' },
+  simple02: { family: 'simple', tone: 'default' },
+  simple03: { family: 'simple', tone: 'default' },
+  simple04: { family: 'simple', tone: 'default' },
+  simple05: { family: 'simple', tone: 'default' },
+  simple06: { family: 'simple', tone: 'default' },
+  sidebar01: { family: 'sidebar', tone: 'default' },
+  sidebar02: { family: 'sidebar', tone: 'default' },
+  alternative01: { family: 'alternative', tone: 'default' },
+  alternative02: { family: 'alternative', tone: 'default' },
+  alternative03: { family: 'alternative', tone: 'default' },
   alternative04: { family: 'alternative', tone: 'brand' },
-  leftAligned01: { family: 'leftAligned', tone: 'plain' },
-  leftAligned02: { family: 'leftAligned', tone: 'plain' },
-  centered01: { family: 'centered', tone: 'plain' },
-  centered02: { family: 'centered', tone: 'plain' },
-  split01: { family: 'split', tone: 'plain' },
-  split02: { family: 'split', tone: 'plain' },
-  carousel01: { family: 'carousel', tone: 'plain' },
+  leftAligned01: { family: 'leftAligned', tone: 'default' },
+  leftAligned02: { family: 'leftAligned', tone: 'default' },
+  centered01: { family: 'centered', tone: 'default' },
+  centered02: { family: 'centered', tone: 'default' },
+  split01: { family: 'split', tone: 'default' },
+  split02: { family: 'split', tone: 'default' },
+  carousel01: { family: 'carousel', tone: 'default' },
   carousel02: { family: 'carousel', tone: 'brand' },
 }
 

@@ -73,18 +73,20 @@ interface MessageFooterProps {
   style?: StyleProp<ViewStyle>
 }
 
-type MessageReceipt = 'sent' | 'read'
+type MessageStatusName = 'sent' | 'read'
 
 type ReceiptLook = Looks['receiptSent'] | Looks['receiptRead']
 
 interface MessageStatusProps {
-  receipt: MessageReceipt
+  status: MessageStatusName
   label: string
+  style?: StyleProp<ViewStyle>
 }
 
 interface MessageReactionProps {
   label: string
   count: number
+  style?: StyleProp<ViewStyle>
 }
 
 interface SentLine {
@@ -195,14 +197,14 @@ export function MessageFooter({ children, style }: MessageFooterProps) {
   )
 }
 
-export function MessageStatus({ receipt, label }: MessageStatusProps) {
+export function MessageStatus({ status, label, style }: MessageStatusProps) {
   const looks = useLooks(describeLooks)
-  const receiptLook = pickReceiptLook(receipt, looks)
+  const receiptLook = pickReceiptLook(status, looks)
 
-  return <Text style={receiptLook}>{label}</Text>
+  return <Text style={[receiptLook, style]}>{label}</Text>
 }
 
-export function MessageReaction({ label, count }: MessageReactionProps) {
+export function MessageReaction({ label, count, style }: MessageReactionProps) {
   const looks = useLooks(describeLooks)
   const [shownCount, setShownCount] = useState(count)
 
@@ -218,10 +220,10 @@ export function MessageReaction({ label, count }: MessageReactionProps) {
 
   function pickPressedLook({ pressed }: { pressed: boolean }) {
     if (pressed) {
-      return [looks.reaction, looks.reactionPressed]
+      return [looks.reaction, looks.reactionPressed, style]
     }
 
-    return looks.reaction
+    return [looks.reaction, style]
   }
 
   return (
@@ -274,8 +276,8 @@ function MessageComposerControls({
     <TextField
       label={fieldLabel}
       placeholder={placeholder}
-      typedText={typedNote}
-      onType={onType}
+      value={typedNote}
+      onChangeText={onType}
     />
   )
 
@@ -546,7 +548,10 @@ function pickMessagePlacement(
   }
 }
 
-function pickReceiptLook(receipt: MessageReceipt, looks: Looks): ReceiptLook {
+function pickReceiptLook(
+  receipt: MessageStatusName,
+  looks: Looks,
+): ReceiptLook {
   switch (receipt) {
     case 'sent':
       return looks.receiptSent

@@ -77,7 +77,7 @@ function Answer({ chosenTime, onMorning, onAfternoon, onChange }: AnswerProps) {
       <View style={looks.choices}>
         <Button
           label={copy.showcaseChange}
-          size="small"
+          size="sm"
           variant="ghost"
           onPress={onChange}
         />

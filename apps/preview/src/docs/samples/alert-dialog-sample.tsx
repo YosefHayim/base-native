@@ -17,13 +17,13 @@ export function AlertDialogSample() {
           <Button
             entrance="none"
             label={copy.cancel}
-            size="small"
+            size="sm"
             variant="outline"
           />
           <Button
             entrance="none"
             label={copy.action}
-            size="small"
+            size="sm"
             variant="destructive"
           />
         </View>

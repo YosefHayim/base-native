@@ -29,7 +29,7 @@ export function MarketingContactSectionsShowcase() {
       <MarketingContactSection
         copy={CONTACT_COPY}
         entrance="none"
-        isFramed={false}
+        framed={false}
         layout="simpleForm"
       />
     </MarketingSheet>

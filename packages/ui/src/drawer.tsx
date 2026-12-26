@@ -34,6 +34,7 @@ interface DrawerProps {
   onOpenChange?: (open: boolean) => void
   direction?: DrawerDirection
   children: ReactNode
+  style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
 
@@ -86,6 +87,7 @@ export function Drawer({
   onOpenChange,
   direction = 'bottom',
   children,
+  style,
   entrance = 'rise',
 }: DrawerProps) {
   const { isOpen, changeOpen } = useControlledOpen(
@@ -101,7 +103,7 @@ export function Drawer({
   }
 
   return (
-    <Entrance preset={entrance}>
+    <Entrance preset={entrance} style={style}>
       <sharedDrawer.Provider value={drawerShared}>
         {children}
       </sharedDrawer.Provider>

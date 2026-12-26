@@ -19,7 +19,7 @@ export function GradientPickerShowcase() {
         <GradientPicker
           copy={posterCopy}
           entrance="none"
-          startingKind="linear"
+          defaultKind="linear"
         />
       </View>
     </ShowcaseSheet>

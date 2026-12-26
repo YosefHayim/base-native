@@ -17,10 +17,10 @@ import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
 const triggerBorderWidth = 1
 
-type AlertDialogContentSize = 'default' | 'sm'
+type AlertDialogContentSize = 'md' | 'sm'
 type AlertDialogLayout = 'stacked' | 'horizontal'
 type AlertDialogActionVariant =
-  'default' | 'destructive' | 'outline' | 'secondary' | 'ghost' | 'link'
+  'primary' | 'destructive' | 'outline' | 'secondary' | 'ghost' | 'link'
 
 interface AlertDialogPreviewProps {
   defaultOpen?: boolean
@@ -48,8 +48,8 @@ function showAlertDialogChoice(choice: (typeof ALERT_DIALOG_CHOICES)[number]) {
 
 export function AlertDialogPreview({
   defaultOpen = false,
-  size = 'default',
-  actionVariant = 'default',
+  size = 'md',
+  actionVariant = 'primary',
   layout = 'horizontal',
   dialogTitle = copy.dialogTitle,
   dialogDescription = copy.dialogDescription,

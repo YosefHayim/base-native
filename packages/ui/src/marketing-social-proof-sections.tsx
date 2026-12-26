@@ -10,9 +10,9 @@ import {
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 
-export type SocialProofAppearance = 'default' | 'brand'
+export type SocialProofVariant = 'default' | 'brand'
 
-export type SocialProofVariant =
+export type SocialProofLayout =
   | 'fullWidthLogos'
   | 'fullWidthDual'
   | 'fullWidthMasked'
@@ -41,21 +41,21 @@ export interface SocialProofMention {
 
 export interface SocialProofLogoStripProps {
   logos: readonly SocialProofLogo[]
-  appearance?: SocialProofAppearance
+  variant?: SocialProofVariant
   masked?: boolean
   style?: StyleProp<ViewStyle>
 }
 
 export interface SocialProofQuoteCardProps {
   quote: SocialProofQuote
-  appearance?: SocialProofAppearance
+  variant?: SocialProofVariant
   logoLabel?: string | null
   style?: StyleProp<ViewStyle>
 }
 
 export interface SocialProofPressMentionsProps {
   mentions: readonly SocialProofMention[]
-  appearance?: SocialProofAppearance
+  variant?: SocialProofVariant
   style?: StyleProp<ViewStyle>
 }
 
@@ -65,10 +65,10 @@ export interface MarketingSocialProofSectionsProps {
   mentions: readonly SocialProofMention[]
   quote: SocialProofQuote
   quotes: readonly SocialProofQuote[]
-  supporting: string
+  description: string
   title: string
-  variant: SocialProofVariant
-  appearance?: SocialProofAppearance
+  layout: SocialProofLayout
+  variant?: SocialProofVariant
   style?: StyleProp<ViewStyle>
 }
 
@@ -90,13 +90,13 @@ interface SocialProofPalette {
 const LOGO_COLUMNS = 5
 
 export function SocialProofLogoStrip({
-  appearance = 'default',
+  variant = 'default',
   logos,
   masked = false,
   style,
 }: SocialProofLogoStripProps) {
   const looks = useLooks(describeLooks)
-  const palette = readSocialProofPalette(appearance, looks)
+  const palette = readSocialProofPalette(variant, looks)
   const logoRows = groupLogosInRows(logos, LOGO_COLUMNS)
 
   function showWordmark(logo: SocialProofLogo) {
@@ -131,13 +131,13 @@ export function SocialProofLogoStrip({
 }
 
 export function SocialProofQuoteCard({
-  appearance = 'default',
+  variant = 'default',
   logoLabel,
   quote,
   style,
 }: SocialProofQuoteCardProps) {
   const looks = useLooks(describeLooks)
-  const palette = readSocialProofPalette(appearance, looks)
+  const palette = readSocialProofPalette(variant, looks)
 
   return (
     <View style={[looks.card, palette.card, style]}>
@@ -156,12 +156,12 @@ export function SocialProofQuoteCard({
 }
 
 export function SocialProofPressMentions({
-  appearance = 'default',
+  variant = 'default',
   mentions,
   style,
 }: SocialProofPressMentionsProps) {
   const looks = useLooks(describeLooks)
-  const palette = readSocialProofPalette(appearance, looks)
+  const palette = readSocialProofPalette(variant, looks)
 
   function showMention(mention: SocialProofMention) {
     return (
@@ -185,20 +185,20 @@ export function SocialProofPressMentions({
 }
 
 export function MarketingSocialProofSections({
-  appearance = 'default',
+  variant: appearance = 'default',
   eyebrow,
   logos,
   mentions,
   quote,
   quotes,
   style,
-  supporting,
+  description,
   title,
-  variant,
+  layout,
 }: MarketingSocialProofSectionsProps) {
   const looks = useLooks(describeLooks)
   const palette = readSocialProofPalette(appearance, looks)
-  const headingLook = pickHeadingLook(variant, looks)
+  const headingLook = pickHeadingLook(layout, looks)
   const headingTextLooks: TextStyle[] = []
 
   if (headingLook == looks.headingCenter) {
@@ -206,7 +206,7 @@ export function MarketingSocialProofSections({
   }
 
   const body = showSocialProofBody(
-    { appearance, logos, mentions, quote, quotes, variant },
+    { appearance, logos, mentions, quote, quotes, variant: layout },
     looks,
   )
 
@@ -218,7 +218,7 @@ export function MarketingSocialProofSections({
           {title}
         </Text>
         <Text style={[looks.supporting, palette.supporting, headingTextLooks]}>
-          {supporting}
+          {description}
         </Text>
       </View>
 
@@ -464,7 +464,7 @@ export function describeLooks(theme: Theme) {
 type Looks = ReturnType<typeof describeLooks>
 
 export function readSocialProofPalette(
-  appearance: SocialProofAppearance,
+  appearance: SocialProofVariant,
   looks: Looks,
 ): SocialProofPalette {
   if (appearance == 'brand') {
@@ -514,7 +514,7 @@ export function groupLogosInRows<T>(
   return rows
 }
 
-function pickHeadingLook(variant: SocialProofVariant, looks: Looks) {
+function pickHeadingLook(variant: SocialProofLayout, looks: Looks) {
   const isStartAligned =
     variant == 'fullWidthDual' || variant == 'pressMentions'
 
@@ -526,12 +526,12 @@ function pickHeadingLook(variant: SocialProofVariant, looks: Looks) {
 }
 
 interface SocialProofBodyParts {
-  appearance: SocialProofAppearance
+  appearance: SocialProofVariant
   logos: readonly SocialProofLogo[]
   mentions: readonly SocialProofMention[]
   quote: SocialProofQuote
   quotes: readonly SocialProofQuote[]
-  variant: SocialProofVariant
+  variant: SocialProofLayout
 }
 
 function showDualCards(
@@ -544,13 +544,13 @@ function showDualCards(
   return (
     <View style={looks.dualRow}>
       <SocialProofQuoteCard
-        appearance={appearance}
+        variant={appearance}
         logoLabel={logos[0]?.label ?? null}
         quote={first}
         style={looks.dualCell}
       />
       <SocialProofQuoteCard
-        appearance={appearance}
+        variant={appearance}
         logoLabel={logos[1]?.label ?? null}
         quote={second}
         style={looks.dualCell}
@@ -566,7 +566,7 @@ function showQuoteGrid(
   function showCard(quote: SocialProofQuote, cardIndex: number) {
     return (
       <SocialProofQuoteCard
-        appearance={appearance}
+        variant={appearance}
         key={quote.id}
         logoLabel={logos[cardIndex]?.label ?? null}
         quote={quote}
@@ -586,12 +586,10 @@ function showSocialProofBody(
 
   switch (parts.variant) {
     case 'fullWidthLogos':
-      return <SocialProofLogoStrip appearance={appearance} logos={logos} />
+      return <SocialProofLogoStrip variant={appearance} logos={logos} />
 
     case 'fullWidthMasked':
-      return (
-        <SocialProofLogoStrip appearance={appearance} logos={logos} masked />
-      )
+      return <SocialProofLogoStrip variant={appearance} logos={logos} masked />
 
     case 'fullWidthDual':
       return showDualCards(parts, looks)
@@ -600,7 +598,7 @@ function showSocialProofBody(
       return (
         <View style={looks.singleCard}>
           <SocialProofQuoteCard
-            appearance={appearance}
+            variant={appearance}
             logoLabel={logos[0]?.label ?? null}
             quote={quote}
           />
@@ -609,7 +607,7 @@ function showSocialProofBody(
 
     case 'pressMentions':
       return (
-        <SocialProofPressMentions appearance={appearance} mentions={mentions} />
+        <SocialProofPressMentions variant={appearance} mentions={mentions} />
       )
 
     case 'multipleCards':

@@ -122,12 +122,12 @@ interface CalendarCaptionProps {
 
 interface CalendarDayButtonProps {
   day: Date
-  isSelected?: boolean
-  isToday?: boolean
-  isOutside?: boolean
-  isRangeStart?: boolean
-  isRangeEnd?: boolean
-  isRangeMiddle?: boolean
+  selected?: boolean
+  today?: boolean
+  outside?: boolean
+  rangeStart?: boolean
+  rangeEnd?: boolean
+  rangeMiddle?: boolean
   onPress?: () => void
   style?: StyleProp<ViewStyle>
 }
@@ -175,14 +175,14 @@ interface CalendarBaseProps {
 
 interface CalendarSingleProps extends CalendarBaseProps {
   mode?: 'single'
-  selected?: Date | null
-  onSelect?: (day: Date) => void
+  value?: Date | null
+  onValueChange?: (day: Date) => void
 }
 
 interface CalendarRangeProps extends CalendarBaseProps {
   mode: 'range'
-  selected?: CalendarSpan | null
-  onSelect?: (span: CalendarSpan) => void
+  value?: CalendarSpan | null
+  onValueChange?: (span: CalendarSpan) => void
 }
 
 type CalendarProps = CalendarSingleProps | CalendarRangeProps
@@ -299,12 +299,12 @@ function CalendarCaption({
 
 export function CalendarDayButton({
   day,
-  isSelected = false,
-  isToday = false,
-  isOutside = false,
-  isRangeStart = false,
-  isRangeEnd = false,
-  isRangeMiddle = false,
+  selected: isSelected = false,
+  today: isToday = false,
+  outside: isOutside = false,
+  rangeStart: isRangeStart = false,
+  rangeEnd: isRangeEnd = false,
+  rangeMiddle: isRangeMiddle = false,
   onPress,
   style,
 }: CalendarDayButtonProps) {
@@ -380,12 +380,12 @@ function CalendarDayCell({
     <CalendarDayButton
       style={bandLook}
       day={day}
-      isOutside={isOutside}
-      isRangeEnd={flags.isRangeEnd}
-      isRangeMiddle={flags.isRangeMiddle}
-      isRangeStart={flags.isRangeStart}
-      isSelected={flags.isSelected}
-      isToday={isToday}
+      outside={isOutside}
+      rangeEnd={flags.isRangeEnd}
+      rangeMiddle={flags.isRangeMiddle}
+      rangeStart={flags.isRangeStart}
+      selected={flags.isSelected}
+      today={isToday}
       onPress={handleDayPress}
     />
   )
@@ -606,9 +606,9 @@ export function Calendar(props: CalendarProps) {
           captionLayout={captionLayout}
           mode="range"
           onSelectDay={null}
-          onSelectSpan={readSpanSelect(props.onSelect)}
+          onSelectSpan={readSpanSelect(props.onValueChange)}
           selectedDay={null}
-          selectedSpan={readSelectedSpan(props.selected)}
+          selectedSpan={readSelectedSpan(props.value)}
           showOutsideDays={showOutsideDays}
           showToday={showToday}
           style={props.style}
@@ -623,9 +623,9 @@ export function Calendar(props: CalendarProps) {
         buttonVariant={buttonVariant}
         captionLayout={captionLayout}
         mode="single"
-        onSelectDay={readDaySelect(props.onSelect)}
+        onSelectDay={readDaySelect(props.onValueChange)}
         onSelectSpan={null}
-        selectedDay={readSelectedDay(props.selected)}
+        selectedDay={readSelectedDay(props.value)}
         selectedSpan={null}
         showOutsideDays={showOutsideDays}
         showToday={showToday}

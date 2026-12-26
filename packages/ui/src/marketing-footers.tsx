@@ -14,7 +14,7 @@ import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
 export type MarketingFooterSize = 'large' | 'small'
-export type MarketingFooterTone = 'plain' | 'branded'
+export type MarketingFooterVariant = 'default' | 'brand'
 export type MarketingFooterShape =
   | 'columns'
   | 'newsletterTop'
@@ -28,7 +28,7 @@ export type MarketingFooterShape =
   | 'compactStack'
 export type MarketingFooterFeature =
   'none' | 'newsletter' | 'social' | 'status' | 'language' | 'quote' | 'contact'
-export type MarketingFooterVariant =
+export type MarketingFooterLayout =
   | `large-${LargeFooterNumber}`
   | `small-${SmallFooterNumber}`
   | `largeBranded-${LargeFooterNumber}`
@@ -54,9 +54,9 @@ type LargeFooterNumber =
 type SmallFooterNumber = '01' | '02' | '03' | '04'
 
 export interface FooterDesign {
-  variant: MarketingFooterVariant
+  variant: MarketingFooterLayout
   size: MarketingFooterSize
-  tone: MarketingFooterTone
+  tone: MarketingFooterVariant
   shape: MarketingFooterShape
   groupCount: number
   feature: MarketingFooterFeature
@@ -99,7 +99,7 @@ export interface MarketingFooterCopy {
 
 interface MarketingFooterProps {
   copy: MarketingFooterCopy
-  variant: MarketingFooterVariant
+  layout: MarketingFooterLayout
   entrance?: EntrancePreset
   style?: StyleProp<ViewStyle>
   onLinkPress?: (label: string) => void
@@ -109,31 +109,35 @@ interface MarketingFooterProps {
 interface FooterBrandProps {
   brandName: string
   caption: string | null
-  tone: MarketingFooterTone
-  isCentered: boolean
+  variant: MarketingFooterVariant
+  centered: boolean
+  style?: StyleProp<ViewStyle>
 }
 
 interface FooterLinksProps {
   groups: readonly FooterLinkGroup[]
   count: number
-  tone: MarketingFooterTone
-  flow: 'row' | 'stack'
+  variant: MarketingFooterVariant
+  layout: 'row' | 'stack'
+  style?: StyleProp<ViewStyle>
   onLinkPress?: (label: string) => void
 }
 
 interface FooterNewsletterProps {
   title: string
-  note: string
+  description: string
   placeholder: string
   actionLabel: string
-  tone: MarketingFooterTone
+  variant: MarketingFooterVariant
+  style?: StyleProp<ViewStyle>
   onSubscribePress?: () => void
 }
 
 interface FooterFeatureProps {
   feature: MarketingFooterFeature
   copy: MarketingFooterCopy
-  tone: MarketingFooterTone
+  variant: MarketingFooterVariant
+  style?: StyleProp<ViewStyle>
   onLinkPress?: (label: string) => void
   onSubscribePress?: () => void
 }
@@ -141,8 +145,9 @@ interface FooterFeatureProps {
 interface FooterMetaProps {
   legalLinks: readonly string[]
   backToTopLabel: string
-  tone: MarketingFooterTone
-  flow: 'row' | 'stack'
+  variant: MarketingFooterVariant
+  layout: 'row' | 'stack'
+  style?: StyleProp<ViewStyle>
   onLinkPress?: (label: string) => void
 }
 
@@ -183,15 +188,16 @@ interface LabelLineProps {
 export function MarketingFooterBrand({
   brandName,
   caption,
-  tone,
-  isCentered,
+  variant,
+  centered: isCentered,
+  style,
 }: FooterBrandProps) {
   const looks = useLooks(describeLooks)
   const theme = useTheme()
-  const ink = pickToneInk(tone, theme)
+  const ink = pickToneInk(variant, theme)
 
   return (
-    <View style={isCentered ? looks.brandCenter : looks.brandBlock}>
+    <View style={[isCentered ? looks.brandCenter : looks.brandBlock, style]}>
       <View style={looks.brandLine}>
         <View style={[looks.mark, { backgroundColor: ink.accent }]} />
         <Text style={[looks.brandName, { color: ink.foreground }]}>
@@ -209,13 +215,14 @@ export function MarketingFooterBrand({
 export function MarketingFooterLinks({
   groups,
   count,
-  tone,
-  flow,
+  variant,
+  layout,
+  style,
   onLinkPress,
 }: FooterLinksProps) {
   const looks = useLooks(describeLooks)
   const theme = useTheme()
-  const ink = pickToneInk(tone, theme)
+  const ink = pickToneInk(variant, theme)
   const shownGroups = groups.slice(0, count)
 
   function handleLinkPress(label: string) {
@@ -255,7 +262,7 @@ export function MarketingFooterLinks({
   }
 
   return (
-    <View style={flow == 'stack' ? looks.linkStack : looks.columns}>
+    <View style={[layout == 'stack' ? looks.linkStack : looks.columns, style]}>
       {shownGroups.map(showGroup)}
     </View>
   )
@@ -263,27 +270,29 @@ export function MarketingFooterLinks({
 
 export function MarketingFooterNewsletter({
   title,
-  note,
+  description,
   placeholder,
   actionLabel,
-  tone,
+  variant,
+  style,
   onSubscribePress,
 }: FooterNewsletterProps) {
   const looks = useLooks(describeLooks)
   const theme = useTheme()
-  const ink = pickToneInk(tone, theme)
+  const ink = pickToneInk(variant, theme)
 
   return (
     <View
       style={[
         looks.feature,
         { backgroundColor: ink.panel, borderColor: ink.panelLine },
+        style,
       ]}
     >
       <Text style={[looks.featureTitle, { color: ink.foreground }]}>
         {title}
       </Text>
-      <Text style={[looks.caption, { color: ink.muted }]}>{note}</Text>
+      <Text style={[looks.caption, { color: ink.muted }]}>{description}</Text>
       <View style={looks.newsletterLine}>
         <View
           style={[
@@ -298,8 +307,8 @@ export function MarketingFooterNewsletter({
         <Button
           entrance="none"
           label={actionLabel}
-          size="small"
-          variant={pickSubscribeVariant(tone)}
+          size="sm"
+          variant={pickSubscribeVariant(variant)}
           {...(onSubscribePress ? { onPress: onSubscribePress } : {})}
         />
       </View>
@@ -310,13 +319,14 @@ export function MarketingFooterNewsletter({
 export function MarketingFooterFeature({
   feature,
   copy,
-  tone,
+  variant,
+  style,
   onLinkPress,
   onSubscribePress,
 }: FooterFeatureProps) {
   const looks = useLooks(describeLooks)
   const theme = useTheme()
-  const ink = pickToneInk(tone, theme)
+  const ink = pickToneInk(variant, theme)
 
   function handleLinkPress(label: string) {
     const isMissing = onLinkPress == null
@@ -333,17 +343,18 @@ export function MarketingFooterFeature({
       return (
         <MarketingFooterNewsletter
           actionLabel={copy.subscribeLabel}
-          note={copy.newsletterNote}
+          description={copy.newsletterNote}
           placeholder={copy.emailPlaceholder}
           title={copy.newsletterTitle}
-          tone={tone}
+          variant={variant}
+          style={style}
           {...(onSubscribePress ? { onSubscribePress } : {})}
         />
       )
 
     case 'social':
       return (
-        <View style={looks.pillRow}>
+        <View style={[looks.pillRow, style]}>
           {copy.socialLinks.map(function showSocial(label) {
             return (
               <Pressable
@@ -368,7 +379,7 @@ export function MarketingFooterFeature({
 
     case 'status':
       return (
-        <View style={looks.statusLine}>
+        <View style={[looks.statusLine, style]}>
           <View style={[looks.statusDot, { backgroundColor: ink.accent }]} />
           <Text style={[looks.statusText, { color: ink.foreground }]}>
             {copy.statusLabel}
@@ -381,7 +392,7 @@ export function MarketingFooterFeature({
 
     case 'language':
       return (
-        <View style={looks.pillRow}>
+        <View style={[looks.pillRow, style]}>
           <Text style={[looks.pillText, { color: ink.muted }]}>
             {copy.regionLabel}
           </Text>
@@ -408,6 +419,7 @@ export function MarketingFooterFeature({
           style={[
             looks.feature,
             { backgroundColor: ink.panel, borderColor: ink.panelLine },
+            style,
           ]}
         >
           <Text style={[looks.quote, { color: ink.foreground }]}>
@@ -425,6 +437,7 @@ export function MarketingFooterFeature({
           style={[
             looks.feature,
             { backgroundColor: ink.panel, borderColor: ink.panelLine },
+            style,
           ]}
         >
           <Text style={[looks.caption, { color: ink.muted }]}>
@@ -433,7 +446,7 @@ export function MarketingFooterFeature({
           <Button
             entrance="none"
             label={copy.contactLabel}
-            size="small"
+            size="sm"
             variant="outline"
             onPress={function pressContact() {
               handleLinkPress(copy.contactLabel)
@@ -450,13 +463,14 @@ export function MarketingFooterFeature({
 export function MarketingFooterMeta({
   legalLinks,
   backToTopLabel,
-  tone,
-  flow,
+  variant,
+  layout,
+  style,
   onLinkPress,
 }: FooterMetaProps) {
   const looks = useLooks(describeLooks)
   const theme = useTheme()
-  const ink = pickToneInk(tone, theme)
+  const ink = pickToneInk(variant, theme)
 
   function handleLinkPress(label: string) {
     const isMissing = onLinkPress == null
@@ -482,7 +496,7 @@ export function MarketingFooterMeta({
   }
 
   return (
-    <View style={flow == 'stack' ? looks.metaStack : looks.meta}>
+    <View style={[layout == 'stack' ? looks.metaStack : looks.meta, style]}>
       <View
         style={[
           looks.metaLine,
@@ -513,7 +527,7 @@ function LabelLine({ label, ink, onPress }: LabelLineProps) {
 
 export function MarketingFooter({
   copy,
-  variant,
+  layout,
   entrance = 'rise',
   style,
   onLinkPress,
@@ -521,7 +535,7 @@ export function MarketingFooter({
 }: MarketingFooterProps) {
   const looks = useLooks(describeLooks)
   const theme = useTheme()
-  const design = pickFooterDesign(variant)
+  const design = pickFooterDesign(layout)
   const ink = pickToneInk(design.tone, theme)
   const rootLook = pickRootLook(design, looks)
   const isSmall = design.size == 'small'
@@ -794,10 +808,10 @@ function describeLooks(theme: Theme) {
 type Looks = ReturnType<typeof describeLooks>
 
 export function pickToneInk(
-  tone: MarketingFooterTone,
+  tone: MarketingFooterVariant,
   theme: Theme,
 ): FooterInk {
-  const isBranded = tone == 'branded'
+  const isBranded = tone == 'brand'
 
   if (isBranded) {
     return {
@@ -828,18 +842,16 @@ export function pickToneInk(
   }
 }
 
-function pickSubscribeVariant(tone: MarketingFooterTone): ButtonVariant {
+function pickSubscribeVariant(tone: MarketingFooterVariant): ButtonVariant {
   // A primary button has the colour of the branded footer and would vanish on it.
-  if (tone == 'branded') {
+  if (tone == 'brand') {
     return 'outline'
   }
 
   return 'primary'
 }
 
-export function pickFooterDesign(
-  variant: MarketingFooterVariant,
-): FooterDesign {
+export function pickFooterDesign(variant: MarketingFooterLayout): FooterDesign {
   const found = FOOTER_DESIGNS.find(function matchesVariant(design) {
     return design.variant == variant
   })
@@ -851,11 +863,11 @@ export function pickFooterDesign(
   return found
 }
 
-function readDesignVariant(design: FooterDesign): MarketingFooterVariant {
+function readDesignVariant(design: FooterDesign): MarketingFooterLayout {
   return design.variant
 }
 
-function readVariantSize(variant: MarketingFooterVariant): MarketingFooterSize {
+function readVariantSize(variant: MarketingFooterLayout): MarketingFooterSize {
   const isSmall = variant.startsWith('small')
 
   if (isSmall) {
@@ -865,18 +877,20 @@ function readVariantSize(variant: MarketingFooterVariant): MarketingFooterSize {
   return 'large'
 }
 
-function readVariantTone(variant: MarketingFooterVariant): MarketingFooterTone {
+function readVariantTone(
+  variant: MarketingFooterLayout,
+): MarketingFooterVariant {
   const isBranded = variant.includes('Branded')
 
   if (isBranded) {
-    return 'branded'
+    return 'brand'
   }
 
-  return 'plain'
+  return 'default'
 }
 
 function makeDesign(
-  variant: MarketingFooterVariant,
+  variant: MarketingFooterLayout,
   shape: MarketingFooterShape,
   groupCount: number,
   feature: MarketingFooterFeature,
@@ -960,17 +974,17 @@ function renderLargeBody(
         <MarketingFooterBrand
           brandName={copy.brandName}
           caption={design.showCaption ? copy.brandCaption : null}
-          isCentered={isCentered}
-          tone={design.tone}
+          centered={isCentered}
+          variant={design.tone}
         />
 
         {isSideNewsletter ? (
           <MarketingFooterNewsletter
             actionLabel={copy.subscribeLabel}
-            note={copy.newsletterNote}
+            description={copy.newsletterNote}
             placeholder={copy.emailPlaceholder}
             title={copy.newsletterTitle}
-            tone={design.tone}
+            variant={design.tone}
             {...(onSubscribePress ? { onSubscribePress } : {})}
           />
         ) : null}
@@ -984,7 +998,7 @@ function renderLargeBody(
         <MarketingFooterFeature
           copy={copy}
           feature={design.feature}
-          tone={design.tone}
+          variant={design.tone}
           {...(onLinkPress ? { onLinkPress } : {})}
           {...(onSubscribePress ? { onSubscribePress } : {})}
         />
@@ -992,18 +1006,18 @@ function renderLargeBody(
 
       <MarketingFooterLinks
         count={design.groupCount}
-        flow={design.shape == 'stacked' ? 'stack' : 'row'}
+        layout={design.shape == 'stacked' ? 'stack' : 'row'}
         groups={copy.groups}
-        tone={design.tone}
+        variant={design.tone}
         {...(onLinkPress ? { onLinkPress } : {})}
       />
 
       {design.showLegal ? (
         <MarketingFooterMeta
           backToTopLabel={copy.backToTopLabel}
-          flow={design.shape == 'stacked' ? 'stack' : 'row'}
+          layout={design.shape == 'stacked' ? 'stack' : 'row'}
           legalLinks={copy.legalLinks}
-          tone={design.tone}
+          variant={design.tone}
           {...(onLinkPress ? { onLinkPress } : {})}
         />
       ) : null}
@@ -1053,8 +1067,8 @@ function renderSmallBody(
         <MarketingFooterBrand
           brandName={copy.brandName}
           caption={design.showCaption ? copy.brandCaption : null}
-          isCentered={isCentered}
-          tone={design.tone}
+          centered={isCentered}
+          variant={design.tone}
         />
 
         {isSplit ? showSmallLinks() : null}
@@ -1064,7 +1078,7 @@ function renderSmallBody(
         <MarketingFooterFeature
           copy={copy}
           feature={design.feature}
-          tone={design.tone}
+          variant={design.tone}
           {...(onLinkPress ? { onLinkPress } : {})}
         />
       )}
@@ -1074,9 +1088,9 @@ function renderSmallBody(
       {design.showLegal ? (
         <MarketingFooterMeta
           backToTopLabel={copy.backToTopLabel}
-          flow={isStacked ? 'stack' : 'row'}
+          layout={isStacked ? 'stack' : 'row'}
           legalLinks={copy.legalLinks}
-          tone={design.tone}
+          variant={design.tone}
           {...(onLinkPress ? { onLinkPress } : {})}
         />
       ) : null}
@@ -1175,7 +1189,7 @@ const FOOTER_DESIGNS: readonly FooterDesign[] = [
   ),
 ]
 
-export const MARKETING_FOOTER_VARIANTS: readonly MarketingFooterVariant[] =
+export const MARKETING_FOOTER_VARIANTS: readonly MarketingFooterLayout[] =
   FOOTER_DESIGNS.map(readDesignVariant)
 
 prepareLooks(describeLooks)

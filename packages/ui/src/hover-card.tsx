@@ -285,7 +285,7 @@ export function HoverCard({
             collapsable={false}
             onLayout={handleRootLayoutEvent}
             ref={rootRef}
-            style={rootStyle}
+            style={looks.root}
           >
             {children}
           </View>

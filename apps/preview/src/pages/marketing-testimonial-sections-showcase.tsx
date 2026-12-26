@@ -10,7 +10,7 @@ export function MarketingTestimonialSectionsShowcase() {
         copy={copy.showcase.section}
         entrance="none"
         entries={copy.showcase.entries}
-        variant="centered01"
+        layout="centered01"
       />
     </MarketingSheet>
   )

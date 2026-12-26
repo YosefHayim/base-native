@@ -157,8 +157,8 @@ function ThemeSwitcher() {
   return (
     <ThemeToggle
       label={labels[themeMode]}
-      themeMode={themeMode}
-      onThemeModeChange={storeThemeMode}
+      colorMode={themeMode}
+      onColorModeChange={storeThemeMode}
     />
   )
 }

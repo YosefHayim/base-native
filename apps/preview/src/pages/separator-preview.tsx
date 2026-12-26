@@ -132,7 +132,9 @@ function showDividerCase(dividerCase: DividerCase) {
       span={HALF_SPAN}
     >
       <View style={looks.band}>
-        <ContentDivider kind={dividerCase.kind}>{dividerChild}</ContentDivider>
+        <ContentDivider variant={dividerCase.kind}>
+          {dividerChild}
+        </ContentDivider>
       </View>
     </SampleCase>
   )

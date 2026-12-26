@@ -7,7 +7,7 @@ import { prepareLooks, useLooks } from './theme-provider'
 
 interface SectionFooterRootProps {
   children: ReactNode
-  isCard?: boolean
+  card?: boolean
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
@@ -19,12 +19,12 @@ interface SectionFooterActionsProps {
 
 function SectionFooterRoot({
   children,
-  isCard = false,
+  card = false,
   style,
   entrance = 'rise',
 }: SectionFooterRootProps) {
   const looks = useLooks(describeLooks)
-  const rootLook = pickRootLook(isCard, style, looks)
+  const rootLook = pickRootLook(card, style, looks)
 
   return (
     <Entrance preset={entrance} style={looks.fill}>

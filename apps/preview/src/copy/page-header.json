@@ -27,7 +27,7 @@
   "bannerAvatarCenteredApi": "layout=\"bannerAvatarCentered\"",
   "installCommand": "npx base-native add page-header",
   "manualImport": "import { PageHeader } from 'base-native/page-header'",
-  "codeSample": "import { PageHeader } from 'base-native/page-header'\n\nexport function PageHeaderSample() {\n  return (\n    <PageHeader\n      crumbs={[{ id: \"Label\", label: \"Name\" }]}\n      layout=\"simple\"\n      picture={{\n        fallbackLetters: \"Label\",\n        imageAddress: \"Label\",\n        imageLabel: \"Label\"\n      }}\n      primaryLabel=\"Label\"\n      secondaryLabel=\"Label\"\n      supporting=\"Label\"\n      title=\"Title\"\n    />\n  )\n}",
+  "codeSample": "import { PageHeader } from 'base-native/page-header'\n\nexport function PageHeaderSample() {\n  return (\n    <PageHeader\n      crumbs={[{ id: \"Label\", label: \"Name\" }]}\n      layout=\"simple\"\n      picture={{\n        fallbackLetters: \"Label\",\n        imageAddress: \"Label\",\n        imageLabel: \"Label\"\n      }}\n      primaryLabel=\"Label\"\n      secondaryLabel=\"Label\"\n      description=\"Label\"\n      title=\"Title\"\n    />\n  )\n}",
   "api": [
     {
       "name": "crumbs",
@@ -60,7 +60,7 @@
       "notes": "Extra layout on the root."
     },
     {
-      "name": "supporting",
+      "name": "description",
       "kind": "string",
       "notes": "Smaller line of text under the title. Required."
     },
@@ -70,12 +70,12 @@
       "notes": "Main heading text. Required."
     },
     {
-      "name": "onPressPrimary",
+      "name": "onPrimaryPress",
       "kind": "() => void",
       "notes": "Called when the primary button is pressed."
     },
     {
-      "name": "onPressSecondary",
+      "name": "onSecondaryPress",
       "kind": "() => void",
       "notes": "Called when the secondary button is pressed."
     },

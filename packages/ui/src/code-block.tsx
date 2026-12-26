@@ -24,7 +24,7 @@ import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 
 type CodeBlockVariant = 'default' | 'destructive'
-type CodeBlockSize = 'default' | 'sm'
+type CodeBlockSize = 'md' | 'sm'
 type CodeBlockLineVariant = 'default' | 'added' | 'removed' | 'highlighted'
 
 interface CodeBlockReading {
@@ -289,14 +289,14 @@ function CopyFace({ label, isCopied }: CopyFaceProps) {
 export function CodeBlock({
   children,
   variant = 'default',
-  size = 'default',
+  size = 'md',
   style,
   entrance = 'rise',
 }: CodeBlockProps) {
   const looks = useLooks(describeLooks)
   const reading = useContext(sharedCodeBlockReading)
   const borderLook = pickCodeBlockBorder(variant, looks)
-  const blockLook = [looks.block, borderLook, style]
+  const blockLook = [looks.block, borderLook]
   const nextReading = { size, wrap: reading.wrap }
 
   return (
@@ -684,7 +684,7 @@ function pickCodeMetrics(size: CodeBlockSize, looks: Looks): CodeMetrics {
     case 'sm':
       return { sizeLook: looks.codeSizeSmall, frame: looks.lineFrameSmall }
 
-    case 'default':
+    case 'md':
       return { sizeLook: looks.codeSize, frame: looks.lineFrame }
   }
 }
@@ -868,7 +868,7 @@ function pickShownCopyLabel(
 }
 
 const sharedCodeBlockReading = createContext<CodeBlockReading>({
-  size: 'default',
+  size: 'md',
   wrap: false,
 })
 

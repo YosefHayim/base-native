@@ -1,31 +1,34 @@
+import type { StyleProp, ViewStyle } from 'react-native'
 import { SvgXml } from 'react-native-svg'
 
 import { Entrance, type EntrancePreset } from './entrance'
 import { type FileIconTones, readFileArtwork } from './file-icon-registry'
 
-export type FileIconTone = keyof FileIconTones
-export type FileIconSize = 's' | 'm' | 'l' | 'xl'
+export type FileIconVariant = keyof FileIconTones
+export type FileIconSize = 'sm' | 'md' | 'lg' | 'xl'
 
 export { listFileIconKinds, readFileArtwork } from './file-icon-registry'
 
 interface FileIconProps {
   kind: string
-  tone?: FileIconTone
+  variant?: FileIconVariant
   size?: FileIconSize
   width?: number
   height?: number
+  style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
 
 export function FileIcon({
   kind,
-  tone = 'default',
-  size = 'm',
+  variant = 'default',
+  size = 'md',
   width,
   height,
+  style,
   entrance = 'rise',
 }: FileIconProps) {
-  const artwork = readFileArtwork(kind, tone)
+  const artwork = readFileArtwork(kind, variant)
   const isMissing = artwork == null
 
   if (isMissing) {
@@ -39,7 +42,7 @@ export function FileIcon({
   const drawnArtwork = artwork.replaceAll(' aria-hidden="true"', '')
 
   return (
-    <Entrance preset={entrance}>
+    <Entrance preset={entrance} style={style}>
       <SvgXml height={drawnHeight} width={drawnWidth} xml={drawnArtwork} />
     </Entrance>
   )
@@ -47,13 +50,13 @@ export function FileIcon({
 
 export function readFileIconSide(size: FileIconSize): number {
   switch (size) {
-    case 's':
+    case 'sm':
       return 24
 
-    case 'm':
+    case 'md':
       return 40
 
-    case 'l':
+    case 'lg':
       return 48
 
     case 'xl':

@@ -1,5 +1,11 @@
 import type { ReactNode } from 'react'
-import { StyleSheet, Text, View } from 'react-native'
+import {
+  type StyleProp,
+  StyleSheet,
+  Text,
+  View,
+  type ViewStyle,
+} from 'react-native'
 import { Circle, Path, Rect, Svg } from 'react-native-svg'
 
 import { Entrance, type EntrancePreset } from './entrance'
@@ -13,7 +19,7 @@ import {
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
-export type MobileAppStoreVariant = 'filled' | 'outlined'
+export type MobileAppStoreVariant = 'default' | 'outline'
 
 export {
   type MobileAppStore,
@@ -37,6 +43,7 @@ interface MobileAppStoreButtonProps {
   eyebrow: string
   store: MobileAppStore
   storeName: string
+  style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
   size?: MobileAppStoreSize
   variant?: MobileAppStoreVariant
@@ -57,10 +64,11 @@ function StoreGlyph({ color, side, store }: StoreGlyphProps): ReactNode {
 export function MobileAppStoreButton({
   entrance = 'rise',
   eyebrow,
-  size = 'm',
+  size = 'md',
   store,
   storeName,
-  variant = 'filled',
+  style,
+  variant = 'default',
 }: MobileAppStoreButtonProps) {
   const looks = useLooks(describeLooks)
   const theme = useTheme()
@@ -76,7 +84,7 @@ export function MobileAppStoreButton({
   const entranceLook = { height: metrics.height }
 
   return (
-    <Entrance preset={entrance} style={entranceLook}>
+    <Entrance preset={entrance} style={[entranceLook, style]}>
       <View
         accessible
         accessibilityLabel={`${eyebrow} ${storeName}`}
@@ -194,14 +202,14 @@ export function readStoreButtonPalette(
   theme: Theme,
 ): StorePalette {
   switch (variant) {
-    case 'filled':
+    case 'default':
       return {
         border: theme.foreground,
         ink: theme.background,
         plate: theme.foreground,
       }
 
-    case 'outlined':
+    case 'outline':
       return {
         border: theme.foreground,
         ink: theme.foreground,

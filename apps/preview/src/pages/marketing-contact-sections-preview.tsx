@@ -5,7 +5,7 @@ import {
   type MarketingContactLayout,
   type MarketingContactMap,
   MarketingContactSection,
-  type MarketingContactTone,
+  type MarketingContactVariant,
 } from 'base-native/marketing-contact-sections'
 import type { FieldKind } from 'base-native/text-field'
 
@@ -57,7 +57,7 @@ interface RawCopy {
   officeTitle: string
   items: readonly RawItem[]
   submitLabel: string
-  supporting: string
+  description: string
   tabs: readonly RawTab[]
   title: string
 }
@@ -86,7 +86,7 @@ interface ContactSample {
   layout: MarketingContactLayout
   map: MarketingContactMap
   name: string
-  tone: MarketingContactTone
+  tone: MarketingContactVariant
 }
 
 function readFieldKind(value: string): FieldKind {
@@ -211,13 +211,13 @@ function readMap(value: string): MarketingContactMap {
   }
 }
 
-function readTone(value: string): MarketingContactTone {
+function readTone(value: string): MarketingContactVariant {
   switch (value) {
     case 'brand':
       return 'brand'
 
     case 'plain':
-      return 'plain'
+      return 'default'
 
     case 'soft':
       return 'soft'
@@ -310,7 +310,7 @@ function showSample(sample: ContactSample) {
         entrance="none"
         layout={sample.layout}
         map={sample.map}
-        tone={sample.tone}
+        variant={sample.tone}
       />
     </SampleCase>
   )

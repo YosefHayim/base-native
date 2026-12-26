@@ -76,7 +76,7 @@ function DialSample({ startsOpen }: DialSampleProps) {
         onOpenChange={handleOpenChange}
         open={isOpen}
         openLabel={copy.openLabel}
-        shutLabel={copy.shutLabel}
+        closeLabel={copy.shutLabel}
       />
 
       <DialNote note={ranNote} />

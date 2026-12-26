@@ -5,16 +5,16 @@
   "dots": "Dots",
   "circles": "Circles",
   "patternsTitle": "Patterns",
-  "patternsNote": "kind is a grid, a row of dots, or a set of rings.",
-  "gridApi": "kind=\"grid\"",
-  "dotsApi": "kind=\"dots\"",
-  "circlesApi": "kind=\"circles\"",
+  "patternsNote": "variant is a grid, a row of dots, or a set of rings.",
+  "gridApi": "variant=\"grid\"",
+  "dotsApi": "variant=\"dots\"",
+  "circlesApi": "variant=\"circles\"",
   "installCommand": "npx base-native add background-pattern",
   "manualImport": "import { BackgroundPattern } from 'base-native/background-pattern'",
   "codeSample": "import { BackgroundPattern } from 'base-native/background-pattern'\n\nexport function BackgroundPatternSample() {\n  return <BackgroundPattern />\n}",
   "api": [
     {
-      "name": "kind",
+      "name": "variant",
       "kind": "grid | dots | circles",
       "notes": "Default grid."
     },
@@ -27,6 +27,11 @@
       "name": "height",
       "kind": "number",
       "notes": "How tall the pattern is. Default 120."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout around the pattern."
     },
     {
       "name": "entrance",

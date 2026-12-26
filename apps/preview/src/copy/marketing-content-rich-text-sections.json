@@ -38,10 +38,10 @@
   "description": "Twenty-two article layouts for announcements, help screens, documentation and long-form reading. Large images, split images, compact entries and guided documents share one typed control.",
   "installCommand": "npx base-native add marketing-content-rich-text-sections",
   "manualImport": "import { MarketingContentSection } from 'base-native/marketing-content-rich-text-sections'",
-  "codeSample": "import {\n  type MarketingContentCopy,\n  MarketingContentSection,\n} from 'base-native/marketing-content-rich-text-sections'\n\nexport function ArticleSample({ content }: { content: MarketingContentCopy }) {\n  return (\n    <MarketingContentSection\n      content={content}\n      variant=\"richText01\"\n    />\n  )\n}",
+  "codeSample": "import {\n  type MarketingContentCopy,\n  MarketingContentSection,\n} from 'base-native/marketing-content-rich-text-sections'\n\nexport function ArticleSample({ content }: { content: MarketingContentCopy }) {\n  return (\n    <MarketingContentSection\n      content={content}\n      layout=\"richText01\"\n    />\n  )\n}",
   "api": [
     {
-      "name": "MarketingContentSection variant",
+      "name": "MarketingContentSection layout",
       "kind": "largeImage01 | largeImage02 | largeImage03 | largeImage04 | splitImage01 | splitImage02 | splitImage03 | splitImage04 | alternative01 | alternative02 | alternative03 | simple | additionalSplitImage01 | additionalSplitImage02 | additionalSplitImage03 | simple01 | simple02 | simple03 | simple04 | simple05 | richText01 | richText02",
       "notes": "Required. Picks the composition and which supporting blocks appear."
     },
@@ -82,8 +82,8 @@
     },
     {
       "name": "readContentLayout",
-      "kind": "(variant: MarketingContentVariant) => MarketingContentLayout",
-      "notes": "Returns the arrangement, image placement and visible blocks for a design."
+      "kind": "(layout: MarketingContentLayout) => MarketingContentPlan",
+      "notes": "Returns the arrangement, image placement and visible blocks for a layout."
     },
     {
       "name": "MarketingContentSection onPrimaryPress",
@@ -125,7 +125,7 @@
   "samples": {
     "largeImage01": {
       "name": "Large image 01",
-      "api": "MarketingContentSection\nvariant=\"largeImage01\"",
+      "api": "MarketingContentSection\nlayout=\"largeImage01\"",
       "content": {
         "eyebrow": "Field notes",
         "title": "A field guide to patient design",
@@ -151,9 +151,18 @@
         "contentsTitle": "On this page",
         "relatedTitle": "Keep reading",
         "links": [
-          { "id": "intro", "label": "Getting started" },
-          { "id": "setup", "label": "Set up a workspace" },
-          { "id": "review", "label": "Review your draft" }
+          {
+            "id": "intro",
+            "label": "Getting started"
+          },
+          {
+            "id": "setup",
+            "label": "Set up a workspace"
+          },
+          {
+            "id": "review",
+            "label": "Review your draft"
+          }
         ],
         "blocks": [
           {
@@ -166,7 +175,7 @@
     },
     "largeImage02": {
       "name": "Large image 02",
-      "api": "MarketingContentSection\nvariant=\"largeImage02\"",
+      "api": "MarketingContentSection\nlayout=\"largeImage02\"",
       "content": {
         "eyebrow": "Product story",
         "title": "Building a quieter dashboard",
@@ -192,9 +201,18 @@
         "contentsTitle": "On this page",
         "relatedTitle": "Keep reading",
         "links": [
-          { "id": "intro", "label": "Getting started" },
-          { "id": "setup", "label": "Set up a workspace" },
-          { "id": "review", "label": "Review your draft" }
+          {
+            "id": "intro",
+            "label": "Getting started"
+          },
+          {
+            "id": "setup",
+            "label": "Set up a workspace"
+          },
+          {
+            "id": "review",
+            "label": "Review your draft"
+          }
         ],
         "blocks": [
           {
@@ -209,7 +227,7 @@
     },
     "largeImage03": {
       "name": "Large image 03",
-      "api": "MarketingContentSection\nvariant=\"largeImage03\"",
+      "api": "MarketingContentSection\nlayout=\"largeImage03\"",
       "content": {
         "eyebrow": "Help center",
         "title": "Make your first shared space",
@@ -235,9 +253,18 @@
         "contentsTitle": "On this page",
         "relatedTitle": "Keep reading",
         "links": [
-          { "id": "intro", "label": "Getting started" },
-          { "id": "setup", "label": "Set up a workspace" },
-          { "id": "review", "label": "Review your draft" }
+          {
+            "id": "intro",
+            "label": "Getting started"
+          },
+          {
+            "id": "setup",
+            "label": "Set up a workspace"
+          },
+          {
+            "id": "review",
+            "label": "Review your draft"
+          }
         ],
         "blocks": [
           {
@@ -252,7 +279,7 @@
     },
     "largeImage04": {
       "name": "Large image 04",
-      "api": "MarketingContentSection\nvariant=\"largeImage04\"",
+      "api": "MarketingContentSection\nlayout=\"largeImage04\"",
       "content": {
         "eyebrow": "Release notes",
         "title": "What changed in the summer release",
@@ -278,9 +305,18 @@
         "contentsTitle": "On this page",
         "relatedTitle": "Keep reading",
         "links": [
-          { "id": "intro", "label": "Getting started" },
-          { "id": "setup", "label": "Set up a workspace" },
-          { "id": "review", "label": "Review your draft" }
+          {
+            "id": "intro",
+            "label": "Getting started"
+          },
+          {
+            "id": "setup",
+            "label": "Set up a workspace"
+          },
+          {
+            "id": "review",
+            "label": "Review your draft"
+          }
         ],
         "blocks": [
           {
@@ -295,7 +331,7 @@
     },
     "splitImage01": {
       "name": "Split image 01",
-      "api": "MarketingContentSection\nvariant=\"splitImage01\"",
+      "api": "MarketingContentSection\nlayout=\"splitImage01\"",
       "content": {
         "eyebrow": "Guide",
         "title": "Write documentation people finish",
@@ -321,9 +357,18 @@
         "contentsTitle": "On this page",
         "relatedTitle": "Keep reading",
         "links": [
-          { "id": "intro", "label": "Getting started" },
-          { "id": "setup", "label": "Set up a workspace" },
-          { "id": "review", "label": "Review your draft" }
+          {
+            "id": "intro",
+            "label": "Getting started"
+          },
+          {
+            "id": "setup",
+            "label": "Set up a workspace"
+          },
+          {
+            "id": "review",
+            "label": "Review your draft"
+          }
         ],
         "blocks": [
           {
@@ -336,7 +381,7 @@
     },
     "splitImage02": {
       "name": "Split image 02",
-      "api": "MarketingContentSection\nvariant=\"splitImage02\"",
+      "api": "MarketingContentSection\nlayout=\"splitImage02\"",
       "content": {
         "eyebrow": "Handbook",
         "title": "How we run a design review",
@@ -362,9 +407,18 @@
         "contentsTitle": "On this page",
         "relatedTitle": "Keep reading",
         "links": [
-          { "id": "intro", "label": "Getting started" },
-          { "id": "setup", "label": "Set up a workspace" },
-          { "id": "review", "label": "Review your draft" }
+          {
+            "id": "intro",
+            "label": "Getting started"
+          },
+          {
+            "id": "setup",
+            "label": "Set up a workspace"
+          },
+          {
+            "id": "review",
+            "label": "Review your draft"
+          }
         ],
         "blocks": [
           {
@@ -379,7 +433,7 @@
     },
     "splitImage03": {
       "name": "Split image 03",
-      "api": "MarketingContentSection\nvariant=\"splitImage03\"",
+      "api": "MarketingContentSection\nlayout=\"splitImage03\"",
       "content": {
         "eyebrow": "Case study",
         "title": "A smaller onboarding, a clearer start",
@@ -402,9 +456,18 @@
         "contentsTitle": "On this page",
         "relatedTitle": "Keep reading",
         "links": [
-          { "id": "intro", "label": "Getting started" },
-          { "id": "setup", "label": "Set up a workspace" },
-          { "id": "review", "label": "Review your draft" }
+          {
+            "id": "intro",
+            "label": "Getting started"
+          },
+          {
+            "id": "setup",
+            "label": "Set up a workspace"
+          },
+          {
+            "id": "review",
+            "label": "Review your draft"
+          }
         ],
         "blocks": [
           {
@@ -419,7 +482,7 @@
     },
     "splitImage04": {
       "name": "Split image 04",
-      "api": "MarketingContentSection\nvariant=\"splitImage04\"",
+      "api": "MarketingContentSection\nlayout=\"splitImage04\"",
       "content": {
         "eyebrow": "Tutorial",
         "title": "Build a reading list that lasts",
@@ -445,9 +508,18 @@
         "contentsTitle": "On this page",
         "relatedTitle": "Keep reading",
         "links": [
-          { "id": "intro", "label": "Getting started" },
-          { "id": "setup", "label": "Set up a workspace" },
-          { "id": "review", "label": "Review your draft" }
+          {
+            "id": "intro",
+            "label": "Getting started"
+          },
+          {
+            "id": "setup",
+            "label": "Set up a workspace"
+          },
+          {
+            "id": "review",
+            "label": "Review your draft"
+          }
         ],
         "blocks": [
           {
@@ -462,7 +534,7 @@
     },
     "alternative01": {
       "name": "Alternative 01",
-      "api": "MarketingContentSection\nvariant=\"alternative01\"",
+      "api": "MarketingContentSection\nlayout=\"alternative01\"",
       "content": {
         "eyebrow": "Field notes",
         "title": "Notes from a quiet launch",
@@ -488,9 +560,18 @@
         "contentsTitle": "On this page",
         "relatedTitle": "Keep reading",
         "links": [
-          { "id": "intro", "label": "Getting started" },
-          { "id": "setup", "label": "Set up a workspace" },
-          { "id": "review", "label": "Review your draft" }
+          {
+            "id": "intro",
+            "label": "Getting started"
+          },
+          {
+            "id": "setup",
+            "label": "Set up a workspace"
+          },
+          {
+            "id": "review",
+            "label": "Review your draft"
+          }
         ],
         "blocks": [
           {
@@ -503,7 +584,7 @@
     },
     "alternative02": {
       "name": "Alternative 02",
-      "api": "MarketingContentSection\nvariant=\"alternative02\"",
+      "api": "MarketingContentSection\nlayout=\"alternative02\"",
       "content": {
         "eyebrow": "Product story",
         "title": "The editor that learned to step aside",
@@ -529,9 +610,18 @@
         "contentsTitle": "On this page",
         "relatedTitle": "Keep reading",
         "links": [
-          { "id": "intro", "label": "Getting started" },
-          { "id": "setup", "label": "Set up a workspace" },
-          { "id": "review", "label": "Review your draft" }
+          {
+            "id": "intro",
+            "label": "Getting started"
+          },
+          {
+            "id": "setup",
+            "label": "Set up a workspace"
+          },
+          {
+            "id": "review",
+            "label": "Review your draft"
+          }
         ],
         "blocks": [
           {
@@ -546,7 +636,7 @@
     },
     "alternative03": {
       "name": "Alternative 03",
-      "api": "MarketingContentSection\nvariant=\"alternative03\"",
+      "api": "MarketingContentSection\nlayout=\"alternative03\"",
       "content": {
         "eyebrow": "Opinion",
         "title": "Why short help pages win",
@@ -572,9 +662,18 @@
         "contentsTitle": "On this page",
         "relatedTitle": "Keep reading",
         "links": [
-          { "id": "intro", "label": "Getting started" },
-          { "id": "setup", "label": "Set up a workspace" },
-          { "id": "review", "label": "Review your draft" }
+          {
+            "id": "intro",
+            "label": "Getting started"
+          },
+          {
+            "id": "setup",
+            "label": "Set up a workspace"
+          },
+          {
+            "id": "review",
+            "label": "Review your draft"
+          }
         ],
         "blocks": [
           {
@@ -589,7 +688,7 @@
     },
     "simple": {
       "name": "Simple",
-      "api": "MarketingContentSection\nvariant=\"simple\"",
+      "api": "MarketingContentSection\nlayout=\"simple\"",
       "content": {
         "eyebrow": "Help",
         "title": "Reset your password",
@@ -615,9 +714,18 @@
         "contentsTitle": "On this page",
         "relatedTitle": "Keep reading",
         "links": [
-          { "id": "intro", "label": "Getting started" },
-          { "id": "setup", "label": "Set up a workspace" },
-          { "id": "review", "label": "Review your draft" }
+          {
+            "id": "intro",
+            "label": "Getting started"
+          },
+          {
+            "id": "setup",
+            "label": "Set up a workspace"
+          },
+          {
+            "id": "review",
+            "label": "Review your draft"
+          }
         ],
         "blocks": [
           {
@@ -632,7 +740,7 @@
     },
     "additionalSplitImage01": {
       "name": "Additional split image 01",
-      "api": "MarketingContentSection\nvariant=\"additionalSplitImage01\"",
+      "api": "MarketingContentSection\nlayout=\"additionalSplitImage01\"",
       "content": {
         "eyebrow": "Documentation",
         "title": "Connect your first data source",
@@ -658,9 +766,18 @@
         "contentsTitle": "On this page",
         "relatedTitle": "Keep reading",
         "links": [
-          { "id": "intro", "label": "Getting started" },
-          { "id": "setup", "label": "Set up a workspace" },
-          { "id": "review", "label": "Review your draft" }
+          {
+            "id": "intro",
+            "label": "Getting started"
+          },
+          {
+            "id": "setup",
+            "label": "Set up a workspace"
+          },
+          {
+            "id": "review",
+            "label": "Review your draft"
+          }
         ],
         "blocks": [
           {
@@ -675,7 +792,7 @@
     },
     "additionalSplitImage02": {
       "name": "Additional split image 02",
-      "api": "MarketingContentSection\nvariant=\"additionalSplitImage02\"",
+      "api": "MarketingContentSection\nlayout=\"additionalSplitImage02\"",
       "content": {
         "eyebrow": "Tutorial",
         "title": "Draft, review, publish",
@@ -701,9 +818,18 @@
         "contentsTitle": "On this page",
         "relatedTitle": "Keep reading",
         "links": [
-          { "id": "intro", "label": "Getting started" },
-          { "id": "setup", "label": "Set up a workspace" },
-          { "id": "review", "label": "Review your draft" }
+          {
+            "id": "intro",
+            "label": "Getting started"
+          },
+          {
+            "id": "setup",
+            "label": "Set up a workspace"
+          },
+          {
+            "id": "review",
+            "label": "Review your draft"
+          }
         ],
         "blocks": [
           {
@@ -718,7 +844,7 @@
     },
     "additionalSplitImage03": {
       "name": "Additional split image 03",
-      "api": "MarketingContentSection\nvariant=\"additionalSplitImage03\"",
+      "api": "MarketingContentSection\nlayout=\"additionalSplitImage03\"",
       "content": {
         "eyebrow": "Release notes",
         "title": "A faster path to saved views",
@@ -744,9 +870,18 @@
         "contentsTitle": "On this page",
         "relatedTitle": "Keep reading",
         "links": [
-          { "id": "intro", "label": "Getting started" },
-          { "id": "setup", "label": "Set up a workspace" },
-          { "id": "review", "label": "Review your draft" }
+          {
+            "id": "intro",
+            "label": "Getting started"
+          },
+          {
+            "id": "setup",
+            "label": "Set up a workspace"
+          },
+          {
+            "id": "review",
+            "label": "Review your draft"
+          }
         ],
         "blocks": [
           {
@@ -761,7 +896,7 @@
     },
     "simple01": {
       "name": "Simple 01",
-      "api": "MarketingContentSection\nvariant=\"simple01\"",
+      "api": "MarketingContentSection\nlayout=\"simple01\"",
       "content": {
         "eyebrow": "Getting started",
         "title": "Create your first workspace",
@@ -787,9 +922,18 @@
         "contentsTitle": "On this page",
         "relatedTitle": "Keep reading",
         "links": [
-          { "id": "intro", "label": "Getting started" },
-          { "id": "setup", "label": "Set up a workspace" },
-          { "id": "review", "label": "Review your draft" }
+          {
+            "id": "intro",
+            "label": "Getting started"
+          },
+          {
+            "id": "setup",
+            "label": "Set up a workspace"
+          },
+          {
+            "id": "review",
+            "label": "Review your draft"
+          }
         ],
         "blocks": [
           {
@@ -804,7 +948,7 @@
     },
     "simple02": {
       "name": "Simple 02",
-      "api": "MarketingContentSection\nvariant=\"simple02\"",
+      "api": "MarketingContentSection\nlayout=\"simple02\"",
       "content": {
         "eyebrow": "FAQ",
         "title": "Can I export my notes?",
@@ -830,9 +974,18 @@
         "contentsTitle": "On this page",
         "relatedTitle": "Keep reading",
         "links": [
-          { "id": "intro", "label": "Getting started" },
-          { "id": "setup", "label": "Set up a workspace" },
-          { "id": "review", "label": "Review your draft" }
+          {
+            "id": "intro",
+            "label": "Getting started"
+          },
+          {
+            "id": "setup",
+            "label": "Set up a workspace"
+          },
+          {
+            "id": "review",
+            "label": "Review your draft"
+          }
         ],
         "blocks": [
           {
@@ -847,7 +1000,7 @@
     },
     "simple03": {
       "name": "Simple 03",
-      "api": "MarketingContentSection\nvariant=\"simple03\"",
+      "api": "MarketingContentSection\nlayout=\"simple03\"",
       "content": {
         "eyebrow": "Policy",
         "title": "How long are drafts kept?",
@@ -873,9 +1026,18 @@
         "contentsTitle": "On this page",
         "relatedTitle": "Keep reading",
         "links": [
-          { "id": "intro", "label": "Getting started" },
-          { "id": "setup", "label": "Set up a workspace" },
-          { "id": "review", "label": "Review your draft" }
+          {
+            "id": "intro",
+            "label": "Getting started"
+          },
+          {
+            "id": "setup",
+            "label": "Set up a workspace"
+          },
+          {
+            "id": "review",
+            "label": "Review your draft"
+          }
         ],
         "blocks": [
           {
@@ -890,7 +1052,7 @@
     },
     "simple04": {
       "name": "Simple 04",
-      "api": "MarketingContentSection\nvariant=\"simple04\"",
+      "api": "MarketingContentSection\nlayout=\"simple04\"",
       "content": {
         "eyebrow": "Support",
         "title": "Where to find your account settings",
@@ -916,9 +1078,18 @@
         "contentsTitle": "On this page",
         "relatedTitle": "Keep reading",
         "links": [
-          { "id": "intro", "label": "Getting started" },
-          { "id": "setup", "label": "Set up a workspace" },
-          { "id": "review", "label": "Review your draft" }
+          {
+            "id": "intro",
+            "label": "Getting started"
+          },
+          {
+            "id": "setup",
+            "label": "Set up a workspace"
+          },
+          {
+            "id": "review",
+            "label": "Review your draft"
+          }
         ],
         "blocks": [
           {
@@ -933,7 +1104,7 @@
     },
     "simple05": {
       "name": "Simple 05",
-      "api": "MarketingContentSection\nvariant=\"simple05\"",
+      "api": "MarketingContentSection\nlayout=\"simple05\"",
       "content": {
         "eyebrow": "Announcement",
         "title": "Weekend maintenance window",
@@ -959,9 +1130,18 @@
         "contentsTitle": "On this page",
         "relatedTitle": "Keep reading",
         "links": [
-          { "id": "intro", "label": "Getting started" },
-          { "id": "setup", "label": "Set up a workspace" },
-          { "id": "review", "label": "Review your draft" }
+          {
+            "id": "intro",
+            "label": "Getting started"
+          },
+          {
+            "id": "setup",
+            "label": "Set up a workspace"
+          },
+          {
+            "id": "review",
+            "label": "Review your draft"
+          }
         ],
         "blocks": [
           {
@@ -976,7 +1156,7 @@
     },
     "richText01": {
       "name": "Rich text 01",
-      "api": "MarketingContentSection\nvariant=\"richText01\"",
+      "api": "MarketingContentSection\nlayout=\"richText01\"",
       "content": {
         "eyebrow": "Documentation",
         "title": "The long-form writing guide",
@@ -1002,9 +1182,18 @@
         "contentsTitle": "On this page",
         "relatedTitle": "Keep reading",
         "links": [
-          { "id": "intro", "label": "Getting started" },
-          { "id": "setup", "label": "Set up a workspace" },
-          { "id": "review", "label": "Review your draft" }
+          {
+            "id": "intro",
+            "label": "Getting started"
+          },
+          {
+            "id": "setup",
+            "label": "Set up a workspace"
+          },
+          {
+            "id": "review",
+            "label": "Review your draft"
+          }
         ],
         "blocks": [
           {
@@ -1033,7 +1222,7 @@
     },
     "richText02": {
       "name": "Rich text 02",
-      "api": "MarketingContentSection\nvariant=\"richText02\"",
+      "api": "MarketingContentSection\nlayout=\"richText02\"",
       "content": {
         "eyebrow": "Help center",
         "title": "Working with saved sections",
@@ -1059,9 +1248,18 @@
         "contentsTitle": "On this page",
         "relatedTitle": "Keep reading",
         "links": [
-          { "id": "intro", "label": "Getting started" },
-          { "id": "setup", "label": "Set up a workspace" },
-          { "id": "review", "label": "Review your draft" }
+          {
+            "id": "intro",
+            "label": "Getting started"
+          },
+          {
+            "id": "setup",
+            "label": "Set up a workspace"
+          },
+          {
+            "id": "review",
+            "label": "Review your draft"
+          }
         ],
         "blocks": [
           {

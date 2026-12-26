@@ -3,9 +3,18 @@
   "showcase": {
     "wordmark": "Northstar",
     "links": [
-      { "id": "product", "label": "Product" },
-      { "id": "pricing", "label": "Pricing" },
-      { "id": "changelog", "label": "Changelog" }
+      {
+        "id": "product",
+        "label": "Product"
+      },
+      {
+        "id": "pricing",
+        "label": "Pricing"
+      },
+      {
+        "id": "changelog",
+        "label": "Changelog"
+      }
     ],
     "email": {
       "label": "Work email",
@@ -35,15 +44,15 @@
   "alignments": {
     "center": {
       "label": "Center",
-      "api": "alignment=\"center\""
+      "api": "align=\"center\""
     },
-    "left": {
+    "start": {
       "label": "Left",
-      "api": "alignment=\"left\""
+      "api": "align=\"start\""
     },
     "spaceBetween": {
       "label": "Space between",
-      "api": "alignment=\"spaceBetween\""
+      "api": "align=\"spaceBetween\""
     }
   },
   "contents": {
@@ -76,20 +85,20 @@
   "tones": {
     "default": {
       "label": "Default",
-      "api": "tone=\"default\""
+      "api": "variant=\"default\""
     },
     "brand": {
       "label": "Brand",
-      "api": "tone=\"brand\""
+      "api": "variant=\"brand\""
     }
   },
   "installCommand": "npx base-native add marketing-header-sections",
   "manualImport": "import { MarketingHeaderSection } from 'base-native/marketing-header-sections'",
-  "codeSample": "import { MarketingHeaderSection } from 'base-native/marketing-header-sections'\n\nexport function HeaderSample() {\n  return (\n    <MarketingHeaderSection\n      alignment=\"spaceBetween\"\n      content=\"buttons\"\n      tone=\"default\"\n      wordmark=\"Northstar\"\n      links={[{ id: 'product', label: 'Product' }]}\n      actions={[{ id: 'start', label: 'Start free', isPrimary: true }]}\n    />\n  )\n}",
+  "codeSample": "import { MarketingHeaderSection } from 'base-native/marketing-header-sections'\n\nexport function HeaderSample() {\n  return (\n    <MarketingHeaderSection\n      align=\"spaceBetween\"\n      content=\"buttons\"\n      variant=\"default\"\n      wordmark=\"Northstar\"\n      links={[{ id: 'product', label: 'Product' }]}\n      actions={[{ id: 'start', label: 'Start free', primary: true }]}\n    />\n  )\n}",
   "api": [
     {
-      "name": "alignment",
-      "kind": "center | left | spaceBetween",
+      "name": "align",
+      "kind": "center | start | spaceBetween",
       "notes": "Required. Places the header group."
     },
     {
@@ -98,7 +107,7 @@
       "notes": "Required. Chooses the trailing content."
     },
     {
-      "name": "tone",
+      "name": "variant",
       "kind": "default | brand",
       "notes": "Required. Brand uses the primary surface."
     },

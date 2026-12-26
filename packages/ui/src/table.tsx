@@ -21,13 +21,13 @@ import { Entrance, type EntrancePreset } from './entrance'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 
-type TableSize = 'default' | 'small'
+type TableSize = 'md' | 'sm'
 
-type TableLook = 'plain' | 'divided' | 'striped'
+type TableVariant = 'default' | 'divided' | 'striped'
 
 interface TableShare {
   size: TableSize
-  look: TableLook
+  look: TableVariant
   isFooter?: boolean
 }
 
@@ -40,12 +40,12 @@ interface TableRowProps {
   children: ReactNode
   style?: StyleProp<ViewStyle>
   selected?: boolean
-  place?: number
-  isLast?: boolean
+  index?: number
+  last?: boolean
 }
 
 interface RowState {
-  look: TableLook
+  look: TableVariant
   isFooter: boolean
   isSelected: boolean
   place: number | undefined
@@ -68,7 +68,7 @@ interface TableProps {
   children: ReactNode
   style?: StyleProp<ViewStyle>
   size?: TableSize
-  look?: TableLook
+  variant?: TableVariant
   entrance?: EntrancePreset
 }
 
@@ -116,12 +116,12 @@ function CellLabel({ children, labelLook }: CellLabelProps) {
 export function Table({
   children,
   style,
-  size = 'default',
-  look = 'plain',
+  size = 'md',
+  variant = 'default',
   entrance = 'rise',
 }: TableProps) {
   const looks = useLooks(describeLooks)
-  const share = { look, size }
+  const share = { look: variant, size }
   const scrollLook = [looks.scroll, style]
 
   return (
@@ -130,7 +130,7 @@ export function Table({
         <ScrollView
           contentContainerStyle={looks.scrollContent}
           horizontal
-          style={scrollLook}
+          style={looks.scroll}
         >
           <View style={looks.column}>{children}</View>
         </ScrollView>
@@ -179,8 +179,8 @@ export function TableRow({
   children,
   style,
   selected = false,
-  place,
-  isLast = false,
+  index,
+  last: isLast = false,
 }: TableRowProps) {
   const looks = useLooks(describeLooks)
   const share = useContext(sharedTable)
@@ -189,7 +189,7 @@ export function TableRow({
       look: share.look,
       isFooter: share.isFooter == true,
       isSelected: selected,
-      place,
+      place: index,
       isLast,
     },
     looks,
@@ -352,20 +352,20 @@ type Looks = ReturnType<typeof describeLooks>
 
 function pickHeadLook(size: TableSize, looks: Looks): StyleProp<ViewStyle> {
   switch (size) {
-    case 'default':
+    case 'md':
       return looks.head
 
-    case 'small':
+    case 'sm':
       return looks.headSmall
   }
 }
 
 function pickCellLook(size: TableSize, looks: Looks): StyleProp<ViewStyle> {
   switch (size) {
-    case 'default':
+    case 'md':
       return looks.cell
 
-    case 'small':
+    case 'sm':
       return looks.cellSmall
   }
 }
@@ -385,12 +385,12 @@ function pickDividedChrome(
 }
 
 function pickLineChrome(
-  look: TableLook,
+  look: TableVariant,
   isLast: boolean,
   looks: Looks,
 ): StyleProp<ViewStyle> {
   switch (look) {
-    case 'plain':
+    case 'default':
       return looks.line
 
     case 'striped':
@@ -401,7 +401,7 @@ function pickLineChrome(
   }
 }
 
-function isFilledBand(look: TableLook, place: number | undefined): boolean {
+function isFilledBand(look: TableVariant, place: number | undefined): boolean {
   const isNotStriped = look != 'striped'
 
   if (isNotStriped) {
@@ -428,8 +428,8 @@ function showTableLine(placed: PlacedLine): ReactElement<TableRowProps> {
   const isLast = placed.index == placed.lastIndex
 
   return cloneElement(placed.child, {
-    isLast,
-    place: placed.index,
+    last: isLast,
+    index: placed.index,
   })
 }
 
@@ -464,8 +464,8 @@ function readLinedChildren(children: ReactNode): ReactNode {
   return Children.map(children, showChild)
 }
 
-function readBodyChildren(children: ReactNode, look: TableLook): ReactNode {
-  const isPlain = look == 'plain'
+function readBodyChildren(children: ReactNode, look: TableVariant): ReactNode {
+  const isPlain = look == 'default'
 
   if (isPlain) {
     return children
@@ -475,8 +475,8 @@ function readBodyChildren(children: ReactNode, look: TableLook): ReactNode {
 }
 
 const plainTable: TableShare = {
-  size: 'default',
-  look: 'plain',
+  size: 'md',
+  look: 'default',
 }
 
 const sharedTable = createContext<TableShare>(plainTable)

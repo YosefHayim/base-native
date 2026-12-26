@@ -20,13 +20,13 @@ export function DialogSample() {
           <Button
             entrance="none"
             label={copy.cancel}
-            size="small"
+            size="sm"
             variant="outline"
           />
           <Button
             entrance="none"
             label={copy.save}
-            size="small"
+            size="sm"
             variant="primary"
           />
         </View>

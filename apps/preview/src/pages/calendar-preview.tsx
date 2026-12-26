@@ -21,8 +21,8 @@ function SingleCalendar() {
   return (
     <Calendar
       entrance="none"
-      onSelect={handleDaySelect}
-      selected={selectedDay}
+      onValueChange={handleDaySelect}
+      value={selectedDay}
     />
   )
 }
@@ -41,8 +41,8 @@ function RangeCalendar() {
     <Calendar
       entrance="none"
       mode="range"
-      onSelect={handleSpanSelect}
-      selected={selectedSpan}
+      onValueChange={handleSpanSelect}
+      value={selectedSpan}
     />
   )
 }

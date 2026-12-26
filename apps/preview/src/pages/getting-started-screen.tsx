@@ -62,7 +62,7 @@ export function GettingStartedScreen() {
         <Button
           entrance="none"
           label={copy.browse}
-          size="large"
+          size="lg"
           onPress={handleBrowse}
         />
       </View>

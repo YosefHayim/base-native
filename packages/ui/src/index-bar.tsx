@@ -32,9 +32,9 @@ export interface IndexBarGroup {
 
 interface IndexBarProps {
   groups: readonly IndexBarGroup[]
-  markedLetter?: string
-  defaultMarkedLetter?: string
-  onMarkLetter?: (letter: string) => void
+  value?: string
+  defaultValue?: string
+  onValueChange?: (letter: string) => void
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
@@ -74,9 +74,9 @@ const LIST_SHIFT_MILLISECONDS = 160
 
 export function IndexBar({
   groups,
-  markedLetter,
-  defaultMarkedLetter,
-  onMarkLetter,
+  value,
+  defaultValue,
+  onValueChange,
   style,
   entrance = 'rise',
 }: IndexBarProps) {
@@ -86,10 +86,10 @@ export function IndexBar({
   const seenLetter = useRef<string | null>(null)
 
   function createHeldLetter(): string | null {
-    const hasDefault = defaultMarkedLetter != null
+    const hasDefault = defaultValue != null
 
     if (hasDefault) {
-      return defaultMarkedLetter
+      return defaultValue
     }
 
     return readFirstLetter(groups)
@@ -158,26 +158,26 @@ export function IndexBar({
     )
   }, [])
   const letters = readGroupLetters(groups)
-  const shownLetter = readShownLetter(markedLetter, heldLetter, groups)
+  const shownLetter = readShownLetter(value, heldLetter, groups)
   const orderedGroups = readOrderedGroups(groups, shownLetter)
 
   const markLetter = useCallback(
     function markLetter(letter: string) {
-      const isUncontrolled = markedLetter == null
+      const isUncontrolled = value == null
 
       if (isUncontrolled) {
         setHeldLetter(letter)
       }
 
-      const isMissingListener = onMarkLetter == null
+      const isMissingListener = onValueChange == null
 
       if (isMissingListener) {
         return
       }
 
-      onMarkLetter(letter)
+      onValueChange(letter)
     },
-    [markedLetter, onMarkLetter],
+    [value, onValueChange],
   )
 
   useLayoutEffect(

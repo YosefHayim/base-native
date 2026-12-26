@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'vitest'
 import type {
   HeroHeaderFamily,
-  MarketingHeroHeaderVariant,
+  MarketingHeroHeaderLayout,
 } from './marketing-hero-headers'
 import {
   canSubmitHeroEmail,
@@ -22,7 +22,7 @@ const EXPECTED_FAMILY_COUNTS: Readonly<Record<HeroHeaderFamily, number>> = {
 }
 
 function countInFamily(family: HeroHeaderFamily): number {
-  function belongsToFamily(variant: MarketingHeroHeaderVariant) {
+  function belongsToFamily(variant: MarketingHeroHeaderLayout) {
     const spec = readHeroHeaderSpec(variant)
 
     return spec.family == family
@@ -33,15 +33,15 @@ function countInFamily(family: HeroHeaderFamily): number {
   return matches.length
 }
 
-function readSide(variant: MarketingHeroHeaderVariant): string {
+function readSide(variant: MarketingHeroHeaderLayout): string {
   return readHeroHeaderSpec(variant).side
 }
 
-function readCardCount(variant: MarketingHeroHeaderVariant): number {
+function readCardCount(variant: MarketingHeroHeaderLayout): number {
   return readHeroHeaderSpec(variant).cardCount
 }
 
-function compositionKey(variant: MarketingHeroHeaderVariant): string {
+function compositionKey(variant: MarketingHeroHeaderLayout): string {
   return JSON.stringify(readHeroHeaderSpec(variant))
 }
 
@@ -78,7 +78,7 @@ function alternatesTheSplitImageSides() {
 }
 
 function keepsElevenCardMockupDesigns() {
-  function belongsToCardMockup(variant: MarketingHeroHeaderVariant) {
+  function belongsToCardMockup(variant: MarketingHeroHeaderLayout) {
     const spec = readHeroHeaderSpec(variant)
 
     return spec.family == 'cardMockup'
@@ -94,7 +94,7 @@ function keepsElevenCardMockupDesigns() {
 }
 
 function omitsGeometricShapesTwo() {
-  function isGeometricShape(variant: MarketingHeroHeaderVariant) {
+  function isGeometricShape(variant: MarketingHeroHeaderLayout) {
     return variant.startsWith('geometric-shapes-')
   }
 

@@ -74,7 +74,7 @@ function SidebarLayout({ layout }: SidebarLayoutProps) {
     return (
       <SidebarProvider style={looks.frame}>
         <Sidebar
-          chosenRailName={copy.firstPage}
+          selectedRailName={copy.firstPage}
           entrance={NO_ENTRANCE}
           layout={DUAL_TIER_LAYOUT}
           railMarks={railMarks}

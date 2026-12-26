@@ -14,7 +14,7 @@
   "shapesTitle": "Shapes",
   "shapesNote": "shape is rectangle, square, or circle. The samples are Israel, the United States, and Japan.",
   "sizesTitle": "Sizes",
-  "sizesNote": "size is s, m, l, or xl. The sample is Israel.",
+  "sizesNote": "size is sm, md, lg, or xl. The sample is Israel.",
   "codesTitle": "Codes",
   "codesNote": "code is the country. The shape stays rectangle.",
   "codesName": "Every country",
@@ -37,9 +37,9 @@
   "japanSquareApi": "code=\"JP\"\nshape=\"square\"",
   "japanCircleName": "Japan circle",
   "japanCircleApi": "code=\"JP\"\nshape=\"circle\"",
-  "smallApi": "code=\"IL\"\nsize=\"s\"",
-  "mediumApi": "code=\"IL\"\nsize=\"m\"",
-  "largeApi": "code=\"IL\"\nsize=\"l\"",
+  "smallApi": "code=\"IL\"\nsize=\"sm\"",
+  "mediumApi": "code=\"IL\"\nsize=\"md\"",
+  "largeApi": "code=\"IL\"\nsize=\"lg\"",
   "extraLargeApi": "code=\"IL\"\nsize=\"xl\"",
   "installCommand": "npx base-native add flag",
   "manualImport": "import { Flag } from 'base-native/flag'",
@@ -57,8 +57,8 @@
     },
     {
       "name": "size",
-      "kind": "s | m | l | xl",
-      "notes": "Default m."
+      "kind": "sm | md | lg | xl",
+      "notes": "Default md."
     },
     {
       "name": "width",
@@ -69,6 +69,11 @@
       "name": "height",
       "kind": "number",
       "notes": "Optional. Overrides the height that size gives."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout around the flag."
     },
     {
       "name": "entrance",

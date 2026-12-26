@@ -52,7 +52,7 @@ export function ActionSheetShowcase() {
             />
             <ActionSheetChoice
               label={copy.showcase.remove}
-              tone="destructive"
+              variant="destructive"
               onPress={handleDeletePress}
             />
           </ActionSheetGroup>

@@ -19,9 +19,9 @@ import { Entrance, type EntrancePreset } from './entrance'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 
-type AttachmentPhase = 'idle' | 'uploading' | 'processing' | 'error' | 'done'
+type AttachmentStatus = 'idle' | 'uploading' | 'processing' | 'error' | 'done'
 
-type AttachmentSize = 'default' | 'sm' | 'xs'
+type AttachmentSize = 'md' | 'sm' | 'xs'
 
 type AttachmentOrientation = 'horizontal' | 'vertical'
 
@@ -37,13 +37,13 @@ type AttachmentTextSize = Looks['textDefault'] | Looks['textCompact']
 type DescriptionColor = Looks['descriptionQuiet'] | Looks['descriptionError']
 
 interface AttachmentShare {
-  phase: AttachmentPhase
+  phase: AttachmentStatus
   size: AttachmentSize
 }
 
 interface AttachmentProps {
   children: ReactNode
-  state?: AttachmentPhase
+  status?: AttachmentStatus
   size?: AttachmentSize
   orientation?: AttachmentOrientation
   style?: StyleProp<ViewStyle>
@@ -95,20 +95,20 @@ interface AttachmentTriggerProps {
 
 export function Attachment({
   children,
-  state = 'done',
-  size = 'default',
+  status = 'done',
+  size = 'md',
   orientation = 'horizontal',
   style,
   entrance = 'rise',
 }: AttachmentProps) {
   const looks = useLooks(describeLooks)
-  const chosenBorder = pickAttachmentBorder(state, looks)
+  const chosenBorder = pickAttachmentBorder(status, looks)
   const chosenDirection = pickAttachmentDirection(orientation, looks)
   const attachmentLook = [looks.plate, chosenDirection, chosenBorder, style]
 
   return (
     <Entrance preset={entrance}>
-      <sharedAttachment.Provider value={{ phase: state, size }}>
+      <sharedAttachment.Provider value={{ phase: status, size }}>
         <View style={attachmentLook}>{children}</View>
       </sharedAttachment.Provider>
     </Entrance>
@@ -382,7 +382,7 @@ function describeLooks(theme: Theme) {
 type Looks = ReturnType<typeof describeLooks>
 
 function pickAttachmentBorder(
-  phase: AttachmentPhase,
+  phase: AttachmentStatus,
   looks: Looks,
 ): AttachmentBorderLook {
   switch (phase) {
@@ -421,7 +421,7 @@ function pickAttachmentTextSize(
   looks: Looks,
 ): AttachmentTextSize {
   switch (size) {
-    case 'default':
+    case 'md':
       return looks.textDefault
 
     case 'sm':
@@ -433,7 +433,7 @@ function pickAttachmentTextSize(
 }
 
 function pickDescriptionColor(
-  phase: AttachmentPhase,
+  phase: AttachmentStatus,
   looks: Looks,
 ): DescriptionColor {
   switch (phase) {
@@ -457,7 +457,7 @@ function pickDescriptionColor(
 // A View does not pass the phase or the size down to its text.
 const sharedAttachment = createContext<AttachmentShare>({
   phase: 'done',
-  size: 'default',
+  size: 'md',
 })
 
 prepareLooks(describeLooks)

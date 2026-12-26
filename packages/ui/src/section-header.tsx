@@ -46,7 +46,7 @@ interface SectionHeaderProps {
   requiredMark: string | null
   search: SectionHeaderSearch | null
   style?: StyleProp<ViewStyle>
-  supporting: string
+  description: string
   tabs: readonly SectionHeaderTab[] | null
   title: string
   entrance?: EntrancePreset
@@ -70,7 +70,7 @@ function showActionButton(action: SectionHeaderAction) {
       <Button
         key={action.id}
         label={action.label}
-        size="small"
+        size="sm"
         variant={action.variant}
       />
     )
@@ -81,7 +81,7 @@ function showActionButton(action: SectionHeaderAction) {
       key={action.id}
       label={action.label}
       onPress={onPress}
-      size="small"
+      size="sm"
       variant={action.variant}
     />
   )
@@ -99,9 +99,9 @@ function showSearchField(headerActions: HeaderActions, looks: Looks) {
     <View style={looks.search}>
       <TextField
         label={search.label}
-        onType={headerActions.rememberTypedSearch}
+        onChangeText={headerActions.rememberTypedSearch}
         placeholder={search.placeholder}
-        typedText={headerActions.typedSearch}
+        value={headerActions.typedSearch}
       />
     </View>
   )
@@ -159,7 +159,7 @@ export function SectionHeader({
   requiredMark,
   search,
   style,
-  supporting,
+  description,
   tabs,
   title,
   entrance = 'rise',
@@ -197,7 +197,7 @@ export function SectionHeader({
               {shownMark}
             </View>
 
-            <Text style={looks.supporting}>{supporting}</Text>
+            <Text style={looks.supporting}>{description}</Text>
           </View>
 
           <View style={looks.actions}>{shownActions}</View>

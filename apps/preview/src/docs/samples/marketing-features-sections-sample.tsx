@@ -13,7 +13,7 @@ export function MarketingFeaturesSectionsSample() {
       sampleWidth={featuresSampleWidth}
     >
       <MarketingFeaturesSection
-        design="alternating01"
+        layout="alternating01"
         entrance="none"
         eyebrow={copy.eyebrow}
         imageLabel={copy.imageLabel}
@@ -23,7 +23,7 @@ export function MarketingFeaturesSectionsSample() {
         mockupLabel={copy.mockupLabel}
         primaryLabel={copy.primaryLabel}
         secondaryLabel={null}
-        supporting={copy.supporting}
+        description={copy.supporting}
         tabs={null}
         title={copy.sectionTitle}
       />

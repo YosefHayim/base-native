@@ -64,7 +64,7 @@ function brandedVariantsUseBrandTone() {
 function plainVariantsUsePlainTone() {
   const tone = readVariantTone('glassCards02')
 
-  expect(tone).toBe('plain')
+  expect(tone).toBe('default')
 }
 
 function selectionKeepsTheFirstEntriesInOrder() {
@@ -144,7 +144,7 @@ function tellsTheAppWhenTheMainButtonIsPressed() {
   const copy = {
     eyebrow: 'Stories',
     headline: 'Trusted by teams',
-    supporting: 'Real words.',
+    description: 'Real words.',
     visualLabel: 'Portrait',
     logoLabel: 'Harbor',
     ratingLabel: '5 out of 5',
@@ -156,7 +156,7 @@ function tellsTheAppWhenTheMainButtonIsPressed() {
     copy,
     entries: [makeEntry('Ada Chen')],
     onPrimaryPress,
-    variant: 'centered03',
+    layout: 'centered03',
   })
 
   pressButton(section, 'Read more stories')

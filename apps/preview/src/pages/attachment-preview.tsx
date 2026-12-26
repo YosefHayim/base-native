@@ -81,7 +81,7 @@ function AttachmentSample({ attachmentCase }: AttachmentSampleProps) {
   const media = showPdfIcon(attachmentCase.media)
 
   return (
-    <Attachment entrance="none" state={attachmentCase.phase}>
+    <Attachment entrance="none" status={attachmentCase.phase}>
       {media}
 
       <AttachmentContent>

@@ -49,7 +49,7 @@ function showConnectedActivity(activity: ConnectedActivity) {
       action={activity.action}
       fileKind={activity.fileKind}
       fileName={activity.fileName}
-      isUnread={activity.isUnread}
+      unread={activity.isUnread}
       personName={activity.personName}
       timeLabel={activity.timeLabel}
       unreadLabel={copy.unreadLabel}

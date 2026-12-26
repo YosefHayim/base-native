@@ -33,7 +33,7 @@ function Invoice({ isPaid, onPress }: InvoiceProps) {
   if (isPaid) {
     return (
       <View style={looks.invoice}>
-        <FeaturedIcon entrance="fade" size="xl" tone="dark">
+        <FeaturedIcon entrance="fade" size="xl" variant="dark">
           <Icon color="background" name="check" width={24} />
         </FeaturedIcon>
         <Text style={looks.title}>{copy.showcasePaidTitle}</Text>
@@ -45,7 +45,7 @@ function Invoice({ isPaid, onPress }: InvoiceProps) {
 
   return (
     <View style={looks.invoice}>
-      <FeaturedIcon entrance="none" size="xl" tone="outline">
+      <FeaturedIcon entrance="none" size="xl" variant="outline">
         <Icon name="warning" width={24} />
       </FeaturedIcon>
       <Text style={looks.title}>{copy.showcaseDueTitle}</Text>

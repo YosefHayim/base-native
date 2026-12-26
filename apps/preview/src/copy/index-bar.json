@@ -4,10 +4,22 @@
   "showcaseLine": "Press a letter on the right.",
   "showcaseShowing": "Showing from",
   "showcaseGroups": [
-    { "letter": "A", "names": ["Amara Okafor", "Aron Feld"] },
-    { "letter": "H", "names": ["Hana Sato"] },
-    { "letter": "M", "names": ["Mateo Ruiz", "Mira Haddad"] },
-    { "letter": "T", "names": ["Tom Becker"] }
+    {
+      "letter": "A",
+      "names": ["Amara Okafor", "Aron Feld"]
+    },
+    {
+      "letter": "H",
+      "names": ["Hana Sato"]
+    },
+    {
+      "letter": "M",
+      "names": ["Mateo Ruiz", "Mira Haddad"]
+    },
+    {
+      "letter": "T",
+      "names": ["Tom Becker"]
+    }
   ],
   "description": "A grouped list with letters down its side. Use it to jump through a long list of names or places.",
   "letterA": "A",
@@ -27,7 +39,7 @@
   "leadingName": "A at the top",
   "leadingApi": "groups={groups}",
   "movedName": "C at the top",
-  "movedApi": "markedLetter=\"C\"",
+  "movedApi": "value=\"C\"",
   "installCommand": "npx base-native add index-bar",
   "manualImport": "import { IndexBar } from 'base-native/index-bar'",
   "codeSample": "import { IndexBar } from 'base-native/index-bar'\n\nexport function IndexBarSample() {\n  return (\n    <IndexBar\n      groups={[{ letter: 'A', names: ['Amber'] }]}\n    />\n  )\n}",
@@ -38,17 +50,17 @@
       "notes": "Required. Each group has a letter and names."
     },
     {
-      "name": "markedLetter",
+      "name": "value",
       "kind": "string",
       "notes": "Optional. Marks this letter and brings its group to the top."
     },
     {
-      "name": "defaultMarkedLetter",
+      "name": "defaultValue",
       "kind": "string",
-      "notes": "Optional. Used on the first render when markedLetter is absent."
+      "notes": "Optional. Used on the first render when value is absent."
     },
     {
-      "name": "onMarkLetter",
+      "name": "onValueChange",
       "kind": "(letter: string) => void",
       "notes": "Called when a letter is pressed or dragged."
     },

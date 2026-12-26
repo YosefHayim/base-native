@@ -1,14 +1,15 @@
-import { View } from 'react-native'
+import { type StyleProp, View, type ViewStyle } from 'react-native'
 import Svg, { Rect } from 'react-native-svg'
 
 import { Entrance, type EntrancePreset } from './entrance'
 import { useTheme } from './theme-provider'
 
-export type QrCodeSize = 's' | 'm' | 'l' | 'xl'
+export type QrCodeSize = 'sm' | 'md' | 'lg' | 'xl'
 
 interface QrCodeProps {
   text: string
   size?: QrCodeSize
+  style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
 
@@ -18,7 +19,12 @@ interface QrCell {
   y: number
 }
 
-export function QrCode({ size = 'm', text, entrance = 'rise' }: QrCodeProps) {
+export function QrCode({
+  size = 'md',
+  text,
+  style,
+  entrance = 'rise',
+}: QrCodeProps) {
   const theme = useTheme()
   const side = readQrCodeSide(size)
   const modules = readQrModules(text)
@@ -57,7 +63,7 @@ export function QrCode({ size = 'm', text, entrance = 'rise' }: QrCodeProps) {
   }
 
   return (
-    <Entrance preset={entrance} style={codeLook}>
+    <Entrance preset={entrance} style={[codeLook, style]}>
       <View style={codeLook}>
         <Svg
           height={side}
@@ -84,13 +90,13 @@ export function QrCode({ size = 'm', text, entrance = 'rise' }: QrCodeProps) {
 
 function readQrCodeSide(size: QrCodeSize): number {
   switch (size) {
-    case 's':
+    case 'sm':
       return 96
 
-    case 'm':
+    case 'md':
       return 128
 
-    case 'l':
+    case 'lg':
       return 160
 
     case 'xl':

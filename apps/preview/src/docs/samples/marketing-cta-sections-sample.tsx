@@ -9,7 +9,7 @@ export function MarketingCtaSectionsSample() {
     <FittedSample sampleHeight={ctaSampleHeight} sampleWidth={ctaSampleWidth}>
       <MarketingCtaSections
         content={copy}
-        design="simpleCentered"
+        layout="simpleCentered"
         entrance="none"
       />
     </FittedSample>

@@ -35,7 +35,7 @@ export function SonnerShowcase() {
 
         <Button
           entrance="none"
-          isDisabled={isPublished}
+          disabled={isPublished}
           label={copy.showcasePublish}
           onPress={publishSchedule}
         />

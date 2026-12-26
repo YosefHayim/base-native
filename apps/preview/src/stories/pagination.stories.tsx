@@ -59,7 +59,7 @@ const dotPages = [
 function showComposedPageLink(page: PageLinkPart) {
   return (
     <PaginationItem key={page.label}>
-      <PaginationLink isActive={page.isActive}>{page.label}</PaginationLink>
+      <PaginationLink active={page.isActive}>{page.label}</PaginationLink>
     </PaginationItem>
   )
 }
@@ -115,13 +115,13 @@ function TurnedPages() {
     <Pagination>
       <PaginationContent>
         <PaginationItem>
-          <PaginationLink isActive={isFirstPage} onPress={showFirstPage}>
+          <PaginationLink active={isFirstPage} onPress={showFirstPage}>
             {copy.pageOne}
           </PaginationLink>
         </PaginationItem>
 
         <PaginationItem>
-          <PaginationLink isActive={isSecondPage} onPress={showSecondPage}>
+          <PaginationLink active={isSecondPage} onPress={showSecondPage}>
             {copy.pageTwo}
           </PaginationLink>
         </PaginationItem>
@@ -164,12 +164,12 @@ function NumberedStory({ isFramed }: NumberedStoryProps) {
   return (
     <PaginationNumbered
       currentLabel={currentPage}
-      isFramed={isFramed}
+      framed={isFramed}
       nextLabel={copy.next}
-      onPickPage={handlePagePress}
+      onPageChange={handlePagePress}
       pageLabels={numberedPageLabels}
       previousLabel={copy.previous}
-      showsBreak={true}
+      showBreak={true}
       style={looks.frame}
     />
   )
@@ -184,7 +184,7 @@ function PageMinimalCenterStory() {
     <PaginationMinimal
       align="center"
       caption={copy.minimalCaption}
-      isFramed={false}
+      framed={false}
       nextLabel={copy.next}
       previousLabel={copy.previous}
       style={looks.frame}
@@ -201,7 +201,7 @@ function CardMinimal({ align }: AlignedProps) {
     <PaginationMinimal
       align={align}
       caption={copy.minimalCaption}
-      isFramed={true}
+      framed={true}
       nextLabel={copy.next}
       previousLabel={copy.previous}
       style={looks.frame}
@@ -251,11 +251,11 @@ function CardAdvancedStory() {
     <PaginationAdvanced
       caption={copy.pageSizeCaption}
       currentLabel={copy.pageOne}
-      isCentered={false}
+      centered={false}
       nextLabel={copy.next}
       pageLabels={numberedPageLabels}
       previousLabel={copy.previous}
-      showsBreak={true}
+      showBreak={true}
       style={looks.frame}
     />
   )
@@ -266,11 +266,11 @@ function CardAdvancedCenterStory() {
     <PaginationAdvanced
       caption={copy.pageSizeCaption}
       currentLabel={copy.pageOne}
-      isCentered={true}
+      centered={true}
       nextLabel={copy.next}
       pageLabels={numberedPageLabels}
       previousLabel={copy.previous}
-      showsBreak={true}
+      showBreak={true}
       style={looks.frame}
     />
   )
@@ -286,7 +286,7 @@ function DotsPages() {
   return (
     <PaginationDots
       currentLabel={currentPage}
-      onPickPage={pickPage}
+      onPageChange={pickPage}
       pages={dotPages}
       style={looks.frame}
     />
@@ -307,7 +307,7 @@ function LinePages() {
   return (
     <PaginationLine
       currentLabel={currentPage}
-      onPickPage={pickPage}
+      onPageChange={pickPage}
       pageLabels={groupPageLabels}
       style={looks.frame}
     />

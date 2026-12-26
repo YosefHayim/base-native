@@ -10,7 +10,7 @@ export function SheetSample() {
       <View style={looks.panel}>
         <StillTitle>{title}</StillTitle>
         <StillNote>{note}</StillNote>
-        <Button entrance="none" label={save} size="small" variant="primary" />
+        <Button entrance="none" label={save} size="sm" variant="primary" />
       </View>
     </View>
   )

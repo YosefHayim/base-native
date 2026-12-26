@@ -2,8 +2,8 @@ import { describe, expect, test } from 'vitest'
 
 import {
   FEATURE_DESIGNS,
-  type FeatureDesign,
   type FeatureFamily,
+  type FeatureLayout,
   readFeatureArrangement,
   readFeatureDesign,
 } from './marketing-features-sections'
@@ -124,7 +124,7 @@ function movesTheMockupAcrossTheEightDesigns() {
 }
 
 function throwsForAnUnknownDesign() {
-  const unknown = 'notADesign' as FeatureDesign
+  const unknown = 'notADesign' as FeatureLayout
 
   expect(function readUnknown() {
     readFeatureDesign(unknown)

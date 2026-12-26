@@ -59,13 +59,18 @@
     },
     {
       "name": "size",
-      "kind": "medium | extraSmall | small | large | icon | iconExtraSmall | iconSmall | iconLarge",
-      "notes": "Default medium. Icon sizes are square."
+      "kind": "xs | sm | md | lg | icon | icon-xs | icon-sm | icon-lg",
+      "notes": "Default md. Icon sizes are square."
     },
     {
-      "name": "isDisabled",
+      "name": "disabled",
       "kind": "boolean",
       "notes": "Default false."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Styles the outside."
     },
     {
       "name": "entrance",
@@ -85,7 +90,7 @@
   "buttonTitle": "Button",
   "buttonDescription": "Something you press to do an action, in six looks and eight sizes.",
   "buttonLooks": "Looks",
-  "buttonLooksNote": "The variant prop picks the look, and isDisabled turns the button off.",
+  "buttonLooksNote": "The variant prop picks the look, and disabled turns the button off.",
   "buttonSizes": "Sizes",
   "buttonSizesNote": "Each button with text is shown next to the square icon button of the same height.",
   "buttonCombinations": "Combinations",
@@ -96,19 +101,19 @@
   "buttonApiSecondary": "variant=\"secondary\"",
   "buttonApiGhost": "variant=\"ghost\"",
   "buttonApiLink": "variant=\"link\"",
-  "buttonApiDisabled": "isDisabled",
-  "buttonApiExtraSmallPair": "size=\"extraSmall\"\nsize=\"iconExtraSmall\"",
-  "buttonApiSmallPair": "size=\"small\"\nsize=\"iconSmall\"",
-  "buttonApiMediumPair": "size=\"medium\"\nsize=\"icon\"",
-  "buttonApiLargePair": "size=\"large\"\nsize=\"iconLarge\"",
+  "buttonApiDisabled": "disabled",
+  "buttonApiExtraSmallPair": "size=\"xs\"\nsize=\"icon-xs\"",
+  "buttonApiSmallPair": "size=\"sm\"\nsize=\"icon-sm\"",
+  "buttonApiMediumPair": "size=\"md\"\nsize=\"icon\"",
+  "buttonApiLargePair": "size=\"lg\"\nsize=\"icon-lg\"",
   "buttonDestructiveLarge": "Destructive, large",
   "buttonOutlineSmall": "Outline, small",
   "buttonGhostIcon": "Ghost, icon",
   "buttonLinkExtraSmall": "Link, extra small",
-  "buttonApiDestructiveLarge": "variant=\"destructive\"\nsize=\"large\"",
-  "buttonApiOutlineSmall": "variant=\"outline\"\nsize=\"small\"",
+  "buttonApiDestructiveLarge": "variant=\"destructive\"\nsize=\"lg\"",
+  "buttonApiOutlineSmall": "variant=\"outline\"\nsize=\"sm\"",
   "buttonApiGhostIcon": "variant=\"ghost\"\nsize=\"icon\"",
-  "buttonApiLinkExtraSmall": "variant=\"link\"\nsize=\"extraSmall\"",
+  "buttonApiLinkExtraSmall": "variant=\"link\"\nsize=\"xs\"",
   "buttonPrimary": "Primary",
   "buttonDestructive": "Destructive",
   "buttonSecondary": "Secondary",
@@ -129,24 +134,24 @@
   "textFieldPasswordPlaceholder": "Password",
   "textFieldInvalidSample": "not-an-email",
   "textFieldKindsTitle": "Kinds",
-  "textFieldKindsNote": "fieldKind sets the keyboard. isInvalid paints the destructive border.",
+  "textFieldKindsNote": "kind sets the keyboard. invalid paints the destructive border.",
   "textFieldTextName": "Text",
-  "textFieldTextApi": "fieldKind=\"text\"",
+  "textFieldTextApi": "kind=\"text\"",
   "textFieldEmailName": "Email",
-  "textFieldEmailApi": "fieldKind=\"email\"\nisInvalid",
+  "textFieldEmailApi": "kind=\"email\"\ninvalid",
   "textFieldPasswordName": "Password",
-  "textFieldPasswordApi": "fieldKind=\"password\"",
+  "textFieldPasswordApi": "kind=\"password\"",
   "switchTitle": "Switch",
   "switchDescription": "An on and off toggle for a setting that takes effect as soon as you press it, looking the same on every phone.",
   "switchLabel": "Airplane mode",
   "switchSmallLabel": "Small",
   "switchDisabledLabel": "Disabled",
   "switchStatesTitle": "States",
-  "switchStatesNote": "It comes in medium and small, and isDisabled stops it from being pressed.",
+  "switchStatesNote": "It comes in md and sm, and disabled stops it from being pressed.",
   "switchMediumName": "Medium",
-  "switchMediumApi": "size=\"medium\"",
-  "switchSmallApi": "size=\"small\"",
-  "switchDisabledApi": "isDisabled",
+  "switchMediumApi": "size=\"md\"",
+  "switchSmallApi": "size=\"sm\"",
+  "switchDisabledApi": "disabled",
   "dialogTitle": "Dialog",
   "dialogDescription": "A modal card with a close control. The scrim, the close control, and the Android back button call onOpenChange. A press on the card does not.",
   "dialogOpen": "Open dialog",
@@ -157,10 +162,10 @@
   "dialogSave": "Save",
   "dialogInstallCommand": "npx base-native add dialog",
   "dialogManualImport": "import { Dialog } from 'base-native/dialog'",
-  "dialogCodeSample": "import { Dialog } from 'base-native/dialog'\n\nfunction handleOpenChange() {}\n\nexport function DialogSample() {\n  return (\n    <Dialog\n      isOpen={true}\n      title=\"Title\"\n      message=\"Message\"\n      closeLabel=\"Label\"\n      onOpenChange={handleOpenChange}\n    >\n      Label\n    </Dialog>\n  )\n}",
+  "dialogCodeSample": "import { Dialog } from 'base-native/dialog'\n\nfunction handleOpenChange() {}\n\nexport function DialogSample() {\n  return (\n    <Dialog\n      open={true}\n      title=\"Title\"\n      description=\"Message\"\n      closeLabel=\"Label\"\n      onOpenChange={handleOpenChange}\n    >\n      Label\n    </Dialog>\n  )\n}",
   "dialogApi": [
     {
-      "name": "isOpen",
+      "name": "open",
       "kind": "boolean",
       "notes": "Whether the dialog is showing. Required."
     },
@@ -170,7 +175,7 @@
       "notes": "Main heading text. Required."
     },
     {
-      "name": "message",
+      "name": "description",
       "kind": "string",
       "notes": "Text under the title. Required."
     },
@@ -200,6 +205,11 @@
       "notes": "What the control draws."
     },
     {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Styles the panel."
+    },
+    {
       "name": "entrance",
       "kind": "none | fade | rise",
       "notes": "Default rise. Plays when it mounts."
@@ -207,27 +217,32 @@
   ],
   "switchInstallCommand": "npx base-native add switch",
   "switchManualImport": "import { Switch } from 'base-native/switch'",
-  "switchCodeSample": "import { Switch } from 'base-native/switch'\n\nfunction handleToggle() {}\n\nexport function SwitchSample() {\n  return <Switch isOn={true} onToggle={handleToggle} />\n}",
+  "switchCodeSample": "import { Switch } from 'base-native/switch'\n\nfunction handleToggle() {}\n\nexport function SwitchSample() {\n  return <Switch checked={true} onCheckedChange={handleToggle} />\n}",
   "switchApi": [
     {
-      "name": "isOn",
+      "name": "checked",
       "kind": "boolean",
       "notes": "Whether the switch is on. Required."
     },
     {
-      "name": "onToggle",
+      "name": "onCheckedChange",
       "kind": "(nextIsOn: boolean) => void",
       "notes": "Runs with true or false when someone flips it. Required."
     },
     {
-      "name": "isDisabled",
+      "name": "disabled",
       "kind": "boolean",
       "notes": "Default false."
     },
     {
       "name": "size",
-      "kind": "medium | small",
-      "notes": "Default medium."
+      "kind": "sm | md",
+      "notes": "Default md."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Styles the outside."
     },
     {
       "name": "entrance",
@@ -237,7 +252,7 @@
   ],
   "textFieldInstallCommand": "npx base-native add text-field",
   "textFieldManualImport": "import { TextField } from 'base-native/text-field'",
-  "textFieldCodeSample": "import { TextField } from 'base-native/text-field'\n\nfunction handleType() {}\n\nexport function TextFieldSample() {\n  return (\n    <TextField\n      label=\"Name\"\n      typedText=\"Priya Raman\"\n      placeholder=\"Full name\"\n      onType={handleType}\n    />\n  )\n}",
+  "textFieldCodeSample": "import { TextField } from 'base-native/text-field'\n\nfunction handleType() {}\n\nexport function TextFieldSample() {\n  return (\n    <TextField\n      label=\"Name\"\n      value=\"Priya Raman\"\n      placeholder=\"Full name\"\n      onChangeText={handleType}\n    />\n  )\n}",
   "textFieldApi": [
     {
       "name": "label",
@@ -245,7 +260,7 @@
       "notes": "Name shown with the field. Required."
     },
     {
-      "name": "typedText",
+      "name": "value",
       "kind": "string",
       "notes": "Text in the field. Required."
     },
@@ -255,24 +270,29 @@
       "notes": "Hint shown while the field is empty. Required."
     },
     {
-      "name": "onType",
+      "name": "onChangeText",
       "kind": "(typedText: string) => void",
       "notes": "Runs with the typed text after each change. Required."
     },
     {
-      "name": "fieldKind",
+      "name": "kind",
       "kind": "text | email | password | number | telephone | url",
       "notes": "Default text."
     },
     {
-      "name": "isDisabled",
+      "name": "disabled",
       "kind": "boolean",
       "notes": "Default false."
     },
     {
-      "name": "isInvalid",
+      "name": "invalid",
       "kind": "boolean",
       "notes": "Default false."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Styles the outside."
     },
     {
       "name": "entrance",

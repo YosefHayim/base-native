@@ -33,7 +33,7 @@ function ConfettiTile({ label, ...shower }: ConfettiTileProps) {
         entrance="none"
         label={label}
         onPress={handlePress}
-        size="small"
+        size="sm"
         variant="outline"
       />
       <Confetti {...shower} ref={confetti} />

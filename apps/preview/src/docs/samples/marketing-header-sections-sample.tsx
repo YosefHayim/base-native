@@ -12,11 +12,11 @@ export function MarketingHeaderSectionsSample() {
     >
       <MarketingHeaderSection
         actions={headerActions}
-        alignment="center"
+        align="center"
         content="buttons"
         entrance="none"
         links={headerLinks}
-        tone="default"
+        variant="default"
         wordmark={copy.wordmark}
       />
     </FittedSample>
@@ -31,7 +31,7 @@ const headerLinks = [
 
 const headerActions = [
   { id: 'sign-in', label: copy.actionSignIn },
-  { id: 'start', isPrimary: true, label: copy.actionStart },
+  { id: 'start', primary: true, label: copy.actionStart },
 ]
 
 const headerSampleWidth = 320

@@ -107,7 +107,7 @@
       "notes": "Optional. Extra layout for the footer row."
     },
     {
-      "name": "MessageStatus receipt",
+      "name": "MessageStatus status",
       "kind": "sent | read",
       "notes": "Required. read draws the label in the primary color, sent in the quiet color."
     },
@@ -115,6 +115,11 @@
       "name": "MessageStatus label",
       "kind": "string",
       "notes": "Required. The word that is shown, such as Read."
+    },
+    {
+      "name": "MessageStatus style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the status line."
     },
     {
       "name": "MessageReaction label",
@@ -125,6 +130,11 @@
       "name": "MessageReaction count",
       "kind": "number",
       "notes": "Required. The starting count. Each press adds one."
+    },
+    {
+      "name": "MessageReaction style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the reaction button."
     },
     {
       "name": "MessageComposer layout",

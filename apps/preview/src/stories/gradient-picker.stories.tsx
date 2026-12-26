@@ -9,7 +9,7 @@ const meta = {
   component: GradientPicker,
   args: {
     copy,
-    startingKind: 'linear',
+    defaultKind: 'linear',
   },
 } satisfies Meta<typeof GradientPicker>
 
@@ -49,6 +49,6 @@ export const Linear: Story = {
 
 export const Radial: Story = {
   args: {
-    startingKind: 'radial',
+    defaultKind: 'radial',
   },
 }

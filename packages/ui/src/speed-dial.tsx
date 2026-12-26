@@ -3,9 +3,11 @@ import {
   Animated,
   Platform,
   Pressable,
+  type StyleProp,
   StyleSheet,
   Text,
   View,
+  type ViewStyle,
 } from 'react-native'
 
 import { Entrance, type EntrancePreset } from './entrance'
@@ -19,7 +21,7 @@ import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
 export type SpeedDialTap = 'round' | 'labeled' | 'scrim'
 
 export interface SpeedDialAfterTap {
-  isOpen: boolean
+  open: boolean
   runsButton: boolean
 }
 
@@ -32,7 +34,7 @@ export interface SpeedDialButton {
 
 interface SpeedDialLabels {
   openLabel: string
-  shutLabel: string
+  closeLabel: string
 }
 
 interface SpeedDialOpenControl {
@@ -43,6 +45,7 @@ interface SpeedDialOpenControl {
 
 interface SpeedDialProps extends SpeedDialLabels, SpeedDialOpenControl {
   buttons: readonly SpeedDialButton[]
+  style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
 
@@ -103,21 +106,21 @@ function pickRoundTap(isOpen: boolean): SpeedDialAfterTap {
   const nextOpen = isOpen == false
 
   return {
-    isOpen: nextOpen,
+    open: nextOpen,
     runsButton: false,
   }
 }
 
 function pickLabeledTap(): SpeedDialAfterTap {
   return {
-    isOpen: false,
+    open: false,
     runsButton: true,
   }
 }
 
 function pickScrimTap(): SpeedDialAfterTap {
   return {
-    isOpen: false,
+    open: false,
     runsButton: false,
   }
 }
@@ -128,7 +131,8 @@ export function SpeedDial({
   defaultOpen = false,
   onOpenChange,
   openLabel,
-  shutLabel,
+  closeLabel,
+  style,
   entrance = 'rise',
 }: SpeedDialProps) {
   const looks = useLooks(describeLooks)
@@ -177,13 +181,13 @@ export function SpeedDial({
   function handleRoundPress() {
     const afterTap = pickSpeedDialTap('round', isOpen)
 
-    changeOpen(afterTap.isOpen)
+    changeOpen(afterTap.open)
   }
 
   function handleScrimPress() {
     const afterTap = pickSpeedDialTap('scrim', isOpen)
 
-    changeOpen(afterTap.isOpen)
+    changeOpen(afterTap.open)
   }
 
   function handleButtonPress(button: SpeedDialButton) {
@@ -198,7 +202,7 @@ export function SpeedDial({
       }
     }
 
-    changeOpen(afterTap.isOpen)
+    changeOpen(afterTap.open)
   }
 
   const riseLook = {
@@ -206,14 +210,14 @@ export function SpeedDial({
     transform: [{ translateY: rise }],
   }
   const stageLook = pickStageLook(isOpen, looks)
-  const roundLabel = pickRoundLabel(isOpen, openLabel, shutLabel)
+  const roundLabel = pickRoundLabel(isOpen, openLabel, closeLabel)
 
   return (
-    <Entrance preset={entrance}>
+    <Entrance preset={entrance} style={style}>
       <View style={stageLook}>
         <SpeedDialScrim
           isOpen={isOpen}
-          label={shutLabel}
+          label={closeLabel}
           onPress={handleScrimPress}
         />
 

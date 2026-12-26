@@ -9,9 +9,9 @@
   "actionsCaption": "On a page",
   "cardCaption": "Inside a card",
   "casesTitle": "Cases",
-  "casesNote": "isCard stays off on a page. Turn it on when the row sits in a card.",
-  "pageApi": "isCard={false}",
-  "cardApi": "isCard",
+  "casesNote": "card stays off on a page. Turn it on when the row sits in a card.",
+  "pageApi": "card={false}",
+  "cardApi": "card",
   "installCommand": "npx base-native add section-footer",
   "manualImport": "import { SectionFooter } from 'base-native/section-footer'",
   "codeSample": "import { Button } from 'base-native/button'\nimport { SectionFooter } from 'base-native/section-footer'\n\nexport function SectionFooterSample() {\n  return (\n    <SectionFooter.Root>\n      <SectionFooter.Actions>\n        <Button label=\"Save\" />\n      </SectionFooter.Actions>\n    </SectionFooter.Root>\n  )\n}",
@@ -22,7 +22,7 @@
       "notes": "What the control draws."
     },
     {
-      "name": "Root isCard",
+      "name": "Root card",
       "kind": "boolean",
       "notes": "Default false."
     },

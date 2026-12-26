@@ -46,9 +46,9 @@ function Setting({ label, line, startsOn, isLocked = false }: SettingProps) {
 
       <Switch
         entrance="none"
-        isDisabled={isLocked}
-        isOn={isOn}
-        onToggle={setIsOn}
+        disabled={isLocked}
+        checked={isOn}
+        onCheckedChange={setIsOn}
       />
     </View>
   )

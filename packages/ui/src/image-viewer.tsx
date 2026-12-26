@@ -17,9 +17,11 @@ import {
   type PanResponderGestureState,
   Platform,
   Pressable,
+  type StyleProp,
   StyleSheet,
   Text,
   View,
+  type ViewStyle,
 } from 'react-native'
 
 import { Entrance, type EntrancePreset } from './entrance'
@@ -50,13 +52,14 @@ export interface ImageViewerLabels {
 interface ImageViewerProps {
   pictures: readonly ViewerPicture[]
   labels: ImageViewerLabels
-  isOpen?: boolean
+  open?: boolean
   defaultOpen?: boolean
   onOpenChange?: (nextOpen: boolean) => void
-  place?: number
-  defaultPlace?: number
-  onPlaceChange?: (nextPlace: number) => void
+  index?: number
+  defaultIndex?: number
+  onIndexChange?: (nextPlace: number) => void
   stage?: ImageViewerStage
+  style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
 
@@ -129,6 +132,7 @@ interface PictureShellProps {
   stage: ImageViewerStage
   fade: Animated.Value
   onRequestClose: () => void
+  screenStyle: StyleProp<ViewStyle> | undefined
   children: ReactNode
 }
 
@@ -288,6 +292,7 @@ function PictureShell({
   stage,
   fade,
   onRequestClose,
+  screenStyle,
   children,
 }: PictureShellProps) {
   const looks = useLooks(describeLooks)
@@ -302,7 +307,7 @@ function PictureShell({
           transparent
           visible
         >
-          <Animated.View style={[looks.screen, stageFade]}>
+          <Animated.View style={[looks.screen, stageFade, screenStyle]}>
             {children}
           </Animated.View>
         </Modal>
@@ -320,13 +325,14 @@ function PictureShell({
 export function ImageViewer({
   pictures,
   labels,
-  isOpen,
+  open: isOpen,
   defaultOpen = false,
   onOpenChange,
-  place,
-  defaultPlace = 0,
-  onPlaceChange,
+  index,
+  defaultIndex = 0,
+  onIndexChange,
   stage = 'screen',
+  style,
   entrance = 'rise',
 }: ImageViewerProps) {
   const looks = useLooks(describeLooks)
@@ -334,10 +340,10 @@ export function ImageViewer({
   const openFlags = useControlledOpen(isOpen, defaultOpen, onOpenChange)
   const shownOpen = openFlags.isOpen
   const [storedPlace, setStoredPlace] = useState(function createStoredPlace() {
-    return defaultPlace
+    return defaultIndex
   })
   const pictureCount = pictures.length
-  const shownPlace = readShownPlace(place, storedPlace, pictureCount)
+  const shownPlace = readShownPlace(index, storedPlace, pictureCount)
   const [zoom, setZoom] = useState(function createZoom() {
     return MIN_ZOOM
   })
@@ -385,19 +391,19 @@ export function ImageViewer({
   const changePlace = useCallback(
     function changePlace(nextPlace: number) {
       const clamped = clampPicturePlace(nextPlace, pictureCount)
-      const isUncontrolled = place == null
+      const isUncontrolled = index == null
 
       if (isUncontrolled) {
         setStoredPlace(clamped)
       }
 
-      if (onPlaceChange == null) {
+      if (onIndexChange == null) {
         return
       }
 
-      onPlaceChange(clamped)
+      onIndexChange(clamped)
     },
-    [onPlaceChange, pictureCount, place],
+    [onIndexChange, pictureCount, index],
   )
 
   const applyZoom = useCallback(
@@ -638,9 +644,25 @@ export function ImageViewer({
     return null
   }
 
+  let frameStyle: StyleProp<ViewStyle> = null
+  let screenStyle: StyleProp<ViewStyle> = null
+
+  if (stage == 'frame') {
+    frameStyle = style
+  }
+
+  if (stage == 'screen') {
+    screenStyle = style
+  }
+
   return (
-    <Entrance preset={entrance}>
-      <PictureShell fade={fade} onRequestClose={handleClosePress} stage={stage}>
+    <Entrance preset={entrance} style={frameStyle}>
+      <PictureShell
+        fade={fade}
+        onRequestClose={handleClosePress}
+        screenStyle={screenStyle}
+        stage={stage}
+      >
         <View style={looks.stage}>
           <View style={looks.topBar}>
             <ViewerControl

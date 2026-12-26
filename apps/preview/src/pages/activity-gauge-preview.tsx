@@ -25,10 +25,10 @@ interface GaugeSample {
 }
 
 const GAUGE_SAMPLES: readonly GaugeSample[] = [
-  { name: copy.extraSmall, api: copy.extraSmallApi, size: 'extraSmall' },
-  { name: copy.small, api: copy.smallApi, size: 'small' },
-  { name: copy.medium, api: copy.mediumApi, size: 'medium' },
-  { name: copy.large, api: copy.largeApi, size: 'large' },
+  { name: copy.extraSmall, api: copy.extraSmallApi, size: 'xs' },
+  { name: copy.small, api: copy.smallApi, size: 'sm' },
+  { name: copy.medium, api: copy.mediumApi, size: 'md' },
+  { name: copy.large, api: copy.largeApi, size: 'lg' },
 ]
 
 function showGaugeSample(sample: GaugeSample) {
@@ -43,7 +43,7 @@ function showGaugeSample(sample: GaugeSample) {
         entrance="none"
         rings={gaugeRings}
         size={sample.size}
-        subtitle={copy.centerSubtitle}
+        description={copy.centerSubtitle}
         title={copy.centerTitle}
       />
     </SampleCase>

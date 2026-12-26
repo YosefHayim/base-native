@@ -144,7 +144,7 @@ function tellsTheAppWhichLinkWasPressed() {
   const copy = {
     eyebrow: 'Hello',
     title: 'Write to us',
-    supporting: 'We answer.',
+    description: 'We answer.',
     submitLabel: 'Send',
     linkAction: 'Go',
     confirmation: 'Sent.',

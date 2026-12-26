@@ -1,5 +1,12 @@
 import type { ReactNode } from 'react'
-import { Pressable, StyleSheet, Text, View } from 'react-native'
+import {
+  Pressable,
+  type StyleProp,
+  StyleSheet,
+  Text,
+  View,
+  type ViewStyle,
+} from 'react-native'
 
 import { Entrance, type EntrancePreset } from './entrance'
 import { CloseMark } from './marks'
@@ -12,10 +19,12 @@ interface PressState {
 
 interface FilterBarSlotProps {
   children: ReactNode
+  style?: StyleProp<ViewStyle>
 }
 
 interface FilterBarRootProps {
   children: ReactNode
+  style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
 
@@ -36,39 +45,46 @@ interface FilterBarClauseProps {
   pickedLabel: string
   removeLabel: string
   onRemove: () => void
+  style?: StyleProp<ViewStyle>
 }
 
 interface FilterBarDateProps {
   label: string
   onPress?: () => void
+  style?: StyleProp<ViewStyle>
 }
 
 interface FilterBarPeriodProps {
   label: string
-  isChosen: boolean
+  selected: boolean
   onPress: () => void
+  style?: StyleProp<ViewStyle>
 }
 
-function FilterBarRoot({ children, entrance = 'rise' }: FilterBarRootProps) {
+function FilterBarRoot({
+  children,
+  style,
+  entrance = 'rise',
+}: FilterBarRootProps) {
   const looks = useLooks(describeLooks)
 
   return (
-    <Entrance preset={entrance} style={looks.root}>
+    <Entrance preset={entrance} style={[looks.root, style]}>
       <View style={looks.root}>{children}</View>
     </Entrance>
   )
 }
 
-function FilterBarContent({ children }: FilterBarSlotProps) {
+function FilterBarContent({ children, style }: FilterBarSlotProps) {
   const looks = useLooks(describeLooks)
 
-  return <View style={looks.content}>{children}</View>
+  return <View style={[looks.content, style]}>{children}</View>
 }
 
-function FilterBarActions({ children }: FilterBarSlotProps) {
+function FilterBarActions({ children, style }: FilterBarSlotProps) {
   const looks = useLooks(describeLooks)
 
-  return <View style={looks.actions}>{children}</View>
+  return <View style={[looks.actions, style]}>{children}</View>
 }
 
 function FilterBarClause({
@@ -77,6 +93,7 @@ function FilterBarClause({
   pickedLabel,
   removeLabel,
   onRemove,
+  style,
 }: FilterBarClauseProps) {
   const looks = useLooks(describeLooks)
   const theme = useTheme()
@@ -95,7 +112,7 @@ function FilterBarClause({
   }
 
   return (
-    <View style={looks.clause}>
+    <View style={[looks.clause, style]}>
       {segments.map(function showSegment(segment) {
         return (
           <View key={segment.key} style={looks.clauseSegment}>
@@ -118,7 +135,7 @@ function FilterBarClause({
   )
 }
 
-function FilterBarDate({ label, onPress }: FilterBarDateProps) {
+function FilterBarDate({ label, onPress, style }: FilterBarDateProps) {
   const looks = useLooks(describeLooks)
 
   function handlePress() {
@@ -133,10 +150,10 @@ function FilterBarDate({ label, onPress }: FilterBarDateProps) {
 
   function pickDateLook({ pressed }: PressState) {
     if (pressed) {
-      return [looks.segment, looks.pressed]
+      return [looks.segment, looks.pressed, style]
     }
 
-    return looks.segment
+    return [looks.segment, style]
   }
 
   return (
@@ -151,27 +168,32 @@ function FilterBarDate({ label, onPress }: FilterBarDateProps) {
   )
 }
 
-function FilterBarPeriod({ label, isChosen, onPress }: FilterBarPeriodProps) {
+function FilterBarPeriod({
+  label,
+  selected,
+  onPress,
+  style,
+}: FilterBarPeriodProps) {
   const looks = useLooks(describeLooks)
-  const plateLook = pickPeriodPlate(isChosen, looks)
+  const plateLook = pickPeriodPlate(selected, looks)
 
   return (
     <Pressable
       accessibilityLabel={label}
       accessibilityRole="button"
-      accessibilityState={{ selected: isChosen }}
+      accessibilityState={{ selected }}
       onPress={onPress}
-      style={plateLook}
+      style={[plateLook, style]}
     >
       <Text style={looks.segmentLabel}>{label}</Text>
     </Pressable>
   )
 }
 
-function FilterBarMenu({ children }: FilterBarSlotProps) {
+function FilterBarMenu({ children, style }: FilterBarSlotProps) {
   const looks = useLooks(describeLooks)
 
-  return <View style={looks.menu}>{children}</View>
+  return <View style={[looks.menu, style]}>{children}</View>
 }
 
 const hairlineWidth = 1

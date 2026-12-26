@@ -26,7 +26,7 @@
   "labelApi": "layout=\"label\"",
   "installCommand": "npx base-native add section-header",
   "manualImport": "import { SectionHeader } from 'base-native/section-header'",
-  "codeSample": "import { SectionHeader } from 'base-native/section-header'\n\nexport function SectionHeaderSample() {\n  return (\n    <SectionHeader\n      actions={[{\n          id: \"Label\",\n          label: \"Name\",\n          variant: \"primary\"\n        }]}\n      layout=\"buttons\"\n      requiredMark=\"Label\"\n      search={{ label: \"Name\", placeholder: \"Type here\" }}\n      supporting=\"Label\"\n      tabs={[{ id: \"Label\", label: \"Name\" }]}\n      title=\"Title\"\n    />\n  )\n}",
+  "codeSample": "import { SectionHeader } from 'base-native/section-header'\n\nexport function SectionHeaderSample() {\n  return (\n    <SectionHeader\n      actions={[{\n          id: \"Label\",\n          label: \"Name\",\n          variant: \"primary\"\n        }]}\n      layout=\"buttons\"\n      requiredMark=\"Label\"\n      search={{ label: \"Name\", placeholder: \"Type here\" }}\n      description=\"Label\"\n      tabs={[{ id: \"Label\", label: \"Name\" }]}\n      title=\"Title\"\n    />\n  )\n}",
   "api": [
     {
       "name": "actions",
@@ -54,7 +54,7 @@
       "notes": "Extra layout on the root."
     },
     {
-      "name": "supporting",
+      "name": "description",
       "kind": "string",
       "notes": "Smaller line of text under the title. Required."
     },

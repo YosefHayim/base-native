@@ -34,7 +34,7 @@ export function AspectRatioShowcase() {
         key={crop.label}
         label={crop.label}
         onPress={chooseCrop}
-        size="small"
+        size="sm"
         variant={pickVariant(crop.label == chosenCrop.label)}
       />
     )

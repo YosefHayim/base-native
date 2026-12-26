@@ -1,6 +1,6 @@
 import {
   type PullCues,
-  type PullPhase,
+  type PullStatus,
   PullToRefresh,
 } from 'base-native/pull-to-refresh'
 import { theme } from 'base-native/theme'
@@ -15,7 +15,7 @@ installThemeColors()
 interface PullSample {
   api: string
   name: string
-  phase: PullPhase
+  phase: PullStatus
 }
 
 const PULL_CUES: PullCues = {
@@ -61,7 +61,7 @@ function showPullSample(sample: PullSample) {
       name={sample.name}
       span="third"
     >
-      <PullToRefresh cues={PULL_CUES} entrance="none" phase={sample.phase}>
+      <PullToRefresh cues={PULL_CUES} entrance="none" status={sample.phase}>
         <PullFeed />
       </PullToRefresh>
     </SampleCase>

@@ -26,7 +26,7 @@
   "moreRan": "More ran.",
   "installCommand": "npx base-native add speed-dial",
   "manualImport": "import { SpeedDial } from 'base-native/speed-dial'",
-  "codeSample": "import { SpeedDial } from 'base-native/speed-dial'\n\nexport function SpeedDialSample() {\n  return (\n    <SpeedDial\n      buttons={[\n        { id: 'search', icon: 'search', label: 'Search' },\n        { id: 'add', icon: 'plus', label: 'Add' },\n        { id: 'more', icon: 'ellipsis', label: 'More' },\n      ]}\n      openLabel=\"Open the speed dial\"\n      shutLabel=\"Close the speed dial\"\n    />\n  )\n}",
+  "codeSample": "import { SpeedDial } from 'base-native/speed-dial'\n\nexport function SpeedDialSample() {\n  return (\n    <SpeedDial\n      buttons={[\n        { id: 'search', icon: 'search', label: 'Search' },\n        { id: 'add', icon: 'plus', label: 'Add' },\n        { id: 'more', icon: 'ellipsis', label: 'More' },\n      ]}\n      openLabel=\"Open the speed dial\"\n      closeLabel=\"Close the speed dial\"\n    />\n  )\n}",
   "api": [
     {
       "name": "buttons",
@@ -54,9 +54,14 @@
       "notes": "Spoken name of the round button while the dial is shut."
     },
     {
-      "name": "shutLabel",
+      "name": "closeLabel",
       "kind": "string",
       "notes": "Spoken name of the round button and the scrim while the dial is open."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outer place that holds the dial."
     },
     {
       "name": "entrance",

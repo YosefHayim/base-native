@@ -83,21 +83,21 @@ export const Link: Story = {
 export const Disabled: Story = {
   args: {
     label: en.buttonDisabled,
-    isDisabled: true,
+    disabled: true,
   },
 }
 
 export const ExtraSmall: Story = {
   args: {
     label: en.buttonExtraSmall,
-    size: 'extraSmall',
+    size: 'xs',
   },
 }
 
 export const Large: Story = {
   args: {
     label: en.buttonLarge,
-    size: 'large',
+    size: 'lg',
   },
 }
 

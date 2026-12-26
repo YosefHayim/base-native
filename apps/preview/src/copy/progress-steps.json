@@ -8,25 +8,25 @@
     {
       "id": "received",
       "name": "Dropped off",
-      "supporting": "Monday 12 April, rear brake and chain",
+      "description": "Monday 12 April, rear brake and chain",
       "mark": "1"
     },
     {
       "id": "workshop",
       "name": "In the workshop",
-      "supporting": "Sam is fitting a new chain",
+      "description": "Sam is fitting a new chain",
       "mark": "2"
     },
     {
       "id": "testing",
       "name": "Test ride",
-      "supporting": "A short loop to check the brakes",
+      "description": "A short loop to check the brakes",
       "mark": "3"
     },
     {
       "id": "ready",
       "name": "Ready to collect",
-      "supporting": "$68.00, open until 18:00",
+      "description": "$68.00, open until 18:00",
       "mark": "4"
     }
   ],
@@ -48,31 +48,31 @@
     {
       "id": "draft",
       "name": "Draft",
-      "supporting": "Write the note in your own words",
+      "description": "Write the note in your own words",
       "mark": "D"
     },
     {
       "id": "review",
       "name": "Review",
-      "supporting": "Read it once before you send it",
+      "description": "Read it once before you send it",
       "mark": "R"
     },
     {
       "id": "share",
       "name": "Share",
-      "supporting": "Send it to the people who asked",
+      "description": "Send it to the people who asked",
       "mark": "S"
     },
     {
       "id": "file",
       "name": "File",
-      "supporting": "Keep a copy with the other notes",
+      "description": "Keep a copy with the other notes",
       "mark": "F"
     }
   ],
   "installCommand": "npx base-native add progress-steps",
   "manualImport": "import { ProgressSteps } from 'base-native/progress-steps'",
-  "codeSample": "import { ProgressSteps } from 'base-native/progress-steps'\n\nconst steps = [\n  { id: 'draft', mark: 'D', name: 'Draft', supporting: 'Write the note' },\n  { id: 'send', mark: 'S', name: 'Send', supporting: 'Share it' },\n]\n\nexport function ProgressStepsSample() {\n  return (\n    <ProgressSteps\n      currentLead=\"Current step\"\n      layout=\"horizontal\"\n      startingId=\"draft\"\n      steps={steps}\n    />\n  )\n}",
+  "codeSample": "import { ProgressSteps } from 'base-native/progress-steps'\n\nconst steps = [\n  { id: 'draft', mark: 'D', name: 'Draft', description: 'Write the note' },\n  { id: 'send', mark: 'S', name: 'Send', description: 'Share it' },\n]\n\nexport function ProgressStepsSample() {\n  return (\n    <ProgressSteps\n      currentLead=\"Current step\"\n      layout=\"horizontal\"\n      defaultValue=\"draft\"\n      steps={steps}\n    />\n  )\n}",
   "api": [
     {
       "name": "currentLead",
@@ -85,7 +85,7 @@
       "notes": "Lays the steps across or down, and picks their look. Required."
     },
     {
-      "name": "startingId",
+      "name": "defaultValue",
       "kind": "string",
       "notes": "Id of the step that is current at first. Required."
     },

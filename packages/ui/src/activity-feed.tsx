@@ -52,8 +52,9 @@ interface ActivityFeedItemProps {
   message?: string | null
   fileName?: string | null
   fileKind?: string
-  isUnread?: boolean
-  isConnectorShown?: boolean
+  unread?: boolean
+  showConnector?: boolean
+  style?: StyleProp<ViewStyle>
 }
 
 interface ActivityFeedProps {
@@ -84,7 +85,7 @@ function ActivityFileName({ fileName, fileKind }: ActivityFileNameProps) {
 
   return (
     <View style={looks.fileLine}>
-      <FileIcon kind={fileKind} size="s" />
+      <FileIcon kind={fileKind} size="sm" />
       <Text numberOfLines={1} style={looks.fileName}>
         {fileName}
       </Text>
@@ -128,8 +129,9 @@ export function ActivityFeedItem({
   message = null,
   fileName = null,
   fileKind = 'document',
-  isUnread = false,
-  isConnectorShown = false,
+  unread: isUnread = false,
+  showConnector: isConnectorShown = false,
+  style,
 }: ActivityFeedItemProps) {
   const looks = useLooks(describeLooks)
   const [isStillUnread, setIsStillUnread] = useState(isUnread)
@@ -141,10 +143,10 @@ export function ActivityFeedItem({
 
   function pickActivityLook({ pressed }: { pressed: boolean }) {
     if (pressed) {
-      return [looks.activity, looks.activityPressed]
+      return [looks.activity, looks.activityPressed, style]
     }
 
-    return looks.activity
+    return [looks.activity, style]
   }
 
   return (
@@ -155,7 +157,7 @@ export function ActivityFeedItem({
       onPress={markRead}
     >
       <View style={looks.rail}>
-        <Avatar size="default">
+        <Avatar size="md">
           <AvatarFallback>{initial}</AvatarFallback>
         </Avatar>
         <ActivityConnector isConnectorShown={isConnectorShown} />
@@ -229,7 +231,7 @@ export function ActivityFeed({
     index: number,
   ): ReactElement {
     const isConnectorShown = readIsConnectorShown(index)
-    const activity = cloneElement(child, { isConnectorShown })
+    const activity = cloneElement(child, { showConnector: isConnectorShown })
     const isSeparatorShown = readIsSeparatorShown(index)
 
     if (isSeparatorShown) {
@@ -268,7 +270,7 @@ const unreadDotRadius = unreadDotSide / 2
 const pressedOpacity = 0.7
 
 function describeLooks(theme: Theme) {
-  const avatarSide = pickAvatarSize('default', theme)
+  const avatarSide = pickAvatarSize('md', theme)
 
   const looks = StyleSheet.create({
     stacked: {

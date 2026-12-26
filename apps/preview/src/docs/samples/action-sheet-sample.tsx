@@ -21,7 +21,7 @@ export function ActionSheetSample() {
         <View style={looks.sheet}>
           <ActionSheetGroup>
             <ActionSheetChoice label={copy.share} />
-            <ActionSheetChoice label={copy.remove} tone="destructive" />
+            <ActionSheetChoice label={copy.remove} variant="destructive" />
           </ActionSheetGroup>
           <ActionSheetCancel label={copy.cancel} />
         </View>

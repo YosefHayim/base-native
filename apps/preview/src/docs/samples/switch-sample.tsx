@@ -10,7 +10,11 @@ export function SwitchSample() {
   return (
     <View style={looks.line}>
       <Text style={looks.label}>{en.switchLabel}</Text>
-      <Switch entrance="none" isOn={false} onToggle={handleSwitchToggle} />
+      <Switch
+        entrance="none"
+        checked={false}
+        onCheckedChange={handleSwitchToggle}
+      />
     </View>
   )
 }

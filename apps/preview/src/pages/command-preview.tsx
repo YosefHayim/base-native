@@ -162,7 +162,7 @@ function showCommandPart(part: CommandPart) {
     <CommandItem
       key={part.commandKey}
       value={part.commandName}
-      onSelect={part.onPick}
+      onPress={part.onPick}
     >
       <Text style={looks.commandName}>{part.commandName}</Text>
       <CommandShortcut>{part.shortcut}</CommandShortcut>
@@ -197,7 +197,7 @@ function CommandMenuShell({
   startingQuery = '',
 }: CommandMenuShellProps) {
   return (
-    <Command entrance="none" startingQuery={startingQuery} style={looks.menu}>
+    <Command entrance="none" defaultQuery={startingQuery} style={looks.menu}>
       <CommandInput />
 
       <CommandList>
@@ -469,11 +469,11 @@ export function CommandGroups(): ReactElement {
           <CommandGroup>
             <Text style={looks.groupLabel}>{copy.groupsFirstHeading}</Text>
 
-            <CommandItem value={copy.groupsInbox} onSelect={pickPlace}>
+            <CommandItem value={copy.groupsInbox} onPress={pickPlace}>
               <Text style={looks.commandName}>{copy.groupsInbox}</Text>
             </CommandItem>
 
-            <CommandItem value={copy.groupsDrafts} onSelect={pickPlace}>
+            <CommandItem value={copy.groupsDrafts} onPress={pickPlace}>
               <Text style={looks.commandName}>{copy.groupsDrafts}</Text>
             </CommandItem>
           </CommandGroup>
@@ -483,12 +483,12 @@ export function CommandGroups(): ReactElement {
           <CommandGroup>
             <Text style={looks.groupLabel}>{copy.groupsSecondHeading}</Text>
 
-            <CommandItem value={copy.groupsRename} onSelect={pickRename}>
+            <CommandItem value={copy.groupsRename} onPress={pickRename}>
               <Text style={looks.commandName}>{copy.groupsRename}</Text>
               <CommandShortcut>{copy.groupsRenameShortcut}</CommandShortcut>
             </CommandItem>
 
-            <CommandItem value={copy.groupsDuplicate} onSelect={pickDuplicate}>
+            <CommandItem value={copy.groupsDuplicate} onPress={pickDuplicate}>
               <Text style={looks.commandName}>{copy.groupsDuplicate}</Text>
               <CommandShortcut>{copy.groupsDuplicateShortcut}</CommandShortcut>
             </CommandItem>

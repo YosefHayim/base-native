@@ -11,7 +11,7 @@ function returnsTheSmallBox() {
 }
 
 function returnsTheDefaultBox() {
-  const size = 'default' as const
+  const size = 'md' as const
 
   const spinnerBox = pickSpinnerBox(size)
 

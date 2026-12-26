@@ -48,12 +48,12 @@ function NumberedPages() {
   return (
     <PaginationNumbered
       currentLabel={currentPage}
-      isFramed={false}
+      framed={false}
       nextLabel={nextLabel}
-      onPickPage={handlePagePress}
+      onPageChange={handlePagePress}
       pageLabels={NUMBERED_PAGE_LABELS}
       previousLabel={previousLabel}
-      showsBreak={true}
+      showBreak={true}
       style={looks.bar}
     />
   )
@@ -71,7 +71,7 @@ function DotPages() {
       currentLabel={currentPage}
       pages={DOT_PAGES}
       style={looks.bar}
-      onPickPage={handlePagePress}
+      onPageChange={handlePagePress}
     />
   )
 }
@@ -96,10 +96,10 @@ function MinimalPages() {
     <PaginationMinimal
       align="center"
       caption={caption}
-      isFramed={false}
+      framed={false}
       nextLabel={copy.next}
-      onPressNext={goToNextPage}
-      onPressPrevious={goToPreviousPage}
+      onNextPress={goToNextPage}
+      onPreviousPress={goToPreviousPage}
       previousLabel={copy.previous}
     />
   )
@@ -113,7 +113,7 @@ function ButtonGroupPages() {
       align="center"
       currentLabel={currentPage}
       nextLabel={copy.next}
-      onPickPage={setCurrentPage}
+      onPageChange={setCurrentPage}
       pageLabels={SHORT_PAGE_LABELS}
       previousLabel={copy.previous}
     />
@@ -136,12 +136,12 @@ function AdvancedPages() {
     <PaginationAdvanced
       caption={caption}
       currentLabel={currentPage}
-      isCentered={false}
+      centered={false}
       nextLabel={nextLabel}
-      onPickPage={setCurrentPage}
+      onPageChange={setCurrentPage}
       pageLabels={SHORT_PAGE_LABELS}
       previousLabel={previousLabel}
-      showsBreak={false}
+      showBreak={false}
       style={looks.wrapping}
     />
   )

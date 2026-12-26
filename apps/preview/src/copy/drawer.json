@@ -52,6 +52,11 @@
       "notes": "What the control draws."
     },
     {
+      "name": "Drawer style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout around the trigger in the page."
+    },
+    {
       "name": "Drawer entrance",
       "kind": "none | fade | rise",
       "notes": "Default rise. Plays when it mounts."

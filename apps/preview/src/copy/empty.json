@@ -108,7 +108,7 @@
     {
       "name": "EmptyMedia variant",
       "kind": "default | icon",
-      "notes": "Uses the size or look named default when left out."
+      "notes": "Default default."
     },
     {
       "name": "EmptyTitle children",

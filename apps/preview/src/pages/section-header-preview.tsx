@@ -58,7 +58,7 @@ function showSectionHeaderSample(sample: SectionHeaderSample) {
         layout={sample.layout}
         requiredMark={sample.requiredMark}
         search={null}
-        supporting={sample.supporting}
+        description={sample.supporting}
         tabs={null}
         title={sample.title}
       />

@@ -17,7 +17,7 @@ import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
 export type IllustrationSubject = 'box' | 'cloud' | 'credit-card' | 'documents'
-export type IllustrationState = 'empty' | 'error'
+export type IllustrationStatus = 'empty' | 'error'
 
 export {
   type IllustrationDesign,
@@ -28,7 +28,7 @@ export {
 export interface IllustrationProps {
   subject: IllustrationSubject
   size?: IllustrationSize
-  state?: IllustrationState
+  status?: IllustrationStatus
   children?: ReactNode
   label?: string | null
   style?: StyleProp<ViewStyle>
@@ -38,12 +38,12 @@ export interface IllustrationProps {
 export interface IllustrationIconProps {
   subject: IllustrationSubject
   size?: IllustrationSize
-  state?: IllustrationState
+  status?: IllustrationStatus
 }
 
 interface BackdropProps {
   design: IllustrationDesign
-  state: IllustrationState
+  state: IllustrationStatus
 }
 
 interface RingProps {
@@ -60,7 +60,7 @@ interface SparkleProps {
 
 interface ArtProps {
   design: IllustrationLayout
-  state: IllustrationState
+  state: IllustrationStatus
   children: ReactNode
 }
 
@@ -227,11 +227,11 @@ function drawSubjectArt(
 export function IllustrationIcon({
   subject,
   size = 'md',
-  state = 'empty',
+  status = 'empty',
 }: IllustrationIconProps) {
   const theme = useTheme()
   const design = readIllustrationDesign(size)
-  const accent = state == 'error' ? theme.destructive : theme.foreground
+  const accent = status == 'error' ? theme.destructive : theme.foreground
 
   return (
     <Svg height={design.mark} viewBox={design.markViewBox} width={design.mark}>
@@ -257,7 +257,7 @@ function IllustrationArt({ design, state, children }: ArtProps) {
 export function Illustration({
   subject,
   size = 'md',
-  state = 'empty',
+  status = 'empty',
   children,
   label = null,
   style,
@@ -267,10 +267,10 @@ export function Illustration({
   const design = readIllustrationDesign(size)
   const frameLook = pickFrameLook(design)
   const icon = children ?? (
-    <IllustrationIcon size={size} state={state} subject={subject} />
+    <IllustrationIcon size={size} status={status} subject={subject} />
   )
   const art = (
-    <IllustrationArt design={design} state={state}>
+    <IllustrationArt design={design} state={status}>
       {icon}
     </IllustrationArt>
   )
@@ -422,7 +422,7 @@ function pickFrameLook(design: IllustrationLayout): ViewStyle {
 
 function pickPlateLook(
   design: IllustrationLayout,
-  state: IllustrationState,
+  state: IllustrationStatus,
   looks: Looks,
 ): StyleProp<ViewStyle> {
   const stateLook = state == 'error' ? looks.plateError : looks.plateEmpty

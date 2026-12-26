@@ -97,7 +97,7 @@
     {
       "name": "TabsList variant",
       "kind": "default | line | brand | gray | border | minimal | underline",
-      "notes": "Uses the size or look named default when left out."
+      "notes": "Default default."
     },
     {
       "name": "TabsTrigger value",

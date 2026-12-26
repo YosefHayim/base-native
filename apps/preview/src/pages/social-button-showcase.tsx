@@ -39,7 +39,7 @@ export function SocialButtonShowcase() {
         <Button
           entrance="none"
           label={copy.showcaseSignOut}
-          size="large"
+          size="lg"
           variant="outline"
           onPress={handleSignOut}
         />
@@ -59,21 +59,21 @@ export function SocialButtonShowcase() {
           entrance="none"
           label={copy.showcaseGoogle}
           platform="google"
-          tone="color"
+          variant="color"
           onPress={handleGoogle}
         />
         <SocialButton
           entrance="none"
           label={copy.showcaseApple}
           platform="apple"
-          tone="color"
+          variant="color"
           onPress={handleApple}
         />
         <SocialButton
           entrance="none"
           label={copy.showcaseGithub}
           platform="github"
-          tone="color"
+          variant="color"
           onPress={handleGithub}
         />
       </View>

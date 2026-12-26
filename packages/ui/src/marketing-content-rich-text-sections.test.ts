@@ -3,8 +3,8 @@ import { describe, expect, test, vi } from 'vitest'
 import { pressButton } from '../press-button'
 import {
   MARKETING_CONTENT_VARIANTS,
+  type MarketingContentLayout,
   MarketingContentSection,
-  type MarketingContentVariant,
   readContentLayout,
 } from './marketing-content-rich-text-sections'
 
@@ -12,7 +12,7 @@ function listsAllTwentyTwoDesigns() {
   expect(MARKETING_CONTENT_VARIANTS).toHaveLength(22)
 }
 
-function hasNoLayout(variant: MarketingContentVariant) {
+function hasNoLayout(variant: MarketingContentLayout) {
   return readContentLayout(variant) == null
 }
 
@@ -128,7 +128,7 @@ function tellsTheAppWhenTheMainButtonIsPressed() {
   const section = MarketingContentSection({
     content,
     onPrimaryPress,
-    variant: 'simple05',
+    layout: 'simple05',
   })
 
   pressButton(section, 'Open week view')

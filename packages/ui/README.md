@@ -38,7 +38,7 @@ You get a primary button. Browse every control in the [gallery](https://yosefhay
 
 ### Add a control
 
-Run `npx base-native add <name>` from your app root. Every published name is listed below. Each command copies that file and its local imports into `components/ui/`, so you can edit the control instead of wrapping it.
+Run `npx base-native add <name>` from your app root. Every published name is listed below. Each command copies that file and its local imports into `components/ui/`, so you can edit the control instead of wrapping it. A file you changed, or copied from an older version, stays as it is, and the command lists it. Add `--replace` to take the new version of those too.
 
 ### Use a control
 
@@ -52,9 +52,17 @@ export function SaveButton() {
 }
 ```
 
-`Button` takes `variant` (`primary`, `destructive`, `outline`, `secondary`, `ghost`, or `link`) and `size` (`extraSmall`, `small`, `medium`, `large`, or an icon size).
+`Button` takes `variant` (`primary`, `destructive`, `outline`, `secondary`, `ghost`, or `link`) and `size` (`xs`, `sm`, `md`, `lg`, or an icon size).
 
-A text field takes `label`, `typedText`, `placeholder`, and `onType`. A switch takes `isOn` and `onToggle`. A dialog takes `isOpen`, `onOpenChange`, `title`, `message`, `closeLabel`, and `children`. There is no `className` and no `asChild`.
+Every control uses the same names:
+
+- `value`, `defaultValue` and `onValueChange` for what is chosen. A text field has `onChangeText`, and a switch has `checked` and `onCheckedChange`.
+- `open`, `defaultOpen` and `onOpenChange` for what opens.
+- `variant` for how it is colored, `layout` for how it is arranged, `size` for how big it is.
+- `label`, `title` and `description` for its words. `disabled` and `invalid` for its state.
+- `style` for the outside of the control.
+
+There is no `className` and no `asChild`. Coming from version 2? See [what each setting is called now](https://github.com/YosefHayim/base-native/blob/main/UPGRADING.md).
 
 ### Set your theme
 

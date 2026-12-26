@@ -48,11 +48,11 @@ interface PageHeaderProps {
   primaryLabel: string
   secondaryLabel: string
   style?: StyleProp<ViewStyle>
-  supporting: string
+  description: string
   title: string
   entrance?: EntrancePreset
-  onPressPrimary?: () => void
-  onPressSecondary?: () => void
+  onPrimaryPress?: () => void
+  onSecondaryPress?: () => void
 }
 
 interface PageHeaderButton {
@@ -230,11 +230,11 @@ export function PageHeader({
   primaryLabel,
   secondaryLabel,
   style,
-  supporting,
+  description,
   title,
   entrance = 'rise',
-  onPressPrimary = ignorePress,
-  onPressSecondary = ignorePress,
+  onPrimaryPress = ignorePress,
+  onSecondaryPress = ignorePress,
 }: PageHeaderProps) {
   const looks = useLooks(describeLooks)
   const showsBanner = layoutShowsBanner(layout)
@@ -249,13 +249,13 @@ export function PageHeader({
     {
       id: 'secondary',
       label: secondaryLabel,
-      onPress: onPressSecondary,
+      onPress: onSecondaryPress,
       variant: 'secondary',
     },
     {
       id: 'primary',
       label: primaryLabel,
-      onPress: onPressPrimary,
+      onPress: onPrimaryPress,
       variant: 'primary',
     },
   ]
@@ -265,7 +265,7 @@ export function PageHeader({
       buttons: headerButtons,
       isCentered,
       picture: shownAvatar,
-      supporting,
+      supporting: description,
       title,
     },
     looks,

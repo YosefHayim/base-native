@@ -8,9 +8,9 @@ export function MarketingBlogSectionsShowcase() {
     <MarketingSheet>
       <MarketingBlogSections
         copy={copy.showcase}
-        design="simple03"
+        layout="simple03"
         entrance="none"
-        isFramed={false}
+        framed={false}
       />
     </MarketingSheet>
   )

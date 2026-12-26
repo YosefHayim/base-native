@@ -20,7 +20,7 @@ type ToggleGroupOrientation = 'horizontal' | 'vertical'
 
 type ToggleVariant = 'default' | 'outline'
 
-type ToggleSize = 'default' | 'sm' | 'lg'
+type ToggleSize = 'md' | 'sm' | 'lg'
 
 type TogglePlace = 'separate' | 'solo' | 'leading' | 'middle' | 'trailing'
 
@@ -114,7 +114,7 @@ export function ToggleGroup(groupProps: ToggleGroupProps) {
   const isGroupDisabled = groupProps.disabled == true
 
   const variant = groupProps.variant ?? 'default'
-  const size = groupProps.size ?? 'default'
+  const size = groupProps.size ?? 'md'
   const orientation = groupProps.orientation ?? 'horizontal'
   const spacing = groupProps.spacing ?? JOINED_SPACING
   const isJoined = spacing == JOINED_SPACING

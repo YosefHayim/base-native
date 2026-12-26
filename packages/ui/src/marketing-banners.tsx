@@ -16,7 +16,7 @@ import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
 export type MarketingBannerWidth = 'standard' | 'fullWidth'
 
-export type MarketingBannerTheme = 'default' | 'brand'
+export type MarketingBannerVariant = 'default' | 'brand'
 
 export type MarketingBannerContent =
   'textField' | 'singleAction' | 'dualAction' | 'slim' | 'countdown'
@@ -29,10 +29,10 @@ export interface BannerCountdownPart {
 
 interface BannerBase {
   width: MarketingBannerWidth
-  theme: MarketingBannerTheme
+  variant: MarketingBannerVariant
   eyebrow?: string
   title: string
-  supporting: string
+  description: string
   entrance?: EntrancePreset
   style?: StyleProp<ViewStyle>
 }
@@ -267,7 +267,7 @@ function showIntro(
         {banner.title}
       </Text>
       <Text style={[looks.supporting, { color: palette.supporting }]}>
-        {banner.supporting}
+        {banner.description}
       </Text>
     </View>
   )
@@ -352,7 +352,7 @@ export function MarketingBanner(banner: MarketingBannerProps) {
   const looks = useLooks(describeLooks)
   const theme = useTheme()
   const entrance = banner.entrance ?? 'rise'
-  const palette = pickBannerPalette(banner.theme, theme)
+  const palette = pickBannerPalette(banner.variant, theme)
   const widthLook = pickWidthLook(banner.width, looks)
   const innerLook = banner.content == 'slim' ? looks.slimInner : looks.inner
 
@@ -521,7 +521,7 @@ function describeLooks(theme: Theme) {
 type Looks = ReturnType<typeof describeLooks>
 
 export function pickBannerPalette(
-  themeMode: MarketingBannerTheme,
+  themeMode: MarketingBannerVariant,
   theme: Theme,
 ): BannerPalette {
   const isBrand = themeMode == 'brand'

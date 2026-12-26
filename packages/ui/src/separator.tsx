@@ -7,7 +7,7 @@ import { prepareLooks, useLooks } from './theme-provider'
 
 export type SeparatorOrientation = 'horizontal' | 'vertical'
 
-export type ContentDividerKind = 'singleLine' | 'dualLine' | 'backgroundFill'
+export type ContentDividerVariant = 'singleLine' | 'dualLine' | 'backgroundFill'
 
 interface SeparatorProps {
   orientation?: SeparatorOrientation
@@ -18,7 +18,8 @@ interface SeparatorProps {
 
 interface ContentDividerProps {
   children: ReactNode
-  kind: ContentDividerKind
+  variant: ContentDividerVariant
+  style?: StyleProp<ViewStyle>
 }
 
 interface DividerRuleProps {
@@ -59,14 +60,15 @@ export function Separator({
 
 export function ContentDivider({
   children,
-  kind,
+  variant,
+  style,
 }: ContentDividerProps): ReactElement {
   const looks = useLooks(describeLooks)
 
-  switch (kind) {
+  switch (variant) {
     case 'singleLine':
       return (
-        <View style={looks.singleLine}>
+        <View style={[looks.singleLine, style]}>
           <DividerRule style={looks.sideRule} />
           {children}
           <DividerRule style={looks.sideRule} />
@@ -75,7 +77,7 @@ export function ContentDivider({
 
     case 'dualLine':
       return (
-        <View style={looks.dualLine}>
+        <View style={[looks.dualLine, style]}>
           <DividerRule style={looks.horizontal} />
           <View style={looks.centeredChild}>{children}</View>
           <DividerRule style={looks.horizontal} />
@@ -83,7 +85,7 @@ export function ContentDivider({
       )
 
     case 'backgroundFill':
-      return <View style={looks.backgroundFill}>{children}</View>
+      return <View style={[looks.backgroundFill, style]}>{children}</View>
   }
 }
 

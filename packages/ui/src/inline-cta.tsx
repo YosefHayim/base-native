@@ -1,5 +1,12 @@
 import { type ReactElement, useState } from 'react'
-import { type LayoutChangeEvent, StyleSheet, Text, View } from 'react-native'
+import {
+  type LayoutChangeEvent,
+  type StyleProp,
+  StyleSheet,
+  Text,
+  View,
+  type ViewStyle,
+} from 'react-native'
 
 import { Button } from './button'
 import { Entrance, type EntrancePreset } from './entrance'
@@ -8,31 +15,31 @@ import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 
 interface InlineCtaActions {
-  onPressSecondary?: () => void
-  onPressPrimary?: () => void
+  onSecondaryPress?: () => void
+  onPrimaryPress?: () => void
   layout: 'actions'
   title: string
-  supporting: string
+  description: string
   secondaryLabel: string
   primaryLabel: string
   entrance?: EntrancePreset
 }
 
 interface InlineCtaImage {
-  onPressPrimary?: () => void
+  onPrimaryPress?: () => void
   layout: 'image'
   title: string
-  supporting: string
+  description: string
   imageLabel: string
   primaryLabel: string
   entrance?: EntrancePreset
 }
 
 interface InlineCtaEmail {
-  onSubmitAddress?: (address: string) => void
+  onSubmit?: (address: string) => void
   layout: 'email'
   title: string
-  supporting: string
+  description: string
   fieldLabel: string
   placeholder: string
   submitLabel: string
@@ -41,7 +48,7 @@ interface InlineCtaEmail {
 }
 
 interface InlineCtaChangePlan {
-  onPressPrimary?: () => void
+  onPrimaryPress?: () => void
   layout: 'changePlan'
   title: string
   planName: string
@@ -50,7 +57,7 @@ interface InlineCtaChangePlan {
 }
 
 interface InlineCtaUpgrade {
-  onPressPrimary?: () => void
+  onPrimaryPress?: () => void
   layout: 'upgrade'
   title: string
   priceLine: string
@@ -59,7 +66,7 @@ interface InlineCtaUpgrade {
 }
 
 interface InlineCtaPayment {
-  onPressPrimary?: () => void
+  onPrimaryPress?: () => void
   layout: 'payment'
   title: string
   cardLine: string
@@ -68,7 +75,7 @@ interface InlineCtaPayment {
 }
 
 interface InlineCtaReceipt {
-  onPressPrimary?: () => void
+  onPrimaryPress?: () => void
   layout: 'receipt'
   title: string
   fileName: string
@@ -76,14 +83,20 @@ interface InlineCtaReceipt {
   entrance?: EntrancePreset
 }
 
-export type InlineCtaProps =
-  | InlineCtaActions
-  | InlineCtaImage
-  | InlineCtaEmail
-  | InlineCtaChangePlan
-  | InlineCtaUpgrade
-  | InlineCtaPayment
-  | InlineCtaReceipt
+interface InlineCtaPlacement {
+  style?: StyleProp<ViewStyle>
+}
+
+export type InlineCtaProps = InlineCtaPlacement &
+  (
+    | InlineCtaActions
+    | InlineCtaImage
+    | InlineCtaEmail
+    | InlineCtaChangePlan
+    | InlineCtaUpgrade
+    | InlineCtaPayment
+    | InlineCtaReceipt
+  )
 
 interface EmailDraft {
   typedAddress: string
@@ -109,7 +122,7 @@ function showCtaButton(actionButton: CtaButton) {
       key={actionButton.id}
       label={actionButton.label}
       onPress={actionButton.onPress}
-      size="small"
+      size="sm"
       variant={actionButton.variant}
     />
   )
@@ -120,13 +133,13 @@ function showActions(actions: InlineCtaActions, looks: Looks): ReactElement {
     {
       id: 'secondary',
       label: actions.secondaryLabel,
-      onPress: actions.onPressSecondary ?? ignorePress,
+      onPress: actions.onSecondaryPress ?? ignorePress,
       variant: 'secondary',
     },
     {
       id: 'primary',
       label: actions.primaryLabel,
-      onPress: actions.onPressPrimary ?? ignorePress,
+      onPress: actions.onPrimaryPress ?? ignorePress,
       variant: 'primary',
     },
   ]
@@ -137,7 +150,7 @@ function showActions(actions: InlineCtaActions, looks: Looks): ReactElement {
     <View style={looks.beside}>
       <View style={looks.copy}>
         <Text style={looks.title}>{actions.title}</Text>
-        <Text style={looks.supporting}>{actions.supporting}</Text>
+        <Text style={looks.supporting}>{actions.description}</Text>
       </View>
 
       <View style={looks.buttons}>{shownButtons}</View>
@@ -154,13 +167,13 @@ function showImage(image: InlineCtaImage, looks: Looks): ReactElement {
 
       <View style={looks.copy}>
         <Text style={looks.title}>{image.title}</Text>
-        <Text style={looks.supporting}>{image.supporting}</Text>
+        <Text style={looks.supporting}>{image.description}</Text>
       </View>
 
       <Button
         label={image.primaryLabel}
-        onPress={image.onPressPrimary ?? ignorePress}
-        size="small"
+        onPress={image.onPrimaryPress ?? ignorePress}
+        size="sm"
       />
     </View>
   )
@@ -190,11 +203,11 @@ function showEmailFollowUp(
     <View onLayout={draft.onFieldLineLayout} style={looks.fieldLine}>
       <View style={looks.grow}>
         <TextField
-          fieldKind="email"
+          kind="email"
           label={email.fieldLabel}
           placeholder={email.placeholder}
-          typedText={draft.typedAddress}
-          onType={draft.onTypeAddress}
+          value={draft.typedAddress}
+          onChangeText={draft.onTypeAddress}
         />
       </View>
 
@@ -213,7 +226,7 @@ function showEmail(
   return (
     <View style={looks.stack}>
       <Text style={looks.title}>{email.title}</Text>
-      <Text style={looks.supporting}>{email.supporting}</Text>
+      <Text style={looks.supporting}>{email.description}</Text>
       {followUp}
     </View>
   )
@@ -228,8 +241,8 @@ function showChangePlan(plan: InlineCtaChangePlan, looks: Looks): ReactElement {
         <Text style={looks.planName}>{plan.planName}</Text>
         <Button
           label={plan.primaryLabel}
-          onPress={plan.onPressPrimary ?? ignorePress}
-          size="small"
+          onPress={plan.onPrimaryPress ?? ignorePress}
+          size="sm"
         />
       </View>
     </View>
@@ -245,8 +258,8 @@ function showUpgrade(upgrade: InlineCtaUpgrade, looks: Looks): ReactElement {
       <View style={looks.buttonStart}>
         <Button
           label={upgrade.primaryLabel}
-          onPress={upgrade.onPressPrimary ?? ignorePress}
-          size="small"
+          onPress={upgrade.onPrimaryPress ?? ignorePress}
+          size="sm"
         />
       </View>
     </View>
@@ -263,8 +276,8 @@ function showPayment(payment: InlineCtaPayment, looks: Looks): ReactElement {
         <Text style={looks.cardLine}>{payment.cardLine}</Text>
         <Button
           label={payment.primaryLabel}
-          onPress={payment.onPressPrimary ?? ignorePress}
-          size="small"
+          onPress={payment.onPrimaryPress ?? ignorePress}
+          size="sm"
         />
       </View>
     </View>
@@ -280,8 +293,8 @@ function showReceipt(receipt: InlineCtaReceipt, looks: Looks): ReactElement {
         <Text style={looks.fileName}>{receipt.fileName}</Text>
         <Button
           label={receipt.primaryLabel}
-          onPress={receipt.onPressPrimary ?? ignorePress}
-          size="small"
+          onPress={receipt.onPrimaryPress ?? ignorePress}
+          size="sm"
         />
       </View>
     </View>
@@ -319,7 +332,7 @@ export function InlineCta(cta: InlineCtaProps) {
     setIsAddressSent(true)
 
     if (cta.layout == 'email') {
-      cta.onSubmitAddress?.(typedAddress)
+      cta.onSubmit?.(typedAddress)
     }
   }
 
@@ -333,7 +346,7 @@ export function InlineCta(cta: InlineCtaProps) {
   }
 
   return (
-    <Entrance preset={entrance} style={looks.card}>
+    <Entrance preset={entrance} style={[looks.card, cta.style]}>
       {showArrangement(cta, draft, looks)}
     </Entrance>
   )

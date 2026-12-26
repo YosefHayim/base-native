@@ -21,8 +21,8 @@ export function IndexBarShowcase() {
       <IndexBar
         entrance="none"
         groups={copy.showcaseGroups}
-        markedLetter={letter}
-        onMarkLetter={setLetter}
+        value={letter}
+        onValueChange={setLetter}
       />
     </ShowcaseSheet>
   )

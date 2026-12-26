@@ -38,7 +38,7 @@ import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
 
 type SelectAlign = 'center' | 'start' | 'end'
 export type SelectPosition = 'item-aligned' | 'popper'
-export type SelectTriggerSize = 'sm' | 'default'
+export type SelectTriggerSize = 'sm' | 'md'
 
 interface TriggerFrame {
   height: number
@@ -95,6 +95,7 @@ interface SelectProps {
   onOpenChange?: (open: boolean) => void
   disabled?: boolean
   children: ReactNode
+  style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
 
@@ -201,6 +202,7 @@ export function Select({
   onOpenChange,
   disabled = false,
   children,
+  style,
   entrance = 'rise',
 }: SelectProps) {
   const [storedChoice, setStoredChoice] = useState(
@@ -351,7 +353,7 @@ export function Select({
   }
 
   return (
-    <Entrance preset={entrance}>
+    <Entrance preset={entrance} style={style}>
       <sharedSelect.Provider value={shared}>
         <sharedSelectList.Provider value={listNode}>
           {children}
@@ -393,7 +395,7 @@ export function SelectValue({ placeholder, style }: SelectValueProps) {
 
 export function SelectTrigger({
   children,
-  size = 'default',
+  size = 'md',
   disabled = false,
   style,
 }: SelectTriggerProps) {
@@ -1058,7 +1060,7 @@ function pickTriggerSize(size: SelectTriggerSize, looks: Looks): ViewStyle {
     case 'sm':
       return looks.sizeSmall
 
-    case 'default':
+    case 'md':
       return looks.sizeDefault
   }
 }

@@ -14,7 +14,7 @@ const BADGE_CASES: readonly BadgeCase[] = [
     api: copy.defaultApi,
     id: 'default',
     label: copy.defaultLabel,
-    variant: 'default',
+    variant: 'primary',
   },
   {
     api: copy.secondaryApi,

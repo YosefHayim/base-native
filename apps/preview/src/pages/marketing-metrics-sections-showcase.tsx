@@ -30,7 +30,7 @@ export function MarketingMetricsSectionsShowcase() {
         onPrimaryPress={showLastQuarter}
         onSecondaryPress={showThisQuarter}
         style={sectionLooks.section}
-        variant="accentLine"
+        layout="accentLine"
       />
     </MarketingSheet>
   )

@@ -1,22 +1,22 @@
 import {
   type MarketingHeaderAction,
-  type MarketingHeaderAlignment,
+  type MarketingHeaderAlign,
   type MarketingHeaderContent,
   type MarketingHeaderEmail,
   type MarketingHeaderLink,
   type MarketingHeaderSearch,
   MarketingHeaderSection,
   type MarketingHeaderTab,
-  type MarketingHeaderTone,
+  type MarketingHeaderVariant,
 } from 'base-native/marketing-header-sections'
 import { StyleSheet, View } from 'react-native'
 
 import copy from '@/copy/marketing-header-sections.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
-const ALIGNMENTS: readonly MarketingHeaderAlignment[] = [
+const ALIGNMENTS: readonly MarketingHeaderAlign[] = [
   'center',
-  'left',
+  'start',
   'spaceBetween',
 ]
 const CONTENTS: readonly MarketingHeaderContent[] = [
@@ -26,7 +26,7 @@ const CONTENTS: readonly MarketingHeaderContent[] = [
   'search',
   'email',
 ]
-const TONES: readonly MarketingHeaderTone[] = ['default', 'brand']
+const TONES: readonly MarketingHeaderVariant[] = ['default', 'brand']
 
 const headerLinks: readonly MarketingHeaderLink[] = [
   { id: 'product', label: copy.linkProduct },
@@ -37,7 +37,7 @@ const headerLinks: readonly MarketingHeaderLink[] = [
 
 const headerActions: readonly MarketingHeaderAction[] = [
   { id: 'signIn', label: copy.actionSignIn },
-  { id: 'start', label: copy.actionStart, isPrimary: true },
+  { id: 'start', label: copy.actionStart, primary: true },
 ]
 
 const headerTabs: readonly MarketingHeaderTab[] = [
@@ -59,9 +59,9 @@ const headerEmail: MarketingHeaderEmail = {
 }
 
 interface HeaderSectionSample {
-  alignment: MarketingHeaderAlignment
+  alignment: MarketingHeaderAlign
   content: MarketingHeaderContent
-  tone: MarketingHeaderTone
+  tone: MarketingHeaderVariant
 }
 
 function readSamples(content: MarketingHeaderContent): HeaderSectionSample[] {
@@ -91,14 +91,14 @@ function showHeaderSample(sample: HeaderSectionSample) {
       <View style={looks.fill}>
         <MarketingHeaderSection
           actions={sample.content == 'buttons' ? headerActions : []}
-          alignment={sample.alignment}
+          align={sample.alignment}
           content={sample.content}
           email={sample.content == 'email' ? headerEmail : null}
           entrance="none"
           links={headerLinks}
           search={sample.content == 'search' ? headerSearch : null}
           tabs={sample.content == 'tabs' ? headerTabs : []}
-          tone={sample.tone}
+          variant={sample.tone}
           wordmark={copy.wordmark}
         />
       </View>

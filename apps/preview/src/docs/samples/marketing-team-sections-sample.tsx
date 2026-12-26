@@ -18,7 +18,7 @@ export function MarketingTeamSectionsSample() {
       <MarketingTeamSections
         copy={teamCopy}
         entrance="none"
-        variant="simple03"
+        layout="simple03"
       />
     </FittedSample>
   )

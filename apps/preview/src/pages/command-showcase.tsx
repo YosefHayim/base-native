@@ -41,9 +41,9 @@ export function CommandShowcase() {
     return (
       <CommandItem
         key={recipe.name}
-        chosen={recipe.name == dinnerName}
+        selected={recipe.name == dinnerName}
         value={recipe.name}
-        onSelect={chooseRecipe}
+        onPress={chooseRecipe}
       >
         <Text style={looks.recipe}>{recipe.name}</Text>
         <CommandShortcut>{recipe.cookingTime}</CommandShortcut>

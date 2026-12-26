@@ -1,7 +1,7 @@
 import {
   FileIcon,
   type FileIconSize,
-  type FileIconTone,
+  type FileIconVariant,
   listFileIconKinds,
 } from 'base-native/file-icon'
 
@@ -16,7 +16,7 @@ interface ToneTile {
   name: string
   api: string
   kind: string
-  tone: FileIconTone
+  tone: FileIconVariant
 }
 
 interface SizeTile {
@@ -29,7 +29,7 @@ interface SizeTile {
 function showToneTile(tile: ToneTile) {
   return (
     <SampleCase key={tile.id} api={tile.api} name={tile.name} span="third">
-      <FileIcon entrance="none" kind={tile.kind} tone={tile.tone} />
+      <FileIcon entrance="none" kind={tile.kind} variant={tile.tone} />
     </SampleCase>
   )
 }
@@ -149,19 +149,19 @@ const SIZE_TILES: readonly SizeTile[] = [
     id: 's',
     name: copy.small,
     api: copy.smallApi,
-    size: 's',
+    size: 'sm',
   },
   {
     id: 'm',
     name: copy.medium,
     api: copy.mediumApi,
-    size: 'm',
+    size: 'md',
   },
   {
     id: 'l',
     name: copy.large,
     api: copy.largeApi,
-    size: 'l',
+    size: 'lg',
   },
   {
     id: 'xl',

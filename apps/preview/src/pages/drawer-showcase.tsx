@@ -58,7 +58,7 @@ export function DrawerShowcase() {
           <View style={looks.counter}>
             <Button
               entrance="none"
-              isDisabled={cups == 1}
+              disabled={cups == 1}
               label={copy.showcase.fewer}
               variant="outline"
               onPress={handleFewerPress}

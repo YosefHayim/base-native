@@ -48,7 +48,7 @@ export function TagShowcase() {
             entrance="none"
             label={copy.showcaseRestore}
             onPress={inviteEveryone}
-            size="small"
+            size="sm"
             variant="outline"
           />
         )}

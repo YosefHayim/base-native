@@ -123,7 +123,7 @@ export function Field({
   const chosenDirection = pickFieldDirection(orientation, looks)
   const disabledLook = pickFieldDisabledLook(disabled, looks)
   const fieldInvalid: FieldInvalid = { isInvalid: invalid }
-  const fieldStyle = [chosenDirection, disabledLook, style]
+  const fieldStyle = [chosenDirection, disabledLook]
 
   return (
     <Entrance preset={entrance} style={[looks.fill, style]}>

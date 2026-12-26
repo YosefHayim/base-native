@@ -24,10 +24,10 @@ function SwitchStory({ label, size, isDisabled }: SwitchStoryProps) {
     <View style={looks.line}>
       <Text style={looks.label}>{label}</Text>
       <Switch
-        isDisabled={isDisabled}
-        isOn={isOn}
+        disabled={isDisabled}
+        checked={isOn}
         size={size}
-        onToggle={handleToggle}
+        onCheckedChange={handleToggle}
       />
     </View>
   )
@@ -51,7 +51,7 @@ const meta = {
   component: SwitchStory,
   args: {
     label: en.switchLabel,
-    size: 'medium',
+    size: 'md',
     isDisabled: false,
   },
 } satisfies Meta<typeof SwitchStory>
@@ -77,7 +77,7 @@ export const Medium: Story = {
 export const Small: Story = {
   args: {
     label: en.switchSmallLabel,
-    size: 'small',
+    size: 'sm',
   },
 }
 

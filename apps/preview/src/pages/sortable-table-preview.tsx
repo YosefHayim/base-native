@@ -128,8 +128,8 @@ export function SortableTablePreview() {
           <SortableTable
             entrance="none"
             labels={footerLabels}
-            onSortColumn={handleSortColumn}
-            onTurnPage={handleTurnPage}
+            onSortChange={handleSortColumn}
+            onPageChange={handleTurnPage}
             roster={roster}
             sortPage={sortPage}
           />

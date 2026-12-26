@@ -18,7 +18,7 @@ import { TextField } from './text-field'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
-export type MarketingHeroHeaderVariant =
+export type MarketingHeroHeaderLayout =
   | 'split-image-01'
   | 'split-image-02'
   | 'split-image-03'
@@ -113,14 +113,14 @@ export interface HeroHeaderContent {
   metricValues: readonly string[]
   sentMessage?: string
   startOverLabel?: string
-  showsProofDots?: boolean
+  showProofDots?: boolean
 }
 
 export interface HeroHeaderSpec {
   cardCount: number
   family: HeroHeaderFamily
   index: number
-  isCentered: boolean
+  centered: boolean
   motif: HeroHeaderMotif
   place: HeroHeaderPlace
   showProof: boolean
@@ -167,11 +167,11 @@ interface HeroPlateActionProps {
 
 export interface MarketingHeroHeaderProps {
   content: HeroHeaderContent
-  variant: MarketingHeroHeaderVariant
+  layout: MarketingHeroHeaderLayout
   entrance?: EntrancePreset
   onPrimaryPress?: () => void
   onSecondaryPress?: () => void
-  onSubmitEmail?: (email: string) => void
+  onSubmit?: (email: string) => void
   style?: StyleProp<ViewStyle>
 }
 
@@ -247,20 +247,16 @@ function HeroCopy({
   const wordsLook = isOnPlate && { color: palette.words }
   const titleLook = [
     looks.title,
-    spec.isCentered && looks.titleCentered,
+    spec.centered && looks.titleCentered,
     wordsLook,
   ]
-  const bodyLook = [
-    looks.body,
-    spec.isCentered && looks.bodyCentered,
-    wordsLook,
-  ]
+  const bodyLook = [looks.body, spec.centered && looks.bodyCentered, wordsLook]
   const eyebrowLook = [
     looks.eyebrowPlate,
-    spec.isCentered && looks.eyebrowPlateCentered,
+    spec.centered && looks.eyebrowPlateCentered,
     isOnPlate && [looks.eyebrowOutline, { borderColor: palette.words }],
   ]
-  const actionsLook = pickActionsLook(spec.isCentered, looks)
+  const actionsLook = pickActionsLook(spec.centered, looks)
   const viewport = useWindowDimensions()
 
   let titleSizeLook = looks.titleWide
@@ -276,13 +272,13 @@ function HeroCopy({
         entrance="none"
         label={content.primaryAction}
         onPress={onPrimaryPress}
-        size="small"
+        size="sm"
       />
       <Button
         entrance="none"
         label={content.secondaryAction}
         onPress={onSecondaryPress}
-        size="small"
+        size="sm"
         variant="secondary"
       />
     </>
@@ -311,7 +307,7 @@ function HeroCopy({
   return (
     <View
       style={[
-        pickCopyLook(spec.isCentered, looks),
+        pickCopyLook(spec.centered, looks),
         pickPlaceLook(spec.place, looks),
       ]}
     >
@@ -329,7 +325,7 @@ function HeroCopy({
           dotColor={dotColor}
           label={content.proofLabel}
           labelLook={wordsLook}
-          showsDots={content.showsProofDots ?? true}
+          showsDots={content.showProofDots ?? true}
         />
       ) : null}
     </View>
@@ -418,7 +414,7 @@ function HeroFormPanel({ content, onSubmitEmail, spec }: HeroFormPanelProps) {
         entrance="none"
         label={content.startOverLabel}
         onPress={startOver}
-        size="small"
+        size="sm"
         variant="outline"
       />
     )
@@ -440,18 +436,18 @@ function HeroFormPanel({ content, onSubmitEmail, spec }: HeroFormPanelProps) {
         <View onLayout={rememberFormHeight} style={looks.formFields}>
           <TextField
             entrance="none"
-            fieldKind="email"
-            isInvalid={isEmailMissing}
+            kind="email"
+            invalid={isEmailMissing}
             label={content.fieldLabel}
-            onType={handleType}
+            onChangeText={handleType}
             placeholder={content.fieldPlaceholder}
-            typedText={email}
+            value={email}
           />
           <Button
             entrance="none"
             label={content.submitLabel}
             onPress={handleSubmit}
-            size="small"
+            size="sm"
           />
         </View>
       )}
@@ -801,13 +797,13 @@ export function MarketingHeroHeader({
   entrance = 'rise',
   onPrimaryPress,
   onSecondaryPress,
-  onSubmitEmail,
+  onSubmit,
   style,
-  variant,
+  layout,
 }: MarketingHeroHeaderProps) {
   const looks = useLooks(describeLooks)
   const theme = useTheme()
-  const spec = readHeroHeaderSpec(variant)
+  const spec = readHeroHeaderSpec(layout)
   const rootLook = style == null ? looks.root : [looks.root, style]
 
   function handlePrimaryPress() {
@@ -819,7 +815,7 @@ export function MarketingHeroHeader({
   }
 
   function handleSubmitEmail(email: string) {
-    onSubmitEmail?.(email)
+    onSubmit?.(email)
   }
 
   const isCopyOnPlate =
@@ -1803,7 +1799,7 @@ export function canSubmitHeroEmail(email: string) {
 }
 
 export function readHeroHeaderSpec(
-  variant: MarketingHeroHeaderVariant,
+  variant: MarketingHeroHeaderLayout,
 ): HeroHeaderSpec {
   return HERO_HEADER_SPECS[variant]
 }
@@ -2061,7 +2057,7 @@ function pickShapeLook(
   return looks.shapeDiamond
 }
 
-export function listMarketingHeroHeaderVariants(): readonly MarketingHeroHeaderVariant[] {
+export function listMarketingHeroHeaderVariants(): readonly MarketingHeroHeaderLayout[] {
   return MARKETING_HERO_HEADER_VARIANTS
 }
 
@@ -2082,7 +2078,7 @@ function createHeroSpec(
     cardCount: options.cardCount ?? 0,
     family,
     index,
-    isCentered: options.isCentered ?? false,
+    centered: options.isCentered ?? false,
     motif: options.motif ?? 'none',
     place: options.place ?? 'beside',
     showProof: options.showProof ?? false,
@@ -2091,7 +2087,7 @@ function createHeroSpec(
   }
 }
 
-export const MARKETING_HERO_HEADER_VARIANTS: readonly MarketingHeroHeaderVariant[] =
+export const MARKETING_HERO_HEADER_VARIANTS: readonly MarketingHeroHeaderLayout[] =
   [
     'split-image-01',
     'split-image-02',
@@ -2142,7 +2138,7 @@ export const MARKETING_HERO_HEADER_VARIANTS: readonly MarketingHeroHeaderVariant
 const HERO_CARD_INDICES = [0, 1, 2, 3] as const
 
 const HERO_HEADER_SPECS: Readonly<
-  Record<MarketingHeroHeaderVariant, HeroHeaderSpec>
+  Record<MarketingHeroHeaderLayout, HeroHeaderSpec>
 > = {
   'split-image-01': createHeroSpec('splitImage', 1, 'left', 'neutral', {}),
   'split-image-02': createHeroSpec('splitImage', 2, 'right', 'brand', {

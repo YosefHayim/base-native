@@ -3,7 +3,7 @@ import {
   MarketingBanner,
   type MarketingBannerContent,
   type MarketingBannerProps,
-  type MarketingBannerTheme,
+  type MarketingBannerVariant,
   type MarketingBannerWidth,
 } from 'base-native/marketing-banners'
 import { StyleSheet, View } from 'react-native'
@@ -21,7 +21,7 @@ interface WidthSample {
 interface ThemeSample {
   api: string
   name: string
-  theme: MarketingBannerTheme
+  theme: MarketingBannerVariant
 }
 
 interface ContentSample {
@@ -75,14 +75,14 @@ const countdownParts = [
 
 function createBanner(
   width: MarketingBannerWidth,
-  theme: MarketingBannerTheme,
+  theme: MarketingBannerVariant,
   content: MarketingBannerContent,
 ): MarketingBannerProps {
   const base = {
     entrance: 'none' as const,
     eyebrow: copy.eyebrow,
-    supporting: copy.supporting,
-    theme,
+    description: copy.supporting,
+    variant: theme,
     title: copy.headline,
     width,
   }

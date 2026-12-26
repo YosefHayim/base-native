@@ -1,8 +1,8 @@
 import {
   listSocialPlatforms,
   SocialButton,
+  type SocialButtonVariant,
   type SocialPlatform,
-  type SocialTone,
 } from 'base-native/social-button'
 import { theme } from 'base-native/theme'
 import { StyleSheet, View } from 'react-native'
@@ -14,7 +14,7 @@ import {
   type SampleSpan,
 } from '@/docs/sample-case'
 
-const BRAND_TONE: SocialTone = 'brand'
+const BRAND_TONE: SocialButtonVariant = 'brand'
 const WIDE_SPAN: SampleSpan = 'full'
 const LABELED = false
 const ICON_ONLY = true
@@ -22,14 +22,14 @@ const ICON_ONLY = true
 interface ToneSample {
   name: string
   api: string
-  tone: SocialTone
+  tone: SocialButtonVariant
   span: SampleSpan
   isIconOnly: boolean
 }
 
 interface SocialPlateProps {
   platform: SocialPlatform
-  tone: SocialTone
+  tone: SocialButtonVariant
   isIconOnly: boolean
 }
 
@@ -42,16 +42,16 @@ function SocialPlate({ platform, tone, isIconOnly }: SocialPlateProps) {
         entrance="none"
         label={copy[platform]}
         platform={platform}
-        tone={tone}
+        variant={tone}
       />
     )
   }
 
-  return <SocialButton entrance="none" platform={platform} tone={tone} />
+  return <SocialButton entrance="none" platform={platform} variant={tone} />
 }
 
 interface TonePlatesProps {
-  tone: SocialTone
+  tone: SocialButtonVariant
   isIconOnly: boolean
 }
 

@@ -58,6 +58,7 @@ interface WindowFrame {
 }
 
 interface TooltipFlags {
+  bubbleStyle: StyleProp<ViewStyle>
   isOpen: boolean
   changeOpen: (nextOpen: boolean) => void
   triggerFrame: WindowFrame | null
@@ -111,6 +112,7 @@ interface TooltipProps {
   defaultOpen?: boolean
   onOpenChange?: (open: boolean) => void
   children: ReactNode
+  style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
 
@@ -192,6 +194,7 @@ export function Tooltip({
   defaultOpen = false,
   onOpenChange,
   children,
+  style,
   entrance = 'rise',
 }: TooltipProps) {
   const looks = useLooks(describeLooks)
@@ -238,6 +241,7 @@ export function Tooltip({
   }
 
   const tooltipFlags: TooltipFlags = {
+    bubbleStyle: style,
     isOpen,
     changeOpen,
     triggerFrame,
@@ -427,7 +431,7 @@ export function TooltipContent({
     return null
   }
 
-  const cardStyle = style ?? null
+  const cardStyle = [tooltip.bubbleStyle, style]
   const overlayLook = readOverlayLook(
     rootFrame,
     windowSize.width,

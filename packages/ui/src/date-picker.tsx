@@ -1,6 +1,7 @@
 import { type ReactElement, useState } from 'react'
 import {
   Pressable,
+  type StyleProp,
   StyleSheet,
   Text,
   type TextStyle,
@@ -111,6 +112,7 @@ interface MonthFrameProps {
 interface DatePickerProps {
   labels: DatePickerLabels
   layout: DatePickerLayout
+  style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
 
@@ -135,7 +137,7 @@ function OpenMonth({ isOpen, onDaySelect, pickedDay }: OpenMonthProps) {
 
   return (
     <View style={looks.openMonth}>
-      <Calendar mode="single" onSelect={onDaySelect} selected={pickedDay} />
+      <Calendar mode="single" onValueChange={onDaySelect} value={pickedDay} />
     </View>
   )
 }
@@ -307,7 +309,11 @@ function RangeColumn({
       />
 
       <View style={looks.card}>
-        <Calendar mode="range" onSelect={onSpanSelect} selected={pickedSpan} />
+        <Calendar
+          mode="range"
+          onValueChange={onSpanSelect}
+          value={pickedSpan}
+        />
       </View>
     </View>
   )
@@ -316,7 +322,7 @@ function RangeColumn({
 function MonthFrame({ isCard, onDaySelect, pickedDay }: MonthFrameProps) {
   const looks = useLooks(describeLooks)
   const month = (
-    <Calendar mode="single" onSelect={onDaySelect} selected={pickedDay} />
+    <Calendar mode="single" onValueChange={onDaySelect} value={pickedDay} />
   )
 
   const isPlain = isCard == false
@@ -331,6 +337,7 @@ function MonthFrame({ isCard, onDaySelect, pickedDay }: MonthFrameProps) {
 export function DatePicker({
   labels,
   layout,
+  style,
   entrance = 'rise',
 }: DatePickerProps): ReactElement {
   const [pickedDay, setPickedDay] = useState<Date | null>(null)
@@ -370,7 +377,7 @@ export function DatePicker({
   switch (layout) {
     case 'single':
       return (
-        <Entrance preset={entrance}>
+        <Entrance preset={entrance} style={style}>
           <DateFieldColumn
             isCalendarOpen={isCalendarOpen}
             labels={labels}
@@ -384,7 +391,7 @@ export function DatePicker({
 
     case 'dateTime':
       return (
-        <Entrance preset={entrance}>
+        <Entrance preset={entrance} style={style}>
           <DateFieldColumn
             isCalendarOpen={isCalendarOpen}
             labels={labels}
@@ -398,7 +405,7 @@ export function DatePicker({
 
     case 'rangePresets':
       return (
-        <Entrance preset={entrance}>
+        <Entrance preset={entrance} style={style}>
           <RangeColumn
             chosenPreset={chosenPreset}
             labels={labels}
@@ -412,7 +419,7 @@ export function DatePicker({
 
     case 'calendar':
       return (
-        <Entrance preset={entrance}>
+        <Entrance preset={entrance} style={style}>
           <MonthFrame
             isCard={false}
             onDaySelect={handleDaySelect}
@@ -423,7 +430,7 @@ export function DatePicker({
 
     case 'calendarCard':
       return (
-        <Entrance preset={entrance}>
+        <Entrance preset={entrance} style={style}>
           <MonthFrame
             isCard={true}
             onDaySelect={handleDaySelect}
@@ -434,7 +441,7 @@ export function DatePicker({
 
     case 'range':
       return (
-        <Entrance preset={entrance}>
+        <Entrance preset={entrance} style={style}>
           <RangeColumn
             chosenPreset={chosenPreset}
             labels={labels}

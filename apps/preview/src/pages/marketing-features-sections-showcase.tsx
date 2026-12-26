@@ -34,7 +34,7 @@ export function MarketingFeaturesSectionsShowcase() {
   return (
     <MarketingSheet isFlush>
       <MarketingFeaturesSection
-        design="simpleIcons01"
+        layout="simpleIcons01"
         entrance="none"
         eyebrow={copy.showcase.eyebrow}
         imageLabel=""
@@ -47,7 +47,7 @@ export function MarketingFeaturesSectionsShowcase() {
         primaryLabel={primaryLabel}
         secondaryLabel={secondaryLabel}
         style={sectionLooks.section}
-        supporting={copy.showcase.supporting}
+        description={copy.showcase.description}
         tabs={null}
         title={copy.showcase.title}
       />

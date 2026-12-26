@@ -53,7 +53,7 @@ interface CommandSetters {
 
 interface CommandProps {
   children: ReactNode
-  startingQuery?: string
+  defaultQuery?: string
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
@@ -105,8 +105,8 @@ interface CommandChoiceFace {
 interface CommandItemProps {
   children: ReactNode
   disabled?: boolean
-  chosen?: boolean
-  onSelect?: () => void
+  selected?: boolean
+  onPress?: () => void
   style?: StyleProp<ViewStyle>
   value: string
 }
@@ -122,12 +122,12 @@ interface CommandSeparatorProps {
 
 export function Command({
   children,
-  startingQuery = '',
+  defaultQuery = '',
   style,
   entrance = 'rise',
 }: CommandProps) {
   const looks = useLooks(describeLooks)
-  const [query, setQuery] = useState(startingQuery)
+  const [query, setQuery] = useState(defaultQuery)
   const [notedCommands, setNotedCommands] = useState<readonly NotedCommand[]>(
     [],
   )
@@ -306,8 +306,8 @@ function CommandChoiceWords({ children }: CommandChoiceWordsProps) {
 export function CommandItem({
   children,
   disabled = false,
-  chosen = false,
-  onSelect,
+  selected = false,
+  onPress,
   style,
   value: commandLabel,
 }: CommandItemProps) {
@@ -327,14 +327,14 @@ export function CommandItem({
         commandId,
         commandLabel,
         isDisabled: disabled,
-        isChosen: chosen,
+        isChosen: selected,
       })
 
       return function forgetThisCommand() {
         forgetCommand(commandId)
       }
     },
-    [commandId, commandLabel, disabled, chosen, forgetCommand, noteCommand],
+    [commandId, commandLabel, disabled, selected, forgetCommand, noteCommand],
   )
 
   function handleChoicePress() {
@@ -344,13 +344,13 @@ export function CommandItem({
       return
     }
 
-    const isMissingSelect = onSelect == null
+    const isMissingSelect = onPress == null
 
     if (isMissingSelect) {
       return
     }
 
-    onSelect()
+    onPress()
   }
 
   function pickChoiceLook({ pressed }: CommandChoiceFace) {

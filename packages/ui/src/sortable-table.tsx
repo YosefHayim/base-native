@@ -1,4 +1,11 @@
-import { Pressable, StyleSheet, Text, View } from 'react-native'
+import {
+  Pressable,
+  type StyleProp,
+  StyleSheet,
+  Text,
+  View,
+  type ViewStyle,
+} from 'react-native'
 
 import type { EntrancePreset } from './entrance'
 import { ArrowDownMark, ArrowUpMark } from './marks'
@@ -65,10 +72,11 @@ export interface SortableTableLabels {
 interface SortableTableProps {
   entrance?: EntrancePreset
   labels: SortableTableLabels
-  onSortColumn: (nextSort: TableSort) => void
-  onTurnPage: (nextPageNumber: number) => void
+  onSortChange: (nextSort: TableSort) => void
+  onPageChange: (nextPageNumber: number) => void
   roster: SortableTableRoster
   sortPage: SortableTableSortPage
+  style?: StyleProp<ViewStyle>
 }
 
 interface RankedLine {
@@ -266,10 +274,11 @@ function SortableTableFooter({
 export function SortableTable({
   entrance = 'rise',
   labels,
-  onSortColumn,
-  onTurnPage,
+  onSortChange,
+  onPageChange,
   roster,
   sortPage,
+  style,
 }: SortableTableProps) {
   const looks = useLooks(describeLooks)
   const sortedPage = pickSortedTablePage(
@@ -291,7 +300,7 @@ export function SortableTable({
       return
     }
 
-    onTurnPage(sortedPage.pageNumber - 1)
+    onPageChange(sortedPage.pageNumber - 1)
   }
 
   function handlePressNext() {
@@ -299,11 +308,11 @@ export function SortableTable({
       return
     }
 
-    onTurnPage(sortedPage.pageNumber + 1)
+    onPageChange(sortedPage.pageNumber + 1)
   }
 
   return (
-    <Table entrance={entrance} style={looks.frame}>
+    <Table entrance={entrance} style={[looks.frame, style]}>
       <TableHeader>
         <TableRow>
           {roster.columns.map((column) => (
@@ -312,7 +321,7 @@ export function SortableTable({
               column={column}
               descendingWord={labels.descendingWord}
               key={column.columnKey}
-              onSortColumn={onSortColumn}
+              onSortColumn={onSortChange}
               sort={sortPage.sort}
             />
           ))}

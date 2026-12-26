@@ -15,7 +15,7 @@ import { ChevronDownMark } from './marks'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
-type GroupMenuDesign =
+type GroupMenuLayout =
   'dropdownWide' | 'twoColumn' | 'threeColumn' | 'fourColumn'
 
 type FooterMenuDesign =
@@ -38,7 +38,7 @@ type SlimMenuDesign = 'floating' | 'slim'
 type PostsMenuDesign = 'featuredPosts' | 'blogPosts'
 
 export type MarketingHeaderDesign =
-  | GroupMenuDesign
+  | GroupMenuLayout
   | FooterMenuDesign
   | SidebarMenuDesign
   | FeatureMenuDesign
@@ -104,40 +104,40 @@ interface PanelHandlers {
 }
 
 interface GroupMenuProps extends MarketingHeaderBase {
-  design: GroupMenuDesign
+  layout: GroupMenuLayout
   groups: readonly MarketingHeaderGroup[]
 }
 
 interface FooterMenuProps extends MarketingHeaderBase {
-  design: FooterMenuDesign
+  layout: FooterMenuDesign
   footer: MarketingHeaderFooter
   groups: readonly MarketingHeaderGroup[]
 }
 
 interface SidebarMenuProps extends MarketingHeaderBase {
-  design: SidebarMenuDesign
+  layout: SidebarMenuDesign
   groups: readonly MarketingHeaderGroup[]
   sidebar: MarketingHeaderSpotlight
 }
 
 interface FeatureMenuProps extends MarketingHeaderBase {
-  design: FeatureMenuDesign
+  layout: FeatureMenuDesign
   feature: MarketingHeaderSpotlight
   groups: readonly MarketingHeaderGroup[]
 }
 
 interface CardsMenuProps extends MarketingHeaderBase {
   cards: readonly MarketingHeaderCard[]
-  design: 'featureCards'
+  layout: 'featureCards'
 }
 
 interface SlimMenuProps extends MarketingHeaderBase {
-  design: SlimMenuDesign
+  layout: SlimMenuDesign
   groups: readonly MarketingHeaderGroup[]
 }
 
 interface PostsMenuProps extends MarketingHeaderBase {
-  design: PostsMenuDesign
+  layout: PostsMenuDesign
   posts: readonly MarketingHeaderPost[]
 }
 
@@ -245,14 +245,14 @@ export function MarketingHeaderNavigation(
         entrance="none"
         label={props.secondaryAction}
         onPress={handleSecondaryPress}
-        size="small"
+        size="sm"
         variant="outline"
       />
       <Button
         entrance="none"
         label={props.primaryAction}
         onPress={handlePrimaryPress}
-        size="small"
+        size="sm"
       />
     </View>
   )
@@ -276,7 +276,7 @@ export function MarketingHeaderNavigation(
   return (
     <Entrance preset={entrance} style={looks.fill}>
       <View
-        style={[looks.root, pickRootLook(props.design, looks), props.style]}
+        style={[looks.root, pickRootLook(props.layout, looks), props.style]}
       >
         <View style={looks.bar}>
           <Text accessibilityRole="header" style={looks.brand}>
@@ -287,7 +287,7 @@ export function MarketingHeaderNavigation(
         </View>
 
         {showPanel(
-          { panel, design: props.design, handlers: panelHandlers },
+          { panel, design: props.layout, handlers: panelHandlers },
           looks,
         )}
       </View>
@@ -695,7 +695,7 @@ function showSpotlight(
         entrance="none"
         label={spotlight.actionLabel}
         onPress={handleActionPress}
-        size="small"
+        size="sm"
         variant="link"
       />
     </View>
@@ -721,7 +721,7 @@ function showCards(
           entrance="none"
           label={card.actionLabel}
           onPress={handleActionPress}
-          size="small"
+          size="sm"
           variant="link"
         />
       </View>
@@ -797,14 +797,14 @@ function showFooter(
           entrance="none"
           label={footer.secondaryLabel}
           onPress={handleSecondaryPress}
-          size="small"
+          size="sm"
           variant="ghost"
         />
         <Button
           entrance="none"
           label={footer.primaryLabel}
           onPress={handlePrimaryPress}
-          size="small"
+          size="sm"
           variant="link"
         />
       </View>
@@ -1029,13 +1029,13 @@ function readPanel(
     }
   }
 
-  switch (props.design) {
+  switch (props.layout) {
     case 'dropdownWide':
     case 'twoColumn':
     case 'threeColumn':
     case 'fourColumn':
       return makeModel({
-        columns: pickColumnCount(props.design),
+        columns: pickColumnCount(props.layout),
         groups: pickShownGroups(props.groups, activeName),
       })
 
@@ -1045,7 +1045,7 @@ function readPanel(
     case 'fourColumnFooter':
     case 'slimFooter':
       return makeModel({
-        columns: pickColumnCount(props.design),
+        columns: pickColumnCount(props.layout),
         footer: props.footer,
         groups: pickShownGroups(props.groups, activeName),
       })
@@ -1055,7 +1055,7 @@ function readPanel(
     case 'fourColumnSidebar':
     case 'floatingSidebar':
       return makeModel({
-        columns: pickColumnCount(props.design),
+        columns: pickColumnCount(props.layout),
         groups: pickShownGroups(props.groups, activeName),
         sidebar: props.sidebar,
       })
@@ -1063,7 +1063,7 @@ function readPanel(
     case 'dropdownFeature':
     case 'floatingFeature':
       return makeModel({
-        columns: pickColumnCount(props.design),
+        columns: pickColumnCount(props.layout),
         feature: props.feature,
         groups: pickShownGroups(props.groups, activeName),
       })
@@ -1071,7 +1071,7 @@ function readPanel(
     case 'floating':
     case 'slim':
       return makeModel({
-        columns: pickColumnCount(props.design),
+        columns: pickColumnCount(props.layout),
         groups: pickShownGroups(props.groups, activeName),
       })
 

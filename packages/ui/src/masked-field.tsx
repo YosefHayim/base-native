@@ -1,4 +1,5 @@
 import { useLayoutEffect, useState } from 'react'
+import type { StyleProp, ViewStyle } from 'react-native'
 
 import type { EntrancePreset } from './entrance'
 import { type FieldKind, TextField } from './text-field'
@@ -8,23 +9,25 @@ export type MaskKind = 'phone' | 'date' | 'card'
 interface MaskedFieldProps {
   label: string
   placeholder: string
-  maskKind: MaskKind
-  digits: string
-  onType: (digits: string) => void
+  kind: MaskKind
+  value: string
+  onChangeText: (digits: string) => void
+  style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
 
 export function MaskedField({
   label,
   placeholder,
-  maskKind,
-  digits,
-  onType,
+  kind,
+  value,
+  onChangeText,
+  style,
   entrance = 'rise',
 }: MaskedFieldProps) {
-  const masked = fillMask(maskKind, digits)
+  const masked = fillMask(kind, value)
   const [draft, setDraft] = useState<string | null>(null)
-  const fieldKind = pickFieldKind(maskKind)
+  const fieldKind = pickFieldKind(kind)
 
   // Put the mask back before paint when a key does not change the digits.
   useLayoutEffect(
@@ -53,9 +56,9 @@ export function MaskedField({
   const shown = pickShown()
 
   function handleType(typed: string) {
-    const nextShown = fillMask(maskKind, typed)
+    const nextShown = fillMask(kind, typed)
     const nextDigits = keepDigits(nextShown)
-    const isSameDigits = nextDigits == digits
+    const isSameDigits = nextDigits == value
 
     if (isSameDigits) {
       const isAlreadyMasked = typed == masked
@@ -69,17 +72,18 @@ export function MaskedField({
     }
 
     setDraft(null)
-    onType(nextDigits)
+    onChangeText(nextDigits)
   }
 
   return (
     <TextField
       entrance={entrance}
-      fieldKind={fieldKind}
+      kind={fieldKind}
       label={label}
       placeholder={placeholder}
-      typedText={shown}
-      onType={handleType}
+      style={style}
+      value={shown}
+      onChangeText={handleType}
     />
   )
 }

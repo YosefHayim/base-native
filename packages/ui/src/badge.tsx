@@ -6,7 +6,7 @@ import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 
 export type BadgeVariant =
-  'default' | 'secondary' | 'destructive' | 'outline' | 'ghost' | 'link'
+  'primary' | 'secondary' | 'destructive' | 'outline' | 'ghost' | 'link'
 
 interface BadgeColors {
   backgroundColor: string
@@ -50,7 +50,7 @@ function BadgeChild({ children, labelLook }: BadgeChildProps) {
 export function Badge({
   children,
   style,
-  variant = 'default',
+  variant = 'primary',
   entrance = 'rise',
 }: BadgeProps) {
   const looks = useLooks(describeLooks)
@@ -66,7 +66,7 @@ export function Badge({
 }
 
 function describeLooks(theme: Theme) {
-  const defaultColors = pickBadgeColors('default', theme)
+  const defaultColors = pickBadgeColors('primary', theme)
   const secondaryColors = pickBadgeColors('secondary', theme)
   const destructiveColors = pickBadgeColors('destructive', theme)
   const outlineColors = pickBadgeColors('outline', theme)
@@ -153,7 +153,7 @@ export function pickBadgeColors(
   theme: Theme,
 ): BadgeColors {
   switch (variant) {
-    case 'default':
+    case 'primary':
       return {
         backgroundColor: theme.primary,
         borderColor: theme.transparent,
@@ -205,7 +205,7 @@ export function pickBadgeColors(
 
 function pickBadgeLook(variant: BadgeVariant, looks: Looks): BadgeLook {
   switch (variant) {
-    case 'default':
+    case 'primary':
       return {
         plate: looks.defaultPlate,
         label: looks.defaultLabel,

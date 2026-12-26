@@ -15,7 +15,7 @@ export function InlineCtaSample() {
           layout="actions"
           primaryLabel="Read"
           secondaryLabel="Later"
-          supporting="Keep up to date."
+          description="Keep up to date."
           title="Share notes"
         />
       </View>

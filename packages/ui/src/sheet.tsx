@@ -27,12 +27,13 @@ import { useControlledOpen } from './use-controlled-open'
 const SHEET_FADE_MILLISECONDS = 200
 
 interface SheetOpen {
+  panelStyle: StyleProp<ViewStyle>
   isOpen: boolean
   changeOpen: (nextOpen: boolean) => void
 }
 
 type SheetSide = 'top' | 'right' | 'bottom' | 'left'
-type SheetSize = 'default' | 'narrow'
+type SheetSize = 'md' | 'sm'
 
 interface SheetShape {
   side: SheetSide
@@ -44,6 +45,7 @@ interface SheetProps {
   defaultOpen?: boolean
   onOpenChange?: (open: boolean) => void
   children: ReactNode
+  style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
 
@@ -102,6 +104,7 @@ export function Sheet({
   defaultOpen = false,
   onOpenChange,
   children,
+  style,
   entrance = 'rise',
 }: SheetProps) {
   const { isOpen, changeOpen } = useControlledOpen(
@@ -113,6 +116,7 @@ export function Sheet({
   const openFlags: SheetOpen = {
     isOpen,
     changeOpen,
+    panelStyle: style,
   }
 
   return (
@@ -214,14 +218,18 @@ function SheetCloseSlot({ isShown }: SheetCloseSlotProps) {
 export function SheetContent({
   children,
   side = 'right',
-  size = 'default',
+  size = 'md',
   showCloseButton = true,
   style,
 }: SheetContentProps) {
   const looks = useLooks(describeLooks)
   const openFlags = useSheetOpen()
   const isOpen = openFlags.isOpen
-  const cardStyle = [pickSheetCardLook({ side, size }, looks), style]
+  const cardStyle = [
+    pickSheetCardLook({ side, size }, looks),
+    openFlags.panelStyle,
+    style,
+  ]
 
   function createFade() {
     return new Animated.Value(0)
@@ -504,7 +512,7 @@ function pickSheetCardLook(
 ): StyleProp<ViewStyle> {
   const cardLook = pickCardLook(side, looks)
 
-  if (size == 'default' || isVerticalEdge(side)) {
+  if (size == 'md' || isVerticalEdge(side)) {
     return [looks.card, cardLook]
   }
 

@@ -1,11 +1,11 @@
 import { useId } from 'react'
-import { StyleSheet, View } from 'react-native'
+import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 import Svg, { ClipPath, Defs, G, Path, Rect } from 'react-native-svg'
 
 import { Entrance, type EntrancePreset } from './entrance'
 import { useTheme } from './theme-provider'
 
-export type RatingSize = 's' | 'm' | 'l' | 'xl'
+export type RatingSize = 'sm' | 'md' | 'lg' | 'xl'
 
 interface StarGlyphProps {
   color: string
@@ -23,6 +23,7 @@ interface RatingStarsProps {
   value: number
   color?: string
   size?: RatingSize
+  style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
 
@@ -90,8 +91,9 @@ function showRatingStar(star: {
 
 export function RatingStars({
   color,
-  size = 'm',
+  size = 'md',
   value,
+  style,
   entrance = 'rise',
 }: RatingStarsProps) {
   const theme = useTheme()
@@ -107,7 +109,7 @@ export function RatingStars({
   const stars = starIndexes.map(pickStar)
 
   return (
-    <Entrance preset={entrance}>
+    <Entrance preset={entrance} style={style}>
       <View style={looks.row}>{stars.map(showRatingStar)}</View>
     </Entrance>
   )
@@ -129,13 +131,13 @@ const looks = StyleSheet.create({
 
 function readRatingSide(size: RatingSize): number {
   switch (size) {
-    case 's':
+    case 'sm':
       return 12
 
-    case 'm':
+    case 'md':
       return 16
 
-    case 'l':
+    case 'lg':
       return 20
 
     case 'xl':

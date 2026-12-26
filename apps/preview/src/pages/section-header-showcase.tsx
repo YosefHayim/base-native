@@ -43,7 +43,7 @@ export function SectionHeaderShowcase() {
         layout="buttons"
         requiredMark={null}
         search={null}
-        supporting={copy.showcaseSupporting}
+        description={copy.showcaseSupporting}
         tabs={null}
         title={copy.showcaseTitle}
       />

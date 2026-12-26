@@ -39,14 +39,14 @@ export function CardHeaderShowcase() {
           { id: 'share', label: copy.share },
           { id: 'duplicate', label: copy.duplicate },
         ]}
-        onPressPrimary={togglePublished}
-        onPressSecondary={showPreview}
-        onSelectMenuAction={runMenuAction}
+        onPrimaryPress={togglePublished}
+        onSecondaryPress={showPreview}
+        onMenuActionPress={runMenuAction}
         overflowLabel={copy.overflow}
         picture={null}
         primaryLabel={primaryLabel}
         secondaryLabel={copy.secondary}
-        supporting={copy.showcaseSupporting}
+        description={copy.showcaseSupporting}
         title={copy.showcaseTitle}
       />
 

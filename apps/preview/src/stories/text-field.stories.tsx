@@ -28,13 +28,13 @@ function TextFieldStory({
 
   return (
     <TextField
-      fieldKind={fieldKind}
-      isDisabled={isDisabled}
-      isInvalid={isInvalid}
+      kind={fieldKind}
+      disabled={isDisabled}
+      invalid={isInvalid}
       label={label}
       placeholder={placeholder}
-      typedText={typedText}
-      onType={handleType}
+      value={typedText}
+      onChangeText={handleType}
     />
   )
 }

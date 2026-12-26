@@ -21,21 +21,21 @@ export interface TreeBranch {
   mark: string | null
 }
 
-export type TreeDensity = 'simple' | 'medium'
+export type TreeSize = 'sm' | 'md'
 
 interface TreeViewProps {
   branches: readonly TreeBranch[]
-  density: TreeDensity
-  showsConnectors: boolean
-  showsMarks: boolean
-  startsOpen?: boolean
+  size: TreeSize
+  showConnectors: boolean
+  showMarks: boolean
+  defaultOpen?: boolean
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
 
 interface TreeBranchFaceProps {
   branch: TreeBranch
-  density: TreeDensity
+  density: TreeSize
   showsConnectors: boolean
   showsMarks: boolean
   startsOpen: boolean
@@ -259,10 +259,10 @@ function TreeBranchFace({
 
 export function TreeView({
   branches,
-  density,
-  showsConnectors,
-  showsMarks,
-  startsOpen = false,
+  size,
+  showConnectors: showsConnectors,
+  showMarks: showsMarks,
+  defaultOpen = false,
   style,
   entrance = 'rise',
 }: TreeViewProps): ReactElement {
@@ -273,10 +273,10 @@ export function TreeView({
       <TreeBranchFace
         key={branch.label}
         branch={branch}
-        density={density}
+        density={size}
         showsConnectors={showsConnectors}
         showsMarks={showsMarks}
-        startsOpen={startsOpen}
+        startsOpen={defaultOpen}
       />
     )
   }
@@ -368,12 +368,12 @@ function describeLooks(theme: Theme) {
 
 type Looks = ReturnType<typeof describeLooks>
 
-function pickBranchLook(density: TreeDensity, looks: Looks): BranchLook {
+function pickBranchLook(density: TreeSize, looks: Looks): BranchLook {
   switch (density) {
-    case 'simple':
+    case 'sm':
       return looks.simpleBranch
 
-    case 'medium':
+    case 'md':
       return looks.mediumBranch
   }
 }

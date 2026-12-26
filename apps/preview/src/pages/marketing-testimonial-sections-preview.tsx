@@ -2,7 +2,7 @@ import {
   MarketingTestimonials,
   type TestimonialEntry,
   type TestimonialSectionCopy,
-  type TestimonialVariant,
+  type TestimonialsLayout,
 } from 'base-native/marketing-testimonial-sections'
 import { StyleSheet, View } from 'react-native'
 import copy from '@/copy/marketing-testimonial-sections.json'
@@ -12,7 +12,7 @@ interface TestimonialSample {
   api: string
   name: string
   span: 'full' | 'half'
-  variant: TestimonialVariant
+  variant: TestimonialsLayout
 }
 
 interface TestimonialGroup {
@@ -29,7 +29,7 @@ const sectionCopy: TestimonialSectionCopy = {
   metric: copy.metric,
   metricLabel: copy.metricLabel,
   ratingLabel: copy.ratingLabel,
-  supporting: copy.supporting,
+  description: copy.supporting,
   visualLabel: copy.visualLabel,
 }
 
@@ -283,7 +283,7 @@ function showSample(sample: TestimonialSample) {
           copy={sectionCopy}
           entrance="none"
           entries={people}
-          variant={sample.variant}
+          layout={sample.variant}
         />
       </View>
     </SampleCase>

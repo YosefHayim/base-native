@@ -15,10 +15,10 @@ import { TextField } from './text-field'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 
-export type MarketingHeaderAlignment = 'center' | 'left' | 'spaceBetween'
+export type MarketingHeaderAlign = 'center' | 'start' | 'spaceBetween'
 export type MarketingHeaderContent =
   'none' | 'buttons' | 'tabs' | 'search' | 'email'
-export type MarketingHeaderTone = 'default' | 'brand'
+export type MarketingHeaderVariant = 'default' | 'brand'
 export type MarketingHeaderJustify = 'center' | 'flex-start' | 'space-between'
 
 export interface MarketingHeaderLink {
@@ -29,7 +29,7 @@ export interface MarketingHeaderLink {
 export interface MarketingHeaderAction {
   id: string
   label: string
-  isPrimary?: boolean
+  primary?: boolean
 }
 
 export interface MarketingHeaderTab {
@@ -52,9 +52,9 @@ export interface MarketingHeaderEmail {
 
 export interface MarketingHeaderSectionProps {
   style?: StyleProp<ViewStyle>
-  alignment: MarketingHeaderAlignment
+  align: MarketingHeaderAlign
   content: MarketingHeaderContent
-  tone: MarketingHeaderTone
+  variant: MarketingHeaderVariant
   wordmark: string
   links: readonly MarketingHeaderLink[]
   actions?: readonly MarketingHeaderAction[]
@@ -76,14 +76,14 @@ interface ChipProps {
   isTall?: boolean
   isPrimary: boolean
   label: string
-  tone: MarketingHeaderTone
+  tone: MarketingHeaderVariant
   onPress?: (() => void) | null
 }
 
 interface HeaderLinkPlateProps {
   isCurrent: boolean
   label: string
-  tone: MarketingHeaderTone
+  tone: MarketingHeaderVariant
 }
 
 interface HeaderEmailDraft {
@@ -100,7 +100,7 @@ interface HeaderContentAreaProps {
   onPickTab: (nextTab: string) => void
   onTypeSearch: (nextText: string) => void
   selectedTab: string | null
-  tone: MarketingHeaderTone
+  tone: MarketingHeaderVariant
   typedSearch: string
   variant: MarketingHeaderContent
 }
@@ -176,7 +176,7 @@ function HeaderContentArea({
       return (
         <HeaderChip
           key={action.id}
-          isPrimary={action.isPrimary == true}
+          isPrimary={action.primary == true}
           label={action.label}
           tone={tone}
         />
@@ -229,8 +229,8 @@ function HeaderContentArea({
           entrance="none"
           label={search.label}
           placeholder={search.placeholder}
-          typedText={typedSearch}
-          onType={onTypeSearch}
+          value={typedSearch}
+          onChangeText={onTypeSearch}
         />
       </View>
     )
@@ -271,11 +271,11 @@ function HeaderContentArea({
       <View style={[looks.field, tone == 'brand' && looks.brandFieldPlate]}>
         <TextField
           entrance="none"
-          fieldKind="email"
+          kind="email"
           label={email.label}
           placeholder={email.placeholder}
-          typedText={emailDraft.typedAddress}
-          onType={emailDraft.onType}
+          value={emailDraft.typedAddress}
+          onChangeText={emailDraft.onType}
         />
       </View>
 
@@ -291,7 +291,7 @@ function HeaderContentArea({
 }
 
 export function MarketingHeaderSection({
-  alignment,
+  align,
   actions = [],
   content: variant,
   currentLinkId = null,
@@ -301,7 +301,7 @@ export function MarketingHeaderSection({
   search = null,
   style,
   tabs = [],
-  tone,
+  variant: tone,
   wordmark,
 }: MarketingHeaderSectionProps) {
   const looks = useLooks(describeLooks)
@@ -371,7 +371,7 @@ export function MarketingHeaderSection({
   return (
     <Entrance preset={entrance} style={looks.fill}>
       <View style={[looks.band, pickBandLook(tone, looks), style]}>
-        <View style={[looks.bar, pickAlignmentLook(alignment, looks)]}>
+        <View style={[looks.bar, pickAlignmentLook(align, looks)]}>
           <View style={looks.brandCluster}>
             <View style={[looks.symbol, pickSymbolLook(tone, looks)]} />
             <Text style={[looks.wordmark, pickWordmarkLook(tone, looks)]}>
@@ -382,7 +382,7 @@ export function MarketingHeaderSection({
           <View
             style={[
               looks.links,
-              pickLinksLook(alignment, looks),
+              pickLinksLook(align, looks),
               isNarrow && looks.linksNarrow,
             ]}
           >
@@ -623,13 +623,13 @@ function describeLooks(theme: Theme) {
 type Looks = ReturnType<typeof describeLooks>
 
 export function readAlignmentJustify(
-  alignment: MarketingHeaderAlignment,
+  alignment: MarketingHeaderAlign,
 ): MarketingHeaderJustify {
   switch (alignment) {
     case 'center':
       return 'center'
 
-    case 'left':
+    case 'start':
       return 'flex-start'
 
     case 'spaceBetween':
@@ -733,7 +733,7 @@ export function readCurrentLinkId(
 }
 
 function pickAlignmentLook(
-  alignment: MarketingHeaderAlignment,
+  alignment: MarketingHeaderAlign,
   looks: Looks,
 ): StyleProp<ViewStyle> {
   const justify = readAlignmentJustify(alignment)
@@ -750,7 +750,7 @@ function pickAlignmentLook(
 }
 
 function pickLinksLook(
-  alignment: MarketingHeaderAlignment,
+  alignment: MarketingHeaderAlign,
   looks: Looks,
 ): ViewStyle {
   const isSpaceBetween = alignment == 'spaceBetween'
@@ -764,7 +764,7 @@ function pickLinksLook(
   }
 }
 
-function pickBandLook(tone: MarketingHeaderTone, looks: Looks): ViewStyle {
+function pickBandLook(tone: MarketingHeaderVariant, looks: Looks): ViewStyle {
   const isBrand = tone == 'brand'
 
   if (isBrand) {
@@ -774,7 +774,7 @@ function pickBandLook(tone: MarketingHeaderTone, looks: Looks): ViewStyle {
   return looks.defaultBand
 }
 
-function pickSymbolLook(tone: MarketingHeaderTone, looks: Looks): ViewStyle {
+function pickSymbolLook(tone: MarketingHeaderVariant, looks: Looks): ViewStyle {
   const isBrand = tone == 'brand'
 
   if (isBrand) {
@@ -784,7 +784,10 @@ function pickSymbolLook(tone: MarketingHeaderTone, looks: Looks): ViewStyle {
   return looks.defaultSymbol
 }
 
-function pickWordmarkLook(tone: MarketingHeaderTone, looks: Looks): TextStyle {
+function pickWordmarkLook(
+  tone: MarketingHeaderVariant,
+  looks: Looks,
+): TextStyle {
   const isBrand = tone == 'brand'
 
   if (isBrand) {
@@ -794,7 +797,10 @@ function pickWordmarkLook(tone: MarketingHeaderTone, looks: Looks): TextStyle {
   return looks.defaultWordmark
 }
 
-function pickLinkLabelLook(tone: MarketingHeaderTone, looks: Looks): TextStyle {
+function pickLinkLabelLook(
+  tone: MarketingHeaderVariant,
+  looks: Looks,
+): TextStyle {
   const isBrand = tone == 'brand'
 
   if (isBrand) {
@@ -806,7 +812,7 @@ function pickLinkLabelLook(tone: MarketingHeaderTone, looks: Looks): TextStyle {
 
 function pickChipFaceLook(
   isPrimary: boolean,
-  tone: MarketingHeaderTone,
+  tone: MarketingHeaderVariant,
   looks: Looks,
 ): ViewStyle {
   const isBrand = tone == 'brand'
@@ -828,7 +834,7 @@ function pickChipFaceLook(
 
 function pickChipLabelLook(
   isPrimary: boolean,
-  tone: MarketingHeaderTone,
+  tone: MarketingHeaderVariant,
   looks: Looks,
 ): TextStyle {
   const isBrand = tone == 'brand'
@@ -850,7 +856,7 @@ function pickChipLabelLook(
 
 function pickTabFaceLook(
   isSelected: boolean,
-  tone: MarketingHeaderTone,
+  tone: MarketingHeaderVariant,
   looks: Looks,
 ): ViewStyle {
   const isBrand = tone == 'brand'
@@ -868,7 +874,7 @@ function pickTabFaceLook(
 
 function pickTabLabelLook(
   isSelected: boolean,
-  tone: MarketingHeaderTone,
+  tone: MarketingHeaderVariant,
   looks: Looks,
 ): TextStyle {
   const isBrand = tone == 'brand'

@@ -8,7 +8,7 @@
   "mediumNote": "A layered card with two rings and three sparks.",
   "largeNote": "A wide scene with a ground line and five sparks.",
   "centersTitle": "Custom centers",
-  "centersNote": "children replaces the center icon. state tints the plate for empty and error states.",
+  "centersNote": "children replaces the center icon. status tints the plate for empty and error states.",
   "boxSmall": "Box small",
   "boxSmallApi": "subject=\"box\" size=\"sm\"",
   "cloudSmall": "Cloud small",
@@ -34,9 +34,9 @@
   "documentsLarge": "Documents large",
   "documentsLargeApi": "subject=\"documents\" size=\"lg\"",
   "emptyCenter": "Empty center",
-  "emptyCenterApi": "state=\"empty\" children",
+  "emptyCenterApi": "status=\"empty\" children",
   "errorCenter": "Error center",
-  "errorCenterApi": "state=\"error\" children",
+  "errorCenterApi": "status=\"error\" children",
   "installCommand": "npx base-native add illustration",
   "manualImport": "import { Illustration } from 'base-native/illustration'",
   "codeSample": "import { Illustration } from 'base-native/illustration'\n\nexport function IllustrationSample() {\n  return <Illustration subject=\"box\" size=\"md\" />\n}",
@@ -52,9 +52,9 @@
       "notes": "Default md. Each size has its own scene."
     },
     {
-      "name": "state",
+      "name": "status",
       "kind": "empty | error",
-      "notes": "Default empty. Error uses the destructive tone."
+      "notes": "Default empty. Error uses the destructive color."
     },
     {
       "name": "children",
@@ -78,7 +78,7 @@
     },
     {
       "name": "IllustrationIcon",
-      "kind": "subject, size, state",
+      "kind": "subject, size, status",
       "notes": "The default center drawing. Export it to compose your own icon."
     }
   ],

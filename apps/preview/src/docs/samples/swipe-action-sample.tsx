@@ -8,14 +8,14 @@ export function SwipeActionSample() {
   return (
     <View style={looks.list}>
       <SwipeAction
-        detail="Friday, 08:40"
+        description="Friday, 08:40"
         entrance="none"
         title="Flight to Oslo"
         trailingButtons={bookingButtons}
       />
       <SwipeAction
         defaultRest="trailing"
-        detail="2 nights"
+        description="2 nights"
         entrance="none"
         title="Hotel"
         trailingButtons={bookingButtons}
@@ -34,6 +34,6 @@ const looks = StyleSheet.create({
 })
 
 const bookingButtons: readonly SwipeButton[] = [
-  { name: 'more', label: copy.more, tone: 'plain' },
-  { name: 'delete', label: copy.delete, tone: 'danger' },
+  { name: 'more', label: copy.more, variant: 'default' },
+  { name: 'delete', label: copy.delete, variant: 'destructive' },
 ]

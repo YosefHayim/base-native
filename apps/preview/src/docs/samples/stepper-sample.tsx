@@ -7,11 +7,11 @@ export function StepperSample() {
     <View style={looks.booking}>
       <View style={looks.guestRow}>
         <Text style={looks.guestKind}>Adults</Text>
-        <Stepper defaultAmount={2} entrance="none" />
+        <Stepper defaultValue={2} entrance="none" />
       </View>
       <View style={looks.guestRow}>
         <Text style={looks.guestKind}>Children</Text>
-        <Stepper defaultAmount={1} entrance="none" />
+        <Stepper defaultValue={1} entrance="none" />
       </View>
     </View>
   )

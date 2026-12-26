@@ -42,7 +42,7 @@ interface CaretSlotCheck {
 interface InputOTPProps {
   maxLength: number
   value?: string
-  onChange?: (typed: string) => void
+  onChangeText?: (typed: string) => void
   disabled?: boolean
   invalid?: boolean
   success?: boolean
@@ -83,7 +83,7 @@ interface InputOTPSeparatorProps {
 export function InputOTP({
   maxLength,
   value: passedCode,
-  onChange,
+  onChangeText,
   disabled = false,
   invalid = false,
   success = false,
@@ -123,13 +123,13 @@ export function InputOTP({
       setKeptCode(nextCode)
     }
 
-    const isChangeMissing = onChange == null
+    const isChangeMissing = onChangeText == null
 
     if (isChangeMissing) {
       return
     }
 
-    onChange(nextCode)
+    onChangeText(nextCode)
   }
 
   const shared: CodeFieldShared = {

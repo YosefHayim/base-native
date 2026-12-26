@@ -41,12 +41,12 @@ export function PageHeaderShowcase() {
         crumbs={copy.showcaseCrumbs}
         entrance="none"
         layout="simple"
-        onPressPrimary={toggleAllDone}
-        onPressSecondary={toggleOpenOnly}
+        onPrimaryPress={toggleAllDone}
+        onSecondaryPress={toggleOpenOnly}
         picture={null}
         primaryLabel={primaryLabel}
         secondaryLabel={secondaryLabel}
-        supporting={supporting}
+        description={supporting}
         title={copy.showcaseTitle}
       />
 

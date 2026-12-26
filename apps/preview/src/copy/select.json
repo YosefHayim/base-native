@@ -77,6 +77,11 @@
       "notes": "What the control draws."
     },
     {
+      "name": "Select style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the field as it sits in the page."
+    },
+    {
       "name": "Select entrance",
       "kind": "none | fade | rise",
       "notes": "Default rise. Plays when it mounts."
@@ -108,8 +113,8 @@
     },
     {
       "name": "SelectTrigger size",
-      "kind": "sm | default",
-      "notes": "Uses the size or look named default when left out."
+      "kind": "sm | md",
+      "notes": "Default md."
     },
     {
       "name": "SelectTrigger disabled",

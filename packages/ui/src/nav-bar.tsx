@@ -4,9 +4,11 @@ import {
   type LayoutChangeEvent,
   Platform,
   Pressable,
+  type StyleProp,
   StyleSheet,
   Text,
   View,
+  type ViewStyle,
 } from 'react-native'
 
 import { Entrance, type EntrancePreset } from './entrance'
@@ -36,8 +38,9 @@ interface NavBarProps {
   title: string
   backLabel?: string | null
   trailingLabel?: string | null
-  onGoBack?: (() => void) | null
-  onPressTrailing?: (() => void) | null
+  onBackPress?: (() => void) | null
+  onTrailingPress?: (() => void) | null
+  style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
 
@@ -65,8 +68,9 @@ export function NavBar({
   title,
   backLabel = null,
   trailingLabel = null,
-  onGoBack = null,
-  onPressTrailing = null,
+  onBackPress = null,
+  onTrailingPress = null,
+  style,
   entrance = 'rise',
 }: NavBarProps) {
   const looks = useLooks(describeLooks)
@@ -86,12 +90,12 @@ export function NavBar({
   const titleLook = [looks.title, { left: titleInset, right: titleInset }]
 
   return (
-    <Entrance preset={entrance} style={looks.bar}>
+    <Entrance preset={entrance} style={[looks.bar, style]}>
       <NavBarBack
         hasBack={layout.hasBack}
         label={backLabel}
         onMeasure={measureBack}
-        onPress={onGoBack}
+        onPress={onBackPress}
       />
       <Text accessibilityRole="header" numberOfLines={1} style={titleLook}>
         {title}
@@ -100,7 +104,7 @@ export function NavBar({
         hasTrailing={layout.hasTrailing}
         label={trailingLabel}
         onMeasure={measureTrailing}
-        onPress={onPressTrailing}
+        onPress={onTrailingPress}
       />
     </Entrance>
   )

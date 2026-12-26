@@ -13,7 +13,7 @@ export function MarketingBannersShowcase() {
         content="textField"
         entrance="none"
         style={sectionLooks.section}
-        theme="default"
+        variant="default"
         width="standard"
       />
     </MarketingSheet>

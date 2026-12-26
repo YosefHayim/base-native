@@ -1,10 +1,12 @@
 import { useId, useState } from 'react'
 import {
   type KeyboardTypeOptions,
+  type StyleProp,
   StyleSheet,
   Text,
   TextInput,
   View,
+  type ViewStyle,
 } from 'react-native'
 
 import { Entrance, type EntrancePreset } from './entrance'
@@ -16,32 +18,34 @@ export type FieldKind =
 
 interface TextFieldProps {
   label: string
-  typedText: string
+  value: string
   placeholder: string
-  onType: (typedText: string) => void
-  fieldKind?: FieldKind
-  isDisabled?: boolean
-  isInvalid?: boolean
+  onChangeText: (typedText: string) => void
+  kind?: FieldKind
+  disabled?: boolean
+  invalid?: boolean
+  style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
 
 export function TextField({
   label,
-  typedText,
+  value,
   placeholder,
-  onType,
-  fieldKind = 'text',
-  isDisabled = false,
-  isInvalid = false,
+  onChangeText,
+  kind = 'text',
+  disabled: isDisabled = false,
+  invalid: isInvalid = false,
+  style,
   entrance = 'rise',
 }: TextFieldProps) {
   const looks = useLooks(describeLooks)
   const theme = useTheme()
   const [isFocused, setIsFocused] = useState(false)
   const labelId = useId()
-  const keyboardType = readKeyboardType(fieldKind)
-  const autoCapitalize = readCapitalize(fieldKind)
-  const isPassword = fieldKind == 'password'
+  const keyboardType = readKeyboardType(kind)
+  const autoCapitalize = readCapitalize(kind)
+  const isPassword = kind == 'password'
   const isFieldEditable = isDisabled == false
 
   function handleFocus() {
@@ -53,7 +57,7 @@ export function TextField({
   }
 
   function handleType(nextTypedText: string) {
-    onType(nextTypedText)
+    onChangeText(nextTypedText)
   }
 
   function pickRingLook() {
@@ -87,7 +91,7 @@ export function TextField({
   const shellLook = pickShellLook()
 
   return (
-    <Entrance preset={entrance}>
+    <Entrance preset={entrance} style={style}>
       <View style={shellLook}>
         <Text nativeID={labelId} style={looks.caption}>
           {label}
@@ -104,7 +108,7 @@ export function TextField({
           placeholderTextColor={theme.mutedForeground}
           secureTextEntry={isPassword}
           style={[looks.field, ringLook, invalidLook]}
-          value={typedText}
+          value={value}
           onBlur={handleBlur}
           onChangeText={handleType}
           onFocus={handleFocus}

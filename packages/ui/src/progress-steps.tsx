@@ -18,7 +18,7 @@ export interface ProgressStep {
   id: string
   mark: string
   name: string
-  supporting: string
+  description: string
 }
 
 export type ProgressStepsLayout =
@@ -29,7 +29,7 @@ type ProgressStepStatus = 'complete' | 'current' | 'upcoming'
 interface ProgressStepsProps {
   currentLead: string
   layout: ProgressStepsLayout
-  startingId: string
+  defaultValue: string
   steps: readonly ProgressStep[]
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
@@ -203,7 +203,7 @@ function VerticalFace({ place, status, step }: StepFaceProps) {
         <Text style={[looks.title, looks.titleBesideMarker, titleLook]}>
           {step.name}
         </Text>
-        <Text style={looks.supporting}>{step.supporting}</Text>
+        <Text style={looks.supporting}>{step.description}</Text>
       </View>
     </>
   )
@@ -329,13 +329,13 @@ function CurrentReadout({ currentLead, currentStep }: CurrentReadoutProps) {
 export function ProgressSteps({
   currentLead,
   layout,
-  startingId,
+  defaultValue,
   steps,
   style,
   entrance = 'rise',
 }: ProgressStepsProps) {
   const looks = useLooks(describeLooks)
-  const [currentId, setCurrentId] = useState(startingId)
+  const [currentId, setCurrentId] = useState(defaultValue)
 
   function chooseStep(stepId: string) {
     setCurrentId(stepId)

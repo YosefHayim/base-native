@@ -4,21 +4,33 @@
   "showcaseTitle": "Deliveries",
   "showcaseHint": "Drag the list down to update it.",
   "showcaseDeliveries": [
-    { "name": "Oat flour, 10 kg", "status": "Packed at the warehouse" },
-    { "name": "Paper cups, 500", "status": "Arrives Fri 16 April" }
+    {
+      "name": "Oat flour, 10 kg",
+      "status": "Packed at the warehouse"
+    },
+    {
+      "name": "Paper cups, 500",
+      "status": "Arrives Fri 16 April"
+    }
   ],
   "showcaseLaterDeliveries": [
-    { "name": "Oat flour, 10 kg", "status": "Out for delivery" },
-    { "name": "Paper cups, 500", "status": "Arrives Fri 16 April" }
+    {
+      "name": "Oat flour, 10 kg",
+      "status": "Out for delivery"
+    },
+    {
+      "name": "Paper cups, 500",
+      "status": "Arrives Fri 16 April"
+    }
   ],
   "idleName": "Idle",
   "readyName": "Ready",
   "refreshingName": "Refreshing",
   "phasesTitle": "Phases",
   "phasesNote": "Idle hides the cue. Ready asks for a release. Refreshing holds the spinner.",
-  "idleApi": "phase=\"idle\"",
-  "readyApi": "phase=\"ready\"",
-  "refreshingApi": "phase=\"refreshing\"",
+  "idleApi": "status=\"idle\"",
+  "readyApi": "status=\"ready\"",
+  "refreshingApi": "status=\"refreshing\"",
   "pullingCue": "Pull to refresh",
   "readyCue": "Release to refresh",
   "refreshingCue": "Refreshing",
@@ -36,9 +48,9 @@
       "notes": "What sits under the cue. It moves down with the pull."
     },
     {
-      "name": "phase",
+      "name": "status",
       "kind": "idle | pulling | ready | refreshing | done",
-      "notes": "Omit it for a live pull. Set it to hold one phase still."
+      "notes": "Omit it for a live pull. Set it to hold one status still."
     },
     {
       "name": "cues",

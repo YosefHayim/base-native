@@ -46,8 +46,8 @@ export function DialogShowcase() {
         <Dialog
           closeLabel={copy.close}
           entrance="none"
-          isOpen={isAsking}
-          message={copy.showcase.message}
+          open={isAsking}
+          description={copy.showcase.message}
           title={copy.showcase.question}
           onOpenChange={setIsAsking}
         >

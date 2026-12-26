@@ -14,8 +14,8 @@ export function SortableTableSample() {
       <SortableTable
         entrance="none"
         labels={copy}
-        onSortColumn={ignoreSort}
-        onTurnPage={ignorePageTurn}
+        onSortChange={ignoreSort}
+        onPageChange={ignorePageTurn}
         roster={teamRoster}
         sortPage={firstPageByName}
       />

@@ -49,7 +49,7 @@ function showHeaderSample(sample: HeaderSample) {
           picture={sample.picture}
           primaryLabel={copy.primary}
           secondaryLabel={copy.secondary}
-          supporting={copy.supporting}
+          description={copy.supporting}
           title={copy.cardTitle}
         />
       </View>

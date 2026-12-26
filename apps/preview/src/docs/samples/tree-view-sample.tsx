@@ -8,11 +8,11 @@ export function TreeViewSample() {
     <View style={looks.plate}>
       <TreeView
         branches={workshopBranches}
-        density="simple"
+        size="sm"
         entrance="none"
-        showsConnectors
-        showsMarks={false}
-        startsOpen
+        showConnectors
+        showMarks={false}
+        defaultOpen
       />
     </View>
   )

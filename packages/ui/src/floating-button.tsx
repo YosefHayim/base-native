@@ -1,5 +1,12 @@
 import { useState } from 'react'
-import { Pressable, StyleSheet, Text, View } from 'react-native'
+import {
+  Pressable,
+  type StyleProp,
+  StyleSheet,
+  Text,
+  View,
+  type ViewStyle,
+} from 'react-native'
 
 import { Entrance, type EntrancePreset } from './entrance'
 import type { Theme } from './theme'
@@ -12,7 +19,8 @@ interface FloatingButtonProps {
   onPress?: () => void
   secondaryLabel?: string
   onSecondaryPress?: () => void
-  isDisabled?: boolean
+  disabled?: boolean
+  style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
 
@@ -174,7 +182,8 @@ export function FloatingButton({
   onPress,
   secondaryLabel,
   onSecondaryPress,
-  isDisabled = false,
+  disabled: isDisabled = false,
+  style,
   entrance = 'rise',
 }: FloatingButtonProps) {
   const looks = useLooks(describeLooks)
@@ -208,7 +217,7 @@ export function FloatingButton({
   }
 
   return (
-    <Entrance preset={entrance} style={looks.dock}>
+    <Entrance preset={entrance} style={[looks.dock, style]}>
       <View style={looks.bar}>
         <CompanionSlot
           label={companionLabel}

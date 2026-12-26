@@ -21,7 +21,7 @@
   "pictureApi": "picture",
   "installCommand": "npx base-native add card-header",
   "manualImport": "import { CardHeader } from 'base-native/card-header'",
-  "codeSample": "import { CardHeader } from 'base-native/card-header'\n\nexport function CardHeaderSample() {\n  return (\n    <CardHeader\n      badgeLabel=\"Label\"\n      menuActions={[{ id: \"Label\", label: \"Name\" }]}\n      overflowLabel=\"Label\"\n      picture={{\n        fallbackLetters: \"Label\",\n        imageAddress: \"Label\",\n        imageLabel: \"Label\"\n      }}\n      primaryLabel=\"Label\"\n      secondaryLabel=\"Label\"\n      supporting=\"Label\"\n      title=\"Title\"\n    />\n  )\n}",
+  "codeSample": "import { CardHeader } from 'base-native/card-header'\n\nexport function CardHeaderSample() {\n  return (\n    <CardHeader\n      badgeLabel=\"Label\"\n      menuActions={[{ id: \"Label\", label: \"Name\" }]}\n      overflowLabel=\"Label\"\n      picture={{\n        fallbackLetters: \"Label\",\n        imageAddress: \"Label\",\n        imageLabel: \"Label\"\n      }}\n      primaryLabel=\"Label\"\n      secondaryLabel=\"Label\"\n      description=\"Label\"\n      title=\"Title\"\n    />\n  )\n}",
   "api": [
     {
       "name": "badgeLabel",
@@ -59,7 +59,7 @@
       "notes": "Extra layout on the root."
     },
     {
-      "name": "supporting",
+      "name": "description",
       "kind": "string",
       "notes": "Short line of detail under the title. Required."
     },
@@ -69,17 +69,17 @@
       "notes": "Heading of the card. Required."
     },
     {
-      "name": "onPressPrimary",
+      "name": "onPrimaryPress",
       "kind": "() => void",
       "notes": "Called when the primary button is pressed."
     },
     {
-      "name": "onPressSecondary",
+      "name": "onSecondaryPress",
       "kind": "() => void",
       "notes": "Called when the secondary button is pressed."
     },
     {
-      "name": "onSelectMenuAction",
+      "name": "onMenuActionPress",
       "kind": "(actionId: string) => void",
       "notes": "Called when a menu row is chosen."
     },

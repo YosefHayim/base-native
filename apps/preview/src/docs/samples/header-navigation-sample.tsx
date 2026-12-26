@@ -26,7 +26,7 @@ export function HeaderNavigationSample() {
           primaryAction="New"
           productName={copy.productName}
           secondaryAction={copy.invite}
-          tier="simple"
+          layout="simple"
         />
       </View>
     </FittedSample>

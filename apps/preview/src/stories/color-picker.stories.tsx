@@ -14,7 +14,7 @@ import { ColorPickerPreview } from '@/pages/color-picker-preview'
 
 type SwatchFlow = 'grid' | 'strip'
 
-type SwatchSize = 'small' | 'medium'
+type SwatchSize = 'sm' | 'md'
 
 interface SwatchStory {
   caption: string | null
@@ -55,10 +55,10 @@ function showSwatchPicker(story: SwatchStory) {
   const firstSwatch = readFirstSwatch(story.swatches)
 
   return (
-    <ColorPicker startingName={firstSwatch.name} swatches={story.swatches}>
+    <ColorPicker defaultValue={firstSwatch.name} swatches={story.swatches}>
       <ColorPickerSwatches
         caption={story.caption}
-        flow={story.flow}
+        layout={story.flow}
         size={story.size}
       />
       <ColorPickerReadout label={copy.colorLabel} />
@@ -70,7 +70,7 @@ function showSwatches() {
   return showSwatchPicker({
     caption: null,
     flow: 'grid',
-    size: 'medium',
+    size: 'md',
     swatches: copy.swatchGrid,
   })
 }
@@ -79,7 +79,7 @@ function showSavedSmall() {
   return showSwatchPicker({
     caption: copy.savedLabel,
     flow: 'strip',
-    size: 'small',
+    size: 'sm',
     swatches: copy.savedSwatches,
   })
 }
@@ -88,7 +88,7 @@ function showSavedMedium() {
   return showSwatchPicker({
     caption: copy.savedLabel,
     flow: 'strip',
-    size: 'medium',
+    size: 'md',
     swatches: copy.savedSwatches,
   })
 }
@@ -97,7 +97,7 @@ function showBrand() {
   return showSwatchPicker({
     caption: null,
     flow: 'strip',
-    size: 'medium',
+    size: 'md',
     swatches: copy.brandSwatches,
   })
 }
@@ -106,7 +106,7 @@ function showGray() {
   return showSwatchPicker({
     caption: null,
     flow: 'strip',
-    size: 'medium',
+    size: 'md',
     swatches: copy.graySwatches,
   })
 }
@@ -115,7 +115,7 @@ function showPalette() {
   return showSwatchPicker({
     caption: null,
     flow: 'grid',
-    size: 'medium',
+    size: 'md',
     swatches: copy.paletteSwatches,
   })
 }
@@ -123,7 +123,7 @@ function showPalette() {
 function showMinimal() {
   return (
     <ColorPicker
-      startingName={copy.fieldSwatch.name}
+      defaultValue={copy.fieldSwatch.name}
       swatches={[copy.fieldSwatch]}
     >
       <ColorPickerHueSlider label={copy.hueLabel} />
@@ -136,7 +136,7 @@ function showMinimal() {
 function showHue() {
   return (
     <ColorPicker
-      startingName={copy.fieldSwatch.name}
+      defaultValue={copy.fieldSwatch.name}
       swatches={[copy.fieldSwatch]}
     >
       <ColorPickerHueSlider label={copy.hueLabel} />
@@ -147,7 +147,7 @@ function showHue() {
 function showAlpha() {
   return (
     <ColorPicker
-      startingName={copy.fieldSwatch.name}
+      defaultValue={copy.fieldSwatch.name}
       swatches={[copy.fieldSwatch]}
     >
       <ColorPickerAlphaSlider label={copy.alphaLabel} />

@@ -3,9 +3,11 @@ import {
   Animated,
   Platform,
   Pressable,
+  type StyleProp,
   StyleSheet,
   Text,
   View,
+  type ViewStyle,
 } from 'react-native'
 
 import { Entrance, type EntrancePreset } from './entrance'
@@ -24,11 +26,11 @@ const washPressed = 1
 // A phone bar keeps a handful of commands. Later ones are left off.
 const appBarCommandLimit = 4
 
-export type AppBarPlace = 'top' | 'bottom'
+export type AppBarSide = 'top' | 'bottom'
 
 export interface AppBarCommand {
   icon: IconName
-  isDisabled: boolean
+  disabled: boolean
   label: string
   name: string
   onPress: (() => void) | null
@@ -37,7 +39,8 @@ export interface AppBarCommand {
 interface AppBarProps {
   commands: readonly AppBarCommand[]
   entrance?: EntrancePreset
-  place?: AppBarPlace
+  side?: AppBarSide
+  style?: StyleProp<ViewStyle>
   title: string
 }
 
@@ -58,7 +61,7 @@ function AppBarCommandPlate({ command }: AppBarCommandPlateProps) {
   })
 
   function handlePressIn() {
-    const isPressBlocked = command.isDisabled
+    const isPressBlocked = command.disabled
 
     if (isPressBlocked) {
       return
@@ -72,7 +75,7 @@ function AppBarCommandPlate({ command }: AppBarCommandPlateProps) {
   }
 
   function handlePress() {
-    const isPressBlocked = command.isDisabled
+    const isPressBlocked = command.disabled
 
     if (isPressBlocked) {
       return
@@ -87,7 +90,7 @@ function AppBarCommandPlate({ command }: AppBarCommandPlateProps) {
     press()
   }
 
-  const plateLook = pickCommandPlateLook(command.isDisabled, looks)
+  const plateLook = pickCommandPlateLook(command.disabled, looks)
   const washLook = {
     opacity: wash,
   }
@@ -96,8 +99,8 @@ function AppBarCommandPlate({ command }: AppBarCommandPlateProps) {
     <Pressable
       accessibilityLabel={command.label}
       accessibilityRole="button"
-      accessibilityState={{ disabled: command.isDisabled }}
-      disabled={command.isDisabled}
+      accessibilityState={{ disabled: command.disabled }}
+      disabled={command.disabled}
       onPress={handlePress}
       onPressIn={handlePressIn}
       onPressOut={handlePressOut}
@@ -121,15 +124,16 @@ function showCommand(command: AppBarCommand) {
 export function AppBar({
   commands,
   entrance = 'rise',
-  place = 'top',
+  side = 'top',
+  style,
   title,
 }: AppBarProps) {
   const looks = useLooks(describeLooks)
   const shownCommands = keepAppBarCommands(commands)
-  const barLook = pickBarLook(place, looks)
+  const barLook = pickBarLook(side, looks)
 
   return (
-    <Entrance preset={entrance} style={looks.frame}>
+    <Entrance preset={entrance} style={[looks.frame, style]}>
       <View accessibilityRole="toolbar" style={barLook}>
         <Text accessibilityRole="header" numberOfLines={1} style={looks.title}>
           {title}
@@ -206,7 +210,7 @@ function describeLooks(theme: Theme) {
 
 type Looks = ReturnType<typeof describeLooks>
 
-function pickBarLook(place: AppBarPlace, looks: Looks) {
+function pickBarLook(place: AppBarSide, looks: Looks) {
   switch (place) {
     case 'top':
       return [looks.bar, looks.topEdge]

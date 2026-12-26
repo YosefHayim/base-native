@@ -1,4 +1,4 @@
-import { StyleSheet, View } from 'react-native'
+import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 import { SvgXml } from 'react-native-svg'
 
 import { Entrance, type EntrancePreset } from './entrance'
@@ -13,7 +13,7 @@ interface FlagShapes {
 
 export type FlagShape = 'rectangle' | 'square' | 'circle'
 
-export type FlagSize = 's' | 'm' | 'l' | 'xl'
+export type FlagSize = 'sm' | 'md' | 'lg' | 'xl'
 
 interface FlagBox {
   width: number
@@ -26,15 +26,17 @@ interface FlagProps {
   size?: FlagSize
   width?: number
   height?: number
+  style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
 
 export function Flag({
   code,
   shape = 'rectangle',
-  size = 'm',
+  size = 'md',
   width,
   height,
+  style,
   entrance = 'rise',
 }: FlagProps) {
   const artwork = readFlagArtwork(code, shape)
@@ -49,7 +51,7 @@ export function Flag({
   const drawnHeight = height ?? box.height
 
   return (
-    <Entrance preset={entrance}>
+    <Entrance preset={entrance} style={style}>
       <SvgXml height={drawnHeight} width={drawnWidth} xml={artwork} />
       <RoundEdge height={drawnHeight} shape={shape} width={drawnWidth} />
     </Entrance>
@@ -93,13 +95,13 @@ function describeLooks(theme: Theme) {
 
 function readFlagShortSide(size: FlagSize): number {
   switch (size) {
-    case 's':
+    case 'sm':
       return 16
 
-    case 'm':
+    case 'md':
       return 20
 
-    case 'l':
+    case 'lg':
       return 32
 
     case 'xl':

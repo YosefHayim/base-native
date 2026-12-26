@@ -158,15 +158,15 @@ function DeskHeader({ nameControl }: DeskHeaderProps) {
 }
 
 interface PeopleTableProps {
-  size?: 'default' | 'small'
-  look?: 'plain' | 'divided' | 'striped'
+  size?: 'md' | 'sm'
+  look?: 'default' | 'divided' | 'striped'
 }
 
-function PeopleTable({ size = 'default', look = 'plain' }: PeopleTableProps) {
+function PeopleTable({ size = 'md', look = 'default' }: PeopleTableProps) {
   const lines = deskPeople.map(showDeskPerson)
 
   return (
-    <Table look={look} size={size}>
+    <Table variant={look} size={size}>
       <DeskHeader nameControl={null} />
       <TableBody>{lines}</TableBody>
     </Table>
@@ -241,12 +241,12 @@ function ActionPerson({ person, onRemove }: ActionPersonProps) {
 
       <TableCell>
         <View style={looks.actions}>
-          <Button label={copy.edit} size="small" variant="ghost" />
+          <Button label={copy.edit} size="sm" variant="ghost" />
 
           <Button
             label={copy.delete}
             onPress={handleDeletePress}
-            size="small"
+            size="sm"
             variant="ghost"
           />
         </View>
@@ -424,7 +424,7 @@ function InviteTable() {
 }
 
 function showSmall() {
-  return <PeopleTable size="small" />
+  return <PeopleTable size="sm" />
 }
 
 function showDivided() {

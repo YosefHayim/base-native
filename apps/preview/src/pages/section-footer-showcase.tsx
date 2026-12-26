@@ -29,9 +29,9 @@ export function SectionFooterShowcase() {
       <TextField
         entrance="none"
         label={copy.showcaseLabel}
-        onType={setTypedName}
+        onChangeText={setTypedName}
         placeholder={copy.showcaseName}
-        typedText={typedName}
+        value={typedName}
       />
 
       <SectionFooter.Root entrance="none">
@@ -39,17 +39,17 @@ export function SectionFooterShowcase() {
 
         <SectionFooter.Actions>
           <Button
-            isDisabled={isUnchanged}
+            disabled={isUnchanged}
             label={copy.showcaseCancel}
             onPress={cancelChange}
-            size="small"
+            size="sm"
             variant="outline"
           />
           <Button
-            isDisabled={isUnchanged}
+            disabled={isUnchanged}
             label={copy.showcaseSave}
             onPress={saveName}
-            size="small"
+            size="sm"
           />
         </SectionFooter.Actions>
       </SectionFooter.Root>

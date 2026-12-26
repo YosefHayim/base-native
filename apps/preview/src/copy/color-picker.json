@@ -547,7 +547,7 @@
   ],
   "installCommand": "npx base-native add color-picker",
   "manualImport": "import { ColorPicker } from 'base-native/color-picker'",
-  "codeSample": "import {\n  ColorPicker,\n  ColorPickerField,\n  ColorPickerHueSlider,\n  ColorPickerReadout,\n} from 'base-native/color-picker'\n\nconst pine = {\n  name: 'Pine',\n  hex: '#1F6F5C',\n  red: 31,\n  green: 111,\n  blue: 92,\n  hue: 166,\n  saturation: 56,\n  lightness: 28,\n  alpha: 1,\n}\n\nexport function ColorPickerSample() {\n  return (\n    <ColorPicker startingName=\"Pine\" swatches={[pine]}>\n      <ColorPickerField />\n      <ColorPickerHueSlider label=\"Hue\" />\n      <ColorPickerReadout label=\"Chosen color\" />\n    </ColorPicker>\n  )\n}",
+  "codeSample": "import {\n  ColorPicker,\n  ColorPickerField,\n  ColorPickerHueSlider,\n  ColorPickerReadout,\n} from 'base-native/color-picker'\n\nconst pine = {\n  name: 'Pine',\n  hex: '#1F6F5C',\n  red: 31,\n  green: 111,\n  blue: 92,\n  hue: 166,\n  saturation: 56,\n  lightness: 28,\n  alpha: 1,\n}\n\nexport function ColorPickerSample() {\n  return (\n    <ColorPicker defaultValue=\"Pine\" swatches={[pine]}>\n      <ColorPickerField />\n      <ColorPickerHueSlider label=\"Hue\" />\n      <ColorPickerReadout label=\"Chosen color\" />\n    </ColorPicker>\n  )\n}",
   "api": [
     {
       "name": "ColorPicker children",
@@ -555,7 +555,7 @@
       "notes": "What the control draws."
     },
     {
-      "name": "ColorPicker startingName",
+      "name": "ColorPicker defaultValue",
       "kind": "string",
       "notes": "Name of the swatch chosen at the start. Required."
     },
@@ -568,6 +568,41 @@
       "name": "ColorPicker entrance",
       "kind": "none | fade | rise",
       "notes": "Default rise. Plays when it mounts."
+    },
+    {
+      "name": "ColorPicker style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout around the picker."
+    },
+    {
+      "name": "ColorPickerField style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the color field."
+    },
+    {
+      "name": "ColorPickerHueSlider style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout around the hue slider."
+    },
+    {
+      "name": "ColorPickerAlphaSlider style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout around the see-through slider."
+    },
+    {
+      "name": "ColorPickerFormats style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the row of buttons."
+    },
+    {
+      "name": "ColorPickerReadout style",
+      "kind": "StyleProp<TextStyle>",
+      "notes": "Extra style on the color code."
+    },
+    {
+      "name": "ColorPickerSwatches style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout around the swatches."
     },
     {
       "name": "ColorPickerHueSlider label",
@@ -595,13 +630,13 @@
       "notes": "Heading above the swatches, or null for none. Required."
     },
     {
-      "name": "ColorPickerSwatches flow",
+      "name": "ColorPickerSwatches layout",
       "kind": "grid | strip",
       "notes": "Arranges the swatches as a grid or a strip. Required."
     },
     {
       "name": "ColorPickerSwatches size",
-      "kind": "small | medium",
+      "kind": "sm | md",
       "notes": "How big each swatch is. Required."
     }
   ]

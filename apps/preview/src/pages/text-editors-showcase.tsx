@@ -43,7 +43,7 @@ export function TextEditorsShowcase() {
 
       <Button
         entrance="none"
-        isDisabled={trimmedNote == '' || isPosted}
+        disabled={trimmedNote == '' || isPosted}
         label={postLabel}
         onPress={handlePostPress}
       />

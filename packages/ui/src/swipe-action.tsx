@@ -20,23 +20,23 @@ import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
 
 export type SwipeRest = 'shut' | 'leading' | 'trailing'
 
-export type SwipeButtonTone = 'plain' | 'danger'
+export type SwipeButtonVariant = 'default' | 'destructive'
 
 export interface SwipeButton {
   name: string
   label: string
-  tone?: SwipeButtonTone
+  variant?: SwipeButtonVariant
 }
 
 interface SwipeActionProps {
   title: string
-  detail: string
+  description: string
   leadingButtons?: readonly SwipeButton[]
   trailingButtons?: readonly SwipeButton[]
   rest?: SwipeRest
   defaultRest?: SwipeRest
   onRestChange?: (nextRest: SwipeRest) => void
-  onPressButton?: (buttonName: string) => void
+  onButtonPress?: (buttonName: string) => void
   entrance?: EntrancePreset
   style?: StyleProp<ViewStyle>
 }
@@ -99,13 +99,13 @@ export function pickSwipeRest(release: SwipeRelease): SwipeRest {
 
 export function SwipeAction({
   title,
-  detail,
+  description,
   leadingButtons = EMPTY_BUTTONS,
   trailingButtons = EMPTY_BUTTONS,
   rest,
   defaultRest,
   onRestChange,
-  onPressButton,
+  onButtonPress,
   entrance = 'rise',
   style,
 }: SwipeActionProps) {
@@ -164,7 +164,7 @@ export function SwipeAction({
   const hasLeadingButtons = leadingButtons.length > 0
   const hasTrailingButtons = trailingButtons.length > 0
   const sendRest = onRestChange ?? null
-  const sendPress = onPressButton ?? null
+  const sendPress = onButtonPress ?? null
 
   useLayoutEffect(
     function listenForOffset() {
@@ -442,9 +442,9 @@ export function SwipeAction({
   }
 
   function showSwipeButton(button: SwipeButton) {
-    const tone = pickButtonTone(button.tone)
-    const plate = pickButtonPlate(tone, looks)
-    const labelLook = pickButtonLabel(tone, looks)
+    const variant = pickButtonVariant(button.variant)
+    const plate = pickButtonPlate(variant, looks)
+    const labelLook = pickButtonLabel(variant, looks)
 
     function pickPressedLook({ pressed }: { pressed: boolean }) {
       if (pressed) {
@@ -507,7 +507,7 @@ export function SwipeAction({
           <View {...dragHandlers} style={faceLook}>
             <Animated.View style={[looks.words, wordLook]}>
               <Text style={looks.title}>{title}</Text>
-              <Text style={looks.detail}>{detail}</Text>
+              <Text style={looks.detail}>{description}</Text>
             </Animated.View>
           </View>
 
@@ -570,21 +570,21 @@ function describeLooks(theme: Theme) {
       justifyContent: 'center',
       alignItems: 'center',
     },
-    plainPlate: {
+    defaultPlate: {
       backgroundColor: theme.primary,
     },
-    dangerPlate: {
+    destructivePlate: {
       backgroundColor: theme.destructive,
     },
     pressed: {
       opacity: 0.8,
     },
-    plainLabel: {
+    defaultLabel: {
       color: theme.primaryForeground,
       fontSize: theme.labelSize,
       fontWeight: '600',
     },
-    dangerLabel: {
+    destructiveLabel: {
       color: theme.destructiveForeground,
       fontSize: theme.labelSize,
       fontWeight: '600',
@@ -676,14 +676,16 @@ function pickShownRest(
   return heldRest
 }
 
-function pickButtonTone(tone: SwipeButtonTone | undefined): SwipeButtonTone {
-  const isMissingTone = tone == null
+function pickButtonVariant(
+  variant: SwipeButtonVariant | undefined,
+): SwipeButtonVariant {
+  const isMissingVariant = variant == null
 
-  if (isMissingTone) {
-    return 'plain'
+  if (isMissingVariant) {
+    return 'default'
   }
 
-  return tone
+  return variant
 }
 
 function pickRestOffset(
@@ -768,23 +770,23 @@ function placeFaceWidth(innerWidth: number): ViewStyle {
   return { width: innerWidth }
 }
 
-function pickButtonPlate(tone: SwipeButtonTone, looks: Looks) {
-  switch (tone) {
-    case 'danger':
-      return looks.dangerPlate
+function pickButtonPlate(variant: SwipeButtonVariant, looks: Looks) {
+  switch (variant) {
+    case 'destructive':
+      return looks.destructivePlate
 
-    case 'plain':
-      return looks.plainPlate
+    case 'default':
+      return looks.defaultPlate
   }
 }
 
-function pickButtonLabel(tone: SwipeButtonTone, looks: Looks) {
-  switch (tone) {
-    case 'danger':
-      return looks.dangerLabel
+function pickButtonLabel(variant: SwipeButtonVariant, looks: Looks) {
+  switch (variant) {
+    case 'destructive':
+      return looks.destructiveLabel
 
-    case 'plain':
-      return looks.plainLabel
+    case 'default':
+      return looks.defaultLabel
   }
 }
 

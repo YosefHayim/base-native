@@ -11,7 +11,7 @@ function tellsTheAppWhenTheMainButtonIsPressed() {
   const copy = {
     eyebrow: 'Team',
     title: 'Who builds it',
-    supporting: 'A small team.',
+    description: 'A small team.',
     primaryAction: 'See open roles',
     secondaryAction: 'Say hello',
     profileAction: 'View profile',
@@ -23,7 +23,7 @@ function tellsTheAppWhenTheMainButtonIsPressed() {
   const section = MarketingTeamSections({
     copy,
     onPrimaryPress,
-    variant: 'simple01',
+    layout: 'simple01',
   })
 
   pressButton(section, 'See open roles')

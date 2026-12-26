@@ -168,19 +168,19 @@ const SIZE_TILES: readonly SizeTile[] = [
     id: 's',
     name: copy.small,
     api: copy.smallApi,
-    size: 's',
+    size: 'sm',
   },
   {
     id: 'm',
     name: copy.medium,
     api: copy.mediumApi,
-    size: 'm',
+    size: 'md',
   },
   {
     id: 'l',
     name: copy.large,
     api: copy.largeApi,
-    size: 'l',
+    size: 'lg',
   },
   {
     id: 'xl',

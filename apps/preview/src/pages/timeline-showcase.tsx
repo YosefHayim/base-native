@@ -59,13 +59,13 @@ export function TimelineShowcase() {
       <View style={looks.actions}>
         <Button
           entrance="none"
-          isDisabled={currentStep == STEPS.length}
+          disabled={currentStep == STEPS.length}
           label={copy.showcaseAdvance}
           onPress={finishStep}
         />
         <Button
           entrance="none"
-          isDisabled={currentStep == 0}
+          disabled={currentStep == 0}
           label={copy.showcaseBack}
           onPress={stepBack}
           variant="secondary"

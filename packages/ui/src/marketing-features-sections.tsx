@@ -14,7 +14,7 @@ import { Entrance, type EntrancePreset } from './entrance'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
-export type FeatureDesign =
+export type FeatureLayout =
   | 'alternating01'
   | 'alternating02'
   | 'alternating03'
@@ -87,7 +87,7 @@ export interface FeatureItem {
 }
 
 export interface FeatureDesignInfo {
-  design: FeatureDesign
+  design: FeatureLayout
   family: FeatureFamily
   number: number
   tone: FeatureTone
@@ -108,10 +108,10 @@ export interface FeatureArrangement {
 }
 
 export interface MarketingFeaturesSectionProps {
-  design: FeatureDesign
+  layout: FeatureLayout
   eyebrow: string
   title: string
-  supporting: string
+  description: string
   items: readonly FeatureItem[]
   primaryLabel: string
   secondaryLabel: string | null
@@ -429,7 +429,7 @@ function FeatureActions({
         key="secondary"
         label={secondaryLabel}
         onPress={handleSecondaryPress}
-        size="small"
+        size="sm"
         variant={secondaryVariant}
       />
     )
@@ -441,7 +441,7 @@ function FeatureActions({
         key="primary"
         label={primaryLabel}
         onPress={handlePrimaryPress}
-        size="small"
+        size="sm"
         variant={primaryVariant}
       />
     </View>
@@ -450,7 +450,7 @@ function FeatureActions({
 
 export function MarketingFeaturesSection(props: MarketingFeaturesSectionProps) {
   const looks = useLooks(describeLooks)
-  const arrangement = readFeatureArrangement(props.design)
+  const arrangement = readFeatureArrangement(props.layout)
   const body = showSectionBody(props, arrangement, looks)
   const rootLook = pickRootLook(arrangement.tone, looks)
 
@@ -858,7 +858,7 @@ function showSectionBody(
     <FeatureIntro
       arrangement={arrangement}
       eyebrow={props.eyebrow}
-      supporting={props.supporting}
+      supporting={props.description}
       title={props.title}
     />
   )
@@ -1242,7 +1242,7 @@ function readGlyphPath(index: number): string {
   return path
 }
 
-export function readFeatureDesign(design: FeatureDesign): FeatureDesignInfo {
+export function readFeatureDesign(design: FeatureLayout): FeatureDesignInfo {
   const isKnown = FEATURE_DESIGNS.includes(design)
 
   if (isKnown == false) {
@@ -1256,7 +1256,7 @@ export function readFeatureDesign(design: FeatureDesign): FeatureDesignInfo {
   return { design, family, number, tone }
 }
 
-function readFeatureFamily(design: FeatureDesign): FeatureFamily {
+function readFeatureFamily(design: FeatureLayout): FeatureFamily {
   const prefix = design.replace(DESIGN_SUFFIX, '')
   const family = FEATURE_FAMILIES.find(function matchesPrefix(candidate) {
     return FAMILY_PREFIXES[candidate] == prefix
@@ -1269,7 +1269,7 @@ function readFeatureFamily(design: FeatureDesign): FeatureFamily {
   return family
 }
 
-function readFeatureNumber(design: FeatureDesign): number {
+function readFeatureNumber(design: FeatureLayout): number {
   const suffix = design.slice(-DESIGN_NUMBER_WIDTH)
   const number = Number(suffix)
 
@@ -1281,7 +1281,7 @@ function readFeatureNumber(design: FeatureDesign): number {
 }
 
 export function readFeatureArrangement(
-  design: FeatureDesign,
+  design: FeatureLayout,
 ): FeatureArrangement {
   const info = readFeatureDesign(design)
   const isEven = info.number % 2 == 0
@@ -1484,7 +1484,7 @@ export const FEATURE_DESIGNS = [
   'simpleIconsBrand02',
   'simpleIconsBrand03',
   'simpleIconsBrand04',
-] as const satisfies readonly FeatureDesign[]
+] as const satisfies readonly FeatureLayout[]
 
 const FEATURE_FAMILIES: readonly FeatureFamily[] = [
   'alternating',

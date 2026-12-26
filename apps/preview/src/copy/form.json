@@ -57,6 +57,11 @@
       "notes": "What the control draws."
     },
     {
+      "name": "FormField style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout around the field."
+    },
+    {
       "name": "FormItem children",
       "kind": "ReactNode",
       "notes": "What the control draws."

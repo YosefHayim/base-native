@@ -50,9 +50,9 @@ function BadgeSample({ kind }: BadgeSampleProps) {
       <View style={looks.darkPlate}>
         <RatingBadge
           entrance={NO_ENTRANCE}
-          subtitle={copy.badgeSubtitle}
+          description={copy.badgeSubtitle}
           title={copy.badgeTitle}
-          tone={LIGHT_BADGE}
+          variant={LIGHT_BADGE}
           value={FULL_SCORE}
         />
       </View>
@@ -62,7 +62,7 @@ function BadgeSample({ kind }: BadgeSampleProps) {
   return (
     <RatingBadge
       entrance={NO_ENTRANCE}
-      subtitle={copy.badgeSubtitle}
+      description={copy.badgeSubtitle}
       title={copy.badgeTitle}
       value={FULL_SCORE}
     />

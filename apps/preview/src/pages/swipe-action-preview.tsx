@@ -7,12 +7,12 @@ import { installThemeColors } from '@/docs/theme-document'
 installThemeColors()
 
 const LEADING_BUTTONS: readonly SwipeButton[] = [
-  { name: 'pin', label: copy.pin, tone: 'plain' },
+  { name: 'pin', label: copy.pin, variant: 'default' },
 ]
 
 const TRAILING_BUTTONS: readonly SwipeButton[] = [
-  { name: 'more', label: copy.more, tone: 'plain' },
-  { name: 'delete', label: copy.delete, tone: 'danger' },
+  { name: 'more', label: copy.more, variant: 'default' },
+  { name: 'delete', label: copy.delete, variant: 'destructive' },
 ]
 
 function handlePressMenuButton() {
@@ -28,36 +28,36 @@ export function SwipeActionPreview() {
         <SampleCase api={copy.shutApi} name={copy.shutName} span="full">
           <SwipeAction
             defaultRest="shut"
-            detail={copy.shutDetail}
+            description={copy.shutDetail}
             entrance="none"
             leadingButtons={LEADING_BUTTONS}
             title={copy.shutTitle}
             trailingButtons={TRAILING_BUTTONS}
-            onPressButton={handlePressMenuButton}
+            onButtonPress={handlePressMenuButton}
           />
         </SampleCase>
 
         <SampleCase api={copy.trailingApi} name={copy.trailingName} span="full">
           <SwipeAction
             defaultRest="trailing"
-            detail={copy.trailingDetail}
+            description={copy.trailingDetail}
             entrance="none"
             leadingButtons={LEADING_BUTTONS}
             title={copy.trailingTitle}
             trailingButtons={TRAILING_BUTTONS}
-            onPressButton={handlePressMenuButton}
+            onButtonPress={handlePressMenuButton}
           />
         </SampleCase>
 
         <SampleCase api={copy.leadingApi} name={copy.leadingName} span="full">
           <SwipeAction
             defaultRest="leading"
-            detail={copy.leadingDetail}
+            description={copy.leadingDetail}
             entrance="none"
             leadingButtons={LEADING_BUTTONS}
             title={copy.leadingTitle}
             trailingButtons={TRAILING_BUTTONS}
-            onPressButton={handlePressMenuButton}
+            onButtonPress={handlePressMenuButton}
           />
         </SampleCase>
       </SampleGroup>

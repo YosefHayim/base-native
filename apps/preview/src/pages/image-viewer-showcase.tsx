@@ -65,13 +65,13 @@ export function ImageViewerShowcase() {
 
       <ImageViewer
         entrance="none"
-        isOpen={isOpen}
+        open={isOpen}
         labels={copy.labels}
         pictures={copy.showcase.pictures}
-        place={place}
+        index={place}
         stage="screen"
         onOpenChange={setIsOpen}
-        onPlaceChange={setPlace}
+        onIndexChange={setPlace}
       />
     </ShowcaseSheet>
   )

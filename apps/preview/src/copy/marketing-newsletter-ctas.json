@@ -5,7 +5,7 @@
       "startOverLabel": "Start over",
       "eyebrow": "Northstar notes",
       "heading": "One planning idea a month",
-      "supporting": "A short email on running a calmer week with a small team.",
+      "description": "A short email on running a calmer week with a small team.",
       "emailLabel": "Work email",
       "emailPlaceholder": "maya@studio.co",
       "submitLabel": "Subscribe",
@@ -18,7 +18,7 @@
   "words": {
     "eyebrow": "The Sunday letter",
     "heading": "One useful note, every Sunday",
-    "supporting": "A short email about the work, the tools and the decisions behind them. No filler, no daily inbox.",
+    "description": "A short email about the work, the tools and the decisions behind them. No filler, no daily inbox.",
     "emailLabel": "Email address",
     "emailPlaceholder": "you@studio.test",
     "submitLabel": "Subscribe",
@@ -68,7 +68,7 @@
   "simpleLeftBrandApi": "layout=\"simpleLeftBrand\"",
   "installCommand": "npx base-native add marketing-newsletter-ctas",
   "manualImport": "import { MarketingNewsletterCta } from 'base-native/marketing-newsletter-ctas'",
-  "codeSample": "import { MarketingNewsletterCta } from 'base-native/marketing-newsletter-ctas'\n\nconst words = {\n  eyebrow: 'Northstar notes',\n  heading: 'One planning idea a month',\n  supporting: 'A short email on running a calmer week.',\n  emailLabel: 'Work email',\n  emailPlaceholder: 'maya@studio.co',\n  submitLabel: 'Subscribe',\n  footnote: 'Unsubscribe any time.',\n  confirmation: 'You are subscribed.',\n  mockupCaption: 'This month',\n}\n\nexport function NewsletterCtaSample() {\n  return <MarketingNewsletterCta layout=\"simpleCentered\" words={words} />\n}",
+  "codeSample": "import { MarketingNewsletterCta } from 'base-native/marketing-newsletter-ctas'\n\nconst words = {\n  eyebrow: 'Northstar notes',\n  heading: 'One planning idea a month',\n  description: 'A short email on running a calmer week.',\n  emailLabel: 'Work email',\n  emailPlaceholder: 'maya@studio.co',\n  submitLabel: 'Subscribe',\n  footnote: 'Unsubscribe any time.',\n  confirmation: 'You are subscribed.',\n  mockupCaption: 'This month',\n}\n\nexport function NewsletterCtaSample() {\n  return <MarketingNewsletterCta layout=\"simpleCentered\" words={words} />\n}",
   "api": [
     {
       "name": "layout",
@@ -81,9 +81,14 @@
       "notes": "Required. Every visible string in the section."
     },
     {
-      "name": "onSubscribe",
+      "name": "onSubmit",
       "kind": "(email: string) => void",
       "notes": "Optional. Called with the trimmed address after a valid submit."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outer frame."
     },
     {
       "name": "entrance",
@@ -106,7 +111,7 @@
       "notes": "Required. Main heading."
     },
     {
-      "name": "words.supporting",
+      "name": "words.description",
       "kind": "string",
       "notes": "Required. Explanatory content under the heading."
     },

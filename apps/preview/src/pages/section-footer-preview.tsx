@@ -14,7 +14,7 @@ interface FooterButton {
 interface FooterSample {
   api: string
   id: string
-  isCard: boolean
+  card: boolean
   name: string
 }
 
@@ -27,13 +27,13 @@ const FOOTER_SAMPLES: readonly FooterSample[] = [
   {
     api: copy.pageApi,
     id: 'actions',
-    isCard: false,
+    card: false,
     name: copy.actionsCaption,
   },
   {
     api: copy.cardApi,
     id: 'card',
-    isCard: true,
+    card: true,
     name: copy.cardCaption,
   },
 ]
@@ -52,7 +52,7 @@ function showActionButton(button: FooterButton) {
 function showFooterSample(sample: FooterSample) {
   return (
     <SampleCase key={sample.id} api={sample.api} name={sample.name} span="full">
-      <SectionFooter.Root entrance={ENTRANCE_NONE} isCard={sample.isCard}>
+      <SectionFooter.Root entrance={ENTRANCE_NONE} card={sample.card}>
         <SectionFooter.Actions>
           {actionButtons.map(showActionButton)}
         </SectionFooter.Actions>

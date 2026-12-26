@@ -30,10 +30,10 @@ export function TreeViewPreview() {
         <SampleCase api={copy.simpleApi} name={copy.simpleName} span="half">
           <TreeView
             branches={workshopBranches}
-            density="simple"
+            size="sm"
             entrance="none"
-            showsConnectors={false}
-            showsMarks={false}
+            showConnectors={false}
+            showMarks={false}
             style={looks.tree}
           />
         </SampleCase>

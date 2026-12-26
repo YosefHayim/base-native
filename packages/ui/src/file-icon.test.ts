@@ -27,15 +27,15 @@ function keepsGrayDifferentFromDefault() {
 }
 
 function returnsTheSmallSide() {
-  expect(readFileIconSide('s')).toBe(24)
+  expect(readFileIconSide('sm')).toBe(24)
 }
 
 function returnsTheMediumSide() {
-  expect(readFileIconSide('m')).toBe(40)
+  expect(readFileIconSide('md')).toBe(40)
 }
 
 function returnsTheLargeSide() {
-  expect(readFileIconSide('l')).toBe(48)
+  expect(readFileIconSide('lg')).toBe(48)
 }
 
 function returnsTheExtraLargeSide() {

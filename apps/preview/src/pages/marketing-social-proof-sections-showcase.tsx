@@ -13,9 +13,9 @@ export function MarketingSocialProofSectionsShowcase() {
         quote={copy.showcase.featuredQuote}
         quotes={copy.showcase.quotes}
         style={flushSectionLook}
-        supporting={copy.showcase.supporting}
+        description={copy.showcase.description}
         title={copy.showcase.title}
-        variant="multipleCards"
+        layout="multipleCards"
       />
     </MarketingSheet>
   )

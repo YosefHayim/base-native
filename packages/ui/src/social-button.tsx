@@ -1,5 +1,11 @@
 import type { ReactNode } from 'react'
-import { Pressable, StyleSheet, Text } from 'react-native'
+import {
+  Pressable,
+  type StyleProp,
+  StyleSheet,
+  Text,
+  type ViewStyle,
+} from 'react-native'
 
 import { BrandIcon, type BrandIconName } from './brand-icon'
 import { readBrandIconDefinition } from './brand-icon-registry'
@@ -11,8 +17,8 @@ const SOCIAL_ICON_SIDE = 20
 
 export type SocialPlatform = Exclude<BrandIconName, 'google-play'>
 
-export type SocialTone = 'brand' | 'color' | 'gray'
-export type SocialButtonSize = 'm' | 'l'
+export type SocialButtonVariant = 'brand' | 'color' | 'gray'
+export type SocialButtonSize = 'md' | 'lg'
 
 interface SocialMarkProps {
   color: string | null
@@ -31,10 +37,11 @@ interface SocialLabelProps {
 interface SocialButtonProps {
   platform: SocialPlatform
   label?: string
-  tone?: SocialTone
+  variant?: SocialButtonVariant
   size?: SocialButtonSize
-  isDisabled?: boolean
+  disabled?: boolean
   onPress?: () => void
+  style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
 
@@ -67,12 +74,13 @@ function SocialLabel({ color, label }: SocialLabelProps) {
 }
 
 export function SocialButton({
-  isDisabled = false,
+  disabled: isDisabled = false,
   label,
   onPress,
   platform,
-  size = 'l',
-  tone = 'brand',
+  size = 'lg',
+  variant = 'brand',
+  style,
   entrance = 'rise',
 }: SocialButtonProps) {
   const looks = useLooks(describeLooks)
@@ -80,10 +88,10 @@ export function SocialButton({
   const side = readControlSide(size, theme)
   const shownLabel = label ?? null
   const isIconOnly = shownLabel == null
-  const plateColor = readPlateColor(platform, tone, theme)
-  const wordsColor = readWordsColor(platform, tone, theme)
-  const borderColor = readBorderColor(platform, tone, theme)
-  const markColor = readMarkColor(platform, tone, theme)
+  const plateColor = readPlateColor(platform, variant, theme)
+  const wordsColor = readWordsColor(platform, variant, theme)
+  const borderColor = readBorderColor(platform, variant, theme)
+  const markColor = readMarkColor(platform, variant, theme)
   const plateLook = {
     backgroundColor: plateColor,
     borderColor,
@@ -117,7 +125,7 @@ export function SocialButton({
   const entranceSize = isSquare ? squareSize : lineSize
 
   return (
-    <Entrance preset={entrance} style={entranceSize}>
+    <Entrance preset={entrance} style={[entranceSize, style]}>
       <Pressable
         accessibilityRole="button"
         accessibilityState={{ disabled: isDisabled }}
@@ -173,10 +181,10 @@ export function listSocialPlatforms(): readonly SocialPlatform[] {
 
 function readControlSide(size: SocialButtonSize, theme: Theme): number {
   switch (size) {
-    case 'm':
+    case 'md':
       return theme.controlHeight
 
-    case 'l':
+    case 'lg':
       return theme.controlHeightLarge
   }
 }
@@ -286,7 +294,7 @@ function readIsColorfulPlatform(platform: SocialPlatform): boolean {
 
 function readMarkColor(
   platform: SocialPlatform,
-  tone: SocialTone,
+  tone: SocialButtonVariant,
   theme: Theme,
 ): string | null {
   switch (tone) {
@@ -333,7 +341,7 @@ function readBrandPlate(platform: SocialPlatform, theme: Theme): string {
 
 function readPlateColor(
   platform: SocialPlatform,
-  tone: SocialTone,
+  tone: SocialButtonVariant,
   theme: Theme,
 ): string {
   switch (tone) {
@@ -350,7 +358,7 @@ function readPlateColor(
 
 function readWordsColor(
   platform: SocialPlatform,
-  tone: SocialTone,
+  tone: SocialButtonVariant,
   theme: Theme,
 ): string {
   const isBrand = tone == 'brand'
@@ -390,7 +398,7 @@ function readHorizontalPadding(isIconOnly: boolean, theme: Theme): number {
 
 function readBorderColor(
   platform: SocialPlatform,
-  tone: SocialTone,
+  tone: SocialButtonVariant,
   theme: Theme,
 ): string {
   const isBrand = tone == 'brand'

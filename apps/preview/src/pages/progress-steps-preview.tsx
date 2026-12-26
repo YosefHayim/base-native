@@ -46,7 +46,7 @@ function showProgressStepsSample(sample: ProgressStepsSample) {
         currentLead={copy.currentLead}
         entrance="none"
         layout={sample.layout}
-        startingId={copy.startingId}
+        defaultValue={copy.startingId}
         steps={sampleSteps}
         style={pickColumnWidth(sample.layout)}
       />

@@ -69,6 +69,11 @@
       "notes": "What the control draws."
     },
     {
+      "name": "ChartTooltip style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout around the tooltip."
+    },
+    {
       "name": "ChartTooltipContent label",
       "kind": "string",
       "notes": "Name shown in the tooltip."
@@ -92,6 +97,11 @@
       "name": "ChartLegend children",
       "kind": "ReactNode",
       "notes": "What the control draws."
+    },
+    {
+      "name": "ChartLegend style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout around the key."
     },
     {
       "name": "ChartLegendContent names",

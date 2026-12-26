@@ -74,9 +74,14 @@
       "notes": "Runs with the file's id when someone retries it. Required."
     },
     {
-      "name": "isDisabled",
+      "name": "disabled",
       "kind": "boolean",
       "notes": "Default false."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout around the upload area and file list."
     },
     {
       "name": "entrance",

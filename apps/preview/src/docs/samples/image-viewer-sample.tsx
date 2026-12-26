@@ -17,7 +17,7 @@ export function ImageViewerSample() {
           <View style={looks.viewer}>
             <ImageViewer
               entrance="none"
-              isOpen
+              open
               labels={copy.labels}
               pictures={copy.pictures}
               stage="frame"

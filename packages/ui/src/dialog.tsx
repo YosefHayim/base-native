@@ -9,6 +9,7 @@ import {
   Animated,
   Modal,
   Pressable,
+  type StyleProp,
   StyleSheet,
   Text,
   View,
@@ -23,14 +24,15 @@ import { useReducedMotion } from './use-reduced-motion'
 type DialogLayout = 'stacked' | 'horizontal'
 
 interface DialogProps {
-  isOpen: boolean
+  open: boolean
   title: string
-  message: string
+  description: string
   closeLabel: string
   onOpenChange: (nextIsOpen: boolean) => void
   showCloseButton?: boolean
   layout?: DialogLayout
   children: ReactNode
+  style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
 
@@ -128,14 +130,15 @@ function CloseButton({ isShown, label, onPress }: CloseButtonProps) {
 }
 
 export function Dialog({
-  isOpen,
+  open: isOpen,
   title,
-  message,
+  description,
   closeLabel,
   onOpenChange,
   showCloseButton = true,
   layout = 'stacked',
   children,
+  style,
   entrance = 'rise',
 }: DialogProps) {
   const looks = useLooks(describeLooks)
@@ -228,13 +231,14 @@ export function Dialog({
               looks.card,
               cardArrangement,
               { opacity: fade, transform: [{ scale: cardScale }] },
+              style,
             ]}
           >
             <DialogFace
               closeLabel={closeLabel}
               isCloseShown={showCloseButton}
               layout={layout}
-              message={message}
+              message={description}
               title={title}
               onClose={handleRequestClose}
             >

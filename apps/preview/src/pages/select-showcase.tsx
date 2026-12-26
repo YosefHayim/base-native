@@ -59,7 +59,7 @@ export function SelectShowcase() {
 
       <Button
         entrance="none"
-        isDisabled={isSaved}
+        disabled={isSaved}
         label={readSaveLabel(isSaved, category)}
         onPress={handleSavePress}
       />

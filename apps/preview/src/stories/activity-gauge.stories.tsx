@@ -29,7 +29,7 @@ function GaugeStory({ size }: GaugeStoryProps) {
     <ActivityGauge
       rings={sampleRings}
       size={size}
-      subtitle={copy.centerSubtitle}
+      description={copy.centerSubtitle}
       title={copy.centerTitle}
     />
   )
@@ -46,24 +46,24 @@ type Story = StoryObj<typeof meta>
 
 export const ExtraSmall: Story = {
   args: {
-    size: 'extraSmall',
+    size: 'xs',
   },
 }
 
 export const Small: Story = {
   args: {
-    size: 'small',
+    size: 'sm',
   },
 }
 
 export const Medium: Story = {
   args: {
-    size: 'medium',
+    size: 'md',
   },
 }
 
 export const Large: Story = {
   args: {
-    size: 'large',
+    size: 'lg',
   },
 }

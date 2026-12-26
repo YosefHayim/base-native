@@ -25,7 +25,7 @@ import { ChevronDownMark } from './marks'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
-export type NativeSelectSize = 'sm' | 'default'
+export type NativeSelectSize = 'sm' | 'md'
 
 interface TriggerFrame {
   height: number
@@ -146,7 +146,7 @@ export function NativeSelect({
   value: controlledChoice,
   defaultValue,
   onValueChange,
-  size = 'default',
+  size = 'md',
   disabled = false,
   invalid = false,
   children,
@@ -379,7 +379,7 @@ function pickSizeLook(
     case 'sm':
       return looks.sizeSmall
 
-    case 'default':
+    case 'md':
       return looks.sizeDefault
   }
 }

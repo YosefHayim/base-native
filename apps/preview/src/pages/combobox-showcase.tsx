@@ -57,7 +57,7 @@ export function ComboboxShowcase() {
 
       <Button
         entrance="none"
-        isDisabled={reviewer == null || isAsked}
+        disabled={reviewer == null || isAsked}
         label={readAskLabel(isAsked, reviewer)}
         onPress={handleAskPress}
       />

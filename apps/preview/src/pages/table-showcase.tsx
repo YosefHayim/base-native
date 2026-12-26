@@ -72,7 +72,7 @@ export function TableShowcase() {
         <Text style={looks.note}>{copy.showcaseSupplier}</Text>
       </View>
 
-      <Table entrance="none" size="small">
+      <Table entrance="none" size="sm">
         <TableHeader>
           <TableRow>
             <TableHead style={looks.nameColumn}>{copy.showcaseItem}</TableHead>

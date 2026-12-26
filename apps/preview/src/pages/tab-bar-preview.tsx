@@ -75,9 +75,9 @@ function TabBarSample() {
     <View style={looks.phone}>
       <Text style={looks.pageLabel}>{pageLabel}</Text>
       <TabBar
-        activeName={activeName}
+        value={activeName}
         entrance="none"
-        onActiveNameChange={handleChooseTab}
+        onValueChange={handleChooseTab}
         tabs={TAB_BAR_TABS}
       />
     </View>

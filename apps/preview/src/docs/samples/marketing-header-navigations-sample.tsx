@@ -12,7 +12,7 @@ export function MarketingHeaderNavigationsSample() {
     >
       <MarketingHeaderNavigation
         brand={copy.brand}
-        design="twoColumn"
+        layout="twoColumn"
         entrance="none"
         groups={menuGroups}
         links={menuLinks}

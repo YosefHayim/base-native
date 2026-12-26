@@ -1,26 +1,34 @@
 import { useEffect, useState } from 'react'
-import { Animated, Pressable, StyleSheet } from 'react-native'
+import {
+  Animated,
+  Pressable,
+  type StyleProp,
+  StyleSheet,
+  type ViewStyle,
+} from 'react-native'
 
 import { Entrance, type EntrancePreset } from './entrance'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
 
-export type SwitchSize = 'medium' | 'small'
+export type SwitchSize = 'md' | 'sm'
 
 interface SwitchProps {
-  isOn: boolean
-  onToggle: (nextIsOn: boolean) => void
-  isDisabled?: boolean
+  checked: boolean
+  onCheckedChange: (nextIsOn: boolean) => void
+  disabled?: boolean
   size?: SwitchSize
+  style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
 
 export function Switch({
-  isOn,
-  onToggle,
-  isDisabled = false,
-  size = 'medium',
+  checked: isOn,
+  onCheckedChange,
+  disabled: isDisabled = false,
+  size = 'md',
+  style,
   entrance = 'rise',
 }: SwitchProps) {
   const looks = useLooks(describeLooks)
@@ -42,7 +50,7 @@ export function Switch({
       return
     }
 
-    onToggle(isOn == false)
+    onCheckedChange(isOn == false)
   }
 
   function pickTrackLook() {
@@ -67,7 +75,7 @@ export function Switch({
   )
 
   return (
-    <Entrance preset={entrance} style={chosenSize.track}>
+    <Entrance preset={entrance} style={[chosenSize.track, style]}>
       <Pressable
         accessibilityRole="switch"
         accessibilityState={{ checked: isOn, disabled: isDisabled }}
@@ -157,7 +165,7 @@ type Looks = ReturnType<typeof describeLooks>
 
 function pickSwitchSize(size: SwitchSize, looks: Looks, theme: Theme) {
   switch (size) {
-    case 'small':
+    case 'sm':
       return {
         track: looks.trackSmall,
         thumb: looks.thumbSmall,
@@ -167,7 +175,7 @@ function pickSwitchSize(size: SwitchSize, looks: Looks, theme: Theme) {
           theme.switchInset * 2,
       }
 
-    case 'medium':
+    case 'md':
       return {
         track: looks.trackMedium,
         thumb: looks.thumbMedium,

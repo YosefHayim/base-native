@@ -1,5 +1,11 @@
 import { useContext } from 'react'
-import { Pressable, StyleSheet, Text, type ViewStyle } from 'react-native'
+import {
+  Pressable,
+  type StyleProp,
+  StyleSheet,
+  Text,
+  type ViewStyle,
+} from 'react-native'
 
 import { readJoinedLook, sharedButtonJoint } from './button-joint'
 import { Entrance, type EntrancePreset } from './entrance'
@@ -10,21 +16,15 @@ export type ButtonVariant =
   'primary' | 'destructive' | 'outline' | 'secondary' | 'ghost' | 'link'
 
 export type ButtonSize =
-  | 'medium'
-  | 'extraSmall'
-  | 'small'
-  | 'large'
-  | 'icon'
-  | 'iconExtraSmall'
-  | 'iconSmall'
-  | 'iconLarge'
+  'md' | 'xs' | 'sm' | 'lg' | 'icon' | 'icon-xs' | 'icon-sm' | 'icon-lg'
 
 interface ButtonProps {
   label: string
   onPress?: () => void
   variant?: ButtonVariant
   size?: ButtonSize
-  isDisabled?: boolean
+  disabled?: boolean
+  style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
 
@@ -36,8 +36,9 @@ export function Button({
   label,
   onPress,
   variant = 'primary',
-  size = 'medium',
-  isDisabled = false,
+  size = 'md',
+  disabled: isDisabled = false,
+  style,
   entrance = 'rise',
 }: ButtonProps) {
   const looks = useLooks(describeLooks)
@@ -130,7 +131,7 @@ export function Button({
   }
 
   return (
-    <Entrance preset={entrance}>
+    <Entrance preset={entrance} style={style}>
       <Pressable
         accessibilityRole="button"
         accessibilityState={{ disabled: isDisabled }}
@@ -145,22 +146,22 @@ export function Button({
   )
 }
 
-export function readButtonHeight(theme: Theme, size: ButtonSize = 'medium') {
+export function readButtonHeight(theme: Theme, size: ButtonSize = 'md') {
   switch (size) {
-    case 'extraSmall':
-    case 'iconExtraSmall':
+    case 'xs':
+    case 'icon-xs':
       return theme.controlHeightExtraSmall
 
-    case 'small':
-    case 'iconSmall':
+    case 'sm':
+    case 'icon-sm':
       return theme.controlHeightSmall
 
-    case 'medium':
+    case 'md':
     case 'icon':
       return theme.controlHeight
 
-    case 'large':
-    case 'iconLarge':
+    case 'lg':
+    case 'icon-lg':
       return theme.controlHeightLarge
   }
 }
@@ -298,28 +299,28 @@ type Looks = ReturnType<typeof describeLooks>
 
 function pickButtonSize(size: ButtonSize, looks: Looks) {
   switch (size) {
-    case 'extraSmall':
+    case 'xs':
       return looks.sizeExtraSmall
 
-    case 'small':
+    case 'sm':
       return looks.sizeSmall
 
-    case 'medium':
+    case 'md':
       return looks.sizeMedium
 
-    case 'large':
+    case 'lg':
       return looks.sizeLarge
 
     case 'icon':
       return looks.sizeIcon
 
-    case 'iconExtraSmall':
+    case 'icon-xs':
       return looks.sizeIconExtraSmall
 
-    case 'iconSmall':
+    case 'icon-sm':
       return looks.sizeIconSmall
 
-    case 'iconLarge':
+    case 'icon-lg':
       return looks.sizeIconLarge
   }
 }

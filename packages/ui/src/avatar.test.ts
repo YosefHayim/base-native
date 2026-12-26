@@ -3,7 +3,7 @@ import { pickAvatarSize } from './avatar'
 import { theme } from './theme'
 
 function returnsTheDefaultSize() {
-  const size = 'default' as const
+  const size = 'md' as const
 
   const pixelSize = pickAvatarSize(size, theme)
 

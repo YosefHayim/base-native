@@ -79,7 +79,7 @@ function ActivitySampleView({
       action={sample.action}
       fileKind={sample.fileKind}
       fileName={sample.fileName}
-      isUnread={sample.isUnread}
+      unread={sample.isUnread}
       message={message}
       personName={sample.personName}
       timeLabel={sample.timeLabel}

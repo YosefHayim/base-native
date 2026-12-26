@@ -17,17 +17,17 @@
   "sample": "https://example.com",
   "hello": "Hello",
   "sizesTitle": "Sizes",
-  "sizesNote": "size is s, m, l, or xl.",
+  "sizesNote": "size is sm, md, lg, or xl.",
   "smallName": "Small",
-  "smallApi": "size=\"s\"",
+  "smallApi": "size=\"sm\"",
   "mediumName": "Medium",
-  "mediumApi": "size=\"m\"",
+  "mediumApi": "size=\"md\"",
   "largeName": "Large",
-  "largeApi": "size=\"l\"",
+  "largeApi": "size=\"lg\"",
   "extraName": "Extra large",
   "extraApi": "size=\"xl\"",
   "wordTitle": "Word",
-  "wordNote": "text is the encoded string. size defaults to m.",
+  "wordNote": "text is the encoded string. size defaults to md.",
   "wordName": "Default",
   "wordApi": "QrCode",
   "installCommand": "npx base-native add qr-code",
@@ -41,8 +41,13 @@
     },
     {
       "name": "size",
-      "kind": "s | m | l | xl",
-      "notes": "Default m."
+      "kind": "sm | md | lg | xl",
+      "notes": "Default md."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside of the code."
     },
     {
       "name": "entrance",

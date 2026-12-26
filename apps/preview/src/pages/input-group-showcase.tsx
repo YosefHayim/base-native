@@ -62,7 +62,7 @@ export function InputGroupShowcase() {
         <InputGroupAddon align="inline-end">
           <InputGroupButton
             disabled={isTaken || shopName == ''}
-            variant="default"
+            variant="primary"
             onPress={handleClaim}
           >
             {copy.showcaseClaim}

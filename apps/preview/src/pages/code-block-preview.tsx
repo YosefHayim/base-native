@@ -35,7 +35,7 @@ function showPreviewLine(line: PreviewLine) {
 }
 
 interface CodeBlockSampleProps {
-  size: 'default' | 'sm'
+  size: 'md' | 'sm'
   variant: 'default' | 'destructive'
 }
 
@@ -72,12 +72,12 @@ function CodeBlockSample({ size, variant }: CodeBlockSampleProps) {
 
 interface CodeBlockPreviewProps {
   variant?: 'default' | 'destructive'
-  size?: 'default' | 'sm'
+  size?: 'md' | 'sm'
 }
 
 export function CodeBlockPreview({
   variant = 'default',
-  size = 'default',
+  size = 'md',
 }: CodeBlockPreviewProps) {
   return (
     <SampleBoard>

@@ -7,8 +7,14 @@
       "name": "Recipes",
       "notes": ["Sunday ragu", "Miso dressing", "Plum jam"]
     },
-    { "name": "Garden", "notes": ["Seed order", "Prune the pear tree"] },
-    { "name": "Reading", "notes": ["Books for June", "Lines worth keeping"] }
+    {
+      "name": "Garden",
+      "notes": ["Seed order", "Prune the pear tree"]
+    },
+    {
+      "name": "Reading",
+      "notes": ["Books for June", "Lines worth keeping"]
+    }
   ],
   "description": "A column of pages beside the screen. The trigger collapses it, and on a phone it opens over the page.",
   "header": "Workspace",
@@ -28,10 +34,10 @@
   "simpleName": "Simple",
   "simpleApi": "layout=\"simple\"",
   "dualName": "Dual tier",
-  "dualApi": "layout=\"dualTier\"\nrailMarks\nchosenRailName",
+  "dualApi": "layout=\"dualTier\"\nrailMarks\nselectedRailName",
   "installCommand": "npx base-native add sidebar",
   "manualImport": "import { Sidebar } from 'base-native/sidebar'",
-  "codeSample": "import {\n  Sidebar,\n  SidebarContent,\n  SidebarInset,\n  SidebarMenu,\n  SidebarMenuButton,\n  SidebarMenuItem,\n  SidebarProvider,\n  SidebarTrigger,\n} from 'base-native/sidebar'\n\nexport function SidebarSample() {\n  return (\n    <SidebarProvider>\n      <Sidebar>\n        <SidebarContent>\n          <SidebarMenu>\n            <SidebarMenuItem>\n              <SidebarMenuButton isActive>Recipes</SidebarMenuButton>\n            </SidebarMenuItem>\n          </SidebarMenu>\n        </SidebarContent>\n      </Sidebar>\n\n      <SidebarInset>\n        <SidebarTrigger>Folders</SidebarTrigger>\n      </SidebarInset>\n    </SidebarProvider>\n  )\n}",
+  "codeSample": "import {\n  Sidebar,\n  SidebarContent,\n  SidebarInset,\n  SidebarMenu,\n  SidebarMenuButton,\n  SidebarMenuItem,\n  SidebarProvider,\n  SidebarTrigger,\n} from 'base-native/sidebar'\n\nexport function SidebarSample() {\n  return (\n    <SidebarProvider>\n      <Sidebar>\n        <SidebarContent>\n          <SidebarMenu>\n            <SidebarMenuItem>\n              <SidebarMenuButton active>Recipes</SidebarMenuButton>\n            </SidebarMenuItem>\n          </SidebarMenu>\n        </SidebarContent>\n      </Sidebar>\n\n      <SidebarInset>\n        <SidebarTrigger>Folders</SidebarTrigger>\n      </SidebarInset>\n    </SidebarProvider>\n  )\n}",
   "api": [
     {
       "name": "SidebarProvider children",
@@ -89,7 +95,7 @@
       "notes": "Default noRailMarks."
     },
     {
-      "name": "Sidebar chosenRailName",
+      "name": "Sidebar selectedRailName",
       "kind": "string | null",
       "notes": "Empty when left out."
     },
@@ -246,15 +252,15 @@
     {
       "name": "SidebarMenuButton variant",
       "kind": "default | outline",
-      "notes": "Uses the size or look named default when left out."
+      "notes": "Default default."
     },
     {
       "name": "SidebarMenuButton size",
-      "kind": "default | sm | lg",
-      "notes": "Uses the size or look named default when left out."
+      "kind": "sm | md | lg",
+      "notes": "Default md."
     },
     {
-      "name": "SidebarMenuButton isActive",
+      "name": "SidebarMenuButton active",
       "kind": "boolean",
       "notes": "Default false."
     },
@@ -340,11 +346,11 @@
     },
     {
       "name": "SidebarMenuSubButton size",
-      "kind": "md | sm",
+      "kind": "sm | md",
       "notes": "Default md."
     },
     {
-      "name": "SidebarMenuSubButton isActive",
+      "name": "SidebarMenuSubButton active",
       "kind": "boolean",
       "notes": "Default false."
     },
