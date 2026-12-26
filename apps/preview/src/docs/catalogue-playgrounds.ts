@@ -173,6 +173,7 @@ import { tearTicketPlayground } from './playgrounds/tear-ticket'
 import { textEditorsPlayground } from './playgrounds/text-editors'
 import { textFieldPlayground } from './playgrounds/text-field'
 import { textareaPlayground } from './playgrounds/textarea'
+import { themeTogglePlayground } from './playgrounds/theme-toggle'
 import { thinkingTrailPlayground } from './playgrounds/thinking-trail'
 import { thumbMenuPlayground } from './playgrounds/thumb-menu'
 import { timeZoneRibbonPlayground } from './playgrounds/time-zone-ribbon'
@@ -374,6 +375,7 @@ export const cataloguePlaygrounds: CataloguePlaygrounds = {
   '/components/text-editors': textEditorsPlayground,
   '/components/text-field': textFieldPlayground,
   '/components/textarea': textareaPlayground,
+  '/components/theme-toggle': themeTogglePlayground,
   '/components/thinking-trail': thinkingTrailPlayground,
   '/components/thumb-menu': thumbMenuPlayground,
   '/components/time-zone-ribbon': timeZoneRibbonPlayground,

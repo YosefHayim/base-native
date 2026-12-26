@@ -22,6 +22,7 @@ interface ThemeProviderProps {
 
 type DescribeLooks<Looks> = (theme: Theme) => Looks
 
+const sharedAppTheme = createContext<AppTheme>(defaultTheme)
 const sharedTheme = createContext<Theme>(defaultTheme.page)
 const sharedColorMode = createContext<ColorMode | null>(null)
 
@@ -39,15 +40,22 @@ export function ThemeProvider({
   const shownTheme = pickShownTheme({ isDark, isOutermost, theme })
 
   return (
-    <sharedColorMode.Provider value={shownColorMode}>
-      <sharedTheme.Provider value={shownTheme}>
-        {isOutermost && (
-          <ThemeColorSheet colorMode={shownColorMode} theme={theme} />
-        )}
-        {children}
-      </sharedTheme.Provider>
-    </sharedColorMode.Provider>
+    <sharedAppTheme.Provider value={theme}>
+      <sharedColorMode.Provider value={shownColorMode}>
+        <sharedTheme.Provider value={shownTheme}>
+          {isOutermost && (
+            <ThemeColorSheet colorMode={shownColorMode} theme={theme} />
+          )}
+          {children}
+        </sharedTheme.Provider>
+      </sharedColorMode.Provider>
+    </sharedAppTheme.Provider>
   )
+}
+
+// Both looks of the theme, for a control that shows the one that comes next.
+export function useAppTheme(): AppTheme {
+  return useContext(sharedAppTheme)
 }
 
 function pickColorMode(

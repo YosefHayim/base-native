@@ -175,6 +175,7 @@ import { TearTicketSample } from './samples/tear-ticket-sample'
 import { TextEditorsSample } from './samples/text-editors-sample'
 import { TextFieldSample } from './samples/text-field-sample'
 import { TextareaSample } from './samples/textarea-sample'
+import { ThemeToggleSample } from './samples/theme-toggle-sample'
 import { ThinkingTrailSample } from './samples/thinking-trail-sample'
 import { ThumbMenuSample } from './samples/thumb-menu-sample'
 import { TimeZoneRibbonSample } from './samples/time-zone-ribbon-sample'
@@ -377,6 +378,7 @@ export const catalogueSamples: Record<CatalogueHref, ComponentType> = {
   '/components/text-editors': TextEditorsSample,
   '/components/text-field': TextFieldSample,
   '/components/textarea': TextareaSample,
+  '/components/theme-toggle': ThemeToggleSample,
   '/components/timeline': TimelineSample,
   '/components/toast': ToastSample,
   '/components/toggle': ToggleSample,

@@ -168,7 +168,7 @@ If your web pages are built ahead of time (Expo static export or Next.js), also 
 | `day-ring`                        | `npx base-native add day-ring`                        | `seat-map`                             | `npx base-native add seat-map`                             | `thumb-menu`                     | `npx base-native add thumb-menu`                     |
 | `offline-outbox`                  | `npx base-native add offline-outbox`                  | `permission-preview`                   | `npx base-native add permission-preview`                   | `sort-deck`                      | `npx base-native add sort-deck`                      |
 | `receipt-printer`                 | `npx base-native add receipt-printer`                 | `photo-pile`                           | `npx base-native add photo-pile`                           | `journey-line`                   | `npx base-native add journey-line`                   |
-| `voice-note`                      | `npx base-native add voice-note`                      | `memory-shelf`                         | `npx base-native add memory-shelf`                         |                                  |                                                      |
+| `voice-note`                      | `npx base-native add voice-note`                      | `memory-shelf`                         | `npx base-native add memory-shelf`                         | `use-theme-spread`               | `npx base-native add use-theme-spread`               |
 
 ## How it works
 
