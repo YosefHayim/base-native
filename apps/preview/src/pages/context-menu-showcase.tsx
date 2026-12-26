@@ -64,13 +64,13 @@ export function ContextMenuShowcase() {
         </ContextMenuTrigger>
 
         <ContextMenuContent>
-          <ContextMenuItem onSelect={handlePinSelect}>
+          <ContextMenuItem onPress={handlePinSelect}>
             {pinWords}
           </ContextMenuItem>
 
           <ContextMenuSeparator />
 
-          <ContextMenuItem variant="destructive" onSelect={handleDeleteSelect}>
+          <ContextMenuItem variant="destructive" onPress={handleDeleteSelect}>
             {copy.showcase.remove}
           </ContextMenuItem>
         </ContextMenuContent>

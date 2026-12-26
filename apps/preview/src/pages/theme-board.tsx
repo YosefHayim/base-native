@@ -116,7 +116,7 @@ function ChoiceRow<Id extends string>({
             entrance="none"
             key={choice.id}
             label={choice.name}
-            size="small"
+            size="sm"
             variant={pickChoiceVariant(choice.id == chosenId)}
             onPress={handlePress}
           />

@@ -111,7 +111,7 @@ function FruitFields({ fruits, position, size }: FruitFieldsProps) {
 export function SelectPreview({
   fruits = FRUITS,
   position = ALIGNED_POSITION,
-  size = 'default',
+  size = 'md',
 }: SelectPreviewProps) {
   const [pickedFruit, setPickedFruit] = useState<string | null>(null)
 

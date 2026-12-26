@@ -7,11 +7,11 @@ export function GradientPickerPreview() {
     <SampleBoard>
       <SampleGroup note={copy.casesNote} title={copy.casesTitle}>
         <SampleCase api={copy.linearApi} name={copy.linear} span="half">
-          <GradientPicker copy={copy} entrance="none" startingKind="linear" />
+          <GradientPicker copy={copy} entrance="none" defaultKind="linear" />
         </SampleCase>
 
         <SampleCase api={copy.radialApi} name={copy.radial} span="half">
-          <GradientPicker copy={copy} entrance="none" startingKind="radial" />
+          <GradientPicker copy={copy} entrance="none" defaultKind="radial" />
         </SampleCase>
       </SampleGroup>
     </SampleBoard>

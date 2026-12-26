@@ -22,14 +22,14 @@ export function AppBarShowcase() {
   const commands: readonly AppBarCommand[] = [
     {
       icon: 'minus',
-      isDisabled: itemCount == 0,
+      disabled: itemCount == 0,
       label: copy.showcaseRemove,
       name: 'remove',
       onPress: removeLastItem,
     },
     {
       icon: 'plus',
-      isDisabled: itemCount == copy.showcaseItems.length,
+      disabled: itemCount == copy.showcaseItems.length,
       label: copy.showcaseAdd,
       name: 'add',
       onPress: addItem,

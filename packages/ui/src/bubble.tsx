@@ -13,7 +13,7 @@ import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 
 type BubbleVariant =
-  | 'default'
+  | 'primary'
   | 'secondary'
   | 'muted'
   | 'tinted'
@@ -99,7 +99,7 @@ export function BubbleGroup({ children, style }: BubbleGroupProps) {
 
 export function Bubble({
   children,
-  variant = 'default',
+  variant = 'primary',
   align = 'start',
   style,
   entrance = 'rise',
@@ -280,7 +280,7 @@ type Looks = ReturnType<typeof describeLooks>
 
 function pickBubbleLook(variant: BubbleVariant, looks: Looks): BubbleLook {
   switch (variant) {
-    case 'default':
+    case 'primary':
       return {
         plate: looks.defaultPlate,
         label: looks.defaultLabel,
@@ -365,6 +365,6 @@ function pickReactionsAlign(
 }
 
 // A View does not pass color down to its text.
-const sharedBubbleVariant = createContext<BubbleVariant>('default')
+const sharedBubbleVariant = createContext<BubbleVariant>('primary')
 
 prepareLooks(describeLooks)

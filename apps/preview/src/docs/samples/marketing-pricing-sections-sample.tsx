@@ -12,10 +12,10 @@ export function MarketingPricingSectionsSample() {
     >
       <MarketingPricingSections
         plans={shownPlans}
-        supporting={copy.simpleCards02Supporting}
+        description={copy.simpleCards02Supporting}
         terms={null}
         title={copy.simpleCards02Title}
-        variant="simpleCards02"
+        layout="simpleCards02"
       />
     </FittedSample>
   )

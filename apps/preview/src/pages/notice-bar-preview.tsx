@@ -1,5 +1,5 @@
 import type { IconName } from 'base-native/icon'
-import { NoticeBar, type NoticeTone } from 'base-native/notice-bar'
+import { NoticeBar, type NoticeVariant } from 'base-native/notice-bar'
 import { useEffect } from 'react'
 import { StyleSheet } from 'react-native'
 import copy from '@/copy/notice-bar.json'
@@ -19,7 +19,7 @@ interface NoticeBoardCase {
   icon: IconName
   id: string
   isScrollLane: boolean
-  tone: NoticeTone
+  tone: NoticeVariant
   words: NoticeBoardWords
 }
 
@@ -29,7 +29,7 @@ const NOTICE_SAMPLES: readonly NoticeBoardCase[] = [
     icon: 'info',
     id: 'neutral',
     isScrollLane: false,
-    tone: 'neutral',
+    tone: 'default',
     words: {
       api: copy.neutralApi,
       message: copy.neutralMessage,
@@ -77,7 +77,7 @@ const NOTICE_SAMPLES: readonly NoticeBoardCase[] = [
     icon: 'warning',
     id: 'danger',
     isScrollLane: false,
-    tone: 'danger',
+    tone: 'destructive',
     words: {
       api: copy.dangerApi,
       message: copy.dangerMessage,
@@ -146,7 +146,7 @@ function showNoticeSample(sample: NoticeBoardCase) {
         icon={sample.icon}
         message={sample.words.message}
         style={noticeStyle}
-        tone={sample.tone}
+        variant={sample.tone}
       />
     </SampleCase>
   )

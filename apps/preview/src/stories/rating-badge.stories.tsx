@@ -8,7 +8,7 @@ const fullStars = 5
 function RatingBadgeStory() {
   return (
     <RatingBadge
-      subtitle={copy.badgeSubtitle}
+      description={copy.badgeSubtitle}
       title={copy.badgeTitle}
       value={fullStars}
     />

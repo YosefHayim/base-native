@@ -3,7 +3,7 @@ import { type StyleProp, View, type ViewStyle } from 'react-native'
 import { Entrance, type EntrancePreset } from './entrance'
 import { useTheme } from './theme-provider'
 
-export type DotSize = 's' | 'm' | 'l' | 'xl'
+export type DotSize = 'sm' | 'md' | 'lg' | 'xl'
 
 interface DotProps {
   size?: DotSize
@@ -11,7 +11,7 @@ interface DotProps {
   entrance?: EntrancePreset
 }
 
-export function Dot({ size = 'm', style, entrance = 'rise' }: DotProps) {
+export function Dot({ size = 'md', style, entrance = 'rise' }: DotProps) {
   const theme = useTheme()
   const side = readDotSide(size)
   const radius = side / 2
@@ -31,13 +31,13 @@ export function Dot({ size = 'm', style, entrance = 'rise' }: DotProps) {
 
 function readDotSide(size: DotSize): number {
   switch (size) {
-    case 's':
+    case 'sm':
       return 6
 
-    case 'm':
+    case 'md':
       return 8
 
-    case 'l':
+    case 'lg':
       return 10
 
     case 'xl':

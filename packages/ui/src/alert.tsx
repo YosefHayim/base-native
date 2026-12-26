@@ -31,10 +31,10 @@ interface AlertColors {
 interface AlertProps {
   children: ReactNode
   confirmLabel?: string | null
-  dismissLabel?: string | null
+  closeLabel?: string | null
   layout?: AlertLayout
   onConfirm?: (() => void) | null
-  onDismiss?: (() => void) | null
+  onClose?: (() => void) | null
   style?: StyleProp<ViewStyle>
   variant?: AlertVariant
   entrance?: EntrancePreset
@@ -88,12 +88,10 @@ function AlertActionButton({
   const isPressMissing = onPress == null
 
   if (isPressMissing) {
-    return <Button label={label} size="small" variant={variant} />
+    return <Button label={label} size="sm" variant={variant} />
   }
 
-  return (
-    <Button label={label} onPress={onPress} size="small" variant={variant} />
-  )
+  return <Button label={label} onPress={onPress} size="sm" variant={variant} />
 }
 
 function showAlertAction(part: AlertActionPart) {
@@ -198,10 +196,10 @@ function AlertPlate({
 export function Alert({
   children,
   confirmLabel = null,
-  dismissLabel = null,
+  closeLabel = null,
   layout = 'stacked',
   onConfirm = null,
-  onDismiss = null,
+  onClose = null,
   style,
   variant = 'default',
   entrance = 'rise',
@@ -211,10 +209,10 @@ export function Alert({
   const actions = createAlertActions(
     {
       confirmLabel,
-      dismissLabel,
+      dismissLabel: closeLabel,
       layout,
       onConfirm,
-      onDismiss,
+      onDismiss: onClose,
     },
     looks,
   )

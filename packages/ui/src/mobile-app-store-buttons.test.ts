@@ -6,7 +6,7 @@ import {
 import { theme } from './theme'
 
 function returnsTheMediumMetrics() {
-  const metrics = readStoreButtonMetrics('m')
+  const metrics = readStoreButtonMetrics('md')
 
   expect(metrics).toEqual({
     eyebrowSize: 8,
@@ -19,7 +19,7 @@ function returnsTheMediumMetrics() {
 }
 
 function returnsTheLargeMetrics() {
-  const metrics = readStoreButtonMetrics('l')
+  const metrics = readStoreButtonMetrics('lg')
 
   expect(metrics).toEqual({
     eyebrowSize: 10,
@@ -32,16 +32,16 @@ function returnsTheLargeMetrics() {
 }
 
 function keepsTheLargeMarkBiggerThanTheMediumMark() {
-  const medium = readStoreButtonMetrics('m')
-  const large = readStoreButtonMetrics('l')
+  const medium = readStoreButtonMetrics('md')
+  const large = readStoreButtonMetrics('lg')
 
   expect(large.markSide).toBeGreaterThan(medium.markSide)
   expect(large.storeNameSize).toBeGreaterThan(medium.storeNameSize)
 }
 
 function paintsFilledWithTheOutlinedInk() {
-  const filled = readStoreButtonPalette('filled', theme)
-  const outlined = readStoreButtonPalette('outlined', theme)
+  const filled = readStoreButtonPalette('default', theme)
+  const outlined = readStoreButtonPalette('outline', theme)
 
   expect(filled.plate).toBe(outlined.ink)
   expect(filled.border).toBe(outlined.ink)
@@ -49,7 +49,7 @@ function paintsFilledWithTheOutlinedInk() {
 }
 
 function paintsOutlinedWithTheSameBorderAndInk() {
-  const outlined = readStoreButtonPalette('outlined', theme)
+  const outlined = readStoreButtonPalette('outline', theme)
 
   expect(outlined.border).toBe(outlined.ink)
   expect(outlined.plate).not.toBe(outlined.ink)

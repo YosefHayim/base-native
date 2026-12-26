@@ -8,12 +8,12 @@ export function MarketingFaqSectionsShowcase() {
     <MarketingSheet>
       <MarketingFaqSection
         defaultOpenIds={['import']}
-        design="accordion01"
+        layout="accordion01"
         entrance="none"
         eyebrow={copy.showcase.eyebrow}
-        isFramed={false}
+        framed={false}
         items={copy.showcase.items}
-        supporting={copy.showcase.supporting}
+        description={copy.showcase.description}
         title={copy.showcase.title}
       />
     </MarketingSheet>

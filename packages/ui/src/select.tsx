@@ -38,7 +38,7 @@ import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
 
 type SelectAlign = 'center' | 'start' | 'end'
 export type SelectPosition = 'item-aligned' | 'popper'
-export type SelectTriggerSize = 'sm' | 'default'
+export type SelectTriggerSize = 'sm' | 'md'
 
 interface TriggerFrame {
   height: number
@@ -395,7 +395,7 @@ export function SelectValue({ placeholder, style }: SelectValueProps) {
 
 export function SelectTrigger({
   children,
-  size = 'default',
+  size = 'md',
   disabled = false,
   style,
 }: SelectTriggerProps) {
@@ -1060,7 +1060,7 @@ function pickTriggerSize(size: SelectTriggerSize, looks: Looks): ViewStyle {
     case 'sm':
       return looks.sizeSmall
 
-    case 'default':
+    case 'md':
       return looks.sizeDefault
   }
 }

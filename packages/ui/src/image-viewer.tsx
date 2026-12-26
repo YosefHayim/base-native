@@ -52,12 +52,12 @@ export interface ImageViewerLabels {
 interface ImageViewerProps {
   pictures: readonly ViewerPicture[]
   labels: ImageViewerLabels
-  isOpen?: boolean
+  open?: boolean
   defaultOpen?: boolean
   onOpenChange?: (nextOpen: boolean) => void
-  place?: number
-  defaultPlace?: number
-  onPlaceChange?: (nextPlace: number) => void
+  index?: number
+  defaultIndex?: number
+  onIndexChange?: (nextPlace: number) => void
   stage?: ImageViewerStage
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
@@ -325,12 +325,12 @@ function PictureShell({
 export function ImageViewer({
   pictures,
   labels,
-  isOpen,
+  open: isOpen,
   defaultOpen = false,
   onOpenChange,
-  place,
-  defaultPlace = 0,
-  onPlaceChange,
+  index,
+  defaultIndex = 0,
+  onIndexChange,
   stage = 'screen',
   style,
   entrance = 'rise',
@@ -340,10 +340,10 @@ export function ImageViewer({
   const openFlags = useControlledOpen(isOpen, defaultOpen, onOpenChange)
   const shownOpen = openFlags.isOpen
   const [storedPlace, setStoredPlace] = useState(function createStoredPlace() {
-    return defaultPlace
+    return defaultIndex
   })
   const pictureCount = pictures.length
-  const shownPlace = readShownPlace(place, storedPlace, pictureCount)
+  const shownPlace = readShownPlace(index, storedPlace, pictureCount)
   const [zoom, setZoom] = useState(function createZoom() {
     return MIN_ZOOM
   })
@@ -391,19 +391,19 @@ export function ImageViewer({
   const changePlace = useCallback(
     function changePlace(nextPlace: number) {
       const clamped = clampPicturePlace(nextPlace, pictureCount)
-      const isUncontrolled = place == null
+      const isUncontrolled = index == null
 
       if (isUncontrolled) {
         setStoredPlace(clamped)
       }
 
-      if (onPlaceChange == null) {
+      if (onIndexChange == null) {
         return
       }
 
-      onPlaceChange(clamped)
+      onIndexChange(clamped)
     },
-    [onPlaceChange, pictureCount, place],
+    [onIndexChange, pictureCount, index],
   )
 
   const applyZoom = useCallback(

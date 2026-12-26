@@ -10,11 +10,11 @@
   "filesTitle": "Files",
   "filesNote": "Done keeps the quiet border. Error uses the destructive border.",
   "pdfName": "Pdf icon",
-  "pdfApi": "state=\"done\"\nAttachmentMedia",
+  "pdfApi": "status=\"done\"\nAttachmentMedia",
   "doneName": "Done",
-  "doneApi": "state=\"done\"",
+  "doneApi": "status=\"done\"",
   "errorName": "Error",
-  "errorApi": "state=\"error\"",
+  "errorApi": "status=\"error\"",
   "installCommand": "npx base-native add attachment",
   "manualImport": "import { Attachment } from 'base-native/attachment'",
   "codeSample": "import {\n  Attachment,\n  AttachmentContent,\n  AttachmentTitle,\n} from 'base-native/attachment'\n\nexport function AttachmentSample() {\n  return (\n    <Attachment>\n      <AttachmentContent>\n        <AttachmentTitle>Quote-2027-041.pdf</AttachmentTitle>\n      </AttachmentContent>\n    </Attachment>\n  )\n}",
@@ -25,14 +25,14 @@
       "notes": "The media, the words and the actions."
     },
     {
-      "name": "Attachment state",
+      "name": "Attachment status",
       "kind": "idle | uploading | processing | error | done",
       "notes": "Default done. idle has a dashed border, error turns the border and description red."
     },
     {
       "name": "Attachment size",
-      "kind": "default | sm | xs",
-      "notes": "Default default. sm and xs make the title smaller."
+      "kind": "xs | sm | md",
+      "notes": "Default md. sm and xs make the title smaller."
     },
     {
       "name": "Attachment orientation",

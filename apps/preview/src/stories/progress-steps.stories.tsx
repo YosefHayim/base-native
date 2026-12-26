@@ -20,7 +20,7 @@ function ProgressStepsStory({ layout }: ProgressStepsStoryProps) {
     <ProgressSteps
       currentLead={copy.currentLead}
       layout={layout}
-      startingId={copy.startingId}
+      defaultValue={copy.startingId}
       steps={sampleSteps}
     />
   )
@@ -93,7 +93,7 @@ function ProgressStepsInARow() {
         currentLead={copy.currentLead}
         entrance="none"
         layout="vertical"
-        startingId={copy.startingId}
+        defaultValue={copy.startingId}
         steps={sampleSteps}
         style={looks.sharing}
       />

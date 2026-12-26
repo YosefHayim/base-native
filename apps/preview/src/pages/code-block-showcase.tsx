@@ -35,7 +35,7 @@ export function CodeBlockShowcase() {
         onPress={function chooseLanguage() {
           setChosenLanguage(candidate.language)
         }}
-        size="small"
+        size="sm"
         variant={pickChoiceVariant(candidate.language == chosenLanguage)}
       />
     )

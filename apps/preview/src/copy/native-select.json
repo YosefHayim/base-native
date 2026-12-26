@@ -9,7 +9,7 @@
   "appleChoice": "apple",
   "appleLabel": "Apple",
   "listTitle": "List",
-  "listNote": "size is sm or default. disabled blocks the press. invalid marks the trigger.",
+  "listNote": "size is sm or md. disabled blocks the press. invalid marks the trigger.",
   "defaultName": "Default",
   "defaultApi": "onValueChange",
   "smallName": "Small",
@@ -26,14 +26,32 @@
   "showcaseMilk": "Milk",
   "showcaseTotal": "To pay",
   "showcaseSizes": [
-    { "name": "Small", "cents": 320 },
-    { "name": "Medium", "cents": 380 },
-    { "name": "Large", "cents": 440 }
+    {
+      "name": "Small",
+      "cents": 320
+    },
+    {
+      "name": "Medium",
+      "cents": 380
+    },
+    {
+      "name": "Large",
+      "cents": 440
+    }
   ],
   "showcaseMilks": [
-    { "name": "Whole", "cents": 0 },
-    { "name": "Oat", "cents": 50 },
-    { "name": "Almond", "cents": 60 }
+    {
+      "name": "Whole",
+      "cents": 0
+    },
+    {
+      "name": "Oat",
+      "cents": 50
+    },
+    {
+      "name": "Almond",
+      "cents": 60
+    }
   ],
   "api": [
     {
@@ -88,8 +106,8 @@
     },
     {
       "name": "NativeSelect size",
-      "kind": "sm | default",
-      "notes": "Uses the size or look named default when left out."
+      "kind": "sm | md",
+      "notes": "Default md."
     },
     {
       "name": "NativeSelect disabled",

@@ -2,7 +2,7 @@ import { describe, expect, test } from 'vitest'
 
 import {
   MARKETING_FOOTER_VARIANTS,
-  type MarketingFooterVariant,
+  type MarketingFooterLayout,
   pickFooterDesign,
 } from './marketing-footers'
 
@@ -10,7 +10,7 @@ function returnsThePlainLargeDesign() {
   const design = pickFooterDesign('large-01')
 
   expect(design.size).toBe('large')
-  expect(design.tone).toBe('plain')
+  expect(design.tone).toBe('default')
   expect(design.shape).toBe('columns')
   expect(design.groupCount).toBe(4)
   expect(design.feature).toBe('none')
@@ -20,7 +20,7 @@ function returnsTheBrandedSideNewsletterDesign() {
   const design = pickFooterDesign('largeBranded-07')
 
   expect(design.size).toBe('large')
-  expect(design.tone).toBe('branded')
+  expect(design.tone).toBe('brand')
   expect(design.shape).toBe('newsletterSide')
   expect(design.groupCount).toBe(2)
   expect(design.feature).toBe('newsletter')
@@ -30,7 +30,7 @@ function returnsTheBrandedSmallDesign() {
   const design = pickFooterDesign('smallBranded-03')
 
   expect(design.size).toBe('small')
-  expect(design.tone).toBe('branded')
+  expect(design.tone).toBe('brand')
   expect(design.shape).toBe('compactCenter')
   expect(design.showLegal).toBe(false)
 }
@@ -45,7 +45,7 @@ function listsFortyUniqueVariants() {
 function listsEachFooterFamily() {
   const familyCount = function countFamily(
     size: 'large' | 'small',
-    tone: 'plain' | 'branded',
+    tone: 'default' | 'brand',
   ) {
     const family = MARKETING_FOOTER_VARIANTS.filter(
       function belongsToFamily(variant) {
@@ -58,14 +58,14 @@ function listsEachFooterFamily() {
     return family.length
   }
 
-  expect(familyCount('large', 'plain')).toBe(16)
-  expect(familyCount('small', 'plain')).toBe(4)
-  expect(familyCount('large', 'branded')).toBe(16)
-  expect(familyCount('small', 'branded')).toBe(4)
+  expect(familyCount('large', 'default')).toBe(16)
+  expect(familyCount('small', 'default')).toBe(4)
+  expect(familyCount('large', 'brand')).toBe(16)
+  expect(familyCount('small', 'brand')).toBe(4)
 }
 
 function keepsDesignVariantInStepWithItsName() {
-  function agreesWithVariant(variant: MarketingFooterVariant) {
+  function agreesWithVariant(variant: MarketingFooterLayout) {
     const design = pickFooterDesign(variant)
 
     return design.variant == variant

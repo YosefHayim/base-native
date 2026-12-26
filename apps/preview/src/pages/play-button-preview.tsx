@@ -102,8 +102,8 @@ const looks = StyleSheet.create({
 })
 
 const PLAY_SIZE_SAMPLES: readonly PlaySizeSample[] = [
-  { api: copy.smallApi, name: copy.smallName, size: 's' },
-  { api: copy.mediumApi, name: copy.mediumName, size: 'm' },
-  { api: copy.largeApi, name: copy.largeName, size: 'l' },
+  { api: copy.smallApi, name: copy.smallName, size: 'sm' },
+  { api: copy.mediumApi, name: copy.mediumName, size: 'md' },
+  { api: copy.largeApi, name: copy.largeName, size: 'lg' },
   { api: copy.extraLargeApi, name: copy.extraLargeName, size: 'xl' },
 ]

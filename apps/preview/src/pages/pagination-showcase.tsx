@@ -43,12 +43,12 @@ export function PaginationShowcase() {
       <View style={pagerLook}>
         <PaginationNumbered
           currentLabel={currentPage}
-          isFramed={false}
+          framed={false}
           nextLabel={nextLabel}
-          onPickPage={setCurrentPage}
+          onPageChange={setCurrentPage}
           pageLabels={copy.showcasePages}
           previousLabel={previousLabel}
-          showsBreak={false}
+          showBreak={false}
         />
       </View>
     </View>

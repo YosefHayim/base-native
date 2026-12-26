@@ -2,7 +2,7 @@ import { Icon, type IconName } from 'base-native/icon'
 import {
   Illustration,
   type IllustrationSize,
-  type IllustrationState,
+  type IllustrationStatus,
   type IllustrationSubject,
 } from 'base-native/illustration'
 import { theme } from 'base-native/theme'
@@ -22,7 +22,7 @@ interface CenterCase {
   id: string
   subject: IllustrationSubject
   size: IllustrationSize
-  state: IllustrationState
+  state: IllustrationStatus
   name: string
   api: string
   icon: IconName
@@ -52,7 +52,7 @@ function showCenter(item: CenterCase) {
       <Illustration
         entrance="none"
         size={item.size}
-        state={item.state}
+        status={item.state}
         subject={item.subject}
       >
         <CenterMark icon={item.icon} tone={item.tone} />

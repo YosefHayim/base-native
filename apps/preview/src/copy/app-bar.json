@@ -22,12 +22,12 @@
   "casesTitle": "Places",
   "casesNote": "place is top or bottom. The title stays on the left. At most four commands show, and a quiet command does not run.",
   "topName": "Top",
-  "topApi": "place=\"top\"",
+  "topApi": "side=\"top\"",
   "bottomName": "Bottom",
-  "bottomApi": "place=\"bottom\"",
+  "bottomApi": "side=\"bottom\"",
   "installCommand": "npx base-native add app-bar",
   "manualImport": "import { AppBar } from 'base-native/app-bar'",
-  "codeSample": "import { AppBar } from 'base-native/app-bar'\n\nexport function AppBarSample() {\n  return (\n    <AppBar\n      commands={[\n        {\n          icon: \"search\",\n          isDisabled: false,\n          label: \"Search\",\n          name: \"search\",\n          onPress: null,\n        },\n      ]}\n      place=\"top\"\n      title=\"Inbox\"\n    />\n  )\n}",
+  "codeSample": "import { AppBar } from 'base-native/app-bar'\n\nexport function AppBarSample() {\n  return (\n    <AppBar\n      commands={[\n        {\n          icon: \"search\",\n          disabled: false,\n          label: \"Search\",\n          name: \"search\",\n          onPress: null,\n        },\n      ]}\n      side=\"top\"\n      title=\"Inbox\"\n    />\n  )\n}",
   "api": [
     {
       "name": "title",
@@ -37,10 +37,10 @@
     {
       "name": "commands",
       "kind": "readonly AppBarCommand[]",
-      "notes": "Each command has icon, isDisabled, label, name, and onPress. At most four show. Later ones are left off."
+      "notes": "Each command has icon, disabled, label, name, and onPress. At most four show. Later ones are left off."
     },
     {
-      "name": "place",
+      "name": "side",
       "kind": "top | bottom",
       "notes": "Default top. Top draws a line under the bar. Bottom draws a line above it."
     },

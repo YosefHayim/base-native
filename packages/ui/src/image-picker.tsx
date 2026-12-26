@@ -90,7 +90,7 @@ function FillModeButton({
     <Button
       label={label}
       onPress={handleFillPress}
-      size="small"
+      size="sm"
       variant={variant}
     />
   )
@@ -233,7 +233,7 @@ export function ImagePicker({
             <Button
               label={labels.rotate}
               onPress={handleRotatePress}
-              size="small"
+              size="sm"
               variant="outline"
             />
 

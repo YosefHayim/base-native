@@ -33,8 +33,8 @@ export function ActivityGaugeShowcase() {
         <ActivityGauge
           entrance="none"
           rings={rings}
-          size="small"
-          subtitle={copy.showcaseSubtitle}
+          size="sm"
+          description={copy.showcaseSubtitle}
           title={String(pages)}
         />
       </View>
@@ -42,13 +42,13 @@ export function ActivityGaugeShowcase() {
       <View style={looks.actions}>
         <Button
           entrance="none"
-          isDisabled={pages >= PAGE_GOAL}
+          disabled={pages >= PAGE_GOAL}
           label={copy.showcaseRead}
           onPress={logPages}
         />
         <Button
           entrance="none"
-          isDisabled={pages == 0}
+          disabled={pages == 0}
           label={copy.showcaseUndo}
           onPress={undoPages}
           variant="secondary"

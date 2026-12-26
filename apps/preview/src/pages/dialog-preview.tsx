@@ -39,9 +39,9 @@ export function DialogPreview({ startsOpen = true }: DialogPreviewProps) {
           <Dialog
             closeLabel={copy.close}
             entrance="none"
-            isOpen={isOpen}
+            open={isOpen}
             layout={pickNoteLayout(viewport.width)}
-            message={copy.message}
+            description={copy.message}
             title={copy.cardTitle}
             onOpenChange={handleOpenChange}
           >

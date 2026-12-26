@@ -9,15 +9,15 @@
   "stopsHeading": "Stops",
   "colors": ["#12355B", "#F2A541", "#D64545", "#3D8B7A"],
   "casesTitle": "Cases",
-  "casesNote": "startingKind is linear. The press on the picker switches to radial.",
-  "linearApi": "startingKind=\"linear\"",
-  "radialApi": "startingKind=\"radial\"",
+  "casesNote": "defaultKind is linear. The press on the picker switches to radial.",
+  "linearApi": "defaultKind=\"linear\"",
+  "radialApi": "defaultKind=\"radial\"",
   "showcaseTitle": "Poster backdrop",
   "showcaseLine": "Spring market, 17 April 2027",
   "showcaseColors": ["#FFB38A", "#C2487A", "#4B2A6B", "#1B1F4A"],
   "installCommand": "npx base-native add gradient-picker",
   "manualImport": "import { GradientPicker } from 'base-native/gradient-picker'",
-  "codeSample": "import { GradientPicker } from 'base-native/gradient-picker'\n\nexport function GradientPickerSample() {\n  return (\n    <GradientPicker\n      copy={{\n        addStop: \"Add\",\n        colors: [\"#12355B\", \"#F2A541\", \"#D64545\"],\n        linear: \"Linear\",\n        radial: \"Radial\",\n        removeStop: \"Remove\",\n        stopCountLabel: \"Stop count\",\n        stopsHeading: \"Stops\"\n      }}\n      startingKind=\"linear\"\n    />\n  )\n}",
+  "codeSample": "import { GradientPicker } from 'base-native/gradient-picker'\n\nexport function GradientPickerSample() {\n  return (\n    <GradientPicker\n      copy={{\n        addStop: \"Add\",\n        colors: [\"#12355B\", \"#F2A541\", \"#D64545\"],\n        linear: \"Linear\",\n        radial: \"Radial\",\n        removeStop: \"Remove\",\n        stopCountLabel: \"Stop count\",\n        stopsHeading: \"Stops\"\n      }}\n      defaultKind=\"linear\"\n    />\n  )\n}",
   "api": [
     {
       "name": "copy",
@@ -25,7 +25,7 @@
       "notes": "All the words shown, plus the colors to use. Required."
     },
     {
-      "name": "startingKind",
+      "name": "defaultKind",
       "kind": "linear | radial",
       "notes": "Shows a straight or a circular color blend first. Required."
     },

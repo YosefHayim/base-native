@@ -46,11 +46,11 @@ export function SwipeActionShowcase() {
     return (
       <SwipeAction
         defaultRest={pickStartingRest(position)}
-        detail={detail}
+        description={detail}
         entrance="none"
         key={memo.title}
         leadingButtons={[{ name: 'pin', label: copy.pin }]}
-        onPressButton={runButton}
+        onButtonPress={runButton}
         title={memo.title}
         trailingButtons={[
           { name: 'delete', label: copy.delete, tone: 'danger' },
@@ -70,7 +70,7 @@ export function SwipeActionShowcase() {
             <Button
               label={copy.showcaseRestore}
               onPress={restoreMemos}
-              size="small"
+              size="sm"
               variant="ghost"
             />
           </View>

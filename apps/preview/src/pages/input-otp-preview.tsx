@@ -160,7 +160,7 @@ function CodeSample({
         required={isRequired}
         success={isSuccess}
         value={keptCode}
-        onChange={handleCodeChangeEvent}
+        onChangeText={handleCodeChangeEvent}
       >
         <InputOTPGroup>{FIRST_CODE_SLOTS.map(showCodeSlot)}</InputOTPGroup>
         <InputOTPSeparator />

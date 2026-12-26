@@ -10,7 +10,7 @@ function ActionsStory() {
       layout="actions"
       primaryLabel={copy.actionsPrimary}
       secondaryLabel={copy.actionsSecondary}
-      supporting={copy.actionsSupporting}
+      description={copy.actionsSupporting}
       title={copy.actionsTitle}
     />
   )
@@ -22,7 +22,7 @@ function ImageStory() {
       imageLabel={copy.imageLabel}
       layout="image"
       primaryLabel={copy.imagePrimary}
-      supporting={copy.imageSupporting}
+      description={copy.imageSupporting}
       title={copy.imageTitle}
     />
   )
@@ -36,7 +36,7 @@ function EmailStory() {
       layout="email"
       placeholder={copy.emailPlaceholder}
       submitLabel={copy.emailSubmit}
-      supporting={copy.emailSupporting}
+      description={copy.emailSupporting}
       title={copy.emailTitle}
     />
   )

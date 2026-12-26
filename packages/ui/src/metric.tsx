@@ -67,7 +67,7 @@ function showMark(mark: string | null, looks: Looks) {
   }
 
   return (
-    <FeaturedIcon size="s" tone="light">
+    <FeaturedIcon size="sm" variant="light">
       <Text style={looks.markGlyph}>{mark}</Text>
     </FeaturedIcon>
   )
@@ -90,7 +90,7 @@ function showMenu(menu: MetricMenu | null, looks: Looks) {
     }
 
     return (
-      <DropdownMenuItem key={action.id} onSelect={selectAction}>
+      <DropdownMenuItem key={action.id} onPress={selectAction}>
         {action.label}
       </DropdownMenuItem>
     )

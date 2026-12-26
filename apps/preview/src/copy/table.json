@@ -80,13 +80,13 @@
     },
     {
       "name": "Table size",
-      "kind": "default | small",
-      "notes": "Uses the size or look named default when left out."
+      "kind": "sm | md",
+      "notes": "Default md."
     },
     {
-      "name": "Table look",
-      "kind": "plain | divided | striped",
-      "notes": "Default plain."
+      "name": "Table variant",
+      "kind": "default | divided | striped",
+      "notes": "Default default."
     },
     {
       "name": "Table entrance",
@@ -139,12 +139,12 @@
       "notes": "Default false."
     },
     {
-      "name": "TableRow place",
+      "name": "TableRow index",
       "kind": "number",
       "notes": "Row position used for stripes. The table body sets it."
     },
     {
-      "name": "TableRow isLast",
+      "name": "TableRow last",
       "kind": "boolean",
       "notes": "Default false."
     },

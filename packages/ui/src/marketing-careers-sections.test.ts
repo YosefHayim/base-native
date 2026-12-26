@@ -5,7 +5,7 @@ import {
   type CareersOpeningGroup,
   groupOpeningsByDepartment,
   isBrandVariant,
-  type MarketingCareersVariant,
+  type MarketingCareersLayout,
 } from './marketing-careers-sections'
 
 const DESIGN = 'Design'
@@ -56,7 +56,7 @@ function returnsNoGroupsForAnEmptyList() {
 }
 
 function recognizesBrandVariants() {
-  const variants: readonly MarketingCareersVariant[] = [
+  const variants: readonly MarketingCareersLayout[] = [
     'simpleBrand01',
     'simpleBrand02',
     'simpleBrand03',
@@ -69,7 +69,7 @@ function recognizesBrandVariants() {
 }
 
 function recognizesPlainVariants() {
-  const variants: readonly MarketingCareersVariant[] = [
+  const variants: readonly MarketingCareersLayout[] = [
     'simple01',
     'simple02',
     'simple03',

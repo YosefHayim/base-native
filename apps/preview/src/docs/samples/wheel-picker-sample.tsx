@@ -19,7 +19,7 @@ export function WheelPickerSample() {
       <View style={looks.picker}>
         <WheelPicker
           columns={timeColumns}
-          defaultChosenIds={chosenTime}
+          defaultValue={chosenTime}
           defaultOpen
           entrance="none"
           labels={pickerLabels}

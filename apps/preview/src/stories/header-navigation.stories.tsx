@@ -34,11 +34,11 @@ const harborHeader = {
 }
 
 function SimpleHeader() {
-  return <HeaderNavigation {...harborHeader} tier="simple" />
+  return <HeaderNavigation {...harborHeader} layout="simple" />
 }
 
 function DualTierHeader() {
-  return <HeaderNavigation {...harborHeader} tier="dualTier" />
+  return <HeaderNavigation {...harborHeader} layout="dualTier" />
 }
 
 const meta = {

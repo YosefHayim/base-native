@@ -1,5 +1,5 @@
 import {
-  type FeatureDesign,
+  type FeatureLayout,
   MarketingFeaturesSection,
 } from 'base-native/marketing-features-sections'
 
@@ -7,7 +7,7 @@ import copy from '@/copy/marketing-features-sections.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
 interface FeaturePreviewGroup {
-  designs: readonly FeatureDesign[]
+  designs: readonly FeatureLayout[]
   note: string
   title: string
 }
@@ -19,7 +19,7 @@ const FEATURE_PREVIEW_GROUPS: readonly FeaturePreviewGroup[] = [
       'alternating02',
       'alternating03',
       'alternating04',
-    ] satisfies readonly FeatureDesign[],
+    ] satisfies readonly FeatureLayout[],
     note: copy.groups.alternating.note,
     title: copy.groups.alternating.title,
   },
@@ -29,7 +29,7 @@ const FEATURE_PREVIEW_GROUPS: readonly FeaturePreviewGroup[] = [
       'simpleIcons02',
       'simpleIcons03',
       'simpleIcons04',
-    ] satisfies readonly FeatureDesign[],
+    ] satisfies readonly FeatureLayout[],
     note: copy.groups.simpleIcons.note,
     title: copy.groups.simpleIcons.title,
   },
@@ -39,12 +39,12 @@ const FEATURE_PREVIEW_GROUPS: readonly FeaturePreviewGroup[] = [
       'iconsAndImage02',
       'iconsAndImage03',
       'iconsAndImage04',
-    ] satisfies readonly FeatureDesign[],
+    ] satisfies readonly FeatureLayout[],
     note: copy.groups.iconsAndImage.note,
     title: copy.groups.iconsAndImage.title,
   },
   {
-    designs: ['iconCards01', 'iconCards02'] satisfies readonly FeatureDesign[],
+    designs: ['iconCards01', 'iconCards02'] satisfies readonly FeatureLayout[],
     note: copy.groups.iconCards.note,
     title: copy.groups.iconCards.title,
   },
@@ -52,7 +52,7 @@ const FEATURE_PREVIEW_GROUPS: readonly FeaturePreviewGroup[] = [
     designs: [
       'centerMockup01',
       'centerMockup02',
-    ] satisfies readonly FeatureDesign[],
+    ] satisfies readonly FeatureLayout[],
     note: copy.groups.centerMockup.note,
     title: copy.groups.centerMockup.title,
   },
@@ -66,7 +66,7 @@ const FEATURE_PREVIEW_GROUPS: readonly FeaturePreviewGroup[] = [
       'iconsAndMockup06',
       'iconsAndMockup07',
       'iconsAndMockup08',
-    ] satisfies readonly FeatureDesign[],
+    ] satisfies readonly FeatureLayout[],
     note: copy.groups.iconsAndMockup.note,
     title: copy.groups.iconsAndMockup.title,
   },
@@ -74,7 +74,7 @@ const FEATURE_PREVIEW_GROUPS: readonly FeaturePreviewGroup[] = [
     designs: [
       'largeScreenMockup01',
       'largeScreenMockup02',
-    ] satisfies readonly FeatureDesign[],
+    ] satisfies readonly FeatureLayout[],
     note: copy.groups.largeScreenMockup.note,
     title: copy.groups.largeScreenMockup.title,
   },
@@ -92,7 +92,7 @@ const FEATURE_PREVIEW_GROUPS: readonly FeaturePreviewGroup[] = [
       'tabsMockup10',
       'tabsMockup11',
       'tabsMockup12',
-    ] satisfies readonly FeatureDesign[],
+    ] satisfies readonly FeatureLayout[],
     note: copy.groups.tabsMockup.note,
     title: copy.groups.tabsMockup.title,
   },
@@ -102,7 +102,7 @@ const FEATURE_PREVIEW_GROUPS: readonly FeaturePreviewGroup[] = [
       'integrationIcons02',
       'integrationIcons03',
       'integrationIcons04',
-    ] satisfies readonly FeatureDesign[],
+    ] satisfies readonly FeatureLayout[],
     note: copy.groups.integrationIcons.note,
     title: copy.groups.integrationIcons.title,
   },
@@ -112,13 +112,13 @@ const FEATURE_PREVIEW_GROUPS: readonly FeaturePreviewGroup[] = [
       'simpleIconsBrand02',
       'simpleIconsBrand03',
       'simpleIconsBrand04',
-    ] satisfies readonly FeatureDesign[],
+    ] satisfies readonly FeatureLayout[],
     note: copy.groups.simpleIconsBrand.note,
     title: copy.groups.simpleIconsBrand.title,
   },
 ]
 
-function showFeatureSample(design: FeatureDesign) {
+function showFeatureSample(design: FeatureLayout) {
   const words = copy.designs[design]
   const hasTabs = design.startsWith('tabsMockup')
   const hasIntegrations = design.startsWith('integrationIcons')
@@ -126,7 +126,7 @@ function showFeatureSample(design: FeatureDesign) {
   return (
     <SampleCase key={design} api={words.api} name={words.name} span="full">
       <MarketingFeaturesSection
-        design={design}
+        layout={design}
         entrance="none"
         eyebrow={copy.eyebrow}
         imageLabel={copy.imageLabel}
@@ -136,7 +136,7 @@ function showFeatureSample(design: FeatureDesign) {
         mockupLabel={copy.mockupLabel}
         primaryLabel={copy.primaryLabel}
         secondaryLabel={copy.secondaryLabel}
-        supporting={copy.supporting}
+        description={copy.supporting}
         tabs={hasTabs ? copy.tabs : null}
         title={copy.sectionTitle}
       />

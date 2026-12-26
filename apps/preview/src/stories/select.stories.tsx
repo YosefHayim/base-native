@@ -10,7 +10,7 @@ const meta = {
   component: SelectPreview,
   args: {
     position: 'item-aligned',
-    size: 'default',
+    size: 'md',
   },
 } satisfies Meta<typeof SelectPreview>
 

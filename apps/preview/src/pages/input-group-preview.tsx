@@ -25,7 +25,7 @@ const ICON_SIZE_SAMPLES = [
 ] as const
 
 const BUTTON_VARIANT_SAMPLES = [
-  { id: 'default', label: copy.variantDefault, variant: 'default' },
+  { id: 'primary', label: copy.variantDefault, variant: 'primary' },
   { id: 'destructive', label: copy.variantDestructive, variant: 'destructive' },
   { id: 'outline', label: copy.variantOutline, variant: 'outline' },
   { id: 'secondary', label: copy.variantSecondary, variant: 'secondary' },

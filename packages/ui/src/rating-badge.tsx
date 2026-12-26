@@ -12,7 +12,7 @@ import { type RatingSize, RatingStars } from './rating-stars'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
-export type RatingBadgeTone = 'dark' | 'light'
+export type RatingBadgeVariant = 'dark' | 'light'
 
 interface WreathProps {
   color: string
@@ -20,10 +20,10 @@ interface WreathProps {
 
 interface RatingBadgeProps {
   title: string
-  subtitle: string
+  description: string
   value: number
   size?: RatingSize
-  tone?: RatingBadgeTone
+  variant?: RatingBadgeVariant
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
@@ -56,19 +56,19 @@ function Wreath({ color }: WreathProps) {
 }
 
 export function RatingBadge({
-  size = 'm',
-  subtitle,
+  size = 'md',
+  description,
   title,
-  tone = 'dark',
+  variant = 'dark',
   value,
   style,
   entrance = 'rise',
 }: RatingBadgeProps) {
   const looks = useLooks(describeLooks)
   const theme = useTheme()
-  const wreathColor = readWreathColor(tone, theme)
-  const titleColor = readTitleColor(tone, theme)
-  const subtitleColor = readSubtitleColor(tone, theme)
+  const wreathColor = readWreathColor(variant, theme)
+  const titleColor = readTitleColor(variant, theme)
+  const subtitleColor = readSubtitleColor(variant, theme)
   const wreathStarColor = '#facc15'
 
   return (
@@ -82,7 +82,7 @@ export function RatingBadge({
           <RatingStars color={wreathStarColor} size={size} value={value} />
           <Text style={[looks.title, { color: titleColor }]}>{title}</Text>
           <Text style={[looks.subtitle, { color: subtitleColor }]}>
-            {subtitle}
+            {description}
           </Text>
         </View>
 
@@ -130,7 +130,7 @@ function describeLooks(theme: Theme) {
   return looks
 }
 
-function readWreathColor(tone: RatingBadgeTone, theme: Theme): string {
+function readWreathColor(tone: RatingBadgeVariant, theme: Theme): string {
   switch (tone) {
     case 'dark':
       return theme.foreground
@@ -140,7 +140,7 @@ function readWreathColor(tone: RatingBadgeTone, theme: Theme): string {
   }
 }
 
-function readTitleColor(tone: RatingBadgeTone, theme: Theme): string {
+function readTitleColor(tone: RatingBadgeVariant, theme: Theme): string {
   switch (tone) {
     case 'dark':
       return theme.foreground
@@ -150,7 +150,7 @@ function readTitleColor(tone: RatingBadgeTone, theme: Theme): string {
   }
 }
 
-function readSubtitleColor(tone: RatingBadgeTone, theme: Theme): string {
+function readSubtitleColor(tone: RatingBadgeVariant, theme: Theme): string {
   switch (tone) {
     case 'dark':
       return theme.mutedForeground

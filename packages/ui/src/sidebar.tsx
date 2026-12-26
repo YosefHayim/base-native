@@ -47,7 +47,7 @@ type SidebarRailPress = (railName: string) => void
 
 type SidebarMenuButtonVariant = 'default' | 'outline'
 
-type SidebarMenuButtonSize = 'default' | 'sm' | 'lg'
+type SidebarMenuButtonSize = 'md' | 'sm' | 'lg'
 
 type SidebarMenuSubButtonSize = 'md' | 'sm'
 
@@ -141,7 +141,7 @@ interface SidebarProps {
   collapsible?: SidebarCollapsible
   layout?: SidebarLayout
   railMarks?: readonly SidebarRailMark[]
-  chosenRailName?: string | null
+  selectedRailName?: string | null
   onRailPress?: SidebarRailPress
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
@@ -228,7 +228,7 @@ interface SidebarMenuButtonProps {
   children: ReactNode
   variant?: SidebarMenuButtonVariant
   size?: SidebarMenuButtonSize
-  isActive?: boolean
+  active?: boolean
   tooltip?: string
   onPress?: () => void
   style?: StyleProp<ViewStyle>
@@ -268,7 +268,7 @@ interface SidebarMenuSubItemProps {
 interface SidebarMenuSubButtonProps {
   children: ReactNode
   size?: SidebarMenuSubButtonSize
-  isActive?: boolean
+  active?: boolean
   onPress?: () => void
   style?: StyleProp<ViewStyle>
 }
@@ -500,7 +500,7 @@ export function Sidebar({
   collapsible = 'offcanvas',
   layout = 'simple',
   railMarks = noRailMarks,
-  chosenRailName = null,
+  selectedRailName = null,
   onRailPress,
   style,
   entrance = 'rise',
@@ -514,7 +514,7 @@ export function Sidebar({
       return (
         <Entrance preset={entrance}>
           <SidebarIconRail
-            chosenRailName={chosenRailName}
+            chosenRailName={selectedRailName}
             marks={railMarks}
             onRailPress={onRailPress}
             style={style}
@@ -527,7 +527,7 @@ export function Sidebar({
         <Entrance preset={entrance}>
           <View style={looks.dualTier}>
             <SidebarIconRail
-              chosenRailName={chosenRailName}
+              chosenRailName={selectedRailName}
               marks={railMarks}
               onRailPress={onRailPress}
             />
@@ -750,8 +750,8 @@ function SidebarMenuButtonPress({
 export function SidebarMenuButton({
   children,
   variant = 'default',
-  size = 'default',
-  isActive = false,
+  size = 'md',
+  active: isActive = false,
   tooltip,
   onPress,
   style,
@@ -875,7 +875,7 @@ export function SidebarMenuSubItem({
 export function SidebarMenuSubButton({
   children,
   size = 'md',
-  isActive = false,
+  active: isActive = false,
   onPress,
   style,
 }: SidebarMenuSubButtonProps) {
@@ -1336,7 +1336,7 @@ function pickMenuButtonSizeLook(
   looks: Looks,
 ): MenuButtonSizeLook {
   switch (size) {
-    case 'default':
+    case 'md':
       return looks.menuButtonSizeDefault
 
     case 'sm':

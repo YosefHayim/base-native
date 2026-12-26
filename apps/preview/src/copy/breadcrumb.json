@@ -5,8 +5,14 @@
       "name": "Drive",
       "rows": ["Design", "Invoices 2027.pdf", "Team photo.jpg"]
     },
-    { "name": "Design", "rows": ["Brand", "Wireframes.fig"] },
-    { "name": "Brand", "rows": ["Logo.svg", "Colours.pdf", "Voice guide.doc"] }
+    {
+      "name": "Design",
+      "rows": ["Brand", "Wireframes.fig"]
+    },
+    {
+      "name": "Brand",
+      "rows": ["Logo.svg", "Colours.pdf", "Voice guide.doc"]
+    }
   ],
   "description": "A row of links that shows where you are and lets you go back to any earlier page.",
   "home": "Home",
@@ -19,11 +25,11 @@
   "trailsTitle": "Trails",
   "trailsNote": "Choose how the trail looks and which mark separates its steps, and let the last step open an account menu if you need one.",
   "plainName": "Text",
-  "plainApi": "look=\"text\"",
+  "plainApi": "variant=\"text\"",
   "lineName": "Line",
-  "lineApi": "look=\"line\"",
+  "lineApi": "variant=\"line\"",
   "buttonName": "Button",
-  "buttonApi": "look=\"button\"",
+  "buttonApi": "variant=\"button\"",
   "chevronName": "Chevron",
   "chevronApi": "divider=\"chevron\"\nDropdownMenu",
   "slashName": "Slash",
@@ -48,7 +54,7 @@
       "notes": "Default chevron."
     },
     {
-      "name": "Breadcrumb look",
+      "name": "Breadcrumb variant",
       "kind": "text | line | button",
       "notes": "Default text."
     },

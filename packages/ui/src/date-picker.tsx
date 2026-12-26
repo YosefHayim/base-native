@@ -137,7 +137,7 @@ function OpenMonth({ isOpen, onDaySelect, pickedDay }: OpenMonthProps) {
 
   return (
     <View style={looks.openMonth}>
-      <Calendar mode="single" onSelect={onDaySelect} selected={pickedDay} />
+      <Calendar mode="single" onValueChange={onDaySelect} value={pickedDay} />
     </View>
   )
 }
@@ -309,7 +309,11 @@ function RangeColumn({
       />
 
       <View style={looks.card}>
-        <Calendar mode="range" onSelect={onSpanSelect} selected={pickedSpan} />
+        <Calendar
+          mode="range"
+          onValueChange={onSpanSelect}
+          value={pickedSpan}
+        />
       </View>
     </View>
   )
@@ -318,7 +322,7 @@ function RangeColumn({
 function MonthFrame({ isCard, onDaySelect, pickedDay }: MonthFrameProps) {
   const looks = useLooks(describeLooks)
   const month = (
-    <Calendar mode="single" onSelect={onDaySelect} selected={pickedDay} />
+    <Calendar mode="single" onValueChange={onDaySelect} value={pickedDay} />
   )
 
   const isPlain = isCard == false

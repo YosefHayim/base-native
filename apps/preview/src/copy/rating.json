@@ -13,16 +13,16 @@
   "partialApi": "value={3.5}",
   "fullApi": "value={5}",
   "badgesTitle": "Badge",
-  "badgesNote": "tone is dark or light. Light sits on a dark plate.",
+  "badgesNote": "variant is dark or light. Light sits on a dark plate.",
   "darkName": "Dark",
   "darkApi": "value={5}",
-  "lightApi": "tone=\"light\"",
+  "lightApi": "variant=\"light\"",
   "showcaseTitle": "Ridgeline trail shoe",
   "showcaseReviews": "reviews",
   "showcaseQuestion": "How did yours fit?",
   "installCommand": "npx base-native add rating-stars\nnpx base-native add rating-badge",
   "manualImport": "import { RatingStars } from 'base-native/rating-stars'\nimport { RatingBadge } from 'base-native/rating-badge'",
-  "codeSample": "import { RatingBadge } from 'base-native/rating-badge'\nimport { RatingStars } from 'base-native/rating-stars'\n\nexport function RatingSample() {\n  return (\n    <>\n      <RatingStars value={4.5} />\n      <RatingBadge title=\"Best Design Tool\" subtitle=\"2,000+ reviews\" value={5} />\n    </>\n  )\n}",
+  "codeSample": "import { RatingBadge } from 'base-native/rating-badge'\nimport { RatingStars } from 'base-native/rating-stars'\n\nexport function RatingSample() {\n  return (\n    <>\n      <RatingStars value={4.5} />\n      <RatingBadge title=\"Best Design Tool\" description=\"2,000+ reviews\" value={5} />\n    </>\n  )\n}",
   "api": [
     {
       "name": "RatingStars value",
@@ -36,8 +36,8 @@
     },
     {
       "name": "RatingStars size",
-      "kind": "s | m | l | xl",
-      "notes": "Default m."
+      "kind": "sm | md | lg | xl",
+      "notes": "Default md."
     },
     {
       "name": "RatingStars style",
@@ -55,7 +55,7 @@
       "notes": "Bold line under the stars. Required."
     },
     {
-      "name": "RatingBadge subtitle",
+      "name": "RatingBadge description",
       "kind": "string",
       "notes": "Second line under the title. Required."
     },
@@ -66,11 +66,11 @@
     },
     {
       "name": "RatingBadge size",
-      "kind": "s | m | l | xl",
-      "notes": "Default m."
+      "kind": "sm | md | lg | xl",
+      "notes": "Default md."
     },
     {
-      "name": "RatingBadge tone",
+      "name": "RatingBadge variant",
       "kind": "dark | light",
       "notes": "Default dark."
     },

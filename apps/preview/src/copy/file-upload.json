@@ -74,7 +74,7 @@
       "notes": "Runs with the file's id when someone retries it. Required."
     },
     {
-      "name": "isDisabled",
+      "name": "disabled",
       "kind": "boolean",
       "notes": "Default false."
     },

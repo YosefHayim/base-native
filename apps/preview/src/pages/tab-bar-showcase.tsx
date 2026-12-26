@@ -80,9 +80,9 @@ export function TabBarShowcase() {
       <View style={looks.barClip}>
         <View style={looks.bar}>
           <TabBar
-            activeName={activeName}
+            value={activeName}
             entrance="none"
-            onActiveNameChange={setActiveName}
+            onValueChange={setActiveName}
             tabs={tabs}
           />
         </View>

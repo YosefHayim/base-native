@@ -146,7 +146,7 @@ function tellsTheAppWhichCardWasPressed() {
     cards: [
       { actionLabel: 'Open plans', body: 'Plan.', mark: 'P', title: 'Plans' },
     ],
-    design: 'featureCards',
+    layout: 'featureCards',
     links: ['Product'],
     onPrimaryPress,
     primaryAction: 'Start',

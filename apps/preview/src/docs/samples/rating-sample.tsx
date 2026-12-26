@@ -13,7 +13,7 @@ export function RatingSample() {
     >
       <RatingBadge
         entrance="none"
-        subtitle={copy.badgeSubtitle}
+        description={copy.badgeSubtitle}
         title={copy.badgeTitle}
         value={fullScore}
       />

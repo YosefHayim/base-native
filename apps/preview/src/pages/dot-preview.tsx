@@ -9,9 +9,9 @@ interface DotSample {
 }
 
 const DOT_SAMPLES: readonly DotSample[] = [
-  { api: copy.smallApi, name: copy.small, size: 's' },
-  { api: copy.mediumApi, name: copy.medium, size: 'm' },
-  { api: copy.largeApi, name: copy.large, size: 'l' },
+  { api: copy.smallApi, name: copy.small, size: 'sm' },
+  { api: copy.mediumApi, name: copy.medium, size: 'md' },
+  { api: copy.largeApi, name: copy.large, size: 'lg' },
   { api: copy.extraLargeApi, name: copy.extraLarge, size: 'xl' },
 ]
 

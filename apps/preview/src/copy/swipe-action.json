@@ -20,7 +20,7 @@
   "delete": "Delete",
   "installCommand": "npx base-native add swipe-action",
   "manualImport": "import { SwipeAction } from 'base-native/swipe-action'",
-  "codeSample": "import { SwipeAction } from 'base-native/swipe-action'\n\nexport function SwipeActionSample() {\n  return (\n    <SwipeAction\n      title=\"Inbox\"\n      detail=\"Slide to reveal the menus\"\n      leadingButtons={[{ name: 'pin', label: 'Pin', tone: 'plain' }]}\n      trailingButtons={[{ name: 'delete', label: 'Delete', tone: 'danger' }]}\n    />\n  )\n}",
+  "codeSample": "import { SwipeAction } from 'base-native/swipe-action'\n\nexport function SwipeActionSample() {\n  return (\n    <SwipeAction\n      title=\"Inbox\"\n      description=\"Slide to reveal the menus\"\n      leadingButtons={[{ name: 'pin', label: 'Pin', tone: 'plain' }]}\n      trailingButtons={[{ name: 'delete', label: 'Delete', tone: 'danger' }]}\n    />\n  )\n}",
   "api": [
     {
       "name": "title",
@@ -28,7 +28,7 @@
       "notes": "Bold first line of the row. Required."
     },
     {
-      "name": "detail",
+      "name": "description",
       "kind": "string",
       "notes": "Smaller second line of the row. Required."
     },
@@ -58,7 +58,7 @@
       "notes": "Called when the resting side changes."
     },
     {
-      "name": "onPressButton",
+      "name": "onButtonPress",
       "kind": "(buttonName: string) => void",
       "notes": "Called when a menu is pressed. The line then closes, unless rest is set."
     },

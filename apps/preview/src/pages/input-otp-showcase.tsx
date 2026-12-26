@@ -36,7 +36,7 @@ export function InputOTPShowcase() {
           maxLength={CORRECT_CODE.length}
           success={isCorrect}
           value={code}
-          onChange={setCode}
+          onChangeText={setCode}
         >
           <InputOTPGroup>
             <InputOTPSlot index={0} />
@@ -62,7 +62,7 @@ export function InputOTPShowcase() {
 
       <Button
         entrance="none"
-        isDisabled={code == ''}
+        disabled={code == ''}
         label={copy.showcaseAgain}
         variant="outline"
         onPress={handleAgain}

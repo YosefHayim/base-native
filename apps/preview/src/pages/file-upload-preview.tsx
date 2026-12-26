@@ -122,7 +122,7 @@ export function DisabledUpload() {
       entrance="none"
       files={files}
       hint={copy.hint}
-      isDisabled
+      disabled
       onPress={handleAddPress}
       onRemove={handleRemove}
       onRetry={leaveFilePress}

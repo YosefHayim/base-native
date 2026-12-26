@@ -27,7 +27,7 @@ const STAGES: readonly Stage[] = [
   },
   {
     label: copy.showcaseReady,
-    variant: 'default',
+    variant: 'primary',
     nextStep: copy.showcaseHandOver,
   },
   {
@@ -80,7 +80,7 @@ function OrderRow({ order }: { order: Order }) {
           entrance="none"
           label={stage.nextStep}
           onPress={moveToNextStage}
-          size="small"
+          size="sm"
           variant="outline"
         />
       </View>

@@ -5,7 +5,7 @@ export {
   type IllustrationIconProps,
   type IllustrationProps,
   type IllustrationSize,
-  type IllustrationState,
+  type IllustrationStatus,
   type IllustrationSubject,
   readIllustrationDesign,
 } from './illustration'

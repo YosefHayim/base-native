@@ -1,6 +1,6 @@
 import {
+  type MarketingCareersLayout,
   MarketingCareersSections,
-  type MarketingCareersVariant,
 } from 'base-native/marketing-careers-sections'
 import copy from '@/copy/marketing-careers-sections.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
@@ -8,7 +8,7 @@ import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 interface CareersSample {
   api: string
   name: string
-  variant: MarketingCareersVariant
+  variant: MarketingCareersLayout
 }
 
 const CAREERS_SAMPLES: readonly CareersSample[] = [
@@ -74,7 +74,7 @@ const CAREERS_SAMPLES: readonly CareersSample[] = [
   },
 ]
 
-function pickSampleTitle(variant: MarketingCareersVariant): string {
+function pickSampleTitle(variant: MarketingCareersLayout): string {
   switch (variant) {
     case 'simple01':
     case 'simple02':
@@ -111,9 +111,9 @@ function showCareersSample(sample: CareersSample) {
         openings={copy.roles}
         primaryLabel={copy.primaryLabel}
         secondaryLabel={copy.secondaryLabel}
-        supporting={copy.supporting}
+        description={copy.supporting}
         title={pickSampleTitle(sample.variant)}
-        variant={sample.variant}
+        layout={sample.variant}
         viewLabel={copy.viewLabel}
       />
     </SampleCase>

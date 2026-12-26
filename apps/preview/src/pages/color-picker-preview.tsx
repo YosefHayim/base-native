@@ -22,7 +22,7 @@ export function ColorPickerPreview() {
         <SampleCase api={copy.fieldApi} name={copy.fieldName} span="half">
           <ColorPicker
             entrance="none"
-            startingName={copy.fieldSwatch.name}
+            defaultValue={copy.fieldSwatch.name}
             swatches={[copy.fieldSwatch]}
           >
             <ColorPickerField />

@@ -3,7 +3,7 @@
   "showcase": {
     "eyebrow": "Northstar",
     "title": "Everything a small team plans",
-    "supporting": "One calm page for the week, from the first goal to the Friday review.",
+    "description": "One calm page for the week, from the first goal to the Friday review.",
     "startTrial": "Start free",
     "trialStarted": "Trial started",
     "showAll": "Show all six",
@@ -119,195 +119,195 @@
   "designs": {
     "alternating01": {
       "name": "Alternating 01",
-      "api": "design=\"alternating01\""
+      "api": "layout=\"alternating01\""
     },
     "alternating02": {
       "name": "Alternating 02",
-      "api": "design=\"alternating02\""
+      "api": "layout=\"alternating02\""
     },
     "alternating03": {
       "name": "Alternating 03",
-      "api": "design=\"alternating03\""
+      "api": "layout=\"alternating03\""
     },
     "alternating04": {
       "name": "Alternating 04",
-      "api": "design=\"alternating04\""
+      "api": "layout=\"alternating04\""
     },
     "simpleIcons01": {
       "name": "Simple icons 01",
-      "api": "design=\"simpleIcons01\""
+      "api": "layout=\"simpleIcons01\""
     },
     "simpleIcons02": {
       "name": "Simple icons 02",
-      "api": "design=\"simpleIcons02\""
+      "api": "layout=\"simpleIcons02\""
     },
     "simpleIcons03": {
       "name": "Simple icons 03",
-      "api": "design=\"simpleIcons03\""
+      "api": "layout=\"simpleIcons03\""
     },
     "simpleIcons04": {
       "name": "Simple icons 04",
-      "api": "design=\"simpleIcons04\""
+      "api": "layout=\"simpleIcons04\""
     },
     "iconsAndImage01": {
       "name": "Icons and image 01",
-      "api": "design=\"iconsAndImage01\""
+      "api": "layout=\"iconsAndImage01\""
     },
     "iconsAndImage02": {
       "name": "Icons and image 02",
-      "api": "design=\"iconsAndImage02\""
+      "api": "layout=\"iconsAndImage02\""
     },
     "iconsAndImage03": {
       "name": "Icons and image 03",
-      "api": "design=\"iconsAndImage03\""
+      "api": "layout=\"iconsAndImage03\""
     },
     "iconsAndImage04": {
       "name": "Icons and image 04",
-      "api": "design=\"iconsAndImage04\""
+      "api": "layout=\"iconsAndImage04\""
     },
     "iconCards01": {
       "name": "Icon cards 01",
-      "api": "design=\"iconCards01\""
+      "api": "layout=\"iconCards01\""
     },
     "iconCards02": {
       "name": "Icon cards 02",
-      "api": "design=\"iconCards02\""
+      "api": "layout=\"iconCards02\""
     },
     "centerMockup01": {
       "name": "Center mockup 01",
-      "api": "design=\"centerMockup01\""
+      "api": "layout=\"centerMockup01\""
     },
     "centerMockup02": {
       "name": "Center mockup 02",
-      "api": "design=\"centerMockup02\""
+      "api": "layout=\"centerMockup02\""
     },
     "iconsAndMockup01": {
       "name": "Icons and mockup 01",
-      "api": "design=\"iconsAndMockup01\""
+      "api": "layout=\"iconsAndMockup01\""
     },
     "iconsAndMockup02": {
       "name": "Icons and mockup 02",
-      "api": "design=\"iconsAndMockup02\""
+      "api": "layout=\"iconsAndMockup02\""
     },
     "iconsAndMockup03": {
       "name": "Icons and mockup 03",
-      "api": "design=\"iconsAndMockup03\""
+      "api": "layout=\"iconsAndMockup03\""
     },
     "iconsAndMockup04": {
       "name": "Icons and mockup 04",
-      "api": "design=\"iconsAndMockup04\""
+      "api": "layout=\"iconsAndMockup04\""
     },
     "iconsAndMockup05": {
       "name": "Icons and mockup 05",
-      "api": "design=\"iconsAndMockup05\""
+      "api": "layout=\"iconsAndMockup05\""
     },
     "iconsAndMockup06": {
       "name": "Icons and mockup 06",
-      "api": "design=\"iconsAndMockup06\""
+      "api": "layout=\"iconsAndMockup06\""
     },
     "iconsAndMockup07": {
       "name": "Icons and mockup 07",
-      "api": "design=\"iconsAndMockup07\""
+      "api": "layout=\"iconsAndMockup07\""
     },
     "iconsAndMockup08": {
       "name": "Icons and mockup 08",
-      "api": "design=\"iconsAndMockup08\""
+      "api": "layout=\"iconsAndMockup08\""
     },
     "largeScreenMockup01": {
       "name": "Large screen mockup 01",
-      "api": "design=\"largeScreenMockup01\""
+      "api": "layout=\"largeScreenMockup01\""
     },
     "largeScreenMockup02": {
       "name": "Large screen mockup 02",
-      "api": "design=\"largeScreenMockup02\""
+      "api": "layout=\"largeScreenMockup02\""
     },
     "tabsMockup01": {
       "name": "Tabs mockup 01",
-      "api": "design=\"tabsMockup01\""
+      "api": "layout=\"tabsMockup01\""
     },
     "tabsMockup02": {
       "name": "Tabs mockup 02",
-      "api": "design=\"tabsMockup02\""
+      "api": "layout=\"tabsMockup02\""
     },
     "tabsMockup03": {
       "name": "Tabs mockup 03",
-      "api": "design=\"tabsMockup03\""
+      "api": "layout=\"tabsMockup03\""
     },
     "tabsMockup04": {
       "name": "Tabs mockup 04",
-      "api": "design=\"tabsMockup04\""
+      "api": "layout=\"tabsMockup04\""
     },
     "tabsMockup05": {
       "name": "Tabs mockup 05",
-      "api": "design=\"tabsMockup05\""
+      "api": "layout=\"tabsMockup05\""
     },
     "tabsMockup06": {
       "name": "Tabs mockup 06",
-      "api": "design=\"tabsMockup06\""
+      "api": "layout=\"tabsMockup06\""
     },
     "tabsMockup07": {
       "name": "Tabs mockup 07",
-      "api": "design=\"tabsMockup07\""
+      "api": "layout=\"tabsMockup07\""
     },
     "tabsMockup08": {
       "name": "Tabs mockup 08",
-      "api": "design=\"tabsMockup08\""
+      "api": "layout=\"tabsMockup08\""
     },
     "tabsMockup09": {
       "name": "Tabs mockup 09",
-      "api": "design=\"tabsMockup09\""
+      "api": "layout=\"tabsMockup09\""
     },
     "tabsMockup10": {
       "name": "Tabs mockup 10",
-      "api": "design=\"tabsMockup10\""
+      "api": "layout=\"tabsMockup10\""
     },
     "tabsMockup11": {
       "name": "Tabs mockup 11",
-      "api": "design=\"tabsMockup11\""
+      "api": "layout=\"tabsMockup11\""
     },
     "tabsMockup12": {
       "name": "Tabs mockup 12",
-      "api": "design=\"tabsMockup12\""
+      "api": "layout=\"tabsMockup12\""
     },
     "integrationIcons01": {
       "name": "Integration icons 01",
-      "api": "design=\"integrationIcons01\""
+      "api": "layout=\"integrationIcons01\""
     },
     "integrationIcons02": {
       "name": "Integration icons 02",
-      "api": "design=\"integrationIcons02\""
+      "api": "layout=\"integrationIcons02\""
     },
     "integrationIcons03": {
       "name": "Integration icons 03",
-      "api": "design=\"integrationIcons03\""
+      "api": "layout=\"integrationIcons03\""
     },
     "integrationIcons04": {
       "name": "Integration icons 04",
-      "api": "design=\"integrationIcons04\""
+      "api": "layout=\"integrationIcons04\""
     },
     "simpleIconsBrand01": {
       "name": "Simple icons brand 01",
-      "api": "design=\"simpleIconsBrand01\""
+      "api": "layout=\"simpleIconsBrand01\""
     },
     "simpleIconsBrand02": {
       "name": "Simple icons brand 02",
-      "api": "design=\"simpleIconsBrand02\""
+      "api": "layout=\"simpleIconsBrand02\""
     },
     "simpleIconsBrand03": {
       "name": "Simple icons brand 03",
-      "api": "design=\"simpleIconsBrand03\""
+      "api": "layout=\"simpleIconsBrand03\""
     },
     "simpleIconsBrand04": {
       "name": "Simple icons brand 04",
-      "api": "design=\"simpleIconsBrand04\""
+      "api": "layout=\"simpleIconsBrand04\""
     }
   },
   "installCommand": "npx base-native add marketing-features-sections",
   "manualImport": "import { MarketingFeaturesSection } from 'base-native/marketing-features-sections'",
-  "codeSample": "import { MarketingFeaturesSection } from 'base-native/marketing-features-sections'\n\nexport function FeaturesSample() {\n  return (\n    <MarketingFeaturesSection\n      design=\"alternating01\"\n      entrance=\"none\"\n      eyebrow=\"Platform\"\n      title=\"Everything your team needs in one place\"\n      supporting=\"Bring the work together.\"\n      items={[{ id: 'owners', title: 'Clear owners', body: 'Every task has one name next to it.' }]}\n      primaryLabel=\"Start free\"\n      secondaryLabel={null}\n      mockupLabel=\"Product overview\"\n      imageLabel=\"Product image\"\n      integrationLabel=\"Your workspace\"\n      integrations={null}\n      tabs={null}\n    />\n  )\n}",
+  "codeSample": "import { MarketingFeaturesSection } from 'base-native/marketing-features-sections'\n\nexport function FeaturesSample() {\n  return (\n    <MarketingFeaturesSection\n      layout=\"alternating01\"\n      entrance=\"none\"\n      eyebrow=\"Platform\"\n      title=\"Everything your team needs in one place\"\n      description=\"Bring the work together.\"\n      items={[{ id: 'owners', title: 'Clear owners', body: 'Every task has one name next to it.' }]}\n      primaryLabel=\"Start free\"\n      secondaryLabel={null}\n      mockupLabel=\"Product overview\"\n      imageLabel=\"Product image\"\n      integrationLabel=\"Your workspace\"\n      integrations={null}\n      tabs={null}\n    />\n  )\n}",
   "api": [
     {
-      "name": "design",
+      "name": "layout",
       "kind": "46 named designs",
       "notes": "Required. Picks the family, the number, and the tone."
     },
@@ -322,7 +322,7 @@
       "notes": "Required. Section heading."
     },
     {
-      "name": "supporting",
+      "name": "description",
       "kind": "string",
       "notes": "Required. Line below the heading."
     },

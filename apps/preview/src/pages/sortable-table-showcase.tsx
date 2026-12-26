@@ -67,8 +67,8 @@ export function SortableTableShowcase() {
       <SortableTable
         entrance="none"
         labels={LABELS}
-        onSortColumn={sortFinishes}
-        onTurnPage={setPageNumber}
+        onSortChange={sortFinishes}
+        onPageChange={setPageNumber}
         roster={{ columns: COLUMNS, lines }}
         sortPage={{ pageNumber, pageSize: PAGE_SIZE, sort }}
       />

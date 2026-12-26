@@ -73,12 +73,12 @@ interface MessageFooterProps {
   style?: StyleProp<ViewStyle>
 }
 
-type MessageReceipt = 'sent' | 'read'
+type MessageStatusName = 'sent' | 'read'
 
 type ReceiptLook = Looks['receiptSent'] | Looks['receiptRead']
 
 interface MessageStatusProps {
-  receipt: MessageReceipt
+  status: MessageStatusName
   label: string
   style?: StyleProp<ViewStyle>
 }
@@ -197,9 +197,9 @@ export function MessageFooter({ children, style }: MessageFooterProps) {
   )
 }
 
-export function MessageStatus({ receipt, label, style }: MessageStatusProps) {
+export function MessageStatus({ status, label, style }: MessageStatusProps) {
   const looks = useLooks(describeLooks)
-  const receiptLook = pickReceiptLook(receipt, looks)
+  const receiptLook = pickReceiptLook(status, looks)
 
   return <Text style={[receiptLook, style]}>{label}</Text>
 }
@@ -276,8 +276,8 @@ function MessageComposerControls({
     <TextField
       label={fieldLabel}
       placeholder={placeholder}
-      typedText={typedNote}
-      onType={onType}
+      value={typedNote}
+      onChangeText={onType}
     />
   )
 
@@ -548,7 +548,10 @@ function pickMessagePlacement(
   }
 }
 
-function pickReceiptLook(receipt: MessageReceipt, looks: Looks): ReceiptLook {
+function pickReceiptLook(
+  receipt: MessageStatusName,
+  looks: Looks,
+): ReceiptLook {
   switch (receipt) {
     case 'sent':
       return looks.receiptSent

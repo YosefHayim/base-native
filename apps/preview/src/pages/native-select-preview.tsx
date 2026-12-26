@@ -60,7 +60,7 @@ function readNativeSelectTile(
 }
 
 export function NativeSelectPreview({
-  size = 'default',
+  size = 'md',
   disabled = false,
   invalid = false,
 }: NativeSelectPreviewProps) {

@@ -90,7 +90,7 @@ function DualTierStory() {
   return (
     <SidebarProvider style={looks.frame}>
       <Sidebar
-        chosenRailName={copy.firstPage}
+        selectedRailName={copy.firstPage}
         layout="dualTier"
         railMarks={railMarks}
       >
@@ -121,7 +121,7 @@ function SlimStory() {
   return (
     <SidebarProvider style={looks.frame}>
       <Sidebar
-        chosenRailName={chosenPage}
+        selectedRailName={chosenPage}
         layout="slim"
         onRailPress={handleRailPress}
         railMarks={railMarks}

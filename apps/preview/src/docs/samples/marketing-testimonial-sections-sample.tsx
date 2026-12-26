@@ -14,7 +14,7 @@ export function MarketingTestimonialSectionsSample() {
         copy={copy}
         entrance="none"
         entries={featuredEntries}
-        variant="centered01"
+        layout="centered01"
       />
     </FittedSample>
   )

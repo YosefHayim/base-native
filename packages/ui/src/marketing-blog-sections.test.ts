@@ -3,7 +3,7 @@ import { describe, expect, test, vi } from 'vitest'
 import { pressButton } from '../press-button'
 import {
   type BlogDesignFamily,
-  type MarketingBlogDesign,
+  type MarketingBlogLayout,
   MarketingBlogSections,
   pickBlogDesignFamily,
   pickCarouselWindow,
@@ -16,7 +16,7 @@ function groupsFeaturedPostDesigns() {
 }
 
 function groupsEveryOtherDesignFamily() {
-  const designs: readonly MarketingBlogDesign[] = [
+  const designs: readonly MarketingBlogLayout[] = [
     'simple01',
     'sidebar02',
     'alternative04',
@@ -104,7 +104,7 @@ function tellsTheAppWhenTheMainButtonIsPressed() {
   const copy = {
     eyebrow: 'Journal',
     heading: 'Plain words',
-    supporting: 'Short reads.',
+    description: 'Short reads.',
     primaryAction: 'Read the journal',
     secondaryAction: 'Topics',
     featuredLabel: 'Featured',
@@ -118,7 +118,7 @@ function tellsTheAppWhenTheMainButtonIsPressed() {
   }
   const section = MarketingBlogSections({
     copy,
-    design: 'simple02',
+    layout: 'simple02',
     onPrimaryPress,
   })
 

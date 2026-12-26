@@ -12,7 +12,7 @@ export function MarketingHeroHeadersShowcase() {
         content={{ ...copy.showcase.content, showsProofDots: false }}
         entrance="none"
         style={sectionLooks.section}
-        variant="split-form-02"
+        layout="split-form-02"
       />
     </MarketingSheet>
   )

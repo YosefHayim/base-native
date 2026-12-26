@@ -82,14 +82,14 @@ export function FieldShowcase() {
         </FieldContent>
         <Switch
           entrance="none"
-          isOn={needsReceipts}
-          onToggle={handleReceipts}
+          checked={needsReceipts}
+          onCheckedChange={handleReceipts}
         />
       </Field>
 
       <Button
         entrance="none"
-        isDisabled={isTooHigh || isSaved}
+        disabled={isTooHigh || isSaved}
         label={saveLabel}
         onPress={handleSave}
       />

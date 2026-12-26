@@ -20,32 +20,32 @@
       "notes": "The date this button shows. Required."
     },
     {
-      "name": "CalendarDayButton isSelected",
+      "name": "CalendarDayButton selected",
       "kind": "boolean",
       "notes": "Default false."
     },
     {
-      "name": "CalendarDayButton isToday",
+      "name": "CalendarDayButton today",
       "kind": "boolean",
       "notes": "Default false."
     },
     {
-      "name": "CalendarDayButton isOutside",
+      "name": "CalendarDayButton outside",
       "kind": "boolean",
       "notes": "Default false."
     },
     {
-      "name": "CalendarDayButton isRangeStart",
+      "name": "CalendarDayButton rangeStart",
       "kind": "boolean",
       "notes": "Default false."
     },
     {
-      "name": "CalendarDayButton isRangeEnd",
+      "name": "CalendarDayButton rangeEnd",
       "kind": "boolean",
       "notes": "Default false."
     },
     {
-      "name": "CalendarDayButton isRangeMiddle",
+      "name": "CalendarDayButton rangeMiddle",
       "kind": "boolean",
       "notes": "Default false."
     },
@@ -95,12 +95,12 @@
       "notes": "Default single. One day, or a start and an end."
     },
     {
-      "name": "Calendar selected",
+      "name": "Calendar value",
       "kind": "Date | null, or { from, to } for a range",
       "notes": "The chosen day or range."
     },
     {
-      "name": "Calendar onSelect",
+      "name": "Calendar onValueChange",
       "kind": "(day: Date) => void, or (span: { from, to }) => void",
       "notes": "Called with the new day or range."
     }

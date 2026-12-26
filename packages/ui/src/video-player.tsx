@@ -195,7 +195,7 @@ function Poster({
     <Pressable accessibilityRole="button" style={posterLook} onPress={onPlay}>
       <PosterImage thumbnailUrl={thumbnailUrl} />
       <PosterVeil isVisible={showVeil} />
-      <PlayButton mark="play" size="l" />
+      <PlayButton mark="play" size="lg" />
     </Pressable>
   )
 }
@@ -370,7 +370,7 @@ function ControlBar({
   const isLengthKnown = Number.isFinite(durationSeconds) && durationSeconds > 0
   const showsLength = showsTime && isLengthKnown
 
-  const playButton = <PlayButton mark={mark} size="s" onPress={onPlay} />
+  const playButton = <PlayButton mark={mark} size="sm" onPress={onPlay} />
 
   const seekLine = (
     <>

@@ -130,7 +130,7 @@ interface DropdownMenuItemProps {
   inset?: boolean
   variant?: MenuRowVariant
   disabled?: boolean
-  onSelect?: () => void
+  onPress?: () => void
   style?: StyleProp<ViewStyle>
 }
 
@@ -426,7 +426,7 @@ export function DropdownMenuItem({
   inset = false,
   variant = 'default',
   disabled = false,
-  onSelect,
+  onPress,
   style,
 }: DropdownMenuItemProps) {
   const looks = useLooks(describeLooks)
@@ -434,13 +434,13 @@ export function DropdownMenuItem({
   const tone = pickRowTone(variant, looks)
 
   function publishSelect() {
-    const isMissingSelect = onSelect == null
+    const isMissingSelect = onPress == null
 
     if (isMissingSelect) {
       return
     }
 
-    onSelect()
+    onPress()
   }
 
   function handleRowPress() {

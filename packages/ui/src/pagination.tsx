@@ -15,7 +15,7 @@ import { ChevronLeftMark, ChevronRightMark, EllipsisMark } from './marks'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 
-type PaginationLinkSize = 'icon' | 'default'
+type PaginationLinkSize = 'icon' | 'md'
 type PaginationAlign = 'start' | 'center' | 'end'
 type PaginationJustify = PaginationAlign | 'between'
 type PageDirection = 'earlier' | 'later'
@@ -57,7 +57,7 @@ interface PaginationItemProps {
 interface PaginationLinkProps {
   children?: ReactNode
   onPress?: (() => void) | undefined
-  isActive?: boolean
+  active?: boolean
   size?: PaginationLinkSize
   style?: StyleProp<ViewStyle>
 }
@@ -135,22 +135,22 @@ interface PaginationLineSegmentProps {
 
 interface PaginationNumberedProps {
   currentLabel: string
-  isFramed: boolean
+  framed: boolean
   nextLabel: string
-  onPickPage: (pageLabel: string) => void
+  onPageChange: (pageLabel: string) => void
   pageLabels: readonly string[]
   previousLabel: string
-  showsBreak: boolean
+  showBreak: boolean
   style?: StyleProp<ViewStyle>
 }
 
 interface PaginationMinimalProps {
   align: PaginationAlign
   caption: string
-  isFramed: boolean
+  framed: boolean
   nextLabel: string
-  onPressNext?: () => void
-  onPressPrevious?: () => void
+  onNextPress?: () => void
+  onPreviousPress?: () => void
   previousLabel: string
   style?: StyleProp<ViewStyle>
 }
@@ -159,7 +159,7 @@ interface PaginationButtonGroupProps {
   align: PaginationAlign
   currentLabel: string
   nextLabel: string
-  onPickPage?: (pageLabel: string) => void
+  onPageChange?: (pageLabel: string) => void
   pageLabels: readonly string[]
   previousLabel: string
   style?: StyleProp<ViewStyle>
@@ -168,25 +168,25 @@ interface PaginationButtonGroupProps {
 interface PaginationAdvancedProps {
   caption: string
   currentLabel: string
-  isCentered: boolean
+  centered: boolean
   nextLabel: string
-  onPickPage?: (pageLabel: string) => void
+  onPageChange?: (pageLabel: string) => void
   pageLabels: readonly string[]
   previousLabel: string
-  showsBreak: boolean
+  showBreak: boolean
   style?: StyleProp<ViewStyle>
 }
 
 interface PaginationDotsProps {
   currentLabel: string
-  onPickPage: (pageLabel: string) => void
+  onPageChange: (pageLabel: string) => void
   pages: readonly PaginationDotPage[]
   style?: StyleProp<ViewStyle>
 }
 
 interface PaginationLineProps {
   currentLabel: string
-  onPickPage: (pageLabel: string) => void
+  onPageChange: (pageLabel: string) => void
   pageLabels: readonly string[]
   style?: StyleProp<ViewStyle>
 }
@@ -343,7 +343,7 @@ export function PaginationItem({ children, style }: PaginationItemProps) {
 export function PaginationLink({
   children,
   onPress,
-  isActive,
+  active: isActive,
   size = 'icon',
   style,
 }: PaginationLinkProps) {
@@ -364,8 +364,8 @@ export function PaginationLink({
 export function PaginationPrevious({
   children,
   onPress,
-  isActive,
-  size = 'default',
+  active: isActive,
+  size = 'md',
   style,
 }: PaginationLinkProps) {
   const isSelected = isActive == true
@@ -388,8 +388,8 @@ export function PaginationPrevious({
 export function PaginationNext({
   children,
   onPress,
-  isActive,
-  size = 'default',
+  active: isActive,
+  size = 'md',
   style,
 }: PaginationLinkProps) {
   const isSelected = isActive == true
@@ -469,7 +469,7 @@ function NumberedPageLink({
 
   return (
     <PaginationItem>
-      <PaginationLink isActive={isCurrent} onPress={handlePagePress}>
+      <PaginationLink active={isCurrent} onPress={handlePagePress}>
         {pageLabel}
       </PaginationLink>
     </PaginationItem>
@@ -651,15 +651,15 @@ function PaginationLineSegment({
 
 export function PaginationNumbered({
   currentLabel,
-  isFramed,
+  framed: isFramed,
   nextLabel,
-  onPickPage,
+  onPageChange,
   pageLabels,
   previousLabel,
-  showsBreak,
+  showBreak: showsBreak,
   style,
 }: PaginationNumberedProps) {
-  const picking = { currentLabel, onPickPage, pageLabels }
+  const picking = { currentLabel, onPickPage: onPageChange, pageLabels }
 
   function handlePreviousPress() {
     pickNeighborPage(picking, 'earlier')
@@ -679,7 +679,7 @@ export function PaginationNumbered({
 
       <PageLinks
         currentLabel={currentLabel}
-        onPickPage={onPickPage}
+        onPickPage={onPageChange}
         pageLabels={pageLabels}
         showsBreak={showsBreak}
       />
@@ -694,10 +694,10 @@ export function PaginationNumbered({
 export function PaginationMinimal({
   align,
   caption,
-  isFramed,
+  framed: isFramed,
   nextLabel,
-  onPressNext,
-  onPressPrevious,
+  onNextPress,
+  onPreviousPress,
   previousLabel,
   style,
 }: PaginationMinimalProps) {
@@ -706,7 +706,7 @@ export function PaginationMinimal({
   return (
     <PaginationShell isFramed={isFramed} justify={align} style={style}>
       <PaginationItem>
-        <PaginationPrevious onPress={onPressPrevious}>
+        <PaginationPrevious onPress={onPreviousPress}>
           {previousLabel}
         </PaginationPrevious>
       </PaginationItem>
@@ -714,7 +714,7 @@ export function PaginationMinimal({
       <Text style={looks.caption}>{caption}</Text>
 
       <PaginationItem>
-        <PaginationNext onPress={onPressNext}>{nextLabel}</PaginationNext>
+        <PaginationNext onPress={onNextPress}>{nextLabel}</PaginationNext>
       </PaginationItem>
     </PaginationShell>
   )
@@ -724,13 +724,13 @@ export function PaginationButtonGroup({
   align,
   currentLabel,
   nextLabel,
-  onPickPage,
+  onPageChange,
   pageLabels,
   previousLabel,
   style,
 }: PaginationButtonGroupProps) {
   const looks = useLooks(describeLooks)
-  const picking = { currentLabel, onPickPage, pageLabels }
+  const picking = { currentLabel, onPickPage: onPageChange, pageLabels }
 
   function handlePreviousPress() {
     pickNeighborPage(picking, 'earlier')
@@ -744,11 +744,11 @@ export function PaginationButtonGroup({
     const isCurrent = pageLabel == currentLabel
 
     function handlePagePress() {
-      if (onPickPage == null) {
+      if (onPageChange == null) {
         return
       }
 
-      onPickPage(pageLabel)
+      onPageChange(pageLabel)
     }
 
     return (
@@ -793,17 +793,17 @@ export function PaginationButtonGroup({
 export function PaginationAdvanced({
   caption,
   currentLabel,
-  isCentered,
+  centered: isCentered,
   nextLabel,
-  onPickPage,
+  onPageChange,
   pageLabels,
   previousLabel,
-  showsBreak,
+  showBreak: showsBreak,
   style,
 }: PaginationAdvancedProps) {
   const looks = useLooks(describeLooks)
   const justify = pickAdvancedJustify(isCentered)
-  const picking = { currentLabel, onPickPage, pageLabels }
+  const picking = { currentLabel, onPickPage: onPageChange, pageLabels }
 
   function handlePreviousPress() {
     pickNeighborPage(picking, 'earlier')
@@ -826,7 +826,7 @@ export function PaginationAdvanced({
 
         <PageLinks
           currentLabel={currentLabel}
-          onPickPage={onPickPage}
+          onPickPage={onPageChange}
           pageLabels={pageLabels}
           showsBreak={showsBreak}
         />
@@ -841,7 +841,7 @@ export function PaginationAdvanced({
 
 export function PaginationDots({
   currentLabel,
-  onPickPage,
+  onPageChange,
   pages,
   style,
 }: PaginationDotsProps) {
@@ -854,7 +854,7 @@ export function PaginationDots({
       <PaginationDotButton
         isCurrent={isCurrent}
         key={dotPage.label}
-        onPickPage={onPickPage}
+        onPickPage={onPageChange}
         pageLabel={dotPage.label}
       />
     )
@@ -874,7 +874,7 @@ export function PaginationDots({
 
 export function PaginationLine({
   currentLabel,
-  onPickPage,
+  onPageChange,
   pageLabels,
   style,
 }: PaginationLineProps) {
@@ -887,7 +887,7 @@ export function PaginationLine({
       <PaginationLineSegment
         isCurrent={isCurrent}
         key={pageLabel}
-        onPickPage={onPickPage}
+        onPickPage={onPageChange}
         pageLabel={pageLabel}
       />
     )
@@ -1102,7 +1102,7 @@ function pickLinkSize(size: PaginationLinkSize, looks: Looks): ViewStyle {
     case 'icon':
       return looks.sizeIcon
 
-    case 'default':
+    case 'md':
       return looks.sizeDefault
   }
 }

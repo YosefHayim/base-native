@@ -5,7 +5,7 @@ export function MobileAppStoreButtonSample() {
     <MobileAppStoreButton
       entrance="none"
       eyebrow="Download on the"
-      size="m"
+      size="md"
       store="apple-app-store"
       storeName="App Store"
     />

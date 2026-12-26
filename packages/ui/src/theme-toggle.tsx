@@ -12,8 +12,8 @@ export type ThemeMode = 'light' | 'dark'
 
 interface ThemeToggleProps {
   label: string
-  onThemeModeChange: (themeMode: ThemeMode) => void
-  themeMode: ThemeMode
+  onColorModeChange: (themeMode: ThemeMode) => void
+  colorMode: ThemeMode
   style?: StyleProp<ViewStyle>
 }
 
@@ -70,22 +70,22 @@ function ThemeIcon({ themeMode }: ThemeIconProps) {
 
 export function ThemeToggle({
   label,
-  onThemeModeChange,
-  themeMode,
+  onColorModeChange,
+  colorMode,
   style,
 }: ThemeToggleProps) {
   const looks = useLooks(describeLooks)
 
   function handlePress() {
-    const isLight = themeMode == 'light'
+    const isLight = colorMode == 'light'
 
     if (isLight) {
-      onThemeModeChange('dark')
+      onColorModeChange('dark')
 
       return
     }
 
-    onThemeModeChange('light')
+    onColorModeChange('light')
   }
 
   return (
@@ -95,7 +95,7 @@ export function ThemeToggle({
       onPress={handlePress}
       style={[looks.hit, style]}
     >
-      <ThemeIcon themeMode={themeMode} />
+      <ThemeIcon themeMode={colorMode} />
     </Pressable>
   )
 }

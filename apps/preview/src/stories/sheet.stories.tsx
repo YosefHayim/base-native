@@ -86,7 +86,7 @@ function NarrowSheet() {
         <Text style={looks.triggerLabel}>{copy.trigger}</Text>
       </SheetTrigger>
 
-      <SheetContent side="right" size="narrow">
+      <SheetContent side="right" size="sm">
         <SheetHeader style={looks.header}>
           <SheetTitle>{copy.narrowTitle}</SheetTitle>
           <SheetDescription>{copy.narrowDescription}</SheetDescription>

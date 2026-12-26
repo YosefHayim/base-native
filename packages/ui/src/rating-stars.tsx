@@ -5,7 +5,7 @@ import Svg, { ClipPath, Defs, G, Path, Rect } from 'react-native-svg'
 import { Entrance, type EntrancePreset } from './entrance'
 import { useTheme } from './theme-provider'
 
-export type RatingSize = 's' | 'm' | 'l' | 'xl'
+export type RatingSize = 'sm' | 'md' | 'lg' | 'xl'
 
 interface StarGlyphProps {
   color: string
@@ -91,7 +91,7 @@ function showRatingStar(star: {
 
 export function RatingStars({
   color,
-  size = 'm',
+  size = 'md',
   value,
   style,
   entrance = 'rise',
@@ -131,13 +131,13 @@ const looks = StyleSheet.create({
 
 function readRatingSide(size: RatingSize): number {
   switch (size) {
-    case 's':
+    case 'sm':
       return 12
 
-    case 'm':
+    case 'md':
       return 16
 
-    case 'l':
+    case 'lg':
       return 20
 
     case 'xl':

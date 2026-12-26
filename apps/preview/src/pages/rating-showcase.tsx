@@ -76,7 +76,7 @@ function ScoreButton({ score, isChosen, onChoose }: ScoreButtonProps) {
       entrance="none"
       label={label}
       onPress={handlePress}
-      size="extraSmall"
+      size="xs"
       variant={variant}
     />
   )

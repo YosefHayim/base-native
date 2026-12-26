@@ -13,7 +13,7 @@ import { Entrance, type EntrancePreset } from './entrance'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 
-export type MarketingCtaDesign =
+export type MarketingCtaLayout =
   | 'simpleCentered'
   | 'simpleLeft'
   | 'simpleLogos01'
@@ -86,7 +86,7 @@ export interface MarketingCtaContent {
 
 export interface MarketingCtaSectionsProps {
   content: MarketingCtaContent
-  design: MarketingCtaDesign
+  layout: MarketingCtaLayout
   entrance?: EntrancePreset
   onPrimaryPress?: () => void
   onSecondaryPress?: () => void
@@ -105,7 +105,7 @@ const CtaHandlersContext = createContext<CtaHandlers>({
 
 interface CtaStageProps {
   content: MarketingCtaContent
-  design: MarketingCtaDesign
+  design: MarketingCtaLayout
   isBrand: boolean
 }
 
@@ -769,7 +769,7 @@ function showStage(
 
 export function MarketingCtaSections({
   content,
-  design,
+  layout,
   entrance = 'rise',
   onPrimaryPress,
   onSecondaryPress,
@@ -777,8 +777,8 @@ export function MarketingCtaSections({
 }: MarketingCtaSectionsProps): ReactElement {
   const looks = useLooks(describeLooks)
   const handlers = { onPrimaryPress, onSecondaryPress }
-  const isBrand = isBrandCtaDesign(design)
-  const arrangement = pickCtaArrangement(design)
+  const isBrand = isBrandCtaDesign(layout)
+  const arrangement = pickCtaArrangement(layout)
   const sectionLook = isBrand
     ? [looks.section, looks.brandSection]
     : looks.section
@@ -786,7 +786,7 @@ export function MarketingCtaSections({
   return (
     <Entrance preset={entrance} style={[sectionLook, style]}>
       <CtaHandlersContext.Provider value={handlers}>
-        {showStage({ arrangement, content, design, isBrand }, looks)}
+        {showStage({ arrangement, content, design: layout, isBrand }, looks)}
       </CtaHandlersContext.Provider>
     </Entrance>
   )
@@ -1620,22 +1620,22 @@ function describeLooks(theme: Theme) {
 
 type Looks = ReturnType<typeof describeLooks>
 
-export function isBrandCtaDesign(design: MarketingCtaDesign): boolean {
+export function isBrandCtaDesign(design: MarketingCtaLayout): boolean {
   return BRAND_DESIGNS.includes(design)
 }
 
-export function pickCtaArrangement(design: MarketingCtaDesign): CtaArrangement {
+export function pickCtaArrangement(design: MarketingCtaLayout): CtaArrangement {
   return ARRANGEMENT_BY_DESIGN[design]
 }
 
 export function pickCtaPanelVariant(
-  design: MarketingCtaDesign,
+  design: MarketingCtaLayout,
 ): CtaPanelVariant {
   return PANEL_BY_DESIGN[design]
 }
 
 export function pickCtaMockupVariant(
-  design: MarketingCtaDesign,
+  design: MarketingCtaLayout,
 ): CtaMockupVariant {
   return MOCKUP_BY_DESIGN[design]
 }
@@ -1716,7 +1716,7 @@ function pickScreenWindowLook(variant: CtaMockupVariant, looks: Looks) {
   }
 }
 
-const BRAND_DESIGNS: readonly MarketingCtaDesign[] = [
+const BRAND_DESIGNS: readonly MarketingCtaLayout[] = [
   'centeredBrand',
   'leftBrand',
   'logosBrand01',
@@ -1727,7 +1727,7 @@ const BRAND_DESIGNS: readonly MarketingCtaDesign[] = [
 ]
 
 const ARRANGEMENT_BY_DESIGN: Readonly<
-  Record<MarketingCtaDesign, CtaArrangement>
+  Record<MarketingCtaLayout, CtaArrangement>
 > = {
   simpleCentered: 'simple',
   simpleLeft: 'simple',
@@ -1761,7 +1761,7 @@ const ARRANGEMENT_BY_DESIGN: Readonly<
   verticalCardBrand: 'card',
 }
 
-const PANEL_BY_DESIGN: Readonly<Record<MarketingCtaDesign, CtaPanelVariant>> = {
+const PANEL_BY_DESIGN: Readonly<Record<MarketingCtaLayout, CtaPanelVariant>> = {
   simpleCentered: 'frame',
   simpleLeft: 'frame',
   simpleLogos01: 'frame',
@@ -1794,7 +1794,7 @@ const PANEL_BY_DESIGN: Readonly<Record<MarketingCtaDesign, CtaPanelVariant>> = {
   verticalCardBrand: 'frame',
 }
 
-const MOCKUP_BY_DESIGN: Readonly<Record<MarketingCtaDesign, CtaMockupVariant>> =
+const MOCKUP_BY_DESIGN: Readonly<Record<MarketingCtaLayout, CtaMockupVariant>> =
   {
     simpleCentered: 'dashboard',
     simpleLeft: 'dashboard',

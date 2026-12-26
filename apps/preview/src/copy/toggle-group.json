@@ -5,13 +5,34 @@
   "showcaseOnce": "Once a week.",
   "showcaseTimes": "times a week.",
   "showcaseDays": [
-    { "id": "Mon", "short": "Mo" },
-    { "id": "Tue", "short": "Tu" },
-    { "id": "Wed", "short": "We" },
-    { "id": "Thu", "short": "Th" },
-    { "id": "Fri", "short": "Fr" },
-    { "id": "Sat", "short": "Sa" },
-    { "id": "Sun", "short": "Su" }
+    {
+      "id": "Mon",
+      "short": "Mo"
+    },
+    {
+      "id": "Tue",
+      "short": "Tu"
+    },
+    {
+      "id": "Wed",
+      "short": "We"
+    },
+    {
+      "id": "Thu",
+      "short": "Th"
+    },
+    {
+      "id": "Fri",
+      "short": "Fr"
+    },
+    {
+      "id": "Sat",
+      "short": "Sa"
+    },
+    {
+      "id": "Sun",
+      "short": "Su"
+    }
   ],
   "description": "A row of choices that stay pressed. Use it to pick one option, or several, like days of the week.",
   "left": "Left",
@@ -42,8 +63,8 @@
     },
     {
       "name": "ToggleGroup size",
-      "kind": "default | sm | lg",
-      "notes": "Uses the size or look named default when left out."
+      "kind": "sm | md | lg",
+      "notes": "Default md."
     },
     {
       "name": "ToggleGroup spacing",
@@ -58,7 +79,7 @@
     {
       "name": "ToggleGroup variant",
       "kind": "default | outline",
-      "notes": "Uses the size or look named default when left out."
+      "notes": "Default default."
     },
     {
       "name": "ToggleGroup entrance",
@@ -97,7 +118,7 @@
     },
     {
       "name": "ToggleGroupItem size",
-      "kind": "default | sm | lg",
+      "kind": "sm | md | lg",
       "notes": "Button size. Uses the group's size by default."
     },
     {

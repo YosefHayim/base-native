@@ -19,7 +19,7 @@ import {
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
-export type MobileAppStoreVariant = 'filled' | 'outlined'
+export type MobileAppStoreVariant = 'default' | 'outline'
 
 export {
   type MobileAppStore,
@@ -64,11 +64,11 @@ function StoreGlyph({ color, side, store }: StoreGlyphProps): ReactNode {
 export function MobileAppStoreButton({
   entrance = 'rise',
   eyebrow,
-  size = 'm',
+  size = 'md',
   store,
   storeName,
   style,
-  variant = 'filled',
+  variant = 'default',
 }: MobileAppStoreButtonProps) {
   const looks = useLooks(describeLooks)
   const theme = useTheme()
@@ -202,14 +202,14 @@ export function readStoreButtonPalette(
   theme: Theme,
 ): StorePalette {
   switch (variant) {
-    case 'filled':
+    case 'default':
       return {
         border: theme.foreground,
         ink: theme.background,
         plate: theme.foreground,
       }
 
-    case 'outlined':
+    case 'outline':
       return {
         border: theme.foreground,
         ink: theme.foreground,

@@ -34,14 +34,14 @@ export function WheelPickerShowcase() {
 
       <Button
         entrance="none"
-        isDisabled={isOpen}
+        disabled={isOpen}
         label={copy.showcaseChange}
         variant="outline"
         onPress={handleChangePress}
       />
 
       <WheelPicker
-        chosenIds={brewTime}
+        value={brewTime}
         columns={TIMER_COLUMNS}
         entrance="fade"
         labels={{

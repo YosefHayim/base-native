@@ -11,14 +11,14 @@
   "sizesTitle": "Sizes",
   "sizesNote": "size is s, m, l, or xl.",
   "tonesTitle": "Tones",
-  "tonesNote": "tone is light, dark, or outline.",
-  "smallApi": "size=\"s\"",
-  "mediumApi": "size=\"m\"",
-  "largeApi": "size=\"l\"",
+  "tonesNote": "variant is light, dark, or outline.",
+  "smallApi": "size=\"sm\"",
+  "mediumApi": "size=\"md\"",
+  "largeApi": "size=\"lg\"",
   "extraLargeApi": "size=\"xl\"",
-  "lightApi": "tone=\"light\"",
-  "darkApi": "tone=\"dark\"",
-  "outlineApi": "tone=\"outline\"",
+  "lightApi": "variant=\"light\"",
+  "darkApi": "variant=\"dark\"",
+  "outlineApi": "variant=\"outline\"",
   "installCommand": "npx base-native add featured-icon",
   "manualImport": "import { FeaturedIcon } from 'base-native/featured-icon'",
   "codeSample": "import { FeaturedIcon } from 'base-native/featured-icon'\nimport { Icon } from 'base-native/icon'\n\nexport function FeaturedIconSample() {\n  return (\n    <FeaturedIcon>\n      <Icon name=\"check\" />\n    </FeaturedIcon>\n  )\n}",
@@ -30,11 +30,11 @@
     },
     {
       "name": "size",
-      "kind": "s | m | l | xl",
-      "notes": "Default m."
+      "kind": "sm | md | lg | xl",
+      "notes": "Default md."
     },
     {
-      "name": "tone",
+      "name": "variant",
       "kind": "light | dark | outline",
       "notes": "Default light."
     },

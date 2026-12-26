@@ -48,14 +48,14 @@ export function ProgressStepsShowcase() {
         currentLead={copy.showcaseLead}
         entrance="none"
         layout="vertical"
-        startingId={currentStage.id}
+        defaultValue={currentStage.id}
         steps={copy.showcaseSteps}
       />
 
       <Button
         entrance="none"
         label={readButtonLabel()}
-        size="large"
+        size="lg"
         onPress={moveStage}
       />
     </ShowcaseSheet>

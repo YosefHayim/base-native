@@ -26,7 +26,7 @@ export function MarketingContentRichTextSectionsShowcase() {
         entrance="none"
         onPrimaryPress={handlePrimaryPress}
         style={flushSectionLook}
-        variant="simple05"
+        layout="simple05"
       />
     </MarketingSheet>
   )

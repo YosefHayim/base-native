@@ -43,8 +43,8 @@ export function DeliveryForm() {
         entrance="none"
         label={copy.driverLabel}
         placeholder={copy.driverHint}
-        typedText={driver}
-        onType={setDriver}
+        value={driver}
+        onChangeText={setDriver}
       />
 
       <View style={looks.choice}>
@@ -64,8 +64,8 @@ export function DeliveryForm() {
         <Text style={looks.words}>{copy.doorLabel}</Text>
         <Switch
           entrance="none"
-          isOn={isLeftAtDoor}
-          onToggle={setIsLeftAtDoor}
+          checked={isLeftAtDoor}
+          onCheckedChange={setIsLeftAtDoor}
         />
       </View>
 
@@ -92,8 +92,8 @@ export function DeliveryForm() {
 
       <Dialog
         closeLabel={copy.dialogClose}
-        isOpen={isAskingToDelete}
-        message={copy.dialogMessage}
+        open={isAskingToDelete}
+        description={copy.dialogMessage}
         title={copy.dialogTitle}
         onOpenChange={setIsAskingToDelete}
       >

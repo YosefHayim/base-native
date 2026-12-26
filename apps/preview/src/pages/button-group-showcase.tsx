@@ -51,7 +51,7 @@ export function ButtonGroupShowcase() {
         <ButtonGroup entrance="none">
           <Button
             entrance="none"
-            isDisabled={zoom == SMALLEST_ZOOM}
+            disabled={zoom == SMALLEST_ZOOM}
             label={copy.showcaseZoomOut}
             variant="outline"
             onPress={handleZoomOut}
@@ -61,7 +61,7 @@ export function ButtonGroupShowcase() {
           <ButtonGroupSeparator />
           <Button
             entrance="none"
-            isDisabled={zoom == LARGEST_ZOOM}
+            disabled={zoom == LARGEST_ZOOM}
             label={copy.showcaseZoomIn}
             variant="outline"
             onPress={handleZoomIn}

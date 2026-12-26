@@ -1,6 +1,6 @@
 import {
-  type MarketingFaqDesign,
   type MarketingFaqItem,
+  type MarketingFaqLayout,
   MarketingFaqSection,
 } from 'base-native/marketing-faq-sections'
 import copy from '@/copy/marketing-faq-sections.json'
@@ -9,7 +9,7 @@ import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 interface FaqSample {
   actionLabel: string
   api: string
-  design: MarketingFaqDesign
+  design: MarketingFaqLayout
   eyebrow: string
   heading: string
   items: readonly MarketingFaqItem[]
@@ -228,11 +228,11 @@ function showFaqSample(sample: FaqSample) {
     >
       <MarketingFaqSection
         actionLabel={sample.actionLabel}
-        design={sample.design}
+        layout={sample.design}
         entrance="none"
         eyebrow={sample.eyebrow}
         items={sample.items}
-        supporting={sample.supporting}
+        description={sample.supporting}
         title={sample.heading}
       />
     </SampleCase>

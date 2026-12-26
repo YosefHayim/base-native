@@ -11,20 +11,20 @@
   "outlinedNote": "A clear plate keeps the same words inside a border.",
   "googlePlayEyebrow": "GET IT ON",
   "googlePlayName": "Google Play",
-  "googlePlayFilledApi": "store=\"google-play\"\nvariant=\"filled\"\nsize=\"m\" | \"l\"",
-  "googlePlayOutlinedApi": "store=\"google-play\"\nvariant=\"outlined\"\nsize=\"m\" | \"l\"",
+  "googlePlayFilledApi": "store=\"google-play\"\nvariant=\"default\"\nsize=\"md\" | \"l\"",
+  "googlePlayOutlinedApi": "store=\"google-play\"\nvariant=\"outline\"\nsize=\"md\" | \"l\"",
   "appleStoreEyebrow": "Download on the",
   "appleStoreName": "App Store",
-  "appleStoreFilledApi": "store=\"apple-app-store\"\nvariant=\"filled\"\nsize=\"m\" | \"l\"",
-  "appleStoreOutlinedApi": "store=\"apple-app-store\"\nvariant=\"outlined\"\nsize=\"m\" | \"l\"",
+  "appleStoreFilledApi": "store=\"apple-app-store\"\nvariant=\"default\"\nsize=\"md\" | \"l\"",
+  "appleStoreOutlinedApi": "store=\"apple-app-store\"\nvariant=\"outline\"\nsize=\"md\" | \"l\"",
   "galaxyStoreEyebrow": "Available on",
   "galaxyStoreName": "Galaxy Store",
-  "galaxyStoreFilledApi": "store=\"samsung-galaxy-store\"\nvariant=\"filled\"\nsize=\"m\" | \"l\"",
-  "galaxyStoreOutlinedApi": "store=\"samsung-galaxy-store\"\nvariant=\"outlined\"\nsize=\"m\" | \"l\"",
+  "galaxyStoreFilledApi": "store=\"samsung-galaxy-store\"\nvariant=\"default\"\nsize=\"md\" | \"l\"",
+  "galaxyStoreOutlinedApi": "store=\"samsung-galaxy-store\"\nvariant=\"outline\"\nsize=\"md\" | \"l\"",
   "appGalleryEyebrow": "Explore it on",
   "appGalleryName": "AppGallery",
-  "appGalleryFilledApi": "store=\"huawei-appgallery\"\nvariant=\"filled\"\nsize=\"m\" | \"l\"",
-  "appGalleryOutlinedApi": "store=\"huawei-appgallery\"\nvariant=\"outlined\"\nsize=\"m\" | \"l\"",
+  "appGalleryFilledApi": "store=\"huawei-appgallery\"\nvariant=\"default\"\nsize=\"md\" | \"l\"",
+  "appGalleryOutlinedApi": "store=\"huawei-appgallery\"\nvariant=\"outline\"\nsize=\"md\" | \"l\"",
   "installCommand": "npx base-native add mobile-app-store-buttons",
   "manualImport": "import { MobileAppStoreButton } from 'base-native/mobile-app-store-buttons'",
   "codeSample": "import { MobileAppStoreButton } from 'base-native/mobile-app-store-buttons'\n\nexport function StoreButtonSample() {\n  return (\n    <MobileAppStoreButton\n      store=\"apple-app-store\"\n      eyebrow=\"Download on the\"\n      storeName=\"App Store\"\n    />\n  )\n}",
@@ -46,13 +46,13 @@
     },
     {
       "name": "variant",
-      "kind": "filled | outlined",
-      "notes": "Default filled."
+      "kind": "default | outline",
+      "notes": "Default default."
     },
     {
       "name": "size",
-      "kind": "m | l",
-      "notes": "Default m."
+      "kind": "md | lg",
+      "notes": "Default md."
     },
     {
       "name": "style",

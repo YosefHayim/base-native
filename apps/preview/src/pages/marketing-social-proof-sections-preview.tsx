@@ -1,6 +1,6 @@
 import {
   MarketingSocialProofSections,
-  type SocialProofAppearance,
+  type SocialProofLayout,
   type SocialProofVariant,
 } from 'base-native/marketing-social-proof-sections'
 import copy from '@/copy/marketing-social-proof-sections.json'
@@ -15,27 +15,27 @@ interface ProofContent {
 interface ProofCase {
   api: string
   name: string
-  variant: SocialProofVariant
+  variant: SocialProofLayout
 }
 
 function showProofCases(
   cases: readonly ProofCase[],
   content: ProofContent,
-  appearance: SocialProofAppearance,
+  appearance: SocialProofVariant,
 ) {
   return cases.map(function showProofCase(item) {
     return (
       <SampleCase api={item.api} key={item.name} name={item.name} span="full">
         <MarketingSocialProofSections
-          appearance={appearance}
+          variant={appearance}
           eyebrow={content.eyebrow}
           logos={copy.logos}
           mentions={copy.mentions}
           quote={copy.featuredQuote}
           quotes={copy.quotes}
-          supporting={content.supporting}
+          description={content.supporting}
           title={content.title}
-          variant={item.variant}
+          layout={item.variant}
         />
       </SampleCase>
     )

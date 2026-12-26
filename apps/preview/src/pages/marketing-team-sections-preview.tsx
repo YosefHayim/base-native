@@ -1,6 +1,6 @@
 import {
+  type MarketingTeamLayout,
   MarketingTeamSections,
-  type MarketingTeamVariant,
 } from 'base-native/marketing-team-sections'
 import { StyleSheet, View } from 'react-native'
 import copy from '@/copy/marketing-team-sections.json'
@@ -9,7 +9,7 @@ import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 interface TeamSample {
   api: string
   name: string
-  variant: MarketingTeamVariant
+  variant: MarketingTeamLayout
 }
 
 const SIMPLE_SAMPLES: readonly TeamSample[] = [
@@ -77,7 +77,7 @@ function showTeamSample(sample: TeamSample) {
         <MarketingTeamSections
           copy={TEAM_COPY}
           entrance="none"
-          variant={sample.variant}
+          layout={sample.variant}
         />
       </View>
     </SampleCase>

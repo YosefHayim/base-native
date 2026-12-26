@@ -22,15 +22,15 @@ export function ColorPickerShowcase() {
     <View style={looks.stage}>
       <ColorPicker
         entrance="none"
-        startingName={copy.showcaseStartingName}
+        defaultValue={copy.showcaseStartingName}
         swatches={copy.showcaseSwatches}
       >
         <Text style={looks.title}>{copy.showcaseTitle}</Text>
         <ColorPickerField />
         <ColorPickerSwatches
           caption={copy.showcaseCaption}
-          flow="strip"
-          size="medium"
+          layout="strip"
+          size="md"
         />
         <ColorPickerHueSlider label={copy.hueLabel} />
         <ColorPickerFormats labels={formatLabels} />

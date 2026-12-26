@@ -19,7 +19,7 @@ interface FloatingButtonProps {
   onPress?: () => void
   secondaryLabel?: string
   onSecondaryPress?: () => void
-  isDisabled?: boolean
+  disabled?: boolean
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
@@ -182,7 +182,7 @@ export function FloatingButton({
   onPress,
   secondaryLabel,
   onSecondaryPress,
-  isDisabled = false,
+  disabled: isDisabled = false,
   style,
   entrance = 'rise',
 }: FloatingButtonProps) {

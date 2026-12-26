@@ -54,13 +54,13 @@ export function HomeScreen() {
               <Button
                 entrance="none"
                 label={copy.browse}
-                size="large"
+                size="lg"
                 onPress={handleBrowse}
               />
               <Button
                 entrance="none"
                 label={copy.start}
-                size="large"
+                size="lg"
                 variant="outline"
                 onPress={handleStart}
               />
@@ -78,7 +78,7 @@ export function HomeScreen() {
           <Button
             entrance="none"
             label={copy.allGroups}
-            size="large"
+            size="lg"
             variant="outline"
             onPress={handleBrowse}
           />

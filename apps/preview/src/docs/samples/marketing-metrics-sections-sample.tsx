@@ -13,7 +13,7 @@ export function MarketingMetricsSectionsSample() {
       <MarketingMetricsSection
         copy={copy}
         entrance="none"
-        variant="centeredText"
+        layout="centeredText"
       />
     </FittedSample>
   )

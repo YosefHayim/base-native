@@ -44,7 +44,7 @@ interface GradientPickerCopy {
 
 interface GradientPickerProps {
   copy: GradientPickerCopy
-  startingKind: GradientKind
+  defaultKind: GradientKind
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
@@ -164,7 +164,7 @@ function showStopLine(stop: PlacedStop) {
 
 export function GradientPicker({
   copy,
-  startingKind,
+  defaultKind,
   style,
   entrance = 'rise',
 }: GradientPickerProps) {
@@ -175,7 +175,7 @@ export function GradientPicker({
   }
 
   const [stops, setStops] = useState<readonly GradientStop[]>(createStops)
-  const [kind, setKind] = useState(startingKind)
+  const [kind, setKind] = useState(defaultKind)
 
   function addStop() {
     function appendStop(currentStops: readonly GradientStop[]) {
@@ -211,7 +211,7 @@ export function GradientPicker({
           <Button
             label={kindLabel}
             onPress={switchKind}
-            size="small"
+            size="sm"
             variant="outline"
           />
         </View>
@@ -229,14 +229,14 @@ export function GradientPicker({
           <Button
             label={copy.addStop}
             onPress={addStop}
-            size="small"
+            size="sm"
             variant="outline"
           />
 
           <Button
             label={copy.removeStop}
             onPress={removeStop}
-            size="small"
+            size="sm"
             variant="outline"
           />
         </View>

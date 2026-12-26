@@ -16,7 +16,7 @@ import { Entrance, type EntrancePreset } from './entrance'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 
-export type MarketingTeamVariant =
+export type MarketingTeamLayout =
   | 'simple01'
   | 'simple02'
   | 'simple03'
@@ -53,7 +53,7 @@ export interface TeamMember {
 export interface MarketingTeamCopy {
   eyebrow: string
   title: string
-  supporting: string
+  description: string
   primaryAction: string
   secondaryAction: string
   profileAction: string
@@ -65,7 +65,7 @@ export interface MarketingTeamCopy {
 
 interface MarketingTeamSectionsProps {
   copy: MarketingTeamCopy
-  variant: MarketingTeamVariant
+  layout: MarketingTeamLayout
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
   onPrimaryPress?: () => void
@@ -179,13 +179,13 @@ function TeamActions({ copy, tone }: TeamActionsProps) {
       <Button
         label={copy.primaryAction}
         onPress={handlePrimaryPress}
-        size="small"
+        size="sm"
         variant={primaryVariant}
       />
       <Button
         label={copy.secondaryAction}
         onPress={handleSecondaryPress}
-        size="small"
+        size="sm"
         variant="secondary"
       />
     </View>
@@ -209,7 +209,7 @@ function TeamHeading({ align, copy, showActions, tone }: TeamHeadingProps) {
       <Text accessibilityRole="header" style={[titleLook, textAlignLook]}>
         {copy.title}
       </Text>
-      <Text style={[supportingLook, textAlignLook]}>{copy.supporting}</Text>
+      <Text style={[supportingLook, textAlignLook]}>{copy.description}</Text>
       {showActions ? <TeamActions copy={copy} tone={tone} /> : null}
     </View>
   )
@@ -776,7 +776,7 @@ function showCollage02(copy: MarketingTeamCopy, tone: TeamTone, looks: Looks) {
 
 export function MarketingTeamSections({
   copy,
-  variant,
+  layout,
   style,
   entrance = 'rise',
   onPrimaryPress,
@@ -785,7 +785,7 @@ export function MarketingTeamSections({
   const looks = useLooks(describeLooks)
   const content: TeamContent = { ...copy, onPrimaryPress, onSecondaryPress }
 
-  const body = showTeamBody(variant, content, looks)
+  const body = showTeamBody(layout, content, looks)
 
   return (
     <Entrance preset={entrance} style={[looks.fill, style]}>
@@ -1214,7 +1214,7 @@ function describeLooks(theme: Theme) {
 
 type Looks = ReturnType<typeof describeLooks>
 
-export function readTeamLayout(variant: MarketingTeamVariant): TeamLayout {
+export function readTeamLayout(variant: MarketingTeamLayout): TeamLayout {
   switch (variant) {
     case 'simple01':
       return { family: 'simple', columns: 3 }
@@ -1292,7 +1292,7 @@ function pickPictureLooks(shape: TeamPictureShape, looks: Looks): PictureLooks {
 }
 
 function showTeamBody(
-  variant: MarketingTeamVariant,
+  variant: MarketingTeamLayout,
   copy: MarketingTeamCopy,
   looks: Looks,
 ): ReactElement {

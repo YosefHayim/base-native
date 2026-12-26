@@ -35,7 +35,7 @@ interface FileUploadProps {
   onPress: () => void
   onRemove: (fileId: string) => void
   onRetry: (fileId: string) => void
-  isDisabled?: boolean
+  disabled?: boolean
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
@@ -135,7 +135,7 @@ function FileUploadRow({
 
   return (
     <View style={looks.row}>
-      <FileIcon kind={file.kind} size="s" />
+      <FileIcon kind={file.kind} size="sm" />
 
       <View style={looks.details}>
         <Text numberOfLines={1} style={looks.name}>
@@ -198,7 +198,7 @@ export function FileUpload({
   onPress,
   onRemove,
   onRetry,
-  isDisabled = false,
+  disabled: isDisabled = false,
   style,
   entrance = 'rise',
 }: FileUploadProps) {

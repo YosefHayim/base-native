@@ -36,11 +36,11 @@ function leavesAGroupWithAnotherControlAlone() {
 }
 
 function givesTextTheHeightOfItsButtons() {
-  expect(readTextHeight('extraSmall')).toBe(22)
-  expect(readTextHeight('small')).toBe(30)
-  expect(readTextHeight('medium')).toBe(34)
-  expect(readTextHeight('large')).toBe(38)
-  expect(readTextHeight('iconSmall')).toBe(30)
+  expect(readTextHeight('xs')).toBe(22)
+  expect(readTextHeight('sm')).toBe(30)
+  expect(readTextHeight('md')).toBe(34)
+  expect(readTextHeight('lg')).toBe(38)
+  expect(readTextHeight('icon-sm')).toBe(30)
 }
 
 function describeButtonGroup() {

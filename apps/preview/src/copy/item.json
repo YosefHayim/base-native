@@ -36,12 +36,12 @@
     {
       "name": "Item variant",
       "kind": "default | outline | muted",
-      "notes": "Uses the size or look named default when left out."
+      "notes": "Default default."
     },
     {
       "name": "Item size",
-      "kind": "default | sm",
-      "notes": "Uses the size or look named default when left out."
+      "kind": "sm | md",
+      "notes": "Default md."
     },
     {
       "name": "Item style",
@@ -61,7 +61,7 @@
     {
       "name": "ItemMedia variant",
       "kind": "default | icon | image",
-      "notes": "Uses the size or look named default when left out."
+      "notes": "Default default."
     },
     {
       "name": "ItemMedia style",

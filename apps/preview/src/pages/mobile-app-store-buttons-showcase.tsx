@@ -50,7 +50,7 @@ export function MobileAppStoreButtonsShowcase() {
           <MobileAppStoreButton
             entrance="none"
             eyebrow={copy.appleStoreEyebrow}
-            size="l"
+            size="lg"
             store="apple-app-store"
             storeName={copy.appleStoreName}
           />
@@ -59,7 +59,7 @@ export function MobileAppStoreButtonsShowcase() {
           <MobileAppStoreButton
             entrance="none"
             eyebrow={copy.googlePlayEyebrow}
-            size="l"
+            size="lg"
             store="google-play"
             storeName={copy.googlePlayName}
           />

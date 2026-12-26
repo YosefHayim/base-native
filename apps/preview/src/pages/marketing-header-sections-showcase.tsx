@@ -9,13 +9,13 @@ export function MarketingHeaderSectionsShowcase() {
   return (
     <MarketingSheet isFlush>
       <MarketingHeaderSection
-        alignment="left"
+        align="start"
         content="email"
         email={copy.showcase.email}
         entrance="none"
         links={copy.showcase.links}
         style={sectionLooks.section}
-        tone="default"
+        variant="default"
         wordmark={copy.showcase.wordmark}
       />
     </MarketingSheet>

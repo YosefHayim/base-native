@@ -87,8 +87,8 @@
     },
     {
       "name": "AlertDialogContent size",
-      "kind": "default | sm",
-      "notes": "Uses the size or look named default when left out."
+      "kind": "sm | md",
+      "notes": "Default md."
     },
     {
       "name": "AlertDialogContent layout",
@@ -162,13 +162,13 @@
     },
     {
       "name": "AlertDialogAction variant",
-      "kind": "default | destructive | outline | secondary | ghost | link",
-      "notes": "Uses the size or look named default when left out."
+      "kind": "primary | destructive | outline | secondary | ghost | link",
+      "notes": "Default primary."
     },
     {
       "name": "AlertDialogAction size",
-      "kind": "default | sm | lg",
-      "notes": "Uses the size or look named default when left out."
+      "kind": "sm | md | lg",
+      "notes": "Default md."
     },
     {
       "name": "AlertDialogAction style",
@@ -187,13 +187,13 @@
     },
     {
       "name": "AlertDialogCancel variant",
-      "kind": "default | destructive | outline | secondary | ghost | link",
+      "kind": "primary | destructive | outline | secondary | ghost | link",
       "notes": "Default outline."
     },
     {
       "name": "AlertDialogCancel size",
-      "kind": "default | sm | lg",
-      "notes": "Uses the size or look named default when left out."
+      "kind": "sm | md | lg",
+      "notes": "Default md."
     },
     {
       "name": "AlertDialogCancel style",

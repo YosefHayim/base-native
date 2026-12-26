@@ -36,13 +36,13 @@ const MARK_SIZE = 20
 const MARK_LINE_HEIGHT = 22
 
 interface StepperProps {
-  amount?: number
-  defaultAmount?: number
-  leastAmount?: number
-  mostAmount?: number
-  amountStep?: number
-  isDisabled?: boolean
-  onChangeAmount?: (nextAmount: number) => void
+  value?: number
+  defaultValue?: number
+  min?: number
+  max?: number
+  step?: number
+  disabled?: boolean
+  onValueChange?: (nextAmount: number) => void
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
@@ -52,36 +52,26 @@ interface StepperFace {
 }
 
 export function Stepper({
-  amount,
-  defaultAmount,
-  leastAmount = LEAST_AMOUNT,
-  mostAmount = MOST_AMOUNT,
-  amountStep = AMOUNT_STEP,
-  isDisabled = false,
-  onChangeAmount,
+  value,
+  defaultValue,
+  min = LEAST_AMOUNT,
+  max = MOST_AMOUNT,
+  step = AMOUNT_STEP,
+  disabled: isDisabled = false,
+  onValueChange,
   style,
   entrance = 'rise',
 }: StepperProps) {
   const looks = useLooks(describeLooks)
 
   function createHeldAmount() {
-    const isDefaultMissing = defaultAmount == null
+    const isDefaultMissing = defaultValue == null
 
     if (isDefaultMissing) {
-      return clampStepperAmount(
-        DEFAULT_AMOUNT,
-        leastAmount,
-        mostAmount,
-        amountStep,
-      )
+      return clampStepperAmount(DEFAULT_AMOUNT, min, max, step)
     }
 
-    return clampStepperAmount(
-      defaultAmount,
-      leastAmount,
-      mostAmount,
-      amountStep,
-    )
+    return clampStepperAmount(defaultValue, min, max, step)
   }
 
   function createAmountOpacity() {
@@ -104,13 +94,13 @@ export function Stepper({
   }
 
   function readShownAmount(): number {
-    const isControlled = amount != null
+    const isControlled = value != null
 
     if (isControlled) {
-      return clampStepperAmount(amount, leastAmount, mostAmount, amountStep)
+      return clampStepperAmount(value, min, max, step)
     }
 
-    return clampStepperAmount(heldAmount, leastAmount, mostAmount, amountStep)
+    return clampStepperAmount(heldAmount, min, max, step)
   }
 
   const shownAmount = readShownAmount()
@@ -134,13 +124,13 @@ export function Stepper({
       return shownAmount
     }
 
-    return clampStepperAmount(draftAmount, leastAmount, mostAmount, amountStep)
+    return clampStepperAmount(draftAmount, min, max, step)
   }
 
   const boundAmount = readBoundAmount()
   const workingAmount = readWorkingAmount()
-  const isAtLeastAmount = boundAmount <= leastAmount
-  const isAtMostAmount = boundAmount >= mostAmount
+  const isAtLeastAmount = boundAmount <= min
+  const isAtMostAmount = boundAmount >= max
   const isMinusQuiet = isAtLeastAmount
   const isPlusQuiet = isAtMostAmount
   const isDecreaseBlocked = isDisabled || isMinusQuiet
@@ -154,27 +144,27 @@ export function Stepper({
       return
     }
 
-    const isControlled = amount != null
+    const isControlled = value != null
 
     if (isControlled == false) {
       setHeldAmount(nextAmount)
     }
 
-    const isMissingChange = onChangeAmount == null
+    const isMissingChange = onValueChange == null
 
     if (isMissingChange) {
       return
     }
 
-    onChangeAmount(nextAmount)
+    onValueChange(nextAmount)
   }
 
   function moveAmount(amountShift: number): boolean {
     const steppedAmount = clampStepperAmount(
       workingAmount + amountShift,
-      leastAmount,
-      mostAmount,
-      amountStep,
+      min,
+      max,
+      step,
     )
 
     setTypedAmount(null)
@@ -214,7 +204,7 @@ export function Stepper({
       return
     }
 
-    const hasDecreased = moveAmount(-amountStep)
+    const hasDecreased = moveAmount(-step)
 
     if (hasDecreased == false) {
       return
@@ -228,7 +218,7 @@ export function Stepper({
       return
     }
 
-    const hasIncreased = moveAmount(amountStep)
+    const hasIncreased = moveAmount(step)
 
     if (hasIncreased == false) {
       return
@@ -247,8 +237,8 @@ export function Stepper({
       return
     }
 
-    const isBelowLeast = draftAmount < leastAmount
-    const isAboveMost = draftAmount > mostAmount
+    const isBelowLeast = draftAmount < min
+    const isAboveMost = draftAmount > max
     const isOutside = isBelowLeast || isAboveMost
 
     if (isOutside == false) {
@@ -257,12 +247,7 @@ export function Stepper({
       return
     }
 
-    const nextAmount = clampStepperAmount(
-      draftAmount,
-      leastAmount,
-      mostAmount,
-      amountStep,
-    )
+    const nextAmount = clampStepperAmount(draftAmount, min, max, step)
 
     setTypedAmount(String(nextAmount))
     changeAmount(nextAmount)
@@ -285,12 +270,7 @@ export function Stepper({
       return
     }
 
-    const nextAmount = clampStepperAmount(
-      draftAmount,
-      leastAmount,
-      mostAmount,
-      amountStep,
-    )
+    const nextAmount = clampStepperAmount(draftAmount, min, max, step)
 
     changeAmount(nextAmount)
   }
@@ -388,7 +368,7 @@ export function Stepper({
   const plusMarkLook = pickPlusMark()
   const amountLabel = readAmountLabel()
   const amountFieldLook = readAmountFieldLook(amountLabel, looks)
-  const amountKeyboard = readAmountKeyboard(leastAmount, amountStep)
+  const amountKeyboard = readAmountKeyboard(min, step)
   const amountMotion = { opacity: amountOpacity }
 
   return (

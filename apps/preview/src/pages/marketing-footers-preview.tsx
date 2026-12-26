@@ -1,8 +1,8 @@
 import {
   MARKETING_FOOTER_VARIANTS,
   MarketingFooter,
+  type MarketingFooterLayout,
   type MarketingFooterSize,
-  type MarketingFooterTone,
   type MarketingFooterVariant,
   pickFooterDesign,
 } from 'base-native/marketing-footers'
@@ -14,33 +14,33 @@ interface FooterFamilyProps {
   names: readonly string[]
   note: string
   title: string
-  variants: readonly MarketingFooterVariant[]
+  variants: readonly MarketingFooterLayout[]
 }
 
 function belongsToFamily(
-  variant: MarketingFooterVariant,
+  variant: MarketingFooterLayout,
   size: MarketingFooterSize,
-  tone: MarketingFooterTone,
+  tone: MarketingFooterVariant,
 ): boolean {
   const design = pickFooterDesign(variant)
 
   return design.size == size && design.tone == tone
 }
 
-function isLargePlain(variant: MarketingFooterVariant): boolean {
-  return belongsToFamily(variant, 'large', 'plain')
+function isLargePlain(variant: MarketingFooterLayout): boolean {
+  return belongsToFamily(variant, 'large', 'default')
 }
 
-function isSmallPlain(variant: MarketingFooterVariant): boolean {
-  return belongsToFamily(variant, 'small', 'plain')
+function isSmallPlain(variant: MarketingFooterLayout): boolean {
+  return belongsToFamily(variant, 'small', 'default')
 }
 
-function isLargeBranded(variant: MarketingFooterVariant): boolean {
-  return belongsToFamily(variant, 'large', 'branded')
+function isLargeBranded(variant: MarketingFooterLayout): boolean {
+  return belongsToFamily(variant, 'large', 'brand')
 }
 
-function isSmallBranded(variant: MarketingFooterVariant): boolean {
-  return belongsToFamily(variant, 'small', 'branded')
+function isSmallBranded(variant: MarketingFooterLayout): boolean {
+  return belongsToFamily(variant, 'small', 'brand')
 }
 
 function FooterFamily({
@@ -50,7 +50,7 @@ function FooterFamily({
   title,
   variants,
 }: FooterFamilyProps) {
-  function showSample(sampleVariant: MarketingFooterVariant, index: number) {
+  function showSample(sampleVariant: MarketingFooterLayout, index: number) {
     const name = names[index]
 
     if (name == null) {
@@ -59,7 +59,7 @@ function FooterFamily({
 
     return (
       <SampleCase api={api} key={sampleVariant} name={name} span="full">
-        <MarketingFooter copy={copy} entrance="none" variant={sampleVariant} />
+        <MarketingFooter copy={copy} entrance="none" layout={sampleVariant} />
       </SampleCase>
     )
   }

@@ -22,8 +22,8 @@
   "api": [
     {
       "name": "size",
-      "kind": "sm | default | lg | xl",
-      "notes": "Uses the size or look named default when left out."
+      "kind": "sm | md | lg | xl",
+      "notes": "Default md."
     },
     {
       "name": "label",

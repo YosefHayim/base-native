@@ -16,9 +16,9 @@ import { prepareLooks, useLooks } from './theme-provider'
 
 export type PricingTermId = 'monthly' | 'yearly'
 
-export type PricingTone = 'default' | 'brand'
+export type PricingVariant = 'default' | 'brand'
 
-export type PricingVariant =
+export type PricingLayout =
   | 'simpleIcon'
   | 'callout'
   | 'offsetIcon'
@@ -88,18 +88,18 @@ interface OptionalButtonConfig {
 interface PricingFields {
   eyebrow?: string
   title: string
-  supporting: string
+  description: string
   secondaryLabel?: string
-  onSecondaryAction?: () => void
-  onPrimaryAction?: () => void
-  onSelectPlan?: (planId: string) => void
+  onSecondaryPress?: () => void
+  onPrimaryPress?: () => void
+  onPlanPress?: (planId: string) => void
   defaultTerm?: PricingTermId
-  tone?: PricingTone
+  variant?: PricingVariant
   style?: StyleProp<ViewStyle>
 }
 
 interface StatementSection extends PricingFields {
-  variant:
+  layout:
     | 'simpleIcon'
     | 'callout'
     | 'offsetIcon'
@@ -112,33 +112,33 @@ interface StatementSection extends PricingFields {
 }
 
 interface DualCheckSection extends PricingFields {
-  variant: 'dualCheck'
+  layout: 'dualCheck'
   checkGroups: readonly PricingCheckGroup[]
   actions: readonly PricingAction[]
 }
 
 interface DualActionsSection extends PricingFields {
-  variant: 'dualActions'
+  layout: 'dualActions'
   actions: readonly PricingAction[]
 }
 
 type DualSection = DualCheckSection | DualActionsSection
 
 interface BannerSection extends PricingFields {
-  variant: 'banner'
+  layout: 'banner'
   plans: readonly PricingPlan[]
   bannerLabel: string
 }
 
 interface BadgesSection extends PricingFields {
-  variant: 'badges'
+  layout: 'badges'
   plans: readonly PricingPlan[]
 }
 
 type BannerLikeSection = BannerSection | BadgesSection
 
 interface CardsSection extends PricingFields {
-  variant:
+  layout:
     | 'primaryCards01'
     | 'primaryCards02'
     | 'simpleCards01'
@@ -155,7 +155,7 @@ interface CardsSection extends PricingFields {
 }
 
 interface ComparisonSection extends PricingFields {
-  variant: 'comparison01' | 'comparison02'
+  layout: 'comparison01' | 'comparison02'
   plans: readonly PricingPlan[]
   rows: readonly PricingComparisonRow[]
   terms: readonly PricingTerm[] | null
@@ -258,14 +258,14 @@ function showIconPlate(iconLabel: string, looks: Looks) {
 
 function showStatement(
   section: StatementSection,
-  variant: StatementSection['variant'],
+  variant: StatementSection['layout'],
   looks: Looks,
 ) {
   const heading = showHeading(
     {
       eyebrow: section.eyebrow ?? null,
       isCentered: variant != 'callout' && variant != 'offsetIcon',
-      supporting: section.supporting,
+      supporting: section.description,
       title: section.title,
     },
     looks,
@@ -274,7 +274,7 @@ function showStatement(
   const price = <Text style={looks.statementPrice}>{section.priceLine}</Text>
   const action = showOptionalButton({
     label: section.actionLabel,
-    onPress: section.onPrimaryAction ?? null,
+    onPress: section.onPrimaryPress ?? null,
     variant: 'primary',
   })
 
@@ -353,7 +353,7 @@ function showOptionalButton(config: OptionalButtonConfig) {
   const buttonProps = {
     entrance: 'none' as const,
     label: config.label,
-    size: 'small' as const,
+    size: 'sm' as const,
     variant: config.variant,
   }
 
@@ -380,13 +380,13 @@ function showDual(section: DualSection, looks: Looks) {
     {
       eyebrow: section.eyebrow ?? null,
       isCentered: false,
-      supporting: section.supporting,
+      supporting: section.description,
       title: section.title,
     },
     looks,
   )
 
-  if (section.variant == 'dualActions') {
+  if (section.layout == 'dualActions') {
     return (
       <View style={looks.dualPlate}>
         {heading}
@@ -415,7 +415,7 @@ function showActionButton(action: PricingAction) {
   const buttonProps = {
     entrance: 'none' as const,
     label: action.label,
-    size: 'small' as const,
+    size: 'sm' as const,
     variant: action.variant,
   }
 
@@ -445,14 +445,14 @@ function showBanner(
   state: PricingState,
   looks: Looks,
 ) {
-  if (section.variant == 'badges') {
+  if (section.layout == 'badges') {
     return (
       <View>
         {showHeading(
           {
             eyebrow: section.eyebrow ?? null,
             isCentered: false,
-            supporting: section.supporting,
+            supporting: section.description,
             title: section.title,
           },
           looks,
@@ -489,7 +489,7 @@ function showBanner(
         <Text accessibilityRole="header" style={looks.bannerTitle}>
           {section.title}
         </Text>
-        <Text style={looks.bannerSupporting}>{section.supporting}</Text>
+        <Text style={looks.bannerSupporting}>{section.description}</Text>
       </View>
 
       <View style={looks.bannerAside}>
@@ -501,7 +501,7 @@ function showBanner(
           onPress={function chooseBannerPlan() {
             state.onSelectPlan(plan.id)
           }}
-          size="small"
+          size="sm"
         />
       </View>
     </View>
@@ -603,7 +603,7 @@ function showPlanCard(config: PlanCardConfig, looks: Looks) {
         onPress={function choosePlan() {
           config.onSelect(config.plan.id)
         }}
-        size="small"
+        size="sm"
         variant={pickPlanButtonVariant(config)}
       />
     </View>
@@ -615,7 +615,7 @@ function showCardSection(
   state: PricingState,
   looks: Looks,
 ) {
-  const arrangement = pickCardArrangement(section.variant)
+  const arrangement = pickCardArrangement(section.layout)
   const activeTerm =
     section.terms == null
       ? null
@@ -646,7 +646,7 @@ function showCardSection(
       ? null
       : showOptionalButton({
           label: secondaryLabel,
-          onPress: section.onSecondaryAction ?? null,
+          onPress: section.onSecondaryPress ?? null,
           variant: 'link',
         })
 
@@ -655,8 +655,8 @@ function showCardSection(
       {showHeading(
         {
           eyebrow: section.eyebrow ?? null,
-          isCentered: isPaywall || section.variant == 'featuredCards02',
-          supporting: section.supporting,
+          isCentered: isPaywall || section.layout == 'featuredCards02',
+          supporting: section.description,
           title: section.title,
         },
         looks,
@@ -723,7 +723,7 @@ function showComparison(
         onPress={function chooseComparisonPlan() {
           state.onSelectPlan(plan.id)
         }}
-        size="small"
+        size="sm"
         variant={state.selectedPlanId == plan.id ? 'secondary' : 'outline'}
       />
     )
@@ -735,7 +735,7 @@ function showComparison(
         {
           eyebrow: section.eyebrow ?? null,
           isCentered: false,
-          supporting: section.supporting,
+          supporting: section.description,
           title: section.title,
         },
         looks,
@@ -765,7 +765,7 @@ export function MarketingPricingSections(
   function handleSelectPlan(planId: string) {
     setSelectedPlanId(planId)
 
-    const callback = section.onSelectPlan
+    const callback = section.onPlanPress
 
     if (callback != null) {
       callback(planId)
@@ -778,7 +778,7 @@ export function MarketingPricingSections(
     selectedPlanId,
     term,
   }
-  const toneLook = pickToneLook(section.tone, looks)
+  const toneLook = pickToneLook(section.variant, looks)
 
   return (
     <View style={[looks.section, toneLook, section.style]}>
@@ -1194,7 +1194,7 @@ export function pickPlanPrice(plan: PricingPlan, term: PricingTermId): string {
 }
 
 function pickToneLook(
-  tone: PricingTone | undefined,
+  tone: PricingVariant | undefined,
   looks: Looks,
 ): StyleProp<ViewStyle> {
   const isBrand = tone == 'brand'
@@ -1228,9 +1228,7 @@ function pickCardPlate(
   }
 }
 
-function pickCardArrangement(
-  variant: CardsSection['variant'],
-): CardArrangement {
+function pickCardArrangement(variant: CardsSection['layout']): CardArrangement {
   switch (variant) {
     case 'primaryCards01':
       return 'bordered'
@@ -1272,13 +1270,13 @@ function showSection(
   state: PricingState,
   looks: Looks,
 ) {
-  switch (section.variant) {
+  switch (section.layout) {
     case 'simpleIcon':
     case 'callout':
     case 'offsetIcon':
     case 'abstractAngles':
     case 'accentLine':
-      return showStatement(section, section.variant, looks)
+      return showStatement(section, section.layout, looks)
 
     case 'dualCheck':
     case 'dualActions':

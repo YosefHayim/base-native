@@ -52,7 +52,7 @@ export function CreditCardShowcase() {
         onPress={function chooseCard() {
           setChosenCompany(card.company)
         }}
-        size="small"
+        size="sm"
         variant={pickChoiceVariant(card.company == chosenCompany)}
       />
     )
@@ -87,7 +87,11 @@ export function CreditCardShowcase() {
           <Text style={looks.label}>{copy.showcaseFreeze}</Text>
           <Text style={looks.line}>{pickStatusLine(isFrozen)}</Text>
         </View>
-        <Switch entrance="none" isOn={isFrozen} onToggle={toggleFreeze} />
+        <Switch
+          entrance="none"
+          checked={isFrozen}
+          onCheckedChange={toggleFreeze}
+        />
       </View>
     </ShowcaseSheet>
   )

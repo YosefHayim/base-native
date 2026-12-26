@@ -98,7 +98,7 @@
   "usersStackedApi": "CommandItem",
   "actionsApi": "CommandShortcut",
   "actionsStackedApi": "CommandItem\nCommandShortcut",
-  "emptyApi": "startingQuery",
+  "emptyApi": "defaultQuery",
   "usersMenuApi": "CommandGroup",
   "usersMenuStackedApi": "CommandItem",
   "integrationsApi": "CommandItem",
@@ -115,7 +115,7 @@
       "notes": "What the control draws."
     },
     {
-      "name": "Command startingQuery",
+      "name": "Command defaultQuery",
       "kind": "string",
       "notes": "Default empty."
     },
@@ -215,7 +215,7 @@
       "notes": "Default empty. Shown until something is typed."
     },
     {
-      "name": "CommandItem chosen",
+      "name": "CommandItem selected",
       "kind": "boolean",
       "notes": "Default false. Highlights this row instead of the first one."
     },
@@ -225,7 +225,7 @@
       "notes": "Default false."
     },
     {
-      "name": "CommandItem onSelect",
+      "name": "CommandItem onPress",
       "kind": "() => void",
       "notes": "Runs when someone picks this row."
     },

@@ -13,7 +13,7 @@ export function MarketingFootersSample() {
       sampleHeight={footerSampleHeight}
       sampleWidth={footerSampleWidth}
     >
-      <MarketingFooter copy={shortCopy} entrance="none" variant="large-01" />
+      <MarketingFooter copy={shortCopy} entrance="none" layout="large-01" />
     </FittedSample>
   )
 }

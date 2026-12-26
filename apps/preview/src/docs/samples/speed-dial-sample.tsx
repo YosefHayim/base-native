@@ -15,7 +15,7 @@ export function SpeedDialSample() {
           entrance="none"
           open
           openLabel={copy.openLabel}
-          shutLabel={copy.shutLabel}
+          closeLabel={copy.shutLabel}
         />
       </View>
     </FittedSample>

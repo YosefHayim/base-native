@@ -89,7 +89,7 @@
     {
       "name": "ContextMenuItem variant",
       "kind": "default | destructive",
-      "notes": "Uses the size or look named default when left out."
+      "notes": "Default default."
     },
     {
       "name": "ContextMenuItem disabled",
@@ -97,7 +97,7 @@
       "notes": "Default false."
     },
     {
-      "name": "ContextMenuItem onSelect",
+      "name": "ContextMenuItem onPress",
       "kind": "() => void",
       "notes": "Runs when someone picks this row."
     },

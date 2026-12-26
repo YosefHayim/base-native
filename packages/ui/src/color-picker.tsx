@@ -19,9 +19,9 @@ export interface ColorSwatch extends ColorChannels {
   hex: string
 }
 
-type SwatchFlow = 'grid' | 'strip'
+type SwatchLayout = 'grid' | 'strip'
 
-type SwatchSize = 'small' | 'medium'
+type SwatchSize = 'sm' | 'md'
 
 interface ColorPickerShare {
   swatches: readonly ColorSwatch[]
@@ -36,7 +36,7 @@ interface ColorPickerShare {
 
 interface ColorPickerProps {
   children: ReactNode
-  startingName: string
+  defaultValue: string
   swatches: readonly ColorSwatch[]
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
@@ -92,14 +92,14 @@ interface SwatchCaptionProps {
 
 interface ColorPickerSwatchesProps {
   caption: string | null
-  flow: SwatchFlow
+  layout: SwatchLayout
   size: SwatchSize
   style?: StyleProp<ViewStyle>
 }
 
 export function ColorPicker({
   children,
-  startingName,
+  defaultValue,
   swatches,
   style,
   entrance = 'rise',
@@ -107,14 +107,14 @@ export function ColorPicker({
   const looks = useLooks(describeLooks)
 
   function createStartingChannels(): ColorChannels {
-    const starting = readStartingSwatch(swatches, startingName)
+    const starting = readStartingSwatch(swatches, defaultValue)
 
     return readChannelsFromSwatch(starting)
   }
 
   const [channels, setChannels] = useState(createStartingChannels)
   const [colorFormat, setColorFormat] = useState<ColorFormat>('hex')
-  const [chosenName, setChosenName] = useState<string | null>(startingName)
+  const [chosenName, setChosenName] = useState<string | null>(defaultValue)
 
   function chooseSwatch(swatch: ColorSwatch) {
     setChosenName(swatch.name)
@@ -361,7 +361,7 @@ function SwatchCaption({ caption }: SwatchCaptionProps) {
 
 export function ColorPickerSwatches({
   caption,
-  flow,
+  layout,
   size,
   style,
 }: ColorPickerSwatchesProps) {
@@ -369,7 +369,7 @@ export function ColorPickerSwatches({
   const theme = useTheme()
   const share = useColorPicker()
   const side = readSwatchSide(size, theme)
-  const flowLook = pickSwatchFlow(flow, looks)
+  const flowLook = pickSwatchFlow(layout, looks)
 
   function showSwatch(swatch: ColorSwatch) {
     return <ColorSwatchButton key={swatch.name} side={side} swatch={swatch} />
@@ -527,15 +527,18 @@ function readFieldColor(channels: ColorChannels): string {
 
 function readSwatchSide(size: SwatchSize, theme: Theme): number {
   switch (size) {
-    case 'small':
+    case 'sm':
       return theme.controlHeightExtraSmall
 
-    case 'medium':
+    case 'md':
       return theme.controlHeight
   }
 }
 
-function pickSwatchFlow(flow: SwatchFlow, looks: Looks): StyleProp<ViewStyle> {
+function pickSwatchFlow(
+  flow: SwatchLayout,
+  looks: Looks,
+): StyleProp<ViewStyle> {
   switch (flow) {
     case 'grid':
       return looks.grid

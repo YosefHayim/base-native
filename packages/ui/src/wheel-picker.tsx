@@ -52,8 +52,8 @@ export interface WheelPickerLabels {
 interface WheelPickerProps {
   columns: readonly WheelColumn[]
   labels: WheelPickerLabels
-  chosenIds?: readonly string[]
-  defaultChosenIds?: readonly string[]
+  value?: readonly string[]
+  defaultValue?: readonly string[]
   open?: boolean
   defaultOpen?: boolean
   onConfirm?: (chosenIds: readonly string[]) => void
@@ -90,8 +90,8 @@ interface WheelColumnLaneProps {
 export function WheelPicker({
   columns,
   labels,
-  chosenIds,
-  defaultChosenIds,
+  value,
+  defaultValue,
   open,
   defaultOpen = false,
   onConfirm,
@@ -101,8 +101,8 @@ export function WheelPicker({
   style,
 }: WheelPickerProps) {
   const looks = useLooks(describeLooks)
-  const passedChosen = chosenIds ?? null
-  const passedDefaultChosen = defaultChosenIds ?? null
+  const passedChosen = value ?? null
+  const passedDefaultChosen = defaultValue ?? null
   const passedOpen = open ?? null
   const confirmPick = onConfirm ?? null
   const cancelPick = onCancel ?? null
@@ -198,7 +198,7 @@ export function WheelPicker({
             entrance="none"
             label={labels.cancel}
             onPress={handleCancelPress}
-            size="small"
+            size="sm"
             variant="outline"
           />
         </View>
@@ -210,7 +210,7 @@ export function WheelPicker({
             entrance="none"
             label={labels.confirm}
             onPress={handleConfirmPress}
-            size="small"
+            size="sm"
             variant="primary"
           />
         </View>

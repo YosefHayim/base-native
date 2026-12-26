@@ -122,7 +122,7 @@ interface MenubarItemProps {
   children: ReactNode
   inset?: boolean
   variant?: MenuVariant
-  onSelect?: () => void
+  onPress?: () => void
   style?: StyleProp<ViewStyle>
 }
 
@@ -384,7 +384,7 @@ export function MenubarItem({
   children,
   inset = false,
   variant = 'default',
-  onSelect,
+  onPress,
   style,
 }: MenubarItemProps) {
   const looks = useLooks(describeLooks)
@@ -392,13 +392,13 @@ export function MenubarItem({
   const wordsLook = pickWordsLook(variant, looks)
 
   function publishSelect() {
-    const isMissingSelect = onSelect == null
+    const isMissingSelect = onPress == null
 
     if (isMissingSelect) {
       return
     }
 
-    onSelect()
+    onPress()
   }
 
   function handleRowPress() {

@@ -82,7 +82,7 @@ function showHeader(fields: HeaderStoryFields) {
       layout={fields.layout}
       requiredMark={fields.requiredMark}
       search={fields.search}
-      supporting={fields.supporting}
+      description={fields.supporting}
       tabs={fields.tabs}
       title={fields.title}
     />

@@ -45,7 +45,7 @@
   "boardTitle": "Pictures",
   "boardNote": "Press a picture to open it. Below, the viewer is open on the second picture. Close returns to the page.",
   "boardName": "Second picture",
-  "boardApi": "stage=\"frame\"\nplace={1}",
+  "boardApi": "stage=\"frame\"\nindex={1}",
   "installCommand": "npx base-native add image-viewer",
   "manualImport": "import { ImageViewer } from 'base-native/image-viewer'",
   "codeSample": "import { ImageViewer } from 'base-native/image-viewer'\n\nexport function ImageViewerSample() {\n  return (\n    <ImageViewer\n      defaultOpen\n      labels={{\n        close: 'Close',\n        earlier: 'Previous',\n        later: 'Next',\n        zoomIn: 'Zoom in',\n        zoomOut: 'Zoom out',\n        joinWord: 'of',\n        zoomMark: '×'\n      }}\n      pictures={[\n        { address: 'https://example.com/shore.jpg', label: 'Shore' },\n        { address: 'https://example.com/meadow.jpg', label: 'Meadow' }\n      ]}\n    />\n  )\n}",
@@ -61,7 +61,7 @@
       "notes": "Required. Words for close, previous, next, and zoom."
     },
     {
-      "name": "isOpen",
+      "name": "open",
       "kind": "boolean",
       "notes": "Optional. When set, the parent owns whether it is open."
     },
@@ -76,17 +76,17 @@
       "notes": "Called when it opens or closes."
     },
     {
-      "name": "place",
+      "name": "index",
       "kind": "number",
       "notes": "Optional. The picture that is showing, starting at 0."
     },
     {
-      "name": "defaultPlace",
+      "name": "defaultIndex",
       "kind": "number",
       "notes": "Default 0."
     },
     {
-      "name": "onPlaceChange",
+      "name": "onIndexChange",
       "kind": "(place: number) => void",
       "notes": "Called when the picture changes."
     },

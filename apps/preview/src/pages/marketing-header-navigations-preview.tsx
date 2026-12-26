@@ -143,7 +143,7 @@ const HEADER_SAMPLES: readonly HeaderSample[] = [
     name: copy.dropdownFooterCase,
     props: {
       ...BAR,
-      design: 'dropdownFooter',
+      layout: 'dropdownFooter',
       footer: MENU_FOOTER,
       groups: ALL_GROUPS,
     },
@@ -153,7 +153,7 @@ const HEADER_SAMPLES: readonly HeaderSample[] = [
     name: copy.dropdownFeatureCase,
     props: {
       ...BAR,
-      design: 'dropdownFeature',
+      layout: 'dropdownFeature',
       feature: SPOTLIGHT,
       groups: SHORT_GROUPS,
     },
@@ -161,19 +161,19 @@ const HEADER_SAMPLES: readonly HeaderSample[] = [
   {
     api: copy.dropdownWideApi,
     name: copy.dropdownWideCase,
-    props: { ...BAR, design: 'dropdownWide', groups: ALL_GROUPS },
+    props: { ...BAR, layout: 'dropdownWide', groups: ALL_GROUPS },
   },
   {
     api: copy.twoColumnApi,
     name: copy.twoColumnCase,
-    props: { ...BAR, design: 'twoColumn', groups: ALL_GROUPS },
+    props: { ...BAR, layout: 'twoColumn', groups: ALL_GROUPS },
   },
   {
     api: copy.twoColumnFooterApi,
     name: copy.twoColumnFooterCase,
     props: {
       ...BAR,
-      design: 'twoColumnFooter',
+      layout: 'twoColumnFooter',
       footer: MENU_FOOTER,
       groups: ALL_GROUPS,
     },
@@ -183,7 +183,7 @@ const HEADER_SAMPLES: readonly HeaderSample[] = [
     name: copy.twoColumnSidebarCase,
     props: {
       ...BAR,
-      design: 'twoColumnSidebar',
+      layout: 'twoColumnSidebar',
       groups: ALL_GROUPS,
       sidebar: SPOTLIGHT,
     },
@@ -191,14 +191,14 @@ const HEADER_SAMPLES: readonly HeaderSample[] = [
   {
     api: copy.threeColumnApi,
     name: copy.threeColumnCase,
-    props: { ...BAR, design: 'threeColumn', groups: ALL_GROUPS },
+    props: { ...BAR, layout: 'threeColumn', groups: ALL_GROUPS },
   },
   {
     api: copy.threeColumnFooterApi,
     name: copy.threeColumnFooterCase,
     props: {
       ...BAR,
-      design: 'threeColumnFooter',
+      layout: 'threeColumnFooter',
       footer: MENU_FOOTER,
       groups: ALL_GROUPS,
     },
@@ -208,7 +208,7 @@ const HEADER_SAMPLES: readonly HeaderSample[] = [
     name: copy.threeColumnSidebarCase,
     props: {
       ...BAR,
-      design: 'threeColumnSidebar',
+      layout: 'threeColumnSidebar',
       groups: ALL_GROUPS,
       sidebar: SPOTLIGHT,
     },
@@ -216,14 +216,14 @@ const HEADER_SAMPLES: readonly HeaderSample[] = [
   {
     api: copy.fourColumnApi,
     name: copy.fourColumnCase,
-    props: { ...BAR, design: 'fourColumn', groups: ALL_GROUPS },
+    props: { ...BAR, layout: 'fourColumn', groups: ALL_GROUPS },
   },
   {
     api: copy.fourColumnFooterApi,
     name: copy.fourColumnFooterCase,
     props: {
       ...BAR,
-      design: 'fourColumnFooter',
+      layout: 'fourColumnFooter',
       footer: MENU_FOOTER,
       groups: ALL_GROUPS,
     },
@@ -233,7 +233,7 @@ const HEADER_SAMPLES: readonly HeaderSample[] = [
     name: copy.fourColumnSidebarCase,
     props: {
       ...BAR,
-      design: 'fourColumnSidebar',
+      layout: 'fourColumnSidebar',
       groups: ALL_GROUPS,
       sidebar: SPOTLIGHT,
     },
@@ -241,14 +241,14 @@ const HEADER_SAMPLES: readonly HeaderSample[] = [
   {
     api: copy.floatingApi,
     name: copy.floatingCase,
-    props: { ...BAR, design: 'floating', groups: ALL_GROUPS },
+    props: { ...BAR, layout: 'floating', groups: ALL_GROUPS },
   },
   {
     api: copy.floatingFeatureApi,
     name: copy.floatingFeatureCase,
     props: {
       ...BAR,
-      design: 'floatingFeature',
+      layout: 'floatingFeature',
       feature: SPOTLIGHT,
       groups: SHORT_GROUPS,
     },
@@ -258,7 +258,7 @@ const HEADER_SAMPLES: readonly HeaderSample[] = [
     name: copy.floatingSidebarCase,
     props: {
       ...BAR,
-      design: 'floatingSidebar',
+      layout: 'floatingSidebar',
       groups: ALL_GROUPS,
       sidebar: SPOTLIGHT,
     },
@@ -266,14 +266,14 @@ const HEADER_SAMPLES: readonly HeaderSample[] = [
   {
     api: copy.slimApi,
     name: copy.slimCase,
-    props: { ...BAR, design: 'slim', groups: ALL_GROUPS },
+    props: { ...BAR, layout: 'slim', groups: ALL_GROUPS },
   },
   {
     api: copy.slimFooterApi,
     name: copy.slimFooterCase,
     props: {
       ...BAR,
-      design: 'slimFooter',
+      layout: 'slimFooter',
       footer: MENU_FOOTER,
       groups: ALL_GROUPS,
     },
@@ -281,17 +281,17 @@ const HEADER_SAMPLES: readonly HeaderSample[] = [
   {
     api: copy.featureCardsApi,
     name: copy.featureCardsCase,
-    props: { ...BAR, cards: CARDS, design: 'featureCards' },
+    props: { ...BAR, cards: CARDS, layout: 'featureCards' },
   },
   {
     api: copy.featuredPostsApi,
     name: copy.featuredPostsCase,
-    props: { ...BAR, design: 'featuredPosts', posts: POSTS },
+    props: { ...BAR, layout: 'featuredPosts', posts: POSTS },
   },
   {
     api: copy.blogPostsApi,
     name: copy.blogPostsCase,
-    props: { ...BAR, design: 'blogPosts', posts: POSTS },
+    props: { ...BAR, layout: 'blogPosts', posts: POSTS },
   },
 ]
 

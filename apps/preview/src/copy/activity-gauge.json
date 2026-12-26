@@ -16,14 +16,14 @@
   "medium": "Medium",
   "large": "Large",
   "sizesTitle": "Sizes",
-  "sizesNote": "extraSmall, small, medium, and large. Each ring has its own maximum.",
-  "extraSmallApi": "size=\"extraSmall\"",
-  "smallApi": "size=\"small\"",
-  "mediumApi": "size=\"medium\"",
-  "largeApi": "size=\"large\"",
+  "sizesNote": "xs, sm, md, and lg. Each ring has its own maximum.",
+  "extraSmallApi": "size=\"xs\"",
+  "smallApi": "size=\"sm\"",
+  "mediumApi": "size=\"md\"",
+  "largeApi": "size=\"lg\"",
   "installCommand": "npx base-native add activity-gauge",
   "manualImport": "import { ActivityGauge } from 'base-native/activity-gauge'",
-  "codeSample": "import { ActivityGauge } from 'base-native/activity-gauge'\n\nexport function ActivityGaugeSample() {\n  return (\n    <ActivityGauge\n      rings={[{ amount: 20, label: 'Pages', maximum: 40 }]}\n      subtitle=\"pages today\"\n      title=\"20\"\n    />\n  )\n}",
+  "codeSample": "import { ActivityGauge } from 'base-native/activity-gauge'\n\nexport function ActivityGaugeSample() {\n  return (\n    <ActivityGauge\n      rings={[{ amount: 20, label: 'Pages', maximum: 40 }]}\n      description=\"pages today\"\n      title=\"20\"\n    />\n  )\n}",
   "api": [
     {
       "name": "rings",
@@ -32,8 +32,8 @@
     },
     {
       "name": "size",
-      "kind": "extraSmall | small | medium | large",
-      "notes": "Default medium."
+      "kind": "xs | sm | md | lg",
+      "notes": "Default md."
     },
     {
       "name": "style",
@@ -41,7 +41,7 @@
       "notes": "Extra layout on the root."
     },
     {
-      "name": "subtitle",
+      "name": "description",
       "kind": "string",
       "notes": "Small words under the title, inside the rings. Required."
     },

@@ -16,9 +16,9 @@ export function MarketingSocialProofSectionsSample() {
         mentions={copy.mentions}
         quote={copy.featuredQuote}
         quotes={copy.quotes}
-        supporting={copy.supporting}
+        description={copy.supporting}
         title={copy.sectionTitle}
-        variant="singleCard"
+        layout="singleCard"
       />
     </FittedSample>
   )

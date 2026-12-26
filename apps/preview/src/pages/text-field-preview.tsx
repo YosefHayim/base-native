@@ -43,12 +43,12 @@ function FieldControl({
     <View style={looks.field}>
       <TextField
         entrance="none"
-        fieldKind={fieldKind}
-        isInvalid={isInvalid}
+        kind={fieldKind}
+        invalid={isInvalid}
         label={label}
         placeholder={placeholder}
-        typedText={fieldWords}
-        onType={handleType}
+        value={fieldWords}
+        onChangeText={handleType}
       />
     </View>
   )

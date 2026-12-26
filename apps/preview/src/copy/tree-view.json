@@ -11,8 +11,16 @@
           "label": "Ava and Noam",
           "mark": null,
           "children": [
-            { "label": "Contract.pdf", "mark": null, "children": [] },
-            { "label": "Shot list.pdf", "mark": null, "children": [] }
+            {
+              "label": "Contract.pdf",
+              "mark": null,
+              "children": []
+            },
+            {
+              "label": "Shot list.pdf",
+              "mark": null,
+              "children": []
+            }
           ]
         }
       ]
@@ -20,7 +28,13 @@
     {
       "label": "Portraits",
       "mark": null,
-      "children": [{ "label": "Price list.pdf", "mark": null, "children": [] }]
+      "children": [
+        {
+          "label": "Price list.pdf",
+          "mark": null,
+          "children": []
+        }
+      ]
     }
   ],
   "description": "A nested list. A branch starts closed. Press it to show what sits under it. A leaf does not open.",
@@ -33,10 +47,10 @@
   "casesTitle": "Cases",
   "casesNote": "density is simple. Connectors and marks stay off, and a branch starts closed.",
   "simpleName": "Simple",
-  "simpleApi": "density=\"simple\"\nshowsConnectors={false}\nshowsMarks={false}",
+  "simpleApi": "size=\"sm\"\nshowConnectors={false}\nshowMarks={false}",
   "installCommand": "npx base-native add tree-view",
   "manualImport": "import { TreeView } from 'base-native/tree-view'",
-  "codeSample": "import { TreeView } from 'base-native/tree-view'\n\nexport function TreeViewSample() {\n  return (\n    <TreeView\n      branches={[{\n          children: [],\n          label: \"Name\",\n          mark: \"N\"\n        }]}\n      density=\"simple\"\n      showsConnectors={true}\n      showsMarks={true}\n    />\n  )\n}",
+  "codeSample": "import { TreeView } from 'base-native/tree-view'\n\nexport function TreeViewSample() {\n  return (\n    <TreeView\n      branches={[{\n          children: [],\n          label: \"Name\",\n          mark: \"N\"\n        }]}\n      size=\"sm\"\n      showConnectors={true}\n      showMarks={true}\n    />\n  )\n}",
   "api": [
     {
       "name": "branches",
@@ -44,22 +58,22 @@
       "notes": "Rows of the tree, each with its own nested rows. Required."
     },
     {
-      "name": "density",
-      "kind": "simple | medium",
+      "name": "size",
+      "kind": "sm | md",
       "notes": "Row height: simple is shorter than medium. Required."
     },
     {
-      "name": "showsConnectors",
+      "name": "showConnectors",
       "kind": "boolean",
       "notes": "Draws a line beside nested rows. Required."
     },
     {
-      "name": "showsMarks",
+      "name": "showMarks",
       "kind": "boolean",
       "notes": "Shows each row's small letter badge. Required."
     },
     {
-      "name": "startsOpen",
+      "name": "defaultOpen",
       "kind": "boolean",
       "notes": "Default false."
     },

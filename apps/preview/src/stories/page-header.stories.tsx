@@ -27,7 +27,7 @@ function PageHeaderStory({ layout }: PageHeaderStoryProps) {
       picture={studyPicture}
       primaryLabel={copy.primary}
       secondaryLabel={copy.secondary}
-      supporting={copy.supporting}
+      description={copy.supporting}
       title={copy.pageTitle}
     />
   )

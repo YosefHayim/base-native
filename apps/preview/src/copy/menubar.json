@@ -139,10 +139,10 @@
     {
       "name": "MenubarItem variant",
       "kind": "default | destructive",
-      "notes": "Uses the size or look named default when left out."
+      "notes": "Default default."
     },
     {
-      "name": "MenubarItem onSelect",
+      "name": "MenubarItem onPress",
       "kind": "() => void",
       "notes": "Runs when someone picks the item; the menu then closes."
     },

@@ -118,7 +118,7 @@
     {
       "name": "DropdownMenuItem variant",
       "kind": "default | destructive",
-      "notes": "Uses the size or look named default when left out."
+      "notes": "Default default."
     },
     {
       "name": "DropdownMenuItem disabled",
@@ -126,7 +126,7 @@
       "notes": "Default false."
     },
     {
-      "name": "DropdownMenuItem onSelect",
+      "name": "DropdownMenuItem onPress",
       "kind": "() => void",
       "notes": "Runs when someone picks this row."
     },

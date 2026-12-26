@@ -35,11 +35,11 @@
   "gray": "Gray",
   "iconOnly": "Icon only",
   "tonesTitle": "Tones",
-  "tonesNote": "tone paints the plate. A button with no label is the icon.",
-  "brandApi": "tone=\"brand\"\nlabel",
-  "colorApi": "tone=\"color\"\nlabel",
-  "grayApi": "tone=\"gray\"\nlabel",
-  "iconApi": "tone=\"brand\"",
+  "tonesNote": "variant paints the plate. A button with no label is the icon.",
+  "brandApi": "variant=\"brand\"\nlabel",
+  "colorApi": "variant=\"color\"\nlabel",
+  "grayApi": "variant=\"gray\"\nlabel",
+  "iconApi": "variant=\"brand\"",
   "installCommand": "npx base-native add social-button",
   "manualImport": "import { SocialButton } from 'base-native/social-button'",
   "codeSample": "import { SocialButton } from 'base-native/social-button'\n\nexport function SocialButtonSample() {\n  return <SocialButton platform=\"google\" />\n}",
@@ -55,17 +55,17 @@
       "notes": "Words on the button. Without them, only the logo shows."
     },
     {
-      "name": "tone",
+      "name": "variant",
       "kind": "brand | color | gray",
       "notes": "Default brand."
     },
     {
       "name": "size",
-      "kind": "m | l",
-      "notes": "Default l."
+      "kind": "md | lg",
+      "notes": "Default lg."
     },
     {
-      "name": "isDisabled",
+      "name": "disabled",
       "kind": "boolean",
       "notes": "Default false."
     },

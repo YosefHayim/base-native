@@ -107,8 +107,8 @@
     },
     {
       "name": "SheetContent size",
-      "kind": "default | narrow",
-      "notes": "Uses the size or look named default when left out."
+      "kind": "sm | md",
+      "notes": "Default md."
     },
     {
       "name": "SheetContent showCloseButton",

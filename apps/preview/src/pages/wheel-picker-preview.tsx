@@ -105,7 +105,7 @@ function showWheelPickerSample(sample: WheelPickerSample) {
     >
       <WheelPicker
         columns={sample.columns}
-        defaultChosenIds={sample.chosenIds}
+        defaultValue={sample.chosenIds}
         defaultOpen={true}
         entrance="none"
         labels={labels}

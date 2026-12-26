@@ -44,7 +44,7 @@ export function HeaderNavigationShowcase() {
         <Button
           entrance="none"
           label={copy.showcaseRemove}
-          size="small"
+          size="sm"
           variant="secondary"
           onPress={removeRide}
         />
@@ -62,8 +62,8 @@ export function HeaderNavigationShowcase() {
         menuLabel={copy.menu}
         primaryAction={copy.showcaseNew}
         productName={copy.showcaseName}
-        tier="dualTier"
-        onPrimaryAction={addRide}
+        layout="dualTier"
+        onPrimaryPress={addRide}
       />
 
       <View style={looks.page}>

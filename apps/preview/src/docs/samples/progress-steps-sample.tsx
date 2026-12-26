@@ -15,7 +15,7 @@ export function ProgressStepsSample() {
         currentLead={copy.currentLead}
         entrance="none"
         layout="horizontal"
-        startingId={copy.startingId}
+        defaultValue={copy.startingId}
         steps={copy.steps.slice(0, shownStepCount)}
       />
     </FittedSample>

@@ -29,7 +29,7 @@ export function QrCodeShowcase() {
         onPress={function choosePlace() {
           setChosenPlace(candidate.place)
         }}
-        size="small"
+        size="sm"
         variant={pickChoiceVariant(candidate.place == chosenPlace)}
       />
     )

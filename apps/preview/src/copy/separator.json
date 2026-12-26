@@ -15,8 +15,8 @@
   "verticalApi": "orientation=\"vertical\"",
   "dividersTitle": "Content divider",
   "dividersNote": "kind is singleLine or backgroundFill.",
-  "singleLineApi": "kind=\"singleLine\"",
-  "filledApi": "kind=\"backgroundFill\"",
+  "singleLineApi": "variant=\"singleLine\"",
+  "filledApi": "variant=\"backgroundFill\"",
   "installCommand": "npx base-native add separator",
   "manualImport": "import { Separator } from 'base-native/separator'",
   "codeSample": "import { Separator } from 'base-native/separator'\n\nexport function SeparatorSample() {\n  return <Separator />\n}",
@@ -47,7 +47,7 @@
       "notes": "What the control draws."
     },
     {
-      "name": "ContentDivider kind",
+      "name": "ContentDivider variant",
       "kind": "singleLine | dualLine | backgroundFill",
       "notes": "Lines beside, lines above and below, or filled band. Required."
     },

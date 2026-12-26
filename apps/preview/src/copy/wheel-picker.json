@@ -39,14 +39,14 @@
       "notes": "Title, cancel, and confirm."
     },
     {
-      "name": "chosenIds",
+      "name": "value",
       "kind": "readonly string[]",
       "notes": "Optional. One id per column, in column order."
     },
     {
-      "name": "defaultChosenIds",
+      "name": "defaultValue",
       "kind": "readonly string[]",
-      "notes": "Optional. Used when chosenIds is omitted."
+      "notes": "Optional. Used when value is omitted."
     },
     {
       "name": "open",

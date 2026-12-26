@@ -11,7 +11,7 @@ export function DrawerSample() {
         <View style={looks.handle} />
         <StillTitle>{title}</StillTitle>
         <StillNote>{note}</StillNote>
-        <Button entrance="none" label={share} size="small" variant="primary" />
+        <Button entrance="none" label={share} size="sm" variant="primary" />
       </View>
     </View>
   )

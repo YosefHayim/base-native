@@ -28,8 +28,8 @@ export function NoticeBarShowcase() {
           entrance="none"
           icon="info"
           message={copy.showcaseNotice}
-          onCloseNotice={rememberDismissal}
-          tone="info"
+          onClose={rememberDismissal}
+          variant="info"
         />
       )}
 

@@ -22,7 +22,7 @@ interface HeaderNavigationLink {
   sublinks: readonly string[]
 }
 
-type HeaderNavigationTier = 'simple' | 'dualTier'
+type HeaderNavigationLayout = 'simple' | 'dualTier'
 
 interface HeaderNavigationProps {
   closeMenuLabel: string
@@ -32,9 +32,9 @@ interface HeaderNavigationProps {
   primaryAction: string
   productName: string
   secondaryAction?: string
-  onPrimaryAction?: () => void
-  onSecondaryAction?: () => void
-  tier: HeaderNavigationTier
+  onPrimaryPress?: () => void
+  onSecondaryPress?: () => void
+  layout: HeaderNavigationLayout
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
@@ -68,7 +68,7 @@ interface HeaderNavigationSecondTierProps {
   onPick: (nextName: string) => void
   shownSublinkName: string | null
   sublinks: readonly string[]
-  tier: HeaderNavigationTier
+  tier: HeaderNavigationLayout
 }
 
 interface HeaderNavigationMenuProps {
@@ -176,7 +176,7 @@ function HeaderNavigationActions({
         key={action.label}
         label={action.label}
         onPress={handleActionPress}
-        size="small"
+        size="sm"
         variant={action.variant}
       />
     )
@@ -190,7 +190,7 @@ function HeaderNavigationActions({
         <Button
           label={menuLabel}
           onPress={handleMenuPress}
-          size="small"
+          size="sm"
           variant="outline"
         />
       </View>
@@ -279,7 +279,7 @@ function HeaderNavigationMenu({
         key={action.label}
         label={action.label}
         onPress={handleActionPress}
-        size="small"
+        size="sm"
         variant={action.variant}
       />
     )
@@ -318,9 +318,9 @@ export function HeaderNavigation({
   primaryAction,
   productName,
   secondaryAction,
-  onPrimaryAction,
-  onSecondaryAction,
-  tier,
+  onPrimaryPress,
+  onSecondaryPress,
+  layout,
   style,
   entrance = 'rise',
 }: HeaderNavigationProps) {
@@ -356,14 +356,14 @@ export function HeaderNavigation({
       headerActions.push({
         label: secondaryAction,
         variant: 'outline',
-        onPress: onSecondaryAction,
+        onPress: onSecondaryPress,
       })
     }
 
     headerActions.push({
       label: primaryAction,
       variant: 'primary',
-      onPress: onPrimaryAction,
+      onPress: onPrimaryPress,
     })
 
     return headerActions
@@ -456,7 +456,7 @@ export function HeaderNavigation({
           onPick={pickSublink}
           shownSublinkName={shownSublinkName}
           sublinks={currentLink.sublinks}
-          tier={tier}
+          tier={layout}
         />
 
         <HeaderNavigationMenu

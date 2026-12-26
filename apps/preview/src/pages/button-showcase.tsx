@@ -28,7 +28,7 @@ export function ButtonShowcase() {
         <Button
           entrance="none"
           label={copy.albumRestore}
-          size="large"
+          size="lg"
           onPress={handleRestore}
         />
       </ShowcaseSheet>
@@ -46,14 +46,14 @@ export function ButtonShowcase() {
         <Button
           entrance="none"
           label={copy.albumDelete}
-          size="large"
+          size="lg"
           variant="destructive"
           onPress={handleDelete}
         />
         <Button
           entrance="none"
           label={copy.albumKeep}
-          size="large"
+          size="lg"
           variant="secondary"
         />
       </View>

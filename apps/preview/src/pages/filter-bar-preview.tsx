@@ -18,9 +18,9 @@ export function FilterSearchField() {
       <TextField
         entrance="none"
         label={copy.searchLabel}
-        onType={handleSearchType}
+        onChangeText={handleSearchType}
         placeholder={copy.searchPlaceholder}
-        typedText={searchWords}
+        value={searchWords}
       />
     </View>
   )

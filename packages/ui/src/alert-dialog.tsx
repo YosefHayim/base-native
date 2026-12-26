@@ -15,11 +15,11 @@ import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 import { useControlledOpen } from './use-controlled-open'
 
-type AlertDialogContentSize = 'default' | 'sm'
+type AlertDialogContentSize = 'md' | 'sm'
 type AlertDialogContentLayout = 'stacked' | 'horizontal'
 type AlertDialogChoiceVariant =
-  'default' | 'destructive' | 'outline' | 'secondary' | 'ghost' | 'link'
-type AlertDialogChoiceSize = 'default' | 'sm' | 'lg'
+  'primary' | 'destructive' | 'outline' | 'secondary' | 'ghost' | 'link'
+type AlertDialogChoiceSize = 'md' | 'sm' | 'lg'
 
 interface AlertDialogOpen {
   isOpen: boolean
@@ -191,7 +191,7 @@ export function AlertDialogOverlay({ style }: AlertDialogOverlayProps) {
 
 export function AlertDialogContent({
   children,
-  size = 'default',
+  size = 'md',
   layout = 'stacked',
   style,
 }: AlertDialogContentProps) {
@@ -313,8 +313,8 @@ function ClosingPressable({
 export function AlertDialogAction({
   children,
   onPress,
-  variant = 'default',
-  size = 'default',
+  variant = 'primary',
+  size = 'md',
   style,
 }: AlertDialogActionProps) {
   return (
@@ -333,7 +333,7 @@ export function AlertDialogCancel({
   children,
   onPress,
   variant = 'outline',
-  size = 'default',
+  size = 'md',
   style,
 }: AlertDialogCancelProps) {
   return (
@@ -504,7 +504,7 @@ function pickContentWidth(
   looks: Looks,
 ): ViewStyle {
   switch (size) {
-    case 'default':
+    case 'md':
       return looks.contentDefault
 
     case 'sm':
@@ -530,7 +530,7 @@ function pickChoicePlate(
   looks: Looks,
 ): ViewStyle {
   switch (variant) {
-    case 'default':
+    case 'primary':
       return looks.choiceDefault
 
     case 'destructive':
@@ -555,7 +555,7 @@ function pickChoiceLabel(
   looks: Looks,
 ): TextStyle {
   switch (variant) {
-    case 'default':
+    case 'primary':
       return looks.labelDefault
 
     case 'destructive':
@@ -580,7 +580,7 @@ function pickChoiceHeight(
   looks: Looks,
 ): ViewStyle {
   switch (size) {
-    case 'default':
+    case 'md':
       return looks.sizeDefault
 
     case 'sm':

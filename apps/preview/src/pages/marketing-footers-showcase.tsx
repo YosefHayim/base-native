@@ -25,7 +25,7 @@ export function MarketingFootersShowcase() {
         onLinkPress={showOpenedLink}
         onSubscribePress={confirmSubscription}
         style={flushSectionLook}
-        variant="large-02"
+        layout="large-02"
       />
 
       {note != '' && (

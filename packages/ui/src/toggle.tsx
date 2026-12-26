@@ -15,7 +15,7 @@ import { prepareLooks, useLooks } from './theme-provider'
 
 type ToggleVariant = 'default' | 'outline'
 
-type ToggleSize = 'default' | 'sm' | 'lg'
+type ToggleSize = 'md' | 'sm' | 'lg'
 
 type TogglePlate = Looks['defaultOff'] | Looks['outlineOff']
 
@@ -58,7 +58,7 @@ export function Toggle({
   defaultPressed = false,
   onPressedChange,
   variant = 'default',
-  size = 'default',
+  size = 'md',
   disabled = false,
   children,
   style,
@@ -254,7 +254,7 @@ function createPressedFill(startPressed: boolean) {
 
 function pickToggleSize(size: ToggleSize, looks: Looks): ToggleSizeLook {
   switch (size) {
-    case 'default':
+    case 'md':
       return looks.sizeDefault
 
     case 'sm':

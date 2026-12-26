@@ -49,6 +49,6 @@ const SPINNER_SAMPLES: readonly SpinnerSample[] = [
     name: copy.withLabel,
     api: copy.labelApi,
     label: copy.loadingLabel,
-    size: 'default',
+    size: 'md',
   },
 ]

@@ -84,7 +84,7 @@ function FolderButton({ folderName, isChosen, onChoose }: FolderButtonProps) {
 
   return (
     <SidebarMenuItem>
-      <SidebarMenuButton isActive={isChosen} onPress={handlePress}>
+      <SidebarMenuButton active={isChosen} onPress={handlePress}>
         {folderName}
       </SidebarMenuButton>
     </SidebarMenuItem>

@@ -29,7 +29,7 @@ export function InlineCtaShowcase() {
         onSubmitAddress={rememberSubscription}
         placeholder={copy.showcasePlaceholder}
         submitLabel={copy.showcaseSubmit}
-        supporting={copy.showcaseSupporting}
+        description={copy.showcaseSupporting}
         title={copy.showcaseTitle}
       />
 
@@ -38,7 +38,7 @@ export function InlineCtaShowcase() {
           <Button
             label={copy.showcaseAgain}
             onPress={startOver}
-            size="small"
+            size="sm"
             variant="ghost"
           />
         )}

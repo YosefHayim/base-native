@@ -37,17 +37,17 @@
   "moreApi": "action=\"more\"",
   "settingsApi": "action=\"settings\"",
   "dismissApi": "action=\"dismiss\"",
-  "extraSmallApi": "size=\"extraSmall\"",
-  "smallApi": "size=\"small\"",
-  "mediumApi": "size=\"medium\"",
-  "largeApi": "size=\"large\"",
-  "disabledSecondaryApi": "variant=\"secondary\"\nisDisabled",
-  "disabledTertiaryApi": "variant=\"tertiary\"\nisDisabled",
-  "lightCloseApi": "tone=\"light\"",
-  "darkCloseApi": "tone=\"dark\"",
+  "extraSmallApi": "size=\"xs\"",
+  "smallApi": "size=\"sm\"",
+  "mediumApi": "size=\"md\"",
+  "largeApi": "size=\"lg\"",
+  "disabledSecondaryApi": "variant=\"secondary\"\ndisabled",
+  "disabledTertiaryApi": "variant=\"ghost\"\ndisabled",
+  "lightCloseApi": "variant=\"light\"",
+  "darkCloseApi": "variant=\"dark\"",
   "installCommand": "npx base-native add utility-buttons",
   "manualImport": "import { UtilityButton } from 'base-native/utility-buttons'",
-  "codeSample": "import { UtilityButton, UtilityCloseButton } from 'base-native/utility-buttons'\n\nexport function UtilityButtonsSample() {\n  return (\n    <>\n      <UtilityButton action=\"copy\" label=\"Copy\" />\n      <UtilityCloseButton tone=\"dark\" label=\"Close\" />\n    </>\n  )\n}",
+  "codeSample": "import { UtilityButton, UtilityCloseButton } from 'base-native/utility-buttons'\n\nexport function UtilityButtonsSample() {\n  return (\n    <>\n      <UtilityButton action=\"copy\" label=\"Copy\" />\n      <UtilityCloseButton variant=\"dark\" label=\"Close\" />\n    </>\n  )\n}",
   "api": [
     {
       "name": "action",
@@ -61,16 +61,16 @@
     },
     {
       "name": "variant",
-      "kind": "secondary | tertiary",
+      "kind": "secondary | ghost",
       "notes": "Default secondary. Secondary has a border, tertiary has none."
     },
     {
       "name": "size",
-      "kind": "extraSmall | small | medium | large",
-      "notes": "Default medium."
+      "kind": "xs | sm | md | lg",
+      "notes": "Default md."
     },
     {
-      "name": "isDisabled",
+      "name": "disabled",
       "kind": "boolean",
       "notes": "Default false. Fades the button and blocks presses."
     },
@@ -90,7 +90,7 @@
       "notes": "Default rise. Plays when it mounts."
     },
     {
-      "name": "UtilityCloseButton tone",
+      "name": "UtilityCloseButton variant",
       "kind": "light | dark",
       "notes": "Default light. Sets the plate and icon colors."
     },
@@ -101,8 +101,8 @@
     },
     {
       "name": "UtilityCloseButton size",
-      "kind": "extraSmall | small | medium | large",
-      "notes": "Default medium. Shared with UtilityButton."
+      "kind": "xs | sm | md | lg",
+      "notes": "Default md. Shared with UtilityButton."
     },
     {
       "name": "UtilityCloseButton style",

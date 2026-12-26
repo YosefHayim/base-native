@@ -38,8 +38,8 @@ interface NavBarProps {
   title: string
   backLabel?: string | null
   trailingLabel?: string | null
-  onGoBack?: (() => void) | null
-  onPressTrailing?: (() => void) | null
+  onBackPress?: (() => void) | null
+  onTrailingPress?: (() => void) | null
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
@@ -68,8 +68,8 @@ export function NavBar({
   title,
   backLabel = null,
   trailingLabel = null,
-  onGoBack = null,
-  onPressTrailing = null,
+  onBackPress = null,
+  onTrailingPress = null,
   style,
   entrance = 'rise',
 }: NavBarProps) {
@@ -95,7 +95,7 @@ export function NavBar({
         hasBack={layout.hasBack}
         label={backLabel}
         onMeasure={measureBack}
-        onPress={onGoBack}
+        onPress={onBackPress}
       />
       <Text accessibilityRole="header" numberOfLines={1} style={titleLook}>
         {title}
@@ -104,7 +104,7 @@ export function NavBar({
         hasTrailing={layout.hasTrailing}
         label={trailingLabel}
         onMeasure={measureTrailing}
-        onPress={onPressTrailing}
+        onPress={onTrailingPress}
       />
     </Entrance>
   )

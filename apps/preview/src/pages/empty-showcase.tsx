@@ -45,7 +45,7 @@ export function EmptyShowcase() {
               entrance="none"
               label={copy.showcaseAdd}
               onPress={addExpense}
-              size="small"
+              size="sm"
             />
           </EmptyContent>
         </Empty>
@@ -62,7 +62,7 @@ export function EmptyShowcase() {
             entrance="none"
             label={copy.showcaseRemove}
             onPress={removeExpense}
-            size="small"
+            size="sm"
             variant="outline"
           />
         </View>

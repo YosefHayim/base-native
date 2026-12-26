@@ -29,19 +29,19 @@ function returnsTheAbkhaziaCircle() {
 }
 
 function returnsTheMediumRectangle() {
-  const box = readFlagBox('rectangle', 'm')
+  const box = readFlagBox('rectangle', 'md')
 
   expect(box).toEqual({ width: 30, height: 20 })
 }
 
 function returnsTheSmallSquare() {
-  const box = readFlagBox('square', 's')
+  const box = readFlagBox('square', 'sm')
 
   expect(box).toEqual({ width: 16, height: 16 })
 }
 
 function returnsTheLargeCircle() {
-  const box = readFlagBox('circle', 'l')
+  const box = readFlagBox('circle', 'lg')
 
   expect(box).toEqual({ width: 32, height: 32 })
 }

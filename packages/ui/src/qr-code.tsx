@@ -4,7 +4,7 @@ import Svg, { Rect } from 'react-native-svg'
 import { Entrance, type EntrancePreset } from './entrance'
 import { useTheme } from './theme-provider'
 
-export type QrCodeSize = 's' | 'm' | 'l' | 'xl'
+export type QrCodeSize = 'sm' | 'md' | 'lg' | 'xl'
 
 interface QrCodeProps {
   text: string
@@ -20,7 +20,7 @@ interface QrCell {
 }
 
 export function QrCode({
-  size = 'm',
+  size = 'md',
   text,
   style,
   entrance = 'rise',
@@ -90,13 +90,13 @@ export function QrCode({
 
 function readQrCodeSide(size: QrCodeSize): number {
   switch (size) {
-    case 's':
+    case 'sm':
       return 96
 
-    case 'm':
+    case 'md':
       return 128
 
-    case 'l':
+    case 'lg':
       return 160
 
     case 'xl':

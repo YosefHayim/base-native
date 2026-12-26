@@ -28,8 +28,8 @@ function DialogStory() {
       <Button label={en.dialogOpen} onPress={handleOpenPress} />
       <Dialog
         closeLabel={en.dialogClose}
-        isOpen={isOpen}
-        message={en.dialogMessage}
+        open={isOpen}
+        description={en.dialogMessage}
         title={en.dialogCardTitle}
         onOpenChange={handleOpenChange}
       >
@@ -95,9 +95,9 @@ function HorizontalDialog() {
       <Button label={copy.open} onPress={handleOpenPress} />
       <Dialog
         closeLabel={copy.close}
-        isOpen={isOpen}
+        open={isOpen}
         layout="horizontal"
-        message={copy.message}
+        description={copy.message}
         title={copy.cardTitle}
         onOpenChange={handleOpenChange}
       >

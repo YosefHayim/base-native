@@ -21,7 +21,7 @@ export function SectionHeaderSample() {
           layout="buttons"
           requiredMark={null}
           search={null}
-          supporting="Who can edit the menu."
+          description="Who can edit the menu."
           tabs={null}
           title={copy.sectionTitle}
         />

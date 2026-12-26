@@ -113,8 +113,8 @@
     },
     {
       "name": "SelectTrigger size",
-      "kind": "sm | default",
-      "notes": "Uses the size or look named default when left out."
+      "kind": "sm | md",
+      "notes": "Default md."
     },
     {
       "name": "SelectTrigger disabled",

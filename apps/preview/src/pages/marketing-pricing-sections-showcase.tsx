@@ -11,13 +11,13 @@ export function MarketingPricingSectionsShowcase() {
       <MarketingPricingSections
         plans={copy.showcase.plans}
         style={sectionLooks.section}
-        supporting={copy.showcase.supporting}
+        description={copy.showcase.description}
         terms={[
           { ...copy.showcase.monthly, id: 'monthly' },
           { ...copy.showcase.yearly, id: 'yearly' },
         ]}
         title={copy.showcase.title}
-        variant="simpleCards01"
+        layout="simpleCards01"
       />
     </MarketingSheet>
   )

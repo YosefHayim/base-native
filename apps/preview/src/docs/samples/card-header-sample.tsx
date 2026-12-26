@@ -25,7 +25,7 @@ export function CardHeaderSample() {
           picture={null}
           primaryLabel={copy.primary}
           secondaryLabel={copy.secondary}
-          supporting="Ready to publish."
+          description="Ready to publish."
           title={copy.cardTitle}
         />
       </View>

@@ -34,7 +34,7 @@ function showStoreCase(storeCase: StoreCase, variant: MobileAppStoreVariant) {
         <MobileAppStoreButton
           entrance="none"
           eyebrow={storeCase.eyebrow}
-          size="m"
+          size="md"
           store={storeCase.store}
           storeName={storeCase.name}
           variant={variant}
@@ -43,7 +43,7 @@ function showStoreCase(storeCase: StoreCase, variant: MobileAppStoreVariant) {
         <MobileAppStoreButton
           entrance="none"
           eyebrow={storeCase.eyebrow}
-          size="l"
+          size="lg"
           store={storeCase.store}
           storeName={storeCase.name}
           variant={variant}
@@ -135,12 +135,12 @@ const VARIANT_BOARDS: readonly VariantBoard[] = [
     cases: FILLED_CASES,
     note: copy.filledNote,
     title: copy.filledTitle,
-    variant: 'filled',
+    variant: 'default',
   },
   {
     cases: OUTLINED_CASES,
     note: copy.outlinedNote,
     title: copy.outlinedTitle,
-    variant: 'outlined',
+    variant: 'outline',
   },
 ]

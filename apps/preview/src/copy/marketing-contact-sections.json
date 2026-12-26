@@ -3,7 +3,7 @@
   "showcase": {
     "eyebrow": "Contact",
     "title": "Talk to the Northstar team",
-    "supporting": "Ask about moving your plans over. We answer within one working day.",
+    "description": "Ask about moving your plans over. We answer within one working day.",
     "submitLabel": "Send message",
     "linkAction": "Open",
     "confirmation": "Thanks. We will write back by tomorrow.",
@@ -39,7 +39,7 @@
   "description": "Thirty-six contact section designs across forms, links, icons and maps. Each composition takes its words from typed copy and can switch tone, alignment and map style.",
   "installCommand": "npx base-native add marketing-contact-sections",
   "manualImport": "import { MarketingContactSection } from 'base-native/marketing-contact-sections'",
-  "codeSample": "import {\n  type MarketingContactCopy,\n  MarketingContactSection,\n} from 'base-native/marketing-contact-sections'\n\nexport function ContactSample({ copy }: { copy: MarketingContactCopy }) {\n  return (\n    <MarketingContactSection\n      copy={copy}\n      layout=\"formWithMap\"\n      map=\"street\"\n      tone=\"plain\"\n    />\n  )\n}",
+  "codeSample": "import {\n  type MarketingContactCopy,\n  MarketingContactSection,\n} from 'base-native/marketing-contact-sections'\n\nexport function ContactSample({ copy }: { copy: MarketingContactCopy }) {\n  return (\n    <MarketingContactSection\n      copy={copy}\n      layout=\"formWithMap\"\n      map=\"street\"\n      variant=\"default\"\n    />\n  )\n}",
   "api": [
     {
       "name": "MarketingContactSection layout",
@@ -52,9 +52,9 @@
       "notes": "Required. Every word and data row the section draws."
     },
     {
-      "name": "MarketingContactSection tone",
-      "kind": "plain | soft | brand",
-      "notes": "Default plain. Brand paints the section with the primary color."
+      "name": "MarketingContactSection variant",
+      "kind": "default | soft | brand",
+      "notes": "Default default. Brand paints the section with the primary color."
     },
     {
       "name": "MarketingContactSection align",
@@ -92,7 +92,7 @@
       "notes": "True for an address with a mailbox and a dotted domain."
     },
     {
-      "name": "MarketingContactSection isFramed",
+      "name": "MarketingContactSection framed",
       "kind": "boolean",
       "notes": "Default true. False drops the section's own padding and border."
     },
@@ -153,7 +153,7 @@
   "samples": [
     {
       "align": "start",
-      "api": "layout=\"simpleForm\" tone=\"plain\"",
+      "api": "layout=\"simpleForm\" variant=\"default\"",
       "copy": "copyPlain",
       "group": 0,
       "layout": "simpleForm",
@@ -163,7 +163,7 @@
     },
     {
       "align": "center",
-      "api": "layout=\"simpleForm\" tone=\"soft\"",
+      "api": "layout=\"simpleForm\" variant=\"soft\"",
       "copy": "copySoft",
       "group": 0,
       "layout": "simpleForm",
@@ -173,7 +173,7 @@
     },
     {
       "align": "start",
-      "api": "layout=\"simpleForm\" tone=\"brand\"",
+      "api": "layout=\"simpleForm\" variant=\"brand\"",
       "copy": "copyBrand",
       "group": 0,
       "layout": "simpleForm",
@@ -183,7 +183,7 @@
     },
     {
       "align": "start",
-      "api": "layout=\"formWithMap\" tone=\"plain\"",
+      "api": "layout=\"formWithMap\" variant=\"default\"",
       "copy": "copyPlain",
       "group": 0,
       "layout": "formWithMap",
@@ -193,7 +193,7 @@
     },
     {
       "align": "center",
-      "api": "layout=\"formWithMap\" tone=\"soft\"",
+      "api": "layout=\"formWithMap\" variant=\"soft\"",
       "copy": "copySoft",
       "group": 0,
       "layout": "formWithMap",
@@ -203,7 +203,7 @@
     },
     {
       "align": "start",
-      "api": "layout=\"formWithMap\" tone=\"brand\"",
+      "api": "layout=\"formWithMap\" variant=\"brand\"",
       "copy": "copyBrand",
       "group": 0,
       "layout": "formWithMap",
@@ -213,7 +213,7 @@
     },
     {
       "align": "start",
-      "api": "layout=\"formWithImage\" tone=\"plain\"",
+      "api": "layout=\"formWithImage\" variant=\"default\"",
       "copy": "copyPlain",
       "group": 0,
       "layout": "formWithImage",
@@ -223,7 +223,7 @@
     },
     {
       "align": "center",
-      "api": "layout=\"formWithImage\" tone=\"soft\"",
+      "api": "layout=\"formWithImage\" variant=\"soft\"",
       "copy": "copySoft",
       "group": 0,
       "layout": "formWithImage",
@@ -233,7 +233,7 @@
     },
     {
       "align": "start",
-      "api": "layout=\"formWithImage\" tone=\"brand\"",
+      "api": "layout=\"formWithImage\" variant=\"brand\"",
       "copy": "copyBrand",
       "group": 0,
       "layout": "formWithImage",
@@ -243,7 +243,7 @@
     },
     {
       "align": "start",
-      "api": "layout=\"simpleLinks\" tone=\"plain\"",
+      "api": "layout=\"simpleLinks\" variant=\"default\"",
       "copy": "copyPlain",
       "group": 1,
       "layout": "simpleLinks",
@@ -253,7 +253,7 @@
     },
     {
       "align": "center",
-      "api": "layout=\"simpleLinks\" tone=\"soft\"",
+      "api": "layout=\"simpleLinks\" variant=\"soft\"",
       "copy": "copySoft",
       "group": 1,
       "layout": "simpleLinks",
@@ -263,7 +263,7 @@
     },
     {
       "align": "start",
-      "api": "layout=\"simpleLinks\" tone=\"brand\"",
+      "api": "layout=\"simpleLinks\" variant=\"brand\"",
       "copy": "copyBrand",
       "group": 1,
       "layout": "simpleLinks",
@@ -273,7 +273,7 @@
     },
     {
       "align": "start",
-      "api": "layout=\"map\" tone=\"plain\"",
+      "api": "layout=\"map\" variant=\"default\"",
       "copy": "copyPlain",
       "group": 1,
       "layout": "map",
@@ -283,7 +283,7 @@
     },
     {
       "align": "center",
-      "api": "layout=\"map\" tone=\"soft\"",
+      "api": "layout=\"map\" variant=\"soft\"",
       "copy": "copySoft",
       "group": 1,
       "layout": "map",
@@ -293,7 +293,7 @@
     },
     {
       "align": "start",
-      "api": "layout=\"map\" tone=\"brand\"",
+      "api": "layout=\"map\" variant=\"brand\"",
       "copy": "copyBrand",
       "group": 1,
       "layout": "map",
@@ -303,7 +303,7 @@
     },
     {
       "align": "start",
-      "api": "layout=\"simpleIcons\" tone=\"plain\"",
+      "api": "layout=\"simpleIcons\" variant=\"default\"",
       "copy": "copyPlain",
       "group": 1,
       "layout": "simpleIcons",
@@ -313,7 +313,7 @@
     },
     {
       "align": "center",
-      "api": "layout=\"simpleIcons\" tone=\"soft\"",
+      "api": "layout=\"simpleIcons\" variant=\"soft\"",
       "copy": "copySoft",
       "group": 1,
       "layout": "simpleIcons",
@@ -323,7 +323,7 @@
     },
     {
       "align": "start",
-      "api": "layout=\"simpleIcons\" tone=\"brand\"",
+      "api": "layout=\"simpleIcons\" variant=\"brand\"",
       "copy": "copyBrand",
       "group": 1,
       "layout": "simpleIcons",
@@ -333,7 +333,7 @@
     },
     {
       "align": "start",
-      "api": "layout=\"iconsWithForm\" tone=\"plain\"",
+      "api": "layout=\"iconsWithForm\" variant=\"default\"",
       "copy": "copyPlain",
       "group": 2,
       "layout": "iconsWithForm",
@@ -343,7 +343,7 @@
     },
     {
       "align": "center",
-      "api": "layout=\"iconsWithForm\" tone=\"soft\"",
+      "api": "layout=\"iconsWithForm\" variant=\"soft\"",
       "copy": "copySoft",
       "group": 2,
       "layout": "iconsWithForm",
@@ -353,7 +353,7 @@
     },
     {
       "align": "start",
-      "api": "layout=\"iconsWithForm\" tone=\"brand\"",
+      "api": "layout=\"iconsWithForm\" variant=\"brand\"",
       "copy": "copyBrand",
       "group": 2,
       "layout": "iconsWithForm",
@@ -363,7 +363,7 @@
     },
     {
       "align": "start",
-      "api": "layout=\"iconsWithImage\" tone=\"plain\"",
+      "api": "layout=\"iconsWithImage\" variant=\"default\"",
       "copy": "copyPlain",
       "group": 2,
       "layout": "iconsWithImage",
@@ -373,7 +373,7 @@
     },
     {
       "align": "center",
-      "api": "layout=\"iconsWithImage\" tone=\"soft\"",
+      "api": "layout=\"iconsWithImage\" variant=\"soft\"",
       "copy": "copySoft",
       "group": 2,
       "layout": "iconsWithImage",
@@ -383,7 +383,7 @@
     },
     {
       "align": "start",
-      "api": "layout=\"iconsWithImage\" tone=\"brand\"",
+      "api": "layout=\"iconsWithImage\" variant=\"brand\"",
       "copy": "copyBrand",
       "group": 2,
       "layout": "iconsWithImage",
@@ -393,7 +393,7 @@
     },
     {
       "align": "start",
-      "api": "layout=\"iconsWithMap\" tone=\"plain\"",
+      "api": "layout=\"iconsWithMap\" variant=\"default\"",
       "copy": "copyPlain",
       "group": 2,
       "layout": "iconsWithMap",
@@ -403,7 +403,7 @@
     },
     {
       "align": "center",
-      "api": "layout=\"iconsWithMap\" tone=\"soft\"",
+      "api": "layout=\"iconsWithMap\" variant=\"soft\"",
       "copy": "copySoft",
       "group": 2,
       "layout": "iconsWithMap",
@@ -413,7 +413,7 @@
     },
     {
       "align": "start",
-      "api": "layout=\"iconsWithMap\" tone=\"brand\"",
+      "api": "layout=\"iconsWithMap\" variant=\"brand\"",
       "copy": "copyBrand",
       "group": 2,
       "layout": "iconsWithMap",
@@ -423,7 +423,7 @@
     },
     {
       "align": "start",
-      "api": "layout=\"iconCards\" tone=\"plain\"",
+      "api": "layout=\"iconCards\" variant=\"default\"",
       "copy": "copyPlain",
       "group": 2,
       "layout": "iconCards",
@@ -433,7 +433,7 @@
     },
     {
       "align": "center",
-      "api": "layout=\"iconCards\" tone=\"soft\"",
+      "api": "layout=\"iconCards\" variant=\"soft\"",
       "copy": "copySoft",
       "group": 2,
       "layout": "iconCards",
@@ -443,7 +443,7 @@
     },
     {
       "align": "start",
-      "api": "layout=\"iconCards\" tone=\"brand\"",
+      "api": "layout=\"iconCards\" variant=\"brand\"",
       "copy": "copyBrand",
       "group": 2,
       "layout": "iconCards",
@@ -453,7 +453,7 @@
     },
     {
       "align": "center",
-      "api": "layout=\"centeredMap\" tone=\"plain\"",
+      "api": "layout=\"centeredMap\" variant=\"default\"",
       "copy": "copyPlain",
       "group": 3,
       "layout": "centeredMap",
@@ -463,7 +463,7 @@
     },
     {
       "align": "center",
-      "api": "layout=\"centeredMap\" tone=\"soft\"",
+      "api": "layout=\"centeredMap\" variant=\"soft\"",
       "copy": "copySoft",
       "group": 3,
       "layout": "centeredMap",
@@ -473,7 +473,7 @@
     },
     {
       "align": "start",
-      "api": "layout=\"featureTabsWithMap\" tone=\"plain\"",
+      "api": "layout=\"featureTabsWithMap\" variant=\"default\"",
       "copy": "copyPlain",
       "group": 3,
       "layout": "featureTabsWithMap",
@@ -483,7 +483,7 @@
     },
     {
       "align": "center",
-      "api": "layout=\"featureTabsWithMap\" tone=\"soft\"",
+      "api": "layout=\"featureTabsWithMap\" variant=\"soft\"",
       "copy": "copySoft",
       "group": 3,
       "layout": "featureTabsWithMap",
@@ -493,7 +493,7 @@
     },
     {
       "align": "start",
-      "api": "layout=\"vectorMap\" tone=\"plain\"",
+      "api": "layout=\"vectorMap\" variant=\"default\"",
       "copy": "copyPlain",
       "group": 3,
       "layout": "vectorMap",
@@ -503,7 +503,7 @@
     },
     {
       "align": "center",
-      "api": "layout=\"vectorMap\" tone=\"soft\"",
+      "api": "layout=\"vectorMap\" variant=\"soft\"",
       "copy": "copySoft",
       "group": 3,
       "layout": "vectorMap",
@@ -515,7 +515,7 @@
   "copyPlain": {
     "eyebrow": "GET IN TOUCH",
     "title": "Let's start a conversation",
-    "supporting": "Tell us what you are building and we will reply within one business day.",
+    "description": "Tell us what you are building and we will reply within one business day.",
     "submitLabel": "Send message",
     "linkAction": "Open",
     "confirmation": "Thanks. Your message is on its way.",
@@ -560,7 +560,11 @@
         "label": "+1 212 555 0148",
         "detail": "Sales and support"
       },
-      { "id": "address", "label": "128 Grand Street", "detail": "Brooklyn, NY" }
+      {
+        "id": "address",
+        "label": "128 Grand Street",
+        "detail": "Brooklyn, NY"
+      }
     ],
     "items": [
       {
@@ -600,7 +604,7 @@
   "copySoft": {
     "eyebrow": "WE ARE HERE",
     "title": "Questions? We are listening.",
-    "supporting": "Send a note, call the team, or stop by the studio. We are happy to help.",
+    "description": "Send a note, call the team, or stop by the studio. We are happy to help.",
     "submitLabel": "Contact us",
     "linkAction": "View",
     "confirmation": "Message received. We will be in touch soon.",
@@ -635,8 +639,16 @@
       }
     ],
     "links": [
-      { "id": "email", "label": "team@example.com", "detail": "Partnerships" },
-      { "id": "phone", "label": "+1 415 555 0192", "detail": "Client care" },
+      {
+        "id": "email",
+        "label": "team@example.com",
+        "detail": "Partnerships"
+      },
+      {
+        "id": "phone",
+        "label": "+1 415 555 0192",
+        "detail": "Client care"
+      },
       {
         "id": "address",
         "label": "42 Market Street",
@@ -681,7 +693,7 @@
   "copyBrand": {
     "eyebrow": "SAY HELLO",
     "title": "Let's make it happen",
-    "supporting": "Share your idea with our team and we will get back to you quickly.",
+    "description": "Share your idea with our team and we will get back to you quickly.",
     "submitLabel": "Get in touch",
     "linkAction": "Go",
     "confirmation": "All set. Expect a reply shortly.",
@@ -721,8 +733,16 @@
         "label": "hello@brightside.example",
         "detail": "New business"
       },
-      { "id": "phone", "label": "+1 646 555 0117", "detail": "24 hour line" },
-      { "id": "address", "label": "200 Park Avenue", "detail": "New York, NY" }
+      {
+        "id": "phone",
+        "label": "+1 646 555 0117",
+        "detail": "24 hour line"
+      },
+      {
+        "id": "address",
+        "label": "200 Park Avenue",
+        "detail": "New York, NY"
+      }
     ],
     "items": [
       {

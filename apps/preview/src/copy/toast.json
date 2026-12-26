@@ -3,9 +3,18 @@
   "description": "A note at the bottom of the screen. It leaves on its own, or you can close it.",
   "showcaseTitle": "Invoices",
   "showcaseInvoices": [
-    { "company": "Juniper Bakery", "amount": "$1,450 · paid 4 March 2027" },
-    { "company": "Tidewell Dental", "amount": "$620 · paid 9 March 2027" },
-    { "company": "Marlow Print", "amount": "$85 · paid 12 March 2027" }
+    {
+      "company": "Juniper Bakery",
+      "amount": "$1,450 · paid 4 March 2027"
+    },
+    {
+      "company": "Tidewell Dental",
+      "amount": "$620 · paid 9 March 2027"
+    },
+    {
+      "company": "Marlow Print",
+      "amount": "$85 · paid 12 March 2027"
+    }
   ],
   "showcaseArchive": "Archive",
   "showcaseToastTitle": "Invoice archived",
@@ -88,7 +97,7 @@
     {
       "name": "Toast variant",
       "kind": "default | gray | brand | destructive | warning | success",
-      "notes": "Uses the size or look named default when left out."
+      "notes": "Default default."
     },
     {
       "name": "Toast progressPortion",

@@ -9,7 +9,7 @@ export function CalendarSample() {
       sampleHeight={calendarSampleHeight}
       sampleWidth={calendarSampleWidth}
     >
-      <Calendar entrance="none" selected={dayInFourWeekMonth} />
+      <Calendar entrance="none" value={dayInFourWeekMonth} />
     </FittedSample>
   )
 }

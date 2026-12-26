@@ -12,7 +12,7 @@ export function DropdownMenuSample() {
       <Button
         entrance="none"
         label={copy.trigger}
-        size="small"
+        size="sm"
         variant="outline"
       />
       <View style={looks.menu}>

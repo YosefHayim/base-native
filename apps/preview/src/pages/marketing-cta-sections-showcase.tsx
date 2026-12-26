@@ -31,7 +31,7 @@ export function MarketingCtaSectionsShowcase() {
     <MarketingSheet isFlush>
       <MarketingCtaSections
         content={content}
-        design="simpleCentered"
+        layout="simpleCentered"
         entrance="none"
         onPrimaryPress={handlePrimaryPress}
         onSecondaryPress={handleSecondaryPress}

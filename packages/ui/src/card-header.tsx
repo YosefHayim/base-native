@@ -38,12 +38,12 @@ interface CardHeaderProps {
   primaryLabel: string
   secondaryLabel: string
   style?: StyleProp<ViewStyle>
-  supporting: string
+  description: string
   title: string
   entrance?: EntrancePreset
-  onPressPrimary?: () => void
-  onPressSecondary?: () => void
-  onSelectMenuAction?: (actionId: string) => void
+  onPrimaryPress?: () => void
+  onSecondaryPress?: () => void
+  onMenuActionPress?: (actionId: string) => void
 }
 
 interface HeaderButton {
@@ -76,7 +76,7 @@ function showHeaderButton(button: HeaderButton) {
       key={button.id}
       label={button.label}
       onPress={button.onPress}
-      size="small"
+      size="sm"
       variant={button.variant}
     />
   )
@@ -90,23 +90,23 @@ export function CardHeader({
   primaryLabel,
   secondaryLabel,
   style,
-  supporting,
+  description,
   title,
   entrance = 'rise',
-  onPressPrimary = ignorePress,
-  onPressSecondary = ignorePress,
-  onSelectMenuAction = ignorePress,
+  onPrimaryPress = ignorePress,
+  onSecondaryPress = ignorePress,
+  onMenuActionPress = ignorePress,
 }: CardHeaderProps) {
   const looks = useLooks(describeLooks)
   const shownPicture = showPicture(picture)
 
   function showMenuAction(action: CardHeaderMenuAction) {
     function selectAction() {
-      onSelectMenuAction(action.id)
+      onMenuActionPress(action.id)
     }
 
     return (
-      <DropdownMenuItem key={action.id} onSelect={selectAction}>
+      <DropdownMenuItem key={action.id} onPress={selectAction}>
         {action.label}
       </DropdownMenuItem>
     )
@@ -116,13 +116,13 @@ export function CardHeader({
     {
       id: 'secondary',
       label: secondaryLabel,
-      onPress: onPressSecondary,
+      onPress: onSecondaryPress,
       variant: 'secondary',
     },
     {
       id: 'primary',
       label: primaryLabel,
-      onPress: onPressPrimary,
+      onPress: onPrimaryPress,
       variant: 'primary',
     },
   ]
@@ -139,7 +139,7 @@ export function CardHeader({
               <Badge variant="secondary">{badgeLabel}</Badge>
             </View>
 
-            <Text style={looks.supporting}>{supporting}</Text>
+            <Text style={looks.supporting}>{description}</Text>
           </View>
         </View>
 

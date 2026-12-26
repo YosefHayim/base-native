@@ -93,8 +93,8 @@ export function StayScreen({
         <Calendar
           entrance="none"
           mode="range"
-          selected={stay.dates}
-          onSelect={handleDatesChange}
+          value={stay.dates}
+          onValueChange={handleDatesChange}
         />
       </FileMark>
 
@@ -107,8 +107,8 @@ export function StayScreen({
         <FileMark fileName="switch.tsx" {...marking}>
           <Switch
             entrance="none"
-            isOn={stay.hasPickup}
-            onToggle={handlePickupChange}
+            checked={stay.hasPickup}
+            onCheckedChange={handlePickupChange}
           />
         </FileMark>
       </View>
@@ -128,7 +128,7 @@ export function StayScreen({
           <Button
             entrance="none"
             label={copy.cancel}
-            size="large"
+            size="lg"
             variant="outline"
             onPress={handleCancel}
           />
@@ -136,9 +136,9 @@ export function StayScreen({
         {stay.isBooked == false && (
           <Button
             entrance="none"
-            isDisabled={nightCount == 0}
+            disabled={nightCount == 0}
             label={copy.book}
-            size="large"
+            size="lg"
             onPress={handleBook}
           />
         )}

@@ -8,19 +8,19 @@ export function MaskedFieldSample() {
   return (
     <View style={looks.form}>
       <MaskedField
-        digits="4155550134"
+        value="4155550134"
         entrance="none"
         label={copy.phone}
-        maskKind="phone"
-        onType={ignoreTyping}
+        kind="phone"
+        onChangeText={ignoreTyping}
         placeholder={copy.phonePlaceholder}
       />
       <MaskedField
-        digits="12252026"
+        value="12252026"
         entrance="none"
         label={copy.date}
-        maskKind="date"
-        onType={ignoreTyping}
+        kind="date"
+        onChangeText={ignoreTyping}
         placeholder={copy.datePlaceholder}
       />
     </View>

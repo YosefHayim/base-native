@@ -16,18 +16,18 @@ import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
 type BreadcrumbDivider = 'chevron' | 'slash'
-type BreadcrumbLook = 'text' | 'line' | 'button'
+type BreadcrumbVariant = 'text' | 'line' | 'button'
 
 interface BreadcrumbShare {
   divider: BreadcrumbDivider
-  look: BreadcrumbLook
+  look: BreadcrumbVariant
 }
 
 interface BreadcrumbProps {
   children: ReactNode
   style?: StyleProp<ViewStyle>
   divider?: BreadcrumbDivider
-  look?: BreadcrumbLook
+  variant?: BreadcrumbVariant
   entrance?: EntrancePreset
 }
 
@@ -77,12 +77,12 @@ export function Breadcrumb({
   children,
   style,
   divider = 'chevron',
-  look = 'text',
+  variant = 'text',
   entrance = 'rise',
 }: BreadcrumbProps) {
   const looks = useLooks(describeLooks)
-  const share: BreadcrumbShare = { divider, look }
-  const trailLook = pickTrailLook(look, style, looks)
+  const share: BreadcrumbShare = { divider, look: variant }
+  const trailLook = pickTrailLook(variant, style, looks)
 
   const isTrailLookMissing = trailLook == null
 
@@ -301,7 +301,7 @@ function describeLooks(theme: Theme) {
 type Looks = ReturnType<typeof describeLooks>
 
 function pickTrailLook(
-  look: BreadcrumbLook,
+  look: BreadcrumbVariant,
   style: StyleProp<ViewStyle> | undefined,
   looks: Looks,
 ): StyleProp<ViewStyle> | null {
@@ -321,7 +321,7 @@ function pickTrailLook(
 }
 
 function pickCrumbLook(
-  look: BreadcrumbLook,
+  look: BreadcrumbVariant,
   style: StyleProp<ViewStyle> | undefined,
   looks: Looks,
 ): StyleProp<ViewStyle> {

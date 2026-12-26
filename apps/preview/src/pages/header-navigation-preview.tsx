@@ -59,7 +59,7 @@ function showHeaderTier(sample: HeaderTierSample) {
           primaryAction={copy.newNote}
           productName={copy.productName}
           secondaryAction={copy.invite}
-          tier={sample.tier}
+          layout={sample.tier}
         />
       </View>
     </SampleCase>

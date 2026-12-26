@@ -17,7 +17,7 @@ export function ActivityGaugeSample() {
       <ActivityGauge
         entrance="none"
         rings={sampleRings}
-        subtitle={copy.centerSubtitle}
+        description={copy.centerSubtitle}
         title={copy.centerTitle}
       />
     </FittedSample>

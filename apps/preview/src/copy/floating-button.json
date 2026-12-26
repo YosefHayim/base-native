@@ -48,7 +48,7 @@
       "notes": "Called when the second button is used."
     },
     {
-      "name": "isDisabled",
+      "name": "disabled",
       "kind": "boolean",
       "notes": "Default false. When true, the main press does not run."
     },

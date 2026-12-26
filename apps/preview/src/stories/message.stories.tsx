@@ -123,7 +123,7 @@ function ReceiptMessage({ sample }: ReceiptMessageProps) {
         <Text style={looks.note}>{sample.note}</Text>
 
         <MessageFooter>
-          <MessageStatus label={sample.mark} receipt={sample.receipt} />
+          <MessageStatus label={sample.mark} status={sample.receipt} />
         </MessageFooter>
       </MessageContent>
     </Message>

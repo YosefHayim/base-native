@@ -71,9 +71,7 @@ function ConnectButton({ isConnected, onPress }: ConnectButtonProps) {
 
   const label = readLabel()
 
-  return (
-    <Button label={label} size="small" variant="outline" onPress={onPress} />
-  )
+  return <Button label={label} size="sm" variant="outline" onPress={onPress} />
 }
 
 const looks = StyleSheet.create({

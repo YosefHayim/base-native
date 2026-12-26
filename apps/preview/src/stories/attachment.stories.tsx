@@ -37,7 +37,7 @@ function AttachmentSample({
   description,
 }: AttachmentSampleProps) {
   return (
-    <Attachment state={phase}>
+    <Attachment status={phase}>
       <AttachmentContent>
         <AttachmentTitle>{title}</AttachmentTitle>
         <AttachmentDescription>{description}</AttachmentDescription>

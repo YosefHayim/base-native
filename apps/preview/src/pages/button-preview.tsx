@@ -44,7 +44,7 @@ function showLook(sample: LookSample) {
     >
       <Button
         entrance="none"
-        isDisabled={sample.isDisabled}
+        disabled={sample.isDisabled}
         label={sample.label}
         variant={sample.variant}
         onPress={ignorePress}
@@ -192,23 +192,23 @@ const SIZE_SAMPLES: readonly SizeSample[] = [
     id: 'extraSmall',
     name: en.buttonExtraSmall,
     wordLabel: en.buttonExtraSmall,
-    wordSize: 'extraSmall',
-    iconSize: 'iconExtraSmall',
+    wordSize: 'xs',
+    iconSize: 'icon-xs',
     api: en.buttonApiExtraSmallPair,
   },
   {
     id: 'small',
     name: en.buttonSmall,
     wordLabel: en.buttonSmall,
-    wordSize: 'small',
-    iconSize: 'iconSmall',
+    wordSize: 'sm',
+    iconSize: 'icon-sm',
     api: en.buttonApiSmallPair,
   },
   {
     id: 'medium',
     name: en.buttonMedium,
     wordLabel: en.buttonMedium,
-    wordSize: 'medium',
+    wordSize: 'md',
     iconSize: 'icon',
     api: en.buttonApiMediumPair,
   },
@@ -216,8 +216,8 @@ const SIZE_SAMPLES: readonly SizeSample[] = [
     id: 'large',
     name: en.buttonLarge,
     wordLabel: en.buttonLarge,
-    wordSize: 'large',
-    iconSize: 'iconLarge',
+    wordSize: 'lg',
+    iconSize: 'icon-lg',
     api: en.buttonApiLargePair,
   },
 ]
@@ -229,7 +229,7 @@ const MIX_SAMPLES: readonly MixSample[] = [
     label: en.buttonDestructive,
     api: en.buttonApiDestructiveLarge,
     variant: 'destructive',
-    size: 'large',
+    size: 'lg',
   },
   {
     id: 'outlineSmall',
@@ -237,7 +237,7 @@ const MIX_SAMPLES: readonly MixSample[] = [
     label: en.buttonOutline,
     api: en.buttonApiOutlineSmall,
     variant: 'outline',
-    size: 'small',
+    size: 'sm',
   },
   {
     id: 'ghostIcon',
@@ -253,6 +253,6 @@ const MIX_SAMPLES: readonly MixSample[] = [
     label: en.buttonLinkLook,
     api: en.buttonApiLinkExtraSmall,
     variant: 'link',
-    size: 'extraSmall',
+    size: 'xs',
   },
 ]

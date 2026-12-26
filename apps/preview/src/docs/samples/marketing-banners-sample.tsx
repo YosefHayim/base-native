@@ -16,8 +16,8 @@ export function MarketingBannersSample() {
         eyebrow={copy.eyebrow}
         primaryLabel={copy.primaryLabel}
         secondaryLabel={copy.secondaryLabel}
-        supporting={copy.supporting}
-        theme="default"
+        description={copy.supporting}
+        variant="default"
         title={copy.headline}
         width="standard"
       />

@@ -5,35 +5,35 @@ import { pickSpeedDialTap } from './speed-dial'
 function opensFromTheRoundButton() {
   const afterTap = pickSpeedDialTap('round', false)
 
-  expect(afterTap.isOpen).toBe(true)
+  expect(afterTap.open).toBe(true)
   expect(afterTap.runsButton).toBe(false)
 }
 
 function closesFromTheRoundButton() {
   const afterTap = pickSpeedDialTap('round', true)
 
-  expect(afterTap.isOpen).toBe(false)
+  expect(afterTap.open).toBe(false)
   expect(afterTap.runsButton).toBe(false)
 }
 
 function runsAndClosesFromAButton() {
   const afterTap = pickSpeedDialTap('labeled', true)
 
-  expect(afterTap.isOpen).toBe(false)
+  expect(afterTap.open).toBe(false)
   expect(afterTap.runsButton).toBe(true)
 }
 
 function runsFromAButtonWhileShut() {
   const afterTap = pickSpeedDialTap('labeled', false)
 
-  expect(afterTap.isOpen).toBe(false)
+  expect(afterTap.open).toBe(false)
   expect(afterTap.runsButton).toBe(true)
 }
 
 function closesFromTheScrim() {
   const afterTap = pickSpeedDialTap('scrim', true)
 
-  expect(afterTap.isOpen).toBe(false)
+  expect(afterTap.open).toBe(false)
   expect(afterTap.runsButton).toBe(false)
 }
 

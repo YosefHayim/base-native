@@ -110,7 +110,7 @@ function InvoiceRow({ invoice, onArchive }: InvoiceRowProps) {
         entrance="none"
         label={copy.showcaseArchive}
         onPress={handleArchive}
-        size="small"
+        size="sm"
         variant="outline"
       />
     </View>

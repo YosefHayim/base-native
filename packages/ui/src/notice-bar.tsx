@@ -20,14 +20,15 @@ import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'
 
-export type NoticeTone = 'neutral' | 'info' | 'success' | 'warning' | 'danger'
+export type NoticeVariant =
+  'default' | 'info' | 'success' | 'warning' | 'destructive'
 
 interface NoticeBarProps {
   message: string
-  tone?: NoticeTone
+  variant?: NoticeVariant
   icon?: IconName | null
   closeLabel?: string | null
-  onCloseNotice?: (() => void) | null
+  onClose?: (() => void) | null
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
@@ -77,10 +78,10 @@ const ANY_LINE_COUNT = 0
 
 export function NoticeBar({
   message,
-  tone = 'neutral',
+  variant = 'default',
   icon = null,
   closeLabel = null,
-  onCloseNotice = null,
+  onClose = null,
   style,
   entrance = 'rise',
 }: NoticeBarProps) {
@@ -91,8 +92,8 @@ export function NoticeBar({
   const [laneWidth, setLaneWidth] = useState(0)
   const [messageWidth, setMessageWidth] = useState(0)
   const [shift] = useState(createNoticeShift)
-  const chosenLook = pickNoticeLook(tone, looks)
-  const inkColor = readNoticeInkColor(tone, theme)
+  const chosenLook = pickNoticeLook(variant, looks)
+  const inkColor = readNoticeInkColor(variant, theme)
   const noticeTravel = pickNoticeTravel(
     messageWidth,
     laneWidth,
@@ -127,13 +128,13 @@ export function NoticeBar({
   function hideNotice() {
     setIsNoticeShown(false)
 
-    const isCloseMissing = onCloseNotice == null
+    const isCloseMissing = onClose == null
 
     if (isCloseMissing) {
       return
     }
 
-    onCloseNotice()
+    onClose()
   }
 
   useEffect(
@@ -433,9 +434,9 @@ export function pickNoticeTravel(
   return { distance: 0, scrolls: false }
 }
 
-function pickNoticeLook(tone: NoticeTone, looks: Looks): NoticeLook {
+function pickNoticeLook(tone: NoticeVariant, looks: Looks): NoticeLook {
   switch (tone) {
-    case 'neutral':
+    case 'default':
       return {
         ink: looks.neutralInk,
         plate: looks.neutralPlate,
@@ -460,7 +461,7 @@ function pickNoticeLook(tone: NoticeTone, looks: Looks): NoticeLook {
         plate: looks.warningPlate,
       }
 
-    case 'danger':
+    case 'destructive':
       return {
         ink: looks.dangerInk,
         plate: looks.dangerPlate,
@@ -468,9 +469,9 @@ function pickNoticeLook(tone: NoticeTone, looks: Looks): NoticeLook {
   }
 }
 
-function readNoticeInkColor(tone: NoticeTone, theme: Theme): string {
+function readNoticeInkColor(tone: NoticeVariant, theme: Theme): string {
   switch (tone) {
-    case 'neutral':
+    case 'default':
       return theme.foreground
 
     case 'info':
@@ -482,7 +483,7 @@ function readNoticeInkColor(tone: NoticeTone, theme: Theme): string {
     case 'warning':
       return theme.foreground
 
-    case 'danger':
+    case 'destructive':
       return theme.destructive
   }
 }

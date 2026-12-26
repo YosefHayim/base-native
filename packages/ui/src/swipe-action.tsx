@@ -30,13 +30,13 @@ export interface SwipeButton {
 
 interface SwipeActionProps {
   title: string
-  detail: string
+  description: string
   leadingButtons?: readonly SwipeButton[]
   trailingButtons?: readonly SwipeButton[]
   rest?: SwipeRest
   defaultRest?: SwipeRest
   onRestChange?: (nextRest: SwipeRest) => void
-  onPressButton?: (buttonName: string) => void
+  onButtonPress?: (buttonName: string) => void
   entrance?: EntrancePreset
   style?: StyleProp<ViewStyle>
 }
@@ -99,13 +99,13 @@ export function pickSwipeRest(release: SwipeRelease): SwipeRest {
 
 export function SwipeAction({
   title,
-  detail,
+  description,
   leadingButtons = EMPTY_BUTTONS,
   trailingButtons = EMPTY_BUTTONS,
   rest,
   defaultRest,
   onRestChange,
-  onPressButton,
+  onButtonPress,
   entrance = 'rise',
   style,
 }: SwipeActionProps) {
@@ -164,7 +164,7 @@ export function SwipeAction({
   const hasLeadingButtons = leadingButtons.length > 0
   const hasTrailingButtons = trailingButtons.length > 0
   const sendRest = onRestChange ?? null
-  const sendPress = onPressButton ?? null
+  const sendPress = onButtonPress ?? null
 
   useLayoutEffect(
     function listenForOffset() {
@@ -507,7 +507,7 @@ export function SwipeAction({
           <View {...dragHandlers} style={faceLook}>
             <Animated.View style={[looks.words, wordLook]}>
               <Text style={looks.title}>{title}</Text>
-              <Text style={looks.detail}>{detail}</Text>
+              <Text style={looks.detail}>{description}</Text>
             </Animated.View>
           </View>
 

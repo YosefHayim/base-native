@@ -46,18 +46,18 @@ export function TextFieldShowcase() {
         entrance="none"
         label={copy.showcaseNameLabel}
         placeholder={copy.showcaseNamePlaceholder}
-        typedText={name}
-        onType={setName}
+        value={name}
+        onChangeText={setName}
       />
 
       <TextField
         entrance="none"
-        fieldKind="email"
-        isInvalid={isEmailUnfinished}
+        kind="email"
+        invalid={isEmailUnfinished}
         label={copy.showcaseEmailLabel}
         placeholder={copy.showcaseEmailPlaceholder}
-        typedText={email}
-        onType={setEmail}
+        value={email}
+        onChangeText={setEmail}
       />
 
       {isEmailUnfinished && (
@@ -66,7 +66,7 @@ export function TextFieldShowcase() {
 
       <Button
         entrance="none"
-        isDisabled={hasEnding == false || name == ''}
+        disabled={hasEnding == false || name == ''}
         label={copy.showcaseSend}
         onPress={handleSend}
       />

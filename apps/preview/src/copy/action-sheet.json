@@ -16,7 +16,7 @@
   "panelTitle": "Panel",
   "panelNote": "The open list, with a delete choice and one that is turned off. The button opens it again.",
   "openName": "Open panel",
-  "openApi": "isDocked\ntone=\"destructive\"\nisDisabled",
+  "openApi": "docked\nvariant=\"destructive\"\ndisabled",
   "closedName": "Closed trigger",
   "closedApi": "ActionSheetTrigger",
   "trigger": "Open",
@@ -96,7 +96,7 @@
       "notes": "The choices and the cancel choice."
     },
     {
-      "name": "ActionSheetPanel isDocked",
+      "name": "ActionSheetPanel docked",
       "kind": "boolean",
       "notes": "Default false. Draws the panel in the page instead of a modal."
     },
@@ -121,12 +121,12 @@
       "notes": "The choice name."
     },
     {
-      "name": "ActionSheetChoice tone",
-      "kind": "plain | destructive",
-      "notes": "Default plain. Destructive draws in red."
+      "name": "ActionSheetChoice variant",
+      "kind": "default | destructive",
+      "notes": "Default default. Destructive draws in red."
     },
     {
-      "name": "ActionSheetChoice isDisabled",
+      "name": "ActionSheetChoice disabled",
       "kind": "boolean",
       "notes": "Default false. A disabled choice does nothing."
     },

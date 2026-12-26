@@ -1,13 +1,13 @@
 import {
+  type MarketingContentLayout,
   MarketingContentSection,
-  type MarketingContentVariant,
 } from 'base-native/marketing-content-rich-text-sections'
 import copy from '@/copy/marketing-content-rich-text-sections.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
 interface PreviewGroup {
   id: keyof typeof copy.groups
-  variants: readonly MarketingContentVariant[]
+  variants: readonly MarketingContentLayout[]
 }
 
 const PREVIEW_GROUPS: readonly PreviewGroup[] = [
@@ -48,7 +48,7 @@ const PREVIEW_GROUPS: readonly PreviewGroup[] = [
   },
 ]
 
-function showSample(variant: MarketingContentVariant) {
+function showSample(variant: MarketingContentLayout) {
   const sample = copy.samples[variant]
 
   return (
@@ -56,7 +56,7 @@ function showSample(variant: MarketingContentVariant) {
       <MarketingContentSection
         content={sample.content}
         entrance="none"
-        variant={variant}
+        layout={variant}
       />
     </SampleCase>
   )

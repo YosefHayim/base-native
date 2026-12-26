@@ -66,7 +66,7 @@ function CurrencyRow({ currency, isChosen, onChoose }: CurrencyRowProps) {
       style={pickRowLook()}
       onPress={handlePress}
     >
-      <Flag code={currency.code} entrance="none" shape="circle" size="l" />
+      <Flag code={currency.code} entrance="none" shape="circle" size="lg" />
       <Text style={looks.name}>{currency.title}</Text>
     </Pressable>
   )

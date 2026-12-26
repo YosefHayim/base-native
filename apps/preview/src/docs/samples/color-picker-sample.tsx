@@ -13,7 +13,7 @@ export function ColorPickerSample() {
     <ClippedSample sampleWidth={colorPickerWidth}>
       <ColorPicker
         entrance="none"
-        startingName={copy.fieldSwatch.name}
+        defaultValue={copy.fieldSwatch.name}
         swatches={fieldSwatches}
       >
         <ColorPickerField />

@@ -46,26 +46,26 @@ export function MaskedFieldShowcase() {
       <Text style={looks.title}>{copy.showcaseTitle}</Text>
 
       <MaskedField
-        digits={birthDate}
+        value={birthDate}
         entrance="none"
         label={copy.showcaseDateLabel}
-        maskKind="date"
+        kind="date"
         placeholder={copy.datePlaceholder}
-        onType={setBirthDate}
+        onChangeText={setBirthDate}
       />
 
       <MaskedField
-        digits={phone}
+        value={phone}
         entrance="none"
         label={copy.showcasePhoneLabel}
-        maskKind="phone"
+        kind="phone"
         placeholder={copy.phonePlaceholder}
-        onType={setPhone}
+        onChangeText={setPhone}
       />
 
       <Button
         entrance="none"
-        isDisabled={isComplete == false}
+        disabled={isComplete == false}
         label={copy.showcaseCheckIn}
         onPress={handleCheckIn}
       />

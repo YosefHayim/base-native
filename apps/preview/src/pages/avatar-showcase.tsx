@@ -69,7 +69,7 @@ export function AvatarShowcase() {
           onPress={function pressPerson() {
             toggleReviewer(person.name)
           }}
-          size="small"
+          size="sm"
           variant="outline"
         />
       </View>

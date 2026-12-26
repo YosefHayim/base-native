@@ -34,7 +34,7 @@ export function ActivityFeedShowcase() {
         />
         <ActivityFeedItem
           action={copy.showcaseCoupleAction}
-          isUnread
+          unread
           message={copy.showcaseCoupleNote}
           personName={copy.showcaseCouple}
           timeLabel={copy.showcaseCoupleTime}

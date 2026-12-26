@@ -112,23 +112,23 @@ export function ImageViewerPreview() {
 
             <ImageViewer
               entrance="none"
-              isOpen={isFrameOpen}
+              open={isFrameOpen}
               labels={copy.labels}
               onOpenChange={handleFrameOpenChange}
-              onPlaceChange={handleFramePlaceChange}
+              onIndexChange={handleFramePlaceChange}
               pictures={copy.pictures}
-              place={framePlace}
+              index={framePlace}
               stage="frame"
             />
 
             <ImageViewer
               entrance="none"
-              isOpen={isScreenOpen}
+              open={isScreenOpen}
               labels={copy.labels}
               onOpenChange={handleScreenOpenChange}
-              onPlaceChange={handleScreenPlaceChange}
+              onIndexChange={handleScreenPlaceChange}
               pictures={copy.pictures}
-              place={screenPlace}
+              index={screenPlace}
               stage="screen"
             />
           </View>

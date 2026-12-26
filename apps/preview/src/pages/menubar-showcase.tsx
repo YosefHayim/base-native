@@ -63,9 +63,7 @@ export function MenubarShowcase() {
           <MenubarMenu>
             <MenubarTrigger>{copy.showcaseFile}</MenubarTrigger>
             <MenubarContent>
-              <MenubarItem onSelect={toggleFinal}>
-                {readSignLabel()}
-              </MenubarItem>
+              <MenubarItem onPress={toggleFinal}>{readSignLabel()}</MenubarItem>
             </MenubarContent>
           </MenubarMenu>
 

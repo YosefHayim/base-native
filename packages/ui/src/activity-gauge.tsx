@@ -11,7 +11,7 @@ import { Entrance, type EntrancePreset } from './entrance'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
-export type ActivityGaugeSize = 'extraSmall' | 'small' | 'medium' | 'large'
+export type ActivityGaugeSize = 'xs' | 'sm' | 'md' | 'lg'
 
 export interface ActivityGaugeRing {
   amount: number
@@ -23,7 +23,7 @@ interface ActivityGaugeProps {
   rings: readonly ActivityGaugeRing[]
   size?: ActivityGaugeSize
   style?: StyleProp<ViewStyle>
-  subtitle: string
+  description: string
   title: string
   entrance?: EntrancePreset
 }
@@ -131,9 +131,9 @@ function showLegendRow(ring: ActivityGaugeRingDrawn) {
 
 export function ActivityGauge({
   rings,
-  size = 'medium',
+  size = 'md',
   style,
-  subtitle,
+  description,
   title,
   entrance = 'rise',
 }: ActivityGaugeProps) {
@@ -153,7 +153,7 @@ export function ActivityGauge({
     theme,
   )
 
-  const gaugeLabel = readGaugeLabel({ rings, subtitle, title })
+  const gaugeLabel = readGaugeLabel({ rings, subtitle: description, title })
 
   function drawRing(
     ring: ActivityGaugeRing,
@@ -211,7 +211,7 @@ export function ActivityGauge({
             style={[StyleSheet.absoluteFill, looks.center]}
           >
             <Text style={[looks.title, titleLook]}>{title}</Text>
-            <Text style={[looks.subtitle, subtitleLook]}>{subtitle}</Text>
+            <Text style={[looks.subtitle, subtitleLook]}>{description}</Text>
           </View>
         </View>
 
@@ -284,16 +284,16 @@ function readGaugeSide(size: ActivityGaugeSize): number {
   const largeSide = 340
 
   switch (size) {
-    case 'extraSmall':
+    case 'xs':
       return extraSmallSide
 
-    case 'small':
+    case 'sm':
       return smallSide
 
-    case 'medium':
+    case 'md':
       return mediumSide
 
-    case 'large':
+    case 'lg':
       return largeSide
   }
 }
@@ -305,32 +305,32 @@ function readRingStroke(size: ActivityGaugeSize): number {
   const largeStroke = 16
 
   switch (size) {
-    case 'extraSmall':
+    case 'xs':
       return extraSmallStroke
 
-    case 'small':
+    case 'sm':
       return smallStroke
 
-    case 'medium':
+    case 'md':
       return mediumStroke
 
-    case 'large':
+    case 'lg':
       return largeStroke
   }
 }
 
 function readTitleSize(size: ActivityGaugeSize, theme: Theme): number {
   switch (size) {
-    case 'extraSmall':
+    case 'xs':
       return theme.bodySize
 
-    case 'small':
+    case 'sm':
       return theme.titleSize
 
-    case 'medium':
+    case 'md':
       return theme.titleSize
 
-    case 'large':
+    case 'lg':
       return theme.pageTitleSize
   }
 }

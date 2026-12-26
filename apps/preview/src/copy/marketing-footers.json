@@ -23,27 +23,54 @@
           "id": "product",
           "title": "Product",
           "links": [
-            { "id": "week", "label": "Week view" },
-            { "id": "goals", "label": "Goals" },
-            { "id": "pricing", "label": "Pricing" }
+            {
+              "id": "week",
+              "label": "Week view"
+            },
+            {
+              "id": "goals",
+              "label": "Goals"
+            },
+            {
+              "id": "pricing",
+              "label": "Pricing"
+            }
           ]
         },
         {
           "id": "learn",
           "title": "Learn",
           "links": [
-            { "id": "guides", "label": "Guides" },
-            { "id": "journal", "label": "Journal" },
-            { "id": "help", "label": "Help" }
+            {
+              "id": "guides",
+              "label": "Guides"
+            },
+            {
+              "id": "journal",
+              "label": "Journal"
+            },
+            {
+              "id": "help",
+              "label": "Help"
+            }
           ]
         },
         {
           "id": "company",
           "title": "Company",
           "links": [
-            { "id": "team", "label": "Team" },
-            { "id": "careers", "label": "Careers" },
-            { "id": "contact", "label": "Contact" }
+            {
+              "id": "team",
+              "label": "Team"
+            },
+            {
+              "id": "careers",
+              "label": "Careers"
+            },
+            {
+              "id": "contact",
+              "label": "Contact"
+            }
           ]
         }
       ],
@@ -224,13 +251,13 @@
       "Small branded footer 04"
     ]
   },
-  "largeApi": "MarketingFooter variant=\"large-01\"\nMarketingFooterBrand\nMarketingFooterLinks\nMarketingFooterMeta",
-  "smallApi": "MarketingFooter variant=\"small-01\"\nMarketingFooterBrand\nMarketingFooterMeta",
-  "largeBrandedApi": "MarketingFooter variant=\"largeBranded-01\"\npickToneInk('branded')",
-  "smallBrandedApi": "MarketingFooter variant=\"smallBranded-01\"\npickToneInk('branded')",
+  "largeApi": "MarketingFooter layout=\"large-01\"\nMarketingFooterBrand\nMarketingFooterLinks\nMarketingFooterMeta",
+  "smallApi": "MarketingFooter layout=\"small-01\"\nMarketingFooterBrand\nMarketingFooterMeta",
+  "largeBrandedApi": "MarketingFooter layout=\"largeBranded-01\"\npickToneInk('branded')",
+  "smallBrandedApi": "MarketingFooter layout=\"smallBranded-01\"\npickToneInk('branded')",
   "installCommand": "npx base-native add marketing-footers",
   "manualImport": "import { MarketingFooter } from 'base-native/marketing-footers'",
-  "codeSample": "import { MarketingFooter, type MarketingFooterCopy } from 'base-native/marketing-footers'\n\nexport function FooterSample({ copy }: { copy: MarketingFooterCopy }) {\n  return <MarketingFooter copy={copy} variant=\"large-01\" />\n}",
+  "codeSample": "import { MarketingFooter, type MarketingFooterCopy } from 'base-native/marketing-footers'\n\nexport function FooterSample({ copy }: { copy: MarketingFooterCopy }) {\n  return <MarketingFooter copy={copy} layout=\"large-01\" />\n}",
   "api": [
     {
       "name": "MarketingFooter copy",
@@ -238,8 +265,8 @@
       "notes": "Required. Every visible word and link group comes from this object."
     },
     {
-      "name": "MarketingFooter variant",
-      "kind": "MarketingFooterVariant",
+      "name": "MarketingFooter layout",
+      "kind": "MarketingFooterLayout",
       "notes": "Required. One of the forty large, small, branded or plain designs."
     },
     {
@@ -288,17 +315,17 @@
       "notes": "Legal links and the back-to-top line."
     },
     {
-      "name": "MarketingFooterBrand brandName, caption, isCentered",
+      "name": "MarketingFooterBrand brandName, caption, centered",
       "kind": "string, string | null, boolean",
       "notes": "Brand name, line under it, and whether to center them. Required."
     },
     {
-      "name": "MarketingFooterLinks groups, count, flow",
+      "name": "MarketingFooterLinks groups, count, layout",
       "kind": "FooterLinkGroup[], number, row | stack",
       "notes": "Link groups, how many show, and side by side or stacked. Required."
     },
     {
-      "name": "MarketingFooterNewsletter title, note, placeholder, actionLabel",
+      "name": "MarketingFooterNewsletter title, description, placeholder, actionLabel",
       "kind": "string",
       "notes": "Heading, note, sample email text and button words. Required."
     },
@@ -308,7 +335,7 @@
       "notes": "Which extra block shows, and the words for it. Required."
     },
     {
-      "name": "MarketingFooterMeta legalLinks, backToTopLabel, flow",
+      "name": "MarketingFooterMeta legalLinks, backToTopLabel, layout",
       "kind": "string[], string, row | stack",
       "notes": "Legal links, back-to-top words, and side by side or stacked. Required."
     },
@@ -318,8 +345,8 @@
       "notes": "Extra layout on the outside of each footer block."
     },
     {
-      "name": "Footer block tone",
-      "kind": "MarketingFooterTone",
+      "name": "Footer block variant",
+      "kind": "MarketingFooterVariant",
       "notes": "Required on each exported footer block."
     },
     {
@@ -329,7 +356,7 @@
     },
     {
       "name": "MARKETING_FOOTER_VARIANTS",
-      "kind": "readonly MarketingFooterVariant[]",
+      "kind": "readonly MarketingFooterLayout[]",
       "notes": "All forty variants in catalogue order."
     },
     {

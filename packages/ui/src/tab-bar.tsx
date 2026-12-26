@@ -31,9 +31,9 @@ export interface TabBarTab {
 
 interface TabBarProps {
   tabs: readonly TabBarTab[]
-  activeName?: string
-  defaultActiveName?: string
-  onActiveNameChange?: (nextName: string) => void
+  value?: string
+  defaultValue?: string
+  onValueChange?: (nextName: string) => void
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
@@ -107,14 +107,14 @@ function isPositiveCount(count: number | null): boolean {
 
 export function TabBar({
   tabs,
-  activeName: passedName,
-  defaultActiveName,
-  onActiveNameChange,
+  value: passedName,
+  defaultValue,
+  onValueChange,
   style,
   entrance = 'rise',
 }: TabBarProps) {
   const looks = useLooks(describeLooks)
-  const startingName = readStartingName(defaultActiveName)
+  const startingName = readStartingName(defaultValue)
   const [keptName, setKeptName] = useState(startingName)
   const [frames, setFrames] = useState<readonly TabBarFrame[]>([])
 
@@ -125,13 +125,13 @@ export function TabBar({
       setKeptName(nextName)
     }
 
-    const isMissingChange = onActiveNameChange == null
+    const isMissingChange = onValueChange == null
 
     if (isMissingChange) {
       return
     }
 
-    onActiveNameChange(nextName)
+    onValueChange(nextName)
   }
 
   function rememberTabFrame(nextFrame: TabBarFrame) {

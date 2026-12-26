@@ -12,22 +12,22 @@ import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
 
-export type SwitchSize = 'medium' | 'small'
+export type SwitchSize = 'md' | 'sm'
 
 interface SwitchProps {
-  isOn: boolean
-  onToggle: (nextIsOn: boolean) => void
-  isDisabled?: boolean
+  checked: boolean
+  onCheckedChange: (nextIsOn: boolean) => void
+  disabled?: boolean
   size?: SwitchSize
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
 
 export function Switch({
-  isOn,
-  onToggle,
-  isDisabled = false,
-  size = 'medium',
+  checked: isOn,
+  onCheckedChange,
+  disabled: isDisabled = false,
+  size = 'md',
   style,
   entrance = 'rise',
 }: SwitchProps) {
@@ -50,7 +50,7 @@ export function Switch({
       return
     }
 
-    onToggle(isOn == false)
+    onCheckedChange(isOn == false)
   }
 
   function pickTrackLook() {
@@ -165,7 +165,7 @@ type Looks = ReturnType<typeof describeLooks>
 
 function pickSwitchSize(size: SwitchSize, looks: Looks, theme: Theme) {
   switch (size) {
-    case 'small':
+    case 'sm':
       return {
         track: looks.trackSmall,
         thumb: looks.thumbSmall,
@@ -175,7 +175,7 @@ function pickSwitchSize(size: SwitchSize, looks: Looks, theme: Theme) {
           theme.switchInset * 2,
       }
 
-    case 'medium':
+    case 'md':
       return {
         track: looks.trackMedium,
         thumb: looks.thumbMedium,

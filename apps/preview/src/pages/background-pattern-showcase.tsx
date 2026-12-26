@@ -1,6 +1,6 @@
 import {
   BackgroundPattern,
-  type BackgroundPatternKind,
+  type BackgroundPatternVariant,
 } from 'base-native/background-pattern'
 import { Button, type ButtonVariant } from 'base-native/button'
 import { theme } from 'base-native/theme'
@@ -11,7 +11,7 @@ import copy from '@/copy/background-pattern.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
 
 interface Paper {
-  kind: BackgroundPatternKind
+  kind: BackgroundPatternVariant
   label: string
 }
 
@@ -25,7 +25,7 @@ const PAPERS: readonly Paper[] = [
 ]
 
 export function BackgroundPatternShowcase() {
-  const [chosenKind, setChosenKind] = useState<BackgroundPatternKind>('dots')
+  const [chosenKind, setChosenKind] = useState<BackgroundPatternVariant>('dots')
 
   const [pageWidth, setPageWidth] = useState(0)
 
@@ -45,7 +45,7 @@ export function BackgroundPatternShowcase() {
         key={paper.kind}
         label={paper.label}
         onPress={choosePaper}
-        size="small"
+        size="sm"
         variant={pickVariant(paper.kind == chosenKind)}
       />
     )
@@ -59,7 +59,7 @@ export function BackgroundPatternShowcase() {
         <BackgroundPattern
           entrance="none"
           height={PAGE_HEIGHT}
-          kind={chosenKind}
+          variant={chosenKind}
           width={pageWidth}
         />
       </View>

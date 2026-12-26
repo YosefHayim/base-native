@@ -75,9 +75,9 @@ function ActionAlert({ layout, message, title }: ActionAlertProps) {
     <View style={frame}>
       <Alert
         confirmLabel={copy.confirm}
-        dismissLabel={copy.dismiss}
+        closeLabel={copy.dismiss}
         layout={layout}
-        onDismiss={hideAlert}
+        onClose={hideAlert}
       >
         <AlertCopy message={message} title={title} />
       </Alert>

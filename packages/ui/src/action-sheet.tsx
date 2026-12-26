@@ -33,7 +33,7 @@ const CHOICE_MIN_HEIGHT = 52
 
 export type ActionSheetPress = 'cancel' | 'enabled' | 'disabled'
 
-export type ActionSheetTone = 'plain' | 'destructive'
+export type ActionSheetVariant = 'default' | 'destructive'
 
 export interface ActionSheetPressDecision {
   closesPanel: boolean
@@ -144,13 +144,13 @@ export function ActionSheetTrigger({
 
 interface ActionSheetPanelProps {
   children: ReactNode
-  isDocked?: boolean
+  docked?: boolean
   style?: StyleProp<ViewStyle>
 }
 
 export function ActionSheetPanel({
   children,
-  isDocked = false,
+  docked: isDocked = false,
   style,
 }: ActionSheetPanelProps) {
   if (isDocked) {
@@ -393,22 +393,22 @@ function ActionSheetHeadingDescription({
 
 interface ActionSheetChoiceProps {
   label: string
-  tone?: ActionSheetTone
-  isDisabled?: boolean
+  variant?: ActionSheetVariant
+  disabled?: boolean
   onPress?: () => void
   style?: StyleProp<ViewStyle>
 }
 
 export function ActionSheetChoice({
   label,
-  tone = 'plain',
-  isDisabled = false,
+  variant = 'default',
+  disabled: isDisabled = false,
   onPress,
   style,
 }: ActionSheetChoiceProps) {
   const looks = useLooks(describeLooks)
   const openFlags = useActionSheetOpen()
-  const labelLook = pickChoiceLabelLook(tone, looks)
+  const labelLook = pickChoiceLabelLook(variant, looks)
 
   function runChoicePress() {
     const isMissingPress = onPress == null
@@ -619,9 +619,9 @@ function pickChoicePress(isDisabled: boolean): ActionSheetPress {
   return 'enabled'
 }
 
-function pickChoiceLabelLook(tone: ActionSheetTone, looks: Looks) {
+function pickChoiceLabelLook(tone: ActionSheetVariant, looks: Looks) {
   switch (tone) {
-    case 'plain':
+    case 'default':
       return looks.choiceLabel
 
     case 'destructive':

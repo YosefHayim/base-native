@@ -41,7 +41,7 @@ function showFeedActivity(activity: FeedActivity) {
       action={activity.action}
       fileKind="document"
       fileName={null}
-      isUnread={activity.isUnread}
+      unread={activity.isUnread}
       personName={activity.personName}
       timeLabel={activity.timeLabel}
       unreadLabel={copy.unreadLabel}

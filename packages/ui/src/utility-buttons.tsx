@@ -15,9 +15,9 @@ import { useTheme } from './theme-provider'
 export type UtilityAction =
   'copy' | 'edit' | 'expand' | 'more' | 'settings' | 'dismiss'
 
-export type UtilityVariant = 'secondary' | 'tertiary'
-export type UtilitySize = 'extraSmall' | 'small' | 'medium' | 'large'
-export type UtilityCloseTone = 'light' | 'dark'
+export type UtilityVariant = 'secondary' | 'ghost'
+export type UtilitySize = 'xs' | 'sm' | 'md' | 'lg'
+export type UtilityCloseVariant = 'light' | 'dark'
 
 export interface UtilityColors {
   plate: string
@@ -30,7 +30,7 @@ interface UtilityButtonProps {
   label: string
   variant?: UtilityVariant
   size?: UtilitySize
-  isDisabled?: boolean
+  disabled?: boolean
   onPress?: () => void
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
@@ -38,9 +38,9 @@ interface UtilityButtonProps {
 
 interface UtilityCloseButtonProps {
   label: string
-  tone?: UtilityCloseTone
+  variant?: UtilityCloseVariant
   size?: UtilitySize
-  isDisabled?: boolean
+  disabled?: boolean
   onPress?: () => void
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
@@ -83,8 +83,8 @@ export function UtilityButton({
   action,
   label,
   variant = 'secondary',
-  size = 'medium',
-  isDisabled = false,
+  size = 'md',
+  disabled: isDisabled = false,
   onPress,
   style,
   entrance = 'rise',
@@ -121,16 +121,16 @@ export function UtilityButton({
 
 export function UtilityCloseButton({
   label,
-  tone = 'light',
-  size = 'medium',
-  isDisabled = false,
+  variant = 'light',
+  size = 'md',
+  disabled: isDisabled = false,
   onPress,
   style,
   entrance = 'rise',
 }: UtilityCloseButtonProps) {
   const theme = useTheme()
   const side = readUtilitySide(size, theme)
-  const colors = pickUtilityCloseColors(tone)
+  const colors = pickUtilityCloseColors(variant)
   const plateLook = {
     backgroundColor: colors.plate,
     borderColor: colors.border,
@@ -259,7 +259,7 @@ export function pickUtilityButtonColors(
         ink: theme.foreground,
       }
 
-    case 'tertiary':
+    case 'ghost':
       return {
         plate: theme.transparent,
         border: theme.transparent,
@@ -268,7 +268,9 @@ export function pickUtilityButtonColors(
   }
 }
 
-export function pickUtilityCloseColors(tone: UtilityCloseTone): UtilityColors {
+export function pickUtilityCloseColors(
+  tone: UtilityCloseVariant,
+): UtilityColors {
   switch (tone) {
     case 'light':
       return {
@@ -288,32 +290,32 @@ export function pickUtilityCloseColors(tone: UtilityCloseTone): UtilityColors {
 
 export function readUtilitySide(size: UtilitySize, theme: Theme): number {
   switch (size) {
-    case 'extraSmall':
+    case 'xs':
       return theme.controlHeightExtraSmall
 
-    case 'small':
+    case 'sm':
       return theme.controlHeightSmall
 
-    case 'medium':
+    case 'md':
       return theme.controlHeight
 
-    case 'large':
+    case 'lg':
       return theme.controlHeightLarge
   }
 }
 
 function readMarkSide(size: UtilitySize): number {
   switch (size) {
-    case 'extraSmall':
+    case 'xs':
       return MARK_EXTRA_SMALL
 
-    case 'small':
+    case 'sm':
       return MARK_SMALL
 
-    case 'medium':
+    case 'md':
       return MARK_MEDIUM
 
-    case 'large':
+    case 'lg':
       return MARK_LARGE
   }
 }

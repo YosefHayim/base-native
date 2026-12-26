@@ -73,12 +73,12 @@
       "notes": "Default document."
     },
     {
-      "name": "ActivityFeedItem isUnread",
+      "name": "ActivityFeedItem unread",
       "kind": "boolean",
       "notes": "Default false."
     },
     {
-      "name": "ActivityFeedItem isConnectorShown",
+      "name": "ActivityFeedItem showConnector",
       "kind": "boolean",
       "notes": "Default false."
     },

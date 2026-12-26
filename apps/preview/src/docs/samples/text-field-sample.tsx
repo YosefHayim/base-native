@@ -12,8 +12,8 @@ export function TextFieldSample() {
         entrance="none"
         label={en.textFieldLabel}
         placeholder={en.textFieldPlaceholder}
-        typedText=""
-        onType={handleFieldType}
+        value=""
+        onChangeText={handleFieldType}
       />
     </View>
   )

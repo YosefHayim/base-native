@@ -8,14 +8,14 @@ export function SwipeActionSample() {
   return (
     <View style={looks.list}>
       <SwipeAction
-        detail="Friday, 08:40"
+        description="Friday, 08:40"
         entrance="none"
         title="Flight to Oslo"
         trailingButtons={bookingButtons}
       />
       <SwipeAction
         defaultRest="trailing"
-        detail="2 nights"
+        description="2 nights"
         entrance="none"
         title="Hotel"
         trailingButtons={bookingButtons}

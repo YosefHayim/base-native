@@ -33,7 +33,7 @@ interface SheetOpen {
 }
 
 type SheetSide = 'top' | 'right' | 'bottom' | 'left'
-type SheetSize = 'default' | 'narrow'
+type SheetSize = 'md' | 'sm'
 
 interface SheetShape {
   side: SheetSide
@@ -218,7 +218,7 @@ function SheetCloseSlot({ isShown }: SheetCloseSlotProps) {
 export function SheetContent({
   children,
   side = 'right',
-  size = 'default',
+  size = 'md',
   showCloseButton = true,
   style,
 }: SheetContentProps) {
@@ -512,7 +512,7 @@ function pickSheetCardLook(
 ): StyleProp<ViewStyle> {
   const cardLook = pickCardLook(side, looks)
 
-  if (size == 'default' || isVerticalEdge(side)) {
+  if (size == 'md' || isVerticalEdge(side)) {
     return [looks.card, cardLook]
   }
 

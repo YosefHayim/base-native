@@ -1,6 +1,6 @@
 import {
   type MarketingCtaContent,
-  type MarketingCtaDesign,
+  type MarketingCtaLayout,
   MarketingCtaSections,
 } from 'base-native/marketing-cta-sections'
 import copy from '@/copy/marketing-cta-sections.json'
@@ -8,7 +8,7 @@ import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
 interface MarketingCtaSample {
   api: string
-  design: MarketingCtaDesign
+  design: MarketingCtaLayout
   name: string
 }
 
@@ -192,7 +192,7 @@ function showMarketingCtaSample(sample: MarketingCtaSample) {
     >
       <MarketingCtaSections
         content={CTA_CONTENT}
-        design={sample.design}
+        layout={sample.design}
         entrance="none"
       />
     </SampleCase>

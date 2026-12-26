@@ -19,9 +19,9 @@ export function MarketingCareersSectionsSample() {
         openings={shownOpenings}
         primaryLabel={copy.primaryLabel}
         secondaryLabel={copy.secondaryLabel}
-        supporting={copy.supporting}
+        description={copy.supporting}
         title={copy.simpleTitle}
-        variant="simple01"
+        layout="simple01"
         viewLabel={copy.viewLabel}
       />
     </FittedSample>

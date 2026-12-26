@@ -39,10 +39,10 @@ export function StepperShowcase() {
           <Text style={looks.line}>{copy.showcaseBreadPrice}</Text>
         </View>
         <Stepper
-          amount={loafCount}
+          value={loafCount}
           entrance="none"
-          mostAmount={MOST_LOAVES}
-          onChangeAmount={setLoafCount}
+          max={MOST_LOAVES}
+          onValueChange={setLoafCount}
         />
       </View>
 
@@ -52,10 +52,10 @@ export function StepperShowcase() {
           <Text style={looks.line}>{copy.showcaseBunPrice}</Text>
         </View>
         <Stepper
-          amount={bunCount}
+          value={bunCount}
           entrance="none"
-          mostAmount={MOST_BUNS}
-          onChangeAmount={setBunCount}
+          max={MOST_BUNS}
+          onValueChange={setBunCount}
         />
       </View>
 

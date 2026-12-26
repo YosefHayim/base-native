@@ -1,6 +1,6 @@
 import {
   MarketingMetricsSection,
-  type MetricsVariant,
+  type MetricsLayout,
 } from 'base-native/marketing-metrics-sections'
 import copy from '@/copy/marketing-metrics-sections.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
@@ -12,12 +12,12 @@ const sectionCopy = {
   metrics: copy.metrics,
   primaryLabel: copy.primaryLabel,
   secondaryLabel: copy.secondaryLabel,
-  supporting: copy.supporting,
+  description: copy.supporting,
 }
 
 interface MetricsCase {
   api: string
-  id: MetricsVariant
+  id: MetricsLayout
   name: string
 }
 
@@ -113,7 +113,7 @@ function showCase(sample: MetricsCase) {
       <MarketingMetricsSection
         copy={sectionCopy}
         entrance="none"
-        variant={sample.id}
+        layout={sample.id}
       />
     </SampleCase>
   )

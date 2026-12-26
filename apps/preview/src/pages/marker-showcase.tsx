@@ -12,7 +12,7 @@ function showStep(step: string) {
   return (
     <Marker key={step} entrance="none">
       <MarkerIcon>
-        <Dot entrance="none" size="s" />
+        <Dot entrance="none" size="sm" />
       </MarkerIcon>
       <MarkerContent>{step}</MarkerContent>
     </Marker>
@@ -50,7 +50,7 @@ export function MarkerShowcase() {
         entrance="none"
         label={pickToggleLabel(showsEarlier)}
         onPress={toggleEarlier}
-        size="small"
+        size="sm"
         variant="outline"
       />
     </ShowcaseSheet>

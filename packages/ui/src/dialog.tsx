@@ -24,9 +24,9 @@ import { useReducedMotion } from './use-reduced-motion'
 type DialogLayout = 'stacked' | 'horizontal'
 
 interface DialogProps {
-  isOpen: boolean
+  open: boolean
   title: string
-  message: string
+  description: string
   closeLabel: string
   onOpenChange: (nextIsOpen: boolean) => void
   showCloseButton?: boolean
@@ -130,9 +130,9 @@ function CloseButton({ isShown, label, onPress }: CloseButtonProps) {
 }
 
 export function Dialog({
-  isOpen,
+  open: isOpen,
   title,
-  message,
+  description,
   closeLabel,
   onOpenChange,
   showCloseButton = true,
@@ -238,7 +238,7 @@ export function Dialog({
               closeLabel={closeLabel}
               isCloseShown={showCloseButton}
               layout={layout}
-              message={message}
+              message={description}
               title={title}
               onClose={handleRequestClose}
             >

@@ -7,7 +7,7 @@ import copy from '@/copy/pull-to-refresh.json'
 export function PullToRefreshSample() {
   return (
     <View style={looks.plate}>
-      <PullToRefresh cues={copy} entrance="none" phase="refreshing">
+      <PullToRefresh cues={copy} entrance="none" status="refreshing">
         <View style={looks.feed}>
           <Text style={looks.line}>{copy.firstLine}</Text>
           <Text style={looks.line}>{copy.secondLine}</Text>

@@ -11,13 +11,13 @@ export function NoticeBarSample() {
         entrance="none"
         icon="check"
         message={copy.successMessage}
-        tone="success"
+        variant="success"
       />
       <NoticeBar
         entrance="none"
         icon="warning"
         message={copy.warningMessage}
-        tone="warning"
+        variant="warning"
       />
     </View>
   )

@@ -31,8 +31,8 @@
     },
     {
       "name": "Bubble variant",
-      "kind": "default | secondary | muted | tinted | outline | ghost | destructive",
-      "notes": "Default default. The colors of the bubble. ghost also takes the full width."
+      "kind": "primary | secondary | muted | tinted | outline | ghost | destructive",
+      "notes": "Default primary. The colors of the bubble. ghost also takes the full width."
     },
     {
       "name": "Bubble align",

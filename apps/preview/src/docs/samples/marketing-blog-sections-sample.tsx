@@ -12,7 +12,7 @@ export function MarketingBlogSectionsSample() {
     <FittedSample sampleHeight={blogSampleHeight} sampleWidth={blogSampleWidth}>
       <MarketingBlogSections
         copy={shortCopy}
-        design="simple03"
+        layout="simple03"
         entrance="none"
       />
     </FittedSample>

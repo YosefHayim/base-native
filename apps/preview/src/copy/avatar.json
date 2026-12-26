@@ -8,10 +8,26 @@
   "showcaseAdd": "Add",
   "showcaseRemove": "Remove",
   "showcasePeople": [
-    { "name": "Maya Levin", "initials": "ML", "role": "Head chef" },
-    { "name": "Omar Haddad", "initials": "OH", "role": "Manager" },
-    { "name": "Elena Rossi", "initials": "ER", "role": "Pastry" },
-    { "name": "Jonas Berg", "initials": "JB", "role": "Bar" }
+    {
+      "name": "Maya Levin",
+      "initials": "ML",
+      "role": "Head chef"
+    },
+    {
+      "name": "Omar Haddad",
+      "initials": "OH",
+      "role": "Manager"
+    },
+    {
+      "name": "Elena Rossi",
+      "initials": "ER",
+      "role": "Pastry"
+    },
+    {
+      "name": "Jonas Berg",
+      "initials": "JB",
+      "role": "Bar"
+    }
   ],
   "description": "A round picture, initials when that picture fails, a badge on the corner, and an overlapping group with a count.",
   "brokenImageAddress": "data:image/png;base64,aaaa",
@@ -42,8 +58,8 @@
     },
     {
       "name": "Avatar size",
-      "kind": "default | sm | lg",
-      "notes": "Uses the size or look named default when left out."
+      "kind": "sm | md | lg",
+      "notes": "Default md."
     },
     {
       "name": "Avatar entrance",

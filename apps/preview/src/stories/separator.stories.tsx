@@ -62,7 +62,7 @@ function SingleLineDivider() {
 
   return (
     <View style={looks.divider}>
-      <ContentDivider kind="singleLine">
+      <ContentDivider variant="singleLine">
         <Button
           label={copy.insert}
           onPress={handleInsertPress}
@@ -77,7 +77,7 @@ function SingleLineDivider() {
 function DualLineDivider() {
   return (
     <View style={looks.divider}>
-      <ContentDivider kind="dualLine">
+      <ContentDivider variant="dualLine">
         <Text style={looks.label}>{copy.earlierLabel}</Text>
       </ContentDivider>
     </View>
@@ -87,7 +87,7 @@ function DualLineDivider() {
 function BackgroundFillDivider() {
   return (
     <View style={looks.divider}>
-      <ContentDivider kind="backgroundFill">
+      <ContentDivider variant="backgroundFill">
         <Text style={looks.bandLabel}>{copy.pinnedLabel}</Text>
       </ContentDivider>
     </View>

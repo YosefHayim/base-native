@@ -20,7 +20,7 @@ import { Entrance, type EntrancePreset } from './entrance'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 
-type AvatarSize = 'default' | 'sm' | 'lg'
+type AvatarSize = 'md' | 'sm' | 'lg'
 
 interface AvatarProps {
   children: ReactNode
@@ -75,7 +75,7 @@ interface LettersProps {
   look: StyleProp<TextStyle>
 }
 
-const SharedAvatarSize = createContext<AvatarSize>('default')
+const SharedAvatarSize = createContext<AvatarSize>('md')
 
 function Letters({ children, look }: LettersProps) {
   const isStringChild = typeof children == 'string'
@@ -125,7 +125,7 @@ function LabeledPicture({
 export function Avatar({
   children,
   style,
-  size = 'default',
+  size = 'md',
   entrance = 'rise',
 }: AvatarProps) {
   const looks = useLooks(describeLooks)
@@ -268,7 +268,7 @@ const badgeLayer = 3
 const hiddenOpacity = 0
 
 function describeLooks(theme: Theme) {
-  const defaultAvatarPixels = pickAvatarSize('default', theme)
+  const defaultAvatarPixels = pickAvatarSize('md', theme)
   const smallAvatarPixels = pickAvatarSize('sm', theme)
   const largeAvatarPixels = pickAvatarSize('lg', theme)
   const avatarRadius = largeAvatarPixels / CIRCLE_DIVISOR
@@ -380,7 +380,7 @@ type Looks = ReturnType<typeof describeLooks>
 
 export function pickAvatarSize(size: AvatarSize, theme: Theme): number {
   switch (size) {
-    case 'default':
+    case 'md':
       return theme.controlHeightSmall
 
     case 'sm':
@@ -419,7 +419,7 @@ function joinImageLook(
 
 function pickAvatarPlate(size: AvatarSize, looks: Looks): ViewStyle {
   switch (size) {
-    case 'default':
+    case 'md':
       return looks.sizeDefault
 
     case 'sm':

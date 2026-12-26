@@ -14,7 +14,7 @@ import { Entrance, type EntrancePreset } from './entrance'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 
-export type MetricsVariant =
+export type MetricsLayout =
   | 'lightGrayCard'
   | 'darkBrandCard'
   | 'simpleActions01'
@@ -41,7 +41,7 @@ export type MetricsArrangement =
   | 'minimal'
   | 'split'
 
-export interface MetricsLayout {
+export interface MetricsPlan {
   arrangement: MetricsArrangement
   brand: boolean
   sequence: 1 | 2
@@ -57,7 +57,7 @@ export interface MetricsDatum {
 export interface MetricsCopy {
   eyebrow: string
   headline: string
-  supporting: string
+  description: string
   imageLabel: string
   primaryLabel: string
   secondaryLabel: string
@@ -66,7 +66,7 @@ export interface MetricsCopy {
 
 export interface MarketingMetricsSectionProps {
   copy: MetricsCopy
-  variant: MetricsVariant
+  layout: MetricsLayout
   entrance?: EntrancePreset
   style?: StyleProp<ViewStyle>
   onPrimaryPress?: () => void
@@ -106,7 +106,7 @@ interface ActionsProps {
 
 interface ArrangementProps {
   copy: MetricsCopy
-  layout: MetricsLayout
+  layout: MetricsPlan
   onPrimaryPress?: () => void
   onSecondaryPress?: () => void
 }
@@ -125,7 +125,7 @@ function SectionHeading({ copy, isCentered, tone }: SectionHeadingProps) {
     <View style={[looks.stack, alignLook]}>
       <Text style={[looks.eyebrow, tone.muted]}>{copy.eyebrow}</Text>
       <Text style={[looks.headline, tone.text]}>{copy.headline}</Text>
-      <Text style={[looks.supporting, tone.muted]}>{copy.supporting}</Text>
+      <Text style={[looks.supporting, tone.muted]}>{copy.description}</Text>
     </View>
   )
 }
@@ -324,7 +324,7 @@ function showCenteredText(
     <View style={[looks.stack, looks.center]}>
       <Text style={[looks.eyebrow, tone.muted]}>{copy.eyebrow}</Text>
       <Text style={[looks.headline, tone.text]}>{copy.headline}</Text>
-      <Text style={[looks.supporting, tone.muted]}>{copy.supporting}</Text>
+      <Text style={[looks.supporting, tone.muted]}>{copy.description}</Text>
 
       <Figures metrics={copy.metrics} tone={tone} withDetail={false} />
     </View>
@@ -403,7 +403,7 @@ export function MarketingMetricsSection({
   onPrimaryPress,
   onSecondaryPress,
   style,
-  variant,
+  layout: variant,
 }: MarketingMetricsSectionProps) {
   const looks = useLooks(describeLooks)
   const layout = readMetricsLayout(variant)
@@ -646,7 +646,7 @@ function pickTone(brand: boolean, looks: Looks): MetricsTone {
   }
 }
 
-export function readMetricsLayout(variant: MetricsVariant): MetricsLayout {
+export function readMetricsLayout(variant: MetricsLayout): MetricsPlan {
   switch (variant) {
     case 'lightGrayCard':
       return { arrangement: 'cards', brand: false, sequence: 1 }
@@ -699,7 +699,7 @@ export function readMetricsLayout(variant: MetricsVariant): MetricsLayout {
 }
 
 function pickSurfaceLook(
-  variant: MetricsVariant,
+  variant: MetricsLayout,
   looks: Looks,
 ): StyleProp<ViewStyle> {
   const isLightGray = variant == 'lightGrayCard'
@@ -751,7 +751,7 @@ function pickButtonVariant(brand: boolean): 'primary' | 'secondary' {
 const imageCardCount = 2
 const splitMetricCount = 2
 
-export const METRICS_VARIANTS: readonly MetricsVariant[] = [
+export const METRICS_VARIANTS: readonly MetricsLayout[] = [
   'lightGrayCard',
   'darkBrandCard',
   'simpleActions01',

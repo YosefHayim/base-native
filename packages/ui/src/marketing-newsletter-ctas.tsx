@@ -35,7 +35,7 @@ export type MarketingNewsletterCtaLayout =
 export interface NewsletterWords {
   eyebrow: string
   heading: string
-  supporting: string
+  description: string
   emailLabel: string
   emailPlaceholder: string
   submitLabel: string
@@ -48,7 +48,7 @@ export interface NewsletterWords {
 interface NewsletterCtaProps {
   layout: MarketingNewsletterCtaLayout
   words: NewsletterWords
-  onSubscribe?: (email: string) => void
+  onSubmit?: (email: string) => void
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
@@ -144,7 +144,7 @@ function showNewsletterWords(
           centerLook,
         ]}
       >
-        {words.supporting}
+        {words.description}
       </Text>
     </View>
   )
@@ -166,7 +166,7 @@ function showNewsletterForm(
           entrance="none"
           label={startOverLabel}
           onPress={draft.onStartOver}
-          size="small"
+          size="sm"
           variant={pattern.isBrand ? 'secondary' : 'outline'}
         />
       )
@@ -191,11 +191,11 @@ function showNewsletterForm(
     <View style={pattern.isBrand ? looks.fieldPanel : looks.grow}>
       <TextField
         entrance="none"
-        fieldKind="email"
+        kind="email"
         label={draft.words.emailLabel}
         placeholder={draft.words.emailPlaceholder}
-        typedText={draft.typedEmail}
-        onType={draft.onTypeEmail}
+        value={draft.typedEmail}
+        onChangeText={draft.onTypeEmail}
       />
     </View>
   )
@@ -366,7 +366,7 @@ function showScreenCta(
           {showShortNewsletterWords(pattern, words, looks)}
         </View>
         <View style={looks.wordsCenter}>
-          <Text style={looks.supporting}>{words.supporting}</Text>
+          <Text style={looks.supporting}>{words.description}</Text>
           {showNewsletterForm(pattern, draft, looks)}
           {showNewsletterFootnote(pattern, words, looks)}
         </View>
@@ -509,7 +509,7 @@ function showNewsletterCta(
 export function MarketingNewsletterCta({
   entrance = 'rise',
   layout,
-  onSubscribe,
+  onSubmit,
   words,
   style,
 }: NewsletterCtaProps) {
@@ -539,8 +539,8 @@ export function MarketingNewsletterCta({
       return
     }
 
-    if (onSubscribe != null) {
-      onSubscribe(typedEmail.trim())
+    if (onSubmit != null) {
+      onSubmit(typedEmail.trim())
     }
 
     setIsSubscribed(true)

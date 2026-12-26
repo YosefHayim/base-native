@@ -12,11 +12,11 @@ export function MarketingHeaderSectionsSample() {
     >
       <MarketingHeaderSection
         actions={headerActions}
-        alignment="center"
+        align="center"
         content="buttons"
         entrance="none"
         links={headerLinks}
-        tone="default"
+        variant="default"
         wordmark={copy.wordmark}
       />
     </FittedSample>

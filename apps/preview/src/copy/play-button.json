@@ -2,9 +2,18 @@
   "title": "Play button",
   "showcaseTitle": "Ordering coffee",
   "showcasePhrases": [
-    { "spoken": "Um café, por favor.", "meaning": "A coffee, please." },
-    { "spoken": "Com leite.", "meaning": "With milk." },
-    { "spoken": "Quanto é?", "meaning": "How much is it?" }
+    {
+      "spoken": "Um café, por favor.",
+      "meaning": "A coffee, please."
+    },
+    {
+      "spoken": "Com leite.",
+      "meaning": "With milk."
+    },
+    {
+      "spoken": "Quanto é?",
+      "meaning": "How much is it?"
+    }
   ],
   "description": "A round button that starts or pauses. Use it for sound or video.",
   "paused": "Paused",
@@ -16,11 +25,11 @@
   "sizesTitle": "Sizes",
   "sizesNote": "size is s, m, l, or xl.",
   "smallName": "Small",
-  "smallApi": "size=\"s\"",
+  "smallApi": "size=\"sm\"",
   "mediumName": "Medium",
-  "mediumApi": "size=\"m\"",
+  "mediumApi": "size=\"md\"",
   "largeName": "Large",
-  "largeApi": "size=\"l\"",
+  "largeApi": "size=\"lg\"",
   "extraLargeName": "Extra large",
   "extraLargeApi": "size=\"xl\"",
   "installCommand": "npx base-native add play-button",
@@ -34,8 +43,8 @@
     },
     {
       "name": "size",
-      "kind": "s | m | l | xl",
-      "notes": "Default m."
+      "kind": "sm | md | lg | xl",
+      "notes": "Default md."
     },
     {
       "name": "onPress",

@@ -1,5 +1,5 @@
 import {
-  type MarketingBlogDesign,
+  type MarketingBlogLayout,
   type MarketingBlogSectionCopy,
   MarketingBlogSections,
 } from 'base-native/marketing-blog-sections'
@@ -8,7 +8,7 @@ import copy from '@/copy/marketing-blog-sections.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
 interface BlogSample {
-  design: MarketingBlogDesign
+  design: MarketingBlogLayout
   name: string
   api: string
 }
@@ -114,7 +114,7 @@ function showBlogSample(sample: BlogSample) {
       <View style={looks.fill}>
         <MarketingBlogSections
           copy={section}
-          design={sample.design}
+          layout={sample.design}
           entrance="none"
         />
       </View>

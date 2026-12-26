@@ -56,8 +56,8 @@ export function MessageShowcase() {
       <TextField
         label={copy.showcaseField}
         placeholder={copy.showcasePlaceholder}
-        typedText={typedReply}
-        onType={setTypedReply}
+        value={typedReply}
+        onChangeText={setTypedReply}
       />
 
       <Button label={copy.showcaseSend} onPress={handleSend} />
@@ -84,7 +84,7 @@ function SentReply({ reply, onUnsend }: SentReplyProps) {
         <MessageFooter>{copy.showcaseSent}</MessageFooter>
         <Button
           label={copy.showcaseUnsend}
-          size="small"
+          size="sm"
           variant="ghost"
           onPress={onUnsend}
         />

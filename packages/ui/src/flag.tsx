@@ -13,7 +13,7 @@ interface FlagShapes {
 
 export type FlagShape = 'rectangle' | 'square' | 'circle'
 
-export type FlagSize = 's' | 'm' | 'l' | 'xl'
+export type FlagSize = 'sm' | 'md' | 'lg' | 'xl'
 
 interface FlagBox {
   width: number
@@ -33,7 +33,7 @@ interface FlagProps {
 export function Flag({
   code,
   shape = 'rectangle',
-  size = 'm',
+  size = 'md',
   width,
   height,
   style,
@@ -95,13 +95,13 @@ function describeLooks(theme: Theme) {
 
 function readFlagShortSide(size: FlagSize): number {
   switch (size) {
-    case 's':
+    case 'sm':
       return 16
 
-    case 'm':
+    case 'md':
       return 20
 
-    case 'l':
+    case 'lg':
       return 32
 
     case 'xl':

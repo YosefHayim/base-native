@@ -73,7 +73,7 @@ export function SpeedDialShowcase() {
           buttons={buttons}
           entrance="none"
           openLabel={copy.openLabel}
-          shutLabel={copy.shutLabel}
+          closeLabel={copy.shutLabel}
         />
       </View>
     </View>

@@ -33,7 +33,7 @@
   "linkLabel": "Link",
   "looksTitle": "Looks",
   "looksNote": "variant is the look. The string is the text inside.",
-  "defaultApi": "variant=\"default\"",
+  "defaultApi": "variant=\"primary\"",
   "secondaryApi": "variant=\"secondary\"",
   "destructiveApi": "variant=\"destructive\"",
   "outlineApi": "variant=\"outline\"",
@@ -55,8 +55,8 @@
     },
     {
       "name": "variant",
-      "kind": "default | secondary | destructive | outline | ghost | link",
-      "notes": "Uses the size or look named default when left out."
+      "kind": "primary | secondary | destructive | outline | ghost | link",
+      "notes": "Default primary."
     },
     {
       "name": "entrance",

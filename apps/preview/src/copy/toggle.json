@@ -35,12 +35,12 @@
     {
       "name": "variant",
       "kind": "default | outline",
-      "notes": "Uses the size or look named default when left out."
+      "notes": "Default default."
     },
     {
       "name": "size",
-      "kind": "default | sm | lg",
-      "notes": "Uses the size or look named default when left out."
+      "kind": "sm | md | lg",
+      "notes": "Default md."
     },
     {
       "name": "disabled",

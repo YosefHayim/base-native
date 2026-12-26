@@ -95,8 +95,8 @@ export function NavBarShowcase() {
           <NavBar
             backLabel={copy.showcaseBack}
             entrance="none"
-            onGoBack={closeInvoice}
-            onPressTrailing={togglePaid}
+            onBackPress={closeInvoice}
+            onTrailingPress={togglePaid}
             title={openInvoice.number}
             trailingLabel={action}
           />

@@ -31,7 +31,7 @@
     {
       "name": "Marker variant",
       "kind": "default | separator | border",
-      "notes": "Uses the size or look named default when left out."
+      "notes": "Default default."
     },
     {
       "name": "Marker style",

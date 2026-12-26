@@ -11,7 +11,7 @@ import Svg, { Path, Rect } from 'react-native-svg'
 import { Entrance, type EntrancePreset } from './entrance'
 import { useTheme } from './theme-provider'
 
-export type PlayButtonSize = 's' | 'm' | 'l' | 'xl'
+export type PlayButtonSize = 'sm' | 'md' | 'lg' | 'xl'
 export type PlayMarkKind = 'play' | 'pause'
 
 interface PlayFaceProps {
@@ -85,7 +85,7 @@ function PlayGlyph({ mark, side }: PlayGlyphProps): ReactNode {
 
 export function PlayButton({
   mark = 'play',
-  size = 'm',
+  size = 'md',
   onPress,
   style,
   entrance = 'rise',
@@ -157,13 +157,13 @@ function readMarkName(mark: PlayMarkKind): string {
 
 function readPlayButtonSide(size: PlayButtonSize): number {
   switch (size) {
-    case 's':
+    case 'sm':
       return 32
 
-    case 'm':
+    case 'md':
       return 40
 
-    case 'l':
+    case 'lg':
       return 48
 
     case 'xl':

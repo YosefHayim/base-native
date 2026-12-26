@@ -15,7 +15,7 @@ export function MarketingContentRichTextSectionsSample() {
       <MarketingContentSection
         content={article}
         entrance="none"
-        variant="simple01"
+        layout="simple01"
       />
     </FittedSample>
   )

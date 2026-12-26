@@ -72,8 +72,8 @@ export interface SortableTableLabels {
 interface SortableTableProps {
   entrance?: EntrancePreset
   labels: SortableTableLabels
-  onSortColumn: (nextSort: TableSort) => void
-  onTurnPage: (nextPageNumber: number) => void
+  onSortChange: (nextSort: TableSort) => void
+  onPageChange: (nextPageNumber: number) => void
   roster: SortableTableRoster
   sortPage: SortableTableSortPage
   style?: StyleProp<ViewStyle>
@@ -274,8 +274,8 @@ function SortableTableFooter({
 export function SortableTable({
   entrance = 'rise',
   labels,
-  onSortColumn,
-  onTurnPage,
+  onSortChange,
+  onPageChange,
   roster,
   sortPage,
   style,
@@ -300,7 +300,7 @@ export function SortableTable({
       return
     }
 
-    onTurnPage(sortedPage.pageNumber - 1)
+    onPageChange(sortedPage.pageNumber - 1)
   }
 
   function handlePressNext() {
@@ -308,7 +308,7 @@ export function SortableTable({
       return
     }
 
-    onTurnPage(sortedPage.pageNumber + 1)
+    onPageChange(sortedPage.pageNumber + 1)
   }
 
   return (
@@ -321,7 +321,7 @@ export function SortableTable({
               column={column}
               descendingWord={labels.descendingWord}
               key={column.columnKey}
-              onSortColumn={onSortColumn}
+              onSortColumn={onSortChange}
               sort={sortPage.sort}
             />
           ))}

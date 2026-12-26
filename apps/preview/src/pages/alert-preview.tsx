@@ -105,10 +105,10 @@ function ActionAlert({ sample }: AlertSampleProps) {
   return (
     <Alert
       confirmLabel={copy.confirm}
-      dismissLabel={copy.dismiss}
+      closeLabel={copy.dismiss}
       entrance="none"
       layout={sample.layout}
-      onDismiss={hideAlert}
+      onClose={hideAlert}
       style={looks.fill}
       variant={sample.variant}
     >

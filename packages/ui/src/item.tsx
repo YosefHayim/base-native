@@ -14,7 +14,7 @@ import { prepareLooks, useLooks } from './theme-provider'
 
 type ItemVariant = 'default' | 'outline' | 'muted'
 
-type ItemSize = 'default' | 'sm'
+type ItemSize = 'md' | 'sm'
 
 type ItemMediaVariant = 'default' | 'icon' | 'image'
 
@@ -93,7 +93,7 @@ export function ItemSeparator({ style }: ItemSeparatorProps) {
 export function Item({
   children,
   variant = 'default',
-  size = 'default',
+  size = 'md',
   style,
   entrance = 'rise',
 }: ItemProps) {
@@ -264,7 +264,7 @@ function pickRowLook(variant: ItemVariant, looks: Looks): RowLook {
 
 function pickRowSize(size: ItemSize, looks: Looks): RowSizeLook {
   switch (size) {
-    case 'default':
+    case 'md':
       return looks.sizeDefault
 
     case 'sm':

@@ -16,7 +16,7 @@ import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'
 
-export type SpinnerSize = 'sm' | 'default' | 'lg' | 'xl'
+export type SpinnerSize = 'sm' | 'md' | 'lg' | 'xl'
 
 interface SpinnerProps {
   size?: SpinnerSize
@@ -26,7 +26,7 @@ interface SpinnerProps {
 }
 
 export function Spinner({
-  size = 'default',
+  size = 'md',
   label = null,
   style,
   entrance = 'rise',
@@ -204,7 +204,7 @@ export function readSpinnerSide(size: SpinnerSize): number {
     case 'sm':
       return SPINNER_SMALL_SIZE
 
-    case 'default':
+    case 'md':
       return SPINNER_DEFAULT_SIZE
 
     case 'lg':

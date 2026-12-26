@@ -14,7 +14,7 @@ import { Entrance, type EntrancePreset } from './entrance'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 
-export type MarketingCareersVariant =
+export type MarketingCareersLayout =
   | 'simple01'
   | 'simple02'
   | 'simple03'
@@ -45,13 +45,13 @@ export interface CareersOpeningGroup {
 export interface MarketingCareersProps {
   eyebrow: string
   title: string
-  supporting: string
+  description: string
   openings: readonly CareersOpening[]
   primaryLabel: string
   secondaryLabel: string
   viewLabel: string
   featureLabel: string
-  variant: MarketingCareersVariant
+  layout: MarketingCareersLayout
   onPrimaryPress?: () => void
   onSecondaryPress?: () => void
   entrance?: EntrancePreset
@@ -105,9 +105,7 @@ function showAction(
   const isMissingPress = onPress == null
 
   if (isMissingPress) {
-    return (
-      <Button entrance="none" label={label} size="small" variant={variant} />
-    )
+    return <Button entrance="none" label={label} size="sm" variant={variant} />
   }
 
   return (
@@ -115,7 +113,7 @@ function showAction(
       entrance="none"
       label={label}
       onPress={onPress}
-      size="small"
+      size="sm"
       variant={variant}
     />
   )
@@ -143,7 +141,7 @@ function showIntro(
       </Text>
 
       <Text style={[looks.supporting, scene.palette.supporting, textLook]}>
-        {scene.props.supporting}
+        {scene.props.description}
       </Text>
     </View>
   )
@@ -557,7 +555,7 @@ function showBrandFeature(scene: CareersScene, looks: Looks): ReactElement {
 
 export function MarketingCareersSections(props: MarketingCareersProps) {
   const looks = useLooks(describeLooks)
-  const palette = pickPalette(props.variant, looks)
+  const palette = pickPalette(props.layout, looks)
   const groups = groupOpeningsByDepartment(props.openings)
   const entrance = props.entrance ?? 'rise'
   const scene: CareersScene = {
@@ -884,7 +882,7 @@ function describeLooks(theme: Theme) {
 type Looks = ReturnType<typeof describeLooks>
 
 function showArrangement(scene: CareersScene, looks: Looks): ReactElement {
-  switch (scene.props.variant) {
+  switch (scene.props.layout) {
     case 'simple01':
       return showSimpleList(scene, looks)
 
@@ -923,7 +921,7 @@ function showArrangement(scene: CareersScene, looks: Looks): ReactElement {
   }
 }
 
-export function isBrandVariant(variant: MarketingCareersVariant): boolean {
+export function isBrandVariant(variant: MarketingCareersLayout): boolean {
   switch (variant) {
     case 'simpleBrand01':
     case 'simpleBrand02':
@@ -983,7 +981,7 @@ function pickFirstOpening(openings: readonly CareersOpening[]): CareersOpening {
 }
 
 function pickPalette(
-  variant: MarketingCareersVariant,
+  variant: MarketingCareersLayout,
   looks: Looks,
 ): CareersPalette {
   const isBrand = isBrandVariant(variant)

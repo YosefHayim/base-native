@@ -39,7 +39,7 @@ export function SkeletonShowcase() {
 
       <Button
         entrance="none"
-        isDisabled={isLoading}
+        disabled={isLoading}
         label={copy.showcaseReload}
         onPress={loadAgain}
         variant="outline"

@@ -1,13 +1,13 @@
 import {
   BackgroundPattern,
-  type BackgroundPatternKind,
+  type BackgroundPatternVariant,
 } from 'base-native/background-pattern'
 import copy from '@/copy/background-pattern.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
 interface PatternCase {
   api: string
-  kind: BackgroundPatternKind
+  kind: BackgroundPatternVariant
   name: string
 }
 
@@ -25,7 +25,7 @@ function showPatternCase(pattern: PatternCase) {
       name={pattern.name}
       span="half"
     >
-      <BackgroundPattern entrance="none" kind={pattern.kind} />
+      <BackgroundPattern entrance="none" variant={pattern.kind} />
     </SampleCase>
   )
 }

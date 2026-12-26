@@ -27,9 +27,9 @@
   "extraLarge": "XL",
   "sizesTitle": "Sizes",
   "sizesNote": "size is s, m, l, or xl.",
-  "smallApi": "size=\"s\"",
-  "mediumApi": "size=\"m\"",
-  "largeApi": "size=\"l\"",
+  "smallApi": "size=\"sm\"",
+  "mediumApi": "size=\"md\"",
+  "largeApi": "size=\"lg\"",
   "extraLargeApi": "size=\"xl\"",
   "installCommand": "npx base-native add dot",
   "manualImport": "import { Dot } from 'base-native/dot'",
@@ -37,8 +37,8 @@
   "api": [
     {
       "name": "size",
-      "kind": "s | m | l | xl",
-      "notes": "Default m."
+      "kind": "sm | md | lg | xl",
+      "notes": "Default md."
     },
     {
       "name": "style",

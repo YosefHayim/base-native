@@ -73,7 +73,7 @@ export function DotShowcase() {
         entrance="none"
         label={pickToggleLabel(unreadCount)}
         onPress={toggleEverything}
-        size="small"
+        size="sm"
         variant="outline"
       />
     </ShowcaseSheet>

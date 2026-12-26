@@ -6,15 +6,15 @@
   "circles": "Circles",
   "patternsTitle": "Patterns",
   "patternsNote": "kind is a grid, a row of dots, or a set of rings.",
-  "gridApi": "kind=\"grid\"",
-  "dotsApi": "kind=\"dots\"",
-  "circlesApi": "kind=\"circles\"",
+  "gridApi": "variant=\"grid\"",
+  "dotsApi": "variant=\"dots\"",
+  "circlesApi": "variant=\"circles\"",
   "installCommand": "npx base-native add background-pattern",
   "manualImport": "import { BackgroundPattern } from 'base-native/background-pattern'",
   "codeSample": "import { BackgroundPattern } from 'base-native/background-pattern'\n\nexport function BackgroundPatternSample() {\n  return <BackgroundPattern />\n}",
   "api": [
     {
-      "name": "kind",
+      "name": "variant",
       "kind": "grid | dots | circles",
       "notes": "Default grid."
     },

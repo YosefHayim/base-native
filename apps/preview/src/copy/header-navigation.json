@@ -41,12 +41,12 @@
   "tiersTitle": "Tiers",
   "tiersNote": "Simple is one row. Dual tier adds a second row under the current link.",
   "simpleName": "Simple",
-  "simpleApi": "tier=\"simple\"",
+  "simpleApi": "layout=\"simple\"",
   "dualName": "Dual tier",
-  "dualApi": "tier=\"dualTier\"",
+  "dualApi": "layout=\"dualTier\"",
   "installCommand": "npx base-native add header-navigation",
   "manualImport": "import { HeaderNavigation } from 'base-native/header-navigation'",
-  "codeSample": "import { HeaderNavigation } from 'base-native/header-navigation'\n\nexport function HeaderNavigationSample() {\n  return (\n    <HeaderNavigation\n      closeMenuLabel=\"Close menu\"\n      currentCaption=\"Current section\"\n      links={[{ name: 'Rides', sublinks: ['Upcoming', 'Past'] }]}\n      menuLabel=\"Menu\"\n      primaryAction=\"Add ride\"\n      productName=\"Northside Cycling\"\n      secondaryAction=\"Share\"\n      tier=\"dualTier\"\n    />\n  )\n}",
+  "codeSample": "import { HeaderNavigation } from 'base-native/header-navigation'\n\nexport function HeaderNavigationSample() {\n  return (\n    <HeaderNavigation\n      closeMenuLabel=\"Close menu\"\n      currentCaption=\"Current section\"\n      links={[{ name: 'Rides', sublinks: ['Upcoming', 'Past'] }]}\n      menuLabel=\"Menu\"\n      primaryAction=\"Add ride\"\n      productName=\"Northside Cycling\"\n      secondaryAction=\"Share\"\n      layout=\"dualTier\"\n    />\n  )\n}",
   "api": [
     {
       "name": "closeMenuLabel",
@@ -84,17 +84,17 @@
       "notes": "Optional. A second, quieter button."
     },
     {
-      "name": "onPrimaryAction",
+      "name": "onPrimaryPress",
       "kind": "() => void",
       "notes": "Called when the primary button is pressed."
     },
     {
-      "name": "onSecondaryAction",
+      "name": "onSecondaryPress",
       "kind": "() => void",
       "notes": "Called when the second button is pressed."
     },
     {
-      "name": "tier",
+      "name": "layout",
       "kind": "simple | dualTier",
       "notes": "\"dualTier\" adds a row of smaller links; \"simple\" hides it. Required."
     },

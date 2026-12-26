@@ -29,7 +29,7 @@ type InputGroupAddonAlign =
   'inline-start' | 'inline-end' | 'block-start' | 'block-end'
 
 type InputGroupButtonVariant =
-  'default' | 'destructive' | 'outline' | 'secondary' | 'ghost' | 'link'
+  'primary' | 'destructive' | 'outline' | 'secondary' | 'ghost' | 'link'
 
 type InputGroupButtonSize = 'xs' | 'sm' | 'icon-xs' | 'icon-sm'
 
@@ -778,7 +778,7 @@ function pickButtonFace(
   looks: Looks,
 ): InputGroupButtonFace {
   switch (variant) {
-    case 'default':
+    case 'primary':
       return { plate: looks.defaultPlate, label: looks.defaultLabel }
 
     case 'destructive':

@@ -61,9 +61,9 @@ const STATEMENT_SAMPLES: readonly PricingSample[] = [
       checkItems: copy.simpleIconCheckItems,
       iconLabel: copy.simpleIconGlyph,
       priceLine: copy.simpleIconPrice,
-      supporting: copy.simpleIconSupporting,
+      description: copy.simpleIconSupporting,
       title: copy.simpleIconTitle,
-      variant: 'simpleIcon',
+      layout: 'simpleIcon',
     },
   },
   {
@@ -74,9 +74,9 @@ const STATEMENT_SAMPLES: readonly PricingSample[] = [
       checkItems: copy.calloutCheckItems,
       iconLabel: copy.calloutGlyph,
       priceLine: copy.calloutPrice,
-      supporting: copy.calloutSupporting,
+      description: copy.calloutSupporting,
       title: copy.calloutTitle,
-      variant: 'callout',
+      layout: 'callout',
     },
   },
   {
@@ -87,9 +87,9 @@ const STATEMENT_SAMPLES: readonly PricingSample[] = [
       checkItems: copy.offsetIconCheckItems,
       iconLabel: copy.offsetIconGlyph,
       priceLine: copy.offsetIconPrice,
-      supporting: copy.offsetIconSupporting,
+      description: copy.offsetIconSupporting,
       title: copy.offsetIconTitle,
-      variant: 'offsetIcon',
+      layout: 'offsetIcon',
     },
   },
   {
@@ -100,10 +100,10 @@ const STATEMENT_SAMPLES: readonly PricingSample[] = [
       checkItems: copy.abstractAnglesCheckItems,
       iconLabel: copy.abstractAnglesGlyph,
       priceLine: copy.abstractAnglesPrice,
-      supporting: copy.abstractAnglesSupporting,
+      description: copy.abstractAnglesSupporting,
       title: copy.abstractAnglesTitle,
-      tone: 'brand',
-      variant: 'abstractAngles',
+      variant: 'brand',
+      layout: 'abstractAngles',
     },
   },
   {
@@ -114,9 +114,9 @@ const STATEMENT_SAMPLES: readonly PricingSample[] = [
       checkItems: copy.accentLineCheckItems,
       iconLabel: copy.accentLineGlyph,
       priceLine: copy.accentLinePrice,
-      supporting: copy.accentLineSupporting,
+      description: copy.accentLineSupporting,
       title: copy.accentLineTitle,
-      variant: 'accentLine',
+      layout: 'accentLine',
     },
   },
 ]
@@ -128,9 +128,9 @@ const LAYOUT_SAMPLES: readonly PricingSample[] = [
     section: {
       actions: DUAL_CHECK_ACTIONS,
       checkGroups: copy.dualCheckGroups,
-      supporting: copy.dualCheckSupporting,
+      description: copy.dualCheckSupporting,
       title: copy.dualCheckTitle,
-      variant: 'dualCheck',
+      layout: 'dualCheck',
     },
   },
   {
@@ -138,9 +138,9 @@ const LAYOUT_SAMPLES: readonly PricingSample[] = [
     name: copy.dualActionsName,
     section: {
       actions: DUAL_ACTION_BUTTONS,
-      supporting: copy.dualActionsSupporting,
+      description: copy.dualActionsSupporting,
       title: copy.dualActionsTitle,
-      variant: 'dualActions',
+      layout: 'dualActions',
     },
   },
   {
@@ -149,10 +149,10 @@ const LAYOUT_SAMPLES: readonly PricingSample[] = [
     section: {
       bannerLabel: copy.bannerLabel,
       plans: [copy.planStudio],
-      supporting: copy.bannerSupporting,
+      description: copy.bannerSupporting,
       title: copy.bannerTitle,
-      tone: 'brand',
-      variant: 'banner',
+      variant: 'brand',
+      layout: 'banner',
     },
   },
   {
@@ -160,9 +160,9 @@ const LAYOUT_SAMPLES: readonly PricingSample[] = [
     name: copy.badgesName,
     section: {
       plans: [copy.planStarter, copy.planStudio, copy.planScale],
-      supporting: copy.badgesSupporting,
+      description: copy.badgesSupporting,
       title: copy.badgesTitle,
-      variant: 'badges',
+      layout: 'badges',
     },
   },
 ]
@@ -174,10 +174,10 @@ const CARD_SAMPLES: readonly PricingSample[] = [
     section: {
       eyebrow: copy.primaryCards01Eyebrow,
       plans: [copy.planFree, copy.planStarter, copy.planStudio],
-      supporting: copy.primaryCards01Supporting,
+      description: copy.primaryCards01Supporting,
       terms: TERMS,
       title: copy.primaryCards01Title,
-      variant: 'primaryCards01',
+      layout: 'primaryCards01',
     },
   },
   {
@@ -186,10 +186,10 @@ const CARD_SAMPLES: readonly PricingSample[] = [
     section: {
       defaultTerm: 'yearly',
       plans: [copy.planStarter, copy.planStudio, copy.planScale],
-      supporting: copy.primaryCards02Supporting,
+      description: copy.primaryCards02Supporting,
       terms: TERMS,
       title: copy.primaryCards02Title,
-      variant: 'primaryCards02',
+      layout: 'primaryCards02',
     },
   },
   {
@@ -197,10 +197,10 @@ const CARD_SAMPLES: readonly PricingSample[] = [
     name: copy.simpleCards01Name,
     section: {
       plans: [copy.planFree, copy.planStarter, copy.planStudio],
-      supporting: copy.simpleCards01Supporting,
+      description: copy.simpleCards01Supporting,
       terms: null,
       title: copy.simpleCards01Title,
-      variant: 'simpleCards01',
+      layout: 'simpleCards01',
     },
   },
   {
@@ -208,10 +208,10 @@ const CARD_SAMPLES: readonly PricingSample[] = [
     name: copy.simpleCards02Name,
     section: {
       plans: [copy.planStarter, copy.planStudio, copy.planScale],
-      supporting: copy.simpleCards02Supporting,
+      description: copy.simpleCards02Supporting,
       terms: TERMS,
       title: copy.simpleCards02Title,
-      variant: 'simpleCards02',
+      layout: 'simpleCards02',
     },
   },
   {
@@ -219,10 +219,10 @@ const CARD_SAMPLES: readonly PricingSample[] = [
     name: copy.simpleCards03Name,
     section: {
       plans: [copy.planFree, copy.planStarter, copy.planStudio],
-      supporting: copy.simpleCards03Supporting,
+      description: copy.simpleCards03Supporting,
       terms: null,
       title: copy.simpleCards03Title,
-      variant: 'simpleCards03',
+      layout: 'simpleCards03',
     },
   },
   {
@@ -230,10 +230,10 @@ const CARD_SAMPLES: readonly PricingSample[] = [
     name: copy.simpleCards04Name,
     section: {
       plans: [copy.planStarterTag, copy.planStudio, copy.planScaleTag],
-      supporting: copy.simpleCards04Supporting,
+      description: copy.simpleCards04Supporting,
       terms: TERMS,
       title: copy.simpleCards04Title,
-      variant: 'simpleCards04',
+      layout: 'simpleCards04',
     },
   },
   {
@@ -241,10 +241,10 @@ const CARD_SAMPLES: readonly PricingSample[] = [
     name: copy.featuredCards01Name,
     section: {
       plans: [copy.planStarter, copy.planStudio, copy.planScale],
-      supporting: copy.featuredCards01Supporting,
+      description: copy.featuredCards01Supporting,
       terms: TERMS,
       title: copy.featuredCards01Title,
-      variant: 'featuredCards01',
+      layout: 'featuredCards01',
     },
   },
   {
@@ -252,11 +252,11 @@ const CARD_SAMPLES: readonly PricingSample[] = [
     name: copy.featuredCards02Name,
     section: {
       plans: [copy.planStarter, copy.planStudio, copy.planScale],
-      supporting: copy.featuredCards02Supporting,
+      description: copy.featuredCards02Supporting,
       terms: TERMS,
       title: copy.featuredCards02Title,
-      tone: 'brand',
-      variant: 'featuredCards02',
+      variant: 'brand',
+      layout: 'featuredCards02',
     },
   },
   {
@@ -264,10 +264,10 @@ const CARD_SAMPLES: readonly PricingSample[] = [
     name: copy.featuredCards03Name,
     section: {
       plans: [copy.planFree, copy.planStudio, copy.planScale],
-      supporting: copy.featuredCards03Supporting,
+      description: copy.featuredCards03Supporting,
       terms: null,
       title: copy.featuredCards03Title,
-      variant: 'featuredCards03',
+      layout: 'featuredCards03',
     },
   },
   {
@@ -275,11 +275,11 @@ const CARD_SAMPLES: readonly PricingSample[] = [
     name: copy.featuredCards04Name,
     section: {
       plans: [copy.planStudio, copy.planScale],
-      supporting: copy.featuredCards04Supporting,
+      description: copy.featuredCards04Supporting,
       terms: TERMS,
       title: copy.featuredCards04Title,
-      tone: 'brand',
-      variant: 'featuredCards04',
+      variant: 'brand',
+      layout: 'featuredCards04',
     },
   },
 ]
@@ -291,10 +291,10 @@ const COMPARISON_SAMPLES: readonly PricingSample[] = [
     section: {
       plans: [copy.planStarter, copy.planStudio],
       rows: copy.comparison01Rows,
-      supporting: copy.comparison01Supporting,
+      description: copy.comparison01Supporting,
       terms: TERMS,
       title: copy.comparison01Title,
-      variant: 'comparison01',
+      layout: 'comparison01',
     },
   },
   {
@@ -303,10 +303,10 @@ const COMPARISON_SAMPLES: readonly PricingSample[] = [
     section: {
       plans: [copy.planFree, copy.planStudio, copy.planScale],
       rows: copy.comparison02Rows,
-      supporting: copy.comparison02Supporting,
+      description: copy.comparison02Supporting,
       terms: TERMS,
       title: copy.comparison02Title,
-      variant: 'comparison02',
+      layout: 'comparison02',
     },
   },
 ]
@@ -318,11 +318,11 @@ const PAYWALL_SAMPLES: readonly PricingSample[] = [
     section: {
       plans: [copy.planPaywall],
       secondaryLabel: copy.paywallSecondary,
-      supporting: copy.paywallSupporting,
+      description: copy.paywallSupporting,
       terms: null,
       title: copy.paywallTitle,
-      tone: 'brand',
-      variant: 'mobilePaywall',
+      variant: 'brand',
+      layout: 'mobilePaywall',
     },
   },
 ]

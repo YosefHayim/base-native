@@ -5,7 +5,7 @@ import { StyleSheet, Text, View } from 'react-native'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 import en from '../en.json'
 
-const MEDIUM_SWITCH: SwitchSize = 'medium'
+const MEDIUM_SWITCH: SwitchSize = 'md'
 const SWITCH_ENABLED = false
 
 interface SwitchSample {
@@ -34,10 +34,10 @@ function SwitchLine({ label, size, isDisabled }: SwitchLineProps) {
       <Text style={looks.label}>{label}</Text>
       <Switch
         entrance="none"
-        isDisabled={isDisabled}
-        isOn={isOn}
+        disabled={isDisabled}
+        checked={isOn}
         size={size}
-        onToggle={handleToggle}
+        onCheckedChange={handleToggle}
       />
     </View>
   )
@@ -96,7 +96,7 @@ const SWITCH_SAMPLES: readonly SwitchSample[] = [
     name: en.switchSmallLabel,
     label: en.switchSmallLabel,
     api: en.switchSmallApi,
-    size: 'small',
+    size: 'sm',
     isDisabled: SWITCH_ENABLED,
   },
   {

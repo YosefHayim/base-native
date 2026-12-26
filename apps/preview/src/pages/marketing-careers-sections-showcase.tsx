@@ -37,9 +37,9 @@ export function MarketingCareersSectionsShowcase() {
         primaryLabel={copy.showcase.primaryLabel}
         secondaryLabel={copy.showcase.secondaryLabel}
         style={flushSectionLook}
-        supporting={copy.showcase.supporting}
+        description={copy.showcase.description}
         title={copy.showcase.title}
-        variant="simple01"
+        layout="simple01"
         viewLabel={copy.showcase.viewLabel}
       />
 

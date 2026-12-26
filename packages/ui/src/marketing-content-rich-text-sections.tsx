@@ -13,7 +13,7 @@ import { Entrance, type EntrancePreset } from './entrance'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 
-export type MarketingContentVariant =
+export type MarketingContentLayout =
   | 'largeImage01'
   | 'largeImage02'
   | 'largeImage03'
@@ -71,7 +71,7 @@ export interface MarketingContentCopy {
 }
 
 export interface MarketingContentSectionProps {
-  variant: MarketingContentVariant
+  layout: MarketingContentLayout
   content: MarketingContentCopy
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
@@ -90,7 +90,7 @@ type ImagePlacement = 'top' | 'middle' | 'start' | 'end' | 'none'
 type ImageShape = 'wide' | 'portrait' | 'square'
 type ContentSurface = 'plain' | 'card' | 'accent'
 
-export interface MarketingContentLayout {
+export interface MarketingContentPlan {
   arrangement: ContentArrangement
   imagePlacement: ImagePlacement
   imageShape: ImageShape
@@ -303,14 +303,14 @@ function ContentActions({
         entrance="none"
         label={content.primaryActionLabel}
         onPress={handlePrimaryPress}
-        size="small"
+        size="sm"
       />
 
       <Button
         entrance="none"
         label={content.secondaryActionLabel}
         onPress={handleSecondaryPress}
-        size="small"
+        size="sm"
         variant="outline"
       />
     </View>
@@ -321,7 +321,7 @@ export function MarketingContentSection({
   content,
   entrance = 'rise',
   style,
-  variant,
+  layout: variant,
   onPrimaryPress,
   onSecondaryPress,
 }: MarketingContentSectionProps): ReactElement {
@@ -731,13 +731,13 @@ function pickImageShapeLook(shape: ImageShape, looks: Looks) {
 }
 
 export function readContentLayout(
-  variant: MarketingContentVariant,
-): MarketingContentLayout {
+  variant: MarketingContentLayout,
+): MarketingContentPlan {
   return CONTENT_LAYOUTS[variant]
 }
 
 const CONTENT_LAYOUTS: Readonly<
-  Record<MarketingContentVariant, MarketingContentLayout>
+  Record<MarketingContentLayout, MarketingContentPlan>
 > = {
   largeImage01: {
     arrangement: 'stack',
@@ -1049,7 +1049,7 @@ const CONTENT_LAYOUTS: Readonly<
   },
 }
 
-export const MARKETING_CONTENT_VARIANTS: readonly MarketingContentVariant[] = [
+export const MARKETING_CONTENT_VARIANTS: readonly MarketingContentLayout[] = [
   'largeImage01',
   'largeImage02',
   'largeImage03',

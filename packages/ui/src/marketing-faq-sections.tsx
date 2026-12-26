@@ -14,7 +14,7 @@ import { ChevronDownMark, ChevronUpMark, CloseMark, PlusMark } from './marks'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
-export type MarketingFaqDesign =
+export type MarketingFaqLayout =
   | 'simple01'
   | 'simple02'
   | 'simple03'
@@ -49,16 +49,16 @@ export interface MarketingFaqTraits {
 export interface MarketingFaqSectionProps {
   actionLabel?: string
   defaultOpenIds?: readonly string[]
-  design: MarketingFaqDesign
+  layout: MarketingFaqLayout
   entrance?: EntrancePreset
   eyebrow?: string
-  isFramed?: boolean
+  framed?: boolean
   items: readonly MarketingFaqItem[]
   onActionPress?: () => void
   onOpenIdsChange?: (nextOpenIds: readonly string[]) => void
   openIds?: readonly string[]
   style?: StyleProp<ViewStyle>
-  supporting?: string
+  description?: string
   title: string
 }
 
@@ -350,20 +350,20 @@ function FaqRow({
 export function MarketingFaqSection({
   actionLabel,
   defaultOpenIds,
-  design,
+  layout,
   entrance,
   eyebrow,
-  isFramed = true,
+  framed: isFramed = true,
   items,
   onActionPress,
   onOpenIdsChange,
   openIds,
   style,
-  supporting,
+  description,
   title,
 }: MarketingFaqSectionProps) {
   const looks = useLooks(describeLooks)
-  const traits = readFaqTraits(design)
+  const traits = readFaqTraits(layout)
   const panelLooks: ViewStyle[] = [
     pickPair(traits.isBranded, looks.panel, looks.brandPanel),
   ]
@@ -431,7 +431,7 @@ export function MarketingFaqSection({
           eyebrow={eyebrow}
           isBranded={traits.isBranded}
           onActionPress={handleActionPress}
-          supporting={supporting}
+          supporting={description}
           title={title}
         />
         <View style={pickRowsLook(traits.layout, looks)}>
@@ -794,11 +794,11 @@ export function pickNextFaqOpenIds(
   return [questionId]
 }
 
-export function readFaqTraits(design: MarketingFaqDesign): MarketingFaqTraits {
+export function readFaqTraits(design: MarketingFaqLayout): MarketingFaqTraits {
   return FAQ_TRAITS[design]
 }
 
-const FAQ_TRAITS: Readonly<Record<MarketingFaqDesign, MarketingFaqTraits>> = {
+const FAQ_TRAITS: Readonly<Record<MarketingFaqLayout, MarketingFaqTraits>> = {
   simple01: {
     indicator: 'none',
     interaction: 'simple',

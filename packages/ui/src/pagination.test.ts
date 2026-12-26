@@ -48,7 +48,7 @@ function readShownWords(control: Drawn, facePlace: number) {
 }
 
 function keepsAWordedPageLinkItsOwnWidth() {
-  const link = PaginationLink({ children: 'Load more', size: 'default' })
+  const link = PaginationLink({ children: 'Load more', size: 'md' })
 
   expect(readButtonLook(link as Drawn).width).toBeUndefined()
 }
@@ -127,7 +127,7 @@ function picksTheFollowingPageInAButtonGroup() {
   const group = PaginationButtonGroup({
     ...pageChoice,
     align: 'center',
-    onPickPage,
+    onPageChange: onPickPage,
   })
 
   findPress(group, 'Next')?.()
@@ -140,9 +140,9 @@ function picksTheFollowingPageInTheAdvancedLayout() {
   const advanced = PaginationAdvanced({
     ...pageChoice,
     caption: 'Page 2 of 3',
-    isCentered: false,
-    onPickPage,
-    showsBreak: false,
+    centered: false,
+    onPageChange: onPickPage,
+    showBreak: false,
   })
 
   findPress(advanced, 'Next')?.()
@@ -155,9 +155,9 @@ function movesOnInTheMinimalLayout() {
   const minimal = PaginationMinimal({
     align: 'center',
     caption: 'Page 2 of 3',
-    isFramed: false,
+    framed: false,
     nextLabel: 'Next',
-    onPressNext,
+    onNextPress: onPressNext,
     previousLabel: 'Previous',
   })
 

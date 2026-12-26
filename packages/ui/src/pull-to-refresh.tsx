@@ -29,7 +29,7 @@ import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
 
 type RefreshCall = () => void | Promise<void>
 
-export type PullPhase = 'idle' | 'pulling' | 'ready' | 'refreshing' | 'done'
+export type PullStatus = 'idle' | 'pulling' | 'ready' | 'refreshing' | 'done'
 
 export interface PullCues {
   pullingCue: string
@@ -49,7 +49,7 @@ export interface PullGesture {
 interface PullToRefreshProps {
   children: ReactNode
   cues: PullCues
-  phase?: PullPhase
+  status?: PullStatus
   onRefresh?: RefreshCall
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
@@ -65,12 +65,12 @@ interface PullSession {
 }
 
 interface PullCueProps {
-  phase: PullPhase
+  phase: PullStatus
   cues: PullCues
 }
 
 interface PullMarkProps {
-  phase: PullPhase
+  phase: PullStatus
 }
 
 interface PullAnimationEnd {
@@ -80,14 +80,14 @@ interface PullAnimationEnd {
 export function PullToRefresh({
   children,
   cues,
-  phase,
+  status,
   onRefresh,
   style,
   entrance = 'rise',
 }: PullToRefreshProps) {
   const looks = useLooks(describeLooks)
   const isMotionReduced = useReducedMotion()
-  const frozenPhase = readFrozenPhase(phase)
+  const frozenPhase = readFrozenPhase(status)
   const refreshCall = readRefreshCall(onRefresh)
   const session = useRef(createPullSession(frozenPhase != null, refreshCall))
   const holdRef = useRef<ReturnType<typeof setTimeout> | null>(null)
@@ -96,7 +96,7 @@ export function PullToRefresh({
   const [travel] = useState(function createTravel() {
     return new Animated.Value(0)
   })
-  const [livePhase, setLivePhase] = useState<PullPhase>('idle')
+  const [livePhase, setLivePhase] = useState<PullStatus>('idle')
   const [pan, setPan] = useState<ReturnType<typeof PanResponder.create> | null>(
     null,
   )
@@ -192,8 +192,8 @@ export function PullToRefresh({
     })
   }
 
-  function publishPhase(nextPhase: PullPhase) {
-    setLivePhase(function keepSamePhase(currentPhase: PullPhase) {
+  function publishPhase(nextPhase: PullStatus) {
+    setLivePhase(function keepSamePhase(currentPhase: PullStatus) {
       const isSame = currentPhase == nextPhase
 
       if (isSame) {
@@ -509,7 +509,7 @@ export function PullToRefresh({
   )
 }
 
-export function pickPullPhase(gesture: PullGesture): PullPhase {
+export function pickPullPhase(gesture: PullGesture): PullStatus {
   const isFinished = gesture.isFinished
 
   if (isFinished) {
@@ -637,7 +637,7 @@ function describeLooks(theme: Theme) {
 
 type Looks = ReturnType<typeof describeLooks>
 
-function readFrozenPhase(phase: PullPhase | undefined): PullPhase | null {
+function readFrozenPhase(phase: PullStatus | undefined): PullStatus | null {
   const isMissing = phase == null
 
   if (isMissing) {
@@ -659,7 +659,7 @@ function readRefreshCall(
   return onRefresh
 }
 
-function isFrozenCueOpen(frozenPhase: PullPhase | null) {
+function isFrozenCueOpen(frozenPhase: PullStatus | null) {
   const isLive = frozenPhase == null
 
   if (isLive) {
@@ -675,7 +675,7 @@ function isFrozenCueOpen(frozenPhase: PullPhase | null) {
   return true
 }
 
-function pickColumnLook(frozenPhase: PullPhase | null, looks: Looks) {
+function pickColumnLook(frozenPhase: PullStatus | null, looks: Looks) {
   const showsCueInFlow = isFrozenCueOpen(frozenPhase)
 
   if (showsCueInFlow) {
@@ -686,9 +686,9 @@ function pickColumnLook(frozenPhase: PullPhase | null, looks: Looks) {
 }
 
 function readShownPhase(
-  frozenPhase: PullPhase | null,
-  livePhase: PullPhase,
-): PullPhase {
+  frozenPhase: PullStatus | null,
+  livePhase: PullStatus,
+): PullStatus {
   const isFrozen = frozenPhase != null
 
   if (isFrozen) {
@@ -698,7 +698,7 @@ function readShownPhase(
   return livePhase
 }
 
-function readCue(phase: PullPhase, cues: PullCues): string | null {
+function readCue(phase: PullStatus, cues: PullCues): string | null {
   switch (phase) {
     case 'idle':
       return null
@@ -717,7 +717,7 @@ function readCue(phase: PullPhase, cues: PullCues): string | null {
   }
 }
 
-function pickCueLook(phase: PullPhase, looks: Looks) {
+function pickCueLook(phase: PullStatus, looks: Looks) {
   switch (phase) {
     case 'idle':
       return looks.cueQuiet

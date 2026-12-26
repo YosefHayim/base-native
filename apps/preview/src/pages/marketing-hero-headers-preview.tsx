@@ -3,7 +3,7 @@ import {
   type HeroHeaderFamily,
   MARKETING_HERO_HEADER_VARIANTS,
   MarketingHeroHeader,
-  type MarketingHeroHeaderVariant,
+  type MarketingHeroHeaderLayout,
   readHeroHeaderSpec,
 } from 'base-native/marketing-hero-headers'
 import copy from '@/copy/marketing-hero-headers.json'
@@ -83,7 +83,7 @@ const HERO_GROUPS: readonly HeroGroup[] = [
   },
 ]
 
-function pickSpan(variant: MarketingHeroHeaderVariant): SampleSpan {
+function pickSpan(variant: MarketingHeroHeaderLayout): SampleSpan {
   const family = readHeroHeaderSpec(variant).family
   const isWide =
     family == 'splitImage' ||
@@ -112,7 +112,7 @@ function readExampleContent(family: HeroHeaderFamily): HeroHeaderContent {
   return content
 }
 
-function showVariant(variant: MarketingHeroHeaderVariant) {
+function showVariant(variant: MarketingHeroHeaderLayout) {
   const spec = readHeroHeaderSpec(variant)
 
   return (
@@ -125,14 +125,14 @@ function showVariant(variant: MarketingHeroHeaderVariant) {
       <MarketingHeroHeader
         content={readExampleContent(spec.family)}
         entrance="none"
-        variant={variant}
+        layout={variant}
       />
     </SampleCase>
   )
 }
 
 function showGroup(group: HeroGroup) {
-  function belongsToThisGroup(variant: MarketingHeroHeaderVariant) {
+  function belongsToThisGroup(variant: MarketingHeroHeaderLayout) {
     const spec = readHeroHeaderSpec(variant)
 
     return spec.family == group.family

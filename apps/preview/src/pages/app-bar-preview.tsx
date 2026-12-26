@@ -1,7 +1,7 @@
 import {
   AppBar,
   type AppBarCommand,
-  type AppBarPlace,
+  type AppBarSide,
 } from 'base-native/app-bar'
 import { useEffect } from 'react'
 import copy from '@/copy/app-bar.json'
@@ -17,7 +17,7 @@ interface AppBarSample {
   api: string
   commands: readonly AppBarCommand[]
   name: string
-  place: AppBarPlace
+  place: AppBarSide
   title: string
 }
 
@@ -26,35 +26,35 @@ function ignorePress() {}
 const TOP_COMMANDS: readonly AppBarCommand[] = [
   {
     icon: 'search',
-    isDisabled: false,
+    disabled: false,
     label: copy.search,
     name: 'search',
     onPress: ignorePress,
   },
   {
     icon: 'plus',
-    isDisabled: false,
+    disabled: false,
     label: copy.add,
     name: 'add',
     onPress: ignorePress,
   },
   {
     icon: 'menu',
-    isDisabled: false,
+    disabled: false,
     label: copy.menu,
     name: 'menu',
     onPress: ignorePress,
   },
   {
     icon: 'ellipsis',
-    isDisabled: false,
+    disabled: false,
     label: copy.more,
     name: 'more',
     onPress: ignorePress,
   },
   {
     icon: 'info',
-    isDisabled: false,
+    disabled: false,
     label: copy.about,
     name: 'about',
     onPress: ignorePress,
@@ -64,21 +64,21 @@ const TOP_COMMANDS: readonly AppBarCommand[] = [
 const BOTTOM_COMMANDS: readonly AppBarCommand[] = [
   {
     icon: 'search',
-    isDisabled: false,
+    disabled: false,
     label: copy.search,
     name: 'search',
     onPress: ignorePress,
   },
   {
     icon: 'plus',
-    isDisabled: true,
+    disabled: true,
     label: copy.add,
     name: 'add',
     onPress: ignorePress,
   },
   {
     icon: 'menu',
-    isDisabled: false,
+    disabled: false,
     label: copy.menu,
     name: 'menu',
     onPress: ignorePress,
@@ -113,7 +113,7 @@ function showAppBarSample(sample: AppBarSample) {
       <AppBar
         commands={sample.commands}
         entrance="none"
-        place={sample.place}
+        side={sample.place}
         title={sample.title}
       />
     </SampleCase>

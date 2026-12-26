@@ -72,7 +72,7 @@ export function ItemShowcase() {
             <Button
               label={copy.showcaseSignOut}
               onPress={signOut}
-              size="small"
+              size="sm"
               variant="outline"
             />
           </ItemActions>

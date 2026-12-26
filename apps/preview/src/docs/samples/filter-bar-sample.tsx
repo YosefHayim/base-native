@@ -20,9 +20,9 @@ export function FilterBarSample() {
             <TextField
               entrance="none"
               label={copy.searchLabel}
-              onType={keepTypedSearch}
+              onChangeText={keepTypedSearch}
               placeholder={copy.searchPlaceholder}
-              typedText=""
+              value=""
             />
           </View>
         </FilterBar.Content>

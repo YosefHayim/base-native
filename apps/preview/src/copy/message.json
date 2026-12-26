@@ -107,7 +107,7 @@
       "notes": "Optional. Extra layout for the footer row."
     },
     {
-      "name": "MessageStatus receipt",
+      "name": "MessageStatus status",
       "kind": "sent | read",
       "notes": "Required. read draws the label in the primary color, sent in the quiet color."
     },

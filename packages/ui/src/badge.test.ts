@@ -4,7 +4,7 @@ import { pickBadgeColors } from './badge'
 import { theme } from './theme'
 
 function paintsTheDefaultBadge() {
-  const variant = 'default'
+  const variant = 'primary'
 
   const colors = pickBadgeColors(variant, theme)
 

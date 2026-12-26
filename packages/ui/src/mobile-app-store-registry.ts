@@ -4,7 +4,7 @@ export type MobileAppStore =
   | 'samsung-galaxy-store'
   | 'huawei-appgallery'
 
-export type MobileAppStoreSize = 'm' | 'l'
+export type MobileAppStoreSize = 'md' | 'lg'
 
 export interface StoreButtonMetrics {
   eyebrowSize: number
@@ -50,7 +50,7 @@ export function readStoreButtonMetrics(
   size: MobileAppStoreSize,
 ): StoreButtonMetrics {
   switch (size) {
-    case 'm':
+    case 'md':
       return {
         eyebrowSize: 8,
         height: 40,
@@ -60,7 +60,7 @@ export function readStoreButtonMetrics(
         storeNameSize: 14,
       }
 
-    case 'l':
+    case 'lg':
       return {
         eyebrowSize: 10,
         height: 52,

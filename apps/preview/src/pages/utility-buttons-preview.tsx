@@ -3,7 +3,7 @@ import {
   type UtilityAction,
   UtilityButton,
   UtilityCloseButton,
-  type UtilityCloseTone,
+  type UtilityCloseVariant,
   type UtilitySize,
   type UtilityVariant,
 } from 'base-native/utility-buttons'
@@ -31,7 +31,7 @@ interface StateSample {
 }
 
 interface CloseSample {
-  id: UtilityCloseTone
+  id: UtilityCloseVariant
   name: string
   api: string
 }
@@ -63,7 +63,7 @@ function showAction(sample: ActionSample) {
             action={sample.id}
             entrance="none"
             label={sample.name}
-            variant="tertiary"
+            variant="ghost"
             onPress={ignorePress}
           />
           <Text style={looks.caption}>{copy.tertiary}</Text>
@@ -95,7 +95,7 @@ function showSize(sample: SizeSample) {
           entrance="none"
           label={copy.settings}
           size={sample.id}
-          variant="tertiary"
+          variant="ghost"
           onPress={ignorePress}
         />
       </View>
@@ -114,7 +114,7 @@ function showState(sample: StateSample) {
       <UtilityButton
         action="edit"
         entrance="none"
-        isDisabled
+        disabled
         label={sample.name}
         variant={sample.id}
         onPress={ignorePress}
@@ -134,7 +134,7 @@ function showClose(sample: CloseSample) {
       <UtilityCloseButton
         entrance="none"
         label={sample.name}
-        tone={sample.id}
+        variant={sample.id}
         onPress={ignorePress}
       />
     </SampleCase>
@@ -194,10 +194,10 @@ const ACTION_SAMPLES: readonly ActionSample[] = [
 ]
 
 const SIZE_SAMPLES: readonly SizeSample[] = [
-  { id: 'extraSmall', name: copy.extraSmall, api: copy.extraSmallApi },
-  { id: 'small', name: copy.small, api: copy.smallApi },
-  { id: 'medium', name: copy.medium, api: copy.mediumApi },
-  { id: 'large', name: copy.large, api: copy.largeApi },
+  { id: 'xs', name: copy.extraSmall, api: copy.extraSmallApi },
+  { id: 'sm', name: copy.small, api: copy.smallApi },
+  { id: 'md', name: copy.medium, api: copy.mediumApi },
+  { id: 'lg', name: copy.large, api: copy.largeApi },
 ]
 
 const STATE_SAMPLES: readonly StateSample[] = [
@@ -207,7 +207,7 @@ const STATE_SAMPLES: readonly StateSample[] = [
     api: copy.disabledSecondaryApi,
   },
   {
-    id: 'tertiary',
+    id: 'ghost',
     name: copy.disabledTertiary,
     api: copy.disabledTertiaryApi,
   },

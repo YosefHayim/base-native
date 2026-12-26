@@ -27,14 +27,14 @@ export function ActionSheetPreview() {
       <SampleGroup note={copy.panelNote} title={copy.panelTitle}>
         <SampleCase api={copy.openApi} name={copy.openName} span="full">
           <ActionSheet entrance={NO_ENTRANCE} open>
-            <ActionSheetPanel isDocked>
+            <ActionSheetPanel docked>
               <ActionSheetGroup
                 description={copy.photoNote}
                 title={copy.photoTitle}
               >
                 <ActionSheetChoice label={copy.share} />
-                <ActionSheetChoice label={copy.remove} tone="destructive" />
-                <ActionSheetChoice isDisabled label={copy.keep} />
+                <ActionSheetChoice label={copy.remove} variant="destructive" />
+                <ActionSheetChoice disabled label={copy.keep} />
               </ActionSheetGroup>
               <ActionSheetCancel label={copy.cancel} />
             </ActionSheetPanel>
@@ -53,8 +53,8 @@ export function ActionSheetPreview() {
                 title={copy.photoTitle}
               >
                 <ActionSheetChoice label={copy.share} />
-                <ActionSheetChoice label={copy.remove} tone="destructive" />
-                <ActionSheetChoice isDisabled label={copy.keep} />
+                <ActionSheetChoice label={copy.remove} variant="destructive" />
+                <ActionSheetChoice disabled label={copy.keep} />
               </ActionSheetGroup>
               <ActionSheetCancel label={copy.cancel} />
             </ActionSheetPanel>

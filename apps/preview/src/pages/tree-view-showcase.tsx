@@ -17,17 +17,21 @@ export function TreeViewShowcase() {
       <View style={looks.files}>
         <TreeView
           branches={copy.showcaseFolders}
-          density="medium"
+          size="md"
           entrance="none"
-          showsConnectors={showsGuides}
-          showsMarks={false}
-          startsOpen
+          showConnectors={showsGuides}
+          showMarks={false}
+          defaultOpen
         />
       </View>
 
       <View style={looks.setting}>
         <Text style={looks.label}>{copy.showcaseGuides}</Text>
-        <Switch entrance="none" isOn={showsGuides} onToggle={setShowsGuides} />
+        <Switch
+          entrance="none"
+          checked={showsGuides}
+          onCheckedChange={setShowsGuides}
+        />
       </View>
     </ShowcaseSheet>
   )

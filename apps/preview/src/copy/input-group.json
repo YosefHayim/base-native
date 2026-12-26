@@ -39,7 +39,7 @@
   "blockStartApi": "align=\"block-start\"",
   "blockEndApi": "align=\"block-end\"",
   "sizesApi": "size=\"xs\"\nsize=\"sm\"\nsize=\"icon-xs\"\nsize=\"icon-sm\"",
-  "variantsApi": "variant=\"default\"\nvariant=\"destructive\"\nvariant=\"outline\"\nvariant=\"secondary\"\nvariant=\"ghost\"\nvariant=\"link\"",
+  "variantsApi": "variant=\"primary\"\nvariant=\"destructive\"\nvariant=\"outline\"\nvariant=\"secondary\"\nvariant=\"ghost\"\nvariant=\"link\"",
   "disabledApi": "disabled",
   "invalidApi": "invalid",
   "installCommand": "npx base-native add input-group",
@@ -93,7 +93,7 @@
     },
     {
       "name": "InputGroupButton variant",
-      "kind": "default | destructive | outline | secondary | ghost | link",
+      "kind": "primary | destructive | outline | secondary | ghost | link",
       "notes": "Default ghost."
     },
     {
