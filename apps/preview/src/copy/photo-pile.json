@@ -1,0 +1,119 @@
+{
+  "title": "Photo pile",
+  "description": "A loose pile of photos that spreads into a fan under your finger.",
+  "tripName": "Four days in Madeira",
+  "tripDates": "7 photos, 8 to 11 April 2027",
+  "openLabel": "Opens the photo",
+  "closeLabel": "Puts the photo back",
+  "photos": [
+    {
+      "id": "market",
+      "label": "Mercado dos Lavradores",
+      "description": "Sunday 11 April, 10:40"
+    },
+    {
+      "id": "levada",
+      "label": "Levada do Caldeirão Verde",
+      "description": "Saturday 10 April, 11:05"
+    },
+    {
+      "id": "pools",
+      "label": "Sea pools, Porto Moniz",
+      "description": "Friday 9 April, 16:20"
+    },
+    {
+      "id": "house",
+      "label": "A house in Santana",
+      "description": "Friday 9 April, 12:48"
+    },
+    {
+      "id": "street",
+      "label": "Rua de Santa Maria",
+      "description": "Thursday 8 April, 21:15"
+    },
+    {
+      "id": "summit",
+      "label": "Sunrise on Pico do Arieiro",
+      "description": "Friday 9 April, 07:21"
+    },
+    {
+      "id": "harbour",
+      "label": "Funchal harbour",
+      "description": "Thursday 8 April, 09:12"
+    }
+  ],
+  "fanTitle": "Three sizes",
+  "fanNote": "A small pile, or one that starts as a fan.",
+  "smallName": "Small",
+  "smallApi": "size=\"sm\"",
+  "smallLabel": "Levada walk",
+  "fanName": "Starts spread",
+  "fanApi": "defaultSpread",
+  "fanLabel": "The north coast",
+  "openTitle": "Who opens it",
+  "openNote": "The person, or your app with value.",
+  "appName": "Opened by your app",
+  "appApi": "value={photoId}\nonValueChange={setPhotoId}",
+  "appLabel": "First evening",
+  "appButton": "Show the harbour",
+  "installCommand": "npx base-native add photo-pile",
+  "manualImport": "import { PhotoPile } from 'base-native/photo-pile'",
+  "codeSample": "import { PhotoPile } from 'base-native/photo-pile'\n\nconst photos = [\n  {\n    id: 'pools',\n    label: 'Sea pools, Porto Moniz',\n    source: { uri: 'https://example.com/pools.jpg' },\n  },\n  {\n    id: 'harbour',\n    label: 'Funchal harbour',\n    source: { uri: 'https://example.com/harbour.jpg' },\n  },\n  {\n    id: 'market',\n    label: 'Mercado dos Lavradores',\n    source: { uri: 'https://example.com/market.jpg' },\n  },\n]\n\nexport function TripPhotos() {\n  return <PhotoPile items={photos} label=\"Four days in Madeira\" />\n}",
+  "api": [
+    {
+      "name": "items",
+      "kind": "PhotoPileItem[]",
+      "notes": "The photos, each with id, label, and optionally description, source (an image) or picture (any node). The last lies on top. Made for 3 to 12. Required."
+    },
+    {
+      "name": "value",
+      "kind": "string | null",
+      "notes": "The id of the open photo, when your app decides. null is none."
+    },
+    {
+      "name": "defaultValue",
+      "kind": "string | null",
+      "notes": "The photo that is open at the start. Default none."
+    },
+    {
+      "name": "onValueChange",
+      "kind": "(value: string | null) => void",
+      "notes": "Runs when a photo is opened or put back."
+    },
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "The name of the pile, shown under it while no photo is named."
+    },
+    {
+      "name": "description",
+      "kind": "string",
+      "notes": "A second quiet line under the name."
+    },
+    {
+      "name": "defaultSpread",
+      "kind": "boolean",
+      "notes": "Whether the pile starts as a fan. Off by default."
+    },
+    {
+      "name": "size",
+      "kind": "sm | md | lg",
+      "notes": "How big the photos are. Default md."
+    },
+    {
+      "name": "openLabel",
+      "kind": "string",
+      "notes": "What a screen reader adds to a photo. Default Opens the photo."
+    },
+    {
+      "name": "closeLabel",
+      "kind": "string",
+      "notes": "The same for the open photo. Default Puts the photo back."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a width."
+    }
+  ]
+}

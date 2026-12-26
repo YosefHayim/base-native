@@ -1,0 +1,209 @@
+{
+  "title": "Receipt printer",
+  "description": "A receipt that prints line by line out of a slot until you tear it off.",
+  "installCommand": "npx base-native add receipt-printer",
+  "manualImport": "import { ReceiptPrinter } from 'base-native/receipt-printer'",
+  "codeSample": "import { ReceiptPrinter } from 'base-native/receipt-printer'\n\nexport function OrderReceipt() {\n  return (\n    <ReceiptPrinter\n      lines={[\n        { id: 'shop', label: 'Forno da Vila', kind: 'heading' },\n        { id: 'bread', label: 'Sourdough loaf', amount: '4.20' },\n        { id: 'total', label: 'Total', amount: '4.20', kind: 'total' },\n      ]}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "lines",
+      "kind": "ReceiptLine[]",
+      "notes": "What is printed: id, label, amount and kind (heading, item, note, rule, total or code). item by default. A code is drawn as bars for looks and cannot be scanned. Required."
+    },
+    {
+      "name": "printing",
+      "kind": "boolean",
+      "notes": "Prints line by line. Turn off to show it already printed. On by default."
+    },
+    {
+      "name": "speed",
+      "kind": "number",
+      "notes": "Lines per second. 7 by default."
+    },
+    {
+      "name": "onTear",
+      "kind": "() => void",
+      "notes": "Runs once when it is torn off, by a pull or the button."
+    },
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "Read by a screen reader before the lines. Receipt by default."
+    },
+    {
+      "name": "tearLabel",
+      "kind": "string",
+      "notes": "The button that tears it off. Tear off by default."
+    },
+    {
+      "name": "tornLabel",
+      "kind": "string",
+      "notes": "Shown and said after tearing. Torn off by default."
+    },
+    {
+      "name": "printingLabel",
+      "kind": "string",
+      "notes": "Said while it prints. Printing by default."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a width."
+    }
+  ],
+  "showcaseLines": [
+    {
+      "id": "shop",
+      "label": "Forno da Vila",
+      "kind": "heading"
+    },
+    {
+      "id": "date",
+      "label": "14 March 2027 · order 218",
+      "kind": "note"
+    },
+    {
+      "id": "r1",
+      "label": "",
+      "kind": "rule"
+    },
+    {
+      "id": "bread",
+      "label": "Sourdough loaf",
+      "amount": "4.20"
+    },
+    {
+      "id": "nata",
+      "label": "4 × pastel de nata",
+      "amount": "5.60"
+    },
+    {
+      "id": "coffee",
+      "label": "2 × flat white",
+      "amount": "5.00"
+    },
+    {
+      "id": "r2",
+      "label": "",
+      "kind": "rule"
+    },
+    {
+      "id": "total",
+      "label": "Total",
+      "amount": "14.80",
+      "kind": "total"
+    },
+    {
+      "id": "paid",
+      "label": "Paid by card ·· 4417",
+      "kind": "note"
+    },
+    {
+      "id": "code",
+      "label": "FV-0314-218",
+      "kind": "code"
+    }
+  ],
+  "showcaseAgain": "Print again",
+  "showcaseSaved": "Saved to your receipts",
+  "showcaseWaiting": "Tear it off to keep it",
+  "sampleLines": [
+    {
+      "id": "shop",
+      "label": "Forno",
+      "kind": "heading"
+    },
+    {
+      "id": "r1",
+      "label": "",
+      "kind": "rule"
+    },
+    {
+      "id": "bread",
+      "label": "Sourdough",
+      "amount": "4.20"
+    },
+    {
+      "id": "nata",
+      "label": "Nata × 4",
+      "amount": "5.60"
+    },
+    {
+      "id": "total",
+      "label": "Total",
+      "amount": "9.80",
+      "kind": "total"
+    }
+  ],
+  "shortName": "A queue ticket",
+  "shortApi": "printing={false}\ntearLabel=\"Take ticket\"",
+  "shortTear": "Take ticket",
+  "shortTorn": "Ticket taken",
+  "shortLines": [
+    {
+      "id": "h",
+      "label": "B 042",
+      "kind": "heading"
+    },
+    {
+      "id": "n",
+      "label": "Pharmacy counter · 3 ahead of you",
+      "kind": "note"
+    }
+  ],
+  "slowName": "A slow printer",
+  "slowApi": "speed={2}",
+  "slowLines": [
+    {
+      "id": "h",
+      "label": "Parking",
+      "kind": "heading"
+    },
+    {
+      "id": "r",
+      "label": "",
+      "kind": "rule"
+    },
+    {
+      "id": "in",
+      "label": "In",
+      "amount": "09:12"
+    },
+    {
+      "id": "out",
+      "label": "Out",
+      "amount": "11:47"
+    },
+    {
+      "id": "t",
+      "label": "Paid",
+      "amount": "6.50",
+      "kind": "total"
+    }
+  ],
+  "basicsTitle": "Kinds of paper",
+  "basicsNote": "The lines are data: headings, items, notes, rules, a total and a code.",
+  "playgroundLines": [
+    {
+      "id": "shop",
+      "label": "Forno da Vila",
+      "kind": "heading"
+    },
+    {
+      "id": "r1",
+      "label": "",
+      "kind": "rule"
+    },
+    {
+      "id": "bread",
+      "label": "Sourdough loaf",
+      "amount": "4.20"
+    },
+    {
+      "id": "total",
+      "label": "Total",
+      "amount": "14.80",
+      "kind": "total"
+    }
+  ]
+}

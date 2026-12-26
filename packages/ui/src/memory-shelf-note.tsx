@@ -1,0 +1,314 @@
+import { type ComponentRef, useEffect, useId, useRef, useState } from 'react'
+import {
+  Animated,
+  Easing,
+  Pressable,
+  StyleSheet,
+  Text,
+  View,
+} from 'react-native'
+import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
+
+import type { Memory } from './memory-shelf-list'
+import { canUseNativeDriver } from './native-driver'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks, useTheme } from './theme-provider'
+import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+
+interface MemoryNoteProps {
+  memory: Memory
+  isTurned: boolean
+  isOpen: boolean
+  isArriving: boolean
+  shouldFocus: boolean
+  turnDelay: number
+  pausedLabel: string
+  newLabel: string
+  unsavedLabel: string
+  isUnsaved: boolean
+  onFocusTaken: () => void
+  onPress: (id: string) => void
+}
+
+const TURN_MILLISECONDS = 420
+const ARRIVE_MILLISECONDS = 520
+
+export function MemoryNote({
+  memory,
+  isTurned,
+  isOpen,
+  isArriving,
+  shouldFocus,
+  turnDelay,
+  pausedLabel,
+  newLabel,
+  unsavedLabel,
+  isUnsaved,
+  onFocusTaken,
+  onPress,
+}: MemoryNoteProps) {
+  const looks = useLooks(describeNoteLooks)
+  const isMotionReduced = useReducedMotion()
+  const noteRef = useRef<ComponentRef<typeof View>>(null)
+  const [turn] = useState(function createTurn() {
+    return new Animated.Value(Number(isTurned))
+  })
+  const [arrival] = useState(function createArrival() {
+    return new Animated.Value(Number(isArriving == false))
+  })
+
+  useEffect(
+    function turnNote() {
+      const turning = Animated.timing(turn, {
+        toValue: Number(isTurned),
+        duration: pickMotionMilliseconds(isMotionReduced, TURN_MILLISECONDS),
+        delay: pickMotionMilliseconds(isMotionReduced, turnDelay),
+        easing: Easing.inOut(Easing.cubic),
+        useNativeDriver: canUseNativeDriver(),
+      })
+
+      turning.start()
+    },
+    [isTurned, isMotionReduced, turn, turnDelay],
+  )
+
+  useEffect(
+    function slideIn() {
+      const sliding = Animated.timing(arrival, {
+        toValue: 1,
+        duration: pickMotionMilliseconds(isMotionReduced, ARRIVE_MILLISECONDS),
+        easing: Easing.out(Easing.cubic),
+        useNativeDriver: canUseNativeDriver(),
+      })
+
+      sliding.start()
+    },
+    [arrival, isMotionReduced],
+  )
+
+  useEffect(
+    function takeFocusBack() {
+      if (shouldFocus) {
+        noteRef.current?.focus()
+        onFocusTaken()
+      }
+    },
+    [shouldFocus, onFocusTaken],
+  )
+
+  function handlePress() {
+    onPress(memory.id)
+  }
+
+  const slide = arrival.interpolate({
+    inputRange: [0, 1],
+    outputRange: [-18, 0],
+  })
+  const arrivalStyle = { opacity: arrival, transform: [{ translateY: slide }] }
+
+  const spokenParts = [memory.text, memory.source]
+
+  if (memory.state == 'new') {
+    spokenParts.unshift(newLabel)
+  }
+
+  // A note that faces the wall keeps its words to itself until it is opened.
+  if (isTurned) {
+    spokenParts.splice(0, spokenParts.length, pausedLabel, memory.source)
+  }
+
+  if (isUnsaved) {
+    spokenParts.unshift(unsavedLabel)
+  }
+
+  return (
+    <Animated.View role="listitem" style={[looks.place, arrivalStyle]}>
+      {isOpen && <View style={looks.gap} />}
+
+      <Pressable
+        accessibilityLabel={spokenParts.join('. ')}
+        accessibilityRole="button"
+        aria-expanded={isOpen}
+        onPress={handlePress}
+        ref={noteRef}
+        style={[looks.press, isOpen && looks.away]}
+      >
+        <Animated.View
+          aria-hidden
+          style={[looks.paper, describeTurn(turn, 'front')]}
+        >
+          <PaperLight />
+
+          {memory.state == 'new' && (
+            <View style={looks.newMark}>
+              <View style={looks.newDot} />
+              <Text style={looks.newWord}>{newLabel}</Text>
+            </View>
+          )}
+
+          <Text style={looks.words}>{memory.text}</Text>
+          <Text style={looks.source}>{memory.source}</Text>
+          {isUnsaved && <Text style={looks.newWord}>{unsavedLabel}</Text>}
+        </Animated.View>
+
+        <Animated.View
+          aria-hidden
+          style={[looks.paper, looks.back, describeTurn(turn, 'back')]}
+        >
+          <View style={looks.pauseSign}>
+            <View style={looks.pauseBar} />
+            <View style={looks.pauseBar} />
+          </View>
+          <Text style={looks.source}>{pausedLabel}</Text>
+          {isUnsaved && <Text style={looks.newWord}>{unsavedLabel}</Text>}
+        </Animated.View>
+      </Pressable>
+    </Animated.View>
+  )
+}
+
+export function PaperLight() {
+  const theme = useTheme()
+  const gradientId = useId()
+
+  return (
+    <View pointerEvents="none" style={StyleSheet.absoluteFill}>
+      <Svg height="100%" width="100%">
+        <Defs>
+          <LinearGradient id={gradientId} x1="0" x2="0" y1="0" y2="1">
+            <Stop offset="0" stopColor={theme.foreground} stopOpacity={0.025} />
+            <Stop offset="1" stopColor={theme.foreground} stopOpacity={0.065} />
+          </LinearGradient>
+        </Defs>
+        <Rect fill={`url(#${gradientId})`} height="100%" width="100%" />
+      </Svg>
+    </View>
+  )
+}
+
+// A side goes out of sight at the moment the note stands on its edge.
+function describeTurn(turn: Animated.Value, side: 'front' | 'back') {
+  if (side == 'front') {
+    const opacity = turn.interpolate({
+      inputRange: [0, 0.5, 0.5001, 1],
+      outputRange: [1, 1, 0, 0],
+    })
+    const scaleX = turn.interpolate({
+      inputRange: [0, 0.5, 1],
+      outputRange: [1, 0.02, 0.02],
+    })
+
+    return { opacity, transform: [{ scaleX }] }
+  }
+
+  const opacity = turn.interpolate({
+    inputRange: [0, 0.5, 0.5001, 1],
+    outputRange: [0, 0, 1, 1],
+  })
+  const scaleX = turn.interpolate({
+    inputRange: [0, 0.5, 1],
+    outputRange: [0.02, 0.02, 1],
+  })
+
+  return { opacity, transform: [{ scaleX }] }
+}
+
+function describeNoteLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    place: {
+      flex: 1,
+    },
+    press: {
+      flexGrow: 1,
+      borderRadius: theme.radiusMedium / 2,
+    },
+    away: {
+      opacity: 0,
+    },
+    gap: {
+      position: 'absolute',
+      top: 8,
+      bottom: 0,
+      start: 0,
+      end: 0,
+      borderWidth: 1,
+      borderBottomWidth: 0,
+      borderStyle: 'dashed',
+      borderColor: theme.input,
+      borderTopStartRadius: theme.radiusMedium / 2,
+      borderTopEndRadius: theme.radiusMedium / 2,
+    },
+    paper: {
+      flexGrow: 1,
+      minHeight: 92,
+      justifyContent: 'space-between',
+      gap: 10,
+      paddingTop: 12,
+      paddingBottom: 10,
+      paddingHorizontal: 12,
+      overflow: 'hidden',
+      borderWidth: 1,
+      borderColor: theme.border,
+      borderTopStartRadius: theme.radiusMedium / 2,
+      borderTopEndRadius: theme.radiusMedium / 2,
+      borderBottomStartRadius: 1,
+      borderBottomEndRadius: 1,
+      backgroundColor: theme.card,
+      boxShadow:
+        '0 1px 2px rgba(0, 0, 0, 0.08), 0 6px 10px rgba(0, 0, 0, 0.06)',
+    },
+    back: {
+      position: 'absolute',
+      top: 0,
+      bottom: 0,
+      start: 0,
+      end: 0,
+      alignItems: 'center',
+      justifyContent: 'center',
+      gap: 8,
+      backgroundColor: theme.secondary,
+    },
+    pauseSign: {
+      flexDirection: 'row',
+      gap: 4,
+    },
+    pauseBar: {
+      width: 3,
+      height: 14,
+      borderRadius: 1.5,
+      backgroundColor: theme.mutedForeground,
+    },
+    newMark: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 5,
+    },
+    newDot: {
+      width: 6,
+      height: 6,
+      borderRadius: 3,
+      backgroundColor: theme.primary,
+    },
+    newWord: {
+      color: theme.primaryInk,
+      fontSize: 11,
+      fontWeight: '600',
+    },
+    words: {
+      color: theme.foreground,
+      fontSize: 15,
+      fontWeight: '500',
+      letterSpacing: -0.2,
+      lineHeight: 20,
+    },
+    source: {
+      color: theme.mutedForeground,
+      fontSize: 11,
+      lineHeight: 15,
+    },
+  })
+
+  return looks
+}
+
+prepareLooks(describeNoteLooks)

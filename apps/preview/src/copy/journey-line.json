@@ -1,0 +1,134 @@
+{
+  "title": "Journey line",
+  "description": "A parcel, a ride or a trip on the way along its stops. The line is as long as the time, and a delay stretches it.",
+  "showcaseTitle": "Train 127, Porto to Lisboa",
+  "showcaseDate": "Friday 14 May 2027",
+  "showcaseDelay": "12 minutes later",
+  "showcaseNext": "Next stop",
+  "showcaseRestart": "Start again",
+  "showcaseStops": [
+    {
+      "id": "porto",
+      "title": "Porto Campanhã",
+      "description": "Platform 4",
+      "planned": 860
+    },
+    {
+      "id": "aveiro",
+      "title": "Aveiro",
+      "description": "Coach 21, seat 46",
+      "planned": 892
+    },
+    {
+      "id": "coimbra",
+      "title": "Coimbra-B",
+      "description": "Change for Figueira",
+      "planned": 918
+    },
+    {
+      "id": "pombal",
+      "title": "Pombal",
+      "planned": 938,
+      "skipped": true
+    },
+    {
+      "id": "santarem",
+      "title": "Santarém",
+      "planned": 979
+    },
+    {
+      "id": "lisboa",
+      "title": "Lisboa Oriente",
+      "description": "Metro to the centre",
+      "planned": 1014
+    }
+  ],
+  "parcelTitle": "Parcel on its way",
+  "parcelStops": [
+    { "id": "packed", "title": "Packed", "planned": 540 },
+    { "id": "depot", "title": "Lyon depot", "planned": 660 },
+    {
+      "id": "van",
+      "title": "With the courier",
+      "planned": 840,
+      "expected": 865
+    },
+    { "id": "door", "title": "Your door", "planned": 960, "expected": 985 }
+  ],
+  "rideStops": [
+    { "id": "pickup", "title": "Rue Oberkampf", "planned": 1100 },
+    { "id": "bastille", "title": "Bastille", "planned": 1108 },
+    { "id": "home", "title": "Gare de Lyon", "planned": 1122 }
+  ],
+  "onTimeNote": "A short ride, on time.",
+  "lateNote": "Running late: the line grows and the old time is struck.",
+  "compactNote": "Compact, for a card.",
+  "arrivedNote": "At the end of the way.",
+  "exampleTitle": "Examples",
+  "exampleNote": "Vertical shows every detail, horizontal fits a card.",
+  "onTimeName": "Ride",
+  "lateName": "Parcel, late",
+  "compactName": "Horizontal",
+  "arrivedName": "Arrived",
+  "playgroundLabel": "Train to Lisboa",
+  "installCommand": "npx base-native add journey-line",
+  "manualImport": "import { JourneyLine } from 'base-native/journey-line'",
+  "codeSample": "import { JourneyLine } from 'base-native/journey-line'\n\nconst stops = [\n  { id: 'packed', title: 'Packed', planned: 9 * 60 },\n  { id: 'depot', title: 'Lyon depot', planned: 11 * 60 },\n  { id: 'door', title: 'Your door', planned: 16 * 60, expected: 16 * 60 + 25 },\n]\n\nexport function JourneyLineSample() {\n  return <JourneyLine now={13 * 60} stops={stops} />\n}",
+  "api": [
+    {
+      "name": "stops",
+      "kind": "JourneyStop[]",
+      "notes": "Stops in order: id, title, description, planned and expected minutes after midnight, skipped."
+    },
+    {
+      "name": "now",
+      "kind": "number",
+      "notes": "The time now, in minutes after midnight. It places the traveller."
+    },
+    {
+      "name": "layout",
+      "kind": "'vertical' | 'horizontal'",
+      "notes": "Vertical, the default, shows all details. Horizontal is compact."
+    },
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "Name for screen readers. Default 'Journey'."
+    },
+    {
+      "name": "passedLabel",
+      "kind": "(passed: number, total: number) => string",
+      "notes": "Words for the stops behind. Default '2 of 5'."
+    },
+    {
+      "name": "formatTime",
+      "kind": "(minutes: number) => string",
+      "notes": "Writes a time. Default is a 24 hour clock, '14:52'."
+    },
+    {
+      "name": "delayLabel",
+      "kind": "(delayMinutes: number) => string",
+      "notes": "Words for a delay. Default '12 minutes late' or 'on time'."
+    },
+    {
+      "name": "nextLabel",
+      "kind": "string",
+      "notes": "Word before the next stop. Default 'Next'."
+    },
+    {
+      "name": "arrivedLabel",
+      "kind": "string",
+      "notes": "Word at the end of the way. Default 'Arrived'."
+    },
+    {
+      "name": "skippedLabel",
+      "kind": "string",
+      "notes": "Word beside a skipped stop. Default 'Skipped'."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a width."
+    }
+  ]
+}

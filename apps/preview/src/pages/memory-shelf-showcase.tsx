@@ -1,0 +1,80 @@
+import { Button } from 'base-native/button'
+import { type Memory, MemoryShelf } from 'base-native/memory-shelf'
+import { theme } from 'base-native/theme'
+import { useState } from 'react'
+import { StyleSheet, Text, View } from 'react-native'
+
+import copy from '@/copy/memory-shelf.json'
+import { ShowcaseSheet } from '@/docs/showcase-sheet'
+
+const rememberedAtStart: Memory[] = copy.showcaseMemories
+const newMemory: Memory = { ...copy.showcaseNewMemory, state: 'new' }
+
+export function MemoryShelfShowcase() {
+  const [memories, setMemories] = useState(rememberedAtStart)
+  const [isAllPaused, setIsAllPaused] = useState(false)
+
+  const isNewTold = memories.some(function isTold(memory) {
+    return memory.id == newMemory.id
+  })
+
+  function rememberNewMemory() {
+    setMemories([...memories, newMemory])
+  }
+
+  const usedMemories = memories.filter(function isUsed(memory) {
+    return memory.theme == 'Food' && memory.state != 'paused'
+  })
+  const usedTexts = usedMemories.map(function readText(memory) {
+    return memory.text
+  })
+  let answer = usedTexts.join(' · ')
+
+  if (isAllPaused || answer == '') {
+    answer = copy.showcaseAnswerEmpty
+  }
+
+  return (
+    <ShowcaseSheet>
+      <MemoryShelf
+        allPaused={isAllPaused}
+        onAllPausedChange={setIsAllPaused}
+        onValueChange={setMemories}
+        title={copy.showcaseTitle}
+        value={memories}
+      />
+
+      {isNewTold == false && (
+        <Button
+          entrance="none"
+          label={copy.showcaseTell}
+          onPress={rememberNewMemory}
+          variant="outline"
+        />
+      )}
+
+      <View accessibilityLiveRegion="polite" style={looks.answer}>
+        <Text style={looks.answerTitle}>{copy.showcaseAnswerTitle}</Text>
+        <Text style={looks.answerWords}>{answer}</Text>
+      </View>
+    </ShowcaseSheet>
+  )
+}
+
+const looks = StyleSheet.create({
+  answer: {
+    gap: 2,
+    paddingTop: 14,
+    borderTopWidth: 1,
+    borderTopColor: theme.border,
+  },
+  answerTitle: {
+    color: theme.mutedForeground,
+    fontSize: 12,
+  },
+  answerWords: {
+    color: theme.foreground,
+    fontSize: 15,
+    fontWeight: '500',
+  },
+})

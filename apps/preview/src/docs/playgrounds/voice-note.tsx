@@ -1,0 +1,27 @@
+import { VoiceNote } from 'base-native/voice-note'
+
+import copy from '@/copy/voice-note.json'
+
+import { createPlayground } from '../playground-section/playground'
+
+const noteWidth = { width: 300 }
+
+export const voiceNotePlayground = createPlayground({
+  control: VoiceNote,
+  apiRows: copy.api,
+  importsByPath: {
+    'base-native/voice-note': { VoiceNote },
+  },
+  start: (
+    <VoiceNote
+      defaultState="review"
+      levels={[0.2, 0.5, 0.8, 0.4, 0.9, 0.6, 0.3, 0.7, 0.5, 0.2]}
+      seconds={12}
+      style={noteWidth}
+    />
+  ),
+  kinds: {
+    seconds: { type: 'number', least: 2, most: 120, step: 1 },
+  },
+  leavesOut: ['position', 'playing'],
+})

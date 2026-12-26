@@ -1,0 +1,176 @@
+{
+  "title": "Voice note",
+  "description": "Hold to record, watch your voice draw a wave, slide away to cancel.",
+  "showcaseTitle": "Inês Carvalho",
+  "showcaseDay": "Thursday, 4 March 2027",
+  "showcaseQuestion": "Which door do I use for the studio on Saturday?",
+  "showcaseReceived": "Voice note from Inês",
+  "showcaseYours": "Your voice note",
+  "showcaseLevels": [
+    0.12, 0.3, 0.55, 0.82, 0.6, 0.38, 0.7, 0.95, 0.72, 0.45, 0.2, 0.08, 0.34,
+    0.66, 0.88, 0.58, 0.74, 0.5, 0.28, 0.14, 0.44, 0.78, 1, 0.68, 0.52, 0.36,
+    0.6, 0.42, 0.22, 0.1
+  ],
+  "exampleTitle": "Examples",
+  "exampleNote": "A recorder, a recording ready to send, and a note to listen to.",
+  "recorderName": "Recorder",
+  "recorderApi": "levels={levels}\nseconds={seconds}",
+  "reviewName": "Ready to send",
+  "reviewApi": "defaultState=\"review\"",
+  "noteName": "Received note",
+  "noteApi": "layout=\"note\"",
+  "installCommand": "npx base-native add voice-note",
+  "manualImport": "import { VoiceNote } from 'base-native/voice-note'",
+  "codeSample": "import { VoiceNote } from 'base-native/voice-note'\nimport { useState } from 'react'\n\nexport function VoiceReply() {\n  const [levels, setLevels] = useState<number[]>([])\n  const [seconds, setSeconds] = useState(0)\n\n  function startRecorder() {\n    // Start your recorder here and feed it into setLevels and setSeconds.\n    setLevels([])\n    setSeconds(0)\n  }\n\n  return <VoiceNote levels={levels} onStart={startRecorder} seconds={seconds} />\n}",
+  "api": [
+    {
+      "name": "levels",
+      "kind": "number[]",
+      "notes": "Loudness from 0 to 1: what was heard so far while recording, then the whole note. Required."
+    },
+    {
+      "name": "seconds",
+      "kind": "number",
+      "notes": "How long the recording or the note is. Required."
+    },
+    {
+      "name": "layout",
+      "kind": "recorder | note",
+      "notes": "A recorder, or a note that only plays. Default recorder."
+    },
+    {
+      "name": "defaultState",
+      "kind": "idle | review",
+      "notes": "Where the recorder starts. Default idle."
+    },
+    {
+      "name": "playing",
+      "kind": "boolean",
+      "notes": "Whether the note plays, when your app decides."
+    },
+    {
+      "name": "onPlayingChange",
+      "kind": "(isPlaying: boolean) => void",
+      "notes": "Runs on play and pause. Start or stop your player here."
+    },
+    {
+      "name": "position",
+      "kind": "number",
+      "notes": "Where playing has got to, in seconds."
+    },
+    {
+      "name": "onSeek",
+      "kind": "(seconds: number) => void",
+      "notes": "Runs when the person moves to another place."
+    },
+    {
+      "name": "trim",
+      "kind": "{ start, end }",
+      "notes": "The part to keep, in seconds. The whole note by default."
+    },
+    {
+      "name": "onTrimChange",
+      "kind": "(trim) => void",
+      "notes": "Runs when an end is moved."
+    },
+    {
+      "name": "onStart",
+      "kind": "() => void",
+      "notes": "Recording begins. Start your recorder."
+    },
+    {
+      "name": "onStop",
+      "kind": "() => void",
+      "notes": "Recording ends and the note is kept."
+    },
+    {
+      "name": "onCancel",
+      "kind": "() => void",
+      "notes": "The recording is thrown away."
+    },
+    {
+      "name": "onSend",
+      "kind": "(trim) => void",
+      "notes": "Runs once on send, with the part to keep."
+    },
+    {
+      "name": "disabled",
+      "kind": "boolean",
+      "notes": "Turns recording, playing and sending off. Off by default."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a width."
+    },
+    {
+      "name": "recordLabel",
+      "kind": "string",
+      "notes": "Name of the record button. Default Record a voice note."
+    },
+    {
+      "name": "stopLabel",
+      "kind": "string",
+      "notes": "Default Stop recording."
+    },
+    {
+      "name": "cancelLabel",
+      "kind": "string",
+      "notes": "Default Cancel recording."
+    },
+    { "name": "sendLabel", "kind": "string", "notes": "Default Send." },
+    { "name": "deleteLabel", "kind": "string", "notes": "Default Delete." },
+    { "name": "playLabel", "kind": "string", "notes": "Default Play." },
+    { "name": "pauseLabel", "kind": "string", "notes": "Default Pause." },
+    {
+      "name": "positionLabel",
+      "kind": "string",
+      "notes": "Default Place in the note."
+    },
+    {
+      "name": "trimStartLabel",
+      "kind": "string",
+      "notes": "Default Start of the note."
+    },
+    {
+      "name": "trimEndLabel",
+      "kind": "string",
+      "notes": "Default End of the note."
+    },
+    {
+      "name": "holdHint",
+      "kind": "string",
+      "notes": "Default Hold to record."
+    },
+    {
+      "name": "slideHint",
+      "kind": "string",
+      "notes": "Default Slide to cancel."
+    },
+    {
+      "name": "releaseHint",
+      "kind": "string",
+      "notes": "Default Release to cancel."
+    },
+    {
+      "name": "tooShortHint",
+      "kind": "string",
+      "notes": "Default Keep holding to record."
+    },
+    {
+      "name": "recordingLabel",
+      "kind": "string",
+      "notes": "Said when recording starts. Default Recording."
+    },
+    {
+      "name": "cancelledLabel",
+      "kind": "string",
+      "notes": "Default Recording cancelled."
+    },
+    {
+      "name": "sentLabel",
+      "kind": "string",
+      "notes": "Default Voice note sent."
+    }
+  ]
+}
