@@ -1,14 +1,156 @@
 {
   "title": "Bill splitter",
   "description": "One bar shared by several people. Drag a border and the shares still add up.",
-  "exampleTitle": "Example",
-  "exampleNote": "As it starts.",
-  "exampleName": "Default",
-  "exampleApi": "<BillSplitter />",
+  "showcaseTitle": "Taberna do Largo",
+  "showcaseLine": "Friday 14 May 2027, table 7",
+  "showcaseLabel": "Total in euros",
+  "showcaseTotal": 18640,
+  "showcaseDiners": [
+    {
+      "id": "you",
+      "name": "You",
+      "initials": "ME",
+      "dish": "Grilled squid, two glasses of red",
+      "share": 5240
+    },
+    {
+      "id": "ines",
+      "name": "Inês",
+      "initials": "IC",
+      "dish": "Mushroom rice, sparkling water",
+      "share": 4480
+    },
+    {
+      "id": "tomas",
+      "name": "Tomás",
+      "initials": "TA",
+      "dish": "Sea bass, fennel salad",
+      "share": 4820
+    },
+    {
+      "id": "jonas",
+      "name": "Jonas",
+      "initials": "JK",
+      "dish": "Clams, almond tart",
+      "share": 4100
+    }
+  ],
+  "showcaseHint": "Drag a border to move money",
+  "showcaseAsk": "Ask the others for",
+  "showcaseAsked": "Asked. They have it on their phones.",
+  "showcaseAgain": "Change the split",
+  "samplePeople": [
+    { "id": "noa", "name": "Noa" },
+    { "id": "ben", "name": "Ben" },
+    { "id": "ida", "name": "Ida" }
+  ],
+  "sampleShares": [3600, 2700, 2700],
+  "sampleTotal": 9000,
+  "sharesTitle": "Shares",
+  "sharesNote": "Amounts go in and come out as whole cents, so nothing is lost by rounding.",
+  "evenName": "Three ways",
+  "evenApi": "total={10000}",
+  "evenPeople": [
+    { "id": "lea", "name": "Lea" },
+    { "id": "omar", "name": "Omar" },
+    { "id": "kim", "name": "Kim" }
+  ],
+  "evenTotal": 10000,
+  "thinName": "Somebody only had a coffee",
+  "thinApi": "defaultValue={[6150, 380, 0, 7420]}",
+  "thinPeople": [
+    { "id": "clara", "name": "Clara" },
+    { "id": "ruben", "name": "Ruben" },
+    { "id": "ada", "name": "Ada" },
+    { "id": "milo", "name": "Milo" }
+  ],
+  "thinShares": [6150, 380, 0, 7420],
+  "thinTotal": 13950,
+  "wordsTitle": "Money and people",
+  "wordsNote": "formatAmount writes the amounts, step is how far a border goes at a time.",
+  "currencyName": "Yen, by the thousand",
+  "currencyApi": "formatAmount={writeYen}\nstep={1000}",
+  "currencySign": "¥",
+  "currencyLabel": "Cabin in Hakone, two nights",
+  "currencyPeople": [
+    { "id": "yuki", "name": "Yuki" },
+    { "id": "sam", "name": "Sam" }
+  ],
+  "currencyShares": [38000, 26000],
+  "currencyTotal": 64000,
+  "manyName": "Seven colleagues",
+  "manyApi": "people={colleagues}",
+  "manyLabel": "Leaving gift for Petra",
+  "manyPeople": [
+    { "id": "anna", "name": "Anna Berg" },
+    { "id": "david", "name": "David Roth" },
+    { "id": "elif", "name": "Elif Kaya" },
+    { "id": "felix", "name": "Felix Moor" },
+    { "id": "greta", "name": "Greta Lind" },
+    { "id": "hugo", "name": "Hugo Paz" },
+    { "id": "iris", "name": "Iris Vale" }
+  ],
+  "manyShares": [2500, 1000, 1500, 1000, 2000, 500, 1500],
+  "manyTotal": 10000,
   "installCommand": "npx base-native add bill-splitter",
   "manualImport": "import { BillSplitter } from 'base-native/bill-splitter'",
-  "codeSample": "import { BillSplitter } from 'base-native/bill-splitter'\n\nexport function BillSplitterSample() {\n  return <BillSplitter />\n}",
+  "codeSample": "import { BillSplitter } from 'base-native/bill-splitter'\nimport { useState } from 'react'\n\nconst friends = [\n  { id: 'noa', name: 'Noa' },\n  { id: 'ben', name: 'Ben' },\n  { id: 'ida', name: 'Ida' },\n]\n\nexport function DinnerSplit() {\n  const [shares, setShares] = useState([3600, 2700, 2700])\n\n  return (\n    <BillSplitter\n      onValueChange={setShares}\n      people={friends}\n      total={9000}\n      value={shares}\n    />\n  )\n}",
   "api": [
+    {
+      "name": "people",
+      "kind": "readonly BillPerson[]",
+      "notes": "Who shares the bill: id, name and, if you like, initials. The first person stands out in the brand color. Required."
+    },
+    {
+      "name": "total",
+      "kind": "number",
+      "notes": "The whole bill in cents: 18640 is 186.40. Required."
+    },
+    {
+      "name": "value",
+      "kind": "readonly number[]",
+      "notes": "What each person pays, in cents and in the order of people, when your app decides. If it does not add up to the total, the bar shows it in proportion."
+    },
+    {
+      "name": "defaultValue",
+      "kind": "readonly number[]",
+      "notes": "The shares at the start, when the bar decides. Everybody pays the same by default."
+    },
+    {
+      "name": "onValueChange",
+      "kind": "(shares: number[]) => void",
+      "notes": "Runs when a border moves or Even is pressed. The shares always add up to the total."
+    },
+    {
+      "name": "step",
+      "kind": "number",
+      "notes": "How many cents a border goes at a time, by finger and by arrow key. Default 50."
+    },
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "The words above the total. Default Total."
+    },
+    {
+      "name": "evenLabel",
+      "kind": "string",
+      "notes": "The button that splits equally. Default Even."
+    },
+    {
+      "name": "borderLabel",
+      "kind": "string",
+      "notes": "What a screen reader says for a border, before the two names. Default Move money between."
+    },
+    {
+      "name": "formatAmount",
+      "kind": "(cents: number) => string",
+      "notes": "Writes an amount, for a currency or another language. By default 18640 becomes 186.40."
+    },
+    {
+      "name": "disabled",
+      "kind": "boolean",
+      "notes": "Whether the split is fixed. Off by default."
+    },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",

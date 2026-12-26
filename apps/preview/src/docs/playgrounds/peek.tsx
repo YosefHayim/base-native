@@ -2,7 +2,12 @@ import { Peek } from 'base-native/peek'
 
 import copy from '@/copy/peek.json'
 
-import { createPlayground } from '../playground-section/playground'
+import {
+  changesSetting,
+  createPlayground,
+} from '../playground-section/playground'
+
+const largeWords = { fontSize: 38 }
 
 export const peekPlayground = createPlayground({
   control: Peek,
@@ -10,5 +15,16 @@ export const peekPlayground = createPlayground({
   importsByPath: {
     'base-native/peek': { Peek },
   },
-  start: <Peek />,
+  start: (
+    <Peek
+      label={copy.showcaseBalanceLabel}
+      open={false}
+      textStyle={largeWords}
+      onOpenChange={changesSetting('open')}
+    >
+      {copy.playgroundWords}
+    </Peek>
+  ),
+  kinds: { children: { type: 'words' } },
+  leavesOut: ['defaultOpen'],
 })

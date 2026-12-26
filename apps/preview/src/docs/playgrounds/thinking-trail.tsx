@@ -1,8 +1,39 @@
-import { ThinkingTrail } from 'base-native/thinking-trail'
+import { type ThinkingStep, ThinkingTrail } from 'base-native/thinking-trail'
 
 import copy from '@/copy/thinking-trail.json'
 
-import { createPlayground } from '../playground-section/playground'
+import {
+  changesSetting,
+  createPlayground,
+} from '../playground-section/playground'
+
+const steps: readonly ThinkingStep[] = [
+  {
+    id: 'search',
+    kind: 'search',
+    title: copy.showcaseSearched,
+    description: copy.showcaseSearchNote,
+    timeLabel: copy.showcaseSearchTime,
+    state: 'done',
+  },
+  {
+    id: 'notices',
+    kind: 'read',
+    title: copy.showcaseRead,
+    description: copy.showcaseReadNote,
+    timeLabel: copy.showcaseReadTime,
+    state: 'done',
+  },
+  {
+    id: 'compare',
+    kind: 'think',
+    title: copy.showcaseCompared,
+    timeLabel: copy.showcaseCompareTime,
+    state: 'done',
+  },
+]
+
+const trailWidth = { width: 280 }
 
 export const thinkingTrailPlayground = createPlayground({
   control: ThinkingTrail,
@@ -10,5 +41,15 @@ export const thinkingTrailPlayground = createPlayground({
   importsByPath: {
     'base-native/thinking-trail': { ThinkingTrail },
   },
-  start: <ThinkingTrail />,
+  start: (
+    <ThinkingTrail
+      doneLabel={copy.playgroundDone}
+      open
+      steps={steps}
+      style={trailWidth}
+      onOpenChange={changesSetting('open')}
+    />
+  ),
+  leavesOut: ['defaultOpen'],
+  dataTypes: { steps: 'ThinkingStep[]' },
 })

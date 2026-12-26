@@ -38,6 +38,12 @@ interface PropToWrite {
   place: number
 }
 
+interface DataToName {
+  settingName: string
+  value: unknown
+  dataName: string
+}
+
 export function writeCodeSample(playground: Playground, drawing: ReactNode) {
   const notes = createSampleNotes(playground, drawing)
   const drawingLines = writeChildren(drawing, notes, ROOM_IN_RETURN)
@@ -83,8 +89,11 @@ function writeReturn(drawingLines: string[]) {
 
 function writeState(stateName: string, notes: SampleNotes) {
   const statePair = `const [${stateName}, ${nameSetter(stateName)}]`
-  const startValue = notes.controlProps[stateName]
-  const writtenValue = writeValue(startValue, notes, Infinity).join('')
+  const writtenValue = writeHeldValue(notes, {
+    settingName: stateName,
+    value: notes.controlProps[stateName],
+    dataName: nameMoment('start', stateName),
+  })
   const stateType = writeTypeOf(notes, stateName)
 
   if (stateType == null) {
@@ -92,6 +101,22 @@ function writeState(stateName: string, notes: SampleNotes) {
   }
 
   return `${statePair} = useState<${stateType}>(${writtenValue})`
+}
+
+// A long list gets a name above the component, so the state stays one line.
+function writeHeldValue(notes: SampleNotes, data: DataToName) {
+  const { value } = data
+  const lines = writeValue(value, notes, LONGEST_INLINE_DATA)
+
+  if (Array.isArray(value) && lines.length > 1) {
+    return writeDataName(notes, data)
+  }
+
+  return writeValue(value, notes, Infinity).join('')
+}
+
+function nameMoment(moment: 'start' | 'next', settingName: string) {
+  return `${moment}${settingName.charAt(0).toUpperCase()}${settingName.slice(1)}`
 }
 
 function writeChildren(
@@ -278,7 +303,13 @@ function writeAttribute({ name, value }: PropToWrite, notes: SampleNotes) {
     return `${name}={${styleLines}}`
   }
 
-  return `${name}={${writeDataName(name, value, notes)}}`
+  const usedName = writeDataName(notes, {
+    settingName: name,
+    value,
+    dataName: name,
+  })
+
+  return `${name}={${usedName}}`
 }
 
 function writeHandlerName(
@@ -318,7 +349,11 @@ function writeHandlerName(
   }
 
   const { value, handlerName } = change.fixedValue
-  const writtenValue = writeValue(value, notes, Infinity).join('')
+  const writtenValue = writeHeldValue(notes, {
+    settingName: change.settingName,
+    value,
+    dataName: nameMoment('next', change.settingName),
+  })
 
   notes.handlerBodies.set(handlerName, [`${setterName}(${writtenValue})`])
 
@@ -326,9 +361,12 @@ function writeHandlerName(
 }
 
 // Long data stands above the component, so the JSX stays short to read.
-function writeDataName(propName: string, value: unknown, notes: SampleNotes) {
+function writeDataName(
+  notes: SampleNotes,
+  { settingName, value, dataName: wantedName }: DataToName,
+) {
   if (typeof value != 'object' || value == null) {
-    return propName
+    return wantedName
   }
 
   const knownName = notes.dataNames.get(value)
@@ -337,8 +375,8 @@ function writeDataName(propName: string, value: unknown, notes: SampleNotes) {
     return knownName
   }
 
-  const dataName = nameData(notes, propName)
-  const dataType = writeTypeOf(notes, propName)
+  const dataName = nameData(notes, wantedName)
+  const dataType = writeTypeOf(notes, settingName)
   const dataLines = writeValue(value, notes, ROOM_IN_RETURN)
   const writtenData = dataLines.join('\n')
 

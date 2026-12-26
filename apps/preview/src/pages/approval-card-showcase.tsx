@@ -1,11 +1,176 @@
-import { ApprovalCard } from 'base-native/approval-card'
+import { ApprovalCard, type ApprovalValue } from 'base-native/approval-card'
+import { Button } from 'base-native/button'
+import { Entrance } from 'base-native/entrance'
+import { theme } from 'base-native/theme'
+import { useState } from 'react'
+import { StyleSheet, Text, View } from 'react-native'
+import Svg, { Path } from 'react-native-svg'
 
+import copy from '@/copy/approval-card.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
 
+interface CalendarEvent {
+  time: string
+  name: string
+}
+
+interface CalendarDayProps {
+  dayName: string
+  events: readonly CalendarEvent[]
+}
+
 export function ApprovalCardShowcase() {
+  const [answer, setAnswer] = useState<ApprovalValue>('waiting')
+
+  function askAgain() {
+    setAnswer('waiting')
+  }
+
+  function listEvents(dayId: string): readonly CalendarEvent[] {
+    const isMoved = answer == 'approved'
+
+    if (dayId == 'thursday' && isMoved) {
+      return [copy.showcaseReview]
+    }
+
+    if (dayId == 'thursday') {
+      return [copy.showcaseReview, copy.showcaseOldVisit]
+    }
+
+    if (isMoved) {
+      return [copy.showcaseNewVisit, copy.showcaseLunch]
+    }
+
+    return [copy.showcaseLunch]
+  }
+
   return (
     <ShowcaseSheet>
-      <ApprovalCard />
+      <View style={looks.days}>
+        {copy.showcaseDays.map(function showDay(day) {
+          return (
+            <CalendarDay
+              dayName={day.name}
+              events={listEvents(day.id)}
+              key={day.id}
+            />
+          )
+        })}
+      </View>
+
+      <ApprovalCard
+        changes={copy.showcaseChanges}
+        description={copy.showcaseReason}
+        icon={<CalendarMark />}
+        onValueChange={setAnswer}
+        riskLabel={copy.showcaseRisk}
+        title={copy.showcaseTitle}
+        value={answer}
+      />
+
+      <View style={looks.footer}>
+        {answer == 'waiting' && (
+          <Text style={looks.hint}>{copy.showcaseHint}</Text>
+        )}
+
+        {answer != 'waiting' && (
+          <Button
+            entrance="none"
+            label={copy.showcaseAgain}
+            onPress={askAgain}
+            size="sm"
+            variant="ghost"
+          />
+        )}
+      </View>
     </ShowcaseSheet>
   )
 }
+
+function CalendarDay({ dayName, events }: CalendarDayProps) {
+  return (
+    <View style={looks.day}>
+      <Text style={looks.dayName}>{dayName}</Text>
+
+      {events.map(function showEvent(event) {
+        const isDentist = event.name == copy.showcaseOldVisit.name
+
+        return (
+          <Entrance
+            key={event.time}
+            style={[looks.event, isDentist && looks.dentist]}
+          >
+            <Text style={looks.eventTime}>{event.time}</Text>
+            <Text numberOfLines={1} style={looks.eventName}>
+              {event.name}
+            </Text>
+          </Entrance>
+        )
+      })}
+    </View>
+  )
+}
+
+function CalendarMark() {
+  return (
+    <Svg fill="none" height={18} viewBox="0 0 24 24" width={18}>
+      <Path
+        d="M6.5 5h11A2.5 2.5 0 0 1 20 7.5v10a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 17.5v-10A2.5 2.5 0 0 1 6.5 5zM4 10h16M8.5 3v4M15.5 3v4"
+        stroke={theme.foreground}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth={1.75}
+      />
+    </Svg>
+  )
+}
+
+const looks = StyleSheet.create({
+  days: {
+    flexDirection: 'row',
+    gap: 12,
+  },
+  day: {
+    flex: 1,
+    minHeight: 112,
+    gap: 6,
+  },
+  dayName: {
+    color: theme.mutedForeground,
+    fontSize: 13,
+    lineHeight: 18,
+  },
+  event: {
+    height: 38,
+    justifyContent: 'center',
+    paddingStart: 10,
+    borderStartWidth: 2,
+    borderStartColor: theme.border,
+  },
+  dentist: {
+    borderStartColor: theme.primaryInk,
+  },
+  eventTime: {
+    color: theme.mutedForeground,
+    fontSize: 12,
+    fontVariant: ['tabular-nums'],
+    lineHeight: 16,
+  },
+  eventName: {
+    color: theme.foreground,
+    fontSize: 14,
+    fontWeight: '500',
+    lineHeight: 19,
+  },
+  footer: {
+    height: 32,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginTop: -8,
+  },
+  hint: {
+    color: theme.mutedForeground,
+    fontSize: 13,
+    textAlign: 'center',
+  },
+})

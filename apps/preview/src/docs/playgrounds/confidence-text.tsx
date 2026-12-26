@@ -1,8 +1,23 @@
-import { ConfidenceText } from 'base-native/confidence-text'
+import {
+  type ConfidencePart,
+  ConfidenceText,
+} from 'base-native/confidence-text'
 
 import copy from '@/copy/confidence-text.json'
 
-import { createPlayground } from '../playground-section/playground'
+import {
+  changesSetting,
+  changesSettingTo,
+  createPlayground,
+} from '../playground-section/playground'
+
+const parts: ConfidencePart[] = [
+  { text: copy.openStart },
+  { ...copy.openPart, confidence: 'unsure' },
+  { text: copy.end },
+]
+
+const answerWidth = { width: 280 }
 
 export const confidenceTextPlayground = createPlayground({
   control: ConfidenceText,
@@ -10,5 +25,17 @@ export const confidenceTextPlayground = createPlayground({
   importsByPath: {
     'base-native/confidence-text': { ConfidenceText },
   },
-  start: <ConfidenceText />,
+  dataTypes: { parts: 'ConfidencePart[]', openPart: 'number | null' },
+  start: (
+    <ConfidenceText
+      dimmed={false}
+      openPart={null}
+      parts={parts}
+      style={answerWidth}
+      onCheck={changesSettingTo('openPart', null, 'handleCheck')}
+      onDimmedChange={changesSetting('dimmed')}
+      onOpenPartChange={changesSetting('openPart')}
+    />
+  ),
+  leavesOut: ['openPart', 'defaultOpenPart', 'defaultDimmed'],
 })

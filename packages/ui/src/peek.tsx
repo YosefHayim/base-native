@@ -1,24 +1,532 @@
-import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
+import { useEffect, useId, useRef, useState } from 'react'
+import {
+  Animated,
+  type ColorValue,
+  Easing,
+  type GestureResponderEvent,
+  type KeyDownEvent,
+  type KeyUpEvent,
+  type LayoutChangeEvent,
+  Platform,
+  type PointerEvent,
+  type StyleProp,
+  StyleSheet,
+  type TextStyle,
+  View,
+  type ViewStyle,
+} from 'react-native'
+import Svg, { Defs, Ellipse, RadialGradient, Stop } from 'react-native-svg'
 
+import { Announcement } from './announcement'
+import { canUseNativeDriver } from './native-driver'
+import { PeekLens, pickLensDiameter, usePeekLens } from './peek-lens'
+import {
+  countWords,
+  describeSoftShapes,
+  type PeekPoint,
+  type PeekWord,
+  readWordsDirection,
+  splitIntoLines,
+  writeWordWithSpace,
+} from './peek-words'
 import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
+import { prepareLooks, useLooks, useTheme } from './theme-provider'
+import { useControlledOpen } from './use-controlled-open'
+import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+
+// React Native's styles leave out touchAction. React Native Web gives it to the
+// browser, where it decides which drags scroll the page.
+declare module 'react-native' {
+  interface ViewStyle {
+    touchAction?: 'none' | 'pan-y'
+  }
+}
 
 interface PeekProps {
+  label: string
+  children: string
+  open?: boolean
+  defaultOpen?: boolean
+  onOpenChange?: (isOpen: boolean) => void
+  textStyle?: StyleProp<TextStyle>
+  hiddenLabel?: string
+  revealLabel?: string
+  hideLabel?: string
   style?: StyleProp<ViewStyle>
 }
 
-export function Peek({ style }: PeekProps) {
-  const looks = useLooks(describeLooks)
+interface SecretWordProps {
+  word: PeekWord
+  wordCount: number
+  color: ColorValue
+  textLook: StyleProp<TextStyle>
+  sharpness: Animated.Value
+}
 
-  return <View style={[looks.frame, style]} />
+interface SoftWordProps {
+  word: PeekWord
+  color: ColorValue
+}
+
+export function Peek({
+  label,
+  children: secret,
+  open,
+  defaultOpen = false,
+  onOpenChange,
+  textStyle,
+  hiddenLabel = 'Hidden',
+  revealLabel = 'Reveal',
+  hideLabel = 'Hide',
+  style,
+}: PeekProps) {
+  const theme = useTheme()
+  const looks = useLooks(describeLooks)
+  const isMotionReduced = useReducedMotion()
+  const { isOpen, changeOpen } = useControlledOpen(
+    open,
+    defaultOpen,
+    onOpenChange,
+  )
+
+  const {
+    color = theme.foreground,
+    fontSize = theme.bodySize,
+    lineHeight = Math.round(fontSize * 1.3),
+  } = StyleSheet.flatten(textStyle) ?? {}
+
+  const textLook = [textStyle, { color, fontSize, lineHeight }]
+  const lines = splitIntoLines(secret)
+  const wordCount = countWords(lines)
+  const direction = readWordsDirection(secret)
+
+  const [blockSize, setBlockSize] = useState({ width: 0, height: 0 })
+  const hasManyLines = blockSize.height > lineHeight * 1.5
+  const lens = usePeekLens({ blockSize, lineHeight })
+  const lensDiameter = pickLensDiameter(lineHeight)
+
+  const [wasOpenedByPress, setWasOpenedByPress] = useState(false)
+  const touchStart = useRef<PeekPoint | null>(null)
+  const holdTimer = useRef<ReturnType<typeof setTimeout>>(undefined)
+  const wasLensOutAtLift = useRef(false)
+  const keyRevealTime = useRef<number | null>(null)
+
+  const [sharpness] = useState(function createSharpness() {
+    return new Animated.Value(Number(isOpen))
+  })
+
+  useEffect(
+    function sharpenOrBlurWords() {
+      const sharpening = Animated.timing(sharpness, {
+        toValue: Number(isOpen),
+        duration: pickMotionMilliseconds(isMotionReduced, REVEAL_MILLISECONDS),
+        easing: Easing.inOut(Easing.quad),
+        useNativeDriver: canUseNativeDriver(),
+      })
+
+      sharpening.start()
+    },
+    [isOpen, isMotionReduced, sharpness],
+  )
+
+  useEffect(function stopHoldWhenGone() {
+    return function stopHold() {
+      clearTimeout(holdTimer.current)
+    }
+  }, [])
+
+  function rememberBlockSize(event: LayoutChangeEvent) {
+    setBlockSize(event.nativeEvent.layout)
+  }
+
+  function changeByPress(isNowOpen: boolean) {
+    lens.putAway()
+    setWasOpenedByPress(isNowOpen)
+    changeOpen(isNowOpen)
+  }
+
+  function toggle() {
+    changeByPress(isOpen == false)
+  }
+
+  function peekAt(point: PeekPoint, lift: number) {
+    if (isOpen) {
+      return
+    }
+
+    lens.move(point, lift)
+    lens.takeOut()
+  }
+
+  // A finger covers what it touches, so its lens floats above it.
+  function peekAboveFinger(point: PeekPoint) {
+    clearTimeout(holdTimer.current)
+    peekAt(point, lensDiameter / 2 + FINGER_ROOM)
+  }
+
+  function startTouch(point: PeekPoint) {
+    touchStart.current = point
+    clearTimeout(holdTimer.current)
+
+    holdTimer.current = setTimeout(function peekAfterShortHold() {
+      peekAboveFinger(point)
+    }, HOLD_MILLISECONDS)
+  }
+
+  function followTouch(point: PeekPoint) {
+    if (touchStart.current == null) {
+      return
+    }
+
+    const movedAcross = Math.abs(point.x - touchStart.current.x)
+
+    if (lens.isOut.current || movedAcross > DRAG_START_DISTANCE) {
+      peekAboveFinger(point)
+    }
+  }
+
+  function endTouch() {
+    wasLensOutAtLift.current = lens.isOut.current
+    touchStart.current = null
+    clearTimeout(holdTimer.current)
+    lens.putAway()
+  }
+
+  // A press shows all the words, but not the press that ends a peek.
+  function toggleUnlessPeeking() {
+    if (wasLensOutAtLift.current) {
+      wasLensOutAtLift.current = false
+      return
+    }
+
+    toggle()
+  }
+
+  const phoneTouches = {
+    onStartShouldSetResponder: takeTouch,
+    onResponderGrant: function startPhoneTouch(event: GestureResponderEvent) {
+      startTouch(readTouchPoint(event))
+
+      // On Android this keeps the page from scrolling under the finger.
+      return true
+    },
+    onResponderMove: function followPhoneTouch(event: GestureResponderEvent) {
+      followTouch(readTouchPoint(event))
+    },
+    onResponderRelease: function endPhoneTouch() {
+      endTouch()
+      toggleUnlessPeeking()
+    },
+    onResponderTerminate: endTouch,
+    onResponderTerminationRequest: function giveTouchToScrolling() {
+      return lens.isOut.current == false
+    },
+  }
+
+  const webPointers = {
+    onPointerDown: function startWebTouch(event: PointerEvent) {
+      wasLensOutAtLift.current = false
+
+      if (event.nativeEvent.pointerType != 'mouse') {
+        startTouch(readPointerPoint(event))
+      }
+    },
+    onPointerMove: function followPointer(event: PointerEvent) {
+      const point = readPointerPoint(event)
+
+      if (event.nativeEvent.pointerType == 'mouse') {
+        peekAt(point, lensDiameter * MOUSE_LIFT_SHARE)
+        return
+      }
+
+      followTouch(point)
+    },
+    onPointerUp: function endWebTouch(event: PointerEvent) {
+      if (event.nativeEvent.pointerType != 'mouse') {
+        endTouch()
+      }
+    },
+    onPointerCancel: endTouch,
+    onPointerLeave: lens.putAway,
+    onClick: toggleUnlessPeeking,
+  }
+
+  // A short press of the key keeps the words open, a long one only shows them
+  // while the key is down.
+  function handleKeyDown(event: KeyDownEvent) {
+    const { key, repeat } = event.nativeEvent
+
+    if (key != 'Enter' && key != ' ') {
+      return
+    }
+
+    // The space bar would also scroll the page.
+    event.preventDefault()
+
+    if (repeat) {
+      return
+    }
+
+    keyRevealTime.current = null
+
+    if (isOpen == false) {
+      keyRevealTime.current = event.timeStamp
+    }
+
+    toggle()
+  }
+
+  function handleKeyUp(event: KeyUpEvent) {
+    if (keyRevealTime.current == null) {
+      return
+    }
+
+    const heldMilliseconds = event.timeStamp - keyRevealTime.current
+
+    keyRevealTime.current = null
+
+    if (heldMilliseconds > KEY_HOLD_MILLISECONDS) {
+      changeByPress(false)
+    }
+  }
+
+  function writeButtonWords() {
+    if (isOpen) {
+      return `${label}, ${secret}. ${hideLabel}`
+    }
+
+    return `${hiddenLabel}, ${label}. ${revealLabel}`
+  }
+
+  function pickSpokenWords() {
+    if (isOpen && wasOpenedByPress) {
+      return secret
+    }
+
+    return ''
+  }
+
+  return (
+    <View style={[lens.isDrawn && looks.inFront, style]}>
+      <View
+        accessibilityActions={[{ name: 'activate' }]}
+        accessibilityLabel={writeButtonWords()}
+        accessibilityRole="button"
+        accessible
+        dir={direction}
+        hitSlop={TOUCH_ROOM}
+        onAccessibilityAction={toggle}
+        onKeyDown={handleKeyDown}
+        onKeyUp={handleKeyUp}
+        onLayout={rememberBlockSize}
+        style={[
+          looks.block,
+          hasManyLines && looks.keepsEveryDrag,
+          pickPhoneDirection(direction),
+        ]}
+        tabIndex={0}
+        {...(Platform.OS == 'web' && webPointers)}
+        {...(Platform.OS != 'web' && phoneTouches)}
+      >
+        <View aria-hidden pointerEvents="none">
+          {lines.map(function renderLine(line) {
+            return (
+              <View
+                key={line.id}
+                style={[looks.line, { minHeight: lineHeight }]}
+              >
+                {line.words.map(function renderWord(word) {
+                  return (
+                    <SecretWord
+                      color={color}
+                      key={word.id}
+                      sharpness={sharpness}
+                      textLook={textLook}
+                      word={word}
+                      wordCount={wordCount}
+                    />
+                  )
+                })}
+              </View>
+            )
+          })}
+        </View>
+
+        {lens.isDrawn && (
+          <PeekLens
+            blockSize={blockSize}
+            diameter={lensDiameter}
+            lines={lines}
+            position={lens.position}
+            textLook={textLook}
+          />
+        )}
+      </View>
+
+      <Announcement words={pickSpokenWords()} />
+    </View>
+  )
+}
+
+// The real words hold the room from the start, unseen, so nothing moves when
+// they sharpen.
+function SecretWord({
+  word,
+  wordCount,
+  color,
+  textLook,
+  sharpness,
+}: SecretWordProps) {
+  // The words sharpen one after the other, like a glance along the line.
+  const startShare = (word.place / wordCount) * (1 - WORD_SHARE)
+  const wordSharpness = sharpness.interpolate({
+    inputRange: [startShare, startShare + WORD_SHARE],
+    outputRange: [0, 1],
+    extrapolate: 'clamp',
+  })
+
+  const softness = wordSharpness.interpolate({
+    inputRange: [0, 1],
+    outputRange: [1, 0],
+  })
+
+  return (
+    <View>
+      <Animated.Text style={[textLook, { opacity: wordSharpness }]}>
+        {writeWordWithSpace(word)}
+      </Animated.Text>
+
+      <Animated.View style={[StyleSheet.absoluteFill, { opacity: softness }]}>
+        <SoftWord color={color} word={word} />
+      </Animated.View>
+    </View>
+  )
+}
+
+function SoftWord({ word, color }: SoftWordProps) {
+  const looks = useLooks(describeLooks)
+  // A paint address breaks on the colons that useId puts in.
+  const paintId = `peek-soft-${useId().replaceAll(':', '')}`
+  const shapes = describeSoftShapes(word.text.length)
+
+  // One unit is one letter wide, whatever the size of the words.
+  const wordWidth = word.text.length + readSpaceWidth(word)
+  const drawnWidth = wordWidth + SHAPE_OVERHANG * 2
+  const drawingPlace = {
+    start: writePercent(-SHAPE_OVERHANG / wordWidth),
+    width: writePercent(drawnWidth / wordWidth),
+  }
+
+  return (
+    <View style={[looks.softWord, drawingPlace]}>
+      <Svg
+        height="100%"
+        preserveAspectRatio="none"
+        viewBox={`${-SHAPE_OVERHANG} 0 ${drawnWidth} 1`}
+        width="100%"
+      >
+        <Defs>
+          <RadialGradient cx="50%" cy="50%" id={paintId} r="50%">
+            <Stop offset="0" stopColor={color} stopOpacity={0.46} />
+            <Stop offset="0.3" stopColor={color} stopOpacity={0.36} />
+            <Stop offset="0.6" stopColor={color} stopOpacity={0.14} />
+            <Stop offset="0.8" stopColor={color} stopOpacity={0.04} />
+            <Stop offset="1" stopColor={color} stopOpacity={0} />
+          </RadialGradient>
+        </Defs>
+
+        {shapes.map(function renderShape(shape) {
+          return (
+            <Ellipse
+              cx={shape.middle}
+              cy={0.5}
+              fill={`url(#${paintId})`}
+              fillOpacity={shape.strength}
+              key={shape.id}
+              rx={0.5 + SHAPE_OVERHANG}
+              ry={shape.height}
+            />
+          )
+        })}
+      </Svg>
+    </View>
+  )
+}
+
+const REVEAL_MILLISECONDS = 420
+const HOLD_MILLISECONDS = 140
+const KEY_HOLD_MILLISECONDS = 400
+const DRAG_START_DISTANCE = 6
+const FINGER_ROOM = 14
+const TOUCH_ROOM = 10
+const MOUSE_LIFT_SHARE = 0.12
+const WORD_SHARE = 0.55
+const SHAPE_OVERHANG = 0.75
+
+function takeTouch() {
+  return true
+}
+
+// Everything on the words ignores touches, so a point is always measured from
+// the corner of the block itself.
+function readTouchPoint(event: GestureResponderEvent): PeekPoint {
+  const { locationX, locationY } = event.nativeEvent
+
+  return { x: locationX, y: locationY }
+}
+
+function readPointerPoint(event: PointerEvent): PeekPoint {
+  const { offsetX, offsetY } = event.nativeEvent
+
+  return { x: offsetX, y: offsetY }
+}
+
+function readSpaceWidth(word: PeekWord): number {
+  if (word.isLastOnLine) {
+    return 0
+  }
+
+  return 0.5
+}
+
+function writePercent(share: number): `${number}%` {
+  return `${share * 100}%`
+}
+
+// The web reads the direction from `dir`, a phone from the style.
+function pickPhoneDirection(direction: 'ltr' | 'rtl'): ViewStyle | null {
+  if (Platform.OS == 'web') {
+    return null
+  }
+
+  return { direction }
 }
 
 function describeLooks(theme: Theme) {
   const looks = StyleSheet.create({
-    frame: {
-      minHeight: 120,
-      borderRadius: theme.radiusExtraLarge,
-      backgroundColor: theme.secondary,
+    inFront: {
+      zIndex: 1,
+    },
+    block: {
+      alignSelf: 'flex-start',
+      maxWidth: '100%',
+      borderRadius: theme.radiusMedium,
+      cursor: 'pointer',
+      touchAction: 'pan-y',
+      userSelect: 'none',
+    },
+    // Lines below each other also need the drags up and down.
+    keepsEveryDrag: {
+      touchAction: 'none',
+    },
+    line: {
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+    },
+    softWord: {
+      position: 'absolute',
+      top: 0,
+      bottom: 0,
     },
   })
 
