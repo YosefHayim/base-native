@@ -39,6 +39,7 @@ function listSiblingFiles(directory, importName) {
     join(directory, `${importName}.tsx`),
     join(directory, `${importName}.ts`),
     join(directory, `${importName}.web.tsx`),
+    join(directory, `${importName}.web.ts`),
     join(directory, `${importName}.native.tsx`),
   ]
 

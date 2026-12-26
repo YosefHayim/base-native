@@ -1,6 +1,6 @@
 # base-native
 
-Plain React Native controls you keep in your app. Each control is TypeScript source drawn with `StyleSheet` and `Animated`. React and React Native are the only peers.
+Plain React Native controls you keep in your app. Each control is TypeScript source drawn with `StyleSheet` and `Animated`. React, React Native and react-native-svg are the only peers.
 
 [![npm version](https://img.shields.io/npm/v/base-native.svg)](https://www.npmjs.com/package/base-native)
 [![license](https://img.shields.io/npm/l/base-native.svg)](https://github.com/YosefHayim/base-native/blob/main/packages/ui/LICENSE)
@@ -15,7 +15,7 @@ Flags, icons, charts, and QR codes are paths, so those files use [react-native-s
 
 ## Quick start
 
-Needs [Node.js](https://nodejs.org/), React 19.3.1, and React Native 0.89.1. Install from [npm](https://www.npmjs.com/package/base-native) and copy your first control:
+Works in apps made with Expo 58 or Expo 59 (React 19.3 and React Native 0.88 or 0.89). Install from [npm](https://www.npmjs.com/package/base-native) and copy your first control:
 
 ```bash
 npm install base-native
@@ -180,7 +180,7 @@ This is not a styling runtime. There is no NativeWind, Tailwind, Reanimated, Mat
 
 ## Status and scope
 
-Active. Version **3.0.0** is the current npm release. Peer dependencies are **React 19.3.1 and React Native 0.89.1**. Controls that draw flags, icons, charts, QR codes, and similar artwork use `react-native-svg`, which is installed as a direct dependency.
+Active. Version **3.0.0** is the current npm release. It works with **Expo 58 and Expo 59**. Controls that draw flags, icons, charts, QR codes, and similar artwork use `react-native-svg`. npm installs it with the kit, and `npx expo install react-native-svg` picks the version made for your Expo.
 
 It does not style with Tailwind, and it does not wrap platform controls from SwiftUI or Jetpack Compose.
 
