@@ -102,50 +102,26 @@ export function installThemeColors() {
   const nextStyle = document.createElement('style')
 
   nextStyle.id = 'bn-theme'
-  nextStyle.textContent = createThemeStyleSheet() + createDocsStyleSheet()
+  nextStyle.textContent = createPageStyleSheet()
   document.head.append(nextStyle)
 }
 
-function addPageFade() {
-  const fadeStyle = document.getElementById('docs-page-fade')
-  const isFadeMissing = fadeStyle == null
-
-  if (isFadeMissing == false) {
-    return
-  }
-
-  const nextStyle = document.createElement('style')
-
-  nextStyle.id = 'docs-page-fade'
-  nextStyle.textContent =
-    '@keyframes docsPageEnter { from { opacity: 0; transform: translateY(8px) } to { opacity: 1; transform: none } }'
-  document.head.append(nextStyle)
+export function createPageStyleSheet(): string {
+  return createThemeStyleSheet() + createDocsStyleSheet()
 }
 
-function addFavicon() {
-  const current = document.querySelector('link[rel="icon"]')
-  const isMissing = current == null
-
-  if (isMissing) {
-    const link = document.createElement('link')
-
-    link.rel = 'icon'
-    link.type = 'image/png'
-    link.href = '/favicon.png'
-    document.head.append(link)
-
-    return
+// Runs inside the built page before its first drawing, so a reader who chose
+// dark never sees the light page.
+export const applyStoredThemeEarly = `
+try {
+  if (localStorage.getItem('base-native-theme') == 'dark') {
+    document.documentElement.setAttribute('data-theme', 'dark')
+    document.documentElement.style.colorScheme = 'dark'
   }
-
-  const isLink = current instanceof HTMLLinkElement
-
-  if (isLink == false) {
-    return
-  }
-
-  current.type = 'image/png'
-  current.href = '/favicon.png'
+} catch (error) {
+  console.error({ error })
 }
+`
 
 export function installDocsDocument() {
   const isDocumentMissing = typeof document == 'undefined'
@@ -160,6 +136,4 @@ export function installDocsDocument() {
   document.body.style.overflow = 'hidden'
   installThemeColors()
   applyStoredThemeMode()
-  addPageFade()
-  addFavicon()
 }

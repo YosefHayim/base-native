@@ -7,21 +7,22 @@ import en from '../en.json'
 import { docsColors } from './docs-colors'
 import { githubUrl, npmUrl } from './docs-urls'
 import { HoverLink } from './hover-link'
-
-interface DocsFooterProps {
-  isNarrow: boolean
-}
+import { WindowBox } from './window-box'
+import type { WindowLook } from './window-look'
+import { narrowestWindowWithMenu } from './window-widths'
 
 interface FooterLinkProps {
   href: Href
   label: string
 }
 
-export function DocsFooter({ isNarrow }: DocsFooterProps) {
+export function DocsFooter() {
   return (
-    <View
+    <WindowBox
+      id="docs-footer"
       role="contentinfo"
-      style={[looks.footer, isNarrow && looks.narrowFooter]}
+      style={looks.footer}
+      windowLooks={footerLooks}
     >
       <View style={looks.brand}>
         <BrandMark />
@@ -34,7 +35,7 @@ export function DocsFooter({ isNarrow }: DocsFooterProps) {
         <FooterLink href={githubUrl} label={en.topGithubLink} />
         <FooterLink href={npmUrl} label={en.npmLink} />
       </View>
-    </View>
+    </WindowBox>
   )
 }
 
@@ -57,11 +58,6 @@ const looks = StyleSheet.create({
     paddingVertical: 28,
     borderTopWidth: 1,
     borderTopColor: docsColors.hairline,
-  },
-  narrowFooter: {
-    flexDirection: 'column',
-    alignItems: 'flex-start',
-    paddingHorizontal: 20,
   },
   brand: {
     flexDirection: 'row',
@@ -91,3 +87,14 @@ const looks = StyleSheet.create({
     fontSize: theme.labelSize,
   },
 })
+
+const footerLooks: WindowLook[] = [
+  {
+    below: narrowestWindowWithMenu,
+    look: {
+      flexDirection: 'column',
+      alignItems: 'flex-start',
+      paddingInline: 20,
+    },
+  },
+]

@@ -1,0 +1,40 @@
+import { Avatar } from 'base-native/avatar'
+import { Badge } from 'base-native/badge'
+import { Button } from 'base-native/button'
+import { StyleSheet, Text, View } from 'react-native'
+
+import copy from '@/copy/home.json'
+import { ShowcaseSheet } from '@/docs/showcase-sheet'
+
+import { rowLooks } from './row-looks'
+
+export function TeamPiece() {
+  return (
+    <ShowcaseSheet>
+      <Text style={rowLooks.title}>{copy.teamTitle}</Text>
+
+      {copy.team.map(function showPerson(person) {
+        return (
+          <View key={person.name} style={rowLooks.row}>
+            <Avatar entrance="none" name={person.name} />
+            <View style={looks.person}>
+              <Text style={rowLooks.name}>{person.name}</Text>
+              <Text style={rowLooks.line}>{person.role}</Text>
+            </View>
+            <Badge entrance="none" variant="outline">
+              {person.state}
+            </Badge>
+          </View>
+        )
+      })}
+
+      <Button entrance="none" label={copy.teamInvite} variant="outline" />
+    </ShowcaseSheet>
+  )
+}
+
+const looks = StyleSheet.create({
+  person: {
+    flex: 1,
+  },
+})

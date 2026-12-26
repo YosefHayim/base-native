@@ -15,7 +15,9 @@ import { DocsFooter } from './docs-footer'
 import { type DocsGroup, type DocsLink, docsGroups } from './docs-groups'
 import { DocsNavLink } from './docs-nav-link'
 import { DocsPageBody } from './docs-page-body'
-import { DocsTopBar } from './docs-top-bar'
+import { DocsTopBar, topBarHeight } from './docs-top-bar'
+import { WindowBox } from './window-box'
+import type { WindowLook } from './window-look'
 import { narrowestWindowWithMenu } from './window-widths'
 
 interface DocsShellProps {
@@ -30,7 +32,6 @@ export function DocsShell({ children }: DocsShellProps) {
   const isNarrow = viewport.width < narrowestWindowWithMenu
   const isMenuOpen = isNarrow && menuOpenedOn == pathname
   const isFrontPage = pathname == '/'
-  const hasSideMenu = isNarrow == false && isFrontPage == false
 
   function handleMenuToggle() {
     if (isMenuOpen) {
@@ -43,37 +44,51 @@ export function DocsShell({ children }: DocsShellProps) {
   }
 
   return (
-    <View style={[looks.shell, { height: viewport.height }]}>
-      <DocsTopBar isMenuOpen={isMenuOpen} onMenuToggle={handleMenuToggle} />
+    <View style={looks.shell}>
+      <DocsTopBar
+        isFloating={isFrontPage}
+        isMenuOpen={isMenuOpen}
+        onMenuToggle={handleMenuToggle}
+      />
 
       <View style={looks.columns}>
-        {hasSideMenu && (
-          <View style={looks.sideMenu}>
-            <DocsMenu />
-          </View>
+        {isFrontPage && (
+          <ScrollView id="front-page" role="main" style={looks.frontPage}>
+            {children}
+          </ScrollView>
         )}
 
-        <ScrollView
-          key={pathname}
-          contentContainerStyle={looks.pageColumn}
-          role="main"
-          style={looks.page}
-        >
-          <View
-            style={[
-              looks.pagePadding,
-              isNarrow && looks.narrowPagePadding,
-              isFrontPage && looks.frontPagePadding,
-            ]}
-          >
-            <DocsPageBody>{children}</DocsPageBody>
-          </View>
+        {isFrontPage == false && (
+          <>
+            <WindowBox
+              id="docs-side-menu"
+              style={looks.sideMenu}
+              windowLooks={sideMenuLooks}
+            >
+              <DocsMenu />
+            </WindowBox>
 
-          <DocsFooter isNarrow={isNarrow} />
-        </ScrollView>
+            <ScrollView
+              key={pathname}
+              contentContainerStyle={looks.pageColumn}
+              role="main"
+              style={looks.page}
+            >
+              <WindowBox
+                id="docs-page"
+                style={looks.pagePadding}
+                windowLooks={pagePaddingLooks}
+              >
+                <DocsPageBody>{children}</DocsPageBody>
+              </WindowBox>
+
+              <DocsFooter />
+            </ScrollView>
+          </>
+        )}
 
         {isMenuOpen && (
-          <View style={looks.narrowMenu}>
+          <View style={[looks.narrowMenu, isFrontPage && looks.belowTopBar]}>
             <DocsMenu />
           </View>
         )}
@@ -109,6 +124,7 @@ function showLink(link: DocsLink) {
 
 const looks = StyleSheet.create({
   shell: {
+    flex: 1,
     overflow: 'hidden',
     backgroundColor: theme.background,
   },
@@ -160,14 +176,22 @@ const looks = StyleSheet.create({
     paddingTop: 48,
     paddingBottom: 80,
   },
-  narrowPagePadding: {
-    paddingHorizontal: 20,
-    paddingTop: 32,
-    paddingBottom: 56,
+  frontPage: {
+    flex: 1,
+    backgroundColor: docsColors.page,
   },
-  frontPagePadding: {
-    paddingHorizontal: 0,
-    paddingTop: 0,
-    paddingBottom: 0,
+  belowTopBar: {
+    top: topBarHeight,
   },
 })
+
+const sideMenuLooks: WindowLook[] = [
+  { below: narrowestWindowWithMenu, look: { display: 'none' } },
+]
+
+const pagePaddingLooks: WindowLook[] = [
+  {
+    below: narrowestWindowWithMenu,
+    look: { paddingInline: 20, paddingTop: 32, paddingBottom: 56 },
+  },
+]

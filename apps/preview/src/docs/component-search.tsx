@@ -14,6 +14,7 @@ import {
 } from 'react-native'
 
 import en from '../en.json'
+import { writeWithComponentCount } from './catalogue'
 import { docsColors } from './docs-colors'
 import { docsGroups } from './docs-groups'
 import { type FoundComponent, findComponents } from './find-components'
@@ -105,7 +106,7 @@ export function ComponentSearch({ onClose }: ComponentSearchProps) {
               autoCapitalize="none"
               autoCorrect={false}
               autoFocus
-              placeholder={en.searchPlaceholder}
+              placeholder={writeWithComponentCount(en.searchPlaceholder)}
               placeholderTextColor={theme.mutedForeground}
               style={looks.input}
               value={typedText}
