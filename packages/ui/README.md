@@ -1,82 +1,48 @@
+<a href="https://yosefhayim.github.io/base-native">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://github.com/YosefHayim/base-native/raw/main/.github/readme/hero-dark.webp">
+    <img alt="Five base-native controls at work: a dial, a ticket that tears, a day ring, a savings jar and a seat map" src="https://github.com/YosefHayim/base-native/raw/main/.github/readme/hero-light.webp">
+  </picture>
+</a>
+
 # base-native
 
-Plain React Native controls you keep in your app. Each control is TypeScript source drawn with `StyleSheet` and `Animated`. React and React Native are the only peers.
+**React Native controls people remember. One command, and the file is yours.**
 
-[![npm version](https://img.shields.io/npm/v/base-native.svg)](https://www.npmjs.com/package/base-native)
-[![license](https://img.shields.io/npm/l/base-native.svg)](https://github.com/YosefHayim/base-native/blob/main/packages/ui/LICENSE)
+[Try them all](https://yosefhayim.github.io/base-native/components) · [Make a theme](https://yosefhayim.github.io/base-native/theme) · [Get started](https://yosefhayim.github.io/base-native/getting-started)
 
-## Why
-
-I could not find a React Native kit whose peers were **only [React](https://react.dev/) and React Native**. The ones I found were a Material theme, Tailwind classes, or a style compiler.
-
-base-native is the plain version of that kit. Each control is source you can read. The parts, variants, and sizes follow the [shadcn/ui](https://ui.shadcn.com) set, drawn with [`StyleSheet`](https://reactnative.dev/docs/stylesheet) and [`Animated`](https://reactnative.dev/docs/animated).
-
-Flags, icons, charts, and QR codes are paths, so those files use [react-native-svg](https://github.com/software-mansion/react-native-svg). Button, text field, switch, and dialog do not.
-
-## Quick start
-
-Needs [Node.js](https://nodejs.org/), React 19.3.1, and React Native 0.89.1. Install from [npm](https://www.npmjs.com/package/base-native) and copy your first control:
+[![npm version](https://img.shields.io/npm/v/base-native.svg)](https://www.npmjs.com/package/base-native) [![license](https://img.shields.io/npm/l/base-native.svg)](https://github.com/YosefHayim/base-native/blob/main/LICENSE)
 
 ```bash
 npm install base-native
-npx base-native add button
+npx base-native add day-ring
 ```
 
-That writes `components/ui/button.tsx` and the local files it imports. Import the control:
+`components/ui/day-ring.tsx` is now in your project. Read it, change it, keep it.
 
-```tsx
-import { Button } from 'base-native/button'
+## Why I built it
 
-export function SaveButton() {
-  return <Button label="Save" onPress={() => {}} />
-}
-```
+I could not find a React Native kit that needs only React and React Native. The ones I found brought a Material theme, Tailwind classes or a style compiler with them.
 
-You get a primary button. Browse every control in the [gallery](https://yosefhayim.github.io/base-native), where each page has a playground, or try your brand on the [theme page](https://yosefhayim.github.io/base-native/theme).
+So this one is plain: `StyleSheet`, `Animated`, and source you can read.
 
-## Usage
+## Why use it
 
-### Add a control
+- **You own the code.** No wrapper to fight and no release to wait for. An update never overwrites a file you changed.
+- **It has what others don't.** Next to the button and the calendar there is a [tape measure](https://yosefhayim.github.io/base-native/components/tape-measure) you pull, a [ticket](https://yosefhayim.github.io/base-native/components/tear-ticket) that tears, a [receipt](https://yosefhayim.github.io/base-native/components/receipt-printer) that prints and a [body](https://yosefhayim.github.io/base-native/components/body-map) you press where it hurts.
+- **Nothing to set up.** No Babel plugin, no config, no class names.
+- **One theme for everything.** Brand color, corners, spacing, light and dark, even while the app is open.
+- **iPhone, Android and web.** Touch, mouse and keyboard. Movement calms down when somebody asks their phone for less of it.
 
-Run `npx base-native add <name>` from your app root. Every published name is listed below. Each command copies that file and its local imports into `components/ui/`, so you can edit the control instead of wrapping it. A file you changed, or copied from an older version, stays as it is, and the command lists it. Add `--replace` to take the new version of those too.
+## Make it your brand
 
-### Use a control
-
-Import a control from its own path:
-
-```tsx
-import { Button } from 'base-native/button'
-
-export function SaveButton() {
-  return <Button label="Save" onPress={() => {}} />
-}
-```
-
-`Button` takes `variant` (`primary`, `destructive`, `outline`, `secondary`, `ghost`, or `link`) and `size` (`xs`, `sm`, `md`, `lg`, or an icon size).
-
-Every control uses the same names:
-
-- `value`, `defaultValue` and `onValueChange` for what is chosen. A text field has `onChangeText`, and a switch has `checked` and `onCheckedChange`.
-- `open`, `defaultOpen` and `onOpenChange` for what opens.
-- `variant` for how it is colored, `layout` for how it is arranged, `size` for how big it is.
-- `label`, `title` and `description` for its words. `disabled` and `invalid` for its state.
-- `style` for the outside of the control.
-
-There is no `className` and no `asChild`. Coming from version 2? See [what each setting is called now](https://github.com/YosefHayim/base-native/blob/main/UPGRADING.md).
-
-### Set your theme
-
-Wrap your app once. Every control follows, on the web, iPhone and Android:
+<img alt="The same bedtime screen in three brands: clay and round, green and square, violet and dark" src="https://github.com/YosefHayim/base-native/raw/main/.github/readme/brands.webp">
 
 ```tsx
 import { createTheme } from 'base-native/theme'
 import { ThemeProvider } from 'base-native/theme-provider'
 
-const theme = createTheme({
-  brand: '#2563eb',
-  corners: 'round',
-  density: 'roomy',
-})
+const theme = createTheme({ brand: '#b4532a', corners: 'round' })
 
 export function App() {
   return (
@@ -87,129 +53,74 @@ export function App() {
 }
 ```
 
-- `brand` is one color, written as `#rrggbb`. Words on it and in it stay readable, in light and dark.
-- `corners` is `square`, `soft` or `round`. `density` is `compact`, `regular` or `roomy`.
-- `colorMode` is `system`, `light` or `dark`. `system` follows the phone or browser. An Expo app stays light unless its `app.json` says `"userInterfaceStyle": "automatic"`.
-- `light` and `dark` take single values, such as `{ card: '#fafafa' }`.
+Try your own color on the [theme page](https://yosefhayim.github.io/base-native/theme) and copy the result.
 
-Give `ThemeProvider` another theme and the open screen changes at once. On the web, the provider also adds the colors to the page, so use it there even with the default theme.
+## What's inside
 
-Put a second `ThemeProvider` around one part of a screen to give only that part another look, such as a partner's brand.
+More than 200 controls. Each has a page with a working example, a playground and its code.
 
-If your web pages are built ahead of time (Expo static export or Next.js), also call `prepareTheme(theme)` from `base-native/theme-provider`, once, right after `createTheme`. The first page then arrives with your corners and sizes.
+<details>
+<summary><b>See every name</b></summary>
 
-### Available controls
+<br>
 
-| Name                              | Install                                               | Name                                   | Install                                                    | Name                             | Install                                              |
-| --------------------------------- | ----------------------------------------------------- | -------------------------------------- | ---------------------------------------------------------- | -------------------------------- | ---------------------------------------------------- |
-| `button`                          | `npx base-native add button`                          | `text-field`                           | `npx base-native add text-field`                           | `switch`                         | `npx base-native add switch`                         |
-| `dialog`                          | `npx base-native add dialog`                          | `alert`                                | `npx base-native add alert`                                | `avatar`                         | `npx base-native add avatar`                         |
-| `badge`                           | `npx base-native add badge`                           | `card`                                 | `npx base-native add card`                                 | `checkbox`                       | `npx base-native add checkbox`                       |
-| `separator`                       | `npx base-native add separator`                       | `skeleton`                             | `npx base-native add skeleton`                             | `breadcrumb`                     | `npx base-native add breadcrumb`                     |
-| `tabs`                            | `npx base-native add tabs`                            | `spinner`                              | `npx base-native add spinner`                              | `empty`                          | `npx base-native add empty`                          |
-| `progress`                        | `npx base-native add progress`                        | `kbd`                                  | `npx base-native add kbd`                                  | `label`                          | `npx base-native add label`                          |
-| `table`                           | `npx base-native add table`                           | `textarea`                             | `npx base-native add textarea`                             | `accordion`                      | `npx base-native add accordion`                      |
-| `radio-group`                     | `npx base-native add radio-group`                     | `collapsible`                          | `npx base-native add collapsible`                          | `aspect-ratio`                   | `npx base-native add aspect-ratio`                   |
-| `sheet`                           | `npx base-native add sheet`                           | `pagination`                           | `npx base-native add pagination`                           | `toggle`                         | `npx base-native add toggle`                         |
-| `drawer`                          | `npx base-native add drawer`                          | `alert-dialog`                         | `npx base-native add alert-dialog`                         | `popover`                        | `npx base-native add popover`                        |
-| `slider`                          | `npx base-native add slider`                          | `tooltip`                              | `npx base-native add tooltip`                              | `hover-card`                     | `npx base-native add hover-card`                     |
-| `native-select`                   | `npx base-native add native-select`                   | `dropdown-menu`                        | `npx base-native add dropdown-menu`                        | `select`                         | `npx base-native add select`                         |
-| `item`                            | `npx base-native add item`                            | `context-menu`                         | `npx base-native add context-menu`                         | `button-group`                   | `npx base-native add button-group`                   |
-| `input-otp`                       | `npx base-native add input-otp`                       | `scroll-area`                          | `npx base-native add scroll-area`                          | `field`                          | `npx base-native add field`                          |
-| `file-icon`                       | `npx base-native add file-icon`                       | `flag`                                 | `npx base-native add flag`                                 | `input-group`                    | `npx base-native add input-group`                    |
-| `calendar`                        | `npx base-native add calendar`                        | `chart`                                | `npx base-native add chart`                                | `carousel`                       | `npx base-native add carousel`                       |
-| `navigation-menu`                 | `npx base-native add navigation-menu`                 | `command`                              | `npx base-native add command`                              | `menubar`                        | `npx base-native add menubar`                        |
-| `direction`                       | `npx base-native add direction`                       | `combobox`                             | `npx base-native add combobox`                             | `sidebar`                        | `npx base-native add sidebar`                        |
-| `attachment`                      | `npx base-native add attachment`                      | `bubble`                               | `npx base-native add bubble`                               | `code-block`                     | `npx base-native add code-block`                     |
-| `marker`                          | `npx base-native add marker`                          | `message`                              | `npx base-native add message`                              | `questionnaire`                  | `npx base-native add questionnaire`                  |
-| `message-scroller`                | `npx base-native add message-scroller`                | `form`                                 | `npx base-native add form`                                 | `sonner`                         | `npx base-native add sonner`                         |
-| `trace`                           | `npx base-native add trace`                           | `toggle-group`                         | `npx base-native add toggle-group`                         | `resizable`                      | `npx base-native add resizable`                      |
-| `toast`                           | `npx base-native add toast`                           | `background-pattern`                   | `npx base-native add background-pattern`                   | `badge-group`                    | `npx base-native add badge-group`                    |
-| `credit-card`                     | `npx base-native add credit-card`                     | `dot`                                  | `npx base-native add dot`                                  | `featured-icon`                  | `npx base-native add featured-icon`                  |
-| `file-upload`                     | `npx base-native add file-upload`                     | `play-button`                          | `npx base-native add play-button`                          | `rating-badge`                   | `npx base-native add rating-badge`                   |
-| `qr-code`                         | `npx base-native add qr-code`                         | `rating-stars`                         | `npx base-native add rating-stars`                         | `social-button`                  | `npx base-native add social-button`                  |
-| `tag`                             | `npx base-native add tag`                             | `video-player`                         | `npx base-native add video-player`                         | `card-header`                    | `npx base-native add card-header`                    |
-| `image-picker`                    | `npx base-native add image-picker`                    | `activity-gauge`                       | `npx base-native add activity-gauge`                       | `filter-bar`                     | `npx base-native add filter-bar`                     |
-| `activity-feed`                   | `npx base-native add activity-feed`                   | `header-navigation`                    | `npx base-native add header-navigation`                    | `radar-chart`                    | `npx base-native add radar-chart`                    |
-| `section-footer`                  | `npx base-native add section-footer`                  | `metric`                               | `npx base-native add metric`                               | `inline-cta`                     | `npx base-native add inline-cta`                     |
-| `page-header`                     | `npx base-native add page-header`                     | `progress-steps`                       | `npx base-native add progress-steps`                       | `pie-chart`                      | `npx base-native add pie-chart`                      |
-| `section-header`                  | `npx base-native add section-header`                  | `tree-view`                            | `npx base-native add tree-view`                            | `gradient-picker`                | `npx base-native add gradient-picker`                |
-| `date-picker`                     | `npx base-native add date-picker`                     | `color-picker`                         | `npx base-native add color-picker`                         | `brand-mark`                     | `npx base-native add brand-mark`                     |
-| `entrance`                        | `npx base-native add entrance`                        | `theme-toggle`                         | `npx base-native add theme-toggle`                         | `theme`                          | `npx base-native add theme`                          |
-| `marks`                           | `npx base-native add marks`                           | `icon`                                 | `npx base-native add icon`                                 | `brand-icon`                     | `npx base-native add brand-icon`                     |
-| `illustration`                    | `npx base-native add illustration`                    | `check-mark`                           | `npx base-native add check-mark`                           | `illustrations`                  | `npx base-native add illustrations`                  |
-| `mobile-app-store-buttons`        | `npx base-native add mobile-app-store-buttons`        | `text-editors`                         | `npx base-native add text-editors`                         | `utility-buttons`                | `npx base-native add utility-buttons`                |
-| `marketing-banners`               | `npx base-native add marketing-banners`               | `marketing-blog-sections`              | `npx base-native add marketing-blog-sections`              | `marketing-careers-sections`     | `npx base-native add marketing-careers-sections`     |
-| `marketing-contact-sections`      | `npx base-native add marketing-contact-sections`      | `marketing-content-rich-text-sections` | `npx base-native add marketing-content-rich-text-sections` | `marketing-cta-sections`         | `npx base-native add marketing-cta-sections`         |
-| `marketing-faq-sections`          | `npx base-native add marketing-faq-sections`          | `marketing-features-sections`          | `npx base-native add marketing-features-sections`          | `marketing-footers`              | `npx base-native add marketing-footers`              |
-| `marketing-header-navigations`    | `npx base-native add marketing-header-navigations`    | `marketing-hero-headers`               | `npx base-native add marketing-hero-headers`               | `marketing-header-sections`      | `npx base-native add marketing-header-sections`      |
-| `marketing-metrics-sections`      | `npx base-native add marketing-metrics-sections`      | `marketing-newsletter-ctas`            | `npx base-native add marketing-newsletter-ctas`            | `marketing-pricing-sections`     | `npx base-native add marketing-pricing-sections`     |
-| `marketing-social-proof-sections` | `npx base-native add marketing-social-proof-sections` | `marketing-team-sections`              | `npx base-native add marketing-team-sections`              | `marketing-testimonial-sections` | `npx base-native add marketing-testimonial-sections` |
-| `action-sheet`                    | `npx base-native add action-sheet`                    | `app-bar`                              | `npx base-native add app-bar`                              | `floating-button`                | `npx base-native add floating-button`                |
-| `hint`                            | `npx base-native add hint`                            | `image-viewer`                         | `npx base-native add image-viewer`                         | `index-bar`                      | `npx base-native add index-bar`                      |
-| `masked-field`                    | `npx base-native add masked-field`                    | `nav-bar`                              | `npx base-native add nav-bar`                              | `notice-bar`                     | `npx base-native add notice-bar`                     |
-| `pull-to-refresh`                 | `npx base-native add pull-to-refresh`                 | `sortable-table`                       | `npx base-native add sortable-table`                       | `speed-dial`                     | `npx base-native add speed-dial`                     |
-| `stepper`                         | `npx base-native add stepper`                         | `swipe-action`                         | `npx base-native add swipe-action`                         | `tab-bar`                        | `npx base-native add tab-bar`                        |
-| `timeline`                        | `npx base-native add timeline`                        | `wheel-picker`                         | `npx base-native add wheel-picker`                         | `confetti`                       | `npx base-native add confetti`                       |
-| `theme-provider`                  | `npx base-native add theme-provider`                  | `use-reduced-motion`                   | `npx base-native add use-reduced-motion`                   | `bottom-sheet`                   | `npx base-native add bottom-sheet`                   |
-| `search-bar`                      | `npx base-native add search-bar`                      | `confirm-slider`                       | `npx base-native add confirm-slider`                       | `number-keypad`                  | `npx base-native add number-keypad`                  |
-| `countdown`                       | `npx base-native add countdown`                       | `feature-tour`                         | `npx base-native add feature-tour`                         | `image-comparison`               | `npx base-native add image-comparison`               |
-| `signature-pad`                   | `npx base-native add signature-pad`                   | `copy-button`                          | `npx base-native add copy-button`                          | `list-footer`                    | `npx base-native add list-footer`                    |
-| `show-more`                       | `npx base-native add show-more`                       | `tags-input`                           | `npx base-native add tags-input`                           | `number-ticker`                  | `npx base-native add number-ticker`                  |
-| `typewriter`                      | `npx base-native add typewriter`                      | `shimmer-text`                         | `npx base-native add shimmer-text`                         | `marquee`                        | `npx base-native add marquee`                        |
-| `flip-card`                       | `npx base-native add flip-card`                       | `chat-input`                           | `npx base-native add chat-input`                           | `dial`                           | `npx base-native add dial`                           |
-| `mood-slider`                     | `npx base-native add mood-slider`                     | `bill-splitter`                        | `npx base-native add bill-splitter`                        | `time-zone-ribbon`               | `npx base-native add time-zone-ribbon`               |
-| `price-tug`                       | `npx base-native add price-tug`                       | `undo-button`                          | `npx base-native add undo-button`                          | `live-pill`                      | `npx base-native add live-pill`                      |
-| `card-wallet`                     | `npx base-native add card-wallet`                     | `tear-ticket`                          | `npx base-native add tear-ticket`                          | `scratch-card`                   | `npx base-native add scratch-card`                   |
-| `envelope`                        | `npx base-native add envelope`                        | `habit-garden`                         | `npx base-native add habit-garden`                         | `peek`                           | `npx base-native add peek`                           |
-| `savings-jar`                     | `npx base-native add savings-jar`                     | `sun-path`                             | `npx base-native add sun-path`                             | `departure-board`                | `npx base-native add departure-board`                |
-| `approval-card`                   | `npx base-native add approval-card`                   | `thinking-trail`                       | `npx base-native add thinking-trail`                       | `voice-orb`                      | `npx base-native add voice-orb`                      |
-| `source-peek`                     | `npx base-native add source-peek`                     | `confidence-text`                      | `npx base-native add confidence-text`                      | `tape-measure`                   | `npx base-native add tape-measure`                   |
-| `day-ring`                        | `npx base-native add day-ring`                        | `seat-map`                             | `npx base-native add seat-map`                             | `thumb-menu`                     | `npx base-native add thumb-menu`                     |
-| `offline-outbox`                  | `npx base-native add offline-outbox`                  | `permission-preview`                   | `npx base-native add permission-preview`                   | `sort-deck`                      | `npx base-native add sort-deck`                      |
-| `receipt-printer`                 | `npx base-native add receipt-printer`                 | `photo-pile`                           | `npx base-native add photo-pile`                           | `journey-line`                   | `npx base-native add journey-line`                   |
-| `voice-note`                      | `npx base-native add voice-note`                      | `memory-shelf`                         | `npx base-native add memory-shelf`                         | `use-theme-spread`               | `npx base-native add use-theme-spread`               |
+**Actions** [button](https://yosefhayim.github.io/base-native/components/button) · [button-group](https://yosefhayim.github.io/base-native/components/button-group) · [floating-button](https://yosefhayim.github.io/base-native/components/floating-button) · [speed-dial](https://yosefhayim.github.io/base-native/components/speed-dial) · [confirm-slider](https://yosefhayim.github.io/base-native/components/confirm-slider) · [toggle](https://yosefhayim.github.io/base-native/components/toggle) · [toggle-group](https://yosefhayim.github.io/base-native/components/toggle-group) · [theme-toggle](https://yosefhayim.github.io/base-native/components/theme-toggle) · [copy-button](https://yosefhayim.github.io/base-native/components/copy-button) · [utility-buttons](https://yosefhayim.github.io/base-native/components/utility-buttons) · [social-button](https://yosefhayim.github.io/base-native/components/social-button) · [mobile-app-store-buttons](https://yosefhayim.github.io/base-native/components/mobile-app-store-buttons) · [play-button](https://yosefhayim.github.io/base-native/components/play-button) · [undo-button](https://yosefhayim.github.io/base-native/components/undo-button) · [thumb-menu](https://yosefhayim.github.io/base-native/components/thumb-menu) · [selection-bar](https://yosefhayim.github.io/base-native/components/selection-bar)
 
-## How it works
+**Forms** [text-field](https://yosefhayim.github.io/base-native/components/text-field) · [textarea](https://yosefhayim.github.io/base-native/components/textarea) · [search-bar](https://yosefhayim.github.io/base-native/components/search-bar) · [switch](https://yosefhayim.github.io/base-native/components/switch) · [checkbox](https://yosefhayim.github.io/base-native/components/checkbox) · [radio-group](https://yosefhayim.github.io/base-native/components/radio-group) · [select](https://yosefhayim.github.io/base-native/components/select) · [native-select](https://yosefhayim.github.io/base-native/components/native-select) · [combobox](https://yosefhayim.github.io/base-native/components/combobox) · [tags-input](https://yosefhayim.github.io/base-native/components/tags-input) · [slider](https://yosefhayim.github.io/base-native/components/slider) · [calendar](https://yosefhayim.github.io/base-native/components/calendar) · [date-picker](https://yosefhayim.github.io/base-native/components/date-picker) · [wheel-picker](https://yosefhayim.github.io/base-native/components/wheel-picker) · [input-group](https://yosefhayim.github.io/base-native/components/input-group) · [input-otp](https://yosefhayim.github.io/base-native/components/input-otp) · [number-keypad](https://yosefhayim.github.io/base-native/components/number-keypad) · [masked-field](https://yosefhayim.github.io/base-native/components/masked-field) · [field](https://yosefhayim.github.io/base-native/components/field) · [label](https://yosefhayim.github.io/base-native/components/label) · [form](https://yosefhayim.github.io/base-native/components/form) · [file-upload](https://yosefhayim.github.io/base-native/components/file-upload) · [image-picker](https://yosefhayim.github.io/base-native/components/image-picker) · [signature-pad](https://yosefhayim.github.io/base-native/components/signature-pad) · [color-picker](https://yosefhayim.github.io/base-native/components/color-picker) · [gradient-picker](https://yosefhayim.github.io/base-native/components/gradient-picker) · [rating](https://yosefhayim.github.io/base-native/components/rating) · [questionnaire](https://yosefhayim.github.io/base-native/components/questionnaire) · [text-editors](https://yosefhayim.github.io/base-native/components/text-editors) · [dial](https://yosefhayim.github.io/base-native/components/dial) · [mood-slider](https://yosefhayim.github.io/base-native/components/mood-slider) · [bill-splitter](https://yosefhayim.github.io/base-native/components/bill-splitter) · [time-zone-ribbon](https://yosefhayim.github.io/base-native/components/time-zone-ribbon) · [price-tug](https://yosefhayim.github.io/base-native/components/price-tug) · [tape-measure](https://yosefhayim.github.io/base-native/components/tape-measure) · [day-ring](https://yosefhayim.github.io/base-native/components/day-ring) · [seat-map](https://yosefhayim.github.io/base-native/components/seat-map) · [pill-pack](https://yosefhayim.github.io/base-native/components/pill-pack) · [body-map](https://yosefhayim.github.io/base-native/components/body-map) · [radio-tuner](https://yosefhayim.github.io/base-native/components/radio-tuner) · [floor-plan](https://yosefhayim.github.io/base-native/components/floor-plan) · [choice-card](https://yosefhayim.github.io/base-native/components/choice-card) · [password-field](https://yosefhayim.github.io/base-native/components/password-field) · [cascade-picker](https://yosefhayim.github.io/base-native/components/cascade-picker) · [emoji-picker](https://yosefhayim.github.io/base-native/components/emoji-picker) · [week-strip](https://yosefhayim.github.io/base-native/components/week-strip)
 
-`packages/ui` holds the controls. Each one is imported as `base-native/<name>`. There is one export path per control and no index barrel. Theme values are available from `base-native/theme`. `apps/preview` in the repository is the gallery used to develop the package.
+**Navigation** [tabs](https://yosefhayim.github.io/base-native/components/tabs) · [tab-bar](https://yosefhayim.github.io/base-native/components/tab-bar) · [nav-bar](https://yosefhayim.github.io/base-native/components/nav-bar) · [app-bar](https://yosefhayim.github.io/base-native/components/app-bar) · [sidebar](https://yosefhayim.github.io/base-native/components/sidebar) · [header-navigation](https://yosefhayim.github.io/base-native/components/header-navigation) · [navigation-menu](https://yosefhayim.github.io/base-native/components/navigation-menu) · [menubar](https://yosefhayim.github.io/base-native/components/menubar) · [command](https://yosefhayim.github.io/base-native/components/command) · [breadcrumb](https://yosefhayim.github.io/base-native/components/breadcrumb) · [pagination](https://yosefhayim.github.io/base-native/components/pagination) · [list-footer](https://yosefhayim.github.io/base-native/components/list-footer) · [stepper](https://yosefhayim.github.io/base-native/components/stepper) · [progress-steps](https://yosefhayim.github.io/base-native/components/progress-steps) · [index-bar](https://yosefhayim.github.io/base-native/components/index-bar)
 
-On the web, the frame on a component page is an iframe of that control's preview route. On a phone, the same frame renders the native control.
+**Overlays** [dialog](https://yosefhayim.github.io/base-native/components/dialog) · [alert-dialog](https://yosefhayim.github.io/base-native/components/alert-dialog) · [sheet](https://yosefhayim.github.io/base-native/components/sheet) · [bottom-sheet](https://yosefhayim.github.io/base-native/components/bottom-sheet) · [action-sheet](https://yosefhayim.github.io/base-native/components/action-sheet) · [drawer](https://yosefhayim.github.io/base-native/components/drawer) · [popover](https://yosefhayim.github.io/base-native/components/popover) · [tooltip](https://yosefhayim.github.io/base-native/components/tooltip) · [hover-card](https://yosefhayim.github.io/base-native/components/hover-card) · [dropdown-menu](https://yosefhayim.github.io/base-native/components/dropdown-menu) · [context-menu](https://yosefhayim.github.io/base-native/components/context-menu) · [hint](https://yosefhayim.github.io/base-native/components/hint) · [feature-tour](https://yosefhayim.github.io/base-native/components/feature-tour) · [image-viewer](https://yosefhayim.github.io/base-native/components/image-viewer) · [expanding-card](https://yosefhayim.github.io/base-native/components/expanding-card) · [share-sheet](https://yosefhayim.github.io/base-native/components/share-sheet)
 
-This is not a styling runtime. There is no NativeWind, Tailwind, Reanimated, Material theme, SwiftUI layer, or Jetpack Compose layer.
+**Feedback** [toast](https://yosefhayim.github.io/base-native/components/toast) · [sonner](https://yosefhayim.github.io/base-native/components/sonner) · [alert](https://yosefhayim.github.io/base-native/components/alert) · [notice-bar](https://yosefhayim.github.io/base-native/components/notice-bar) · [progress](https://yosefhayim.github.io/base-native/components/progress) · [spinner](https://yosefhayim.github.io/base-native/components/spinner) · [skeleton](https://yosefhayim.github.io/base-native/components/skeleton) · [empty](https://yosefhayim.github.io/base-native/components/empty) · [pull-to-refresh](https://yosefhayim.github.io/base-native/components/pull-to-refresh) · [confetti](https://yosefhayim.github.io/base-native/components/confetti) · [live-pill](https://yosefhayim.github.io/base-native/components/live-pill) · [offline-outbox](https://yosefhayim.github.io/base-native/components/offline-outbox) · [permission-preview](https://yosefhayim.github.io/base-native/components/permission-preview)
 
-## Status and scope
+**Play** [card-wallet](https://yosefhayim.github.io/base-native/components/card-wallet) · [tear-ticket](https://yosefhayim.github.io/base-native/components/tear-ticket) · [scratch-card](https://yosefhayim.github.io/base-native/components/scratch-card) · [envelope](https://yosefhayim.github.io/base-native/components/envelope) · [habit-garden](https://yosefhayim.github.io/base-native/components/habit-garden) · [sort-deck](https://yosefhayim.github.io/base-native/components/sort-deck) · [receipt-printer](https://yosefhayim.github.io/base-native/components/receipt-printer) · [photo-pile](https://yosefhayim.github.io/base-native/components/photo-pile) · [breath-pacer](https://yosefhayim.github.io/base-native/components/breath-pacer) · [candle-timer](https://yosefhayim.github.io/base-native/components/candle-timer) · [developing-photo](https://yosefhayim.github.io/base-native/components/developing-photo) · [sticker-peel](https://yosefhayim.github.io/base-native/components/sticker-peel)
 
-Active. Version **3.0.0** is the current npm release. Peer dependencies are **React 19.3.1 and React Native 0.89.1**. Controls that draw flags, icons, charts, QR codes, and similar artwork use `react-native-svg`, which is installed as a direct dependency.
+**Motion** [entrance](https://yosefhayim.github.io/base-native/components/entrance) · [number-ticker](https://yosefhayim.github.io/base-native/components/number-ticker) · [typewriter](https://yosefhayim.github.io/base-native/components/typewriter) · [shimmer-text](https://yosefhayim.github.io/base-native/components/shimmer-text) · [marquee](https://yosefhayim.github.io/base-native/components/marquee) · [flip-card](https://yosefhayim.github.io/base-native/components/flip-card) · [departure-board](https://yosefhayim.github.io/base-native/components/departure-board)
 
-It does not style with Tailwind, and it does not wrap platform controls from SwiftUI or Jetpack Compose.
+**Data** [table](https://yosefhayim.github.io/base-native/components/table) · [sortable-table](https://yosefhayim.github.io/base-native/components/sortable-table) · [chart](https://yosefhayim.github.io/base-native/components/chart) · [pie-chart](https://yosefhayim.github.io/base-native/components/pie-chart) · [radar-chart](https://yosefhayim.github.io/base-native/components/radar-chart) · [activity-gauge](https://yosefhayim.github.io/base-native/components/activity-gauge) · [metric](https://yosefhayim.github.io/base-native/components/metric) · [countdown](https://yosefhayim.github.io/base-native/components/countdown) · [activity-feed](https://yosefhayim.github.io/base-native/components/activity-feed) · [timeline](https://yosefhayim.github.io/base-native/components/timeline) · [tree-view](https://yosefhayim.github.io/base-native/components/tree-view) · [filter-bar](https://yosefhayim.github.io/base-native/components/filter-bar) · [avatar](https://yosefhayim.github.io/base-native/components/avatar) · [badge](https://yosefhayim.github.io/base-native/components/badge) · [badge-group](https://yosefhayim.github.io/base-native/components/badge-group) · [tag](https://yosefhayim.github.io/base-native/components/tag) · [dot](https://yosefhayim.github.io/base-native/components/dot) · [marker](https://yosefhayim.github.io/base-native/components/marker) · [credit-card](https://yosefhayim.github.io/base-native/components/credit-card) · [qr-code](https://yosefhayim.github.io/base-native/components/qr-code) · [code-block](https://yosefhayim.github.io/base-native/components/code-block) · [kbd](https://yosefhayim.github.io/base-native/components/kbd) · [peek](https://yosefhayim.github.io/base-native/components/peek) · [savings-jar](https://yosefhayim.github.io/base-native/components/savings-jar) · [sun-path](https://yosefhayim.github.io/base-native/components/sun-path) · [journey-line](https://yosefhayim.github.io/base-native/components/journey-line) · [reorder-list](https://yosefhayim.github.io/base-native/components/reorder-list) · [streak-map](https://yosefhayim.github.io/base-native/components/streak-map) · [day-agenda](https://yosefhayim.github.io/base-native/components/day-agenda)
 
-## Development
+**Layout** [card](https://yosefhayim.github.io/base-native/components/card) · [card-header](https://yosefhayim.github.io/base-native/components/card-header) · [item](https://yosefhayim.github.io/base-native/components/item) · [swipe-action](https://yosefhayim.github.io/base-native/components/swipe-action) · [accordion](https://yosefhayim.github.io/base-native/components/accordion) · [collapsible](https://yosefhayim.github.io/base-native/components/collapsible) · [show-more](https://yosefhayim.github.io/base-native/components/show-more) · [carousel](https://yosefhayim.github.io/base-native/components/carousel) · [page-header](https://yosefhayim.github.io/base-native/components/page-header) · [section-header](https://yosefhayim.github.io/base-native/components/section-header) · [section-footer](https://yosefhayim.github.io/base-native/components/section-footer) · [inline-cta](https://yosefhayim.github.io/base-native/components/inline-cta) · [separator](https://yosefhayim.github.io/base-native/components/separator) · [scroll-area](https://yosefhayim.github.io/base-native/components/scroll-area) · [resizable](https://yosefhayim.github.io/base-native/components/resizable) · [aspect-ratio](https://yosefhayim.github.io/base-native/components/aspect-ratio) · [background-pattern](https://yosefhayim.github.io/base-native/components/background-pattern) · [direction](https://yosefhayim.github.io/base-native/components/direction) · [masonry](https://yosefhayim.github.io/base-native/components/masonry)
 
-The gallery needs [pnpm](https://pnpm.io/) 10.
+**Chat** [chat-input](https://yosefhayim.github.io/base-native/components/chat-input) · [message](https://yosefhayim.github.io/base-native/components/message) · [bubble](https://yosefhayim.github.io/base-native/components/bubble) · [message-scroller](https://yosefhayim.github.io/base-native/components/message-scroller) · [attachment](https://yosefhayim.github.io/base-native/components/attachment) · [trace](https://yosefhayim.github.io/base-native/components/trace) · [approval-card](https://yosefhayim.github.io/base-native/components/approval-card) · [thinking-trail](https://yosefhayim.github.io/base-native/components/thinking-trail) · [voice-orb](https://yosefhayim.github.io/base-native/components/voice-orb) · [source-peek](https://yosefhayim.github.io/base-native/components/source-peek) · [confidence-text](https://yosefhayim.github.io/base-native/components/confidence-text) · [voice-note](https://yosefhayim.github.io/base-native/components/voice-note) · [memory-shelf](https://yosefhayim.github.io/base-native/components/memory-shelf)
+
+**Icons and media** [icon](https://yosefhayim.github.io/base-native/components/icon) · [featured-icon](https://yosefhayim.github.io/base-native/components/featured-icon) · [brand-icon](https://yosefhayim.github.io/base-native/components/brand-icon) · [file-icon](https://yosefhayim.github.io/base-native/components/file-icon) · [flag](https://yosefhayim.github.io/base-native/components/flag) · [illustrations](https://yosefhayim.github.io/base-native/components/illustrations) · [image-comparison](https://yosefhayim.github.io/base-native/components/image-comparison) · [video-player](https://yosefhayim.github.io/base-native/components/video-player) · [image-cropper](https://yosefhayim.github.io/base-native/components/image-cropper) · [story-viewer](https://yosefhayim.github.io/base-native/components/story-viewer)
+
+**Marketing** [marketing-hero-headers](https://yosefhayim.github.io/base-native/components/marketing-hero-headers) · [marketing-header-navigations](https://yosefhayim.github.io/base-native/components/marketing-header-navigations) · [marketing-header-sections](https://yosefhayim.github.io/base-native/components/marketing-header-sections) · [marketing-features-sections](https://yosefhayim.github.io/base-native/components/marketing-features-sections) · [marketing-pricing-sections](https://yosefhayim.github.io/base-native/components/marketing-pricing-sections) · [marketing-cta-sections](https://yosefhayim.github.io/base-native/components/marketing-cta-sections) · [marketing-metrics-sections](https://yosefhayim.github.io/base-native/components/marketing-metrics-sections) · [marketing-newsletter-ctas](https://yosefhayim.github.io/base-native/components/marketing-newsletter-ctas) · [marketing-testimonial-sections](https://yosefhayim.github.io/base-native/components/marketing-testimonial-sections) · [marketing-social-proof-sections](https://yosefhayim.github.io/base-native/components/marketing-social-proof-sections) · [marketing-blog-sections](https://yosefhayim.github.io/base-native/components/marketing-blog-sections) · [marketing-content-rich-text-sections](https://yosefhayim.github.io/base-native/components/marketing-content-rich-text-sections) · [marketing-contact-sections](https://yosefhayim.github.io/base-native/components/marketing-contact-sections) · [marketing-team-sections](https://yosefhayim.github.io/base-native/components/marketing-team-sections) · [marketing-careers-sections](https://yosefhayim.github.io/base-native/components/marketing-careers-sections) · [marketing-faq-sections](https://yosefhayim.github.io/base-native/components/marketing-faq-sections) · [marketing-banners](https://yosefhayim.github.io/base-native/components/marketing-banners) · [marketing-footers](https://yosefhayim.github.io/base-native/components/marketing-footers)
+
+</details>
+
+## Good to know
+
+- Needs React 19 and React Native 0.88 or newer. About half of the controls draw with [react-native-svg](https://github.com/software-mansion/react-native-svg), so your app needs it for those: `npx expo install react-native-svg`.
+- `npx base-native add <name>` also copies the files a control needs. It keeps files you changed and lists them. `--replace` takes the new version instead.
+- Every control uses the same names: `value` and `onValueChange`, `open` and `onOpenChange`, `variant`, `size`, `label`, `style`.
+- Coming from version 2? [What changed](https://github.com/YosefHayim/base-native/blob/main/UPGRADING.md).
+- Pages built ahead of time, with Expo static export or Next.js: call `prepareTheme(theme)` once, right after `createTheme`.
+
+<details>
+<summary><b>Work on base-native itself</b></summary>
+
+<br>
+
+You need [pnpm](https://pnpm.io/) 10. The controls are in `packages/ui`, the gallery is in `apps/preview`.
 
 ```bash
 git clone https://github.com/YosefHayim/base-native.git
 cd base-native
 pnpm install
-pnpm --filter preview dev:web
+pnpm --filter preview dev:web   # the gallery, http://127.0.0.1:8090
+pnpm storybook                  # http://127.0.0.1:6006
 ```
 
-Open http://127.0.0.1:8090. Storybook runs at http://127.0.0.1:6006 after `pnpm storybook`.
+Before a pull request: `pnpm lint`, `pnpm lint:eslint`, `pnpm typecheck` and `pnpm test`.
 
-```bash
-pnpm lint
-pnpm lint:eslint
-pnpm typecheck
-pnpm test
-```
+The version is only in `packages/ui/package.json`. A `v*` tag on the default branch with the same version publishes it.
 
-The package version lives only in `packages/ui/package.json`. An annotated `v*` tag on the default branch must match that version; the publish workflow ships it.
+</details>
 
 ## Credits
 
-Many of these components, and their look, were inspired by [Untitled UI](https://www.untitledui.com/). Credit for those designs goes to the Untitled UI team. base-native is an independent project and is not affiliated with Untitled UI.
+The names of the parts follow [shadcn/ui](https://ui.shadcn.com). Many of the everyday components, and their look, were inspired by [Untitled UI](https://www.untitledui.com/), and credit for those designs goes to their team. base-native is independent and not affiliated with either.
 
-## License
-
-[MIT](https://github.com/YosefHayim/base-native/blob/main/packages/ui/LICENSE)
+[MIT](https://github.com/YosefHayim/base-native/blob/main/LICENSE), made by [Yosef Hayim](https://yosefhayim.dev).
