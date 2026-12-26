@@ -1,6 +1,18 @@
 {
   "title": "Number ticker",
   "description": "A number whose digits roll to the new value. Use it for an amount that changes while someone looks at it.",
+  "effectsTitle": "Number effects",
+  "effectsNote": "Six ways to move, side by side. Other controls with a live number take the same numberEffect.",
+  "effectsNext": "Change all six",
+  "effectsApi": "numberEffect",
+  "effectNames": {
+    "roll": "Roll",
+    "slide": "Slide",
+    "flip": "Flip",
+    "fade": "Fade",
+    "bounce": "Bounce",
+    "count": "Count"
+  },
   "showcaseTitle": "A new roof for the shelter",
   "showcasePlace": "Riverside Animal Shelter",
   "showcaseRaised": "raised of $60,000",
@@ -43,6 +55,11 @@
       "name": "format",
       "kind": "(value: number) => string",
       "notes": "Turns the number into the text on the screen, such as a price. By default, commas between the thousands: 48,250."
+    },
+    {
+      "name": "numberEffect",
+      "kind": "none | roll | slide | flip | fade | bounce | count",
+      "notes": "How the number moves when it changes. Default roll."
     },
     {
       "name": "size",

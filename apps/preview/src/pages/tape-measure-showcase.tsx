@@ -39,6 +39,7 @@ export function TapeMeasureShowcase() {
           label={copy.showcaseLabel}
           max={230}
           min={100}
+          numberEffect="bounce"
           onValueChange={setCentimetres}
           unitLabel={copy.centimetres}
           value={centimetres}
@@ -53,6 +54,7 @@ export function TapeMeasureShowcase() {
           majorEvery={12}
           max={90}
           min={40}
+          numberEffect="bounce"
           onValueChange={keepInches}
           value={Math.round(centimetres / CENTIMETRES_PER_INCH)}
         />

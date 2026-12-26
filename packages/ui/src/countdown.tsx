@@ -8,6 +8,7 @@ import {
 } from 'react-native'
 
 import { Entrance, type EntrancePreset } from './entrance'
+import { MovingNumber, type NumberEffect } from './moving-number'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 
@@ -29,6 +30,7 @@ interface CountdownProps {
   labels?: Partial<CountdownLabels>
   onEnd?: () => void
   describeTimeLeft?: (parts: readonly CountdownPart[]) => string
+  numberEffect?: NumberEffect
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
@@ -37,6 +39,7 @@ interface CountdownPartProps {
   part: CountdownPart
   figure: string
   label: string
+  numberEffect: NumberEffect
   size: CountdownSize
 }
 
@@ -48,6 +51,7 @@ export function Countdown({
   labels,
   onEnd,
   describeTimeLeft = describeInEnglish,
+  numberEffect = 'none',
   style,
   entrance = 'rise',
 }: CountdownProps) {
@@ -57,11 +61,21 @@ export function Countdown({
   const parts = splitTimeLeft(millisecondsLeft ?? 0, units)
   const shownLabels = { ...pickEnglishLabels(variant), ...labels }
 
+  // The first real time replaces the empty figures without a movement.
+  function pickNumberEffect() {
+    if (isWaitingForClock) {
+      return 'none'
+    }
+
+    return numberEffect
+  }
+
   function showPart(part: CountdownPart) {
     const partProps = {
       part,
       figure: writeFigure(part.amount, isWaitingForClock),
       label: shownLabels[part.unit],
+      numberEffect: pickNumberEffect(),
       size,
     }
 
@@ -98,13 +112,23 @@ export function Countdown({
   )
 }
 
-function CountdownBox({ figure, label, size }: CountdownPartProps) {
+function CountdownBox({
+  figure,
+  label,
+  numberEffect,
+  size,
+}: CountdownPartProps) {
   const looks = useLooks(describeLooks)
   const boxSize = pickBoxSize(size, looks)
 
   return (
     <View aria-hidden style={[looks.box, boxSize.box]}>
-      <Text style={[looks.figure, boxSize.figure]}>{figure}</Text>
+      <MovingNumber
+        effect={numberEffect}
+        style={[looks.figure, boxSize.figure]}
+      >
+        {figure}
+      </MovingNumber>
       <Text numberOfLines={1} style={[looks.caption, boxSize.caption]}>
         {label}
       </Text>
@@ -112,13 +136,20 @@ function CountdownBox({ figure, label, size }: CountdownPartProps) {
   )
 }
 
-function CountdownWord({ figure, label, size }: CountdownPartProps) {
+function CountdownWord({
+  figure,
+  label,
+  numberEffect,
+  size,
+}: CountdownPartProps) {
   const looks = useLooks(describeLooks)
   const wordSize = pickWordSize(size, looks)
 
   return (
     <View aria-hidden style={looks.word}>
-      <Text style={[looks.figure, wordSize]}>{figure}</Text>
+      <MovingNumber effect={numberEffect} style={[looks.figure, wordSize]}>
+        {figure}
+      </MovingNumber>
       <Text style={[looks.suffix, wordSize]}>{label}</Text>
     </View>
   )
