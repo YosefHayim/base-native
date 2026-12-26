@@ -17,6 +17,7 @@ import {
 
 import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
+import { useReducedMotion } from './use-reduced-motion'
 
 type DialogLayout = 'stacked' | 'horizontal'
 
@@ -132,6 +133,8 @@ export function Dialog({
   children,
   entrance = 'rise',
 }: DialogProps) {
+  const isMotionReduced = useReducedMotion()
+
   function createFade() {
     return new Animated.Value(0)
   }
@@ -197,7 +200,7 @@ export function Dialog({
 
   const cardScale = fade.interpolate({
     inputRange: [0, 1],
-    outputRange: [dialogClosedScale, 1],
+    outputRange: [pickClosedScale(isMotionReduced), 1],
   })
   const cardArrangement = pickCardArrangement(layout)
 
@@ -333,6 +336,14 @@ function shouldMountNow(isOpen: boolean, isMounted: boolean) {
   }
 
   return true
+}
+
+function pickClosedScale(isMotionReduced: boolean): number {
+  if (isMotionReduced) {
+    return 1
+  }
+
+  return dialogClosedScale
 }
 
 function pickCardArrangement(layout: DialogLayout): ViewStyle | null {

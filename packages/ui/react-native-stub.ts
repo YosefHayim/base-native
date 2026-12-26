@@ -67,6 +67,15 @@ export const Easing = {
   out: easeOut,
 }
 
+export const AccessibilityInfo = {
+  addEventListener() {
+    return { remove() {} }
+  },
+  isReduceMotionEnabled() {
+    return Promise.resolve(false)
+  },
+}
+
 export const PanResponder = {
   create() {
     return { panHandlers: {} }

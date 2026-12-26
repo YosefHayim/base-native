@@ -24,6 +24,7 @@ import { Entrance, type EntrancePreset } from './entrance'
 import { ChevronDownMark, ChevronUpMark } from './marks'
 import { Spinner } from './spinner'
 import { theme } from './theme'
+import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
 
 type RefreshCall = () => void | Promise<void>
 
@@ -57,6 +58,7 @@ interface PullSession {
   isFrozen: boolean
   isRefreshing: boolean
   isFinished: boolean
+  isMotionReduced: boolean
   latestDistance: number
   onRefresh: RefreshCall | null
 }
@@ -82,6 +84,7 @@ export function PullToRefresh({
   style,
   entrance = 'rise',
 }: PullToRefreshProps) {
+  const isMotionReduced = useReducedMotion()
   const frozenPhase = readFrozenPhase(phase)
   const refreshCall = readRefreshCall(onRefresh)
   const session = useRef(createPullSession(frozenPhase != null, refreshCall))
@@ -99,9 +102,10 @@ export function PullToRefresh({
   useLayoutEffect(
     function rememberPullSession() {
       session.current.isFrozen = frozenPhase != null
+      session.current.isMotionReduced = isMotionReduced
       session.current.onRefresh = refreshCall
     },
-    [frozenPhase, refreshCall],
+    [frozenPhase, isMotionReduced, refreshCall],
   )
 
   useLayoutEffect(
@@ -153,7 +157,10 @@ export function PullToRefresh({
     // JavaScript writes this distance, so the native driver cannot run it.
     const motion = Animated.timing(travel, {
       toValue: nextDistance,
-      duration: PULL_MOVE_MILLISECONDS,
+      duration: pickMotionMilliseconds(
+        session.current.isMotionReduced,
+        PULL_MOVE_MILLISECONDS,
+      ),
       easing: Easing.out(Easing.cubic),
       useNativeDriver: false,
     })
@@ -734,6 +741,7 @@ function createPullSession(
     isFrozen,
     isRefreshing: false,
     isFinished: false,
+    isMotionReduced: false,
     latestDistance: 0,
     onRefresh,
   }

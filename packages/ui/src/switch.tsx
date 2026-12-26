@@ -3,6 +3,7 @@ import { Animated, Pressable, StyleSheet } from 'react-native'
 
 import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
+import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
 
 export type SwitchSize = 'medium' | 'small'
 
@@ -21,6 +22,7 @@ export function Switch({
   size = 'medium',
   entrance = 'rise',
 }: SwitchProps) {
+  const isMotionReduced = useReducedMotion()
   const [onProgress] = useState(function createOnProgress() {
     return new Animated.Value(readOnProgress(isOn))
   })
@@ -52,13 +54,13 @@ export function Switch({
     function slideThumb() {
       const slide = Animated.timing(onProgress, {
         toValue: readOnProgress(isOn),
-        duration: SLIDE_MILLISECONDS,
+        duration: pickMotionMilliseconds(isMotionReduced, SLIDE_MILLISECONDS),
         useNativeDriver: true,
       })
 
       slide.start()
     },
-    [isOn, onProgress],
+    [isMotionReduced, isOn, onProgress],
   )
 
   return (

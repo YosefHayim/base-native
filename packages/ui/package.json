@@ -167,7 +167,9 @@
     "./masked-field": "./src/masked-field.tsx",
     "./hint": "./src/hint.tsx",
     "./timeline": "./src/timeline.tsx",
-    "./floating-button": "./src/floating-button.tsx"
+    "./floating-button": "./src/floating-button.tsx",
+    "./confetti": "./src/confetti.tsx",
+    "./use-reduced-motion": "./src/use-reduced-motion.ts"
   },
   "bin": {
     "base-native": "src/add-component.mjs"

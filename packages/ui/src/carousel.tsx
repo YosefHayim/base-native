@@ -25,6 +25,7 @@ import {
 import { Entrance, type EntrancePreset } from './entrance'
 import { ChevronLeftMark, ChevronRightMark } from './marks'
 import { theme } from './theme'
+import { useReducedMotion } from './use-reduced-motion'
 
 type CarouselOrientation = 'horizontal' | 'vertical'
 
@@ -106,6 +107,7 @@ export function Carousel({
   visibleCount = 1,
   entrance = 'rise',
 }: CarouselProps) {
+  const isMotionReduced = useReducedMotion()
   const scrollerRef = useRef<ScrollViewInstance | null>(null)
   const frameRef = useRef(EMPTY_FRAME)
   const slideIndexRef = useRef(0)
@@ -197,13 +199,14 @@ export function Carousel({
     rememberSlideIndex(nextIndex)
 
     const isHorizontal = orientation == 'horizontal'
+    const isAnimated = isMotionReduced == false
 
     if (isHorizontal) {
-      scroller.scrollTo({ x: offset, y: 0, animated: true })
+      scroller.scrollTo({ x: offset, y: 0, animated: isAnimated })
       return
     }
 
-    scroller.scrollTo({ x: 0, y: offset, animated: true })
+    scroller.scrollTo({ x: 0, y: offset, animated: isAnimated })
   }
 
   const pageLength = readPageLength(orientation, frame)

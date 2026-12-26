@@ -26,6 +26,7 @@ export type CatalogueHref =
   | '/components/collapsible'
   | '/components/combobox'
   | '/components/command'
+  | '/components/confetti'
   | '/components/context-menu'
   | '/components/credit-card'
   | '/components/dialog'
@@ -205,6 +206,7 @@ export const catalogueEntries: CatalogueEntry[] = [
   createLiveCard('Collapsible', '/components/collapsible'),
   createLiveCard('Combobox', '/components/combobox'),
   createLiveCard('Command', '/components/command'),
+  createLiveCard('Confetti', '/components/confetti'),
   createLiveCard('Context menu', '/components/context-menu'),
   createLiveCard('Credit card', '/components/credit-card'),
   {

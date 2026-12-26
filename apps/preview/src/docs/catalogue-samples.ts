@@ -30,6 +30,7 @@ import { CollapsibleSample } from './samples/collapsible-sample'
 import { ColorPickerSample } from './samples/color-picker-sample'
 import { ComboboxSample } from './samples/combobox-sample'
 import { CommandSample } from './samples/command-sample'
+import { ConfettiSample } from './samples/confetti-sample'
 import { ContextMenuSample } from './samples/context-menu-sample'
 import { CreditCardSample } from './samples/credit-card-sample'
 import { DatePickerSample } from './samples/date-picker-sample'
@@ -170,6 +171,7 @@ export const catalogueSamples: Record<CatalogueHref, ComponentType> = {
   '/components/color-picker': ColorPickerSample,
   '/components/combobox': ComboboxSample,
   '/components/command': CommandSample,
+  '/components/confetti': ConfettiSample,
   '/components/context-menu': ContextMenuSample,
   '/components/credit-card': CreditCardSample,
   '/components/date-picker': DatePickerSample,

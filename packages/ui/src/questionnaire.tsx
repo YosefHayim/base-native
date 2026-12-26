@@ -25,6 +25,7 @@ import {
 
 import { CheckMark } from './check-mark'
 import { theme } from './theme'
+import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
 
 interface QuestionnaireShare {
   stepIndex: number
@@ -319,6 +320,7 @@ export function QuestionnaireProgress({
 export function QuestionnaireItem({ children, style }: QuestionnaireItemProps) {
   const shared = useQuestionnaireShare()
   const stepIndex = useStepIndex()
+  const isMotionReduced = useReducedMotion()
   const [opacity] = useState(createHiddenOpacity)
   const [slide] = useState(createStepSlide)
   const isCurrentStep = stepIndex == shared.stepIndex
@@ -333,9 +335,9 @@ export function QuestionnaireItem({ children, style }: QuestionnaireItemProps) {
         return
       }
 
-      playStepEntrance(opacity, slide)
+      playStepEntrance(opacity, slide, isMotionReduced)
     },
-    [isCurrentStep, opacity, slide],
+    [isCurrentStep, isMotionReduced, opacity, slide],
   )
 
   if (isCurrentStep == false) {
@@ -901,7 +903,11 @@ function canUseNativeDriver(): boolean {
   return true
 }
 
-function playStepEntrance(opacity: Animated.Value, slide: Animated.Value) {
+function playStepEntrance(
+  opacity: Animated.Value,
+  slide: Animated.Value,
+  isMotionReduced: boolean,
+) {
   const isNativeDriver = canUseNativeDriver()
 
   const fade = Animated.timing(opacity, {
@@ -912,7 +918,7 @@ function playStepEntrance(opacity: Animated.Value, slide: Animated.Value) {
 
   const rise = Animated.timing(slide, {
     toValue: 0,
-    duration: ENTRANCE_MILLISECONDS,
+    duration: pickMotionMilliseconds(isMotionReduced, ENTRANCE_MILLISECONDS),
     useNativeDriver: isNativeDriver,
   })
 

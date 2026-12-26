@@ -19,6 +19,7 @@ import { CheckMark } from './check-mark'
 import { Entrance, type EntrancePreset } from './entrance'
 import { CloseMark, EllipsisMark, InfoMark, WarningMark } from './marks'
 import { theme } from './theme'
+import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
 
 export type ToastPosition =
   | 'top-left'
@@ -158,14 +159,15 @@ function SonnerAction({ label, onActionPress }: SonnerActionProps) {
 }
 
 function ToastPlate({ duration, shownToast }: ToastPlateProps) {
+  const isMotionReduced = useReducedMotion()
   const [opacity] = useState(createHiddenOpacity)
   const [slide] = useState(createEntranceSlide)
 
   useEffect(
     function fadeCardIn() {
-      playEntrance(opacity, slide)
+      playEntrance(opacity, slide, isMotionReduced)
     },
-    [opacity, slide],
+    [isMotionReduced, opacity, slide],
   )
 
   useEffect(
@@ -395,7 +397,11 @@ function createEntranceSlide() {
   return new Animated.Value(entranceSlideDistance)
 }
 
-function playEntrance(opacity: Animated.Value, slide: Animated.Value) {
+function playEntrance(
+  opacity: Animated.Value,
+  slide: Animated.Value,
+  isMotionReduced: boolean,
+) {
   const fade = Animated.timing(opacity, {
     toValue: 1,
     duration: ENTRANCE_MILLISECONDS,
@@ -404,7 +410,7 @@ function playEntrance(opacity: Animated.Value, slide: Animated.Value) {
 
   const rise = Animated.timing(slide, {
     toValue: 0,
-    duration: ENTRANCE_MILLISECONDS,
+    duration: pickMotionMilliseconds(isMotionReduced, ENTRANCE_MILLISECONDS),
     useNativeDriver: true,
   })
 

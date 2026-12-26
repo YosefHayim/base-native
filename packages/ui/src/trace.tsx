@@ -23,6 +23,7 @@ import {
 import { Entrance, type EntrancePreset } from './entrance'
 import { ChevronRightMark } from './marks'
 import { theme } from './theme'
+import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
 
 type TraceLineStatus = 'running' | 'error' | 'pending'
 
@@ -204,6 +205,7 @@ export function TraceCollapsible({
 
 function TraceMark() {
   const openFlags = useTraceOpen()
+  const isMotionReduced = useReducedMotion()
 
   function createTurn() {
     const isRowOpen = openFlags.isOpen
@@ -225,11 +227,11 @@ function TraceMark() {
 
       Animated.timing(turn, {
         toValue: nextTurn,
-        duration: markTurnMilliseconds,
+        duration: pickMotionMilliseconds(isMotionReduced, markTurnMilliseconds),
         useNativeDriver: true,
       }).start()
     },
-    [openFlags.isOpen, turn],
+    [isMotionReduced, openFlags.isOpen, turn],
   )
 
   const rotation = turn.interpolate({

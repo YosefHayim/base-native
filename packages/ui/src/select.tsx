@@ -33,6 +33,7 @@ import { Entrance, type EntrancePreset } from './entrance'
 import { ChevronDownMark, ChevronUpMark } from './marks'
 import { theme } from './theme'
 import { useControlledOpen } from './use-controlled-open'
+import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
 
 type SelectAlign = 'center' | 'start' | 'end'
 export type SelectPosition = 'item-aligned' | 'popper'
@@ -480,14 +481,15 @@ function FadingSelectCard({
     return createEntranceSlide()
   }
 
+  const isMotionReduced = useReducedMotion()
   const [opacity] = useState(rememberOpacity)
   const [slide] = useState(rememberSlide)
 
   useEffect(
     function fadeListIn() {
-      playListEntrance(opacity, slide)
+      playListEntrance(opacity, slide, isMotionReduced)
     },
-    [opacity, slide],
+    [isMotionReduced, opacity, slide],
   )
 
   const entranceLook = {
@@ -560,6 +562,7 @@ export function SelectContent({
   style,
 }: SelectContentProps) {
   const shared = useSelectShared()
+  const isMotionReduced = useReducedMotion()
   const listNode = useSelectListNode()
   const listTop = useRef<number>(0)
   const [measuredCardWidth, setMeasuredCardWidth] = useState<number | null>(
@@ -582,7 +585,7 @@ export function SelectContent({
       return
     }
 
-    node.scrollTo({ y: clampedTop, animated: true })
+    node.scrollTo({ y: clampedTop, animated: isMotionReduced == false })
   }
 
   function handleListScroll(
@@ -1237,7 +1240,11 @@ function createEntranceSlide() {
   return new Animated.Value(entranceSlide)
 }
 
-function playListEntrance(opacity: Animated.Value, slide: Animated.Value) {
+function playListEntrance(
+  opacity: Animated.Value,
+  slide: Animated.Value,
+  isMotionReduced: boolean,
+) {
   const fade = Animated.timing(opacity, {
     toValue: 1,
     duration: ENTRANCE_MILLISECONDS,
@@ -1246,7 +1253,7 @@ function playListEntrance(opacity: Animated.Value, slide: Animated.Value) {
 
   const rise = Animated.timing(slide, {
     toValue: 0,
-    duration: ENTRANCE_MILLISECONDS,
+    duration: pickMotionMilliseconds(isMotionReduced, ENTRANCE_MILLISECONDS),
     useNativeDriver: true,
   })
 

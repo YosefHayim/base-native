@@ -22,6 +22,7 @@ import { CheckMark } from './check-mark'
 import { Entrance, type EntrancePreset } from './entrance'
 import { CloseMark, InfoMark, WarningMark } from './marks'
 import { theme } from './theme'
+import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
 
 export type ToastVariant =
   'default' | 'gray' | 'brand' | 'destructive' | 'warning' | 'success'
@@ -305,14 +306,15 @@ export function Toast({
   progressPortion = null,
   progressLabel = null,
 }: ToastProps) {
+  const isMotionReduced = useReducedMotion()
   const [opacity] = useState(createHiddenOpacity)
   const [slide] = useState(createEntranceSlide)
 
   useEffect(
     function fadeCardIn() {
-      playEntrance(opacity, slide)
+      playEntrance(opacity, slide, isMotionReduced)
     },
-    [opacity, slide],
+    [isMotionReduced, opacity, slide],
   )
 
   const plateLook = [looks.plate, style]
@@ -590,7 +592,11 @@ function createEntranceSlide() {
   return new Animated.Value(entranceSlideDistance)
 }
 
-function playEntrance(opacity: Animated.Value, slide: Animated.Value) {
+function playEntrance(
+  opacity: Animated.Value,
+  slide: Animated.Value,
+  isMotionReduced: boolean,
+) {
   const fade = Animated.timing(opacity, {
     toValue: 1,
     duration: ENTRANCE_MILLISECONDS,
@@ -599,7 +605,7 @@ function playEntrance(opacity: Animated.Value, slide: Animated.Value) {
 
   const rise = Animated.timing(slide, {
     toValue: 0,
-    duration: ENTRANCE_MILLISECONDS,
+    duration: pickMotionMilliseconds(isMotionReduced, ENTRANCE_MILLISECONDS),
     useNativeDriver: true,
   })
 
