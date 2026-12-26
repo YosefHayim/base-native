@@ -95,4 +95,5 @@ export const Modal = Host
 export const Pressable = Host
 export const ScrollView = Host
 export const Text = Host
+export const TextInput = Host
 export const View = Host

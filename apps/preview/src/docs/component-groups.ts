@@ -194,6 +194,7 @@ export const componentGroups: readonly ComponentGroup[] = [
     title: 'Chat',
     line: 'Conversations with people and agents',
     hrefs: [
+      '/components/chat-input',
       '/components/message',
       '/components/bubble',
       '/components/message-scroller',

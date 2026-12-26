@@ -25,6 +25,7 @@ import { CardHeaderSample } from './samples/card-header-sample'
 import { CardSample } from './samples/card-sample'
 import { CarouselSample } from './samples/carousel-sample'
 import { ChartSample } from './samples/chart-sample'
+import { ChatInputSample } from './samples/chat-input-sample'
 import { CheckboxSample } from './samples/checkbox-sample'
 import { CodeBlockSample } from './samples/code-block-sample'
 import { CollapsibleSample } from './samples/collapsible-sample'
@@ -183,6 +184,7 @@ export const catalogueSamples: Record<CatalogueHref, ComponentType> = {
   '/components/card-header': CardHeaderSample,
   '/components/carousel': CarouselSample,
   '/components/chart': ChartSample,
+  '/components/chat-input': ChatInputSample,
   '/components/checkbox': CheckboxSample,
   '/components/code-block': CodeBlockSample,
   '/components/collapsible': CollapsibleSample,

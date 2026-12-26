@@ -120,6 +120,11 @@
       "notes": "What the button shows, usually an icon."
     },
     {
+      "name": "AttachmentAction label",
+      "kind": "string",
+      "notes": "Name read aloud by screen readers. Pass it when the button shows only an icon."
+    },
+    {
       "name": "AttachmentAction onPress",
       "kind": "() => void",
       "notes": "Optional. Called on press."

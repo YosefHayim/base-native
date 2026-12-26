@@ -187,6 +187,7 @@
     "./timeline": "./src/timeline.tsx",
     "./floating-button": "./src/floating-button.tsx",
     "./confetti": "./src/confetti.tsx",
+    "./chat-input": "./src/chat-input.tsx",
     "./use-reduced-motion": "./src/use-reduced-motion.ts"
   },
   "bin": {

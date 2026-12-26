@@ -1,0 +1,677 @@
+import { type ReactNode, type RefObject, useRef, useState } from 'react'
+import {
+  Platform,
+  Pressable,
+  type PressableStateCallbackType,
+  type StyleProp,
+  StyleSheet,
+  Text,
+  TextInput,
+  type TextInputInstance,
+  type TextInputKeyPressEvent,
+  useWindowDimensions,
+  View,
+  type ViewStyle,
+} from 'react-native'
+
+import {
+  Attachment,
+  AttachmentAction,
+  AttachmentContent,
+  AttachmentDescription,
+  AttachmentGroup,
+  AttachmentMedia,
+  AttachmentTitle,
+} from './attachment'
+import { Entrance, type EntrancePreset } from './entrance'
+import { FileIcon } from './file-icon'
+import { ArrowUpMark, CloseMark, PlusMark } from './marks'
+import { Spinner } from './spinner'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks, useTheme } from './theme-provider'
+
+export type ChatFileStatus = 'uploading' | 'complete' | 'failed'
+
+export interface ChatFile {
+  id: string
+  name: string
+  kind: string
+  description: string
+  status: ChatFileStatus
+}
+
+interface ChatInputProps {
+  onSend: (text: string) => void
+  value?: string
+  defaultValue?: string
+  onChangeText?: (text: string) => void
+  files?: readonly ChatFile[]
+  onAttach?: () => void
+  onRemove?: (fileId: string) => void
+  busy?: boolean
+  onStop?: () => void
+  actions?: ReactNode
+  maxLines?: number
+  disabled?: boolean
+  label?: string
+  placeholder?: string
+  attachLabel?: string
+  removeLabel?: string
+  sendLabel?: string
+  stopLabel?: string
+  style?: StyleProp<ViewStyle>
+  entrance?: EntrancePreset
+}
+
+export function ChatInput({
+  onSend,
+  value,
+  defaultValue = '',
+  onChangeText,
+  files = NO_FILES,
+  onAttach,
+  onRemove,
+  busy = false,
+  onStop,
+  actions,
+  maxLines = 6,
+  disabled = false,
+  label = 'Message',
+  placeholder = 'Write a message',
+  attachLabel = 'Attach a file',
+  removeLabel = 'Remove',
+  sendLabel = 'Send',
+  stopLabel = 'Stop',
+  style,
+  entrance = 'rise',
+}: ChatInputProps) {
+  const [storedText, setStoredText] = useState(defaultValue)
+  const [isFocused, setIsFocused] = useState(false)
+  const fieldRef = useRef<TextInputInstance | null>(null)
+  const looks = useLooks(describeLooks)
+  const text = value ?? storedText
+  const canSend = canSendMessage({ text, files, busy, disabled })
+
+  function changeText(nextText: string) {
+    setStoredText(nextText)
+    onChangeText?.(nextText)
+  }
+
+  function sendMessage() {
+    if (canSend == false) {
+      return
+    }
+
+    changeText('')
+    onSend(text.trim())
+  }
+
+  // On a phone this would open the keyboard, so only a browser on a computer
+  // brings the person back to the field.
+  function returnToField() {
+    if (hasMouseAndKeyboard()) {
+      fieldRef.current?.focus()
+    }
+  }
+
+  function handleKeyPress(event: TextInputKeyPressEvent) {
+    if (hasMouseAndKeyboard() && isSendKey(event.nativeEvent)) {
+      event.preventDefault()
+      sendMessage()
+    }
+  }
+
+  function handleSendPress() {
+    sendMessage()
+    returnToField()
+  }
+
+  function handleRemove(fileId: string) {
+    onRemove?.(fileId)
+    returnToField()
+  }
+
+  function handleFocus() {
+    setIsFocused(true)
+  }
+
+  function handleBlur() {
+    setIsFocused(false)
+  }
+
+  return (
+    <Entrance preset={entrance} style={[looks.outside, style]}>
+      <View
+        style={[
+          looks.panel,
+          isFocused && looks.focused,
+          disabled && looks.disabled,
+        ]}
+      >
+        {files.length > 0 && (
+          <AttachmentGroup style={looks.files}>
+            <View style={looks.fileRow}>
+              {files.map(function showFile(file) {
+                return (
+                  <AttachedFile
+                    canRemove={onRemove != null && disabled == false}
+                    file={file}
+                    key={file.id}
+                    onRemove={handleRemove}
+                    removeLabel={removeLabel}
+                  />
+                )
+              })}
+            </View>
+          </AttachmentGroup>
+        )}
+
+        <View style={looks.row}>
+          {onAttach != null && (
+            <AttachButton
+              disabled={disabled}
+              label={attachLabel}
+              onPress={onAttach}
+            />
+          )}
+
+          {actions != null && <View style={looks.ownActions}>{actions}</View>}
+
+          <GrowingField
+            disabled={disabled}
+            fieldRef={fieldRef}
+            label={label}
+            maxLines={maxLines}
+            onBlur={handleBlur}
+            onChangeText={changeText}
+            onFocus={handleFocus}
+            onKeyPress={handleKeyPress}
+            placeholder={placeholder}
+            text={text}
+          />
+
+          <SendOrStopButton
+            canSend={canSend}
+            canStop={busy && onStop != null && disabled == false}
+            onSend={handleSendPress}
+            onStop={onStop}
+            sendLabel={sendLabel}
+            stopLabel={stopLabel}
+          />
+        </View>
+      </View>
+    </Entrance>
+  )
+}
+
+interface AttachedFileProps {
+  file: ChatFile
+  canRemove: boolean
+  removeLabel: string
+  onRemove: (fileId: string) => void
+}
+
+function AttachedFile({
+  file,
+  canRemove,
+  removeLabel,
+  onRemove,
+}: AttachedFileProps) {
+  const looks = useLooks(describeLooks)
+  const theme = useTheme()
+
+  function handleRemovePress() {
+    onRemove(file.id)
+  }
+
+  return (
+    <Attachment
+      entrance="fade"
+      size="sm"
+      state={readAttachmentState(file.status)}
+      style={looks.file}
+    >
+      <AttachmentMedia style={looks.fileMark}>
+        {file.status == 'uploading' && <Spinner entrance="none" size="sm" />}
+        {file.status != 'uploading' && (
+          <FileIcon entrance="none" kind={file.kind} size="s" />
+        )}
+      </AttachmentMedia>
+
+      <AttachmentContent style={looks.fileWords}>
+        <AttachmentTitle>{file.name}</AttachmentTitle>
+        <AttachmentDescription>{file.description}</AttachmentDescription>
+      </AttachmentContent>
+
+      {canRemove && (
+        <AttachmentAction
+          label={`${removeLabel} ${file.name}`}
+          onPress={handleRemovePress}
+          style={looks.touchArea}
+        >
+          <CloseMark color={theme.mutedForeground} />
+        </AttachmentAction>
+      )}
+    </Attachment>
+  )
+}
+
+interface AttachButtonProps {
+  disabled: boolean
+  label: string
+  onPress: () => void
+}
+
+function AttachButton({ disabled, label, onPress }: AttachButtonProps) {
+  const looks = useLooks(describeLooks)
+  const theme = useTheme()
+
+  return (
+    <Pressable
+      accessibilityLabel={label}
+      accessibilityRole="button"
+      accessibilityState={{ disabled }}
+      disabled={disabled}
+      onPress={onPress}
+      style={[looks.touchArea, looks.attachButton]}
+    >
+      {function showCircle({ pressed }: PressableStateCallbackType) {
+        return (
+          <View style={[looks.circle, pressed && looks.quietPressed]}>
+            <PlusMark color={theme.mutedForeground} size={20} />
+          </View>
+        )
+      }}
+    </Pressable>
+  )
+}
+
+interface SendOrStopButtonProps {
+  canSend: boolean
+  canStop: boolean
+  onSend: () => void
+  onStop: (() => void) | undefined
+  sendLabel: string
+  stopLabel: string
+}
+
+function SendOrStopButton({
+  canSend,
+  canStop,
+  onSend,
+  onStop,
+  sendLabel,
+  stopLabel,
+}: SendOrStopButtonProps) {
+  const looks = useLooks(describeLooks)
+  const theme = useTheme()
+
+  if (canStop) {
+    return (
+      <RoundButton disabled={false} label={stopLabel} onPress={onStop}>
+        <View style={looks.stopMark} />
+      </RoundButton>
+    )
+  }
+
+  return (
+    <RoundButton disabled={canSend == false} label={sendLabel} onPress={onSend}>
+      {canSend && <ArrowUpMark color={theme.primaryForeground} size={18} />}
+      {canSend == false && (
+        <ArrowUpMark color={theme.mutedForeground} size={18} />
+      )}
+    </RoundButton>
+  )
+}
+
+interface RoundButtonProps {
+  children: ReactNode
+  disabled: boolean
+  label: string
+  onPress: (() => void) | undefined
+}
+
+function RoundButton({ children, disabled, label, onPress }: RoundButtonProps) {
+  const looks = useLooks(describeLooks)
+
+  return (
+    <Pressable
+      accessibilityLabel={label}
+      accessibilityRole="button"
+      accessibilityState={{ disabled }}
+      disabled={disabled}
+      onPress={onPress}
+      style={looks.touchArea}
+    >
+      {function showCircle({ pressed }: PressableStateCallbackType) {
+        return (
+          <View
+            style={[
+              looks.circle,
+              looks.filled,
+              pressed && looks.filledPressed,
+              disabled && looks.empty,
+            ]}
+          >
+            {children}
+          </View>
+        )
+      }}
+    </Pressable>
+  )
+}
+
+interface GrowingFieldProps {
+  disabled: boolean
+  fieldRef: RefObject<TextInputInstance | null>
+  label: string
+  maxLines: number
+  onBlur: () => void
+  onChangeText: (text: string) => void
+  onFocus: () => void
+  onKeyPress: (event: TextInputKeyPressEvent) => void
+  placeholder: string
+  text: string
+}
+
+// A phone makes the field as high as its text. A browser does not, so there the
+// same words are laid out behind the field, unseen, and give it their height.
+function GrowingField({
+  disabled,
+  fieldRef,
+  label,
+  maxLines,
+  onBlur,
+  onChangeText,
+  onFocus,
+  onKeyPress,
+  placeholder,
+  text,
+}: GrowingFieldProps) {
+  const looks = useLooks(describeLooks)
+  const theme = useTheme()
+  const { fontScale } = useWindowDimensions()
+  const isWeb = Platform.OS == 'web'
+  const lineHeight = readLineHeight(theme) * fontScale
+  const maxHeight = maxLines * lineHeight + readLinePadding(theme) * 2
+
+  return (
+    <View style={[looks.field, { maxHeight }]}>
+      {isWeb && (
+        <Text aria-hidden={true} style={[looks.words, looks.unseenWords]}>
+          {readWordsBehindField(text, placeholder)}
+        </Text>
+      )}
+
+      <TextInput
+        accessibilityLabel={label}
+        accessibilityState={{ disabled }}
+        editable={disabled == false}
+        multiline={true}
+        onBlur={onBlur}
+        onChangeText={onChangeText}
+        onFocus={onFocus}
+        onKeyPress={onKeyPress}
+        placeholder={placeholder}
+        placeholderTextColor={theme.mutedForeground}
+        ref={fieldRef}
+        style={[
+          looks.words,
+          looks.typedWords,
+          isWeb && looks.overUnseenWords,
+          { maxHeight },
+        ]}
+        submitBehavior="newline"
+        value={text}
+      />
+    </View>
+  )
+}
+
+const NO_FILES: readonly ChatFile[] = []
+const SMALLEST_TOUCH_AREA = 44
+const PANEL_PADDING = 4
+const ZERO_WIDTH_SPACE = '\u200b'
+
+function readTouchArea(theme: Theme): number {
+  return Math.max(SMALLEST_TOUCH_AREA, theme.controlHeight)
+}
+
+function readLineHeight(theme: Theme): number {
+  return Math.round(theme.bodySize * 1.5)
+}
+
+// One line is exactly as high as the buttons beside it.
+function readLinePadding(theme: Theme): number {
+  return (readTouchArea(theme) - readLineHeight(theme)) / 2
+}
+
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    outside: {
+      width: '100%',
+    },
+    panel: {
+      overflow: 'hidden',
+      padding: PANEL_PADDING,
+      borderWidth: 1,
+      borderColor: theme.input,
+      borderRadius: theme.radiusExtraLarge,
+      borderCurve: 'continuous',
+      backgroundColor: theme.background,
+    },
+    focused: {
+      borderColor: theme.ring,
+      boxShadow: [
+        {
+          offsetX: 0,
+          offsetY: 0,
+          blurRadius: 0,
+          spreadDistance: theme.focusRingWidth,
+          color: theme.focusRing,
+        },
+      ],
+    },
+    disabled: {
+      opacity: theme.disabledOpacity,
+    },
+    // The row reaches the panel's edges, so a file scrolls away under them.
+    files: {
+      alignSelf: 'stretch',
+      maxWidth: 'auto',
+      marginHorizontal: -PANEL_PADDING,
+    },
+    fileRow: {
+      flexDirection: 'row',
+      gap: theme.actionGap,
+      paddingHorizontal: PANEL_PADDING * 2,
+      paddingVertical: PANEL_PADDING,
+    },
+    file: {
+      width: 224,
+      gap: theme.actionGap,
+      paddingStart: theme.actionGap,
+      paddingEnd: 0,
+      paddingVertical: 4,
+    },
+    fileMark: {
+      width: 32,
+      height: 32,
+      backgroundColor: theme.transparent,
+    },
+    fileWords: {
+      flex: 1,
+      gap: 0,
+    },
+    row: {
+      flexDirection: 'row',
+      alignItems: 'flex-end',
+    },
+    ownActions: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: theme.captionGap,
+      minHeight: readTouchArea(theme),
+      paddingHorizontal: 4,
+    },
+    // Brings the text closer to the plus, which is much smaller than its button.
+    attachButton: {
+      marginEnd: -6,
+    },
+    touchArea: {
+      width: readTouchArea(theme),
+      height: readTouchArea(theme),
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    circle: {
+      width: theme.controlHeight,
+      height: theme.controlHeight,
+      alignItems: 'center',
+      justifyContent: 'center',
+      borderRadius: theme.controlHeight / 2,
+    },
+    quietPressed: {
+      backgroundColor: theme.secondary,
+    },
+    filled: {
+      backgroundColor: theme.primary,
+    },
+    filledPressed: {
+      backgroundColor: theme.primaryPressed,
+    },
+    empty: {
+      backgroundColor: theme.secondary,
+    },
+    stopMark: {
+      width: 12,
+      height: 12,
+      borderRadius: 3,
+      backgroundColor: theme.primaryForeground,
+    },
+    field: {
+      flex: 1,
+      minWidth: 0,
+      overflow: 'hidden',
+    },
+    words: {
+      paddingHorizontal: theme.actionGap,
+      paddingVertical: readLinePadding(theme),
+      fontSize: theme.bodySize,
+      lineHeight: readLineHeight(theme),
+    },
+    unseenWords: {
+      opacity: 0,
+      userSelect: 'none',
+    },
+    typedWords: {
+      color: theme.foreground,
+      // Android centers a multiline field unless the text starts at the top.
+      textAlignVertical: 'top',
+      // The ring around the panel replaces the browser's own focus outline.
+      outlineStyle: 'solid',
+      outlineWidth: 0,
+    },
+    overUnseenWords: {
+      position: 'absolute',
+      top: 0,
+      start: 0,
+      width: '100%',
+      height: '100%',
+    },
+  })
+
+  return looks
+}
+
+interface MessageDraft {
+  text: string
+  files: readonly ChatFile[]
+  busy: boolean
+  disabled: boolean
+}
+
+export function canSendMessage({
+  text,
+  files,
+  busy,
+  disabled,
+}: MessageDraft): boolean {
+  if (busy || disabled) {
+    return false
+  }
+
+  const areFilesReady = files.every(function isReady(file) {
+    return file.status == 'complete'
+  })
+
+  const hasContent = text.trim() != '' || files.length > 0
+
+  return areFilesReady && hasContent
+}
+
+interface PressedKey {
+  key: string
+  shiftKey?: boolean
+  isComposing?: boolean
+  keyCode?: number
+}
+
+// Safari no longer calls it composing when Enter picks a suggested word, but
+// still sends this code.
+const COMPOSING_KEY_CODE = 229
+
+export function isSendKey({
+  key,
+  shiftKey = false,
+  isComposing = false,
+  keyCode,
+}: PressedKey): boolean {
+  if (isComposing || keyCode == COMPOSING_KEY_CODE) {
+    return false
+  }
+
+  return key == 'Enter' && shiftKey == false
+}
+
+interface MediaHost {
+  matchMedia: (query: string) => { matches: boolean }
+}
+
+function canAskMedia(host: object): host is MediaHost {
+  return 'matchMedia' in host && typeof host.matchMedia == 'function'
+}
+
+function hasMouseAndKeyboard(): boolean {
+  const host: object = globalThis
+
+  if (Platform.OS != 'web' || canAskMedia(host) == false) {
+    return false
+  }
+
+  return host.matchMedia('(hover: hover) and (pointer: fine)').matches
+}
+
+// Without a last character a browser gives an empty last line no height.
+function readWordsBehindField(text: string, placeholder: string): string {
+  if (text == '') {
+    return placeholder
+  }
+
+  return `${text}${ZERO_WIDTH_SPACE}`
+}
+
+function readAttachmentState(status: ChatFileStatus) {
+  switch (status) {
+    case 'uploading':
+      return 'uploading'
+
+    case 'complete':
+      return 'done'
+
+    case 'failed':
+      return 'error'
+  }
+}
+
+prepareLooks(describeLooks)

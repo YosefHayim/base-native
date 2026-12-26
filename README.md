@@ -144,7 +144,7 @@ If your web pages are built ahead of time (Expo static export or Next.js), also 
 | `signature-pad`                   | `npx base-native add signature-pad`                   | `copy-button`                          | `npx base-native add copy-button`                          | `list-footer`                    | `npx base-native add list-footer`                    |
 | `show-more`                       | `npx base-native add show-more`                       | `tags-input`                           | `npx base-native add tags-input`                           | `number-ticker`                  | `npx base-native add number-ticker`                  |
 | `typewriter`                      | `npx base-native add typewriter`                      | `shimmer-text`                         | `npx base-native add shimmer-text`                         | `marquee`                        | `npx base-native add marquee`                        |
-| `flip-card`                       | `npx base-native add flip-card`                       |                                        |                                                            |                                  |                                                      |
+| `flip-card`                       | `npx base-native add flip-card`                       | `chat-input`                           | `npx base-native add chat-input`                           |                                  |                                                      |
 
 ## How it works
 
