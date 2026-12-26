@@ -4,12 +4,12 @@ import { formatCountdownValue, pickBannerPalette } from './marketing-banners'
 import { theme } from './theme'
 
 function returnsTheDefaultPalette() {
-  const palette = pickBannerPalette('default')
+  const palette = pickBannerPalette('default', theme)
 
   expect(palette).toEqual({
     actionLabel: theme.primaryForeground,
     actionPlate: theme.primary,
-    eyebrow: theme.primary,
+    eyebrow: theme.primaryInk,
     outline: theme.border,
     plate: theme.card,
     quietLabel: theme.secondaryForeground,
@@ -21,10 +21,10 @@ function returnsTheDefaultPalette() {
 }
 
 function returnsTheBrandPalette() {
-  const palette = pickBannerPalette('brand')
+  const palette = pickBannerPalette('brand', theme)
 
   expect(palette).toEqual({
-    actionLabel: theme.primary,
+    actionLabel: theme.primaryInk,
     actionPlate: theme.background,
     eyebrow: theme.primaryForeground,
     outline: theme.transparent,

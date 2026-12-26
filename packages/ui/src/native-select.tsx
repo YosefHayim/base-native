@@ -22,7 +22,8 @@ import {
 
 import { Entrance, type EntrancePreset } from './entrance'
 import { ChevronDownMark } from './marks'
-import { theme } from './theme'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
 export type NativeSelectSize = 'sm' | 'default'
 
@@ -40,8 +41,7 @@ interface NativeSelectShare {
   closeList: () => void
 }
 
-type NativeSelectSizeLook =
-  (typeof looks)['sizeSmall'] | (typeof looks)['sizeDefault']
+type NativeSelectSizeLook = Looks['sizeSmall'] | Looks['sizeDefault']
 
 interface PlainWordsProps {
   children: ReactNode
@@ -95,11 +95,12 @@ export function NativeSelectOption({
   disabled = false,
   style,
 }: NativeSelectOptionProps) {
+  const looks = useLooks(describeLooks)
   const share = useNativeSelectShare()
   const isSelected = share.selectedChoice == choice
   const isOptionBlocked = readIsOptionBlocked(share.isSelectDisabled, disabled)
-  const selectedLook = pickSelectedLook(isSelected)
-  const blockedLook = pickBlockedLook(isOptionBlocked)
+  const selectedLook = pickSelectedLook(isSelected, looks)
+  const blockedLook = pickBlockedLook(isOptionBlocked, looks)
 
   function handleOptionPress() {
     const isPressBlocked = isOptionBlocked
@@ -131,6 +132,8 @@ export function NativeSelectOptGroup({
   children,
   style,
 }: NativeSelectOptGroupProps) {
+  const looks = useLooks(describeLooks)
+
   return (
     <View style={[looks.group, style]}>
       <Text style={looks.groupLabel}>{label}</Text>
@@ -150,6 +153,8 @@ export function NativeSelect({
   style,
   entrance = 'rise',
 }: NativeSelectProps) {
+  const looks = useLooks(describeLooks)
+  const theme = useTheme()
   const anchorNode = useRef<ViewInstance | null>(null)
   const [isListOpen, setIsListOpen] = useState(false)
   const [storedChoice, setStoredChoice] = useState(defaultValue ?? null)
@@ -157,9 +162,9 @@ export function NativeSelect({
 
   const selectedChoice = readSelectedChoice(controlledChoice, storedChoice)
   const chosenLabel = readChosenLabel(children, selectedChoice)
-  const sizeLook = pickSizeLook(size)
-  const borderLook = pickBorderLook(invalid)
-  const blockedLook = pickBlockedLook(disabled)
+  const sizeLook = pickSizeLook(size, looks)
+  const borderLook = pickBorderLook(invalid, looks)
+  const blockedLook = pickBlockedLook(disabled, looks)
   const placedList = readPlacedList(triggerFrame)
   const isListShown = readIsListShown(isListOpen, placedList)
 
@@ -288,79 +293,88 @@ const FIELD_BORDER_WIDTH = 1
 
 const listLayer = 1
 
-const looks = StyleSheet.create({
-  anchor: {
-    alignSelf: 'flex-start',
-  },
-  trigger: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    alignSelf: 'flex-start',
-    justifyContent: 'space-between',
-    gap: theme.actionGap,
-    borderWidth: FIELD_BORDER_WIDTH,
-    borderColor: theme.input,
-    borderRadius: theme.radiusMedium,
-    paddingHorizontal: theme.fieldPaddingHorizontal,
-    backgroundColor: theme.background,
-  },
-  sizeSmall: {
-    height: theme.controlHeightSmall,
-  },
-  sizeDefault: {
-    height: theme.controlHeight,
-  },
-  invalidBorder: {
-    borderColor: theme.destructive,
-  },
-  blocked: {
-    opacity: theme.disabledOpacity,
-  },
-  chosen: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-  },
-  frame: {
-    ...StyleSheet.absoluteFill,
-  },
-  backdrop: {
-    ...StyleSheet.absoluteFill,
-    backgroundColor: theme.transparent,
-  },
-  list: {
-    zIndex: listLayer,
-    alignSelf: 'flex-start',
-    overflow: 'hidden',
-    borderWidth: FIELD_BORDER_WIDTH,
-    borderColor: theme.border,
-    borderRadius: theme.radiusMedium,
-    backgroundColor: theme.background,
-  },
-  group: {
-    flexDirection: 'column',
-  },
-  groupLabel: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-    paddingHorizontal: theme.fieldPaddingHorizontal,
-    paddingVertical: theme.actionGap,
-  },
-  row: {
-    minHeight: theme.controlHeight,
-    justifyContent: 'center',
-    paddingHorizontal: theme.fieldPaddingHorizontal,
-    backgroundColor: theme.transparent,
-  },
-  rowSelected: {
-    backgroundColor: theme.accent,
-  },
-  optionWords: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-  },
-})
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    anchor: {
+      alignSelf: 'flex-start',
+    },
+    trigger: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      alignSelf: 'flex-start',
+      justifyContent: 'space-between',
+      gap: theme.actionGap,
+      borderWidth: FIELD_BORDER_WIDTH,
+      borderColor: theme.input,
+      borderRadius: theme.radiusMedium,
+      paddingHorizontal: theme.fieldPaddingHorizontal,
+      backgroundColor: theme.background,
+    },
+    sizeSmall: {
+      height: theme.controlHeightSmall,
+    },
+    sizeDefault: {
+      height: theme.controlHeight,
+    },
+    invalidBorder: {
+      borderColor: theme.destructive,
+    },
+    blocked: {
+      opacity: theme.disabledOpacity,
+    },
+    chosen: {
+      color: theme.foreground,
+      fontSize: theme.labelSize,
+    },
+    frame: {
+      ...StyleSheet.absoluteFill,
+    },
+    backdrop: {
+      ...StyleSheet.absoluteFill,
+      backgroundColor: theme.transparent,
+    },
+    list: {
+      zIndex: listLayer,
+      alignSelf: 'flex-start',
+      overflow: 'hidden',
+      borderWidth: FIELD_BORDER_WIDTH,
+      borderColor: theme.border,
+      borderRadius: theme.radiusMedium,
+      backgroundColor: theme.background,
+    },
+    group: {
+      flexDirection: 'column',
+    },
+    groupLabel: {
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+      paddingHorizontal: theme.fieldPaddingHorizontal,
+      paddingVertical: theme.actionGap,
+    },
+    row: {
+      minHeight: theme.controlHeight,
+      justifyContent: 'center',
+      paddingHorizontal: theme.fieldPaddingHorizontal,
+      backgroundColor: theme.transparent,
+    },
+    rowSelected: {
+      backgroundColor: theme.accent,
+    },
+    optionWords: {
+      color: theme.foreground,
+      fontSize: theme.labelSize,
+    },
+  })
 
-function pickSizeLook(size: NativeSelectSize): NativeSelectSizeLook {
+  return looks
+}
+
+type Looks = ReturnType<typeof describeLooks>
+
+function pickSizeLook(
+  size: NativeSelectSize,
+  looks: Looks,
+): NativeSelectSizeLook {
   switch (size) {
     case 'sm':
       return looks.sizeSmall
@@ -370,7 +384,7 @@ function pickSizeLook(size: NativeSelectSize): NativeSelectSizeLook {
   }
 }
 
-function pickBorderLook(isInvalid: boolean) {
+function pickBorderLook(isInvalid: boolean, looks: Looks) {
   const isBorderInvalid = isInvalid
 
   if (isBorderInvalid) {
@@ -380,7 +394,7 @@ function pickBorderLook(isInvalid: boolean) {
   return null
 }
 
-function pickBlockedLook(isBlocked: boolean) {
+function pickBlockedLook(isBlocked: boolean, looks: Looks) {
   const isLookBlocked = isBlocked
 
   if (isLookBlocked) {
@@ -390,7 +404,7 @@ function pickBlockedLook(isBlocked: boolean) {
   return null
 }
 
-function pickSelectedLook(isSelected: boolean) {
+function pickSelectedLook(isSelected: boolean, looks: Looks) {
   const isRowSelected = isSelected
 
   if (isRowSelected) {
@@ -614,3 +628,5 @@ function readChosenLabel(
 }
 
 const sharedNativeSelect = createContext<NativeSelectShare | null>(null)
+
+prepareLooks(describeLooks)

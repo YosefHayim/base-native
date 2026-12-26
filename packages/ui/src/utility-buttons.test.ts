@@ -8,7 +8,7 @@ import {
 } from './utility-buttons'
 
 function paintsTheSecondaryAction() {
-  const colors = pickUtilityButtonColors('secondary')
+  const colors = pickUtilityButtonColors('secondary', theme)
 
   expect(colors).toEqual({
     plate: theme.background,
@@ -18,7 +18,7 @@ function paintsTheSecondaryAction() {
 }
 
 function paintsTheTertiaryAction() {
-  const colors = pickUtilityButtonColors('tertiary')
+  const colors = pickUtilityButtonColors('tertiary', theme)
 
   expect(colors).toEqual({
     plate: theme.transparent,
@@ -48,19 +48,19 @@ function paintsTheDarkCloseButton() {
 }
 
 function returnsTheExtraSmallSide() {
-  expect(readUtilitySide('extraSmall')).toBe(24)
+  expect(readUtilitySide('extraSmall', theme)).toBe(24)
 }
 
 function returnsTheSmallSide() {
-  expect(readUtilitySide('small')).toBe(32)
+  expect(readUtilitySide('small', theme)).toBe(32)
 }
 
 function returnsTheMediumSide() {
-  expect(readUtilitySide('medium')).toBe(36)
+  expect(readUtilitySide('medium', theme)).toBe(36)
 }
 
 function returnsTheLargeSide() {
-  expect(readUtilitySide('large')).toBe(40)
+  expect(readUtilitySide('large', theme)).toBe(40)
 }
 
 function describePickUtilityButtonColors() {

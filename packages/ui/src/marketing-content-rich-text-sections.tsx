@@ -10,7 +10,8 @@ import {
 import { Badge } from './badge'
 import { Button } from './button'
 import { Entrance, type EntrancePreset } from './entrance'
-import { theme } from './theme'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks } from './theme-provider'
 
 export type MarketingContentVariant =
   | 'largeImage01'
@@ -122,28 +123,29 @@ interface BlocksProps {
   blocks: readonly MarketingTextBlock[]
 }
 
-function showMetaLine(line: string) {
-  return (
-    <Text key={line} style={looks.metaText}>
-      {line}
-    </Text>
-  )
-}
-
 function ContentMeta({ content }: CopyProps) {
+  const looks = useLooks(describeLooks)
+
   return (
     <View style={looks.metaRow}>
       {[
         content.authorLabel,
         content.publishedLabel,
         content.readingTimeLabel,
-      ].map(showMetaLine)}
+      ].map(function showMetaLine(line) {
+        return (
+          <Text key={line} style={looks.metaText}>
+            {line}
+          </Text>
+        )
+      })}
     </View>
   )
 }
 
 function ContentImage({ content, shape }: ImageProps) {
-  const shapeLook = pickImageShapeLook(shape)
+  const looks = useLooks(describeLooks)
+  const shapeLook = pickImageShapeLook(shape, looks)
 
   return (
     <View style={looks.imageBlock}>
@@ -161,16 +163,8 @@ function ContentImage({ content, shape }: ImageProps) {
   )
 }
 
-function showBullet(bullet: string) {
-  return (
-    <View key={bullet} style={looks.bulletRow}>
-      <View style={looks.bulletMark} />
-      <Text style={looks.bulletText}>{bullet}</Text>
-    </View>
-  )
-}
-
 function ContentBody({ content, isCompact }: BodyProps) {
+  const looks = useLooks(describeLooks)
   const paragraphLook = isCompact ? looks.compactParagraph : looks.paragraph
 
   function showParagraph(paragraph: string) {
@@ -178,6 +172,15 @@ function ContentBody({ content, isCompact }: BodyProps) {
       <Text key={paragraph} style={paragraphLook}>
         {paragraph}
       </Text>
+    )
+  }
+
+  function showBullet(bullet: string) {
+    return (
+      <View key={bullet} style={looks.bulletRow}>
+        <View style={looks.bulletMark} />
+        <Text style={looks.bulletText}>{bullet}</Text>
+      </View>
     )
   }
 
@@ -189,30 +192,34 @@ function ContentBody({ content, isCompact }: BodyProps) {
   )
 }
 
-function showBlockParagraph(paragraph: string) {
-  return (
-    <Text key={paragraph} style={looks.blockText}>
-      {paragraph}
-    </Text>
-  )
-}
-
-function showTextBlock(block: MarketingTextBlock) {
-  return (
-    <View key={block.id} style={looks.block}>
-      <Text accessibilityRole="header" style={looks.blockTitle}>
-        {block.heading}
-      </Text>
-      {block.paragraphs.map(showBlockParagraph)}
-    </View>
-  )
-}
-
 function ContentBlocks({ blocks }: BlocksProps) {
+  const looks = useLooks(describeLooks)
+
+  function showBlockParagraph(paragraph: string) {
+    return (
+      <Text key={paragraph} style={looks.blockText}>
+        {paragraph}
+      </Text>
+    )
+  }
+
+  function showTextBlock(block: MarketingTextBlock) {
+    return (
+      <View key={block.id} style={looks.block}>
+        <Text accessibilityRole="header" style={looks.blockTitle}>
+          {block.heading}
+        </Text>
+        {block.paragraphs.map(showBlockParagraph)}
+      </View>
+    )
+  }
+
   return <View style={looks.blockList}>{blocks.map(showTextBlock)}</View>
 }
 
 function ContentQuote({ content }: CopyProps) {
+  const looks = useLooks(describeLooks)
+
   return (
     <View style={looks.quoteBox}>
       <Text style={looks.quoteText}>{content.quoteText}</Text>
@@ -221,15 +228,8 @@ function ContentQuote({ content }: CopyProps) {
   )
 }
 
-function showCalloutParagraph(paragraph: string) {
-  return (
-    <Text key={paragraph} style={looks.calloutText}>
-      {paragraph}
-    </Text>
-  )
-}
-
 function ContentCallout({ content }: CopyProps) {
+  const looks = useLooks(describeLooks)
   const firstBlock = content.blocks[0]
   const noteParagraphs: readonly string[] =
     firstBlock == null ? [] : firstBlock.paragraphs
@@ -237,41 +237,47 @@ function ContentCallout({ content }: CopyProps) {
   return (
     <View style={looks.callout}>
       <Text style={looks.calloutTitle}>{content.noteLabel}</Text>
-      {noteParagraphs.map(showCalloutParagraph)}
+      {noteParagraphs.map(function showCalloutParagraph(paragraph) {
+        return (
+          <Text key={paragraph} style={looks.calloutText}>
+            {paragraph}
+          </Text>
+        )
+      })}
     </View>
-  )
-}
-
-function showContentsLink(link: MarketingContentLink) {
-  return (
-    <Text key={link.id} style={looks.contentsLink}>
-      {link.label}
-    </Text>
   )
 }
 
 function ContentContents({ content }: CopyProps) {
+  const looks = useLooks(describeLooks)
+
   return (
     <View style={looks.linkList}>
       <Text style={looks.contentsTitle}>{content.contentsTitle}</Text>
-      {content.links.map(showContentsLink)}
+      {content.links.map(function showContentsLink(link) {
+        return (
+          <Text key={link.id} style={looks.contentsLink}>
+            {link.label}
+          </Text>
+        )
+      })}
     </View>
   )
 }
 
-function showRelatedLink(link: MarketingContentLink) {
-  return (
-    <Text key={link.id} style={looks.relatedLink}>
-      {link.label}
-    </Text>
-  )
-}
-
 function ContentRelated({ content }: CopyProps) {
+  const looks = useLooks(describeLooks)
+
   return (
     <View style={looks.linkList}>
       <Text style={looks.relatedTitle}>{content.relatedTitle}</Text>
-      {content.links.map(showRelatedLink)}
+      {content.links.map(function showRelatedLink(link) {
+        return (
+          <Text key={link.id} style={looks.relatedLink}>
+            {link.label}
+          </Text>
+        )
+      })}
     </View>
   )
 }
@@ -281,6 +287,8 @@ function ContentActions({
   onPrimaryPress,
   onSecondaryPress,
 }: ContentActionsProps) {
+  const looks = useLooks(describeLooks)
+
   function handlePrimaryPress() {
     onPrimaryPress?.()
   }
@@ -317,8 +325,9 @@ export function MarketingContentSection({
   onPrimaryPress,
   onSecondaryPress,
 }: MarketingContentSectionProps): ReactElement {
+  const looks = useLooks(describeLooks)
   const layout = readContentLayout(variant)
-  const surfaceLook = pickSurfaceLook(layout.surface)
+  const surfaceLook = pickSurfaceLook(layout.surface, looks)
   const titleLook = layout.isCompact ? looks.compactTitle : looks.title
   const image =
     layout.imagePlacement == 'none' ? null : (
@@ -433,263 +442,269 @@ const splitImageWidth = 260
 const articleAsideWidth = 180
 const headingFontSize = 26
 
-const looks = StyleSheet.create({
-  section: {
-    width: '100%',
-    alignSelf: 'stretch',
-    gap: theme.dialogGap,
-    padding: theme.dialogPadding,
-    borderRadius: theme.radiusLarge,
-  },
-  surfacePlain: {
-    backgroundColor: theme.background,
-  },
-  surfaceCard: {
-    backgroundColor: theme.card,
-    borderWidth,
-    borderColor: theme.border,
-  },
-  surfaceAccent: {
-    backgroundColor: theme.secondary,
-  },
-  stack: {
-    width: '100%',
-    gap: theme.dialogGap,
-  },
-  splitRow: {
-    width: '100%',
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    alignItems: 'flex-start',
-    gap: theme.dialogPadding,
-  },
-  splitCopy: {
-    flexGrow: 1,
-    flexShrink: 1,
-    minWidth: 0,
-    gap: theme.dialogGap,
-  },
-  splitImage: {
-    width: splitImageWidth,
-    maxWidth: '100%',
-    flexShrink: 1,
-  },
-  articleRow: {
-    width: '100%',
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    alignItems: 'flex-start',
-    gap: theme.dialogPadding,
-  },
-  articleAside: {
-    width: articleAsideWidth,
-    maxWidth: '100%',
-    gap: theme.actionGap,
-  },
-  articleMain: {
-    flexGrow: 1,
-    flexShrink: 1,
-    minWidth: 0,
-    gap: theme.dialogGap,
-  },
-  heading: {
-    gap: theme.captionGap,
-  },
-  title: {
-    color: theme.foreground,
-    fontSize: headingFontSize,
-    fontWeight: '600',
-  },
-  compactTitle: {
-    color: theme.foreground,
-    fontSize: theme.pageTitleSize,
-    fontWeight: '600',
-  },
-  summary: {
-    color: theme.mutedForeground,
-    fontSize: theme.bodySize,
-    lineHeight: 24,
-  },
-  metaRow: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    alignItems: 'center',
-    gap: theme.actionGap,
-  },
-  metaText: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-  },
-  body: {
-    gap: theme.actionGap,
-  },
-  paragraph: {
-    color: theme.foreground,
-    fontSize: theme.bodySize,
-    lineHeight: 24,
-  },
-  compactParagraph: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-    lineHeight: 20,
-  },
-  bulletRow: {
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-    gap: theme.actionGap,
-  },
-  bulletMark: {
-    width: bulletSize,
-    height: bulletSize,
-    marginTop: 7,
-    borderRadius: bulletSize / 2,
-    backgroundColor: theme.primary,
-  },
-  bulletText: {
-    flexShrink: 1,
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-    lineHeight: 20,
-  },
-  imageBlock: {
-    width: '100%',
-    gap: theme.captionGap,
-  },
-  imagePanel: {
-    width: '100%',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: theme.actionGap,
-    padding: theme.dialogGap,
-    borderWidth,
-    borderColor: theme.border,
-    borderRadius: theme.radiusMedium,
-    backgroundColor: theme.card,
-  },
-  imageWide: {
-    height: imageWideHeight,
-  },
-  imagePortrait: {
-    height: imagePortraitHeight,
-  },
-  imageSquare: {
-    height: imageSquareHeight,
-  },
-  imageOrnamentBar: {
-    width: '60%',
-    height: 8,
-    borderRadius: 4,
-    backgroundColor: theme.secondary,
-  },
-  imageLabel: {
-    color: theme.secondaryForeground,
-    fontSize: theme.labelSize,
-    fontWeight: '600',
-    textAlign: 'center',
-  },
-  imageOrnamentRow: {
-    flexDirection: 'row',
-    gap: theme.actionGap,
-  },
-  imageOrnamentChip: {
-    width: 40,
-    height: 8,
-    borderRadius: 4,
-    backgroundColor: theme.border,
-  },
-  imageOrnamentChipShort: {
-    width: 24,
-    height: 8,
-    borderRadius: 4,
-    backgroundColor: theme.border,
-  },
-  imageCaption: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-  },
-  blockList: {
-    gap: theme.dialogGap,
-  },
-  block: {
-    gap: theme.captionGap,
-  },
-  blockTitle: {
-    color: theme.foreground,
-    fontSize: theme.titleSize,
-    fontWeight: '600',
-  },
-  blockText: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-    lineHeight: 20,
-  },
-  quoteBox: {
-    gap: theme.captionGap,
-    padding: theme.dialogGap,
-    borderLeftWidth: dividerSize,
-    borderLeftColor: theme.ring,
-    borderRadius: theme.radiusMedium,
-    backgroundColor: theme.card,
-  },
-  quoteText: {
-    color: theme.foreground,
-    fontSize: theme.bodySize,
-    fontStyle: 'italic',
-    lineHeight: 24,
-  },
-  quoteSource: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-  },
-  callout: {
-    gap: theme.captionGap,
-    padding: theme.dialogGap,
-    borderWidth,
-    borderColor: theme.border,
-    borderRadius: theme.radiusMedium,
-    backgroundColor: theme.background,
-  },
-  calloutTitle: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-    fontWeight: '600',
-  },
-  calloutText: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-    lineHeight: 20,
-  },
-  linkList: {
-    gap: theme.actionGap,
-  },
-  contentsTitle: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-    fontWeight: '600',
-  },
-  contentsLink: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-    textDecorationLine: 'underline',
-  },
-  relatedTitle: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-    fontWeight: '600',
-  },
-  relatedLink: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-    textDecorationLine: 'underline',
-  },
-  actions: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: theme.actionGap,
-  },
-})
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    section: {
+      width: '100%',
+      alignSelf: 'stretch',
+      gap: theme.dialogGap,
+      padding: theme.dialogPadding,
+      borderRadius: theme.radiusLarge,
+    },
+    surfacePlain: {
+      backgroundColor: theme.background,
+    },
+    surfaceCard: {
+      backgroundColor: theme.card,
+      borderWidth,
+      borderColor: theme.border,
+    },
+    surfaceAccent: {
+      backgroundColor: theme.secondary,
+    },
+    stack: {
+      width: '100%',
+      gap: theme.dialogGap,
+    },
+    splitRow: {
+      width: '100%',
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      alignItems: 'flex-start',
+      gap: theme.dialogPadding,
+    },
+    splitCopy: {
+      flexGrow: 1,
+      flexShrink: 1,
+      minWidth: 0,
+      gap: theme.dialogGap,
+    },
+    splitImage: {
+      width: splitImageWidth,
+      maxWidth: '100%',
+      flexShrink: 1,
+    },
+    articleRow: {
+      width: '100%',
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      alignItems: 'flex-start',
+      gap: theme.dialogPadding,
+    },
+    articleAside: {
+      width: articleAsideWidth,
+      maxWidth: '100%',
+      gap: theme.actionGap,
+    },
+    articleMain: {
+      flexGrow: 1,
+      flexShrink: 1,
+      minWidth: 0,
+      gap: theme.dialogGap,
+    },
+    heading: {
+      gap: theme.captionGap,
+    },
+    title: {
+      color: theme.foreground,
+      fontSize: headingFontSize,
+      fontWeight: '600',
+    },
+    compactTitle: {
+      color: theme.foreground,
+      fontSize: theme.pageTitleSize,
+      fontWeight: '600',
+    },
+    summary: {
+      color: theme.mutedForeground,
+      fontSize: theme.bodySize,
+      lineHeight: 24,
+    },
+    metaRow: {
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      alignItems: 'center',
+      gap: theme.actionGap,
+    },
+    metaText: {
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+    },
+    body: {
+      gap: theme.actionGap,
+    },
+    paragraph: {
+      color: theme.foreground,
+      fontSize: theme.bodySize,
+      lineHeight: 24,
+    },
+    compactParagraph: {
+      color: theme.foreground,
+      fontSize: theme.labelSize,
+      lineHeight: 20,
+    },
+    bulletRow: {
+      flexDirection: 'row',
+      alignItems: 'flex-start',
+      gap: theme.actionGap,
+    },
+    bulletMark: {
+      width: bulletSize,
+      height: bulletSize,
+      marginTop: 7,
+      borderRadius: bulletSize / 2,
+      backgroundColor: theme.primaryInk,
+    },
+    bulletText: {
+      flexShrink: 1,
+      color: theme.foreground,
+      fontSize: theme.labelSize,
+      lineHeight: 20,
+    },
+    imageBlock: {
+      width: '100%',
+      gap: theme.captionGap,
+    },
+    imagePanel: {
+      width: '100%',
+      alignItems: 'center',
+      justifyContent: 'center',
+      gap: theme.actionGap,
+      padding: theme.dialogGap,
+      borderWidth,
+      borderColor: theme.border,
+      borderRadius: theme.radiusMedium,
+      backgroundColor: theme.card,
+    },
+    imageWide: {
+      height: imageWideHeight,
+    },
+    imagePortrait: {
+      height: imagePortraitHeight,
+    },
+    imageSquare: {
+      height: imageSquareHeight,
+    },
+    imageOrnamentBar: {
+      width: '60%',
+      height: 8,
+      borderRadius: 4,
+      backgroundColor: theme.secondary,
+    },
+    imageLabel: {
+      color: theme.secondaryForeground,
+      fontSize: theme.labelSize,
+      fontWeight: '600',
+      textAlign: 'center',
+    },
+    imageOrnamentRow: {
+      flexDirection: 'row',
+      gap: theme.actionGap,
+    },
+    imageOrnamentChip: {
+      width: 40,
+      height: 8,
+      borderRadius: 4,
+      backgroundColor: theme.border,
+    },
+    imageOrnamentChipShort: {
+      width: 24,
+      height: 8,
+      borderRadius: 4,
+      backgroundColor: theme.border,
+    },
+    imageCaption: {
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+    },
+    blockList: {
+      gap: theme.dialogGap,
+    },
+    block: {
+      gap: theme.captionGap,
+    },
+    blockTitle: {
+      color: theme.foreground,
+      fontSize: theme.titleSize,
+      fontWeight: '600',
+    },
+    blockText: {
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+      lineHeight: 20,
+    },
+    quoteBox: {
+      gap: theme.captionGap,
+      padding: theme.dialogGap,
+      borderLeftWidth: dividerSize,
+      borderLeftColor: theme.ring,
+      borderRadius: theme.radiusMedium,
+      backgroundColor: theme.card,
+    },
+    quoteText: {
+      color: theme.foreground,
+      fontSize: theme.bodySize,
+      fontStyle: 'italic',
+      lineHeight: 24,
+    },
+    quoteSource: {
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+    },
+    callout: {
+      gap: theme.captionGap,
+      padding: theme.dialogGap,
+      borderWidth,
+      borderColor: theme.border,
+      borderRadius: theme.radiusMedium,
+      backgroundColor: theme.background,
+    },
+    calloutTitle: {
+      color: theme.foreground,
+      fontSize: theme.labelSize,
+      fontWeight: '600',
+    },
+    calloutText: {
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+      lineHeight: 20,
+    },
+    linkList: {
+      gap: theme.actionGap,
+    },
+    contentsTitle: {
+      color: theme.foreground,
+      fontSize: theme.labelSize,
+      fontWeight: '600',
+    },
+    contentsLink: {
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+      textDecorationLine: 'underline',
+    },
+    relatedTitle: {
+      color: theme.foreground,
+      fontSize: theme.labelSize,
+      fontWeight: '600',
+    },
+    relatedLink: {
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+      textDecorationLine: 'underline',
+    },
+    actions: {
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      gap: theme.actionGap,
+    },
+  })
 
-function pickSurfaceLook(surface: ContentSurface) {
+  return looks
+}
+
+type Looks = ReturnType<typeof describeLooks>
+
+function pickSurfaceLook(surface: ContentSurface, looks: Looks) {
   switch (surface) {
     case 'plain':
       return looks.surfacePlain
@@ -702,7 +717,7 @@ function pickSurfaceLook(surface: ContentSurface) {
   }
 }
 
-function pickImageShapeLook(shape: ImageShape) {
+function pickImageShapeLook(shape: ImageShape, looks: Looks) {
   switch (shape) {
     case 'wide':
       return looks.imageWide
@@ -1058,3 +1073,5 @@ export const MARKETING_CONTENT_VARIANTS: readonly MarketingContentVariant[] = [
   'richText01',
   'richText02',
 ]
+
+prepareLooks(describeLooks)

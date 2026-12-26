@@ -9,7 +9,8 @@ import {
 import Svg, { Circle, Path } from 'react-native-svg'
 
 import { Entrance, type EntrancePreset } from './entrance'
-import { theme } from './theme'
+import type { Theme } from './theme'
+import { useTheme } from './theme-provider'
 
 export type UtilityAction =
   'copy' | 'edit' | 'expand' | 'more' | 'settings' | 'dismiss'
@@ -84,14 +85,15 @@ export function UtilityButton({
   onPress,
   entrance = 'rise',
 }: UtilityButtonProps) {
-  const side = readUtilitySide(size)
-  const colors = pickUtilityButtonColors(variant)
+  const theme = useTheme()
+  const side = readUtilitySide(size, theme)
+  const colors = pickUtilityButtonColors(variant, theme)
   const plateLook = {
     backgroundColor: colors.plate,
     borderColor: colors.border,
     borderRadius: theme.radiusMedium,
     height: side,
-    opacity: readPlateOpacity(isDisabled),
+    opacity: readPlateOpacity(isDisabled, theme),
     width: side,
   }
 
@@ -120,14 +122,15 @@ export function UtilityCloseButton({
   onPress,
   entrance = 'rise',
 }: UtilityCloseButtonProps) {
-  const side = readUtilitySide(size)
+  const theme = useTheme()
+  const side = readUtilitySide(size, theme)
   const colors = pickUtilityCloseColors(tone)
   const plateLook = {
     backgroundColor: colors.plate,
     borderColor: colors.border,
     borderRadius: side / 2,
     height: side,
-    opacity: readPlateOpacity(isDisabled),
+    opacity: readPlateOpacity(isDisabled, theme),
     width: side,
   }
 
@@ -238,6 +241,7 @@ const looks = StyleSheet.create({
 
 export function pickUtilityButtonColors(
   variant: UtilityVariant,
+  theme: Theme,
 ): UtilityColors {
   switch (variant) {
     case 'secondary':
@@ -274,7 +278,7 @@ export function pickUtilityCloseColors(tone: UtilityCloseTone): UtilityColors {
   }
 }
 
-export function readUtilitySide(size: UtilitySize): number {
+export function readUtilitySide(size: UtilitySize, theme: Theme): number {
   switch (size) {
     case 'extraSmall':
       return theme.controlHeightExtraSmall
@@ -306,7 +310,7 @@ function readMarkSide(size: UtilitySize): number {
   }
 }
 
-function readPlateOpacity(isDisabled: boolean): number {
+function readPlateOpacity(isDisabled: boolean, theme: Theme): number {
   if (isDisabled) {
     return theme.disabledOpacity
   }

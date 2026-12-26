@@ -10,7 +10,8 @@ import {
 } from 'react-native'
 
 import { Entrance, type EntrancePreset } from './entrance'
-import { theme } from './theme'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
 type SliderOrientation = 'horizontal' | 'vertical'
 
@@ -97,6 +98,8 @@ export function Slider({
   style,
   entrance = 'rise',
 }: SliderProps) {
+  const looks = useLooks(describeLooks)
+  const theme = useTheme()
   const layoutRef = useRef<TrackLayout | null>(null)
   const draggedThumbIndex = useRef<number | null>(null)
   const session = useRef<SliderSession | null>(null)
@@ -246,7 +249,7 @@ export function Slider({
   )
 
   function showThumb(spot: ThumbSpot) {
-    const thumbEdge = pickThumbEdge(orientation)
+    const thumbEdge = pickThumbEdge(orientation, looks)
     const thumbAlong = placeThumbAlong(spot.percent, orientation)
 
     return (
@@ -272,9 +275,9 @@ export function Slider({
     }
   }
 
-  const chosenRootLook = pickRootLook(orientation, disabled)
-  const chosenTrackLook = pickTrackLook(orientation)
-  const chosenRangeDirection = pickRangeDirection(orientation)
+  const chosenRootLook = pickRootLook(orientation, disabled, looks)
+  const chosenTrackLook = pickTrackLook(orientation, looks)
+  const chosenRangeDirection = pickRangeDirection(orientation, looks)
 
   const rangeStart = readRangeStartPercent(shownThumbs, min, max)
   const rangeEnd = readRangeEndPercent(shownThumbs, min, max)
@@ -284,13 +287,13 @@ export function Slider({
   const dragHandlers = readPanHandlers(pan)
 
   const rootLook = [chosenRootLook, style]
-  const entranceLook = [looks.root, pickOrientationRoot(orientation)]
+  const entranceLook = [looks.root, pickOrientationRoot(orientation, looks)]
 
   // Children ignore touches so the location stays on this root.
   return (
     <Entrance preset={entrance} style={entranceLook}>
       <View
-        hitSlop={THUMB_HALF}
+        hitSlop={theme.switchThumb / 2}
         {...dragHandlers}
         onLayout={rememberLayout}
         style={rootLook}
@@ -309,75 +312,81 @@ const TRACK_THICKNESS = 6
 const VERTICAL_TRACK_MIN_HEIGHT = 176
 const FULL_STRETCH = '100%' as const
 const CROSS_START = 0
-const THUMB_HALF = theme.switchThumb / 2
-const THUMB_CENTER_SHIFT = -THUMB_HALF
 
 const thumbBorderWidth = 1
 const trackCornerRadius = TRACK_THICKNESS / 2
 const trackGrow = 1
 
-const looks = StyleSheet.create({
-  root: {
-    position: 'relative',
-  },
-  rootHorizontal: {
-    width: FULL_STRETCH,
-    height: theme.switchThumb,
-    justifyContent: 'center',
-  },
-  rootVertical: {
-    width: theme.switchThumb,
-    minHeight: VERTICAL_TRACK_MIN_HEIGHT,
-    alignItems: 'center',
-  },
-  track: {
-    position: 'relative',
-    borderRadius: trackCornerRadius,
-    backgroundColor: theme.secondary,
-    overflow: 'hidden',
-  },
-  trackHorizontal: {
-    width: FULL_STRETCH,
-    height: TRACK_THICKNESS,
-  },
-  trackVertical: {
-    width: TRACK_THICKNESS,
-    minHeight: VERTICAL_TRACK_MIN_HEIGHT,
-    flexGrow: trackGrow,
-  },
-  range: {
-    position: 'absolute',
-    backgroundColor: theme.primary,
-  },
-  rangeHorizontal: {
-    top: CROSS_START,
-    height: TRACK_THICKNESS,
-  },
-  rangeVertical: {
-    left: CROSS_START,
-    width: TRACK_THICKNESS,
-  },
-  thumb: {
-    position: 'absolute',
-    width: theme.switchThumb,
-    height: theme.switchThumb,
-    borderRadius: THUMB_HALF,
-    backgroundColor: theme.background,
-    borderColor: theme.primary,
-    borderWidth: thumbBorderWidth,
-  },
-  thumbHorizontal: {
-    top: CROSS_START,
-    marginLeft: THUMB_CENTER_SHIFT,
-  },
-  thumbVertical: {
-    left: CROSS_START,
-    marginBottom: THUMB_CENTER_SHIFT,
-  },
-  disabled: {
-    opacity: theme.disabledOpacity,
-  },
-})
+function describeLooks(theme: Theme) {
+  const thumbHalf = theme.switchThumb / 2
+
+  const looks = StyleSheet.create({
+    root: {
+      position: 'relative',
+    },
+    rootHorizontal: {
+      width: FULL_STRETCH,
+      height: theme.switchThumb,
+      justifyContent: 'center',
+    },
+    rootVertical: {
+      width: theme.switchThumb,
+      minHeight: VERTICAL_TRACK_MIN_HEIGHT,
+      alignItems: 'center',
+    },
+    track: {
+      position: 'relative',
+      borderRadius: trackCornerRadius,
+      backgroundColor: theme.secondary,
+      overflow: 'hidden',
+    },
+    trackHorizontal: {
+      width: FULL_STRETCH,
+      height: TRACK_THICKNESS,
+    },
+    trackVertical: {
+      width: TRACK_THICKNESS,
+      minHeight: VERTICAL_TRACK_MIN_HEIGHT,
+      flexGrow: trackGrow,
+    },
+    range: {
+      position: 'absolute',
+      backgroundColor: theme.primary,
+    },
+    rangeHorizontal: {
+      top: CROSS_START,
+      height: TRACK_THICKNESS,
+    },
+    rangeVertical: {
+      left: CROSS_START,
+      width: TRACK_THICKNESS,
+    },
+    thumb: {
+      position: 'absolute',
+      width: theme.switchThumb,
+      height: theme.switchThumb,
+      borderRadius: thumbHalf,
+      backgroundColor: theme.background,
+      borderColor: theme.primary,
+      borderWidth: thumbBorderWidth,
+    },
+    thumbHorizontal: {
+      top: CROSS_START,
+      marginLeft: -thumbHalf,
+    },
+    thumbVertical: {
+      left: CROSS_START,
+      marginBottom: -thumbHalf,
+    },
+    disabled: {
+      opacity: theme.disabledOpacity,
+    },
+  })
+
+  return looks
+}
+
+type Looks = ReturnType<typeof describeLooks>
 
 export function readSliderThumbs(
   value: readonly number[] | null,
@@ -726,7 +735,10 @@ function publishThumbs(
   emitThumbs(sliderSession, nextThumbs)
 }
 
-function pickOrientationRoot(orientation: SliderOrientation): ViewStyle {
+function pickOrientationRoot(
+  orientation: SliderOrientation,
+  looks: Looks,
+): ViewStyle {
   switch (orientation) {
     case 'horizontal':
       return looks.rootHorizontal
@@ -736,8 +748,12 @@ function pickOrientationRoot(orientation: SliderOrientation): ViewStyle {
   }
 }
 
-function pickRootLook(orientation: SliderOrientation, isDisabled: boolean) {
-  const orientationLook = pickOrientationRoot(orientation)
+function pickRootLook(
+  orientation: SliderOrientation,
+  isDisabled: boolean,
+  looks: Looks,
+) {
+  const orientationLook = pickOrientationRoot(orientation, looks)
 
   const isDragBlocked = isDisabled
 
@@ -748,7 +764,10 @@ function pickRootLook(orientation: SliderOrientation, isDisabled: boolean) {
   return [looks.root, orientationLook]
 }
 
-function pickTrackLook(orientation: SliderOrientation): ViewStyle {
+function pickTrackLook(
+  orientation: SliderOrientation,
+  looks: Looks,
+): ViewStyle {
   switch (orientation) {
     case 'horizontal':
       return looks.trackHorizontal
@@ -758,7 +777,10 @@ function pickTrackLook(orientation: SliderOrientation): ViewStyle {
   }
 }
 
-function pickRangeDirection(orientation: SliderOrientation): ViewStyle {
+function pickRangeDirection(
+  orientation: SliderOrientation,
+  looks: Looks,
+): ViewStyle {
   switch (orientation) {
     case 'horizontal':
       return looks.rangeHorizontal
@@ -768,7 +790,10 @@ function pickRangeDirection(orientation: SliderOrientation): ViewStyle {
   }
 }
 
-function pickThumbEdge(orientation: SliderOrientation): ViewStyle {
+function pickThumbEdge(
+  orientation: SliderOrientation,
+  looks: Looks,
+): ViewStyle {
   switch (orientation) {
     case 'horizontal':
       return looks.thumbHorizontal
@@ -812,3 +837,5 @@ function placeRangeLook(
 }
 const RANGE_START_PERCENT = 0
 const RANGE_END_PERCENT = 100
+
+prepareLooks(describeLooks)

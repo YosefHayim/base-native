@@ -9,7 +9,8 @@ import {
 } from 'react-native'
 
 import { Entrance, type EntrancePreset } from './entrance'
-import { theme } from './theme'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks } from './theme-provider'
 
 type EmptyMediaVariant = 'default' | 'icon'
 
@@ -46,6 +47,8 @@ interface EmptyContentProps {
 }
 
 export function Empty({ children, style, entrance = 'rise' }: EmptyProps) {
+  const looks = useLooks(describeLooks)
+
   return (
     <Entrance preset={entrance} style={[looks.empty, style]}>
       {children}
@@ -54,6 +57,8 @@ export function Empty({ children, style, entrance = 'rise' }: EmptyProps) {
 }
 
 export function EmptyHeader({ children, style }: EmptyHeaderProps) {
+  const looks = useLooks(describeLooks)
+
   return <View style={[looks.header, style]}>{children}</View>
 }
 
@@ -62,6 +67,8 @@ export function EmptyMedia({
   style,
   variant = 'default',
 }: EmptyMediaProps): ReactElement {
+  const looks = useLooks(describeLooks)
+
   switch (variant) {
     case 'icon':
       return <View style={[looks.mediaIcon, style]}>{children}</View>
@@ -79,6 +86,8 @@ export function EmptyMedia({
 }
 
 export function EmptyTitle({ children, style }: EmptyTitleProps) {
+  const looks = useLooks(describeLooks)
+
   return (
     <Text accessibilityRole="header" style={[looks.title, style]}>
       {children}
@@ -87,60 +96,70 @@ export function EmptyTitle({ children, style }: EmptyTitleProps) {
 }
 
 export function EmptyDescription({ children, style }: EmptyDescriptionProps) {
+  const looks = useLooks(describeLooks)
+
   return <Text style={[looks.description, style]}>{children}</Text>
 }
 
 export function EmptyContent({ children, style }: EmptyContentProps) {
+  const looks = useLooks(describeLooks)
+
   return <View style={[looks.content, style]}>{children}</View>
 }
 
 const emptyBorderWidth = 1
 const EMPTY_MEDIA_ICON_SIZE = 40
 
-const looks = StyleSheet.create({
-  empty: {
-    flexDirection: 'column',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: theme.dialogGap,
-    width: '100%',
-    padding: theme.dialogPadding,
-    borderWidth: emptyBorderWidth,
-    borderStyle: 'dashed',
-    borderColor: theme.border,
-    borderRadius: theme.radiusLarge,
-  },
-  header: {
-    flexDirection: 'column',
-    alignItems: 'center',
-    gap: theme.actionGap,
-    width: '100%',
-  },
-  mediaIcon: {
-    width: EMPTY_MEDIA_ICON_SIZE,
-    height: EMPTY_MEDIA_ICON_SIZE,
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderRadius: theme.radiusMedium,
-    backgroundColor: theme.secondary,
-  },
-  title: {
-    alignSelf: 'stretch',
-    color: theme.foreground,
-    fontSize: theme.titleSize,
-    fontWeight: '500',
-    textAlign: 'center',
-  },
-  description: {
-    alignSelf: 'stretch',
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-    textAlign: 'center',
-  },
-  content: {
-    flexDirection: 'column',
-    alignItems: 'center',
-    gap: theme.dialogGap,
-    width: '100%',
-  },
-})
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    empty: {
+      flexDirection: 'column',
+      alignItems: 'center',
+      justifyContent: 'center',
+      gap: theme.dialogGap,
+      width: '100%',
+      padding: theme.dialogPadding,
+      borderWidth: emptyBorderWidth,
+      borderStyle: 'dashed',
+      borderColor: theme.border,
+      borderRadius: theme.radiusLarge,
+    },
+    header: {
+      flexDirection: 'column',
+      alignItems: 'center',
+      gap: theme.actionGap,
+      width: '100%',
+    },
+    mediaIcon: {
+      width: EMPTY_MEDIA_ICON_SIZE,
+      height: EMPTY_MEDIA_ICON_SIZE,
+      alignItems: 'center',
+      justifyContent: 'center',
+      borderRadius: theme.radiusMedium,
+      backgroundColor: theme.secondary,
+    },
+    title: {
+      alignSelf: 'stretch',
+      color: theme.foreground,
+      fontSize: theme.titleSize,
+      fontWeight: '500',
+      textAlign: 'center',
+    },
+    description: {
+      alignSelf: 'stretch',
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+      textAlign: 'center',
+    },
+    content: {
+      flexDirection: 'column',
+      alignItems: 'center',
+      gap: theme.dialogGap,
+      width: '100%',
+    },
+  })
+
+  return looks
+}
+
+prepareLooks(describeLooks)

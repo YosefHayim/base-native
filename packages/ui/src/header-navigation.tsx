@@ -14,7 +14,8 @@ import {
 
 import { Button, type ButtonVariant } from './button'
 import { Entrance, type EntrancePreset } from './entrance'
-import { theme } from './theme'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
 interface HeaderNavigationLink {
   name: string
@@ -86,6 +87,7 @@ function HeaderNavigationLinkPlate({
   role,
   tone = 'strong',
 }: HeaderNavigationLinkPlateProps) {
+  const looks = useLooks(describeLooks)
   const isSoftCurrent = isCurrent && tone == 'soft'
 
   function handleLinkPress() {
@@ -100,10 +102,10 @@ function HeaderNavigationLinkPlate({
     const isPressed = pressed
 
     if (isPressed) {
-      return pickPressedLinkLook(isCurrent)
+      return pickPressedLinkLook(isCurrent, looks)
     }
 
-    return pickRestingLinkLook(isCurrent)
+    return pickRestingLinkLook(isCurrent, looks)
   }
 
   function pickNameLook() {
@@ -111,7 +113,7 @@ function HeaderNavigationLinkPlate({
       return [looks.linkLabel, looks.restingPlateLabel]
     }
 
-    return pickLinkLabelLook(isCurrent)
+    return pickLinkLabelLook(isCurrent, looks)
   }
 
   const labelLook = pickNameLook()
@@ -133,6 +135,8 @@ function HeaderNavigationActions({
   menuLabel,
   onOpenMenu,
 }: HeaderNavigationActionsProps) {
+  const looks = useLooks(describeLooks)
+  const theme = useTheme()
   const menuButtonRef = useRef<ComponentRef<typeof View>>(null)
   const viewport = useWindowDimensions()
 
@@ -199,6 +203,7 @@ function HeaderNavigationSecondTier({
   sublinks,
   tier,
 }: HeaderNavigationSecondTierProps) {
+  const looks = useLooks(describeLooks)
   const isSimple = tier == 'simple'
 
   if (isSimple) {
@@ -238,6 +243,7 @@ function HeaderNavigationMenu({
   onPick,
   place,
 }: HeaderNavigationMenuProps) {
+  const looks = useLooks(describeLooks)
   const isClosed = place == null
 
   if (isClosed) {
@@ -316,6 +322,7 @@ export function HeaderNavigation({
   tier,
   entrance = 'rise',
 }: HeaderNavigationProps) {
+  const looks = useLooks(describeLooks)
   const firstLinkName = readFirstLinkName(links)
 
   const [currentName, setCurrentName] = useState(firstLinkName)
@@ -469,125 +476,131 @@ const lineWidth = 1
 const headerBarMinHeight = 64
 const menuMinWidth = 220
 
-const looks = StyleSheet.create({
-  entrance: {
-    width: '100%',
-  },
-  header: {
-    width: '100%',
-    backgroundColor: theme.background,
-    borderBottomWidth: lineWidth,
-    borderBottomColor: theme.border,
-  },
-  bar: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    alignItems: 'center',
-    columnGap: theme.actionGap,
-    rowGap: theme.buttonPaddingSmall,
-    minHeight: headerBarMinHeight,
-    padding: theme.dialogGap,
-  },
-  brand: {
-    flexDirection: 'column',
-    flexShrink: 0,
-    gap: theme.captionGap,
-    // With the bar's own gap this leaves 24 between the name and the links.
-    marginEnd: theme.dialogGap,
-  },
-  brandNarrow: {
-    flexGrow: 1,
-    marginEnd: 0,
-  },
-  linksNarrow: {
-    width: '100%',
-  },
-  productName: {
-    color: theme.foreground,
-    fontSize: theme.bodySize,
-    fontWeight: '600',
-  },
-  currentCaption: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-  },
-  links: {
-    flexDirection: 'row',
-    flexGrow: 1,
-    flexWrap: 'wrap',
-    alignItems: 'center',
-    gap: theme.captionGap,
-  },
-  actions: {
-    marginStart: 'auto',
-    flexDirection: 'row',
-    flexShrink: 0,
-    alignItems: 'center',
-    gap: theme.actionGap,
-  },
-  link: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    height: theme.controlHeightSmall,
-    paddingHorizontal: theme.buttonPaddingSmall,
-    borderRadius: theme.radiusMedium,
-  },
-  currentPlate: {
-    backgroundColor: theme.primary,
-  },
-  currentPlatePressed: {
-    backgroundColor: theme.primaryPressed,
-  },
-  softCurrentPlate: {
-    backgroundColor: theme.secondary,
-  },
-  restingPlate: {
-    backgroundColor: theme.transparent,
-  },
-  restingPlatePressed: {
-    backgroundColor: theme.secondaryPressed,
-  },
-  linkLabel: {
-    fontSize: theme.labelSize,
-    fontWeight: '500',
-  },
-  currentPlateLabel: {
-    color: theme.primaryForeground,
-  },
-  restingPlateLabel: {
-    color: theme.foreground,
-  },
-  secondTier: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    alignItems: 'center',
-    gap: theme.captionGap,
-    paddingHorizontal: theme.dialogGap,
-    paddingVertical: theme.actionGap,
-    borderTopWidth: lineWidth,
-    borderTopColor: theme.border,
-  },
-  menuFill: {
-    flex: 1,
-  },
-  scrim: {
-    ...StyleSheet.absoluteFill,
-    backgroundColor: theme.scrim,
-  },
-  scrimPress: {
-    flex: 1,
-  },
-  menuCard: {
-    position: 'absolute',
-    width: menuMinWidth,
-    gap: theme.captionGap,
-    padding: theme.actionGap,
-    borderRadius: theme.radiusLarge,
-    borderWidth: lineWidth,
-    borderColor: theme.border,
-    backgroundColor: theme.card,
-  },
-})
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    entrance: {
+      width: '100%',
+    },
+    header: {
+      width: '100%',
+      backgroundColor: theme.background,
+      borderBottomWidth: lineWidth,
+      borderBottomColor: theme.border,
+    },
+    bar: {
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      alignItems: 'center',
+      columnGap: theme.actionGap,
+      rowGap: theme.buttonPaddingSmall,
+      minHeight: headerBarMinHeight,
+      padding: theme.dialogGap,
+    },
+    brand: {
+      flexDirection: 'column',
+      flexShrink: 0,
+      gap: theme.captionGap,
+      // With the bar's own gap this leaves 24 between the name and the links.
+      marginEnd: theme.dialogGap,
+    },
+    brandNarrow: {
+      flexGrow: 1,
+      marginEnd: 0,
+    },
+    linksNarrow: {
+      width: '100%',
+    },
+    productName: {
+      color: theme.foreground,
+      fontSize: theme.bodySize,
+      fontWeight: '600',
+    },
+    currentCaption: {
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+    },
+    links: {
+      flexDirection: 'row',
+      flexGrow: 1,
+      flexWrap: 'wrap',
+      alignItems: 'center',
+      gap: theme.captionGap,
+    },
+    actions: {
+      marginStart: 'auto',
+      flexDirection: 'row',
+      flexShrink: 0,
+      alignItems: 'center',
+      gap: theme.actionGap,
+    },
+    link: {
+      alignItems: 'center',
+      justifyContent: 'center',
+      height: theme.controlHeightSmall,
+      paddingHorizontal: theme.buttonPaddingSmall,
+      borderRadius: theme.radiusMedium,
+    },
+    currentPlate: {
+      backgroundColor: theme.primary,
+    },
+    currentPlatePressed: {
+      backgroundColor: theme.primaryPressed,
+    },
+    softCurrentPlate: {
+      backgroundColor: theme.secondary,
+    },
+    restingPlate: {
+      backgroundColor: theme.transparent,
+    },
+    restingPlatePressed: {
+      backgroundColor: theme.secondaryPressed,
+    },
+    linkLabel: {
+      fontSize: theme.labelSize,
+      fontWeight: '500',
+    },
+    currentPlateLabel: {
+      color: theme.primaryForeground,
+    },
+    restingPlateLabel: {
+      color: theme.foreground,
+    },
+    secondTier: {
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      alignItems: 'center',
+      gap: theme.captionGap,
+      paddingHorizontal: theme.dialogGap,
+      paddingVertical: theme.actionGap,
+      borderTopWidth: lineWidth,
+      borderTopColor: theme.border,
+    },
+    menuFill: {
+      flex: 1,
+    },
+    scrim: {
+      ...StyleSheet.absoluteFill,
+      backgroundColor: theme.scrim,
+    },
+    scrimPress: {
+      flex: 1,
+    },
+    menuCard: {
+      position: 'absolute',
+      width: menuMinWidth,
+      gap: theme.captionGap,
+      padding: theme.actionGap,
+      borderRadius: theme.radiusLarge,
+      borderWidth: lineWidth,
+      borderColor: theme.border,
+      backgroundColor: theme.card,
+    },
+  })
+
+  return looks
+}
+
+type Looks = ReturnType<typeof describeLooks>
 
 function readFirstLinkName(links: readonly HeaderNavigationLink[]): string {
   const firstLink = links[0]
@@ -653,7 +666,7 @@ function readShownSublinkName(
   return readFirstSublinkName(sublinks)
 }
 
-function pickRestingLinkLook(isCurrent: boolean) {
+function pickRestingLinkLook(isCurrent: boolean, looks: Looks) {
   const isCurrentLink = isCurrent
 
   if (isCurrentLink) {
@@ -663,7 +676,7 @@ function pickRestingLinkLook(isCurrent: boolean) {
   return [looks.link, looks.restingPlate]
 }
 
-function pickPressedLinkLook(isCurrent: boolean) {
+function pickPressedLinkLook(isCurrent: boolean, looks: Looks) {
   const isCurrentLink = isCurrent
 
   if (isCurrentLink) {
@@ -673,7 +686,7 @@ function pickPressedLinkLook(isCurrent: boolean) {
   return [looks.link, looks.restingPlatePressed]
 }
 
-function pickLinkLabelLook(isCurrent: boolean) {
+function pickLinkLabelLook(isCurrent: boolean, looks: Looks) {
   const isCurrentLink = isCurrent
 
   if (isCurrentLink) {
@@ -682,3 +695,5 @@ function pickLinkLabelLook(isCurrent: boolean) {
 
   return [looks.linkLabel, looks.restingPlateLabel]
 }
+
+prepareLooks(describeLooks)

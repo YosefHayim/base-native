@@ -11,7 +11,8 @@ import {
 
 import { Entrance, type EntrancePreset } from './entrance'
 import { Slider } from './slider'
-import { theme } from './theme'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
 export interface ColorSwatch extends ColorChannels {
   name: string
@@ -92,6 +93,8 @@ export function ColorPicker({
   swatches,
   entrance = 'rise',
 }: ColorPickerProps) {
+  const looks = useLooks(describeLooks)
+
   function createStartingChannels(): ColorChannels {
     const starting = readStartingSwatch(swatches, startingName)
 
@@ -168,6 +171,7 @@ export function ColorPicker({
 }
 
 export function ColorPickerField() {
+  const looks = useLooks(describeLooks)
   const share = useColorPicker()
   const swatchColor = readFieldColor(share.channels)
 
@@ -175,6 +179,7 @@ export function ColorPickerField() {
 }
 
 export function ColorPickerHueSlider({ label }: ColorPickerHueSliderProps) {
+  const looks = useLooks(describeLooks)
   const share = useColorPicker()
   const hueTop = 360
   const hueThumbs = [share.channels.hue]
@@ -200,6 +205,7 @@ export function ColorPickerHueSlider({ label }: ColorPickerHueSliderProps) {
 }
 
 export function ColorPickerAlphaSlider({ label }: ColorPickerAlphaSliderProps) {
+  const looks = useLooks(describeLooks)
   const share = useColorPicker()
   const alphaTop = 100
   const alphaPercent = Math.round(share.channels.alpha * alphaTop)
@@ -232,6 +238,7 @@ export function ColorPickerAlphaSlider({ label }: ColorPickerAlphaSliderProps) {
 }
 
 function FormatChoiceButton({ choice }: FormatChoiceButtonProps) {
+  const looks = useLooks(describeLooks)
   const share = useColorPicker()
 
   function handleFormatPress() {
@@ -239,8 +246,8 @@ function FormatChoiceButton({ choice }: FormatChoiceButtonProps) {
   }
 
   const isSelected = share.colorFormat == choice.id
-  const formatLook = pickFormatLook(isSelected)
-  const formatText = pickFormatText(isSelected)
+  const formatLook = pickFormatLook(isSelected, looks)
+  const formatText = pickFormatText(isSelected, looks)
 
   return (
     <Pressable
@@ -256,6 +263,7 @@ function FormatChoiceButton({ choice }: FormatChoiceButtonProps) {
 }
 
 export function ColorPickerFormats({ labels }: ColorPickerFormatsProps) {
+  const looks = useLooks(describeLooks)
   const choices: readonly FormatChoice[] = [
     { id: 'hex', label: labels.hex },
     { id: 'rgb', label: labels.rgb },
@@ -270,6 +278,7 @@ export function ColorPickerFormats({ labels }: ColorPickerFormatsProps) {
 }
 
 export function ColorPickerReadout({ label }: ColorPickerReadoutProps) {
+  const looks = useLooks(describeLooks)
   const share = useColorPicker()
   const colorText = formatColor(share.channels, share.colorFormat)
 
@@ -287,6 +296,8 @@ export function ColorPickerReadout({ label }: ColorPickerReadoutProps) {
 }
 
 function ColorSwatchButton({ side, swatch }: ColorSwatchButtonProps) {
+  const looks = useLooks(describeLooks)
+  const theme = useTheme()
   const share = useColorPicker()
 
   function handleSwatchPress() {
@@ -295,7 +306,7 @@ function ColorSwatchButton({ side, swatch }: ColorSwatchButtonProps) {
 
   const isChosen = share.chosenName == swatch.name
   const swatchColor = swatch.hex
-  const frame = pickSwatchFrame(isChosen)
+  const frame = pickSwatchFrame(isChosen, theme)
 
   return (
     <Pressable
@@ -317,6 +328,7 @@ function ColorSwatchButton({ side, swatch }: ColorSwatchButtonProps) {
 }
 
 function SwatchCaption({ caption }: SwatchCaptionProps) {
+  const looks = useLooks(describeLooks)
   const isCaptionMissing = caption == null
 
   if (isCaptionMissing) {
@@ -331,9 +343,11 @@ export function ColorPickerSwatches({
   flow,
   size,
 }: ColorPickerSwatchesProps) {
+  const looks = useLooks(describeLooks)
+  const theme = useTheme()
   const share = useColorPicker()
-  const side = readSwatchSide(size)
-  const flowLook = pickSwatchFlow(flow)
+  const side = readSwatchSide(size, theme)
+  const flowLook = pickSwatchFlow(flow, looks)
 
   function showSwatch(swatch: ColorSwatch) {
     return <ColorSwatchButton key={swatch.name} side={side} swatch={swatch} />
@@ -351,82 +365,88 @@ const frameBorderWidth = 1
 const fieldHeight = 96
 const pickerWidth = 320
 
-const looks = StyleSheet.create({
-  picker: {
-    alignSelf: 'flex-start',
-    flexDirection: 'column',
-    width: '100%',
-    maxWidth: pickerWidth,
-    gap: theme.dialogGap,
-    padding: theme.dialogPadding,
-    backgroundColor: theme.background,
-    borderColor: theme.border,
-    borderRadius: theme.radiusLarge,
-    borderWidth: frameBorderWidth,
-  },
-  field: {
-    alignSelf: 'stretch',
-    height: fieldHeight,
-    borderRadius: theme.radiusLarge,
-    borderWidth: frameBorderWidth,
-    borderColor: theme.border,
-  },
-  sliderBlock: {
-    gap: theme.captionGap,
-  },
-  sliderLabel: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-  },
-  formatRow: {
-    flexDirection: 'row',
-    gap: theme.actionGap,
-  },
-  formatChoice: {
-    paddingHorizontal: theme.buttonPaddingSmall,
-    paddingVertical: theme.captionGap,
-    borderRadius: theme.radiusMedium,
-    borderWidth: frameBorderWidth,
-    borderColor: theme.border,
-  },
-  formatSelected: {
-    backgroundColor: theme.secondary,
-  },
-  formatResting: {
-    backgroundColor: theme.background,
-  },
-  formatTextSelected: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-  },
-  formatTextResting: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-  },
-  readout: {
-    color: theme.foreground,
-    fontSize: theme.bodySize,
-  },
-  swatchBlock: {
-    gap: theme.captionGap,
-  },
-  caption: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-  },
-  grid: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: theme.actionGap,
-  },
-  strip: {
-    flexDirection: 'row',
-    gap: theme.actionGap,
-  },
-  swatch: {
-    borderRadius: theme.radiusMedium,
-  },
-})
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    picker: {
+      alignSelf: 'flex-start',
+      flexDirection: 'column',
+      width: '100%',
+      maxWidth: pickerWidth,
+      gap: theme.dialogGap,
+      padding: theme.dialogPadding,
+      backgroundColor: theme.background,
+      borderColor: theme.border,
+      borderRadius: theme.radiusLarge,
+      borderWidth: frameBorderWidth,
+    },
+    field: {
+      alignSelf: 'stretch',
+      height: fieldHeight,
+      borderRadius: theme.radiusLarge,
+      borderWidth: frameBorderWidth,
+      borderColor: theme.border,
+    },
+    sliderBlock: {
+      gap: theme.captionGap,
+    },
+    sliderLabel: {
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+    },
+    formatRow: {
+      flexDirection: 'row',
+      gap: theme.actionGap,
+    },
+    formatChoice: {
+      paddingHorizontal: theme.buttonPaddingSmall,
+      paddingVertical: theme.captionGap,
+      borderRadius: theme.radiusMedium,
+      borderWidth: frameBorderWidth,
+      borderColor: theme.border,
+    },
+    formatSelected: {
+      backgroundColor: theme.secondary,
+    },
+    formatResting: {
+      backgroundColor: theme.background,
+    },
+    formatTextSelected: {
+      color: theme.foreground,
+      fontSize: theme.labelSize,
+    },
+    formatTextResting: {
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+    },
+    readout: {
+      color: theme.foreground,
+      fontSize: theme.bodySize,
+    },
+    swatchBlock: {
+      gap: theme.captionGap,
+    },
+    caption: {
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+    },
+    grid: {
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      gap: theme.actionGap,
+    },
+    strip: {
+      flexDirection: 'row',
+      gap: theme.actionGap,
+    },
+    swatch: {
+      borderRadius: theme.radiusMedium,
+    },
+  })
+
+  return looks
+}
+
+type Looks = ReturnType<typeof describeLooks>
 
 function useColorPicker(): ColorPickerShare {
   const share = useContext(sharedColorPicker)
@@ -483,7 +503,7 @@ function readFieldColor(channels: ColorChannels): string {
   return filled
 }
 
-function readSwatchSide(size: SwatchSize): number {
+function readSwatchSide(size: SwatchSize, theme: Theme): number {
   switch (size) {
     case 'small':
       return theme.controlHeightExtraSmall
@@ -493,7 +513,7 @@ function readSwatchSide(size: SwatchSize): number {
   }
 }
 
-function pickSwatchFlow(flow: SwatchFlow): StyleProp<ViewStyle> {
+function pickSwatchFlow(flow: SwatchFlow, looks: Looks): StyleProp<ViewStyle> {
   switch (flow) {
     case 'grid':
       return looks.grid
@@ -503,7 +523,7 @@ function pickSwatchFlow(flow: SwatchFlow): StyleProp<ViewStyle> {
   }
 }
 
-function pickSwatchFrame(isChosen: boolean): ViewStyle {
+function pickSwatchFrame(isChosen: boolean, theme: Theme): ViewStyle {
   const chosenRingWidth = 2
 
   // The ring sits outside the swatch, so it also shows around a black one.
@@ -514,7 +534,7 @@ function pickSwatchFrame(isChosen: boolean): ViewStyle {
       outlineStyle: 'solid',
       outlineWidth: chosenRingWidth,
       outlineOffset: chosenRingWidth,
-      outlineColor: theme.foreground,
+      outlineColor: theme.primary,
     }
   }
 
@@ -524,7 +544,10 @@ function pickSwatchFrame(isChosen: boolean): ViewStyle {
   }
 }
 
-function pickFormatLook(isSelected: boolean): StyleProp<ViewStyle> {
+function pickFormatLook(
+  isSelected: boolean,
+  looks: Looks,
+): StyleProp<ViewStyle> {
   const isMarked = isSelected
 
   if (isMarked) {
@@ -534,7 +557,10 @@ function pickFormatLook(isSelected: boolean): StyleProp<ViewStyle> {
   return looks.formatResting
 }
 
-function pickFormatText(isSelected: boolean): StyleProp<TextStyle> {
+function pickFormatText(
+  isSelected: boolean,
+  looks: Looks,
+): StyleProp<TextStyle> {
   const isMarked = isSelected
 
   if (isMarked) {
@@ -753,3 +779,5 @@ export function readRgbFromHsl(
     blue: Math.round(blueShare * CHANNEL_TOP),
   }
 }
+
+prepareLooks(describeLooks)

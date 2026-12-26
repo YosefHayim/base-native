@@ -11,7 +11,8 @@ import {
 } from 'react-native'
 
 import { Entrance, type EntrancePreset } from './entrance'
-import { theme } from './theme'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks } from './theme-provider'
 import { useControlledOpen } from './use-controlled-open'
 
 type AlertDialogContentSize = 'default' | 'sm'
@@ -116,6 +117,8 @@ function AlertDialogBody({
   layout,
   children,
 }: AlertDialogBodyProps): ReactNode {
+  const looks = useLooks(describeLooks)
+
   switch (layout) {
     case 'horizontal':
       return (
@@ -161,6 +164,7 @@ export function AlertDialogTrigger({
   children,
   style,
 }: AlertDialogTriggerProps) {
+  const looks = useLooks(describeLooks)
   const openFlags = useAlertDialogOpen()
 
   function handleTriggerPress() {
@@ -180,6 +184,8 @@ export function AlertDialogTrigger({
 }
 
 export function AlertDialogOverlay({ style }: AlertDialogOverlayProps) {
+  const looks = useLooks(describeLooks)
+
   return <View style={[looks.overlay, style]} />
 }
 
@@ -189,9 +195,10 @@ export function AlertDialogContent({
   layout = 'stacked',
   style,
 }: AlertDialogContentProps) {
+  const looks = useLooks(describeLooks)
   const openFlags = useAlertDialogOpen()
-  const widthLook = pickContentWidth(size)
-  const arrangement = pickContentArrangement(layout)
+  const widthLook = pickContentWidth(size, looks)
+  const arrangement = pickContentArrangement(layout, looks)
 
   return (
     <AlertDialogPortal>
@@ -219,14 +226,20 @@ export function AlertDialogContent({
 }
 
 export function AlertDialogHeader({ children, style }: AlertDialogHeaderProps) {
+  const looks = useLooks(describeLooks)
+
   return <View style={[looks.header, style]}>{children}</View>
 }
 
 export function AlertDialogFooter({ children, style }: AlertDialogFooterProps) {
+  const looks = useLooks(describeLooks)
+
   return <View style={[looks.footer, style]}>{children}</View>
 }
 
 export function AlertDialogTitle({ children, style }: AlertDialogTitleProps) {
+  const looks = useLooks(describeLooks)
+
   return (
     <Text accessibilityRole="header" style={[looks.title, style]}>
       {children}
@@ -238,10 +251,14 @@ export function AlertDialogDescription({
   children,
   style,
 }: AlertDialogDescriptionProps) {
+  const looks = useLooks(describeLooks)
+
   return <Text style={[looks.description, style]}>{children}</Text>
 }
 
 export function AlertDialogMedia({ children, style }: AlertDialogMediaProps) {
+  const looks = useLooks(describeLooks)
+
   return <View style={[looks.media, style]}>{children}</View>
 }
 
@@ -262,10 +279,11 @@ function ClosingPressable({
   size,
   style,
 }: ClosingPressableProps) {
+  const looks = useLooks(describeLooks)
   const openFlags = useAlertDialogOpen()
-  const plate = pickChoicePlate(variant)
-  const tone = pickChoiceLabel(variant)
-  const height = pickChoiceHeight(size)
+  const plate = pickChoicePlate(variant, looks)
+  const tone = pickChoiceLabel(variant, looks)
+  const height = pickChoiceHeight(size, looks)
 
   const labelLook = [looks.choiceLabel, tone]
   const extraLook = style ?? null
@@ -336,147 +354,155 @@ const smallContentMaxWidth = 320
 const horizontalPlateWidth = 160
 const sideFill = 1
 const tightEdge = 0
-const DIALOG_RADIUS = 16
 const DESCRIPTION_LINE_HEIGHT = 21
 
-const looks = StyleSheet.create({
-  stage: {
-    flex: 1,
-  },
-  center: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    padding: theme.dialogGap,
-  },
-  overlay: {
-    ...StyleSheet.absoluteFill,
-    backgroundColor: theme.scrim,
-  },
-  content: {
-    width: '100%',
-    gap: theme.dialogGap,
-    padding: theme.dialogPadding,
-    borderWidth: HAIRLINE_BORDER_WIDTH,
-    borderColor: theme.border,
-    borderRadius: DIALOG_RADIUS,
-    backgroundColor: theme.background,
-    boxShadow: theme.dialogShadow,
-  },
-  contentDefault: {
-    maxWidth: theme.dialogMaxWidth,
-  },
-  contentSmall: {
-    maxWidth: smallContentMaxWidth,
-  },
-  contentHorizontal: {
-    flexDirection: 'row',
-    alignItems: 'stretch',
-    gap: tightEdge,
-    padding: tightEdge,
-    overflow: 'hidden',
-  },
-  plate: {
-    width: horizontalPlateWidth,
-    backgroundColor: theme.secondary,
-  },
-  side: {
-    flex: sideFill,
-    gap: theme.dialogGap,
-    padding: theme.dialogPadding,
-  },
-  header: {
-    flexDirection: 'column',
-    gap: theme.captionGap,
-  },
-  footer: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    justifyContent: 'flex-end',
-    gap: theme.actionGap,
-  },
-  title: {
-    color: theme.foreground,
-    fontSize: theme.titleSize,
-    fontWeight: '600',
-  },
-  description: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-    lineHeight: DESCRIPTION_LINE_HEIGHT,
-  },
-  media: {
-    alignItems: 'center',
-    alignSelf: 'center',
-    justifyContent: 'center',
-    width: MEDIA_SIDE,
-    height: MEDIA_SIDE,
-    borderRadius: theme.radiusMedium,
-    backgroundColor: theme.secondary,
-  },
-  trigger: {
-    alignSelf: 'flex-start',
-  },
-  choice: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderRadius: theme.radiusMedium,
-    paddingHorizontal: theme.buttonPaddingHorizontal,
-  },
-  choiceDefault: {
-    backgroundColor: theme.primary,
-  },
-  choiceDestructive: {
-    backgroundColor: theme.destructive,
-  },
-  choiceOutline: {
-    backgroundColor: theme.transparent,
-    borderWidth: HAIRLINE_BORDER_WIDTH,
-    borderColor: theme.border,
-  },
-  choiceSecondary: {
-    backgroundColor: theme.secondary,
-  },
-  choiceGhost: {
-    backgroundColor: theme.transparent,
-  },
-  choiceLink: {
-    backgroundColor: theme.transparent,
-  },
-  choiceLabel: {
-    fontSize: theme.labelSize,
-    fontWeight: '500',
-  },
-  labelDefault: {
-    color: theme.primaryForeground,
-  },
-  labelDestructive: {
-    color: theme.destructiveForeground,
-  },
-  labelOutline: {
-    color: theme.foreground,
-  },
-  labelSecondary: {
-    color: theme.secondaryForeground,
-  },
-  labelGhost: {
-    color: theme.foreground,
-  },
-  labelLink: {
-    color: theme.primary,
-  },
-  sizeDefault: {
-    height: theme.controlHeight,
-  },
-  sizeSmall: {
-    height: theme.controlHeightSmall,
-  },
-  sizeLarge: {
-    height: theme.controlHeightLarge,
-  },
-})
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    stage: {
+      flex: 1,
+    },
+    center: {
+      flex: 1,
+      alignItems: 'center',
+      justifyContent: 'center',
+      padding: theme.dialogGap,
+    },
+    overlay: {
+      ...StyleSheet.absoluteFill,
+      backgroundColor: theme.scrim,
+    },
+    content: {
+      width: '100%',
+      gap: theme.dialogGap,
+      padding: theme.dialogPadding,
+      borderWidth: HAIRLINE_BORDER_WIDTH,
+      borderColor: theme.border,
+      borderRadius: theme.radiusExtraLarge,
+      backgroundColor: theme.background,
+      boxShadow: theme.dialogShadow,
+    },
+    contentDefault: {
+      maxWidth: theme.dialogMaxWidth,
+    },
+    contentSmall: {
+      maxWidth: smallContentMaxWidth,
+    },
+    contentHorizontal: {
+      flexDirection: 'row',
+      alignItems: 'stretch',
+      gap: tightEdge,
+      padding: tightEdge,
+      overflow: 'hidden',
+    },
+    plate: {
+      width: horizontalPlateWidth,
+      backgroundColor: theme.secondary,
+    },
+    side: {
+      flex: sideFill,
+      gap: theme.dialogGap,
+      padding: theme.dialogPadding,
+    },
+    header: {
+      flexDirection: 'column',
+      gap: theme.captionGap,
+    },
+    footer: {
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      justifyContent: 'flex-end',
+      gap: theme.actionGap,
+    },
+    title: {
+      color: theme.foreground,
+      fontSize: theme.titleSize,
+      fontWeight: '600',
+    },
+    description: {
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+      lineHeight: DESCRIPTION_LINE_HEIGHT,
+    },
+    media: {
+      alignItems: 'center',
+      alignSelf: 'center',
+      justifyContent: 'center',
+      width: MEDIA_SIDE,
+      height: MEDIA_SIDE,
+      borderRadius: theme.radiusMedium,
+      backgroundColor: theme.secondary,
+    },
+    trigger: {
+      alignSelf: 'flex-start',
+    },
+    choice: {
+      alignItems: 'center',
+      justifyContent: 'center',
+      borderRadius: theme.radiusMedium,
+      paddingHorizontal: theme.buttonPaddingHorizontal,
+    },
+    choiceDefault: {
+      backgroundColor: theme.primary,
+    },
+    choiceDestructive: {
+      backgroundColor: theme.destructive,
+    },
+    choiceOutline: {
+      backgroundColor: theme.transparent,
+      borderWidth: HAIRLINE_BORDER_WIDTH,
+      borderColor: theme.border,
+    },
+    choiceSecondary: {
+      backgroundColor: theme.secondary,
+    },
+    choiceGhost: {
+      backgroundColor: theme.transparent,
+    },
+    choiceLink: {
+      backgroundColor: theme.transparent,
+    },
+    choiceLabel: {
+      fontSize: theme.labelSize,
+      fontWeight: '500',
+    },
+    labelDefault: {
+      color: theme.primaryForeground,
+    },
+    labelDestructive: {
+      color: theme.destructiveForeground,
+    },
+    labelOutline: {
+      color: theme.foreground,
+    },
+    labelSecondary: {
+      color: theme.secondaryForeground,
+    },
+    labelGhost: {
+      color: theme.foreground,
+    },
+    labelLink: {
+      color: theme.primaryInk,
+    },
+    sizeDefault: {
+      height: theme.controlHeight,
+    },
+    sizeSmall: {
+      height: theme.controlHeightSmall,
+    },
+    sizeLarge: {
+      height: theme.controlHeightLarge,
+    },
+  })
 
-function pickContentWidth(size: AlertDialogContentSize): ViewStyle {
+  return looks
+}
+
+type Looks = ReturnType<typeof describeLooks>
+
+function pickContentWidth(
+  size: AlertDialogContentSize,
+  looks: Looks,
+): ViewStyle {
   switch (size) {
     case 'default':
       return looks.contentDefault
@@ -488,6 +514,7 @@ function pickContentWidth(size: AlertDialogContentSize): ViewStyle {
 
 function pickContentArrangement(
   layout: AlertDialogContentLayout,
+  looks: Looks,
 ): ViewStyle | null {
   switch (layout) {
     case 'horizontal':
@@ -498,7 +525,10 @@ function pickContentArrangement(
   }
 }
 
-function pickChoicePlate(variant: AlertDialogChoiceVariant): ViewStyle {
+function pickChoicePlate(
+  variant: AlertDialogChoiceVariant,
+  looks: Looks,
+): ViewStyle {
   switch (variant) {
     case 'default':
       return looks.choiceDefault
@@ -520,7 +550,10 @@ function pickChoicePlate(variant: AlertDialogChoiceVariant): ViewStyle {
   }
 }
 
-function pickChoiceLabel(variant: AlertDialogChoiceVariant): TextStyle {
+function pickChoiceLabel(
+  variant: AlertDialogChoiceVariant,
+  looks: Looks,
+): TextStyle {
   switch (variant) {
     case 'default':
       return looks.labelDefault
@@ -542,7 +575,10 @@ function pickChoiceLabel(variant: AlertDialogChoiceVariant): TextStyle {
   }
 }
 
-function pickChoiceHeight(size: AlertDialogChoiceSize): ViewStyle {
+function pickChoiceHeight(
+  size: AlertDialogChoiceSize,
+  looks: Looks,
+): ViewStyle {
   switch (size) {
     case 'default':
       return looks.sizeDefault
@@ -578,3 +614,5 @@ export function AlertDialogPortal({ children }: AlertDialogPortalProps) {
 
 // A missing parent is a bug, so the parts throw instead of guessing a flag.
 const sharedAlertDialogOpen = createContext<AlertDialogOpen | null>(null)
+
+prepareLooks(describeLooks)

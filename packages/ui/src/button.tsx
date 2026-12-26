@@ -3,7 +3,8 @@ import { Pressable, StyleSheet, Text, type ViewStyle } from 'react-native'
 
 import { readJoinedLook, sharedButtonJoint } from './button-joint'
 import { Entrance, type EntrancePreset } from './entrance'
-import { theme } from './theme'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
 export type ButtonVariant =
   'primary' | 'destructive' | 'outline' | 'secondary' | 'ghost' | 'link'
@@ -39,8 +40,10 @@ export function Button({
   isDisabled = false,
   entrance = 'rise',
 }: ButtonProps) {
-  const chosenSize = pickButtonSize(size)
-  const chosenLook = pickButtonLook(variant)
+  const looks = useLooks(describeLooks)
+  const theme = useTheme()
+  const chosenSize = pickButtonSize(size, looks)
+  const chosenLook = pickButtonLook(variant, looks)
   const joint = useContext(sharedButtonJoint)
 
   function joinWithGroup(plateLooks: ViewStyle[]) {
@@ -48,7 +51,7 @@ export function Button({
       return plateLooks
     }
 
-    const joinedLook = readJoinedLook(joint)
+    const joinedLook = readJoinedLook(joint, theme)
     // The group's outline takes one pixel above and one below. The focus ring is
     // drawn inward so a neighbour cannot hide it, and set here rather than in
     // `looks` so that a page-wide focus style on the web cannot push it out.
@@ -142,132 +145,158 @@ export function Button({
   )
 }
 
-export function readButtonHeight(size: ButtonSize = 'medium') {
-  return pickButtonSize(size).height
+export function readButtonHeight(theme: Theme, size: ButtonSize = 'medium') {
+  switch (size) {
+    case 'extraSmall':
+    case 'iconExtraSmall':
+      return theme.controlHeightExtraSmall
+
+    case 'small':
+    case 'iconSmall':
+      return theme.controlHeightSmall
+
+    case 'medium':
+    case 'icon':
+      return theme.controlHeight
+
+    case 'large':
+    case 'iconLarge':
+      return theme.controlHeightLarge
+  }
 }
 
 const ICON_PADDING = 0
 const COMFORTABLE_TOUCH_HEIGHT = 44
 
 function readTouchMargin(buttonHeight: number) {
+  if (buttonHeight >= COMFORTABLE_TOUCH_HEIGHT) {
+    return 0
+  }
+
   return (COMFORTABLE_TOUCH_HEIGHT - buttonHeight) / 2
 }
 
-const looks = StyleSheet.create({
-  plate: {
-    borderRadius: theme.radiusMedium,
-    borderCurve: 'continuous',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  sizeExtraSmall: {
-    height: theme.controlHeightExtraSmall,
-    paddingHorizontal: theme.buttonPaddingExtraSmall,
-  },
-  sizeSmall: {
-    height: theme.controlHeightSmall,
-    paddingHorizontal: theme.buttonPaddingSmall,
-  },
-  sizeMedium: {
-    height: theme.controlHeight,
-    paddingHorizontal: theme.buttonPaddingHorizontal,
-  },
-  sizeLarge: {
-    height: theme.controlHeightLarge,
-    paddingHorizontal: theme.buttonPaddingLarge,
-  },
-  sizeIconExtraSmall: {
-    width: theme.controlHeightExtraSmall,
-    height: theme.controlHeightExtraSmall,
-    paddingHorizontal: ICON_PADDING,
-  },
-  sizeIconSmall: {
-    width: theme.controlHeightSmall,
-    height: theme.controlHeightSmall,
-    paddingHorizontal: ICON_PADDING,
-  },
-  sizeIcon: {
-    width: theme.controlHeight,
-    height: theme.controlHeight,
-    paddingHorizontal: ICON_PADDING,
-  },
-  sizeIconLarge: {
-    width: theme.controlHeightLarge,
-    height: theme.controlHeightLarge,
-    paddingHorizontal: ICON_PADDING,
-  },
-  primaryPlate: {
-    backgroundColor: theme.primary,
-  },
-  primaryPressed: {
-    backgroundColor: theme.primaryPressed,
-  },
-  destructivePlate: {
-    backgroundColor: theme.destructive,
-  },
-  destructivePressed: {
-    backgroundColor: theme.destructivePressed,
-  },
-  outlinePlate: {
-    backgroundColor: theme.background,
-    borderWidth: 1,
-    borderColor: theme.border,
-  },
-  outlinePressed: {
-    backgroundColor: theme.accent,
-  },
-  secondaryPlate: {
-    backgroundColor: theme.secondary,
-  },
-  secondaryPressed: {
-    backgroundColor: theme.secondaryPressed,
-  },
-  ghostPlate: {
-    backgroundColor: theme.transparent,
-  },
-  ghostPressed: {
-    backgroundColor: theme.accent,
-  },
-  linkPlate: {
-    backgroundColor: theme.transparent,
-  },
-  linkPressed: {
-    backgroundColor: theme.transparent,
-  },
-  pressed: {
-    transform: [{ scale: 0.98 }],
-  },
-  disabled: {
-    opacity: theme.disabledOpacity,
-  },
-  label: {
-    fontSize: theme.labelSize,
-    fontWeight: '500',
-  },
-  primaryLabel: {
-    color: theme.primaryForeground,
-  },
-  destructiveLabel: {
-    color: theme.destructiveForeground,
-  },
-  outlineLabel: {
-    color: theme.foreground,
-  },
-  secondaryLabel: {
-    color: theme.secondaryForeground,
-  },
-  ghostLabel: {
-    color: theme.foreground,
-  },
-  linkLabel: {
-    color: theme.primary,
-  },
-  linkLabelPressed: {
-    textDecorationLine: 'underline',
-  },
-})
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    plate: {
+      borderRadius: theme.radiusMedium,
+      borderCurve: 'continuous',
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    sizeExtraSmall: {
+      height: theme.controlHeightExtraSmall,
+      paddingHorizontal: theme.buttonPaddingExtraSmall,
+    },
+    sizeSmall: {
+      height: theme.controlHeightSmall,
+      paddingHorizontal: theme.buttonPaddingSmall,
+    },
+    sizeMedium: {
+      height: theme.controlHeight,
+      paddingHorizontal: theme.buttonPaddingHorizontal,
+    },
+    sizeLarge: {
+      height: theme.controlHeightLarge,
+      paddingHorizontal: theme.buttonPaddingLarge,
+    },
+    sizeIconExtraSmall: {
+      width: theme.controlHeightExtraSmall,
+      height: theme.controlHeightExtraSmall,
+      paddingHorizontal: ICON_PADDING,
+    },
+    sizeIconSmall: {
+      width: theme.controlHeightSmall,
+      height: theme.controlHeightSmall,
+      paddingHorizontal: ICON_PADDING,
+    },
+    sizeIcon: {
+      width: theme.controlHeight,
+      height: theme.controlHeight,
+      paddingHorizontal: ICON_PADDING,
+    },
+    sizeIconLarge: {
+      width: theme.controlHeightLarge,
+      height: theme.controlHeightLarge,
+      paddingHorizontal: ICON_PADDING,
+    },
+    primaryPlate: {
+      backgroundColor: theme.primary,
+    },
+    primaryPressed: {
+      backgroundColor: theme.primaryPressed,
+    },
+    destructivePlate: {
+      backgroundColor: theme.destructive,
+    },
+    destructivePressed: {
+      backgroundColor: theme.destructivePressed,
+    },
+    outlinePlate: {
+      backgroundColor: theme.background,
+      borderWidth: 1,
+      borderColor: theme.border,
+    },
+    outlinePressed: {
+      backgroundColor: theme.accent,
+    },
+    secondaryPlate: {
+      backgroundColor: theme.secondary,
+    },
+    secondaryPressed: {
+      backgroundColor: theme.secondaryPressed,
+    },
+    ghostPlate: {
+      backgroundColor: theme.transparent,
+    },
+    ghostPressed: {
+      backgroundColor: theme.accent,
+    },
+    linkPlate: {
+      backgroundColor: theme.transparent,
+    },
+    linkPressed: {
+      backgroundColor: theme.transparent,
+    },
+    pressed: {
+      transform: [{ scale: 0.98 }],
+    },
+    disabled: {
+      opacity: theme.disabledOpacity,
+    },
+    label: {
+      fontSize: theme.labelSize,
+      fontWeight: '500',
+    },
+    primaryLabel: {
+      color: theme.primaryForeground,
+    },
+    destructiveLabel: {
+      color: theme.destructiveForeground,
+    },
+    outlineLabel: {
+      color: theme.foreground,
+    },
+    secondaryLabel: {
+      color: theme.secondaryForeground,
+    },
+    ghostLabel: {
+      color: theme.foreground,
+    },
+    linkLabel: {
+      color: theme.primaryInk,
+    },
+    linkLabelPressed: {
+      textDecorationLine: 'underline',
+    },
+  })
 
-function pickButtonSize(size: ButtonSize) {
+  return looks
+}
+
+type Looks = ReturnType<typeof describeLooks>
+
+function pickButtonSize(size: ButtonSize, looks: Looks) {
   switch (size) {
     case 'extraSmall':
       return looks.sizeExtraSmall
@@ -295,7 +324,7 @@ function pickButtonSize(size: ButtonSize) {
   }
 }
 
-function pickButtonLook(variant: ButtonVariant) {
+function pickButtonLook(variant: ButtonVariant, looks: Looks) {
   switch (variant) {
     case 'destructive':
       return {
@@ -340,3 +369,5 @@ function pickButtonLook(variant: ButtonVariant) {
       }
   }
 }
+
+prepareLooks(describeLooks)

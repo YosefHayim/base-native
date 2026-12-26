@@ -1,8 +1,10 @@
 import Svg, { Rect } from 'react-native-svg'
 
-import { theme } from './theme'
+import { useTheme } from './theme-provider'
 
 export function BrandMark() {
+  const theme = useTheme()
+
   return (
     <Svg fill="none" height={MARK_SIZE} viewBox="0 0 16 16" width={MARK_SIZE}>
       <Rect

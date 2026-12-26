@@ -16,7 +16,8 @@ import {
   DropdownMenuTrigger,
 } from './dropdown-menu'
 import { Entrance, type EntrancePreset } from './entrance'
-import { theme } from './theme'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks } from './theme-provider'
 
 interface CardHeaderMenuAction {
   id: string
@@ -96,6 +97,7 @@ export function CardHeader({
   onPressSecondary = ignorePress,
   onSelectMenuAction = ignorePress,
 }: CardHeaderProps) {
+  const looks = useLooks(describeLooks)
   const shownPicture = showPicture(picture)
 
   function showMenuAction(action: CardHeaderMenuAction) {
@@ -164,67 +166,73 @@ const headerTextFlex = 1
 // With less room than this, the buttons wrap below instead of squeezing text.
 const identityComfortWidth = 280
 
-const looks = StyleSheet.create({
-  fill: {
-    width: '100%',
-  },
-  header: {
-    alignSelf: 'stretch',
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    alignItems: 'center',
-    gap: theme.dialogGap,
-    width: '100%',
-    padding: theme.dialogPadding,
-    borderWidth: headerBorderWidth,
-    borderColor: theme.border,
-    borderRadius: theme.radiusLarge,
-    backgroundColor: theme.card,
-  },
-  identity: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    flexGrow: headerTextFlex,
-    flexShrink: headerTextFlex,
-    flexBasis: identityComfortWidth,
-    gap: theme.dialogGap,
-  },
-  copyBlock: {
-    flexGrow: headerTextFlex,
-    flexShrink: headerTextFlex,
-    gap: theme.captionGap,
-  },
-  titleRow: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    alignItems: 'center',
-    gap: theme.actionGap,
-  },
-  title: {
-    color: theme.foreground,
-    fontSize: theme.titleSize,
-    fontWeight: '600',
-  },
-  supporting: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-  },
-  actions: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: theme.actionGap,
-  },
-  overflow: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    minWidth: theme.controlHeightSmall,
-    minHeight: theme.controlHeightSmall,
-    paddingHorizontal: theme.actionGap,
-    borderRadius: theme.radiusMedium,
-  },
-  overflowLabel: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-    fontWeight: '500',
-  },
-})
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    fill: {
+      width: '100%',
+    },
+    header: {
+      alignSelf: 'stretch',
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      alignItems: 'center',
+      gap: theme.dialogGap,
+      width: '100%',
+      padding: theme.dialogPadding,
+      borderWidth: headerBorderWidth,
+      borderColor: theme.border,
+      borderRadius: theme.radiusLarge,
+      backgroundColor: theme.card,
+    },
+    identity: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      flexGrow: headerTextFlex,
+      flexShrink: headerTextFlex,
+      flexBasis: identityComfortWidth,
+      gap: theme.dialogGap,
+    },
+    copyBlock: {
+      flexGrow: headerTextFlex,
+      flexShrink: headerTextFlex,
+      gap: theme.captionGap,
+    },
+    titleRow: {
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      alignItems: 'center',
+      gap: theme.actionGap,
+    },
+    title: {
+      color: theme.foreground,
+      fontSize: theme.titleSize,
+      fontWeight: '600',
+    },
+    supporting: {
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+    },
+    actions: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: theme.actionGap,
+    },
+    overflow: {
+      alignItems: 'center',
+      justifyContent: 'center',
+      minWidth: theme.controlHeightSmall,
+      minHeight: theme.controlHeightSmall,
+      paddingHorizontal: theme.actionGap,
+      borderRadius: theme.radiusMedium,
+    },
+    overflowLabel: {
+      color: theme.foreground,
+      fontSize: theme.labelSize,
+      fontWeight: '500',
+    },
+  })
+
+  return looks
+}
+
+prepareLooks(describeLooks)

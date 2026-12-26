@@ -21,7 +21,8 @@ import {
 } from 'react-native'
 
 import { Entrance, type EntrancePreset } from './entrance'
-import { theme } from './theme'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks } from './theme-provider'
 import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
 
 export type HoverCardAlign = 'center' | 'start' | 'end'
@@ -131,6 +132,7 @@ export function HoverCard({
   style,
   entrance = 'rise',
 }: HoverCardProps) {
+  const looks = useLooks(describeLooks)
   const [storedOpen, setStoredOpen] = useState(defaultOpen)
   const [triggerFrame, setTriggerFrame] = useState<WindowFrame | null>(null)
   const [rootFrame, setRootFrame] = useState<WindowFrame | null>(null)
@@ -294,6 +296,7 @@ export function HoverCard({
 }
 
 export function HoverCardTrigger({ children, style }: HoverCardTriggerProps) {
+  const looks = useLooks(describeLooks)
   const hoverCardShared = useHoverCardShared()
   const triggerRef = useHoverCardTrigger()
 
@@ -375,6 +378,7 @@ export function HoverCardContent({
   sideOffset = sideOffsetGap,
   style,
 }: HoverCardContentProps) {
+  const looks = useLooks(describeLooks)
   const hoverCardShared = useHoverCardShared()
   const [cardHeight, setCardHeight] = useState<number | null>(null)
 
@@ -416,7 +420,7 @@ export function HoverCardContent({
     side,
     sideOffset,
   })
-  const cardLook = pickCardLook(placedLook, style)
+  const cardLook = pickCardLook(placedLook, style, looks)
 
   return (
     <HoverCardOpenCard
@@ -435,30 +439,34 @@ const CARD_WIDTH = 256
 const cardBorderWidth = 1
 const cardLayer = 50
 
-const PANEL_RADIUS = 14
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    // The shift is from this box. Web needs a positioned parent for that.
+    root: {
+      alignItems: 'flex-start',
+      alignSelf: 'flex-start',
+      overflow: 'visible',
+      position: 'relative',
+      zIndex: cardLayer,
+    },
+    trigger: {
+      alignSelf: 'flex-start',
+    },
+    card: {
+      width: CARD_WIDTH,
+      padding: theme.dialogGap,
+      borderWidth: cardBorderWidth,
+      borderColor: theme.border,
+      borderRadius: theme.radiusPanel,
+      backgroundColor: theme.background,
+      boxShadow: theme.panelShadow,
+    },
+  })
 
-const looks = StyleSheet.create({
-  // The shift is from this box. Web needs a positioned parent for that.
-  root: {
-    alignItems: 'flex-start',
-    alignSelf: 'flex-start',
-    overflow: 'visible',
-    position: 'relative',
-    zIndex: cardLayer,
-  },
-  trigger: {
-    alignSelf: 'flex-start',
-  },
-  card: {
-    width: CARD_WIDTH,
-    padding: theme.dialogGap,
-    borderWidth: cardBorderWidth,
-    borderColor: theme.border,
-    borderRadius: PANEL_RADIUS,
-    backgroundColor: theme.background,
-    boxShadow: theme.panelShadow,
-  },
-})
+  return looks
+}
+
+type Looks = ReturnType<typeof describeLooks>
 
 function createHiddenOpacity() {
   return new Animated.Value(0)
@@ -798,6 +806,7 @@ function useHoverCardTrigger(): RefObject<PressableInstance | null> {
 function pickCardLook(
   placedLook: StyleProp<ViewStyle> | null,
   style: StyleProp<ViewStyle> | undefined,
+  looks: Looks,
 ) {
   const isInFlow = placedLook == null
 
@@ -821,3 +830,5 @@ const openDelayMilliseconds = 700
 const closeDelayMilliseconds = 300
 
 const sideOffsetGap = 4
+
+prepareLooks(describeLooks)

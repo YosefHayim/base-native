@@ -12,7 +12,8 @@ import {
 
 import { Entrance, type EntrancePreset } from './entrance'
 import { TextField } from './text-field'
-import { theme } from './theme'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks } from './theme-provider'
 
 export type MarketingHeaderAlignment = 'center' | 'left' | 'spaceBetween'
 export type MarketingHeaderContent =
@@ -111,8 +112,9 @@ function HeaderChip({
   onPress = null,
   tone,
 }: ChipProps) {
-  const faceLook = pickChipFaceLook(isPrimary, tone)
-  const labelLook = pickChipLabelLook(isPrimary, tone)
+  const looks = useLooks(describeLooks)
+  const faceLook = pickChipFaceLook(isPrimary, tone, looks)
+  const labelLook = pickChipLabelLook(isPrimary, tone, looks)
   const isPressMissing = onPress == null
 
   function handlePress() {
@@ -137,6 +139,7 @@ function HeaderChip({
 }
 
 function HeaderLinkPlate({ isCurrent, label, tone }: HeaderLinkPlateProps) {
+  const looks = useLooks(describeLooks)
   const currentLook = isCurrent ? looks.currentLink : null
 
   return (
@@ -144,7 +147,7 @@ function HeaderLinkPlate({ isCurrent, label, tone }: HeaderLinkPlateProps) {
       <Text
         accessibilityRole="link"
         accessibilityState={{ selected: isCurrent }}
-        style={[looks.linkLabel, pickLinkLabelLook(tone), currentLook]}
+        style={[looks.linkLabel, pickLinkLabelLook(tone, looks), currentLook]}
       >
         {label}
       </Text>
@@ -162,6 +165,8 @@ function HeaderContentArea({
   typedSearch,
   variant,
 }: HeaderContentAreaProps) {
+  const looks = useLooks(describeLooks)
+
   if (variant == 'none') {
     return null
   }
@@ -197,9 +202,11 @@ function HeaderContentArea({
           accessibilityRole="tab"
           accessibilityState={{ selected: isSelected }}
           onPress={handlePress}
-          style={[looks.tab, pickTabFaceLook(isSelected, tone)]}
+          style={[looks.tab, pickTabFaceLook(isSelected, tone, looks)]}
         >
-          <Text style={[looks.tabLabel, pickTabLabelLook(isSelected, tone)]}>
+          <Text
+            style={[looks.tabLabel, pickTabLabelLook(isSelected, tone, looks)]}
+          >
             {tab.label}
           </Text>
         </Pressable>
@@ -251,7 +258,7 @@ function HeaderContentArea({
 
     return (
       <View style={looks.sent}>
-        <Text style={[looks.confirmation, pickWordmarkLook(tone)]}>
+        <Text style={[looks.confirmation, pickWordmarkLook(tone, looks)]}>
           {email.confirmation}
         </Text>
         {startOverChip}
@@ -297,6 +304,7 @@ export function MarketingHeaderSection({
   tone,
   wordmark,
 }: MarketingHeaderSectionProps) {
+  const looks = useLooks(describeLooks)
   const shownContent = readHeaderContent(variant, actions, tabs, search, email)
   const activeLinkId = readCurrentLinkId(links, currentLinkId)
   const [selectedTab, setSelectedTab] = useState<string | null>(
@@ -362,11 +370,11 @@ export function MarketingHeaderSection({
 
   return (
     <Entrance preset={entrance} style={looks.fill}>
-      <View style={[looks.band, pickBandLook(tone), style]}>
-        <View style={[looks.bar, pickAlignmentLook(alignment)]}>
+      <View style={[looks.band, pickBandLook(tone, looks), style]}>
+        <View style={[looks.bar, pickAlignmentLook(alignment, looks)]}>
           <View style={looks.brandCluster}>
-            <View style={[looks.symbol, pickSymbolLook(tone)]} />
-            <Text style={[looks.wordmark, pickWordmarkLook(tone)]}>
+            <View style={[looks.symbol, pickSymbolLook(tone, looks)]} />
+            <Text style={[looks.wordmark, pickWordmarkLook(tone, looks)]}>
               {wordmark}
             </Text>
           </View>
@@ -374,7 +382,7 @@ export function MarketingHeaderSection({
           <View
             style={[
               looks.links,
-              pickLinksLook(alignment),
+              pickLinksLook(alignment, looks),
               isNarrow && looks.linksNarrow,
             ]}
           >
@@ -403,210 +411,216 @@ const chipBorderWidth = 1
 const fieldWidth = 220
 const symbolSize = 20
 
-const looks = StyleSheet.create({
-  fill: {
-    width: '100%',
-  },
-  band: {
-    width: '100%',
-    paddingHorizontal: theme.dialogPadding,
-    paddingVertical: theme.actionGap * 2,
-    borderBottomWidth: bandBorderWidth,
-  },
-  defaultBand: {
-    backgroundColor: theme.background,
-    borderBottomColor: theme.border,
-  },
-  brandBand: {
-    backgroundColor: theme.primary,
-    borderBottomColor: theme.primaryForeground,
-  },
-  bar: {
-    width: '100%',
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    alignItems: 'center',
-    gap: theme.dialogGap,
-    minHeight: theme.controlHeightLarge,
-  },
-  alignCenter: {
-    justifyContent: 'center',
-  },
-  alignLeft: {
-    justifyContent: 'flex-start',
-  },
-  alignSpaceBetween: {
-    justifyContent: 'space-between',
-  },
-  brandCluster: {
-    flexDirection: 'row',
-    flexShrink: 0,
-    alignItems: 'center',
-    gap: theme.actionGap,
-  },
-  symbol: {
-    width: symbolSize,
-    height: symbolSize,
-    borderRadius: theme.radiusMedium,
-  },
-  defaultSymbol: {
-    backgroundColor: theme.primary,
-  },
-  brandSymbol: {
-    backgroundColor: theme.primaryForeground,
-  },
-  wordmark: {
-    fontSize: theme.bodySize,
-    fontWeight: '600',
-  },
-  defaultWordmark: {
-    color: theme.foreground,
-  },
-  brandWordmark: {
-    color: theme.primaryForeground,
-  },
-  links: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    alignItems: 'center',
-    gap: theme.captionGap,
-  },
-  linksNarrow: {
-    width: '100%',
-    marginStart: -theme.buttonPaddingExtraSmall,
-  },
-  linksSpread: {
-    flexGrow: 1,
-    justifyContent: 'center',
-  },
-  linkPlate: {
-    paddingHorizontal: theme.buttonPaddingExtraSmall,
-    paddingVertical: theme.captionGap,
-    borderRadius: theme.radiusMedium,
-  },
-  linkLabel: {
-    fontSize: theme.labelSize,
-    fontWeight: '500',
-  },
-  defaultLinkLabel: {
-    color: theme.foreground,
-  },
-  brandLinkLabel: {
-    color: theme.primaryForeground,
-  },
-  currentLink: {
-    textDecorationLine: 'underline',
-  },
-  cluster: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    alignItems: 'center',
-    gap: theme.actionGap,
-  },
-  chip: {
-    height: theme.controlHeightSmall,
-    paddingHorizontal: theme.buttonPaddingSmall,
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderWidth: chipBorderWidth,
-    borderRadius: theme.radiusMedium,
-  },
-  chipLabel: {
-    fontSize: theme.labelSize,
-    fontWeight: '500',
-  },
-  defaultPrimaryChip: {
-    backgroundColor: theme.primary,
-    borderColor: theme.primary,
-  },
-  defaultQuietChip: {
-    backgroundColor: theme.transparent,
-    borderColor: theme.border,
-  },
-  brandPrimaryChip: {
-    backgroundColor: theme.primaryForeground,
-    borderColor: theme.primaryForeground,
-  },
-  brandQuietChip: {
-    backgroundColor: theme.transparent,
-    borderColor: theme.primaryForeground,
-  },
-  defaultPrimaryChipLabel: {
-    color: theme.primaryForeground,
-  },
-  defaultQuietChipLabel: {
-    color: theme.foreground,
-  },
-  brandPrimaryChipLabel: {
-    color: theme.primary,
-  },
-  brandQuietChipLabel: {
-    color: theme.primaryForeground,
-  },
-  tab: {
-    paddingHorizontal: theme.buttonPaddingExtraSmall,
-    paddingVertical: theme.captionGap,
-    borderRadius: theme.radiusMedium,
-  },
-  tabLabel: {
-    fontSize: theme.labelSize,
-    fontWeight: '500',
-  },
-  defaultSelectedTab: {
-    backgroundColor: theme.secondary,
-  },
-  brandSelectedTab: {
-    backgroundColor: theme.primaryForeground,
-  },
-  idleTab: {
-    backgroundColor: theme.transparent,
-  },
-  defaultSelectedTabLabel: {
-    color: theme.foreground,
-  },
-  brandSelectedTabLabel: {
-    color: theme.primary,
-  },
-  idleDefaultTabLabel: {
-    color: theme.mutedForeground,
-  },
-  idleBrandTabLabel: {
-    color: theme.primaryForeground,
-  },
-  field: {
-    width: fieldWidth,
-  },
-  emailLine: {
-    flexShrink: 1,
-    maxWidth: '100%',
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    alignItems: 'flex-end',
-    gap: theme.actionGap,
-  },
-  // The field draws its label in the page ink, so on brand it needs page paper.
-  brandFieldPlate: {
-    padding: theme.actionGap,
-    borderRadius: theme.radiusMedium,
-    backgroundColor: theme.background,
-  },
-  chipTall: {
-    height: theme.controlHeight,
-  },
-  sent: {
-    flexShrink: 1,
-    maxWidth: '100%',
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    alignItems: 'center',
-    gap: theme.actionGap,
-    minHeight: 60,
-  },
-  confirmation: {
-    fontSize: theme.labelSize,
-    fontWeight: '600',
-  },
-})
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    fill: {
+      width: '100%',
+    },
+    band: {
+      width: '100%',
+      paddingHorizontal: theme.dialogPadding,
+      paddingVertical: theme.actionGap * 2,
+      borderBottomWidth: bandBorderWidth,
+    },
+    defaultBand: {
+      backgroundColor: theme.background,
+      borderBottomColor: theme.border,
+    },
+    brandBand: {
+      backgroundColor: theme.primary,
+      borderBottomColor: theme.primaryForeground,
+    },
+    bar: {
+      width: '100%',
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      alignItems: 'center',
+      gap: theme.dialogGap,
+      minHeight: theme.controlHeightLarge,
+    },
+    alignCenter: {
+      justifyContent: 'center',
+    },
+    alignLeft: {
+      justifyContent: 'flex-start',
+    },
+    alignSpaceBetween: {
+      justifyContent: 'space-between',
+    },
+    brandCluster: {
+      flexDirection: 'row',
+      flexShrink: 0,
+      alignItems: 'center',
+      gap: theme.actionGap,
+    },
+    symbol: {
+      width: symbolSize,
+      height: symbolSize,
+      borderRadius: theme.radiusMedium,
+    },
+    defaultSymbol: {
+      backgroundColor: theme.primary,
+    },
+    brandSymbol: {
+      backgroundColor: theme.primaryForeground,
+    },
+    wordmark: {
+      fontSize: theme.bodySize,
+      fontWeight: '600',
+    },
+    defaultWordmark: {
+      color: theme.foreground,
+    },
+    brandWordmark: {
+      color: theme.primaryForeground,
+    },
+    links: {
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      alignItems: 'center',
+      gap: theme.captionGap,
+    },
+    linksNarrow: {
+      width: '100%',
+      marginStart: -theme.buttonPaddingExtraSmall,
+    },
+    linksSpread: {
+      flexGrow: 1,
+      justifyContent: 'center',
+    },
+    linkPlate: {
+      paddingHorizontal: theme.buttonPaddingExtraSmall,
+      paddingVertical: theme.captionGap,
+      borderRadius: theme.radiusMedium,
+    },
+    linkLabel: {
+      fontSize: theme.labelSize,
+      fontWeight: '500',
+    },
+    defaultLinkLabel: {
+      color: theme.foreground,
+    },
+    brandLinkLabel: {
+      color: theme.primaryForeground,
+    },
+    currentLink: {
+      textDecorationLine: 'underline',
+    },
+    cluster: {
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      alignItems: 'center',
+      gap: theme.actionGap,
+    },
+    chip: {
+      height: theme.controlHeightSmall,
+      paddingHorizontal: theme.buttonPaddingSmall,
+      alignItems: 'center',
+      justifyContent: 'center',
+      borderWidth: chipBorderWidth,
+      borderRadius: theme.radiusMedium,
+    },
+    chipLabel: {
+      fontSize: theme.labelSize,
+      fontWeight: '500',
+    },
+    defaultPrimaryChip: {
+      backgroundColor: theme.primary,
+      borderColor: theme.primary,
+    },
+    defaultQuietChip: {
+      backgroundColor: theme.transparent,
+      borderColor: theme.border,
+    },
+    brandPrimaryChip: {
+      backgroundColor: theme.primaryForeground,
+      borderColor: theme.primaryForeground,
+    },
+    brandQuietChip: {
+      backgroundColor: theme.transparent,
+      borderColor: theme.primaryForeground,
+    },
+    defaultPrimaryChipLabel: {
+      color: theme.primaryForeground,
+    },
+    defaultQuietChipLabel: {
+      color: theme.foreground,
+    },
+    brandPrimaryChipLabel: {
+      color: theme.primary,
+    },
+    brandQuietChipLabel: {
+      color: theme.primaryForeground,
+    },
+    tab: {
+      paddingHorizontal: theme.buttonPaddingExtraSmall,
+      paddingVertical: theme.captionGap,
+      borderRadius: theme.radiusMedium,
+    },
+    tabLabel: {
+      fontSize: theme.labelSize,
+      fontWeight: '500',
+    },
+    defaultSelectedTab: {
+      backgroundColor: theme.secondary,
+    },
+    brandSelectedTab: {
+      backgroundColor: theme.primaryForeground,
+    },
+    idleTab: {
+      backgroundColor: theme.transparent,
+    },
+    defaultSelectedTabLabel: {
+      color: theme.foreground,
+    },
+    brandSelectedTabLabel: {
+      color: theme.primary,
+    },
+    idleDefaultTabLabel: {
+      color: theme.mutedForeground,
+    },
+    idleBrandTabLabel: {
+      color: theme.primaryForeground,
+    },
+    field: {
+      width: fieldWidth,
+    },
+    emailLine: {
+      flexShrink: 1,
+      maxWidth: '100%',
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      alignItems: 'flex-end',
+      gap: theme.actionGap,
+    },
+    // The field draws its label in the page ink, so on brand it needs page paper.
+    brandFieldPlate: {
+      padding: theme.actionGap,
+      borderRadius: theme.radiusMedium,
+      backgroundColor: theme.background,
+    },
+    chipTall: {
+      height: theme.controlHeight,
+    },
+    sent: {
+      flexShrink: 1,
+      maxWidth: '100%',
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      alignItems: 'center',
+      gap: theme.actionGap,
+      minHeight: 60,
+    },
+    confirmation: {
+      fontSize: theme.labelSize,
+      fontWeight: '600',
+    },
+  })
+
+  return looks
+}
+
+type Looks = ReturnType<typeof describeLooks>
 
 export function readAlignmentJustify(
   alignment: MarketingHeaderAlignment,
@@ -720,6 +734,7 @@ export function readCurrentLinkId(
 
 function pickAlignmentLook(
   alignment: MarketingHeaderAlignment,
+  looks: Looks,
 ): StyleProp<ViewStyle> {
   const justify = readAlignmentJustify(alignment)
 
@@ -734,7 +749,10 @@ function pickAlignmentLook(
   return looks.alignLeft
 }
 
-function pickLinksLook(alignment: MarketingHeaderAlignment): ViewStyle {
+function pickLinksLook(
+  alignment: MarketingHeaderAlignment,
+  looks: Looks,
+): ViewStyle {
   const isSpaceBetween = alignment == 'spaceBetween'
 
   if (isSpaceBetween) {
@@ -746,7 +764,7 @@ function pickLinksLook(alignment: MarketingHeaderAlignment): ViewStyle {
   }
 }
 
-function pickBandLook(tone: MarketingHeaderTone): ViewStyle {
+function pickBandLook(tone: MarketingHeaderTone, looks: Looks): ViewStyle {
   const isBrand = tone == 'brand'
 
   if (isBrand) {
@@ -756,7 +774,7 @@ function pickBandLook(tone: MarketingHeaderTone): ViewStyle {
   return looks.defaultBand
 }
 
-function pickSymbolLook(tone: MarketingHeaderTone): ViewStyle {
+function pickSymbolLook(tone: MarketingHeaderTone, looks: Looks): ViewStyle {
   const isBrand = tone == 'brand'
 
   if (isBrand) {
@@ -766,7 +784,7 @@ function pickSymbolLook(tone: MarketingHeaderTone): ViewStyle {
   return looks.defaultSymbol
 }
 
-function pickWordmarkLook(tone: MarketingHeaderTone): TextStyle {
+function pickWordmarkLook(tone: MarketingHeaderTone, looks: Looks): TextStyle {
   const isBrand = tone == 'brand'
 
   if (isBrand) {
@@ -776,7 +794,7 @@ function pickWordmarkLook(tone: MarketingHeaderTone): TextStyle {
   return looks.defaultWordmark
 }
 
-function pickLinkLabelLook(tone: MarketingHeaderTone): TextStyle {
+function pickLinkLabelLook(tone: MarketingHeaderTone, looks: Looks): TextStyle {
   const isBrand = tone == 'brand'
 
   if (isBrand) {
@@ -789,6 +807,7 @@ function pickLinkLabelLook(tone: MarketingHeaderTone): TextStyle {
 function pickChipFaceLook(
   isPrimary: boolean,
   tone: MarketingHeaderTone,
+  looks: Looks,
 ): ViewStyle {
   const isBrand = tone == 'brand'
 
@@ -810,6 +829,7 @@ function pickChipFaceLook(
 function pickChipLabelLook(
   isPrimary: boolean,
   tone: MarketingHeaderTone,
+  looks: Looks,
 ): TextStyle {
   const isBrand = tone == 'brand'
 
@@ -831,6 +851,7 @@ function pickChipLabelLook(
 function pickTabFaceLook(
   isSelected: boolean,
   tone: MarketingHeaderTone,
+  looks: Looks,
 ): ViewStyle {
   const isBrand = tone == 'brand'
 
@@ -848,6 +869,7 @@ function pickTabFaceLook(
 function pickTabLabelLook(
   isSelected: boolean,
   tone: MarketingHeaderTone,
+  looks: Looks,
 ): TextStyle {
   const isBrand = tone == 'brand'
 
@@ -865,3 +887,5 @@ function pickTabLabelLook(
 
   return looks.idleDefaultTabLabel
 }
+
+prepareLooks(describeLooks)

@@ -4,7 +4,8 @@ import { type LayoutChangeEvent, StyleSheet, Text, View } from 'react-native'
 import { Button } from './button'
 import { Entrance, type EntrancePreset } from './entrance'
 import { TextField } from './text-field'
-import { theme } from './theme'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks } from './theme-provider'
 
 interface InlineCtaActions {
   onPressSecondary?: () => void
@@ -114,7 +115,7 @@ function showCtaButton(actionButton: CtaButton) {
   )
 }
 
-function showActions(actions: InlineCtaActions): ReactElement {
+function showActions(actions: InlineCtaActions, looks: Looks): ReactElement {
   const actionButtons: readonly CtaButton[] = [
     {
       id: 'secondary',
@@ -144,7 +145,7 @@ function showActions(actions: InlineCtaActions): ReactElement {
   )
 }
 
-function showImage(image: InlineCtaImage): ReactElement {
+function showImage(image: InlineCtaImage, looks: Looks): ReactElement {
   return (
     <View style={looks.beside}>
       <View style={looks.imagePanel}>
@@ -168,6 +169,7 @@ function showImage(image: InlineCtaImage): ReactElement {
 function showEmailFollowUp(
   email: InlineCtaEmail,
   draft: EmailDraft,
+  looks: Looks,
 ): ReactElement {
   const isNoteSent = draft.isAddressSent
 
@@ -201,8 +203,12 @@ function showEmailFollowUp(
   )
 }
 
-function showEmail(email: InlineCtaEmail, draft: EmailDraft): ReactElement {
-  const followUp = showEmailFollowUp(email, draft)
+function showEmail(
+  email: InlineCtaEmail,
+  draft: EmailDraft,
+  looks: Looks,
+): ReactElement {
+  const followUp = showEmailFollowUp(email, draft, looks)
 
   return (
     <View style={looks.stack}>
@@ -213,7 +219,7 @@ function showEmail(email: InlineCtaEmail, draft: EmailDraft): ReactElement {
   )
 }
 
-function showChangePlan(plan: InlineCtaChangePlan): ReactElement {
+function showChangePlan(plan: InlineCtaChangePlan, looks: Looks): ReactElement {
   return (
     <View style={looks.stack}>
       <Text style={looks.title}>{plan.title}</Text>
@@ -230,7 +236,7 @@ function showChangePlan(plan: InlineCtaChangePlan): ReactElement {
   )
 }
 
-function showUpgrade(upgrade: InlineCtaUpgrade): ReactElement {
+function showUpgrade(upgrade: InlineCtaUpgrade, looks: Looks): ReactElement {
   return (
     <View style={looks.stack}>
       <Text style={looks.title}>{upgrade.title}</Text>
@@ -247,7 +253,7 @@ function showUpgrade(upgrade: InlineCtaUpgrade): ReactElement {
   )
 }
 
-function showPayment(payment: InlineCtaPayment): ReactElement {
+function showPayment(payment: InlineCtaPayment, looks: Looks): ReactElement {
   return (
     <View style={looks.stack}>
       <Text style={looks.title}>{payment.title}</Text>
@@ -265,7 +271,7 @@ function showPayment(payment: InlineCtaPayment): ReactElement {
   )
 }
 
-function showReceipt(receipt: InlineCtaReceipt): ReactElement {
+function showReceipt(receipt: InlineCtaReceipt, looks: Looks): ReactElement {
   return (
     <View style={looks.stack}>
       <Text style={looks.title}>{receipt.title}</Text>
@@ -283,6 +289,7 @@ function showReceipt(receipt: InlineCtaReceipt): ReactElement {
 }
 
 export function InlineCta(cta: InlineCtaProps) {
+  const looks = useLooks(describeLooks)
   const entrance = cta.entrance ?? 'rise'
   const [typedAddress, setTypedAddress] = useState('')
   const [isAddressSent, setIsAddressSent] = useState(false)
@@ -327,7 +334,7 @@ export function InlineCta(cta: InlineCtaProps) {
 
   return (
     <Entrance preset={entrance} style={looks.card}>
-      {showArrangement(cta, draft)}
+      {showArrangement(cta, draft, looks)}
     </Entrance>
   )
 }
@@ -346,157 +353,169 @@ const imagePanelHeight = 88
 const cardChipWidth = 36
 const cardChipHeight = 24
 
-const looks = StyleSheet.create({
-  card: {
-    width: '100%',
-    maxWidth: inlineCtaMaxWidth,
-    padding: theme.dialogPadding,
-    borderWidth: cardBorderWidth,
-    borderColor: theme.border,
-    borderRadius: theme.radiusLarge,
-    backgroundColor: theme.card,
-  },
-  beside: {
-    flexDirection: ROW_DIRECTION,
-    flexWrap: 'wrap',
-    alignItems: CENTER_ALIGN,
-    gap: theme.dialogGap,
-  },
-  stack: {
-    flexDirection: 'column',
-    alignItems: 'stretch',
-    gap: theme.dialogGap,
-  },
-  copy: {
-    flexGrow: copyFlex,
-    flexShrink: copyFlex,
-    flexBasis: copyComfortWidth,
-    gap: theme.captionGap,
-  },
-  title: {
-    color: theme.foreground,
-    fontSize: theme.titleSize,
-    fontWeight: STRONG_WEIGHT,
-  },
-  supporting: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-  },
-  buttons: {
-    flexDirection: ROW_DIRECTION,
-    alignItems: CENTER_ALIGN,
-    gap: theme.actionGap,
-  },
-  imagePanel: {
-    width: imagePanelWidth,
-    height: imagePanelHeight,
-    alignItems: CENTER_ALIGN,
-    justifyContent: CENTER_ALIGN,
-    borderRadius: theme.radiusMedium,
-    backgroundColor: theme.secondary,
-  },
-  imageMark: {
-    color: theme.secondaryForeground,
-    fontSize: theme.labelSize,
-    fontWeight: STRONG_WEIGHT,
-    textAlign: CENTER_ALIGN,
-  },
-  fieldLine: {
-    flexDirection: ROW_DIRECTION,
-    flexWrap: 'wrap',
-    alignItems: 'flex-end',
-    gap: theme.actionGap,
-  },
-  grow: {
-    flexGrow: copyFlex,
-    flexShrink: copyFlex,
-    flexBasis: fieldComfortWidth,
-  },
-  sentLine: {
-    justifyContent: CENTER_ALIGN,
-  },
-  confirmation: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-    fontWeight: STRONG_WEIGHT,
-  },
-  inset: {
-    flexWrap: 'wrap',
-    flexDirection: ROW_DIRECTION,
-    alignItems: CENTER_ALIGN,
-    gap: theme.dialogGap,
-    padding: theme.dialogGap,
-    borderWidth: cardBorderWidth,
-    borderColor: theme.border,
-    borderRadius: theme.radiusMedium,
-  },
-  planName: {
-    flexGrow: copyFlex,
-    flexShrink: copyFlex,
-    color: theme.foreground,
-    fontSize: theme.bodySize,
-    fontWeight: STRONG_WEIGHT,
-  },
-  price: {
-    color: theme.foreground,
-    fontSize: theme.bodySize,
-    fontWeight: STRONG_WEIGHT,
-  },
-  buttonStart: {
-    alignSelf: 'flex-start',
-  },
-  cardChip: {
-    width: cardChipWidth,
-    height: cardChipHeight,
-    borderWidth: cardBorderWidth,
-    borderColor: theme.border,
-    borderRadius: theme.radiusMedium,
-    backgroundColor: theme.secondary,
-  },
-  cardLine: {
-    flexGrow: copyFlex,
-    flexShrink: copyFlex,
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-  },
-  fileLine: {
-    flexWrap: 'wrap',
-    flexDirection: ROW_DIRECTION,
-    alignItems: CENTER_ALIGN,
-    gap: theme.dialogGap,
-    padding: theme.dialogGap,
-    borderRadius: theme.radiusMedium,
-    backgroundColor: theme.secondary,
-  },
-  fileName: {
-    flexGrow: copyFlex,
-    flexShrink: copyFlex,
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-  },
-})
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    card: {
+      width: '100%',
+      maxWidth: inlineCtaMaxWidth,
+      padding: theme.dialogPadding,
+      borderWidth: cardBorderWidth,
+      borderColor: theme.border,
+      borderRadius: theme.radiusLarge,
+      backgroundColor: theme.card,
+    },
+    beside: {
+      flexDirection: ROW_DIRECTION,
+      flexWrap: 'wrap',
+      alignItems: CENTER_ALIGN,
+      gap: theme.dialogGap,
+    },
+    stack: {
+      flexDirection: 'column',
+      alignItems: 'stretch',
+      gap: theme.dialogGap,
+    },
+    copy: {
+      flexGrow: copyFlex,
+      flexShrink: copyFlex,
+      flexBasis: copyComfortWidth,
+      gap: theme.captionGap,
+    },
+    title: {
+      color: theme.foreground,
+      fontSize: theme.titleSize,
+      fontWeight: STRONG_WEIGHT,
+    },
+    supporting: {
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+    },
+    buttons: {
+      flexDirection: ROW_DIRECTION,
+      alignItems: CENTER_ALIGN,
+      gap: theme.actionGap,
+    },
+    imagePanel: {
+      width: imagePanelWidth,
+      height: imagePanelHeight,
+      alignItems: CENTER_ALIGN,
+      justifyContent: CENTER_ALIGN,
+      borderRadius: theme.radiusMedium,
+      backgroundColor: theme.secondary,
+    },
+    imageMark: {
+      color: theme.secondaryForeground,
+      fontSize: theme.labelSize,
+      fontWeight: STRONG_WEIGHT,
+      textAlign: CENTER_ALIGN,
+    },
+    fieldLine: {
+      flexDirection: ROW_DIRECTION,
+      flexWrap: 'wrap',
+      alignItems: 'flex-end',
+      gap: theme.actionGap,
+    },
+    grow: {
+      flexGrow: copyFlex,
+      flexShrink: copyFlex,
+      flexBasis: fieldComfortWidth,
+    },
+    sentLine: {
+      justifyContent: CENTER_ALIGN,
+    },
+    confirmation: {
+      color: theme.foreground,
+      fontSize: theme.labelSize,
+      fontWeight: STRONG_WEIGHT,
+    },
+    inset: {
+      flexWrap: 'wrap',
+      flexDirection: ROW_DIRECTION,
+      alignItems: CENTER_ALIGN,
+      gap: theme.dialogGap,
+      padding: theme.dialogGap,
+      borderWidth: cardBorderWidth,
+      borderColor: theme.border,
+      borderRadius: theme.radiusMedium,
+    },
+    planName: {
+      flexGrow: copyFlex,
+      flexShrink: copyFlex,
+      color: theme.foreground,
+      fontSize: theme.bodySize,
+      fontWeight: STRONG_WEIGHT,
+    },
+    price: {
+      color: theme.foreground,
+      fontSize: theme.bodySize,
+      fontWeight: STRONG_WEIGHT,
+    },
+    buttonStart: {
+      alignSelf: 'flex-start',
+    },
+    cardChip: {
+      width: cardChipWidth,
+      height: cardChipHeight,
+      borderWidth: cardBorderWidth,
+      borderColor: theme.border,
+      borderRadius: theme.radiusMedium,
+      backgroundColor: theme.secondary,
+    },
+    cardLine: {
+      flexGrow: copyFlex,
+      flexShrink: copyFlex,
+      color: theme.foreground,
+      fontSize: theme.labelSize,
+    },
+    fileLine: {
+      flexWrap: 'wrap',
+      flexDirection: ROW_DIRECTION,
+      alignItems: CENTER_ALIGN,
+      gap: theme.dialogGap,
+      padding: theme.dialogGap,
+      borderRadius: theme.radiusMedium,
+      backgroundColor: theme.secondary,
+    },
+    fileName: {
+      flexGrow: copyFlex,
+      flexShrink: copyFlex,
+      color: theme.foreground,
+      fontSize: theme.labelSize,
+    },
+  })
 
-function showArrangement(cta: InlineCtaProps, draft: EmailDraft): ReactElement {
+  return looks
+}
+
+type Looks = ReturnType<typeof describeLooks>
+
+function showArrangement(
+  cta: InlineCtaProps,
+  draft: EmailDraft,
+  looks: Looks,
+): ReactElement {
   switch (cta.layout) {
     case 'actions':
-      return showActions(cta)
+      return showActions(cta, looks)
 
     case 'image':
-      return showImage(cta)
+      return showImage(cta, looks)
 
     case 'email':
-      return showEmail(cta, draft)
+      return showEmail(cta, draft, looks)
 
     case 'changePlan':
-      return showChangePlan(cta)
+      return showChangePlan(cta, looks)
 
     case 'upgrade':
-      return showUpgrade(cta)
+      return showUpgrade(cta, looks)
 
     case 'payment':
-      return showPayment(cta)
+      return showPayment(cta, looks)
 
     case 'receipt':
-      return showReceipt(cta)
+      return showReceipt(cta, looks)
   }
 }
+
+prepareLooks(describeLooks)

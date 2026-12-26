@@ -22,12 +22,13 @@ import {
 } from './collapsible'
 import { Entrance, type EntrancePreset } from './entrance'
 import { ChevronRightMark } from './marks'
-import { theme } from './theme'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
 
 type TraceLineStatus = 'running' | 'error' | 'pending'
 
-type TraceInk = (typeof looks)['quietInk'] | (typeof looks)['errorInk']
+type TraceInk = Looks['quietInk'] | Looks['errorInk']
 
 interface TraceOpenFlags {
   isOpen: boolean
@@ -90,7 +91,7 @@ interface TraceCollapsibleContentProps {
   style?: StyleProp<ViewStyle>
 }
 
-function showTraceLineChild(children: ReactNode, ink: TraceInk) {
+function showTraceLineChild(children: ReactNode, ink: TraceInk, looks: Looks) {
   const isStringChild = typeof children == 'string'
 
   if (isStringChild) {
@@ -101,6 +102,8 @@ function showTraceLineChild(children: ReactNode, ink: TraceInk) {
 }
 
 export function Trace({ children, style, entrance = 'rise' }: TraceProps) {
+  const looks = useLooks(describeLooks)
+
   return (
     <Entrance preset={entrance} style={[looks.trace, style]}>
       {children}
@@ -109,17 +112,18 @@ export function Trace({ children, style, entrance = 'rise' }: TraceProps) {
 }
 
 export function TraceLine({ children, status, style }: TraceLineProps) {
-  const ink = pickTraceLineInk(status)
-  const shownChild = showTraceLineChild(children, ink)
+  const looks = useLooks(describeLooks)
+  const ink = pickTraceLineInk(status, looks)
+  const shownChild = showTraceLineChild(children, ink, looks)
 
   return (
-    <sharedTraceInk.Provider value={ink}>
+    <sharedTraceStatus.Provider value={status}>
       <View style={[looks.line, style]}>{shownChild}</View>
-    </sharedTraceInk.Provider>
+    </sharedTraceStatus.Provider>
   )
 }
 
-function showTraceIconChild(children: ReactNode, ink: TraceInk) {
+function showTraceIconChild(children: ReactNode, ink: TraceInk, looks: Looks) {
   const isStringChild = typeof children == 'string'
 
   if (isStringChild) {
@@ -130,8 +134,10 @@ function showTraceIconChild(children: ReactNode, ink: TraceInk) {
 }
 
 export function TraceIcon({ children, style }: TraceIconProps) {
-  const ink = useContext(sharedTraceInk)
-  const shownChild = showTraceIconChild(children, ink)
+  const looks = useLooks(describeLooks)
+  const status = useContext(sharedTraceStatus)
+  const ink = pickTraceLineInk(status, looks)
+  const shownChild = showTraceIconChild(children, ink, looks)
 
   return (
     <View
@@ -146,7 +152,9 @@ export function TraceIcon({ children, style }: TraceIconProps) {
 }
 
 export function TraceTitle({ children, style }: TraceTitleProps) {
-  const ink = useContext(sharedTraceInk)
+  const looks = useLooks(describeLooks)
+  const status = useContext(sharedTraceStatus)
+  const ink = pickTraceLineInk(status, looks)
   const titleLineCount = 1
 
   return (
@@ -157,6 +165,8 @@ export function TraceTitle({ children, style }: TraceTitleProps) {
 }
 
 export function TraceDescription({ children, style }: TraceDescriptionProps) {
+  const looks = useLooks(describeLooks)
+
   return <Text style={[looks.description, style]}>{children}</Text>
 }
 
@@ -168,6 +178,7 @@ export function TraceCollapsible({
   open,
   style,
 }: TraceCollapsibleProps) {
+  const looks = useLooks(describeLooks)
   const [storedOpen, setStoredOpen] = useState(defaultOpen)
   const isOpen = readShownOpen(open, storedOpen)
   const openFlags: TraceOpenFlags = { isOpen }
@@ -204,6 +215,7 @@ export function TraceCollapsible({
 }
 
 function TraceMark() {
+  const theme = useTheme()
   const openFlags = useTraceOpen()
   const isMotionReduced = useReducedMotion()
 
@@ -257,6 +269,8 @@ export function TraceCollapsibleTrigger({
   children,
   style,
 }: TraceCollapsibleTriggerProps) {
+  const looks = useLooks(describeLooks)
+
   return (
     <CollapsibleTrigger style={[looks.triggerRow, style]}>
       {children}
@@ -265,7 +279,7 @@ export function TraceCollapsibleTrigger({
   )
 }
 
-function showTraceCollapsibleChild(children: ReactNode) {
+function showTraceCollapsibleChild(children: ReactNode, looks: Looks) {
   const isStringChild = typeof children == 'string'
 
   if (isStringChild) {
@@ -279,7 +293,8 @@ export function TraceCollapsibleContent({
   children,
   style,
 }: TraceCollapsibleContentProps) {
-  const shownChild = showTraceCollapsibleChild(children)
+  const looks = useLooks(describeLooks)
+  const shownChild = showTraceCollapsibleChild(children, looks)
 
   return (
     <CollapsibleContent style={[looks.content, style]}>
@@ -288,63 +303,72 @@ export function TraceCollapsibleContent({
   )
 }
 
-const looks = StyleSheet.create({
-  trace: {
-    alignItems: 'stretch',
-    flexDirection: 'column',
-    gap: theme.captionGap,
-    width: '100%',
-  },
-  traceCollapsible: {
-    width: '100%',
-  },
-  // The note starts under the step title, past the mark and its gap.
-  content: {
-    paddingStart: theme.dialogGap + theme.captionGap,
-  },
-  line: {
-    alignItems: 'center',
-    flexDirection: 'row',
-    flexShrink: 1,
-    gap: theme.captionGap,
-    maxWidth: '100%',
-    // A still line is as tall as a folding one, so the steps keep one rhythm.
-    minHeight: theme.controlHeight,
-  },
-  quietInk: {
-    color: theme.mutedForeground,
-  },
-  errorInk: {
-    color: theme.destructive,
-  },
-  icon: {
-    alignItems: 'center',
-    flexShrink: 0,
-    justifyContent: 'center',
-    // Every step title starts at the same edge, whatever its mark is.
-    width: theme.dialogGap,
-  },
-  title: {
-    flexShrink: 1,
-    fontSize: theme.labelSize,
-  },
-  description: {
-    color: theme.mutedForeground,
-    flexShrink: 0,
-    fontSize: theme.labelSize,
-  },
-  mark: {
-    fontSize: theme.labelSize,
-  },
-  triggerRow: {
-    alignItems: 'center',
-    flexDirection: 'row',
-    gap: theme.captionGap,
-    maxWidth: '100%',
-  },
-})
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    trace: {
+      alignItems: 'stretch',
+      flexDirection: 'column',
+      gap: theme.captionGap,
+      width: '100%',
+    },
+    traceCollapsible: {
+      width: '100%',
+    },
+    // The note starts under the step title, past the mark and its gap.
+    content: {
+      paddingStart: theme.dialogGap + theme.captionGap,
+    },
+    line: {
+      alignItems: 'center',
+      flexDirection: 'row',
+      flexShrink: 1,
+      gap: theme.captionGap,
+      maxWidth: '100%',
+      // A still line is as tall as a folding one, so the steps keep one rhythm.
+      minHeight: theme.controlHeight,
+    },
+    quietInk: {
+      color: theme.mutedForeground,
+    },
+    errorInk: {
+      color: theme.destructive,
+    },
+    icon: {
+      alignItems: 'center',
+      flexShrink: 0,
+      justifyContent: 'center',
+      // Every step title starts at the same edge, whatever its mark is.
+      width: theme.dialogGap,
+    },
+    title: {
+      flexShrink: 1,
+      fontSize: theme.labelSize,
+    },
+    description: {
+      color: theme.mutedForeground,
+      flexShrink: 0,
+      fontSize: theme.labelSize,
+    },
+    mark: {
+      fontSize: theme.labelSize,
+    },
+    triggerRow: {
+      alignItems: 'center',
+      flexDirection: 'row',
+      gap: theme.captionGap,
+      maxWidth: '100%',
+    },
+  })
 
-function pickTraceLineInk(status: TraceLineStatus | undefined): TraceInk {
+  return looks
+}
+
+type Looks = ReturnType<typeof describeLooks>
+
+function pickTraceLineInk(
+  status: TraceLineStatus | undefined,
+  looks: Looks,
+): TraceInk {
   switch (status) {
     case 'running':
       return looks.quietInk
@@ -385,7 +409,10 @@ function useTraceOpen(): TraceOpenFlags {
 const MARK_FLAT = 0
 const MARK_TURNED = 1
 
-// A View does not pass color down to its text, so the line shares its ink.
-const sharedTraceInk = createContext<TraceInk>(looks.quietInk)
+// A View does not pass color down to its text, so the line shares its status
+// and each part picks the ink of the theme that is shown now.
+const sharedTraceStatus = createContext<TraceLineStatus | undefined>(undefined)
 
 const sharedTraceOpen = createContext<TraceOpenFlags | null>(null)
+
+prepareLooks(describeLooks)

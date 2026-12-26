@@ -31,7 +31,8 @@ import {
 import { CheckMark } from './check-mark'
 import { Entrance, type EntrancePreset } from './entrance'
 import { ChevronDownMark, ChevronUpMark } from './marks'
-import { theme } from './theme'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useControlledOpen } from './use-controlled-open'
 import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
 
@@ -170,6 +171,7 @@ interface SelectScrollDownButtonProps {
 }
 
 function ChoiceWords({ children }: ChoiceWordsProps) {
+  const looks = useLooks(describeLooks)
   const label = readChoiceLabel(children)
   const isWords = label != null
 
@@ -370,6 +372,7 @@ export function SelectGroup({ children, style }: SelectGroupProps) {
 }
 
 export function SelectValue({ placeholder, style }: SelectValueProps) {
+  const looks = useLooks(describeLooks)
   const shared = useSelectShared()
   const isNothingSelected = shared.selectedLabel == null
 
@@ -394,11 +397,13 @@ export function SelectTrigger({
   disabled = false,
   style,
 }: SelectTriggerProps) {
+  const looks = useLooks(describeLooks)
+  const theme = useTheme()
   const shared = useSelectShared()
   const anchorNode = useRef<ViewInstance | null>(null)
-  const chosenSize = pickTriggerSize(size)
+  const chosenSize = pickTriggerSize(size, looks)
   const isTriggerBlocked = readIsBlocked(shared.isSelectDisabled, disabled)
-  const chosenTriggerLook = pickBlockedLook(isTriggerBlocked)
+  const chosenTriggerLook = pickBlockedLook(isTriggerBlocked, looks)
 
   // measureInWindow passes left, top, width, and height as four numbers.
   function publishWindowFrame(
@@ -528,6 +533,7 @@ function SelectListCard({
 }
 
 function ScrollEdgeButton({ edge, isShown, onPress }: ScrollEdgeButtonProps) {
+  const looks = useLooks(describeLooks)
   const isHidden = isShown == false
 
   if (isHidden) {
@@ -546,6 +552,7 @@ function ScrollEdgeButton({ edge, isShown, onPress }: ScrollEdgeButtonProps) {
 }
 
 function ScrollCueMark({ edge }: ScrollCueMarkProps) {
+  const theme = useTheme()
   const isUp = edge == 'up'
 
   if (isUp) {
@@ -561,6 +568,7 @@ export function SelectContent({
   align = 'center',
   style,
 }: SelectContentProps) {
+  const looks = useLooks(describeLooks)
   const shared = useSelectShared()
   const isMotionReduced = useReducedMotion()
   const listNode = useSelectListNode()
@@ -711,6 +719,8 @@ export function SelectContent({
 }
 
 export function SelectLabel({ children, style }: SelectLabelProps) {
+  const looks = useLooks(describeLooks)
+
   return <Text style={[looks.groupLabel, style]}>{children}</Text>
 }
 
@@ -720,12 +730,13 @@ export function SelectItem({
   disabled = false,
   style,
 }: SelectItemProps) {
+  const looks = useLooks(describeLooks)
   const shared = useSelectShared()
   const listNode = useSelectListNode()
   const choiceNode = useRef<ViewInstance | null>(null)
   const isChoiceBlocked = readIsBlocked(shared.isSelectDisabled, disabled)
   const isSelected = shared.selectedChoice == choice
-  const chosenChoiceLook = pickBlockedLook(isChoiceBlocked)
+  const chosenChoiceLook = pickBlockedLook(isChoiceBlocked, looks)
 
   function publishChosenOffset(_rowLeft: number, offsetTop: number) {
     shared.rememberSelectedOffset(offsetTop)
@@ -806,6 +817,8 @@ export function SelectItem({
 }
 
 export function SelectSeparator({ style }: SelectSeparatorProps) {
+  const looks = useLooks(describeLooks)
+
   return <View style={[looks.separator, style]} />
 }
 
@@ -816,96 +829,101 @@ const listCardMinWidth = 128
 
 // A ScrollView only scrolls when its height is bounded.
 const listRowCount = 6
-const listMaxHeight = theme.controlHeightLarge * listRowCount
 
-const looks = StyleSheet.create({
-  anchor: {
-    alignSelf: 'flex-start',
-  },
-  trigger: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    gap: theme.actionGap,
-    borderWidth: HAIRLINE_WIDTH,
-    borderColor: theme.input,
-    borderRadius: theme.radiusMedium,
-    paddingHorizontal: theme.fieldPaddingHorizontal,
-    backgroundColor: theme.background,
-  },
-  sizeDefault: {
-    height: theme.controlHeight,
-  },
-  sizeSmall: {
-    height: theme.controlHeightSmall,
-  },
-  disabled: {
-    opacity: theme.disabledOpacity,
-  },
-  selectedWords: {
-    color: theme.foreground,
-    flexShrink: 1,
-    fontSize: theme.labelSize,
-  },
-  placeholderWords: {
-    color: theme.mutedForeground,
-    flexShrink: 1,
-    fontSize: theme.labelSize,
-  },
-  frame: {
-    ...StyleSheet.absoluteFill,
-  },
-  overlay: {
-    ...StyleSheet.absoluteFill,
-    backgroundColor: theme.transparent,
-  },
-  list: {
-    zIndex: listCardLayer,
-    minWidth: listCardMinWidth,
-    backgroundColor: theme.background,
-    borderWidth: HAIRLINE_WIDTH,
-    borderColor: theme.border,
-    borderRadius: theme.radiusMedium,
-    padding: theme.captionGap,
-  },
-  scroller: {
-    maxHeight: listMaxHeight,
-  },
-  groupLabel: {
-    // Starts where the rows' words start: past their padding, mark and gap.
-    paddingStart: theme.actionGap + theme.labelSize + theme.actionGap,
-    paddingEnd: theme.actionGap,
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-  },
-  choice: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: theme.actionGap,
-    minHeight: theme.controlHeightSmall,
-    paddingHorizontal: theme.actionGap,
-  },
-  markSlot: {
-    alignItems: 'center',
-    flexShrink: 0,
-    width: theme.labelSize,
-  },
-  choiceWords: {
-    color: theme.foreground,
-    flexShrink: 1,
-    fontSize: theme.labelSize,
-  },
-  separator: {
-    height: HAIRLINE_WIDTH,
-    width: '100%',
-    backgroundColor: theme.border,
-  },
-  scrollButton: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingVertical: theme.captionGap,
-  },
-})
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    anchor: {
+      alignSelf: 'flex-start',
+    },
+    trigger: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      gap: theme.actionGap,
+      borderWidth: HAIRLINE_WIDTH,
+      borderColor: theme.input,
+      borderRadius: theme.radiusMedium,
+      paddingHorizontal: theme.fieldPaddingHorizontal,
+      backgroundColor: theme.background,
+    },
+    sizeDefault: {
+      height: theme.controlHeight,
+    },
+    sizeSmall: {
+      height: theme.controlHeightSmall,
+    },
+    disabled: {
+      opacity: theme.disabledOpacity,
+    },
+    selectedWords: {
+      color: theme.foreground,
+      flexShrink: 1,
+      fontSize: theme.labelSize,
+    },
+    placeholderWords: {
+      color: theme.mutedForeground,
+      flexShrink: 1,
+      fontSize: theme.labelSize,
+    },
+    frame: {
+      ...StyleSheet.absoluteFill,
+    },
+    overlay: {
+      ...StyleSheet.absoluteFill,
+      backgroundColor: theme.transparent,
+    },
+    list: {
+      zIndex: listCardLayer,
+      minWidth: listCardMinWidth,
+      backgroundColor: theme.background,
+      borderWidth: HAIRLINE_WIDTH,
+      borderColor: theme.border,
+      borderRadius: theme.radiusMedium,
+      padding: theme.captionGap,
+    },
+    scroller: {
+      maxHeight: theme.controlHeightLarge * listRowCount,
+    },
+    groupLabel: {
+      // Starts where the rows' words start: past their padding, mark and gap.
+      paddingStart: theme.actionGap + theme.labelSize + theme.actionGap,
+      paddingEnd: theme.actionGap,
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+    },
+    choice: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: theme.actionGap,
+      minHeight: theme.controlHeightSmall,
+      paddingHorizontal: theme.actionGap,
+    },
+    markSlot: {
+      alignItems: 'center',
+      flexShrink: 0,
+      width: theme.labelSize,
+    },
+    choiceWords: {
+      color: theme.foreground,
+      flexShrink: 1,
+      fontSize: theme.labelSize,
+    },
+    separator: {
+      height: HAIRLINE_WIDTH,
+      width: '100%',
+      backgroundColor: theme.border,
+    },
+    scrollButton: {
+      alignItems: 'center',
+      justifyContent: 'center',
+      paddingVertical: theme.captionGap,
+    },
+  })
+
+  return looks
+}
+
+type Looks = ReturnType<typeof describeLooks>
 
 function readInitialChoice(defaultChoice: string | undefined): string | null {
   const isMissingDefault = defaultChoice == null
@@ -1035,7 +1053,7 @@ function publishChoice(
   onValueChange(choice)
 }
 
-function pickTriggerSize(size: SelectTriggerSize): ViewStyle {
+function pickTriggerSize(size: SelectTriggerSize, looks: Looks): ViewStyle {
   switch (size) {
     case 'sm':
       return looks.sizeSmall
@@ -1045,7 +1063,7 @@ function pickTriggerSize(size: SelectTriggerSize): ViewStyle {
   }
 }
 
-function pickBlockedLook(isBlocked: boolean) {
+function pickBlockedLook(isBlocked: boolean, looks: Looks) {
   const isLookBlocked = isBlocked
 
   if (isLookBlocked) {
@@ -1327,3 +1345,5 @@ const sharedSelectList =
   createContext<RefObject<ScrollViewInstance | null> | null>(null)
 
 const ENTRANCE_MILLISECONDS = 200
+
+prepareLooks(describeLooks)

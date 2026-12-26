@@ -9,7 +9,8 @@ import Svg, { Path } from 'react-native-svg'
 
 import { Entrance, type EntrancePreset } from './entrance'
 import { FileIcon } from './file-icon'
-import { theme } from './theme'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
 export type UploadStatus = 'uploading' | 'complete' | 'failed'
 
@@ -56,13 +57,23 @@ interface FileUploadRowProps {
 }
 
 function FileUploadRetry({ isFailed, label, onPress }: FileUploadRetryProps) {
+  const looks = useLooks(describeLooks)
+
+  function pickRetryLook({ pressed }: PressableStateCallbackType) {
+    if (pressed) {
+      return looks.quietPressed
+    }
+
+    return null
+  }
+
   if (isFailed) {
     return (
       <Pressable
         accessibilityRole="button"
         hitSlop={8}
         onPress={onPress}
-        style={pickQuietPressLook}
+        style={pickRetryLook}
       >
         <Text style={looks.retry}>{label}</Text>
       </Pressable>
@@ -73,6 +84,7 @@ function FileUploadRetry({ isFailed, label, onPress }: FileUploadRetryProps) {
 }
 
 function FileUploadClose() {
+  const theme = useTheme()
   const closeSide = 12
   const closeStrokeWidth = 1.5
 
@@ -95,6 +107,8 @@ function FileUploadRow({
   onRemove,
   onRetry,
 }: FileUploadRowProps) {
+  const looks = useLooks(describeLooks)
+
   function handleRemovePress() {
     onRemove(file.id)
   }
@@ -103,10 +117,18 @@ function FileUploadRow({
     onRetry(file.id)
   }
 
+  function pickCloseLook({ pressed }: PressableStateCallbackType) {
+    if (pressed) {
+      return [looks.close, looks.quietPressed]
+    }
+
+    return looks.close
+  }
+
   const isFailed = file.status == 'failed'
   const progressWidth = readProgressWidth(file.progress)
   const byteLabel = readByteLabel(file.byteCount)
-  const statusLook = pickStatusLook(isFailed)
+  const statusLook = pickStatusLook(isFailed, looks)
 
   return (
     <View style={looks.row}>
@@ -145,11 +167,13 @@ function FileUploadRow({
 }
 
 function FileUploadProgress({ status, width }: FileUploadProgressProps) {
+  const looks = useLooks(describeLooks)
+
   if (status == 'complete') {
     return null
   }
 
-  const fillLook = pickFillLook(status)
+  const fillLook = pickFillLook(status, looks)
 
   return (
     <View style={looks.track}>
@@ -174,6 +198,8 @@ export function FileUpload({
   isDisabled = false,
   entrance = 'rise',
 }: FileUploadProps) {
+  const looks = useLooks(describeLooks)
+
   function showFile(file: UploadFile) {
     return { file, retryLabel, removeLabel, onRemove, onRetry }
   }
@@ -188,10 +214,11 @@ export function FileUpload({
     onPress()
   }
 
-  const listedFiles = files.map(showFile)
   function pickPressedZoneLook({ pressed }: PressableStateCallbackType) {
-    return pickZoneLook(isDisabled, pressed)
+    return pickZoneLook(isDisabled, pressed, looks)
   }
+
+  const listedFiles = files.map(showFile)
 
   return (
     <Entrance preset={entrance} style={looks.stack}>
@@ -213,103 +240,109 @@ export function FileUpload({
   )
 }
 
-const looks = StyleSheet.create({
-  stack: {
-    gap: theme.dialogGap,
-    alignSelf: 'stretch',
-    width: '100%',
-    maxWidth: theme.dialogMaxWidth,
-  },
-  zone: {
-    alignItems: 'center',
-    gap: theme.captionGap,
-    borderColor: theme.border,
-    borderRadius: theme.radiusLarge,
-    borderStyle: 'dashed',
-    borderWidth: 1,
-    padding: theme.dialogPadding,
-  },
-  zoneClosed: {
-    opacity: theme.disabledOpacity,
-  },
-  zonePressed: {
-    backgroundColor: theme.accent,
-  },
-  prompt: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-    fontWeight: '600',
-  },
-  hint: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-  },
-  row: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: theme.dialogGap,
-    borderColor: theme.border,
-    borderRadius: theme.radiusLarge,
-    borderWidth: 1,
-    padding: theme.dialogPadding,
-  },
-  details: {
-    flex: 1,
-    minWidth: 0,
-    gap: theme.captionGap,
-  },
-  facts: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    alignItems: 'center',
-    columnGap: 6,
-  },
-  close: {
-    width: 24,
-    height: 24,
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderRadius: theme.radiusMedium,
-  },
-  quietPressed: {
-    opacity: 0.6,
-  },
-  failedStatus: {
-    color: theme.destructive,
-    fontSize: theme.labelSize,
-  },
-  name: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-    fontWeight: '600',
-  },
-  meta: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-  },
-  retry: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-    fontWeight: '600',
-    textDecorationLine: 'underline',
-  },
-  track: {
-    height: theme.captionGap,
-    backgroundColor: theme.border,
-    borderRadius: theme.radiusMedium,
-    overflow: 'hidden',
-  },
-  fill: {
-    height: theme.captionGap,
-    backgroundColor: theme.foreground,
-  },
-  failedFill: {
-    height: theme.captionGap,
-    backgroundColor: theme.destructive,
-  },
-})
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    stack: {
+      gap: theme.dialogGap,
+      alignSelf: 'stretch',
+      width: '100%',
+      maxWidth: theme.dialogMaxWidth,
+    },
+    zone: {
+      alignItems: 'center',
+      gap: theme.captionGap,
+      borderColor: theme.border,
+      borderRadius: theme.radiusLarge,
+      borderStyle: 'dashed',
+      borderWidth: 1,
+      padding: theme.dialogPadding,
+    },
+    zoneClosed: {
+      opacity: theme.disabledOpacity,
+    },
+    zonePressed: {
+      backgroundColor: theme.accent,
+    },
+    prompt: {
+      color: theme.foreground,
+      fontSize: theme.labelSize,
+      fontWeight: '600',
+    },
+    hint: {
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+    },
+    row: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: theme.dialogGap,
+      borderColor: theme.border,
+      borderRadius: theme.radiusLarge,
+      borderWidth: 1,
+      padding: theme.dialogPadding,
+    },
+    details: {
+      flex: 1,
+      minWidth: 0,
+      gap: theme.captionGap,
+    },
+    facts: {
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      alignItems: 'center',
+      columnGap: 6,
+    },
+    close: {
+      width: 24,
+      height: 24,
+      alignItems: 'center',
+      justifyContent: 'center',
+      borderRadius: theme.radiusMedium,
+    },
+    quietPressed: {
+      opacity: 0.6,
+    },
+    failedStatus: {
+      color: theme.destructive,
+      fontSize: theme.labelSize,
+    },
+    name: {
+      color: theme.foreground,
+      fontSize: theme.labelSize,
+      fontWeight: '600',
+    },
+    meta: {
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+    },
+    retry: {
+      color: theme.foreground,
+      fontSize: theme.labelSize,
+      fontWeight: '600',
+      textDecorationLine: 'underline',
+    },
+    track: {
+      height: theme.captionGap,
+      backgroundColor: theme.border,
+      borderRadius: theme.radiusMedium,
+      overflow: 'hidden',
+    },
+    fill: {
+      height: theme.captionGap,
+      backgroundColor: theme.primary,
+    },
+    failedFill: {
+      height: theme.captionGap,
+      backgroundColor: theme.destructive,
+    },
+  })
 
-function pickStatusLook(isFailed: boolean) {
+  return looks
+}
+
+type Looks = ReturnType<typeof describeLooks>
+
+function pickStatusLook(isFailed: boolean, looks: Looks) {
   if (isFailed) {
     return looks.failedStatus
   }
@@ -317,28 +350,12 @@ function pickStatusLook(isFailed: boolean) {
   return looks.meta
 }
 
-function pickFillLook(status: UploadStatus) {
+function pickFillLook(status: UploadStatus, looks: Looks) {
   if (status == 'failed') {
     return looks.failedFill
   }
 
   return looks.fill
-}
-
-function pickQuietPressLook({ pressed }: PressableStateCallbackType) {
-  if (pressed) {
-    return looks.quietPressed
-  }
-
-  return null
-}
-
-function pickCloseLook({ pressed }: PressableStateCallbackType) {
-  if (pressed) {
-    return [looks.close, looks.quietPressed]
-  }
-
-  return looks.close
 }
 
 export function readByteLabel(byteCount: number): string {
@@ -368,7 +385,7 @@ function readProgressWidth(progress: number): `${number}%` {
   return `${progress}%`
 }
 
-function pickZoneLook(isDisabled: boolean, isPressed: boolean) {
+function pickZoneLook(isDisabled: boolean, isPressed: boolean, looks: Looks) {
   if (isDisabled) {
     return [looks.zone, looks.zoneClosed]
   }
@@ -379,3 +396,5 @@ function pickZoneLook(isDisabled: boolean, isPressed: boolean) {
 
   return looks.zone
 }
+
+prepareLooks(describeLooks)

@@ -3,7 +3,8 @@ import Svg, { Path } from 'react-native-svg'
 
 import { Entrance, type EntrancePreset } from './entrance'
 import { type RatingSize, RatingStars } from './rating-stars'
-import { theme } from './theme'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
 export type RatingBadgeTone = 'dark' | 'light'
 
@@ -55,9 +56,11 @@ export function RatingBadge({
   value,
   entrance = 'rise',
 }: RatingBadgeProps) {
-  const wreathColor = readWreathColor(tone)
-  const titleColor = readTitleColor(tone)
-  const subtitleColor = readSubtitleColor(tone)
+  const looks = useLooks(describeLooks)
+  const theme = useTheme()
+  const wreathColor = readWreathColor(tone, theme)
+  const titleColor = readTitleColor(tone, theme)
+  const subtitleColor = readSubtitleColor(tone, theme)
   const wreathStarColor = '#facc15'
 
   return (
@@ -86,36 +89,40 @@ export function RatingBadge({
 const mirroredScale = -1
 const wreathOverlap = -2
 
-const looks = StyleSheet.create({
-  row: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    alignSelf: 'flex-start',
-  },
-  leftWreath: {
-    marginRight: wreathOverlap,
-  },
-  rightWreath: {
-    marginLeft: wreathOverlap,
-    transform: [{ scaleX: mirroredScale }],
-  },
-  middle: {
-    flexShrink: 1,
-    alignItems: 'center',
-    gap: theme.captionGap,
-  },
-  title: {
-    fontSize: theme.labelSize,
-    fontWeight: '600',
-    textAlign: 'center',
-  },
-  subtitle: {
-    fontSize: theme.labelSize,
-    textAlign: 'center',
-  },
-})
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    row: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      alignSelf: 'flex-start',
+    },
+    leftWreath: {
+      marginRight: wreathOverlap,
+    },
+    rightWreath: {
+      marginLeft: wreathOverlap,
+      transform: [{ scaleX: mirroredScale }],
+    },
+    middle: {
+      flexShrink: 1,
+      alignItems: 'center',
+      gap: theme.captionGap,
+    },
+    title: {
+      fontSize: theme.labelSize,
+      fontWeight: '600',
+      textAlign: 'center',
+    },
+    subtitle: {
+      fontSize: theme.labelSize,
+      textAlign: 'center',
+    },
+  })
 
-function readWreathColor(tone: RatingBadgeTone): string {
+  return looks
+}
+
+function readWreathColor(tone: RatingBadgeTone, theme: Theme): string {
   switch (tone) {
     case 'dark':
       return theme.foreground
@@ -125,7 +132,7 @@ function readWreathColor(tone: RatingBadgeTone): string {
   }
 }
 
-function readTitleColor(tone: RatingBadgeTone): string {
+function readTitleColor(tone: RatingBadgeTone, theme: Theme): string {
   switch (tone) {
     case 'dark':
       return theme.foreground
@@ -135,7 +142,7 @@ function readTitleColor(tone: RatingBadgeTone): string {
   }
 }
 
-function readSubtitleColor(tone: RatingBadgeTone): string {
+function readSubtitleColor(tone: RatingBadgeTone, theme: Theme): string {
   switch (tone) {
     case 'dark':
       return theme.mutedForeground
@@ -165,3 +172,5 @@ const wreathPaths = [
   'M27.0312 75.24C27.1085 75.3617 27.2079 75.9148 27.3183 76.3352C27.3515 76.4348 27.4177 76.5896 27.2631 76.645C27.1858 76.6781 27.0864 76.6118 27.0643 76.5454C26.9207 76.1914 26.9207 75.8153 26.744 75.4613C25.9157 75.6604 24.4799 74.6094 23.5411 73.2377C22.2379 70.8703 22.0943 68.0936 21.5862 65.2726C21.5752 65.1398 21.531 65.0182 21.5089 64.8854C21.5752 64.8965 21.6414 64.9407 21.7077 64.9628C22.9557 65.5934 24.3805 66.7107 25.2972 68.0825C25.9267 68.9675 26.5121 70.1955 26.8434 71.4234C27.1858 72.7177 27.1968 73.9457 27.0312 75.24Z',
   'M22.514 80.5058C23.9829 80.3067 25.8825 79.6319 26.7219 77.7512C27.0201 77.6627 27.5392 77.6074 27.8485 77.5189C27.9368 77.5078 27.981 77.4083 27.9921 77.2866C27.9921 77.2202 27.9479 77.1207 27.7933 77.0985C27.4288 77.1538 27.0643 77.2645 26.6557 77.3087C24.5241 76.0476 22.8011 75.4723 20.5591 75.7931C17.9857 76.1582 16.1081 77.4525 15.1031 78.2822C14.9595 78.4039 14.8159 78.5145 14.6834 78.6362C15.3019 79.3996 16.6935 79.9084 17.5218 80.1297C19.1454 80.5833 20.7358 80.7603 22.514 80.5058Z',
 ]
+
+prepareLooks(describeLooks)

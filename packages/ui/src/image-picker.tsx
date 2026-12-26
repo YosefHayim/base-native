@@ -10,7 +10,8 @@ import {
 import { Button, type ButtonVariant } from './button'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Slider } from './slider'
-import { theme } from './theme'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks } from './theme-provider'
 
 type ImageFillMode = (typeof fillModes)[number]
 
@@ -65,10 +66,10 @@ interface ImageAdjustmentProps {
 }
 
 type TurnLook =
-  | typeof looks.turnUpright
-  | typeof looks.turnRight
-  | typeof looks.turnHalf
-  | typeof looks.turnThreeQuarter
+  | Looks['turnUpright']
+  | Looks['turnRight']
+  | Looks['turnHalf']
+  | Looks['turnThreeQuarter']
 
 function FillModeButton({
   mode,
@@ -98,6 +99,7 @@ function ImageAdjustment({
   amount,
   onAmountChange,
 }: ImageAdjustmentProps) {
+  const looks = useLooks(describeLooks)
   const lowestAdjustment = -100
   const highestAdjustment = 100
 
@@ -133,6 +135,7 @@ function ImageAdjustment({
 }
 
 export function ImagePicker({ labels, entrance = 'rise' }: ImagePickerProps) {
+  const looks = useLooks(describeLooks)
   const neutralAdjustments = createNeutralAdjustments()
   const [pictureUri, setPictureUri] = useState(labels.sampleUrl)
   const [quarterTurn, setQuarterTurn] = useState<QuarterTurn>(uprightDegrees)
@@ -193,7 +196,7 @@ export function ImagePicker({ labels, entrance = 'rise' }: ImagePickerProps) {
 
   const picture = { uri: pictureUri }
   const resizeMode = readResizeMode(fillMode)
-  const turnLook = pickTurnLook(quarterTurn)
+  const turnLook = pickTurnLook(quarterTurn, looks)
   const degreeText = `${quarterTurn}${labels.degreeMark}`
   const fillModeButtons = fillModes.map(showFillMode)
   const shownAdjustments = adjustmentOrder.map(showAdjustment)
@@ -239,73 +242,79 @@ export function ImagePicker({ labels, entrance = 'rise' }: ImagePickerProps) {
 
 const previewBorderWidth = 1
 
-const looks = StyleSheet.create({
-  picker: {
-    width: '100%',
-    maxWidth: theme.dialogMaxWidth,
-    gap: theme.dialogGap,
-  },
-  preview: {
-    width: '100%',
-    aspectRatio: 1,
-    overflow: 'hidden',
-    borderWidth: previewBorderWidth,
-    borderColor: theme.border,
-    borderRadius: theme.radiusLarge,
-    backgroundColor: theme.secondary,
-  },
-  previewImage: {
-    width: '100%',
-    height: '100%',
-  },
-  turnUpright: {
-    transform: [{ rotate: '0deg' }],
-  },
-  turnRight: {
-    transform: [{ rotate: '90deg' }],
-  },
-  turnHalf: {
-    transform: [{ rotate: '180deg' }],
-  },
-  turnThreeQuarter: {
-    transform: [{ rotate: '270deg' }],
-  },
-  controls: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    alignItems: 'center',
-    gap: theme.actionGap,
-  },
-  turn: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: theme.actionGap,
-  },
-  degrees: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-    fontVariant: ['tabular-nums'],
-  },
-  adjustments: {
-    gap: theme.actionGap,
-  },
-  adjustment: {
-    gap: theme.captionGap,
-  },
-  adjustmentHeading: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-  },
-  adjustmentName: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-  },
-  adjustmentAmount: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-  },
-})
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    picker: {
+      width: '100%',
+      maxWidth: theme.dialogMaxWidth,
+      gap: theme.dialogGap,
+    },
+    preview: {
+      width: '100%',
+      aspectRatio: 1,
+      overflow: 'hidden',
+      borderWidth: previewBorderWidth,
+      borderColor: theme.border,
+      borderRadius: theme.radiusLarge,
+      backgroundColor: theme.secondary,
+    },
+    previewImage: {
+      width: '100%',
+      height: '100%',
+    },
+    turnUpright: {
+      transform: [{ rotate: '0deg' }],
+    },
+    turnRight: {
+      transform: [{ rotate: '90deg' }],
+    },
+    turnHalf: {
+      transform: [{ rotate: '180deg' }],
+    },
+    turnThreeQuarter: {
+      transform: [{ rotate: '270deg' }],
+    },
+    controls: {
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      alignItems: 'center',
+      gap: theme.actionGap,
+    },
+    turn: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: theme.actionGap,
+    },
+    degrees: {
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+      fontVariant: ['tabular-nums'],
+    },
+    adjustments: {
+      gap: theme.actionGap,
+    },
+    adjustment: {
+      gap: theme.captionGap,
+    },
+    adjustmentHeading: {
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+      alignItems: 'center',
+    },
+    adjustmentName: {
+      color: theme.foreground,
+      fontSize: theme.labelSize,
+    },
+    adjustmentAmount: {
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+    },
+  })
+
+  return looks
+}
+
+type Looks = ReturnType<typeof describeLooks>
 
 function readResizeMode(fillMode: ImageFillMode): ImageResizeMode {
   switch (fillMode) {
@@ -347,7 +356,7 @@ function pickModeVariant(isChosen: boolean): ButtonVariant {
   return 'outline'
 }
 
-function pickTurnLook(quarterTurn: QuarterTurn): TurnLook {
+function pickTurnLook(quarterTurn: QuarterTurn, looks: Looks): TurnLook {
   switch (quarterTurn) {
     case uprightDegrees:
       return looks.turnUpright
@@ -443,3 +452,5 @@ export function nextQuarterTurn(degrees: QuarterTurn): QuarterTurn {
       return uprightDegrees
   }
 }
+
+prepareLooks(describeLooks)

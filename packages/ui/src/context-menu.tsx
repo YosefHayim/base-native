@@ -20,7 +20,8 @@ import {
 import { CheckMark } from './check-mark'
 import { Entrance, type EntrancePreset } from './entrance'
 import { ChevronRightMark } from './marks'
-import { theme } from './theme'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useControlledOpen } from './use-controlled-open'
 
 type MenuVariant = 'default' | 'destructive'
@@ -62,8 +63,7 @@ interface RowLook {
   style: StyleProp<ViewStyle> | undefined
 }
 
-type MenuWordsLook =
-  (typeof looks)['words'] | (typeof looks)['wordsDestructive']
+type MenuWordsLook = Looks['words'] | Looks['wordsDestructive']
 
 interface MenuWordProps {
   tone: MenuVariant
@@ -176,7 +176,8 @@ interface ContextMenuRadioGroupProps {
 }
 
 function MenuWord({ tone, word }: MenuWordProps) {
-  const wordsLook = pickWordsLook(tone)
+  const looks = useLooks(describeLooks)
+  const wordsLook = pickWordsLook(tone, looks)
 
   return <Text style={wordsLook}>{word}</Text>
 }
@@ -212,6 +213,7 @@ function MenuWords({ children, tone }: MenuWordsProps) {
 }
 
 function PlainWords({ children }: PlainWordsProps) {
+  const looks = useLooks(describeLooks)
   const isWords = typeof children == 'string'
 
   if (isWords) {
@@ -222,6 +224,7 @@ function PlainWords({ children }: PlainWordsProps) {
 }
 
 function MarkSlot({ isShown, children }: MarkSlotProps) {
+  const looks = useLooks(describeLooks)
   const isMarkHidden = isShown == false
 
   if (isMarkHidden) {
@@ -307,6 +310,7 @@ export function ContextMenuContent({
   children,
   style,
 }: ContextMenuContentProps) {
+  const looks = useLooks(describeLooks)
   const menuOpen = useMenuOpen()
 
   function handleDismissPress() {
@@ -361,6 +365,7 @@ export function ContextMenuItem({
   onSelect,
   style,
 }: ContextMenuItemProps) {
+  const looks = useLooks(describeLooks)
   const menuOpen = useMenuOpen()
 
   function handleRowPress() {
@@ -380,12 +385,15 @@ export function ContextMenuItem({
   }
 
   function pickRowFace({ pressed }: MenuFace) {
-    return pickRowLook({
-      isPressed: pressed,
-      isDisabled: disabled,
-      isInset: inset,
-      style,
-    })
+    return pickRowLook(
+      {
+        isPressed: pressed,
+        isDisabled: disabled,
+        isInset: inset,
+        style,
+      },
+      looks,
+    )
   }
 
   return (
@@ -408,6 +416,7 @@ export function ContextMenuCheckboxItem({
   disabled = false,
   style,
 }: ContextMenuCheckboxItemProps) {
+  const looks = useLooks(describeLooks)
   const showsCheck = readShowsCheck(checked)
   const accessibilityChecked = pickAccessibilityChecked(checked)
 
@@ -430,12 +439,15 @@ export function ContextMenuCheckboxItem({
   }
 
   function pickRowFace({ pressed }: MenuFace) {
-    return pickRowLook({
-      isPressed: pressed,
-      isDisabled: disabled,
-      isInset: false,
-      style,
-    })
+    return pickRowLook(
+      {
+        isPressed: pressed,
+        isDisabled: disabled,
+        isInset: false,
+        style,
+      },
+      looks,
+    )
   }
 
   return (
@@ -462,6 +474,7 @@ export function ContextMenuRadioItem({
   disabled = false,
   style,
 }: ContextMenuRadioItemProps) {
+  const looks = useLooks(describeLooks)
   const selection = useMenuRadio()
   const isSelected = readIsRadioSelected(selection.selectedChoice, choice)
 
@@ -476,12 +489,15 @@ export function ContextMenuRadioItem({
   }
 
   function pickRowFace({ pressed }: MenuFace) {
-    return pickRowLook({
-      isPressed: pressed,
-      isDisabled: disabled,
-      isInset: false,
-      style,
-    })
+    return pickRowLook(
+      {
+        isPressed: pressed,
+        isDisabled: disabled,
+        isInset: false,
+        style,
+      },
+      looks,
+    )
   }
 
   return (
@@ -507,12 +523,15 @@ export function ContextMenuLabel({
   inset = false,
   style,
 }: ContextMenuLabelProps) {
-  const labelLook = pickLabelLook(inset, style)
+  const looks = useLooks(describeLooks)
+  const labelLook = pickLabelLook(inset, style, looks)
 
   return <Text style={labelLook}>{children}</Text>
 }
 
 export function ContextMenuSeparator({ style }: ContextMenuSeparatorProps) {
+  const looks = useLooks(describeLooks)
+
   return (
     <View
       accessibilityRole="none"
@@ -526,10 +545,14 @@ export function ContextMenuShortcut({
   children,
   style,
 }: ContextMenuShortcutProps) {
+  const looks = useLooks(describeLooks)
+
   return <Text style={[looks.trailing, style]}>{children}</Text>
 }
 
 export function ContextMenuGroup({ children, style }: ContextMenuGroupProps) {
+  const looks = useLooks(describeLooks)
+
   return (
     <View style={[looks.group, style]}>
       <PlainWords>{children}</PlainWords>
@@ -554,6 +577,7 @@ export function ContextMenuSubContent({
   children,
   style,
 }: ContextMenuSubContentProps) {
+  const looks = useLooks(describeLooks)
   const subOpen = useSubOpen()
   const isClosed = subOpen.isOpen == false
 
@@ -573,6 +597,8 @@ export function ContextMenuSubTrigger({
   inset = false,
   style,
 }: ContextMenuSubTriggerProps) {
+  const looks = useLooks(describeLooks)
+  const theme = useTheme()
   const subOpen = useSubOpen()
 
   function handleSubTriggerPress() {
@@ -582,12 +608,15 @@ export function ContextMenuSubTrigger({
   }
 
   function pickRowFace({ pressed }: MenuFace) {
-    return pickRowLook({
-      isPressed: pressed,
-      isDisabled: false,
-      isInset: inset,
-      style,
-    })
+    return pickRowLook(
+      {
+        isPressed: pressed,
+        isDisabled: false,
+        isInset: inset,
+        style,
+      },
+      looks,
+    )
   }
 
   return (
@@ -613,6 +642,7 @@ export function ContextMenuRadioGroup({
   children,
   style,
 }: ContextMenuRadioGroupProps) {
+  const looks = useLooks(describeLooks)
   const [storedChoice, setStoredChoice] = useState<string | null>(null)
   const selectedChoice = readSelectedChoice(controlledChoice, storedChoice)
 
@@ -651,99 +681,103 @@ const insetStartPadding = 32
 const menuBorderWidth = 1
 const separatorThickness = 1
 const menuCardLayer = 1
-const radioDotSize = theme.switchThumb / 2
-const radioDotRadius = radioDotSize / 2
 
-const PANEL_RADIUS = 14
+function describeLooks(theme: Theme) {
+  const radioDotSize = theme.switchThumb / 2
 
-const looks = StyleSheet.create({
-  frame: {
-    flex: 1,
-  },
-  outside: {
-    ...StyleSheet.absoluteFill,
-    backgroundColor: theme.transparent,
-  },
-  card: {
-    minWidth: menuMinWidth,
-    backgroundColor: theme.background,
-    borderWidth: menuBorderWidth,
-    borderColor: theme.border,
-    borderRadius: PANEL_RADIUS,
-    boxShadow: theme.panelShadow,
-    padding: theme.actionGap,
-  },
-  cardAnchor: {
-    position: 'absolute',
-    zIndex: menuCardLayer,
-  },
-  subCard: {
-    marginTop: theme.captionGap,
-  },
-  group: {
-    gap: theme.captionGap,
-  },
-  row: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: theme.actionGap,
-    borderRadius: theme.radiusMedium,
-    paddingStart: theme.actionGap,
-    paddingEnd: theme.actionGap,
-    paddingVertical: theme.captionGap,
-  },
-  rowPressed: {
-    backgroundColor: theme.accent,
-  },
-  rowDisabled: {
-    opacity: theme.disabledOpacity,
-  },
-  inset: {
-    paddingStart: insetStartPadding,
-  },
-  label: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-    fontWeight: '500',
-    paddingStart: theme.actionGap,
-    paddingEnd: theme.actionGap,
-    paddingVertical: theme.captionGap,
-  },
-  words: {
-    flexShrink: 1,
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-  },
-  wordsDestructive: {
-    flexShrink: 1,
-    color: theme.destructive,
-    fontSize: theme.labelSize,
-  },
-  markSlot: {
-    width: theme.labelSize,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  radioDot: {
-    width: radioDotSize,
-    height: radioDotSize,
-    borderRadius: radioDotRadius,
-    backgroundColor: theme.foreground,
-  },
-  trailing: {
-    marginStart: 'auto',
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-  },
-  trailingIcon: {
-    marginStart: 'auto',
-  },
-  separator: {
-    marginVertical: theme.captionGap,
-    height: separatorThickness,
-    backgroundColor: theme.border,
-  },
-})
+  const looks = StyleSheet.create({
+    frame: {
+      flex: 1,
+    },
+    outside: {
+      ...StyleSheet.absoluteFill,
+      backgroundColor: theme.transparent,
+    },
+    card: {
+      minWidth: menuMinWidth,
+      backgroundColor: theme.background,
+      borderWidth: menuBorderWidth,
+      borderColor: theme.border,
+      borderRadius: theme.radiusPanel,
+      boxShadow: theme.panelShadow,
+      padding: theme.actionGap,
+    },
+    cardAnchor: {
+      position: 'absolute',
+      zIndex: menuCardLayer,
+    },
+    subCard: {
+      marginTop: theme.captionGap,
+    },
+    group: {
+      gap: theme.captionGap,
+    },
+    row: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: theme.actionGap,
+      borderRadius: theme.radiusMedium,
+      paddingStart: theme.actionGap,
+      paddingEnd: theme.actionGap,
+      paddingVertical: theme.captionGap,
+    },
+    rowPressed: {
+      backgroundColor: theme.accent,
+    },
+    rowDisabled: {
+      opacity: theme.disabledOpacity,
+    },
+    inset: {
+      paddingStart: insetStartPadding,
+    },
+    label: {
+      color: theme.foreground,
+      fontSize: theme.labelSize,
+      fontWeight: '500',
+      paddingStart: theme.actionGap,
+      paddingEnd: theme.actionGap,
+      paddingVertical: theme.captionGap,
+    },
+    words: {
+      flexShrink: 1,
+      color: theme.foreground,
+      fontSize: theme.labelSize,
+    },
+    wordsDestructive: {
+      flexShrink: 1,
+      color: theme.destructive,
+      fontSize: theme.labelSize,
+    },
+    markSlot: {
+      width: theme.labelSize,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    radioDot: {
+      width: radioDotSize,
+      height: radioDotSize,
+      borderRadius: radioDotSize / 2,
+      backgroundColor: theme.primary,
+    },
+    trailing: {
+      marginStart: 'auto',
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+    },
+    trailingIcon: {
+      marginStart: 'auto',
+    },
+    separator: {
+      marginVertical: theme.captionGap,
+      height: separatorThickness,
+      backgroundColor: theme.border,
+    },
+  })
+
+  return looks
+}
+
+type Looks = ReturnType<typeof describeLooks>
 
 function createRestingPressPoint(): PressPoint {
   return {
@@ -791,7 +825,7 @@ function pickAccessibilityChecked(checked: MenuChecked): boolean | 'mixed' {
   }
 }
 
-function pickWordsLook(variant: MenuVariant): MenuWordsLook {
+function pickWordsLook(variant: MenuVariant, looks: Looks): MenuWordsLook {
   switch (variant) {
     case 'default':
       return looks.words
@@ -801,7 +835,7 @@ function pickWordsLook(variant: MenuVariant): MenuWordsLook {
   }
 }
 
-function pickInsetLook(isInset: boolean) {
+function pickInsetLook(isInset: boolean, looks: Looks) {
   const hasInset = isInset
 
   if (hasInset) {
@@ -811,7 +845,7 @@ function pickInsetLook(isInset: boolean) {
   return null
 }
 
-function pickFlushRowLook(rowLook: RowLook) {
+function pickFlushRowLook(rowLook: RowLook, looks: Looks) {
   const isPressBlocked = rowLook.isDisabled
 
   if (isPressBlocked) {
@@ -827,7 +861,7 @@ function pickFlushRowLook(rowLook: RowLook) {
   return [looks.row, rowLook.style]
 }
 
-function pickInsetRowLook(rowLook: RowLook) {
+function pickInsetRowLook(rowLook: RowLook, looks: Looks) {
   const isPressBlocked = rowLook.isDisabled
 
   if (isPressBlocked) {
@@ -843,21 +877,22 @@ function pickInsetRowLook(rowLook: RowLook) {
   return [looks.row, looks.inset, rowLook.style]
 }
 
-function pickRowLook(rowLook: RowLook) {
+function pickRowLook(rowLook: RowLook, looks: Looks) {
   const hasInset = rowLook.isInset
 
   if (hasInset) {
-    return pickInsetRowLook(rowLook)
+    return pickInsetRowLook(rowLook, looks)
   }
 
-  return pickFlushRowLook(rowLook)
+  return pickFlushRowLook(rowLook, looks)
 }
 
 function pickLabelLook(
   isInset: boolean,
   style: StyleProp<TextStyle> | undefined,
+  looks: Looks,
 ) {
-  const insetLook = pickInsetLook(isInset)
+  const insetLook = pickInsetLook(isInset, looks)
 
   return [looks.label, insetLook, style]
 }
@@ -946,3 +981,5 @@ const RESTING_EDGE = 0
 const sharedMenuOpen = createContext<MenuOpen | null>(null)
 const sharedSubOpen = createContext<SubOpen | null>(null)
 const sharedMenuRadio = createContext<MenuRadioSelection | null>(null)
+
+prepareLooks(describeLooks)

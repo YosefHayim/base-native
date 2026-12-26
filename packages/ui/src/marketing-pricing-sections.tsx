@@ -11,7 +11,8 @@ import {
 import { Badge } from './badge'
 import { Button, type ButtonVariant } from './button'
 import { CheckMark } from './check-mark'
-import { theme } from './theme'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks } from './theme-provider'
 
 export type PricingTermId = 'monthly' | 'yearly'
 
@@ -176,6 +177,10 @@ interface PricingState {
   onSelectPlan: (planId: string) => void
 }
 
+interface CheckItemProps {
+  label: string
+}
+
 interface PlanCardConfig {
   arrangement: CardArrangement
   cycleNote: string | null
@@ -192,7 +197,7 @@ interface HeadingConfig {
   title: string
 }
 
-function showHeading(config: HeadingConfig) {
+function showHeading(config: HeadingConfig, looks: Looks) {
   const columnLook = config.isCentered ? looks.centeredColumn : looks.heading
 
   const titleLook = config.isCentered ? looks.centeredTitle : looks.title
@@ -203,7 +208,7 @@ function showHeading(config: HeadingConfig) {
 
   return (
     <View style={columnLook}>
-      {showEyebrow(config.eyebrow)}
+      {showEyebrow(config.eyebrow, looks)}
       <Text accessibilityRole="header" style={titleLook}>
         {config.title}
       </Text>
@@ -212,7 +217,7 @@ function showHeading(config: HeadingConfig) {
   )
 }
 
-function showEyebrow(eyebrow: string | null) {
+function showEyebrow(eyebrow: string | null, looks: Looks) {
   const isMissing = eyebrow == null
 
   if (isMissing) {
@@ -222,20 +227,28 @@ function showEyebrow(eyebrow: string | null) {
   return <Text style={looks.eyebrow}>{eyebrow}</Text>
 }
 
-function showCheckItem(item: string, index: number) {
+function CheckItem({ label }: CheckItemProps) {
+  const looks = useLooks(describeLooks)
+
   return (
-    <View key={item + index.toString()} style={looks.checkRow}>
+    <View style={looks.checkRow}>
       <CheckMark />
-      <Text style={looks.checkLabel}>{item}</Text>
+      <Text style={looks.checkLabel}>{label}</Text>
     </View>
   )
 }
 
-function showCheckList(items: readonly string[]) {
-  return <View style={looks.checkList}>{items.map(showCheckItem)}</View>
+function showCheckList(items: readonly string[], looks: Looks) {
+  return (
+    <View style={looks.checkList}>
+      {items.map(function showCheckItem(item, index) {
+        return <CheckItem key={item + index.toString()} label={item} />
+      })}
+    </View>
+  )
 }
 
-function showIconPlate(iconLabel: string) {
+function showIconPlate(iconLabel: string, looks: Looks) {
   return (
     <View style={looks.iconPlate}>
       <Text style={looks.iconLabel}>{iconLabel}</Text>
@@ -246,14 +259,18 @@ function showIconPlate(iconLabel: string) {
 function showStatement(
   section: StatementSection,
   variant: StatementSection['variant'],
+  looks: Looks,
 ) {
-  const heading = showHeading({
-    eyebrow: section.eyebrow ?? null,
-    isCentered: variant != 'callout' && variant != 'offsetIcon',
-    supporting: section.supporting,
-    title: section.title,
-  })
-  const checks = showCheckList(section.checkItems)
+  const heading = showHeading(
+    {
+      eyebrow: section.eyebrow ?? null,
+      isCentered: variant != 'callout' && variant != 'offsetIcon',
+      supporting: section.supporting,
+      title: section.title,
+    },
+    looks,
+  )
+  const checks = showCheckList(section.checkItems, looks)
   const price = <Text style={looks.statementPrice}>{section.priceLine}</Text>
   const action = showOptionalButton({
     label: section.actionLabel,
@@ -265,7 +282,7 @@ function showStatement(
     case 'simpleIcon':
       return (
         <View style={looks.centeredColumn}>
-          {showIconPlate(section.iconLabel)}
+          {showIconPlate(section.iconLabel, looks)}
           {heading}
           {price}
           {checks}
@@ -293,7 +310,7 @@ function showStatement(
       return (
         <View style={looks.offsetPlate}>
           <View style={looks.offsetIconSlot}>
-            {showIconPlate(section.iconLabel)}
+            {showIconPlate(section.iconLabel, looks)}
           </View>
 
           <View style={looks.grow}>
@@ -310,7 +327,7 @@ function showStatement(
         <View style={looks.anglePlate}>
           <View style={looks.angleOne} />
           <View style={looks.angleTwo} />
-          {showIconPlate(section.iconLabel)}
+          {showIconPlate(section.iconLabel, looks)}
           {heading}
           {price}
           {checks}
@@ -347,22 +364,27 @@ function showOptionalButton(config: OptionalButtonConfig) {
   return <Button {...buttonProps} onPress={onPress} />
 }
 
-function showCheckGroup(group: PricingCheckGroup) {
+function showCheckGroup(group: PricingCheckGroup, looks: Looks) {
   return (
     <View key={group.id} style={looks.checkGroup}>
       <Text style={looks.groupTitle}>{group.title}</Text>
-      {group.items.map(showCheckItem)}
+      {group.items.map(function showCheckItem(item, index) {
+        return <CheckItem key={item + index.toString()} label={item} />
+      })}
     </View>
   )
 }
 
-function showDual(section: DualSection) {
-  const heading = showHeading({
-    eyebrow: section.eyebrow ?? null,
-    isCentered: false,
-    supporting: section.supporting,
-    title: section.title,
-  })
+function showDual(section: DualSection, looks: Looks) {
+  const heading = showHeading(
+    {
+      eyebrow: section.eyebrow ?? null,
+      isCentered: false,
+      supporting: section.supporting,
+      title: section.title,
+    },
+    looks,
+  )
 
   if (section.variant == 'dualActions') {
     return (
@@ -380,7 +402,7 @@ function showDual(section: DualSection) {
       {heading}
       <View style={looks.row}>
         {section.checkGroups.map(function showGroup(group) {
-          return showCheckGroup(group)
+          return showCheckGroup(group, looks)
         })}
       </View>
       <View style={looks.actions}>{section.actions.map(showActionButton)}</View>
@@ -418,26 +440,36 @@ function showBadge(badge: string | undefined) {
   )
 }
 
-function showBanner(section: BannerLikeSection, state: PricingState) {
+function showBanner(
+  section: BannerLikeSection,
+  state: PricingState,
+  looks: Looks,
+) {
   if (section.variant == 'badges') {
     return (
       <View>
-        {showHeading({
-          eyebrow: section.eyebrow ?? null,
-          isCentered: false,
-          supporting: section.supporting,
-          title: section.title,
-        })}
+        {showHeading(
+          {
+            eyebrow: section.eyebrow ?? null,
+            isCentered: false,
+            supporting: section.supporting,
+            title: section.title,
+          },
+          looks,
+        )}
         <View style={looks.planRow}>
           {section.plans.map(function showBadgedPlan(plan) {
-            return showPlanCard({
-              arrangement: 'compact',
-              cycleNote: null,
-              isSelected: state.selectedPlanId == plan.id,
-              onSelect: state.onSelectPlan,
-              plan,
-              term: state.term,
-            })
+            return showPlanCard(
+              {
+                arrangement: 'compact',
+                cycleNote: null,
+                isSelected: state.selectedPlanId == plan.id,
+                onSelect: state.onSelectPlan,
+                plan,
+                term: state.term,
+              },
+              looks,
+            )
           })}
         </View>
       </View>
@@ -478,8 +510,8 @@ function showBanner(section: BannerLikeSection, state: PricingState) {
 
 function showTermToggle(
   terms: readonly PricingTerm[] | null,
-  term: PricingTermId,
-  onChooseTerm: (term: PricingTermId) => void,
+  state: PricingState,
+  looks: Looks,
 ) {
   const isMissing = terms == null
 
@@ -490,7 +522,7 @@ function showTermToggle(
   return (
     <View style={looks.termRow}>
       {terms.map(function showTerm(termOption) {
-        const isSelected = termOption.id == term
+        const isSelected = termOption.id == state.term
 
         return (
           <Pressable
@@ -498,7 +530,7 @@ function showTermToggle(
             accessibilityState={{ selected: isSelected }}
             key={termOption.id}
             onPress={function chooseTerm() {
-              onChooseTerm(termOption.id)
+              state.onChooseTerm(termOption.id)
             }}
             style={
               isSelected
@@ -530,16 +562,11 @@ function pickPlanButtonVariant(config: PlanCardConfig): ButtonVariant {
   return 'primary'
 }
 
-function showPlanCard(config: PlanCardConfig) {
-  const plateLook = pickCardPlate(config.arrangement)
+function showPlanCard(config: PlanCardConfig, looks: Looks) {
+  const plateLook = pickCardPlate(config.arrangement, looks)
   const features = config.plan.features.map(
     function showFeature(feature, index) {
-      return (
-        <View key={feature + index.toString()} style={looks.checkRow}>
-          <CheckMark />
-          <Text style={looks.checkLabel}>{feature}</Text>
-        </View>
-      )
+      return <CheckItem key={feature + index.toString()} label={feature} />
     },
   )
 
@@ -583,7 +610,11 @@ function showPlanCard(config: PlanCardConfig) {
   )
 }
 
-function showCardSection(section: CardsSection, state: PricingState) {
+function showCardSection(
+  section: CardsSection,
+  state: PricingState,
+  looks: Looks,
+) {
   const arrangement = pickCardArrangement(section.variant)
   const activeTerm =
     section.terms == null
@@ -595,14 +626,17 @@ function showCardSection(section: CardsSection, state: PricingState) {
   const isPaywall = arrangement == 'paywall'
 
   const cards = section.plans.map(function showPlan(plan) {
-    return showPlanCard({
-      arrangement,
-      cycleNote,
-      isSelected: state.selectedPlanId == plan.id,
-      onSelect: state.onSelectPlan,
-      plan,
-      term: state.term,
-    })
+    return showPlanCard(
+      {
+        arrangement,
+        cycleNote,
+        isSelected: state.selectedPlanId == plan.id,
+        onSelect: state.onSelectPlan,
+        plan,
+        term: state.term,
+      },
+      looks,
+    )
   })
 
   const secondaryLabel = section.secondaryLabel
@@ -618,13 +652,16 @@ function showCardSection(section: CardsSection, state: PricingState) {
 
   return (
     <View style={looks.dualPlate}>
-      {showHeading({
-        eyebrow: section.eyebrow ?? null,
-        isCentered: isPaywall || section.variant == 'featuredCards02',
-        supporting: section.supporting,
-        title: section.title,
-      })}
-      {showTermToggle(section.terms, state.term, state.onChooseTerm)}
+      {showHeading(
+        {
+          eyebrow: section.eyebrow ?? null,
+          isCentered: isPaywall || section.variant == 'featuredCards02',
+          supporting: section.supporting,
+          title: section.title,
+        },
+        looks,
+      )}
+      {showTermToggle(section.terms, state, looks)}
       <View style={isPaywall ? looks.paywallColumn : looks.planRow}>
         {cards}
       </View>
@@ -633,7 +670,11 @@ function showCardSection(section: CardsSection, state: PricingState) {
   )
 }
 
-function showComparison(section: ComparisonSection, state: PricingState) {
+function showComparison(
+  section: ComparisonSection,
+  state: PricingState,
+  looks: Looks,
+) {
   const featuredIndex = section.plans.findIndex(function findFeatured(plan) {
     return plan.isFeatured == true
   })
@@ -690,13 +731,16 @@ function showComparison(section: ComparisonSection, state: PricingState) {
 
   return (
     <View>
-      {showHeading({
-        eyebrow: section.eyebrow ?? null,
-        isCentered: false,
-        supporting: section.supporting,
-        title: section.title,
-      })}
-      {showTermToggle(section.terms, state.term, state.onChooseTerm)}
+      {showHeading(
+        {
+          eyebrow: section.eyebrow ?? null,
+          isCentered: false,
+          supporting: section.supporting,
+          title: section.title,
+        },
+        looks,
+      )}
+      {showTermToggle(section.terms, state, looks)}
       <View style={looks.table}>
         <View style={looks.tableHead}>
           <View style={looks.tableLabelCell} />
@@ -712,6 +756,7 @@ function showComparison(section: ComparisonSection, state: PricingState) {
 export function MarketingPricingSections(
   section: MarketingPricingSectionsProps,
 ) {
+  const looks = useLooks(describeLooks)
   const [term, setTerm] = useState<PricingTermId>(
     section.defaultTerm ?? 'monthly',
   )
@@ -733,11 +778,11 @@ export function MarketingPricingSections(
     selectedPlanId,
     term,
   }
-  const toneLook = pickToneLook(section.tone)
+  const toneLook = pickToneLook(section.tone, looks)
 
   return (
     <View style={[looks.section, toneLook, section.style]}>
-      {showSection(section, state)}
+      {showSection(section, state, looks)}
     </View>
   )
 }
@@ -755,382 +800,388 @@ const accentHeight = 4
 const borderWidth = 1
 const featuredBorderWidth = 2
 
-const looks = StyleSheet.create({
-  section: {
-    width: '100%',
-    maxWidth: sectionMaxWidth,
-    padding: theme.dialogPadding,
-    borderWidth,
-    borderColor: theme.border,
-    borderRadius: theme.radiusLarge,
-    backgroundColor: theme.card,
-    gap: theme.dialogGap,
-  },
-  brand: {
-    borderColor: theme.foreground,
-    backgroundColor: theme.secondary,
-  },
-  heading: {
-    gap: theme.captionGap,
-  },
-  centeredColumn: {
-    alignItems: CENTER_ALIGN,
-    gap: theme.dialogGap,
-  },
-  centeredTitle: {
-    color: theme.foreground,
-    fontSize: theme.pageTitleSize,
-    fontWeight: STRONG_WEIGHT,
-    textAlign: CENTER_ALIGN,
-  },
-  centeredSupporting: {
-    color: theme.mutedForeground,
-    fontSize: theme.bodySize,
-    textAlign: CENTER_ALIGN,
-  },
-  title: {
-    color: theme.foreground,
-    fontSize: theme.pageTitleSize,
-    fontWeight: STRONG_WEIGHT,
-  },
-  supporting: {
-    color: theme.mutedForeground,
-    fontSize: theme.bodySize,
-    lineHeight: 22,
-  },
-  eyebrow: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-    fontWeight: MEDIUM_WEIGHT,
-    letterSpacing: 1,
-    textTransform: 'uppercase',
-  },
-  row: {
-    flexDirection: ROW_DIRECTION,
-    alignItems: 'flex-start',
-    gap: theme.dialogGap,
-  },
-  grow: {
-    flexGrow: 1,
-    flexShrink: 1,
-    gap: theme.dialogGap,
-  },
-  checkList: {
-    gap: theme.actionGap,
-  },
-  checkRow: {
-    flexDirection: ROW_DIRECTION,
-    alignItems: CENTER_ALIGN,
-    gap: theme.actionGap,
-  },
-  checkLabel: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-  },
-  iconPlate: {
-    width: iconPlateSide,
-    height: iconPlateSide,
-    alignItems: CENTER_ALIGN,
-    justifyContent: CENTER_ALIGN,
-    borderWidth,
-    borderColor: theme.border,
-    borderRadius: theme.radiusMedium,
-    backgroundColor: theme.card,
-  },
-  iconLabel: {
-    color: theme.foreground,
-    fontSize: theme.titleSize,
-    fontWeight: STRONG_WEIGHT,
-  },
-  statementPrice: {
-    color: theme.foreground,
-    fontSize: theme.titleSize,
-    fontWeight: STRONG_WEIGHT,
-  },
-  calloutPlate: {
-    width: 220,
-    padding: theme.dialogGap,
-    borderWidth,
-    borderColor: theme.border,
-    borderRadius: theme.radiusMedium,
-    backgroundColor: theme.card,
-    gap: theme.actionGap,
-  },
-  calloutMark: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-    fontWeight: MEDIUM_WEIGHT,
-  },
-  offsetPlate: {
-    flexDirection: ROW_DIRECTION,
-    gap: theme.dialogGap,
-  },
-  offsetIconSlot: {
-    marginTop: theme.dialogPadding,
-  },
-  anglePlate: {
-    position: 'relative',
-    overflow: 'hidden',
-    alignItems: CENTER_ALIGN,
-    paddingVertical: theme.dialogPadding * 2,
-    gap: theme.dialogGap,
-  },
-  angleOne: {
-    position: 'absolute',
-    top: -angleSide / 2,
-    left: -angleSide / 3,
-    width: angleSide,
-    height: angleSide,
-    transform: [{ rotate: '28deg' }],
-    backgroundColor: theme.border,
-  },
-  angleTwo: {
-    position: 'absolute',
-    right: -angleSide / 3,
-    bottom: -angleSide / 2,
-    width: angleSide,
-    height: angleSide,
-    transform: [{ rotate: '28deg' }],
-    backgroundColor: theme.border,
-  },
-  accentPlate: {
-    gap: theme.dialogGap,
-  },
-  accentLine: {
-    width: 64,
-    height: accentHeight,
-    borderRadius: accentHeight / 2,
-    backgroundColor: theme.foreground,
-  },
-  dualPlate: {
-    gap: theme.dialogGap,
-  },
-  checkGroup: {
-    flexGrow: 1,
-    flexShrink: 1,
-    flexBasis: cardBasis,
-    padding: theme.dialogGap,
-    borderWidth,
-    borderColor: theme.border,
-    borderRadius: theme.radiusMedium,
-    gap: theme.actionGap,
-  },
-  groupTitle: {
-    color: theme.foreground,
-    fontSize: theme.titleSize,
-    fontWeight: STRONG_WEIGHT,
-  },
-  actions: {
-    flexDirection: ROW_DIRECTION,
-    flexWrap: 'wrap',
-    alignItems: CENTER_ALIGN,
-    gap: theme.actionGap,
-  },
-  bannerPlate: {
-    flexDirection: ROW_DIRECTION,
-    alignItems: CENTER_ALIGN,
-    gap: theme.dialogGap,
-    padding: theme.dialogGap,
-    borderWidth,
-    borderColor: theme.foreground,
-    borderRadius: theme.radiusMedium,
-    backgroundColor: theme.secondary,
-  },
-  bannerMark: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-    fontWeight: MEDIUM_WEIGHT,
-  },
-  bannerTitle: {
-    color: theme.foreground,
-    fontSize: theme.titleSize,
-    fontWeight: STRONG_WEIGHT,
-  },
-  bannerSupporting: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-  },
-  bannerAside: {
-    width: 200,
-    gap: theme.actionGap,
-  },
-  bannerPrice: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-  },
-  bannerPlanName: {
-    color: theme.foreground,
-    fontSize: theme.titleSize,
-    fontWeight: STRONG_WEIGHT,
-  },
-  termRow: {
-    flexDirection: ROW_DIRECTION,
-    alignSelf: 'flex-start',
-    gap: theme.actionGap,
-    padding: theme.switchInset,
-    borderWidth,
-    borderColor: theme.border,
-    borderRadius: theme.controlHeight,
-  },
-  termPlate: {
-    paddingHorizontal: theme.buttonPaddingSmall,
-    paddingVertical: theme.switchInset,
-    borderRadius: theme.controlHeight,
-  },
-  termPlateSelected: {
-    backgroundColor: theme.foreground,
-  },
-  termLabel: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-    fontWeight: MEDIUM_WEIGHT,
-  },
-  selectedTermLabel: {
-    color: theme.background,
-    fontSize: theme.labelSize,
-    fontWeight: MEDIUM_WEIGHT,
-  },
-  planRow: {
-    flexDirection: ROW_DIRECTION,
-    flexWrap: 'wrap',
-    alignItems: 'stretch',
-    gap: theme.dialogGap,
-  },
-  planCard: {
-    flexGrow: 1,
-    flexShrink: 1,
-    flexBasis: cardBasis,
-    gap: theme.actionGap,
-    padding: theme.dialogGap,
-    borderRadius: theme.radiusMedium,
-  },
-  cardPlain: {
-    borderWidth: 0,
-    paddingHorizontal: 0,
-  },
-  cardBordered: {
-    borderWidth,
-    borderColor: theme.border,
-    backgroundColor: theme.card,
-  },
-  cardCompact: {
-    borderWidth,
-    borderColor: theme.border,
-    backgroundColor: theme.secondary,
-    padding: theme.buttonPaddingHorizontal,
-  },
-  cardFeatured: {
-    borderWidth: featuredBorderWidth,
-    borderColor: theme.foreground,
-    backgroundColor: theme.secondary,
-    padding: theme.dialogPadding,
-  },
-  cardPaywall: {
-    // In the paywall column the row basis would become a fixed height.
-    flexGrow: 0,
-    flexShrink: 0,
-    flexBasis: 'auto',
-    width: paywallWidth,
-    maxWidth: '100%',
-    alignSelf: CENTER_ALIGN,
-    borderWidth,
-    borderColor: theme.foreground,
-    backgroundColor: theme.card,
-    gap: theme.dialogGap,
-  },
-  planCardSelected: {
-    borderColor: theme.ring,
-  },
-  paywallColumn: {
-    alignItems: CENTER_ALIGN,
-    gap: theme.dialogGap,
-  },
-  planHead: {
-    flexDirection: ROW_DIRECTION,
-    flexWrap: 'wrap',
-    alignItems: CENTER_ALIGN,
-    gap: theme.actionGap,
-  },
-  planName: {
-    color: theme.foreground,
-    fontSize: theme.titleSize,
-    fontWeight: STRONG_WEIGHT,
-  },
-  planDescription: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-  },
-  priceLine: {
-    gap: theme.switchInset,
-  },
-  planPrice: {
-    color: theme.foreground,
-    fontSize: theme.pageTitleSize,
-    fontWeight: STRONG_WEIGHT,
-  },
-  planCycle: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-  },
-  planFeatures: {
-    flexGrow: 1,
-    gap: theme.actionGap,
-    marginBottom: theme.actionGap,
-  },
-  table: {
-    borderWidth,
-    borderColor: theme.border,
-    borderRadius: theme.radiusMedium,
-    overflow: 'hidden',
-  },
-  tableHead: {
-    flexDirection: ROW_DIRECTION,
-    backgroundColor: theme.secondary,
-  },
-  tableRow: {
-    flexDirection: ROW_DIRECTION,
-    borderTopWidth: borderWidth,
-    borderColor: theme.border,
-  },
-  tableLabelCell: {
-    flexGrow: 1,
-    flexShrink: 1,
-    flexBasis: cardBasis,
-    padding: theme.buttonPaddingHorizontal,
-  },
-  tableHeadCell: {
-    flexGrow: 1,
-    flexShrink: 1,
-    flexBasis: cardBasis,
-    padding: theme.buttonPaddingHorizontal,
-    gap: theme.switchInset,
-  },
-  tablePlanName: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-    fontWeight: STRONG_WEIGHT,
-  },
-  tablePlanPrice: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-  },
-  tableRowLabel: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-  },
-  tableValue: {
-    flexGrow: 1,
-    flexShrink: 1,
-    flexBasis: cardBasis,
-    padding: theme.buttonPaddingHorizontal,
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-  },
-  tableValueEmphasis: {
-    color: theme.foreground,
-    fontWeight: STRONG_WEIGHT,
-  },
-})
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    section: {
+      width: '100%',
+      maxWidth: sectionMaxWidth,
+      padding: theme.dialogPadding,
+      borderWidth,
+      borderColor: theme.border,
+      borderRadius: theme.radiusLarge,
+      backgroundColor: theme.card,
+      gap: theme.dialogGap,
+    },
+    brand: {
+      borderColor: theme.primary,
+      backgroundColor: theme.secondary,
+    },
+    heading: {
+      gap: theme.captionGap,
+    },
+    centeredColumn: {
+      alignItems: CENTER_ALIGN,
+      gap: theme.dialogGap,
+    },
+    centeredTitle: {
+      color: theme.foreground,
+      fontSize: theme.pageTitleSize,
+      fontWeight: STRONG_WEIGHT,
+      textAlign: CENTER_ALIGN,
+    },
+    centeredSupporting: {
+      color: theme.mutedForeground,
+      fontSize: theme.bodySize,
+      textAlign: CENTER_ALIGN,
+    },
+    title: {
+      color: theme.foreground,
+      fontSize: theme.pageTitleSize,
+      fontWeight: STRONG_WEIGHT,
+    },
+    supporting: {
+      color: theme.mutedForeground,
+      fontSize: theme.bodySize,
+      lineHeight: 22,
+    },
+    eyebrow: {
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+      fontWeight: MEDIUM_WEIGHT,
+      letterSpacing: 1,
+      textTransform: 'uppercase',
+    },
+    row: {
+      flexDirection: ROW_DIRECTION,
+      alignItems: 'flex-start',
+      gap: theme.dialogGap,
+    },
+    grow: {
+      flexGrow: 1,
+      flexShrink: 1,
+      gap: theme.dialogGap,
+    },
+    checkList: {
+      gap: theme.actionGap,
+    },
+    checkRow: {
+      flexDirection: ROW_DIRECTION,
+      alignItems: CENTER_ALIGN,
+      gap: theme.actionGap,
+    },
+    checkLabel: {
+      color: theme.foreground,
+      fontSize: theme.labelSize,
+    },
+    iconPlate: {
+      width: iconPlateSide,
+      height: iconPlateSide,
+      alignItems: CENTER_ALIGN,
+      justifyContent: CENTER_ALIGN,
+      borderWidth,
+      borderColor: theme.border,
+      borderRadius: theme.radiusMedium,
+      backgroundColor: theme.card,
+    },
+    iconLabel: {
+      color: theme.foreground,
+      fontSize: theme.titleSize,
+      fontWeight: STRONG_WEIGHT,
+    },
+    statementPrice: {
+      color: theme.foreground,
+      fontSize: theme.titleSize,
+      fontWeight: STRONG_WEIGHT,
+    },
+    calloutPlate: {
+      width: 220,
+      padding: theme.dialogGap,
+      borderWidth,
+      borderColor: theme.border,
+      borderRadius: theme.radiusMedium,
+      backgroundColor: theme.card,
+      gap: theme.actionGap,
+    },
+    calloutMark: {
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+      fontWeight: MEDIUM_WEIGHT,
+    },
+    offsetPlate: {
+      flexDirection: ROW_DIRECTION,
+      gap: theme.dialogGap,
+    },
+    offsetIconSlot: {
+      marginTop: theme.dialogPadding,
+    },
+    anglePlate: {
+      position: 'relative',
+      overflow: 'hidden',
+      alignItems: CENTER_ALIGN,
+      paddingVertical: theme.dialogPadding * 2,
+      gap: theme.dialogGap,
+    },
+    angleOne: {
+      position: 'absolute',
+      top: -angleSide / 2,
+      left: -angleSide / 3,
+      width: angleSide,
+      height: angleSide,
+      transform: [{ rotate: '28deg' }],
+      backgroundColor: theme.border,
+    },
+    angleTwo: {
+      position: 'absolute',
+      right: -angleSide / 3,
+      bottom: -angleSide / 2,
+      width: angleSide,
+      height: angleSide,
+      transform: [{ rotate: '28deg' }],
+      backgroundColor: theme.border,
+    },
+    accentPlate: {
+      gap: theme.dialogGap,
+    },
+    accentLine: {
+      width: 64,
+      height: accentHeight,
+      borderRadius: accentHeight / 2,
+      backgroundColor: theme.primary,
+    },
+    dualPlate: {
+      gap: theme.dialogGap,
+    },
+    checkGroup: {
+      flexGrow: 1,
+      flexShrink: 1,
+      flexBasis: cardBasis,
+      padding: theme.dialogGap,
+      borderWidth,
+      borderColor: theme.border,
+      borderRadius: theme.radiusMedium,
+      gap: theme.actionGap,
+    },
+    groupTitle: {
+      color: theme.foreground,
+      fontSize: theme.titleSize,
+      fontWeight: STRONG_WEIGHT,
+    },
+    actions: {
+      flexDirection: ROW_DIRECTION,
+      flexWrap: 'wrap',
+      alignItems: CENTER_ALIGN,
+      gap: theme.actionGap,
+    },
+    bannerPlate: {
+      flexDirection: ROW_DIRECTION,
+      alignItems: CENTER_ALIGN,
+      gap: theme.dialogGap,
+      padding: theme.dialogGap,
+      borderWidth,
+      borderColor: theme.primary,
+      borderRadius: theme.radiusMedium,
+      backgroundColor: theme.secondary,
+    },
+    bannerMark: {
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+      fontWeight: MEDIUM_WEIGHT,
+    },
+    bannerTitle: {
+      color: theme.foreground,
+      fontSize: theme.titleSize,
+      fontWeight: STRONG_WEIGHT,
+    },
+    bannerSupporting: {
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+    },
+    bannerAside: {
+      width: 200,
+      gap: theme.actionGap,
+    },
+    bannerPrice: {
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+    },
+    bannerPlanName: {
+      color: theme.foreground,
+      fontSize: theme.titleSize,
+      fontWeight: STRONG_WEIGHT,
+    },
+    termRow: {
+      flexDirection: ROW_DIRECTION,
+      alignSelf: 'flex-start',
+      gap: theme.actionGap,
+      padding: theme.switchInset,
+      borderWidth,
+      borderColor: theme.border,
+      borderRadius: theme.controlHeight,
+    },
+    termPlate: {
+      paddingHorizontal: theme.buttonPaddingSmall,
+      paddingVertical: theme.switchInset,
+      borderRadius: theme.controlHeight,
+    },
+    termPlateSelected: {
+      backgroundColor: theme.primary,
+    },
+    termLabel: {
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+      fontWeight: MEDIUM_WEIGHT,
+    },
+    selectedTermLabel: {
+      color: theme.primaryForeground,
+      fontSize: theme.labelSize,
+      fontWeight: MEDIUM_WEIGHT,
+    },
+    planRow: {
+      flexDirection: ROW_DIRECTION,
+      flexWrap: 'wrap',
+      alignItems: 'stretch',
+      gap: theme.dialogGap,
+    },
+    planCard: {
+      flexGrow: 1,
+      flexShrink: 1,
+      flexBasis: cardBasis,
+      gap: theme.actionGap,
+      padding: theme.dialogGap,
+      borderRadius: theme.radiusMedium,
+    },
+    cardPlain: {
+      borderWidth: 0,
+      paddingHorizontal: 0,
+    },
+    cardBordered: {
+      borderWidth,
+      borderColor: theme.border,
+      backgroundColor: theme.card,
+    },
+    cardCompact: {
+      borderWidth,
+      borderColor: theme.border,
+      backgroundColor: theme.secondary,
+      padding: theme.buttonPaddingHorizontal,
+    },
+    cardFeatured: {
+      borderWidth: featuredBorderWidth,
+      borderColor: theme.primary,
+      backgroundColor: theme.secondary,
+      padding: theme.dialogPadding,
+    },
+    cardPaywall: {
+      // In the paywall column the row basis would become a fixed height.
+      flexGrow: 0,
+      flexShrink: 0,
+      flexBasis: 'auto',
+      width: paywallWidth,
+      maxWidth: '100%',
+      alignSelf: CENTER_ALIGN,
+      borderWidth,
+      borderColor: theme.primary,
+      backgroundColor: theme.card,
+      gap: theme.dialogGap,
+    },
+    planCardSelected: {
+      borderColor: theme.ring,
+    },
+    paywallColumn: {
+      alignItems: CENTER_ALIGN,
+      gap: theme.dialogGap,
+    },
+    planHead: {
+      flexDirection: ROW_DIRECTION,
+      flexWrap: 'wrap',
+      alignItems: CENTER_ALIGN,
+      gap: theme.actionGap,
+    },
+    planName: {
+      color: theme.foreground,
+      fontSize: theme.titleSize,
+      fontWeight: STRONG_WEIGHT,
+    },
+    planDescription: {
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+    },
+    priceLine: {
+      gap: theme.switchInset,
+    },
+    planPrice: {
+      color: theme.foreground,
+      fontSize: theme.pageTitleSize,
+      fontWeight: STRONG_WEIGHT,
+    },
+    planCycle: {
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+    },
+    planFeatures: {
+      flexGrow: 1,
+      gap: theme.actionGap,
+      marginBottom: theme.actionGap,
+    },
+    table: {
+      borderWidth,
+      borderColor: theme.border,
+      borderRadius: theme.radiusMedium,
+      overflow: 'hidden',
+    },
+    tableHead: {
+      flexDirection: ROW_DIRECTION,
+      backgroundColor: theme.secondary,
+    },
+    tableRow: {
+      flexDirection: ROW_DIRECTION,
+      borderTopWidth: borderWidth,
+      borderColor: theme.border,
+    },
+    tableLabelCell: {
+      flexGrow: 1,
+      flexShrink: 1,
+      flexBasis: cardBasis,
+      padding: theme.buttonPaddingHorizontal,
+    },
+    tableHeadCell: {
+      flexGrow: 1,
+      flexShrink: 1,
+      flexBasis: cardBasis,
+      padding: theme.buttonPaddingHorizontal,
+      gap: theme.switchInset,
+    },
+    tablePlanName: {
+      color: theme.foreground,
+      fontSize: theme.labelSize,
+      fontWeight: STRONG_WEIGHT,
+    },
+    tablePlanPrice: {
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+    },
+    tableRowLabel: {
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+    },
+    tableValue: {
+      flexGrow: 1,
+      flexShrink: 1,
+      flexBasis: cardBasis,
+      padding: theme.buttonPaddingHorizontal,
+      color: theme.foreground,
+      fontSize: theme.labelSize,
+    },
+    tableValueEmphasis: {
+      color: theme.foreground,
+      fontWeight: STRONG_WEIGHT,
+    },
+  })
+
+  return looks
+}
+
+type Looks = ReturnType<typeof describeLooks>
 
 export function pickPlanPrice(plan: PricingPlan, term: PricingTermId): string {
   const isYearly = term == 'yearly'
@@ -1142,7 +1193,10 @@ export function pickPlanPrice(plan: PricingPlan, term: PricingTermId): string {
   return plan.monthlyPrice
 }
 
-function pickToneLook(tone: PricingTone | undefined): StyleProp<ViewStyle> {
+function pickToneLook(
+  tone: PricingTone | undefined,
+  looks: Looks,
+): StyleProp<ViewStyle> {
   const isBrand = tone == 'brand'
 
   if (isBrand) {
@@ -1152,7 +1206,10 @@ function pickToneLook(tone: PricingTone | undefined): StyleProp<ViewStyle> {
   return null
 }
 
-function pickCardPlate(arrangement: CardArrangement): StyleProp<ViewStyle> {
+function pickCardPlate(
+  arrangement: CardArrangement,
+  looks: Looks,
+): StyleProp<ViewStyle> {
   switch (arrangement) {
     case 'plain':
       return looks.cardPlain
@@ -1213,6 +1270,7 @@ function pickCardArrangement(
 function showSection(
   section: MarketingPricingSectionsProps,
   state: PricingState,
+  looks: Looks,
 ) {
   switch (section.variant) {
     case 'simpleIcon':
@@ -1220,15 +1278,15 @@ function showSection(
     case 'offsetIcon':
     case 'abstractAngles':
     case 'accentLine':
-      return showStatement(section, section.variant)
+      return showStatement(section, section.variant, looks)
 
     case 'dualCheck':
     case 'dualActions':
-      return showDual(section)
+      return showDual(section, looks)
 
     case 'banner':
     case 'badges':
-      return showBanner(section, state)
+      return showBanner(section, state, looks)
 
     case 'primaryCards01':
     case 'primaryCards02':
@@ -1241,10 +1299,12 @@ function showSection(
     case 'featuredCards03':
     case 'featuredCards04':
     case 'mobilePaywall':
-      return showCardSection(section, state)
+      return showCardSection(section, state, looks)
 
     case 'comparison01':
     case 'comparison02':
-      return showComparison(section, state)
+      return showComparison(section, state, looks)
   }
 }
+
+prepareLooks(describeLooks)

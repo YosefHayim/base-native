@@ -9,7 +9,8 @@ import {
 } from 'react-native'
 
 import { Entrance, type EntrancePreset } from './entrance'
-import { theme } from './theme'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks } from './theme-provider'
 
 interface CardProps {
   children: ReactNode
@@ -48,6 +49,8 @@ interface CardFooterProps {
 }
 
 export function Card({ children, style, entrance = 'rise' }: CardProps) {
+  const looks = useLooks(describeLooks)
+
   return (
     <Entrance preset={entrance} style={looks.fill}>
       <View style={[looks.card, style]}>{children}</View>
@@ -56,6 +59,7 @@ export function Card({ children, style, entrance = 'rise' }: CardProps) {
 }
 
 export function CardHeader({ children, style }: CardHeaderProps) {
+  const looks = useLooks(describeLooks)
   const hasAction = Children.toArray(children).some(
     function isCardAction(child) {
       return isValidElement(child) && child.type == CardAction
@@ -74,14 +78,20 @@ export function CardHeader({ children, style }: CardHeaderProps) {
 }
 
 export function CardTitle({ children, style }: CardTitleProps) {
+  const looks = useLooks(describeLooks)
+
   return <Text style={[looks.title, style]}>{children}</Text>
 }
 
 export function CardDescription({ children, style }: CardDescriptionProps) {
+  const looks = useLooks(describeLooks)
+
   return <Text style={[looks.description, style]}>{children}</Text>
 }
 
 export function CardAction({ children, style }: CardActionProps) {
+  const looks = useLooks(describeLooks)
+
   return <View style={[looks.action, style]}>{children}</View>
 }
 
@@ -96,6 +106,8 @@ export function CardContent({ children, style }: CardContentProps) {
 }
 
 export function CardFooter({ children, style }: CardFooterProps) {
+  const looks = useLooks(describeLooks)
+
   return <View style={[looks.footer, style]}>{children}</View>
 }
 
@@ -104,43 +116,49 @@ const ACTION_SLOT_WIDTH = 64
 
 const cardBorderWidth = 1
 
-const looks = StyleSheet.create({
-  fill: {
-    width: '100%',
-  },
-  card: {
-    flexDirection: 'column',
-    gap: theme.dialogGap,
-    width: '100%',
-    padding: theme.dialogPadding,
-    borderWidth: cardBorderWidth,
-    borderColor: theme.border,
-    borderRadius: theme.radiusLarge,
-    backgroundColor: theme.card,
-  },
-  header: {
-    gap: theme.captionGap,
-  },
-  headerWithAction: {
-    paddingEnd: ACTION_SLOT_WIDTH,
-  },
-  title: {
-    color: theme.foreground,
-    fontSize: theme.titleSize,
-    fontWeight: '600',
-  },
-  description: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-  },
-  action: {
-    position: 'absolute',
-    top: 0,
-    end: 0,
-  },
-  footer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: theme.actionGap,
-  },
-})
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    fill: {
+      width: '100%',
+    },
+    card: {
+      flexDirection: 'column',
+      gap: theme.dialogGap,
+      width: '100%',
+      padding: theme.dialogPadding,
+      borderWidth: cardBorderWidth,
+      borderColor: theme.border,
+      borderRadius: theme.radiusLarge,
+      backgroundColor: theme.card,
+    },
+    header: {
+      gap: theme.captionGap,
+    },
+    headerWithAction: {
+      paddingEnd: ACTION_SLOT_WIDTH,
+    },
+    title: {
+      color: theme.foreground,
+      fontSize: theme.titleSize,
+      fontWeight: '600',
+    },
+    description: {
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+    },
+    action: {
+      position: 'absolute',
+      top: 0,
+      end: 0,
+    },
+    footer: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: theme.actionGap,
+    },
+  })
+
+  return looks
+}
+
+prepareLooks(describeLooks)

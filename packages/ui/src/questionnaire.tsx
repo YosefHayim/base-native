@@ -24,7 +24,8 @@ import {
 } from 'react-native'
 
 import { CheckMark } from './check-mark'
-import { theme } from './theme'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
 
 interface QuestionnaireShare {
@@ -143,8 +144,7 @@ type QuestionnaireWriting = Pick<
   'onChangeText' | 'placeholder' | 'value'
 >
 
-type ActionWordsLook =
-  (typeof looks)['outlineWords'] | (typeof looks)['primaryWords']
+type ActionWordsLook = Looks['outlineWords'] | Looks['primaryWords']
 
 function wrapStep(nextIndex: number, node: ReactNode): StampPass {
   const stepIndex = nextIndex
@@ -160,17 +160,8 @@ function wrapStep(nextIndex: number, node: ReactNode): StampPass {
   }
 }
 
-function showChoiceChild(child: ReactNode) {
-  const isWords = typeof child == 'string'
-
-  if (isWords) {
-    return <Text style={looks.choiceLabel}>{child}</Text>
-  }
-
-  return child
-}
-
 function ChoiceMark({ isChosen }: ChoiceMarkProps) {
+  const looks = useLooks(describeLooks)
   const isMarkHidden = isChosen == false
 
   if (isMarkHidden) {
@@ -189,10 +180,11 @@ function ChoiceMark({ isChosen }: ChoiceMarkProps) {
 }
 
 function ActionWords({ children, tone }: ActionWordsProps) {
+  const looks = useLooks(describeLooks)
   const isWords = typeof children == 'string'
 
   if (isWords) {
-    const wordsLook = pickActionWordsLook(tone)
+    const wordsLook = pickActionWordsLook(tone, looks)
 
     return <Text style={wordsLook}>{children}</Text>
   }
@@ -207,19 +199,24 @@ function ActionButton({
   style,
   tone,
 }: ActionButtonProps) {
+  const looks = useLooks(describeLooks)
+
   function pickPressStyle(
     pressed: PressableStateCallbackType,
   ): StyleProp<ViewStyle> {
     switch (tone) {
       case 'outline':
-        return pickOutlinePressLook({
-          isDisabled,
-          isPressed: pressed.pressed,
-          style,
-        })
+        return pickOutlinePressLook(
+          {
+            isDisabled,
+            isPressed: pressed.pressed,
+            style,
+          },
+          looks,
+        )
 
       case 'primary':
-        return pickPrimaryPressLook(pressed.pressed, style)
+        return pickPrimaryPressLook(pressed.pressed, style, looks)
     }
   }
 
@@ -237,6 +234,7 @@ function ActionButton({
 }
 
 export function Questionnaire({ children, style }: QuestionnaireProps) {
+  const looks = useLooks(describeLooks)
   const [stepIndex, setStepIndex] = useState(0)
   const [answersByStep, setAnswersByStep] = useState<StepAnswers>({})
   const stamped = stampSteps(children)
@@ -307,6 +305,7 @@ export function QuestionnaireProgress({
   children,
   style,
 }: QuestionnaireProgressProps) {
+  const looks = useLooks(describeLooks)
   const shared = useQuestionnaireShare()
   const progressText = readProgressText(
     children,
@@ -318,6 +317,7 @@ export function QuestionnaireProgress({
 }
 
 export function QuestionnaireItem({ children, style }: QuestionnaireItemProps) {
+  const looks = useLooks(describeLooks)
   const shared = useQuestionnaireShare()
   const stepIndex = useStepIndex()
   const isMotionReduced = useReducedMotion()
@@ -357,6 +357,8 @@ export function QuestionnaireTitle({
   children,
   style,
 }: QuestionnaireTitleProps) {
+  const looks = useLooks(describeLooks)
+
   return <Text style={[looks.title, style]}>{children}</Text>
 }
 
@@ -364,6 +366,8 @@ export function QuestionnaireDescription({
   children,
   style,
 }: QuestionnaireDescriptionProps) {
+  const looks = useLooks(describeLooks)
+
   return <Text style={[looks.description, style]}>{children}</Text>
 }
 
@@ -371,6 +375,8 @@ export function QuestionnaireChoices({
   children,
   style,
 }: QuestionnaireChoicesProps) {
+  const looks = useLooks(describeLooks)
+
   return (
     <View accessibilityRole="radiogroup" style={[looks.choices, style]}>
       {children}
@@ -383,6 +389,7 @@ export function QuestionnaireChoice({
   style,
   value: choice,
 }: QuestionnaireChoiceProps) {
+  const looks = useLooks(describeLooks)
   const shared = useQuestionnaireShare()
   const stepIndex = useStepIndex()
   const stored = shared.readAnswer(stepIndex)
@@ -403,7 +410,7 @@ export function QuestionnaireChoice({
   }
 
   function pickPressedChoiceLook({ pressed }: PressableStateCallbackType) {
-    return pickChoiceLook({ isChosen, isPressed: pressed, style })
+    return pickChoiceLook({ isChosen, isPressed: pressed, style }, looks)
   }
 
   return (
@@ -420,7 +427,13 @@ export function QuestionnaireChoice({
 
       <ChoiceMark isChosen={isChosen} />
       <View style={looks.choiceWords}>
-        {Children.map(children, showChoiceChild)}
+        {Children.map(children, function showChoiceChild(child) {
+          if (typeof child == 'string') {
+            return <Text style={looks.choiceLabel}>{child}</Text>
+          }
+
+          return child
+        })}
       </View>
     </Pressable>
   )
@@ -430,6 +443,8 @@ export function QuestionnaireChoiceDescription({
   children,
   style,
 }: QuestionnaireChoiceDescriptionProps) {
+  const looks = useLooks(describeLooks)
+
   return <Text style={[looks.choiceDetail, style]}>{children}</Text>
 }
 
@@ -439,6 +454,8 @@ export function QuestionnaireInput({
   style,
   value: typed,
 }: QuestionnaireInputProps) {
+  const looks = useLooks(describeLooks)
+  const theme = useTheme()
   const withTyped = includeTyped({}, typed)
   const withChange = includeChange(withTyped, onChangeText)
   const writing = includePlaceholder(withChange, placeholder)
@@ -456,6 +473,7 @@ export function QuestionnaireError({
   children,
   style,
 }: QuestionnaireErrorProps) {
+  const looks = useLooks(describeLooks)
   const isChildrenMissing = children == null
 
   if (isChildrenMissing) {
@@ -469,6 +487,8 @@ export function QuestionnaireActions({
   children,
   style,
 }: QuestionnaireActionsProps) {
+  const looks = useLooks(describeLooks)
+
   return <View style={[looks.actions, style]}>{children}</View>
 }
 
@@ -571,146 +591,152 @@ const HAIRLINE_WIDTH = 1
 const LABEL_WEIGHT = '500' as const
 const TITLE_WEIGHT = '600' as const
 
-const looks = StyleSheet.create({
-  root: {
-    flexDirection: 'column',
-    gap: theme.dialogGap,
-    width: '100%',
-  },
-  progress: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-    fontWeight: LABEL_WEIGHT,
-  },
-  step: {
-    flexDirection: 'column',
-    gap: theme.dialogGap,
-  },
-  title: {
-    color: theme.foreground,
-    fontSize: theme.titleSize,
-    fontWeight: TITLE_WEIGHT,
-  },
-  description: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-  },
-  choices: {
-    flexDirection: 'column',
-    gap: theme.actionGap,
-  },
-  choice: {
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-    gap: theme.actionGap,
-    minHeight: theme.controlHeight,
-    paddingVertical: theme.actionGap,
-    paddingHorizontal: theme.fieldPaddingHorizontal,
-    borderWidth: HAIRLINE_WIDTH,
-    borderColor: theme.border,
-    borderRadius: theme.radiusMedium,
-    overflow: 'hidden',
-    backgroundColor: theme.transparent,
-  },
-  choiceFill: {
-    position: 'absolute',
-    top: 0,
-    right: 0,
-    bottom: 0,
-    left: 0,
-    backgroundColor: theme.accent,
-    borderRadius: theme.radiusMedium,
-  },
-  markSlot: {
-    width: theme.switchThumb,
-    height: theme.switchThumb,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  emptyMark: {
-    width: 16,
-    height: 16,
-    borderRadius: 8,
-    borderWidth: HAIRLINE_WIDTH,
-    borderColor: theme.ring,
-  },
-  choiceChosen: {
-    borderColor: theme.foreground,
-  },
-  choicePressed: {
-    opacity: 0.7,
-  },
-  choiceWords: {
-    flexGrow: 1,
-    flexShrink: 1,
-    gap: theme.captionGap,
-  },
-  choiceLabel: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-    lineHeight: theme.switchThumb,
-    fontWeight: LABEL_WEIGHT,
-  },
-  choiceDetail: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-  },
-  field: {
-    width: '100%',
-    height: theme.controlHeight,
-    paddingHorizontal: theme.fieldPaddingHorizontal,
-    borderWidth: HAIRLINE_WIDTH,
-    borderColor: theme.input,
-    borderRadius: theme.radiusMedium,
-    backgroundColor: theme.background,
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-  },
-  error: {
-    color: theme.destructive,
-    fontSize: theme.labelSize,
-  },
-  actions: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    width: '100%',
-  },
-  action: {
-    height: theme.controlHeight,
-    paddingHorizontal: theme.buttonPaddingHorizontal,
-    borderRadius: theme.radiusMedium,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  outlinePlate: {
-    backgroundColor: theme.background,
-    borderWidth: HAIRLINE_WIDTH,
-    borderColor: theme.border,
-  },
-  outlinePressed: {
-    backgroundColor: theme.accent,
-  },
-  primaryPlate: {
-    backgroundColor: theme.primary,
-  },
-  primaryPressed: {
-    backgroundColor: theme.primaryPressed,
-  },
-  outlineWords: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-    fontWeight: LABEL_WEIGHT,
-  },
-  primaryWords: {
-    color: theme.primaryForeground,
-    fontSize: theme.labelSize,
-    fontWeight: LABEL_WEIGHT,
-  },
-  disabled: {
-    opacity: theme.disabledOpacity,
-  },
-})
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    root: {
+      flexDirection: 'column',
+      gap: theme.dialogGap,
+      width: '100%',
+    },
+    progress: {
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+      fontWeight: LABEL_WEIGHT,
+    },
+    step: {
+      flexDirection: 'column',
+      gap: theme.dialogGap,
+    },
+    title: {
+      color: theme.foreground,
+      fontSize: theme.titleSize,
+      fontWeight: TITLE_WEIGHT,
+    },
+    description: {
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+    },
+    choices: {
+      flexDirection: 'column',
+      gap: theme.actionGap,
+    },
+    choice: {
+      flexDirection: 'row',
+      alignItems: 'flex-start',
+      gap: theme.actionGap,
+      minHeight: theme.controlHeight,
+      paddingVertical: theme.actionGap,
+      paddingHorizontal: theme.fieldPaddingHorizontal,
+      borderWidth: HAIRLINE_WIDTH,
+      borderColor: theme.border,
+      borderRadius: theme.radiusMedium,
+      overflow: 'hidden',
+      backgroundColor: theme.transparent,
+    },
+    choiceFill: {
+      position: 'absolute',
+      top: 0,
+      right: 0,
+      bottom: 0,
+      left: 0,
+      backgroundColor: theme.accent,
+      borderRadius: theme.radiusMedium,
+    },
+    markSlot: {
+      width: theme.switchThumb,
+      height: theme.switchThumb,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    emptyMark: {
+      width: 16,
+      height: 16,
+      borderRadius: 8,
+      borderWidth: HAIRLINE_WIDTH,
+      borderColor: theme.ring,
+    },
+    choiceChosen: {
+      borderColor: theme.primary,
+    },
+    choicePressed: {
+      opacity: 0.7,
+    },
+    choiceWords: {
+      flexGrow: 1,
+      flexShrink: 1,
+      gap: theme.captionGap,
+    },
+    choiceLabel: {
+      color: theme.foreground,
+      fontSize: theme.labelSize,
+      lineHeight: theme.switchThumb,
+      fontWeight: LABEL_WEIGHT,
+    },
+    choiceDetail: {
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+    },
+    field: {
+      width: '100%',
+      height: theme.controlHeight,
+      paddingHorizontal: theme.fieldPaddingHorizontal,
+      borderWidth: HAIRLINE_WIDTH,
+      borderColor: theme.input,
+      borderRadius: theme.radiusMedium,
+      backgroundColor: theme.background,
+      color: theme.foreground,
+      fontSize: theme.labelSize,
+    },
+    error: {
+      color: theme.destructive,
+      fontSize: theme.labelSize,
+    },
+    actions: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      width: '100%',
+    },
+    action: {
+      height: theme.controlHeight,
+      paddingHorizontal: theme.buttonPaddingHorizontal,
+      borderRadius: theme.radiusMedium,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    outlinePlate: {
+      backgroundColor: theme.background,
+      borderWidth: HAIRLINE_WIDTH,
+      borderColor: theme.border,
+    },
+    outlinePressed: {
+      backgroundColor: theme.accent,
+    },
+    primaryPlate: {
+      backgroundColor: theme.primary,
+    },
+    primaryPressed: {
+      backgroundColor: theme.primaryPressed,
+    },
+    outlineWords: {
+      color: theme.foreground,
+      fontSize: theme.labelSize,
+      fontWeight: LABEL_WEIGHT,
+    },
+    primaryWords: {
+      color: theme.primaryForeground,
+      fontSize: theme.labelSize,
+      fontWeight: LABEL_WEIGHT,
+    },
+    disabled: {
+      opacity: theme.disabledOpacity,
+    },
+  })
+
+  return looks
+}
+
+type Looks = ReturnType<typeof describeLooks>
 
 // Count steps from the element tree so progress knows the total before paint.
 function isStampableElement(
@@ -955,11 +981,10 @@ function fadeChosenFill(fill: Animated.Value, isChosen: boolean) {
   fade.start()
 }
 
-function pickChoiceLook({
-  isChosen,
-  isPressed,
-  style,
-}: ChoicePress): StyleProp<ViewStyle> {
+function pickChoiceLook(
+  { isChosen, isPressed, style }: ChoicePress,
+  looks: Looks,
+): StyleProp<ViewStyle> {
   if (isPressed) {
     return [looks.choice, looks.choicePressed, style]
   }
@@ -971,7 +996,10 @@ function pickChoiceLook({
   return [looks.choice, style]
 }
 
-function pickOutlinePressLook(plate: OutlinePress): StyleProp<ViewStyle> {
+function pickOutlinePressLook(
+  plate: OutlinePress,
+  looks: Looks,
+): StyleProp<ViewStyle> {
   const isBlocked = plate.isDisabled
 
   if (isBlocked) {
@@ -990,6 +1018,7 @@ function pickOutlinePressLook(plate: OutlinePress): StyleProp<ViewStyle> {
 function pickPrimaryPressLook(
   isPressed: boolean,
   style: StyleProp<ViewStyle> | undefined,
+  looks: Looks,
 ): StyleProp<ViewStyle> {
   const isPlatePressed = isPressed
 
@@ -1000,7 +1029,7 @@ function pickPrimaryPressLook(
   return [looks.action, looks.primaryPlate, style]
 }
 
-function pickActionWordsLook(tone: ActionTone): ActionWordsLook {
+function pickActionWordsLook(tone: ActionTone, looks: Looks): ActionWordsLook {
   switch (tone) {
     case 'outline':
       return looks.outlineWords
@@ -1087,3 +1116,5 @@ const STEP_SLIDE_DISTANCE = 8
 
 const QuestionnaireShareSlot = createContext<QuestionnaireShare | null>(null)
 const QuestionnaireStepSlot = createContext<number | null>(null)
+
+prepareLooks(describeLooks)

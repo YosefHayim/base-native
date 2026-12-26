@@ -2,7 +2,8 @@ import { StyleSheet, Text, View } from 'react-native'
 import Svg, { Path, Rect } from 'react-native-svg'
 
 import { Entrance, type EntrancePreset } from './entrance'
-import { theme } from './theme'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
 interface CreditCardProps {
   company: string
@@ -21,6 +22,7 @@ export function CreditCard({
   width,
   entrance = 'rise',
 }: CreditCardProps) {
+  const looks = useLooks(describeLooks)
   const defaultCardWidth = 280
   // The ISO ID-1 size of a bank card, height over width.
   const cardHeightRatio = 53.98 / 85.6
@@ -62,12 +64,14 @@ export function CreditCard({
 }
 
 function ContactlessMark() {
+  const theme = useTheme()
+
   return (
     <Svg height={18} viewBox="0 0 16 18" width={16}>
       <Path
         d="M2 6 Q4.5 9 2 12 M6 3.5 Q10.5 9 6 14.5 M10 1 Q16.5 9 10 17"
         fill="none"
-        stroke={theme.primaryForeground}
+        stroke={theme.background}
         strokeLinecap="round"
         strokeWidth={1.5}
       />
@@ -76,6 +80,8 @@ function ContactlessMark() {
 }
 
 function CardChip() {
+  const theme = useTheme()
+
   return (
     <Svg height={28} viewBox="0 0 38 28" width={38}>
       <Rect fill={theme.switchTrack} height={28} rx={6} width={38} />
@@ -89,84 +95,89 @@ function CardChip() {
   )
 }
 
-const CARD_CORNER = 16
 const SOFT_INK_OPACITY = 0.72
 const GLOW_OPACITY = 0.07
 const LARGE_GLOW_SIZE = 240
 const SMALL_GLOW_SIZE = 160
 
-const looks = StyleSheet.create({
-  card: {
-    overflow: 'hidden',
-    justifyContent: 'space-between',
-    padding: 20,
-    maxWidth: '100%',
-    borderWidth: 1,
-    borderColor: theme.border,
-    borderRadius: CARD_CORNER,
-    backgroundColor: theme.foreground,
-  },
-  largeGlow: {
-    position: 'absolute',
-    top: -130,
-    end: -60,
-    width: LARGE_GLOW_SIZE,
-    height: LARGE_GLOW_SIZE,
-    borderRadius: LARGE_GLOW_SIZE / 2,
-    backgroundColor: theme.primaryForeground,
-    opacity: GLOW_OPACITY,
-  },
-  smallGlow: {
-    position: 'absolute',
-    bottom: -110,
-    end: 30,
-    width: SMALL_GLOW_SIZE,
-    height: SMALL_GLOW_SIZE,
-    borderRadius: SMALL_GLOW_SIZE / 2,
-    backgroundColor: theme.primaryForeground,
-    opacity: GLOW_OPACITY,
-  },
-  header: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    gap: theme.actionGap,
-  },
-  company: {
-    flexShrink: 1,
-    color: theme.primaryForeground,
-    fontSize: theme.bodySize,
-    fontWeight: '600',
-    letterSpacing: -0.2,
-  },
-  footer: {
-    gap: 10,
-  },
-  digits: {
-    color: theme.primaryForeground,
-    fontSize: 17,
-    fontVariant: ['tabular-nums'],
-    letterSpacing: 1.5,
-  },
-  ownerRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    gap: theme.dialogGap,
-  },
-  holder: {
-    flexShrink: 1,
-    color: theme.primaryForeground,
-    fontSize: 12,
-    letterSpacing: 1,
-    opacity: SOFT_INK_OPACITY,
-    textTransform: 'uppercase',
-  },
-  expiry: {
-    color: theme.primaryForeground,
-    fontSize: 12,
-    fontVariant: ['tabular-nums'],
-    letterSpacing: 1,
-    opacity: SOFT_INK_OPACITY,
-  },
-})
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    card: {
+      overflow: 'hidden',
+      justifyContent: 'space-between',
+      padding: 20,
+      maxWidth: '100%',
+      borderWidth: 1,
+      borderColor: theme.border,
+      borderRadius: theme.radiusExtraLarge,
+      backgroundColor: theme.foreground,
+    },
+    largeGlow: {
+      position: 'absolute',
+      top: -130,
+      end: -60,
+      width: LARGE_GLOW_SIZE,
+      height: LARGE_GLOW_SIZE,
+      borderRadius: LARGE_GLOW_SIZE / 2,
+      backgroundColor: theme.background,
+      opacity: GLOW_OPACITY,
+    },
+    smallGlow: {
+      position: 'absolute',
+      bottom: -110,
+      end: 30,
+      width: SMALL_GLOW_SIZE,
+      height: SMALL_GLOW_SIZE,
+      borderRadius: SMALL_GLOW_SIZE / 2,
+      backgroundColor: theme.background,
+      opacity: GLOW_OPACITY,
+    },
+    header: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      gap: theme.actionGap,
+    },
+    company: {
+      flexShrink: 1,
+      color: theme.background,
+      fontSize: theme.bodySize,
+      fontWeight: '600',
+      letterSpacing: -0.2,
+    },
+    footer: {
+      gap: 10,
+    },
+    digits: {
+      color: theme.background,
+      fontSize: 17,
+      fontVariant: ['tabular-nums'],
+      letterSpacing: 1.5,
+    },
+    ownerRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      gap: theme.dialogGap,
+    },
+    holder: {
+      flexShrink: 1,
+      color: theme.background,
+      fontSize: 12,
+      letterSpacing: 1,
+      opacity: SOFT_INK_OPACITY,
+      textTransform: 'uppercase',
+    },
+    expiry: {
+      color: theme.background,
+      fontSize: 12,
+      fontVariant: ['tabular-nums'],
+      letterSpacing: 1,
+      opacity: SOFT_INK_OPACITY,
+    },
+  })
+
+  return looks
+}
+
+prepareLooks(describeLooks)

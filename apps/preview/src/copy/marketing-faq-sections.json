@@ -33,9 +33,9 @@
   "accordionTitle": "Accordion",
   "accordionNote": "A press opens the answer. List and numbered keep one answer open; cards and split keep several.",
   "simpleBrandTitle": "Simple brand",
-  "simpleBrandNote": "The four simple designs on a dark brand panel.",
+  "simpleBrandNote": "The four simple designs on your brand color.",
   "accordionBrandTitle": "Accordion brand",
-  "accordionBrandNote": "The four accordion designs on a dark brand panel.",
+  "accordionBrandNote": "The four accordion designs on your brand color.",
   "ordersItems": [
     {
       "id": "delivery",

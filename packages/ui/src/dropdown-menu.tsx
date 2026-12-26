@@ -21,7 +21,8 @@ import {
 import { CheckMark } from './check-mark'
 import { Entrance, type EntrancePreset } from './entrance'
 import { ChevronRightMark } from './marks'
-import { theme } from './theme'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useControlledOpen } from './use-controlled-open'
 
 type MenuChecked = boolean | 'indeterminate'
@@ -198,6 +199,7 @@ function MenuWords({ children, tone }: MenuWordsProps) {
 }
 
 function MenuCheckMark({ isShown }: MenuCheckMarkProps) {
+  const looks = useLooks(describeLooks)
   const isHidden = isShown == false
 
   if (isHidden) {
@@ -212,6 +214,7 @@ function MenuCheckMark({ isShown }: MenuCheckMarkProps) {
 }
 
 function MenuRadioMark({ isSelected }: MenuRadioMarkProps) {
+  const looks = useLooks(describeLooks)
   const isHidden = isSelected == false
 
   if (isHidden) {
@@ -226,7 +229,8 @@ function MenuRadioMark({ isSelected }: MenuRadioMarkProps) {
 }
 
 function MenuFlowCard({ children, sideOffset, style }: MenuFlowCardProps) {
-  const flowGap = createFlowGap(sideOffset)
+  const looks = useLooks(describeLooks)
+  const flowGap = createFlowGap(sideOffset, looks)
 
   return (
     <View accessibilityRole="menu" style={[looks.card, flowGap, style]}>
@@ -242,6 +246,7 @@ function MenuAnchoredCard({
   sideOffset,
   style,
 }: MenuAnchoredCardProps) {
+  const looks = useLooks(describeLooks)
   const anchorLook = createAnchorLook(anchor, sideOffset)
 
   return (
@@ -269,6 +274,7 @@ export function DropdownMenu({
   style,
   entrance = 'rise',
 }: DropdownMenuProps) {
+  const looks = useLooks(describeLooks)
   const [storedAnchor, setStoredAnchor] = useState<MenuAnchor | null>(null)
   const { isOpen, changeOpen } = useControlledOpen(
     open,
@@ -306,6 +312,7 @@ export function DropdownMenuTrigger({
   children,
   style,
 }: DropdownMenuTriggerProps) {
+  const looks = useLooks(describeLooks)
   const menuOpen = useMenuOpen()
   const triggerRef = useRef<PressableInstance | null>(null)
 
@@ -398,6 +405,8 @@ export function DropdownMenuContent({
 }
 
 export function DropdownMenuGroup({ children, style }: DropdownMenuGroupProps) {
+  const looks = useLooks(describeLooks)
+
   return <View style={[looks.group, style]}>{children}</View>
 }
 
@@ -406,7 +415,8 @@ export function DropdownMenuLabel({
   inset = false,
   style,
 }: DropdownMenuLabelProps) {
-  const labelLook = pickLabelLook(inset, style)
+  const looks = useLooks(describeLooks)
+  const labelLook = pickLabelLook(inset, style, looks)
 
   return <Text style={labelLook}>{children}</Text>
 }
@@ -419,8 +429,9 @@ export function DropdownMenuItem({
   onSelect,
   style,
 }: DropdownMenuItemProps) {
+  const looks = useLooks(describeLooks)
   const menuOpen = useMenuOpen()
-  const tone = pickRowTone(variant)
+  const tone = pickRowTone(variant, looks)
 
   function publishSelect() {
     const isMissingSelect = onSelect == null
@@ -444,12 +455,15 @@ export function DropdownMenuItem({
   }
 
   function pickRowFace({ pressed }: MenuFaceProps) {
-    return pickRowLook({
-      pressed,
-      isDisabled: disabled,
-      isInset: inset,
-      rowStyle: style,
-    })
+    return pickRowLook(
+      {
+        pressed,
+        isDisabled: disabled,
+        isInset: inset,
+        rowStyle: style,
+      },
+      looks,
+    )
   }
 
   return (
@@ -472,6 +486,7 @@ export function DropdownMenuCheckboxItem({
   disabled = false,
   style,
 }: DropdownMenuCheckboxItemProps) {
+  const looks = useLooks(describeLooks)
   const accessibilityChecked = pickCheckboxAccessibility(checked)
   const isCheckShown = shouldShowCheck(checked)
 
@@ -494,12 +509,15 @@ export function DropdownMenuCheckboxItem({
   }
 
   function pickCheckboxFace({ pressed }: MenuFaceProps) {
-    return pickRowLook({
-      pressed,
-      isDisabled: disabled,
-      isInset: false,
-      rowStyle: style,
-    })
+    return pickRowLook(
+      {
+        pressed,
+        isDisabled: disabled,
+        isInset: false,
+        rowStyle: style,
+      },
+      looks,
+    )
   }
 
   return (
@@ -523,6 +541,7 @@ export function DropdownMenuRadioGroup({
   children,
   style,
 }: DropdownMenuRadioGroupProps) {
+  const looks = useLooks(describeLooks)
   const [storedChoice, setStoredChoice] = useState<string | null>(null)
   const shownChoice = selectedChoice ?? storedChoice
 
@@ -560,6 +579,7 @@ export function DropdownMenuRadioItem({
   disabled = false,
   style,
 }: DropdownMenuRadioItemProps) {
+  const looks = useLooks(describeLooks)
   const selection = useMenuRadio()
   const isSelected = selection.shownChoice == choice
 
@@ -574,12 +594,15 @@ export function DropdownMenuRadioItem({
   }
 
   function pickRadioFace({ pressed }: MenuFaceProps) {
-    return pickRowLook({
-      pressed,
-      isDisabled: disabled,
-      isInset: false,
-      rowStyle: style,
-    })
+    return pickRowLook(
+      {
+        pressed,
+        isDisabled: disabled,
+        isInset: false,
+        rowStyle: style,
+      },
+      looks,
+    )
   }
 
   return (
@@ -598,6 +621,8 @@ export function DropdownMenuRadioItem({
 }
 
 export function DropdownMenuSeparator({ style }: DropdownMenuSeparatorProps) {
+  const looks = useLooks(describeLooks)
+
   return (
     <View
       accessibilityRole="none"
@@ -611,6 +636,8 @@ export function DropdownMenuShortcut({
   children,
   style,
 }: DropdownMenuShortcutProps) {
+  const looks = useLooks(describeLooks)
+
   return <Text style={[looks.endNote, style]}>{children}</Text>
 }
 
@@ -621,6 +648,7 @@ export function DropdownMenuSub({
   children,
   style,
 }: DropdownMenuSubProps) {
+  const looks = useLooks(describeLooks)
   const { isOpen, changeOpen } = useControlledOpen(
     open,
     defaultOpen,
@@ -644,6 +672,8 @@ export function DropdownMenuSubTrigger({
   inset = false,
   style,
 }: DropdownMenuSubTriggerProps) {
+  const looks = useLooks(describeLooks)
+  const theme = useTheme()
   const subOpen = useSubOpen()
 
   function handleSubTriggerPress() {
@@ -653,12 +683,15 @@ export function DropdownMenuSubTrigger({
   }
 
   function pickSubTriggerFace({ pressed }: MenuFaceProps) {
-    return pickRowLook({
-      pressed,
-      isDisabled: false,
-      isInset: inset,
-      rowStyle: style,
-    })
+    return pickRowLook(
+      {
+        pressed,
+        isDisabled: false,
+        isInset: inset,
+        rowStyle: style,
+      },
+      looks,
+    )
   }
 
   return (
@@ -681,6 +714,7 @@ export function DropdownMenuSubContent({
   children,
   style,
 }: DropdownMenuSubContentProps) {
+  const looks = useLooks(describeLooks)
   const subOpen = useSubOpen()
   const isClosed = subOpen.isOpen == false
 
@@ -697,116 +731,120 @@ export function DropdownMenuSubContent({
 
 const INSET_PADDING_START = 32
 const MENU_SIDE_OFFSET = 4
-const RADIO_MARK_SIZE = theme.switchThumb / 2
 
 const menuMinWidth = 128
 const menuBorderWidth = 1
 const separatorThickness = 1
-const radioMarkRadius = RADIO_MARK_SIZE / 2
 
-const PANEL_RADIUS = 14
+function describeLooks(theme: Theme) {
+  const radioMarkSize = theme.switchThumb / 2
 
-const looks = StyleSheet.create({
-  root: {
-    alignItems: 'flex-start',
-    flexDirection: 'column',
-  },
-  trigger: {
-    alignSelf: 'flex-start',
-    justifyContent: 'center',
-    minHeight: theme.controlHeight,
-  },
-  dismissFrame: {
-    flex: 1,
-  },
-  dismissFill: {
-    ...StyleSheet.absoluteFill,
-    backgroundColor: theme.transparent,
-  },
-  card: {
-    flexDirection: 'column',
-    minWidth: menuMinWidth,
-    backgroundColor: theme.background,
-    borderColor: theme.border,
-    borderWidth: menuBorderWidth,
-    borderRadius: PANEL_RADIUS,
-    boxShadow: theme.panelShadow,
-    padding: theme.actionGap,
-  },
-  flowGap: {
-    marginTop: MENU_SIDE_OFFSET,
-  },
-  separator: {
-    marginVertical: theme.captionGap,
-    height: separatorThickness,
-    width: '100%',
-    backgroundColor: theme.border,
-  },
-  group: {
-    width: '100%',
-  },
-  sub: {
-    width: '100%',
-  },
-  row: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: theme.actionGap,
-    width: '100%',
-    paddingHorizontal: theme.actionGap,
-    paddingVertical: theme.captionGap,
-    borderRadius: theme.radiusMedium,
-  },
-  pressedRow: {
-    backgroundColor: theme.accent,
-  },
-  disabled: {
-    opacity: theme.disabledOpacity,
-  },
-  inset: {
-    paddingStart: INSET_PADDING_START,
-  },
-  toneDefault: {
-    color: theme.foreground,
-    flexShrink: 1,
-    fontSize: theme.labelSize,
-  },
-  toneDestructive: {
-    color: theme.destructive,
-    flexShrink: 1,
-    fontSize: theme.labelSize,
-  },
-  label: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-    fontWeight: '500',
-    paddingHorizontal: theme.actionGap,
-    paddingVertical: theme.captionGap,
-  },
-  labelInset: {
-    paddingStart: INSET_PADDING_START,
-  },
-  endNote: {
-    marginStart: 'auto',
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-  },
-  endIcon: {
-    marginStart: 'auto',
-  },
-  markSlot: {
-    width: theme.switchThumb,
-    height: theme.switchThumb,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  radioMark: {
-    width: RADIO_MARK_SIZE,
-    height: RADIO_MARK_SIZE,
-    borderRadius: radioMarkRadius,
-    backgroundColor: theme.primary,
-  },
-})
+  const looks = StyleSheet.create({
+    root: {
+      alignItems: 'flex-start',
+      flexDirection: 'column',
+    },
+    trigger: {
+      alignSelf: 'flex-start',
+      justifyContent: 'center',
+      minHeight: theme.controlHeight,
+    },
+    dismissFrame: {
+      flex: 1,
+    },
+    dismissFill: {
+      ...StyleSheet.absoluteFill,
+      backgroundColor: theme.transparent,
+    },
+    card: {
+      flexDirection: 'column',
+      minWidth: menuMinWidth,
+      backgroundColor: theme.background,
+      borderColor: theme.border,
+      borderWidth: menuBorderWidth,
+      borderRadius: theme.radiusPanel,
+      boxShadow: theme.panelShadow,
+      padding: theme.actionGap,
+    },
+    flowGap: {
+      marginTop: MENU_SIDE_OFFSET,
+    },
+    separator: {
+      marginVertical: theme.captionGap,
+      height: separatorThickness,
+      width: '100%',
+      backgroundColor: theme.border,
+    },
+    group: {
+      width: '100%',
+    },
+    sub: {
+      width: '100%',
+    },
+    row: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: theme.actionGap,
+      width: '100%',
+      paddingHorizontal: theme.actionGap,
+      paddingVertical: theme.captionGap,
+      borderRadius: theme.radiusMedium,
+    },
+    pressedRow: {
+      backgroundColor: theme.accent,
+    },
+    disabled: {
+      opacity: theme.disabledOpacity,
+    },
+    inset: {
+      paddingStart: INSET_PADDING_START,
+    },
+    toneDefault: {
+      color: theme.foreground,
+      flexShrink: 1,
+      fontSize: theme.labelSize,
+    },
+    toneDestructive: {
+      color: theme.destructive,
+      flexShrink: 1,
+      fontSize: theme.labelSize,
+    },
+    label: {
+      color: theme.foreground,
+      fontSize: theme.labelSize,
+      fontWeight: '500',
+      paddingHorizontal: theme.actionGap,
+      paddingVertical: theme.captionGap,
+    },
+    labelInset: {
+      paddingStart: INSET_PADDING_START,
+    },
+    endNote: {
+      marginStart: 'auto',
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+    },
+    endIcon: {
+      marginStart: 'auto',
+    },
+    markSlot: {
+      width: theme.switchThumb,
+      height: theme.switchThumb,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    radioMark: {
+      width: radioMarkSize,
+      height: radioMarkSize,
+      borderRadius: radioMarkSize / 2,
+      backgroundColor: theme.primary,
+    },
+  })
+
+  return looks
+}
+
+type Looks = ReturnType<typeof describeLooks>
 
 function isSameMenuAnchor(
   currentAnchor: MenuAnchor | null,
@@ -901,7 +939,7 @@ function shouldShowCheck(checked: MenuChecked) {
   return checked
 }
 
-function pickRowTone(variant: MenuRowVariant): TextStyle {
+function pickRowTone(variant: MenuRowVariant, looks: Looks): TextStyle {
   switch (variant) {
     case 'default':
       return looks.toneDefault
@@ -914,6 +952,7 @@ function pickRowTone(variant: MenuRowVariant): TextStyle {
 function pickRestingRow(
   isInset: boolean,
   rowStyle: StyleProp<ViewStyle> | undefined,
+  looks: Looks,
 ) {
   const hasInset = isInset
 
@@ -927,6 +966,7 @@ function pickRestingRow(
 function pickPressedRow(
   isInset: boolean,
   rowStyle: StyleProp<ViewStyle> | undefined,
+  looks: Looks,
 ) {
   const hasInset = isInset
 
@@ -940,6 +980,7 @@ function pickPressedRow(
 function pickBlockedRow(
   isInset: boolean,
   rowStyle: StyleProp<ViewStyle> | undefined,
+  looks: Looks,
 ) {
   const hasInset = isInset
 
@@ -950,25 +991,29 @@ function pickBlockedRow(
   return [looks.row, looks.disabled, rowStyle]
 }
 
-function pickRowLook({ pressed, isDisabled, isInset, rowStyle }: RowFace) {
+function pickRowLook(
+  { pressed, isDisabled, isInset, rowStyle }: RowFace,
+  looks: Looks,
+) {
   const isPressBlocked = isDisabled
 
   if (isPressBlocked) {
-    return pickBlockedRow(isInset, rowStyle)
+    return pickBlockedRow(isInset, rowStyle, looks)
   }
 
   const isPressed = pressed
 
   if (isPressed) {
-    return pickPressedRow(isInset, rowStyle)
+    return pickPressedRow(isInset, rowStyle, looks)
   }
 
-  return pickRestingRow(isInset, rowStyle)
+  return pickRestingRow(isInset, rowStyle, looks)
 }
 
 function pickLabelLook(
   isInset: boolean,
   labelStyle: StyleProp<TextStyle> | undefined,
+  looks: Looks,
 ) {
   const hasInset = isInset
 
@@ -979,7 +1024,7 @@ function pickLabelLook(
   return [looks.label, labelStyle]
 }
 
-function createFlowGap(sideOffset: number): StyleProp<ViewStyle> {
+function createFlowGap(sideOffset: number, looks: Looks): StyleProp<ViewStyle> {
   const isDefaultGap = sideOffset == MENU_SIDE_OFFSET
 
   if (isDefaultGap) {
@@ -1017,3 +1062,5 @@ const menuCardLayer = 1
 const sharedMenuOpen = createContext<MenuOpen | null>(null)
 const sharedSubOpen = createContext<MenuSubOpen | null>(null)
 const sharedMenuRadio = createContext<MenuRadioSelection | null>(null)
+
+prepareLooks(describeLooks)

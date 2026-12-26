@@ -18,7 +18,8 @@ import {
 import { CheckMark } from './check-mark'
 import { Entrance, type EntrancePreset } from './entrance'
 import { CloseMark, EllipsisMark, InfoMark, WarningMark } from './marks'
-import { theme } from './theme'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
 
 export type ToastPosition =
@@ -68,17 +69,15 @@ interface ToasterProps {
 type ToastListener = () => void
 
 type ToasterCorner =
-  | (typeof looks)['topLeft']
-  | (typeof looks)['topCenter']
-  | (typeof looks)['topRight']
-  | (typeof looks)['bottomLeft']
-  | (typeof looks)['bottomCenter']
-  | (typeof looks)['bottomRight']
+  | Looks['topLeft']
+  | Looks['topCenter']
+  | Looks['topRight']
+  | Looks['bottomLeft']
+  | Looks['bottomCenter']
+  | Looks['bottomRight']
 
 type ToastTextLook =
-  | (typeof looks)['message']
-  | (typeof looks)['errorText']
-  | (typeof looks)['destructiveText']
+  Looks['message'] | Looks['errorText'] | Looks['destructiveText']
 
 interface ToastFace {
   icon: ReactNode
@@ -115,6 +114,8 @@ function ToastDetail({ description, textLook }: ToastDetailProps) {
 }
 
 function ToastMark({ icon }: ToastMarkProps) {
+  const looks = useLooks(describeLooks)
+
   if (icon == null) {
     return null
   }
@@ -123,6 +124,7 @@ function ToastMark({ icon }: ToastMarkProps) {
 }
 
 function SonnerAction({ label, onActionPress }: SonnerActionProps) {
+  const looks = useLooks(describeLooks)
   const isLabelMissing = label == null
 
   if (isLabelMissing) {
@@ -159,6 +161,8 @@ function SonnerAction({ label, onActionPress }: SonnerActionProps) {
 }
 
 function ToastPlate({ duration, shownToast }: ToastPlateProps) {
+  const looks = useLooks(describeLooks)
+  const theme = useTheme()
   const isMotionReduced = useReducedMotion()
   const [opacity] = useState(createHiddenOpacity)
   const [slide] = useState(createEntranceSlide)
@@ -191,9 +195,9 @@ function ToastPlate({ duration, shownToast }: ToastPlateProps) {
     dismissToast(shownToast.id)
   }
 
-  const toastFace = pickToastFace(shownToast.kind)
-  const plateLook = readToastPlate(shownToast.kind)
-  const detailLook = readDetailLook(shownToast.kind)
+  const toastFace = pickToastFace(shownToast.kind, looks, theme)
+  const plateLook = readToastPlate(shownToast.kind, looks)
+  const detailLook = readDetailLook(shownToast.kind, looks)
   const entranceLook = { opacity, transform: [{ translateY: slide }] }
 
   return (
@@ -230,13 +234,14 @@ export function Toaster({
   style,
   entrance = 'rise',
 }: ToasterProps) {
+  const looks = useLooks(describeLooks)
   const shownToasts = useSyncExternalStore(
     subscribeToasts,
     readToastList,
     readToastList,
   )
 
-  const chosenCorner = pickToasterCorner(position)
+  const chosenCorner = pickToasterCorner(position, looks)
   const toasterLook = [looks.stack, chosenCorner, style]
 
   function showToastPlate(shownToast: ShownToast) {
@@ -258,134 +263,139 @@ export function Toaster({
 
 const toastBorderWidth = 1
 const toasterLayer = 1
-const toastRadius = 12
 const toastLineHeight = 20
 const toastMinWidth = 272
 
-const looks = StyleSheet.create({
-  stack: {
-    position: 'absolute',
-    zIndex: toasterLayer,
-    gap: theme.actionGap,
-  },
-  topLeft: {
-    top: theme.dialogPadding,
-    left: theme.dialogPadding,
-    alignItems: 'flex-start',
-  },
-  topCenter: {
-    top: theme.dialogPadding,
-    left: theme.dialogPadding,
-    right: theme.dialogPadding,
-    alignItems: 'center',
-  },
-  topRight: {
-    top: theme.dialogPadding,
-    right: theme.dialogPadding,
-    alignItems: 'flex-end',
-  },
-  bottomLeft: {
-    bottom: theme.dialogPadding,
-    left: theme.dialogPadding,
-    alignItems: 'flex-start',
-  },
-  bottomCenter: {
-    bottom: theme.dialogPadding,
-    left: theme.dialogPadding,
-    right: theme.dialogPadding,
-    alignItems: 'center',
-  },
-  bottomRight: {
-    bottom: theme.dialogPadding,
-    right: theme.dialogPadding,
-    alignItems: 'flex-end',
-  },
-  plate: {
-    // Without a floor the text wraps early inside a shrink-to-fit corner.
-    minWidth: toastMinWidth,
-    maxWidth: theme.dialogMaxWidth,
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-    gap: theme.actionGap,
-    paddingHorizontal: theme.buttonPaddingHorizontal,
-    paddingVertical: theme.buttonPaddingSmall,
-    borderWidth: toastBorderWidth,
-    borderRadius: toastRadius,
-    borderColor: theme.border,
-    backgroundColor: theme.card,
-  },
-  destructivePlate: {
-    borderColor: theme.destructive,
-    backgroundColor: theme.destructive,
-  },
-  lines: {
-    flexShrink: 1,
-    gap: 2,
-  },
-  iconSlot: {
-    width: toastLineHeight,
-    height: toastLineHeight,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  messagePress: {
-    flexShrink: 1,
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-    gap: theme.actionGap,
-  },
-  actionButton: {
-    alignSelf: 'center',
-    justifyContent: 'center',
-    minHeight: theme.controlHeightSmall,
-    paddingHorizontal: theme.buttonPaddingSmall,
-    borderWidth: toastBorderWidth,
-    borderColor: theme.border,
-    borderRadius: theme.radiusMedium,
-    backgroundColor: theme.card,
-  },
-  actionPressed: {
-    backgroundColor: theme.secondary,
-  },
-  actionLabel: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-    fontWeight: '500',
-  },
-  message: {
-    flexShrink: 1,
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-    fontWeight: '600',
-    lineHeight: toastLineHeight,
-  },
-  errorText: {
-    flexShrink: 1,
-    color: theme.destructive,
-    fontSize: theme.labelSize,
-    fontWeight: '600',
-    lineHeight: toastLineHeight,
-  },
-  destructiveText: {
-    flexShrink: 1,
-    color: theme.destructiveForeground,
-    fontSize: theme.labelSize,
-    fontWeight: '600',
-    lineHeight: toastLineHeight,
-  },
-  detail: {
-    flexShrink: 1,
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-    lineHeight: toastLineHeight,
-  },
-  destructiveDetail: {
-    flexShrink: 1,
-    color: theme.destructiveForeground,
-    fontSize: theme.labelSize,
-    lineHeight: toastLineHeight,
-  },
-})
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    stack: {
+      position: 'absolute',
+      zIndex: toasterLayer,
+      gap: theme.actionGap,
+    },
+    topLeft: {
+      top: theme.dialogPadding,
+      left: theme.dialogPadding,
+      alignItems: 'flex-start',
+    },
+    topCenter: {
+      top: theme.dialogPadding,
+      left: theme.dialogPadding,
+      right: theme.dialogPadding,
+      alignItems: 'center',
+    },
+    topRight: {
+      top: theme.dialogPadding,
+      right: theme.dialogPadding,
+      alignItems: 'flex-end',
+    },
+    bottomLeft: {
+      bottom: theme.dialogPadding,
+      left: theme.dialogPadding,
+      alignItems: 'flex-start',
+    },
+    bottomCenter: {
+      bottom: theme.dialogPadding,
+      left: theme.dialogPadding,
+      right: theme.dialogPadding,
+      alignItems: 'center',
+    },
+    bottomRight: {
+      bottom: theme.dialogPadding,
+      right: theme.dialogPadding,
+      alignItems: 'flex-end',
+    },
+    plate: {
+      // Without a floor the text wraps early inside a shrink-to-fit corner.
+      minWidth: toastMinWidth,
+      maxWidth: theme.dialogMaxWidth,
+      flexDirection: 'row',
+      alignItems: 'flex-start',
+      gap: theme.actionGap,
+      paddingHorizontal: theme.buttonPaddingHorizontal,
+      paddingVertical: theme.buttonPaddingSmall,
+      borderWidth: toastBorderWidth,
+      borderRadius: theme.radiusNotice,
+      borderColor: theme.border,
+      backgroundColor: theme.card,
+    },
+    destructivePlate: {
+      borderColor: theme.destructive,
+      backgroundColor: theme.destructive,
+    },
+    lines: {
+      flexShrink: 1,
+      gap: 2,
+    },
+    iconSlot: {
+      width: toastLineHeight,
+      height: toastLineHeight,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    messagePress: {
+      flexShrink: 1,
+      flexDirection: 'row',
+      alignItems: 'flex-start',
+      gap: theme.actionGap,
+    },
+    actionButton: {
+      alignSelf: 'center',
+      justifyContent: 'center',
+      minHeight: theme.controlHeightSmall,
+      paddingHorizontal: theme.buttonPaddingSmall,
+      borderWidth: toastBorderWidth,
+      borderColor: theme.border,
+      borderRadius: theme.radiusMedium,
+      backgroundColor: theme.card,
+    },
+    actionPressed: {
+      backgroundColor: theme.secondary,
+    },
+    actionLabel: {
+      color: theme.foreground,
+      fontSize: theme.labelSize,
+      fontWeight: '500',
+    },
+    message: {
+      flexShrink: 1,
+      color: theme.foreground,
+      fontSize: theme.labelSize,
+      fontWeight: '600',
+      lineHeight: toastLineHeight,
+    },
+    errorText: {
+      flexShrink: 1,
+      color: theme.destructive,
+      fontSize: theme.labelSize,
+      fontWeight: '600',
+      lineHeight: toastLineHeight,
+    },
+    destructiveText: {
+      flexShrink: 1,
+      color: theme.destructiveForeground,
+      fontSize: theme.labelSize,
+      fontWeight: '600',
+      lineHeight: toastLineHeight,
+    },
+    detail: {
+      flexShrink: 1,
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+      lineHeight: toastLineHeight,
+    },
+    destructiveDetail: {
+      flexShrink: 1,
+      color: theme.destructiveForeground,
+      fontSize: theme.labelSize,
+      lineHeight: toastLineHeight,
+    },
+  })
+
+  return looks
+}
+
+type Looks = ReturnType<typeof describeLooks>
 
 function createHiddenOpacity() {
   return new Animated.Value(0)
@@ -564,7 +574,7 @@ function showDestructiveToast(message: string, note?: ToastNote): string {
   return pushToast(message, 'destructive', note)
 }
 
-function readToastPlate(kind: ToastKind) {
+function readToastPlate(kind: ToastKind, looks: Looks) {
   const isDestructiveToast = kind == 'destructive'
 
   if (isDestructiveToast) {
@@ -574,7 +584,7 @@ function readToastPlate(kind: ToastKind) {
   return looks.plate
 }
 
-function readDetailLook(kind: ToastKind) {
+function readDetailLook(kind: ToastKind, looks: Looks) {
   if (kind == 'destructive') {
     return looks.destructiveDetail
   }
@@ -582,7 +592,10 @@ function readDetailLook(kind: ToastKind) {
   return looks.detail
 }
 
-function pickToasterCorner(position: ToastPosition): ToasterCorner {
+function pickToasterCorner(
+  position: ToastPosition,
+  looks: Looks,
+): ToasterCorner {
   switch (position) {
     case 'top-left':
       return looks.topLeft
@@ -604,7 +617,7 @@ function pickToasterCorner(position: ToastPosition): ToasterCorner {
   }
 }
 
-function pickToastFace(kind: ToastKind): ToastFace {
+function pickToastFace(kind: ToastKind, looks: Looks, theme: Theme): ToastFace {
   switch (kind) {
     case 'plain':
       return { icon: null, text: looks.message }
@@ -649,3 +662,5 @@ export const toast: ToastCaller = Object.assign(showPlainToast, {
 })
 
 const defaultToastDuration = 4000
+
+prepareLooks(describeLooks)

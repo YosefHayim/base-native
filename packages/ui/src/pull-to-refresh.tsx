@@ -23,7 +23,8 @@ import { CheckMark } from './check-mark'
 import { Entrance, type EntrancePreset } from './entrance'
 import { ChevronDownMark, ChevronUpMark } from './marks'
 import { Spinner } from './spinner'
-import { theme } from './theme'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
 
 type RefreshCall = () => void | Promise<void>
@@ -84,6 +85,7 @@ export function PullToRefresh({
   style,
   entrance = 'rise',
 }: PullToRefreshProps) {
+  const looks = useLooks(describeLooks)
   const isMotionReduced = useReducedMotion()
   const frozenPhase = readFrozenPhase(phase)
   const refreshCall = readRefreshCall(onRefresh)
@@ -498,7 +500,7 @@ export function PullToRefresh({
         }
         style={clipLook}
       >
-        <Animated.View style={[pickColumnLook(frozenPhase), travelLook]}>
+        <Animated.View style={[pickColumnLook(frozenPhase, looks), travelLook]}>
           <PullCue cues={cues} phase={shownPhase} />
           {children}
         </Animated.View>
@@ -542,6 +544,7 @@ export function pickPullPhase(gesture: PullGesture): PullPhase {
 }
 
 function PullCue({ phase, cues }: PullCueProps) {
+  const looks = useLooks(describeLooks)
   const cue = readCue(phase, cues)
   const isCueMissing = cue == null
 
@@ -549,7 +552,7 @@ function PullCue({ phase, cues }: PullCueProps) {
     return <View style={looks.cue} />
   }
 
-  const cueLook = pickCueLook(phase)
+  const cueLook = pickCueLook(phase, looks)
   const isRefreshing = phase == 'refreshing'
 
   return (
@@ -567,6 +570,8 @@ function PullCue({ phase, cues }: PullCueProps) {
 }
 
 function PullMark({ phase }: PullMarkProps) {
+  const theme = useTheme()
+
   switch (phase) {
     case 'idle':
       return null
@@ -592,39 +597,45 @@ const PULL_SLOP = 8
 const PULL_MOVE_MILLISECONDS = 180
 const DONE_HOLD_MILLISECONDS = 700
 
-const looks = StyleSheet.create({
-  clip: {
-    width: '100%',
-    overflow: 'hidden',
-    borderWidth: 1,
-    borderColor: theme.border,
-    borderRadius: theme.radiusMedium,
-    backgroundColor: theme.background,
-  },
-  column: {
-    marginTop: -PULL_READY_DISTANCE,
-    width: '100%',
-  },
-  columnOpen: {
-    marginTop: 0,
-    width: '100%',
-  },
-  cue: {
-    height: PULL_READY_DISTANCE,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: theme.actionGap,
-  },
-  cueQuiet: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-  },
-  cueArmed: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-  },
-})
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    clip: {
+      width: '100%',
+      overflow: 'hidden',
+      borderWidth: 1,
+      borderColor: theme.border,
+      borderRadius: theme.radiusMedium,
+      backgroundColor: theme.background,
+    },
+    column: {
+      marginTop: -PULL_READY_DISTANCE,
+      width: '100%',
+    },
+    columnOpen: {
+      marginTop: 0,
+      width: '100%',
+    },
+    cue: {
+      height: PULL_READY_DISTANCE,
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'center',
+      gap: theme.actionGap,
+    },
+    cueQuiet: {
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+    },
+    cueArmed: {
+      color: theme.foreground,
+      fontSize: theme.labelSize,
+    },
+  })
+
+  return looks
+}
+
+type Looks = ReturnType<typeof describeLooks>
 
 function readFrozenPhase(phase: PullPhase | undefined): PullPhase | null {
   const isMissing = phase == null
@@ -664,7 +675,7 @@ function isFrozenCueOpen(frozenPhase: PullPhase | null) {
   return true
 }
 
-function pickColumnLook(frozenPhase: PullPhase | null) {
+function pickColumnLook(frozenPhase: PullPhase | null, looks: Looks) {
   const showsCueInFlow = isFrozenCueOpen(frozenPhase)
 
   if (showsCueInFlow) {
@@ -706,7 +717,7 @@ function readCue(phase: PullPhase, cues: PullCues): string | null {
   }
 }
 
-function pickCueLook(phase: PullPhase) {
+function pickCueLook(phase: PullPhase, looks: Looks) {
   switch (phase) {
     case 'idle':
       return looks.cueQuiet
@@ -852,3 +863,5 @@ function readPullHandlers(
 
   return pan.panHandlers
 }
+
+prepareLooks(describeLooks)

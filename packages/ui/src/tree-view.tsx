@@ -10,10 +10,10 @@ import {
 
 import { Entrance, type EntrancePreset } from './entrance'
 import { ChevronRightMark } from './marks'
-import { theme } from './theme'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
-type BranchLook =
-  (typeof looks)['simpleBranch'] | (typeof looks)['mediumBranch']
+type BranchLook = Looks['simpleBranch'] | Looks['mediumBranch']
 
 export interface TreeBranch {
   children: readonly TreeBranch[]
@@ -67,13 +67,15 @@ interface TreeBranchNestProps {
 }
 
 function TreeChevron({ hasNoChildren, isOpen }: TreeChevronProps) {
+  const looks = useLooks(describeLooks)
+  const theme = useTheme()
   const isLeaf = hasNoChildren
 
   if (isLeaf) {
     return <View style={looks.chevronSlot} />
   }
 
-  const chevronLook = pickChevronLook(isOpen)
+  const chevronLook = pickChevronLook(isOpen, looks)
 
   return (
     <View style={looks.chevronSlot}>
@@ -90,6 +92,7 @@ function TreeChevron({ hasNoChildren, isOpen }: TreeChevronProps) {
 }
 
 function TreeMark({ mark }: TreeMarkProps) {
+  const looks = useLooks(describeLooks)
   const isMarkMissing = mark == null
 
   if (isMarkMissing) {
@@ -118,6 +121,7 @@ function TreeBranchPlate({
   mark,
   onPress,
 }: TreeBranchPlateProps) {
+  const looks = useLooks(describeLooks)
   const isLeaf = hasNoChildren
 
   if (isLeaf) {
@@ -164,6 +168,7 @@ function TreeBranchNest({
   isOpen,
   showsConnectors,
 }: TreeBranchNestProps) {
+  const looks = useLooks(describeLooks)
   const isClosed = isOpen == false
 
   if (isClosed) {
@@ -197,9 +202,10 @@ function TreeBranchFace({
   showsMarks,
   startsOpen,
 }: TreeBranchFaceProps) {
+  const looks = useLooks(describeLooks)
   const [isOpen, setIsOpen] = useState(startsOpen)
   const hasNoChildren = branch.children.length == 0
-  const branchLook = pickBranchLook(density)
+  const branchLook = pickBranchLook(density, looks)
   const shownMark = readShownMark(showsMarks, branch.mark)
 
   function handleBranchPress() {
@@ -260,6 +266,8 @@ export function TreeView({
   style,
   entrance = 'rise',
 }: TreeViewProps): ReactElement {
+  const looks = useLooks(describeLooks)
+
   function showBranch(branch: TreeBranch) {
     return (
       <TreeBranchFace
@@ -286,75 +294,81 @@ const chevronSlotWidth = 16
 const hairline = 1
 const platePadding = chevronSlotWidth / 2
 
-const looks = StyleSheet.create({
-  tree: {
-    alignSelf: 'stretch',
-    width: '100%',
-  },
-  pressedBranch: {
-    backgroundColor: theme.accent,
-  },
-  simpleBranch: {
-    borderRadius: theme.radiusMedium,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: theme.actionGap,
-    minHeight: theme.controlHeightSmall,
-    paddingHorizontal: platePadding,
-  },
-  mediumBranch: {
-    borderRadius: theme.radiusMedium,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: theme.actionGap,
-    minHeight: theme.controlHeight,
-    paddingHorizontal: platePadding,
-  },
-  chevronSlot: {
-    width: chevronSlotWidth,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  chevronOpen: {
-    transform: [{ rotate: '90deg' }],
-  },
-  label: {
-    flexShrink: 1,
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-    fontWeight: '500',
-  },
-  mark: {
-    width: theme.controlHeightExtraSmall,
-    height: theme.controlHeightExtraSmall,
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderRadius: theme.radiusMedium,
-    backgroundColor: theme.secondary,
-  },
-  markLetter: {
-    color: theme.secondaryForeground,
-    fontSize: theme.labelSize,
-    fontWeight: '500',
-  },
-  plainNest: {
-    paddingStart: chevronSlotWidth,
-  },
-  connectedNest: {
-    flexDirection: 'row',
-    alignItems: 'stretch',
-  },
-  connector: {
-    width: hairline,
-    marginStart: chevronSlotWidth,
-    backgroundColor: theme.border,
-  },
-  nestBranches: {
-    flex: 1,
-  },
-})
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    tree: {
+      alignSelf: 'stretch',
+      width: '100%',
+    },
+    pressedBranch: {
+      backgroundColor: theme.accent,
+    },
+    simpleBranch: {
+      borderRadius: theme.radiusMedium,
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: theme.actionGap,
+      minHeight: theme.controlHeightSmall,
+      paddingHorizontal: platePadding,
+    },
+    mediumBranch: {
+      borderRadius: theme.radiusMedium,
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: theme.actionGap,
+      minHeight: theme.controlHeight,
+      paddingHorizontal: platePadding,
+    },
+    chevronSlot: {
+      width: chevronSlotWidth,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    chevronOpen: {
+      transform: [{ rotate: '90deg' }],
+    },
+    label: {
+      flexShrink: 1,
+      color: theme.foreground,
+      fontSize: theme.labelSize,
+      fontWeight: '500',
+    },
+    mark: {
+      width: theme.controlHeightExtraSmall,
+      height: theme.controlHeightExtraSmall,
+      alignItems: 'center',
+      justifyContent: 'center',
+      borderRadius: theme.radiusMedium,
+      backgroundColor: theme.secondary,
+    },
+    markLetter: {
+      color: theme.secondaryForeground,
+      fontSize: theme.labelSize,
+      fontWeight: '500',
+    },
+    plainNest: {
+      paddingStart: chevronSlotWidth,
+    },
+    connectedNest: {
+      flexDirection: 'row',
+      alignItems: 'stretch',
+    },
+    connector: {
+      width: hairline,
+      marginStart: chevronSlotWidth,
+      backgroundColor: theme.border,
+    },
+    nestBranches: {
+      flex: 1,
+    },
+  })
 
-function pickBranchLook(density: TreeDensity): BranchLook {
+  return looks
+}
+
+type Looks = ReturnType<typeof describeLooks>
+
+function pickBranchLook(density: TreeDensity, looks: Looks): BranchLook {
   switch (density) {
     case 'simple':
       return looks.simpleBranch
@@ -364,7 +378,7 @@ function pickBranchLook(density: TreeDensity): BranchLook {
   }
 }
 
-function pickChevronLook(isOpen: boolean): StyleProp<ViewStyle> {
+function pickChevronLook(isOpen: boolean, looks: Looks): StyleProp<ViewStyle> {
   const isClosed = isOpen == false
 
   if (isClosed) {
@@ -386,3 +400,5 @@ function readShownMark(
 
   return mark
 }
+
+prepareLooks(describeLooks)

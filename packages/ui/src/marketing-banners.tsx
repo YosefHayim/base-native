@@ -11,7 +11,8 @@ import {
 } from 'react-native'
 
 import { Entrance, type EntrancePreset } from './entrance'
-import { theme } from './theme'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
 export type MarketingBannerWidth = 'standard' | 'fullWidth'
 
@@ -112,6 +113,7 @@ interface BannerFieldProps extends BannerPieceProps {
 }
 
 function BannerAction({ label, onPress, palette, tone }: BannerActionProps) {
+  const looks = useLooks(describeLooks)
   const isQuiet = tone == 'quiet'
   const plateColor = isQuiet ? palette.quietPlate : palette.actionPlate
   const labelColor = isQuiet ? palette.quietLabel : palette.actionLabel
@@ -137,6 +139,8 @@ function BannerAction({ label, onPress, palette, tone }: BannerActionProps) {
 }
 
 function CountdownStrip({ parts, palette }: CountdownStripProps) {
+  const looks = useLooks(describeLooks)
+
   return (
     <View style={looks.countdown}>
       {parts.map(function showCountdownPart(part: BannerCountdownPart) {
@@ -159,6 +163,8 @@ function CountdownStrip({ parts, palette }: CountdownStripProps) {
 }
 
 function BannerField({ banner, palette }: BannerFieldProps) {
+  const looks = useLooks(describeLooks)
+  const theme = useTheme()
   const [typedText, setTypedText] = useState('')
   const [isSubmitted, setIsSubmitted] = useState(false)
   const [formHeight, setFormHeight] = useState(0)
@@ -245,7 +251,11 @@ function BannerField({ banner, palette }: BannerFieldProps) {
   )
 }
 
-function showIntro(banner: BannerBase, palette: BannerPalette): ReactElement {
+function showIntro(
+  banner: BannerBase,
+  palette: BannerPalette,
+  looks: Looks,
+): ReactElement {
   return (
     <View style={looks.copy}>
       {banner.eyebrow == null ? null : (
@@ -266,6 +276,7 @@ function showIntro(banner: BannerBase, palette: BannerPalette): ReactElement {
 function showContent(
   banner: MarketingBannerProps,
   palette: BannerPalette,
+  looks: Looks,
 ): ReactElement {
   switch (banner.content) {
     case 'textField':
@@ -338,9 +349,11 @@ function showContent(
 }
 
 export function MarketingBanner(banner: MarketingBannerProps) {
+  const looks = useLooks(describeLooks)
+  const theme = useTheme()
   const entrance = banner.entrance ?? 'rise'
-  const palette = pickBannerPalette(banner.theme)
-  const widthLook = pickWidthLook(banner.width)
+  const palette = pickBannerPalette(banner.theme, theme)
+  const widthLook = pickWidthLook(banner.width, looks)
   const innerLook = banner.content == 'slim' ? looks.slimInner : looks.inner
 
   return (
@@ -357,8 +370,8 @@ export function MarketingBanner(banner: MarketingBannerProps) {
       ]}
     >
       <View style={innerLook}>
-        {showIntro(banner, palette)}
-        {showContent(banner, palette)}
+        {showIntro(banner, palette, looks)}
+        {showContent(banner, palette, looks)}
       </View>
     </Entrance>
   )
@@ -370,145 +383,152 @@ const copyMinWidth = 220
 const fieldMinWidth = 200
 const countTileMinWidth = 48
 
-const looks = StyleSheet.create({
-  plate: {
-    width: '100%',
-    borderWidth: ACTION_BORDER_WIDTH,
-    borderRadius: theme.radiusLarge,
-    padding: theme.dialogPadding,
-  },
-  standardPlate: {
-    maxWidth: bannerMaxWidth,
-    alignSelf: 'center',
-  },
-  fullWidthPlate: {
-    borderWidth: 0,
-    borderRadius: 0,
-  },
-  inner: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    alignItems: 'center',
-    gap: theme.dialogGap,
-  },
-  slimInner: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    alignItems: 'center',
-    gap: theme.actionGap,
-  },
-  copy: {
-    flexGrow: 1,
-    flexShrink: 1,
-    minWidth: copyMinWidth,
-    gap: theme.captionGap,
-  },
-  eyebrow: {
-    fontSize: theme.labelSize,
-    fontWeight: '600',
-  },
-  title: {
-    fontSize: theme.titleSize,
-    fontWeight: '600',
-  },
-  supporting: {
-    fontSize: theme.labelSize,
-  },
-  actions: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    alignItems: 'center',
-    gap: theme.actionGap,
-  },
-  action: {
-    height: theme.controlHeight,
-    paddingHorizontal: theme.buttonPaddingHorizontal,
-    borderRadius: theme.radiusMedium,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  actionQuietBorder: {
-    borderWidth: ACTION_BORDER_WIDTH,
-  },
-  actionSolidBorder: {
-    borderWidth: 0,
-  },
-  actionLabel: {
-    fontSize: theme.labelSize,
-    fontWeight: '600',
-  },
-  sent: {
-    alignItems: 'flex-start',
-    justifyContent: 'center',
-    gap: theme.actionGap,
-  },
-  confirmation: {
-    fontSize: theme.labelSize,
-    fontWeight: '600',
-  },
-  fieldLine: {
-    flexShrink: 1,
-    maxWidth: '100%',
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    alignItems: 'flex-end',
-    gap: theme.actionGap,
-  },
-  field: {
-    flexGrow: 1,
-    flexShrink: 1,
-    minWidth: fieldMinWidth,
-    gap: theme.captionGap,
-  },
-  fieldCaption: {
-    fontSize: theme.labelSize,
-    fontWeight: '500',
-  },
-  fieldInput: {
-    height: theme.controlHeight,
-    paddingHorizontal: theme.fieldPaddingHorizontal,
-    borderRadius: theme.radiusMedium,
-    borderWidth: ACTION_BORDER_WIDTH,
-    fontSize: theme.labelSize,
-  },
-  countdownLine: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    alignItems: 'center',
-    gap: theme.actionGap,
-  },
-  countdownLabel: {
-    fontSize: theme.labelSize,
-  },
-  countdown: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: theme.actionGap,
-  },
-  countTile: {
-    minWidth: countTileMinWidth,
-    padding: theme.actionGap,
-    borderRadius: theme.radiusMedium,
-    borderWidth: ACTION_BORDER_WIDTH,
-    alignItems: 'center',
-  },
-  countValue: {
-    fontSize: theme.bodySize,
-    fontWeight: '600',
-  },
-  countUnit: {
-    fontSize: theme.labelSize,
-  },
-})
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    plate: {
+      width: '100%',
+      borderWidth: ACTION_BORDER_WIDTH,
+      borderRadius: theme.radiusLarge,
+      padding: theme.dialogPadding,
+    },
+    standardPlate: {
+      maxWidth: bannerMaxWidth,
+      alignSelf: 'center',
+    },
+    fullWidthPlate: {
+      borderWidth: 0,
+      borderRadius: 0,
+    },
+    inner: {
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      alignItems: 'center',
+      gap: theme.dialogGap,
+    },
+    slimInner: {
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      alignItems: 'center',
+      gap: theme.actionGap,
+    },
+    copy: {
+      flexGrow: 1,
+      flexShrink: 1,
+      minWidth: copyMinWidth,
+      gap: theme.captionGap,
+    },
+    eyebrow: {
+      fontSize: theme.labelSize,
+      fontWeight: '600',
+    },
+    title: {
+      fontSize: theme.titleSize,
+      fontWeight: '600',
+    },
+    supporting: {
+      fontSize: theme.labelSize,
+    },
+    actions: {
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      alignItems: 'center',
+      gap: theme.actionGap,
+    },
+    action: {
+      height: theme.controlHeight,
+      paddingHorizontal: theme.buttonPaddingHorizontal,
+      borderRadius: theme.radiusMedium,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    actionQuietBorder: {
+      borderWidth: ACTION_BORDER_WIDTH,
+    },
+    actionSolidBorder: {
+      borderWidth: 0,
+    },
+    actionLabel: {
+      fontSize: theme.labelSize,
+      fontWeight: '600',
+    },
+    sent: {
+      alignItems: 'flex-start',
+      justifyContent: 'center',
+      gap: theme.actionGap,
+    },
+    confirmation: {
+      fontSize: theme.labelSize,
+      fontWeight: '600',
+    },
+    fieldLine: {
+      flexShrink: 1,
+      maxWidth: '100%',
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      alignItems: 'flex-end',
+      gap: theme.actionGap,
+    },
+    field: {
+      flexGrow: 1,
+      flexShrink: 1,
+      minWidth: fieldMinWidth,
+      gap: theme.captionGap,
+    },
+    fieldCaption: {
+      fontSize: theme.labelSize,
+      fontWeight: '500',
+    },
+    fieldInput: {
+      height: theme.controlHeight,
+      paddingHorizontal: theme.fieldPaddingHorizontal,
+      borderRadius: theme.radiusMedium,
+      borderWidth: ACTION_BORDER_WIDTH,
+      fontSize: theme.labelSize,
+    },
+    countdownLine: {
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      alignItems: 'center',
+      gap: theme.actionGap,
+    },
+    countdownLabel: {
+      fontSize: theme.labelSize,
+    },
+    countdown: {
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      gap: theme.actionGap,
+    },
+    countTile: {
+      minWidth: countTileMinWidth,
+      padding: theme.actionGap,
+      borderRadius: theme.radiusMedium,
+      borderWidth: ACTION_BORDER_WIDTH,
+      alignItems: 'center',
+    },
+    countValue: {
+      fontSize: theme.bodySize,
+      fontWeight: '600',
+    },
+    countUnit: {
+      fontSize: theme.labelSize,
+    },
+  })
+
+  return looks
+}
+
+type Looks = ReturnType<typeof describeLooks>
 
 export function pickBannerPalette(
   themeMode: MarketingBannerTheme,
+  theme: Theme,
 ): BannerPalette {
   const isBrand = themeMode == 'brand'
 
   if (isBrand) {
     return {
-      actionLabel: theme.primary,
+      actionLabel: theme.primaryInk,
       actionPlate: theme.background,
       eyebrow: theme.primaryForeground,
       outline: theme.transparent,
@@ -524,7 +544,7 @@ export function pickBannerPalette(
   return {
     actionLabel: theme.primaryForeground,
     actionPlate: theme.primary,
-    eyebrow: theme.primary,
+    eyebrow: theme.primaryInk,
     outline: theme.border,
     plate: theme.card,
     quietLabel: theme.secondaryForeground,
@@ -535,7 +555,7 @@ export function pickBannerPalette(
   }
 }
 
-function pickWidthLook(width: MarketingBannerWidth) {
+function pickWidthLook(width: MarketingBannerWidth, looks: Looks) {
   switch (width) {
     case 'standard':
       return looks.standardPlate
@@ -554,3 +574,5 @@ export function formatCountdownValue(value: number): string {
 
   return String(value)
 }
+
+prepareLooks(describeLooks)

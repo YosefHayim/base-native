@@ -8,7 +8,8 @@ import {
 } from 'react-native'
 
 import { Entrance, type EntrancePreset } from './entrance'
-import { theme } from './theme'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks } from './theme-provider'
 
 interface CollapsibleOpen {
   isOpen: boolean
@@ -45,6 +46,7 @@ export function Collapsible({
   style,
   entrance = 'rise',
 }: CollapsibleProps) {
+  const looks = useLooks(describeLooks)
   const [storedOpen, setStoredOpen] = useState(defaultOpen)
   const isOpen = readOpenFlag(open, storedOpen)
 
@@ -89,8 +91,9 @@ export function CollapsibleTrigger({
   children,
   style,
 }: CollapsibleTriggerProps) {
+  const looks = useLooks(describeLooks)
   const openFlags = useCollapsibleOpen()
-  const restingLook = pickTriggerLook(openFlags.isDisabled, style)
+  const restingLook = pickTriggerLook(openFlags.isDisabled, style, looks)
 
   function pickPressedLook({ pressed }: { pressed: boolean }) {
     if (pressed) {
@@ -145,23 +148,29 @@ export function CollapsibleContent({
 
 const PRESSED_OPACITY = 0.6
 
-const looks = StyleSheet.create({
-  root: {
-    alignItems: 'stretch',
-    gap: theme.captionGap,
-  },
-  trigger: {
-    alignSelf: 'flex-start',
-    justifyContent: 'center',
-    minHeight: theme.controlHeight,
-  },
-  disabled: {
-    opacity: theme.disabledOpacity,
-  },
-  pressed: {
-    opacity: PRESSED_OPACITY,
-  },
-})
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    root: {
+      alignItems: 'stretch',
+      gap: theme.captionGap,
+    },
+    trigger: {
+      alignSelf: 'flex-start',
+      justifyContent: 'center',
+      minHeight: theme.controlHeight,
+    },
+    disabled: {
+      opacity: theme.disabledOpacity,
+    },
+    pressed: {
+      opacity: PRESSED_OPACITY,
+    },
+  })
+
+  return looks
+}
+
+type Looks = ReturnType<typeof describeLooks>
 
 function readOpenFlag(passedOpen: boolean | undefined, storedOpen: boolean) {
   const isControlled = passedOpen != null
@@ -188,6 +197,7 @@ function useCollapsibleOpen(): CollapsibleOpen {
 function pickTriggerLook(
   isDisabled: boolean,
   style: StyleProp<ViewStyle> | undefined,
+  looks: Looks,
 ) {
   const isPressBlocked = isDisabled
 
@@ -200,3 +210,5 @@ function pickTriggerLook(
 
 // A missing parent is a bug, so the parts throw instead of guessing a flag.
 const sharedCollapsibleOpen = createContext<CollapsibleOpen | null>(null)
+
+prepareLooks(describeLooks)

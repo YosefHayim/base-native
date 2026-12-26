@@ -13,7 +13,8 @@ import {
   listIllustrationSparks,
   readIllustrationDesign,
 } from './illustration-registry'
-import { theme } from './theme'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
 export type IllustrationSubject = 'box' | 'cloud' | 'credit-card' | 'documents'
 export type IllustrationState = 'empty' | 'error'
@@ -45,6 +46,18 @@ interface BackdropProps {
   state: IllustrationState
 }
 
+interface RingProps {
+  design: IllustrationDesign
+  accent: string
+  index: number
+}
+
+interface SparkleProps {
+  design: IllustrationDesign
+  accent: string
+  spot: IllustrationSpot
+}
+
 interface ArtProps {
   design: IllustrationLayout
   state: IllustrationState
@@ -52,7 +65,8 @@ interface ArtProps {
 }
 
 function IllustrationBackdrop({ design, state }: BackdropProps) {
-  const accent = state == 'error' ? theme.destructive : theme.primary
+  const theme = useTheme()
+  const accent = state == 'error' ? theme.destructive : theme.primaryInk
   const middle = design.canvas / 2
   const rings = listIllustrationRings(design)
   const layers = listIllustrationLayers(design)
@@ -67,17 +81,31 @@ function IllustrationBackdrop({ design, state }: BackdropProps) {
       <Circle cx={middle} cy={middle} fill={theme.secondary} r={design.halo} />
 
       {rings.map(function insertRing(index) {
-        return drawRing(design, accent, index)
+        return (
+          <IllustrationRing
+            key={index}
+            accent={accent}
+            design={design}
+            index={index}
+          />
+        )
       })}
 
       {layers.map(function insertLayer(index) {
-        return drawLayer(design, index)
+        return drawLayer(design, index, theme)
       })}
 
-      {drawGround(design)}
+      {drawGround(design, theme)}
 
-      {sparkles.map(function insertSparkle(spot, index) {
-        return drawSparkle(design, accent, spot, index)
+      {sparkles.map(function insertSparkle(spot) {
+        return (
+          <IllustrationSparkle
+            key={`${spot.x}-${spot.y}`}
+            accent={accent}
+            design={design}
+            spot={spot}
+          />
+        )
       })}
     </Svg>
   )
@@ -86,6 +114,7 @@ function IllustrationBackdrop({ design, state }: BackdropProps) {
 function drawSubjectArt(
   subject: IllustrationSubject,
   accent: string,
+  theme: Theme,
 ): ReactElement {
   switch (subject) {
     case 'box':
@@ -200,18 +229,20 @@ export function IllustrationIcon({
   size = 'md',
   state = 'empty',
 }: IllustrationIconProps) {
+  const theme = useTheme()
   const design = readIllustrationDesign(size)
   const accent = state == 'error' ? theme.destructive : theme.foreground
 
   return (
     <Svg height={design.mark} viewBox={design.markViewBox} width={design.mark}>
-      {drawSubjectArt(subject, accent)}
+      {drawSubjectArt(subject, accent, theme)}
     </Svg>
   )
 }
 
 function IllustrationArt({ design, state, children }: ArtProps) {
-  const plateLook = pickPlateLook(design, state)
+  const looks = useLooks(describeLooks)
+  const plateLook = pickPlateLook(design, state, looks)
 
   return (
     <>
@@ -232,6 +263,7 @@ export function Illustration({
   style,
   entrance = 'rise',
 }: IllustrationProps) {
+  const looks = useLooks(describeLooks)
   const design = readIllustrationDesign(size)
   const frameLook = pickFrameLook(design)
   const icon = children ?? (
@@ -264,34 +296,43 @@ export function Illustration({
   )
 }
 
-const looks = StyleSheet.create({
-  frame: {
-    position: 'relative',
-    flexShrink: 0,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  center: {
-    ...StyleSheet.absoluteFill,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  plate: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: theme.card,
-  },
-  plateEmpty: {
-    borderWidth: 1,
-    borderColor: theme.border,
-  },
-  plateError: {
-    borderWidth: 2,
-    borderColor: theme.destructive,
-  },
-})
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    frame: {
+      position: 'relative',
+      flexShrink: 0,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    center: {
+      ...StyleSheet.absoluteFill,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    plate: {
+      alignItems: 'center',
+      justifyContent: 'center',
+      backgroundColor: theme.card,
+    },
+    plateEmpty: {
+      borderWidth: 1,
+      borderColor: theme.border,
+    },
+    plateError: {
+      borderWidth: 2,
+      borderColor: theme.destructive,
+    },
+  })
 
-function drawGround(design: IllustrationDesign): ReactElement | null {
+  return looks
+}
+
+type Looks = ReturnType<typeof describeLooks>
+
+function drawGround(
+  design: IllustrationDesign,
+  theme: Theme,
+): ReactElement | null {
   const isMissing = design.ground == false
 
   if (isMissing) {
@@ -312,17 +353,21 @@ function drawGround(design: IllustrationDesign): ReactElement | null {
   )
 }
 
-function drawRing(design: IllustrationDesign, accent: string, index: number) {
+function IllustrationRing({ design, accent, index }: RingProps) {
+  const theme = useTheme()
   const ringSpacing = 8
   const radius = design.halo + index * ringSpacing
-  const stroke = index == 0 ? accent : theme.border
+  let stroke = theme.border
+
+  if (index == 0) {
+    stroke = accent
+  }
 
   return (
     <Circle
       cx={design.canvas / 2}
       cy={design.canvas / 2}
       fill="none"
-      key={index}
       r={radius}
       stroke={stroke}
       strokeWidth={1}
@@ -330,7 +375,7 @@ function drawRing(design: IllustrationDesign, accent: string, index: number) {
   )
 }
 
-function drawLayer(design: IllustrationDesign, index: number) {
+function drawLayer(design: IllustrationDesign, index: number, theme: Theme) {
   const layerStep = 8
   const side = design.plate - (index + 1) * layerStep
   const shift = (index + 1) * 9
@@ -351,12 +396,7 @@ function drawLayer(design: IllustrationDesign, index: number) {
   )
 }
 
-function drawSparkle(
-  design: IllustrationDesign,
-  accent: string,
-  spot: IllustrationSpot,
-  index: number,
-) {
+function IllustrationSparkle({ design, accent, spot }: SparkleProps) {
   const x = Math.round(spot.x * design.canvas)
   const y = Math.round(spot.y * design.canvas)
   const arm = 4
@@ -365,7 +405,6 @@ function drawSparkle(
     <Path
       d={`M ${x - arm} ${y} H ${x + arm} M ${x} ${y - arm} V ${y + arm}`}
       fill="none"
-      key={index}
       stroke={accent}
       strokeLinecap="round"
       strokeWidth={1.5}
@@ -384,6 +423,7 @@ function pickFrameLook(design: IllustrationLayout): ViewStyle {
 function pickPlateLook(
   design: IllustrationLayout,
   state: IllustrationState,
+  looks: Looks,
 ): StyleProp<ViewStyle> {
   const stateLook = state == 'error' ? looks.plateError : looks.plateEmpty
 
@@ -397,3 +437,5 @@ function pickPlateLook(
     stateLook,
   ]
 }
+
+prepareLooks(describeLooks)

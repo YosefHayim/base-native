@@ -24,7 +24,8 @@ import {
 
 import { Entrance, type EntrancePreset } from './entrance'
 import { ChevronLeftMark, ChevronRightMark } from './marks'
-import { theme } from './theme'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'
 
 type CarouselOrientation = 'horizontal' | 'vertical'
@@ -107,6 +108,8 @@ export function Carousel({
   visibleCount = 1,
   entrance = 'rise',
 }: CarouselProps) {
+  const looks = useLooks(describeLooks)
+  const theme = useTheme()
   const isMotionReduced = useReducedMotion()
   const scrollerRef = useRef<ScrollViewInstance | null>(null)
   const frameRef = useRef(EMPTY_FRAME)
@@ -177,7 +180,7 @@ export function Carousel({
 
   function scrollToSlide(nextIndex: number) {
     const pageLength = readPageLength(orientation, frameRef.current)
-    const length = readStepLength(pageLength, visibleCount)
+    const length = readStepLength(pageLength, visibleCount, theme)
     const isLengthMissing = length == 0
 
     if (isLengthMissing) {
@@ -210,8 +213,8 @@ export function Carousel({
   }
 
   const pageLength = readPageLength(orientation, frame)
-  const stepLength = readStepLength(pageLength, visibleCount)
-  const slideSize = createSlideSize({ frame, orientation, visibleCount })
+  const stepLength = readStepLength(pageLength, visibleCount, theme)
+  const slideSize = createSlideSize({ frame, orientation, visibleCount }, theme)
   const share: CarouselShare = {
     orientation,
     slideIndex,
@@ -237,6 +240,7 @@ export function Carousel({
 }
 
 export function CarouselContent({ children, style }: CarouselContentProps) {
+  const looks = useLooks(describeLooks)
   const shared = useCarouselShare()
   const scrollerRef = useCarouselScroller()
   const slideCount = Children.count(children)
@@ -270,7 +274,7 @@ export function CarouselContent({ children, style }: CarouselContentProps) {
   }
 
   const isPaged = shared.visibleCount == 1
-  const contentLook = pickContentLook(isPaged)
+  const contentLook = pickContentLook(isPaged, looks)
   const snapInterval = readSnapInterval(shared.stepLength, isPaged)
   const scrollEventThrottle = 16
 
@@ -295,6 +299,7 @@ export function CarouselContent({ children, style }: CarouselContentProps) {
 }
 
 export function CarouselItem({ children, style }: CarouselItemProps) {
+  const looks = useLooks(describeLooks)
   const shared = useCarouselShare()
 
   return <View style={[looks.slide, shared.slideSize, style]}>{children}</View>
@@ -308,7 +313,8 @@ function CarouselStep({
   onPress,
   style,
 }: CarouselStepProps) {
-  const chosenLook = pickControlLook(isDisabled)
+  const looks = useLooks(describeLooks)
+  const chosenLook = pickControlLook(isDisabled, looks)
   const accessibleLabel = readControlLabel(label, mark)
 
   function pickPressedLook({ pressed }: { pressed: boolean }) {
@@ -335,7 +341,8 @@ function CarouselStep({
 }
 
 function SlideDot({ isCurrent }: SlideDotProps) {
-  const tone = pickDotTone(isCurrent)
+  const looks = useLooks(describeLooks)
+  const tone = pickDotTone(isCurrent, looks)
 
   return <View accessibilityState={{ selected: isCurrent }} style={tone} />
 }
@@ -345,6 +352,7 @@ export function CarouselDots({
   labels,
   style,
 }: CarouselDotsProps) {
+  const looks = useLooks(describeLooks)
   const shared = useCarouselShare()
   const caption = readSlideLabel(labels, shared.slideIndex)
 
@@ -445,60 +453,66 @@ export function CarouselNext({ children, label, style }: CarouselControlProps) {
 const controlBorderWidth = 1
 const dotSide = 8
 
-const looks = StyleSheet.create({
-  root: {
-    gap: theme.actionGap,
-  },
-  viewport: {
-    alignSelf: 'stretch',
-  },
-  slide: {
-    flexGrow: 0,
-    flexShrink: 0,
-  },
-  control: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    width: theme.controlHeight,
-    height: theme.controlHeight,
-    borderRadius: theme.radiusMedium,
-    borderWidth: controlBorderWidth,
-    borderColor: theme.border,
-    backgroundColor: theme.background,
-  },
-  disabled: {
-    opacity: theme.disabledOpacity,
-  },
-  dots: {
-    alignItems: 'center',
-    gap: theme.captionGap,
-  },
-  slideCaption: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-  },
-  dotLine: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: theme.captionGap,
-  },
-  dot: {
-    width: dotSide,
-    height: dotSide,
-    borderRadius: dotSide / 2,
-    backgroundColor: theme.switchTrack,
-  },
-  pressed: {
-    backgroundColor: theme.secondary,
-  },
-  currentDot: {
-    backgroundColor: theme.primary,
-  },
-  peekTrack: {
-    gap: theme.actionGap,
-  },
-})
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    root: {
+      gap: theme.actionGap,
+    },
+    viewport: {
+      alignSelf: 'stretch',
+    },
+    slide: {
+      flexGrow: 0,
+      flexShrink: 0,
+    },
+    control: {
+      alignItems: 'center',
+      justifyContent: 'center',
+      width: theme.controlHeight,
+      height: theme.controlHeight,
+      borderRadius: theme.radiusMedium,
+      borderWidth: controlBorderWidth,
+      borderColor: theme.border,
+      backgroundColor: theme.background,
+    },
+    disabled: {
+      opacity: theme.disabledOpacity,
+    },
+    dots: {
+      alignItems: 'center',
+      gap: theme.captionGap,
+    },
+    slideCaption: {
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+    },
+    dotLine: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'center',
+      gap: theme.captionGap,
+    },
+    dot: {
+      width: dotSide,
+      height: dotSide,
+      borderRadius: dotSide / 2,
+      backgroundColor: theme.switchTrack,
+    },
+    pressed: {
+      backgroundColor: theme.secondary,
+    },
+    currentDot: {
+      backgroundColor: theme.primary,
+    },
+    peekTrack: {
+      gap: theme.actionGap,
+    },
+  })
+
+  return looks
+}
+
+type Looks = ReturnType<typeof describeLooks>
 
 function readPageLength(
   orientation: CarouselOrientation,
@@ -544,7 +558,7 @@ function readCrossLength(
   }
 }
 
-function readGap(visibleCount: number): number {
+function readGap(visibleCount: number, theme: Theme): number {
   const isSingle = visibleCount == 1
 
   if (isSingle) {
@@ -554,8 +568,12 @@ function readGap(visibleCount: number): number {
   return theme.actionGap
 }
 
-function readSlideSpan(pageLength: number, visibleCount: number): number {
-  const gap = readGap(visibleCount)
+function readSlideSpan(
+  pageLength: number,
+  visibleCount: number,
+  theme: Theme,
+): number {
+  const gap = readGap(visibleCount, theme)
   const gapSlots = visibleCount - 1
   const reserved = gap * gapSlots
   const openLength = pageLength - reserved
@@ -563,15 +581,19 @@ function readSlideSpan(pageLength: number, visibleCount: number): number {
   return openLength / visibleCount
 }
 
-function readStepLength(pageLength: number, visibleCount: number): number {
+function readStepLength(
+  pageLength: number,
+  visibleCount: number,
+  theme: Theme,
+): number {
   const isMissing = pageLength == 0
 
   if (isMissing) {
     return 0
   }
 
-  const span = readSlideSpan(pageLength, visibleCount)
-  const gap = readGap(visibleCount)
+  const span = readSlideSpan(pageLength, visibleCount, theme)
+  const gap = readGap(visibleCount, theme)
 
   return span + gap
 }
@@ -628,10 +650,10 @@ function isSameFrame(left: FrameSize, right: FrameSize): boolean {
   return left.height == right.height
 }
 
-function readSlidePlate(measure: SlideMeasure): ViewStyle {
+function readSlidePlate(measure: SlideMeasure, theme: Theme): ViewStyle {
   const pageLength = readPageLength(measure.orientation, measure.frame)
   const crossLength = readCrossLength(measure.orientation, measure.frame)
-  const span = readSlideSpan(pageLength, measure.visibleCount)
+  const span = readSlideSpan(pageLength, measure.visibleCount, theme)
   const isHorizontal = measure.orientation == 'horizontal'
 
   if (isHorizontal) {
@@ -641,7 +663,10 @@ function readSlidePlate(measure: SlideMeasure): ViewStyle {
   return { width: crossLength, height: span }
 }
 
-function createSlideSize(measure: SlideMeasure): StyleProp<ViewStyle> | null {
+function createSlideSize(
+  measure: SlideMeasure,
+  theme: Theme,
+): StyleProp<ViewStyle> | null {
   const isWidthMissing = measure.frame.width == 0
 
   if (isWidthMissing) {
@@ -654,7 +679,7 @@ function createSlideSize(measure: SlideMeasure): StyleProp<ViewStyle> | null {
     return null
   }
 
-  const plate = readSlidePlate(measure)
+  const plate = readSlidePlate(measure, theme)
   const slideLook = StyleSheet.create({
     plate,
   })
@@ -662,7 +687,10 @@ function createSlideSize(measure: SlideMeasure): StyleProp<ViewStyle> | null {
   return slideLook.plate
 }
 
-function pickContentLook(isPaged: boolean): StyleProp<ViewStyle> | undefined {
+function pickContentLook(
+  isPaged: boolean,
+  looks: Looks,
+): StyleProp<ViewStyle> | undefined {
   if (isPaged) {
     return undefined
   }
@@ -687,7 +715,7 @@ function readSnapInterval(
   return stepLength
 }
 
-function pickDotTone(isCurrent: boolean): StyleProp<ViewStyle> {
+function pickDotTone(isCurrent: boolean, looks: Looks): StyleProp<ViewStyle> {
   if (isCurrent) {
     return [looks.dot, looks.currentDot]
   }
@@ -726,7 +754,10 @@ function readSlideLabel(labels: readonly string[], slideIndex: number): string {
   return label
 }
 
-function pickControlLook(isDisabled: boolean): StyleProp<ViewStyle> {
+function pickControlLook(
+  isDisabled: boolean,
+  looks: Looks,
+): StyleProp<ViewStyle> {
   const isBlocked = isDisabled
 
   if (isBlocked) {
@@ -763,3 +794,5 @@ const EMPTY_FRAME: FrameSize = { width: 0, height: 0 }
 const SharedCarousel = createContext<CarouselShare | null>(null)
 const SharedCarouselScroller =
   createContext<RefObject<ScrollViewInstance | null> | null>(null)
+
+prepareLooks(describeLooks)

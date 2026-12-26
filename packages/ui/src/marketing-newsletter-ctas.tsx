@@ -4,7 +4,8 @@ import { type LayoutChangeEvent, StyleSheet, Text, View } from 'react-native'
 import { Button } from './button'
 import { Entrance, type EntrancePreset } from './entrance'
 import { TextField } from './text-field'
-import { theme } from './theme'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks } from './theme-provider'
 
 export type MarketingNewsletterCtaLayout =
   | 'iphone01'
@@ -66,6 +67,7 @@ interface NewsletterPattern {
 function showNewsletterFootnote(
   pattern: NewsletterPattern,
   words: NewsletterWords,
+  looks: Looks,
 ): ReactElement {
   const centerLook = pattern.alignment == 'center' && looks.textCentered
   const footnoteLook = pattern.isBrand ? looks.footnoteBrand : looks.footnote
@@ -73,17 +75,15 @@ function showNewsletterFootnote(
   return <Text style={[footnoteLook, centerLook]}>{words.footnote}</Text>
 }
 
-function showNewsletterWords(
+function showNewsletterTitle(
   pattern: NewsletterPattern,
   words: NewsletterWords,
-  compact = false,
+  looks: Looks,
 ): ReactElement {
-  const alignLook =
-    pattern.alignment == 'center' ? looks.wordsCenter : looks.wordsLeft
   const centerLook = pattern.alignment == 'center' && looks.textCentered
 
   return (
-    <View style={[looks.words, alignLook]}>
+    <>
       <Text
         style={[looks.eyebrow, pattern.isBrand ? looks.eyebrowBrand : null]}
       >
@@ -98,17 +98,46 @@ function showNewsletterWords(
       >
         {words.heading}
       </Text>
-      {compact ? null : (
-        <Text
-          style={[
-            looks.supporting,
-            pattern.isBrand ? looks.supportingBrand : null,
-            centerLook,
-          ]}
-        >
-          {words.supporting}
-        </Text>
-      )}
+    </>
+  )
+}
+
+function showShortNewsletterWords(
+  pattern: NewsletterPattern,
+  words: NewsletterWords,
+  looks: Looks,
+): ReactElement {
+  const alignLook =
+    pattern.alignment == 'center' ? looks.wordsCenter : looks.wordsLeft
+
+  return (
+    <View style={[looks.words, alignLook]}>
+      {showNewsletterTitle(pattern, words, looks)}
+    </View>
+  )
+}
+
+function showNewsletterWords(
+  pattern: NewsletterPattern,
+  words: NewsletterWords,
+  looks: Looks,
+): ReactElement {
+  const alignLook =
+    pattern.alignment == 'center' ? looks.wordsCenter : looks.wordsLeft
+  const centerLook = pattern.alignment == 'center' && looks.textCentered
+
+  return (
+    <View style={[looks.words, alignLook]}>
+      {showNewsletterTitle(pattern, words, looks)}
+      <Text
+        style={[
+          looks.supporting,
+          pattern.isBrand ? looks.supportingBrand : null,
+          centerLook,
+        ]}
+      >
+        {words.supporting}
+      </Text>
     </View>
   )
 }
@@ -116,6 +145,7 @@ function showNewsletterWords(
 function showNewsletterForm(
   pattern: NewsletterPattern,
   draft: NewsletterDraft,
+  looks: Looks,
 ): ReactElement {
   if (draft.isSubscribed) {
     const sentHeight = { minHeight: draft.formHeight }
@@ -178,6 +208,7 @@ function showNewsletterForm(
 function showPhoneShell(
   children: ReactNode,
   pattern: NewsletterPattern,
+  looks: Looks,
 ): ReactElement {
   return (
     <View style={looks.iphoneShell}>
@@ -196,6 +227,7 @@ function showPhoneShell(
 function showIphoneCta(
   pattern: NewsletterPattern,
   draft: NewsletterDraft,
+  looks: Looks,
 ): ReactElement {
   const words = draft.words
 
@@ -204,14 +236,15 @@ function showIphoneCta(
       <View style={looks.iphoneSplit}>
         {showPhoneShell(
           <View style={looks.iphoneStack}>
-            {showNewsletterWords(pattern, words, true)}
+            {showShortNewsletterWords(pattern, words, looks)}
           </View>,
           pattern,
+          looks,
         )}
         <View style={looks.grow}>
-          {showNewsletterWords(pattern, words)}
-          {showNewsletterForm(pattern, draft)}
-          {showNewsletterFootnote(pattern, words)}
+          {showNewsletterWords(pattern, words, looks)}
+          {showNewsletterForm(pattern, draft, looks)}
+          {showNewsletterFootnote(pattern, words, looks)}
         </View>
       </View>
     )
@@ -222,7 +255,7 @@ function showIphoneCta(
       <View style={looks.iphoneWrap}>
         {showPhoneShell(
           <View style={looks.iphoneStack}>
-            {showNewsletterWords(pattern, words, true)}
+            {showShortNewsletterWords(pattern, words, looks)}
             <View
               style={[
                 looks.iphoneBand,
@@ -240,8 +273,9 @@ function showIphoneCta(
             </View>
           </View>,
           pattern,
+          looks,
         )}
-        {showNewsletterForm(pattern, draft)}
+        {showNewsletterForm(pattern, draft, looks)}
       </View>
     )
   }
@@ -250,9 +284,9 @@ function showIphoneCta(
     return (
       <View style={looks.iphoneSplit}>
         <View style={looks.grow}>
-          {showNewsletterWords(pattern, words)}
-          {showNewsletterForm(pattern, draft)}
-          {showNewsletterFootnote(pattern, words)}
+          {showNewsletterWords(pattern, words, looks)}
+          {showNewsletterForm(pattern, draft, looks)}
+          {showNewsletterFootnote(pattern, words, looks)}
         </View>
         {showPhoneShell(
           <View style={looks.iphoneStack}>
@@ -274,6 +308,7 @@ function showIphoneCta(
             </Text>
           </View>,
           pattern,
+          looks,
         )}
       </View>
     )
@@ -283,17 +318,18 @@ function showIphoneCta(
     <View style={looks.iphoneWrap}>
       {showPhoneShell(
         <View style={looks.iphoneStack}>
-          {showNewsletterWords(pattern, words)}
-          {showNewsletterForm(pattern, draft)}
+          {showNewsletterWords(pattern, words, looks)}
+          {showNewsletterForm(pattern, draft, looks)}
         </View>,
         pattern,
+        looks,
       )}
-      {showNewsletterFootnote(pattern, words)}
+      {showNewsletterFootnote(pattern, words, looks)}
     </View>
   )
 }
 
-function showScreenShell(children: ReactNode): ReactElement {
+function showScreenShell(children: ReactNode, looks: Looks): ReactElement {
   return (
     <View style={looks.screenShell}>
       <View style={looks.screenBar}>
@@ -309,6 +345,7 @@ function showScreenShell(children: ReactNode): ReactElement {
 function showScreenCta(
   pattern: NewsletterPattern,
   draft: NewsletterDraft,
+  looks: Looks,
 ): ReactElement {
   const words = draft.words
 
@@ -318,14 +355,15 @@ function showScreenCta(
         <View
           style={[looks.screenBand, pattern.isBrand ? looks.brandPlate : null]}
         >
-          {showNewsletterWords(pattern, words, true)}
+          {showShortNewsletterWords(pattern, words, looks)}
         </View>
         <View style={looks.wordsCenter}>
           <Text style={looks.supporting}>{words.supporting}</Text>
-          {showNewsletterForm(pattern, draft)}
-          {showNewsletterFootnote(pattern, words)}
+          {showNewsletterForm(pattern, draft, looks)}
+          {showNewsletterFootnote(pattern, words, looks)}
         </View>
       </View>,
+      looks,
     )
   }
 
@@ -336,18 +374,19 @@ function showScreenCta(
           <Text style={looks.screenRailText}>{words.mockupCaption}</Text>
         </View>
         <View style={looks.screenPane}>
-          {showNewsletterWords(pattern, words)}
-          {showNewsletterForm(pattern, draft)}
-          {showNewsletterFootnote(pattern, words)}
+          {showNewsletterWords(pattern, words, looks)}
+          {showNewsletterForm(pattern, draft, looks)}
+          {showNewsletterFootnote(pattern, words, looks)}
         </View>
       </View>,
+      looks,
     )
   }
 
   if (pattern.step == 4) {
     return showScreenShell(
       <View style={looks.screenStack}>
-        {showNewsletterWords(pattern, words)}
+        {showNewsletterWords(pattern, words, looks)}
         <View style={looks.screenStrip}>
           <Text
             style={[looks.eyebrow, pattern.isBrand ? looks.eyebrowBrand : null]}
@@ -355,26 +394,31 @@ function showScreenCta(
             {words.eyebrow}
           </Text>
         </View>
-        {showNewsletterForm(pattern, draft)}
-        {showNewsletterFootnote(pattern, words)}
+        {showNewsletterForm(pattern, draft, looks)}
+        {showNewsletterFootnote(pattern, words, looks)}
       </View>,
+      looks,
     )
   }
 
   return showScreenShell(
     <View style={looks.screenSplit}>
       <View style={looks.screenPane}>
-        {showNewsletterWords(pattern, words)}
-        {showNewsletterFootnote(pattern, words)}
+        {showNewsletterWords(pattern, words, looks)}
+        {showNewsletterFootnote(pattern, words, looks)}
       </View>
-      <View style={looks.screenPane}>{showNewsletterForm(pattern, draft)}</View>
+      <View style={looks.screenPane}>
+        {showNewsletterForm(pattern, draft, looks)}
+      </View>
     </View>,
+    looks,
   )
 }
 
 function showNewsletterCard(
   pattern: NewsletterPattern,
   draft: NewsletterDraft,
+  looks: Looks,
 ): ReactElement {
   if (pattern.card == 'horizontal') {
     return (
@@ -386,10 +430,12 @@ function showNewsletterCard(
         }
       >
         <View style={looks.cardWords}>
-          {showNewsletterWords(pattern, draft.words)}
-          {showNewsletterFootnote(pattern, draft.words)}
+          {showNewsletterWords(pattern, draft.words, looks)}
+          {showNewsletterFootnote(pattern, draft.words, looks)}
         </View>
-        <View style={looks.cardForm}>{showNewsletterForm(pattern, draft)}</View>
+        <View style={looks.cardForm}>
+          {showNewsletterForm(pattern, draft, looks)}
+        </View>
       </View>
     )
   }
@@ -402,9 +448,9 @@ function showNewsletterCard(
           : [looks.card, looks.cardVertical]
       }
     >
-      {showNewsletterWords(pattern, draft.words)}
-      {showNewsletterForm(pattern, draft)}
-      {showNewsletterFootnote(pattern, draft.words)}
+      {showNewsletterWords(pattern, draft.words, looks)}
+      {showNewsletterForm(pattern, draft, looks)}
+      {showNewsletterFootnote(pattern, draft.words, looks)}
     </View>
   )
 }
@@ -412,6 +458,7 @@ function showNewsletterCard(
 function showNewsletterSimple(
   pattern: NewsletterPattern,
   draft: NewsletterDraft,
+  looks: Looks,
 ): ReactElement {
   const alignLook =
     pattern.alignment == 'center' ? looks.simpleCenter : looks.simpleLeft
@@ -424,9 +471,9 @@ function showNewsletterSimple(
           : [looks.simple, alignLook]
       }
     >
-      {showNewsletterWords(pattern, draft.words)}
-      {showNewsletterForm(pattern, draft)}
-      {showNewsletterFootnote(pattern, draft.words)}
+      {showNewsletterWords(pattern, draft.words, looks)}
+      {showNewsletterForm(pattern, draft, looks)}
+      {showNewsletterFootnote(pattern, draft.words, looks)}
     </View>
   )
 }
@@ -434,20 +481,21 @@ function showNewsletterSimple(
 function showNewsletterCta(
   pattern: NewsletterPattern,
   draft: NewsletterDraft,
+  looks: Looks,
 ): ReactElement {
   if (pattern.frame == 'iphone') {
-    return showIphoneCta(pattern, draft)
+    return showIphoneCta(pattern, draft, looks)
   }
 
   if (pattern.frame == 'screen') {
-    return showScreenCta(pattern, draft)
+    return showScreenCta(pattern, draft, looks)
   }
 
   if (pattern.card != 'none') {
-    return showNewsletterCard(pattern, draft)
+    return showNewsletterCard(pattern, draft, looks)
   }
 
-  return showNewsletterSimple(pattern, draft)
+  return showNewsletterSimple(pattern, draft, looks)
 }
 
 export function MarketingNewsletterCta({
@@ -456,6 +504,7 @@ export function MarketingNewsletterCta({
   onSubscribe,
   words,
 }: NewsletterCtaProps) {
+  const looks = useLooks(describeLooks)
   const [typedEmail, setTypedEmail] = useState('')
   const [isSubscribed, setIsSubscribed] = useState(false)
   const pattern = readNewsletterPattern(layout)
@@ -501,267 +550,274 @@ export function MarketingNewsletterCta({
 
   return (
     <Entrance preset={entrance} style={looks.frame}>
-      {showNewsletterCta(pattern, draft)}
+      {showNewsletterCta(pattern, draft, looks)}
     </Entrance>
   )
 }
 
-const looks = StyleSheet.create({
-  frame: {
-    width: '100%',
-    alignItems: 'center',
-  },
-  words: {
-    gap: theme.captionGap,
-  },
-  textCentered: {
-    textAlign: 'center',
-  },
-  sent: {
-    width: '100%',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: theme.actionGap,
-  },
-  wordsCenter: {
-    alignItems: 'center',
-  },
-  wordsLeft: {
-    alignItems: 'flex-start',
-  },
-  eyebrow: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-    fontWeight: '600',
-  },
-  heading: {
-    color: theme.foreground,
-    fontSize: theme.pageTitleSize,
-    fontWeight: '700',
-  },
-  supporting: {
-    color: theme.mutedForeground,
-    fontSize: theme.bodySize,
-    lineHeight: 24,
-  },
-  footnote: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-  },
-  eyebrowBrand: {
-    color: theme.primaryForeground,
-  },
-  headingBrand: {
-    color: theme.primaryForeground,
-  },
-  supportingBrand: {
-    color: theme.primaryForeground,
-  },
-  footnoteBrand: {
-    color: theme.primaryForeground,
-  },
-  confirmation: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-    fontWeight: '600',
-  },
-  confirmationBrand: {
-    color: theme.primaryForeground,
-    fontSize: theme.labelSize,
-    fontWeight: '600',
-  },
-  form: {
-    width: '100%',
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    alignItems: 'flex-end',
-    gap: theme.actionGap,
-  },
-  grow: {
-    flexGrow: 1,
-    flexShrink: 1,
-    minWidth: 180,
-  },
-  fieldPanel: {
-    flexGrow: 1,
-    flexShrink: 1,
-    padding: theme.actionGap,
-    borderRadius: theme.radiusMedium,
-    backgroundColor: theme.primaryForeground,
-  },
-  brandPlate: {
-    backgroundColor: theme.primary,
-    borderColor: theme.primary,
-  },
-  iphoneWrap: {
-    width: '100%',
-    alignItems: 'center',
-    gap: theme.dialogGap,
-  },
-  iphoneSplit: {
-    width: '100%',
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    justifyContent: 'center',
-    alignItems: 'center',
-    gap: theme.dialogGap,
-  },
-  iphoneStack: {
-    gap: theme.dialogGap,
-  },
-  iphoneShell: {
-    width: 320,
-    maxWidth: '100%',
-    padding: 10,
-    borderWidth: 2,
-    borderColor: theme.border,
-    borderRadius: 32,
-    backgroundColor: theme.card,
-    gap: 8,
-  },
-  iphoneBar: {
-    height: 20,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  iphoneSpeaker: {
-    width: 44,
-    height: 4,
-    borderRadius: 2,
-    backgroundColor: theme.border,
-  },
-  iphoneScreen: {
-    minHeight: 240,
-    padding: theme.buttonPaddingHorizontal,
-    borderWidth: 1,
-    borderColor: theme.border,
-    borderRadius: 22,
-    backgroundColor: theme.secondary,
-    gap: theme.dialogGap,
-  },
-  iphoneBand: {
-    padding: theme.buttonPaddingHorizontal,
-    borderRadius: theme.radiusMedium,
-    backgroundColor: theme.secondary,
-  },
-  screenShell: {
-    width: '100%',
-    borderWidth: 1,
-    borderColor: theme.border,
-    borderRadius: theme.radiusLarge,
-    backgroundColor: theme.card,
-    overflow: 'hidden',
-  },
-  screenBar: {
-    height: 32,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 6,
-    paddingHorizontal: theme.buttonPaddingHorizontal,
-    backgroundColor: theme.secondary,
-  },
-  screenDot: {
-    width: 8,
-    height: 8,
-    borderRadius: 4,
-    backgroundColor: theme.border,
-  },
-  screenBody: {
-    padding: theme.dialogPadding,
-    gap: theme.dialogGap,
-  },
-  screenSplit: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    alignItems: 'center',
-    gap: theme.dialogGap,
-  },
-  screenStack: {
-    gap: theme.dialogGap,
-  },
-  screenPane: {
-    flexGrow: 1,
-    flexShrink: 1,
-    flexBasis: 180,
-    gap: theme.dialogGap,
-  },
-  screenRail: {
-    width: 88,
-    alignItems: 'center',
-    justifyContent: 'center',
-    padding: theme.actionGap,
-    borderRadius: theme.radiusMedium,
-    backgroundColor: theme.secondary,
-  },
-  screenRailText: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-    textAlign: 'center',
-  },
-  screenBand: {
-    padding: theme.dialogPadding,
-    borderRadius: theme.radiusMedium,
-    backgroundColor: theme.secondary,
-  },
-  screenStrip: {
-    paddingVertical: theme.actionGap,
-    borderTopWidth: 1,
-    borderBottomWidth: 1,
-    borderColor: theme.border,
-  },
-  card: {
-    width: '100%',
-    padding: theme.dialogPadding,
-    borderWidth: 1,
-    borderColor: theme.border,
-    borderRadius: theme.radiusLarge,
-    backgroundColor: theme.card,
-    gap: theme.dialogGap,
-  },
-  cardBrand: {
-    backgroundColor: theme.primary,
-    borderColor: theme.primary,
-  },
-  cardHorizontal: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    gap: theme.dialogGap,
-  },
-  cardVertical: {
-    flexDirection: 'column',
-    alignItems: 'stretch',
-  },
-  cardWords: {
-    flexGrow: 1,
-    flexShrink: 1,
-    flexBasis: 200,
-    gap: theme.captionGap,
-    maxWidth: 360,
-  },
-  cardForm: {
-    flexGrow: 1,
-    flexShrink: 1,
-    flexBasis: 220,
-    maxWidth: '100%',
-  },
-  simple: {
-    width: '100%',
-    padding: theme.dialogPadding,
-    borderRadius: theme.radiusLarge,
-    gap: theme.dialogGap,
-  },
-  simpleBrand: {
-    backgroundColor: theme.primary,
-  },
-  simpleCenter: {
-    alignItems: 'center',
-  },
-  simpleLeft: {
-    alignItems: 'flex-start',
-  },
-})
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    frame: {
+      width: '100%',
+      alignItems: 'center',
+    },
+    words: {
+      gap: theme.captionGap,
+    },
+    textCentered: {
+      textAlign: 'center',
+    },
+    sent: {
+      width: '100%',
+      alignItems: 'center',
+      justifyContent: 'center',
+      gap: theme.actionGap,
+    },
+    wordsCenter: {
+      alignItems: 'center',
+    },
+    wordsLeft: {
+      alignItems: 'flex-start',
+    },
+    eyebrow: {
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+      fontWeight: '600',
+    },
+    heading: {
+      color: theme.foreground,
+      fontSize: theme.pageTitleSize,
+      fontWeight: '700',
+    },
+    supporting: {
+      color: theme.mutedForeground,
+      fontSize: theme.bodySize,
+      lineHeight: 24,
+    },
+    footnote: {
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+    },
+    eyebrowBrand: {
+      color: theme.primaryForeground,
+    },
+    headingBrand: {
+      color: theme.primaryForeground,
+    },
+    supportingBrand: {
+      color: theme.primaryForeground,
+    },
+    footnoteBrand: {
+      color: theme.primaryForeground,
+    },
+    confirmation: {
+      color: theme.foreground,
+      fontSize: theme.labelSize,
+      fontWeight: '600',
+    },
+    confirmationBrand: {
+      color: theme.primaryForeground,
+      fontSize: theme.labelSize,
+      fontWeight: '600',
+    },
+    form: {
+      width: '100%',
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      alignItems: 'flex-end',
+      gap: theme.actionGap,
+    },
+    grow: {
+      flexGrow: 1,
+      flexShrink: 1,
+      minWidth: 180,
+    },
+    // The field draws its label in the page ink, so on brand it needs page paper.
+    fieldPanel: {
+      flexGrow: 1,
+      flexShrink: 1,
+      padding: theme.actionGap,
+      borderRadius: theme.radiusMedium,
+      backgroundColor: theme.background,
+    },
+    brandPlate: {
+      backgroundColor: theme.primary,
+      borderColor: theme.primary,
+    },
+    iphoneWrap: {
+      width: '100%',
+      alignItems: 'center',
+      gap: theme.dialogGap,
+    },
+    iphoneSplit: {
+      width: '100%',
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      justifyContent: 'center',
+      alignItems: 'center',
+      gap: theme.dialogGap,
+    },
+    iphoneStack: {
+      gap: theme.dialogGap,
+    },
+    iphoneShell: {
+      width: 320,
+      maxWidth: '100%',
+      padding: 10,
+      borderWidth: 2,
+      borderColor: theme.border,
+      borderRadius: 32,
+      backgroundColor: theme.card,
+      gap: 8,
+    },
+    iphoneBar: {
+      height: 20,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    iphoneSpeaker: {
+      width: 44,
+      height: 4,
+      borderRadius: 2,
+      backgroundColor: theme.border,
+    },
+    iphoneScreen: {
+      minHeight: 240,
+      padding: theme.buttonPaddingHorizontal,
+      borderWidth: 1,
+      borderColor: theme.border,
+      borderRadius: 22,
+      backgroundColor: theme.secondary,
+      gap: theme.dialogGap,
+    },
+    iphoneBand: {
+      padding: theme.buttonPaddingHorizontal,
+      borderRadius: theme.radiusMedium,
+      backgroundColor: theme.secondary,
+    },
+    screenShell: {
+      width: '100%',
+      borderWidth: 1,
+      borderColor: theme.border,
+      borderRadius: theme.radiusLarge,
+      backgroundColor: theme.card,
+      overflow: 'hidden',
+    },
+    screenBar: {
+      height: 32,
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 6,
+      paddingHorizontal: theme.buttonPaddingHorizontal,
+      backgroundColor: theme.secondary,
+    },
+    screenDot: {
+      width: 8,
+      height: 8,
+      borderRadius: 4,
+      backgroundColor: theme.border,
+    },
+    screenBody: {
+      padding: theme.dialogPadding,
+      gap: theme.dialogGap,
+    },
+    screenSplit: {
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      alignItems: 'center',
+      gap: theme.dialogGap,
+    },
+    screenStack: {
+      gap: theme.dialogGap,
+    },
+    screenPane: {
+      flexGrow: 1,
+      flexShrink: 1,
+      flexBasis: 180,
+      gap: theme.dialogGap,
+    },
+    screenRail: {
+      width: 88,
+      alignItems: 'center',
+      justifyContent: 'center',
+      padding: theme.actionGap,
+      borderRadius: theme.radiusMedium,
+      backgroundColor: theme.secondary,
+    },
+    screenRailText: {
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+      textAlign: 'center',
+    },
+    screenBand: {
+      padding: theme.dialogPadding,
+      borderRadius: theme.radiusMedium,
+      backgroundColor: theme.secondary,
+    },
+    screenStrip: {
+      paddingVertical: theme.actionGap,
+      borderTopWidth: 1,
+      borderBottomWidth: 1,
+      borderColor: theme.border,
+    },
+    card: {
+      width: '100%',
+      padding: theme.dialogPadding,
+      borderWidth: 1,
+      borderColor: theme.border,
+      borderRadius: theme.radiusLarge,
+      backgroundColor: theme.card,
+      gap: theme.dialogGap,
+    },
+    cardBrand: {
+      backgroundColor: theme.primary,
+      borderColor: theme.primary,
+    },
+    cardHorizontal: {
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      gap: theme.dialogGap,
+    },
+    cardVertical: {
+      flexDirection: 'column',
+      alignItems: 'stretch',
+    },
+    cardWords: {
+      flexGrow: 1,
+      flexShrink: 1,
+      flexBasis: 200,
+      gap: theme.captionGap,
+      maxWidth: 360,
+    },
+    cardForm: {
+      flexGrow: 1,
+      flexShrink: 1,
+      flexBasis: 220,
+      maxWidth: '100%',
+    },
+    simple: {
+      width: '100%',
+      padding: theme.dialogPadding,
+      borderRadius: theme.radiusLarge,
+      gap: theme.dialogGap,
+    },
+    simpleBrand: {
+      backgroundColor: theme.primary,
+    },
+    simpleCenter: {
+      alignItems: 'center',
+    },
+    simpleLeft: {
+      alignItems: 'flex-start',
+    },
+  })
+
+  return looks
+}
+
+type Looks = ReturnType<typeof describeLooks>
 
 export function canSubmitNewsletterEmail(email: string): boolean {
   const trimmedEmail = email.trim()
@@ -919,3 +975,5 @@ export function readNewsletterPattern(
       }
   }
 }
+
+prepareLooks(describeLooks)

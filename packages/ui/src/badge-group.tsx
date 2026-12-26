@@ -2,7 +2,8 @@ import { Pressable, StyleSheet, Text, View } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
 
 import { Entrance, type EntrancePreset } from './entrance'
-import { theme } from './theme'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
 interface BadgeGroupProps {
   badge: string
@@ -16,6 +17,7 @@ interface PressState {
 }
 
 function BadgeChevron() {
+  const theme = useTheme()
   const chevronSide = 14
   const chevronStrokeWidth = 1.5
 
@@ -34,6 +36,8 @@ function BadgeChevron() {
 }
 
 function BadgeGroupBody({ badge, label }: BadgeGroupProps) {
+  const looks = useLooks(describeLooks)
+
   return (
     <>
       <View style={looks.badgePlate}>
@@ -53,8 +57,17 @@ export function BadgeGroup({
   onPress,
   entrance = 'rise',
 }: BadgeGroupProps) {
+  const looks = useLooks(describeLooks)
   const press = onPress ?? null
   const hasPress = press != null
+
+  function pickRowLook({ pressed }: PressState) {
+    if (pressed) {
+      return [looks.row, looks.rowPressed]
+    }
+
+    return looks.row
+  }
 
   if (hasPress) {
     return (
@@ -79,46 +92,44 @@ export function BadgeGroup({
   )
 }
 
-function pickRowLook({ pressed }: PressState) {
-  if (pressed) {
-    return [looks.row, looks.rowPressed]
-  }
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    row: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      alignSelf: 'flex-start',
+      maxWidth: '100%',
+      minHeight: 26,
+      gap: theme.actionGap,
+      borderColor: theme.border,
+      borderRadius: 13,
+      borderWidth: 1,
+      paddingStart: 2,
+      paddingEnd: theme.captionGap,
+    },
+    rowPressed: {
+      backgroundColor: theme.accent,
+    },
+    badgePlate: {
+      justifyContent: 'center',
+      minHeight: 20,
+      paddingHorizontal: theme.actionGap,
+      borderRadius: 10,
+      backgroundColor: theme.secondary,
+    },
+    badge: {
+      color: theme.secondaryForeground,
+      fontSize: 13,
+      fontWeight: '600',
+    },
+    label: {
+      flexShrink: 1,
+      color: theme.foreground,
+      fontSize: 13,
+    },
+  })
 
-  return looks.row
+  return looks
 }
 
-const looks = StyleSheet.create({
-  row: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    alignSelf: 'flex-start',
-    maxWidth: '100%',
-    minHeight: 26,
-    gap: theme.actionGap,
-    borderColor: theme.border,
-    borderRadius: 13,
-    borderWidth: 1,
-    paddingStart: 2,
-    paddingEnd: theme.captionGap,
-  },
-  rowPressed: {
-    backgroundColor: theme.accent,
-  },
-  badgePlate: {
-    justifyContent: 'center',
-    minHeight: 20,
-    paddingHorizontal: theme.actionGap,
-    borderRadius: 10,
-    backgroundColor: theme.secondary,
-  },
-  badge: {
-    color: theme.secondaryForeground,
-    fontSize: 13,
-    fontWeight: '600',
-  },
-  label: {
-    flexShrink: 1,
-    color: theme.foreground,
-    fontSize: 13,
-  },
-})
+prepareLooks(describeLooks)

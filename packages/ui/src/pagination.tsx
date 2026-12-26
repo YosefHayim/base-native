@@ -12,7 +12,8 @@ import {
 
 import { Entrance, type EntrancePreset } from './entrance'
 import { ChevronLeftMark, ChevronRightMark, EllipsisMark } from './marks'
-import { theme } from './theme'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks } from './theme-provider'
 
 type PaginationLinkSize = 'icon' | 'default'
 type PaginationAlign = 'start' | 'center' | 'end'
@@ -191,6 +192,7 @@ interface PaginationLineProps {
 }
 
 function PaginationFace({ children }: PaginationFaceProps) {
+  const looks = useLooks(describeLooks)
   const isChildrenMissing = children == null
 
   if (isChildrenMissing) {
@@ -207,6 +209,7 @@ function PaginationFace({ children }: PaginationFaceProps) {
 }
 
 function PaginationStepFace({ children, fallback }: PaginationStepFaceProps) {
+  const looks = useLooks(describeLooks)
   const isNarrow = useIsNarrowScreen()
 
   if (hasOwnWords(children)) {
@@ -251,8 +254,9 @@ function PaginationControl({
   style,
   accessibilityLabel,
 }: PaginationControlProps) {
-  const plate = pickLinkPlate(isSelected)
-  const sizeLook = pickLinkSize(size)
+  const looks = useLooks(describeLooks)
+  const plate = pickLinkPlate(isSelected, looks)
+  const sizeLook = pickLinkSize(size, looks)
 
   function pickPressLook({ pressed }: PressableStateCallbackType) {
     if (pressed) {
@@ -305,6 +309,8 @@ export function Pagination({
   style,
   entrance = 'rise',
 }: PaginationProps) {
+  const looks = useLooks(describeLooks)
+
   return (
     <Entrance preset={entrance} style={[looks.pagination, style]}>
       <View
@@ -319,6 +325,8 @@ export function Pagination({
 }
 
 export function PaginationContent({ children, style }: PaginationContentProps) {
+  const looks = useLooks(describeLooks)
+
   return <View style={[looks.content, style]}>{children}</View>
 }
 
@@ -402,6 +410,8 @@ export function PaginationNext({
 }
 
 export function PaginationEllipsis({ style }: PaginationEllipsisProps) {
+  const looks = useLooks(describeLooks)
+
   return (
     <View
       accessibilityLabel="More pages"
@@ -419,8 +429,9 @@ function PaginationShell({
   justify,
   style,
 }: PaginationShellProps) {
-  const shellLook = pickShell(isFramed)
-  const rowAlign = pickJustify(justify)
+  const looks = useLooks(describeLooks)
+  const shellLook = pickShell(isFramed, looks)
+  const rowAlign = pickJustify(justify, looks)
 
   return <View style={[shellLook, rowAlign, style]}>{children}</View>
 }
@@ -493,6 +504,8 @@ function PageLinks({
   pageLabels,
   showsBreak,
 }: PageLinksProps) {
+  const looks = useLooks(describeLooks)
+
   function showNumberedPage(pageLabel: string) {
     return (
       <NumberedPageLink
@@ -562,10 +575,11 @@ function JoinedCell({
   label,
   onPress,
 }: JoinedCellProps) {
-  const fillLook = pickJoinedFill(isCurrent)
-  const edgeLook = pickJoinedEdge(isLast)
-  const widthLook = pickJoinedWidth(isWide)
-  const labelLook = pickJoinedLabel(isCurrent)
+  const looks = useLooks(describeLooks)
+  const fillLook = pickJoinedFill(isCurrent, looks)
+  const edgeLook = pickJoinedEdge(isLast, looks)
+  const widthLook = pickJoinedWidth(isWide, looks)
+  const labelLook = pickJoinedLabel(isCurrent, looks)
   const cellLook = [looks.joinedCell, widthLook, fillLook, edgeLook]
 
   return (
@@ -588,11 +602,13 @@ function PaginationDotButton({
   onPickPage,
   pageLabel,
 }: PaginationDotButtonProps) {
+  const looks = useLooks(describeLooks)
+
   function handleDotPress() {
     onPickPage(pageLabel)
   }
 
-  const markLook = pickDotMark(isCurrent)
+  const markLook = pickDotMark(isCurrent, looks)
 
   return (
     <Pressable
@@ -612,11 +628,13 @@ function PaginationLineSegment({
   onPickPage,
   pageLabel,
 }: PaginationLineSegmentProps) {
+  const looks = useLooks(describeLooks)
+
   function handleSegmentPress() {
     onPickPage(pageLabel)
   }
 
-  const markLook = pickLineMark(isCurrent)
+  const markLook = pickLineMark(isCurrent, looks)
 
   return (
     <Pressable
@@ -683,6 +701,8 @@ export function PaginationMinimal({
   previousLabel,
   style,
 }: PaginationMinimalProps) {
+  const looks = useLooks(describeLooks)
+
   return (
     <PaginationShell isFramed={isFramed} justify={align} style={style}>
       <PaginationItem>
@@ -709,6 +729,7 @@ export function PaginationButtonGroup({
   previousLabel,
   style,
 }: PaginationButtonGroupProps) {
+  const looks = useLooks(describeLooks)
   const picking = { currentLabel, onPickPage, pageLabels }
 
   function handlePreviousPress() {
@@ -780,6 +801,7 @@ export function PaginationAdvanced({
   showsBreak,
   style,
 }: PaginationAdvancedProps) {
+  const looks = useLooks(describeLooks)
   const justify = pickAdvancedJustify(isCentered)
   const picking = { currentLabel, onPickPage, pageLabels }
 
@@ -823,6 +845,8 @@ export function PaginationDots({
   pages,
   style,
 }: PaginationDotsProps) {
+  const looks = useLooks(describeLooks)
+
   function showDot(dotPage: PaginationDotPage) {
     const isCurrent = dotPage.label == currentLabel
 
@@ -854,6 +878,8 @@ export function PaginationLine({
   pageLabels,
   style,
 }: PaginationLineProps) {
+  const looks = useLooks(describeLooks)
+
   function showSegment(pageLabel: string) {
     const isCurrent = pageLabel == currentLabel
 
@@ -888,184 +914,190 @@ const lineFlex = 1
 const squareCellPadding = 0
 const joinedLastBorderWidth = 0
 
-const looks = StyleSheet.create({
-  pagination: {
-    width: '100%',
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  content: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: theme.actionGap,
-  },
-  link: {
-    height: theme.controlHeight,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: theme.captionGap,
-    borderRadius: theme.radiusMedium,
-  },
-  pressed: {
-    opacity: 0.6,
-  },
-  sizeIcon: {
-    width: theme.controlHeight,
-  },
-  sizeDefault: {
-    paddingHorizontal: theme.buttonPaddingHorizontal,
-  },
-  outline: {
-    backgroundColor: theme.background,
-    borderWidth: linkBorderWidth,
-    borderColor: theme.border,
-  },
-  ghost: {
-    backgroundColor: theme.transparent,
-  },
-  label: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-    fontWeight: '500',
-  },
-  ellipsis: {
-    width: theme.controlHeight,
-    height: theme.controlHeight,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  plainRow: {
-    width: '100%',
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: theme.dialogGap,
-  },
-  card: {
-    width: '100%',
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: theme.dialogGap,
-    borderTopWidth: linkBorderWidth,
-    borderTopColor: theme.border,
-    paddingHorizontal: theme.dialogPadding,
-    paddingVertical: theme.dialogGap,
-  },
-  spread: {
-    justifyContent: 'space-between',
-  },
-  alignStart: {
-    justifyContent: 'flex-start',
-  },
-  alignCenter: {
-    justifyContent: 'center',
-  },
-  alignEnd: {
-    justifyContent: 'flex-end',
-  },
-  cluster: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: theme.actionGap,
-  },
-  caption: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-  },
-  joined: {
-    flexDirection: 'row',
-    alignItems: 'stretch',
-    borderWidth: linkBorderWidth,
-    borderColor: theme.border,
-    borderRadius: theme.radiusMedium,
-    overflow: 'hidden',
-  },
-  joinedCell: {
-    height: theme.controlHeight,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: theme.captionGap,
-  },
-  joinedCellWide: {
-    paddingHorizontal: theme.buttonPaddingHorizontal,
-  },
-  joinedCellPage: {
-    width: theme.controlHeight,
-    paddingHorizontal: squareCellPadding,
-  },
-  joinedCellRest: {
-    backgroundColor: theme.background,
-  },
-  joinedCellCurrent: {
-    backgroundColor: theme.primary,
-  },
-  joinedLabelRest: {
-    color: theme.foreground,
-  },
-  joinedLabelCurrent: {
-    color: theme.primaryForeground,
-  },
-  joinedCellOpen: {
-    borderRightWidth: linkBorderWidth,
-    borderRightColor: theme.border,
-  },
-  joinedCellLast: {
-    borderRightWidth: joinedLastBorderWidth,
-  },
-  dotsColumn: {
-    width: '100%',
-    alignItems: 'center',
-    gap: theme.actionGap,
-  },
-  dotsRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: theme.actionGap,
-  },
-  dotHit: {
-    width: theme.controlHeightExtraSmall,
-    height: theme.controlHeightExtraSmall,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  dot: {
-    width: dotSide,
-    height: dotSide,
-    borderRadius: dotRadius,
-  },
-  dotCurrent: {
-    backgroundColor: theme.primary,
-  },
-  dotRest: {
-    backgroundColor: theme.border,
-  },
-  lineRow: {
-    width: '100%',
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: theme.captionGap,
-  },
-  lineHit: {
-    flex: lineFlex,
-    height: theme.controlHeightExtraSmall,
-    justifyContent: 'center',
-  },
-  lineMark: {
-    height: lineThickness,
-    borderRadius: lineRadius,
-    alignSelf: 'stretch',
-  },
-  lineCurrent: {
-    backgroundColor: theme.primary,
-  },
-  lineRest: {
-    backgroundColor: theme.border,
-  },
-})
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    pagination: {
+      width: '100%',
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    content: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: theme.actionGap,
+    },
+    link: {
+      height: theme.controlHeight,
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'center',
+      gap: theme.captionGap,
+      borderRadius: theme.radiusMedium,
+    },
+    pressed: {
+      opacity: 0.6,
+    },
+    sizeIcon: {
+      width: theme.controlHeight,
+    },
+    sizeDefault: {
+      paddingHorizontal: theme.buttonPaddingHorizontal,
+    },
+    outline: {
+      backgroundColor: theme.background,
+      borderWidth: linkBorderWidth,
+      borderColor: theme.border,
+    },
+    ghost: {
+      backgroundColor: theme.transparent,
+    },
+    label: {
+      color: theme.foreground,
+      fontSize: theme.labelSize,
+      fontWeight: '500',
+    },
+    ellipsis: {
+      width: theme.controlHeight,
+      height: theme.controlHeight,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    plainRow: {
+      width: '100%',
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: theme.dialogGap,
+    },
+    card: {
+      width: '100%',
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: theme.dialogGap,
+      borderTopWidth: linkBorderWidth,
+      borderTopColor: theme.border,
+      paddingHorizontal: theme.dialogPadding,
+      paddingVertical: theme.dialogGap,
+    },
+    spread: {
+      justifyContent: 'space-between',
+    },
+    alignStart: {
+      justifyContent: 'flex-start',
+    },
+    alignCenter: {
+      justifyContent: 'center',
+    },
+    alignEnd: {
+      justifyContent: 'flex-end',
+    },
+    cluster: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: theme.actionGap,
+    },
+    caption: {
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+    },
+    joined: {
+      flexDirection: 'row',
+      alignItems: 'stretch',
+      borderWidth: linkBorderWidth,
+      borderColor: theme.border,
+      borderRadius: theme.radiusMedium,
+      overflow: 'hidden',
+    },
+    joinedCell: {
+      height: theme.controlHeight,
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'center',
+      gap: theme.captionGap,
+    },
+    joinedCellWide: {
+      paddingHorizontal: theme.buttonPaddingHorizontal,
+    },
+    joinedCellPage: {
+      width: theme.controlHeight,
+      paddingHorizontal: squareCellPadding,
+    },
+    joinedCellRest: {
+      backgroundColor: theme.background,
+    },
+    joinedCellCurrent: {
+      backgroundColor: theme.primary,
+    },
+    joinedLabelRest: {
+      color: theme.foreground,
+    },
+    joinedLabelCurrent: {
+      color: theme.primaryForeground,
+    },
+    joinedCellOpen: {
+      borderRightWidth: linkBorderWidth,
+      borderRightColor: theme.border,
+    },
+    joinedCellLast: {
+      borderRightWidth: joinedLastBorderWidth,
+    },
+    dotsColumn: {
+      width: '100%',
+      alignItems: 'center',
+      gap: theme.actionGap,
+    },
+    dotsRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: theme.actionGap,
+    },
+    dotHit: {
+      width: theme.controlHeightExtraSmall,
+      height: theme.controlHeightExtraSmall,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    dot: {
+      width: dotSide,
+      height: dotSide,
+      borderRadius: dotRadius,
+    },
+    dotCurrent: {
+      backgroundColor: theme.primary,
+    },
+    dotRest: {
+      backgroundColor: theme.border,
+    },
+    lineRow: {
+      width: '100%',
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: theme.captionGap,
+    },
+    lineHit: {
+      flex: lineFlex,
+      height: theme.controlHeightExtraSmall,
+      justifyContent: 'center',
+    },
+    lineMark: {
+      height: lineThickness,
+      borderRadius: lineRadius,
+      alignSelf: 'stretch',
+    },
+    lineCurrent: {
+      backgroundColor: theme.primary,
+    },
+    lineRest: {
+      backgroundColor: theme.border,
+    },
+  })
 
-function pickLinkSize(size: PaginationLinkSize): ViewStyle {
+  return looks
+}
+
+type Looks = ReturnType<typeof describeLooks>
+
+function pickLinkSize(size: PaginationLinkSize, looks: Looks): ViewStyle {
   switch (size) {
     case 'icon':
       return looks.sizeIcon
@@ -1075,7 +1107,7 @@ function pickLinkSize(size: PaginationLinkSize): ViewStyle {
   }
 }
 
-function pickLinkPlate(isSelected: boolean): ViewStyle {
+function pickLinkPlate(isSelected: boolean, looks: Looks): ViewStyle {
   const isOutline = isSelected
 
   if (isOutline) {
@@ -1085,7 +1117,7 @@ function pickLinkPlate(isSelected: boolean): ViewStyle {
   return looks.ghost
 }
 
-function pickShell(isFramed: boolean): ViewStyle {
+function pickShell(isFramed: boolean, looks: Looks): ViewStyle {
   const isCard = isFramed
 
   if (isCard) {
@@ -1095,7 +1127,7 @@ function pickShell(isFramed: boolean): ViewStyle {
   return looks.plainRow
 }
 
-function pickJustify(justify: PaginationJustify): ViewStyle {
+function pickJustify(justify: PaginationJustify, looks: Looks): ViewStyle {
   switch (justify) {
     case 'start':
       return looks.alignStart
@@ -1121,7 +1153,7 @@ function pickAdvancedJustify(isCentered: boolean): PaginationJustify {
   return 'between'
 }
 
-function pickJoinedFill(isCurrent: boolean): ViewStyle {
+function pickJoinedFill(isCurrent: boolean, looks: Looks): ViewStyle {
   const isSelected = isCurrent
 
   if (isSelected) {
@@ -1131,7 +1163,7 @@ function pickJoinedFill(isCurrent: boolean): ViewStyle {
   return looks.joinedCellRest
 }
 
-function pickJoinedEdge(isLast: boolean): ViewStyle {
+function pickJoinedEdge(isLast: boolean, looks: Looks): ViewStyle {
   const isEnding = isLast
 
   if (isEnding) {
@@ -1141,7 +1173,7 @@ function pickJoinedEdge(isLast: boolean): ViewStyle {
   return looks.joinedCellOpen
 }
 
-function pickJoinedWidth(isWide: boolean): ViewStyle {
+function pickJoinedWidth(isWide: boolean, looks: Looks): ViewStyle {
   const isTextButton = isWide
 
   if (isTextButton) {
@@ -1151,7 +1183,7 @@ function pickJoinedWidth(isWide: boolean): ViewStyle {
   return looks.joinedCellPage
 }
 
-function pickJoinedLabel(isCurrent: boolean) {
+function pickJoinedLabel(isCurrent: boolean, looks: Looks) {
   const isSelected = isCurrent
 
   if (isSelected) {
@@ -1161,7 +1193,7 @@ function pickJoinedLabel(isCurrent: boolean) {
   return looks.joinedLabelRest
 }
 
-function pickDotMark(isCurrent: boolean): ViewStyle {
+function pickDotMark(isCurrent: boolean, looks: Looks): ViewStyle {
   const isSelected = isCurrent
 
   if (isSelected) {
@@ -1171,7 +1203,7 @@ function pickDotMark(isCurrent: boolean): ViewStyle {
   return looks.dotRest
 }
 
-function pickLineMark(isCurrent: boolean): ViewStyle {
+function pickLineMark(isCurrent: boolean, looks: Looks): ViewStyle {
   const isSelected = isCurrent
 
   if (isSelected) {
@@ -1283,3 +1315,5 @@ function readCurrentCaption(
 
   throw new Error('Missing pagination caption', { cause: currentLabel })
 }
+
+prepareLooks(describeLooks)

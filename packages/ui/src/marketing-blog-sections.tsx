@@ -11,7 +11,8 @@ import {
 
 import { Button, type ButtonVariant } from './button'
 import { Entrance, type EntrancePreset } from './entrance'
-import { theme } from './theme'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks } from './theme-provider'
 
 export type MarketingBlogDesign =
   | 'featuredPost01'
@@ -203,6 +204,7 @@ function SectionShell({
   isFramed,
   children,
 }: SectionShellProps) {
+  const looks = useLooks(describeLooks)
   const plateLook: ViewStyle[] =
     tone == 'brand'
       ? [looks.section, looks.sectionBrand]
@@ -226,11 +228,12 @@ function SectionHeading({
   label,
   showActions = false,
 }: SectionHeadingProps) {
+  const looks = useLooks(describeLooks)
   const kicker = label ?? copy.eyebrow
   const headingLook =
     align == 'center'
-      ? [pickTextLook(tone, 'title'), looks.centerText]
-      : pickTextLook(tone, 'title')
+      ? [pickTextLook(tone, 'title', looks), looks.centerText]
+      : pickTextLook(tone, 'title', looks)
 
   function handlePrimaryPress() {
     copy.onPrimaryPress?.()
@@ -242,9 +245,9 @@ function SectionHeading({
 
   return (
     <View style={align == 'center' ? looks.headingCenter : looks.headingStart}>
-      <Text style={pickTextLook(tone, 'caption')}>{kicker}</Text>
+      <Text style={pickTextLook(tone, 'caption', looks)}>{kicker}</Text>
       <Text style={headingLook}>{copy.heading}</Text>
-      <Text style={[pickTextLook(tone, 'muted'), looks.intro]}>
+      <Text style={[pickTextLook(tone, 'muted', looks), looks.intro]}>
         {copy.supporting}
       </Text>
 
@@ -272,11 +275,12 @@ function SectionHeading({
 }
 
 function SectionFooter({ copy, tone, label }: SectionFooterProps) {
+  const looks = useLooks(describeLooks)
   const shownLabel = label ?? copy.allPostsLabel
 
   return (
     <View style={looks.footerLine}>
-      <Text style={pickTextLook(tone, 'link')}>{shownLabel}</Text>
+      <Text style={pickTextLook(tone, 'link', looks)}>{shownLabel}</Text>
     </View>
   )
 }
@@ -321,7 +325,8 @@ function CoverPlate({
   imageAddress,
   isCardWide,
 }: CoverPlateProps) {
-  let shapeLook = pickCoverShape(shape)
+  const looks = useLooks(describeLooks)
+  let shapeLook = pickCoverShape(shape, looks)
 
   if (isCardWide) {
     shapeLook = looks.coverCardWide
@@ -351,26 +356,35 @@ function CoverPlate({
     <View
       accessibilityLabel={label}
       accessibilityRole="image"
-      style={[looks.cover, shapeLook, pickCoverTone(tone)]}
+      style={[looks.cover, shapeLook, pickCoverTone(tone, looks)]}
     >
       <View style={looks.coverBars}>
-        <View style={[looks.coverBar, pickCoverBarLook(tone)]} />
+        <View style={[looks.coverBar, pickCoverBarLook(tone, looks)]} />
         <View
-          style={[looks.coverBar, looks.coverBarShort, pickCoverBarLook(tone)]}
+          style={[
+            looks.coverBar,
+            looks.coverBarShort,
+            pickCoverBarLook(tone, looks),
+          ]}
         />
       </View>
 
-      <Text style={[looks.coverLabel, pickCoverLabelLook(tone)]}>{label}</Text>
+      <Text style={[looks.coverLabel, pickCoverLabelLook(tone, looks)]}>
+        {label}
+      </Text>
 
       {tag == null ? null : (
-        <Text style={[looks.coverTag, pickCoverLabelLook(tone)]}>{tag}</Text>
+        <Text style={[looks.coverTag, pickCoverLabelLook(tone, looks)]}>
+          {tag}
+        </Text>
       )}
     </View>
   )
 }
 
 function MetaLine({ post, tone }: MetaLineProps) {
-  const mutedLook = pickTextLook(tone, 'muted')
+  const looks = useLooks(describeLooks)
+  const mutedLook = pickTextLook(tone, 'muted', looks)
 
   return (
     <View style={looks.metaRow}>
@@ -391,8 +405,10 @@ function PostTile({
   readLabel,
   coverTag,
 }: PostTileProps) {
+  const looks = useLooks(describeLooks)
+
   return (
-    <View style={[looks.tile, pickPlateLook(tone)]}>
+    <View style={[looks.tile, pickPlateLook(tone, looks)]}>
       <CoverPlate
         imageAddress={post.coverImageAddress}
         label={post.coverLabel}
@@ -401,20 +417,22 @@ function PostTile({
         {...(coverTag == null ? {} : { tag: coverTag })}
       />
 
-      <View style={[looks.tileBody, pickBodyAlign(align)]}>
-        <Text style={pickTextLook(tone, 'caption')}>{post.category}</Text>
-        <Text style={[pickTextLook(tone, 'title'), looks.postTitle]}>
+      <View style={[looks.tileBody, pickBodyAlign(align, looks)]}>
+        <Text style={pickTextLook(tone, 'caption', looks)}>
+          {post.category}
+        </Text>
+        <Text style={[pickTextLook(tone, 'title', looks), looks.postTitle]}>
           {post.title}
         </Text>
 
         {showExcerpt ? (
-          <Text style={pickTextLook(tone, 'body')}>{post.excerpt}</Text>
+          <Text style={pickTextLook(tone, 'body', looks)}>{post.excerpt}</Text>
         ) : null}
 
         {showMeta ? <MetaLine post={post} tone={tone} /> : null}
 
         {readLabel == null ? null : (
-          <Text style={pickTextLook(tone, 'link')}>{readLabel}</Text>
+          <Text style={pickTextLook(tone, 'link', looks)}>{readLabel}</Text>
         )}
       </View>
     </View>
@@ -422,12 +440,13 @@ function PostTile({
 }
 
 function PostRow({ post, tone, shape, showExcerpt = false }: PostRowProps) {
+  const looks = useLooks(describeLooks)
   const { width } = useWindowDimensions()
   const isCardWide =
     width < PHONE_WIDTH_LIMIT && typeof post.coverImageAddress == 'string'
 
   return (
-    <View style={[looks.row, pickPlateLook(tone), looks.rowWraps]}>
+    <View style={[looks.row, pickPlateLook(tone, looks), looks.rowWraps]}>
       <CoverPlate
         isCardWide={isCardWide}
         imageAddress={post.coverImageAddress}
@@ -437,13 +456,15 @@ function PostRow({ post, tone, shape, showExcerpt = false }: PostRowProps) {
       />
 
       <View style={[looks.grow, looks.rowWords]}>
-        <Text style={pickTextLook(tone, 'caption')}>{post.category}</Text>
-        <Text style={[pickTextLook(tone, 'title'), looks.postTitle]}>
+        <Text style={pickTextLook(tone, 'caption', looks)}>
+          {post.category}
+        </Text>
+        <Text style={[pickTextLook(tone, 'title', looks), looks.postTitle]}>
           {post.title}
         </Text>
 
         {showExcerpt ? (
-          <Text style={pickTextLook(tone, 'body')}>{post.excerpt}</Text>
+          <Text style={pickTextLook(tone, 'body', looks)}>{post.excerpt}</Text>
         ) : null}
 
         <MetaLine post={post} tone={tone} />
@@ -453,10 +474,12 @@ function PostRow({ post, tone, shape, showExcerpt = false }: PostRowProps) {
 }
 
 function PostLine({ post, tone }: PostLineProps) {
+  const looks = useLooks(describeLooks)
+
   return (
-    <View style={[looks.line, pickPlateLook(tone)]}>
-      <Text style={pickTextLook(tone, 'caption')}>{post.category}</Text>
-      <Text style={[pickTextLook(tone, 'title'), looks.postTitle]}>
+    <View style={[looks.line, pickPlateLook(tone, looks)]}>
+      <Text style={pickTextLook(tone, 'caption', looks)}>{post.category}</Text>
+      <Text style={[pickTextLook(tone, 'title', looks), looks.postTitle]}>
         {post.title}
       </Text>
       <MetaLine post={post} tone={tone} />
@@ -472,6 +495,8 @@ function FeatureBeside({
   reverse = false,
   badge,
 }: FeatureBesideProps) {
+  const looks = useLooks(describeLooks)
+
   function handlePrimaryPress() {
     copy.onPrimaryPress?.(post.id)
   }
@@ -493,14 +518,16 @@ function FeatureBeside({
 
       <View style={[looks.grow, looks.rowWords]}>
         {badge == null ? null : (
-          <Text style={pickTextLook(tone, 'link')}>{badge}</Text>
+          <Text style={pickTextLook(tone, 'link', looks)}>{badge}</Text>
         )}
 
-        <Text style={pickTextLook(tone, 'caption')}>{post.category}</Text>
-        <Text style={[pickTextLook(tone, 'title'), looks.postTitle]}>
+        <Text style={pickTextLook(tone, 'caption', looks)}>
+          {post.category}
+        </Text>
+        <Text style={[pickTextLook(tone, 'title', looks), looks.postTitle]}>
           {post.title}
         </Text>
-        <Text style={pickTextLook(tone, 'body')}>{post.excerpt}</Text>
+        <Text style={pickTextLook(tone, 'body', looks)}>{post.excerpt}</Text>
         <MetaLine post={post} tone={tone} />
 
         <View style={looks.actionRow}>
@@ -528,6 +555,7 @@ function FeatureBeside({
 }
 
 function OverlayFeature({ post, copy, tone }: OverlayFeatureProps) {
+  const looks = useLooks(describeLooks)
   const overlayLook = tone == 'brand' ? looks.overlayBrand : looks.overlayPlain
 
   return (
@@ -540,11 +568,13 @@ function OverlayFeature({ post, copy, tone }: OverlayFeatureProps) {
       />
 
       <View style={looks.overlayCopy}>
-        <Text style={pickTextLook(tone, 'caption')}>{copy.featuredLabel}</Text>
-        <Text style={[pickTextLook(tone, 'title'), looks.postTitle]}>
+        <Text style={pickTextLook(tone, 'caption', looks)}>
+          {copy.featuredLabel}
+        </Text>
+        <Text style={[pickTextLook(tone, 'title', looks), looks.postTitle]}>
           {post.title}
         </Text>
-        <Text style={pickTextLook(tone, 'body')}>{post.excerpt}</Text>
+        <Text style={pickTextLook(tone, 'body', looks)}>{post.excerpt}</Text>
         <MetaLine post={post} tone={tone} />
       </View>
     </View>
@@ -558,6 +588,7 @@ function CarouselBoard({
   perPage,
   showExcerpt,
 }: CarouselBoardProps) {
+  const looks = useLooks(describeLooks)
   const [startIndex, setStartIndex] = useState(0)
   const total = copy.posts.length
   const visiblePosts = pickCarouselWindow(copy.posts, startIndex, perPage)
@@ -616,6 +647,7 @@ function CarouselBoard({
 function showFeaturedPost01(
   copy: MarketingBlogSectionCopy,
   tone: BlogTone,
+  looks: Looks,
 ): ReactElement {
   return (
     <View style={looks.stack}>
@@ -641,6 +673,7 @@ function showFeaturedPost01(
 function showFeaturedPost02(
   copy: MarketingBlogSectionCopy,
   tone: BlogTone,
+  looks: Looks,
 ): ReactElement {
   return (
     <View style={looks.stack}>
@@ -669,6 +702,7 @@ function showFeaturedPost02(
 function showFeaturedPost03(
   copy: MarketingBlogSectionCopy,
   tone: BlogTone,
+  looks: Looks,
 ): ReactElement {
   return (
     <View style={looks.stack}>
@@ -692,6 +726,7 @@ function showFeaturedPost03(
 function showFeaturedPost04(
   copy: MarketingBlogSectionCopy,
   tone: BlogTone,
+  looks: Looks,
 ): ReactElement {
   return (
     <View style={looks.stack}>
@@ -719,6 +754,7 @@ function showFeaturedPost04(
 function showSimple01(
   copy: MarketingBlogSectionCopy,
   tone: BlogTone,
+  looks: Looks,
 ): ReactElement {
   return (
     <View style={looks.stack}>
@@ -744,6 +780,7 @@ function showSimple01(
 function showSimple02(
   copy: MarketingBlogSectionCopy,
   tone: BlogTone,
+  looks: Looks,
 ): ReactElement {
   return (
     <View style={looks.stack}>
@@ -769,6 +806,7 @@ function showSimple02(
 function showSimple03(
   copy: MarketingBlogSectionCopy,
   tone: BlogTone,
+  looks: Looks,
 ): ReactElement {
   return (
     <View style={looks.stack}>
@@ -792,6 +830,7 @@ function showSimple03(
 function showSimple04(
   copy: MarketingBlogSectionCopy,
   tone: BlogTone,
+  looks: Looks,
 ): ReactElement {
   return (
     <View style={looks.stack}>
@@ -809,6 +848,7 @@ function showSimple04(
 function showSimple05(
   copy: MarketingBlogSectionCopy,
   tone: BlogTone,
+  looks: Looks,
 ): ReactElement {
   function showPopularCard(post: BlogPost) {
     return (
@@ -850,6 +890,7 @@ function showSimple05(
 function showSimple06(
   copy: MarketingBlogSectionCopy,
   tone: BlogTone,
+  looks: Looks,
 ): ReactElement {
   return (
     <View style={looks.stack}>
@@ -877,6 +918,7 @@ function showSimple06(
 function showSidebar01(
   copy: MarketingBlogSectionCopy,
   tone: BlogTone,
+  looks: Looks,
 ): ReactElement {
   return (
     <View style={looks.stack}>
@@ -898,7 +940,9 @@ function showSidebar01(
         </View>
 
         <View style={looks.sidebarRail}>
-          <Text style={pickTextLook(tone, 'caption')}>{copy.popularLabel}</Text>
+          <Text style={pickTextLook(tone, 'caption', looks)}>
+            {copy.popularLabel}
+          </Text>
 
           {copy.posts.slice(1, 4).map(function showRailPost(post) {
             return <PostLine key={post.id} post={post} tone={tone} />
@@ -912,6 +956,7 @@ function showSidebar01(
 function showSidebar02(
   copy: MarketingBlogSectionCopy,
   tone: BlogTone,
+  looks: Looks,
 ): ReactElement {
   return (
     <View style={looks.stack}>
@@ -948,6 +993,7 @@ function showSidebar02(
 function showAlternative01(
   copy: MarketingBlogSectionCopy,
   tone: BlogTone,
+  looks: Looks,
 ): ReactElement {
   return (
     <View style={looks.stack}>
@@ -971,11 +1017,17 @@ function showAlternative01(
             </View>
 
             <View style={[looks.grow, looks.rowWords]}>
-              <Text style={pickTextLook(tone, 'caption')}>{post.category}</Text>
-              <Text style={[pickTextLook(tone, 'title'), looks.postTitle]}>
+              <Text style={pickTextLook(tone, 'caption', looks)}>
+                {post.category}
+              </Text>
+              <Text
+                style={[pickTextLook(tone, 'title', looks), looks.postTitle]}
+              >
                 {post.title}
               </Text>
-              <Text style={pickTextLook(tone, 'body')}>{post.excerpt}</Text>
+              <Text style={pickTextLook(tone, 'body', looks)}>
+                {post.excerpt}
+              </Text>
               <MetaLine post={post} tone={tone} />
             </View>
           </View>
@@ -988,6 +1040,7 @@ function showAlternative01(
 function showAlternative02(
   copy: MarketingBlogSectionCopy,
   tone: BlogTone,
+  looks: Looks,
 ): ReactElement {
   return (
     <View style={looks.stack}>
@@ -1025,6 +1078,7 @@ function showAlternative02(
 function showAlternative03(
   copy: MarketingBlogSectionCopy,
   tone: BlogTone,
+  looks: Looks,
 ): ReactElement {
   return (
     <View style={looks.stack}>
@@ -1034,13 +1088,15 @@ function showAlternative03(
         return (
           <View key={post.id} style={looks.rankedRow}>
             <View style={looks.rankedBadge}>
-              <Text style={pickTextLook(tone, 'caption')}>
+              <Text style={pickTextLook(tone, 'caption', looks)}>
                 {copy.latestLabel}
               </Text>
             </View>
 
             <View style={[looks.grow, looks.rowWords]}>
-              <Text style={[pickTextLook(tone, 'title'), looks.postTitle]}>
+              <Text
+                style={[pickTextLook(tone, 'title', looks), looks.postTitle]}
+              >
                 {post.title}
               </Text>
               <MetaLine post={post} tone={tone} />
@@ -1062,6 +1118,7 @@ function showAlternative03(
 function showAlternative04(
   copy: MarketingBlogSectionCopy,
   tone: BlogTone,
+  looks: Looks,
 ): ReactElement {
   return (
     <View style={looks.stack}>
@@ -1088,6 +1145,7 @@ function showAlternative04(
 function showLeftAligned01(
   copy: MarketingBlogSectionCopy,
   tone: BlogTone,
+  looks: Looks,
 ): ReactElement {
   return (
     <View style={looks.stack}>
@@ -1115,6 +1173,7 @@ function showLeftAligned01(
 function showLeftAligned02(
   copy: MarketingBlogSectionCopy,
   tone: BlogTone,
+  looks: Looks,
 ): ReactElement {
   return (
     <View style={looks.stack}>
@@ -1142,6 +1201,7 @@ function showLeftAligned02(
 function showCentered01(
   copy: MarketingBlogSectionCopy,
   tone: BlogTone,
+  looks: Looks,
 ): ReactElement {
   return (
     <View style={looks.stack}>
@@ -1168,6 +1228,7 @@ function showCentered01(
 function showCentered02(
   copy: MarketingBlogSectionCopy,
   tone: BlogTone,
+  looks: Looks,
 ): ReactElement {
   return (
     <View style={looks.stack}>
@@ -1198,6 +1259,7 @@ function showCentered02(
 function showSplit01(
   copy: MarketingBlogSectionCopy,
   tone: BlogTone,
+  looks: Looks,
 ): ReactElement {
   return (
     <View style={looks.splitEqual}>
@@ -1233,6 +1295,7 @@ function showSplit01(
 function showSplit02(
   copy: MarketingBlogSectionCopy,
   tone: BlogTone,
+  looks: Looks,
 ): ReactElement {
   return (
     <View style={looks.splitEqual}>
@@ -1306,6 +1369,7 @@ export function MarketingBlogSections({
   onSecondaryPress,
   onAllPostsPress,
 }: MarketingBlogSectionsProps): ReactElement {
+  const looks = useLooks(describeLooks)
   const tone = pickBlogTone(design)
   const content: BlogContent = {
     ...copy,
@@ -1316,7 +1380,7 @@ export function MarketingBlogSections({
 
   return (
     <SectionShell tone={tone} entrance={entrance} isFramed={isFramed}>
-      {showDesign(design, content, tone)}
+      {showDesign(design, content, looks)}
     </SectionShell>
   )
 }
@@ -1332,407 +1396,413 @@ const COVER_MINI_WIDTH = 104
 const COVER_COMPACT_WIDTH = 144
 const COVER_COMPACT_HEIGHT = 108
 const CARD_BORDER_WIDTH = 1
-const SECTION_GAP = 16
-const HEADING_GAP = 6
 
-const looks = StyleSheet.create({
-  section: {
-    alignSelf: 'stretch',
-    width: '100%',
-    padding: theme.dialogPadding,
-    borderWidth: CARD_BORDER_WIDTH,
-    borderRadius: theme.radiusLarge,
-    gap: SECTION_GAP,
-  },
-  unframed: {
-    padding: 0,
-    borderWidth: 0,
-    borderRadius: 0,
-  },
-  intro: {
-    fontSize: 15,
-    lineHeight: 22,
-  },
-  photo: {
-    ...StyleSheet.absoluteFill,
-    width: '100%',
-    height: '100%',
-  },
-  sectionPlain: {
-    backgroundColor: theme.background,
-    borderColor: theme.border,
-  },
-  sectionBrand: {
-    backgroundColor: theme.primary,
-    borderColor: theme.primary,
-  },
-  stack: {
-    width: '100%',
-    gap: SECTION_GAP,
-  },
-  headingStart: {
-    width: '100%',
-    gap: HEADING_GAP,
-  },
-  headingCenter: {
-    width: '100%',
-    alignItems: 'center',
-    gap: HEADING_GAP,
-  },
-  centerText: {
-    textAlign: 'center',
-  },
-  title: {
-    color: theme.foreground,
-    fontSize: theme.pageTitleSize,
-    fontWeight: '600',
-  },
-  postTitle: {
-    fontSize: 20,
-    lineHeight: 26,
-  },
-  body: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-    lineHeight: 20,
-  },
-  muted: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-  },
-  caption: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-    fontWeight: '600',
-    letterSpacing: 0.4,
-  },
-  link: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-    fontWeight: '600',
-    textDecorationLine: 'underline',
-  },
-  brandTitle: {
-    color: theme.primaryForeground,
-    fontSize: theme.pageTitleSize,
-    fontWeight: '600',
-  },
-  brandBody: {
-    color: theme.primaryForeground,
-    fontSize: theme.labelSize,
-    lineHeight: 20,
-  },
-  brandMuted: {
-    color: theme.primaryForeground,
-    fontSize: theme.labelSize,
-  },
-  brandCaption: {
-    color: theme.primaryForeground,
-    fontSize: theme.labelSize,
-    fontWeight: '600',
-    letterSpacing: 0.4,
-  },
-  brandLink: {
-    color: theme.primaryForeground,
-    fontSize: theme.labelSize,
-    fontWeight: '600',
-    textDecorationLine: 'underline',
-  },
-  plate: {
-    width: '100%',
-    padding: theme.dialogGap,
-    borderWidth: CARD_BORDER_WIDTH,
-    borderRadius: theme.radiusMedium,
-    gap: theme.captionGap,
-  },
-  platePlain: {
-    backgroundColor: theme.card,
-    borderColor: theme.border,
-  },
-  plateBrand: {
-    backgroundColor: theme.primaryPressed,
-    borderColor: theme.primaryForeground,
-  },
-  cover: {
-    width: '100%',
-    minHeight: COVER_COVER_MIN_HEIGHT,
-    justifyContent: 'flex-end',
-    overflow: 'hidden',
-    padding: theme.dialogGap,
-    borderRadius: theme.radiusMedium,
-  },
-  coverHero: {
-    height: COVER_HERO_HEIGHT,
-  },
-  coverTall: {
-    width: COVER_TALL_WIDTH,
-    height: COVER_TALL_HEIGHT,
-  },
-  coverSquare: {
-    aspectRatio: 1,
-  },
-  coverMini: {
-    width: COVER_MINI_WIDTH,
-    height: COVER_COVER_MIN_HEIGHT,
-  },
-  coverCompact: {
-    width: COVER_COMPACT_WIDTH,
-    height: COVER_COMPACT_HEIGHT,
-  },
-  coverOnPlain: {
-    backgroundColor: theme.secondary,
-  },
-  coverOnBrand: {
-    backgroundColor: theme.primaryForeground,
-  },
-  coverLabel: {
-    fontSize: theme.labelSize,
-    fontWeight: '600',
-  },
-  coverLabelPlain: {
-    color: theme.secondaryForeground,
-  },
-  coverLabelBrand: {
-    color: theme.primary,
-  },
-  coverTag: {
-    position: 'absolute',
-    top: theme.captionGap,
-    end: theme.captionGap,
-    fontSize: theme.labelSize,
-    fontWeight: '600',
-  },
-  coverBars: {
-    position: 'absolute',
-    top: theme.dialogGap,
-    start: theme.dialogGap,
-    gap: theme.captionGap,
-  },
-  coverBar: {
-    width: CARD_BORDER_WIDTH * 40,
-    height: COVER_BAR_HEIGHT,
-  },
-  coverBarPlain: {
-    backgroundColor: theme.background,
-  },
-  coverBarBrand: {
-    backgroundColor: theme.primary,
-  },
-  coverBarShort: {
-    width: COVER_BAR_SHORT_WIDTH,
-  },
-  tile: {
-    flexGrow: 1,
-    flexShrink: 1,
-    gap: theme.captionGap,
-  },
-  tileBody: {
-    width: '100%',
-    gap: theme.captionGap,
-  },
-  alignStart: {
-    alignItems: 'flex-start',
-  },
-  alignCenter: {
-    alignItems: 'center',
-  },
-  row: {
-    width: '100%',
-    flexDirection: 'row',
-    alignItems: 'stretch',
-    gap: theme.dialogGap,
-  },
-  rowWraps: {
-    flexWrap: 'wrap',
-    gap: theme.dialogGap,
-  },
-  coverCardWide: {
-    width: '100%',
-    minHeight: 0,
-    aspectRatio: 16 / 9,
-  },
-  rowWords: {
-    flexBasis: 200,
-  },
-  rowForward: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: theme.dialogGap,
-  },
-  rowReverse: {
-    flexDirection: 'row-reverse',
-    flexWrap: 'wrap',
-    gap: theme.dialogGap,
-  },
-  grow: {
-    flexGrow: 1,
-    flexShrink: 1,
-    gap: theme.captionGap,
-  },
-  line: {
-    width: '100%',
-    gap: theme.captionGap,
-    paddingVertical: theme.captionGap,
-    borderBottomWidth: CARD_BORDER_WIDTH,
-    borderColor: theme.border,
-  },
-  metaRow: {
-    width: '100%',
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: theme.actionGap,
-  },
-  gridTwo: {
-    width: '100%',
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: theme.dialogGap,
-  },
-  gridThirds: {
-    width: '100%',
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: theme.dialogGap,
-  },
-  sidebarRow: {
-    width: '100%',
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: theme.dialogGap,
-  },
-  sidebarMain: {
-    flexGrow: 2,
-    flexShrink: 1,
-    gap: theme.dialogGap,
-  },
-  sidebarRail: {
-    flexGrow: 1,
-    flexShrink: 1,
-    gap: theme.captionGap,
-  },
-  featureCover: {
-    flexShrink: 0,
-  },
-  rankedRow: {
-    width: '100%',
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    alignItems: 'center',
-    gap: theme.dialogGap,
-    paddingVertical: theme.captionGap,
-    borderBottomWidth: CARD_BORDER_WIDTH,
-    borderColor: theme.border,
-  },
-  rankedBadge: {
-    paddingHorizontal: theme.actionGap,
-    paddingVertical: theme.switchInset,
-    borderRadius: theme.radiusMedium,
-    backgroundColor: theme.secondary,
-  },
-  overlayPlate: {
-    width: '100%',
-    position: 'relative',
-    paddingBottom: theme.dialogPadding,
-    borderRadius: theme.radiusLarge,
-    overflow: 'hidden',
-  },
-  overlayPlain: {
-    backgroundColor: theme.card,
-  },
-  overlayBrand: {
-    backgroundColor: theme.primaryPressed,
-  },
-  overlayCopy: {
-    width: '100%',
-    gap: theme.captionGap,
-    padding: theme.dialogGap,
-  },
-  actionRow: {
-    width: '100%',
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: theme.actionGap,
-  },
-  centeredRow: {
-    width: '100%',
-    alignItems: 'center',
-  },
-  footerLine: {
-    width: '100%',
-    alignItems: 'flex-start',
-  },
-  splitEqual: {
-    width: '100%',
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: theme.dialogGap,
-  },
-  carouselSingle: {
-    width: '100%',
-  },
-  carouselControls: {
-    width: '100%',
-    flexDirection: 'row',
-    gap: theme.actionGap,
-  },
-  carouselControlsCenter: {
-    width: '100%',
-    flexDirection: 'row',
-    justifyContent: 'center',
-    gap: theme.actionGap,
-  },
-})
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    section: {
+      alignSelf: 'stretch',
+      width: '100%',
+      padding: theme.dialogPadding,
+      borderWidth: CARD_BORDER_WIDTH,
+      borderRadius: theme.radiusLarge,
+      gap: theme.dialogGap,
+    },
+    unframed: {
+      padding: 0,
+      borderWidth: 0,
+      borderRadius: 0,
+    },
+    intro: {
+      fontSize: 15,
+      lineHeight: 22,
+    },
+    photo: {
+      ...StyleSheet.absoluteFill,
+      width: '100%',
+      height: '100%',
+    },
+    sectionPlain: {
+      backgroundColor: theme.background,
+      borderColor: theme.border,
+    },
+    sectionBrand: {
+      backgroundColor: theme.primary,
+      borderColor: theme.primary,
+    },
+    stack: {
+      width: '100%',
+      gap: theme.dialogGap,
+    },
+    headingStart: {
+      width: '100%',
+      gap: theme.captionGap,
+    },
+    headingCenter: {
+      width: '100%',
+      alignItems: 'center',
+      gap: theme.captionGap,
+    },
+    centerText: {
+      textAlign: 'center',
+    },
+    title: {
+      color: theme.foreground,
+      fontSize: theme.pageTitleSize,
+      fontWeight: '600',
+    },
+    postTitle: {
+      fontSize: 20,
+      lineHeight: 26,
+    },
+    body: {
+      color: theme.foreground,
+      fontSize: theme.labelSize,
+      lineHeight: 20,
+    },
+    muted: {
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+    },
+    caption: {
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+      fontWeight: '600',
+      letterSpacing: 0.4,
+    },
+    link: {
+      color: theme.foreground,
+      fontSize: theme.labelSize,
+      fontWeight: '600',
+      textDecorationLine: 'underline',
+    },
+    brandTitle: {
+      color: theme.primaryForeground,
+      fontSize: theme.pageTitleSize,
+      fontWeight: '600',
+    },
+    brandBody: {
+      color: theme.primaryForeground,
+      fontSize: theme.labelSize,
+      lineHeight: 20,
+    },
+    brandMuted: {
+      color: theme.primaryForeground,
+      fontSize: theme.labelSize,
+    },
+    brandCaption: {
+      color: theme.primaryForeground,
+      fontSize: theme.labelSize,
+      fontWeight: '600',
+      letterSpacing: 0.4,
+    },
+    brandLink: {
+      color: theme.primaryForeground,
+      fontSize: theme.labelSize,
+      fontWeight: '600',
+      textDecorationLine: 'underline',
+    },
+    plate: {
+      width: '100%',
+      padding: theme.dialogGap,
+      borderWidth: CARD_BORDER_WIDTH,
+      borderRadius: theme.radiusMedium,
+      gap: theme.captionGap,
+    },
+    platePlain: {
+      backgroundColor: theme.card,
+      borderColor: theme.border,
+    },
+    plateBrand: {
+      backgroundColor: theme.primaryPanel,
+      borderColor: theme.primaryForeground,
+    },
+    cover: {
+      width: '100%',
+      minHeight: COVER_COVER_MIN_HEIGHT,
+      justifyContent: 'flex-end',
+      overflow: 'hidden',
+      padding: theme.dialogGap,
+      borderRadius: theme.radiusMedium,
+    },
+    coverHero: {
+      height: COVER_HERO_HEIGHT,
+    },
+    coverTall: {
+      width: COVER_TALL_WIDTH,
+      height: COVER_TALL_HEIGHT,
+    },
+    coverSquare: {
+      aspectRatio: 1,
+    },
+    coverMini: {
+      width: COVER_MINI_WIDTH,
+      height: COVER_COVER_MIN_HEIGHT,
+    },
+    coverCompact: {
+      width: COVER_COMPACT_WIDTH,
+      height: COVER_COMPACT_HEIGHT,
+    },
+    coverOnPlain: {
+      backgroundColor: theme.secondary,
+    },
+    coverOnBrand: {
+      backgroundColor: theme.primaryForeground,
+    },
+    coverLabel: {
+      fontSize: theme.labelSize,
+      fontWeight: '600',
+    },
+    coverLabelPlain: {
+      color: theme.secondaryForeground,
+    },
+    coverLabelBrand: {
+      color: theme.primary,
+    },
+    coverTag: {
+      position: 'absolute',
+      top: theme.captionGap,
+      end: theme.captionGap,
+      fontSize: theme.labelSize,
+      fontWeight: '600',
+    },
+    coverBars: {
+      position: 'absolute',
+      top: theme.dialogGap,
+      start: theme.dialogGap,
+      gap: theme.captionGap,
+    },
+    coverBar: {
+      width: CARD_BORDER_WIDTH * 40,
+      height: COVER_BAR_HEIGHT,
+    },
+    coverBarPlain: {
+      backgroundColor: theme.background,
+    },
+    coverBarBrand: {
+      backgroundColor: theme.primary,
+    },
+    coverBarShort: {
+      width: COVER_BAR_SHORT_WIDTH,
+    },
+    tile: {
+      flexGrow: 1,
+      flexShrink: 1,
+      gap: theme.captionGap,
+    },
+    tileBody: {
+      width: '100%',
+      gap: theme.captionGap,
+    },
+    alignStart: {
+      alignItems: 'flex-start',
+    },
+    alignCenter: {
+      alignItems: 'center',
+    },
+    row: {
+      width: '100%',
+      flexDirection: 'row',
+      alignItems: 'stretch',
+      gap: theme.dialogGap,
+    },
+    rowWraps: {
+      flexWrap: 'wrap',
+      gap: theme.dialogGap,
+    },
+    coverCardWide: {
+      width: '100%',
+      minHeight: 0,
+      aspectRatio: 16 / 9,
+    },
+    rowWords: {
+      flexBasis: 200,
+    },
+    rowForward: {
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      gap: theme.dialogGap,
+    },
+    rowReverse: {
+      flexDirection: 'row-reverse',
+      flexWrap: 'wrap',
+      gap: theme.dialogGap,
+    },
+    grow: {
+      flexGrow: 1,
+      flexShrink: 1,
+      gap: theme.captionGap,
+    },
+    line: {
+      width: '100%',
+      gap: theme.captionGap,
+      paddingVertical: theme.captionGap,
+      borderBottomWidth: CARD_BORDER_WIDTH,
+      borderColor: theme.border,
+    },
+    metaRow: {
+      width: '100%',
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      gap: theme.actionGap,
+    },
+    gridTwo: {
+      width: '100%',
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      gap: theme.dialogGap,
+    },
+    gridThirds: {
+      width: '100%',
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      gap: theme.dialogGap,
+    },
+    sidebarRow: {
+      width: '100%',
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      gap: theme.dialogGap,
+    },
+    sidebarMain: {
+      flexGrow: 2,
+      flexShrink: 1,
+      gap: theme.dialogGap,
+    },
+    sidebarRail: {
+      flexGrow: 1,
+      flexShrink: 1,
+      gap: theme.captionGap,
+    },
+    featureCover: {
+      flexShrink: 0,
+    },
+    rankedRow: {
+      width: '100%',
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      alignItems: 'center',
+      gap: theme.dialogGap,
+      paddingVertical: theme.captionGap,
+      borderBottomWidth: CARD_BORDER_WIDTH,
+      borderColor: theme.border,
+    },
+    rankedBadge: {
+      paddingHorizontal: theme.actionGap,
+      paddingVertical: theme.switchInset,
+      borderRadius: theme.radiusMedium,
+      backgroundColor: theme.secondary,
+    },
+    overlayPlate: {
+      width: '100%',
+      position: 'relative',
+      paddingBottom: theme.dialogPadding,
+      borderRadius: theme.radiusLarge,
+      overflow: 'hidden',
+    },
+    overlayPlain: {
+      backgroundColor: theme.card,
+    },
+    overlayBrand: {
+      backgroundColor: theme.primaryPanel,
+    },
+    overlayCopy: {
+      width: '100%',
+      gap: theme.captionGap,
+      padding: theme.dialogGap,
+    },
+    actionRow: {
+      width: '100%',
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      gap: theme.actionGap,
+    },
+    centeredRow: {
+      width: '100%',
+      alignItems: 'center',
+    },
+    footerLine: {
+      width: '100%',
+      alignItems: 'flex-start',
+    },
+    splitEqual: {
+      width: '100%',
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      gap: theme.dialogGap,
+    },
+    carouselSingle: {
+      width: '100%',
+    },
+    carouselControls: {
+      width: '100%',
+      flexDirection: 'row',
+      gap: theme.actionGap,
+    },
+    carouselControlsCenter: {
+      width: '100%',
+      flexDirection: 'row',
+      justifyContent: 'center',
+      gap: theme.actionGap,
+    },
+  })
+
+  return looks
+}
+
+type Looks = ReturnType<typeof describeLooks>
 
 function showDesign(
   design: MarketingBlogDesign,
   copy: MarketingBlogSectionCopy,
-  tone: BlogTone,
+  looks: Looks,
 ): ReactElement {
+  const tone = pickBlogTone(design)
+
   switch (design) {
     case 'featuredPost01':
-      return showFeaturedPost01(copy, tone)
+      return showFeaturedPost01(copy, tone, looks)
     case 'featuredPost02':
-      return showFeaturedPost02(copy, tone)
+      return showFeaturedPost02(copy, tone, looks)
     case 'featuredPost03':
-      return showFeaturedPost03(copy, tone)
+      return showFeaturedPost03(copy, tone, looks)
     case 'featuredPost04':
-      return showFeaturedPost04(copy, tone)
+      return showFeaturedPost04(copy, tone, looks)
     case 'simple01':
-      return showSimple01(copy, tone)
+      return showSimple01(copy, tone, looks)
     case 'simple02':
-      return showSimple02(copy, tone)
+      return showSimple02(copy, tone, looks)
     case 'simple03':
-      return showSimple03(copy, tone)
+      return showSimple03(copy, tone, looks)
     case 'simple04':
-      return showSimple04(copy, tone)
+      return showSimple04(copy, tone, looks)
     case 'simple05':
-      return showSimple05(copy, tone)
+      return showSimple05(copy, tone, looks)
     case 'simple06':
-      return showSimple06(copy, tone)
+      return showSimple06(copy, tone, looks)
     case 'sidebar01':
-      return showSidebar01(copy, tone)
+      return showSidebar01(copy, tone, looks)
     case 'sidebar02':
-      return showSidebar02(copy, tone)
+      return showSidebar02(copy, tone, looks)
     case 'alternative01':
-      return showAlternative01(copy, tone)
+      return showAlternative01(copy, tone, looks)
     case 'alternative02':
-      return showAlternative02(copy, tone)
+      return showAlternative02(copy, tone, looks)
     case 'alternative03':
-      return showAlternative03(copy, tone)
+      return showAlternative03(copy, tone, looks)
     case 'alternative04':
-      return showAlternative04(copy, tone)
+      return showAlternative04(copy, tone, looks)
     case 'leftAligned01':
-      return showLeftAligned01(copy, tone)
+      return showLeftAligned01(copy, tone, looks)
     case 'leftAligned02':
-      return showLeftAligned02(copy, tone)
+      return showLeftAligned02(copy, tone, looks)
     case 'centered01':
-      return showCentered01(copy, tone)
+      return showCentered01(copy, tone, looks)
     case 'centered02':
-      return showCentered02(copy, tone)
+      return showCentered02(copy, tone, looks)
     case 'split01':
-      return showSplit01(copy, tone)
+      return showSplit01(copy, tone, looks)
     case 'split02':
-      return showSplit02(copy, tone)
+      return showSplit02(copy, tone, looks)
     case 'carousel01':
       return showCarousel01(copy, tone)
     case 'carousel02':
@@ -1740,7 +1810,11 @@ function showDesign(
   }
 }
 
-function pickTextLook(tone: BlogTone, role: BlogTextRole): TextStyle {
+function pickTextLook(
+  tone: BlogTone,
+  role: BlogTextRole,
+  looks: Looks,
+): TextStyle {
   if (tone == 'brand') {
     if (role == 'title') return looks.brandTitle
     if (role == 'body') return looks.brandBody
@@ -1756,13 +1830,13 @@ function pickTextLook(tone: BlogTone, role: BlogTextRole): TextStyle {
   return looks.link
 }
 
-function pickPlateLook(tone: BlogTone) {
+function pickPlateLook(tone: BlogTone, looks: Looks) {
   return tone == 'brand'
     ? [looks.plate, looks.plateBrand]
     : [looks.plate, looks.platePlain]
 }
 
-function pickCoverShape(shape: BlogCoverShape): ViewStyle {
+function pickCoverShape(shape: BlogCoverShape, looks: Looks): ViewStyle {
   switch (shape) {
     case 'hero':
       return looks.coverHero
@@ -1777,19 +1851,19 @@ function pickCoverShape(shape: BlogCoverShape): ViewStyle {
   }
 }
 
-function pickCoverTone(tone: BlogTone): ViewStyle {
+function pickCoverTone(tone: BlogTone, looks: Looks): ViewStyle {
   return tone == 'brand' ? looks.coverOnBrand : looks.coverOnPlain
 }
 
-function pickCoverLabelLook(tone: BlogTone): TextStyle {
+function pickCoverLabelLook(tone: BlogTone, looks: Looks): TextStyle {
   return tone == 'brand' ? looks.coverLabelBrand : looks.coverLabelPlain
 }
 
-function pickCoverBarLook(tone: BlogTone): ViewStyle {
+function pickCoverBarLook(tone: BlogTone, looks: Looks): ViewStyle {
   return tone == 'brand' ? looks.coverBarBrand : looks.coverBarPlain
 }
 
-function pickBodyAlign(align: BlogAlign): ViewStyle {
+function pickBodyAlign(align: BlogAlign, looks: Looks): ViewStyle {
   return align == 'center' ? looks.alignCenter : looks.alignStart
 }
 
@@ -1870,3 +1944,5 @@ const BLOG_DESIGN_SPECS: Record<MarketingBlogDesign, BlogDesignSpec> = {
   carousel01: { family: 'carousel', tone: 'plain' },
   carousel02: { family: 'carousel', tone: 'brand' },
 }
+
+prepareLooks(describeLooks)

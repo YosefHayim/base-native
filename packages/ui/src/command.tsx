@@ -21,7 +21,8 @@ import {
 
 import { Entrance, type EntrancePreset } from './entrance'
 import { CloseMark, SearchMark } from './marks'
-import { theme } from './theme'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
 interface NotedCommand {
   commandId: string
@@ -125,6 +126,7 @@ export function Command({
   style,
   entrance = 'rise',
 }: CommandProps) {
+  const looks = useLooks(describeLooks)
   const [query, setQuery] = useState(startingQuery)
   const [notedCommands, setNotedCommands] = useState<readonly NotedCommand[]>(
     [],
@@ -157,6 +159,8 @@ export function Command({
 }
 
 function CommandDialogClose({ isShown, onPress }: CommandDialogCloseProps) {
+  const looks = useLooks(describeLooks)
+  const theme = useTheme()
   const isCloseHidden = isShown == false
 
   if (isCloseHidden) {
@@ -184,6 +188,8 @@ export function CommandDialog({
   style,
   title,
 }: CommandDialogProps) {
+  const looks = useLooks(describeLooks)
+
   function handleClosePress() {
     onOpenChange(false)
   }
@@ -225,9 +231,11 @@ export function CommandInput({
   placeholder = '',
   style,
 }: CommandInputProps) {
+  const looks = useLooks(describeLooks)
+  const theme = useTheme()
   const shared = useCommandShared()
   const isEditable = disabled == false
-  const fieldLineLook = pickFieldLineLook(disabled)
+  const fieldLineLook = pickFieldLineLook(disabled, looks)
 
   function handleQueryChange(nextQuery: string) {
     shared.writeQuery(nextQuery)
@@ -253,6 +261,8 @@ export function CommandInput({
 }
 
 export function CommandList({ children, style }: CommandListProps) {
+  const looks = useLooks(describeLooks)
+
   return (
     <ScrollView keyboardShouldPersistTaps="handled" style={[looks.list, style]}>
       {children}
@@ -261,6 +271,7 @@ export function CommandList({ children, style }: CommandListProps) {
 }
 
 export function CommandEmpty({ children, style }: CommandEmptyProps) {
+  const looks = useLooks(describeLooks)
   const shared = useCommandShared()
   const isEmptyShown = shouldShowCommandEmpty(
     shared.notedCommands,
@@ -276,10 +287,13 @@ export function CommandEmpty({ children, style }: CommandEmptyProps) {
 }
 
 export function CommandGroup({ children, style }: CommandGroupProps) {
+  const looks = useLooks(describeLooks)
+
   return <View style={[looks.group, style]}>{children}</View>
 }
 
 function CommandChoiceWords({ children }: CommandChoiceWordsProps) {
+  const looks = useLooks(describeLooks)
   const isLabel = typeof children == 'string'
 
   if (isLabel) {
@@ -297,6 +311,7 @@ export function CommandItem({
   style,
   value: commandLabel,
 }: CommandItemProps) {
+  const looks = useLooks(describeLooks)
   const commandId = useId()
   const shared = useCommandShared()
 
@@ -381,10 +396,14 @@ export function CommandItem({
 }
 
 export function CommandShortcut({ children, style }: CommandShortcutProps) {
+  const looks = useLooks(describeLooks)
+
   return <Text style={[looks.shortcut, style]}>{children}</Text>
 }
 
 export function CommandSeparator({ style }: CommandSeparatorProps) {
+  const looks = useLooks(describeLooks)
+
   return <View style={[looks.separator, style]} />
 }
 
@@ -393,118 +412,124 @@ const HAIRLINE_WIDTH = 1
 const listMaxHeight = 300
 const fieldVerticalPadding = 0
 
-const looks = StyleSheet.create({
-  command: {
-    flexDirection: 'column',
-    width: '100%',
-    overflow: 'hidden',
-    borderWidth: HAIRLINE_WIDTH,
-    borderColor: theme.border,
-    borderRadius: theme.radiusMedium,
-    backgroundColor: theme.background,
-  },
-  dialogFill: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    padding: theme.dialogGap,
-  },
-  scrim: {
-    ...StyleSheet.absoluteFill,
-    backgroundColor: theme.scrim,
-  },
-  dialogCard: {
-    width: '100%',
-    maxWidth: theme.dialogMaxWidth,
-    gap: theme.dialogGap,
-    padding: theme.dialogPadding,
-    borderWidth: HAIRLINE_WIDTH,
-    borderColor: theme.border,
-    borderRadius: theme.radiusLarge,
-    backgroundColor: theme.card,
-  },
-  dialogHeading: {
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-    justifyContent: 'space-between',
-    gap: theme.actionGap,
-  },
-  dialogCopy: {
-    flexShrink: 1,
-    gap: theme.captionGap,
-  },
-  dialogTitle: {
-    color: theme.foreground,
-    fontSize: theme.titleSize,
-    fontWeight: '600',
-  },
-  dialogDescription: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-  },
-  closeButton: {
-    paddingHorizontal: theme.actionGap,
-    paddingVertical: theme.captionGap,
-  },
-  fieldLine: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    height: theme.controlHeight,
-    gap: theme.actionGap,
-    paddingHorizontal: theme.fieldPaddingHorizontal,
-    borderBottomWidth: HAIRLINE_WIDTH,
-    borderBottomColor: theme.border,
-  },
-  disabledPlate: {
-    opacity: theme.disabledOpacity,
-  },
-  field: {
-    flex: 1,
-    paddingVertical: fieldVerticalPadding,
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-  },
-  list: {
-    maxHeight: listMaxHeight,
-  },
-  empty: {
-    paddingVertical: theme.dialogGap,
-    paddingHorizontal: theme.fieldPaddingHorizontal,
-    textAlign: 'center',
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-  },
-  group: {
-    gap: theme.captionGap,
-    padding: theme.captionGap,
-  },
-  choice: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: theme.actionGap,
-    minHeight: theme.controlHeightSmall,
-    paddingHorizontal: theme.actionGap,
-    borderRadius: theme.radiusMedium,
-  },
-  choiceHighlighted: {
-    backgroundColor: theme.accent,
-  },
-  choiceWords: {
-    flexShrink: 1,
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-  },
-  shortcut: {
-    marginStart: 'auto',
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-  },
-  separator: {
-    height: HAIRLINE_WIDTH,
-    width: '100%',
-    backgroundColor: theme.border,
-  },
-})
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    command: {
+      flexDirection: 'column',
+      width: '100%',
+      overflow: 'hidden',
+      borderWidth: HAIRLINE_WIDTH,
+      borderColor: theme.border,
+      borderRadius: theme.radiusMedium,
+      backgroundColor: theme.background,
+    },
+    dialogFill: {
+      flex: 1,
+      alignItems: 'center',
+      justifyContent: 'center',
+      padding: theme.dialogGap,
+    },
+    scrim: {
+      ...StyleSheet.absoluteFill,
+      backgroundColor: theme.scrim,
+    },
+    dialogCard: {
+      width: '100%',
+      maxWidth: theme.dialogMaxWidth,
+      gap: theme.dialogGap,
+      padding: theme.dialogPadding,
+      borderWidth: HAIRLINE_WIDTH,
+      borderColor: theme.border,
+      borderRadius: theme.radiusLarge,
+      backgroundColor: theme.card,
+    },
+    dialogHeading: {
+      flexDirection: 'row',
+      alignItems: 'flex-start',
+      justifyContent: 'space-between',
+      gap: theme.actionGap,
+    },
+    dialogCopy: {
+      flexShrink: 1,
+      gap: theme.captionGap,
+    },
+    dialogTitle: {
+      color: theme.foreground,
+      fontSize: theme.titleSize,
+      fontWeight: '600',
+    },
+    dialogDescription: {
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+    },
+    closeButton: {
+      paddingHorizontal: theme.actionGap,
+      paddingVertical: theme.captionGap,
+    },
+    fieldLine: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      height: theme.controlHeight,
+      gap: theme.actionGap,
+      paddingHorizontal: theme.fieldPaddingHorizontal,
+      borderBottomWidth: HAIRLINE_WIDTH,
+      borderBottomColor: theme.border,
+    },
+    disabledPlate: {
+      opacity: theme.disabledOpacity,
+    },
+    field: {
+      flex: 1,
+      paddingVertical: fieldVerticalPadding,
+      color: theme.foreground,
+      fontSize: theme.labelSize,
+    },
+    list: {
+      maxHeight: listMaxHeight,
+    },
+    empty: {
+      paddingVertical: theme.dialogGap,
+      paddingHorizontal: theme.fieldPaddingHorizontal,
+      textAlign: 'center',
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+    },
+    group: {
+      gap: theme.captionGap,
+      padding: theme.captionGap,
+    },
+    choice: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: theme.actionGap,
+      minHeight: theme.controlHeightSmall,
+      paddingHorizontal: theme.actionGap,
+      borderRadius: theme.radiusMedium,
+    },
+    choiceHighlighted: {
+      backgroundColor: theme.accent,
+    },
+    choiceWords: {
+      flexShrink: 1,
+      color: theme.foreground,
+      fontSize: theme.labelSize,
+    },
+    shortcut: {
+      marginStart: 'auto',
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+    },
+    separator: {
+      height: HAIRLINE_WIDTH,
+      width: '100%',
+      backgroundColor: theme.border,
+    },
+  })
+
+  return looks
+}
+
+type Looks = ReturnType<typeof describeLooks>
 
 function commandLabelContainsQuery(
   commandLabel: string,
@@ -743,7 +768,7 @@ function useCommandShared(): CommandShared {
   return shared
 }
 
-function pickFieldLineLook(disabled: boolean) {
+function pickFieldLineLook(disabled: boolean, looks: Looks) {
   const isFieldDisabled = disabled
 
   if (isFieldDisabled) {
@@ -754,3 +779,5 @@ function pickFieldLineLook(disabled: boolean) {
 }
 
 const sharedCommand = createContext<CommandShared | null>(null)
+
+prepareLooks(describeLooks)

@@ -14,7 +14,8 @@ import {
 } from 'react-native'
 
 import { Entrance, type EntrancePreset } from './entrance'
-import { theme } from './theme'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks } from './theme-provider'
 import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
 
 export type SwipeRest = 'shut' | 'leading' | 'trailing'
@@ -108,6 +109,7 @@ export function SwipeAction({
   entrance = 'rise',
   style,
 }: SwipeActionProps) {
+  const looks = useLooks(describeLooks)
   const isMotionReduced = useReducedMotion()
   const sessionRef = useRef<SwipeSession | null>(null)
   const grantRef = useRef<SwipeGrant | null>(null)
@@ -441,8 +443,8 @@ export function SwipeAction({
 
   function showSwipeButton(button: SwipeButton) {
     const tone = pickButtonTone(button.tone)
-    const plate = pickButtonPlate(tone)
-    const labelLook = pickButtonLabel(tone)
+    const plate = pickButtonPlate(tone, looks)
+    const labelLook = pickButtonLabel(tone, looks)
 
     function pickPressedLook({ pressed }: { pressed: boolean }) {
       if (pressed) {
@@ -490,8 +492,8 @@ export function SwipeAction({
   }
   const dragHandlers = pickPanHandlers(pan)
   const shellLook = [looks.shell, style]
-  const clipLook = [looks.clip, pickFaceVisibility(isFacePlaced)]
-  const faceLook = pickFaceWidth(clipWidth)
+  const clipLook = [looks.clip, pickFaceVisibility(isFacePlaced, looks)]
+  const faceLook = pickFaceWidth(clipWidth, looks)
 
   // Menus sit beside the plate. The clip hides whichever side is still shut.
   return (
@@ -518,97 +520,103 @@ export function SwipeAction({
   )
 }
 
-const looks = StyleSheet.create({
-  shell: {
-    width: FULL_STRETCH,
-    maxWidth: FULL_STRETCH,
-    minWidth: 0,
-    alignSelf: 'stretch',
-  },
-  clip: {
-    width: FULL_STRETCH,
-    maxWidth: FULL_STRETCH,
-    minWidth: 0,
-    overflow: 'hidden',
-    position: 'relative',
-    borderWidth: BORDER_WIDTH,
-    borderColor: theme.border,
-    borderRadius: theme.radiusMedium,
-    backgroundColor: theme.card,
-  },
-  track: {
-    flexDirection: 'row',
-    alignItems: 'stretch',
-  },
-  hidden: {
-    opacity: 0,
-  },
-  shown: {
-    opacity: 1,
-  },
-  leadingStrip: {
-    flexDirection: 'row',
-    flexShrink: 0,
-    alignItems: 'stretch',
-    overflow: 'hidden',
-    borderRadius: theme.radiusMedium,
-  },
-  trailingStrip: {
-    flexDirection: 'row',
-    flexShrink: 0,
-    alignItems: 'stretch',
-    overflow: 'hidden',
-    borderRadius: theme.radiusMedium,
-  },
-  menuButton: {
-    flexShrink: 0,
-    minWidth: theme.controlHeightLarge,
-    paddingHorizontal: theme.buttonPaddingSmall,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  plainPlate: {
-    backgroundColor: theme.primary,
-  },
-  dangerPlate: {
-    backgroundColor: theme.destructive,
-  },
-  pressed: {
-    opacity: 0.8,
-  },
-  plainLabel: {
-    color: theme.primaryForeground,
-    fontSize: theme.labelSize,
-    fontWeight: '600',
-  },
-  dangerLabel: {
-    color: theme.destructiveForeground,
-    fontSize: theme.labelSize,
-    fontWeight: '600',
-  },
-  face: {
-    flexShrink: 0,
-    overflow: 'hidden',
-    zIndex: FACE_LAYER,
-    backgroundColor: theme.background,
-  },
-  words: {
-    width: FULL_STRETCH,
-    gap: theme.captionGap,
-    paddingHorizontal: theme.buttonPaddingHorizontal,
-    paddingVertical: theme.fieldPaddingHorizontal,
-    userSelect: 'none',
-  },
-  title: {
-    color: theme.foreground,
-    fontSize: theme.bodySize,
-    fontWeight: '600',
-  },
-  detail: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-  },
-})
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    shell: {
+      width: FULL_STRETCH,
+      maxWidth: FULL_STRETCH,
+      minWidth: 0,
+      alignSelf: 'stretch',
+    },
+    clip: {
+      width: FULL_STRETCH,
+      maxWidth: FULL_STRETCH,
+      minWidth: 0,
+      overflow: 'hidden',
+      position: 'relative',
+      borderWidth: BORDER_WIDTH,
+      borderColor: theme.border,
+      borderRadius: theme.radiusMedium,
+      backgroundColor: theme.card,
+    },
+    track: {
+      flexDirection: 'row',
+      alignItems: 'stretch',
+    },
+    hidden: {
+      opacity: 0,
+    },
+    shown: {
+      opacity: 1,
+    },
+    leadingStrip: {
+      flexDirection: 'row',
+      flexShrink: 0,
+      alignItems: 'stretch',
+      overflow: 'hidden',
+      borderRadius: theme.radiusMedium,
+    },
+    trailingStrip: {
+      flexDirection: 'row',
+      flexShrink: 0,
+      alignItems: 'stretch',
+      overflow: 'hidden',
+      borderRadius: theme.radiusMedium,
+    },
+    menuButton: {
+      flexShrink: 0,
+      minWidth: theme.controlHeightLarge,
+      paddingHorizontal: theme.buttonPaddingSmall,
+      justifyContent: 'center',
+      alignItems: 'center',
+    },
+    plainPlate: {
+      backgroundColor: theme.primary,
+    },
+    dangerPlate: {
+      backgroundColor: theme.destructive,
+    },
+    pressed: {
+      opacity: 0.8,
+    },
+    plainLabel: {
+      color: theme.primaryForeground,
+      fontSize: theme.labelSize,
+      fontWeight: '600',
+    },
+    dangerLabel: {
+      color: theme.destructiveForeground,
+      fontSize: theme.labelSize,
+      fontWeight: '600',
+    },
+    face: {
+      flexShrink: 0,
+      overflow: 'hidden',
+      zIndex: FACE_LAYER,
+      backgroundColor: theme.background,
+    },
+    words: {
+      width: FULL_STRETCH,
+      gap: theme.captionGap,
+      paddingHorizontal: theme.buttonPaddingHorizontal,
+      paddingVertical: theme.fieldPaddingHorizontal,
+      userSelect: 'none',
+    },
+    title: {
+      color: theme.foreground,
+      fontSize: theme.bodySize,
+      fontWeight: '600',
+    },
+    detail: {
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+    },
+  })
+
+  return looks
+}
+
+type Looks = ReturnType<typeof describeLooks>
 
 function pickLeadingRest(
   offset: number,
@@ -744,7 +752,7 @@ function isSwipeUnmeasured(
   return false
 }
 
-function pickFaceWidth(clipWidth: number) {
+function pickFaceWidth(clipWidth: number, looks: Looks) {
   const isClipEmpty = clipWidth <= 0
 
   if (isClipEmpty) {
@@ -760,7 +768,7 @@ function placeFaceWidth(innerWidth: number): ViewStyle {
   return { width: innerWidth }
 }
 
-function pickButtonPlate(tone: SwipeButtonTone) {
+function pickButtonPlate(tone: SwipeButtonTone, looks: Looks) {
   switch (tone) {
     case 'danger':
       return looks.dangerPlate
@@ -770,7 +778,7 @@ function pickButtonPlate(tone: SwipeButtonTone) {
   }
 }
 
-function pickButtonLabel(tone: SwipeButtonTone) {
+function pickButtonLabel(tone: SwipeButtonTone, looks: Looks) {
   switch (tone) {
     case 'danger':
       return looks.dangerLabel
@@ -780,7 +788,7 @@ function pickButtonLabel(tone: SwipeButtonTone) {
   }
 }
 
-function pickFaceVisibility(isFacePlaced: boolean) {
+function pickFaceVisibility(isFacePlaced: boolean, looks: Looks) {
   const isHidden = isFacePlaced == false
 
   if (isHidden) {
@@ -827,3 +835,5 @@ function glideFace(
 
   motion.start()
 }
+
+prepareLooks(describeLooks)

@@ -2,7 +2,8 @@ import type { ReactNode } from 'react'
 import { StyleSheet, Text, View, type ViewStyle } from 'react-native'
 
 import { Entrance, type EntrancePreset } from './entrance'
-import { theme } from './theme'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks } from './theme-provider'
 
 export type BadgeVariant =
   'default' | 'secondary' | 'destructive' | 'outline' | 'ghost' | 'link'
@@ -15,13 +16,13 @@ interface BadgeColors {
 }
 
 interface BadgeLook {
-  plate: (typeof looks)['defaultPlate']
-  label: (typeof looks)['defaultLabel']
+  plate: Looks['defaultPlate']
+  label: Looks['defaultLabel']
 }
 
 interface BadgeChildProps {
   children: ReactNode
-  labelLook: (typeof looks)['defaultLabel']
+  labelLook: Looks['defaultLabel']
 }
 
 interface BadgeProps {
@@ -32,6 +33,7 @@ interface BadgeProps {
 }
 
 function BadgeChild({ children, labelLook }: BadgeChildProps) {
+  const looks = useLooks(describeLooks)
   const isStringChild = typeof children == 'string'
 
   if (isStringChild) {
@@ -51,7 +53,8 @@ export function Badge({
   variant = 'default',
   entrance = 'rise',
 }: BadgeProps) {
-  const chosenLook = pickBadgeLook(variant)
+  const looks = useLooks(describeLooks)
+  const chosenLook = pickBadgeLook(variant, looks)
 
   return (
     <Entrance preset={entrance}>
@@ -62,84 +65,93 @@ export function Badge({
   )
 }
 
-const defaultColors = pickBadgeColors('default')
-const secondaryColors = pickBadgeColors('secondary')
-const destructiveColors = pickBadgeColors('destructive')
-const outlineColors = pickBadgeColors('outline')
-const ghostColors = pickBadgeColors('ghost')
-const linkColors = pickBadgeColors('link')
+function describeLooks(theme: Theme) {
+  const defaultColors = pickBadgeColors('default', theme)
+  const secondaryColors = pickBadgeColors('secondary', theme)
+  const destructiveColors = pickBadgeColors('destructive', theme)
+  const outlineColors = pickBadgeColors('outline', theme)
+  const ghostColors = pickBadgeColors('ghost', theme)
+  const linkColors = pickBadgeColors('link', theme)
 
-const looks = StyleSheet.create({
-  plate: {
-    alignSelf: 'flex-start',
-    flexDirection: 'row',
-    flexShrink: 0,
-    alignItems: 'center',
-    justifyContent: 'center',
-    overflow: 'hidden',
-    maxWidth: '100%',
-    minHeight: 26,
-    borderRadius: 13,
-    borderWidth: 1,
-    gap: theme.captionGap,
-    paddingHorizontal: 10,
-  },
-  label: {
-    flexShrink: 1,
-    fontSize: 13,
-    fontWeight: '500',
-  },
-  defaultPlate: {
-    backgroundColor: defaultColors.backgroundColor,
-    borderColor: defaultColors.borderColor,
-  },
-  defaultLabel: {
-    color: defaultColors.color,
-    textDecorationLine: defaultColors.textDecorationLine,
-  },
-  secondaryPlate: {
-    backgroundColor: secondaryColors.backgroundColor,
-    borderColor: secondaryColors.borderColor,
-  },
-  secondaryLabel: {
-    color: secondaryColors.color,
-    textDecorationLine: secondaryColors.textDecorationLine,
-  },
-  destructivePlate: {
-    backgroundColor: destructiveColors.backgroundColor,
-    borderColor: destructiveColors.borderColor,
-  },
-  destructiveLabel: {
-    color: destructiveColors.color,
-    textDecorationLine: destructiveColors.textDecorationLine,
-  },
-  outlinePlate: {
-    backgroundColor: outlineColors.backgroundColor,
-    borderColor: outlineColors.borderColor,
-  },
-  outlineLabel: {
-    color: outlineColors.color,
-    textDecorationLine: outlineColors.textDecorationLine,
-  },
-  ghostPlate: {
-    backgroundColor: ghostColors.backgroundColor,
-    borderColor: ghostColors.borderColor,
-  },
-  ghostLabel: {
-    color: ghostColors.color,
-    textDecorationLine: ghostColors.textDecorationLine,
-  },
-  linkPlate: {
-    backgroundColor: linkColors.backgroundColor,
-    borderColor: linkColors.borderColor,
-  },
-  linkLabel: {
-    color: linkColors.color,
-    textDecorationLine: linkColors.textDecorationLine,
-  },
-})
+  const looks = StyleSheet.create({
+    plate: {
+      alignSelf: 'flex-start',
+      flexDirection: 'row',
+      flexShrink: 0,
+      alignItems: 'center',
+      justifyContent: 'center',
+      overflow: 'hidden',
+      maxWidth: '100%',
+      minHeight: 26,
+      borderRadius: 13,
+      borderWidth: 1,
+      gap: theme.captionGap,
+      paddingHorizontal: 10,
+    },
+    label: {
+      flexShrink: 1,
+      fontSize: 13,
+      fontWeight: '500',
+    },
+    defaultPlate: {
+      backgroundColor: defaultColors.backgroundColor,
+      borderColor: defaultColors.borderColor,
+    },
+    defaultLabel: {
+      color: defaultColors.color,
+      textDecorationLine: defaultColors.textDecorationLine,
+    },
+    secondaryPlate: {
+      backgroundColor: secondaryColors.backgroundColor,
+      borderColor: secondaryColors.borderColor,
+    },
+    secondaryLabel: {
+      color: secondaryColors.color,
+      textDecorationLine: secondaryColors.textDecorationLine,
+    },
+    destructivePlate: {
+      backgroundColor: destructiveColors.backgroundColor,
+      borderColor: destructiveColors.borderColor,
+    },
+    destructiveLabel: {
+      color: destructiveColors.color,
+      textDecorationLine: destructiveColors.textDecorationLine,
+    },
+    outlinePlate: {
+      backgroundColor: outlineColors.backgroundColor,
+      borderColor: outlineColors.borderColor,
+    },
+    outlineLabel: {
+      color: outlineColors.color,
+      textDecorationLine: outlineColors.textDecorationLine,
+    },
+    ghostPlate: {
+      backgroundColor: ghostColors.backgroundColor,
+      borderColor: ghostColors.borderColor,
+    },
+    ghostLabel: {
+      color: ghostColors.color,
+      textDecorationLine: ghostColors.textDecorationLine,
+    },
+    linkPlate: {
+      backgroundColor: linkColors.backgroundColor,
+      borderColor: linkColors.borderColor,
+    },
+    linkLabel: {
+      color: linkColors.color,
+      textDecorationLine: linkColors.textDecorationLine,
+    },
+  })
 
-export function pickBadgeColors(variant: BadgeVariant): BadgeColors {
+  return looks
+}
+
+type Looks = ReturnType<typeof describeLooks>
+
+export function pickBadgeColors(
+  variant: BadgeVariant,
+  theme: Theme,
+): BadgeColors {
   switch (variant) {
     case 'default':
       return {
@@ -185,13 +197,13 @@ export function pickBadgeColors(variant: BadgeVariant): BadgeColors {
       return {
         backgroundColor: theme.transparent,
         borderColor: theme.transparent,
-        color: theme.primary,
+        color: theme.primaryInk,
         textDecorationLine: 'underline',
       }
   }
 }
 
-function pickBadgeLook(variant: BadgeVariant): BadgeLook {
+function pickBadgeLook(variant: BadgeVariant, looks: Looks): BadgeLook {
   switch (variant) {
     case 'default':
       return {
@@ -230,3 +242,5 @@ function pickBadgeLook(variant: BadgeVariant): BadgeLook {
       }
   }
 }
+
+prepareLooks(describeLooks)

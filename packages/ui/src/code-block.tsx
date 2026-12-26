@@ -20,7 +20,8 @@ import {
 
 import { CheckMark } from './check-mark'
 import { Entrance, type EntrancePreset } from './entrance'
-import { theme } from './theme'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks } from './theme-provider'
 
 type CodeBlockVariant = 'default' | 'destructive'
 type CodeBlockSize = 'default' | 'sm'
@@ -39,6 +40,12 @@ interface CodeMetrics {
 interface LineLook {
   fill: ViewStyle
   face: TextStyle
+}
+
+interface LineShape {
+  isWrapped: boolean
+  metrics: CodeMetrics
+  lineLook: LineLook
 }
 
 interface CodeLineTextProps {
@@ -155,12 +162,13 @@ function CodeLineText({ children, isWrapped, style }: CodeLineTextProps) {
 }
 
 function NumberedLine({ children, lineNumber }: NumberedLineProps) {
+  const looks = useLooks(describeLooks)
   const reading = useContext(sharedCodeBlockReading)
-  const metrics = pickCodeMetrics(reading.size)
+  const metrics = pickCodeMetrics(reading.size, looks)
   const isWrapped = reading.wrap
 
-  const numberedLook = pickNumberedLineLook(isWrapped)
-  const slotLook = pickCodeSlotLook(isWrapped)
+  const numberedLook = pickNumberedLineLook(isWrapped, looks)
+  const slotLook = pickCodeSlotLook(isWrapped, looks)
   const numberLook = [looks.lineNumber, metrics.sizeLook]
 
   return (
@@ -245,9 +253,10 @@ function CodeBlockLines({
 }
 
 function CodeBlockScroller({ children, style, wrap }: CodeBlockScrollerProps) {
+  const looks = useLooks(describeLooks)
   const isWrapped = wrap
   const scrollsSideways = isWrapped == false
-  const columnLook = pickColumnLook(isWrapped)
+  const columnLook = pickColumnLook(isWrapped, looks)
 
   return (
     <ScrollView
@@ -262,6 +271,7 @@ function CodeBlockScroller({ children, style, wrap }: CodeBlockScrollerProps) {
 }
 
 function CopyFace({ label, isCopied }: CopyFaceProps) {
+  const looks = useLooks(describeLooks)
   const isMarkCopied = isCopied
 
   if (isMarkCopied) {
@@ -283,8 +293,9 @@ export function CodeBlock({
   style,
   entrance = 'rise',
 }: CodeBlockProps) {
+  const looks = useLooks(describeLooks)
   const reading = useContext(sharedCodeBlockReading)
-  const borderLook = pickCodeBlockBorder(variant)
+  const borderLook = pickCodeBlockBorder(variant, looks)
   const blockLook = [looks.block, borderLook, style]
   const nextReading = { size, wrap: reading.wrap }
 
@@ -298,12 +309,14 @@ export function CodeBlock({
 }
 
 export function CodeBlockHeader({ children, style }: CodeBlockHeaderProps) {
+  const looks = useLooks(describeLooks)
   const headerLook = [looks.header, style]
 
   return <View style={headerLook}>{children}</View>
 }
 
 export function CodeBlockTitle({ children, style }: CodeBlockTitleProps) {
+  const looks = useLooks(describeLooks)
   const titleLineCount = 1
   const titleLook = [looks.title, style]
 
@@ -315,6 +328,7 @@ export function CodeBlockTitle({ children, style }: CodeBlockTitleProps) {
 }
 
 export function CodeBlockActions({ children, style }: CodeBlockActionsProps) {
+  const looks = useLooks(describeLooks)
   const actionsLook = [looks.actions, style]
 
   return <View style={actionsLook}>{children}</View>
@@ -387,6 +401,7 @@ export function CodeBlockCopyButton({
   onCopy,
   style,
 }: CodeBlockCopyButtonProps) {
+  const looks = useLooks(describeLooks)
   const [isCopied, setIsCopied] = useState(false)
 
   useEffect(
@@ -464,15 +479,17 @@ export function CodeBlockLine({
   variant = 'default',
   style,
 }: CodeBlockLineProps) {
+  const looks = useLooks(describeLooks)
   const reading = useContext(sharedCodeBlockReading)
-  const metrics = pickCodeMetrics(reading.size)
-  const lineLook = pickLineLook(variant)
+  const metrics = pickCodeMetrics(reading.size, looks)
+  const lineLook = pickLineLook(variant, looks)
   const isEmpty = isLineEmpty(children)
 
   const shownLine = pickShownLine(children, isEmpty)
   const isWrapped = reading.wrap
-  const chosenLineFrame = pickLineFrame(isWrapped, metrics, lineLook)
-  const chosenFace = pickCodeFace(isWrapped, metrics, lineLook)
+  const lineShape = { isWrapped, metrics, lineLook }
+  const chosenLineFrame = pickLineFrame(lineShape, looks)
+  const chosenFace = pickCodeFace(lineShape, looks)
 
   return (
     <View dir="ltr" style={[chosenLineFrame, style]}>
@@ -484,6 +501,7 @@ export function CodeBlockLine({
 }
 
 export function CodeBlockFooter({ children, style }: CodeBlockFooterProps) {
+  const looks = useLooks(describeLooks)
   const footerLook = [looks.footer, style]
 
   return <View style={footerLook}>{children}</View>
@@ -504,158 +522,164 @@ const webIndentLook = { fontFamily: CODE_FONT_FAMILY, whiteSpace: 'pre' }
 
 const codeBorderWidth = 1
 
-const looks = StyleSheet.create({
-  frame: {
-    width: '100%',
-  },
-  block: {
-    flexDirection: 'column',
-    width: '100%',
-    overflow: 'hidden',
-    borderWidth: codeBorderWidth,
-    borderRadius: theme.radiusMedium,
-    backgroundColor: theme.background,
-  },
-  borderDefault: {
-    borderColor: theme.border,
-  },
-  borderDestructive: {
-    borderColor: theme.destructive,
-  },
-  header: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: theme.actionGap,
-    paddingHorizontal: theme.fieldPaddingHorizontal,
-    paddingVertical: theme.captionGap,
-    borderBottomWidth: codeBorderWidth,
-    borderBottomColor: theme.border,
-  },
-  title: {
-    flexGrow: 1,
-    flexShrink: 1,
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-    fontWeight: '500',
-  },
-  actions: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginStart: 'auto',
-    gap: theme.actionGap,
-  },
-  copyButton: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingHorizontal: theme.buttonPaddingExtraSmall,
-    paddingVertical: theme.captionGap,
-    borderRadius: theme.radiusMedium,
-  },
-  copyLabel: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-    fontWeight: '500',
-  },
-  copiedFace: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: theme.actionGap,
-  },
-  column: {
-    flexDirection: 'column',
-    paddingHorizontal: theme.fieldPaddingHorizontal,
-    paddingVertical: theme.captionGap,
-  },
-  columnStart: {
-    alignItems: 'stretch',
-    minWidth: '100%',
-  },
-  columnStretch: {
-    alignItems: 'stretch',
-    alignSelf: 'stretch',
-  },
-  footer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: theme.actionGap,
-    paddingHorizontal: theme.fieldPaddingHorizontal,
-    paddingVertical: theme.captionGap,
-    borderTopWidth: codeBorderWidth,
-    borderTopColor: theme.border,
-  },
-  numberedLine: {
-    flexDirection: 'row',
-    alignItems: 'baseline',
-    gap: theme.actionGap,
-  },
-  numberedLineWrap: {
-    alignSelf: 'stretch',
-  },
-  lineNumber: {
-    flexShrink: 0,
-    minWidth: theme.controlHeightSmall,
-    color: theme.mutedForeground,
-    fontFamily: CODE_FONT_FAMILY,
-    textAlign: 'right',
-    writingDirection: CODE_DIRECTION,
-  },
-  codeSlot: {
-    flexDirection: 'column',
-    flexGrow: 1,
-  },
-  codeSlotWrap: {
-    flexGrow: 1,
-    flexShrink: 1,
-    minWidth: codeSlotMinWidth,
-  },
-  line: {
-    alignItems: 'flex-start',
-    paddingHorizontal: theme.actionGap,
-    paddingVertical: theme.switchInset,
-  },
-  lineWrap: {
-    alignSelf: 'stretch',
-    alignItems: 'stretch',
-  },
-  linePlain: {
-    backgroundColor: theme.transparent,
-  },
-  lineAdded: {
-    backgroundColor: theme.secondary,
-  },
-  lineRemoved: {
-    backgroundColor: theme.destructive,
-  },
-  lineHighlighted: {
-    backgroundColor: theme.accent,
-  },
-  codeFace: {
-    color: theme.foreground,
-    fontFamily: CODE_FONT_FAMILY,
-    textAlign: 'left',
-    writingDirection: CODE_DIRECTION,
-  },
-  codeSize: {
-    fontSize: theme.bodySize,
-  },
-  codeSizeSmall: {
-    fontSize: theme.labelSize,
-  },
-  lineFrame: {
-    minHeight: theme.bodySize,
-  },
-  lineFrameSmall: {
-    minHeight: theme.labelSize,
-  },
-  removedFace: {
-    color: theme.destructiveForeground,
-  },
-  nowrapFace: {
-    maxWidth: nowrapWidthCap,
-  },
-})
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    frame: {
+      width: '100%',
+    },
+    block: {
+      flexDirection: 'column',
+      width: '100%',
+      overflow: 'hidden',
+      borderWidth: codeBorderWidth,
+      borderRadius: theme.radiusMedium,
+      backgroundColor: theme.background,
+    },
+    borderDefault: {
+      borderColor: theme.border,
+    },
+    borderDestructive: {
+      borderColor: theme.destructive,
+    },
+    header: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: theme.actionGap,
+      paddingHorizontal: theme.fieldPaddingHorizontal,
+      paddingVertical: theme.captionGap,
+      borderBottomWidth: codeBorderWidth,
+      borderBottomColor: theme.border,
+    },
+    title: {
+      flexGrow: 1,
+      flexShrink: 1,
+      color: theme.foreground,
+      fontSize: theme.labelSize,
+      fontWeight: '500',
+    },
+    actions: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      marginStart: 'auto',
+      gap: theme.actionGap,
+    },
+    copyButton: {
+      alignItems: 'center',
+      justifyContent: 'center',
+      paddingHorizontal: theme.buttonPaddingExtraSmall,
+      paddingVertical: theme.captionGap,
+      borderRadius: theme.radiusMedium,
+    },
+    copyLabel: {
+      color: theme.foreground,
+      fontSize: theme.labelSize,
+      fontWeight: '500',
+    },
+    copiedFace: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: theme.actionGap,
+    },
+    column: {
+      flexDirection: 'column',
+      paddingHorizontal: theme.fieldPaddingHorizontal,
+      paddingVertical: theme.captionGap,
+    },
+    columnStart: {
+      alignItems: 'stretch',
+      minWidth: '100%',
+    },
+    columnStretch: {
+      alignItems: 'stretch',
+      alignSelf: 'stretch',
+    },
+    footer: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: theme.actionGap,
+      paddingHorizontal: theme.fieldPaddingHorizontal,
+      paddingVertical: theme.captionGap,
+      borderTopWidth: codeBorderWidth,
+      borderTopColor: theme.border,
+    },
+    numberedLine: {
+      flexDirection: 'row',
+      alignItems: 'baseline',
+      gap: theme.actionGap,
+    },
+    numberedLineWrap: {
+      alignSelf: 'stretch',
+    },
+    lineNumber: {
+      flexShrink: 0,
+      minWidth: theme.controlHeightSmall,
+      color: theme.mutedForeground,
+      fontFamily: CODE_FONT_FAMILY,
+      textAlign: 'right',
+      writingDirection: CODE_DIRECTION,
+    },
+    codeSlot: {
+      flexDirection: 'column',
+      flexGrow: 1,
+    },
+    codeSlotWrap: {
+      flexGrow: 1,
+      flexShrink: 1,
+      minWidth: codeSlotMinWidth,
+    },
+    line: {
+      alignItems: 'flex-start',
+      paddingHorizontal: theme.actionGap,
+      paddingVertical: theme.switchInset,
+    },
+    lineWrap: {
+      alignSelf: 'stretch',
+      alignItems: 'stretch',
+    },
+    linePlain: {
+      backgroundColor: theme.transparent,
+    },
+    lineAdded: {
+      backgroundColor: theme.secondary,
+    },
+    lineRemoved: {
+      backgroundColor: theme.destructive,
+    },
+    lineHighlighted: {
+      backgroundColor: theme.accent,
+    },
+    codeFace: {
+      color: theme.foreground,
+      fontFamily: CODE_FONT_FAMILY,
+      textAlign: 'left',
+      writingDirection: CODE_DIRECTION,
+    },
+    codeSize: {
+      fontSize: theme.bodySize,
+    },
+    codeSizeSmall: {
+      fontSize: theme.labelSize,
+    },
+    lineFrame: {
+      minHeight: theme.bodySize,
+    },
+    lineFrameSmall: {
+      minHeight: theme.labelSize,
+    },
+    removedFace: {
+      color: theme.destructiveForeground,
+    },
+    nowrapFace: {
+      maxWidth: nowrapWidthCap,
+    },
+  })
 
-function pickCodeMetrics(size: CodeBlockSize): CodeMetrics {
+  return looks
+}
+
+type Looks = ReturnType<typeof describeLooks>
+
+function pickCodeMetrics(size: CodeBlockSize, looks: Looks): CodeMetrics {
   switch (size) {
     case 'sm':
       return { sizeLook: looks.codeSizeSmall, frame: looks.lineFrameSmall }
@@ -665,7 +689,7 @@ function pickCodeMetrics(size: CodeBlockSize): CodeMetrics {
   }
 }
 
-function pickLineLook(variant: CodeBlockLineVariant): LineLook {
+function pickLineLook(variant: CodeBlockLineVariant, looks: Looks): LineLook {
   switch (variant) {
     case 'added':
       return { fill: looks.lineAdded, face: looks.codeFace }
@@ -681,7 +705,10 @@ function pickLineLook(variant: CodeBlockLineVariant): LineLook {
   }
 }
 
-function pickCodeBlockBorder(variant: CodeBlockVariant): ViewStyle {
+function pickCodeBlockBorder(
+  variant: CodeBlockVariant,
+  looks: Looks,
+): ViewStyle {
   switch (variant) {
     case 'destructive':
       return looks.borderDestructive
@@ -691,7 +718,10 @@ function pickCodeBlockBorder(variant: CodeBlockVariant): ViewStyle {
   }
 }
 
-function pickColumnLook(isWrapped: boolean): StyleProp<ViewStyle> {
+function pickColumnLook(
+  isWrapped: boolean,
+  looks: Looks,
+): StyleProp<ViewStyle> {
   const staysOnOneLine = isWrapped == false
 
   if (staysOnOneLine) {
@@ -701,7 +731,10 @@ function pickColumnLook(isWrapped: boolean): StyleProp<ViewStyle> {
   return [looks.column, looks.columnStretch]
 }
 
-function pickNumberedLineLook(isWrapped: boolean): StyleProp<ViewStyle> {
+function pickNumberedLineLook(
+  isWrapped: boolean,
+  looks: Looks,
+): StyleProp<ViewStyle> {
   const staysOnOneLine = isWrapped == false
 
   if (staysOnOneLine) {
@@ -711,7 +744,10 @@ function pickNumberedLineLook(isWrapped: boolean): StyleProp<ViewStyle> {
   return [looks.numberedLine, looks.numberedLineWrap]
 }
 
-function pickCodeSlotLook(isWrapped: boolean): StyleProp<ViewStyle> {
+function pickCodeSlotLook(
+  isWrapped: boolean,
+  looks: Looks,
+): StyleProp<ViewStyle> {
   const staysOnOneLine = isWrapped == false
 
   if (staysOnOneLine) {
@@ -722,9 +758,8 @@ function pickCodeSlotLook(isWrapped: boolean): StyleProp<ViewStyle> {
 }
 
 function pickLineFrame(
-  isWrapped: boolean,
-  metrics: CodeMetrics,
-  lineLook: LineLook,
+  { isWrapped, metrics, lineLook }: LineShape,
+  looks: Looks,
 ): StyleProp<ViewStyle> {
   const staysOnOneLine = isWrapped == false
 
@@ -736,9 +771,8 @@ function pickLineFrame(
 }
 
 function pickCodeFace(
-  isWrapped: boolean,
-  metrics: CodeMetrics,
-  lineLook: LineLook,
+  { isWrapped, metrics, lineLook }: LineShape,
+  looks: Looks,
 ): StyleProp<TextStyle> {
   const staysOnOneLine = isWrapped == false
 
@@ -837,3 +871,5 @@ const sharedCodeBlockReading = createContext<CodeBlockReading>({
   size: 'default',
   wrap: false,
 })
+
+prepareLooks(describeLooks)

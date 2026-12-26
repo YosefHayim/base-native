@@ -1,11 +1,11 @@
 import { describe, expect, test } from 'vitest'
-
 import { pickAvatarSize } from './avatar'
+import { theme } from './theme'
 
 function returnsTheDefaultSize() {
   const size = 'default' as const
 
-  const pixelSize = pickAvatarSize(size)
+  const pixelSize = pickAvatarSize(size, theme)
 
   expect(pixelSize).toBe(32)
 }
@@ -13,7 +13,7 @@ function returnsTheDefaultSize() {
 function returnsTheSmallSize() {
   const size = 'sm' as const
 
-  const pixelSize = pickAvatarSize(size)
+  const pixelSize = pickAvatarSize(size, theme)
 
   expect(pixelSize).toBe(24)
 }
@@ -21,7 +21,7 @@ function returnsTheSmallSize() {
 function returnsTheLargeSize() {
   const size = 'lg' as const
 
-  const pixelSize = pickAvatarSize(size)
+  const pixelSize = pickAvatarSize(size, theme)
 
   expect(pixelSize).toBe(40)
 }

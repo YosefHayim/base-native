@@ -10,7 +10,8 @@ import {
 import Svg, { G, Line, Path, Text as SliceLabel } from 'react-native-svg'
 
 import { Entrance, type EntrancePreset } from './entrance'
-import { theme } from './theme'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
 export interface PieSlice {
   amount: number
@@ -68,6 +69,10 @@ interface PieChartNamesProps {
   slices: readonly (DrawnSlice | null)[]
 }
 
+interface PieChartSlicesProps {
+  slices: readonly (DrawnSlice | null)[]
+}
+
 interface PieChartLegendRowProps {
   slice: DrawnSlice
 }
@@ -77,84 +82,81 @@ interface PieChartLegendProps {
   slices: readonly (DrawnSlice | null)[]
 }
 
-function showSlice(slice: DrawnSlice | null) {
-  const isMissing = slice == null
-
-  if (isMissing) {
-    return null
-  }
-
-  const isPathEmpty = slice.path == ''
-
-  if (isPathEmpty) {
-    return null
-  }
-
-  // evenodd cuts the inner loop out when the slice is a full donut.
-  return (
-    <Path
-      key={slice.name}
-      d={slice.path}
-      fill={theme.primary}
-      fillOpacity={slice.strength}
-      fillRule="evenodd"
-      stroke={theme.background}
-      strokeLinejoin="round"
-      strokeWidth={sliceGapWidth}
-    />
-  )
-}
-
-function showSliceName(slice: DrawnSlice | null) {
-  const isMissing = slice == null
-
-  if (isMissing) {
-    return null
-  }
-
-  const isPathEmpty = slice.path == ''
-
-  if (isPathEmpty) {
-    return null
-  }
+function PieChartSlices({ slices }: PieChartSlicesProps) {
+  const theme = useTheme()
 
   return (
-    <G key={slice.name}>
-      <Line
-        stroke={theme.primary}
-        strokeOpacity={slice.strength}
-        strokeWidth={sliceStrokeWidth}
-        x1={slice.spot.startLeft}
-        x2={slice.spot.endLeft}
-        y1={slice.spot.startTop}
-        y2={slice.spot.endTop}
-      />
+    <G>
+      {slices.map(function showSlice(slice) {
+        if (slice == null || slice.path == '') {
+          return null
+        }
 
-      <SliceLabel
-        alignmentBaseline="middle"
-        fill={theme.foreground}
-        fontSize={theme.labelSize}
-        textAnchor="middle"
-        x={slice.spot.nameLeft}
-        y={slice.spot.nameTop}
-      >
-        {slice.name}
-      </SliceLabel>
+        // evenodd cuts the inner loop out when the slice is a full donut.
+        return (
+          <Path
+            key={slice.name}
+            d={slice.path}
+            fill={theme.primary}
+            fillOpacity={slice.strength}
+            fillRule="evenodd"
+            stroke={theme.background}
+            strokeLinejoin="round"
+            strokeWidth={sliceGapWidth}
+          />
+        )
+      })}
     </G>
   )
 }
 
 function PieChartNames({ isVisible, slices }: PieChartNamesProps) {
+  const theme = useTheme()
   const isHidden = isVisible == false
 
   if (isHidden) {
     return null
   }
 
-  return <G>{slices.map(showSliceName)}</G>
+  return (
+    <G>
+      {slices.map(function showSliceName(slice) {
+        if (slice == null || slice.path == '') {
+          return null
+        }
+
+        return (
+          <G key={slice.name}>
+            <Line
+              stroke={theme.primaryInk}
+              strokeOpacity={slice.strength}
+              strokeWidth={sliceStrokeWidth}
+              x1={slice.spot.startLeft}
+              x2={slice.spot.endLeft}
+              y1={slice.spot.startTop}
+              y2={slice.spot.endTop}
+            />
+
+            <SliceLabel
+              alignmentBaseline="middle"
+              fill={theme.foreground}
+              fontSize={theme.labelSize}
+              textAnchor="middle"
+              x={slice.spot.nameLeft}
+              y={slice.spot.nameTop}
+            >
+              {slice.name}
+            </SliceLabel>
+          </G>
+        )
+      })}
+    </G>
+  )
 }
 
 function PieChartLegendRow({ slice }: PieChartLegendRowProps) {
+  const looks = useLooks(describeLooks)
+  const theme = useTheme()
   const dotLook = { backgroundColor: theme.primary, opacity: slice.strength }
 
   return (
@@ -177,6 +179,7 @@ function showLegendRow(slice: DrawnSlice | null) {
 }
 
 function PieChartLegend({ isVisible, slices }: PieChartLegendProps) {
+  const looks = useLooks(describeLooks)
   const isHidden = isVisible == false
 
   if (isHidden) {
@@ -196,6 +199,8 @@ export function PieChart({
   style,
   entrance = 'rise',
 }: PieChartProps) {
+  const looks = useLooks(describeLooks)
+  const theme = useTheme()
   const widestSide = readChartSide(layout)
   const [side, setSide] = useState(widestSide)
 
@@ -268,7 +273,7 @@ export function PieChart({
         style={[looks.drawing, callerRows]}
       >
         <Svg height={side} width={side}>
-          {drawnSlices.map(showSlice)}
+          <PieChartSlices slices={drawnSlices} />
           <PieChartNames isVisible={isLabeled} slices={drawnSlices} />
         </Svg>
 
@@ -280,42 +285,46 @@ export function PieChart({
 const legendDotRadius = 4
 const legendDotSide = legendDotRadius + legendDotRadius
 
-const looks = StyleSheet.create({
-  chart: {
-    width: '100%',
-  },
-  drawing: {
-    width: '100%',
-    flexGrow: 1,
-  },
-  legend: {
-    gap: theme.captionGap,
-  },
-  legendRow: {
-    alignItems: 'center',
-    flexDirection: 'row',
-    gap: theme.actionGap,
-  },
-  dot: {
-    borderRadius: legendDotRadius,
-    height: legendDotSide,
-    width: legendDotSide,
-  },
-  legendWidth: {
-    width: '100%',
-    maxWidth: 240,
-  },
-  legendName: {
-    flex: 1,
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-  },
-  legendAmount: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-    fontVariant: ['tabular-nums'],
-  },
-})
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    chart: {
+      width: '100%',
+    },
+    drawing: {
+      width: '100%',
+      flexGrow: 1,
+    },
+    legend: {
+      gap: theme.captionGap,
+    },
+    legendRow: {
+      alignItems: 'center',
+      flexDirection: 'row',
+      gap: theme.actionGap,
+    },
+    dot: {
+      borderRadius: legendDotRadius,
+      height: legendDotSide,
+      width: legendDotSide,
+    },
+    legendWidth: {
+      width: '100%',
+      maxWidth: 240,
+    },
+    legendName: {
+      flex: 1,
+      color: theme.foreground,
+      fontSize: theme.labelSize,
+    },
+    legendAmount: {
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+      fontVariant: ['tabular-nums'],
+    },
+  })
+
+  return looks
+}
 
 function readSvgNumber(coordinate: number): string {
   const decimalScale = 100
@@ -665,3 +674,5 @@ export function readSliceAngles(amounts: readonly number[]): SliceTurn[] {
 
   return walked.turns
 }
+
+prepareLooks(describeLooks)

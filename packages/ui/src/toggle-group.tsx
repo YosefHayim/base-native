@@ -10,7 +10,8 @@ import {
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 
 import { Entrance, type EntrancePreset } from './entrance'
-import { theme } from './theme'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks } from './theme-provider'
 import { Toggle } from './toggle'
 
 type ToggleGroupKind = 'single' | 'multiple'
@@ -22,6 +23,12 @@ type ToggleVariant = 'default' | 'outline'
 type ToggleSize = 'default' | 'sm' | 'lg'
 
 type TogglePlace = 'separate' | 'solo' | 'leading' | 'middle' | 'trailing'
+
+interface PlacedToggle {
+  orientation: ToggleGroupOrientation
+  place: TogglePlace
+  variant: ToggleVariant
+}
 
 interface ToggleGroupShare {
   isGroupDisabled: boolean
@@ -95,6 +102,7 @@ function placeChoices(children: ReactNode, isJoined: boolean): ReactNode {
 }
 
 export function ToggleGroup(groupProps: ToggleGroupProps) {
+  const looks = useLooks(describeLooks)
   const entrance = groupProps.entrance ?? 'rise'
 
   function createStoredKeys() {
@@ -131,8 +139,8 @@ export function ToggleGroup(groupProps: ToggleGroupProps) {
     variant,
   }
 
-  const direction = pickGroupDirection(orientation)
-  const gapLook = pickGapLook(spacing, isJoined)
+  const direction = pickGroupDirection(orientation, looks)
+  const gapLook = pickGapLook(spacing, isJoined, looks)
   const placedChildren = placeChoices(groupProps.children, isJoined)
 
   return (
@@ -154,6 +162,7 @@ export function ToggleGroupItem({
   value: choice,
   variant,
 }: ToggleGroupItemProps) {
+  const looks = useLooks(describeLooks)
   const share = useToggleGroupShare()
   const place = useContext(sharedTogglePlace)
   const chosenVariant = pickChoiceVariant(share.variant, variant)
@@ -161,8 +170,11 @@ export function ToggleGroupItem({
 
   const isChoiceDisabled = readIsChoiceDisabled(share.isGroupDisabled, disabled)
   const isPressed = share.selectedKeys.includes(choice)
-  const joinedLook = pickJoinedLook(share.orientation, place, chosenVariant)
-  const choiceLook = readChoiceLook(joinedLook, style)
+  const joinedLook = pickJoinedLook(
+    { orientation: share.orientation, place, variant: chosenVariant },
+    looks,
+  )
+  const choiceLook = readChoiceLook(joinedLook, style, looks)
 
   function handlePressedChange() {
     const isPressBlocked = isChoiceDisabled
@@ -190,50 +202,56 @@ export function ToggleGroupItem({
 
 const JOINED_SPACING = 0
 
-const looks = StyleSheet.create({
-  row: {
-    alignItems: 'center',
-    alignSelf: 'flex-start',
-    flexDirection: 'row',
-  },
-  column: {
-    alignItems: 'center',
-    alignSelf: 'flex-start',
-    flexDirection: 'column',
-  },
-  joined: {
-    gap: JOINED_SPACING,
-  },
-  plain: {},
-  square: {
-    borderRadius: JOINED_SPACING,
-  },
-  stretched: {
-    alignSelf: 'stretch',
-  },
-  leadingRowCorners: {
-    borderBottomStartRadius: theme.radiusMedium,
-    borderTopStartRadius: theme.radiusMedium,
-  },
-  trailingRowCorners: {
-    borderBottomEndRadius: theme.radiusMedium,
-    borderTopEndRadius: theme.radiusMedium,
-  },
-  leadingColumnCorners: {
-    borderTopEndRadius: theme.radiusMedium,
-    borderTopStartRadius: theme.radiusMedium,
-  },
-  trailingColumnCorners: {
-    borderBottomEndRadius: theme.radiusMedium,
-    borderBottomStartRadius: theme.radiusMedium,
-  },
-  collapseStart: {
-    borderStartWidth: JOINED_SPACING,
-  },
-  collapseTop: {
-    borderTopWidth: JOINED_SPACING,
-  },
-})
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    row: {
+      alignItems: 'center',
+      alignSelf: 'flex-start',
+      flexDirection: 'row',
+    },
+    column: {
+      alignItems: 'center',
+      alignSelf: 'flex-start',
+      flexDirection: 'column',
+    },
+    joined: {
+      gap: JOINED_SPACING,
+    },
+    plain: {},
+    square: {
+      borderRadius: JOINED_SPACING,
+    },
+    stretched: {
+      alignSelf: 'stretch',
+    },
+    leadingRowCorners: {
+      borderBottomStartRadius: theme.radiusMedium,
+      borderTopStartRadius: theme.radiusMedium,
+    },
+    trailingRowCorners: {
+      borderBottomEndRadius: theme.radiusMedium,
+      borderTopEndRadius: theme.radiusMedium,
+    },
+    leadingColumnCorners: {
+      borderTopEndRadius: theme.radiusMedium,
+      borderTopStartRadius: theme.radiusMedium,
+    },
+    trailingColumnCorners: {
+      borderBottomEndRadius: theme.radiusMedium,
+      borderBottomStartRadius: theme.radiusMedium,
+    },
+    collapseStart: {
+      borderStartWidth: JOINED_SPACING,
+    },
+    collapseTop: {
+      borderTopWidth: JOINED_SPACING,
+    },
+  })
+
+  return looks
+}
+
+type Looks = ReturnType<typeof describeLooks>
 
 function readInitialSingleKey(
   defaultValue: string | undefined,
@@ -434,7 +452,8 @@ function publishKeys(
 
 function pickGroupDirection(
   orientation: ToggleGroupOrientation,
-): (typeof looks)['row'] | (typeof looks)['column'] {
+  looks: Looks,
+): Looks['row'] | Looks['column'] {
   switch (orientation) {
     case 'horizontal':
       return looks.row
@@ -444,7 +463,7 @@ function pickGroupDirection(
   }
 }
 
-function pickGapLook(spacing: number, isJoined: boolean) {
+function pickGapLook(spacing: number, isJoined: boolean, looks: Looks) {
   const isGapJoined = isJoined
 
   if (isGapJoined) {
@@ -462,6 +481,7 @@ function pickGapLook(spacing: number, isJoined: boolean) {
 
 function pickLeadingLook(
   orientation: ToggleGroupOrientation,
+  looks: Looks,
 ): StyleProp<ViewStyle> {
   switch (orientation) {
     case 'horizontal':
@@ -474,6 +494,7 @@ function pickLeadingLook(
 
 function pickTrailingLook(
   orientation: ToggleGroupOrientation,
+  looks: Looks,
 ): StyleProp<ViewStyle> {
   switch (orientation) {
     case 'horizontal':
@@ -485,7 +506,14 @@ function pickTrailingLook(
 }
 
 // Joined outline items share an edge, so the inner border would draw twice.
-function pickCollapseLook(orientation: ToggleGroupOrientation): ViewStyle {
+function pickCollapsedEdgeLook(
+  { orientation, variant }: PlacedToggle,
+  looks: Looks,
+): ViewStyle | null {
+  if (variant != 'outline') {
+    return null
+  }
+
   switch (orientation) {
     case 'horizontal':
       return looks.collapseStart
@@ -495,28 +523,13 @@ function pickCollapseLook(orientation: ToggleGroupOrientation): ViewStyle {
   }
 }
 
-function pickCollapsedLook(
-  radiusLook: StyleProp<ViewStyle>,
-  orientation: ToggleGroupOrientation,
-  variant: ToggleVariant,
-): StyleProp<ViewStyle> {
-  const isOutline = variant == 'outline'
-
-  if (isOutline == false) {
-    return radiusLook
-  }
-
-  const collapseLook = pickCollapseLook(orientation)
-
-  return [radiusLook, collapseLook]
-}
-
 function pickJoinedLook(
-  orientation: ToggleGroupOrientation,
-  place: TogglePlace,
-  variant: ToggleVariant,
+  toggle: PlacedToggle,
+  looks: Looks,
 ): StyleProp<ViewStyle> | null {
-  switch (place) {
+  const collapsedEdgeLook = pickCollapsedEdgeLook(toggle, looks)
+
+  switch (toggle.place) {
     case 'separate':
       return null
 
@@ -524,20 +537,13 @@ function pickJoinedLook(
       return null
 
     case 'leading':
-      return pickLeadingLook(orientation)
+      return pickLeadingLook(toggle.orientation, looks)
 
     case 'middle':
-      return pickCollapsedLook(
-        [looks.square, looks.stretched],
-        orientation,
-        variant,
-      )
+      return [looks.square, looks.stretched, collapsedEdgeLook]
 
-    case 'trailing': {
-      const trailingLook = pickTrailingLook(orientation)
-
-      return pickCollapsedLook(trailingLook, orientation, variant)
-    }
+    case 'trailing':
+      return [pickTrailingLook(toggle.orientation, looks), collapsedEdgeLook]
   }
 }
 
@@ -625,6 +631,7 @@ function readIsChoiceDisabled(
 
 function readCallerLook(
   callerStyle: StyleProp<ViewStyle> | undefined,
+  looks: Looks,
 ): StyleProp<ViewStyle> {
   const isCallerMissing = callerStyle == null
 
@@ -638,11 +645,12 @@ function readCallerLook(
 function readChoiceLook(
   joinedLook: StyleProp<ViewStyle> | null,
   callerStyle: StyleProp<ViewStyle> | undefined,
+  looks: Looks,
 ): StyleProp<ViewStyle> {
   const isJoinedMissing = joinedLook == null
 
   if (isJoinedMissing) {
-    return readCallerLook(callerStyle)
+    return readCallerLook(callerStyle, looks)
   }
 
   const isCallerMissing = callerStyle == null
@@ -668,3 +676,5 @@ function useToggleGroupShare(): ToggleGroupShare {
 
 const sharedToggleGroup = createContext<ToggleGroupShare | null>(null)
 const sharedTogglePlace = createContext<TogglePlace>('separate')
+
+prepareLooks(describeLooks)

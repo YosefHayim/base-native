@@ -11,7 +11,8 @@ import {
 
 import { CheckMark } from './check-mark'
 import { Entrance, type EntrancePreset } from './entrance'
-import { theme } from './theme'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks } from './theme-provider'
 
 export interface ProgressStep {
   id: string
@@ -88,30 +89,23 @@ interface CurrentReadoutProps {
 }
 
 type MarkerLook =
-  | typeof looks.markerCurrent
-  | typeof looks.markerComplete
-  | typeof looks.markerUpcoming
+  Looks['markerCurrent'] | Looks['markerComplete'] | Looks['markerUpcoming']
 
-type MarkerTextLook =
-  typeof looks.markerTextFilled | typeof looks.markerTextUpcoming
+type MarkerTextLook = Looks['markerTextFilled'] | Looks['markerTextUpcoming']
 
 type TitleLook =
-  | typeof looks.titleCurrent
-  | typeof looks.titleComplete
-  | typeof looks.titleUpcoming
+  Looks['titleCurrent'] | Looks['titleComplete'] | Looks['titleUpcoming']
 
-type ConnectorLook =
-  typeof looks.connectorComplete | typeof looks.connectorWaiting
+type ConnectorLook = Looks['connectorComplete'] | Looks['connectorWaiting']
 
 type StepFrameLook =
-  | typeof looks.horizontalStep
-  | typeof looks.verticalStep
-  | typeof looks.minimalStep
+  Looks['horizontalStep'] | Looks['verticalStep'] | Looks['minimalStep']
 
-type TrackLook = typeof looks.horizontalTrack | typeof looks.verticalTrack
+type TrackLook = Looks['horizontalTrack'] | Looks['verticalTrack']
 
 function StepMarker({ label, status }: StepMarkerProps) {
-  const markerLook = pickMarkerLook(status)
+  const looks = useLooks(describeLooks)
+  const markerLook = pickMarkerLook(status, looks)
   const isCheck = label == null
 
   if (isCheck) {
@@ -122,7 +116,7 @@ function StepMarker({ label, status }: StepMarkerProps) {
     )
   }
 
-  const textLook = pickMarkerTextLook(status)
+  const textLook = pickMarkerTextLook(status, looks)
 
   return (
     <View style={[looks.marker, markerLook]}>
@@ -132,26 +126,31 @@ function StepMarker({ label, status }: StepMarkerProps) {
 }
 
 function HorizontalConnector({ isHidden, status }: ConnectorProps) {
+  const looks = useLooks(describeLooks)
+
   if (isHidden) {
     return <View style={looks.connectorSpacer} />
   }
 
-  const connectorLook = pickConnectorLook(status)
+  const connectorLook = pickConnectorLook(status, looks)
 
   return <View style={[looks.horizontalConnector, connectorLook]} />
 }
 
 function VerticalConnector({ isHidden, status }: ConnectorProps) {
+  const looks = useLooks(describeLooks)
+
   if (isHidden) {
     return null
   }
 
-  const connectorLook = pickConnectorLook(status)
+  const connectorLook = pickConnectorLook(status, looks)
 
   return <View style={[looks.verticalConnector, connectorLook]} />
 }
 
 function HorizontalFace({ place, status, step }: StepFaceProps) {
+  const looks = useLooks(describeLooks)
   const isFirst = place.stepIndex == 0
   const lastIndex = place.stepCount - 1
   const isLast = place.stepIndex == lastIndex
@@ -163,7 +162,7 @@ function HorizontalFace({ place, status, step }: StepFaceProps) {
     step,
     stepIndex: place.stepIndex,
   })
-  const titleLook = pickTitleLook(status)
+  const titleLook = pickTitleLook(status, looks)
 
   return (
     <>
@@ -181,6 +180,7 @@ function HorizontalFace({ place, status, step }: StepFaceProps) {
 }
 
 function VerticalFace({ place, status, step }: StepFaceProps) {
+  const looks = useLooks(describeLooks)
   const lastIndex = place.stepCount - 1
   const isLast = place.stepIndex == lastIndex
 
@@ -190,7 +190,7 @@ function VerticalFace({ place, status, step }: StepFaceProps) {
     step,
     stepIndex: place.stepIndex,
   })
-  const titleLook = pickTitleLook(status)
+  const titleLook = pickTitleLook(status, looks)
 
   return (
     <>
@@ -210,7 +210,8 @@ function VerticalFace({ place, status, step }: StepFaceProps) {
 }
 
 function MinimalFace({ status, step }: MinimalFaceProps) {
-  const titleLook = pickTitleLook(status)
+  const looks = useLooks(describeLooks)
+  const titleLook = pickTitleLook(status, looks)
 
   return <Text style={[looks.title, titleLook]}>{step.name}</Text>
 }
@@ -244,9 +245,10 @@ function ProgressStepControl({
   place,
   step,
 }: ProgressStepControlProps) {
+  const looks = useLooks(describeLooks)
   const status = readStepStatus(place.stepIndex, place.currentIndex)
   const isCurrent = status == 'current'
-  const frameLook = pickStepFrame(place.layout)
+  const frameLook = pickStepFrame(place.layout, looks)
 
   function handleStepPress() {
     onChoose(step.id)
@@ -286,8 +288,9 @@ function ProgressTrack({
   onChoose,
   steps,
 }: ProgressTrackProps) {
+  const looks = useLooks(describeLooks)
   const stepCount = steps.length
-  const trackLook = pickTrackLook(layout)
+  const trackLook = pickTrackLook(layout, looks)
 
   function showStep(step: ProgressStep, stepIndex: number) {
     const place: StepPlace = {
@@ -311,6 +314,7 @@ function ProgressTrack({
 }
 
 function CurrentReadout({ currentLead, currentStep }: CurrentReadoutProps) {
+  const looks = useLooks(describeLooks)
   const isThereNoCurrentStep = currentStep == null
 
   if (isThereNoCurrentStep) {
@@ -330,6 +334,7 @@ export function ProgressSteps({
   style,
   entrance = 'rise',
 }: ProgressStepsProps) {
+  const looks = useLooks(describeLooks)
   const [currentId, setCurrentId] = useState(startingId)
 
   function chooseStep(stepId: string) {
@@ -358,143 +363,149 @@ const PROGRESS_TITLE_SIZE = 15
 const connectorThickness = 2
 const markerBorderWidth = 2
 
-const looks = StyleSheet.create({
-  frame: {
-    width: theme.dialogMaxWidth,
-    maxWidth: '100%',
-    gap: theme.dialogGap,
-  },
-  readout: {
-    color: theme.foreground,
-    fontSize: theme.bodySize,
-    fontWeight: '600',
-  },
-  horizontalTrack: {
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-    width: '100%',
-  },
-  verticalTrack: {
-    flexDirection: 'column',
-    alignItems: 'stretch',
-    width: '100%',
-  },
-  horizontalStep: {
-    flex: 1,
-    alignItems: 'center',
-    gap: theme.captionGap,
-  },
-  verticalStep: {
-    flexDirection: 'row',
-    alignItems: 'stretch',
-    gap: theme.actionGap,
-  },
-  minimalStep: {
-    alignItems: 'flex-start',
-    paddingVertical: theme.actionGap,
-    paddingStart: theme.buttonPaddingSmall,
-    borderStartWidth: 3,
-    borderStartColor: theme.border,
-  },
-  minimalStepReached: {
-    borderStartColor: theme.foreground,
-  },
-  stepPressed: {
-    opacity: theme.disabledOpacity,
-  },
-  markerRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    alignSelf: 'stretch',
-  },
-  marker: {
-    width: theme.controlHeightSmall,
-    height: theme.controlHeightSmall,
-    borderRadius: theme.controlHeightSmall / 2,
-    borderWidth: markerBorderWidth,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  markerCurrent: {
-    backgroundColor: theme.primary,
-    borderColor: theme.primary,
-  },
-  markerComplete: {
-    backgroundColor: theme.foreground,
-    borderColor: theme.foreground,
-  },
-  markerUpcoming: {
-    backgroundColor: theme.background,
-    borderColor: theme.mutedForeground,
-  },
-  markerCheck: {
-    backgroundColor: theme.primaryForeground,
-  },
-  markerText: {
-    fontSize: theme.labelSize,
-    fontWeight: '500',
-    textAlign: 'center',
-  },
-  markerTextFilled: {
-    color: theme.primaryForeground,
-  },
-  markerTextUpcoming: {
-    color: theme.mutedForeground,
-  },
-  horizontalConnector: {
-    flex: 1,
-    height: connectorThickness,
-  },
-  connectorSpacer: {
-    flex: 1,
-  },
-  connectorComplete: {
-    backgroundColor: theme.foreground,
-  },
-  connectorWaiting: {
-    backgroundColor: theme.mutedForeground,
-  },
-  rail: {
-    width: theme.controlHeightSmall,
-    alignItems: 'center',
-  },
-  verticalConnector: {
-    width: connectorThickness,
-    flexGrow: 1,
-    minHeight: theme.dialogGap,
-  },
-  words: {
-    flex: 1,
-    gap: theme.switchInset,
-    paddingBottom: theme.dialogGap,
-  },
-  // As tall as the marker, so the title sits on the middle of the circle.
-  titleBesideMarker: {
-    lineHeight: theme.controlHeightSmall,
-  },
-  title: {
-    fontSize: PROGRESS_TITLE_SIZE,
-    fontWeight: '500',
-  },
-  titleCentered: {
-    textAlign: 'center',
-  },
-  titleCurrent: {
-    color: theme.primary,
-    fontWeight: '700',
-  },
-  titleComplete: {
-    color: theme.foreground,
-  },
-  titleUpcoming: {
-    color: theme.mutedForeground,
-  },
-  supporting: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-    lineHeight: 20,
-  },
-})
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    frame: {
+      width: theme.dialogMaxWidth,
+      maxWidth: '100%',
+      gap: theme.dialogGap,
+    },
+    readout: {
+      color: theme.foreground,
+      fontSize: theme.bodySize,
+      fontWeight: '600',
+    },
+    horizontalTrack: {
+      flexDirection: 'row',
+      alignItems: 'flex-start',
+      width: '100%',
+    },
+    verticalTrack: {
+      flexDirection: 'column',
+      alignItems: 'stretch',
+      width: '100%',
+    },
+    horizontalStep: {
+      flex: 1,
+      alignItems: 'center',
+      gap: theme.captionGap,
+    },
+    verticalStep: {
+      flexDirection: 'row',
+      alignItems: 'stretch',
+      gap: theme.actionGap,
+    },
+    minimalStep: {
+      alignItems: 'flex-start',
+      paddingVertical: theme.actionGap,
+      paddingStart: theme.buttonPaddingSmall,
+      borderStartWidth: 3,
+      borderStartColor: theme.border,
+    },
+    minimalStepReached: {
+      borderStartColor: theme.primary,
+    },
+    stepPressed: {
+      opacity: theme.disabledOpacity,
+    },
+    markerRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      alignSelf: 'stretch',
+    },
+    marker: {
+      width: theme.controlHeightSmall,
+      height: theme.controlHeightSmall,
+      borderRadius: theme.controlHeightSmall / 2,
+      borderWidth: markerBorderWidth,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    markerCurrent: {
+      backgroundColor: theme.primary,
+      borderColor: theme.primary,
+    },
+    markerComplete: {
+      backgroundColor: theme.primary,
+      borderColor: theme.primary,
+    },
+    markerUpcoming: {
+      backgroundColor: theme.background,
+      borderColor: theme.mutedForeground,
+    },
+    markerCheck: {
+      backgroundColor: theme.background,
+    },
+    markerText: {
+      fontSize: theme.labelSize,
+      fontWeight: '500',
+      textAlign: 'center',
+    },
+    markerTextFilled: {
+      color: theme.primaryForeground,
+    },
+    markerTextUpcoming: {
+      color: theme.mutedForeground,
+    },
+    horizontalConnector: {
+      flex: 1,
+      height: connectorThickness,
+    },
+    connectorSpacer: {
+      flex: 1,
+    },
+    connectorComplete: {
+      backgroundColor: theme.primary,
+    },
+    connectorWaiting: {
+      backgroundColor: theme.mutedForeground,
+    },
+    rail: {
+      width: theme.controlHeightSmall,
+      alignItems: 'center',
+    },
+    verticalConnector: {
+      width: connectorThickness,
+      flexGrow: 1,
+      minHeight: theme.dialogGap,
+    },
+    words: {
+      flex: 1,
+      gap: theme.switchInset,
+      paddingBottom: theme.dialogGap,
+    },
+    // As tall as the marker, so the title sits on the middle of the circle.
+    titleBesideMarker: {
+      lineHeight: theme.controlHeightSmall,
+    },
+    title: {
+      fontSize: PROGRESS_TITLE_SIZE,
+      fontWeight: '500',
+    },
+    titleCentered: {
+      textAlign: 'center',
+    },
+    titleCurrent: {
+      color: theme.primaryInk,
+      fontWeight: '700',
+    },
+    titleComplete: {
+      color: theme.foreground,
+    },
+    titleUpcoming: {
+      color: theme.mutedForeground,
+    },
+    supporting: {
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+      lineHeight: 20,
+    },
+  })
+
+  return looks
+}
+
+type Looks = ReturnType<typeof describeLooks>
 
 function readStepStatus(
   stepIndex: number,
@@ -592,7 +603,7 @@ function readMarkerLabel(marker: MarkerLabelFields): string | null {
   return String(stepNumber)
 }
 
-function pickMarkerLook(status: ProgressStepStatus): MarkerLook {
+function pickMarkerLook(status: ProgressStepStatus, looks: Looks): MarkerLook {
   switch (status) {
     case 'current':
       return looks.markerCurrent
@@ -605,7 +616,10 @@ function pickMarkerLook(status: ProgressStepStatus): MarkerLook {
   }
 }
 
-function pickMarkerTextLook(status: ProgressStepStatus): MarkerTextLook {
+function pickMarkerTextLook(
+  status: ProgressStepStatus,
+  looks: Looks,
+): MarkerTextLook {
   switch (status) {
     case 'current':
       return looks.markerTextFilled
@@ -618,7 +632,7 @@ function pickMarkerTextLook(status: ProgressStepStatus): MarkerTextLook {
   }
 }
 
-function pickTitleLook(status: ProgressStepStatus): TitleLook {
+function pickTitleLook(status: ProgressStepStatus, looks: Looks): TitleLook {
   switch (status) {
     case 'current':
       return looks.titleCurrent
@@ -631,7 +645,10 @@ function pickTitleLook(status: ProgressStepStatus): TitleLook {
   }
 }
 
-function pickConnectorLook(status: ProgressStepStatus): ConnectorLook {
+function pickConnectorLook(
+  status: ProgressStepStatus,
+  looks: Looks,
+): ConnectorLook {
   switch (status) {
     case 'complete':
       return looks.connectorComplete
@@ -644,7 +661,10 @@ function pickConnectorLook(status: ProgressStepStatus): ConnectorLook {
   }
 }
 
-function pickStepFrame(layout: ProgressStepsLayout): StepFrameLook {
+function pickStepFrame(
+  layout: ProgressStepsLayout,
+  looks: Looks,
+): StepFrameLook {
   const isHorizontal = isHorizontalLayout(layout)
 
   if (isHorizontal) {
@@ -660,7 +680,7 @@ function pickStepFrame(layout: ProgressStepsLayout): StepFrameLook {
   return looks.minimalStep
 }
 
-function pickTrackLook(layout: ProgressStepsLayout): TrackLook {
+function pickTrackLook(layout: ProgressStepsLayout, looks: Looks): TrackLook {
   const isHorizontal = isHorizontalLayout(layout)
 
   if (isHorizontal) {
@@ -669,3 +689,5 @@ function pickTrackLook(layout: ProgressStepsLayout): TrackLook {
 
   return looks.verticalTrack
 }
+
+prepareLooks(describeLooks)

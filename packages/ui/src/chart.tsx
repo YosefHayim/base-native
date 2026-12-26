@@ -11,7 +11,8 @@ import {
 import Svg, { Circle, Line, Path, Rect } from 'react-native-svg'
 
 import { Entrance, type EntrancePreset } from './entrance'
-import { theme } from './theme'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
 interface ChartSeriesLabel {
   label: string
@@ -21,7 +22,7 @@ export type ChartConfig = Record<string, ChartSeriesLabel>
 
 type ChartIndicator = 'line' | 'dot' | 'dashed'
 
-type IndicatorLook = (typeof looks)['mark'] | (typeof looks)['line']
+type IndicatorLook = Looks['mark'] | Looks['line']
 
 interface TooltipWordsProps {
   copy: string | undefined
@@ -125,6 +126,10 @@ interface DrawnBar {
   y: number
 }
 
+interface PlotBarProps {
+  bar: DrawnBar
+}
+
 interface LineSeriesPlace {
   plotWidth: number
   peak: number
@@ -191,10 +196,13 @@ function TooltipWords({ copy, wordLook }: TooltipWordsProps) {
 
 function ChartLegendName({
   name,
-  swatch = theme.primary,
+  swatch,
   isHollow = false,
 }: ChartLegendNameProps) {
-  const markLook = readLegendMarkLook(swatch, isHollow)
+  const looks = useLooks(describeLooks)
+  const theme = useTheme()
+  const markColor = swatch ?? theme.primaryInk
+  const markLook = readLegendMarkLook(markColor, isHollow, theme)
 
   return (
     <View style={looks.nameGroup}>
@@ -214,6 +222,7 @@ export function ChartContainer({
   style,
   entrance = 'rise',
 }: ChartContainerProps) {
+  const looks = useLooks(describeLooks)
   const seriesLabels = joinSeriesLabels(config)
   const columnStyle = [looks.column, style]
 
@@ -234,13 +243,14 @@ export function ChartTooltipContent({
   indicator = 'dot',
   style,
 }: ChartTooltipContentProps) {
+  const looks = useLooks(describeLooks)
   const isTooltipEmpty = isBothMissing(label, value)
 
   if (isTooltipEmpty) {
     return null
   }
 
-  const indicatorLook = pickIndicatorLook(indicator)
+  const indicatorLook = pickIndicatorLook(indicator, looks)
 
   return (
     <View style={[looks.tooltip, style]}>
@@ -252,6 +262,7 @@ export function ChartTooltipContent({
 }
 
 export function ChartLegendContent({ names, style }: ChartLegendContentProps) {
+  const looks = useLooks(describeLooks)
   const isThereNoName = names.length == 0
 
   if (isThereNoName) {
@@ -272,67 +283,6 @@ function showNamedSwatch(namedSwatch: NamedSwatch) {
   )
 }
 
-function showVerticalTick(tick: PlacedTick) {
-  const place = { top: tick.offset }
-
-  return (
-    <Text key={tick.name} style={[looks.tick, place]}>
-      {tick.label}
-    </Text>
-  )
-}
-
-function showSpreadTick(tick: NamedTick) {
-  return (
-    <Text key={tick.name} style={looks.spreadTick}>
-      {tick.label}
-    </Text>
-  )
-}
-
-function showSideLabel(label: string) {
-  return (
-    <View key={label} style={looks.sideLabelSlot}>
-      <Text style={looks.sideLabel}>{label}</Text>
-    </View>
-  )
-}
-
-function showVerticalGrid(offset: number) {
-  return (
-    <Line
-      key={offset}
-      stroke={theme.border}
-      strokeWidth={gridStroke}
-      x1={offset}
-      x2={offset}
-      y1={0}
-      y2={plotHeight}
-    />
-  )
-}
-
-function showSeriesLine(line: DrawnLine) {
-  const isPathEmpty = line.path == ''
-
-  if (isPathEmpty) {
-    return null
-  }
-
-  return (
-    <Path
-      key={line.name}
-      d={line.path}
-      fill={theme.transparent}
-      stroke={line.swatch}
-      strokeDasharray={line.dash}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      strokeWidth={lineThickness}
-    />
-  )
-}
-
 function showSeriesDot(dot: DrawnDot) {
   const markRadius = 3
 
@@ -347,7 +297,8 @@ function showSeriesDot(dot: DrawnDot) {
   )
 }
 
-function showBar(bar: DrawnBar) {
+function PlotBar({ bar }: PlotBarProps) {
+  const theme = useTheme()
   const isThereNoWidth = bar.width <= 0
 
   if (isThereNoWidth) {
@@ -366,7 +317,6 @@ function showBar(bar: DrawnBar) {
 
     return (
       <Rect
-        key={bar.name}
         fill={theme.background}
         height={Math.max(bar.height - barOutline, 0)}
         stroke={bar.swatch}
@@ -380,7 +330,6 @@ function showBar(bar: DrawnBar) {
 
   return (
     <Rect
-      key={bar.name}
       fill={bar.swatch}
       height={bar.height}
       width={bar.width}
@@ -390,14 +339,26 @@ function showBar(bar: DrawnBar) {
   )
 }
 
-function ChartFrame({
-  children,
-  gap = theme.captionGap,
-  series,
-}: ChartFrameProps) {
-  const chartLabel = readChartSummary(series)
-  const namedSwatches = series.map(readNamedSwatch)
+function showBar(bar: DrawnBar) {
+  return <PlotBar key={bar.name} bar={bar} />
+}
+
+function ChartFrame({ children, gap, series }: ChartFrameProps) {
+  const looks = useLooks(describeLooks)
+  const theme = useTheme()
   const [width, setWidth] = useState(widestChart)
+  const chartLabel = readChartSummary(series)
+  const frameGap = gap ?? theme.captionGap
+
+  const namedSwatches = series.map(
+    function readNamedSwatch(chartSeries, seriesIndex): NamedSwatch {
+      return {
+        name: chartSeries.name,
+        swatch: readSwatch(seriesIndex, theme),
+        isHollow: isHollowSeries(seriesIndex),
+      }
+    },
+  )
 
   function measureWidth(event: LayoutChangeEvent) {
     const roomWidth = event.nativeEvent.layout.width
@@ -412,7 +373,7 @@ function ChartFrame({
       accessibilityLabel={chartLabel}
       accessible={true}
       onLayout={measureWidth}
-      style={[looks.drawing, { gap }]}
+      style={[looks.drawing, { gap: frameGap }]}
     >
       <ChartLegend>
         <View style={[looks.legend, looks.plotLegend]}>
@@ -433,6 +394,8 @@ function VerticalAxis({
   labels,
   ticks,
 }: VerticalAxisProps) {
+  const looks = useLooks(describeLooks)
+  const theme = useTheme()
   const plotWidth = useContext(sharedPlotWidth)
   const plotSpan = { width: plotWidth }
   const slotWidth = plotWidth / labels.length
@@ -477,7 +440,15 @@ function VerticalAxis({
   return (
     <>
       <View style={looks.plotRow}>
-        <View style={looks.tickColumn}>{ticks.map(showVerticalTick)}</View>
+        <View style={looks.tickColumn}>
+          {ticks.map(function showVerticalTick(tick) {
+            return (
+              <Text key={tick.name} style={[looks.tick, { top: tick.offset }]}>
+                {tick.label}
+              </Text>
+            )
+          })}
+        </View>
 
         <Svg height={plotHeight} width={plotWidth}>
           {gridOffsets.map(showHorizontalGrid)}
@@ -493,6 +464,7 @@ function VerticalAxis({
 }
 
 function LinePlot({ series }: ChartSeriesPlotProps) {
+  const theme = useTheme()
   const plotWidth = useContext(sharedPlotWidth)
   const marks = readVerticalMarks(series)
   const slotCount = marks.labels.length
@@ -501,13 +473,16 @@ function LinePlot({ series }: ChartSeriesPlotProps) {
     chartSeries: ChartSeries,
     seriesIndex: number,
   ): LineBundle {
-    return placeLineSeries({
-      plotWidth,
-      peak: marks.peak,
-      series: chartSeries,
-      seriesIndex,
-      slotCount,
-    })
+    return placeLineSeries(
+      {
+        plotWidth,
+        peak: marks.peak,
+        series: chartSeries,
+        seriesIndex,
+        slotCount,
+      },
+      theme,
+    )
   }
 
   const bundles = series.map(placeSeries)
@@ -530,27 +505,50 @@ function LinePlot({ series }: ChartSeriesPlotProps) {
       labels={marks.labels}
       ticks={marks.ticks}
     >
-      {lines.map(showSeriesLine)}
+      {lines.map(function showSeriesLine(line) {
+        const isPathEmpty = line.path == ''
+
+        if (isPathEmpty) {
+          return null
+        }
+
+        return (
+          <Path
+            key={line.name}
+            d={line.path}
+            fill={theme.transparent}
+            stroke={line.swatch}
+            strokeDasharray={line.dash}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth={lineThickness}
+          />
+        )
+      })}
       {dots.map(showSeriesDot)}
     </VerticalAxis>
   )
 }
 
 function GroupedPlot({ series }: ChartSeriesPlotProps) {
+  const theme = useTheme()
   const plotWidth = useContext(sharedPlotWidth)
   const marks = readVerticalMarks(series)
   const slotCount = marks.labels.length
   const seriesCount = series.length
 
   function placeSeries(chartSeries: ChartSeries, seriesIndex: number) {
-    return placeVerticalBars({
-      plotWidth,
-      peak: marks.peak,
-      series: chartSeries,
-      seriesCount,
-      seriesIndex,
-      slotCount,
-    })
+    return placeVerticalBars(
+      {
+        plotWidth,
+        peak: marks.peak,
+        series: chartSeries,
+        seriesCount,
+        seriesIndex,
+        slotCount,
+      },
+      theme,
+    )
   }
 
   const barGroups = series.map(placeSeries)
@@ -568,6 +566,8 @@ function GroupedPlot({ series }: ChartSeriesPlotProps) {
 }
 
 function SidewaysPlot({ series }: ChartSeriesPlotProps) {
+  const looks = useLooks(describeLooks)
+  const theme = useTheme()
   const plotWidth = useContext(sharedPlotWidth)
   const plotSpan = { width: plotWidth }
   const peak = readChartPeak(series)
@@ -579,14 +579,17 @@ function SidewaysPlot({ series }: ChartSeriesPlotProps) {
   const ticks = readSpreadTicks(peak)
 
   function placeSeries(chartSeries: ChartSeries, seriesIndex: number) {
-    return placeHorizontalBars({
-      plotWidth,
-      peak,
-      series: chartSeries,
-      seriesCount,
-      seriesIndex,
-      slotCount,
-    })
+    return placeHorizontalBars(
+      {
+        plotWidth,
+        peak,
+        series: chartSeries,
+        seriesCount,
+        seriesIndex,
+        slotCount,
+      },
+      theme,
+    )
   }
 
   const barGroups = series.map(placeSeries)
@@ -595,15 +598,43 @@ function SidewaysPlot({ series }: ChartSeriesPlotProps) {
   return (
     <>
       <View style={looks.plotRow}>
-        <View style={looks.sideColumn}>{labels.map(showSideLabel)}</View>
+        <View style={looks.sideColumn}>
+          {labels.map(function showSideLabel(label) {
+            return (
+              <View key={label} style={looks.sideLabelSlot}>
+                <Text style={looks.sideLabel}>{label}</Text>
+              </View>
+            )
+          })}
+        </View>
 
         <Svg height={plotHeight} width={plotWidth}>
-          {gridOffsets.map(showVerticalGrid)}
+          {gridOffsets.map(function showVerticalGrid(offset) {
+            return (
+              <Line
+                key={offset}
+                stroke={theme.border}
+                strokeWidth={gridStroke}
+                x1={offset}
+                x2={offset}
+                y1={0}
+                y2={plotHeight}
+              />
+            )
+          })}
           {bars.map(showBar)}
         </Svg>
       </View>
 
-      <View style={[looks.tickRow, plotSpan]}>{ticks.map(showSpreadTick)}</View>
+      <View style={[looks.tickRow, plotSpan]}>
+        {ticks.map(function showSpreadTick(tick) {
+          return (
+            <Text key={tick.name} style={looks.spreadTick}>
+              {tick.label}
+            </Text>
+          )
+        })}
+      </View>
     </>
   )
 }
@@ -613,6 +644,7 @@ export function ChartLine({
   style,
   entrance = 'rise',
 }: ChartLineProps) {
+  const looks = useLooks(describeLooks)
   const slotCount = readSlotCount(series)
   const isThereNoReading = slotCount == 0
   const callerLook = StyleSheet.flatten(style)
@@ -642,6 +674,7 @@ export function ChartBars({
   style,
   entrance = 'rise',
 }: ChartBarsProps) {
+  const looks = useLooks(describeLooks)
   const slotCount = readSlotCount(series)
   const isThereNoReading = slotCount == 0
 
@@ -704,132 +737,138 @@ const plotPad = 8
 const labelLineHeight = 16
 const widestChart = sideColumnWidth + widestPlot
 
-const looks = StyleSheet.create({
-  column: {
-    flexDirection: 'column',
-    width: '100%',
-    height: chartHeight,
-  },
-  tooltip: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    alignSelf: 'flex-start',
-    gap: theme.captionGap,
-    padding: theme.captionGap,
-    borderWidth: tooltipBorderWidth,
-    borderColor: theme.border,
-    borderRadius: theme.radiusMedium,
-    backgroundColor: theme.background,
-  },
-  mark: {
-    width: MARK_SIZE,
-    height: MARK_SIZE,
-    backgroundColor: theme.primary,
-  },
-  line: {
-    width: lineThickness,
-    height: MARK_SIZE,
-    backgroundColor: theme.primary,
-  },
-  label: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-  },
-  amount: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-  },
-  legend: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    alignItems: 'center',
-    gap: theme.dialogGap,
-  },
-  plotLegend: {
-    marginLeft: sideColumnWidth,
-  },
-  nameGroup: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: theme.captionGap,
-  },
-  name: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-  },
-  chart: {
-    width: '100%',
-  },
-  drawing: {
-    width: '100%',
-    flexGrow: 1,
-  },
-  plotRow: {
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-  },
-  tickColumn: {
-    height: plotHeight,
-    width: sideColumnWidth,
-  },
-  tick: {
-    position: 'absolute',
-    right: theme.captionGap,
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-    fontVariant: ['tabular-nums'],
-    lineHeight: labelLineHeight,
-    textAlign: 'right',
-  },
-  categoryRow: {
-    flexDirection: 'row',
-    height: labelLineHeight,
-    marginLeft: sideColumnWidth,
-  },
-  categoryLabel: {
-    color: theme.mutedForeground,
-    flex: 1,
-    fontSize: theme.labelSize,
-    lineHeight: labelLineHeight,
-    textAlign: 'center',
-  },
-  crowdedSlot: {
-    alignItems: 'center',
-    flex: 1,
-  },
-  crowdedLabel: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-    lineHeight: labelLineHeight,
-    textAlign: 'center',
-  },
-  sideColumn: {
-    height: plotHeight,
-    paddingRight: theme.captionGap,
-    width: sideColumnWidth,
-  },
-  sideLabelSlot: {
-    flex: 1,
-    justifyContent: 'center',
-  },
-  sideLabel: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-    textAlign: 'right',
-  },
-  tickRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    marginLeft: sideColumnWidth,
-    paddingHorizontal: plotPad,
-  },
-  spreadTick: {
-    fontVariant: ['tabular-nums'],
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-    lineHeight: labelLineHeight,
-  },
-})
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    column: {
+      flexDirection: 'column',
+      width: '100%',
+      height: chartHeight,
+    },
+    tooltip: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      alignSelf: 'flex-start',
+      gap: theme.captionGap,
+      padding: theme.captionGap,
+      borderWidth: tooltipBorderWidth,
+      borderColor: theme.border,
+      borderRadius: theme.radiusMedium,
+      backgroundColor: theme.background,
+    },
+    mark: {
+      width: MARK_SIZE,
+      height: MARK_SIZE,
+      backgroundColor: theme.primaryInk,
+    },
+    line: {
+      width: lineThickness,
+      height: MARK_SIZE,
+      backgroundColor: theme.primaryInk,
+    },
+    label: {
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+    },
+    amount: {
+      color: theme.foreground,
+      fontSize: theme.labelSize,
+    },
+    legend: {
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      alignItems: 'center',
+      gap: theme.dialogGap,
+    },
+    plotLegend: {
+      marginLeft: sideColumnWidth,
+    },
+    nameGroup: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: theme.captionGap,
+    },
+    name: {
+      color: theme.foreground,
+      fontSize: theme.labelSize,
+    },
+    chart: {
+      width: '100%',
+    },
+    drawing: {
+      width: '100%',
+      flexGrow: 1,
+    },
+    plotRow: {
+      flexDirection: 'row',
+      alignItems: 'flex-start',
+    },
+    tickColumn: {
+      height: plotHeight,
+      width: sideColumnWidth,
+    },
+    tick: {
+      position: 'absolute',
+      right: theme.captionGap,
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+      fontVariant: ['tabular-nums'],
+      lineHeight: labelLineHeight,
+      textAlign: 'right',
+    },
+    categoryRow: {
+      flexDirection: 'row',
+      height: labelLineHeight,
+      marginLeft: sideColumnWidth,
+    },
+    categoryLabel: {
+      color: theme.mutedForeground,
+      flex: 1,
+      fontSize: theme.labelSize,
+      lineHeight: labelLineHeight,
+      textAlign: 'center',
+    },
+    crowdedSlot: {
+      alignItems: 'center',
+      flex: 1,
+    },
+    crowdedLabel: {
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+      lineHeight: labelLineHeight,
+      textAlign: 'center',
+    },
+    sideColumn: {
+      height: plotHeight,
+      paddingRight: theme.captionGap,
+      width: sideColumnWidth,
+    },
+    sideLabelSlot: {
+      flex: 1,
+      justifyContent: 'center',
+    },
+    sideLabel: {
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+      textAlign: 'right',
+    },
+    tickRow: {
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+      marginLeft: sideColumnWidth,
+      paddingHorizontal: plotPad,
+    },
+    spreadTick: {
+      fontVariant: ['tabular-nums'],
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+      lineHeight: labelLineHeight,
+    },
+  })
+
+  return looks
+}
+
+type Looks = ReturnType<typeof describeLooks>
 
 function readSeriesLabel(series: ChartSeriesLabel) {
   return series.label
@@ -841,7 +880,10 @@ function joinSeriesLabels(series: ChartConfig) {
   return seriesLabels.join(', ')
 }
 
-function pickIndicatorLook(indicator: ChartIndicator): IndicatorLook {
+function pickIndicatorLook(
+  indicator: ChartIndicator,
+  looks: Looks,
+): IndicatorLook {
   switch (indicator) {
     case 'dot':
       return looks.mark
@@ -935,13 +977,13 @@ function readChartPeak(seriesList: readonly ChartSeries[]): number {
   return peak
 }
 
-function readSwatch(seriesIndex: number): string {
+function readSwatch(seriesIndex: number, theme: Theme): string {
   const seriesSwatchCount = 4
   const swatchSlot = seriesIndex % seriesSwatchCount
   const isPrimary = swatchSlot == 0
 
   if (isPrimary) {
-    return theme.primary
+    return theme.primaryInk
   }
 
   const isForeground = swatchSlot == 1
@@ -976,7 +1018,11 @@ function readLineDash(seriesIndex: number): string {
   return dash
 }
 
-function readLegendMarkLook(swatch: string, isHollow: boolean): ViewStyle {
+function readLegendMarkLook(
+  swatch: string,
+  isHollow: boolean,
+  theme: Theme,
+): ViewStyle {
   if (isHollow) {
     return {
       backgroundColor: theme.background,
@@ -986,17 +1032,6 @@ function readLegendMarkLook(swatch: string, isHollow: boolean): ViewStyle {
   }
 
   return { backgroundColor: swatch }
-}
-
-function readNamedSwatch(series: ChartSeries, index: number): NamedSwatch {
-  const swatch = readSwatch(index)
-  const isHollow = isHollowSeries(index)
-
-  return {
-    name: series.name,
-    swatch,
-    isHollow,
-  }
 }
 
 function readTickLabel(amount: number): string {
@@ -1134,8 +1169,8 @@ function readPlacedReadings(
   return series.readings.slice(0, slotCount)
 }
 
-function placeLineSeries(place: LineSeriesPlace): LineBundle {
-  const swatch = readSwatch(place.seriesIndex)
+function placeLineSeries(place: LineSeriesPlace, theme: Theme): LineBundle {
+  const swatch = readSwatch(place.seriesIndex, theme)
   const readings = readPlacedReadings(place.series, place.slotCount)
 
   function placeReading(reading: ChartReading, index: number): PlacedPoint {
@@ -1174,7 +1209,11 @@ function placeLineSeries(place: LineSeriesPlace): LineBundle {
   }
 }
 
-function readBarSpan(slotSpan: number, seriesCount: number): number {
+function readBarSpan(
+  slotSpan: number,
+  seriesCount: number,
+  theme: Theme,
+): number {
   const minimumBarSpan = 2
   const gapCount = seriesCount - 1
   const gaps = theme.captionGap * gapCount
@@ -1191,10 +1230,10 @@ function readBarSpan(slotSpan: number, seriesCount: number): number {
   return span
 }
 
-function placeVerticalBars(place: BarPlace): DrawnBar[] {
-  const swatch = readSwatch(place.seriesIndex)
+function placeVerticalBars(place: BarPlace, theme: Theme): DrawnBar[] {
+  const swatch = readSwatch(place.seriesIndex, theme)
   const slotSpan = place.plotWidth / place.slotCount
-  const barWidth = readBarSpan(slotSpan, place.seriesCount)
+  const barWidth = readBarSpan(slotSpan, place.seriesCount, theme)
   const gapCount = place.seriesCount - 1
   const groupWidth = barWidth * place.seriesCount + theme.captionGap * gapCount
 
@@ -1223,10 +1262,10 @@ function placeVerticalBars(place: BarPlace): DrawnBar[] {
   return readings.map(placeReading)
 }
 
-function placeHorizontalBars(place: BarPlace): DrawnBar[] {
-  const swatch = readSwatch(place.seriesIndex)
+function placeHorizontalBars(place: BarPlace, theme: Theme): DrawnBar[] {
+  const swatch = readSwatch(place.seriesIndex, theme)
   const slotSpan = plotHeight / place.slotCount
-  const barHeight = readBarSpan(slotSpan, place.seriesCount)
+  const barHeight = readBarSpan(slotSpan, place.seriesCount, theme)
   const gapCount = place.seriesCount - 1
   const groupHeight =
     barHeight * place.seriesCount + theme.captionGap * gapCount
@@ -1279,3 +1318,5 @@ const sharedPlotWidth = createContext(widestPlot)
 const tickHalf = labelLineHeight / 2
 
 const sharedChart = createContext<ChartConfig | null>(null)
+
+prepareLooks(describeLooks)

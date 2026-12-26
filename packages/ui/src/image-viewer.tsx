@@ -24,7 +24,8 @@ import {
 
 import { Entrance, type EntrancePreset } from './entrance'
 import { Icon, type IconName } from './icon'
-import { theme } from './theme'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useControlledOpen } from './use-controlled-open'
 import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
 
@@ -153,7 +154,6 @@ const SNAP_MILLISECONDS = 180
 const FADE_MILLISECONDS = 200
 const FRAME_HEIGHT = 360
 const VIEWER_MARK_SIZE = 16
-const controlHitSlop = theme.actionGap
 
 export function stepPicturePlace(
   place: number,
@@ -178,6 +178,9 @@ export function stepPicturePlace(
 }
 
 function ViewerControl({ label, mark, isQuiet, onPress }: ViewerControlProps) {
+  const looks = useLooks(describeLooks)
+  const theme = useTheme()
+
   function handlePress() {
     if (isQuiet) {
       return
@@ -204,7 +207,7 @@ function ViewerControl({ label, mark, isQuiet, onPress }: ViewerControlProps) {
       accessibilityRole="button"
       accessibilityState={{ disabled: isQuiet }}
       disabled={isQuiet}
-      hitSlop={controlHitSlop}
+      hitSlop={theme.actionGap}
       onPress={handlePress}
       style={pickLook}
     >
@@ -219,6 +222,8 @@ function ViewerControl({ label, mark, isQuiet, onPress }: ViewerControlProps) {
 }
 
 function ShownPicture({ picture }: ShownPictureProps) {
+  const looks = useLooks(describeLooks)
+
   if (picture == null) {
     return null
   }
@@ -236,6 +241,8 @@ function ShownPicture({ picture }: ShownPictureProps) {
 }
 
 function PictureCaption({ picture }: ShownPictureProps) {
+  const looks = useLooks(describeLooks)
+
   if (picture == null) {
     return null
   }
@@ -256,6 +263,7 @@ function PictureWell({
   onLayout,
   panHandlers,
 }: PictureWellProps) {
+  const looks = useLooks(describeLooks)
   const pictureMotion = readPictureMotion(motion)
 
   return (
@@ -282,6 +290,7 @@ function PictureShell({
   onRequestClose,
   children,
 }: PictureShellProps) {
+  const looks = useLooks(describeLooks)
   const stageFade = readStageFade(fade)
 
   switch (stage) {
@@ -320,6 +329,7 @@ export function ImageViewer({
   stage = 'screen',
   entrance = 'rise',
 }: ImageViewerProps) {
+  const looks = useLooks(describeLooks)
   const isMotionReduced = useReducedMotion()
   const openFlags = useControlledOpen(isOpen, defaultOpen, onOpenChange)
   const shownOpen = openFlags.isOpen
@@ -686,100 +696,104 @@ export function ImageViewer({
 // Weaker than other disabled controls: on black, half strength still looks ready.
 const QUIET_CONTROL_OPACITY = 0.3
 
-const looks = StyleSheet.create({
-  screen: {
-    flex: 1,
-    backgroundColor: theme.viewerBackground,
-  },
-  frame: {
-    alignSelf: 'stretch',
-    width: '100%',
-    height: FRAME_HEIGHT,
-    borderRadius: theme.radiusLarge,
-    overflow: 'hidden',
-    backgroundColor: theme.viewerBackground,
-  },
-  stage: {
-    flex: 1,
-    backgroundColor: theme.viewerBackground,
-  },
-  topBar: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    padding: theme.buttonPaddingSmall,
-    gap: theme.actionGap,
-  },
-  placeCaption: {
-    color: theme.viewerInk,
-    fontSize: theme.labelSize,
-    fontWeight: '600',
-  },
-  pictureWell: {
-    flex: 1,
-    minHeight: 0,
-    overflow: 'hidden',
-  },
-  pictureFrame: {
-    width: '100%',
-    height: '100%',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  picture: {
-    width: '100%',
-    height: '100%',
-  },
-  captionLine: {
-    position: 'absolute',
-    start: theme.dialogGap,
-    end: theme.dialogGap,
-    bottom: theme.dialogGap,
-    alignItems: 'center',
-  },
-  captionPlate: {
-    paddingVertical: theme.captionGap,
-    paddingHorizontal: theme.buttonPaddingSmall,
-    borderRadius: theme.radiusMedium,
-    backgroundColor: theme.scrim,
-    alignItems: 'center',
-  },
-  caption: {
-    color: theme.viewerInk,
-    fontSize: theme.titleSize,
-    fontWeight: '600',
-  },
-  bottomBar: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingVertical: theme.buttonPaddingSmall,
-    paddingHorizontal: theme.captionGap,
-    gap: theme.captionGap,
-  },
-  control: {
-    width: theme.controlHeight,
-    height: theme.controlHeight,
-    borderRadius: theme.radiusMedium,
-    backgroundColor: theme.viewerControl,
-    alignItems: 'center',
-    justifyContent: 'center',
-    flexShrink: 0,
-  },
-  controlPressed: {
-    backgroundColor: theme.viewerControlPressed,
-  },
-  quiet: {
-    opacity: QUIET_CONTROL_OPACITY,
-  },
-  zoomCaption: {
-    color: theme.viewerInk,
-    fontSize: theme.labelSize,
-    fontWeight: '600',
-    textAlign: 'center',
-    flexShrink: 0,
-  },
-})
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    screen: {
+      flex: 1,
+      backgroundColor: theme.viewerBackground,
+    },
+    frame: {
+      alignSelf: 'stretch',
+      width: '100%',
+      height: FRAME_HEIGHT,
+      borderRadius: theme.radiusLarge,
+      overflow: 'hidden',
+      backgroundColor: theme.viewerBackground,
+    },
+    stage: {
+      flex: 1,
+      backgroundColor: theme.viewerBackground,
+    },
+    topBar: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      padding: theme.buttonPaddingSmall,
+      gap: theme.actionGap,
+    },
+    placeCaption: {
+      color: theme.viewerInk,
+      fontSize: theme.labelSize,
+      fontWeight: '600',
+    },
+    pictureWell: {
+      flex: 1,
+      minHeight: 0,
+      overflow: 'hidden',
+    },
+    pictureFrame: {
+      width: '100%',
+      height: '100%',
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    picture: {
+      width: '100%',
+      height: '100%',
+    },
+    captionLine: {
+      position: 'absolute',
+      start: theme.dialogGap,
+      end: theme.dialogGap,
+      bottom: theme.dialogGap,
+      alignItems: 'center',
+    },
+    captionPlate: {
+      paddingVertical: theme.captionGap,
+      paddingHorizontal: theme.buttonPaddingSmall,
+      borderRadius: theme.radiusMedium,
+      backgroundColor: theme.scrim,
+      alignItems: 'center',
+    },
+    caption: {
+      color: theme.viewerInk,
+      fontSize: theme.titleSize,
+      fontWeight: '600',
+    },
+    bottomBar: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'center',
+      paddingVertical: theme.buttonPaddingSmall,
+      paddingHorizontal: theme.captionGap,
+      gap: theme.captionGap,
+    },
+    control: {
+      width: theme.controlHeight,
+      height: theme.controlHeight,
+      borderRadius: theme.radiusMedium,
+      backgroundColor: theme.viewerControl,
+      alignItems: 'center',
+      justifyContent: 'center',
+      flexShrink: 0,
+    },
+    controlPressed: {
+      backgroundColor: theme.viewerControlPressed,
+    },
+    quiet: {
+      opacity: QUIET_CONTROL_OPACITY,
+    },
+    zoomCaption: {
+      color: theme.viewerInk,
+      fontSize: theme.labelSize,
+      fontWeight: '600',
+      textAlign: 'center',
+      flexShrink: 0,
+    },
+  })
+
+  return looks
+}
 
 function ignorePlace() {
   return
@@ -1353,3 +1367,5 @@ function readPictureHandlers(
 
   return pan.panHandlers
 }
+
+prepareLooks(describeLooks)

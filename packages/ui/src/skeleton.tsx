@@ -7,7 +7,8 @@ import {
 } from 'react-native'
 
 import { Entrance, type EntrancePreset } from './entrance'
-import { theme } from './theme'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks } from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'
 
 interface SkeletonProps {
@@ -21,6 +22,7 @@ export function Skeleton({
   style,
   entrance = 'rise',
 }: SkeletonProps) {
+  const looks = useLooks(describeLooks)
   const isMotionReduced = useReducedMotion()
 
   function createOpacity() {
@@ -75,12 +77,18 @@ export function Skeleton({
   )
 }
 
-const looks = StyleSheet.create({
-  plate: {
-    backgroundColor: theme.secondary,
-    borderRadius: theme.radiusMedium,
-  },
-})
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    plate: {
+      backgroundColor: theme.secondary,
+      borderRadius: theme.radiusMedium,
+    },
+  })
+
+  return looks
+}
 
 const PULSE_HALF_MILLISECONDS = 1000
 const PULSE_FULL_OPACITY = 1
+
+prepareLooks(describeLooks)

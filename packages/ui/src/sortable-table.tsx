@@ -11,7 +11,8 @@ import {
   TableHeader,
   TableRow,
 } from './table'
-import { theme } from './theme'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks } from './theme-provider'
 
 export type SortDirection = 'ascending' | 'descending'
 
@@ -126,6 +127,7 @@ function SortableColumnHeading({
   onSortColumn,
   sort,
 }: SortableColumnHeadingProps) {
+  const looks = useLooks(describeLooks)
   const direction = readColumnDirection(sort, column.columnKey)
   const isSorted = direction != null
   const directionWord = readDirectionWord(
@@ -139,6 +141,14 @@ function SortableColumnHeading({
     const nextSort = pickNextTableSort(sort, column.columnKey)
 
     onSortColumn(nextSort)
+  }
+
+  function pickHeadingLook({ pressed }: PressedFace) {
+    if (pressed) {
+      return [looks.heading, looks.headingPressed]
+    }
+
+    return looks.heading
   }
 
   return (
@@ -171,6 +181,7 @@ function SortDirectionMark({ direction }: SortDirectionMarkProps) {
 }
 
 function SortableLineCell({ column, line }: SortableLineCellProps) {
+  const looks = useLooks(describeLooks)
   const label = readCellLabel(line, column.columnKey)
 
   return (
@@ -191,6 +202,8 @@ function SortableTableLine({ columns, line }: SortableTableLineProps) {
 }
 
 function SortablePageStep({ isQuiet, label, onPress }: SortablePageStepProps) {
+  const looks = useLooks(describeLooks)
+
   function handlePress() {
     if (isQuiet) {
       return
@@ -229,6 +242,8 @@ function SortableTableFooter({
   pageLabel,
   previousStep,
 }: SortableTableFooterProps) {
+  const looks = useLooks(describeLooks)
+
   return (
     <TableFooter>
       <View style={looks.footerBar}>
@@ -256,6 +271,7 @@ export function SortableTable({
   roster,
   sortPage,
 }: SortableTableProps) {
+  const looks = useLooks(describeLooks)
   const sortedPage = pickSortedTablePage(
     roster.lines,
     sortPage.sort,
@@ -330,65 +346,69 @@ export function SortableTable({
   )
 }
 
-const looks = StyleSheet.create({
-  // Share the card so the last column and the page step stay on screen.
-  frame: {
-    alignSelf: 'stretch',
-    maxWidth: '100%',
-    width: '100%',
-  },
-  column: {
-    flexBasis: 0,
-    flexGrow: 1,
-    flexShrink: 1,
-    minWidth: 0,
-  },
-  heading: {
-    alignItems: 'center',
-    flexDirection: 'row',
-    gap: theme.captionGap,
-    maxWidth: '100%',
-  },
-  headingPressed: {
-    opacity: theme.disabledOpacity,
-  },
-  headingLabel: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-    fontWeight: '500',
-  },
-  footerBar: {
-    alignItems: 'center',
-    flexDirection: 'row',
-    gap: theme.actionGap,
-    justifyContent: 'space-between',
-    paddingVertical: theme.actionGap,
-  },
-  pageStep: {
-    alignItems: 'center',
-    backgroundColor: theme.background,
-    borderRadius: theme.radiusMedium,
-    justifyContent: 'center',
-    minHeight: theme.controlHeightSmall,
-    paddingHorizontal: theme.actionGap,
-  },
-  pageStepPressed: {
-    backgroundColor: theme.secondaryPressed,
-  },
-  pageStepQuiet: {
-    opacity: theme.disabledOpacity,
-  },
-  pageStepLabel: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-  },
-  pageLabel: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-    fontWeight: '500',
-    fontVariant: ['tabular-nums'],
-  },
-})
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    // Share the card so the last column and the page step stay on screen.
+    frame: {
+      alignSelf: 'stretch',
+      maxWidth: '100%',
+      width: '100%',
+    },
+    column: {
+      flexBasis: 0,
+      flexGrow: 1,
+      flexShrink: 1,
+      minWidth: 0,
+    },
+    heading: {
+      alignItems: 'center',
+      flexDirection: 'row',
+      gap: theme.captionGap,
+      maxWidth: '100%',
+    },
+    headingPressed: {
+      opacity: theme.disabledOpacity,
+    },
+    headingLabel: {
+      color: theme.foreground,
+      fontSize: theme.labelSize,
+      fontWeight: '500',
+    },
+    footerBar: {
+      alignItems: 'center',
+      flexDirection: 'row',
+      gap: theme.actionGap,
+      justifyContent: 'space-between',
+      paddingVertical: theme.actionGap,
+    },
+    pageStep: {
+      alignItems: 'center',
+      backgroundColor: theme.background,
+      borderRadius: theme.radiusMedium,
+      justifyContent: 'center',
+      minHeight: theme.controlHeightSmall,
+      paddingHorizontal: theme.actionGap,
+    },
+    pageStepPressed: {
+      backgroundColor: theme.secondaryPressed,
+    },
+    pageStepQuiet: {
+      opacity: theme.disabledOpacity,
+    },
+    pageStepLabel: {
+      color: theme.foreground,
+      fontSize: theme.labelSize,
+    },
+    pageLabel: {
+      color: theme.foreground,
+      fontSize: theme.labelSize,
+      fontWeight: '500',
+      fontVariant: ['tabular-nums'],
+    },
+  })
+
+  return looks
+}
 
 function readColumnShare(column: SortableColumn) {
   if (column.widthShare == null) {
@@ -409,14 +429,6 @@ function getAccessibleHeading(
   }
 
   return `${heading}, ${directionWord}`
-}
-
-function pickHeadingLook({ pressed }: PressedFace) {
-  if (pressed) {
-    return [looks.heading, looks.headingPressed]
-  }
-
-  return looks.heading
 }
 
 function readColumnDirection(
@@ -647,3 +659,5 @@ export function pickSortedTablePage(
     pageNumber: shownPageNumber,
   }
 }
+
+prepareLooks(describeLooks)

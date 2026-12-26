@@ -8,7 +8,8 @@ import {
 import Svg, { Circle } from 'react-native-svg'
 
 import { Entrance, type EntrancePreset } from './entrance'
-import { theme } from './theme'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
 export type ActivityGaugeSize = 'extraSmall' | 'small' | 'medium' | 'large'
 
@@ -56,25 +57,12 @@ interface ActivityGaugeRingDrawn {
   strength: number
 }
 
-interface ActivityGaugeLegendRowProps {
+interface ActivityGaugeRingProps {
   ring: ActivityGaugeRingDrawn
 }
 
-function showTrack(ring: ActivityGaugeRingDrawn) {
-  return (
-    <Circle
-      key={`${ring.label}-track`}
-      cx={ring.center}
-      cy={ring.center}
-      fill="none"
-      r={ring.radius}
-      stroke={theme.border}
-      strokeWidth={ring.stroke}
-    />
-  )
-}
-
-function showArc(ring: ActivityGaugeRingDrawn) {
+function ActivityGaugeArc({ ring }: ActivityGaugeRingProps) {
+  const theme = useTheme()
   const isEmptyRing = ring.portion == 0
 
   if (isEmptyRing) {
@@ -88,7 +76,6 @@ function showArc(ring: ActivityGaugeRingDrawn) {
   if (isFullRing) {
     return (
       <Circle
-        key={`${ring.label}-arc`}
         cx={ring.center}
         cy={ring.center}
         fill="none"
@@ -105,7 +92,6 @@ function showArc(ring: ActivityGaugeRingDrawn) {
 
   return (
     <Circle
-      key={`${ring.label}-arc`}
       cx={ring.center}
       cy={ring.center}
       fill="none"
@@ -120,7 +106,13 @@ function showArc(ring: ActivityGaugeRingDrawn) {
   )
 }
 
-function ActivityGaugeLegendRow({ ring }: ActivityGaugeLegendRowProps) {
+function showArc(ring: ActivityGaugeRingDrawn) {
+  return <ActivityGaugeArc key={ring.label} ring={ring} />
+}
+
+function ActivityGaugeLegendRow({ ring }: ActivityGaugeRingProps) {
+  const looks = useLooks(describeLooks)
+  const theme = useTheme()
   const amountLine = readAmountLine(ring)
   const dotLook = { backgroundColor: theme.primary, opacity: ring.strength }
 
@@ -145,16 +137,21 @@ export function ActivityGauge({
   title,
   entrance = 'rise',
 }: ActivityGaugeProps) {
+  const looks = useLooks(describeLooks)
+  const theme = useTheme()
   const side = readGaugeSide(size)
   const stroke = readRingStroke(size)
   const center = side / 2
-  const titleSize = readTitleSize(size)
+  const titleSize = readTitleSize(size, theme)
 
-  const centerWidth = readCenterWidth({
-    ringCount: rings.length,
-    side,
-    stroke,
-  })
+  const centerWidth = readCenterWidth(
+    {
+      ringCount: rings.length,
+      side,
+      stroke,
+    },
+    theme,
+  )
 
   const gaugeLabel = readGaugeLabel({ rings, subtitle, title })
 
@@ -193,7 +190,19 @@ export function ActivityGauge({
       >
         <View style={looks.ringBox}>
           <Svg height={side} width={side}>
-            {drawnRings.map(showTrack)}
+            {drawnRings.map(function showTrack(ring) {
+              return (
+                <Circle
+                  key={`${ring.label}-track`}
+                  cx={ring.center}
+                  cy={ring.center}
+                  fill="none"
+                  r={ring.radius}
+                  stroke={theme.border}
+                  strokeWidth={ring.stroke}
+                />
+              )
+            })}
             {drawnRings.map(showArc)}
           </Svg>
 
@@ -215,54 +224,58 @@ export function ActivityGauge({
 const legendDotRadius = 4
 const legendDotSide = legendDotRadius + legendDotRadius
 
-const looks = StyleSheet.create({
-  gauge: {
-    alignItems: 'stretch',
-    gap: theme.dialogGap,
-  },
-  ringBox: {
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  center: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: theme.captionGap,
-  },
-  title: {
-    color: theme.foreground,
-    fontWeight: '500',
-    textAlign: 'center',
-  },
-  subtitle: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-    textAlign: 'center',
-  },
-  legend: {
-    gap: theme.captionGap,
-  },
-  legendRow: {
-    alignItems: 'center',
-    flexDirection: 'row',
-    gap: theme.actionGap,
-  },
-  dot: {
-    borderRadius: legendDotRadius,
-    height: legendDotSide,
-    width: legendDotSide,
-  },
-  legendLabel: {
-    color: theme.foreground,
-    flex: 1,
-    fontSize: theme.labelSize,
-  },
-  legendAmount: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-    fontVariant: ['tabular-nums'],
-  },
-})
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    gauge: {
+      alignItems: 'stretch',
+      gap: theme.dialogGap,
+    },
+    ringBox: {
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    center: {
+      alignItems: 'center',
+      justifyContent: 'center',
+      gap: theme.captionGap,
+    },
+    title: {
+      color: theme.foreground,
+      fontWeight: '500',
+      textAlign: 'center',
+    },
+    subtitle: {
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+      textAlign: 'center',
+    },
+    legend: {
+      gap: theme.captionGap,
+    },
+    legendRow: {
+      alignItems: 'center',
+      flexDirection: 'row',
+      gap: theme.actionGap,
+    },
+    dot: {
+      borderRadius: legendDotRadius,
+      height: legendDotSide,
+      width: legendDotSide,
+    },
+    legendLabel: {
+      color: theme.foreground,
+      flex: 1,
+      fontSize: theme.labelSize,
+    },
+    legendAmount: {
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+      fontVariant: ['tabular-nums'],
+    },
+  })
+
+  return looks
+}
 
 function readGaugeSide(size: ActivityGaugeSize): number {
   const extraSmallSide = 220
@@ -306,7 +319,7 @@ function readRingStroke(size: ActivityGaugeSize): number {
   }
 }
 
-function readTitleSize(size: ActivityGaugeSize): number {
+function readTitleSize(size: ActivityGaugeSize, theme: Theme): number {
   switch (size) {
     case 'extraSmall':
       return theme.bodySize
@@ -395,7 +408,7 @@ function readArcDash(radius: number, portion: number): string | null {
   return `${drawn} ${remainder}`
 }
 
-function readCenterWidth(gauge: RingBox): number {
+function readCenterWidth(gauge: RingBox, theme: Theme): number {
   const hasNoRings = gauge.ringCount == 0
 
   if (hasNoRings) {
@@ -440,3 +453,5 @@ function readGaugeLabel(gauge: GaugeWords): string {
 
   return `${gauge.title}. ${gauge.subtitle}. ${ringLine}`
 }
+
+prepareLooks(describeLooks)

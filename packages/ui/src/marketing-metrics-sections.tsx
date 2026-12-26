@@ -11,7 +11,8 @@ import {
 
 import { Button } from './button'
 import { Entrance, type EntrancePreset } from './entrance'
-import { theme } from './theme'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks } from './theme-provider'
 
 export type MetricsVariant =
   | 'lightGrayCard'
@@ -117,6 +118,7 @@ interface FiguresProps {
 }
 
 function SectionHeading({ copy, isCentered, tone }: SectionHeadingProps) {
+  const looks = useLooks(describeLooks)
   const alignLook = isCentered ? looks.center : null
 
   return (
@@ -129,6 +131,8 @@ function SectionHeading({ copy, isCentered, tone }: SectionHeadingProps) {
 }
 
 function MetricPlate({ datum, tone }: MetricPlateProps) {
+  const looks = useLooks(describeLooks)
+
   return (
     <View style={[looks.plate, tone.plate]}>
       <Text style={[looks.plateLabel, tone.muted]}>{datum.label}</Text>
@@ -139,6 +143,7 @@ function MetricPlate({ datum, tone }: MetricPlateProps) {
 }
 
 function ImagePanel({ brand, label, tone }: ImagePanelProps) {
+  const looks = useLooks(describeLooks)
   const barLook = brand ? looks.brandBar : null
 
   return (
@@ -160,6 +165,7 @@ function Actions({
   onPrimaryPress,
   onSecondaryPress,
 }: ActionsProps) {
+  const looks = useLooks(describeLooks)
   const buttonVariant = pickButtonVariant(brand)
 
   return (
@@ -181,6 +187,7 @@ function Actions({
 }
 
 function Figures({ metrics, tone, withDetail }: FiguresProps) {
+  const looks = useLooks(describeLooks)
   const viewport = useWindowDimensions()
   const isNarrow = viewport.width < phoneWidthLimit
   const stackLook = [looks.figureStack, isNarrow && looks.figureLine]
@@ -212,8 +219,11 @@ function Figures({ metrics, tone, withDetail }: FiguresProps) {
   return <View style={looks.figureRow}>{metrics.map(showFigure)}</View>
 }
 
-function showCards({ copy, layout }: ArrangementProps): ReactElement {
-  const tone = pickTone(layout.brand)
+function showCards(
+  { copy, layout }: ArrangementProps,
+  looks: Looks,
+): ReactElement {
+  const tone = pickTone(layout.brand, looks)
 
   function showPlate(datum: MetricsDatum) {
     return <MetricPlate key={datum.id} datum={datum} tone={tone} />
@@ -228,10 +238,10 @@ function showCards({ copy, layout }: ArrangementProps): ReactElement {
   )
 }
 
-function showActions(props: ArrangementProps): ReactElement {
+function showActions(props: ArrangementProps, looks: Looks): ReactElement {
   const { copy, layout, onPrimaryPress, onSecondaryPress } = props
-  const tone = pickTone(layout.brand)
-  const arrangeLook = pickActionsLook(layout.sequence)
+  const tone = pickTone(layout.brand, looks)
+  const arrangeLook = pickActionsLook(layout.sequence, looks)
 
   return (
     <View style={[looks.stack, arrangeLook]}>
@@ -246,9 +256,12 @@ function showActions(props: ArrangementProps): ReactElement {
   )
 }
 
-function showImageCards({ copy, layout }: ArrangementProps): ReactElement {
-  const tone = pickTone(layout.brand)
-  const rowLook = pickRowLook(layout.sequence)
+function showImageCards(
+  { copy, layout }: ArrangementProps,
+  looks: Looks,
+): ReactElement {
+  const tone = pickTone(layout.brand, looks)
+  const rowLook = pickRowLook(layout.sequence, looks)
 
   function showPlate(datum: MetricsDatum) {
     return <MetricPlate key={datum.id} datum={datum} tone={tone} />
@@ -265,10 +278,10 @@ function showImageCards({ copy, layout }: ArrangementProps): ReactElement {
   )
 }
 
-function showAccent(props: ArrangementProps): ReactElement {
+function showAccent(props: ArrangementProps, looks: Looks): ReactElement {
   const { copy, layout, onPrimaryPress, onSecondaryPress } = props
-  const tone = pickTone(layout.brand)
-  const accentLook = pickAccentLook(layout.brand)
+  const tone = pickTone(layout.brand, looks)
+  const accentLook = pickAccentLook(layout.brand, looks)
 
   return (
     <View style={looks.stack}>
@@ -288,18 +301,25 @@ function showAccent(props: ArrangementProps): ReactElement {
   )
 }
 
-function showText({ copy, layout }: ArrangementProps): ReactElement {
-  const tone = pickTone(layout.brand)
+function showText(
+  { copy, layout }: ArrangementProps,
+  looks: Looks,
+): ReactElement {
+  const tone = pickTone(layout.brand, looks)
   const isMinimal = layout.arrangement == 'minimal'
 
   if (isMinimal) {
-    return showMinimalText(copy, tone)
+    return showMinimalText(copy, tone, looks)
   }
 
-  return showCenteredText(copy, tone)
+  return showCenteredText(copy, tone, looks)
 }
 
-function showCenteredText(copy: MetricsCopy, tone: MetricsTone): ReactElement {
+function showCenteredText(
+  copy: MetricsCopy,
+  tone: MetricsTone,
+  looks: Looks,
+): ReactElement {
   return (
     <View style={[looks.stack, looks.center]}>
       <Text style={[looks.eyebrow, tone.muted]}>{copy.eyebrow}</Text>
@@ -311,7 +331,11 @@ function showCenteredText(copy: MetricsCopy, tone: MetricsTone): ReactElement {
   )
 }
 
-function showMinimalText(copy: MetricsCopy, tone: MetricsTone): ReactElement {
+function showMinimalText(
+  copy: MetricsCopy,
+  tone: MetricsTone,
+  looks: Looks,
+): ReactElement {
   return (
     <View style={[looks.stack, looks.center]}>
       <Text style={[looks.headline, tone.text]}>{copy.headline}</Text>
@@ -321,10 +345,10 @@ function showMinimalText(copy: MetricsCopy, tone: MetricsTone): ReactElement {
   )
 }
 
-function showSplit(props: ArrangementProps): ReactElement {
+function showSplit(props: ArrangementProps, looks: Looks): ReactElement {
   const { copy, layout, onPrimaryPress, onSecondaryPress } = props
-  const tone = pickTone(layout.brand)
-  const rowLook = pickRowLook(layout.sequence)
+  const tone = pickTone(layout.brand, looks)
+  const rowLook = pickRowLook(layout.sequence, looks)
 
   return (
     <View style={[looks.row, rowLook]}>
@@ -350,26 +374,26 @@ function showSplit(props: ArrangementProps): ReactElement {
   )
 }
 
-function showArrangement(props: ArrangementProps): ReactElement {
+function showArrangement(props: ArrangementProps, looks: Looks): ReactElement {
   switch (props.layout.arrangement) {
     case 'cards':
-      return showCards(props)
+      return showCards(props, looks)
 
     case 'actions':
-      return showActions(props)
+      return showActions(props, looks)
 
     case 'imageCards':
-      return showImageCards(props)
+      return showImageCards(props, looks)
 
     case 'accent':
-      return showAccent(props)
+      return showAccent(props, looks)
 
     case 'centered':
     case 'minimal':
-      return showText(props)
+      return showText(props, looks)
 
     case 'split':
-      return showSplit(props)
+      return showSplit(props, looks)
   }
 }
 
@@ -381,17 +405,21 @@ export function MarketingMetricsSection({
   style,
   variant,
 }: MarketingMetricsSectionProps) {
+  const looks = useLooks(describeLooks)
   const layout = readMetricsLayout(variant)
-  const surfaceLook = pickSurfaceLook(variant)
+  const surfaceLook = pickSurfaceLook(variant, looks)
 
   return (
     <Entrance preset={entrance} style={[looks.section, surfaceLook, style]}>
-      {showArrangement({
-        copy,
-        layout,
-        ...(onPrimaryPress ? { onPrimaryPress } : {}),
-        ...(onSecondaryPress ? { onSecondaryPress } : {}),
-      })}
+      {showArrangement(
+        {
+          copy,
+          layout,
+          ...(onPrimaryPress ? { onPrimaryPress } : {}),
+          ...(onSecondaryPress ? { onSecondaryPress } : {}),
+        },
+        looks,
+      )}
     </Entrance>
   )
 }
@@ -403,198 +431,202 @@ const imageMinHeight = 176
 const plateMinWidth = 148
 const figureMinWidth = 120
 const phoneWidthLimit = 700
-const brandMutedOpacity = 0.78
 const cardBorderWidth = 1
 
-const looks = StyleSheet.create({
-  section: {
-    width: '100%',
-    alignSelf: 'stretch',
-    gap: theme.dialogGap,
-    padding: theme.dialogPadding,
-    borderWidth: cardBorderWidth,
-    borderColor: theme.border,
-    borderRadius: theme.radiusLarge,
-    backgroundColor: theme.card,
-  },
-  graySurface: {
-    backgroundColor: theme.secondary,
-  },
-  brandSurface: {
-    backgroundColor: theme.primary,
-    borderColor: theme.transparent,
-  },
-  stack: {
-    width: '100%',
-    gap: theme.actionGap,
-  },
-  center: {
-    alignItems: CENTER_ALIGN,
-  },
-  actionsBelow: {
-    alignItems: 'flex-start',
-  },
-  row: {
-    width: '100%',
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    alignItems: 'stretch',
-    gap: theme.dialogGap,
-  },
-  rowReverse: {
-    flexDirection: 'row-reverse',
-  },
-  grow: {
-    flexGrow: 1,
-    flexShrink: 1,
-    flexBasis: 220,
-    gap: theme.actionGap,
-  },
-  plateRow: {
-    width: '100%',
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: theme.actionGap,
-  },
-  plateColumn: {
-    flexGrow: 1,
-    flexShrink: 1,
-    gap: theme.actionGap,
-  },
-  figureRow: {
-    width: '100%',
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: theme.dialogGap,
-    marginTop: theme.actionGap,
-    marginBottom: theme.dialogPadding,
-  },
-  figureStack: {
-    flexGrow: 1,
-    flexBasis: 0,
-    minWidth: figureMinWidth,
-    gap: theme.captionGap,
-  },
-  figureLine: {
-    flexBasis: '100%',
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: theme.dialogGap,
-  },
-  figureBeside: {
-    width: figureMinWidth,
-  },
-  figureWords: {
-    flexShrink: 1,
-    gap: theme.captionGap,
-  },
-  actions: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: theme.actionGap,
-  },
-  eyebrow: {
-    fontSize: theme.labelSize,
-    fontWeight: '500',
-  },
-  headline: {
-    fontSize: theme.pageTitleSize,
-    fontWeight: '600',
-  },
-  supporting: {
-    fontSize: theme.bodySize,
-    lineHeight: 24,
-  },
-  plate: {
-    flexGrow: 1,
-    flexShrink: 1,
-    minWidth: plateMinWidth,
-    gap: theme.captionGap,
-    padding: theme.dialogGap,
-    borderWidth: cardBorderWidth,
-    borderRadius: theme.radiusMedium,
-  },
-  plateLabel: {
-    fontSize: theme.labelSize,
-  },
-  figure: {
-    fontSize: 32,
-    fontWeight: '600',
-  },
-  detail: {
-    fontSize: theme.labelSize,
-  },
-  image: {
-    flexGrow: 1,
-    width: '42%',
-    minWidth: plateMinWidth,
-    minHeight: imageMinHeight,
-    alignItems: CENTER_ALIGN,
-    justifyContent: CENTER_ALIGN,
-    gap: theme.actionGap,
-    padding: theme.dialogGap,
-    borderRadius: theme.radiusLarge,
-  },
-  imageBarLong: {
-    width: '80%',
-    height: cardBorderWidth,
-    borderRadius: cardBorderWidth,
-    backgroundColor: theme.primary,
-  },
-  imageBarShort: {
-    width: '52%',
-    height: cardBorderWidth,
-    borderRadius: cardBorderWidth,
-    backgroundColor: theme.primary,
-  },
-  imageLabel: {
-    fontSize: theme.labelSize,
-    fontWeight: '500',
-    textAlign: CENTER_ALIGN,
-  },
-  accent: {
-    width: accentWidth,
-    height: accentHeight,
-    borderRadius: accentHeight,
-    backgroundColor: theme.primary,
-  },
-  lightText: {
-    color: theme.foreground,
-  },
-  lightMuted: {
-    color: theme.mutedForeground,
-  },
-  brandText: {
-    color: theme.primaryForeground,
-  },
-  brandMuted: {
-    color: theme.primaryForeground,
-    opacity: brandMutedOpacity,
-  },
-  lightPlate: {
-    backgroundColor: theme.card,
-    borderColor: theme.border,
-  },
-  brandPlate: {
-    backgroundColor: theme.transparent,
-    borderColor: theme.primaryForeground,
-  },
-  lightImage: {
-    backgroundColor: theme.secondary,
-  },
-  brandImage: {
-    backgroundColor: theme.transparent,
-    borderColor: theme.primaryForeground,
-  },
-  brandAccent: {
-    backgroundColor: theme.primaryForeground,
-  },
-  brandBar: {
-    backgroundColor: theme.primaryForeground,
-  },
-})
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    section: {
+      width: '100%',
+      alignSelf: 'stretch',
+      gap: theme.dialogGap,
+      padding: theme.dialogPadding,
+      borderWidth: cardBorderWidth,
+      borderColor: theme.border,
+      borderRadius: theme.radiusLarge,
+      backgroundColor: theme.card,
+    },
+    graySurface: {
+      backgroundColor: theme.secondary,
+    },
+    brandSurface: {
+      backgroundColor: theme.primary,
+      borderColor: theme.transparent,
+    },
+    stack: {
+      width: '100%',
+      gap: theme.actionGap,
+    },
+    center: {
+      alignItems: CENTER_ALIGN,
+    },
+    actionsBelow: {
+      alignItems: 'flex-start',
+    },
+    row: {
+      width: '100%',
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      alignItems: 'stretch',
+      gap: theme.dialogGap,
+    },
+    rowReverse: {
+      flexDirection: 'row-reverse',
+    },
+    grow: {
+      flexGrow: 1,
+      flexShrink: 1,
+      flexBasis: 220,
+      gap: theme.actionGap,
+    },
+    plateRow: {
+      width: '100%',
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      gap: theme.actionGap,
+    },
+    plateColumn: {
+      flexGrow: 1,
+      flexShrink: 1,
+      gap: theme.actionGap,
+    },
+    figureRow: {
+      width: '100%',
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      gap: theme.dialogGap,
+      marginTop: theme.actionGap,
+      marginBottom: theme.dialogPadding,
+    },
+    figureStack: {
+      flexGrow: 1,
+      flexBasis: 0,
+      minWidth: figureMinWidth,
+      gap: theme.captionGap,
+    },
+    figureLine: {
+      flexBasis: '100%',
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: theme.dialogGap,
+    },
+    figureBeside: {
+      width: figureMinWidth,
+    },
+    figureWords: {
+      flexShrink: 1,
+      gap: theme.captionGap,
+    },
+    actions: {
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      gap: theme.actionGap,
+    },
+    eyebrow: {
+      fontSize: theme.labelSize,
+      fontWeight: '500',
+    },
+    headline: {
+      fontSize: theme.pageTitleSize,
+      fontWeight: '600',
+    },
+    supporting: {
+      fontSize: theme.bodySize,
+      lineHeight: 24,
+    },
+    plate: {
+      flexGrow: 1,
+      flexShrink: 1,
+      minWidth: plateMinWidth,
+      gap: theme.captionGap,
+      padding: theme.dialogGap,
+      borderWidth: cardBorderWidth,
+      borderRadius: theme.radiusMedium,
+    },
+    plateLabel: {
+      fontSize: theme.labelSize,
+    },
+    figure: {
+      fontSize: 32,
+      fontWeight: '600',
+    },
+    detail: {
+      fontSize: theme.labelSize,
+    },
+    image: {
+      flexGrow: 1,
+      width: '42%',
+      minWidth: plateMinWidth,
+      minHeight: imageMinHeight,
+      alignItems: CENTER_ALIGN,
+      justifyContent: CENTER_ALIGN,
+      gap: theme.actionGap,
+      padding: theme.dialogGap,
+      borderRadius: theme.radiusLarge,
+    },
+    imageBarLong: {
+      width: '80%',
+      height: cardBorderWidth,
+      borderRadius: cardBorderWidth,
+      backgroundColor: theme.primaryInk,
+    },
+    imageBarShort: {
+      width: '52%',
+      height: cardBorderWidth,
+      borderRadius: cardBorderWidth,
+      backgroundColor: theme.primaryInk,
+    },
+    imageLabel: {
+      fontSize: theme.labelSize,
+      fontWeight: '500',
+      textAlign: CENTER_ALIGN,
+    },
+    accent: {
+      width: accentWidth,
+      height: accentHeight,
+      borderRadius: accentHeight,
+      backgroundColor: theme.primary,
+    },
+    lightText: {
+      color: theme.foreground,
+    },
+    lightMuted: {
+      color: theme.mutedForeground,
+    },
+    brandText: {
+      color: theme.primaryForeground,
+    },
+    brandMuted: {
+      color: theme.primarySoftForeground,
+    },
+    lightPlate: {
+      backgroundColor: theme.card,
+      borderColor: theme.border,
+    },
+    brandPlate: {
+      backgroundColor: theme.transparent,
+      borderColor: theme.primaryForeground,
+    },
+    lightImage: {
+      backgroundColor: theme.secondary,
+    },
+    brandImage: {
+      backgroundColor: theme.transparent,
+      borderColor: theme.primaryForeground,
+    },
+    brandAccent: {
+      backgroundColor: theme.primaryForeground,
+    },
+    brandBar: {
+      backgroundColor: theme.primaryForeground,
+    },
+  })
 
-function pickTone(brand: boolean): MetricsTone {
+  return looks
+}
+
+type Looks = ReturnType<typeof describeLooks>
+
+function pickTone(brand: boolean, looks: Looks): MetricsTone {
   const isBranded = brand
 
   if (isBranded) {
@@ -666,7 +698,10 @@ export function readMetricsLayout(variant: MetricsVariant): MetricsLayout {
   }
 }
 
-function pickSurfaceLook(variant: MetricsVariant): StyleProp<ViewStyle> {
+function pickSurfaceLook(
+  variant: MetricsVariant,
+  looks: Looks,
+): StyleProp<ViewStyle> {
   const isLightGray = variant == 'lightGrayCard'
   const layout = readMetricsLayout(variant)
 
@@ -681,7 +716,7 @@ function pickSurfaceLook(variant: MetricsVariant): StyleProp<ViewStyle> {
   return null
 }
 
-function pickActionsLook(sequence: 1 | 2): StyleProp<ViewStyle> {
+function pickActionsLook(sequence: 1 | 2, looks: Looks): StyleProp<ViewStyle> {
   if (sequence == 2) {
     return looks.actionsBelow
   }
@@ -689,7 +724,7 @@ function pickActionsLook(sequence: 1 | 2): StyleProp<ViewStyle> {
   return null
 }
 
-function pickRowLook(sequence: 1 | 2): StyleProp<ViewStyle> {
+function pickRowLook(sequence: 1 | 2, looks: Looks): StyleProp<ViewStyle> {
   if (sequence == 2) {
     return looks.rowReverse
   }
@@ -697,7 +732,7 @@ function pickRowLook(sequence: 1 | 2): StyleProp<ViewStyle> {
   return null
 }
 
-function pickAccentLook(brand: boolean): StyleProp<ViewStyle> {
+function pickAccentLook(brand: boolean, looks: Looks): StyleProp<ViewStyle> {
   if (brand) {
     return [looks.accent, looks.brandAccent]
   }
@@ -734,3 +769,5 @@ export const METRICS_VARIANTS: readonly MetricsVariant[] = [
   'splitImage01Brand',
   'splitImage02Brand',
 ]
+
+prepareLooks(describeLooks)

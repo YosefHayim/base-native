@@ -7,7 +7,8 @@ import { Entrance, type EntrancePreset } from './entrance'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from './tabs'
 import { type FieldKind, TextField } from './text-field'
 import { Textarea } from './textarea'
-import { theme } from './theme'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
 export type MarketingContactLayout =
   | 'simpleForm'
@@ -224,8 +225,10 @@ function ContactGlyphMark({ color, glyph }: GlyphMarkProps): ReactElement {
 }
 
 function ContactIcon({ glyph, tone }: ContactIconProps): ReactElement {
-  const plateLook = pickIconPlateLook(tone)
-  const markColor = pickIconColor(tone)
+  const looks = useLooks(describeLooks)
+  const theme = useTheme()
+  const plateLook = pickIconPlateLook(tone, looks)
+  const markColor = pickIconColor(tone, theme)
 
   return (
     <View style={[looks.iconPlate, plateLook]}>
@@ -235,6 +238,8 @@ function ContactIcon({ glyph, tone }: ContactIconProps): ReactElement {
 }
 
 function ContactMap({ caption, kind, label }: ContactMapProps): ReactElement {
+  const looks = useLooks(describeLooks)
+  const theme = useTheme()
   const roads: readonly string[] = MAP_ROADS[kind]
   const nodes: readonly MapNode[] = MAP_NODES[kind]
 
@@ -292,6 +297,8 @@ function ContactMap({ caption, kind, label }: ContactMapProps): ReactElement {
 }
 
 function ContactImagePanel({ label }: { label: string }): ReactElement {
+  const looks = useLooks(describeLooks)
+
   return (
     <View style={[looks.shell, looks.imageFrame, looks.shellPlain]}>
       <View style={looks.imageBand} />
@@ -307,9 +314,10 @@ function SectionHeading({
   copy,
   tone,
 }: SectionHeadingProps): ReactElement {
-  const alignLook = pickAlignLook(align)
-  const textLook = pickTextLook(tone)
-  const mutedLook = pickMutedLook(tone)
+  const looks = useLooks(describeLooks)
+  const alignLook = pickAlignLook(align, looks)
+  const textLook = pickTextLook(tone, looks)
+  const mutedLook = pickMutedLook(tone, looks)
 
   return (
     <View style={[looks.heading, alignLook]}>
@@ -326,6 +334,7 @@ function ConfirmationLine({
   line,
   tone,
 }: ConfirmationProps): ReactElement | null {
+  const looks = useLooks(describeLooks)
   const isLineMissing = line == null
 
   if (isLineMissing) {
@@ -335,7 +344,7 @@ function ConfirmationLine({
   return (
     <Text
       accessibilityLiveRegion="polite"
-      style={[looks.confirmation, pickTextLook(tone)]}
+      style={[looks.confirmation, pickTextLook(tone, looks)]}
     >
       {line}
     </Text>
@@ -366,6 +375,7 @@ function ContactField({
 }
 
 function ContactForm({ copy, tone }: CopyToneProps): ReactElement {
+  const looks = useLooks(describeLooks)
   const [typedFields, setTypedFields] = useState<
     Readonly<Record<string, string>>
   >(function startFields() {
@@ -433,10 +443,10 @@ function ContactForm({ copy, tone }: CopyToneProps): ReactElement {
   })
 
   return (
-    <View style={[looks.shell, looks.form, pickShellLook(tone)]}>
+    <View style={[looks.shell, looks.form, pickShellLook(tone, looks)]}>
       <View style={looks.fieldGrid}>{shownFields}</View>
 
-      <Text style={[looks.messageLabel, pickTextLook(tone)]}>
+      <Text style={[looks.messageLabel, pickTextLook(tone, looks)]}>
         {copy.messageLabel}
       </Text>
       <Textarea
@@ -461,11 +471,12 @@ function ContactForm({ copy, tone }: CopyToneProps): ReactElement {
 }
 
 function ContactLinks({ copy, tone }: ContactLinksProps): ReactElement {
-  const textLook = pickTextLook(tone)
-  const mutedLook = pickMutedLook(tone)
+  const looks = useLooks(describeLooks)
+  const textLook = pickTextLook(tone, looks)
+  const mutedLook = pickMutedLook(tone, looks)
 
   return (
-    <View style={[looks.shell, looks.linksPanel, pickShellLook(tone)]}>
+    <View style={[looks.shell, looks.linksPanel, pickShellLook(tone, looks)]}>
       <Text style={[looks.linksTitle, textLook]}>{copy.linksTitle}</Text>
 
       {copy.links.map(function showLink(link) {
@@ -495,13 +506,14 @@ function ContactLinks({ copy, tone }: ContactLinksProps): ReactElement {
 }
 
 function ContactItems({ cards, items, tone }: ContactItemsProps): ReactElement {
+  const looks = useLooks(describeLooks)
   const arrangement = cards ? looks.iconCards : looks.iconRow
   const itemLook = cards ? looks.iconItemCard : looks.iconItem
-  const textLook = pickTextLook(tone)
-  const mutedLook = pickMutedLook(tone)
+  const textLook = pickTextLook(tone, looks)
+  const mutedLook = pickMutedLook(tone, looks)
 
   return (
-    <View style={[looks.shell, arrangement, pickShellLook(tone)]}>
+    <View style={[looks.shell, arrangement, pickShellLook(tone, looks)]}>
       {items.map(function showItem(item) {
         return (
           <View key={item.id} style={itemLook}>
@@ -516,11 +528,12 @@ function ContactItems({ cards, items, tone }: ContactItemsProps): ReactElement {
 }
 
 function ContactDetails({ copy, tone }: CopyToneProps): ReactElement {
-  const textLook = pickTextLook(tone)
-  const mutedLook = pickMutedLook(tone)
+  const looks = useLooks(describeLooks)
+  const textLook = pickTextLook(tone, looks)
+  const mutedLook = pickMutedLook(tone, looks)
 
   return (
-    <View style={[looks.shell, looks.detailPanel, pickShellLook(tone)]}>
+    <View style={[looks.shell, looks.detailPanel, pickShellLook(tone, looks)]}>
       <View style={looks.detailRow}>
         <ContactIcon glyph="pin" tone={tone} />
 
@@ -547,6 +560,7 @@ function ContactDetails({ copy, tone }: CopyToneProps): ReactElement {
 }
 
 function ContactTabs({ copy, map, tone }: ContactTabsProps): ReactElement {
+  const looks = useLooks(describeLooks)
   const firstTab = copy.tabs[0]
   const isFirstTabMissing = firstTab == null
 
@@ -554,8 +568,8 @@ function ContactTabs({ copy, map, tone }: ContactTabsProps): ReactElement {
     throw new Error('A tabbed contact section needs a tab')
   }
 
-  const textLook = pickTextLook(tone)
-  const mutedLook = pickMutedLook(tone)
+  const textLook = pickTextLook(tone, looks)
+  const mutedLook = pickMutedLook(tone, looks)
 
   function showTrigger(tab: MarketingContactTab) {
     return (
@@ -587,7 +601,7 @@ function ContactTabs({ copy, map, tone }: ContactTabsProps): ReactElement {
   }
 
   return (
-    <View style={[looks.shell, looks.tabsPanel, pickShellLook(tone)]}>
+    <View style={[looks.shell, looks.tabsPanel, pickShellLook(tone, looks)]}>
       <Tabs defaultValue={firstTab.id}>
         <TabsList variant="line">{copy.tabs.map(showTrigger)}</TabsList>
         {copy.tabs.map(showPanel)}
@@ -596,7 +610,10 @@ function ContactTabs({ copy, map, tone }: ContactTabsProps): ReactElement {
   )
 }
 
-function showContactBody({ copy, layout, map, tone }: BodyProps): ReactElement {
+function showContactBody(
+  { copy, layout, map, tone }: BodyProps,
+  looks: Looks,
+): ReactElement {
   const innerTone = pickInnerTone(tone)
 
   switch (layout) {
@@ -741,9 +758,13 @@ export function MarketingContactSection({
   tone = 'plain',
   onLinkPress,
 }: MarketingContactSectionProps): ReactElement {
+  const looks = useLooks(describeLooks)
   const content: ContactContent = { ...copy, onLinkPress }
-  const body = showContactBody({ copy: content, layout, map, tone })
-  const sectionLooks: ViewStyle[] = [looks.section, pickSurfaceLook(tone)]
+  const body = showContactBody({ copy: content, layout, map, tone }, looks)
+  const sectionLooks: ViewStyle[] = [
+    looks.section,
+    pickSurfaceLook(tone, looks),
+  ]
 
   if (isFramed == false) {
     sectionLooks.push(looks.unframed)
@@ -751,7 +772,7 @@ export function MarketingContactSection({
 
   return (
     <Entrance preset={entrance} style={sectionLooks}>
-      <View style={[looks.inner, pickAlignLook(align)]}>
+      <View style={[looks.inner, pickAlignLook(align, looks)]}>
         <SectionHeading align={align} copy={copy} tone={tone} />
         {body}
       </View>
@@ -761,9 +782,7 @@ export function MarketingContactSection({
 
 const HEADING_MAX_WIDTH = 640
 const SUPPORTING_LINE_HEIGHT = 24
-const MUTED_OPACITY = 0.8
 const COPY_FLEX = 1
-const CAPTION_GAP = 6
 const DEFAULT_CONTACT_PROBLEM = 'Fill in every field with a working email.'
 const ICON_PLATE_SIZE = 40
 const ICON_ITEM_MIN_WIDTH = 160
@@ -817,299 +836,304 @@ const MAP_NODES: Readonly<Record<MarketingContactMap, readonly MapNode[]>> = {
   ],
 }
 
-const looks = StyleSheet.create({
-  section: {
-    width: '100%',
-    alignSelf: 'stretch',
-    padding: theme.dialogPadding,
-    borderRadius: theme.radiusLarge,
-    borderWidth: 1,
-  },
-  surfacePlain: {
-    borderColor: theme.border,
-    backgroundColor: theme.background,
-  },
-  surfaceSoft: {
-    borderColor: theme.border,
-    backgroundColor: theme.secondary,
-  },
-  surfaceBrand: {
-    borderColor: theme.primary,
-    backgroundColor: theme.primary,
-  },
-  inner: {
-    width: '100%',
-    gap: theme.dialogGap,
-  },
-  alignStart: {
-    alignItems: 'stretch',
-  },
-  alignCenter: {
-    alignItems: 'center',
-  },
-  heading: {
-    width: '100%',
-    maxWidth: HEADING_MAX_WIDTH,
-    gap: theme.captionGap,
-  },
-  eyebrow: {
-    fontSize: theme.labelSize,
-    fontWeight: '600',
-    letterSpacing: 1,
-  },
-  title: {
-    fontSize: theme.pageTitleSize,
-    fontWeight: '600',
-  },
-  supporting: {
-    fontSize: theme.bodySize,
-    lineHeight: SUPPORTING_LINE_HEIGHT,
-  },
-  textPlain: {
-    color: theme.foreground,
-  },
-  textSoft: {
-    color: theme.foreground,
-  },
-  textBrand: {
-    color: theme.primaryForeground,
-  },
-  mutedPlain: {
-    color: theme.mutedForeground,
-  },
-  mutedSoft: {
-    color: theme.mutedForeground,
-  },
-  mutedBrand: {
-    color: theme.primaryForeground,
-    opacity: MUTED_OPACITY,
-  },
-  shell: {
-    width: '100%',
-    padding: theme.dialogPadding,
-    borderRadius: theme.radiusMedium,
-    borderWidth: 1,
-    gap: theme.dialogGap,
-  },
-  unframed: {
-    padding: 0,
-    borderWidth: 0,
-    borderRadius: 0,
-  },
-  // The plain section is already a card, so what sits in it draws no second one.
-  shellFlat: {
-    padding: 0,
-    borderWidth: 0,
-  },
-  shellPlain: {
-    borderColor: theme.border,
-    backgroundColor: theme.card,
-  },
-  shellSoft: {
-    borderColor: theme.border,
-    backgroundColor: theme.background,
-  },
-  form: {
-    gap: theme.dialogGap,
-  },
-  fieldGrid: {
-    width: '100%',
-    gap: theme.dialogGap,
-  },
-  messageLabel: {
-    fontSize: theme.labelSize,
-    fontWeight: '500',
-  },
-  submitRow: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    alignItems: 'center',
-    gap: theme.actionGap,
-  },
-  confirmation: {
-    fontSize: theme.labelSize,
-    fontWeight: '500',
-  },
-  linksPanel: {
-    gap: theme.actionGap,
-  },
-  linksTitle: {
-    fontSize: theme.titleSize,
-    fontWeight: '600',
-  },
-  linkRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    gap: theme.actionGap,
-    paddingVertical: theme.actionGap,
-    borderBottomWidth: 1,
-    borderBottomColor: theme.border,
-  },
-  linkCopy: {
-    flexGrow: COPY_FLEX,
-    flexShrink: COPY_FLEX,
-    gap: CAPTION_GAP,
-  },
-  linkLabel: {
-    fontSize: theme.labelSize,
-    fontWeight: '500',
-  },
-  linkDetail: {
-    fontSize: theme.labelSize,
-  },
-  iconPlate: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    width: ICON_PLATE_SIZE,
-    height: ICON_PLATE_SIZE,
-    borderRadius: theme.radiusMedium,
-  },
-  iconPlatePlain: {
-    backgroundColor: theme.accent,
-  },
-  iconPlateSoft: {
-    backgroundColor: theme.background,
-    borderWidth: 1,
-    borderColor: theme.border,
-  },
-  iconPlateBrand: {
-    backgroundColor: theme.primary,
-  },
-  iconRow: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: theme.dialogGap,
-  },
-  iconCards: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: theme.actionGap,
-  },
-  iconItem: {
-    flexGrow: COPY_FLEX,
-    flexShrink: COPY_FLEX,
-    minWidth: ICON_ITEM_MIN_WIDTH,
-    gap: CAPTION_GAP,
-  },
-  iconItemCard: {
-    flexGrow: COPY_FLEX,
-    flexShrink: COPY_FLEX,
-    minWidth: ICON_ITEM_MIN_WIDTH,
-    padding: theme.buttonPaddingSmall,
-    borderRadius: theme.radiusMedium,
-    borderWidth: 1,
-    borderColor: theme.border,
-    gap: CAPTION_GAP,
-  },
-  iconTitle: {
-    fontSize: theme.bodySize,
-    fontWeight: '600',
-  },
-  iconDetail: {
-    fontSize: theme.labelSize,
-  },
-  mapPanel: {
-    gap: CAPTION_GAP,
-  },
-  mapFrame: {
-    width: '100%',
-    borderRadius: theme.radiusMedium,
-    overflow: 'hidden',
-  },
-  mapLabel: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-    fontWeight: '600',
-  },
-  mapCaption: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-  },
-  imageFrame: {
-    minHeight: IMAGE_MIN_HEIGHT,
-    justifyContent: 'flex-end',
-    gap: theme.actionGap,
-    backgroundColor: theme.secondary,
-  },
-  imageBand: {
-    width: '70%',
-    height: IMAGE_BAND_HEIGHT,
-    borderRadius: theme.radiusMedium,
-    backgroundColor: theme.border,
-  },
-  imageTile: {
-    width: '45%',
-    height: IMAGE_TILE_HEIGHT,
-    borderRadius: theme.radiusMedium,
-    backgroundColor: theme.input,
-  },
-  imageTileSmall: {
-    width: '25%',
-    height: IMAGE_SMALL_TILE_HEIGHT,
-    borderRadius: theme.radiusMedium,
-    backgroundColor: theme.border,
-  },
-  imageLabel: {
-    color: theme.secondaryForeground,
-    fontSize: theme.labelSize,
-    fontWeight: '600',
-  },
-  detailPanel: {
-    gap: theme.dialogGap,
-  },
-  detailRow: {
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-    gap: theme.actionGap,
-  },
-  detailCopy: {
-    flexGrow: COPY_FLEX,
-    flexShrink: COPY_FLEX,
-    gap: CAPTION_GAP,
-  },
-  detailTitle: {
-    fontSize: theme.labelSize,
-    fontWeight: '600',
-  },
-  detailDetail: {
-    fontSize: theme.labelSize,
-  },
-  twoColumn: {
-    width: '100%',
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: theme.dialogGap,
-  },
-  column: {
-    flexGrow: COPY_FLEX,
-    flexShrink: COPY_FLEX,
-    minWidth: COLUMN_MIN_WIDTH,
-  },
-  stack: {
-    width: '100%',
-    gap: theme.dialogGap,
-  },
-  stackCenter: {
-    width: '100%',
-    gap: theme.dialogGap,
-  },
-  tabsPanel: {
-    gap: theme.actionGap,
-  },
-  tabBody: {
-    width: '100%',
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: theme.dialogGap,
-  },
-  tabCopy: {
-    flexGrow: COPY_FLEX,
-    flexShrink: COPY_FLEX,
-    minWidth: COLUMN_MIN_WIDTH,
-    gap: CAPTION_GAP,
-  },
-})
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    section: {
+      width: '100%',
+      alignSelf: 'stretch',
+      padding: theme.dialogPadding,
+      borderRadius: theme.radiusLarge,
+      borderWidth: 1,
+    },
+    surfacePlain: {
+      borderColor: theme.border,
+      backgroundColor: theme.background,
+    },
+    surfaceSoft: {
+      borderColor: theme.border,
+      backgroundColor: theme.secondary,
+    },
+    surfaceBrand: {
+      borderColor: theme.primary,
+      backgroundColor: theme.primary,
+    },
+    inner: {
+      width: '100%',
+      gap: theme.dialogGap,
+    },
+    alignStart: {
+      alignItems: 'stretch',
+    },
+    alignCenter: {
+      alignItems: 'center',
+    },
+    heading: {
+      width: '100%',
+      maxWidth: HEADING_MAX_WIDTH,
+      gap: theme.captionGap,
+    },
+    eyebrow: {
+      fontSize: theme.labelSize,
+      fontWeight: '600',
+      letterSpacing: 1,
+    },
+    title: {
+      fontSize: theme.pageTitleSize,
+      fontWeight: '600',
+    },
+    supporting: {
+      fontSize: theme.bodySize,
+      lineHeight: SUPPORTING_LINE_HEIGHT,
+    },
+    textPlain: {
+      color: theme.foreground,
+    },
+    textSoft: {
+      color: theme.foreground,
+    },
+    textBrand: {
+      color: theme.primaryForeground,
+    },
+    mutedPlain: {
+      color: theme.mutedForeground,
+    },
+    mutedSoft: {
+      color: theme.mutedForeground,
+    },
+    mutedBrand: {
+      color: theme.primarySoftForeground,
+    },
+    shell: {
+      width: '100%',
+      padding: theme.dialogPadding,
+      borderRadius: theme.radiusMedium,
+      borderWidth: 1,
+      gap: theme.dialogGap,
+    },
+    unframed: {
+      padding: 0,
+      borderWidth: 0,
+      borderRadius: 0,
+    },
+    // The plain section is already a card, so what sits in it draws no second one.
+    shellFlat: {
+      padding: 0,
+      borderWidth: 0,
+    },
+    shellPlain: {
+      borderColor: theme.border,
+      backgroundColor: theme.card,
+    },
+    shellSoft: {
+      borderColor: theme.border,
+      backgroundColor: theme.background,
+    },
+    form: {
+      gap: theme.dialogGap,
+    },
+    fieldGrid: {
+      width: '100%',
+      gap: theme.dialogGap,
+    },
+    messageLabel: {
+      fontSize: theme.labelSize,
+      fontWeight: '500',
+    },
+    submitRow: {
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      alignItems: 'center',
+      gap: theme.actionGap,
+    },
+    confirmation: {
+      fontSize: theme.labelSize,
+      fontWeight: '500',
+    },
+    linksPanel: {
+      gap: theme.actionGap,
+    },
+    linksTitle: {
+      fontSize: theme.titleSize,
+      fontWeight: '600',
+    },
+    linkRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      gap: theme.actionGap,
+      paddingVertical: theme.actionGap,
+      borderBottomWidth: 1,
+      borderBottomColor: theme.border,
+    },
+    linkCopy: {
+      flexGrow: COPY_FLEX,
+      flexShrink: COPY_FLEX,
+      gap: theme.captionGap,
+    },
+    linkLabel: {
+      fontSize: theme.labelSize,
+      fontWeight: '500',
+    },
+    linkDetail: {
+      fontSize: theme.labelSize,
+    },
+    iconPlate: {
+      alignItems: 'center',
+      justifyContent: 'center',
+      width: ICON_PLATE_SIZE,
+      height: ICON_PLATE_SIZE,
+      borderRadius: theme.radiusMedium,
+    },
+    iconPlatePlain: {
+      backgroundColor: theme.accent,
+    },
+    iconPlateSoft: {
+      backgroundColor: theme.background,
+      borderWidth: 1,
+      borderColor: theme.border,
+    },
+    iconPlateBrand: {
+      backgroundColor: theme.primary,
+    },
+    iconRow: {
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      gap: theme.dialogGap,
+    },
+    iconCards: {
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      gap: theme.actionGap,
+    },
+    iconItem: {
+      flexGrow: COPY_FLEX,
+      flexShrink: COPY_FLEX,
+      minWidth: ICON_ITEM_MIN_WIDTH,
+      gap: theme.captionGap,
+    },
+    iconItemCard: {
+      flexGrow: COPY_FLEX,
+      flexShrink: COPY_FLEX,
+      minWidth: ICON_ITEM_MIN_WIDTH,
+      padding: theme.buttonPaddingSmall,
+      borderRadius: theme.radiusMedium,
+      borderWidth: 1,
+      borderColor: theme.border,
+      gap: theme.captionGap,
+    },
+    iconTitle: {
+      fontSize: theme.bodySize,
+      fontWeight: '600',
+    },
+    iconDetail: {
+      fontSize: theme.labelSize,
+    },
+    mapPanel: {
+      gap: theme.captionGap,
+    },
+    mapFrame: {
+      width: '100%',
+      borderRadius: theme.radiusMedium,
+      overflow: 'hidden',
+    },
+    mapLabel: {
+      color: theme.foreground,
+      fontSize: theme.labelSize,
+      fontWeight: '600',
+    },
+    mapCaption: {
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+    },
+    imageFrame: {
+      minHeight: IMAGE_MIN_HEIGHT,
+      justifyContent: 'flex-end',
+      gap: theme.actionGap,
+      backgroundColor: theme.secondary,
+    },
+    imageBand: {
+      width: '70%',
+      height: IMAGE_BAND_HEIGHT,
+      borderRadius: theme.radiusMedium,
+      backgroundColor: theme.border,
+    },
+    imageTile: {
+      width: '45%',
+      height: IMAGE_TILE_HEIGHT,
+      borderRadius: theme.radiusMedium,
+      backgroundColor: theme.input,
+    },
+    imageTileSmall: {
+      width: '25%',
+      height: IMAGE_SMALL_TILE_HEIGHT,
+      borderRadius: theme.radiusMedium,
+      backgroundColor: theme.border,
+    },
+    imageLabel: {
+      color: theme.secondaryForeground,
+      fontSize: theme.labelSize,
+      fontWeight: '600',
+    },
+    detailPanel: {
+      gap: theme.dialogGap,
+    },
+    detailRow: {
+      flexDirection: 'row',
+      alignItems: 'flex-start',
+      gap: theme.actionGap,
+    },
+    detailCopy: {
+      flexGrow: COPY_FLEX,
+      flexShrink: COPY_FLEX,
+      gap: theme.captionGap,
+    },
+    detailTitle: {
+      fontSize: theme.labelSize,
+      fontWeight: '600',
+    },
+    detailDetail: {
+      fontSize: theme.labelSize,
+    },
+    twoColumn: {
+      width: '100%',
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      gap: theme.dialogGap,
+    },
+    column: {
+      flexGrow: COPY_FLEX,
+      flexShrink: COPY_FLEX,
+      minWidth: COLUMN_MIN_WIDTH,
+    },
+    stack: {
+      width: '100%',
+      gap: theme.dialogGap,
+    },
+    stackCenter: {
+      width: '100%',
+      gap: theme.dialogGap,
+    },
+    tabsPanel: {
+      gap: theme.actionGap,
+    },
+    tabBody: {
+      width: '100%',
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      gap: theme.dialogGap,
+    },
+    tabCopy: {
+      flexGrow: COPY_FLEX,
+      flexShrink: COPY_FLEX,
+      minWidth: COLUMN_MIN_WIDTH,
+      gap: theme.captionGap,
+    },
+  })
+
+  return looks
+}
+
+type Looks = ReturnType<typeof describeLooks>
 
 export function isContactDraftComplete(
   draft: MarketingContactDraft,
@@ -1155,7 +1179,7 @@ export function isContactEmailUsable(typedEmail: string): boolean {
   )
 }
 
-function pickAlignLook(align: MarketingContactAlign) {
+function pickAlignLook(align: MarketingContactAlign, looks: Looks) {
   switch (align) {
     case 'start':
       return looks.alignStart
@@ -1165,7 +1189,7 @@ function pickAlignLook(align: MarketingContactAlign) {
   }
 }
 
-function pickSurfaceLook(tone: MarketingContactTone) {
+function pickSurfaceLook(tone: MarketingContactTone, looks: Looks) {
   switch (tone) {
     case 'plain':
       return looks.surfacePlain
@@ -1178,7 +1202,7 @@ function pickSurfaceLook(tone: MarketingContactTone) {
   }
 }
 
-function pickShellLook(tone: MarketingContactTone) {
+function pickShellLook(tone: MarketingContactTone, looks: Looks) {
   switch (tone) {
     case 'plain':
       return looks.shellFlat
@@ -1191,7 +1215,7 @@ function pickShellLook(tone: MarketingContactTone) {
   }
 }
 
-function pickTextLook(tone: MarketingContactTone) {
+function pickTextLook(tone: MarketingContactTone, looks: Looks) {
   switch (tone) {
     case 'plain':
       return looks.textPlain
@@ -1204,7 +1228,7 @@ function pickTextLook(tone: MarketingContactTone) {
   }
 }
 
-function pickMutedLook(tone: MarketingContactTone) {
+function pickMutedLook(tone: MarketingContactTone, looks: Looks) {
   switch (tone) {
     case 'plain':
       return looks.mutedPlain
@@ -1217,7 +1241,7 @@ function pickMutedLook(tone: MarketingContactTone) {
   }
 }
 
-function pickIconPlateLook(tone: MarketingContactTone) {
+function pickIconPlateLook(tone: MarketingContactTone, looks: Looks) {
   switch (tone) {
     case 'plain':
       return looks.iconPlatePlain
@@ -1230,7 +1254,7 @@ function pickIconPlateLook(tone: MarketingContactTone) {
   }
 }
 
-function pickIconColor(tone: MarketingContactTone): string {
+function pickIconColor(tone: MarketingContactTone, theme: Theme): string {
   const isBrand = tone == 'brand'
 
   if (isBrand) {
@@ -1273,3 +1297,5 @@ function readTabMap(
 
   return fallback
 }
+
+prepareLooks(describeLooks)

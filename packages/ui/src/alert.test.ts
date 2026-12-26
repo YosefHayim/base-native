@@ -4,7 +4,7 @@ import { pickAlertColors } from './alert'
 import { theme } from './theme'
 
 function returnsDefaultColors() {
-  const alertColors = pickAlertColors('default')
+  const alertColors = pickAlertColors('default', theme)
 
   expect(alertColors).toEqual({
     backgroundColor: theme.card,
@@ -15,7 +15,7 @@ function returnsDefaultColors() {
 }
 
 function returnsDestructiveColors() {
-  const alertColors = pickAlertColors('destructive')
+  const alertColors = pickAlertColors('destructive', theme)
 
   expect(alertColors).toEqual({
     backgroundColor: theme.card,

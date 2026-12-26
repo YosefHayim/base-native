@@ -1,6 +1,5 @@
 import { createContext } from 'react'
-
-import { theme } from './theme'
+import type { Theme } from './theme'
 
 export interface ButtonJoint {
   isFirst: boolean
@@ -22,9 +21,10 @@ export const sharedButtonJoint = createContext<ButtonJoint | null>(null)
 
 // The group draws the outline, so a joined part has no border of its own and
 // is round only where it touches the outside of the group.
-export function readJoinedLook(joint: ButtonJoint) {
+export function readJoinedLook(joint: ButtonJoint, theme: Theme) {
   const isRow = joint.orientation == 'horizontal'
-  const outerRadius = theme.radiusMedium - 1
+  // Square corners are 0, and a corner can't be smaller than that.
+  const outerRadius = Math.max(theme.radiusMedium - 1, 0)
   const joinedLook: JoinedLook = { borderWidth: 0, borderRadius: 0 }
 
   if (joint.isFirst) {

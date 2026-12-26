@@ -18,7 +18,8 @@ import {
 import { Button } from './button'
 import { Entrance, type EntrancePreset } from './entrance'
 import { TextField } from './text-field'
-import { theme } from './theme'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks } from './theme-provider'
 
 type MessageAlign = 'start' | 'end'
 
@@ -26,10 +27,9 @@ interface MessageAlignShare {
   align: MessageAlign
 }
 
-type MessageDirection = (typeof looks)['rowStart'] | (typeof looks)['rowEnd']
+type MessageDirection = Looks['rowStart'] | Looks['rowEnd']
 
-type MessageFooterAlign =
-  (typeof looks)['footerStart'] | (typeof looks)['footerEnd']
+type MessageFooterAlign = Looks['footerStart'] | Looks['footerEnd']
 
 interface MessagePlacement {
   direction: MessageDirection
@@ -75,7 +75,7 @@ interface MessageFooterProps {
 
 type MessageReceipt = 'sent' | 'read'
 
-type ReceiptLook = (typeof looks)['receiptSent'] | (typeof looks)['receiptRead']
+type ReceiptLook = Looks['receiptSent'] | Looks['receiptRead']
 
 interface MessageStatusProps {
   receipt: MessageReceipt
@@ -132,6 +132,8 @@ function StringChild({ children, look }: StringChildProps) {
 }
 
 export function MessageGroup({ children, style }: MessageGroupProps) {
+  const looks = useLooks(describeLooks)
+
   return <View style={[looks.group, style]}>{children}</View>
 }
 
@@ -141,7 +143,8 @@ export function Message({
   style,
   entrance = 'rise',
 }: MessageProps) {
-  const chosenPlacement = pickMessagePlacement(align)
+  const looks = useLooks(describeLooks)
+  const chosenPlacement = pickMessagePlacement(align, looks)
   const share = { align }
   const messageStyle = [looks.message, chosenPlacement.direction, style]
 
@@ -155,6 +158,8 @@ export function Message({
 }
 
 export function MessageAvatar({ children, style }: MessageAvatarProps) {
+  const looks = useLooks(describeLooks)
+
   return (
     <View style={[looks.avatar, style]}>
       <StringChild look={looks.avatarMark}>{children}</StringChild>
@@ -163,10 +168,14 @@ export function MessageAvatar({ children, style }: MessageAvatarProps) {
 }
 
 export function MessageContent({ children, style }: MessageContentProps) {
+  const looks = useLooks(describeLooks)
+
   return <View style={[looks.column, style]}>{children}</View>
 }
 
 export function MessageHeader({ children, style }: MessageHeaderProps) {
+  const looks = useLooks(describeLooks)
+
   return (
     <View style={[looks.mutedRow, style]}>
       <StringChild look={looks.mutedText}>{children}</StringChild>
@@ -175,8 +184,9 @@ export function MessageHeader({ children, style }: MessageHeaderProps) {
 }
 
 export function MessageFooter({ children, style }: MessageFooterProps) {
+  const looks = useLooks(describeLooks)
   const share = useContext(sharedMessageAlign)
-  const chosenPlacement = pickMessagePlacement(share.align)
+  const chosenPlacement = pickMessagePlacement(share.align, looks)
 
   return (
     <View style={[looks.mutedRow, chosenPlacement.footer, style]}>
@@ -186,12 +196,14 @@ export function MessageFooter({ children, style }: MessageFooterProps) {
 }
 
 export function MessageStatus({ receipt, label }: MessageStatusProps) {
-  const receiptLook = pickReceiptLook(receipt)
+  const looks = useLooks(describeLooks)
+  const receiptLook = pickReceiptLook(receipt, looks)
 
   return <Text style={receiptLook}>{label}</Text>
 }
 
 export function MessageReaction({ label, count }: MessageReactionProps) {
+  const looks = useLooks(describeLooks)
   const [shownCount, setShownCount] = useState(count)
 
   function handlePress() {
@@ -225,22 +237,25 @@ export function MessageReaction({ label, count }: MessageReactionProps) {
   )
 }
 
-function showSentLine(line: SentLine) {
-  return (
-    <Text key={line.id} style={looks.sentLine}>
-      {line.note}
-    </Text>
-  )
-}
-
 function SentLineList({ lines }: SentLineListProps) {
+  const looks = useLooks(describeLooks)
   const isListEmpty = lines.length == 0
 
   if (isListEmpty) {
     return null
   }
 
-  return <View style={looks.sentList}>{lines.map(showSentLine)}</View>
+  return (
+    <View style={looks.sentList}>
+      {lines.map(function showSentLine(line) {
+        return (
+          <Text key={line.id} style={looks.sentLine}>
+            {line.note}
+          </Text>
+        )
+      })}
+    </View>
+  )
 }
 
 function MessageComposerControls({
@@ -254,6 +269,7 @@ function MessageComposerControls({
   onSecondaryPress,
   onSend,
 }: MessageComposerControlsProps): ReactElement {
+  const looks = useLooks(describeLooks)
   const typedField = (
     <TextField
       label={fieldLabel}
@@ -311,6 +327,7 @@ export function MessageComposer({
   onSend,
   style,
 }: MessageComposerProps) {
+  const looks = useLooks(describeLooks)
   const [typedNote, setTypedNote] = useState('')
   const [sentLines, setSentLines] = useState<readonly SentLine[]>([])
   const [nextLineId, setNextLineId] = useState(firstLineId)
@@ -374,137 +391,146 @@ const fieldFlex = 1
 const lineWidth = 1
 const tallComposerMinHeight = 160
 
-const looks = StyleSheet.create({
-  group: {
-    flexDirection: 'column',
-    alignSelf: 'stretch',
-    width: '100%',
-    gap: theme.actionGap,
-  },
-  message: {
-    alignItems: 'flex-start',
-    width: '100%',
-    minWidth: 0,
-    gap: theme.actionGap,
-  },
-  rowStart: {
-    flexDirection: 'row',
-  },
-  rowEnd: {
-    flexDirection: 'row-reverse',
-  },
-  avatar: {
-    flexShrink: 0,
-    alignItems: 'center',
-    justifyContent: 'center',
-    overflow: 'hidden',
-    width: theme.controlHeight,
-    height: theme.controlHeight,
-    borderRadius: theme.controlHeight / circleDivisor,
-    backgroundColor: theme.secondary,
-  },
-  avatarMark: {
-    color: theme.secondaryForeground,
-    fontSize: theme.labelSize,
-    textAlign: 'center',
-  },
-  column: {
-    flexDirection: 'column',
-    flexShrink: 1,
-    // A flex child ignores shrink unless minWidth is 0.
-    minWidth: 0,
-    gap: theme.actionGap,
-  },
-  mutedRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    maxWidth: '100%',
-    minWidth: 0,
-  },
-  mutedText: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-  },
-  footerStart: {
-    justifyContent: 'flex-start',
-  },
-  footerEnd: {
-    justifyContent: 'flex-end',
-  },
-  composer: {
-    width: '100%',
-    gap: theme.actionGap,
-  },
-  sentList: {
-    gap: theme.captionGap,
-  },
-  sentLine: {
-    color: theme.foreground,
-    fontSize: theme.bodySize,
-  },
-  oneLine: {
-    flexDirection: 'row',
-    alignItems: 'flex-end',
-    gap: theme.actionGap,
-    width: '100%',
-  },
-  fieldGrow: {
-    flex: fieldFlex,
-    minWidth: 0,
-  },
-  tallCard: {
-    minHeight: tallComposerMinHeight,
-    justifyContent: 'space-between',
-    gap: theme.actionGap,
-    width: '100%',
-    padding: theme.dialogGap,
-    borderWidth: lineWidth,
-    borderColor: theme.border,
-    borderRadius: theme.radiusLarge,
-    backgroundColor: theme.background,
-  },
-  actionsEnd: {
-    flexDirection: 'row',
-    justifyContent: 'flex-end',
-  },
-  actionsSpread: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-  },
-  receiptSent: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-  },
-  receiptRead: {
-    color: theme.primary,
-    fontSize: theme.labelSize,
-  },
-  reaction: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: theme.captionGap,
-    paddingHorizontal: theme.buttonPaddingSmall,
-    paddingVertical: theme.captionGap,
-    borderWidth: lineWidth,
-    borderColor: theme.border,
-    borderRadius: theme.radiusLarge,
-    backgroundColor: theme.secondary,
-  },
-  reactionPressed: {
-    backgroundColor: theme.secondaryPressed,
-  },
-  reactionLabel: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-  },
-  reactionCount: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-  },
-})
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    group: {
+      flexDirection: 'column',
+      alignSelf: 'stretch',
+      width: '100%',
+      gap: theme.actionGap,
+    },
+    message: {
+      alignItems: 'flex-start',
+      width: '100%',
+      minWidth: 0,
+      gap: theme.actionGap,
+    },
+    rowStart: {
+      flexDirection: 'row',
+    },
+    rowEnd: {
+      flexDirection: 'row-reverse',
+    },
+    avatar: {
+      flexShrink: 0,
+      alignItems: 'center',
+      justifyContent: 'center',
+      overflow: 'hidden',
+      width: theme.controlHeight,
+      height: theme.controlHeight,
+      borderRadius: theme.controlHeight / circleDivisor,
+      backgroundColor: theme.secondary,
+    },
+    avatarMark: {
+      color: theme.secondaryForeground,
+      fontSize: theme.labelSize,
+      textAlign: 'center',
+    },
+    column: {
+      flexDirection: 'column',
+      flexShrink: 1,
+      // A flex child ignores shrink unless minWidth is 0.
+      minWidth: 0,
+      gap: theme.actionGap,
+    },
+    mutedRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      maxWidth: '100%',
+      minWidth: 0,
+    },
+    mutedText: {
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+    },
+    footerStart: {
+      justifyContent: 'flex-start',
+    },
+    footerEnd: {
+      justifyContent: 'flex-end',
+    },
+    composer: {
+      width: '100%',
+      gap: theme.actionGap,
+    },
+    sentList: {
+      gap: theme.captionGap,
+    },
+    sentLine: {
+      color: theme.foreground,
+      fontSize: theme.bodySize,
+    },
+    oneLine: {
+      flexDirection: 'row',
+      alignItems: 'flex-end',
+      gap: theme.actionGap,
+      width: '100%',
+    },
+    fieldGrow: {
+      flex: fieldFlex,
+      minWidth: 0,
+    },
+    tallCard: {
+      minHeight: tallComposerMinHeight,
+      justifyContent: 'space-between',
+      gap: theme.actionGap,
+      width: '100%',
+      padding: theme.dialogGap,
+      borderWidth: lineWidth,
+      borderColor: theme.border,
+      borderRadius: theme.radiusLarge,
+      backgroundColor: theme.background,
+    },
+    actionsEnd: {
+      flexDirection: 'row',
+      justifyContent: 'flex-end',
+    },
+    actionsSpread: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+    },
+    receiptSent: {
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+    },
+    receiptRead: {
+      color: theme.primaryInk,
+      fontSize: theme.labelSize,
+    },
+    reaction: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: theme.captionGap,
+      paddingHorizontal: theme.buttonPaddingSmall,
+      paddingVertical: theme.captionGap,
+      borderWidth: lineWidth,
+      borderColor: theme.border,
+      borderRadius: theme.radiusLarge,
+      backgroundColor: theme.secondary,
+    },
+    reactionPressed: {
+      backgroundColor: theme.secondaryPressed,
+    },
+    reactionLabel: {
+      color: theme.foreground,
+      fontSize: theme.labelSize,
+    },
+    reactionCount: {
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+    },
+  })
 
-function pickMessagePlacement(align: MessageAlign): MessagePlacement {
+  return looks
+}
+
+type Looks = ReturnType<typeof describeLooks>
+
+function pickMessagePlacement(
+  align: MessageAlign,
+  looks: Looks,
+): MessagePlacement {
   switch (align) {
     case 'start':
       return {
@@ -520,7 +546,7 @@ function pickMessagePlacement(align: MessageAlign): MessagePlacement {
   }
 }
 
-function pickReceiptLook(receipt: MessageReceipt): ReceiptLook {
+function pickReceiptLook(receipt: MessageReceipt, looks: Looks): ReceiptLook {
   switch (receipt) {
     case 'sent':
       return looks.receiptSent
@@ -534,3 +560,5 @@ const messageAlignStart: MessageAlignShare = { align: 'start' }
 
 const sharedMessageAlign = createContext<MessageAlignShare>(messageAlignStart)
 const firstLineId = 0
+
+prepareLooks(describeLooks)

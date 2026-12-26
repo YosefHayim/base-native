@@ -6,7 +6,7 @@ import { theme } from './theme'
 function paintsTheDefaultBadge() {
   const variant = 'default'
 
-  const colors = pickBadgeColors(variant)
+  const colors = pickBadgeColors(variant, theme)
 
   expect(colors).toEqual({
     backgroundColor: theme.primary,
@@ -19,7 +19,7 @@ function paintsTheDefaultBadge() {
 function paintsTheSecondaryBadge() {
   const variant = 'secondary'
 
-  const colors = pickBadgeColors(variant)
+  const colors = pickBadgeColors(variant, theme)
 
   expect(colors).toEqual({
     backgroundColor: theme.secondary,
@@ -32,7 +32,7 @@ function paintsTheSecondaryBadge() {
 function paintsTheDestructiveBadge() {
   const variant = 'destructive'
 
-  const colors = pickBadgeColors(variant)
+  const colors = pickBadgeColors(variant, theme)
 
   expect(colors).toEqual({
     backgroundColor: theme.destructive,
@@ -45,7 +45,7 @@ function paintsTheDestructiveBadge() {
 function paintsTheOutlineBadge() {
   const variant = 'outline'
 
-  const colors = pickBadgeColors(variant)
+  const colors = pickBadgeColors(variant, theme)
 
   expect(colors).toEqual({
     backgroundColor: theme.transparent,
@@ -58,7 +58,7 @@ function paintsTheOutlineBadge() {
 function paintsTheGhostBadge() {
   const variant = 'ghost'
 
-  const colors = pickBadgeColors(variant)
+  const colors = pickBadgeColors(variant, theme)
 
   expect(colors).toEqual({
     backgroundColor: theme.transparent,
@@ -71,12 +71,12 @@ function paintsTheGhostBadge() {
 function paintsTheLinkBadge() {
   const variant = 'link'
 
-  const colors = pickBadgeColors(variant)
+  const colors = pickBadgeColors(variant, theme)
 
   expect(colors).toEqual({
     backgroundColor: theme.transparent,
     borderColor: theme.transparent,
-    color: theme.primary,
+    color: theme.primaryInk,
     textDecorationLine: 'underline',
   })
 }

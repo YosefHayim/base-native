@@ -9,7 +9,8 @@ import {
 } from 'react-native'
 
 import { Entrance, type EntrancePreset } from './entrance'
-import { theme } from './theme'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks } from './theme-provider'
 import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
 
 interface ProgressProps {
@@ -19,6 +20,7 @@ interface ProgressProps {
 }
 
 export function Progress({ value, style, entrance = 'rise' }: ProgressProps) {
+  const looks = useLooks(describeLooks)
   const isMotionReduced = useReducedMotion()
   const clampedProgress = clampProgress(value)
 
@@ -94,28 +96,32 @@ export function Progress({ value, style, entrance = 'rise' }: ProgressProps) {
 
 const TRACK_HEIGHT = 8
 
-const looks = StyleSheet.create({
-  track: {
-    width: '100%',
-    height: TRACK_HEIGHT,
-    overflow: 'hidden',
-    borderRadius: theme.radiusMedium,
-    backgroundColor: theme.secondary,
-  },
-  // Fills the track, so a height or color from `style` still shows.
-  measure: {
-    width: '100%',
-    height: '100%',
-    overflow: 'hidden',
-    borderRadius: theme.radiusMedium,
-  },
-  fill: {
-    width: '100%',
-    height: '100%',
-    borderRadius: theme.radiusMedium,
-    backgroundColor: theme.primary,
-  },
-})
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    track: {
+      width: '100%',
+      height: TRACK_HEIGHT,
+      overflow: 'hidden',
+      borderRadius: theme.radiusMedium,
+      backgroundColor: theme.secondary,
+    },
+    // Fills the track, so a height or color from `style` still shows.
+    measure: {
+      width: '100%',
+      height: '100%',
+      overflow: 'hidden',
+      borderRadius: theme.radiusMedium,
+    },
+    fill: {
+      width: '100%',
+      height: '100%',
+      borderRadius: theme.radiusMedium,
+      backgroundColor: theme.primary,
+    },
+  })
+
+  return looks
+}
 
 export function clampProgress(value: number | null): number {
   const isMissing = value == null
@@ -155,3 +161,5 @@ export function readFillShift(
 
 const EMPTY_PROGRESS = 0
 const FULL_PROGRESS = 100
+
+prepareLooks(describeLooks)

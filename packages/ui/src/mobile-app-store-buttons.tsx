@@ -10,7 +10,8 @@ import {
   readStoreGlyphDefinition,
   type StoreGlyphShape,
 } from './mobile-app-store-registry'
-import { theme } from './theme'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
 export type MobileAppStoreVariant = 'filled' | 'outlined'
 
@@ -61,8 +62,10 @@ export function MobileAppStoreButton({
   storeName,
   variant = 'filled',
 }: MobileAppStoreButtonProps) {
+  const looks = useLooks(describeLooks)
+  const theme = useTheme()
   const metrics = readStoreButtonMetrics(size)
-  const palette = readStoreButtonPalette(variant)
+  const palette = readStoreButtonPalette(variant, theme)
   const plateLook = {
     backgroundColor: palette.plate,
     borderColor: palette.border,
@@ -105,28 +108,32 @@ export function MobileAppStoreButton({
   )
 }
 
-const looks = StyleSheet.create({
-  plate: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'flex-start',
-    gap: theme.actionGap,
-    borderWidth: 1,
-    borderRadius: theme.radiusMedium,
-  },
-  words: {
-    flexShrink: 1,
-    gap: 1,
-  },
-  eyebrow: {
-    fontWeight: '500',
-    letterSpacing: 0.4,
-  },
-  storeName: {
-    fontWeight: '700',
-    letterSpacing: -0.2,
-  },
-})
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    plate: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'flex-start',
+      gap: theme.actionGap,
+      borderWidth: 1,
+      borderRadius: theme.radiusMedium,
+    },
+    words: {
+      flexShrink: 1,
+      gap: 1,
+    },
+    eyebrow: {
+      fontWeight: '500',
+      letterSpacing: 0.4,
+    },
+    storeName: {
+      fontWeight: '700',
+      letterSpacing: -0.2,
+    },
+  })
+
+  return looks
+}
 
 function drawGlyphShape(
   shape: StoreGlyphShape,
@@ -184,12 +191,13 @@ function drawGlyphShape(
 
 export function readStoreButtonPalette(
   variant: MobileAppStoreVariant,
+  theme: Theme,
 ): StorePalette {
   switch (variant) {
     case 'filled':
       return {
         border: theme.foreground,
-        ink: theme.primaryForeground,
+        ink: theme.background,
         plate: theme.foreground,
       }
 
@@ -201,3 +209,5 @@ export function readStoreButtonPalette(
       }
   }
 }
+
+prepareLooks(describeLooks)

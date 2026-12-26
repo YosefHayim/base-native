@@ -11,7 +11,8 @@ import {
 
 import { Entrance, type EntrancePreset } from './entrance'
 import { ChevronDownMark, ChevronUpMark, CloseMark, PlusMark } from './marks'
-import { theme } from './theme'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
 export type MarketingFaqDesign =
   | 'simple01'
@@ -108,6 +109,8 @@ interface FaqRowProps {
 }
 
 function FaqAction({ isBranded, label, onPress }: FaqActionProps) {
+  const looks = useLooks(describeLooks)
+
   return (
     <Pressable
       accessibilityRole="button"
@@ -131,6 +134,8 @@ function FaqIntro({
   supporting,
   title,
 }: FaqIntroProps): ReactElement {
+  const looks = useLooks(describeLooks)
+
   return (
     <View style={pickPair(isBranded, looks.intro, looks.brandIntro)}>
       <View style={looks.introCopy}>
@@ -170,6 +175,7 @@ function FaqIndicator({
   isOpen,
   kind,
 }: FaqIndicatorProps): ReactElement | null {
+  const theme = useTheme()
   const isMissing = kind == 'none'
 
   if (isMissing) {
@@ -206,6 +212,7 @@ function FaqQuestion({
   onToggle,
   question,
 }: FaqQuestionProps): ReactElement {
+  const looks = useLooks(describeLooks)
   const label = (
     <Text style={pickPair(isBranded, looks.question, looks.brandQuestion)}>
       {question}
@@ -242,6 +249,8 @@ function FaqAnswer({
   answerStyle,
   isBranded,
 }: FaqAnswerProps): ReactElement {
+  const looks = useLooks(describeLooks)
+
   return (
     <Text
       style={[
@@ -263,6 +272,7 @@ function FaqRow({
   question,
   traits,
 }: FaqRowProps): ReactElement {
+  const looks = useLooks(describeLooks)
   const isSimple = traits.interaction == 'simple'
   const isShown = isSimple || isOpen
   const questionView = (
@@ -278,7 +288,7 @@ function FaqRow({
   const answerView = isShown ? (
     <FaqAnswer
       answer={answer}
-      answerStyle={pickAnswerInset(traits.layout)}
+      answerStyle={pickAnswerInset(traits.layout, looks)}
       isBranded={isBranded}
     />
   ) : null
@@ -352,6 +362,7 @@ export function MarketingFaqSection({
   supporting,
   title,
 }: MarketingFaqSectionProps) {
+  const looks = useLooks(describeLooks)
   const traits = readFaqTraits(design)
   const panelLooks: ViewStyle[] = [
     pickPair(traits.isBranded, looks.panel, looks.brandPanel),
@@ -423,7 +434,7 @@ export function MarketingFaqSection({
           supporting={supporting}
           title={title}
         />
-        <View style={pickRowsLook(traits.layout)}>
+        <View style={pickRowsLook(traits.layout, looks)}>
           {items.map(showQuestion)}
         </View>
       </View>
@@ -431,287 +442,293 @@ export function MarketingFaqSection({
   )
 }
 
-const looks = StyleSheet.create({
-  section: {
-    width: '100%',
-  },
-  panel: {
-    width: '100%',
-    gap: theme.dialogGap,
-    padding: theme.dialogPadding,
-    borderWidth: 1,
-    borderColor: theme.border,
-    borderRadius: theme.radiusLarge,
-    backgroundColor: theme.card,
-  },
-  unframed: {
-    padding: 0,
-    borderWidth: 0,
-    borderRadius: 0,
-    backgroundColor: theme.background,
-  },
-  brandPanel: {
-    width: '100%',
-    gap: theme.dialogGap,
-    padding: theme.dialogPadding,
-    borderRadius: theme.radiusLarge,
-    backgroundColor: theme.primary,
-  },
-  intro: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    alignItems: 'flex-end',
-    justifyContent: 'space-between',
-    gap: theme.dialogGap,
-  },
-  brandIntro: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    alignItems: 'flex-end',
-    justifyContent: 'space-between',
-    gap: theme.dialogGap,
-  },
-  introCopy: {
-    flexBasis: 220,
-    flexGrow: 1,
-    flexShrink: 1,
-    gap: theme.captionGap,
-  },
-  eyebrow: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-    fontWeight: '600',
-  },
-  brandEyebrow: {
-    color: theme.primaryForeground,
-    fontSize: theme.labelSize,
-    fontWeight: '600',
-  },
-  introTitle: {
-    color: theme.foreground,
-    fontSize: theme.pageTitleSize,
-    fontWeight: '600',
-  },
-  brandIntroTitle: {
-    color: theme.primaryForeground,
-    fontSize: theme.pageTitleSize,
-    fontWeight: '600',
-  },
-  supporting: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-  },
-  brandSupporting: {
-    color: theme.primaryForeground,
-    fontSize: theme.labelSize,
-  },
-  action: {
-    paddingHorizontal: theme.buttonPaddingHorizontal,
-    paddingVertical: theme.buttonPaddingExtraSmall,
-    borderWidth: 1,
-    borderColor: theme.border,
-    borderRadius: theme.radiusMedium,
-  },
-  brandAction: {
-    paddingHorizontal: theme.buttonPaddingHorizontal,
-    paddingVertical: theme.buttonPaddingExtraSmall,
-    borderWidth: 1,
-    borderColor: theme.primaryForeground,
-    borderRadius: theme.radiusMedium,
-  },
-  actionText: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-    fontWeight: '600',
-  },
-  brandActionText: {
-    color: theme.primaryForeground,
-    fontSize: theme.labelSize,
-    fontWeight: '600',
-  },
-  rowsList: {
-    width: '100%',
-  },
-  rowsCards: {
-    width: '100%',
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: theme.actionGap,
-  },
-  rowsNumbered: {
-    width: '100%',
-    gap: theme.actionGap,
-  },
-  rowsSplit: {
-    width: '100%',
-    gap: theme.captionGap,
-  },
-  listRow: {
-    width: '100%',
-    gap: theme.captionGap,
-    paddingVertical: theme.buttonPaddingSmall,
-    borderBottomWidth: 1,
-    borderBottomColor: theme.border,
-  },
-  brandListRow: {
-    width: '100%',
-    gap: theme.captionGap,
-    paddingVertical: theme.buttonPaddingSmall,
-    borderBottomWidth: 1,
-    borderBottomColor: theme.primaryForeground,
-  },
-  cardRow: {
-    width: '48%',
-    minWidth: 240,
-    gap: theme.captionGap,
-    padding: theme.buttonPaddingSmall,
-    borderWidth: 1,
-    borderColor: theme.border,
-    borderRadius: theme.radiusMedium,
-    backgroundColor: theme.card,
-  },
-  brandCardRow: {
-    width: '48%',
-    minWidth: 240,
-    gap: theme.captionGap,
-    padding: theme.buttonPaddingSmall,
-    borderWidth: 1,
-    borderColor: theme.primaryForeground,
-    borderRadius: theme.radiusMedium,
-    backgroundColor: theme.primary,
-  },
-  numberedRow: {
-    width: '100%',
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-    gap: theme.dialogGap,
-    paddingVertical: theme.buttonPaddingSmall,
-    borderBottomWidth: 1,
-    borderBottomColor: theme.border,
-  },
-  brandNumberedRow: {
-    width: '100%',
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-    gap: theme.dialogGap,
-    paddingVertical: theme.buttonPaddingSmall,
-    borderBottomWidth: 1,
-    borderBottomColor: theme.primaryForeground,
-  },
-  badge: {
-    width: theme.controlHeight,
-    height: theme.controlHeight,
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderRadius: theme.radiusMedium,
-    backgroundColor: theme.secondary,
-  },
-  brandBadge: {
-    width: theme.controlHeight,
-    height: theme.controlHeight,
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderRadius: theme.radiusMedium,
-    backgroundColor: theme.primaryForeground,
-  },
-  badgeText: {
-    color: theme.secondaryForeground,
-    fontSize: theme.labelSize,
-    fontWeight: '600',
-  },
-  brandBadgeText: {
-    color: theme.primary,
-    fontSize: theme.labelSize,
-    fontWeight: '600',
-  },
-  numberedBody: {
-    flexGrow: 1,
-    flexShrink: 1,
-    gap: theme.captionGap,
-  },
-  splitRow: {
-    width: '100%',
-    flexDirection: 'row',
-    gap: theme.dialogGap,
-    paddingVertical: theme.buttonPaddingSmall,
-    borderBottomWidth: 1,
-    borderBottomColor: theme.border,
-  },
-  brandSplitRow: {
-    width: '100%',
-    flexDirection: 'row',
-    gap: theme.dialogGap,
-    paddingVertical: theme.buttonPaddingSmall,
-    borderBottomWidth: 1,
-    borderBottomColor: theme.primaryForeground,
-  },
-  splitQuestion: {
-    flexGrow: 1,
-    flexShrink: 1,
-  },
-  splitAnswer: {
-    flexGrow: 2,
-    flexShrink: 2,
-    paddingLeft: theme.dialogGap,
-    borderLeftWidth: 1,
-    borderLeftColor: theme.border,
-  },
-  brandSplitAnswer: {
-    flexGrow: 2,
-    flexShrink: 2,
-    paddingLeft: theme.dialogGap,
-    borderLeftWidth: 1,
-    borderLeftColor: theme.primaryForeground,
-  },
-  questionLine: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    gap: theme.actionGap,
-  },
-  brandQuestionLine: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    gap: theme.actionGap,
-  },
-  question: {
-    flexShrink: 1,
-    color: theme.foreground,
-    fontSize: theme.bodySize,
-    fontWeight: '500',
-  },
-  brandQuestion: {
-    flexShrink: 1,
-    color: theme.primaryForeground,
-    fontSize: theme.bodySize,
-    fontWeight: '500',
-  },
-  answer: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-    lineHeight: 20,
-  },
-  brandAnswer: {
-    color: theme.primaryForeground,
-    fontSize: theme.labelSize,
-    lineHeight: 20,
-  },
-  answerList: {
-    paddingRight: theme.dialogGap,
-  },
-  answerCard: {
-    paddingLeft: theme.actionGap,
-  },
-  answerNumbered: {
-    paddingRight: theme.actionGap,
-  },
-  answerSplit: {
-    paddingRight: theme.actionGap,
-  },
-})
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    section: {
+      width: '100%',
+    },
+    panel: {
+      width: '100%',
+      gap: theme.dialogGap,
+      padding: theme.dialogPadding,
+      borderWidth: 1,
+      borderColor: theme.border,
+      borderRadius: theme.radiusLarge,
+      backgroundColor: theme.card,
+    },
+    unframed: {
+      padding: 0,
+      borderWidth: 0,
+      borderRadius: 0,
+      backgroundColor: theme.background,
+    },
+    brandPanel: {
+      width: '100%',
+      gap: theme.dialogGap,
+      padding: theme.dialogPadding,
+      borderRadius: theme.radiusLarge,
+      backgroundColor: theme.primary,
+    },
+    intro: {
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      alignItems: 'flex-end',
+      justifyContent: 'space-between',
+      gap: theme.dialogGap,
+    },
+    brandIntro: {
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      alignItems: 'flex-end',
+      justifyContent: 'space-between',
+      gap: theme.dialogGap,
+    },
+    introCopy: {
+      flexBasis: 220,
+      flexGrow: 1,
+      flexShrink: 1,
+      gap: theme.captionGap,
+    },
+    eyebrow: {
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+      fontWeight: '600',
+    },
+    brandEyebrow: {
+      color: theme.primaryForeground,
+      fontSize: theme.labelSize,
+      fontWeight: '600',
+    },
+    introTitle: {
+      color: theme.foreground,
+      fontSize: theme.pageTitleSize,
+      fontWeight: '600',
+    },
+    brandIntroTitle: {
+      color: theme.primaryForeground,
+      fontSize: theme.pageTitleSize,
+      fontWeight: '600',
+    },
+    supporting: {
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+    },
+    brandSupporting: {
+      color: theme.primaryForeground,
+      fontSize: theme.labelSize,
+    },
+    action: {
+      paddingHorizontal: theme.buttonPaddingHorizontal,
+      paddingVertical: theme.buttonPaddingExtraSmall,
+      borderWidth: 1,
+      borderColor: theme.border,
+      borderRadius: theme.radiusMedium,
+    },
+    brandAction: {
+      paddingHorizontal: theme.buttonPaddingHorizontal,
+      paddingVertical: theme.buttonPaddingExtraSmall,
+      borderWidth: 1,
+      borderColor: theme.primaryForeground,
+      borderRadius: theme.radiusMedium,
+    },
+    actionText: {
+      color: theme.foreground,
+      fontSize: theme.labelSize,
+      fontWeight: '600',
+    },
+    brandActionText: {
+      color: theme.primaryForeground,
+      fontSize: theme.labelSize,
+      fontWeight: '600',
+    },
+    rowsList: {
+      width: '100%',
+    },
+    rowsCards: {
+      width: '100%',
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      gap: theme.actionGap,
+    },
+    rowsNumbered: {
+      width: '100%',
+      gap: theme.actionGap,
+    },
+    rowsSplit: {
+      width: '100%',
+      gap: theme.captionGap,
+    },
+    listRow: {
+      width: '100%',
+      gap: theme.captionGap,
+      paddingVertical: theme.buttonPaddingSmall,
+      borderBottomWidth: 1,
+      borderBottomColor: theme.border,
+    },
+    brandListRow: {
+      width: '100%',
+      gap: theme.captionGap,
+      paddingVertical: theme.buttonPaddingSmall,
+      borderBottomWidth: 1,
+      borderBottomColor: theme.primaryForeground,
+    },
+    cardRow: {
+      width: '48%',
+      minWidth: 240,
+      gap: theme.captionGap,
+      padding: theme.buttonPaddingSmall,
+      borderWidth: 1,
+      borderColor: theme.border,
+      borderRadius: theme.radiusMedium,
+      backgroundColor: theme.card,
+    },
+    brandCardRow: {
+      width: '48%',
+      minWidth: 240,
+      gap: theme.captionGap,
+      padding: theme.buttonPaddingSmall,
+      borderWidth: 1,
+      borderColor: theme.primaryForeground,
+      borderRadius: theme.radiusMedium,
+      backgroundColor: theme.primary,
+    },
+    numberedRow: {
+      width: '100%',
+      flexDirection: 'row',
+      alignItems: 'flex-start',
+      gap: theme.dialogGap,
+      paddingVertical: theme.buttonPaddingSmall,
+      borderBottomWidth: 1,
+      borderBottomColor: theme.border,
+    },
+    brandNumberedRow: {
+      width: '100%',
+      flexDirection: 'row',
+      alignItems: 'flex-start',
+      gap: theme.dialogGap,
+      paddingVertical: theme.buttonPaddingSmall,
+      borderBottomWidth: 1,
+      borderBottomColor: theme.primaryForeground,
+    },
+    badge: {
+      width: theme.controlHeight,
+      height: theme.controlHeight,
+      alignItems: 'center',
+      justifyContent: 'center',
+      borderRadius: theme.radiusMedium,
+      backgroundColor: theme.secondary,
+    },
+    brandBadge: {
+      width: theme.controlHeight,
+      height: theme.controlHeight,
+      alignItems: 'center',
+      justifyContent: 'center',
+      borderRadius: theme.radiusMedium,
+      backgroundColor: theme.primaryForeground,
+    },
+    badgeText: {
+      color: theme.secondaryForeground,
+      fontSize: theme.labelSize,
+      fontWeight: '600',
+    },
+    brandBadgeText: {
+      color: theme.primary,
+      fontSize: theme.labelSize,
+      fontWeight: '600',
+    },
+    numberedBody: {
+      flexGrow: 1,
+      flexShrink: 1,
+      gap: theme.captionGap,
+    },
+    splitRow: {
+      width: '100%',
+      flexDirection: 'row',
+      gap: theme.dialogGap,
+      paddingVertical: theme.buttonPaddingSmall,
+      borderBottomWidth: 1,
+      borderBottomColor: theme.border,
+    },
+    brandSplitRow: {
+      width: '100%',
+      flexDirection: 'row',
+      gap: theme.dialogGap,
+      paddingVertical: theme.buttonPaddingSmall,
+      borderBottomWidth: 1,
+      borderBottomColor: theme.primaryForeground,
+    },
+    splitQuestion: {
+      flexGrow: 1,
+      flexShrink: 1,
+    },
+    splitAnswer: {
+      flexGrow: 2,
+      flexShrink: 2,
+      paddingLeft: theme.dialogGap,
+      borderLeftWidth: 1,
+      borderLeftColor: theme.border,
+    },
+    brandSplitAnswer: {
+      flexGrow: 2,
+      flexShrink: 2,
+      paddingLeft: theme.dialogGap,
+      borderLeftWidth: 1,
+      borderLeftColor: theme.primaryForeground,
+    },
+    questionLine: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      gap: theme.actionGap,
+    },
+    brandQuestionLine: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      gap: theme.actionGap,
+    },
+    question: {
+      flexShrink: 1,
+      color: theme.foreground,
+      fontSize: theme.bodySize,
+      fontWeight: '500',
+    },
+    brandQuestion: {
+      flexShrink: 1,
+      color: theme.primaryForeground,
+      fontSize: theme.bodySize,
+      fontWeight: '500',
+    },
+    answer: {
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+      lineHeight: 20,
+    },
+    brandAnswer: {
+      color: theme.primaryForeground,
+      fontSize: theme.labelSize,
+      lineHeight: 20,
+    },
+    answerList: {
+      paddingRight: theme.dialogGap,
+    },
+    answerCard: {
+      paddingLeft: theme.actionGap,
+    },
+    answerNumbered: {
+      paddingRight: theme.actionGap,
+    },
+    answerSplit: {
+      paddingRight: theme.actionGap,
+    },
+  })
 
-function pickAnswerInset(layout: MarketingFaqTraits['layout']) {
+  return looks
+}
+
+type Looks = ReturnType<typeof describeLooks>
+
+function pickAnswerInset(layout: MarketingFaqTraits['layout'], looks: Looks) {
   switch (layout) {
     case 'list':
       return looks.answerList
@@ -735,7 +752,7 @@ function pickPair<T>(isBranded: boolean, plain: T, branded: T): T {
   return plain
 }
 
-function pickRowsLook(layout: MarketingFaqTraits['layout']) {
+function pickRowsLook(layout: MarketingFaqTraits['layout'], looks: Looks) {
   switch (layout) {
     case 'list':
       return looks.rowsList
@@ -895,3 +912,5 @@ const FAQ_TRAITS: Readonly<Record<MarketingFaqDesign, MarketingFaqTraits>> = {
     layout: 'split',
   },
 }
+
+prepareLooks(describeLooks)

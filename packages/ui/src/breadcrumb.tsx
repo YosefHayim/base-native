@@ -12,7 +12,8 @@ import {
 
 import { Entrance, type EntrancePreset } from './entrance'
 import { ChevronRightMark, EllipsisMark } from './marks'
-import { theme } from './theme'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
 type BreadcrumbDivider = 'chevron' | 'slash'
 type BreadcrumbLook = 'text' | 'line' | 'button'
@@ -79,8 +80,9 @@ export function Breadcrumb({
   look = 'text',
   entrance = 'rise',
 }: BreadcrumbProps) {
+  const looks = useLooks(describeLooks)
   const share: BreadcrumbShare = { divider, look }
-  const trailLook = pickTrailLook(look, style)
+  const trailLook = pickTrailLook(look, style, looks)
 
   const isTrailLookMissing = trailLook == null
 
@@ -106,17 +108,21 @@ export function Breadcrumb({
 }
 
 export function BreadcrumbList({ children, style }: BreadcrumbListProps) {
+  const looks = useLooks(describeLooks)
+
   return <View style={[looks.list, style]}>{children}</View>
 }
 
 export function BreadcrumbItem({ children, style }: BreadcrumbItemProps) {
+  const looks = useLooks(describeLooks)
   const share = useContext(sharedBreadcrumb)
-  const crumbLook = pickCrumbLook(share.look, style)
+  const crumbLook = pickCrumbLook(share.look, style, looks)
 
   return <View style={crumbLook}>{children}</View>
 }
 
 function BreadcrumbLinkLabel({ children }: BreadcrumbLinkLabelProps) {
+  const looks = useLooks(describeLooks)
   const isStringChild = typeof children == 'string'
 
   if (isStringChild) {
@@ -131,6 +137,8 @@ export function BreadcrumbLink({
   onPress,
   style,
 }: BreadcrumbLinkProps) {
+  const looks = useLooks(describeLooks)
+
   function handleLinkPress() {
     const isMissingPress = onPress == null
 
@@ -161,6 +169,8 @@ export function BreadcrumbLink({
 }
 
 export function BreadcrumbPage({ children, style }: BreadcrumbPageProps) {
+  const looks = useLooks(describeLooks)
+
   return (
     <Text
       accessibilityRole="link"
@@ -173,6 +183,8 @@ export function BreadcrumbPage({ children, style }: BreadcrumbPageProps) {
 }
 
 function MutedMark({ mark }: MutedMarkProps) {
+  const looks = useLooks(describeLooks)
+
   return (
     <Text accessible={false} style={looks.mutedLabel}>
       {mark}
@@ -203,6 +215,7 @@ export function BreadcrumbSeparator({
   children,
   style,
 }: BreadcrumbSeparatorProps) {
+  const looks = useLooks(describeLooks)
   const share = useContext(sharedBreadcrumb)
   const separatorChildren = pickSeparatorChildren(children, share.divider)
 
@@ -218,6 +231,9 @@ export function BreadcrumbSeparator({
 }
 
 export function BreadcrumbEllipsis({ style }: BreadcrumbEllipsisProps) {
+  const looks = useLooks(describeLooks)
+  const theme = useTheme()
+
   return (
     <View
       accessibilityLabel="More"
@@ -231,56 +247,63 @@ export function BreadcrumbEllipsis({ style }: BreadcrumbEllipsisProps) {
 
 const trailRuleWidth = 1
 
-const looks = StyleSheet.create({
-  list: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    alignItems: 'center',
-    gap: theme.captionGap,
-  },
-  crumb: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: theme.captionGap,
-  },
-  plate: {
-    paddingHorizontal: theme.actionGap,
-    paddingVertical: theme.captionGap,
-    borderRadius: theme.radiusMedium,
-    backgroundColor: theme.secondary,
-  },
-  line: {
-    alignSelf: 'stretch',
-    paddingVertical: theme.actionGap,
-    borderTopWidth: trailRuleWidth,
-    borderBottomWidth: trailRuleWidth,
-    borderColor: theme.border,
-  },
-  link: {
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
-  linkPressed: {
-    opacity: 0.6,
-  },
-  markRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
-  mutedLabel: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-  },
-  pageLabel: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-    fontWeight: '500',
-  },
-})
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    list: {
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      alignItems: 'center',
+      gap: theme.captionGap,
+    },
+    crumb: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: theme.captionGap,
+    },
+    plate: {
+      paddingHorizontal: theme.actionGap,
+      paddingVertical: theme.captionGap,
+      borderRadius: theme.radiusMedium,
+      backgroundColor: theme.secondary,
+    },
+    line: {
+      alignSelf: 'stretch',
+      paddingVertical: theme.actionGap,
+      borderTopWidth: trailRuleWidth,
+      borderBottomWidth: trailRuleWidth,
+      borderColor: theme.border,
+    },
+    link: {
+      flexDirection: 'row',
+      alignItems: 'center',
+    },
+    linkPressed: {
+      opacity: 0.6,
+    },
+    markRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+    },
+    mutedLabel: {
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+    },
+    pageLabel: {
+      color: theme.foreground,
+      fontSize: theme.labelSize,
+      fontWeight: '500',
+    },
+  })
+
+  return looks
+}
+
+type Looks = ReturnType<typeof describeLooks>
 
 function pickTrailLook(
   look: BreadcrumbLook,
   style: StyleProp<ViewStyle> | undefined,
+  looks: Looks,
 ): StyleProp<ViewStyle> | null {
   const isLine = look == 'line'
 
@@ -300,6 +323,7 @@ function pickTrailLook(
 function pickCrumbLook(
   look: BreadcrumbLook,
   style: StyleProp<ViewStyle> | undefined,
+  looks: Looks,
 ): StyleProp<ViewStyle> {
   const isButton = look == 'button'
 
@@ -311,6 +335,7 @@ function pickCrumbLook(
 }
 
 function DividerMark({ divider }: DividerMarkProps) {
+  const theme = useTheme()
   const isChevron = divider == 'chevron'
 
   if (isChevron) {
@@ -325,3 +350,5 @@ const sharedBreadcrumb = createContext<BreadcrumbShare>({
   divider: 'chevron',
   look: 'text',
 })
+
+prepareLooks(describeLooks)

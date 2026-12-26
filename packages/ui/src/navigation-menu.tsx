@@ -18,7 +18,8 @@ import {
 
 import { Entrance, type EntrancePreset } from './entrance'
 import { ChevronDownMark } from './marks'
-import { theme } from './theme'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks } from './theme-provider'
 
 interface NavigationMenuFace {
   pressed: boolean
@@ -110,6 +111,7 @@ interface MenuIndicatorProps {
 function showIdleViewport(
   children: ReactNode,
   viewportStyle: StyleProp<ViewStyle> | undefined,
+  looks: Looks,
 ) {
   const isChildrenMissing = children == null
 
@@ -121,6 +123,7 @@ function showIdleViewport(
 }
 
 function NavigationMenuTriggerLabel({ children }: NavigationMenuWordsProps) {
+  const looks = useLooks(describeLooks)
   const isStringChild = typeof children == 'string'
 
   if (isStringChild) {
@@ -131,6 +134,7 @@ function NavigationMenuTriggerLabel({ children }: NavigationMenuWordsProps) {
 }
 
 function NavigationMenuLinkLabel({ children }: NavigationMenuWordsProps) {
+  const looks = useLooks(describeLooks)
   const isStringChild = typeof children == 'string'
 
   if (isStringChild) {
@@ -144,6 +148,7 @@ function SectionNavigationMenuIndicator({
   indicatorStyle,
   sectionName,
 }: SectionIndicatorProps) {
+  const looks = useLooks(describeLooks)
   const menu = useNavigationMenu()
 
   const isSectionClosed = menu.openName != sectionName
@@ -156,6 +161,7 @@ function SectionNavigationMenuIndicator({
 }
 
 function MenuNavigationMenuIndicator({ indicatorStyle }: MenuIndicatorProps) {
+  const looks = useLooks(describeLooks)
   const menu = useNavigationMenu()
 
   const isMenuClosed = menu.openName == null
@@ -173,6 +179,7 @@ export function NavigationMenu({
   style,
   entrance = 'rise',
 }: NavigationMenuProps) {
+  const looks = useLooks(describeLooks)
   const [openName, setOpenName] = useState<string | null>(null)
   const [panels, setPanels] = useState(EMPTY_PANELS)
 
@@ -269,6 +276,8 @@ export function NavigationMenuList({
   children,
   style,
 }: NavigationMenuListProps) {
+  const looks = useLooks(describeLooks)
+
   return <View style={[looks.list, style]}>{children}</View>
 }
 
@@ -277,6 +286,7 @@ export function NavigationMenuItem({
   value: sectionName,
   style,
 }: NavigationMenuItemProps) {
+  const looks = useLooks(describeLooks)
   const section: NavigationMenuSection = { sectionName }
 
   return (
@@ -290,6 +300,7 @@ export function NavigationMenuTrigger({
   children,
   style,
 }: NavigationMenuTriggerProps) {
+  const looks = useLooks(describeLooks)
   const menu = useNavigationMenu()
   const section = useNavigationMenuSection()
   const isSectionOpen = menu.openName == section.sectionName
@@ -341,6 +352,7 @@ export function NavigationMenuContent({
   children,
   style,
 }: NavigationMenuContentProps) {
+  const looks = useLooks(describeLooks)
   const menu = useNavigationMenu()
   const section = useNavigationMenuSection()
   const forgetPanelRef = useRef(menu.forgetPanel)
@@ -399,6 +411,8 @@ export function NavigationMenuLink({
   onPress,
   style,
 }: NavigationMenuLinkProps) {
+  const looks = useLooks(describeLooks)
+
   function pickLinkFace({ pressed }: NavigationMenuFace) {
     const isPressed = pressed
 
@@ -450,13 +464,14 @@ export function NavigationMenuViewport({
   children,
   style,
 }: NavigationMenuViewportProps) {
+  const looks = useLooks(describeLooks)
   const menu = useNavigationMenu()
   const panel = pickShownPanel(menu)
 
   const isPanelMissing = panel == null
 
   if (isPanelMissing) {
-    return showIdleViewport(children, style)
+    return showIdleViewport(children, style, looks)
   }
 
   return (
@@ -472,75 +487,81 @@ export function NavigationMenuViewport({
 const panelBorderWidth = 1
 const PANEL_MIN_WIDTH = 200
 
-const looks = StyleSheet.create({
-  root: {
-    alignItems: 'flex-start',
-    flexDirection: 'column',
-  },
-  list: {
-    alignItems: 'flex-start',
-    flexDirection: 'row',
-    gap: theme.actionGap,
-  },
-  section: {
-    alignItems: 'flex-start',
-    flexDirection: 'column',
-  },
-  trigger: {
-    alignItems: 'center',
-    borderRadius: theme.radiusMedium,
-    flexDirection: 'row',
-    gap: theme.actionGap,
-    height: theme.controlHeight,
-    paddingHorizontal: theme.buttonPaddingHorizontal,
-  },
-  triggerOpen: {
-    backgroundColor: theme.accent,
-  },
-  triggerLabel: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-    fontWeight: '500',
-  },
-  chevronOpen: {
-    transform: [{ rotate: '180deg' }],
-  },
-  panel: {
-    minWidth: PANEL_MIN_WIDTH,
-    backgroundColor: theme.background,
-    borderColor: theme.border,
-    borderRadius: theme.radiusMedium,
-    borderWidth: panelBorderWidth,
-    marginTop: theme.actionGap,
-  },
-  contentColumn: {
-    flexDirection: 'column',
-    gap: theme.captionGap,
-    padding: theme.captionGap,
-  },
-  link: {
-    borderRadius: theme.radiusMedium,
-    paddingHorizontal: theme.buttonPaddingSmall,
-    paddingVertical: theme.captionGap,
-    minHeight: theme.controlHeightSmall,
-    justifyContent: 'center',
-    alignSelf: 'stretch',
-  },
-  linkActive: {
-    backgroundColor: theme.accent,
-  },
-  linkLabel: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-  },
-  indicator: {
-    alignSelf: 'flex-start',
-    backgroundColor: theme.border,
-    height: theme.switchInset,
-    marginTop: theme.switchInset,
-    width: theme.controlHeight,
-  },
-})
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    root: {
+      alignItems: 'flex-start',
+      flexDirection: 'column',
+    },
+    list: {
+      alignItems: 'flex-start',
+      flexDirection: 'row',
+      gap: theme.actionGap,
+    },
+    section: {
+      alignItems: 'flex-start',
+      flexDirection: 'column',
+    },
+    trigger: {
+      alignItems: 'center',
+      borderRadius: theme.radiusMedium,
+      flexDirection: 'row',
+      gap: theme.actionGap,
+      height: theme.controlHeight,
+      paddingHorizontal: theme.buttonPaddingHorizontal,
+    },
+    triggerOpen: {
+      backgroundColor: theme.accent,
+    },
+    triggerLabel: {
+      color: theme.foreground,
+      fontSize: theme.labelSize,
+      fontWeight: '500',
+    },
+    chevronOpen: {
+      transform: [{ rotate: '180deg' }],
+    },
+    panel: {
+      minWidth: PANEL_MIN_WIDTH,
+      backgroundColor: theme.background,
+      borderColor: theme.border,
+      borderRadius: theme.radiusMedium,
+      borderWidth: panelBorderWidth,
+      marginTop: theme.actionGap,
+    },
+    contentColumn: {
+      flexDirection: 'column',
+      gap: theme.captionGap,
+      padding: theme.captionGap,
+    },
+    link: {
+      borderRadius: theme.radiusMedium,
+      paddingHorizontal: theme.buttonPaddingSmall,
+      paddingVertical: theme.captionGap,
+      minHeight: theme.controlHeightSmall,
+      justifyContent: 'center',
+      alignSelf: 'stretch',
+    },
+    linkActive: {
+      backgroundColor: theme.accent,
+    },
+    linkLabel: {
+      color: theme.foreground,
+      fontSize: theme.labelSize,
+    },
+    indicator: {
+      alignSelf: 'flex-start',
+      backgroundColor: theme.border,
+      height: theme.switchInset,
+      marginTop: theme.switchInset,
+      width: theme.controlHeight,
+    },
+  })
+
+  return looks
+}
+
+type Looks = ReturnType<typeof describeLooks>
 
 function useNavigationMenu(): NavigationMenuShared {
   const menu = useContext(sharedNavigationMenu)
@@ -634,3 +655,5 @@ const sharedNavigationMenuSection = createContext<NavigationMenuSection | null>(
 )
 
 const EMPTY_PANELS: NavigationMenuPanels = {}
+
+prepareLooks(describeLooks)

@@ -13,7 +13,8 @@ import {
 import Svg, { Path } from 'react-native-svg'
 
 import { Entrance, type EntrancePreset } from './entrance'
-import { theme } from './theme'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
 export type EditorSize = 'sm' | 'md'
 
@@ -123,6 +124,7 @@ export function TextEditor({
   style,
   entrance = 'rise',
 }: TextEditorProps) {
+  const looks = useLooks(describeLooks)
   const [active, setActive] = useState<readonly EditorFormat[]>(
     function createInitialFormats() {
       return []
@@ -154,8 +156,8 @@ export function TextEditor({
         preset={entrance}
         style={[
           looks.root,
-          pickEditorSizeLook(size),
-          pickRootToolbarLook(toolbar),
+          pickEditorSizeLook(size, looks),
+          pickRootToolbarLook(toolbar, looks),
           style,
         ]}
       >
@@ -166,8 +168,10 @@ export function TextEditor({
 }
 
 export function TextEditorSurface({ style }: TextEditorSurfaceProps) {
+  const looks = useLooks(describeLooks)
+  const theme = useTheme()
   const share = useEditorShare()
-  const textLook = readEditorTextStyle(share.active)
+  const textLook = readEditorTextStyle(share.active, theme)
 
   const withValue = includeEditorValue({}, share.value)
   const withDefault = includeEditorDefault(withValue, share.defaultValue)
@@ -186,8 +190,8 @@ export function TextEditorSurface({ style }: TextEditorSurfaceProps) {
         placeholderTextColor={theme.mutedForeground}
         style={[
           looks.input,
-          pickInputSizeLook(share.size),
-          pickInputToolbarLook(share.toolbar),
+          pickInputSizeLook(share.size, looks),
+          pickInputToolbarLook(share.toolbar, looks),
           textLook,
           style,
         ]}
@@ -199,9 +203,10 @@ export function TextEditorSurface({ style }: TextEditorSurfaceProps) {
 }
 
 export function TextEditorToolbar({ style }: TextEditorToolbarProps) {
+  const looks = useLooks(describeLooks)
   const share = useEditorShare()
   const actions = readEditorActions(share.level)
-  const placementLook = pickToolbarPlacementLook(share.toolbar)
+  const placementLook = pickToolbarPlacementLook(share.toolbar, looks)
 
   return (
     <View style={[looks.toolbar, placementLook, style]}>
@@ -217,6 +222,7 @@ export function TextEditorTooltip({
   hint,
   style,
 }: TextEditorTooltipProps) {
+  const looks = useLooks(describeLooks)
   const share = useEditorShare()
   const activeName = readActiveFormatName(share.active, share.labels)
 
@@ -236,6 +242,7 @@ export function TextEditorTooltip({
 }
 
 function TextEditorButton({ format }: TextEditorButtonProps) {
+  const looks = useLooks(describeLooks)
   const share = useEditorShare()
   const isActive = share.active.includes(format)
 
@@ -244,7 +251,7 @@ function TextEditorButton({ format }: TextEditorButtonProps) {
   }
 
   function pickPressedButtonLook({ pressed }: PressableStateCallbackType) {
-    const activeLook = pickButtonLook(isActive)
+    const activeLook = pickButtonLook(isActive, looks)
 
     if (pressed) {
       return [looks.button, activeLook, looks.buttonPressed]
@@ -267,8 +274,9 @@ function TextEditorButton({ format }: TextEditorButtonProps) {
 }
 
 function EditorIcon({ format, isActive }: EditorIconProps) {
+  const theme = useTheme()
   const paths = ICON_PATHS[format]
-  const stroke = pickIconColor(isActive)
+  const stroke = pickIconColor(isActive, theme)
 
   return (
     <Svg
@@ -298,126 +306,132 @@ const rootMinHeightMedium = 224
 const inputLineHeight = 22
 const floatingBarSpace = 48
 
-const looks = StyleSheet.create({
-  root: {
-    width: '100%',
-    gap: theme.actionGap,
-    padding: theme.actionGap,
-    borderWidth: 1,
-    borderColor: theme.border,
-    borderRadius: theme.radiusLarge,
-    backgroundColor: theme.card,
-  },
-  rootSmall: {
-    minHeight: rootMinHeightSmall,
-  },
-  rootMedium: {
-    minHeight: rootMinHeightMedium,
-  },
-  rootFloating: {
-    paddingBottom: floatingBarSpace,
-  },
-  surface: {
-    flexGrow: 1,
-  },
-  input: {
-    width: '100%',
-    flexGrow: 1,
-    color: theme.foreground,
-    fontSize: theme.bodySize,
-    lineHeight: inputLineHeight,
-    paddingVertical: 0,
-    // Lines the words up with the icons, which sit this far inside their buttons.
-    paddingHorizontal: 5,
-  },
-  inputSmall: {
-    minHeight: 80,
-  },
-  inputMedium: {
-    minHeight: 144,
-  },
-  inputFloating: {
-    paddingBottom: 4,
-  },
-  toolbar: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    alignItems: 'center',
-    paddingVertical: 4,
-    borderBottomWidth: 1,
-    borderColor: theme.border,
-  },
-  toolbarStatic: {
-    borderBottomWidth: 1,
-    // Cancels the root padding, so the line runs from border to border.
-    marginHorizontal: -theme.actionGap,
-    paddingHorizontal: theme.actionGap,
-  },
-  toolbarFloating: {
-    position: 'absolute',
-    bottom: theme.actionGap,
-    alignSelf: 'center',
-    borderWidth: 1,
-    borderBottomWidth: 1,
-    borderRadius: theme.radiusMedium,
-    backgroundColor: theme.secondary,
-    paddingHorizontal: 6,
-    elevation: 3,
-    shadowColor: theme.foreground,
-    shadowOpacity: 0.12,
-    shadowRadius: 8,
-  },
-  toolbarContextual: {
-    borderBottomWidth: 0,
-    paddingVertical: 0,
-  },
-  button: {
-    width: 26,
-    height: 28,
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderRadius: 6,
-  },
-  buttonActive: {
-    backgroundColor: theme.primary,
-  },
-  buttonPressed: {
-    opacity: 0.6,
-  },
-  tooltip: {
-    alignSelf: 'flex-start',
-    maxWidth: '100%',
-    gap: 4,
-    paddingHorizontal: theme.actionGap,
-    paddingVertical: 6,
-    borderWidth: 1,
-    borderColor: theme.border,
-    borderRadius: theme.radiusMedium,
-    backgroundColor: theme.secondary,
-  },
-  tooltipHeading: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 6,
-  },
-  tooltipTitle: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-    fontWeight: '600',
-  },
-  tooltipActive: {
-    color: theme.primary,
-    fontSize: theme.labelSize,
-  },
-  tooltipHint: {
-    color: theme.mutedForeground,
-    fontSize: 12,
-  },
-  tooltipToolbar: {
-    borderBottomWidth: 0,
-    paddingVertical: 0,
-  },
-})
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    root: {
+      width: '100%',
+      gap: theme.actionGap,
+      padding: theme.actionGap,
+      borderWidth: 1,
+      borderColor: theme.border,
+      borderRadius: theme.radiusLarge,
+      backgroundColor: theme.card,
+    },
+    rootSmall: {
+      minHeight: rootMinHeightSmall,
+    },
+    rootMedium: {
+      minHeight: rootMinHeightMedium,
+    },
+    rootFloating: {
+      paddingBottom: floatingBarSpace,
+    },
+    surface: {
+      flexGrow: 1,
+    },
+    input: {
+      width: '100%',
+      flexGrow: 1,
+      color: theme.foreground,
+      fontSize: theme.bodySize,
+      lineHeight: inputLineHeight,
+      paddingVertical: 0,
+      // Lines the words up with the icons, which sit this far inside their buttons.
+      paddingHorizontal: 5,
+    },
+    inputSmall: {
+      minHeight: 80,
+    },
+    inputMedium: {
+      minHeight: 144,
+    },
+    inputFloating: {
+      paddingBottom: 4,
+    },
+    toolbar: {
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      alignItems: 'center',
+      paddingVertical: 4,
+      borderBottomWidth: 1,
+      borderColor: theme.border,
+    },
+    toolbarStatic: {
+      borderBottomWidth: 1,
+      // Cancels the root padding, so the line runs from border to border.
+      marginHorizontal: -theme.actionGap,
+      paddingHorizontal: theme.actionGap,
+    },
+    toolbarFloating: {
+      position: 'absolute',
+      bottom: theme.actionGap,
+      alignSelf: 'center',
+      borderWidth: 1,
+      borderBottomWidth: 1,
+      borderRadius: theme.radiusMedium,
+      backgroundColor: theme.secondary,
+      paddingHorizontal: 6,
+      elevation: 3,
+      shadowColor: theme.foreground,
+      shadowOpacity: 0.12,
+      shadowRadius: 8,
+    },
+    toolbarContextual: {
+      borderBottomWidth: 0,
+      paddingVertical: 0,
+    },
+    button: {
+      width: 26,
+      height: 28,
+      alignItems: 'center',
+      justifyContent: 'center',
+      borderRadius: 6,
+    },
+    buttonActive: {
+      backgroundColor: theme.primary,
+    },
+    buttonPressed: {
+      opacity: 0.6,
+    },
+    tooltip: {
+      alignSelf: 'flex-start',
+      maxWidth: '100%',
+      gap: 4,
+      paddingHorizontal: theme.actionGap,
+      paddingVertical: 6,
+      borderWidth: 1,
+      borderColor: theme.border,
+      borderRadius: theme.radiusMedium,
+      backgroundColor: theme.secondary,
+    },
+    tooltipHeading: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 6,
+    },
+    tooltipTitle: {
+      color: theme.foreground,
+      fontSize: theme.labelSize,
+      fontWeight: '600',
+    },
+    tooltipActive: {
+      color: theme.primaryInk,
+      fontSize: theme.labelSize,
+    },
+    tooltipHint: {
+      color: theme.mutedForeground,
+      fontSize: 12,
+    },
+    tooltipToolbar: {
+      borderBottomWidth: 0,
+      paddingVertical: 0,
+    },
+  })
+
+  return looks
+}
+
+type Looks = ReturnType<typeof describeLooks>
 
 export function pickEditorMinHeight(size: EditorSize): number {
   const isSmall = size == 'sm'
@@ -479,6 +493,7 @@ export function readEditorAlignment(
 
 export function readEditorTextStyle(
   active: readonly EditorFormat[],
+  theme: Theme,
 ): TextStyle {
   const isBold = active.includes('bold')
   const isItalic = active.includes('italic')
@@ -489,7 +504,7 @@ export function readEditorTextStyle(
     : {}
 
   return {
-    color: isColored ? theme.primary : theme.foreground,
+    color: isColored ? theme.primaryInk : theme.foreground,
     fontStyle: isItalic ? 'italic' : 'normal',
     fontWeight: isBold ? '600' : '400',
     textAlign: readEditorAlignment(active),
@@ -554,7 +569,7 @@ function includeEditorLabel(
   return { ...writing, accessibilityLabel: label }
 }
 
-function pickEditorSizeLook(size: EditorSize) {
+function pickEditorSizeLook(size: EditorSize, looks: Looks) {
   const isSmall = size == 'sm'
 
   if (isSmall) {
@@ -564,7 +579,7 @@ function pickEditorSizeLook(size: EditorSize) {
   return looks.rootMedium
 }
 
-function pickInputSizeLook(size: EditorSize) {
+function pickInputSizeLook(size: EditorSize, looks: Looks) {
   const isSmall = size == 'sm'
 
   if (isSmall) {
@@ -574,7 +589,7 @@ function pickInputSizeLook(size: EditorSize) {
   return looks.inputMedium
 }
 
-function pickRootToolbarLook(toolbar: EditorToolbarMode) {
+function pickRootToolbarLook(toolbar: EditorToolbarMode, looks: Looks) {
   const isFloating = toolbar == 'floating'
 
   if (isFloating) {
@@ -584,7 +599,7 @@ function pickRootToolbarLook(toolbar: EditorToolbarMode) {
   return null
 }
 
-function pickInputToolbarLook(toolbar: EditorToolbarMode) {
+function pickInputToolbarLook(toolbar: EditorToolbarMode, looks: Looks) {
   const isFloating = toolbar == 'floating'
 
   if (isFloating) {
@@ -594,7 +609,7 @@ function pickInputToolbarLook(toolbar: EditorToolbarMode) {
   return null
 }
 
-function pickToolbarPlacementLook(toolbar: EditorToolbarMode) {
+function pickToolbarPlacementLook(toolbar: EditorToolbarMode, looks: Looks) {
   switch (toolbar) {
     case 'static':
       return looks.toolbarStatic
@@ -605,7 +620,7 @@ function pickToolbarPlacementLook(toolbar: EditorToolbarMode) {
   }
 }
 
-function pickButtonLook(isActive: boolean) {
+function pickButtonLook(isActive: boolean, looks: Looks) {
   if (isActive) {
     return looks.buttonActive
   }
@@ -613,7 +628,7 @@ function pickButtonLook(isActive: boolean) {
   return null
 }
 
-function pickIconColor(isActive: boolean) {
+function pickIconColor(isActive: boolean, theme: Theme) {
   if (isActive) {
     return theme.primaryForeground
   }
@@ -709,3 +724,5 @@ const ICON_PATHS: Record<EditorFormat, readonly string[]> = {
   link: ['M9 15l6-6', 'M7 17a4 4 0 0 1 0-6l2-2', 'M17 7a4 4 0 0 1 0 6l-2 2'],
   image: ['M3 5h18v14H3z', 'M3 16l5-5 4 4 3-3 6 6', 'M16 9h.01'],
 }
+
+prepareLooks(describeLooks)

@@ -19,15 +19,13 @@ import {
 
 import { Button } from './button'
 import { Entrance, type EntrancePreset } from './entrance'
-import { theme } from './theme'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
 
 // Five slots keep the resting choice in the middle.
 const VISIBLE_CHOICE_COUNT = 5
 const CENTER_SLOT = 2
-const CHOICE_HEIGHT = theme.controlHeight
-const LANE_HEIGHT = CHOICE_HEIGHT * VISIBLE_CHOICE_COUNT
-const CENTER_OFFSET = CHOICE_HEIGHT * CENTER_SLOT
 const SNAP_MILLISECONDS = 200
 const TOOLBAR_SLOT = 80
 const FAR_CHOICE_OPACITY = 0.45
@@ -75,6 +73,7 @@ interface WheelDrag {
 
 interface WheelLaneSession {
   choiceCount: number
+  choiceHeight: number
   drag: WheelDrag
   isMotionReduced: boolean
   onRestChoice: (nextIndex: number) => void
@@ -101,6 +100,7 @@ export function WheelPicker({
   entrance = 'rise',
   style,
 }: WheelPickerProps) {
+  const looks = useLooks(describeLooks)
   const passedChosen = chosenIds ?? null
   const passedDefaultChosen = defaultChosenIds ?? null
   const passedOpen = open ?? null
@@ -163,11 +163,8 @@ export function WheelPicker({
   }
 
   function showColumn(column: WheelColumn, place: number) {
-    const restingIndex = pickWheelRest(
-      pickIndexAt(draftIndexes, place) * CHOICE_HEIGHT,
-      column.choices.length,
-      CHOICE_HEIGHT,
-    )
+    const draftIndex = pickIndexAt(draftIndexes, place)
+    const restingIndex = clampChoicePlace(draftIndex, column.choices.length)
 
     function handleRestChoice(nextIndex: number) {
       setDraftIndexes(function replaceDraft(currentIndexes: readonly number[]) {
@@ -228,20 +225,24 @@ function WheelColumnLane({
   onRestChoice,
   restingIndex,
 }: WheelColumnLaneProps) {
+  const looks = useLooks(describeLooks)
+  const theme = useTheme()
   const isMotionReduced = useReducedMotion()
+  const choiceHeight = theme.controlHeight
   const [shift] = useState(function createShift() {
-    return new Animated.Value(-restingIndex * CHOICE_HEIGHT)
+    return new Animated.Value(-restingIndex * choiceHeight)
   })
   const [shownIndex, setShownIndex] = useState(restingIndex)
   const shownRef = useRef(restingIndex)
   const laneRef = useRef<WheelLaneSession>({
     choiceCount: choices.length,
+    choiceHeight,
     drag: {
       grantDown: 0,
-      grantTravel: restingIndex * CHOICE_HEIGHT,
+      grantTravel: restingIndex * choiceHeight,
       isDragging: false,
       snap: null,
-      travel: restingIndex * CHOICE_HEIGHT,
+      travel: restingIndex * choiceHeight,
     },
     isMotionReduced,
     onRestChoice,
@@ -254,6 +255,7 @@ function WheelColumnLane({
 
   useLayoutEffect(function rememberLane() {
     laneRef.current.choiceCount = choices.length
+    laneRef.current.choiceHeight = choiceHeight
     laneRef.current.isMotionReduced = isMotionReduced
     laneRef.current.onRestChoice = onRestChoice
     laneRef.current.setShownIndex = setShownIndex
@@ -287,12 +289,12 @@ function WheelColumnLane({
       const nextTravel = clampWheelTravel(
         laneLive.drag.grantTravel + pulled,
         laneLive.choiceCount,
-        CHOICE_HEIGHT,
+        laneLive.choiceHeight,
       )
       const nextIndex = pickWheelRest(
         nextTravel,
         laneLive.choiceCount,
-        CHOICE_HEIGHT,
+        laneLive.choiceHeight,
       )
 
       laneLive.drag.travel = nextTravel
@@ -305,9 +307,9 @@ function WheelColumnLane({
       const nextIndex = pickWheelRest(
         laneLive.drag.travel,
         laneLive.choiceCount,
-        CHOICE_HEIGHT,
+        laneLive.choiceHeight,
       )
-      const nextTravel = nextIndex * CHOICE_HEIGHT
+      const nextTravel = nextIndex * laneLive.choiceHeight
 
       laneLive.drag.isDragging = false
       laneLive.drag.travel = nextTravel
@@ -353,12 +355,8 @@ function WheelColumnLane({
         return
       }
 
-      const nextIndex = pickWheelRest(
-        restingIndex * CHOICE_HEIGHT,
-        choices.length,
-        CHOICE_HEIGHT,
-      )
-      const nextTravel = nextIndex * CHOICE_HEIGHT
+      const nextIndex = clampChoicePlace(restingIndex, choices.length)
+      const nextTravel = nextIndex * choiceHeight
       const isAlreadyThere = laneLive.drag.travel == nextTravel
 
       if (isAlreadyThere) {
@@ -370,7 +368,7 @@ function WheelColumnLane({
       setShownIndex(nextIndex)
       playSnap(laneLive, -nextTravel)
     },
-    [choices, restingIndex],
+    [choiceHeight, choices, restingIndex],
   )
 
   useEffect(function stopSnapWhenLaneUnmounts() {
@@ -386,7 +384,7 @@ function WheelColumnLane({
 
   function showChoice(choice: WheelChoice, place: number) {
     const distance = Math.abs(place - shownIndex)
-    const choiceLook = pickChoiceLook(distance)
+    const choiceLook = pickChoiceLook(distance, looks)
 
     // The slot height is fixed, so the label cannot grow with the
     // system text size.
@@ -404,7 +402,7 @@ function WheelColumnLane({
 
   const restingChoice = pickChoiceAt(choices, shownIndex)
   const laneLabel = pickLaneLabel(restingChoice)
-  const laneLook = [looks.lane, pickLaneShare(choices)]
+  const laneLook = [looks.lane, pickLaneShare(choices, looks)]
   const lastPlace = pickLastPlace(choices.length)
   const stackMotion = {
     transform: [{ translateY: shift }],
@@ -453,94 +451,103 @@ function WheelColumnLane({
   )
 }
 
-const looks = StyleSheet.create({
-  panel: {
-    alignSelf: 'stretch',
-    backgroundColor: theme.background,
-    borderColor: theme.border,
-    borderRadius: theme.radiusLarge,
-    borderWidth: 1,
-    overflow: 'hidden',
-    width: '100%',
-  },
-  toolbar: {
-    alignItems: 'center',
-    borderBottomColor: theme.border,
-    borderBottomWidth: 1,
-    flexDirection: 'row',
-    gap: theme.actionGap,
-    justifyContent: 'space-between',
-    paddingHorizontal: theme.buttonPaddingSmall,
-    paddingVertical: theme.actionGap,
-  },
-  slotStart: {
-    alignItems: 'flex-start',
-    minWidth: TOOLBAR_SLOT,
-  },
-  slotEnd: {
-    alignItems: 'flex-end',
-    minWidth: TOOLBAR_SLOT,
-  },
-  title: {
-    color: theme.foreground,
-    flex: 1,
-    fontSize: theme.labelSize,
-    fontWeight: '600',
-    textAlign: 'center',
-  },
-  lanes: {
-    flexDirection: 'row',
-    gap: theme.actionGap,
-    paddingBottom: theme.dialogGap,
-    paddingHorizontal: theme.buttonPaddingHorizontal,
-    paddingTop: theme.actionGap,
-  },
-  lane: {
-    flexBasis: 0,
-    flexShrink: 1,
-    height: LANE_HEIGHT,
-    overflow: 'hidden',
-  },
-  laneShort: {
-    flexGrow: 1,
-  },
-  laneWide: {
-    flexGrow: 2,
-  },
-  restBand: {
-    backgroundColor: theme.secondary,
-    borderBottomWidth: 1,
-    borderColor: theme.border,
-    borderTopWidth: 1,
-    height: CHOICE_HEIGHT,
-    left: 0,
-    position: 'absolute',
-    right: 0,
-    top: CENTER_OFFSET,
-  },
-  stack: {
-    paddingTop: CENTER_OFFSET,
-  },
-  choiceLabel: {
-    fontSize: theme.labelSize,
-    height: CHOICE_HEIGHT,
-    lineHeight: CHOICE_HEIGHT,
-    paddingHorizontal: theme.captionGap,
-    textAlign: 'center',
-  },
-  choiceResting: {
-    color: theme.foreground,
-    fontSize: theme.bodySize,
-    fontWeight: '600',
-  },
-  choiceNear: {
-    color: theme.mutedForeground,
-  },
-  choiceFar: {
-    color: theme.mutedForeground,
-    opacity: FAR_CHOICE_OPACITY,
-  },
-})
+function describeLooks(theme: Theme) {
+  const choiceHeight = theme.controlHeight
+  const centerOffset = choiceHeight * CENTER_SLOT
+
+  const looks = StyleSheet.create({
+    panel: {
+      alignSelf: 'stretch',
+      backgroundColor: theme.background,
+      borderColor: theme.border,
+      borderRadius: theme.radiusLarge,
+      borderWidth: 1,
+      overflow: 'hidden',
+      width: '100%',
+    },
+    toolbar: {
+      alignItems: 'center',
+      borderBottomColor: theme.border,
+      borderBottomWidth: 1,
+      flexDirection: 'row',
+      gap: theme.actionGap,
+      justifyContent: 'space-between',
+      paddingHorizontal: theme.buttonPaddingSmall,
+      paddingVertical: theme.actionGap,
+    },
+    slotStart: {
+      alignItems: 'flex-start',
+      minWidth: TOOLBAR_SLOT,
+    },
+    slotEnd: {
+      alignItems: 'flex-end',
+      minWidth: TOOLBAR_SLOT,
+    },
+    title: {
+      color: theme.foreground,
+      flex: 1,
+      fontSize: theme.labelSize,
+      fontWeight: '600',
+      textAlign: 'center',
+    },
+    lanes: {
+      flexDirection: 'row',
+      gap: theme.actionGap,
+      paddingBottom: theme.dialogGap,
+      paddingHorizontal: theme.buttonPaddingHorizontal,
+      paddingTop: theme.actionGap,
+    },
+    lane: {
+      flexBasis: 0,
+      flexShrink: 1,
+      height: choiceHeight * VISIBLE_CHOICE_COUNT,
+      overflow: 'hidden',
+    },
+    laneShort: {
+      flexGrow: 1,
+    },
+    laneWide: {
+      flexGrow: 2,
+    },
+    restBand: {
+      backgroundColor: theme.secondary,
+      borderBottomWidth: 1,
+      borderColor: theme.border,
+      borderTopWidth: 1,
+      height: choiceHeight,
+      left: 0,
+      position: 'absolute',
+      right: 0,
+      top: centerOffset,
+    },
+    stack: {
+      paddingTop: centerOffset,
+    },
+    choiceLabel: {
+      fontSize: theme.labelSize,
+      height: choiceHeight,
+      lineHeight: choiceHeight,
+      paddingHorizontal: theme.captionGap,
+      textAlign: 'center',
+    },
+    choiceResting: {
+      color: theme.foreground,
+      fontSize: theme.bodySize,
+      fontWeight: '600',
+    },
+    choiceNear: {
+      color: theme.mutedForeground,
+    },
+    choiceFar: {
+      color: theme.mutedForeground,
+      opacity: FAR_CHOICE_OPACITY,
+    },
+  })
+
+  return looks
+}
+
+type Looks = ReturnType<typeof describeLooks>
 
 // The place a column rests on after a drag.
 // travel is how far the wheel has moved toward later choices.
@@ -586,6 +593,13 @@ function pickLastPlace(choiceCount: number): number {
   }
 
   return choiceCount - 1
+}
+
+function clampChoicePlace(place: number, choiceCount: number): number {
+  const lastPlace = pickLastPlace(choiceCount)
+  const placeUpToLast = Math.min(place, lastPlace)
+
+  return Math.max(placeUpToLast, 0)
 }
 
 function clampWheelTravel(
@@ -771,12 +785,8 @@ function pickRestingChoice(
   choices: readonly WheelChoice[],
   place: number,
 ): WheelChoice {
-  const clamped = pickWheelRest(
-    place * CHOICE_HEIGHT,
-    choices.length,
-    CHOICE_HEIGHT,
-  )
-  const choice = choices[clamped]
+  const restingPlace = clampChoicePlace(place, choices.length)
+  const choice = choices[restingPlace]
   const isMissing = choice == null
 
   if (isMissing) {
@@ -800,7 +810,7 @@ function pickChoiceAt(
   return choice
 }
 
-function pickLaneShare(choices: readonly WheelChoice[]) {
+function pickLaneShare(choices: readonly WheelChoice[], looks: Looks) {
   const longestLabel = pickLongestLabel(choices)
   const isShortLane = longestLabel.length <= SHORT_LABEL_LENGTH
 
@@ -836,7 +846,7 @@ function pickLaneLabel(choice: WheelChoice | null): string | null {
   return choice.label
 }
 
-function pickChoiceLook(distance: number) {
+function pickChoiceLook(distance: number, looks: Looks) {
   const isResting = distance == 0
 
   if (isResting) {
@@ -861,3 +871,5 @@ function pickPanHandlers(pan: ReturnType<typeof PanResponder.create> | null) {
 
   return pan.panHandlers
 }
+
+prepareLooks(describeLooks)

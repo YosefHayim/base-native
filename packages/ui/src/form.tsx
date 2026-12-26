@@ -9,7 +9,8 @@ import {
 } from 'react-native'
 
 import { Entrance, type EntrancePreset } from './entrance'
-import { theme } from './theme'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks } from './theme-provider'
 
 interface FormFieldShare {
   name: string
@@ -59,6 +60,8 @@ interface FormMessageProps {
 }
 
 export function Form({ children, style, entrance = 'rise' }: FormProps) {
+  const looks = useLooks(describeLooks)
+
   return (
     <Entrance preset={entrance} style={[looks.column, style]}>
       <View style={[looks.column, looks.rows, style]}>{children}</View>
@@ -79,10 +82,13 @@ export function FormField({ name, error = null, children }: FormFieldProps) {
 }
 
 export function FormItem({ children, style }: FormItemProps) {
+  const looks = useLooks(describeLooks)
+
   return <View style={[looks.item, style]}>{children}</View>
 }
 
 export function FormLabel({ children, style }: FormLabelProps) {
+  const looks = useLooks(describeLooks)
   const fieldShare = useFormField()
 
   const isErrorMissing = fieldShare.error == null
@@ -116,6 +122,7 @@ export function FormControl({ children, style }: FormControlProps) {
 }
 
 export function FormDescription({ children, style }: FormDescriptionProps) {
+  const looks = useLooks(describeLooks)
   const isChildrenMissing = children == null
 
   if (isChildrenMissing) {
@@ -126,6 +133,7 @@ export function FormDescription({ children, style }: FormDescriptionProps) {
 }
 
 function FormMessageFromField({ style }: FormMessageFromFieldProps) {
+  const looks = useLooks(describeLooks)
   const fieldShare = useFormField()
 
   const isErrorMissing = fieldShare.error == null
@@ -138,6 +146,7 @@ function FormMessageFromField({ style }: FormMessageFromFieldProps) {
 }
 
 export function FormMessage({ children, style }: FormMessageProps) {
+  const looks = useLooks(describeLooks)
   const isChildrenMissing = children == null
 
   if (isChildrenMissing) {
@@ -149,44 +158,48 @@ export function FormMessage({ children, style }: FormMessageProps) {
 
 const FULL_WIDTH = '100%'
 
-const looks = StyleSheet.create({
-  column: {
-    flexDirection: 'column',
-    width: FULL_WIDTH,
-  },
-  rows: {
-    gap: theme.dialogGap,
-  },
-  item: {
-    flexDirection: 'column',
-    gap: theme.captionGap,
-    width: FULL_WIDTH,
-  },
-  label: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-    fontWeight: '500',
-  },
-  labelRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    alignSelf: 'flex-start',
-    gap: theme.actionGap,
-  },
-  labelError: {
-    color: theme.destructive,
-    flexShrink: 1,
-    fontSize: theme.labelSize,
-  },
-  description: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
-  },
-  message: {
-    color: theme.destructive,
-    fontSize: theme.labelSize,
-  },
-})
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    column: {
+      flexDirection: 'column',
+      width: FULL_WIDTH,
+    },
+    rows: {
+      gap: theme.dialogGap,
+    },
+    item: {
+      flexDirection: 'column',
+      gap: theme.captionGap,
+      width: FULL_WIDTH,
+    },
+    label: {
+      color: theme.foreground,
+      fontSize: theme.labelSize,
+      fontWeight: '500',
+    },
+    labelRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      alignSelf: 'flex-start',
+      gap: theme.actionGap,
+    },
+    labelError: {
+      color: theme.destructive,
+      flexShrink: 1,
+      fontSize: theme.labelSize,
+    },
+    description: {
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+    },
+    message: {
+      color: theme.destructive,
+      fontSize: theme.labelSize,
+    },
+  })
+
+  return looks
+}
 
 export function useFormField(): FormFieldShare {
   const fieldShare = useContext(sharedFormField)
@@ -201,3 +214,5 @@ export function useFormField(): FormFieldShare {
 }
 
 const sharedFormField = createContext<FormFieldShare | null>(null)
+
+prepareLooks(describeLooks)

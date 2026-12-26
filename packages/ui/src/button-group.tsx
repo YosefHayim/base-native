@@ -14,7 +14,8 @@ import {
   sharedButtonJoint,
 } from './button-joint'
 import { Entrance, type EntrancePreset } from './entrance'
-import { theme } from './theme'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
 export type ButtonGroupOrientation = 'horizontal' | 'vertical'
 
@@ -43,13 +44,13 @@ interface ButtonGroupSeparatorProps {
   style?: StyleProp<ViewStyle>
 }
 
-type ButtonGroupDirection =
-  (typeof looks)['groupHorizontal'] | (typeof looks)['groupVertical']
+type ButtonGroupDirection = Looks['groupHorizontal'] | Looks['groupVertical']
 
 type ButtonGroupSeparatorAxis =
-  (typeof looks)['separatorVertical'] | (typeof looks)['separatorHorizontal']
+  Looks['separatorVertical'] | Looks['separatorHorizontal']
 
 function ButtonGroupTextChild({ children }: ButtonGroupTextChildProps) {
+  const looks = useLooks(describeLooks)
   const isStringChild = typeof children == 'string'
 
   if (isStringChild) {
@@ -65,7 +66,9 @@ export function ButtonGroup({
   style,
   entrance = 'rise',
 }: ButtonGroupProps) {
-  const chosenDirection = pickButtonGroupDirection(orientation)
+  const looks = useLooks(describeLooks)
+  const theme = useTheme()
+  const chosenDirection = pickButtonGroupDirection(orientation, looks)
   const childList = Children.toArray(children)
 
   // Any other control draws its own border, so it would sit inside a second one.
@@ -77,7 +80,7 @@ export function ButtonGroup({
     )
   }
 
-  const partHeight = readPartHeight(childList)
+  const partHeight = readPartHeight(childList, theme)
   const joinedChildren = childList.map(function joinChild(child, position) {
     if (isSeparator(child)) {
       return child
@@ -85,7 +88,7 @@ export function ButtonGroup({
 
     const previousChild = childList[position - 1]
     const needsOwnRule = position > 0 && isSeparator(previousChild) == false
-    const ruleLook = pickOwnRule(orientation, needsOwnRule)
+    const ruleLook = pickOwnRule(orientation, needsOwnRule, looks)
     const childKey = readChildKey(child, position)
 
     const joint = {
@@ -130,10 +133,10 @@ function isGroupPart(child: ReactNode): boolean {
 }
 
 // Text is as tall as the buttons beside it, less the group's outline.
-function readPartHeight(childList: ReactNode[]): number {
+function readPartHeight(childList: ReactNode[], theme: Theme): number {
   for (const child of childList) {
     if (isValidElement<ButtonProps>(child) && child.type == Button) {
-      return readButtonHeight(child.props.size) - RULE_THICKNESS * 2
+      return readButtonHeight(theme, child.props.size) - RULE_THICKNESS * 2
     }
   }
 
@@ -151,6 +154,7 @@ function readChildKey(child: ReactNode, position: number) {
 function pickOwnRule(
   orientation: ButtonGroupOrientation,
   needsOwnRule: boolean,
+  looks: Looks,
 ): StyleProp<ViewStyle> {
   if (needsOwnRule == false) {
     return null
@@ -164,8 +168,10 @@ function pickOwnRule(
 }
 
 export function ButtonGroupText({ children, style }: ButtonGroupTextProps) {
+  const looks = useLooks(describeLooks)
+  const theme = useTheme()
   const joint = useContext(sharedButtonJoint)
-  const joinedLook = pickJoinedText(joint)
+  const joinedLook = pickJoinedText(joint, looks, theme)
 
   return (
     <View style={[looks.row, joinedLook, style]}>
@@ -174,12 +180,16 @@ export function ButtonGroupText({ children, style }: ButtonGroupTextProps) {
   )
 }
 
-function pickJoinedText(joint: ButtonJoint | null): StyleProp<ViewStyle> {
+function pickJoinedText(
+  joint: ButtonJoint | null,
+  looks: Looks,
+  theme: Theme,
+): StyleProp<ViewStyle> {
   if (joint == null) {
     return null
   }
 
-  const joinedLook = readJoinedLook(joint)
+  const joinedLook = readJoinedLook(joint, theme)
 
   const partSize = { minHeight: joint.partHeight }
 
@@ -190,72 +200,80 @@ export function ButtonGroupSeparator({
   orientation = 'vertical',
   style,
 }: ButtonGroupSeparatorProps) {
-  const chosenAxis = pickButtonGroupSeparatorAxis(orientation)
+  const looks = useLooks(describeLooks)
+  const chosenAxis = pickButtonGroupSeparatorAxis(orientation, looks)
 
   return <View style={[looks.separator, chosenAxis, style]} />
 }
 
 const RULE_THICKNESS = 1
 
-const looks = StyleSheet.create({
-  group: {
-    alignSelf: 'flex-start',
-    maxWidth: '100%',
-    borderWidth: RULE_THICKNESS,
-    borderColor: theme.border,
-    borderRadius: theme.radiusMedium,
-    backgroundColor: theme.background,
-  },
-  cell: {
-    flexShrink: 1,
-    borderColor: theme.input,
-  },
-  joinedRow: {
-    flexGrow: 1,
-  },
-  ruleBefore: {
-    borderStartWidth: RULE_THICKNESS,
-  },
-  ruleAbove: {
-    borderTopWidth: RULE_THICKNESS,
-  },
-  groupHorizontal: {
-    flexDirection: 'row',
-    alignItems: 'stretch',
-  },
-  groupVertical: {
-    flexDirection: 'column',
-    alignItems: 'stretch',
-  },
-  row: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderWidth: RULE_THICKNESS,
-    borderColor: theme.border,
-    backgroundColor: theme.secondary,
-    paddingHorizontal: theme.buttonPaddingHorizontal,
-    borderRadius: theme.radiusMedium,
-  },
-  label: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-    fontWeight: '500',
-  },
-  separator: {
-    alignSelf: 'stretch',
-    backgroundColor: theme.input,
-  },
-  separatorVertical: {
-    width: RULE_THICKNESS,
-  },
-  separatorHorizontal: {
-    height: RULE_THICKNESS,
-  },
-})
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    group: {
+      alignSelf: 'flex-start',
+      maxWidth: '100%',
+      borderWidth: RULE_THICKNESS,
+      borderColor: theme.border,
+      borderRadius: theme.radiusMedium,
+      backgroundColor: theme.background,
+    },
+    cell: {
+      flexShrink: 1,
+      borderColor: theme.input,
+    },
+    joinedRow: {
+      flexGrow: 1,
+    },
+    ruleBefore: {
+      borderStartWidth: RULE_THICKNESS,
+    },
+    ruleAbove: {
+      borderTopWidth: RULE_THICKNESS,
+    },
+    groupHorizontal: {
+      flexDirection: 'row',
+      alignItems: 'stretch',
+    },
+    groupVertical: {
+      flexDirection: 'column',
+      alignItems: 'stretch',
+    },
+    row: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'center',
+      borderWidth: RULE_THICKNESS,
+      borderColor: theme.border,
+      backgroundColor: theme.secondary,
+      paddingHorizontal: theme.buttonPaddingHorizontal,
+      borderRadius: theme.radiusMedium,
+    },
+    label: {
+      color: theme.foreground,
+      fontSize: theme.labelSize,
+      fontWeight: '500',
+    },
+    separator: {
+      alignSelf: 'stretch',
+      backgroundColor: theme.input,
+    },
+    separatorVertical: {
+      width: RULE_THICKNESS,
+    },
+    separatorHorizontal: {
+      height: RULE_THICKNESS,
+    },
+  })
+
+  return looks
+}
+
+type Looks = ReturnType<typeof describeLooks>
 
 function pickButtonGroupDirection(
   orientation: ButtonGroupOrientation,
+  looks: Looks,
 ): ButtonGroupDirection {
   switch (orientation) {
     case 'horizontal':
@@ -268,6 +286,7 @@ function pickButtonGroupDirection(
 
 function pickButtonGroupSeparatorAxis(
   orientation: ButtonGroupOrientation,
+  looks: Looks,
 ): ButtonGroupSeparatorAxis {
   switch (orientation) {
     case 'horizontal':
@@ -277,3 +296,5 @@ function pickButtonGroupSeparatorAxis(
       return looks.separatorVertical
   }
 }
+
+prepareLooks(describeLooks)

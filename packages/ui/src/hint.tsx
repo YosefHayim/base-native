@@ -15,7 +15,8 @@ import {
 } from 'react-native'
 
 import { Entrance, type EntrancePreset } from './entrance'
-import { theme } from './theme'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks } from './theme-provider'
 import { useControlledOpen } from './use-controlled-open'
 
 export type HintPressPlace = 'page' | 'control' | 'callout'
@@ -70,6 +71,7 @@ export function Hint({
   onOpenChange,
   entrance = 'rise',
 }: HintProps) {
+  const looks = useLooks(describeLooks)
   const { isOpen, changeOpen } = useControlledOpen(
     open,
     defaultOpen,
@@ -175,6 +177,8 @@ function HintCallout({
   message,
   onCalloutTap,
 }: HintCalloutProps) {
+  const looks = useLooks(describeLooks)
+
   if (isHidden) {
     return null
   }
@@ -222,6 +226,7 @@ function readInBuiltPage() {
 }
 
 function HintPageCatcher({ isOpen, onPageTap }: HintPageCatcherProps) {
+  const looks = useLooks(describeLooks)
   // A web page built ahead of time cannot hold a modal, so there it waits for the screen.
   const isOnScreen = useSyncExternalStore(
     subscribeToNothing,
@@ -246,42 +251,46 @@ const tailTurn = '45deg'
 const HINT_CALLOUT_MAX_WIDTH = 240
 const MESSAGE_LINE_HEIGHT = 20
 
-const looks = StyleSheet.create({
-  anchor: {
-    alignItems: 'flex-start',
-    alignSelf: 'flex-start',
-  },
-  callout: {
-    alignSelf: 'flex-start',
-    backgroundColor: theme.foreground,
-    borderRadius: theme.radiusMedium,
-    marginBottom: theme.buttonPaddingSmall,
-    maxWidth: HINT_CALLOUT_MAX_WIDTH,
-    paddingHorizontal: theme.buttonPaddingSmall,
-    paddingVertical: theme.actionGap,
-  },
-  messageWords: {
-    color: theme.background,
-    fontSize: theme.labelSize,
-    fontWeight: '500',
-    lineHeight: MESSAGE_LINE_HEIGHT,
-  },
-  tail: {
-    backgroundColor: theme.foreground,
-    bottom: -tailOutset,
-    height: TAIL_SIDE,
-    left: '50%',
-    marginLeft: -tailOutset,
-    position: 'absolute',
-    transform: [{ rotate: tailTurn }],
-    width: TAIL_SIDE,
-  },
-  pageCatcher: {
-    ...StyleSheet.absoluteFill,
-    backgroundColor: theme.transparent,
-    flex: 1,
-  },
-})
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    anchor: {
+      alignItems: 'flex-start',
+      alignSelf: 'flex-start',
+    },
+    callout: {
+      alignSelf: 'flex-start',
+      backgroundColor: theme.foreground,
+      borderRadius: theme.radiusMedium,
+      marginBottom: theme.buttonPaddingSmall,
+      maxWidth: HINT_CALLOUT_MAX_WIDTH,
+      paddingHorizontal: theme.buttonPaddingSmall,
+      paddingVertical: theme.actionGap,
+    },
+    messageWords: {
+      color: theme.background,
+      fontSize: theme.labelSize,
+      fontWeight: '500',
+      lineHeight: MESSAGE_LINE_HEIGHT,
+    },
+    tail: {
+      backgroundColor: theme.foreground,
+      bottom: -tailOutset,
+      height: TAIL_SIDE,
+      left: '50%',
+      marginLeft: -tailOutset,
+      position: 'absolute',
+      transform: [{ rotate: tailTurn }],
+      width: TAIL_SIDE,
+    },
+    pageCatcher: {
+      ...StyleSheet.absoluteFill,
+      backgroundColor: theme.transparent,
+      flex: 1,
+    },
+  })
+
+  return looks
+}
 
 function pickMember(host: object, memberName: string): unknown {
   const member: unknown = Reflect.get(host, memberName)
@@ -337,3 +346,5 @@ function findPageTarget(): PageTarget | null {
 
   return documentHost
 }
+
+prepareLooks(describeLooks)

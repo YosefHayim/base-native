@@ -9,7 +9,8 @@ import {
 } from 'react-native'
 
 import { Entrance, type EntrancePreset } from './entrance'
-import { theme } from './theme'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks } from './theme-provider'
 
 type BubbleVariant =
   | 'default'
@@ -26,31 +27,29 @@ type BubbleSide = 'top' | 'bottom'
 
 interface BubbleLook {
   plate:
-    | (typeof looks)['defaultPlate']
-    | (typeof looks)['secondaryPlate']
-    | (typeof looks)['mutedPlate']
-    | (typeof looks)['tintedPlate']
-    | (typeof looks)['outlinePlate']
-    | (typeof looks)['ghostPlate']
-    | (typeof looks)['destructivePlate']
+    | Looks['defaultPlate']
+    | Looks['secondaryPlate']
+    | Looks['mutedPlate']
+    | Looks['tintedPlate']
+    | Looks['outlinePlate']
+    | Looks['ghostPlate']
+    | Looks['destructivePlate']
   label:
-    | (typeof looks)['defaultLabel']
-    | (typeof looks)['secondaryLabel']
-    | (typeof looks)['mutedLabel']
-    | (typeof looks)['tintedLabel']
-    | (typeof looks)['outlineLabel']
-    | (typeof looks)['ghostLabel']
-    | (typeof looks)['destructiveLabel']
-  width: (typeof looks)['cappedWidth'] | (typeof looks)['fullWidth']
+    | Looks['defaultLabel']
+    | Looks['secondaryLabel']
+    | Looks['mutedLabel']
+    | Looks['tintedLabel']
+    | Looks['outlineLabel']
+    | Looks['ghostLabel']
+    | Looks['destructiveLabel']
+  width: Looks['cappedWidth'] | Looks['fullWidth']
 }
 
-type BubbleAlignLook = (typeof looks)['alignStart'] | (typeof looks)['alignEnd']
+type BubbleAlignLook = Looks['alignStart'] | Looks['alignEnd']
 
-type BubbleSideLook =
-  (typeof looks)['reactionsTop'] | (typeof looks)['reactionsBottom']
+type BubbleSideLook = Looks['reactionsTop'] | Looks['reactionsBottom']
 
-type BubbleReactionsAlignLook =
-  (typeof looks)['reactionsStart'] | (typeof looks)['reactionsEnd']
+type BubbleReactionsAlignLook = Looks['reactionsStart'] | Looks['reactionsEnd']
 
 interface BubbleTextProps {
   children: ReactNode
@@ -93,6 +92,8 @@ function BubbleText({ children, labelLook }: BubbleTextProps) {
 }
 
 export function BubbleGroup({ children, style }: BubbleGroupProps) {
+  const looks = useLooks(describeLooks)
+
   return <View style={[looks.group, style]}>{children}</View>
 }
 
@@ -103,8 +104,9 @@ export function Bubble({
   style,
   entrance = 'rise',
 }: BubbleProps) {
-  const chosenLook = pickBubbleLook(variant)
-  const chosenAlign = pickBubbleAlign(align)
+  const looks = useLooks(describeLooks)
+  const chosenLook = pickBubbleLook(variant, looks)
+  const chosenAlign = pickBubbleAlign(align, looks)
   const bubbleLook = [looks.bubble, chosenAlign, chosenLook.width, style]
 
   return (
@@ -117,8 +119,9 @@ export function Bubble({
 }
 
 export function BubbleContent({ children, style }: BubbleContentProps) {
+  const looks = useLooks(describeLooks)
   const variant = useContext(sharedBubbleVariant)
-  const chosenLook = pickBubbleLook(variant)
+  const chosenLook = pickBubbleLook(variant, looks)
   const contentLook = [looks.content, chosenLook.plate, style]
   const messageLook = [looks.message, chosenLook.label]
 
@@ -135,8 +138,9 @@ export function BubbleReactions({
   align = 'end',
   style,
 }: BubbleReactionsProps) {
-  const sideLook = pickReactionsSide(side)
-  const alignLook = pickReactionsAlign(align)
+  const looks = useLooks(describeLooks)
+  const sideLook = pickReactionsSide(side, looks)
+  const alignLook = pickReactionsAlign(align, looks)
   const reactionsLook = [looks.reactions, sideLook, alignLook, style]
 
   return (
@@ -154,121 +158,127 @@ const reactionAboveMessage = 1
 const reactionHangOut = '75%'
 const reactionHangUp = '-75%'
 
-const looks = StyleSheet.create({
-  group: {
-    flexDirection: 'column',
-    alignSelf: 'stretch',
-    minWidth: 0,
-    gap: theme.actionGap,
-  },
-  bubble: {
-    flexDirection: 'column',
-    // A long message can shrink to the width cap.
-    minWidth: 0,
-  },
-  cappedWidth: {
-    maxWidth: bubbleMaxWidth,
-  },
-  fullWidth: {
-    alignSelf: 'stretch',
-  },
-  alignStart: {
-    alignSelf: 'flex-start',
-  },
-  alignEnd: {
-    alignSelf: 'flex-end',
-  },
-  content: {
-    overflow: 'hidden',
-    borderRadius: theme.radiusLarge,
-    padding: theme.fieldPaddingHorizontal,
-  },
-  message: {
-    flexShrink: 1,
-    fontSize: theme.labelSize,
-    lineHeight: 20,
-  },
-  defaultPlate: {
-    backgroundColor: theme.primary,
-  },
-  defaultLabel: {
-    color: theme.primaryForeground,
-  },
-  secondaryPlate: {
-    backgroundColor: theme.secondary,
-  },
-  secondaryLabel: {
-    color: theme.secondaryForeground,
-  },
-  mutedPlate: {
-    backgroundColor: theme.secondary,
-  },
-  mutedLabel: {
-    color: theme.foreground,
-  },
-  tintedPlate: {
-    backgroundColor: theme.accent,
-  },
-  tintedLabel: {
-    color: theme.foreground,
-  },
-  outlinePlate: {
-    backgroundColor: theme.background,
-    borderColor: theme.border,
-    borderWidth: outlineBorderWidth,
-  },
-  outlineLabel: {
-    color: theme.foreground,
-  },
-  ghostPlate: {
-    backgroundColor: theme.transparent,
-  },
-  ghostLabel: {
-    color: theme.foreground,
-  },
-  destructivePlate: {
-    backgroundColor: theme.secondary,
-  },
-  destructiveLabel: {
-    color: theme.destructive,
-  },
-  reactions: {
-    position: 'absolute',
-    zIndex: reactionAboveMessage,
-    flexDirection: 'row',
-    flexShrink: 0,
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: theme.secondary,
-    // A ring in the page colour cuts the reaction out of the bubble under it.
-    borderWidth: theme.switchInset,
-    borderColor: theme.background,
-    borderRadius: theme.radiusLarge,
-    gap: theme.captionGap,
-    paddingHorizontal: theme.captionGap,
-    paddingVertical: theme.switchInset,
-  },
-  reactionsTop: {
-    top: 0,
-    transform: [{ translateY: reactionHangUp }],
-  },
-  reactionsBottom: {
-    bottom: 0,
-    transform: [{ translateY: reactionHangOut }],
-  },
-  reactionsStart: {
-    start: theme.fieldPaddingHorizontal,
-  },
-  reactionsEnd: {
-    end: theme.fieldPaddingHorizontal,
-  },
-  reactionLabel: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-  },
-})
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    group: {
+      flexDirection: 'column',
+      alignSelf: 'stretch',
+      minWidth: 0,
+      gap: theme.actionGap,
+    },
+    bubble: {
+      flexDirection: 'column',
+      // A long message can shrink to the width cap.
+      minWidth: 0,
+    },
+    cappedWidth: {
+      maxWidth: bubbleMaxWidth,
+    },
+    fullWidth: {
+      alignSelf: 'stretch',
+    },
+    alignStart: {
+      alignSelf: 'flex-start',
+    },
+    alignEnd: {
+      alignSelf: 'flex-end',
+    },
+    content: {
+      overflow: 'hidden',
+      borderRadius: theme.radiusLarge,
+      padding: theme.fieldPaddingHorizontal,
+    },
+    message: {
+      flexShrink: 1,
+      fontSize: theme.labelSize,
+      lineHeight: 20,
+    },
+    defaultPlate: {
+      backgroundColor: theme.primary,
+    },
+    defaultLabel: {
+      color: theme.primaryForeground,
+    },
+    secondaryPlate: {
+      backgroundColor: theme.secondary,
+    },
+    secondaryLabel: {
+      color: theme.secondaryForeground,
+    },
+    mutedPlate: {
+      backgroundColor: theme.secondary,
+    },
+    mutedLabel: {
+      color: theme.foreground,
+    },
+    tintedPlate: {
+      backgroundColor: theme.accent,
+    },
+    tintedLabel: {
+      color: theme.foreground,
+    },
+    outlinePlate: {
+      backgroundColor: theme.background,
+      borderColor: theme.border,
+      borderWidth: outlineBorderWidth,
+    },
+    outlineLabel: {
+      color: theme.foreground,
+    },
+    ghostPlate: {
+      backgroundColor: theme.transparent,
+    },
+    ghostLabel: {
+      color: theme.foreground,
+    },
+    destructivePlate: {
+      backgroundColor: theme.secondary,
+    },
+    destructiveLabel: {
+      color: theme.destructive,
+    },
+    reactions: {
+      position: 'absolute',
+      zIndex: reactionAboveMessage,
+      flexDirection: 'row',
+      flexShrink: 0,
+      alignItems: 'center',
+      justifyContent: 'center',
+      backgroundColor: theme.secondary,
+      // A ring in the page colour cuts the reaction out of the bubble under it.
+      borderWidth: theme.switchInset,
+      borderColor: theme.background,
+      borderRadius: theme.radiusLarge,
+      gap: theme.captionGap,
+      paddingHorizontal: theme.captionGap,
+      paddingVertical: theme.switchInset,
+    },
+    reactionsTop: {
+      top: 0,
+      transform: [{ translateY: reactionHangUp }],
+    },
+    reactionsBottom: {
+      bottom: 0,
+      transform: [{ translateY: reactionHangOut }],
+    },
+    reactionsStart: {
+      start: theme.fieldPaddingHorizontal,
+    },
+    reactionsEnd: {
+      end: theme.fieldPaddingHorizontal,
+    },
+    reactionLabel: {
+      color: theme.foreground,
+      fontSize: theme.labelSize,
+    },
+  })
 
-function pickBubbleLook(variant: BubbleVariant): BubbleLook {
+  return looks
+}
+
+type Looks = ReturnType<typeof describeLooks>
+
+function pickBubbleLook(variant: BubbleVariant, looks: Looks): BubbleLook {
   switch (variant) {
     case 'default':
       return {
@@ -321,7 +331,7 @@ function pickBubbleLook(variant: BubbleVariant): BubbleLook {
   }
 }
 
-function pickBubbleAlign(align: BubbleAlign): BubbleAlignLook {
+function pickBubbleAlign(align: BubbleAlign, looks: Looks): BubbleAlignLook {
   switch (align) {
     case 'start':
       return looks.alignStart
@@ -331,7 +341,7 @@ function pickBubbleAlign(align: BubbleAlign): BubbleAlignLook {
   }
 }
 
-function pickReactionsSide(side: BubbleSide): BubbleSideLook {
+function pickReactionsSide(side: BubbleSide, looks: Looks): BubbleSideLook {
   switch (side) {
     case 'top':
       return looks.reactionsTop
@@ -341,7 +351,10 @@ function pickReactionsSide(side: BubbleSide): BubbleSideLook {
   }
 }
 
-function pickReactionsAlign(align: BubbleAlign): BubbleReactionsAlignLook {
+function pickReactionsAlign(
+  align: BubbleAlign,
+  looks: Looks,
+): BubbleReactionsAlignLook {
   switch (align) {
     case 'start':
       return looks.reactionsStart
@@ -353,3 +366,5 @@ function pickReactionsAlign(align: BubbleAlign): BubbleReactionsAlignLook {
 
 // A View does not pass color down to its text.
 const sharedBubbleVariant = createContext<BubbleVariant>('default')
+
+prepareLooks(describeLooks)

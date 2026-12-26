@@ -7,7 +7,8 @@ import {
 } from 'react-native'
 
 import { Entrance, type EntrancePreset } from './entrance'
-import { theme } from './theme'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
 interface TextareaProps {
   value?: string
@@ -35,12 +36,14 @@ export function Textarea({
   style,
   entrance = 'rise',
 }: TextareaProps) {
+  const looks = useLooks(describeLooks)
+  const theme = useTheme()
   const [isFocused, setIsFocused] = useState(false)
   const isFieldDisabled = disabled
   const isEditable = isFieldDisabled == false
-  const focusLook = pickFocusLook(isFocused)
-  const invalidLook = pickInvalidLook(invalid)
-  const disabledLook = pickDisabledLook(isFieldDisabled)
+  const focusLook = pickFocusLook(isFocused, looks)
+  const invalidLook = pickInvalidLook(invalid, looks)
+  const disabledLook = pickDisabledLook(isFieldDisabled, looks)
 
   const withTyped = includeTyped({}, value)
   const withDefault = includeDefault(withTyped, defaultValue)
@@ -75,47 +78,53 @@ const textareaMinHeight = 64
 const textareaBorderWidth = 1
 const textareaLineHeight = 20
 
-const looks = StyleSheet.create({
-  fill: {
-    width: '100%',
-  },
-  field: {
-    width: '100%',
-    minHeight: textareaMinHeight,
-    borderWidth: textareaBorderWidth,
-    borderColor: theme.input,
-    borderRadius: theme.radiusMedium,
-    backgroundColor: theme.background,
-    paddingHorizontal: theme.fieldPaddingHorizontal,
-    paddingVertical: theme.actionGap,
-    fontSize: theme.labelSize,
-    lineHeight: textareaLineHeight,
-    color: theme.foreground,
-    // Android centers a multiline field unless the text starts at the top.
-    textAlignVertical: 'top',
-    // The ring below replaces the browser's own focus outline.
-    outlineStyle: 'solid',
-    outlineWidth: 0,
-  },
-  focused: {
-    borderColor: theme.ring,
-    boxShadow: [
-      {
-        offsetX: 0,
-        offsetY: 0,
-        blurRadius: 0,
-        spreadDistance: theme.focusRingWidth,
-        color: theme.focusRing,
-      },
-    ],
-  },
-  invalid: {
-    borderColor: theme.destructive,
-  },
-  disabled: {
-    opacity: theme.disabledOpacity,
-  },
-})
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    fill: {
+      width: '100%',
+    },
+    field: {
+      width: '100%',
+      minHeight: textareaMinHeight,
+      borderWidth: textareaBorderWidth,
+      borderColor: theme.input,
+      borderRadius: theme.radiusMedium,
+      backgroundColor: theme.background,
+      paddingHorizontal: theme.fieldPaddingHorizontal,
+      paddingVertical: theme.actionGap,
+      fontSize: theme.labelSize,
+      lineHeight: textareaLineHeight,
+      color: theme.foreground,
+      // Android centers a multiline field unless the text starts at the top.
+      textAlignVertical: 'top',
+      // The ring below replaces the browser's own focus outline.
+      outlineStyle: 'solid',
+      outlineWidth: 0,
+    },
+    focused: {
+      borderColor: theme.ring,
+      boxShadow: [
+        {
+          offsetX: 0,
+          offsetY: 0,
+          blurRadius: 0,
+          spreadDistance: theme.focusRingWidth,
+          color: theme.focusRing,
+        },
+      ],
+    },
+    invalid: {
+      borderColor: theme.destructive,
+    },
+    disabled: {
+      opacity: theme.disabledOpacity,
+    },
+  })
+
+  return looks
+}
+
+type Looks = ReturnType<typeof describeLooks>
 
 // Leave a missing string off the field so TextInput stays uncontrolled.
 function includeTyped(
@@ -182,7 +191,7 @@ function includePlaceholder(
   }
 }
 
-function pickFocusLook(isFocused: boolean) {
+function pickFocusLook(isFocused: boolean, looks: Looks) {
   if (isFocused) {
     return looks.focused
   }
@@ -190,7 +199,7 @@ function pickFocusLook(isFocused: boolean) {
   return null
 }
 
-function pickInvalidLook(isInvalid: boolean) {
+function pickInvalidLook(isInvalid: boolean, looks: Looks) {
   const isBorderInvalid = isInvalid
 
   if (isBorderInvalid) {
@@ -200,7 +209,7 @@ function pickInvalidLook(isInvalid: boolean) {
   return null
 }
 
-function pickDisabledLook(isDisabled: boolean) {
+function pickDisabledLook(isDisabled: boolean, looks: Looks) {
   const isFieldDisabled = isDisabled
 
   if (isFieldDisabled) {
@@ -209,3 +218,5 @@ function pickDisabledLook(isDisabled: boolean) {
 
   return null
 }
+
+prepareLooks(describeLooks)

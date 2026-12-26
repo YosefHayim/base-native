@@ -15,7 +15,8 @@ import {
 
 import { Button } from './button'
 import { Entrance, type EntrancePreset } from './entrance'
-import { theme } from './theme'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks } from './theme-provider'
 
 type AlertVariant = 'default' | 'destructive'
 type AlertLayout = 'stacked' | 'floating' | 'banner'
@@ -45,11 +46,9 @@ interface AlertTextProps {
 }
 
 interface AlertLook {
-  plate: (typeof looks)['defaultPlate'] | (typeof looks)['destructivePlate']
-  title: (typeof looks)['defaultTitle'] | (typeof looks)['destructiveTitle']
-  description:
-    | (typeof looks)['defaultDescription']
-    | (typeof looks)['destructiveDescription']
+  plate: Looks['defaultPlate'] | Looks['destructivePlate']
+  title: Looks['defaultTitle'] | Looks['destructiveTitle']
+  description: Looks['defaultDescription'] | Looks['destructiveDescription']
 }
 
 interface AlertActionButtonProps {
@@ -108,13 +107,16 @@ function showAlertAction(part: AlertActionPart) {
   )
 }
 
-function createAlertActions({
-  confirmLabel,
-  dismissLabel,
-  layout,
-  onConfirm,
-  onDismiss,
-}: AlertActionFields) {
+function createAlertActions(
+  {
+    confirmLabel,
+    dismissLabel,
+    layout,
+    onConfirm,
+    onDismiss,
+  }: AlertActionFields,
+  looks: Looks,
+) {
   const isStacked = layout == 'stacked'
 
   if (isStacked) {
@@ -147,7 +149,7 @@ function createAlertActions({
       variant: 'primary',
     },
   ]
-  const actionsLook = readActionsLook(layout)
+  const actionsLook = readActionsLook(layout, looks)
 
   return <View style={actionsLook}>{alertActions.map(showAlertAction)}</View>
 }
@@ -159,6 +161,8 @@ function AlertPlate({
   plateLook,
   style,
 }: AlertPlateProps): ReactElement {
+  const looks = useLooks(describeLooks)
+
   switch (layout) {
     case 'stacked':
       return (
@@ -202,14 +206,18 @@ export function Alert({
   variant = 'default',
   entrance = 'rise',
 }: AlertProps) {
-  const chosenLook = pickAlertLook(variant)
-  const actions = createAlertActions({
-    confirmLabel,
-    dismissLabel,
-    layout,
-    onConfirm,
-    onDismiss,
-  })
+  const looks = useLooks(describeLooks)
+  const chosenLook = pickAlertLook(variant, looks)
+  const actions = createAlertActions(
+    {
+      confirmLabel,
+      dismissLabel,
+      layout,
+      onConfirm,
+      onDismiss,
+    },
+    looks,
+  )
 
   return (
     <Entrance preset={entrance}>
@@ -228,8 +236,9 @@ export function Alert({
 }
 
 export function AlertTitle({ children, style }: AlertTextProps) {
+  const looks = useLooks(describeLooks)
   const variant = useContext(sharedAlertVariant)
-  const chosenLook = pickAlertLook(variant)
+  const chosenLook = pickAlertLook(variant, looks)
   const alertTitleLook = [looks.title, chosenLook.title, style]
   const titleLineCount = 1
 
@@ -241,8 +250,9 @@ export function AlertTitle({ children, style }: AlertTextProps) {
 }
 
 export function AlertDescription({ children, style }: AlertTextProps) {
+  const looks = useLooks(describeLooks)
   const variant = useContext(sharedAlertVariant)
-  const chosenLook = pickAlertLook(variant)
+  const chosenLook = pickAlertLook(variant, looks)
   const alertDescriptionLook = [
     looks.description,
     chosenLook.description,
@@ -252,80 +262,89 @@ export function AlertDescription({ children, style }: AlertTextProps) {
   return <Text style={alertDescriptionLook}>{children}</Text>
 }
 
-const defaultColors = pickAlertColors('default')
-const destructiveColors = pickAlertColors('destructive')
 const alertBorderWidth = 1
 const alertTextFlex = 1
-const alertRadius = 12
 const alertLineHeight = 20
 
-const looks = StyleSheet.create({
-  plate: {
-    alignSelf: 'stretch',
-    gap: theme.captionGap,
-    paddingHorizontal: theme.buttonPaddingHorizontal,
-    paddingVertical: theme.buttonPaddingSmall,
-    borderWidth: alertBorderWidth,
-    borderRadius: alertRadius,
-  },
-  defaultPlate: {
-    backgroundColor: defaultColors.backgroundColor,
-    borderColor: defaultColors.borderColor,
-  },
-  destructivePlate: {
-    backgroundColor: destructiveColors.backgroundColor,
-    borderColor: destructiveColors.borderColor,
-  },
-  floating: {
-    paddingHorizontal: theme.dialogPadding,
-    paddingVertical: theme.dialogPadding,
-    gap: theme.dialogGap,
-  },
-  banner: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    width: '100%',
-    gap: theme.dialogGap,
-  },
-  words: {
-    flexGrow: alertTextFlex,
-    flexShrink: alertTextFlex,
-    gap: 2,
-  },
-  actions: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: theme.actionGap,
-  },
-  floatingActions: {
-    alignSelf: 'flex-end',
-  },
-  title: {
-    fontSize: theme.labelSize,
-    fontWeight: '600',
-    lineHeight: alertLineHeight,
-  },
-  description: {
-    fontSize: theme.labelSize,
-    lineHeight: alertLineHeight,
-  },
-  defaultTitle: {
-    color: defaultColors.titleColor,
-  },
-  destructiveTitle: {
-    color: destructiveColors.titleColor,
-  },
-  defaultDescription: {
-    color: defaultColors.descriptionColor,
-  },
-  destructiveDescription: {
-    color: destructiveColors.descriptionColor,
-  },
-})
+function describeLooks(theme: Theme) {
+  const defaultColors = pickAlertColors('default', theme)
+  const destructiveColors = pickAlertColors('destructive', theme)
 
-export function pickAlertColors(variant: AlertVariant): AlertColors {
+  const looks = StyleSheet.create({
+    plate: {
+      alignSelf: 'stretch',
+      gap: theme.captionGap,
+      paddingHorizontal: theme.buttonPaddingHorizontal,
+      paddingVertical: theme.buttonPaddingSmall,
+      borderWidth: alertBorderWidth,
+      borderRadius: theme.radiusNotice,
+    },
+    defaultPlate: {
+      backgroundColor: defaultColors.backgroundColor,
+      borderColor: defaultColors.borderColor,
+    },
+    destructivePlate: {
+      backgroundColor: destructiveColors.backgroundColor,
+      borderColor: destructiveColors.borderColor,
+    },
+    floating: {
+      paddingHorizontal: theme.dialogPadding,
+      paddingVertical: theme.dialogPadding,
+      gap: theme.dialogGap,
+    },
+    banner: {
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      width: '100%',
+      gap: theme.dialogGap,
+    },
+    words: {
+      flexGrow: alertTextFlex,
+      flexShrink: alertTextFlex,
+      gap: 2,
+    },
+    actions: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: theme.actionGap,
+    },
+    floatingActions: {
+      alignSelf: 'flex-end',
+    },
+    title: {
+      fontSize: theme.labelSize,
+      fontWeight: '600',
+      lineHeight: alertLineHeight,
+    },
+    description: {
+      fontSize: theme.labelSize,
+      lineHeight: alertLineHeight,
+    },
+    defaultTitle: {
+      color: defaultColors.titleColor,
+    },
+    destructiveTitle: {
+      color: destructiveColors.titleColor,
+    },
+    defaultDescription: {
+      color: defaultColors.descriptionColor,
+    },
+    destructiveDescription: {
+      color: destructiveColors.descriptionColor,
+    },
+  })
+
+  return looks
+}
+
+type Looks = ReturnType<typeof describeLooks>
+
+export function pickAlertColors(
+  variant: AlertVariant,
+  theme: Theme,
+): AlertColors {
   switch (variant) {
     case 'default':
       return {
@@ -345,7 +364,7 @@ export function pickAlertColors(variant: AlertVariant): AlertColors {
   }
 }
 
-function pickAlertLook(variant: AlertVariant): AlertLook {
+function pickAlertLook(variant: AlertVariant, looks: Looks): AlertLook {
   switch (variant) {
     case 'default':
       return {
@@ -363,7 +382,10 @@ function pickAlertLook(variant: AlertVariant): AlertLook {
   }
 }
 
-function readActionsLook(layout: AlertLayout): StyleProp<ViewStyle> {
+function readActionsLook(
+  layout: AlertLayout,
+  looks: Looks,
+): StyleProp<ViewStyle> {
   const isFloating = layout == 'floating'
 
   if (isFloating) {
@@ -375,3 +397,5 @@ function readActionsLook(layout: AlertLayout): StyleProp<ViewStyle> {
 
 // A View does not pass color down to its text.
 const sharedAlertVariant = createContext<AlertVariant>('default')
+
+prepareLooks(describeLooks)
