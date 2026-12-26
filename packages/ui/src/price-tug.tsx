@@ -14,6 +14,7 @@ import {
 import Svg, { Circle, Path } from 'react-native-svg'
 
 import { type Direction, useDirection } from './direction'
+import { MovingNumber, type NumberEffect } from './moving-number'
 import { RopeDrawing } from './price-tug-drawing'
 import { useKnotGrip } from './price-tug-grip'
 import {
@@ -52,6 +53,7 @@ interface PriceTugProps {
   likelyTo?: number
   currency?: string
   formatPrice?: (price: number) => string
+  numberEffect?: NumberEffect
   label?: string
   yourLabel?: string
   theirLabel?: string
@@ -75,6 +77,7 @@ interface GapLabelProps {
 
 interface PriceTagProps {
   price: string
+  numberEffect: NumberEffect
   isFilled: boolean
 }
 
@@ -91,6 +94,7 @@ export function PriceTug({
   likelyTo,
   currency = '',
   formatPrice = writeWithCurrency(currency),
+  numberEffect = 'none',
   label = 'Price',
   yourLabel = 'You offer',
   theirLabel = 'They ask',
@@ -331,6 +335,7 @@ export function PriceTug({
         <View style={[looks.hanging, underKnot]}>
           <PriceTag
             isFilled={isLikely || hasLikelyPart == false}
+            numberEffect={numberEffect}
             price={formatPrice(price)}
           />
         </View>
@@ -373,19 +378,20 @@ function GapLabel({ gap, ropeShare, middleShare, middleDown }: GapLabelProps) {
   )
 }
 
-function PriceTag({ price, isFilled }: PriceTagProps) {
+function PriceTag({ price, numberEffect, isFilled }: PriceTagProps) {
   const theme = useTheme()
   const looks = useLooks(describeLooks)
 
   return (
     <View style={looks.tagWithString}>
       <View style={[looks.tag, isFilled && looks.tagFilled]}>
-        <Text
+        <MovingNumber
+          effect={numberEffect}
           numberOfLines={1}
           style={[looks.tagPrice, isFilled && looks.tagPriceFilled]}
         >
           {price}
-        </Text>
+        </MovingNumber>
       </View>
 
       <View style={looks.string}>

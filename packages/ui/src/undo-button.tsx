@@ -18,6 +18,7 @@ import { CheckMark } from './check-mark'
 import { readTickDelay, readTimeLeft } from './countdown'
 import { useDirection } from './direction'
 import { Entrance } from './entrance'
+import { MovingNumber, type NumberEffect } from './moving-number'
 import { canUseNativeDriver } from './native-driver'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
@@ -43,6 +44,7 @@ interface UndoButtonProps {
   undoneLabel?: string
   variant?: UndoButtonVariant
   size?: UndoButtonSize
+  numberEffect?: NumberEffect
   disabled?: boolean
   style?: StyleProp<ViewStyle>
 }
@@ -75,6 +77,7 @@ export function UndoButton({
   undoneLabel = 'Undone',
   variant = 'primary',
   size = 'md',
+  numberEffect = 'none',
   disabled = false,
   style,
 }: UndoButtonProps) {
@@ -248,9 +251,20 @@ export function UndoButton({
               {undoLabel}
             </Text>
 
-            <Entrance key={secondsLeft} preset="rise">
-              <Text style={[looks.label, looks.seconds]}>{secondsLeft}</Text>
-            </Entrance>
+            {numberEffect == 'none' && (
+              <Entrance key={secondsLeft} preset="rise">
+                <Text style={[looks.label, looks.seconds]}>{secondsLeft}</Text>
+              </Entrance>
+            )}
+
+            {numberEffect != 'none' && (
+              <MovingNumber
+                effect={numberEffect}
+                style={[looks.label, looks.seconds]}
+              >
+                {String(secondsLeft)}
+              </MovingNumber>
+            )}
           </ButtonFace>
         </View>
 
