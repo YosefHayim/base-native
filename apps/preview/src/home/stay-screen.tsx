@@ -91,6 +91,7 @@ export function StayScreen({
 
       <FileMark fileName="calendar.tsx" {...marking}>
         <Calendar
+          captionLayout="dropdown"
           entrance="none"
           mode="range"
           value={stay.dates}

@@ -9,7 +9,8 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import { Calendar } from './calendar'
+import { Calendar, type CalendarLabels } from './calendar'
+import { isPeriodAllowed } from './calendar-periods'
 import { Entrance, type EntrancePreset } from './entrance'
 import { ChevronDownMark } from './marks'
 import type { Theme } from './theme'
@@ -32,6 +33,12 @@ interface DatePickerLabels {
   lastThirtyDays: string
   presetCaption: string
   noPreset: string
+  calendar?: Partial<CalendarLabels>
+}
+
+interface DateLimits {
+  minDate?: Date
+  maxDate?: Date
 }
 
 type DatePickerLayout =
@@ -59,15 +66,10 @@ interface TimeLineProps {
   timeLabel: string
 }
 
-interface OpenMonthProps {
-  isOpen: boolean
-  onDaySelect: (day: Date) => void
-  pickedDay: Date | null
-}
-
 interface DateFieldColumnProps {
   isCalendarOpen: boolean
   labels: DatePickerLabels
+  limits: DateLimits
   onDaySelect: (day: Date) => void
   onFieldPress: () => void
   pickedDay: Date | null
@@ -77,6 +79,7 @@ interface DateFieldColumnProps {
 interface PresetButtonProps {
   chosenPreset: string | null
   dayCount: number
+  isDisabled: boolean
   label: string
   onPresetPress: (presetLabel: string, dayCount: number) => void
 }
@@ -84,19 +87,18 @@ interface PresetButtonProps {
 interface PresetListProps {
   chosenPreset: string | null
   labels: DatePickerLabels
+  limits: DateLimits
   onPresetPress: (presetLabel: string, dayCount: number) => void
 }
 
-interface PresetSectionProps {
-  chosenPreset: string | null
-  labels: DatePickerLabels
-  onPresetPress: (presetLabel: string, dayCount: number) => void
+interface PresetSectionProps extends PresetListProps {
   showsPresets: boolean
 }
 
 interface RangeColumnProps {
   chosenPreset: string | null
   labels: DatePickerLabels
+  limits: DateLimits
   onPresetPress: (presetLabel: string, dayCount: number) => void
   onSpanSelect: (span: DateSpan) => void
   pickedSpan: DateSpan | null
@@ -105,11 +107,13 @@ interface RangeColumnProps {
 
 interface MonthFrameProps {
   isCard: boolean
+  labels: DatePickerLabels
+  limits: DateLimits
   onDaySelect: (day: Date) => void
   pickedDay: Date | null
 }
 
-interface DatePickerProps {
+interface DatePickerProps extends DateLimits {
   labels: DatePickerLabels
   layout: DatePickerLayout
   style?: StyleProp<ViewStyle>
@@ -127,24 +131,10 @@ function TimeLine({ showsTime, timeLabel }: TimeLineProps) {
   return <Text style={looks.timeLabel}>{timeLabel}</Text>
 }
 
-function OpenMonth({ isOpen, onDaySelect, pickedDay }: OpenMonthProps) {
-  const looks = useLooks(describeLooks)
-  const isClosed = isOpen == false
-
-  if (isClosed) {
-    return null
-  }
-
-  return (
-    <View style={looks.openMonth}>
-      <Calendar mode="single" onValueChange={onDaySelect} value={pickedDay} />
-    </View>
-  )
-}
-
 function DateFieldColumn({
   isCalendarOpen,
   labels,
+  limits,
   onDaySelect,
   onFieldPress,
   pickedDay,
@@ -174,11 +164,17 @@ function DateFieldColumn({
         <TimeLine showsTime={showsTime} timeLabel={labels.timeLabel} />
       </View>
 
-      <OpenMonth
-        isOpen={isCalendarOpen}
-        onDaySelect={onDaySelect}
-        pickedDay={pickedDay}
-      />
+      {isCalendarOpen && (
+        <View style={looks.openMonth}>
+          <Calendar
+            {...limits}
+            labels={labels.calendar ?? {}}
+            mode="single"
+            onValueChange={onDaySelect}
+            value={pickedDay}
+          />
+        </View>
+      )}
     </View>
   )
 }
@@ -186,6 +182,7 @@ function DateFieldColumn({
 function PresetButton({
   chosenPreset,
   dayCount,
+  isDisabled,
   label,
   onPresetPress,
 }: PresetButtonProps) {
@@ -202,16 +199,22 @@ function PresetButton({
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityState={{ selected: isChosen }}
+      accessibilityState={{ disabled: isDisabled, selected: isChosen }}
+      disabled={isDisabled}
       onPress={handlePresetPress}
-      style={[looks.preset, plate]}
+      style={[looks.preset, plate, isDisabled && looks.disabledPreset]}
     >
       <Text style={[looks.presetLabel, ink]}>{label}</Text>
     </Pressable>
   )
 }
 
-function PresetList({ chosenPreset, labels, onPresetPress }: PresetListProps) {
+function PresetList({
+  chosenPreset,
+  labels,
+  limits,
+  onPresetPress,
+}: PresetListProps) {
   const looks = useLooks(describeLooks)
   const todayDayCount = 1
   const lastSevenDayCount = 7
@@ -223,10 +226,16 @@ function PresetList({ chosenPreset, labels, onPresetPress }: PresetListProps) {
   ]
 
   function showPreset(preset: DatePreset) {
+    const span = readPresetSpan(preset.dayCount)
+    const isAllowed =
+      isPeriodAllowed('days', span.from, limits) &&
+      isPeriodAllowed('days', span.to, limits)
+
     return (
       <PresetButton
         chosenPreset={chosenPreset}
         dayCount={preset.dayCount}
+        isDisabled={isAllowed == false}
         key={preset.label}
         label={preset.label}
         onPresetPress={onPresetPress}
@@ -240,6 +249,7 @@ function PresetList({ chosenPreset, labels, onPresetPress }: PresetListProps) {
 function PresetSection({
   chosenPreset,
   labels,
+  limits,
   onPresetPress,
   showsPresets,
 }: PresetSectionProps) {
@@ -257,6 +267,7 @@ function PresetSection({
       <PresetList
         chosenPreset={chosenPreset}
         labels={labels}
+        limits={limits}
         onPresetPress={onPresetPress}
       />
 
@@ -274,6 +285,7 @@ function PresetSection({
 function RangeColumn({
   chosenPreset,
   labels,
+  limits,
   onPresetPress,
   onSpanSelect,
   pickedSpan,
@@ -304,12 +316,15 @@ function RangeColumn({
       <PresetSection
         chosenPreset={chosenPreset}
         labels={labels}
+        limits={limits}
         onPresetPress={onPresetPress}
         showsPresets={showsPresets}
       />
 
       <View style={looks.card}>
         <Calendar
+          {...limits}
+          labels={labels.calendar ?? {}}
           mode="range"
           onValueChange={onSpanSelect}
           value={pickedSpan}
@@ -319,10 +334,22 @@ function RangeColumn({
   )
 }
 
-function MonthFrame({ isCard, onDaySelect, pickedDay }: MonthFrameProps) {
+function MonthFrame({
+  isCard,
+  labels,
+  limits,
+  onDaySelect,
+  pickedDay,
+}: MonthFrameProps) {
   const looks = useLooks(describeLooks)
   const month = (
-    <Calendar mode="single" onValueChange={onDaySelect} value={pickedDay} />
+    <Calendar
+      {...limits}
+      labels={labels.calendar ?? {}}
+      mode="single"
+      onValueChange={onDaySelect}
+      value={pickedDay}
+    />
   )
 
   const isPlain = isCard == false
@@ -339,6 +366,7 @@ export function DatePicker({
   layout,
   style,
   entrance = 'rise',
+  ...limits
 }: DatePickerProps): ReactElement {
   const [pickedDay, setPickedDay] = useState<Date | null>(null)
   const [isCalendarOpen, setIsCalendarOpen] = useState(false)
@@ -360,17 +388,7 @@ export function DatePicker({
   }
 
   function applyPreset(presetLabel: string, dayCount: number) {
-    const today = new Date()
-    const year = today.getFullYear()
-    const monthIndex = today.getMonth()
-    const todayDate = today.getDate()
-
-    const daysBeforeToday = dayCount - 1
-    const startDate = todayDate - daysBeforeToday
-    const startDay = new Date(year, monthIndex, startDate)
-    const endDay = new Date(year, monthIndex, todayDate)
-
-    setPickedSpan({ from: startDay, to: endDay })
+    setPickedSpan(readPresetSpan(dayCount))
     setChosenPreset(presetLabel)
   }
 
@@ -381,6 +399,7 @@ export function DatePicker({
           <DateFieldColumn
             isCalendarOpen={isCalendarOpen}
             labels={labels}
+            limits={limits}
             onDaySelect={handleDaySelect}
             onFieldPress={handleFieldPress}
             pickedDay={pickedDay}
@@ -395,6 +414,7 @@ export function DatePicker({
           <DateFieldColumn
             isCalendarOpen={isCalendarOpen}
             labels={labels}
+            limits={limits}
             onDaySelect={handleDaySelect}
             onFieldPress={handleFieldPress}
             pickedDay={pickedDay}
@@ -409,6 +429,7 @@ export function DatePicker({
           <RangeColumn
             chosenPreset={chosenPreset}
             labels={labels}
+            limits={limits}
             onPresetPress={applyPreset}
             onSpanSelect={handleSpanSelect}
             pickedSpan={pickedSpan}
@@ -422,6 +443,8 @@ export function DatePicker({
         <Entrance preset={entrance} style={style}>
           <MonthFrame
             isCard={false}
+            labels={labels}
+            limits={limits}
             onDaySelect={handleDaySelect}
             pickedDay={pickedDay}
           />
@@ -433,6 +456,8 @@ export function DatePicker({
         <Entrance preset={entrance} style={style}>
           <MonthFrame
             isCard={true}
+            labels={labels}
+            limits={limits}
             onDaySelect={handleDaySelect}
             pickedDay={pickedDay}
           />
@@ -445,6 +470,7 @@ export function DatePicker({
           <RangeColumn
             chosenPreset={chosenPreset}
             labels={labels}
+            limits={limits}
             onPresetPress={applyPreset}
             onSpanSelect={handleSpanSelect}
             pickedSpan={pickedSpan}
@@ -541,6 +567,9 @@ function describeLooks(theme: Theme) {
       backgroundColor: theme.primary,
       borderColor: theme.primary,
     },
+    disabledPreset: {
+      opacity: theme.disabledOpacity,
+    },
     presetLabel: {
       fontSize: theme.labelSize,
       fontWeight: '500',
@@ -569,6 +598,19 @@ function describeLooks(theme: Theme) {
 }
 
 type Looks = ReturnType<typeof describeLooks>
+
+// The last days up to and with today.
+function readPresetSpan(dayCount: number) {
+  const today = new Date()
+  const year = today.getFullYear()
+  const monthIndex = today.getMonth()
+  const todayDate = today.getDate()
+
+  return {
+    from: new Date(year, monthIndex, todayDate - dayCount + 1),
+    to: new Date(year, monthIndex, todayDate),
+  }
+}
 
 function readLongDayLabel(day: Date): string {
   const dayFormatter = new Intl.DateTimeFormat(undefined, {
