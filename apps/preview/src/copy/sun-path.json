@@ -1,14 +1,103 @@
 {
   "title": "Sun path",
-  "description": "A day as an arc, with the sun where it is now and what comes next.",
-  "exampleTitle": "Example",
-  "exampleNote": "As it starts.",
-  "exampleName": "Default",
-  "exampleApi": "<SunPath />",
+  "description": "A day as an arc over the horizon. The sun stands at the hour you give it, and a finger can look ahead.",
+  "showcaseTitle": "Lisbon",
+  "showcaseDate": "Monday, 21 June 2027",
+  "showcaseLabel": "Time of day in Lisbon",
+  "showcaseMark": "Portraits",
+  "showcaseLeft": "of light left",
+  "showcaseUntil": "until sunrise",
+  "showcasePlan": "Portraits with Inês start at 19:40.",
+  "showcaseNow": "Back to 18:25",
+  "seasonTitle": "The season",
+  "seasonNote": "sunrise and sunset draw the curve. Both skies are Helsinki at 16:30.",
+  "summerName": "21 June",
+  "summerApi": "sunrise={234} sunset={1370}",
+  "winterName": "21 December",
+  "winterApi": "sunrise={564} sunset={913}",
+  "helsinkiLabel": "Time of day in Helsinki",
+  "marksTitle": "Marks",
+  "marksNote": "Labels move apart before they touch. The next one is highlighted.",
+  "marksName": "Three marks close together",
+  "marksApi": "marks={[{ minute: 1140, label: 'Doors' }, …]}",
+  "marksLabel": "Concert day in Porto",
+  "doorsLabel": "Doors",
+  "supportLabel": "Support",
+  "concertLabel": "Concert",
+  "stillTitle": "A small picture",
+  "stillNote": "Without dragging it is one still image, for a widget or a list.",
+  "stillName": "Small, still, own clock",
+  "stillApi": "size=\"sm\" draggable={false}\nformatTime={writeTwelveHourTime}",
+  "stillLabel": "Time of day in Denver",
   "installCommand": "npx base-native add sun-path",
   "manualImport": "import { SunPath } from 'base-native/sun-path'",
-  "codeSample": "import { SunPath } from 'base-native/sun-path'\n\nexport function SunPathSample() {\n  return <SunPath />\n}",
+  "codeSample": "import { SunPath } from 'base-native/sun-path'\nimport { useState } from 'react'\n\nconst marks = [{ minute: 1180, label: 'Portraits' }]\n\nexport function LisbonLight() {\n  const [minute, setMinute] = useState(1105)\n\n  return (\n    <SunPath\n      label=\"Time of day in Lisbon\"\n      marks={marks}\n      onValueChange={setMinute}\n      sunrise={371}\n      sunset={1265}\n      value={minute}\n    />\n  )\n}",
   "api": [
+    {
+      "name": "sunrise",
+      "kind": "number",
+      "notes": "When the sun comes up, in minutes after midnight: 06:11 is 371. Required."
+    },
+    {
+      "name": "sunset",
+      "kind": "number",
+      "notes": "When it goes down, in minutes after midnight. May be past midnight, such as 20 for 00:20. Required."
+    },
+    {
+      "name": "value",
+      "kind": "number",
+      "notes": "The minute of the day the sun stands at, 0 to 1439, when your app decides."
+    },
+    {
+      "name": "defaultValue",
+      "kind": "number",
+      "notes": "The minute at the start, when the control decides. Default 720, noon."
+    },
+    {
+      "name": "onValueChange",
+      "kind": "(minute: number) => void",
+      "notes": "Runs while a person moves the sun by finger, mouse, key or screen reader."
+    },
+    {
+      "name": "marks",
+      "kind": "readonly SunPathMark[]",
+      "notes": "Moments on the curve besides sunrise and sunset. Each has a minute and a label. Up to three fit a phone well."
+    },
+    {
+      "name": "draggable",
+      "kind": "boolean",
+      "notes": "Whether a person can move the sun. On by default. Off makes it a picture."
+    },
+    {
+      "name": "step",
+      "kind": "number",
+      "notes": "How many minutes a drag or an arrow key moves by. Default 5. Page Up and Page Down move by an hour."
+    },
+    {
+      "name": "size",
+      "kind": "sm | md | lg",
+      "notes": "How high the sky is. Default md."
+    },
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "What a screen reader calls it. Default Time of day."
+    },
+    {
+      "name": "sunriseLabel",
+      "kind": "string",
+      "notes": "The word under sunrise. Default Sunrise."
+    },
+    {
+      "name": "sunsetLabel",
+      "kind": "string",
+      "notes": "The word under sunset. Default Sunset."
+    },
+    {
+      "name": "formatTime",
+      "kind": "(minute: number) => string",
+      "notes": "Writes a minute of the day as a time. By default 24 hours, such as 18:25."
+    },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",

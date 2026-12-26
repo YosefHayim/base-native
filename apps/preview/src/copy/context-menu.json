@@ -53,7 +53,7 @@
     },
     {
       "name": "ContextMenu entrance",
-      "kind": "none | fade | rise",
+      "kind": "EntrancePreset",
       "notes": "Default rise. The menu card also rises when it opens."
     },
     {

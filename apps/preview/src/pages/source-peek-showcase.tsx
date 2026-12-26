@@ -1,11 +1,82 @@
-import { SourcePeek } from 'base-native/source-peek'
+import { type PeekSource, SourcePeek } from 'base-native/source-peek'
+import { theme } from 'base-native/theme'
+import { useState } from 'react'
+import { StyleSheet, Text, View } from 'react-native'
 
+import copy from '@/copy/source-peek.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
 
+const nightdesk = copy.sources.slice(0, 1)
+const laterSources = copy.sources.slice(1)
+
 export function SourcePeekShowcase() {
+  const [openedTitle, setOpenedTitle] = useState('')
+
+  function rememberOpened(source: PeekSource) {
+    setOpenedTitle(source.title)
+  }
+
+  let note = copy.showcaseNote
+
+  if (openedTitle != '') {
+    note = `${copy.showcaseOpened} “${openedTitle}”`
+  }
+
   return (
     <ShowcaseSheet>
-      <SourcePeek />
+      <Text style={looks.question}>{copy.showcaseQuestion}</Text>
+
+      <Text style={looks.answer}>
+        {copy.showcaseLoss}
+        <SourcePeek
+          label="1"
+          onSourcePress={rememberOpened}
+          sources={nightdesk}
+        />
+        {copy.showcaseHalf}
+        <SourcePeek
+          label="2–3"
+          onSourcePress={rememberOpened}
+          sources={laterSources}
+        />
+        {copy.showcaseHabit}
+        <SourcePeek
+          label="1–3"
+          onSourcePress={rememberOpened}
+          sources={copy.sources}
+        />
+      </Text>
+
+      <View style={looks.foot}>
+        <Text accessibilityLiveRegion="polite" style={looks.note}>
+          {note}
+        </Text>
+      </View>
     </ShowcaseSheet>
   )
 }
+
+const looks = StyleSheet.create({
+  question: {
+    color: theme.foreground,
+    fontSize: 20,
+    fontWeight: '600',
+    letterSpacing: -0.4,
+    lineHeight: 26,
+  },
+  answer: {
+    color: theme.foreground,
+    fontSize: 16,
+    lineHeight: 26,
+  },
+  foot: {
+    paddingTop: 14,
+    borderTopWidth: 1,
+    borderTopColor: theme.border,
+  },
+  note: {
+    color: theme.mutedForeground,
+    fontSize: 13,
+    lineHeight: 18,
+  },
+})

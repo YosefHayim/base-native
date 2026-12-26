@@ -1,0 +1,74 @@
+{
+  "title": "Entrance",
+  "description": "16 ways to appear on screen. Most controls take these names in entrance, and Entrance gives them to anything of yours.",
+  "tilesLabel": "Entrance",
+  "cardTitle": "Table for four",
+  "cardLine": "Friday, 20:00, by the window",
+  "cardConfirm": "Confirm",
+  "bookedTitle": "See you on Friday",
+  "bookedLine": "The table is under the name Noa",
+  "bookedChange": "Change the booking",
+  "playAgain": "Play again",
+  "usesTitle": "One movement for one meaning",
+  "usesNote": "The movement says where a thing comes from. Press Play again to see it.",
+  "dropName": "News from above",
+  "dropApi": "preset=\"drop\"",
+  "dropTitle": "Your ride is two minutes away",
+  "dropLine": "White Toyota, plate 41-882-07",
+  "unfoldName": "A list that opens",
+  "unfoldApi": "preset=\"unfold\"",
+  "unfoldChoices": ["Share the album", "Rename", "Move to Lisbon 2027"],
+  "stampName": "Something is final",
+  "stampApi": "preset=\"stamp\"",
+  "stampLine": "Invoice 2027-018, 1,240 €",
+  "stampWord": "Paid",
+  "readingName": "From where the text starts",
+  "readingApi": "preset=\"slide-start\"\ndirection=\"rtl\"",
+  "readingSender": "יעל",
+  "readingWords": "המפתחות אצל השכנה בקומה השנייה.",
+  "installCommand": "npx base-native add entrance",
+  "manualImport": "import { Entrance } from 'base-native/entrance'",
+  "codeSample": "import { Card, CardHeader, CardTitle } from 'base-native/card'\nimport { Entrance } from 'base-native/entrance'\n\nexport function BookingCard() {\n  return (\n    <Entrance preset=\"pop\">\n      <Card entrance=\"none\">\n        <CardHeader>\n          <CardTitle>Table for four</CardTitle>\n        </CardHeader>\n      </Card>\n    </Entrance>\n  )\n}",
+  "api": [
+    {
+      "name": "children",
+      "kind": "ReactNode",
+      "notes": "What appears. It plays once, when it mounts. Give it a new key to play it again. Required."
+    },
+    {
+      "name": "preset",
+      "kind": "rise | drop | float | bounce",
+      "notes": "Default rise. Up or down into place. float takes its time, bounce lands like a ball."
+    },
+    {
+      "name": "preset",
+      "kind": "none | fade",
+      "notes": "Without moving. none is there at once, fade only clears up."
+    },
+    {
+      "name": "preset",
+      "kind": "slide-start | slide-end",
+      "notes": "From the side. start is the left, and the right where text reads from right to left."
+    },
+    {
+      "name": "preset",
+      "kind": "grow | settle | pop | stamp",
+      "notes": "From smaller or larger. pop springs, stamp comes down hard."
+    },
+    {
+      "name": "preset",
+      "kind": "tilt | turn | swing | unfold",
+      "notes": "tilt stands up, turn opens like a door, swing hangs from its top, unfold rolls down."
+    },
+    {
+      "name": "pointerEvents",
+      "kind": "ViewProps['pointerEvents']",
+      "notes": "Which presses it takes, as on a View."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside. When the phone asks for less motion, every preset only fades."
+    }
+  ]
+}

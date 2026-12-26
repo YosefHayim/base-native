@@ -61,10 +61,17 @@ function easeOut(ease: (amount: number) => number) {
   return ease
 }
 
+function createCurve() {
+  return keepEase
+}
+
 export const Easing = {
   linear: keepEase,
   cubic: keepEase,
+  ease: keepEase,
   out: easeOut,
+  inOut: easeOut,
+  bezier: createCurve,
 }
 
 export const AccessibilityInfo = {

@@ -1,24 +1,588 @@
-import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
+import { type ReactNode, useEffect, useRef, useState } from 'react'
+import {
+  Animated,
+  Easing,
+  I18nManager,
+  Pressable,
+  type PressableStateCallbackType,
+  type StyleProp,
+  StyleSheet,
+  Text,
+  View,
+  type ViewStyle,
+} from 'react-native'
+import Svg, { Path } from 'react-native-svg'
 
+import { Announcement } from './announcement'
+import { CheckMark } from './check-mark'
+import { readTickDelay, readTimeLeft } from './countdown'
+import { useDirection } from './direction'
+import { Entrance } from './entrance'
+import { canUseNativeDriver } from './native-driver'
 import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
+import { prepareLooks, useLooks, useTheme } from './theme-provider'
+import { UndoButtonLine } from './undo-button-line'
+import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+
+export type UndoButtonVariant =
+  'primary' | 'destructive' | 'outline' | 'secondary'
+
+export type UndoButtonSize = 'sm' | 'md' | 'lg'
+
+type UndoButtonPhase = 'ready' | 'counting' | 'done'
 
 interface UndoButtonProps {
+  label: string
+  onCommit: () => void
+  counting?: boolean
+  onCountingChange?: (isCounting: boolean) => void
+  seconds?: number
+  undoLabel?: string
+  doneLabel?: string
+  startedLabel?: string
+  undoneLabel?: string
+  variant?: UndoButtonVariant
+  size?: UndoButtonSize
+  disabled?: boolean
   style?: StyleProp<ViewStyle>
 }
 
-export function UndoButton({ style }: UndoButtonProps) {
-  const looks = useLooks(describeLooks)
+interface UndoCountdown {
+  isCounting: boolean
+  seconds: number
+  onEnd: () => void
+}
 
-  return <View style={[looks.frame, style]} />
+interface ButtonFaceProps {
+  children: ReactNode
+  isShown: boolean
+  height: number
+}
+
+interface UndoMarkProps {
+  color: string
+}
+
+export function UndoButton({
+  label,
+  onCommit,
+  counting,
+  onCountingChange,
+  seconds = 5,
+  undoLabel = 'Undo',
+  doneLabel = 'Done',
+  startedLabel = `${seconds} seconds to undo`,
+  undoneLabel = 'Undone',
+  variant = 'primary',
+  size = 'md',
+  disabled = false,
+  style,
+}: UndoButtonProps) {
+  const looks = useLooks(describeLooks)
+  const theme = useTheme()
+  const [storedCounting, setStoredCounting] = useState(false)
+  const [isDone, setIsDone] = useState(false)
+  const [spokenWords, setSpokenWords] = useState('')
+  const pressedAt = useRef(0)
+
+  const isCounting = counting ?? storedCounting
+  const phase = pickPhase(isCounting, isDone)
+  const secondsLeft = useSecondsLeft({ isCounting, seconds, onEnd: finish })
+  const openness = useOpenness(phase)
+
+  // Someone who may not start it may still take back what is already running.
+  const isBlocked = disabled && phase == 'ready'
+  const colors = pickColors(variant, theme)
+  const { height, paddingHorizontal } = pickMeasures(size, theme)
+
+  // All three faces keep their place, so the longest words hold the width open.
+  const overFirstFace = { marginTop: -height }
+
+  useEffect(
+    function goBackAfterDone() {
+      if (isDone == false) {
+        return
+      }
+
+      const doneTimer = setTimeout(function showLabelAgain() {
+        setIsDone(false)
+        setSpokenWords('')
+      }, DONE_MILLISECONDS)
+
+      return function stopWaiting() {
+        clearTimeout(doneTimer)
+      }
+    },
+    [isDone],
+  )
+
+  function changeCounting(isNowCounting: boolean) {
+    setStoredCounting(isNowCounting)
+    onCountingChange?.(isNowCounting)
+  }
+
+  function finish() {
+    setIsDone(true)
+    setSpokenWords(doneLabel)
+    changeCounting(false)
+    onCommit()
+  }
+
+  function handlePress() {
+    // A press meant for Undo that comes a moment too late must not start again.
+    if (phase == 'done') {
+      return
+    }
+
+    if (phase == 'ready') {
+      pressedAt.current = Date.now()
+      setSpokenWords(startedLabel)
+      changeCounting(true)
+      return
+    }
+
+    const millisecondsSincePress = Date.now() - pressedAt.current
+
+    // The second half of a double click is not an undo.
+    if (millisecondsSincePress < DOUBLE_PRESS_MILLISECONDS) {
+      return
+    }
+
+    setSpokenWords(undoneLabel)
+    changeCounting(false)
+  }
+
+  function pickPlateLook({ pressed }: PressableStateCallbackType) {
+    return [
+      looks.plate,
+      { height, paddingHorizontal },
+      pressed && looks.pressed,
+      isBlocked && looks.disabled,
+    ]
+  }
+
+  function pickFillColor(isPressed: boolean) {
+    if (isPressed) {
+      return colors.fillPressed
+    }
+
+    return colors.fill
+  }
+
+  function pickSpokenName() {
+    switch (phase) {
+      case 'ready':
+        return label
+
+      case 'counting':
+        return undoLabel
+
+      case 'done':
+        return doneLabel
+    }
+  }
+
+  // When the app took it back the words are cleared, so the next start is heard.
+  function pickAnnouncement() {
+    if (phase == 'ready' && spokenWords == startedLabel) {
+      return ''
+    }
+
+    return spokenWords
+  }
+
+  function renderPlate({ pressed }: PressableStateCallbackType) {
+    return (
+      <>
+        <Animated.View
+          style={[
+            looks.layer,
+            { backgroundColor: pickFillColor(pressed) },
+            describeFill(openness),
+          ]}
+        />
+
+        <Animated.View
+          style={[looks.layer, looks.hole, describeHole(openness, height)]}
+        />
+
+        <Animated.View
+          style={[
+            looks.layer,
+            looks.hairline,
+            variant != 'outline' && { opacity: openness },
+          ]}
+        />
+
+        <Animated.View style={[looks.layer, { opacity: openness }]}>
+          <UndoButtonLine
+            color={colors.line}
+            cornerRadius={theme.radiusMedium}
+            height={height}
+            isCounting={isCounting}
+            seconds={seconds}
+            secondsLeft={secondsLeft}
+          />
+        </Animated.View>
+
+        <ButtonFace height={height} isShown={phase == 'ready'}>
+          <Text numberOfLines={1} style={[looks.label, { color: colors.ink }]}>
+            {label}
+          </Text>
+        </ButtonFace>
+
+        <View style={overFirstFace}>
+          <ButtonFace height={height} isShown={phase == 'counting'}>
+            <UndoMark color={theme.foreground} />
+
+            <Text numberOfLines={1} style={looks.label}>
+              {undoLabel}
+            </Text>
+
+            <Entrance key={secondsLeft} preset="rise">
+              <Text style={[looks.label, looks.seconds]}>{secondsLeft}</Text>
+            </Entrance>
+          </ButtonFace>
+        </View>
+
+        <View style={overFirstFace}>
+          <ButtonFace height={height} isShown={phase == 'done'}>
+            <CheckMark color={colors.ink} />
+
+            <Text
+              numberOfLines={1}
+              style={[looks.label, { color: colors.ink }]}
+            >
+              {doneLabel}
+            </Text>
+          </ButtonFace>
+        </View>
+      </>
+    )
+  }
+
+  return (
+    <View style={style}>
+      <Pressable
+        accessibilityLabel={pickSpokenName()}
+        accessibilityRole="button"
+        accessibilityState={{ disabled: isBlocked }}
+        disabled={isBlocked}
+        hitSlop={readTouchMargin(height)}
+        onPress={handlePress}
+        style={pickPlateLook}
+      >
+        {renderPlate}
+      </Pressable>
+
+      <Announcement words={pickAnnouncement()} />
+    </View>
+  )
+}
+
+function ButtonFace({ children, isShown, height }: ButtonFaceProps) {
+  const looks = useLooks(describeLooks)
+  const isMotionReduced = useReducedMotion()
+  const [presence] = useState(function createPresence() {
+    return new Animated.Value(Number(isShown))
+  })
+
+  useEffect(
+    function swapFace() {
+      const swap = Animated.timing(presence, {
+        toValue: Number(isShown),
+        delay: pickMotionMilliseconds(isMotionReduced, pickFaceDelay(isShown)),
+        duration: pickMotionMilliseconds(isMotionReduced, FACE_MILLISECONDS),
+        easing: Easing.out(Easing.quad),
+        useNativeDriver: canUseNativeDriver(),
+      })
+
+      swap.start()
+
+      return function stopSwap() {
+        swap.stop()
+      }
+    },
+    [isMotionReduced, isShown, presence],
+  )
+
+  const lift = presence.interpolate({
+    inputRange: [0, 1],
+    outputRange: [FACE_LIFT, 0],
+  })
+
+  return (
+    <Animated.View
+      aria-hidden={true}
+      style={[
+        looks.face,
+        { height, opacity: presence, transform: [{ translateY: lift }] },
+      ]}
+    >
+      {children}
+    </Animated.View>
+  )
+}
+
+function UndoMark({ color }: UndoMarkProps) {
+  const looks = useLooks(describeLooks)
+  const direction = useDirection()
+  const isRightToLeft = direction == 'rtl' || I18nManager.isRTL
+
+  return (
+    <View style={isRightToLeft && looks.mirrored}>
+      <Svg fill="none" height={MARK_SIDE} viewBox="0 0 16 16" width={MARK_SIDE}>
+        <Path
+          d="M5.8 2.8 3 5.6l2.8 2.8M3.4 5.6h5.8a3.7 3.7 0 0 1 0 7.4H6.4"
+          stroke={color}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth={1.5}
+        />
+      </Svg>
+    </View>
+  )
+}
+
+const SECOND = 1000
+const DONE_MILLISECONDS = 1800
+const DOUBLE_PRESS_MILLISECONDS = 400
+const OPEN_MILLISECONDS = 300
+const FACE_MILLISECONDS = 160
+const FACE_DELAY_MILLISECONDS = 110
+const FACE_LIFT = 6
+const MARK_SIDE = 16
+const COMFORTABLE_TOUCH_HEIGHT = 44
+
+// Counts by the clock, so a phone or a browser tab that slept is not late. When
+// the button leaves the screen the countdown stops and nothing runs.
+function useSecondsLeft({ isCounting, seconds, onEnd }: UndoCountdown): number {
+  const [secondsLeft, setSecondsLeft] = useState(seconds)
+  const latestOnEnd = useRef(onEnd)
+
+  useEffect(function rememberOnEnd() {
+    latestOnEnd.current = onEnd
+  })
+
+  useEffect(
+    function countDown() {
+      if (isCounting == false) {
+        return
+      }
+
+      const endsAt = Date.now() + seconds * SECOND
+      let nextTick: ReturnType<typeof setTimeout>
+
+      function tick() {
+        const timeLeft = readTimeLeft(endsAt, Date.now())
+
+        if (timeLeft == 0) {
+          latestOnEnd.current()
+          return
+        }
+
+        setSecondsLeft(Math.ceil(timeLeft / SECOND))
+        nextTick = setTimeout(tick, readTickDelay(timeLeft))
+      }
+
+      nextTick = setTimeout(tick, 0)
+
+      return function stopCounting() {
+        clearTimeout(nextTick)
+      }
+    },
+    [isCounting, seconds],
+  )
+
+  return secondsLeft
+}
+
+// 0 is a solid button, 1 is one that has opened up to nothing but its edge.
+function useOpenness(phase: UndoButtonPhase) {
+  const isOpen = phase == 'counting'
+  const isMotionReduced = useReducedMotion()
+  const [openness] = useState(function createOpenness() {
+    return new Animated.Value(Number(isOpen))
+  })
+
+  useEffect(
+    function openOrFill() {
+      // The size of the hole can't move on the native driver.
+      const opening = Animated.timing(openness, {
+        toValue: Number(isOpen),
+        duration: pickMotionMilliseconds(isMotionReduced, OPEN_MILLISECONDS),
+        easing: Easing.out(Easing.cubic),
+        useNativeDriver: false,
+      })
+
+      opening.start()
+
+      return function stopOpening() {
+        opening.stop()
+      }
+    },
+    [isMotionReduced, isOpen, openness],
+  )
+
+  return openness
+}
+
+// Behind the finished hole the fill would shine through at the round corners.
+function describeFill(openness: Animated.Value) {
+  const opacity = openness.interpolate({
+    inputRange: [0, 0.95, 1],
+    outputRange: [1, 1, 0],
+  })
+
+  return { opacity }
+}
+
+// The hole grows from the middle of the button out to its edge. While it is only
+// a slit it is see-through, or it would strike out the words.
+function describeHole(openness: Animated.Value, height: number) {
+  const inset = openness.interpolate({
+    inputRange: [0, 1],
+    outputRange: [height / 2, 0],
+  })
+
+  const opacity = openness.interpolate({
+    inputRange: [0, 0.2, 0.5, 1],
+    outputRange: [0, 0, 1, 1],
+  })
+
+  return { top: inset, bottom: inset, start: inset, end: inset, opacity }
+}
+
+function pickPhase(isCounting: boolean, isDone: boolean): UndoButtonPhase {
+  if (isDone) {
+    return 'done'
+  }
+
+  if (isCounting) {
+    return 'counting'
+  }
+
+  return 'ready'
+}
+
+// New words wait until the old ones are nearly gone.
+function pickFaceDelay(isShown: boolean): number {
+  if (isShown) {
+    return FACE_DELAY_MILLISECONDS
+  }
+
+  return 0
+}
+
+function pickMeasures(size: UndoButtonSize, theme: Theme) {
+  switch (size) {
+    case 'sm':
+      return {
+        height: theme.controlHeightSmall,
+        paddingHorizontal: theme.buttonPaddingSmall,
+      }
+
+    case 'md':
+      return {
+        height: theme.controlHeight,
+        paddingHorizontal: theme.buttonPaddingHorizontal,
+      }
+
+    case 'lg':
+      return {
+        height: theme.controlHeightLarge,
+        paddingHorizontal: theme.buttonPaddingLarge,
+      }
+  }
+}
+
+function pickColors(variant: UndoButtonVariant, theme: Theme) {
+  switch (variant) {
+    case 'primary':
+      return {
+        fill: theme.primary,
+        fillPressed: theme.primaryPressed,
+        ink: theme.primaryForeground,
+        line: theme.primaryInk,
+      }
+
+    case 'destructive':
+      return {
+        fill: theme.destructive,
+        fillPressed: theme.destructivePressed,
+        ink: theme.destructiveForeground,
+        line: theme.destructive,
+      }
+
+    case 'outline':
+      return {
+        fill: theme.background,
+        fillPressed: theme.accent,
+        ink: theme.foreground,
+        line: theme.primaryInk,
+      }
+
+    case 'secondary':
+      return {
+        fill: theme.secondary,
+        fillPressed: theme.secondaryPressed,
+        ink: theme.secondaryForeground,
+        line: theme.primaryInk,
+      }
+  }
+}
+
+function readTouchMargin(height: number): number {
+  const missingHeight = COMFORTABLE_TOUCH_HEIGHT - height
+
+  return Math.max(missingHeight / 2, 0)
 }
 
 function describeLooks(theme: Theme) {
   const looks = StyleSheet.create({
-    frame: {
-      minHeight: 120,
-      borderRadius: theme.radiusExtraLarge,
-      backgroundColor: theme.secondary,
+    plate: {
+      borderRadius: theme.radiusMedium,
+      userSelect: 'none',
+    },
+    pressed: {
+      transform: [{ scale: 0.98 }],
+    },
+    disabled: {
+      opacity: theme.disabledOpacity,
+    },
+    layer: {
+      position: 'absolute',
+      top: 0,
+      bottom: 0,
+      start: 0,
+      end: 0,
+      borderRadius: theme.radiusMedium,
+    },
+    hole: {
+      backgroundColor: theme.background,
+    },
+    hairline: {
+      borderWidth: 1,
+      borderColor: theme.border,
+    },
+    face: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'center',
+      gap: theme.actionGap,
+    },
+    label: {
+      flexShrink: 1,
+      color: theme.foreground,
+      fontSize: theme.labelSize,
+      fontWeight: '500',
+    },
+    seconds: {
+      color: theme.mutedForeground,
+      fontVariant: ['tabular-nums'],
+    },
+    mirrored: {
+      transform: [{ scaleX: -1 }],
     },
   })
 

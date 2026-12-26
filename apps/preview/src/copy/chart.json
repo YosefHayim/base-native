@@ -60,7 +60,7 @@
     },
     {
       "name": "ChartContainer entrance",
-      "kind": "none | fade | rise",
+      "kind": "EntrancePreset",
       "notes": "Default rise. Plays when it mounts."
     },
     {
@@ -125,7 +125,7 @@
     },
     {
       "name": "ChartLine entrance",
-      "kind": "none | fade | rise",
+      "kind": "EntrancePreset",
       "notes": "Default rise. Plays when it mounts."
     },
     {
@@ -145,7 +145,7 @@
     },
     {
       "name": "ChartBars entrance",
-      "kind": "none | fade | rise",
+      "kind": "EntrancePreset",
       "notes": "Default rise. Plays when it mounts."
     }
   ]

@@ -1,6 +1,9 @@
-import { type ReactNode, useEffect, useState } from 'react'
+import { type ReactNode, useContext, useEffect, useState } from 'react'
 import {
   Animated,
+  Easing,
+  type EasingFunction,
+  I18nManager,
   Platform,
   type StyleProp,
   View,
@@ -8,14 +11,32 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { canUseNativeDriver } from './native-driver'
+import { sharedDirection } from './shared-direction'
+import { useReducedMotion } from './use-reduced-motion'
 
-export type EntrancePreset = 'none' | 'fade' | 'rise'
+export const entrancePresets = [
+  'none',
+  'fade',
+  'rise',
+  'drop',
+  'slide-start',
+  'slide-end',
+  'grow',
+  'settle',
+  'pop',
+  'stamp',
+  'tilt',
+  'turn',
+  'swing',
+  'unfold',
+  'bounce',
+  'float',
+] as const
 
-interface EntranceStart {
-  opacity: number
-  slide: number
-}
+export type EntrancePreset = (typeof entrancePresets)[number]
+
+type MovingPreset = Exclude<EntrancePreset, 'none'>
 
 interface EntranceProps {
   children: ReactNode
@@ -24,56 +45,45 @@ interface EntranceProps {
   style?: StyleProp<ViewStyle>
 }
 
+interface MovingEntranceProps extends EntranceProps {
+  preset: MovingPreset
+}
+
+// One amount for every stop of the movement. The last one is the rest.
+type Move =
+  | {
+      property: 'translateX' | 'translateY' | 'scale' | 'scaleY' | 'perspective'
+      amounts: readonly number[]
+    }
+  | {
+      property: 'rotate' | 'rotateX' | 'rotateY'
+      amounts: readonly string[]
+    }
+
+interface Movement {
+  milliseconds: number
+  easing: EasingFunction
+  moves: readonly Move[]
+  // Shares of the whole movement, one for every amount. Usually start and end.
+  stops?: readonly number[]
+  // The share at which it is no longer see-through. Usually the end.
+  solidAt?: number
+  origin?: 'top'
+}
+
+interface MovementMoment {
+  movement: Movement
+  progress: Animated.Value
+  isRightToLeft: boolean
+}
+
 export function Entrance({
   children,
   pointerEvents,
   preset = 'rise',
   style,
 }: EntranceProps) {
-  const isMotionReduced = useReducedMotion()
-  const start = pickEntranceStart(preset)
-  const [opacity] = useState(function createOpacity() {
-    return new Animated.Value(start.opacity)
-  })
-  const [slide] = useState(function createSlide() {
-    return new Animated.Value(start.slide)
-  })
-
-  useEffect(
-    function playEntrance() {
-      const isStill = preset == 'none'
-
-      if (isStill) {
-        return
-      }
-
-      const isNativeDriver = canUseNativeDriver()
-
-      const fade = Animated.timing(opacity, {
-        toValue: 1,
-        duration: ENTRANCE_MILLISECONDS,
-        useNativeDriver: isNativeDriver,
-      })
-
-      const rise = Animated.timing(slide, {
-        toValue: 0,
-        duration: pickMotionMilliseconds(
-          isMotionReduced,
-          ENTRANCE_MILLISECONDS,
-        ),
-        useNativeDriver: isNativeDriver,
-      })
-
-      const motion = Animated.parallel([fade, rise])
-
-      motion.start()
-    },
-    [isMotionReduced, opacity, preset, slide],
-  )
-
-  const isStill = preset == 'none'
-
-  if (isStill) {
+  if (preset == 'none') {
     return (
       <View pointerEvents={pointerEvents} style={style}>
         {children}
@@ -81,10 +91,60 @@ export function Entrance({
     )
   }
 
-  const motionStyle = {
-    opacity,
-    transform: [{ translateY: slide }],
+  return (
+    <MovingEntrance pointerEvents={pointerEvents} preset={preset} style={style}>
+      {children}
+    </MovingEntrance>
+  )
+}
+
+function MovingEntrance({
+  children,
+  pointerEvents,
+  preset,
+  style,
+}: MovingEntranceProps) {
+  const isMotionReduced = useReducedMotion()
+  const isRightToLeft = useIsRightToLeft()
+  const [hasLanded, setHasLanded] = useState(false)
+  const [progress] = useState(function createProgress() {
+    return new Animated.Value(0)
+  })
+
+  const movement = pickMovement(preset, isMotionReduced)
+
+  useEffect(
+    function playEntrance() {
+      const motion = Animated.timing(progress, {
+        toValue: 1,
+        duration: movement.milliseconds,
+        easing: movement.easing,
+        useNativeDriver: canUseNativeDriver(),
+      })
+
+      motion.start(function rememberLanding({ finished }) {
+        if (finished) {
+          setHasLanded(true)
+        }
+      })
+
+      return function stopEntrance() {
+        motion.stop()
+      }
+    },
+    [movement, progress],
+  )
+
+  // A transform that stays behind blurs text, so the landed one has none.
+  if (hasLanded) {
+    return (
+      <Animated.View pointerEvents={pointerEvents} style={style}>
+        {children}
+      </Animated.View>
+    )
   }
+
+  const motionStyle = describeMoment({ movement, progress, isRightToLeft })
 
   return (
     <Animated.View pointerEvents={pointerEvents} style={[motionStyle, style]}>
@@ -93,28 +153,161 @@ export function Entrance({
   )
 }
 
-export function pickEntranceStart(preset: EntrancePreset): EntranceStart {
-  switch (preset) {
-    case 'none':
-      return { opacity: 1, slide: 0 }
+const EYE_DISTANCE = 900
 
-    case 'fade':
-      return { opacity: 0, slide: 0 }
+const usualEase = Easing.inOut(Easing.ease)
+const glide = Easing.bezier(0.2, 0.8, 0.2, 1)
+const spring = Easing.bezier(0.34, 1.7, 0.5, 1)
+const fall = Easing.bezier(0.42, 0, 1, 1)
+const calmDown = Easing.bezier(0, 0, 0.58, 1)
+const fallAndCalmDown = Easing.bezier(0.42, 0, 0.58, 1)
 
-    case 'rise':
-      return { opacity: 0, slide: RISE_DISTANCE }
-  }
+// Sideways amounts are written for a page that reads from left to right.
+const movements: Readonly<Record<MovingPreset, Movement>> = {
+  fade: {
+    milliseconds: 200,
+    easing: usualEase,
+    moves: [],
+  },
+  rise: {
+    milliseconds: 200,
+    easing: usualEase,
+    moves: [{ property: 'translateY', amounts: [8, 0] }],
+  },
+  drop: {
+    milliseconds: 320,
+    easing: glide,
+    moves: [{ property: 'translateY', amounts: [-28, 0] }],
+  },
+  'slide-start': {
+    milliseconds: 340,
+    easing: glide,
+    moves: [{ property: 'translateX', amounts: [-40, 0] }],
+  },
+  'slide-end': {
+    milliseconds: 340,
+    easing: glide,
+    moves: [{ property: 'translateX', amounts: [40, 0] }],
+  },
+  grow: {
+    milliseconds: 280,
+    easing: glide,
+    moves: [{ property: 'scale', amounts: [0.86, 1] }],
+  },
+  settle: {
+    milliseconds: 320,
+    easing: glide,
+    moves: [{ property: 'scale', amounts: [1.12, 1] }],
+  },
+  pop: {
+    milliseconds: 460,
+    easing: spring,
+    moves: [{ property: 'scale', amounts: [0.6, 1] }],
+  },
+  stamp: {
+    milliseconds: 340,
+    easing: fall,
+    stops: [0, 0.7, 1],
+    solidAt: 0.7,
+    moves: [{ property: 'scale', amounts: [1.5, 0.96, 1] }],
+  },
+  tilt: {
+    milliseconds: 460,
+    easing: glide,
+    moves: [
+      { property: 'perspective', amounts: [EYE_DISTANCE, EYE_DISTANCE] },
+      { property: 'rotateX', amounts: ['-52deg', '0deg'] },
+      { property: 'translateY', amounts: [24, 0] },
+    ],
+  },
+  turn: {
+    milliseconds: 520,
+    easing: glide,
+    moves: [
+      { property: 'perspective', amounts: [EYE_DISTANCE, EYE_DISTANCE] },
+      { property: 'rotateY', amounts: ['62deg', '0deg'] },
+    ],
+  },
+  swing: {
+    milliseconds: 760,
+    easing: calmDown,
+    stops: [0, 0.45, 0.75, 1],
+    solidAt: 0.45,
+    moves: [
+      { property: 'rotate', amounts: ['-9deg', '5deg', '-2deg', '0deg'] },
+    ],
+    origin: 'top',
+  },
+  unfold: {
+    milliseconds: 380,
+    easing: glide,
+    moves: [{ property: 'scaleY', amounts: [0.1, 1] }],
+    origin: 'top',
+  },
+  bounce: {
+    milliseconds: 720,
+    easing: fallAndCalmDown,
+    stops: [0, 0.5, 0.7, 0.87, 0.94, 1],
+    solidAt: 0.5,
+    moves: [{ property: 'translateY', amounts: [-46, 0, -12, 0, -3, 0] }],
+  },
+  float: {
+    milliseconds: 1100,
+    easing: glide,
+    moves: [{ property: 'translateY', amounts: [34, 0] }],
+  },
 }
 
-function canUseNativeDriver(): boolean {
-  const isWeb = Platform.OS == 'web'
-
-  if (isWeb) {
-    return false
+export function pickMovement(
+  preset: MovingPreset,
+  isMotionReduced: boolean,
+): Movement {
+  if (isMotionReduced) {
+    return movements.fade
   }
 
-  return true
+  return movements[preset]
 }
 
-const ENTRANCE_MILLISECONDS = 200
-const RISE_DISTANCE = 8
+function describeMoment({ movement, progress, isRightToLeft }: MovementMoment) {
+  const { moves, stops = [0, 1], solidAt = 1, origin } = movement
+
+  // A springy movement goes past its end, and opacity must stop at 1.
+  const opacity = progress.interpolate({
+    inputRange: [0, solidAt],
+    outputRange: [0, 1],
+    extrapolate: 'clamp',
+  })
+
+  const transform = moves.map(function followMove(move) {
+    const amount = progress.interpolate<number | string>({
+      inputRange: stops,
+      outputRange: readAmounts(move, isRightToLeft),
+    })
+
+    return { [move.property]: amount }
+  })
+
+  return { opacity, transform, transformOrigin: origin }
+}
+
+export function readAmounts(move: Move, isRightToLeft: boolean) {
+  if (move.property == 'translateX' && isRightToLeft) {
+    return move.amounts.map(function mirrorDistance(distance) {
+      return -distance
+    })
+  }
+
+  return move.amounts
+}
+
+// A phone follows its own language, the web follows the DirectionProvider.
+function useIsRightToLeft(): boolean {
+  const direction = useContext(sharedDirection)
+
+  if (Platform.OS == 'web') {
+    return direction == 'rtl'
+  }
+
+  return I18nManager.getConstants().isRTL
+}
