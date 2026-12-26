@@ -1,0 +1,18 @@
+{
+  "title": "Departure board",
+  "description": "Letters that flip over one by one when the words change.",
+  "exampleTitle": "Example",
+  "exampleNote": "As it starts.",
+  "exampleName": "Default",
+  "exampleApi": "<DepartureBoard />",
+  "installCommand": "npx base-native add departure-board",
+  "manualImport": "import { DepartureBoard } from 'base-native/departure-board'",
+  "codeSample": "import { DepartureBoard } from 'base-native/departure-board'\n\nexport function DepartureBoardSample() {\n  return <DepartureBoard />\n}",
+  "api": [
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a width."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "title": "Habit garden",
+  "description": "Days you kept grow plants, so a streak becomes a garden.",
+  "exampleTitle": "Example",
+  "exampleNote": "As it starts.",
+  "exampleName": "Default",
+  "exampleApi": "<HabitGarden />",
+  "installCommand": "npx base-native add habit-garden",
+  "manualImport": "import { HabitGarden } from 'base-native/habit-garden'",
+  "codeSample": "import { HabitGarden } from 'base-native/habit-garden'\n\nexport function HabitGardenSample() {\n  return <HabitGarden />\n}",
+  "api": [
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a width."
+    }
+  ]
+}

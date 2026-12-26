@@ -1,0 +1,18 @@
+{
+  "title": "Peek",
+  "description": "Private words stay blurred and sharpen only under your finger.",
+  "exampleTitle": "Example",
+  "exampleNote": "As it starts.",
+  "exampleName": "Default",
+  "exampleApi": "<Peek />",
+  "installCommand": "npx base-native add peek",
+  "manualImport": "import { Peek } from 'base-native/peek'",
+  "codeSample": "import { Peek } from 'base-native/peek'\n\nexport function PeekSample() {\n  return <Peek />\n}",
+  "api": [
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a width."
+    }
+  ]
+}

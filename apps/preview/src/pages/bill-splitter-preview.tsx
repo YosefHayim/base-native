@@ -1,0 +1,16 @@
+import { BillSplitter } from 'base-native/bill-splitter'
+
+import copy from '@/copy/bill-splitter.json'
+import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
+
+export function BillSplitterPreview() {
+  return (
+    <SampleBoard>
+      <SampleGroup note={copy.exampleNote} title={copy.exampleTitle}>
+        <SampleCase api={copy.exampleApi} name={copy.exampleName} span="half">
+          <BillSplitter />
+        </SampleCase>
+      </SampleGroup>
+    </SampleBoard>
+  )
+}

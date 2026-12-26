@@ -47,6 +47,27 @@ export type CatalogueHref =
   | '/components/file-upload'
   | '/components/flag'
   | '/components/flip-card'
+  | '/components/dial'
+  | '/components/mood-slider'
+  | '/components/bill-splitter'
+  | '/components/time-zone-ribbon'
+  | '/components/price-tug'
+  | '/components/undo-button'
+  | '/components/live-pill'
+  | '/components/card-wallet'
+  | '/components/tear-ticket'
+  | '/components/scratch-card'
+  | '/components/envelope'
+  | '/components/habit-garden'
+  | '/components/peek'
+  | '/components/savings-jar'
+  | '/components/sun-path'
+  | '/components/departure-board'
+  | '/components/approval-card'
+  | '/components/thinking-trail'
+  | '/components/voice-orb'
+  | '/components/source-peek'
+  | '/components/confidence-text'
   | '/components/floating-button'
   | '/components/form'
   | '/components/hint'
@@ -250,6 +271,27 @@ export const catalogueEntries: CatalogueEntry[] = [
   createLiveCard('File upload', '/components/file-upload'),
   createLiveCard('Flag', '/components/flag'),
   createLiveCard('Flip card', '/components/flip-card'),
+  createLiveCard('Dial', '/components/dial'),
+  createLiveCard('Mood slider', '/components/mood-slider'),
+  createLiveCard('Bill splitter', '/components/bill-splitter'),
+  createLiveCard('Time zone ribbon', '/components/time-zone-ribbon'),
+  createLiveCard('Price tug', '/components/price-tug'),
+  createLiveCard('Undo button', '/components/undo-button'),
+  createLiveCard('Live pill', '/components/live-pill'),
+  createLiveCard('Card wallet', '/components/card-wallet'),
+  createLiveCard('Tear ticket', '/components/tear-ticket'),
+  createLiveCard('Scratch card', '/components/scratch-card'),
+  createLiveCard('Envelope', '/components/envelope'),
+  createLiveCard('Habit garden', '/components/habit-garden'),
+  createLiveCard('Peek', '/components/peek'),
+  createLiveCard('Savings jar', '/components/savings-jar'),
+  createLiveCard('Sun path', '/components/sun-path'),
+  createLiveCard('Departure board', '/components/departure-board'),
+  createLiveCard('Approval card', '/components/approval-card'),
+  createLiveCard('Thinking trail', '/components/thinking-trail'),
+  createLiveCard('Voice orb', '/components/voice-orb'),
+  createLiveCard('Source peek', '/components/source-peek'),
+  createLiveCard('Confidence text', '/components/confidence-text'),
   createLiveCard('Floating button', '/components/floating-button'),
   createLiveCard('Form', '/components/form'),
   createLiveCard('Hint', '/components/hint'),

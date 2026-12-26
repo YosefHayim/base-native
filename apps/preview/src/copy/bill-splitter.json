@@ -1,0 +1,18 @@
+{
+  "title": "Bill splitter",
+  "description": "One bar shared by several people. Drag a border and the shares still add up.",
+  "exampleTitle": "Example",
+  "exampleNote": "As it starts.",
+  "exampleName": "Default",
+  "exampleApi": "<BillSplitter />",
+  "installCommand": "npx base-native add bill-splitter",
+  "manualImport": "import { BillSplitter } from 'base-native/bill-splitter'",
+  "codeSample": "import { BillSplitter } from 'base-native/bill-splitter'\n\nexport function BillSplitterSample() {\n  return <BillSplitter />\n}",
+  "api": [
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a width."
+    }
+  ]
+}

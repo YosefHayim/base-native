@@ -1,0 +1,18 @@
+{
+  "title": "Tear ticket",
+  "description": "A ticket with a stub you tear off along the dots to use it.",
+  "exampleTitle": "Example",
+  "exampleNote": "As it starts.",
+  "exampleName": "Default",
+  "exampleApi": "<TearTicket />",
+  "installCommand": "npx base-native add tear-ticket",
+  "manualImport": "import { TearTicket } from 'base-native/tear-ticket'",
+  "codeSample": "import { TearTicket } from 'base-native/tear-ticket'\n\nexport function TearTicketSample() {\n  return <TearTicket />\n}",
+  "api": [
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a width."
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+import copy from '@/copy/time-zone-ribbon.json'
+import { ComponentPage } from '@/docs/component-page'
+import { TimeZoneRibbonPreview } from '@/pages/time-zone-ribbon-preview'
+import { TimeZoneRibbonShowcase } from '@/pages/time-zone-ribbon-showcase'
+
+export function TimeZoneRibbonPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      previewPath="/preview/time-zone-ribbon"
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<TimeZoneRibbonShowcase />}
+      title={copy.title}
+    >
+      <TimeZoneRibbonPreview />
+    </ComponentPage>
+  )
+}

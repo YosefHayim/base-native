@@ -1,0 +1,18 @@
+{
+  "title": "Mood slider",
+  "description": "A face that changes while you slide, to say how something was.",
+  "exampleTitle": "Example",
+  "exampleNote": "As it starts.",
+  "exampleName": "Default",
+  "exampleApi": "<MoodSlider />",
+  "installCommand": "npx base-native add mood-slider",
+  "manualImport": "import { MoodSlider } from 'base-native/mood-slider'",
+  "codeSample": "import { MoodSlider } from 'base-native/mood-slider'\n\nexport function MoodSliderSample() {\n  return <MoodSlider />\n}",
+  "api": [
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a width."
+    }
+  ]
+}

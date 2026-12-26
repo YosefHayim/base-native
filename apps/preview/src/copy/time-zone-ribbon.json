@@ -1,0 +1,18 @@
+{
+  "title": "Time zone ribbon",
+  "description": "Slide one line through the day of several cities to find an hour that suits all.",
+  "exampleTitle": "Example",
+  "exampleNote": "As it starts.",
+  "exampleName": "Default",
+  "exampleApi": "<TimeZoneRibbon />",
+  "installCommand": "npx base-native add time-zone-ribbon",
+  "manualImport": "import { TimeZoneRibbon } from 'base-native/time-zone-ribbon'",
+  "codeSample": "import { TimeZoneRibbon } from 'base-native/time-zone-ribbon'\n\nexport function TimeZoneRibbonSample() {\n  return <TimeZoneRibbon />\n}",
+  "api": [
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a width."
+    }
+  ]
+}

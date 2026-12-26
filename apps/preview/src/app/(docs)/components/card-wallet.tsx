@@ -1,0 +1,10 @@
+import { writeControlMetadata } from '@/docs/page-metadata'
+import { CardWalletPage } from '@/pages/card-wallet-page'
+
+export function generateMetadata() {
+  return writeControlMetadata('Card wallet')
+}
+
+export default function CardWalletRoute() {
+  return <CardWalletPage />
+}

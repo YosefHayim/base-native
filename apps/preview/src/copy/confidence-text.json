@@ -1,0 +1,18 @@
+{
+  "title": "Confidence text",
+  "description": "Marks the words of an answer that are less sure, and says why.",
+  "exampleTitle": "Example",
+  "exampleNote": "As it starts.",
+  "exampleName": "Default",
+  "exampleApi": "<ConfidenceText />",
+  "installCommand": "npx base-native add confidence-text",
+  "manualImport": "import { ConfidenceText } from 'base-native/confidence-text'",
+  "codeSample": "import { ConfidenceText } from 'base-native/confidence-text'\n\nexport function ConfidenceTextSample() {\n  return <ConfidenceText />\n}",
+  "api": [
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a width."
+    }
+  ]
+}

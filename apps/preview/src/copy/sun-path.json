@@ -1,0 +1,18 @@
+{
+  "title": "Sun path",
+  "description": "A day as an arc, with the sun where it is now and what comes next.",
+  "exampleTitle": "Example",
+  "exampleNote": "As it starts.",
+  "exampleName": "Default",
+  "exampleApi": "<SunPath />",
+  "installCommand": "npx base-native add sun-path",
+  "manualImport": "import { SunPath } from 'base-native/sun-path'",
+  "codeSample": "import { SunPath } from 'base-native/sun-path'\n\nexport function SunPathSample() {\n  return <SunPath />\n}",
+  "api": [
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a width."
+    }
+  ]
+}

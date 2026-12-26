@@ -25,6 +25,7 @@ export const componentGroups: readonly ComponentGroup[] = [
       '/components/social-button',
       '/components/mobile-app-store-buttons',
       '/components/play-button',
+      '/components/undo-button',
     ],
   },
   {
@@ -61,6 +62,11 @@ export const componentGroups: readonly ComponentGroup[] = [
       '/components/rating',
       '/components/questionnaire',
       '/components/text-editors',
+      '/components/dial',
+      '/components/mood-slider',
+      '/components/bill-splitter',
+      '/components/time-zone-ribbon',
+      '/components/price-tug',
     ],
   },
   {
@@ -121,6 +127,19 @@ export const componentGroups: readonly ComponentGroup[] = [
       '/components/empty',
       '/components/pull-to-refresh',
       '/components/confetti',
+      '/components/live-pill',
+    ],
+  },
+  {
+    id: 'play',
+    title: 'Play',
+    line: 'Moments people remember',
+    hrefs: [
+      '/components/card-wallet',
+      '/components/tear-ticket',
+      '/components/scratch-card',
+      '/components/envelope',
+      '/components/habit-garden',
     ],
   },
   {
@@ -133,6 +152,7 @@ export const componentGroups: readonly ComponentGroup[] = [
       '/components/shimmer-text',
       '/components/marquee',
       '/components/flip-card',
+      '/components/departure-board',
     ],
   },
   {
@@ -162,6 +182,9 @@ export const componentGroups: readonly ComponentGroup[] = [
       '/components/qr-code',
       '/components/code-block',
       '/components/kbd',
+      '/components/peek',
+      '/components/savings-jar',
+      '/components/sun-path',
     ],
   },
   {
@@ -200,6 +223,11 @@ export const componentGroups: readonly ComponentGroup[] = [
       '/components/message-scroller',
       '/components/attachment',
       '/components/trace',
+      '/components/approval-card',
+      '/components/thinking-trail',
+      '/components/voice-orb',
+      '/components/source-peek',
+      '/components/confidence-text',
     ],
   },
   {

@@ -1,0 +1,18 @@
+{
+  "title": "Live pill",
+  "description": "A small status that grows to show what is happening, then shrinks again.",
+  "exampleTitle": "Example",
+  "exampleNote": "As it starts.",
+  "exampleName": "Default",
+  "exampleApi": "<LivePill />",
+  "installCommand": "npx base-native add live-pill",
+  "manualImport": "import { LivePill } from 'base-native/live-pill'",
+  "codeSample": "import { LivePill } from 'base-native/live-pill'\n\nexport function LivePillSample() {\n  return <LivePill />\n}",
+  "api": [
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a width."
+    }
+  ]
+}

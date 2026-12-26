@@ -1,0 +1,18 @@
+{
+  "title": "Thinking trail",
+  "description": "The steps an agent took, folded into one line when it is done.",
+  "exampleTitle": "Example",
+  "exampleNote": "As it starts.",
+  "exampleName": "Default",
+  "exampleApi": "<ThinkingTrail />",
+  "installCommand": "npx base-native add thinking-trail",
+  "manualImport": "import { ThinkingTrail } from 'base-native/thinking-trail'",
+  "codeSample": "import { ThinkingTrail } from 'base-native/thinking-trail'\n\nexport function ThinkingTrailSample() {\n  return <ThinkingTrail />\n}",
+  "api": [
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a width."
+    }
+  ]
+}

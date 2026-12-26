@@ -1,0 +1,18 @@
+{
+  "title": "Approval card",
+  "description": "Shows what an agent wants to change, and waits until you hold to approve.",
+  "exampleTitle": "Example",
+  "exampleNote": "As it starts.",
+  "exampleName": "Default",
+  "exampleApi": "<ApprovalCard />",
+  "installCommand": "npx base-native add approval-card",
+  "manualImport": "import { ApprovalCard } from 'base-native/approval-card'",
+  "codeSample": "import { ApprovalCard } from 'base-native/approval-card'\n\nexport function ApprovalCardSample() {\n  return <ApprovalCard />\n}",
+  "api": [
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a width."
+    }
+  ]
+}

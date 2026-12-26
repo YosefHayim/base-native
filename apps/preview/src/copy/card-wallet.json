@@ -1,0 +1,18 @@
+{
+  "title": "Card wallet",
+  "description": "A stack of cards. Pull one out and the rest fold away.",
+  "exampleTitle": "Example",
+  "exampleNote": "As it starts.",
+  "exampleName": "Default",
+  "exampleApi": "<CardWallet />",
+  "installCommand": "npx base-native add card-wallet",
+  "manualImport": "import { CardWallet } from 'base-native/card-wallet'",
+  "codeSample": "import { CardWallet } from 'base-native/card-wallet'\n\nexport function CardWalletSample() {\n  return <CardWallet />\n}",
+  "api": [
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a width."
+    }
+  ]
+}
