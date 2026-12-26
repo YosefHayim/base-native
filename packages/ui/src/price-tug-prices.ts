@@ -116,7 +116,11 @@ export function writeGap(
   return `+${amount}`
 }
 
-function keepBetweenPrices({ price, yourPrice, theirPrice }: PriceSpot) {
+export function keepBetweenPrices({
+  price,
+  yourPrice,
+  theirPrice,
+}: PriceSpot): number {
   const lowestPrice = Math.min(yourPrice, theirPrice)
   const highestPrice = Math.max(yourPrice, theirPrice)
 

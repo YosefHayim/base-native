@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useEffectEvent, useRef, useState } from 'react'
 import {
   type AccessibilityActionEvent,
   I18nManager,
@@ -17,6 +17,7 @@ import { type Direction, useDirection } from './direction'
 import { RopeDrawing } from './price-tug-drawing'
 import { useKnotGrip } from './price-tug-grip'
 import {
+  keepBetweenPrices,
   readKeyedPrice,
   readPlace,
   readPriceAtPlace,
@@ -105,7 +106,18 @@ export function PriceTug({
     return snapPrice({ price: defaultValue, yourPrice, theirPrice, step })
   })
 
-  const price = value ?? heldPrice
+  const priceKnownToApp = useRef(heldPrice)
+
+  const price = keepBetweenPrices({
+    price: value ?? heldPrice,
+    yourPrice,
+    theirPrice,
+  })
+
+  if (value == null && heldPrice != price) {
+    setHeldPrice(price)
+  }
+
   const place = readPlace({ price, yourPrice, theirPrice })
   const yourGap = writeGap(price - yourPrice, formatPrice)
   const theirGap = writeGap(price - theirPrice, formatPrice)
@@ -130,11 +142,31 @@ export function PriceTug({
   const shape = shapeRope(pose, width)
   const knotShare = shape.knot.across / width
 
+  const tellApp = useEffectEvent(function tellApp() {
+    onValueChange?.(price)
+  })
+
+  // A new price from the other side can leave the old one outside. The app
+  // hears the fitted price, so it never sends another one than the tag shows.
+  useEffect(
+    function tellAppAboutFittedPrice() {
+      const knownPrice = value ?? priceKnownToApp.current
+
+      priceKnownToApp.current = price
+
+      if (knownPrice != price) {
+        tellApp()
+      }
+    },
+    [value, price],
+  )
+
   function changePrice(nextPrice: number) {
     if (disabled || nextPrice == price) {
       return
     }
 
+    priceKnownToApp.current = nextPrice
     setHeldPrice(nextPrice)
     onValueChange?.(nextPrice)
   }

@@ -68,7 +68,7 @@
     {
       "name": "counting",
       "kind": "boolean",
-      "notes": "Whether it counts down, when your app decides."
+      "notes": "Whether it counts down, when your app decides. After onCommit it shows doneLabel until your app sets this to false."
     },
     {
       "name": "onCountingChange",

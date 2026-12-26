@@ -10,31 +10,28 @@
       "id": "you",
       "name": "You",
       "initials": "ME",
-      "dish": "Grilled squid, two glasses of red",
-      "share": 5240
+      "dish": "Grilled squid, two glasses of red"
     },
     {
       "id": "ines",
       "name": "Inês",
       "initials": "IC",
-      "dish": "Mushroom rice, sparkling water",
-      "share": 4480
+      "dish": "Mushroom rice, sparkling water"
     },
     {
       "id": "tomas",
       "name": "Tomás",
       "initials": "TA",
-      "dish": "Sea bass, fennel salad",
-      "share": 4820
+      "dish": "Sea bass, fennel salad"
     },
     {
       "id": "jonas",
       "name": "Jonas",
       "initials": "JK",
-      "dish": "Clams, almond tart",
-      "share": 4100
+      "dish": "Clams, almond tart"
     }
   ],
+  "showcaseShares": { "you": 5240, "ines": 4480, "tomas": 4820, "jonas": 4100 },
   "showcaseHint": "Drag a border to move money",
   "showcaseAsk": "Ask the others for",
   "showcaseAsked": "Asked. They have it on their phones.",
@@ -44,7 +41,7 @@
     { "id": "ben", "name": "Ben" },
     { "id": "ida", "name": "Ida" }
   ],
-  "sampleShares": [3600, 2700, 2700],
+  "sampleShares": { "noa": 3600, "ben": 2700, "ida": 2700 },
   "sampleTotal": 9000,
   "sharesTitle": "Shares",
   "sharesNote": "Amounts go in and come out as whole cents, so nothing is lost by rounding.",
@@ -57,14 +54,14 @@
   ],
   "evenTotal": 10000,
   "thinName": "Somebody only had a coffee",
-  "thinApi": "defaultValue={[6150, 380, 0, 7420]}",
+  "thinApi": "defaultValue={{ clara: 6150, ruben: 380, milo: 7420 }}",
   "thinPeople": [
     { "id": "clara", "name": "Clara" },
     { "id": "ruben", "name": "Ruben" },
     { "id": "ada", "name": "Ada" },
     { "id": "milo", "name": "Milo" }
   ],
-  "thinShares": [6150, 380, 0, 7420],
+  "thinShares": { "clara": 6150, "ruben": 380, "milo": 7420 },
   "thinTotal": 13950,
   "wordsTitle": "Money and people",
   "wordsNote": "formatAmount writes the amounts, step is how far a border goes at a time.",
@@ -76,7 +73,7 @@
     { "id": "yuki", "name": "Yuki" },
     { "id": "sam", "name": "Sam" }
   ],
-  "currencyShares": [38000, 26000],
+  "currencyShares": { "yuki": 38000, "sam": 26000 },
   "currencyTotal": 64000,
   "manyName": "Seven colleagues",
   "manyApi": "people={colleagues}",
@@ -90,11 +87,19 @@
     { "id": "hugo", "name": "Hugo Paz" },
     { "id": "iris", "name": "Iris Vale" }
   ],
-  "manyShares": [2500, 1000, 1500, 1000, 2000, 500, 1500],
+  "manyShares": {
+    "anna": 2500,
+    "david": 1000,
+    "elif": 1500,
+    "felix": 1000,
+    "greta": 2000,
+    "hugo": 500,
+    "iris": 1500
+  },
   "manyTotal": 10000,
   "installCommand": "npx base-native add bill-splitter",
   "manualImport": "import { BillSplitter } from 'base-native/bill-splitter'",
-  "codeSample": "import { BillSplitter } from 'base-native/bill-splitter'\nimport { useState } from 'react'\n\nconst friends = [\n  { id: 'noa', name: 'Noa' },\n  { id: 'ben', name: 'Ben' },\n  { id: 'ida', name: 'Ida' },\n]\n\nexport function DinnerSplit() {\n  const [shares, setShares] = useState([3600, 2700, 2700])\n\n  return (\n    <BillSplitter\n      onValueChange={setShares}\n      people={friends}\n      total={9000}\n      value={shares}\n    />\n  )\n}",
+  "codeSample": "import { type BillShares, BillSplitter } from 'base-native/bill-splitter'\nimport { useState } from 'react'\n\nconst friends = [\n  { id: 'noa', name: 'Noa' },\n  { id: 'ben', name: 'Ben' },\n  { id: 'ida', name: 'Ida' },\n]\n\nexport function DinnerSplit() {\n  const [shares, setShares] = useState<BillShares>({\n    noa: 3600,\n    ben: 2700,\n    ida: 2700,\n  })\n\n  return (\n    <BillSplitter\n      onValueChange={setShares}\n      people={friends}\n      total={9000}\n      value={shares}\n    />\n  )\n}",
   "api": [
     {
       "name": "people",
@@ -108,18 +113,18 @@
     },
     {
       "name": "value",
-      "kind": "readonly number[]",
-      "notes": "What each person pays, in cents and in the order of people, when your app decides. If it does not add up to the total, the bar shows it in proportion."
+      "kind": "BillShares",
+      "notes": "What each person pays, in cents by the person's id, like { noa: 3600 }, when your app decides. A new person starts at 0. When somebody leaves or the total changes, the others share the difference in proportion."
     },
     {
       "name": "defaultValue",
-      "kind": "readonly number[]",
-      "notes": "The shares at the start, when the bar decides. Everybody pays the same by default."
+      "kind": "BillShares",
+      "notes": "The same at the start, when the bar decides. Without it everybody pays the same until a border moves."
     },
     {
       "name": "onValueChange",
-      "kind": "(shares: number[]) => void",
-      "notes": "Runs when a border moves or Even is pressed. The shares always add up to the total."
+      "kind": "(shares: BillShares) => void",
+      "notes": "Runs when a border moves or Even is pressed, and once when the shares had to change because people or total did. They always add up to the total."
     },
     {
       "name": "step",

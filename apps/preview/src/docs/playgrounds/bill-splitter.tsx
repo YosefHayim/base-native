@@ -29,5 +29,6 @@ export const billSplitterPlayground = createPlayground({
     total: { type: 'number', least: 1000, most: 40000, step: 1000 },
     step: { type: 'number', least: 10, most: 500, step: 10 },
   },
+  dataTypes: { value: 'BillShares' },
   leavesOut: ['defaultValue'],
 })

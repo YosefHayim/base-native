@@ -120,6 +120,82 @@ function PhotoScreen() {
   )
 }
 
+async function neverUndoWhatHasRun({ canvas, userEvent }: PlayStep) {
+  const deleteButton = canvas.getByRole('button', { name: copy.undo })
+
+  await canvas.findByText('Deleted 1 times', {}, LONG_WAIT)
+  await wait(DONE_WOULD_BE_OVER)
+  await expect(deleteButton).toHaveAccessibleName(copy.deleteDone)
+
+  await userEvent.click(deleteButton)
+  await expect(canvas.queryByText('Undone')).toBeNull()
+
+  await userEvent.click(canvas.getByRole('button', { name: 'Two seconds' }))
+  await wait(SECOND_DELETE_WOULD_BE_DONE)
+  await expect(canvas.getByText('Deleted 1 times')).toBeVisible()
+
+  await userEvent.click(canvas.getByRole('button', { name: 'Stop' }))
+  await canvas.findByRole('button', { name: copy.deleteLabel }, LONG_WAIT)
+}
+
+async function startAgainRightAfterDone({ canvas, userEvent }: PlayStep) {
+  const deleteButton = canvas.getByRole('button', { name: copy.undo })
+
+  await canvas.findByText('Deleted 1 times', {}, LONG_WAIT)
+  await userEvent.click(canvas.getByRole('button', { name: 'Stop' }))
+  await userEvent.click(canvas.getByRole('button', { name: 'Start' }))
+
+  await expect(deleteButton).toHaveAccessibleName(copy.undo)
+  await canvas.findByText('Deleted 2 times', {}, LONG_WAIT)
+}
+
+// An app that holds the countdown and never answers what the button reports.
+function SilentScreen() {
+  const [deletedCount, setDeletedCount] = useState(0)
+  const [isDeleting, setIsDeleting] = useState(true)
+  const [seconds, setSeconds] = useState(1)
+
+  function countDelete() {
+    setDeletedCount(function addOne(countBefore) {
+      return countBefore + 1
+    })
+  }
+
+  function start() {
+    setIsDeleting(true)
+  }
+
+  function stop() {
+    setIsDeleting(false)
+  }
+
+  function waitTwoSeconds() {
+    setSeconds(2)
+  }
+
+  return (
+    <View>
+      <Text>{`Deleted ${deletedCount} times`}</Text>
+
+      <UndoButton
+        counting={isDeleting}
+        doneLabel={copy.deleteDone}
+        label={copy.deleteLabel}
+        onCommit={countDelete}
+        seconds={seconds}
+      />
+
+      <Button entrance="none" label="Start" onPress={start} />
+      <Button entrance="none" label="Stop" onPress={stop} />
+      <Button entrance="none" label="Two seconds" onPress={waitTwoSeconds} />
+    </View>
+  )
+}
+
+function showSilentScreen() {
+  return <SilentScreen />
+}
+
 function showPhotoScreen() {
   return <PhotoScreen />
 }
@@ -138,6 +214,8 @@ const LONG_WAIT = { timeout: 8000 }
 const DOUBLE_CLICK_IS_OVER = 500
 const INVOICE_WOULD_BE_SENT = 5200
 const DELETE_WOULD_BE_DONE = 1400
+const SECOND_DELETE_WOULD_BE_DONE = 2400
+const DONE_WOULD_BE_OVER = 2200
 
 export const SendInvoice: Story = { play: sendInvoice }
 
@@ -153,6 +231,16 @@ export const AppTakesItBack: Story = {
 export const RunsOnce: Story = {
   render: showPhotoScreen,
   play: runOnceAndIgnoreLatePress,
+}
+
+export const NoUndoAfterItHasRun: Story = {
+  render: showSilentScreen,
+  play: neverUndoWhatHasRun,
+}
+
+export const AppStartsAgainWhileDone: Story = {
+  render: showSilentScreen,
+  play: startAgainRightAfterDone,
 }
 
 export const LeavingTheScreenCancels: Story = {

@@ -1,6 +1,8 @@
-import { useEffect, useId, useRef, useState } from 'react'
+import { useEffect, useEffectEvent, useId, useRef, useState } from 'react'
 import {
   Animated,
+  AppState,
+  type AppStateStatus,
   type ColorValue,
   Easing,
   type GestureResponderEvent,
@@ -55,6 +57,12 @@ interface PeekProps {
   style?: StyleProp<ViewStyle>
 }
 
+interface PeekTouch {
+  start: PeekPoint
+  startTime: number
+  hasMoved: boolean
+}
+
 interface SecretWordProps {
   word: PeekWord
   wordCount: number
@@ -106,9 +114,10 @@ export function Peek({
   const lensDiameter = pickLensDiameter(lineHeight)
 
   const [wasOpenedByPress, setWasOpenedByPress] = useState(false)
-  const touchStart = useRef<PeekPoint | null>(null)
+  const touch = useRef<PeekTouch | null>(null)
   const holdTimer = useRef<ReturnType<typeof setTimeout>>(undefined)
-  const wasLensOutAtLift = useRef(false)
+  const wasPeekAtLift = useRef(false)
+  const shouldHideAtOnce = useRef(false)
   const keyRevealTime = useRef<number | null>(null)
 
   const [sharpness] = useState(function createSharpness() {
@@ -117,9 +126,13 @@ export function Peek({
 
   useEffect(
     function sharpenOrBlurWords() {
+      const isInstant = isMotionReduced || shouldHideAtOnce.current
+
+      shouldHideAtOnce.current = false
+
       const sharpening = Animated.timing(sharpness, {
         toValue: Number(isOpen),
-        duration: pickMotionMilliseconds(isMotionReduced, REVEAL_MILLISECONDS),
+        duration: pickMotionMilliseconds(isInstant, REVEAL_MILLISECONDS),
         easing: Easing.inOut(Easing.quad),
         useNativeDriver: canUseNativeDriver(),
       })
@@ -132,6 +145,30 @@ export function Peek({
   useEffect(function stopHoldWhenGone() {
     return function stopHold() {
       clearTimeout(holdTimer.current)
+    }
+  }, [])
+
+  // The app switcher takes its picture at once, so nothing fades here.
+  const hideWhenAppLeaves = useEffectEvent(function hideWhenAppLeaves(
+    appState: AppStateStatus,
+  ) {
+    if (appState == 'active') {
+      return
+    }
+
+    lens.putAway()
+
+    if (isOpen) {
+      shouldHideAtOnce.current = true
+      changeOpen(false)
+    }
+  })
+
+  useEffect(function followAppState() {
+    const subscription = AppState.addEventListener('change', hideWhenAppLeaves)
+
+    return function stopFollowing() {
+      subscription.remove()
     }
   }, [])
 
@@ -165,7 +202,7 @@ export function Peek({
   }
 
   function startTouch(point: PeekPoint) {
-    touchStart.current = point
+    touch.current = { start: point, startTime: Date.now(), hasMoved: false }
     clearTimeout(holdTimer.current)
 
     holdTimer.current = setTimeout(function peekAfterShortHold() {
@@ -174,11 +211,16 @@ export function Peek({
   }
 
   function followTouch(point: PeekPoint) {
-    if (touchStart.current == null) {
+    if (touch.current == null) {
       return
     }
 
-    const movedAcross = Math.abs(point.x - touchStart.current.x)
+    const movedAcross = Math.abs(point.x - touch.current.start.x)
+    const movedDown = Math.abs(point.y - touch.current.start.y)
+
+    if (Math.max(movedAcross, movedDown) > DRAG_START_DISTANCE) {
+      touch.current.hasMoved = true
+    }
 
     if (lens.isOut.current || movedAcross > DRAG_START_DISTANCE) {
       peekAboveFinger(point)
@@ -186,16 +228,17 @@ export function Peek({
   }
 
   function endTouch() {
-    wasLensOutAtLift.current = lens.isOut.current
-    touchStart.current = null
+    wasPeekAtLift.current =
+      lens.isOut.current && isSlowTap(touch.current) == false
+    touch.current = null
     clearTimeout(holdTimer.current)
     lens.putAway()
   }
 
   // A press shows all the words, but not the press that ends a peek.
   function toggleUnlessPeeking() {
-    if (wasLensOutAtLift.current) {
-      wasLensOutAtLift.current = false
+    if (wasPeekAtLift.current) {
+      wasPeekAtLift.current = false
       return
     }
 
@@ -225,7 +268,7 @@ export function Peek({
 
   const webPointers = {
     onPointerDown: function startWebTouch(event: PointerEvent) {
-      wasLensOutAtLift.current = false
+      wasPeekAtLift.current = false
 
       if (event.nativeEvent.pointerType != 'mouse') {
         startTouch(readPointerPoint(event))
@@ -455,6 +498,7 @@ function SoftWord({ word, color }: SoftWordProps) {
 
 const REVEAL_MILLISECONDS = 420
 const HOLD_MILLISECONDS = 140
+const SLOW_TAP_MILLISECONDS = 450
 const KEY_HOLD_MILLISECONDS = 400
 const DRAG_START_DISTANCE = 6
 const FINGER_ROOM = 14
@@ -465,6 +509,15 @@ const SHAPE_OVERHANG = 0.75
 
 function takeTouch() {
   return true
+}
+
+// The lens comes out early, so a slow tap has already seen it.
+function isSlowTap(touch: PeekTouch | null): boolean {
+  if (touch == null || touch.hasMoved) {
+    return false
+  }
+
+  return Date.now() - touch.startTime < SLOW_TAP_MILLISECONDS
 }
 
 // Everything on the words ignores touches, so a point is always measured from

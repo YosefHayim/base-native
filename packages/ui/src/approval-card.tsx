@@ -80,6 +80,14 @@ export function ApprovalCard({
   const isWaiting = shownValue == 'waiting'
   const isApproved = shownValue == 'approved'
   const holdColors = pickHoldColors(risk, theme)
+  const changeWords = changes.map(listChangeWords)
+  const question = JSON.stringify([
+    title,
+    description,
+    risk,
+    riskLabel,
+    changeWords,
+  ])
 
   // How much of the hold is done. The button, the line and the ticks follow it.
   const [progress] = useState(function createProgress() {
@@ -194,6 +202,7 @@ export function ApprovalCard({
               labels={shownLabels}
               onApprove={handleApprove}
               progress={progress}
+              question={question}
               risk={risk}
             />
           </>
@@ -280,6 +289,10 @@ const ENGLISH_LABELS: ApprovalLabels = {
 const SETTLE_MILLISECONDS = 320
 const SPACE_BELOW_HEADING = 20
 const RISK_BAR_HEIGHTS = [5, 9, 13]
+
+function listChangeWords({ label, before, after }: ApprovalChange) {
+  return [label, before, after]
+}
 
 function pickRiskWords(risk: ApprovalRisk): string {
   switch (risk) {

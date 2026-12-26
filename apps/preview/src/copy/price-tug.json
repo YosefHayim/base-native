@@ -55,7 +55,7 @@
     {
       "name": "onValueChange",
       "kind": "(price: number) => void",
-      "notes": "Runs with every new price, also while the knot is pulled."
+      "notes": "Runs with every new price, also while the knot is pulled, and when a changed yourPrice or theirPrice leaves the old price outside."
     },
     {
       "name": "step",

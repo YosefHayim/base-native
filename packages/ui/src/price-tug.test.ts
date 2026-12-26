@@ -11,6 +11,7 @@ import {
   createRestingPose,
   isAtRest,
   movePose,
+  needsNextFrame,
   type RopePose,
   resistPull,
   shapeRope,
@@ -125,6 +126,14 @@ describe('the rope', function describeRope() {
 
     expect(isAtRest(held, goal)).toBe(false)
     expect(isAtRest(lastPose, goal)).toBe(true)
+  })
+
+  test('with less motion wanted, the rope asks for no next picture', function standsStill() {
+    const pose = createRestingPose(resting)
+    const goal = { place: 0.8, pulledDown: 0, isHeld: false }
+
+    expect(needsNextFrame({ pose, goal, isMotionReduced: false })).toBe(true)
+    expect(needsNextFrame({ pose, goal, isMotionReduced: true })).toBe(false)
   })
 
   test('a held rope is tighter than a resting one', function getsTighter() {
