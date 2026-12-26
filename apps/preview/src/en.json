@@ -18,7 +18,7 @@
   "searchButton": "Search components",
   "searchShortcut": "⌘K",
   "searchPlaceholder": "Search {count} components",
-  "searchEmptyTitle": "No control with that name",
+  "searchEmptyTitle": "No component with that name",
   "searchEmptyLine": "Try a shorter word or a group such as Forms.",
   "onThisPage": "On this page",
   "sectionPreview": "Preview",
@@ -88,7 +88,7 @@
     }
   ],
   "componentsTitle": "Components",
-  "componentsBody": "{count} controls in twelve groups. Each one is a file you copy into your app and change as you like.",
+  "componentsBody": "{count} components in twelve groups. Each one is a file you copy into your app and change as you like.",
   "catalogueReadyLine": "Open the control",
   "buttonCatalogueLine": "6 variants",
   "textFieldCatalogueLine": "6 input kinds",

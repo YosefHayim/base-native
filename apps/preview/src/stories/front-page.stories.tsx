@@ -51,7 +51,11 @@ async function showsTheChosenGroup({ canvas, userEvent }: PlayStep) {
     await canvas.findByRole('link', { name: 'Text field' }),
   ).toBeVisible()
 
-  const overlaysButton = canvas.getByRole('button', { name: 'Overlays, 14' })
+  const overlaysButton = canvas.getByRole('button', {
+    name: function isOverlaysGroup(spokenName) {
+      return spokenName.startsWith('Overlays, ')
+    },
+  })
 
   await userEvent.click(overlaysButton)
 
@@ -84,6 +88,16 @@ async function copiesTheCommand({ canvas, userEvent }: PlayStep) {
   await expect(copiedTexts).toEqual([copy.installCommand, copy.installCommand])
 }
 
+async function widensTheSwitchWithItsCode({ canvas, userEvent }: PlayStep) {
+  const ownSwitch = await canvas.findByRole('switch', { name: copy.fileSwitch })
+  const firstWidth = ownSwitch.offsetWidth
+
+  await userEvent.click(canvas.getByRole('button', { name: '64' }))
+
+  await expect(ownSwitch.offsetWidth).toBeGreaterThan(firstWidth)
+  await expect(canvas.getByText('64', { selector: 'span' })).toBeVisible()
+}
+
 async function movesMoneyOnEveryDevice({ canvas }: PlayStep) {
   await expect(await canvas.findAllByText('€8,240')).toHaveLength(3)
 
@@ -109,6 +123,10 @@ export const ChosenGroupShowsItsComponents: Story = {
 
 export const CopyButtonCopiesTheCommand: Story = {
   play: copiesTheCommand,
+}
+
+export const WiderSwitchChangesItsCode: Story = {
+  play: widensTheSwitchWithItsCode,
 }
 
 export const MovedMoneyShowsOnEveryDevice: Story = {
