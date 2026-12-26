@@ -51,6 +51,8 @@ const looks = StyleSheet.create({
     paddingVertical: 13,
     borderTopWidth: 1,
     borderTopColor: docsColors.hairline,
+    borderBottomLeftRadius: 13,
+    borderBottomRightRadius: 13,
     backgroundColor: docsColors.stage,
   },
   name: {

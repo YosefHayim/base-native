@@ -1,6 +1,7 @@
 import {
   type ReactNode,
   useEffect,
+  useRef,
   useState,
   useSyncExternalStore,
 } from 'react'
@@ -17,10 +18,18 @@ import {
 
 import { CheckMark } from './check-mark'
 import { Entrance, type EntrancePreset } from './entrance'
+import { type LeaveTimer, startLeaveTimer } from './leave-timer'
 import { CloseMark, EllipsisMark, InfoMark, WarningMark } from './marks'
+import { canUseNativeDriver } from './native-driver'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import {
+  swipePlateLook,
+  swipeWordsLook,
+  type ToastEdge,
+  useSwipeAway,
+} from './use-swipe-away'
 
 export type ToastPosition =
   | 'top-left'
@@ -46,6 +55,8 @@ interface ShownToast {
   description: string | null
   actionLabel: string | null
   onActionPress: (() => void) | null
+  // Kept with the toast, because two toasters can show the same one.
+  isHeld: boolean
 }
 
 interface ToastCaller {
@@ -100,6 +111,7 @@ interface SonnerActionProps {
 
 interface ToastPlateProps {
   duration: number
+  edge: ToastEdge
   shownToast: ShownToast
 }
 
@@ -110,7 +122,7 @@ function ToastDetail({ description, textLook }: ToastDetailProps) {
     return null
   }
 
-  return <Text style={textLook}>{description}</Text>
+  return <Text style={[textLook, swipeWordsLook]}>{description}</Text>
 }
 
 function ToastMark({ icon }: ToastMarkProps) {
@@ -160,12 +172,23 @@ function SonnerAction({ label, onActionPress }: SonnerActionProps) {
   )
 }
 
-function ToastPlate({ duration, shownToast }: ToastPlateProps) {
+function ToastPlate({ duration, edge, shownToast }: ToastPlateProps) {
   const looks = useLooks(describeLooks)
   const theme = useTheme()
   const isMotionReduced = useReducedMotion()
   const [opacity] = useState(createHiddenOpacity)
   const [slide] = useState(createEntranceSlide)
+  const leaveTimerRef = useRef<LeaveTimer | null>(null)
+
+  function dismissThisToast() {
+    dismissToast(shownToast.id)
+  }
+
+  const { isHeld, moves, plateHandlers, pointerEvents } = useSwipeAway({
+    edge,
+    opacity,
+    onSwipeAway: dismissThisToast,
+  })
 
   useEffect(
     function fadeCardIn() {
@@ -180,38 +203,64 @@ function ToastPlate({ duration, shownToast }: ToastPlateProps) {
         dismissToast(shownToast.id)
       }
 
-      const leaveTimer = setTimeout(leaveThisToast, duration)
+      const leaveTimer = startLeaveTimer(duration, leaveThisToast)
 
-      function cancelLeave() {
-        clearTimeout(leaveTimer)
-      }
+      leaveTimerRef.current = leaveTimer
 
-      return cancelLeave
+      return leaveTimer.stop
     },
     [duration, shownToast.id],
   )
 
-  function handlePlatePress() {
-    dismissToast(shownToast.id)
-  }
+  useEffect(
+    function shareIsHeld() {
+      holdToast(shownToast.id, isHeld)
+
+      return function letGo() {
+        holdToast(shownToast.id, false)
+      }
+    },
+    [isHeld, shownToast.id],
+  )
+
+  useEffect(
+    function waitWhileHeld() {
+      if (shownToast.isHeld) {
+        leaveTimerRef.current?.pause()
+        return
+      }
+
+      leaveTimerRef.current?.resume()
+    },
+    [shownToast.isHeld],
+  )
 
   const toastFace = pickToastFace(shownToast.kind, looks, theme)
   const plateLook = readToastPlate(shownToast.kind, looks)
   const detailLook = readDetailLook(shownToast.kind, looks)
-  const entranceLook = { opacity, transform: [{ translateY: slide }] }
+  const entranceLook = {
+    opacity,
+    transform: [...moves, { translateY: slide }],
+  }
 
   return (
-    <Animated.View style={entranceLook}>
+    <Animated.View
+      {...plateHandlers}
+      pointerEvents={pointerEvents}
+      style={[entranceLook, swipePlateLook]}
+    >
       <View style={plateLook}>
         <Pressable
           accessibilityRole="alert"
-          onPress={handlePlatePress}
+          onPress={dismissThisToast}
           style={looks.messagePress}
         >
           <ToastMark icon={toastFace.icon} />
 
           <View style={looks.lines}>
-            <Text style={toastFace.text}>{shownToast.message}</Text>
+            <Text style={[toastFace.text, swipeWordsLook]}>
+              {shownToast.message}
+            </Text>
             <ToastDetail
               description={shownToast.description}
               textLook={detailLook}
@@ -242,12 +291,14 @@ export function Toaster({
   )
 
   const chosenCorner = pickToasterCorner(position, looks)
+  const edge = readToastEdge(position)
   const toasterLook = [looks.stack, chosenCorner, style]
 
   function showToastPlate(shownToast: ShownToast) {
     return (
       <ToastPlate
         duration={duration}
+        edge={edge}
         key={shownToast.id}
         shownToast={shownToast}
       />
@@ -415,13 +466,13 @@ function playEntrance(
   const fade = Animated.timing(opacity, {
     toValue: 1,
     duration: ENTRANCE_MILLISECONDS,
-    useNativeDriver: true,
+    useNativeDriver: canUseNativeDriver(),
   })
 
   const rise = Animated.timing(slide, {
     toValue: 0,
     duration: pickMotionMilliseconds(isMotionReduced, ENTRANCE_MILLISECONDS),
-    useNativeDriver: true,
+    useNativeDriver: canUseNativeDriver(),
   })
 
   Animated.parallel([fade, rise]).start()
@@ -503,6 +554,7 @@ function pushToast(message: string, kind: ToastKind, note?: ToastNote): string {
     description,
     actionLabel,
     onActionPress,
+    isHeld: false,
   }
 
   toastList = [...toastList, nextToast]
@@ -525,6 +577,26 @@ function dismissToast(id?: string) {
   }
 
   toastList = toastList.filter(keepOtherToast)
+  publishToasts()
+}
+
+function holdToast(id: string, isHeld: boolean) {
+  const isAnyToastChanged = toastList.some(function isChanged(shownToast) {
+    return shownToast.id == id && shownToast.isHeld != isHeld
+  })
+
+  if (isAnyToastChanged == false) {
+    return
+  }
+
+  toastList = toastList.map(function holdSameToast(shownToast) {
+    if (shownToast.id == id) {
+      return { ...shownToast, isHeld }
+    }
+
+    return shownToast
+  })
+
   publishToasts()
 }
 
@@ -590,6 +662,14 @@ function readDetailLook(kind: ToastKind, looks: Looks) {
   }
 
   return looks.detail
+}
+
+function readToastEdge(position: ToastPosition): ToastEdge {
+  if (position.startsWith('top')) {
+    return 'top'
+  }
+
+  return 'bottom'
 }
 
 function pickToasterCorner(

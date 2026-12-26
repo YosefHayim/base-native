@@ -83,6 +83,7 @@ interface AttachmentActionsProps {
 
 interface AttachmentActionProps {
   children: ReactNode
+  label?: string
   onPress?: () => void
   style?: StyleProp<ViewStyle>
 }
@@ -197,6 +198,7 @@ export function AttachmentActions({ children, style }: AttachmentActionsProps) {
 
 export function AttachmentAction({
   children,
+  label,
   onPress,
   style,
 }: AttachmentActionProps) {
@@ -222,6 +224,7 @@ export function AttachmentAction({
 
   return (
     <Pressable
+      accessibilityLabel={label}
       accessibilityRole="button"
       onPress={handleActionPress}
       style={pickPressedLook}

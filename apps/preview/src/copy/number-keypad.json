@@ -1,0 +1,128 @@
+{
+  "title": "Number keypad",
+  "description": "Big number keys on the screen, for amounts of money and for codes. The real keyboard works too.",
+  "showcase": {
+    "to": "To Noa Levi",
+    "account": "Checking account ending in 4471",
+    "balance": "of {balance} in your account",
+    "tooMuch": "That is {missing} more than you have",
+    "send": "Send {amount}",
+    "sent": "{amount} is on its way to Noa",
+    "arrives": "It arrives on Monday, 8 March 2027.",
+    "left": "{balance} left in your account",
+    "again": "Send another"
+  },
+  "codesTitle": "Codes",
+  "codesNote": "A code keeps its zeros in front. onComplete runs when the last digit is in.",
+  "unlockName": "Unlock with a code",
+  "unlockApi": "kind=\"code\" maxLength={4}\nextraKey={{ label, icon, onPress }}",
+  "unlockFace": "Unlock with your face",
+  "unlockAsk": "Enter your code. It is 2580.",
+  "unlockWrong": "Wrong code. It is 2580.",
+  "unlockDone": "Unlocked",
+  "unlockDigits": "{count} of 4 digits typed",
+  "lockAgain": "Lock",
+  "lockedName": "Off for now",
+  "lockedApi": "kind=\"code\"\ndisabled",
+  "lockedLine": "Too many tries. Try again at 14:30.",
+  "amountsTitle": "Amounts",
+  "amountsNote": "An amount takes two digits after the decimal sign and no useless zeros in front.",
+  "commaName": "Decimal comma",
+  "commaApi": "decimalSign=\",\"",
+  "commaLine": "Dinner on Friday, your part",
+  "wholeName": "Whole numbers with an extra key",
+  "wholeApi": "extraKey={{ label, onPress }}",
+  "wholeLine": "of 850 points to spend",
+  "wholeKey": "All",
+  "sizesTitle": "Sizes",
+  "sizesNote": "The medium size is in the example on top.",
+  "smallName": "Small",
+  "smallApi": "size=\"sm\"",
+  "largeName": "Large",
+  "largeApi": "size=\"lg\"",
+  "installCommand": "npx base-native add number-keypad",
+  "manualImport": "import { NumberKeypad } from 'base-native/number-keypad'",
+  "codeSample": "import { NumberKeypad } from 'base-native/number-keypad'\nimport { useState } from 'react'\nimport { Text, View } from 'react-native'\n\nexport function NumberKeypadSample() {\n  const [amount, setAmount] = useState('')\n\n  return (\n    <View>\n      <Text>{amount} USD</Text>\n      <NumberKeypad maxLength={6} onValueChange={setAmount} value={amount} />\n    </View>\n  )\n}",
+  "api": [
+    {
+      "name": "value",
+      "kind": "string",
+      "notes": "What is typed. An amount always has a point, as in 12.50, so Number(value) works in every language."
+    },
+    {
+      "name": "defaultValue",
+      "kind": "string",
+      "notes": "What is typed at the start when the keypad keeps the value itself. Default empty."
+    },
+    {
+      "name": "onValueChange",
+      "kind": "(nextValue: string) => void",
+      "notes": "Runs after every key that changes the value."
+    },
+    {
+      "name": "kind",
+      "kind": "amount | code",
+      "notes": "Default amount. A code takes the digits 0 to 9 and nothing else."
+    },
+    {
+      "name": "maxLength",
+      "kind": "number",
+      "notes": "The most digits. In an amount, the digits after the decimal sign do not count."
+    },
+    {
+      "name": "onComplete",
+      "kind": "(code: string) => void",
+      "notes": "Runs when a code reaches maxLength."
+    },
+    {
+      "name": "decimalSign",
+      "kind": "string",
+      "notes": "Default a point. The sign on the decimal key."
+    },
+    {
+      "name": "extraKey",
+      "kind": "{ label, icon?, onPress }",
+      "notes": "Your own key at the bottom left. Without an icon it shows the label. In an amount it takes the place of the decimal key, so only whole amounts can be typed."
+    },
+    {
+      "name": "size",
+      "kind": "sm | md | lg",
+      "notes": "Default md. The height of the keys."
+    },
+    {
+      "name": "disabled",
+      "kind": "boolean",
+      "notes": "Default false. Turns off the keys and the real keyboard."
+    },
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "Default Number keypad. The name a screen reader says."
+    },
+    {
+      "name": "decimalLabel",
+      "kind": "string",
+      "notes": "Default Decimal sign. What a screen reader says for that key."
+    },
+    {
+      "name": "deleteLabel",
+      "kind": "string",
+      "notes": "Default Delete. What a screen reader says for the delete key."
+    },
+    {
+      "name": "clearLabel",
+      "kind": "string",
+      "notes": "Default Delete everything. The screen reader action that does what holding the delete key does."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Style on the outside."
+    },
+    {
+      "name": "entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    }
+  ]
+}

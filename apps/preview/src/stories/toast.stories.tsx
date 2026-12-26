@@ -8,7 +8,7 @@ import {
 } from 'base-native/toast'
 import { useState } from 'react'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
-import { expect, screen, waitFor } from 'storybook/test'
+import { expect, fireEvent, screen, waitFor } from 'storybook/test'
 
 import copy from '@/copy/toast.json'
 import {
@@ -17,6 +17,7 @@ import {
   ImageToastPlate,
   ProgressToastPlate,
 } from '@/pages/toast-preview'
+import { dragSlowly, waitMilliseconds } from '@/stories/drag'
 
 const triggerBorderWidth = 1
 const hostMinHeight = 280
@@ -245,4 +246,66 @@ export const Image: Story = {
 
 export const Avatar: Story = {
   render: AvatarToastStory,
+}
+
+async function swipeShortThenFar({ canvas, userEvent }: PlayStep) {
+  await userEvent.click(canvas.getByText(copy.showDefault))
+
+  await waitFor(async function hasNewToast() {
+    await expect(canvas.getAllByRole('alert')).toHaveLength(2)
+  })
+
+  const [fixedToast, newToast] = canvas.getAllByRole('alert')
+
+  if (fixedToast == null || newToast == null) {
+    throw new Error('Expected the fixed toast and the new one')
+  }
+
+  await dragSlowly(newToast, 40)
+  await expect(canvas.getAllByRole('alert')).toHaveLength(2)
+
+  await dragSlowly(newToast, 100)
+
+  await waitFor(async function isGone() {
+    await expect(canvas.getAllByRole('alert')).toHaveLength(1)
+  })
+
+  await dragSlowly(fixedToast, 100)
+  await expect(fixedToast).toBeVisible()
+}
+
+async function keepAFingerOnIt({ canvas, userEvent }: PlayStep) {
+  await userEvent.click(canvas.getByText(copy.showDefault))
+
+  await waitFor(async function hasNewToast() {
+    await expect(canvas.getAllByRole('alert')).toHaveLength(2)
+  })
+
+  const newToast = canvas.getAllByRole('alert')[1]
+
+  if (newToast == null) {
+    throw new Error('Expected a new toast')
+  }
+
+  // A toast normally leaves after 4 seconds.
+  fireEvent.touchStart(newToast)
+  await waitMilliseconds(4500)
+  await expect(newToast).toBeVisible()
+
+  fireEvent.touchEnd(newToast)
+
+  await waitFor(
+    async function isGone() {
+      await expect(canvas.getAllByRole('alert')).toHaveLength(1)
+    },
+    { timeout: 4500 },
+  )
+}
+
+export const TimeWaitsUnderAFinger: Story = {
+  play: keepAFingerOnIt,
+}
+
+export const FarSwipeDismissesOnlyAToastThatCanLeave: Story = {
+  play: swipeShortThenFar,
 }

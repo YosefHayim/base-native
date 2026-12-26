@@ -1,0 +1,167 @@
+{
+  "title": "Chat input",
+  "description": "The field at the bottom of a chat. It grows with the message, shows the files that go with it, and turns Send into Stop while an answer is coming.",
+  "showcaseTitle": "Halden Removals",
+  "showcaseLine": "Your move, Thursday 14 January 2027",
+  "showcaseBooked": "Your move is booked for €640, from Harbour Road 7 to Quay Street 18.",
+  "showcaseFirst": "The van comes at 08:30. Is there anything heavy we should know about?",
+  "showcaseDraft": "Yes, an upright piano on the second floor. There is no lift.",
+  "showcaseWriting": "Writing an answer",
+  "showcaseStopped": "You stopped this answer.",
+  "showcaseFirstAnswer": "Thanks, that helps. We will bring a piano trolley and a fourth person. The price stays €640.",
+  "showcaseNextAnswer": "Noted. It is on the crew's sheet for Thursday.",
+  "showcaseFile": {
+    "id": "piano",
+    "name": "piano.jpg",
+    "kind": "jpg",
+    "description": "1.8 MB"
+  },
+  "showcaseNextFile": {
+    "name": "stairs.jpg",
+    "kind": "jpg",
+    "description": "2.1 MB"
+  },
+  "showcaseUploading": "Uploading",
+  "showcasePlaceholder": "Write to Halden",
+  "statesTitle": "States",
+  "statesNote": "Send works once there is something to send. It waits while a file is uploading, and until a failed one is removed.",
+  "emptyName": "Empty",
+  "emptyApi": "onAttach={pickFile}\nonSend={sendMessage}",
+  "answeringName": "An answer is coming",
+  "answeringApi": "busy\nonStop={stopAnswer}",
+  "filesName": "Files",
+  "filesApi": "files={files}\nonRemove={removeFile}",
+  "completeFile": {
+    "id": "inventory",
+    "name": "Inventory, 3 rooms.pdf",
+    "kind": "pdf",
+    "description": "340 KB"
+  },
+  "uploadingFile": {
+    "id": "garage",
+    "name": "garage.mp4",
+    "kind": "mp4",
+    "description": "Uploading, 64%"
+  },
+  "failedFile": {
+    "id": "floor-plan",
+    "name": "floor-plan.tiff",
+    "kind": "tiff",
+    "description": "Larger than 25 MB"
+  },
+  "longName": "Long message",
+  "longApi": "maxLines={4}",
+  "longMessage": "Hello, a few things for Thursday.\nThe new address is Quay Street 18, not 81.\nThe wardrobe stays, so it can come off the list.\nThe keys are with Mrs Lund on the ground floor.\nShe leaves for work at 09:15, so please ring her first.",
+  "actionsName": "Your own actions",
+  "actionsApi": "actions={<Toggle>Urgent</Toggle>}",
+  "urgentLabel": "Urgent",
+  "disabledName": "Disabled",
+  "disabledApi": "disabled",
+  "disabledPlaceholder": "This chat closed on 15 January",
+  "sampleMessage": "The keys are with Mrs Lund.",
+  "installCommand": "npx base-native add chat-input",
+  "manualImport": "import { ChatInput } from 'base-native/chat-input'",
+  "codeSample": "import { ChatInput, type ChatFile } from 'base-native/chat-input'\nimport { useState } from 'react'\n\nconst photo: ChatFile = {\n  id: 'piano',\n  name: 'piano.jpg',\n  kind: 'jpg',\n  description: '1.8 MB',\n  status: 'complete',\n}\n\nexport function ReplyField() {\n  const [files, setFiles] = useState<ChatFile[]>([])\n  const [messages, setMessages] = useState<string[]>([])\n\n  // Open your own file picker here.\n  function attachPhoto() {\n    setFiles([photo])\n  }\n\n  function removeFile(fileId: string) {\n    const otherFiles = files.filter(function isOther(file) {\n      return file.id != fileId\n    })\n\n    setFiles(otherFiles)\n  }\n\n  // Send the text and the files to your server here.\n  function sendMessage(text: string) {\n    setMessages([...messages, text])\n    setFiles([])\n  }\n\n  return (\n    <ChatInput\n      files={files}\n      onAttach={attachPhoto}\n      onRemove={removeFile}\n      onSend={sendMessage}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "onSend",
+      "kind": "(text: string) => void",
+      "notes": "Runs with the message, without spaces around it. The field empties by itself. The files are yours, so clear them here. Required."
+    },
+    {
+      "name": "value",
+      "kind": "string",
+      "notes": "The typed text, when your app holds it. Leave it out and the field remembers its own."
+    },
+    {
+      "name": "defaultValue",
+      "kind": "string",
+      "notes": "The text it starts with, when the field remembers its own."
+    },
+    {
+      "name": "onChangeText",
+      "kind": "(text: string) => void",
+      "notes": "Runs with the text on every change, and with an empty text after sending."
+    },
+    {
+      "name": "files",
+      "kind": "ChatFile[]",
+      "notes": "Shown above the text. Each has id, name, kind (such as pdf), description, and status: uploading, complete or failed. Nothing can be sent until all are complete."
+    },
+    {
+      "name": "onAttach",
+      "kind": "() => void",
+      "notes": "Shows the attach button. Open your own file picker here."
+    },
+    {
+      "name": "onRemove",
+      "kind": "(fileId: string) => void",
+      "notes": "Shows a remove button on every file, and runs with the id of the one to remove."
+    },
+    {
+      "name": "busy",
+      "kind": "boolean",
+      "notes": "Default false. An answer is coming: typing goes on, sending waits."
+    },
+    {
+      "name": "onStop",
+      "kind": "() => void",
+      "notes": "Turns Send into Stop while busy, and runs when someone presses it."
+    },
+    {
+      "name": "actions",
+      "kind": "ReactNode",
+      "notes": "Your own buttons, after the attach button."
+    },
+    {
+      "name": "maxLines",
+      "kind": "number",
+      "notes": "Default 6. The field grows to this many lines, then scrolls."
+    },
+    {
+      "name": "disabled",
+      "kind": "boolean",
+      "notes": "Default false. Nothing can be typed, attached or sent."
+    },
+    {
+      "name": "placeholder",
+      "kind": "string",
+      "notes": "Default Write a message. Shown while the field is empty."
+    },
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "Default Message. Name of the field for screen readers."
+    },
+    {
+      "name": "attachLabel",
+      "kind": "string",
+      "notes": "Default Attach a file. Name of the button for screen readers."
+    },
+    {
+      "name": "removeLabel",
+      "kind": "string",
+      "notes": "Default Remove. Read aloud before the name of the file."
+    },
+    {
+      "name": "sendLabel",
+      "kind": "string",
+      "notes": "Default Send. Name of the button for screen readers."
+    },
+    {
+      "name": "stopLabel",
+      "kind": "string",
+      "notes": "Default Stop. Name of the button for screen readers."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra style for the outer box."
+    },
+    {
+      "name": "entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    }
+  ]
+}

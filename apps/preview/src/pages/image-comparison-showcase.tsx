@@ -1,0 +1,84 @@
+import { ImageComparison } from 'base-native/image-comparison'
+import { Tabs, TabsList, TabsTrigger } from 'base-native/tabs'
+import { theme } from 'base-native/theme'
+import { useState } from 'react'
+import { Image, StyleSheet, Text, View } from 'react-native'
+
+import copy from '@/copy/image-comparison.json'
+
+export function ImageComparisonShowcase() {
+  const [editName, setEditName] = useState('Vivid')
+
+  const shownEdit = copy.showcase.edits.find(function isShown(edit) {
+    return edit.name == editName
+  })
+
+  return (
+    <View style={looks.stage}>
+      <View style={looks.top}>
+        <View style={looks.words}>
+          <Text style={looks.title}>{copy.showcase.title}</Text>
+          <Text style={looks.line}>{copy.showcase.detail}</Text>
+        </View>
+
+        <Tabs entrance="none" onValueChange={setEditName} value={editName}>
+          <TabsList>
+            {copy.showcase.edits.map(function showEdit(edit) {
+              return (
+                <TabsTrigger key={edit.name} value={edit.name}>
+                  {edit.name}
+                </TabsTrigger>
+              )
+            })}
+          </TabsList>
+        </Tabs>
+      </View>
+
+      <ImageComparison
+        after={
+          <Image source={{ uri: shownEdit?.address }} style={looks.photo} />
+        }
+        afterLabel={editName}
+        before={
+          <Image source={{ uri: copy.showcase.original }} style={looks.photo} />
+        }
+        beforeLabel={copy.beforeLabel}
+        entrance="none"
+        label={copy.showcase.label}
+      />
+    </View>
+  )
+}
+
+const looks = StyleSheet.create({
+  stage: {
+    width: '100%',
+    maxWidth: 640,
+    gap: 16,
+  },
+  top: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 12,
+  },
+  words: {
+    gap: 2,
+  },
+  title: {
+    color: theme.foreground,
+    fontSize: 17,
+    fontWeight: '600',
+    letterSpacing: -0.2,
+  },
+  line: {
+    color: theme.mutedForeground,
+    fontSize: 13,
+  },
+  photo: {
+    width: '100%',
+    aspectRatio: 1.6,
+    backgroundColor: theme.secondary,
+  },
+})

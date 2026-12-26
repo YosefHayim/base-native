@@ -1,0 +1,114 @@
+{
+  "title": "Tags input",
+  "description": "A field that turns each typed word into a tag. Use it for search words, people to invite or anything else that is a short list.",
+  "showcaseTitle": "Walnut serving board",
+  "showcaseLine": "Shoppers find it by these words.",
+  "showcaseLabel": "Search words",
+  "showcaseTags": ["walnut", "kitchen"],
+  "showcasePlaceholder": "oak, wedding gift",
+  "showcaseCountEnd": "of 6 used",
+  "showcaseLimit": "Six words is the most. Remove one to add another.",
+  "showcasePublish": "Publish",
+  "showcaseEdit": "Change the words",
+  "showcaseDone": "The board is in your shop",
+  "usesTitle": "Lists people make",
+  "usesNote": "Enter, a comma or leaving the field makes a tag. A pasted list makes one tag for each part.",
+  "guestsName": "Starts with tags",
+  "guestsApi": "defaultValue",
+  "guestsLabel": "Invite to the May 14 tasting",
+  "guests": ["noa@harborwine.com", "daniel@harborwine.com"],
+  "limitName": "Three at most",
+  "limitApi": "maxTags={3}\nlimitMessage",
+  "limitLabel": "Top skills",
+  "limitTags": ["Pottery", "Glazing", "Firing"],
+  "limitWords": "Three skills are enough. Remove one to add another.",
+  "statesTitle": "States",
+  "statesNote": "Both look like the text field, so they sit well in one form.",
+  "invalidName": "Something is missing",
+  "invalidApi": "invalid",
+  "invalidLabel": "Allergies on the menu",
+  "invalidPlaceholder": "nuts, sesame, milk",
+  "disabledName": "Off",
+  "disabledApi": "disabled",
+  "disabledLabel": "Delivery days",
+  "disabledTags": ["Sunday", "Wednesday"],
+  "languageTitle": "Another language",
+  "languageNote": "Every word can be replaced, and the field follows the reading direction.",
+  "languageName": "Hebrew, right to left",
+  "languageApi": "doubleMessage\nremoveLabel",
+  "languageLabel": "מצרכים",
+  "languagePlaceholder": "עגבניות, בצל",
+  "languageTags": ["עגבניות", "בזיליקום", "שמן זית"],
+  "languageDouble": "כבר ברשימה:",
+  "languageRemove": "הסרת",
+  "installCommand": "npx base-native add tags-input",
+  "manualImport": "import { TagsInput } from 'base-native/tags-input'",
+  "codeSample": "import { TagsInput } from 'base-native/tags-input'\nimport { useState } from 'react'\n\nconst startWords: readonly string[] = ['walnut', 'kitchen']\n\nexport function SearchWords() {\n  const [words, setWords] = useState(startWords)\n\n  return (\n    <TagsInput\n      label=\"Search words\"\n      maxTags={6}\n      placeholder=\"oak, wedding gift\"\n      value={words}\n      onValueChange={setWords}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "Words above the field. A screen reader says them too."
+    },
+    {
+      "name": "value",
+      "kind": "readonly string[]",
+      "notes": "Optional. The tags, when your app holds them."
+    },
+    {
+      "name": "defaultValue",
+      "kind": "readonly string[]",
+      "notes": "The tags to start with, when the field holds them itself."
+    },
+    {
+      "name": "onValueChange",
+      "kind": "(tags: readonly string[]) => void",
+      "notes": "Called with the whole new list after a tag is added or removed."
+    },
+    {
+      "name": "placeholder",
+      "kind": "string",
+      "notes": "Shown while there are no tags."
+    },
+    {
+      "name": "maxTags",
+      "kind": "number",
+      "notes": "Optional. Words that do not fit stay in the field."
+    },
+    {
+      "name": "disabled",
+      "kind": "boolean",
+      "notes": "Default false."
+    },
+    {
+      "name": "invalid",
+      "kind": "boolean",
+      "notes": "Default false. Draws the red border."
+    },
+    {
+      "name": "doubleMessage",
+      "kind": "(tag: string) => string",
+      "notes": "What to say when the tag is already there. Capitals make no difference."
+    },
+    {
+      "name": "limitMessage",
+      "kind": "string",
+      "notes": "What to say when maxTags is reached."
+    },
+    {
+      "name": "removeLabel",
+      "kind": "(tag: string) => string",
+      "notes": "What a screen reader says for the cross on a tag. Default Remove and the tag."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside."
+    },
+    {
+      "name": "entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    }
+  ]
+}

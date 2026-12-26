@@ -1,6 +1,6 @@
 {
   "title": "Sonner",
-  "description": "A stack of toasts in a corner. Each toast leaves on its own, and a press dismisses it.",
+  "description": "A stack of toasts in a corner. Each toast leaves on its own, and a press or a swipe dismisses it. It waits while you touch it or hold the mouse over it.",
   "showcaseTitle": "June rota",
   "showcaseDraft": "Draft, only you can see it",
   "showcasePublished": "Published to the kitchen team",
@@ -37,12 +37,12 @@
     {
       "name": "position",
       "kind": "ToastPosition",
-      "notes": "Default bottom-right."
+      "notes": "Default bottom-right. A swipe sideways, or toward this edge, dismisses a toast."
     },
     {
       "name": "duration",
       "kind": "number",
-      "notes": "Default defaultToastDuration."
+      "notes": "Default 4000. Milliseconds a toast stays, not counting the time it is touched or hovered."
     },
     {
       "name": "style",

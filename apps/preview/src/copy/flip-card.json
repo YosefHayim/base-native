@@ -1,0 +1,114 @@
+{
+  "title": "Flip card",
+  "description": "A card with a front and a back. A press turns it over, or your app does.",
+  "showcaseTitle": "Portuguese, at home",
+  "showcaseWords": [
+    {
+      "word": "a janela",
+      "meaning": "the window",
+      "sentence": "Abre a janela, está calor."
+    },
+    {
+      "word": "a chave",
+      "meaning": "the key",
+      "sentence": "A chave está na porta."
+    },
+    {
+      "word": "o tapete",
+      "meaning": "the rug",
+      "sentence": "O gato dorme no tapete."
+    },
+    {
+      "word": "a varanda",
+      "meaning": "the balcony",
+      "sentence": "Jantamos na varanda."
+    }
+  ],
+  "showcaseOf": "of",
+  "showcaseHint": "Press the card to see the meaning",
+  "showcaseAgain": "Not yet",
+  "showcaseKnown": "I knew it",
+  "showcaseKnownLine": "words you knew",
+  "showcaseRestart": "Go through them again",
+  "showMeaning": "Show the meaning",
+  "showWord": "Show the word",
+  "sampleFront": "a janela",
+  "sampleBack": "the window",
+  "directionTitle": "Direction",
+  "directionNote": "direction is horizontal or vertical.",
+  "horizontalName": "Horizontal",
+  "horizontalApi": "direction=\"horizontal\"",
+  "horizontalFront": "What is the capital of Slovenia?",
+  "horizontalBack": "Ljubljana",
+  "verticalName": "Vertical",
+  "verticalApi": "direction=\"vertical\"",
+  "verticalFront": "7 × 8",
+  "verticalBack": "56",
+  "controlTitle": "Who turns it",
+  "controlNote": "The person, or your app with flipped.",
+  "backFirstName": "Starts on its back",
+  "backFirstApi": "defaultFlipped",
+  "backFirstFront": "Boarding pass",
+  "backFirstBack": "Seat 14A, gate B7",
+  "appName": "Turned by its own buttons",
+  "appApi": "pressable={false}\nflipped={isFlipped}",
+  "appFront": "Table for four, 20:00",
+  "appBack": "Under the name Noa, by the window",
+  "appShow": "Details",
+  "appHide": "Done",
+  "installCommand": "npx base-native add flip-card",
+  "manualImport": "import { FlipCard } from 'base-native/flip-card'",
+  "codeSample": "import { FlipCard } from 'base-native/flip-card'\nimport { Text } from 'react-native'\n\nexport function WordCard() {\n  return (\n    <FlipCard\n      back={<Text>the window</Text>}\n      front={<Text>a janela</Text>}\n      turnLabel=\"Show the meaning\"\n      turnBackLabel=\"Show the word\"\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "front",
+      "kind": "ReactNode",
+      "notes": "The side that shows first. Required."
+    },
+    {
+      "name": "back",
+      "kind": "ReactNode",
+      "notes": "The other side. The card is as high as its higher side. Required."
+    },
+    {
+      "name": "flipped",
+      "kind": "boolean",
+      "notes": "Whether the back shows, when your app decides."
+    },
+    {
+      "name": "defaultFlipped",
+      "kind": "boolean",
+      "notes": "Whether the back shows at the start, when the card decides. Off by default."
+    },
+    {
+      "name": "onFlippedChange",
+      "kind": "(isFlipped: boolean) => void",
+      "notes": "Runs when a press turns the card."
+    },
+    {
+      "name": "direction",
+      "kind": "horizontal | vertical",
+      "notes": "Which way it turns. Default horizontal."
+    },
+    {
+      "name": "pressable",
+      "kind": "boolean",
+      "notes": "Whether the whole card is a button. On by default. Turn it off when the sides hold their own buttons."
+    },
+    {
+      "name": "turnLabel",
+      "kind": "string",
+      "notes": "What a screen reader says for the press while the front shows. Default Show the back."
+    },
+    {
+      "name": "turnBackLabel",
+      "kind": "string",
+      "notes": "The same while the back shows. Default Show the front."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a width."
+    }
+  ]
+}

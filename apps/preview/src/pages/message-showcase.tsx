@@ -1,5 +1,6 @@
 import { Bubble, BubbleContent } from 'base-native/bubble'
 import { Button } from 'base-native/button'
+import { ChatInput } from 'base-native/chat-input'
 import {
   Message,
   MessageAvatar,
@@ -9,7 +10,6 @@ import {
   MessageHeader,
   MessageReaction,
 } from 'base-native/message'
-import { TextField } from 'base-native/text-field'
 import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
@@ -20,15 +20,6 @@ import { ShowcaseSheet } from '@/docs/showcase-sheet'
 export function MessageShowcase() {
   const [typedReply, setTypedReply] = useState('')
   const [sentReply, setSentReply] = useState('')
-
-  function handleSend() {
-    if (typedReply == '') {
-      return
-    }
-
-    setSentReply(typedReply)
-    setTypedReply('')
-  }
 
   function handleUnsend() {
     setTypedReply(sentReply)
@@ -53,14 +44,14 @@ export function MessageShowcase() {
         <SentReply reply={sentReply} onUnsend={handleUnsend} />
       </MessageGroup>
 
-      <TextField
+      <ChatInput
+        entrance="none"
         label={copy.showcaseField}
-        placeholder={copy.showcasePlaceholder}
+        placeholder={copy.showcaseField}
         value={typedReply}
         onChangeText={setTypedReply}
+        onSend={setSentReply}
       />
-
-      <Button label={copy.showcaseSend} onPress={handleSend} />
     </ShowcaseSheet>
   )
 }

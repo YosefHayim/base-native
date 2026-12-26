@@ -72,7 +72,7 @@ export function ToastShowcase() {
 
         {toastedInvoice != null && (
           <View style={looks.toastLane}>
-            <Toast key={toastedInvoice.company}>
+            <Toast key={toastedInvoice.company} onSwipeAway={closeToast}>
               <View style={looks.withIcon}>
                 <ToastIcon />
 

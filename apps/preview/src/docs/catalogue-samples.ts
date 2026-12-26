@@ -14,6 +14,7 @@ import { AvatarSample } from './samples/avatar-sample'
 import { BackgroundPatternSample } from './samples/background-pattern-sample'
 import { BadgeGroupSample } from './samples/badge-group-sample'
 import { BadgeSample } from './samples/badge-sample'
+import { BottomSheetSample } from './samples/bottom-sheet-sample'
 import { BrandIconSample } from './samples/brand-icon-sample'
 import { BreadcrumbSample } from './samples/breadcrumb-sample'
 import { BubbleSample } from './samples/bubble-sample'
@@ -24,6 +25,7 @@ import { CardHeaderSample } from './samples/card-header-sample'
 import { CardSample } from './samples/card-sample'
 import { CarouselSample } from './samples/carousel-sample'
 import { ChartSample } from './samples/chart-sample'
+import { ChatInputSample } from './samples/chat-input-sample'
 import { CheckboxSample } from './samples/checkbox-sample'
 import { CodeBlockSample } from './samples/code-block-sample'
 import { CollapsibleSample } from './samples/collapsible-sample'
@@ -31,7 +33,10 @@ import { ColorPickerSample } from './samples/color-picker-sample'
 import { ComboboxSample } from './samples/combobox-sample'
 import { CommandSample } from './samples/command-sample'
 import { ConfettiSample } from './samples/confetti-sample'
+import { ConfirmSliderSample } from './samples/confirm-slider-sample'
 import { ContextMenuSample } from './samples/context-menu-sample'
+import { CopyButtonSample } from './samples/copy-button-sample'
+import { CountdownSample } from './samples/countdown-sample'
 import { CreditCardSample } from './samples/credit-card-sample'
 import { DatePickerSample } from './samples/date-picker-sample'
 import { DialogSample } from './samples/dialog-sample'
@@ -40,12 +45,14 @@ import { DotSample } from './samples/dot-sample'
 import { DrawerSample } from './samples/drawer-sample'
 import { DropdownMenuSample } from './samples/dropdown-menu-sample'
 import { EmptySample } from './samples/empty-sample'
+import { FeatureTourSample } from './samples/feature-tour-sample'
 import { FeaturedIconSample } from './samples/featured-icon-sample'
 import { FieldSample } from './samples/field-sample'
 import { FileIconSample } from './samples/file-icon-sample'
 import { FileUploadSample } from './samples/file-upload-sample'
 import { FilterBarSample } from './samples/filter-bar-sample'
 import { FlagSample } from './samples/flag-sample'
+import { FlipCardSample } from './samples/flip-card-sample'
 import { FloatingButtonSample } from './samples/floating-button-sample'
 import { FormSample } from './samples/form-sample'
 import { GradientPickerSample } from './samples/gradient-picker-sample'
@@ -54,6 +61,7 @@ import { HintSample } from './samples/hint-sample'
 import { HoverCardSample } from './samples/hover-card-sample'
 import { IconSample } from './samples/icon-sample'
 import { IllustrationSample } from './samples/illustration-sample'
+import { ImageComparisonSample } from './samples/image-comparison-sample'
 import { ImagePickerSample } from './samples/image-picker-sample'
 import { ImageViewerSample } from './samples/image-viewer-sample'
 import { IndexBarSample } from './samples/index-bar-sample'
@@ -63,6 +71,7 @@ import { InputOtpSample } from './samples/input-otp-sample'
 import { ItemSample } from './samples/item-sample'
 import { KbdSample } from './samples/kbd-sample'
 import { LabelSample } from './samples/label-sample'
+import { ListFooterSample } from './samples/list-footer-sample'
 import { MarkerSample } from './samples/marker-sample'
 import { MarketingBannersSample } from './samples/marketing-banners-sample'
 import { MarketingBlogSectionsSample } from './samples/marketing-blog-sections-sample'
@@ -82,6 +91,7 @@ import { MarketingPricingSectionsSample } from './samples/marketing-pricing-sect
 import { MarketingSocialProofSectionsSample } from './samples/marketing-social-proof-sections-sample'
 import { MarketingTeamSectionsSample } from './samples/marketing-team-sections-sample'
 import { MarketingTestimonialSectionsSample } from './samples/marketing-testimonial-sections-sample'
+import { MarqueeSample } from './samples/marquee-sample'
 import { MaskedFieldSample } from './samples/masked-field-sample'
 import { MenubarSample } from './samples/menubar-sample'
 import { MessageSample } from './samples/message-sample'
@@ -92,6 +102,8 @@ import { NativeSelectSample } from './samples/native-select-sample'
 import { NavBarSample } from './samples/nav-bar-sample'
 import { NavigationMenuSample } from './samples/navigation-menu-sample'
 import { NoticeBarSample } from './samples/notice-bar-sample'
+import { NumberKeypadSample } from './samples/number-keypad-sample'
+import { NumberTickerSample } from './samples/number-ticker-sample'
 import { PageHeaderSample } from './samples/page-header-sample'
 import { PaginationSample } from './samples/pagination-sample'
 import { PieChartSample } from './samples/pie-chart-sample'
@@ -107,12 +119,16 @@ import { RadioGroupSample } from './samples/radio-group-sample'
 import { RatingSample } from './samples/rating-sample'
 import { ResizableSample } from './samples/resizable-sample'
 import { ScrollAreaSample } from './samples/scroll-area-sample'
+import { SearchBarSample } from './samples/search-bar-sample'
 import { SectionFooterSample } from './samples/section-footer-sample'
 import { SectionHeaderSample } from './samples/section-header-sample'
 import { SelectSample } from './samples/select-sample'
 import { SeparatorSample } from './samples/separator-sample'
 import { SheetSample } from './samples/sheet-sample'
+import { ShimmerTextSample } from './samples/shimmer-text-sample'
+import { ShowMoreSample } from './samples/show-more-sample'
 import { SidebarSample } from './samples/sidebar-sample'
+import { SignaturePadSample } from './samples/signature-pad-sample'
 import { SkeletonSample } from './samples/skeleton-sample'
 import { SliderSample } from './samples/slider-sample'
 import { SocialButtonSample } from './samples/social-button-sample'
@@ -127,6 +143,7 @@ import { TabBarSample } from './samples/tab-bar-sample'
 import { TableSample } from './samples/table-sample'
 import { TabsSample } from './samples/tabs-sample'
 import { TagSample } from './samples/tag-sample'
+import { TagsInputSample } from './samples/tags-input-sample'
 import { TextEditorsSample } from './samples/text-editors-sample'
 import { TextFieldSample } from './samples/text-field-sample'
 import { TextareaSample } from './samples/textarea-sample'
@@ -137,6 +154,7 @@ import { ToggleSample } from './samples/toggle-sample'
 import { TooltipSample } from './samples/tooltip-sample'
 import { TraceSample } from './samples/trace-sample'
 import { TreeViewSample } from './samples/tree-view-sample'
+import { TypewriterSample } from './samples/typewriter-sample'
 import { UtilityButtonsSample } from './samples/utility-buttons-sample'
 import { VideoPlayerSample } from './samples/video-player-sample'
 import { WheelPickerSample } from './samples/wheel-picker-sample'
@@ -155,6 +173,7 @@ export const catalogueSamples: Record<CatalogueHref, ComponentType> = {
   '/components/background-pattern': BackgroundPatternSample,
   '/components/badge': BadgeSample,
   '/components/badge-group': BadgeGroupSample,
+  '/components/bottom-sheet': BottomSheetSample,
   '/components/brand-icon': BrandIconSample,
   '/components/breadcrumb': BreadcrumbSample,
   '/components/bubble': BubbleSample,
@@ -165,6 +184,7 @@ export const catalogueSamples: Record<CatalogueHref, ComponentType> = {
   '/components/card-header': CardHeaderSample,
   '/components/carousel': CarouselSample,
   '/components/chart': ChartSample,
+  '/components/chat-input': ChatInputSample,
   '/components/checkbox': CheckboxSample,
   '/components/code-block': CodeBlockSample,
   '/components/collapsible': CollapsibleSample,
@@ -172,7 +192,10 @@ export const catalogueSamples: Record<CatalogueHref, ComponentType> = {
   '/components/combobox': ComboboxSample,
   '/components/command': CommandSample,
   '/components/confetti': ConfettiSample,
+  '/components/confirm-slider': ConfirmSliderSample,
   '/components/context-menu': ContextMenuSample,
+  '/components/copy-button': CopyButtonSample,
+  '/components/countdown': CountdownSample,
   '/components/credit-card': CreditCardSample,
   '/components/date-picker': DatePickerSample,
   '/components/dialog': DialogSample,
@@ -181,12 +204,14 @@ export const catalogueSamples: Record<CatalogueHref, ComponentType> = {
   '/components/drawer': DrawerSample,
   '/components/dropdown-menu': DropdownMenuSample,
   '/components/empty': EmptySample,
+  '/components/feature-tour': FeatureTourSample,
   '/components/featured-icon': FeaturedIconSample,
   '/components/field': FieldSample,
   '/components/file-icon': FileIconSample,
   '/components/file-upload': FileUploadSample,
   '/components/filter-bar': FilterBarSample,
   '/components/flag': FlagSample,
+  '/components/flip-card': FlipCardSample,
   '/components/floating-button': FloatingButtonSample,
   '/components/form': FormSample,
   '/components/gradient-picker': GradientPickerSample,
@@ -195,6 +220,7 @@ export const catalogueSamples: Record<CatalogueHref, ComponentType> = {
   '/components/hover-card': HoverCardSample,
   '/components/icon': IconSample,
   '/components/illustrations': IllustrationSample,
+  '/components/image-comparison': ImageComparisonSample,
   '/components/image-picker': ImagePickerSample,
   '/components/image-viewer': ImageViewerSample,
   '/components/index-bar': IndexBarSample,
@@ -204,6 +230,7 @@ export const catalogueSamples: Record<CatalogueHref, ComponentType> = {
   '/components/item': ItemSample,
   '/components/kbd': KbdSample,
   '/components/label': LabelSample,
+  '/components/list-footer': ListFooterSample,
   '/components/marker': MarkerSample,
   '/components/marketing-banners': MarketingBannersSample,
   '/components/marketing-blog-sections': MarketingBlogSectionsSample,
@@ -226,6 +253,7 @@ export const catalogueSamples: Record<CatalogueHref, ComponentType> = {
   '/components/marketing-team-sections': MarketingTeamSectionsSample,
   '/components/marketing-testimonial-sections':
     MarketingTestimonialSectionsSample,
+  '/components/marquee': MarqueeSample,
   '/components/masked-field': MaskedFieldSample,
   '/components/menubar': MenubarSample,
   '/components/message': MessageSample,
@@ -236,6 +264,8 @@ export const catalogueSamples: Record<CatalogueHref, ComponentType> = {
   '/components/nav-bar': NavBarSample,
   '/components/navigation-menu': NavigationMenuSample,
   '/components/notice-bar': NoticeBarSample,
+  '/components/number-keypad': NumberKeypadSample,
+  '/components/number-ticker': NumberTickerSample,
   '/components/page-header': PageHeaderSample,
   '/components/pagination': PaginationSample,
   '/components/pie-chart': PieChartSample,
@@ -251,12 +281,16 @@ export const catalogueSamples: Record<CatalogueHref, ComponentType> = {
   '/components/rating': RatingSample,
   '/components/resizable': ResizableSample,
   '/components/scroll-area': ScrollAreaSample,
+  '/components/search-bar': SearchBarSample,
   '/components/section-footer': SectionFooterSample,
   '/components/section-header': SectionHeaderSample,
   '/components/select': SelectSample,
   '/components/separator': SeparatorSample,
   '/components/sheet': SheetSample,
+  '/components/show-more': ShowMoreSample,
+  '/components/shimmer-text': ShimmerTextSample,
   '/components/sidebar': SidebarSample,
+  '/components/signature-pad': SignaturePadSample,
   '/components/skeleton': SkeletonSample,
   '/components/slider': SliderSample,
   '/components/social-button': SocialButtonSample,
@@ -271,6 +305,7 @@ export const catalogueSamples: Record<CatalogueHref, ComponentType> = {
   '/components/table': TableSample,
   '/components/tabs': TabsSample,
   '/components/tag': TagSample,
+  '/components/tags-input': TagsInputSample,
   '/components/text-editors': TextEditorsSample,
   '/components/text-field': TextFieldSample,
   '/components/textarea': TextareaSample,
@@ -281,6 +316,7 @@ export const catalogueSamples: Record<CatalogueHref, ComponentType> = {
   '/components/tooltip': TooltipSample,
   '/components/trace': TraceSample,
   '/components/tree-view': TreeViewSample,
+  '/components/typewriter': TypewriterSample,
   '/components/utility-buttons': UtilityButtonsSample,
   '/components/video-player': VideoPlayerSample,
   '/components/wheel-picker': WheelPickerSample,

@@ -1,0 +1,10 @@
+import { writeControlMetadata } from '@/docs/page-metadata'
+import { CountdownPage } from '@/pages/countdown-page'
+
+export function generateMetadata() {
+  return writeControlMetadata('Countdown')
+}
+
+export default function CountdownRoute() {
+  return <CountdownPage />
+}

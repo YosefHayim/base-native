@@ -1,0 +1,64 @@
+{
+  "title": "Shimmer text",
+  "description": "Words with a light that passes over them while something is running. When it is done, they stand still.",
+  "showcaseTitle": "Expenses, March 2027",
+  "showcaseQuestion": "Who raised their prices?",
+  "showcaseSteps": [
+    "Reading 34 invoices…",
+    "Comparing with February…",
+    "Read 34 invoices"
+  ],
+  "showcaseAnswer": "Halden Paper. It rose from $412 to $655, because the price of card stock changed on 9 March.",
+  "showcaseAsk": "Ask again",
+  "sampleText": "Thinking…",
+  "stateTitle": "Working and done",
+  "stateNote": "active turns the light on and off. The words keep their place.",
+  "stateName": "Upload",
+  "stateApi": "active={isUploading}",
+  "stateWorking": "Uploading 12 photos…",
+  "stateDone": "12 photos uploaded",
+  "stateStart": "Upload again",
+  "stateFinish": "Finish",
+  "longName": "Long text",
+  "longApi": "<ShimmerText>{status}</ShimmerText>",
+  "longText": "Looking through your calendar for an hour when all five of you are free…",
+  "rightToLeftName": "Right to left",
+  "rightToLeftApi": "<DirectionProvider direction=\"rtl\">",
+  "rightToLeftText": "מחפש טיסות לליסבון…",
+  "sizesTitle": "Sizes",
+  "sizesNote": "size is sm, md, or lg.",
+  "smallName": "Small",
+  "smallApi": "size=\"sm\"",
+  "smallText": "Saving draft…",
+  "mediumName": "Medium",
+  "mediumApi": "size=\"md\"",
+  "mediumText": "Listening…",
+  "largeName": "Large",
+  "largeApi": "size=\"lg\"",
+  "largeText": "Setting up",
+  "installCommand": "npx base-native add shimmer-text",
+  "manualImport": "import { ShimmerText } from 'base-native/shimmer-text'",
+  "codeSample": "import { ShimmerText } from 'base-native/shimmer-text'\n\ninterface AnswerStatusProps {\n  isThinking: boolean\n}\n\nexport function AnswerStatus({ isThinking }: AnswerStatusProps) {\n  if (isThinking) {\n    return <ShimmerText>Thinking…</ShimmerText>\n  }\n\n  return <ShimmerText active={false}>Thought for 6 seconds</ShimmerText>\n}",
+  "api": [
+    {
+      "name": "children",
+      "kind": "string",
+      "notes": "The words. A screen reader says them again when they change. Required."
+    },
+    {
+      "name": "active",
+      "kind": "boolean",
+      "notes": "Whether the light passes. On by default."
+    },
+    {
+      "name": "size",
+      "kind": "sm | md | lg",
+      "notes": "Default md."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside."
+    }
+  ]
+}

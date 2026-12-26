@@ -1,6 +1,6 @@
 {
   "title": "Toast",
-  "description": "A note at the bottom of the screen. It leaves on its own, or you can close it.",
+  "description": "A note at the bottom of the screen. It leaves on its own, or you can close it or swipe it away. It waits while you touch it or hold the mouse over it.",
   "showcaseTitle": "Invoices",
   "showcaseInvoices": [
     {
@@ -108,6 +108,11 @@
       "name": "Toast progressLabel",
       "kind": "string | null",
       "notes": "Empty when left out."
+    },
+    {
+      "name": "Toast onSwipeAway",
+      "kind": "() => void",
+      "notes": "Runs when someone swipes the toast away, so remove it here. A toast with a toastId leaves by itself. With neither, it cannot be swiped."
     },
     {
       "name": "ToastTitle children",

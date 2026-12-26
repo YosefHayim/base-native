@@ -12,7 +12,7 @@
   "closeMenu": "Close menu",
   "searchButton": "Search controls",
   "searchShortcut": "⌘K",
-  "searchPlaceholder": "Search 139 controls",
+  "searchPlaceholder": "Search 157 controls",
   "searchEmptyTitle": "No control with that name",
   "searchEmptyLine": "Try a shorter word or a group such as Forms.",
   "onThisPage": "On this page",
@@ -79,7 +79,7 @@
     }
   ],
   "componentsTitle": "Components",
-  "componentsBody": "139 controls in ten groups. Each one is a file you copy into your app and change as you like.",
+  "componentsBody": "157 controls in ten groups. Each one is a file you copy into your app and change as you like.",
   "catalogueReadyLine": "Open the control",
   "buttonCatalogueLine": "6 variants",
   "textFieldCatalogueLine": "6 input kinds",
