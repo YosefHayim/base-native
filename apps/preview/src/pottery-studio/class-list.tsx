@@ -70,7 +70,7 @@ function ClassRow({ studioClass }: { studioClass: StudioClass }) {
 function pickSeatsVariant(status: string): BadgeVariant {
   switch (status) {
     case 'open':
-      return 'default'
+      return 'primary'
 
     case 'cancelled':
       return 'destructive'

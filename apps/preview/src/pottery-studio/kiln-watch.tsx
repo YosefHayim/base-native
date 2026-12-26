@@ -53,13 +53,17 @@ export function KilnWatch() {
       <ControlRow label={copy.kilnCoolLabel}>
         <Switch
           entrance="none"
-          isOn={isToldWhenCool}
-          onToggle={setIsToldWhenCool}
+          checked={isToldWhenCool}
+          onCheckedChange={setIsToldWhenCool}
         />
       </ControlRow>
 
       <ControlRow label={copy.kilnNightLabel}>
-        <Switch entrance="none" isOn={isNightOnly} onToggle={setIsNightOnly} />
+        <Switch
+          entrance="none"
+          checked={isNightOnly}
+          onCheckedChange={setIsNightOnly}
+        />
       </ControlRow>
     </Card>
   )

@@ -15,9 +15,9 @@ export function DayPicker() {
     <Card entrance="none" style={looks.card}>
       <Calendar
         entrance="none"
-        selected={chosenDay}
+        value={chosenDay}
         style={looks.month}
-        onSelect={setChosenDay}
+        onValueChange={setChosenDay}
       />
     </Card>
   )

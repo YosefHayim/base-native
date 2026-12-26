@@ -49,8 +49,8 @@ export function BookClass() {
           entrance="none"
           label={copy.nameLabel}
           placeholder={copy.nameHint}
-          typedText={studentName}
-          onType={setStudentName}
+          value={studentName}
+          onChangeText={setStudentName}
         />
 
         <ControlRow label={copy.classLabel}>
@@ -71,7 +71,7 @@ export function BookClass() {
         </ControlRow>
 
         <ControlRow label={copy.seatsLabel}>
-          <Stepper defaultAmount={2} entrance="none" mostAmount={6} />
+          <Stepper defaultValue={2} entrance="none" max={6} />
         </ControlRow>
 
         <RadioGroup defaultValue="now" entrance="none">
@@ -104,8 +104,8 @@ export function BookClass() {
       {isConfirming && (
         <Dialog
           closeLabel={copy.bookDialogClose}
-          isOpen={true}
-          message={copy.bookDialogMessage}
+          open={true}
+          description={copy.bookDialogMessage}
           title={copy.bookDialogTitle}
           onOpenChange={setIsConfirming}
         >

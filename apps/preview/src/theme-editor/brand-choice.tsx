@@ -79,11 +79,11 @@ export function BrandChoice({ brand, isShort, onChoose }: BrandChoiceProps) {
       <View style={[looks.field, isShort && looks.shortField]}>
         <TextField
           entrance="none"
-          isInvalid={isUnreadable}
+          invalid={isUnreadable}
           label={readFieldLabel(isShort)}
           placeholder={copy.ownColorHint}
-          typedText={fieldText}
-          onType={handleType}
+          value={fieldText}
+          onChangeText={handleType}
         />
 
         {isUnreadable && (

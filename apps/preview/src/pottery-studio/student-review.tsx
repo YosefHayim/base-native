@@ -15,7 +15,7 @@ export function StudentReview() {
       <RatingStars
         color={theme.primaryInk}
         entrance="none"
-        size="s"
+        size="sm"
         value={5}
       />
       <Text style={looks.review}>{copy.review}</Text>

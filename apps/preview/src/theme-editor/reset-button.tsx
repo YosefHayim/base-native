@@ -13,9 +13,9 @@ export function ResetButton({ settings, onSettingsChange }: SettingsControl) {
   return (
     <Button
       entrance="none"
-      isDisabled={isDefaultTheme(settings)}
+      disabled={isDefaultTheme(settings)}
       label={copy.reset}
-      size="small"
+      size="sm"
       variant="outline"
       onPress={handlePress}
     />
