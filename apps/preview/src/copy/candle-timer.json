@@ -1,0 +1,146 @@
+{
+  "title": "Candle timer",
+  "description": "A candle that burns down while you focus, cook or wait. Press it to blow it out, press again to go on.",
+  "showcaseTitle": "Read until the candle is out",
+  "showcaseBook": "The Salt Road, chapter 4",
+  "showcaseLabel": "Reading candle",
+  "showcaseMarks": [
+    { "secondsLeft": 900, "label": "Pour the tea" },
+    { "secondsLeft": 300, "label": "Last pages" }
+  ],
+  "showcaseLight": "Light it",
+  "showcaseBlowOut": "Blow it out",
+  "showcaseFaster": "Watch it burn faster",
+  "showcaseSlower": "Back to real time",
+  "showcaseAgain": "Take a new candle",
+  "showcaseRestLine": "25 minutes of quiet",
+  "showcaseBurningLine": "Your messages wait outside",
+  "showcasePausedLine": "It goes on from here",
+  "showcaseDoneLine": "25 minutes read. Good night.",
+  "marksTitle": "Marks",
+  "marksNote": "Without marks the wax shows the quarters. Give your own, and they are named beside it and spoken when the candle reaches them.",
+  "quartersName": "Quarters",
+  "quartersApi": "seconds={2700}",
+  "quartersLabel": "Homework candle",
+  "breadName": "Your own marks",
+  "breadApi": "marks={[{ secondsLeft: 1200, label: 'Take off the lid' }]}",
+  "breadLabel": "Bread in the oven",
+  "breadMarks": [
+    { "secondsLeft": 1200, "label": "Take off the lid" },
+    { "secondsLeft": 600, "label": "Turn the bread" }
+  ],
+  "lookTitle": "Look",
+  "lookNote": "variant is ivory or brand. size is sm, md or lg.",
+  "brandName": "In your brand color, no figures",
+  "brandApi": "variant=\"brand\"\nshowTime={false}",
+  "brandLabel": "Meditation candle",
+  "smallName": "Small, halfway down",
+  "smallApi": "size=\"sm\"\ndefaultSecondsLeft={150}",
+  "smallLabel": "Tea candle",
+  "playgroundLabel": "Focus candle",
+  "installCommand": "npx base-native add candle-timer",
+  "manualImport": "import { CandleTimer } from 'base-native/candle-timer'",
+  "codeSample": "import { CandleTimer } from 'base-native/candle-timer'\nimport { useState } from 'react'\nimport { Text, View } from 'react-native'\n\nexport function BreadTimer() {\n  const [isBaked, setIsBaked] = useState(false)\n\n  function rememberBread() {\n    setIsBaked(true)\n  }\n\n  return (\n    <View>\n      <CandleTimer\n        defaultRunning\n        label=\"Bread in the oven\"\n        marks={[{ secondsLeft: 600, label: 'Turn the bread' }]}\n        onFinish={rememberBread}\n        seconds={2400}\n      />\n      {isBaked && <Text>The bread is ready</Text>}\n    </View>\n  )\n}",
+  "api": [
+    {
+      "name": "seconds",
+      "kind": "number",
+      "notes": "How long the whole candle burns. Required."
+    },
+    {
+      "name": "secondsLeft",
+      "kind": "number",
+      "notes": "The time left, when your app holds it. While it burns the candle asks for each new second through onSecondsLeftChange."
+    },
+    {
+      "name": "defaultSecondsLeft",
+      "kind": "number",
+      "notes": "The time left at the start, when the candle counts by itself. The whole candle by default."
+    },
+    {
+      "name": "onSecondsLeftChange",
+      "kind": "(secondsLeft: number) => void",
+      "notes": "Runs at each new whole second while it burns. After the phone slept it gives the right time at once."
+    },
+    {
+      "name": "running",
+      "kind": "boolean",
+      "notes": "Whether the candle burns, when your app decides."
+    },
+    {
+      "name": "defaultRunning",
+      "kind": "boolean",
+      "notes": "Whether it burns at the start, when the candle decides. Off by default."
+    },
+    {
+      "name": "onRunningChange",
+      "kind": "(isRunning: boolean) => void",
+      "notes": "Runs when a press lights it or blows it out, and when it has burned down."
+    },
+    {
+      "name": "onFinish",
+      "kind": "() => void",
+      "notes": "Runs once, when the candle has burned down. For a new candle give it a new key or set secondsLeft again."
+    },
+    {
+      "name": "marks",
+      "kind": "{ secondsLeft: number; label?: string }[]",
+      "notes": "Lines on the wax. A label stands beside its line and is spoken when the candle reaches it. The quarters by default."
+    },
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "What a screen reader calls the candle. Default Candle timer."
+    },
+    {
+      "name": "lightLabel",
+      "kind": "string",
+      "notes": "What a screen reader says for the press while it is out. Default Light the candle."
+    },
+    {
+      "name": "blowOutLabel",
+      "kind": "string",
+      "notes": "The same while it burns. Default Blow out the candle."
+    },
+    {
+      "name": "finishedLabel",
+      "kind": "string",
+      "notes": "What is spoken at the end. Default The candle has burned down."
+    },
+    {
+      "name": "formatTime",
+      "kind": "(secondsLeft: number) => string",
+      "notes": "Writes the figures under the candle. Default 24:59, or 1:04:59 from an hour on."
+    },
+    {
+      "name": "describeTimeLeft",
+      "kind": "(secondsLeft: number) => string",
+      "notes": "Writes the spoken time. Default 18 minutes left."
+    },
+    {
+      "name": "showTime",
+      "kind": "boolean",
+      "notes": "Whether the figures stand under the candle. On by default."
+    },
+    {
+      "name": "variant",
+      "kind": "ivory | brand",
+      "notes": "The color of the wax. Default ivory."
+    },
+    {
+      "name": "size",
+      "kind": "sm | md | lg",
+      "notes": "How large the candle is. Default md."
+    },
+    {
+      "name": "disabled",
+      "kind": "boolean",
+      "notes": "Whether presses do nothing. A burning candle goes on. Off by default."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a margin."
+    }
+  ]
+}

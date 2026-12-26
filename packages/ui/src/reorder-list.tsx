@@ -1,0 +1,786 @@
+import {
+  type ComponentRef,
+  type ReactNode,
+  useEffect,
+  useEffectEvent,
+  useRef,
+  useState,
+} from 'react'
+import {
+  type AccessibilityActionEvent,
+  AccessibilityInfo,
+  type GestureResponderEvent,
+  type KeyDownEvent,
+  Platform,
+  ScrollView,
+  type StyleProp,
+  StyleSheet,
+  Text,
+  View,
+  type ViewProps,
+  type ViewStyle,
+} from 'react-native'
+
+import { isScreenReaderClick } from './confirm-slider'
+import { Entrance, type EntrancePreset } from './entrance'
+import {
+  readFingerOnScreen,
+  readTopOnScreen,
+  useStillPage,
+} from './reorder-list-page'
+import {
+  ReorderGap,
+  type ReorderListLayout,
+  ReorderRow,
+  type ReorderRowActions,
+} from './reorder-list-row'
+import {
+  measureTops,
+  measureTotalHeight,
+  moveItem,
+  pickLandingIndex,
+  type ReorderListItem,
+  ROW_GAP,
+  type RowHeights,
+  readHeight,
+  stepIndex,
+} from './reorder-list-rules'
+import { useListScroll } from './reorder-list-scroll'
+import {
+  describeMoveInEnglish,
+  ItemWords,
+  type ReorderMove,
+  readDefaultHint,
+} from './reorder-list-words'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks } from './theme-provider'
+
+export type { ReorderListItem, ReorderListLayout, ReorderMove }
+
+export interface ReorderPlace<Item> {
+  position: number
+  items: readonly Item[]
+  lifted: boolean
+}
+
+interface ReorderListProps<Item extends ReorderListItem> {
+  items?: readonly Item[]
+  defaultItems?: readonly Item[]
+  onItemsChange?: (items: Item[]) => void
+  onLiftedChange?: (lifted: boolean) => void
+  renderItem?: (item: Item, place: ReorderPlace<Item>) => ReactNode
+  label: string
+  layout?: ReorderListLayout
+  maxHeight?: number
+  disabled?: boolean
+  hint?: string
+  moveUpLabel?: string
+  moveDownLabel?: string
+  describeMove?: (move: ReorderMove) => string
+  style?: StyleProp<ViewStyle>
+  entrance?: EntrancePreset
+}
+
+interface Lift {
+  id: string
+  index: number
+  way: 'finger' | 'keys'
+}
+
+// Finger and list are measured on the screen, so the row stays under the finger
+// while the page or the list scrolls.
+interface FingerDrag {
+  startY: number
+  lastY: number
+  rowTop: number
+  listTop: number
+  listScroll: number
+  isWithFrame: boolean
+}
+
+export function ReorderList<Item extends ReorderListItem>({
+  items,
+  defaultItems = [],
+  onItemsChange,
+  onLiftedChange,
+  renderItem,
+  label,
+  layout = 'handle',
+  maxHeight,
+  disabled = false,
+  hint = readDefaultHint(),
+  moveUpLabel = 'Move up',
+  moveDownLabel = 'Move down',
+  describeMove = describeMoveInEnglish,
+  style,
+  entrance = 'rise',
+}: ReorderListProps<Item>) {
+  const looks = useLooks(describeLooks)
+  const [storedItems, setStoredItems] = useState(defaultItems)
+  const [heights, setHeights] = useState<RowHeights>(new Map())
+  const [hasPlaces, setHasPlaces] = useState(false)
+  const [storedLift, setStoredLift] = useState<Lift | null>(null)
+  const [pressedId, setPressedId] = useState<string | null>(null)
+  const [spokenWords, setSpokenWords] = useState('')
+
+  const frameRef = useRef<ComponentRef<typeof View>>(null)
+  const rows = useRef(new Map<string, ReorderRowActions>())
+  const drag = useRef<FingerDrag | null>(null)
+
+  const givenItems = items ?? storedItems
+  const lift = pickLift()
+  const shownItems = pickShownItems()
+  const tops = measureTops(shownItems, heights)
+  const totalHeight = measureTotalHeight(shownItems, heights)
+  const isCarriedByFinger = lift?.way == 'finger'
+
+  const {
+    scrollRef,
+    readScroll,
+    keepInSight,
+    showRow,
+    scrollNearEdge,
+    rememberScroll,
+    rememberWindowHeight,
+  } = useListScroll({
+    frameRef,
+    scrollsInside: maxHeight != null,
+    totalHeight,
+  })
+
+  // The first drawing is a plain column, the same as on a server. Once every
+  // height is known, each row gets a place of its own and can move.
+  const isEveryRowMeasured = givenItems.every(function isMeasured(item) {
+    return heights.has(item.id)
+  })
+
+  if (isEveryRowMeasured && hasPlaces == false) {
+    setHasPlaces(true)
+  }
+
+  // The app took the carried row away or fixed it. It must not come back lifted.
+  if (storedLift != null && lift == null) {
+    setStoredLift(null)
+  }
+
+  useStillPage(frameRef, isCarriedByFinger)
+
+  const tellApp = useEffectEvent(function tellApp(lifted: boolean) {
+    onLiftedChange?.(lifted)
+  })
+
+  const isLifted = lift != null
+
+  // Also tells the end when the whole list leaves the screen, or the page
+  // around it would stay locked.
+  useEffect(
+    function tellAboutLift() {
+      if (isLifted == false) {
+        return
+      }
+
+      tellApp(true)
+
+      return function tellAboutEnd() {
+        tellApp(false)
+      }
+    },
+    [isLifted],
+  )
+
+  function pickLift(): Lift | null {
+    if (storedLift == null || disabled) {
+      return null
+    }
+
+    const isStillMovable = givenItems.some(function isLiftedItem(item) {
+      return item.id == storedLift.id && item.disabled != true
+    })
+
+    if (isStillMovable) {
+      return storedLift
+    }
+
+    return null
+  }
+
+  function pickShownItems(): readonly Item[] {
+    if (lift == null) {
+      return givenItems
+    }
+
+    return moveItem({ items: givenItems, id: lift.id, toIndex: lift.index })
+  }
+
+  function speak(step: ReorderMove['step'], id: string, index: number) {
+    const spokenItem = givenItems.find(function isSpoken(item) {
+      return item.id == id
+    })
+
+    if (spokenItem == null) {
+      return
+    }
+
+    const words = describeMove({
+      step,
+      label: spokenItem.label,
+      position: index + 1,
+      count: givenItems.length,
+    })
+
+    setSpokenWords(words)
+
+    if (Platform.OS == 'ios') {
+      AccessibilityInfo.announceForAccessibility(words)
+    }
+  }
+
+  function findIndex(id: string) {
+    return givenItems.findIndex(function isWanted(item) {
+      return item.id == id
+    })
+  }
+
+  function liftRow(id: string, way: Lift['way']) {
+    const index = findIndex(id)
+
+    if (index < 0 || disabled) {
+      return
+    }
+
+    setPressedId(null)
+    setStoredLift({ id, index, way })
+    speak('lifted', id, index)
+  }
+
+  function letGo() {
+    drag.current = null
+    setPressedId(null)
+    setStoredLift(null)
+  }
+
+  function bringBack() {
+    if (lift != null) {
+      speak('returned', lift.id, findIndex(lift.id))
+    }
+
+    letGo()
+  }
+
+  function putDown() {
+    if (lift == null) {
+      letGo()
+      return
+    }
+
+    let landingIndex = lift.index
+
+    if (isCarriedByFinger) {
+      landingIndex = readLandingIndex(lift.id)
+    }
+
+    letGo()
+    placeItem(lift.id, landingIndex)
+  }
+
+  function placeItem(id: string, toIndex: number) {
+    const nextItems = moveItem({ items: givenItems, id, toIndex })
+
+    const landingIndex = nextItems.findIndex(function isPlaced(item) {
+      return item.id == id
+    })
+
+    speak('placed', id, landingIndex)
+
+    if (landingIndex == findIndex(id)) {
+      return
+    }
+
+    setStoredItems(nextItems)
+    onItemsChange?.(nextItems)
+  }
+
+  function readCarriedTop(id: string): number {
+    if (drag.current == null) {
+      return 0
+    }
+
+    const { startY, lastY, rowTop, listTop, listScroll } = drag.current
+    const fingerMoved = lastY - startY
+    const pageScrolled = listTop - readTopOnScreen(frameRef.current)
+    const listScrolled = readScroll() - listScroll
+
+    return keepInSight({
+      top: rowTop + fingerMoved + pageScrolled + listScrolled,
+      height: readHeight(heights, id),
+    })
+  }
+
+  function readLandingIndex(id: string): number {
+    const carriedTop = readCarriedTop(id)
+
+    return pickLandingIndex({ items: givenItems, id, carriedTop, heights })
+  }
+
+  function followFinger() {
+    if (lift == null || drag.current == null) {
+      return
+    }
+
+    const carriedTop = readCarriedTop(lift.id)
+    const landingIndex = readLandingIndex(lift.id)
+
+    rows.current.get(lift.id)?.followFinger(carriedTop)
+
+    if (landingIndex != lift.index) {
+      setStoredLift({ ...lift, index: landingIndex })
+      speak('moved', lift.id, landingIndex)
+    }
+  }
+
+  function startPress(id: string, event: GestureResponderEvent) {
+    const fingerY = readFingerY(event)
+
+    drag.current = {
+      startY: fingerY,
+      lastY: fingerY,
+      rowTop: tops.get(id) ?? 0,
+      listTop: readTopOnScreen(frameRef.current),
+      listScroll: readScroll(),
+      isWithFrame: false,
+    }
+
+    if (layout == 'row') {
+      setPressedId(id)
+      return false
+    }
+
+    liftRow(id, 'finger')
+
+    // Tells Android that the page around the list may not take the finger.
+    return true
+  }
+
+  function readFingerY(event: GestureResponderEvent) {
+    return readFingerOnScreen(frameRef.current, event.nativeEvent.pageY)
+  }
+
+  function movePress(event: GestureResponderEvent) {
+    if (drag.current == null) {
+      return
+    }
+
+    drag.current.lastY = readFingerY(event)
+
+    if (isCarriedByFinger) {
+      followFinger()
+      return
+    }
+
+    const movedBy = Math.abs(drag.current.lastY - drag.current.startY)
+
+    if (pressedId == null || movedBy < SMALLEST_MOVE) {
+      return
+    }
+
+    // A mouse has a wheel to scroll with, so its drag always means the row.
+    if (isMouse(event.nativeEvent)) {
+      liftRow(pressedId, 'finger')
+      return
+    }
+
+    letGo()
+  }
+
+  function mayLoseTouch() {
+    return isCarriedByFinger == false || drag.current?.isWithFrame == true
+  }
+
+  function loseTouch() {
+    if (drag.current?.isWithFrame != true) {
+      bringBack()
+    }
+  }
+
+  // Android decides at the start of a touch whether the page may scroll. A row
+  // that is held first says yes. Once it is lifted, the frame around the list
+  // starts the touch again and says no.
+  function takeLiftedRow() {
+    if (Platform.OS == 'web' || isCarriedByFinger == false) {
+      return false
+    }
+
+    if (drag.current != null) {
+      drag.current.isWithFrame = true
+    }
+
+    return true
+  }
+
+  const liftHeldRow = useEffectEvent(function liftHeldRow(id: string) {
+    liftRow(id, 'finger')
+  })
+
+  useEffect(
+    function liftAfterHolding() {
+      if (pressedId == null) {
+        return
+      }
+
+      const holdTimer = setTimeout(liftHeldRow, HOLD_MILLISECONDS, pressedId)
+
+      return function stopWaiting() {
+        clearTimeout(holdTimer)
+      }
+    },
+    [pressedId],
+  )
+
+  const catchUpWithFinger = useEffectEvent(followFinger)
+
+  // The app may change the rows while one is in the air.
+  useEffect(
+    function stayUnderFinger() {
+      if (givenItems.length == 0 || heights.size == 0) {
+        return
+      }
+
+      const frame = requestAnimationFrame(function catchUp() {
+        catchUpWithFinger()
+      })
+
+      return function forgetFrame() {
+        cancelAnimationFrame(frame)
+      }
+    },
+    [givenItems, heights],
+  )
+
+  const carryNearEdge = useEffectEvent(function carryNearEdge() {
+    if (lift == null || drag.current == null) {
+      return
+    }
+
+    scrollNearEdge({
+      top: readCarriedTop(lift.id),
+      height: readHeight(heights, lift.id),
+      movedDown: drag.current.lastY - drag.current.startY,
+    })
+
+    followFinger()
+  })
+
+  useEffect(
+    function keepScrollingNearEdges() {
+      if (isCarriedByFinger == false) {
+        return
+      }
+
+      let frame = requestAnimationFrame(scrollAgain)
+
+      function scrollAgain() {
+        carryNearEdge()
+        frame = requestAnimationFrame(scrollAgain)
+      }
+
+      return function stopScrolling() {
+        cancelAnimationFrame(frame)
+      }
+    },
+    [isCarriedByFinger],
+  )
+
+  function moveByKeys(direction: 'up' | 'down') {
+    if (lift == null) {
+      return
+    }
+
+    const nextIndex = stepIndex(givenItems, lift.index, direction)
+
+    if (nextIndex == lift.index) {
+      return
+    }
+
+    setStoredLift({ ...lift, index: nextIndex })
+    speak('moved', lift.id, nextIndex)
+
+    const nextItems = moveItem({
+      items: givenItems,
+      id: lift.id,
+      toIndex: nextIndex,
+    })
+
+    showRow({
+      top: measureTops(nextItems, heights).get(lift.id) ?? 0,
+      height: readHeight(heights, lift.id),
+    })
+  }
+
+  function liftOrPutDown(id: string) {
+    if (lift == null) {
+      liftRow(id, 'keys')
+      return
+    }
+
+    putDown()
+  }
+
+  function handleKeyDown(id: string, event: KeyDownEvent) {
+    const { key, repeat } = event.nativeEvent
+
+    if (key == ' ' || key == 'Enter') {
+      event.preventDefault()
+
+      if (repeat != true) {
+        liftOrPutDown(id)
+      }
+
+      return
+    }
+
+    if (lift == null) {
+      return
+    }
+
+    if (key == 'Escape') {
+      // The dialog around the list would close as well.
+      event.stopPropagation()
+      bringBack()
+      return
+    }
+
+    if (key != 'ArrowUp' && key != 'ArrowDown') {
+      return
+    }
+
+    event.preventDefault()
+
+    if (isCarriedByFinger) {
+      return
+    }
+
+    if (key == 'ArrowUp') {
+      moveByKeys('up')
+      return
+    }
+
+    moveByKeys('down')
+  }
+
+  function handleBlur() {
+    if (lift?.way == 'keys') {
+      bringBack()
+    }
+  }
+
+  function createGrip(item: Item): ViewProps | null {
+    if (disabled || item.disabled) {
+      return null
+    }
+
+    const { id } = item
+    const index = findIndex(id)
+
+    function handleAction(event: AccessibilityActionEvent) {
+      const { actionName } = event.nativeEvent
+
+      if (actionName == 'moveUp') {
+        placeItem(id, stepIndex(givenItems, index, 'up'))
+      }
+
+      if (actionName == 'moveDown') {
+        placeItem(id, stepIndex(givenItems, index, 'down'))
+      }
+    }
+
+    function handleWebClick(event: GestureResponderEvent) {
+      if (isScreenReaderClick(event.nativeEvent)) {
+        liftOrPutDown(id)
+      }
+    }
+
+    const webClicks = { onClick: handleWebClick }
+
+    return {
+      accessibilityActions: [
+        { name: 'moveUp', label: moveUpLabel },
+        { name: 'moveDown', label: moveDownLabel },
+      ],
+      accessibilityHint: hint,
+      accessibilityLabel: describeMove({
+        step: 'resting',
+        label: item.label,
+        position: index + 1,
+        count: givenItems.length,
+      }),
+      accessibilityRole: 'button',
+      accessible: true,
+      onAccessibilityAction: handleAction,
+      onBlur: handleBlur,
+      onKeyDown: function moveWithKeys(event) {
+        handleKeyDown(id, event)
+      },
+      onStartShouldSetResponder: takeTouch,
+      onResponderGrant: function rememberPress(event) {
+        return startPress(id, event)
+      },
+      onResponderMove: movePress,
+      onResponderRelease: putDown,
+      onResponderTerminate: loseTouch,
+      onResponderTerminationRequest: mayLoseTouch,
+      tabIndex: 0,
+      ...(Platform.OS == 'web' && webClicks),
+    }
+  }
+
+  function renderRow(item: Item) {
+    const isLifted = lift?.id == item.id
+
+    const position = shownItems.findIndex(function isShown(shownItem) {
+      return shownItem.id == item.id
+    })
+
+    function rememberRow(actions: ReorderRowActions) {
+      rows.current.set(item.id, actions)
+
+      return function forgetRow() {
+        rows.current.delete(item.id)
+      }
+    }
+
+    function rememberHeight(height: number) {
+      setHeights(function changeHeight(oldHeights) {
+        if (oldHeights.get(item.id) == height) {
+          return oldHeights
+        }
+
+        return new Map(oldHeights).set(item.id, height)
+      })
+    }
+
+    return (
+      <ReorderRow
+        fixed={item.disabled == true}
+        followsFinger={isLifted && isCarriedByFinger}
+        grip={createGrip(item)}
+        hasPlaces={hasPlaces}
+        key={item.id}
+        layout={layout}
+        lifted={isLifted}
+        measured={heights.has(item.id)}
+        onHeightChange={rememberHeight}
+        ref={rememberRow}
+        top={tops.get(item.id) ?? 0}
+      >
+        {renderItem == null && <ItemWords item={item} />}
+        {renderItem?.(item, {
+          position: position + 1,
+          items: shownItems,
+          lifted: isLifted,
+        })}
+      </ReorderRow>
+    )
+  }
+
+  const column = (
+    <View
+      aria-label={label}
+      role="list"
+      style={[
+        looks.column,
+        hasPlaces && { height: totalHeight },
+        disabled && looks.disabled,
+      ]}
+    >
+      {lift != null && (
+        <ReorderGap
+          height={readHeight(heights, lift.id)}
+          top={tops.get(lift.id) ?? 0}
+        />
+      )}
+
+      {givenItems.map(renderRow)}
+    </View>
+  )
+
+  return (
+    <Entrance preset={entrance} style={[looks.outside, style]}>
+      <View
+        onMoveShouldSetResponderCapture={takeLiftedRow}
+        onResponderGrant={takeTouch}
+        onResponderMove={movePress}
+        onResponderRelease={putDown}
+        onResponderTerminate={bringBack}
+        onResponderTerminationRequest={keepTouch}
+        ref={frameRef}
+      >
+        {maxHeight == null && column}
+
+        {maxHeight != null && (
+          <ScrollView
+            contentContainerStyle={looks.scrolled}
+            nestedScrollEnabled={true}
+            onLayout={rememberWindowHeight}
+            onScroll={rememberScroll}
+            ref={scrollRef}
+            scrollEnabled={isCarriedByFinger == false}
+            scrollEventThrottle={16}
+            style={[looks.window, { maxHeight }]}
+          >
+            {column}
+          </ScrollView>
+        )}
+      </View>
+
+      <Text accessibilityLiveRegion="polite" style={looks.spoken}>
+        {spokenWords}
+      </Text>
+    </Entrance>
+  )
+}
+
+const HOLD_MILLISECONDS = 220
+const SMALLEST_MOVE = 6
+
+function isMouse(touch: object): boolean {
+  return 'type' in touch && touch.type == 'mousemove'
+}
+
+function takeTouch() {
+  return true
+}
+
+function keepTouch() {
+  return false
+}
+
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    outside: {
+      width: '100%',
+    },
+    column: {
+      gap: ROW_GAP,
+    },
+    window: {
+      flexGrow: 0,
+    },
+    scrolled: {
+      paddingHorizontal: 6,
+    },
+    disabled: {
+      opacity: theme.disabledOpacity,
+    },
+    spoken: {
+      position: 'absolute',
+      width: 1,
+      height: 1,
+      overflow: 'hidden',
+      color: theme.transparent,
+    },
+  })
+
+  return looks
+}
+
+prepareLooks(describeLooks)

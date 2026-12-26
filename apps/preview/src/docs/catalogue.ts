@@ -48,6 +48,28 @@ export type CatalogueHref =
   | '/components/file-upload'
   | '/components/flag'
   | '/components/flip-card'
+  | '/components/pill-pack'
+  | '/components/body-map'
+  | '/components/radio-tuner'
+  | '/components/floor-plan'
+  | '/components/breath-pacer'
+  | '/components/candle-timer'
+  | '/components/developing-photo'
+  | '/components/sticker-peel'
+  | '/components/choice-card'
+  | '/components/password-field'
+  | '/components/cascade-picker'
+  | '/components/emoji-picker'
+  | '/components/week-strip'
+  | '/components/image-cropper'
+  | '/components/story-viewer'
+  | '/components/masonry'
+  | '/components/expanding-card'
+  | '/components/share-sheet'
+  | '/components/selection-bar'
+  | '/components/reorder-list'
+  | '/components/streak-map'
+  | '/components/day-agenda'
   | '/components/tape-measure'
   | '/components/day-ring'
   | '/components/seat-map'
@@ -286,6 +308,28 @@ export const catalogueEntries: CatalogueEntry[] = [
   createLiveCard('File upload', '/components/file-upload'),
   createLiveCard('Flag', '/components/flag'),
   createLiveCard('Flip card', '/components/flip-card'),
+  createLiveCard('Pill pack', '/components/pill-pack'),
+  createLiveCard('Body map', '/components/body-map'),
+  createLiveCard('Radio tuner', '/components/radio-tuner'),
+  createLiveCard('Floor plan', '/components/floor-plan'),
+  createLiveCard('Breath pacer', '/components/breath-pacer'),
+  createLiveCard('Candle timer', '/components/candle-timer'),
+  createLiveCard('Developing photo', '/components/developing-photo'),
+  createLiveCard('Sticker peel', '/components/sticker-peel'),
+  createLiveCard('Choice card', '/components/choice-card'),
+  createLiveCard('Password field', '/components/password-field'),
+  createLiveCard('Cascade picker', '/components/cascade-picker'),
+  createLiveCard('Emoji picker', '/components/emoji-picker'),
+  createLiveCard('Week strip', '/components/week-strip'),
+  createLiveCard('Image cropper', '/components/image-cropper'),
+  createLiveCard('Story viewer', '/components/story-viewer'),
+  createLiveCard('Masonry', '/components/masonry'),
+  createLiveCard('Expanding card', '/components/expanding-card'),
+  createLiveCard('Share sheet', '/components/share-sheet'),
+  createLiveCard('Selection bar', '/components/selection-bar'),
+  createLiveCard('Reorder list', '/components/reorder-list'),
+  createLiveCard('Streak map', '/components/streak-map'),
+  createLiveCard('Day agenda', '/components/day-agenda'),
   createLiveCard('Tape measure', '/components/tape-measure'),
   createLiveCard('Day ring', '/components/day-ring'),
   createLiveCard('Seat map', '/components/seat-map'),
