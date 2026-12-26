@@ -503,3 +503,10 @@ export const catalogueEntries: CatalogueEntry[] = [
   createLiveCard('Team sections', '/components/marketing-team-sections'),
   createLiveCard('Testimonials', '/components/marketing-testimonial-sections'),
 ]
+
+const componentCount = pickLiveEntries(catalogueEntries).length
+
+// Fills the {count} in a sentence of the copy.
+export function writeWithComponentCount(sentence: string): string {
+  return sentence.replace('{count}', String(componentCount))
+}

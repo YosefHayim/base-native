@@ -9,16 +9,9 @@ import { StayScreen } from '@/home/stay-screen'
 export function CalendarShowcase() {
   const [stay, setStay] = useState(firstStay)
 
-  function ignoreHover() {}
-
   return (
     <View style={looks.showcase}>
-      <StayScreen
-        markedFile={null}
-        stay={stay}
-        onFileHover={ignoreHover}
-        onStayChange={setStay}
-      />
+      <StayScreen stay={stay} onStayChange={setStay} />
       <Text style={looks.hint}>{copy.showcaseHint}</Text>
     </View>
   )
