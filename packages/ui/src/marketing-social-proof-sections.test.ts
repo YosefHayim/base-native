@@ -37,7 +37,7 @@ function usesBrandSurfaceForTheBrandAppearance() {
   const palette = readSocialProofPalette('brand', describeLooks(theme))
 
   expect(palette.section.backgroundColor).toBe(theme.primary)
-  expect(palette.plate.backgroundColor).toBe(theme.primaryForeground)
+  expect(palette.card.backgroundColor).toBe(theme.primaryPanel)
   expect(palette.title.color).toBe(theme.primaryForeground)
 }
 

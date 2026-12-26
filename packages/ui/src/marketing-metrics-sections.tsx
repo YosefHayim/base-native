@@ -431,7 +431,6 @@ const imageMinHeight = 176
 const plateMinWidth = 148
 const figureMinWidth = 120
 const phoneWidthLimit = 700
-const brandMutedOpacity = 0.78
 const cardBorderWidth = 1
 
 function describeLooks(theme: Theme) {
@@ -597,8 +596,7 @@ function describeLooks(theme: Theme) {
       color: theme.primaryForeground,
     },
     brandMuted: {
-      color: theme.primaryForeground,
-      opacity: brandMutedOpacity,
+      color: theme.primarySoftForeground,
     },
     lightPlate: {
       backgroundColor: theme.card,

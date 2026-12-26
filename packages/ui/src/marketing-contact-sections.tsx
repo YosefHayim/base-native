@@ -782,7 +782,6 @@ export function MarketingContactSection({
 
 const HEADING_MAX_WIDTH = 640
 const SUPPORTING_LINE_HEIGHT = 24
-const MUTED_OPACITY = 0.8
 const COPY_FLEX = 1
 const DEFAULT_CONTACT_PROBLEM = 'Fill in every field with a working email.'
 const ICON_PLATE_SIZE = 40
@@ -902,8 +901,7 @@ function describeLooks(theme: Theme) {
       color: theme.mutedForeground,
     },
     mutedBrand: {
-      color: theme.primaryForeground,
-      opacity: MUTED_OPACITY,
+      color: theme.primarySoftForeground,
     },
     shell: {
       width: '100%',

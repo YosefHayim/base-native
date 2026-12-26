@@ -649,7 +649,6 @@ function showAbstract(
   return (
     <View style={looks.abstractWrap}>
       <View style={[looks.abstractCanvas, isBrand && looks.brandCanvas]}>
-        {isBrand && <View style={looks.brandPlate} />}
         <View
           style={
             isBrand
@@ -694,7 +693,6 @@ function showCardArt(
 ): ReactElement {
   return (
     <View style={isBrand ? [looks.cardArt, looks.brandCardArt] : looks.cardArt}>
-      {isBrand && <View style={looks.brandPlate} />}
       <View
         style={isBrand ? [looks.artBlob, looks.brandArtBlob] : looks.artBlob}
       />
@@ -724,7 +722,6 @@ function showCard(
   if (isVertical) {
     return (
       <View style={[looks.cardVertical, cardLook]}>
-        {isBrand && <View style={looks.brandPlate} />}
         {copy}
         {art}
       </View>
@@ -733,7 +730,6 @@ function showCard(
 
   return (
     <View style={[looks.cardHorizontal, cardLook]}>
-      {isBrand && <View style={looks.brandPlate} />}
       {art}
       <View style={looks.cardCopy}>{copy}</View>
     </View>
@@ -796,9 +792,7 @@ export function MarketingCtaSections({
   )
 }
 
-const SOFT_WORDS_OPACITY = 0.9
 const SOFT_LINE_OPACITY = 0.25
-const SOFT_PLATE_OPACITY = 0.1
 
 function describeLooks(theme: Theme) {
   const looks = StyleSheet.create({
@@ -815,17 +809,6 @@ function describeLooks(theme: Theme) {
     brandSection: {
       borderColor: theme.primary,
       backgroundColor: theme.primary,
-    },
-    // One pixel past every side, so it also covers the border of its parent.
-    brandPlate: {
-      position: 'absolute',
-      top: -1,
-      right: -1,
-      bottom: -1,
-      left: -1,
-      borderRadius: theme.radiusLarge,
-      backgroundColor: theme.primaryForeground,
-      opacity: SOFT_PLATE_OPACITY,
     },
     copy: {
       flexGrow: 1,
@@ -849,8 +832,7 @@ function describeLooks(theme: Theme) {
       textTransform: 'uppercase',
     },
     brandEyebrow: {
-      color: theme.primaryForeground,
-      opacity: SOFT_WORDS_OPACITY,
+      color: theme.primarySoftForeground,
     },
     headline: {
       color: theme.foreground,
@@ -880,8 +862,7 @@ function describeLooks(theme: Theme) {
       textAlign: 'center',
     },
     brandBody: {
-      color: theme.primaryForeground,
-      opacity: SOFT_WORDS_OPACITY,
+      color: theme.primarySoftForeground,
     },
     actions: {
       flexDirection: 'row',
@@ -983,8 +964,7 @@ function describeLooks(theme: Theme) {
       fontSize: 12,
     },
     brandFootnote: {
-      color: theme.primaryForeground,
-      opacity: SOFT_WORDS_OPACITY,
+      color: theme.primarySoftForeground,
     },
     splitBand: {
       width: '100%',
@@ -1535,7 +1515,7 @@ function describeLooks(theme: Theme) {
       backgroundColor: theme.card,
     },
     brandCanvas: {
-      backgroundColor: theme.transparent,
+      backgroundColor: theme.primaryPanel,
     },
     brandBlobA: {
       backgroundColor: theme.primaryForeground,
@@ -1569,8 +1549,8 @@ function describeLooks(theme: Theme) {
       backgroundColor: theme.card,
     },
     brandCard: {
-      borderColor: theme.transparent,
-      backgroundColor: theme.transparent,
+      borderColor: theme.primaryPanel,
+      backgroundColor: theme.primaryPanel,
     },
     cardHorizontal: {
       width: '100%',
@@ -1598,7 +1578,7 @@ function describeLooks(theme: Theme) {
       overflow: 'hidden',
     },
     brandCardArt: {
-      backgroundColor: theme.transparent,
+      backgroundColor: theme.primary,
     },
     artBlob: {
       position: 'absolute',

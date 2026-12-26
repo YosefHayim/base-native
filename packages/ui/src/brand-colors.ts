@@ -7,6 +7,7 @@ interface Rgb {
 interface BrandSurface {
   brand: string
   background: string
+  quietSurface: string
 }
 
 export interface BrandColors {
@@ -31,9 +32,11 @@ const WHITE: Rgb = { red: 255, green: 255, blue: 255 }
 export function pickBrandColors(surface: BrandSurface): BrandColors {
   const brand = readHexColor(surface.brand)
   const background = readHexColor(surface.background)
+  const quietSurface = readHexColor(surface.quietSurface)
   const plateContrast = pickPlateContrast(background)
   const plate = moveAwayFrom(background, brand, plateContrast)
-  const ink = moveAwayFrom(background, brand, READABLE_TEXT_CONTRAST)
+  const pageInk = moveAwayFrom(background, brand, READABLE_TEXT_CONTRAST)
+  const ink = moveAwayFrom(quietSurface, pageInk, READABLE_TEXT_CONTRAST)
   const plateInk = pickInkOn(plate)
   const panel = pickPanel(plate, plateInk)
   const softPlateInk = pickSoftInk(panel, plate, plateInk)

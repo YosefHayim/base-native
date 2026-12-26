@@ -2,8 +2,8 @@ import { describe, expect, test } from 'vitest'
 
 import { pickBrandColors, readContrast } from './brand-colors'
 
-const lightPage = '#ffffff'
-const darkPage = '#09090b'
+const lightPage = { background: '#ffffff', quietSurface: '#efeff1' }
+const darkPage = { background: '#09090b', quietSurface: '#27272a' }
 
 const brands = [
   { name: 'black', brand: '#000000' },
@@ -16,17 +16,17 @@ const brands = [
 ]
 
 const pages = [
-  { page: 'light', background: lightPage },
-  { page: 'dark', background: darkPage },
+  { page: 'light', ...lightPage },
+  { page: 'dark', ...darkPage },
 ]
 
 describe.each(pages)(
   'a brand color on a $page page',
-  function onPage({ background }) {
+  function onPage({ background, quietSurface }) {
     test.each(brands)(
       'words on a $name button can be read',
       function readsTheButton({ brand }) {
-        const colors = pickBrandColors({ brand, background })
+        const colors = pickBrandColors({ brand, background, quietSurface })
 
         const contrast = readContrast(colors.primaryForeground, colors.primary)
 
@@ -37,7 +37,7 @@ describe.each(pages)(
     test.each(brands)(
       'quiet words on $name, and on a card on it, can be read',
       function readsQuietWords({ brand }) {
-        const colors = pickBrandColors({ brand, background })
+        const colors = pickBrandColors({ brand, background, quietSurface })
         const quietWords = colors.primarySoftForeground
 
         const onBrand = readContrast(quietWords, colors.primary)
@@ -49,13 +49,15 @@ describe.each(pages)(
     )
 
     test.each(brands)(
-      'words in $name on the page can be read',
+      'words in $name on the page, and on a quiet button, can be read',
       function readsTheWords({ brand }) {
-        const colors = pickBrandColors({ brand, background })
+        const colors = pickBrandColors({ brand, background, quietSurface })
 
-        const contrast = readContrast(colors.primaryInk, background)
+        const onPage = readContrast(colors.primaryInk, background)
+        const onQuietButton = readContrast(colors.primaryInk, quietSurface)
 
-        expect(contrast).toBeGreaterThanOrEqual(4.5)
+        expect(onPage).toBeGreaterThanOrEqual(4.5)
+        expect(onQuietButton).toBeGreaterThanOrEqual(4.5)
       },
     )
   },
@@ -63,19 +65,16 @@ describe.each(pages)(
 
 describe('a brand color', function brandColor() {
   test('stays exactly as given when it can already be seen', function keepsIt() {
-    const colors = pickBrandColors({
-      brand: '#2563eb',
-      background: lightPage,
-    })
+    const colors = pickBrandColors({ brand: '#2563eb', ...lightPage })
 
     expect(colors.primary).toBe('#2563eb')
     expect(colors.primaryInk).toBe('#2563eb')
   })
 
   test('gets lighter on a dark page when it would disappear', function lightensIt() {
-    const colors = pickBrandColors({ brand: '#1e3a8a', background: darkPage })
+    const colors = pickBrandColors({ brand: '#1e3a8a', ...darkPage })
 
-    const contrast = readContrast(colors.primary, darkPage)
+    const contrast = readContrast(colors.primary, darkPage.background)
 
     expect(contrast).toBeGreaterThanOrEqual(3)
   })
@@ -84,7 +83,7 @@ describe('a brand color', function brandColor() {
     '%s is refused with a clear message',
     function refusesIt(unreadableColor) {
       function pickFromIt() {
-        pickBrandColors({ brand: unreadableColor, background: lightPage })
+        pickBrandColors({ brand: unreadableColor, ...lightPage })
       }
 
       expect(pickFromIt).toThrow('Write the color like #2563eb')

@@ -1513,7 +1513,7 @@ function describeLooks(theme: Theme) {
       borderColor: theme.border,
     },
     plateBrand: {
-      backgroundColor: theme.primaryPressed,
+      backgroundColor: theme.primaryPanel,
       borderColor: theme.primaryForeground,
     },
     cover: {
@@ -1703,7 +1703,7 @@ function describeLooks(theme: Theme) {
       backgroundColor: theme.card,
     },
     overlayBrand: {
-      backgroundColor: theme.primaryPressed,
+      backgroundColor: theme.primaryPanel,
     },
     overlayCopy: {
       width: '100%',

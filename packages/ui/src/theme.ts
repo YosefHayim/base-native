@@ -288,19 +288,16 @@ export function createTheme({
     ...fixedSizes,
   }
 
-  const lightBackground = light?.background ?? lightColors.background
-  const darkBackground = dark?.background ?? darkColors.background
-
   const lightTheme = {
     ...lightColors,
-    ...readBrandColors(brand, lightBackground),
+    ...readBrandColors(brand, { ...lightColors, ...light }),
     ...light,
     ...sizes,
   }
 
   const darkTheme = {
     ...darkColors,
-    ...readBrandColors(brand, darkBackground),
+    ...readBrandColors(brand, { ...darkColors, ...dark }),
     ...dark,
     ...sizes,
   }
@@ -314,12 +311,16 @@ export function createTheme({
   return { light: lightTheme, dark: darkTheme, page: lightTheme }
 }
 
-function readBrandColors(brand: string | undefined, background: string) {
+function readBrandColors(brand: string | undefined, colors: ThemeColors) {
   if (brand == null) {
     return {}
   }
 
-  return pickBrandColors({ brand, background })
+  return pickBrandColors({
+    brand,
+    background: colors.background,
+    quietSurface: colors.secondary,
+  })
 }
 
 function pickCorners(corners: Corners) {

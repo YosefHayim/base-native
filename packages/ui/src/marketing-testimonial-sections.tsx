@@ -823,7 +823,6 @@ const tilePixels = 96
 const tallPixels = 220
 const bannerPixels = 72
 const widePixels = 96
-const BRAND_MUTED_OPACITY = 0.8
 
 function describeLooks(theme: Theme) {
   const looks = StyleSheet.create({
@@ -890,14 +889,13 @@ function describeLooks(theme: Theme) {
       color: theme.mutedForeground,
     },
     mutedBrand: {
-      color: theme.primaryForeground,
-      opacity: BRAND_MUTED_OPACITY,
+      color: theme.primarySoftForeground,
     },
     platePlain: {
       backgroundColor: theme.card,
     },
     plateBrand: {
-      backgroundColor: theme.primaryPressed,
+      backgroundColor: theme.primaryPanel,
     },
     borderPlain: {
       borderWidth,
@@ -1015,7 +1013,7 @@ function describeLooks(theme: Theme) {
       backgroundColor: theme.secondary,
     },
     visualBrand: {
-      backgroundColor: theme.primaryPressed,
+      backgroundColor: theme.primaryPanel,
     },
     visualGlyph: {
       width: glyphSize,

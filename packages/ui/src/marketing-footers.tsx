@@ -149,10 +149,10 @@ interface FooterMetaProps {
 interface FooterInk {
   surface: string
   panel: string
-  panelOpacity: number
+  panelLine: string
+  field: string
   foreground: string
   muted: string
-  mutedOpacity: number
   line: string
   lineOpacity: number
   accent: string
@@ -180,10 +180,6 @@ interface LabelLineProps {
   onPress?: () => void
 }
 
-interface FooterPlateProps {
-  ink: FooterInk
-}
-
 export function MarketingFooterBrand({
   brandName,
   caption,
@@ -204,14 +200,7 @@ export function MarketingFooterBrand({
       </View>
 
       {caption == null ? null : (
-        <Text
-          style={[
-            looks.caption,
-            { color: ink.muted, opacity: ink.mutedOpacity },
-          ]}
-        >
-          {caption}
-        </Text>
+        <Text style={[looks.caption, { color: ink.muted }]}>{caption}</Text>
       )}
     </View>
   )
@@ -249,11 +238,7 @@ export function MarketingFooterLinks({
           handleLinkPress(link.label)
         }}
       >
-        <Text
-          style={[looks.link, { color: ink.muted, opacity: ink.mutedOpacity }]}
-        >
-          {link.label}
-        </Text>
+        <Text style={[looks.link, { color: ink.muted }]}>{link.label}</Text>
       </Pressable>
     )
   }
@@ -289,25 +274,24 @@ export function MarketingFooterNewsletter({
   const ink = pickToneInk(tone, theme)
 
   return (
-    <View style={looks.feature}>
-      <FooterPlate ink={ink} />
+    <View
+      style={[
+        looks.feature,
+        { backgroundColor: ink.panel, borderColor: ink.panelLine },
+      ]}
+    >
       <Text style={[looks.featureTitle, { color: ink.foreground }]}>
         {title}
       </Text>
-      <Text
-        style={[looks.caption, { color: ink.muted, opacity: ink.mutedOpacity }]}
-      >
-        {note}
-      </Text>
+      <Text style={[looks.caption, { color: ink.muted }]}>{note}</Text>
       <View style={looks.newsletterLine}>
-        <View style={looks.email}>
-          <FooterPlate ink={ink} />
-          <Text
-            style={[
-              looks.emailWords,
-              { color: ink.muted, opacity: ink.mutedOpacity },
-            ]}
-          >
+        <View
+          style={[
+            looks.email,
+            { backgroundColor: ink.field, borderColor: ink.panelLine },
+          ]}
+        >
+          <Text style={[looks.emailWords, { color: ink.muted }]}>
             {placeholder}
           </Text>
         </View>
@@ -365,12 +349,14 @@ export function MarketingFooterFeature({
               <Pressable
                 accessibilityRole="link"
                 key={label}
-                style={looks.pill}
+                style={[
+                  looks.pill,
+                  { backgroundColor: ink.panel, borderColor: ink.panelLine },
+                ]}
                 onPress={function pressSocial() {
                   handleLinkPress(label)
                 }}
               >
-                <FooterPlate ink={ink} />
                 <Text style={[looks.pillText, { color: ink.foreground }]}>
                   {label}
                 </Text>
@@ -387,13 +373,7 @@ export function MarketingFooterFeature({
           <Text style={[looks.statusText, { color: ink.foreground }]}>
             {copy.statusLabel}
           </Text>
-          <Text
-            style={[
-              looks.caption,
-              looks.statusNote,
-              { color: ink.muted, opacity: ink.mutedOpacity },
-            ]}
-          >
+          <Text style={[looks.caption, looks.statusNote, { color: ink.muted }]}>
             {copy.intro}
           </Text>
         </View>
@@ -402,22 +382,19 @@ export function MarketingFooterFeature({
     case 'language':
       return (
         <View style={looks.pillRow}>
-          <Text
-            style={[
-              looks.pillText,
-              { color: ink.muted, opacity: ink.mutedOpacity },
-            ]}
-          >
+          <Text style={[looks.pillText, { color: ink.muted }]}>
             {copy.regionLabel}
           </Text>
           <Pressable
             accessibilityRole="link"
-            style={looks.pill}
+            style={[
+              looks.pill,
+              { backgroundColor: ink.panel, borderColor: ink.panelLine },
+            ]}
             onPress={function pressLanguage() {
               handleLinkPress(copy.languageLabel)
             }}
           >
-            <FooterPlate ink={ink} />
             <Text style={[looks.pillText, { color: ink.foreground }]}>
               {copy.languageLabel}
             </Text>
@@ -427,17 +404,16 @@ export function MarketingFooterFeature({
 
     case 'quote':
       return (
-        <View style={looks.feature}>
-          <FooterPlate ink={ink} />
+        <View
+          style={[
+            looks.feature,
+            { backgroundColor: ink.panel, borderColor: ink.panelLine },
+          ]}
+        >
           <Text style={[looks.quote, { color: ink.foreground }]}>
             {copy.quote}
           </Text>
-          <Text
-            style={[
-              looks.caption,
-              { color: ink.muted, opacity: ink.mutedOpacity },
-            ]}
-          >
+          <Text style={[looks.caption, { color: ink.muted }]}>
             {copy.quoteAuthor}
           </Text>
         </View>
@@ -445,14 +421,13 @@ export function MarketingFooterFeature({
 
     case 'contact':
       return (
-        <View style={looks.feature}>
-          <FooterPlate ink={ink} />
-          <Text
-            style={[
-              looks.caption,
-              { color: ink.muted, opacity: ink.mutedOpacity },
-            ]}
-          >
+        <View
+          style={[
+            looks.feature,
+            { backgroundColor: ink.panel, borderColor: ink.panelLine },
+          ]}
+        >
+          <Text style={[looks.caption, { color: ink.muted }]}>
             {copy.intro}
           </Text>
           <Button
@@ -531,30 +506,8 @@ function LabelLine({ label, ink, onPress }: LabelLineProps) {
 
   return (
     <Pressable accessibilityRole="link" style={looks.linkHit} onPress={onPress}>
-      <Text
-        style={[looks.link, { color: ink.muted, opacity: ink.mutedOpacity }]}
-      >
-        {label}
-      </Text>
+      <Text style={[looks.link, { color: ink.muted }]}>{label}</Text>
     </Pressable>
-  )
-}
-
-// Its own layer behind the words, so it can be see-through while they are not.
-function FooterPlate({ ink }: FooterPlateProps) {
-  const looks = useLooks(describeLooks)
-
-  return (
-    <View
-      style={[
-        looks.plate,
-        {
-          backgroundColor: ink.panel,
-          borderColor: ink.line,
-          opacity: ink.panelOpacity,
-        },
-      ]}
-    />
   )
 }
 
@@ -653,16 +606,6 @@ function describeLooks(theme: Theme) {
       left: 0,
       height: ACCENT_RULE_HEIGHT,
     },
-    // One pixel past every side, so it also covers the border of its parent.
-    plate: {
-      position: 'absolute',
-      top: -LINE_WIDTH,
-      right: -LINE_WIDTH,
-      bottom: -LINE_WIDTH,
-      left: -LINE_WIDTH,
-      borderWidth: LINE_WIDTH,
-      borderRadius: theme.radiusMedium,
-    },
     inner: {
       width: '100%',
       gap: theme.dialogGap,
@@ -751,7 +694,7 @@ function describeLooks(theme: Theme) {
       padding: theme.buttonPaddingHorizontal,
       gap: theme.captionGap,
       borderWidth: LINE_WIDTH,
-      borderColor: theme.transparent,
+      borderRadius: theme.radiusMedium,
     },
     featureTitle: {
       fontSize: theme.titleSize,
@@ -771,7 +714,7 @@ function describeLooks(theme: Theme) {
       justifyContent: 'center',
       paddingHorizontal: theme.fieldPaddingHorizontal,
       borderWidth: LINE_WIDTH,
-      borderColor: theme.transparent,
+      borderRadius: theme.radiusMedium,
     },
     emailWords: {
       fontSize: theme.labelSize,
@@ -787,7 +730,6 @@ function describeLooks(theme: Theme) {
       paddingHorizontal: theme.buttonPaddingSmall,
       paddingVertical: theme.switchInset,
       borderWidth: LINE_WIDTH,
-      borderColor: theme.transparent,
       borderRadius: theme.radiusMedium,
     },
     pillText: {
@@ -860,11 +802,11 @@ export function pickToneInk(
   if (isBranded) {
     return {
       surface: theme.primary,
-      panel: theme.primaryForeground,
-      panelOpacity: 0.1,
+      panel: theme.primaryPanel,
+      panelLine: theme.primaryPanel,
+      field: theme.primary,
       foreground: theme.primaryForeground,
-      muted: theme.primaryForeground,
-      mutedOpacity: 0.9,
+      muted: theme.primarySoftForeground,
       line: theme.primaryForeground,
       lineOpacity: 0.25,
       accent: theme.primaryForeground,
@@ -875,10 +817,10 @@ export function pickToneInk(
   return {
     surface: theme.secondary,
     panel: theme.background,
-    panelOpacity: 1,
+    panelLine: theme.border,
+    field: theme.background,
     foreground: theme.foreground,
     muted: theme.mutedForeground,
-    mutedOpacity: 1,
     line: theme.border,
     lineOpacity: 1,
     accent: theme.primaryInk,
@@ -1034,14 +976,7 @@ function renderLargeBody(
         ) : null}
 
         {showIntro ? (
-          <Text
-            style={[
-              looks.intro,
-              { color: ink.muted, opacity: ink.mutedOpacity },
-            ]}
-          >
-            {copy.intro}
-          </Text>
+          <Text style={[looks.intro, { color: ink.muted }]}>{copy.intro}</Text>
         ) : null}
       </View>
 

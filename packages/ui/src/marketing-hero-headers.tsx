@@ -464,7 +464,7 @@ function HeroAnglesPanel({ content, spec }: HeroHeaderPartProps) {
   const theme = useTheme()
   const palette = pickTonePalette(spec.tone, theme)
   const wordsLook = { color: palette.words }
-  const shapeLook = [looks.angleShape, { backgroundColor: palette.shapes }]
+  const shapeLook = pickAngleShapeLook(spec.tone, looks)
 
   return (
     <View style={[looks.angleField, { backgroundColor: palette.plate }]}>
@@ -918,6 +918,7 @@ export function MarketingHeroHeader({
 
 const MIDDLE_TINT_OPACITY = 0.5
 const LIGHT_TINT_OPACITY = 0.25
+const FAINT_SHAPE_OPACITY = 0.1
 const LINE_WIDTH = 1
 const PHONE_WIDTH_LIMIT = 700
 
@@ -1042,9 +1043,17 @@ function describeLooks(theme: Theme) {
       overflow: 'hidden',
       justifyContent: 'flex-end',
     },
-    // Faint enough that the words on top of the shapes stay easy to read.
-    angleShape: {
-      opacity: 0.1,
+    angleShapeNeutral: {
+      backgroundColor: theme.primary,
+      opacity: FAINT_SHAPE_OPACITY,
+    },
+    // Solid, so the words stay easy to read where two shapes overlap.
+    angleShapeBrand: {
+      backgroundColor: theme.primaryPanel,
+    },
+    angleShapeInk: {
+      backgroundColor: theme.background,
+      opacity: FAINT_SHAPE_OPACITY,
     },
     imageTall: {
       minHeight: 320,
@@ -1913,6 +1922,19 @@ function pickFormPanelLook(
   }
 
   return [looks.formPanel, looks.formPanelAlt]
+}
+
+function pickAngleShapeLook(tone: HeroHeaderTone, looks: Looks): ViewStyle {
+  switch (tone) {
+    case 'neutral':
+      return looks.angleShapeNeutral
+
+    case 'brand':
+      return looks.angleShapeBrand
+
+    case 'ink':
+      return looks.angleShapeInk
+  }
 }
 
 function pickAngleOneLook(index: number, looks: Looks): ViewStyle {

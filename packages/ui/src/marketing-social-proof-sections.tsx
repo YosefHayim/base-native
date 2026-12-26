@@ -75,10 +75,10 @@ export interface MarketingSocialProofSectionsProps {
 interface SocialProofPalette {
   card: ViewStyle
   eyebrow: TextStyle
+  logo: ViewStyle
   logoText: TextStyle
   logoTextMasked: TextStyle
   name: TextStyle
-  plate: ViewStyle
   quote: TextStyle
   role: TextStyle
   rule: ViewStyle
@@ -111,8 +111,7 @@ export function SocialProofLogoStrip({
     }
 
     return (
-      <View key={logo.id} style={looks.logo}>
-        <View style={[looks.plate, looks.logoPlate, palette.plate]} />
+      <View key={logo.id} style={[looks.logo, palette.logo]}>
         <Text style={[looks.logoText, palette.logoText]}>{logo.label}</Text>
       </View>
     )
@@ -142,10 +141,6 @@ export function SocialProofQuoteCard({
 
   return (
     <View style={[looks.card, palette.card, style]}>
-      {appearance == 'brand' && (
-        <View style={[looks.plate, looks.cardPlate, palette.plate]} />
-      )}
-
       {logoLabel == null ? null : (
         <Text style={[looks.cardLogo, palette.logoText]}>{logoLabel}</Text>
       )}
@@ -232,9 +227,7 @@ export function MarketingSocialProofSections({
   )
 }
 
-const softWordsOpacity = 0.9
 const softLineOpacity = 0.25
-const softPlateOpacity = 0.1
 
 const cardMinWidth = 220
 const dualMinWidth = 240
@@ -246,24 +239,6 @@ const borderWidth = 1
 
 export function describeLooks(theme: Theme) {
   const looks = StyleSheet.create({
-    // One pixel past every side, so it also covers the border of its parent.
-    plate: {
-      position: 'absolute',
-      top: -borderWidth,
-      right: -borderWidth,
-      bottom: -borderWidth,
-      left: -borderWidth,
-      borderWidth: borderWidth,
-    },
-    neutralPlate: {
-      borderColor: theme.border,
-      backgroundColor: theme.card,
-    },
-    brandPlate: {
-      borderColor: theme.primaryForeground,
-      backgroundColor: theme.primaryForeground,
-      opacity: softPlateOpacity,
-    },
     section: {
       width: '100%',
       maxWidth: sectionMaxWidth,
@@ -302,8 +277,7 @@ export function describeLooks(theme: Theme) {
       color: theme.mutedForeground,
     },
     brandEyebrow: {
-      color: theme.primaryForeground,
-      opacity: softWordsOpacity,
+      color: theme.primarySoftForeground,
     },
     title: {
       fontSize: theme.pageTitleSize,
@@ -324,8 +298,7 @@ export function describeLooks(theme: Theme) {
       color: theme.mutedForeground,
     },
     brandSupporting: {
-      color: theme.primaryForeground,
-      opacity: softWordsOpacity,
+      color: theme.primarySoftForeground,
     },
     logoRows: {
       width: '100%',
@@ -345,9 +318,15 @@ export function describeLooks(theme: Theme) {
       paddingVertical: theme.buttonPaddingSmall,
       borderWidth: borderWidth,
       borderColor: theme.transparent,
-    },
-    logoPlate: {
       borderRadius: theme.radiusMedium,
+    },
+    neutralLogo: {
+      borderColor: theme.border,
+      backgroundColor: theme.card,
+    },
+    brandLogo: {
+      borderColor: theme.primaryPanel,
+      backgroundColor: theme.primaryPanel,
     },
     logoText: {
       fontSize: theme.titleSize,
@@ -363,8 +342,7 @@ export function describeLooks(theme: Theme) {
       color: theme.mutedForeground,
     },
     brandLogoTextMasked: {
-      color: theme.primaryForeground,
-      opacity: softWordsOpacity,
+      color: theme.primarySoftForeground,
     },
     card: {
       flexGrow: 1,
@@ -378,10 +356,8 @@ export function describeLooks(theme: Theme) {
       backgroundColor: theme.card,
     },
     brandCard: {
-      borderColor: theme.transparent,
-    },
-    cardPlate: {
-      borderRadius: theme.radiusLarge,
+      borderColor: theme.primaryPanel,
+      backgroundColor: theme.primaryPanel,
     },
     cardLogo: {
       fontSize: theme.labelSize,
@@ -417,8 +393,7 @@ export function describeLooks(theme: Theme) {
       color: theme.mutedForeground,
     },
     brandRole: {
-      color: theme.primaryForeground,
-      opacity: softWordsOpacity,
+      color: theme.primarySoftForeground,
     },
     singleCard: {
       alignItems: 'center',
@@ -496,10 +471,10 @@ export function readSocialProofPalette(
     return {
       card: looks.brandCard,
       eyebrow: looks.brandEyebrow,
+      logo: looks.brandLogo,
       logoText: looks.brandLogoText,
       logoTextMasked: looks.brandLogoTextMasked,
       name: looks.brandName,
-      plate: looks.brandPlate,
       quote: looks.brandQuote,
       role: looks.brandRole,
       rule: looks.brandRule,
@@ -512,10 +487,10 @@ export function readSocialProofPalette(
   return {
     card: looks.neutralCard,
     eyebrow: looks.neutralEyebrow,
+    logo: looks.neutralLogo,
     logoText: looks.neutralLogoText,
     logoTextMasked: looks.neutralLogoTextMasked,
     name: looks.neutralName,
-    plate: looks.neutralPlate,
     quote: looks.neutralQuote,
     role: looks.neutralRole,
     rule: looks.neutralRule,
