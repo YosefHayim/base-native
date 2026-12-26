@@ -1,18 +1,324 @@
 import type { CatalogueHref } from './catalogue'
 import type { Playground } from './playground-section/playground'
+import { accordionPlayground } from './playgrounds/accordion'
+import { actionSheetPlayground } from './playgrounds/action-sheet'
+import { activityFeedPlayground } from './playgrounds/activity-feed'
+import { activityGaugePlayground } from './playgrounds/activity-gauge'
+import { alertPlayground } from './playgrounds/alert'
+import { alertDialogPlayground } from './playgrounds/alert-dialog'
+import { appBarPlayground } from './playgrounds/app-bar'
+import { aspectRatioPlayground } from './playgrounds/aspect-ratio'
+import { attachmentPlayground } from './playgrounds/attachment'
+import { avatarPlayground } from './playgrounds/avatar'
+import { backgroundPatternPlayground } from './playgrounds/background-pattern'
+import { badgePlayground } from './playgrounds/badge'
+import { badgeGroupPlayground } from './playgrounds/badge-group'
+import { bottomSheetPlayground } from './playgrounds/bottom-sheet'
+import { brandIconPlayground } from './playgrounds/brand-icon'
+import { breadcrumbPlayground } from './playgrounds/breadcrumb'
+import { bubblePlayground } from './playgrounds/bubble'
 import { buttonPlayground } from './playgrounds/button'
+import { buttonGroupPlayground } from './playgrounds/button-group'
+import { calendarPlayground } from './playgrounds/calendar'
+import { cardPlayground } from './playgrounds/card'
+import { cardHeaderPlayground } from './playgrounds/card-header'
+import { carouselPlayground } from './playgrounds/carousel'
 import { chartPlayground } from './playgrounds/chart'
+import { checkboxPlayground } from './playgrounds/checkbox'
+import { codeBlockPlayground } from './playgrounds/code-block'
+import { collapsiblePlayground } from './playgrounds/collapsible'
+import { colorPickerPlayground } from './playgrounds/color-picker'
+import { comboboxPlayground } from './playgrounds/combobox'
+import { commandPlayground } from './playgrounds/command'
+import { confirmSliderPlayground } from './playgrounds/confirm-slider'
+import { contextMenuPlayground } from './playgrounds/context-menu'
+import { copyButtonPlayground } from './playgrounds/copy-button'
+import { countdownPlayground } from './playgrounds/countdown'
+import { creditCardPlayground } from './playgrounds/credit-card'
+import { datePickerPlayground } from './playgrounds/date-picker'
 import { dialogPlayground } from './playgrounds/dialog'
+import { directionPlayground } from './playgrounds/direction'
+import { dotPlayground } from './playgrounds/dot'
+import { drawerPlayground } from './playgrounds/drawer'
+import { dropdownMenuPlayground } from './playgrounds/dropdown-menu'
+import { emptyPlayground } from './playgrounds/empty'
+import { featureTourPlayground } from './playgrounds/feature-tour'
+import { featuredIconPlayground } from './playgrounds/featured-icon'
+import { fieldPlayground } from './playgrounds/field'
+import { fileIconPlayground } from './playgrounds/file-icon'
+import { fileUploadPlayground } from './playgrounds/file-upload'
+import { filterBarPlayground } from './playgrounds/filter-bar'
+import { flagPlayground } from './playgrounds/flag'
+import { flipCardPlayground } from './playgrounds/flip-card'
+import { floatingButtonPlayground } from './playgrounds/floating-button'
+import { formPlayground } from './playgrounds/form'
+import { gradientPickerPlayground } from './playgrounds/gradient-picker'
+import { headerNavigationPlayground } from './playgrounds/header-navigation'
+import { hintPlayground } from './playgrounds/hint'
+import { hoverCardPlayground } from './playgrounds/hover-card'
+import { iconPlayground } from './playgrounds/icon'
+import { illustrationsPlayground } from './playgrounds/illustrations'
+import { imageComparisonPlayground } from './playgrounds/image-comparison'
+import { imagePickerPlayground } from './playgrounds/image-picker'
+import { imageViewerPlayground } from './playgrounds/image-viewer'
+import { indexBarPlayground } from './playgrounds/index-bar'
+import { inlineCtaPlayground } from './playgrounds/inline-cta'
+import { inputGroupPlayground } from './playgrounds/input-group'
+import { inputOtpPlayground } from './playgrounds/input-otp'
+import { itemPlayground } from './playgrounds/item'
+import { kbdPlayground } from './playgrounds/kbd'
+import { labelPlayground } from './playgrounds/label'
+import { listFooterPlayground } from './playgrounds/list-footer'
+import { markerPlayground } from './playgrounds/marker'
+import { marketingBannersPlayground } from './playgrounds/marketing-banners'
+import { marketingBlogSectionsPlayground } from './playgrounds/marketing-blog-sections'
+import { marketingCareersSectionsPlayground } from './playgrounds/marketing-careers-sections'
+import { marketingContactSectionsPlayground } from './playgrounds/marketing-contact-sections'
+import { marketingContentRichTextSectionsPlayground } from './playgrounds/marketing-content-rich-text-sections'
 import { marketingCtaSectionsPlayground } from './playgrounds/marketing-cta-sections'
+import { marketingFaqSectionsPlayground } from './playgrounds/marketing-faq-sections'
+import { marketingFeaturesSectionsPlayground } from './playgrounds/marketing-features-sections'
+import { marketingFootersPlayground } from './playgrounds/marketing-footers'
+import { marketingHeaderNavigationsPlayground } from './playgrounds/marketing-header-navigations'
+import { marketingHeaderSectionsPlayground } from './playgrounds/marketing-header-sections'
+import { marketingHeroHeadersPlayground } from './playgrounds/marketing-hero-headers'
+import { marketingMetricsSectionsPlayground } from './playgrounds/marketing-metrics-sections'
+import { marketingNewsletterCtasPlayground } from './playgrounds/marketing-newsletter-ctas'
+import { marketingPricingSectionsPlayground } from './playgrounds/marketing-pricing-sections'
+import { marketingSocialProofSectionsPlayground } from './playgrounds/marketing-social-proof-sections'
+import { marketingTeamSectionsPlayground } from './playgrounds/marketing-team-sections'
+import { marketingTestimonialSectionsPlayground } from './playgrounds/marketing-testimonial-sections'
+import { marqueePlayground } from './playgrounds/marquee'
+import { maskedFieldPlayground } from './playgrounds/masked-field'
+import { menubarPlayground } from './playgrounds/menubar'
+import { messagePlayground } from './playgrounds/message'
+import { messageScrollerPlayground } from './playgrounds/message-scroller'
+import { metricPlayground } from './playgrounds/metric'
+import { mobileAppStoreButtonsPlayground } from './playgrounds/mobile-app-store-buttons'
+import { nativeSelectPlayground } from './playgrounds/native-select'
+import { navBarPlayground } from './playgrounds/nav-bar'
+import { navigationMenuPlayground } from './playgrounds/navigation-menu'
+import { noticeBarPlayground } from './playgrounds/notice-bar'
+import { numberKeypadPlayground } from './playgrounds/number-keypad'
+import { numberTickerPlayground } from './playgrounds/number-ticker'
+import { pageHeaderPlayground } from './playgrounds/page-header'
+import { paginationPlayground } from './playgrounds/pagination'
+import { pieChartPlayground } from './playgrounds/pie-chart'
+import { playButtonPlayground } from './playgrounds/play-button'
+import { popoverPlayground } from './playgrounds/popover'
+import { progressPlayground } from './playgrounds/progress'
+import { progressStepsPlayground } from './playgrounds/progress-steps'
+import { pullToRefreshPlayground } from './playgrounds/pull-to-refresh'
+import { qrCodePlayground } from './playgrounds/qr-code'
+import { questionnairePlayground } from './playgrounds/questionnaire'
+import { radarChartPlayground } from './playgrounds/radar-chart'
+import { radioGroupPlayground } from './playgrounds/radio-group'
+import { ratingPlayground } from './playgrounds/rating'
+import { resizablePlayground } from './playgrounds/resizable'
+import { scrollAreaPlayground } from './playgrounds/scroll-area'
+import { searchBarPlayground } from './playgrounds/search-bar'
+import { sectionFooterPlayground } from './playgrounds/section-footer'
+import { sectionHeaderPlayground } from './playgrounds/section-header'
+import { selectPlayground } from './playgrounds/select'
+import { separatorPlayground } from './playgrounds/separator'
+import { sheetPlayground } from './playgrounds/sheet'
+import { shimmerTextPlayground } from './playgrounds/shimmer-text'
+import { showMorePlayground } from './playgrounds/show-more'
+import { sidebarPlayground } from './playgrounds/sidebar'
+import { signaturePadPlayground } from './playgrounds/signature-pad'
+import { skeletonPlayground } from './playgrounds/skeleton'
+import { sliderPlayground } from './playgrounds/slider'
+import { socialButtonPlayground } from './playgrounds/social-button'
+import { sonnerPlayground } from './playgrounds/sonner'
+import { sortableTablePlayground } from './playgrounds/sortable-table'
+import { speedDialPlayground } from './playgrounds/speed-dial'
+import { spinnerPlayground } from './playgrounds/spinner'
+import { stepperPlayground } from './playgrounds/stepper'
+import { swipeActionPlayground } from './playgrounds/swipe-action'
 import { switchPlayground } from './playgrounds/switch'
+import { tabBarPlayground } from './playgrounds/tab-bar'
+import { tablePlayground } from './playgrounds/table'
+import { tabsPlayground } from './playgrounds/tabs'
+import { tagPlayground } from './playgrounds/tag'
+import { tagsInputPlayground } from './playgrounds/tags-input'
+import { textEditorsPlayground } from './playgrounds/text-editors'
+import { textFieldPlayground } from './playgrounds/text-field'
+import { textareaPlayground } from './playgrounds/textarea'
+import { timelinePlayground } from './playgrounds/timeline'
+import { toastPlayground } from './playgrounds/toast'
+import { togglePlayground } from './playgrounds/toggle'
+import { toggleGroupPlayground } from './playgrounds/toggle-group'
+import { tooltipPlayground } from './playgrounds/tooltip'
+import { tracePlayground } from './playgrounds/trace'
+import { treeViewPlayground } from './playgrounds/tree-view'
+import { typewriterPlayground } from './playgrounds/typewriter'
+import { utilityButtonsPlayground } from './playgrounds/utility-buttons'
+import { videoPlayerPlayground } from './playgrounds/video-player'
+import { wheelPickerPlayground } from './playgrounds/wheel-picker'
 
-// Drop Partial once every control has a playground: a missing one won't compile.
-type CataloguePlaygrounds = Readonly<Partial<Record<CatalogueHref, Playground>>>
+// Confetti has no settings to try: an app fires it from its own code.
+type CataloguePlaygrounds = Readonly<Record<CatalogueHref, Playground | null>>
 
 export const cataloguePlaygrounds: CataloguePlaygrounds = {
+  '/components/accordion': accordionPlayground,
+  '/components/action-sheet': actionSheetPlayground,
+  '/components/activity-feed': activityFeedPlayground,
+  '/components/activity-gauge': activityGaugePlayground,
+  '/components/alert': alertPlayground,
+  '/components/alert-dialog': alertDialogPlayground,
+  '/components/app-bar': appBarPlayground,
+  '/components/aspect-ratio': aspectRatioPlayground,
+  '/components/attachment': attachmentPlayground,
+  '/components/avatar': avatarPlayground,
+  '/components/background-pattern': backgroundPatternPlayground,
+  '/components/badge': badgePlayground,
+  '/components/badge-group': badgeGroupPlayground,
+  '/components/bottom-sheet': bottomSheetPlayground,
+  '/components/brand-icon': brandIconPlayground,
+  '/components/breadcrumb': breadcrumbPlayground,
+  '/components/bubble': bubblePlayground,
   '/components/button': buttonPlayground,
+  '/components/button-group': buttonGroupPlayground,
+  '/components/calendar': calendarPlayground,
+  '/components/card': cardPlayground,
+  '/components/card-header': cardHeaderPlayground,
+  '/components/carousel': carouselPlayground,
   '/components/chart': chartPlayground,
+  '/components/checkbox': checkboxPlayground,
+  '/components/code-block': codeBlockPlayground,
+  '/components/collapsible': collapsiblePlayground,
+  '/components/color-picker': colorPickerPlayground,
+  '/components/combobox': comboboxPlayground,
+  '/components/command': commandPlayground,
+  '/components/confetti': null,
+  '/components/confirm-slider': confirmSliderPlayground,
+  '/components/context-menu': contextMenuPlayground,
+  '/components/copy-button': copyButtonPlayground,
+  '/components/countdown': countdownPlayground,
+  '/components/credit-card': creditCardPlayground,
+  '/components/date-picker': datePickerPlayground,
   '/components/dialog': dialogPlayground,
+  '/components/direction': directionPlayground,
+  '/components/dot': dotPlayground,
+  '/components/drawer': drawerPlayground,
+  '/components/dropdown-menu': dropdownMenuPlayground,
+  '/components/empty': emptyPlayground,
+  '/components/feature-tour': featureTourPlayground,
+  '/components/featured-icon': featuredIconPlayground,
+  '/components/field': fieldPlayground,
+  '/components/file-icon': fileIconPlayground,
+  '/components/file-upload': fileUploadPlayground,
+  '/components/filter-bar': filterBarPlayground,
+  '/components/flag': flagPlayground,
+  '/components/flip-card': flipCardPlayground,
+  '/components/floating-button': floatingButtonPlayground,
+  '/components/form': formPlayground,
+  '/components/gradient-picker': gradientPickerPlayground,
+  '/components/header-navigation': headerNavigationPlayground,
+  '/components/hint': hintPlayground,
+  '/components/hover-card': hoverCardPlayground,
+  '/components/icon': iconPlayground,
+  '/components/illustrations': illustrationsPlayground,
+  '/components/image-comparison': imageComparisonPlayground,
+  '/components/image-picker': imagePickerPlayground,
+  '/components/image-viewer': imageViewerPlayground,
+  '/components/index-bar': indexBarPlayground,
+  '/components/inline-cta': inlineCtaPlayground,
+  '/components/input-group': inputGroupPlayground,
+  '/components/input-otp': inputOtpPlayground,
+  '/components/item': itemPlayground,
+  '/components/kbd': kbdPlayground,
+  '/components/label': labelPlayground,
+  '/components/list-footer': listFooterPlayground,
+  '/components/marker': markerPlayground,
+  '/components/marketing-banners': marketingBannersPlayground,
+  '/components/marketing-blog-sections': marketingBlogSectionsPlayground,
+  '/components/marketing-careers-sections': marketingCareersSectionsPlayground,
+  '/components/marketing-contact-sections': marketingContactSectionsPlayground,
+  '/components/marketing-content-rich-text-sections':
+    marketingContentRichTextSectionsPlayground,
   '/components/marketing-cta-sections': marketingCtaSectionsPlayground,
+  '/components/marketing-faq-sections': marketingFaqSectionsPlayground,
+  '/components/marketing-features-sections':
+    marketingFeaturesSectionsPlayground,
+  '/components/marketing-footers': marketingFootersPlayground,
+  '/components/marketing-header-navigations':
+    marketingHeaderNavigationsPlayground,
+  '/components/marketing-header-sections': marketingHeaderSectionsPlayground,
+  '/components/marketing-hero-headers': marketingHeroHeadersPlayground,
+  '/components/marketing-metrics-sections': marketingMetricsSectionsPlayground,
+  '/components/marketing-newsletter-ctas': marketingNewsletterCtasPlayground,
+  '/components/marketing-pricing-sections': marketingPricingSectionsPlayground,
+  '/components/marketing-social-proof-sections':
+    marketingSocialProofSectionsPlayground,
+  '/components/marketing-team-sections': marketingTeamSectionsPlayground,
+  '/components/marketing-testimonial-sections':
+    marketingTestimonialSectionsPlayground,
+  '/components/marquee': marqueePlayground,
+  '/components/masked-field': maskedFieldPlayground,
+  '/components/menubar': menubarPlayground,
+  '/components/message': messagePlayground,
+  '/components/message-scroller': messageScrollerPlayground,
+  '/components/metric': metricPlayground,
+  '/components/mobile-app-store-buttons': mobileAppStoreButtonsPlayground,
+  '/components/native-select': nativeSelectPlayground,
+  '/components/nav-bar': navBarPlayground,
+  '/components/navigation-menu': navigationMenuPlayground,
+  '/components/notice-bar': noticeBarPlayground,
+  '/components/number-keypad': numberKeypadPlayground,
+  '/components/number-ticker': numberTickerPlayground,
+  '/components/page-header': pageHeaderPlayground,
+  '/components/pagination': paginationPlayground,
+  '/components/pie-chart': pieChartPlayground,
+  '/components/play-button': playButtonPlayground,
+  '/components/popover': popoverPlayground,
+  '/components/progress': progressPlayground,
+  '/components/progress-steps': progressStepsPlayground,
+  '/components/pull-to-refresh': pullToRefreshPlayground,
+  '/components/qr-code': qrCodePlayground,
+  '/components/questionnaire': questionnairePlayground,
+  '/components/radar-chart': radarChartPlayground,
+  '/components/radio-group': radioGroupPlayground,
+  '/components/rating': ratingPlayground,
+  '/components/resizable': resizablePlayground,
+  '/components/scroll-area': scrollAreaPlayground,
+  '/components/search-bar': searchBarPlayground,
+  '/components/section-footer': sectionFooterPlayground,
+  '/components/section-header': sectionHeaderPlayground,
+  '/components/select': selectPlayground,
+  '/components/separator': separatorPlayground,
+  '/components/sheet': sheetPlayground,
+  '/components/shimmer-text': shimmerTextPlayground,
+  '/components/show-more': showMorePlayground,
+  '/components/sidebar': sidebarPlayground,
+  '/components/signature-pad': signaturePadPlayground,
+  '/components/skeleton': skeletonPlayground,
+  '/components/slider': sliderPlayground,
+  '/components/social-button': socialButtonPlayground,
+  '/components/sonner': sonnerPlayground,
+  '/components/sortable-table': sortableTablePlayground,
+  '/components/speed-dial': speedDialPlayground,
+  '/components/spinner': spinnerPlayground,
+  '/components/stepper': stepperPlayground,
+  '/components/swipe-action': swipeActionPlayground,
   '/components/switch': switchPlayground,
+  '/components/tab-bar': tabBarPlayground,
+  '/components/table': tablePlayground,
+  '/components/tabs': tabsPlayground,
+  '/components/tag': tagPlayground,
+  '/components/tags-input': tagsInputPlayground,
+  '/components/text-editors': textEditorsPlayground,
+  '/components/text-field': textFieldPlayground,
+  '/components/textarea': textareaPlayground,
+  '/components/timeline': timelinePlayground,
+  '/components/toast': toastPlayground,
+  '/components/toggle': togglePlayground,
+  '/components/toggle-group': toggleGroupPlayground,
+  '/components/tooltip': tooltipPlayground,
+  '/components/trace': tracePlayground,
+  '/components/tree-view': treeViewPlayground,
+  '/components/typewriter': typewriterPlayground,
+  '/components/utility-buttons': utilityButtonsPlayground,
+  '/components/video-player': videoPlayerPlayground,
+  '/components/wheel-picker': wheelPickerPlayground,
 }

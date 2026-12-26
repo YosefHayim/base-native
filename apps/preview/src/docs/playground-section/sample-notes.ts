@@ -77,7 +77,7 @@ export function noteImport(notes: SampleNotes, path: string, name: string) {
   notes.importedNames.set(path, names)
 }
 
-// "PricingTerm[]" imports PricingTerm.
+// "PricingTerm[]" imports PricingTerm. "string[]" imports nothing.
 export function writeTypeOf(notes: SampleNotes, settingName: string) {
   const writtenType = notes.playground.dataTypes?.[settingName]
 
@@ -85,9 +85,13 @@ export function writeTypeOf(notes: SampleNotes, settingName: string) {
     return null
   }
 
-  const [typeName] = writtenType.split('[')
+  const [typeName = ''] = writtenType.split('[')
+  const firstLetter = typeName.charAt(0)
+  const isBuiltIntoTypeScript = firstLetter == firstLetter.toLowerCase()
 
-  noteImport(notes, notes.controlPath, `${TYPE_KEYWORD}${typeName}`)
+  if (isBuiltIntoTypeScript == false) {
+    noteImport(notes, notes.controlPath, `${TYPE_KEYWORD}${typeName}`)
+  }
 
   return writtenType
 }

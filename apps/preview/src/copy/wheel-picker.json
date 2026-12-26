@@ -18,6 +18,23 @@
   "showcasePickerTitle": "Steep",
   "showcaseMinutes": ["2 min", "3 min", "4 min", "5 min", "6 min"],
   "showcaseSeconds": ["00 sec", "15 sec", "30 sec", "45 sec"],
+  "playgroundColumns": [
+    {
+      "id": "minutes",
+      "choices": [
+        { "id": "2", "label": "2 min" },
+        { "id": "3", "label": "3 min" },
+        { "id": "4", "label": "4 min" }
+      ]
+    },
+    {
+      "id": "seconds",
+      "choices": [
+        { "id": "00", "label": "00 sec" },
+        { "id": "30", "label": "30 sec" }
+      ]
+    }
+  ],
   "casesTitle": "Columns",
   "casesNote": "Each column snaps to a choice. Confirm keeps the pick. Cancel closes the picker and does not confirm.",
   "oneName": "One column",

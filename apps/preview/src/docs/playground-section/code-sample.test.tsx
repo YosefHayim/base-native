@@ -57,6 +57,41 @@ const lampPlayground = createPlayground({
   ),
 })
 
+interface DoorProps {
+  open?: boolean
+  guests?: string[]
+  onOpenChange: (nextOpen: boolean) => void
+  onGuestsChange: (nextGuests: string[]) => void
+}
+
+function Door(_door: DoorProps) {
+  return null
+}
+
+const doorPlayground = createPlayground({
+  control: Door,
+  apiRows: [
+    { name: 'open', kind: 'boolean', notes: 'Default false.' },
+    { name: 'guests', kind: 'string[]', notes: '' },
+  ],
+  importsByPath: { 'base-native/door': { Door } },
+  dataTypes: { guests: 'string[]' },
+  start: (
+    <Door
+      guests={[]}
+      open={false}
+      onGuestsChange={changesSetting('guests')}
+      onOpenChange={changesSetting('open')}
+    />
+  ),
+})
+
+function ShelfRoot(_shelf: { wide?: boolean }) {
+  return null
+}
+
+const Shelf = { Root: ShelfRoot }
+
 function writeLampCode(changedValues: SettingValues) {
   const drawing = drawWithSettings(lampPlayground, changedValues)
 
@@ -121,11 +156,50 @@ function liftsLongDataOutOfTheDrawing() {
   expect(code).toContain('bulbs={bulbs}')
 }
 
+function keepsAHeldSettingAtItsDefault() {
+  const code = writeCodeSample(doorPlayground, doorPlayground.start)
+
+  expect(code).toContain('const [open, setOpen] = useState(false)')
+  expect(code).toContain('open={open}')
+}
+
+function typesWhatTheAppHolds() {
+  const code = writeCodeSample(doorPlayground, doorPlayground.start)
+
+  expect(code).toContain('useState<string[]>([])')
+  expect(code).toContain("import { Door } from 'base-native/door'")
+}
+
+function writesPartsOfAGroup() {
+  const shelfPlayground = createPlayground({
+    control: Shelf.Root,
+    apiRows: [{ name: 'Root wide', kind: 'boolean', notes: 'Default false.' }],
+    importsByPath: { 'base-native/shelf': { Shelf } },
+    start: <Shelf.Root />,
+  })
+
+  const drawing = drawWithSettings(shelfPlayground, { 'Root wide': true })
+
+  expect(writeCodeSample(shelfPlayground, drawing)).toBe(
+    `import { Shelf } from 'base-native/shelf'
+
+export function ShelfSample() {
+  return <Shelf.Root wide />
+}`,
+  )
+}
+
 function describeCodeSample() {
   test('shows the parts, state and handlers', showsPartsStateAndHandlers)
   test('leaves a setting at its default out', leavesDefaultsOut)
   test('keeps the order of the docs table', keepsTheOrderOfTheTable)
   test('starts from the state on screen', startsFromTheShownState)
+  test(
+    'keeps a held setting, also at its default',
+    keepsAHeldSettingAtItsDefault,
+  )
+  test('types a list the app holds, without an import', typesWhatTheAppHolds)
+  test('writes a part of a group with its group', writesPartsOfAGroup)
   test('quotes typed words safely', quotesTypedWords)
   test('puts long data above the component', liftsLongDataOutOfTheDrawing)
 }

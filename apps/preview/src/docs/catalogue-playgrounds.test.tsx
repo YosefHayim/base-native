@@ -14,6 +14,7 @@ import {
   readStartValues,
 } from './playground-section/drawing'
 import {
+  nameSample,
   type Playground,
   readControlName,
   readSettingChange,
@@ -28,7 +29,19 @@ const TYPED_WORDS = 'Typed "words" &amp; {more}'
 const TYPE_CHECK_MILLISECONDS = 60_000
 
 const appFolder = ts.sys.getCurrentDirectory()
-const playgrounds = Object.entries(cataloguePlaygrounds)
+const playgrounds = listPlaygrounds()
+
+function listPlaygrounds() {
+  const found: [href: string, playground: Playground][] = []
+
+  for (const [href, playground] of Object.entries(cataloguePlaygrounds)) {
+    if (playground != null) {
+      found.push([href, playground])
+    }
+  }
+
+  return found
+}
 
 function listTriedValues({ kind }: Setting): unknown[] {
   switch (kind?.type) {
@@ -127,7 +140,7 @@ function runCodeSample(playground: Playground, codeSample: string) {
 
   runSample(requireModule, exportedParts)
 
-  const Sample = exportedParts[`${readControlName(playground)}Sample`]
+  const Sample = exportedParts[nameSample(playground)]
 
   if (Sample == null) {
     throw new Error('The code sample exports no component.')

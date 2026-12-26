@@ -1,0 +1,23 @@
+import { NavBar } from 'base-native/nav-bar'
+
+import copy from '@/copy/nav-bar.json'
+
+import { createPlayground } from '../playground-section/playground'
+
+export const navBarPlayground = createPlayground({
+  control: NavBar,
+  apiRows: copy.api,
+  importsByPath: { 'base-native/nav-bar': { NavBar } },
+  start: (
+    <NavBar
+      backLabel={copy.back}
+      title={copy.messageTitle}
+      trailingLabel={copy.edit}
+    />
+  ),
+  kinds: {
+    backLabel: { type: 'words' },
+    trailingLabel: { type: 'words' },
+  },
+  isWide: true,
+})

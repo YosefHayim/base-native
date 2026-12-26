@@ -2,8 +2,7 @@ function Host() {
   return null
 }
 
-const Svg = Host
-
+export const Svg = Host
 export const Circle = Host
 export const ClipPath = Host
 export const Defs = Host

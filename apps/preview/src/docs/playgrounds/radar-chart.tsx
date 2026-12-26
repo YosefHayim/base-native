@@ -1,0 +1,19 @@
+import { RadarChart } from 'base-native/radar-chart'
+
+import copy from '@/copy/radar-chart.json'
+
+import { createPlayground } from '../playground-section/playground'
+
+const scores = [
+  { label: copy.clarity, portion: 0.92 },
+  { label: copy.pace, portion: 0.64 },
+  { label: copy.care, portion: 0.78 },
+  { label: copy.craft, portion: 0.5 },
+]
+
+export const radarChartPlayground = createPlayground({
+  control: RadarChart,
+  apiRows: copy.api,
+  importsByPath: { 'base-native/radar-chart': { RadarChart } },
+  start: <RadarChart scores={scores} />,
+})

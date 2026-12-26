@@ -18,6 +18,8 @@
   "pin": "Pin",
   "more": "More",
   "delete": "Delete",
+  "playgroundTitle": "Flight to Oslo",
+  "playgroundDetail": "Friday, 08:40",
   "installCommand": "npx base-native add swipe-action",
   "manualImport": "import { SwipeAction } from 'base-native/swipe-action'",
   "codeSample": "import { SwipeAction } from 'base-native/swipe-action'\n\nexport function SwipeActionSample() {\n  return (\n    <SwipeAction\n      title=\"Inbox\"\n      description=\"Slide to reveal the menus\"\n      leadingButtons={[{ name: 'pin', label: 'Pin', variant: 'default' }]}\n      trailingButtons={[{ name: 'delete', label: 'Delete', variant: 'destructive' }]}\n    />\n  )\n}",

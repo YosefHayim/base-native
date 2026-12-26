@@ -26,6 +26,8 @@ interface PlaygroundOf<Props> extends Playground {
 
 export interface ImportedName {
   name: string
+  tag: string
+  importedAs: string
   path: string
 }
 
@@ -77,19 +79,45 @@ export function listImportedNames(playground: Playground) {
 
   for (const [path, parts] of Object.entries(playground.importsByPath)) {
     for (const [name, part] of Object.entries(parts)) {
-      importedNames.set(part, { name, path })
+      importedNames.set(part, { name, tag: name, importedAs: name, path })
+
+      // FilterBar.Root is called Root in the docs table.
+      if (isGroupOfParts(part)) {
+        for (const [innerName, innerPart] of Object.entries(part)) {
+          const tag = `${name}.${innerName}`
+
+          importedNames.set(innerPart, {
+            name: innerName,
+            tag,
+            importedAs: name,
+            path,
+          })
+        }
+      }
     }
   }
 
   return importedNames
 }
 
-export function readControlName(playground: Playground): string {
+function isGroupOfParts(part: unknown): part is object {
+  return typeof part == 'object' && part != null && '$$typeof' in part == false
+}
+
+export function readControl(playground: Playground): ImportedName {
   const control = listImportedNames(playground).get(playground.control)
 
   if (control == null) {
     throw new Error('Add the control to the imports of its playground.')
   }
 
-  return control.name
+  return control
+}
+
+export function readControlName(playground: Playground) {
+  return readControl(playground).name
+}
+
+export function nameSample(playground: Playground) {
+  return `${readControl(playground).importedAs}Sample`
 }

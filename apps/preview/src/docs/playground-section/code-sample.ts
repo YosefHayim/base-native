@@ -1,7 +1,7 @@
 import { Fragment, type ReactNode } from 'react'
 
 import { type DrawnElement, isElement } from './drawing'
-import { type Playground, readSettingChange } from './playground'
+import { nameSample, type Playground, readSettingChange } from './playground'
 import {
   createSampleNotes,
   nameData,
@@ -50,7 +50,7 @@ export function writeCodeSample(playground: Playground, drawing: ReactNode) {
   const bodyLines = bodyBlocks.join('\n\n').split('\n')
 
   const componentLines = [
-    `export function ${notes.controlName}Sample() {`,
+    `export function ${nameSample(playground)}() {`,
     ...indentLines(bodyLines),
     '}',
   ]
@@ -128,14 +128,14 @@ function writeElement(
   notes: SampleNotes,
   room: number,
 ): string[] {
-  const partName = readPartName(element, notes)
-  const attributes = writeAttributes(element, notes, partName)
+  const { name, tag } = readPart(element, notes)
+  const attributes = writeAttributes(element, notes, name)
   const childRoom = room - INDENT
   const children = writeChildren(element.props.children, notes, childRoom)
 
-  const shortTag = [`<${partName}`, ...attributes].join(' ')
+  const shortTag = [`<${tag}`, ...attributes].join(' ')
   const attributeLines = attributes.join('\n').split('\n')
-  const longTag = [`<${partName}`, ...indentLines(attributeLines)]
+  const longTag = [`<${tag}`, ...indentLines(attributeLines)]
 
   const hasLongAttribute = attributes.some(function isLong(attribute) {
     return attribute.includes('\n')
@@ -151,7 +151,7 @@ function writeElement(
     return [...longTag, '/>']
   }
 
-  const closingTag = `</${partName}>`
+  const closingTag = `</${tag}>`
   const openTag = `${shortTag}>`
 
   if (openTag.length > room || hasLongAttribute) {
@@ -174,9 +174,9 @@ function holdsElement(element: DrawnElement) {
   return children.some(isElement)
 }
 
-function readPartName(element: DrawnElement, notes: SampleNotes) {
+function readPart(element: DrawnElement, notes: SampleNotes) {
   if (element.type == Fragment) {
-    return ''
+    return { name: '', tag: '' }
   }
 
   const importedName = notes.knownNames.get(element.type)
@@ -185,9 +185,9 @@ function readPartName(element: DrawnElement, notes: SampleNotes) {
     throw new Error('A part on the stage is missing in the playground imports.')
   }
 
-  noteImport(notes, importedName.path, importedName.name)
+  noteImport(notes, importedName.path, importedName.importedAs)
 
-  return importedName.name
+  return importedName
 }
 
 function writeAttributes(
@@ -208,8 +208,10 @@ function writeAttributes(
     const isOptional = setting?.isRequired == false
     const isLeftAtDefault = isOptional && value == setting.defaultValue
     const isUnset = value == undefined && value !== null
+    const canBeLeftOut = isUnset || isLeftAtDefault
+    const isHeld = isHeldByTheApp(name, partName, notes)
 
-    if (name != 'children' && isUnset == false && isLeftAtDefault == false) {
+    if (name != 'children' && (isHeld || canBeLeftOut == false)) {
       propsToWrite.push({ name, value, place })
     }
   }
@@ -219,14 +221,20 @@ function writeAttributes(
   })
 
   return sortedProps.map(function writeProp(prop) {
-    const isState = notes.stateNames.includes(prop.name)
-
-    if (partName == notes.controlName && isState) {
+    if (isHeldByTheApp(prop.name, partName, notes)) {
       return `${prop.name}={${prop.name}}`
     }
 
     return writeAttribute(prop, notes)
   })
+}
+
+function isHeldByTheApp(
+  settingName: string,
+  partName: string,
+  notes: SampleNotes,
+) {
+  return partName == notes.controlName && notes.stateNames.includes(settingName)
 }
 
 function writeAttribute({ name, value }: PropToWrite, notes: SampleNotes) {

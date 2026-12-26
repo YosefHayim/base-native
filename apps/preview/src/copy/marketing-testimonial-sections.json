@@ -24,6 +24,46 @@
       }
     ]
   },
+  "playgroundSection": {
+    "eyebrow": "Customer story",
+    "headline": "Mondays got quieter",
+    "description": "How a team of nine plans its week.",
+    "visualLabel": "Portrait of Priya",
+    "logoLabel": "Juniper Studio",
+    "ratingLabel": "5 out of 5",
+    "actionLabel": "Read the story",
+    "metric": "3 hours",
+    "metricLabel": "saved in meetings each week"
+  },
+  "playgroundEntries": [
+    {
+      "id": "priya",
+      "initials": "PN",
+      "quote": "The status meeting is gone. We read the plan instead.",
+      "name": "Priya Nair",
+      "role": "Studio lead",
+      "company": "Juniper Studio",
+      "rating": 5
+    },
+    {
+      "id": "tom",
+      "initials": "TK",
+      "quote": "New people see what matters on their first morning.",
+      "name": "Tom Keller",
+      "role": "Owner",
+      "company": "Tallpine",
+      "rating": 5
+    },
+    {
+      "id": "june",
+      "initials": "JA",
+      "quote": "We plan the week in one sitting.",
+      "name": "June Alvarez",
+      "role": "Manager",
+      "company": "Brightwell",
+      "rating": 4
+    }
+  ],
   "description": "Twenty-six testimonial layouts, from centered quotes and split-image stories to glass cards, social cards and brand-toned compositions.",
   "eyebrow": "Customer stories",
   "headline": "Trusted by teams that ship",

@@ -14,6 +14,18 @@
       "mockupCaption": ""
     }
   },
+  "playgroundWords": {
+    "startOverLabel": "Start over",
+    "eyebrow": "Northstar notes",
+    "heading": "One planning idea a month",
+    "description": "A short email on running a calmer week.",
+    "emailLabel": "Work email",
+    "emailPlaceholder": "maya@studio.co",
+    "submitLabel": "Subscribe",
+    "footnote": "Unsubscribe any time.",
+    "confirmation": "You're subscribed.",
+    "mockupCaption": "This month"
+  },
   "description": "Sixteen email capture sections with explanatory words, a subscription action and mockup, card or plain arrangements.",
   "words": {
     "eyebrow": "The Sunday letter",

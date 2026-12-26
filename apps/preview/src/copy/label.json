@@ -8,6 +8,8 @@
   "showcaseReady": "All packed",
   "description": "A caption that names a control.",
   "words": "Email",
+  "playgroundWords": "Delivery note",
+  "playgroundPlaceholder": "Leave it with the neighbor",
   "controlId": "email",
   "captionTitle": "Caption",
   "captionNote": "htmlFor names the control this caption belongs to.",

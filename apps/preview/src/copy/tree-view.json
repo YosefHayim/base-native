@@ -37,6 +37,21 @@
       ]
     }
   ],
+  "playgroundBranches": [
+    {
+      "label": "Weddings",
+      "mark": "W",
+      "children": [
+        { "label": "Contract.pdf", "mark": "C", "children": [] },
+        { "label": "Shot list.pdf", "mark": "S", "children": [] }
+      ]
+    },
+    {
+      "label": "Portraits",
+      "mark": "P",
+      "children": [{ "label": "Price list.pdf", "mark": "L", "children": [] }]
+    }
+  ],
   "description": "A nested list. A branch starts closed. Press it to show what sits under it. A leaf does not open.",
   "workshop": "Workshop",
   "clay": "Clay",
