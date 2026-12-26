@@ -1,0 +1,524 @@
+import { useEffect, useId, useState } from 'react'
+import {
+  Animated,
+  Pressable,
+  type StyleProp,
+  StyleSheet,
+  Text,
+  TextInput,
+  type TextInputKeyPressEvent,
+  View,
+  type ViewStyle,
+} from 'react-native'
+import Svg, { Circle, Path } from 'react-native-svg'
+
+import {
+  type PasswordRule,
+  readStrength,
+  STRENGTH_PARTS,
+} from './password-field-strength'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks, useTheme } from './theme-provider'
+import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+
+export type { PasswordRule }
+
+const NO_RULES: readonly PasswordRule[] = []
+const DEFAULT_STRENGTH_LABELS = ['Weak', 'Fair', 'Good', 'Strong'] as const
+const PART_NUMBERS = [1, 2, 3, 4] as const
+
+interface PasswordFieldProps {
+  label?: string
+  value?: string
+  defaultValue?: string
+  onValueChange?: (typedPassword: string) => void
+  placeholder?: string
+  // 'new' adds the strength line and the rules, for making a password.
+  purpose?: 'new' | 'current'
+  rules?: readonly PasswordRule[]
+  strength?: number
+  strengthLabel?: string
+  strengthLabels?: readonly [string, string, string, string]
+  showLabel?: string
+  hideLabel?: string
+  capsLockLabel?: string
+  metLabel?: string
+  notMetLabel?: string
+  disabled?: boolean
+  style?: StyleProp<ViewStyle>
+}
+
+export function PasswordField({
+  label = 'Password',
+  value,
+  defaultValue = '',
+  onValueChange,
+  placeholder,
+  purpose = 'current',
+  rules = NO_RULES,
+  strength,
+  strengthLabel = 'Strength',
+  strengthLabels = DEFAULT_STRENGTH_LABELS,
+  showLabel = 'Show password',
+  hideLabel = 'Hide password',
+  capsLockLabel = 'Caps Lock is on',
+  metLabel = 'done',
+  notMetLabel = 'not yet',
+  disabled = false,
+  style,
+}: PasswordFieldProps) {
+  const looks = useLooks(describeLooks)
+  const theme = useTheme()
+  const labelId = useId()
+  const [ownPassword, setOwnPassword] = useState(defaultValue)
+  const [isShown, setIsShown] = useState(false)
+  const [isFocused, setIsFocused] = useState(false)
+  const [isEyeFocused, setIsEyeFocused] = useState(false)
+  const [wasVisited, setWasVisited] = useState(false)
+  const [isCapsLockOn, setIsCapsLockOn] = useState(false)
+
+  let typedPassword = ownPassword
+
+  if (value != null) {
+    typedPassword = value
+  }
+
+  let autoComplete: 'new-password' | 'current-password' = 'current-password'
+
+  if (purpose == 'new') {
+    autoComplete = 'new-password'
+  }
+
+  let toggleLabel = showLabel
+
+  if (isShown) {
+    toggleLabel = hideLabel
+  }
+
+  let filledParts = readStrength({ typedPassword, rules })
+
+  if (strength != null && typedPassword.length > 0) {
+    filledParts = Math.min(STRENGTH_PARTS, Math.max(0, Math.round(strength)))
+  }
+
+  const strengthWord = strengthLabels[filledParts - 1]
+
+  // Someone at the eye button is still busy with the password.
+  const isLeft = wasVisited && !isFocused && !isEyeFocused
+  const showsMissedRules = isLeft && typedPassword.length > 0
+
+  function handleType(nextPassword: string) {
+    setOwnPassword(nextPassword)
+    onValueChange?.(nextPassword)
+  }
+
+  function handleFocus() {
+    setIsFocused(true)
+    setWasVisited(true)
+  }
+
+  function handleBlur() {
+    setIsFocused(false)
+    setIsCapsLockOn(false)
+  }
+
+  function handleEyeFocus() {
+    setIsEyeFocused(true)
+  }
+
+  function handleEyeBlur() {
+    setIsEyeFocused(false)
+  }
+
+  // Only a browser can tell whether Caps Lock is on.
+  function handleKeyPress(event: TextInputKeyPressEvent) {
+    const keyEvent = event.nativeEvent
+
+    if (
+      'getModifierState' in keyEvent &&
+      typeof keyEvent.getModifierState == 'function'
+    ) {
+      setIsCapsLockOn(keyEvent.getModifierState('CapsLock') == true)
+    }
+  }
+
+  function toggleShown() {
+    setIsShown(!isShown)
+  }
+
+  // Keeps the cursor in the field while the eye is pressed.
+  function keepCursor(event: { preventDefault: () => void }) {
+    if (isFocused) {
+      event.preventDefault()
+    }
+  }
+
+  return (
+    <View style={[disabled && looks.disabled, style]}>
+      <Text nativeID={labelId} style={looks.caption}>
+        {label}
+      </Text>
+
+      <View style={[looks.shell, isFocused && looks.shellFocused]}>
+        <TextInput
+          accessibilityLabel={label}
+          accessibilityLabelledBy={labelId}
+          accessibilityState={{ disabled }}
+          autoCapitalize="none"
+          autoComplete={autoComplete}
+          autoCorrect={false}
+          editable={!disabled}
+          placeholder={placeholder}
+          placeholderTextColor={theme.mutedForeground}
+          secureTextEntry={!isShown}
+          spellCheck={false}
+          style={looks.field}
+          value={typedPassword}
+          onBlur={handleBlur}
+          onChangeText={handleType}
+          onFocus={handleFocus}
+          onKeyPress={handleKeyPress}
+        />
+        <View onPointerDown={keepCursor}>
+          <Pressable
+            accessibilityLabel={toggleLabel}
+            accessibilityRole="button"
+            disabled={disabled}
+            style={looks.toggle}
+            onBlur={handleEyeBlur}
+            onFocus={handleEyeFocus}
+            onPress={toggleShown}
+          >
+            <Eye isShown={isShown} />
+          </Pressable>
+        </View>
+      </View>
+
+      <View aria-live="polite">
+        {isCapsLockOn && <Text style={looks.note}>{capsLockLabel}</Text>}
+      </View>
+
+      {purpose == 'new' && (
+        <View
+          accessibilityLabel={strengthLabel}
+          accessibilityRole="progressbar"
+          accessibilityValue={{ text: strengthWord }}
+          accessible
+          aria-valuemax={STRENGTH_PARTS}
+          aria-valuemin={0}
+          aria-valuenow={filledParts}
+          aria-valuetext={strengthWord}
+          style={looks.strength}
+        >
+          {PART_NUMBERS.map(function drawPart(partNumber) {
+            return (
+              <Part key={partNumber} isFilled={partNumber <= filledParts} />
+            )
+          })}
+          <View style={looks.strengthPlace}>
+            <Text style={looks.strengthWord}>{strengthWord}</Text>
+          </View>
+        </View>
+      )}
+
+      {rules.length > 0 && (
+        <View style={looks.rules}>
+          {rules.map(function drawRule(rule) {
+            const isMet = rule.check(typedPassword)
+            let spokenState = notMetLabel
+
+            if (isMet) {
+              spokenState = metLabel
+            }
+
+            return (
+              <Rule
+                isMet={isMet}
+                isMissed={!isMet && showsMissedRules}
+                key={rule.id}
+                label={rule.label}
+                spokenLabel={`${rule.label}, ${spokenState}`}
+              />
+            )
+          })}
+        </View>
+      )}
+    </View>
+  )
+}
+
+// Moves from 0 to 1 when something becomes true, and back.
+function useProgress(isOn: boolean) {
+  const isMotionReduced = useReducedMotion()
+  const [progress] = useState(function startProgress() {
+    return new Animated.Value(Number(isOn))
+  })
+
+  useEffect(
+    function moveProgress() {
+      const movement = Animated.timing(progress, {
+        toValue: Number(isOn),
+        duration: pickMotionMilliseconds(isMotionReduced, 240),
+        useNativeDriver: false,
+      })
+
+      movement.start()
+
+      return function stopMovement() {
+        movement.stop()
+      }
+    },
+    [isOn, isMotionReduced, progress],
+  )
+
+  return progress
+}
+
+function Eye({ isShown }: { isShown: boolean }) {
+  const theme = useTheme()
+  const progress = useProgress(isShown)
+  const looks = useLooks(describeLooks)
+  const slashWidth = progress.interpolate({
+    inputRange: [0, 1],
+    outputRange: [0, 20],
+  })
+
+  return (
+    <View>
+      <Svg fill="none" height={20} viewBox="0 0 24 24" width={20}>
+        <Path
+          d="M2.5 12C4.6 7.8 8 5.5 12 5.5s7.4 2.3 9.5 6.5c-2.1 4.2-5.5 6.5-9.5 6.5S4.6 16.2 2.5 12Z"
+          stroke={theme.mutedForeground}
+          strokeLinejoin="round"
+          strokeWidth={1.5}
+        />
+        <Circle
+          cx={12}
+          cy={12}
+          r={3}
+          stroke={theme.mutedForeground}
+          strokeWidth={1.5}
+        />
+      </Svg>
+      <Animated.View style={[looks.slash, { width: slashWidth }]}>
+        <Svg fill="none" height={20} viewBox="0 0 24 24" width={20}>
+          <Path
+            d="M4 4l16 16"
+            stroke={theme.mutedForeground}
+            strokeLinecap="round"
+            strokeWidth={1.5}
+          />
+        </Svg>
+      </Animated.View>
+    </View>
+  )
+}
+
+function Part({ isFilled }: { isFilled: boolean }) {
+  const looks = useLooks(describeLooks)
+  const progress = useProgress(isFilled)
+  const width = progress.interpolate({
+    inputRange: [0, 1],
+    outputRange: ['0%', '100%'],
+  })
+
+  return (
+    <View style={looks.part}>
+      <Animated.View style={[looks.partFill, { width }]} />
+    </View>
+  )
+}
+
+interface RuleProps {
+  label: string
+  spokenLabel: string
+  isMet: boolean
+  isMissed: boolean
+}
+
+function Rule({ label, spokenLabel, isMet, isMissed }: RuleProps) {
+  const looks = useLooks(describeLooks)
+  const theme = useTheme()
+  const progress = useProgress(isMet)
+  const drawnWidth = progress.interpolate({
+    inputRange: [0, 1],
+    outputRange: [0, 16],
+  })
+
+  let ringColor = theme.input
+
+  if (isMissed) {
+    ringColor = theme.destructive
+  }
+
+  return (
+    <View
+      accessibilityLabel={spokenLabel}
+      accessibilityRole="text"
+      accessible
+      style={looks.rule}
+    >
+      <View style={[looks.mark, { borderColor: ringColor }]}>
+        <Animated.View style={[looks.markFill, { opacity: progress }]} />
+        <Animated.View style={[looks.pen, { width: drawnWidth }]}>
+          <Svg fill="none" height={16} viewBox="0 0 16 16" width={16}>
+            <Path
+              d="M4.5 8.3l2.4 2.4 4.6-5"
+              stroke={theme.primaryForeground}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={1.6}
+            />
+          </Svg>
+        </Animated.View>
+      </View>
+      <Text
+        style={[
+          looks.ruleWords,
+          isMet && looks.ruleWordsMet,
+          isMissed && looks.ruleWordsMissed,
+        ]}
+      >
+        {label}
+      </Text>
+    </View>
+  )
+}
+
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    caption: {
+      marginBottom: theme.captionGap,
+      color: theme.foreground,
+      fontSize: theme.labelSize,
+      fontWeight: '500',
+    },
+    shell: {
+      height: theme.controlHeight,
+      flexDirection: 'row',
+      alignItems: 'center',
+      borderRadius: theme.radiusMedium,
+      borderWidth: 1,
+      borderColor: theme.input,
+      backgroundColor: theme.background,
+    },
+    shellFocused: {
+      borderColor: theme.ring,
+      boxShadow: [
+        {
+          offsetX: 0,
+          offsetY: 0,
+          blurRadius: 0,
+          spreadDistance: theme.focusRingWidth,
+          color: theme.focusRing,
+        },
+      ],
+    },
+    field: {
+      flex: 1,
+      minWidth: 0,
+      alignSelf: 'stretch',
+      paddingHorizontal: theme.fieldPaddingHorizontal,
+      color: theme.foreground,
+      fontSize: theme.labelSize,
+      // The ring of the shell replaces the browser's own focus outline.
+      outlineStyle: 'solid',
+      outlineWidth: 0,
+    },
+    toggle: {
+      width: 44,
+      height: theme.controlHeight - 2,
+      alignItems: 'center',
+      justifyContent: 'center',
+      borderRadius: theme.radiusMedium,
+    },
+    note: {
+      marginTop: theme.captionGap,
+      color: theme.foreground,
+      fontSize: 13,
+      fontWeight: '500',
+    },
+    strength: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 4,
+      marginTop: 10,
+    },
+    part: {
+      flex: 1,
+      height: 4,
+      overflow: 'hidden',
+      borderRadius: 2,
+      backgroundColor: theme.secondary,
+    },
+    partFill: {
+      height: 4,
+      borderRadius: 2,
+      backgroundColor: theme.primary,
+    },
+    strengthPlace: {
+      minWidth: 52,
+      marginStart: 6,
+      alignItems: 'flex-end',
+    },
+    strengthWord: {
+      color: theme.mutedForeground,
+      fontSize: 12,
+    },
+    rules: {
+      gap: 8,
+      marginTop: 12,
+    },
+    rule: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 8,
+    },
+    mark: {
+      width: 18,
+      height: 18,
+      borderRadius: 9,
+      borderWidth: 1,
+    },
+    markFill: {
+      position: 'absolute',
+      top: -1,
+      start: -1,
+      width: 18,
+      height: 18,
+      borderRadius: 9,
+      backgroundColor: theme.primary,
+    },
+    pen: {
+      height: 16,
+      overflow: 'hidden',
+    },
+    slash: {
+      position: 'absolute',
+      top: 0,
+      start: 0,
+      height: 20,
+      overflow: 'hidden',
+    },
+    ruleWords: {
+      flex: 1,
+      color: theme.mutedForeground,
+      fontSize: 13,
+    },
+    ruleWordsMet: {
+      color: theme.foreground,
+    },
+    // The ring is red. Small red words would be hard to read in dark.
+    ruleWordsMissed: {
+      color: theme.foreground,
+      fontWeight: '500',
+    },
+    disabled: {
+      opacity: theme.disabledOpacity,
+    },
+  })
+
+  return looks
+}
+
+prepareLooks(describeLooks)

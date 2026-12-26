@@ -1,0 +1,135 @@
+import { Button } from 'base-native/button'
+import {
+  type PlacedSticker,
+  StickerPeel,
+  type StickerPlace,
+} from 'base-native/sticker-peel'
+import { theme } from 'base-native/theme'
+import { useState } from 'react'
+import { StyleSheet, Text, View } from 'react-native'
+
+import copy from '@/copy/sticker-peel.json'
+import { ShowcaseSheet } from '@/docs/showcase-sheet'
+import { portoStickers } from '@/pages/sticker-peel-art'
+
+const pageStickers = portoStickers.slice(0, 5)
+
+const firstPlaced: PlacedSticker[] = [
+  { id: 'bridge', x: 0.83, y: 0.17, angle: 7 },
+]
+
+// The words fill the upper left of the page.
+const placesBesideWords: StickerPlace[] = [
+  'topRight',
+  'right',
+  'bottomLeft',
+  'bottom',
+  'bottomRight',
+]
+
+export function StickerPeelShowcase() {
+  const [placed, setPlaced] = useState(firstPlaced)
+
+  function clearPage() {
+    setPlaced([])
+  }
+
+  return (
+    <ShowcaseSheet>
+      <StickerPeel
+        freePlaces={placesBesideWords}
+        onPlacedChange={setPlaced}
+        placed={placed}
+        stickers={pageStickers}
+      >
+        <View style={looks.page}>
+          <View>
+            <Text style={looks.title}>{copy.showcaseTitle}</Text>
+            <Text style={looks.dates}>{copy.showcaseDates}</Text>
+          </View>
+
+          {copy.showcaseDays.map(function drawDay({ day, words }) {
+            return (
+              <View key={day} style={looks.day}>
+                <Text style={looks.dayName}>{day}</Text>
+                <Text style={looks.dayWords}>{words}</Text>
+              </View>
+            )
+          })}
+        </View>
+      </StickerPeel>
+
+      <View style={looks.footer}>
+        <Text style={looks.count}>{writeCount(placed.length)}</Text>
+
+        <Button
+          disabled={placed.length == 0}
+          entrance="none"
+          label={copy.showcaseClear}
+          onPress={clearPage}
+          size="sm"
+          variant="outline"
+        />
+      </View>
+    </ShowcaseSheet>
+  )
+}
+
+function writeCount(count: number) {
+  if (count == 0) {
+    return copy.showcaseHint
+  }
+
+  return `${count} ${copy.showcaseOf} ${pageStickers.length} ${copy.showcaseUsed}`
+}
+
+const looks = StyleSheet.create({
+  page: {
+    minHeight: 330,
+    gap: 18,
+    padding: 20,
+    borderWidth: 1,
+    borderColor: theme.border,
+    borderRadius: 16,
+    borderCurve: 'continuous',
+    backgroundColor: theme.sidebar,
+  },
+  title: {
+    color: theme.foreground,
+    fontSize: 22,
+    fontWeight: '600',
+    letterSpacing: -0.5,
+  },
+  dates: {
+    color: theme.mutedForeground,
+    fontSize: 13,
+    lineHeight: 20,
+  },
+  day: {
+    maxWidth: '62%',
+    gap: 2,
+  },
+  dayName: {
+    color: theme.mutedForeground,
+    fontSize: 12,
+    fontWeight: '600',
+  },
+  dayWords: {
+    color: theme.foreground,
+    fontSize: 14,
+    lineHeight: 20,
+  },
+  footer: {
+    minHeight: 32,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 12,
+  },
+  count: {
+    flex: 1,
+    color: theme.mutedForeground,
+    fontSize: 13,
+    lineHeight: 18,
+  },
+})

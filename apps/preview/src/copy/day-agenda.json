@@ -1,0 +1,210 @@
+{
+  "title": "Day agenda",
+  "description": "The hours of a day with its appointments, side by side when they overlap. Drag one to move it, its lower edge to make it longer.",
+  "showcaseTitle": "Thursday, 11 March",
+  "showcaseClients": "clients",
+  "showcaseBooked": "booked",
+  "showcaseHours": "h",
+  "showcaseHint": "Drag a client to another time. Press a free place for a walk-in.",
+  "showcaseUndo": "Undo",
+  "showcaseWalkIn": "Walk-in",
+  "showcaseWalkInNote": "Wash and cut",
+  "showcaseAdd": "Walk-in",
+  "showcaseMoved": "is now",
+  "showcaseEvents": [
+    {
+      "id": "hanna",
+      "title": "Hanna Vogel",
+      "description": "Cut",
+      "from": 540,
+      "to": 600
+    },
+    {
+      "id": "clara",
+      "title": "Clara Duarte",
+      "description": "Balayage",
+      "from": 615,
+      "to": 735
+    },
+    {
+      "id": "leo",
+      "title": "Leo Brandt",
+      "description": "Beard",
+      "from": 660,
+      "to": 690
+    },
+    {
+      "id": "iris",
+      "title": "Iris Lam",
+      "description": "Fringe trim",
+      "from": 735,
+      "to": 750
+    },
+    {
+      "id": "ada",
+      "title": "Ada Novak",
+      "description": "Colour and blow-dry",
+      "from": 810,
+      "to": 900
+    }
+  ],
+  "showcaseBreak": "Lunch",
+  "sampleFirst": "Hanna Vogel",
+  "sampleSecond": "Clara Duarte",
+  "sampleThird": "Leo Brandt",
+  "wordsTitle": "What an event looks like",
+  "wordsNote": "The words give way as the time gets shorter, down to one line for 15 minutes. variant tells kinds of events apart.",
+  "lengthName": "From 15 minutes up",
+  "lengthApi": "from: 555, to: 570",
+  "lengthEvents": [
+    {
+      "id": "standup",
+      "title": "Stand-up",
+      "from": 555,
+      "to": 570
+    },
+    {
+      "id": "call",
+      "title": "Call with the printer",
+      "from": 570,
+      "to": 600
+    },
+    {
+      "id": "proofs",
+      "title": "Check the proofs",
+      "description": "Cover and first 16 pages",
+      "from": 615,
+      "to": 675
+    }
+  ],
+  "variantName": "Three kinds of events",
+  "variantApi": "variant: 'default' | 'primary' | 'outline'",
+  "variantReview": "Design review",
+  "variantReviewNote": "Room 4",
+  "variantLaunch": "Launch call",
+  "variantLaunchNote": "With Lisbon",
+  "variantLunch": "Lunch, not fixed",
+  "dayTitle": "The day around them",
+  "dayNote": "The app says what time it is, how a time is written and how high an hour is.",
+  "crowdName": "Many at the same time",
+  "crowdApi": "now={625}\nsize=\"lg\"",
+  "crowdEvents": [
+    {
+      "id": "swim",
+      "title": "Swim",
+      "from": 540,
+      "to": 600
+    },
+    {
+      "id": "yoga",
+      "title": "Yoga",
+      "from": 570,
+      "to": 660
+    },
+    {
+      "id": "climb",
+      "title": "Climb",
+      "from": 585,
+      "to": 645
+    },
+    {
+      "id": "dance",
+      "title": "Dance",
+      "from": 600,
+      "to": 690
+    }
+  ],
+  "readName": "Only to read",
+  "readApi": "formatTime={writeHalfDayTime}\nsize=\"sm\"",
+  "readEvents": [
+    {
+      "id": "check-in",
+      "title": "Check-in",
+      "description": "Desk 12",
+      "from": 690,
+      "to": 750
+    },
+    {
+      "id": "flight",
+      "title": "Flight to Porto",
+      "description": "Gate B7",
+      "from": 780,
+      "to": 900
+    }
+  ],
+  "installCommand": "npx base-native add day-agenda",
+  "manualImport": "import { DayAgenda } from 'base-native/day-agenda'",
+  "codeSample": "import { type AgendaEvent, DayAgenda } from 'base-native/day-agenda'\nimport { useState } from 'react'\n\nconst bookings: AgendaEvent[] = [\n  { id: 'hanna', title: 'Hanna Vogel', from: 540, to: 600 },\n  { id: 'leo', title: 'Leo Brandt', from: 660, to: 690, variant: 'primary' },\n]\n\nexport function SalonDay() {\n  const [events, setEvents] = useState(bookings)\n\n  function moveBooking(changedEvent: AgendaEvent) {\n    const otherEvents = events.filter(function isOther(event) {\n      return event.id != changedEvent.id\n    })\n\n    setEvents([...otherEvents, changedEvent])\n  }\n\n  function addWalkIn(minute: number) {\n    const walkIn = {\n      id: `walk-in-${events.length}`,\n      title: 'Walk-in',\n      from: minute,\n      to: minute + 30,\n    }\n\n    setEvents([...events, walkIn])\n  }\n\n  return (\n    <DayAgenda\n      events={events}\n      fromHour={9}\n      now={625}\n      toHour={16}\n      onEmptyPress={addWalkIn}\n      onEventChange={moveBooking}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "events",
+      "kind": "AgendaEvent[]",
+      "notes": "The events, when your app holds them. Each has an id, a title, and from and to in minutes after midnight, so 9:30 is 570. A description and a variant (default, primary or outline) are extra."
+    },
+    {
+      "name": "defaultEvents",
+      "kind": "AgendaEvent[]",
+      "notes": "The events at the start, when the agenda holds them. None by default."
+    },
+    {
+      "name": "onEventChange",
+      "kind": "(event: AgendaEvent) => void",
+      "notes": "Runs once when an event was moved or got another length, with its new times. Without it, events your app holds stay where they are."
+    },
+    {
+      "name": "onEventPress",
+      "kind": "(event: AgendaEvent) => void",
+      "notes": "Runs when an event is pressed."
+    },
+    {
+      "name": "onEmptyPress",
+      "kind": "(minute: number) => void",
+      "notes": "Runs when a free place is pressed, with the step it is in. Without it, free time can't be pressed."
+    },
+    {
+      "name": "fromHour",
+      "kind": "number",
+      "notes": "The first hour shown. Default 8."
+    },
+    {
+      "name": "toHour",
+      "kind": "number",
+      "notes": "The hour the shown day ends. Default 18."
+    },
+    {
+      "name": "now",
+      "kind": "number",
+      "notes": "The time now, in minutes after midnight. Draws the line for now and quiets events that are over. No line by default."
+    },
+    {
+      "name": "step",
+      "kind": "number",
+      "notes": "The minutes a move snaps to, and the shortest event a drag can make. Default 15."
+    },
+    {
+      "name": "size",
+      "kind": "sm | md | lg",
+      "notes": "How high an hour is: 60, 80 or 96. Default md."
+    },
+    {
+      "name": "formatTime",
+      "kind": "(minute: number) => string",
+      "notes": "Writes a time. Default 9:30."
+    },
+    {
+      "name": "labels",
+      "kind": "Partial<AgendaLabels>",
+      "notes": "The words for a new event and for a screen reader: add, end, moveEarlier, moveLater, shorten, lengthen and keyboardHint."
+    },
+    {
+      "name": "disabled",
+      "kind": "boolean",
+      "notes": "Turns off every press and drag. Off by default."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a width."
+    }
+  ]
+}

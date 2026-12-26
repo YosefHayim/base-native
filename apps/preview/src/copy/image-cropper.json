@@ -1,0 +1,165 @@
+{
+  "title": "Image cropper",
+  "description": "Drag and pinch a photo until it sits right in its frame. Your app gets the crop and does the cutting.",
+  "showcaseName": "Inês Duarte",
+  "showcaseLine": "Choose your profile photo",
+  "showcaseSaved": "Saved, 4 May 2027",
+  "showcaseSave": "Save photo",
+  "showcaseEdit": "Change it again",
+  "showcasePhoto": "Sunrise on Pico do Arieiro",
+  "showcasePreview": "Your profile photo",
+  "showcaseCrop": {
+    "x": 0.5525,
+    "y": 0.3575,
+    "width": 0.235,
+    "height": 0.3525,
+    "turn": 0
+  },
+  "sampleCrop": {
+    "x": 0.5225,
+    "y": 0.31,
+    "width": 0.3,
+    "height": 0.45,
+    "turn": 0
+  },
+  "frameTitle": "Frame",
+  "frameNote": "ratio is width divided by height. shape is rectangle or circle.",
+  "wideName": "Wide, 16 by 9",
+  "wideApi": "ratio={16 / 9}",
+  "wideCrop": {
+    "x": 0.16,
+    "y": 0.2,
+    "width": 0.72,
+    "height": 0.6075,
+    "turn": 0
+  },
+  "tallName": "Tall, 4 by 5, turned a little",
+  "tallApi": "ratio={4 / 5}\ndefaultValue={crop}",
+  "tallCrop": {
+    "x": 0.42,
+    "y": 0.17,
+    "width": 0.35,
+    "height": 0.66,
+    "turn": -4
+  },
+  "useTitle": "Photo and preview",
+  "useNote": "CroppedImage shows the crop before anything is cut.",
+  "previewName": "Only the photo, with previews",
+  "previewApi": "tools={false}\n<CroppedImage value={crop} />",
+  "coverLarge": "The cropped photo",
+  "coverCrop": {
+    "x": 0.32,
+    "y": 0.27,
+    "width": 0.4,
+    "height": 0.6,
+    "turn": 0
+  },
+  "addressName": "A photo from its address",
+  "addressApi": "source={{ uri }}",
+  "photoAddress": "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1200&q=60",
+  "installCommand": "npx base-native add image-cropper",
+  "manualImport": "import { ImageCropper } from 'base-native/image-cropper'",
+  "codeSample": "import { CroppedImage, ImageCropper } from 'base-native/image-cropper'\nimport { useState } from 'react'\nimport { View } from 'react-native'\n\nconst photo = { uri: 'https://example.com/ines.jpg' }\n\nexport function ProfilePhoto() {\n  const [crop, setCrop] = useState({\n    x: 0.25,\n    y: 0.1,\n    width: 0.5,\n    height: 0.75,\n    turn: 0,\n  })\n\n  // To cut the photo, turn it by crop.turn degrees first. The other four are\n  // shares of the turned photo: x: 0.25 starts a quarter of its width in.\n  return (\n    <View>\n      <CroppedImage\n        shape=\"circle\"\n        source={photo}\n        style={{ width: 56 }}\n        value={crop}\n      />\n      <ImageCropper\n        onValueChange={setCrop}\n        shape=\"circle\"\n        source={photo}\n        value={crop}\n      />\n    </View>\n  )\n}",
+  "api": [
+    {
+      "name": "source",
+      "kind": "ImageSourcePropType",
+      "notes": "The photo. Without a width and height of its own, it shows once it has loaded."
+    },
+    {
+      "name": "picture",
+      "kind": "ReactNode",
+      "notes": "Your own picture instead of source, such as an SVG or another image library. It has to fill its place. Needs photoRatio."
+    },
+    {
+      "name": "photoRatio",
+      "kind": "number",
+      "notes": "Width of the whole photo divided by its height. Read from source when left out."
+    },
+    {
+      "name": "value",
+      "kind": "ImageCrop",
+      "notes": "The crop, when your app holds it: x, y, width, height and turn. Turn the photo by turn degrees clockwise first, then cut the other four as shares from 0 to 1 of the turned photo."
+    },
+    {
+      "name": "defaultValue",
+      "kind": "ImageCrop",
+      "notes": "The crop at the start, when the control holds it. Without one, as much of the middle as fits."
+    },
+    {
+      "name": "onValueChange",
+      "kind": "(crop: ImageCrop) => void",
+      "notes": "Runs while the photo moves. It also runs once at the start without a crop, and when a new photo or ratio changes the crop. The control never cuts the photo itself."
+    },
+    {
+      "name": "ratio",
+      "kind": "number",
+      "notes": "Width of the frame divided by its height. A circle is always 1. Default 1."
+    },
+    {
+      "name": "shape",
+      "kind": "rectangle | circle",
+      "notes": "The frame people see. A circle still gives a square crop. Default rectangle."
+    },
+    {
+      "name": "maxZoom",
+      "kind": "number",
+      "notes": "How many times closer the photo can come. Default 4."
+    },
+    {
+      "name": "tools",
+      "kind": "boolean",
+      "notes": "Whether turning, coming closer and starting over show under the photo. On by default."
+    },
+    {
+      "name": "disabled",
+      "kind": "boolean",
+      "notes": "Shows the crop but lets nobody change it. Off by default."
+    },
+    {
+      "name": "labels",
+      "kind": "Partial<ImageCropperLabels>",
+      "notes": "What a screen reader says: photo, hint, zoom, turn, quarterTurn, reset, moveLeft, moveRight, moveUp and moveDown. English by default."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a width."
+    },
+    {
+      "name": "CroppedImage source",
+      "kind": "ImageSourcePropType",
+      "notes": "The same photo as in the cropper."
+    },
+    {
+      "name": "CroppedImage picture",
+      "kind": "ReactNode",
+      "notes": "Your own picture instead of source. Needs photoRatio."
+    },
+    {
+      "name": "CroppedImage photoRatio",
+      "kind": "number",
+      "notes": "Width of the whole photo divided by its height. Read from source when left out."
+    },
+    {
+      "name": "CroppedImage value",
+      "kind": "ImageCrop",
+      "notes": "The crop to show. Without one, the whole photo."
+    },
+    {
+      "name": "CroppedImage shape",
+      "kind": "rectangle | circle",
+      "notes": "Cuts the corners round. Default rectangle."
+    },
+    {
+      "name": "CroppedImage label",
+      "kind": "string",
+      "notes": "What a screen reader says for the picture. Without one it is skipped."
+    },
+    {
+      "name": "CroppedImage style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout, such as a width. The height follows the crop."
+    }
+  ]
+}
