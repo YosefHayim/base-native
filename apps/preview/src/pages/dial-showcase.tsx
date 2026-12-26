@@ -28,6 +28,7 @@ export function DialShowcase() {
           label={copy.showcaseLabel}
           max={30}
           min={5}
+          numberEffect="slide"
           onValueChange={setDegrees}
           step={0.5}
           unit={copy.degreeUnit}

@@ -27,6 +27,7 @@ import {
   pickPlantDesign,
   pickPlantKind,
 } from './habit-garden-plants'
+import { MovingNumber, type NumberEffect } from './moving-number'
 import { canUseNativeDriver } from './native-driver'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
@@ -54,6 +55,7 @@ interface HabitGardenProps {
   size?: HabitGardenSize
   formatDays?: (days: number) => string
   formatMissedDays?: (missedDays: number) => string
+  numberEffect?: NumberEffect
   stageLabels?: Readonly<Record<HabitStage, string>>
   style?: StyleProp<ViewStyle>
 }
@@ -70,6 +72,7 @@ interface PlotProps {
   plotIndex: number
   growth: number
   daysLabel: string
+  numberEffect: NumberEffect
   variant: HabitGardenVariant
   size: HabitGardenSize
 }
@@ -82,6 +85,7 @@ export function HabitGarden({
   size = 'md',
   formatDays = writeDays,
   formatMissedDays = writeMissedDays,
+  numberEffect = 'none',
   stageLabels = STAGE_LABELS,
   style,
 }: HabitGardenProps) {
@@ -108,6 +112,7 @@ export function HabitGarden({
         daysLabel={formatDays(habit.days)}
         growth={measureGrowth(habit.days, daysToFlower)}
         habit={habit}
+        numberEffect={numberEffect}
         plotIndex={plotIndex}
         size={size}
         variant={variant}
@@ -171,6 +176,7 @@ function Plot({
   plotIndex,
   growth,
   daysLabel,
+  numberEffect,
   variant,
   size,
 }: PlotProps) {
@@ -229,9 +235,13 @@ function Plot({
         <Text numberOfLines={1} style={looks.name}>
           {habit.label}
         </Text>
-        <Text numberOfLines={1} style={looks.days}>
+        <MovingNumber
+          effect={numberEffect}
+          numberOfLines={1}
+          style={looks.days}
+        >
           {daysLabel}
-        </Text>
+        </MovingNumber>
       </View>
     </View>
   )

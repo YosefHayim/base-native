@@ -8,6 +8,7 @@ import {
 import Svg, { Circle } from 'react-native-svg'
 
 import { Entrance, type EntrancePreset } from './entrance'
+import { MovingNumber, type NumberEffect } from './moving-number'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
@@ -25,6 +26,7 @@ interface ActivityGaugeProps {
   style?: StyleProp<ViewStyle>
   description: string
   title: string
+  numberEffect?: NumberEffect
   entrance?: EntrancePreset
 }
 
@@ -135,6 +137,7 @@ export function ActivityGauge({
   style,
   description,
   title,
+  numberEffect = 'none',
   entrance = 'rise',
 }: ActivityGaugeProps) {
   const looks = useLooks(describeLooks)
@@ -210,7 +213,12 @@ export function ActivityGauge({
             pointerEvents="none"
             style={[StyleSheet.absoluteFill, looks.center]}
           >
-            <Text style={[looks.title, titleLook]}>{title}</Text>
+            <MovingNumber
+              effect={numberEffect}
+              style={[looks.title, titleLook]}
+            >
+              {title}
+            </MovingNumber>
             <Text style={[looks.subtitle, subtitleLook]}>{description}</Text>
           </View>
         </View>

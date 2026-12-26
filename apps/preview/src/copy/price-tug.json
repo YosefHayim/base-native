@@ -108,6 +108,11 @@
       "notes": "Fades it and lets nobody pull. Off by default."
     },
     {
+      "name": "numberEffect",
+      "kind": "none | roll | slide | flip | fade | bounce | count",
+      "notes": "How the price on the tag moves when it changes. Default none."
+    },
+    {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
       "notes": "Extra layout on the outside, such as a width."

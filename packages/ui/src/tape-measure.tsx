@@ -16,6 +16,7 @@ import {
 } from 'react-native'
 
 import { useDirection } from './direction'
+import { MovingNumber, type NumberEffect } from './moving-number'
 import {
   CASE_LONG,
   readMarkerAlong,
@@ -51,6 +52,7 @@ interface TapeMeasureProps {
   unitLabel?: string
   formatValue?: (value: number) => string
   formatTick?: (value: number) => string
+  numberEffect?: NumberEffect
   layout?: TapeMeasureLayout
   disabled?: boolean
   style?: StyleProp<ViewStyle>
@@ -85,6 +87,7 @@ export function TapeMeasure({
   unitLabel = '',
   formatValue = String,
   formatTick = String,
+  numberEffect = 'none',
   layout = 'horizontal',
   disabled = false,
   style,
@@ -398,9 +401,13 @@ export function TapeMeasure({
         ]}
       >
         <View>
-          <Text numberOfLines={1} style={looks.figure}>
+          <MovingNumber
+            effect={numberEffect}
+            numberOfLines={1}
+            style={looks.figure}
+          >
             {words}
-          </Text>
+          </MovingNumber>
           {unitLabel != '' && (
             <Text numberOfLines={1} style={looks.unit}>
               {unitLabel}

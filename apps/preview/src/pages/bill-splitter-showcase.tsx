@@ -35,6 +35,7 @@ export function BillSplitterShowcase() {
       <BillSplitter
         disabled={isAsked}
         label={copy.showcaseLabel}
+        numberEffect="slide"
         onValueChange={setShares}
         people={diners}
         total={total}

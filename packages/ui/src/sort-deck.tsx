@@ -11,6 +11,7 @@ import {
 } from 'react-native'
 
 import type { Direction } from './direction'
+import { MovingNumber, type NumberEffect } from './moving-number'
 import { isFlippedByPhone, SortDeckCard } from './sort-deck-card'
 import {
   findLastUndoable,
@@ -44,6 +45,7 @@ interface SortDeckProps {
   label?: string
   undoLabel?: string
   countLabel?: (count: number) => string
+  numberEffect?: NumberEffect
   disabled?: boolean
   style?: StyleProp<ViewStyle>
 }
@@ -61,6 +63,7 @@ export function SortDeck({
   label = 'Cards to sort',
   undoLabel = 'Undo',
   countLabel = writeCount,
+  numberEffect = 'none',
   disabled = false,
   style,
 }: SortDeckProps) {
@@ -268,7 +271,9 @@ export function SortDeck({
       </View>
 
       <View style={looks.status}>
-        <Text style={looks.count}>{count}</Text>
+        <MovingNumber effect={numberEffect} style={looks.count}>
+          {count}
+        </MovingNumber>
 
         <Pressable
           accessibilityRole="button"
