@@ -4,12 +4,10 @@ import { Button } from 'base-native/button'
 import { Calendar } from 'base-native/calendar'
 import { Switch } from 'base-native/switch'
 import { theme } from 'base-native/theme'
-import type { ReactNode } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 
 import copy from '../copy/home.json'
 import { docsColors } from '../docs/docs-colors'
-import type { StayFileName } from './stay-files'
 import {
   countNights,
   readStayPrice,
@@ -26,26 +24,11 @@ export interface Stay {
 interface StayScreenProps {
   stay: Stay
   onStayChange: (stay: Stay) => void
-  markedFile: StayFileName | null
-  onFileHover: (fileName: StayFileName) => void
 }
 
-interface FileMarkProps {
-  fileName: StayFileName
-  markedFile: StayFileName | null
-  onFileHover: (fileName: StayFileName) => void
-  children: ReactNode
-}
-
-export function StayScreen({
-  stay,
-  onStayChange,
-  markedFile,
-  onFileHover,
-}: StayScreenProps) {
+export function StayScreen({ stay, onStayChange }: StayScreenProps) {
   const nightCount = countNights(stay.dates)
   const price = readStayPrice(nightCount, stay.hasPickup)
-  const marking = { markedFile, onFileHover }
 
   function handleDatesChange(dates: StayDates) {
     onStayChange({ ...stay, dates, isBooked: false })
@@ -66,11 +49,9 @@ export function StayScreen({
   return (
     <View style={looks.screen}>
       <View style={looks.heading}>
-        <FileMark fileName="avatar.tsx" {...marking}>
-          <Avatar entrance="none" size="lg">
-            <AvatarFallback>{copy.stayInitials}</AvatarFallback>
-          </Avatar>
-        </FileMark>
+        <Avatar entrance="none" size="lg">
+          <AvatarFallback>{copy.stayInitials}</AvatarFallback>
+        </Avatar>
 
         <View style={looks.names}>
           <Text numberOfLines={1} style={looks.name}>
@@ -79,25 +60,21 @@ export function StayScreen({
           <Text style={looks.quiet}>{copy.stayPlace}</Text>
         </View>
 
-        <FileMark fileName="badge.tsx" {...marking}>
-          {stay.isBooked && <Badge entrance="none">{copy.booked}</Badge>}
-          {stay.isBooked == false && (
-            <Badge entrance="none" variant="outline">
-              {copy.free}
-            </Badge>
-          )}
-        </FileMark>
+        {stay.isBooked && <Badge entrance="none">{copy.booked}</Badge>}
+        {stay.isBooked == false && (
+          <Badge entrance="none" variant="outline">
+            {copy.free}
+          </Badge>
+        )}
       </View>
 
-      <FileMark fileName="calendar.tsx" {...marking}>
-        <Calendar
-          captionLayout="dropdown"
-          entrance="none"
-          mode="range"
-          value={stay.dates}
-          onValueChange={handleDatesChange}
-        />
-      </FileMark>
+      <Calendar
+        captionLayout="dropdown"
+        entrance="none"
+        mode="range"
+        value={stay.dates}
+        onValueChange={handleDatesChange}
+      />
 
       <View style={looks.line}>
         <View>
@@ -105,13 +82,11 @@ export function StayScreen({
           <Text style={looks.quiet}>{copy.pickupPrice}</Text>
         </View>
 
-        <FileMark fileName="switch.tsx" {...marking}>
-          <Switch
-            entrance="none"
-            checked={stay.hasPickup}
-            onCheckedChange={handlePickupChange}
-          />
-        </FileMark>
+        <Switch
+          entrance="none"
+          checked={stay.hasPickup}
+          onCheckedChange={handlePickupChange}
+        />
       </View>
 
       <View style={looks.line}>
@@ -124,46 +99,24 @@ export function StayScreen({
         {nightCount > 0 && <Text style={looks.price}>{`€${price}`}</Text>}
       </View>
 
-      <FileMark fileName="button.tsx" {...marking}>
-        {stay.isBooked && (
-          <Button
-            entrance="none"
-            label={copy.cancel}
-            size="lg"
-            variant="outline"
-            onPress={handleCancel}
-          />
-        )}
-        {stay.isBooked == false && (
-          <Button
-            entrance="none"
-            disabled={nightCount == 0}
-            label={copy.book}
-            size="lg"
-            onPress={handleBook}
-          />
-        )}
-      </FileMark>
-    </View>
-  )
-}
-
-function FileMark({
-  fileName,
-  markedFile,
-  onFileHover,
-  children,
-}: FileMarkProps) {
-  const isMarked = fileName == markedFile
-
-  function handlePointerEnter() {
-    onFileHover(fileName)
-  }
-
-  return (
-    <View onPointerEnter={handlePointerEnter}>
-      {children}
-      {isMarked && <View pointerEvents="none" style={looks.mark} />}
+      {stay.isBooked && (
+        <Button
+          entrance="none"
+          label={copy.cancel}
+          size="lg"
+          variant="outline"
+          onPress={handleCancel}
+        />
+      )}
+      {stay.isBooked == false && (
+        <Button
+          entrance="none"
+          disabled={nightCount == 0}
+          label={copy.book}
+          size="lg"
+          onPress={handleBook}
+        />
+      )}
     </View>
   )
 }
@@ -217,16 +170,5 @@ const looks = StyleSheet.create({
     fontVariant: ['tabular-nums'],
     fontWeight: '600',
     letterSpacing: -0.4,
-  },
-  mark: {
-    position: 'absolute',
-    top: -7,
-    bottom: -7,
-    start: -7,
-    end: -7,
-    borderWidth: 2,
-    borderColor: docsColors.accent,
-    borderRadius: 14,
-    borderCurve: 'continuous',
   },
 })
