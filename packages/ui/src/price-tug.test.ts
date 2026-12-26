@@ -50,6 +50,11 @@ describe('the price on the rope', function describePrices() {
     expect(snapPrice({ ...bike, price: 10 })).toBe(340)
   })
 
+  test('the knot never slides off the rope', function staysOnRope() {
+    expect(readPlace({ ...bike, price: 900 })).toBe(1)
+    expect(readPlace({ ...bike, price: 10 })).toBe(0)
+  })
+
   test('their price can be reached between two steps', function reachesTheirs() {
     const oddPrices = { yourPrice: 340, theirPrice: 418, step: 5 }
 
