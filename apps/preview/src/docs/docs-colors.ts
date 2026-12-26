@@ -44,6 +44,8 @@ export function createDocsStyleSheet(): string {
     ':focus-visible{outline:2px solid var(--docs-accent);outline-offset:2px}',
     'input:focus-visible,textarea:focus-visible{outline:none}',
     'body{-webkit-font-smoothing:antialiased}',
+    // Keeps what the keyboard reaches below the settings bar of the theme page.
+    '#theme-result *{scroll-margin-top:160px}',
     '@media (prefers-reduced-motion: reduce){*{animation-duration:1ms!important;transition-duration:1ms!important}}',
   ].join('')
 }

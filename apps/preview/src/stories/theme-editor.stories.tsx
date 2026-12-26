@@ -2,10 +2,11 @@ import type { Meta, StoryObj } from '@storybook/react-native'
 import { Button } from 'base-native/button'
 import { useState } from 'react'
 import { View } from 'react-native'
-import { expect, screen, within } from 'storybook/test'
+import { expect, screen, waitFor, within } from 'storybook/test'
 
 import studio from '@/copy/pottery-studio.json'
 import copy from '@/copy/theme-editor.json'
+import { storeThemeMode } from '@/docs/theme-document'
 import { readThemeAddress, type ThemeAddress } from '@/theme-editor/address'
 import { ThemeEditor } from '@/theme-editor/editor'
 
@@ -44,6 +45,7 @@ type Canvas = PlayStep['canvas']
 const BLACK = 'rgb(0, 0, 0)'
 const BLUE = 'rgb(37, 99, 235)'
 const WINE = 'rgb(159, 18, 57)'
+const PALE = 'rgb(250, 250, 250)'
 
 async function openSetting({ canvas, userEvent }: PlayStep, title: string) {
   const settingTab = canvas.queryByRole('tab', { name: title })
@@ -86,7 +88,7 @@ async function repaintsEveryControl(step: PlayStep) {
     height: '44px',
   })
   await expect(canvas.getByText(studio.bookTitle)).toHaveStyle({
-    color: 'rgb(250, 250, 250)',
+    color: PALE,
   })
   await expect(studentName).toHaveValue('Noa')
 }
@@ -105,6 +107,20 @@ async function showsTheDefaultTheme({ canvas }: PlayStep) {
     borderTopLeftRadius: '8px',
     height: '36px',
   })
+}
+
+async function followsTheSite({ canvas }: PlayStep) {
+  const bookTitle = await canvas.findByText(studio.bookTitle)
+
+  await expect(bookTitle).toHaveStyle({ color: BLACK })
+
+  storeThemeMode('dark')
+
+  await waitFor(async function boardIsDark() {
+    await expect(bookTitle).toHaveStyle({ color: PALE })
+  })
+
+  storeThemeMode('light')
 }
 
 async function leavesTheDocsAlone({ canvas, userEvent }: PlayStep) {
@@ -169,6 +185,10 @@ export const WrongAddress: Story = {
     address: { brand: 'nope', corners: 'bananas', density: 'huge' },
   },
   play: showsTheDefaultTheme,
+}
+
+export const DarkSite: Story = {
+  play: followsTheSite,
 }
 
 export const DocsKeepTheirColors: Story = {

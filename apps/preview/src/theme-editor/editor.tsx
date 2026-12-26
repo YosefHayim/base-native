@@ -46,7 +46,10 @@ export function ThemeEditor({ settings, onSettingsChange }: SettingsControl) {
         </StickyBox>
       )}
 
-      <View style={[looks.result, hasSidePanel && looks.resultBesidePanel]}>
+      <View
+        id="theme-result"
+        style={[looks.result, hasSidePanel && looks.resultBesidePanel]}
+      >
         <View style={looks.resultTop}>
           <TextTabs
             chosenName={shownView}

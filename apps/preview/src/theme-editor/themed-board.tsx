@@ -4,15 +4,21 @@ import {
   ThemeProvider,
   useLooks,
 } from 'base-native/theme-provider'
-import { type ReactNode, useMemo, useState } from 'react'
+import { type ReactNode, useMemo, useState, useSyncExternalStore } from 'react'
 import {
   type LayoutChangeEvent,
+  Platform,
   StyleSheet,
   useWindowDimensions,
   View,
 } from 'react-native'
 
 import copy from '@/copy/theme-editor.json'
+import {
+  readBuiltPageTheme,
+  readThemeMode,
+  subscribeToTheme,
+} from '@/docs/theme-document'
 import { narrowestWindowWithMenu } from '@/docs/window-widths'
 import { BookClass } from '@/pottery-studio/book-class'
 import { ClassList } from '@/pottery-studio/class-list'
@@ -35,7 +41,8 @@ const narrowestBoardWithTwoColumns = 700
 const narrowestBoardWithThreeColumns = 1080
 
 export function ThemedBoard({ settings }: ThemedBoardProps) {
-  const { brand, corners, density, colorMode } = settings
+  const { brand, corners, density } = settings
+  const shownMode = useShownMode(settings.colorMode)
 
   const chosenTheme = useMemo(
     function createChosenTheme() {
@@ -48,11 +55,26 @@ export function ThemedBoard({ settings }: ThemedBoardProps) {
   // own colors, so the chosen theme stays inside the board.
   return (
     <ThemeProvider colorMode="system">
-      <ThemeProvider colorMode={colorMode} theme={chosenTheme}>
+      <ThemeProvider colorMode={shownMode} theme={chosenTheme}>
         <Board />
       </ThemeProvider>
     </ThemeProvider>
   )
+}
+
+// The docs have their own light and dark button, which wins over the device.
+function useShownMode(chosenMode: ThemeSettings['colorMode']) {
+  const docsMode = useSyncExternalStore(
+    subscribeToTheme,
+    readThemeMode,
+    readBuiltPageTheme,
+  )
+
+  if (chosenMode == 'system' && Platform.OS == 'web') {
+    return docsMode
+  }
+
+  return chosenMode
 }
 
 function Board() {
