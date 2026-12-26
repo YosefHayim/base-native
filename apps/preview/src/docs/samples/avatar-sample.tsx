@@ -1,11 +1,13 @@
-import { Avatar, AvatarFallback } from 'base-native/avatar'
+import { Avatar, AvatarGroup } from 'base-native/avatar'
 
 import copy from '@/copy/avatar.json'
 
 export function AvatarSample() {
   return (
-    <Avatar entrance="none">
-      <AvatarFallback>{copy.fallbackLetters}</AvatarFallback>
-    </Avatar>
+    <AvatarGroup>
+      {copy.samplePeople.slice(0, 4).map(function showPerson(name) {
+        return <Avatar entrance="none" key={name} name={name} size="lg" />
+      })}
+    </AvatarGroup>
   )
 }

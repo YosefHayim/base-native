@@ -1,143 +1,155 @@
-import {
-  Avatar,
-  AvatarFallback,
-  AvatarGroup,
-  AvatarImage,
-} from 'base-native/avatar'
-import { Button } from 'base-native/button'
+import { Avatar, type AvatarDrawingFamily } from 'base-native/avatar'
 import { theme } from 'base-native/theme'
+import { ToggleGroup, ToggleGroupItem } from 'base-native/toggle-group'
 import { useState } from 'react'
-import { StyleSheet, Text, View } from 'react-native'
+import { Pressable, StyleSheet, Text, View } from 'react-native'
 
 import copy from '@/copy/avatar.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
 
 interface Person {
   name: string
-  initials: string
   role: string
 }
 
-export function AvatarShowcase() {
-  const [reviewerNames, setReviewerNames] = useState([
-    'Maya Levin',
-    'Omar Haddad',
-  ])
+interface DrawingChoice {
+  family: AvatarDrawingFamily
+  word: string
+}
 
-  const reviewers = copy.showcasePeople.filter(function isReviewer(person) {
-    return reviewerNames.includes(person.name)
+const DRAWING_CHOICES: DrawingChoice[] = [
+  { family: 'characters', word: copy.showcaseCharacters },
+  { family: 'animals', word: copy.showcaseAnimals },
+  { family: 'forms', word: copy.showcaseForms },
+  { family: 'worlds', word: copy.showcaseWorlds },
+  { family: 'signals', word: copy.showcaseSignals },
+]
+
+export function AvatarShowcase() {
+  const [chosenName, setChosenName] = useState('Maya Levin')
+  const [drawing, setDrawing] = useState<AvatarDrawingFamily>('characters')
+
+  const chosenPerson = copy.showcasePeople.find(function isChosen(person) {
+    return person.name == chosenName
   })
 
-  function toggleReviewer(name: string) {
-    if (reviewerNames.includes(name)) {
-      const otherNames = reviewerNames.filter(function isOther(reviewerName) {
-        return reviewerName != name
-      })
+  function chooseDrawing(chosenFamily: string) {
+    const choice = DRAWING_CHOICES.find(function isChosen(drawingChoice) {
+      return drawingChoice.family == chosenFamily
+    })
 
-      setReviewerNames(otherNames)
-      return
+    if (choice != null) {
+      setDrawing(choice.family)
     }
-
-    setReviewerNames([...reviewerNames, name])
-  }
-
-  function showReviewer(person: Person) {
-    return (
-      <Avatar key={person.name} entrance="none">
-        <AvatarFallback>{person.initials}</AvatarFallback>
-      </Avatar>
-    )
   }
 
   function showPerson(person: Person) {
-    const isReviewer = reviewerNames.includes(person.name)
+    const isChosen = person.name == chosenName
 
     return (
-      <View key={person.name} style={looks.person}>
-        <Avatar entrance="none" size="lg">
-          <AvatarFallback>{person.initials}</AvatarFallback>
-        </Avatar>
-
-        <View style={looks.words}>
-          <Text style={looks.name}>{person.name}</Text>
-          <Text style={looks.line}>{person.role}</Text>
-        </View>
-
-        <Button
+      <Pressable
+        accessibilityLabel={person.name}
+        accessibilityRole="button"
+        aria-selected={isChosen}
+        key={person.name}
+        onPress={function choosePerson() {
+          setChosenName(person.name)
+        }}
+        style={[looks.person, isChosen && looks.chosenPerson]}
+      >
+        <Avatar
+          drawing={drawing}
           entrance="none"
-          label={pickActionLabel(isReviewer)}
-          onPress={function pressPerson() {
-            toggleReviewer(person.name)
-          }}
-          size="sm"
-          variant="outline"
+          name={person.name}
+          size="lg"
         />
-      </View>
+      </Pressable>
     )
   }
 
   return (
     <ShowcaseSheet>
-      <View style={looks.heading}>
-        <Avatar entrance="none" size="lg">
-          <AvatarFallback>{copy.showcasePictureLetters}</AvatarFallback>
-          <AvatarImage
-            alt={copy.showcasePictureLabel}
-            src={copy.showcasePictureAddress}
-          />
-        </Avatar>
+      <View style={looks.profile}>
+        <Avatar drawing={drawing} entrance="none" name={chosenName} size="xl" />
 
         <View style={looks.words}>
-          <Text style={looks.title}>{copy.showcaseTitle}</Text>
-          <Text style={looks.line}>
-            {reviewers.length} {copy.showcaseCountLine}
-          </Text>
+          <Text style={looks.name}>{chosenName}</Text>
+          <Text style={looks.role}>{chosenPerson?.role}</Text>
         </View>
-
-        <AvatarGroup>{reviewers.map(showReviewer)}</AvatarGroup>
       </View>
 
-      {copy.showcasePeople.map(showPerson)}
+      <View style={looks.people}>{copy.showcasePeople.map(showPerson)}</View>
+
+      <View style={looks.choices}>
+        <ToggleGroup
+          entrance="none"
+          onValueChange={chooseDrawing}
+          size="sm"
+          spacing={0}
+          style={looks.families}
+          type="single"
+          value={drawing}
+        >
+          {DRAWING_CHOICES.map(function showChoice(choice) {
+            return (
+              <ToggleGroupItem
+                key={choice.family}
+                style={looks.choice}
+                value={choice.family}
+              >
+                {choice.word}
+              </ToggleGroupItem>
+            )
+          })}
+        </ToggleGroup>
+      </View>
     </ShowcaseSheet>
   )
 }
 
-function pickActionLabel(isReviewer: boolean) {
-  if (isReviewer) {
-    return copy.showcaseRemove
-  }
-
-  return copy.showcaseAdd
-}
-
 const looks = StyleSheet.create({
-  heading: {
-    flexDirection: 'row',
+  profile: {
     alignItems: 'center',
-    gap: 16,
-  },
-  person: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 12,
+    gap: 14,
+    paddingTop: 8,
   },
   words: {
-    flex: 1,
+    alignItems: 'center',
     gap: 2,
   },
-  title: {
+  name: {
     color: theme.foreground,
     fontSize: 20,
     fontWeight: '600',
     letterSpacing: -0.4,
   },
-  name: {
-    color: theme.foreground,
-    fontSize: 15,
-    fontWeight: '500',
-  },
-  line: {
+  role: {
     color: theme.mutedForeground,
     fontSize: 13,
+  },
+  people: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    gap: 4,
+  },
+  person: {
+    padding: 4,
+    borderWidth: 2,
+    borderColor: theme.background,
+    borderRadius: 26,
+  },
+  chosenPerson: {
+    borderColor: theme.foreground,
+  },
+  choices: {
+    alignItems: 'center',
+  },
+  families: {
+    flexWrap: 'wrap',
+    justifyContent: 'center',
+    maxWidth: 260,
+  },
+  choice: {
+    paddingHorizontal: 10,
   },
 })
