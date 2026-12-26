@@ -163,6 +163,13 @@ test('a press is answered on top of the story, and only once at a time', functio
   expect(show(drawAndPressTwice)).toEqual([8, 1.2])
 })
 
+test('a press goes on to the card or the list around the picture', function letsTouchGo() {
+  const { onStartShouldSetResponder } = drawPicture().props.children.props
+  const keepsTheTouch = onStartShouldSetResponder()
+
+  expect(keepsTheTouch).toBe(false)
+})
+
 test('nothing moves when the person wants less motion, not even after a press', function staysCalm() {
   person.wantsLessMotion = true
 
