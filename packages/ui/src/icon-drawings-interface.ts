@@ -133,7 +133,6 @@ const lockBox = box({ x: 5, y: 10.5, width: 14, height: 10, corner: 3 })
 const eyeOutline = line(
   'M3.25 12C5 8 8.2 5.75 12 5.75S19 8 20.75 12C19 16 15.8 18.25 12 18.25S5 16 3.25 12z',
 )
-const pupil = circle(12, 12, 2.75)
 const bell = line('M6 16v-5.5a6 6 0 0 1 12 0V16M4 16h16M10.3 20h3.4')
 
 export const stateIcons = {
@@ -155,8 +154,8 @@ export const stateIcons = {
   ],
   lock: [lockBox, line('M8.5 10.5V7a3.5 3.5 0 0 1 7 0v3.5')],
   unlock: [lockBox, line('M8.5 10.5V7a3.5 3.5 0 0 1 6.8-1.2')],
-  eye: [eyeOutline, pupil],
-  'eye-off': [eyeOutline, pupil, crossingLine],
+  eye: [eyeOutline, circle(12, 12, 2.75)],
+  'eye-off': [eyeOutline, crossingLine],
   shield: [line('M12 3.5l7 2.5v5.5c0 4.3-2.8 7.3-7 9-4.2-1.7-7-4.7-7-9V6z')],
   bell: [bell],
   'bell-off': [bell, crossingLine],

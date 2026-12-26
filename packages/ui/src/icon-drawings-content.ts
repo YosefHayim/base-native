@@ -154,9 +154,7 @@ export const fileIcons = {
   ],
   battery: [
     box({ x: 3.5, y: 7, width: 14, height: 10, corner: 3 }),
-    line(
-      'M17.5 10.25h1.25a1.75 1.75 0 0 1 0 3.5H17.5M7.25 10.75v2.5M10.5 10.75v2.5',
-    ),
+    line('M20.5 10.5v3M7.25 10.75v2.5M10.5 10.75v2.5'),
   ],
   plug: [
     line('M8.5 3.5V8M15.5 3.5V8M5.5 8h13v2.5a6.5 6.5 0 0 1-13 0zM12 17v3.5'),
