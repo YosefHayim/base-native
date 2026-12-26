@@ -1,0 +1,153 @@
+{
+  "title": "Masonry",
+  "description": "Pictures and cards of different heights, in even columns.",
+  "showcaseTitle": "Ivy & Stem",
+  "showcaseLine": "Work from spring 2027",
+  "listLabel": "Our work",
+  "all": "All",
+  "filters": [
+    { "id": "wedding", "label": "Weddings" },
+    { "id": "table", "label": "Tables" },
+    { "id": "bouquet", "label": "Bouquets" }
+  ],
+  "works": [
+    {
+      "id": "peony",
+      "kind": "bouquet",
+      "title": "Peonies for Maya",
+      "ratio": 0.72,
+      "scheme": "blush",
+      "flower": "peony",
+      "count": 5
+    },
+    {
+      "id": "long-table",
+      "kind": "table",
+      "title": "Long table, 14 May",
+      "ratio": 1.1,
+      "scheme": "sage",
+      "flower": "daisy",
+      "count": 7
+    },
+    {
+      "id": "arch",
+      "kind": "wedding",
+      "title": "Dana and Tom's arch",
+      "ratio": 0.66,
+      "scheme": "plum",
+      "flower": "rose",
+      "count": 9
+    },
+    {
+      "id": "tulips",
+      "kind": "bouquet",
+      "title": "Friday tulips",
+      "ratio": 1,
+      "scheme": "butter",
+      "flower": "tulip",
+      "count": 5
+    },
+    {
+      "id": "bride",
+      "kind": "wedding",
+      "title": "Lior's bouquet",
+      "ratio": 0.8,
+      "scheme": "sky",
+      "flower": "rose",
+      "count": 7
+    },
+    {
+      "id": "supper",
+      "kind": "table",
+      "title": "Supper for eight",
+      "ratio": 0.78,
+      "scheme": "clay",
+      "flower": "peony",
+      "count": 3
+    },
+    {
+      "id": "meadow",
+      "kind": "bouquet",
+      "title": "Meadow bunch",
+      "ratio": 1.25,
+      "scheme": "cream",
+      "flower": "daisy",
+      "count": 9
+    },
+    {
+      "id": "chapel",
+      "kind": "wedding",
+      "title": "Chapel steps",
+      "ratio": 1,
+      "scheme": "sage",
+      "flower": "tulip",
+      "count": 7
+    }
+  ],
+  "exampleTitle": "Columns",
+  "exampleNote": "A number, or as many as fit a least width.",
+  "twoName": "Two columns",
+  "twoApi": "columns={2}",
+  "fitName": "As many as fit",
+  "fitApi": "columns={{ minWidth: 80 }}",
+  "measuredName": "Measured, without a ratio",
+  "measuredApi": "renderItem={renderNote}",
+  "measuredLabel": "Notes",
+  "notes": [
+    { "id": "one", "words": "Buy ribbon." },
+    {
+      "id": "two",
+      "words": "Call the chapel about candles and ask when the doors open."
+    },
+    { "id": "three", "words": "Oat and rust." },
+    {
+      "id": "four",
+      "words": "Tom is allergic to lilies, so none anywhere near the arch."
+    }
+  ],
+  "installCommand": "npx base-native add masonry",
+  "manualImport": "import { Masonry } from 'base-native/masonry'",
+  "codeSample": "import { Masonry, type MasonryItem } from 'base-native/masonry'\nimport { Image, StyleSheet } from 'react-native'\n\ninterface Photo extends MasonryItem {\n  address: string\n}\n\nfunction renderPhoto(photo: Photo) {\n  return <Image source={{ uri: photo.address }} style={looks.photo} />\n}\n\nexport function Gallery({ photos }: { photos: Photo[] }) {\n  return <Masonry items={photos} renderItem={renderPhoto} />\n}\n\nconst looks = StyleSheet.create({ photo: { flex: 1, borderRadius: 12 } })",
+  "api": [
+    {
+      "name": "items",
+      "kind": "Item[]",
+      "notes": "Each has an id and, if known, ratio: width divided by height. Without a ratio it is measured. Required."
+    },
+    {
+      "name": "renderItem",
+      "kind": "(item: Item) => ReactNode",
+      "notes": "Draws one thing. With a ratio it gets a box of that shape to fill. Without it each thing is a plain card with its title."
+    },
+    {
+      "name": "columns",
+      "kind": "number | { minWidth: number }",
+      "notes": "A number of columns, or the least width of one. Default { minWidth: 140 }."
+    },
+    {
+      "name": "gap",
+      "kind": "number",
+      "notes": "Space between things. Default 10."
+    },
+    {
+      "name": "scrollHeight",
+      "kind": "number",
+      "notes": "Makes the list scroll by itself at this height and draw only what is near."
+    },
+    {
+      "name": "defaultWidth",
+      "kind": "number",
+      "notes": "Your best guess of its width. It keeps about the right height free until the real width is known and the list shows. Default 320."
+    },
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "What a screen reader calls the list."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a width."
+    }
+  ]
+}

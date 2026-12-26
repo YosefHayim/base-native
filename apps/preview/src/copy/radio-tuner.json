@@ -1,0 +1,182 @@
+{
+  "title": "Radio tuner",
+  "description": "A lit scale that runs behind a still needle. Near a station it pulls softly, and the name comes out of the noise.",
+  "showcaseTitle": "Night radio",
+  "showcaseLabel": "Station",
+  "showcaseUnit": "MHz",
+  "showcaseStations": [
+    {
+      "id": "harbour",
+      "label": "Night Harbour",
+      "position": 87.6,
+      "description": "Slow jazz until two",
+      "song": "Saltwater",
+      "artist": "Ines Duarte Trio"
+    },
+    {
+      "id": "meridian",
+      "label": "Café Meridian",
+      "position": 91.3,
+      "description": "Bossa nova from Porto",
+      "song": "Rua do Sol",
+      "artist": "Marta Vale"
+    },
+    {
+      "id": "tundra",
+      "label": "Radio Tundra",
+      "position": 94.8,
+      "description": "The far north, no talking",
+      "song": "Ice moving at Inari",
+      "artist": "Recorded 9 January 2027"
+    },
+    {
+      "id": "lumen",
+      "label": "Lumen",
+      "position": 98.4,
+      "description": "Piano and tape loops",
+      "song": "Window, Rain, Window",
+      "artist": "Aiko Brandt"
+    },
+    {
+      "id": "estrela",
+      "label": "Estrela",
+      "position": 101.7,
+      "description": "Fado by request",
+      "song": "A última carta",
+      "artist": "Helena Moura"
+    },
+    {
+      "id": "train",
+      "label": "The Last Train",
+      "position": 104.2,
+      "description": "Stories read aloud",
+      "song": "The Lighthouse Cook, part 4",
+      "artist": "Read by Tom Ashby"
+    }
+  ],
+  "showcaseListen": "Listen",
+  "showcasePause": "Pause",
+  "exampleTitle": "What is on the scale",
+  "exampleNote": "Named places with options, or plain numbers without.",
+  "roastName": "Named places",
+  "roastApi": "options={roasts}",
+  "roastLabel": "Roast",
+  "roastUnit": "°C",
+  "roasts": [
+    {
+      "id": "light",
+      "label": "Light",
+      "position": 205,
+      "description": "Fruit and flowers"
+    },
+    {
+      "id": "medium",
+      "label": "Medium",
+      "position": 214,
+      "description": "Caramel, round"
+    },
+    {
+      "id": "full",
+      "label": "Full",
+      "position": 225,
+      "description": "Dark chocolate"
+    },
+    {
+      "id": "french",
+      "label": "French",
+      "position": 240,
+      "description": "Smoke, no acid"
+    }
+  ],
+  "rentName": "Plain numbers",
+  "rentApi": "min={400} max={2400} step={10}",
+  "rentLabel": "Most rent",
+  "rentUnit": "euros a month",
+  "stateTitle": "Direction and state",
+  "stateNote": "The scale runs the other way in right-to-left apps.",
+  "hebrewName": "Right to left",
+  "hebrewApi": "<DirectionProvider direction=\"rtl\">",
+  "hebrewLabel": "תחנה",
+  "hebrewStations": [
+    { "id": "sea", "label": "קול הים", "position": 89.1 },
+    { "id": "night", "label": "רדיו לילה", "position": 93.5 },
+    { "id": "city", "label": "גלי העיר", "position": 97.2 }
+  ],
+  "offName": "Switched off",
+  "offApi": "disabled",
+  "installCommand": "npx base-native add radio-tuner",
+  "manualImport": "import { RadioTuner } from 'base-native/radio-tuner'",
+  "codeSample": "import { RadioTuner } from 'base-native/radio-tuner'\nimport { useState } from 'react'\n\nconst stations = [\n  { id: 'meridian', label: 'Café Meridian', position: 91.3 },\n  { id: 'tundra', label: 'Radio Tundra', position: 94.8 },\n  { id: 'lumen', label: 'Lumen', position: 98.4 },\n]\n\nexport function NightRadio() {\n  const [stationId, setStationId] = useState('lumen')\n\n  return (\n    <RadioTuner\n      label=\"Station\"\n      max={108}\n      min={87}\n      onValueChange={setStationId}\n      options={stations}\n      step={0.1}\n      unitLabel=\"MHz\"\n      value={stationId}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "What is chosen here, for a screen reader. Required."
+    },
+    {
+      "name": "options",
+      "kind": "RadioTunerOption[]",
+      "notes": "The stations: id, label, position on the scale and, if you like, a description. Without options it is a plain number scale."
+    },
+    {
+      "name": "value",
+      "kind": "string | number",
+      "notes": "The id of the station, when your app holds it. Without options, the number."
+    },
+    {
+      "name": "defaultValue",
+      "kind": "string | number",
+      "notes": "Where it starts, when the tuner holds it. Default is the first option, or min."
+    },
+    {
+      "name": "onValueChange",
+      "kind": "(value: string | number) => void",
+      "notes": "Runs when another station is tuned in, with its id. Without options, with each new number."
+    },
+    {
+      "name": "min",
+      "kind": "number",
+      "notes": "The start of the scale. Default 0."
+    },
+    {
+      "name": "max",
+      "kind": "number",
+      "notes": "The end of the scale. Default 100."
+    },
+    {
+      "name": "step",
+      "kind": "number",
+      "notes": "What one fine line is worth. Default 1."
+    },
+    {
+      "name": "majorEvery",
+      "kind": "number",
+      "notes": "Every how many lines a long one with a number stands. Default 10."
+    },
+    {
+      "name": "unitLabel",
+      "kind": "string",
+      "notes": "The unit beside the shown place, such as MHz. Empty by default."
+    },
+    {
+      "name": "formatMark",
+      "kind": "(position: number) => string",
+      "notes": "Writes a place on the scale. By default the plain number."
+    },
+    {
+      "name": "betweenLabel",
+      "kind": "string",
+      "notes": "What a screen reader says while no station is tuned in. Default Between stations."
+    },
+    {
+      "name": "disabled",
+      "kind": "boolean",
+      "notes": "Whether it stands still. Off by default."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a width."
+    }
+  ]
+}

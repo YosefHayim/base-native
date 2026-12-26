@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'vitest'
 
-import { findNextTurn, splitIntoPieces, writeWithCommas } from './number-ticker'
+import { findNextTurn } from './digit-reel'
+import { splitIntoPieces, writeWithCommas } from './number-ticker'
 
 describe('the digits of a number ticker', function describeDigits() {
   test('roll on from 9 to 0 when the number grows', function rollsOn() {

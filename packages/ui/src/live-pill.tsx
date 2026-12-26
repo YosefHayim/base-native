@@ -33,6 +33,7 @@ import {
   readPillWidth,
   readWordsRoom,
 } from './live-pill-size'
+import type { NumberEffect } from './moving-number'
 import type { ColorToken, Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useControlledOpen } from './use-controlled-open'
@@ -60,6 +61,7 @@ interface LivePillProps {
   onOpenChange?: (isOpen: boolean) => void
   detailsLabel?: string
   progressLabel?: string
+  numberEffect?: NumberEffect
   style?: StyleProp<ViewStyle>
 }
 
@@ -77,6 +79,7 @@ export function LivePill({
   onOpenChange,
   detailsLabel = 'Details',
   progressLabel = 'Progress',
+  numberEffect = 'none',
   style,
 }: LivePillProps) {
   const theme = useTheme()
@@ -307,6 +310,7 @@ export function LivePill({
                 ]}
               >
                 <ChangingWords
+                  numberEffect={numberEffect}
                   onWidthChange={setTitleWidth}
                   textStyle={looks.title}
                   words={title}
@@ -325,6 +329,7 @@ export function LivePill({
                   ]}
                 >
                   <ChangingWords
+                    numberEffect={numberEffect}
                     onWidthChange={setDescriptionWidth}
                     textStyle={looks.description}
                     words={description}

@@ -1,0 +1,23 @@
+import copy from '@/copy/streak-map.json'
+import { ComponentPage } from '@/docs/component-page'
+import { StreakMapPreview } from '@/pages/streak-map-preview'
+import { StreakMapShowcase } from '@/pages/streak-map-showcase'
+
+export function StreakMapPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      previewPath="/preview/streak-map"
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<StreakMapShowcase />}
+      title={copy.title}
+    >
+      <StreakMapPreview />
+    </ComponentPage>
+  )
+}
