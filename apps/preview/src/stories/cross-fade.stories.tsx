@@ -134,6 +134,13 @@ async function holdTheHeight({ canvas, userEvent }: PlayStep) {
   await userEvent.click(toggle)
   await expect(place.offsetHeight).toBe(DETAIL_HEIGHT)
 
+  // What leaves is cut at the edge of the place that gets lower.
+  await waitFor(function checkCut() {
+    const leavingSheet = canvas.getByText('The detail').parentElement
+
+    expect(leavingSheet).toHaveStyle({ overflow: 'hidden' })
+  })
+
   await waitFor(async function checkClosed() {
     await endMovements()
     expect(place.offsetHeight).toBe(0)

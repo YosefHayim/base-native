@@ -36,6 +36,8 @@ interface Sheet {
 
 interface FadingSheetProps extends Sheet {
   isLeaving: boolean
+  // The place gets lower, and content that leaves must not hang out below it.
+  isCut: boolean
   milliseconds: number
   startsVisible: boolean
   onGone: (name: string) => void
@@ -60,6 +62,8 @@ export function CrossFade({
     return new Animated.Value(0)
   })
   const [hasHeight, setHasHeight] = useState(false)
+  const lastHeight = useRef(0)
+  const [isShrinking, setIsShrinking] = useState(false)
 
   if (current.name != name) {
     const otherSheets = leavingSheets.filter(function staysAway(sheet) {
@@ -68,6 +72,7 @@ export function CrossFade({
 
     setLeavingSheets([...otherSheets, current])
     setIsHeightHeld(hasHeight && isMotionReduced == false)
+    setIsShrinking(false)
     setHasChanged(true)
   }
 
@@ -97,11 +102,18 @@ export function CrossFade({
 
   const followHeight = useCallback(
     function followHeight(nextHeight: number) {
+      const isLower = nextHeight < lastHeight.current
+
+      lastHeight.current = nextHeight
       setHasHeight(true)
 
       if (isHeightHeld == false) {
         height.setValue(nextHeight)
         return
+      }
+
+      if (isLower) {
+        setIsShrinking(true)
       }
 
       const growing = Animated.timing(height, {
@@ -128,6 +140,7 @@ export function CrossFade({
         {sheets.map(function showSheet(sheet) {
           return (
             <FadingSheet
+              isCut={isShrinking}
               isLeaving={sheet.name != name}
               key={sheet.name}
               milliseconds={milliseconds}
@@ -149,6 +162,7 @@ function FadingSheet({
   name,
   children,
   isLeaving,
+  isCut,
   milliseconds,
   startsVisible,
   onGone,
@@ -189,11 +203,12 @@ function FadingSheet({
   )
 
   function rememberHeight(event: LayoutChangeEvent) {
-    ownHeight.current = event.nativeEvent.layout.height
-
-    if (isLeaving == false) {
-      onHeightChange(ownHeight.current)
+    if (isLeaving) {
+      return
     }
+
+    ownHeight.current = event.nativeEvent.layout.height
+    onHeightChange(ownHeight.current)
   }
 
   return (
@@ -203,6 +218,7 @@ function FadingSheet({
       style={[
         { opacity: strength },
         isLeaving && looks.leaving,
+        isLeaving && isCut && looks.cut,
         isMotionReduced && isLeaving && looks.gone,
         isMotionReduced && isLeaving == false && looks.there,
       ]}
@@ -219,6 +235,10 @@ const looks = StyleSheet.create({
     start: 0,
     end: 0,
     pointerEvents: 'none',
+  },
+  cut: {
+    bottom: 0,
+    overflow: 'hidden',
   },
   // With less motion nothing fades, not even for one frame.
   gone: {

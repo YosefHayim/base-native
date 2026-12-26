@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
+import { Button } from 'base-native/button'
 import {
   Chart,
   ChartBars,
@@ -6,11 +7,16 @@ import {
   type ChartReading,
   type ChartSeries,
 } from 'base-native/chart'
+import { DirectionProvider } from 'base-native/direction'
+import { useState } from 'react'
+import { View } from 'react-native'
 import { expect, fireEvent, waitFor } from 'storybook/test'
 
 import copy from '@/copy/chart.json'
 import { ChartPressedBars } from '@/pages/chart-preview'
 import { ChartShowcase } from '@/pages/chart-showcase'
+
+import { holdMovements } from './held-movements'
 
 const visitReadings = [
   { label: copy.jan, amount: copy.visitJanuary },
@@ -78,6 +84,45 @@ function StackedStory() {
   return <Chart series={twoSeries} type="stacked" />
 }
 
+function LateChartStory() {
+  const [series, setSeries] = useState<ChartSeries[]>([])
+
+  function showChart() {
+    setSeries([visits])
+  }
+
+  function showFewerMonths() {
+    setSeries([{ ...visits, readings: visitReadings.slice(0, 3) }])
+  }
+
+  return (
+    <View>
+      <Chart entrance="none" series={series} />
+      <Button entrance="none" label="Show the chart" onPress={showChart} />
+      <Button entrance="none" label="Fewer months" onPress={showFewerMonths} />
+    </View>
+  )
+}
+
+function RightToLeftStory() {
+  return (
+    <DirectionProvider direction="rtl">
+      <View dir="rtl">
+        <Chart
+          formatValue={writeVisits}
+          series={oneSeries}
+          type="bars"
+          entrance="none"
+        />
+      </View>
+    </DirectionProvider>
+  )
+}
+
+function writeVisits(amount: number) {
+  return `${amount} people`
+}
+
 function ShowcaseStory() {
   return <ChartShowcase />
 }
@@ -115,6 +160,31 @@ async function changeMonth({ canvas, userEvent }: PlayStep) {
   })
 }
 
+async function drawInAndSettleAway({ canvas, userEvent }: PlayStep) {
+  const endMovements = holdMovements()
+
+  await userEvent.click(canvas.getByRole('button', { name: 'Show the chart' }))
+
+  const chart = canvas.getByRole('slider')
+
+  // The numbers are there at once, the line only when it is drawn.
+  await waitFor(function checkMeasured() {
+    expect(chart.querySelector('svg')).toBeInTheDocument()
+  })
+  await expect(canvas.getByText('Jun')).toBeVisible()
+  await expect(countDrawn(chart, 'path')).toBe(0)
+
+  await endMovements()
+  await expect(countDrawn(chart, 'path')).toBe(1)
+
+  await userEvent.click(canvas.getByRole('button', { name: 'Fewer months' }))
+
+  // Both are there while they change places, and then only the new one.
+  await expect(chart.querySelectorAll('svg')).toHaveLength(2)
+  await endMovements()
+  await expect(chart.querySelectorAll('svg')).toHaveLength(1)
+}
+
 function countDrawn(chart: HTMLElement, shapeName: string) {
   return chart.querySelectorAll(shapeName).length
 }
@@ -141,9 +211,7 @@ async function readByArrowKeys({ canvas, userEvent }: PlayStep) {
   )
 }
 
-async function readByPointing({ canvas }: PlayStep) {
-  const chart = canvas.getByRole('slider')
-
+async function pointAt(chart: HTMLElement, shareFromLeft: number) {
   await waitFor(function checkMeasured() {
     expect(chart.querySelector('svg')).toBeVisible()
   })
@@ -156,7 +224,7 @@ async function readByPointing({ canvas }: PlayStep) {
 
   const place = drawing.getBoundingClientRect()
   const pointedAt = {
-    clientX: place.left + place.width * 0.58,
+    clientX: place.left + place.width * shareFromLeft,
     clientY: place.top + 40,
     bubbles: true,
   }
@@ -170,6 +238,23 @@ async function readByPointing({ canvas }: PlayStep) {
   }
 
   await fireEvent.pointerMove(pointed, pointedAt)
+}
+
+// The first month stands on the right there, so the last one is on the left.
+async function readFromRightToLeft({ canvas }: PlayStep) {
+  const chart = canvas.getByRole('slider')
+
+  await pointAt(chart, 0.1)
+
+  await waitFor(function checkReading() {
+    expect(chart).toHaveAttribute('aria-valuetext', 'Jun: Visits 120 people')
+  })
+}
+
+async function readByPointing({ canvas }: PlayStep) {
+  const chart = canvas.getByRole('slider')
+
+  await pointAt(chart, 0.58)
 
   await waitFor(function checkReading() {
     expect(canvas.getByText('90')).toBeVisible()
@@ -206,6 +291,16 @@ export const TypeChangesQuickly: Story = {
 export const AnotherMonth: Story = {
   render: ShowcaseStory,
   play: changeMonth,
+}
+
+export const DrawsInAndSettlesAway: Story = {
+  render: LateChartStory,
+  play: drawInAndSettleAway,
+}
+
+export const RightToLeft: Story = {
+  render: RightToLeftStory,
+  play: readFromRightToLeft,
 }
 
 export const ReadByArrowKeys: Story = {
