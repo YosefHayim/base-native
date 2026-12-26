@@ -8,6 +8,8 @@ import {
   type ViewStyle,
 } from 'react-native'
 
+import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+
 export type EntrancePreset = 'none' | 'fade' | 'rise'
 
 interface EntranceStart {
@@ -28,6 +30,7 @@ export function Entrance({
   preset = 'rise',
   style,
 }: EntranceProps) {
+  const isMotionReduced = useReducedMotion()
   const start = pickEntranceStart(preset)
   const [opacity] = useState(function createOpacity() {
     return new Animated.Value(start.opacity)
@@ -54,7 +57,10 @@ export function Entrance({
 
       const rise = Animated.timing(slide, {
         toValue: 0,
-        duration: ENTRANCE_MILLISECONDS,
+        duration: pickMotionMilliseconds(
+          isMotionReduced,
+          ENTRANCE_MILLISECONDS,
+        ),
         useNativeDriver: isNativeDriver,
       })
 
@@ -62,7 +68,7 @@ export function Entrance({
 
       motion.start()
     },
-    [opacity, preset, slide],
+    [isMotionReduced, opacity, preset, slide],
   )
 
   const isStill = preset == 'none'

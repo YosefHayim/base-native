@@ -1,0 +1,80 @@
+{
+  "title": "Confetti",
+  "description": "A shower of paper for the moment something good happens. Put it inside any view and fire it from the press that earned it.",
+  "showcaseTitle": "Kyoto in October",
+  "showcaseLine": "Two flights and five nights in Gion",
+  "showcaseBefore": "$2,960",
+  "showcaseAfter": "$3,000",
+  "showcaseGoal": "of $3,000 saved",
+  "showcaseReached": "saved. Time to book.",
+  "showcaseSave": "Save the last $40",
+  "showcaseRestart": "Start over",
+  "patternsTitle": "Patterns",
+  "patternsNote": "Press a button to fire one. Press again while it plays and a second shower joins the first.",
+  "burstName": "Burst",
+  "burstApi": "pattern=\"burst\"",
+  "cannonsName": "Cannons",
+  "cannonsApi": "pattern=\"cannons\"",
+  "rainName": "Rain",
+  "rainApi": "pattern=\"rain\"",
+  "fire": "Fire",
+  "ownTitle": "Your own pieces",
+  "ownNote": "Pass emoji, your brand colours, or a point where the burst starts.",
+  "emojiName": "Emoji",
+  "emojiApi": "emoji={['🥐', '☕', '🧡']}\ncount={16}",
+  "emojiLabel": "Tenth coffee, on us",
+  "emojiPieces": ["🥐", "☕", "🧡"],
+  "colorsName": "Two colours",
+  "colorsApi": "colors={['#1D4ED8', '#FACC15']}\npattern=\"cannons\"",
+  "colorsLabel": "Final whistle, 2–1",
+  "teamColors": ["#1D4ED8", "#FACC15"],
+  "originName": "From the lower edge",
+  "originApi": "origin={{ across: 0.5,\n  down: 1 }}",
+  "originLabel": "Done for today",
+  "sampleLabel": "Fire",
+  "installCommand": "npx base-native add confetti",
+  "manualImport": "import { Confetti } from 'base-native/confetti'",
+  "codeSample": "import { Button } from 'base-native/button'\nimport { Confetti, type ConfettiHandle } from 'base-native/confetti'\nimport { useRef } from 'react'\nimport { View } from 'react-native'\n\nexport function ConfettiSample() {\n  const confetti = useRef<ConfettiHandle>(null)\n\n  function celebrate() {\n    confetti.current?.fire()\n  }\n\n  return (\n    <View style={{ height: 400, justifyContent: 'center' }}>\n      <Button label=\"Finish\" onPress={celebrate} />\n      <Confetti ref={confetti} />\n    </View>\n  )\n}",
+  "api": [
+    {
+      "name": "ref",
+      "kind": "Ref<ConfettiHandle>",
+      "notes": "Call fire() on it to send one shower. A second call joins the first."
+    },
+    {
+      "name": "pattern",
+      "kind": "burst | cannons | rain",
+      "notes": "Default burst. Burst starts from one point, cannons from both lower corners, rain from the top."
+    },
+    {
+      "name": "count",
+      "kind": "number",
+      "notes": "Default 70. Pieces in one shower, up to 200."
+    },
+    {
+      "name": "colors",
+      "kind": "string[]",
+      "notes": "Default six festive colours. The pieces take them in turn."
+    },
+    {
+      "name": "emoji",
+      "kind": "string[]",
+      "notes": "Flies these instead of paper, in turn."
+    },
+    {
+      "name": "origin",
+      "kind": "{ across: number, down: number }",
+      "notes": "Default { across: 0.5, down: 0.65 }. Where a burst starts, from 0 to 1 of the view. Other patterns ignore it."
+    },
+    {
+      "name": "onEnd",
+      "kind": "() => void",
+      "notes": "Runs when a shower is over and its pieces are gone. With reduced motion nothing flies, and it still runs after the same time."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Styles the area the pieces fly in. It fills the view around it, and lets every touch through."
+    }
+  ]
+}

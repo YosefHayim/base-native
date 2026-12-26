@@ -111,6 +111,7 @@ export const componentGroups: readonly ComponentGroup[] = [
       '/components/skeleton',
       '/components/empty',
       '/components/pull-to-refresh',
+      '/components/confetti',
     ],
   },
   {

@@ -20,6 +20,7 @@ import {
 import { Button } from './button'
 import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
+import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
 
 // Five slots keep the resting choice in the middle.
 const VISIBLE_CHOICE_COUNT = 5
@@ -75,6 +76,7 @@ interface WheelDrag {
 interface WheelLaneSession {
   choiceCount: number
   drag: WheelDrag
+  isMotionReduced: boolean
   onRestChoice: (nextIndex: number) => void
   setShownIndex: Dispatch<SetStateAction<number>>
   shift: Animated.Value
@@ -226,6 +228,7 @@ function WheelColumnLane({
   onRestChoice,
   restingIndex,
 }: WheelColumnLaneProps) {
+  const isMotionReduced = useReducedMotion()
   const [shift] = useState(function createShift() {
     return new Animated.Value(-restingIndex * CHOICE_HEIGHT)
   })
@@ -240,6 +243,7 @@ function WheelColumnLane({
       snap: null,
       travel: restingIndex * CHOICE_HEIGHT,
     },
+    isMotionReduced,
     onRestChoice,
     setShownIndex,
     shift,
@@ -250,6 +254,7 @@ function WheelColumnLane({
 
   useLayoutEffect(function rememberLane() {
     laneRef.current.choiceCount = choices.length
+    laneRef.current.isMotionReduced = isMotionReduced
     laneRef.current.onRestChoice = onRestChoice
     laneRef.current.setShownIndex = setShownIndex
     laneRef.current.shift = shift
@@ -621,7 +626,10 @@ function playSnap(laneLive: WheelLaneSession, nextShift: number) {
   // JS driver: stopAnimation reports the shift now, so the next drag
   // continues from the pixels on screen. The native driver reports later.
   const snap = Animated.timing(laneLive.shift, {
-    duration: SNAP_MILLISECONDS,
+    duration: pickMotionMilliseconds(
+      laneLive.isMotionReduced,
+      SNAP_MILLISECONDS,
+    ),
     toValue: nextShift,
     useNativeDriver: false,
   })

@@ -23,6 +23,7 @@ import {
 import { Entrance, type EntrancePreset } from './entrance'
 import { ArrowDownMark } from './marks'
 import { theme } from './theme'
+import { useReducedMotion } from './use-reduced-motion'
 
 type MessageScrollerDirection = 'start' | 'end'
 
@@ -156,6 +157,8 @@ function MessageScrollerButtonFace({
 export function MessageScrollerProvider({
   children,
 }: MessageScrollerProviderProps) {
+  const isMotionReduced = useReducedMotion()
+  const isScrollAnimated = isMotionReduced == false
   const scrollerRef = useRef<ScrollViewInstance | null>(null)
   const [measure, setMeasure] = useState(EMPTY_MEASURE)
 
@@ -198,7 +201,7 @@ export function MessageScrollerProvider({
       return
     }
 
-    scroller.scrollTo({ y: 0, animated: true })
+    scroller.scrollTo({ y: 0, animated: isScrollAnimated })
   }
 
   function scrollToEnd() {
@@ -210,7 +213,7 @@ export function MessageScrollerProvider({
       return
     }
 
-    scroller.scrollToEnd({ animated: true })
+    scroller.scrollToEnd({ animated: isScrollAnimated })
   }
 
   function scrollToOffset(nextOffsetY: number) {
@@ -222,7 +225,7 @@ export function MessageScrollerProvider({
       return false
     }
 
-    scroller.scrollTo({ y: nextOffsetY, animated: true })
+    scroller.scrollTo({ y: nextOffsetY, animated: isScrollAnimated })
 
     return true
   }

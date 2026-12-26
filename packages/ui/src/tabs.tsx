@@ -21,6 +21,7 @@ import {
 
 import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
+import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
 
 type TabsOrientation = 'horizontal' | 'vertical'
 type TabsListVariant =
@@ -180,6 +181,7 @@ function SlidingIndicator({
   orientation,
   variant,
 }: SlidingIndicatorProps) {
+  const isMotionReduced = useReducedMotion()
   const [shift] = useState(function createStoredShift() {
     return createIndicatorAmount(readIndicatorShift(frame, orientation))
   })
@@ -205,9 +207,9 @@ function SlidingIndicator({
         return
       }
 
-      playIndicatorSlide(motion)
+      playIndicatorSlide(motion, isMotionReduced)
     },
-    [frame, orientation, shift, span],
+    [frame, isMotionReduced, orientation, shift, span],
   )
 
   const chrome = pickIndicatorChrome(variant)
@@ -879,20 +881,25 @@ function createIndicatorAmount(start: number) {
   return new Animated.Value(start)
 }
 
-function playIndicatorSlide(motion: IndicatorMotion) {
+function playIndicatorSlide(motion: IndicatorMotion, isMotionReduced: boolean) {
   const nextShift = readIndicatorShift(motion.frame, motion.orientation)
   const nextSpan = readIndicatorSpan(motion.frame, motion.orientation)
+
+  const slideMilliseconds = pickMotionMilliseconds(
+    isMotionReduced,
+    SLIDE_MILLISECONDS,
+  )
 
   // Width is not a transform, so the native driver cannot run it.
   const slide = Animated.timing(motion.shift, {
     toValue: nextShift,
-    duration: SLIDE_MILLISECONDS,
+    duration: slideMilliseconds,
     useNativeDriver: false,
   })
 
   const resize = Animated.timing(motion.span, {
     toValue: nextSpan,
-    duration: SLIDE_MILLISECONDS,
+    duration: slideMilliseconds,
     useNativeDriver: false,
   })
 

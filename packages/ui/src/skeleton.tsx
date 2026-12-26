@@ -8,6 +8,7 @@ import {
 
 import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
+import { useReducedMotion } from './use-reduced-motion'
 
 interface SkeletonProps {
   children?: ReactNode
@@ -20,6 +21,8 @@ export function Skeleton({
   style,
   entrance = 'rise',
 }: SkeletonProps) {
+  const isMotionReduced = useReducedMotion()
+
   function createOpacity() {
     return new Animated.Value(PULSE_FULL_OPACITY)
   }
@@ -28,6 +31,11 @@ export function Skeleton({
 
   useEffect(
     function pulseOpacity() {
+      if (isMotionReduced) {
+        opacity.setValue(PULSE_FULL_OPACITY)
+        return
+      }
+
       const pulseDimOpacity = 0.5
 
       const dimStep = Animated.timing(opacity, {
@@ -53,7 +61,7 @@ export function Skeleton({
 
       return stopPulse
     },
-    [opacity],
+    [isMotionReduced, opacity],
   )
 
   const pulseLook = { opacity }

@@ -95,7 +95,8 @@ A text field takes `label`, `typedText`, `placeholder`, and `onType`. A switch t
 | `masked-field`                    | `npx base-native add masked-field`                    | `nav-bar`                              | `npx base-native add nav-bar`                              | `notice-bar`                     | `npx base-native add notice-bar`                     |
 | `pull-to-refresh`                 | `npx base-native add pull-to-refresh`                 | `sortable-table`                       | `npx base-native add sortable-table`                       | `speed-dial`                     | `npx base-native add speed-dial`                     |
 | `stepper`                         | `npx base-native add stepper`                         | `swipe-action`                         | `npx base-native add swipe-action`                         | `tab-bar`                        | `npx base-native add tab-bar`                        |
-| `timeline`                        | `npx base-native add timeline`                        | `wheel-picker`                         | `npx base-native add wheel-picker`                         |                                  |                                                      |
+| `timeline`                        | `npx base-native add timeline`                        | `wheel-picker`                         | `npx base-native add wheel-picker`                         | `confetti`                       | `npx base-native add confetti`                       |
+| `use-reduced-motion`              | `npx base-native add use-reduced-motion`              |                                        |                                                            |                                  |                                                      |
 
 ## How it works
 

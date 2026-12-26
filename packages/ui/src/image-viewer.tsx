@@ -26,6 +26,7 @@ import { Entrance, type EntrancePreset } from './entrance'
 import { Icon, type IconName } from './icon'
 import { theme } from './theme'
 import { useControlledOpen } from './use-controlled-open'
+import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
 
 export type PictureStep = 'earlier' | 'later'
 export type ImageViewerStage = 'screen' | 'frame'
@@ -108,6 +109,7 @@ interface PictureDragKit {
   dragStartRef: { current: DragStart | null }
   changePlaceRef: { current: PlaceChanger }
   applyZoomRef: { current: ZoomApplier }
+  isMotionReduced: boolean
   motion: PictureMotion
 }
 
@@ -318,6 +320,7 @@ export function ImageViewer({
   stage = 'screen',
   entrance = 'rise',
 }: ImageViewerProps) {
+  const isMotionReduced = useReducedMotion()
   const openFlags = useControlledOpen(isOpen, defaultOpen, onOpenChange)
   const shownOpen = openFlags.isOpen
   const [storedPlace, setStoredPlace] = useState(function createStoredPlace() {
@@ -415,26 +418,30 @@ export function ImageViewer({
       }
 
       const driver = canUseNativeDriver()
+      const snapMilliseconds = pickMotionMilliseconds(
+        isMotionReduced,
+        SNAP_MILLISECONDS,
+      )
 
       Animated.parallel([
         Animated.timing(zoomMotion, {
           toValue: settledZoom,
-          duration: SNAP_MILLISECONDS,
+          duration: snapMilliseconds,
           useNativeDriver: driver,
         }),
         Animated.timing(acrossMotion, {
           toValue: settledShift.across,
-          duration: SNAP_MILLISECONDS,
+          duration: snapMilliseconds,
           useNativeDriver: driver,
         }),
         Animated.timing(downMotion, {
           toValue: settledShift.down,
-          duration: SNAP_MILLISECONDS,
+          duration: snapMilliseconds,
           useNativeDriver: driver,
         }),
       ]).start()
     },
-    [acrossMotion, downMotion, zoomMotion],
+    [acrossMotion, downMotion, isMotionReduced, zoomMotion],
   )
 
   const motion = {
@@ -477,6 +484,7 @@ export function ImageViewer({
           dragStartRef,
           changePlaceRef,
           applyZoomRef,
+          isMotionReduced,
           motion: {
             across: acrossMotion,
             down: downMotion,
@@ -485,7 +493,7 @@ export function ImageViewer({
         }),
       )
     },
-    [acrossMotion, downMotion, zoomMotion],
+    [acrossMotion, downMotion, isMotionReduced, zoomMotion],
   )
 
   useLayoutEffect(
@@ -1118,16 +1126,20 @@ function snapShift(kit: PictureDragKit, shouldAnimate: boolean) {
   }
 
   const driver = canUseNativeDriver()
+  const snapMilliseconds = pickMotionMilliseconds(
+    kit.isMotionReduced,
+    SNAP_MILLISECONDS,
+  )
 
   Animated.parallel([
     Animated.timing(kit.motion.across, {
       toValue: 0,
-      duration: SNAP_MILLISECONDS,
+      duration: snapMilliseconds,
       useNativeDriver: driver,
     }),
     Animated.timing(kit.motion.down, {
       toValue: 0,
-      duration: SNAP_MILLISECONDS,
+      duration: snapMilliseconds,
       useNativeDriver: driver,
     }),
   ]).start()

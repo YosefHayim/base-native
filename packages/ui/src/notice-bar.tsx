@@ -17,6 +17,7 @@ import { Entrance, type EntrancePreset } from './entrance'
 import { Icon, type IconName } from './icon'
 import { CloseMark } from './marks'
 import { theme } from './theme'
+import { useReducedMotion } from './use-reduced-motion'
 
 export type NoticeTone = 'neutral' | 'info' | 'success' | 'warning' | 'danger'
 
@@ -73,6 +74,7 @@ const NOTICE_SHORTEST_SCROLL_MILLISECONDS = 8000
 const NOTICE_OPENING_HOLD_MILLISECONDS = 8000
 const MILLISECONDS_EACH_SECOND = 1000
 const MESSAGE_LINE_COUNT = 1
+const ANY_LINE_COUNT = 0
 
 export function NoticeBar({
   message,
@@ -83,6 +85,7 @@ export function NoticeBar({
   style,
   entrance = 'rise',
 }: NoticeBarProps) {
+  const isMotionReduced = useReducedMotion()
   const [isNoticeShown, setIsNoticeShown] = useState(true)
   const [laneWidth, setLaneWidth] = useState(0)
   const [messageWidth, setMessageWidth] = useState(0)
@@ -95,7 +98,8 @@ export function NoticeBar({
     NOTICE_REPEAT_GAP,
   )
   const travelDistance = noticeTravel.distance
-  const isTraveling = noticeTravel.scrolls
+  const isTraveling = noticeTravel.scrolls && isMotionReduced == false
+  const messageRoom = pickMessageRoom(isMotionReduced)
 
   function handleLaneLayout(layoutEvent: LayoutChangeEvent) {
     const nextWidth = Math.round(layoutEvent.nativeEvent.layout.width)
@@ -188,11 +192,13 @@ export function NoticeBar({
       <View accessibilityRole="alert" style={[looks.plate, chosenLook.plate]}>
         <NoticeMark icon={icon} inkColor={inkColor} />
         <View onLayout={handleLaneLayout} style={looks.lane}>
-          <Animated.View style={[looks.track, shiftLook]}>
+          <Animated.View
+            style={[looks.track, messageRoom.shrinkLook, shiftLook]}
+          >
             <Text
-              numberOfLines={MESSAGE_LINE_COUNT}
+              numberOfLines={messageRoom.lineCount}
               onLayout={handleMessageLayout}
-              style={[looks.message, chosenLook.ink]}
+              style={[looks.message, messageRoom.shrinkLook, chosenLook.ink]}
             >
               {message}
             </Text>
@@ -335,6 +341,9 @@ const looks = StyleSheet.create({
     flexShrink: 0,
     fontSize: theme.labelSize,
   },
+  wrappingMessage: {
+    flexShrink: 1,
+  },
   repeatMessage: {
     flexShrink: 0,
     marginStart: NOTICE_REPEAT_GAP,
@@ -465,6 +474,15 @@ function readNoticeInkColor(tone: NoticeTone): string {
     case 'danger':
       return theme.destructive
   }
+}
+
+// A long message that may not travel wraps, so all of it can be read.
+function pickMessageRoom(isMotionReduced: boolean) {
+  if (isMotionReduced) {
+    return { lineCount: ANY_LINE_COUNT, shrinkLook: looks.wrappingMessage }
+  }
+
+  return { lineCount: MESSAGE_LINE_COUNT, shrinkLook: null }
 }
 
 function readNoticeScrollDuration(distance: number): number {

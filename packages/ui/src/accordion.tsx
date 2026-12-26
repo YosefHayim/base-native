@@ -19,6 +19,7 @@ import {
 import { Entrance, type EntrancePreset } from './entrance'
 import { ChevronRightMark } from './marks'
 import { theme } from './theme'
+import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
 
 type AccordionSelection = 'single' | 'multiple'
 
@@ -81,6 +82,7 @@ interface AccordionContentProps {
 }
 
 function AccordionChevron({ isOpen }: AccordionChevronProps) {
+  const isMotionReduced = useReducedMotion()
   const [turn] = useState(function createTurn() {
     return createChevronTurn(isOpen)
   })
@@ -92,13 +94,16 @@ function AccordionChevron({ isOpen }: AccordionChevronProps) {
 
       const spin = Animated.timing(turn, {
         toValue: nextTurn,
-        duration: CHEVRON_TURN_MILLISECONDS,
+        duration: pickMotionMilliseconds(
+          isMotionReduced,
+          CHEVRON_TURN_MILLISECONDS,
+        ),
         useNativeDriver: isNativeDriver,
       })
 
       spin.start()
     },
-    [isOpen, turn],
+    [isMotionReduced, isOpen, turn],
   )
 
   const spinStyle = {

@@ -13,6 +13,7 @@ import { Icon, type IconName } from './icon'
 import { CloseMark, PlusMark } from './marks'
 import { theme } from './theme'
 import { useControlledOpen } from './use-controlled-open'
+import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
 
 export type SpeedDialTap = 'round' | 'labeled' | 'scrim'
 
@@ -134,6 +135,7 @@ export function SpeedDial({
     defaultOpen,
     onOpenChange,
   )
+  const isMotionReduced = useReducedMotion()
   const [reveal] = useState(function createReveal() {
     return new Animated.Value(pickReveal(isOpen))
   })
@@ -155,7 +157,7 @@ export function SpeedDial({
 
       const lift = Animated.timing(rise, {
         toValue: nextRise,
-        duration: REVEAL_MILLISECONDS,
+        duration: pickMotionMilliseconds(isMotionReduced, REVEAL_MILLISECONDS),
         useNativeDriver: isNativeDriver,
       })
 
@@ -167,7 +169,7 @@ export function SpeedDial({
         revealMotion.stop()
       }
     },
-    [isOpen, reveal, rise],
+    [isMotionReduced, isOpen, reveal, rise],
   )
 
   function handleRoundPress() {

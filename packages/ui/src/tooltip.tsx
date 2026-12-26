@@ -27,8 +27,16 @@ import {
 import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 import { useControlledOpen } from './use-controlled-open'
+import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
 
 type TooltipShiftAxis = 'x' | 'y'
+
+interface TooltipMotion {
+  isMotionReduced: boolean
+  opacity: Animated.Value
+  scale: Animated.Value
+  shift: Animated.Value
+}
 
 interface TooltipEntrance {
   opacity: Animated.Value
@@ -128,6 +136,7 @@ function readTooltipChild(children: ReactNode, labelLook: TextStyle) {
 }
 
 function TooltipCard({ children, anchor, style }: TooltipCardProps) {
+  const isMotionReduced = useReducedMotion()
   const [cardSize, setCardSize] = useState<CardSize | null>(null)
   const [opacity] = useState(createHiddenOpacity)
   const [scale] = useState(createHiddenScale)
@@ -143,9 +152,9 @@ function TooltipCard({ children, anchor, style }: TooltipCardProps) {
 
   useEffect(
     function fadeCardIn() {
-      playTooltipEntrance(opacity, scale, shift)
+      playTooltipEntrance({ isMotionReduced, opacity, scale, shift })
     },
-    [opacity, scale, shift],
+    [isMotionReduced, opacity, scale, shift],
   )
 
   const place = readCardLooks(anchor, cardSize)
@@ -535,12 +544,17 @@ function canUseNativeDriver(): boolean {
   return true
 }
 
-function playTooltipEntrance(
-  opacity: Animated.Value,
-  scale: Animated.Value,
-  shift: Animated.Value,
-) {
+function playTooltipEntrance({
+  isMotionReduced,
+  opacity,
+  scale,
+  shift,
+}: TooltipMotion) {
   const entranceMilliseconds = 200
+  const moveMilliseconds = pickMotionMilliseconds(
+    isMotionReduced,
+    entranceMilliseconds,
+  )
   const isNativeDriver = canUseNativeDriver()
 
   const fade = Animated.timing(opacity, {
@@ -551,13 +565,13 @@ function playTooltipEntrance(
 
   const grow = Animated.timing(scale, {
     toValue: 1,
-    duration: entranceMilliseconds,
+    duration: moveMilliseconds,
     useNativeDriver: isNativeDriver,
   })
 
   const slide = Animated.timing(shift, {
     toValue: 0,
-    duration: entranceMilliseconds,
+    duration: moveMilliseconds,
     useNativeDriver: isNativeDriver,
   })
 

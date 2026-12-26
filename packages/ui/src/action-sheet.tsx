@@ -21,6 +21,7 @@ import {
 import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
 import { useControlledOpen } from './use-controlled-open'
+import { useReducedMotion } from './use-reduced-motion'
 
 const ACTION_SHEET_MOTION_MILLISECONDS = 200
 const PANEL_TRAVEL = 280
@@ -187,6 +188,7 @@ interface ActionSheetOverlayProps {
 function ActionSheetOverlay({ children }: ActionSheetOverlayProps) {
   const openFlags = useActionSheetOpen()
   const isOpen = openFlags.isOpen
+  const isMotionReduced = useReducedMotion()
 
   function createFade() {
     return new Animated.Value(0)
@@ -257,7 +259,7 @@ function ActionSheetOverlay({ children }: ActionSheetOverlayProps) {
 
   const panelTravel = fade.interpolate({
     inputRange: [0, 1],
-    outputRange: [PANEL_TRAVEL, 0],
+    outputRange: [pickPanelTravel(isMotionReduced), 0],
   })
 
   return (
@@ -279,6 +281,14 @@ function ActionSheetOverlay({ children }: ActionSheetOverlayProps) {
       </Animated.View>
     </Modal>
   )
+}
+
+function pickPanelTravel(isMotionReduced: boolean): number {
+  if (isMotionReduced) {
+    return 0
+  }
+
+  return PANEL_TRAVEL
 }
 
 interface ActionSheetGroupProps {

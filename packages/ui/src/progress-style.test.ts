@@ -17,6 +17,9 @@ vi.mock('react', async function replaceHooks(importOriginal) {
       return { current: start }
     },
     useLayoutEffect: vi.fn(),
+    useSyncExternalStore: function readFullMotion() {
+      return false
+    },
   }
 })
 

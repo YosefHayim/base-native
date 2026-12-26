@@ -12,6 +12,7 @@ import {
 import { Entrance, type EntrancePreset } from './entrance'
 import { Icon, type IconName } from './icon'
 import { type ColorToken, theme } from './theme'
+import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
 
 const INDICATOR_WIDTH = 56
 
@@ -270,6 +271,7 @@ function TabBarIndicatorSlot({ frame }: TabBarIndicatorSlotProps) {
 }
 
 function TabBarIndicator({ frame }: TabBarIndicatorProps) {
+  const isMotionReduced = useReducedMotion()
   const [shift] = useState(function createShift() {
     return new Animated.Value(readIndicatorShift(frame))
   })
@@ -285,9 +287,9 @@ function TabBarIndicator({ frame }: TabBarIndicatorProps) {
         return
       }
 
-      playIndicatorSlide(shift, nextShift)
+      playIndicatorSlide(shift, nextShift, isMotionReduced)
     },
-    [frame, shift],
+    [frame, isMotionReduced, shift],
   )
 
   const motionLook = readIndicatorMotion(shift)
@@ -438,10 +440,14 @@ function readIndicatorMotion(shift: Animated.Value): IndicatorShift {
   }
 }
 
-function playIndicatorSlide(shift: Animated.Value, nextShift: number) {
+function playIndicatorSlide(
+  shift: Animated.Value,
+  nextShift: number,
+  isMotionReduced: boolean,
+) {
   const slide = Animated.timing(shift, {
     toValue: nextShift,
-    duration: SLIDE_MILLISECONDS,
+    duration: pickMotionMilliseconds(isMotionReduced, SLIDE_MILLISECONDS),
     useNativeDriver: canUseNativeDriver(),
   })
 

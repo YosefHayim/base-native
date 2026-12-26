@@ -13,6 +13,7 @@ import Svg, { Circle } from 'react-native-svg'
 
 import { Entrance, type EntrancePreset } from './entrance'
 import { theme } from './theme'
+import { useReducedMotion } from './use-reduced-motion'
 
 export type SpinnerSize = 'sm' | 'default' | 'lg' | 'xl'
 
@@ -29,6 +30,7 @@ export function Spinner({
   style,
   entrance = 'rise',
 }: SpinnerProps) {
+  const isMotionReduced = useReducedMotion()
   const [spin] = useState(createSpin)
   const [draw] = useState(createDraw)
   const side = readSpinnerSide(size)
@@ -56,8 +58,7 @@ export function Spinner({
 
   useEffect(
     function turnArc() {
-      const spinTurnMilliseconds = 900
-
+      const spinTurnMilliseconds = pickTurnMilliseconds(isMotionReduced)
       const isWeb = Platform.OS == 'web'
 
       const turn = Animated.timing(spin, {
@@ -79,7 +80,12 @@ export function Spinner({
       const drawLoop = Animated.loop(drawArc)
 
       spinLoop.start()
-      drawLoop.start()
+
+      if (isMotionReduced) {
+        draw.setValue(CALM_ARC)
+      } else {
+        drawLoop.start()
+      }
 
       function stopSpin() {
         spinLoop.stop()
@@ -88,7 +94,7 @@ export function Spinner({
 
       return stopSpin
     },
-    [draw, spin],
+    [draw, isMotionReduced, spin],
   )
 
   const rotation = spin.interpolate({
@@ -174,6 +180,14 @@ const looks = StyleSheet.create({
   },
 })
 
+function pickTurnMilliseconds(isMotionReduced: boolean): number {
+  if (isMotionReduced) {
+    return CALM_TURN_MILLISECONDS
+  }
+
+  return TURN_MILLISECONDS
+}
+
 function readDashOffset(circumference: number, drawn: number): number {
   return circumference * (1 - drawn)
 }
@@ -215,6 +229,10 @@ const SPINNER_SMALL_SIZE = 12
 const SPINNER_DEFAULT_SIZE = 16
 const SPINNER_LARGE_SIZE = 24
 const SPINNER_EXTRA_LARGE_SIZE = 32
+const TURN_MILLISECONDS = 900
+// With reduced motion a quarter arc turns slowly and keeps its length.
+const CALM_TURN_MILLISECONDS = 3000
+const CALM_ARC = 0.25
 const SPIN_START = 0
 const SPIN_END = 1
 const spinnerStroke = 2
