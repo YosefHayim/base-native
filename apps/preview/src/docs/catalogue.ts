@@ -48,6 +48,18 @@ export type CatalogueHref =
   | '/components/file-upload'
   | '/components/flag'
   | '/components/flip-card'
+  | '/components/tape-measure'
+  | '/components/day-ring'
+  | '/components/seat-map'
+  | '/components/thumb-menu'
+  | '/components/offline-outbox'
+  | '/components/permission-preview'
+  | '/components/sort-deck'
+  | '/components/receipt-printer'
+  | '/components/photo-pile'
+  | '/components/journey-line'
+  | '/components/voice-note'
+  | '/components/memory-shelf'
   | '/components/dial'
   | '/components/mood-slider'
   | '/components/bill-splitter'
@@ -131,6 +143,7 @@ export type CatalogueHref =
   | '/components/tags-input'
   | '/components/text-field'
   | '/components/textarea'
+  | '/components/theme-toggle'
   | '/components/timeline'
   | '/components/toast'
   | '/components/toggle'
@@ -273,6 +286,18 @@ export const catalogueEntries: CatalogueEntry[] = [
   createLiveCard('File upload', '/components/file-upload'),
   createLiveCard('Flag', '/components/flag'),
   createLiveCard('Flip card', '/components/flip-card'),
+  createLiveCard('Tape measure', '/components/tape-measure'),
+  createLiveCard('Day ring', '/components/day-ring'),
+  createLiveCard('Seat map', '/components/seat-map'),
+  createLiveCard('Thumb menu', '/components/thumb-menu'),
+  createLiveCard('Offline outbox', '/components/offline-outbox'),
+  createLiveCard('Permission preview', '/components/permission-preview'),
+  createLiveCard('Sort deck', '/components/sort-deck'),
+  createLiveCard('Receipt printer', '/components/receipt-printer'),
+  createLiveCard('Photo pile', '/components/photo-pile'),
+  createLiveCard('Journey line', '/components/journey-line'),
+  createLiveCard('Voice note', '/components/voice-note'),
+  createLiveCard('Memory shelf', '/components/memory-shelf'),
   createLiveCard('Dial', '/components/dial'),
   createLiveCard('Mood slider', '/components/mood-slider'),
   createLiveCard('Bill splitter', '/components/bill-splitter'),
@@ -371,6 +396,7 @@ export const catalogueEntries: CatalogueEntry[] = [
     href: '/components/text-field',
   },
   createLiveCard('Textarea', '/components/textarea'),
+  createLiveCard('Theme toggle', '/components/theme-toggle'),
   createLiveCard('Timeline', '/components/timeline'),
   createLiveCard('Toast', '/components/toast'),
   createLiveCard('Toggle', '/components/toggle'),

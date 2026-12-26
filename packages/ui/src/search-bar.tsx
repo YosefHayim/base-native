@@ -17,7 +17,8 @@ import {
 } from 'react-native'
 
 import { Entrance, type EntrancePreset } from './entrance'
-import { CloseMark, SearchMark } from './marks'
+import { Icon } from './icon'
+import { SearchMark } from './marks'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
@@ -362,7 +363,12 @@ function ClearButton({
       onPress={onPress}
     >
       <View style={looks.clearPlate}>
-        <CloseMark color={theme.background} size={CLEAR_MARK_SIZE} />
+        <Icon
+          color="background"
+          name="close"
+          strokeWidth={CLEAR_MARK_STROKE_WIDTH}
+          width={CLEAR_MARK_SIZE}
+        />
       </View>
     </Pressable>
   )
@@ -370,6 +376,7 @@ function ClearButton({
 
 const MARK_SIZE = 16
 const CLEAR_MARK_SIZE = 10
+const CLEAR_MARK_STROKE_WIDTH = 2.5
 const CLEAR_PLATE_SIZE = 18
 const CANCEL_LANE_WIDTH = 240
 const FOCUS_OUTLINE_ROOM = 4

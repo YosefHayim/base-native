@@ -1,0 +1,110 @@
+{
+  "title": "Theme toggle",
+  "description": "A sun that turns into a moon. The new theme spreads over the whole screen, in one of 29 ways.",
+  "themeLabel": "Change the theme",
+  "showcaseChapter": "Chapter 4",
+  "showcaseTitle": "The last ferry",
+  "showcaseLines": [
+    "Nobody had told Ines that the harbor lights went out at ten. She counted the steps down to the water and stopped at nineteen.",
+    "The ferry was still there, engine low, as if it had been waiting for one more person."
+  ],
+  "showcasePage": "Page 61 of 248",
+  "showcaseLeft": "12 min left",
+  "showcaseGrid": "Ways to change the theme",
+  "showcaseWay": "Change the theme with",
+  "startTitle": "Where it starts",
+  "startNote": "spread names the way. These three begin at the button itself.",
+  "circleName": "A circle",
+  "circleApi": "spread=\"circle\"",
+  "softName": "A soft edge",
+  "softApi": "spread=\"soft-circle\"",
+  "ringsName": "Rings, one after another",
+  "ringsApi": "spread=\"rings\"",
+  "timeTitle": "How long it takes",
+  "timeNote": "duration is in milliseconds. The default is 800.",
+  "quickName": "Quick",
+  "quickApi": "duration={450}",
+  "slowName": "Slow",
+  "slowApi": "duration={1600}",
+  "ownTitle": "Your own button",
+  "ownNote": "useThemeSpread gives the same movement to any control. Phones first cover the screen in the new background color, then show the new theme. Browsers show the new page itself inside the shape.",
+  "ownName": "A plain button, with the sun",
+  "ownApi": "useThemeSpread({ colorMode, onColorModeChange, spread: 'sun' })",
+  "ownDark": "Read in the dark",
+  "ownLight": "Read in the light",
+  "installCommand": "npx base-native add theme-toggle",
+  "manualImport": "import { ThemeToggle } from 'base-native/theme-toggle'",
+  "codeSample": "import { ThemeProvider } from 'base-native/theme-provider'\nimport { type ThemeMode, ThemeToggle } from 'base-native/theme-toggle'\nimport { useState } from 'react'\n\nexport function App() {\n  const [colorMode, setColorMode] = useState<ThemeMode>('light')\n\n  return (\n    <ThemeProvider colorMode={colorMode}>\n      <ThemeToggle\n        colorMode={colorMode}\n        label=\"Change the theme\"\n        spread=\"circle\"\n        onColorModeChange={setColorMode}\n      />\n    </ThemeProvider>\n  )\n}",
+  "api": [
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "What a screen reader says the button does. Required."
+    },
+    {
+      "name": "colorMode",
+      "kind": "light | dark",
+      "notes": "The theme that is on now. Required."
+    },
+    {
+      "name": "onColorModeChange",
+      "kind": "(themeMode: ThemeMode) => void",
+      "notes": "Runs once for every press, with the new theme. Required."
+    },
+    {
+      "name": "spread",
+      "kind": "none | circle | soft-circle | rings",
+      "notes": "How the new theme spreads over the screen. Default none, which changes it at once. The others here begin at the button."
+    },
+    {
+      "name": "spread",
+      "kind": "middle-circle | rectangle | diamond | iris",
+      "notes": "From the middle outward. iris closes from the outside in."
+    },
+    {
+      "name": "spread",
+      "kind": "rise | drop | from-start | from-end | diagonal | corner",
+      "notes": "From an edge or a corner. start and end follow the reading direction."
+    },
+    {
+      "name": "spread",
+      "kind": "doors-open | doors-close | split | blinds | comb | stairs",
+      "notes": "Doors and strips."
+    },
+    {
+      "name": "spread",
+      "kind": "tiles | checkerboard | dots | clock",
+      "notes": "Many small parts, or one hand that goes around."
+    },
+    {
+      "name": "spread",
+      "kind": "wave | sun | eclipse | ink",
+      "notes": "From nature. sun rises for the light theme and sets for the dark one."
+    },
+    {
+      "name": "spread",
+      "kind": "fade | blur",
+      "notes": "Quiet ones, without a shape. On phones blur looks like fade."
+    },
+    {
+      "name": "duration",
+      "kind": "number",
+      "notes": "How long the spread takes, in milliseconds. Default 800. With reduce motion the theme changes at once."
+    },
+    {
+      "name": "lightLabel",
+      "kind": "string",
+      "notes": "What a screen reader adds while the light theme is on. Default Light theme is on."
+    },
+    {
+      "name": "darkLabel",
+      "kind": "string",
+      "notes": "The same for the dark theme. Default Dark theme is on."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the button."
+    }
+  ]
+}

@@ -1,0 +1,148 @@
+import { useEffect, useRef, useState } from 'react'
+import {
+  type KeyDownEvent,
+  Pressable,
+  StyleSheet,
+  Text,
+  View,
+  type ViewInstance,
+} from 'react-native'
+
+import type { Theme } from './theme'
+import { prepareLooks, useLooks, useTheme } from './theme-provider'
+import { ActionIcon, type ThumbMenuAction } from './thumb-menu-disc'
+
+export const LIST_WIDTH = 208
+export const LIST_ROW_HEIGHT = 44
+export const LIST_PADDING = 6
+
+interface ActionListProps {
+  actions: ThumbMenuAction[]
+  label: string
+  onPick: (id: string) => void
+}
+
+// The plain menu for a keyboard or a screen reader.
+export function ActionList({ actions, label, onPick }: ActionListProps) {
+  const looks = useLooks(describeLooks)
+  const theme = useTheme()
+  const rows = useRef(new Map<string, ViewInstance>())
+  const focusedIndex = useRef(0)
+  const [focusedId, setFocusedId] = useState<string | null>(null)
+  const firstId = actions[0]?.id
+
+  useEffect(
+    function focusFirstRow() {
+      if (firstId != null) {
+        rows.current.get(firstId)?.focus()
+      }
+    },
+    [firstId],
+  )
+
+  function focusRow(index: number) {
+    const wrappedIndex = (index + actions.length) % actions.length
+    const action = actions[wrappedIndex]
+
+    if (action == null) {
+      return
+    }
+
+    rows.current.get(action.id)?.focus()
+  }
+
+  function walk(event: KeyDownEvent) {
+    const { key } = event.nativeEvent
+    const targets = new Map([
+      ['ArrowDown', focusedIndex.current + 1],
+      ['ArrowUp', focusedIndex.current - 1],
+      ['Home', 0],
+      ['End', actions.length - 1],
+    ])
+    const target = targets.get(key)
+
+    if (target == null) {
+      return
+    }
+
+    event.preventDefault()
+    focusRow(target)
+  }
+
+  return (
+    <View
+      accessibilityLabel={label}
+      accessibilityRole="menu"
+      onKeyDown={walk}
+      style={looks.card}
+    >
+      {actions.map(function showRow(action, index) {
+        let color = theme.foreground
+
+        if (action.destructive) {
+          color = theme.destructive
+        }
+
+        return (
+          <Pressable
+            accessibilityRole="menuitem"
+            key={action.id}
+            onFocus={function rememberFocus() {
+              focusedIndex.current = index
+              setFocusedId(action.id)
+            }}
+            onPress={function pickRow() {
+              onPick(action.id)
+            }}
+            ref={function rememberRow(row: ViewInstance | null) {
+              if (row != null) {
+                rows.current.set(action.id, row)
+              }
+            }}
+            style={[looks.row, action.id == focusedId && looks.focusedRow]}
+          >
+            <ActionIcon action={action} color={color} />
+
+            <Text numberOfLines={1} style={[looks.words, { color }]}>
+              {action.label}
+            </Text>
+          </Pressable>
+        )
+      })}
+    </View>
+  )
+}
+
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    card: {
+      width: LIST_WIDTH,
+      padding: LIST_PADDING,
+      borderRadius: theme.radiusPanel,
+      borderWidth: 1,
+      borderColor: theme.border,
+      backgroundColor: theme.background,
+      boxShadow: theme.panelShadow,
+    },
+    row: {
+      height: LIST_ROW_HEIGHT,
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 12,
+      paddingHorizontal: 10,
+      borderRadius: theme.radiusMedium,
+    },
+    focusedRow: {
+      backgroundColor: theme.secondary,
+    },
+    words: {
+      flex: 1,
+      fontSize: theme.labelSize,
+      fontWeight: '500',
+    },
+  })
+
+  return looks
+}
+
+prepareLooks(describeLooks)

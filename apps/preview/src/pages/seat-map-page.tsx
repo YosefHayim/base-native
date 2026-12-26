@@ -1,0 +1,23 @@
+import copy from '@/copy/seat-map.json'
+import { ComponentPage } from '@/docs/component-page'
+import { SeatMapPreview } from '@/pages/seat-map-preview'
+import { SeatMapShowcase } from '@/pages/seat-map-showcase'
+
+export function SeatMapPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      previewPath="/preview/seat-map"
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<SeatMapShowcase />}
+      title={copy.title}
+    >
+      <SeatMapPreview />
+    </ComponentPage>
+  )
+}

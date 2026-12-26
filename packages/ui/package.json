@@ -75,6 +75,18 @@
     "./file-icon": "./src/file-icon.tsx",
     "./flag": "./src/flag.tsx",
     "./flip-card": "./src/flip-card.tsx",
+    "./tape-measure": "./src/tape-measure.tsx",
+    "./day-ring": "./src/day-ring.tsx",
+    "./seat-map": "./src/seat-map.tsx",
+    "./thumb-menu": "./src/thumb-menu.tsx",
+    "./offline-outbox": "./src/offline-outbox.tsx",
+    "./permission-preview": "./src/permission-preview.tsx",
+    "./sort-deck": "./src/sort-deck.tsx",
+    "./receipt-printer": "./src/receipt-printer.tsx",
+    "./photo-pile": "./src/photo-pile.tsx",
+    "./journey-line": "./src/journey-line.tsx",
+    "./voice-note": "./src/voice-note.tsx",
+    "./memory-shelf": "./src/memory-shelf.tsx",
     "./dial": "./src/dial.tsx",
     "./mood-slider": "./src/mood-slider.tsx",
     "./bill-splitter": "./src/bill-splitter.tsx",
@@ -209,7 +221,8 @@
     "./floating-button": "./src/floating-button.tsx",
     "./confetti": "./src/confetti.tsx",
     "./chat-input": "./src/chat-input.tsx",
-    "./use-reduced-motion": "./src/use-reduced-motion.ts"
+    "./use-reduced-motion": "./src/use-reduced-motion.ts",
+    "./use-theme-spread": "./src/use-theme-spread.tsx"
   },
   "bin": {
     "base-native": "src/add-component.mjs"

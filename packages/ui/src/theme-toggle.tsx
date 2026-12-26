@@ -1,104 +1,171 @@
+import { useEffect, useId, useRef, useState } from 'react'
 import {
+  Animated,
+  Easing,
+  Platform,
   Pressable,
   type StyleProp,
   StyleSheet,
+  Text,
   type ViewStyle,
 } from 'react-native'
-import Svg, { Circle, Path } from 'react-native-svg'
+import Svg, { Path } from 'react-native-svg'
+
+import { drawSunAndMoon } from './sun-and-moon'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
+import type { ThemeSpread } from './theme-spreads'
+import { useReducedMotion } from './use-reduced-motion'
+import { type ThemeMode, useThemeSpread } from './use-theme-spread'
 
-export type ThemeMode = 'light' | 'dark'
+export { THEME_SPREADS, type ThemeSpread } from './theme-spreads'
+export type { ThemeMode } from './use-theme-spread'
 
 interface ThemeToggleProps {
   label: string
-  onColorModeChange: (themeMode: ThemeMode) => void
   colorMode: ThemeMode
+  onColorModeChange: (themeMode: ThemeMode) => void
+  spread?: ThemeSpread
+  duration?: number
+  lightLabel?: string
+  darkLabel?: string
   style?: StyleProp<ViewStyle>
 }
 
-interface ThemeIconProps {
-  themeMode: ThemeMode
-}
-
-function SunIcon() {
-  const theme = useTheme()
-
-  return (
-    <Svg fill="none" height={16} viewBox="0 0 16 16" width={16}>
-      <Circle
-        cx="8"
-        cy="8"
-        r="2.6"
-        stroke={theme.foreground}
-        strokeWidth={1.5}
-      />
-      <Path
-        d="M8 1.4v1.7M8 12.9v1.7M1.4 8h1.7M12.9 8h1.7M3.3 3.3l1.2 1.2M11.5 11.5l1.2 1.2M3.3 12.7l1.2-1.2M11.5 4.5l1.2-1.2"
-        stroke={theme.foreground}
-        strokeLinecap="round"
-        strokeWidth={1.5}
-      />
-    </Svg>
-  )
-}
-
-function MoonIcon() {
-  const theme = useTheme()
-
-  return (
-    <Svg fill="none" height={16} viewBox="0 0 16 16" width={16}>
-      <Path
-        d="M9.1 2.1a4.8 4.8 0 1 0 4.4 7.2A3.9 3.9 0 0 1 9.1 2.1Z"
-        stroke={theme.foreground}
-        strokeLinejoin="round"
-        strokeWidth={1.5}
-      />
-    </Svg>
-  )
-}
-
-function ThemeIcon({ themeMode }: ThemeIconProps) {
-  const isDark = themeMode == 'dark'
-
-  if (isDark) {
-    return <MoonIcon />
-  }
-
-  return <SunIcon />
+interface SunAndMoonProps {
+  colorMode: ThemeMode
 }
 
 export function ThemeToggle({
   label,
-  onColorModeChange,
   colorMode,
+  onColorModeChange,
+  spread,
+  duration,
+  lightLabel = 'Light theme is on',
+  darkLabel = 'Dark theme is on',
   style,
 }: ThemeToggleProps) {
   const looks = useLooks(describeLooks)
+  const stateLabelId = useId()
+  const stateLabels = { light: lightLabel, dark: darkLabel }
 
-  function handlePress() {
-    const isLight = colorMode == 'light'
-
-    if (isLight) {
-      onColorModeChange('dark')
-
-      return
-    }
-
-    onColorModeChange('light')
-  }
+  const { buttonRef, changeTheme, layer } = useThemeSpread({
+    colorMode,
+    onColorModeChange,
+    spread,
+    duration,
+  })
 
   return (
-    <Pressable
-      accessibilityLabel={label}
-      accessibilityRole="button"
-      onPress={handlePress}
-      style={[looks.hit, style]}
-    >
-      <ThemeIcon themeMode={colorMode} />
-    </Pressable>
+    <>
+      <Pressable
+        accessibilityLabel={label}
+        accessibilityRole="button"
+        aria-describedby={stateLabelId}
+        onPress={changeTheme}
+        ref={buttonRef}
+        style={[looks.hit, style]}
+        {...describeStateOnPhone(stateLabels[colorMode])}
+      >
+        <SunAndMoon colorMode={colorMode} />
+        <Text id={stateLabelId} style={looks.stateLabel}>
+          {stateLabels[colorMode]}
+        </Text>
+      </Pressable>
+
+      {layer}
+    </>
   )
 }
+
+// A browser reads the hidden words the button points to. A phone reads a value.
+function describeStateOnPhone(stateLabel: string) {
+  if (Platform.OS == 'web') {
+    return {}
+  }
+
+  return { accessibilityValue: { text: stateLabel } }
+}
+
+function SunAndMoon({ colorMode }: SunAndMoonProps) {
+  const theme = useTheme()
+  const isMotionReduced = useReducedMotion()
+  const isSettled = useRef(false)
+  const [turned, setTurned] = useState(Number(colorMode == 'dark'))
+  const [turn] = useState(function createTurn() {
+    return new Animated.Value(turned)
+  })
+
+  useEffect(
+    function followTurn() {
+      const follow = turn.addListener(function drawTurn({ value }) {
+        setTurned(value)
+      })
+
+      return function stopFollowing() {
+        turn.removeListener(follow)
+      }
+    },
+    [turn],
+  )
+
+  useEffect(
+    function turnToNewTheme() {
+      const isDark = Number(colorMode == 'dark')
+
+      if (isMotionReduced || isSettled.current == false) {
+        turn.setValue(isDark)
+
+        return
+      }
+
+      const turning = Animated.timing(turn, {
+        toValue: isDark,
+        duration: TURN_MILLISECONDS,
+        easing: Easing.inOut(Easing.cubic),
+        useNativeDriver: false,
+      })
+
+      turning.start()
+    },
+    [colorMode, isMotionReduced, turn],
+  )
+
+  // A page that was built ahead of time learns the saved theme right after it
+  // opens. That is not a change, so the sign does not move for it.
+  useEffect(function settleAfterFirstScreen() {
+    const settling = setTimeout(function settle() {
+      isSettled.current = true
+    }, SETTLE_MILLISECONDS)
+
+    return function stopSettling() {
+      clearTimeout(settling)
+    }
+  }, [])
+
+  const drawing = drawSunAndMoon(turned)
+
+  return (
+    <Svg fill="none" height={16} viewBox="0 0 16 16" width={16}>
+      <Path
+        d={drawing.disc}
+        stroke={theme.foreground}
+        strokeLinejoin="round"
+        strokeWidth={1.5}
+      />
+      <Path
+        d={drawing.rays}
+        stroke={theme.foreground}
+        strokeLinecap="round"
+        strokeWidth={drawing.rayWidth}
+      />
+    </Svg>
+  )
+}
+
+const TURN_MILLISECONDS = 520
+const SETTLE_MILLISECONDS = 100
 
 function describeLooks(theme: Theme) {
   const looks = StyleSheet.create({
@@ -111,6 +178,9 @@ function describeLooks(theme: Theme) {
       borderWidth: 1,
       borderColor: theme.border,
       backgroundColor: theme.background,
+    },
+    stateLabel: {
+      display: 'none',
     },
   })
 
