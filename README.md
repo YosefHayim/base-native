@@ -12,7 +12,7 @@ Flags, icons, charts, and QR codes are paths, so those files use [react-native-s
 
 ## Quick start
 
-Needs [Node.js](https://nodejs.org/), React 19.3.0, and React Native 0.88.1. Install from [npm](https://www.npmjs.com/package/base-native) and copy your first control:
+Needs [Node.js](https://nodejs.org/), React 19.3.1, and React Native 0.89.1. Install from [npm](https://www.npmjs.com/package/base-native) and copy your first control:
 
 ```bash
 npm install base-native
@@ -29,7 +29,7 @@ function SaveButton() {
 }
 ```
 
-You get a primary button. Browse every control in the [gallery](https://yosefhayim.github.io/base-native).
+You get a primary button. Browse every control in the [gallery](https://yosefhayim.github.io/base-native), where each page has a playground, or try your brand on the [theme page](https://yosefhayim.github.io/base-native/theme).
 
 ## Usage
 
@@ -156,7 +156,7 @@ A control is a `View`, `Text`, `Pressable`, or `Modal`. Motion is `Animated`. Th
 
 ## Status and scope
 
-Active. Version **2.0.1** is the current npm release. Peer dependencies are **React 19.3.0 and React Native 0.88.1**. Controls that draw flags, icons, charts, QR codes, and similar artwork use `react-native-svg`.
+Active. Version **3.0.0** is the current npm release. Peer dependencies are **React 19.3.1 and React Native 0.89.1**. Controls that draw flags, icons, charts, QR codes, and similar artwork use `react-native-svg`.
 
 It does not style with Tailwind, and it does not wrap platform controls from SwiftUI or Jetpack Compose.
 
