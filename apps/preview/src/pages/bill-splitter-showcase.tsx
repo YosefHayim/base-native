@@ -1,4 +1,4 @@
-import { BillSplitter } from 'base-native/bill-splitter'
+import { type BillShares, BillSplitter } from 'base-native/bill-splitter'
 import { Button } from 'base-native/button'
 import { theme } from 'base-native/theme'
 import { useState } from 'react'
@@ -11,10 +11,10 @@ const diners = copy.showcaseDiners
 const total = copy.showcaseTotal
 
 export function BillSplitterShowcase() {
-  const [shares, setShares] = useState(readFirstShares)
+  const [shares, setShares] = useState<BillShares>(copy.showcaseShares)
   const [isAsked, setIsAsked] = useState(false)
 
-  const [ownShare = 0] = shares
+  const { you: ownShare = 0 } = shares
   const othersAmount = writeAmount(total - ownShare)
 
   function askTheOthers() {
@@ -43,7 +43,7 @@ export function BillSplitterShowcase() {
 
       <View style={looks.list}>
         {diners.map(function showDiner(diner, dinerIndex) {
-          const share = shares[dinerIndex] ?? 0
+          const share = shares[diner.id] ?? 0
 
           return (
             <View
@@ -104,12 +104,6 @@ function AskButton({ isAsked, othersAmount, onAsk, onChange }: AskButtonProps) {
       />
     </View>
   )
-}
-
-function readFirstShares() {
-  return diners.map(function readShare(diner) {
-    return diner.share
-  })
 }
 
 function writeAmount(cents: number) {

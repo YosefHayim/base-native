@@ -35,6 +35,7 @@ import {
 } from './bill-splitter-places'
 import {
   fitShares,
+  holdsShares,
   isSplitEvenly,
   moveBorder,
   readDraggedShare,
@@ -42,6 +43,7 @@ import {
   readPairTotal,
   splitEvenly,
   writePlainAmount,
+  writeSharesById,
 } from './bill-splitter-shares'
 import { Button } from './button'
 import { useDirection } from './direction'
@@ -63,12 +65,15 @@ export interface BillPerson {
   initials?: string
 }
 
+// The cents each person pays, by the person's id.
+export type BillShares = Readonly<Record<string, number>>
+
 interface BillSplitterProps {
   people: readonly BillPerson[]
   total: number
-  value?: readonly number[]
-  defaultValue?: readonly number[]
-  onValueChange?: (shares: number[]) => void
+  value?: BillShares
+  defaultValue?: BillShares
+  onValueChange?: (shares: BillShares) => void
   step?: number
   label?: string
   evenLabel?: string
@@ -135,9 +140,32 @@ export function BillSplitter({
   const wantedShares = value ?? storedShares
   const shares = useMemo(
     function readShares() {
-      return fitShares(wantedShares, total, people.length)
+      return fitShares(wantedShares, total, people)
     },
-    [wantedShares, total, people.length],
+    [wantedShares, total, people],
+  )
+
+  // The app knows an even split at the start without being told.
+  const sharesKnownToApp = useRef(wantedShares)
+
+  useEffect(
+    function tellAppAboutFittedShares() {
+      const sharesById = writeSharesById(shares, people)
+      const knownShares = sharesKnownToApp.current
+
+      sharesKnownToApp.current = sharesById
+
+      const isKnown =
+        knownShares == null || holdsShares(knownShares, sharesById)
+      const isHeldByApp = value != null && holdsShares(value, sharesById)
+
+      if (isKnown || isHeldByApp) {
+        return
+      }
+
+      onValueChange?.(sharesById)
+    },
+    [shares, people, value, onValueChange],
   )
 
   const { drawnShares, drawShares } = useDrawnShares({
@@ -183,16 +211,16 @@ export function BillSplitter({
   })
 
   function changeShares(nextShares: number[]) {
-    const hasSameShares = nextShares.every(function isSame(share, personIndex) {
-      return share == shares[personIndex]
-    })
+    const shownSharesById = writeSharesById(shares, people)
+    const nextSharesById = writeSharesById(nextShares, people)
 
-    if (disabled || hasSameShares) {
+    if (disabled || holdsShares(shownSharesById, nextSharesById)) {
       return
     }
 
-    setStoredShares(nextShares)
-    onValueChange?.(nextShares)
+    sharesKnownToApp.current = nextSharesById
+    setStoredShares(nextSharesById)
+    onValueChange?.(nextSharesById)
   }
 
   function splitTheSame() {
@@ -542,8 +570,11 @@ function useDrawnShares({ shares, isHolding, isMotionReduced }: DrawnShares) {
   useEffect(
     function glideToShares() {
       const startShares = lastDrawnShares.current
+      const isAlreadyThere = shares.every(function isDrawn(share, personIndex) {
+        return share == startShares[personIndex]
+      })
 
-      if (isHolding || startShares == shares) {
+      if (isHolding || isAlreadyThere) {
         return
       }
 
