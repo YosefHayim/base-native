@@ -1,21 +1,48 @@
 {
   "title": "Icon",
-  "description": "A set of simple line icons that follow the theme colors. Use them in buttons, rows and messages.",
-  "namesTitle": "Registered names",
-  "namesNote": "name picks an icon from the shared registry.",
+  "description": "base-native's own line icons, all drawn by one set of rules. They follow the theme colors, stay sharp at every size, and fit in buttons, rows and tab bars.",
+  "searchLabel": "Search icons",
+  "sizeLabel": "Size",
+  "thicknessLabel": "Line",
+  "pressHint": "Press an icon to copy its code.",
+  "copyLabel": "Copy",
+  "copied": "Copied",
+  "notCopied": "Not copied",
+  "copyFailed": "Copying did not work. Write the name under the icon in your code.",
+  "emptyTitle": "No icon is called",
+  "emptyLine": "Try one plain word, such as bell or person.",
+  "groupTitles": {
+    "navigation": "Navigation",
+    "actions": "Actions",
+    "state": "State",
+    "people": "People and talk",
+    "places": "Time and place",
+    "money": "Money and shopping",
+    "media": "Media",
+    "files": "Files and devices",
+    "world": "World"
+  },
   "sizesTitle": "Sizes",
   "sizesNote": "width and height default to 24. One value keeps the icon square.",
-  "tonesTitle": "Tones",
+  "linesTitle": "Line thickness",
+  "linesNote": "strokeWidth is measured on the 24 grid, so the line grows and shrinks with the icon.",
+  "tonesTitle": "Colors",
   "tonesNote": "color reads a theme token by default, or takes a literal color.",
   "small": "Small",
   "medium": "Medium",
   "large": "Large",
+  "regular": "Regular",
+  "strong": "Strong",
+  "heavy": "Heavy",
   "foreground": "Foreground",
   "muted": "Muted",
   "destructive": "Destructive",
-  "smallApi": "height={16}\nwidth={16}",
-  "mediumApi": "height={24}\nwidth={24}",
-  "largeApi": "height={32}\nwidth={32}",
+  "smallApi": "width={16}",
+  "mediumApi": "width={24}",
+  "largeApi": "width={32}",
+  "regularApi": "strokeWidth={1.5}",
+  "strongApi": "strokeWidth={2}",
+  "heavyApi": "strokeWidth={2.5}",
   "foregroundApi": "color=\"foreground\"",
   "mutedApi": "color=\"mutedForeground\"",
   "destructiveApi": "color=\"destructive\"",
@@ -26,7 +53,7 @@
     {
       "name": "name",
       "kind": "IconName",
-      "notes": "Required. Picks the registered path."
+      "notes": "Required. Any name from the set above. In right-to-left, external-link, list, log-in, log-out, redo, send and undo turn around. Names with left or right keep their side."
     },
     {
       "name": "color",
@@ -42,10 +69,11 @@
       "name": "height",
       "kind": "number",
       "notes": "Default 24, or the width when only width is set."
+    },
+    {
+      "name": "strokeWidth",
+      "kind": "number",
+      "notes": "Default 1.5. How thick the lines are, on the 24 grid. A small mark on a dark plate often needs 2 or more."
     }
-  ],
-  "showcaseProduct": "House blend, 250 g",
-  "showcasePrice": 14,
-  "showcaseLess": "One bag less",
-  "showcaseMore": "One bag more"
+  ]
 }

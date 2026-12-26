@@ -1,4 +1,4 @@
-import { Icon, type IconName, listIconNames } from 'base-native/icon'
+import { Icon } from 'base-native/icon'
 import { theme } from 'base-native/theme'
 import { StyleSheet, View } from 'react-native'
 
@@ -7,45 +7,47 @@ import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
 interface SizeCase {
   api: string
-  id: string
   name: string
   side: number
+}
+
+interface LineCase {
+  api: string
+  name: string
+  strokeWidth: number
 }
 
 interface ToneCase {
   api: string
   color: string
-  id: string
   name: string
 }
 
-function showName(name: IconName) {
-  const api = `name="${name}"`
-
+function showSize({ api, name, side }: SizeCase) {
   return (
-    <SampleCase key={name} api={api} name={name} span="quarter">
+    <SampleCase key={name} api={api} name={name} span="third">
       <View style={looks.iconWell}>
-        <Icon height={32} name={name} width={32} />
+        <Icon name="calendar" width={side} />
       </View>
     </SampleCase>
   )
 }
 
-function showSize(item: SizeCase) {
+function showLine({ api, name, strokeWidth }: LineCase) {
   return (
-    <SampleCase key={item.id} api={item.api} name={item.name} span="quarter">
+    <SampleCase key={name} api={api} name={name} span="third">
       <View style={looks.iconWell}>
-        <Icon height={item.side} name="search" width={item.side} />
+        <Icon name="bell" strokeWidth={strokeWidth} width={32} />
       </View>
     </SampleCase>
   )
 }
 
-function showTone(item: ToneCase) {
+function showTone({ api, color, name }: ToneCase) {
   return (
-    <SampleCase key={item.id} api={item.api} name={item.name} span="third">
+    <SampleCase key={name} api={api} name={name} span="third">
       <View style={looks.iconWell}>
-        <Icon color={item.color} height={32} name="warning" width={32} />
+        <Icon color={color} name="warning" width={32} />
       </View>
     </SampleCase>
   )
@@ -54,12 +56,12 @@ function showTone(item: ToneCase) {
 export function IconPreview() {
   return (
     <SampleBoard>
-      <SampleGroup note={copy.namesNote} title={copy.namesTitle}>
-        {listIconNames().map(showName)}
-      </SampleGroup>
-
       <SampleGroup note={copy.sizesNote} title={copy.sizesTitle}>
         {SIZE_CASES.map(showSize)}
+      </SampleGroup>
+
+      <SampleGroup note={copy.linesNote} title={copy.linesTitle}>
+        {LINE_CASES.map(showLine)}
       </SampleGroup>
 
       <SampleGroup note={copy.tonesNote} title={copy.tonesTitle}>
@@ -79,43 +81,19 @@ const looks = StyleSheet.create({
 })
 
 const SIZE_CASES: readonly SizeCase[] = [
-  {
-    api: copy.smallApi,
-    id: 'small',
-    name: copy.small,
-    side: 16,
-  },
-  {
-    api: copy.mediumApi,
-    id: 'medium',
-    name: copy.medium,
-    side: 24,
-  },
-  {
-    api: copy.largeApi,
-    id: 'large',
-    name: copy.large,
-    side: 32,
-  },
+  { api: copy.smallApi, name: copy.small, side: 16 },
+  { api: copy.mediumApi, name: copy.medium, side: 24 },
+  { api: copy.largeApi, name: copy.large, side: 32 },
+]
+
+const LINE_CASES: readonly LineCase[] = [
+  { api: copy.regularApi, name: copy.regular, strokeWidth: 1.5 },
+  { api: copy.strongApi, name: copy.strong, strokeWidth: 2 },
+  { api: copy.heavyApi, name: copy.heavy, strokeWidth: 2.5 },
 ]
 
 const TONE_CASES: readonly ToneCase[] = [
-  {
-    api: copy.foregroundApi,
-    color: theme.foreground,
-    id: 'foreground',
-    name: copy.foreground,
-  },
-  {
-    api: copy.mutedApi,
-    color: theme.mutedForeground,
-    id: 'muted',
-    name: copy.muted,
-  },
-  {
-    api: copy.destructiveApi,
-    color: theme.destructive,
-    id: 'destructive',
-    name: copy.destructive,
-  },
+  { api: copy.foregroundApi, color: 'foreground', name: copy.foreground },
+  { api: copy.mutedApi, color: 'mutedForeground', name: copy.muted },
+  { api: copy.destructiveApi, color: 'destructive', name: copy.destructive },
 ]
