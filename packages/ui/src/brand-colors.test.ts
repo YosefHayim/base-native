@@ -65,11 +65,14 @@ describe('a brand color', function brandColor() {
     expect(contrast).toBeGreaterThanOrEqual(3)
   })
 
-  test('that is not written as #rrggbb is refused with a clear message', function refusesIt() {
-    function pickFromName() {
-      pickBrandColors({ brand: 'blue', background: lightPage })
-    }
+  test.each(['blue', '#fff', '#zzzzzz'])(
+    '%s is refused with a clear message',
+    function refusesIt(unreadableColor) {
+      function pickFromIt() {
+        pickBrandColors({ brand: unreadableColor, background: lightPage })
+      }
 
-    expect(pickFromName).toThrow('Write the color like #2563eb')
-  })
+      expect(pickFromIt).toThrow('Write the color like #2563eb')
+    },
+  )
 })

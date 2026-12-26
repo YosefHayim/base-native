@@ -139,12 +139,12 @@
     {
       "name": "design",
       "kind": "centeredBrand | leftBrand | logosBrand01 | logosBrand02",
-      "notes": "Picks a dark brand text or logo section."
+      "notes": "Picks a text or logo section on your brand color."
     },
     {
       "name": "design",
       "kind": "abstractImagesBrand | horizontalCardBrand | verticalCardBrand",
-      "notes": "Picks a dark brand panel or card."
+      "notes": "Picks a panel or card on your brand color."
     },
     {
       "name": "entrance",
