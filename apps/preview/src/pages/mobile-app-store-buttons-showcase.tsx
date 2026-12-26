@@ -2,7 +2,7 @@ import { Button } from 'base-native/button'
 import { MobileAppStoreButton } from 'base-native/mobile-app-store-buttons'
 import { theme } from 'base-native/theme'
 import { useState } from 'react'
-import { Pressable, StyleSheet, Text, View } from 'react-native'
+import { StyleSheet, Text, View } from 'react-native'
 
 import copy from '@/copy/mobile-app-store-buttons.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
@@ -46,24 +46,20 @@ export function MobileAppStoreButtonsShowcase() {
       </View>
 
       <View style={looks.badges}>
-        <Pressable accessibilityRole="button" onPress={handleApple}>
-          <MobileAppStoreButton
-            entrance="none"
-            eyebrow={copy.appleStoreEyebrow}
-            size="lg"
-            store="apple-app-store"
-            storeName={copy.appleStoreName}
-          />
-        </Pressable>
-        <Pressable accessibilityRole="button" onPress={handleGoogle}>
-          <MobileAppStoreButton
-            entrance="none"
-            eyebrow={copy.googlePlayEyebrow}
-            size="lg"
-            store="google-play"
-            storeName={copy.googlePlayName}
-          />
-        </Pressable>
+        <MobileAppStoreButton
+          entrance="none"
+          eyebrow={copy.appleStoreEyebrow}
+          store="apple-app-store"
+          storeName={copy.appleStoreName}
+          onPress={handleApple}
+        />
+        <MobileAppStoreButton
+          entrance="none"
+          eyebrow={copy.googlePlayEyebrow}
+          store="google-play"
+          storeName={copy.googlePlayName}
+          onPress={handleGoogle}
+        />
       </View>
     </ShowcaseSheet>
   )
@@ -85,6 +81,8 @@ const looks = StyleSheet.create({
     lineHeight: 22,
   },
   badges: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
     gap: 10,
   },
 })

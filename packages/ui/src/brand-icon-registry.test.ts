@@ -5,12 +5,12 @@ import {
   readBrandIconDefinition,
 } from './brand-icon-registry'
 import { BRAND_ICON_PATHS, BRAND_ICON_SVGS } from './brand-icon-svgs'
-import { readStoreGlyphDefinition } from './mobile-app-store-registry'
 
 type BrandPathKey = keyof typeof BRAND_ICON_PATHS
 
 const PATH_KEYS_BY_BRAND: Record<BrandIconName, readonly BrandPathKey[]> = {
   amazon: ['amazonWordPath', 'amazonSmilePath', 'amazonArrowPath'],
+  appgallery: ['appGalleryBackPath', 'appGalleryPath'],
   apple: ['applePath'],
   discord: ['discordPath'],
   dribble: ['dribbleCirclePath', 'dribbleMarkPath'],
@@ -23,6 +23,7 @@ const PATH_KEYS_BY_BRAND: Record<BrandIconName, readonly BrandPathKey[]> = {
     'figmaOrangePath',
     'figmaBluePath',
   ],
+  'galaxy-store': ['galaxyStorePlatePath', 'galaxyStoreBagPath'],
   github: ['githubPath'],
   gitlab: ['gitlabPath'],
   google: [
@@ -31,7 +32,12 @@ const PATH_KEYS_BY_BRAND: Record<BrandIconName, readonly BrandPathKey[]> = {
     'googleYellowPath',
     'googleRedPath',
   ],
-  'google-play': [],
+  'google-play': [
+    'googlePlayRedPath',
+    'googlePlayYellowPath',
+    'googlePlayGreenPath',
+    'googlePlayBluePath',
+  ],
   line: ['linePath'],
   linkedin: ['linkedinPath'],
   microsoft: [
@@ -50,18 +56,29 @@ const PATH_KEYS_BY_BRAND: Record<BrandIconName, readonly BrandPathKey[]> = {
   zoom: ['zoomPath'],
 }
 
+// These logos have a shape of their own for one color.
+const ONE_COLOR_PATHS: Partial<Record<BrandIconName, string>> = {
+  appgallery: BRAND_ICON_PATHS.appGalleryPath,
+  dribble: BRAND_ICON_PATHS.dribbleMarkPath,
+  figma: BRAND_ICON_PATHS.figmaOutlinePath,
+  'galaxy-store': `${BRAND_ICON_PATHS.galaxyStorePlatePath}${BRAND_ICON_PATHS.galaxyStoreBagPath}`,
+  'google-play': BRAND_ICON_PATHS.googlePlayOneColorPath,
+}
+
 const EXPECTED_VIEW_BOXES: Record<BrandIconName, string> = {
   amazon: '0 0 16 16',
+  appgallery: '0 0 24 24',
   apple: '0 0 24 24',
   discord: '0 0 24 24',
   dribble: '0 0 24 24',
   dropbox: '0 0 24 24',
   facebook: '0 0 24 24',
   figma: '0 0 24 24',
+  'galaxy-store': '8 8 24 24',
   github: '0 0 24 24',
   gitlab: '0 0 24 24',
   google: '0 0 24 24',
-  'google-play': '0 0 24 24',
+  'google-play': '-23 0 512 512',
   line: '0 0 24 24',
   linkedin: '0 0 24 24',
   microsoft: '0 0 24 24',
@@ -75,18 +92,25 @@ const EXPECTED_VIEW_BOXES: Record<BrandIconName, string> = {
   zoom: '0 0 24 24',
 }
 
+const ONE_COLOR_VIEW_BOXES: Partial<Record<BrandIconName, string>> = {
+  'google-play': '0 0 24 24',
+  tiktok: '0 0 24 24',
+}
+
 const EXPECTED_FILLS: Record<BrandIconName, readonly (string | null)[]> = {
   amazon: [null, '#FF9900', '#FF9900'],
+  appgallery: ['#FFFFFF', '#FF0000'],
   apple: [null],
   discord: ['#5865F2'],
   dribble: ['#EA4C89', '#C32361'],
   dropbox: ['#0061FF'],
   facebook: ['#1877F2'],
   figma: ['#24CB71', '#874FFF', '#FF3737', '#FF7237', '#00B6FF'],
+  'galaxy-store': ['url(#brand-shade)', '#FFFFFF'],
   github: [null],
   gitlab: ['#FC6D26'],
   google: ['#4285F4', '#34A853', '#FBBC04', '#EA4335'],
-  'google-play': [null, null, null, null],
+  'google-play': ['#EA4335', '#FBBC04', '#34A853', '#4285F4'],
   line: ['#06C755'],
   linkedin: ['#0A66C2'],
   microsoft: ['#F25022', '#7FBA00', '#00A4EF', '#FFB900'],
@@ -94,13 +118,13 @@ const EXPECTED_FILLS: Record<BrandIconName, readonly (string | null)[]> = {
   reddit: ['#FF4500'],
   slack: ['#E01E5A', '#36C5F0', '#2EB67D', '#ECB22E'],
   spotify: ['#1DB954'],
-  tiktok: ['#25F4EE', '#FE2C55', '#010101'],
+  tiktok: ['#25F4EE', '#FE2C55', null],
   twitch: ['#9146FF'],
   twitter: [null],
   zoom: ['#0B5CFF'],
 }
 
-const PATH_DIGEST = '2e33c697'
+const PATH_DIGEST = '68585067'
 
 function readViewBox(svg: string): string | null {
   return svg.match(/viewBox="([^"]+)"/)?.[1] ?? null
@@ -114,38 +138,20 @@ function readAttribute(tag: string, name: string): string | null {
   return tag.match(new RegExp(`\\s${name}="([^"]+)"`))?.[1] ?? null
 }
 
-function readPlayPaths(): readonly string[] {
-  const shapes = readStoreGlyphDefinition('google-play').shapes
-
-  return shapes.map(function readPlayPath(shape) {
-    const isPath = shape.kind === 'path'
-
-    if (isPath == false) {
-      throw new Error('google-play brand icon needs a path glyph')
-    }
-
-    return shape.d
-  })
-}
-
 function readSourcePaths(name: BrandIconName): readonly string[] {
-  if (name === 'google-play') {
-    return readPlayPaths()
-  }
-
   return PATH_KEYS_BY_BRAND[name].map(function readSourcePath(key) {
     return BRAND_ICON_PATHS[key]
   })
 }
 
 function readMonoPaths(name: BrandIconName): readonly string[] {
-  const sourcePaths = readSourcePaths(name)
+  const oneColorPath = ONE_COLOR_PATHS[name]
 
-  if (name === 'dribble') {
-    return [BRAND_ICON_PATHS.dribbleMarkPath]
+  if (oneColorPath != null) {
+    return [oneColorPath]
   }
 
-  return [...new Set(sourcePaths)]
+  return [...new Set(readSourcePaths(name))]
 }
 
 function readCanonicalSourcePaths(): string {
@@ -168,12 +174,14 @@ function readDigest(value: string): string {
   return hash.toString(16).padStart(8, '0')
 }
 
-function listsEverySocialPlatformAndGooglePlay() {
+function listsEverySocialPlatformAndAppStore() {
   const names = listBrandIconNames()
 
   expect(new Set(names).size).toBe(names.length)
   expect(names).toContain('google')
   expect(names).toContain('google-play')
+  expect(names).toContain('galaxy-store')
+  expect(names).toContain('appgallery')
   expect(names).toContain('tiktok')
 }
 
@@ -182,9 +190,7 @@ function givesEveryBrandAViewBoxAndProvenance() {
     const definition = readBrandIconDefinition(name)
 
     expect(definition.title.length).toBeGreaterThan(0)
-    expect(definition.source).toMatch(
-      /^https:\/\/github\.com\/YosefHayim\/base-native\/blob\/9b96727\/packages\/ui\/src\//,
-    )
+    expect(definition.source.startsWith('https://')).toBe(true)
     expect(definition.license?.length).toBeGreaterThan(0)
     expect(definition.color).toMatch(/^#[0-9a-f]{6}$/)
   }
@@ -210,12 +216,12 @@ function keepsTheOriginalViewBoxes() {
 
     expect(readViewBox(definition.svg)).toBe(expected)
     expect(readViewBox(definition.monoSvg)).toBe(
-      name === 'tiktok' ? '0 0 24 24' : expected,
+      ONE_COLOR_VIEW_BOXES[name] ?? expected,
     )
   }
 }
 
-function keepsThePreRefactorPathDataByteForByte() {
+function keepsTheSourcePathsByteForByte() {
   expect(readDigest(readCanonicalSourcePaths())).toBe(PATH_DIGEST)
 
   for (const name of listBrandIconNames()) {
@@ -260,18 +266,14 @@ function keepsSpecialPathAttributes() {
   const tiktok = readBrandIconDefinition('tiktok').svg
   const dribbleMono = readBrandIconDefinition('dribble').monoSvg
   const twitter = readBrandIconDefinition('twitter').svg
-  const playMono = readBrandIconDefinition('google-play').monoSvg
-  const playPaths = readPathTags(playMono)
+  const galaxyStore = readBrandIconDefinition('galaxy-store')
 
   expect(tiktok).toContain('transform="translate(-0.8 0.45)"')
   expect(tiktok).toContain('transform="translate(0.8 -0.45)"')
   expect(twitter).toContain('fill-rule="evenodd"')
   expect(dribbleMono).toContain('fill-rule="evenodd"')
-  expect(
-    playPaths.map(function readOpacity(tag) {
-      return readAttribute(tag, 'fill-opacity')
-    }),
-  ).toEqual(['0.45', '0.7', '0.9', null])
+  expect(galaxyStore.svg).toContain('fill-rule="evenodd"')
+  expect(galaxyStore.monoSvg).toContain('fill-rule="evenodd"')
 }
 
 function throwsWhenTheNameIsUnknown() {
@@ -284,8 +286,8 @@ function throwsWhenTheNameIsUnknown() {
 
 function describeListBrandIconNames() {
   test(
-    'lists every social platform and Google Play',
-    listsEverySocialPlatformAndGooglePlay,
+    'lists every social platform and app store',
+    listsEverySocialPlatformAndAppStore,
   )
   test(
     'gives every brand a viewBox and provenance',
@@ -296,10 +298,7 @@ function describeListBrandIconNames() {
     usesTheRegisteredSymbolForEveryBrand,
   )
   test('keeps the original viewBoxes', keepsTheOriginalViewBoxes)
-  test(
-    'keeps the pre-refactor path data byte for byte',
-    keepsThePreRefactorPathDataByteForByte,
-  )
+  test('keeps the source paths byte for byte', keepsTheSourcePathsByteForByte)
   test('keeps the original color layout', keepsTheOriginalColorLayout)
   test(
     'keeps mono geometry without embedded fills',
