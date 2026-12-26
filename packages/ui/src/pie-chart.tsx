@@ -12,6 +12,7 @@ import Svg, { G, Line, Path, Text as SliceLabel } from 'react-native-svg'
 import { Entrance, type EntrancePreset } from './entrance'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
+import { type GlideChange, mixAmounts, mixNumbers, useGlide } from './use-glide'
 
 export interface PieSlice {
   amount: number
@@ -56,9 +57,20 @@ interface LabelSpot {
   startTop: number
 }
 
+// How the slices stand at one moment.
+interface PieMoment {
+  // The part of the whole that every slice takes.
+  shares: readonly number[]
+  // How well its name can be seen, from 0 to 1.
+  nameStrengths: readonly number[]
+  // How far the whole pie is open, from 0 to 1.
+  opened: number
+}
+
 interface DrawnSlice {
   amount: number
   strength: number
+  nameStrength: number
   name: string
   path: string
   spot: LabelSpot
@@ -126,7 +138,7 @@ function PieChartNames({ isVisible, slices }: PieChartNamesProps) {
         }
 
         return (
-          <G key={slice.name}>
+          <G key={slice.name} opacity={slice.nameStrength}>
             <Line
               stroke={theme.primaryInk}
               strokeOpacity={slice.strength}
@@ -202,14 +214,10 @@ export function PieChart({
   const looks = useLooks(describeLooks)
   const theme = useTheme()
   const widestSide = readChartSide(layout)
-  const [side, setSide] = useState(widestSide)
+  const [side, setSide] = useState(0)
 
   function measureSide(event: LayoutChangeEvent) {
-    const roomWidth = event.nativeEvent.layout.width
-
-    if (roomWidth > 0) {
-      setSide(Math.min(roomWidth, widestSide))
-    }
+    setSide(event.nativeEvent.layout.width)
   }
 
   const callerLook = StyleSheet.flatten(style)
@@ -225,28 +233,34 @@ export function PieChart({
   const innerRadius = readInnerRadius(layout, outerRadius)
   const center = side / 2
 
-  const amounts = slices.map(readSliceAmount)
-  const turns = readSliceAngles(amounts)
+  // Nothing is drawn at a guessed size. The room is there from the start.
+  const isMeasured = side > 0
+  const target = describePie(slices)
+  const moment = useGlide({
+    start: { ...target, opened: 0 },
+    target,
+    mix: mixPies,
+    ready: isMeasured,
+  })
+  const turns = readSliceAngles(moment.shares)
   const chartLabel = readChartLabel(slices)
 
   const isLabeled = layout == 'labeled'
   const isLegend = layout == 'legend'
 
-  function drawSlice(slice: PieSlice, sliceIndex: number): DrawnSlice | null {
-    const turn = turns[sliceIndex]
-
-    const isTurnMissing = turn == null
-
-    if (isTurnMissing) {
-      return null
+  // A slice that was taken away has no name any more, but still closes.
+  function drawSlice(turn: SliceTurn, sliceIndex: number): DrawnSlice {
+    const slice = slices[sliceIndex] ?? {
+      name: `gone-${sliceIndex}`,
+      amount: 0,
     }
 
     const geometry: SliceGeometry = {
       center,
-      endDegrees: turn.endDegrees,
+      endDegrees: turn.endDegrees * moment.opened,
       innerRadius,
       outerRadius,
-      startDegrees: turn.startDegrees,
+      startDegrees: turn.startDegrees * moment.opened,
     }
 
     const path = readSlicePath(geometry)
@@ -256,26 +270,33 @@ export function PieChart({
     return {
       amount: slice.amount,
       strength,
+      nameStrength: moment.nameStrengths[sliceIndex] ?? 0,
       name: slice.name,
       path,
       spot,
     }
   }
 
-  const drawnSlices = slices.map(drawSlice)
+  const drawnSlices = turns.map(drawSlice)
 
   return (
     <Entrance preset={entrance} style={[looks.chart, boxSpan, style]}>
       <View
         accessibilityLabel={chartLabel}
         accessible={true}
-        onLayout={measureSide}
         style={[looks.drawing, callerRows]}
       >
-        <Svg height={side} width={side}>
-          <PieChartSlices slices={drawnSlices} />
-          <PieChartNames isVisible={isLabeled} slices={drawnSlices} />
-        </Svg>
+        <View
+          onLayout={measureSide}
+          style={[looks.square, { maxWidth: widestSide }]}
+        >
+          {isMeasured && (
+            <Svg height={side} width={side}>
+              <PieChartSlices slices={drawnSlices} />
+              <PieChartNames isVisible={isLabeled} slices={drawnSlices} />
+            </Svg>
+          )}
+        </View>
 
         <PieChartLegend isVisible={isLegend} slices={drawnSlices} />
       </View>
@@ -293,6 +314,10 @@ function describeLooks(theme: Theme) {
     drawing: {
       width: '100%',
       flexGrow: 1,
+    },
+    square: {
+      width: '100%',
+      aspectRatio: 1,
     },
     legend: {
       gap: theme.captionGap,
@@ -592,6 +617,33 @@ function readInnerRadius(layout: PieChartLayout, outerRadius: number): number {
   }
 
   return 0
+}
+
+function describePie(slices: readonly PieSlice[]): PieMoment {
+  const amounts = slices.map(readSliceAmount)
+  const total = Math.max(amounts.reduce(addAmount, 0), Number.EPSILON)
+
+  return {
+    shares: amounts.map(function readShare(amount) {
+      return amount / total
+    }),
+    nameStrengths: slices.map(function showName() {
+      return 1
+    }),
+    opened: 1,
+  }
+}
+
+function mixPies({ from, to, share }: GlideChange<PieMoment>): PieMoment {
+  return {
+    shares: mixAmounts({ from: from.shares, to: to.shares, share }),
+    nameStrengths: mixAmounts({
+      from: from.nameStrengths,
+      to: to.nameStrengths,
+      share,
+    }),
+    opened: mixNumbers({ from: from.opened, to: to.opened, share }),
+  }
 }
 
 function readSliceAmount(slice: PieSlice): number {

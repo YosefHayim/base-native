@@ -1,3 +1,4 @@
+import { CrossFade } from 'base-native/cross-fade'
 import { NavBar } from 'base-native/nav-bar'
 import { theme } from 'base-native/theme'
 import { useState } from 'react'
@@ -77,7 +78,9 @@ export function NavBarShowcase() {
           </View>
         </View>
 
-        <View style={looks.body}>{copy.showcaseInvoices.map(showRow)}</View>
+        <CrossFade name="list">
+          <View style={looks.body}>{copy.showcaseInvoices.map(showRow)}</View>
+        </CrossFade>
       </ShowcaseSheet>
     )
   }
@@ -103,11 +106,13 @@ export function NavBarShowcase() {
         </View>
       </View>
 
-      <View style={looks.body}>
-        <Text style={looks.amount}>{openInvoice.amount}</Text>
-        <Text style={looks.client}>{openInvoice.client}</Text>
-        <Text style={looks.status}>{readStatus(openInvoice)}</Text>
-      </View>
+      <CrossFade name={openInvoice.number}>
+        <View style={looks.body}>
+          <Text style={looks.amount}>{openInvoice.amount}</Text>
+          <Text style={looks.client}>{openInvoice.client}</Text>
+          <Text style={looks.status}>{readStatus(openInvoice)}</Text>
+        </View>
+      </CrossFade>
     </ShowcaseSheet>
   )
 }

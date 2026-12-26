@@ -1,4 +1,5 @@
 import { BadgeGroup } from 'base-native/badge-group'
+import { CrossFade } from 'base-native/cross-fade'
 import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
@@ -34,14 +35,16 @@ function NoticeRow({ notice }: { notice: Notice }) {
   }
 
   return (
-    <View style={looks.notice}>
+    <View>
       <BadgeGroup
         badge={pickBadgeWord(isRead)}
         entrance="none"
         label={notice.headline}
         onPress={toggleDetail}
       />
-      {isOpen && <Text style={looks.detail}>{notice.detail}</Text>}
+      <CrossFade name={String(isOpen)}>
+        {isOpen && <Text style={looks.detail}>{notice.detail}</Text>}
+      </CrossFade>
     </View>
   )
 }
@@ -61,10 +64,8 @@ const looks = StyleSheet.create({
     fontWeight: '600',
     letterSpacing: -0.4,
   },
-  notice: {
-    gap: 8,
-  },
   detail: {
+    paddingTop: 8,
     color: theme.mutedForeground,
     fontSize: 13,
     lineHeight: 19,

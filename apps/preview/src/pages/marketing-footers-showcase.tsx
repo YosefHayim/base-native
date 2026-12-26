@@ -1,3 +1,4 @@
+import { CrossFade } from 'base-native/cross-fade'
 import { MarketingFooter } from 'base-native/marketing-footers'
 import { theme } from 'base-native/theme'
 import { useState } from 'react'
@@ -28,18 +29,24 @@ export function MarketingFootersShowcase() {
         layout="large-02"
       />
 
-      {note != '' && (
-        <Text accessibilityLiveRegion="polite" style={looks.note}>
-          {note}
-        </Text>
-      )}
+      <CrossFade name={note} style={looks.noteRoom}>
+        {note != '' && (
+          <Text accessibilityLiveRegion="polite" style={looks.note}>
+            {note}
+          </Text>
+        )}
+      </CrossFade>
     </MarketingSheet>
   )
 }
 
 const looks = StyleSheet.create({
+  // Takes back the gap of the sheet while there is no note.
+  noteRoom: {
+    marginTop: -16,
+  },
   note: {
-    minHeight: 22,
+    paddingTop: 16,
     color: theme.mutedForeground,
     fontSize: 15,
     textAlign: 'center',

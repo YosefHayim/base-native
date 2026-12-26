@@ -19,7 +19,7 @@ export function NoticeBarShowcase() {
   }
 
   return (
-    <ShowcaseSheet>
+    <ShowcaseSheet view={String(isDismissed)}>
       <Text style={looks.title}>{copy.showcaseTitle}</Text>
 
       {isDismissed == false && (

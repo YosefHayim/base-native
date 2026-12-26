@@ -28,6 +28,7 @@ const FINISHES: readonly Finish[] = [
   { runner: 'Hana Novak', time: '47:03', group: 'W 40–49' },
   { runner: 'Sam Okafor', time: '42:26', group: 'M 30–39' },
   { runner: 'Lena Fischer', time: '40:44', group: 'W 30–39' },
+  { runner: 'Omar Haddad', time: '43:19', group: 'M 20–29' },
 ]
 
 const LABELS = {

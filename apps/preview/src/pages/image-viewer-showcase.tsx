@@ -1,3 +1,4 @@
+import { CrossFade } from 'base-native/cross-fade'
 import { ImageViewer, type ViewerPicture } from 'base-native/image-viewer'
 import { theme } from 'base-native/theme'
 import { useState } from 'react'
@@ -51,7 +52,13 @@ export function ImageViewerShowcase() {
         onPress={handleCoverPress}
         style={looks.cover}
       >
-        <Image resizeMode="cover" source={shownAddress} style={looks.picture} />
+        <CrossFade name={shownPicture.label}>
+          <Image
+            resizeMode="cover"
+            source={shownAddress}
+            style={looks.coverPicture}
+          />
+        </CrossFade>
       </Pressable>
 
       <View style={looks.thumbs}>
@@ -92,6 +99,10 @@ const looks = StyleSheet.create({
     overflow: 'hidden',
     borderRadius: theme.radiusLarge,
     backgroundColor: theme.secondary,
+  },
+  coverPicture: {
+    width: '100%',
+    height: 220,
   },
   picture: {
     width: '100%',

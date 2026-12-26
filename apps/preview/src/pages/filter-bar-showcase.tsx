@@ -1,4 +1,5 @@
 import { Button } from 'base-native/button'
+import { CrossFade } from 'base-native/cross-fade'
 import { FilterBar } from 'base-native/filter-bar'
 import { theme } from 'base-native/theme'
 import { useState } from 'react'
@@ -77,27 +78,33 @@ export function FilterBarShowcase() {
           {copy.showcaseMonths.map(showMonth)}
         </FilterBar.Content>
 
-        {hasTravelFilter && (
-          <FilterBar.Clause
-            fieldLabel={copy.showcaseField}
-            onRemove={removeTravelFilter}
-            operatorLabel={copy.operatorIs}
-            pickedLabel={copy.showcasePicked}
-            removeLabel={copy.removeFilter}
-          />
-        )}
+        <CrossFade name={String(hasTravelFilter)} style={looks.filterLine}>
+          <View style={looks.filter}>
+            {hasTravelFilter && (
+              <FilterBar.Clause
+                fieldLabel={copy.showcaseField}
+                onRemove={removeTravelFilter}
+                operatorLabel={copy.operatorIs}
+                pickedLabel={copy.showcasePicked}
+                removeLabel={copy.removeFilter}
+              />
+            )}
 
-        {hasTravelFilter == false && (
-          <Button
-            entrance="none"
-            label={copy.showcaseAddFilter}
-            onPress={addTravelFilter}
-            variant="outline"
-          />
-        )}
+            {hasTravelFilter == false && (
+              <Button
+                entrance="none"
+                label={copy.showcaseAddFilter}
+                onPress={addTravelFilter}
+                variant="outline"
+              />
+            )}
+          </View>
+        </CrossFade>
       </FilterBar.Root>
 
-      <View style={looks.expenses}>{shownExpenses.map(showExpense)}</View>
+      <CrossFade name={`${month} ${hasTravelFilter}`}>
+        <View style={looks.expenses}>{shownExpenses.map(showExpense)}</View>
+      </CrossFade>
 
       <View style={looks.total}>
         <Text style={looks.totalWord}>{copy.showcaseTotal}</Text>
@@ -113,6 +120,12 @@ const looks = StyleSheet.create({
     fontSize: 20,
     fontWeight: '600',
     letterSpacing: -0.4,
+  },
+  filterLine: {
+    width: '100%',
+  },
+  filter: {
+    flexDirection: 'row',
   },
   expenses: {
     gap: 12,

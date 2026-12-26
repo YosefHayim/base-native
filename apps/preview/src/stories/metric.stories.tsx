@@ -3,6 +3,7 @@ import { Metric } from 'base-native/metric'
 import { expect, screen, waitFor } from 'storybook/test'
 
 import copy from '@/copy/metric.json'
+import { MetricShowcase } from '@/pages/metric-showcase'
 
 const weekCounts = [32, 36, 28, 30, 22, 18, 14]
 
@@ -139,7 +140,29 @@ async function openOverflow({ canvas, userEvent }: PlayStep) {
   })
 }
 
+function MetricPeriods() {
+  return <MetricShowcase />
+}
+
+async function changePeriodAndKind({ canvas, userEvent }: PlayStep) {
+  const drawing = canvas.getByRole('img', { name: copy.showcaseLineLabel })
+
+  await userEvent.click(canvas.getByRole('tab', { name: copy.showcaseBars }))
+  await userEvent.click(canvas.getByRole('tab', { name: copy.showcaseYear }))
+
+  await waitFor(function checkOnlyTheYearIsLeft() {
+    expect(canvas.getByText(copy.showcaseYearChange)).toBeVisible()
+    expect(canvas.queryByText(copy.showcaseWeekChange)).toBeNull()
+    expect(drawing.querySelectorAll('rect')).toHaveLength(12)
+  })
+}
+
 export const Simple: Story = {}
+
+export const PeriodAndKind: Story = {
+  render: MetricPeriods,
+  play: changePeriodAndKind,
+}
 
 export const SimpleActions: Story = {
   render: MetricSimpleActions,

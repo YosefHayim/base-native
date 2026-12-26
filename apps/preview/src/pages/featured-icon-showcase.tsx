@@ -18,7 +18,7 @@ export function FeaturedIconShowcase() {
   }
 
   return (
-    <ShowcaseSheet>
+    <ShowcaseSheet view={String(isPaid)}>
       <Invoice isPaid={isPaid} onPress={handleToggle} />
     </ShowcaseSheet>
   )
