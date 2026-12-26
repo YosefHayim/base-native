@@ -17,7 +17,7 @@ const positions = [
 
 const smallScreen: ViewStyle = {
   width: 316,
-  height: 260,
+  height: 240,
   alignItems: 'center',
   justifyContent: 'center',
 }

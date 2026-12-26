@@ -271,6 +271,13 @@ function writeAttribute({ name, value }: PropToWrite, notes: SampleNotes) {
     return [`${name}={`, ...elementLines, '}'].join('\n')
   }
 
+  // TypeScript only accepts 'center' as an alignment when it stands in the JSX.
+  if (name == 'style') {
+    const styleLines = [firstLine, ...otherLines].join('\n')
+
+    return `${name}={${styleLines}}`
+  }
+
   return `${name}={${writeDataName(name, value, notes)}}`
 }
 
