@@ -1,0 +1,18 @@
+{
+  "title": "Body map",
+  "description": "Press where it hurts or what you trained, on the front and the back.",
+  "exampleTitle": "Example",
+  "exampleNote": "As it starts.",
+  "exampleName": "Default",
+  "exampleApi": "<BodyMap />",
+  "installCommand": "npx base-native add body-map",
+  "manualImport": "import { BodyMap } from 'base-native/body-map'",
+  "codeSample": "import { BodyMap } from 'base-native/body-map'\n\nexport function BodyMapSample() {\n  return <BodyMap />\n}",
+  "api": [
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a width."
+    }
+  ]
+}

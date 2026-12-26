@@ -1,0 +1,14 @@
+import { EmojiPicker } from 'base-native/emoji-picker'
+
+import copy from '@/copy/emoji-picker.json'
+
+import { createPlayground } from '../playground-section/playground'
+
+export const emojiPickerPlayground = createPlayground({
+  control: EmojiPicker,
+  apiRows: copy.api,
+  importsByPath: {
+    'base-native/emoji-picker': { EmojiPicker },
+  },
+  start: <EmojiPicker />,
+})

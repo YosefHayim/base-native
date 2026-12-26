@@ -1,0 +1,18 @@
+{
+  "title": "Choice card",
+  "description": "Pick a plan or an option by pressing its whole card.",
+  "exampleTitle": "Example",
+  "exampleNote": "As it starts.",
+  "exampleName": "Default",
+  "exampleApi": "<ChoiceCard />",
+  "installCommand": "npx base-native add choice-card",
+  "manualImport": "import { ChoiceCard } from 'base-native/choice-card'",
+  "codeSample": "import { ChoiceCard } from 'base-native/choice-card'\n\nexport function ChoiceCardSample() {\n  return <ChoiceCard />\n}",
+  "api": [
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a width."
+    }
+  ]
+}

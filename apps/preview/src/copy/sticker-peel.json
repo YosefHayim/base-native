@@ -1,0 +1,18 @@
+{
+  "title": "Sticker peel",
+  "description": "Peel a sticker off its sheet and put it anywhere.",
+  "exampleTitle": "Example",
+  "exampleNote": "As it starts.",
+  "exampleName": "Default",
+  "exampleApi": "<StickerPeel />",
+  "installCommand": "npx base-native add sticker-peel",
+  "manualImport": "import { StickerPeel } from 'base-native/sticker-peel'",
+  "codeSample": "import { StickerPeel } from 'base-native/sticker-peel'\n\nexport function StickerPeelSample() {\n  return <StickerPeel />\n}",
+  "api": [
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a width."
+    }
+  ]
+}

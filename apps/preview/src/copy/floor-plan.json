@@ -1,0 +1,18 @@
+{
+  "title": "Floor plan",
+  "description": "The rooms of a home, an office or a restaurant, each one to press.",
+  "exampleTitle": "Example",
+  "exampleNote": "As it starts.",
+  "exampleName": "Default",
+  "exampleApi": "<FloorPlan />",
+  "installCommand": "npx base-native add floor-plan",
+  "manualImport": "import { FloorPlan } from 'base-native/floor-plan'",
+  "codeSample": "import { FloorPlan } from 'base-native/floor-plan'\n\nexport function FloorPlanSample() {\n  return <FloorPlan />\n}",
+  "api": [
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a width."
+    }
+  ]
+}

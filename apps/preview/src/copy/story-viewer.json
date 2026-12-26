@@ -1,0 +1,18 @@
+{
+  "title": "Story viewer",
+  "description": "Full-screen moments that move on by themselves, press to go on or back.",
+  "exampleTitle": "Example",
+  "exampleNote": "As it starts.",
+  "exampleName": "Default",
+  "exampleApi": "<StoryViewer />",
+  "installCommand": "npx base-native add story-viewer",
+  "manualImport": "import { StoryViewer } from 'base-native/story-viewer'",
+  "codeSample": "import { StoryViewer } from 'base-native/story-viewer'\n\nexport function StoryViewerSample() {\n  return <StoryViewer />\n}",
+  "api": [
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a width."
+    }
+  ]
+}

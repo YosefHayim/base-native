@@ -1,0 +1,18 @@
+{
+  "title": "Developing photo",
+  "description": "A photo that appears slowly like an instant print while it loads.",
+  "exampleTitle": "Example",
+  "exampleNote": "As it starts.",
+  "exampleName": "Default",
+  "exampleApi": "<DevelopingPhoto />",
+  "installCommand": "npx base-native add developing-photo",
+  "manualImport": "import { DevelopingPhoto } from 'base-native/developing-photo'",
+  "codeSample": "import { DevelopingPhoto } from 'base-native/developing-photo'\n\nexport function DevelopingPhotoSample() {\n  return <DevelopingPhoto />\n}",
+  "api": [
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a width."
+    }
+  ]
+}

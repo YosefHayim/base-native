@@ -1,0 +1,18 @@
+{
+  "title": "Masonry",
+  "description": "Photos of different heights, packed into even columns.",
+  "exampleTitle": "Example",
+  "exampleNote": "As it starts.",
+  "exampleName": "Default",
+  "exampleApi": "<Masonry />",
+  "installCommand": "npx base-native add masonry",
+  "manualImport": "import { Masonry } from 'base-native/masonry'",
+  "codeSample": "import { Masonry } from 'base-native/masonry'\n\nexport function MasonrySample() {\n  return <Masonry />\n}",
+  "api": [
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a width."
+    }
+  ]
+}

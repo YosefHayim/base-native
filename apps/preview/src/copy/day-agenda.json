@@ -1,0 +1,18 @@
+{
+  "title": "Day agenda",
+  "description": "The hours of a day with its appointments, side by side when they overlap.",
+  "exampleTitle": "Example",
+  "exampleNote": "As it starts.",
+  "exampleName": "Default",
+  "exampleApi": "<DayAgenda />",
+  "installCommand": "npx base-native add day-agenda",
+  "manualImport": "import { DayAgenda } from 'base-native/day-agenda'",
+  "codeSample": "import { DayAgenda } from 'base-native/day-agenda'\n\nexport function DayAgendaSample() {\n  return <DayAgenda />\n}",
+  "api": [
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a width."
+    }
+  ]
+}

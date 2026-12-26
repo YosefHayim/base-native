@@ -1,0 +1,18 @@
+{
+  "title": "Week strip",
+  "description": "Pick a day from a row of weeks you swipe.",
+  "exampleTitle": "Example",
+  "exampleNote": "As it starts.",
+  "exampleName": "Default",
+  "exampleApi": "<WeekStrip />",
+  "installCommand": "npx base-native add week-strip",
+  "manualImport": "import { WeekStrip } from 'base-native/week-strip'",
+  "codeSample": "import { WeekStrip } from 'base-native/week-strip'\n\nexport function WeekStripSample() {\n  return <WeekStrip />\n}",
+  "api": [
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a width."
+    }
+  ]
+}

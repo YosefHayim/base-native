@@ -1,0 +1,18 @@
+{
+  "title": "Expanding card",
+  "description": "A card that grows into its own full screen and back.",
+  "exampleTitle": "Example",
+  "exampleNote": "As it starts.",
+  "exampleName": "Default",
+  "exampleApi": "<ExpandingCard />",
+  "installCommand": "npx base-native add expanding-card",
+  "manualImport": "import { ExpandingCard } from 'base-native/expanding-card'",
+  "codeSample": "import { ExpandingCard } from 'base-native/expanding-card'\n\nexport function ExpandingCardSample() {\n  return <ExpandingCard />\n}",
+  "api": [
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a width."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "title": "Emoji picker",
+  "description": "Find an emoji by group or by word, with the ones you use most first.",
+  "exampleTitle": "Example",
+  "exampleNote": "As it starts.",
+  "exampleName": "Default",
+  "exampleApi": "<EmojiPicker />",
+  "installCommand": "npx base-native add emoji-picker",
+  "manualImport": "import { EmojiPicker } from 'base-native/emoji-picker'",
+  "codeSample": "import { EmojiPicker } from 'base-native/emoji-picker'\n\nexport function EmojiPickerSample() {\n  return <EmojiPicker />\n}",
+  "api": [
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a width."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "title": "Cascade picker",
+  "description": "Choose step by step, such as a country, then a city, then an area.",
+  "exampleTitle": "Example",
+  "exampleNote": "As it starts.",
+  "exampleName": "Default",
+  "exampleApi": "<CascadePicker />",
+  "installCommand": "npx base-native add cascade-picker",
+  "manualImport": "import { CascadePicker } from 'base-native/cascade-picker'",
+  "codeSample": "import { CascadePicker } from 'base-native/cascade-picker'\n\nexport function CascadePickerSample() {\n  return <CascadePicker />\n}",
+  "api": [
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a width."
+    }
+  ]
+}

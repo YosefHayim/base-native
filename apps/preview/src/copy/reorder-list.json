@@ -1,0 +1,18 @@
+{
+  "title": "Reorder list",
+  "description": "Hold a row and carry it to its new place.",
+  "exampleTitle": "Example",
+  "exampleNote": "As it starts.",
+  "exampleName": "Default",
+  "exampleApi": "<ReorderList />",
+  "installCommand": "npx base-native add reorder-list",
+  "manualImport": "import { ReorderList } from 'base-native/reorder-list'",
+  "codeSample": "import { ReorderList } from 'base-native/reorder-list'\n\nexport function ReorderListSample() {\n  return <ReorderList />\n}",
+  "api": [
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a width."
+    }
+  ]
+}

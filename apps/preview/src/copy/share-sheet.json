@@ -1,0 +1,18 @@
+{
+  "title": "Share sheet",
+  "description": "People, apps and actions to send something to.",
+  "exampleTitle": "Example",
+  "exampleNote": "As it starts.",
+  "exampleName": "Default",
+  "exampleApi": "<ShareSheet />",
+  "installCommand": "npx base-native add share-sheet",
+  "manualImport": "import { ShareSheet } from 'base-native/share-sheet'",
+  "codeSample": "import { ShareSheet } from 'base-native/share-sheet'\n\nexport function ShareSheetSample() {\n  return <ShareSheet />\n}",
+  "api": [
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a width."
+    }
+  ]
+}

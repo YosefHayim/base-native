@@ -1,0 +1,18 @@
+{
+  "title": "Radio tuner",
+  "description": "A strip you turn to find a station, a price or a mood.",
+  "exampleTitle": "Example",
+  "exampleNote": "As it starts.",
+  "exampleName": "Default",
+  "exampleApi": "<RadioTuner />",
+  "installCommand": "npx base-native add radio-tuner",
+  "manualImport": "import { RadioTuner } from 'base-native/radio-tuner'",
+  "codeSample": "import { RadioTuner } from 'base-native/radio-tuner'\n\nexport function RadioTunerSample() {\n  return <RadioTuner />\n}",
+  "api": [
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a width."
+    }
+  ]
+}

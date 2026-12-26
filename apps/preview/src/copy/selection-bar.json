@@ -1,0 +1,18 @@
+{
+  "title": "Selection bar",
+  "description": "Actions for everything that is selected, with the count.",
+  "exampleTitle": "Example",
+  "exampleNote": "As it starts.",
+  "exampleName": "Default",
+  "exampleApi": "<SelectionBar />",
+  "installCommand": "npx base-native add selection-bar",
+  "manualImport": "import { SelectionBar } from 'base-native/selection-bar'",
+  "codeSample": "import { SelectionBar } from 'base-native/selection-bar'\n\nexport function SelectionBarSample() {\n  return <SelectionBar />\n}",
+  "api": [
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a width."
+    }
+  ]
+}

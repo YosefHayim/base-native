@@ -1,0 +1,18 @@
+{
+  "title": "Pill pack",
+  "description": "A pack of pills you press out of the foil, day by day.",
+  "exampleTitle": "Example",
+  "exampleNote": "As it starts.",
+  "exampleName": "Default",
+  "exampleApi": "<PillPack />",
+  "installCommand": "npx base-native add pill-pack",
+  "manualImport": "import { PillPack } from 'base-native/pill-pack'",
+  "codeSample": "import { PillPack } from 'base-native/pill-pack'\n\nexport function PillPackSample() {\n  return <PillPack />\n}",
+  "api": [
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a width."
+    }
+  ]
+}

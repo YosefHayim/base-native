@@ -1,0 +1,18 @@
+{
+  "title": "Candle timer",
+  "description": "A candle that burns down while you focus, cook or wait.",
+  "exampleTitle": "Example",
+  "exampleNote": "As it starts.",
+  "exampleName": "Default",
+  "exampleApi": "<CandleTimer />",
+  "installCommand": "npx base-native add candle-timer",
+  "manualImport": "import { CandleTimer } from 'base-native/candle-timer'",
+  "codeSample": "import { CandleTimer } from 'base-native/candle-timer'\n\nexport function CandleTimerSample() {\n  return <CandleTimer />\n}",
+  "api": [
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a width."
+    }
+  ]
+}

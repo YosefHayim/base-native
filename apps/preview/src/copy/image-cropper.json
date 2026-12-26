@@ -1,0 +1,18 @@
+{
+  "title": "Image cropper",
+  "description": "Drag and pinch a photo until it sits right in its frame.",
+  "exampleTitle": "Example",
+  "exampleNote": "As it starts.",
+  "exampleName": "Default",
+  "exampleApi": "<ImageCropper />",
+  "installCommand": "npx base-native add image-cropper",
+  "manualImport": "import { ImageCropper } from 'base-native/image-cropper'",
+  "codeSample": "import { ImageCropper } from 'base-native/image-cropper'\n\nexport function ImageCropperSample() {\n  return <ImageCropper />\n}",
+  "api": [
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a width."
+    }
+  ]
+}

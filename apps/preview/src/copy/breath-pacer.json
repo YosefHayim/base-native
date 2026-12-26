@@ -1,0 +1,18 @@
+{
+  "title": "Breath pacer",
+  "description": "A soft shape that opens and closes, to breathe along with.",
+  "exampleTitle": "Example",
+  "exampleNote": "As it starts.",
+  "exampleName": "Default",
+  "exampleApi": "<BreathPacer />",
+  "installCommand": "npx base-native add breath-pacer",
+  "manualImport": "import { BreathPacer } from 'base-native/breath-pacer'",
+  "codeSample": "import { BreathPacer } from 'base-native/breath-pacer'\n\nexport function BreathPacerSample() {\n  return <BreathPacer />\n}",
+  "api": [
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a width."
+    }
+  ]
+}
