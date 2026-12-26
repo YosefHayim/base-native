@@ -1,0 +1,85 @@
+{
+  "title": "Copy button",
+  "description": "Copies a text and says so with a check for two seconds. On a phone your app does the copying in onCopy, because React Native has no clipboard of its own.",
+  "showcaseTitle": "Welcome to the garden house",
+  "showcaseLine": "For your stay from June 4 to June 9, 2027",
+  "linkLabel": "Invite the others",
+  "link": "harborstays.com/join/7F2K-garden",
+  "linkCopy": "Copy the invitation link",
+  "wifiLabel": "Wi-Fi password",
+  "wifiPassword": "lantern-pear-2027",
+  "wifiCopy": "Copy",
+  "failed": "Copying did not work. Select the words to copy them yourself.",
+  "looksTitle": "Looks",
+  "looksNote": "The button keeps its size when the words change.",
+  "wordsName": "With words",
+  "wordsApi": "label\ncopiedLabel",
+  "wordsText": "GB33 BUKB 2020 1555 5555 55",
+  "wordsLabel": "Copy account number",
+  "wordsCopied": "Number copied",
+  "iconName": "Icon only",
+  "iconApi": "variant=\"icon\"",
+  "iconText": "SPRING-27",
+  "iconLabel": "Copy the code SPRING-27",
+  "sizesName": "Sizes",
+  "sizesApi": "size=\"sm\"\nsize=\"md\"\nsize=\"lg\"",
+  "sizesText": "+44 20 7946 0958",
+  "offName": "Off",
+  "offApi": "disabled",
+  "offLabel": "Copy link",
+  "installCommand": "npx base-native add copy-button",
+  "manualImport": "import { CopyButton } from 'base-native/copy-button'",
+  "codeSample": "import { CopyButton } from 'base-native/copy-button'\n// Phones need a clipboard package: npx expo install expo-clipboard\nimport { setStringAsync } from 'expo-clipboard'\n\nasync function copyOnPhone(text: string) {\n  await setStringAsync(text)\n}\n\nexport function InvitationLink() {\n  return (\n    <CopyButton\n      label=\"Copy link\"\n      text=\"https://harborstays.com/join/7F2K-garden\"\n      onCopy={copyOnPhone}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "text",
+      "kind": "string",
+      "notes": "What gets copied."
+    },
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "Default Copy. On an icon only button, a screen reader says it."
+    },
+    {
+      "name": "copiedLabel",
+      "kind": "string",
+      "notes": "Default Copied. Shown and said for two seconds."
+    },
+    {
+      "name": "variant",
+      "kind": "words | icon",
+      "notes": "Default words."
+    },
+    {
+      "name": "size",
+      "kind": "sm | md | lg",
+      "notes": "Default md."
+    },
+    {
+      "name": "disabled",
+      "kind": "boolean",
+      "notes": "Default false."
+    },
+    {
+      "name": "onCopy",
+      "kind": "(text: string) => void | Promise<void>",
+      "notes": "Copies on a phone, with a clipboard package of your choice. On the web it runs only when the browser cannot copy. Throw when it did not work."
+    },
+    {
+      "name": "onCopyFailed",
+      "kind": "() => void",
+      "notes": "Called when nothing was copied, also on a phone without onCopy. The button then does not say Copied."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside."
+    },
+    {
+      "name": "entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    }
+  ]
+}

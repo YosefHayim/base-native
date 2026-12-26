@@ -19,6 +19,7 @@ import {
 } from 'react-native'
 
 import { CheckMark } from './check-mark'
+import { copyText } from './copy-text'
 import { Entrance, type EntrancePreset } from './entrance'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
@@ -116,14 +117,6 @@ interface CodeBlockCopyButtonProps {
   copiedLabel: string
   onCopy?: (code: string) => void | Promise<void>
   style?: StyleProp<ViewStyle>
-}
-
-interface BrowserClipboardHost {
-  navigator: {
-    clipboard: {
-      writeText: (code: string) => Promise<void>
-    }
-  }
 }
 
 interface CodeBlockContentProps {
@@ -334,66 +327,6 @@ export function CodeBlockActions({ children, style }: CodeBlockActionsProps) {
   return <View style={actionsLook}>{children}</View>
 }
 
-function hasBrowserClipboard(host: object): host is BrowserClipboardHost {
-  if (Platform.OS != 'web') {
-    return false
-  }
-
-  if ('navigator' in host == false) {
-    return false
-  }
-
-  const browser = host.navigator
-
-  if (typeof browser != 'object' || browser == null) {
-    return false
-  }
-
-  if ('clipboard' in browser == false) {
-    return false
-  }
-
-  const clipboard = browser.clipboard
-
-  if (typeof clipboard != 'object' || clipboard == null) {
-    return false
-  }
-
-  return 'writeText' in clipboard && typeof clipboard.writeText == 'function'
-}
-
-export async function copyCode(
-  code: string,
-  onCopy?: (code: string) => void | Promise<void>,
-): Promise<boolean> {
-  const host: object = globalThis
-
-  if (hasBrowserClipboard(host)) {
-    try {
-      await host.navigator.clipboard.writeText(code)
-
-      return true
-    } catch (error) {
-      // The browser can refuse, so the handler still gets its turn.
-      console.error({ error })
-    }
-  }
-
-  if (onCopy == null) {
-    return false
-  }
-
-  try {
-    await onCopy(code)
-
-    return true
-  } catch (error) {
-    console.error({ error })
-
-    return false
-  }
-}
-
 export function CodeBlockCopyButton({
   value: heldCode,
   label,
@@ -430,7 +363,7 @@ export function CodeBlockCopyButton({
   )
 
   async function handleCopyPress() {
-    const didCopy = await copyCode(heldCode, onCopy)
+    const didCopy = await copyText(heldCode, onCopy)
 
     if (didCopy) {
       setIsCopied(true)

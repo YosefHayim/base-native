@@ -1,0 +1,198 @@
+import { Button } from 'base-native/button'
+import { FeatureTour } from 'base-native/feature-tour'
+import { theme } from 'base-native/theme'
+import { type RefObject, useRef, useState } from 'react'
+import { StyleSheet, Text, View, type ViewInstance } from 'react-native'
+
+import copy from '@/copy/feature-tour.json'
+import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
+
+interface TourPartProps {
+  name: string
+  partRef: RefObject<ViewInstance | null>
+}
+
+export function FeatureTourPreview() {
+  return (
+    <SampleBoard>
+      <SampleGroup note={copy.startNote} title={copy.startTitle}>
+        <SampleCase api={copy.plainApi} name={copy.plainName} span="half">
+          <OneStepTour />
+        </SampleCase>
+
+        <SampleCase api={copy.laterApi} name={copy.laterName} span="half">
+          <LaterStepTour />
+        </SampleCase>
+
+        <SampleCase api={copy.wordsApi} name={copy.wordsName} span="half">
+          <GermanTour />
+        </SampleCase>
+      </SampleGroup>
+    </SampleBoard>
+  )
+}
+
+function OneStepTour() {
+  const [isOpen, setIsOpen] = useState(false)
+  const exportPart = useRef<ViewInstance>(null)
+
+  function handleStart() {
+    setIsOpen(true)
+  }
+
+  return (
+    <View style={looks.example}>
+      <TourPart name={copy.plainButton} partRef={exportPart} />
+
+      <Button
+        entrance="none"
+        label={copy.plainStart}
+        onPress={handleStart}
+        size="small"
+        variant="outline"
+      />
+
+      <FeatureTour
+        doneLabel={copy.plainDone}
+        onOpenChange={setIsOpen}
+        open={isOpen}
+        steps={[
+          {
+            target: exportPart,
+            title: copy.plainStepTitle,
+            text: copy.plainStepText,
+          },
+        ]}
+      />
+    </View>
+  )
+}
+
+function LaterStepTour() {
+  const [isOpen, setIsOpen] = useState(false)
+  const clientsPart = useRef<ViewInstance>(null)
+  const projectsPart = useRef<ViewInstance>(null)
+  const hoursPart = useRef<ViewInstance>(null)
+
+  const [clientsName = '', projectsName = '', hoursName = ''] = copy.laterParts
+  const [clientsStep, projectsStep, hoursStep] = copy.laterSteps
+
+  function handleStart() {
+    setIsOpen(true)
+  }
+
+  if (clientsStep == null || projectsStep == null || hoursStep == null) {
+    return null
+  }
+
+  return (
+    <View style={looks.example}>
+      <View style={looks.parts}>
+        <TourPart name={clientsName} partRef={clientsPart} />
+        <TourPart name={projectsName} partRef={projectsPart} />
+        <TourPart name={hoursName} partRef={hoursPart} />
+      </View>
+
+      <Button
+        entrance="none"
+        label={copy.laterStart}
+        onPress={handleStart}
+        size="small"
+        variant="outline"
+      />
+
+      <FeatureTour
+        defaultStep={1}
+        onOpenChange={setIsOpen}
+        open={isOpen}
+        steps={[
+          { target: clientsPart, ...clientsStep },
+          { target: projectsPart, ...projectsStep },
+          { target: hoursPart, ...hoursStep },
+        ]}
+      />
+    </View>
+  )
+}
+
+function GermanTour() {
+  const [isOpen, setIsOpen] = useState(false)
+  const searchPart = useRef<ViewInstance>(null)
+  const accountPart = useRef<ViewInstance>(null)
+
+  const [searchName = '', accountName = ''] = copy.german.parts
+  const [searchStep, accountStep] = copy.german.steps
+
+  function handleStart() {
+    setIsOpen(true)
+  }
+
+  if (searchStep == null || accountStep == null) {
+    return null
+  }
+
+  return (
+    <View style={looks.example}>
+      <View style={looks.parts}>
+        <TourPart name={searchName} partRef={searchPart} />
+        <TourPart name={accountName} partRef={accountPart} />
+      </View>
+
+      <Button
+        entrance="none"
+        label={copy.german.start}
+        onPress={handleStart}
+        size="small"
+        variant="outline"
+      />
+
+      <FeatureTour
+        backLabel={copy.german.back}
+        describeProgress={writeGermanProgress}
+        doneLabel={copy.german.done}
+        nextLabel={copy.german.next}
+        onOpenChange={setIsOpen}
+        open={isOpen}
+        skipLabel={copy.german.skip}
+        steps={[
+          { target: searchPart, ...searchStep },
+          { target: accountPart, ...accountStep },
+        ]}
+      />
+    </View>
+  )
+}
+
+function TourPart({ name, partRef }: TourPartProps) {
+  return (
+    <View collapsable={false} ref={partRef} style={looks.part}>
+      <Text style={looks.partName}>{name}</Text>
+    </View>
+  )
+}
+
+function writeGermanProgress(stepNumber: number, stepCount: number) {
+  return `${copy.german.progressWord} ${stepNumber}/${stepCount}`
+}
+
+const looks = StyleSheet.create({
+  example: {
+    alignItems: 'center',
+    gap: 20,
+  },
+  parts: {
+    flexDirection: 'row',
+    gap: 8,
+  },
+  part: {
+    paddingHorizontal: 14,
+    paddingVertical: 10,
+    borderRadius: theme.radiusMedium,
+    borderCurve: 'continuous',
+    backgroundColor: theme.accent,
+  },
+  partName: {
+    color: theme.foreground,
+    fontSize: theme.labelSize,
+  },
+})

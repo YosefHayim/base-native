@@ -1,0 +1,114 @@
+{
+  "title": "Marquee",
+  "description": "A row that keeps moving, without a seam. It waits while someone points at it, touches it, or reaches it with the keyboard.",
+  "showcaseTitle": "What guests say",
+  "showcasePlace": "Café Miradouro, Lisbon",
+  "showcaseLabel": "Reviews",
+  "showcaseReviews": [
+    {
+      "id": "ines",
+      "guest": "Inês Duarte",
+      "date": "14 March 2027",
+      "short": "The best table is the one by the stairs.",
+      "whole": "The best table is the one by the stairs. You see the whole river, and nobody hurries you."
+    },
+    {
+      "id": "tom",
+      "guest": "Tom Whitfield",
+      "date": "2 March 2027",
+      "short": "Came for coffee, stayed for lunch.",
+      "whole": "Came for coffee, stayed for lunch. The soup changes every day and costs six euros."
+    },
+    {
+      "id": "yael",
+      "guest": "Yael Mizrahi",
+      "date": "21 February 2027",
+      "short": "They remembered my order.",
+      "whole": "They remembered my order on the second morning. By the third it was on the bar when I came in."
+    },
+    {
+      "id": "kenji",
+      "guest": "Kenji Arai",
+      "date": "9 February 2027",
+      "short": "Quiet before ten, lively after.",
+      "whole": "Quiet before ten, lively after. Bring a book early, bring friends late."
+    }
+  ],
+  "partners": [
+    "Northlight",
+    "Tern & Co",
+    "Osprey Rail",
+    "Mellow",
+    "Fjordbank",
+    "Juniper"
+  ],
+  "partnersLabel": "Partners",
+  "cities": ["Oslo", "Porto"],
+  "citiesLabel": "Cities",
+  "hebrewCities": ["חיפה", "ירושלים", "תל אביב", "באר שבע", "אילת"],
+  "notices": [
+    "Free delivery until 30 June",
+    "New: the travel mug",
+    "Open on Sundays"
+  ],
+  "noticesLabel": "Offers",
+  "speedTitle": "Speed and direction",
+  "speedNote": "speed is in pixels per second. direction is the side the row moves to.",
+  "slowName": "Slow",
+  "slowApi": "speed={20}",
+  "fastName": "Fast, the other way",
+  "fastApi": "speed={90}\ndirection=\"end\"",
+  "contentTitle": "Content",
+  "contentNote": "Put anything in the row. A short row is repeated until it fills the width.",
+  "shortName": "Two words",
+  "shortApi": "gap={48}",
+  "plateName": "On a coloured bar",
+  "plateApi": "edgeColor={theme.primary}\npauseOnHover={false}",
+  "rightToLeftName": "Right to left",
+  "rightToLeftApi": "<DirectionProvider direction=\"rtl\">",
+  "installCommand": "npx base-native add marquee",
+  "manualImport": "import { Marquee } from 'base-native/marquee'",
+  "codeSample": "import { Marquee } from 'base-native/marquee'\nimport { Text } from 'react-native'\n\nexport function PartnerRow() {\n  return (\n    <Marquee gap={40} label=\"Partners\">\n      <Text>Northlight</Text>\n      <Text>Osprey Rail</Text>\n      <Text>Fjordbank</Text>\n    </Marquee>\n  )\n}",
+  "api": [
+    {
+      "name": "children",
+      "kind": "ReactNode",
+      "notes": "What the row holds. It is drawn more than once, and a screen reader and the Tab key only find it once. Required."
+    },
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "The name of the row for a screen reader."
+    },
+    {
+      "name": "speed",
+      "kind": "number",
+      "notes": "Pixels per second. Default 40."
+    },
+    {
+      "name": "direction",
+      "kind": "start | end",
+      "notes": "The side it moves to. Default start: to the left, or to the right in a right-to-left app."
+    },
+    {
+      "name": "gap",
+      "kind": "number",
+      "notes": "Space between the pieces, also where the row starts again. By default the gap of a dialog in your theme."
+    },
+    {
+      "name": "pauseOnHover",
+      "kind": "boolean",
+      "notes": "Whether it waits under the mouse. On by default. It always waits for a finger and for the keyboard."
+    },
+    {
+      "name": "edgeColor",
+      "kind": "string",
+      "notes": "The colour the row fades into at both ends. Use the colour behind it. By default your theme's background."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside."
+    }
+  ]
+}

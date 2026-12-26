@@ -1,0 +1,254 @@
+import { type ReactNode, useEffect, useState } from 'react'
+import {
+  Animated,
+  Easing,
+  Pressable,
+  type StyleProp,
+  StyleSheet,
+  View,
+  type ViewStyle,
+} from 'react-native'
+
+import { canUseNativeDriver } from './native-driver'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks } from './theme-provider'
+import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+
+export type FlipDirection = 'horizontal' | 'vertical'
+
+// React Native's View types omit inert. React Native Web gives it to the element,
+// where it keeps the keyboard and the screen reader out.
+declare module 'react-native' {
+  interface ViewProps {
+    inert?: boolean
+  }
+}
+
+interface FlipCardProps {
+  front: ReactNode
+  back: ReactNode
+  flipped?: boolean
+  defaultFlipped?: boolean
+  onFlippedChange?: (isFlipped: boolean) => void
+  direction?: FlipDirection
+  pressable?: boolean
+  turnLabel?: string
+  turnBackLabel?: string
+  style?: StyleProp<ViewStyle>
+}
+
+interface CardSideProps {
+  children: ReactNode
+  isHidden: boolean
+}
+
+interface SideTurn {
+  turn: Animated.Value
+  direction: FlipDirection
+}
+
+interface PressLabels {
+  isFlipped: boolean
+  turnLabel: string
+  turnBackLabel: string
+}
+
+export function FlipCard({
+  front,
+  back,
+  flipped,
+  defaultFlipped = false,
+  onFlippedChange,
+  direction = 'horizontal',
+  pressable: isPressable = true,
+  turnLabel = 'Show the back',
+  turnBackLabel = 'Show the front',
+  style,
+}: FlipCardProps) {
+  const looks = useLooks(describeLooks)
+  const isMotionReduced = useReducedMotion()
+  const [isTurnedByPress, setIsTurnedByPress] = useState(defaultFlipped)
+  const isFlipped = flipped ?? isTurnedByPress
+  const [turn] = useState(function createTurn() {
+    return new Animated.Value(Number(isFlipped))
+  })
+
+  useEffect(
+    function turnCard() {
+      const turning = Animated.timing(turn, {
+        toValue: Number(isFlipped),
+        duration: pickMotionMilliseconds(isMotionReduced, TURN_MILLISECONDS),
+        easing: Easing.inOut(Easing.cubic),
+        useNativeDriver: canUseNativeDriver(),
+      })
+
+      turning.start()
+    },
+    [isFlipped, isMotionReduced, turn],
+  )
+
+  function handlePress() {
+    const isNowFlipped = isFlipped == false
+
+    setIsTurnedByPress(isNowFlipped)
+
+    if (onFlippedChange != null) {
+      onFlippedChange(isNowFlipped)
+    }
+  }
+
+  return (
+    <View style={[looks.frame, style]}>
+      <View accessibilityLiveRegion="polite" style={looks.sides}>
+        <Animated.View
+          pointerEvents="box-none"
+          style={[looks.sidePlace, describeFrontTurn({ turn, direction })]}
+        >
+          <CardSide isHidden={isFlipped}>{front}</CardSide>
+        </Animated.View>
+
+        <Animated.View
+          pointerEvents="box-none"
+          style={[looks.sidePlace, describeBackTurn({ turn, direction })]}
+        >
+          <CardSide isHidden={isFlipped == false}>{back}</CardSide>
+        </Animated.View>
+      </View>
+
+      {isPressable && (
+        <Pressable
+          accessibilityLabel={pickPressLabel({
+            isFlipped,
+            turnLabel,
+            turnBackLabel,
+          })}
+          accessibilityRole="button"
+          onPress={handlePress}
+          style={looks.pressArea}
+        />
+      )}
+    </View>
+  )
+}
+
+function CardSide({ children, isHidden }: CardSideProps) {
+  const looks = useLooks(describeLooks)
+
+  return (
+    <View
+      aria-hidden={isHidden}
+      inert={isHidden}
+      pointerEvents={pickPointerEvents(isHidden)}
+      style={looks.side}
+    >
+      {children}
+    </View>
+  )
+}
+
+const TURN_MILLISECONDS = 480
+const EYE_DISTANCE = 1100
+
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    frame: {
+      alignSelf: 'stretch',
+    },
+    sides: {
+      flexDirection: 'row',
+      flexGrow: 1,
+    },
+    // The back lies on the front, so the card is as high as its higher side.
+    sidePlace: {
+      width: '100%',
+      flexShrink: 0,
+      marginEnd: '-100%',
+    },
+    side: {
+      flexGrow: 1,
+      minHeight: 160,
+      justifyContent: 'center',
+      padding: theme.dialogPadding,
+      borderWidth: 1,
+      borderColor: theme.border,
+      borderRadius: theme.radiusExtraLarge,
+      borderCurve: 'continuous',
+      backgroundColor: theme.card,
+    },
+    pressArea: {
+      position: 'absolute',
+      top: 0,
+      bottom: 0,
+      start: 0,
+      end: 0,
+      borderRadius: theme.radiusExtraLarge,
+      borderCurve: 'continuous',
+    },
+  })
+
+  return looks
+}
+
+// Each side goes out of sight at the moment the card stands on its edge.
+function describeFrontTurn({ turn, direction }: SideTurn) {
+  const opacity = turn.interpolate({
+    inputRange: [0, 0.5, 0.5001, 1],
+    outputRange: [1, 1, 0, 0],
+  })
+
+  const degrees = turn.interpolate({
+    inputRange: [0, 1],
+    outputRange: ['0deg', '180deg'],
+  })
+
+  return { opacity, transform: describeRotation(direction, degrees) }
+}
+
+function describeBackTurn({ turn, direction }: SideTurn) {
+  const opacity = turn.interpolate({
+    inputRange: [0, 0.5, 0.5001, 1],
+    outputRange: [0, 0, 1, 1],
+  })
+
+  const degrees = turn.interpolate({
+    inputRange: [0, 1],
+    outputRange: ['-180deg', '0deg'],
+  })
+
+  return { opacity, transform: describeRotation(direction, degrees) }
+}
+
+function describeRotation(
+  direction: FlipDirection,
+  degrees: Animated.AnimatedInterpolation<string>,
+) {
+  switch (direction) {
+    case 'horizontal':
+      return [{ perspective: EYE_DISTANCE }, { rotateY: degrees }]
+
+    case 'vertical':
+      return [{ perspective: EYE_DISTANCE }, { rotateX: degrees }]
+  }
+}
+
+function pickPointerEvents(isHidden: boolean): 'none' | 'auto' {
+  if (isHidden) {
+    return 'none'
+  }
+
+  return 'auto'
+}
+
+function pickPressLabel({
+  isFlipped,
+  turnLabel,
+  turnBackLabel,
+}: PressLabels): string {
+  if (isFlipped) {
+    return turnBackLabel
+  }
+
+  return turnLabel
+}
+
+prepareLooks(describeLooks)

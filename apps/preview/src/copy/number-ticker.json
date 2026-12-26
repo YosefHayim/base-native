@@ -1,0 +1,58 @@
+{
+  "title": "Number ticker",
+  "description": "A number whose digits roll to the new value. Use it for an amount that changes while someone looks at it.",
+  "showcaseTitle": "A new roof for the shelter",
+  "showcasePlace": "Riverside Animal Shelter",
+  "showcaseRaised": "raised of $60,000",
+  "showcaseGiversLabel": "people gave",
+  "showcaseGifts": [
+    { "label": "$25", "amount": 25 },
+    { "label": "$100", "amount": 100 },
+    { "label": "$950", "amount": 950 }
+  ],
+  "showcaseGive": "Give",
+  "showcaseRestart": "Start over",
+  "next": "Next number",
+  "formatsTitle": "Formats",
+  "formatsNote": "format turns the number into text. Only its digits roll, the rest stands still.",
+  "priceName": "Price",
+  "priceApi": "format={writePrice}",
+  "shareName": "Share",
+  "shareApi": "format={writeShare}",
+  "balanceName": "Below zero",
+  "balanceApi": "value={-1240}",
+  "sizesTitle": "Sizes",
+  "sizesNote": "size is sm, md, or lg.",
+  "smallName": "Small",
+  "smallApi": "size=\"sm\"",
+  "mediumName": "Medium",
+  "mediumApi": "size=\"md\"",
+  "largeName": "Large",
+  "largeApi": "size=\"lg\"",
+  "sampleAmount": 48250,
+  "installCommand": "npx base-native add number-ticker",
+  "manualImport": "import { NumberTicker } from 'base-native/number-ticker'",
+  "codeSample": "import { Button } from 'base-native/button'\nimport { NumberTicker } from 'base-native/number-ticker'\nimport { useState } from 'react'\nimport { View } from 'react-native'\n\nexport function RaisedAmount() {\n  const [raised, setRaised] = useState(48250)\n\n  function give() {\n    setRaised(raised + 25)\n  }\n\n  return (\n    <View>\n      <NumberTicker value={raised} />\n      <Button label=\"Give $25\" onPress={give} />\n    </View>\n  )\n}",
+  "api": [
+    {
+      "name": "value",
+      "kind": "number",
+      "notes": "The number to show. The digits roll up when it grows and down when it falls. Required."
+    },
+    {
+      "name": "format",
+      "kind": "(value: number) => string",
+      "notes": "Turns the number into the text on the screen, such as a price. By default, commas between the thousands: 48,250."
+    },
+    {
+      "name": "size",
+      "kind": "sm | md | lg",
+      "notes": "Default md."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside."
+    }
+  ]
+}

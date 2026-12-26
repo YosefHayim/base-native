@@ -12,6 +12,7 @@ export type CatalogueHref =
   | '/components/background-pattern'
   | '/components/badge'
   | '/components/badge-group'
+  | '/components/bottom-sheet'
   | '/components/brand-icon'
   | '/components/breadcrumb'
   | '/components/bubble'
@@ -27,7 +28,10 @@ export type CatalogueHref =
   | '/components/combobox'
   | '/components/command'
   | '/components/confetti'
+  | '/components/confirm-slider'
   | '/components/context-menu'
+  | '/components/copy-button'
+  | '/components/countdown'
   | '/components/credit-card'
   | '/components/dialog'
   | '/components/direction'
@@ -35,16 +39,19 @@ export type CatalogueHref =
   | '/components/drawer'
   | '/components/dropdown-menu'
   | '/components/empty'
+  | '/components/feature-tour'
   | '/components/featured-icon'
   | '/components/field'
   | '/components/file-icon'
   | '/components/file-upload'
   | '/components/flag'
+  | '/components/flip-card'
   | '/components/floating-button'
   | '/components/form'
   | '/components/hint'
   | '/components/hover-card'
   | '/components/icon'
+  | '/components/image-comparison'
   | '/components/image-viewer'
   | '/components/index-bar'
   | '/components/input-group'
@@ -52,7 +59,9 @@ export type CatalogueHref =
   | '/components/item'
   | '/components/kbd'
   | '/components/label'
+  | '/components/list-footer'
   | '/components/marker'
+  | '/components/marquee'
   | '/components/masked-field'
   | '/components/menubar'
   | '/components/message'
@@ -61,6 +70,8 @@ export type CatalogueHref =
   | '/components/nav-bar'
   | '/components/navigation-menu'
   | '/components/notice-bar'
+  | '/components/number-keypad'
+  | '/components/number-ticker'
   | '/components/pagination'
   | '/components/play-button'
   | '/components/popover'
@@ -72,10 +83,14 @@ export type CatalogueHref =
   | '/components/rating'
   | '/components/resizable'
   | '/components/scroll-area'
+  | '/components/search-bar'
   | '/components/select'
   | '/components/separator'
   | '/components/sheet'
+  | '/components/show-more'
+  | '/components/shimmer-text'
   | '/components/sidebar'
+  | '/components/signature-pad'
   | '/components/skeleton'
   | '/components/slider'
   | '/components/social-button'
@@ -90,6 +105,7 @@ export type CatalogueHref =
   | '/components/table'
   | '/components/tabs'
   | '/components/tag'
+  | '/components/tags-input'
   | '/components/text-field'
   | '/components/textarea'
   | '/components/timeline'
@@ -115,6 +131,7 @@ export type CatalogueHref =
   | '/components/pie-chart'
   | '/components/section-header'
   | '/components/tree-view'
+  | '/components/typewriter'
   | '/components/gradient-picker'
   | '/components/date-picker'
   | '/components/color-picker'
@@ -187,6 +204,7 @@ export const catalogueEntries: CatalogueEntry[] = [
   createLiveCard('Background pattern', '/components/background-pattern'),
   createLiveCard('Badge', '/components/badge'),
   createLiveCard('Badge group', '/components/badge-group'),
+  createLiveCard('Bottom sheet', '/components/bottom-sheet'),
   createLiveCard('Brand icon', '/components/brand-icon'),
   createLiveCard('Breadcrumb', '/components/breadcrumb'),
   createLiveCard('Bubble', '/components/bubble'),
@@ -207,7 +225,10 @@ export const catalogueEntries: CatalogueEntry[] = [
   createLiveCard('Combobox', '/components/combobox'),
   createLiveCard('Command', '/components/command'),
   createLiveCard('Confetti', '/components/confetti'),
+  createLiveCard('Confirm slider', '/components/confirm-slider'),
   createLiveCard('Context menu', '/components/context-menu'),
+  createLiveCard('Copy button', '/components/copy-button'),
+  createLiveCard('Countdown', '/components/countdown'),
   createLiveCard('Credit card', '/components/credit-card'),
   {
     kind: 'live',
@@ -220,16 +241,19 @@ export const catalogueEntries: CatalogueEntry[] = [
   createLiveCard('Drawer', '/components/drawer'),
   createLiveCard('Dropdown menu', '/components/dropdown-menu'),
   createLiveCard('Empty', '/components/empty'),
+  createLiveCard('Feature tour', '/components/feature-tour'),
   createLiveCard('Featured icon', '/components/featured-icon'),
   createLiveCard('Field', '/components/field'),
   createLiveCard('File icon', '/components/file-icon'),
   createLiveCard('File upload', '/components/file-upload'),
   createLiveCard('Flag', '/components/flag'),
+  createLiveCard('Flip card', '/components/flip-card'),
   createLiveCard('Floating button', '/components/floating-button'),
   createLiveCard('Form', '/components/form'),
   createLiveCard('Hint', '/components/hint'),
   createLiveCard('Hover card', '/components/hover-card'),
   createLiveCard('Icon', '/components/icon'),
+  createLiveCard('Image comparison', '/components/image-comparison'),
   createLiveCard('Image viewer', '/components/image-viewer'),
   createLiveCard('Index bar', '/components/index-bar'),
   createLiveCard('Input group', '/components/input-group'),
@@ -237,7 +261,9 @@ export const catalogueEntries: CatalogueEntry[] = [
   createLiveCard('Item', '/components/item'),
   createLiveCard('Kbd', '/components/kbd'),
   createLiveCard('Label', '/components/label'),
+  createLiveCard('List footer', '/components/list-footer'),
   createLiveCard('Marker', '/components/marker'),
+  createLiveCard('Marquee', '/components/marquee'),
   createLiveCard('Masked field', '/components/masked-field'),
   createLiveCard('Menubar', '/components/menubar'),
   createLiveCard('Message', '/components/message'),
@@ -246,6 +272,8 @@ export const catalogueEntries: CatalogueEntry[] = [
   createLiveCard('Nav bar', '/components/nav-bar'),
   createLiveCard('Navigation menu', '/components/navigation-menu'),
   createLiveCard('Notice bar', '/components/notice-bar'),
+  createLiveCard('Number keypad', '/components/number-keypad'),
+  createLiveCard('Number ticker', '/components/number-ticker'),
   createLiveCard('Pagination', '/components/pagination'),
   createLiveCard('Play button', '/components/play-button'),
   createLiveCard('Popover', '/components/popover'),
@@ -257,10 +285,14 @@ export const catalogueEntries: CatalogueEntry[] = [
   createLiveCard('Rating', '/components/rating'),
   createLiveCard('Resizable', '/components/resizable'),
   createLiveCard('Scroll area', '/components/scroll-area'),
+  createLiveCard('Search bar', '/components/search-bar'),
   createLiveCard('Select', '/components/select'),
   createLiveCard('Separator', '/components/separator'),
   createLiveCard('Sheet', '/components/sheet'),
+  createLiveCard('Show more', '/components/show-more'),
+  createLiveCard('Shimmer text', '/components/shimmer-text'),
   createLiveCard('Sidebar', '/components/sidebar'),
+  createLiveCard('Signature pad', '/components/signature-pad'),
   {
     kind: 'live',
     name: 'Skeleton',
@@ -285,6 +317,7 @@ export const catalogueEntries: CatalogueEntry[] = [
   createLiveCard('Table', '/components/table'),
   createLiveCard('Tabs', '/components/tabs'),
   createLiveCard('Tag', '/components/tag'),
+  createLiveCard('Tags input', '/components/tags-input'),
   {
     kind: 'live',
     name: 'Text field',
@@ -315,6 +348,7 @@ export const catalogueEntries: CatalogueEntry[] = [
   createLiveCard('Pie chart', '/components/pie-chart'),
   createLiveCard('Section header', '/components/section-header'),
   createLiveCard('Tree view', '/components/tree-view'),
+  createLiveCard('Typewriter', '/components/typewriter'),
   createLiveCard('Gradient picker', '/components/gradient-picker'),
   createLiveCard('Date picker', '/components/date-picker'),
   createLiveCard('Color picker', '/components/color-picker'),

@@ -1,0 +1,382 @@
+import { useEffect, useState } from 'react'
+import {
+  Animated,
+  Platform,
+  Pressable,
+  type PressableStateCallbackType,
+  type StyleProp,
+  StyleSheet,
+  Text,
+  View,
+  type ViewStyle,
+} from 'react-native'
+import Svg, { Path, Rect } from 'react-native-svg'
+
+import { Announcement } from './announcement'
+import { CheckMark } from './check-mark'
+import { copyText } from './copy-text'
+import { Entrance, type EntrancePreset } from './entrance'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks, useTheme } from './theme-provider'
+import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+
+export type CopyButtonVariant = 'words' | 'icon'
+export type CopyButtonSize = 'sm' | 'md' | 'lg'
+
+interface CopyButtonProps {
+  text: string
+  label?: string
+  copiedLabel?: string
+  variant?: CopyButtonVariant
+  size?: CopyButtonSize
+  disabled?: boolean
+  onCopy?: (text: string) => void | Promise<void>
+  onCopyFailed?: () => void
+  style?: StyleProp<ViewStyle>
+  entrance?: EntrancePreset
+}
+
+interface CopyGlyphProps {
+  isCopied: boolean
+}
+
+interface TwoSheetsProps {
+  color: string
+}
+
+interface WidthHoldersProps {
+  label: string
+  copiedLabel: string
+}
+
+export function CopyButton({
+  text,
+  label = 'Copy',
+  copiedLabel = 'Copied',
+  variant = 'words',
+  size = 'md',
+  disabled = false,
+  onCopy,
+  onCopyFailed,
+  style,
+  entrance = 'rise',
+}: CopyButtonProps) {
+  const looks = useLooks(describeLooks)
+  const theme = useTheme()
+  const [isCopied, setIsCopied] = useState(false)
+  const [copyCount, setCopyCount] = useState(0)
+  const shownLabel = pickShownLabel(isCopied, label, copiedLabel)
+  const plateLook = pickPlateLook(variant, size, looks)
+  const plateHeight = readPlateHeight(size, theme)
+
+  useEffect(
+    function goBackAfterAWhile() {
+      if (copyCount == 0) {
+        return
+      }
+
+      const copiedTimer = setTimeout(function showCopyAgain() {
+        setIsCopied(false)
+      }, COPIED_MILLISECONDS)
+
+      return function stopWaiting() {
+        clearTimeout(copiedTimer)
+      }
+    },
+    [copyCount],
+  )
+
+  async function handlePress() {
+    const didCopy = await copyText(text, onCopy)
+
+    if (didCopy) {
+      setIsCopied(true)
+      setCopyCount(copyCount + 1)
+      return
+    }
+
+    onCopyFailed?.()
+  }
+
+  function pickPressedLook({ pressed }: PressableStateCallbackType) {
+    if (disabled) {
+      return [plateLook, looks.disabled]
+    }
+
+    if (pressed) {
+      return [plateLook, looks.pressed]
+    }
+
+    return plateLook
+  }
+
+  return (
+    <Entrance preset={entrance} style={style}>
+      <Pressable
+        accessibilityLabel={shownLabel}
+        accessibilityRole="button"
+        accessibilityState={{ disabled }}
+        disabled={disabled}
+        hitSlop={readTouchMargin(plateHeight)}
+        onPress={handlePress}
+        style={pickPressedLook}
+      >
+        <View style={looks.face}>
+          <CopyGlyph isCopied={isCopied} />
+
+          {variant == 'words' && (
+            <Text numberOfLines={1} style={looks.label}>
+              {shownLabel}
+            </Text>
+          )}
+        </View>
+
+        {variant == 'words' && (
+          <WidthHolders copiedLabel={copiedLabel} label={label} />
+        )}
+      </Pressable>
+
+      <Announcement words={pickSpokenWords(isCopied, copiedLabel)} />
+    </Entrance>
+  )
+}
+
+function CopyGlyph({ isCopied }: CopyGlyphProps) {
+  const looks = useLooks(describeLooks)
+  const theme = useTheme()
+  const isMotionReduced = useReducedMotion()
+  const [checkProgress] = useState(function createCheckProgress() {
+    return new Animated.Value(HIDDEN)
+  })
+
+  useEffect(
+    function swapGlyphs() {
+      const swap = Animated.timing(checkProgress, {
+        toValue: readCheckProgress(isCopied),
+        duration: pickMotionMilliseconds(isMotionReduced, SWAP_MILLISECONDS),
+        useNativeDriver: Platform.OS != 'web',
+      })
+
+      swap.start()
+
+      return function stopSwap() {
+        swap.stop()
+      }
+    },
+    [checkProgress, isCopied, isMotionReduced],
+  )
+
+  const sheetsOpacity = checkProgress.interpolate({
+    inputRange: [HIDDEN, SHOWN],
+    outputRange: [SHOWN, HIDDEN],
+  })
+
+  const checkScale = checkProgress.interpolate({
+    inputRange: [HIDDEN, SHOWN],
+    outputRange: [SMALL_CHECK_SCALE, 1],
+  })
+
+  const checkMotion = {
+    opacity: checkProgress,
+    transform: [{ scale: checkScale }],
+  }
+
+  return (
+    <View style={looks.glyph}>
+      <Animated.View style={{ opacity: sheetsOpacity }}>
+        <TwoSheets color={theme.foreground} />
+      </Animated.View>
+
+      <Animated.View style={[looks.check, checkMotion]}>
+        <CheckMark color={theme.primaryInk} />
+      </Animated.View>
+    </View>
+  )
+}
+
+function TwoSheets({ color }: TwoSheetsProps) {
+  return (
+    <Svg fill="none" height={GLYPH_SIDE} viewBox="0 0 16 16" width={GLYPH_SIDE}>
+      <Rect
+        height="8.5"
+        rx="2"
+        stroke={color}
+        strokeWidth={GLYPH_STROKE_WIDTH}
+        width="8.5"
+        x="5.5"
+        y="5.5"
+      />
+      <Path
+        d="M3.4 10.4A1.5 1.5 0 0 1 2 8.9V4a2 2 0 0 1 2-2h4.9a1.5 1.5 0 0 1 1.5 1.4"
+        stroke={color}
+        strokeLinecap="round"
+        strokeWidth={GLYPH_STROKE_WIDTH}
+      />
+    </Svg>
+  )
+}
+
+// Both words hold the width open, so the button keeps its size when they swap.
+function WidthHolders({ label, copiedLabel }: WidthHoldersProps) {
+  const looks = useLooks(describeLooks)
+
+  return (
+    <View aria-hidden={true} style={looks.widthHolders}>
+      <Text style={looks.label}>{label}</Text>
+      <Text style={looks.label}>{copiedLabel}</Text>
+    </View>
+  )
+}
+
+function readPlateHeight(size: CopyButtonSize, theme: Theme): number {
+  switch (size) {
+    case 'sm':
+      return theme.controlHeightSmall
+
+    case 'md':
+      return theme.controlHeight
+
+    case 'lg':
+      return theme.controlHeightLarge
+  }
+}
+
+function pickShownLabel(
+  isCopied: boolean,
+  label: string,
+  copiedLabel: string,
+): string {
+  if (isCopied) {
+    return copiedLabel
+  }
+
+  return label
+}
+
+function pickSpokenWords(isCopied: boolean, copiedLabel: string): string {
+  if (isCopied) {
+    return copiedLabel
+  }
+
+  return ''
+}
+
+function readCheckProgress(isCopied: boolean): number {
+  if (isCopied) {
+    return SHOWN
+  }
+
+  return HIDDEN
+}
+
+function readTouchMargin(plateHeight: number): number {
+  const missingHeight = COMFORTABLE_TOUCH_HEIGHT - plateHeight
+
+  return Math.max(missingHeight / 2, 0)
+}
+
+const COPIED_MILLISECONDS = 2000
+const SWAP_MILLISECONDS = 160
+const HIDDEN = 0
+const SHOWN = 1
+const SMALL_CHECK_SCALE = 0.5
+const GLYPH_SIDE = 16
+const GLYPH_STROKE_WIDTH = 1.5
+const COMFORTABLE_TOUCH_HEIGHT = 44
+
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    plate: {
+      alignItems: 'center',
+      justifyContent: 'center',
+      borderWidth: 1,
+      borderColor: theme.border,
+      borderRadius: theme.radiusMedium,
+      borderCurve: 'continuous',
+      backgroundColor: theme.background,
+    },
+    small: {
+      height: theme.controlHeightSmall,
+      paddingHorizontal: theme.buttonPaddingSmall,
+    },
+    medium: {
+      height: theme.controlHeight,
+      paddingHorizontal: theme.buttonPaddingHorizontal,
+    },
+    large: {
+      height: theme.controlHeightLarge,
+      paddingHorizontal: theme.buttonPaddingLarge,
+    },
+    iconOnly: {
+      aspectRatio: 1,
+      paddingHorizontal: 0,
+      borderColor: theme.transparent,
+      backgroundColor: theme.transparent,
+    },
+    pressed: {
+      backgroundColor: theme.accent,
+      transform: [{ scale: 0.98 }],
+    },
+    disabled: {
+      opacity: theme.disabledOpacity,
+    },
+    face: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: theme.actionGap,
+    },
+    glyph: {
+      width: GLYPH_SIDE,
+      height: GLYPH_SIDE,
+    },
+    check: {
+      position: 'absolute',
+      top: 0,
+      start: 0,
+    },
+    label: {
+      color: theme.foreground,
+      fontSize: theme.labelSize,
+      fontWeight: '500',
+    },
+    widthHolders: {
+      height: 0,
+      overflow: 'hidden',
+      opacity: 0,
+      paddingStart: GLYPH_SIDE + theme.actionGap,
+    },
+  })
+
+  return looks
+}
+
+type Looks = ReturnType<typeof describeLooks>
+
+function pickPlateLook(
+  variant: CopyButtonVariant,
+  size: CopyButtonSize,
+  looks: Looks,
+) {
+  const sizeLook = pickSizeLook(size, looks)
+
+  if (variant == 'icon') {
+    return [looks.plate, sizeLook, looks.iconOnly]
+  }
+
+  return [looks.plate, sizeLook]
+}
+
+function pickSizeLook(size: CopyButtonSize, looks: Looks) {
+  switch (size) {
+    case 'sm':
+      return looks.small
+
+    case 'md':
+      return looks.medium
+
+    case 'lg':
+      return looks.large
+  }
+}
+
+prepareLooks(describeLooks)

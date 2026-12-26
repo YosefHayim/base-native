@@ -1,0 +1,482 @@
+import { type RefObject, useEffect, useRef, useState } from 'react'
+import {
+  ActivityIndicator,
+  Animated,
+  Easing,
+  type LayoutChangeEvent,
+  Pressable,
+  type PressableInstance,
+  type StyleProp,
+  StyleSheet,
+  Text,
+  TextInput,
+  type TextInputInstance,
+  type TextInputKeyPressEvent,
+  View,
+  type ViewStyle,
+} from 'react-native'
+
+import { Entrance, type EntrancePreset } from './entrance'
+import { CloseMark, SearchMark } from './marks'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks, useTheme } from './theme-provider'
+import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+
+export type SearchBarSize = 'sm' | 'md' | 'lg'
+
+type SearchBarPart = 'field' | 'clear' | 'cancel'
+
+interface SearchBarProps {
+  value: string
+  onChangeText: (nextValue: string) => void
+  placeholder?: string
+  label?: string
+  onSubmit?: (value: string) => void
+  onCancel?: () => void
+  showCancel?: boolean
+  cancelLabel?: string
+  clearLabel?: string
+  loading?: boolean
+  loadingLabel?: string
+  disabled?: boolean
+  size?: SearchBarSize
+  entrance?: EntrancePreset
+  style?: StyleProp<ViewStyle>
+}
+
+interface SearchBarMarkProps {
+  loading: boolean
+  loadingLabel: string
+}
+
+interface ClearButtonProps {
+  isShown: boolean
+  label: string
+  onBlur: () => void
+  onFocus: () => void
+  onPress: () => void
+}
+
+interface CancelButtonProps {
+  buttonRef: RefObject<PressableInstance | null>
+  isMounted: boolean
+  label: string
+  onBlur: () => void
+  onFocus: () => void
+  onLayout: (event: LayoutChangeEvent) => void
+  onPress: () => void
+}
+
+const CANCEL_MILLISECONDS = 200
+const CANCEL_WAIT_MILLISECONDS = 80
+
+export function SearchBar({
+  value,
+  onChangeText,
+  placeholder = 'Search',
+  label = placeholder,
+  onSubmit,
+  onCancel,
+  showCancel = true,
+  cancelLabel = 'Cancel',
+  clearLabel = 'Clear search',
+  loading = false,
+  loadingLabel = 'Searching',
+  disabled = false,
+  size = 'md',
+  entrance = 'rise',
+  style,
+}: SearchBarProps) {
+  const theme = useTheme()
+  const looks = useLooks(describeLooks)
+  const isMotionReduced = useReducedMotion()
+
+  const fieldRef = useRef<TextInputInstance | null>(null)
+  const cancelRef = useRef<PressableInstance | null>(null)
+
+  const [focusedPart, setFocusedPart] = useState<SearchBarPart | null>(null)
+  const [isCancelMounted, setIsCancelMounted] = useState(false)
+  const [cancelWidth, setCancelWidth] = useState(0)
+  const [cancelShare] = useState(function createHiddenShare() {
+    return new Animated.Value(0)
+  })
+
+  // The clear and cancel buttons count too: on the web a press on them takes the
+  // focus away from the field.
+  const isCancelShown = showCancel && focusedPart != null
+
+  if (isCancelShown && isCancelMounted == false) {
+    setIsCancelMounted(true)
+  }
+
+  useEffect(
+    function slideCancel() {
+      function unmountHiddenCancel({ finished }: { finished: boolean }) {
+        if (finished && isCancelShown == false) {
+          setIsCancelMounted(false)
+        }
+      }
+
+      Animated.timing(cancelShare, {
+        toValue: Number(isCancelShown),
+        delay: pickCancelDelay(isCancelShown),
+        duration: pickMotionMilliseconds(isMotionReduced, CANCEL_MILLISECONDS),
+        easing: Easing.out(Easing.cubic),
+        // The field gets narrower, and the native driver cannot change a width.
+        useNativeDriver: false,
+      }).start(unmountHiddenCancel)
+    },
+    [cancelShare, isCancelShown, isMotionReduced],
+  )
+
+  function followField() {
+    setFocusedPart('field')
+  }
+
+  function followClear() {
+    setFocusedPart('clear')
+  }
+
+  function followCancel() {
+    setFocusedPart('cancel')
+  }
+
+  function forgetFocus() {
+    setFocusedPart(null)
+  }
+
+  function clearSearch() {
+    onChangeText('')
+    fieldRef.current?.focus()
+  }
+
+  function cancelSearch() {
+    onChangeText('')
+    fieldRef.current?.blur()
+    cancelRef.current?.blur()
+    onCancel?.()
+  }
+
+  function submitSearch() {
+    onSubmit?.(value)
+  }
+
+  function handleKeyPress(event: TextInputKeyPressEvent) {
+    if (event.nativeEvent.key == 'Escape') {
+      cancelSearch()
+    }
+  }
+
+  function measureCancel(event: LayoutChangeEvent) {
+    setCancelWidth(event.nativeEvent.layout.width)
+  }
+
+  function pickFieldLook() {
+    if (focusedPart == 'field') {
+      return looks.fieldFocused
+    }
+
+    return null
+  }
+
+  function pickBarLook() {
+    if (disabled) {
+      return looks.disabled
+    }
+
+    return null
+  }
+
+  const cancelSlotLook = {
+    opacity: cancelShare,
+    width: cancelShare.interpolate({
+      inputRange: [0, 1],
+      outputRange: [0, cancelWidth],
+    }),
+  }
+
+  return (
+    <Entrance preset={entrance} style={[looks.bar, pickBarLook(), style]}>
+      <View style={looks.fieldSlot}>
+        <TextInput
+          accessibilityLabel={label}
+          accessibilityState={{ busy: loading, disabled }}
+          autoCapitalize="none"
+          autoCorrect={false}
+          editable={disabled == false}
+          placeholder={placeholder}
+          placeholderTextColor={theme.mutedForeground}
+          ref={fieldRef}
+          returnKeyType="search"
+          role="searchbox"
+          style={[looks.field, pickSizeLook(size, looks), pickFieldLook()]}
+          value={value}
+          onBlur={forgetFocus}
+          onChangeText={onChangeText}
+          onFocus={followField}
+          onKeyPress={handleKeyPress}
+          onSubmitEditing={submitSearch}
+        />
+
+        <SearchBarMark loading={loading} loadingLabel={loadingLabel} />
+
+        <ClearButton
+          isShown={value != '' && disabled == false}
+          label={clearLabel}
+          onBlur={forgetFocus}
+          onFocus={followClear}
+          onPress={clearSearch}
+        />
+      </View>
+
+      <Animated.View style={[looks.cancelSlot, cancelSlotLook]}>
+        <CancelButton
+          buttonRef={cancelRef}
+          isMounted={isCancelMounted}
+          label={cancelLabel}
+          onBlur={forgetFocus}
+          onFocus={followCancel}
+          onLayout={measureCancel}
+          onPress={cancelSearch}
+        />
+      </Animated.View>
+    </Entrance>
+  )
+}
+
+// Tab or a press on Cancel leaves the field first. The short wait keeps the
+// button in place until the focus arrives.
+function pickCancelDelay(isCancelShown: boolean): number {
+  if (isCancelShown) {
+    return 0
+  }
+
+  return CANCEL_WAIT_MILLISECONDS
+}
+
+function CancelButton({
+  buttonRef,
+  isMounted,
+  label,
+  onBlur,
+  onFocus,
+  onLayout,
+  onPress,
+}: CancelButtonProps) {
+  const looks = useLooks(describeLooks)
+
+  if (isMounted == false) {
+    return null
+  }
+
+  return (
+    <View style={looks.cancelLane}>
+      <View style={looks.cancelRoom} onLayout={onLayout}>
+        <Pressable
+          accessibilityRole="button"
+          ref={buttonRef}
+          style={looks.cancel}
+          onBlur={onBlur}
+          onFocus={onFocus}
+          onPress={onPress}
+        >
+          <Text numberOfLines={1} style={looks.cancelLabel}>
+            {label}
+          </Text>
+        </Pressable>
+      </View>
+    </View>
+  )
+}
+
+function SearchBarMark({ loading, loadingLabel }: SearchBarMarkProps) {
+  const theme = useTheme()
+  const looks = useLooks(describeLooks)
+  const isMotionReduced = useReducedMotion()
+
+  if (loading) {
+    return (
+      <View pointerEvents="none" style={looks.mark}>
+        <ActivityIndicator
+          accessibilityLabel={loadingLabel}
+          animating={isMotionReduced == false}
+          color={theme.mutedForeground}
+          hidesWhenStopped={false}
+          size={MARK_SIZE}
+        />
+      </View>
+    )
+  }
+
+  return (
+    <View aria-hidden pointerEvents="none" style={looks.mark}>
+      <SearchMark color={theme.mutedForeground} size={MARK_SIZE} />
+    </View>
+  )
+}
+
+function ClearButton({
+  isShown,
+  label,
+  onBlur,
+  onFocus,
+  onPress,
+}: ClearButtonProps) {
+  const theme = useTheme()
+  const looks = useLooks(describeLooks)
+
+  if (isShown == false) {
+    return null
+  }
+
+  return (
+    <Pressable
+      accessibilityLabel={label}
+      accessibilityRole="button"
+      hitSlop={theme.actionGap}
+      style={looks.clear}
+      onBlur={onBlur}
+      onFocus={onFocus}
+      onPress={onPress}
+    >
+      <View style={looks.clearPlate}>
+        <CloseMark color={theme.background} size={CLEAR_MARK_SIZE} />
+      </View>
+    </Pressable>
+  )
+}
+
+const MARK_SIZE = 16
+const CLEAR_MARK_SIZE = 10
+const CLEAR_PLATE_SIZE = 18
+const CANCEL_LANE_WIDTH = 240
+const FOCUS_OUTLINE_ROOM = 4
+
+function describeLooks(theme: Theme) {
+  const markRoom = theme.fieldPaddingHorizontal + MARK_SIZE + theme.actionGap
+  const clearRoom = theme.fieldPaddingHorizontal * 2 + CLEAR_PLATE_SIZE
+
+  const looks = StyleSheet.create({
+    bar: {
+      width: '100%',
+      flexDirection: 'row',
+      alignItems: 'center',
+    },
+    disabled: {
+      opacity: theme.disabledOpacity,
+    },
+    fieldSlot: {
+      flex: 1,
+      justifyContent: 'center',
+    },
+    field: {
+      width: '100%',
+      paddingVertical: 0,
+      paddingStart: markRoom,
+      paddingEnd: clearRoom,
+      borderWidth: 1,
+      borderColor: theme.transparent,
+      borderRadius: theme.radiusLarge,
+      borderCurve: 'continuous',
+      backgroundColor: theme.secondary,
+      color: theme.foreground,
+      // The ring below replaces the browser's own focus outline.
+      outlineStyle: 'solid',
+      outlineWidth: 0,
+    },
+    fieldSmall: {
+      height: theme.controlHeightSmall,
+      fontSize: theme.labelSize,
+    },
+    fieldMedium: {
+      height: theme.controlHeight,
+      fontSize: theme.labelSize,
+    },
+    fieldLarge: {
+      height: theme.controlHeightLarge,
+      fontSize: theme.bodySize,
+    },
+    fieldFocused: {
+      borderColor: theme.ring,
+      boxShadow: [
+        {
+          offsetX: 0,
+          offsetY: 0,
+          blurRadius: 0,
+          spreadDistance: theme.focusRingWidth,
+          color: theme.focusRing,
+        },
+      ],
+    },
+    mark: {
+      position: 'absolute',
+      start: theme.fieldPaddingHorizontal,
+    },
+    clear: {
+      position: 'absolute',
+      end: 0,
+      top: 0,
+      bottom: 0,
+      justifyContent: 'center',
+      paddingHorizontal: theme.fieldPaddingHorizontal,
+      borderRadius: theme.radiusLarge,
+    },
+    clearPlate: {
+      alignItems: 'center',
+      justifyContent: 'center',
+      width: CLEAR_PLATE_SIZE,
+      height: CLEAR_PLATE_SIZE,
+      borderRadius: CLEAR_PLATE_SIZE / 2,
+      backgroundColor: theme.mutedForeground,
+    },
+    cancelSlot: {
+      alignSelf: 'stretch',
+      overflow: 'hidden',
+    },
+    // Wider than the slot, so the word keeps its full width while it slides in.
+    cancelLane: {
+      position: 'absolute',
+      start: 0,
+      top: 0,
+      bottom: 0,
+      flexDirection: 'row',
+      width: CANCEL_LANE_WIDTH,
+    },
+    // The slot cuts off what is outside it, so this leaves room for the outline
+    // that a browser draws around a focused button.
+    cancelRoom: {
+      paddingVertical: FOCUS_OUTLINE_ROOM,
+      paddingStart: theme.fieldPaddingHorizontal,
+      paddingEnd: FOCUS_OUTLINE_ROOM,
+    },
+    cancel: {
+      flexGrow: 1,
+      justifyContent: 'center',
+      borderRadius: theme.radiusMedium,
+    },
+    cancelLabel: {
+      color: theme.primaryInk,
+      fontSize: theme.labelSize,
+      fontWeight: '500',
+    },
+  })
+
+  return looks
+}
+
+type Looks = ReturnType<typeof describeLooks>
+
+function pickSizeLook(size: SearchBarSize, looks: Looks) {
+  switch (size) {
+    case 'sm':
+      return looks.fieldSmall
+
+    case 'md':
+      return looks.fieldMedium
+
+    case 'lg':
+      return looks.fieldLarge
+  }
+}
+
+prepareLooks(describeLooks)

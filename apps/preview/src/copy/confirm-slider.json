@@ -1,0 +1,139 @@
+{
+  "title": "Confirm slider",
+  "description": "A button for things that must not happen by accident. A person slides it to the end, or presses it and holds on.",
+  "showcase": {
+    "place": "Osteria Fiume",
+    "table": "Table 12, Friday 14 May 2027",
+    "dishes": [
+      { "name": "2 tagliatelle al ragù", "price": "€37.00" },
+      { "name": "1 burrata with tomatoes", "price": "€14.00" },
+      { "name": "2 glasses of house red", "price": "€13.00" }
+    ],
+    "total": "Total",
+    "totalPrice": "€64.00",
+    "pay": "Slide to pay €64.00",
+    "paying": "Paying",
+    "paid": "Paid. Grazie!",
+    "again": "Show the bill again",
+    "secure": "Visa ending in 0312"
+  },
+  "sampleLabel": "Slide to pay",
+  "sampleDone": "Paid",
+  "waysTitle": "Slide or hold",
+  "waysNote": "Letting go too early sends it back. With a keyboard, both are confirmed by holding Enter.",
+  "slideName": "Slide",
+  "slideApi": "gesture=\"slide\"",
+  "slideTitle": "Fiat 500, two streets away",
+  "slideDetail": "€0.29 a minute from now on",
+  "slideLabel": "Slide to unlock the car",
+  "slideDone": "Car unlocked",
+  "holdName": "Hold",
+  "holdApi": "gesture=\"hold\"",
+  "holdTitle": "14 minutes, €4.06",
+  "holdDetail": "Take your things with you",
+  "holdLabel": "Hold to end the ride",
+  "holdDone": "Ride ended",
+  "deleteTitle": "Deleting",
+  "deleteNote": "The destructive color says that something will be gone.",
+  "deleteHoldName": "Hold to delete",
+  "deleteHoldApi": "gesture=\"hold\"\nvariant=\"destructive\"",
+  "albumTitle": "Lisbon, spring 2027",
+  "albumDetail": "148 photos, shared with 3 people",
+  "albumLabel": "Hold to delete album",
+  "albumDone": "Album deleted",
+  "deleteSlideName": "Slide to delete",
+  "deleteSlideApi": "gesture=\"slide\"\nvariant=\"destructive\"",
+  "accountTitle": "Workspace Studio Marlow",
+  "accountDetail": "12 projects go with it",
+  "accountLabel": "Slide to delete it",
+  "accountDone": "Workspace deleted",
+  "statesTitle": "States",
+  "statesNote": "busy keeps it at the end while the app works. With confirmed set to false it goes back.",
+  "errorName": "Back after an error",
+  "errorApi": "busy={isSending}\nconfirmed={isSent}",
+  "errorTitle": "Hotel Aurora, 3 nights",
+  "errorLabel": "Slide to book room 204",
+  "errorBusy": "Booking",
+  "errorDone": "Room 204 is yours",
+  "errorReady": "The first try fails, the second one works.",
+  "errorFailed": "No answer from the hotel. Slide again.",
+  "busyName": "Busy",
+  "busyApi": "busy busyLabel",
+  "busyLabel": "Sending 2.4 GB",
+  "disabledName": "Disabled",
+  "disabledApi": "disabled",
+  "disabledLabel": "Slide to start the wash",
+  "rtlName": "Right to left",
+  "rtlApi": "<DirectionProvider\n  direction=\"rtl\">",
+  "rtlTitle": "מסעדת הנמל, שולחן 7",
+  "rtlDetail": "186 ₪ כולל שירות",
+  "rtlLabel": "החליקו לתשלום",
+  "rtlDone": "שולם",
+  "again": "Do it again",
+  "againRightToLeft": "שוב",
+  "installCommand": "npx base-native add confirm-slider",
+  "manualImport": "import { ConfirmSlider } from 'base-native/confirm-slider'",
+  "codeSample": "import { ConfirmSlider } from 'base-native/confirm-slider'\nimport { useState } from 'react'\n\nexport function ConfirmSliderSample() {\n  const [isPaid, setIsPaid] = useState(false)\n\n  function pay() {\n    setIsPaid(true)\n  }\n\n  return (\n    <ConfirmSlider\n      confirmed={isPaid}\n      confirmedLabel=\"Paid\"\n      label=\"Slide to pay €64.00\"\n      onConfirm={pay}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "What will happen, and how: Slide to pay €64.00."
+    },
+    {
+      "name": "confirmedLabel",
+      "kind": "string",
+      "notes": "What it says once it is confirmed."
+    },
+    {
+      "name": "onConfirm",
+      "kind": "() => void",
+      "notes": "Runs once, when it is slid to the end or held long enough."
+    },
+    {
+      "name": "gesture",
+      "kind": "slide | hold",
+      "notes": "Default slide. Hold fills in 1.2 seconds while it is pressed."
+    },
+    {
+      "name": "variant",
+      "kind": "primary | destructive",
+      "notes": "Default primary. Use destructive when something will be gone."
+    },
+    {
+      "name": "confirmed",
+      "kind": "boolean",
+      "notes": "Whether it is confirmed. Set it to false to send it back, after an error for example. Without it, it stays confirmed."
+    },
+    {
+      "name": "busy",
+      "kind": "boolean",
+      "notes": "Default false. Stays at the end with a turning mark while the app works."
+    },
+    {
+      "name": "busyLabel",
+      "kind": "string",
+      "notes": "What it says while busy. Default the label."
+    },
+    {
+      "name": "disabled",
+      "kind": "boolean",
+      "notes": "Default false. It cannot be confirmed, and a hold that has started stops."
+    },
+    {
+      "name": "hint",
+      "kind": "string",
+      "notes": "How to confirm, for a screen reader. Default Press and hold Enter to confirm on the web, Double tap to confirm on a phone."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Style on the outside."
+    },
+    {
+      "name": "entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    }
+  ]
+}

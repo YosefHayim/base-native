@@ -1,0 +1,132 @@
+{
+  "title": "Search bar",
+  "description": "A search field for the top of a screen. A clear button appears with the first letter, and Cancel slides in while a person is searching.",
+  "showcase": {
+    "title": "Recipes",
+    "placeholder": "Search 8 recipes",
+    "emptyTitle": "No recipes found",
+    "emptyStart": "Nothing matches",
+    "emptyHint": "Try a dish or one ingredient, such as lemon.",
+    "recipes": [
+      { "name": "Lemon chicken with rice", "detail": "35 min · 4 servings" },
+      { "name": "Tomato and basil soup", "detail": "25 min · 2 servings" },
+      { "name": "Roasted aubergine salad", "detail": "40 min · 2 servings" },
+      { "name": "Lentil curry", "detail": "30 min · 4 servings" },
+      { "name": "Salmon with lemon butter", "detail": "20 min · 2 servings" },
+      { "name": "Mushroom risotto", "detail": "45 min · 4 servings" },
+      { "name": "Black bean tacos", "detail": "15 min · 3 servings" },
+      { "name": "Pear and almond cake", "detail": "60 min · 8 servings" }
+    ]
+  },
+  "sizesTitle": "Sizes",
+  "sizesNote": "size is sm, md or lg. The heights follow the density of your theme.",
+  "smallName": "Small",
+  "smallApi": "size=\"sm\"",
+  "smallPlaceholder": "Search files",
+  "mediumName": "Medium",
+  "mediumApi": "size=\"md\"",
+  "mediumPlaceholder": "Search messages",
+  "largeName": "Large",
+  "largeApi": "size=\"lg\"",
+  "largePlaceholder": "Where to?",
+  "statesTitle": "States",
+  "statesNote": "The magnifier turns into a small wheel while the answers are on their way.",
+  "loadingName": "Loading",
+  "loadingApi": "loading",
+  "loadingValue": "Flights to Lisbon",
+  "loadingLabel": "Looking for flights",
+  "plainName": "Without Cancel",
+  "plainApi": "showCancel={false}",
+  "plainPlaceholder": "Filter 42 invoices",
+  "disabledName": "Disabled",
+  "disabledApi": "disabled",
+  "disabledPlaceholder": "You are offline",
+  "submitTitle": "On submit",
+  "submitNote": "onSubmit runs with the typed words when a person presses Search on the keyboard.",
+  "submitName": "Recent searches",
+  "submitApi": "onSubmit={rememberSearch}\ncancelLabel=\"Done\"",
+  "submitPlaceholder": "Search songs, then press return",
+  "submitCancel": "Done",
+  "recentTitle": "Recent",
+  "recentSearches": ["Night drive", "Bossa nova"],
+  "installCommand": "npx base-native add search-bar",
+  "manualImport": "import { SearchBar } from 'base-native/search-bar'",
+  "codeSample": "import { SearchBar } from 'base-native/search-bar'\nimport { useState } from 'react'\nimport { Text, View } from 'react-native'\n\nconst recipes = ['Lentil curry', 'Mushroom risotto', 'Black bean tacos']\n\nexport function RecipeSearch() {\n  const [typedWords, setTypedWords] = useState('')\n\n  const matchingRecipes = recipes.filter(function isMatch(recipe) {\n    return recipe.toLowerCase().includes(typedWords.toLowerCase())\n  })\n\n  return (\n    <View>\n      <SearchBar\n        placeholder=\"Search recipes\"\n        value={typedWords}\n        onChangeText={setTypedWords}\n      />\n\n      {matchingRecipes.map(function showRecipe(recipe) {\n        return <Text key={recipe}>{recipe}</Text>\n      })}\n    </View>\n  )\n}",
+  "api": [
+    {
+      "name": "value",
+      "kind": "string",
+      "notes": "Required. The typed words."
+    },
+    {
+      "name": "onChangeText",
+      "kind": "(nextValue: string) => void",
+      "notes": "Required. Runs on every letter, and with an empty text after Clear or Cancel."
+    },
+    {
+      "name": "placeholder",
+      "kind": "string",
+      "notes": "Default Search. The hint in the empty field."
+    },
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "Default the placeholder. What a screen reader calls the field."
+    },
+    {
+      "name": "onSubmit",
+      "kind": "(value: string) => void",
+      "notes": "Runs with the typed words when a person presses Search or Enter."
+    },
+    {
+      "name": "onCancel",
+      "kind": "() => void",
+      "notes": "Runs after Cancel or Escape emptied the field and left it."
+    },
+    {
+      "name": "showCancel",
+      "kind": "boolean",
+      "notes": "Default true. Pass false for a field that never shows Cancel."
+    },
+    {
+      "name": "cancelLabel",
+      "kind": "string",
+      "notes": "Default Cancel. The word beside the field."
+    },
+    {
+      "name": "clearLabel",
+      "kind": "string",
+      "notes": "Default Clear search. What a screen reader calls the clear button."
+    },
+    {
+      "name": "loading",
+      "kind": "boolean",
+      "notes": "Default false. Shows a turning wheel in place of the magnifier. Typing still works."
+    },
+    {
+      "name": "loadingLabel",
+      "kind": "string",
+      "notes": "Default Searching. What a screen reader says about the wheel."
+    },
+    {
+      "name": "disabled",
+      "kind": "boolean",
+      "notes": "Default false. Dims the field and stops typing."
+    },
+    {
+      "name": "size",
+      "kind": "sm | md | lg",
+      "notes": "Default md. The height and letter size."
+    },
+    {
+      "name": "entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside."
+    }
+  ]
+}

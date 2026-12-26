@@ -1,0 +1,95 @@
+{
+  "title": "Typewriter",
+  "description": "Text that is typed letter by letter, with a caret. Its full space is kept from the start, so nothing around it jumps.",
+  "showcaseTitle": "Trip to Lisbon",
+  "showcaseTopics": [
+    {
+      "question": "What should I pack?",
+      "answer": [
+        "A light jacket. Evenings by the river drop to 14°.",
+        "Shoes with grip. The pavements in Alfama are polished stone.",
+        "A small bag. Tram 28 is always full."
+      ]
+    },
+    {
+      "question": "Where do we eat on Friday?",
+      "answer": [
+        "Taberna Moderna, 20:00. The table for four is under Noa.",
+        "It is a nine minute walk from the hotel, downhill."
+      ]
+    }
+  ],
+  "showcaseAsk": "Ask",
+  "sampleLine": "Good morning, Maya.",
+  "again": "Type again",
+  "linesTitle": "Lines",
+  "linesNote": "Lines are typed one below the other. With loop they share one place and take turns.",
+  "oneName": "One line",
+  "oneApi": "lines={['Your order is on its way.']}",
+  "oneLines": ["Your order is on its way."],
+  "severalName": "Several lines",
+  "severalApi": "lines={steps}",
+  "severalLines": [
+    "Checked 14 invoices.",
+    "Found one that was paid twice.",
+    "Wrote to the supplier."
+  ],
+  "loopName": "Search suggestions",
+  "loopApi": "loop\nvariant=\"muted\"",
+  "loopLines": [
+    "Trains to Porto on 4 June",
+    "Rooms with a sea view",
+    "Dinner for two near Belém"
+  ],
+  "headlineName": "Headline",
+  "headlineApi": "loop\nsize=\"lg\"",
+  "headlineLines": ["Plan the trip.", "Share the costs.", "Keep the photos."],
+  "speedTitle": "Speed",
+  "speedNote": "lettersPerSecond is 28 unless you say otherwise.",
+  "slowName": "Slow",
+  "slowApi": "lettersPerSecond={10}",
+  "slowLines": ["Breathe in, and out."],
+  "fastName": "Fast",
+  "fastApi": "lettersPerSecond={70}",
+  "fastLines": ["The parcel left Rotterdam at 06:40 and lands at noon."],
+  "installCommand": "npx base-native add typewriter",
+  "manualImport": "import { Typewriter } from 'base-native/typewriter'",
+  "codeSample": "import { Typewriter } from 'base-native/typewriter'\n\nexport function PackingAnswer() {\n  return (\n    <Typewriter\n      lines={[\n        'A light jacket. Evenings by the river drop to 14°.',\n        'Shoes with grip. The pavements are polished stone.',\n      ]}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "lines",
+      "kind": "readonly string[]",
+      "notes": "The lines to type. A screen reader gets all of them at once. Other lines start again from the first letter. Required."
+    },
+    {
+      "name": "loop",
+      "kind": "boolean",
+      "notes": "The lines share one place: each is typed, stays to be read, is erased, and the next one follows. Off by default."
+    },
+    {
+      "name": "lettersPerSecond",
+      "kind": "number",
+      "notes": "How fast it types. Default 28. Erasing is twice as fast."
+    },
+    {
+      "name": "onEnd",
+      "kind": "() => void",
+      "notes": "Runs once, when the last letter is there. Never with loop."
+    },
+    {
+      "name": "size",
+      "kind": "sm | md | lg",
+      "notes": "Default md. lg is a headline."
+    },
+    {
+      "name": "variant",
+      "kind": "default | muted",
+      "notes": "The colour of the letters. muted is the grey of a placeholder. Default default."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside."
+    }
+  ]
+}

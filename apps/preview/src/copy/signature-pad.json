@@ -1,0 +1,119 @@
+{
+  "title": "Signature pad",
+  "description": "A place to sign with a finger or a mouse. The strokes can be saved, shown again and sent as a picture.",
+  "label": "Signature",
+  "showcase": {
+    "title": "Parcel for flat 4B",
+    "detail": "2 boxes from Kettle & Loom",
+    "recipientLabel": "Received by",
+    "recipient": "Lee Bell",
+    "missing": "Sign before you confirm.",
+    "confirm": "Confirm delivery",
+    "deliveredTitle": "Delivered",
+    "deliveredDetail": "14 March 2027, 10:42",
+    "pictureLabel": "Signature of Lee Bell",
+    "again": "Back to the parcel"
+  },
+  "statesTitle": "States",
+  "statesNote": "Empty shows where to sign. A saved signature fits any width.",
+  "emptyName": "Empty",
+  "emptyApi": "label=\"Signature\"",
+  "savedName": "Saved signature",
+  "savedApi": "defaultValue={strokes}",
+  "invalidName": "Missing",
+  "invalidApi": "invalid",
+  "disabledName": "Disabled",
+  "disabledApi": "defaultValue={strokes}\ndisabled",
+  "wordsTitle": "Other words",
+  "wordsNote": "Every word can be replaced, also the ones only a screen reader says.",
+  "wordsName": "Spanish",
+  "wordsApi": "placeholder=\"Firme aquí\"\nundoLabel=\"Deshacer\"\nclearLabel=\"Borrar\"",
+  "spanish": {
+    "label": "Firma",
+    "placeholder": "Firme aquí",
+    "undo": "Deshacer",
+    "clear": "Borrar",
+    "signed": "firmado",
+    "unsigned": "sin firmar"
+  },
+  "installCommand": "npx base-native add signature-pad",
+  "manualImport": "import { SignaturePad } from 'base-native/signature-pad'",
+  "codeSample": "import {\n  SignaturePad,\n  type SignatureStroke,\n  writeSignatureSvg,\n} from 'base-native/signature-pad'\nimport { useState } from 'react'\n\ninterface DeliverySignatureProps {\n  onSigned: (picture: string) => void\n}\n\nexport function DeliverySignature({ onSigned }: DeliverySignatureProps) {\n  const [strokes, setStrokes] = useState<readonly SignatureStroke[]>([])\n\n  function handleEnd(finishedStrokes: readonly SignatureStroke[]) {\n    onSigned(writeSignatureSvg(finishedStrokes))\n  }\n\n  return (\n    <SignaturePad\n      label=\"Signature\"\n      value={strokes}\n      onEnd={handleEnd}\n      onValueChange={setStrokes}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "Required. Read by a screen reader, with signed or not signed after it."
+    },
+    {
+      "name": "value",
+      "kind": "readonly SignatureStroke[]",
+      "notes": "The strokes, when the app holds them. A stroke is a list of points in a box of 600 by 240, so it fits a pad of any width."
+    },
+    {
+      "name": "defaultValue",
+      "kind": "readonly SignatureStroke[]",
+      "notes": "The strokes to start with, when the pad holds them itself. Default none."
+    },
+    {
+      "name": "onValueChange",
+      "kind": "(strokes: readonly SignatureStroke[]) => void",
+      "notes": "Runs after each finished stroke, and after undo and clear."
+    },
+    {
+      "name": "onEnd",
+      "kind": "(strokes: readonly SignatureStroke[]) => void",
+      "notes": "Runs only when the finger or the mouse button is lifted."
+    },
+    {
+      "name": "disabled",
+      "kind": "boolean",
+      "notes": "Default false. Shows the signature, but nobody can sign, undo or clear."
+    },
+    {
+      "name": "invalid",
+      "kind": "boolean",
+      "notes": "Default false. A red border, for a signature that is missing."
+    },
+    {
+      "name": "placeholder",
+      "kind": "string",
+      "notes": "Default Sign here. Stands on the line until the first stroke."
+    },
+    {
+      "name": "undoLabel",
+      "kind": "string",
+      "notes": "Default Undo. Takes back the last stroke."
+    },
+    {
+      "name": "clearLabel",
+      "kind": "string",
+      "notes": "Default Clear. Takes away every stroke."
+    },
+    {
+      "name": "signedLabel",
+      "kind": "string",
+      "notes": "Default signed. Only a screen reader says it."
+    },
+    {
+      "name": "unsignedLabel",
+      "kind": "string",
+      "notes": "Default not signed. Only a screen reader says it."
+    },
+    {
+      "name": "style",
+      "kind": "ViewStyle",
+      "notes": "Goes on the outside. Set a width to make the pad smaller."
+    },
+    {
+      "name": "entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    },
+    {
+      "name": "writeSignatureSvg",
+      "kind": "(strokes, inkColor?: string) => string",
+      "notes": "A function, not a prop. Turns the strokes into the text of an SVG picture. The ink is black by default."
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "title": "List footer",
+  "description": "The end of a long list. It loads the next page, says when that fails, and says when there is nothing left.",
+  "showcaseTitle": "Your orders",
+  "showcaseHint": "Scroll down. The last page fails once.",
+  "showcaseLoading": "Loading older orders",
+  "showcaseError": "No connection.",
+  "showcaseEnd": "That is your first order",
+  "showcaseAgain": "Start again",
+  "orders": [
+    { "name": "Linen apron", "date": "May 28, 2027", "amount": "$38.00" },
+    { "name": "Cast iron pan", "date": "May 14, 2027", "amount": "$72.00" },
+    { "name": "Olive wood board", "date": "May 2, 2027", "amount": "$45.00" },
+    { "name": "Stoneware mugs", "date": "April 19, 2027", "amount": "$56.00" },
+    { "name": "Bread basket", "date": "April 6, 2027", "amount": "$24.00" },
+    { "name": "Pepper mill", "date": "March 22, 2027", "amount": "$41.00" },
+    { "name": "Tea towels", "date": "March 9, 2027", "amount": "$18.00" },
+    { "name": "Enamel pot", "date": "February 24, 2027", "amount": "$89.00" },
+    { "name": "Spice jars", "date": "February 3, 2027", "amount": "$29.00" },
+    { "name": "Rolling pin", "date": "January 31, 2027", "amount": "$22.00" },
+    { "name": "Cake stand", "date": "January 25, 2027", "amount": "$64.00" },
+    { "name": "Salad bowl", "date": "January 19, 2027", "amount": "$52.00" },
+    { "name": "Tea kettle", "date": "January 14, 2027", "amount": "$79.00" },
+    { "name": "Bread knife", "date": "January 8, 2027", "amount": "$34.00" },
+    { "name": "Oven gloves", "date": "January 3, 2027", "amount": "$19.00" }
+  ],
+  "statusTitle": "Every status",
+  "statusNote": "All of them have the same height, so the list does not jump.",
+  "idleName": "More to load",
+  "idleApi": "status=\"idle\"\nonLoadMore\nmoreLabel",
+  "idleMore": "Show older messages",
+  "loadingName": "Loading",
+  "loadingApi": "status=\"loading\"\nloadingLabel",
+  "loadingWords": "Loading 20 more photos",
+  "errorName": "It failed",
+  "errorApi": "status=\"error\"\nonRetry\nerrorMessage",
+  "errorWords": "Reviews did not load.",
+  "endName": "Nothing left",
+  "endApi": "status=\"end\"\nendMessage",
+  "endWords": "You have seen all 48 flats",
+  "installCommand": "npx base-native add list-footer",
+  "manualImport": "import { ListFooter } from 'base-native/list-footer'",
+  "codeSample": "import {\n  createEndReached,\n  ListFooter,\n  type ListFooterStatus,\n} from 'base-native/list-footer'\nimport { useState } from 'react'\nimport { FlatList, Text } from 'react-native'\n\nconst firstOrders: readonly string[] = ['Linen apron', 'Cast iron pan']\n\n// Ask your own server here.\nasync function fetchOlderOrders(): Promise<readonly string[]> {\n  return ['Bread basket', 'Pepper mill']\n}\n\nexport function Orders() {\n  const [orders, setOrders] = useState(firstOrders)\n  const [status, setStatus] = useState<ListFooterStatus>('idle')\n\n  async function loadMore() {\n    setStatus('loading')\n\n    try {\n      const olderOrders = await fetchOlderOrders()\n\n      setOrders([...orders, ...olderOrders])\n      setStatus('end')\n    } catch {\n      setStatus('error')\n    }\n  }\n\n  return (\n    <FlatList\n      data={orders}\n      ListFooterComponent={<ListFooter status={status} onLoadMore={loadMore} />}\n      renderItem={function showOrder({ item: order }) {\n        return <Text>{order}</Text>\n      }}\n      onEndReached={createEndReached({ status, onLoadMore: loadMore })}\n      onEndReachedThreshold={0.2}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "status",
+      "kind": "idle | loading | error | end",
+      "notes": "What the list is doing now."
+    },
+    {
+      "name": "onLoadMore",
+      "kind": "() => void",
+      "notes": "Load the next page. The button calls it."
+    },
+    {
+      "name": "onRetry",
+      "kind": "() => void",
+      "notes": "Optional. Try again after an error. Default onLoadMore."
+    },
+    {
+      "name": "moreLabel",
+      "kind": "string",
+      "notes": "Default Load more."
+    },
+    {
+      "name": "loadingLabel",
+      "kind": "string",
+      "notes": "Default Loading more."
+    },
+    {
+      "name": "errorMessage",
+      "kind": "string",
+      "notes": "Default Could not load more."
+    },
+    {
+      "name": "retryLabel",
+      "kind": "string",
+      "notes": "Default Try again."
+    },
+    {
+      "name": "endMessage",
+      "kind": "string",
+      "notes": "Default You have seen everything."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside."
+    },
+    {
+      "name": "entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    },
+    {
+      "name": "Helper createEndReached",
+      "kind": "({ status, onLoadMore }) => () => void",
+      "notes": "Makes the onEndReached of a FlatList, so the list loads by itself. It waits while a page is loading, after an error and at the end."
+    }
+  ]
+}

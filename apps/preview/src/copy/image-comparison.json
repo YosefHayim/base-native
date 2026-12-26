@@ -1,0 +1,106 @@
+{
+  "title": "Image comparison",
+  "description": "Two pictures on top of each other. Drag the handle to see what changed.",
+  "beforeLabel": "Before",
+  "afterLabel": "After",
+  "showcase": {
+    "title": "Valley at sunrise",
+    "detail": "14 May 2027, 6:12 am",
+    "label": "Photo before and after the edit",
+    "original": "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1200&h=750&q=60&sat=-35&con=-25&bri=6",
+    "edits": [
+      {
+        "name": "Vivid",
+        "address": "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1200&h=750&q=60&vib=60&con=14&sat=16"
+      },
+      {
+        "name": "Sepia",
+        "address": "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1200&h=750&q=60&sepia=45&con=10"
+      },
+      {
+        "name": "Mono",
+        "address": "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1200&h=750&q=60&sat=-100&con=20"
+      }
+    ]
+  },
+  "contentTitle": "Any content",
+  "contentNote": "before and after can be a photo, a drawing or a view. Give both the same shape.",
+  "drawingLabel": "Living room before and after painting",
+  "drawingName": "A drawing",
+  "drawingApi": "before={<Room />}\nafter={<PaintedRoom />}",
+  "startName": "Own start, no labels",
+  "startApi": "defaultValue={25}",
+  "stateTitle": "State",
+  "stateNote": "The app can hold the value, and turn the handle off.",
+  "heldName": "Held by the app",
+  "heldApi": "value={percent}\nonValueChange={setPercent}",
+  "heldBefore": "Show before",
+  "heldAfter": "Show after",
+  "disabledName": "Disabled",
+  "disabledApi": "disabled",
+  "installCommand": "npx base-native add image-comparison",
+  "manualImport": "import { ImageComparison } from 'base-native/image-comparison'",
+  "codeSample": "import { ImageComparison } from 'base-native/image-comparison'\nimport { Image, StyleSheet } from 'react-native'\n\nexport function KitchenComparison() {\n  return (\n    <ImageComparison\n      after={<Image source={{ uri: AFTER_PHOTO }} style={looks.photo} />}\n      afterLabel=\"After\"\n      before={<Image source={{ uri: BEFORE_PHOTO }} style={looks.photo} />}\n      beforeLabel=\"Before\"\n      label=\"Kitchen before and after\"\n    />\n  )\n}\n\nconst BEFORE_PHOTO = 'https://example.com/kitchen-before.jpg'\nconst AFTER_PHOTO = 'https://example.com/kitchen-after.jpg'\n\nconst looks = StyleSheet.create({\n  photo: {\n    width: '100%',\n    aspectRatio: 1.6,\n  },\n})",
+  "api": [
+    {
+      "name": "before",
+      "kind": "ReactNode",
+      "notes": "Required. Stands on the side where reading starts."
+    },
+    {
+      "name": "after",
+      "kind": "ReactNode",
+      "notes": "Required. It sets the height, so give before the same shape."
+    },
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "Required. Says to a screen reader what is compared."
+    },
+    {
+      "name": "beforeLabel",
+      "kind": "string",
+      "notes": "The word on the before side. Without it there is none."
+    },
+    {
+      "name": "afterLabel",
+      "kind": "string",
+      "notes": "The word on the after side. Without it there is none."
+    },
+    {
+      "name": "value",
+      "kind": "number",
+      "notes": "How much of before is shown, from 0 to 100, when the app holds it."
+    },
+    {
+      "name": "defaultValue",
+      "kind": "number",
+      "notes": "Default 50. Where the handle starts when the control holds it."
+    },
+    {
+      "name": "onValueChange",
+      "kind": "(percentBefore: number) => void",
+      "notes": "Runs while the handle is dragged, after a tap and after a key."
+    },
+    {
+      "name": "step",
+      "kind": "number",
+      "notes": "Default 5. How far one arrow key or one swipe of a screen reader goes. Home and End go to both ends."
+    },
+    {
+      "name": "disabled",
+      "kind": "boolean",
+      "notes": "Default false. The handle stays where it is."
+    },
+    {
+      "name": "style",
+      "kind": "ViewStyle",
+      "notes": "Goes on the outside."
+    },
+    {
+      "name": "entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    }
+  ]
+}

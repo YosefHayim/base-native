@@ -1,0 +1,109 @@
+{
+  "title": "Show more",
+  "description": "Long text or content cut short, with a soft fade and a button that opens the rest. The button is there only when something is really hidden.",
+  "showcaseTitle": "Cabin at Loon Lake",
+  "showcaseRating": "4.9 from 38 guests",
+  "showcaseReviews": [
+    {
+      "guest": "Maya Lindqvist",
+      "stay": "Stayed in March 2027",
+      "words": "We came for two nights and asked to stay a third. The stove heats the whole cabin in twenty minutes, and there was dry wood stacked by the door. In the morning the lake was still frozen at the edges and we had it to ourselves. Bring good boots: the last stretch of the path is steep, and it was muddy after the rain. The kitchen has everything except a coffee grinder."
+    },
+    {
+      "guest": "Tom Okafor",
+      "stay": "Stayed in February 2027",
+      "words": "Quiet, warm and spotless. We will be back."
+    }
+  ],
+  "cutTitle": "Two ways to cut",
+  "cutNote": "lines counts lines of plain text. height is for your own content.",
+  "linesName": "Two lines",
+  "linesApi": "lines={2}",
+  "linesWords": "The museum opens at 10:00 and lets the last visitors in at 17:15. On Thursdays it stays open until 21:00, and the evening hours are free for students with a card. The roof garden closes when it rains.",
+  "heightName": "Your own content",
+  "heightApi": "height={92}\nmoreLabel\nlessLabel",
+  "heightMore": "All 7 ingredients",
+  "heightLess": "Fewer",
+  "ingredients": [
+    { "name": "Chickpeas", "amount": "400 g" },
+    { "name": "Tahini", "amount": "120 g" },
+    { "name": "Lemons", "amount": "2" },
+    { "name": "Garlic", "amount": "1 clove" },
+    { "name": "Cumin", "amount": "1 tsp" },
+    { "name": "Olive oil", "amount": "3 tbsp" },
+    { "name": "Parsley", "amount": "1 handful" }
+  ],
+  "startTitle": "How it starts",
+  "startNote": "It can start open, and short text is left alone.",
+  "openName": "Open from the start",
+  "openApi": "defaultOpen",
+  "openWords": "Your parcel is held at the depot because nobody was home on April 6, 2027. Pick it up before April 20 with an ID, or choose a new delivery day. After that date it goes back to the shop, and the shop pays you back within 5 working days.",
+  "shortName": "Nothing to hide",
+  "shortApi": "lines={3}",
+  "shortWords": "Gate 14 opens at 06:40.",
+  "colorTitle": "On a coloured card",
+  "colorNote": "The fade runs into the page colour. On another colour, say which one.",
+  "colorName": "Fade into the card",
+  "colorApi": "fadeColor",
+  "colorWords": "Hi Lena, the tiles arrived this morning and two boxes are cracked. I sent photos to the supplier, and they promised new ones by Tuesday, May 11. We can start on the floor in the hall meanwhile, so the end date stays the same.",
+  "installCommand": "npx base-native add show-more",
+  "manualImport": "import { ShowMore } from 'base-native/show-more'",
+  "codeSample": "import { ShowMore } from 'base-native/show-more'\n\nconst review =\n  'We came for two nights and asked to stay a third. The stove heats the whole cabin in twenty minutes, and there was dry wood stacked by the door. In the morning the lake was still frozen at the edges and we had it to ourselves.'\n\nexport function GuestReview() {\n  return <ShowMore lines={3}>{review}</ShowMore>\n}",
+  "api": [
+    {
+      "name": "children",
+      "kind": "ReactNode",
+      "notes": "A string is drawn as text. Anything else is drawn as it is. Keep buttons and links out of the hidden part: a keyboard can still reach them."
+    },
+    {
+      "name": "lines",
+      "kind": "number",
+      "notes": "Default 3. Lines of plain text to show."
+    },
+    {
+      "name": "height",
+      "kind": "number",
+      "notes": "Optional. The height to show, for your own content. Wins over lines."
+    },
+    {
+      "name": "open",
+      "kind": "boolean",
+      "notes": "Optional. Set it when your app decides whether it is open."
+    },
+    {
+      "name": "defaultOpen",
+      "kind": "boolean",
+      "notes": "Default false."
+    },
+    {
+      "name": "onOpenChange",
+      "kind": "(open: boolean) => void",
+      "notes": "Called when the button is pressed."
+    },
+    {
+      "name": "moreLabel",
+      "kind": "string",
+      "notes": "Default Show more."
+    },
+    {
+      "name": "lessLabel",
+      "kind": "string",
+      "notes": "Default Show less."
+    },
+    {
+      "name": "fadeColor",
+      "kind": "string",
+      "notes": "Default the page background. The colour behind the content."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside."
+    },
+    {
+      "name": "entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    }
+  ]
+}

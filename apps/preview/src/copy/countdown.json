@@ -1,0 +1,93 @@
+{
+  "title": "Countdown",
+  "description": "The time left until a moment. Use it for a sale, an event or a code that expires.",
+  "showcase": {
+    "title": "Harbor Lights Festival",
+    "detail": "3 July 2027, Pier 9",
+    "earlyName": "Early ticket",
+    "earlyPrice": "$48.00",
+    "fullName": "Full ticket",
+    "fullPrice": "$72.00",
+    "runningCaption": "Early price ends in",
+    "endedCaption": "The early price has ended",
+    "skip": "Go to the last 5 seconds",
+    "again": "Start the sale again"
+  },
+  "looksTitle": "Looks",
+  "looksNote": "variant is boxes or line. A line fits inside a sentence.",
+  "boxesName": "Boxes",
+  "boxesApi": "variant=\"boxes\"",
+  "lineName": "Line",
+  "lineApi": "variant=\"line\"",
+  "sizesTitle": "Sizes",
+  "sizesNote": "size is sm, md or lg.",
+  "smallName": "Small",
+  "smallApi": "size=\"sm\"",
+  "largeName": "Large",
+  "largeApi": "size=\"lg\"\nunits={['hours', 'minutes', 'seconds']}",
+  "unitsTitle": "Units and words",
+  "unitsNote": "Without days, the hours count on past 24. The smallest unit rounds up, so it only says zero when time is over.",
+  "hoursName": "Hours and minutes",
+  "hoursApi": "units={['hours', 'minutes']}",
+  "wordsName": "Own words",
+  "wordsApi": "units={['days', 'hours']}\nlabels={{ days: 'Tage', hours: 'Stunden' }}",
+  "germanLabels": {
+    "days": "Tage",
+    "hours": "Stunden"
+  },
+  "codeCaption": "Send a new code in",
+  "codeName": "Until a new code",
+  "codeApi": "variant=\"line\"\nunits={['minutes', 'seconds']}",
+  "overName": "Over",
+  "overApi": "endsAt={new Date('2024-01-01')}",
+  "installCommand": "npx base-native add countdown",
+  "manualImport": "import { Countdown } from 'base-native/countdown'",
+  "codeSample": "import { Countdown } from 'base-native/countdown'\n\nconst SALE_ENDS_AT = new Date('2027-07-03T18:00:00Z')\n\ninterface SaleCountdownProps {\n  onSaleEnd: () => void\n}\n\nexport function SaleCountdown({ onSaleEnd }: SaleCountdownProps) {\n  return <Countdown endsAt={SALE_ENDS_AT} onEnd={onSaleEnd} />\n}",
+  "api": [
+    {
+      "name": "endsAt",
+      "kind": "Date | number",
+      "notes": "Required. The moment it counts to, as a date or in milliseconds. After it, every unit stays at zero."
+    },
+    {
+      "name": "variant",
+      "kind": "boxes | line",
+      "notes": "Default boxes."
+    },
+    {
+      "name": "size",
+      "kind": "sm | md | lg",
+      "notes": "Default md."
+    },
+    {
+      "name": "units",
+      "kind": "readonly CountdownUnit[]",
+      "notes": "Default days, hours, minutes and seconds. Always shown from large to small."
+    },
+    {
+      "name": "labels",
+      "kind": "Partial<Record<CountdownUnit, string>>",
+      "notes": "The word of each unit. Default Days, Hours, Minutes and Seconds in boxes, and d, h, m and s in a line."
+    },
+    {
+      "name": "onEnd",
+      "kind": "() => void",
+      "notes": "Runs once when time is over, and also when it is over already on the first screen."
+    },
+    {
+      "name": "describeTimeLeft",
+      "kind": "(parts: readonly CountdownPart[]) => string",
+      "notes": "What a screen reader says. Default English, without the seconds: 2 days, 4 hours left."
+    },
+    {
+      "name": "style",
+      "kind": "ViewStyle",
+      "notes": "Goes on the outside."
+    },
+    {
+      "name": "entrance",
+      "kind": "none | fade | rise",
+      "notes": "Default rise. Plays when it mounts."
+    }
+  ]
+}
