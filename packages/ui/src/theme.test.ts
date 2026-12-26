@@ -1,6 +1,7 @@
 import { Platform } from 'react-native'
 import { afterEach, describe, expect, test, vi } from 'vitest'
 
+import { readContrast } from './brand-colors'
 import {
   createTheme,
   createThemeStyleSheet,
@@ -34,6 +35,14 @@ function staysLightWhenTheAppChoseLight() {
   expect(sheet).not.toContain('prefers-color-scheme')
 }
 
+function ignoresThePageWhenTheAppChose() {
+  const lightSheet = createThemeStyleSheet(createTheme(), 'light')
+  const darkSheet = createThemeStyleSheet(createTheme(), 'dark')
+
+  expect(lightSheet).not.toContain(':root[data-theme=dark]')
+  expect(darkSheet).toContain(':root,:root[data-theme]{--bn-background:#09090b')
+}
+
 function resolvesThemeTokens() {
   expect(readThemeColor('foreground', theme)).toBe(theme.foreground)
   expect(readThemeColor('destructive', theme)).toBe(theme.destructive)
@@ -47,6 +56,10 @@ describe('createThemeStyleSheet', function describeCreateThemeStyleSheet() {
   test('writes light and dark colors', writesLightAndDarkColors)
   test('can follow the device into dark', followsTheReadersDevice)
   test('stays light when the app chose light', staysLightWhenTheAppChoseLight)
+  test(
+    'keeps the mode the app chose, whatever the page says',
+    ignoresThePageWhenTheAppChose,
+  )
 })
 
 describe('readThemeColor', function describeReadThemeColor() {
@@ -77,6 +90,18 @@ describe('a theme on a phone', function themeOnAPhone() {
 
     expect(phoneTheme.light.primary).toBe('#2563eb')
     expect(phoneTheme.dark.primary).toBe('#2563eb')
+  })
+
+  test("keeps brand words readable on the app's own background", function readsOnOwnBackground() {
+    const ownBackground = '#1f2937'
+    const phoneTheme = createPhoneTheme({
+      brand: '#2563eb',
+      dark: { background: ownBackground },
+    })
+
+    const contrast = readContrast(phoneTheme.dark.primaryInk, ownBackground)
+
+    expect(contrast).toBeGreaterThanOrEqual(4.5)
   })
 
   test('lets the app set one color without losing the others', function setsOneColor() {

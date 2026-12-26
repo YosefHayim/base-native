@@ -68,10 +68,12 @@ export function App() {
 
 - `brand` is one color, written as `#rrggbb`. Words on it and in it stay readable, in light and dark.
 - `corners` is `square`, `soft` or `round`. `density` is `compact`, `regular` or `roomy`.
-- `colorMode` is `system`, `light` or `dark`. `system` follows the phone or browser.
+- `colorMode` is `system`, `light` or `dark`. `system` follows the phone or browser. An Expo app stays light unless its `app.json` says `"userInterfaceStyle": "automatic"`.
 - `light` and `dark` take single values, such as `{ card: '#fafafa' }`.
 
 Give `ThemeProvider` another theme and the open screen changes at once. On the web, the provider also adds the colors to the page, so use it there even with the default theme.
+
+Put a second `ThemeProvider` around one part of a screen to give only that part another look, such as a partner's brand.
 
 If your web pages are built ahead of time (Expo static export or Next.js), also call `prepareTheme(theme)` from `base-native/theme-provider`, once, right after `createTheme`. The first page then arrives with your corners and sizes.
 

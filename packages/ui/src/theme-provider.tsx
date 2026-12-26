@@ -1,5 +1,10 @@
-import { createContext, type ReactNode, useContext } from 'react'
-import { Platform, useColorScheme } from 'react-native'
+import {
+  createContext,
+  type ReactNode,
+  useContext,
+  useSyncExternalStore,
+} from 'react'
+import { Appearance, Platform } from 'react-native'
 
 import {
   type AppTheme,
@@ -17,32 +22,88 @@ interface ThemeProviderProps {
 
 type DescribeLooks<Looks> = (theme: Theme) => Looks
 
-const sharedTheme = createContext<Theme>(defaultTheme.light)
+const sharedTheme = createContext<Theme>(defaultTheme.page)
+const sharedColorMode = createContext<ColorMode | null>(null)
 
 export function ThemeProvider({
   children,
   theme = defaultTheme,
-  colorMode = 'system',
+  colorMode,
 }: ThemeProviderProps) {
-  const deviceScheme = useColorScheme()
+  const outerColorMode = useContext(sharedColorMode)
+  const isOutermost = outerColorMode == null
+  const shownColorMode = pickColorMode(colorMode, outerColorMode)
+  const isDeviceDark = useIsDeviceDark()
   const isDark =
-    colorMode == 'dark' || (colorMode == 'system' && deviceScheme == 'dark')
-  const shownTheme = pickShownTheme(theme, isDark)
+    shownColorMode == 'dark' || (shownColorMode == 'system' && isDeviceDark)
+  const shownTheme = pickShownTheme({ isDark, isOutermost, theme })
 
   return (
-    <sharedTheme.Provider value={shownTheme}>
-      <ThemeColorSheet colorMode={colorMode} theme={theme} />
-      {children}
-    </sharedTheme.Provider>
+    <sharedColorMode.Provider value={shownColorMode}>
+      <sharedTheme.Provider value={shownTheme}>
+        {isOutermost && (
+          <ThemeColorSheet colorMode={shownColorMode} theme={theme} />
+        )}
+        {children}
+      </sharedTheme.Provider>
+    </sharedColorMode.Provider>
   )
 }
 
-function pickShownTheme(theme: AppTheme, isDark: boolean): Theme {
+function pickColorMode(
+  ownColorMode: ColorMode | undefined,
+  outerColorMode: ColorMode | null,
+): ColorMode {
+  if (ownColorMode != null) {
+    return ownColorMode
+  }
+
+  if (outerColorMode != null) {
+    return outerColorMode
+  }
+
+  return 'system'
+}
+
+interface ThemeChoice {
+  isDark: boolean
+  isOutermost: boolean
+  theme: AppTheme
+}
+
+// A web page has one style sheet, and it belongs to the outermost theme. A
+// theme inside another one brings its own colors.
+function pickShownTheme({ isDark, isOutermost, theme }: ThemeChoice): Theme {
+  if (isOutermost && Platform.OS == 'web') {
+    return theme.page
+  }
+
   if (isDark) {
     return theme.dark
   }
 
   return theme.light
+}
+
+function useIsDeviceDark(): boolean {
+  return useSyncExternalStore(followDevice, readIsDeviceDark, isServerDark)
+}
+
+function followDevice(updateScreen: () => void) {
+  const subscription = Appearance.addChangeListener(updateScreen)
+
+  return function stopFollowing() {
+    subscription.remove()
+  }
+}
+
+function readIsDeviceDark(): boolean {
+  return Appearance.getColorScheme() == 'dark'
+}
+
+// The server cannot know the device, and the first screen must match its page.
+function isServerDark(): boolean {
+  return false
 }
 
 export function useTheme(): Theme {
@@ -79,7 +140,7 @@ function readLooks<Looks>(
 }
 
 const preparedLooks = new Set<DescribeLooks<unknown>>()
-const preparedThemes = new Set<Theme>([defaultTheme.light])
+const preparedThemes = new Set<Theme>([defaultTheme.page])
 
 // A page that is built ahead of time collects its styles before anything is
 // drawn. So each control hands them over when its file is loaded.
@@ -101,9 +162,11 @@ export function prepareTheme(theme: AppTheme) {
     return
   }
 
-  preparedThemes.add(theme.light)
+  for (const shownTheme of [theme.page, theme.light, theme.dark]) {
+    preparedThemes.add(shownTheme)
 
-  for (const describeLooks of preparedLooks) {
-    readLooks(describeLooks, theme.light)
+    for (const describeLooks of preparedLooks) {
+      readLooks(describeLooks, shownTheme)
+    }
   }
 }

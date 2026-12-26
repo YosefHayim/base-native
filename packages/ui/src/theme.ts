@@ -21,6 +21,8 @@ interface ThemeColors {
   scrim: string
   primaryPressed: string
   primaryInk: string
+  primarySoftForeground: string
+  primaryPanel: string
   destructive: string
   destructiveForeground: string
   destructivePressed: string
@@ -56,6 +58,8 @@ const COLOR_TOKENS: readonly ColorToken[] = [
   'scrim',
   'primaryPressed',
   'primaryInk',
+  'primarySoftForeground',
+  'primaryPanel',
   'destructive',
   'destructiveForeground',
   'destructivePressed',
@@ -89,6 +93,8 @@ const lightColors: ThemeColors = {
   scrim: 'rgba(0, 0, 0, 0.5)',
   primaryPressed: 'rgba(0, 0, 0, 0.8)',
   primaryInk: '#000000',
+  primarySoftForeground: '#e1e1e1',
+  primaryPanel: '#191919',
   destructive: '#dc2626',
   destructiveForeground: '#ffffff',
   destructivePressed: '#b91c1c',
@@ -122,6 +128,8 @@ const darkColors: ThemeColors = {
   scrim: 'rgba(0, 0, 0, 0.7)',
   primaryPressed: 'rgba(250, 250, 250, 0.85)',
   primaryInk: '#fafafa',
+  primarySoftForeground: '#2f2f31',
+  primaryPanel: '#e3e3e4',
   destructive: '#dc2626',
   destructiveForeground: '#fafafa',
   destructivePressed: '#b91c1c',
@@ -261,8 +269,10 @@ interface ThemeChoices {
 export interface AppTheme {
   light: Theme
   dark: Theme
-  lightColors: ThemeColors
-  darkColors: ThemeColors
+  // What the outermost provider shows. On the web its colors are names that the
+  // page's style sheet fills in, so a page that is built ahead of time shows the
+  // right ones before any code runs.
+  page: Theme
 }
 
 export function createTheme({
@@ -272,43 +282,36 @@ export function createTheme({
   light,
   dark,
 }: ThemeChoices = {}): AppTheme {
-  const appLightColors = {
-    ...lightColors,
-    ...readBrandColors(brand, lightColors.background),
-    ...light,
-  }
-
-  const appDarkColors = {
-    ...darkColors,
-    ...readBrandColors(brand, darkColors.background),
-    ...dark,
-  }
-
   const sizes = {
     ...pickCorners(corners),
     ...pickSizes(density),
     ...fixedSizes,
   }
 
-  // On the web the page's style sheet holds the colors, so a page that is built
-  // ahead of time shows the right ones before any code runs.
+  const lightBackground = light?.background ?? lightColors.background
+  const darkBackground = dark?.background ?? darkColors.background
+
+  const lightTheme = {
+    ...lightColors,
+    ...readBrandColors(brand, lightBackground),
+    ...light,
+    ...sizes,
+  }
+
+  const darkTheme = {
+    ...darkColors,
+    ...readBrandColors(brand, darkBackground),
+    ...dark,
+    ...sizes,
+  }
+
   if (Platform.OS == 'web') {
-    const webTheme = { ...nameWebColors(), ...sizes }
+    const page = { ...nameWebColors(), ...sizes }
 
-    return {
-      light: webTheme,
-      dark: webTheme,
-      lightColors: appLightColors,
-      darkColors: appDarkColors,
-    }
+    return { light: lightTheme, dark: darkTheme, page }
   }
 
-  return {
-    light: { ...appLightColors, ...sizes },
-    dark: { ...appDarkColors, ...sizes },
-    lightColors: appLightColors,
-    darkColors: appDarkColors,
-  }
+  return { light: lightTheme, dark: darkTheme, page: lightTheme }
 }
 
 function readBrandColors(brand: string | undefined, background: string) {
@@ -369,28 +372,30 @@ export const defaultTheme = createTheme()
 
 // The light look, for styles outside a component. It never changes on a phone:
 // inside a component, use useTheme.
-export const theme = defaultTheme.light
+export const theme = defaultTheme.page
 
+// Without a color mode the page chooses, with data-theme="dark" on its root.
 export function createThemeStyleSheet(
   appTheme: AppTheme = defaultTheme,
-  colorMode: ColorMode = 'light',
+  colorMode?: ColorMode,
 ): string {
-  const lightBlock = writeColorBlock(appTheme.lightColors)
-  const darkBlock = writeColorBlock(appTheme.darkColors)
-  const scopes = [
-    `[data-theme-scope=light]{${lightBlock}}`,
-    `[data-theme-scope=dark],:root[data-theme=dark]{${darkBlock}}`,
-  ].join('')
+  const lightBlock = writeColorBlock(appTheme.light)
+  const darkBlock = writeColorBlock(appTheme.dark)
+  const scopes = `[data-theme-scope=light]{${lightBlock}}[data-theme-scope=dark]{${darkBlock}}`
+  const pageChoice = `:root{${lightBlock}}:root[data-theme=dark]{${darkBlock}}`
 
   switch (colorMode) {
     case 'light':
-      return `:root{${lightBlock}}${scopes}`
+      return `:root,:root[data-theme]{${lightBlock}}${scopes}`
 
     case 'dark':
-      return `:root{${darkBlock}}${scopes}`
+      return `:root,:root[data-theme]{${darkBlock}}${scopes}`
 
     case 'system':
-      return `:root{${lightBlock}}@media (prefers-color-scheme: dark){:root:not([data-theme=light]){${darkBlock}}}${scopes}`
+      return `${pageChoice}@media (prefers-color-scheme: dark){:root:not([data-theme=light]){${darkBlock}}}${scopes}`
+
+    default:
+      return `${pageChoice}${scopes}`
   }
 }
 

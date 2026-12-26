@@ -1,4 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
+import { Button } from 'base-native/button'
+import { createTheme } from 'base-native/theme'
+import { ThemeProvider } from 'base-native/theme-provider'
 import { expect, screen } from 'storybook/test'
 
 import copy from '@/copy/theme-board.json'
@@ -53,6 +56,35 @@ async function reachesWindowsOutsideThePage({ canvas, userEvent }: PlayStep) {
 
   await expect(keep).toHaveStyle({ backgroundColor: 'rgb(37, 99, 235)' })
   await expect(title).toHaveStyle({ color: 'rgb(250, 250, 250)' })
+}
+
+const blueTheme = createTheme({ brand: '#2563eb' })
+const wineTheme = createTheme({ brand: '#9f1239' })
+
+function PartnerInsideShop() {
+  return (
+    <ThemeProvider colorMode="light" theme={blueTheme}>
+      <Button label="Pay the shop" />
+      <ThemeProvider theme={wineTheme}>
+        <Button label="Pay the partner" />
+      </ThemeProvider>
+    </ThemeProvider>
+  )
+}
+
+async function givesOnlyOnePartAnotherBrand({ canvas }: PlayStep) {
+  const shopButton = canvas.getByRole('button', { name: 'Pay the shop' })
+  const partnerButton = canvas.getByRole('button', { name: 'Pay the partner' })
+
+  await expect(shopButton).toHaveStyle({ backgroundColor: 'rgb(37, 99, 235)' })
+  await expect(partnerButton).toHaveStyle({
+    backgroundColor: 'rgb(159, 18, 57)',
+  })
+}
+
+export const OnePartHasAnotherBrand: Story = {
+  render: PartnerInsideShop,
+  play: givesOnlyOnePartAnotherBrand,
 }
 
 export const ChangesAtOnce: Story = {

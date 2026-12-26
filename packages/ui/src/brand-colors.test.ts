@@ -11,6 +11,7 @@ const brands = [
   { name: 'navy', brand: '#1e3a8a' },
   { name: 'blue', brand: '#2563eb' },
   { name: 'yellow', brand: '#fde047' },
+  { name: 'green', brand: '#16a34a' },
   { name: 'middle grey', brand: '#808080' },
 ]
 
@@ -30,6 +31,20 @@ describe.each(pages)(
         const contrast = readContrast(colors.primaryForeground, colors.primary)
 
         expect(contrast).toBeGreaterThanOrEqual(4.5)
+      },
+    )
+
+    test.each(brands)(
+      'quiet words on $name, and on a card on it, can be read',
+      function readsQuietWords({ brand }) {
+        const colors = pickBrandColors({ brand, background })
+        const quietWords = colors.primarySoftForeground
+
+        const onBrand = readContrast(quietWords, colors.primary)
+        const onCard = readContrast(quietWords, colors.primaryPanel)
+
+        expect(onBrand).toBeGreaterThanOrEqual(4.5)
+        expect(onCard).toBeGreaterThanOrEqual(4.5)
       },
     )
 

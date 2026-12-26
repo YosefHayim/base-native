@@ -14,6 +14,8 @@ export interface BrandColors {
   primaryForeground: string
   primaryPressed: string
   primaryInk: string
+  primarySoftForeground: string
+  primaryPanel: string
   ring: string
   focusRing: string
 }
@@ -32,15 +34,49 @@ export function pickBrandColors(surface: BrandSurface): BrandColors {
   const plateContrast = pickPlateContrast(background)
   const plate = moveAwayFrom(background, brand, plateContrast)
   const ink = moveAwayFrom(background, brand, READABLE_TEXT_CONTRAST)
+  const plateInk = pickInkOn(plate)
+  const panel = pickPanel(plate, plateInk)
+  const softPlateInk = pickSoftInk(panel, plate, plateInk)
 
   return {
     primary: writeHexColor(plate),
-    primaryForeground: writeHexColor(pickInkOn(plate)),
+    primaryForeground: writeHexColor(plateInk),
     primaryPressed: writeSeeThroughColor(plate, 0.85),
     primaryInk: writeHexColor(ink),
+    primarySoftForeground: writeHexColor(softPlateInk),
+    primaryPanel: writeHexColor(panel),
     ring: writeHexColor(ink),
     focusRing: writeSeeThroughColor(ink, 0.4),
   }
+}
+
+// A card on the brand color. It leans toward the words on it when they stay
+// readable, and away from them when they don't.
+function pickPanel(plate: Rgb, plateInk: Rgb): Rgb {
+  const panelNearInk = mix(plate, plateInk, 0.1)
+
+  if (measureContrast(panelNearInk, plateInk) >= READABLE_TEXT_CONTRAST) {
+    return panelNearInk
+  }
+
+  const farFromInk = pickInkOn(plateInk)
+
+  return mix(plate, farFromInk, 0.1)
+}
+
+// Quieter words on the brand color, but only as quiet as they can be read.
+function pickSoftInk(panel: Rgb, plate: Rgb, plateInk: Rgb): Rgb {
+  const softInk = mix(plateInk, plate, 0.1)
+
+  const isReadable =
+    measureContrast(softInk, plate) >= READABLE_TEXT_CONTRAST &&
+    measureContrast(softInk, panel) >= READABLE_TEXT_CONTRAST
+
+  if (isReadable) {
+    return softInk
+  }
+
+  return plateInk
 }
 
 // A yellow button on a white page is a normal choice, so only a color that is
