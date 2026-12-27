@@ -16,9 +16,9 @@
     "failed": "No connection",
     "failedLine": "onDone threw an error, the answers stay"
   },
-  "installCommand": "npx base-native add questions-screen",
-  "manualImport": "import { QuestionsScreen } from 'base-native/questions-screen'",
-  "codeSample": "import {\n  type Question,\n  type QuestionAnswers,\n  QuestionsScreen,\n} from 'base-native/questions-screen'\nimport { useSafeAreaInsets } from 'react-native-safe-area-context'\n\nconst questions: Question[] = [\n  {\n    id: 'use',\n    kind: 'one',\n    title: 'What do you want to keep track of?',\n    choices: [\n      { id: 'orders', label: 'Orders' },\n      { id: 'projects', label: 'Projects' },\n    ],\n  },\n  { id: 'people', kind: 'number', title: 'How many are you?', smallest: 1 },\n  {\n    id: 'team',\n    kind: 'text',\n    title: 'What is your team called?',\n    showWhen: function hasTeam({ people }) {\n      return Number(people) > 1\n    },\n  },\n]\n\nexport function FirstQuestions() {\n  const insets = useSafeAreaInsets()\n\n  async function openBoard(answers: QuestionAnswers) {\n    await account.saveAnswers(answers)\n    router.replace('/board')\n  }\n\n  return (\n    <QuestionsScreen\n      insets={insets}\n      preview={drawBoard}\n      questions={questions}\n      onDone={openBoard}\n    />\n  )\n}",
+  "installCommand": "npx touchmade add questions-screen",
+  "manualImport": "import { QuestionsScreen } from 'touchmade/questions-screen'",
+  "codeSample": "import { useSafeAreaInsets } from 'react-native-safe-area-context'\nimport {\n  type Question,\n  type QuestionAnswers,\n  QuestionsScreen,\n} from 'touchmade/questions-screen'\n\nconst questions: Question[] = [\n  {\n    id: 'use',\n    kind: 'one',\n    title: 'What do you want to keep track of?',\n    choices: [\n      { id: 'orders', label: 'Orders' },\n      { id: 'projects', label: 'Projects' },\n    ],\n  },\n  { id: 'people', kind: 'number', title: 'How many are you?', smallest: 1 },\n  {\n    id: 'team',\n    kind: 'text',\n    title: 'What is your team called?',\n    showWhen: function hasTeam({ people }) {\n      return Number(people) > 1\n    },\n  },\n]\n\nexport function FirstQuestions() {\n  const insets = useSafeAreaInsets()\n\n  async function openBoard(answers: QuestionAnswers) {\n    await account.saveAnswers(answers)\n    router.replace('/board')\n  }\n\n  return (\n    <QuestionsScreen\n      insets={insets}\n      preview={drawBoard}\n      questions={questions}\n      onDone={openBoard}\n    />\n  )\n}",
   "api": [
     {
       "name": "questions",

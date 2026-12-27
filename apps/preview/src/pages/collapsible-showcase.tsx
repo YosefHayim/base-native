@@ -1,11 +1,11 @@
+import { useState } from 'react'
+import { StyleSheet, Text, View } from 'react-native'
 import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
-} from 'base-native/collapsible'
-import { theme } from 'base-native/theme'
-import { useState } from 'react'
-import { StyleSheet, Text, View } from 'react-native'
+} from 'touchmade/collapsible'
+import { design } from 'touchmade/design'
 
 import copy from '@/copy/collapsible.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
@@ -61,7 +61,7 @@ function pickTriggerLabel(isOpen: boolean) {
 
 const looks = StyleSheet.create({
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
     letterSpacing: -0.4,
@@ -76,15 +76,15 @@ const looks = StyleSheet.create({
   },
   name: {
     flexShrink: 1,
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 14,
   },
   amount: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 14,
   },
   trigger: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 14,
     fontWeight: '500',
     textDecorationLine: 'underline',
@@ -94,10 +94,10 @@ const looks = StyleSheet.create({
     justifyContent: 'space-between',
     paddingTop: 16,
     borderTopWidth: 1,
-    borderTopColor: theme.border,
+    borderTopColor: design.border,
   },
   totalWords: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 16,
     fontWeight: '600',
   },

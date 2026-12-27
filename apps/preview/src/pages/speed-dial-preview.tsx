@@ -1,7 +1,7 @@
-import { SpeedDial, type SpeedDialButton } from 'base-native/speed-dial'
-import { theme } from 'base-native/theme'
 import { useEffect, useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { SpeedDial, type SpeedDialButton } from 'touchmade/speed-dial'
 
 import copy from '@/copy/speed-dial.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
@@ -105,10 +105,10 @@ export function SpeedDialPreview() {
 const looks = StyleSheet.create({
   sample: {
     width: '100%',
-    gap: theme.captionGap,
+    gap: design.captionGap,
   },
   ranNote: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
+    color: design.foreground,
+    fontSize: design.labelSize,
   },
 })

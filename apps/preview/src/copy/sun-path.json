@@ -29,9 +29,9 @@
   "stillName": "Small, still, own clock",
   "stillApi": "size=\"sm\" draggable={false}\nformatTime={writeTwelveHourTime}",
   "stillLabel": "Time of day in Denver",
-  "installCommand": "npx base-native add sun-path",
-  "manualImport": "import { SunPath } from 'base-native/sun-path'",
-  "codeSample": "import { SunPath } from 'base-native/sun-path'\nimport { useState } from 'react'\n\nconst marks = [{ minute: 1180, label: 'Portraits' }]\n\nexport function LisbonLight() {\n  const [minute, setMinute] = useState(1105)\n\n  return (\n    <SunPath\n      label=\"Time of day in Lisbon\"\n      marks={marks}\n      onValueChange={setMinute}\n      sunrise={371}\n      sunset={1265}\n      value={minute}\n    />\n  )\n}",
+  "installCommand": "npx touchmade add sun-path",
+  "manualImport": "import { SunPath } from 'touchmade/sun-path'",
+  "codeSample": "import { useState } from 'react'\nimport { SunPath } from 'touchmade/sun-path'\n\nconst marks = [{ minute: 1180, label: 'Portraits' }]\n\nexport function LisbonLight() {\n  const [minute, setMinute] = useState(1105)\n\n  return (\n    <SunPath\n      label=\"Time of day in Lisbon\"\n      marks={marks}\n      onValueChange={setMinute}\n      sunrise={371}\n      sunset={1265}\n      value={minute}\n    />\n  )\n}",
   "api": [
     {
       "name": "sunrise",
@@ -101,7 +101,7 @@
     {
       "name": "numberEffect",
       "kind": "none | roll | slide | flip | fade | bounce | count",
-      "notes": "How the time over the sun moves when it changes. Default: the theme, or else none."
+      "notes": "How the time over the sun moves when it changes. Default: the design, or else none."
     },
     {
       "name": "style",

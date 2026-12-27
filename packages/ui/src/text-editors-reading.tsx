@@ -8,6 +8,8 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { Icon } from './icon'
 import { Text } from './text'
 import { listLines, readAddress } from './text-editors-changes'
@@ -22,8 +24,6 @@ import {
   type CanShowPicture,
   readPictureAddress,
 } from './text-editors-pictures'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 
 interface TextEditorReadingProps {
   text: string
@@ -303,35 +303,35 @@ const CODE_FONT = Platform.select({
   default: 'monospace',
 })
 
-function describeLooks(theme: Theme) {
-  const lineHeight = Math.round(theme.bodySize * 1.5)
+function describeLooks(design: Design) {
+  const lineHeight = Math.round(design.bodySize * 1.5)
 
   const looks = StyleSheet.create({
     page: {
       width: '100%',
     },
     words: {
-      color: theme.foreground,
-      fontSize: theme.bodySize,
+      color: design.foreground,
+      fontSize: design.bodySize,
       lineHeight,
     },
     emptyLine: {
       height: Math.round(lineHeight / 2),
     },
     title: {
-      fontSize: Math.round(theme.bodySize * 1.5),
-      lineHeight: Math.round(theme.bodySize * 1.9),
+      fontSize: Math.round(design.bodySize * 1.5),
+      lineHeight: Math.round(design.bodySize * 1.9),
       letterSpacing: -0.4,
     },
     heading: {
       paddingBottom: 2,
-      fontSize: Math.round(theme.bodySize * 1.25),
-      lineHeight: Math.round(theme.bodySize * 1.7),
+      fontSize: Math.round(design.bodySize * 1.25),
+      lineHeight: Math.round(design.bodySize * 1.7),
       fontWeight: '600',
       letterSpacing: -0.2,
     },
     smallHeading: {
-      fontSize: theme.bodySize,
+      fontSize: design.bodySize,
       letterSpacing: 0,
     },
     listLine: {
@@ -346,7 +346,7 @@ function describeLooks(theme: Theme) {
       paddingEnd: 6,
     },
     count: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontVariant: ['tabular-nums'],
     },
     bulletBox: {
@@ -359,7 +359,7 @@ function describeLooks(theme: Theme) {
       width: BULLET_SIZE,
       height: BULLET_SIZE,
       borderRadius: BULLET_SIZE / 2,
-      backgroundColor: theme.mutedForeground,
+      backgroundColor: design.mutedForeground,
     },
     task: {
       width: 16,
@@ -369,17 +369,17 @@ function describeLooks(theme: Theme) {
       marginTop: (lineHeight - 16) / 2,
       marginEnd: LIST_SIGN_WIDTH - 16,
       borderWidth: 1.5,
-      borderColor: theme.mutedForeground,
+      borderColor: design.mutedForeground,
       borderRadius: 5,
     },
     taskDone: {
-      borderColor: theme.primary,
-      backgroundColor: theme.primary,
+      borderColor: design.primary,
+      backgroundColor: design.primary,
     },
     quote: {
       paddingStart: 14,
       borderStartWidth: 2,
-      borderColor: theme.border,
+      borderColor: design.border,
     },
     bold: {
       fontWeight: '600',
@@ -388,24 +388,24 @@ function describeLooks(theme: Theme) {
       fontStyle: 'italic',
     },
     strike: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       textDecorationLine: 'line-through',
     },
     code: {
       fontFamily: CODE_FONT,
-      fontSize: theme.bodySize - 1,
-      backgroundColor: theme.secondary,
+      fontSize: design.bodySize - 1,
+      backgroundColor: design.secondary,
     },
     link: {
-      color: theme.primaryInk,
+      color: design.primaryInk,
       textDecorationLine: 'underline',
     },
     picture: {
       width: '100%',
       aspectRatio: 16 / 9,
       marginVertical: 6,
-      borderRadius: theme.radiusMedium,
-      backgroundColor: theme.secondary,
+      borderRadius: design.radiusMedium,
+      backgroundColor: design.secondary,
     },
   })
 

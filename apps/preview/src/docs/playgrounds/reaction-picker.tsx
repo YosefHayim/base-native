@@ -1,5 +1,5 @@
-import { Bubble, BubbleContent } from 'base-native/bubble'
-import { ReactionPicker } from 'base-native/reaction-picker'
+import { Bubble, BubbleContent } from 'touchmade/bubble'
+import { ReactionPicker } from 'touchmade/reaction-picker'
 
 import copy from '@/copy/reaction-picker.json'
 
@@ -11,8 +11,8 @@ export const reactionPickerPlayground = createPlayground({
   control: ReactionPicker,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/bubble': { Bubble, BubbleContent },
-    'base-native/reaction-picker': { ReactionPicker },
+    'touchmade/bubble': { Bubble, BubbleContent },
+    'touchmade/reaction-picker': { ReactionPicker },
   },
   start: (
     <ReactionPicker

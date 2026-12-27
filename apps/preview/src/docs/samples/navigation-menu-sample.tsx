@@ -3,7 +3,7 @@ import {
   NavigationMenuItem,
   NavigationMenuList,
   NavigationMenuTrigger,
-} from 'base-native/navigation-menu'
+} from 'touchmade/navigation-menu'
 
 export function NavigationMenuSample() {
   return (

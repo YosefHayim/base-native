@@ -6,12 +6,12 @@ import {
   type TextInputKeyPressEvent,
   View,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Icon, type IconName } from './icon'
 import { Text, TextInput } from './text'
 import { readAddress, readChosenLink } from './text-editors-changes'
 import { useEditorShare } from './text-editors-share'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
 interface FormButtonProps {
   icon: IconName
@@ -22,7 +22,7 @@ interface FormButtonProps {
 // Asks where the chosen words should lead.
 export function EditorLinkForm() {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const { writing, labels, onAddLink, onRemoveLink, onCloseLink } =
     useEditorShare()
   const oldAddress = readChosenLink(writing)
@@ -69,7 +69,7 @@ export function EditorLinkForm() {
           autoFocus={true}
           inputMode="url"
           placeholder={labels.address}
-          placeholderTextColor={theme.mutedForeground}
+          placeholderTextColor={design.mutedForeground}
           returnKeyType="done"
           selectTextOnFocus={true}
           style={looks.input}
@@ -123,35 +123,35 @@ function FormButton({ icon, label, onPress }: FormButtonProps) {
 
 const TOUCH_SIZE = 44
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     form: {
       gap: 6,
     },
     chosenWords: {
       paddingHorizontal: 2,
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
-      lineHeight: Math.round(theme.labelSize * 1.4),
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
+      lineHeight: Math.round(design.labelSize * 1.4),
     },
     row: {
       flexDirection: 'row',
       alignItems: 'center',
       borderWidth: 1,
-      borderColor: theme.input,
-      borderRadius: theme.radiusMedium,
+      borderColor: design.input,
+      borderRadius: design.radiusMedium,
       borderCurve: 'continuous',
-      backgroundColor: theme.background,
+      backgroundColor: design.background,
     },
     rowWrong: {
-      borderColor: theme.destructive,
+      borderColor: design.destructive,
     },
     input: {
       flex: 1,
       minWidth: 0,
       height: TOUCH_SIZE,
       paddingStart: 12,
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 16,
       outlineStyle: 'solid',
       outlineWidth: 0,
@@ -166,9 +166,9 @@ function describeLooks(theme: Theme) {
       opacity: 0.5,
     },
     problem: {
-      color: theme.destructive,
-      fontSize: theme.labelSize,
-      lineHeight: Math.round(theme.labelSize * 1.4),
+      color: design.destructive,
+      fontSize: design.labelSize,
+      lineHeight: Math.round(design.labelSize * 1.4),
     },
   })
 

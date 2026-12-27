@@ -1,4 +1,4 @@
-import { PriceTug } from 'base-native/price-tug'
+import { PriceTug } from 'touchmade/price-tug'
 
 import copy from '@/copy/price-tug.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

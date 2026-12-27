@@ -1,10 +1,10 @@
-import { Calendar } from 'base-native/calendar'
-import { CopyButton } from 'base-native/copy-button'
-import { createLanguage, type Language } from 'base-native/language'
-import { MultiSelect } from 'base-native/multi-select'
-import { ThemeProvider } from 'base-native/theme-provider'
 import type { ReactNode } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
+import { Calendar } from 'touchmade/calendar'
+import { CopyButton } from 'touchmade/copy-button'
+import { DesignProvider } from 'touchmade/design-provider'
+import { createLanguage, type Language } from 'touchmade/language'
+import { MultiSelect } from 'touchmade/multi-select'
 import { describe, expect, test } from 'vitest'
 
 const german = createLanguage({
@@ -40,7 +40,7 @@ const toppings = (
 
 function writeScreen(language: Language, screen: ReactNode) {
   return renderToStaticMarkup(
-    <ThemeProvider language={language}>{screen}</ThemeProvider>,
+    <DesignProvider language={language}>{screen}</DesignProvider>,
   )
 }
 
@@ -81,7 +81,7 @@ function listensToTheControlFirst() {
 function neverMixesTwoLanguages() {
   const calendar = writeScreen(
     longToday,
-    <ThemeProvider language={austrian}>{march}</ThemeProvider>,
+    <DesignProvider language={austrian}>{march}</DesignProvider>,
   )
 
   expect(calendar).toContain('Heit')
@@ -91,7 +91,7 @@ function neverMixesTwoLanguages() {
 function takesOverTheOtherWords() {
   const calendar = writeScreen(
     german,
-    <ThemeProvider language={austrian}>{march}</ThemeProvider>,
+    <DesignProvider language={austrian}>{march}</DesignProvider>,
   )
 
   expect(calendar).toContain('Heit')

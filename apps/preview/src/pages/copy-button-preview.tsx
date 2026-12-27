@@ -1,6 +1,6 @@
-import { CopyButton, type CopyButtonSize } from 'base-native/copy-button'
-import { theme } from 'base-native/theme'
 import { StyleSheet, Text, View } from 'react-native'
+import { CopyButton, type CopyButtonSize } from 'touchmade/copy-button'
+import { design } from 'touchmade/design'
 
 import copy from '@/copy/copy-button.json'
 import { copyOnDevice } from '@/docs/copy-on-device'
@@ -71,7 +71,7 @@ const looks = StyleSheet.create({
     gap: 4,
   },
   code: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 16,
     fontWeight: '500',
   },

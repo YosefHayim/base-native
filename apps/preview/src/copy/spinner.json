@@ -16,9 +16,9 @@
   "smallApi": "size=\"sm\"",
   "extraLargeApi": "size=\"xl\"",
   "labelApi": "label",
-  "installCommand": "npx base-native add spinner",
-  "manualImport": "import { Spinner } from 'base-native/spinner'",
-  "codeSample": "import { Spinner } from 'base-native/spinner'\n\nexport function SpinnerSample() {\n  return <Spinner />\n}",
+  "installCommand": "npx touchmade add spinner",
+  "manualImport": "import { Spinner } from 'touchmade/spinner'",
+  "codeSample": "import { Spinner } from 'touchmade/spinner'\n\nexport function SpinnerSample() {\n  return <Spinner />\n}",
   "api": [
     {
       "name": "size",
@@ -38,7 +38,7 @@
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the theme, or else rise. Plays when it mounts."
+      "notes": "Default: the design, or else rise. Plays when it mounts."
     }
   ]
 }

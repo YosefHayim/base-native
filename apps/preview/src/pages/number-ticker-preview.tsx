@@ -1,11 +1,11 @@
-import { Button } from 'base-native/button'
+import { useState } from 'react'
+import { StyleSheet, View } from 'react-native'
+import { Button } from 'touchmade/button'
 import {
   NumberTicker,
   type NumberTickerSize,
   writeWithCommas,
-} from 'base-native/number-ticker'
-import { useState } from 'react'
-import { StyleSheet, View } from 'react-native'
+} from 'touchmade/number-ticker'
 
 import copy from '@/copy/number-ticker.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

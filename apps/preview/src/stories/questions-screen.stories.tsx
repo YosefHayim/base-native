@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
+import { expect, fn, waitFor } from 'storybook/test'
 import {
   type QuestionAnswers,
   QuestionsScreen,
-} from 'base-native/questions-screen'
-import { expect, fn, waitFor } from 'storybook/test'
+} from 'touchmade/questions-screen'
 
 import copy from '@/copy/questions-screen.json'
 import boardCopy from '@/copy/team-board.json'

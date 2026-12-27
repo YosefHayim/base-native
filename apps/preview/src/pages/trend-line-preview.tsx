@@ -1,6 +1,6 @@
-import { theme } from 'base-native/theme'
-import { TrendLine } from 'base-native/trend-line'
 import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { TrendLine } from 'touchmade/trend-line'
 
 import copy from '@/copy/trend-line.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
@@ -76,7 +76,7 @@ export function TrendLinePreview() {
 
 const looks = StyleSheet.create({
   sentence: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 16,
     lineHeight: 28,
   },
@@ -97,7 +97,7 @@ const looks = StyleSheet.create({
     gap: 12,
   },
   name: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 14,
     fontWeight: '500',
   },

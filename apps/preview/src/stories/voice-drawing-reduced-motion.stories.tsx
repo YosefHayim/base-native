@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { OneLine } from 'base-native/one-line'
 import { AccessibilityInfo } from 'react-native'
 import { expect, spyOn, waitFor } from 'storybook/test'
+import { OneLine } from 'touchmade/one-line'
 
 const meta = {
   title: 'Voice drawing with reduced motion',

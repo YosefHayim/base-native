@@ -10,9 +10,9 @@ import {
   STAGE_WIDTH,
   WAX_RADIUS,
 } from './candle-timer-drawing'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 
 interface CandleMarkLabelsProps {
   marks: readonly CandleMark[]
@@ -97,7 +97,7 @@ export function CandleMarkLabels({
 const LABEL_HEIGHT = 20
 const GAP_TO_WAX = 6
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     column: {
       flexShrink: 1,
@@ -115,7 +115,7 @@ function describeLooks(theme: Theme) {
     line: {
       width: 24,
       height: 1,
-      backgroundColor: theme.ring,
+      backgroundColor: design.ring,
     },
     linePassed: {
       width: 4,
@@ -125,12 +125,12 @@ function describeLooks(theme: Theme) {
     },
     label: {
       flexShrink: 1,
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 14,
       lineHeight: LABEL_HEIGHT,
     },
     labelPassed: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
     },
   })
 

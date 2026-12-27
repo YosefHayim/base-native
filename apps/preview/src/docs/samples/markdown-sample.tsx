@@ -1,4 +1,4 @@
-import { Markdown } from 'base-native/markdown'
+import { Markdown } from 'touchmade/markdown'
 
 import copy from '@/copy/markdown.json'
 

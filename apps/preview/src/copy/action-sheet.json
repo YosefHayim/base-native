@@ -26,9 +26,9 @@
   "remove": "Delete",
   "keep": "Archive",
   "cancel": "Cancel",
-  "installCommand": "npx base-native add action-sheet",
-  "manualImport": "import { ActionSheet } from 'base-native/action-sheet'",
-  "codeSample": "import { ActionSheet, ActionSheetCancel, ActionSheetChoice, ActionSheetPanel, ActionSheetTrigger } from 'base-native/action-sheet'\n\nexport function ActionSheetSample() {\n  return (\n    <ActionSheet>\n      <ActionSheetTrigger>Open</ActionSheetTrigger>\n      <ActionSheetPanel>\n        <ActionSheetChoice label=\"Share\" />\n        <ActionSheetCancel label=\"Cancel\" />\n      </ActionSheetPanel>\n    </ActionSheet>\n  )\n}",
+  "installCommand": "npx touchmade add action-sheet",
+  "manualImport": "import { ActionSheet } from 'touchmade/action-sheet'",
+  "codeSample": "import { ActionSheet, ActionSheetCancel, ActionSheetChoice, ActionSheetPanel, ActionSheetTrigger } from 'touchmade/action-sheet'\n\nexport function ActionSheetSample() {\n  return (\n    <ActionSheet>\n      <ActionSheetTrigger>Open</ActionSheetTrigger>\n      <ActionSheetPanel>\n        <ActionSheetChoice label=\"Share\" />\n        <ActionSheetCancel label=\"Cancel\" />\n      </ActionSheetPanel>\n    </ActionSheet>\n  )\n}",
   "api": [
     {
       "name": "ActionSheet open",
@@ -78,7 +78,7 @@
     {
       "name": "ActionSheet entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the theme, or else rise. Plays when it mounts."
+      "notes": "Default: the design, or else rise. Plays when it mounts."
     },
     {
       "name": "ActionSheetTrigger label",

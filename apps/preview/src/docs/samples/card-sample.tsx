@@ -1,12 +1,12 @@
+import { StyleSheet, Text, View } from 'react-native'
 import {
   Card,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
-} from 'base-native/card'
-import { theme } from 'base-native/theme'
-import { StyleSheet, Text, View } from 'react-native'
+} from 'touchmade/card'
+import { design } from 'touchmade/design'
 
 import copy from '@/copy/card.json'
 
@@ -41,7 +41,7 @@ const looks = StyleSheet.create({
     justifyContent: 'center',
   },
   message: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
+    color: design.foreground,
+    fontSize: design.labelSize,
   },
 })

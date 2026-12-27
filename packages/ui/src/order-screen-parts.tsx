@@ -1,14 +1,13 @@
 import type { ReactNode } from 'react'
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
-
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Icon } from './icon'
 import { Illustration } from './illustration'
 import type { IllustrationScene } from './illustration-stage'
 import { ScreenButton } from './screen-button'
 import { ScreenFrame, type ScreenInsets } from './screen-frame'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { type ScreenAnswer, useScreenSend } from './use-screen-send'
 
 // What the cart, the checkout and the tracking of an order share.
@@ -19,12 +18,12 @@ interface ProblemLineProps {
 }
 
 export function ProblemLine({ message }: ProblemLineProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const looks = useLooks(describeLooks)
 
   return (
     <View role="alert" style={looks.problem}>
-      <Icon color={theme.destructive} height={16} name="warning" width={16} />
+      <Icon color={design.destructive} height={16} name="warning" width={16} />
       <Text style={looks.problemWords}>{message}</Text>
     </View>
   )
@@ -101,7 +100,7 @@ export function LoadFailed({
   )
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     problem: {
       flexDirection: 'row',
@@ -109,7 +108,7 @@ function describeLooks(theme: Theme) {
     },
     problemWords: {
       flex: 1,
-      color: theme.destructive,
+      color: design.destructive,
       fontSize: 14,
       lineHeight: 18,
     },

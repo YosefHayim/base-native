@@ -1,4 +1,4 @@
-import type { IconGroup } from 'base-native/icon'
+import type { IconGroup } from 'touchmade/icon'
 
 export function findIcons(
   groups: readonly IconGroup[],

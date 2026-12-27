@@ -193,9 +193,9 @@
   ],
   "playLabel": "Play the song",
   "pauseLabel": "Pause the song",
-  "installCommand": "npx base-native add lyrics",
-  "manualImport": "import { Lyrics } from 'base-native/lyrics'",
-  "codeSample": "import { Lyrics } from 'base-native/lyrics'\nimport { useState } from 'react'\n\nconst lines = [\n  { id: 'window', text: 'One window is still lit', start: 0, end: 4 },\n  { id: 'street', text: 'and the street has gone quiet', start: 5, end: 9 },\n]\n\nexport function SongWords() {\n  // With expo-audio, pass status.currentTime and status.playing,\n  // and call sound.seekTo(seconds) in onSeek.\n  const [position, setPosition] = useState(0)\n\n  return (\n    <Lyrics lines={lines} onSeek={setPosition} playing position={position} />\n  )\n}",
+  "installCommand": "npx touchmade add lyrics",
+  "manualImport": "import { Lyrics } from 'touchmade/lyrics'",
+  "codeSample": "import { useState } from 'react'\nimport { Lyrics } from 'touchmade/lyrics'\n\nconst lines = [\n  { id: 'window', text: 'One window is still lit', start: 0, end: 4 },\n  { id: 'street', text: 'and the street has gone quiet', start: 5, end: 9 },\n]\n\nexport function SongWords() {\n  // With expo-audio, pass status.currentTime and status.playing,\n  // and call sound.seekTo(seconds) in onSeek.\n  const [position, setPosition] = useState(0)\n\n  return (\n    <Lyrics lines={lines} onSeek={setPosition} playing position={position} />\n  )\n}",
   "api": [
     {
       "name": "lines",

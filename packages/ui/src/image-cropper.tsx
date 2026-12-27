@@ -19,7 +19,8 @@ import {
   type ViewStyle,
 } from 'react-native'
 import Svg, { Path, Rect } from 'react-native-svg'
-
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Icon } from './icon'
 import {
   type CropView,
@@ -50,8 +51,6 @@ import {
   ZoomSign,
 } from './image-cropper-tools'
 import { useWheel } from './image-cropper-wheel'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useWords } from './use-words'
 
 // React Native's styles leave out touchAction. React Native Web gives it to the
@@ -152,7 +151,7 @@ export function ImageCropper({
   style,
 }: ImageCropperProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const words = useWords('imageCropper', englishWords, labels)
 
   const { knownRatio, readLoadedRatio } = usePhotoRatio(source, photoRatio)
@@ -519,7 +518,7 @@ export function ImageCropper({
               label={words.quarterTurn}
               onPress={addQuarterTurn}
             >
-              <QuarterTurnSign ink={theme.foreground} />
+              <QuarterTurnSign ink={design.foreground} />
             </CropButton>
             <TurnRuler
               amount={readFineTurn(restingView.turn)}
@@ -751,21 +750,21 @@ function keepTouch() {
   return false
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     outside: {
       width: '100%',
-      gap: theme.dialogGap,
+      gap: design.dialogGap,
     },
     disabled: {
-      opacity: theme.disabledOpacity,
+      opacity: design.disabledOpacity,
     },
     stage: {
       width: '100%',
       overflow: 'hidden',
-      borderRadius: theme.radiusExtraLarge,
+      borderRadius: design.radiusExtraLarge,
       borderCurve: 'continuous',
-      backgroundColor: theme.viewerBackground,
+      backgroundColor: design.viewerBackground,
       cursor: 'pointer',
       touchAction: 'none',
       userSelect: 'none',

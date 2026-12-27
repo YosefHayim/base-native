@@ -1,4 +1,4 @@
-import { SunPath } from 'base-native/sun-path'
+import { SunPath } from 'touchmade/sun-path'
 
 import copy from '@/copy/sun-path.json'
 
@@ -13,7 +13,7 @@ export const sunPathPlayground = createPlayground({
   control: SunPath,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/sun-path': { SunPath },
+    'touchmade/sun-path': { SunPath },
   },
   start: (
     <SunPath

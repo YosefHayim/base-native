@@ -1,8 +1,8 @@
 import { Path, Rect } from 'react-native-svg'
 
 import { type DrawnBox, writeBox } from './chart-boxes'
+import { useDesign } from './design-provider'
 import { CELL_GAP, placeMark, readMarkStrength } from './heat-map-scale'
-import { useTheme } from './theme-provider'
 
 interface HeatMarkProps {
   heat: number
@@ -30,7 +30,7 @@ export function HeatPlates({
   cellWidth,
   cellHeight,
 }: HeatPlatesProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const width = cellWidth - CELL_GAP - PLATE_CORNER * 2
   const height = cellHeight - CELL_GAP - PLATE_CORNER * 2
 
@@ -42,8 +42,8 @@ export function HeatPlates({
   return (
     <Path
       d={boxes.join(' ')}
-      fill={theme.accent}
-      stroke={theme.accent}
+      fill={design.accent}
+      stroke={design.accent}
       strokeLinejoin="round"
       strokeWidth={PLATE_CORNER * 2}
     />
@@ -57,7 +57,7 @@ export function HeatMark({
   cellHeight,
   center,
 }: HeatMarkProps) {
-  const theme = useTheme()
+  const design = useDesign()
 
   if (strength == 0) {
     return null
@@ -73,7 +73,7 @@ export function HeatMark({
         fill="none"
         opacity={strength}
         rx={corner}
-        stroke={theme.mutedForeground}
+        stroke={design.mutedForeground}
         strokeWidth={OUTLINE}
       />
     )
@@ -82,7 +82,7 @@ export function HeatMark({
   return (
     <Rect
       {...box}
-      fill={theme.primaryInk}
+      fill={design.primaryInk}
       opacity={strength * readMarkStrength(heat)}
       rx={corner}
     />

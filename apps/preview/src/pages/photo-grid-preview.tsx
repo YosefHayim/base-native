@@ -1,7 +1,7 @@
-import { PhotoGrid, type PhotoGridPhoto } from 'base-native/photo-grid'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { PhotoGrid, type PhotoGridPhoto } from 'touchmade/photo-grid'
 
 import copy from '@/copy/photo-grid.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
@@ -93,7 +93,7 @@ const looks = StyleSheet.create({
     gap: 12,
   },
   line: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
     lineHeight: 18,
   },

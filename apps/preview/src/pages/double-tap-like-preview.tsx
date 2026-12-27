@@ -1,6 +1,6 @@
-import { DoubleTapLike } from 'base-native/double-tap-like'
 import type { ReactNode } from 'react'
 import { StyleSheet, View } from 'react-native'
+import { DoubleTapLike } from 'touchmade/double-tap-like'
 
 import copy from '@/copy/double-tap-like.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

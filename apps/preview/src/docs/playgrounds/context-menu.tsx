@@ -1,12 +1,12 @@
-import { Card, CardDescription, CardHeader, CardTitle } from 'base-native/card'
+import { View } from 'react-native'
+import { Card, CardDescription, CardHeader, CardTitle } from 'touchmade/card'
 import {
   ContextMenu,
   ContextMenuContent,
   ContextMenuItem,
   ContextMenuSeparator,
   ContextMenuTrigger,
-} from 'base-native/context-menu'
-import { View } from 'react-native'
+} from 'touchmade/context-menu'
 
 import copy from '@/copy/context-menu.json'
 
@@ -18,8 +18,8 @@ export const contextMenuPlayground = createPlayground({
   control: ContextMenu,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/card': { Card, CardDescription, CardHeader, CardTitle },
-    'base-native/context-menu': {
+    'touchmade/card': { Card, CardDescription, CardHeader, CardTitle },
+    'touchmade/context-menu': {
       ContextMenu,
       ContextMenuContent,
       ContextMenuItem,

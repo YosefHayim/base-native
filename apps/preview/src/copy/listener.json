@@ -53,9 +53,9 @@
   "loudnessApi": "level={loudness}",
   "sizesName": "Three sizes",
   "sizesApi": "size=\"sm\" | \"md\" | \"lg\"",
-  "installCommand": "npx base-native add listener",
-  "manualImport": "import { Listener, type VoiceOrbState } from 'base-native/listener'",
-  "codeSample": "import { Listener, type VoiceOrbState } from 'base-native/listener'\nimport { useState } from 'react'\nimport { StyleSheet } from 'react-native'\n\ninterface AssistantProps {\n  microphoneLevel: number\n}\n\nexport function Assistant({ microphoneLevel }: AssistantProps) {\n  const [state, setState] = useState<VoiceOrbState>('idle')\n\n  return (\n    <Listener\n      level={microphoneLevel}\n      onStateChange={setState}\n      size=\"lg\"\n      state={state}\n      style={looks.wholePage}\n    />\n  )\n}\n\nconst looks = StyleSheet.create({\n  wholePage: {\n    flex: 1,\n  },\n})",
+  "installCommand": "npx touchmade add listener",
+  "manualImport": "import { Listener, type VoiceOrbState } from 'touchmade/listener'",
+  "codeSample": "import { useState } from 'react'\nimport { StyleSheet } from 'react-native'\nimport { Listener, type VoiceOrbState } from 'touchmade/listener'\n\ninterface AssistantProps {\n  microphoneLevel: number\n}\n\nexport function Assistant({ microphoneLevel }: AssistantProps) {\n  const [state, setState] = useState<VoiceOrbState>('idle')\n\n  return (\n    <Listener\n      level={microphoneLevel}\n      onStateChange={setState}\n      size=\"lg\"\n      state={state}\n      style={looks.wholePage}\n    />\n  )\n}\n\nconst looks = StyleSheet.create({\n  wholePage: {\n    flex: 1,\n  },\n})",
   "api": [
     {
       "name": "state",

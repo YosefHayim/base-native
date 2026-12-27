@@ -59,9 +59,9 @@
     "long": "Long words",
     "longLine": "A long value goes below its label, never cut off"
   },
-  "installCommand": "npx base-native add success-screen",
-  "manualImport": "import { SuccessScreen } from 'base-native/success-screen'",
-  "codeSample": "import * as Clipboard from 'expo-clipboard'\nimport { SuccessScreen } from 'base-native/success-screen'\nimport { useSafeAreaInsets } from 'react-native-safe-area-context'\n\nexport function BookedPage({ booking }: BookedPageProps) {\n  const insets = useSafeAreaInsets()\n\n  async function copyNumber(bookingNumber: string) {\n    await Clipboard.setStringAsync(bookingNumber)\n  }\n\n  return (\n    <SuccessScreen\n      facts={[\n        { label: 'Paid', value: booking.price },\n        { label: 'When', value: booking.startsAt },\n        { label: 'Booking number', value: booking.number, copyable: true },\n      ]}\n      insets={insets}\n      line=\"We sent the ticket to your email.\"\n      title=\"Your place is booked\"\n      onCopy={copyNumber}\n      onDone={openHome}\n      onMore={openBooking}\n    />\n  )\n}",
+  "installCommand": "npx touchmade add success-screen",
+  "manualImport": "import { SuccessScreen } from 'touchmade/success-screen'",
+  "codeSample": "import * as Clipboard from 'expo-clipboard'\nimport { useSafeAreaInsets } from 'react-native-safe-area-context'\nimport { SuccessScreen } from 'touchmade/success-screen'\n\nexport function BookedPage({ booking }: BookedPageProps) {\n  const insets = useSafeAreaInsets()\n\n  async function copyNumber(bookingNumber: string) {\n    await Clipboard.setStringAsync(bookingNumber)\n  }\n\n  return (\n    <SuccessScreen\n      facts={[\n        { label: 'Paid', value: booking.price },\n        { label: 'When', value: booking.startsAt },\n        { label: 'Booking number', value: booking.number, copyable: true },\n      ]}\n      insets={insets}\n      line=\"We sent the ticket to your email.\"\n      title=\"Your place is booked\"\n      onCopy={copyNumber}\n      onDone={openHome}\n      onMore={openBooking}\n    />\n  )\n}",
   "api": [
     {
       "name": "title",

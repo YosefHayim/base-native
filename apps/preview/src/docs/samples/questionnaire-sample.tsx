@@ -5,7 +5,7 @@ import {
   QuestionnaireChoices,
   QuestionnaireItem,
   QuestionnaireTitle,
-} from 'base-native/questionnaire'
+} from 'touchmade/questionnaire'
 
 import copy from '@/copy/questionnaire.json'
 

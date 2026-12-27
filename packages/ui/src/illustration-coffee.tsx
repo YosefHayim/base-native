@@ -1,5 +1,5 @@
 import { Path } from 'react-native-svg'
-
+import { useDesign } from './design-provider'
 import {
   BEAN,
   BEAN_LINE,
@@ -32,7 +32,6 @@ import {
   Moving,
   type SceneProps,
 } from './illustration-stage'
-import { useTheme } from './theme-provider'
 
 const CUP_FOOT_MIDDLE = { x: 136, y: 182 }
 const LID_HINGE = { x: 99, y: 84 }
@@ -153,14 +152,14 @@ interface CupProps {
 }
 
 function Cup({ accent, accentInk, isDetailed }: CupProps) {
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <Drawing>
-      <Surface color={theme.border} light={[-0.3, -0.1]} path={CUP_OPENING} />
-      <Surface color={theme.viewerControl} light={[0, 0.2]} path={COFFEE} />
+      <Surface color={design.border} light={[-0.3, -0.1]} path={CUP_OPENING} />
+      <Surface color={design.viewerControl} light={[0, 0.2]} path={COFFEE} />
       <Surface
-        color={theme.border}
+        color={design.border}
         direction="across"
         light={ROUND}
         path={CUP}
@@ -206,24 +205,24 @@ function Cup({ accent, accentInk, isDetailed }: CupProps) {
 }
 
 function Lid() {
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <Drawing>
       <Surface
-        color={theme.border}
+        color={design.border}
         direction="across"
         light={ROUND}
         path={LID_RIM}
       />
       <Surface
-        color={theme.border}
+        color={design.border}
         direction="across"
         light={[0.2, 0.6, 0.76, 0.6, 0.3, 0.04, -0.1]}
         path={LID_WALL}
       />
-      <Surface color={theme.border} light={[0.8, 0.5]} path={LID_TOP} />
-      <Surface color={theme.border} light={[-0.06, 0.5]} path={LID_DIP} />
+      <Surface color={design.border} light={[0.8, 0.5]} path={LID_TOP} />
+      <Surface color={design.border} light={[-0.06, 0.5]} path={LID_DIP} />
       <Path d={LID_HOLE} fill={SHADE} fillOpacity={0.6} />
     </Drawing>
   )
@@ -235,7 +234,7 @@ interface SteamProps {
 
 // Not every phone can blur a drawing, so the edge is built from thin layers.
 function Steam({ path }: SteamProps) {
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <Drawing>
@@ -245,7 +244,7 @@ function Steam({ path }: SteamProps) {
             key={width}
             d={path}
             fill="none"
-            stroke={theme.ring}
+            stroke={design.ring}
             strokeLinecap="round"
             strokeOpacity={0.08}
             strokeWidth={width}

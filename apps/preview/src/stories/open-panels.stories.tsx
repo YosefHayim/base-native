@@ -1,4 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
+import { type ReactNode, useState } from 'react'
+import { Pressable, StyleSheet, Text, View } from 'react-native'
+import { expect, fn, screen, waitFor } from 'storybook/test'
 import {
   Combobox,
   ComboboxChips,
@@ -7,15 +10,15 @@ import {
   ComboboxInput,
   ComboboxItem,
   ComboboxList,
-} from 'base-native/combobox'
+} from 'touchmade/combobox'
 import {
   ContextMenu,
   ContextMenuContent,
   ContextMenuItem,
   ContextMenuTrigger,
-} from 'base-native/context-menu'
-import { Dialog } from 'base-native/dialog'
-import { DirectionProvider } from 'base-native/direction'
+} from 'touchmade/context-menu'
+import { Dialog } from 'touchmade/dialog'
+import { DirectionProvider } from 'touchmade/direction'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -24,19 +27,19 @@ import {
   DropdownMenuSubContent,
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
-} from 'base-native/dropdown-menu'
+} from 'touchmade/dropdown-menu'
 import {
   HoverCard,
   HoverCardContent,
   HoverCardTrigger,
-} from 'base-native/hover-card'
+} from 'touchmade/hover-card'
 import {
   Menubar,
   MenubarContent,
   MenubarItem,
   MenubarMenu,
   MenubarTrigger,
-} from 'base-native/menubar'
+} from 'touchmade/menubar'
 import {
   NavigationMenu,
   NavigationMenuContent,
@@ -44,24 +47,21 @@ import {
   NavigationMenuLink,
   NavigationMenuList,
   NavigationMenuTrigger,
-} from 'base-native/navigation-menu'
+} from 'touchmade/navigation-menu'
 import {
   Popover,
   PopoverContent,
   PopoverTitle,
   PopoverTrigger,
-} from 'base-native/popover'
+} from 'touchmade/popover'
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from 'base-native/select'
-import { Tooltip, TooltipContent, TooltipTrigger } from 'base-native/tooltip'
-import { type ReactNode, useState } from 'react'
-import { Pressable, StyleSheet, Text, View } from 'react-native'
-import { expect, fn, screen, waitFor } from 'storybook/test'
+} from 'touchmade/select'
+import { Tooltip, TooltipContent, TooltipTrigger } from 'touchmade/tooltip'
 
 import { DatePickerShowcase } from '@/pages/date-picker-showcase'
 import { TimePickerShowcase } from '@/pages/time-picker-showcase'

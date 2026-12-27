@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { Calendar, isSameCalendarDay } from 'base-native/calendar'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 import { expect } from 'storybook/test'
+import { Calendar, isSameCalendarDay } from 'touchmade/calendar'
+import { design } from 'touchmade/design'
 
 import copy from '@/copy/calendar.json'
 import { CalendarPreview } from '@/pages/calendar-preview'
@@ -210,10 +210,10 @@ export const Today: Story = {
 
 const looks = StyleSheet.create({
   story: {
-    gap: theme.dialogGap,
+    gap: design.dialogGap,
   },
   chosenLine: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
+    color: design.foreground,
+    fontSize: design.labelSize,
   },
 })

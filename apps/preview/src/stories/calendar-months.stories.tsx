@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { Calendar } from 'base-native/calendar'
-import { DirectionProvider } from 'base-native/direction'
 import { useState } from 'react'
 import { expect, fn, waitFor } from 'storybook/test'
+import { Calendar } from 'touchmade/calendar'
+import { DirectionProvider } from 'touchmade/direction'
 
 import { CalendarPair } from '@/pages/calendar-pair'
 

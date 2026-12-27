@@ -1,6 +1,6 @@
-import { CroppedImage, ImageCropper } from 'base-native/image-cropper'
 import { useState } from 'react'
 import { StyleSheet, View } from 'react-native'
+import { CroppedImage, ImageCropper } from 'touchmade/image-cropper'
 
 import copy from '@/copy/image-cropper.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

@@ -1,9 +1,9 @@
-import { AudioPlayer } from 'base-native/audio-player'
-import { DirectionProvider } from 'base-native/direction'
-import { Lyrics } from 'base-native/lyrics'
-import { MiniPlayer } from 'base-native/mini-player'
-import { theme } from 'base-native/theme'
 import { StyleSheet, View } from 'react-native'
+import { AudioPlayer } from 'touchmade/audio-player'
+import { design } from 'touchmade/design'
+import { DirectionProvider } from 'touchmade/direction'
+import { Lyrics } from 'touchmade/lyrics'
+import { MiniPlayer } from 'touchmade/mini-player'
 
 import audioCopy from '@/copy/audio-player.json'
 import lyricsCopy from '@/copy/lyrics.json'
@@ -151,10 +151,10 @@ const looks = StyleSheet.create({
     overflow: 'hidden',
     alignSelf: 'center',
     borderWidth: 1,
-    borderColor: theme.border,
+    borderColor: design.border,
     borderRadius: 24,
     borderCurve: 'continuous',
-    backgroundColor: theme.secondary,
+    backgroundColor: design.secondary,
   },
   // As high as the screen between its borders.
   hebrew: {

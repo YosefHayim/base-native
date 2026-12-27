@@ -1,9 +1,9 @@
-import { Icon } from 'base-native/icon'
-import { theme } from 'base-native/theme'
-import type { ThemeSpread } from 'base-native/theme-toggle'
-import { useThemeSpread } from 'base-native/use-theme-spread'
 import { useState } from 'react'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { Icon } from 'touchmade/icon'
+import type { ThemeSpread } from 'touchmade/theme-toggle'
+import { useThemeSpread } from 'touchmade/use-theme-spread'
 
 import copy from '@/copy/theme-toggle.json'
 import { writeClipboardSample } from '@/docs/copy-code-button'
@@ -111,7 +111,7 @@ const looks = StyleSheet.create({
     borderRadius: 12,
     borderCurve: 'continuous',
     boxShadow: `0px 0px 0px 1px ${docsColors.hairline}`,
-    backgroundColor: theme.background,
+    backgroundColor: design.background,
   },
   hoveredPicture: {
     boxShadow: `0px 0px 0px 2px ${docsColors.accent}`,
@@ -126,7 +126,7 @@ const looks = StyleSheet.create({
   },
   nameWords: {
     flexShrink: 1,
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 13,
     fontWeight: '500',
   },

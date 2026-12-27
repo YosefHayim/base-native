@@ -1,5 +1,5 @@
-import { BillSplitter } from 'base-native/bill-splitter'
 import { StyleSheet } from 'react-native'
+import { BillSplitter } from 'touchmade/bill-splitter'
 
 import copy from '@/copy/bill-splitter.json'
 

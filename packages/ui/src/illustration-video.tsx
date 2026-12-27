@@ -1,5 +1,5 @@
 import { Path } from 'react-native-svg'
-
+import { useDesign } from './design-provider'
 import { GroundShadow, SHADE, Surface } from './illustration-light'
 import {
   type Moves,
@@ -27,7 +27,6 @@ import {
   STICK_STRIPES,
   WORDS,
 } from './illustration-video-outlines'
-import { useTheme } from './theme-provider'
 
 const HINGE = { x: 81.6, y: 79.6 }
 const BOARD_FOOT = { x: 128, y: 172 }
@@ -98,7 +97,7 @@ function VideoPicture({
   isDetailed,
   isRefused,
 }: SceneProps) {
-  const theme = useTheme()
+  const design = useDesign()
   let answeringStick = clappingTwice
 
   if (isRefused) {
@@ -119,7 +118,7 @@ function VideoPicture({
             <Surface color={accent} light={[0.4, 0.3, 0]} path={STICK_EDGE} />
             <Surface color={accent} light={[0.32, 0.08, 0]} path={STICK} />
             <Path d={STICK_STRIPES} fill={accentInk} fillOpacity={0.9} />
-            <Surface color={theme.ring} light={[0.7, 0]} path={PIN} />
+            <Surface color={design.ring} light={[0.7, 0]} path={PIN} />
           </Drawing>
         </Moving>
       </Moving>
@@ -132,19 +131,23 @@ interface BoardProps {
 }
 
 function Board({ isDetailed }: BoardProps) {
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <Drawing>
       <Surface
-        color={theme.border}
+        color={design.border}
         direction="across"
         light={[0.35, 0.2, 0, -0.2, -0.35]}
         path={BOARD_EDGE}
       />
-      <Surface color={theme.border} light={[0.72, 0.2]} path={BOARD} />
-      <Surface color={theme.border} light={[0.5, 0.05]} path={LOW_STICK} />
-      <Surface color={theme.switchTrack} light={[0, -0.2]} path={LOW_STRIPES} />
+      <Surface color={design.border} light={[0.72, 0.2]} path={BOARD} />
+      <Surface color={design.border} light={[0.5, 0.05]} path={LOW_STICK} />
+      <Surface
+        color={design.switchTrack}
+        light={[0, -0.2]}
+        path={LOW_STRIPES}
+      />
 
       {isDetailed && (
         <Path

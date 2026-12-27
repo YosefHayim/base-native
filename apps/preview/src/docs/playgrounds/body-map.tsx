@@ -1,4 +1,4 @@
-import { BodyMap } from 'base-native/body-map'
+import { BodyMap } from 'touchmade/body-map'
 
 import copy from '@/copy/body-map.json'
 
@@ -11,7 +11,7 @@ export const bodyMapPlayground = createPlayground({
   control: BodyMap,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/body-map': { BodyMap },
+    'touchmade/body-map': { BodyMap },
   },
   start: (
     <BodyMap

@@ -1,4 +1,4 @@
-import { ReceiptPrinter } from 'base-native/receipt-printer'
+import { ReceiptPrinter } from 'touchmade/receipt-printer'
 
 import copy from '@/copy/receipt-printer.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

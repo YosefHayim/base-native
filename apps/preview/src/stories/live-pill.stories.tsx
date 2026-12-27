@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { DirectionProvider } from 'base-native/direction'
 import { expect, waitFor } from 'storybook/test'
+import { DirectionProvider } from 'touchmade/direction'
 
 import copy from '@/copy/live-pill.json'
 import { LivePillPreview } from '@/pages/live-pill-preview'

@@ -41,9 +41,9 @@
   "foldMessage": "Is the train on time?",
   "foldNoa": "Noa",
   "foldDaan": "Daan",
-  "installCommand": "npx base-native add typing-dots",
-  "manualImport": "import { TypingDots } from 'base-native/typing-dots'",
-  "codeSample": "import { Bubble, BubbleContent } from 'base-native/bubble'\nimport { TypingDots } from 'base-native/typing-dots'\nimport { View } from 'react-native'\n\nconst writers = [{ name: 'Noa' }, { name: 'Daan' }]\n\nexport function GroupChat() {\n  return (\n    <View>\n      <Bubble variant=\"muted\">\n        <BubbleContent>Keys are in the green box</BubbleContent>\n      </Bubble>\n\n      <TypingDots people={writers} />\n    </View>\n  )\n}",
+  "installCommand": "npx touchmade add typing-dots",
+  "manualImport": "import { TypingDots } from 'touchmade/typing-dots'",
+  "codeSample": "import { View } from 'react-native'\nimport { Bubble, BubbleContent } from 'touchmade/bubble'\nimport { TypingDots } from 'touchmade/typing-dots'\n\nconst writers = [{ name: 'Noa' }, { name: 'Daan' }]\n\nexport function GroupChat() {\n  return (\n    <View>\n      <Bubble variant=\"muted\">\n        <BubbleContent>Keys are in the green box</BubbleContent>\n      </Bubble>\n\n      <TypingDots people={writers} />\n    </View>\n  )\n}",
   "api": [
     {
       "name": "people",

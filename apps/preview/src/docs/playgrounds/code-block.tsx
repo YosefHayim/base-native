@@ -6,7 +6,7 @@ import {
   CodeBlockHeader,
   CodeBlockLine,
   CodeBlockTitle,
-} from 'base-native/code-block'
+} from 'touchmade/code-block'
 
 import copy from '@/copy/code-block.json'
 
@@ -18,7 +18,7 @@ export const codeBlockPlayground = createPlayground({
   control: CodeBlock,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/code-block': {
+    'touchmade/code-block': {
       CodeBlock,
       CodeBlockActions,
       CodeBlockContent,

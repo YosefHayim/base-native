@@ -50,9 +50,9 @@
     "failed": "No connection",
     "failedLine": "What was typed stays"
   },
-  "installCommand": "npx base-native add edit-profile-screen",
-  "manualImport": "import { EditProfileScreen } from 'base-native/edit-profile-screen'",
-  "codeSample": "import {\n  type EditedProfile,\n  EditProfileScreen,\n} from 'base-native/edit-profile-screen'\nimport { useSafeAreaInsets } from 'react-native-safe-area-context'\n\nexport function EditProfilePage() {\n  const insets = useSafeAreaInsets()\n  const me = useMe()\n\n  async function checkUserName(userName: string) {\n    const isFree = await users.isFree(userName)\n\n    return { isFree }\n  }\n\n  async function save(profile: EditedProfile) {\n    const isSaved = await users.save(profile)\n\n    if (isSaved == false) {\n      return { field: 'userName', message: 'Someone just took this one' }\n    }\n\n    router.back()\n  }\n\n  return (\n    <EditProfileScreen\n      defaultProfile={me}\n      insets={insets}\n      onBack={router.back}\n      onCheckUserName={checkUserName}\n      onSave={save}\n    />\n  )\n}",
+  "installCommand": "npx touchmade add edit-profile-screen",
+  "manualImport": "import { EditProfileScreen } from 'touchmade/edit-profile-screen'",
+  "codeSample": "import { useSafeAreaInsets } from 'react-native-safe-area-context'\nimport {\n  type EditedProfile,\n  EditProfileScreen,\n} from 'touchmade/edit-profile-screen'\n\nexport function EditProfilePage() {\n  const insets = useSafeAreaInsets()\n  const me = useMe()\n\n  async function checkUserName(userName: string) {\n    const isFree = await users.isFree(userName)\n\n    return { isFree }\n  }\n\n  async function save(profile: EditedProfile) {\n    const isSaved = await users.save(profile)\n\n    if (isSaved == false) {\n      return { field: 'userName', message: 'Someone just took this one' }\n    }\n\n    router.back()\n  }\n\n  return (\n    <EditProfileScreen\n      defaultProfile={me}\n      insets={insets}\n      onBack={router.back}\n      onCheckUserName={checkUserName}\n      onSave={save}\n    />\n  )\n}",
   "api": [
     {
       "name": "onSave",

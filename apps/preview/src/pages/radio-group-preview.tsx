@@ -1,9 +1,9 @@
+import { useState } from 'react'
 import {
   RadioGroup,
   RadioGroupItem,
   type RadioGroupOrientation,
-} from 'base-native/radio-group'
-import { useState } from 'react'
+} from 'touchmade/radio-group'
 import copy from '@/copy/radio-group.json'
 import {
   SampleBoard,

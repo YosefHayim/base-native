@@ -1,4 +1,4 @@
-import { Dial } from 'base-native/dial'
+import { Dial } from 'touchmade/dial'
 
 import copy from '@/copy/dial.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

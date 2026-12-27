@@ -14,6 +14,8 @@ import Svg, { Path } from 'react-native-svg'
 import { Announcement } from './announcement'
 import { CheckMark } from './check-mark'
 import { readTickDelay, readTimeLeft } from './countdown'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { useDirection } from './direction'
 import { Entrance } from './entrance'
 import type { SharedWords } from './language'
@@ -24,8 +26,6 @@ import {
 } from './moving-number'
 import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { UndoButtonLine } from './undo-button-line'
 import { useTimeScale } from './use-reduced-motion'
 import { useWords } from './use-words'
@@ -113,7 +113,7 @@ export function UndoButton({
 }: UndoButtonProps) {
   const looks = useLooks(describeLooks)
   const numberEffect = useNumberEffect(ownNumberEffect)
-  const theme = useTheme()
+  const design = useDesign()
   const words = useWords('undoButton', englishWords, {
     undo: undoLabel,
     jobDone: doneLabel,
@@ -137,8 +137,8 @@ export function UndoButton({
 
   // Someone who may not start it may still take back what is already running.
   const isBlocked = disabled && phase == 'ready'
-  const colors = pickColors(variant, theme)
-  const { height, paddingHorizontal } = pickMeasures(size, theme)
+  const colors = pickColors(variant, design)
+  const { height, paddingHorizontal } = pickMeasures(size, design)
 
   // All three faces keep their place, so the longest words hold the width open.
   const overFirstFace = { marginTop: -height }
@@ -267,7 +267,7 @@ export function UndoButton({
         <Animated.View style={[looks.layer, { opacity: openness }]}>
           <UndoButtonLine
             color={colors.line}
-            cornerRadius={theme.radiusMedium}
+            cornerRadius={design.radiusMedium}
             height={height}
             isCounting={isTimeRunning}
             seconds={seconds}
@@ -283,7 +283,7 @@ export function UndoButton({
 
         <View style={overFirstFace}>
           <ButtonFace height={height} isShown={phase == 'counting'}>
-            <UndoMark color={theme.foreground} />
+            <UndoMark color={design.foreground} />
 
             <Text numberOfLines={1} style={looks.label}>
               {words.undo}
@@ -535,60 +535,60 @@ function pickFaceDelay(isShown: boolean): number {
   return 0
 }
 
-function pickMeasures(size: UndoButtonSize, theme: Theme) {
+function pickMeasures(size: UndoButtonSize, design: Design) {
   switch (size) {
     case 'sm':
       return {
-        height: theme.controlHeightSmall,
-        paddingHorizontal: theme.buttonPaddingSmall,
+        height: design.controlHeightSmall,
+        paddingHorizontal: design.buttonPaddingSmall,
       }
 
     case 'md':
       return {
-        height: theme.controlHeight,
-        paddingHorizontal: theme.buttonPaddingHorizontal,
+        height: design.controlHeight,
+        paddingHorizontal: design.buttonPaddingHorizontal,
       }
 
     case 'lg':
       return {
-        height: theme.controlHeightLarge,
-        paddingHorizontal: theme.buttonPaddingLarge,
+        height: design.controlHeightLarge,
+        paddingHorizontal: design.buttonPaddingLarge,
       }
   }
 }
 
-function pickColors(variant: UndoButtonVariant, theme: Theme) {
+function pickColors(variant: UndoButtonVariant, design: Design) {
   switch (variant) {
     case 'primary':
       return {
-        fill: theme.primary,
-        fillPressed: theme.primaryPressed,
-        ink: theme.primaryForeground,
-        line: theme.primaryInk,
+        fill: design.primary,
+        fillPressed: design.primaryPressed,
+        ink: design.primaryForeground,
+        line: design.primaryInk,
       }
 
     case 'destructive':
       return {
-        fill: theme.destructive,
-        fillPressed: theme.destructivePressed,
-        ink: theme.destructiveForeground,
-        line: theme.destructive,
+        fill: design.destructive,
+        fillPressed: design.destructivePressed,
+        ink: design.destructiveForeground,
+        line: design.destructive,
       }
 
     case 'outline':
       return {
-        fill: theme.background,
-        fillPressed: theme.accent,
-        ink: theme.foreground,
-        line: theme.primaryInk,
+        fill: design.background,
+        fillPressed: design.accent,
+        ink: design.foreground,
+        line: design.primaryInk,
       }
 
     case 'secondary':
       return {
-        fill: theme.secondary,
-        fillPressed: theme.secondaryPressed,
-        ink: theme.secondaryForeground,
-        line: theme.primaryInk,
+        fill: design.secondary,
+        fillPressed: design.secondaryPressed,
+        ink: design.secondaryForeground,
+        line: design.primaryInk,
       }
   }
 }
@@ -599,17 +599,17 @@ function readTouchMargin(height: number): number {
   return Math.max(missingHeight / 2, 0)
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     plate: {
-      borderRadius: theme.radiusMedium,
+      borderRadius: design.radiusMedium,
       userSelect: 'none',
     },
     pressed: {
       transform: [{ scale: 0.98 }],
     },
     disabled: {
-      opacity: theme.disabledOpacity,
+      opacity: design.disabledOpacity,
     },
     layer: {
       position: 'absolute',
@@ -617,29 +617,29 @@ function describeLooks(theme: Theme) {
       bottom: 0,
       start: 0,
       end: 0,
-      borderRadius: theme.radiusMedium,
+      borderRadius: design.radiusMedium,
     },
     hole: {
-      backgroundColor: theme.background,
+      backgroundColor: design.background,
     },
     hairline: {
       borderWidth: 1,
-      borderColor: theme.border,
+      borderColor: design.border,
     },
     face: {
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'center',
-      gap: theme.actionGap,
+      gap: design.actionGap,
     },
     label: {
       flexShrink: 1,
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
       fontWeight: '500',
     },
     seconds: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontVariant: ['tabular-nums'],
     },
     mirrored: {

@@ -1,4 +1,4 @@
-import { FunnelChart } from 'base-native/funnel-chart'
+import { FunnelChart } from 'touchmade/funnel-chart'
 
 import copy from '@/copy/funnel-chart.json'
 
@@ -10,7 +10,7 @@ import {
 export const funnelChartPlayground = createPlayground({
   control: FunnelChart,
   apiRows: copy.api,
-  importsByPath: { 'base-native/funnel-chart': { FunnelChart } },
+  importsByPath: { 'touchmade/funnel-chart': { FunnelChart } },
   start: (
     <FunnelChart
       label={copy.sampleLabel}

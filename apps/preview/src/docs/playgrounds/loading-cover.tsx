@@ -1,12 +1,12 @@
-import { Button } from 'base-native/button'
+import { Button } from 'touchmade/button'
 import {
   Card,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
-} from 'base-native/card'
-import { LoadingCover } from 'base-native/loading-cover'
+} from 'touchmade/card'
+import { LoadingCover } from 'touchmade/loading-cover'
 
 import copy from '@/copy/loading-cover.json'
 
@@ -18,15 +18,15 @@ export const loadingCoverPlayground = createPlayground({
   control: LoadingCover,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/button': { Button },
-    'base-native/card': {
+    'touchmade/button': { Button },
+    'touchmade/card': {
       Card,
       CardContent,
       CardDescription,
       CardHeader,
       CardTitle,
     },
-    'base-native/loading-cover': { LoadingCover },
+    'touchmade/loading-cover': { LoadingCover },
   },
   start: (
     <LoadingCover busy={true} label={copy.sampleLabel} style={cardWidth}>

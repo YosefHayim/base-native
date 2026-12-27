@@ -1,10 +1,6 @@
-import {
-  Button,
-  type ButtonStatus,
-  type ButtonVariant,
-} from 'base-native/button'
-import { Icon } from 'base-native/icon'
 import { useEffect, useState } from 'react'
+import { Button, type ButtonStatus, type ButtonVariant } from 'touchmade/button'
+import { Icon } from 'touchmade/icon'
 
 import copy from '@/copy/button.json'
 

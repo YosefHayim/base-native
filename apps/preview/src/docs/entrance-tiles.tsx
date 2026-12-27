@@ -1,6 +1,3 @@
-import { type EntrancePreset, entrancePresets } from 'base-native/entrance'
-import type { Theme } from 'base-native/theme'
-import { prepareLooks, useLooks, useTheme } from 'base-native/theme-provider'
 import { type Ref, useRef, useState } from 'react'
 import {
   type KeyDownEvent,
@@ -10,6 +7,9 @@ import {
   View,
   type ViewInstance,
 } from 'react-native'
+import type { Design } from 'touchmade/design'
+import { prepareLooks, useDesign, useLooks } from 'touchmade/design-provider'
+import { type EntrancePreset, entrancePresets } from 'touchmade/entrance'
 
 import { docsColors } from './docs-colors'
 import { EntranceSign } from './entrance-signs'
@@ -97,10 +97,10 @@ function EntranceTile({
   ref,
 }: EntranceTileProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const [isHovered, setIsHovered] = useState(false)
 
-  const color = pickInk(theme, isChosen || isHovered)
+  const color = pickInk(design, isChosen || isHovered)
 
   function handlePress() {
     onPress(preset)
@@ -165,12 +165,12 @@ export function pickNextPreset(preset: EntrancePreset, key: string) {
   }
 }
 
-function pickInk(theme: Theme, isClear: boolean) {
+function pickInk(design: Design, isClear: boolean) {
   if (isClear) {
-    return theme.foreground
+    return design.foreground
   }
 
-  return theme.mutedForeground
+  return design.mutedForeground
 }
 
 // The arrow keys walk between the tiles, so Tab stops at only one of them.
@@ -182,7 +182,7 @@ function pickTabIndex(isReachedByTab: boolean) {
   return -1
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     // The ground shows through the gaps as hairlines.
     tiles: {
@@ -205,7 +205,7 @@ function describeLooks(theme: Theme) {
       paddingTop: 9,
       paddingBottom: 7,
       outlineOffset: -2,
-      backgroundColor: theme.background,
+      backgroundColor: design.background,
     },
     largeTile: {
       gap: 8,

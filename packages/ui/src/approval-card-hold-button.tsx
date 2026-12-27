@@ -17,16 +17,16 @@ import {
   pickHoldMilliseconds,
 } from './approval-card-rules'
 import { isScreenReaderClick } from './confirm-slider'
+import type { Design } from './design'
+import {
+  prepareLooks,
+  useDesign,
+  useLooks,
+  useVibration,
+} from './design-provider'
 import { useDirection } from './direction'
 import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
-import type { Theme } from './theme'
-import {
-  prepareLooks,
-  useLooks,
-  useTheme,
-  useVibration,
-} from './theme-provider'
 import { useTimeScale } from './use-reduced-motion'
 
 interface HoldButtonProps {
@@ -45,7 +45,7 @@ export function HoldButton({
   progress,
   onApprove,
 }: HoldButtonProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const looks = useLooks(describeLooks)
   const vibrate = useVibration()
   const isRightToLeft = useIsRightToLeft()
@@ -58,7 +58,7 @@ export function HoldButton({
   const hasFingerPressed = useRef(false)
 
   const isAskingAgain = pressedQuestion == question
-  const colors = pickHoldColors(risk, theme)
+  const colors = pickHoldColors(risk, design)
   const label = pickLabel()
 
   let hiddenShift = -width
@@ -264,12 +264,12 @@ function emptyHold(progress: Animated.Value, timeScale: number) {
   emptying.start()
 }
 
-export function pickHoldColors(risk: ApprovalRisk, theme: Theme) {
+export function pickHoldColors(risk: ApprovalRisk, design: Design) {
   if (risk == 'high') {
-    return { plate: theme.destructive, ink: theme.destructiveForeground }
+    return { plate: design.destructive, ink: design.destructiveForeground }
   }
 
-  return { plate: theme.primary, ink: theme.primaryForeground }
+  return { plate: design.primary, ink: design.primaryForeground }
 }
 
 function takeTouch() {
@@ -292,20 +292,20 @@ function useIsRightToLeft(): boolean {
   return I18nManager.getConstants().isRTL
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     button: {
       flexGrow: 6,
       maxWidth: '100%',
-      height: theme.controlHeightLarge,
+      height: design.controlHeightLarge,
       overflow: 'hidden',
       alignItems: 'center',
       justifyContent: 'center',
       paddingHorizontal: 8,
       borderWidth: 1.5,
-      borderRadius: theme.radiusMedium,
+      borderRadius: design.radiusMedium,
       borderCurve: 'continuous',
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
       cursor: 'pointer',
       userSelect: 'none',
     },
@@ -324,8 +324,8 @@ function describeLooks(theme: Theme) {
       paddingHorizontal: 8,
     },
     label: {
-      color: theme.secondaryForeground,
-      fontSize: theme.labelSize,
+      color: design.secondaryForeground,
+      fontSize: design.labelSize,
       fontWeight: '600',
     },
   })

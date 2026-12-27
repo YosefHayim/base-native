@@ -1,6 +1,6 @@
-import { Button, type ButtonStatus } from 'base-native/button'
-import { ButtonGroup } from 'base-native/button-group'
 import { useEffect, useState } from 'react'
+import { Button, type ButtonStatus } from 'touchmade/button'
+import { ButtonGroup } from 'touchmade/button-group'
 
 import copy from '@/copy/button-group.json'
 

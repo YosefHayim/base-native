@@ -1,4 +1,4 @@
-import { PhotoGrid } from 'base-native/photo-grid'
+import { PhotoGrid } from 'touchmade/photo-grid'
 
 import copy from '@/copy/photo-grid.json'
 
@@ -12,7 +12,7 @@ const gridWidth = { width: 300 }
 export const photoGridPlayground = createPlayground({
   control: PhotoGrid,
   apiRows: copy.api,
-  importsByPath: { 'base-native/photo-grid': { PhotoGrid } },
+  importsByPath: { 'touchmade/photo-grid': { PhotoGrid } },
   start: (
     <PhotoGrid
       columns={3}

@@ -7,13 +7,12 @@ import {
   useAnimatedValue,
   View,
 } from 'react-native'
-
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { type EventTools, useEventHandle } from './event-calendar-handle'
 import type { PlacedPiece } from './event-calendar-places'
 import type { CarryHandle, CarryTouches } from './event-carry'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 import { usePointedAt } from './use-pointed-at'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 
@@ -367,8 +366,8 @@ function pickVariantLooks(variant: string | undefined, looks: BlockLooks) {
   return { block: null, line: null, title: null, detail: null, gripSign: null }
 }
 
-function describeLooks(theme: Theme) {
-  const radius = Math.min(theme.radiusMedium, 8)
+function describeLooks(design: Design) {
+  const radius = Math.min(design.radiusMedium, 8)
 
   const looks = StyleSheet.create({
     place: {
@@ -389,14 +388,14 @@ function describeLooks(theme: Theme) {
       overflow: 'hidden',
       borderRadius: radius,
       borderCurve: 'continuous',
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
     touchable: {
       cursor: 'pointer',
       userSelect: 'none',
     },
     heldBlock: {
-      boxShadow: `0 0 0 1px ${theme.input}, ${theme.panelShadow}`,
+      boxShadow: `0 0 0 1px ${design.input}, ${design.panelShadow}`,
     },
     // The side on which it goes on in the next day has no round corners.
     openTop: {
@@ -409,16 +408,16 @@ function describeLooks(theme: Theme) {
     },
     // The tint lies on the page color, so it stays clean in light and dark.
     tintedBlock: {
-      backgroundColor: theme.background,
+      backgroundColor: design.background,
     },
     primaryBlock: {
-      backgroundColor: theme.primary,
+      backgroundColor: design.primary,
     },
     outlineBlock: {
       borderWidth: 1,
       borderStyle: 'dashed',
-      borderColor: theme.ring,
-      backgroundColor: theme.background,
+      borderColor: design.ring,
+      backgroundColor: design.background,
     },
     tint: {
       ...StyleSheet.absoluteFill,
@@ -429,7 +428,7 @@ function describeLooks(theme: Theme) {
       marginVertical: 3,
       marginStart: 3,
       borderRadius: 1.5,
-      backgroundColor: theme.primary,
+      backgroundColor: design.primary,
     },
     noLine: {
       width: 0,
@@ -458,7 +457,7 @@ function describeLooks(theme: Theme) {
     },
     title: {
       flexShrink: 1,
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 12.5,
       fontWeight: '600',
       letterSpacing: -0.1,
@@ -474,16 +473,16 @@ function describeLooks(theme: Theme) {
       lineHeight: 14,
     },
     primaryTitle: {
-      color: theme.primaryForeground,
+      color: design.primaryForeground,
     },
     detail: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 11,
       fontVariant: ['tabular-nums'],
       lineHeight: 15,
     },
     primaryDetail: {
-      color: theme.primarySoftForeground,
+      color: design.primarySoftForeground,
     },
     grip: {
       position: 'absolute',
@@ -499,10 +498,10 @@ function describeLooks(theme: Theme) {
       width: 18,
       height: 3,
       borderRadius: 1.5,
-      backgroundColor: theme.switchTrack,
+      backgroundColor: design.switchTrack,
     },
     primaryGripSign: {
-      backgroundColor: theme.primarySoftForeground,
+      backgroundColor: design.primarySoftForeground,
       opacity: 0.5,
     },
   })

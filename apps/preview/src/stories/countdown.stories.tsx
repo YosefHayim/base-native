@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { Countdown } from 'base-native/countdown'
 import { useState } from 'react'
 import { Text, View } from 'react-native'
 import { expect, waitFor } from 'storybook/test'
+import { Countdown } from 'touchmade/countdown'
 
 interface TicketSaleProps {
   secondsLeft: number

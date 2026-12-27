@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { DatePicker } from 'base-native/date-picker'
 import { useState } from 'react'
 import { Text } from 'react-native'
 import { expect, screen, waitFor } from 'storybook/test'
+import { DatePicker } from 'touchmade/date-picker'
 
 import copy from '@/copy/date-picker.json'
 

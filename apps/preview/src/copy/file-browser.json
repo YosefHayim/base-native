@@ -30,9 +30,9 @@
   "loadingApi": "status=\"loading\"",
   "failedName": "Did not open",
   "failedApi": "status=\"failed\"\nonRetry={openAgain}",
-  "installCommand": "npx base-native add file-browser",
-  "manualImport": "import { FileBrowser } from 'base-native/file-browser'",
-  "codeSample": "import { type BrowserEntry, FileBrowser } from 'base-native/file-browser'\n\nconst entries: BrowserEntry[] = [\n  { id: 'clients', name: 'Clients', kind: 'folder' },\n  {\n    id: 'order',\n    name: 'Order 214.pdf',\n    kind: 'pdf',\n    folderId: 'clients',\n    byteCount: 96000,\n    changedLabel: '9 Feb',\n  },\n]\n\nexport function StudioFiles() {\n  return <FileBrowser entries={entries} />\n}",
+  "installCommand": "npx touchmade add file-browser",
+  "manualImport": "import { FileBrowser } from 'touchmade/file-browser'",
+  "codeSample": "import { type BrowserEntry, FileBrowser } from 'touchmade/file-browser'\n\nconst entries: BrowserEntry[] = [\n  { id: 'clients', name: 'Clients', kind: 'folder' },\n  {\n    id: 'order',\n    name: 'Order 214.pdf',\n    kind: 'pdf',\n    folderId: 'clients',\n    byteCount: 96000,\n    changedLabel: '9 Feb',\n  },\n]\n\nexport function StudioFiles() {\n  return <FileBrowser entries={entries} />\n}",
   "api": [
     {
       "name": "entries",

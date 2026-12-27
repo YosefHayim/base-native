@@ -12,9 +12,9 @@
     "finished": "Finished",
     "finishedLine": "onFinish ran, and the next one waits"
   },
-  "installCommand": "npx base-native add article-screen",
-  "manualImport": "import { ArticleScreen } from 'base-native/article-screen'",
-  "codeSample": "import { ArticleScreen } from 'base-native/article-screen'\nimport { useSafeAreaInsets } from 'react-native-safe-area-context'\n\nexport function ArticlePage() {\n  const insets = useSafeAreaInsets()\n\n  function openNext() {\n    router.push('/articles/hands')\n  }\n\n  return (\n    <ArticleScreen\n      author={{ name: 'Mira Sol' }}\n      insets={insets}\n      next={{ title: 'What your hands know', onOpen: openNext }}\n      parts={[\n        { kind: 'paragraph', text: 'The first bucket is for sand.' },\n        { kind: 'heading', text: 'Burn it, wash it, wait' },\n        { kind: 'paragraph', text: 'Seaweed has to dry for a week.' },\n        { kind: 'quote', text: 'I glazed eleven bowls that were not mine' },\n      ]}\n      publishedOn=\"3 December 2026\"\n      title=\"A glaze made from the beach\"\n      onBack={router.back}\n    />\n  )\n}",
+  "installCommand": "npx touchmade add article-screen",
+  "manualImport": "import { ArticleScreen } from 'touchmade/article-screen'",
+  "codeSample": "import { useSafeAreaInsets } from 'react-native-safe-area-context'\nimport { ArticleScreen } from 'touchmade/article-screen'\n\nexport function ArticlePage() {\n  const insets = useSafeAreaInsets()\n\n  function openNext() {\n    router.push('/articles/hands')\n  }\n\n  return (\n    <ArticleScreen\n      author={{ name: 'Mira Sol' }}\n      insets={insets}\n      next={{ title: 'What your hands know', onOpen: openNext }}\n      parts={[\n        { kind: 'paragraph', text: 'The first bucket is for sand.' },\n        { kind: 'heading', text: 'Burn it, wash it, wait' },\n        { kind: 'paragraph', text: 'Seaweed has to dry for a week.' },\n        { kind: 'quote', text: 'I glazed eleven bowls that were not mine' },\n      ]}\n      publishedOn=\"3 December 2026\"\n      title=\"A glaze made from the beach\"\n      onBack={router.back}\n    />\n  )\n}",
   "api": [
     {
       "name": "title",

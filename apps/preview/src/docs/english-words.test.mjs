@@ -8,7 +8,7 @@ const kitFolder = fileURLToPath(
 )
 
 const INTRODUCTION = [
-  '// Every English word of base-native, ready to translate.',
+  '// Every English word of Touchmade, ready to translate.',
   '//',
   '// - Your editor marks the groups of controls you do not use. Delete them.',
   '// - A word you leave out stays English.',
@@ -76,7 +76,7 @@ function writeEveryWord() {
 
   const code = [
     ...INTRODUCTION,
-    "import { createLanguage } from 'base-native/language'",
+    "import { createLanguage } from 'touchmade/language'",
     '',
     'export const language = createLanguage({',
     "  locale: 'en-US',",

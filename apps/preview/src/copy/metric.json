@@ -45,9 +45,9 @@
   "ordersAreaName": "Orders with a soft fill",
   "ordersAreaApi": "chartType=\"area\"",
   "ordersLineLabel": "Open orders across the week",
-  "installCommand": "npx base-native add metric",
-  "manualImport": "import { Metric } from 'base-native/metric'",
-  "codeSample": "import { Metric } from 'base-native/metric'\n\nexport function MetricSample() {\n  return (\n    <Metric\n      change={{\n        amount: '+86',\n        comparison: 'since 8 March',\n        trend: 'positive',\n      }}\n      figure=\"4,318\"\n      label=\"Readers\"\n      line={{ amounts: [4232, 4278, 4318], label: 'Readers over time' }}\n      mark={null}\n      menu={null}\n    />\n  )\n}",
+  "installCommand": "npx touchmade add metric",
+  "manualImport": "import { Metric } from 'touchmade/metric'",
+  "codeSample": "import { Metric } from 'touchmade/metric'\n\nexport function MetricSample() {\n  return (\n    <Metric\n      change={{\n        amount: '+86',\n        comparison: 'since 8 March',\n        trend: 'positive',\n      }}\n      figure=\"4,318\"\n      label=\"Readers\"\n      line={{ amounts: [4232, 4278, 4318], label: 'Readers over time' }}\n      mark={null}\n      menu={null}\n    />\n  )\n}",
   "api": [
     {
       "name": "change",
@@ -92,7 +92,7 @@
     {
       "name": "numberEffect",
       "kind": "none | roll | slide | flip | fade | bounce | count",
-      "notes": "How the large number moves when it changes. Default: the theme, or else none."
+      "notes": "How the large number moves when it changes. Default: the design, or else none."
     },
     {
       "name": "style",
@@ -102,7 +102,7 @@
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the theme, or else rise. Plays when it mounts."
+      "notes": "Default: the design, or else rise. Plays when it mounts."
     }
   ]
 }

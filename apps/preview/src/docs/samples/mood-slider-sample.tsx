@@ -1,4 +1,4 @@
-import { MoodSlider } from 'base-native/mood-slider'
+import { MoodSlider } from 'touchmade/mood-slider'
 
 import copy from '@/copy/mood-slider.json'
 

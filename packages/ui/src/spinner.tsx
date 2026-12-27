@@ -1,11 +1,11 @@
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 import Svg, { Circle, Path } from 'react-native-svg'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { EndlessMove } from './endless-move'
 import type { MoveStop } from './endless-move-stops'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'
 import { useSharedWords } from './use-words'
 
@@ -68,7 +68,7 @@ export function Spinner({
 }
 
 function TurningArc({ size }: TurningArcProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const isMotionReduced = useReducedMotion()
   const side = readSpinnerSide(size)
   const center = side / 2
@@ -80,7 +80,7 @@ function TurningArc({ size }: TurningArcProps) {
       cy={center}
       fill="none"
       r={radius}
-      stroke={theme.border}
+      stroke={design.border}
       strokeWidth={spinnerStroke}
     />
   )
@@ -94,7 +94,7 @@ function TurningArc({ size }: TurningArcProps) {
           <Path
             d={`M${center} ${center - radius} a${radius} ${radius} 0 0 1 ${radius} ${radius}`}
             fill="none"
-            stroke={theme.foreground}
+            stroke={design.foreground}
             strokeLinecap="round"
             strokeWidth={spinnerStroke}
           />
@@ -110,7 +110,7 @@ function TurningArc({ size }: TurningArcProps) {
         <Circle
           cx={center}
           cy={center - radius}
-          fill={theme.foreground}
+          fill={design.foreground}
           r={spinnerStroke / 2}
         />
       </Svg>
@@ -124,7 +124,7 @@ function TurningArc({ size }: TurningArcProps) {
 // over its own half. A turn runs without JavaScript, the length of a line not.
 function HalfArc({ side, half }: HalfArcProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const radius = findRadius(side)
   const { start, end, sweepsRight, tipDirection, stops } = halves[half]
 
@@ -141,13 +141,13 @@ function HalfArc({ side, half }: HalfArcProps) {
           <Path
             d={`M${side / 2} ${side / 2 - radius} a${radius} ${radius} 0 0 ${sweepsRight} 0 ${2 * radius}`}
             fill="none"
-            stroke={theme.foreground}
+            stroke={design.foreground}
             strokeWidth={spinnerStroke}
           />
           <Circle
             cx={side / 2}
             cy={side / 2 + radius * tipDirection}
-            fill={theme.foreground}
+            fill={design.foreground}
             r={spinnerStroke / 2}
           />
         </Svg>
@@ -156,17 +156,17 @@ function HalfArc({ side, half }: HalfArcProps) {
   )
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     beside: {
       alignItems: 'center',
       alignSelf: 'flex-start',
       flexDirection: 'row',
-      gap: theme.actionGap,
+      gap: design.actionGap,
     },
     label: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
     },
     window: {
       position: 'absolute',

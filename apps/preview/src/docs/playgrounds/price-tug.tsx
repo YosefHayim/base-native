@@ -1,4 +1,4 @@
-import { PriceTug } from 'base-native/price-tug'
+import { PriceTug } from 'touchmade/price-tug'
 
 import copy from '@/copy/price-tug.json'
 
@@ -13,7 +13,7 @@ export const priceTugPlayground = createPlayground({
   control: PriceTug,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/price-tug': { PriceTug },
+    'touchmade/price-tug': { PriceTug },
   },
   start: (
     <PriceTug

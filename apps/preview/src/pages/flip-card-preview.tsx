@@ -1,8 +1,8 @@
-import { Button } from 'base-native/button'
-import { FlipCard } from 'base-native/flip-card'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
+import { FlipCard } from 'touchmade/flip-card'
 
 import copy from '@/copy/flip-card.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
@@ -116,7 +116,7 @@ function CardWithButton({ words, buttonLabel, onPress }: CardWithButtonProps) {
 
 const looks = StyleSheet.create({
   words: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 18,
     fontWeight: '500',
     letterSpacing: -0.2,

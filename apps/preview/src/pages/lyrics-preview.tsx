@@ -1,6 +1,6 @@
-import { DirectionProvider } from 'base-native/direction'
-import { Lyrics } from 'base-native/lyrics'
 import { StyleSheet } from 'react-native'
+import { DirectionProvider } from 'touchmade/direction'
+import { Lyrics } from 'touchmade/lyrics'
 
 import copy from '@/copy/lyrics.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

@@ -1,10 +1,10 @@
-import { Avatar } from 'base-native/avatar'
-import { Entrance } from 'base-native/entrance'
-import { Icon } from 'base-native/icon'
-import type { Question, QuestionAnswers } from 'base-native/questions-screen'
-import type { Theme } from 'base-native/theme'
-import { prepareLooks, useLooks } from 'base-native/theme-provider'
 import { StyleSheet, Text, View } from 'react-native'
+import { Avatar } from 'touchmade/avatar'
+import type { Design } from 'touchmade/design'
+import { prepareLooks, useLooks } from 'touchmade/design-provider'
+import { Entrance } from 'touchmade/entrance'
+import { Icon } from 'touchmade/icon'
+import type { Question, QuestionAnswers } from 'touchmade/questions-screen'
 
 import copy from '@/copy/team-board.json'
 
@@ -265,16 +265,16 @@ const DONE_PLACE = 1
 const MOST_COLUMNS = 3
 const emptyWidths = [132, 96, 148, 112]
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     board: {
       height: '100%',
       overflow: 'hidden',
       borderWidth: 1,
-      borderColor: theme.border,
-      borderRadius: theme.radiusExtraLarge,
+      borderColor: design.border,
+      borderRadius: design.radiusExtraLarge,
       borderCurve: 'continuous',
-      backgroundColor: theme.background,
+      backgroundColor: design.background,
     },
     top: {
       height: 48,
@@ -289,7 +289,7 @@ function describeLooks(theme: Theme) {
     },
     boardName: {
       flexShrink: 1,
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 17,
       fontWeight: '700',
       letterSpacing: -0.3,
@@ -307,7 +307,7 @@ function describeLooks(theme: Theme) {
     },
     morePeople: {
       marginStart: 6,
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 13,
       fontVariant: ['tabular-nums'],
       fontWeight: '600',
@@ -319,13 +319,13 @@ function describeLooks(theme: Theme) {
       gap: 8,
       paddingHorizontal: 16,
       borderTopWidth: 1,
-      borderColor: theme.border,
+      borderColor: design.border,
     },
     nameCell: {
       flex: 1,
     },
     name: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 14,
       fontWeight: '500',
     },
@@ -333,20 +333,20 @@ function describeLooks(theme: Theme) {
       height: 8,
       maxWidth: '100%',
       borderRadius: 4,
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
     emptyCell: {
       width: 40,
       height: 8,
       borderRadius: 4,
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
     cell: {
       width: 52,
       alignItems: 'center',
     },
     cellWords: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 13,
       fontVariant: ['tabular-nums'],
     },
@@ -354,19 +354,19 @@ function describeLooks(theme: Theme) {
       width: 50,
       alignItems: 'center',
       paddingVertical: 4,
-      borderRadius: theme.radiusMedium,
-      backgroundColor: theme.secondary,
+      borderRadius: design.radiusMedium,
+      backgroundColor: design.secondary,
     },
     doneStatus: {
-      backgroundColor: theme.primary,
+      backgroundColor: design.primary,
     },
     statusWords: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 12,
       fontWeight: '600',
     },
     doneWords: {
-      color: theme.primaryForeground,
+      color: design.primaryForeground,
     },
     tip: {
       position: 'absolute',
@@ -374,11 +374,11 @@ function describeLooks(theme: Theme) {
       start: 16,
       paddingVertical: 8,
       paddingHorizontal: 12,
-      borderRadius: theme.radiusMedium,
-      backgroundColor: theme.primary,
+      borderRadius: design.radiusMedium,
+      backgroundColor: design.primary,
     },
     tipWords: {
-      color: theme.primaryForeground,
+      color: design.primaryForeground,
       fontSize: 13,
       fontWeight: '600',
     },

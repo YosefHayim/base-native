@@ -55,9 +55,9 @@
   "noteLabel": "Note",
   "dateLabel": "Paid on",
   "dateValue": "March 9, 2027",
-  "installCommand": "npx base-native add detail-list",
-  "manualImport": "import { DetailList } from 'base-native/detail-list'",
-  "codeSample": "import { DetailList } from 'base-native/detail-list'\n\nexport function OrderDetails() {\n  return (\n    <DetailList\n      details={[\n        { label: 'Ordered', value: 'March 9, 2027' },\n        { label: 'Tracking number', value: '1Z 999 AA1 01', copyable: true },\n        { label: 'Gift note', value: null },\n      ]}\n    />\n  )\n}",
+  "installCommand": "npx touchmade add detail-list",
+  "manualImport": "import { DetailList } from 'touchmade/detail-list'",
+  "codeSample": "import { DetailList } from 'touchmade/detail-list'\n\nexport function OrderDetails() {\n  return (\n    <DetailList\n      details={[\n        { label: 'Ordered', value: 'March 9, 2027' },\n        { label: 'Tracking number', value: '1Z 999 AA1 01', copyable: true },\n        { label: 'Gift note', value: null },\n      ]}\n    />\n  )\n}",
   "api": [
     {
       "name": "details",
@@ -97,7 +97,7 @@
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the theme, or else rise. Plays when it mounts."
+      "notes": "Default: the design, or else rise. Plays when it mounts."
     }
   ]
 }

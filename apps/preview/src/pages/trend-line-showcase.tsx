@@ -1,8 +1,8 @@
-import { Button } from 'base-native/button'
-import { theme } from 'base-native/theme'
-import { TrendLine } from 'base-native/trend-line'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
+import { TrendLine } from 'touchmade/trend-line'
 
 import copy from '@/copy/trend-line.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
@@ -85,13 +85,13 @@ const looks = StyleSheet.create({
     gap: 2,
   },
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
     letterSpacing: -0.4,
   },
   line: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
   },
   row: {
@@ -100,7 +100,7 @@ const looks = StyleSheet.create({
     gap: 12,
     paddingVertical: 12,
     borderTopWidth: StyleSheet.hairlineWidth,
-    borderTopColor: theme.border,
+    borderTopColor: design.border,
   },
   words: {
     flex: 1,
@@ -108,11 +108,11 @@ const looks = StyleSheet.create({
     gap: 1,
   },
   name: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
   },
   amount: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
     fontVariant: ['tabular-nums'],

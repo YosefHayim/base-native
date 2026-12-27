@@ -1,4 +1,4 @@
-import type { CandleDay } from 'base-native/candlestick-chart'
+import type { CandleDay } from 'touchmade/candlestick-chart'
 
 import copy from '@/copy/candlestick-chart.json'
 

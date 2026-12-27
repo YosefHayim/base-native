@@ -13,6 +13,13 @@ import { Button } from './button'
 import { listMonthWeeks, readWeekdayNumber } from './calendar-days'
 import { useIsRightToLeft } from './calendar-page-stack'
 import { ChangeLine } from './change-line'
+import type { Design } from './design'
+import {
+  prepareLooks,
+  useLanguage,
+  useLooks,
+  useVibration,
+} from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import type { EventTools } from './event-calendar-handle'
 import { EventHours } from './event-calendar-hours'
@@ -39,13 +46,6 @@ import { useLocale } from './locale'
 import { ChevronLeftMark, ChevronRightMark, PlusMark } from './marks'
 import { Tabs, TabsList, TabsTrigger } from './tabs'
 import { Text } from './text'
-import type { Theme } from './theme'
-import {
-  prepareLooks,
-  useLanguage,
-  useLooks,
-  useVibration,
-} from './theme-provider'
 import { useWords } from './use-words'
 import { addDays, listWeekDays, startOfWeek } from './week-strip-days'
 
@@ -632,7 +632,7 @@ function readPageKey(
   return firstShownDay.getTime()
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     frame: {
       alignSelf: 'stretch',
@@ -643,7 +643,7 @@ function describeLooks(theme: Theme) {
       gap: 12,
     },
     disabled: {
-      opacity: theme.disabledOpacity,
+      opacity: design.disabledOpacity,
     },
     header: {
       flexDirection: 'row',
@@ -653,7 +653,7 @@ function describeLooks(theme: Theme) {
     title: {
       flex: 1,
       minWidth: 0,
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 20,
       fontWeight: '600',
       letterSpacing: -0.4,

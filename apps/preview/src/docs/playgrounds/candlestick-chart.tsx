@@ -1,4 +1,4 @@
-import { CandlestickChart } from 'base-native/candlestick-chart'
+import { CandlestickChart } from 'touchmade/candlestick-chart'
 
 import copy from '@/copy/candlestick-chart.json'
 
@@ -10,7 +10,7 @@ export const candlestickChartPlayground = createPlayground({
   control: CandlestickChart,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/candlestick-chart': { CandlestickChart },
+    'touchmade/candlestick-chart': { CandlestickChart },
   },
   kinds: {
     span: { type: 'number', least: 1, most: 6, step: 1 },

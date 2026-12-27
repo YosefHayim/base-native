@@ -1,7 +1,7 @@
-import { AppBar, type AppBarCommand } from 'base-native/app-bar'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { AppBar, type AppBarCommand } from 'touchmade/app-bar'
+import { design } from 'touchmade/design'
 
 import copy from '@/copy/app-bar.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
@@ -72,7 +72,7 @@ const looks = StyleSheet.create({
     borderTopLeftRadius: 23,
     borderTopRightRadius: 23,
     borderBottomWidth: 1,
-    borderBottomColor: theme.border,
+    borderBottomColor: design.border,
   },
   // Slides the bar's own line out of view; the clip draws it full width.
   // The bar pads 12, so 12 more puts its title on the sheet's 24 px line.
@@ -81,13 +81,13 @@ const looks = StyleSheet.create({
     paddingHorizontal: 12,
   },
   item: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 15,
     lineHeight: 20,
     paddingVertical: 8,
   },
   lineAbove: {
     borderTopWidth: 1,
-    borderTopColor: theme.border,
+    borderTopColor: design.border,
   },
 })

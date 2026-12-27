@@ -1,4 +1,4 @@
-import { CommentThread } from 'base-native/comment-thread'
+import { CommentThread } from 'touchmade/comment-thread'
 
 import copy from '@/copy/comment-thread.json'
 
@@ -13,7 +13,7 @@ export const commentThreadPlayground = createPlayground({
   control: CommentThread,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/comment-thread': { CommentThread },
+    'touchmade/comment-thread': { CommentThread },
   },
   start: (
     <CommentThread

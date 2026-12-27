@@ -11,6 +11,8 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { useDirection } from './direction'
 import { useLocale } from './locale'
 import {
@@ -23,8 +25,6 @@ import {
   spreadLevels,
 } from './streak-map-weeks'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 import { useWeekStart } from './use-week-start'
 import { useWords } from './use-words'
 import { addDays, DAYS_IN_WEEK, readDayKey } from './week-strip-days'
@@ -534,15 +534,15 @@ function readDayFromKeys(dayKeys: readonly string[], place: number) {
   return readDayFromKey(dayKey)
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     frame: {
       alignSelf: 'stretch',
-      gap: theme.actionGap,
+      gap: design.actionGap,
     },
     map: {
       flexDirection: 'row',
-      borderRadius: theme.radiusMedium,
+      borderRadius: design.radiusMedium,
     },
     focusable: {
       padding: MAP_ROOM,
@@ -572,7 +572,7 @@ function describeLooks(theme: Theme) {
       textAlign: 'right',
     },
     axisName: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 10,
       lineHeight: 13,
     },
@@ -583,14 +583,14 @@ function describeLooks(theme: Theme) {
     },
     missing: {
       borderWidth: 1,
-      borderColor: theme.border,
+      borderColor: design.border,
     },
     nothing: {
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
     ink: {
       flex: 1,
-      backgroundColor: theme.primaryInk,
+      backgroundColor: design.primaryInk,
     },
     ring: {
       position: 'absolute',
@@ -599,7 +599,7 @@ function describeLooks(theme: Theme) {
       start: -2,
       end: -2,
       borderWidth: 1.5,
-      borderColor: theme.foreground,
+      borderColor: design.foreground,
       borderRadius: 5,
     },
     footer: {
@@ -607,11 +607,11 @@ function describeLooks(theme: Theme) {
       flexWrap: 'wrap',
       alignItems: 'center',
       justifyContent: 'space-between',
-      gap: theme.actionGap,
+      gap: design.actionGap,
     },
     line: {
       flexGrow: 1,
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 13,
       fontWeight: '500',
       fontVariant: ['tabular-nums'],

@@ -1,6 +1,6 @@
-import { Masonry } from 'base-native/masonry'
-import { theme } from 'base-native/theme'
 import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { Masonry } from 'touchmade/masonry'
 
 import copy from '@/copy/masonry.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
@@ -78,10 +78,10 @@ const looks = StyleSheet.create({
   note: {
     padding: 12,
     borderRadius: 12,
-    backgroundColor: theme.secondary,
+    backgroundColor: design.secondary,
   },
   words: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 13,
     lineHeight: 18,
   },

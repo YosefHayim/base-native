@@ -1,4 +1,4 @@
-import { GroupedBars } from 'base-native/grouped-bars'
+import { GroupedBars } from 'touchmade/grouped-bars'
 
 import copy from '@/copy/grouped-bars.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

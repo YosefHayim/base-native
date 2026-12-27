@@ -21,10 +21,10 @@ import {
 } from './address-search-rules'
 import { Button } from './button'
 import { CrossFade } from './cross-fade'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 import { useWords } from './use-words'
 
 export type {
@@ -239,7 +239,7 @@ export const AMERICAN_ADDRESS_FIELDS: readonly AddressField[] = [
   { part: 'postalCode', label: englishWords.zipCode, width: 'half' },
 ]
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     whole: {
       alignSelf: 'stretch',
@@ -253,14 +253,14 @@ function describeLooks(theme: Theme) {
     },
     title: {
       flexShrink: 1,
-      color: theme.foreground,
-      fontSize: theme.bodySize,
+      color: design.foreground,
+      fontSize: design.bodySize,
       fontWeight: '600',
       letterSpacing: -0.2,
     },
     // Its word, not its plate, ends where the fields end.
     searchAgain: {
-      marginEnd: -theme.buttonPaddingSmall,
+      marginEnd: -design.buttonPaddingSmall,
     },
   })
 

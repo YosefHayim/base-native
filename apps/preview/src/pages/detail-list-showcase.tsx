@@ -1,7 +1,7 @@
-import { Badge } from 'base-native/badge'
-import { DetailList } from 'base-native/detail-list'
-import { theme } from 'base-native/theme'
 import { StyleSheet, Text, View } from 'react-native'
+import { Badge } from 'touchmade/badge'
+import { design } from 'touchmade/design'
+import { DetailList } from 'touchmade/detail-list'
 
 import copy from '@/copy/detail-list.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
@@ -29,7 +29,7 @@ const looks = StyleSheet.create({
     gap: 12,
   },
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
     letterSpacing: -0.4,

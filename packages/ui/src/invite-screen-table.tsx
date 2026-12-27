@@ -1,11 +1,11 @@
 import type { ReactNode } from 'react'
 import { Pressable, StyleSheet, View } from 'react-native'
 import { Avatar, pickAvatarSize } from './avatar'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance } from './entrance'
 import { Icon } from './icon'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
 interface InviteTableProps {
   person: { name: string; picture?: ReactNode }
@@ -21,12 +21,12 @@ export function InviteTable({
   joinedFriends,
   onFreeSeat,
 }: InviteTableProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const looks = useLooks(describeLooks)
   const seatedFriends = joinedFriends.slice(0, MOST_SEATS)
   const standingCount = joinedFriends.length - seatedFriends.length
 
-  const side = pickAvatarSize('xl', theme)
+  const side = pickAvatarSize('xl', design)
   const seatSize = { width: side, height: side, borderRadius: side / 2 }
 
   return (
@@ -57,7 +57,7 @@ export function InviteTable({
         )}
         {standingCount == 0 && (
           <Icon
-            color={theme.mutedForeground}
+            color={design.mutedForeground}
             height={24}
             name="plus"
             width={24}
@@ -70,7 +70,7 @@ export function InviteTable({
 
 const MOST_SEATS = 3
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     table: {
       flexDirection: 'row',
@@ -88,11 +88,11 @@ function describeLooks(theme: Theme) {
       justifyContent: 'center',
       borderWidth: 1.5,
       borderStyle: 'dashed',
-      borderColor: theme.ring,
-      backgroundColor: theme.background,
+      borderColor: design.ring,
+      backgroundColor: design.background,
     },
     standing: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 17,
       fontWeight: '600',
     },

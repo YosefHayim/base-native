@@ -1,4 +1,4 @@
-import { InlineCta } from 'base-native/inline-cta'
+import { InlineCta } from 'touchmade/inline-cta'
 
 import copy from '@/copy/inline-cta.json'
 
@@ -20,7 +20,7 @@ const actionsRows = copy.api.filter(function isForActions(row) {
 export const inlineCtaPlayground = createPlayground({
   control: InlineCta,
   apiRows: actionsRows,
-  importsByPath: { 'base-native/inline-cta': { InlineCta } },
+  importsByPath: { 'touchmade/inline-cta': { InlineCta } },
   start: (
     <InlineCta
       layout="actions"

@@ -21,6 +21,8 @@ import {
 } from 'react-native'
 import { useIsRightToLeft } from './chart-axis'
 import { CheckMark } from './check-mark'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { canUseNativeDriver } from './native-driver'
 import {
@@ -31,8 +33,6 @@ import {
   scrollToColumn,
 } from './plan-comparison-rules'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { Toggle } from './toggle'
 import { glideEase } from './use-glide'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
@@ -447,7 +447,7 @@ function ChosenPlate({ planIndex, planWidth }: ChosenPlateProps) {
 
 function PlanHead({ plan, chosen, width, onPress }: PlanHeadProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const spokenPlan = [plan.name, plan.price, plan.note]
     .filter(Boolean)
     .join(', ')
@@ -462,7 +462,7 @@ function PlanHead({ plan, chosen, width, onPress }: PlanHeadProps) {
       style={[looks.head, { width }]}
     >
       <View style={[looks.choice, chosen && looks.chosenChoice]}>
-        {chosen && <CheckMark color={theme.primaryForeground} />}
+        {chosen && <CheckMark color={design.primaryForeground} />}
       </View>
 
       <Text numberOfLines={1} style={looks.planName}>
@@ -497,7 +497,7 @@ function PlanCell({ planValue, spokenValue, width }: PlanCellProps) {
 
 function PlanMark({ planValue }: PlanMarkProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
 
   if (typeof planValue == 'string') {
     return (
@@ -508,7 +508,7 @@ function PlanMark({ planValue }: PlanMarkProps) {
   }
 
   if (planValue) {
-    return <CheckMark color={theme.primaryInk} />
+    return <CheckMark color={design.primaryInk} />
   }
 
   return <View style={looks.missing} />
@@ -534,7 +534,7 @@ function readHeadHeight(plans: readonly ComparedPlan[]): number {
   return HEAD_HEIGHT - NOTE_HEIGHT
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     frame: {
       width: '100%',
@@ -564,10 +564,10 @@ function describeLooks(theme: Theme) {
       width: 6,
       height: 6,
       borderRadius: 3,
-      backgroundColor: theme.switchTrack,
+      backgroundColor: design.switchTrack,
     },
     dotInView: {
-      backgroundColor: theme.foreground,
+      backgroundColor: design.foreground,
     },
     scroller: {
       scrollSnapType: 'x mandatory',
@@ -577,7 +577,7 @@ function describeLooks(theme: Theme) {
       top: 0,
       bottom: 0,
       width: 1,
-      backgroundColor: theme.border,
+      backgroundColor: design.border,
       boxShadow: '0 0 8px rgba(0, 0, 0, 0.18)',
       pointerEvents: 'none',
     },
@@ -592,9 +592,9 @@ function describeLooks(theme: Theme) {
       top: 0,
       bottom: 0,
       start: 0,
-      borderRadius: theme.radiusExtraLarge,
+      borderRadius: design.radiusExtraLarge,
       borderCurve: 'continuous',
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
     heads: {
       flexDirection: 'row',
@@ -605,7 +605,7 @@ function describeLooks(theme: Theme) {
       justifyContent: 'flex-end',
       paddingHorizontal: 4,
       paddingBottom: 14,
-      borderRadius: theme.radiusExtraLarge,
+      borderRadius: design.radiusExtraLarge,
       borderCurve: 'continuous',
     },
     choice: {
@@ -615,21 +615,21 @@ function describeLooks(theme: Theme) {
       justifyContent: 'center',
       marginBottom: 8,
       borderWidth: 1.5,
-      borderColor: theme.switchTrack,
+      borderColor: design.switchTrack,
       borderRadius: CHOICE_SIDE / 2,
     },
     chosenChoice: {
-      borderColor: theme.primary,
-      backgroundColor: theme.primary,
+      borderColor: design.primary,
+      backgroundColor: design.primary,
     },
     planName: {
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
       fontWeight: '500',
       lineHeight: 19,
     },
     price: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 20,
       fontWeight: '600',
       fontVariant: ['tabular-nums'],
@@ -637,7 +637,7 @@ function describeLooks(theme: Theme) {
       lineHeight: 26,
     },
     note: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 12,
       lineHeight: 16,
     },
@@ -648,15 +648,15 @@ function describeLooks(theme: Theme) {
       flexDirection: 'row',
       alignItems: 'center',
       borderTopWidth: StyleSheet.hairlineWidth,
-      borderTopColor: theme.border,
+      borderTopColor: design.border,
     },
     nameRoom: {
       flex: 1,
       paddingEnd: 8,
     },
     featureName: {
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
       lineHeight: 18,
     },
     cell: {
@@ -665,7 +665,7 @@ function describeLooks(theme: Theme) {
       paddingHorizontal: 2,
     },
     words: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 13,
       fontWeight: '500',
       lineHeight: 17,
@@ -675,7 +675,7 @@ function describeLooks(theme: Theme) {
       width: 10,
       height: 1.5,
       borderRadius: 1,
-      backgroundColor: theme.mutedForeground,
+      backgroundColor: design.mutedForeground,
       opacity: 0.6,
     },
   })

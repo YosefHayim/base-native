@@ -1,4 +1,4 @@
-import { PriceRange } from 'base-native/price-range'
+import { PriceRange } from 'touchmade/price-range'
 
 import copy from '@/copy/price-range.json'
 
@@ -10,7 +10,7 @@ import {
 export const priceRangePlayground = createPlayground({
   control: PriceRange,
   apiRows: copy.api,
-  importsByPath: { 'base-native/price-range': { PriceRange } },
+  importsByPath: { 'touchmade/price-range': { PriceRange } },
   start: (
     <PriceRange
       countLabel={copy.showcaseStays}

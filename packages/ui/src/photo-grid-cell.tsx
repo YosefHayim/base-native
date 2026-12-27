@@ -14,12 +14,11 @@ import {
   StyleSheet,
   View,
 } from 'react-native'
-
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Icon } from './icon'
 import { canUseNativeDriver } from './native-driver'
 import type { PhotoGridPhoto } from './photo-grid-layout'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'
 
 interface PhotoCellProps<Photo extends PhotoGridPhoto> {
@@ -54,7 +53,7 @@ export function PhotoCell<Photo extends PhotoGridPhoto>({
   onLongPress,
   onFocus,
 }: PhotoCellProps<Photo>) {
-  const theme = useTheme()
+  const design = useDesign()
   const looks = useLooks(describeLooks)
   const isMotionReduced = useReducedMotion()
   const cellRef = useRef<ComponentRef<typeof View>>(null)
@@ -189,7 +188,7 @@ export function PhotoCell<Photo extends PhotoGridPhoto>({
         ]}
       >
         <Icon
-          color={theme.primaryForeground}
+          color={design.primaryForeground}
           height={badgeSide * 0.68}
           name="check"
           strokeWidth={2.4}
@@ -217,11 +216,11 @@ const LONG_PRESS_MILLISECONDS = 320
 const EMPTY_RING = 'rgba(255, 255, 255, 0.9)'
 const EMPTY_SHADE = 'rgba(0, 0, 0, 0.18)'
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     cell: {
       position: 'absolute',
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
       cursor: 'pointer',
       userSelect: 'none',
     },
@@ -231,7 +230,7 @@ function describeLooks(theme: Theme) {
       pointerEvents: 'none',
     },
     chosenPhoto: {
-      borderRadius: theme.radiusMedium,
+      borderRadius: design.radiusMedium,
       borderCurve: 'continuous',
     },
     image: {
@@ -257,7 +256,7 @@ function describeLooks(theme: Theme) {
       alignItems: 'center',
       justifyContent: 'center',
       borderRadius: BADGE_SIDE / 2,
-      backgroundColor: theme.primary,
+      backgroundColor: design.primary,
       pointerEvents: 'none',
     },
     smallBadge: {

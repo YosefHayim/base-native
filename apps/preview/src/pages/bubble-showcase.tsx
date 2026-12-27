@@ -1,8 +1,8 @@
-import { Bubble, BubbleContent, BubbleGroup } from 'base-native/bubble'
-import { Button } from 'base-native/button'
-import { CrossFade } from 'base-native/cross-fade'
 import { useState } from 'react'
 import { StyleSheet, View } from 'react-native'
+import { Bubble, BubbleContent, BubbleGroup } from 'touchmade/bubble'
+import { Button } from 'touchmade/button'
+import { CrossFade } from 'touchmade/cross-fade'
 
 import copy from '@/copy/bubble.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

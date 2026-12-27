@@ -1,9 +1,9 @@
-import { Button } from 'base-native/button'
-import { ScratchCard } from 'base-native/scratch-card'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 import Svg, { Circle, Path } from 'react-native-svg'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
+import { ScratchCard } from 'touchmade/scratch-card'
 
 import copy from '@/copy/scratch-card.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
@@ -90,13 +90,13 @@ function Stamp({ turn }: StampProps) {
         cy={13}
         fill="none"
         r={12}
-        stroke={theme.border}
+        stroke={design.border}
         strokeWidth={1}
       />
       <Path
         d="M7.5 9.5h9v4.2a4.5 4.5 0 0 1-9 0zM16.5 10.7h1.2a1.9 1.9 0 0 1 0 3.8h-1.3"
         fill="none"
-        stroke={theme.foreground}
+        stroke={design.foreground}
         strokeLinejoin="round"
         strokeWidth={1.3}
         transform={`rotate(${turn} 13 13)`}
@@ -113,13 +113,13 @@ const looks = StyleSheet.create({
     gap: 2,
   },
   place: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
     letterSpacing: -0.4,
   },
   line: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 14,
     lineHeight: 20,
   },
@@ -131,7 +131,7 @@ const looks = StyleSheet.create({
     minHeight: 184,
   },
   gift: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 24,
     fontWeight: '600',
     letterSpacing: -0.6,
@@ -139,7 +139,7 @@ const looks = StyleSheet.create({
   },
   until: {
     marginTop: 4,
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 15,
     textAlign: 'center',
   },

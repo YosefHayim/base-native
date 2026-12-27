@@ -12,9 +12,9 @@
     "blocked": "Said no before",
     "blockedLine": "The phone won't ask again, so this shows the way"
   },
-  "installCommand": "npx base-native add ask-permission-screen",
-  "manualImport": "import { AskPermissionScreen } from 'base-native/ask-permission-screen'",
-  "codeSample": "import { AskPermissionScreen } from 'base-native/ask-permission-screen'\nimport * as Location from 'expo-location'\nimport { Linking } from 'react-native'\nimport { useSafeAreaInsets } from 'react-native-safe-area-context'\n\nexport function ClayNearYouPage() {\n  const insets = useSafeAreaInsets()\n  const [answer, askThePhone] = Location.useForegroundPermissions()\n\n  async function askForTheLocation() {\n    await askThePhone()\n    router.replace('/map')\n  }\n\n  return (\n    <AskPermissionScreen\n      insets={insets}\n      blocked={answer?.canAskAgain == false}\n      line=\"We look for shops around you while the map is open.\"\n      permission=\"location\"\n      settingsSteps={['Location', 'While using the app']}\n      title=\"Find clay near you\"\n      onAllow={askForTheLocation}\n      onGoWithout={router.back}\n      onOpenSettings={Linking.openSettings}\n    />\n  )\n}",
+  "installCommand": "npx touchmade add ask-permission-screen",
+  "manualImport": "import { AskPermissionScreen } from 'touchmade/ask-permission-screen'",
+  "codeSample": "import * as Location from 'expo-location'\nimport { Linking } from 'react-native'\nimport { useSafeAreaInsets } from 'react-native-safe-area-context'\nimport { AskPermissionScreen } from 'touchmade/ask-permission-screen'\n\nexport function ClayNearYouPage() {\n  const insets = useSafeAreaInsets()\n  const [answer, askThePhone] = Location.useForegroundPermissions()\n\n  async function askForTheLocation() {\n    await askThePhone()\n    router.replace('/map')\n  }\n\n  return (\n    <AskPermissionScreen\n      insets={insets}\n      blocked={answer?.canAskAgain == false}\n      line=\"We look for shops around you while the map is open.\"\n      permission=\"location\"\n      settingsSteps={['Location', 'While using the app']}\n      title=\"Find clay near you\"\n      onAllow={askForTheLocation}\n      onGoWithout={router.back}\n      onOpenSettings={Linking.openSettings}\n    />\n  )\n}",
   "api": [
     {
       "name": "permission",

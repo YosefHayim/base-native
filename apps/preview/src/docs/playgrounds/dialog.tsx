@@ -1,5 +1,5 @@
-import { Button } from 'base-native/button'
-import { Dialog } from 'base-native/dialog'
+import { Button } from 'touchmade/button'
+import { Dialog } from 'touchmade/dialog'
 
 import copy from '@/copy/dialog.json'
 import en from '@/en.json'
@@ -17,8 +17,8 @@ export const dialogPlayground = createPlayground({
   control: Dialog,
   apiRows: en.dialogApi,
   importsByPath: {
-    'base-native/button': { Button },
-    'base-native/dialog': { Dialog },
+    'touchmade/button': { Button },
+    'touchmade/dialog': { Dialog },
   },
   start: (
     <>

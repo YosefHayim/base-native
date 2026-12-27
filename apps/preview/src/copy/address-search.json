@@ -122,9 +122,9 @@
   "playgroundWorks": "Finds addresses",
   "playgroundNone": "Finds nothing",
   "playgroundFails": "Fails",
-  "installCommand": "npx base-native add address-search",
-  "manualImport": "import { AddressSearch } from 'base-native/address-search'",
-  "codeSample": "import {\n  type Address,\n  AddressSearch,\n  type AddressSuggestion,\n} from 'base-native/address-search'\nimport { KeyboardForm } from 'base-native/keyboard-form'\nimport { useState } from 'react'\n\n// Your server asks a service such as Google Places, so its key stays there.\nasync function searchAddresses(search: string): Promise<AddressSuggestion[]> {\n  const query = encodeURIComponent(search)\n  const response = await fetch(`https://example.com/addresses?search=${query}`)\n\n  return response.json()\n}\n\nexport function DeliveryAddress() {\n  const [address, setAddress] = useState<Address | null>(null)\n\n  // Without KeyboardForm the results can lie behind the keyboard.\n  return (\n    <KeyboardForm>\n      <AddressSearch\n        label=\"Deliver to\"\n        value={address}\n        onSearch={searchAddresses}\n        onValueChange={setAddress}\n      />\n    </KeyboardForm>\n  )\n}",
+  "installCommand": "npx touchmade add address-search",
+  "manualImport": "import { AddressSearch } from 'touchmade/address-search'",
+  "codeSample": "import { useState } from 'react'\nimport {\n  type Address,\n  AddressSearch,\n  type AddressSuggestion,\n} from 'touchmade/address-search'\nimport { KeyboardForm } from 'touchmade/keyboard-form'\n\n// Your server asks a service such as Google Places, so its key stays there.\nasync function searchAddresses(search: string): Promise<AddressSuggestion[]> {\n  const query = encodeURIComponent(search)\n  const response = await fetch(`https://example.com/addresses?search=${query}`)\n\n  return response.json()\n}\n\nexport function DeliveryAddress() {\n  const [address, setAddress] = useState<Address | null>(null)\n\n  // Without KeyboardForm the results can lie behind the keyboard.\n  return (\n    <KeyboardForm>\n      <AddressSearch\n        label=\"Deliver to\"\n        value={address}\n        onSearch={searchAddresses}\n        onValueChange={setAddress}\n      />\n    </KeyboardForm>\n  )\n}",
   "api": [
     {
       "name": "Around it",
@@ -199,7 +199,7 @@
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "How it appears. Default: the theme, or else rise."
+      "notes": "How it appears. Default: the design, or else rise."
     },
     {
       "name": "listMissingParts",

@@ -7,15 +7,14 @@ import {
   useAnimatedValue,
   View,
 } from 'react-native'
-
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import type { EventTools } from './event-calendar-handle'
 import { DayNumber } from './event-calendar-hours'
 import { listEventsOfDay } from './event-calendar-places'
 import { type CalendarEvent, countDaysBetween } from './event-calendar-times'
 import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 import { useTimeScale } from './use-reduced-motion'
 
 interface EventCalendarPageProps {
@@ -157,7 +156,7 @@ export function EventDayStrip({
   )
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     page: {
       flex: 1,
@@ -176,18 +175,18 @@ function describeLooks(theme: Theme) {
       paddingVertical: 5,
     },
     shownDay: {
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
     firstShownDay: {
-      borderTopStartRadius: theme.radiusLarge,
-      borderBottomStartRadius: theme.radiusLarge,
+      borderTopStartRadius: design.radiusLarge,
+      borderBottomStartRadius: design.radiusLarge,
     },
     lastShownDay: {
-      borderTopEndRadius: theme.radiusLarge,
-      borderBottomEndRadius: theme.radiusLarge,
+      borderTopEndRadius: design.radiusLarge,
+      borderBottomEndRadius: design.radiusLarge,
     },
     stripWeekday: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 11,
       fontWeight: '500',
     },
@@ -195,10 +194,10 @@ function describeLooks(theme: Theme) {
       width: 4,
       height: 4,
       borderRadius: 2,
-      backgroundColor: theme.switchTrack,
+      backgroundColor: design.switchTrack,
     },
     noDot: {
-      backgroundColor: theme.transparent,
+      backgroundColor: design.transparent,
     },
   })
 

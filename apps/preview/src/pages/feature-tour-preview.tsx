@@ -1,8 +1,8 @@
-import { Button } from 'base-native/button'
-import { FeatureTour } from 'base-native/feature-tour'
-import { theme } from 'base-native/theme'
 import { type RefObject, useRef, useState } from 'react'
 import { StyleSheet, Text, View, type ViewInstance } from 'react-native'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
+import { FeatureTour } from 'touchmade/feature-tour'
 
 import copy from '@/copy/feature-tour.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
@@ -187,12 +187,12 @@ const looks = StyleSheet.create({
   part: {
     paddingHorizontal: 14,
     paddingVertical: 10,
-    borderRadius: theme.radiusMedium,
+    borderRadius: design.radiusMedium,
     borderCurve: 'continuous',
-    backgroundColor: theme.accent,
+    backgroundColor: design.accent,
   },
   partName: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
+    color: design.foreground,
+    fontSize: design.labelSize,
   },
 })

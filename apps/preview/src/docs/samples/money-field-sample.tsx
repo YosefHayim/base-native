@@ -1,5 +1,5 @@
-import { MoneyField } from 'base-native/money-field'
 import { StyleSheet, View } from 'react-native'
+import { MoneyField } from 'touchmade/money-field'
 
 import copy from '@/copy/money-field.json'
 

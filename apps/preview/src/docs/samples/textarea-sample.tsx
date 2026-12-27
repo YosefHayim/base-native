@@ -1,5 +1,5 @@
-import { Textarea } from 'base-native/textarea'
 import { StyleSheet, View } from 'react-native'
+import { Textarea } from 'touchmade/textarea'
 
 import copy from '@/copy/textarea.json'
 

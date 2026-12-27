@@ -1,4 +1,5 @@
-import { Button } from 'base-native/button'
+import { useState } from 'react'
+import { Button } from 'touchmade/button'
 import {
   Trace,
   TraceCollapsible,
@@ -7,8 +8,7 @@ import {
   TraceIcon,
   TraceLine,
   TraceTitle,
-} from 'base-native/trace'
-import { useState } from 'react'
+} from 'touchmade/trace'
 
 import copy from '@/copy/trace.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

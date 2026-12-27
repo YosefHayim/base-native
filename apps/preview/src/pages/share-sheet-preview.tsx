@@ -1,6 +1,6 @@
-import { Button } from 'base-native/button'
-import { ShareSheet } from 'base-native/share-sheet'
 import { useState } from 'react'
+import { Button } from 'touchmade/button'
+import { ShareSheet } from 'touchmade/share-sheet'
 
 import copy from '@/copy/share-sheet.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

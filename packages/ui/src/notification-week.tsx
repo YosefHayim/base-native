@@ -1,9 +1,9 @@
 import { type ReactNode, useEffect, useState } from 'react'
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { Entrance } from './entrance'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'
 
 export interface WeekNotification {
@@ -89,14 +89,14 @@ export function NotificationWeek({
   )
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     week: {
       gap: 8,
     },
     caption: {
       paddingBottom: 4,
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 14,
       lineHeight: 20,
     },
@@ -107,10 +107,10 @@ function describeLooks(theme: Theme) {
       paddingVertical: 12,
       paddingHorizontal: 14,
       borderWidth: 1,
-      borderColor: theme.border,
-      borderRadius: theme.radiusExtraLarge,
+      borderColor: design.border,
+      borderRadius: design.radiusExtraLarge,
       borderCurve: 'continuous',
-      backgroundColor: theme.card,
+      backgroundColor: design.card,
     },
     words: {
       flex: 1,
@@ -122,18 +122,18 @@ function describeLooks(theme: Theme) {
     },
     title: {
       flex: 1,
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 15,
       fontWeight: '600',
       lineHeight: 20,
     },
     at: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 13,
       lineHeight: 20,
     },
     message: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 15,
       lineHeight: 20,
     },

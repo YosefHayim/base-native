@@ -39,9 +39,9 @@
   "quotedName": "Noa",
   "quotedText": "Or lunch first? The place on the corner has a table at one",
   "sentText": "Lunch first, always",
-  "installCommand": "npx base-native add swipe-reply",
-  "manualImport": "import { ReplyQuote, SwipeReply } from 'base-native/swipe-reply'",
-  "codeSample": "import { Bubble, BubbleContent } from 'base-native/bubble'\nimport { ChatInput } from 'base-native/chat-input'\nimport {\n  type QuotedMessage,\n  ReplyQuote,\n  SwipeReply,\n} from 'base-native/swipe-reply'\nimport { useState } from 'react'\nimport { View } from 'react-native'\n\nconst message = { name: 'Noa', text: 'Museum opens at ten' }\n\nexport function Chat() {\n  const [reply, setReply] = useState<QuotedMessage | null>(null)\n\n  function startReply() {\n    setReply(message)\n  }\n\n  function forgetReply() {\n    setReply(null)\n  }\n\n  return (\n    <View>\n      <SwipeReply label=\"Reply to Noa\" onReply={startReply}>\n        <Bubble variant=\"muted\">\n          <BubbleContent>{message.text}</BubbleContent>\n        </Bubble>\n      </SwipeReply>\n\n      <ReplyQuote message={reply} onClose={forgetReply} />\n      <ChatInput onSend={forgetReply} />\n    </View>\n  )\n}",
+  "installCommand": "npx touchmade add swipe-reply",
+  "manualImport": "import { ReplyQuote, SwipeReply } from 'touchmade/swipe-reply'",
+  "codeSample": "import { useState } from 'react'\nimport { View } from 'react-native'\nimport { Bubble, BubbleContent } from 'touchmade/bubble'\nimport { ChatInput } from 'touchmade/chat-input'\nimport {\n  type QuotedMessage,\n  ReplyQuote,\n  SwipeReply,\n} from 'touchmade/swipe-reply'\n\nconst message = { name: 'Noa', text: 'Museum opens at ten' }\n\nexport function Chat() {\n  const [reply, setReply] = useState<QuotedMessage | null>(null)\n\n  function startReply() {\n    setReply(message)\n  }\n\n  function forgetReply() {\n    setReply(null)\n  }\n\n  return (\n    <View>\n      <SwipeReply label=\"Reply to Noa\" onReply={startReply}>\n        <Bubble variant=\"muted\">\n          <BubbleContent>{message.text}</BubbleContent>\n        </Bubble>\n      </SwipeReply>\n\n      <ReplyQuote message={reply} onClose={forgetReply} />\n      <ChatInput onSend={forgetReply} />\n    </View>\n  )\n}",
   "api": [
     {
       "name": "children",

@@ -1,6 +1,8 @@
 import type { ReactNode } from 'react'
 import { StyleSheet, View } from 'react-native'
 import { Announcement } from './announcement'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Icon } from './icon'
 import { IdentityPiece, PieceStack } from './identity-check-piece'
@@ -19,8 +21,6 @@ import { ScreenButton } from './screen-button'
 import { ScreenFrame, type ScreenInsets } from './screen-frame'
 import { ScreenRow, ScreenRowGroup } from './screen-row'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import type { IdentityPictures } from './use-identity-pictures'
 
 // What happens to the pictures. The screen says it before the first one, and
@@ -423,13 +423,13 @@ function AnswerFrame({
 }
 
 function AcceptedMark() {
-  const theme = useTheme()
+  const design = useDesign()
   const looks = useLooks(describeLooks)
 
   return (
     <Entrance preset="pop" style={looks.mark}>
       <Icon
-        color={theme.primaryForeground}
+        color={design.primaryForeground}
         height={24}
         name="check"
         strokeWidth={2.5}
@@ -483,7 +483,7 @@ const ANY_CARD: IdentityDocument = { id: 'card', name: '', kind: 'card' }
 const ROW_PICTURE_WIDTHS = { front: 84, back: 84, page: 76, face: 41 }
 const WRONG_PICTURE_WIDTHS = { front: 240, back: 240, page: 220, face: 128 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     page: {
       gap: 28,
@@ -492,14 +492,14 @@ function describeLooks(theme: Theme) {
       gap: 8,
     },
     title: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 30,
       fontWeight: '700',
       letterSpacing: -0.8,
       lineHeight: 36,
     },
     line: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 16,
       lineHeight: 23,
     },
@@ -510,12 +510,12 @@ function describeLooks(theme: Theme) {
       gap: 2,
     },
     question: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 14,
       lineHeight: 20,
     },
     answer: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 16,
       lineHeight: 23,
     },
@@ -528,7 +528,7 @@ function describeLooks(theme: Theme) {
     },
     problem: {
       paddingBottom: 12,
-      color: theme.destructive,
+      color: design.destructive,
       fontSize: 15,
       lineHeight: 21,
     },
@@ -542,7 +542,7 @@ function describeLooks(theme: Theme) {
       gap: 2,
     },
     wrongReason: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 18,
       fontWeight: '600',
       lineHeight: 25,
@@ -553,9 +553,9 @@ function describeLooks(theme: Theme) {
       alignItems: 'center',
       justifyContent: 'center',
       borderWidth: 3,
-      borderColor: theme.background,
+      borderColor: design.background,
       borderRadius: 22,
-      backgroundColor: theme.primary,
+      backgroundColor: design.primary,
     },
   })
 

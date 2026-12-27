@@ -1,10 +1,10 @@
+import { StyleSheet, View } from 'react-native'
 import {
   type WheelChoice,
   type WheelColumn,
   WheelPicker,
   type WheelPickerLabels,
-} from 'base-native/wheel-picker'
-import { StyleSheet, View } from 'react-native'
+} from 'touchmade/wheel-picker'
 
 import copy from '@/copy/wheel-picker.json'
 

@@ -11,10 +11,10 @@ import {
 } from './chart-scale'
 import { ChartSwatch } from './chart-swatch'
 import { CrossFade } from './cross-fade'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { useDirection } from './direction'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 import { CHANGE_MILLISECONDS } from './use-glide'
 
 interface ChartLegendRowProps {
@@ -247,23 +247,23 @@ export function useIsRightToLeft(): boolean {
   return I18nManager.getConstants().isRTL
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     legend: {
       flexDirection: 'row',
       flexWrap: 'wrap',
       alignItems: 'center',
-      gap: theme.dialogGap,
+      gap: design.dialogGap,
       marginStart: SIDE_COLUMN_WIDTH,
     },
     legendName: {
       flexDirection: 'row',
       alignItems: 'center',
-      gap: theme.captionGap,
+      gap: design.captionGap,
     },
     name: {
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
     },
     tickColumn: {
       height: PLOT_HEIGHT,
@@ -271,13 +271,13 @@ function describeLooks(theme: Theme) {
     },
     tick: {
       position: 'absolute',
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
       fontVariant: ['tabular-nums'],
       lineHeight: LABEL_LINE_HEIGHT,
     },
     tickBesidePlot: {
-      end: theme.captionGap,
+      end: design.captionGap,
     },
     tickBelowPlot: {
       top: 0,
@@ -292,7 +292,7 @@ function describeLooks(theme: Theme) {
       start: 0,
       end: 0,
       height: 1,
-      backgroundColor: theme.border,
+      backgroundColor: design.border,
     },
     insidePads: {
       position: 'absolute',
@@ -306,7 +306,7 @@ function describeLooks(theme: Theme) {
       top: 0,
       bottom: 0,
       width: 1,
-      backgroundColor: theme.border,
+      backgroundColor: design.border,
     },
     labelRow: {
       flexDirection: 'row',
@@ -320,8 +320,8 @@ function describeLooks(theme: Theme) {
       height: LABEL_LINE_HEIGHT,
     },
     label: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
       lineHeight: LABEL_LINE_HEIGHT,
       textAlign: 'center',
     },
@@ -331,15 +331,15 @@ function describeLooks(theme: Theme) {
     },
     sideLabels: {
       height: PLOT_HEIGHT,
-      paddingEnd: theme.captionGap,
+      paddingEnd: design.captionGap,
     },
     sideLabelSlot: {
       flex: 1,
       justifyContent: 'center',
     },
     sideLabel: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
       textAlign: 'right',
     },
   })

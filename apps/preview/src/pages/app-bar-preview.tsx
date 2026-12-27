@@ -1,9 +1,5 @@
-import {
-  AppBar,
-  type AppBarCommand,
-  type AppBarSide,
-} from 'base-native/app-bar'
 import { useEffect } from 'react'
+import { AppBar, type AppBarCommand, type AppBarSide } from 'touchmade/app-bar'
 import copy from '@/copy/app-bar.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 import { installThemeColors } from '@/docs/theme-document'

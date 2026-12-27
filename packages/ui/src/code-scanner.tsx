@@ -27,12 +27,12 @@ import {
   type ScannerFrame,
   stepFrame,
 } from './code-scanner-corners'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Icon } from './icon'
 import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 import { useWords } from './use-words'
 
@@ -229,7 +229,7 @@ interface FrameOverCameraProps {
 }
 
 function FrameOverCamera({ size, code, status }: FrameOverCameraProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const looks = useLooks(describeLooks)
   const frame = useMovingFrame(pickFrame({ size, code, status }))
   const glow = useBreath(status == 'searching' && code == null)
@@ -244,10 +244,10 @@ function FrameOverCamera({ size, code, status }: FrameOverCameraProps) {
     top: middle.y - BADGE_SIDE / 2,
   }
 
-  let ink = theme.viewerInk
+  let ink = design.viewerInk
 
   if (status == 'invalid') {
-    ink = theme.destructive
+    ink = design.destructive
   }
 
   return (
@@ -255,7 +255,7 @@ function FrameOverCamera({ size, code, status }: FrameOverCameraProps) {
       <Svg height={height} style={looks.drawing} width={width}>
         <Path
           d={`M0 0H${width}V${height}H0Z${outline}`}
-          fill={theme.viewerBackground}
+          fill={design.viewerBackground}
           fillOpacity={SHADE_OPACITY}
           fillRule="evenodd"
         />
@@ -265,7 +265,7 @@ function FrameOverCamera({ size, code, status }: FrameOverCameraProps) {
         <Svg fill="none" height={height} width={width}>
           <Path
             d={brackets}
-            stroke={theme.viewerBackground}
+            stroke={design.viewerBackground}
             strokeLinecap="round"
             strokeLinejoin="round"
             strokeOpacity={0.28}
@@ -295,14 +295,14 @@ interface BadgeProps {
 }
 
 function Badge({ status }: BadgeProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const looks = useLooks(describeLooks)
 
   if (status == 'invalid') {
     return (
       <Entrance preset="pop" style={[looks.badge, looks.invalidBadge]}>
         <Icon
-          color={theme.destructiveForeground}
+          color={design.destructiveForeground}
           name="close"
           strokeWidth={2.5}
           width={BADGE_MARK_SIDE}
@@ -314,7 +314,7 @@ function Badge({ status }: BadgeProps) {
   return (
     <Entrance preset="pop" style={looks.badge}>
       <Icon
-        color={theme.primaryForeground}
+        color={design.primaryForeground}
         name="check"
         strokeWidth={2.5}
         width={BADGE_MARK_SIDE}
@@ -362,13 +362,13 @@ interface TorchButtonProps {
 }
 
 function TorchButton({ isOn, label, onPress }: TorchButtonProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const looks = useLooks(describeLooks)
 
-  let ink = theme.viewerInk
+  let ink = design.viewerInk
 
   if (isOn) {
-    ink = theme.viewerBackground
+    ink = design.viewerBackground
   }
 
   function pickLook({ pressed }: PressState) {
@@ -547,15 +547,15 @@ function useBreath(isBreathing: boolean): Animated.Value {
   return glow
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     outside: {
       width: '100%',
       aspectRatio: 3 / 4,
       overflow: 'hidden',
-      borderRadius: theme.radiusExtraLarge,
+      borderRadius: design.radiusExtraLarge,
       borderCurve: 'continuous',
-      backgroundColor: theme.viewerBackground,
+      backgroundColor: design.viewerBackground,
     },
     view: {
       flex: 1,
@@ -582,11 +582,11 @@ function describeLooks(theme: Theme) {
       alignItems: 'center',
       justifyContent: 'center',
       borderRadius: BADGE_SIDE / 2,
-      backgroundColor: theme.primary,
-      boxShadow: theme.panelShadow,
+      backgroundColor: design.primary,
+      boxShadow: design.panelShadow,
     },
     invalidBadge: {
-      backgroundColor: theme.destructive,
+      backgroundColor: design.destructive,
     },
     bottom: {
       position: 'absolute',
@@ -603,27 +603,27 @@ function describeLooks(theme: Theme) {
       paddingHorizontal: 14,
       borderRadius: 20,
       borderCurve: 'continuous',
-      backgroundColor: theme.viewerControl,
+      backgroundColor: design.viewerControl,
     },
     foundMessage: {
-      backgroundColor: theme.primary,
+      backgroundColor: design.primary,
     },
     invalidMessage: {
-      backgroundColor: theme.destructive,
+      backgroundColor: design.destructive,
     },
     messageWords: {
-      color: theme.viewerInk,
-      fontSize: theme.labelSize,
+      color: design.viewerInk,
+      fontSize: design.labelSize,
       fontWeight: '500',
-      lineHeight: Math.round(theme.labelSize * 1.4),
+      lineHeight: Math.round(design.labelSize * 1.4),
       textAlign: 'center',
     },
     foundWords: {
-      color: theme.primaryForeground,
+      color: design.primaryForeground,
       fontWeight: '600',
     },
     invalidWords: {
-      color: theme.destructiveForeground,
+      color: design.destructiveForeground,
       fontWeight: '600',
     },
     tools: {
@@ -637,14 +637,14 @@ function describeLooks(theme: Theme) {
       alignItems: 'center',
       justifyContent: 'center',
       borderRadius: TOOL_SIDE / 2,
-      backgroundColor: theme.viewerControl,
+      backgroundColor: design.viewerControl,
     },
     toolPressed: {
-      backgroundColor: theme.viewerControlPressed,
+      backgroundColor: design.viewerControlPressed,
     },
     toolWords: {
-      color: theme.viewerInk,
-      fontSize: theme.labelSize,
+      color: design.viewerInk,
+      fontSize: design.labelSize,
       fontWeight: '500',
     },
     typeTool: {
@@ -656,7 +656,7 @@ function describeLooks(theme: Theme) {
       width: TOOL_SIDE,
     },
     torchOn: {
-      backgroundColor: theme.viewerInk,
+      backgroundColor: design.viewerInk,
     },
   })
 

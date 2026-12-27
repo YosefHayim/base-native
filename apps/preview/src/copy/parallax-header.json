@@ -53,9 +53,9 @@
   "listHeader": "Every walk",
   "listLine": "120 walks, shortest first",
   "listWalk": "Walk",
-  "installCommand": "npx base-native add parallax-header",
-  "manualImport": "import { ParallaxHeader } from 'base-native/parallax-header'",
-  "codeSample": "import { ParallaxHeader } from 'base-native/parallax-header'\nimport { Image, Text } from 'react-native'\n\nconst wholePicture = { width: '100%', height: '100%' } as const\n\nexport function WalkScreen() {\n  return (\n    <ParallaxHeader\n      description=\"Levada walk, Santana\"\n      picture={\n        <Image\n          source={{ uri: 'https://example.com/walk.jpg' }}\n          style={wholePicture}\n        />\n      }\n      title=\"Caldeirão Verde\"\n      topInset={59}\n    >\n      <Text>The walk follows an old water channel.</Text>\n    </ParallaxHeader>\n  )\n}",
+  "installCommand": "npx touchmade add parallax-header",
+  "manualImport": "import { ParallaxHeader } from 'touchmade/parallax-header'",
+  "codeSample": "import { Image, Text } from 'react-native'\nimport { ParallaxHeader } from 'touchmade/parallax-header'\n\nconst wholePicture = { width: '100%', height: '100%' } as const\n\nexport function WalkScreen() {\n  return (\n    <ParallaxHeader\n      description=\"Levada walk, Santana\"\n      picture={\n        <Image\n          source={{ uri: 'https://example.com/walk.jpg' }}\n          style={wholePicture}\n        />\n      }\n      title=\"Caldeirão Verde\"\n      topInset={59}\n    >\n      <Text>The walk follows an old water channel.</Text>\n    </ParallaxHeader>\n  )\n}",
   "api": [
     {
       "name": "picture",

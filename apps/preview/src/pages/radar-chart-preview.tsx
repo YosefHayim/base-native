@@ -1,4 +1,4 @@
-import { RadarChart, type RadarScore } from 'base-native/radar-chart'
+import { RadarChart, type RadarScore } from 'touchmade/radar-chart'
 import copy from '@/copy/radar-chart.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 

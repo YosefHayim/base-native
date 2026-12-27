@@ -1,4 +1,4 @@
-import { ConversationScreen } from 'base-native/conversation-screen'
+import { ConversationScreen } from 'touchmade/conversation-screen'
 
 import copy from '@/copy/conversation-screen.json'
 import {

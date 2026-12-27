@@ -1,7 +1,7 @@
-import { Bubble, BubbleContent } from 'base-native/bubble'
-import { MentionInput, MentionText } from 'base-native/mention-input'
-import { theme } from 'base-native/theme'
 import { StyleSheet } from 'react-native'
+import { Bubble, BubbleContent } from 'touchmade/bubble'
+import { design } from 'touchmade/design'
+import { MentionInput, MentionText } from 'touchmade/mention-input'
 
 import copy from '@/copy/mention-input.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
@@ -56,6 +56,6 @@ function ignoreMessage() {}
 
 const looks = StyleSheet.create({
   sentWords: {
-    color: theme.primaryForeground,
+    color: design.primaryForeground,
   },
 })

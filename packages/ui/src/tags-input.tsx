@@ -13,10 +13,10 @@ import {
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
 import { Announcement } from './announcement'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Text, TextInput } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useWords } from './use-words'
 
 // The app's list of words knows the words of the controls it uses, and no others.
@@ -114,7 +114,7 @@ export function TagsInput({
   entrance,
 }: TagsInputProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const words = useWords('tagsInput', englishWords, {
     alreadyOnList: doubleMessage,
     listIsFull: limitMessage,
@@ -279,9 +279,12 @@ export function TagsInput({
           autoCapitalize="none"
           editable={disabled == false}
           placeholder={pickPlaceholder(tags, placeholder)}
-          placeholderTextColor={theme.mutedForeground}
+          placeholderTextColor={design.mutedForeground}
           returnKeyType="done"
-          style={[looks.words, { flexBasis: readWordsWidth(typedText, theme) }]}
+          style={[
+            looks.words,
+            { flexBasis: readWordsWidth(typedText, design) },
+          ]}
           submitBehavior="submit"
           value={typedText}
           onBlur={handleBlur}
@@ -317,15 +320,15 @@ function ChosenTag({
   onRemove,
 }: ChosenTagProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const tagLook: ViewStyle[] = [looks.tag]
   const wordsLook: TextStyle[] = [looks.tagWords]
-  let crossColor = theme.mutedForeground
+  let crossColor = design.mutedForeground
 
   if (isMarked) {
     tagLook.push(looks.markedTag)
     wordsLook.push(looks.markedTagWords)
-    crossColor = theme.primaryForeground
+    crossColor = design.primaryForeground
   }
 
   function handleRemove() {
@@ -454,8 +457,8 @@ function pickPlaceholder(tags: readonly string[], placeholder: string): string {
 }
 
 // The place to type stays next to the last tag while the words fit there.
-function readWordsWidth(typedText: string, theme: Theme): number {
-  const letterWidth = theme.labelSize * LETTER_SHARE
+function readWordsWidth(typedText: string, design: Design): number {
+  const letterWidth = design.labelSize * LETTER_SHARE
 
   return EMPTY_WORDS_WIDTH + typedText.length * letterWidth
 }
@@ -483,18 +486,18 @@ const HELD_KEY_MILLISECONDS = 300
 const EMPTY_WORDS_WIDTH = 32
 const LETTER_SHARE = 0.6
 
-function describeLooks(theme: Theme) {
-  const tagHeight = theme.controlHeight - (FIELD_INSET + BORDER_WIDTH) * 2
-  const tagCorner = Math.max(theme.radiusMedium - FIELD_INSET, 0)
+function describeLooks(design: Design) {
+  const tagHeight = design.controlHeight - (FIELD_INSET + BORDER_WIDTH) * 2
+  const tagCorner = Math.max(design.radiusMedium - FIELD_INSET, 0)
 
   const looks = StyleSheet.create({
     frame: {
       width: '100%',
     },
     caption: {
-      marginBottom: theme.captionGap,
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      marginBottom: design.captionGap,
+      color: design.foreground,
+      fontSize: design.labelSize,
       fontWeight: '500',
     },
     field: {
@@ -502,31 +505,31 @@ function describeLooks(theme: Theme) {
       flexWrap: 'wrap',
       alignItems: 'center',
       gap: FIELD_INSET,
-      minHeight: theme.controlHeight,
+      minHeight: design.controlHeight,
       padding: FIELD_INSET,
       borderWidth: BORDER_WIDTH,
-      borderColor: theme.input,
-      borderRadius: theme.radiusMedium,
+      borderColor: design.input,
+      borderRadius: design.radiusMedium,
       borderCurve: 'continuous',
-      backgroundColor: theme.background,
+      backgroundColor: design.background,
     },
     fieldFocused: {
-      borderColor: theme.ring,
+      borderColor: design.ring,
       boxShadow: [
         {
           offsetX: 0,
           offsetY: 0,
           blurRadius: 0,
-          spreadDistance: theme.focusRingWidth,
-          color: theme.focusRing,
+          spreadDistance: design.focusRingWidth,
+          color: design.focusRing,
         },
       ],
     },
     fieldInvalid: {
-      borderColor: theme.destructive,
+      borderColor: design.destructive,
     },
     fieldDisabled: {
-      opacity: theme.disabledOpacity,
+      opacity: design.disabledOpacity,
     },
     words: {
       flexGrow: 1,
@@ -534,9 +537,9 @@ function describeLooks(theme: Theme) {
       minWidth: 0,
       height: tagHeight,
       paddingVertical: 0,
-      paddingHorizontal: theme.fieldPaddingHorizontal - FIELD_INSET,
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      paddingHorizontal: design.fieldPaddingHorizontal - FIELD_INSET,
+      color: design.foreground,
+      fontSize: design.labelSize,
       // The ring around the whole field replaces the browser's own outline.
       outlineStyle: 'solid',
       outlineWidth: 0,
@@ -546,21 +549,21 @@ function describeLooks(theme: Theme) {
       alignItems: 'center',
       maxWidth: '100%',
       height: tagHeight,
-      paddingStart: theme.buttonPaddingExtraSmall,
+      paddingStart: design.buttonPaddingExtraSmall,
       borderRadius: tagCorner,
       borderCurve: 'continuous',
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
     markedTag: {
-      backgroundColor: theme.primary,
+      backgroundColor: design.primary,
     },
     tagWords: {
       flexShrink: 1,
-      color: theme.secondaryForeground,
-      fontSize: theme.labelSize,
+      color: design.secondaryForeground,
+      fontSize: design.labelSize,
     },
     markedTagWords: {
-      color: theme.primaryForeground,
+      color: design.primaryForeground,
     },
     remove: {
       alignItems: 'center',
@@ -570,12 +573,12 @@ function describeLooks(theme: Theme) {
       borderRadius: tagCorner,
     },
     removePressed: {
-      backgroundColor: theme.secondaryPressed,
+      backgroundColor: design.secondaryPressed,
     },
     message: {
-      marginTop: theme.captionGap,
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      marginTop: design.captionGap,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
     },
   })
 

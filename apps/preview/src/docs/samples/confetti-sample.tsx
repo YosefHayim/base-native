@@ -1,5 +1,5 @@
-import { Button } from 'base-native/button'
 import { StyleSheet, View } from 'react-native'
+import { Button } from 'touchmade/button'
 
 import copy from '@/copy/confetti.json'
 

@@ -1,11 +1,8 @@
-import { Button } from 'base-native/button'
-import {
-  Illustration,
-  type IllustrationSubject,
-} from 'base-native/illustration'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
+import { Illustration, type IllustrationSubject } from 'touchmade/illustration'
 
 import copy from '@/copy/illustrations.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
@@ -80,14 +77,14 @@ const looks = StyleSheet.create({
     gap: 6,
   },
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 18,
     fontWeight: '600',
     textAlign: 'center',
   },
   line: {
     maxWidth: 260,
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 14,
     lineHeight: 21,
     textAlign: 'center',

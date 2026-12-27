@@ -1,12 +1,12 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
+import { StyleSheet } from 'react-native'
+import { expect, spyOn } from 'storybook/test'
 import {
   CodeBlock,
   CodeBlockContent,
   CodeBlockLine,
-} from 'base-native/code-block'
-import { theme } from 'base-native/theme'
-import { StyleSheet } from 'react-native'
-import { expect, spyOn } from 'storybook/test'
+} from 'touchmade/code-block'
+import { design } from 'touchmade/design'
 
 import copy from '@/copy/code-block.json'
 import { CodeBlockPreview } from '@/pages/code-block-preview'
@@ -19,7 +19,7 @@ interface SampleLine {
 
 const looks = StyleSheet.create({
   block: {
-    maxWidth: theme.dialogMaxWidth,
+    maxWidth: design.dialogMaxWidth,
   },
 })
 

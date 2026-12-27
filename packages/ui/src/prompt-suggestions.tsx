@@ -15,6 +15,8 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { useDirection } from './direction'
 import { Entrance, type EntrancePreset } from './entrance'
 import { ChevronDownMark } from './marks'
@@ -26,8 +28,6 @@ import {
 } from './prompt-suggestions-button'
 import { hasMoreToShow, pickNextOffset } from './prompt-suggestions-scroll'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 import { useWords } from './use-words'
 
@@ -261,7 +261,7 @@ interface MoreButtonProps {
 // every question by itself, so it skips this button.
 function MoreButton({ isRightToLeft, isShown, onPress }: MoreButtonProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const timeScale = useTimeScale()
   const [ink] = useState(function createInk() {
     return new Animated.Value(0)
@@ -301,7 +301,7 @@ function MoreButton({ isRightToLeft, isShown, onPress }: MoreButtonProps) {
         tabIndex={-1}
       >
         <View style={[looks.moreMark, isRightToLeft && looks.moreMarkLeft]}>
-          <ChevronDownMark color={theme.foreground} size={14} />
+          <ChevronDownMark color={design.foreground} size={14} />
         </View>
       </Pressable>
     </Animated.View>
@@ -333,15 +333,15 @@ const CLEARED_LEFT = {
 // The scrolling row cuts off what is outside, so a focus ring needs room.
 const FOCUS_RING_ROOM = 5
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     frame: {
       alignSelf: 'stretch',
       gap: 10,
     },
     title: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize - 1,
+      color: design.mutedForeground,
+      fontSize: design.labelSize - 1,
       fontWeight: '500',
     },
     row: {
@@ -366,9 +366,9 @@ function describeLooks(theme: Theme) {
       alignItems: 'center',
       justifyContent: 'center',
       borderWidth: 1,
-      borderColor: theme.border,
+      borderColor: design.border,
       borderRadius: MORE_SIDE / 2,
-      backgroundColor: theme.background,
+      backgroundColor: design.background,
       boxShadow: '0 2px 8px rgba(0, 0, 0, 0.12)',
     },
     moreMark: {

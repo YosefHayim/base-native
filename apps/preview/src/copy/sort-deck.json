@@ -92,9 +92,9 @@
     },
     { "id": "dentist", "name": "Move the dentist", "line": "Booked for 14:30" }
   ],
-  "installCommand": "npx base-native add sort-deck",
-  "manualImport": "import { SortDeck } from 'base-native/sort-deck'",
-  "codeSample": "import { SortDeck } from 'base-native/sort-deck'\nimport { Text } from 'react-native'\n\nconst recipes = [\n  { id: 'soup', label: 'Lemon lentil soup', content: <Text>Lemon lentil soup</Text> },\n  { id: 'salad', label: 'Fennel salad', content: <Text>Fennel salad</Text> },\n]\n\nexport function RecipeDeck() {\n  return <SortDeck items={recipes} sides={{ left: 'Skip', right: 'Save' }} />\n}",
+  "installCommand": "npx touchmade add sort-deck",
+  "manualImport": "import { SortDeck } from 'touchmade/sort-deck'",
+  "codeSample": "import { Text } from 'react-native'\nimport { SortDeck } from 'touchmade/sort-deck'\n\nconst recipes = [\n  { id: 'soup', label: 'Lemon lentil soup', content: <Text>Lemon lentil soup</Text> },\n  { id: 'salad', label: 'Fennel salad', content: <Text>Fennel salad</Text> },\n]\n\nexport function RecipeDeck() {\n  return <SortDeck items={recipes} sides={{ left: 'Skip', right: 'Save' }} />\n}",
   "api": [
     {
       "name": "items",
@@ -164,7 +164,7 @@
     {
       "name": "numberEffect",
       "kind": "none | roll | slide | flip | fade | bounce | count",
-      "notes": "How the number of cards left moves when it changes. Default: the theme, or else none."
+      "notes": "How the number of cards left moves when it changes. Default: the design, or else none."
     },
     {
       "name": "style",

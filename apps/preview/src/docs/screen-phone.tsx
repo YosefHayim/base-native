@@ -1,7 +1,7 @@
-import { theme } from 'base-native/theme'
-import { ToggleGroup, ToggleGroupItem } from 'base-native/toggle-group'
 import { type ReactNode, useState } from 'react'
 import { StyleSheet, Text, useWindowDimensions, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { ToggleGroup, ToggleGroupItem } from 'touchmade/toggle-group'
 
 import en from '@/en.json'
 
@@ -76,8 +76,8 @@ const looks = StyleSheet.create({
     maxWidth: 420,
     // Under the shadow of the phone.
     marginTop: 20,
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
+    color: design.mutedForeground,
+    fontSize: design.labelSize,
     lineHeight: 21,
     textAlign: 'center',
   },

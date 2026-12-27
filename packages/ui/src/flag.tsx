@@ -1,9 +1,8 @@
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 import { SvgXml } from 'react-native-svg'
-
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 
 interface FlagShapes {
   rectangle: string
@@ -79,14 +78,14 @@ function RoundEdge({
   return <View pointerEvents="none" style={[looks.edge, edgeSize]} />
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     edge: {
       position: 'absolute',
       top: 0,
       left: 0,
       borderWidth: 1,
-      borderColor: theme.switchTrack,
+      borderColor: design.switchTrack,
     },
   })
 

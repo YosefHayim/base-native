@@ -1,8 +1,8 @@
 import { StyleSheet, View } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import type { ReorderListItem } from './reorder-list-rules'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 
 export interface ReorderMove {
   step: 'resting' | 'lifted' | 'moved' | 'placed' | 'returned'
@@ -62,21 +62,21 @@ declare module './language' {
   }
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     words: {
       gap: 2,
     },
     label: {
-      color: theme.foreground,
-      fontSize: theme.bodySize,
+      color: design.foreground,
+      fontSize: design.bodySize,
       fontWeight: '500',
       letterSpacing: -0.2,
     },
     description: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
-      lineHeight: theme.labelSize + 6,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
+      lineHeight: design.labelSize + 6,
     },
   })
 

@@ -73,9 +73,9 @@
   "largeName": "A voucher larger than the order",
   "largeApi": "discounts={[…]}",
   "voucher": "Gift card",
-  "installCommand": "npx base-native add order-summary",
-  "manualImport": "import { OrderSummary } from 'base-native/order-summary'",
-  "codeSample": "import { Button } from 'base-native/button'\nimport {\n  type OrderAmounts,\n  OrderSummary,\n  readOrderTotal,\n  writeMoney,\n} from 'base-native/order-summary'\nimport { View } from 'react-native'\n\nconst order: OrderAmounts = {\n  lines: [\n    { id: 'mug', title: 'Speckled mug', quantity: 2, price: 2800 },\n    { id: 'vase', title: 'Bud vase', price: 4200 },\n  ],\n  discounts: [{ id: 'clay', label: 'CLAY15', savings: 1470 }],\n  delivery: 600,\n}\n\n// The button and the summary count with the same rules.\nconst total = writeMoney({ cents: readOrderTotal(order), currency: 'USD' })\n\nexport function Checkout() {\n  return (\n    <View>\n      <OrderSummary {...order} currency=\"USD\" />\n      <Button label={`Pay ${total}`} />\n    </View>\n  )\n}",
+  "installCommand": "npx touchmade add order-summary",
+  "manualImport": "import { OrderSummary } from 'touchmade/order-summary'",
+  "codeSample": "import { View } from 'react-native'\nimport { Button } from 'touchmade/button'\nimport {\n  type OrderAmounts,\n  OrderSummary,\n  readOrderTotal,\n  writeMoney,\n} from 'touchmade/order-summary'\n\nconst order: OrderAmounts = {\n  lines: [\n    { id: 'mug', title: 'Speckled mug', quantity: 2, price: 2800 },\n    { id: 'vase', title: 'Bud vase', price: 4200 },\n  ],\n  discounts: [{ id: 'clay', label: 'CLAY15', savings: 1470 }],\n  delivery: 600,\n}\n\n// The button and the summary count with the same rules.\nconst total = writeMoney({ cents: readOrderTotal(order), currency: 'USD' })\n\nexport function Checkout() {\n  return (\n    <View>\n      <OrderSummary {...order} currency=\"USD\" />\n      <Button label={`Pay ${total}`} />\n    </View>\n  )\n}",
   "api": [
     {
       "name": "lines",
@@ -155,7 +155,7 @@
     {
       "name": "numberEffect",
       "kind": "none | roll | slide | flip | fade | bounce | count",
-      "notes": "How amounts move to their next value. The theme decides by default."
+      "notes": "How amounts move to their next value. The design decides by default."
     },
     {
       "name": "style",
@@ -165,7 +165,7 @@
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "How it appears. Default: the theme, or else rise."
+      "notes": "How it appears. Default: the design, or else rise."
     },
     {
       "name": "readOrderTotal",

@@ -11,12 +11,12 @@ import {
   type ViewStyle,
 } from 'react-native'
 import { Button, type ButtonVariant } from './button'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { useModalRoom } from './modal-room'
 import { readStatusBarHeight } from './status-bar-height'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
 interface HeaderNavigationLink {
   name: string
@@ -138,7 +138,7 @@ function HeaderNavigationActions({
   onOpenMenu,
 }: HeaderNavigationActionsProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const menuButtonRef = useRef<ComponentRef<typeof View>>(null)
   const viewport = useWindowDimensions()
 
@@ -149,13 +149,13 @@ function HeaderNavigationActions({
     height: number,
   ) {
     const alignedLeft = left + width - menuMinWidth
-    const furthestLeft = viewport.width - menuMinWidth - theme.actionGap
+    const furthestLeft = viewport.width - menuMinWidth - design.actionGap
     const keptLeft = Math.min(alignedLeft, furthestLeft)
 
     // measureInWindow gives the physical left edge, as in DropdownMenu.
     onOpenMenu({
-      top: top + height + theme.captionGap,
-      left: Math.max(keptLeft, theme.actionGap),
+      top: top + height + design.captionGap,
+      left: Math.max(keptLeft, design.actionGap),
     })
   }
 
@@ -493,32 +493,32 @@ const lineWidth = 1
 const headerBarMinHeight = 64
 const menuMinWidth = 220
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     entrance: {
       width: '100%',
     },
     header: {
       width: '100%',
-      backgroundColor: theme.background,
+      backgroundColor: design.background,
       borderBottomWidth: lineWidth,
-      borderBottomColor: theme.border,
+      borderBottomColor: design.border,
     },
     bar: {
       flexDirection: 'row',
       flexWrap: 'wrap',
       alignItems: 'center',
-      columnGap: theme.actionGap,
-      rowGap: theme.buttonPaddingSmall,
+      columnGap: design.actionGap,
+      rowGap: design.buttonPaddingSmall,
       minHeight: headerBarMinHeight,
-      padding: theme.dialogGap,
+      padding: design.dialogGap,
     },
     brand: {
       flexDirection: 'column',
       flexShrink: 0,
-      gap: theme.captionGap,
+      gap: design.captionGap,
       // With the bar's own gap this leaves 24 between the name and the links.
-      marginEnd: theme.dialogGap,
+      marginEnd: design.dialogGap,
     },
     brandNarrow: {
       flexGrow: 1,
@@ -528,76 +528,76 @@ function describeLooks(theme: Theme) {
       width: '100%',
     },
     productName: {
-      color: theme.foreground,
-      fontSize: theme.bodySize,
+      color: design.foreground,
+      fontSize: design.bodySize,
       fontWeight: '600',
     },
     currentCaption: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
     },
     links: {
       flexDirection: 'row',
       flexGrow: 1,
       flexWrap: 'wrap',
       alignItems: 'center',
-      gap: theme.captionGap,
+      gap: design.captionGap,
     },
     actions: {
       marginStart: 'auto',
       flexDirection: 'row',
       flexShrink: 0,
       alignItems: 'center',
-      gap: theme.actionGap,
+      gap: design.actionGap,
     },
     link: {
       alignItems: 'center',
       justifyContent: 'center',
-      height: theme.controlHeightSmall,
-      paddingHorizontal: theme.buttonPaddingSmall,
-      borderRadius: theme.radiusMedium,
+      height: design.controlHeightSmall,
+      paddingHorizontal: design.buttonPaddingSmall,
+      borderRadius: design.radiusMedium,
     },
     currentPlate: {
-      backgroundColor: theme.primary,
+      backgroundColor: design.primary,
     },
     currentPlatePressed: {
-      backgroundColor: theme.primaryPressed,
+      backgroundColor: design.primaryPressed,
     },
     softCurrentPlate: {
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
     restingPlate: {
-      backgroundColor: theme.transparent,
+      backgroundColor: design.transparent,
     },
     restingPlatePressed: {
-      backgroundColor: theme.secondaryPressed,
+      backgroundColor: design.secondaryPressed,
     },
     linkLabel: {
-      fontSize: theme.labelSize,
+      fontSize: design.labelSize,
       fontWeight: '500',
     },
     currentPlateLabel: {
-      color: theme.primaryForeground,
+      color: design.primaryForeground,
     },
     restingPlateLabel: {
-      color: theme.foreground,
+      color: design.foreground,
     },
     secondTier: {
       flexDirection: 'row',
       flexWrap: 'wrap',
       alignItems: 'center',
-      gap: theme.captionGap,
-      paddingHorizontal: theme.dialogGap,
-      paddingVertical: theme.actionGap,
+      gap: design.captionGap,
+      paddingHorizontal: design.dialogGap,
+      paddingVertical: design.actionGap,
       borderTopWidth: lineWidth,
-      borderTopColor: theme.border,
+      borderTopColor: design.border,
     },
     menuFill: {
       flex: 1,
     },
     scrim: {
       ...StyleSheet.absoluteFill,
-      backgroundColor: theme.scrim,
+      backgroundColor: design.scrim,
     },
     scrimPress: {
       flex: 1,
@@ -605,12 +605,12 @@ function describeLooks(theme: Theme) {
     menuCard: {
       position: 'absolute',
       width: menuMinWidth,
-      gap: theme.captionGap,
-      padding: theme.actionGap,
-      borderRadius: theme.radiusLarge,
+      gap: design.captionGap,
+      padding: design.actionGap,
+      borderRadius: design.radiusLarge,
       borderWidth: lineWidth,
-      borderColor: theme.border,
-      backgroundColor: theme.card,
+      borderColor: design.border,
+      backgroundColor: design.card,
     },
   })
 

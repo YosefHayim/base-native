@@ -14,13 +14,13 @@ import {
   type ViewStyle,
 } from 'react-native'
 import { Announcement } from './announcement'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { rememberFocus } from './loading-cover-focus'
 import { planCoverStep } from './loading-cover-time'
 import { canUseNativeDriver } from './native-driver'
 import { Spinner } from './spinner'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 import { useTimeScale } from './use-reduced-motion'
 
 // React Native's View types omit inert. React Native Web gives it to the element,
@@ -234,7 +234,7 @@ function pickPointerEvents(isBlocked: boolean): 'none' | 'auto' {
 const FADE_MILLISECONDS = 200
 const COVERED_OPACITY = 0.35
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     content: {
       flexShrink: 1,
@@ -250,22 +250,22 @@ function describeLooks(theme: Theme) {
     plate: {
       alignItems: 'center',
       flexDirection: 'row',
-      gap: theme.actionGap + 2,
+      gap: design.actionGap + 2,
       maxWidth: '100%',
-      minHeight: theme.controlHeightLarge,
-      paddingHorizontal: theme.buttonPaddingHorizontal,
-      paddingVertical: theme.actionGap,
+      minHeight: design.controlHeightLarge,
+      paddingHorizontal: design.buttonPaddingHorizontal,
+      paddingVertical: design.actionGap,
       borderWidth: 1,
-      borderColor: theme.border,
-      borderRadius: theme.radiusExtraLarge,
+      borderColor: design.border,
+      borderRadius: design.radiusExtraLarge,
       borderCurve: 'continuous',
-      backgroundColor: theme.background,
-      boxShadow: theme.panelShadow,
+      backgroundColor: design.background,
+      boxShadow: design.panelShadow,
     },
     label: {
-      color: theme.foreground,
+      color: design.foreground,
       flexShrink: 1,
-      fontSize: theme.labelSize,
+      fontSize: design.labelSize,
       fontWeight: '500',
       lineHeight: 20,
     },

@@ -33,9 +33,9 @@
   "disabledApi": "disabled",
   "disabledLabel": "Deposit",
   "disabledNote": "Paid on 2 January 2027",
-  "installCommand": "npx base-native add money-field",
-  "manualImport": "import { MoneyField } from 'base-native/money-field'",
-  "codeSample": "import { MoneyField } from 'base-native/money-field'\nimport { useState } from 'react'\n\nexport function RentField() {\n  const [rentCents, setRentCents] = useState<number | null>(124000)\n\n  return (\n    <MoneyField\n      currency=\"USD\"\n      label=\"Monthly rent\"\n      value={rentCents}\n      onValueChange={setRentCents}\n    />\n  )\n}",
+  "installCommand": "npx touchmade add money-field",
+  "manualImport": "import { MoneyField } from 'touchmade/money-field'",
+  "codeSample": "import { useState } from 'react'\nimport { MoneyField } from 'touchmade/money-field'\n\nexport function RentField() {\n  const [rentCents, setRentCents] = useState<number | null>(124000)\n\n  return (\n    <MoneyField\n      currency=\"USD\"\n      label=\"Monthly rent\"\n      value={rentCents}\n      onValueChange={setRentCents}\n    />\n  )\n}",
   "api": [
     {
       "name": "label",
@@ -100,7 +100,7 @@
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "How it appears. Default: the theme, or else rise."
+      "notes": "How it appears. Default: the design, or else rise."
     }
   ]
 }

@@ -1,5 +1,5 @@
-import { Item, ItemContent, ItemTitle } from 'base-native/item'
-import { ThumbMenu } from 'base-native/thumb-menu'
+import { Item, ItemContent, ItemTitle } from 'touchmade/item'
+import { ThumbMenu } from 'touchmade/thumb-menu'
 
 import copy from '@/copy/thumb-menu.json'
 
@@ -11,8 +11,8 @@ export const thumbMenuPlayground = createPlayground({
   control: ThumbMenu,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/thumb-menu': { ThumbMenu },
-    'base-native/item': { Item, ItemContent, ItemTitle },
+    'touchmade/thumb-menu': { ThumbMenu },
+    'touchmade/item': { Item, ItemContent, ItemTitle },
   },
   dataTypes: { actions: 'ThumbMenuAction[]' },
   start: (

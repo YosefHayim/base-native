@@ -1,4 +1,4 @@
-import { ListFooter } from 'base-native/list-footer'
+import { ListFooter } from 'touchmade/list-footer'
 
 export function ListFooterSample() {
   function handleLoadMore() {}

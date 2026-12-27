@@ -1,11 +1,11 @@
-import { Button } from 'base-native/button'
+import { useState } from 'react'
+import { StyleSheet, Text } from 'react-native'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
 import {
   type LocationPrecision,
   PermissionPreview,
-} from 'base-native/permission-preview'
-import { theme } from 'base-native/theme'
-import { useState } from 'react'
-import { StyleSheet, Text } from 'react-native'
+} from 'touchmade/permission-preview'
 
 import copy from '@/copy/permission-preview.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
@@ -72,7 +72,7 @@ export function PermissionPreviewShowcase() {
 
 const looks = StyleSheet.create({
   answer: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 16,
     lineHeight: 24,
     textAlign: 'center',

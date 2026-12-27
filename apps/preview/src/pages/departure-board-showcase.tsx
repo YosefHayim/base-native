@@ -1,8 +1,8 @@
-import { Button } from 'base-native/button'
-import { DepartureBoard } from 'base-native/departure-board'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { DepartureBoard } from 'touchmade/departure-board'
+import { design } from 'touchmade/design'
 
 import copy from '@/copy/departure-board.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
@@ -82,17 +82,17 @@ const looks = StyleSheet.create({
     gap: 4,
   },
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
     letterSpacing: -0.4,
   },
   line: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
   },
   clock: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontVariant: ['tabular-nums'],
     letterSpacing: -0.4,
@@ -104,7 +104,7 @@ const looks = StyleSheet.create({
     gap: 16,
   },
   news: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 15,
     lineHeight: 21,
   },

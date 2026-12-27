@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
 
 import { readContrast } from './brand-colors'
+import { defaultDesign } from './design'
 import { pickTintOpacity, READABLE_TINT } from './glass-tint'
-import { defaultTheme } from './theme'
 
 function mixChannel(tintChannel: number, behindChannel: number): string {
   const mixed =
@@ -24,8 +24,8 @@ function layTintOver(tintColor: string, behindChannel: number): string {
 describe('glass', function describeGlass() {
   it('keeps words readable on an all black and an all white picture', function readable() {
     for (const { background, foreground } of [
-      defaultTheme.light,
-      defaultTheme.dark,
+      defaultDesign.light,
+      defaultDesign.dark,
     ]) {
       const onBlack = layTintOver(background, 0)
       const onWhite = layTintOver(background, 255)

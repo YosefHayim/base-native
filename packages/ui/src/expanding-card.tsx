@@ -9,12 +9,12 @@ import {
   type ViewInstance,
   type ViewStyle,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { ExpandingCardPage } from './expanding-card-page'
 import type { CardParts, Frame } from './expanding-card-travel'
 import { readStatusBarHeight } from './status-bar-height'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 import { useControlledOpen } from './use-controlled-open'
 import { useSharedWords } from './use-words'
 
@@ -245,7 +245,7 @@ const NO_FRAME: Frame = { x: 0, y: 0, width: 0, height: 0 }
 
 const ROW_PICTURE_WIDTH = 104
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     outside: {
       alignSelf: 'stretch',
@@ -253,9 +253,9 @@ function describeLooks(theme: Theme) {
     card: {
       flexGrow: 1,
       overflow: 'hidden',
-      borderRadius: theme.radiusExtraLarge,
+      borderRadius: design.radiusExtraLarge,
       borderCurve: 'continuous',
-      backgroundColor: theme.card,
+      backgroundColor: design.card,
     },
     rowCard: {
       flexDirection: 'row',
@@ -279,7 +279,7 @@ function describeLooks(theme: Theme) {
     },
     words: {
       gap: 3,
-      padding: theme.dialogGap,
+      padding: design.dialogGap,
     },
     rowWords: {
       flex: 1,
@@ -291,23 +291,23 @@ function describeLooks(theme: Theme) {
       alignSelf: 'flex-start',
     },
     title: {
-      color: theme.foreground,
-      fontSize: theme.titleSize,
+      color: design.foreground,
+      fontSize: design.titleSize,
       fontWeight: '600',
       letterSpacing: -0.3,
-      lineHeight: theme.titleSize * 1.25,
+      lineHeight: design.titleSize * 1.25,
     },
     description: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
-      lineHeight: theme.labelSize * 1.4,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
+      lineHeight: design.labelSize * 1.4,
     },
     // Lies on the picture too, so the border takes no room from it.
     edge: {
       ...StyleSheet.absoluteFill,
       borderWidth: 1,
-      borderColor: theme.border,
-      borderRadius: theme.radiusExtraLarge,
+      borderColor: design.border,
+      borderRadius: design.radiusExtraLarge,
       borderCurve: 'continuous',
       pointerEvents: 'none',
     },

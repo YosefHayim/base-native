@@ -6,10 +6,10 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 
 type ItemVariant = 'default' | 'outline' | 'muted'
 
@@ -158,7 +158,7 @@ const RULE_THICKNESS = 1
 // With less room than this, the actions wrap below instead of squeezing text.
 const TEXT_COMFORT_WIDTH = 120
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     group: {
       flexDirection: 'column',
@@ -166,76 +166,76 @@ function describeLooks(theme: Theme) {
     rule: {
       height: RULE_THICKNESS,
       alignSelf: 'stretch',
-      backgroundColor: theme.border,
+      backgroundColor: design.border,
     },
     row: {
       flexDirection: 'row',
       flexWrap: 'wrap',
       alignItems: 'center',
-      borderRadius: theme.radiusMedium,
+      borderRadius: design.radiusMedium,
     },
     rowDefault: {
-      backgroundColor: theme.transparent,
+      backgroundColor: design.transparent,
     },
     rowOutline: {
       borderWidth: RULE_THICKNESS,
-      borderColor: theme.border,
+      borderColor: design.border,
     },
     rowMuted: {
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
     sizeDefault: {
-      gap: theme.dialogGap,
-      padding: theme.dialogPadding,
+      gap: design.dialogGap,
+      padding: design.dialogPadding,
     },
     sizeSmall: {
-      gap: theme.actionGap,
-      paddingHorizontal: theme.buttonPaddingHorizontal,
-      paddingVertical: theme.fieldPaddingHorizontal,
+      gap: design.actionGap,
+      paddingHorizontal: design.buttonPaddingHorizontal,
+      paddingVertical: design.fieldPaddingHorizontal,
     },
     media: {
       alignItems: 'center',
       justifyContent: 'center',
     },
     mediaDefault: {
-      backgroundColor: theme.transparent,
+      backgroundColor: design.transparent,
     },
     mediaIcon: {
-      width: theme.controlHeightSmall,
-      height: theme.controlHeightSmall,
+      width: design.controlHeightSmall,
+      height: design.controlHeightSmall,
       borderWidth: RULE_THICKNESS,
-      borderColor: theme.border,
-      borderRadius: theme.radiusMedium,
-      backgroundColor: theme.secondary,
+      borderColor: design.border,
+      borderRadius: design.radiusMedium,
+      backgroundColor: design.secondary,
     },
     mediaImage: {
-      width: theme.controlHeightLarge,
-      height: theme.controlHeightLarge,
+      width: design.controlHeightLarge,
+      height: design.controlHeightLarge,
       overflow: 'hidden',
-      borderRadius: theme.radiusMedium,
+      borderRadius: design.radiusMedium,
     },
     content: {
       flexGrow: 1,
       flexShrink: 1,
       flexBasis: TEXT_COMFORT_WIDTH,
       flexDirection: 'column',
-      gap: theme.captionGap,
+      gap: design.captionGap,
     },
     title: {
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
       fontWeight: '500',
     },
     description: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
     },
     // On a phone a row wraps only when a second child may shrink as well.
     actions: {
       flexShrink: 1,
       flexDirection: 'row',
       alignItems: 'center',
-      gap: theme.actionGap,
+      gap: design.actionGap,
     },
     band: {
       flexDirection: 'row',

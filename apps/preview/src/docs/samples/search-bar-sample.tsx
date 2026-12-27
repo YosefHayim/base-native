@@ -1,4 +1,4 @@
-import { SearchBar } from 'base-native/search-bar'
+import { SearchBar } from 'touchmade/search-bar'
 
 import copy from '@/copy/search-bar.json'
 

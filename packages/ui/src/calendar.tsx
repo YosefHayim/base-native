@@ -52,17 +52,17 @@ import {
   readPageWords,
   writePageTitle,
 } from './calendar-words'
+import type { Design } from './design'
+import {
+  prepareLooks,
+  useDesign,
+  useLanguage,
+  useLooks,
+  useVibration,
+} from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { useLocale } from './locale'
 import { Text } from './text'
-import type { Theme } from './theme'
-import {
-  prepareLooks,
-  useLanguage,
-  useLooks,
-  useTheme,
-  useVibration,
-} from './theme-provider'
 import { useIsInBuiltPage } from './use-is-in-built-page'
 import { useWords } from './use-words'
 
@@ -228,7 +228,7 @@ function CalendarFrame({
   style,
 }: CalendarRoomProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const allLabels = useWords('calendar', englishCalendarWords, labels)
 
   function waitForVisit() {}
@@ -255,7 +255,7 @@ function CalendarFrame({
         />
       )}
 
-      <View style={readDayGridSize(MOST_WEEKS_IN_MONTH, theme)}>
+      <View style={readDayGridSize(MOST_WEEKS_IN_MONTH, design)}>
         {defaultView == 'days' && <CalendarWeekdays />}
       </View>
     </View>
@@ -285,7 +285,7 @@ function CalendarPages({
   onTodayChoose,
 }: CalendarPagesProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const isRightToLeft = useIsRightToLeft()
   const titleRef = useRef<ComponentRef<typeof View>>(null)
   const { weekStartsOn } = useLanguage()
@@ -326,7 +326,7 @@ function CalendarPages({
   const title = writePageTitle(page, locale)
   const weeks = listMonthWeeks(daysMonth, showOutsideDays, weekStartsOn)
   const weekCount = Math.max(weeks.length, leastWeekCount)
-  const gridSize = readDayGridSize(weekCount, theme)
+  const gridSize = readDayGridSize(weekCount, design)
   let spokenPage = ''
 
   if (hasMoved) {
@@ -575,26 +575,26 @@ function createLeavingKeyboard(): CellKeyboard {
   }
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     room: {
       alignSelf: 'flex-start',
-      gap: theme.dialogGap,
+      gap: design.dialogGap,
     },
     todayButton: {
       alignItems: 'center',
       alignSelf: 'center',
-      borderRadius: theme.radiusMedium,
-      height: theme.controlHeight,
+      borderRadius: design.radiusMedium,
+      height: design.controlHeight,
       justifyContent: 'center',
-      paddingHorizontal: theme.buttonPaddingExtraSmall,
+      paddingHorizontal: design.buttonPaddingExtraSmall,
     },
     disabledTodayButton: {
-      opacity: theme.disabledOpacity,
+      opacity: design.disabledOpacity,
     },
     todayLabel: {
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
       fontWeight: '500',
     },
   })

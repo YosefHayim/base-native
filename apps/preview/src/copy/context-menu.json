@@ -27,9 +27,9 @@
   "menuNote": "Long press the row to open the menu.",
   "longPressName": "Long press",
   "longPressApi": "ContextMenuTrigger\nContextMenuCheckboxItem",
-  "installCommand": "npx base-native add context-menu",
-  "manualImport": "import { ContextMenu, ContextMenuContent, ContextMenuItem, ContextMenuTrigger } from 'base-native/context-menu'",
-  "codeSample": "import {\n  ContextMenu,\n  ContextMenuContent,\n  ContextMenuItem,\n  ContextMenuTrigger,\n} from 'base-native/context-menu'\n\nexport function FileRow() {\n  return (\n    <ContextMenu>\n      <ContextMenuTrigger>Long press this row</ContextMenuTrigger>\n      <ContextMenuContent>\n        <ContextMenuItem>Copy</ContextMenuItem>\n        <ContextMenuItem>Paste</ContextMenuItem>\n      </ContextMenuContent>\n    </ContextMenu>\n  )\n}",
+  "installCommand": "npx touchmade add context-menu",
+  "manualImport": "import { ContextMenu, ContextMenuContent, ContextMenuItem, ContextMenuTrigger } from 'touchmade/context-menu'",
+  "codeSample": "import {\n  ContextMenu,\n  ContextMenuContent,\n  ContextMenuItem,\n  ContextMenuTrigger,\n} from 'touchmade/context-menu'\n\nexport function FileRow() {\n  return (\n    <ContextMenu>\n      <ContextMenuTrigger>Long press this row</ContextMenuTrigger>\n      <ContextMenuContent>\n        <ContextMenuItem>Copy</ContextMenuItem>\n        <ContextMenuItem>Paste</ContextMenuItem>\n      </ContextMenuContent>\n    </ContextMenu>\n  )\n}",
   "api": [
     {
       "name": "ContextMenu open",
@@ -54,7 +54,7 @@
     {
       "name": "ContextMenu entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the theme, or else rise. The menu card also rises when it opens."
+      "notes": "Default: the design, or else rise. The menu card also rises when it opens."
     },
     {
       "name": "ContextMenuTrigger label",

@@ -18,9 +18,9 @@
   "casesNote": "Each spoke is one score. The polygon shows how far that score reaches.",
   "scoresName": "Scores",
   "scoresApi": "scores",
-  "installCommand": "npx base-native add radar-chart",
-  "manualImport": "import { RadarChart } from 'base-native/radar-chart'",
-  "codeSample": "import { RadarChart } from 'base-native/radar-chart'\n\nexport function RadarChartSample() {\n  return (\n    <RadarChart\n      scores={[\n        { label: 'Sweet', portion: 0.7 },\n        { label: 'Acidity', portion: 0.9 },\n        { label: 'Body', portion: 0.4 },\n      ]}\n    />\n  )\n}",
+  "installCommand": "npx touchmade add radar-chart",
+  "manualImport": "import { RadarChart } from 'touchmade/radar-chart'",
+  "codeSample": "import { RadarChart } from 'touchmade/radar-chart'\n\nexport function RadarChartSample() {\n  return (\n    <RadarChart\n      scores={[\n        { label: 'Sweet', portion: 0.7 },\n        { label: 'Acidity', portion: 0.9 },\n        { label: 'Body', portion: 0.4 },\n      ]}\n    />\n  )\n}",
   "api": [
     {
       "name": "scores",
@@ -35,7 +35,7 @@
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the theme, or else rise. Plays when it mounts."
+      "notes": "Default: the design, or else rise. Plays when it mounts."
     }
   ]
 }

@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { Button } from 'base-native/button'
-import { DashboardScreen } from 'base-native/dashboard-screen'
 import { useState } from 'react'
 import { expect, fn } from 'storybook/test'
+import { Button } from 'touchmade/button'
+import { DashboardScreen } from 'touchmade/dashboard-screen'
 
 import copy from '@/copy/dashboard-screen.json'
 import { listStudioParts } from '@/pages/dashboard-screen-studio'

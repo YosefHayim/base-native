@@ -14,6 +14,8 @@ import Svg, {
   RadialGradient,
   Stop,
 } from 'react-native-svg'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { canUseNativeDriver } from './native-driver'
 import {
   type PeekBlockSize,
@@ -23,8 +25,6 @@ import {
   writeWordWithSpace,
 } from './peek-words'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useTimeScale } from './use-reduced-motion'
 
 interface LensRoom {
@@ -165,7 +165,7 @@ export function PeekLens({
 // The words fade out towards the edge, a soft shade lies in the lower half, and
 // a thin rim closes the round.
 function Glass() {
-  const theme = useTheme()
+  const design = useDesign()
   const looks = useLooks(describeLooks)
   // A paint address breaks on the colons that useId puts in.
   const glassId = useId().replaceAll(':', '')
@@ -178,18 +178,18 @@ function Glass() {
       <Svg height="100%" viewBox="0 0 100 100" width="100%">
         <Defs>
           <RadialGradient cx="50%" cy="50%" id={edgePaint} r="50%">
-            <Stop offset="0.66" stopColor={theme.card} stopOpacity={0} />
-            <Stop offset="0.96" stopColor={theme.card} stopOpacity={1} />
+            <Stop offset="0.66" stopColor={design.card} stopOpacity={0} />
+            <Stop offset="0.96" stopColor={design.card} stopOpacity={1} />
           </RadialGradient>
 
           <LinearGradient id={shadePaint} x1="0" x2="0" y1="0" y2="1">
-            <Stop offset="0.3" stopColor={theme.foreground} stopOpacity={0} />
-            <Stop offset="1" stopColor={theme.foreground} stopOpacity={0.1} />
+            <Stop offset="0.3" stopColor={design.foreground} stopOpacity={0} />
+            <Stop offset="1" stopColor={design.foreground} stopOpacity={0.1} />
           </LinearGradient>
 
           <LinearGradient id={rimPaint} x1="0" x2="0" y1="0" y2="1">
-            <Stop offset="0" stopColor={theme.foreground} stopOpacity={0.14} />
-            <Stop offset="1" stopColor={theme.foreground} stopOpacity={0.36} />
+            <Stop offset="0" stopColor={design.foreground} stopOpacity={0.14} />
+            <Stop offset="1" stopColor={design.foreground} stopOpacity={0.36} />
           </LinearGradient>
         </Defs>
 
@@ -224,7 +224,7 @@ function createRestingPosition(): LensPosition {
   }
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     room: {
       ...StyleSheet.absoluteFill,
@@ -236,8 +236,8 @@ function describeLooks(theme: Theme) {
       overflow: 'hidden',
       alignItems: 'center',
       justifyContent: 'center',
-      backgroundColor: theme.card,
-      boxShadow: theme.panelShadow,
+      backgroundColor: design.card,
+      boxShadow: design.panelShadow,
     },
     words: {
       flexShrink: 0,
@@ -249,7 +249,7 @@ function describeLooks(theme: Theme) {
     // The glass brings its own background, whatever color the words have
     // outside it.
     ink: {
-      color: theme.foreground,
+      color: design.foreground,
     },
     glass: {
       ...StyleSheet.absoluteFill,

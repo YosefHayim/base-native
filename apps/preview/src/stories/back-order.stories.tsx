@@ -1,25 +1,25 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { ActionSheet, ActionSheetPanel } from 'base-native/action-sheet'
+import { useState } from 'react'
+import { BackHandler, Dimensions, Platform, Text, View } from 'react-native'
+import { expect, screen, spyOn, waitFor } from 'storybook/test'
+import { ActionSheet, ActionSheetPanel } from 'touchmade/action-sheet'
 import {
   AlertDialog,
   AlertDialogContent,
   AlertDialogTitle,
-} from 'base-native/alert-dialog'
-import { Button } from 'base-native/button'
-import { CommandDialog } from 'base-native/command'
-import { Dialog } from 'base-native/dialog'
-import { ExpandingCard } from 'base-native/expanding-card'
-import { Sheet, SheetContent, SheetTitle } from 'base-native/sheet'
+} from 'touchmade/alert-dialog'
+import { Button } from 'touchmade/button'
+import { CommandDialog } from 'touchmade/command'
+import { Dialog } from 'touchmade/dialog'
+import { ExpandingCard } from 'touchmade/expanding-card'
+import { Sheet, SheetContent, SheetTitle } from 'touchmade/sheet'
 import {
   Sidebar,
   SidebarContent,
   SidebarProvider,
   SidebarTrigger,
-} from 'base-native/sidebar'
-import { useBackButton } from 'base-native/use-back-button'
-import { useState } from 'react'
-import { BackHandler, Dimensions, Platform, Text, View } from 'react-native'
-import { expect, screen, spyOn, waitFor } from 'storybook/test'
+} from 'touchmade/sidebar'
+import { useBackButton } from 'touchmade/use-back-button'
 
 import copy from '@/copy/dialog.json'
 

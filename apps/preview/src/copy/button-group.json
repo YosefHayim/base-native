@@ -20,9 +20,9 @@
   "statusApi": "status=\"loading\"\nstatus=\"done\"",
   "archiving": "Archiving",
   "archived": "Archived",
-  "installCommand": "npx base-native add button-group",
-  "manualImport": "import { ButtonGroup } from 'base-native/button-group'",
-  "codeSample": "import { Button } from 'base-native/button'\nimport { ButtonGroup, ButtonGroupSeparator } from 'base-native/button-group'\n\nexport function ButtonGroupSample() {\n  return (\n    <ButtonGroup>\n      <Button label=\"Archive\" variant=\"outline\" />\n      <ButtonGroupSeparator />\n      <Button label=\"Report\" variant=\"outline\" />\n    </ButtonGroup>\n  )\n}",
+  "installCommand": "npx touchmade add button-group",
+  "manualImport": "import { ButtonGroup } from 'touchmade/button-group'",
+  "codeSample": "import { Button } from 'touchmade/button'\nimport { ButtonGroup, ButtonGroupSeparator } from 'touchmade/button-group'\n\nexport function ButtonGroupSample() {\n  return (\n    <ButtonGroup>\n      <Button label=\"Archive\" variant=\"outline\" />\n      <ButtonGroupSeparator />\n      <Button label=\"Report\" variant=\"outline\" />\n    </ButtonGroup>\n  )\n}",
   "api": [
     {
       "name": "ButtonGroup children",
@@ -42,7 +42,7 @@
     {
       "name": "ButtonGroup entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the theme, or else rise. Plays when it mounts."
+      "notes": "Default: the design, or else rise. Plays when it mounts."
     },
     {
       "name": "ButtonGroupText children",

@@ -1,4 +1,4 @@
-import { Typewriter } from 'base-native/typewriter'
+import { Typewriter } from 'touchmade/typewriter'
 
 import copy from '@/copy/typewriter.json'
 

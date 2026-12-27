@@ -1,4 +1,4 @@
-import { MentionInput } from 'base-native/mention-input'
+import { MentionInput } from 'touchmade/mention-input'
 
 import copy from '@/copy/mention-input.json'
 
@@ -9,7 +9,7 @@ const fieldWidth = { width: 300 }
 export const mentionInputPlayground = createPlayground({
   control: MentionInput,
   apiRows: copy.api,
-  importsByPath: { 'base-native/mention-input': { MentionInput } },
+  importsByPath: { 'touchmade/mention-input': { MentionInput } },
   start: (
     <MentionInput
       label={copy.fieldLabel}

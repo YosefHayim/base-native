@@ -1,5 +1,5 @@
 import { Path } from 'react-native-svg'
-
+import { useDesign } from './design-provider'
 import {
   CORNER,
   FRONT,
@@ -38,7 +38,6 @@ import {
   Moving,
   type SceneProps,
 } from './illustration-stage'
-import { useTheme } from './theme-provider'
 
 const GIFT_FOOT = { x: 138, y: 167 }
 const LID_MIDDLE = { x: 138, y: 120 }
@@ -197,18 +196,18 @@ interface PartProps {
 }
 
 function Box({ accent }: PartProps) {
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <Drawing>
       <Surface
-        color={theme.border}
+        color={design.border}
         direction="down"
         light={[-0.3, -0.5]}
         path={INSIDE}
       />
-      <Surface color={theme.border} light={[0.42, 0.08]} path={FRONT} />
-      <Surface color={theme.border} light={[-0.13, -0.27]} path={SIDE} />
+      <Surface color={design.border} light={[0.42, 0.08]} path={FRONT} />
+      <Surface color={design.border} light={[-0.13, -0.27]} path={SIDE} />
       <Surface color={accent} light={[0.24, 0]} path={FRONT_BAND} />
       <Surface color={accent} light={[0.08, -0.12]} path={SIDE_BAND} />
       <Path d={CORNER} stroke={LIGHT} strokeOpacity={0.4} />
@@ -217,13 +216,13 @@ function Box({ accent }: PartProps) {
 }
 
 function Lid({ accent }: PartProps) {
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <Drawing>
-      <Surface color={theme.border} light={[0.66, 0.22]} path={LID_FRONT} />
-      <Surface color={theme.border} light={[-0.06, -0.2]} path={LID_SIDE} />
-      <Surface color={theme.border} light={[0.62, 0.26]} path={LID_TOP} />
+      <Surface color={design.border} light={[0.66, 0.22]} path={LID_FRONT} />
+      <Surface color={design.border} light={[-0.06, -0.2]} path={LID_SIDE} />
+      <Surface color={design.border} light={[0.62, 0.26]} path={LID_TOP} />
       <Surface color={accent} light={[0.3, 0.1]} path={LID_FRONT_BAND} />
       <Surface color={accent} light={[0.12, 0]} path={LID_SIDE_BAND} />
       <Surface color={accent} light={[0.34, 0.14]} path={LID_TOP_BANDS} />

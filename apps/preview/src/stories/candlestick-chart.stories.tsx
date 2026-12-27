@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { Button } from 'base-native/button'
-import { CandlestickChart } from 'base-native/candlestick-chart'
 import { useState } from 'react'
 import { View } from 'react-native'
 import { expect, waitFor } from 'storybook/test'
+import { Button } from 'touchmade/button'
+import { CandlestickChart } from 'touchmade/candlestick-chart'
 
 import copy from '@/copy/candlestick-chart.json'
 import { CandlestickChartPreview } from '@/pages/candlestick-chart-preview'

@@ -1,4 +1,4 @@
-import { TimeZoneRibbon } from 'base-native/time-zone-ribbon'
+import { TimeZoneRibbon } from 'touchmade/time-zone-ribbon'
 
 import copy from '@/copy/time-zone-ribbon.json'
 

@@ -1,6 +1,6 @@
-import { theme } from 'base-native/theme'
 import { StyleSheet, Text, View } from 'react-native'
 import Svg, { ClipPath, Defs, G, Path, Rect } from 'react-native-svg'
+import { design } from 'touchmade/design'
 
 interface PotteryPictureProps {
   form: string
@@ -88,17 +88,17 @@ const looks = StyleSheet.create({
     height: SIDE,
     alignItems: 'center',
     justifyContent: 'center',
-    borderRadius: theme.radiusLarge,
-    backgroundColor: theme.secondary,
+    borderRadius: design.radiusLarge,
+    backgroundColor: design.secondary,
   },
   month: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 11,
     fontWeight: '600',
     lineHeight: 13,
   },
   dayNumber: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 18,
     fontWeight: '600',
     fontVariant: ['tabular-nums'],

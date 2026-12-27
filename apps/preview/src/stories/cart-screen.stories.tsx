@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { CartScreen, type CouponAnswer } from 'base-native/cart-screen'
 import { expect, fn, mocked, waitFor } from 'storybook/test'
+import { CartScreen, type CouponAnswer } from 'touchmade/cart-screen'
 
 import shop from '@/copy/buying-flow.json'
 import { exampleShop } from '@/docs/shop-example'

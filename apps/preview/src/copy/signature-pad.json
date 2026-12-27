@@ -36,9 +36,9 @@
     "signed": "firmado",
     "unsigned": "sin firmar"
   },
-  "installCommand": "npx base-native add signature-pad",
-  "manualImport": "import { SignaturePad } from 'base-native/signature-pad'",
-  "codeSample": "import {\n  SignaturePad,\n  type SignatureStroke,\n  writeSignatureSvg,\n} from 'base-native/signature-pad'\nimport { useState } from 'react'\n\ninterface DeliverySignatureProps {\n  onSigned: (picture: string) => void\n}\n\nexport function DeliverySignature({ onSigned }: DeliverySignatureProps) {\n  const [strokes, setStrokes] = useState<readonly SignatureStroke[]>([])\n\n  function handleStrokeEnd(finishedStrokes: readonly SignatureStroke[]) {\n    onSigned(writeSignatureSvg(finishedStrokes))\n  }\n\n  return (\n    <SignaturePad\n      label=\"Signature\"\n      value={strokes}\n      onStrokeEnd={handleStrokeEnd}\n      onValueChange={setStrokes}\n    />\n  )\n}",
+  "installCommand": "npx touchmade add signature-pad",
+  "manualImport": "import { SignaturePad } from 'touchmade/signature-pad'",
+  "codeSample": "import { useState } from 'react'\nimport {\n  SignaturePad,\n  type SignatureStroke,\n  writeSignatureSvg,\n} from 'touchmade/signature-pad'\n\ninterface DeliverySignatureProps {\n  onSigned: (picture: string) => void\n}\n\nexport function DeliverySignature({ onSigned }: DeliverySignatureProps) {\n  const [strokes, setStrokes] = useState<readonly SignatureStroke[]>([])\n\n  function handleStrokeEnd(finishedStrokes: readonly SignatureStroke[]) {\n    onSigned(writeSignatureSvg(finishedStrokes))\n  }\n\n  return (\n    <SignaturePad\n      label=\"Signature\"\n      value={strokes}\n      onStrokeEnd={handleStrokeEnd}\n      onValueChange={setStrokes}\n    />\n  )\n}",
   "api": [
     {
       "name": "label",
@@ -113,7 +113,7 @@
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the theme, or else rise. Plays when it mounts."
+      "notes": "Default: the design, or else rise. Plays when it mounts."
     },
     {
       "name": "writeSignatureSvg",

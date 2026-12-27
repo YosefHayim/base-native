@@ -1,13 +1,13 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { Button } from 'base-native/button'
+import { useState } from 'react'
+import { View } from 'react-native'
+import { expect, waitFor } from 'storybook/test'
+import { Button } from 'touchmade/button'
 import {
   PieChart,
   type PieChartLayout,
   type PieSlice,
-} from 'base-native/pie-chart'
-import { useState } from 'react'
-import { View } from 'react-native'
-import { expect, waitFor } from 'storybook/test'
+} from 'touchmade/pie-chart'
 
 import copy from '@/copy/pie-chart.json'
 

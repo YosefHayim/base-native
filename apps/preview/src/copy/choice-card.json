@@ -64,9 +64,9 @@
   "atticTitle": "Attic",
   "atticDescription": "Up to 20 people",
   "atticReason": "Booked on 14 May 2027",
-  "installCommand": "npx base-native add choice-card",
-  "manualImport": "import { ChoiceCardGroup } from 'base-native/choice-card'",
-  "codeSample": "import { ChoiceCardGroup } from 'base-native/choice-card'\n\nconst plans = [\n  { id: 'light', title: 'Light', description: '5 GB', detail: '€9' },\n  { id: 'open', title: 'Open', description: 'Unlimited', detail: '€24' },\n]\n\nexport function PlanPicker() {\n  return <ChoiceCardGroup choices={plans} defaultValue=\"light\" label=\"Plan\" />\n}",
+  "installCommand": "npx touchmade add choice-card",
+  "manualImport": "import { ChoiceCardGroup } from 'touchmade/choice-card'",
+  "codeSample": "import { ChoiceCardGroup } from 'touchmade/choice-card'\n\nconst plans = [\n  { id: 'light', title: 'Light', description: '5 GB', detail: '€9' },\n  { id: 'open', title: 'Open', description: 'Unlimited', detail: '€24' },\n]\n\nexport function PlanPicker() {\n  return <ChoiceCardGroup choices={plans} defaultValue=\"light\" label=\"Plan\" />\n}",
   "api": [
     {
       "name": "choices",

@@ -1,6 +1,8 @@
-import { Avatar, AvatarFallback } from 'base-native/avatar'
-import { Button } from 'base-native/button'
-import { theme } from 'base-native/theme'
+import { useRef } from 'react'
+import { Image, StyleSheet, Text, View } from 'react-native'
+import { Avatar, AvatarFallback } from 'touchmade/avatar'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
 import {
   Toast,
   ToastAction,
@@ -11,9 +13,7 @@ import {
   ToastTitle,
   type ToastVariant,
   toast,
-} from 'base-native/toast'
-import { useRef } from 'react'
-import { Image, StyleSheet, Text, View } from 'react-native'
+} from 'touchmade/toast'
 
 import copy from '@/copy/toast.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
@@ -266,12 +266,12 @@ const looks = StyleSheet.create({
     flexDirection: 'row',
     flexWrap: 'wrap',
     justifyContent: 'center',
-    gap: theme.actionGap,
+    gap: design.actionGap,
   },
   withIcon: {
     flexDirection: 'row',
     alignItems: 'flex-start',
-    gap: theme.actionGap,
+    gap: design.actionGap,
   },
   withPicture: {
     flexDirection: 'row',
@@ -285,23 +285,23 @@ const looks = StyleSheet.create({
   actions: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: theme.actionGap,
+    gap: design.actionGap,
     marginTop: 8,
   },
   nameLine: {
     flexDirection: 'row',
     flexWrap: 'wrap',
     alignItems: 'baseline',
-    gap: theme.actionGap,
+    gap: design.actionGap,
   },
   time: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
+    color: design.mutedForeground,
+    fontSize: design.labelSize,
   },
   thumbnail: {
     width: SAMPLE_IMAGE_SIDE,
     height: SAMPLE_IMAGE_SIDE,
-    borderRadius: theme.radiusMedium,
-    backgroundColor: theme.secondary,
+    borderRadius: design.radiusMedium,
+    backgroundColor: design.secondary,
   },
 })

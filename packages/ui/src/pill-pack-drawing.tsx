@@ -12,11 +12,10 @@ import Svg, {
   Rect,
   Stop,
 } from 'react-native-svg'
-
+import { useDesign } from './design-provider'
 import { type DoseLook, type PillShape, pickTear } from './pill-pack-rules'
-import { useTheme } from './theme-provider'
 
-// Light and shade on foil and plastic are white and black in every theme.
+// Light and shade on foil and plastic are white and black in every design.
 const LIGHT = '#ffffff'
 const SHADE = '#000000'
 const TABLET_WHITE = '#fdfcf8'
@@ -133,7 +132,7 @@ export function FoilSurface() {
 
 // The place pressed into the foil. It stays when the pill is gone.
 export function Socket({ shape, look }: SocketProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const paintId = useId()
   const floorId = `${paintId}-floor`
   const height = readBlisterHeight(shape)
@@ -172,7 +171,7 @@ export function Socket({ shape, look }: SocketProps) {
           fill="none"
           height={height - 2}
           rx={23}
-          stroke={theme.primaryInk}
+          stroke={design.primaryInk}
           strokeWidth={1.75}
           width={46}
           x={1}
@@ -185,7 +184,7 @@ export function Socket({ shape, look }: SocketProps) {
           fill="none"
           height={height - 2}
           rx={23}
-          stroke={theme.mutedForeground}
+          stroke={design.mutedForeground}
           strokeDasharray="2.5 3.500"
           strokeLinecap="round"
           strokeWidth={1.25}
@@ -199,7 +198,7 @@ export function Socket({ shape, look }: SocketProps) {
 }
 
 export function Pill({ shape, color }: PillProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const paintId = useId()
 
   return (
@@ -255,11 +254,11 @@ export function Pill({ shape, color }: PillProps) {
       )}
 
       {shape == 'capsule' && (
-        <Capsule color={color ?? theme.primary} paintId={paintId} />
+        <Capsule color={color ?? design.primary} paintId={paintId} />
       )}
 
       {shape == 'softgel' && (
-        <Softgel color={color ?? theme.primary} paintId={paintId} />
+        <Softgel color={color ?? design.primary} paintId={paintId} />
       )}
     </Svg>
   )
@@ -485,7 +484,7 @@ export function DomeDent({ shape }: BlisterPartProps) {
 }
 
 export function TornFoil({ shape, id }: TornFoilProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const paintId = useId()
   const holeId = `${paintId}-hole`
   const height = readBlisterHeight(shape)
@@ -507,7 +506,7 @@ export function TornFoil({ shape, id }: TornFoilProps) {
 
       <G transform={holePlace}>
         <Path d={SHADED_SIDE} fill={SHADE} fillOpacity={0.13} />
-        <Path d={LIT_SIDE} fill={theme.secondary} />
+        <Path d={LIT_SIDE} fill={design.secondary} />
         <Path d={LIT_SIDE} fill={LIGHT} fillOpacity={0.24} />
         <Path
           d={TEAR}

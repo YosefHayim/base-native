@@ -1,7 +1,7 @@
-import { theme } from 'base-native/theme'
 import { usePathname } from 'expo-router'
 import type { ReactNode } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
 
 import en from '../en.json'
 import type { ApiRow } from './api-parts'
@@ -203,7 +203,7 @@ const looks = StyleSheet.create({
     gap: 12,
   },
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 40,
     fontWeight: '600',
     letterSpacing: -1.2,
@@ -211,7 +211,7 @@ const looks = StyleSheet.create({
   },
   description: {
     maxWidth: 620,
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 17,
     lineHeight: 27,
   },
@@ -221,14 +221,14 @@ const looks = StyleSheet.create({
     marginStart: -10,
     marginVertical: -8,
     paddingHorizontal: 10,
-    borderRadius: theme.radiusMedium,
+    borderRadius: design.radiusMedium,
   },
   hoveredSourceLink: {
     backgroundColor: docsColors.accentSoft,
   },
   sourceLinkLabel: {
     color: docsColors.accent,
-    fontSize: theme.labelSize,
+    fontSize: design.labelSize,
     fontWeight: '500',
   },
   showcase: {
@@ -253,14 +253,14 @@ const looks = StyleSheet.create({
     padding: 20,
     borderRadius: 16,
     borderCurve: 'continuous',
-    backgroundColor: theme.background,
+    backgroundColor: design.background,
   },
   section: {
     gap: 18,
     paddingTop: 24,
   },
   sectionTitle: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 24,
     fontWeight: '600',
     letterSpacing: -0.5,

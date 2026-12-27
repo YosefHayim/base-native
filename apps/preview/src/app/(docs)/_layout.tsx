@@ -1,8 +1,8 @@
-import { theme } from 'base-native/theme'
 import { Slot } from 'expo-router'
 import { useEffect } from 'react'
 import { StyleSheet } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
+import { design } from 'touchmade/design'
 
 import { DocsShell } from '@/docs/docs-shell'
 import { installDocsDocument } from '@/docs/theme-document'
@@ -25,6 +25,6 @@ const looks = StyleSheet.create({
   safe: {
     flex: 1,
     overflow: 'hidden',
-    backgroundColor: theme.background,
+    backgroundColor: design.background,
   },
 })

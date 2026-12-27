@@ -10,7 +10,7 @@ export const themeTogglePlayground = createPlayground({
   control: PageThemeToggle,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/theme-toggle': { ThemeToggle: PageThemeToggle },
+    'touchmade/theme-toggle': { ThemeToggle: PageThemeToggle },
   },
   start: (
     <PageThemeToggle

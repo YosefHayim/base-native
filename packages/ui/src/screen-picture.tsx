@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import { StyleSheet, View } from 'react-native'
 
 import { Avatar, pickAvatarSize } from './avatar'
-import { useTheme } from './theme-provider'
+import { useDesign } from './design-provider'
 
 interface ScreenPictureProps {
   name: string
@@ -13,14 +13,14 @@ interface ScreenPictureProps {
 
 // The round picture of a person. Without a photo, the name gets its own drawing.
 export function ScreenPicture({ name, picture, side }: ScreenPictureProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const round = { width: side, height: side, borderRadius: side / 2 }
 
   if (picture != null) {
     return <View style={[looks.place, looks.cut, round]}>{picture}</View>
   }
 
-  const scale = side / pickAvatarSize('xl', theme)
+  const scale = side / pickAvatarSize('xl', design)
 
   return (
     <View style={[looks.place, round]}>

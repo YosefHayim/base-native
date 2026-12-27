@@ -81,9 +81,9 @@
   "sampleTitle": "Cooking",
   "sampleDescription": "18 min",
   "playgroundAction": "Hide the details",
-  "installCommand": "npx base-native add live-pill",
-  "manualImport": "import { LivePill } from 'base-native/live-pill'",
-  "codeSample": "import { Button } from 'base-native/button'\nimport { Icon } from 'base-native/icon'\nimport { LivePill } from 'base-native/live-pill'\nimport { StyleSheet } from 'react-native'\n\nexport function UploadPill() {\n  return (\n    <LivePill\n      description=\"3 of 8\"\n      layout=\"compact\"\n      leading={<Icon color=\"#ffffff\" name=\"arrow-up\" width={18} />}\n      progress={0.38}\n      style={looks.topOfTheScreen}\n      title=\"Uploading\"\n    >\n      <Button label=\"Pause\" variant=\"secondary\" />\n    </LivePill>\n  )\n}\n\nconst looks = StyleSheet.create({\n  topOfTheScreen: {\n    position: 'absolute',\n    top: 56,\n    zIndex: 1,\n  },\n})",
+  "installCommand": "npx touchmade add live-pill",
+  "manualImport": "import { LivePill } from 'touchmade/live-pill'",
+  "codeSample": "import { StyleSheet } from 'react-native'\nimport { Button } from 'touchmade/button'\nimport { Icon } from 'touchmade/icon'\nimport { LivePill } from 'touchmade/live-pill'\n\nexport function UploadPill() {\n  return (\n    <LivePill\n      description=\"3 of 8\"\n      layout=\"compact\"\n      leading={<Icon color=\"#ffffff\" name=\"arrow-up\" width={18} />}\n      progress={0.38}\n      style={looks.topOfTheScreen}\n      title=\"Uploading\"\n    >\n      <Button label=\"Pause\" variant=\"secondary\" />\n    </LivePill>\n  )\n}\n\nconst looks = StyleSheet.create({\n  topOfTheScreen: {\n    position: 'absolute',\n    top: 56,\n    zIndex: 1,\n  },\n})",
   "api": [
     {
       "name": "title",
@@ -113,7 +113,7 @@
     {
       "name": "color",
       "kind": "ColorToken | string",
-      "notes": "The color of the ring: a theme color or your own. Default white."
+      "notes": "The color of the ring: a design color or your own. Default white."
     },
     {
       "name": "layout",
@@ -153,7 +153,7 @@
     {
       "name": "numberEffect",
       "kind": "none | roll | slide | flip | fade | bounce | count",
-      "notes": "How a number in the words moves when it changes. Default: the theme, or else none. None fades new words in."
+      "notes": "How a number in the words moves when it changes. Default: the design, or else none. None fades new words in."
     },
     {
       "name": "style",

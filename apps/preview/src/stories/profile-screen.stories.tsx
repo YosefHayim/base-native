@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { ProfileScreen } from 'base-native/profile-screen'
 import { StyleSheet, View } from 'react-native'
 import { expect, fn } from 'storybook/test'
+import { ProfileScreen } from 'touchmade/profile-screen'
 
 import copy from '@/copy/profile-screen.json'
 import { ProfileExample } from '@/docs/profile-example'

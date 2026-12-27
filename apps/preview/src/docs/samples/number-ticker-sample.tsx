@@ -1,5 +1,5 @@
-import { NumberTicker } from 'base-native/number-ticker'
 import { View } from 'react-native'
+import { NumberTicker } from 'touchmade/number-ticker'
 
 import copy from '@/copy/number-ticker.json'
 

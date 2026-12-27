@@ -1,8 +1,8 @@
-import { Button } from 'base-native/button'
-import { ConfirmSlider } from 'base-native/confirm-slider'
-import { theme } from 'base-native/theme'
 import { useEffect, useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { ConfirmSlider } from 'touchmade/confirm-slider'
+import { design } from 'touchmade/design'
 
 import copy from '@/copy/confirm-slider.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
@@ -96,13 +96,13 @@ const looks = StyleSheet.create({
     gap: 2,
   },
   place: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
     letterSpacing: -0.4,
   },
   quiet: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 14,
     lineHeight: 20,
   },
@@ -116,21 +116,21 @@ const looks = StyleSheet.create({
   },
   dish: {
     flexShrink: 1,
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 15,
   },
   price: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 15,
     fontVariant: ['tabular-nums'],
   },
   totalRow: {
     paddingTop: 12,
     borderTopWidth: 1,
-    borderTopColor: theme.border,
+    borderTopColor: design.border,
   },
   total: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 17,
     fontVariant: ['tabular-nums'],
     fontWeight: '600',

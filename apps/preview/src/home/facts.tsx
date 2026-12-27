@@ -1,11 +1,11 @@
-import { type AppTheme, theme } from 'base-native/theme'
 import { useReducer } from 'react'
 import { StyleSheet, Text } from 'react-native'
+import { type AppDesign, design } from 'touchmade/design'
 
 import copy from '@/copy/home.json'
 import { WindowBox } from '@/docs/window-box'
 import type { WindowLook } from '@/docs/window-look'
-
+import type { DesignChoices } from './design-bar'
 import { FactFrame } from './fact-frame'
 import { licenseScene } from './fact-license'
 import { lightAndDarkScene } from './fact-light-and-dark'
@@ -15,13 +15,12 @@ import { reducedMotionScene } from './fact-reduced-motion'
 import { screenReaderScene } from './fact-screen-reader'
 import { typesAndTestsScene } from './fact-types-and-tests'
 import { FrontSection } from './front-section'
-import { ShownTheme } from './shown-theme'
-import type { ThemeChoices } from './theme-bar'
+import { ShownDesign } from './shown-design'
 import { mediumWindow, narrowWindow } from './window-widths'
 
 interface FactsProps {
-  choices: ThemeChoices
-  shownTheme: AppTheme
+  choices: DesignChoices
+  shownDesign: AppDesign
 }
 
 // In the order of the facts in home.json.
@@ -34,7 +33,7 @@ const scenes = [
   licenseScene,
 ]
 
-export function Facts({ choices, shownTheme }: FactsProps) {
+export function Facts({ choices, shownDesign }: FactsProps) {
   const [line, tellLine] = useReducer(moveLine, emptyLine)
 
   return (
@@ -64,7 +63,7 @@ export function Facts({ choices, shownTheme }: FactsProps) {
               style={looks.cell}
               windowLooks={cellLooks}
             >
-              <ShownTheme theme={shownTheme}>
+              <ShownDesign design={shownDesign}>
                 <FactFrame
                   choices={choices}
                   isPlaying={line.playing.includes(position)}
@@ -72,7 +71,7 @@ export function Facts({ choices, shownTheme }: FactsProps) {
                   scene={scene}
                   onEvent={tellLine}
                 />
-              </ShownTheme>
+              </ShownDesign>
 
               <Text style={looks.title}>{fact.title}</Text>
               <Text style={looks.line}>{fact.line}</Text>
@@ -99,7 +98,7 @@ const looks = StyleSheet.create({
   },
   title: {
     marginTop: 20,
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 16,
     fontWeight: '600',
     letterSpacing: -0.16,
@@ -107,7 +106,7 @@ const looks = StyleSheet.create({
   line: {
     maxWidth: 350,
     marginTop: 6,
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 15,
     lineHeight: 23,
   },

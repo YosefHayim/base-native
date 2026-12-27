@@ -29,9 +29,9 @@
   "showcaseDropped": "Offline",
   "showcaseSend": "Send claim",
   "showcaseSent": "Sent to Noa Levi",
-  "installCommand": "npx base-native add file-upload",
-  "manualImport": "import { FileUpload } from 'base-native/file-upload'",
-  "codeSample": "import { FileUpload } from 'base-native/file-upload'\n\nfunction handlePress() {}\nfunction handleRemove() {}\nfunction handleRetry() {}\n\nexport function FileUploadSample() {\n  return (\n    <FileUpload\n      prompt=\"Add a receipt\"\n      hint=\"PDF up to 10 MB\"\n      retryLabel=\"Try again\"\n      files={[{\n          id: \"train\",\n          name: \"train-porto.pdf\",\n          kind: \"pdf\",\n          byteCount: 188416,\n          progress: 40,\n          status: \"uploading\",\n          statusLabel: \"Uploading\"\n        }]}\n      onPress={handlePress}\n      onRemove={handleRemove}\n      onRetry={handleRetry}\n    />\n  )\n}",
+  "installCommand": "npx touchmade add file-upload",
+  "manualImport": "import { FileUpload } from 'touchmade/file-upload'",
+  "codeSample": "import { FileUpload } from 'touchmade/file-upload'\n\nfunction handlePress() {}\nfunction handleRemove() {}\nfunction handleRetry() {}\n\nexport function FileUploadSample() {\n  return (\n    <FileUpload\n      prompt=\"Add a receipt\"\n      hint=\"PDF up to 10 MB\"\n      retryLabel=\"Try again\"\n      files={[{\n          id: \"train\",\n          name: \"train-porto.pdf\",\n          kind: \"pdf\",\n          byteCount: 188416,\n          progress: 40,\n          status: \"uploading\",\n          statusLabel: \"Uploading\"\n        }]}\n      onPress={handlePress}\n      onRemove={handleRemove}\n      onRetry={handleRetry}\n    />\n  )\n}",
   "api": [
     {
       "name": "prompt",
@@ -86,7 +86,7 @@
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the theme, or else rise. Plays when it mounts."
+      "notes": "Default: the design, or else rise. Plays when it mounts."
     }
   ]
 }

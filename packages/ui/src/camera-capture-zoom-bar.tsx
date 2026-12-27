@@ -11,11 +11,11 @@ import {
   View,
 } from 'react-native'
 import type { CameraZoomStep } from './camera-capture-zoom'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { useDirection } from './direction'
 import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 import { useTimeScale } from './use-reduced-motion'
 
 // React Native's styles leave out touchAction. React Native Web gives it to the
@@ -243,13 +243,13 @@ function useIsRightToLeft(): boolean {
   return I18nManager.getConstants().isRTL
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     bar: {
       flexDirection: 'row',
       padding: BAR_PADDING,
       borderRadius: STEP_HEIGHT / 2 + BAR_PADDING,
-      backgroundColor: theme.viewerControl,
+      backgroundColor: design.viewerControl,
       cursor: 'pointer',
       touchAction: 'pan-y',
       userSelect: 'none',
@@ -261,7 +261,7 @@ function describeLooks(theme: Theme) {
       width: STEP_WIDTH,
       height: STEP_HEIGHT,
       borderRadius: STEP_HEIGHT / 2,
-      backgroundColor: theme.viewerControlPressed,
+      backgroundColor: design.viewerControlPressed,
     },
     step: {
       width: STEP_WIDTH,
@@ -270,7 +270,7 @@ function describeLooks(theme: Theme) {
       justifyContent: 'center',
     },
     words: {
-      color: theme.viewerInk,
+      color: design.viewerInk,
       fontSize: 13,
       fontWeight: '500',
       opacity: 0.7,

@@ -1,4 +1,4 @@
-import { HelpScreen } from 'base-native/help-screen'
+import { HelpScreen } from 'touchmade/help-screen'
 
 import copy from '@/copy/help-screen.json'
 

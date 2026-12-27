@@ -7,11 +7,10 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { canUseNativeDriver } from './native-driver'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 import { useTimeScale } from './use-reduced-motion'
 
 interface ProgressProps {
@@ -97,27 +96,27 @@ export function Progress({ value, style, entrance }: ProgressProps) {
 
 const TRACK_HEIGHT = 8
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     track: {
       width: '100%',
       height: TRACK_HEIGHT,
       overflow: 'hidden',
-      borderRadius: theme.radiusMedium,
-      backgroundColor: theme.secondary,
+      borderRadius: design.radiusMedium,
+      backgroundColor: design.secondary,
     },
     // Fills the track, so a height or color from `style` still shows.
     measure: {
       width: '100%',
       height: '100%',
       overflow: 'hidden',
-      borderRadius: theme.radiusMedium,
+      borderRadius: design.radiusMedium,
     },
     fill: {
       width: '100%',
       height: '100%',
-      borderRadius: theme.radiusMedium,
-      backgroundColor: theme.primary,
+      borderRadius: design.radiusMedium,
+      backgroundColor: design.primary,
     },
   })
 

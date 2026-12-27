@@ -1,10 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { DirectionProvider } from 'base-native/direction'
-import { type ThemeMode, ThemeToggle } from 'base-native/theme-toggle'
-import { useThemeSpread } from 'base-native/use-theme-spread'
 import { useState } from 'react'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
 import { expect, fn } from 'storybook/test'
+import { DirectionProvider } from 'touchmade/direction'
+import { type ThemeMode, ThemeToggle } from 'touchmade/theme-toggle'
+import { useThemeSpread } from 'touchmade/use-theme-spread'
 
 import { rememberBrowser, removeViewTransitions } from './old-browser'
 

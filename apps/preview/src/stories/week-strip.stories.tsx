@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { DirectionProvider } from 'base-native/direction'
-import { WeekStrip } from 'base-native/week-strip'
 import { useState } from 'react'
 import { Pressable, Text, View } from 'react-native'
 import { expect, fireEvent, waitFor } from 'storybook/test'
+import { DirectionProvider } from 'touchmade/direction'
+import { WeekStrip } from 'touchmade/week-strip'
 
 import copy from '@/copy/week-strip.json'
 import { WeekStripShowcase } from '@/pages/week-strip-showcase'

@@ -1,8 +1,8 @@
-import { Calendar } from 'base-native/calendar'
-import { createLanguage } from 'base-native/language'
-import { ThemeProvider } from 'base-native/theme-provider'
-import { WeekStrip } from 'base-native/week-strip'
 import { renderToStaticMarkup } from 'react-dom/server'
+import { Calendar } from 'touchmade/calendar'
+import { DesignProvider } from 'touchmade/design-provider'
+import { createLanguage } from 'touchmade/language'
+import { WeekStrip } from 'touchmade/week-strip'
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 
 const english = createLanguage({ locale: 'en-US' })
@@ -50,9 +50,9 @@ describe('dates on a German phone', function describeGermanPhone() {
 
   test('are English in an app that speaks only English', function keepsEnglish() {
     const calendar = renderToStaticMarkup(
-      <ThemeProvider language={english}>
+      <DesignProvider language={english}>
         <Calendar value={newYearsDay} />
-      </ThemeProvider>,
+      </DesignProvider>,
     )
 
     expect(calendar).toContain('January 2027')
@@ -61,9 +61,9 @@ describe('dates on a German phone', function describeGermanPhone() {
 
   test('follow the control that names its own language', function keepsOwn() {
     const weekStrip = renderToStaticMarkup(
-      <ThemeProvider language={english}>
+      <DesignProvider language={english}>
         <WeekStrip defaultValue={newYearsDay} locale="fr-FR" />
-      </ThemeProvider>,
+      </DesignProvider>,
     )
 
     expect(weekStrip).toContain('janvier')
@@ -71,14 +71,14 @@ describe('dates on a German phone', function describeGermanPhone() {
 
   test('start the week on Monday until the app names a day', function startsWeek() {
     const usual = renderToStaticMarkup(
-      <ThemeProvider language={english}>
+      <DesignProvider language={english}>
         <WeekStrip defaultValue={newYearsDay} />
-      </ThemeProvider>,
+      </DesignProvider>,
     )
     const chosen = renderToStaticMarkup(
-      <ThemeProvider language={sundayFirst}>
+      <DesignProvider language={sundayFirst}>
         <WeekStrip defaultValue={newYearsDay} />
-      </ThemeProvider>,
+      </DesignProvider>,
     )
 
     expect(usual.indexOf('Monday')).toBeLessThan(usual.indexOf('Sunday'))

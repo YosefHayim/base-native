@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { EditableText } from 'base-native/editable-text'
 import { expect, fn } from 'storybook/test'
+import { EditableText } from 'touchmade/editable-text'
 
 import copy from '@/copy/editable-text.json'
 import { EditableTextShowcase } from '@/pages/editable-text-showcase'

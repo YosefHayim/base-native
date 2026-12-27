@@ -1,4 +1,4 @@
-import type { CouponAnswer } from 'base-native/coupon-field'
+import type { CouponAnswer } from 'touchmade/coupon-field'
 
 import copy from '@/copy/coupon-field.json'
 import { waitLikeANetwork } from '@/docs/example-app'

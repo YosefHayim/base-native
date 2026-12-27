@@ -1,8 +1,8 @@
-import { Glass } from 'base-native/glass'
-import { Icon, type IconName } from 'base-native/icon'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { Glass } from 'touchmade/glass'
+import { Icon, type IconName } from 'touchmade/icon'
 
 import copy from '@/copy/glass.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
@@ -79,10 +79,10 @@ interface TabIconProps {
 
 function TabIcon({ isChosen, name }: TabIconProps) {
   if (isChosen) {
-    return <Icon color={theme.background} height={20} name={name} width={20} />
+    return <Icon color={design.background} height={20} name={name} width={20} />
   }
 
-  return <Icon color={theme.foreground} height={20} name={name} width={20} />
+  return <Icon color={design.foreground} height={20} name={name} width={20} />
 }
 
 const looks = StyleSheet.create({
@@ -92,7 +92,7 @@ const looks = StyleSheet.create({
     margin: -24,
     borderRadius: 23,
     borderCurve: 'continuous',
-    backgroundColor: theme.background,
+    backgroundColor: design.background,
   },
   walks: {
     gap: 14,
@@ -115,12 +115,12 @@ const looks = StyleSheet.create({
     paddingHorizontal: 4,
   },
   walkName: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 15,
     fontWeight: '600',
   },
   quiet: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 14,
   },
   topBar: {
@@ -137,13 +137,13 @@ const looks = StyleSheet.create({
     borderTopRightRadius: 23,
   },
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 19,
     fontWeight: '600',
     letterSpacing: -0.4,
   },
   count: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 14,
   },
   tabs: {
@@ -161,6 +161,6 @@ const looks = StyleSheet.create({
     borderRadius: 22,
   },
   chosenTab: {
-    backgroundColor: theme.foreground,
+    backgroundColor: design.foreground,
   },
 })

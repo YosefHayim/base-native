@@ -1,8 +1,8 @@
-import { KeyboardForm, type KeyboardFormBar } from 'base-native/keyboard-form'
-import { TextField } from 'base-native/text-field'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { KeyboardForm, type KeyboardFormBar } from 'touchmade/keyboard-form'
+import { TextField } from 'touchmade/text-field'
 
 import copy from '@/copy/keyboard-form.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
@@ -68,8 +68,8 @@ const looks = StyleSheet.create({
     height: 240,
     overflow: 'hidden',
     borderWidth: 1,
-    borderColor: theme.border,
+    borderColor: design.border,
     borderRadius: 14,
-    backgroundColor: theme.background,
+    backgroundColor: design.background,
   },
 })

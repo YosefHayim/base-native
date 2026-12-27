@@ -8,12 +8,12 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { WEB_DRAG_LOOK } from './sheet-content'
 import { sharedSheet, useSheet, useSheetPanel } from './sheet-shared'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 import { useControlledOpen } from './use-controlled-open'
 
 export { SheetBody } from './sheet-body'
@@ -185,47 +185,47 @@ const TITLE_LINE_HEIGHT = 24
 // A long title never pushes the fields away. A screen reader still says it all.
 const MOST_TITLE_LINES = 2
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     trigger: {
       justifyContent: 'center',
-      minHeight: theme.controlHeight,
+      minHeight: design.controlHeight,
     },
     // As wide as the sheet, so it can be dragged at its sides too.
     header: {
-      gap: theme.captionGap,
-      marginHorizontal: -theme.dialogPadding,
-      paddingHorizontal: theme.dialogPadding,
+      gap: design.captionGap,
+      marginHorizontal: -design.dialogPadding,
+      paddingHorizontal: design.dialogPadding,
     },
     // The first line of the title stands at the height of the cross.
     headerBesideCross: {
-      minHeight: theme.controlHeightSmall,
-      paddingTop: (theme.controlHeightSmall - TITLE_LINE_HEIGHT) / 2,
+      minHeight: design.controlHeightSmall,
+      paddingTop: (design.controlHeightSmall - TITLE_LINE_HEIGHT) / 2,
       paddingEnd:
-        theme.dialogPadding + theme.controlHeightSmall + theme.dialogGap,
+        design.dialogPadding + design.controlHeightSmall + design.dialogGap,
     },
     footer: {
-      gap: theme.actionGap,
+      gap: design.actionGap,
       marginTop: 'auto',
     },
     footerUnderBody: {
-      marginTop: -theme.dialogGap,
-      marginHorizontal: -theme.dialogPadding,
-      paddingTop: theme.dialogGap,
-      paddingHorizontal: theme.dialogPadding,
+      marginTop: -design.dialogGap,
+      marginHorizontal: -design.dialogPadding,
+      paddingTop: design.dialogGap,
+      paddingHorizontal: design.dialogPadding,
       borderTopWidth: 1,
-      borderTopColor: theme.border,
-      backgroundColor: theme.background,
+      borderTopColor: design.border,
+      backgroundColor: design.background,
     },
     title: {
-      color: theme.foreground,
-      fontSize: theme.titleSize,
+      color: design.foreground,
+      fontSize: design.titleSize,
       fontWeight: '600',
       lineHeight: TITLE_LINE_HEIGHT,
     },
     description: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
       lineHeight: 21,
     },
   })

@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { HeaderNavigation } from 'base-native/header-navigation'
 import { expect, screen, waitFor } from 'storybook/test'
+import { HeaderNavigation } from 'touchmade/header-navigation'
 
 import copy from '@/copy/header-navigation.json'
 

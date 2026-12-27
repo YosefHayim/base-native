@@ -1,5 +1,5 @@
 import { Path } from 'react-native-svg'
-
+import { useDesign } from './design-provider'
 import {
   BODY,
   COLLAR,
@@ -17,7 +17,6 @@ import {
   Moving,
   type SceneProps,
 } from './illustration-stage'
-import { useTheme } from './theme-provider'
 
 const BELL_FOOT = { x: 140, y: 181 }
 const HALF_RIM = 38
@@ -50,7 +49,7 @@ const ringingBell: Moves = {
 }
 
 function BellPicture({ accent, isDetailed }: SceneProps) {
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <>
@@ -61,13 +60,13 @@ function BellPicture({ accent, isDetailed }: SceneProps) {
       <Moving answer={ringingBell} pivot={BELL_FOOT} story={rockingBell}>
         <Drawing>
           <Surface
-            color={theme.border}
+            color={design.border}
             direction="across"
             light={[-0.18, 0.12, 0.4, 0.48, 0.34, 0.12, -0.1, -0.28, -0.38]}
             path={LIP}
           />
           <Surface
-            color={theme.border}
+            color={design.border}
             direction="across"
             light={[-0.06, 0.24, 0.52, 0.6, 0.46, 0.24, 0.02, -0.16, -0.26]}
             path={BODY}
@@ -87,7 +86,7 @@ function BellPicture({ accent, isDetailed }: SceneProps) {
           )}
 
           <Surface
-            color={theme.switchTrack}
+            color={design.switchTrack}
             direction="across"
             light={[0.1, 0.65, 0.3, -0.2]}
             path={COLLAR}

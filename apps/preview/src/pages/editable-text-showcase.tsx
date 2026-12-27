@@ -1,6 +1,6 @@
-import { EditableText } from 'base-native/editable-text'
-import { theme } from 'base-native/theme'
 import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { EditableText } from 'touchmade/editable-text'
 
 import copy from '@/copy/editable-text.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
@@ -59,7 +59,7 @@ function saveSlowly() {
 const looks = StyleSheet.create({
   caption: {
     marginBottom: 5,
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
   },
   title: {

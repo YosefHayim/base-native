@@ -1,5 +1,5 @@
-import { Button } from 'base-native/button'
-import { ButtonGroup, ButtonGroupSeparator } from 'base-native/button-group'
+import { Button } from 'touchmade/button'
+import { ButtonGroup, ButtonGroupSeparator } from 'touchmade/button-group'
 
 import copy from '@/copy/button-group.json'
 

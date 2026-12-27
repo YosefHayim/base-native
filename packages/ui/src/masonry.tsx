@@ -16,6 +16,8 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import {
   isNearWindow,
   type MasonryColumns,
@@ -24,8 +26,6 @@ import {
   readColumnCount,
 } from './masonry-layout'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 
 export type { MasonryColumns }
@@ -337,18 +337,18 @@ function Cell({
   )
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     plainCard: {
       flex: 1,
       minHeight: 56,
       justifyContent: 'flex-end',
       padding: 12,
-      borderRadius: theme.radiusLarge,
-      backgroundColor: theme.secondary,
+      borderRadius: design.radiusLarge,
+      backgroundColor: design.secondary,
     },
     plainTitle: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 13,
       fontWeight: '500',
     },

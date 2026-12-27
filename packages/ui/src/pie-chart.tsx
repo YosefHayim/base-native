@@ -7,10 +7,10 @@ import {
   type ViewStyle,
 } from 'react-native'
 import Svg, { G, Line, Path, Text as SliceLabel } from 'react-native-svg'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { type GlideChange, mixAmounts, mixNumbers, useGlide } from './use-glide'
 
 export interface PieSlice {
@@ -96,7 +96,7 @@ interface PieChartLegendProps {
 }
 
 function PieChartSlices({ slices }: PieChartSlicesProps) {
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <G>
@@ -110,10 +110,10 @@ function PieChartSlices({ slices }: PieChartSlicesProps) {
           <Path
             key={slice.name}
             d={slice.path}
-            fill={theme.primary}
+            fill={design.primary}
             fillOpacity={slice.strength}
             fillRule="evenodd"
-            stroke={theme.background}
+            stroke={design.background}
             strokeLinejoin="round"
             strokeWidth={sliceGapWidth}
           />
@@ -124,7 +124,7 @@ function PieChartSlices({ slices }: PieChartSlicesProps) {
 }
 
 function PieChartNames({ isVisible, slices }: PieChartNamesProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const isHidden = isVisible == false
 
   if (isHidden) {
@@ -141,7 +141,7 @@ function PieChartNames({ isVisible, slices }: PieChartNamesProps) {
         return (
           <G key={slice.name} opacity={slice.nameStrength}>
             <Line
-              stroke={theme.primaryInk}
+              stroke={design.primaryInk}
               strokeOpacity={slice.strength}
               strokeWidth={sliceStrokeWidth}
               x1={slice.spot.startLeft}
@@ -152,8 +152,8 @@ function PieChartNames({ isVisible, slices }: PieChartNamesProps) {
 
             <SliceLabel
               alignmentBaseline="middle"
-              fill={theme.foreground}
-              fontSize={theme.labelSize}
+              fill={design.foreground}
+              fontSize={design.labelSize}
               textAnchor="middle"
               x={slice.spot.nameLeft}
               y={slice.spot.nameTop}
@@ -169,8 +169,8 @@ function PieChartNames({ isVisible, slices }: PieChartNamesProps) {
 
 function PieChartLegendRow({ slice }: PieChartLegendRowProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
-  const dotLook = { backgroundColor: theme.primary, opacity: slice.strength }
+  const design = useDesign()
+  const dotLook = { backgroundColor: design.primary, opacity: slice.strength }
 
   return (
     <View style={looks.legendRow}>
@@ -211,7 +211,7 @@ export function PieChart({
   entrance,
 }: PieChartProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const widestSide = readChartSide(layout)
   const [side, setSide] = useState(0)
 
@@ -225,7 +225,7 @@ export function PieChart({
   // These two arrange the drawing and the legend, which sit in the inner view.
   const callerRows = {
     alignItems: callerLook?.alignItems ?? 'flex-start',
-    gap: callerLook?.gap ?? theme.dialogGap,
+    gap: callerLook?.gap ?? design.dialogGap,
   }
 
   const outerRadius = readOuterRadius(layout, side)
@@ -305,7 +305,7 @@ export function PieChart({
 const legendDotRadius = 4
 const legendDotSide = legendDotRadius + legendDotRadius
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     chart: {
       width: '100%',
@@ -319,12 +319,12 @@ function describeLooks(theme: Theme) {
       aspectRatio: 1,
     },
     legend: {
-      gap: theme.captionGap,
+      gap: design.captionGap,
     },
     legendRow: {
       alignItems: 'center',
       flexDirection: 'row',
-      gap: theme.actionGap,
+      gap: design.actionGap,
     },
     dot: {
       borderRadius: legendDotRadius,
@@ -337,12 +337,12 @@ function describeLooks(theme: Theme) {
     },
     legendName: {
       flex: 1,
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
     },
     legendAmount: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
       fontVariant: ['tabular-nums'],
     },
   })
@@ -567,7 +567,7 @@ function readLabelSpot(slice: SliceGeometry): LabelSpot {
   }
 }
 
-// Steps of one colour stay apart in light and dark, which theme greys do not.
+// Steps of one colour stay apart in light and dark, which design greys do not.
 function readSliceStrength(sliceIndex: number): number {
   const sliceStrengths = [1, 0.64, 0.4, 0.2]
   const strength = sliceStrengths[sliceIndex % sliceStrengths.length]

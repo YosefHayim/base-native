@@ -6,10 +6,12 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { MemoryEditor, ShelfButton } from './memory-shelf-editor'
 import {
   countNotesPerShelf,
-  groupByTheme,
+  groupByTopic,
   type Memory,
   type RemovedMemory,
   removeMemory,
@@ -21,8 +23,6 @@ import {
 import { MemoryNote } from './memory-shelf-note'
 import { englishMemoryShelfWords } from './memory-shelf-words'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 import { useWords } from './use-words'
 
 export type { Memory } from './memory-shelf-list'
@@ -271,17 +271,17 @@ export function MemoryShelf({
         <Text style={looks.empty}>{words.nothingRemembered}</Text>
       )}
 
-      {groupByTheme(memories).map(function showTheme(shelf) {
+      {groupByTopic(memories).map(function showTopic(shelf) {
         const rows = splitIntoRows(shelf.memories, notesPerShelf)
 
         return (
           <View
-            aria-label={shelf.theme}
-            key={shelf.theme}
+            aria-label={shelf.topic}
+            key={shelf.topic}
             role="list"
-            style={looks.theme}
+            style={looks.topic}
           >
-            <Text style={looks.themeName}>{shelf.theme}</Text>
+            <Text style={looks.topicName}>{shelf.topic}</Text>
 
             {rows.flatMap(function showRow(row, rowPlace) {
               const openMemory = row.find(function isOpenOne(memory) {
@@ -399,7 +399,7 @@ export function MemoryShelf({
   )
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     frame: {
       alignSelf: 'stretch',
@@ -414,24 +414,24 @@ function describeLooks(theme: Theme) {
     },
     title: {
       flexShrink: 1,
-      color: theme.foreground,
-      fontSize: theme.bodySize,
+      color: design.foreground,
+      fontSize: design.bodySize,
       fontWeight: '600',
       letterSpacing: -0.4,
     },
     empty: {
       paddingVertical: 32,
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 14,
       textAlign: 'center',
       borderBottomWidth: 5,
-      borderBottomColor: theme.border,
+      borderBottomColor: design.border,
     },
-    theme: {
+    topic: {
       gap: 10,
     },
-    themeName: {
-      color: theme.mutedForeground,
+    topicName: {
+      color: design.mutedForeground,
       fontSize: 13,
       fontWeight: '500',
     },
@@ -452,13 +452,13 @@ function describeLooks(theme: Theme) {
       height: 4,
       borderTopStartRadius: 2,
       borderTopEndRadius: 2,
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
     boardEdge: {
       height: 5,
       borderBottomStartRadius: 2,
       borderBottomEndRadius: 2,
-      backgroundColor: theme.input,
+      backgroundColor: design.input,
       boxShadow:
         '0 6px 10px rgba(0, 0, 0, 0.12), 0 2px 3px rgba(0, 0, 0, 0.08)',
     },
@@ -470,7 +470,7 @@ function describeLooks(theme: Theme) {
     },
     removedWords: {
       flexShrink: 1,
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 13,
     },
   })

@@ -1,4 +1,4 @@
-import { CreditCard } from 'base-native/credit-card'
+import { CreditCard } from 'touchmade/credit-card'
 
 import copy from '@/copy/credit-card.json'
 
@@ -7,7 +7,7 @@ import { createPlayground } from '../playground-section/playground'
 export const creditCardPlayground = createPlayground({
   control: CreditCard,
   apiRows: copy.api,
-  importsByPath: { 'base-native/credit-card': { CreditCard } },
+  importsByPath: { 'touchmade/credit-card': { CreditCard } },
   start: (
     <CreditCard
       company={copy.company}

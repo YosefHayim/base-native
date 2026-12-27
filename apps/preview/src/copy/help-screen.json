@@ -18,9 +18,9 @@
     "unhelpful": "Didn't help",
     "unhelpfulLine": "The search and the answer go along"
   },
-  "installCommand": "npx base-native add help-screen",
-  "manualImport": "import { HelpScreen } from 'base-native/help-screen'",
-  "codeSample": "import { HelpScreen, type HelpTried } from 'base-native/help-screen'\nimport { useSafeAreaInsets } from 'react-native-safe-area-context'\n\nexport function HelpPage() {\n  const insets = useSafeAreaInsets()\n\n  function writeToUs(tried: HelpTried) {\n    router.push({ pathname: '/write', params: { search: tried.search } })\n  }\n\n  return (\n    <HelpScreen\n      insets={insets}\n      questions={[\n        {\n          id: 'cancel-class',\n          topic: 'Classes',\n          question: 'How do I cancel a class?',\n          answer: 'Open the class under Bookings and press Cancel.',\n          otherWords: ['refund', 'money back'],\n        },\n        {\n          id: 'ready',\n          topic: 'Your pots',\n          question: 'When is my pot ready?',\n          answer: 'Three weeks after your class.',\n        },\n      ]}\n      onBack={router.back}\n      onContact={writeToUs}\n    />\n  )\n}",
+  "installCommand": "npx touchmade add help-screen",
+  "manualImport": "import { HelpScreen } from 'touchmade/help-screen'",
+  "codeSample": "import { useSafeAreaInsets } from 'react-native-safe-area-context'\nimport { HelpScreen, type HelpTried } from 'touchmade/help-screen'\n\nexport function HelpPage() {\n  const insets = useSafeAreaInsets()\n\n  function writeToUs(tried: HelpTried) {\n    router.push({ pathname: '/write', params: { search: tried.search } })\n  }\n\n  return (\n    <HelpScreen\n      insets={insets}\n      questions={[\n        {\n          id: 'cancel-class',\n          topic: 'Classes',\n          question: 'How do I cancel a class?',\n          answer: 'Open the class under Bookings and press Cancel.',\n          otherWords: ['refund', 'money back'],\n        },\n        {\n          id: 'ready',\n          topic: 'Your pots',\n          question: 'When is my pot ready?',\n          answer: 'Three weeks after your class.',\n        },\n      ]}\n      onBack={router.back}\n      onContact={writeToUs}\n    />\n  )\n}",
   "api": [
     {
       "name": "questions",

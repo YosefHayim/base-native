@@ -8,10 +8,10 @@ import Svg, {
   Stop,
 } from 'react-native-svg'
 import { Button } from './button'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
 type GradientKind = 'linear' | 'radial'
 
@@ -121,7 +121,7 @@ function GradientPreview({ kind, paintId, stops }: GradientPreviewProps) {
 }
 
 function StopSwatch({ color }: StopSwatchProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const cornerRadius = 4
   const swatchStrokeWidth = 1
 
@@ -131,7 +131,7 @@ function StopSwatch({ color }: StopSwatchProps) {
         fill={color}
         height={SWATCH_SIDE}
         rx={cornerRadius}
-        stroke={theme.border}
+        stroke={design.border}
         strokeWidth={swatchStrokeWidth}
         width={SWATCH_SIDE}
       />
@@ -243,7 +243,7 @@ const previewWidth = 280
 const previewHeight = 140
 const previewBorderWidth = 1
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     frame: {
       width: '100%',
@@ -251,15 +251,15 @@ function describeLooks(theme: Theme) {
     },
     panel: {
       width: '100%',
-      gap: theme.dialogGap,
+      gap: design.dialogGap,
     },
     previewFrame: {
       width: '100%',
       height: previewHeight,
-      borderRadius: theme.radiusLarge,
+      borderRadius: design.radiusLarge,
       overflow: 'hidden',
       borderWidth: previewBorderWidth,
-      borderColor: theme.border,
+      borderColor: design.border,
     },
     toolbar: {
       flexDirection: 'row',
@@ -272,36 +272,36 @@ function describeLooks(theme: Theme) {
       justifyContent: 'space-between',
     },
     count: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
     },
     heading: {
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
       fontWeight: '500',
     },
     stopList: {
-      gap: theme.actionGap,
+      gap: design.actionGap,
     },
     stopLine: {
       flexDirection: 'row',
       alignItems: 'center',
-      gap: theme.actionGap,
+      gap: design.actionGap,
     },
     color: {
       flex: 1,
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
       fontVariant: ['tabular-nums'],
     },
     offset: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
       fontVariant: ['tabular-nums'],
     },
     actions: {
       flexDirection: 'row',
-      gap: theme.actionGap,
+      gap: design.actionGap,
     },
   })
 

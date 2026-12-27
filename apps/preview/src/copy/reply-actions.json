@@ -23,9 +23,9 @@
   "answerRest": "Let it rest for five minutes on a rack.",
   "answerOven": "Set the oven to 120° and use the lower shelf.",
   "sampleAnswer": "Five minutes, on a rack.",
-  "installCommand": "npx base-native add reply-actions",
-  "manualImport": "import { ReplyActions } from 'base-native/reply-actions'",
-  "codeSample": "import { ReplyActions, type ReplyVote } from 'base-native/reply-actions'\nimport { Text } from 'react-native'\n\ninterface AnswerProps {\n  text: string\n  onAskAgain: () => void\n  onVoteChange: (vote: ReplyVote | null) => void\n  onReasonPress: (reason: string) => void\n}\n\nexport function Answer({\n  text,\n  onAskAgain,\n  onVoteChange,\n  onReasonPress,\n}: AnswerProps) {\n  return (\n    <ReplyActions\n      text={text}\n      onRetry={onAskAgain}\n      onReasonPress={onReasonPress}\n      onVoteChange={onVoteChange}\n    >\n      <Text>{text}</Text>\n    </ReplyActions>\n  )\n}",
+  "installCommand": "npx touchmade add reply-actions",
+  "manualImport": "import { ReplyActions } from 'touchmade/reply-actions'",
+  "codeSample": "import { Text } from 'react-native'\nimport { ReplyActions, type ReplyVote } from 'touchmade/reply-actions'\n\ninterface AnswerProps {\n  text: string\n  onAskAgain: () => void\n  onVoteChange: (vote: ReplyVote | null) => void\n  onReasonPress: (reason: string) => void\n}\n\nexport function Answer({\n  text,\n  onAskAgain,\n  onVoteChange,\n  onReasonPress,\n}: AnswerProps) {\n  return (\n    <ReplyActions\n      text={text}\n      onRetry={onAskAgain}\n      onReasonPress={onReasonPress}\n      onVoteChange={onVoteChange}\n    >\n      <Text>{text}</Text>\n    </ReplyActions>\n  )\n}",
   "api": [
     {
       "name": "text",
@@ -140,7 +140,7 @@
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the theme, or else rise. Plays when it mounts."
+      "notes": "Default: the design, or else rise. Plays when it mounts."
     }
   ]
 }

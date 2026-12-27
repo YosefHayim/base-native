@@ -1,5 +1,5 @@
-import { FileUpload, type UploadFile } from 'base-native/file-upload'
 import { useState } from 'react'
+import { FileUpload, type UploadFile } from 'touchmade/file-upload'
 
 import copy from '@/copy/file-upload.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

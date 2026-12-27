@@ -1,9 +1,9 @@
-import { Bubble, BubbleContent } from 'base-native/bubble'
-import { Markdown } from 'base-native/markdown'
-import { ReplyActions, type ReplyVote } from 'base-native/reply-actions'
-import { StreamingText } from 'base-native/streaming-text'
 import { useState } from 'react'
 import { Share, StyleSheet, View } from 'react-native'
+import { Bubble, BubbleContent } from 'touchmade/bubble'
+import { Markdown } from 'touchmade/markdown'
+import { ReplyActions, type ReplyVote } from 'touchmade/reply-actions'
+import { StreamingText } from 'touchmade/streaming-text'
 
 import copy from '@/copy/reply-actions.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

@@ -28,12 +28,12 @@ import {
   useDataTable,
 } from './data-table-state'
 import { sayFilter } from './data-table-words'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { FilterBar } from './filter-bar'
 import { Icon, type IconName } from './icon'
 import { SearchBar } from './search-bar'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 
 interface TablePartProps {
   style?: StyleProp<ViewStyle>
@@ -442,7 +442,7 @@ export function ToolButton({
 
 const TOOLBAR_HEIGHT = 44
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     toolbar: {
       minHeight: TOOLBAR_HEIGHT,
@@ -467,22 +467,22 @@ function describeLooks(theme: Theme) {
       justifyContent: 'center',
       gap: 6,
       paddingHorizontal: 12,
-      borderRadius: theme.radiusMedium,
+      borderRadius: design.radiusMedium,
       borderCurve: 'continuous',
     },
     toolWithoutLabel: {
       paddingHorizontal: 0,
     },
     toolInUse: {
-      backgroundColor: theme.accent,
+      backgroundColor: design.accent,
     },
     toolLabel: {
-      color: theme.foreground,
-      fontSize: theme.labelSize - 1,
+      color: design.foreground,
+      fontSize: design.labelSize - 1,
       fontWeight: '500',
     },
     disabled: {
-      opacity: theme.disabledOpacity,
+      opacity: design.disabledOpacity,
     },
     chosen: {
       flex: 1,
@@ -496,13 +496,13 @@ function describeLooks(theme: Theme) {
       minWidth: 0,
     },
     chosenCount: {
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
       fontVariant: ['tabular-nums'],
       fontWeight: '600',
     },
     hiddenCount: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 12,
       fontVariant: ['tabular-nums'],
     },
@@ -513,8 +513,8 @@ function describeLooks(theme: Theme) {
       paddingHorizontal: 8,
     },
     everyMatchLabel: {
-      color: theme.primaryInk,
-      fontSize: theme.labelSize - 1,
+      color: design.primaryInk,
+      fontSize: design.labelSize - 1,
       fontVariant: ['tabular-nums'],
       textDecorationLine: 'underline',
     },

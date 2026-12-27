@@ -1,11 +1,11 @@
-import { Avatar } from 'base-native/avatar'
-import { Button } from 'base-native/button'
-import { CreditCard } from 'base-native/credit-card'
-import { NumberTicker, writeWithCommas } from 'base-native/number-ticker'
-import { SavingsJar } from 'base-native/savings-jar'
-import { Switch } from 'base-native/switch'
-import { TabBar, type TabBarTab } from 'base-native/tab-bar'
 import { StyleSheet, Text, View } from 'react-native'
+import { Avatar } from 'touchmade/avatar'
+import { Button } from 'touchmade/button'
+import { CreditCard } from 'touchmade/credit-card'
+import { NumberTicker, writeWithCommas } from 'touchmade/number-ticker'
+import { SavingsJar } from 'touchmade/savings-jar'
+import { Switch } from 'touchmade/switch'
+import { TabBar, type TabBarTab } from 'touchmade/tab-bar'
 
 import copy from '@/copy/home.json'
 

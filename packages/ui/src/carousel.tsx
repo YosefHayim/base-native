@@ -20,11 +20,11 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { ChevronLeftMark, ChevronRightMark } from './marks'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'
 
 type CarouselOrientation = 'horizontal' | 'vertical'
@@ -108,7 +108,7 @@ export function Carousel({
   entrance,
 }: CarouselProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const isMotionReduced = useReducedMotion()
   const scrollerRef = useRef<ScrollViewInstance | null>(null)
   const frameRef = useRef(EMPTY_FRAME)
@@ -179,7 +179,7 @@ export function Carousel({
 
   function scrollToSlide(nextIndex: number) {
     const pageLength = readPageLength(orientation, frameRef.current)
-    const length = readStepLength(pageLength, visibleCount, theme)
+    const length = readStepLength(pageLength, visibleCount, design)
     const isLengthMissing = length == 0
 
     if (isLengthMissing) {
@@ -212,8 +212,11 @@ export function Carousel({
   }
 
   const pageLength = readPageLength(orientation, frame)
-  const stepLength = readStepLength(pageLength, visibleCount, theme)
-  const slideSize = createSlideSize({ frame, orientation, visibleCount }, theme)
+  const stepLength = readStepLength(pageLength, visibleCount, design)
+  const slideSize = createSlideSize(
+    { frame, orientation, visibleCount },
+    design,
+  )
   const share: CarouselShare = {
     orientation,
     slideIndex,
@@ -452,10 +455,10 @@ export function CarouselNext({ children, label, style }: CarouselControlProps) {
 const controlBorderWidth = 1
 const dotSide = 8
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     root: {
-      gap: theme.actionGap,
+      gap: design.actionGap,
     },
     viewport: {
       alignSelf: 'stretch',
@@ -467,44 +470,44 @@ function describeLooks(theme: Theme) {
     control: {
       alignItems: 'center',
       justifyContent: 'center',
-      width: theme.controlHeight,
-      height: theme.controlHeight,
-      borderRadius: theme.radiusMedium,
+      width: design.controlHeight,
+      height: design.controlHeight,
+      borderRadius: design.radiusMedium,
       borderWidth: controlBorderWidth,
-      borderColor: theme.border,
-      backgroundColor: theme.background,
+      borderColor: design.border,
+      backgroundColor: design.background,
     },
     disabled: {
-      opacity: theme.disabledOpacity,
+      opacity: design.disabledOpacity,
     },
     dots: {
       alignItems: 'center',
-      gap: theme.captionGap,
+      gap: design.captionGap,
     },
     slideCaption: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
     },
     dotLine: {
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'center',
-      gap: theme.captionGap,
+      gap: design.captionGap,
     },
     dot: {
       width: dotSide,
       height: dotSide,
       borderRadius: dotSide / 2,
-      backgroundColor: theme.switchTrack,
+      backgroundColor: design.switchTrack,
     },
     pressed: {
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
     currentDot: {
-      backgroundColor: theme.primary,
+      backgroundColor: design.primary,
     },
     peekTrack: {
-      gap: theme.actionGap,
+      gap: design.actionGap,
     },
   })
 
@@ -557,22 +560,22 @@ function readCrossLength(
   }
 }
 
-function readGap(visibleCount: number, theme: Theme): number {
+function readGap(visibleCount: number, design: Design): number {
   const isSingle = visibleCount == 1
 
   if (isSingle) {
     return 0
   }
 
-  return theme.actionGap
+  return design.actionGap
 }
 
 function readSlideSpan(
   pageLength: number,
   visibleCount: number,
-  theme: Theme,
+  design: Design,
 ): number {
-  const gap = readGap(visibleCount, theme)
+  const gap = readGap(visibleCount, design)
   const gapSlots = visibleCount - 1
   const reserved = gap * gapSlots
   const openLength = pageLength - reserved
@@ -583,7 +586,7 @@ function readSlideSpan(
 function readStepLength(
   pageLength: number,
   visibleCount: number,
-  theme: Theme,
+  design: Design,
 ): number {
   const isMissing = pageLength == 0
 
@@ -591,8 +594,8 @@ function readStepLength(
     return 0
   }
 
-  const span = readSlideSpan(pageLength, visibleCount, theme)
-  const gap = readGap(visibleCount, theme)
+  const span = readSlideSpan(pageLength, visibleCount, design)
+  const gap = readGap(visibleCount, design)
 
   return span + gap
 }
@@ -649,10 +652,10 @@ function isSameFrame(left: FrameSize, right: FrameSize): boolean {
   return left.height == right.height
 }
 
-function readSlidePlate(measure: SlideMeasure, theme: Theme): ViewStyle {
+function readSlidePlate(measure: SlideMeasure, design: Design): ViewStyle {
   const pageLength = readPageLength(measure.orientation, measure.frame)
   const crossLength = readCrossLength(measure.orientation, measure.frame)
-  const span = readSlideSpan(pageLength, measure.visibleCount, theme)
+  const span = readSlideSpan(pageLength, measure.visibleCount, design)
   const isHorizontal = measure.orientation == 'horizontal'
 
   if (isHorizontal) {
@@ -664,7 +667,7 @@ function readSlidePlate(measure: SlideMeasure, theme: Theme): ViewStyle {
 
 function createSlideSize(
   measure: SlideMeasure,
-  theme: Theme,
+  design: Design,
 ): StyleProp<ViewStyle> | null {
   const isWidthMissing = measure.frame.width == 0
 
@@ -678,7 +681,7 @@ function createSlideSize(
     return null
   }
 
-  const plate = readSlidePlate(measure, theme)
+  const plate = readSlidePlate(measure, design)
   const slideLook = StyleSheet.create({
     plate,
   })

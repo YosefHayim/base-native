@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react'
 import { Animated, Pressable, StyleSheet, View } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Icon } from './icon'
 import { PhotoCell } from './photo-grid-cell'
 import { isWholeDayChosen } from './photo-grid-choice'
@@ -13,8 +15,6 @@ import {
 } from './photo-grid-layout'
 import type { GridZoom, LayerMove } from './photo-grid-zoom'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
 export interface LayerPart<Photo extends PhotoGridPhoto> {
   chosenIds: ReadonlySet<string>
@@ -140,7 +140,7 @@ function DayHeading({
   chooseDay,
   onPress,
 }: DayHeadingProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const looks = useLooks(describeLooks)
 
   function press() {
@@ -164,7 +164,7 @@ function DayHeading({
         >
           {isWholeDay && (
             <Icon
-              color={theme.primaryForeground}
+              color={design.primaryForeground}
               height={15}
               name="check"
               strokeWidth={2.4}
@@ -263,14 +263,14 @@ function pickOpacity(zoom: GridZoom, columns: number, share: Animated.Value) {
   return share.interpolate({ inputRange: [0, 1], outputRange: [1, 0] })
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     layer: {
       position: 'absolute',
       top: 0,
       start: 0,
       end: 0,
-      backgroundColor: theme.background,
+      backgroundColor: design.background,
     },
     moving: {
       pointerEvents: 'none',
@@ -288,7 +288,7 @@ function describeLooks(theme: Theme) {
     },
     dayWords: {
       flexShrink: 1,
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 15,
       fontWeight: '600',
       letterSpacing: -0.2,
@@ -300,12 +300,12 @@ function describeLooks(theme: Theme) {
       alignItems: 'center',
       justifyContent: 'center',
       borderWidth: 1.5,
-      borderColor: theme.ring,
+      borderColor: design.ring,
       borderRadius: 11,
     },
     wholeDayRing: {
-      borderColor: theme.primary,
-      backgroundColor: theme.primary,
+      borderColor: design.primary,
+      backgroundColor: design.primary,
     },
   })
 

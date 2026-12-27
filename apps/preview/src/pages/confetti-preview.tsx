@@ -1,12 +1,12 @@
-import { Button } from 'base-native/button'
+import { useRef } from 'react'
+import { StyleSheet, View } from 'react-native'
+import { Button } from 'touchmade/button'
 import {
   Confetti,
   type ConfettiHandle,
   type ConfettiOrigin,
   type ConfettiPattern,
-} from 'base-native/confetti'
-import { useRef } from 'react'
-import { StyleSheet, View } from 'react-native'
+} from 'touchmade/confetti'
 
 import copy from '@/copy/confetti.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

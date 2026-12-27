@@ -33,9 +33,9 @@
   "noneApi": "bar=\"none\"",
   "lockedName": "Next skips a locked field",
   "lockedApi": "<TextField disabled />",
-  "installCommand": "npx base-native add keyboard-form",
-  "manualImport": "import { KeyboardForm } from 'base-native/keyboard-form'",
-  "codeSample": "import { KeyboardForm } from 'base-native/keyboard-form'\nimport { TextField } from 'base-native/text-field'\nimport { useState } from 'react'\n\nexport function AddressScreen() {\n  const [street, setStreet] = useState('')\n  const [city, setCity] = useState('')\n\n  return (\n    <KeyboardForm>\n      <TextField\n        label=\"Street\"\n        placeholder=\"Street and number\"\n        value={street}\n        onChangeText={setStreet}\n      />\n      <TextField\n        label=\"City\"\n        placeholder=\"City\"\n        value={city}\n        onChangeText={setCity}\n      />\n    </KeyboardForm>\n  )\n}",
+  "installCommand": "npx touchmade add keyboard-form",
+  "manualImport": "import { KeyboardForm } from 'touchmade/keyboard-form'",
+  "codeSample": "import { useState } from 'react'\nimport { KeyboardForm } from 'touchmade/keyboard-form'\nimport { TextField } from 'touchmade/text-field'\n\nexport function AddressScreen() {\n  const [street, setStreet] = useState('')\n  const [city, setCity] = useState('')\n\n  return (\n    <KeyboardForm>\n      <TextField\n        label=\"Street\"\n        placeholder=\"Street and number\"\n        value={street}\n        onChangeText={setStreet}\n      />\n      <TextField\n        label=\"City\"\n        placeholder=\"City\"\n        value={city}\n        onChangeText={setCity}\n      />\n    </KeyboardForm>\n  )\n}",
   "api": [
     {
       "name": "children",
@@ -75,7 +75,7 @@
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "How it appears. Default: the theme, or else rise."
+      "notes": "How it appears. Default: the design, or else rise."
     }
   ]
 }

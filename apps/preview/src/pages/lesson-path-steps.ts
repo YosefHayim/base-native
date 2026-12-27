@@ -1,4 +1,4 @@
-import type { LessonStep } from 'base-native/lesson-path'
+import type { LessonStep } from 'touchmade/lesson-path'
 
 import copy from '@/copy/lesson-path.json'
 

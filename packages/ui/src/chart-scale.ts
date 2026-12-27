@@ -8,7 +8,7 @@ export interface ChartReading {
 export interface ChartSeries {
   name: string
   readings: readonly ChartReading[]
-  // Instead of the color of the theme.
+  // Instead of the color of the design.
   color?: string | undefined
 }
 

@@ -27,14 +27,14 @@ import {
   AttachmentMedia,
   AttachmentTitle,
 } from './attachment'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { FileIcon } from './file-icon'
 import type { SharedWords } from './language'
 import { ArrowUpMark, CloseMark, PlusMark } from './marks'
 import { Spinner } from './spinner'
 import { Text, TextInput } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useWords } from './use-words'
 
 export type ChatFileStatus = 'uploading' | 'complete' | 'failed'
@@ -286,7 +286,7 @@ function AttachedFile({
   onRemove,
 }: AttachedFileProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
 
   function handleRemovePress() {
     onRemove(file.id)
@@ -317,7 +317,7 @@ function AttachedFile({
           onPress={handleRemovePress}
           style={looks.touchArea}
         >
-          <CloseMark color={theme.mutedForeground} />
+          <CloseMark color={design.mutedForeground} />
         </AttachmentAction>
       )}
     </Attachment>
@@ -332,7 +332,7 @@ interface AttachButtonProps {
 
 function AttachButton({ disabled, label, onPress }: AttachButtonProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <Pressable
@@ -346,7 +346,7 @@ function AttachButton({ disabled, label, onPress }: AttachButtonProps) {
       {function showCircle({ pressed }: PressableStateCallbackType) {
         return (
           <View style={[looks.circle, pressed && looks.quietPressed]}>
-            <PlusMark color={theme.mutedForeground} size={20} />
+            <PlusMark color={design.mutedForeground} size={20} />
           </View>
         )
       }}
@@ -372,7 +372,7 @@ function SendOrStopButton({
   stopLabel,
 }: SendOrStopButtonProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
 
   if (canStop) {
     return (
@@ -384,9 +384,9 @@ function SendOrStopButton({
 
   return (
     <RoundButton disabled={canSend == false} label={sendLabel} onPress={onSend}>
-      {canSend && <ArrowUpMark color={theme.primaryForeground} size={18} />}
+      {canSend && <ArrowUpMark color={design.primaryForeground} size={18} />}
       {canSend == false && (
-        <ArrowUpMark color={theme.mutedForeground} size={18} />
+        <ArrowUpMark color={design.mutedForeground} size={18} />
       )}
     </RoundButton>
   )
@@ -457,11 +457,11 @@ function GrowingField({
   text,
 }: GrowingFieldProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const { fontScale } = useWindowDimensions()
   const isWeb = Platform.OS == 'web'
-  const lineHeight = readLineHeight(theme) * fontScale
-  const maxHeight = maxLines * lineHeight + readLinePadding(theme) * 2
+  const lineHeight = readLineHeight(design) * fontScale
+  const maxHeight = maxLines * lineHeight + readLinePadding(design) * 2
 
   return (
     <View style={[looks.field, { maxHeight }]}>
@@ -481,7 +481,7 @@ function GrowingField({
         onFocus={onFocus}
         onKeyPress={onKeyPress}
         placeholder={placeholder}
-        placeholderTextColor={theme.mutedForeground}
+        placeholderTextColor={design.mutedForeground}
         ref={fieldRef}
         style={[
           looks.words,
@@ -501,20 +501,20 @@ const SMALLEST_TOUCH_AREA = 44
 const PANEL_PADDING = 4
 const ZERO_WIDTH_SPACE = '\u200b'
 
-function readTouchArea(theme: Theme): number {
-  return Math.max(SMALLEST_TOUCH_AREA, theme.controlHeight)
+function readTouchArea(design: Design): number {
+  return Math.max(SMALLEST_TOUCH_AREA, design.controlHeight)
 }
 
-function readLineHeight(theme: Theme): number {
-  return Math.round(theme.bodySize * 1.5)
+function readLineHeight(design: Design): number {
+  return Math.round(design.bodySize * 1.5)
 }
 
 // One line is exactly as high as the buttons beside it.
-function readLinePadding(theme: Theme): number {
-  return (readTouchArea(theme) - readLineHeight(theme)) / 2
+function readLinePadding(design: Design): number {
+  return (readTouchArea(design) - readLineHeight(design)) / 2
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     outside: {
       width: '100%',
@@ -523,34 +523,34 @@ function describeLooks(theme: Theme) {
       overflow: 'hidden',
       padding: PANEL_PADDING,
       borderWidth: 1,
-      borderColor: theme.input,
-      borderRadius: theme.radiusExtraLarge,
+      borderColor: design.input,
+      borderRadius: design.radiusExtraLarge,
       borderCurve: 'continuous',
-      backgroundColor: theme.background,
+      backgroundColor: design.background,
       // An unseen ring. When iOS gets its first shadow on focus, it moves the
       // field to another container, and the keyboard closes again.
       boxShadow: [
         {
           offsetX: 0,
           offsetY: 0,
-          color: theme.transparent,
+          color: design.transparent,
         },
       ],
     },
     focused: {
-      borderColor: theme.ring,
+      borderColor: design.ring,
       boxShadow: [
         {
           offsetX: 0,
           offsetY: 0,
           blurRadius: 0,
-          spreadDistance: theme.focusRingWidth,
-          color: theme.focusRing,
+          spreadDistance: design.focusRingWidth,
+          color: design.focusRing,
         },
       ],
     },
     disabled: {
-      opacity: theme.disabledOpacity,
+      opacity: design.disabledOpacity,
     },
     // The row reaches the panel's edges, so a file scrolls away under them.
     files: {
@@ -560,21 +560,21 @@ function describeLooks(theme: Theme) {
     },
     fileRow: {
       flexDirection: 'row',
-      gap: theme.actionGap,
+      gap: design.actionGap,
       paddingHorizontal: PANEL_PADDING * 2,
       paddingVertical: PANEL_PADDING,
     },
     file: {
       width: 224,
-      gap: theme.actionGap,
-      paddingStart: theme.actionGap,
+      gap: design.actionGap,
+      paddingStart: design.actionGap,
       paddingEnd: 0,
       paddingVertical: 4,
     },
     fileMark: {
       width: 32,
       height: 32,
-      backgroundColor: theme.transparent,
+      backgroundColor: design.transparent,
     },
     fileWords: {
       flex: 1,
@@ -587,8 +587,8 @@ function describeLooks(theme: Theme) {
     ownActions: {
       flexDirection: 'row',
       alignItems: 'center',
-      gap: theme.captionGap,
-      minHeight: readTouchArea(theme),
+      gap: design.captionGap,
+      minHeight: readTouchArea(design),
       paddingHorizontal: 4,
     },
     // Brings the text closer to the plus, which is much smaller than its button.
@@ -596,35 +596,35 @@ function describeLooks(theme: Theme) {
       marginEnd: -6,
     },
     touchArea: {
-      width: readTouchArea(theme),
-      height: readTouchArea(theme),
+      width: readTouchArea(design),
+      height: readTouchArea(design),
       alignItems: 'center',
       justifyContent: 'center',
     },
     circle: {
-      width: theme.controlHeight,
-      height: theme.controlHeight,
+      width: design.controlHeight,
+      height: design.controlHeight,
       alignItems: 'center',
       justifyContent: 'center',
-      borderRadius: theme.controlHeight / 2,
+      borderRadius: design.controlHeight / 2,
     },
     quietPressed: {
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
     filled: {
-      backgroundColor: theme.primary,
+      backgroundColor: design.primary,
     },
     filledPressed: {
-      backgroundColor: theme.primaryPressed,
+      backgroundColor: design.primaryPressed,
     },
     empty: {
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
     stopMark: {
       width: 12,
       height: 12,
       borderRadius: 3,
-      backgroundColor: theme.primaryForeground,
+      backgroundColor: design.primaryForeground,
     },
     field: {
       flex: 1,
@@ -632,17 +632,17 @@ function describeLooks(theme: Theme) {
       overflow: 'hidden',
     },
     words: {
-      paddingHorizontal: theme.actionGap,
-      paddingVertical: readLinePadding(theme),
-      fontSize: theme.bodySize,
-      lineHeight: readLineHeight(theme),
+      paddingHorizontal: design.actionGap,
+      paddingVertical: readLinePadding(design),
+      fontSize: design.bodySize,
+      lineHeight: readLineHeight(design),
     },
     unseenWords: {
       opacity: 0,
       userSelect: 'none',
     },
     typedWords: {
-      color: theme.foreground,
+      color: design.foreground,
       // Android centers a multiline field unless the text starts at the top.
       textAlignVertical: 'top',
       // The ring around the panel replaces the browser's own focus outline.

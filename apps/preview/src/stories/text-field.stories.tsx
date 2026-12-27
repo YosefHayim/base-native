@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { type FieldKind, TextField } from 'base-native/text-field'
 import { useState } from 'react'
 import { expect } from 'storybook/test'
+import { type FieldKind, TextField } from 'touchmade/text-field'
 
 import en from '../en.json'
 

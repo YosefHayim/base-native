@@ -9,6 +9,8 @@ import {
   type ViewStyle,
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { useIsOnScreen } from './illustration-on-screen'
 import type { SharedWords } from './language'
@@ -20,8 +22,6 @@ import {
   readOutline,
 } from './shape-loader-outlines'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { mixNumbers, useGlide } from './use-glide'
 import { useReducedMotion } from './use-reduced-motion'
 import { useWords } from './use-words'
@@ -67,7 +67,7 @@ export function ShapeLoader({
 }: ShapeLoaderProps) {
   const words = useWords('shapeLoader', englishWords, { finished: doneLabel })
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const frame = useRef<ViewInstance>(null)
   const isMotionReduced = useReducedMotion()
   const isOnScreen = useIsOnScreen(frame)
@@ -108,7 +108,7 @@ export function ShapeLoader({
           >
             <Path
               d={drawOutline({ radii: outline, side })}
-              fill={color ?? theme.primary}
+              fill={color ?? design.primary}
             />
           </Svg>
 
@@ -123,7 +123,7 @@ export function ShapeLoader({
               <Path
                 d="M7.8 12.4l3 3 5.6-6.2"
                 fill="none"
-                stroke={theme.primaryForeground}
+                stroke={design.primaryForeground}
                 strokeDasharray={[CHECK_LENGTH, CHECK_LENGTH]}
                 strokeDashoffset={CHECK_LENGTH * (1 - checkShare)}
                 strokeLinecap="round"
@@ -221,13 +221,13 @@ const CHECK_LENGTH = 13
 const CHECK_STARTS_AT = 0.45
 const CHECK_SHARE = 0.55
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     beside: {
       flexDirection: 'row',
       alignItems: 'center',
       alignSelf: 'flex-start',
-      gap: theme.actionGap,
+      gap: design.actionGap,
     },
     layer: {
       position: 'absolute',
@@ -235,8 +235,8 @@ function describeLooks(theme: Theme) {
       start: 0,
     },
     label: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
     },
   })
 

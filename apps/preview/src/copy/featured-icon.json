@@ -19,9 +19,9 @@
   "lightApi": "variant=\"light\"",
   "darkApi": "variant=\"dark\"",
   "outlineApi": "variant=\"outline\"",
-  "installCommand": "npx base-native add featured-icon",
-  "manualImport": "import { FeaturedIcon } from 'base-native/featured-icon'",
-  "codeSample": "import { FeaturedIcon } from 'base-native/featured-icon'\nimport { Icon } from 'base-native/icon'\n\nexport function FeaturedIconSample() {\n  return (\n    <FeaturedIcon>\n      <Icon name=\"check\" />\n    </FeaturedIcon>\n  )\n}",
+  "installCommand": "npx touchmade add featured-icon",
+  "manualImport": "import { FeaturedIcon } from 'touchmade/featured-icon'",
+  "codeSample": "import { FeaturedIcon } from 'touchmade/featured-icon'\nimport { Icon } from 'touchmade/icon'\n\nexport function FeaturedIconSample() {\n  return (\n    <FeaturedIcon>\n      <Icon name=\"check\" />\n    </FeaturedIcon>\n  )\n}",
   "api": [
     {
       "name": "children",
@@ -46,7 +46,7 @@
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the theme, or else rise. Plays when it mounts."
+      "notes": "Default: the design, or else rise. Plays when it mounts."
     }
   ],
   "showcaseDueTitle": "Invoice 1043 is due",

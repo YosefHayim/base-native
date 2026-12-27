@@ -1,9 +1,9 @@
-import { BrandMark } from 'base-native/brand-mark'
-import { Icon } from 'base-native/icon'
-import { theme } from 'base-native/theme'
 import { type Href, usePathname } from 'expo-router'
 import { useEffect, useState } from 'react'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
+import { BrandWord } from 'touchmade/brand-mark'
+import { design } from 'touchmade/design'
+import { Icon } from 'touchmade/icon'
 
 import en from '../en.json'
 import { ActionLink } from './action-link'
@@ -50,8 +50,7 @@ export function DocsTopBar({
       windowLooks={barLooks}
     >
       <HoverLink href="/" hoveredStyle={null} style={looks.brand}>
-        <BrandMark />
-        <Text style={looks.brandName}>{en.productName}</Text>
+        <BrandWord label={en.productName} />
       </HoverLink>
 
       <WindowBox
@@ -69,9 +68,9 @@ export function DocsTopBar({
           label={en.topComponentsLink}
         />
         <TopLink
-          href="/theme"
-          isCurrent={pathname == '/theme'}
-          label={en.themeLink}
+          href="/design"
+          isCurrent={pathname == '/design'}
+          label={en.designLink}
         />
         <TopLink
           href="/components/icon"
@@ -247,7 +246,7 @@ const looks = StyleSheet.create({
     paddingHorizontal: 28,
     borderBottomWidth: 1,
     borderBottomColor: docsColors.hairline,
-    backgroundColor: theme.background,
+    backgroundColor: design.background,
   },
   floatingBar: {
     position: 'absolute',
@@ -264,12 +263,6 @@ const looks = StyleSheet.create({
     alignItems: 'center',
     gap: 10,
   },
-  brandName: {
-    color: theme.foreground,
-    fontSize: 16,
-    fontWeight: '600',
-    letterSpacing: -0.16,
-  },
   links: {
     flexDirection: 'row',
     gap: 4,
@@ -283,12 +276,12 @@ const looks = StyleSheet.create({
     backgroundColor: docsColors.fill,
   },
   linkLabel: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 14,
     fontWeight: '500',
   },
   currentLinkLabel: {
-    color: theme.foreground,
+    color: design.foreground,
   },
   tools: {
     flexDirection: 'row',
@@ -322,7 +315,7 @@ const looks = StyleSheet.create({
     marginStart: 8,
   },
   searchLabel: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 14,
   },
   shortcut: {
@@ -333,7 +326,7 @@ const looks = StyleSheet.create({
     backgroundColor: docsColors.surface,
   },
   shortcutLabel: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 11,
     fontWeight: '500',
   },
@@ -342,7 +335,7 @@ const looks = StyleSheet.create({
     width: 44,
     height: 44,
     borderWidth: 0,
-    backgroundColor: theme.transparent,
+    backgroundColor: design.transparent,
   },
   startLink: {
     flexDirection: 'row',

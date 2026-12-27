@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { CascadePicker } from 'base-native/cascade-picker'
-import { DirectionProvider } from 'base-native/direction'
 import { StyleSheet } from 'react-native'
 import { expect, fn } from 'storybook/test'
+import { CascadePicker } from 'touchmade/cascade-picker'
+import { DirectionProvider } from 'touchmade/direction'
 
 import copy from '@/copy/cascade-picker.json'
 import { CascadePickerShowcase } from '@/pages/cascade-picker-showcase'

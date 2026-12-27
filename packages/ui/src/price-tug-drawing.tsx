@@ -1,8 +1,7 @@
 import { useId } from 'react'
 import Svg, { Circle, ClipPath, Defs, G, Path, Rect } from 'react-native-svg'
-
+import { useDesign } from './design-provider'
 import { PEG_ACROSS, PEG_DOWN, type RopeShape } from './price-tug-rope'
-import { useTheme } from './theme-provider'
 
 export interface DyedPart {
   startShare: number
@@ -37,7 +36,7 @@ export function RopeDrawing({
   height,
   dyedPart,
 }: RopeDrawingProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const clipId = useId().split(':').join('')
   const { knot, path } = shape
 
@@ -53,7 +52,7 @@ export function RopeDrawing({
         <Path d={path} strokeOpacity={0.05} strokeWidth={ROPE_WIDTH - 1} />
       </G>
 
-      <RopeStrokes color={theme.switchTrack} path={path} />
+      <RopeStrokes color={design.switchTrack} path={path} />
 
       {dyedPart != null && (
         <G>
@@ -68,14 +67,14 @@ export function RopeDrawing({
             </ClipPath>
           </Defs>
           <G clipPath={`url(#${clipId})`}>
-            <RopeStrokes color={theme.primary} path={path} />
+            <RopeStrokes color={design.primary} path={path} />
           </G>
         </G>
       )}
 
       <Peg across={PEG_ACROSS} />
       <Peg across={width - PEG_ACROSS} />
-      <Knot across={knot.across} color={theme.switchTrack} down={knot.down} />
+      <Knot across={knot.across} color={design.switchTrack} down={knot.down} />
     </Svg>
   )
 }
@@ -125,14 +124,14 @@ function RopeStrokes({ path, color }: RopeStrokesProps) {
 }
 
 function Peg({ across }: PegProps) {
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <G transform={`translate(${across} ${PEG_DOWN})`}>
       <Circle cy={5} fill={SHADE} fillOpacity={0.07} r={COIL_RADIUS} />
-      <Circle fill={theme.switchTrack} r={COIL_RADIUS} />
+      <Circle fill={design.switchTrack} r={COIL_RADIUS} />
       <Circle fill={SHADE} fillOpacity={0.3} r={COIL_RADIUS} />
-      <Circle fill={theme.switchTrack} r={COIL_RADIUS - 0.6} />
+      <Circle fill={design.switchTrack} r={COIL_RADIUS - 0.6} />
       <Circle
         fill="none"
         r={COIL_RADIUS - 3}
@@ -142,7 +141,7 @@ function Peg({ across }: PegProps) {
         strokeWidth={4.8}
       />
       <Circle fill={SHADE} fillOpacity={0.35} r={PEG_RADIUS + 0.8} />
-      <Circle fill={theme.mutedForeground} r={PEG_RADIUS} />
+      <Circle fill={design.mutedForeground} r={PEG_RADIUS} />
       <Path
         d="M-2.6 -1.6 A3.4 3.4 0 0 1 1.2 -3.1"
         fill="none"

@@ -1,11 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { DirectionProvider } from 'base-native/direction'
-import { Slider } from 'base-native/slider'
-import { Switch } from 'base-native/switch'
-import { ToggleGroup, ToggleGroupItem } from 'base-native/toggle-group'
 import { useState } from 'react'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
 import { expect, fn, waitFor } from 'storybook/test'
+import { DirectionProvider } from 'touchmade/direction'
+import { Slider } from 'touchmade/slider'
+import { Switch } from 'touchmade/switch'
+import { ToggleGroup, ToggleGroupItem } from 'touchmade/toggle-group'
 
 import { AppWithMotion } from './app-with-motion'
 

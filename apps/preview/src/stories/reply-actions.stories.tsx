@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { ReplyActions } from 'base-native/reply-actions'
 import { expect, fn, waitFor } from 'storybook/test'
+import { ReplyActions } from 'touchmade/reply-actions'
 
 import copy from '@/copy/reply-actions.json'
 import { ReplyActionsShowcase } from '@/pages/reply-actions-showcase'

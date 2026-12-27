@@ -1,5 +1,5 @@
-import { CouponField } from 'base-native/coupon-field'
 import { StyleSheet } from 'react-native'
+import { CouponField } from 'touchmade/coupon-field'
 
 import copy from '@/copy/coupon-field.json'
 import { checkPotteryCode } from '@/pages/coupon-field-shop'

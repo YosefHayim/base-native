@@ -1,4 +1,4 @@
-import { Label } from 'base-native/label'
+import { Label } from 'touchmade/label'
 
 import copy from '@/copy/label.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

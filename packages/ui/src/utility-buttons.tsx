@@ -7,10 +7,9 @@ import {
   type ViewStyle,
 } from 'react-native'
 import Svg, { Circle, Path } from 'react-native-svg'
-
+import type { Design } from './design'
+import { useDesign } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
-import type { Theme } from './theme'
-import { useTheme } from './theme-provider'
 
 export type UtilityAction =
   'copy' | 'edit' | 'expand' | 'more' | 'settings' | 'dismiss'
@@ -89,15 +88,15 @@ export function UtilityButton({
   style,
   entrance,
 }: UtilityButtonProps) {
-  const theme = useTheme()
-  const side = readUtilitySide(size, theme)
-  const colors = pickUtilityButtonColors(variant, theme)
+  const design = useDesign()
+  const side = readUtilitySide(size, design)
+  const colors = pickUtilityButtonColors(variant, design)
   const plateLook = {
     backgroundColor: colors.plate,
     borderColor: colors.border,
-    borderRadius: theme.radiusMedium,
+    borderRadius: design.radiusMedium,
     height: side,
-    opacity: readPlateOpacity(isDisabled, theme),
+    opacity: readPlateOpacity(isDisabled, design),
     width: side,
   }
 
@@ -128,15 +127,15 @@ export function UtilityCloseButton({
   style,
   entrance,
 }: UtilityCloseButtonProps) {
-  const theme = useTheme()
-  const side = readUtilitySide(size, theme)
+  const design = useDesign()
+  const side = readUtilitySide(size, design)
   const colors = pickUtilityCloseColors(variant)
   const plateLook = {
     backgroundColor: colors.plate,
     borderColor: colors.border,
     borderRadius: side / 2,
     height: side,
-    opacity: readPlateOpacity(isDisabled, theme),
+    opacity: readPlateOpacity(isDisabled, design),
     width: side,
   }
 
@@ -249,21 +248,21 @@ const looks = StyleSheet.create({
 
 export function pickUtilityButtonColors(
   variant: UtilityVariant,
-  theme: Theme,
+  design: Design,
 ): UtilityColors {
   switch (variant) {
     case 'secondary':
       return {
-        plate: theme.background,
-        border: theme.border,
-        ink: theme.foreground,
+        plate: design.background,
+        border: design.border,
+        ink: design.foreground,
       }
 
     case 'ghost':
       return {
-        plate: theme.transparent,
-        border: theme.transparent,
-        ink: theme.foreground,
+        plate: design.transparent,
+        border: design.transparent,
+        ink: design.foreground,
       }
   }
 }
@@ -288,19 +287,19 @@ export function pickUtilityCloseColors(
   }
 }
 
-export function readUtilitySide(size: UtilitySize, theme: Theme): number {
+export function readUtilitySide(size: UtilitySize, design: Design): number {
   switch (size) {
     case 'xs':
-      return theme.controlHeightExtraSmall
+      return design.controlHeightExtraSmall
 
     case 'sm':
-      return theme.controlHeightSmall
+      return design.controlHeightSmall
 
     case 'md':
-      return theme.controlHeight
+      return design.controlHeight
 
     case 'lg':
-      return theme.controlHeightLarge
+      return design.controlHeightLarge
   }
 }
 
@@ -320,9 +319,9 @@ function readMarkSide(size: UtilitySize): number {
   }
 }
 
-function readPlateOpacity(isDisabled: boolean, theme: Theme): number {
+function readPlateOpacity(isDisabled: boolean, design: Design): number {
   if (isDisabled) {
-    return theme.disabledOpacity
+    return design.disabledOpacity
   }
 
   return FULL_OPACITY

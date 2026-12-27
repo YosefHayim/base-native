@@ -1,7 +1,7 @@
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 import Svg, { Circle, Path, Rect } from 'react-native-svg'
 
-import { useTheme } from './theme-provider'
+import { useDesign } from './design-provider'
 import { useWords } from './use-words'
 
 export type Presence = 'online' | 'busy' | 'away' | 'offline'
@@ -36,7 +36,7 @@ export function PresenceMark({
   ringWidth = 0,
   style,
 }: PresenceMarkProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const outerSide = side + ringWidth * 2
   const plateLook = {
     width: outerSide,
@@ -44,7 +44,7 @@ export function PresenceMark({
     borderRadius: outerSide / 2,
     padding: ringWidth,
   }
-  const ringLook = ringWidth > 0 && { backgroundColor: theme.background }
+  const ringLook = ringWidth > 0 && { backgroundColor: design.background }
   const drawing = (
     <Svg fill="none" height={side} viewBox="0 0 12 12" width={side}>
       <PresenceShape presence={presence} />
@@ -72,7 +72,7 @@ export function PresenceMark({
 }
 
 function PresenceShape({ presence }: PresenceShapeProps) {
-  const theme = useTheme()
+  const design = useDesign()
 
   switch (presence) {
     case 'online':
@@ -81,9 +81,9 @@ function PresenceShape({ presence }: PresenceShapeProps) {
     case 'busy':
       return (
         <>
-          <Circle cx={6} cy={6} fill={theme.destructive} r={6} />
+          <Circle cx={6} cy={6} fill={design.destructive} r={6} />
           <Rect
-            fill={theme.destructiveForeground}
+            fill={design.destructiveForeground}
             height={2.4}
             rx={1.2}
             width={7}
@@ -107,7 +107,7 @@ function PresenceShape({ presence }: PresenceShapeProps) {
           cx={6}
           cy={6}
           r={4.8}
-          stroke={theme.mutedForeground}
+          stroke={design.mutedForeground}
           strokeWidth={2.4}
         />
       )

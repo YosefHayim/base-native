@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { ArticleScreen } from 'base-native/article-screen'
-import { Avatar } from 'base-native/avatar'
 import { StyleSheet, View } from 'react-native'
 import { expect, fireEvent, fn, waitFor } from 'storybook/test'
+import { ArticleScreen } from 'touchmade/article-screen'
+import { Avatar } from 'touchmade/avatar'
 
 import copy from '@/copy/article-screen.json'
 import { readArticleParts } from '@/pages/article-screen-preview'

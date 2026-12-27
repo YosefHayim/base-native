@@ -1,12 +1,12 @@
+import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
 import {
   Message,
   MessageAvatar,
   MessageContent,
   MessageFooter,
   MessageHeader,
-} from 'base-native/message'
-import { theme } from 'base-native/theme'
-import { StyleSheet, Text, View } from 'react-native'
+} from 'touchmade/message'
 
 import copy from '@/copy/message.json'
 
@@ -31,7 +31,7 @@ const looks = StyleSheet.create({
     alignSelf: 'stretch',
   },
   note: {
-    color: theme.foreground,
-    fontSize: theme.bodySize,
+    color: design.foreground,
+    fontSize: design.bodySize,
   },
 })

@@ -31,9 +31,9 @@
   "dialogNote": "Cancel or the action closes it. A press outside does not.",
   "dialogName": "Confirm",
   "dialogApi": "defaultOpen\nlayout\nsize\nvariant",
-  "installCommand": "npx base-native add alert-dialog",
-  "manualImport": "import { AlertDialog } from 'base-native/alert-dialog'",
-  "codeSample": "import {\n  AlertDialog,\n  AlertDialogAction,\n  AlertDialogCancel,\n  AlertDialogContent,\n  AlertDialogFooter,\n  AlertDialogTitle,\n  AlertDialogTrigger,\n} from 'base-native/alert-dialog'\nimport { Text } from 'react-native'\n\nexport function AlertDialogSample() {\n  return (\n    <AlertDialog>\n      <AlertDialogTrigger>\n        <Text>Delete file</Text>\n      </AlertDialogTrigger>\n      <AlertDialogContent>\n        <AlertDialogTitle>Delete this file?</AlertDialogTitle>\n        <AlertDialogFooter>\n          <AlertDialogCancel>Keep it</AlertDialogCancel>\n          <AlertDialogAction variant=\"destructive\">Delete</AlertDialogAction>\n        </AlertDialogFooter>\n      </AlertDialogContent>\n    </AlertDialog>\n  )\n}",
+  "installCommand": "npx touchmade add alert-dialog",
+  "manualImport": "import { AlertDialog } from 'touchmade/alert-dialog'",
+  "codeSample": "import { Text } from 'react-native'\nimport {\n  AlertDialog,\n  AlertDialogAction,\n  AlertDialogCancel,\n  AlertDialogContent,\n  AlertDialogFooter,\n  AlertDialogTitle,\n  AlertDialogTrigger,\n} from 'touchmade/alert-dialog'\n\nexport function AlertDialogSample() {\n  return (\n    <AlertDialog>\n      <AlertDialogTrigger>\n        <Text>Delete file</Text>\n      </AlertDialogTrigger>\n      <AlertDialogContent>\n        <AlertDialogTitle>Delete this file?</AlertDialogTitle>\n        <AlertDialogFooter>\n          <AlertDialogCancel>Keep it</AlertDialogCancel>\n          <AlertDialogAction variant=\"destructive\">Delete</AlertDialogAction>\n        </AlertDialogFooter>\n      </AlertDialogContent>\n    </AlertDialog>\n  )\n}",
   "api": [
     {
       "name": "AlertDialog open",
@@ -58,7 +58,7 @@
     {
       "name": "AlertDialog entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the theme, or else rise. Plays when it mounts."
+      "notes": "Default: the design, or else rise. Plays when it mounts."
     },
     {
       "name": "AlertDialogTrigger label",

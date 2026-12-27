@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { CandleTimer } from 'base-native/candle-timer'
 import { useState } from 'react'
 import { Text, View } from 'react-native'
 import { expect, waitFor } from 'storybook/test'
+import { CandleTimer } from 'touchmade/candle-timer'
 
 interface TeaTimerProps {
   seconds: number

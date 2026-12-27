@@ -4,12 +4,12 @@ import { Avatar, AvatarImage } from './avatar'
 import { Bubble, BubbleContent } from './bubble'
 import type { ConversationMessage, MessageLine } from './conversation-lines'
 import type { ConversationWords } from './conversation-screen-words'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import type { EntrancePreset } from './entrance'
 import { Icon, type IconName } from './icon'
 import { MessageStatus } from './message'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
 export interface MessageActions {
   onChoose: (messageId: string) => void
@@ -172,7 +172,7 @@ interface ToolButtonProps {
 
 function ToolButton({ icon, label, onPress }: ToolButtonProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <Pressable
@@ -181,7 +181,7 @@ function ToolButton({ icon, label, onPress }: ToolButtonProps) {
       style={looks.tool}
       onPress={onPress}
     >
-      <Icon color={theme.foreground} height={16} name={icon} width={16} />
+      <Icon color={design.foreground} height={16} name={icon} width={16} />
       <Text style={looks.toolLabel}>{label}</Text>
     </Pressable>
   )
@@ -241,7 +241,7 @@ interface StatusLineProps {
 
 function StatusLine({ message, words, actions }: StatusLineProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
 
   if (message.status == 'failed') {
     return (
@@ -254,7 +254,12 @@ function StatusLine({ message, words, actions }: StatusLineProps) {
           actions.onResend(message.id)
         }}
       >
-        <Icon color={theme.destructive} height={16} name="warning" width={16} />
+        <Icon
+          color={design.destructive}
+          height={16}
+          name="warning"
+          width={16}
+        />
         <Text style={looks.failedWords}>{words.notSent}</Text>
         {actions.canResend && (
           <Text style={[looks.failedWords, looks.resend]}>{words.resend}</Text>
@@ -294,7 +299,7 @@ const TOUCH_SIDE = 44
 const TAIL_CORNER = 6
 const BUBBLE_CORNER = 20
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     row: {
       flexDirection: 'row',
@@ -302,16 +307,16 @@ function describeLooks(theme: Theme) {
       gap: 8,
       paddingTop: 3,
       paddingHorizontal: 16,
-      borderRadius: theme.radiusLarge,
+      borderRadius: design.radiusLarge,
     },
     rowOfNewAuthor: {
       paddingTop: 12,
     },
     rowPointedAt: {
-      backgroundColor: theme.accent,
+      backgroundColor: design.accent,
     },
     facePlace: {
-      width: theme.controlHeightSmall,
+      width: design.controlHeightSmall,
     },
     column: {
       flex: 1,
@@ -320,7 +325,7 @@ function describeLooks(theme: Theme) {
     author: {
       paddingBottom: 4,
       paddingStart: 14,
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 13,
       fontWeight: '500',
       lineHeight: 18,
@@ -354,12 +359,12 @@ function describeLooks(theme: Theme) {
       opacity: 0.6,
     },
     text: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 16,
       lineHeight: 22,
     },
     textMine: {
-      color: theme.primaryForeground,
+      color: design.primaryForeground,
     },
     quote: {
       flexDirection: 'row',
@@ -373,28 +378,28 @@ function describeLooks(theme: Theme) {
       width: 3,
       alignSelf: 'stretch',
       borderRadius: 2,
-      backgroundColor: theme.primary,
+      backgroundColor: design.primary,
     },
     quoteLineMine: {
-      backgroundColor: theme.primaryForeground,
+      backgroundColor: design.primaryForeground,
     },
     quoteWords: {
       flexShrink: 1,
       minWidth: 0,
     },
     quoteName: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 13,
       fontWeight: '600',
       lineHeight: 18,
     },
     quoteText: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 14,
       lineHeight: 19,
     },
     quoteTextMine: {
-      color: theme.primaryForeground,
+      color: design.primaryForeground,
       opacity: 0.75,
     },
     tools: {
@@ -409,7 +414,7 @@ function describeLooks(theme: Theme) {
     },
     time: {
       marginEnd: 6,
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 13,
       lineHeight: 18,
       fontVariant: ['tabular-nums'],
@@ -424,7 +429,7 @@ function describeLooks(theme: Theme) {
       paddingHorizontal: 8,
     },
     toolLabel: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 14,
       fontWeight: '500',
       lineHeight: 18,
@@ -445,7 +450,7 @@ function describeLooks(theme: Theme) {
       paddingEnd: 4,
     },
     failedWords: {
-      color: theme.destructive,
+      color: design.destructive,
       fontSize: 14,
       lineHeight: 19,
     },

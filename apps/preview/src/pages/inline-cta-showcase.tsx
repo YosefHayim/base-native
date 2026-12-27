@@ -1,7 +1,7 @@
-import { Button } from 'base-native/button'
-import { InlineCta } from 'base-native/inline-cta'
 import { useState } from 'react'
 import { StyleSheet, View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { InlineCta } from 'touchmade/inline-cta'
 
 import copy from '@/copy/inline-cta.json'
 

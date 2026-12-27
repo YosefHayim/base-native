@@ -1,7 +1,7 @@
-import { theme } from 'base-native/theme'
-import { ToggleGroup, ToggleGroupItem } from 'base-native/toggle-group'
 import { useState } from 'react'
 import { type LayoutChangeEvent, StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { ToggleGroup, ToggleGroupItem } from 'touchmade/toggle-group'
 
 import copy from '@/copy/toggle-group.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
@@ -71,13 +71,13 @@ const looks = StyleSheet.create({
     gap: 6,
   },
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
     letterSpacing: -0.4,
   },
   line: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 15,
   },
   day: {

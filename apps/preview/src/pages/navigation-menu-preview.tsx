@@ -1,3 +1,5 @@
+import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
 import {
   NavigationMenu,
   NavigationMenuContent,
@@ -6,9 +8,7 @@ import {
   NavigationMenuLink,
   NavigationMenuList,
   NavigationMenuTrigger,
-} from 'base-native/navigation-menu'
-import { theme } from 'base-native/theme'
-import { StyleSheet, Text, View } from 'react-native'
+} from 'touchmade/navigation-menu'
 
 import copy from '@/copy/navigation-menu.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
@@ -139,11 +139,11 @@ export function NavigationMenuPreview() {
 const looks = StyleSheet.create({
   sample: {
     alignItems: 'flex-start',
-    gap: theme.captionGap,
+    gap: design.captionGap,
   },
   caption: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
+    color: design.mutedForeground,
+    fontSize: design.labelSize,
   },
 })
 

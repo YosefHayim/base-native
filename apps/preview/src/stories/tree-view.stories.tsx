@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { theme } from 'base-native/theme'
-import { type TreeBranch, type TreeSize, TreeView } from 'base-native/tree-view'
 import { StyleSheet } from 'react-native'
 import { expect } from 'storybook/test'
+import { design } from 'touchmade/design'
+import { type TreeBranch, type TreeSize, TreeView } from 'touchmade/tree-view'
 
 import copy from '@/copy/tree-view.json'
 
@@ -27,7 +27,7 @@ const workshopBranches = [
 
 const looks = StyleSheet.create({
   tree: {
-    maxWidth: theme.dialogMaxWidth,
+    maxWidth: design.dialogMaxWidth,
     width: '100%',
   },
 })

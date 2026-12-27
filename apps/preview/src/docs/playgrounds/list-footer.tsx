@@ -1,4 +1,4 @@
-import { ListFooter } from 'base-native/list-footer'
+import { ListFooter } from 'touchmade/list-footer'
 
 import copy from '@/copy/list-footer.json'
 
@@ -13,7 +13,7 @@ const tryAgain = changesSettingTo('status', 'loading', 'handleRetry')
 export const listFooterPlayground = createPlayground({
   control: ListFooter,
   apiRows: copy.api,
-  importsByPath: { 'base-native/list-footer': { ListFooter } },
+  importsByPath: { 'touchmade/list-footer': { ListFooter } },
   start: <ListFooter status="idle" onLoadMore={loadMore} onRetry={tryAgain} />,
   dataTypes: { status: 'ListFooterStatus' },
 })

@@ -1,4 +1,4 @@
-import { FoldedPaper } from 'base-native/folded-paper'
+import { FoldedPaper } from 'touchmade/folded-paper'
 
 import copy from '@/copy/folded-paper.json'
 
@@ -11,7 +11,7 @@ export const foldedPaperPlayground = createPlayground({
   control: FoldedPaper,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/folded-paper': { FoldedPaper },
+    'touchmade/folded-paper': { FoldedPaper },
   },
   start: (
     <FoldedPaper

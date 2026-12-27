@@ -1,5 +1,5 @@
-import { OfflineOutbox, type OutboxItem } from 'base-native/offline-outbox'
 import { StyleSheet } from 'react-native'
+import { OfflineOutbox, type OutboxItem } from 'touchmade/offline-outbox'
 
 import copy from '@/copy/offline-outbox.json'
 

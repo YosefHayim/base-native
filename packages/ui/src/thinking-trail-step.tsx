@@ -7,12 +7,12 @@ import {
   StyleSheet,
   View,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { useDirection } from './direction'
 import { canUseNativeDriver } from './native-driver'
 import { ShimmerText } from './shimmer-text'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import {
   SIGN_SIZE,
   type ThinkingStepKind,
@@ -65,7 +65,7 @@ export function ThinkingTrailStep({
   waitingLabel,
   failedLabel,
 }: ThinkingTrailStepProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const looks = useLooks(describeLooks)
   const isRightToLeft = useDirection() == 'rtl' || I18nManager.isRTL
   const [isAddedLater] = useState(isNew)
@@ -96,7 +96,7 @@ export function ThinkingTrailStep({
       {
         translateY: openness.interpolate({
           inputRange: [0, 1],
-          outputRange: [-measureRiseToHeading(theme), 0],
+          outputRange: [-measureRiseToHeading(design), 0],
         }),
       },
       {
@@ -236,13 +236,13 @@ export function pickStackPlace(signPosition: number) {
   return Math.min(signPosition, MOST_STACK_PLACES - 1)
 }
 
-export function readHeadingHeight(theme: Theme) {
-  return theme.controlHeightSmall
+export function readHeadingHeight(design: Design) {
+  return design.controlHeightSmall
 }
 
 // A folded trail ends right under its heading, so that is where signs start.
-function measureRiseToHeading(theme: Theme) {
-  const headingMiddle = readHeadingHeight(theme) / 2
+function measureRiseToHeading(design: Design) {
+  const headingMiddle = readHeadingHeight(design) / 2
 
   return headingMiddle + SIGN_SIZE / 2
 }
@@ -278,8 +278,8 @@ const TITLE_LINE_SPACING = 1.5
 const ARRIVE_MILLISECONDS = 420
 const DRAW_MILLISECONDS = 480
 
-function describeLooks(theme: Theme) {
-  const titleLineHeight = theme.labelSize * TITLE_LINE_SPACING
+function describeLooks(design: Design) {
+  const titleLineHeight = design.labelSize * TITLE_LINE_SPACING
 
   const looks = StyleSheet.create({
     window: {
@@ -287,7 +287,7 @@ function describeLooks(theme: Theme) {
     },
     words: {
       paddingTop: (SIGN_SIZE - titleLineHeight) / 2,
-      paddingBottom: theme.dialogGap,
+      paddingBottom: design.dialogGap,
       paddingStart: SIGN_SIZE + 12,
     },
     wordsLast: {
@@ -299,11 +299,11 @@ function describeLooks(theme: Theme) {
       bottom: 0,
       start: (SIGN_SIZE - LINE_WIDTH) / 2,
       width: LINE_WIDTH,
-      backgroundColor: theme.border,
+      backgroundColor: design.border,
     },
     ink: {
       flex: 1,
-      backgroundColor: theme.primaryInk,
+      backgroundColor: design.primaryInk,
       opacity: 0.45,
       transformOrigin: 'top',
     },
@@ -315,29 +315,29 @@ function describeLooks(theme: Theme) {
       flex: 1,
     },
     title: {
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
       fontWeight: '500',
       lineHeight: titleLineHeight,
     },
     titleWaiting: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontWeight: '400',
     },
     end: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize - 1,
+      color: design.mutedForeground,
+      fontSize: design.labelSize - 1,
       fontVariant: ['tabular-nums'],
       lineHeight: titleLineHeight,
     },
     endFailed: {
-      color: theme.destructive,
+      color: design.destructive,
       fontWeight: '500',
     },
     description: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize - 1,
-      lineHeight: (theme.labelSize - 1) * TITLE_LINE_SPACING,
+      color: design.mutedForeground,
+      fontSize: design.labelSize - 1,
+      lineHeight: (design.labelSize - 1) * TITLE_LINE_SPACING,
     },
     signPlace: {
       position: 'absolute',

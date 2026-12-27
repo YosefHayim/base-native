@@ -71,9 +71,9 @@
   "compactName": "Horizontal",
   "arrivedName": "Arrived",
   "playgroundLabel": "Train to Lisboa",
-  "installCommand": "npx base-native add journey-line",
-  "manualImport": "import { JourneyLine } from 'base-native/journey-line'",
-  "codeSample": "import { JourneyLine } from 'base-native/journey-line'\n\nconst stops = [\n  { id: 'packed', title: 'Packed', planned: 9 * 60 },\n  { id: 'depot', title: 'Lyon depot', planned: 11 * 60 },\n  { id: 'door', title: 'Your door', planned: 16 * 60, expected: 16 * 60 + 25 },\n]\n\nexport function JourneyLineSample() {\n  return <JourneyLine now={13 * 60} stops={stops} />\n}",
+  "installCommand": "npx touchmade add journey-line",
+  "manualImport": "import { JourneyLine } from 'touchmade/journey-line'",
+  "codeSample": "import { JourneyLine } from 'touchmade/journey-line'\n\nconst stops = [\n  { id: 'packed', title: 'Packed', planned: 9 * 60 },\n  { id: 'depot', title: 'Lyon depot', planned: 11 * 60 },\n  { id: 'door', title: 'Your door', planned: 16 * 60, expected: 16 * 60 + 25 },\n]\n\nexport function JourneyLineSample() {\n  return <JourneyLine now={13 * 60} stops={stops} />\n}",
   "api": [
     {
       "name": "stops",

@@ -8,6 +8,8 @@ import {
   type ViewInstance,
   type ViewStyle,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { FloatingPanel } from './floating-panel'
 import { ChevronDownMark } from './marks'
@@ -15,8 +17,6 @@ import { ChosenChips } from './multi-select-chips'
 import { type MultiSelectLabels, OptionList } from './multi-select-list'
 import type { MultiSelectOption } from './multi-select-rules'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useWords } from './use-words'
 
 // The app's list of words knows the words of the controls it uses, and no others.
@@ -66,7 +66,7 @@ export function MultiSelect({
   entrance,
 }: MultiSelectProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const frame = useRef<ViewInstance>(null)
   const field = useRef<ViewInstance>(null)
   const [storedValues, setStoredValues] = useState(defaultValue)
@@ -170,7 +170,7 @@ export function MultiSelect({
         )}
 
         <View pointerEvents="none">
-          <ChevronDownMark color={theme.mutedForeground} />
+          <ChevronDownMark color={design.mutedForeground} />
         </View>
       </View>
 
@@ -234,60 +234,60 @@ function listChosenOptions(
 const FIELD_INSET = 4
 const LEAST_LIST_WIDTH = 220
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     frame: {
       width: '100%',
-      gap: theme.captionGap,
+      gap: design.captionGap,
     },
     caption: {
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
       fontWeight: '500',
     },
     field: {
       flexDirection: 'row',
       alignItems: 'center',
-      gap: theme.actionGap,
-      height: theme.controlHeight,
+      gap: design.actionGap,
+      height: design.controlHeight,
       paddingStart: FIELD_INSET,
-      paddingEnd: theme.fieldPaddingHorizontal,
+      paddingEnd: design.fieldPaddingHorizontal,
       borderWidth: 1,
-      borderColor: theme.input,
-      borderRadius: theme.radiusMedium,
+      borderColor: design.input,
+      borderRadius: design.radiusMedium,
       borderCurve: 'continuous',
-      backgroundColor: theme.background,
+      backgroundColor: design.background,
     },
     fieldOpen: {
-      borderColor: theme.ring,
+      borderColor: design.ring,
       boxShadow: [
         {
           offsetX: 0,
           offsetY: 0,
           blurRadius: 0,
-          spreadDistance: theme.focusRingWidth,
-          color: theme.focusRing,
+          spreadDistance: design.focusRingWidth,
+          color: design.focusRing,
         },
       ],
     },
     fieldInvalid: {
-      borderColor: theme.destructive,
+      borderColor: design.destructive,
     },
     fieldDisabled: {
-      opacity: theme.disabledOpacity,
+      opacity: design.disabledOpacity,
     },
     button: {
       ...StyleSheet.absoluteFill,
-      borderRadius: theme.radiusMedium,
+      borderRadius: design.radiusMedium,
     },
     hintPlace: {
       flexGrow: 1,
       flexShrink: 1,
-      paddingStart: theme.fieldPaddingHorizontal - FIELD_INSET,
+      paddingStart: design.fieldPaddingHorizontal - FIELD_INSET,
     },
     hint: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
     },
   })
 

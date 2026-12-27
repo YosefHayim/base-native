@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { EditProfileScreen } from 'base-native/edit-profile-screen'
 import { expect, fn } from 'storybook/test'
+import { EditProfileScreen } from 'touchmade/edit-profile-screen'
 
 import copy from '@/copy/edit-profile-screen.json'
 

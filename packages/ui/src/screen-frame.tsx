@@ -12,10 +12,10 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Icon, type IconName } from './icon'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useRightToLeft } from './use-right-to-left'
 import { useSharedWords } from './use-words'
 
@@ -160,7 +160,7 @@ export function ScreenFrame({
 }
 
 function BackButton({ label, sign, onPress }: BackButtonProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const looks = useLooks(describeLooks)
   const isRightToLeft = useRightToLeft()
   let icon: IconName = 'chevron-left'
@@ -180,7 +180,7 @@ function BackButton({ label, sign, onPress }: BackButtonProps) {
       style={looks.back}
       onPress={onPress}
     >
-      <Icon color={theme.foreground} height={24} name={icon} width={24} />
+      <Icon color={design.foreground} height={24} name={icon} width={24} />
     </Pressable>
   )
 }
@@ -190,11 +190,11 @@ const FOOTER_GAP = 16
 const TOUCH_SIDE = 44
 const WIDEST_CONTENT = 440
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     screen: {
       flex: 1,
-      backgroundColor: theme.background,
+      backgroundColor: design.background,
     },
     bar: {
       height: 52,
@@ -229,14 +229,14 @@ function describeLooks(theme: Theme) {
       gap: 8,
     },
     title: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 30,
       fontWeight: '700',
       letterSpacing: -0.8,
       lineHeight: 36,
     },
     line: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 16,
       lineHeight: 23,
     },
@@ -245,7 +245,7 @@ function describeLooks(theme: Theme) {
       height: StyleSheet.hairlineWidth,
     },
     shownMoreLine: {
-      backgroundColor: theme.border,
+      backgroundColor: design.border,
     },
     footer: {
       width: '100%',

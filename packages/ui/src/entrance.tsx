@@ -9,10 +9,9 @@ import {
   type ViewProps,
   type ViewStyle,
 } from 'react-native'
-
+import { useDesign } from './design-provider'
 import { canUseNativeDriver } from './native-driver'
 import { sharedDirection } from './shared-direction'
-import { useTheme } from './theme-provider'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 
 export const entrancePresets = [
@@ -73,14 +72,14 @@ interface MovementMoment {
   isRightToLeft: boolean
 }
 
-// Without a preset of its own it is the entrance of the theme.
+// Without a preset of its own it is the entrance of the design.
 export function Entrance({
   children,
   pointerEvents,
   preset,
   style,
 }: EntranceProps) {
-  const { motion } = useTheme()
+  const { motion } = useDesign()
   const isMotionReduced = useReducedMotion()
   const timeScale = useTimeScale()
   const isRightToLeft = useIsRightToLeft()

@@ -1,4 +1,6 @@
-import { Button } from 'base-native/button'
+import { useState } from 'react'
+import { StyleSheet, Text, View } from 'react-native'
+import { Button } from 'touchmade/button'
 import {
   Combobox,
   ComboboxContent,
@@ -6,10 +8,8 @@ import {
   ComboboxInput,
   ComboboxItem,
   ComboboxList,
-} from 'base-native/combobox'
-import { theme } from 'base-native/theme'
-import { useState } from 'react'
-import { StyleSheet, Text, View } from 'react-native'
+} from 'touchmade/combobox'
+import { design } from 'touchmade/design'
 
 import copy from '@/copy/combobox.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
@@ -75,13 +75,13 @@ function readAskLabel(isAsked: boolean, reviewer: string | null) {
 
 const looks = StyleSheet.create({
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
     letterSpacing: -0.4,
   },
   line: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
     lineHeight: 19,
   },

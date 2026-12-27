@@ -1,9 +1,9 @@
-import { Button, type ButtonVariant } from 'base-native/button'
-import { Masonry } from 'base-native/masonry'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
 import Svg, { Circle, Ellipse, G, Path, Rect } from 'react-native-svg'
+import { Button, type ButtonVariant } from 'touchmade/button'
+import { design } from 'touchmade/design'
+import { Masonry } from 'touchmade/masonry'
 
 import copy from '@/copy/masonry.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
@@ -233,13 +233,13 @@ const looks = StyleSheet.create({
     gap: 4,
   },
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
     letterSpacing: -0.4,
   },
   line: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
   },
   filters: {

@@ -1,8 +1,7 @@
 import { type StyleProp, View, type ViewStyle } from 'react-native'
 import Svg, { Circle, Line } from 'react-native-svg'
-
+import { useDesign } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
-import { useTheme } from './theme-provider'
 
 export type BackgroundPatternVariant = 'grid' | 'dots' | 'circles'
 
@@ -30,7 +29,7 @@ function listCentredOffsets(length: number, spacing: number): number[] {
 }
 
 function BackgroundGrid({ width, height }: PatternBox) {
-  const theme = useTheme()
+  const design = useDesign()
   const horizontalOffsets = listCentredOffsets(height, GRID_SPACING)
   const verticalOffsets = listCentredOffsets(width, GRID_SPACING)
 
@@ -40,7 +39,7 @@ function BackgroundGrid({ width, height }: PatternBox) {
         return (
           <Line
             key={`h-${offset}`}
-            stroke={theme.border}
+            stroke={design.border}
             x1={0}
             x2={width}
             y1={offset}
@@ -52,7 +51,7 @@ function BackgroundGrid({ width, height }: PatternBox) {
         return (
           <Line
             key={`v-${offset}`}
-            stroke={theme.border}
+            stroke={design.border}
             x1={offset}
             x2={offset}
             y1={0}
@@ -65,7 +64,7 @@ function BackgroundGrid({ width, height }: PatternBox) {
 }
 
 function BackgroundDots({ width, height }: PatternBox) {
-  const theme = useTheme()
+  const design = useDesign()
   const dotRadius = 3
   const dotColumns = listCentredOffsets(width, DOT_SPACING)
   const dotRows = listCentredOffsets(height, DOT_SPACING)
@@ -86,7 +85,7 @@ function BackgroundDots({ width, height }: PatternBox) {
             key={`${dot.rowOffset}-${dot.column}`}
             cx={dot.column}
             cy={dot.rowOffset}
-            fill={theme.border}
+            fill={design.border}
             r={dotRadius}
           />
         )
@@ -96,7 +95,7 @@ function BackgroundDots({ width, height }: PatternBox) {
 }
 
 function BackgroundCircles({ width, height }: PatternBox) {
-  const theme = useTheme()
+  const design = useDesign()
   const centerX = width / 2
   const centerY = height / 2
   // Rings run out to the corners, so the whole frame is covered.
@@ -118,7 +117,7 @@ function BackgroundCircles({ width, height }: PatternBox) {
         cy={centerY}
         fill="none"
         r={radius}
-        stroke={theme.border}
+        stroke={design.border}
       />
     )
   }

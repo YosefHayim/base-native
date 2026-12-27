@@ -31,9 +31,9 @@
   "pausedName": "Starts paused",
   "pausedApi": "defaultPlaying={false}",
   "playgroundPhotoAddress": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=60",
-  "installCommand": "npx base-native add video-feed",
-  "manualImport": "import { VideoFeed } from 'base-native/video-feed'",
-  "codeSample": "import {\n  type ClipState,\n  type FeedClip,\n  VideoFeed,\n} from 'base-native/video-feed'\nimport { useVideoPlayer, VideoView } from 'expo-video'\nimport { useEffect } from 'react'\nimport { StyleSheet } from 'react-native'\n\ninterface Clip extends FeedClip {\n  address: string\n}\n\ninterface ClipVideoProps {\n  address: string\n  playing: boolean\n}\n\nexport function Clips({ clips }: { clips: Clip[] }) {\n  return <VideoFeed clips={clips} label=\"Clips\" renderClip={drawClip} />\n}\n\nfunction drawClip(clip: Clip, { playing }: ClipState) {\n  return <ClipVideo address={clip.address} playing={playing} />\n}\n\nfunction ClipVideo({ address, playing }: ClipVideoProps) {\n  const player = useVideoPlayer(address, function repeat(newPlayer) {\n    newPlayer.loop = true\n  })\n\n  useEffect(\n    function playOrPause() {\n      if (playing) {\n        player.play()\n        return\n      }\n\n      player.pause()\n    },\n    [player, playing],\n  )\n\n  return (\n    <VideoView\n      contentFit=\"cover\"\n      nativeControls={false}\n      player={player}\n      style={StyleSheet.absoluteFill}\n    />\n  )\n}",
+  "installCommand": "npx touchmade add video-feed",
+  "manualImport": "import { VideoFeed } from 'touchmade/video-feed'",
+  "codeSample": "import { useVideoPlayer, VideoView } from 'expo-video'\nimport { useEffect } from 'react'\nimport { StyleSheet } from 'react-native'\nimport {\n  type ClipState,\n  type FeedClip,\n  VideoFeed,\n} from 'touchmade/video-feed'\n\ninterface Clip extends FeedClip {\n  address: string\n}\n\ninterface ClipVideoProps {\n  address: string\n  playing: boolean\n}\n\nexport function Clips({ clips }: { clips: Clip[] }) {\n  return <VideoFeed clips={clips} label=\"Clips\" renderClip={drawClip} />\n}\n\nfunction drawClip(clip: Clip, { playing }: ClipState) {\n  return <ClipVideo address={clip.address} playing={playing} />\n}\n\nfunction ClipVideo({ address, playing }: ClipVideoProps) {\n  const player = useVideoPlayer(address, function repeat(newPlayer) {\n    newPlayer.loop = true\n  })\n\n  useEffect(\n    function playOrPause() {\n      if (playing) {\n        player.play()\n        return\n      }\n\n      player.pause()\n    },\n    [player, playing],\n  )\n\n  return (\n    <VideoView\n      contentFit=\"cover\"\n      nativeControls={false}\n      player={player}\n      style={StyleSheet.absoluteFill}\n    />\n  )\n}",
   "api": [
     {
       "name": "clips",
@@ -148,7 +148,7 @@
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "How it appears. Default: the theme, or else rise."
+      "notes": "How it appears. Default: the design, or else rise."
     }
   ]
 }

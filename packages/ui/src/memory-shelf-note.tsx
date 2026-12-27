@@ -1,11 +1,11 @@
 import { type ComponentRef, useEffect, useId, useRef, useState } from 'react'
 import { Animated, Easing, Pressable, StyleSheet, View } from 'react-native'
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import type { Memory } from './memory-shelf-list'
 import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useTimeScale } from './use-reduced-motion'
 
 interface MemoryNoteProps {
@@ -161,7 +161,7 @@ export function MemoryNote({
 }
 
 export function PaperLight() {
-  const theme = useTheme()
+  const design = useDesign()
   const gradientId = useId()
 
   return (
@@ -169,8 +169,16 @@ export function PaperLight() {
       <Svg height="100%" width="100%">
         <Defs>
           <LinearGradient id={gradientId} x1="0" x2="0" y1="0" y2="1">
-            <Stop offset="0" stopColor={theme.foreground} stopOpacity={0.025} />
-            <Stop offset="1" stopColor={theme.foreground} stopOpacity={0.065} />
+            <Stop
+              offset="0"
+              stopColor={design.foreground}
+              stopOpacity={0.025}
+            />
+            <Stop
+              offset="1"
+              stopColor={design.foreground}
+              stopOpacity={0.065}
+            />
           </LinearGradient>
         </Defs>
         <Rect fill={`url(#${gradientId})`} height="100%" width="100%" />
@@ -206,14 +214,14 @@ function describeTurn(turn: Animated.Value, side: 'front' | 'back') {
   return { opacity, transform: [{ scaleX }] }
 }
 
-function describeNoteLooks(theme: Theme) {
+function describeNoteLooks(design: Design) {
   const looks = StyleSheet.create({
     place: {
       flex: 1,
     },
     press: {
       flexGrow: 1,
-      borderRadius: theme.radiusMedium / 2,
+      borderRadius: design.radiusMedium / 2,
     },
     away: {
       opacity: 0,
@@ -227,9 +235,9 @@ function describeNoteLooks(theme: Theme) {
       borderWidth: 1,
       borderBottomWidth: 0,
       borderStyle: 'dashed',
-      borderColor: theme.input,
-      borderTopStartRadius: theme.radiusMedium / 2,
-      borderTopEndRadius: theme.radiusMedium / 2,
+      borderColor: design.input,
+      borderTopStartRadius: design.radiusMedium / 2,
+      borderTopEndRadius: design.radiusMedium / 2,
     },
     paper: {
       flexGrow: 1,
@@ -241,12 +249,12 @@ function describeNoteLooks(theme: Theme) {
       paddingHorizontal: 12,
       overflow: 'hidden',
       borderWidth: 1,
-      borderColor: theme.border,
-      borderTopStartRadius: theme.radiusMedium / 2,
-      borderTopEndRadius: theme.radiusMedium / 2,
+      borderColor: design.border,
+      borderTopStartRadius: design.radiusMedium / 2,
+      borderTopEndRadius: design.radiusMedium / 2,
       borderBottomStartRadius: 1,
       borderBottomEndRadius: 1,
-      backgroundColor: theme.card,
+      backgroundColor: design.card,
       boxShadow:
         '0 1px 2px rgba(0, 0, 0, 0.08), 0 6px 10px rgba(0, 0, 0, 0.06)',
     },
@@ -259,7 +267,7 @@ function describeNoteLooks(theme: Theme) {
       alignItems: 'center',
       justifyContent: 'center',
       gap: 8,
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
     pauseSign: {
       flexDirection: 'row',
@@ -269,7 +277,7 @@ function describeNoteLooks(theme: Theme) {
       width: 3,
       height: 14,
       borderRadius: 1.5,
-      backgroundColor: theme.mutedForeground,
+      backgroundColor: design.mutedForeground,
     },
     newMark: {
       flexDirection: 'row',
@@ -280,22 +288,22 @@ function describeNoteLooks(theme: Theme) {
       width: 6,
       height: 6,
       borderRadius: 3,
-      backgroundColor: theme.primary,
+      backgroundColor: design.primary,
     },
     newWord: {
-      color: theme.primaryInk,
+      color: design.primaryInk,
       fontSize: 11,
       fontWeight: '600',
     },
     words: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 15,
       fontWeight: '500',
       letterSpacing: -0.2,
       lineHeight: 20,
     },
     source: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 11,
       lineHeight: 15,
     },

@@ -14,7 +14,7 @@ const poppy = pickPlantDesign('poppy')
 const daysToFlower = 12
 
 function growPoppy(days: number) {
-  return { design: poppy, growth: measureGrowth(days, daysToFlower) }
+  return { plantDesign: poppy, growth: measureGrowth(days, daysToFlower) }
 }
 
 function countOpenFlowers(days: number) {

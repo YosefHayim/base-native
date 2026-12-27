@@ -1,5 +1,5 @@
-import { MapStopPin, MapStops } from 'base-native/map-stops'
 import { View } from 'react-native'
+import { MapStopPin, MapStops } from 'touchmade/map-stops'
 
 import copy from '@/copy/map-stops.json'
 
@@ -15,7 +15,7 @@ export const mapStopsPlayground = createPlayground({
   control: MapStops,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/map-stops': { MapStopPin, MapStops },
+    'touchmade/map-stops': { MapStopPin, MapStops },
     'react-native': { View },
   },
   start: (

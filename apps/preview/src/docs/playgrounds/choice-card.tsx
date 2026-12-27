@@ -1,4 +1,4 @@
-import { ChoiceCardGroup } from 'base-native/choice-card'
+import { ChoiceCardGroup } from 'touchmade/choice-card'
 
 import copy from '@/copy/choice-card.json'
 
@@ -13,7 +13,7 @@ export const choiceCardPlayground = createPlayground({
   control: ChoiceCardGroup,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/choice-card': { ChoiceCardGroup },
+    'touchmade/choice-card': { ChoiceCardGroup },
   },
   start: (
     <ChoiceCardGroup

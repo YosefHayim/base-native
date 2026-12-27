@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { TimePicker } from 'base-native/time-picker'
 import { useState } from 'react'
 import { Text } from 'react-native'
 import { expect, screen } from 'storybook/test'
+import { TimePicker } from 'touchmade/time-picker'
 
 import copy from '@/copy/time-picker.json'
 import { TimePickerShowcase } from '@/pages/time-picker-showcase'

@@ -1,8 +1,8 @@
-import { Button } from 'base-native/button'
-import { theme } from 'base-native/theme'
-import { Typewriter } from 'base-native/typewriter'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
+import { Typewriter } from 'touchmade/typewriter'
 
 import copy from '@/copy/typewriter.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
@@ -54,7 +54,7 @@ export function TypewriterShowcase() {
 
 const looks = StyleSheet.create({
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
     letterSpacing: -0.4,
@@ -66,10 +66,10 @@ const looks = StyleSheet.create({
     paddingVertical: 9,
     borderRadius: 18,
     borderCurve: 'continuous',
-    backgroundColor: theme.primary,
+    backgroundColor: design.primary,
   },
   questionText: {
-    color: theme.primaryForeground,
+    color: design.primaryForeground,
     fontSize: 15,
     lineHeight: 21,
   },

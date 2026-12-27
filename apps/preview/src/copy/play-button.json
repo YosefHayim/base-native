@@ -32,9 +32,9 @@
   "largeApi": "size=\"lg\"",
   "extraLargeName": "Extra large",
   "extraLargeApi": "size=\"xl\"",
-  "installCommand": "npx base-native add play-button",
-  "manualImport": "import { PlayButton } from 'base-native/play-button'",
-  "codeSample": "import { PlayButton } from 'base-native/play-button'\n\nexport function PlayButtonSample() {\n  return <PlayButton />\n}",
+  "installCommand": "npx touchmade add play-button",
+  "manualImport": "import { PlayButton } from 'touchmade/play-button'",
+  "codeSample": "import { PlayButton } from 'touchmade/play-button'\n\nexport function PlayButtonSample() {\n  return <PlayButton />\n}",
   "api": [
     {
       "name": "mark",
@@ -59,7 +59,7 @@
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the theme, or else rise. Plays when it mounts."
+      "notes": "Default: the design, or else rise. Plays when it mounts."
     }
   ]
 }

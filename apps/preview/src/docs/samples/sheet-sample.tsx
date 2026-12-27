@@ -1,5 +1,5 @@
-import { theme } from 'base-native/theme'
 import { StyleSheet, View } from 'react-native'
+import { design } from 'touchmade/design'
 
 import copy from '@/copy/sheet.json'
 
@@ -31,29 +31,29 @@ const looks = StyleSheet.create({
     justifyContent: 'flex-end',
     overflow: 'hidden',
     borderWidth: 1,
-    borderColor: theme.border,
-    borderRadius: theme.radiusLarge,
-    backgroundColor: theme.scrim,
+    borderColor: design.border,
+    borderRadius: design.radiusLarge,
+    backgroundColor: design.scrim,
   },
   sheet: {
     height: '78%',
-    gap: theme.actionGap,
-    paddingTop: theme.actionGap,
-    paddingHorizontal: theme.buttonPaddingSmall,
+    gap: design.actionGap,
+    paddingTop: design.actionGap,
+    paddingHorizontal: design.buttonPaddingSmall,
     borderTopWidth: 1,
-    borderTopStartRadius: theme.radiusExtraLarge,
-    borderTopEndRadius: theme.radiusExtraLarge,
-    borderColor: theme.border,
-    backgroundColor: theme.background,
+    borderTopStartRadius: design.radiusExtraLarge,
+    borderTopEndRadius: design.radiusExtraLarge,
+    borderColor: design.border,
+    backgroundColor: design.background,
   },
   handle: {
     alignSelf: 'center',
     width: 32,
     height: HANDLE_HEIGHT,
     borderRadius: HANDLE_HEIGHT / 2,
-    backgroundColor: theme.ring,
+    backgroundColor: design.ring,
   },
   words: {
-    gap: theme.captionGap,
+    gap: design.captionGap,
   },
 })

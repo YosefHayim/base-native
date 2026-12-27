@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { DetailList } from 'base-native/detail-list'
 import { expect, spyOn } from 'storybook/test'
+import { DetailList } from 'touchmade/detail-list'
 
 import copy from '@/copy/detail-list.json'
 import { DetailListPreview } from '@/pages/detail-list-preview'

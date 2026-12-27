@@ -8,14 +8,14 @@ import {
   type ViewStyle,
 } from 'react-native'
 import { Announcement } from './announcement'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import type { SharedWords } from './language'
 import { MoodSlider } from './mood-slider'
 import { ScreenButton } from './screen-button'
 import { ScreenFrame, type ScreenInsets } from './screen-frame'
 import { ScreenTextArea } from './screen-text-area'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 import { type ScreenAnswer, useScreenSend } from './use-screen-send'
 import { useWords } from './use-words'
 
@@ -261,10 +261,10 @@ function writeCount(lettersLeft: number) {
   return String(lettersLeft)
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     problem: {
-      color: theme.destructive,
+      color: design.destructive,
       fontSize: 15,
       lineHeight: 21,
     },
@@ -276,7 +276,7 @@ function describeLooks(theme: Theme) {
       marginTop: 'auto',
     },
     reviewWords: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 15,
       lineHeight: 21,
       textAlign: 'center',

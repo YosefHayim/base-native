@@ -1,24 +1,4 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { Button } from 'base-native/button'
-import { Dialog } from 'base-native/dialog'
-import { ExpandingCard } from 'base-native/expanding-card'
-import {
-  Menubar,
-  MenubarContent,
-  MenubarItem,
-  MenubarMenu,
-  MenubarTrigger,
-} from 'base-native/menubar'
-import { Popover, PopoverContent, PopoverTrigger } from 'base-native/popover'
-import {
-  Sheet,
-  SheetBody,
-  SheetContent,
-  SheetFooter,
-  SheetHeader,
-  SheetTitle,
-} from 'base-native/sheet'
-import { Toaster, toast } from 'base-native/toast'
 import {
   Dimensions,
   Keyboard,
@@ -38,6 +18,26 @@ import {
   waitFor,
   within,
 } from 'storybook/test'
+import { Button } from 'touchmade/button'
+import { Dialog } from 'touchmade/dialog'
+import { ExpandingCard } from 'touchmade/expanding-card'
+import {
+  Menubar,
+  MenubarContent,
+  MenubarItem,
+  MenubarMenu,
+  MenubarTrigger,
+} from 'touchmade/menubar'
+import { Popover, PopoverContent, PopoverTrigger } from 'touchmade/popover'
+import {
+  Sheet,
+  SheetBody,
+  SheetContent,
+  SheetFooter,
+  SheetHeader,
+  SheetTitle,
+} from 'touchmade/sheet'
+import { Toaster, toast } from 'touchmade/toast'
 
 import copy from '@/copy/dialog.json'
 

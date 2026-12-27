@@ -27,11 +27,11 @@ import {
   readLevel,
 } from './body-map-levels'
 import { englishBodyMapWords as englishWords } from './body-map-words'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { Icon } from './icon'
 import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 import { useTimeScale } from './use-reduced-motion'
 import { useWords } from './use-words'
 
@@ -354,7 +354,7 @@ const BUTTON_SIDE = 24
 const TURN_MILLISECONDS = 620
 const EYE_DISTANCE = 1400
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     frame: {
       alignItems: 'center',
@@ -384,24 +384,24 @@ function describeLooks(theme: Theme) {
       gap: 14,
     },
     turnButton: {
-      minHeight: theme.controlHeightSmall,
+      minHeight: design.controlHeightSmall,
       flexDirection: 'row',
       alignItems: 'center',
-      gap: theme.actionGap,
-      paddingHorizontal: theme.buttonPaddingSmall,
+      gap: design.actionGap,
+      paddingHorizontal: design.buttonPaddingSmall,
       borderWidth: 1,
-      borderColor: theme.border,
+      borderColor: design.border,
       borderRadius: 999,
-      backgroundColor: theme.background,
+      backgroundColor: design.background,
     },
     turnLabel: {
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
       fontWeight: '500',
     },
     sideMark: {
       minWidth: 16,
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 12,
       fontWeight: '600',
       textAlign: 'center',

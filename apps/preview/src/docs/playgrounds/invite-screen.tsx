@@ -1,4 +1,4 @@
-import { InviteScreen } from 'base-native/invite-screen'
+import { InviteScreen } from 'touchmade/invite-screen'
 
 import copy from '@/copy/invite-screen.json'
 import en from '@/en.json'
@@ -16,7 +16,7 @@ const opensScreen = {
 export const inviteScreenPlayground = createPlayground({
   control: InviteScreen,
   apiRows: copy.api,
-  importsByPath: { 'base-native/invite-screen': { InviteScreen } },
+  importsByPath: { 'touchmade/invite-screen': { InviteScreen } },
   isScreen: true,
   start: (
     <InviteScreen

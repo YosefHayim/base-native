@@ -1,4 +1,4 @@
-import { SearchBar } from 'base-native/search-bar'
+import { SearchBar } from 'touchmade/search-bar'
 
 import copy from '@/copy/search-bar.json'
 
@@ -10,7 +10,7 @@ import {
 export const searchBarPlayground = createPlayground({
   control: SearchBar,
   apiRows: copy.api,
-  importsByPath: { 'base-native/search-bar': { SearchBar } },
+  importsByPath: { 'touchmade/search-bar': { SearchBar } },
   start: (
     <SearchBar
       value=""

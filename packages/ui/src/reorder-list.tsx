@@ -20,6 +20,8 @@ import {
   type ViewStyle,
 } from 'react-native'
 import { isScreenReaderClick } from './confirm-slider'
+import type { Design } from './design'
+import { prepareLooks, useLooks, useVibration } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import {
   readFingerOnScreen,
@@ -50,8 +52,6 @@ import {
   type ReorderMove,
 } from './reorder-list-words'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useVibration } from './theme-provider'
 import { useWords } from './use-words'
 
 export type { ReorderListItem, ReorderListLayout, ReorderMove }
@@ -767,7 +767,7 @@ function keepTouch() {
   return false
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     outside: {
       width: '100%',
@@ -782,14 +782,14 @@ function describeLooks(theme: Theme) {
       paddingHorizontal: 6,
     },
     disabled: {
-      opacity: theme.disabledOpacity,
+      opacity: design.disabledOpacity,
     },
     spoken: {
       position: 'absolute',
       width: 1,
       height: 1,
       overflow: 'hidden',
-      color: theme.transparent,
+      color: design.transparent,
     },
   })
 

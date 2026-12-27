@@ -1,9 +1,9 @@
-import { Avatar } from 'base-native/avatar'
-import { Button } from 'base-native/button'
-import { KanbanBoard } from 'base-native/kanban-board'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { Avatar } from 'touchmade/avatar'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
+import { KanbanBoard } from 'touchmade/kanban-board'
 
 import copy from '@/copy/kanban-board.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
@@ -67,13 +67,13 @@ const looks = StyleSheet.create({
     gap: 4,
   },
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
     letterSpacing: -0.4,
   },
   quiet: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
     lineHeight: 18,
   },
@@ -81,7 +81,7 @@ const looks = StyleSheet.create({
     gap: 10,
   },
   name: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 14,
     fontWeight: '500',
     letterSpacing: -0.1,

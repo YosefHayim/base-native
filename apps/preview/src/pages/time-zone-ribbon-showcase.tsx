@@ -1,9 +1,9 @@
-import { Button } from 'base-native/button'
-import { CrossFade } from 'base-native/cross-fade'
-import { theme } from 'base-native/theme'
-import { listCitiesOffWork, TimeZoneRibbon } from 'base-native/time-zone-ribbon'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { CrossFade } from 'touchmade/cross-fade'
+import { design } from 'touchmade/design'
+import { listCitiesOffWork, TimeZoneRibbon } from 'touchmade/time-zone-ribbon'
 
 import copy from '@/copy/time-zone-ribbon.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
@@ -106,13 +106,13 @@ const looks = StyleSheet.create({
     gap: 4,
   },
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
     letterSpacing: -0.4,
   },
   date: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
   },
   footer: {
@@ -123,13 +123,13 @@ const looks = StyleSheet.create({
     justifyContent: 'center',
   },
   answer: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 14,
     lineHeight: 20,
     textAlign: 'center',
   },
   goodAnswer: {
-    color: theme.foreground,
+    color: design.foreground,
     fontWeight: '600',
   },
 })

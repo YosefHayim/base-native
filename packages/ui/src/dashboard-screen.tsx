@@ -42,6 +42,8 @@ import {
   TaskLines,
   type TaskWords,
 } from './dashboard-screen-tasks'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Icon } from './icon'
 import type { SharedWords } from './language'
 import { MovingNumber } from './moving-number'
@@ -50,8 +52,6 @@ import type { ScreenInsets } from './screen-frame'
 import { ScreenRowArrow } from './screen-row'
 import { Skeleton } from './skeleton'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { type ScreenAnswer, useScreenSend } from './use-screen-send'
 import { useWords } from './use-words'
 
@@ -173,7 +173,7 @@ export function DashboardScreen({
   onStart,
 }: DashboardScreenProps) {
   const words = useWords('dashboardScreen', englishWords, ownWords)
-  const theme = useTheme()
+  const design = useDesign()
   const looks = useLooks(describeLooks)
   const { doneTasks, taskProblem, finishTask } = useDoneTasks(
     listAllTasks(parts),
@@ -222,7 +222,7 @@ export function DashboardScreen({
     refreshControl = (
       <RefreshControl
         refreshing={refreshing.isSending}
-        tintColor={theme.mutedForeground}
+        tintColor={design.mutedForeground}
         onRefresh={refresh}
       />
     )
@@ -654,7 +654,7 @@ interface StaleLineProps {
 
 // Old numbers are better than none, as long as they say how old they are.
 function StaleLine({ reason, updatedAt, words, onRetry }: StaleLineProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const looks = useLooks(describeLooks)
   let sentence = reason
 
@@ -664,7 +664,12 @@ function StaleLine({ reason, updatedAt, words, onRetry }: StaleLineProps) {
 
   return (
     <View accessibilityLiveRegion="polite" style={looks.stale}>
-      <Icon color={theme.mutedForeground} height={18} name="cloud" width={18} />
+      <Icon
+        color={design.mutedForeground}
+        height={18}
+        name="cloud"
+        width={18}
+      />
       <Text style={looks.staleWords}>{sentence}</Text>
       {onRetry != null && (
         <RetryButton label={words.tryAgain} onPress={onRetry} />
@@ -696,11 +701,11 @@ function RetryButton({ label, onPress }: RetryButtonProps) {
 const TOUCH_SIDE = 44
 const SIDE_GAP = 24
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     screen: {
       flex: 1,
-      backgroundColor: theme.background,
+      backgroundColor: design.background,
     },
     scroll: {
       flex: 1,
@@ -728,14 +733,14 @@ function describeLooks(theme: Theme) {
       gap: 1,
     },
     greeting: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 17,
       fontWeight: '600',
       letterSpacing: -0.2,
       lineHeight: 23,
     },
     line: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 15,
       lineHeight: 21,
     },
@@ -768,12 +773,12 @@ function describeLooks(theme: Theme) {
       gap: 4,
     },
     leadingLabel: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 16,
       lineHeight: 22,
     },
     figure: {
-      color: theme.foreground,
+      color: design.foreground,
       fontWeight: '700',
       fontVariant: ['tabular-nums'],
       letterSpacing: -2,
@@ -790,11 +795,11 @@ function describeLooks(theme: Theme) {
       alignItems: 'center',
       gap: 14,
       borderTopWidth: 1,
-      borderColor: theme.border,
+      borderColor: design.border,
     },
     failedWords: {
       flex: 1,
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 16,
       lineHeight: 22,
     },
@@ -807,13 +812,13 @@ function describeLooks(theme: Theme) {
     },
     staleWords: {
       flex: 1,
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 14,
       lineHeight: 20,
     },
     taskProblem: {
       marginTop: 12,
-      color: theme.destructive,
+      color: design.destructive,
       fontSize: 14,
       lineHeight: 20,
     },
@@ -824,14 +829,14 @@ function describeLooks(theme: Theme) {
       justifyContent: 'center',
     },
     retryWords: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 14,
       fontWeight: '600',
       lineHeight: 20,
     },
     updated: {
       marginTop: 28,
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 13,
       lineHeight: 18,
     },
@@ -841,7 +846,7 @@ function describeLooks(theme: Theme) {
       paddingVertical: 48,
     },
     emptyTitle: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 28,
       fontWeight: '700',
       letterSpacing: -0.7,
@@ -849,7 +854,7 @@ function describeLooks(theme: Theme) {
     },
     emptyLine: {
       marginTop: 10,
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 16,
       lineHeight: 23,
     },
@@ -867,7 +872,7 @@ function describeLooks(theme: Theme) {
     waitingFigure: {
       width: 210,
       height: 56,
-      borderRadius: theme.radiusLarge,
+      borderRadius: design.radiusLarge,
     },
     waitingLine: {
       width: 168,

@@ -7,11 +7,10 @@ import {
   useAnimatedValue,
   View,
 } from 'react-native'
-
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 import { useTimeScale } from './use-reduced-motion'
 
 export interface ChangeAction {
@@ -82,7 +81,7 @@ export function ChangeLine({ title, words, actions }: ChangeLineProps) {
   )
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     place: {
       position: 'absolute',
@@ -99,10 +98,10 @@ function describeLooks(theme: Theme) {
       alignItems: 'center',
       paddingStart: 14,
       paddingEnd: 4,
-      borderRadius: theme.radiusNotice,
+      borderRadius: design.radiusNotice,
       borderCurve: 'continuous',
-      backgroundColor: theme.foreground,
-      boxShadow: theme.panelShadow,
+      backgroundColor: design.foreground,
+      boxShadow: design.panelShadow,
     },
     words: {
       flexShrink: 1,
@@ -110,13 +109,13 @@ function describeLooks(theme: Theme) {
       paddingEnd: 6,
     },
     title: {
-      color: theme.background,
+      color: design.background,
       fontSize: 13,
       fontWeight: '600',
       lineHeight: 17,
     },
     detail: {
-      color: theme.background,
+      color: design.background,
       fontSize: 12,
       fontVariant: ['tabular-nums'],
       lineHeight: 16,
@@ -129,7 +128,7 @@ function describeLooks(theme: Theme) {
       paddingHorizontal: 10,
     },
     label: {
-      color: theme.background,
+      color: design.background,
       fontSize: 13,
       fontWeight: '600',
       textDecorationLine: 'underline',

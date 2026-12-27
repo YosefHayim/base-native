@@ -1,6 +1,6 @@
-import { ScratchCard } from 'base-native/scratch-card'
-import { theme } from 'base-native/theme'
 import { StyleSheet, Text } from 'react-native'
+import { design } from 'touchmade/design'
+import { ScratchCard } from 'touchmade/scratch-card'
 
 import copy from '@/copy/scratch-card.json'
 
@@ -35,14 +35,14 @@ const looks = StyleSheet.create({
     alignSelf: 'center',
   },
   big: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
     letterSpacing: -0.5,
     textAlign: 'center',
   },
   small: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
     textAlign: 'center',
   },

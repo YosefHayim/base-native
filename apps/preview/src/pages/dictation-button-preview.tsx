@@ -1,7 +1,7 @@
-import { DictationButton } from 'base-native/dictation-button'
-import { Textarea } from 'base-native/textarea'
 import { useState } from 'react'
 import { StyleSheet, View } from 'react-native'
+import { DictationButton } from 'touchmade/dictation-button'
+import { Textarea } from 'touchmade/textarea'
 
 import copy from '@/copy/dictation-button.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

@@ -1,5 +1,5 @@
 import { Path } from 'react-native-svg'
-
+import { useDesign } from './design-provider'
 import { GroundShadow, SHADE, Surface } from './illustration-light'
 import {
   type Moves,
@@ -34,7 +34,6 @@ import {
   Moving,
   type SceneProps,
 } from './illustration-stage'
-import { useTheme } from './theme-provider'
 
 const PRINTER_FOOT = { x: 140, y: 172 }
 const SLOT_MIDDLE = { x: 136, y: 131 }
@@ -177,24 +176,24 @@ function ReceiptPicture({
 }
 
 function PrinterTop() {
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <Drawing>
-      <Surface color={theme.border} light={[0.7, 0.15]} path={SHOULDER} />
-      <Surface color={theme.border} light={[0.6, 0.14]} path={TOP} />
+      <Surface color={design.border} light={[0.7, 0.15]} path={SHOULDER} />
+      <Surface color={design.border} light={[0.6, 0.14]} path={TOP} />
       <Path d={SLOT} fill={SHADE} fillOpacity={0.6} />
     </Drawing>
   )
 }
 
 function PrinterFront() {
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <Drawing>
-      <Surface color={theme.border} light={[0.7, 0.3]} path={SHOULDER_FRONT} />
-      <Surface color={theme.border} light={[0.6, 0.3]} path={TOP_FRONT} />
+      <Surface color={design.border} light={[0.7, 0.3]} path={SHOULDER_FRONT} />
+      <Surface color={design.border} light={[0.6, 0.3]} path={TOP_FRONT} />
       <Path
         d={SLOT_FRONT}
         stroke={SHADE}
@@ -203,13 +202,13 @@ function PrinterFront() {
         strokeWidth={1.8}
       />
       <Surface
-        color={theme.border}
+        color={design.border}
         direction="across"
         light={SIDE_LIGHT}
         path={BODY}
       />
       <Surface
-        color={theme.border}
+        color={design.border}
         direction="across"
         light={BEVEL_LIGHT}
         path={BEVEL}
@@ -219,11 +218,11 @@ function PrinterFront() {
 }
 
 function Button() {
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <Drawing>
-      <Surface color={theme.switchTrack} light={[0.4, 0]} path={BUTTON} />
+      <Surface color={design.switchTrack} light={[0.4, 0]} path={BUTTON} />
     </Drawing>
   )
 }
@@ -235,11 +234,11 @@ interface ReceiptProps {
 }
 
 function Receipt({ accent, accentInk, isDetailed }: ReceiptProps) {
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <Drawing>
-      <Surface color={theme.border} light={[0.62, 0.42, 0.2]} path={PAPER} />
+      <Surface color={design.border} light={[0.62, 0.42, 0.2]} path={PAPER} />
       <Surface direction="down" light={[-0.2, -0.02]} path={PAPER_SHADE} />
       <Path
         {...PRINTED_LINE}
@@ -270,7 +269,7 @@ function Receipt({ accent, accentInk, isDetailed }: ReceiptProps) {
       )}
 
       <Surface
-        color={theme.border}
+        color={design.border}
         direction="down"
         light={[0.5, 0.2, -0.08, -0.2]}
         path={CURL}

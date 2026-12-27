@@ -1,10 +1,10 @@
+import { StyleSheet, View } from 'react-native'
 import {
   InputGroup,
   InputGroupAddon,
   InputGroupInput,
   InputGroupText,
-} from 'base-native/input-group'
-import { StyleSheet, View } from 'react-native'
+} from 'touchmade/input-group'
 
 import copy from '@/copy/input-group.json'
 

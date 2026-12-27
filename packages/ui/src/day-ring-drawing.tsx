@@ -11,7 +11,7 @@ import Svg, {
 } from 'react-native-svg'
 import type { DayRange } from './day-ring-time'
 import { DAY_MINUTES, readAngleOfTime, readLength } from './day-ring-time'
-import { useTheme } from './theme-provider'
+import { useDesign } from './design-provider'
 
 interface DayRingDrawingProps {
   range: DayRange
@@ -30,7 +30,7 @@ interface RingArc {
   middle: number
 }
 
-// Light and shadow fall the same way whatever the theme is.
+// Light and shadow fall the same way whatever the design is.
 const SHADOW = '#000000'
 const LIGHT = '#ffffff'
 
@@ -75,7 +75,7 @@ function writeArc({ range, radius, middle }: RingArc): string {
 }
 
 export function DayRingDrawing({ range, side }: DayRingDrawingProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const toneId = `day-ring-tone-${useId().split(':').join('')}`
 
   const middle = side / 2
@@ -122,7 +122,7 @@ export function DayRingDrawing({ range, side }: DayRingDrawingProps) {
         cy={middle}
         fill="none"
         r={radius}
-        stroke={theme.secondary}
+        stroke={design.secondary}
         strokeWidth={BAND_WIDTH + 8}
       />
       <Circle
@@ -157,7 +157,7 @@ export function DayRingDrawing({ range, side }: DayRingDrawingProps) {
           <Line
             key={minute}
             opacity={opacity}
-            stroke={theme.mutedForeground}
+            stroke={design.mutedForeground}
             strokeWidth={1}
             x1={outer.across}
             x2={inner.across}
@@ -173,7 +173,7 @@ export function DayRingDrawing({ range, side }: DayRingDrawingProps) {
 
         return (
           <SvgText
-            fill={theme.mutedForeground}
+            fill={design.mutedForeground}
             fontFamily={NUMBER_FONT}
             fontSize={11}
             fontWeight="500"
@@ -208,7 +208,7 @@ export function DayRingDrawing({ range, side }: DayRingDrawingProps) {
       <Path
         d={band}
         fill="none"
-        stroke={theme.primary}
+        stroke={design.primary}
         strokeLinecap="round"
         strokeWidth={BAND_WIDTH}
       />
@@ -238,7 +238,7 @@ export function DayRingDrawing({ range, side }: DayRingDrawingProps) {
           <Line
             key={minute}
             opacity={0.4}
-            stroke={theme.primaryForeground}
+            stroke={design.primaryForeground}
             strokeLinecap="round"
             strokeWidth={1.5}
             x1={outer.across}

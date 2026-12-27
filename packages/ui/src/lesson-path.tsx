@@ -11,6 +11,7 @@ import {
 import Svg, { Circle, G, Path } from 'react-native-svg'
 
 import { useIsRightToLeft } from './chart-axis'
+import { useDesign } from './design-provider'
 import { LessonPathStop } from './lesson-path-stop'
 import {
   drawHillRing,
@@ -23,7 +24,6 @@ import {
   readTrailPoint,
   STEP_HEIGHT,
 } from './lesson-path-trail'
-import { useTheme } from './theme-provider'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 import { useWords } from './use-words'
 
@@ -172,7 +172,7 @@ export function LessonPath({
 }
 
 function Trail({ steps, walked, width, isWalking }: TrailProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const lastStop = steps.length - 1
   const walker = readTrailPoint(walked, width)
 
@@ -180,22 +180,22 @@ function Trail({ steps, walked, width, isWalking }: TrailProps) {
     <G fill="none" strokeLinecap="round" strokeLinejoin="round">
       <Path
         d={drawTrail({ from: walked, to: lastStop, width })}
-        stroke={theme.switchTrack}
+        stroke={design.switchTrack}
         strokeDasharray="0.1 8"
         strokeWidth={3}
       />
       <Path
         d={drawTrail({ from: 0, to: walked, width })}
-        stroke={theme.primary}
+        stroke={design.primary}
         strokeWidth={3}
       />
       {isWalking && (
         <Circle
           cx={walker.x}
           cy={walker.y}
-          fill={theme.primary}
+          fill={design.primary}
           r={7}
-          stroke={theme.background}
+          stroke={design.background}
           strokeWidth={2.5}
         />
       )}
@@ -206,10 +206,10 @@ function Trail({ steps, walked, width, isWalking }: TrailProps) {
 // Height lines of a map around every test and reward: these are the summits of
 // the way. They lie under the words, so they stay very quiet.
 function Hills({ steps, width }: HillsProps) {
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
-    <G fill="none" stroke={theme.border} strokeWidth={1}>
+    <G fill="none" stroke={design.border} strokeWidth={1}>
       {steps.map(function drawHill(step, index) {
         const stepBefore = steps[index - 1]
 

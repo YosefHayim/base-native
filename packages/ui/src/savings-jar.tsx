@@ -6,6 +6,8 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { type NumberEffect, useNumberEffect } from './moving-number'
 import { canUseNativeDriver } from './native-driver'
 import { NumberTicker, useNumberWriter } from './number-ticker'
@@ -19,8 +21,6 @@ import {
 } from './savings-jar-level'
 import { JarLiquid, useLiquidMotion } from './savings-jar-liquid'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'
 
 export type SavingsJarSize = 'sm' | 'md' | 'lg'
@@ -175,12 +175,12 @@ function useLidMotion(isFull: boolean) {
   return lid
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     frame: {
       alignSelf: 'center',
       alignItems: 'center',
-      gap: theme.dialogGap,
+      gap: design.dialogGap,
     },
     sheet: {
       position: 'absolute',
@@ -196,7 +196,7 @@ function describeLooks(theme: Theme) {
       position: 'absolute',
       start: 0,
       end: 0,
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 12,
       fontVariant: ['tabular-nums'],
       fontWeight: '500',
@@ -211,8 +211,8 @@ function describeLooks(theme: Theme) {
       alignSelf: 'center',
     },
     label: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
       textAlign: 'center',
     },
   })

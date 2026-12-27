@@ -14,7 +14,7 @@ import {
   type BodyMapValue,
   readLevel,
 } from './body-map-levels'
-import { useTheme } from './theme-provider'
+import { useDesign } from './design-provider'
 import { useTimeScale } from './use-reduced-motion'
 
 interface BodyMapFigureProps {
@@ -49,7 +49,7 @@ export function BodyMapFigure({
   touchedAreaId,
   focusedAreaId,
 }: BodyMapFigureProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const outlineId = `body-map-${side}-${useId().replaceAll(':', '')}`
   const outlineClip = `url(#${outlineId})`
   const outline = BODY_OUTLINES[side]
@@ -64,7 +64,7 @@ export function BodyMapFigure({
       </Defs>
 
       <G clipPath={outlineClip}>
-        <Path d={outline} fill={theme.border} />
+        <Path d={outline} fill={design.border} />
 
         {areas.map(function drawAreaColor(area) {
           const level = readLevel({ value, areaId: area.id, levels })
@@ -86,7 +86,7 @@ export function BodyMapFigure({
           return (
             <Path
               d={area.path}
-              fill={theme.foreground}
+              fill={design.foreground}
               fillOpacity={0.07}
               key={area.id}
             />
@@ -112,7 +112,7 @@ export function BodyMapFigure({
               d={line}
               fill="none"
               key={line}
-              stroke={theme.mutedForeground}
+              stroke={design.mutedForeground}
               strokeLinecap="round"
               strokeOpacity={0.4}
               strokeWidth={1.4}
@@ -126,7 +126,7 @@ export function BodyMapFigure({
               d={area.path}
               fill="none"
               key={area.id}
-              stroke={theme.background}
+              stroke={design.background}
               strokeLinejoin="round"
               strokeWidth={2.4}
             />
@@ -146,7 +146,7 @@ export function BodyMapFigure({
 }
 
 function AreaColor({ path, strength }: AreaColorProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const timeScale = useTimeScale()
   const [opacity] = useState(function createOpacity() {
     return new Animated.Value(strength)
@@ -165,7 +165,7 @@ function AreaColor({ path, strength }: AreaColorProps) {
     [opacity, strength, timeScale],
   )
 
-  return <AnimatedFill color={theme.primary} opacity={opacity} path={path} />
+  return <AnimatedFill color={design.primary} opacity={opacity} path={path} />
 }
 
 // A class, because Animated repaints only what it can hold a reference to. It
@@ -182,7 +182,7 @@ class Fill extends Component<FillProps> {
 // contour. Half of its width falls outside and is cut off. A light line inside
 // the dark one keeps it visible on every level.
 function FocusLine({ areaId, side, outlineClip }: FocusLineProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const areaClipId = `body-map-focus-${useId().replaceAll(':', '')}`
   const area = BODY_AREAS[side].find(function isFocused(one) {
     return one.id == areaId
@@ -204,13 +204,13 @@ function FocusLine({ areaId, side, outlineClip }: FocusLineProps) {
         <G clipPath={`url(#${areaClipId})`}>
           <G
             fill="none"
-            stroke={theme.background}
+            stroke={design.background}
             strokeWidth={FOCUS_WIDTH * 2}
           >
             <Path d={area.path} />
             <Path d={BODY_OUTLINES[side]} />
           </G>
-          <G fill="none" stroke={theme.foreground} strokeWidth={FOCUS_WIDTH}>
+          <G fill="none" stroke={design.foreground} strokeWidth={FOCUS_WIDTH}>
             <Path d={area.path} />
             <Path d={BODY_OUTLINES[side]} />
           </G>
@@ -224,7 +224,7 @@ const AnimatedFill = Animated.createAnimatedComponent(Fill)
 
 const VIEW_BOX = `${FIGURE_BOX.left} ${FIGURE_BOX.top} ${FIGURE_BOX.width} ${FIGURE_BOX.height}`
 
-// Shadow falls the same way whatever the theme is. Many thin layers from the
+// Shadow falls the same way whatever the design is. Many thin layers from the
 // edge inwards make the body round, because phones can't blur a drawing.
 const SHADOW = '#000000'
 const SHADE_OPACITY = 0.009

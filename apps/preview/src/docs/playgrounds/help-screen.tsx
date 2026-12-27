@@ -1,4 +1,4 @@
-import { HelpScreen } from 'base-native/help-screen'
+import { HelpScreen } from 'touchmade/help-screen'
 
 import copy from '@/copy/help-screen.json'
 import en from '@/en.json'
@@ -14,7 +14,7 @@ const opensScreen = {
 export const helpScreenPlayground = createPlayground({
   control: HelpScreen,
   apiRows: copy.api,
-  importsByPath: { 'base-native/help-screen': { HelpScreen } },
+  importsByPath: { 'touchmade/help-screen': { HelpScreen } },
   isScreen: true,
   start: (
     <HelpScreen

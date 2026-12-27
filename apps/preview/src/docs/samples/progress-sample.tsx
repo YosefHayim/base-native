@@ -1,6 +1,6 @@
-import { Progress } from 'base-native/progress'
-import { theme } from 'base-native/theme'
 import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { Progress } from 'touchmade/progress'
 
 import copy from '@/copy/progress.json'
 
@@ -16,11 +16,11 @@ export function ProgressSample() {
 const looks = StyleSheet.create({
   plate: {
     alignSelf: 'stretch',
-    gap: theme.captionGap,
+    gap: design.captionGap,
   },
   caption: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
+    color: design.mutedForeground,
+    fontSize: design.labelSize,
   },
 })
 

@@ -1,10 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { Button } from 'base-native/button'
-import { SectionFooter } from 'base-native/section-footer'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 import { expect, waitFor } from 'storybook/test'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
+import { SectionFooter } from 'touchmade/section-footer'
 
 import copy from '@/copy/section-footer.json'
 
@@ -197,15 +197,15 @@ export const CardButtonGroup: Story = {
 
 const looks = StyleSheet.create({
   frame: {
-    width: theme.dialogMaxWidth,
+    width: design.dialogMaxWidth,
   },
   leading: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: theme.actionGap,
+    gap: design.actionGap,
   },
   note: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
+    color: design.mutedForeground,
+    fontSize: design.labelSize,
   },
 })

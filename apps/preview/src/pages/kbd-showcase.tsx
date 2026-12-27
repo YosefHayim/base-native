@@ -1,7 +1,7 @@
-import { Kbd, KbdGroup } from 'base-native/kbd'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { Kbd, KbdGroup } from 'touchmade/kbd'
 
 import copy from '@/copy/kbd.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
@@ -71,7 +71,7 @@ export function KbdShowcase() {
 
 const looks = StyleSheet.create({
   sentence: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 18,
     lineHeight: 27,
   },
@@ -96,10 +96,10 @@ const looks = StyleSheet.create({
     borderRadius: 8,
   },
   activeShortcut: {
-    backgroundColor: theme.secondary,
+    backgroundColor: design.secondary,
   },
   name: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 15,
   },
 })

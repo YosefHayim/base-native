@@ -4,7 +4,7 @@ import {
   ColorPickerHueSlider,
   ColorPickerReadout,
   ColorPickerSwatches,
-} from 'base-native/color-picker'
+} from 'touchmade/color-picker'
 
 import copy from '@/copy/color-picker.json'
 
@@ -18,7 +18,7 @@ export const colorPickerPlayground = createPlayground({
   control: ColorPicker,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/color-picker': {
+    'touchmade/color-picker': {
       ColorPicker,
       ColorPickerField,
       ColorPickerHueSlider,

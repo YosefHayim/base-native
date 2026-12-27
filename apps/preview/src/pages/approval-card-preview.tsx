@@ -1,4 +1,4 @@
-import { ApprovalCard } from 'base-native/approval-card'
+import { ApprovalCard } from 'touchmade/approval-card'
 
 import copy from '@/copy/approval-card.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

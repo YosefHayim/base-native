@@ -9,6 +9,13 @@ import {
   StyleSheet,
   View,
 } from 'react-native'
+import type { Design } from './design'
+import {
+  prepareLooks,
+  useDesign,
+  useLooks,
+  useVibration,
+} from './design-provider'
 import { Icon, type IconName } from './icon'
 import {
   isPulledToTheEnd,
@@ -19,13 +26,6 @@ import {
 } from './inbox-swipe'
 import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
-import type { Theme } from './theme'
-import {
-  prepareLooks,
-  useLooks,
-  useTheme,
-  useVibration,
-} from './theme-provider'
 import { useTimeScale } from './use-reduced-motion'
 import { useRightToLeft } from './use-right-to-left'
 
@@ -306,11 +306,11 @@ interface StartMarkProps {
 // Turns to the accent once letting go does something.
 function StartMark({ action, isReady, pull }: StartMarkProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
-  let ink = theme.secondaryForeground
+  const design = useDesign()
+  let ink = design.secondaryForeground
 
   if (isReady) {
-    ink = theme.primaryForeground
+    ink = design.primaryForeground
   }
 
   const opacity = pull.interpolate({
@@ -388,11 +388,11 @@ interface EndButtonProps {
 
 function EndButton({ action, isMain, isHidden, onAct }: EndButtonProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
-  let ink = theme.secondaryForeground
+  const design = useDesign()
+  let ink = design.secondaryForeground
 
   if (isMain) {
-    ink = theme.primaryForeground
+    ink = design.primaryForeground
   }
 
   function act() {
@@ -455,28 +455,28 @@ const DRAG_SLOP = 8
 const SETTLE_MILLISECONDS = 220
 const WAY_BACK_MILLISECONDS = 400
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     row: {
       overflow: 'hidden',
       touchAction: 'pan-y',
     },
     face: {
-      backgroundColor: theme.background,
+      backgroundColor: design.background,
     },
     startSide: {
       ...StyleSheet.absoluteFill,
       flexDirection: 'row',
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
     endSide: {
       ...StyleSheet.absoluteFill,
       flexDirection: 'row',
       justifyContent: 'flex-end',
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
     mainButton: {
-      backgroundColor: theme.primary,
+      backgroundColor: design.primary,
     },
     button: {
       width: BUTTON_WIDTH,

@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { Button } from 'base-native/button'
-import { ExpandingCard } from 'base-native/expanding-card'
 import { useState } from 'react'
 import { View } from 'react-native'
 import { expect, screen, waitFor, within } from 'storybook/test'
+import { Button } from 'touchmade/button'
+import { ExpandingCard } from 'touchmade/expanding-card'
 
 import copy from '@/copy/expanding-card.json'
 import { ExpandingCardPreview } from '@/pages/expanding-card-preview'

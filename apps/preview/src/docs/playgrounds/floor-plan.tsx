@@ -1,4 +1,4 @@
-import { FloorPlan } from 'base-native/floor-plan'
+import { FloorPlan } from 'touchmade/floor-plan'
 
 import copy from '@/copy/floor-plan.json'
 
@@ -13,7 +13,7 @@ export const floorPlanPlayground = createPlayground({
   control: FloorPlan,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/floor-plan': { FloorPlan },
+    'touchmade/floor-plan': { FloorPlan },
   },
   start: (
     <FloorPlan

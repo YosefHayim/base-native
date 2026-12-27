@@ -54,9 +54,9 @@
       "subject": "Ticket: June 2, seat 24A"
     }
   ],
-  "installCommand": "npx base-native add selection-bar",
-  "manualImport": "import { SelectionBar } from 'base-native/selection-bar'",
-  "codeSample": "import { SelectionBar } from 'base-native/selection-bar'\nimport { useState } from 'react'\n\nexport function SelectionBarSample() {\n  const [count, setCount] = useState(3)\n\n  function clearSelection() {\n    setCount(0)\n  }\n\n  return (\n    <SelectionBar\n      actions={[\n        { id: 'share', label: 'Share', icon: 'share' },\n        { id: 'delete', label: 'Delete', icon: 'delete', variant: 'destructive' },\n      ]}\n      count={count}\n      onClear={clearSelection}\n    />\n  )\n}",
+  "installCommand": "npx touchmade add selection-bar",
+  "manualImport": "import { SelectionBar } from 'touchmade/selection-bar'",
+  "codeSample": "import { useState } from 'react'\nimport { SelectionBar } from 'touchmade/selection-bar'\n\nexport function SelectionBarSample() {\n  const [count, setCount] = useState(3)\n\n  function clearSelection() {\n    setCount(0)\n  }\n\n  return (\n    <SelectionBar\n      actions={[\n        { id: 'share', label: 'Share', icon: 'share' },\n        { id: 'delete', label: 'Delete', icon: 'delete', variant: 'destructive' },\n      ]}\n      count={count}\n      onClear={clearSelection}\n    />\n  )\n}",
   "api": [
     {
       "name": "count",

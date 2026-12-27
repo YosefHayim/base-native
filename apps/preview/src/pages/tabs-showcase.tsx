@@ -1,6 +1,6 @@
-import { Tabs, TabsContent, TabsList, TabsTrigger } from 'base-native/tabs'
-import { theme } from 'base-native/theme'
 import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from 'touchmade/tabs'
 
 import copy from '@/copy/tabs.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
@@ -61,13 +61,13 @@ const looks = StyleSheet.create({
     gap: 2,
   },
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
     letterSpacing: -0.4,
   },
   summary: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
   },
   list: {
@@ -78,13 +78,13 @@ const looks = StyleSheet.create({
     paddingTop: 4,
   },
   line: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 15,
     lineHeight: 22,
     paddingVertical: 8,
   },
   lineAbove: {
     borderTopWidth: 1,
-    borderTopColor: theme.border,
+    borderTopColor: design.border,
   },
 })

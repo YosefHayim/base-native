@@ -1,6 +1,6 @@
-import { Glass } from 'base-native/glass'
-import { ItemDescription, ItemTitle } from 'base-native/item'
-import { MovingBackground } from 'base-native/moving-background'
+import { Glass } from 'touchmade/glass'
+import { ItemDescription, ItemTitle } from 'touchmade/item'
+import { MovingBackground } from 'touchmade/moving-background'
 
 import copy from '@/copy/glass.json'
 
@@ -12,9 +12,9 @@ export const glassPlayground = createPlayground({
   control: Glass,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/glass': { Glass },
-    'base-native/item': { ItemDescription, ItemTitle },
-    'base-native/moving-background': { MovingBackground },
+    'touchmade/glass': { Glass },
+    'touchmade/item': { ItemDescription, ItemTitle },
+    'touchmade/moving-background': { MovingBackground },
   },
   start: (
     <MovingBackground color="#0f766e" style={screenSize} variant="lines">

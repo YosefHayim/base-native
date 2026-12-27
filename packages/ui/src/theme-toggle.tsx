@@ -9,15 +9,15 @@ import {
   type ViewStyle,
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
-import { drawSunAndMoon } from './sun-and-moon'
-import { Text } from './text'
-import type { Theme } from './theme'
+import type { Design } from './design'
 import {
   prepareLooks,
+  useDesign,
   useLooks,
-  useTheme,
   useVibration,
-} from './theme-provider'
+} from './design-provider'
+import { drawSunAndMoon } from './sun-and-moon'
+import { Text } from './text'
 import type { ThemeSpread } from './theme-spreads'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 import { type ThemeMode, useThemeSpread } from './use-theme-spread'
@@ -125,7 +125,7 @@ function describeStateOnPhone(stateLabel: string) {
 }
 
 function SunAndMoon({ colorMode }: SunAndMoonProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const isMotionReduced = useReducedMotion()
   const timeScale = useTimeScale()
   const isSettled = useRef(false)
@@ -187,13 +187,13 @@ function SunAndMoon({ colorMode }: SunAndMoonProps) {
     <Svg fill="none" height={16} viewBox="0 0 16 16" width={16}>
       <Path
         d={drawing.disc}
-        stroke={theme.foreground}
+        stroke={design.foreground}
         strokeLinejoin="round"
         strokeWidth={1.5}
       />
       <Path
         d={drawing.rays}
-        stroke={theme.foreground}
+        stroke={design.foreground}
         strokeLinecap="round"
         strokeWidth={drawing.rayWidth}
       />
@@ -204,17 +204,17 @@ function SunAndMoon({ colorMode }: SunAndMoonProps) {
 const TURN_MILLISECONDS = 520
 const SETTLE_MILLISECONDS = 100
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     hit: {
-      width: theme.controlHeightSmall,
-      height: theme.controlHeightSmall,
+      width: design.controlHeightSmall,
+      height: design.controlHeightSmall,
       alignItems: 'center',
       justifyContent: 'center',
-      borderRadius: theme.radiusMedium,
+      borderRadius: design.radiusMedium,
       borderWidth: 1,
-      borderColor: theme.border,
-      backgroundColor: theme.background,
+      borderColor: design.border,
+      backgroundColor: design.background,
     },
     stateLabel: {
       display: 'none',

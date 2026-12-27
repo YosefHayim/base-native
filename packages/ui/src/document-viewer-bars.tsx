@@ -8,13 +8,13 @@ import {
 } from 'react-native'
 
 import { Announcement } from './announcement'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { readTypedPage } from './document-viewer-rules'
 import type { DocumentViewerLabels } from './document-viewer-words'
 import { Icon, type IconName } from './icon'
 import { Spinner } from './spinner'
 import { Text, TextInput } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
 interface TitleBarProps {
   title: string
@@ -68,7 +68,7 @@ export function SearchRow({
   labels,
 }: SearchRowProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const hasHits = hitCount > 0
   let line = ''
 
@@ -116,7 +116,7 @@ export function SearchRow({
         onChangeText={onSearchChange}
         onSubmitEditing={goOn}
         placeholder={labels.search}
-        placeholderTextColor={theme.mutedForeground}
+        placeholderTextColor={design.mutedForeground}
         returnKeyType="search"
         style={looks.searchField}
         submitBehavior="submit"
@@ -250,7 +250,7 @@ function PageField({
   labels,
 }: PageFieldProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const [typedText, setTypedText] = useState<string | null>(null)
 
   // The field empties, so nobody deletes the old number first.
@@ -283,7 +283,7 @@ function PageField({
           onFocus={startTyping}
           onSubmitEditing={goToTypedPage}
           placeholder={String(pageNumber)}
-          placeholderTextColor={theme.mutedForeground}
+          placeholderTextColor={design.mutedForeground}
           returnKeyType="go"
           style={looks.pageNumber}
           submitBehavior="blurAndSubmit"
@@ -315,7 +315,7 @@ export function ViewerButton({
   onPress,
 }: ViewerButtonProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
 
   function pickLook({ pressed }: PressableStateCallbackType) {
     return [
@@ -335,14 +335,14 @@ export function ViewerButton({
       onPress={onPress}
       style={pickLook}
     >
-      <Icon color={theme.foreground} height={20} name={icon} width={20} />
+      <Icon color={design.foreground} height={20} name={icon} width={20} />
     </Pressable>
   )
 }
 
 const TOUCH_SIDE = 44
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     titleBar: {
       minHeight: 56,
@@ -358,13 +358,13 @@ function describeLooks(theme: Theme) {
       gap: 1,
     },
     title: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 15,
       fontWeight: '600',
       letterSpacing: -0.2,
     },
     description: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 12.5,
     },
     searchRow: {
@@ -374,19 +374,19 @@ function describeLooks(theme: Theme) {
       paddingStart: 16,
       paddingEnd: 6,
       borderTopWidth: 1,
-      borderTopColor: theme.border,
+      borderTopColor: design.border,
     },
     searchField: {
       flex: 1,
       minWidth: 0,
       height: 48,
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 16,
       outlineStyle: 'solid',
       outlineWidth: 0,
     },
     hitLine: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 13,
       fontVariant: ['tabular-nums'],
     },
@@ -396,8 +396,8 @@ function describeLooks(theme: Theme) {
       alignItems: 'center',
       paddingHorizontal: 6,
       borderTopWidth: 1,
-      borderTopColor: theme.border,
-      backgroundColor: theme.background,
+      borderTopColor: design.border,
+      backgroundColor: design.background,
     },
     pageField: {
       flexDirection: 'row',
@@ -415,23 +415,23 @@ function describeLooks(theme: Theme) {
       start: 0,
       end: 0,
       height: TOUCH_SIDE - 12,
-      borderRadius: theme.radiusMedium,
+      borderRadius: design.radiusMedium,
       borderCurve: 'continuous',
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
     pageNumber: {
       position: 'relative',
       width: '100%',
       height: TOUCH_SIDE,
-      borderRadius: theme.radiusMedium,
-      color: theme.foreground,
+      borderRadius: design.radiusMedium,
+      color: design.foreground,
       fontSize: 14,
       fontWeight: '600',
       textAlign: 'center',
       fontVariant: ['tabular-nums'],
     },
     pageCount: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 14,
       fontVariant: ['tabular-nums'],
     },
@@ -449,7 +449,7 @@ function describeLooks(theme: Theme) {
       justifyContent: 'center',
     },
     zoom: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 13,
       fontWeight: '500',
       fontVariant: ['tabular-nums'],
@@ -459,10 +459,10 @@ function describeLooks(theme: Theme) {
       height: TOUCH_SIDE,
       alignItems: 'center',
       justifyContent: 'center',
-      borderRadius: theme.radiusLarge,
+      borderRadius: design.radiusLarge,
     },
     buttonOn: {
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
     buttonPressed: {
       opacity: 0.55,

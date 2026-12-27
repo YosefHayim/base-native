@@ -1,4 +1,4 @@
-import { Calendar } from 'base-native/calendar'
+import { Calendar } from 'touchmade/calendar'
 
 import copy from '@/copy/calendar.json'
 
@@ -12,7 +12,7 @@ const chosenDay = new Date(2027, 2, 14)
 export const calendarPlayground = createPlayground({
   control: Calendar,
   apiRows: copy.api,
-  importsByPath: { 'base-native/calendar': { Calendar } },
+  importsByPath: { 'touchmade/calendar': { Calendar } },
   start: <Calendar value={chosenDay} onValueChange={changesSetting('value')} />,
   leavesOut: ['mode'],
 })

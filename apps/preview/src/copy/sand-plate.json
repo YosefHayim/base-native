@@ -53,9 +53,9 @@
   "loudnessApi": "level={loudness}",
   "sizesName": "Three sizes",
   "sizesApi": "size=\"sm\" | \"md\" | \"lg\"",
-  "installCommand": "npx base-native add sand-plate",
-  "manualImport": "import { SandPlate, type VoiceOrbState } from 'base-native/sand-plate'",
-  "codeSample": "import { SandPlate, type VoiceOrbState } from 'base-native/sand-plate'\nimport { useState } from 'react'\n\ninterface AssistantProps {\n  microphoneLevel: number\n}\n\nexport function Assistant({ microphoneLevel }: AssistantProps) {\n  const [state, setState] = useState<VoiceOrbState>('idle')\n\n  return (\n    <SandPlate\n      level={microphoneLevel}\n      onStateChange={setState}\n      size=\"lg\"\n      state={state}\n    />\n  )\n}",
+  "installCommand": "npx touchmade add sand-plate",
+  "manualImport": "import { SandPlate, type VoiceOrbState } from 'touchmade/sand-plate'",
+  "codeSample": "import { useState } from 'react'\nimport { SandPlate, type VoiceOrbState } from 'touchmade/sand-plate'\n\ninterface AssistantProps {\n  microphoneLevel: number\n}\n\nexport function Assistant({ microphoneLevel }: AssistantProps) {\n  const [state, setState] = useState<VoiceOrbState>('idle')\n\n  return (\n    <SandPlate\n      level={microphoneLevel}\n      onStateChange={setState}\n      size=\"lg\"\n      state={state}\n    />\n  )\n}",
   "api": [
     {
       "name": "state",

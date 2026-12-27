@@ -12,6 +12,8 @@ import {
   type ViewInstance,
   type ViewStyle,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import {
   type FormElement,
@@ -23,8 +25,6 @@ import { readFocusedField, useKeyboardTop } from './keyboard-form-top'
 import type { SharedWords } from './language'
 import { ChevronDownMark, ChevronUpMark } from './marks'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'
 import { useWords } from './use-words'
 
@@ -95,7 +95,7 @@ export function KeyboardForm({
     nextField: nextLabel,
     done: doneLabel,
   })
-  const theme = useTheme()
+  const design = useDesign()
   const isMotionReduced = useReducedMotion()
   const keyboardTop = useKeyboardTop()
 
@@ -166,7 +166,7 @@ export function KeyboardForm({
       block: block.getBoundingClientRect(),
       field: field.getBoundingClientRect(),
       visible: visibleFrame,
-      gap: theme.dialogGap,
+      gap: design.dialogGap,
     })
 
     if (scrollChange == 0) {
@@ -245,7 +245,7 @@ function FormBar({
   onMove,
 }: FormBarProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
 
   function moveBack() {
     onMove(-1)
@@ -275,14 +275,14 @@ function FormBar({
         label={previousLabel}
         onPress={moveBack}
       >
-        <ChevronUpMark color={theme.foreground} size={20} />
+        <ChevronUpMark color={design.foreground} size={20} />
       </MoveButton>
       <MoveButton
         isBlocked={place.index == place.count - 1}
         label={nextLabel}
         onPress={moveOn}
       >
-        <ChevronDownMark color={theme.foreground} size={20} />
+        <ChevronDownMark color={design.foreground} size={20} />
       </MoveButton>
 
       <Text aria-hidden style={looks.place}>
@@ -331,54 +331,54 @@ function MoveButton({ label, isBlocked, onPress, children }: MoveButtonProps) {
 
 const BAR_HEIGHT = 44
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     fill: {
       flex: 1,
       minHeight: 0,
     },
     content: {
-      gap: theme.dialogGap,
-      padding: theme.dialogGap,
+      gap: design.dialogGap,
+      padding: design.dialogGap,
     },
     bar: {
       height: BAR_HEIGHT,
       flexDirection: 'row',
       alignItems: 'center',
-      gap: theme.captionGap,
-      paddingHorizontal: theme.actionGap,
+      gap: design.captionGap,
+      paddingHorizontal: design.actionGap,
       borderTopWidth: 1,
-      borderColor: theme.border,
-      backgroundColor: theme.background,
+      borderColor: design.border,
+      backgroundColor: design.background,
     },
     move: {
       width: 40,
       height: 36,
       alignItems: 'center',
       justifyContent: 'center',
-      borderRadius: theme.radiusMedium,
+      borderRadius: design.radiusMedium,
     },
     moveBlocked: {
       opacity: 0.3,
     },
     pressed: {
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
     place: {
       flex: 1,
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
       fontVariant: ['tabular-nums'],
     },
     done: {
       height: 36,
       justifyContent: 'center',
-      paddingHorizontal: theme.fieldPaddingHorizontal,
-      borderRadius: theme.radiusMedium,
+      paddingHorizontal: design.fieldPaddingHorizontal,
+      borderRadius: design.radiusMedium,
     },
     doneLabel: {
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
       fontWeight: '600',
     },
   })

@@ -1,7 +1,7 @@
-import { HelpScreen, type HelpTried } from 'base-native/help-screen'
-import { ScreenFrame } from 'base-native/screen-frame'
-import { ScreenRow, ScreenRowGroup } from 'base-native/screen-row'
 import { useState } from 'react'
+import { HelpScreen, type HelpTried } from 'touchmade/help-screen'
+import { ScreenFrame } from 'touchmade/screen-frame'
+import { ScreenRow, ScreenRowGroup } from 'touchmade/screen-row'
 
 import copy from '@/copy/help-screen.json'
 import { ComponentPage } from '@/docs/component-page'

@@ -11,6 +11,8 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import type { SharedWords } from './language'
 import { ScreenButton } from './screen-button'
 import { ScreenField } from './screen-field'
@@ -22,8 +24,6 @@ import {
   type UserNameFieldWords,
 } from './screen-user-name-field'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 import { type ScreenAnswer, useScreenSend } from './use-screen-send'
 import { type UserNameCheck, useUserNameCheck } from './use-user-name-check'
 import { useWords } from './use-words'
@@ -411,7 +411,7 @@ function PictureButton({ label, name, picture, onPress }: PictureButtonProps) {
 
 const PICTURE_SIDE = 80
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     picture: {
       alignSelf: 'flex-start',
@@ -420,7 +420,7 @@ function describeLooks(theme: Theme) {
       gap: 16,
     },
     pictureWords: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 16,
       fontWeight: '600',
     },
@@ -431,12 +431,12 @@ function describeLooks(theme: Theme) {
       gap: 14,
     },
     unsaved: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 15,
       lineHeight: 21,
     },
     problem: {
-      color: theme.destructive,
+      color: design.destructive,
       fontSize: 15,
       lineHeight: 21,
     },

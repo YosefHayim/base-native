@@ -1,4 +1,4 @@
-import { KanbanBoard } from 'base-native/kanban-board'
+import { KanbanBoard } from 'touchmade/kanban-board'
 
 import copy from '@/copy/kanban-board.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

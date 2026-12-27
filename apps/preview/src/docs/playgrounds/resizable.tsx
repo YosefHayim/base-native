@@ -1,9 +1,9 @@
-import { ItemTitle } from 'base-native/item'
+import { ItemTitle } from 'touchmade/item'
 import {
   ResizableHandle,
   ResizablePanel,
   ResizablePanelGroup,
-} from 'base-native/resizable'
+} from 'touchmade/resizable'
 
 import copy from '@/copy/resizable.json'
 
@@ -16,8 +16,8 @@ export const resizablePlayground = createPlayground({
   control: ResizablePanelGroup,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/item': { ItemTitle },
-    'base-native/resizable': {
+    'touchmade/item': { ItemTitle },
+    'touchmade/resizable': {
       ResizableHandle,
       ResizablePanel,
       ResizablePanelGroup,

@@ -1,7 +1,7 @@
-import { Icon } from 'base-native/icon'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { Pressable, StyleSheet, Text } from 'react-native'
+import { design } from 'touchmade/design'
+import { Icon } from 'touchmade/icon'
 
 import copy from '@/copy/home.json'
 import { writeClipboardSample } from '@/docs/copy-code-button'
@@ -61,7 +61,7 @@ const looks = StyleSheet.create({
     backgroundColor: docsColors.surface,
   },
   letters: {
-    color: theme.foreground,
+    color: design.foreground,
     fontFamily: pickCodeFont(),
     fontSize: 14,
     fontWeight: '500',

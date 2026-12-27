@@ -1,6 +1,6 @@
-import { ScrollArea } from 'base-native/scroll-area'
-import { theme } from 'base-native/theme'
 import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { ScrollArea } from 'touchmade/scroll-area'
 import copy from '@/copy/scroll-area.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
@@ -36,15 +36,15 @@ const looks = StyleSheet.create({
     width: frameWidth,
     overflow: 'hidden',
     borderWidth: frameBorderWidth,
-    borderColor: theme.border,
-    borderRadius: theme.radiusMedium,
+    borderColor: design.border,
+    borderRadius: design.radiusMedium,
   },
   lines: {
-    padding: theme.dialogGap,
-    gap: theme.captionGap,
+    padding: design.dialogGap,
+    gap: design.captionGap,
   },
   line: {
-    color: theme.foreground,
-    fontSize: theme.bodySize,
+    color: design.foreground,
+    fontSize: design.bodySize,
   },
 })

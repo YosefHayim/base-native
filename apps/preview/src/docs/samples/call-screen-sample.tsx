@@ -1,4 +1,4 @@
-import { CallScreen } from 'base-native/call-screen'
+import { CallScreen } from 'touchmade/call-screen'
 
 import copy from '@/copy/call-screen.json'
 

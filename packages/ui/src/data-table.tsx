@@ -14,10 +14,10 @@ import {
   ToolButton,
   writeCount,
 } from './data-table-toolbar'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 
 export { DataTableGrid } from './data-table-grid'
 export type {
@@ -139,7 +139,7 @@ export function DataTableFooter({ style }: DataTableFooterProps) {
   )
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     table: {
       width: '100%',
@@ -153,8 +153,8 @@ function describeLooks(theme: Theme) {
       paddingStart: 12,
     },
     place: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize - 1,
+      color: design.mutedForeground,
+      fontSize: design.labelSize - 1,
       fontVariant: ['tabular-nums'],
     },
     turns: {

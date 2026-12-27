@@ -13,6 +13,8 @@ import {
 } from 'react-native'
 import { Announcement } from './announcement'
 import { isSendKey } from './chat-input'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import type { SharedWords } from './language'
 import { ArrowUpMark } from './marks'
@@ -31,8 +33,6 @@ import {
   trimMessage,
 } from './mention-input-rules'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useWords } from './use-words'
 
 export type { Mention, MentionMessage, MentionPerson }
@@ -97,7 +97,7 @@ export function MentionInput({
     send: sendLabel,
   })
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const listId = useId()
   const frameRef = useRef<ViewInstance | null>(null)
   const fieldRef = useRef<TextInputInstance | null>(null)
@@ -285,7 +285,7 @@ export function MentionInput({
             style={looks.touchArea}
           >
             <View style={[looks.send, canSend == false && looks.sendEmpty]}>
-              <ArrowUpMark color={pickSendInk(canSend, theme)} size={18} />
+              <ArrowUpMark color={pickSendInk(canSend, design)} size={18} />
             </View>
           </Pressable>
         )}
@@ -377,15 +377,15 @@ function hasMouse(): boolean {
   return host.matchMedia('(hover: hover) and (pointer: fine)').matches
 }
 
-function pickSendInk(canSend: boolean, theme: Theme): string {
+function pickSendInk(canSend: boolean, design: Design): string {
   if (canSend) {
-    return theme.primaryForeground
+    return design.primaryForeground
   }
 
-  return theme.mutedForeground
+  return design.mutedForeground
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     outside: {
       width: '100%',
@@ -396,38 +396,38 @@ function describeLooks(theme: Theme) {
       alignItems: 'flex-end',
       padding: PANEL_PADDING,
       borderWidth: 1,
-      borderColor: theme.input,
-      borderRadius: theme.radiusExtraLarge,
+      borderColor: design.input,
+      borderRadius: design.radiusExtraLarge,
       borderCurve: 'continuous',
-      backgroundColor: theme.background,
+      backgroundColor: design.background,
     },
     focused: {
-      borderColor: theme.ring,
-      boxShadow: `0 0 0 ${theme.focusRingWidth}px ${theme.focusRing}`,
+      borderColor: design.ring,
+      boxShadow: `0 0 0 ${design.focusRingWidth}px ${design.focusRing}`,
     },
     disabled: {
-      opacity: theme.disabledOpacity,
+      opacity: design.disabledOpacity,
     },
     touchArea: {
-      width: readTouchArea(theme),
-      height: readTouchArea(theme),
+      width: readTouchArea(design),
+      height: readTouchArea(design),
       alignItems: 'center',
       justifyContent: 'center',
     },
     send: {
-      width: theme.controlHeight,
-      height: theme.controlHeight,
+      width: design.controlHeight,
+      height: design.controlHeight,
       alignItems: 'center',
       justifyContent: 'center',
-      borderRadius: theme.controlHeight / 2,
-      backgroundColor: theme.primary,
+      borderRadius: design.controlHeight / 2,
+      backgroundColor: design.primary,
     },
     sendEmpty: {
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
     sentWords: {
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
       lineHeight: 20,
     },
     sentName: {

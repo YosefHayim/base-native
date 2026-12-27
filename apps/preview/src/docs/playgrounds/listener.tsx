@@ -1,4 +1,4 @@
-import { Listener } from 'base-native/listener'
+import { Listener } from 'touchmade/listener'
 
 import copy from '@/copy/listener.json'
 
@@ -11,7 +11,7 @@ export const listenerPlayground = createPlayground({
   control: Listener,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/listener': { Listener },
+    'touchmade/listener': { Listener },
   },
   start: (
     <Listener

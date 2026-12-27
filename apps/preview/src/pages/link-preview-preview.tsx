@@ -1,7 +1,7 @@
-import { LinkPreview } from 'base-native/link-preview'
-import { Toggle } from 'base-native/toggle'
 import { useState } from 'react'
 import { StyleSheet, View } from 'react-native'
+import { LinkPreview } from 'touchmade/link-preview'
+import { Toggle } from 'touchmade/toggle'
 
 import copy from '@/copy/link-preview.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

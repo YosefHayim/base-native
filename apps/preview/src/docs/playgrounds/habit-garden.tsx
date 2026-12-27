@@ -1,4 +1,4 @@
-import { HabitGarden } from 'base-native/habit-garden'
+import { HabitGarden } from 'touchmade/habit-garden'
 
 import copy from '@/copy/habit-garden.json'
 
@@ -10,7 +10,7 @@ export const habitGardenPlayground = createPlayground({
   control: HabitGarden,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/habit-garden': { HabitGarden },
+    'touchmade/habit-garden': { HabitGarden },
   },
   start: (
     <HabitGarden

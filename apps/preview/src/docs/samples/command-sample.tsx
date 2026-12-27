@@ -1,5 +1,5 @@
-import { theme } from 'base-native/theme'
 import { StyleSheet, View } from 'react-native'
+import { design } from 'touchmade/design'
 
 import { StillMenu, StillNote, StillRow } from './still-parts'
 
@@ -30,10 +30,10 @@ const looks = StyleSheet.create({
   },
   search: {
     justifyContent: 'center',
-    minHeight: theme.controlHeight,
-    marginBottom: theme.captionGap,
-    paddingHorizontal: theme.actionGap,
+    minHeight: design.controlHeight,
+    marginBottom: design.captionGap,
+    paddingHorizontal: design.actionGap,
     borderBottomWidth: borderWidth,
-    borderColor: theme.border,
+    borderColor: design.border,
   },
 })

@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { LoadingCover } from 'base-native/loading-cover'
 import { StyleSheet, Text, View } from 'react-native'
 import { expect, waitFor } from 'storybook/test'
+import { LoadingCover } from 'touchmade/loading-cover'
 
 import copy from '@/copy/loading-cover.json'
 import { LoadingCoverPreview } from '@/pages/loading-cover-preview'

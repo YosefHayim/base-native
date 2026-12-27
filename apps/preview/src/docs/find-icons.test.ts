@@ -1,4 +1,4 @@
-import type { IconGroup } from 'base-native/icon'
+import type { IconGroup } from 'touchmade/icon'
 import { describe, expect, test } from 'vitest'
 
 import { findIcons } from './find-icons'

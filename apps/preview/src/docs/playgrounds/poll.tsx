@@ -1,4 +1,4 @@
-import { Poll } from 'base-native/poll'
+import { Poll } from 'touchmade/poll'
 
 import copy from '@/copy/poll.json'
 
@@ -12,7 +12,7 @@ const stageWidth = { width: 280 }
 export const pollPlayground = createPlayground({
   control: Poll,
   apiRows: copy.api,
-  importsByPath: { 'base-native/poll': { Poll } },
+  importsByPath: { 'touchmade/poll': { Poll } },
   start: (
     <Poll
       label={copy.showcaseQuestion}

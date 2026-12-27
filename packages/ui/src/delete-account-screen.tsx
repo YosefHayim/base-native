@@ -9,6 +9,8 @@ import {
 } from 'react-native'
 import { Announcement } from './announcement'
 import { DeleteHoldButton, type DeleteHoldWords } from './delete-account-hold'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Icon } from './icon'
 import type { SharedWords } from './language'
 import { useLocale } from './locale'
@@ -16,8 +18,6 @@ import { ScreenButton } from './screen-button'
 import { ScreenFrame, type ScreenInsets } from './screen-frame'
 import { ScreenRow, ScreenRowGroup } from './screen-row'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { type ScreenAnswer, useScreenSend } from './use-screen-send'
 import { useWords } from './use-words'
 
@@ -113,7 +113,7 @@ export function DeleteAccountScreen({
 }: DeleteAccountScreenProps) {
   const words = useWords('deleteAccountScreen', englishWords, ownWords)
   const locale = useLocale(ownLocale)
-  const theme = useTheme()
+  const design = useDesign()
   const looks = useLooks(describeLooks)
   const [reasonId, setReasonId] = useState<string | null>(null)
   const [isDeleted, setIsDeleted] = useState(false)
@@ -219,7 +219,7 @@ export function DeleteAccountScreen({
             line={words.exportLine}
             sign={
               <Icon
-                color={theme.foreground}
+                color={design.foreground}
                 height={22}
                 name="download"
                 width={22}
@@ -313,7 +313,7 @@ function LossCount({ count, label, locale, progress }: LossCountProps) {
   )
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     losses: {
       gap: 6,
@@ -325,7 +325,7 @@ function describeLooks(theme: Theme) {
       columnGap: 10,
     },
     count: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 40,
       fontWeight: '600',
       letterSpacing: -1.4,
@@ -336,10 +336,10 @@ function describeLooks(theme: Theme) {
       fontVariant: ['tabular-nums'],
     },
     countGone: {
-      color: theme.destructive,
+      color: design.destructive,
     },
     lossLabel: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 17,
       lineHeight: 24,
     },
@@ -349,13 +349,13 @@ function describeLooks(theme: Theme) {
       paddingBottom: 8,
     },
     insteadWords: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 15,
       fontWeight: '600',
       lineHeight: 21,
     },
     problem: {
-      color: theme.destructive,
+      color: design.destructive,
       fontSize: 15,
       lineHeight: 21,
     },

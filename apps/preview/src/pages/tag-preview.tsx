@@ -1,7 +1,7 @@
-import { Tag } from 'base-native/tag'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { Tag } from 'touchmade/tag'
 import copy from '@/copy/tag.json'
 import {
   SampleBoard,
@@ -81,6 +81,6 @@ const looks = StyleSheet.create({
   line: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: theme.actionGap,
+    gap: design.actionGap,
   },
 })

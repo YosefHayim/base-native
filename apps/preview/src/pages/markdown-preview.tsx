@@ -1,5 +1,5 @@
-import { Markdown } from 'base-native/markdown'
 import { useState } from 'react'
+import { Markdown } from 'touchmade/markdown'
 
 import copy from '@/copy/markdown.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

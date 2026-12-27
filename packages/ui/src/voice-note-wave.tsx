@@ -11,10 +11,9 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { useDirection } from './direction'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 import { keepBetween } from './voice-note-rules'
 
 // React Native's styles leave out touchAction. React Native Web gives it to the
@@ -407,7 +406,7 @@ export function useIsRightToLeft(): boolean {
 const WAVE_HEIGHT = 36
 const HANDLE_REACH = 22
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     wave: {
       height: WAVE_HEIGHT,
@@ -420,13 +419,13 @@ function describeLooks(theme: Theme) {
       flexShrink: 1,
       marginHorizontal: 0.25,
       borderRadius: 2,
-      backgroundColor: theme.primary,
+      backgroundColor: design.primary,
     },
     aheadBar: {
-      backgroundColor: theme.switchTrack,
+      backgroundColor: design.switchTrack,
     },
     trimmedBar: {
-      backgroundColor: theme.border,
+      backgroundColor: design.border,
     },
     // Room beside the ends, so a handle there is still 44 wide to grab.
     trimTrack: {
@@ -453,7 +452,7 @@ function describeLooks(theme: Theme) {
       width: 2,
       marginStart: -1,
       borderRadius: 1,
-      backgroundColor: theme.foreground,
+      backgroundColor: design.foreground,
     },
     handle: {
       position: 'absolute',
@@ -462,7 +461,7 @@ function describeLooks(theme: Theme) {
       width: 4,
       marginStart: -2,
       borderRadius: 2,
-      backgroundColor: theme.primary,
+      backgroundColor: design.primary,
     },
     slider: {
       position: 'absolute',
@@ -470,11 +469,11 @@ function describeLooks(theme: Theme) {
       bottom: 0,
       start: 0,
       end: 0,
-      borderRadius: theme.radiusMedium,
+      borderRadius: design.radiusMedium,
     },
     focused: {
       borderWidth: 2,
-      borderColor: theme.ring,
+      borderColor: design.ring,
     },
   })
 

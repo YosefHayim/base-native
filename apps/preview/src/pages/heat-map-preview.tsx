@@ -1,4 +1,4 @@
-import { HeatMap } from 'base-native/heat-map'
+import { HeatMap } from 'touchmade/heat-map'
 
 import copy from '@/copy/heat-map.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

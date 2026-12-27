@@ -1,6 +1,6 @@
-import { Button } from 'base-native/button'
-import { Hint } from 'base-native/hint'
 import { useEffect, useState } from 'react'
+import { Button } from 'touchmade/button'
+import { Hint } from 'touchmade/hint'
 
 import copy from '@/copy/hint.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
@@ -28,7 +28,7 @@ function ShownHint() {
 }
 
 export function HintPreview() {
-  useEffect(function installHintTheme() {
+  useEffect(function installHintDesign() {
     installThemeColors()
   }, [])
 

@@ -1,12 +1,12 @@
-import { createThemeStyleSheet } from 'base-native/theme'
+import { createDesignStyleSheet } from 'touchmade/design'
 
-import type { ThemeMode } from 'base-native/theme-toggle'
+import type { ThemeMode } from 'touchmade/theme-toggle'
 
 import { createDocsStyleSheet } from './docs-colors'
 
 function readStoredThemeName(): string | null {
   try {
-    return window.localStorage.getItem('base-native-theme')
+    return window.localStorage.getItem('touchmade-theme')
   } catch (error) {
     console.error({ error })
 
@@ -16,7 +16,7 @@ function readStoredThemeName(): string | null {
 
 function writeStoredThemeName(themeMode: ThemeMode) {
   try {
-    window.localStorage.setItem('base-native-theme', themeMode)
+    window.localStorage.setItem('touchmade-theme', themeMode)
   } catch (error) {
     console.error({ error })
   }
@@ -91,7 +91,7 @@ export function installThemeColors() {
     return
   }
 
-  const current = document.getElementById('bn-theme')
+  const current = document.getElementById('tm-design')
 
   const isPresent = current != null
 
@@ -101,13 +101,13 @@ export function installThemeColors() {
 
   const nextStyle = document.createElement('style')
 
-  nextStyle.id = 'bn-theme'
+  nextStyle.id = 'tm-design'
   nextStyle.textContent = createPageStyleSheet()
   document.head.append(nextStyle)
 }
 
 export function createPageStyleSheet(): string {
-  return createThemeStyleSheet() + createDocsStyleSheet()
+  return createDesignStyleSheet() + createDocsStyleSheet()
 }
 
 // Runs inside the built page before its first drawing, so a reader who chose
@@ -116,7 +116,7 @@ export const applyStoredThemeEarly = `
 document.documentElement.setAttribute('data-theme', 'light')
 
 try {
-  if (localStorage.getItem('base-native-theme') == 'dark') {
+  if (localStorage.getItem('touchmade-theme') == 'dark') {
     document.documentElement.setAttribute('data-theme', 'dark')
     document.documentElement.style.colorScheme = 'dark'
   }

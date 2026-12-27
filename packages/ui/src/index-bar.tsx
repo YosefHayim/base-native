@@ -13,11 +13,11 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useLooks, useVibration } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { IndexBarRail } from './index-bar-rail'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useVibration } from './theme-provider'
 import { useFadeScale } from './use-reduced-motion'
 import { useWords } from './use-words'
 
@@ -425,16 +425,16 @@ function IndexRailLetter({
   )
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     entrance: {
       width: '100%',
     },
     root: {
       alignItems: 'stretch',
-      backgroundColor: theme.background,
-      borderColor: theme.border,
-      borderRadius: theme.radiusMedium,
+      backgroundColor: design.background,
+      borderColor: design.border,
+      borderRadius: design.radiusMedium,
       borderWidth: 1,
       flexDirection: 'row',
       overflow: 'hidden',
@@ -445,32 +445,32 @@ function describeLooks(theme: Theme) {
       flexShrink: 1,
     },
     groupDivider: {
-      borderBottomColor: theme.border,
+      borderBottomColor: design.border,
       borderBottomWidth: 1,
     },
     heading: {
-      backgroundColor: theme.secondary,
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      backgroundColor: design.secondary,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
       fontWeight: '600',
-      paddingHorizontal: theme.fieldPaddingHorizontal,
-      paddingVertical: theme.captionGap,
+      paddingHorizontal: design.fieldPaddingHorizontal,
+      paddingVertical: design.captionGap,
     },
     headingMarked: {
-      color: theme.foreground,
+      color: design.foreground,
     },
     name: {
-      color: theme.foreground,
-      fontSize: theme.labelSize,
-      paddingHorizontal: theme.fieldPaddingHorizontal,
-      paddingVertical: theme.actionGap,
+      color: design.foreground,
+      fontSize: design.labelSize,
+      paddingHorizontal: design.fieldPaddingHorizontal,
+      paddingVertical: design.actionGap,
     },
     railFrame: {
       alignSelf: 'stretch',
-      borderLeftColor: theme.border,
+      borderLeftColor: design.border,
       borderLeftWidth: 1,
       flexShrink: 0,
-      width: theme.controlHeightSmall,
+      width: design.controlHeightSmall,
     },
     rail: {
       flexGrow: 1,
@@ -485,25 +485,25 @@ function describeLooks(theme: Theme) {
       justifyContent: 'center',
     },
     letterHitPressed: {
-      backgroundColor: theme.accent,
+      backgroundColor: design.accent,
     },
     letterPlate: {
       alignItems: 'center',
-      height: theme.controlHeightExtraSmall,
+      height: design.controlHeightExtraSmall,
       justifyContent: 'center',
-      width: theme.controlHeightExtraSmall,
+      width: design.controlHeightExtraSmall,
     },
     letterPlateMarked: {
-      backgroundColor: theme.primary,
-      borderRadius: theme.controlHeightExtraSmall / 2,
+      backgroundColor: design.primary,
+      borderRadius: design.controlHeightExtraSmall / 2,
     },
     letterLabel: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
       fontWeight: '600',
     },
     letterLabelMarked: {
-      color: theme.primaryForeground,
+      color: design.primaryForeground,
     },
   })
 

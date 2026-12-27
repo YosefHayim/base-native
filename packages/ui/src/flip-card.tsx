@@ -8,10 +8,9 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { canUseNativeDriver } from './native-driver'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 import { useTimeScale } from './use-reduced-motion'
 import { useWords } from './use-words'
 
@@ -172,7 +171,7 @@ function CardSide({ children, isHidden }: CardSideProps) {
 const TURN_MILLISECONDS = 480
 const EYE_DISTANCE = 1100
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     frame: {
       alignSelf: 'stretch',
@@ -191,12 +190,12 @@ function describeLooks(theme: Theme) {
       flexGrow: 1,
       minHeight: 160,
       justifyContent: 'center',
-      padding: theme.dialogPadding,
+      padding: design.dialogPadding,
       borderWidth: 1,
-      borderColor: theme.border,
-      borderRadius: theme.radiusExtraLarge,
+      borderColor: design.border,
+      borderRadius: design.radiusExtraLarge,
       borderCurve: 'continuous',
-      backgroundColor: theme.card,
+      backgroundColor: design.card,
     },
     pressArea: {
       position: 'absolute',
@@ -204,7 +203,7 @@ function describeLooks(theme: Theme) {
       bottom: 0,
       start: 0,
       end: 0,
-      borderRadius: theme.radiusExtraLarge,
+      borderRadius: design.radiusExtraLarge,
       borderCurve: 'continuous',
     },
   })

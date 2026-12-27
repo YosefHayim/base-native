@@ -1,4 +1,4 @@
-import { TapeMeasure } from 'base-native/tape-measure'
+import { TapeMeasure } from 'touchmade/tape-measure'
 
 import copy from '@/copy/tape-measure.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

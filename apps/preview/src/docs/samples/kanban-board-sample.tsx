@@ -1,5 +1,5 @@
-import { KanbanBoard } from 'base-native/kanban-board'
 import { StyleSheet } from 'react-native'
+import { KanbanBoard } from 'touchmade/kanban-board'
 
 import copy from '@/copy/kanban-board.json'
 

@@ -1,9 +1,9 @@
 import type { ReactElement, ReactNode } from 'react'
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 
 export type MarkerVariant = 'default' | 'separator' | 'border'
 
@@ -112,28 +112,28 @@ export function MarkerContent({ children, style }: MarkerContentProps) {
 
 const MARKER_RULE_THICKNESS = 1
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     row: {
       width: '100%',
       flexDirection: 'row',
       alignItems: 'center',
-      gap: theme.actionGap,
+      gap: design.actionGap,
     },
     border: {
       borderBottomWidth: MARKER_RULE_THICKNESS,
-      borderBottomColor: theme.border,
-      paddingBottom: theme.actionGap,
+      borderBottomColor: design.border,
+      paddingBottom: design.actionGap,
     },
     rule: {
       flex: 1,
       minWidth: 0,
       height: MARKER_RULE_THICKNESS,
-      backgroundColor: theme.border,
+      backgroundColor: design.border,
     },
     icon: {
-      width: theme.controlHeightExtraSmall,
-      height: theme.controlHeightExtraSmall,
+      width: design.controlHeightExtraSmall,
+      height: design.controlHeightExtraSmall,
       flexShrink: 0,
       alignItems: 'center',
       justifyContent: 'center',
@@ -143,8 +143,8 @@ function describeLooks(theme: Theme) {
       minWidth: 0,
     },
     words: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
     },
   })
 

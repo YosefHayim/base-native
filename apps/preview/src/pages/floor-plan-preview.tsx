@@ -4,7 +4,7 @@ import {
   type FloorOpening,
   FloorPlan,
   type FloorRoom,
-} from 'base-native/floor-plan'
+} from 'touchmade/floor-plan'
 
 import copy from '@/copy/floor-plan.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

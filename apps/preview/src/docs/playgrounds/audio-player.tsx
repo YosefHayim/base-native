@@ -1,4 +1,4 @@
-import { AudioPlayer } from 'base-native/audio-player'
+import { AudioPlayer } from 'touchmade/audio-player'
 
 import copy from '@/copy/audio-player.json'
 
@@ -12,7 +12,7 @@ const playerWidth = { width: 300 }
 export const audioPlayerPlayground = createPlayground({
   control: AudioPlayer,
   apiRows: copy.api,
-  importsByPath: { 'base-native/audio-player': { AudioPlayer } },
+  importsByPath: { 'touchmade/audio-player': { AudioPlayer } },
   start: (
     <AudioPlayer
       chapters={copy.playgroundChapters}

@@ -16,10 +16,10 @@ import {
   BreadcrumbSeparator,
 } from './breadcrumb'
 import { Button } from './button'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 
 export type PageHeaderLayout =
   | 'simple'
@@ -291,23 +291,23 @@ const headerFill = 1
 // With less room than this, the buttons wrap below instead of squeezing text.
 const identityComfortWidth = 280
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     header: {
       alignSelf: 'stretch',
       width: '100%',
       borderBottomWidth: headerBorderWidth,
-      borderBottomColor: theme.border,
-      backgroundColor: theme.background,
+      borderBottomColor: design.border,
+      backgroundColor: design.background,
     },
     banner: {
       height: bannerBandHeight,
       width: '100%',
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
     panel: {
-      gap: theme.dialogGap,
-      padding: theme.dialogPadding,
+      gap: design.dialogGap,
+      padding: design.dialogPadding,
     },
     crumbListCentered: {
       justifyContent: 'center',
@@ -317,7 +317,7 @@ function describeLooks(theme: Theme) {
       flexWrap: 'wrap',
       alignItems: 'center',
       justifyContent: 'space-between',
-      gap: theme.dialogGap,
+      gap: design.dialogGap,
       width: '100%',
     },
     identity: {
@@ -326,20 +326,20 @@ function describeLooks(theme: Theme) {
       flexGrow: headerFill,
       flexShrink: headerFill,
       flexBasis: identityComfortWidth,
-      gap: theme.dialogGap,
+      gap: design.dialogGap,
     },
     titleBlock: {
       flexGrow: headerFill,
       flexShrink: headerFill,
-      gap: theme.captionGap,
+      gap: design.captionGap,
     },
     titleBlockCentered: {
       alignSelf: 'stretch',
-      gap: theme.captionGap,
+      gap: design.captionGap,
     },
     centeredColumn: {
       alignItems: 'center',
-      gap: theme.dialogGap,
+      gap: design.dialogGap,
       width: '100%',
     },
     // On a phone a row wraps only when a second child may shrink as well.
@@ -348,19 +348,19 @@ function describeLooks(theme: Theme) {
       flexDirection: 'row',
       flexWrap: 'wrap',
       alignItems: 'center',
-      gap: theme.actionGap,
+      gap: design.actionGap,
     },
     title: {
-      color: theme.foreground,
-      fontSize: theme.pageTitleSize,
+      color: design.foreground,
+      fontSize: design.pageTitleSize,
       fontWeight: '600',
     },
     centeredLine: {
       textAlign: 'center',
     },
     supporting: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
     },
   })
 

@@ -1,5 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { ButtonGroup, ButtonGroupText } from 'base-native/button-group'
+import { useState } from 'react'
+import { Platform, Pressable, StyleSheet, Text, View } from 'react-native'
+import { expect, fireEvent, screen, waitFor, within } from 'storybook/test'
+import { ButtonGroup, ButtonGroupText } from 'touchmade/button-group'
 import {
   Table,
   TableBody,
@@ -8,10 +11,7 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from 'base-native/table'
-import { useState } from 'react'
-import { Platform, Pressable, StyleSheet, Text, View } from 'react-native'
-import { expect, fireEvent, screen, waitFor, within } from 'storybook/test'
+} from 'touchmade/table'
 
 const TABLE_WIDTH = 340
 

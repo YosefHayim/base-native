@@ -1,6 +1,6 @@
-import { Slider } from 'base-native/slider'
-import { theme } from 'base-native/theme'
 import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { Slider } from 'touchmade/slider'
 
 import copy from '@/copy/slider.json'
 
@@ -22,11 +22,11 @@ const sliderThumb = 40
 const looks = StyleSheet.create({
   plate: {
     alignSelf: 'stretch',
-    gap: theme.captionGap,
+    gap: design.captionGap,
   },
   caption: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
+    color: design.mutedForeground,
+    fontSize: design.labelSize,
   },
 })
 

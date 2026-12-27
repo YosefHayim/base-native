@@ -1,10 +1,10 @@
-import { Avatar, AvatarFallback } from 'base-native/avatar'
-import { Badge } from 'base-native/badge'
-import { Button } from 'base-native/button'
-import { Calendar } from 'base-native/calendar'
-import { Switch } from 'base-native/switch'
-import { theme } from 'base-native/theme'
 import { StyleSheet, Text, View } from 'react-native'
+import { Avatar, AvatarFallback } from 'touchmade/avatar'
+import { Badge } from 'touchmade/badge'
+import { Button } from 'touchmade/button'
+import { Calendar } from 'touchmade/calendar'
+import { design } from 'touchmade/design'
+import { Switch } from 'touchmade/switch'
 
 import copy from '../copy/home.json'
 import { docsColors } from '../docs/docs-colors'
@@ -133,10 +133,10 @@ const looks = StyleSheet.create({
     borderCurve: 'continuous',
     borderWidth: 1,
     borderColor: docsColors.hairline,
-    backgroundColor: theme.background,
+    backgroundColor: design.background,
     boxShadow: docsColors.sheetShadow,
   },
-  // In a roomy theme it is wider than the space between the paddings.
+  // In a roomy design it is wider than the space between the paddings.
   calendar: {
     alignSelf: 'center',
   },
@@ -150,17 +150,17 @@ const looks = StyleSheet.create({
     minWidth: 0,
   },
   name: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 15,
     fontWeight: '600',
   },
   label: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
+    color: design.foreground,
+    fontSize: design.labelSize,
     fontWeight: '500',
   },
   quiet: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
     lineHeight: 19,
   },
@@ -171,7 +171,7 @@ const looks = StyleSheet.create({
     justifyContent: 'space-between',
   },
   price: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontVariant: ['tabular-nums'],
     fontWeight: '600',

@@ -1,5 +1,5 @@
 import type { ChartType } from './chart-scale'
-import type { Theme } from './theme'
+import type { Design } from './design'
 
 // How the bars, dots and squares of one series are filled.
 export type SeriesForm = 'solid' | 'hollow' | 'soft' | 'striped'
@@ -26,20 +26,20 @@ export function readLineDash(seriesIndex: number): string {
   return LINE_DASHES[seriesIndex % LINE_DASHES.length] ?? '0'
 }
 
-// The color that the app gave this series, or one of the theme.
+// The color that the app gave this series, or one of the design.
 export function readSeriesColor(
   seriesIndex: number,
-  theme: Theme,
+  design: Design,
   ownColor?: string,
 ): string {
   const colors = [
-    theme.primaryInk,
-    theme.mutedForeground,
-    theme.foreground,
-    theme.mutedForeground,
+    design.primaryInk,
+    design.mutedForeground,
+    design.foreground,
+    design.mutedForeground,
   ]
 
-  return ownColor ?? colors[seriesIndex % colors.length] ?? theme.primaryInk
+  return ownColor ?? colors[seriesIndex % colors.length] ?? design.primaryInk
 }
 
 export function isDrawnAsLine(type: ChartType): boolean {

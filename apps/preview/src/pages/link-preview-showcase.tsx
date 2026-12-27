@@ -1,9 +1,9 @@
-import { Bubble, BubbleContent } from 'base-native/bubble'
-import { ChatInput } from 'base-native/chat-input'
-import { LinkPreview } from 'base-native/link-preview'
-import { theme } from 'base-native/theme'
 import { useEffect, useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { Bubble, BubbleContent } from 'touchmade/bubble'
+import { ChatInput } from 'touchmade/chat-input'
+import { design } from 'touchmade/design'
+import { LinkPreview } from 'touchmade/link-preview'
 
 import copy from '@/copy/link-preview.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
@@ -154,13 +154,13 @@ const looks = StyleSheet.create({
     gap: 2,
   },
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
     letterSpacing: -0.4,
   },
   members: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
   },
   thread: {
@@ -175,7 +175,7 @@ const looks = StyleSheet.create({
   again: {
     alignSelf: 'center',
     paddingVertical: 6,
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
     fontWeight: '500',
   },

@@ -1,4 +1,4 @@
-import { PieChart, type PieSlice } from 'base-native/pie-chart'
+import { PieChart, type PieSlice } from 'touchmade/pie-chart'
 
 import copy from '@/copy/pie-chart.json'
 

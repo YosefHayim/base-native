@@ -1,5 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { Avatar, AvatarFallback } from 'base-native/avatar'
+import { StyleSheet, Text, View } from 'react-native'
+import { expect, screen, waitFor } from 'storybook/test'
+import { Avatar, AvatarFallback } from 'touchmade/avatar'
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -7,16 +9,14 @@ import {
   BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator,
-} from 'base-native/breadcrumb'
+} from 'touchmade/breadcrumb'
+import { design } from 'touchmade/design'
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from 'base-native/dropdown-menu'
-import { theme } from 'base-native/theme'
-import { StyleSheet, Text, View } from 'react-native'
-import { expect, screen, waitFor } from 'storybook/test'
+} from 'touchmade/dropdown-menu'
 
 import copy from '@/copy/breadcrumb.json'
 
@@ -231,10 +231,10 @@ const looks = StyleSheet.create({
   accountTrigger: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: theme.actionGap,
+    gap: design.actionGap,
   },
   accountName: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
+    color: design.foreground,
+    fontSize: design.labelSize,
   },
 })

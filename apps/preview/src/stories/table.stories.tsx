@@ -1,7 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { Badge } from 'base-native/badge'
-import { Button } from 'base-native/button'
-import { Progress as PortionTrack } from 'base-native/progress'
+import { type ReactNode, useState } from 'react'
+import { Pressable, StyleSheet, Text, View } from 'react-native'
+import { expect } from 'storybook/test'
+import { Badge } from 'touchmade/badge'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
+import { Progress as PortionTrack } from 'touchmade/progress'
 import {
   Table,
   TableBody,
@@ -10,11 +14,7 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from 'base-native/table'
-import { theme } from 'base-native/theme'
-import { type ReactNode, useState } from 'react'
-import { Pressable, StyleSheet, Text, View } from 'react-native'
-import { expect } from 'storybook/test'
+} from 'touchmade/table'
 
 import copy from '@/copy/table.json'
 import { TableEmptyPreview, TableSelectionPreview } from '@/pages/table-preview'
@@ -609,50 +609,50 @@ const progressWidth = 120
 
 const looks = StyleSheet.create({
   stack: {
-    gap: theme.dialogGap,
+    gap: design.dialogGap,
     width: '100%',
     alignItems: 'flex-start',
   },
   note: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
+    color: design.foreground,
+    fontSize: design.labelSize,
   },
   quietNote: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
+    color: design.mutedForeground,
+    fontSize: design.labelSize,
   },
   card: {
-    gap: theme.captionGap,
+    gap: design.captionGap,
     width: '100%',
-    maxWidth: theme.dialogMaxWidth,
-    padding: theme.dialogPadding,
+    maxWidth: design.dialogMaxWidth,
+    padding: design.dialogPadding,
     borderWidth: cardBorderWidth,
-    borderColor: theme.border,
-    borderRadius: theme.radiusLarge,
-    backgroundColor: theme.card,
+    borderColor: design.border,
+    borderRadius: design.radiusLarge,
+    backgroundColor: design.card,
   },
   cardHeading: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: theme.actionGap,
+    gap: design.actionGap,
   },
   cardTitle: {
-    color: theme.foreground,
-    fontSize: theme.titleSize,
+    color: design.foreground,
+    fontSize: design.titleSize,
     fontWeight: '500',
   },
   cardLine: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
+    color: design.mutedForeground,
+    fontSize: design.labelSize,
   },
   actions: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: theme.actionGap,
+    gap: design.actionGap,
   },
   namePress: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
+    color: design.foreground,
+    fontSize: design.labelSize,
     fontWeight: '500',
   },
   progress: {

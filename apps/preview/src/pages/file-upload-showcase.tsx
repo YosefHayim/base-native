@@ -1,9 +1,9 @@
-import { Button } from 'base-native/button'
-import { CrossFade } from 'base-native/cross-fade'
-import { FileUpload, type UploadFile } from 'base-native/file-upload'
-import { theme } from 'base-native/theme'
 import { useEffect, useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { CrossFade } from 'touchmade/cross-fade'
+import { design } from 'touchmade/design'
+import { FileUpload, type UploadFile } from 'touchmade/file-upload'
 
 import copy from '@/copy/file-upload.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
@@ -207,13 +207,13 @@ const looks = StyleSheet.create({
     gap: 2,
   },
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
     letterSpacing: -0.4,
   },
   line: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
   },
 })

@@ -1,4 +1,4 @@
-import { HeatMap } from 'base-native/heat-map'
+import { HeatMap } from 'touchmade/heat-map'
 
 import copy from '@/copy/heat-map.json'
 
@@ -10,7 +10,7 @@ export const heatMapPlayground = createPlayground({
   control: HeatMap,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/heat-map': { HeatMap },
+    'touchmade/heat-map': { HeatMap },
   },
   kinds: {
     min: { type: 'number', least: 0, most: 16, step: 1 },

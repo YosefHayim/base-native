@@ -1,8 +1,8 @@
-import { Button } from 'base-native/button'
-import { RadioTuner } from 'base-native/radio-tuner'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
+import { RadioTuner } from 'touchmade/radio-tuner'
 
 import copy from '@/copy/radio-tuner.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
@@ -63,7 +63,7 @@ export function RadioTunerShowcase() {
 
 const looks = StyleSheet.create({
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
     letterSpacing: -0.4,
@@ -78,12 +78,12 @@ const looks = StyleSheet.create({
     gap: 2,
   },
   song: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 15,
     fontWeight: '600',
   },
   artist: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
   },
 })

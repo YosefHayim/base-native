@@ -1,7 +1,7 @@
-import { Button } from 'base-native/button'
-import { type LoaderShape, ShapeLoader } from 'base-native/shape-loader'
 import { useState } from 'react'
 import { StyleSheet, View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { type LoaderShape, ShapeLoader } from 'touchmade/shape-loader'
 
 import copy from '@/copy/shape-loader.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

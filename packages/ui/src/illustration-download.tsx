@@ -1,5 +1,5 @@
 import { Path } from 'react-native-svg'
-
+import { useDesign } from './design-provider'
 import {
   ARROW_FRONT,
   ARROW_SIDE,
@@ -23,7 +23,6 @@ import {
   Moving,
   type SceneProps,
 } from './illustration-stage'
-import { useTheme } from './theme-provider'
 
 const TRAY_FOOT = { x: 140, y: 192 }
 const ARROW_MIDDLE = { x: 136, y: 100 }
@@ -127,28 +126,28 @@ function DownloadPicture({ accent, isRefused }: SceneProps) {
 }
 
 function TrayWalls() {
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <>
       <Surface
-        color={theme.border}
+        color={design.border}
         direction="across"
         light={[0.3, 0.42, 0.46, 0.42, 0.36, 0.05, -0.16, -0.26]}
         path={TRAY_SIDE}
       />
-      <Surface color={theme.border} light={[0.75, 0.35]} path={TRAY_RIM} />
+      <Surface color={design.border} light={[0.75, 0.35]} path={TRAY_RIM} />
     </>
   )
 }
 
 function TrayInside() {
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <>
       <Surface
-        color={theme.border}
+        color={design.border}
         direction="down"
         light={[-0.16, -0.44]}
         path={TRAY_INSIDE}

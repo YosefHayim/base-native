@@ -1,13 +1,13 @@
-import { Bubble, BubbleContent } from 'base-native/bubble'
-import { Button } from 'base-native/button'
+import { useEffect, useState } from 'react'
+import { StyleSheet, Text, View } from 'react-native'
+import { Bubble, BubbleContent } from 'touchmade/bubble'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
 import {
   type PromptSuggestion,
   PromptSuggestions,
-} from 'base-native/prompt-suggestions'
-import { StreamingText } from 'base-native/streaming-text'
-import { theme } from 'base-native/theme'
-import { useEffect, useState } from 'react'
-import { StyleSheet, Text, View } from 'react-native'
+} from 'touchmade/prompt-suggestions'
+import { StreamingText } from 'touchmade/streaming-text'
 
 import copy from '@/copy/prompt-suggestions.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
@@ -159,14 +159,14 @@ const looks = StyleSheet.create({
     gap: 18,
   },
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 22,
     fontWeight: '600',
     letterSpacing: -0.4,
     lineHeight: 30,
   },
   line: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 22,
     fontWeight: '600',
     letterSpacing: -0.4,

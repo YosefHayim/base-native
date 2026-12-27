@@ -1,7 +1,7 @@
-import { Glass, type GlassVariant } from 'base-native/glass'
-import { theme } from 'base-native/theme'
 import type { ReactNode } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { Glass, type GlassVariant } from 'touchmade/glass'
 
 import copy from '@/copy/glass.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
@@ -120,13 +120,13 @@ const looks = StyleSheet.create({
     margin: 14,
   },
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 17,
     fontWeight: '600',
     letterSpacing: -0.2,
   },
   line: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 14,
   },
   bar: {

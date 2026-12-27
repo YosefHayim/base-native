@@ -6,7 +6,8 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { LeaderboardPodium } from './leaderboard-podium'
 import { LeaderboardRow, PlayerLine, useGlidingPlace } from './leaderboard-row'
 import {
@@ -18,8 +19,6 @@ import {
 } from './leaderboard-rules'
 import { useLocale } from './locale'
 import { canUseNativeDriver } from './native-driver'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 import { useWords } from './use-words'
 
 export type { LeaderboardPlayer, RankedPlayer } from './leaderboard-rules'
@@ -303,7 +302,7 @@ const englishWords = {
   },
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     frame: {
       width: '100%',
@@ -312,14 +311,14 @@ function describeLooks(theme: Theme) {
       overflow: 'hidden',
       padding: 6,
       borderWidth: 1,
-      borderColor: theme.border,
-      borderRadius: theme.radiusExtraLarge,
+      borderColor: design.border,
+      borderRadius: design.radiusExtraLarge,
       borderCurve: 'continuous',
-      backgroundColor: theme.background,
+      backgroundColor: design.background,
     },
     window: {
       overflow: 'hidden',
-      borderRadius: theme.radiusNotice,
+      borderRadius: design.radiusNotice,
       borderCurve: 'continuous',
     },
     ownRow: {
@@ -335,7 +334,7 @@ function describeLooks(theme: Theme) {
       bottom: 0,
       start: 0,
       end: 0,
-      borderRadius: theme.radiusNotice,
+      borderRadius: design.radiusNotice,
       borderCurve: 'continuous',
       boxShadow: '0 0 18px rgba(0, 0, 0, 0.22), 0 0 3px rgba(0, 0, 0, 0.12)',
     },

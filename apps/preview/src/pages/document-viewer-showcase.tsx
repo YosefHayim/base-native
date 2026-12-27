@@ -1,6 +1,6 @@
-import { DocumentViewer } from 'base-native/document-viewer'
 import { useMemo, useState } from 'react'
 import { StyleSheet, View } from 'react-native'
+import { DocumentViewer } from 'touchmade/document-viewer'
 
 import copy from '@/copy/document-viewer.json'
 import { docsColors } from '@/docs/docs-colors'

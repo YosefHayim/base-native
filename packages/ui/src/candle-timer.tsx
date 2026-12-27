@@ -24,9 +24,9 @@ import {
 import { CandleMarkLabels } from './candle-timer-mark-labels'
 import { CandlePicture } from './candle-timer-picture'
 import { englishCandleTimerWords } from './candle-timer-words'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 import { useWords } from './use-words'
 
 export type { CandleMark, CandleVariant }
@@ -262,7 +262,7 @@ function useFinish({
   )
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     frame: {
       flexDirection: 'row',
@@ -275,15 +275,15 @@ function describeLooks(theme: Theme) {
       flexShrink: 0,
     },
     stage: {
-      borderRadius: theme.radiusExtraLarge,
+      borderRadius: design.radiusExtraLarge,
       borderCurve: 'continuous',
     },
     disabled: {
-      opacity: theme.disabledOpacity,
+      opacity: design.disabledOpacity,
     },
     time: {
       marginTop: 6,
-      color: theme.foreground,
+      color: design.foreground,
       fontWeight: '500',
       fontVariant: ['tabular-nums'],
     },
@@ -302,7 +302,7 @@ function describeLooks(theme: Theme) {
       letterSpacing: -0.6,
     },
     timeResting: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
     },
   })
 

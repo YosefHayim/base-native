@@ -1,8 +1,8 @@
-import { BadgeGroup } from 'base-native/badge-group'
-import { CrossFade } from 'base-native/cross-fade'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { BadgeGroup } from 'touchmade/badge-group'
+import { CrossFade } from 'touchmade/cross-fade'
+import { design } from 'touchmade/design'
 
 import copy from '@/copy/badge-group.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
@@ -59,14 +59,14 @@ function pickBadgeWord(isRead: boolean) {
 
 const looks = StyleSheet.create({
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
     letterSpacing: -0.4,
   },
   detail: {
     paddingTop: 8,
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
     lineHeight: 19,
   },

@@ -1,3 +1,5 @@
+import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
 import {
   Message,
   MessageAvatar,
@@ -5,9 +7,7 @@ import {
   MessageContent,
   MessageHeader,
   MessageReaction,
-} from 'base-native/message'
-import { theme } from 'base-native/theme'
-import { StyleSheet, Text, View } from 'react-native'
+} from 'touchmade/message'
 
 import copy from '@/copy/message.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
@@ -100,16 +100,16 @@ export function MessagePreview() {
 const looks = StyleSheet.create({
   fill: {
     width: '100%',
-    maxWidth: theme.dialogMaxWidth,
+    maxWidth: design.dialogMaxWidth,
   },
   note: {
-    color: theme.foreground,
-    fontSize: theme.bodySize,
+    color: design.foreground,
+    fontSize: design.bodySize,
   },
   reactions: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: theme.actionGap,
+    gap: design.actionGap,
   },
 })
 

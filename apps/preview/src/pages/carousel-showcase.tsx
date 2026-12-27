@@ -1,3 +1,4 @@
+import { StyleSheet, Text, View } from 'react-native'
 import {
   Carousel,
   CarouselContent,
@@ -5,9 +6,8 @@ import {
   CarouselItem,
   CarouselNext,
   CarouselPrevious,
-} from 'base-native/carousel'
-import { theme } from 'base-native/theme'
-import { StyleSheet, Text, View } from 'react-native'
+} from 'touchmade/carousel'
+import { design } from 'touchmade/design'
 
 import copy from '@/copy/carousel.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
@@ -55,7 +55,7 @@ function showStep(step: Step) {
 
 const looks = StyleSheet.create({
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
     letterSpacing: -0.4,
@@ -67,16 +67,16 @@ const looks = StyleSheet.create({
     flex: 1,
     justifyContent: 'space-between',
     padding: 20,
-    borderRadius: theme.radiusLarge,
-    backgroundColor: theme.secondary,
+    borderRadius: design.radiusLarge,
+    backgroundColor: design.secondary,
   },
   number: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 34,
     fontWeight: '600',
   },
   line: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 15,
     lineHeight: 22,
   },

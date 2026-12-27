@@ -1,4 +1,4 @@
-import { VoiceNote } from 'base-native/voice-note'
+import { VoiceNote } from 'touchmade/voice-note'
 
 import copy from '@/copy/voice-note.json'
 
@@ -10,7 +10,7 @@ export const voiceNotePlayground = createPlayground({
   control: VoiceNote,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/voice-note': { VoiceNote },
+    'touchmade/voice-note': { VoiceNote },
   },
   start: (
     <VoiceNote

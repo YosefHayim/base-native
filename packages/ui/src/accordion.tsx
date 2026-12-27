@@ -14,11 +14,11 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { ChevronRightMark } from './marks'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useFadeScale, useTimeScale } from './use-reduced-motion'
 
 type AccordionSelection = 'single' | 'multiple'
@@ -82,7 +82,7 @@ interface AccordionContentProps {
 }
 
 function AccordionChevron({ isOpen }: AccordionChevronProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const timeScale = useTimeScale()
   const [turn] = useState(function createTurn() {
     return createChevronTurn(isOpen)
@@ -117,7 +117,7 @@ function AccordionChevron({ isOpen }: AccordionChevronProps) {
 
   return (
     <Animated.View style={spinStyle}>
-      <ChevronRightMark color={theme.mutedForeground} />
+      <ChevronRightMark color={design.mutedForeground} />
     </Animated.View>
   )
 }
@@ -315,36 +315,36 @@ export function AccordionContent({ children, style }: AccordionContentProps) {
 const PRESSED_OPACITY = 0.6
 const PANEL_LINE_HEIGHT = 21
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     root: {
       width: '100%',
     },
     section: {
-      borderBottomColor: theme.border,
+      borderBottomColor: design.border,
       borderBottomWidth: 1,
     },
     trigger: {
       alignItems: 'center',
       flexDirection: 'row',
-      gap: theme.actionGap,
+      gap: design.actionGap,
       justifyContent: 'space-between',
-      paddingVertical: theme.buttonPaddingSmall,
+      paddingVertical: design.buttonPaddingSmall,
     },
     triggerLabel: {
-      color: theme.foreground,
+      color: design.foreground,
       flexShrink: 1,
-      fontSize: theme.labelSize,
+      fontSize: design.labelSize,
       fontWeight: '500',
     },
     disabled: {
-      opacity: theme.disabledOpacity,
+      opacity: design.disabledOpacity,
     },
     pressed: {
       opacity: PRESSED_OPACITY,
     },
     panel: {
-      paddingBottom: theme.buttonPaddingSmall,
+      paddingBottom: design.buttonPaddingSmall,
     },
     closed: {
       height: 0,
@@ -352,8 +352,8 @@ function describeLooks(theme: Theme) {
     },
     // A View does not pass color down to its text.
     panelText: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
       lineHeight: PANEL_LINE_HEIGHT,
     },
   })

@@ -1,5 +1,5 @@
 import { Path } from 'react-native-svg'
-
+import { useDesign } from './design-provider'
 import {
   BASE_SIDE,
   BASE_TOP,
@@ -30,7 +30,6 @@ import {
   Moving,
   type SceneProps,
 } from './illustration-stage'
-import { useTheme } from './theme-provider'
 
 const HEART_MIDDLE = { x: 134, y: 114 }
 
@@ -109,7 +108,7 @@ function FavoritesPicture({
   isDetailed,
   isRefused,
 }: SceneProps) {
-  const theme = useTheme()
+  const design = useDesign()
   let fallingHeart = calmHeart
   let answeringBeat = poundingHeart
 
@@ -123,19 +122,19 @@ function FavoritesPicture({
       <Drawing>
         <GroundShadow path={SHADOW} />
         <Surface
-          color={theme.border}
+          color={design.border}
           direction="across"
           light={[0.05, 0.4, 0.5, 0.4, 0.1, -0.15, -0.25]}
           path={BASE_SIDE}
         />
-        <Surface color={theme.border} light={[0.7, 0.2]} path={BASE_TOP} />
+        <Surface color={design.border} light={[0.7, 0.2]} path={BASE_TOP} />
         <Surface
-          color={theme.border}
+          color={design.border}
           direction="across"
           light={[0, 0.35, 0.45, 0.35, 0.05, -0.2, -0.3]}
           path={PLATE_SIDE}
         />
-        <Surface color={theme.border} light={[0.6, 0.1]} path={PLATE} />
+        <Surface color={design.border} light={[0.6, 0.1]} path={PLATE} />
       </Drawing>
 
       <Moving story={fadingShade}>
@@ -209,15 +208,15 @@ interface GlassBellProps {
 }
 
 function GlassBell({ isDetailed }: GlassBellProps) {
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <Drawing>
       <Path
         d={GLASS}
-        fill={theme.ring}
+        fill={design.ring}
         fillOpacity={0.1}
-        stroke={theme.ring}
+        stroke={design.ring}
         strokeOpacity={0.35}
       />
       <Surface
@@ -228,7 +227,7 @@ function GlassBell({ isDetailed }: GlassBellProps) {
       <Path
         d={GLASS_FOOT}
         fill="none"
-        stroke={theme.ring}
+        stroke={design.ring}
         strokeOpacity={0.6}
         strokeWidth={1.6}
       />
@@ -245,13 +244,13 @@ function GlassBell({ isDetailed }: GlassBellProps) {
       )}
 
       <Surface
-        color={theme.switchTrack}
+        color={design.switchTrack}
         direction="across"
         light={[0.4, -0.2]}
         path={KNOB_NECK}
       />
       <Surface
-        color={theme.border}
+        color={design.border}
         direction="round"
         light={[0.8, 0.4, 0, -0.25]}
         path={KNOB}

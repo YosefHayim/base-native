@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { type PillDose, PillPack } from 'base-native/pill-pack'
 import { useEffect, useState } from 'react'
 import { expect, fn, waitFor } from 'storybook/test'
+import { type PillDose, PillPack } from 'touchmade/pill-pack'
 
 import copy from '@/copy/pill-pack.json'
 import { PillPackShowcase } from '@/pages/pill-pack-showcase'

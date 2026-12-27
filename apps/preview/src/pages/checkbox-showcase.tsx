@@ -1,7 +1,7 @@
-import { Checkbox } from 'base-native/checkbox'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { Checkbox } from 'touchmade/checkbox'
+import { design } from 'touchmade/design'
 
 import copy from '@/copy/checkbox.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
@@ -122,13 +122,13 @@ function readAllState(doneCount: number, choreCount: number) {
 
 const looks = StyleSheet.create({
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
     letterSpacing: -0.4,
   },
   line: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
     lineHeight: 19,
   },
@@ -143,16 +143,16 @@ const looks = StyleSheet.create({
   allRow: {
     paddingBottom: 14,
     borderBottomWidth: 1,
-    borderBottomColor: theme.border,
+    borderBottomColor: design.border,
   },
   allLabel: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 15,
     fontWeight: '600',
   },
   label: {
     flexShrink: 1,
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 15,
   },
 })

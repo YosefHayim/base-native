@@ -18,9 +18,9 @@
   "casesNote": "layout=\"pie\" fills the circle. layout=\"donut\" leaves a hole.",
   "pieApi": "layout=\"pie\"",
   "donutApi": "layout=\"donut\"",
-  "installCommand": "npx base-native add pie-chart",
-  "manualImport": "import { PieChart } from 'base-native/pie-chart'",
-  "codeSample": "import { PieChart } from 'base-native/pie-chart'\n\nexport function PieChartSample() {\n  return <PieChart slices={[{ amount: 410, name: 'Heating' }]} />\n}",
+  "installCommand": "npx touchmade add pie-chart",
+  "manualImport": "import { PieChart } from 'touchmade/pie-chart'",
+  "codeSample": "import { PieChart } from 'touchmade/pie-chart'\n\nexport function PieChartSample() {\n  return <PieChart slices={[{ amount: 410, name: 'Heating' }]} />\n}",
   "api": [
     {
       "name": "slices",
@@ -40,7 +40,7 @@
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the theme, or else rise. Plays when it mounts."
+      "notes": "Default: the design, or else rise. Plays when it mounts."
     }
   ]
 }

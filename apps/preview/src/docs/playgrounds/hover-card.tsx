@@ -2,9 +2,9 @@ import {
   HoverCard,
   HoverCardContent,
   HoverCardTrigger,
-} from 'base-native/hover-card'
-import { ItemDescription, ItemTitle } from 'base-native/item'
-import { Label } from 'base-native/label'
+} from 'touchmade/hover-card'
+import { ItemDescription, ItemTitle } from 'touchmade/item'
+import { Label } from 'touchmade/label'
 
 import copy from '@/copy/hover-card.json'
 
@@ -17,13 +17,13 @@ export const hoverCardPlayground = createPlayground({
   control: HoverCard,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/hover-card': {
+    'touchmade/hover-card': {
       HoverCard,
       HoverCardContent,
       HoverCardTrigger,
     },
-    'base-native/item': { ItemDescription, ItemTitle },
-    'base-native/label': { Label },
+    'touchmade/item': { ItemDescription, ItemTitle },
+    'touchmade/label': { Label },
   },
   start: (
     <HoverCard

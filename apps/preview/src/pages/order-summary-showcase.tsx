@@ -1,16 +1,16 @@
-import { Button, type ButtonStatus } from 'base-native/button'
-import { type Coupon, CouponField } from 'base-native/coupon-field'
+import { useState } from 'react'
+import { StyleSheet, Text, View } from 'react-native'
+import { Button, type ButtonStatus } from 'touchmade/button'
+import { type Coupon, CouponField } from 'touchmade/coupon-field'
+import { design } from 'touchmade/design'
 import {
   type OrderAmounts,
   type OrderDiscount,
   OrderSummary,
   readOrderTotal,
   writeMoney,
-} from 'base-native/order-summary'
-import { theme } from 'base-native/theme'
-import { ToggleGroup, ToggleGroupItem } from 'base-native/toggle-group'
-import { useState } from 'react'
-import { StyleSheet, Text, View } from 'react-native'
+} from 'touchmade/order-summary'
+import { ToggleGroup, ToggleGroupItem } from 'touchmade/toggle-group'
 
 import copy from '@/copy/order-summary.json'
 import { waitLikeANetwork } from '@/docs/example-app'
@@ -121,7 +121,7 @@ const looks = StyleSheet.create({
     gap: 10,
   },
   question: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 14,
     fontWeight: '500',
   },

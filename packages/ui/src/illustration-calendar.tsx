@@ -1,5 +1,5 @@
 import { Path } from 'react-native-svg'
-
+import { useDesign } from './design-provider'
 import {
   DAY_ROWS,
   FREE_DAY,
@@ -27,7 +27,6 @@ import {
   Moving,
   type SceneProps,
 } from './illustration-stage'
-import { useTheme } from './theme-provider'
 
 const RINGS_MIDDLE = { x: 133.9, y: 81.9 }
 const RINGS_TILT = 15.8
@@ -100,25 +99,25 @@ const leafingPage: Moves = {
 }
 
 function CalendarPicture({ accent, isDetailed }: SceneProps) {
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <>
       <Drawing>
         <GroundShadow path={SHADOW} />
         <Surface
-          color={theme.border}
+          color={design.border}
           direction="down"
           light={[-0.3, -0.5]}
           path={STAND_GAP}
         />
-        <Surface color={theme.border} light={[0.2, 0]} path={STAND_LEG} />
+        <Surface color={design.border} light={[0.2, 0]} path={STAND_LEG} />
         <Surface
-          color={theme.border}
+          color={design.border}
           light={[0.3, 0, -0.15]}
           path={STAND_EDGE}
         />
-        <Surface color={theme.border} light={[0.44, 0.02]} path={STAND} />
+        <Surface color={design.border} light={[0.44, 0.02]} path={STAND} />
         <Paper />
         <Print accent={accent} />
       </Drawing>
@@ -156,7 +155,12 @@ function CalendarPicture({ accent, isDetailed }: SceneProps) {
             strokeWidth={4.6}
           />
         )}
-        <Path {...ROUND_LINE} d={RINGS} stroke={theme.ring} strokeWidth={2.6} />
+        <Path
+          {...ROUND_LINE}
+          d={RINGS}
+          stroke={design.ring}
+          strokeWidth={2.6}
+        />
         <Path
           {...ROUND_LINE}
           d={RINGS}
@@ -170,12 +174,12 @@ function CalendarPicture({ accent, isDetailed }: SceneProps) {
 }
 
 function Paper() {
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <>
-      <Surface color={theme.accent} light={[-0.1, -0.2]} path={PAGE_EDGE} />
-      <Surface color={theme.accent} light={[0.8, 0.45]} path={PAGE} />
+      <Surface color={design.accent} light={[-0.1, -0.2]} path={PAGE_EDGE} />
+      <Surface color={design.accent} light={[0.8, 0.45]} path={PAGE} />
     </>
   )
 }

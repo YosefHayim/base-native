@@ -21,10 +21,10 @@ import { CheckMark } from './check-mark'
 import type { DataTableLine, HeaderCheck } from './data-table-rules'
 import { DataTableSlot, useIsScrolledSideways } from './data-table-scroller'
 import { CHECK_COLUMN_WIDTH, type ShownColumn } from './data-table-state'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Icon } from './icon'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
 export interface TableRowActions {
   onCheck: (rowId: string, isSpan: boolean) => void
@@ -125,20 +125,20 @@ export const DataTableRowLine = memo(function DataTableRowLine({
   actions,
 }: DataTableRowLineProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const firstColumn = Number(isSelectable)
   const place = { top: index * rowHeight, height: rowHeight }
 
   function pickRowColor({ pressed, hovered = false }: RowFace): string {
     if (isChosen) {
-      return theme.secondary
+      return design.secondary
     }
 
     if (hovered || (pressed && canOpen)) {
-      return theme.accent
+      return design.accent
     }
 
-    return theme.background
+    return design.background
   }
 
   function pickRowLook(face: RowFace) {
@@ -328,7 +328,7 @@ export function RowCheck({
   onPress,
 }: RowCheckProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const checkRef = useCellFocus<PressableInstance>(isActive)
 
   function handlePress(event: GestureResponderEvent) {
@@ -348,7 +348,7 @@ export function RowCheck({
       {...describeOnWeb({ tabIndex: pickTabIndex(isActive) })}
     >
       <View style={[looks.checkBox, checked != false && looks.checkBoxFilled]}>
-        {checked == true && <CheckMark color={theme.primaryForeground} />}
+        {checked == true && <CheckMark color={design.primaryForeground} />}
         {checked == 'indeterminate' && (
           <Icon
             color="primaryForeground"
@@ -439,7 +439,7 @@ function readWholeRow(
     .join(', ')
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     row: {
       position: 'absolute',
@@ -452,7 +452,7 @@ function describeLooks(theme: Theme) {
     // The line stands between two rows, never on the table's own edge.
     rowBelowAnother: {
       borderTopWidth: StyleSheet.hairlineWidth,
-      borderTopColor: theme.border,
+      borderTopColor: design.border,
     },
     rowOpens: {
       cursor: 'pointer',
@@ -470,18 +470,18 @@ function describeLooks(theme: Theme) {
       userSelect: 'none',
     },
     checkBox: {
-      width: theme.switchThumb,
-      height: theme.switchThumb,
+      width: design.switchThumb,
+      height: design.switchThumb,
       alignItems: 'center',
       justifyContent: 'center',
       borderWidth: 1.5,
-      borderColor: theme.switchTrack,
-      borderRadius: Math.min(theme.radiusMedium / 2, 5),
-      backgroundColor: theme.background,
+      borderColor: design.switchTrack,
+      borderRadius: Math.min(design.radiusMedium / 2, 5),
+      backgroundColor: design.background,
     },
     checkBoxFilled: {
-      borderColor: theme.primary,
-      backgroundColor: theme.primary,
+      borderColor: design.primary,
+      backgroundColor: design.primary,
     },
     cell: {
       flex: 1,
@@ -498,21 +498,21 @@ function describeLooks(theme: Theme) {
     },
     lastPinnedCell: {
       borderEndWidth: StyleSheet.hairlineWidth,
-      borderEndColor: theme.border,
+      borderEndColor: design.border,
     },
     numberCell: {
       justifyContent: 'flex-end',
     },
     cellLabel: {
       flexShrink: 1,
-      color: theme.foreground,
-      fontSize: theme.labelSize - 1,
+      color: design.foreground,
+      fontSize: design.labelSize - 1,
       fontVariant: ['tabular-nums'],
       // Two lines fit in the lowest row.
-      lineHeight: theme.labelSize + 2,
+      lineHeight: design.labelSize + 2,
     },
     missingLabel: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
     },
   })
 

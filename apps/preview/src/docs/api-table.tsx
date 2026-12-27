@@ -1,6 +1,6 @@
-import { theme } from 'base-native/theme'
 import { Link } from 'expo-router'
 import { StyleSheet, Text, useWindowDimensions, View } from 'react-native'
+import { design } from 'touchmade/design'
 
 import en from '../en.json'
 import { type ApiPart, type ApiRow, groupApiRows } from './api-parts'
@@ -92,9 +92,9 @@ const looks = StyleSheet.create({
     gap: 12,
   },
   partName: {
-    color: theme.foreground,
+    color: design.foreground,
     fontFamily: pickCodeFont(),
-    fontSize: theme.labelSize,
+    fontSize: design.labelSize,
     fontWeight: '600',
   },
   table: {
@@ -123,7 +123,7 @@ const looks = StyleSheet.create({
     backgroundColor: docsColors.stage,
   },
   heading: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
     fontWeight: '500',
   },
@@ -137,7 +137,7 @@ const looks = StyleSheet.create({
     flex: 6,
   },
   name: {
-    color: theme.foreground,
+    color: design.foreground,
     fontFamily: pickCodeFont(),
     fontSize: 13,
     fontWeight: '600',
@@ -153,8 +153,8 @@ const looks = StyleSheet.create({
     textDecorationLine: 'underline',
   },
   notes: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
+    color: design.mutedForeground,
+    fontSize: design.labelSize,
     lineHeight: 20,
   },
 })

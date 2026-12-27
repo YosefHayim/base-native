@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { LinkPreview } from 'base-native/link-preview'
 import { expect, waitFor } from 'storybook/test'
+import { LinkPreview } from 'touchmade/link-preview'
 
 import copy from '@/copy/link-preview.json'
 import { LinkPreviewShowcase } from '@/pages/link-preview-showcase'

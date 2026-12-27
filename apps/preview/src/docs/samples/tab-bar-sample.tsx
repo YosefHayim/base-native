@@ -1,6 +1,6 @@
-import { TabBar, type TabBarTab } from 'base-native/tab-bar'
-import { theme } from 'base-native/theme'
 import { StyleSheet, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { TabBar, type TabBarTab } from 'touchmade/tab-bar'
 
 import copy from '@/copy/tab-bar.json'
 
@@ -19,8 +19,8 @@ const looks = StyleSheet.create({
     width: tabBarSampleWidth,
     overflow: 'hidden',
     borderWidth: 1,
-    borderColor: theme.border,
-    borderRadius: theme.radiusMedium,
+    borderColor: design.border,
+    borderRadius: design.radiusMedium,
   },
 })
 

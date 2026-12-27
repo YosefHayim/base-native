@@ -1,8 +1,8 @@
-import { Button } from 'base-native/button'
-import { Countdown } from 'base-native/countdown'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { Countdown } from 'touchmade/countdown'
+import { design } from 'touchmade/design'
 
 import copy from '@/copy/countdown.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
@@ -102,14 +102,14 @@ const looks = StyleSheet.create({
     gap: 4,
   },
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
     letterSpacing: -0.4,
   },
   line: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
+    color: design.mutedForeground,
+    fontSize: design.labelSize,
   },
   sale: {
     gap: 10,
@@ -120,15 +120,15 @@ const looks = StyleSheet.create({
     justifyContent: 'space-between',
     paddingTop: 16,
     borderTopWidth: 1,
-    borderTopColor: theme.border,
+    borderTopColor: design.border,
   },
   ticketName: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 15,
     fontWeight: '500',
   },
   price: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
     fontVariant: ['tabular-nums'],

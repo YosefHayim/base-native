@@ -1,5 +1,5 @@
-import { Countdown } from 'base-native/countdown'
 import { useState } from 'react'
+import { Countdown } from 'touchmade/countdown'
 
 export function CountdownSample() {
   const [endsAt] = useState(function readSaleEnd() {

@@ -38,9 +38,9 @@
   "heldAfter": "Show after",
   "disabledName": "Disabled",
   "disabledApi": "disabled",
-  "installCommand": "npx base-native add image-comparison",
-  "manualImport": "import { ImageComparison } from 'base-native/image-comparison'",
-  "codeSample": "import { ImageComparison } from 'base-native/image-comparison'\nimport { Image, StyleSheet } from 'react-native'\n\nexport function KitchenComparison() {\n  return (\n    <ImageComparison\n      after={<Image source={{ uri: AFTER_PHOTO }} style={looks.photo} />}\n      afterLabel=\"After\"\n      before={<Image source={{ uri: BEFORE_PHOTO }} style={looks.photo} />}\n      beforeLabel=\"Before\"\n      label=\"Kitchen before and after\"\n    />\n  )\n}\n\nconst BEFORE_PHOTO = 'https://example.com/kitchen-before.jpg'\nconst AFTER_PHOTO = 'https://example.com/kitchen-after.jpg'\n\nconst looks = StyleSheet.create({\n  photo: {\n    width: '100%',\n    aspectRatio: 1.6,\n  },\n})",
+  "installCommand": "npx touchmade add image-comparison",
+  "manualImport": "import { ImageComparison } from 'touchmade/image-comparison'",
+  "codeSample": "import { Image, StyleSheet } from 'react-native'\nimport { ImageComparison } from 'touchmade/image-comparison'\n\nexport function KitchenComparison() {\n  return (\n    <ImageComparison\n      after={<Image source={{ uri: AFTER_PHOTO }} style={looks.photo} />}\n      afterLabel=\"After\"\n      before={<Image source={{ uri: BEFORE_PHOTO }} style={looks.photo} />}\n      beforeLabel=\"Before\"\n      label=\"Kitchen before and after\"\n    />\n  )\n}\n\nconst BEFORE_PHOTO = 'https://example.com/kitchen-before.jpg'\nconst AFTER_PHOTO = 'https://example.com/kitchen-after.jpg'\n\nconst looks = StyleSheet.create({\n  photo: {\n    width: '100%',\n    aspectRatio: 1.6,\n  },\n})",
   "api": [
     {
       "name": "before",
@@ -100,7 +100,7 @@
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the theme, or else rise. Plays when it mounts."
+      "notes": "Default: the design, or else rise. Plays when it mounts."
     }
   ]
 }

@@ -1,8 +1,8 @@
-import { BodyMap, type BodyMapValue } from 'base-native/body-map'
-import { Button } from 'base-native/button'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { BodyMap, type BodyMapValue } from 'touchmade/body-map'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
 
 import copy from '@/copy/body-map.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
@@ -76,13 +76,13 @@ const looks = StyleSheet.create({
     gap: 4,
   },
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
     letterSpacing: -0.4,
   },
   line: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
     lineHeight: 19,
   },
@@ -92,7 +92,7 @@ const looks = StyleSheet.create({
   },
   sentence: {
     minHeight: 44,
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 15,
     lineHeight: 22,
     textAlign: 'center',

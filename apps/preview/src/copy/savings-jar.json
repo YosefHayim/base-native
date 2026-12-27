@@ -42,9 +42,9 @@
   "largeApi": "size=\"lg\"",
   "sizesLabel": "Pottery wheel",
   "playgroundAdd": "Pour in the rest",
-  "installCommand": "npx base-native add savings-jar",
-  "manualImport": "import { SavingsJar } from 'base-native/savings-jar'",
-  "codeSample": "import { Button } from 'base-native/button'\nimport { SavingsJar } from 'base-native/savings-jar'\nimport { useState } from 'react'\nimport { View } from 'react-native'\n\nexport function TripSavings() {\n  const [saved, setSaved] = useState(1240)\n\n  function addFifty() {\n    setSaved(saved + 50)\n  }\n\n  return (\n    <View>\n      <SavingsJar label=\"Lisbon in May\" max={2000} value={saved} />\n      <Button label=\"Add 50\" onPress={addFifty} />\n    </View>\n  )\n}",
+  "installCommand": "npx touchmade add savings-jar",
+  "manualImport": "import { SavingsJar } from 'touchmade/savings-jar'",
+  "codeSample": "import { useState } from 'react'\nimport { View } from 'react-native'\nimport { Button } from 'touchmade/button'\nimport { SavingsJar } from 'touchmade/savings-jar'\n\nexport function TripSavings() {\n  const [saved, setSaved] = useState(1240)\n\n  function addFifty() {\n    setSaved(saved + 50)\n  }\n\n  return (\n    <View>\n      <SavingsJar label=\"Lisbon in May\" max={2000} value={saved} />\n      <Button label=\"Add 50\" onPress={addFifty} />\n    </View>\n  )\n}",
   "api": [
     {
       "name": "value",
@@ -84,7 +84,7 @@
     {
       "name": "numberEffect",
       "kind": "none | roll | slide | flip | fade | bounce | count",
-      "notes": "How the amount under the jar moves when it changes. Default: the theme, or else roll."
+      "notes": "How the amount under the jar moves when it changes. Default: the design, or else roll."
     },
     {
       "name": "style",

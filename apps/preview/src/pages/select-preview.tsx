@@ -1,3 +1,6 @@
+import { useState } from 'react'
+import { StyleSheet, Text } from 'react-native'
+import { design } from 'touchmade/design'
 import {
   Select,
   SelectContent,
@@ -11,10 +14,7 @@ import {
   SelectTrigger,
   type SelectTriggerSize,
   SelectValue,
-} from 'base-native/select'
-import { theme } from 'base-native/theme'
-import { useState } from 'react'
-import { StyleSheet, Text } from 'react-native'
+} from 'touchmade/select'
 import copy from '@/copy/select.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
@@ -170,9 +170,9 @@ export function SelectSamples() {
 
 const looks = StyleSheet.create({
   openLine: {
-    marginTop: theme.actionGap,
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
+    marginTop: design.actionGap,
+    color: design.mutedForeground,
+    fontSize: design.labelSize,
     textAlign: 'center',
   },
 })

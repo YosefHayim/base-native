@@ -9,7 +9,8 @@ import {
   StyleSheet,
   View,
 } from 'react-native'
-
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { PageSheet, type RenderPage } from './document-viewer-page'
 import {
   countHitsByPage,
@@ -18,8 +19,6 @@ import {
 } from './document-viewer-rules'
 import type { DocumentViewerLabels } from './document-viewer-words'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'
 
 interface SmallPagesProps {
@@ -239,11 +238,11 @@ function readSlotLength(pages: readonly DocumentPage[], isVertical: boolean) {
   return Math.max(...heights, 0) + RING_ROOM + NUMBER_ROOM + SLOT_GAP
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     frame: {
-      backgroundColor: theme.background,
-      borderColor: theme.border,
+      backgroundColor: design.background,
+      borderColor: design.border,
     },
     column: {
       width: 92,
@@ -268,7 +267,7 @@ function describeLooks(theme: Theme) {
       borderRadius: 4,
     },
     shownRing: {
-      boxShadow: `0 0 0 2px ${theme.primary}`,
+      boxShadow: `0 0 0 2px ${design.primary}`,
     },
     hitCount: {
       position: 'absolute',
@@ -290,13 +289,13 @@ function describeLooks(theme: Theme) {
     },
     number: {
       height: NUMBER_ROOM - 2,
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 11,
       lineHeight: NUMBER_ROOM - 2,
       fontVariant: ['tabular-nums'],
     },
     shownNumber: {
-      color: theme.foreground,
+      color: design.foreground,
       fontWeight: '700',
     },
   })

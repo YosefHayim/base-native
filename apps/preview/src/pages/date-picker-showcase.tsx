@@ -1,6 +1,6 @@
-import { DatePicker } from 'base-native/date-picker'
-import { theme } from 'base-native/theme'
 import { StyleSheet, Text, View } from 'react-native'
+import { DatePicker } from 'touchmade/date-picker'
+import { design } from 'touchmade/design'
 
 import copy from '@/copy/date-picker.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
@@ -24,13 +24,13 @@ export function DatePickerShowcase() {
 
 const looks = StyleSheet.create({
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
     letterSpacing: -0.4,
   },
   line: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
     lineHeight: 19,
   },

@@ -1,6 +1,6 @@
-import { theme } from 'base-native/theme'
-import { VideoPlayer } from 'base-native/video-player'
 import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { VideoPlayer } from 'touchmade/video-player'
 
 import copy from '@/copy/video-player.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
@@ -23,18 +23,18 @@ export function VideoPlayerShowcase() {
 const looks = StyleSheet.create({
   picture: {
     overflow: 'hidden',
-    borderRadius: theme.radiusMedium,
+    borderRadius: design.radiusMedium,
   },
   words: {
     gap: 4,
   },
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 18,
     fontWeight: '600',
   },
   line: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 14,
     lineHeight: 20,
   },

@@ -12,6 +12,8 @@ import Svg, { G, Path, Rect } from 'react-native-svg'
 import { Badge } from './badge'
 import type { FormatValue } from './chart-reading'
 import { CrossFade } from './cross-fade'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import {
   type FunnelStep,
@@ -23,8 +25,6 @@ import {
 } from './funnel-chart-steps'
 import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { glideEase, listZeros, mixAmounts, useGlide } from './use-glide'
 import { useTimeScale } from './use-reduced-motion'
 import { useWords } from './use-words'
@@ -255,7 +255,7 @@ function ChosenPlate({ index }: ChosenPlateProps) {
 
 function FunnelBody({ steps }: FunnelBodyProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const [width, setWidth] = useState(0)
   const targetShares = steps.map(function readShareOfFirst(step) {
     return Math.min(1, step.shareOfFirst)
@@ -302,13 +302,13 @@ function FunnelBody({ steps }: FunnelBodyProps) {
                       topWidth: band.width,
                       bottomWidth: nextBand.width,
                     })}
-                    fill={theme.primaryInk}
+                    fill={design.primaryInk}
                     fillOpacity={NECK_STRENGTH}
                   />
                 )}
 
                 <Rect
-                  fill={theme.primaryInk}
+                  fill={design.primaryInk}
                   height={BAND_HEIGHT}
                   rx={Math.min(BAND_CORNER, band.width / 2)}
                   width={band.width}
@@ -389,7 +389,7 @@ const PLATE_MILLISECONDS = 260
 const STEP_TOUCH_MARGIN = { top: 6, bottom: 6 }
 const WORDS_WIDTH = '36%'
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     frame: {
       width: '100%',
@@ -401,9 +401,9 @@ function describeLooks(theme: Theme) {
       start: 0,
       end: 0,
       height: STEP_HEIGHT,
-      borderRadius: theme.radiusLarge,
+      borderRadius: design.radiusLarge,
       borderCurve: 'continuous',
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
     body: {
       position: 'absolute',
@@ -421,7 +421,7 @@ function describeLooks(theme: Theme) {
     step: {
       height: STEP_HEIGHT,
       justifyContent: 'center',
-      borderRadius: theme.radiusLarge,
+      borderRadius: design.radiusLarge,
       borderCurve: 'continuous',
     },
     words: {
@@ -430,13 +430,13 @@ function describeLooks(theme: Theme) {
       paddingEnd: 8,
     },
     name: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 12.5,
       lineHeight: 17,
     },
     amount: {
-      color: theme.foreground,
-      fontSize: theme.bodySize,
+      color: design.foreground,
+      fontSize: design.bodySize,
       fontWeight: '600',
       fontVariant: ['tabular-nums'],
       lineHeight: 21,
@@ -459,21 +459,21 @@ function describeLooks(theme: Theme) {
       overflow: 'hidden',
       paddingHorizontal: 6,
       borderRadius: 9,
-      backgroundColor: theme.background,
-      color: theme.foreground,
+      backgroundColor: design.background,
+      color: design.foreground,
       fontSize: 11.5,
       fontWeight: '600',
       fontVariant: ['tabular-nums'],
       lineHeight: 18,
     },
     biggestShare: {
-      backgroundColor: theme.foreground,
-      color: theme.background,
+      backgroundColor: design.foreground,
+      color: design.background,
     },
     detailsFrame: {
       paddingTop: 16,
       borderTopWidth: StyleSheet.hairlineWidth,
-      borderTopColor: theme.border,
+      borderTopColor: design.border,
     },
     details: {
       gap: 10,
@@ -488,8 +488,8 @@ function describeLooks(theme: Theme) {
     },
     detailsName: {
       flexShrink: 1,
-      color: theme.foreground,
-      fontSize: theme.bodySize,
+      color: design.foreground,
+      fontSize: design.bodySize,
       fontWeight: '600',
     },
     figures: {
@@ -503,7 +503,7 @@ function describeLooks(theme: Theme) {
       minWidth: 0,
     },
     figure: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 20,
       fontWeight: '600',
       fontVariant: ['tabular-nums'],
@@ -511,7 +511,7 @@ function describeLooks(theme: Theme) {
       lineHeight: 26,
     },
     figureLabel: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 12,
       lineHeight: 15,
     },

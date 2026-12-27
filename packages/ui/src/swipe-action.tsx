@@ -11,10 +11,10 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 import { useTimeScale } from './use-reduced-motion'
 
 export type SwipeRest = 'shut' | 'leading' | 'trailing'
@@ -519,7 +519,7 @@ export function SwipeAction({
   )
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     shell: {
       width: FULL_STRETCH,
@@ -534,9 +534,9 @@ function describeLooks(theme: Theme) {
       overflow: 'hidden',
       position: 'relative',
       borderWidth: BORDER_WIDTH,
-      borderColor: theme.border,
-      borderRadius: theme.radiusMedium,
-      backgroundColor: theme.card,
+      borderColor: design.border,
+      borderRadius: design.radiusMedium,
+      backgroundColor: design.card,
     },
     track: {
       flexDirection: 'row',
@@ -553,62 +553,62 @@ function describeLooks(theme: Theme) {
       flexShrink: 0,
       alignItems: 'stretch',
       overflow: 'hidden',
-      borderRadius: theme.radiusMedium,
+      borderRadius: design.radiusMedium,
     },
     trailingStrip: {
       flexDirection: 'row',
       flexShrink: 0,
       alignItems: 'stretch',
       overflow: 'hidden',
-      borderRadius: theme.radiusMedium,
+      borderRadius: design.radiusMedium,
     },
     menuButton: {
       flexShrink: 0,
-      minWidth: theme.controlHeightLarge,
-      paddingHorizontal: theme.buttonPaddingSmall,
+      minWidth: design.controlHeightLarge,
+      paddingHorizontal: design.buttonPaddingSmall,
       justifyContent: 'center',
       alignItems: 'center',
     },
     defaultPlate: {
-      backgroundColor: theme.primary,
+      backgroundColor: design.primary,
     },
     destructivePlate: {
-      backgroundColor: theme.destructive,
+      backgroundColor: design.destructive,
     },
     pressed: {
       opacity: 0.8,
     },
     defaultLabel: {
-      color: theme.primaryForeground,
-      fontSize: theme.labelSize,
+      color: design.primaryForeground,
+      fontSize: design.labelSize,
       fontWeight: '600',
     },
     destructiveLabel: {
-      color: theme.destructiveForeground,
-      fontSize: theme.labelSize,
+      color: design.destructiveForeground,
+      fontSize: design.labelSize,
       fontWeight: '600',
     },
     face: {
       flexShrink: 0,
       overflow: 'hidden',
       zIndex: FACE_LAYER,
-      backgroundColor: theme.background,
+      backgroundColor: design.background,
     },
     words: {
       width: FULL_STRETCH,
-      gap: theme.captionGap,
-      paddingHorizontal: theme.buttonPaddingHorizontal,
-      paddingVertical: theme.fieldPaddingHorizontal,
+      gap: design.captionGap,
+      paddingHorizontal: design.buttonPaddingHorizontal,
+      paddingVertical: design.fieldPaddingHorizontal,
       userSelect: 'none',
     },
     title: {
-      color: theme.foreground,
-      fontSize: theme.bodySize,
+      color: design.foreground,
+      fontSize: design.bodySize,
       fontWeight: '600',
     },
     detail: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
     },
   })
 

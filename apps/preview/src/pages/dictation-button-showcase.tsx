@@ -1,9 +1,9 @@
-import { ChatInput } from 'base-native/chat-input'
-import { DictationButton } from 'base-native/dictation-button'
-import { Entrance } from 'base-native/entrance'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { ChatInput } from 'touchmade/chat-input'
+import { design } from 'touchmade/design'
+import { DictationButton } from 'touchmade/dictation-button'
+import { Entrance } from 'touchmade/entrance'
 
 import copy from '@/copy/dictation-button.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
@@ -81,13 +81,13 @@ const looks = StyleSheet.create({
     gap: 4,
   },
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
     letterSpacing: -0.4,
   },
   hint: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
     lineHeight: 19,
   },
@@ -101,14 +101,14 @@ const looks = StyleSheet.create({
   },
   time: {
     width: 38,
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
     fontVariant: ['tabular-nums'],
     lineHeight: 21,
   },
   noteText: {
     flex: 1,
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 14,
     lineHeight: 21,
   },

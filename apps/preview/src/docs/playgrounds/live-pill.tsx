@@ -1,6 +1,6 @@
-import { Button } from 'base-native/button'
-import { Icon } from 'base-native/icon'
-import { LivePill } from 'base-native/live-pill'
+import { Button } from 'touchmade/button'
+import { Icon } from 'touchmade/icon'
+import { LivePill } from 'touchmade/live-pill'
 
 import copy from '@/copy/live-pill.json'
 
@@ -16,9 +16,9 @@ export const livePillPlayground = createPlayground({
   control: LivePill,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/button': { Button },
-    'base-native/icon': { Icon },
-    'base-native/live-pill': { LivePill },
+    'touchmade/button': { Button },
+    'touchmade/icon': { Icon },
+    'touchmade/live-pill': { LivePill },
   },
   start: (
     <LivePill

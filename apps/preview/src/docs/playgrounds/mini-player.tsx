@@ -1,6 +1,6 @@
-import { AudioPlayer } from 'base-native/audio-player'
-import { MiniPlayer } from 'base-native/mini-player'
 import { Image, View } from 'react-native'
+import { AudioPlayer } from 'touchmade/audio-player'
+import { MiniPlayer } from 'touchmade/mini-player'
 
 import audioCopy from '@/copy/audio-player.json'
 import copy from '@/copy/mini-player.json'
@@ -17,8 +17,8 @@ export const miniPlayerPlayground = createPlayground({
   control: MiniPlayer,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/audio-player': { AudioPlayer },
-    'base-native/mini-player': { MiniPlayer },
+    'touchmade/audio-player': { AudioPlayer },
+    'touchmade/mini-player': { MiniPlayer },
     'react-native': { Image, View },
   },
   start: (

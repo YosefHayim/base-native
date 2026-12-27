@@ -1,5 +1,5 @@
 import { Path } from 'react-native-svg'
-
+import { useDesign } from './design-provider'
 import { Glow, GroundShadow, LIGHT, SHADE, Surface } from './illustration-light'
 import {
   type Moves,
@@ -38,7 +38,6 @@ import {
   Moving,
   type SceneProps,
 } from './illustration-stage'
-import { useTheme } from './theme-provider'
 
 const STEM_FOOT = { x: 139, y: 125 }
 const LEFT_LEAF_FOOT = { x: 138, y: 90 }
@@ -167,12 +166,12 @@ interface PotProps {
 }
 
 function Pot({ isDetailed }: PotProps) {
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <>
       <Surface
-        color={theme.border}
+        color={design.border}
         direction="across"
         light={ROUND}
         path={POT}
@@ -180,13 +179,13 @@ function Pot({ isDetailed }: PotProps) {
       <Surface direction="down" light={[0, 0, -0.12]} path={POT} />
       <Surface direction="down" light={[-0.24, 0]} path={POT_SHADE} />
       <Surface
-        color={theme.border}
+        color={design.border}
         direction="across"
         light={[0.1, 0.42, 0.66, 0.72, 0.54, 0.3, 0.06, -0.1, -0.2]}
         path={POT_RIM}
       />
-      <Surface color={theme.border} light={[0.8, 0.4]} path={POT_LIP} />
-      <Surface color={theme.viewerControl} light={[0, 0.26]} path={SOIL} />
+      <Surface color={design.border} light={[0.8, 0.4]} path={POT_LIP} />
+      <Surface color={design.viewerControl} light={[0, 0.26]} path={SOIL} />
 
       {isDetailed && (
         <Path
@@ -246,11 +245,11 @@ function Leaf({ accent, face, under, rib }: LeafProps) {
 }
 
 function Drop() {
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <Drawing>
-      <Surface color={theme.ring} light={[0.5, 0, -0.1]} path={DROP} />
+      <Surface color={design.ring} light={[0.5, 0, -0.1]} path={DROP} />
       <Path
         {...ROUND_LINE}
         d={DROP_SHINE}

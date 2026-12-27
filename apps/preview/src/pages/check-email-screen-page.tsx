@@ -1,4 +1,4 @@
-import { CheckEmailScreen } from 'base-native/check-email-screen'
+import { CheckEmailScreen } from 'touchmade/check-email-screen'
 
 import copy from '@/copy/check-email-screen.json'
 import { ComponentPage } from '@/docs/component-page'

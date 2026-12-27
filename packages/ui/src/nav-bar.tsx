@@ -10,12 +10,12 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { ChevronLeftMark } from './marks'
 import { describeTitleInBar, type LargeTitle } from './nav-bar-large-title'
 import { AnimatedText, Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 import { useFadeScale, useReducedMotion } from './use-reduced-motion'
 
 export { NavBarLargeTitle, useLargeTitle } from './nav-bar-large-title'
@@ -296,18 +296,18 @@ function NavBarControl({ isBack, label, onPress }: NavBarControlProps) {
   )
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     bar: {
       alignSelf: 'stretch',
       width: '100%',
       height: navBarHeight,
-      backgroundColor: theme.background,
+      backgroundColor: design.background,
       borderBottomWidth: 1,
-      borderBottomColor: theme.border,
+      borderBottomColor: design.border,
     },
     clearLine: {
-      borderBottomColor: theme.transparent,
+      borderBottomColor: design.transparent,
     },
     line: {
       position: 'absolute',
@@ -315,7 +315,7 @@ function describeLooks(theme: Theme) {
       left: 0,
       right: 0,
       height: 1,
-      backgroundColor: theme.border,
+      backgroundColor: design.border,
     },
     leading: {
       position: 'absolute',
@@ -325,7 +325,7 @@ function describeLooks(theme: Theme) {
       maxWidth: sideSlotWidth,
       justifyContent: 'center',
       alignItems: 'flex-start',
-      paddingLeft: theme.buttonPaddingSmall,
+      paddingLeft: design.buttonPaddingSmall,
     },
     trailing: {
       position: 'absolute',
@@ -335,7 +335,7 @@ function describeLooks(theme: Theme) {
       maxWidth: sideSlotWidth,
       justifyContent: 'center',
       alignItems: 'flex-end',
-      paddingRight: theme.buttonPaddingSmall,
+      paddingRight: design.buttonPaddingSmall,
     },
     title: {
       position: 'absolute',
@@ -343,19 +343,19 @@ function describeLooks(theme: Theme) {
       height: navBarHeight,
       lineHeight: navBarHeight,
       textAlign: 'center',
-      color: theme.foreground,
-      fontSize: theme.bodySize,
+      color: design.foreground,
+      fontSize: design.bodySize,
       fontWeight: '600',
     },
     control: {
-      minHeight: theme.controlHeightSmall,
+      minHeight: design.controlHeightSmall,
       maxWidth: sideSlotWidth,
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'center',
-      gap: theme.actionGap,
-      paddingHorizontal: theme.actionGap,
-      borderRadius: theme.radiusMedium,
+      gap: design.actionGap,
+      paddingHorizontal: design.actionGap,
+      borderRadius: design.radiusMedium,
     },
     wash: {
       position: 'absolute',
@@ -363,13 +363,13 @@ function describeLooks(theme: Theme) {
       right: 0,
       bottom: 0,
       left: 0,
-      backgroundColor: theme.accent,
-      borderRadius: theme.radiusMedium,
+      backgroundColor: design.accent,
+      borderRadius: design.radiusMedium,
     },
     controlLabel: {
       flexShrink: 1,
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
       fontWeight: '500',
     },
   })

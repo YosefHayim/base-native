@@ -1,5 +1,5 @@
-import { ProfileScreen } from 'base-native/profile-screen'
-import { ScreenRow, ScreenRowGroup } from 'base-native/screen-row'
+import { ProfileScreen } from 'touchmade/profile-screen'
+import { ScreenRow, ScreenRowGroup } from 'touchmade/screen-row'
 
 import copy from '@/copy/profile-screen.json'
 import en from '@/en.json'
@@ -16,8 +16,8 @@ export const profileScreenPlayground = createPlayground({
   control: ProfileScreen,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/profile-screen': { ProfileScreen },
-    'base-native/screen-row': { ScreenRow, ScreenRowGroup },
+    'touchmade/profile-screen': { ProfileScreen },
+    'touchmade/screen-row': { ScreenRow, ScreenRowGroup },
   },
   isScreen: true,
   start: (

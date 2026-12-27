@@ -7,7 +7,8 @@ import {
   StyleSheet,
   View,
 } from 'react-native'
-
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { type EventTools, useEventHandle } from './event-calendar-handle'
 import { type EventBar, limitBars, placeBars } from './event-calendar-places'
 import {
@@ -25,8 +26,6 @@ import {
   useCarry,
 } from './event-carry'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 
 interface EventBarsProps {
   events: readonly CalendarEvent[]
@@ -383,8 +382,8 @@ function toPercent(share: number): DimensionValue {
   return `${share * 100}%`
 }
 
-function describeLooks(theme: Theme) {
-  const radius = Math.min(theme.radiusMedium, 6)
+function describeLooks(design: Design) {
+  const radius = Math.min(design.radiusMedium, 6)
 
   const looks = StyleSheet.create({
     area: {
@@ -419,20 +418,20 @@ function describeLooks(theme: Theme) {
       borderCurve: 'continuous',
     },
     wholeBar: {
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
     tintedBar: {
-      backgroundColor: theme.background,
+      backgroundColor: design.background,
     },
     primaryBar: {
       paddingHorizontal: 7,
-      backgroundColor: theme.primary,
+      backgroundColor: design.primary,
     },
     outlineBar: {
       borderWidth: 1,
       borderStyle: 'dashed',
-      borderColor: theme.ring,
-      backgroundColor: theme.background,
+      borderColor: design.ring,
+      backgroundColor: design.background,
     },
     openStart: {
       marginStart: -2,
@@ -449,8 +448,8 @@ function describeLooks(theme: Theme) {
       userSelect: 'none',
     },
     heldBar: {
-      backgroundColor: theme.background,
-      boxShadow: `0 0 0 1px ${theme.input}, ${theme.panelShadow}`,
+      backgroundColor: design.background,
+      boxShadow: `0 0 0 1px ${design.input}, ${design.panelShadow}`,
     },
     tint: {
       ...StyleSheet.absoluteFill,
@@ -460,7 +459,7 @@ function describeLooks(theme: Theme) {
       width: 3,
       height: 13,
       borderRadius: 1.5,
-      backgroundColor: theme.primary,
+      backgroundColor: design.primary,
     },
     mark: {
       width: 6,
@@ -470,20 +469,20 @@ function describeLooks(theme: Theme) {
     title: {
       flex: 1,
       minWidth: 0,
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 12,
       fontWeight: '500',
       letterSpacing: -0.1,
       lineHeight: 16,
     },
     primaryTitle: {
-      color: theme.primaryForeground,
+      color: design.primaryForeground,
     },
     pastTitle: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
     },
     time: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 11,
       fontVariant: ['tabular-nums'],
       lineHeight: 16,
@@ -503,7 +502,7 @@ function describeLooks(theme: Theme) {
       paddingHorizontal: 6,
     },
     moreWords: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 12,
       fontWeight: '500',
       lineHeight: 16,
@@ -513,7 +512,7 @@ function describeLooks(theme: Theme) {
       top: 0,
       bottom: 0,
       opacity: 0.06,
-      backgroundColor: theme.foreground,
+      backgroundColor: design.foreground,
     },
   })
 

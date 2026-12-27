@@ -1,9 +1,9 @@
-import { readSoftShare } from 'base-native/illustration-motion'
-import { type AppTheme, createTheme } from 'base-native/theme'
-import { ThemeProvider } from 'base-native/theme-provider'
 import { useMemo } from 'react'
 import { Animated, StyleSheet, Text, View } from 'react-native'
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
+import { type AppDesign, createDesign } from 'touchmade/design'
+import { DesignProvider } from 'touchmade/design-provider'
+import { readSoftShare } from 'touchmade/illustration-motion'
 
 import { docsColors, pickCodeFont, readDeviceColor } from '@/docs/docs-colors'
 
@@ -51,15 +51,15 @@ function LightAndDarkPicture({ story, choices }: FactSceneProps) {
 
   const bothModes = useMemo(
     function createBothModes() {
-      return createTheme({ brand, corners })
+      return createDesign({ brand, corners })
     },
     [brand, corners],
   )
 
   return (
     <>
-      <ModeWindow colorMode="light" edge={edge} theme={bothModes} />
-      <ModeWindow colorMode="dark" edge={edge} theme={bothModes} />
+      <ModeWindow colorMode="light" edge={edge} design={bothModes} />
+      <ModeWindow colorMode="dark" edge={edge} design={bothModes} />
 
       <Animated.View style={[looks.edge, tiltWithEdge(edge)]}>
         <EdgeLight />
@@ -79,13 +79,13 @@ type EdgePlace = ReturnType<typeof useMotion>
 
 interface ModeWindowProps {
   colorMode: 'light' | 'dark'
-  theme: AppTheme
+  design: AppDesign
   edge: EdgePlace
 }
 
 // Light lies before the edge and dark after it. The window moves with the edge
 // while the page behind it stays where it is.
-function ModeWindow({ colorMode, theme, edge }: ModeWindowProps) {
+function ModeWindow({ colorMode, design, edge }: ModeWindowProps) {
   const side = sides[colorMode]
 
   const steadyLook = {
@@ -99,9 +99,9 @@ function ModeWindow({ colorMode, theme, edge }: ModeWindowProps) {
     <Animated.View style={[looks.window, side.window, tiltWithEdge(edge)]}>
       <Animated.View style={[looks.steady, side.steady, steadyLook]}>
         <View style={[looks.picture, side.picture]}>
-          <ThemeProvider colorMode={colorMode} theme={theme}>
+          <DesignProvider colorMode={colorMode} design={design}>
             <FactStayPage />
-          </ThemeProvider>
+          </DesignProvider>
         </View>
       </Animated.View>
     </Animated.View>

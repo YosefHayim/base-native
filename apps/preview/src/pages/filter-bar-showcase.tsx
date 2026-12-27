@@ -1,9 +1,9 @@
-import { Button } from 'base-native/button'
-import { CrossFade } from 'base-native/cross-fade'
-import { FilterBar } from 'base-native/filter-bar'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { CrossFade } from 'touchmade/cross-fade'
+import { design } from 'touchmade/design'
+import { FilterBar } from 'touchmade/filter-bar'
 
 import copy from '@/copy/filter-bar.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
@@ -116,7 +116,7 @@ export function FilterBarShowcase() {
 
 const looks = StyleSheet.create({
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
     letterSpacing: -0.4,
@@ -137,11 +137,11 @@ const looks = StyleSheet.create({
   },
   name: {
     flexShrink: 1,
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 15,
   },
   amount: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 15,
     fontVariant: ['tabular-nums'],
   },
@@ -150,10 +150,10 @@ const looks = StyleSheet.create({
     justifyContent: 'space-between',
     paddingTop: 16,
     borderTopWidth: 1,
-    borderTopColor: theme.border,
+    borderTopColor: design.border,
   },
   totalWord: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 15,
     fontWeight: '600',
     fontVariant: ['tabular-nums'],

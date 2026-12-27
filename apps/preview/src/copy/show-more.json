@@ -46,9 +46,9 @@
   "colorName": "Fade into the card",
   "colorApi": "fadeColor",
   "colorWords": "Hi Lena, the tiles arrived this morning and two boxes are cracked. I sent photos to the supplier, and they promised new ones by Tuesday, May 11. We can start on the floor in the hall meanwhile, so the end date stays the same.",
-  "installCommand": "npx base-native add show-more",
-  "manualImport": "import { ShowMore } from 'base-native/show-more'",
-  "codeSample": "import { ShowMore } from 'base-native/show-more'\n\nconst review =\n  'We came for two nights and asked to stay a third. The stove heats the whole cabin in twenty minutes, and there was dry wood stacked by the door. In the morning the lake was still frozen at the edges and we had it to ourselves.'\n\nexport function GuestReview() {\n  return <ShowMore lines={3}>{review}</ShowMore>\n}",
+  "installCommand": "npx touchmade add show-more",
+  "manualImport": "import { ShowMore } from 'touchmade/show-more'",
+  "codeSample": "import { ShowMore } from 'touchmade/show-more'\n\nconst review =\n  'We came for two nights and asked to stay a third. The stove heats the whole cabin in twenty minutes, and there was dry wood stacked by the door. In the morning the lake was still frozen at the edges and we had it to ourselves.'\n\nexport function GuestReview() {\n  return <ShowMore lines={3}>{review}</ShowMore>\n}",
   "api": [
     {
       "name": "children",
@@ -103,7 +103,7 @@
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the theme, or else rise. Plays when it mounts."
+      "notes": "Default: the design, or else rise. Plays when it mounts."
     }
   ]
 }

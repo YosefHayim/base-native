@@ -2,7 +2,7 @@ import Svg, { Path } from 'react-native-svg'
 
 import { createNeedleField, moveNeedles } from './compass-field-needles'
 import { drawNeedles, SHEET_SIDE } from './compass-field-picture'
-import { useTheme } from './theme-provider'
+import { useDesign } from './design-provider'
 import { useLivingPicture } from './use-living-picture'
 import {
   type DrawingProps,
@@ -24,7 +24,7 @@ export function CompassField(props: VoiceDrawingProps) {
 }
 
 function NeedleDrawing({ state, level, size, area }: DrawingProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const picture = useLivingPicture(needleDrawing, { state, level, size, area })
 
   return (
@@ -36,22 +36,22 @@ function NeedleDrawing({ state, level, size, area }: DrawingProps) {
     >
       <Path
         d={picture.trailing}
-        fill={theme.foreground}
+        fill={design.foreground}
         opacity={0.32 - picture.softness * 0.08}
-        stroke={theme.foreground}
+        stroke={design.foreground}
         strokeWidth={picture.outline}
       />
       <Path
         d={picture.pointing}
-        fill={theme.foreground}
+        fill={design.foreground}
         opacity={0.9 - picture.softness * SOFTEST}
-        stroke={theme.foreground}
+        stroke={design.foreground}
         strokeWidth={picture.outline}
       />
       <Path
         d={picture.lit}
-        fill={theme.primaryInk}
-        stroke={theme.primaryInk}
+        fill={design.primaryInk}
+        stroke={design.primaryInk}
         strokeWidth={picture.outline}
       />
     </Svg>

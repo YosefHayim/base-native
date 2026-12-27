@@ -28,9 +28,9 @@
   "destructiveApi": "variant=\"destructive\"\nlayout=\"stacked\"",
   "floatingApi": "layout=\"floating\"\nconfirmLabel\ncloseLabel\nonClose",
   "bannerApi": "layout=\"banner\"\nconfirmLabel\ncloseLabel\nonClose",
-  "installCommand": "npx base-native add alert",
-  "manualImport": "import { Alert } from 'base-native/alert'",
-  "codeSample": "import { Alert, AlertDescription, AlertTitle } from 'base-native/alert'\n\nexport function AlertSample() {\n  return (\n    <Alert>\n      <AlertTitle>Heads up</AlertTitle>\n      <AlertDescription>You can still change this.</AlertDescription>\n    </Alert>\n  )\n}",
+  "installCommand": "npx touchmade add alert",
+  "manualImport": "import { Alert } from 'touchmade/alert'",
+  "codeSample": "import { Alert, AlertDescription, AlertTitle } from 'touchmade/alert'\n\nexport function AlertSample() {\n  return (\n    <Alert>\n      <AlertTitle>Heads up</AlertTitle>\n      <AlertDescription>You can still change this.</AlertDescription>\n    </Alert>\n  )\n}",
   "api": [
     {
       "name": "Alert children",
@@ -75,7 +75,7 @@
     {
       "name": "Alert entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the theme, or else rise. Plays when it mounts."
+      "notes": "Default: the design, or else rise. Plays when it mounts."
     },
     {
       "name": "AlertTitle children",

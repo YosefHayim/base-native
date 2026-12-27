@@ -1,5 +1,5 @@
 import { Path } from 'react-native-svg'
-
+import { useDesign } from './design-provider'
 import { Glow, GroundShadow, LIGHT, SHADE, Surface } from './illustration-light'
 import {
   type Moves,
@@ -27,7 +27,6 @@ import {
   RIM_TOP,
   SHADOW,
 } from './illustration-trash-outlines'
-import { useTheme } from './theme-provider'
 
 const LID_MIDDLE = { x: 134, y: 92 }
 const BIN_FOOT = { x: 134, y: 196 }
@@ -142,12 +141,12 @@ interface BinProps {
 }
 
 function Bin({ isDetailed }: BinProps) {
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <>
       <Surface
-        color={theme.border}
+        color={design.border}
         direction="across"
         light={[0.02, 0.38, 0.5, 0.44, 0.24, -0.02, -0.18, -0.26]}
         path={BIN}
@@ -164,14 +163,14 @@ function Bin({ isDetailed }: BinProps) {
       )}
 
       <Surface
-        color={theme.border}
+        color={design.border}
         direction="across"
         light={[0.2, 0.6, 0.72, 0.6, 0.3, 0.02, -0.16]}
         path={RIM_SIDE}
       />
-      <Surface color={theme.border} light={[0.7, 0.2]} path={RIM_TOP} />
+      <Surface color={design.border} light={[0.7, 0.2]} path={RIM_TOP} />
       <Surface
-        color={theme.border}
+        color={design.border}
         direction="across"
         light={[-0.6, -0.36]}
         path={INSIDE}

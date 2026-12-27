@@ -2,7 +2,7 @@ import {
   PieChart,
   type PieChartLayout,
   type PieSlice,
-} from 'base-native/pie-chart'
+} from 'touchmade/pie-chart'
 import copy from '@/copy/pie-chart.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 

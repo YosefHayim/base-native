@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { type CalendarEvent, EventCalendar } from 'base-native/event-calendar'
 import { useState } from 'react'
 import { Button, Text, View } from 'react-native'
 import { expect } from 'storybook/test'
+import { type CalendarEvent, EventCalendar } from 'touchmade/event-calendar'
 
 import {
   familyEvents,

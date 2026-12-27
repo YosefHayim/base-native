@@ -1,4 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
+import { useState } from 'react'
+import { StyleSheet } from 'react-native'
+import { expect, waitFor } from 'storybook/test'
+import { design } from 'touchmade/design'
 import {
   Pagination,
   PaginationAdvanced,
@@ -13,11 +17,7 @@ import {
   PaginationNext,
   PaginationNumbered,
   PaginationPrevious,
-} from 'base-native/pagination'
-import { theme } from 'base-native/theme'
-import { useState } from 'react'
-import { StyleSheet } from 'react-native'
-import { expect, waitFor } from 'storybook/test'
+} from 'touchmade/pagination'
 
 import copy from '@/copy/pagination.json'
 
@@ -398,6 +398,6 @@ export const Line: Story = {
 
 const looks = StyleSheet.create({
   frame: {
-    width: theme.dialogMaxWidth,
+    width: design.dialogMaxWidth,
   },
 })

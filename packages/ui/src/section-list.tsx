@@ -22,6 +22,8 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { IndexBarRail, RAIL_WIDTH } from './index-bar-rail'
 import {
@@ -37,8 +39,6 @@ import {
 } from './section-list-places'
 import { Spinner } from './spinner'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'
 import { useWords } from './use-words'
 
@@ -465,7 +465,7 @@ function pickStickyIndices(
 
 const ENTRIES_AT_FIRST = 24
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     frame: {
       flexGrow: 1,
@@ -474,44 +474,44 @@ function describeLooks(theme: Theme) {
       flexDirection: 'row',
       alignSelf: 'stretch',
       overflow: 'hidden',
-      backgroundColor: theme.background,
+      backgroundColor: design.background,
     },
     list: {
       flex: 1,
     },
     row: {
       justifyContent: 'center',
-      paddingHorizontal: theme.dialogGap,
+      paddingHorizontal: design.dialogGap,
     },
     rowPressed: {
-      backgroundColor: theme.accent,
+      backgroundColor: design.accent,
     },
     rowTitle: {
-      color: theme.foreground,
-      fontSize: theme.bodySize,
+      color: design.foreground,
+      fontSize: design.bodySize,
       fontWeight: '500',
     },
     rowDescription: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
       marginTop: 2,
     },
     rowLine: {
       position: 'absolute',
       bottom: 0,
-      start: theme.dialogGap,
+      start: design.dialogGap,
       end: 0,
       height: StyleSheet.hairlineWidth,
-      backgroundColor: theme.border,
+      backgroundColor: design.border,
     },
     header: {
       justifyContent: 'center',
-      paddingHorizontal: theme.dialogGap,
-      backgroundColor: theme.secondary,
+      paddingHorizontal: design.dialogGap,
+      backgroundColor: design.secondary,
     },
     title: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
       fontWeight: '600',
     },
     standingHeader: {
@@ -528,7 +528,7 @@ function describeLooks(theme: Theme) {
     },
     refreshing: {
       alignItems: 'center',
-      paddingVertical: theme.dialogGap,
+      paddingVertical: design.dialogGap,
     },
   })
 

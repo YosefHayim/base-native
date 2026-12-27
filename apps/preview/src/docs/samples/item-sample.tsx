@@ -1,3 +1,5 @@
+import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
 import {
   Item,
   ItemActions,
@@ -5,9 +7,7 @@ import {
   ItemDescription,
   ItemMedia,
   ItemTitle,
-} from 'base-native/item'
-import { theme } from 'base-native/theme'
-import { StyleSheet, Text, View } from 'react-native'
+} from 'touchmade/item'
 
 import copy from '@/copy/item.json'
 
@@ -46,8 +46,8 @@ const looks = StyleSheet.create({
     justifyContent: 'center',
   },
   words: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
+    color: design.foreground,
+    fontSize: design.labelSize,
     fontWeight: '500',
   },
 })

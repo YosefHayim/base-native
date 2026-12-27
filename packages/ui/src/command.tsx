@@ -16,12 +16,12 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { CloseMark, SearchMark } from './marks'
 import { useModalRoom } from './modal-room'
 import { Text, TextInput } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useWindowBackButton } from './use-back-button'
 import { useSharedWords } from './use-words'
 import { WindowTop } from './window-top'
@@ -162,7 +162,7 @@ export function Command({
 
 function CommandDialogClose({ isShown, onPress }: CommandDialogCloseProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const words = useSharedWords()
   const isCloseHidden = isShown == false
 
@@ -177,7 +177,7 @@ function CommandDialogClose({ isShown, onPress }: CommandDialogCloseProps) {
       style={looks.closeButton}
       onPress={onPress}
     >
-      <CloseMark color={theme.mutedForeground} />
+      <CloseMark color={design.mutedForeground} />
     </Pressable>
   )
 }
@@ -192,7 +192,7 @@ export function CommandDialog({
   title,
 }: CommandDialogProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const room = useModalRoom()
 
   function handleClosePress() {
@@ -214,8 +214,8 @@ export function CommandDialog({
         style={[
           looks.dialogFill,
           {
-            paddingTop: theme.dialogGap + room.top,
-            paddingBottom: theme.dialogGap + room.bottom + room.keyboard,
+            paddingTop: design.dialogGap + room.top,
+            paddingBottom: design.dialogGap + room.bottom + room.keyboard,
           },
         ]}
       >
@@ -251,7 +251,7 @@ export function CommandInput({
   style,
 }: CommandInputProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const shared = useCommandShared()
   const isEditable = disabled == false
   const fieldLineLook = pickFieldLineLook(disabled, looks)
@@ -262,7 +262,7 @@ export function CommandInput({
 
   return (
     <View style={fieldLineLook}>
-      <SearchMark color={theme.mutedForeground} />
+      <SearchMark color={design.mutedForeground} />
 
       <TextInput
         accessibilityState={{ disabled }}
@@ -270,7 +270,7 @@ export function CommandInput({
         autoCorrect={false}
         editable={isEditable}
         placeholder={placeholder}
-        placeholderTextColor={theme.mutedForeground}
+        placeholderTextColor={design.mutedForeground}
         style={[looks.field, style]}
         value={shared.query}
         onChangeText={handleQueryChange}
@@ -431,117 +431,117 @@ const HAIRLINE_WIDTH = 1
 const listMaxHeight = 300
 const fieldVerticalPadding = 0
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     command: {
       flexDirection: 'column',
       width: '100%',
       overflow: 'hidden',
       borderWidth: HAIRLINE_WIDTH,
-      borderColor: theme.border,
-      borderRadius: theme.radiusMedium,
-      backgroundColor: theme.background,
+      borderColor: design.border,
+      borderRadius: design.radiusMedium,
+      backgroundColor: design.background,
     },
     dialogFill: {
       flex: 1,
       alignItems: 'center',
       justifyContent: 'center',
-      padding: theme.dialogGap,
+      padding: design.dialogGap,
     },
     scrim: {
       ...StyleSheet.absoluteFill,
-      backgroundColor: theme.scrim,
+      backgroundColor: design.scrim,
     },
     dialogCard: {
       width: '100%',
-      maxWidth: theme.dialogMaxWidth,
-      gap: theme.dialogGap,
-      padding: theme.dialogPadding,
+      maxWidth: design.dialogMaxWidth,
+      gap: design.dialogGap,
+      padding: design.dialogPadding,
       borderWidth: HAIRLINE_WIDTH,
-      borderColor: theme.border,
-      borderRadius: theme.radiusLarge,
-      backgroundColor: theme.card,
+      borderColor: design.border,
+      borderRadius: design.radiusLarge,
+      backgroundColor: design.card,
     },
     dialogHeading: {
       flexDirection: 'row',
       alignItems: 'flex-start',
       justifyContent: 'space-between',
-      gap: theme.actionGap,
+      gap: design.actionGap,
     },
     dialogCopy: {
       flexShrink: 1,
-      gap: theme.captionGap,
+      gap: design.captionGap,
     },
     dialogTitle: {
-      color: theme.foreground,
-      fontSize: theme.titleSize,
+      color: design.foreground,
+      fontSize: design.titleSize,
       fontWeight: '600',
     },
     dialogDescription: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
     },
     closeButton: {
-      paddingHorizontal: theme.actionGap,
-      paddingVertical: theme.captionGap,
+      paddingHorizontal: design.actionGap,
+      paddingVertical: design.captionGap,
     },
     fieldLine: {
       flexDirection: 'row',
       alignItems: 'center',
-      height: theme.controlHeight,
-      gap: theme.actionGap,
-      paddingHorizontal: theme.fieldPaddingHorizontal,
+      height: design.controlHeight,
+      gap: design.actionGap,
+      paddingHorizontal: design.fieldPaddingHorizontal,
       borderBottomWidth: HAIRLINE_WIDTH,
-      borderBottomColor: theme.border,
+      borderBottomColor: design.border,
     },
     disabledPlate: {
-      opacity: theme.disabledOpacity,
+      opacity: design.disabledOpacity,
     },
     field: {
       flex: 1,
       paddingVertical: fieldVerticalPadding,
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
     },
     list: {
       maxHeight: listMaxHeight,
     },
     empty: {
-      paddingVertical: theme.dialogGap,
-      paddingHorizontal: theme.fieldPaddingHorizontal,
+      paddingVertical: design.dialogGap,
+      paddingHorizontal: design.fieldPaddingHorizontal,
       textAlign: 'center',
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
     },
     group: {
-      gap: theme.captionGap,
-      padding: theme.captionGap,
+      gap: design.captionGap,
+      padding: design.captionGap,
     },
     choice: {
       flexDirection: 'row',
       alignItems: 'center',
-      gap: theme.actionGap,
-      minHeight: theme.controlHeightSmall,
-      paddingHorizontal: theme.actionGap,
-      borderRadius: theme.radiusMedium,
+      gap: design.actionGap,
+      minHeight: design.controlHeightSmall,
+      paddingHorizontal: design.actionGap,
+      borderRadius: design.radiusMedium,
     },
     choiceHighlighted: {
-      backgroundColor: theme.accent,
+      backgroundColor: design.accent,
     },
     choiceWords: {
       flexShrink: 1,
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
     },
     shortcut: {
       marginStart: 'auto',
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
     },
     separator: {
       height: HAIRLINE_WIDTH,
       width: '100%',
-      backgroundColor: theme.border,
+      backgroundColor: design.border,
     },
   })
 

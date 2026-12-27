@@ -16,11 +16,10 @@ import {
   type ViewStyle,
 } from 'react-native'
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
-
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { EndlessMove } from './endless-move'
 import type { MoveStop } from './endless-move-stops'
 import { MarqueeCopy } from './marquee-copy'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'
 
 export type MarqueeDirection = 'start' | 'end'
@@ -69,9 +68,9 @@ export function Marquee({
   style,
 }: MarqueeProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const isMotionReduced = useReducedMotion()
-  const shownGap = gap ?? theme.dialogGap
+  const shownGap = gap ?? design.dialogGap
 
   if (isMotionReduced) {
     return (
@@ -94,7 +93,7 @@ export function Marquee({
     <View aria-label={label} role="group" style={[looks.box, style]}>
       <MovingRow
         direction={direction}
-        edgeColor={edgeColor ?? theme.background}
+        edgeColor={edgeColor ?? design.background}
         gap={shownGap}
         isPausedOnHover={isPausedOnHover}
         speed={speed}

@@ -1,12 +1,9 @@
-import { Button } from 'base-native/button'
-import { Icon } from 'base-native/icon'
-import {
-  SelectionBar,
-  type SelectionBarAction,
-} from 'base-native/selection-bar'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
+import { Icon } from 'touchmade/icon'
+import { SelectionBar, type SelectionBarAction } from 'touchmade/selection-bar'
 
 import copy from '@/copy/selection-bar.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
@@ -229,13 +226,13 @@ const looks = StyleSheet.create({
     gap: 2,
   },
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
     letterSpacing: -0.4,
   },
   quiet: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
   },
   screen: {
@@ -257,7 +254,7 @@ const looks = StyleSheet.create({
     paddingTop: 11,
     paddingBottom: 11,
     borderBottomWidth: 1,
-    borderBottomColor: theme.border,
+    borderBottomColor: design.border,
   },
   circle: {
     width: 22,
@@ -265,19 +262,19 @@ const looks = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 1.5,
-    borderColor: theme.input,
+    borderColor: design.input,
     borderRadius: 11,
   },
   chosenCircle: {
-    borderColor: theme.primary,
-    backgroundColor: theme.primary,
+    borderColor: design.primary,
+    backgroundColor: design.primary,
   },
   words: {
     flex: 1,
     gap: 2,
   },
   sender: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 15,
     fontWeight: '600',
   },

@@ -9,6 +9,8 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Icon, type IconName } from './icon'
 import type { SharedWords } from './language'
 import { MovingNumber, type NumberEffect } from './moving-number'
@@ -16,8 +18,6 @@ import { canUseNativeDriver } from './native-driver'
 import type { ScreenInsets } from './screen-frame'
 import { ScreenPicture } from './screen-picture'
 import { AnimatedText, Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useRightToLeft } from './use-right-to-left'
 import { useWords } from './use-words'
 
@@ -380,7 +380,7 @@ interface BarButtonProps {
 }
 
 function BarButton({ icon, label, onPress }: BarButtonProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const looks = useLooks(describeLooks)
 
   function pickButtonLook({ pressed }: PressableStateCallbackType) {
@@ -394,7 +394,7 @@ function BarButton({ icon, label, onPress }: BarButtonProps) {
       style={pickButtonLook}
       onPress={onPress}
     >
-      <Icon color={theme.foreground} height={24} name={icon} width={24} />
+      <Icon color={design.foreground} height={24} name={icon} width={24} />
     </Pressable>
   )
 }
@@ -436,11 +436,11 @@ const PICTURE_DROP = 12
 const PICTURE_TRAVEL =
   PICTURE_DROP + BAR_HEIGHT - (BAR_HEIGHT - SMALL_PICTURE_SIDE) / 2
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     screen: {
       flex: 1,
-      backgroundColor: theme.background,
+      backgroundColor: design.background,
     },
     scroll: {
       flex: 1,
@@ -465,21 +465,21 @@ function describeLooks(theme: Theme) {
       gap: 4,
     },
     name: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 30,
       fontWeight: '700',
       letterSpacing: -0.8,
       lineHeight: 36,
     },
     userName: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 16,
       lineHeight: 23,
     },
     line: {
       maxWidth: 520,
       marginTop: 8,
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 16,
       lineHeight: 24,
     },
@@ -489,7 +489,7 @@ function describeLooks(theme: Theme) {
       justifyContent: 'center',
     },
     addLineWords: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 15,
       fontWeight: '600',
       lineHeight: 21,
@@ -504,7 +504,7 @@ function describeLooks(theme: Theme) {
       minHeight: TOUCH_SIDE,
     },
     amount: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 22,
       fontWeight: '600',
       fontVariant: ['tabular-nums'],
@@ -512,7 +512,7 @@ function describeLooks(theme: Theme) {
       lineHeight: 28,
     },
     numberLabel: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 14,
       lineHeight: 19,
     },
@@ -520,7 +520,7 @@ function describeLooks(theme: Theme) {
       gap: 12,
     },
     sectionTitle: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 18,
       fontWeight: '600',
       letterSpacing: -0.2,
@@ -535,7 +535,7 @@ function describeLooks(theme: Theme) {
       alignItems: 'flex-end',
       paddingBottom: (BAR_HEIGHT - TOUCH_SIDE) / 2,
       paddingHorizontal: 12,
-      backgroundColor: theme.background,
+      backgroundColor: design.background,
     },
     barLine: {
       position: 'absolute',
@@ -543,7 +543,7 @@ function describeLooks(theme: Theme) {
       start: 0,
       end: 0,
       height: 1,
-      backgroundColor: theme.border,
+      backgroundColor: design.border,
     },
     barMiddle: {
       flex: 1,
@@ -556,7 +556,7 @@ function describeLooks(theme: Theme) {
     },
     smallName: {
       marginStart: 44,
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 17,
       fontWeight: '600',
       letterSpacing: -0.2,
@@ -576,7 +576,7 @@ function describeLooks(theme: Theme) {
       paddingHorizontal: 12,
     },
     editWords: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 16,
       fontWeight: '600',
     },

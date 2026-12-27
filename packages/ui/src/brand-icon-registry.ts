@@ -57,7 +57,7 @@ export function listBrandIconNames(): readonly BrandIconName[] {
 }
 
 const SOCIAL_SYMBOL_SOURCE =
-  'https://github.com/YosefHayim/base-native/blob/9b96727/packages/ui/src/social-button.tsx'
+  'https://github.com/YosefHayim/touchmade/blob/9b96727/packages/ui/src/social-button.tsx'
 const SIMPLE_ICONS_APPGALLERY_SOURCE =
   'https://github.com/simple-icons/simple-icons/blob/16.41.0/icons/appgallery.svg'
 const SVGL_GOOGLE_PLAY_SOURCE = 'https://svgl.app/library/googleplay.svg'

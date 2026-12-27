@@ -6,8 +6,9 @@ import {
   type TextStyle,
   View,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Text, TextInput } from './text'
-
 import type { EditorWriting } from './text-editors-changes'
 import type { EditorButtonName } from './text-editors-icon'
 import {
@@ -16,8 +17,6 @@ import {
   showBullets,
 } from './text-editors-pieces'
 import { type EditorSize, useEditorShare } from './text-editors-share'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
 interface EditorFieldProps {
   style: StyleProp<TextStyle>
@@ -32,7 +31,7 @@ const THICK_LETTERS = {
 // The field where the Markdown is written.
 export function EditorField({ style }: EditorFieldProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const share = useEditorShare()
   const { text } = share.writing
   const sizeLook = pickSizeLook(share.size, looks)
@@ -49,7 +48,7 @@ export function EditorField({ style }: EditorFieldProps) {
   const fieldProps = {
     ref: share.fieldRef,
     multiline: true,
-    placeholderTextColor: theme.mutedForeground,
+    placeholderTextColor: design.mutedForeground,
     onChange: share.onChange,
     onSelectionChange: share.onSelectionChange,
     onFocus: function showFocus() {
@@ -76,13 +75,13 @@ export function EditorField({ style }: EditorFieldProps) {
 
   // A browser's field turns each line by its own first letter, Hebrew or English.
   const lineByLineLook = {
-    color: theme.foreground,
+    color: design.foreground,
     unicodeBidi: 'plaintext',
   }
 
   const seeThroughLook = {
-    color: theme.transparent,
-    caretColor: theme.foreground,
+    color: design.transparent,
+    caretColor: design.foreground,
   }
 
   // A browser's field has one look and doesn't grow with its words. So the same
@@ -213,7 +212,7 @@ function pickSizeLook(size: EditorSize, looks: Looks) {
 
 type Looks = ReturnType<typeof describeLooks>
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     stack: {
       width: '100%',
@@ -229,24 +228,24 @@ function describeLooks(theme: Theme) {
       width: '100%',
       paddingHorizontal: 0,
       paddingVertical: 0,
-      color: theme.foreground,
+      color: design.foreground,
       // A smaller size makes Safari on an iPhone zoom into the field.
-      fontSize: Math.max(theme.bodySize, 16),
-      lineHeight: Math.round(Math.max(theme.bodySize, 16) * 1.5),
+      fontSize: Math.max(design.bodySize, 16),
+      lineHeight: Math.round(Math.max(design.bodySize, 16) * 1.5),
       textAlignVertical: 'top',
     },
     wordsBehind: {
       userSelect: 'none',
     },
     sign: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
     },
     farSign: {
       opacity: 0.45,
     },
     heading: {
-      fontSize: Math.round(Math.max(theme.bodySize, 16) * 1.25),
-      lineHeight: Math.round(Math.max(theme.bodySize, 16) * 1.7),
+      fontSize: Math.round(Math.max(design.bodySize, 16) * 1.25),
+      lineHeight: Math.round(Math.max(design.bodySize, 16) * 1.7),
       fontWeight: '600',
     },
     bold: {
@@ -256,18 +255,18 @@ function describeLooks(theme: Theme) {
       fontStyle: 'italic',
     },
     struck: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       textDecorationLine: 'line-through',
     },
     link: {
-      color: theme.primaryInk,
+      color: design.primaryInk,
       textDecorationLine: 'underline',
     },
     struckLink: {
       textDecorationLine: 'underline line-through',
     },
     codeGround: {
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
     codeLetters: {
       fontFamily: Platform.select({ ios: 'Menlo', default: 'monospace' }),

@@ -7,14 +7,13 @@ import Svg, {
   Path,
   Stop,
 } from 'react-native-svg'
-
+import { useDesign } from './design-provider'
 import {
   type DialScale,
   listTicks,
   readAngleChange,
   readStartAngle,
 } from './dial-turn'
-import { useTheme } from './theme-provider'
 
 interface DialDrawingProps {
   scale: DialScale
@@ -41,7 +40,7 @@ interface DialLight {
 }
 
 export function DialDrawing({ scale, side, turn, swell }: DialDrawingProps) {
-  const theme = useTheme()
+  const design = useDesign()
 
   // A paint address breaks on the colons that useId puts in.
   const drawingId = useId().replaceAll(':', '')
@@ -108,22 +107,22 @@ export function DialDrawing({ scale, side, turn, swell }: DialDrawingProps) {
 
       <Path
         d={unlitTicks.map(writeTick).join('')}
-        stroke={theme.switchTrack}
+        stroke={design.switchTrack}
         strokeLinecap="round"
         strokeWidth={TICK_WIDTH}
       />
       <Path
         d={litTicks.map(writeTick).join('')}
-        stroke={theme.primary}
+        stroke={design.primary}
         strokeLinecap="round"
         strokeWidth={TICK_WIDTH}
       />
 
-      <Circle cx={CENTER} cy={CENTER} fill={theme.secondary} r={KNOB_RADIUS} />
+      <Circle cx={CENTER} cy={CENTER} fill={design.secondary} r={KNOB_RADIUS} />
       <G transform={knobTurn}>
         <Path
           d={KNOB_GROOVES}
-          stroke={theme.foreground}
+          stroke={design.foreground}
           strokeOpacity={0.22}
           strokeWidth={1}
         />
@@ -133,7 +132,7 @@ export function DialDrawing({ scale, side, turn, swell }: DialDrawingProps) {
         cy={CENTER}
         fill={`url(#${edgeLightId})`}
         r={KNOB_RADIUS}
-        stroke={theme.foreground}
+        stroke={design.foreground}
         strokeOpacity={0.14}
         strokeWidth={1}
       />
@@ -146,11 +145,11 @@ export function DialDrawing({ scale, side, turn, swell }: DialDrawingProps) {
         strokeWidth={1}
       />
 
-      <Circle cx={CENTER} cy={CENTER} fill={theme.card} r={FACE_RADIUS} />
+      <Circle cx={CENTER} cy={CENTER} fill={design.card} r={FACE_RADIUS} />
       <Circle
         cx={CENTER}
         cy={CENTER}
-        fill={theme.secondary}
+        fill={design.secondary}
         fillOpacity={0.45}
         r={FACE_RADIUS}
       />
@@ -166,7 +165,7 @@ export function DialDrawing({ scale, side, turn, swell }: DialDrawingProps) {
       <G transform={knobTurn}>
         <Path
           d={KNOB_NOTCH}
-          stroke={theme.primary}
+          stroke={design.primary}
           strokeLinecap="round"
           strokeWidth={2.5}
         />
@@ -203,7 +202,7 @@ const WAVE_WIDTH = 13
 export const KNOB_SHARE = (KNOB_RADIUS * 2) / VIEW_SIDE
 export const FACE_SHARE = (FACE_RADIUS * 2) / VIEW_SIDE
 
-// Light and shade are the same in every theme: they only make its colors
+// Light and shade are the same in every design: they only make its colors
 // lighter or darker.
 const LIGHT = '#ffffff'
 const SHADE = '#000000'

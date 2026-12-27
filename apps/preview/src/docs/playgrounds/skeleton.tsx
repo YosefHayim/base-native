@@ -1,5 +1,5 @@
-import { Skeleton } from 'base-native/skeleton'
 import { View, type ViewStyle } from 'react-native'
+import { Skeleton } from 'touchmade/skeleton'
 
 import copy from '@/copy/skeleton.json'
 
@@ -18,7 +18,7 @@ export const skeletonPlayground = createPlayground({
   control: Skeleton,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/skeleton': { Skeleton },
+    'touchmade/skeleton': { Skeleton },
     'react-native': { View },
   },
   start: (

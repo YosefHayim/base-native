@@ -1,6 +1,6 @@
-import { AspectRatio } from 'base-native/aspect-ratio'
-import { theme } from 'base-native/theme'
 import { StyleSheet, Text } from 'react-native'
+import { AspectRatio } from 'touchmade/aspect-ratio'
+import { design } from 'touchmade/design'
 
 export function AspectRatioSample() {
   return (
@@ -18,12 +18,12 @@ const looks = StyleSheet.create({
     width: aspectFrameWidth,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: theme.secondary,
-    borderRadius: theme.radiusMedium,
+    backgroundColor: design.secondary,
+    borderRadius: design.radiusMedium,
   },
   words: {
-    color: theme.foreground,
-    fontSize: theme.titleSize,
+    color: design.foreground,
+    fontSize: design.titleSize,
     fontWeight: '500',
   },
 })

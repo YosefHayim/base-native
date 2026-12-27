@@ -17,11 +17,11 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { placeCells, TableColumns, useTableColumn } from './table-columns'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 
 type TableSize = 'md' | 'sm'
 
@@ -285,7 +285,7 @@ function pickColumnShare(style: StyleProp<ViewStyle>, looks: Looks) {
   return looks.sharedColumn
 }
 
-export function describeLooks(theme: Theme) {
+export function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     scroll: {
       width: '100%',
@@ -306,7 +306,7 @@ export function describeLooks(theme: Theme) {
     },
     footer: {
       borderTopWidth: tableBorderWidth,
-      borderTopColor: theme.border,
+      borderTopColor: design.border,
       // Sits on the last row's line, so the two never draw as a double line.
       marginTop: -tableBorderWidth,
     },
@@ -317,49 +317,49 @@ export function describeLooks(theme: Theme) {
       flexDirection: 'row',
       alignItems: 'center',
       borderBottomWidth: tableBorderWidth,
-      borderBottomColor: theme.border,
+      borderBottomColor: design.border,
     },
     lineOpen: {
       flexDirection: 'row',
       alignItems: 'center',
     },
     lineSelected: {
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
     lineBand: {
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
     head: {
-      height: theme.controlHeightLarge,
-      paddingHorizontal: theme.actionGap,
+      height: design.controlHeightLarge,
+      paddingHorizontal: design.actionGap,
       justifyContent: 'center',
     },
     headSmall: {
-      height: theme.controlHeightSmall,
-      paddingHorizontal: theme.captionGap,
+      height: design.controlHeightSmall,
+      paddingHorizontal: design.captionGap,
       justifyContent: 'center',
     },
     headLabel: {
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
       fontWeight: '500',
     },
     cell: {
-      padding: theme.actionGap,
+      padding: design.actionGap,
     },
     cellSmall: {
-      paddingHorizontal: theme.captionGap,
+      paddingHorizontal: design.captionGap,
       paddingVertical: smallCellPadding,
     },
     cellLabel: {
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
       fontVariant: ['tabular-nums'],
     },
     caption: {
-      marginTop: theme.dialogGap,
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      marginTop: design.dialogGap,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
     },
   })
 

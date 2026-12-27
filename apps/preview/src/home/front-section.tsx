@@ -1,6 +1,6 @@
-import { theme } from 'base-native/theme'
 import type { ReactNode } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
 
 import { docsColors } from '@/docs/docs-colors'
 import { WindowBox, WindowText } from '@/docs/window-box'
@@ -73,7 +73,7 @@ const looks = StyleSheet.create({
     marginBottom: 48,
   },
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 46,
     fontWeight: '600',
     letterSpacing: -1.6,
@@ -84,7 +84,7 @@ const looks = StyleSheet.create({
   },
   line: {
     maxWidth: 480,
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 17,
     lineHeight: 26,
   },

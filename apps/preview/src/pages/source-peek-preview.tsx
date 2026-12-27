@@ -1,9 +1,9 @@
-import { Button } from 'base-native/button'
-import { DirectionProvider } from 'base-native/direction'
-import { SourcePeek } from 'base-native/source-peek'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
+import { DirectionProvider } from 'touchmade/direction'
+import { SourcePeek } from 'touchmade/source-peek'
 
 import copy from '@/copy/source-peek.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
@@ -88,17 +88,17 @@ function HeldPeek() {
 
 const looks = StyleSheet.create({
   smallWords: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 14,
     lineHeight: 21,
   },
   words: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 16,
     lineHeight: 25,
   },
   largeWords: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 21,
     fontWeight: '600',
     letterSpacing: -0.4,

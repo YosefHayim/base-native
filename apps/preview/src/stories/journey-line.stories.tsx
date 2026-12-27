@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { JourneyLine } from 'base-native/journey-line'
 import { expect } from 'storybook/test'
+import { JourneyLine } from 'touchmade/journey-line'
 
 import copy from '@/copy/journey-line.json'
 import { JourneyLineShowcase } from '@/pages/journey-line-showcase'

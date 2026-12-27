@@ -1,5 +1,5 @@
-import { CodeScanner } from 'base-native/code-scanner'
 import { StyleSheet } from 'react-native'
+import { CodeScanner } from 'touchmade/code-scanner'
 
 import copy from '@/copy/code-scanner.json'
 import { CodeScannerScene, findSceneCode } from '@/pages/code-scanner-scene'

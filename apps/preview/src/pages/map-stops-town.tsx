@@ -1,7 +1,3 @@
-import type { MapStop, MapStopsView } from 'base-native/map-stops'
-import { MapStopPin } from 'base-native/map-stops'
-import { theme } from 'base-native/theme'
-import { useReducedMotion } from 'base-native/use-reduced-motion'
 import { useEffect, useState } from 'react'
 import {
   Animated,
@@ -13,6 +9,10 @@ import {
   View,
 } from 'react-native'
 import Svg, { G, Path, Rect, Text as SvgText } from 'react-native-svg'
+import { design } from 'touchmade/design'
+import type { MapStop, MapStopsView } from 'touchmade/map-stops'
+import { MapStopPin } from 'touchmade/map-stops'
+import { useReducedMotion } from 'touchmade/use-reduced-motion'
 
 import copy from '@/copy/map-stops.json'
 
@@ -154,7 +154,7 @@ function TownDrawing({ route }: TownDrawingProps) {
       width={TOWN_WIDTH}
     >
       <G transform={TURN}>
-        <Path d={drawBlocks()} fill={theme.background} fillOpacity={0.55} />
+        <Path d={drawBlocks()} fill={design.background} fillOpacity={0.55} />
         <Path
           d="M280 186H328V294H280Z"
           fill={PARK_GREEN}
@@ -166,19 +166,19 @@ function TownDrawing({ route }: TownDrawingProps) {
         />
         <Path
           d="M284 290C300 262 292 236 324 192M284 214C300 226 312 246 326 268"
-          stroke={theme.background}
+          stroke={design.background}
           strokeOpacity={0.7}
           strokeWidth={2}
         />
 
         <Path
           d={drawStreets('small')}
-          stroke={theme.background}
+          stroke={design.background}
           strokeWidth={8}
         />
         <Path
           d={drawStreets('main')}
-          stroke={theme.background}
+          stroke={design.background}
           strokeWidth={15}
         />
 
@@ -190,12 +190,12 @@ function TownDrawing({ route }: TownDrawingProps) {
         />
         <Path
           d="M88 -20V90M148 -20V70M20 62H88"
-          stroke={theme.background}
+          stroke={design.background}
           strokeWidth={8}
         />
 
         <SvgText
-          fill={theme.mutedForeground}
+          fill={design.mutedForeground}
           fontFamily="system-ui, sans-serif"
           fontSize={9}
           fontWeight="500"
@@ -205,7 +205,7 @@ function TownDrawing({ route }: TownDrawingProps) {
           {copy.mainStreet}
         </SvgText>
         <Rect
-          fill={theme.mutedForeground}
+          fill={design.mutedForeground}
           fillOpacity={0.28}
           height={14}
           rx={2}
@@ -216,14 +216,14 @@ function TownDrawing({ route }: TownDrawingProps) {
 
         <Path
           d={way}
-          stroke={theme.background}
+          stroke={design.background}
           strokeLinecap="round"
           strokeLinejoin="round"
           strokeWidth={10}
         />
         <Path
           d={way}
-          stroke={theme.primaryInk}
+          stroke={design.primaryInk}
           strokeLinecap="round"
           strokeLinejoin="round"
           strokeWidth={5}
@@ -353,7 +353,7 @@ const looks = StyleSheet.create({
   map: {
     flex: 1,
     overflow: 'hidden',
-    backgroundColor: theme.secondary,
+    backgroundColor: design.secondary,
   },
   // Everything hangs on one point, which stands in the middle of the free part.
   middle: {

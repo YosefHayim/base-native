@@ -1,5 +1,5 @@
-import { Poll } from 'base-native/poll'
 import { StyleSheet } from 'react-native'
+import { Poll } from 'touchmade/poll'
 
 import copy from '@/copy/poll.json'
 

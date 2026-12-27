@@ -1,9 +1,8 @@
 import { useId } from 'react'
 import Svg, { Circle, Defs, Path, RadialGradient, Stop } from 'react-native-svg'
-
+import { useDesign } from './design-provider'
 import { createCorona, drawCorona, moveCorona } from './eclipse-corona'
 import { MIDDLE, MOON_RADIUS, SHEET_SIDE } from './eclipse-rays'
-import { useTheme } from './theme-provider'
 import { useLivingPicture } from './use-living-picture'
 import {
   type DrawingProps,
@@ -25,7 +24,7 @@ export function Eclipse(props: VoiceDrawingProps) {
 }
 
 function CoronaDrawing({ state, level, size, area }: DrawingProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const lightId = useId()
   const picture = useLivingPicture(coronaDrawing, { state, level, size, area })
   const { sun, diamond } = picture
@@ -47,11 +46,11 @@ function CoronaDrawing({ state, level, size, area }: DrawingProps) {
         >
           <Stop
             offset={MOON_RADIUS / MIDDLE}
-            stopColor={theme.foreground}
+            stopColor={design.foreground}
             stopOpacity={0.9}
           />
-          <Stop offset={0.72} stopColor={theme.foreground} stopOpacity={0.5} />
-          <Stop offset={1} stopColor={theme.foreground} stopOpacity={0.14} />
+          <Stop offset={0.72} stopColor={design.foreground} stopOpacity={0.5} />
+          <Stop offset={1} stopColor={design.foreground} stopOpacity={0.14} />
         </RadialGradient>
       </Defs>
 
@@ -64,22 +63,22 @@ function CoronaDrawing({ state, level, size, area }: DrawingProps) {
         strokeWidth={picture.rayWidth}
       />
 
-      <Circle cx={sun.x} cy={sun.y} fill={theme.primaryInk} r={sun.radius} />
+      <Circle cx={sun.x} cy={sun.y} fill={design.primaryInk} r={sun.radius} />
       <Circle
         cx={MIDDLE}
         cy={MIDDLE}
-        fill={theme.background}
+        fill={design.background}
         r={picture.gapRadius}
       />
       <Circle cx={MIDDLE} cy={MIDDLE} fill={MOON} r={MOON_RADIUS} />
-      <Path d={picture.beads} fill={theme.primaryInk} />
+      <Path d={picture.beads} fill={design.primaryInk} />
 
       <Circle
         cx={MIDDLE}
         cy={MIDDLE}
         fill="none"
         r={picture.ringRadius}
-        stroke={theme.foreground}
+        stroke={design.foreground}
         strokeOpacity={picture.ringOpacity}
         strokeWidth={picture.ringWidth}
       />
@@ -88,23 +87,23 @@ function CoronaDrawing({ state, level, size, area }: DrawingProps) {
         cy={MIDDLE}
         fill="none"
         r={picture.ringRadius}
-        stroke={theme.primaryInk}
+        stroke={design.primaryInk}
         strokeOpacity={picture.brightRingOpacity}
         strokeWidth={picture.ringWidth}
       />
 
-      <Path d={picture.flare} fill={theme.primaryInk} />
+      <Path d={picture.flare} fill={design.primaryInk} />
       <Circle
         cx={diamond.x}
         cy={diamond.y}
-        fill={theme.primaryInk}
+        fill={design.primaryInk}
         r={diamond.radius}
-        stroke={theme.background}
+        stroke={design.background}
         strokeWidth={diamond.radius * 0.3}
       />
     </Svg>
   )
 }
 
-// The night side of the moon is black in every theme.
+// The night side of the moon is black in every design.
 const MOON = '#000000'

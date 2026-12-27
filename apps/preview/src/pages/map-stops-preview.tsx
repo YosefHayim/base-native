@@ -1,4 +1,4 @@
-import { MapStops } from 'base-native/map-stops'
+import { MapStops } from 'touchmade/map-stops'
 
 import copy from '@/copy/map-stops.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

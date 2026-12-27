@@ -1,6 +1,6 @@
-import { Glass } from 'base-native/glass'
-import { theme } from 'base-native/theme'
 import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { Glass } from 'touchmade/glass'
 
 import copy from '@/copy/glass.json'
 import { MadeiraPicture } from '@/pages/expanding-card-pictures'
@@ -38,12 +38,12 @@ const looks = StyleSheet.create({
     paddingVertical: 10,
   },
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 15,
     fontWeight: '600',
   },
   line: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 13,
   },
 })

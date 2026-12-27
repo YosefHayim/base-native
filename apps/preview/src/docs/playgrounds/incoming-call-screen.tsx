@@ -1,4 +1,4 @@
-import { IncomingCallScreen } from 'base-native/incoming-call-screen'
+import { IncomingCallScreen } from 'touchmade/incoming-call-screen'
 
 import copy from '@/copy/incoming-call-screen.json'
 import en from '@/en.json'
@@ -16,7 +16,7 @@ const refuse = exampleApp.saysNo({ message: copy.busy })
 export const incomingCallScreenPlayground = createPlayground({
   control: IncomingCallScreen,
   apiRows: copy.api,
-  importsByPath: { 'base-native/incoming-call-screen': { IncomingCallScreen } },
+  importsByPath: { 'touchmade/incoming-call-screen': { IncomingCallScreen } },
   isScreen: true,
   start: (
     <IncomingCallScreen

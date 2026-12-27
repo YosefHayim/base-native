@@ -1,5 +1,5 @@
 import { Path } from 'react-native-svg'
-
+import { useDesign } from './design-provider'
 import { Glow, GroundShadow, LIGHT, SHADE, Surface } from './illustration-light'
 import {
   burningFlame,
@@ -41,7 +41,6 @@ import {
   Moving,
   type SceneProps,
 } from './illustration-stage'
-import { useTheme } from './theme-provider'
 
 const ROCKET_FOOT = { x: 140, y: 172 }
 const FLAME_ROOT = { x: 140, y: 160 }
@@ -86,17 +85,17 @@ function RocketPicture({ accent, isDetailed, isRefused }: SceneProps) {
 }
 
 function Pad() {
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <>
       <Surface
-        color={theme.border}
+        color={design.border}
         direction="across"
         light={[0.05, 0.4, 0.45, 0.3, 0, -0.2, -0.28]}
         path={PAD_SIDE}
       />
-      <Surface color={theme.border} light={[0.7, 0.3]} path={PAD_TOP} />
+      <Surface color={design.border} light={[0.7, 0.3]} path={PAD_TOP} />
       <Path
         d={PAD_RING}
         fill="none"
@@ -109,12 +108,12 @@ function Pad() {
 }
 
 function Flame() {
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <Drawing>
       <Surface
-        color={theme.ring}
+        color={design.ring}
         direction="down"
         light={[-0.1, 0.4]}
         path={FLAME}
@@ -129,7 +128,7 @@ interface SmokeProps {
 }
 
 function Smoke({ puffs }: SmokeProps) {
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <Drawing>
@@ -137,7 +136,7 @@ function Smoke({ puffs }: SmokeProps) {
         return (
           <Surface
             key={puff}
-            color={theme.border}
+            color={design.border}
             direction="round"
             light={[0.8, 0.45, 0, -0.16]}
             path={puff}
@@ -154,27 +153,31 @@ interface RocketProps {
 }
 
 function Rocket({ accent, isDetailed }: RocketProps) {
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <Drawing>
       <Surface
-        color={theme.viewerControl}
+        color={design.viewerControl}
         direction="across"
         light={[0.05, 0.3, 0.1, 0]}
         path={NOZZLE}
       />
-      <Surface color={theme.border} light={[-0.2, -0.3]} path={LEFT_FIN_EDGE} />
-      <Surface color={theme.border} light={[0.6, 0.1]} path={LEFT_FIN} />
       <Surface
-        color={theme.border}
+        color={design.border}
+        light={[-0.2, -0.3]}
+        path={LEFT_FIN_EDGE}
+      />
+      <Surface color={design.border} light={[0.6, 0.1]} path={LEFT_FIN} />
+      <Surface
+        color={design.border}
         light={[-0.4, -0.5]}
         path={RIGHT_FIN_EDGE}
       />
-      <Surface color={theme.border} light={[-0.08, -0.26]} path={RIGHT_FIN} />
+      <Surface color={design.border} light={[-0.08, -0.26]} path={RIGHT_FIN} />
 
       <Surface
-        color={theme.border}
+        color={design.border}
         direction="across"
         light={ROUND}
         path={BODY}
@@ -195,11 +198,11 @@ function Rocket({ accent, isDetailed }: RocketProps) {
       )}
 
       <Surface
-        color={theme.switchTrack}
+        color={design.switchTrack}
         light={[0.7, -0.1]}
         path={WINDOW_RIM}
       />
-      <Surface color={theme.viewerControl} light={[0, 0.24]} path={WINDOW} />
+      <Surface color={design.viewerControl} light={[0, 0.24]} path={WINDOW} />
       <Path
         d={WINDOW_SHINE}
         fill="none"
@@ -209,9 +212,9 @@ function Rocket({ accent, isDetailed }: RocketProps) {
         strokeWidth={2}
       />
 
-      <Surface color={theme.border} light={[0.75, 0.3]} path={FRONT_FIN} />
+      <Surface color={design.border} light={[0.75, 0.3]} path={FRONT_FIN} />
       <Surface
-        color={theme.border}
+        color={design.border}
         light={[-0.15, -0.3]}
         path={FRONT_FIN_SIDE}
       />

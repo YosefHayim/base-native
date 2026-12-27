@@ -1,7 +1,7 @@
-import { Button } from 'base-native/button'
-import { StoryRings, StoryViewer } from 'base-native/story-viewer'
 import { useState } from 'react'
 import { StyleSheet, View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { StoryRings, StoryViewer } from 'touchmade/story-viewer'
 
 import copy from '@/copy/story-viewer.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

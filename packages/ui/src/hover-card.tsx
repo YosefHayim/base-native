@@ -16,7 +16,8 @@ import {
   type ViewInstance,
   type ViewStyle,
 } from 'react-native'
-
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { CAN_LEAVE_PAGE_ALIVE, FloatingPanel } from './floating-panel'
 import {
@@ -24,8 +25,6 @@ import {
   type PanelAlign,
   type PanelSide,
 } from './floating-panel-rules'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 import { useControlledOpen } from './use-controlled-open'
 
 type CardMove = 'open' | 'close'
@@ -202,7 +201,7 @@ export function HoverCardContent({
 
 const CARD_WIDTH = 256
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     root: {
       alignItems: 'flex-start',
@@ -213,7 +212,7 @@ function describeLooks(theme: Theme) {
     },
     card: {
       width: CARD_WIDTH,
-      padding: theme.dialogGap,
+      padding: design.dialogGap,
     },
   })
 

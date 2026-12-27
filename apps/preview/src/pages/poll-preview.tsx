@@ -1,4 +1,4 @@
-import { Poll } from 'base-native/poll'
+import { Poll } from 'touchmade/poll'
 
 import copy from '@/copy/poll.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

@@ -1,6 +1,6 @@
-import { Button } from 'base-native/button'
-import { theme } from 'base-native/theme'
 import { StyleSheet, Text, View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
 
 import copy from '@/copy/tooltip.json'
 
@@ -20,16 +20,16 @@ const hint = 'Add to your library'
 const looks = StyleSheet.create({
   stack: {
     alignItems: 'center',
-    gap: theme.captionGap,
+    gap: design.captionGap,
   },
   bubble: {
-    paddingHorizontal: theme.buttonPaddingSmall,
-    paddingVertical: theme.captionGap,
-    borderRadius: theme.radiusMedium,
-    backgroundColor: theme.primary,
+    paddingHorizontal: design.buttonPaddingSmall,
+    paddingVertical: design.captionGap,
+    borderRadius: design.radiusMedium,
+    backgroundColor: design.primary,
   },
   bubbleLabel: {
-    color: theme.primaryForeground,
-    fontSize: theme.labelSize,
+    color: design.primaryForeground,
+    fontSize: design.labelSize,
   },
 })

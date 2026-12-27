@@ -1,16 +1,16 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { Button } from 'base-native/button'
+import { useState } from 'react'
+import { StyleSheet, View } from 'react-native'
+import { expect, fireEvent, spyOn, waitFor } from 'storybook/test'
+import { Button } from 'touchmade/button'
 import {
   Chart,
   ChartBars,
   ChartLine,
   type ChartReading,
   type ChartSeries,
-} from 'base-native/chart'
-import { DirectionProvider } from 'base-native/direction'
-import { useState } from 'react'
-import { StyleSheet, View } from 'react-native'
-import { expect, fireEvent, spyOn, waitFor } from 'storybook/test'
+} from 'touchmade/chart'
+import { DirectionProvider } from 'touchmade/direction'
 
 import copy from '@/copy/chart.json'
 import { ChartPressedBars } from '@/pages/chart-preview'

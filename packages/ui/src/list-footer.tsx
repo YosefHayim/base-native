@@ -1,14 +1,14 @@
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 import { Announcement } from './announcement'
 import { Button } from './button'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import type { SharedWords } from './language'
 import type { ListFooterStatus } from './list-footer-next-page'
 import { WarningMark } from './marks'
 import { Spinner } from './spinner'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useWords } from './use-words'
 
 export { type ListFooterStatus, useNextPage } from './list-footer-next-page'
@@ -132,12 +132,12 @@ export function ListFooter({
 
 function LoadFailure({ message, retryLabel, onRetry }: LoadFailureProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <View style={looks.failure}>
       <View style={looks.failureWords}>
-        <WarningMark color={theme.destructive} />
+        <WarningMark color={design.destructive} />
         <Text style={looks.failureMessage}>{message}</Text>
       </View>
 
@@ -195,51 +195,51 @@ function pickSpokenWords({
   }
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     // One height for every status, so the list never jumps at its end.
     frame: {
       width: '100%',
-      minHeight: theme.controlHeightSmall + theme.dialogGap * 2,
+      minHeight: design.controlHeightSmall + design.dialogGap * 2,
       alignItems: 'center',
       justifyContent: 'center',
-      paddingHorizontal: theme.dialogGap,
-      paddingVertical: theme.dialogGap,
+      paddingHorizontal: design.dialogGap,
+      paddingVertical: design.dialogGap,
     },
     failure: {
       flexDirection: 'row',
       flexWrap: 'wrap',
       alignItems: 'center',
       justifyContent: 'center',
-      columnGap: theme.dialogGap,
-      rowGap: theme.actionGap,
+      columnGap: design.dialogGap,
+      rowGap: design.actionGap,
     },
     failureWords: {
       flexShrink: 1,
       flexDirection: 'row',
       alignItems: 'center',
-      gap: theme.actionGap,
+      gap: design.actionGap,
     },
     failureMessage: {
       flexShrink: 1,
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
     },
     end: {
       width: '100%',
       flexDirection: 'row',
       alignItems: 'center',
-      gap: theme.dialogGap,
+      gap: design.dialogGap,
     },
     line: {
       flex: 1,
       height: StyleSheet.hairlineWidth,
-      backgroundColor: theme.border,
+      backgroundColor: design.border,
     },
     endMessage: {
       flexShrink: 1,
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
       textAlign: 'center',
     },
   })

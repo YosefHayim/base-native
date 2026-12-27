@@ -7,6 +7,8 @@ import {
   View,
   type ViewInstance,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { ChevronDownMark } from './marks'
 import {
   describeField,
@@ -27,8 +29,6 @@ import {
   writePhoneValue,
 } from './phone-field-rules'
 import { Text, TextInput } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useWords } from './use-words'
 
 interface PhoneFieldWords {
@@ -95,7 +95,7 @@ export function PhoneField({
     closeList: closeLabel,
   })
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const noteId = useId()
   const numberAlign = useNumberAlign()
   const { caretPlace, placeCaret, letCaretGo } = useTypedCaret()
@@ -225,7 +225,7 @@ export function PhoneField({
       >
         <CountryFlag country={namedCountry} />
         <Text style={looks.dial}>{`+${namedCountry.dial}`}</Text>
-        <ChevronDownMark color={theme.mutedForeground} size={14} />
+        <ChevronDownMark color={design.mutedForeground} size={14} />
       </Pressable>
 
       <View style={looks.inputSlot}>
@@ -237,12 +237,12 @@ export function PhoneField({
           editable={disabled == false}
           keyboardType="phone-pad"
           placeholder={placeholder ?? pickPlaceholder(phone.country)}
-          placeholderTextColor={theme.mutedForeground}
+          placeholderTextColor={design.mutedForeground}
           selection={caretPlace}
           style={looks.input}
           textAlign={numberAlign}
           textContentType="telephoneNumber"
-          underlineColorAndroid={theme.transparent}
+          underlineColorAndroid={design.transparent}
           value={shownText}
           onBlur={finishTyping}
           onChange={handleType}
@@ -268,18 +268,18 @@ export function PhoneField({
   )
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     country: {
       flexDirection: 'row',
       alignItems: 'center',
-      gap: theme.captionGap,
-      paddingStart: theme.fieldPaddingHorizontal,
-      paddingEnd: theme.captionGap,
+      gap: design.captionGap,
+      paddingStart: design.fieldPaddingHorizontal,
+      paddingEnd: design.captionGap,
     },
     dial: {
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
       fontVariant: ['tabular-nums'],
       writingDirection: 'ltr',
     },
@@ -288,16 +288,16 @@ function describeLooks(theme: Theme) {
     inputSlot: {
       flex: 1,
       minWidth: 0,
-      paddingEnd: theme.fieldPaddingHorizontal - theme.captionGap,
+      paddingEnd: design.fieldPaddingHorizontal - design.captionGap,
     },
     input: {
       flex: 1,
       minWidth: 0,
       margin: 0,
       paddingVertical: 0,
-      paddingHorizontal: theme.captionGap,
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      paddingHorizontal: design.captionGap,
+      color: design.foreground,
+      fontSize: design.labelSize,
       fontVariant: ['tabular-nums'],
       outlineStyle: 'solid',
       outlineWidth: 0,

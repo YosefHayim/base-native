@@ -1,9 +1,9 @@
-import { Button } from 'base-native/button'
-import { FeaturedIcon } from 'base-native/featured-icon'
-import { Icon } from 'base-native/icon'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
+import { FeaturedIcon } from 'touchmade/featured-icon'
+import { Icon } from 'touchmade/icon'
 
 import copy from '@/copy/featured-icon.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
@@ -61,13 +61,13 @@ const looks = StyleSheet.create({
     gap: 12,
   },
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 18,
     fontWeight: '600',
     textAlign: 'center',
   },
   line: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 14,
     textAlign: 'center',
   },

@@ -1,6 +1,6 @@
-import { ParallaxHeader } from 'base-native/parallax-header'
-import { theme } from 'base-native/theme'
 import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { ParallaxHeader } from 'touchmade/parallax-header'
 
 import copy from '@/copy/parallax-header.json'
 import { MadeiraPicture } from '@/pages/expanding-card-pictures'
@@ -27,13 +27,13 @@ const looks = StyleSheet.create({
     alignSelf: 'center',
     overflow: 'hidden',
     borderWidth: 1,
-    borderColor: theme.border,
+    borderColor: design.border,
     borderRadius: 16,
     borderCurve: 'continuous',
   },
   words: {
     padding: 14,
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
     lineHeight: 19,
   },

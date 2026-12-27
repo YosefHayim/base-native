@@ -1,8 +1,8 @@
-import { Button } from 'base-native/button'
-import { type AgendaEvent, DayAgenda } from 'base-native/day-agenda'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { type AgendaEvent, DayAgenda } from 'touchmade/day-agenda'
+import { design } from 'touchmade/design'
 
 import copy from '@/copy/day-agenda.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
@@ -148,13 +148,13 @@ const looks = StyleSheet.create({
     gap: 4,
   },
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
     letterSpacing: -0.4,
   },
   line: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
     lineHeight: 18,
   },

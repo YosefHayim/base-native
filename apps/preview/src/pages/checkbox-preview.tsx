@@ -1,7 +1,7 @@
-import { Checkbox } from 'base-native/checkbox'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { Checkbox } from 'touchmade/checkbox'
+import { design } from 'touchmade/design'
 import copy from '@/copy/checkbox.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
@@ -117,11 +117,11 @@ const looks = StyleSheet.create({
     width: '100%',
     flexDirection: 'row',
     alignItems: 'center',
-    gap: theme.actionGap,
+    gap: design.actionGap,
   },
   label: {
     flexShrink: 1,
-    color: theme.foreground,
-    fontSize: theme.labelSize,
+    color: design.foreground,
+    fontSize: design.labelSize,
   },
 })

@@ -1,4 +1,4 @@
-import { ReorderList } from 'base-native/reorder-list'
+import { ReorderList } from 'touchmade/reorder-list'
 
 import copy from '@/copy/reorder-list.json'
 
@@ -13,7 +13,7 @@ export const reorderListPlayground = createPlayground({
   control: ReorderList,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/reorder-list': { ReorderList },
+    'touchmade/reorder-list': { ReorderList },
   },
   start: (
     <ReorderList

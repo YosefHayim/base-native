@@ -1,5 +1,5 @@
 import { Path } from 'react-native-svg'
-
+import { useDesign } from './design-provider'
 import { Glow, GroundShadow, LIGHT, Surface } from './illustration-light'
 import {
   type Moves,
@@ -25,7 +25,6 @@ import {
   Moving,
   type SceneProps,
 } from './illustration-stage'
-import { useTheme } from './theme-provider'
 
 const SHIELD_FOOT = { x: 136, y: 174 }
 
@@ -150,34 +149,34 @@ function ShieldPicture({ accent, accentInk, isRefused }: SceneProps) {
 }
 
 function Stand() {
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <>
       <Surface
-        color={theme.border}
+        color={design.border}
         direction="across"
         light={[0.3, 0.4, 0.4, 0.3, -0.1, -0.24]}
         path={STAND_SIDE}
       />
-      <Surface color={theme.border} light={[0.7, 0.3]} path={STAND_TOP} />
+      <Surface color={design.border} light={[0.7, 0.3]} path={STAND_TOP} />
       <Glow radiusX={34} radiusY={12} strength={0.35} x={140} y={174} />
     </>
   )
 }
 
 function Plate() {
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <>
       <Surface
-        color={theme.border}
+        color={design.border}
         light={[0.35, 0, -0.2, -0.34]}
         path={SHIELD_SIDE}
       />
       <Surface
-        color={theme.border}
+        color={design.border}
         light={[0.72, 0.4, 0.1]}
         path={SHIELD_FRONT}
       />
@@ -188,18 +187,18 @@ function Plate() {
         strokeOpacity={0.45}
         strokeWidth={1}
       />
-      <Surface color={theme.border} light={[-0.18, 0.4]} path={SHIELD_DIP} />
+      <Surface color={design.border} light={[-0.18, 0.4]} path={SHIELD_DIP} />
     </>
   )
 }
 
 function Ball() {
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <Drawing>
       <Surface
-        color={theme.switchTrack}
+        color={design.switchTrack}
         direction="round"
         light={[0.75, 0.3, -0.1, -0.3]}
         path={BALL}

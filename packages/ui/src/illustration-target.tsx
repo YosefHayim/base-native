@@ -1,5 +1,5 @@
 import { Path } from 'react-native-svg'
-
+import { useDesign } from './design-provider'
 import { GroundShadow, LIGHT, SHADE, Surface } from './illustration-light'
 import {
   type Moves,
@@ -36,7 +36,6 @@ import {
   UPPER_FLIGHT,
   WIDE_RING,
 } from './illustration-target-outlines'
-import { useTheme } from './theme-provider'
 
 const DART_TIP = { x: 146, y: 112 }
 const BOARD_FOOT = { x: 142, y: 178 }
@@ -162,30 +161,30 @@ function TargetPicture({ accent, isDetailed, isRefused }: SceneProps) {
 }
 
 function Board() {
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <>
-      <Surface color={theme.border} light={[-0.3, -0.42]} path={BACK_LEG} />
-      <Surface color={theme.border} light={[0.1, -0.2]} path={FRONT_LEGS} />
+      <Surface color={design.border} light={[-0.3, -0.42]} path={BACK_LEG} />
+      <Surface color={design.border} light={[0.1, -0.2]} path={FRONT_LEGS} />
       <Surface
-        color={theme.border}
+        color={design.border}
         light={[0.1, -0.14, -0.34]}
         path={BACK_BOARD}
       />
-      <Surface color={theme.border} light={[0.8, 0.4]} path={BOARD} />
+      <Surface color={design.border} light={[0.8, 0.4]} path={BOARD} />
       <Surface
-        color={theme.switchTrack}
+        color={design.switchTrack}
         light={[0.1, -0.04]}
         path={WIDE_RING}
       />
-      <Surface color={theme.border} light={[0.8, 0.4]} path={RING} />
+      <Surface color={design.border} light={[0.8, 0.4]} path={RING} />
       <Surface
-        color={theme.switchTrack}
+        color={design.switchTrack}
         light={[0.1, -0.04]}
         path={SMALL_RING}
       />
-      <Surface color={theme.ring} light={[0.1, -0.1]} path={BULL} />
+      <Surface color={design.ring} light={[0.1, -0.1]} path={BULL} />
       <Path
         d={BOARD}
         fill="none"
@@ -193,9 +192,9 @@ function Board() {
         strokeOpacity={0.4}
         strokeWidth={1}
       />
-      <Surface color={theme.border} light={[0.76, 0.4]} path={LEDGE_TOP} />
-      <Surface color={theme.border} light={[0.5, 0.16]} path={LEDGE_FRONT} />
-      <Surface color={theme.border} light={[-0.14, -0.28]} path={LEDGE_SIDE} />
+      <Surface color={design.border} light={[0.76, 0.4]} path={LEDGE_TOP} />
+      <Surface color={design.border} light={[0.5, 0.16]} path={LEDGE_FRONT} />
+      <Surface color={design.border} light={[-0.14, -0.28]} path={LEDGE_SIDE} />
     </>
   )
 }
@@ -228,11 +227,11 @@ interface DartProps {
 }
 
 function Dart({ accent, isDetailed }: DartProps) {
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <Drawing>
-      <Surface color={theme.ring} light={[0.4, -0.1]} path={NEEDLE} />
+      <Surface color={design.ring} light={[0.4, -0.1]} path={NEEDLE} />
       <Surface color={accent} light={[0.3, 0]} path={SHAFT} />
       <Surface
         color={accent}

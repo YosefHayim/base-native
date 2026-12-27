@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { DirectionProvider } from 'base-native/direction'
-import { TimeZoneRibbon } from 'base-native/time-zone-ribbon'
 import { expect } from 'storybook/test'
+import { DirectionProvider } from 'touchmade/direction'
+import { TimeZoneRibbon } from 'touchmade/time-zone-ribbon'
 
 import copy from '@/copy/time-zone-ribbon.json'
 import { TimeZoneRibbonShowcase } from '@/pages/time-zone-ribbon-showcase'

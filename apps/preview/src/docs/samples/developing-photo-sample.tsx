@@ -1,5 +1,5 @@
-import { DevelopingPhoto } from 'base-native/developing-photo'
 import { StyleSheet, View } from 'react-native'
+import { DevelopingPhoto } from 'touchmade/developing-photo'
 
 import copy from '@/copy/developing-photo.json'
 import { LighthousePicture } from '@/pages/developing-photo-lighthouse'

@@ -1,11 +1,11 @@
+import { StyleSheet, View } from 'react-native'
+import { design } from 'touchmade/design'
 import {
   listSocialPlatforms,
   SocialButton,
   type SocialButtonVariant,
   type SocialPlatform,
-} from 'base-native/social-button'
-import { theme } from 'base-native/theme'
-import { StyleSheet, View } from 'react-native'
+} from 'touchmade/social-button'
 import copy from '@/copy/social-button.json'
 import {
   SampleBoard,
@@ -141,7 +141,7 @@ const looks = StyleSheet.create({
     flexDirection: 'row',
     flexWrap: 'wrap',
     alignItems: 'center',
-    gap: theme.actionGap,
+    gap: design.actionGap,
   },
 })
 

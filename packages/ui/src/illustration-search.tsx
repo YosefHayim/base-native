@@ -1,5 +1,5 @@
 import { Path } from 'react-native-svg'
-
+import { useDesign } from './design-provider'
 import { Glow, GroundShadow, LIGHT, SHADE, Surface } from './illustration-light'
 import { type Moves, readSwing, readVisit } from './illustration-motion'
 import {
@@ -23,7 +23,6 @@ import {
   Moving,
   type SceneProps,
 } from './illustration-stage'
-import { useTheme } from './theme-provider'
 
 const HAND = { x: 200, y: 158 }
 
@@ -113,18 +112,18 @@ interface BoardProps {
 }
 
 function Board({ isDetailed }: BoardProps) {
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <>
       <Surface
-        color={theme.border}
+        color={design.border}
         direction="across"
         light={[0.3, 0.4, 0.42, 0.44, 0.36, 0.1, -0.12, -0.2]}
         path={BOARD_SIDE}
       />
-      <Surface color={theme.border} light={[0.6, 0.16]} path={BOARD_TOP} />
-      <Surface color={theme.accent} light={[0.7, 0.3]} path={PAGE} />
+      <Surface color={design.border} light={[0.6, 0.16]} path={BOARD_TOP} />
+      <Surface color={design.accent} light={[0.7, 0.3]} path={PAGE} />
       <Path d={ROW_PICTURES} fill={SHADE} fillOpacity={0.12} />
 
       {isDetailed && (
@@ -145,17 +144,17 @@ interface GlassProps {
 }
 
 function Glass({ accent }: GlassProps) {
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <Drawing>
-      <Surface color={theme.ring} light={[0.5, 0]} path={NECK} />
+      <Surface color={design.ring} light={[0.5, 0]} path={NECK} />
       <Surface color={accent} light={[0.25, 0, -0.1]} path={HANDLE} />
       <Path {...SHINE} d={HANDLE_SHINE} strokeOpacity={0.35} />
-      <Path d={GLASS} fill={theme.ring} fillOpacity={0.22} />
+      <Path d={GLASS} fill={design.ring} fillOpacity={0.22} />
       <Surface light={[0.32, 0.04, -0.1]} path={GLASS} />
-      <Surface color={theme.border} light={[-0.1, -0.35]} path={RING_EDGE} />
-      <Surface color={theme.border} light={[0.75, 0.25, -0.05]} path={RING} />
+      <Surface color={design.border} light={[-0.1, -0.35]} path={RING_EDGE} />
+      <Surface color={design.border} light={[0.75, 0.25, -0.05]} path={RING} />
       <Path {...SHINE} d={GLASS_SHINE} strokeOpacity={0.8} />
     </Drawing>
   )

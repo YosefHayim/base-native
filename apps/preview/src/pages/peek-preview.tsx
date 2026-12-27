@@ -1,8 +1,8 @@
-import { Peek } from 'base-native/peek'
-import { Switch } from 'base-native/switch'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { Peek } from 'touchmade/peek'
+import { Switch } from 'touchmade/switch'
 
 import copy from '@/copy/peek.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
@@ -113,11 +113,11 @@ const looks = StyleSheet.create({
     gap: 12,
   },
   salaryLabel: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 14,
   },
   switchLabel: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 14,
   },
   amount: {

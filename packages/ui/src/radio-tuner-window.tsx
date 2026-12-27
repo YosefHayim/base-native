@@ -9,6 +9,8 @@ import Svg, {
   Rect,
   Stop,
 } from 'react-native-svg'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import {
   listNearLines,
   readLineValue,
@@ -16,8 +18,6 @@ import {
   type TunerStation,
 } from './radio-tuner-scale'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
 export const LINE_GAP = 7
 
@@ -96,7 +96,7 @@ export function TunerStrip({
   isRightToLeft,
   formatMark,
 }: TunerStripProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const looks = useLooks(describeLooks)
   const middle = width / 2
 
@@ -131,7 +131,7 @@ export function TunerStrip({
             <Line
               key={line}
               opacity={readLight(shift, middle) * 0.62}
-              stroke={theme.foreground}
+              stroke={design.foreground}
               strokeLinecap="round"
               strokeWidth={1.25}
               x1={middle + shift}
@@ -153,7 +153,7 @@ export function TunerStrip({
             <Circle
               cx={middle + shift}
               cy={STATION_DOT}
-              fill={theme.primary}
+              fill={design.primary}
               key={station.id}
               opacity={readLight(shift, middle)}
               r={2.5}
@@ -172,7 +172,7 @@ export function TunerStrip({
           y2={NEEDLE_END + 2}
         />
         <Line
-          stroke={theme.primary}
+          stroke={design.primary}
           strokeLinecap="round"
           strokeWidth={2.5}
           x1={middle}
@@ -247,7 +247,7 @@ export function NoisyName({
   )
 }
 
-// Lamp, shadow and shine are light itself, so they do not follow the theme.
+// Lamp, shadow and shine are light itself, so they do not follow the design.
 const LIGHT = '#ffffff'
 const SHADE = '#000000'
 
@@ -294,7 +294,7 @@ function readLight(shift: number, middle: number): number {
   return 1 - away * away
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     fill: {
       position: 'absolute',
@@ -316,7 +316,7 @@ function describeLooks(theme: Theme) {
       start: '50%',
       width: NUMBER_WIDTH,
       marginStart: -NUMBER_WIDTH / 2,
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 12,
       lineHeight: 18,
       fontWeight: '500',
@@ -325,7 +325,7 @@ function describeLooks(theme: Theme) {
     },
     name: {
       height: NAME_HEIGHT,
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 28,
       lineHeight: NAME_HEIGHT,
       fontWeight: '600',

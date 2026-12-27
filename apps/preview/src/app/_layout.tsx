@@ -1,11 +1,11 @@
 import 'react-native-gesture-handler'
 
-import { createLanguage } from 'base-native/language'
-import { type ColorMode, theme } from 'base-native/theme'
-import { ThemeProvider } from 'base-native/theme-provider'
 import { Stack } from 'expo-router'
 import { Platform, StyleSheet } from 'react-native'
 import { SafeAreaProvider } from 'react-native-safe-area-context'
+import { type ColorMode, design } from 'touchmade/design'
+import { DesignProvider } from 'touchmade/design-provider'
+import { createLanguage } from 'touchmade/language'
 
 const docsLanguage = createLanguage({ locale: 'en-US' })
 
@@ -17,17 +17,17 @@ const docsColorMode: ColorMode = Platform.select({
 
 export default function RootLayout() {
   return (
-    <ThemeProvider colorMode={docsColorMode} language={docsLanguage}>
+    <DesignProvider colorMode={docsColorMode} language={docsLanguage}>
       <SafeAreaProvider style={looks.provider}>
         <Stack screenOptions={{ headerShown: false }} />
       </SafeAreaProvider>
-    </ThemeProvider>
+    </DesignProvider>
   )
 }
 
 const looks = StyleSheet.create({
   provider: {
     flex: 1,
-    backgroundColor: theme.background,
+    backgroundColor: design.background,
   },
 })

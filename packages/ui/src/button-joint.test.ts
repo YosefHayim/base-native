@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 import { readJoinedLook } from './button-joint'
-import { theme } from './theme'
+import { design } from './design'
 
 function roundsOnlyTheOutsideOfARow() {
   const look = readJoinedLook(
@@ -10,7 +10,7 @@ function roundsOnlyTheOutsideOfARow() {
       orientation: 'horizontal',
       partHeight: 34,
     },
-    theme,
+    design,
   )
 
   expect(look).toEqual({
@@ -29,7 +29,7 @@ function roundsOnlyTheOutsideOfAColumn() {
       orientation: 'vertical',
       partHeight: 34,
     },
-    theme,
+    design,
   )
 
   expect(look).toEqual({
@@ -48,7 +48,7 @@ function keepsAMiddlePartSquare() {
       orientation: 'horizontal',
       partHeight: 34,
     },
-    theme,
+    design,
   )
 
   expect(look).toEqual({ borderWidth: 0, borderRadius: 0 })

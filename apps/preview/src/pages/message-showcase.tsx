@@ -1,6 +1,9 @@
-import { Bubble, BubbleContent } from 'base-native/bubble'
-import { Button } from 'base-native/button'
-import { ChatInput } from 'base-native/chat-input'
+import { useState } from 'react'
+import { StyleSheet, Text, View } from 'react-native'
+import { Bubble, BubbleContent } from 'touchmade/bubble'
+import { Button } from 'touchmade/button'
+import { ChatInput } from 'touchmade/chat-input'
+import { design } from 'touchmade/design'
 import {
   Message,
   MessageAvatar,
@@ -9,10 +12,7 @@ import {
   MessageGroup,
   MessageHeader,
   MessageReaction,
-} from 'base-native/message'
-import { theme } from 'base-native/theme'
-import { useState } from 'react'
-import { StyleSheet, Text, View } from 'react-native'
+} from 'touchmade/message'
 
 import copy from '@/copy/message.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
@@ -89,7 +89,7 @@ const looks = StyleSheet.create({
     gap: 16,
   },
   note: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 15,
     lineHeight: 22,
   },

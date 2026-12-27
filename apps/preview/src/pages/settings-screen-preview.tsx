@@ -1,4 +1,4 @@
-import { SettingsScreen } from 'base-native/settings-screen'
+import { SettingsScreen } from 'touchmade/settings-screen'
 
 import copy from '@/copy/settings-screen.json'
 import { exampleApp } from '@/docs/example-app'

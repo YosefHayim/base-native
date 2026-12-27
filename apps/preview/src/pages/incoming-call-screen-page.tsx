@@ -1,7 +1,7 @@
-import { IncomingCallScreen } from 'base-native/incoming-call-screen'
-import { ScreenButton } from 'base-native/screen-button'
-import { ScreenFrame } from 'base-native/screen-frame'
 import { useState } from 'react'
+import { IncomingCallScreen } from 'touchmade/incoming-call-screen'
+import { ScreenButton } from 'touchmade/screen-button'
+import { ScreenFrame } from 'touchmade/screen-frame'
 
 import copy from '@/copy/incoming-call-screen.json'
 import { ComponentPage } from '@/docs/component-page'

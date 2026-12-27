@@ -9,6 +9,8 @@ import {
   type ViewStyle,
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { EndlessMove } from './endless-move'
 import type { MoveStop } from './endless-move-stops'
 import {
@@ -29,8 +31,6 @@ import {
 } from './habit-garden-plants'
 import { MovingNumber, type NumberEffect } from './moving-number'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 import { useWords } from './use-words'
 
@@ -221,14 +221,14 @@ function Plot({
   variant,
   size,
 }: PlotProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const looks = useLooks(describeLooks)
   const shownGrowth = useSmoothNumber(growth)
   const shownMissedDays = useSmoothNumber(habit.missedDays ?? 0)
   const isMotionReduced = useReducedMotion()
 
   const kind = habit.plant ?? pickPlantKind(plotIndex)
-  const inks = pickPlantInks(variant, kind, theme)
+  const inks = pickPlantInks(variant, kind, design)
   const scale = pickScale(size)
   const width = PLANT_WIDTH * scale
   const startOfDrawing = PLANT_WIDTH / -2
@@ -248,7 +248,7 @@ function Plot({
         >
           <Path
             d="M-34 0.5C-18 0.5 -12 -5 0 -5C12 -5 18 0.5 34 0.5Z"
-            fill={theme.secondary}
+            fill={design.secondary}
           />
           <PlantBelowGround growth={shownGrowth} inks={inks} />
         </Svg>
@@ -264,7 +264,7 @@ function Plot({
           width={width}
         >
           <PlantAboveGround
-            design={pickPlantDesign(kind)}
+            plantDesign={pickPlantDesign(kind)}
             growth={shownGrowth}
             inks={inks}
             missedDays={shownMissedDays}
@@ -389,7 +389,7 @@ const PEBBLES: readonly Pebble[] = [
   { start: '94%', top: 23, width: 6, height: 4 },
 ]
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     garden: {
       alignSelf: 'stretch',
@@ -400,21 +400,21 @@ function describeLooks(theme: Theme) {
       bottom: 0,
       start: 0,
       end: 0,
-      borderRadius: theme.radiusLarge,
+      borderRadius: design.radiusLarge,
       borderCurve: 'continuous',
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
     pebble: {
       position: 'absolute',
       borderRadius: 3,
-      backgroundColor: theme.switchTrack,
+      backgroundColor: design.switchTrack,
     },
     plot: {
       flexGrow: 1,
       flexShrink: 1,
       flexBasis: 0,
       minWidth: 0,
-      borderRadius: theme.radiusLarge,
+      borderRadius: design.radiusLarge,
     },
     // A plant is wider than a narrow plot, so its leaves reach over the next one.
     plotContent: {
@@ -430,17 +430,17 @@ function describeLooks(theme: Theme) {
       maxWidth: '100%',
       alignItems: 'center',
       paddingHorizontal: 4,
-      paddingBottom: theme.actionGap + 4,
+      paddingBottom: design.actionGap + 4,
     },
     name: {
-      color: theme.secondaryForeground,
-      fontSize: theme.labelSize,
+      color: design.secondaryForeground,
+      fontSize: design.labelSize,
       fontWeight: '500',
       letterSpacing: -0.1,
     },
     days: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize - 2,
+      color: design.mutedForeground,
+      fontSize: design.labelSize - 2,
       fontVariant: ['tabular-nums'],
     },
   })

@@ -1,3 +1,5 @@
+import { StyleSheet, Text } from 'react-native'
+import { design } from 'touchmade/design'
 import {
   MessageScroller,
   MessageScrollerButton,
@@ -5,9 +7,7 @@ import {
   MessageScrollerItem,
   MessageScrollerProvider,
   MessageScrollerViewport,
-} from 'base-native/message-scroller'
-import { theme } from 'base-native/theme'
-import { StyleSheet, Text } from 'react-native'
+} from 'touchmade/message-scroller'
 
 import copy from '@/copy/message-scroller.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
@@ -51,15 +51,15 @@ const looks = StyleSheet.create({
     height: previewHeight,
     width: previewWidth,
     borderWidth: frameBorderWidth,
-    borderColor: theme.border,
-    borderRadius: theme.radiusMedium,
-    backgroundColor: theme.background,
+    borderColor: design.border,
+    borderRadius: design.radiusMedium,
+    backgroundColor: design.background,
   },
   lines: {
-    padding: theme.dialogGap,
+    padding: design.dialogGap,
   },
   line: {
-    color: theme.foreground,
-    fontSize: theme.bodySize,
+    color: design.foreground,
+    fontSize: design.bodySize,
   },
 })

@@ -10,10 +10,9 @@ import Svg, {
   Rect,
   Stop,
 } from 'react-native-svg'
-
+import type { Design } from './design'
+import { useDesign } from './design-provider'
 import { FOIL_SIZE } from './scratch-card-grid'
-import type { Theme } from './theme'
-import { useTheme } from './theme-provider'
 
 export type ScratchCardVariant = 'secondary' | 'primary'
 
@@ -95,8 +94,8 @@ function HolesMask({ id, scratches, coinWidth }: HolesMaskProps) {
 
 // The drawing never changes while a finger scratches, so it is drawn once.
 const FoilFace = memo(function FoilFace({ label, variant }: FoilFaceProps) {
-  const theme = useTheme()
-  const colors = pickFoilColors(variant, theme)
+  const design = useDesign()
+  const colors = pickFoilColors(variant, design)
   const sheenId = `scratch-card-sheen-${useId().replaceAll(':', '')}`
 
   return (
@@ -216,12 +215,16 @@ function drawRosette(): string {
   return petals.join('')
 }
 
-export function pickFoilColors(variant: ScratchCardVariant, theme: Theme) {
+export function pickFoilColors(variant: ScratchCardVariant, design: Design) {
   switch (variant) {
     case 'secondary':
-      return { foil: theme.switchTrack, ink: theme.foreground, sheen: 0.55 }
+      return { foil: design.switchTrack, ink: design.foreground, sheen: 0.55 }
 
     case 'primary':
-      return { foil: theme.primary, ink: theme.primaryForeground, sheen: 0.22 }
+      return {
+        foil: design.primary,
+        ink: design.primaryForeground,
+        sheen: 0.22,
+      }
   }
 }

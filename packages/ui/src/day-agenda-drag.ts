@@ -18,7 +18,7 @@ import {
   type AgendaTimes,
   isSameTimes,
 } from './day-agenda-places'
-import { useVibration } from './theme-provider'
+import { useVibration } from './design-provider'
 
 export interface EventHandle {
   id: string

@@ -1,5 +1,5 @@
 import { Path } from 'react-native-svg'
-
+import { useDesign } from './design-provider'
 import { Glow, GroundShadow, LIGHT, SHADE, Surface } from './illustration-light'
 import {
   type Moves,
@@ -38,7 +38,6 @@ import {
   SHADOW,
   STAR,
 } from './illustration-trophy-outlines'
-import { useTheme } from './theme-provider'
 
 const CUP_FOOT = { x: 140, y: 148 }
 
@@ -154,14 +153,18 @@ interface PlinthProps {
 }
 
 function Plinth({ isDetailed }: PlinthProps) {
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <>
-      <Surface color={theme.border} path={PLINTH} />
-      <Surface color={theme.border} light={[0.5, 0.14]} path={PLINTH_FRONT} />
-      <Surface color={theme.border} light={[-0.12, -0.26]} path={PLINTH_SIDE} />
-      <Surface color={theme.border} light={[0.76, 0.4]} path={PLINTH_TOP} />
+      <Surface color={design.border} path={PLINTH} />
+      <Surface color={design.border} light={[0.5, 0.14]} path={PLINTH_FRONT} />
+      <Surface
+        color={design.border}
+        light={[-0.12, -0.26]}
+        path={PLINTH_SIDE}
+      />
+      <Surface color={design.border} light={[0.76, 0.4]} path={PLINTH_TOP} />
       <Path
         d={PLINTH_EDGE}
         fill="none"
@@ -170,7 +173,7 @@ function Plinth({ isDetailed }: PlinthProps) {
         strokeOpacity={0.5}
       />
       <Path d={PLINTH_CORNER} stroke={LIGHT} strokeOpacity={0.35} />
-      <Surface color={theme.switchTrack} light={[0.5, 0.1]} path={PLATE} />
+      <Surface color={design.switchTrack} light={[0.5, 0.1]} path={PLATE} />
 
       {isDetailed && (
         <Path

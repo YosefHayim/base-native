@@ -1,7 +1,7 @@
-import { theme } from 'base-native/theme'
-import { UndoButton } from 'base-native/undo-button'
 import { StyleSheet, Text, View } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
+import { design } from 'touchmade/design'
+import { UndoButton } from 'touchmade/undo-button'
 
 import copy from '@/copy/undo-button.json'
 
@@ -16,7 +16,7 @@ export function UndoButtonSample() {
           <Svg fill="none" height={36} viewBox="0 0 140 36" width={140}>
             <Path
               d="M25 1H8a7 7 0 0 0-7 7v20a7 7 0 0 0 7 7h124a7 7 0 0 0 7-7V8a7 7 0 0 0-7-7h-17"
-              stroke={theme.primaryInk}
+              stroke={design.primaryInk}
               strokeLinecap="round"
               strokeWidth={2}
             />
@@ -44,7 +44,7 @@ const looks = StyleSheet.create({
     justifyContent: 'center',
     gap: 8,
     borderWidth: 1,
-    borderColor: theme.border,
+    borderColor: design.border,
     borderRadius: 8,
   },
   line: {
@@ -53,11 +53,11 @@ const looks = StyleSheet.create({
     start: -1,
   },
   word: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 14,
     fontWeight: '500',
   },
   seconds: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
   },
 })

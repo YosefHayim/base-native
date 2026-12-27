@@ -15,7 +15,7 @@ import {
   type ViewInstance,
   type ViewStyle,
 } from 'react-native'
-
+import { useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { FloatingPanel } from './floating-panel'
 import {
@@ -26,7 +26,6 @@ import {
 import { describePanelLooks, LEAST_MENU_WIDTH } from './panel-looks'
 import { sharedCloseMenu } from './panel-menu'
 import { PanelWords } from './panel-row'
-import { useLooks } from './theme-provider'
 import { useControlledOpen } from './use-controlled-open'
 
 export {

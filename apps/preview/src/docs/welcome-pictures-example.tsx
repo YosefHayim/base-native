@@ -1,6 +1,6 @@
-import { Avatar } from 'base-native/avatar'
-import { OfflineOutbox, type OutboxItem } from 'base-native/offline-outbox'
 import { StyleSheet, View } from 'react-native'
+import { Avatar } from 'touchmade/avatar'
+import { OfflineOutbox, type OutboxItem } from 'touchmade/offline-outbox'
 
 import boardCopy from '@/copy/team-board.json'
 import copy from '@/copy/welcome-screen.json'

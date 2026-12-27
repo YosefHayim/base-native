@@ -1,6 +1,6 @@
-import { ToggleGroup, ToggleGroupItem } from 'base-native/toggle-group'
 import { useState } from 'react'
 import { StyleSheet, View } from 'react-native'
+import { ToggleGroup, ToggleGroupItem } from 'touchmade/toggle-group'
 
 import copy from '@/copy/call-screen.json'
 import { CallExample } from '@/docs/call-example'

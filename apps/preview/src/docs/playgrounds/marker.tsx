@@ -1,5 +1,5 @@
-import { Icon } from 'base-native/icon'
-import { Marker, MarkerContent, MarkerIcon } from 'base-native/marker'
+import { Icon } from 'touchmade/icon'
+import { Marker, MarkerContent, MarkerIcon } from 'touchmade/marker'
 
 import copy from '@/copy/marker.json'
 
@@ -9,8 +9,8 @@ export const markerPlayground = createPlayground({
   control: Marker,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/icon': { Icon },
-    'base-native/marker': { Marker, MarkerContent, MarkerIcon },
+    'touchmade/icon': { Icon },
+    'touchmade/marker': { Marker, MarkerContent, MarkerIcon },
   },
   start: (
     <Marker>

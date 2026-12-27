@@ -21,11 +21,11 @@ import {
   ThreadLayer,
   useMovingNumber,
 } from './confidence-text-threads'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import type { Direction } from './direction'
 import { sharedDirection } from './shared-direction'
 import { AnimatedText, Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 import { useControlledOpen } from './use-controlled-open'
 import { useWords } from './use-words'
 
@@ -372,18 +372,18 @@ const LINE_SPACING = 1.7
 const NOTE_LINE_SPACING = 1.5
 const NOTE_TOP = 14
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     frame: {
       alignSelf: 'stretch',
     },
     text: {
-      color: theme.foreground,
+      color: design.foreground,
       letterSpacing: -0.1,
     },
-    textSmall: describeTextSize(theme.labelSize),
-    textMedium: describeTextSize(theme.bodySize),
-    textLarge: describeTextSize(theme.titleSize),
+    textSmall: describeTextSize(design.labelSize),
+    textMedium: describeTextSize(design.bodySize),
+    textLarge: describeTextSize(design.titleSize),
     noteWindow: {
       overflow: 'hidden',
     },
@@ -405,15 +405,15 @@ function describeLooks(theme: Theme) {
       gap: 2,
     },
     level: {
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
       fontWeight: '600',
-      lineHeight: Math.round(theme.labelSize * NOTE_LINE_SPACING),
+      lineHeight: Math.round(design.labelSize * NOTE_LINE_SPACING),
     },
     reason: {
-      color: theme.foreground,
-      fontSize: theme.labelSize,
-      lineHeight: Math.round(theme.labelSize * NOTE_LINE_SPACING),
+      color: design.foreground,
+      fontSize: design.labelSize,
+      lineHeight: Math.round(design.labelSize * NOTE_LINE_SPACING),
     },
     check: {
       flexDirection: 'row',
@@ -423,28 +423,28 @@ function describeLooks(theme: Theme) {
     },
     howToCheck: {
       flex: 1,
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
-      lineHeight: Math.round(theme.labelSize * NOTE_LINE_SPACING),
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
+      lineHeight: Math.round(design.labelSize * NOTE_LINE_SPACING),
     },
     filter: {
       alignSelf: 'flex-start',
       flexDirection: 'row',
       alignItems: 'center',
       gap: 8,
-      minHeight: theme.controlHeight,
+      minHeight: design.controlHeight,
       marginTop: 10,
     },
     filterLabel: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
     },
     switchTrack: {
       width: SWITCH_WIDTH,
       height: SWITCH_HEIGHT,
       overflow: 'hidden',
       borderRadius: SWITCH_HEIGHT,
-      backgroundColor: theme.switchTrack,
+      backgroundColor: design.switchTrack,
     },
     switchOn: {
       position: 'absolute',
@@ -452,7 +452,7 @@ function describeLooks(theme: Theme) {
       bottom: 0,
       start: 0,
       end: 0,
-      backgroundColor: theme.primary,
+      backgroundColor: design.primary,
     },
     switchThumb: {
       position: 'absolute',
@@ -460,7 +460,7 @@ function describeLooks(theme: Theme) {
       width: THUMB_SIDE,
       height: THUMB_SIDE,
       borderRadius: THUMB_SIDE,
-      backgroundColor: theme.background,
+      backgroundColor: design.background,
     },
   })
 

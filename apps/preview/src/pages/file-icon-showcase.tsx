@@ -1,7 +1,7 @@
-import { FileIcon } from 'base-native/file-icon'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { FileIcon } from 'touchmade/file-icon'
 
 import copy from '@/copy/file-icon.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
@@ -91,19 +91,19 @@ const looks = StyleSheet.create({
     borderRadius: 12,
   },
   chosen: {
-    backgroundColor: theme.secondary,
+    backgroundColor: design.secondary,
   },
   words: {
     flex: 1,
     gap: 2,
   },
   name: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 15,
     fontWeight: '500',
   },
   size: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
   },
 })

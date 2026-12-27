@@ -1,4 +1,4 @@
-import { RadarChart } from 'base-native/radar-chart'
+import { RadarChart } from 'touchmade/radar-chart'
 
 import copy from '@/copy/radar-chart.json'
 
@@ -18,6 +18,6 @@ const looks = {
 export const radarChartPlayground = createPlayground({
   control: RadarChart,
   apiRows: copy.api,
-  importsByPath: { 'base-native/radar-chart': { RadarChart } },
+  importsByPath: { 'touchmade/radar-chart': { RadarChart } },
   start: <RadarChart scores={scores} style={looks.chart} />,
 })

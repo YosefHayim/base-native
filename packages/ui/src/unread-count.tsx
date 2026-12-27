@@ -6,10 +6,10 @@ import {
   StyleSheet,
   type ViewStyle,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { canUseNativeDriver } from './native-driver'
 import { AnimatedText } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import {
   pickUnreadMark,
   type UnreadMark,
@@ -139,7 +139,7 @@ export function UnreadCount({
 // A higher number comes up from below, a lower one comes down from above.
 function MovingCount({ count, variant }: MovingCountProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const timeScale = useTimeScale()
   const [change, setChange] = useState<CountChange>({
     count,
@@ -191,10 +191,10 @@ function MovingCount({ count, variant }: MovingCountProps) {
     )
   }
 
-  let firstPlace = theme.switchHeight
+  let firstPlace = design.switchHeight
 
   if (countBefore > count) {
-    firstPlace = -theme.switchHeight
+    firstPlace = -design.switchHeight
   }
 
   const arriving = progress.interpolate({
@@ -240,37 +240,37 @@ function readScale(isVisible: boolean): number {
 const RESIZE_MILLISECONDS = 240
 const MOVE_MILLISECONDS = 260
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     plate: {
       alignItems: 'center',
-      borderRadius: theme.switchHeight,
-      height: theme.switchHeight,
+      borderRadius: design.switchHeight,
+      height: design.switchHeight,
       justifyContent: 'center',
-      minWidth: theme.switchHeight,
+      minWidth: design.switchHeight,
       overflow: 'hidden',
-      paddingHorizontal: theme.switchInset,
+      paddingHorizontal: design.switchInset,
       pointerEvents: 'none',
     },
     longPlate: {
       paddingHorizontal: 5,
     },
     dot: {
-      borderRadius: theme.actionGap,
-      height: theme.actionGap,
+      borderRadius: design.actionGap,
+      height: design.actionGap,
       pointerEvents: 'none',
-      width: theme.actionGap,
+      width: design.actionGap,
     },
     alertPlate: {
-      backgroundColor: theme.destructive,
+      backgroundColor: design.destructive,
     },
     quietPlate: {
-      backgroundColor: theme.secondaryPressed,
+      backgroundColor: design.secondaryPressed,
     },
     label: {
-      fontSize: theme.labelSize,
+      fontSize: design.labelSize,
       fontWeight: '600',
-      lineHeight: theme.switchHeight,
+      lineHeight: design.switchHeight,
       textAlign: 'center',
       // Without it, 99+ reads +99 on a page from right to left.
       writingDirection: 'ltr',
@@ -282,10 +282,10 @@ function describeLooks(theme: Theme) {
       top: 0,
     },
     alertLabel: {
-      color: theme.destructiveForeground,
+      color: design.destructiveForeground,
     },
     quietLabel: {
-      color: theme.secondaryForeground,
+      color: design.secondaryForeground,
     },
   })
 

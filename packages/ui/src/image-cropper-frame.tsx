@@ -1,11 +1,10 @@
 import { useEffect, useState } from 'react'
 import { Animated, StyleSheet, View } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
-
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { writePercent } from './image-cropper-photo'
 import { canUseNativeDriver } from './native-driver'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useTimeScale } from './use-reduced-motion'
 
 interface FrameSize {
@@ -29,7 +28,7 @@ const CORNER_WIDTH = 3
 export function CropFrame({ isMoving, ...frameSize }: CropFrameProps) {
   const { isCircle, frameWidthShare, frameHeightShare, stageRatio } = frameSize
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const guides = useFade(isMoving)
 
   const veil = guides.interpolate({
@@ -54,7 +53,7 @@ export function CropFrame({ isMoving, ...frameSize }: CropFrameProps) {
         >
           <Path
             d={drawVeil(frameSize)}
-            fill={theme.viewerBackground}
+            fill={design.viewerBackground}
             fillRule="evenodd"
           />
         </Svg>
@@ -131,7 +130,7 @@ function drawVeil({
   return `${stage}M${left} ${top}h${width}v${height}h${-width}Z`
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const cornerPlace = 1 - CORNER_WIDTH
 
   const looks = StyleSheet.create({
@@ -163,21 +162,21 @@ function describeLooks(theme: Theme) {
       start: 0,
       end: 0,
       borderWidth: 1,
-      borderColor: theme.viewerInk,
+      borderColor: design.viewerInk,
     },
     lineAcross: {
       position: 'absolute',
       start: 0,
       end: 0,
       height: StyleSheet.hairlineWidth,
-      backgroundColor: theme.viewerInk,
+      backgroundColor: design.viewerInk,
     },
     lineDown: {
       position: 'absolute',
       top: 0,
       bottom: 0,
       width: StyleSheet.hairlineWidth,
-      backgroundColor: theme.viewerInk,
+      backgroundColor: design.viewerInk,
     },
     firstThirdDown: {
       top: '33.33%',
@@ -195,7 +194,7 @@ function describeLooks(theme: Theme) {
       position: 'absolute',
       width: CORNER_SIDE,
       height: CORNER_SIDE,
-      borderColor: theme.viewerInk,
+      borderColor: design.viewerInk,
     },
     topStart: {
       top: cornerPlace,

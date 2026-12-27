@@ -1,4 +1,4 @@
-import { Typewriter } from 'base-native/typewriter'
+import { Typewriter } from 'touchmade/typewriter'
 
 import copy from '@/copy/typewriter.json'
 
@@ -7,7 +7,7 @@ import { createPlayground } from '../playground-section/playground'
 export const typewriterPlayground = createPlayground({
   control: Typewriter,
   apiRows: copy.api,
-  importsByPath: { 'base-native/typewriter': { Typewriter } },
+  importsByPath: { 'touchmade/typewriter': { Typewriter } },
   start: (
     <Typewriter
       lines={copy.loopLines}

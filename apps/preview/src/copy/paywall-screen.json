@@ -16,9 +16,9 @@
     "nothing": "Nothing to restore",
     "nothingLine": "onRestore returned a message"
   },
-  "installCommand": "npx base-native add paywall-screen",
-  "manualImport": "import { PaywallScreen } from 'base-native/paywall-screen'",
-  "codeSample": "import { PaywallScreen } from 'base-native/paywall-screen'\nimport { useSafeAreaInsets } from 'react-native-safe-area-context'\n\nexport function PlusPage() {\n  const insets = useSafeAreaInsets()\n  const yearly = useStorePlan('plus_yearly')\n\n  async function subscribe(planId: string) {\n    const purchase = await store.buy(planId)\n\n    if (purchase.isPaid) {\n      router.replace('/home')\n    }\n  }\n\n  return (\n    <PaywallScreen\n      benefits={['Every firing saved, with its curve']}\n      insets={insets}\n      plans={[\n        {\n          id: 'plus_yearly',\n          name: 'Yearly',\n          price: yearly.price,\n          period: 'year',\n          trialDays: 7,\n          reminderDaysBefore: 2,\n        },\n      ]}\n      title=\"Get Kiln Plus\"\n      onClose={router.back}\n      onPrivacy={openPrivacy}\n      onRestore={store.restore}\n      onSubscribe={subscribe}\n      onTerms={openTerms}\n    />\n  )\n}",
+  "installCommand": "npx touchmade add paywall-screen",
+  "manualImport": "import { PaywallScreen } from 'touchmade/paywall-screen'",
+  "codeSample": "import { useSafeAreaInsets } from 'react-native-safe-area-context'\nimport { PaywallScreen } from 'touchmade/paywall-screen'\n\nexport function PlusPage() {\n  const insets = useSafeAreaInsets()\n  const yearly = useStorePlan('plus_yearly')\n\n  async function subscribe(planId: string) {\n    const purchase = await store.buy(planId)\n\n    if (purchase.isPaid) {\n      router.replace('/home')\n    }\n  }\n\n  return (\n    <PaywallScreen\n      benefits={['Every firing saved, with its curve']}\n      insets={insets}\n      plans={[\n        {\n          id: 'plus_yearly',\n          name: 'Yearly',\n          price: yearly.price,\n          period: 'year',\n          trialDays: 7,\n          reminderDaysBefore: 2,\n        },\n      ]}\n      title=\"Get Kiln Plus\"\n      onClose={router.back}\n      onPrivacy={openPrivacy}\n      onRestore={store.restore}\n      onSubscribe={subscribe}\n      onTerms={openTerms}\n    />\n  )\n}",
   "api": [
     {
       "name": "title",

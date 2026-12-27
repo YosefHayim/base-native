@@ -15,6 +15,8 @@ import {
   type ViewStyle,
 } from 'react-native'
 import { Announcement } from './announcement'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Icon, type IconName } from './icon'
 import { Illustration } from './illustration'
 import {
@@ -35,8 +37,6 @@ import type { ScreenInsets } from './screen-frame'
 import { SearchBar } from './search-bar'
 import { Skeleton } from './skeleton'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useRightToLeft } from './use-right-to-left'
 import { type ScreenAnswer, useScreenSend } from './use-screen-send'
 import { useWords } from './use-words'
@@ -339,7 +339,7 @@ function WaitingLine({
   onUnreadOnlyChange,
 }: WaitingLineProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const isRightToLeft = useRightToLeft()
 
   const waitingCount = conversations.filter(isWaiting).length
@@ -354,7 +354,7 @@ function WaitingLine({
     return (
       <View style={looks.waitingLine}>
         <Icon
-          color={theme.mutedForeground}
+          color={design.mutedForeground}
           height={18}
           name="check"
           width={18}
@@ -400,7 +400,7 @@ function WaitingLine({
             {words.waitedLongest(longestWaiting.name)}
           </Text>
           <Icon
-            color={theme.mutedForeground}
+            color={design.mutedForeground}
             height={16}
             name={arrow}
             width={16}
@@ -418,7 +418,7 @@ interface BackButtonProps {
 
 function BackButton({ label, onPress }: BackButtonProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const isRightToLeft = useRightToLeft()
   let arrow: IconName = 'chevron-left'
 
@@ -433,22 +433,22 @@ function BackButton({ label, onPress }: BackButtonProps) {
       style={looks.barButton}
       onPress={onPress}
     >
-      <Icon color={theme.foreground} height={24} name={arrow} width={24} />
+      <Icon color={design.foreground} height={24} name={arrow} width={24} />
     </Pressable>
   )
 }
 
 function ComposeSign() {
-  const theme = useTheme()
+  const design = useDesign()
 
-  return <Icon color={theme.foreground} height={24} name="edit" width={24} />
+  return <Icon color={design.foreground} height={24} name="edit" width={24} />
 }
 
 function OfflineSign() {
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
-    <Icon color={theme.mutedForeground} height={18} name="cloud" width={18} />
+    <Icon color={design.mutedForeground} height={18} name="cloud" width={18} />
   )
 }
 
@@ -603,12 +603,12 @@ const ROWS_ON_ONE_SCREEN = 12
 const TOUCH_SIDE = 44
 const LOADING_WIDTHS = [212, 168, 236, 190, 148, 224, 176] as const
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     screen: {
       flex: 1,
       minHeight: 0,
-      backgroundColor: theme.background,
+      backgroundColor: design.background,
     },
     bar: {
       height: 52,
@@ -636,7 +636,7 @@ function describeLooks(theme: Theme) {
       paddingHorizontal: INBOX_SIDE_GAP,
     },
     title: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 30,
       fontWeight: '700',
       letterSpacing: -0.8,
@@ -648,13 +648,13 @@ function describeLooks(theme: Theme) {
       gap: 10,
       paddingVertical: 10,
       paddingHorizontal: 14,
-      borderRadius: theme.radiusLarge,
+      borderRadius: design.radiusLarge,
       borderCurve: 'continuous',
-      backgroundColor: theme.accent,
+      backgroundColor: design.accent,
     },
     offlineWords: {
       flex: 1,
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 14,
       lineHeight: 19,
     },
@@ -666,7 +666,7 @@ function describeLooks(theme: Theme) {
     },
     allRead: {
       flex: 1,
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 15,
       lineHeight: 20,
     },
@@ -679,20 +679,20 @@ function describeLooks(theme: Theme) {
       justifyContent: 'center',
       paddingHorizontal: 14,
       borderRadius: 17,
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
     unreadButtonOn: {
-      backgroundColor: theme.primary,
+      backgroundColor: design.primary,
     },
     unreadWords: {
-      color: theme.secondaryForeground,
+      color: design.secondaryForeground,
       fontSize: 14,
       fontWeight: '600',
       lineHeight: 18,
       fontVariant: ['tabular-nums'],
     },
     unreadWordsOn: {
-      color: theme.primaryForeground,
+      color: design.primaryForeground,
     },
     longest: {
       flex: 1,
@@ -703,7 +703,7 @@ function describeLooks(theme: Theme) {
     },
     longestWords: {
       flexShrink: 1,
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 14,
       lineHeight: 19,
     },
@@ -718,7 +718,7 @@ function describeLooks(theme: Theme) {
       gap: 6,
     },
     noteTitle: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 20,
       fontWeight: '600',
       letterSpacing: -0.3,
@@ -726,7 +726,7 @@ function describeLooks(theme: Theme) {
       textAlign: 'center',
     },
     noteLine: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 16,
       lineHeight: 23,
       textAlign: 'center',
@@ -736,7 +736,7 @@ function describeLooks(theme: Theme) {
       gap: 12,
     },
     problem: {
-      color: theme.destructive,
+      color: design.destructive,
       fontSize: 15,
       lineHeight: 21,
       textAlign: 'center',
@@ -780,13 +780,13 @@ function describeLooks(theme: Theme) {
       gap: 12,
       paddingStart: 18,
       paddingEnd: 6,
-      borderRadius: theme.radiusPanel,
+      borderRadius: design.radiusPanel,
       borderCurve: 'continuous',
-      backgroundColor: theme.primary,
+      backgroundColor: design.primary,
     },
     undoWords: {
       flex: 1,
-      color: theme.primaryForeground,
+      color: design.primaryForeground,
       fontSize: 15,
       lineHeight: 20,
     },
@@ -798,7 +798,7 @@ function describeLooks(theme: Theme) {
       paddingHorizontal: 12,
     },
     undoLabel: {
-      color: theme.primaryForeground,
+      color: design.primaryForeground,
       fontSize: 15,
       fontWeight: '700',
       lineHeight: 20,

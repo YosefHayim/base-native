@@ -24,14 +24,14 @@ import {
   opensNextStep,
   searchTree,
 } from './cascade-picker-tree'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { useDirection } from './direction'
 import type { SharedWords } from './language'
 import { canUseNativeDriver } from './native-driver'
 import { describePanelLooks } from './panel-looks'
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from './sheet'
 import { Text, TextInput } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 import { useRowHeight } from './use-row-height'
 import { useWords } from './use-words'
@@ -136,7 +136,7 @@ export function CascadePicker({
   const loadingLabel = words.loading
   const failedLabel = words.listFailed
   const retryLabel = words.tryAgain
-  const theme = useTheme()
+  const design = useDesign()
   const rowHeight = useRowHeight()
   const looks = useLooks(describeLooks)
 
@@ -325,7 +325,7 @@ export function CascadePicker({
     if (choices == null) {
       return (
         <View style={looks.notice}>
-          <ActivityIndicator color={theme.mutedForeground} />
+          <ActivityIndicator color={design.mutedForeground} />
           <Text style={looks.quiet}>{loadingLabel}</Text>
         </View>
       )
@@ -428,7 +428,7 @@ export function CascadePicker({
   }
 
   function renderChoices() {
-    const fiveRows = { height: rowHeight * SHOWN_ROWS + theme.captionGap * 2 }
+    const fiveRows = { height: rowHeight * SHOWN_ROWS + design.captionGap * 2 }
 
     if (isSearching) {
       return <View style={[looks.body, fiveRows]}>{renderResults()}</View>
@@ -481,7 +481,7 @@ export function CascadePicker({
       {path.map(function renderCrumb(option, step) {
         return (
           <View key={option.id} style={looks.crumb}>
-            {step > 0 && <Chevron ink={theme.mutedForeground} />}
+            {step > 0 && <Chevron ink={design.mutedForeground} />}
 
             <Pressable
               accessibilityRole="button"
@@ -516,7 +516,7 @@ export function CascadePicker({
           onChangeText={changeQuery}
           onKeyPress={enterTheList}
           placeholder={searchLabel}
-          placeholderTextColor={theme.mutedForeground}
+          placeholderTextColor={design.mutedForeground}
           style={looks.search}
           value={query}
         />
@@ -646,7 +646,7 @@ function OptionRow({
   onMoveDown,
   onStepBack,
 }: OptionRowProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const looks = useLooks(describeLooks)
   const panelLooks = useLooks(describePanelLooks)
   const rowHeight = useRowHeight()
@@ -735,13 +735,13 @@ function OptionRow({
       )}
 
       <View style={looks.mark}>
-        {leadsOn && <Chevron ink={theme.mutedForeground} />}
+        {leadsOn && <Chevron ink={design.mutedForeground} />}
 
         {!leadsOn && isChosen && (
           <Svg fill="none" height={18} viewBox="0 0 24 24" width={18}>
             <Path
               d="M5 12.5l4.5 4.5L19 7.5"
-              stroke={theme.primaryInk}
+              stroke={design.primaryInk}
               strokeLinecap="round"
               strokeLinejoin="round"
               strokeWidth={2.25}
@@ -774,18 +774,18 @@ function Chevron({ ink }: ChevronProps) {
 
 const SHOWN_ROWS = 5
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     frame: {
       alignSelf: 'stretch',
       overflow: 'hidden',
       borderWidth: 1,
-      borderColor: theme.border,
+      borderColor: design.border,
       borderCurve: 'continuous',
-      borderRadius: theme.radiusPanel,
-      backgroundColor: theme.background,
+      borderRadius: design.radiusPanel,
+      backgroundColor: design.background,
     },
-    disabled: { opacity: theme.disabledOpacity },
+    disabled: { opacity: design.disabledOpacity },
     head: {
       flexDirection: 'row',
       alignItems: 'center',
@@ -794,7 +794,7 @@ function describeLooks(theme: Theme) {
       paddingHorizontal: 16,
       paddingVertical: 10,
       borderBottomWidth: 1,
-      borderColor: theme.border,
+      borderColor: design.border,
     },
     trail: {
       flex: 1,
@@ -807,24 +807,24 @@ function describeLooks(theme: Theme) {
     },
     crumb: { flexDirection: 'row', alignItems: 'center', gap: 6 },
     crumbWords: {
-      color: theme.mutedForeground,
-      fontSize: theme.bodySize,
+      color: design.mutedForeground,
+      fontSize: design.bodySize,
       fontWeight: '600',
       letterSpacing: -0.2,
     },
-    crumbShown: { color: theme.foreground },
+    crumbShown: { color: design.foreground },
     placeholder: {
-      color: theme.mutedForeground,
-      fontSize: theme.bodySize,
+      color: design.mutedForeground,
+      fontSize: design.bodySize,
     },
     search: {
-      height: theme.controlHeightLarge,
+      height: design.controlHeightLarge,
       marginHorizontal: 8,
       marginTop: 8,
-      paddingHorizontal: theme.fieldPaddingHorizontal,
-      borderRadius: theme.radiusLarge,
-      backgroundColor: theme.secondary,
-      color: theme.foreground,
+      paddingHorizontal: design.fieldPaddingHorizontal,
+      borderRadius: design.radiusLarge,
+      backgroundColor: design.secondary,
+      color: design.foreground,
       // Phones zoom into a field with smaller words than this.
       fontSize: 16,
     },
@@ -832,12 +832,12 @@ function describeLooks(theme: Theme) {
     body: { overflow: 'hidden' },
     columns: { flexDirection: 'row' },
     column: { flex: 1, height: '100%' },
-    columnLine: { borderStartWidth: 1, borderColor: theme.border },
-    scroll: { flex: 1, padding: theme.captionGap },
+    columnLine: { borderStartWidth: 1, borderColor: design.border },
+    scroll: { flex: 1, padding: design.captionGap },
     name: { flex: 1 },
     detail: {
       flexShrink: 1,
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 13,
       fontVariant: ['tabular-nums'],
     },
@@ -849,29 +849,29 @@ function describeLooks(theme: Theme) {
       justifyContent: 'center',
       gap: 10,
     },
-    quiet: { color: theme.mutedForeground, fontSize: theme.labelSize },
+    quiet: { color: design.mutedForeground, fontSize: design.labelSize },
     retryButton: {
-      height: theme.controlHeightSmall,
+      height: design.controlHeightSmall,
       justifyContent: 'center',
-      paddingHorizontal: theme.buttonPaddingSmall,
-      borderRadius: theme.radiusMedium,
-      backgroundColor: theme.secondary,
+      paddingHorizontal: design.buttonPaddingSmall,
+      borderRadius: design.radiusMedium,
+      backgroundColor: design.secondary,
     },
     retry: {
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
       fontWeight: '600',
     },
     openButton: {
-      height: theme.controlHeightSmall,
+      height: design.controlHeightSmall,
       justifyContent: 'center',
-      paddingHorizontal: theme.buttonPaddingSmall,
-      borderRadius: theme.radiusMedium,
-      backgroundColor: theme.primary,
+      paddingHorizontal: design.buttonPaddingSmall,
+      borderRadius: design.radiusMedium,
+      backgroundColor: design.primary,
     },
     openWords: {
-      color: theme.primaryForeground,
-      fontSize: theme.labelSize,
+      color: design.primaryForeground,
+      fontSize: design.labelSize,
       fontWeight: '600',
     },
     mirrored: { transform: [{ scaleX: -1 }] },

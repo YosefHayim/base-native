@@ -1,7 +1,7 @@
-import { BadgeGroup } from 'base-native/badge-group'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { BadgeGroup } from 'touchmade/badge-group'
+import { design } from 'touchmade/design'
 import copy from '@/copy/badge-group.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
@@ -47,10 +47,10 @@ export function BadgeGroupPreview() {
 
 const looks = StyleSheet.create({
   stack: {
-    gap: theme.captionGap,
+    gap: design.captionGap,
   },
   note: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
+    color: design.mutedForeground,
+    fontSize: design.labelSize,
   },
 })

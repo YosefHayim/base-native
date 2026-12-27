@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { Poll } from 'base-native/poll'
 import { expect, within } from 'storybook/test'
+import { Poll } from 'touchmade/poll'
 
 import copy from '@/copy/poll.json'
 import { PollPreview } from '@/pages/poll-preview'

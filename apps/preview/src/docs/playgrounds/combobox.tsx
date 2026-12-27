@@ -5,7 +5,7 @@ import {
   ComboboxInput,
   ComboboxItem,
   ComboboxList,
-} from 'base-native/combobox'
+} from 'touchmade/combobox'
 
 import copy from '@/copy/combobox.json'
 
@@ -17,7 +17,7 @@ export const comboboxPlayground = createPlayground({
   control: Combobox,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/combobox': {
+    'touchmade/combobox': {
       Combobox,
       ComboboxContent,
       ComboboxEmpty,

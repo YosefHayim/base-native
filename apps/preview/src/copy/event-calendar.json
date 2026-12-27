@@ -205,9 +205,9 @@
       "calendar": "Family"
     }
   ],
-  "installCommand": "npx base-native add event-calendar",
-  "manualImport": "import { EventCalendar } from 'base-native/event-calendar'",
-  "codeSample": "import { type CalendarEvent, EventCalendar } from 'base-native/event-calendar'\nimport { useState } from 'react'\n\nconst firstEvents: CalendarEvent[] = [\n  {\n    id: 'glazing',\n    title: 'Glazing course',\n    from: new Date(2027, 2, 9, 10, 0),\n    to: new Date(2027, 2, 9, 12, 30),\n  },\n  {\n    id: 'fair',\n    title: 'Spring fair',\n    from: new Date(2027, 2, 12),\n    to: new Date(2027, 2, 14),\n    allDay: true,\n  },\n]\n\nexport function StudioCalendar() {\n  const [events, setEvents] = useState(firstEvents)\n\n  function saveEvent(changedEvent: CalendarEvent) {\n    setEvents(\n      events.map(function pickEvent(event) {\n        if (event.id == changedEvent.id) {\n          return changedEvent\n        }\n\n        return event\n      }),\n    )\n  }\n\n  return (\n    <EventCalendar\n      defaultDate={new Date(2027, 2, 9)}\n      events={events}\n      onEventChange={saveEvent}\n    />\n  )\n}",
+  "installCommand": "npx touchmade add event-calendar",
+  "manualImport": "import { EventCalendar } from 'touchmade/event-calendar'",
+  "codeSample": "import { useState } from 'react'\nimport { type CalendarEvent, EventCalendar } from 'touchmade/event-calendar'\n\nconst firstEvents: CalendarEvent[] = [\n  {\n    id: 'glazing',\n    title: 'Glazing course',\n    from: new Date(2027, 2, 9, 10, 0),\n    to: new Date(2027, 2, 9, 12, 30),\n  },\n  {\n    id: 'fair',\n    title: 'Spring fair',\n    from: new Date(2027, 2, 12),\n    to: new Date(2027, 2, 14),\n    allDay: true,\n  },\n]\n\nexport function StudioCalendar() {\n  const [events, setEvents] = useState(firstEvents)\n\n  function saveEvent(changedEvent: CalendarEvent) {\n    setEvents(\n      events.map(function pickEvent(event) {\n        if (event.id == changedEvent.id) {\n          return changedEvent\n        }\n\n        return event\n      }),\n    )\n  }\n\n  return (\n    <EventCalendar\n      defaultDate={new Date(2027, 2, 9)}\n      events={events}\n      onEventChange={saveEvent}\n    />\n  )\n}",
   "api": [
     {
       "name": "events",
@@ -307,7 +307,7 @@
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the theme, or else rise. Plays when it mounts."
+      "notes": "Default: the design, or else rise. Plays when it mounts."
     }
   ]
 }

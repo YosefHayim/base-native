@@ -1,4 +1,4 @@
-import { Badge, type BadgeVariant } from 'base-native/badge'
+import { Badge, type BadgeVariant } from 'touchmade/badge'
 import copy from '@/copy/badge.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 

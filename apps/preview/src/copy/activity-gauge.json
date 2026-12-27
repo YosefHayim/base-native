@@ -21,9 +21,9 @@
   "smallApi": "size=\"sm\"",
   "mediumApi": "size=\"md\"",
   "largeApi": "size=\"lg\"",
-  "installCommand": "npx base-native add activity-gauge",
-  "manualImport": "import { ActivityGauge } from 'base-native/activity-gauge'",
-  "codeSample": "import { ActivityGauge } from 'base-native/activity-gauge'\n\nexport function ActivityGaugeSample() {\n  return (\n    <ActivityGauge\n      rings={[{ amount: 20, label: 'Pages', maximum: 40 }]}\n      description=\"pages today\"\n      title=\"20\"\n    />\n  )\n}",
+  "installCommand": "npx touchmade add activity-gauge",
+  "manualImport": "import { ActivityGauge } from 'touchmade/activity-gauge'",
+  "codeSample": "import { ActivityGauge } from 'touchmade/activity-gauge'\n\nexport function ActivityGaugeSample() {\n  return (\n    <ActivityGauge\n      rings={[{ amount: 20, label: 'Pages', maximum: 40 }]}\n      description=\"pages today\"\n      title=\"20\"\n    />\n  )\n}",
   "api": [
     {
       "name": "rings",
@@ -38,7 +38,7 @@
     {
       "name": "numberEffect",
       "kind": "none | roll | slide | flip | fade | bounce | count",
-      "notes": "How the number in the middle moves when it changes. Default: the theme, or else none."
+      "notes": "How the number in the middle moves when it changes. Default: the design, or else none."
     },
     {
       "name": "style",
@@ -58,7 +58,7 @@
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the theme, or else rise. Plays when it mounts."
+      "notes": "Default: the design, or else rise. Plays when it mounts."
     }
   ]
 }

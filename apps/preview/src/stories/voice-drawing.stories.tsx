@@ -1,12 +1,4 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { CompassField } from 'base-native/compass-field'
-import { Eclipse } from 'base-native/eclipse'
-import { Flock } from 'base-native/flock'
-import { FoldedPaper } from 'base-native/folded-paper'
-import { Listener } from 'base-native/listener'
-import { Mercury } from 'base-native/mercury'
-import { OneLine } from 'base-native/one-line'
-import { SandPlate } from 'base-native/sand-plate'
 import { useState } from 'react'
 import {
   AccessibilityInfo,
@@ -17,6 +9,14 @@ import {
   View,
 } from 'react-native'
 import { expect, fireEvent, spyOn, waitFor } from 'storybook/test'
+import { CompassField } from 'touchmade/compass-field'
+import { Eclipse } from 'touchmade/eclipse'
+import { Flock } from 'touchmade/flock'
+import { FoldedPaper } from 'touchmade/folded-paper'
+import { Listener } from 'touchmade/listener'
+import { Mercury } from 'touchmade/mercury'
+import { OneLine } from 'touchmade/one-line'
+import { SandPlate } from 'touchmade/sand-plate'
 
 const meta = {
   title: 'Voice drawing',

@@ -1,11 +1,11 @@
-import { Bubble, BubbleContent } from 'base-native/bubble'
+import { Bubble, BubbleContent } from 'touchmade/bubble'
 import {
   Message,
   MessageAvatar,
   MessageContent,
   MessageFooter,
   MessageHeader,
-} from 'base-native/message'
+} from 'touchmade/message'
 
 import copy from '@/copy/message.json'
 
@@ -15,8 +15,8 @@ export const messagePlayground = createPlayground({
   control: Message,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/bubble': { Bubble, BubbleContent },
-    'base-native/message': {
+    'touchmade/bubble': { Bubble, BubbleContent },
+    'touchmade/message': {
       Message,
       MessageAvatar,
       MessageContent,

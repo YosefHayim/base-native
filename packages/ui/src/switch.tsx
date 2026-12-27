@@ -7,7 +7,13 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-
+import type { Design } from './design'
+import {
+  prepareLooks,
+  useDesign,
+  useLooks,
+  useVibration,
+} from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import {
   MarkerLane,
@@ -27,13 +33,6 @@ import {
   type SwitchPlaces,
 } from './switch-places'
 import { useThumbSlide } from './switch-slide'
-import type { Theme } from './theme'
-import {
-  prepareLooks,
-  useLooks,
-  useTheme,
-  useVibration,
-} from './theme-provider'
 import { useMarkerDrag } from './use-marker-drag'
 import { useSelectionMotion } from './use-selection-motion'
 
@@ -72,17 +71,17 @@ export function Switch({
   entrance,
 }: SwitchProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const vibrate = useVibration()
   const isRightToLeft = useIsRightToLeft()
   const isLiquid = useSelectionMotion() == 'liquid'
   const [isPressed, setIsPressed] = useState(false)
 
-  const { track, trackWidth, thumbSide } = pickSwitchSize(size, looks, theme)
+  const { track, trackWidth, thumbSide } = pickSwitchSize(size, looks, design)
   const places = readSwitchPlaces({
     trackWidth,
     thumbSide,
-    inset: theme.switchInset,
+    inset: design.switchInset,
     isRightToLeft,
   })
 
@@ -235,11 +234,11 @@ const TRACK_WIDTH = 36
 const TRACK_HEIGHT = 20
 const THUMB_SIDE = 16
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     track: {
       overflow: 'hidden',
-      backgroundColor: theme.switchTrack,
+      backgroundColor: design.switchTrack,
     },
     draggable: {
       touchAction: 'pan-y',
@@ -250,9 +249,9 @@ function describeLooks(theme: Theme) {
       borderRadius: TRACK_HEIGHT,
     },
     trackSmall: {
-      width: theme.switchWidthSmall,
-      height: theme.switchHeightSmall,
-      borderRadius: theme.switchHeightSmall,
+      width: design.switchWidthSmall,
+      height: design.switchHeightSmall,
+      borderRadius: design.switchHeightSmall,
     },
     trackOn: {
       position: 'absolute',
@@ -260,13 +259,13 @@ function describeLooks(theme: Theme) {
       bottom: 0,
       start: 0,
       end: 0,
-      backgroundColor: theme.primary,
+      backgroundColor: design.primary,
     },
     thumb: {
-      backgroundColor: theme.background,
+      backgroundColor: design.background,
     },
     disabled: {
-      opacity: theme.disabledOpacity,
+      opacity: design.disabledOpacity,
     },
   })
 
@@ -275,13 +274,13 @@ function describeLooks(theme: Theme) {
 
 type Looks = ReturnType<typeof describeLooks>
 
-function pickSwitchSize(size: SwitchSize, looks: Looks, theme: Theme) {
+function pickSwitchSize(size: SwitchSize, looks: Looks, design: Design) {
   switch (size) {
     case 'sm':
       return {
         track: looks.trackSmall,
-        trackWidth: theme.switchWidthSmall,
-        thumbSide: theme.switchThumbSmall,
+        trackWidth: design.switchWidthSmall,
+        thumbSide: design.switchThumbSmall,
       }
 
     case 'md':

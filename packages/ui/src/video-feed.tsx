@@ -20,15 +20,14 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { useDirection } from './direction'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Icon, type IconName } from './icon'
 import { useIsOnScreen } from './illustration-on-screen'
 import { useLocale } from './locale'
 import { canUseNativeDriver } from './native-driver'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'
 import { useWords } from './use-words'
 import { ClipPage, type FeedClip } from './video-feed-clip'
@@ -363,7 +362,7 @@ export function VideoFeed<Clip extends FeedClip>({
 }
 
 function ArrowButton({ icon, label, disabled, onPress }: ArrowButtonProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const looks = useLooks(describeLooks)
 
   function pickLook({ pressed }: PressableStateCallbackType) {
@@ -382,7 +381,7 @@ function ArrowButton({ icon, label, disabled, onPress }: ArrowButtonProps) {
       onPress={onPress}
       style={pickLook}
     >
-      <Icon color={theme.viewerInk} height={18} name={icon} width={18} />
+      <Icon color={design.viewerInk} height={18} name={icon} width={18} />
     </Pressable>
   )
 }
@@ -400,7 +399,7 @@ function useIsRightToLeft(): boolean {
 
 const FIRST_HEIGHT = 560
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     outside: {
       width: '100%',
@@ -410,9 +409,9 @@ function describeLooks(theme: Theme) {
     },
     frame: {
       overflow: 'hidden',
-      borderRadius: theme.radiusExtraLarge,
+      borderRadius: design.radiusExtraLarge,
       borderCurve: 'continuous',
-      backgroundColor: theme.viewerBackground,
+      backgroundColor: design.viewerBackground,
     },
     scroller: {
       flex: 1,

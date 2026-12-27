@@ -1,4 +1,4 @@
-import { SearchScreen } from 'base-native/search-screen'
+import { SearchScreen } from 'touchmade/search-screen'
 
 import copy from '@/copy/search-screen.json'
 import { searchStudio } from '@/pages/search-screen-studio'

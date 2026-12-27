@@ -17,11 +17,11 @@ import {
   type ViewInstance,
   type ViewStyle,
 } from 'react-native'
+import { useLooks } from './design-provider'
 import { sharedMarkedRow } from './floating-panel'
 import { nameRole } from './floating-panel-page'
 import { describePanelLooks } from './panel-looks'
 import { Text } from './text'
-import { useLooks } from './theme-provider'
 import { useRowHeight } from './use-row-height'
 
 export type PanelRowRole =

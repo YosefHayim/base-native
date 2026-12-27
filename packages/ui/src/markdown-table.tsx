@@ -1,11 +1,10 @@
 import { ScrollView, StyleSheet, View } from 'react-native'
-
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import type { ColumnSide, TableBlock } from './markdown-blocks'
 import { type ColumnWidth, measureColumns } from './markdown-columns'
 import { MarkdownPhrases } from './markdown-phrases'
 import { useLetterSize } from './markdown-reading'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 
 interface MarkdownTableProps {
   table: TableBlock
@@ -112,13 +111,13 @@ function pickCellRole(isHeader: boolean): 'columnheader' | 'cell' {
   return 'cell'
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     box: {
       overflow: 'hidden',
       borderWidth: 1,
-      borderColor: theme.border,
-      borderRadius: theme.radiusNotice,
+      borderColor: design.border,
+      borderRadius: design.radiusNotice,
       borderCurve: 'continuous',
     },
     wide: {
@@ -132,7 +131,7 @@ function describeLooks(theme: Theme) {
     },
     laterRow: {
       borderTopWidth: 1,
-      borderTopColor: theme.border,
+      borderTopColor: design.border,
     },
     cell: {
       flexGrow: 1,
@@ -141,8 +140,8 @@ function describeLooks(theme: Theme) {
       paddingVertical: 9,
     },
     headerWords: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize - 1,
+      color: design.mutedForeground,
+      fontSize: design.labelSize - 1,
       fontWeight: '500',
     },
     start: {

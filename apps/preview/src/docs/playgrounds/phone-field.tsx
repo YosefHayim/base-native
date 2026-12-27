@@ -1,4 +1,4 @@
-import { PhoneField } from 'base-native/phone-field'
+import { PhoneField } from 'touchmade/phone-field'
 
 import copy from '@/copy/phone-field.json'
 
@@ -13,7 +13,7 @@ export const phoneFieldPlayground = createPlayground({
   control: PhoneField,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/phone-field': { PhoneField },
+    'touchmade/phone-field': { PhoneField },
   },
   start: (
     <PhoneField

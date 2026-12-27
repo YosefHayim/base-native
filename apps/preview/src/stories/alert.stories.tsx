@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { Alert, AlertDescription, AlertTitle } from 'base-native/alert'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, View } from 'react-native'
 import { expect } from 'storybook/test'
+import { Alert, AlertDescription, AlertTitle } from 'touchmade/alert'
+import { design } from 'touchmade/design'
 
 import copy from '@/copy/alert.json'
 
@@ -108,7 +108,7 @@ function BannerAlert() {
 const looks = StyleSheet.create({
   frame: {
     width: '100%',
-    maxWidth: theme.dialogMaxWidth,
+    maxWidth: design.dialogMaxWidth,
   },
   bannerFrame: {
     width: '100%',

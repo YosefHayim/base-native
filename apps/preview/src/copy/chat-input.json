@@ -59,9 +59,9 @@
   "disabledApi": "disabled",
   "disabledPlaceholder": "This chat closed on 15 January",
   "sampleMessage": "The keys are with Mrs Lund.",
-  "installCommand": "npx base-native add chat-input",
-  "manualImport": "import { ChatInput } from 'base-native/chat-input'",
-  "codeSample": "import { ChatInput, type ChatFile } from 'base-native/chat-input'\nimport { useState } from 'react'\n\nconst photo: ChatFile = {\n  id: 'piano',\n  name: 'piano.jpg',\n  kind: 'jpg',\n  description: '1.8 MB',\n  status: 'complete',\n}\n\nexport function ReplyField() {\n  const [files, setFiles] = useState<ChatFile[]>([])\n  const [messages, setMessages] = useState<string[]>([])\n\n  // Open your own file picker here.\n  function attachPhoto() {\n    setFiles([photo])\n  }\n\n  function removeFile(fileId: string) {\n    const otherFiles = files.filter(function isOther(file) {\n      return file.id != fileId\n    })\n\n    setFiles(otherFiles)\n  }\n\n  // Send the text and the files to your server here.\n  function sendMessage(text: string) {\n    setMessages([...messages, text])\n    setFiles([])\n  }\n\n  return (\n    <ChatInput\n      files={files}\n      onAttach={attachPhoto}\n      onRemove={removeFile}\n      onSend={sendMessage}\n    />\n  )\n}",
+  "installCommand": "npx touchmade add chat-input",
+  "manualImport": "import { ChatInput } from 'touchmade/chat-input'",
+  "codeSample": "import { useState } from 'react'\nimport { ChatInput, type ChatFile } from 'touchmade/chat-input'\n\nconst photo: ChatFile = {\n  id: 'piano',\n  name: 'piano.jpg',\n  kind: 'jpg',\n  description: '1.8 MB',\n  status: 'complete',\n}\n\nexport function ReplyField() {\n  const [files, setFiles] = useState<ChatFile[]>([])\n  const [messages, setMessages] = useState<string[]>([])\n\n  // Open your own file picker here.\n  function attachPhoto() {\n    setFiles([photo])\n  }\n\n  function removeFile(fileId: string) {\n    const otherFiles = files.filter(function isOther(file) {\n      return file.id != fileId\n    })\n\n    setFiles(otherFiles)\n  }\n\n  // Send the text and the files to your server here.\n  function sendMessage(text: string) {\n    setMessages([...messages, text])\n    setFiles([])\n  }\n\n  return (\n    <ChatInput\n      files={files}\n      onAttach={attachPhoto}\n      onRemove={removeFile}\n      onSend={sendMessage}\n    />\n  )\n}",
   "api": [
     {
       "name": "onSend",
@@ -166,7 +166,7 @@
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the theme, or else rise. Plays when it mounts."
+      "notes": "Default: the design, or else rise. Plays when it mounts."
     }
   ]
 }

@@ -63,9 +63,9 @@
   "casesNote": "size is sm. Connectors and marks stay off, and a branch starts closed.",
   "simpleName": "Simple",
   "simpleApi": "size=\"sm\"\nshowConnectors={false}\nshowMarks={false}",
-  "installCommand": "npx base-native add tree-view",
-  "manualImport": "import { TreeView } from 'base-native/tree-view'",
-  "codeSample": "import { TreeView } from 'base-native/tree-view'\n\nexport function TreeViewSample() {\n  return (\n    <TreeView\n      branches={[{\n          children: [],\n          label: \"Name\",\n          mark: \"N\"\n        }]}\n      size=\"sm\"\n      showConnectors={true}\n      showMarks={true}\n    />\n  )\n}",
+  "installCommand": "npx touchmade add tree-view",
+  "manualImport": "import { TreeView } from 'touchmade/tree-view'",
+  "codeSample": "import { TreeView } from 'touchmade/tree-view'\n\nexport function TreeViewSample() {\n  return (\n    <TreeView\n      branches={[{\n          children: [],\n          label: \"Name\",\n          mark: \"N\"\n        }]}\n      size=\"sm\"\n      showConnectors={true}\n      showMarks={true}\n    />\n  )\n}",
   "api": [
     {
       "name": "branches",
@@ -100,7 +100,7 @@
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the theme, or else rise. Plays when it mounts."
+      "notes": "Default: the design, or else rise. Plays when it mounts."
     }
   ]
 }

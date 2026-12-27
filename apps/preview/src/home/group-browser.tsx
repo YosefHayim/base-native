@@ -1,6 +1,6 @@
-import { type AppTheme, theme } from 'base-native/theme'
 import { useState } from 'react'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
+import { type AppDesign, design } from 'touchmade/design'
 
 import copy from '@/copy/home.json'
 import {
@@ -17,17 +17,17 @@ import { WindowBox } from '@/docs/window-box'
 import type { WindowLook } from '@/docs/window-look'
 
 import { FrontSection } from './front-section'
-import { ShownTheme } from './shown-theme'
+import { ShownDesign } from './shown-design'
 import { mediumWindow, narrowWindow } from './window-widths'
 
 const shownAtOnce = 9
 const shownOnPhone = 4
 
 interface GroupBrowserProps {
-  shownTheme: AppTheme
+  shownDesign: AppDesign
 }
 
-export function GroupBrowser({ shownTheme }: GroupBrowserProps) {
+export function GroupBrowser({ shownDesign }: GroupBrowserProps) {
   const [chosenId, setChosenId] = useState('forms')
 
   const chosenGroups = componentGroups.filter(function isChosen(group) {
@@ -64,11 +64,11 @@ export function GroupBrowser({ shownTheme }: GroupBrowserProps) {
           })}
         </WindowBox>
 
-        <ShownTheme theme={shownTheme}>
+        <ShownDesign design={shownDesign}>
           {chosenGroups.map(function showGroup(group) {
             return <GroupTiles key={group.id} group={group} />
           })}
-        </ShownTheme>
+        </ShownDesign>
       </WindowBox>
     </FrontSection>
   )
@@ -202,12 +202,12 @@ const looks = StyleSheet.create({
     backgroundColor: docsColors.fill,
   },
   groupTitle: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 15,
     fontWeight: '500',
   },
   markedTitle: {
-    color: theme.foreground,
+    color: design.foreground,
   },
   groupCount: {
     color: docsColors.faint,
@@ -244,7 +244,7 @@ const looks = StyleSheet.create({
     paddingVertical: 15,
     borderTopWidth: 1,
     borderTopColor: docsColors.hairline,
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 14,
     fontWeight: '500',
   },
@@ -257,7 +257,7 @@ const looks = StyleSheet.create({
     backgroundColor: docsColors.fill,
   },
   wholeGroupLabel: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 14,
     fontWeight: '500',
   },

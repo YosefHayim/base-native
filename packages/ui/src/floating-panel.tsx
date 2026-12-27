@@ -27,7 +27,8 @@ import {
   type ViewInstance,
   type ViewStyle,
 } from 'react-native'
-
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import {
   describeButton,
   followPanelKeys,
@@ -62,8 +63,6 @@ import { canUseNativeDriver } from './native-driver'
 import type { PanelKeys, SidewaysStep } from './panel-keys'
 import { describePanelLooks } from './panel-looks'
 import { clearShrinkingPicture, shrinkPicture } from './shrinking-picture'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 import { useBackButton, useWindowBackButton } from './use-back-button'
 import { useMovingPose } from './use-moving-pose'
 import { usePanelWindow } from './use-panel-window'
@@ -921,7 +920,7 @@ function useKeyboardTop() {
   return keyboardTop
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     window: {
       ...StyleSheet.absoluteFill,
@@ -967,8 +966,8 @@ function describeLooks(theme: Theme) {
       start: 'auto',
       end: 'auto',
       transform: [],
-      borderColor: theme.transparent,
-      backgroundColor: theme.transparent,
+      borderColor: design.transparent,
+      backgroundColor: design.transparent,
       boxShadow: 'none',
       outlineWidth: 0,
     },

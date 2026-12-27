@@ -1,11 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
+import { StyleSheet, View } from 'react-native'
+import { expect, waitFor } from 'storybook/test'
 import {
   type ProgressStep,
   ProgressSteps,
   type ProgressStepsLayout,
-} from 'base-native/progress-steps'
-import { StyleSheet, View } from 'react-native'
-import { expect, waitFor } from 'storybook/test'
+} from 'touchmade/progress-steps'
 
 import copy from '@/copy/progress-steps.json'
 

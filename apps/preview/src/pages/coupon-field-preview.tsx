@@ -1,4 +1,4 @@
-import { CouponField } from 'base-native/coupon-field'
+import { CouponField } from 'touchmade/coupon-field'
 
 import copy from '@/copy/coupon-field.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

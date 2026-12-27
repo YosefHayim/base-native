@@ -1,5 +1,5 @@
-import { PhotoGrid } from 'base-native/photo-grid'
 import { StyleSheet } from 'react-native'
+import { PhotoGrid } from 'touchmade/photo-grid'
 
 import copy from '@/copy/photo-grid.json'
 import { drawAlbumPhoto, HOLIDAY_ALBUM } from '@/pages/photo-grid-album'

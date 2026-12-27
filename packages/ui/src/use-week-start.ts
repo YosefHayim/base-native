@@ -1,5 +1,5 @@
 import { readWeekdayNumber } from './calendar-days'
-import { useLanguage } from './theme-provider'
+import { useLanguage } from './design-provider'
 
 // The first day of a week strip or a streak map: the control's own, or the one
 // the app named. Without either it is Monday.

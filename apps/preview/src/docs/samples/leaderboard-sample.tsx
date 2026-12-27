@@ -1,5 +1,5 @@
-import { Leaderboard } from 'base-native/leaderboard'
 import { StyleSheet } from 'react-native'
+import { Leaderboard } from 'touchmade/leaderboard'
 
 import copy from '@/copy/leaderboard.json'
 

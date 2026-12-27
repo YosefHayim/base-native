@@ -40,9 +40,9 @@
   "smallApi": "size=\"sm\"",
   "largeName": "Large",
   "largeApi": "size=\"lg\"",
-  "installCommand": "npx base-native add number-keypad",
-  "manualImport": "import { NumberKeypad } from 'base-native/number-keypad'",
-  "codeSample": "import { NumberKeypad } from 'base-native/number-keypad'\nimport { useState } from 'react'\nimport { Text, View } from 'react-native'\n\nexport function NumberKeypadSample() {\n  const [amount, setAmount] = useState('')\n\n  return (\n    <View>\n      <Text>{amount} USD</Text>\n      <NumberKeypad maxLength={6} onValueChange={setAmount} value={amount} />\n    </View>\n  )\n}",
+  "installCommand": "npx touchmade add number-keypad",
+  "manualImport": "import { NumberKeypad } from 'touchmade/number-keypad'",
+  "codeSample": "import { useState } from 'react'\nimport { Text, View } from 'react-native'\nimport { NumberKeypad } from 'touchmade/number-keypad'\n\nexport function NumberKeypadSample() {\n  const [amount, setAmount] = useState('')\n\n  return (\n    <View>\n      <Text>{amount} USD</Text>\n      <NumberKeypad maxLength={6} onValueChange={setAmount} value={amount} />\n    </View>\n  )\n}",
   "api": [
     {
       "name": "value",
@@ -122,7 +122,7 @@
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the theme, or else rise. Plays when it mounts."
+      "notes": "Default: the design, or else rise. Plays when it mounts."
     }
   ]
 }

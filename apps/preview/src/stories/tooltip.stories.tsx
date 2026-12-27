@@ -1,13 +1,13 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { theme } from 'base-native/theme'
+import { StyleSheet, Text } from 'react-native'
+import { expect, screen, waitFor } from 'storybook/test'
+import { design } from 'touchmade/design'
 import {
   Tooltip,
   TooltipContent,
   TooltipProvider,
   TooltipTrigger,
-} from 'base-native/tooltip'
-import { StyleSheet, Text } from 'react-native'
-import { expect, screen, waitFor } from 'storybook/test'
+} from 'touchmade/tooltip'
 
 import copy from '@/copy/tooltip.json'
 
@@ -19,16 +19,16 @@ const triggerBorderWidth = 1
 
 const looks = StyleSheet.create({
   trigger: {
-    backgroundColor: theme.background,
-    borderColor: theme.border,
-    borderRadius: theme.radiusMedium,
+    backgroundColor: design.background,
+    borderColor: design.border,
+    borderRadius: design.radiusMedium,
     borderWidth: triggerBorderWidth,
-    paddingHorizontal: theme.buttonPaddingSmall,
-    paddingVertical: theme.captionGap,
+    paddingHorizontal: design.buttonPaddingSmall,
+    paddingVertical: design.captionGap,
   },
   triggerLabel: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
+    color: design.foreground,
+    fontSize: design.labelSize,
     fontWeight: '500',
   },
 })

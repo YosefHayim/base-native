@@ -1,8 +1,8 @@
-import { Button } from 'base-native/button'
-import { theme } from 'base-native/theme'
-import { WheelPicker } from 'base-native/wheel-picker'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
+import { WheelPicker } from 'touchmade/wheel-picker'
 
 import copy from '@/copy/wheel-picker.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
@@ -63,11 +63,11 @@ function toChoice(label: string) {
 
 const looks = StyleSheet.create({
   line: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
   },
   time: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 30,
     fontWeight: '600',
     letterSpacing: -0.8,

@@ -1,7 +1,7 @@
-import { theme } from 'base-native/theme'
-import type { VoiceOrb, VoiceOrbState } from 'base-native/voice-orb'
 import { useEffect, useMemo, useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
+import type { VoiceOrb, VoiceOrbState } from 'touchmade/voice-orb'
 
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
 
@@ -188,13 +188,13 @@ const looks = StyleSheet.create({
     justifyContent: 'space-between',
   },
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
     letterSpacing: -0.4,
   },
   time: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
     fontVariant: ['tabular-nums'],
   },
@@ -203,20 +203,20 @@ const looks = StyleSheet.create({
     gap: 8,
   },
   hint: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 15,
     lineHeight: 22,
     textAlign: 'center',
   },
   question: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 17,
     fontWeight: '500',
     letterSpacing: -0.2,
     lineHeight: 24,
   },
   answer: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 17,
     letterSpacing: -0.2,
     lineHeight: 24,

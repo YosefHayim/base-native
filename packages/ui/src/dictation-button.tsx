@@ -13,6 +13,8 @@ import {
 import Svg, { Path } from 'react-native-svg'
 
 import { Announcement } from './announcement'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import {
   addHeardWords,
   isWrittenByHand,
@@ -21,8 +23,6 @@ import {
 } from './dictation-button-rules'
 import { Entrance, type EntrancePreset } from './entrance'
 import { canUseNativeDriver } from './native-driver'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useTimeScale } from './use-reduced-motion'
 import { useWords } from './use-words'
 
@@ -86,7 +86,7 @@ export function DictationButton({
     stopDictating: stopLabel,
     listening: listeningLabel,
   })
-  const theme = useTheme()
+  const design = useDesign()
   const timeScale = useTimeScale()
   const [ownListening, setOwnListening] = useState(false)
   const isListening = (listening ?? ownListening) && disabled == false
@@ -262,12 +262,12 @@ export function DictationButton({
 
   let shownLabel = words.dictate
   let spokenState = ''
-  let ink = theme.mutedForeground
+  let ink = design.mutedForeground
 
   if (isListening) {
     shownLabel = words.stopDictating
     spokenState = words.listening
-    ink = theme.primaryForeground
+    ink = design.primaryForeground
   }
 
   const wavesScale = voice.interpolate({
@@ -346,7 +346,7 @@ export function DictationButton({
 
   const width = presence.interpolate({
     inputRange: [0, 1],
-    outputRange: [0, readSnugWidth(theme)],
+    outputRange: [0, readSnugWidth(design)],
   })
 
   return (
@@ -377,17 +377,17 @@ const CAPSULE_HEIGHT = 12.5 * DRAWING_SCALE
 // Beside text the empty rim of the button may lie over what is around it.
 const SNUG_RIM = 7
 
-function readTouchArea(theme: Theme): number {
-  return Math.max(SMALLEST_TOUCH_AREA, theme.controlHeight)
+function readTouchArea(design: Design): number {
+  return Math.max(SMALLEST_TOUCH_AREA, design.controlHeight)
 }
 
-function readSnugWidth(theme: Theme): number {
-  return readTouchArea(theme) - SNUG_RIM * 2
+function readSnugWidth(design: Design): number {
+  return readTouchArea(design) - SNUG_RIM * 2
 }
 
-function describeLooks(theme: Theme) {
-  const touchArea = readTouchArea(theme)
-  const circleInset = (touchArea - theme.controlHeight) / 2
+function describeLooks(design: Design) {
+  const touchArea = readTouchArea(design)
+  const circleInset = (touchArea - design.controlHeight) / 2
 
   const looks = StyleSheet.create({
     outside: {
@@ -405,10 +405,10 @@ function describeLooks(theme: Theme) {
       position: 'absolute',
       top: circleInset,
       start: circleInset,
-      width: theme.controlHeight,
-      height: theme.controlHeight,
-      borderRadius: theme.controlHeight / 2,
-      backgroundColor: theme.primary,
+      width: design.controlHeight,
+      height: design.controlHeight,
+      borderRadius: design.controlHeight / 2,
+      backgroundColor: design.primary,
     },
     button: {
       width: touchArea,
@@ -419,16 +419,16 @@ function describeLooks(theme: Theme) {
       userSelect: 'none',
     },
     disabled: {
-      opacity: theme.disabledOpacity,
+      opacity: design.disabledOpacity,
     },
     lit: {
       position: 'absolute',
       top: circleInset,
       start: circleInset,
-      width: theme.controlHeight,
-      height: theme.controlHeight,
-      borderRadius: theme.controlHeight / 2,
-      backgroundColor: theme.primary,
+      width: design.controlHeight,
+      height: design.controlHeight,
+      borderRadius: design.controlHeight / 2,
+      backgroundColor: design.primary,
     },
     microphone: {
       width: ICON_SIZE,

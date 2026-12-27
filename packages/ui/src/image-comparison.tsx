@@ -11,11 +11,11 @@ import {
   type ViewStyle,
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { type Direction, useDirection } from './direction'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
 // React Native's styles leave out touchAction. React Native Web gives it to the
 // browser, so a finger that moves up or down still scrolls the page.
@@ -247,14 +247,14 @@ function CornerLabel({ label, corner }: CornerLabelProps) {
 }
 
 function HandleArrows() {
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <Svg height={20} viewBox="0 0 20 20" width={20}>
       <Path
         d="M7.5 6 L3.5 10 L7.5 14 M12.5 6 L16.5 10 L12.5 14"
         fill="none"
-        stroke={theme.foreground}
+        stroke={design.foreground}
         strokeLinecap="round"
         strokeLinejoin="round"
         strokeWidth={1.75}
@@ -269,7 +269,7 @@ const SHORTEST_DRAG = 4
 
 const ADJUST_ACTIONS = [{ name: 'increment' }, { name: 'decrement' }]
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     root: {
       width: '100%',
@@ -277,16 +277,16 @@ function describeLooks(theme: Theme) {
     frame: {
       width: '100%',
       overflow: 'hidden',
-      borderRadius: theme.radiusLarge,
+      borderRadius: design.radiusLarge,
       borderCurve: 'continuous',
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
       cursor: 'pointer',
       touchAction: 'pan-y',
       userSelect: 'none',
     },
     frameDisabled: {
       cursor: 'auto',
-      opacity: theme.disabledOpacity,
+      opacity: design.disabledOpacity,
     },
     still: {
       width: '100%',
@@ -311,7 +311,7 @@ function describeLooks(theme: Theme) {
       marginStart: -DIVIDER_WIDTH / 2,
       alignItems: 'center',
       justifyContent: 'center',
-      backgroundColor: theme.background,
+      backgroundColor: design.background,
       pointerEvents: 'none',
     },
     handle: {
@@ -320,17 +320,17 @@ function describeLooks(theme: Theme) {
       alignItems: 'center',
       justifyContent: 'center',
       borderRadius: HANDLE_SIDE / 2,
-      backgroundColor: theme.background,
-      boxShadow: theme.panelShadow,
+      backgroundColor: design.background,
+      boxShadow: design.panelShadow,
     },
     label: {
       position: 'absolute',
       bottom: 12,
       paddingHorizontal: 10,
       paddingVertical: 4,
-      borderRadius: theme.radiusMedium,
+      borderRadius: design.radiusMedium,
       borderCurve: 'continuous',
-      backgroundColor: theme.background,
+      backgroundColor: design.background,
     },
     labelAtStart: {
       start: 12,
@@ -339,7 +339,7 @@ function describeLooks(theme: Theme) {
       end: 12,
     },
     labelWords: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 13,
       fontWeight: '500',
       lineHeight: 18,

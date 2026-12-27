@@ -1,5 +1,5 @@
-import { Lyrics } from 'base-native/lyrics'
 import { StyleSheet } from 'react-native'
+import { Lyrics } from 'touchmade/lyrics'
 
 import copy from '@/copy/lyrics.json'
 

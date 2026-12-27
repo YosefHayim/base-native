@@ -1,10 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { CheckMark } from 'base-native/check-mark'
-import { Checkbox } from 'base-native/checkbox'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 import { expect } from 'storybook/test'
+import { CheckMark } from 'touchmade/check-mark'
+import { Checkbox } from 'touchmade/checkbox'
+import { design } from 'touchmade/design'
 
 import copy from '@/copy/checkbox.json'
 
@@ -28,7 +28,7 @@ function CheckboxStory({ label, checked, disabled }: CheckboxStoryProps) {
       return copy.mixedMark
     }
 
-    return <CheckMark color={theme.primaryForeground} />
+    return <CheckMark color={design.primaryForeground} />
   }
 
   const markCharacter = pickMarkCharacter()
@@ -51,11 +51,11 @@ const looks = StyleSheet.create({
   line: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: theme.actionGap,
+    gap: design.actionGap,
   },
   label: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
+    color: design.foreground,
+    fontSize: design.labelSize,
   },
 })
 

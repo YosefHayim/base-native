@@ -22,7 +22,7 @@ function offersTheListedChoices() {
 function readsTheDefaultEntrance() {
   const setting = readOneSetting(
     'EntrancePreset',
-    'Default: the theme, or else rise. Plays once.',
+    'Default: the design, or else rise. Plays once.',
   )
 
   expect(setting?.kind).toEqual({ type: 'entrance' })

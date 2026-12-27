@@ -1,4 +1,4 @@
-import { BodyMap, type BodyMapValue } from 'base-native/body-map'
+import { BodyMap, type BodyMapValue } from 'touchmade/body-map'
 
 import copy from '@/copy/body-map.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

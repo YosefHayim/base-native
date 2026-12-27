@@ -1,12 +1,12 @@
-import { Button } from 'base-native/button'
-import { Card } from 'base-native/card'
-import { Icon } from 'base-native/icon'
-import { Text } from 'base-native/text'
-import type { Theme } from 'base-native/theme'
-import { prepareLooks, useLooks } from 'base-native/theme-provider'
-import { ToggleGroup, ToggleGroupItem } from 'base-native/toggle-group'
 import { useState } from 'react'
 import { StyleSheet, View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { Card } from 'touchmade/card'
+import type { Design } from 'touchmade/design'
+import { prepareLooks, useLooks } from 'touchmade/design-provider'
+import { Icon } from 'touchmade/icon'
+import { Text } from 'touchmade/text'
+import { ToggleGroup, ToggleGroupItem } from 'touchmade/toggle-group'
 
 import copy from '@/copy/pottery-studio.json'
 
@@ -82,49 +82,49 @@ function Price({ amount, note }: { amount: string; note: string }) {
   )
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     card: {
-      borderColor: theme.primary,
-      backgroundColor: theme.primary,
+      borderColor: design.primary,
+      backgroundColor: design.primary,
     },
     title: {
-      color: theme.primaryForeground,
-      fontSize: theme.titleSize,
+      color: design.primaryForeground,
+      fontSize: design.titleSize,
       fontWeight: '600',
     },
     line: {
-      color: theme.primarySoftForeground,
-      fontSize: theme.labelSize,
+      color: design.primarySoftForeground,
+      fontSize: design.labelSize,
     },
     price: {
       flexDirection: 'row',
       alignItems: 'baseline',
-      gap: theme.actionGap,
+      gap: design.actionGap,
     },
     amount: {
-      color: theme.primaryForeground,
-      fontSize: theme.pageTitleSize,
+      color: design.primaryForeground,
+      fontSize: design.pageTitleSize,
       fontWeight: '600',
       letterSpacing: -0.6,
     },
     parts: {
-      gap: theme.actionGap,
+      gap: design.actionGap,
     },
     part: {
       flexDirection: 'row',
       alignItems: 'center',
-      gap: theme.actionGap,
+      gap: design.actionGap,
     },
     partName: {
-      color: theme.primaryForeground,
-      fontSize: theme.labelSize,
+      color: design.primaryForeground,
+      fontSize: design.labelSize,
     },
     panel: {
       alignSelf: 'flex-start',
       padding: 4,
-      borderRadius: theme.radiusLarge,
-      backgroundColor: theme.background,
+      borderRadius: design.radiusLarge,
+      backgroundColor: design.background,
     },
   })
 

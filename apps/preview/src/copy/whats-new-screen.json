@@ -12,9 +12,9 @@
     "close": "Over another screen",
     "closeLine": "onBack shows the cross"
   },
-  "installCommand": "npx base-native add whats-new-screen",
-  "manualImport": "import { WhatsNewScreen } from 'base-native/whats-new-screen'",
-  "codeSample": "import { Dial } from 'base-native/dial'\nimport { WhatsNewScreen } from 'base-native/whats-new-screen'\nimport { useSafeAreaInsets } from 'react-native-safe-area-context'\n\nexport function NewsPage() {\n  const insets = useSafeAreaInsets()\n\n  return (\n    <WhatsNewScreen\n      changes={[\n        {\n          title: 'Set the heat with your thumb',\n          line: 'This one works, so give it a turn.',\n          sign: 'flame',\n          picture: <Dial label=\"Degrees\" max={1300} min={600} />,\n        },\n        {\n          title: 'Send a firing to a friend',\n          line: 'Their kiln can follow your curve.',\n          sign: 'send',\n          onTry: openSharing,\n        },\n      ]}\n      insets={insets}\n      version=\"4.2\"\n      onDone={router.back}\n    />\n  )\n}",
+  "installCommand": "npx touchmade add whats-new-screen",
+  "manualImport": "import { WhatsNewScreen } from 'touchmade/whats-new-screen'",
+  "codeSample": "import { useSafeAreaInsets } from 'react-native-safe-area-context'\nimport { Dial } from 'touchmade/dial'\nimport { WhatsNewScreen } from 'touchmade/whats-new-screen'\n\nexport function NewsPage() {\n  const insets = useSafeAreaInsets()\n\n  return (\n    <WhatsNewScreen\n      changes={[\n        {\n          title: 'Set the heat with your thumb',\n          line: 'This one works, so give it a turn.',\n          sign: 'flame',\n          picture: <Dial label=\"Degrees\" max={1300} min={600} />,\n        },\n        {\n          title: 'Send a firing to a friend',\n          line: 'Their kiln can follow your curve.',\n          sign: 'send',\n          onTry: openSharing,\n        },\n      ]}\n      insets={insets}\n      version=\"4.2\"\n      onDone={router.back}\n    />\n  )\n}",
   "api": [
     {
       "name": "version",

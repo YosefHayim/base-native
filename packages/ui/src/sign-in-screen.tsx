@@ -9,6 +9,8 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { hasEmailShape } from './email-address'
 import { Icon } from './icon'
 import { ScreenButton } from './screen-button'
@@ -20,8 +22,6 @@ import {
   type SignInWords,
 } from './sign-in-screen-words'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { type ScreenAnswer, useScreenSend } from './use-screen-send'
 import { useWords } from './use-words'
 
@@ -275,7 +275,7 @@ interface EyeButtonProps {
 }
 
 function EyeButton({ isShown, words, onChange }: EyeButtonProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const looks = useLooks(describeLooks)
 
   let label = words.showPassword
@@ -302,7 +302,7 @@ function EyeButton({ isShown, words, onChange }: EyeButtonProps) {
         }}
       >
         <Icon
-          color={theme.mutedForeground}
+          color={design.mutedForeground}
           height={20}
           name={iconName}
           width={20}
@@ -314,7 +314,7 @@ function EyeButton({ isShown, words, onChange }: EyeButtonProps) {
 
 const TOUCH_SIDE = 44
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     password: {
       marginTop: 12,
@@ -332,14 +332,14 @@ function describeLooks(theme: Theme) {
       paddingVertical: 10,
     },
     linkWords: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 15,
       fontWeight: '600',
       lineHeight: 21,
     },
     problem: {
       marginTop: 8,
-      color: theme.destructive,
+      color: design.destructive,
       fontSize: 15,
       lineHeight: 21,
     },
@@ -356,7 +356,7 @@ function describeLooks(theme: Theme) {
       justifyContent: 'center',
     },
     newHere: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 15,
       lineHeight: 21,
       textAlign: 'center',

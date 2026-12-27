@@ -1,9 +1,8 @@
 import { StyleSheet } from 'react-native'
 import Svg, { Circle, Ellipse, G, Rect } from 'react-native-svg'
-
+import type { Design } from './design'
+import { useDesign } from './design-provider'
 import type { Area, FloorItem, FloorPoint } from './floor-plan-geometry'
-import type { Theme } from './theme'
-import { useTheme } from './theme-provider'
 
 interface PlanTablesProps {
   plan: Area
@@ -37,8 +36,8 @@ export function PlanTables({ plan, items, chosenId }: PlanTablesProps) {
 }
 
 function Table({ item, chosen }: TableProps) {
-  const theme = useTheme()
-  const colors = pickTableColors({ item, chosen }, theme)
+  const design = useDesign()
+  const colors = pickTableColors({ item, chosen }, design)
   const chairRadius = readChairRadius(item)
 
   return (
@@ -62,8 +61,8 @@ function Table({ item, chosen }: TableProps) {
 }
 
 function TableTop({ item, chosen }: TableProps) {
-  const theme = useTheme()
-  const colors = pickTableColors({ item, chosen }, theme)
+  const design = useDesign()
+  const colors = pickTableColors({ item, chosen }, design)
   const [left, top] = item.center
 
   if (item.shape == 'round') {
@@ -160,13 +159,13 @@ function readChairRadius(item: FloorItem): number {
 // Somebody sits on the filled chairs, so a busy table also has another shape.
 function pickTableColors(
   { item, chosen }: TableProps,
-  theme: Theme,
+  design: Design,
 ): TableColors {
   if (chosen) {
     return {
-      top: theme.primary,
-      chair: theme.primary,
-      line: theme.primary,
+      top: design.primary,
+      chair: design.primary,
+      line: design.primary,
       lineOpacity: 1,
     }
   }
@@ -174,25 +173,25 @@ function pickTableColors(
   switch (item.state) {
     case 'busy':
       return {
-        top: theme.switchTrack,
-        chair: theme.foreground,
-        line: theme.foreground,
+        top: design.switchTrack,
+        chair: design.foreground,
+        line: design.foreground,
         lineOpacity: 0,
       }
 
     case 'closed':
       return {
-        top: theme.transparent,
-        chair: theme.transparent,
-        line: theme.foreground,
+        top: design.transparent,
+        chair: design.transparent,
+        line: design.foreground,
         lineOpacity: 0.25,
       }
 
     default:
       return {
-        top: theme.card,
-        chair: theme.card,
-        line: theme.foreground,
+        top: design.card,
+        chair: design.card,
+        line: design.foreground,
         lineOpacity: 0.7,
       }
   }

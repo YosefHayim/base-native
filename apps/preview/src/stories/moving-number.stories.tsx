@@ -1,11 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { Button } from 'base-native/button'
-import { DirectionProvider } from 'base-native/direction'
-import { MovingNumber, type NumberEffect } from 'base-native/moving-number'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, View } from 'react-native'
 import { expect, waitFor } from 'storybook/test'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
+import { DirectionProvider } from 'touchmade/direction'
+import { MovingNumber, type NumberEffect } from 'touchmade/moving-number'
 
 interface ChangingNumberProps {
   effect: NumberEffect
@@ -46,7 +46,7 @@ const looks = StyleSheet.create({
     width: 320,
   },
   number: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 32,
     fontVariant: ['tabular-nums'],
   },

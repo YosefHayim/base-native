@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { type AgendaEvent, DayAgenda } from 'base-native/day-agenda'
 import { useState } from 'react'
 import { Pressable, Text, View } from 'react-native'
 import { expect, fn } from 'storybook/test'
+import { type AgendaEvent, DayAgenda } from 'touchmade/day-agenda'
 
 import copy from '@/copy/day-agenda.json'
 import { DayAgendaShowcase } from '@/pages/day-agenda-showcase'

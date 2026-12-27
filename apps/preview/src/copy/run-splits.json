@@ -48,9 +48,9 @@
       "seconds": 1230
     }
   ],
-  "installCommand": "npx base-native add run-splits",
-  "manualImport": "import { RunSplits } from 'base-native/run-splits'",
-  "codeSample": "import { type RunPoint, RunSplits } from 'base-native/run-splits'\nimport * as Location from 'expo-location'\n\ninterface RunProps {\n  // What Location.watchPositionAsync gave during the run.\n  positions: Location.LocationObject[]\n}\n\nexport function FinishedRun({ positions }: RunProps) {\n  const startedAt = positions[0]?.timestamp ?? 0\n\n  const points: RunPoint[] = positions.map(({ coords, timestamp }) => ({\n    latitude: coords.latitude,\n    longitude: coords.longitude,\n    seconds: (timestamp - startedAt) / 1000,\n  }))\n\n  return <RunSplits points={points} />\n}",
+  "installCommand": "npx touchmade add run-splits",
+  "manualImport": "import { RunSplits } from 'touchmade/run-splits'",
+  "codeSample": "import * as Location from 'expo-location'\nimport { type RunPoint, RunSplits } from 'touchmade/run-splits'\n\ninterface RunProps {\n  // What Location.watchPositionAsync gave during the run.\n  positions: Location.LocationObject[]\n}\n\nexport function FinishedRun({ positions }: RunProps) {\n  const startedAt = positions[0]?.timestamp ?? 0\n\n  const points: RunPoint[] = positions.map(({ coords, timestamp }) => ({\n    latitude: coords.latitude,\n    longitude: coords.longitude,\n    seconds: (timestamp - startedAt) / 1000,\n  }))\n\n  return <RunSplits points={points} />\n}",
   "api": [
     {
       "name": "points",
@@ -95,7 +95,7 @@
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "How it appears. Default: the theme, or else rise."
+      "notes": "How it appears. Default: the design, or else rise."
     }
   ]
 }

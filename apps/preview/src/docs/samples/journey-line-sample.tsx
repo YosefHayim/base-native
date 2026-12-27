@@ -1,5 +1,5 @@
-import { JourneyLine } from 'base-native/journey-line'
 import { StyleSheet } from 'react-native'
+import { JourneyLine } from 'touchmade/journey-line'
 
 import copy from '@/copy/journey-line.json'
 

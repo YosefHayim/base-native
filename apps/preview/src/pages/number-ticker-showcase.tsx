@@ -1,9 +1,9 @@
-import { Button } from 'base-native/button'
-import { NumberTicker } from 'base-native/number-ticker'
-import { Progress } from 'base-native/progress'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
+import { NumberTicker } from 'touchmade/number-ticker'
+import { Progress } from 'touchmade/progress'
 
 import copy from '@/copy/number-ticker.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
@@ -87,13 +87,13 @@ const looks = StyleSheet.create({
     gap: 4,
   },
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
     letterSpacing: -0.4,
   },
   line: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
   },
   amount: {
@@ -117,7 +117,7 @@ const looks = StyleSheet.create({
   },
   giveLabel: {
     paddingEnd: 4,
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 14,
     fontWeight: '500',
   },

@@ -1,6 +1,6 @@
-import { theme } from 'base-native/theme'
 import { StyleSheet, Text, View } from 'react-native'
 import Svg, { Circle, G, Path, Rect } from 'react-native-svg'
+import { design } from 'touchmade/design'
 
 import copy from '@/copy/thumb-menu.json'
 
@@ -16,7 +16,7 @@ export function ThumbMenuSample() {
     <View style={looks.stage}>
       <Svg height={140} viewBox="0 0 200 140" width={200}>
         <Rect
-          fill={theme.secondary}
+          fill={design.secondary}
           height={56}
           rx={14}
           width={140}
@@ -28,18 +28,18 @@ export function ThumbMenuSample() {
           cy={108}
           fill="none"
           r={7}
-          stroke={theme.mutedForeground}
+          stroke={design.mutedForeground}
           strokeWidth={2}
         />
 
         {DISCS.map(function drawDisc(disc) {
           return (
             <G key={disc.icon} x={disc.x} y={disc.y}>
-              <Circle fill={theme.background} r={18} stroke={theme.border} />
+              <Circle fill={design.background} r={18} stroke={design.border} />
               <Path
                 d={disc.icon}
                 fill="none"
-                stroke={theme.foreground}
+                stroke={design.foreground}
                 strokeLinecap="round"
                 strokeLinejoin="round"
                 strokeWidth={1.5}
@@ -50,11 +50,11 @@ export function ThumbMenuSample() {
         })}
 
         <G x={72} y={28}>
-          <Circle fill={theme.primary} r={23} />
+          <Circle fill={design.primary} r={23} />
           <Path
             d="M6 4h12v17l-6-4-6 4Z"
             fill="none"
-            stroke={theme.primaryForeground}
+            stroke={design.primaryForeground}
             strokeLinejoin="round"
             strokeWidth={1.5}
             transform="translate(-12 -12)"
@@ -80,8 +80,8 @@ const looks = StyleSheet.create({
     paddingHorizontal: 10,
     paddingVertical: 3,
     borderRadius: 999,
-    backgroundColor: theme.foreground,
-    color: theme.background,
+    backgroundColor: design.foreground,
+    color: design.background,
     fontSize: 12,
     fontWeight: '600',
   },

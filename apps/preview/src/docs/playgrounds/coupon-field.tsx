@@ -1,4 +1,4 @@
-import { type CouponAnswer, CouponField } from 'base-native/coupon-field'
+import { type CouponAnswer, CouponField } from 'touchmade/coupon-field'
 
 import copy from '@/copy/coupon-field.json'
 
@@ -60,7 +60,7 @@ export const couponFieldPlayground = createPlayground({
   control: CouponField,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/coupon-field': { CouponField },
+    'touchmade/coupon-field': { CouponField },
   },
   start: (
     <CouponField

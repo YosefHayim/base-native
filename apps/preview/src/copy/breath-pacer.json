@@ -33,9 +33,9 @@
   "appApi": "pressable={false}\nrunning={isRunning}",
   "appStart": "One calm breath",
   "appPause": "Pause",
-  "installCommand": "npx base-native add breath-pacer",
-  "manualImport": "import { BreathPacer } from 'base-native/breath-pacer'",
-  "codeSample": "import { BreathPacer } from 'base-native/breath-pacer'\n\nconst sleepPattern = { in: 4, holdFull: 7, out: 8 }\n\nexport function BeforeYouSleep() {\n  return <BreathPacer pattern={sleepPattern} rounds={4} />\n}",
+  "installCommand": "npx touchmade add breath-pacer",
+  "manualImport": "import { BreathPacer } from 'touchmade/breath-pacer'",
+  "codeSample": "import { BreathPacer } from 'touchmade/breath-pacer'\n\nconst sleepPattern = { in: 4, holdFull: 7, out: 8 }\n\nexport function BeforeYouSleep() {\n  return <BreathPacer pattern={sleepPattern} rounds={4} />\n}",
   "api": [
     {
       "name": "pattern",

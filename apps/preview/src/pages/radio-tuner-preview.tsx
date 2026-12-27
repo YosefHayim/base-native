@@ -1,5 +1,5 @@
-import { DirectionProvider } from 'base-native/direction'
-import { RadioTuner } from 'base-native/radio-tuner'
+import { DirectionProvider } from 'touchmade/direction'
+import { RadioTuner } from 'touchmade/radio-tuner'
 
 import copy from '@/copy/radio-tuner.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

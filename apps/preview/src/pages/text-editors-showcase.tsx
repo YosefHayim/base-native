@@ -1,14 +1,14 @@
-import { Button } from 'base-native/button'
-import { CrossFade } from 'base-native/cross-fade'
+import { type ReactNode, useState } from 'react'
+import { StyleSheet, Text, View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { CrossFade } from 'touchmade/cross-fade'
+import { design } from 'touchmade/design'
 import {
   TextEditor,
   TextEditorReading,
   TextEditorSurface,
   TextEditorToolbar,
-} from 'base-native/text-editors'
-import { theme } from 'base-native/theme'
-import { type ReactNode, useState } from 'react'
-import { StyleSheet, Text, View } from 'react-native'
+} from 'touchmade/text-editors'
 
 import copy from '@/copy/text-editors.json'
 import { docsColors } from '@/docs/docs-colors'
@@ -109,7 +109,7 @@ const looks = StyleSheet.create({
     borderColor: docsColors.hairline,
     borderRadius: 24,
     borderCurve: 'continuous',
-    backgroundColor: theme.background,
+    backgroundColor: design.background,
     boxShadow: docsColors.sheetShadow,
   },
   sheetContent: {
@@ -119,13 +119,13 @@ const looks = StyleSheet.create({
     gap: 2,
   },
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
     letterSpacing: -0.4,
   },
   line: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
   },
 })

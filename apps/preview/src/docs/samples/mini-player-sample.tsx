@@ -1,6 +1,6 @@
-import { MiniPlayer } from 'base-native/mini-player'
-import { theme } from 'base-native/theme'
 import { StyleSheet, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { MiniPlayer } from 'touchmade/mini-player'
 
 import copy from '@/copy/mini-player.json'
 import { Cover } from '@/pages/mini-player-covers'
@@ -43,14 +43,14 @@ const looks = StyleSheet.create({
     gap: 8,
     padding: 12,
     borderWidth: 1,
-    borderColor: theme.border,
+    borderColor: design.border,
     borderRadius: 22,
     borderCurve: 'continuous',
-    backgroundColor: theme.background,
+    backgroundColor: design.background,
   },
   row: {
     height: 22,
     borderRadius: 7,
-    backgroundColor: theme.secondary,
+    backgroundColor: design.secondary,
   },
 })

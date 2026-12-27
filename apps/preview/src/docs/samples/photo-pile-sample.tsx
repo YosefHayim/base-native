@@ -1,5 +1,5 @@
-import { PhotoPile } from 'base-native/photo-pile'
 import { StyleSheet, View } from 'react-native'
+import { PhotoPile } from 'touchmade/photo-pile'
 
 import { MADEIRA_PHOTOS } from '@/pages/photo-pile-showcase'
 

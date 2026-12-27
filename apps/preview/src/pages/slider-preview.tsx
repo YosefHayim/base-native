@@ -1,7 +1,7 @@
-import { Slider } from 'base-native/slider'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { Slider } from 'touchmade/slider'
 import copy from '@/copy/slider.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
@@ -66,10 +66,10 @@ export function SliderPreview() {
 const looks = StyleSheet.create({
   sample: {
     width: '100%',
-    gap: theme.captionGap,
+    gap: design.captionGap,
   },
   caption: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
+    color: design.mutedForeground,
+    fontSize: design.labelSize,
   },
 })

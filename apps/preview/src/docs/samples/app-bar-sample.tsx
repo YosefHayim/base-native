@@ -1,6 +1,6 @@
-import { AppBar, type AppBarCommand } from 'base-native/app-bar'
-import { theme } from 'base-native/theme'
 import { StyleSheet, View } from 'react-native'
+import { AppBar, type AppBarCommand } from 'touchmade/app-bar'
+import { design } from 'touchmade/design'
 
 import copy from '@/copy/app-bar.json'
 
@@ -23,8 +23,8 @@ const looks = StyleSheet.create({
     width: appBarSampleWidth,
     overflow: 'hidden',
     borderWidth: 1,
-    borderColor: theme.border,
-    borderRadius: theme.radiusMedium,
+    borderColor: design.border,
+    borderRadius: design.radiusMedium,
   },
 })
 

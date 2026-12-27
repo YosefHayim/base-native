@@ -1,4 +1,4 @@
-import { CallScreen } from 'base-native/call-screen'
+import { CallScreen } from 'touchmade/call-screen'
 
 import copy from '@/copy/call-screen.json'
 import en from '@/en.json'
@@ -16,7 +16,7 @@ const loudness = { type: 'number', least: 0, most: 1, step: 0.05 } as const
 export const callScreenPlayground = createPlayground({
   control: CallScreen,
   apiRows: copy.api,
-  importsByPath: { 'base-native/call-screen': { CallScreen } },
+  importsByPath: { 'touchmade/call-screen': { CallScreen } },
   isScreen: true,
   start: (
     <CallScreen

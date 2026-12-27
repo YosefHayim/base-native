@@ -1,6 +1,6 @@
-import { Button, type ButtonStatus } from 'base-native/button'
-import { type SavedCard, SavedCards } from 'base-native/saved-cards'
 import { useState } from 'react'
+import { Button, type ButtonStatus } from 'touchmade/button'
+import { type SavedCard, SavedCards } from 'touchmade/saved-cards'
 
 import copy from '@/copy/saved-cards.json'
 import { waitLikeANetwork } from '@/docs/example-app'

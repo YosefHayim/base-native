@@ -1,8 +1,8 @@
-import { Button } from 'base-native/button'
-import { SunPath } from 'base-native/sun-path'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
+import { SunPath } from 'touchmade/sun-path'
 
 import copy from '@/copy/sun-path.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
@@ -94,13 +94,13 @@ const looks = StyleSheet.create({
     gap: 2,
   },
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
     letterSpacing: -0.4,
   },
   line: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
     lineHeight: 19,
   },
@@ -108,7 +108,7 @@ const looks = StyleSheet.create({
     gap: 4,
   },
   lightLeft: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 26,
     fontWeight: '600',
     fontVariant: ['tabular-nums'],
@@ -116,7 +116,7 @@ const looks = StyleSheet.create({
     lineHeight: 32,
   },
   lightWords: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 16,
     fontWeight: '400',
     letterSpacing: -0.1,

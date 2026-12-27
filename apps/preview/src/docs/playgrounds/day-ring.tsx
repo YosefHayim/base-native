@@ -1,4 +1,4 @@
-import { DayRing } from 'base-native/day-ring'
+import { DayRing } from 'touchmade/day-ring'
 
 import copy from '@/copy/day-ring.json'
 
@@ -11,7 +11,7 @@ export const dayRingPlayground = createPlayground({
   control: DayRing,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/day-ring': { DayRing },
+    'touchmade/day-ring': { DayRing },
   },
   start: (
     <DayRing

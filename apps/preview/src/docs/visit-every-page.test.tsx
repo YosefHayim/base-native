@@ -85,8 +85,8 @@ async function drawAllPages(visit: Visit): Promise<DrawnPages> {
   setBrowserLanguage(visit.language)
   vi.resetModules()
 
-  const { DatePicker } = await import('base-native/date-picker')
-  const { DirectionProvider } = await import('base-native/direction')
+  const { DatePicker } = await import('touchmade/date-picker')
+  const { DirectionProvider } = await import('touchmade/direction')
   const { catalogueSamples: samples } = await import('./catalogue-samples')
   const { cataloguePlaygrounds: playgrounds } = await import(
     './catalogue-playgrounds'

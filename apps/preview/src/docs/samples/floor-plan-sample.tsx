@@ -1,10 +1,10 @@
+import { StyleSheet } from 'react-native'
 import {
   type FloorDoor,
   type FloorOpening,
   FloorPlan,
   type FloorRoom,
-} from 'base-native/floor-plan'
-import { StyleSheet } from 'react-native'
+} from 'touchmade/floor-plan'
 
 import copy from '@/copy/floor-plan.json'
 

@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { DirectionProvider } from 'base-native/direction'
-import { Text } from 'base-native/text'
 import { StyleSheet, View } from 'react-native'
 import { expect } from 'storybook/test'
+import { DirectionProvider } from 'touchmade/direction'
+import { Text } from 'touchmade/text'
 
 import { DirectionPreview } from '@/pages/direction-preview'
 

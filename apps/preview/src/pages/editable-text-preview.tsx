@@ -1,4 +1,4 @@
-import { EditableText } from 'base-native/editable-text'
+import { EditableText } from 'touchmade/editable-text'
 
 import copy from '@/copy/editable-text.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

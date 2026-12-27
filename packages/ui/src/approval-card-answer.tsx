@@ -2,10 +2,10 @@ import { useEffect, useState } from 'react'
 import { Animated, Easing, StyleSheet, View } from 'react-native'
 import { type ApprovalValue, RAIL_GAP, RAIL_WIDTH } from './approval-card-rules'
 import { CheckMark } from './check-mark'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { CloseMark } from './marks'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 
 interface AnswerWordsProps {
@@ -41,7 +41,7 @@ export function ApprovalAnswer({
   buttonsWidth,
   ...answer
 }: ApprovalAnswerProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const looks = useLooks(describeLooks)
   const isMotionReduced = useReducedMotion()
 
@@ -52,8 +52,8 @@ export function ApprovalAnswer({
     <View style={looks.row}>
       <ColoredWords
         {...answer}
-        color={theme.foreground}
-        quietColor={theme.mutedForeground}
+        color={design.foreground}
+        quietColor={design.mutedForeground}
       />
 
       {showsInk && (
@@ -152,19 +152,19 @@ function InkSweep({ colors, rowWidth, ...answer }: InkSweepProps) {
 
 const SWEEP_MILLISECONDS = 720
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     row: {
       flex: 1,
-      height: theme.controlHeightLarge,
+      height: design.controlHeightLarge,
       flexDirection: 'row',
       alignItems: 'center',
       overflow: 'hidden',
       gap: RAIL_GAP,
       paddingEnd: 14,
-      borderRadius: theme.radiusMedium,
+      borderRadius: design.radiusMedium,
       borderCurve: 'continuous',
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
     mark: {
       width: RAIL_WIDTH,
@@ -180,14 +180,14 @@ function describeLooks(theme: Theme) {
       columnGap: 8,
     },
     words: {
-      fontSize: theme.labelSize,
+      fontSize: design.labelSize,
       fontWeight: '600',
-      lineHeight: theme.labelSize + 4,
+      lineHeight: design.labelSize + 4,
     },
     time: {
-      fontSize: theme.labelSize - 1,
+      fontSize: design.labelSize - 1,
       fontVariant: ['tabular-nums'],
-      lineHeight: theme.labelSize + 3,
+      lineHeight: design.labelSize + 3,
     },
     arrivingInk: {
       position: 'absolute',
@@ -214,7 +214,7 @@ function describeLooks(theme: Theme) {
       flexShrink: 0,
       flexBasis: 'auto',
       borderRadius: 0,
-      backgroundColor: theme.transparent,
+      backgroundColor: design.transparent,
     },
   })
 

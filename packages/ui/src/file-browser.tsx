@@ -10,6 +10,8 @@ import {
 import { Announcement } from './announcement'
 import { Button } from './button'
 import { CrossFade } from './cross-fade'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { OrderBar, PathBar } from './file-browser-bars'
 import {
   type EntryAnswers,
@@ -37,8 +39,6 @@ import type { IconName } from './icon'
 import { SelectionBar } from './selection-bar'
 import { Skeleton } from './skeleton'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 import { useWords } from './use-words'
 
 export type { FileLayout } from './file-browser-entry'
@@ -449,16 +449,16 @@ const ENTRIES_AT_ONCE = 60
 const LEAST_TILE_WIDTH = 92
 const LOADING_ROWS = [148, 112, 170, 96] as const
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     browser: {
       width: '100%',
       overflow: 'hidden',
       borderWidth: 1,
-      borderColor: theme.border,
-      borderRadius: theme.radiusExtraLarge,
+      borderColor: design.border,
+      borderRadius: design.radiusExtraLarge,
       borderCurve: 'continuous',
-      backgroundColor: theme.background,
+      backgroundColor: design.background,
     },
     entries: {
       padding: 6,
@@ -486,14 +486,14 @@ function describeLooks(theme: Theme) {
       gap: 4,
     },
     noteTitle: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 15,
       fontWeight: '600',
       textAlign: 'center',
     },
     noteLine: {
       maxWidth: 240,
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 13,
       lineHeight: 19,
       textAlign: 'center',

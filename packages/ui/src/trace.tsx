@@ -18,11 +18,11 @@ import {
   CollapsibleContent,
   CollapsibleTrigger,
 } from './collapsible'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { ChevronRightMark } from './marks'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useTimeScale } from './use-reduced-motion'
 
 type TraceLineStatus = 'running' | 'error' | 'pending'
@@ -214,7 +214,7 @@ export function TraceCollapsible({
 }
 
 function TraceMark() {
-  const theme = useTheme()
+  const design = useDesign()
   const openFlags = useTraceOpen()
   const timeScale = useTimeScale()
 
@@ -259,7 +259,7 @@ function TraceMark() {
       importantForAccessibility="no-hide-descendants"
       style={turnLook}
     >
-      <ChevronRightMark color={theme.mutedForeground} />
+      <ChevronRightMark color={design.mutedForeground} />
     </Animated.View>
   )
 }
@@ -302,12 +302,12 @@ export function TraceCollapsibleContent({
   )
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     trace: {
       alignItems: 'stretch',
       flexDirection: 'column',
-      gap: theme.captionGap,
+      gap: design.captionGap,
       width: '100%',
     },
     traceCollapsible: {
@@ -315,46 +315,46 @@ function describeLooks(theme: Theme) {
     },
     // The note starts under the step title, past the mark and its gap.
     content: {
-      paddingStart: theme.dialogGap + theme.captionGap,
+      paddingStart: design.dialogGap + design.captionGap,
     },
     line: {
       alignItems: 'center',
       flexDirection: 'row',
       flexShrink: 1,
-      gap: theme.captionGap,
+      gap: design.captionGap,
       maxWidth: '100%',
       // A still line is as tall as a folding one, so the steps keep one rhythm.
-      minHeight: theme.controlHeight,
+      minHeight: design.controlHeight,
     },
     quietInk: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
     },
     errorInk: {
-      color: theme.destructive,
+      color: design.destructive,
     },
     icon: {
       alignItems: 'center',
       flexShrink: 0,
       justifyContent: 'center',
       // Every step title starts at the same edge, whatever its mark is.
-      width: theme.dialogGap,
+      width: design.dialogGap,
     },
     title: {
       flexShrink: 1,
-      fontSize: theme.labelSize,
+      fontSize: design.labelSize,
     },
     description: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       flexShrink: 0,
-      fontSize: theme.labelSize,
+      fontSize: design.labelSize,
     },
     mark: {
-      fontSize: theme.labelSize,
+      fontSize: design.labelSize,
     },
     triggerRow: {
       alignItems: 'center',
       flexDirection: 'row',
-      gap: theme.captionGap,
+      gap: design.captionGap,
       maxWidth: '100%',
     },
   })
@@ -409,7 +409,7 @@ const MARK_FLAT = 0
 const MARK_TURNED = 1
 
 // A View does not pass color down to its text, so the line shares its status
-// and each part picks the ink of the theme that is shown now.
+// and each part picks the ink of the design that is shown now.
 const sharedTraceStatus = createContext<TraceLineStatus | undefined>(undefined)
 
 const sharedTraceOpen = createContext<TraceOpenFlags | null>(null)

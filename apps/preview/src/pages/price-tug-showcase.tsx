@@ -1,8 +1,8 @@
-import { Button } from 'base-native/button'
-import { PriceTug } from 'base-native/price-tug'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
+import { PriceTug } from 'touchmade/price-tug'
 
 import copy from '@/copy/price-tug.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
@@ -93,13 +93,13 @@ const looks = StyleSheet.create({
     gap: 4,
   },
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
     letterSpacing: -0.4,
   },
   line: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
     lineHeight: 18,
   },
@@ -107,7 +107,7 @@ const looks = StyleSheet.create({
     gap: 12,
   },
   note: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
     lineHeight: 18,
     textAlign: 'center',

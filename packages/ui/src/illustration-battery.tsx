@@ -1,5 +1,5 @@
 import { Path } from 'react-native-svg'
-
+import { useDesign } from './design-provider'
 import {
   BASE_DIP,
   BASE_SIDE,
@@ -31,7 +31,6 @@ import {
   Moving,
   type SceneProps,
 } from './illustration-stage'
-import { useTheme } from './theme-provider'
 
 const BATTERY_FOOT = { x: 134, y: 200 }
 const CHARGE_BOTTOM = { x: 134, y: 168.5 }
@@ -201,19 +200,19 @@ function ChargePiece({ accent, path }: ChargePieceProps) {
 }
 
 function Base() {
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <>
       <Surface
-        color={theme.border}
+        color={design.border}
         direction="across"
         light={ROUND_WALL}
         path={BASE_SIDE}
       />
-      <Surface color={theme.border} light={[0.6, 0.1]} path={BASE_TOP} />
-      <Surface color={theme.border} light={[-0.3, -0.4]} path={BASE_DIP} />
-      <Path d={GLASS} fill={theme.switchTrack} fillOpacity={0.35} />
+      <Surface color={design.border} light={[0.6, 0.1]} path={BASE_TOP} />
+      <Surface color={design.border} light={[-0.3, -0.4]} path={BASE_DIP} />
+      <Path d={GLASS} fill={design.switchTrack} fillOpacity={0.35} />
     </>
   )
 }
@@ -238,25 +237,25 @@ function Glass() {
 }
 
 function Cap() {
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <>
       <Surface
-        color={theme.border}
+        color={design.border}
         direction="across"
         light={ROUND_WALL}
         path={CAP_SIDE}
       />
-      <Surface color={theme.border} light={[0.72, 0.25]} path={CAP_TOP} />
+      <Surface color={design.border} light={[0.72, 0.25]} path={CAP_TOP} />
       <Glow radiusX={25} radiusY={11} strength={0.3} x={136} y={61} />
       <Surface
-        color={theme.switchTrack}
+        color={design.switchTrack}
         direction="across"
         light={ROUND_WALL}
         path={POLE_SIDE}
       />
-      <Surface color={theme.border} light={[0.7, 0.2]} path={POLE_TOP} />
+      <Surface color={design.border} light={[0.7, 0.2]} path={POLE_TOP} />
     </>
   )
 }

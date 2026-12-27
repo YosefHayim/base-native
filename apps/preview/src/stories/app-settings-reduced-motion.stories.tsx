@@ -1,15 +1,15 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { Button } from 'base-native/button'
-import { createTheme } from 'base-native/theme'
-import { ThemeProvider, useTheme } from 'base-native/theme-provider'
-import { useReducedMotion, useTimeScale } from 'base-native/use-reduced-motion'
 import { AccessibilityInfo, Text } from 'react-native'
 import { expect, spyOn } from 'storybook/test'
+import { Button } from 'touchmade/button'
+import { createDesign } from 'touchmade/design'
+import { DesignProvider, useDesign } from 'touchmade/design-provider'
+import { useReducedMotion, useTimeScale } from 'touchmade/use-reduced-motion'
 
-const calmTheme = createTheme({ motion: { entrance: 'pop', speed: 'calm' } })
+const calmDesign = createDesign({ motion: { entrance: 'pop', speed: 'calm' } })
 
 function MotionReport() {
-  const { motion } = useTheme()
+  const { motion } = useDesign()
   const isMotionReduced = useReducedMotion()
   const timeScale = useTimeScale()
 
@@ -20,10 +20,10 @@ function MotionReport() {
 
 function CalmApp() {
   return (
-    <ThemeProvider colorMode="light" theme={calmTheme}>
+    <DesignProvider colorMode="light" design={calmDesign}>
       <MotionReport />
       <Button entrance="bounce" label="Pay" />
-    </ThemeProvider>
+    </DesignProvider>
   )
 }
 

@@ -1,4 +1,4 @@
-import { type ThinkingStep, ThinkingTrail } from 'base-native/thinking-trail'
+import { type ThinkingStep, ThinkingTrail } from 'touchmade/thinking-trail'
 
 import copy from '@/copy/thinking-trail.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

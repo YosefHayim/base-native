@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { Metric } from 'base-native/metric'
 import { expect, screen, waitFor } from 'storybook/test'
+import { Metric } from 'touchmade/metric'
 
 import copy from '@/copy/metric.json'
 import { MetricShowcase } from '@/pages/metric-showcase'

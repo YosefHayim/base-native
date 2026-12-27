@@ -57,10 +57,10 @@ jobs:
           tar -xzf expo-template-blank-typescript-58.0.41.tgz -C expo-app --strip-components=1
 
           cd expo-app
-          npm install --no-audit --no-fund "$RUNNER_TEMP"/base-native-*.tgz
+          npm install --no-audit --no-fund "$RUNNER_TEMP"/touchmade-*.tgz
 
           for control_name in $control_names; do
-            ./node_modules/.bin/base-native add "$control_name" > /dev/null
+            ./node_modules/.bin/touchmade add "$control_name" > /dev/null
           done
 
           npx --no-install tsc --noEmit

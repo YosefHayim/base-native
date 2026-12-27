@@ -8,8 +8,8 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
   AlertDialogTrigger,
-} from 'base-native/alert-dialog'
-import { Item, ItemContent, ItemTitle } from 'base-native/item'
+} from 'touchmade/alert-dialog'
+import { Item, ItemContent, ItemTitle } from 'touchmade/item'
 
 import copy from '@/copy/alert-dialog.json'
 
@@ -19,7 +19,7 @@ export const alertDialogPlayground = createPlayground({
   control: AlertDialog,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/alert-dialog': {
+    'touchmade/alert-dialog': {
       AlertDialog,
       AlertDialogAction,
       AlertDialogCancel,
@@ -30,7 +30,7 @@ export const alertDialogPlayground = createPlayground({
       AlertDialogTitle,
       AlertDialogTrigger,
     },
-    'base-native/item': { Item, ItemContent, ItemTitle },
+    'touchmade/item': { Item, ItemContent, ItemTitle },
   },
   start: (
     <AlertDialog>

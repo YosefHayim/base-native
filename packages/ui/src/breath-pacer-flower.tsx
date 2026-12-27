@@ -15,8 +15,8 @@ import {
   type BreathPhase,
   readRoundLength,
 } from './breath-pacer-rhythm'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 
 interface BreathFlowerProps {
   // 0 is folded together, 1 is wide open.
@@ -73,7 +73,7 @@ export const BreathFlower = memo(function BreathFlower({
 
 function Petal({ openness, side, turnDegrees }: PetalProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const reactId = useId()
   const paintId = `breath-petal-${reactId.replaceAll(':', '')}`
 
@@ -123,20 +123,20 @@ function Petal({ openness, side, turnDegrees }: PetalProps) {
             y1={0}
             y2={-100}
           >
-            <Stop offset="0" stopColor={theme.primaryInk} stopOpacity={0.05} />
+            <Stop offset="0" stopColor={design.primaryInk} stopOpacity={0.05} />
             <Stop
               offset="0.55"
-              stopColor={theme.primaryInk}
+              stopColor={design.primaryInk}
               stopOpacity={0.1}
             />
-            <Stop offset="1" stopColor={theme.primaryInk} stopOpacity={0.2} />
+            <Stop offset="1" stopColor={design.primaryInk} stopOpacity={0.2} />
           </LinearGradient>
         </Defs>
 
         <Path
           d={PETAL_PATH}
           fill={`url(#${paintId})`}
-          stroke={theme.primaryInk}
+          stroke={design.primaryInk}
           strokeLinejoin="round"
           strokeOpacity={0.2}
           strokeWidth={0.9}
@@ -160,7 +160,7 @@ export function BreathRing({
   side,
 }: BreathRingProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
 
   const roundLength = readRoundLength(parts)
   const middle = side / 2
@@ -174,10 +174,10 @@ export function BreathRing({
 
   function pickPartColor(part: BreathPart) {
     if (hasBegun && part.phase == phase) {
-      return theme.primaryInk
+      return design.primaryInk
     }
 
-    return theme.input
+    return design.input
   }
 
   return (
@@ -216,7 +216,7 @@ export function BreathRing({
   )
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     layer: {
       position: 'absolute',
@@ -234,7 +234,7 @@ function describeLooks(theme: Theme) {
       height: BEAD_SIZE,
       alignSelf: 'center',
       borderRadius: BEAD_SIZE / 2,
-      backgroundColor: theme.primaryInk,
+      backgroundColor: design.primaryInk,
     },
   })
 

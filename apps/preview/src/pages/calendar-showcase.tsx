@@ -1,6 +1,6 @@
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
 
 import copy from '@/copy/calendar.json'
 import { firstStay } from '@/home/first-stay'
@@ -24,7 +24,7 @@ const looks = StyleSheet.create({
     width: '100%',
   },
   hint: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
     lineHeight: 19,
     textAlign: 'center',

@@ -15,6 +15,8 @@ import { useIsRightToLeft } from './chart-axis'
 import type { FormatValue } from './chart-reading'
 import type { PlotSize } from './chart-scale'
 import { ChartShape } from './chart-shape'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { PriceField } from './price-range-fields'
 import {
@@ -31,8 +33,6 @@ import {
   settleRange,
 } from './price-range-rules'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 import { glideEase } from './use-glide'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 import { useWords } from './use-words'
@@ -573,7 +573,7 @@ function keepTouch() {
   return false
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     frame: {
       width: '100%',
@@ -587,13 +587,13 @@ function describeLooks(theme: Theme) {
     },
     label: {
       flexShrink: 1,
-      color: theme.foreground,
-      fontSize: theme.bodySize,
+      color: design.foreground,
+      fontSize: design.bodySize,
       fontWeight: '600',
     },
     count: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
       fontVariant: ['tabular-nums'],
     },
     touchArea: {
@@ -604,7 +604,7 @@ function describeLooks(theme: Theme) {
       userSelect: 'none',
     },
     disabled: {
-      opacity: theme.disabledOpacity,
+      opacity: design.disabledOpacity,
       cursor: 'auto',
     },
     plot: {
@@ -625,7 +625,7 @@ function describeLooks(theme: Theme) {
       end: 0,
       height: RAIL_THICKNESS,
       borderRadius: RAIL_THICKNESS / 2,
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
     chosenPart: {
       position: 'absolute',
@@ -645,7 +645,7 @@ function describeLooks(theme: Theme) {
       start: 0,
       end: 0,
       height: RAIL_THICKNESS,
-      backgroundColor: theme.primaryInk,
+      backgroundColor: design.primaryInk,
     },
     handle: {
       position: 'absolute',
@@ -658,9 +658,9 @@ function describeLooks(theme: Theme) {
       justifyContent: 'center',
       gap: 3,
       borderWidth: 1,
-      borderColor: theme.switchTrack,
+      borderColor: design.switchTrack,
       borderRadius: HANDLE_SIDE / 2,
-      backgroundColor: theme.background,
+      backgroundColor: design.background,
       boxShadow: '0 2px 6px rgba(0, 0, 0, 0.16)',
       pointerEvents: 'none',
     },
@@ -668,7 +668,7 @@ function describeLooks(theme: Theme) {
       width: 1.5,
       height: 9,
       borderRadius: 1,
-      backgroundColor: theme.primaryInk,
+      backgroundColor: design.primaryInk,
     },
     fields: {
       flexDirection: 'row',
@@ -680,7 +680,7 @@ function describeLooks(theme: Theme) {
       width: 8,
       height: 1.5,
       borderRadius: 1,
-      backgroundColor: theme.mutedForeground,
+      backgroundColor: design.mutedForeground,
     },
   })
 

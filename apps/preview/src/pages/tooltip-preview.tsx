@@ -1,11 +1,11 @@
-import { theme } from 'base-native/theme'
+import { StyleSheet, Text } from 'react-native'
+import { design } from 'touchmade/design'
 import {
   Tooltip,
   TooltipContent,
   TooltipProvider,
   TooltipTrigger,
-} from 'base-native/tooltip'
-import { StyleSheet, Text } from 'react-native'
+} from 'touchmade/tooltip'
 import copy from '@/copy/tooltip.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
@@ -33,16 +33,16 @@ export function TooltipPreview() {
 
 const looks = StyleSheet.create({
   trigger: {
-    backgroundColor: theme.background,
-    borderColor: theme.border,
-    borderRadius: theme.radiusMedium,
+    backgroundColor: design.background,
+    borderColor: design.border,
+    borderRadius: design.radiusMedium,
     borderWidth: triggerBorderWidth,
-    paddingHorizontal: theme.buttonPaddingSmall,
-    paddingVertical: theme.captionGap,
+    paddingHorizontal: design.buttonPaddingSmall,
+    paddingVertical: design.captionGap,
   },
   triggerLabel: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
+    color: design.foreground,
+    fontSize: design.labelSize,
     fontWeight: '500',
   },
 })

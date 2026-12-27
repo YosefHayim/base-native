@@ -1,9 +1,9 @@
 import { useState } from 'react'
 import { StyleSheet, View } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { type PriceHandle, readTypedPrice } from './price-range-rules'
 import { Text, TextInput } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 
 interface PriceFieldProps {
   handle: PriceHandle
@@ -71,39 +71,39 @@ export function PriceField({
   )
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     field: {
       flex: 1,
       minWidth: 0,
       paddingTop: 8,
       borderWidth: 1,
-      borderColor: theme.input,
-      borderRadius: theme.radiusLarge,
+      borderColor: design.input,
+      borderRadius: design.radiusLarge,
       borderCurve: 'continuous',
-      backgroundColor: theme.background,
+      backgroundColor: design.background,
     },
     focusedField: {
-      borderColor: theme.primaryInk,
+      borderColor: design.primaryInk,
     },
     disabledField: {
-      opacity: theme.disabledOpacity,
+      opacity: design.disabledOpacity,
     },
     label: {
-      paddingHorizontal: theme.fieldPaddingHorizontal,
-      color: theme.mutedForeground,
+      paddingHorizontal: design.fieldPaddingHorizontal,
+      color: design.mutedForeground,
       fontSize: 12,
       lineHeight: 16,
     },
     input: {
       width: '100%',
       height: 32,
-      paddingHorizontal: theme.fieldPaddingHorizontal,
+      paddingHorizontal: design.fieldPaddingHorizontal,
       paddingTop: 0,
       paddingBottom: 4,
-      color: theme.foreground,
+      color: design.foreground,
       // A smaller size makes an iPhone zoom into the page.
-      fontSize: Math.max(16, theme.bodySize),
+      fontSize: Math.max(16, design.bodySize),
       fontWeight: '600',
       fontVariant: ['tabular-nums'],
       outlineStyle: 'solid',

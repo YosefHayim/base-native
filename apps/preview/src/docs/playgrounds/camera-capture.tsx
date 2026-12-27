@@ -1,5 +1,5 @@
-import { CameraCapture } from 'base-native/camera-capture'
 import { Image } from 'react-native'
+import { CameraCapture } from 'touchmade/camera-capture'
 
 import copy from '@/copy/camera-capture.json'
 
@@ -15,7 +15,7 @@ export const cameraCapturePlayground = createPlayground({
   control: CameraCapture,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/camera-capture': { CameraCapture },
+    'touchmade/camera-capture': { CameraCapture },
     'react-native': { Image },
   },
   start: (

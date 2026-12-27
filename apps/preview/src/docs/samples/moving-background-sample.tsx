@@ -1,5 +1,5 @@
-import { MovingBackground } from 'base-native/moving-background'
 import { StyleSheet } from 'react-native'
+import { MovingBackground } from 'touchmade/moving-background'
 
 export function MovingBackgroundSample() {
   return (

@@ -1,4 +1,4 @@
-import { PhotoPile } from 'base-native/photo-pile'
+import { PhotoPile } from 'touchmade/photo-pile'
 
 import copy from '@/copy/photo-pile.json'
 
@@ -16,7 +16,7 @@ export const photoPilePlayground = createPlayground({
   control: PhotoPile,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/photo-pile': { PhotoPile },
+    'touchmade/photo-pile': { PhotoPile },
   },
   start: (
     <PhotoPile

@@ -8,6 +8,8 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useLooks, useVibration } from './design-provider'
 import type { Direction } from './direction'
 import type { SharedWords } from './language'
 import { MovingNumber, type NumberEffect } from './moving-number'
@@ -20,8 +22,6 @@ import {
   type SortDeckSides,
 } from './sort-deck-rules'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useVibration } from './theme-provider'
 import { useWords } from './use-words'
 
 export type { SortDeckDecision, SortDeckSide, SortDeckSides }
@@ -415,7 +415,7 @@ const DRAWN_CARDS = 3
 // Room under the top card for the edges of the two below it.
 const EDGES_HEIGHT = 18
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     outside: {
       width: '100%',
@@ -423,15 +423,15 @@ function describeLooks(theme: Theme) {
     },
     stage: {
       marginBottom: EDGES_HEIGHT,
-      borderRadius: theme.radiusExtraLarge,
+      borderRadius: design.radiusExtraLarge,
     },
     empty: {
       flex: 1,
       alignItems: 'center',
       justifyContent: 'center',
       padding: 20,
-      borderRadius: theme.radiusExtraLarge,
-      backgroundColor: theme.secondary,
+      borderRadius: design.radiusExtraLarge,
+      backgroundColor: design.secondary,
     },
     status: {
       flexDirection: 'row',
@@ -439,24 +439,24 @@ function describeLooks(theme: Theme) {
       justifyContent: 'space-between',
     },
     count: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 13,
       fontVariant: ['tabular-nums'],
     },
     undo: {
-      minHeight: theme.controlHeightSmall,
+      minHeight: design.controlHeightSmall,
       justifyContent: 'center',
       paddingHorizontal: 8,
     },
     undoText: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 13,
       fontWeight: '600',
     },
     buttons: {
       flexDirection: 'row',
       flexWrap: 'wrap',
-      gap: theme.actionGap,
+      gap: design.actionGap,
     },
     unflipped: {
       flexDirection: 'row-reverse',
@@ -464,32 +464,32 @@ function describeLooks(theme: Theme) {
     button: {
       // Each button is as wide as its word needs, then they share the rest.
       flexGrow: 1,
-      height: theme.controlHeightLarge,
+      height: design.controlHeightLarge,
       alignItems: 'center',
       justifyContent: 'center',
       paddingHorizontal: 8,
       borderWidth: 1,
-      borderColor: theme.border,
-      borderRadius: theme.radiusLarge,
-      backgroundColor: theme.background,
+      borderColor: design.border,
+      borderRadius: design.radiusLarge,
+      backgroundColor: design.background,
     },
     mainButton: {
-      borderColor: theme.primary,
-      backgroundColor: theme.primary,
+      borderColor: design.primary,
+      backgroundColor: design.primary,
     },
     pressed: {
       opacity: 0.8,
     },
     faded: {
-      opacity: theme.disabledOpacity,
+      opacity: design.disabledOpacity,
     },
     buttonText: {
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
       fontWeight: '600',
     },
     mainText: {
-      color: theme.primaryForeground,
+      color: design.primaryForeground,
     },
   })
 

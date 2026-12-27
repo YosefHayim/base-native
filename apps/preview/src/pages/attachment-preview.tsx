@@ -4,8 +4,8 @@ import {
   AttachmentDescription,
   AttachmentMedia,
   AttachmentTitle,
-} from 'base-native/attachment'
-import { FileIcon } from 'base-native/file-icon'
+} from 'touchmade/attachment'
+import { FileIcon } from 'touchmade/file-icon'
 import copy from '@/copy/attachment.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 

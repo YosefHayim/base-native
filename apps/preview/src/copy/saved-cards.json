@@ -34,9 +34,9 @@
   "hebrewSoon": "עומד לפוג,",
   "hebrewExpired": "פג תוקף",
   "hebrewRemoved": "הוסר",
-  "installCommand": "npx base-native add saved-cards",
-  "manualImport": "import { SavedCards } from 'base-native/saved-cards'",
-  "codeSample": "import { type SavedCard, SavedCards } from 'base-native/saved-cards'\nimport { useState } from 'react'\n\n// Your payment service keeps the numbers. The app only knows the last four.\nconst cards: SavedCard[] = [\n  {\n    id: 'pm_1',\n    brand: 'Visa',\n    lastDigits: '4242',\n    expiryMonth: 8,\n    expiryYear: 2029,\n    color: '#1f3b5b',\n  },\n]\n\nasync function removeCard(cardId: string) {\n  await fetch(`https://example.com/cards/${cardId}`, { method: 'DELETE' })\n}\n\nexport function PaymentCards() {\n  const [cardId, setCardId] = useState<string | null>('pm_1')\n\n  return (\n    <SavedCards\n      cards={cards}\n      value={cardId}\n      onRemove={removeCard}\n      onValueChange={setCardId}\n    />\n  )\n}",
+  "installCommand": "npx touchmade add saved-cards",
+  "manualImport": "import { SavedCards } from 'touchmade/saved-cards'",
+  "codeSample": "import { useState } from 'react'\nimport { type SavedCard, SavedCards } from 'touchmade/saved-cards'\n\n// Your payment service keeps the numbers. The app only knows the last four.\nconst cards: SavedCard[] = [\n  {\n    id: 'pm_1',\n    brand: 'Visa',\n    lastDigits: '4242',\n    expiryMonth: 8,\n    expiryYear: 2029,\n    color: '#1f3b5b',\n  },\n]\n\nasync function removeCard(cardId: string) {\n  await fetch(`https://example.com/cards/${cardId}`, { method: 'DELETE' })\n}\n\nexport function PaymentCards() {\n  const [cardId, setCardId] = useState<string | null>('pm_1')\n\n  return (\n    <SavedCards\n      cards={cards}\n      value={cardId}\n      onRemove={removeCard}\n      onValueChange={setCardId}\n    />\n  )\n}",
   "api": [
     {
       "name": "cards",
@@ -101,7 +101,7 @@
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "How it appears. Default: the theme, or else rise."
+      "notes": "How it appears. Default: the design, or else rise."
     }
   ]
 }

@@ -1,8 +1,8 @@
-import { AspectRatio } from 'base-native/aspect-ratio'
-import { Button, type ButtonVariant } from 'base-native/button'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { Image, StyleSheet, Text, View } from 'react-native'
+import { AspectRatio } from 'touchmade/aspect-ratio'
+import { Button, type ButtonVariant } from 'touchmade/button'
+import { design } from 'touchmade/design'
 
 import copy from '@/copy/aspect-ratio.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
@@ -67,14 +67,14 @@ function pickVariant(isChosen: boolean): ButtonVariant {
 
 const looks = StyleSheet.create({
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
     letterSpacing: -0.4,
   },
   photo: {
-    borderRadius: theme.radiusLarge,
-    backgroundColor: theme.secondary,
+    borderRadius: design.radiusLarge,
+    backgroundColor: design.secondary,
   },
   picture: {
     width: '100%',

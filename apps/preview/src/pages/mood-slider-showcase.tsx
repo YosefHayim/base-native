@@ -1,8 +1,8 @@
-import { Button } from 'base-native/button'
-import { MoodSlider } from 'base-native/mood-slider'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
+import { MoodSlider } from 'touchmade/mood-slider'
 
 import copy from '@/copy/mood-slider.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
@@ -59,13 +59,13 @@ const looks = StyleSheet.create({
     gap: 4,
   },
   trip: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
     lineHeight: 18,
     textAlign: 'center',
   },
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 17,
     fontWeight: '600',
     letterSpacing: -0.3,
@@ -74,7 +74,7 @@ const looks = StyleSheet.create({
   },
   reply: {
     minHeight: 40,
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 14,
     lineHeight: 20,
     textAlign: 'center',

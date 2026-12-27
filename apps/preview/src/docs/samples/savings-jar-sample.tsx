@@ -1,4 +1,4 @@
-import { SavingsJar } from 'base-native/savings-jar'
+import { SavingsJar } from 'touchmade/savings-jar'
 
 import copy from '@/copy/savings-jar.json'
 

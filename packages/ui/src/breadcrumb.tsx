@@ -8,11 +8,11 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { ChevronRightMark, EllipsisMark } from './marks'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useWords } from './use-words'
 
 // The app's list of words knows the words of the controls it uses, and no others.
@@ -251,7 +251,7 @@ export function BreadcrumbSeparator({
 
 export function BreadcrumbEllipsis({ style }: BreadcrumbEllipsisProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const words = useWords('breadcrumb', englishWords)
 
   return (
@@ -260,38 +260,38 @@ export function BreadcrumbEllipsis({ style }: BreadcrumbEllipsisProps) {
       accessible={true}
       style={[looks.markRow, style]}
     >
-      <EllipsisMark color={theme.mutedForeground} />
+      <EllipsisMark color={design.mutedForeground} />
     </View>
   )
 }
 
 const trailRuleWidth = 1
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     list: {
       flexDirection: 'row',
       flexWrap: 'wrap',
       alignItems: 'center',
-      gap: theme.captionGap,
+      gap: design.captionGap,
     },
     crumb: {
       flexDirection: 'row',
       alignItems: 'center',
-      gap: theme.captionGap,
+      gap: design.captionGap,
     },
     plate: {
-      paddingHorizontal: theme.actionGap,
-      paddingVertical: theme.captionGap,
-      borderRadius: theme.radiusMedium,
-      backgroundColor: theme.secondary,
+      paddingHorizontal: design.actionGap,
+      paddingVertical: design.captionGap,
+      borderRadius: design.radiusMedium,
+      backgroundColor: design.secondary,
     },
     line: {
       alignSelf: 'stretch',
-      paddingVertical: theme.actionGap,
+      paddingVertical: design.actionGap,
       borderTopWidth: trailRuleWidth,
       borderBottomWidth: trailRuleWidth,
-      borderColor: theme.border,
+      borderColor: design.border,
     },
     link: {
       flexDirection: 'row',
@@ -305,12 +305,12 @@ function describeLooks(theme: Theme) {
       alignItems: 'center',
     },
     mutedLabel: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
     },
     pageLabel: {
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
       fontWeight: '500',
     },
   })
@@ -355,11 +355,11 @@ function pickCrumbLook(
 }
 
 function DividerMark({ divider }: DividerMarkProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const isChevron = divider == 'chevron'
 
   if (isChevron) {
-    return <ChevronRightMark color={theme.mutedForeground} />
+    return <ChevronRightMark color={design.mutedForeground} />
   }
 
   return <MutedMark mark="/" />

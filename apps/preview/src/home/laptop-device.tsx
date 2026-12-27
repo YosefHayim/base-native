@@ -1,7 +1,7 @@
-import { Icon } from 'base-native/icon'
-import { theme } from 'base-native/theme'
 import type { ReactNode } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { Icon } from 'touchmade/icon'
 
 import copy from '@/copy/home.json'
 import { readDeviceColor } from '@/docs/docs-colors'
@@ -161,7 +161,7 @@ const looks = StyleSheet.create({
     borderTopRightRadius: 9,
     borderBottomLeftRadius: 3,
     borderBottomRightRadius: 3,
-    backgroundColor: theme.background,
+    backgroundColor: design.background,
   },
   page: {
     flex: 1,
@@ -229,7 +229,7 @@ const looks = StyleSheet.create({
     backgroundColor: readDeviceColor('address'),
   },
   addressLetters: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 12.5,
   },
 })

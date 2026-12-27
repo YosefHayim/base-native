@@ -5,7 +5,7 @@ import {
   CommandInput,
   CommandItem,
   CommandList,
-} from 'base-native/command'
+} from 'touchmade/command'
 
 import copy from '@/copy/command.json'
 
@@ -17,7 +17,7 @@ export const commandPlayground = createPlayground({
   control: Command,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/command': {
+    'touchmade/command': {
       Command,
       CommandEmpty,
       CommandGroup,

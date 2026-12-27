@@ -1,4 +1,4 @@
-import { DataTable } from 'base-native/data-table'
+import { DataTable } from 'touchmade/data-table'
 
 import copy from '@/copy/data-table.json'
 
@@ -7,7 +7,7 @@ import { createPlayground } from '../playground-section/playground'
 export const dataTablePlayground = createPlayground({
   control: DataTable,
   apiRows: copy.api,
-  importsByPath: { 'base-native/data-table': { DataTable } },
+  importsByPath: { 'touchmade/data-table': { DataTable } },
   start: (
     <DataTable
       columns={[

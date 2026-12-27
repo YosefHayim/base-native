@@ -1,5 +1,5 @@
-import { Label } from 'base-native/label'
-import { Tabs, TabsContent, TabsList, TabsTrigger } from 'base-native/tabs'
+import { Label } from 'touchmade/label'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from 'touchmade/tabs'
 
 import copy from '@/copy/tabs.json'
 
@@ -14,8 +14,8 @@ export const tabsPlayground = createPlayground({
   control: Tabs,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/label': { Label },
-    'base-native/tabs': { Tabs, TabsContent, TabsList, TabsTrigger },
+    'touchmade/label': { Label },
+    'touchmade/tabs': { Tabs, TabsContent, TabsList, TabsTrigger },
   },
   start: (
     <Tabs

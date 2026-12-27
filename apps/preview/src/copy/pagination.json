@@ -77,9 +77,9 @@
   "numberedApi": "PaginationNumbered\nshowBreak\nonPageChange",
   "dotsName": "Dots",
   "dotsApi": "PaginationDots\nonPageChange",
-  "installCommand": "npx base-native add pagination",
-  "manualImport": "import { Pagination } from 'base-native/pagination'",
-  "codeSample": "import { PaginationNumbered } from 'base-native/pagination'\nimport { useState } from 'react'\n\nexport function PaginationSample() {\n  const [currentPage, setCurrentPage] = useState('1')\n\n  return (\n    <PaginationNumbered\n      currentLabel={currentPage}\n      framed={false}\n      nextLabel=\"Next\"\n      onPageChange={setCurrentPage}\n      pageLabels={['1', '2', '3']}\n      previousLabel=\"Previous\"\n      showBreak={false}\n    />\n  )\n}",
+  "installCommand": "npx touchmade add pagination",
+  "manualImport": "import { Pagination } from 'touchmade/pagination'",
+  "codeSample": "import { useState } from 'react'\nimport { PaginationNumbered } from 'touchmade/pagination'\n\nexport function PaginationSample() {\n  const [currentPage, setCurrentPage] = useState('1')\n\n  return (\n    <PaginationNumbered\n      currentLabel={currentPage}\n      framed={false}\n      nextLabel=\"Next\"\n      onPageChange={setCurrentPage}\n      pageLabels={['1', '2', '3']}\n      previousLabel=\"Previous\"\n      showBreak={false}\n    />\n  )\n}",
   "api": [
     {
       "name": "Pagination children",
@@ -94,7 +94,7 @@
     {
       "name": "Pagination entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the theme, or else rise. Plays when it mounts."
+      "notes": "Default: the design, or else rise. Plays when it mounts."
     },
     {
       "name": "PaginationContent children",

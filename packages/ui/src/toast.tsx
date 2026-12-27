@@ -22,14 +22,14 @@ import {
   type ViewStyle,
 } from 'react-native'
 import { CheckMark } from './check-mark'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { type LeaveTimer, startLeaveTimer } from './leave-timer'
 import { CloseMark, InfoMark, WarningMark } from './marks'
 import { canUseNativeDriver } from './native-driver'
 import { Spinner } from './spinner'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { pickToastPlace } from './toast-place'
 import {
   pickStayMilliseconds,
@@ -158,7 +158,7 @@ function PlacedToaster({
   entrance,
 }: ToasterProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const words = useSharedWords({ close: closeLabel })
   const key = useId()
   const shownToasts = useShownToasts()
@@ -200,8 +200,8 @@ function PlacedToaster({
       return {
         edge: wantedEdge,
         look: {
-          paddingTop: theme.dialogGap + topInset,
-          paddingBottom: theme.dialogGap + Math.max(bottomInset, floorHeight),
+          paddingTop: design.dialogGap + topInset,
+          paddingBottom: design.dialogGap + Math.max(bottomInset, floorHeight),
         },
       }
     }
@@ -210,7 +210,7 @@ function PlacedToaster({
       dialog,
       wantedEdge,
       toastsHeight,
-      gap: theme.dialogGap,
+      gap: design.dialogGap,
       topInset,
       bottomInset,
     })
@@ -373,12 +373,12 @@ export function ToastViewport({
   style,
 }: ToastViewportProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const edge = readEdge(position)
 
   const insetLook = {
-    paddingTop: theme.dialogGap + topInset,
-    paddingBottom: theme.dialogGap + bottomInset,
+    paddingTop: design.dialogGap + topInset,
+    paddingBottom: design.dialogGap + bottomInset,
   }
 
   return (
@@ -428,7 +428,7 @@ function ToastPlate({
   style,
 }: ToastPlateProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const timeScale = useTimeScale()
   const edge = useContext(sharedEdge)
 
@@ -586,7 +586,7 @@ function ToastPlate({
     }),
     marginTop: room.interpolate({
       inputRange: [0, 1],
-      outputRange: [-theme.actionGap, 0],
+      outputRange: [-design.actionGap, 0],
     }),
   }
 
@@ -649,12 +649,12 @@ function ToastProgress({ label, portion }: ToastProgressProps) {
 
 export function ToastIcon() {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const { variant } = useToastPart()
 
   return (
     <View aria-hidden style={looks.iconSlot}>
-      {pickToastIcon(variant, theme)}
+      {pickToastIcon(variant, design)}
     </View>
   )
 }
@@ -709,7 +709,7 @@ function ToastWords({ children, style }: ToastWordsProps) {
 
 export function ToastClose({ label, style }: ToastCloseProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const words = useSharedWords({ close: label })
   const { dismiss, variant } = useToastPart()
 
@@ -717,17 +717,17 @@ export function ToastClose({ label, style }: ToastCloseProps) {
     throw new Error('ToastClose needs a Toast with onClose')
   }
 
-  let crossColor = theme.mutedForeground
+  let crossColor = design.mutedForeground
 
   if (variant == 'destructive') {
-    crossColor = theme.destructiveForeground
+    crossColor = design.destructiveForeground
   }
 
   return (
     <Pressable
       accessibilityLabel={words.close}
       accessibilityRole="button"
-      hitSlop={(TOUCH_SIDE - theme.controlHeightSmall) / 2}
+      hitSlop={(TOUCH_SIDE - design.controlHeightSmall) / 2}
       style={[looks.closeButton, style]}
       onPress={dismiss}
     >
@@ -738,7 +738,7 @@ export function ToastClose({ label, style }: ToastCloseProps) {
 
 export function ToastAction({ children, onPress, style }: ToastActionProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
 
   function pickActionLook({ pressed }: PressableStateCallbackType) {
     return [looks.action, pressed && looks.actionPressed, style]
@@ -747,7 +747,7 @@ export function ToastAction({ children, onPress, style }: ToastActionProps) {
   return (
     <Pressable
       accessibilityRole="button"
-      hitSlop={(TOUCH_SIDE - theme.controlHeightSmall) / 2}
+      hitSlop={(TOUCH_SIDE - design.controlHeightSmall) / 2}
       style={pickActionLook}
       onPress={onPress}
     >
@@ -765,17 +765,17 @@ const TOAST_LINE_HEIGHT = 20
 const SMALLEST_WORDS_WIDTH = 120
 const PROGRESS_HEIGHT = 6
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     viewport: {
       position: 'absolute',
       zIndex: 1,
       start: 0,
       end: 0,
-      paddingHorizontal: theme.dialogGap,
+      paddingHorizontal: design.dialogGap,
     },
     toasts: {
-      gap: theme.actionGap,
+      gap: design.actionGap,
     },
     unseen: {
       opacity: 0,
@@ -802,30 +802,31 @@ function describeLooks(theme: Theme) {
     plate: {
       alignSelf: 'center',
       width: '100%',
-      gap: theme.actionGap,
-      paddingHorizontal: theme.buttonPaddingHorizontal,
-      paddingVertical: theme.buttonPaddingSmall,
+      gap: design.actionGap,
+      paddingHorizontal: design.buttonPaddingHorizontal,
+      paddingVertical: design.buttonPaddingSmall,
       borderWidth: 1,
-      borderRadius: theme.radiusNotice,
+      borderRadius: design.radiusNotice,
       borderCurve: 'continuous',
-      borderColor: theme.border,
-      backgroundColor: theme.card,
-      boxShadow: theme.panelShadow,
+      borderColor: design.border,
+      backgroundColor: design.card,
+      boxShadow: design.panelShadow,
     },
     destructivePlate: {
-      borderColor: theme.destructive,
-      backgroundColor: theme.destructive,
+      borderColor: design.destructive,
+      backgroundColor: design.destructive,
     },
     roomForClose: {
-      paddingEnd: theme.controlHeightSmall + theme.captionGap + theme.actionGap,
+      paddingEnd:
+        design.controlHeightSmall + design.captionGap + design.actionGap,
     },
     // The buttons are taller than one line of words, but they must not make the
     // toast taller.
     row: {
       flexDirection: 'row',
       alignItems: 'flex-start',
-      gap: theme.actionGap,
-      marginVertical: (TOAST_LINE_HEIGHT - theme.controlHeightSmall) / 2,
+      gap: design.actionGap,
+      marginVertical: (TOAST_LINE_HEIGHT - design.controlHeightSmall) / 2,
     },
     // On a narrow screen the action goes below the words instead of squeezing
     // them.
@@ -834,17 +835,17 @@ function describeLooks(theme: Theme) {
       flexDirection: 'row',
       flexWrap: 'wrap',
       alignItems: 'flex-start',
-      columnGap: theme.dialogGap,
+      columnGap: design.dialogGap,
     },
     words: {
       flexGrow: 1,
       flexShrink: 1,
       flexBasis: SMALLEST_WORDS_WIDTH,
       gap: 2,
-      paddingVertical: (theme.controlHeightSmall - TOAST_LINE_HEIGHT) / 2,
+      paddingVertical: (design.controlHeightSmall - TOAST_LINE_HEIGHT) / 2,
     },
     beside: {
-      paddingVertical: (theme.controlHeightSmall - TOAST_LINE_HEIGHT) / 2,
+      paddingVertical: (design.controlHeightSmall - TOAST_LINE_HEIGHT) / 2,
     },
     iconSlot: {
       width: TOAST_LINE_HEIGHT,
@@ -853,51 +854,51 @@ function describeLooks(theme: Theme) {
       justifyContent: 'center',
     },
     title: {
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
       fontWeight: '600',
       lineHeight: TOAST_LINE_HEIGHT,
     },
     mutedTitle: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
     },
     brandTitle: {
-      color: theme.primaryInk,
+      color: design.primaryInk,
     },
     errorTitle: {
-      color: theme.destructive,
+      color: design.destructive,
     },
     wordsOnRed: {
-      color: theme.destructiveForeground,
+      color: design.destructiveForeground,
     },
     description: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
       lineHeight: TOAST_LINE_HEIGHT,
     },
     progress: {
-      gap: theme.captionGap,
+      gap: design.captionGap,
     },
     progressTrack: {
       flexDirection: 'row',
       height: PROGRESS_HEIGHT,
       overflow: 'hidden',
       borderRadius: PROGRESS_HEIGHT / 2,
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
     progressFill: {
       flexBasis: 0,
-      backgroundColor: theme.primary,
+      backgroundColor: design.primary,
     },
     progressRest: {
       flexBasis: 0,
     },
     closeButton: {
       position: 'absolute',
-      top: theme.captionGap,
-      end: theme.captionGap,
-      width: theme.controlHeightSmall,
-      height: theme.controlHeightSmall,
+      top: design.captionGap,
+      end: design.captionGap,
+      width: design.controlHeightSmall,
+      height: design.controlHeightSmall,
       alignItems: 'center',
       justifyContent: 'center',
     },
@@ -905,24 +906,24 @@ function describeLooks(theme: Theme) {
       position: 'relative',
       top: 0,
       end: 0,
-      marginEnd: -theme.actionGap,
+      marginEnd: -design.actionGap,
     },
     action: {
       alignSelf: 'flex-start',
       justifyContent: 'center',
-      minHeight: theme.controlHeightSmall,
-      paddingHorizontal: theme.buttonPaddingSmall,
+      minHeight: design.controlHeightSmall,
+      paddingHorizontal: design.buttonPaddingSmall,
       borderWidth: 1,
-      borderColor: theme.border,
-      borderRadius: theme.radiusMedium,
-      backgroundColor: theme.card,
+      borderColor: design.border,
+      borderRadius: design.radiusMedium,
+      backgroundColor: design.card,
     },
     actionPressed: {
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
     actionLabel: {
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
       fontWeight: '500',
     },
   })
@@ -1014,29 +1015,29 @@ function pickToastTitleLook(variant: ToastVariant, looks: Looks) {
   }
 }
 
-function pickToastIcon(variant: ToastVariant, theme: Theme): ReactNode {
+function pickToastIcon(variant: ToastVariant, design: Design): ReactNode {
   switch (variant) {
     case 'default':
     case 'info':
-      return <InfoMark color={theme.foreground} />
+      return <InfoMark color={design.foreground} />
 
     case 'gray':
-      return <InfoMark color={theme.mutedForeground} />
+      return <InfoMark color={design.mutedForeground} />
 
     case 'brand':
-      return <InfoMark color={theme.primaryInk} />
+      return <InfoMark color={design.primaryInk} />
 
     case 'success':
-      return <CheckMark color={theme.primaryInk} />
+      return <CheckMark color={design.primaryInk} />
 
     case 'warning':
-      return <WarningMark color={theme.foreground} />
+      return <WarningMark color={design.foreground} />
 
     case 'error':
-      return <WarningMark color={theme.destructive} />
+      return <WarningMark color={design.destructive} />
 
     case 'destructive':
-      return <WarningMark color={theme.destructiveForeground} />
+      return <WarningMark color={design.destructiveForeground} />
 
     case 'loading':
       return <Spinner entrance="none" />

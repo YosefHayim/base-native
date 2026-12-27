@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { OfflineOutbox, type OutboxItem } from 'base-native/offline-outbox'
 import { useState } from 'react'
 import { Pressable, Text, View } from 'react-native'
 import { expect, waitFor } from 'storybook/test'
+import { OfflineOutbox, type OutboxItem } from 'touchmade/offline-outbox'
 
 const FAILED_PHOTO: OutboxItem = {
   id: 'photo',

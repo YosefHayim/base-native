@@ -1,5 +1,5 @@
-import { Envelope } from 'base-native/envelope'
-import { Item, ItemContent, ItemDescription, ItemTitle } from 'base-native/item'
+import { Envelope } from 'touchmade/envelope'
+import { Item, ItemContent, ItemDescription, ItemTitle } from 'touchmade/item'
 
 import copy from '@/copy/envelope.json'
 
@@ -14,8 +14,8 @@ export const envelopePlayground = createPlayground({
   control: Envelope,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/envelope': { Envelope },
-    'base-native/item': { Item, ItemContent, ItemDescription, ItemTitle },
+    'touchmade/envelope': { Envelope },
+    'touchmade/item': { Item, ItemContent, ItemDescription, ItemTitle },
   },
   start: (
     <Envelope

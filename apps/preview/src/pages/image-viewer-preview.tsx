@@ -1,7 +1,7 @@
-import { ImageViewer, type ViewerPicture } from 'base-native/image-viewer'
-import { theme } from 'base-native/theme'
 import { useEffect, useState } from 'react'
 import { Image, Pressable, StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { ImageViewer, type ViewerPicture } from 'touchmade/image-viewer'
 import copy from '@/copy/image-viewer.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 import { installThemeColors } from '@/docs/theme-document'
@@ -142,35 +142,35 @@ const looks = StyleSheet.create({
   board: {
     alignSelf: 'stretch',
     width: '100%',
-    gap: theme.dialogGap,
+    gap: design.dialogGap,
   },
   thumbs: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: theme.buttonPaddingSmall,
+    gap: design.buttonPaddingSmall,
   },
   thumb: {
     width: thumbSide,
-    gap: theme.captionGap,
+    gap: design.captionGap,
   },
   thumbFrame: {
     width: thumbSide,
     height: thumbSide,
-    borderRadius: theme.radiusMedium,
+    borderRadius: design.radiusMedium,
     overflow: 'hidden',
-    backgroundColor: theme.secondary,
+    backgroundColor: design.secondary,
   },
   thumbFrameCurrent: {
     borderWidth: thumbBorderWidth,
-    borderColor: theme.primary,
+    borderColor: design.primary,
   },
   thumbPicture: {
     width: '100%',
     height: '100%',
   },
   thumbLabel: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
+    color: design.foreground,
+    fontSize: design.labelSize,
     fontWeight: '600',
   },
 })

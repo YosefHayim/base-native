@@ -1,6 +1,6 @@
-import { Label } from 'base-native/label'
-import { Textarea } from 'base-native/textarea'
 import { View } from 'react-native'
+import { Label } from 'touchmade/label'
+import { Textarea } from 'touchmade/textarea'
 
 import copy from '@/copy/label.json'
 
@@ -12,8 +12,8 @@ export const labelPlayground = createPlayground({
   control: Label,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/label': { Label },
-    'base-native/textarea': { Textarea },
+    'touchmade/label': { Label },
+    'touchmade/textarea': { Textarea },
     'react-native': { View },
   },
   start: (

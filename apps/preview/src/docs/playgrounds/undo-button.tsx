@@ -1,4 +1,4 @@
-import { UndoButton } from 'base-native/undo-button'
+import { UndoButton } from 'touchmade/undo-button'
 
 import copy from '@/copy/undo-button.json'
 
@@ -12,7 +12,7 @@ export const undoButtonPlayground = createPlayground({
   control: UndoButton,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/undo-button': { UndoButton },
+    'touchmade/undo-button': { UndoButton },
   },
   start: (
     <UndoButton

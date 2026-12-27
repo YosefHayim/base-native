@@ -44,7 +44,7 @@ import {
   readSeriesForm,
   SOFT_STRENGTH,
 } from './chart-series-look'
-import { useTheme } from './theme-provider'
+import { useDesign } from './design-provider'
 import { useGlide } from './use-glide'
 
 interface ChartShapeProps {
@@ -165,14 +165,14 @@ function Uncovered({ children, part, size }: UncoveredProps) {
 }
 
 function ShapeFills({ moment, colors, size, isSmall }: ShapePartProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const fillId = `chart-fill-${useId().replaceAll(':', '')}`
   const zeroLine = readAmountY(0, size)
 
   return (
     <Uncovered part={moment.parts.area} size={size}>
       {moment.amounts.map(function showFill(amounts, seriesIndex) {
-        const color = readSeriesColor(seriesIndex, theme, colors[seriesIndex])
+        const color = readSeriesColor(seriesIndex, design, colors[seriesIndex])
         const seriesFillId = `${fillId}-${seriesIndex}`
         const points = placePoints({ amounts, size, fromEdgeToEdge: isSmall })
         const line = writeSeriesLine({ amounts, size, isSmall })
@@ -209,12 +209,12 @@ function ShapeFills({ moment, colors, size, isSmall }: ShapePartProps) {
 }
 
 function ShapeLines({ moment, colors, size, isSmall }: ShapePartProps) {
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <Uncovered part={moment.parts.line} size={size}>
       {moment.amounts.map(function showLine(amounts, seriesIndex) {
-        const color = readSeriesColor(seriesIndex, theme, colors[seriesIndex])
+        const color = readSeriesColor(seriesIndex, design, colors[seriesIndex])
         const lineName = `line-${seriesIndex}`
 
         return (
@@ -245,12 +245,12 @@ function writeSeriesLine({ amounts, size, isSmall }: LineRequest): string {
 }
 
 function ShapeSteps({ moment, colors, size }: ShapePartProps) {
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <Uncovered part={moment.parts.steps} size={size}>
       {moment.amounts.map(function showSteps(amounts, seriesIndex) {
-        const color = readSeriesColor(seriesIndex, theme, colors[seriesIndex])
+        const color = readSeriesColor(seriesIndex, design, colors[seriesIndex])
         const stepsName = `steps-${seriesIndex}`
 
         return (
@@ -297,8 +297,8 @@ function ShapeDots({ moment, colors, size, isSmall }: ShapePartProps) {
 }
 
 function ShapeDot({ dot, ownColor, dotGrowth, isSmall }: ShapeDotProps) {
-  const theme = useTheme()
-  const color = readSeriesColor(dot.seriesIndex, theme, ownColor)
+  const design = useDesign()
+  const color = readSeriesColor(dot.seriesIndex, design, ownColor)
   const form = readSeriesForm(dot.seriesIndex)
   const { onLine, alone } = pickDotRadii(isSmall)
   const radius = (onLine + (alone - onLine) * dotGrowth) * dot.growth
@@ -309,7 +309,7 @@ function ShapeDot({ dot, ownColor, dotGrowth, isSmall }: ShapeDotProps) {
       <Circle cx={dot.x} cy={dot.y} fill={color} r={radius} />
 
       {form != 'solid' && holeRadius > 0 && (
-        <Circle cx={dot.x} cy={dot.y} fill={theme.background} r={holeRadius} />
+        <Circle cx={dot.x} cy={dot.y} fill={design.background} r={holeRadius} />
       )}
 
       {form == 'soft' && holeRadius > 0 && (
@@ -338,14 +338,14 @@ function pickDotRadii(isSmall: boolean) {
 }
 
 function ShapeBars({ moment, colors, size, axis, isSmall }: ShapeBarsProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const { strength } = moment.parts.bars
 
   if (strength == 0) {
     return null
   }
 
-  let gap = theme.captionGap
+  let gap = design.captionGap
 
   if (isSmall) {
     gap = 1.5
@@ -369,12 +369,12 @@ function ShapeBars({ moment, colors, size, axis, isSmall }: ShapeBarsProps) {
 }
 
 function ShapeBar({ bar, ownColor }: ShapeBarProps) {
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <SeriesBox
       box={bar}
-      color={readSeriesColor(bar.seriesIndex, theme, ownColor)}
+      color={readSeriesColor(bar.seriesIndex, design, ownColor)}
       seriesIndex={bar.seriesIndex}
     />
   )

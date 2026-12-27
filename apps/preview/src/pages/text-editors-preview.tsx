@@ -5,7 +5,7 @@ import {
   TextEditorSurface,
   TextEditorToolbar,
   TextEditorTooltip,
-} from 'base-native/text-editors'
+} from 'touchmade/text-editors'
 
 import copy from '@/copy/text-editors.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

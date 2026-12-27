@@ -7,11 +7,10 @@ import {
   type View,
 } from 'react-native'
 import Svg, { Circle, Path, Rect } from 'react-native-svg'
-
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { canUseNativeDriver } from './native-driver'
 import type { SeatKind } from './seat-map-rules'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'
 
 export type SeatLook = 'free' | 'taken' | 'chosen'
@@ -44,29 +43,29 @@ const FOLDED =
   'M4.5 17v-7Q4.500 6 12 6t7.500 4v7q0 1.500-1.500 1.500H6Q4.500 18.500 4.500 17Z'
 
 export function SeatMark({ look, kind, side }: SeatMarkProps) {
-  const theme = useTheme()
+  const design = useDesign()
 
   if (look == 'taken') {
     return (
       <Svg height={side} viewBox="0 0 24 24" width={side}>
-        <Path d={FOLDED} fill={theme.switchTrack} opacity={0.85} />
+        <Path d={FOLDED} fill={design.switchTrack} opacity={0.85} />
       </Svg>
     )
   }
 
-  let ink = theme.mutedForeground
-  let fill = theme.card
+  let ink = design.mutedForeground
+  let fill = design.card
 
   if (look == 'chosen') {
-    ink = theme.primary
-    fill = theme.primary
+    ink = design.primary
+    fill = design.primary
   }
 
   if (kind == 'wheelchair') {
-    let glyphInk = theme.foreground
+    let glyphInk = design.foreground
 
     if (look == 'chosen') {
-      glyphInk = theme.primaryForeground
+      glyphInk = design.primaryForeground
     }
 
     return (
@@ -109,7 +108,7 @@ export function SeatMark({ look, kind, side }: SeatMarkProps) {
         <Path
           d="M8.500 8.500l2.500 2.500 4.500-4.500"
           fill="none"
-          stroke={theme.primaryForeground}
+          stroke={design.primaryForeground}
           strokeLinecap="round"
           strokeLinejoin="round"
           strokeWidth={2}
@@ -118,7 +117,7 @@ export function SeatMark({ look, kind, side }: SeatMarkProps) {
       {kind == 'legroom' && (
         <Path
           d="M7 23h10"
-          stroke={theme.foreground}
+          stroke={design.foreground}
           strokeLinecap="round"
           strokeWidth={2}
         />
@@ -219,11 +218,11 @@ export function SeatButton({
   )
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     seat: {
       position: 'absolute',
-      borderRadius: theme.radiusMedium,
+      borderRadius: design.radiusMedium,
     },
   })
 

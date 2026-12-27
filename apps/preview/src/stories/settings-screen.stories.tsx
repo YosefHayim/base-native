@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { type SettingsGroup, SettingsScreen } from 'base-native/settings-screen'
 import { useState } from 'react'
 import { expect, fn } from 'storybook/test'
+import { type SettingsGroup, SettingsScreen } from 'touchmade/settings-screen'
 
 import copy from '@/copy/settings-screen.json'
 

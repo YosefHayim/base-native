@@ -123,7 +123,7 @@ const STARS = [
 const INK_ON_DAY = '#4a4552'
 const INK_ON_NIGHT = '#eceaf2'
 
-// Nothing here follows the theme, so these styles are made once.
+// Nothing here follows the design, so these styles are made once.
 const looks = StyleSheet.create({
   day: {
     position: 'absolute',

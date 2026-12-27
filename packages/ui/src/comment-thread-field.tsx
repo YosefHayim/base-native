@@ -1,9 +1,8 @@
 import { type ReactNode, useState } from 'react'
 import { type KeyDownEvent, Platform, StyleSheet, View } from 'react-native'
-
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Text, TextInput } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
 interface CommentFieldProps {
   label: string
@@ -26,7 +25,7 @@ export function CommentField({
   children,
 }: CommentFieldProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const [isFocused, setIsFocused] = useState(false)
 
   function handleFocus() {
@@ -71,7 +70,7 @@ export function CommentField({
           onChangeText={onTextChange}
           onFocus={handleFocus}
           placeholder={label}
-          placeholderTextColor={theme.mutedForeground}
+          placeholderTextColor={design.mutedForeground}
           style={[looks.typed, looks.input, isWeb && looks.overUnseen]}
           submitBehavior="newline"
           value={text}
@@ -93,18 +92,18 @@ const LINE_HEIGHT = 20
 const FIELD_HEIGHT = 44
 const BORDER_WIDTH = 1
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     frame: {
       borderWidth: BORDER_WIDTH,
-      borderColor: theme.input,
-      borderRadius: Math.min(theme.radiusPanel, FIELD_HEIGHT / 2),
+      borderColor: design.input,
+      borderRadius: Math.min(design.radiusPanel, FIELD_HEIGHT / 2),
       borderCurve: 'continuous',
-      backgroundColor: theme.background,
+      backgroundColor: design.background,
     },
     focused: {
-      borderColor: theme.ring,
-      boxShadow: `0 0 0 ${theme.focusRingWidth}px ${theme.focusRing}`,
+      borderColor: design.ring,
+      boxShadow: `0 0 0 ${design.focusRingWidth}px ${design.focusRing}`,
     },
     words: {
       maxHeight: 160,
@@ -112,9 +111,9 @@ function describeLooks(theme: Theme) {
     },
     typed: {
       minHeight: FIELD_HEIGHT - BORDER_WIDTH * 2,
-      paddingHorizontal: theme.fieldPaddingHorizontal,
+      paddingHorizontal: design.fieldPaddingHorizontal,
       paddingVertical: (FIELD_HEIGHT - LINE_HEIGHT) / 2 - BORDER_WIDTH,
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 15,
       lineHeight: LINE_HEIGHT,
     },

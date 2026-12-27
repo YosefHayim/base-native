@@ -8,10 +8,10 @@ import {
 } from 'react-native'
 import Svg, { Line, Polygon } from 'react-native-svg'
 import { CrossFade } from './cross-fade'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import {
   CHANGE_MILLISECONDS,
   listZeros,
@@ -123,7 +123,7 @@ export function RadarChart({ scores, style, entrance }: RadarChartProps) {
 
 function RadarDrawing({ scores, side }: RadarDrawingProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const shape = readRadarShape(side)
   const scoreCount = scores.length
   const { cropTop, height } = readRadarCrop(side, scoreCount)
@@ -194,7 +194,7 @@ function RadarDrawing({ scores, side }: RadarDrawingProps) {
     return (
       <Line
         key={spoke.label}
-        stroke={theme.border}
+        stroke={design.border}
         strokeWidth={gridStroke}
         x1={shape.center}
         x2={spoke.x}
@@ -229,9 +229,9 @@ function RadarDrawing({ scores, side }: RadarDrawingProps) {
           return (
             <Polygon
               key={ring.portion}
-              fill={theme.transparent}
+              fill={design.transparent}
               points={ring.outline}
-              stroke={theme.border}
+              stroke={design.border}
               strokeWidth={gridStroke}
             />
           )
@@ -240,10 +240,10 @@ function RadarDrawing({ scores, side }: RadarDrawingProps) {
         {spokes.map(showSpoke)}
 
         <Polygon
-          fill={theme.primary}
+          fill={design.primary}
           fillOpacity={scoreFillOpacity}
           points={scoreOutline}
-          stroke={theme.primaryInk}
+          stroke={design.primaryInk}
           strokeLinejoin="round"
           strokeWidth={scoreStroke}
         />
@@ -275,7 +275,7 @@ const fullReach = 1
 
 const ringPortions = [quarterReach, halfReach, threeQuarterReach, fullReach]
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     chart: {
       width: '100%',
@@ -288,8 +288,8 @@ function describeLooks(theme: Theme) {
       width: '100%',
     },
     label: {
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
       height: labelLineHeight,
       lineHeight: labelLineHeight,
       position: 'absolute',

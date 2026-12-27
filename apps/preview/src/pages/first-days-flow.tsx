@@ -1,12 +1,12 @@
+import { useState } from 'react'
+import { StyleSheet, View } from 'react-native'
 import {
   type QuestionAnswers,
   QuestionsScreen,
-} from 'base-native/questions-screen'
-import { ScreenButton } from 'base-native/screen-button'
-import { ScreenFrame } from 'base-native/screen-frame'
-import { WelcomeScreen } from 'base-native/welcome-screen'
-import { useState } from 'react'
-import { StyleSheet, View } from 'react-native'
+} from 'touchmade/questions-screen'
+import { ScreenButton } from 'touchmade/screen-button'
+import { ScreenFrame } from 'touchmade/screen-frame'
+import { WelcomeScreen } from 'touchmade/welcome-screen'
 
 import copy from '@/copy/questions-screen.json'
 import boardCopy from '@/copy/team-board.json'

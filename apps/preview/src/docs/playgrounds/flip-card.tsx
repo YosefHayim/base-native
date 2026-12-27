@@ -1,5 +1,5 @@
-import { FlipCard } from 'base-native/flip-card'
-import { Item, ItemContent, ItemTitle } from 'base-native/item'
+import { FlipCard } from 'touchmade/flip-card'
+import { Item, ItemContent, ItemTitle } from 'touchmade/item'
 
 import copy from '@/copy/flip-card.json'
 
@@ -14,8 +14,8 @@ export const flipCardPlayground = createPlayground({
   control: FlipCard,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/flip-card': { FlipCard },
-    'base-native/item': { Item, ItemContent, ItemTitle },
+    'touchmade/flip-card': { FlipCard },
+    'touchmade/item': { Item, ItemContent, ItemTitle },
   },
   start: (
     <FlipCard

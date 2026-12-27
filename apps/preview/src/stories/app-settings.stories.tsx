@@ -1,22 +1,22 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { Button } from 'base-native/button'
-import { EmailCodeScreen } from 'base-native/email-code-screen'
-import { RadioGroup, RadioGroupItem } from 'base-native/radio-group'
-import { Switch } from 'base-native/switch'
-import { TextInput } from 'base-native/text'
-import { type AppTheme, createTheme } from 'base-native/theme'
-import { ThemeProvider } from 'base-native/theme-provider'
-import { useTimeScale } from 'base-native/use-reduced-motion'
-import type { Feeling } from 'base-native/vibration'
 import { useState } from 'react'
 import { Text, View } from 'react-native'
 import { expect, fn, waitFor } from 'storybook/test'
+import { Button } from 'touchmade/button'
+import { type AppDesign, createDesign } from 'touchmade/design'
+import { DesignProvider } from 'touchmade/design-provider'
+import { EmailCodeScreen } from 'touchmade/email-code-screen'
+import { RadioGroup, RadioGroupItem } from 'touchmade/radio-group'
+import { Switch } from 'touchmade/switch'
+import { TextInput } from 'touchmade/text'
+import { useTimeScale } from 'touchmade/use-reduced-motion'
+import type { Feeling } from 'touchmade/vibration'
 
 interface FeltAppProps {
   vibrate: (feeling: Feeling) => void
 }
 
-const quickTheme = createTheme({ motion: { speed: 'quick' } })
+const quickDesign = createDesign({ motion: { speed: 'quick' } })
 
 function TimeReport() {
   const timeScale = useTimeScale()
@@ -28,13 +28,13 @@ function FeltApp({ vibrate }: FeltAppProps) {
   const [isOn, setIsOn] = useState(false)
 
   return (
-    <ThemeProvider colorMode="light" vibrate={vibrate}>
-      <ThemeProvider theme={quickTheme}>
+    <DesignProvider colorMode="light" vibrate={vibrate}>
+      <DesignProvider design={quickDesign}>
         <Switch checked={isOn} onCheckedChange={setIsOn} />
         <Switch checked={false} disabled onCheckedChange={setIsOn} />
         <TimeReport />
-      </ThemeProvider>
-    </ThemeProvider>
+      </DesignProvider>
+    </DesignProvider>
   )
 }
 
@@ -64,7 +64,7 @@ export default meta
 
 type Story = StoryObj<typeof meta>
 
-// Also through a theme inside the one that knows the vibration.
+// Also through a design inside the one that knows the vibration.
 export const ASwitchIsFeltOnce: Story = {
   async play({ canvas, userEvent, args }) {
     const [liveSwitch] = canvas.getAllByRole('switch')
@@ -84,7 +84,7 @@ export const ASwitchIsFeltOnce: Story = {
 export const AChoiceIsFeltOnce: Story = {
   render: function showChoices({ vibrate }) {
     return (
-      <ThemeProvider colorMode="light" vibrate={vibrate}>
+      <DesignProvider colorMode="light" vibrate={vibrate}>
         <RadioGroup defaultValue="card" label="Pay with">
           <RadioGroupItem value="card">
             <Text>Card</Text>
@@ -93,7 +93,7 @@ export const AChoiceIsFeltOnce: Story = {
             <Text>Cash</Text>
           </RadioGroupItem>
         </RadioGroup>
-      </ThemeProvider>
+      </DesignProvider>
     )
   },
   async play({ canvas, userEvent, args }) {
@@ -107,9 +107,9 @@ export const AChoiceIsFeltOnce: Story = {
 export const APlainButtonIsNotFelt: Story = {
   render: function showButton({ vibrate }) {
     return (
-      <ThemeProvider colorMode="light" vibrate={vibrate}>
+      <DesignProvider colorMode="light" vibrate={vibrate}>
         <Button label="Pay" />
-      </ThemeProvider>
+      </DesignProvider>
     )
   },
   async play({ canvas, userEvent, args }) {
@@ -121,13 +121,13 @@ export const APlainButtonIsNotFelt: Story = {
 export const AWrongCodeWarns: Story = {
   render: function showCodeScreen({ vibrate }) {
     return (
-      <ThemeProvider colorMode="light" vibrate={vibrate}>
+      <DesignProvider colorMode="light" vibrate={vibrate}>
         <EmailCodeScreen
           email="noa@example.com"
           onCheck={refuseCode}
           onResend={sendNothing}
         />
-      </ThemeProvider>
+      </DesignProvider>
     )
   },
   async play({ canvas, userEvent, args }) {
@@ -144,27 +144,27 @@ export const QuickTakesLessTime: Story = {
   },
 }
 
-function AppWithChangingTheme() {
-  const [theme, setTheme] = useState<AppTheme>(createTheme())
+function AppWithChangingDesign() {
+  const [design, setDesign] = useState<AppDesign>(createDesign())
 
-  function chooseAnotherTheme() {
-    setTheme(createTheme({ font: 'Georgia', motion: { entrance: 'none' } }))
+  function chooseAnotherDesign() {
+    setDesign(createDesign({ font: 'Georgia', motion: { entrance: 'none' } }))
   }
 
   return (
-    <ThemeProvider colorMode="light" theme={theme}>
+    <DesignProvider colorMode="light" design={design}>
       <View>
-        <Text role="button" onPress={chooseAnotherTheme}>
+        <Text role="button" onPress={chooseAnotherDesign}>
           Change
         </Text>
         <TextInput accessibilityLabel="Name" />
       </View>
-    </ThemeProvider>
+    </DesignProvider>
   )
 }
 
 export const KeepsWhatWasTyped: Story = {
-  render: AppWithChangingTheme,
+  render: AppWithChangingDesign,
   async play({ canvas, userEvent }) {
     const name = canvas.getByLabelText('Name')
 

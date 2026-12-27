@@ -1,8 +1,8 @@
-import { Button } from 'base-native/button'
-import { ScratchCard } from 'base-native/scratch-card'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
+import { ScratchCard } from 'touchmade/scratch-card'
 
 import copy from '@/copy/scratch-card.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
@@ -112,14 +112,14 @@ const looks = StyleSheet.create({
     gap: 4,
   },
   big: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 21,
     fontWeight: '600',
     letterSpacing: -0.5,
     textAlign: 'center',
   },
   small: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 14,
     lineHeight: 20,
     textAlign: 'center',

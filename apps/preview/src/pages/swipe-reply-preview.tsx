@@ -1,8 +1,8 @@
-import { Bubble, BubbleContent } from 'base-native/bubble'
-import { ReplyQuote, SwipeReply } from 'base-native/swipe-reply'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { Bubble, BubbleContent } from 'touchmade/bubble'
+import { design } from 'touchmade/design'
+import { ReplyQuote, SwipeReply } from 'touchmade/swipe-reply'
 
 import copy from '@/copy/swipe-reply.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
@@ -99,7 +99,7 @@ const looks = StyleSheet.create({
     gap: 12,
   },
   status: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
     textAlign: 'center',
   },
@@ -109,8 +109,8 @@ const looks = StyleSheet.create({
   answerText: {
     paddingHorizontal: 10,
     paddingBottom: 8,
-    color: theme.primaryForeground,
-    fontSize: theme.labelSize,
+    color: design.primaryForeground,
+    fontSize: design.labelSize,
     lineHeight: 20,
   },
 })

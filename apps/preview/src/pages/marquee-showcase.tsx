@@ -1,7 +1,7 @@
-import { Marquee } from 'base-native/marquee'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { Marquee } from 'touchmade/marquee'
 
 import copy from '@/copy/marquee.json'
 import { docsColors } from '@/docs/docs-colors'
@@ -66,7 +66,7 @@ const looks = StyleSheet.create({
     borderColor: docsColors.hairline,
     borderRadius: 24,
     borderCurve: 'continuous',
-    backgroundColor: theme.background,
+    backgroundColor: design.background,
     boxShadow: docsColors.sheetShadow,
   },
   heading: {
@@ -74,13 +74,13 @@ const looks = StyleSheet.create({
     paddingHorizontal: 28,
   },
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
     letterSpacing: -0.4,
   },
   line: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
   },
   reviews: {
@@ -93,16 +93,16 @@ const looks = StyleSheet.create({
     gap: 12,
     padding: 16,
     borderWidth: 1,
-    borderColor: theme.border,
+    borderColor: design.border,
     borderRadius: 16,
     borderCurve: 'continuous',
-    backgroundColor: theme.background,
+    backgroundColor: design.background,
   },
   openReview: {
-    borderColor: theme.primaryInk,
+    borderColor: design.primaryInk,
   },
   short: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 15,
     fontWeight: '500',
     lineHeight: 21,
@@ -114,7 +114,7 @@ const looks = StyleSheet.create({
   },
   wholeText: {
     maxWidth: 460,
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 16,
     lineHeight: 24,
   },

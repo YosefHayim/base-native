@@ -1,4 +1,4 @@
-import { EmojiPicker } from 'base-native/emoji-picker'
+import { EmojiPicker } from 'touchmade/emoji-picker'
 
 import copy from '@/copy/emoji-picker.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

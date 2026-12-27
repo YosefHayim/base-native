@@ -11,12 +11,12 @@ import {
 import Svg, { Path } from 'react-native-svg'
 import { Announcement } from './announcement'
 import { CheckMark } from './check-mark'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { readTextToSave } from './editable-text-rules'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Spinner } from './spinner'
 import { Text, TextInput } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useWords } from './use-words'
 
 export interface EditableTextLabels {
@@ -69,7 +69,7 @@ export function EditableText({
   entrance,
 }: EditableTextProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const field = useRef<TextInputInstance>(null)
   const isGoingBack = useRef(false)
   const [storedText, setStoredText] = useState(defaultValue)
@@ -200,10 +200,10 @@ export function EditableText({
             maxLength={maxLength}
             multiline={true}
             placeholder={placeholder}
-            placeholderTextColor={theme.mutedForeground}
+            placeholderTextColor={design.mutedForeground}
             returnKeyType={pickReturnKey(multiline)}
             scrollEnabled={false}
-            selectionColor={theme.primaryInk}
+            selectionColor={design.primaryInk}
             style={[lettersLook, looks.field, isSaving && looks.fieldSaving]}
             submitBehavior={pickSubmitBehavior(multiline)}
             value={shownText}
@@ -236,7 +236,7 @@ export function EditableText({
 
 // Every state has its sign in the same place, so the text never moves for it.
 function StateMark({ saveState, isEditing, isDisabled }: StateMarkProps) {
-  const theme = useTheme()
+  const design = useDesign()
 
   if (saveState == 'saving') {
     return <Spinner entrance="none" size="sm" />
@@ -254,7 +254,7 @@ function StateMark({ saveState, isEditing, isDisabled }: StateMarkProps) {
     <Svg fill="none" height={14} viewBox="0 0 16 16" width={14}>
       <Path
         d="M10.6 3 L13 5.4 L5.6 12.8 L2.6 13.4 L3.2 10.4 Z"
-        stroke={theme.mutedForeground}
+        stroke={design.mutedForeground}
         strokeLinejoin="round"
         strokeWidth={1.5}
       />
@@ -337,7 +337,7 @@ function pickSubmitBehavior(multiline: boolean) {
   return 'blurAndSubmit'
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     outside: {
       width: '100%',
@@ -346,31 +346,31 @@ function describeLooks(theme: Theme) {
     frame: {
       flexDirection: 'row',
       alignItems: 'flex-start',
-      gap: theme.actionGap,
+      gap: design.actionGap,
       marginHorizontal: -FRAME_REACH - 1,
       paddingHorizontal: FRAME_REACH,
       borderWidth: 1,
-      borderColor: theme.transparent,
-      borderRadius: theme.radiusMedium,
+      borderColor: design.transparent,
+      borderRadius: design.radiusMedium,
       borderCurve: 'continuous',
     },
     frameEditing: {
-      borderColor: theme.ring,
+      borderColor: design.ring,
       boxShadow: [
         {
           offsetX: 0,
           offsetY: 0,
           blurRadius: 0,
-          spreadDistance: theme.focusRingWidth,
-          color: theme.focusRing,
+          spreadDistance: design.focusRingWidth,
+          color: design.focusRing,
         },
       ],
     },
     frameRefused: {
-      borderColor: theme.destructive,
+      borderColor: design.destructive,
     },
     disabled: {
-      opacity: theme.disabledOpacity,
+      opacity: design.disabledOpacity,
     },
     textSpace: {
       flexGrow: 1,
@@ -382,8 +382,8 @@ function describeLooks(theme: Theme) {
       margin: 0,
       paddingHorizontal: 0,
       paddingVertical: 4,
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
       includeFontPadding: false,
       textAlignVertical: 'top',
     },
@@ -398,7 +398,7 @@ function describeLooks(theme: Theme) {
       outlineWidth: 0,
     },
     fieldSaving: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
     },
     mark: {
       alignItems: 'center',
@@ -408,9 +408,9 @@ function describeLooks(theme: Theme) {
       height: 16,
     },
     reason: {
-      marginTop: theme.captionGap,
-      color: theme.destructive,
-      fontSize: theme.labelSize,
+      marginTop: design.captionGap,
+      color: design.destructive,
+      fontSize: design.labelSize,
     },
   })
 

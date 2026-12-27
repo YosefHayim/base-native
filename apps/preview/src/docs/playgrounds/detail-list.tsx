@@ -1,4 +1,4 @@
-import { DetailList } from 'base-native/detail-list'
+import { DetailList } from 'touchmade/detail-list'
 
 import copy from '@/copy/detail-list.json'
 
@@ -10,7 +10,7 @@ export const detailListPlayground = createPlayground({
   control: DetailList,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/detail-list': { DetailList },
+    'touchmade/detail-list': { DetailList },
   },
   start: (
     <DetailList details={copy.contactDetails.slice(1, 5)} style={listWidth} />

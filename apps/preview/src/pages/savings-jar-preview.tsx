@@ -1,9 +1,9 @@
-import { Button } from 'base-native/button'
-import { SavingsJar } from 'base-native/savings-jar'
-import { createTheme } from 'base-native/theme'
-import { ThemeProvider } from 'base-native/theme-provider'
 import { useState, useSyncExternalStore } from 'react'
 import { StyleSheet, View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { createDesign } from 'touchmade/design'
+import { DesignProvider } from 'touchmade/design-provider'
+import { SavingsJar } from 'touchmade/savings-jar'
 
 import copy from '@/copy/savings-jar.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
@@ -13,7 +13,7 @@ import {
   subscribeToTheme,
 } from '@/docs/theme-document'
 
-const greenTheme = createTheme({ brand: '#0f7b6c' })
+const greenDesign = createDesign({ brand: '#0f7b6c' })
 
 export function SavingsJarPreview() {
   return (
@@ -84,7 +84,7 @@ export function SavingsJarPreview() {
   )
 }
 
-// The outermost theme colors the whole web page. This one repeats the docs' own
+// The outermost design colors the whole web page. This one repeats the docs' own
 // colors, so the green stays inside this example.
 function GreenJar() {
   const docsMode = useSyncExternalStore(
@@ -94,11 +94,11 @@ function GreenJar() {
   )
 
   return (
-    <ThemeProvider colorMode="system">
-      <ThemeProvider colorMode={docsMode} theme={greenTheme}>
+    <DesignProvider colorMode="system">
+      <DesignProvider colorMode={docsMode} design={greenDesign}>
         <SavingsJar label={copy.colorLabel} max={640} value={512} />
-      </ThemeProvider>
-    </ThemeProvider>
+      </DesignProvider>
+    </DesignProvider>
   )
 }
 

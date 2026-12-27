@@ -46,9 +46,9 @@
   "colorApi": "variant=\"color\"\nlabel",
   "grayApi": "variant=\"gray\"\nlabel",
   "iconApi": "variant=\"brand\"",
-  "installCommand": "npx base-native add social-button",
-  "manualImport": "import { SocialButton } from 'base-native/social-button'",
-  "codeSample": "import { SocialButton } from 'base-native/social-button'\n\nexport function SocialButtonSample() {\n  return <SocialButton platform=\"google\" />\n}",
+  "installCommand": "npx touchmade add social-button",
+  "manualImport": "import { SocialButton } from 'touchmade/social-button'",
+  "codeSample": "import { SocialButton } from 'touchmade/social-button'\n\nexport function SocialButtonSample() {\n  return <SocialButton platform=\"google\" />\n}",
   "api": [
     {
       "name": "platform",
@@ -113,7 +113,7 @@
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the theme, or else rise. Plays when it mounts."
+      "notes": "Default: the design, or else rise. Plays when it mounts."
     }
   ]
 }

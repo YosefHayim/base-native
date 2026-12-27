@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { Slider } from 'base-native/slider'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 import { expect } from 'storybook/test'
+import { design } from 'touchmade/design'
+import { Slider } from 'touchmade/slider'
 
 import copy from '@/copy/slider.json'
 
@@ -13,11 +13,11 @@ const storyThumb = 40
 const looks = StyleSheet.create({
   sample: {
     width: storyWidth,
-    gap: theme.captionGap,
+    gap: design.captionGap,
   },
   caption: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
+    color: design.mutedForeground,
+    fontSize: design.labelSize,
   },
 })
 

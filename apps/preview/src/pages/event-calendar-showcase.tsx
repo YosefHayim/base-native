@@ -1,7 +1,7 @@
-import { EventCalendar } from 'base-native/event-calendar'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { EventCalendar } from 'touchmade/event-calendar'
 
 import copy from '@/copy/event-calendar.json'
 import { docsColors } from '@/docs/docs-colors'
@@ -54,7 +54,7 @@ const looks = StyleSheet.create({
     borderColor: docsColors.hairline,
     borderRadius: 24,
     borderCurve: 'continuous',
-    backgroundColor: theme.background,
+    backgroundColor: design.background,
     boxShadow: docsColors.sheetShadow,
   },
   calendar: {

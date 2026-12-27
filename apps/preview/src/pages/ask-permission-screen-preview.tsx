@@ -1,9 +1,9 @@
-import { AskPermissionScreen } from 'base-native/ask-permission-screen'
-import { Icon } from 'base-native/icon'
-import { NotificationWeek } from 'base-native/notification-week'
-import { LocationPicture } from 'base-native/permission-preview-picture'
-import { theme } from 'base-native/theme'
 import { StyleSheet, View } from 'react-native'
+import { AskPermissionScreen } from 'touchmade/ask-permission-screen'
+import { design } from 'touchmade/design'
+import { Icon } from 'touchmade/icon'
+import { NotificationWeek } from 'touchmade/notification-week'
+import { LocationPicture } from 'touchmade/permission-preview-picture'
 
 import copy from '@/copy/ask-permission-screen.json'
 import { exampleApp } from '@/docs/example-app'
@@ -96,6 +96,6 @@ const looks = StyleSheet.create({
     justifyContent: 'center',
     borderRadius: 10,
     borderCurve: 'continuous',
-    backgroundColor: theme.primary,
+    backgroundColor: design.primary,
   },
 })

@@ -18,10 +18,10 @@ import {
 } from 'react-native'
 import { CheckMark } from './check-mark'
 import { copyText } from './copy-text'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 
 type CodeBlockVariant = 'default' | 'destructive'
 type CodeBlockSize = 'md' | 'sm'
@@ -454,7 +454,7 @@ const webIndentLook = { fontFamily: CODE_FONT_FAMILY, whiteSpace: 'pre' }
 
 const codeBorderWidth = 1
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     frame: {
       width: '100%',
@@ -464,58 +464,58 @@ function describeLooks(theme: Theme) {
       width: '100%',
       overflow: 'hidden',
       borderWidth: codeBorderWidth,
-      borderRadius: theme.radiusMedium,
-      backgroundColor: theme.background,
+      borderRadius: design.radiusMedium,
+      backgroundColor: design.background,
     },
     borderDefault: {
-      borderColor: theme.border,
+      borderColor: design.border,
     },
     borderDestructive: {
-      borderColor: theme.destructive,
+      borderColor: design.destructive,
     },
     header: {
       flexDirection: 'row',
       alignItems: 'center',
-      gap: theme.actionGap,
-      paddingHorizontal: theme.fieldPaddingHorizontal,
-      paddingVertical: theme.captionGap,
+      gap: design.actionGap,
+      paddingHorizontal: design.fieldPaddingHorizontal,
+      paddingVertical: design.captionGap,
       borderBottomWidth: codeBorderWidth,
-      borderBottomColor: theme.border,
+      borderBottomColor: design.border,
     },
     title: {
       flexGrow: 1,
       flexShrink: 1,
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
       fontWeight: '500',
     },
     actions: {
       flexDirection: 'row',
       alignItems: 'center',
       marginStart: 'auto',
-      gap: theme.actionGap,
+      gap: design.actionGap,
     },
     copyButton: {
       alignItems: 'center',
       justifyContent: 'center',
-      paddingHorizontal: theme.buttonPaddingExtraSmall,
-      paddingVertical: theme.captionGap,
-      borderRadius: theme.radiusMedium,
+      paddingHorizontal: design.buttonPaddingExtraSmall,
+      paddingVertical: design.captionGap,
+      borderRadius: design.radiusMedium,
     },
     copyLabel: {
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
       fontWeight: '500',
     },
     copiedFace: {
       flexDirection: 'row',
       alignItems: 'center',
-      gap: theme.actionGap,
+      gap: design.actionGap,
     },
     column: {
       flexDirection: 'column',
-      paddingHorizontal: theme.fieldPaddingHorizontal,
-      paddingVertical: theme.captionGap,
+      paddingHorizontal: design.fieldPaddingHorizontal,
+      paddingVertical: design.captionGap,
     },
     columnStart: {
       alignItems: 'stretch',
@@ -528,24 +528,24 @@ function describeLooks(theme: Theme) {
     footer: {
       flexDirection: 'row',
       alignItems: 'center',
-      gap: theme.actionGap,
-      paddingHorizontal: theme.fieldPaddingHorizontal,
-      paddingVertical: theme.captionGap,
+      gap: design.actionGap,
+      paddingHorizontal: design.fieldPaddingHorizontal,
+      paddingVertical: design.captionGap,
       borderTopWidth: codeBorderWidth,
-      borderTopColor: theme.border,
+      borderTopColor: design.border,
     },
     numberedLine: {
       flexDirection: 'row',
       alignItems: 'baseline',
-      gap: theme.actionGap,
+      gap: design.actionGap,
     },
     numberedLineWrap: {
       alignSelf: 'stretch',
     },
     lineNumber: {
       flexShrink: 0,
-      minWidth: theme.controlHeightSmall,
-      color: theme.mutedForeground,
+      minWidth: design.controlHeightSmall,
+      color: design.mutedForeground,
       fontFamily: CODE_FONT_FAMILY,
       textAlign: 'right',
       writingDirection: CODE_DIRECTION,
@@ -561,45 +561,45 @@ function describeLooks(theme: Theme) {
     },
     line: {
       alignItems: 'flex-start',
-      paddingHorizontal: theme.actionGap,
-      paddingVertical: theme.switchInset,
+      paddingHorizontal: design.actionGap,
+      paddingVertical: design.switchInset,
     },
     lineWrap: {
       alignSelf: 'stretch',
       alignItems: 'stretch',
     },
     linePlain: {
-      backgroundColor: theme.transparent,
+      backgroundColor: design.transparent,
     },
     lineAdded: {
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
     lineRemoved: {
-      backgroundColor: theme.destructive,
+      backgroundColor: design.destructive,
     },
     lineHighlighted: {
-      backgroundColor: theme.accent,
+      backgroundColor: design.accent,
     },
     codeFace: {
-      color: theme.foreground,
+      color: design.foreground,
       fontFamily: CODE_FONT_FAMILY,
       textAlign: 'left',
       writingDirection: CODE_DIRECTION,
     },
     codeSize: {
-      fontSize: theme.bodySize,
+      fontSize: design.bodySize,
     },
     codeSizeSmall: {
-      fontSize: theme.labelSize,
+      fontSize: design.labelSize,
     },
     lineFrame: {
-      minHeight: theme.bodySize,
+      minHeight: design.bodySize,
     },
     lineFrameSmall: {
-      minHeight: theme.labelSize,
+      minHeight: design.labelSize,
     },
     removedFace: {
-      color: theme.destructiveForeground,
+      color: design.destructiveForeground,
     },
     nowrapFace: {
       maxWidth: nowrapWidthCap,

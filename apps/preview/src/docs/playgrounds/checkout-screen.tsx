@@ -1,4 +1,4 @@
-import { CheckoutScreen, type PaymentAnswer } from 'base-native/checkout-screen'
+import { CheckoutScreen, type PaymentAnswer } from 'touchmade/checkout-screen'
 
 import shop from '@/copy/buying-flow.json'
 import copy from '@/copy/checkout-screen.json'
@@ -81,7 +81,7 @@ const [visa, mastercard] = shop.payments
 export const checkoutScreenPlayground = createPlayground({
   control: CheckoutScreen,
   apiRows: copy.api,
-  importsByPath: { 'base-native/checkout-screen': { CheckoutScreen } },
+  importsByPath: { 'touchmade/checkout-screen': { CheckoutScreen } },
   isScreen: true,
   start: (
     <CheckoutScreen

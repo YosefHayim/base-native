@@ -1,4 +1,4 @@
-import { ConversationScreen } from 'base-native/conversation-screen'
+import { ConversationScreen } from 'touchmade/conversation-screen'
 
 import copy from '@/copy/conversation-screen.json'
 import en from '@/en.json'
@@ -16,7 +16,7 @@ const refuse = exampleApp.saysNo({ message: copy.stillClosed })
 export const conversationScreenPlayground = createPlayground({
   control: ConversationScreen,
   apiRows: copy.api,
-  importsByPath: { 'base-native/conversation-screen': { ConversationScreen } },
+  importsByPath: { 'touchmade/conversation-screen': { ConversationScreen } },
   isScreen: true,
   start: (
     <ConversationScreen

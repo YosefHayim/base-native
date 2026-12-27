@@ -34,9 +34,9 @@
   "receiveLabel": "One more",
   "receiveManyLabel": "90 more",
   "readLabel": "Read all",
-  "installCommand": "npx base-native add tab-bar",
-  "manualImport": "import { TabBar } from 'base-native/tab-bar'",
-  "codeSample": "import { TabBar } from 'base-native/tab-bar'\n\nexport function TabBarSample() {\n  return (\n    <TabBar\n      defaultValue=\"home\"\n      tabs={[\n        { name: 'home', label: 'Home', icon: 'menu', count: null, hasDot: false },\n        { name: 'search', label: 'Search', icon: 'search', count: null, hasDot: false },\n        { name: 'alerts', label: 'Alerts', icon: 'warning', count: 3, hasDot: false },\n        { name: 'more', label: 'More', icon: 'ellipsis', count: null, hasDot: true },\n      ]}\n    />\n  )\n}",
+  "installCommand": "npx touchmade add tab-bar",
+  "manualImport": "import { TabBar } from 'touchmade/tab-bar'",
+  "codeSample": "import { TabBar } from 'touchmade/tab-bar'\n\nexport function TabBarSample() {\n  return (\n    <TabBar\n      defaultValue=\"home\"\n      tabs={[\n        { name: 'home', label: 'Home', icon: 'menu', count: null, hasDot: false },\n        { name: 'search', label: 'Search', icon: 'search', count: null, hasDot: false },\n        { name: 'alerts', label: 'Alerts', icon: 'warning', count: 3, hasDot: false },\n        { name: 'more', label: 'More', icon: 'ellipsis', count: null, hasDot: true },\n      ]}\n    />\n  )\n}",
   "api": [
     {
       "name": "tabs",
@@ -71,7 +71,7 @@
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the theme, or else rise. Plays when it mounts."
+      "notes": "Default: the design, or else rise. Plays when it mounts."
     }
   ]
 }

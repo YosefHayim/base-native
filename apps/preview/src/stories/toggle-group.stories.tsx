@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { theme } from 'base-native/theme'
-import { ToggleGroup, ToggleGroupItem } from 'base-native/toggle-group'
 import { expect } from 'storybook/test'
+import { design } from 'touchmade/design'
+import { ToggleGroup, ToggleGroupItem } from 'touchmade/toggle-group'
 
 import copy from '@/copy/toggle-group.json'
 import { ToggleGroupPreview } from '@/pages/toggle-group-preview'
@@ -48,7 +48,7 @@ function showSpacedGroup() {
   return (
     <ToggleGroup
       defaultValue={copy.left}
-      spacing={theme.actionGap}
+      spacing={design.actionGap}
       type="single"
       variant="outline"
     >

@@ -27,9 +27,9 @@
   "offName": "Off",
   "offApi": "disabled",
   "offLabel": "Copy link",
-  "installCommand": "npx base-native add copy-button",
-  "manualImport": "import { CopyButton } from 'base-native/copy-button'",
-  "codeSample": "import { CopyButton } from 'base-native/copy-button'\n// Phones need a clipboard package: npx expo install expo-clipboard\nimport { setStringAsync } from 'expo-clipboard'\n\nasync function copyOnPhone(text: string) {\n  await setStringAsync(text)\n}\n\nexport function InvitationLink() {\n  return (\n    <CopyButton\n      label=\"Copy link\"\n      text=\"https://harborstays.com/join/7F2K-garden\"\n      onCopy={copyOnPhone}\n    />\n  )\n}",
+  "installCommand": "npx touchmade add copy-button",
+  "manualImport": "import { CopyButton } from 'touchmade/copy-button'",
+  "codeSample": "import { CopyButton } from 'touchmade/copy-button'\n// Phones need a clipboard package: npx expo install expo-clipboard\nimport { setStringAsync } from 'expo-clipboard'\n\nasync function copyOnPhone(text: string) {\n  await setStringAsync(text)\n}\n\nexport function InvitationLink() {\n  return (\n    <CopyButton\n      label=\"Copy link\"\n      text=\"https://harborstays.com/join/7F2K-garden\"\n      onCopy={copyOnPhone}\n    />\n  )\n}",
   "api": [
     {
       "name": "text",
@@ -79,7 +79,7 @@
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the theme, or else rise. Plays when it mounts."
+      "notes": "Default: the design, or else rise. Plays when it mounts."
     }
   ]
 }

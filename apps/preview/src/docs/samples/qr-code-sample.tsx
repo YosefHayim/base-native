@@ -1,4 +1,4 @@
-import { QrCode } from 'base-native/qr-code'
+import { QrCode } from 'touchmade/qr-code'
 
 import copy from '@/copy/qr-code.json'
 

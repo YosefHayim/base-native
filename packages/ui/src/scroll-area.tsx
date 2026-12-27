@@ -6,10 +6,9 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 
 type ScrollBarOrientation = 'vertical' | 'horizontal'
 
@@ -49,7 +48,7 @@ export function ScrollBar({ orientation = 'vertical', style }: ScrollBarProps) {
 
 const SCROLL_BAR_THICKNESS = 10
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     row: {
       flexDirection: 'row',
@@ -60,8 +59,8 @@ function describeLooks(theme: Theme) {
     },
     bar: {
       alignSelf: 'stretch',
-      borderRadius: theme.radiusLarge,
-      backgroundColor: theme.border,
+      borderRadius: design.radiusLarge,
+      backgroundColor: design.border,
     },
     vertical: {
       width: SCROLL_BAR_THICKNESS,

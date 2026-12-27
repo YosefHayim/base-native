@@ -1,4 +1,8 @@
-import { Avatar, AvatarFallback, AvatarGroup } from 'base-native/avatar'
+import { useState } from 'react'
+import { StyleSheet, View } from 'react-native'
+import { Avatar, AvatarFallback, AvatarGroup } from 'touchmade/avatar'
+import type { Design } from 'touchmade/design'
+import { prepareLooks, useLooks } from 'touchmade/design-provider'
 import {
   DropdownMenu,
   DropdownMenuCheckboxItem,
@@ -7,13 +11,9 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from 'base-native/dropdown-menu'
-import { Icon } from 'base-native/icon'
-import { Text } from 'base-native/text'
-import type { Theme } from 'base-native/theme'
-import { prepareLooks, useLooks } from 'base-native/theme-provider'
-import { useState } from 'react'
-import { StyleSheet, View } from 'react-native'
+} from 'touchmade/dropdown-menu'
+import { Icon } from 'touchmade/icon'
+import { Text } from 'touchmade/text'
 
 import copy from '@/copy/pottery-studio.json'
 
@@ -65,7 +65,7 @@ export function StudioBar() {
   )
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     bar: {
       flexDirection: 'row',
@@ -78,26 +78,26 @@ function describeLooks(theme: Theme) {
       minWidth: 0,
     },
     name: {
-      color: theme.foreground,
-      fontSize: theme.titleSize,
+      color: design.foreground,
+      fontSize: design.titleSize,
       fontWeight: '600',
     },
     day: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
     },
     newButton: {
-      height: theme.controlHeight,
+      height: design.controlHeight,
       flexDirection: 'row',
       alignItems: 'center',
-      gap: theme.actionGap,
-      paddingHorizontal: theme.buttonPaddingSmall,
-      borderRadius: theme.radiusMedium,
-      backgroundColor: theme.primary,
+      gap: design.actionGap,
+      paddingHorizontal: design.buttonPaddingSmall,
+      borderRadius: design.radiusMedium,
+      backgroundColor: design.primary,
     },
     newLabel: {
-      color: theme.primaryForeground,
-      fontSize: theme.labelSize,
+      color: design.primaryForeground,
+      fontSize: design.labelSize,
       fontWeight: '500',
     },
   })

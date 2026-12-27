@@ -95,9 +95,9 @@
   "playgroundUpdate": "Next update",
   "playgroundRows": [["14:52", "Lisboa", "5"], ["15:05", "Braga", "1"]],
   "playgroundNextRows": [["15:05", "Braga", "11"], ["15:22", "Régua", "2"]],
-  "installCommand": "npx base-native add departure-board",
-  "manualImport": "import { DepartureBoard } from 'base-native/departure-board'",
-  "codeSample": "import { DepartureBoard } from 'base-native/departure-board'\n\nexport function TrainBoard() {\n  return (\n    <DepartureBoard\n      columns={[\n        { title: 'Time', cells: 5 },\n        { title: 'To', cells: 7 },\n        { title: 'Delay', cells: 3, accent: true },\n      ]}\n      label=\"Departures from Porto\"\n      rows={[\n        ['14:52', 'Lisboa', '+12'],\n        ['15:05', 'Braga', ''],\n      ]}\n    />\n  )\n}",
+  "installCommand": "npx touchmade add departure-board",
+  "manualImport": "import { DepartureBoard } from 'touchmade/departure-board'",
+  "codeSample": "import { DepartureBoard } from 'touchmade/departure-board'\n\nexport function TrainBoard() {\n  return (\n    <DepartureBoard\n      columns={[\n        { title: 'Time', cells: 5 },\n        { title: 'To', cells: 7 },\n        { title: 'Delay', cells: 3, accent: true },\n      ]}\n      label=\"Departures from Porto\"\n      rows={[\n        ['14:52', 'Lisboa', '+12'],\n        ['15:05', 'Braga', ''],\n      ]}\n    />\n  )\n}",
   "api": [
     {
       "name": "rows",

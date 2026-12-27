@@ -52,9 +52,9 @@
   "shortApi": "showSearch={false}",
   "invalidName": "Something is missing",
   "invalidApi": "invalid",
-  "installCommand": "npx base-native add multi-select",
-  "manualImport": "import { MultiSelect } from 'base-native/multi-select'",
-  "codeSample": "import { MultiSelect } from 'base-native/multi-select'\nimport { useState } from 'react'\n\nconst toppings = [\n  { value: 'basil', label: 'Basil', group: 'Fresh' },\n  { value: 'jalapeno', label: 'Jalapeño', group: 'Hot' },\n  { value: 'burrata', label: 'Burrata', group: 'Cheese' },\n]\n\nexport function Toppings() {\n  const [chosen, setChosen] = useState<readonly string[]>(['basil'])\n\n  return (\n    <MultiSelect\n      label=\"Toppings\"\n      limit={2}\n      onValueChange={setChosen}\n      options={toppings}\n      value={chosen}\n    />\n  )\n}",
+  "installCommand": "npx touchmade add multi-select",
+  "manualImport": "import { MultiSelect } from 'touchmade/multi-select'",
+  "codeSample": "import { useState } from 'react'\nimport { MultiSelect } from 'touchmade/multi-select'\n\nconst toppings = [\n  { value: 'basil', label: 'Basil', group: 'Fresh' },\n  { value: 'jalapeno', label: 'Jalapeño', group: 'Hot' },\n  { value: 'burrata', label: 'Burrata', group: 'Cheese' },\n]\n\nexport function Toppings() {\n  const [chosen, setChosen] = useState<readonly string[]>(['basil'])\n\n  return (\n    <MultiSelect\n      label=\"Toppings\"\n      limit={2}\n      onValueChange={setChosen}\n      options={toppings}\n      value={chosen}\n    />\n  )\n}",
   "api": [
     {
       "name": "label",
@@ -124,7 +124,7 @@
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the theme, or else rise. Plays when it mounts."
+      "notes": "Default: the design, or else rise. Plays when it mounts."
     }
   ]
 }

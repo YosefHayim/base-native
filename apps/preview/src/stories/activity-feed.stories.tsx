@@ -1,12 +1,12 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
+import { StyleSheet } from 'react-native'
+import { expect } from 'storybook/test'
 import {
   ActivityFeed,
   ActivityFeedItem,
   type ActivityFeedLayout,
-} from 'base-native/activity-feed'
-import { theme } from 'base-native/theme'
-import { StyleSheet } from 'react-native'
-import { expect } from 'storybook/test'
+} from 'touchmade/activity-feed'
+import { design } from 'touchmade/design'
 
 import copy from '@/copy/activity-feed.json'
 
@@ -116,7 +116,7 @@ function ActivityFeedStory({ layout, showsMessages }: ActivityFeedStoryProps) {
 const looks = StyleSheet.create({
   feed: {
     width: '100%',
-    maxWidth: theme.dialogMaxWidth,
+    maxWidth: design.dialogMaxWidth,
   },
 })
 

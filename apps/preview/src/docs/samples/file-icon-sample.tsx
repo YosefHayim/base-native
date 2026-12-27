@@ -1,4 +1,4 @@
-import { FileIcon } from 'base-native/file-icon'
+import { FileIcon } from 'touchmade/file-icon'
 
 export function FileIconSample() {
   return <FileIcon entrance="none" kind="pdf" />

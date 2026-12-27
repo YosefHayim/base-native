@@ -9,6 +9,8 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import {
   ClosedFlapDrawing,
   EnvelopeInside,
@@ -30,8 +32,6 @@ import {
 } from './envelope-timeline'
 import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 import { useTimeScale } from './use-reduced-motion'
 import { useWords } from './use-words'
 
@@ -516,8 +516,8 @@ const WIDEST_ENVELOPE = 380
 const PAPER_LIGHT = 'rgba(255, 255, 255, 0.18)'
 const PAPER_SHADE = '#000000'
 
-function describeLooks(theme: Theme) {
-  const paperCorner = theme.radiusMedium / 3
+function describeLooks(design: Design) {
+  const paperCorner = design.radiusMedium / 3
 
   const looks = StyleSheet.create({
     stage: {
@@ -547,7 +547,7 @@ function describeLooks(theme: Theme) {
       start: 0,
       end: 0,
       borderRadius: 7,
-      boxShadow: theme.panelShadow,
+      boxShadow: design.panelShadow,
     },
     layer: {
       position: 'absolute',
@@ -587,8 +587,8 @@ function describeLooks(theme: Theme) {
       justifyContent: 'center',
     },
     closeLabel: {
-      color: theme.secondaryForeground,
-      fontSize: theme.labelSize,
+      color: design.secondaryForeground,
+      fontSize: design.labelSize,
       fontWeight: '500',
     },
     letterRow: {
@@ -620,7 +620,7 @@ function describeLooks(theme: Theme) {
       start: 0,
       end: 0,
       borderRadius: paperCorner,
-      boxShadow: theme.panelShadow,
+      boxShadow: design.panelShadow,
       transformOrigin: 'top',
     },
     letterWindow: {
@@ -631,11 +631,11 @@ function describeLooks(theme: Theme) {
     paper: {
       flexGrow: 1,
       justifyContent: 'center',
-      padding: theme.dialogPadding,
+      padding: design.dialogPadding,
       borderWidth: 1,
-      borderColor: theme.border,
+      borderColor: design.border,
       borderRadius: paperCorner,
-      backgroundColor: theme.card,
+      backgroundColor: design.card,
     },
     paperLight: {
       position: 'absolute',
@@ -663,10 +663,10 @@ function describeLooks(theme: Theme) {
       overflow: 'hidden',
       borderWidth: 1,
       borderTopWidth: 0,
-      borderColor: theme.border,
+      borderColor: design.border,
       borderBottomStartRadius: paperCorner,
       borderBottomEndRadius: paperCorner,
-      backgroundColor: theme.card,
+      backgroundColor: design.card,
       transformOrigin: 'top',
     },
     // This half starts turned over, so what is on its back is drawn upside down.
@@ -681,7 +681,7 @@ function describeLooks(theme: Theme) {
       transform: [{ scaleY: -1 }],
     },
     monogram: {
-      color: theme.primaryInk,
+      color: design.primaryInk,
       fontFamily: SEAL_LETTER_FONT,
       fontSize: 26,
     },

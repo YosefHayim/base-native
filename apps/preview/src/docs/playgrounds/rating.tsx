@@ -1,6 +1,6 @@
-import { RatingBadge } from 'base-native/rating-badge'
-import { RatingStars } from 'base-native/rating-stars'
 import { View, type ViewStyle } from 'react-native'
+import { RatingBadge } from 'touchmade/rating-badge'
+import { RatingStars } from 'touchmade/rating-stars'
 
 import copy from '@/copy/rating.json'
 
@@ -15,8 +15,8 @@ export const ratingPlayground = createPlayground({
   control: RatingStars,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/rating-badge': { RatingBadge },
-    'base-native/rating-stars': { RatingStars },
+    'touchmade/rating-badge': { RatingBadge },
+    'touchmade/rating-stars': { RatingStars },
     'react-native': { View },
   },
   start: (

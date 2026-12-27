@@ -1,5 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { Checkbox } from 'base-native/checkbox'
+import { StyleSheet, View } from 'react-native'
+import { expect, screen } from 'storybook/test'
+import { Checkbox } from 'touchmade/checkbox'
 import {
   Combobox,
   ComboboxChip,
@@ -9,28 +11,26 @@ import {
   ComboboxList,
   ComboboxTrigger,
   ComboboxValue,
-} from 'base-native/combobox'
+} from 'touchmade/combobox'
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from 'base-native/dropdown-menu'
+} from 'touchmade/dropdown-menu'
 import {
   InputGroup,
   InputGroupButton,
   InputGroupInput,
-} from 'base-native/input-group'
-import { InputOTP, InputOTPGroup, InputOTPSlot } from 'base-native/input-otp'
-import { NativeSelect, NativeSelectOption } from 'base-native/native-select'
-import { Popover, PopoverContent, PopoverTrigger } from 'base-native/popover'
-import { RadioGroup, RadioGroupItem } from 'base-native/radio-group'
-import { Sheet, SheetContent, SheetTrigger } from 'base-native/sheet'
-import { Textarea } from 'base-native/textarea'
-import { Toggle } from 'base-native/toggle'
-import { ToggleGroup, ToggleGroupItem } from 'base-native/toggle-group'
-import { StyleSheet, View } from 'react-native'
-import { expect, screen } from 'storybook/test'
+} from 'touchmade/input-group'
+import { InputOTP, InputOTPGroup, InputOTPSlot } from 'touchmade/input-otp'
+import { NativeSelect, NativeSelectOption } from 'touchmade/native-select'
+import { Popover, PopoverContent, PopoverTrigger } from 'touchmade/popover'
+import { RadioGroup, RadioGroupItem } from 'touchmade/radio-group'
+import { Sheet, SheetContent, SheetTrigger } from 'touchmade/sheet'
+import { Textarea } from 'touchmade/textarea'
+import { Toggle } from 'touchmade/toggle'
+import { ToggleGroup, ToggleGroupItem } from 'touchmade/toggle-group'
 
 const WORDS = {
   right: 'Right',

@@ -1,10 +1,10 @@
 import { Pressable, StyleSheet, View } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance } from './entrance'
 import { Icon } from './icon'
 import type { QuestionChoice, ScaleQuestion } from './questions-screen-rules'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
 interface OneChoiceProps {
   title: string
@@ -203,12 +203,12 @@ export function ScaleChoice({
 }
 
 function ChosenSign() {
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <Entrance preset="pop">
       <Icon
-        color={theme.primaryForeground}
+        color={design.primaryForeground}
         height={16}
         name="check"
         strokeWidth={2.5}
@@ -221,7 +221,7 @@ function ChosenSign() {
 const TOUCH_SIDE = 44
 const MARK_SIDE = 24
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     row: {
       minHeight: 60,
@@ -230,10 +230,10 @@ function describeLooks(theme: Theme) {
       gap: 14,
       paddingVertical: 10,
       borderTopWidth: 1,
-      borderColor: theme.transparent,
+      borderColor: design.transparent,
     },
     laterRow: {
-      borderColor: theme.border,
+      borderColor: design.border,
     },
     pressed: {
       opacity: 0.6,
@@ -247,13 +247,13 @@ function describeLooks(theme: Theme) {
       gap: 2,
     },
     rowLabel: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 17,
       fontWeight: '500',
       lineHeight: 22,
     },
     rowLine: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 14,
       lineHeight: 19,
     },
@@ -263,12 +263,12 @@ function describeLooks(theme: Theme) {
       alignItems: 'center',
       justifyContent: 'center',
       borderWidth: 1.5,
-      borderColor: theme.input,
+      borderColor: design.input,
       borderRadius: MARK_SIDE / 2,
     },
     chosenMark: {
-      borderColor: theme.primary,
-      backgroundColor: theme.primary,
+      borderColor: design.primary,
+      backgroundColor: design.primary,
     },
     chips: {
       flexDirection: 'row',
@@ -283,14 +283,14 @@ function describeLooks(theme: Theme) {
       paddingVertical: 10,
       paddingHorizontal: 16,
       borderWidth: 1,
-      borderColor: theme.border,
-      borderRadius: theme.radiusLarge,
+      borderColor: design.border,
+      borderRadius: design.radiusLarge,
       borderCurve: 'continuous',
-      backgroundColor: theme.background,
+      backgroundColor: design.background,
     },
     chosenChip: {
-      borderColor: theme.primary,
-      backgroundColor: theme.primary,
+      borderColor: design.primary,
+      backgroundColor: design.primary,
     },
     chipSign: {
       width: 18,
@@ -298,13 +298,13 @@ function describeLooks(theme: Theme) {
     },
     chipLabel: {
       flexShrink: 1,
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 16,
       fontWeight: '500',
       lineHeight: 22,
     },
     chosenLabel: {
-      color: theme.primaryForeground,
+      color: design.primaryForeground,
     },
     scale: {
       gap: 12,
@@ -319,13 +319,13 @@ function describeLooks(theme: Theme) {
       alignItems: 'center',
       justifyContent: 'center',
       borderWidth: 1,
-      borderColor: theme.border,
-      borderRadius: theme.radiusLarge,
+      borderColor: design.border,
+      borderRadius: design.radiusLarge,
       borderCurve: 'continuous',
-      backgroundColor: theme.background,
+      backgroundColor: design.background,
     },
     stepNumber: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 20,
       fontVariant: ['tabular-nums'],
       fontWeight: '600',
@@ -337,7 +337,7 @@ function describeLooks(theme: Theme) {
     },
     end: {
       flexShrink: 1,
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 14,
       lineHeight: 19,
     },

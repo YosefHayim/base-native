@@ -22,7 +22,7 @@ import {
 const sourceDirectory = fileURLToPath(new URL('.', import.meta.url))
 
 function rejectsAPath() {
-  const picked = pickComponentFile('../theme', sourceDirectory)
+  const picked = pickComponentFile('../design', sourceDirectory)
 
   expect(picked).toBeNull()
 }
@@ -58,7 +58,7 @@ function listsTheButtonAndItsLocalImports() {
   const names = files.map(pickName)
 
   expect(names).toContain('button.tsx')
-  expect(names).toContain('theme.ts')
+  expect(names).toContain('design.ts')
   expect(names).toContain('entrance.tsx')
 }
 
@@ -70,7 +70,7 @@ function listsTheWebVersionOfAFile() {
 }
 
 function copiesTheButtonIntoTheDestination() {
-  const destinationDirectory = mkdtempSync(join(tmpdir(), 'base-native-add-'))
+  const destinationDirectory = mkdtempSync(join(tmpdir(), 'touchmade-add-'))
 
   try {
     const written = copyComponentFiles({
@@ -162,7 +162,7 @@ describe('listComponentFiles', function describeListComponentFiles() {
 })
 
 function copiesTheButtonAgainWhenTheCopyMatches() {
-  const destinationDirectory = mkdtempSync(join(tmpdir(), 'base-native-add-'))
+  const destinationDirectory = mkdtempSync(join(tmpdir(), 'touchmade-add-'))
 
   try {
     copyComponentFiles({
@@ -184,12 +184,12 @@ function copiesTheButtonAgainWhenTheCopyMatches() {
 }
 
 function keepsAChangedCopyAndAddsTheRest() {
-  const destinationDirectory = mkdtempSync(join(tmpdir(), 'base-native-add-'))
-  const themeCopy = join(destinationDirectory, 'theme.ts')
+  const destinationDirectory = mkdtempSync(join(tmpdir(), 'touchmade-add-'))
+  const designCopy = join(destinationDirectory, 'design.ts')
   const switchCopy = join(destinationDirectory, 'switch.tsx')
 
   try {
-    writeFileSync(themeCopy, '// my own brand\n')
+    writeFileSync(designCopy, '// my own brand\n')
 
     const added = copyComponentFiles({
       sourceDirectory,
@@ -197,8 +197,8 @@ function keepsAChangedCopyAndAddsTheRest() {
       destinationDirectory,
     })
 
-    expect(readFileSync(themeCopy, 'utf8')).toBe('// my own brand\n')
-    expect(added?.kept).toEqual([themeCopy])
+    expect(readFileSync(designCopy, 'utf8')).toBe('// my own brand\n')
+    expect(added?.kept).toEqual([designCopy])
     expect(added?.written).toContain(switchCopy)
   } finally {
     rmSync(destinationDirectory, { recursive: true })
@@ -206,11 +206,11 @@ function keepsAChangedCopyAndAddsTheRest() {
 }
 
 function replacesAChangedCopyWhenAsked() {
-  const destinationDirectory = mkdtempSync(join(tmpdir(), 'base-native-add-'))
-  const themeCopy = join(destinationDirectory, 'theme.ts')
+  const destinationDirectory = mkdtempSync(join(tmpdir(), 'touchmade-add-'))
+  const designCopy = join(destinationDirectory, 'design.ts')
 
   try {
-    writeFileSync(themeCopy, '// my own brand\n')
+    writeFileSync(designCopy, '// my own brand\n')
 
     const added = copyComponentFiles({
       sourceDirectory,
@@ -219,7 +219,7 @@ function replacesAChangedCopyWhenAsked() {
       isReplacing: true,
     })
 
-    expect(readFileSync(themeCopy, 'utf8')).toContain('createTheme')
+    expect(readFileSync(designCopy, 'utf8')).toContain('createDesign')
     expect(added?.kept).toEqual([])
   } finally {
     rmSync(destinationDirectory, { recursive: true })
@@ -246,9 +246,9 @@ describe('copyComponentFiles', function describeCopyComponentFiles() {
 })
 
 function runsTheCliThroughASymlink() {
-  const root = mkdtempSync(join(tmpdir(), 'base-native-cli-'))
+  const root = mkdtempSync(join(tmpdir(), 'touchmade-cli-'))
   const cliPath = join(sourceDirectory, 'add-component.mjs')
-  const linkPath = join(root, 'base-native')
+  const linkPath = join(root, 'touchmade')
 
   try {
     symlinkSync(cliPath, linkPath)
@@ -267,13 +267,13 @@ function runsTheCliThroughASymlink() {
 }
 
 function saysWhichFilesItKept() {
-  const root = mkdtempSync(join(tmpdir(), 'base-native-cli-'))
+  const root = mkdtempSync(join(tmpdir(), 'touchmade-cli-'))
   const cliPath = join(sourceDirectory, 'add-component.mjs')
-  const themeCopy = join(root, 'components', 'ui', 'theme.ts')
+  const designCopy = join(root, 'components', 'ui', 'design.ts')
 
   try {
     mkdirSync(join(root, 'components', 'ui'), { recursive: true })
-    writeFileSync(themeCopy, '// my own brand\n')
+    writeFileSync(designCopy, '// my own brand\n')
 
     const addSwitch = [cliPath, 'add', 'switch']
     const messages = execFileSync(process.execPath, addSwitch, {
@@ -282,22 +282,22 @@ function saysWhichFilesItKept() {
     })
 
     expect(messages).toContain('Kept 1 file')
-    expect(messages).toContain('theme.ts')
-    expect(messages).toContain('npx base-native add switch --replace')
+    expect(messages).toContain('design.ts')
+    expect(messages).toContain('npx touchmade add switch --replace')
   } finally {
     rmSync(root, { recursive: true })
   }
 }
 
 function saysAKeptFileCanBeFromAnOlderVersion() {
-  const root = mkdtempSync(join(tmpdir(), 'base-native-cli-'))
+  const root = mkdtempSync(join(tmpdir(), 'touchmade-cli-'))
   const cliPath = join(sourceDirectory, 'add-component.mjs')
   const copiedFolder = join(root, 'components', 'ui')
 
   try {
     mkdirSync(copiedFolder, { recursive: true })
     writeFileSync(join(copiedFolder, 'button.tsx'), '// from version 2\n')
-    writeFileSync(join(copiedFolder, 'theme.ts'), '// from version 2\n')
+    writeFileSync(join(copiedFolder, 'design.ts'), '// from version 2\n')
 
     const messages = execFileSync(process.execPath, [cliPath, 'add', 'alert'], {
       cwd: root,

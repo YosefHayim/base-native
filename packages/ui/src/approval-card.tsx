@@ -23,11 +23,11 @@ import {
   RAIL_WIDTH,
 } from './approval-card-rules'
 import { Button } from './button'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { useLocale } from './locale'
 import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useTimeScale } from './use-reduced-motion'
 import { useWords } from './use-words'
 
@@ -96,7 +96,7 @@ export function ApprovalCard({
   labels,
   style,
 }: ApprovalCardProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const looks = useLooks(describeLooks)
   const locale = useLocale()
   const timeScale = useTimeScale()
@@ -111,7 +111,7 @@ export function ApprovalCard({
   const answerWords = pickAnswerWords(shownValue, shownLabels)
   const isWaiting = shownValue == 'waiting'
   const isApproved = shownValue == 'approved'
-  const holdColors = pickHoldColors(risk, theme)
+  const holdColors = pickHoldColors(risk, design)
   const changeWords = changes.map(listChangeWords)
   const question = JSON.stringify([
     title,
@@ -257,14 +257,14 @@ export function ApprovalCard({
 }
 
 function RiskLine({ risk, words }: RiskLineProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const looks = useLooks(describeLooks)
   const filledBarCount = countRiskBars(risk)
 
-  let filledColor = theme.foreground
+  let filledColor = design.foreground
 
   if (risk == 'high') {
-    filledColor = theme.destructive
+    filledColor = design.destructive
   }
 
   function showBar(barHeight: number, place: number) {
@@ -291,13 +291,13 @@ function RiskLine({ risk, words }: RiskLineProps) {
 }
 
 function PencilMark() {
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <Svg fill="none" height={18} viewBox="0 0 24 24" width={18}>
       <Path
         d="M4 20l1-4.5L16.2 4.3a1.8 1.8 0 0 1 2.5 0l1 1a1.8 1.8 0 0 1 0 2.5L8.5 19 4 20zM14 6.5l3.5 3.5"
-        stroke={theme.foreground}
+        stroke={design.foreground}
         strokeLinecap="round"
         strokeLinejoin="round"
         strokeWidth={1.75}
@@ -352,18 +352,18 @@ function readClock(locale: string | undefined): string {
   return clock.format(new Date())
 }
 
-function describeLooks(theme: Theme) {
-  const riskLineHeight = theme.labelSize + 4
+function describeLooks(design: Design) {
+  const riskLineHeight = design.labelSize + 4
 
   const looks = StyleSheet.create({
     card: {
       alignSelf: 'stretch',
-      padding: theme.dialogGap,
+      padding: design.dialogGap,
       borderWidth: 1,
-      borderColor: theme.border,
-      borderRadius: theme.radiusExtraLarge,
+      borderColor: design.border,
+      borderRadius: design.radiusExtraLarge,
       borderCurve: 'continuous',
-      backgroundColor: theme.card,
+      backgroundColor: design.card,
     },
     decline: {
       flexGrow: 1,
@@ -381,28 +381,28 @@ function describeLooks(theme: Theme) {
       height: RAIL_WIDTH,
       alignItems: 'center',
       justifyContent: 'center',
-      borderRadius: theme.radiusLarge,
+      borderRadius: design.radiusLarge,
       borderCurve: 'continuous',
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
     heading: {
       flex: 1,
       minHeight: RAIL_WIDTH + SPACE_BELOW_HEADING,
       justifyContent: 'center',
-      gap: theme.captionGap,
+      gap: design.captionGap,
       paddingBottom: SPACE_BELOW_HEADING,
     },
     title: {
-      color: theme.foreground,
-      fontSize: theme.bodySize,
+      color: design.foreground,
+      fontSize: design.bodySize,
       fontWeight: '600',
       letterSpacing: -0.2,
-      lineHeight: theme.bodySize + 6,
+      lineHeight: design.bodySize + 6,
     },
     description: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
-      lineHeight: theme.labelSize + 6,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
+      lineHeight: design.labelSize + 6,
     },
     risk: {
       flexDirection: 'row',
@@ -421,20 +421,20 @@ function describeLooks(theme: Theme) {
     riskBar: {
       width: 3,
       borderRadius: 1.5,
-      backgroundColor: theme.border,
+      backgroundColor: design.border,
     },
     riskWords: {
       flex: 1,
-      color: theme.foreground,
-      fontSize: theme.labelSize - 1,
+      color: design.foreground,
+      fontSize: design.labelSize - 1,
       lineHeight: riskLineHeight,
     },
     // On a narrow card the two buttons stand on two lines, approving on top.
     footer: {
       flexDirection: 'row',
       flexWrap: 'wrap-reverse',
-      gap: theme.actionGap,
-      marginTop: theme.dialogGap,
+      gap: design.actionGap,
+      marginTop: design.dialogGap,
     },
   })
 

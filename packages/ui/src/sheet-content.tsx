@@ -9,7 +9,8 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { CloseMark } from './marks'
 import { useModalRoom } from './modal-room'
 import { SheetHandle, SheetHandleBar } from './sheet-handle'
@@ -25,8 +26,6 @@ import {
 } from './sheet-rules'
 import { sharedSheetPanel, useSheet } from './sheet-shared'
 import { englishSheetWords } from './sheet-words'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { ToastFloor } from './toast-window'
 import { useWindowBackButton } from './use-back-button'
 import { useRightToLeft } from './use-right-to-left'
@@ -87,7 +86,7 @@ export function SheetContent({
     sheetHeight: handleLabel,
     close: closeLabel,
   })
-  const theme = useTheme()
+  const design = useDesign()
   const looks = useLooks(describeLooks)
   const { isOpen, changeOpen, panelStyle } = useSheet()
   const isRightToLeft = useRightToLeft()
@@ -209,15 +208,15 @@ export function SheetContent({
   }
 
   function readRoomLook() {
-    let paddingTop = theme.dialogPadding + Math.max(topInset, room.top)
-    let paddingBottom = theme.dialogPadding + shownInset
+    let paddingTop = design.dialogPadding + Math.max(topInset, room.top)
+    let paddingBottom = design.dialogPadding + shownInset
 
     if (isAtBottom) {
       paddingTop = HANDLE_ROOM
     }
 
     if (side == 'top') {
-      paddingBottom = theme.dialogPadding
+      paddingBottom = design.dialogPadding
     }
 
     // The content then scrolls all the way to the edge of the screen.
@@ -318,7 +317,7 @@ export function SheetContent({
 export function SheetClose({ children, label, style }: SheetCloseProps) {
   const words = useWords('sheet', englishSheetWords, { close: label })
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const { changeOpen } = useSheet()
 
   function closeSheet() {
@@ -345,11 +344,11 @@ export function SheetClose({ children, label, style }: SheetCloseProps) {
     <Pressable
       accessibilityLabel={words.close}
       accessibilityRole="button"
-      hitSlop={(TOUCH_SIDE - theme.controlHeightSmall) / 2}
+      hitSlop={(TOUCH_SIDE - design.controlHeightSmall) / 2}
       style={pickCrossLook}
       onPress={closeSheet}
     >
-      <CloseMark color={theme.secondaryForeground} />
+      <CloseMark color={design.secondaryForeground} />
     </Pressable>
   )
 }
@@ -396,7 +395,7 @@ export const WEB_DRAG_LOOK: WebDragLook = {
   userSelect: 'none',
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     screen: {
       flex: 1,
@@ -407,17 +406,17 @@ function describeLooks(theme: Theme) {
     },
     overlay: {
       ...StyleSheet.absoluteFill,
-      backgroundColor: theme.scrim,
+      backgroundColor: design.scrim,
     },
     card: {
       position: 'absolute',
-      gap: theme.dialogGap,
+      gap: design.dialogGap,
       overflow: 'hidden',
-      paddingHorizontal: theme.dialogPadding,
-      borderColor: theme.border,
+      paddingHorizontal: design.dialogPadding,
+      borderColor: design.border,
       borderCurve: 'continuous',
-      backgroundColor: theme.background,
-      boxShadow: theme.sheetShadow,
+      backgroundColor: design.background,
+      boxShadow: design.sheetShadow,
     },
     unseen: {
       opacity: 0,
@@ -431,8 +430,8 @@ function describeLooks(theme: Theme) {
       borderBottomWidth: 1,
       borderStartWidth: 1,
       borderEndWidth: 1,
-      borderBottomStartRadius: theme.radiusExtraLarge,
-      borderBottomEndRadius: theme.radiusExtraLarge,
+      borderBottomStartRadius: design.radiusExtraLarge,
+      borderBottomEndRadius: design.radiusExtraLarge,
     },
     bottomCard: {
       start: 0,
@@ -443,8 +442,8 @@ function describeLooks(theme: Theme) {
       borderTopWidth: 1,
       borderStartWidth: 1,
       borderEndWidth: 1,
-      borderTopStartRadius: theme.radiusExtraLarge,
-      borderTopEndRadius: theme.radiusExtraLarge,
+      borderTopStartRadius: design.radiusExtraLarge,
+      borderTopEndRadius: design.radiusExtraLarge,
     },
     leftCard: {
       top: 0,
@@ -471,29 +470,29 @@ function describeLooks(theme: Theme) {
       top: 2,
       start: 0,
       end: 0,
-      height: theme.controlHeightExtraSmall,
+      height: design.controlHeightExtraSmall,
       alignItems: 'center',
       justifyContent: 'center',
     },
     closeWords: {
       alignItems: 'center',
       justifyContent: 'center',
-      minHeight: theme.controlHeight,
+      minHeight: design.controlHeight,
     },
     cross: {
       alignItems: 'center',
       justifyContent: 'center',
-      width: theme.controlHeightSmall,
-      height: theme.controlHeightSmall,
-      borderRadius: theme.radiusMedium,
-      backgroundColor: theme.secondary,
+      width: design.controlHeightSmall,
+      height: design.controlHeightSmall,
+      borderRadius: design.radiusMedium,
+      backgroundColor: design.secondary,
     },
     crossPressed: {
-      backgroundColor: theme.secondaryPressed,
+      backgroundColor: design.secondaryPressed,
     },
     closeCorner: {
       position: 'absolute',
-      end: theme.dialogPadding,
+      end: design.dialogPadding,
     },
   })
 

@@ -1,6 +1,6 @@
-import { theme } from 'base-native/theme'
 import { Link, usePathname } from 'expo-router'
 import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
 
 import en from '../en.json'
 import { pickComponentNeighbors } from './component-neighbors'
@@ -101,12 +101,12 @@ const looks = StyleSheet.create({
     alignItems: 'flex-end',
   },
   directionWord: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
+    color: design.mutedForeground,
+    fontSize: design.labelSize,
   },
   neighborName: {
-    color: theme.foreground,
-    fontSize: theme.bodySize,
+    color: design.foreground,
+    fontSize: design.bodySize,
     fontWeight: '500',
   },
 })

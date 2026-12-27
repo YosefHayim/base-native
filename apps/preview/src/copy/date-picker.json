@@ -27,9 +27,9 @@
   "timeApi": "mode=\"time\"",
   "rangeName": "A range",
   "rangeApi": "layout=\"range\"",
-  "installCommand": "npx base-native add date-picker",
-  "manualImport": "import { DatePicker } from 'base-native/date-picker'",
-  "codeSample": "import { DatePicker } from 'base-native/date-picker'\nimport { useState } from 'react'\n\nexport function DatePickerSample() {\n  const [visit, setVisit] = useState<Date | null>(null)\n\n  return (\n    <DatePicker\n      labels={{\n        openCalendar: \"Open calendar\",\n        placeholder: \"Pick a day\",\n        timeLabel: \"Time\",\n        startCaption: \"Start\",\n        endCaption: \"End\",\n        emptyDay: \"No day yet\",\n        today: \"Today\",\n        lastSevenDays: \"Last 7 days\",\n        lastThirtyDays: \"Last 30 days\",\n        presetCaption: \"Chosen preset\",\n        noPreset: \"None\"\n      }}\n      mode=\"date-time\"\n      onValueChange={setVisit}\n      value={visit}\n    />\n  )\n}",
+  "installCommand": "npx touchmade add date-picker",
+  "manualImport": "import { DatePicker } from 'touchmade/date-picker'",
+  "codeSample": "import { useState } from 'react'\nimport { DatePicker } from 'touchmade/date-picker'\n\nexport function DatePickerSample() {\n  const [visit, setVisit] = useState<Date | null>(null)\n\n  return (\n    <DatePicker\n      labels={{\n        openCalendar: \"Open calendar\",\n        placeholder: \"Pick a day\",\n        timeLabel: \"Time\",\n        startCaption: \"Start\",\n        endCaption: \"End\",\n        emptyDay: \"No day yet\",\n        today: \"Today\",\n        lastSevenDays: \"Last 7 days\",\n        lastThirtyDays: \"Last 30 days\",\n        presetCaption: \"Chosen preset\",\n        noPreset: \"None\"\n      }}\n      mode=\"date-time\"\n      onValueChange={setVisit}\n      value={visit}\n    />\n  )\n}",
   "api": [
     {
       "name": "labels",
@@ -94,7 +94,7 @@
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the theme, or else rise. Plays when it mounts."
+      "notes": "Default: the design, or else rise. Plays when it mounts."
     }
   ]
 }

@@ -1,8 +1,8 @@
-import { Button } from 'base-native/button'
-import { HeaderNavigation } from 'base-native/header-navigation'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
+import { HeaderNavigation } from 'touchmade/header-navigation'
 
 import copy from '@/copy/header-navigation.json'
 import { docsColors } from '@/docs/docs-colors'
@@ -83,7 +83,7 @@ const looks = StyleSheet.create({
     borderColor: docsColors.hairline,
     borderRadius: 24,
     borderCurve: 'continuous',
-    backgroundColor: theme.background,
+    backgroundColor: design.background,
     boxShadow: docsColors.sheetShadow,
   },
   page: {
@@ -91,12 +91,12 @@ const looks = StyleSheet.create({
     padding: 16,
   },
   heading: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 18,
     fontWeight: '600',
   },
   line: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 15,
     lineHeight: 22,
   },
@@ -108,6 +108,6 @@ const looks = StyleSheet.create({
     gap: 10,
     paddingTop: 10,
     borderTopWidth: 1,
-    borderTopColor: theme.border,
+    borderTopColor: design.border,
   },
 })

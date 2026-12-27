@@ -1,4 +1,4 @@
-import { Timeline, type TimelineMoment } from 'base-native/timeline'
+import { Timeline, type TimelineMoment } from 'touchmade/timeline'
 
 import copy from '@/copy/timeline.json'
 
@@ -33,7 +33,7 @@ const stageWidth = { width: 280, maxWidth: '100%' } as const
 export const timelinePlayground = createPlayground({
   control: Timeline,
   apiRows: copy.api,
-  importsByPath: { 'base-native/timeline': { Timeline } },
+  importsByPath: { 'touchmade/timeline': { Timeline } },
   start: <Timeline moments={moments} style={stageWidth} />,
   dataTypes: { moments: 'TimelineMoment[]' },
 })

@@ -1,5 +1,5 @@
-import { type AgendaEvent, DayAgenda } from 'base-native/day-agenda'
 import { StyleSheet } from 'react-native'
+import { type AgendaEvent, DayAgenda } from 'touchmade/day-agenda'
 
 import copy from '@/copy/day-agenda.json'
 

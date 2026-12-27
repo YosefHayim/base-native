@@ -1,11 +1,11 @@
+import { useState } from 'react'
+import { Pressable, StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
 import {
   ResizableHandle,
   ResizablePanel,
   ResizablePanelGroup,
-} from 'base-native/resizable'
-import { theme } from 'base-native/theme'
-import { useState } from 'react'
-import { Pressable, StyleSheet, Text, View } from 'react-native'
+} from 'touchmade/resizable'
 
 import copy from '@/copy/resizable.json'
 import { docsColors } from '@/docs/docs-colors'
@@ -78,7 +78,7 @@ const looks = StyleSheet.create({
     borderColor: docsColors.hairline,
     borderRadius: 24,
     borderCurve: 'continuous',
-    backgroundColor: theme.background,
+    backgroundColor: design.background,
     boxShadow: docsColors.sheetShadow,
   },
   group: {
@@ -90,13 +90,13 @@ const looks = StyleSheet.create({
   },
   row: {
     padding: 10,
-    borderRadius: theme.radiusMedium,
+    borderRadius: design.radiusMedium,
   },
   chosenRow: {
-    backgroundColor: theme.secondary,
+    backgroundColor: design.secondary,
   },
   rowLabel: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 14,
     fontWeight: '500',
   },
@@ -105,12 +105,12 @@ const looks = StyleSheet.create({
     padding: 20,
   },
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 17,
     fontWeight: '600',
   },
   body: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 14,
     lineHeight: 21,
   },

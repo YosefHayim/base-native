@@ -8,20 +8,19 @@ import {
   StyleSheet,
   type TextStyle,
 } from 'react-native'
-
+import type { DesignFont, FontPerWeight } from './design'
+import { useDesign } from './design-provider'
 import { sharedDirection } from './shared-direction'
-import type { FontPerWeight, ThemeFont } from './theme'
-import { useTheme } from './theme-provider'
 
 const sharedIsInsideText = createContext(false)
 
-// React Native's Text in the font of the theme. Every text of the kit is one.
+// React Native's Text in the font of the design. Every text of the kit is one.
 export function Text({
   style,
   children,
   ...textProps
 }: ComponentProps<typeof PhoneText>) {
-  const { font } = useTheme()
+  const { font } = useDesign()
   const direction = useContext(sharedDirection)
   const isInsideText = useContext(sharedIsInsideText)
   const look = addSide(direction, style)
@@ -54,7 +53,7 @@ export function TextInput({
   style,
   ...fieldProps
 }: ComponentProps<typeof PhoneTextInput>) {
-  const { font } = useTheme()
+  const { font } = useDesign()
 
   if (font == null) {
     return <PhoneTextInput style={style} {...fieldProps} />
@@ -89,7 +88,7 @@ const looks = StyleSheet.create({
 })
 
 interface FontPlace {
-  font: ThemeFont
+  font: DesignFont
   style: StyleProp<TextStyle>
   isInsideText: boolean
 }

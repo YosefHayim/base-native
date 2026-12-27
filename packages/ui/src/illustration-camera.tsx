@@ -1,5 +1,5 @@
 import { Path } from 'react-native-svg'
-
+import { useDesign } from './design-provider'
 import {
   BARREL,
   BARREL_HOLLOW,
@@ -38,7 +38,6 @@ import {
   Moving,
   type SceneProps,
 } from './illustration-stage'
-import { useTheme } from './theme-provider'
 
 const CAMERA_FOOT = { x: 119, y: 167 }
 
@@ -140,7 +139,7 @@ function CameraPicture({
   isDetailed,
   isRefused,
 }: SceneProps) {
-  const theme = useTheme()
+  const design = useDesign()
   let answeringLens = standingStill
 
   if (isRefused) {
@@ -159,18 +158,18 @@ function CameraPicture({
         <Moving answer={snappedButton} story={pressedButton}>
           <Drawing>
             <Surface
-              color={theme.border}
+              color={design.border}
               direction="across"
               light={[0.3, 0.1, -0.3]}
               path={BUTTON_SIDE}
             />
-            <Surface color={theme.border} light={[0.8, 0.3]} path={BUTTON} />
+            <Surface color={design.border} light={[0.8, 0.3]} path={BUTTON} />
           </Drawing>
         </Moving>
 
         <Drawing>
           <Surface
-            color={theme.switchTrack}
+            color={design.switchTrack}
             direction="across"
             light={[0.3, 0.1, -0.3]}
             path={COLLAR_SIDE}
@@ -218,45 +217,45 @@ interface BodyProps {
 }
 
 function Body({ isDetailed }: BodyProps) {
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <Drawing>
       <Surface
-        color={theme.border}
+        color={design.border}
         direction="across"
         light={[0.6, 0.6, 0.55, 0.5, 0.45, 0.3, -0.12, -0.3]}
         path={BODY_SIDE}
       />
       <Surface
-        color={theme.switchTrack}
+        color={design.switchTrack}
         direction="across"
         light={[0.3, 0.1, -0.3]}
         path={WHEEL_SIDE}
       />
-      <Surface color={theme.switchTrack} light={[0.5, 0.05]} path={WHEEL} />
+      <Surface color={design.switchTrack} light={[0.5, 0.05]} path={WHEEL} />
       <Surface
-        color={theme.border}
+        color={design.border}
         direction="across"
         light={[0.6, 0.5, 0.2, -0.25]}
         path={HUMP_SIDE}
       />
-      <Surface color={theme.border} light={[0.66, 0.2]} path={HUMP} />
-      <Surface color={theme.border} light={[0.72, 0.16]} path={BODY} />
-      <Surface color={theme.switchTrack} light={[0.35, -0.12]} path={GRIP} />
+      <Surface color={design.border} light={[0.66, 0.2]} path={HUMP} />
+      <Surface color={design.border} light={[0.72, 0.16]} path={BODY} />
+      <Surface color={design.switchTrack} light={[0.35, -0.12]} path={GRIP} />
 
       {isDetailed && (
-        <Surface color={theme.switchTrack} light={[0.75, 0.2]} path={FLASH} />
+        <Surface color={design.switchTrack} light={[0.75, 0.2]} path={FLASH} />
       )}
 
-      <Surface color={theme.switchTrack} light={[0.3, -0.1]} path={COLLAR} />
+      <Surface color={design.switchTrack} light={[0.3, -0.1]} path={COLLAR} />
       <Surface
-        color={theme.border}
+        color={design.border}
         direction="across"
         light={[0.35, 0.1, -0.2, -0.4]}
         path={BARREL_SIDE}
       />
-      <Surface color={theme.border} light={[0.75, 0.3, -0.05]} path={BARREL} />
+      <Surface color={design.border} light={[0.75, 0.3, -0.05]} path={BARREL} />
       <Path d={BARREL_HOLLOW} fill={SHADE} fillOpacity={0.5} />
     </Drawing>
   )
@@ -268,17 +267,17 @@ interface LensProps {
 }
 
 function Lens({ accent, accentInk }: LensProps) {
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <Drawing>
       <Surface
-        color={theme.switchTrack}
+        color={design.switchTrack}
         direction="across"
         light={[0.3, 0.05, -0.25, -0.45]}
         path={TUBE_SIDE}
       />
-      <Surface color={theme.border} light={[0.1, 0.5]} path={TUBE} />
+      <Surface color={design.border} light={[0.1, 0.5]} path={TUBE} />
       <Surface color={accent} light={[0.35, 0.1, 0]} path={GLASS} />
       <Path d={GLASS_RING} fill={accentInk} fillOpacity={0.16} />
       <Surface color={accent} light={[0.1, 0.3]} path={GLASS_CORE} />

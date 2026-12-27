@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { Button } from 'base-native/button'
-import { type ReceiptLine, ReceiptPrinter } from 'base-native/receipt-printer'
 import { useState } from 'react'
 import { Text, View } from 'react-native'
 import { expect, waitFor } from 'storybook/test'
+import { Button } from 'touchmade/button'
+import { type ReceiptLine, ReceiptPrinter } from 'touchmade/receipt-printer'
 
 import copy from '@/copy/receipt-printer.json'
 import { ReceiptPrinterShowcase } from '@/pages/receipt-printer-showcase'

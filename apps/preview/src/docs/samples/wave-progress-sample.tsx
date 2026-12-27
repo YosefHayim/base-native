@@ -1,5 +1,5 @@
-import { WaveProgress } from 'base-native/wave-progress'
 import { StyleSheet, View } from 'react-native'
+import { WaveProgress } from 'touchmade/wave-progress'
 
 export function WaveProgressSample() {
   return (

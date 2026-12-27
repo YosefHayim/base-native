@@ -1,7 +1,4 @@
-import {
-  type ConfidencePart,
-  ConfidenceText,
-} from 'base-native/confidence-text'
+import { type ConfidencePart, ConfidenceText } from 'touchmade/confidence-text'
 
 import copy from '@/copy/confidence-text.json'
 
@@ -23,7 +20,7 @@ export const confidenceTextPlayground = createPlayground({
   control: ConfidenceText,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/confidence-text': { ConfidenceText },
+    'touchmade/confidence-text': { ConfidenceText },
   },
   dataTypes: { parts: 'ConfidencePart[]', openPart: 'number | null' },
   start: (

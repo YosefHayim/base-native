@@ -1,7 +1,7 @@
-import { Bubble, BubbleContent } from 'base-native/bubble'
-import { ReactionPicker } from 'base-native/reaction-picker'
-import { theme } from 'base-native/theme'
 import { StyleSheet, Text, View } from 'react-native'
+import { Bubble, BubbleContent } from 'touchmade/bubble'
+import { design } from 'touchmade/design'
+import { ReactionPicker } from 'touchmade/reaction-picker'
 
 import copy from '@/copy/reaction-picker.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
@@ -59,13 +59,13 @@ const looks = StyleSheet.create({
     gap: 2,
   },
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
     letterSpacing: -0.4,
   },
   hint: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
   },
   lines: {
@@ -76,7 +76,7 @@ const looks = StyleSheet.create({
   },
   name: {
     paddingStart: 2,
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 12,
     fontWeight: '500',
   },

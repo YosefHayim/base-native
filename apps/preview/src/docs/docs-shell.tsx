@@ -1,4 +1,3 @@
-import { theme } from 'base-native/theme'
 import { usePathname } from 'expo-router'
 import { type ReactNode, useState } from 'react'
 import {
@@ -8,6 +7,7 @@ import {
   useWindowDimensions,
   View,
 } from 'react-native'
+import { design } from 'touchmade/design'
 
 import en from '../en.json'
 import { docsColors } from './docs-colors'
@@ -148,7 +148,7 @@ const looks = StyleSheet.create({
   shell: {
     flex: 1,
     overflow: 'hidden',
-    backgroundColor: theme.background,
+    backgroundColor: design.background,
   },
   columns: {
     flex: 1,
@@ -166,7 +166,7 @@ const looks = StyleSheet.create({
     bottom: 0,
     start: 0,
     end: 0,
-    backgroundColor: theme.background,
+    backgroundColor: design.background,
   },
   menuGroups: {
     paddingHorizontal: 14,
@@ -178,7 +178,7 @@ const looks = StyleSheet.create({
     gap: 1,
   },
   groupTitle: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 13,
     fontWeight: '600',
     paddingHorizontal: 10,

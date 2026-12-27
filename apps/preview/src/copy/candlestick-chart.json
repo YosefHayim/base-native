@@ -140,9 +140,9 @@
     { "label": "7 May", "open": 49, "high": 56, "low": 48, "close": 55 },
     { "label": "10 May", "open": 55, "high": 58, "low": 53, "close": 57 }
   ],
-  "installCommand": "npx base-native add candlestick-chart",
-  "manualImport": "import { CandlestickChart } from 'base-native/candlestick-chart'",
-  "codeSample": "import { CandlestickChart } from 'base-native/candlestick-chart'\n\nconst days = [\n  { label: '3 May', open: 48, high: 52, low: 46, close: 51, volume: 8200 },\n  { label: '4 May', open: 51, high: 53, low: 47, close: 48, volume: 7400 },\n  { label: '5 May', open: 48, high: 50, low: 43, close: 44, volume: 9900 },\n  { label: '6 May', open: 44, high: 49, low: 42, close: 49, volume: 8800 },\n]\n\nexport function CandlestickChartSample() {\n  return <CandlestickChart days={days} label=\"Harbour Coffee\" />\n}",
+  "installCommand": "npx touchmade add candlestick-chart",
+  "manualImport": "import { CandlestickChart } from 'touchmade/candlestick-chart'",
+  "codeSample": "import { CandlestickChart } from 'touchmade/candlestick-chart'\n\nconst days = [\n  { label: '3 May', open: 48, high: 52, low: 46, close: 51, volume: 8200 },\n  { label: '4 May', open: 51, high: 53, low: 47, close: 48, volume: 7400 },\n  { label: '5 May', open: 48, high: 50, low: 43, close: 44, volume: 9900 },\n  { label: '6 May', open: 44, high: 49, low: 42, close: 49, volume: 8800 },\n]\n\nexport function CandlestickChartSample() {\n  return <CandlestickChart days={days} label=\"Harbour Coffee\" />\n}",
   "api": [
     {
       "name": "label",
@@ -172,12 +172,12 @@
     {
       "name": "risingColor",
       "kind": "string",
-      "notes": "Color of the days that ended higher. Default: the accent of the theme."
+      "notes": "Color of the days that ended higher. Default: the accent of the design."
     },
     {
       "name": "fallingColor",
       "kind": "string",
-      "notes": "Color of the days that ended lower. Default: the quiet text color of the theme."
+      "notes": "Color of the days that ended lower. Default: the quiet text color of the design."
     },
     {
       "name": "words",
@@ -192,7 +192,7 @@
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the theme, or else rise. Moves the frame when it mounts. The candles open in either way."
+      "notes": "Default: the design, or else rise. Moves the frame when it mounts. The candles open in either way."
     }
   ]
 }

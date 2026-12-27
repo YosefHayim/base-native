@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Animated, Easing, StyleSheet } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
-
+import { useDesign } from './design-provider'
 import { IdentityPiece, Unmirrored } from './identity-check-piece'
 import {
   type PieceShape,
@@ -11,7 +11,6 @@ import {
   type Size,
 } from './identity-check-rules'
 import { canUseNativeDriver } from './native-driver'
-import { useTheme } from './theme-provider'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 
 interface CameraFrameProps {
@@ -34,7 +33,7 @@ export function CameraFrame({
   isGood,
   isTaken,
 }: CameraFrameProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const outline = useMovingOutline(room, shape)
   const opening = drawOutline(outline)
   const { width, height } = room
@@ -57,14 +56,14 @@ export function CameraFrame({
       <Svg height={height} width={width}>
         <Path
           d={`M0 0H${width}V${height}H0Z${opening}`}
-          fill={theme.viewerBackground}
+          fill={design.viewerBackground}
           fillOpacity={shadeOpacity}
           fillRule="evenodd"
         />
         <Path
           d={opening}
           fill="none"
-          stroke={theme.viewerInk}
+          stroke={design.viewerInk}
           strokeOpacity={lineOpacity}
           strokeWidth={lineWidth}
         />

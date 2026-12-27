@@ -32,11 +32,11 @@ import {
   type Scrub,
 } from './audio-player-wave'
 import { englishAudioPlayerWords } from './audio-player-words'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Icon } from './icon'
 import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'
 import { useWords } from './use-words'
 
@@ -137,7 +137,7 @@ export function AudioPlayer({
     return words.skipForwardBy(skipSeconds)
   }
 
-  const theme = useTheme()
+  const design = useDesign()
   const looks = useLooks(describeLooks)
   const [ownPlaying, setOwnPlaying] = useState(false)
   const [ownSpeed, setOwnSpeed] = useState(1)
@@ -276,7 +276,7 @@ export function AudioPlayer({
           label={words.chapters}
           onPress={toggleChapters}
         >
-          <Icon color={theme.foreground} name="list" width={20} />
+          <Icon color={design.foreground} name="list" width={20} />
         </SideButton>
       )}
     </View>
@@ -372,7 +372,7 @@ export function AudioPlayer({
             }}
           >
             <PlayPauseMark
-              color={theme.primaryForeground}
+              color={design.primaryForeground}
               playing={isPlaying}
               side={30}
             />
@@ -459,7 +459,7 @@ interface MoveButtonProps {
 }
 
 function TrackButton({ direction, label, disabled, onPress }: MoveButtonProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const looks = useLooks(describeLooks)
 
   return (
@@ -472,7 +472,7 @@ function TrackButton({ direction, label, disabled, onPress }: MoveButtonProps) {
         return [looks.moveButton, pressed && looks.pressed]
       }}
     >
-      <TrackMark color={theme.foreground} direction={direction} side={26} />
+      <TrackMark color={design.foreground} direction={direction} side={26} />
     </Pressable>
   )
 }
@@ -489,7 +489,7 @@ function SkipButton({
   onPress,
   seconds,
 }: SkipButtonProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const looks = useLooks(describeLooks)
   const isMotionReduced = useReducedMotion()
   const [turn] = useState(function createTurn() {
@@ -534,7 +534,7 @@ function SkipButton({
       }}
     >
       <Animated.View style={{ transform: [{ rotate }] }}>
-        <SkipMark color={theme.foreground} direction={direction} side={32} />
+        <SkipMark color={design.foreground} direction={direction} side={32} />
       </Animated.View>
       {/* Part of the drawing, so it keeps the size of the ring around it. */}
       <Text allowFontScaling={false} style={looks.skipSeconds}>
@@ -550,18 +550,18 @@ const SEEN_ZOOM = 1.15
 // Both times and the words between them share one line.
 const MOST_TIME_GROWTH = 1.4
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     frame: {
       width: '100%',
     },
     disabled: {
-      opacity: theme.disabledOpacity,
+      opacity: design.disabledOpacity,
     },
     chapter: {
       marginBottom: 8,
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
       fontWeight: '600',
     },
     times: {
@@ -576,12 +576,12 @@ function describeLooks(theme: Theme) {
       textAlign: 'center',
     },
     time: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 12.5,
       fontVariant: ['tabular-nums'],
     },
     heldTime: {
-      color: theme.foreground,
+      color: design.foreground,
       fontWeight: '600',
     },
     controls: {
@@ -609,15 +609,15 @@ function describeLooks(theme: Theme) {
       minHeight: BUTTON_SIDE,
       alignItems: 'center',
       justifyContent: 'center',
-      borderRadius: theme.radiusLarge,
+      borderRadius: design.radiusLarge,
       userSelect: 'none',
     },
     openSideButton: {
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
     speed: {
-      color: theme.foreground,
-      fontSize: theme.labelSize - 1,
+      color: design.foreground,
+      fontSize: design.labelSize - 1,
       fontWeight: '600',
       fontVariant: ['tabular-nums'],
     },
@@ -634,7 +634,7 @@ function describeLooks(theme: Theme) {
       alignItems: 'center',
       justifyContent: 'center',
       borderRadius: PLAY_SIDE / 2,
-      backgroundColor: theme.primary,
+      backgroundColor: design.primary,
     },
     pressedPlay: {
       transform: [{ scale: 0.94 }],
@@ -653,7 +653,7 @@ function describeLooks(theme: Theme) {
       position: 'absolute',
       top: 0,
       bottom: 0,
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 10.5,
       fontWeight: '700',
       lineHeight: 45,

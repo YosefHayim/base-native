@@ -6,16 +6,16 @@ import {
   type ViewStyle,
 } from 'react-native'
 import { CheckMark } from './check-mark'
+import type { Design } from './design'
+import {
+  prepareLooks,
+  useDesign,
+  useLooks,
+  useVibration,
+} from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Icon } from './icon'
 import { Text } from './text'
-import type { Theme } from './theme'
-import {
-  prepareLooks,
-  useLooks,
-  useTheme,
-  useVibration,
-} from './theme-provider'
 
 type CheckboxChecked = boolean | 'indeterminate'
 
@@ -43,7 +43,7 @@ export function Checkbox({
 }: CheckboxProps) {
   const looks = useLooks(describeLooks)
   const vibrate = useVibration()
-  const theme = useTheme()
+  const design = useDesign()
   const mark = pickCheckboxMark(checked)
   const accessibilityChecked = pickAccessibilityChecked(mark)
 
@@ -101,7 +101,7 @@ export function Checkbox({
         )
       }
 
-      return <CheckMark color={theme.primaryForeground} />
+      return <CheckMark color={design.primaryForeground} />
     }
 
     const isGlyphWords = typeof children == 'string'
@@ -139,13 +139,13 @@ export function Checkbox({
 const MIXED_MARK_SIDE = 14
 const MIXED_MARK_STROKE_WIDTH = 2.5
 
-function describeLooks(theme: Theme) {
-  // The shadcn box is 16px. This theme keeps that length on the switch thumb.
-  const boxSize = theme.switchThumb
+function describeLooks(design: Design) {
+  // The shadcn box is 16px. This design keeps that length on the switch thumb.
+  const boxSize = design.switchThumb
 
   // Never rounder than this, or a checkbox looks like a radio button.
   const roundestCorner = 5
-  const boxCornerRadius = Math.min(theme.radiusMedium / 2, roundestCorner)
+  const boxCornerRadius = Math.min(design.radiusMedium / 2, roundestCorner)
 
   const looks = StyleSheet.create({
     root: {
@@ -161,21 +161,21 @@ function describeLooks(theme: Theme) {
       borderRadius: boxCornerRadius,
     },
     boxEmpty: {
-      backgroundColor: theme.background,
-      borderColor: theme.switchTrack,
+      backgroundColor: design.background,
+      borderColor: design.switchTrack,
     },
     boxFilled: {
-      backgroundColor: theme.primary,
-      borderColor: theme.primary,
+      backgroundColor: design.primary,
+      borderColor: design.primary,
     },
     mark: {
-      color: theme.primaryForeground,
-      fontSize: theme.labelSize,
-      lineHeight: theme.labelSize,
+      color: design.primaryForeground,
+      fontSize: design.labelSize,
+      lineHeight: design.labelSize,
       textAlign: 'center',
     },
     disabled: {
-      opacity: theme.disabledOpacity,
+      opacity: design.disabledOpacity,
     },
   })
 

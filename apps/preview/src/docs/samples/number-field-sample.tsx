@@ -1,5 +1,5 @@
-import { NumberField } from 'base-native/number-field'
 import { StyleSheet, View } from 'react-native'
+import { NumberField } from 'touchmade/number-field'
 
 import copy from '@/copy/number-field.json'
 

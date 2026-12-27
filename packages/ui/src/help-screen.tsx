@@ -8,6 +8,8 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance } from './entrance'
 import { englishHelpScreenWords, type HelpWords } from './help-screen-words'
 import {
@@ -21,8 +23,6 @@ import { Icon } from './icon'
 import { ScreenButton } from './screen-button'
 import { ScreenFrame, type ScreenInsets } from './screen-frame'
 import { Text, TextInput } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useWords } from './use-words'
 
 export type { HelpWords } from './help-screen-words'
@@ -203,7 +203,7 @@ interface SearchFieldProps {
 
 // As high as the fields and buttons of the other screens.
 function SearchField({ typed, words, onType }: SearchFieldProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const looks = useLooks(describeLooks)
   const field = useRef<TextInputInstance>(null)
   const [isFocused, setIsFocused] = useState(false)
@@ -215,7 +215,7 @@ function SearchField({ typed, words, onType }: SearchFieldProps) {
         autoCapitalize="none"
         autoCorrect={false}
         placeholder={words.search}
-        placeholderTextColor={theme.mutedForeground}
+        placeholderTextColor={design.mutedForeground}
         ref={field}
         returnKeyType="search"
         role="searchbox"
@@ -233,7 +233,7 @@ function SearchField({ typed, words, onType }: SearchFieldProps) {
       {/* Lies over the field, so a press on it still opens the keyboard. */}
       <View style={looks.searchSign}>
         <Icon
-          color={theme.mutedForeground}
+          color={design.mutedForeground}
           height={20}
           name="search"
           width={20}
@@ -251,7 +251,7 @@ function SearchField({ typed, words, onType }: SearchFieldProps) {
           }}
         >
           <Icon
-            color={theme.mutedForeground}
+            color={design.mutedForeground}
             height={20}
             name="close"
             width={20}
@@ -283,7 +283,7 @@ function Question({
   onPress,
   onRate,
 }: QuestionProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const looks = useLooks(describeLooks)
   const foundSentence = findSentence(question, search)
   const isRated = isHelpful || isUnhelpful
@@ -336,7 +336,7 @@ function Question({
         </View>
 
         <Icon
-          color={theme.mutedForeground}
+          color={design.mutedForeground}
           height={18}
           name={signName}
           width={18}
@@ -485,23 +485,23 @@ function ContactFooter({
 
 const TOUCH_SIDE = 44
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     search: {
       height: 52,
       borderWidth: 1,
-      borderColor: theme.input,
-      borderRadius: theme.radiusLarge,
+      borderColor: design.input,
+      borderRadius: design.radiusLarge,
       borderCurve: 'continuous',
     },
     searchFocused: {
-      borderColor: theme.foreground,
+      borderColor: design.foreground,
     },
     searchInput: {
       height: 50,
       paddingStart: 46,
       paddingEnd: 52,
-      color: theme.foreground,
+      color: design.foreground,
       // A smaller size makes Safari on iPhone zoom into the field.
       fontSize: 16,
       outlineStyle: 'solid',
@@ -524,14 +524,14 @@ function describeLooks(theme: Theme) {
     },
     topic: {
       marginBottom: 4,
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 14,
       fontWeight: '500',
       lineHeight: 20,
     },
     question: {
       borderBottomWidth: StyleSheet.hairlineWidth,
-      borderColor: theme.border,
+      borderColor: design.border,
     },
     row: {
       minHeight: 56,
@@ -545,7 +545,7 @@ function describeLooks(theme: Theme) {
       gap: 4,
     },
     questionWords: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 17,
       lineHeight: 24,
     },
@@ -557,10 +557,10 @@ function describeLooks(theme: Theme) {
       lineHeight: 20,
     },
     stepsBack: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
     },
     found: {
-      color: theme.foreground,
+      color: design.foreground,
       fontWeight: '600',
     },
     pressed: {
@@ -571,7 +571,7 @@ function describeLooks(theme: Theme) {
       paddingBottom: 12,
     },
     answer: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 16,
       lineHeight: 25,
     },
@@ -584,7 +584,7 @@ function describeLooks(theme: Theme) {
     },
     ratingWords: {
       marginEnd: 8,
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 15,
       lineHeight: 21,
     },
@@ -595,7 +595,7 @@ function describeLooks(theme: Theme) {
       justifyContent: 'center',
     },
     rateWords: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 15,
       fontWeight: '600',
     },
@@ -604,19 +604,19 @@ function describeLooks(theme: Theme) {
       paddingTop: 8,
     },
     nothingTitle: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 20,
       fontWeight: '600',
       letterSpacing: -0.3,
       lineHeight: 27,
     },
     nothingLine: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 16,
       lineHeight: 24,
     },
     passedOn: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 14,
       lineHeight: 20,
       textAlign: 'center',

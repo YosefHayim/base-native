@@ -18,9 +18,9 @@
   "dotsName": "Dots, lit from behind",
   "dotsApi": "variant=\"dots\"",
   "sampleWords": "Good evening",
-  "installCommand": "npx base-native add moving-background",
-  "manualImport": "import { MovingBackground } from 'base-native/moving-background'",
-  "codeSample": "import { MovingBackground } from 'base-native/moving-background'\nimport { Text } from 'react-native'\n\nconst wholeScreen = { flex: 1, padding: 24 }\n\nexport function WelcomeScreen() {\n  return (\n    <MovingBackground style={wholeScreen} variant=\"glow\">\n      <Text>Good evening</Text>\n    </MovingBackground>\n  )\n}",
+  "installCommand": "npx touchmade add moving-background",
+  "manualImport": "import { MovingBackground } from 'touchmade/moving-background'",
+  "codeSample": "import { Text } from 'react-native'\nimport { MovingBackground } from 'touchmade/moving-background'\n\nconst wholeScreen = { flex: 1, padding: 24 }\n\nexport function WelcomeScreen() {\n  return (\n    <MovingBackground style={wholeScreen} variant=\"glow\">\n      <Text>Good evening</Text>\n    </MovingBackground>\n  )\n}",
   "api": [
     {
       "name": "variant",
@@ -30,7 +30,7 @@
     {
       "name": "color",
       "kind": "string",
-      "notes": "The color of the light, the lines or the dots. Default the theme's primary color."
+      "notes": "The color of the light, the lines or the dots. Default the design's primary color."
     },
     {
       "name": "paused",

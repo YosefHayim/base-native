@@ -7,10 +7,10 @@ import {
   ActionSheetGroup,
   ActionSheetPanel,
 } from './action-sheet'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Icon } from './icon'
 import type { CardSpot } from './kanban-board-rules'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
 export interface CardMoveChoice {
   name: string
@@ -35,7 +35,7 @@ interface KanbanMoveSheetProps {
 // For everyone who can't or doesn't want to drag.
 export function KanbanMoveButton({ label, onPress }: KanbanMoveButtonProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <Pressable
@@ -45,7 +45,7 @@ export function KanbanMoveButton({ label, onPress }: KanbanMoveButtonProps) {
       style={looks.button}
     >
       <Icon
-        color={theme.mutedForeground}
+        color={design.mutedForeground}
         height={16}
         name="ellipsis"
         width={16}
@@ -85,7 +85,7 @@ export function KanbanMoveSheet({
   )
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     button: {
       position: 'absolute',
@@ -95,7 +95,7 @@ function describeLooks(theme: Theme) {
       height: 44,
       alignItems: 'center',
       justifyContent: 'center',
-      borderRadius: theme.radiusLarge,
+      borderRadius: design.radiusLarge,
     },
   })
 

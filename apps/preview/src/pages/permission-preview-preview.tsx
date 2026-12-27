@@ -1,4 +1,4 @@
-import { PermissionPreview } from 'base-native/permission-preview'
+import { PermissionPreview } from 'touchmade/permission-preview'
 
 import copy from '@/copy/permission-preview.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

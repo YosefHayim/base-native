@@ -7,7 +7,8 @@ import {
   View,
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
-
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { EndlessMove } from './endless-move'
 import type { MoveStop } from './endless-move-stops'
 import { canUseNativeDriver } from './native-driver'
@@ -18,8 +19,6 @@ import {
   placeBead,
   readShownState,
 } from './offline-outbox-state'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 
 interface OutboxLineProps {
@@ -102,7 +101,7 @@ const pulse: MoveStop[] = [
 
 export function BeadFace({ state }: { state: OutboxState }) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
 
   const stateLooks = {
     waiting: looks.waiting,
@@ -120,7 +119,7 @@ export function BeadFace({ state }: { state: OutboxState }) {
           <Path
             d="M2 5.2 L4.2 7.4 L8.2 2.8"
             fill="none"
-            stroke={theme.primaryForeground}
+            stroke={design.primaryForeground}
             strokeLinecap="round"
             strokeLinejoin="round"
             strokeWidth={1.5}
@@ -132,7 +131,7 @@ export function BeadFace({ state }: { state: OutboxState }) {
         <Svg height={10} viewBox="0 0 10 10" width={10}>
           <Path
             d="M5 2 L5 5.6 M5 8 L5 8.1"
-            stroke={theme.destructiveForeground}
+            stroke={design.destructiveForeground}
             strokeLinecap="round"
             strokeWidth={1.8}
           />
@@ -167,7 +166,7 @@ function useMovingValue(target: number, useNativeDriver: boolean) {
   return movingValue
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     line: {
       height: 24,
@@ -178,7 +177,7 @@ function describeLooks(theme: Theme) {
       top: 11,
       height: 2,
       borderRadius: 1,
-      backgroundColor: theme.switchTrack,
+      backgroundColor: design.switchTrack,
     },
     wireBefore: {
       start: -6,
@@ -197,7 +196,7 @@ function describeLooks(theme: Theme) {
       width: 2,
       height: 20,
       borderRadius: 1,
-      backgroundColor: theme.switchTrack,
+      backgroundColor: design.switchTrack,
     },
     postStart: {
       start: -6,
@@ -212,7 +211,7 @@ function describeLooks(theme: Theme) {
       marginStart: -12,
       width: 24,
       height: 2,
-      backgroundColor: theme.switchTrack,
+      backgroundColor: design.switchTrack,
     },
     beadPlace: {
       position: 'absolute',
@@ -229,26 +228,26 @@ function describeLooks(theme: Theme) {
       boxShadow: '0 2px 4px rgba(0, 0, 0, 0.18)',
     },
     waiting: {
-      backgroundColor: theme.card,
-      borderColor: theme.mutedForeground,
+      backgroundColor: design.card,
+      borderColor: design.mutedForeground,
     },
     sending: {
-      backgroundColor: theme.card,
-      borderColor: theme.primary,
+      backgroundColor: design.card,
+      borderColor: design.primary,
     },
     sent: {
-      backgroundColor: theme.primary,
-      borderColor: theme.primary,
+      backgroundColor: design.primary,
+      borderColor: design.primary,
     },
     failed: {
-      backgroundColor: theme.destructive,
-      borderColor: theme.destructive,
+      backgroundColor: design.destructive,
+      borderColor: design.destructive,
     },
     core: {
       width: 8,
       height: 8,
       borderRadius: 4,
-      backgroundColor: theme.primary,
+      backgroundColor: design.primary,
     },
   })
 

@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { CouponField } from 'base-native/coupon-field'
-import { OrderSummary } from 'base-native/order-summary'
 import { expect, waitFor } from 'storybook/test'
+import { CouponField } from 'touchmade/coupon-field'
+import { OrderSummary } from 'touchmade/order-summary'
 
 import copy from '@/copy/order-summary.json'
 import { checkPotteryCode } from '@/pages/coupon-field-shop'

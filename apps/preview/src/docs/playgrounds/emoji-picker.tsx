@@ -1,4 +1,4 @@
-import { EmojiPicker } from 'base-native/emoji-picker'
+import { EmojiPicker } from 'touchmade/emoji-picker'
 
 import copy from '@/copy/emoji-picker.json'
 
@@ -10,7 +10,7 @@ export const emojiPickerPlayground = createPlayground({
   control: EmojiPicker,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/emoji-picker': { EmojiPicker },
+    'touchmade/emoji-picker': { EmojiPicker },
   },
   start: <EmojiPicker style={pickerWidth} />,
 })

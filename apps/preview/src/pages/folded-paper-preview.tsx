@@ -1,4 +1,4 @@
-import { FoldedPaper } from 'base-native/folded-paper'
+import { FoldedPaper } from 'touchmade/folded-paper'
 
 import copy from '@/copy/folded-paper.json'
 import { VoiceDrawingBoard } from '@/docs/voice-drawing-board'

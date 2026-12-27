@@ -1,9 +1,9 @@
+import { StyleSheet, View } from 'react-native'
+import Svg, { Circle, G, Path, Rect, Text } from 'react-native-svg'
 import type {
   IdentityDocument,
   IdentityShot,
-} from 'base-native/identity-check-screen'
-import { StyleSheet, View } from 'react-native'
-import Svg, { Circle, G, Path, Rect, Text } from 'react-native-svg'
+} from 'touchmade/identity-check-screen'
 
 import copy from '@/copy/identity-check-screen.json'
 

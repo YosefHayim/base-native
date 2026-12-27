@@ -18,10 +18,10 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Text, TextInput } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
 type InputGroupAddonAlign =
   'inline-start' | 'inline-end' | 'block-start' | 'block-end'
@@ -325,7 +325,7 @@ export function InputGroupInput({
   style,
 }: InputGroupInputProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const shared = useInputGroupShare()
   const keepField = useInputGroupFieldHost()
   const isEditable = readIsFieldEditable(shared.isDisabled, disabled)
@@ -354,10 +354,10 @@ export function InputGroupInput({
       accessibilityLabel={label}
       accessibilityState={{ disabled: isFieldDisabled }}
       editable={isEditable}
-      placeholderTextColor={theme.mutedForeground}
+      placeholderTextColor={design.mutedForeground}
       ref={keepField}
       style={[looks.field, style]}
-      underlineColorAndroid={theme.transparent}
+      underlineColorAndroid={design.transparent}
       onBlur={handleBlur}
       onFocus={handleFocus}
       {...writing}
@@ -374,7 +374,7 @@ export function InputGroupTextarea({
   style,
 }: InputGroupTextareaProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const shared = useInputGroupShare()
   const keepField = useInputGroupFieldHost()
   const isEditable = readIsFieldEditable(shared.isDisabled, disabled)
@@ -404,10 +404,10 @@ export function InputGroupTextarea({
       accessibilityState={{ disabled: isFieldDisabled }}
       editable={isEditable}
       multiline={true}
-      placeholderTextColor={theme.mutedForeground}
+      placeholderTextColor={design.mutedForeground}
       ref={keepField}
       style={[looks.field, looks.textarea, style]}
-      underlineColorAndroid={theme.transparent}
+      underlineColorAndroid={design.transparent}
       onBlur={handleBlur}
       onFocus={handleFocus}
       {...writing}
@@ -421,7 +421,7 @@ const ICON_PADDING = 0
 const fieldBorderWidth = 0
 const textareaMinHeight = 64
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     fill: {
       width: ADDON_LINE,
@@ -431,37 +431,37 @@ function describeLooks(theme: Theme) {
       flexWrap: 'wrap',
       alignItems: 'center',
       width: ADDON_LINE,
-      minHeight: theme.controlHeight,
+      minHeight: design.controlHeight,
       borderWidth: BORDER_WIDTH,
-      borderColor: theme.input,
-      borderRadius: theme.radiusMedium,
-      backgroundColor: theme.background,
+      borderColor: design.input,
+      borderRadius: design.radiusMedium,
+      backgroundColor: design.background,
     },
     focused: {
-      borderColor: theme.ring,
+      borderColor: design.ring,
       boxShadow: [
         {
           offsetX: 0,
           offsetY: 0,
           blurRadius: 0,
-          spreadDistance: theme.focusRingWidth,
-          color: theme.focusRing,
+          spreadDistance: design.focusRingWidth,
+          color: design.focusRing,
         },
       ],
     },
     invalid: {
-      borderColor: theme.destructive,
+      borderColor: design.destructive,
     },
     disabled: {
-      opacity: theme.disabledOpacity,
+      opacity: design.disabledOpacity,
     },
     addon: {
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'center',
-      gap: theme.actionGap,
-      paddingHorizontal: theme.fieldPaddingHorizontal,
-      paddingVertical: theme.captionGap,
+      gap: design.actionGap,
+      paddingHorizontal: design.fieldPaddingHorizontal,
+      paddingVertical: design.captionGap,
     },
     // The field has its own padding on the side that faces the addon.
     addonStart: {
@@ -469,7 +469,7 @@ function describeLooks(theme: Theme) {
     },
     addonEnd: {
       paddingStart: 0,
-      paddingEnd: theme.captionGap,
+      paddingEnd: design.captionGap,
     },
     addonBlock: {
       alignSelf: 'stretch',
@@ -479,88 +479,88 @@ function describeLooks(theme: Theme) {
       width: ADDON_LINE,
     },
     mutedLabel: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
       fontWeight: '500',
     },
     button: {
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'center',
-      gap: theme.captionGap,
-      borderRadius: theme.radiusMedium,
+      gap: design.captionGap,
+      borderRadius: design.radiusMedium,
     },
     buttonLabel: {
-      fontSize: theme.labelSize,
+      fontSize: design.labelSize,
       fontWeight: '500',
       textAlignVertical: 'center',
       includeFontPadding: false,
     },
     labelExtraSmall: {
-      lineHeight: theme.controlHeightExtraSmall,
+      lineHeight: design.controlHeightExtraSmall,
     },
     labelSmall: {
-      lineHeight: theme.controlHeightSmall,
+      lineHeight: design.controlHeightSmall,
     },
     sizeXs: {
-      height: theme.controlHeightExtraSmall,
-      paddingHorizontal: theme.buttonPaddingExtraSmall,
+      height: design.controlHeightExtraSmall,
+      paddingHorizontal: design.buttonPaddingExtraSmall,
     },
     sizeSm: {
-      height: theme.controlHeightSmall,
-      paddingHorizontal: theme.buttonPaddingSmall,
+      height: design.controlHeightSmall,
+      paddingHorizontal: design.buttonPaddingSmall,
     },
     sizeIconXs: {
-      width: theme.controlHeightExtraSmall,
-      height: theme.controlHeightExtraSmall,
+      width: design.controlHeightExtraSmall,
+      height: design.controlHeightExtraSmall,
       paddingHorizontal: ICON_PADDING,
       paddingVertical: ICON_PADDING,
     },
     sizeIconSm: {
-      width: theme.controlHeightSmall,
-      height: theme.controlHeightSmall,
+      width: design.controlHeightSmall,
+      height: design.controlHeightSmall,
       paddingHorizontal: ICON_PADDING,
       paddingVertical: ICON_PADDING,
     },
     defaultPlate: {
-      backgroundColor: theme.primary,
+      backgroundColor: design.primary,
     },
     destructivePlate: {
-      backgroundColor: theme.destructive,
+      backgroundColor: design.destructive,
     },
     outlinePlate: {
-      backgroundColor: theme.transparent,
+      backgroundColor: design.transparent,
       borderWidth: BORDER_WIDTH,
-      borderColor: theme.border,
+      borderColor: design.border,
     },
     secondaryPlate: {
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
     clearPlate: {
-      backgroundColor: theme.transparent,
+      backgroundColor: design.transparent,
     },
     defaultLabel: {
-      color: theme.primaryForeground,
+      color: design.primaryForeground,
     },
     destructiveLabel: {
-      color: theme.destructiveForeground,
+      color: design.destructiveForeground,
     },
     secondaryLabel: {
-      color: theme.secondaryForeground,
+      color: design.secondaryForeground,
     },
     foregroundLabel: {
-      color: theme.foreground,
+      color: design.foreground,
     },
     field: {
       flex: 1,
       minWidth: 0,
-      minHeight: theme.controlHeight - BORDER_WIDTH * 2,
-      paddingHorizontal: theme.fieldPaddingHorizontal,
-      paddingVertical: theme.captionGap,
+      minHeight: design.controlHeight - BORDER_WIDTH * 2,
+      paddingHorizontal: design.fieldPaddingHorizontal,
+      paddingVertical: design.captionGap,
       borderWidth: fieldBorderWidth,
-      backgroundColor: theme.transparent,
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      backgroundColor: design.transparent,
+      color: design.foreground,
+      fontSize: design.labelSize,
       // The group draws the focus ring, not the browser.
       outlineStyle: 'solid',
       outlineWidth: 0,

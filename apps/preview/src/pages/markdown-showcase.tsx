@@ -1,7 +1,7 @@
-import { Button } from 'base-native/button'
-import { Markdown } from 'base-native/markdown'
 import { useEffect, useState } from 'react'
 import { StyleSheet, View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { Markdown } from 'touchmade/markdown'
 
 import copy from '@/copy/markdown.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

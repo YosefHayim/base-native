@@ -1,11 +1,11 @@
+import { StyleSheet, Text, View } from 'react-native'
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
-} from 'base-native/accordion'
-import { theme } from 'base-native/theme'
-import { StyleSheet, Text, View } from 'react-native'
+} from 'touchmade/accordion'
+import { design } from 'touchmade/design'
 
 import copy from '@/copy/accordion.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
@@ -39,13 +39,13 @@ const looks = StyleSheet.create({
     gap: 4,
   },
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
     letterSpacing: -0.4,
   },
   line: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
   },
 })

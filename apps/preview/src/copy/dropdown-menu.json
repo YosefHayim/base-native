@@ -16,9 +16,9 @@
   "menuNote": "The menu opens under the trigger.",
   "accountName": "Account",
   "accountApi": "DropdownMenuLabel\nDropdownMenuItem\nDropdownMenuCheckboxItem",
-  "installCommand": "npx base-native add dropdown-menu",
-  "manualImport": "import { DropdownMenu } from 'base-native/dropdown-menu'",
-  "codeSample": "import {\n  DropdownMenu,\n  DropdownMenuContent,\n  DropdownMenuItem,\n  DropdownMenuTrigger,\n} from 'base-native/dropdown-menu'\nimport { Text } from 'react-native'\n\nexport function DropdownMenuSample() {\n  return (\n    <DropdownMenu>\n      <DropdownMenuTrigger>\n        <Text>Status</Text>\n      </DropdownMenuTrigger>\n      <DropdownMenuContent>\n        <DropdownMenuItem>In progress</DropdownMenuItem>\n        <DropdownMenuItem>Done</DropdownMenuItem>\n      </DropdownMenuContent>\n    </DropdownMenu>\n  )\n}",
+  "installCommand": "npx touchmade add dropdown-menu",
+  "manualImport": "import { DropdownMenu } from 'touchmade/dropdown-menu'",
+  "codeSample": "import { Text } from 'react-native'\nimport {\n  DropdownMenu,\n  DropdownMenuContent,\n  DropdownMenuItem,\n  DropdownMenuTrigger,\n} from 'touchmade/dropdown-menu'\n\nexport function DropdownMenuSample() {\n  return (\n    <DropdownMenu>\n      <DropdownMenuTrigger>\n        <Text>Status</Text>\n      </DropdownMenuTrigger>\n      <DropdownMenuContent>\n        <DropdownMenuItem>In progress</DropdownMenuItem>\n        <DropdownMenuItem>Done</DropdownMenuItem>\n      </DropdownMenuContent>\n    </DropdownMenu>\n  )\n}",
   "api": [
     {
       "name": "DropdownMenu open",
@@ -48,7 +48,7 @@
     {
       "name": "DropdownMenu entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the theme, or else rise. Plays when it mounts."
+      "notes": "Default: the design, or else rise. Plays when it mounts."
     },
     {
       "name": "DropdownMenuPortal children",

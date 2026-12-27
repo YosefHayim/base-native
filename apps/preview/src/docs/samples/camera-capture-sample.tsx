@@ -1,5 +1,5 @@
-import { CameraCapture } from 'base-native/camera-capture'
 import { StyleSheet } from 'react-native'
+import { CameraCapture } from 'touchmade/camera-capture'
 
 import copy from '@/copy/camera-capture.json'
 import { CameraCaptureScene } from '@/pages/camera-capture-scene'

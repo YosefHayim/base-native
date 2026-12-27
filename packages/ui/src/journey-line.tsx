@@ -7,6 +7,8 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import {
   formatClockTime,
   type JourneyRoute,
@@ -21,8 +23,6 @@ import {
   type JourneyLineWords,
 } from './journey-line-words'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 import { useTimeScale } from './use-reduced-motion'
 import { useWords } from './use-words'
 
@@ -495,7 +495,7 @@ function End({ stop, words, isLast = false }: EndProps) {
   )
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const trackStart = TIME_WIDTH + TRACK_WIDTH / 2
   const timeText = {
     fontVariant: ['tabular-nums' as const],
@@ -513,7 +513,7 @@ function describeLooks(theme: Theme) {
       gap: 12,
       paddingBottom: 16,
       borderBottomWidth: StyleSheet.hairlineWidth,
-      borderBottomColor: theme.border,
+      borderBottomColor: design.border,
     },
     statusPlace: {
       flex: 1,
@@ -524,25 +524,25 @@ function describeLooks(theme: Theme) {
       gap: 2,
     },
     eyebrow: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 12,
       fontWeight: '500',
     },
     destination: {
-      color: theme.foreground,
-      fontSize: theme.titleSize + 4,
+      color: design.foreground,
+      fontSize: design.titleSize + 4,
       fontWeight: '600',
       letterSpacing: -0.6,
     },
     clock: {
       ...timeText,
-      color: theme.foreground,
-      fontSize: theme.titleSize + 4,
+      color: design.foreground,
+      fontSize: design.titleSize + 4,
       fontWeight: '600',
       letterSpacing: -0.6,
     },
     delay: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 12,
       fontWeight: '500',
     },
@@ -556,10 +556,10 @@ function describeLooks(theme: Theme) {
       width: 7,
       height: 7,
       borderRadius: 4,
-      backgroundColor: theme.destructive,
+      backgroundColor: design.destructive,
     },
     lateText: {
-      color: theme.foreground,
+      color: design.foreground,
       fontWeight: '700',
     },
     row: {
@@ -571,14 +571,14 @@ function describeLooks(theme: Theme) {
     },
     time: {
       ...timeText,
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 14,
       lineHeight: 20,
       fontWeight: '600',
     },
     oldTime: {
       ...timeText,
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 12,
       lineHeight: 20,
     },
@@ -589,8 +589,8 @@ function describeLooks(theme: Theme) {
       flex: 1,
     },
     title: {
-      color: theme.foreground,
-      fontSize: theme.bodySize - 1,
+      color: design.foreground,
+      fontSize: design.bodySize - 1,
       lineHeight: 20,
       fontWeight: '500',
     },
@@ -598,18 +598,18 @@ function describeLooks(theme: Theme) {
       fontWeight: '700',
     },
     skippedTitle: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 13,
       lineHeight: 20,
     },
     description: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 12,
       lineHeight: 18,
       flexShrink: 1,
     },
     quiet: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
     },
     track: {
       position: 'absolute',
@@ -617,7 +617,7 @@ function describeLooks(theme: Theme) {
       // No left or start: it sits at the reading side, also right to left.
       marginHorizontal: trackStart - 0.5,
       width: 1,
-      backgroundColor: theme.switchTrack,
+      backgroundColor: design.switchTrack,
     },
     done: {
       position: 'absolute',
@@ -625,7 +625,7 @@ function describeLooks(theme: Theme) {
       marginHorizontal: trackStart - 2,
       width: 4,
       borderRadius: 2,
-      backgroundColor: theme.foreground,
+      backgroundColor: design.foreground,
     },
     latePiece: {
       position: 'absolute',
@@ -633,14 +633,14 @@ function describeLooks(theme: Theme) {
       marginHorizontal: trackStart - 2,
       width: 4,
       borderRadius: 2,
-      backgroundColor: theme.destructive,
+      backgroundColor: design.destructive,
     },
     lateNote: {
       position: 'absolute',
       bottom: 3,
       marginHorizontal: TIME_WIDTH + TRACK_WIDTH,
       width: 130,
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 11,
       fontWeight: '600',
     },
@@ -654,15 +654,15 @@ function describeLooks(theme: Theme) {
       height: 10,
       borderRadius: 5,
       borderWidth: 2,
-      borderColor: theme.switchTrack,
-      backgroundColor: theme.background,
+      borderColor: design.switchTrack,
+      backgroundColor: design.background,
     },
     dotUpcoming: {
-      borderColor: theme.foreground,
+      borderColor: design.foreground,
     },
     dotDone: {
-      borderColor: theme.foreground,
-      backgroundColor: theme.foreground,
+      borderColor: design.foreground,
+      backgroundColor: design.foreground,
     },
     dotSkipped: {
       width: 6,
@@ -680,8 +680,8 @@ function describeLooks(theme: Theme) {
       height: 26,
       borderRadius: 13,
       borderWidth: 3,
-      borderColor: theme.background,
-      backgroundColor: theme.primary,
+      borderColor: design.background,
+      backgroundColor: design.primary,
       alignItems: 'center',
       justifyContent: 'center',
       boxShadow: '0 3px 10px rgba(0, 0, 0, 0.28)',
@@ -690,7 +690,7 @@ function describeLooks(theme: Theme) {
       width: 6,
       height: 6,
       borderRadius: 3,
-      backgroundColor: theme.primaryForeground,
+      backgroundColor: design.primaryForeground,
     },
     strip: {
       height: 26,
@@ -702,7 +702,7 @@ function describeLooks(theme: Theme) {
       start: 0,
       end: 0,
       height: 1,
-      backgroundColor: theme.switchTrack,
+      backgroundColor: design.switchTrack,
     },
     stripLateLine: {
       position: 'absolute',
@@ -713,14 +713,14 @@ function describeLooks(theme: Theme) {
     stripLate: {
       height: 4,
       borderRadius: 2,
-      backgroundColor: theme.destructive,
+      backgroundColor: design.destructive,
     },
     stripDone: {
       position: 'absolute',
       top: 11,
       height: 4,
       borderRadius: 2,
-      backgroundColor: theme.foreground,
+      backgroundColor: design.foreground,
     },
     stripDotLine: {
       position: 'absolute',
@@ -754,14 +754,14 @@ function describeLooks(theme: Theme) {
       alignItems: 'flex-end',
     },
     endTitle: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 12,
       lineHeight: 18,
       fontWeight: '500',
     },
     endTime: {
       ...timeText,
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 12,
       lineHeight: 18,
     },

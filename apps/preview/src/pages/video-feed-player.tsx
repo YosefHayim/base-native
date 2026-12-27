@@ -1,9 +1,5 @@
-import {
-  type ClipState,
-  type FeedClip,
-  VideoFeed,
-} from 'base-native/video-feed'
 import { useEffect, useState } from 'react'
+import { type ClipState, type FeedClip, VideoFeed } from 'touchmade/video-feed'
 
 import copy from '@/copy/video-feed.json'
 

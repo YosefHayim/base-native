@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { MovingNumber, type NumberEffect } from './moving-number'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 import { useWords } from './use-words'
 
 // The app's list of words knows the words of the controls it uses, and no others.
@@ -225,24 +225,24 @@ function useMillisecondsLeft(
   return millisecondsLeft
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     boxes: {
       flexDirection: 'row',
       flexWrap: 'wrap',
-      gap: theme.actionGap,
+      gap: design.actionGap,
     },
     line: {
       flexDirection: 'row',
       flexWrap: 'wrap',
-      columnGap: theme.actionGap,
+      columnGap: design.actionGap,
     },
     box: {
       alignItems: 'center',
       justifyContent: 'center',
-      borderRadius: theme.radiusLarge,
+      borderRadius: design.radiusLarge,
       borderCurve: 'continuous',
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
     boxSmall: {
       minWidth: 58,
@@ -260,7 +260,7 @@ function describeLooks(theme: Theme) {
       paddingVertical: 18,
     },
     figure: {
-      color: theme.foreground,
+      color: design.foreground,
       fontWeight: '600',
       fontVariant: ['tabular-nums'],
     },
@@ -279,7 +279,7 @@ function describeLooks(theme: Theme) {
       letterSpacing: -1,
     },
     caption: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
     },
     captionSmall: {
       fontSize: 11,
@@ -298,7 +298,7 @@ function describeLooks(theme: Theme) {
       gap: 1,
     },
     suffix: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
     },
     wordSmall: {
       fontSize: 13,

@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { EmojiPicker } from 'base-native/emoji-picker'
 import { expect } from 'storybook/test'
+import { EmojiPicker } from 'touchmade/emoji-picker'
 
 import copy from '@/copy/emoji-picker.json'
 import { EmojiPickerShowcase } from '@/pages/emoji-picker-showcase'

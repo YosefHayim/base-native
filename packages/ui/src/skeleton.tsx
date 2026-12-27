@@ -1,11 +1,10 @@
 import type { ReactNode } from 'react'
 import { type StyleProp, StyleSheet, type ViewStyle } from 'react-native'
-
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { EndlessMove } from './endless-move'
 import type { MoveStop } from './endless-move-stops'
 import { Entrance, type EntrancePreset } from './entrance'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'
 
 interface SkeletonProps {
@@ -38,11 +37,11 @@ function pickPulse(isMotionReduced: boolean) {
   return pulse
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     plate: {
-      backgroundColor: theme.secondary,
-      borderRadius: theme.radiusMedium,
+      backgroundColor: design.secondary,
+      borderRadius: design.radiusMedium,
     },
   })
 

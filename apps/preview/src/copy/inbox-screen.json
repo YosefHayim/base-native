@@ -22,9 +22,9 @@
     "nothing": "Nothing found",
     "nothingLine": "And how to find it"
   },
-  "installCommand": "npx base-native add inbox-screen",
-  "manualImport": "import { InboxScreen } from 'base-native/inbox-screen'",
-  "codeSample": "import {\n  type InboxConversation,\n  InboxScreen,\n} from 'base-native/inbox-screen'\nimport { useSafeAreaInsets } from 'react-native-safe-area-context'\n\nconst conversations: InboxConversation[] = [\n  {\n    id: 'noa',\n    name: 'Noa Levi',\n    lastMessage: 'Shall we glaze on Thursday?',\n    time: '09:12',\n    unreadCount: 2,\n    presence: 'online',\n  },\n  {\n    id: 'studio',\n    name: 'Studio friends',\n    lastAuthor: 'Maya',\n    lastMessage: 'The kiln is still warm',\n    time: '08:40',\n    pinned: true,\n  },\n]\n\nexport function MessagesPage() {\n  const insets = useSafeAreaInsets()\n\n  function openConversation(conversationId: string) {\n    router.push(`/messages/${conversationId}`)\n  }\n\n  return (\n    <InboxScreen\n      conversations={conversations}\n      insets={insets}\n      onArchive={messages.archive}\n      onOpen={openConversation}\n      onPinnedChange={messages.setPinned}\n      onReadChange={messages.setRead}\n      onUndoArchive={messages.bringBack}\n    />\n  )\n}",
+  "installCommand": "npx touchmade add inbox-screen",
+  "manualImport": "import { InboxScreen } from 'touchmade/inbox-screen'",
+  "codeSample": "import { useSafeAreaInsets } from 'react-native-safe-area-context'\nimport {\n  type InboxConversation,\n  InboxScreen,\n} from 'touchmade/inbox-screen'\n\nconst conversations: InboxConversation[] = [\n  {\n    id: 'noa',\n    name: 'Noa Levi',\n    lastMessage: 'Shall we glaze on Thursday?',\n    time: '09:12',\n    unreadCount: 2,\n    presence: 'online',\n  },\n  {\n    id: 'studio',\n    name: 'Studio friends',\n    lastAuthor: 'Maya',\n    lastMessage: 'The kiln is still warm',\n    time: '08:40',\n    pinned: true,\n  },\n]\n\nexport function MessagesPage() {\n  const insets = useSafeAreaInsets()\n\n  function openConversation(conversationId: string) {\n    router.push(`/messages/${conversationId}`)\n  }\n\n  return (\n    <InboxScreen\n      conversations={conversations}\n      insets={insets}\n      onArchive={messages.archive}\n      onOpen={openConversation}\n      onPinnedChange={messages.setPinned}\n      onReadChange={messages.setRead}\n      onUndoArchive={messages.bringBack}\n    />\n  )\n}",
   "api": [
     {
       "name": "conversations",

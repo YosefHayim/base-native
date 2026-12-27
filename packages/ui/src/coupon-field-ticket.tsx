@@ -5,11 +5,10 @@ import {
   View,
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
-
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Icon } from './icon'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
 interface CouponTicketProps {
   code: string
@@ -76,7 +75,7 @@ export function CouponTicket({
 // A bite out of the paper above and below, and the holes between them. The two
 // other pieces of the ticket can grow with large letters, so this one can too.
 function TicketSeam() {
-  const theme = useTheme()
+  const design = useDesign()
   const looks = useLooks(describeLooks)
 
   return (
@@ -84,7 +83,7 @@ function TicketSeam() {
       <Svg height={BITE_RADIUS} width={SEAM_WIDTH}>
         <Path
           d={`M0 0 A${BITE_RADIUS} ${BITE_RADIUS} 0 0 0 ${SEAM_WIDTH} 0 V${BITE_RADIUS} H0 Z`}
-          fill={theme.secondary}
+          fill={design.secondary}
         />
       </Svg>
 
@@ -97,7 +96,7 @@ function TicketSeam() {
       <Svg height={BITE_RADIUS} width={SEAM_WIDTH}>
         <Path
           d={`M0 ${BITE_RADIUS} A${BITE_RADIUS} ${BITE_RADIUS} 0 0 1 ${SEAM_WIDTH} ${BITE_RADIUS} V0 H0 Z`}
-          fill={theme.secondary}
+          fill={design.secondary}
         />
       </Svg>
     </View>
@@ -109,7 +108,7 @@ const SEAM_WIDTH = BITE_RADIUS * 2
 const HOLES = [1, 2, 3, 4, 5, 6]
 const TOUCH_SIDE = 44
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     ticket: {
       flexDirection: 'row',
@@ -119,9 +118,9 @@ function describeLooks(theme: Theme) {
       width: 46,
       alignItems: 'center',
       justifyContent: 'center',
-      borderStartStartRadius: theme.radiusLarge,
-      borderEndStartRadius: theme.radiusLarge,
-      backgroundColor: theme.secondary,
+      borderStartStartRadius: design.radiusLarge,
+      borderEndStartRadius: design.radiusLarge,
+      backgroundColor: design.secondary,
     },
     seam: {
       width: SEAM_WIDTH,
@@ -130,13 +129,13 @@ function describeLooks(theme: Theme) {
       flex: 1,
       alignItems: 'center',
       justifyContent: 'space-evenly',
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
     hole: {
       width: 2,
       height: 4,
       borderRadius: 1,
-      backgroundColor: theme.switchTrack,
+      backgroundColor: design.switchTrack,
     },
     body: {
       flex: 1,
@@ -144,9 +143,9 @@ function describeLooks(theme: Theme) {
       alignItems: 'center',
       paddingStart: 8,
       paddingEnd: 4,
-      borderStartEndRadius: theme.radiusLarge,
-      borderEndEndRadius: theme.radiusLarge,
-      backgroundColor: theme.secondary,
+      borderStartEndRadius: design.radiusLarge,
+      borderEndEndRadius: design.radiusLarge,
+      backgroundColor: design.secondary,
     },
     words: {
       flex: 1,
@@ -155,25 +154,25 @@ function describeLooks(theme: Theme) {
       paddingEnd: 4,
     },
     code: {
-      color: theme.secondaryForeground,
-      fontSize: theme.labelSize,
+      color: design.secondaryForeground,
+      fontSize: design.labelSize,
       fontWeight: '600',
       letterSpacing: 0.6,
       lineHeight: 20,
     },
     savings: {
-      color: theme.secondaryForeground,
-      fontSize: theme.labelSize,
+      color: design.secondaryForeground,
+      fontSize: design.labelSize,
       fontVariant: ['tabular-nums'],
       lineHeight: 20,
     },
     description: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 13,
       lineHeight: 18,
     },
     problem: {
-      color: theme.destructive,
+      color: design.destructive,
       fontSize: 13,
       lineHeight: 18,
     },
@@ -182,10 +181,10 @@ function describeLooks(theme: Theme) {
       height: TOUCH_SIDE,
       alignItems: 'center',
       justifyContent: 'center',
-      borderRadius: theme.radiusMedium,
+      borderRadius: design.radiusMedium,
     },
     pressed: {
-      backgroundColor: theme.secondaryPressed,
+      backgroundColor: design.secondaryPressed,
     },
   })
 

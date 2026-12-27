@@ -9,6 +9,8 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Text } from './text'
 import {
@@ -36,8 +38,6 @@ import {
   type EditorLabels,
   englishTextEditorsWords,
 } from './text-editors-words'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useEditorWriting } from './use-editor-writing'
 import { useWords } from './use-words'
 
@@ -318,7 +318,7 @@ export function TextEditorTooltip({
 
 function EditorButton({ name }: EditorButtonProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const share = useEditorShare()
   const isActive = isButtonOn(name, share)
   const isDisabled = isButtonDisabled(name, share)
@@ -352,7 +352,7 @@ function EditorButton({ name }: EditorButtonProps) {
       {function showFace(state) {
         return (
           <View style={pickFaceLook(state)}>
-            <EditorIcon color={theme.foreground} name={name} />
+            <EditorIcon color={design.foreground} name={name} />
           </View>
         )
       }}
@@ -443,27 +443,27 @@ type Looks = ReturnType<typeof describeLooks>
 
 const TOUCH_SIZE = 44
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     // Without overflow hidden: with it an iPhone rebuilds the view when the ring
     // appears, and the field loses the keyboard at once.
     root: {
       width: '100%',
       borderWidth: 1,
-      borderColor: theme.border,
-      borderRadius: theme.radiusLarge,
+      borderColor: design.border,
+      borderRadius: design.radiusLarge,
       borderCurve: 'continuous',
-      backgroundColor: theme.card,
+      backgroundColor: design.card,
     },
     rootFocused: {
-      borderColor: theme.ring,
+      borderColor: design.ring,
       boxShadow: [
         {
           offsetX: 0,
           offsetY: 0,
           blurRadius: 0,
-          spreadDistance: theme.focusRingWidth,
-          color: theme.focusRing,
+          spreadDistance: design.focusRingWidth,
+          color: design.focusRing,
         },
       ],
     },
@@ -488,7 +488,7 @@ function describeLooks(theme: Theme) {
     toolbarStatic: {
       paddingHorizontal: 4,
       borderBottomWidth: 1,
-      borderColor: theme.border,
+      borderColor: design.border,
     },
     toolbarFloating: {
       maxWidth: '100%',
@@ -497,11 +497,11 @@ function describeLooks(theme: Theme) {
       marginBottom: 12,
       paddingHorizontal: 4,
       borderWidth: 1,
-      borderColor: theme.border,
-      borderRadius: theme.radiusPanel,
+      borderColor: design.border,
+      borderRadius: design.radiusPanel,
       borderCurve: 'continuous',
-      backgroundColor: theme.card,
-      boxShadow: theme.panelShadow,
+      backgroundColor: design.card,
+      boxShadow: design.panelShadow,
     },
     buttonGroup: {
       flexDirection: 'row',
@@ -517,20 +517,20 @@ function describeLooks(theme: Theme) {
       height: 34,
       alignItems: 'center',
       justifyContent: 'center',
-      borderRadius: theme.radiusMedium,
+      borderRadius: design.radiusMedium,
       borderCurve: 'continuous',
     },
     buttonHovered: {
-      backgroundColor: theme.accent,
+      backgroundColor: design.accent,
     },
     buttonActive: {
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
     buttonPressed: {
-      backgroundColor: theme.secondaryPressed,
+      backgroundColor: design.secondaryPressed,
     },
     buttonDisabled: {
-      backgroundColor: theme.transparent,
+      backgroundColor: design.transparent,
       opacity: 0.35,
     },
     tooltip: {
@@ -538,11 +538,11 @@ function describeLooks(theme: Theme) {
       marginTop: 8,
       paddingHorizontal: 4,
       borderWidth: 1,
-      borderColor: theme.border,
-      borderRadius: theme.radiusMedium,
+      borderColor: design.border,
+      borderRadius: design.radiusMedium,
       borderCurve: 'continuous',
-      backgroundColor: theme.card,
-      boxShadow: theme.panelShadow,
+      backgroundColor: design.card,
+      boxShadow: design.panelShadow,
     },
     tooltipHeading: {
       flexDirection: 'row',
@@ -552,13 +552,13 @@ function describeLooks(theme: Theme) {
       paddingTop: 10,
     },
     tooltipTitle: {
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
       fontWeight: '600',
     },
     tooltipHint: {
       flex: 1,
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 12,
     },
   })

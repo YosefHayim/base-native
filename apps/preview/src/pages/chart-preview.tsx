@@ -1,3 +1,11 @@
+import { useState } from 'react'
+import {
+  Pressable,
+  type StyleProp,
+  StyleSheet,
+  View,
+  type ViewStyle,
+} from 'react-native'
 import {
   Chart,
   ChartBars,
@@ -11,16 +19,8 @@ import {
   ChartStyle,
   ChartTooltip,
   ChartTooltipContent,
-} from 'base-native/chart'
-import { theme } from 'base-native/theme'
-import { useState } from 'react'
-import {
-  Pressable,
-  type StyleProp,
-  StyleSheet,
-  View,
-  type ViewStyle,
-} from 'react-native'
+} from 'touchmade/chart'
+import { design } from 'touchmade/design'
 import copy from '@/copy/chart.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
@@ -37,21 +37,21 @@ const chartSeries = {
 const looks = StyleSheet.create({
   sample: {
     width: '100%',
-    gap: theme.dialogGap,
+    gap: design.dialogGap,
   },
   plot: {
     flex: 1,
     justifyContent: 'flex-end',
-    gap: theme.captionGap,
+    gap: design.captionGap,
   },
   bars: {
     flexDirection: 'row',
     alignItems: 'flex-end',
-    gap: theme.dialogGap,
+    gap: design.dialogGap,
   },
   bar: {
-    width: theme.controlHeight,
-    backgroundColor: theme.primary,
+    width: design.controlHeight,
+    backgroundColor: design.primary,
   },
   shortBar: {
     height: shortBarHeight,

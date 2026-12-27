@@ -1,6 +1,6 @@
-import { ExpandingCard } from 'base-native/expanding-card'
-import { theme } from 'base-native/theme'
 import { StyleSheet, Text } from 'react-native'
+import { design } from 'touchmade/design'
+import { ExpandingCard } from 'touchmade/expanding-card'
 
 import copy from '@/copy/expanding-card.json'
 import { MadeiraPicture } from '@/pages/expanding-card-pictures'
@@ -26,7 +26,7 @@ const looks = StyleSheet.create({
     alignSelf: 'center',
   },
   words: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 17,
     lineHeight: 26,
   },

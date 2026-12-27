@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { Masonry } from 'base-native/masonry'
 import { StyleSheet, Text } from 'react-native'
 import { expect, waitFor } from 'storybook/test'
+import { Masonry } from 'touchmade/masonry'
 
 import copy from '@/copy/masonry.json'
 import { MasonryShowcase } from '@/pages/masonry-showcase'

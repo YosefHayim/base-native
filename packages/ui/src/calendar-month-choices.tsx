@@ -10,10 +10,10 @@ import {
   writePeriodKey,
 } from './calendar-periods'
 import { writeMonthAndYear, writeShortMonth, writeYear } from './calendar-words'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { useLocale } from './locale'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 
 interface CalendarMonthChoicesProps {
   page: CalendarPage
@@ -146,39 +146,39 @@ function groupIntoRows(dates: readonly Date[]): readonly (readonly Date[])[] {
   return rows
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     row: {
       alignItems: 'center',
       flex: 1,
       flexDirection: 'row',
-      gap: theme.captionGap,
+      gap: design.captionGap,
     },
     choice: {
       alignItems: 'center',
-      borderRadius: theme.radiusMedium,
+      borderRadius: design.radiusMedium,
       flex: 1,
-      height: theme.controlHeight,
+      height: design.controlHeight,
       justifyContent: 'center',
     },
     shownChoice: {
-      backgroundColor: theme.primary,
+      backgroundColor: design.primary,
     },
     disabledChoice: {
-      opacity: theme.disabledOpacity,
+      opacity: design.disabledOpacity,
     },
     label: {
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
     },
     disabledLabel: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
     },
     shownLabel: {
-      color: theme.primaryForeground,
+      color: design.primaryForeground,
     },
     todayMark: {
-      backgroundColor: theme.primaryInk,
+      backgroundColor: design.primaryInk,
       borderRadius: 2,
       bottom: 5,
       height: 4,
@@ -186,7 +186,7 @@ function describeLooks(theme: Theme) {
       width: 4,
     },
     shownTodayMark: {
-      backgroundColor: theme.primaryForeground,
+      backgroundColor: design.primaryForeground,
     },
   })
 

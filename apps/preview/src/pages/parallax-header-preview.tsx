@@ -1,16 +1,16 @@
 import {
-  ParallaxHeader,
-  ParallaxHeaderPicture,
-  useParallax,
-} from 'base-native/parallax-header'
-import { theme } from 'base-native/theme'
-import {
   FlatList,
   type ListRenderItemInfo,
   StyleSheet,
   Text,
   View,
 } from 'react-native'
+import { design } from 'touchmade/design'
+import {
+  ParallaxHeader,
+  ParallaxHeaderPicture,
+  useParallax,
+} from 'touchmade/parallax-header'
 
 import copy from '@/copy/parallax-header.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
@@ -131,7 +131,7 @@ const looks = StyleSheet.create({
     height: 340,
     overflow: 'hidden',
     borderWidth: 1,
-    borderColor: theme.border,
+    borderColor: design.border,
     borderRadius: 14,
     borderCurve: 'continuous',
   },
@@ -146,15 +146,15 @@ const looks = StyleSheet.create({
     marginHorizontal: 20,
     paddingVertical: 13,
     borderBottomWidth: 1,
-    borderBottomColor: theme.border,
+    borderBottomColor: design.border,
   },
   length: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 14,
     lineHeight: 22,
   },
   words: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 15,
     lineHeight: 22,
   },

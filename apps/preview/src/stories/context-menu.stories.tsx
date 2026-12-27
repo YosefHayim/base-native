@@ -1,4 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
+import { useState } from 'react'
+import { StyleSheet, Text } from 'react-native'
+import { expect, screen } from 'storybook/test'
 import {
   ContextMenu,
   ContextMenuCheckboxItem,
@@ -15,11 +18,8 @@ import {
   ContextMenuSubContent,
   ContextMenuSubTrigger,
   ContextMenuTrigger,
-} from 'base-native/context-menu'
-import { theme } from 'base-native/theme'
-import { useState } from 'react'
-import { StyleSheet, Text } from 'react-native'
-import { expect, screen } from 'storybook/test'
+} from 'touchmade/context-menu'
+import { design } from 'touchmade/design'
 
 import copy from '@/copy/context-menu.json'
 import { ContextMenuPreview } from '@/pages/context-menu-preview'
@@ -32,16 +32,16 @@ const looks = StyleSheet.create({
   row: {
     width: '100%',
     justifyContent: 'center',
-    minHeight: theme.controlHeightLarge,
-    paddingHorizontal: theme.buttonPaddingSmall,
+    minHeight: design.controlHeightLarge,
+    paddingHorizontal: design.buttonPaddingSmall,
     borderWidth: rowBorderWidth,
-    borderColor: theme.border,
-    borderRadius: theme.radiusMedium,
-    backgroundColor: theme.background,
+    borderColor: design.border,
+    borderRadius: design.radiusMedium,
+    backgroundColor: design.background,
   },
   rowLabel: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
+    color: design.foreground,
+    fontSize: design.labelSize,
   },
 })
 

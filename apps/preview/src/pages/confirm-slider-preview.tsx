@@ -1,13 +1,13 @@
-import { Button } from 'base-native/button'
+import { useEffect, useState } from 'react'
+import { StyleSheet, Text, View } from 'react-native'
+import { Button } from 'touchmade/button'
 import {
   ConfirmSlider,
   type ConfirmSliderGesture,
   type ConfirmSliderVariant,
-} from 'base-native/confirm-slider'
-import { DirectionProvider } from 'base-native/direction'
-import { theme } from 'base-native/theme'
-import { useEffect, useState } from 'react'
-import { StyleSheet, Text, View } from 'react-native'
+} from 'touchmade/confirm-slider'
+import { design } from 'touchmade/design'
+import { DirectionProvider } from 'touchmade/direction'
 
 import copy from '@/copy/confirm-slider.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
@@ -263,17 +263,17 @@ const looks = StyleSheet.create({
     justifyContent: 'center',
   },
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 16,
     fontWeight: '600',
     textAlign: 'center',
   },
   quiet: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 14,
     lineHeight: 20,
   },
   failed: {
-    color: theme.destructive,
+    color: design.destructive,
   },
 })

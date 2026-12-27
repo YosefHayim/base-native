@@ -41,9 +41,9 @@
   "disabledApi": "disabled",
   "disabledLabel": "Seats in the plan",
   "disabledNote": "Your admin can change this",
-  "installCommand": "npx base-native add number-field",
-  "manualImport": "import { NumberField } from 'base-native/number-field'",
-  "codeSample": "import { NumberField } from 'base-native/number-field'\nimport { useState } from 'react'\n\nexport function GuestsField() {\n  const [guests, setGuests] = useState<number | null>(2)\n\n  return (\n    <NumberField\n      label=\"Guests\"\n      min={1}\n      max={8}\n      value={guests}\n      onValueChange={setGuests}\n    />\n  )\n}",
+  "installCommand": "npx touchmade add number-field",
+  "manualImport": "import { NumberField } from 'touchmade/number-field'",
+  "codeSample": "import { useState } from 'react'\nimport { NumberField } from 'touchmade/number-field'\n\nexport function GuestsField() {\n  const [guests, setGuests] = useState<number | null>(2)\n\n  return (\n    <NumberField\n      label=\"Guests\"\n      min={1}\n      max={8}\n      value={guests}\n      onValueChange={setGuests}\n    />\n  )\n}",
   "api": [
     {
       "name": "label",
@@ -143,7 +143,7 @@
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "How it appears. Default: the theme, or else rise."
+      "notes": "How it appears. Default: the design, or else rise."
     }
   ]
 }

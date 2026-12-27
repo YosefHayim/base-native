@@ -1,6 +1,6 @@
-import { Separator } from 'base-native/separator'
-import { theme } from 'base-native/theme'
 import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { Separator } from 'touchmade/separator'
 
 export function SeparatorSample() {
   return (
@@ -15,10 +15,10 @@ export function SeparatorSample() {
 const looks = StyleSheet.create({
   plate: {
     alignSelf: 'stretch',
-    gap: theme.dialogGap,
+    gap: design.dialogGap,
   },
   words: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
+    color: design.foreground,
+    fontSize: design.labelSize,
   },
 })

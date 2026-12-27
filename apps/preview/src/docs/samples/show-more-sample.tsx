@@ -1,4 +1,4 @@
-import { ShowMore } from 'base-native/show-more'
+import { ShowMore } from 'touchmade/show-more'
 
 import copy from '@/copy/show-more.json'
 

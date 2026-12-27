@@ -1,5 +1,4 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { CheckoutScreen, type PaymentAnswer } from 'base-native/checkout-screen'
 import { useState } from 'react'
 import {
   AccessibilityInfo,
@@ -9,6 +8,7 @@ import {
   View,
 } from 'react-native'
 import { expect, fn, mocked, spyOn, waitFor } from 'storybook/test'
+import { CheckoutScreen, type PaymentAnswer } from 'touchmade/checkout-screen'
 
 import shop from '@/copy/buying-flow.json'
 

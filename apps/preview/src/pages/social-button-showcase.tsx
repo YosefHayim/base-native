@@ -1,11 +1,8 @@
-import { Button } from 'base-native/button'
-import {
-  SocialButton,
-  type SocialButtonStatus,
-} from 'base-native/social-button'
-import { theme } from 'base-native/theme'
 import { useEffect, useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
+import { SocialButton, type SocialButtonStatus } from 'touchmade/social-button'
 
 import copy from '@/copy/social-button.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
@@ -150,13 +147,13 @@ const looks = StyleSheet.create({
     gap: 6,
   },
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
     letterSpacing: -0.4,
   },
   line: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 15,
     lineHeight: 22,
   },

@@ -1,4 +1,4 @@
-import { type Seat, SeatMap, type SeatRow } from 'base-native/seat-map'
+import { type Seat, SeatMap, type SeatRow } from 'touchmade/seat-map'
 
 import copy from '@/copy/seat-map.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

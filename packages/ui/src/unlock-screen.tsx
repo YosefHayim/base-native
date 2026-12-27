@@ -9,18 +9,18 @@ import {
 import Svg, { Path } from 'react-native-svg'
 import { Announcement } from './announcement'
 import { Avatar } from './avatar'
+import type { Design } from './design'
+import {
+  prepareLooks,
+  useDesign,
+  useLooks,
+  useVibration,
+} from './design-provider'
 import { Icon } from './icon'
 import { NumberKeypad } from './number-keypad'
 import { ScreenButton } from './screen-button'
 import { ScreenFrame, type ScreenInsets } from './screen-frame'
 import { Text } from './text'
-import type { Theme } from './theme'
-import {
-  prepareLooks,
-  useLooks,
-  useTheme,
-  useVibration,
-} from './theme-provider'
 import { type UnlockMoment, UnlockRing } from './unlock-screen-ring'
 import {
   englishUnlockScreenWords,
@@ -306,8 +306,8 @@ interface KindSignProps {
 }
 
 function KindSign({ kind }: KindSignProps) {
-  const theme = useTheme()
-  const color = theme.primaryForeground
+  const design = useDesign()
+  const color = design.primaryForeground
 
   if (kind == 'fingerprint') {
     return <Icon color={color} height={20} name="fingerprint" width={20} />
@@ -336,25 +336,25 @@ function KindSign({ kind }: KindSignProps) {
   )
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     heading: {
       gap: 8,
     },
     title: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 30,
       fontWeight: '700',
       letterSpacing: -0.8,
       lineHeight: 36,
     },
     line: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 16,
       lineHeight: 23,
     },
     problem: {
-      color: theme.destructive,
+      color: design.destructive,
     },
     link: {
       minHeight: 44,
@@ -362,7 +362,7 @@ function describeLooks(theme: Theme) {
       justifyContent: 'center',
     },
     linkWords: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 15,
       fontWeight: '600',
     },

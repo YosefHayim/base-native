@@ -79,9 +79,9 @@
   "sampleTime": { "text": "at 21:40" },
   "sampleMiddle": ", ",
   "samplePier": { "text": "maybe from pier 3" },
-  "installCommand": "npx base-native add confidence-text",
-  "manualImport": "import { ConfidenceText } from 'base-native/confidence-text'",
-  "codeSample": "import {\n  type ConfidencePart,\n  ConfidenceText,\n} from 'base-native/confidence-text'\n\nconst answer: ConfidencePart[] = [\n  { text: 'The last ferry leaves the island ' },\n  {\n    text: 'at 21:40',\n    confidence: 'unsure',\n    reason: 'Two timetables disagree: 21:40 and 22:10.',\n    howToCheck: 'Call the harbour office.',\n  },\n  { text: '.' },\n]\n\nexport function FerryAnswer() {\n  function callHarbour(partIndex: number) {\n    console.log(answer[partIndex])\n  }\n\n  return <ConfidenceText onCheck={callHarbour} parts={answer} />\n}",
+  "installCommand": "npx touchmade add confidence-text",
+  "manualImport": "import { ConfidenceText } from 'touchmade/confidence-text'",
+  "codeSample": "import {\n  type ConfidencePart,\n  ConfidenceText,\n} from 'touchmade/confidence-text'\n\nconst answer: ConfidencePart[] = [\n  { text: 'The last ferry leaves the island ' },\n  {\n    text: 'at 21:40',\n    confidence: 'unsure',\n    reason: 'Two timetables disagree: 21:40 and 22:10.',\n    howToCheck: 'Call the harbour office.',\n  },\n  { text: '.' },\n]\n\nexport function FerryAnswer() {\n  function callHarbour(partIndex: number) {\n    console.log(answer[partIndex])\n  }\n\n  return <ConfidenceText onCheck={callHarbour} parts={answer} />\n}",
   "api": [
     {
       "name": "parts",

@@ -1,5 +1,5 @@
-import type { SeatRow } from 'base-native/seat-map'
-import { SeatMap } from 'base-native/seat-map'
+import type { SeatRow } from 'touchmade/seat-map'
+import { SeatMap } from 'touchmade/seat-map'
 
 const rows: SeatRow[] = ['A', 'B', 'C'].map(function buildRow(rowName) {
   const seats = ['1', '2', '3', '4', '5'].map(function buildSeat(label) {

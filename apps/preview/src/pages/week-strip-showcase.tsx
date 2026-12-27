@@ -1,8 +1,8 @@
-import { Button, type ButtonVariant } from 'base-native/button'
-import { theme } from 'base-native/theme'
-import { WeekStrip } from 'base-native/week-strip'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { Button, type ButtonVariant } from 'touchmade/button'
+import { design } from 'touchmade/design'
+import { WeekStrip } from 'touchmade/week-strip'
 
 import copy from '@/copy/week-strip.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
@@ -111,7 +111,7 @@ function formatClasses(count: number) {
 
 const looks = StyleSheet.create({
   title: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
     fontWeight: '500',
     paddingStart: 6,
@@ -126,11 +126,11 @@ const looks = StyleSheet.create({
     gap: 12,
     paddingHorizontal: 6,
     borderTopWidth: 1,
-    borderTopColor: theme.border,
+    borderTopColor: design.border,
   },
   time: {
     width: 44,
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 14,
     fontWeight: '600',
     fontVariant: ['tabular-nums'],
@@ -140,20 +140,20 @@ const looks = StyleSheet.create({
     gap: 2,
   },
   name: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 14,
     fontWeight: '500',
   },
   teacher: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 12,
   },
   rest: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 14,
     paddingVertical: 50,
     textAlign: 'center',
     borderTopWidth: 1,
-    borderTopColor: theme.border,
+    borderTopColor: design.border,
   },
 })

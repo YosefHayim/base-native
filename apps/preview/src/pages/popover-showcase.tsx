@@ -1,4 +1,7 @@
-import { Button } from 'base-native/button'
+import { useState } from 'react'
+import { StyleSheet, Text, View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
 import {
   Popover,
   PopoverContent,
@@ -6,10 +9,7 @@ import {
   PopoverHeader,
   PopoverTitle,
   PopoverTrigger,
-} from 'base-native/popover'
-import { theme } from 'base-native/theme'
-import { useState } from 'react'
-import { StyleSheet, Text, View } from 'react-native'
+} from 'touchmade/popover'
 
 import copy from '@/copy/popover.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
@@ -77,11 +77,11 @@ const looks = StyleSheet.create({
     gap: 4,
   },
   line: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
   },
   share: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 28,
     fontWeight: '600',
     letterSpacing: -0.6,
@@ -89,15 +89,15 @@ const looks = StyleSheet.create({
   },
   trigger: {
     justifyContent: 'center',
-    height: theme.controlHeight,
-    paddingHorizontal: theme.buttonPaddingHorizontal,
+    height: design.controlHeight,
+    paddingHorizontal: design.buttonPaddingHorizontal,
     borderWidth: 1,
-    borderColor: theme.border,
-    borderRadius: theme.radiusMedium,
+    borderColor: design.border,
+    borderRadius: design.radiusMedium,
   },
   triggerWords: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
+    color: design.foreground,
+    fontSize: design.labelSize,
     fontWeight: '500',
   },
   card: {

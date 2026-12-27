@@ -1,5 +1,5 @@
-import { theme } from 'base-native/theme'
 import { StyleSheet, Text, type TextStyle, View } from 'react-native'
+import { design } from 'touchmade/design'
 
 import en from '../en.json'
 import { type CodePiece, type CodeTone, readCodePieces } from './code-pieces'
@@ -64,25 +64,25 @@ const looks = StyleSheet.create({
     paddingVertical: 5,
   },
   code: {
-    color: theme.codePlain,
+    color: design.codePlain,
     fontFamily: pickCodeFont(),
     fontSize: 13,
     lineHeight: 22,
   },
   codePlain: {
-    color: theme.codePlain,
+    color: design.codePlain,
   },
   codeKeyword: {
-    color: theme.codeKeyword,
+    color: design.codeKeyword,
   },
   codeString: {
-    color: theme.codeString,
+    color: design.codeString,
   },
   codeComponent: {
-    color: theme.codeComponent,
+    color: design.codeComponent,
   },
   codeName: {
-    color: theme.codeName,
+    color: design.codeName,
   },
 })
 

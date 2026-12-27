@@ -1,4 +1,4 @@
-import type { TimelineTask } from 'base-native/project-timeline'
+import type { TimelineTask } from 'touchmade/project-timeline'
 
 import copy from '@/copy/project-timeline.json'
 

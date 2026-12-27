@@ -60,6 +60,6 @@ jobs:
 
       - run: pnpm test
 
-      - name: Publish base-native
+      - name: Publish touchmade
         working-directory: packages/ui
         run: npm publish --access public

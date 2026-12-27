@@ -1,5 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { Button } from 'base-native/button'
+import { StyleSheet, Text } from 'react-native'
+import { expect, waitFor } from 'storybook/test'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
 import {
   Empty,
   EmptyContent,
@@ -7,10 +10,7 @@ import {
   EmptyHeader,
   EmptyMedia,
   EmptyTitle,
-} from 'base-native/empty'
-import { theme } from 'base-native/theme'
-import { StyleSheet, Text } from 'react-native'
-import { expect, waitFor } from 'storybook/test'
+} from 'touchmade/empty'
 
 import copy from '@/copy/empty.json'
 import {
@@ -100,11 +100,11 @@ export const AvatarGrid: Story = {
 
 const looks = StyleSheet.create({
   empty: {
-    maxWidth: theme.dialogMaxWidth,
+    maxWidth: design.dialogMaxWidth,
   },
   mediaMark: {
-    color: theme.foreground,
-    fontSize: theme.titleSize,
+    color: design.foreground,
+    fontSize: design.titleSize,
     fontWeight: '500',
   },
 })

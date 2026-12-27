@@ -1,4 +1,4 @@
-import { PriceRange, type PriceRangeValue } from 'base-native/price-range'
+import { PriceRange, type PriceRangeValue } from 'touchmade/price-range'
 
 import copy from '@/copy/price-range.json'
 

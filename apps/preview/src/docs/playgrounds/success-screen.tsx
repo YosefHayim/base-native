@@ -1,4 +1,4 @@
-import { SuccessScreen } from 'base-native/success-screen'
+import { SuccessScreen } from 'touchmade/success-screen'
 
 import copy from '@/copy/success-screen.json'
 import en from '@/en.json'
@@ -9,7 +9,7 @@ import { createPlayground } from '../playground-section/playground'
 export const successScreenPlayground = createPlayground({
   control: SuccessScreen,
   apiRows: copy.api,
-  importsByPath: { 'base-native/success-screen': { SuccessScreen } },
+  importsByPath: { 'touchmade/success-screen': { SuccessScreen } },
   isScreen: true,
   start: (
     <SuccessScreen

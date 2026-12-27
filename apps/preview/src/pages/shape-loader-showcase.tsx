@@ -1,8 +1,8 @@
-import { Button } from 'base-native/button'
-import { ShapeLoader } from 'base-native/shape-loader'
-import { theme } from 'base-native/theme'
 import { useEffect, useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
+import { ShapeLoader } from 'touchmade/shape-loader'
 
 import copy from '@/copy/shape-loader.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
@@ -80,14 +80,14 @@ const looks = StyleSheet.create({
     gap: 6,
   },
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 18,
     fontWeight: '600',
     letterSpacing: -0.3,
     textAlign: 'center',
   },
   line: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 14,
     textAlign: 'center',
   },

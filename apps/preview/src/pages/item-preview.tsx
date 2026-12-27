@@ -1,3 +1,5 @@
+import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
 import {
   Item,
   ItemActions,
@@ -5,9 +7,7 @@ import {
   ItemDescription,
   ItemMedia,
   ItemTitle,
-} from 'base-native/item'
-import { theme } from 'base-native/theme'
-import { StyleSheet, Text, View } from 'react-native'
+} from 'touchmade/item'
 
 import copy from '@/copy/item.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
@@ -42,11 +42,11 @@ export function ItemPreview() {
 const looks = StyleSheet.create({
   place: {
     width: '100%',
-    maxWidth: theme.dialogMaxWidth,
+    maxWidth: design.dialogMaxWidth,
   },
   label: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
+    color: design.foreground,
+    fontSize: design.labelSize,
     fontWeight: '500',
   },
 })

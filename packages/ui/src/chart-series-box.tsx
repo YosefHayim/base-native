@@ -2,7 +2,7 @@ import { G, Line, Rect } from 'react-native-svg'
 
 import { type DrawnBox, pickOutline } from './chart-boxes'
 import { readSeriesForm, SOFT_STRENGTH } from './chart-series-look'
-import { useTheme } from './theme-provider'
+import { useDesign } from './design-provider'
 
 interface SeriesBoxProps {
   box: DrawnBox
@@ -13,7 +13,7 @@ interface SeriesBoxProps {
 // One bar of a series. Drawn inside its box, so bars of every form have the
 // same size.
 export function SeriesBox({ box, seriesIndex, color }: SeriesBoxProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const form = readSeriesForm(seriesIndex)
   const { x, y, width, height } = box
 
@@ -30,7 +30,7 @@ export function SeriesBox({ box, seriesIndex, color }: SeriesBoxProps) {
   return (
     <G>
       <Rect
-        fill={theme.background}
+        fill={design.background}
         height={height - outline}
         stroke={color}
         strokeWidth={outline}

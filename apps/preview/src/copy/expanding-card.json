@@ -85,9 +85,9 @@
   "playgroundWords": "Sweeter than the yellow one, with a thin skin. Keeps for two weeks in a cool place.",
   "playgroundPhotoLabel": "A slice of pink grapefruit",
   "playgroundPhotoAddress": "https://interactive-examples.mdn.mozilla.net/media/cc0-images/grapefruit-slice-332-332.jpg",
-  "installCommand": "npx base-native add expanding-card",
-  "manualImport": "import { ExpandingCard } from 'base-native/expanding-card'",
-  "codeSample": "import { ExpandingCard } from 'base-native/expanding-card'\nimport { Image, StyleSheet, Text } from 'react-native'\n\nexport function WalkCard() {\n  return (\n    <ExpandingCard\n      description=\"7 km above the clouds\"\n      picture={\n        <Image\n          accessibilityLabel=\"A ridge above the clouds at sunrise\"\n          source={{ uri: 'https://example.com/pico-ruivo.jpg' }}\n          style={looks.picture}\n        />\n      }\n      title=\"Pico Ruivo\"\n    >\n      <Text>From Pico do Areeiro to the highest point of the island.</Text>\n    </ExpandingCard>\n  )\n}\n\nconst looks = StyleSheet.create({\n  picture: {\n    width: '100%',\n    height: '100%',\n  },\n})",
+  "installCommand": "npx touchmade add expanding-card",
+  "manualImport": "import { ExpandingCard } from 'touchmade/expanding-card'",
+  "codeSample": "import { Image, StyleSheet, Text } from 'react-native'\nimport { ExpandingCard } from 'touchmade/expanding-card'\n\nexport function WalkCard() {\n  return (\n    <ExpandingCard\n      description=\"7 km above the clouds\"\n      picture={\n        <Image\n          accessibilityLabel=\"A ridge above the clouds at sunrise\"\n          source={{ uri: 'https://example.com/pico-ruivo.jpg' }}\n          style={looks.picture}\n        />\n      }\n      title=\"Pico Ruivo\"\n    >\n      <Text>From Pico do Areeiro to the highest point of the island.</Text>\n    </ExpandingCard>\n  )\n}\n\nconst looks = StyleSheet.create({\n  picture: {\n    width: '100%',\n    height: '100%',\n  },\n})",
   "api": [
     {
       "name": "title",

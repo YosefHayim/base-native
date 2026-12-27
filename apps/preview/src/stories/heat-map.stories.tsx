@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { DirectionProvider } from 'base-native/direction'
-import { HeatMap } from 'base-native/heat-map'
 import { View } from 'react-native'
 import { expect, fireEvent, spyOn, waitFor } from 'storybook/test'
+import { DirectionProvider } from 'touchmade/direction'
+import { HeatMap } from 'touchmade/heat-map'
 
 import copy from '@/copy/heat-map.json'
 import { HeatMapPreview } from '@/pages/heat-map-preview'

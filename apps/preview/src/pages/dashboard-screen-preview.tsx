@@ -1,7 +1,4 @@
-import {
-  type DashboardPart,
-  DashboardScreen,
-} from 'base-native/dashboard-screen'
+import { type DashboardPart, DashboardScreen } from 'touchmade/dashboard-screen'
 
 import copy from '@/copy/dashboard-screen.json'
 import { exampleApp } from '@/docs/example-app'

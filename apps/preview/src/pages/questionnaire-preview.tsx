@@ -1,3 +1,6 @@
+import { useState } from 'react'
+import { StyleSheet, View } from 'react-native'
+import { design } from 'touchmade/design'
 import {
   Questionnaire,
   QuestionnaireActions,
@@ -14,10 +17,7 @@ import {
   QuestionnaireSkip,
   QuestionnaireSubmit,
   QuestionnaireTitle,
-} from 'base-native/questionnaire'
-import { theme } from 'base-native/theme'
-import { useState } from 'react'
-import { StyleSheet, View } from 'react-native'
+} from 'touchmade/questionnaire'
 import copy from '@/copy/questionnaire.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
@@ -113,11 +113,11 @@ export function QuestionnairePreview() {
 const looks = StyleSheet.create({
   sheet: {
     width: '100%',
-    maxWidth: theme.dialogMaxWidth,
+    maxWidth: design.dialogMaxWidth,
   },
   laterActions: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: theme.actionGap,
+    gap: design.actionGap,
   },
 })

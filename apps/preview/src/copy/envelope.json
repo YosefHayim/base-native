@@ -48,9 +48,9 @@
   "sampleTitle": "Dinner on the roof",
   "sampleText": "Saturday 5 June",
   "playgroundText": "Saturday 5 June 2027, 19:30",
-  "installCommand": "npx base-native add envelope",
-  "manualImport": "import { Envelope } from 'base-native/envelope'",
-  "codeSample": "import { Envelope } from 'base-native/envelope'\nimport { Text } from 'react-native'\n\nexport function Invitation() {\n  return (\n    <Envelope label=\"Open the letter from Jonas\" sealLetter=\"J\">\n      <Text>Dinner on the roof, Saturday 5 June 2027</Text>\n    </Envelope>\n  )\n}",
+  "installCommand": "npx touchmade add envelope",
+  "manualImport": "import { Envelope } from 'touchmade/envelope'",
+  "codeSample": "import { Text } from 'react-native'\nimport { Envelope } from 'touchmade/envelope'\n\nexport function Invitation() {\n  return (\n    <Envelope label=\"Open the letter from Jonas\" sealLetter=\"J\">\n      <Text>Dinner on the roof, Saturday 5 June 2027</Text>\n    </Envelope>\n  )\n}",
   "api": [
     {
       "name": "children",

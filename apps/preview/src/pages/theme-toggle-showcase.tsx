@@ -1,9 +1,9 @@
-import { Icon } from 'base-native/icon'
-import { theme } from 'base-native/theme'
-import { THEME_SPREADS } from 'base-native/theme-toggle'
-import { useReducedMotion } from 'base-native/use-reduced-motion'
 import { useEffect, useState } from 'react'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { Icon } from 'touchmade/icon'
+import { THEME_SPREADS } from 'touchmade/theme-toggle'
+import { useReducedMotion } from 'touchmade/use-reduced-motion'
 
 import copy from '@/copy/theme-toggle.json'
 import { docsColors } from '@/docs/docs-colors'
@@ -103,7 +103,7 @@ const looks = StyleSheet.create({
     flexGrow: 1,
     flexShrink: 1,
     flexBasis: 230,
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 14,
     lineHeight: 21,
   },
@@ -128,7 +128,7 @@ const looks = StyleSheet.create({
   },
   pauseLabel: {
     minWidth: 42,
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 14,
     fontWeight: '500',
   },

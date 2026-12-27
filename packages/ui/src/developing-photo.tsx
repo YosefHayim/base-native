@@ -20,6 +20,8 @@ import {
 } from 'react-native'
 import { Announcement } from './announcement'
 import { Button } from './button'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import {
   CHEMISTRY,
   DevelopingLayers,
@@ -40,8 +42,6 @@ import {
 import type { SharedWords } from './language'
 import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'
 import { useWords } from './use-words'
 
@@ -620,13 +620,13 @@ const sizeLooks = StyleSheet.create({
   largeCaption: { fontSize: 16, lineHeight: 22 },
 })
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     place: {
       maxWidth: '100%',
     },
     sheet: {
-      borderRadius: theme.radiusMedium / 2,
+      borderRadius: design.radiusMedium / 2,
       borderCurve: 'continuous',
       backgroundColor: PAPER,
       boxShadow:
@@ -643,7 +643,7 @@ function describeLooks(theme: Theme) {
     window: {
       width: '100%',
       overflow: 'hidden',
-      borderRadius: theme.radiusMedium / 6,
+      borderRadius: design.radiusMedium / 6,
       backgroundColor: CHEMISTRY,
     },
     // The layers mix with the picture and never with what is behind the print.
@@ -672,7 +672,7 @@ function describeLooks(theme: Theme) {
       bottom: 0,
       start: 0,
       end: 0,
-      borderRadius: theme.radiusMedium / 2,
+      borderRadius: design.radiusMedium / 2,
       cursor: 'pointer',
     },
     failure: {
@@ -683,7 +683,7 @@ function describeLooks(theme: Theme) {
     },
     failureWords: {
       color: CHEMISTRY_INK,
-      fontSize: theme.labelSize,
+      fontSize: design.labelSize,
       fontWeight: '500',
       textAlign: 'center',
     },

@@ -1,6 +1,6 @@
-import { CallScreen } from 'base-native/call-screen'
 import { type ComponentProps, useEffect, useState } from 'react'
 import { StyleSheet, View } from 'react-native'
+import { CallScreen } from 'touchmade/call-screen'
 
 import copy from '@/copy/call-screen.json'
 import { NoaInHerStudio, YouAtHome } from '@/docs/call-pictures-example'

@@ -7,6 +7,8 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Icon } from './icon'
 import type { SharedWords } from './language'
 import { ScreenFrame, type ScreenInsets } from './screen-frame'
@@ -19,8 +21,6 @@ import {
 } from './settings-rows'
 import { SettingsScreenRow } from './settings-screen-row'
 import { Text, TextInput } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useRightToLeft } from './use-right-to-left'
 import { useWords } from './use-words'
 
@@ -154,7 +154,7 @@ interface SettingsSearchProps {
 }
 
 function SettingsSearch({ searched, words, onChange }: SettingsSearchProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const looks = useLooks(describeLooks)
   const isRightToLeft = useRightToLeft()
 
@@ -165,7 +165,7 @@ function SettingsSearch({ searched, words, onChange }: SettingsSearchProps) {
   return (
     <View style={looks.search}>
       <Icon
-        color={theme.mutedForeground}
+        color={design.mutedForeground}
         height={20}
         name="search"
         width={20}
@@ -176,7 +176,7 @@ function SettingsSearch({ searched, words, onChange }: SettingsSearchProps) {
         autoCorrect={false}
         inputMode="search"
         placeholder={words.searchSettings}
-        placeholderTextColor={theme.mutedForeground}
+        placeholderTextColor={design.mutedForeground}
         returnKeyType="search"
         style={[looks.searchInput, isRightToLeft && looks.searchFromTheRight]}
         value={searched}
@@ -190,7 +190,7 @@ function SettingsSearch({ searched, words, onChange }: SettingsSearchProps) {
           onPress={clearSearch}
         >
           <Icon
-            color={theme.mutedForeground}
+            color={design.mutedForeground}
             height={18}
             name="close"
             width={18}
@@ -243,22 +243,22 @@ function PersonRow({ person }: PersonRowProps) {
   )
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     search: {
       minHeight: 48,
       flexDirection: 'row',
       alignItems: 'center',
       paddingStart: 14,
-      borderRadius: theme.radiusLarge,
+      borderRadius: design.radiusLarge,
       borderCurve: 'continuous',
-      backgroundColor: theme.accent,
+      backgroundColor: design.accent,
     },
     searchInput: {
       flex: 1,
       minHeight: 48,
       paddingHorizontal: 10,
-      color: theme.foreground,
+      color: design.foreground,
       // A smaller size makes Safari on iPhone zoom into the field.
       fontSize: 16,
       outlineStyle: 'solid',
@@ -287,19 +287,19 @@ function describeLooks(theme: Theme) {
       gap: 2,
     },
     personName: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 18,
       fontWeight: '600',
       letterSpacing: -0.2,
       lineHeight: 24,
     },
     quietWords: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 15,
       lineHeight: 21,
     },
     version: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 13,
       lineHeight: 18,
     },

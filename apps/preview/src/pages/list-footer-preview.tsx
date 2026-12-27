@@ -1,5 +1,5 @@
-import { ListFooter, type ListFooterStatus } from 'base-native/list-footer'
 import { useEffect, useState } from 'react'
+import { ListFooter, type ListFooterStatus } from 'touchmade/list-footer'
 
 import copy from '@/copy/list-footer.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

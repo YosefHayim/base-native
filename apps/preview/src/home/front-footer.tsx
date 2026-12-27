@@ -1,7 +1,7 @@
-import { BrandMark } from 'base-native/brand-mark'
-import { theme } from 'base-native/theme'
 import type { Href } from 'expo-router'
 import { StyleSheet, Text, View } from 'react-native'
+import { BrandWord } from 'touchmade/brand-mark'
+import { design } from 'touchmade/design'
 
 import copy from '@/copy/home.json'
 import { docsColors } from '@/docs/docs-colors'
@@ -23,7 +23,7 @@ const footerColumns: FooterColumn[] = [
     title: copy.footerLibrary,
     links: [
       { label: en.topComponentsLink, href: '/components' },
-      { label: copy.footerThemeEditor, href: '/theme' },
+      { label: copy.footerDesignEditor, href: '/design' },
       { label: en.topIconsLink, href: '/components/icon' },
     ],
   },
@@ -58,8 +58,7 @@ export function FrontFooter() {
         style={looks.brand}
         windowLooks={brandLooks}
       >
-        <BrandMark />
-        <Text style={looks.brandName}>{en.productName}</Text>
+        <BrandWord label={en.productName} />
       </WindowBox>
 
       {footerColumns.map(function showColumn(column) {
@@ -111,17 +110,12 @@ const looks = StyleSheet.create({
     alignSelf: 'flex-start',
     gap: 10,
   },
-  brandName: {
-    color: theme.foreground,
-    fontSize: 16,
-    fontWeight: '600',
-  },
   column: {
     width: 140,
   },
   columnTitle: {
     marginBottom: 4,
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 14,
     fontWeight: '600',
   },
@@ -136,7 +130,7 @@ const looks = StyleSheet.create({
     opacity: 0.6,
   },
   linkLabel: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 14,
   },
 })

@@ -1,4 +1,4 @@
-import { Textarea } from 'base-native/textarea'
+import { Textarea } from 'touchmade/textarea'
 
 import copy from '@/copy/textarea.json'
 
@@ -12,7 +12,7 @@ const stageWidth = { width: 300, maxWidth: '100%' } as const
 export const textareaPlayground = createPlayground({
   control: Textarea,
   apiRows: copy.api,
-  importsByPath: { 'base-native/textarea': { Textarea } },
+  importsByPath: { 'touchmade/textarea': { Textarea } },
   start: (
     <Textarea
       value=""

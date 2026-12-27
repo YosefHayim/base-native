@@ -1,4 +1,4 @@
-import { TabBar, type TabBarTab } from 'base-native/tab-bar'
+import { TabBar, type TabBarTab } from 'touchmade/tab-bar'
 
 import copy from '@/copy/tab-bar.json'
 
@@ -36,7 +36,7 @@ const stageWidth = { width: 320 }
 export const tabBarPlayground = createPlayground({
   control: TabBar,
   apiRows: copy.api,
-  importsByPath: { 'base-native/tab-bar': { TabBar } },
+  importsByPath: { 'touchmade/tab-bar': { TabBar } },
   start: (
     <TabBar
       tabs={tabs}

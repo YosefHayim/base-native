@@ -1,8 +1,8 @@
-import { Button } from 'base-native/button'
-import { theme } from 'base-native/theme'
-import { UtilityButton } from 'base-native/utility-buttons'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
+import { UtilityButton } from 'touchmade/utility-buttons'
 
 import copy from '@/copy/utility-buttons.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
@@ -83,18 +83,18 @@ const looks = StyleSheet.create({
     gap: 16,
   },
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
     letterSpacing: -0.4,
   },
   password: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 17,
     fontWeight: '500',
   },
   line: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
   },
 })

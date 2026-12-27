@@ -1,7 +1,4 @@
-import {
-  ActivityGauge,
-  type ActivityGaugeSize,
-} from 'base-native/activity-gauge'
+import { ActivityGauge, type ActivityGaugeSize } from 'touchmade/activity-gauge'
 import copy from '@/copy/activity-gauge.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 

@@ -23,6 +23,8 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { useDirection } from './direction'
 import { Icon, type IconName } from './icon'
 import { canUseNativeDriver } from './native-driver'
@@ -50,8 +52,6 @@ import {
 } from './story-viewer-rules'
 import { englishStoryViewerWords } from './story-viewer-words'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useWindowBackButton } from './use-back-button'
 import { useControlledOpen } from './use-controlled-open'
 import {
@@ -815,7 +815,7 @@ function StoryStage({
 
 function FaceButton({ icon, label, onPress }: FaceButtonProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
 
   function pickLook({ pressed }: PressableStateCallbackType) {
     return [looks.faceButton, pressed && looks.pressed]
@@ -828,7 +828,7 @@ function FaceButton({ icon, label, onPress }: FaceButtonProps) {
       onPress={onPress}
       style={pickLook}
     >
-      <Icon color={theme.viewerInk} height={20} name={icon} width={20} />
+      <Icon color={design.viewerInk} height={20} name={icon} width={20} />
     </Pressable>
   )
 }
@@ -843,7 +843,7 @@ function StepButton({
   onPress,
 }: StepButtonProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const isEarlier = step == 'earlier'
 
   function pickLook({ pressed }: PressableStateCallbackType) {
@@ -880,7 +880,7 @@ function StepButton({
     >
       {isBeside && (
         <Icon
-          color={theme.viewerInk}
+          color={design.viewerInk}
           height={22}
           name={pickArrow()}
           width={22}
@@ -921,7 +921,7 @@ const COME_MILLISECONDS = 240
 const TURN_MILLISECONDS = 420
 const END_RESISTANCE = 0.22
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     screen: {
       flex: 1,
@@ -933,7 +933,7 @@ function describeLooks(theme: Theme) {
       width: '100%',
       aspectRatio: 9 / 16,
       overflow: 'hidden',
-      borderRadius: theme.radiusExtraLarge,
+      borderRadius: design.radiusExtraLarge,
       borderCurve: 'continuous',
     },
     backdrop: {
@@ -941,14 +941,14 @@ function describeLooks(theme: Theme) {
     },
     backdropInk: {
       flex: 1,
-      backgroundColor: theme.viewerBackground,
+      backgroundColor: design.viewerBackground,
     },
     card: {
       width: '100%',
       height: '100%',
     },
     looseCard: {
-      borderRadius: theme.radiusExtraLarge,
+      borderRadius: design.radiusExtraLarge,
     },
     touch: {
       flex: 1,
@@ -957,7 +957,7 @@ function describeLooks(theme: Theme) {
       cursor: 'pointer',
       touchAction: 'pan-y',
       userSelect: 'none',
-      backgroundColor: theme.viewerBackground,
+      backgroundColor: design.viewerBackground,
     },
     wholeTouch: {
       touchAction: 'none',
@@ -1001,7 +1001,7 @@ function describeLooks(theme: Theme) {
       alignItems: 'center',
       justifyContent: 'center',
       borderRadius: PRESS_AREA / 2,
-      backgroundColor: theme.viewerControl,
+      backgroundColor: design.viewerControl,
     },
     earlierBeside: {
       start: -PRESS_AREA - 20,
@@ -1014,7 +1014,7 @@ function describeLooks(theme: Theme) {
       width: 1,
       height: 1,
       overflow: 'hidden',
-      color: theme.transparent,
+      color: design.transparent,
       pointerEvents: 'none',
     },
   })

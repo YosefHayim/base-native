@@ -1,4 +1,5 @@
-import { theme } from 'base-native/theme'
+import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
 import {
   type UtilityAction,
   UtilityButton,
@@ -6,8 +7,7 @@ import {
   type UtilityCloseVariant,
   type UtilitySize,
   type UtilityVariant,
-} from 'base-native/utility-buttons'
-import { StyleSheet, Text, View } from 'react-native'
+} from 'touchmade/utility-buttons'
 
 import copy from '@/copy/utility-buttons.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
@@ -172,14 +172,14 @@ const looks = StyleSheet.create({
     flexDirection: 'row',
     flexWrap: 'wrap',
     alignItems: 'center',
-    gap: theme.actionGap,
+    gap: design.actionGap,
   },
   stack: {
     alignItems: 'center',
     gap: CAPTION_GAP,
   },
   caption: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: CAPTION_SIZE,
   },
 })

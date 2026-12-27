@@ -1,21 +1,21 @@
-import { Badge } from 'base-native/badge'
-import { Button } from 'base-native/button'
-import { CheckMark } from 'base-native/check-mark'
-import { Checkbox } from 'base-native/checkbox'
-import { Dialog } from 'base-native/dialog'
-import { Slider } from 'base-native/slider'
-import { Switch } from 'base-native/switch'
-import { TextField } from 'base-native/text-field'
-import type { Theme } from 'base-native/theme'
-import { prepareLooks, useLooks, useTheme } from 'base-native/theme-provider'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { Badge } from 'touchmade/badge'
+import { Button } from 'touchmade/button'
+import { CheckMark } from 'touchmade/check-mark'
+import { Checkbox } from 'touchmade/checkbox'
+import type { Design } from 'touchmade/design'
+import { prepareLooks, useDesign, useLooks } from 'touchmade/design-provider'
+import { Dialog } from 'touchmade/dialog'
+import { Slider } from 'touchmade/slider'
+import { Switch } from 'touchmade/switch'
+import { TextField } from 'touchmade/text-field'
 
-import copy from '@/copy/theme-board.json'
+import copy from '@/copy/design-board.json'
 
 export function DeliveryForm() {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const [driver, setDriver] = useState('')
   const [crates, setCrates] = useState<readonly number[]>([12])
   const [isLeftAtDoor, setIsLeftAtDoor] = useState(true)
@@ -79,7 +79,7 @@ export function DeliveryForm() {
           label={copy.invoiceLabel}
           onCheckedChange={setIsInvoiceSent}
         >
-          <CheckMark color={theme.primaryForeground} />
+          <CheckMark color={design.primaryForeground} />
         </Checkbox>
       </View>
 
@@ -110,15 +110,15 @@ export function DeliveryForm() {
   )
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     card: {
-      gap: theme.dialogGap,
-      padding: theme.dialogPadding,
+      gap: design.dialogGap,
+      padding: design.dialogPadding,
       borderWidth: 1,
-      borderColor: theme.border,
-      borderRadius: theme.radiusExtraLarge,
-      backgroundColor: theme.card,
+      borderColor: design.border,
+      borderRadius: design.radiusExtraLarge,
+      backgroundColor: design.card,
     },
     heading: {
       flexDirection: 'row',
@@ -126,13 +126,13 @@ function describeLooks(theme: Theme) {
       justifyContent: 'space-between',
     },
     title: {
-      color: theme.foreground,
-      fontSize: theme.titleSize,
+      color: design.foreground,
+      fontSize: design.titleSize,
       fontWeight: '600',
     },
     line: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
     },
     choice: {
       flexDirection: 'row',
@@ -140,13 +140,13 @@ function describeLooks(theme: Theme) {
       justifyContent: 'space-between',
     },
     words: {
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
     },
     actions: {
       flexDirection: 'row',
       justifyContent: 'flex-end',
-      gap: theme.actionGap,
+      gap: design.actionGap,
     },
   })
 

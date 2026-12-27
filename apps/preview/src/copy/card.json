@@ -12,9 +12,9 @@
   "headerApi": "CardHeader",
   "fullName": "Header, content, footer",
   "fullApi": "CardHeader\nCardContent\nCardFooter",
-  "installCommand": "npx base-native add card",
-  "manualImport": "import { Card } from 'base-native/card'",
-  "codeSample": "import { Card, CardHeader, CardTitle } from 'base-native/card'\n\nexport function CardSample() {\n  return (\n    <Card>\n      <CardHeader>\n        <CardTitle>Project update</CardTitle>\n      </CardHeader>\n    </Card>\n  )\n}",
+  "installCommand": "npx touchmade add card",
+  "manualImport": "import { Card } from 'touchmade/card'",
+  "codeSample": "import { Card, CardHeader, CardTitle } from 'touchmade/card'\n\nexport function CardSample() {\n  return (\n    <Card>\n      <CardHeader>\n        <CardTitle>Project update</CardTitle>\n      </CardHeader>\n    </Card>\n  )\n}",
   "api": [
     {
       "name": "Card children",
@@ -29,7 +29,7 @@
     {
       "name": "Card entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the theme, or else rise. Plays when it mounts."
+      "notes": "Default: the design, or else rise. Plays when it mounts."
     },
     {
       "name": "CardHeader children",

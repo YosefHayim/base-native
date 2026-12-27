@@ -1,8 +1,8 @@
-import { CandlestickChart } from 'base-native/candlestick-chart'
-import { Tabs, TabsList, TabsTrigger } from 'base-native/tabs'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { CandlestickChart } from 'touchmade/candlestick-chart'
+import { design } from 'touchmade/design'
+import { Tabs, TabsList, TabsTrigger } from 'touchmade/tabs'
 
 import copy from '@/copy/candlestick-chart.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
@@ -58,13 +58,13 @@ const looks = StyleSheet.create({
     gap: 4,
   },
   title: {
-    color: theme.foreground,
-    fontSize: theme.titleSize,
+    color: design.foreground,
+    fontSize: design.titleSize,
     fontWeight: '600',
   },
   subtitle: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
+    color: design.mutedForeground,
+    fontSize: design.labelSize,
   },
   spans: {
     width: '100%',

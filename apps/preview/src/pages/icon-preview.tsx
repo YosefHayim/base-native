@@ -1,6 +1,6 @@
-import { Icon } from 'base-native/icon'
-import { theme } from 'base-native/theme'
 import { StyleSheet, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { Icon } from 'touchmade/icon'
 
 import copy from '@/copy/icon.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
@@ -74,7 +74,7 @@ export function IconPreview() {
 const looks = StyleSheet.create({
   iconWell: {
     width: '100%',
-    minHeight: theme.controlHeightLarge,
+    minHeight: design.controlHeightLarge,
     alignItems: 'center',
     justifyContent: 'center',
   },

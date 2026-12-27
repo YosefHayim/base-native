@@ -21,9 +21,9 @@ import {
   type ViewStyle,
 } from 'react-native'
 import { CheckMark } from './check-mark'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Text, TextInput } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useFadeScale, useTimeScale } from './use-reduced-motion'
 
 interface QuestionnaireShare {
@@ -462,14 +462,14 @@ export function QuestionnaireInput({
   value: typed,
 }: QuestionnaireInputProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const withTyped = includeTyped({}, typed)
   const withChange = includeChange(withTyped, onChangeText)
   const writing = includePlaceholder(withChange, placeholder)
 
   return (
     <TextInput
-      placeholderTextColor={theme.mutedForeground}
+      placeholderTextColor={design.mutedForeground}
       style={[looks.field, style]}
       {...writing}
     />
@@ -598,47 +598,47 @@ const HAIRLINE_WIDTH = 1
 const LABEL_WEIGHT = '500' as const
 const TITLE_WEIGHT = '600' as const
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     root: {
       flexDirection: 'column',
-      gap: theme.dialogGap,
+      gap: design.dialogGap,
       width: '100%',
     },
     progress: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
       fontWeight: LABEL_WEIGHT,
     },
     step: {
       flexDirection: 'column',
-      gap: theme.dialogGap,
+      gap: design.dialogGap,
     },
     title: {
-      color: theme.foreground,
-      fontSize: theme.titleSize,
+      color: design.foreground,
+      fontSize: design.titleSize,
       fontWeight: TITLE_WEIGHT,
     },
     description: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
     },
     choices: {
       flexDirection: 'column',
-      gap: theme.actionGap,
+      gap: design.actionGap,
     },
     choice: {
       flexDirection: 'row',
       alignItems: 'flex-start',
-      gap: theme.actionGap,
-      minHeight: theme.controlHeight,
-      paddingVertical: theme.actionGap,
-      paddingHorizontal: theme.fieldPaddingHorizontal,
+      gap: design.actionGap,
+      minHeight: design.controlHeight,
+      paddingVertical: design.actionGap,
+      paddingHorizontal: design.fieldPaddingHorizontal,
       borderWidth: HAIRLINE_WIDTH,
-      borderColor: theme.border,
-      borderRadius: theme.radiusMedium,
+      borderColor: design.border,
+      borderRadius: design.radiusMedium,
       overflow: 'hidden',
-      backgroundColor: theme.transparent,
+      backgroundColor: design.transparent,
     },
     choiceFill: {
       position: 'absolute',
@@ -646,12 +646,12 @@ function describeLooks(theme: Theme) {
       right: 0,
       bottom: 0,
       left: 0,
-      backgroundColor: theme.accent,
-      borderRadius: theme.radiusMedium,
+      backgroundColor: design.accent,
+      borderRadius: design.radiusMedium,
     },
     markSlot: {
-      width: theme.switchThumb,
-      height: theme.switchThumb,
+      width: design.switchThumb,
+      height: design.switchThumb,
       alignItems: 'center',
       justifyContent: 'center',
     },
@@ -660,10 +660,10 @@ function describeLooks(theme: Theme) {
       height: 16,
       borderRadius: 8,
       borderWidth: HAIRLINE_WIDTH,
-      borderColor: theme.ring,
+      borderColor: design.ring,
     },
     choiceChosen: {
-      borderColor: theme.primary,
+      borderColor: design.primary,
     },
     choicePressed: {
       opacity: 0.7,
@@ -671,32 +671,32 @@ function describeLooks(theme: Theme) {
     choiceWords: {
       flexGrow: 1,
       flexShrink: 1,
-      gap: theme.captionGap,
+      gap: design.captionGap,
     },
     choiceLabel: {
-      color: theme.foreground,
-      fontSize: theme.labelSize,
-      lineHeight: theme.switchThumb,
+      color: design.foreground,
+      fontSize: design.labelSize,
+      lineHeight: design.switchThumb,
       fontWeight: LABEL_WEIGHT,
     },
     choiceDetail: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
     },
     field: {
       width: '100%',
-      height: theme.controlHeight,
-      paddingHorizontal: theme.fieldPaddingHorizontal,
+      height: design.controlHeight,
+      paddingHorizontal: design.fieldPaddingHorizontal,
       borderWidth: HAIRLINE_WIDTH,
-      borderColor: theme.input,
-      borderRadius: theme.radiusMedium,
-      backgroundColor: theme.background,
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      borderColor: design.input,
+      borderRadius: design.radiusMedium,
+      backgroundColor: design.background,
+      color: design.foreground,
+      fontSize: design.labelSize,
     },
     error: {
-      color: theme.destructive,
-      fontSize: theme.labelSize,
+      color: design.destructive,
+      fontSize: design.labelSize,
     },
     actions: {
       flexDirection: 'row',
@@ -705,38 +705,38 @@ function describeLooks(theme: Theme) {
       width: '100%',
     },
     action: {
-      height: theme.controlHeight,
-      paddingHorizontal: theme.buttonPaddingHorizontal,
-      borderRadius: theme.radiusMedium,
+      height: design.controlHeight,
+      paddingHorizontal: design.buttonPaddingHorizontal,
+      borderRadius: design.radiusMedium,
       alignItems: 'center',
       justifyContent: 'center',
     },
     outlinePlate: {
-      backgroundColor: theme.background,
+      backgroundColor: design.background,
       borderWidth: HAIRLINE_WIDTH,
-      borderColor: theme.border,
+      borderColor: design.border,
     },
     outlinePressed: {
-      backgroundColor: theme.accent,
+      backgroundColor: design.accent,
     },
     primaryPlate: {
-      backgroundColor: theme.primary,
+      backgroundColor: design.primary,
     },
     primaryPressed: {
-      backgroundColor: theme.primaryPressed,
+      backgroundColor: design.primaryPressed,
     },
     outlineWords: {
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
       fontWeight: LABEL_WEIGHT,
     },
     primaryWords: {
-      color: theme.primaryForeground,
-      fontSize: theme.labelSize,
+      color: design.primaryForeground,
+      fontSize: design.labelSize,
       fontWeight: LABEL_WEIGHT,
     },
     disabled: {
-      opacity: theme.disabledOpacity,
+      opacity: design.disabledOpacity,
     },
   })
 

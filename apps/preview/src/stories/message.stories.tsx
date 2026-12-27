@@ -1,4 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
+import { StyleSheet, Text, View } from 'react-native'
+import { expect, fn } from 'storybook/test'
+import { design } from 'touchmade/design'
 import {
   Message,
   MessageAvatar,
@@ -9,10 +12,7 @@ import {
   MessageHeader,
   MessageReaction,
   MessageStatus,
-} from 'base-native/message'
-import { theme } from 'base-native/theme'
-import { StyleSheet, Text, View } from 'react-native'
-import { expect, fn } from 'storybook/test'
+} from 'touchmade/message'
 
 import copy from '@/copy/message.json'
 
@@ -296,15 +296,15 @@ export const Reactions: Story = {
 const looks = StyleSheet.create({
   group: {
     width: '100%',
-    maxWidth: theme.dialogMaxWidth,
+    maxWidth: design.dialogMaxWidth,
   },
   note: {
-    color: theme.foreground,
-    fontSize: theme.bodySize,
+    color: design.foreground,
+    fontSize: design.bodySize,
   },
   reactions: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: theme.actionGap,
+    gap: design.actionGap,
   },
 })

@@ -1,4 +1,4 @@
-import { MoodSlider } from 'base-native/mood-slider'
+import { MoodSlider } from 'touchmade/mood-slider'
 
 import copy from '@/copy/mood-slider.json'
 
@@ -13,7 +13,7 @@ export const moodSliderPlayground = createPlayground({
   control: MoodSlider,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/mood-slider': { MoodSlider },
+    'touchmade/mood-slider': { MoodSlider },
   },
   start: (
     <MoodSlider

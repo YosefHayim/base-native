@@ -1,11 +1,11 @@
+import type { ReactElement } from 'react'
+import { StyleSheet, Text, type ViewStyle } from 'react-native'
+import { design } from 'touchmade/design'
 import {
   ResizableHandle,
   ResizablePanel,
   ResizablePanelGroup,
-} from 'base-native/resizable'
-import { theme } from 'base-native/theme'
-import type { ReactElement } from 'react'
-import { StyleSheet, Text, type ViewStyle } from 'react-native'
+} from 'touchmade/resizable'
 import copy from '@/copy/resizable.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
@@ -107,21 +107,21 @@ const looks = StyleSheet.create({
     height: frameHeight,
     overflow: 'hidden',
     borderWidth: frameBorderWidth,
-    borderColor: theme.border,
-    borderRadius: theme.radiusMedium,
+    borderColor: design.border,
+    borderRadius: design.radiusMedium,
   },
   panel: {
     alignItems: CENTERED,
     justifyContent: CENTERED,
   },
   panelPlain: {
-    backgroundColor: theme.background,
+    backgroundColor: design.background,
   },
   panelMuted: {
-    backgroundColor: theme.secondary,
+    backgroundColor: design.secondary,
   },
   label: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
+    color: design.foreground,
+    fontSize: design.labelSize,
   },
 })

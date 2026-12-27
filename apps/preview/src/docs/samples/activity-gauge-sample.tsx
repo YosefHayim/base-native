@@ -1,8 +1,5 @@
-import {
-  ActivityGauge,
-  type ActivityGaugeRing,
-} from 'base-native/activity-gauge'
-import { theme } from 'base-native/theme'
+import { ActivityGauge, type ActivityGaugeRing } from 'touchmade/activity-gauge'
+import { design } from 'touchmade/design'
 
 import copy from '@/copy/activity-gauge.json'
 
@@ -27,12 +24,12 @@ export function ActivityGaugeSample() {
 const mediumGaugeSide = 300
 const legendRowCount = 3
 const legendGapCount = legendRowCount - 1
-const legendRowHeight = theme.labelSize
+const legendRowHeight = design.labelSize
 const gaugeLegendHeight =
-  legendRowCount * legendRowHeight + legendGapCount * theme.captionGap
+  legendRowCount * legendRowHeight + legendGapCount * design.captionGap
 const activityGaugeSampleWidth = mediumGaugeSide
 const activityGaugeSampleHeight =
-  mediumGaugeSide + theme.dialogGap + gaugeLegendHeight
+  mediumGaugeSide + design.dialogGap + gaugeLegendHeight
 
 const walkMinutes = 186
 const walkMaximum = 240

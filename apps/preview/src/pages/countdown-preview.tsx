@@ -1,7 +1,7 @@
-import { Countdown } from 'base-native/countdown'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { Countdown } from 'touchmade/countdown'
+import { design } from 'touchmade/design'
 
 import copy from '@/copy/countdown.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
@@ -92,7 +92,7 @@ const looks = StyleSheet.create({
     gap: 6,
   },
   words: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
     lineHeight: 18,
   },

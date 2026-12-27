@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { ApprovalCard, type ApprovalValue } from 'base-native/approval-card'
-import { Button } from 'base-native/button'
 import { useState } from 'react'
 import { expect, waitFor } from 'storybook/test'
+import { ApprovalCard, type ApprovalValue } from 'touchmade/approval-card'
+import { Button } from 'touchmade/button'
 
 import copy from '@/copy/approval-card.json'
 import { ApprovalCardPreview } from '@/pages/approval-card-preview'

@@ -34,9 +34,9 @@ import {
   readSlotEnd,
   writeTime,
 } from './day-agenda-places'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 import { useWords } from './use-words'
 
 export type { AgendaLabels } from './day-agenda-block'
@@ -549,13 +549,13 @@ function readGutterWidth(hourLabels: readonly string[]) {
   return Math.max(...lengths) * 6.5 + 16
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     frame: {
       alignSelf: 'stretch',
     },
     disabled: {
-      opacity: theme.disabledOpacity,
+      opacity: design.disabledOpacity,
     },
     hour: {
       position: 'absolute',
@@ -568,19 +568,19 @@ function describeLooks(theme: Theme) {
     },
     hourLabel: {
       paddingEnd: 11,
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 11,
       fontVariant: ['tabular-nums'],
       lineHeight: LABEL_HEIGHT,
       textAlign: 'right',
     },
     coveredLabel: {
-      color: theme.transparent,
+      color: design.transparent,
     },
     hourLine: {
       flex: 1,
       height: 1,
-      backgroundColor: theme.border,
+      backgroundColor: design.border,
     },
     mark: {
       alignSelf: 'flex-end',
@@ -588,22 +588,22 @@ function describeLooks(theme: Theme) {
       paddingHorizontal: 5,
       borderRadius: LABEL_HEIGHT / 2,
       overflow: 'hidden',
-      backgroundColor: theme.primary,
-      color: theme.primaryForeground,
+      backgroundColor: design.primary,
+      color: design.primaryForeground,
       fontSize: 11,
       fontWeight: '600',
       fontVariant: ['tabular-nums'],
       lineHeight: LABEL_HEIGHT,
     },
     heldMark: {
-      backgroundColor: theme.background,
-      color: theme.foreground,
+      backgroundColor: design.background,
+      color: design.foreground,
     },
     nowLine: {
       flex: 1,
       height: 2,
       marginStart: -5,
-      backgroundColor: theme.primary,
+      backgroundColor: design.primary,
     },
     lanes: {
       position: 'absolute',
@@ -622,18 +622,18 @@ function describeLooks(theme: Theme) {
       justifyContent: 'center',
       paddingHorizontal: 9,
       borderWidth: 1,
-      borderColor: theme.transparent,
-      borderRadius: Math.min(theme.radiusMedium, 8),
+      borderColor: design.transparent,
+      borderRadius: Math.min(design.radiusMedium, 8),
       borderCurve: 'continuous',
     },
     shownSlot: {
-      borderColor: theme.input,
-      backgroundColor: theme.accent,
+      borderColor: design.input,
+      backgroundColor: design.accent,
     },
     // Events fill the lanes from the start, so the end is the free side.
     slotWords: {
       alignSelf: 'flex-end',
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 12.5,
       fontWeight: '500',
     },

@@ -10,6 +10,7 @@ import {
 import { Announcement } from './announcement'
 import { CheckMark } from './check-mark'
 import { copyText } from './copy-text'
+import { useDesign } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Icon } from './icon'
 import type { SharedWords } from './language'
@@ -17,7 +18,6 @@ import { canUseNativeDriver } from './native-driver'
 import { ActionButton } from './reply-actions-button'
 import { Reasons } from './reply-actions-reasons'
 import { type ReplyVote, Thumb } from './reply-actions-thumb'
-import { useTheme } from './theme-provider'
 import { useTimeScale } from './use-reduced-motion'
 import { useWords } from './use-words'
 
@@ -276,7 +276,7 @@ export function ReplyActions({
 }
 
 function CopyAction({ text, label, copiedLabel, onCopy }: CopyActionProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const [copyCount, setCopyCount] = useState(0)
   const [isCopied, setIsCopied] = useState(false)
 
@@ -310,7 +310,7 @@ function CopyAction({ text, label, copiedLabel, onCopy }: CopyActionProps) {
     return (
       <>
         <ActionButton label={copiedLabel} onPress={handlePress}>
-          <CheckMark color={theme.primaryInk} />
+          <CheckMark color={design.primaryInk} />
         </ActionButton>
         <Announcement words={copiedLabel} />
       </>

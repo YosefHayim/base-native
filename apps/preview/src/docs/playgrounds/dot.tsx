@@ -1,11 +1,11 @@
-import { Dot } from 'base-native/dot'
+import { Dot } from 'touchmade/dot'
 import {
   Item,
   ItemContent,
   ItemDescription,
   ItemMedia,
   ItemTitle,
-} from 'base-native/item'
+} from 'touchmade/item'
 
 import copy from '@/copy/dot.json'
 
@@ -17,8 +17,8 @@ export const dotPlayground = createPlayground({
   control: Dot,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/dot': { Dot },
-    'base-native/item': {
+    'touchmade/dot': { Dot },
+    'touchmade/item': {
       Item,
       ItemContent,
       ItemDescription,

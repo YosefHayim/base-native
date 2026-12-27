@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { Avatar, AvatarFallback, AvatarImage } from 'base-native/avatar'
 import { Animated, View } from 'react-native'
 import { expect, spyOn, waitFor } from 'storybook/test'
+import { Avatar, AvatarFallback, AvatarImage } from 'touchmade/avatar'
 
 import copy from '@/copy/avatar.json'
 import { AvatarPreview } from '@/pages/avatar-preview'

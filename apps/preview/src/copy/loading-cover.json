@@ -36,9 +36,9 @@
   "roundApi": "label",
   "roundLabel": "Uploading",
   "roundPerson": "Maya Levin",
-  "installCommand": "npx base-native add loading-cover",
-  "manualImport": "import { LoadingCover } from 'base-native/loading-cover'",
-  "codeSample": "import { Button } from 'base-native/button'\nimport { LoadingCover } from 'base-native/loading-cover'\nimport { useState } from 'react'\n\nexport function SalesCard() {\n  const [isCounting, setIsCounting] = useState(false)\n\n  async function countSales() {\n    setIsCounting(true)\n    await fetch('https://example.com/sales')\n    setIsCounting(false)\n  }\n\n  return (\n    <LoadingCover busy={isCounting} label=\"Counting the sales\">\n      <Button label=\"Refresh\" onPress={countSales} />\n    </LoadingCover>\n  )\n}",
+  "installCommand": "npx touchmade add loading-cover",
+  "manualImport": "import { LoadingCover } from 'touchmade/loading-cover'",
+  "codeSample": "import { useState } from 'react'\nimport { Button } from 'touchmade/button'\nimport { LoadingCover } from 'touchmade/loading-cover'\n\nexport function SalesCard() {\n  const [isCounting, setIsCounting] = useState(false)\n\n  async function countSales() {\n    setIsCounting(true)\n    await fetch('https://example.com/sales')\n    setIsCounting(false)\n  }\n\n  return (\n    <LoadingCover busy={isCounting} label=\"Counting the sales\">\n      <Button label=\"Refresh\" onPress={countSales} />\n    </LoadingCover>\n  )\n}",
   "api": [
     {
       "name": "children",

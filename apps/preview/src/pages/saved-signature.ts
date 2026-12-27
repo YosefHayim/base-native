@@ -1,4 +1,4 @@
-import type { SignatureStroke } from 'base-native/signature-pad'
+import type { SignatureStroke } from 'touchmade/signature-pad'
 
 const FIRST_LETTER: SignatureStroke = [
   { x: 70, y: 120 },

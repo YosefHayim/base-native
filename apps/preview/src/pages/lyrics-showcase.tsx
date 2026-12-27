@@ -1,7 +1,7 @@
-import { Icon, type IconName } from 'base-native/icon'
-import { Lyrics } from 'base-native/lyrics'
-import { theme } from 'base-native/theme'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { Icon, type IconName } from 'touchmade/icon'
+import { Lyrics } from 'touchmade/lyrics'
 
 import copy from '@/copy/lyrics.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
@@ -82,13 +82,13 @@ const looks = StyleSheet.create({
     gap: 2,
   },
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 15,
     fontWeight: '600',
     letterSpacing: -0.2,
   },
   band: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
   },
   play: {
@@ -97,7 +97,7 @@ const looks = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: 22,
-    backgroundColor: theme.primary,
+    backgroundColor: design.primary,
   },
   lyrics: {
     height: 380,

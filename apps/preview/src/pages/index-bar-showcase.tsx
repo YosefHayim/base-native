@@ -1,7 +1,7 @@
-import { IndexBar } from 'base-native/index-bar'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { IndexBar } from 'touchmade/index-bar'
 
 import copy from '@/copy/index-bar.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
@@ -33,13 +33,13 @@ const looks = StyleSheet.create({
     gap: 6,
   },
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
     letterSpacing: -0.4,
   },
   line: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 14,
   },
 })

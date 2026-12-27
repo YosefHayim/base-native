@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import {
   Menubar,
   MenubarCheckboxItem,
@@ -15,8 +16,7 @@ import {
   MenubarSubContent,
   MenubarSubTrigger,
   MenubarTrigger,
-} from 'base-native/menubar'
-import { useState } from 'react'
+} from 'touchmade/menubar'
 
 import copy from '@/copy/menubar.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

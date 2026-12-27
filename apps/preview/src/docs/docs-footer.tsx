@@ -1,7 +1,7 @@
-import { BrandMark } from 'base-native/brand-mark'
-import { theme } from 'base-native/theme'
 import type { Href } from 'expo-router'
 import { StyleSheet, Text, View } from 'react-native'
+import { BrandMark } from 'touchmade/brand-mark'
+import { design } from 'touchmade/design'
 
 import en from '../en.json'
 import { docsColors } from './docs-colors'
@@ -66,8 +66,8 @@ const looks = StyleSheet.create({
   },
   line: {
     flexShrink: 1,
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
+    color: design.mutedForeground,
+    fontSize: design.labelSize,
   },
   links: {
     flexDirection: 'row',
@@ -81,14 +81,14 @@ const looks = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: 10,
-    borderRadius: theme.radiusMedium,
+    borderRadius: design.radiusMedium,
   },
   hoveredLink: {
-    backgroundColor: theme.accent,
+    backgroundColor: design.accent,
   },
   linkLabel: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
+    color: design.mutedForeground,
+    fontSize: design.labelSize,
   },
 })
 

@@ -16,10 +16,10 @@ import { describeOnWeb, pickTabIndex, useCellFocus } from './data-table-row'
 import type { SortDirection } from './data-table-rules'
 import { DataTableSlot, useIsScrolledSideways } from './data-table-scroller'
 import { type ShownColumn, useDataTable } from './data-table-state'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Icon } from './icon'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useRightToLeft } from './use-right-to-left'
 
 interface ColumnHeadingProps {
@@ -244,7 +244,7 @@ function ColumnMenu({ column, isActive }: ColumnMenuProps) {
 
 function ResizeEdge({ column }: ResizeEdgeProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const table = useDataTable()
   const isRightToLeft = useRightToLeft()
   const [isHeld, setIsHeld] = useState(false)
@@ -273,10 +273,10 @@ function ResizeEdge({ column }: ResizeEdgeProps) {
     setIsHeld(false)
   }
 
-  let edgeColor = theme.border
+  let edgeColor = design.border
 
   if (isHeld) {
-    edgeColor = theme.primary
+    edgeColor = design.primary
   }
 
   return (
@@ -342,7 +342,7 @@ const MENU_HIT_SLOP = { top: 8, bottom: 8, left: 4, right: 12 }
 // React Native's types leave this cursor out.
 const RESIZE_CURSOR: object = { cursor: 'col-resize' }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     heading: {
       flex: 1,
@@ -351,7 +351,7 @@ function describeLooks(theme: Theme) {
       flexDirection: 'row',
       paddingStart: 12,
       paddingEnd: 8,
-      backgroundColor: theme.sidebar,
+      backgroundColor: design.sidebar,
     },
     // The heading ends exactly where its numbers end.
     numberHeading: {
@@ -361,7 +361,7 @@ function describeLooks(theme: Theme) {
     },
     lastPinned: {
       borderEndWidth: StyleSheet.hairlineWidth,
-      borderEndColor: theme.border,
+      borderEndColor: design.border,
     },
     sort: {
       flexShrink: 1,
@@ -376,16 +376,16 @@ function describeLooks(theme: Theme) {
       flexDirection: 'row-reverse',
     },
     pressed: {
-      opacity: theme.disabledOpacity,
+      opacity: design.disabledOpacity,
     },
     label: {
       flexShrink: 1,
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 12,
       fontWeight: '500',
     },
     sortedLabel: {
-      color: theme.foreground,
+      color: design.foreground,
     },
     menu: {
       width: 28,
@@ -393,18 +393,18 @@ function describeLooks(theme: Theme) {
       alignSelf: 'center',
       alignItems: 'center',
       justifyContent: 'center',
-      borderRadius: Math.min(theme.radiusMedium, 6),
+      borderRadius: Math.min(design.radiusMedium, 6),
       opacity: 0.7,
     },
     menuInUse: {
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
       opacity: 1,
     },
     filterPart: {
       marginBottom: 6,
       paddingBottom: 6,
       borderBottomWidth: StyleSheet.hairlineWidth,
-      borderBottomColor: theme.border,
+      borderBottomColor: design.border,
     },
     edge: {
       position: 'absolute',

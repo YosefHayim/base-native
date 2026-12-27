@@ -1,4 +1,4 @@
-import { OneLine } from 'base-native/one-line'
+import { OneLine } from 'touchmade/one-line'
 
 import copy from '@/copy/one-line.json'
 
@@ -11,7 +11,7 @@ export const oneLinePlayground = createPlayground({
   control: OneLine,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/one-line': { OneLine },
+    'touchmade/one-line': { OneLine },
   },
   start: (
     <OneLine

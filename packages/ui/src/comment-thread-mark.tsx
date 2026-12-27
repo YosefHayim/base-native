@@ -6,12 +6,11 @@ import {
   StyleSheet,
   type ViewStyle,
 } from 'react-native'
-
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Icon } from './icon'
 import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'
 import { useRightToLeft } from './use-right-to-left'
 
@@ -38,7 +37,7 @@ export function CommentMark({
   style,
 }: CommentMarkProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const isRightToLeft = useRightToLeft()
   const isMotionReduced = useReducedMotion()
 
@@ -120,7 +119,7 @@ export function CommentMark({
       >
         {resolved && (
           <Icon
-            color={theme.mutedForeground}
+            color={design.mutedForeground}
             height={14}
             name="check"
             strokeWidth={2.2}
@@ -145,7 +144,7 @@ function pickSize(isSelected: boolean): number {
   return 1
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     touchArea: {
       width: TOUCH_SIDE,
@@ -162,9 +161,9 @@ function describeLooks(theme: Theme) {
       alignItems: 'center',
       justifyContent: 'center',
       borderWidth: 2,
-      borderColor: theme.background,
+      borderColor: design.background,
       borderRadius: PIN_SIDE / 2,
-      backgroundColor: theme.primary,
+      backgroundColor: design.primary,
       // It grows from its tip, so it never points at something else.
       transformOrigin: 'bottom left',
       boxShadow: '0 1px 2px rgba(0, 0, 0, 0.2), 0 4px 10px rgba(0, 0, 0, 0.18)',
@@ -176,10 +175,10 @@ function describeLooks(theme: Theme) {
       borderBottomEndRadius: 4,
     },
     resolvedPin: {
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
     number: {
-      color: theme.primaryForeground,
+      color: design.primaryForeground,
       fontSize: 12,
       fontWeight: '700',
       fontVariant: ['tabular-nums'],

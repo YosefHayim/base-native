@@ -1,7 +1,7 @@
 import { StyleSheet } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
 
-import { useTheme } from './theme-provider'
+import { useDesign } from './design-provider'
 
 export type ReplyVote = 'good' | 'bad'
 
@@ -12,13 +12,13 @@ interface ThumbProps {
 
 // The thumb of the icons, with a hand that can fill up.
 export function Thumb({ vote, isChosen }: ThumbProps) {
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <Svg
       fill="none"
       height={THUMB_SIDE}
-      stroke={pickInk(isChosen, theme.primaryInk, theme.mutedForeground)}
+      stroke={pickInk(isChosen, design.primaryInk, design.mutedForeground)}
       strokeLinejoin="round"
       strokeWidth={1.6}
       style={vote == 'bad' && looks.pointingDown}
@@ -27,7 +27,7 @@ export function Thumb({ vote, isChosen }: ThumbProps) {
     >
       <Path
         d={HAND}
-        fill={pickInk(isChosen, theme.primaryInk, theme.transparent)}
+        fill={pickInk(isChosen, design.primaryInk, design.transparent)}
       />
       <Path d={SLEEVE} strokeLinecap="round" />
     </Svg>

@@ -1,7 +1,3 @@
-import { Button } from 'base-native/button'
-import { DirectionProvider } from 'base-native/direction'
-import { Entrance, type EntrancePreset } from 'base-native/entrance'
-import { theme } from 'base-native/theme'
 import { type ReactNode, useState } from 'react'
 import {
   type StyleProp,
@@ -10,6 +6,10 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
+import { DirectionProvider } from 'touchmade/direction'
+import { Entrance, type EntrancePreset } from 'touchmade/entrance'
 
 import copy from '@/copy/entrance.json'
 import { docsColors } from '@/docs/docs-colors'
@@ -120,22 +120,22 @@ const looks = StyleSheet.create({
     borderColor: docsColors.hairline,
     borderRadius: 14,
     borderCurve: 'continuous',
-    backgroundColor: theme.background,
+    backgroundColor: design.background,
     boxShadow: docsColors.sheetShadow,
   },
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 14,
     fontWeight: '600',
     lineHeight: 21,
   },
   line: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13.5,
     lineHeight: 20,
   },
   choice: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 14,
     lineHeight: 26,
   },

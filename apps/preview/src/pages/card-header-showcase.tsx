@@ -1,8 +1,8 @@
-import { CardHeader } from 'base-native/card-header'
-import { CrossFade } from 'base-native/cross-fade'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { CardHeader } from 'touchmade/card-header'
+import { CrossFade } from 'touchmade/cross-fade'
+import { design } from 'touchmade/design'
 
 import copy from '@/copy/card-header.json'
 
@@ -82,7 +82,7 @@ const looks = StyleSheet.create({
     gap: 12,
   },
   note: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
     textAlign: 'center',
   },

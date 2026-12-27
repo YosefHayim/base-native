@@ -1,8 +1,8 @@
-import { Button } from 'base-native/button'
-import { theme } from 'base-native/theme'
-import { Toaster, toast } from 'base-native/toast'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
+import { Toaster, toast } from 'touchmade/toast'
 
 import copy from '@/copy/toast.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
@@ -96,7 +96,7 @@ function InvoiceRow({ invoice, onArchive }: InvoiceRowProps) {
 
 const looks = StyleSheet.create({
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
     letterSpacing: -0.4,
@@ -116,12 +116,12 @@ const looks = StyleSheet.create({
     gap: 2,
   },
   label: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 15,
     fontWeight: '500',
   },
   line: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
     lineHeight: 19,
   },

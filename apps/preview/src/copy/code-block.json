@@ -16,20 +16,20 @@
   "blockTitle": "Install",
   "copyWord": "Copy",
   "copiedWord": "Copied",
-  "lineOne": "pnpm add base-native",
+  "lineOne": "pnpm add touchmade",
   "lineTwo": "pnpm dev",
   "lineThree": "open the gallery",
   "lineAdded": "pnpm test",
   "lineRemoved": "npm install",
-  "sampleCode": "pnpm add base-native\npnpm dev\nopen the gallery",
+  "sampleCode": "pnpm add touchmade\npnpm dev\nopen the gallery",
   "footer": "Shell",
   "partsTitle": "Parts",
   "partsNote": "A title, a copy button, numbered lines, and a footer.",
   "composedName": "Composed",
   "composedApi": "lineNumbers\nCodeBlockHeader\nCodeBlockFooter",
-  "installCommand": "npx base-native add code-block",
-  "manualImport": "import { CodeBlock } from 'base-native/code-block'",
-  "codeSample": "import {\n  CodeBlock,\n  CodeBlockContent,\n  CodeBlockCopyButton,\n} from 'base-native/code-block'\n// Native apps need a clipboard package: npx expo install expo-clipboard\nimport { setStringAsync } from 'expo-clipboard'\n\nasync function copyOnDevice(code: string) {\n  await setStringAsync(code)\n}\n\nexport function CodeBlockSample() {\n  return (\n    <CodeBlock>\n      <CodeBlockCopyButton\n        copiedLabel=\"Copied\"\n        label=\"Copy\"\n        onCopy={copyOnDevice}\n        value=\"pnpm add base-native\"\n      />\n      <CodeBlockContent>pnpm add base-native</CodeBlockContent>\n    </CodeBlock>\n  )\n}",
+  "installCommand": "npx touchmade add code-block",
+  "manualImport": "import { CodeBlock } from 'touchmade/code-block'",
+  "codeSample": "import {\n  CodeBlock,\n  CodeBlockContent,\n  CodeBlockCopyButton,\n} from 'touchmade/code-block'\n// Native apps need a clipboard package: npx expo install expo-clipboard\nimport { setStringAsync } from 'expo-clipboard'\n\nasync function copyOnDevice(code: string) {\n  await setStringAsync(code)\n}\n\nexport function CodeBlockSample() {\n  return (\n    <CodeBlock>\n      <CodeBlockCopyButton\n        copiedLabel=\"Copied\"\n        label=\"Copy\"\n        onCopy={copyOnDevice}\n        value=\"pnpm add touchmade\"\n      />\n      <CodeBlockContent>pnpm add touchmade</CodeBlockContent>\n    </CodeBlock>\n  )\n}",
   "api": [
     {
       "name": "CodeBlock children",
@@ -54,7 +54,7 @@
     {
       "name": "CodeBlock entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the theme, or else rise. Plays when it mounts."
+      "notes": "Default: the design, or else rise. Plays when it mounts."
     },
     {
       "name": "CodeBlockHeader children",

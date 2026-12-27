@@ -1,7 +1,7 @@
-import { RatingStars } from 'base-native/rating-stars'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { RatingStars } from 'touchmade/rating-stars'
 
 import copy from '@/copy/rating.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
@@ -76,19 +76,19 @@ const looks = StyleSheet.create({
     gap: 8,
   },
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 15,
     fontWeight: '500',
   },
   average: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 48,
     fontWeight: '600',
     letterSpacing: -1.5,
     fontVariant: ['tabular-nums'],
   },
   line: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
     textAlign: 'center',
     fontVariant: ['tabular-nums'],
@@ -98,7 +98,7 @@ const looks = StyleSheet.create({
     gap: 4,
   },
   question: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 15,
     fontWeight: '500',
   },

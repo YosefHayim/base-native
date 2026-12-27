@@ -1,5 +1,5 @@
-import { RadioTuner } from 'base-native/radio-tuner'
 import { StyleSheet } from 'react-native'
+import { RadioTuner } from 'touchmade/radio-tuner'
 
 import copy from '@/copy/radio-tuner.json'
 

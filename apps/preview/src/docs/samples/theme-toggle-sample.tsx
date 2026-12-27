@@ -1,8 +1,8 @@
-import { defaultTheme, type Theme } from 'base-native/theme'
 import Svg, { Circle, ClipPath, Defs, G, Path, Rect } from 'react-native-svg'
+import { type Design, defaultDesign } from 'touchmade/design'
 
 interface TinyScreenProps {
-  colors: Theme
+  colors: Design
 }
 
 const moon =
@@ -10,7 +10,7 @@ const moon =
 
 // A light screen at the moment the dark one has spread half over it.
 export function ThemeToggleSample() {
-  const { light, dark } = defaultTheme
+  const { light, dark } = defaultDesign
 
   return (
     <Svg height={140} viewBox="0 0 200 140" width={200}>

@@ -1,5 +1,5 @@
-import { DetailList } from 'base-native/detail-list'
 import { StyleSheet } from 'react-native'
+import { DetailList } from 'touchmade/detail-list'
 
 import copy from '@/copy/detail-list.json'
 

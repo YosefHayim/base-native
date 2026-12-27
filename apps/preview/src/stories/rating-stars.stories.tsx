@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { DirectionProvider } from 'base-native/direction'
-import { RatingStars } from 'base-native/rating-stars'
 import { useState } from 'react'
 import { expect } from 'storybook/test'
+import { DirectionProvider } from 'touchmade/direction'
+import { RatingStars } from 'touchmade/rating-stars'
 
 const partialStars = 3.5
 

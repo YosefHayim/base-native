@@ -1,4 +1,4 @@
-import { WaveProgress } from 'base-native/wave-progress'
+import { WaveProgress } from 'touchmade/wave-progress'
 
 import copy from '@/copy/wave-progress.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

@@ -1,9 +1,9 @@
-import { Button } from 'base-native/button'
-import { SectionFooter } from 'base-native/section-footer'
-import { TextField } from 'base-native/text-field'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text } from 'react-native'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
+import { SectionFooter } from 'touchmade/section-footer'
+import { TextField } from 'touchmade/text-field'
 
 import copy from '@/copy/section-footer.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
@@ -67,13 +67,13 @@ function pickStatus(isUnchanged: boolean) {
 
 const looks = StyleSheet.create({
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
     letterSpacing: -0.4,
   },
   status: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
   },
 })

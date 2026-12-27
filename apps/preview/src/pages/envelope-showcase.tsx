@@ -1,8 +1,8 @@
-import { Button } from 'base-native/button'
-import { Envelope } from 'base-native/envelope'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
+import { Envelope } from 'touchmade/envelope'
 
 import copy from '@/copy/envelope.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
@@ -121,13 +121,13 @@ const looks = StyleSheet.create({
     gap: 2,
   },
   sender: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
     letterSpacing: -0.4,
   },
   line: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
     lineHeight: 18,
   },
@@ -139,7 +139,7 @@ const looks = StyleSheet.create({
   },
   title: {
     marginTop: 2,
-    color: theme.foreground,
+    color: design.foreground,
     fontFamily: 'Georgia',
     fontSize: 27,
     letterSpacing: -0.6,
@@ -147,14 +147,14 @@ const looks = StyleSheet.create({
   },
   date: {
     marginTop: 14,
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 14,
     fontWeight: '500',
     lineHeight: 20,
   },
   place: {
     marginTop: 4,
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 14,
     lineHeight: 20,
   },
@@ -166,7 +166,7 @@ const looks = StyleSheet.create({
     marginTop: 20,
   },
   chosen: {
-    color: theme.primaryInk,
+    color: design.primaryInk,
     fontSize: 14,
     fontWeight: '600',
   },

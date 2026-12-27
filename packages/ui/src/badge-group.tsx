@@ -6,10 +6,10 @@ import {
   type ViewStyle,
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
 interface BadgeGroupProps {
   badge: string
@@ -24,7 +24,7 @@ interface PressState {
 }
 
 function BadgeChevron() {
-  const theme = useTheme()
+  const design = useDesign()
   const chevronSide = 14
   const chevronStrokeWidth = 1.5
 
@@ -33,7 +33,7 @@ function BadgeChevron() {
       <Path
         d="M5 3 L9 7 L5 11"
         fill="none"
-        stroke={theme.mutedForeground}
+        stroke={design.mutedForeground}
         strokeLinecap="round"
         strokeLinejoin="round"
         strokeWidth={chevronStrokeWidth}
@@ -100,7 +100,7 @@ export function BadgeGroup({
   )
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     row: {
       flexDirection: 'row',
@@ -108,31 +108,31 @@ function describeLooks(theme: Theme) {
       alignSelf: 'flex-start',
       maxWidth: '100%',
       minHeight: 26,
-      gap: theme.actionGap,
-      borderColor: theme.border,
+      gap: design.actionGap,
+      borderColor: design.border,
       borderRadius: 13,
       borderWidth: 1,
       paddingStart: 2,
-      paddingEnd: theme.captionGap,
+      paddingEnd: design.captionGap,
     },
     rowPressed: {
-      backgroundColor: theme.accent,
+      backgroundColor: design.accent,
     },
     badgePlate: {
       justifyContent: 'center',
       minHeight: 20,
-      paddingHorizontal: theme.actionGap,
+      paddingHorizontal: design.actionGap,
       borderRadius: 10,
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
     badge: {
-      color: theme.secondaryForeground,
+      color: design.secondaryForeground,
       fontSize: 13,
       fontWeight: '600',
     },
     label: {
       flexShrink: 1,
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 13,
     },
   })

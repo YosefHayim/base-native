@@ -7,10 +7,10 @@ import {
   readTimeLimits,
   readTimeOfDay,
 } from './date-picker-rules'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { ChevronDownMark } from './marks'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { TimeField } from './time-picker-field'
 import { TimeWheels } from './time-picker-wheels'
 import {
@@ -63,7 +63,7 @@ export function MomentFields({
   clock,
 }: MomentFieldsProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const format = useTimeFormat(clock)
   const fields = useRef<ViewInstance>(null)
   const [waitingDay, setWaitingDay] = useState<Date | null>(null)
@@ -139,7 +139,7 @@ export function MomentFields({
             >
               {writeDayOrHint(day, { writeDay, hint: labels.placeholder })}
             </Text>
-            <ChevronDownMark color={theme.mutedForeground} />
+            <ChevronDownMark color={design.mutedForeground} />
           </Pressable>
         )}
 
@@ -217,20 +217,20 @@ function pickNextPart(openPart: OpenPart, pressedPart: OpenPart): OpenPart {
   return pressedPart
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     column: {
       alignSelf: 'stretch',
-      gap: theme.dialogGap,
+      gap: design.dialogGap,
       width: '100%',
-      maxWidth: theme.dialogMaxWidth,
+      maxWidth: design.dialogMaxWidth,
     },
     fields: {
       flexDirection: 'row',
       // In a narrow place the time goes below the day, so both can be read.
       flexWrap: 'wrap',
       alignItems: 'flex-start',
-      gap: theme.actionGap,
+      gap: design.actionGap,
     },
     dayField: {
       flexGrow: 3,
@@ -239,21 +239,21 @@ function describeLooks(theme: Theme) {
       minWidth: NARROWEST_DAY,
       flexDirection: 'row',
       alignItems: 'center',
-      gap: theme.actionGap,
-      height: theme.controlHeight,
-      paddingHorizontal: theme.fieldPaddingHorizontal,
+      gap: design.actionGap,
+      height: design.controlHeight,
+      paddingHorizontal: design.fieldPaddingHorizontal,
       borderWidth: 1,
-      borderColor: theme.input,
-      borderRadius: theme.radiusMedium,
-      backgroundColor: theme.background,
+      borderColor: design.input,
+      borderRadius: design.radiusMedium,
+      backgroundColor: design.background,
     },
     dayWords: {
       flex: 1,
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
     },
     placeholder: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
     },
     timeField: {
       flexGrow: 2,

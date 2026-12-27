@@ -1,8 +1,8 @@
-import { HighlightText } from 'base-native/highlight-text'
-import { TextField } from 'base-native/text-field'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { HighlightText } from 'touchmade/highlight-text'
+import { TextField } from 'touchmade/text-field'
 
 import copy from '@/copy/highlight-text.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
@@ -52,7 +52,7 @@ const looks = StyleSheet.create({
     fontWeight: '500',
   },
   line: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 14,
     lineHeight: 20,
   },

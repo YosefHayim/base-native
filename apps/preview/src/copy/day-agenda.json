@@ -132,9 +132,9 @@
       "to": 900
     }
   ],
-  "installCommand": "npx base-native add day-agenda",
-  "manualImport": "import { DayAgenda } from 'base-native/day-agenda'",
-  "codeSample": "import { type AgendaEvent, DayAgenda } from 'base-native/day-agenda'\nimport { useState } from 'react'\n\nconst bookings: AgendaEvent[] = [\n  { id: 'hanna', title: 'Hanna Vogel', from: 540, to: 600 },\n  { id: 'leo', title: 'Leo Brandt', from: 660, to: 690, variant: 'primary' },\n]\n\nexport function SalonDay() {\n  const [events, setEvents] = useState(bookings)\n\n  function moveBooking(changedEvent: AgendaEvent) {\n    const otherEvents = events.filter(function isOther(event) {\n      return event.id != changedEvent.id\n    })\n\n    setEvents([...otherEvents, changedEvent])\n  }\n\n  function addWalkIn(minute: number) {\n    const walkIn = {\n      id: `walk-in-${events.length}`,\n      title: 'Walk-in',\n      from: minute,\n      to: minute + 30,\n    }\n\n    setEvents([...events, walkIn])\n  }\n\n  return (\n    <DayAgenda\n      events={events}\n      fromHour={9}\n      now={625}\n      toHour={16}\n      onEmptyPress={addWalkIn}\n      onEventChange={moveBooking}\n    />\n  )\n}",
+  "installCommand": "npx touchmade add day-agenda",
+  "manualImport": "import { DayAgenda } from 'touchmade/day-agenda'",
+  "codeSample": "import { useState } from 'react'\nimport { type AgendaEvent, DayAgenda } from 'touchmade/day-agenda'\n\nconst bookings: AgendaEvent[] = [\n  { id: 'hanna', title: 'Hanna Vogel', from: 540, to: 600 },\n  { id: 'leo', title: 'Leo Brandt', from: 660, to: 690, variant: 'primary' },\n]\n\nexport function SalonDay() {\n  const [events, setEvents] = useState(bookings)\n\n  function moveBooking(changedEvent: AgendaEvent) {\n    const otherEvents = events.filter(function isOther(event) {\n      return event.id != changedEvent.id\n    })\n\n    setEvents([...otherEvents, changedEvent])\n  }\n\n  function addWalkIn(minute: number) {\n    const walkIn = {\n      id: `walk-in-${events.length}`,\n      title: 'Walk-in',\n      from: minute,\n      to: minute + 30,\n    }\n\n    setEvents([...events, walkIn])\n  }\n\n  return (\n    <DayAgenda\n      events={events}\n      fromHour={9}\n      now={625}\n      toHour={16}\n      onEmptyPress={addWalkIn}\n      onEventChange={moveBooking}\n    />\n  )\n}",
   "api": [
     {
       "name": "events",

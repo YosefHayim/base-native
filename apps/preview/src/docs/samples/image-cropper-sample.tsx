@@ -1,5 +1,5 @@
-import { ImageCropper } from 'base-native/image-cropper'
 import { StyleSheet } from 'react-native'
+import { ImageCropper } from 'touchmade/image-cropper'
 
 import copy from '@/copy/image-cropper.json'
 import { RIDGE_PHOTO_RATIO, RidgePhoto } from '@/pages/image-cropper-photo'

@@ -1,10 +1,10 @@
+import { useState } from 'react'
 import {
   type InboxConversation,
   InboxScreen,
   type InboxWords,
-} from 'base-native/inbox-screen'
-import type { ScreenInsets } from 'base-native/screen-frame'
-import { useState } from 'react'
+} from 'touchmade/inbox-screen'
+import type { ScreenInsets } from 'touchmade/screen-frame'
 
 import copy from '@/copy/inbox-screen.json'
 

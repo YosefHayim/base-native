@@ -21,9 +21,9 @@ import {
   TOP_ROOM,
 } from './card-wallet-layout'
 import { CardWalletPocket, type CardWalletVariant } from './card-wallet-pocket'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { canUseNativeDriver } from './native-driver'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 import { useWords } from './use-words'
 
@@ -489,7 +489,7 @@ function keepTouch() {
   return false
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     wallet: {
       width: '100%',
@@ -502,7 +502,7 @@ function describeLooks(theme: Theme) {
       start: 0,
       end: 0,
       height: POCKET_HEIGHT,
-      borderRadius: theme.radiusExtraLarge,
+      borderRadius: design.radiusExtraLarge,
       borderCurve: 'continuous',
       boxShadow: '0 14px 28px -10px rgba(0, 0, 0, 0.22)',
     },
@@ -520,9 +520,9 @@ function describeLooks(theme: Theme) {
       top: 0,
       start: CARD_INSET,
       end: CARD_INSET,
-      borderRadius: theme.radiusPanel,
+      borderRadius: design.radiusPanel,
       borderCurve: 'continuous',
-      backgroundColor: theme.card,
+      backgroundColor: design.card,
       boxShadow:
         '0 -3px 10px -2px rgba(0, 0, 0, 0.2), 0 -1px 2px rgba(0, 0, 0, 0.08)',
       transformOrigin: 'top',
@@ -533,21 +533,21 @@ function describeLooks(theme: Theme) {
     },
     raisedShadow: {
       ...StyleSheet.absoluteFill,
-      borderRadius: theme.radiusPanel,
+      borderRadius: design.radiusPanel,
       borderCurve: 'continuous',
       boxShadow: '0 11px 18px -8px rgba(0, 0, 0, 0.42)',
     },
     face: {
       flex: 1,
       overflow: 'hidden',
-      borderRadius: theme.radiusPanel,
+      borderRadius: design.radiusPanel,
       borderCurve: 'continuous',
     },
     edge: {
       ...StyleSheet.absoluteFill,
       borderWidth: 1,
       borderColor: LIGHT_ON_EDGE,
-      borderRadius: theme.radiusPanel,
+      borderRadius: design.radiusPanel,
       borderCurve: 'continuous',
     },
     pressArea: {
@@ -555,7 +555,7 @@ function describeLooks(theme: Theme) {
       top: 0,
       start: 0,
       end: 0,
-      borderRadius: theme.radiusPanel,
+      borderRadius: design.radiusPanel,
       borderCurve: 'continuous',
     },
     putBackArea: {

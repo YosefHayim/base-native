@@ -1,4 +1,4 @@
-import { SavedCards } from 'base-native/saved-cards'
+import { SavedCards } from 'touchmade/saved-cards'
 
 import copy from '@/copy/saved-cards.json'
 import {
@@ -25,7 +25,7 @@ export const savedCardsPlayground = createPlayground({
   control: SavedCards,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/saved-cards': { SavedCards },
+    'touchmade/saved-cards': { SavedCards },
   },
   start: (
     <SavedCards

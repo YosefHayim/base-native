@@ -1,5 +1,5 @@
-import { Button } from 'base-native/button'
-import { ImageViewer } from 'base-native/image-viewer'
+import { Button } from 'touchmade/button'
+import { ImageViewer } from 'touchmade/image-viewer'
 
 import copy from '@/copy/image-viewer.json'
 
@@ -15,8 +15,8 @@ export const imageViewerPlayground = createPlayground({
   control: ImageViewer,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/button': { Button },
-    'base-native/image-viewer': { ImageViewer },
+    'touchmade/button': { Button },
+    'touchmade/image-viewer': { ImageViewer },
   },
   start: (
     <>

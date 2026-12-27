@@ -1,4 +1,4 @@
-import { AppBar, type AppBarCommand } from 'base-native/app-bar'
+import { AppBar, type AppBarCommand } from 'touchmade/app-bar'
 
 import copy from '@/copy/app-bar.json'
 
@@ -31,7 +31,7 @@ const commands: AppBarCommand[] = [
 export const appBarPlayground = createPlayground({
   control: AppBar,
   apiRows: copy.api,
-  importsByPath: { 'base-native/app-bar': { AppBar } },
+  importsByPath: { 'touchmade/app-bar': { AppBar } },
   start: <AppBar title={copy.inboxTitle} commands={commands} />,
   dataTypes: { commands: 'AppBarCommand[]' },
   isWide: true,

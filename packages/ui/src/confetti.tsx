@@ -26,8 +26,8 @@ import {
   planConfettiFlights,
   readConfettiMilliseconds,
 } from './confetti-flight'
+import { useDesign } from './design-provider'
 import { Text } from './text'
-import { useTheme } from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'
 
 export type { ConfettiOrigin, ConfettiPattern } from './confetti-flight'
@@ -199,7 +199,7 @@ export function Confetti({
 }
 
 function ConfettiShower({ onFinish, shower }: ConfettiShowerProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const isMotionReduced = useReducedMotion()
   const [progress] = useState(function createProgress() {
     return new Animated.Value(0)
@@ -243,7 +243,7 @@ function ConfettiShower({ onFinish, shower }: ConfettiShowerProps) {
       )
     }
 
-    const color = pickInTurn(shower.colors, place) ?? theme.primary
+    const color = pickInTurn(shower.colors, place) ?? design.primary
 
     return (
       <PaperPiece

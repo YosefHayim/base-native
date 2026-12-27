@@ -1,5 +1,5 @@
-import { theme } from 'base-native/theme'
 import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
 
 import copy from '@/copy/home.json'
 import { ActionLink } from '@/docs/action-link'
@@ -53,7 +53,7 @@ const looks = StyleSheet.create({
     paddingBottom: 56,
   },
   headline: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 68,
     fontWeight: '600',
     letterSpacing: -3,
@@ -66,7 +66,7 @@ const looks = StyleSheet.create({
   introduction: {
     maxWidth: 560,
     marginTop: 24,
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 18,
     letterSpacing: -0.18,
     lineHeight: 28,

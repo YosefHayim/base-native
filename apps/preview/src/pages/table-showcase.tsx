@@ -1,3 +1,6 @@
+import { useState } from 'react'
+import { Pressable, StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
 import {
   Table,
   TableBody,
@@ -6,10 +9,7 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from 'base-native/table'
-import { theme } from 'base-native/theme'
-import { useState } from 'react'
-import { Pressable, StyleSheet, Text, View } from 'react-native'
+} from 'touchmade/table'
 
 import copy from '@/copy/table.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
@@ -147,19 +147,19 @@ const stepSide = 28
 const looks = StyleSheet.create({
   heading: {
     gap: 4,
-    paddingHorizontal: theme.captionGap,
+    paddingHorizontal: design.captionGap,
   },
   title: {
-    color: theme.foreground,
-    fontSize: theme.titleSize,
+    color: design.foreground,
+    fontSize: design.titleSize,
     fontWeight: '600',
   },
   note: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
+    color: design.mutedForeground,
+    fontSize: design.labelSize,
   },
   row: {
-    minHeight: theme.controlHeightLarge,
+    minHeight: design.controlHeightLarge,
   },
   nameColumn: {
     flex: 1,
@@ -175,28 +175,28 @@ const looks = StyleSheet.create({
   stepper: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: theme.captionGap,
+    gap: design.captionGap,
   },
   step: {
     width: stepSide,
     height: stepSide,
     alignItems: 'center',
     justifyContent: 'center',
-    borderRadius: theme.radiusMedium,
-    backgroundColor: theme.secondary,
+    borderRadius: design.radiusMedium,
+    backgroundColor: design.secondary,
   },
   stepPressed: {
-    backgroundColor: theme.secondaryPressed,
+    backgroundColor: design.secondaryPressed,
   },
   stepSign: {
-    color: theme.foreground,
-    fontSize: theme.bodySize,
+    color: design.foreground,
+    fontSize: design.bodySize,
   },
   count: {
     minWidth: 24,
     textAlign: 'center',
-    color: theme.foreground,
-    fontSize: theme.labelSize,
+    color: design.foreground,
+    fontSize: design.labelSize,
     fontVariant: ['tabular-nums'],
   },
 })

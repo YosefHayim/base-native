@@ -1,4 +1,4 @@
-import { Lyrics } from 'base-native/lyrics'
+import { Lyrics } from 'touchmade/lyrics'
 
 import copy from '@/copy/lyrics.json'
 
@@ -12,7 +12,7 @@ const wordsSize = { width: 300, height: 280 }
 export const lyricsPlayground = createPlayground({
   control: Lyrics,
   apiRows: copy.api,
-  importsByPath: { 'base-native/lyrics': { Lyrics } },
+  importsByPath: { 'touchmade/lyrics': { Lyrics } },
   start: (
     <Lyrics
       lines={copy.playgroundLines}

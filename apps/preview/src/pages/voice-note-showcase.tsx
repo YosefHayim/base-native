@@ -1,7 +1,7 @@
-import { theme } from 'base-native/theme'
-import { VoiceNote, type VoiceNoteTrim } from 'base-native/voice-note'
 import { useEffect, useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { VoiceNote, type VoiceNoteTrim } from 'touchmade/voice-note'
 
 import copy from '@/copy/voice-note.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
@@ -189,13 +189,13 @@ function ChatNote({ label, seconds, isYours }: ChatNoteProps) {
 
 const looks = StyleSheet.create({
   name: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 18,
     fontWeight: '600',
     letterSpacing: -0.3,
   },
   day: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
   },
   chat: {
@@ -207,10 +207,10 @@ const looks = StyleSheet.create({
     paddingHorizontal: 14,
     paddingVertical: 10,
     borderRadius: 16,
-    backgroundColor: theme.secondary,
+    backgroundColor: design.secondary,
   },
   words: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 15,
     lineHeight: 21,
   },

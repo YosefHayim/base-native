@@ -1,5 +1,5 @@
-import { ImageViewer } from 'base-native/image-viewer'
 import { StyleSheet, View } from 'react-native'
+import { ImageViewer } from 'touchmade/image-viewer'
 
 import copy from '@/copy/image-viewer.json'
 

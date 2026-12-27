@@ -1,5 +1,5 @@
-import { Button } from 'base-native/button'
-import { ButtonGroup } from 'base-native/button-group'
+import { Button } from 'touchmade/button'
+import { ButtonGroup } from 'touchmade/button-group'
 
 import copy from '@/copy/button-group.json'
 
@@ -9,8 +9,8 @@ export const buttonGroupPlayground = createPlayground({
   control: ButtonGroup,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/button': { Button },
-    'base-native/button-group': { ButtonGroup },
+    'touchmade/button': { Button },
+    'touchmade/button-group': { ButtonGroup },
   },
   start: (
     <ButtonGroup>

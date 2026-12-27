@@ -10,10 +10,10 @@ import {
 } from 'react-native'
 import Svg, { Rect } from 'react-native-svg'
 import type { Confidence, ConfidencePart } from './confidence-text'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import type { Direction } from './direction'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useTimeScale } from './use-reduced-motion'
 
 export interface TextLine {
@@ -204,7 +204,7 @@ function WholeThread({ direction }: WholeThreadProps) {
 
 function Strands({ weave, direction }: StrandsProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const [length, setLength] = useState(0)
   const strands = placeStrands(length, weave)
 
@@ -218,7 +218,7 @@ function Strands({ weave, direction }: StrandsProps) {
     if (direction == 'vertical') {
       return (
         <Rect
-          fill={theme.primaryInk}
+          fill={design.primaryInk}
           height={strand.length}
           key={strand.start}
           rx={weave.thickness / 2}
@@ -231,7 +231,7 @@ function Strands({ weave, direction }: StrandsProps) {
 
     return (
       <Rect
-        fill={theme.primaryInk}
+        fill={design.primaryInk}
         height={weave.thickness}
         key={strand.start}
         rx={weave.thickness / 2}
@@ -378,7 +378,7 @@ const HARD_SPACE = '\u00A0'
 const FIRST_HEBREW = '\u0590'
 const LAST_ARABIC = '\u08FF'
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     layer: {
       position: 'absolute',
@@ -394,7 +394,7 @@ function describeLooks(theme: Theme) {
       flexDirection: 'row',
     },
     unseen: {
-      color: theme.transparent,
+      color: design.transparent,
       userSelect: 'none',
     },
     underline: {
@@ -412,18 +412,18 @@ function describeLooks(theme: Theme) {
       end: -3,
       borderRadius: 5,
       borderCurve: 'continuous',
-      backgroundColor: theme.foreground,
+      backgroundColor: design.foreground,
     },
     strands: {
       flex: 1,
     },
     wholeHorizontal: {
       height: WHOLE_THICKNESS,
-      backgroundColor: theme.primaryInk,
+      backgroundColor: design.primaryInk,
     },
     wholeVertical: {
       width: WHOLE_THICKNESS,
-      backgroundColor: theme.primaryInk,
+      backgroundColor: design.primaryInk,
     },
   })
 

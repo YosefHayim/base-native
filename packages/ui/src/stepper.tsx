@@ -9,6 +9,8 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import {
   MovingNumber,
@@ -16,8 +18,6 @@ import {
   useNumberEffect,
 } from './moving-number'
 import { Text, TextInput } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 import { useFadeScale } from './use-reduced-motion'
 import { useWords } from './use-words'
 
@@ -463,67 +463,67 @@ export function Stepper({
   )
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     frame: {
       flexDirection: 'row',
       alignItems: 'center',
       alignSelf: 'flex-start',
-      gap: theme.captionGap,
+      gap: design.captionGap,
     },
     frameFocused: {
-      borderColor: theme.ring,
+      borderColor: design.ring,
     },
     disabled: {
-      opacity: theme.disabledOpacity,
+      opacity: design.disabledOpacity,
     },
     markPlate: {
-      width: theme.controlHeight,
-      height: theme.controlHeight,
+      width: design.controlHeight,
+      height: design.controlHeight,
       alignItems: 'center',
       justifyContent: 'center',
-      borderRadius: theme.controlHeight / 2,
+      borderRadius: design.controlHeight / 2,
       borderWidth: 1,
-      borderColor: theme.secondaryPressed,
-      backgroundColor: theme.secondary,
+      borderColor: design.secondaryPressed,
+      backgroundColor: design.secondary,
     },
     markPlatePressed: {
-      backgroundColor: theme.secondaryPressed,
+      backgroundColor: design.secondaryPressed,
       transform: [{ scale: PRESSED_SCALE }],
     },
     markPlateAtLimit: {
-      borderColor: theme.border,
-      backgroundColor: theme.transparent,
+      borderColor: design.border,
+      backgroundColor: design.transparent,
     },
     mark: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: MARK_SIZE,
       lineHeight: MARK_LINE_HEIGHT,
       fontWeight: '500',
     },
     quietMark: {
-      color: theme.mutedForeground,
-      opacity: theme.disabledOpacity,
+      color: design.mutedForeground,
+      opacity: design.disabledOpacity,
     },
     amountField: {
       minWidth: AMOUNT_FIELD_MIN_WIDTH,
-      height: theme.controlHeight,
+      height: design.controlHeight,
       margin: 0,
       paddingVertical: 0,
-      paddingHorizontal: theme.buttonPaddingExtraSmall,
+      paddingHorizontal: design.buttonPaddingExtraSmall,
       borderWidth: 0,
-      backgroundColor: theme.transparent,
-      color: theme.foreground,
-      fontSize: theme.bodySize,
+      backgroundColor: design.transparent,
+      color: design.foreground,
+      fontSize: design.bodySize,
       fontVariant: ['tabular-nums'],
       textAlign: 'center',
       textAlignVertical: 'center',
       outlineStyle: 'solid',
       outlineWidth: 0,
-      outlineColor: theme.transparent,
+      outlineColor: design.transparent,
     },
     hiddenAmount: {
-      color: theme.transparent,
+      color: design.transparent,
     },
     movingAmount: {
       position: 'absolute',
@@ -535,13 +535,13 @@ function describeLooks(theme: Theme) {
       justifyContent: 'center',
     },
     movingNumber: {
-      color: theme.foreground,
-      fontSize: theme.bodySize,
+      color: design.foreground,
+      fontSize: design.bodySize,
       fontVariant: ['tabular-nums'],
     },
     amountFocused: {
-      borderRadius: theme.radiusMedium,
-      backgroundColor: theme.secondary,
+      borderRadius: design.radiusMedium,
+      backgroundColor: design.secondary,
     },
   })
 

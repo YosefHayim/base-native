@@ -1,7 +1,7 @@
-import { Slider } from 'base-native/slider'
-import type { VoiceOrb } from 'base-native/voice-orb'
 import { useEffect, useState } from 'react'
 import { StyleSheet, View } from 'react-native'
+import { Slider } from 'touchmade/slider'
+import type { VoiceOrb } from 'touchmade/voice-orb'
 
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 import { installThemeColors } from '@/docs/theme-document'
@@ -37,7 +37,7 @@ const STEADY_VOICE = 0.55
 
 export function VoiceDrawingBoard({ copy, Drawing }: VoiceDrawingBoardProps) {
   // Opened by its own address, the page has no colors yet.
-  useEffect(function installBoardTheme() {
+  useEffect(function installBoardDesign() {
     installThemeColors()
   }, [])
 

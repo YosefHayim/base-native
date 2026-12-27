@@ -111,9 +111,9 @@
     }
   ],
   "sampleLabels": ["Café Aurora", "Harbour Hotel", "Corner Deli"],
-  "installCommand": "npx base-native add reorder-list",
-  "manualImport": "import { ReorderList } from 'base-native/reorder-list'",
-  "codeSample": "import { ReorderList } from 'base-native/reorder-list'\nimport { useState } from 'react'\n\nconst FIRST_STOPS = [\n  { id: 'load', label: 'Load the van', disabled: true },\n  { id: 'aurora', label: 'Café Aurora', description: 'Due by 07:30' },\n  { id: 'harbour', label: 'Harbour Hotel', description: 'Due by 08:30' },\n]\n\nexport function BreadRound() {\n  const [stops, setStops] = useState(FIRST_STOPS)\n\n  return (\n    <ReorderList items={stops} label=\"Stops\" onItemsChange={setStops} />\n  )\n}",
+  "installCommand": "npx touchmade add reorder-list",
+  "manualImport": "import { ReorderList } from 'touchmade/reorder-list'",
+  "codeSample": "import { useState } from 'react'\nimport { ReorderList } from 'touchmade/reorder-list'\n\nconst FIRST_STOPS = [\n  { id: 'load', label: 'Load the van', disabled: true },\n  { id: 'aurora', label: 'Café Aurora', description: 'Due by 07:30' },\n  { id: 'harbour', label: 'Harbour Hotel', description: 'Due by 08:30' },\n]\n\nexport function BreadRound() {\n  const [stops, setStops] = useState(FIRST_STOPS)\n\n  return (\n    <ReorderList items={stops} label=\"Stops\" onItemsChange={setStops} />\n  )\n}",
   "api": [
     {
       "name": "items",
@@ -188,7 +188,7 @@
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "How the list appears. Default: the theme, or else rise."
+      "notes": "How the list appears. Default: the design, or else rise."
     }
   ]
 }

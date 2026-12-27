@@ -1,4 +1,4 @@
-import { HighlightText } from 'base-native/highlight-text'
+import { HighlightText } from 'touchmade/highlight-text'
 
 import copy from '@/copy/highlight-text.json'
 
@@ -10,7 +10,7 @@ export const highlightTextPlayground = createPlayground({
   control: HighlightText,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/highlight-text': { HighlightText },
+    'touchmade/highlight-text': { HighlightText },
   },
   start: (
     <HighlightText

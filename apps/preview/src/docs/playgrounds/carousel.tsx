@@ -1,4 +1,5 @@
-import { Card, CardDescription, CardHeader, CardTitle } from 'base-native/card'
+import { View, type ViewStyle } from 'react-native'
+import { Card, CardDescription, CardHeader, CardTitle } from 'touchmade/card'
 import {
   Carousel,
   CarouselContent,
@@ -6,8 +7,7 @@ import {
   CarouselItem,
   CarouselNext,
   CarouselPrevious,
-} from 'base-native/carousel'
-import { View, type ViewStyle } from 'react-native'
+} from 'touchmade/carousel'
 
 import copy from '@/copy/carousel.json'
 
@@ -23,8 +23,8 @@ export const carouselPlayground = createPlayground({
   control: Carousel,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/card': { Card, CardDescription, CardHeader, CardTitle },
-    'base-native/carousel': {
+    'touchmade/card': { Card, CardDescription, CardHeader, CardTitle },
+    'touchmade/carousel': {
       Carousel,
       CarouselContent,
       CarouselDots,

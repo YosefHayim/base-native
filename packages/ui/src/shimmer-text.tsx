@@ -7,12 +7,12 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { useDirection } from './direction'
 import { EndlessMove } from './endless-move'
 import type { MoveStop } from './endless-move-stops'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'
 
 export type ShimmerTextSize = 'sm' | 'md' | 'lg'
@@ -142,7 +142,7 @@ const LIGHT_LAYER_INSETS = [0, 5, 10, 15, 20, 25, 30]
 const PASS_MILLISECONDS = 1650
 const PAUSE_MILLISECONDS = 550
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     frame: {
       alignSelf: 'flex-start',
@@ -163,26 +163,26 @@ function describeLooks(theme: Theme) {
       overflow: 'hidden',
     },
     lettersSmall: {
-      fontSize: theme.labelSize,
+      fontSize: design.labelSize,
       fontWeight: '500',
-      lineHeight: theme.labelSize * 1.5,
+      lineHeight: design.labelSize * 1.5,
     },
     lettersMedium: {
-      fontSize: theme.bodySize,
+      fontSize: design.bodySize,
       fontWeight: '500',
-      lineHeight: theme.bodySize * 1.5,
+      lineHeight: design.bodySize * 1.5,
     },
     lettersLarge: {
-      fontSize: theme.pageTitleSize,
+      fontSize: design.pageTitleSize,
       fontWeight: '600',
       letterSpacing: -0.6,
-      lineHeight: theme.pageTitleSize * 1.25,
+      lineHeight: design.pageTitleSize * 1.25,
     },
     restingInk: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
     },
     lightInk: {
-      color: theme.primaryInk,
+      color: design.primaryInk,
       opacity: 0.35,
       userSelect: 'none',
     },

@@ -1,4 +1,4 @@
-import { HeaderNavigation } from 'base-native/header-navigation'
+import { HeaderNavigation } from 'touchmade/header-navigation'
 
 import copy from '@/copy/header-navigation.json'
 
@@ -7,7 +7,7 @@ import { createPlayground } from '../playground-section/playground'
 export const headerNavigationPlayground = createPlayground({
   control: HeaderNavigation,
   apiRows: copy.api,
-  importsByPath: { 'base-native/header-navigation': { HeaderNavigation } },
+  importsByPath: { 'touchmade/header-navigation': { HeaderNavigation } },
   start: (
     <HeaderNavigation
       closeMenuLabel={copy.closeMenu}

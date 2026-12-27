@@ -1,6 +1,6 @@
-import { PullToRefresh } from 'base-native/pull-to-refresh'
-import { theme } from 'base-native/theme'
 import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { PullToRefresh } from 'touchmade/pull-to-refresh'
 
 import copy from '@/copy/pull-to-refresh.json'
 
@@ -25,13 +25,13 @@ const looks = StyleSheet.create({
     width: pullSampleWidth,
   },
   feed: {
-    paddingHorizontal: theme.buttonPaddingHorizontal,
+    paddingHorizontal: design.buttonPaddingHorizontal,
   },
   line: {
-    color: theme.foreground,
-    fontSize: theme.bodySize,
-    paddingVertical: theme.captionGap,
+    color: design.foreground,
+    fontSize: design.bodySize,
+    paddingVertical: design.captionGap,
     borderBottomWidth: 1,
-    borderBottomColor: theme.border,
+    borderBottomColor: design.border,
   },
 })

@@ -1,6 +1,6 @@
-import { Skeleton } from 'base-native/skeleton'
-import { theme } from 'base-native/theme'
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
+import { design } from 'touchmade/design'
+import { Skeleton } from 'touchmade/skeleton'
 import copy from '@/copy/skeleton.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
@@ -49,19 +49,19 @@ const circleRadius = 999
 const looks = StyleSheet.create({
   card: {
     alignItems: 'flex-start',
-    backgroundColor: theme.background,
-    borderRadius: theme.radiusMedium,
-    gap: theme.dialogGap,
-    padding: theme.dialogGap,
+    backgroundColor: design.background,
+    borderRadius: design.radiusMedium,
+    gap: design.dialogGap,
+    padding: design.dialogGap,
   },
   avatarLine: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: theme.dialogGap,
+    gap: design.dialogGap,
   },
   lines: {
     alignItems: 'flex-start',
-    gap: theme.actionGap,
+    gap: design.actionGap,
   },
   circle: {
     width: CIRCLE_SIZE,

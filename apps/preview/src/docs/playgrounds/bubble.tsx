@@ -1,4 +1,4 @@
-import { Bubble, BubbleContent, BubbleReactions } from 'base-native/bubble'
+import { Bubble, BubbleContent, BubbleReactions } from 'touchmade/bubble'
 
 import copy from '@/copy/bubble.json'
 
@@ -8,7 +8,7 @@ export const bubblePlayground = createPlayground({
   control: Bubble,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/bubble': { Bubble, BubbleContent, BubbleReactions },
+    'touchmade/bubble': { Bubble, BubbleContent, BubbleReactions },
   },
   start: (
     <Bubble>

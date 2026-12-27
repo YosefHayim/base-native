@@ -1,11 +1,11 @@
+import { StyleSheet, Text, View } from 'react-native'
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
-} from 'base-native/accordion'
-import { theme } from 'base-native/theme'
-import { StyleSheet, Text, View } from 'react-native'
+} from 'touchmade/accordion'
+import { design } from 'touchmade/design'
 import copy from '@/copy/accordion.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
@@ -133,10 +133,10 @@ export function AccordionPreview() {
 const looks = StyleSheet.create({
   multiple: {
     width: '100%',
-    gap: theme.captionGap,
+    gap: design.captionGap,
   },
   caption: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
+    color: design.mutedForeground,
+    fontSize: design.labelSize,
   },
 })

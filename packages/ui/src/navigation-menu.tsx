@@ -18,6 +18,8 @@ import {
   type ViewInstance,
   type ViewStyle,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { CAN_LEAVE_PAGE_ALIVE, FloatingPanel } from './floating-panel'
 import { followTriggerKeys, type WindowPoint } from './floating-panel-page'
@@ -26,8 +28,6 @@ import { ChevronDownMark } from './marks'
 import { useIsRightToLeft } from './moving-marker'
 import { describePanelLooks } from './panel-looks'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 import { useRowHeight } from './use-row-height'
 
 interface SectionPanel {
@@ -450,7 +450,7 @@ export function NavigationMenuViewport({
 
 const PANEL_MIN_WIDTH = 200
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     root: {
       alignItems: 'flex-start',
@@ -459,7 +459,7 @@ function describeLooks(theme: Theme) {
     list: {
       alignItems: 'flex-start',
       flexDirection: 'row',
-      gap: theme.actionGap,
+      gap: design.actionGap,
     },
     section: {
       alignItems: 'flex-start',
@@ -467,18 +467,18 @@ function describeLooks(theme: Theme) {
     },
     trigger: {
       alignItems: 'center',
-      borderRadius: theme.radiusMedium,
+      borderRadius: design.radiusMedium,
       flexDirection: 'row',
-      gap: theme.actionGap,
-      height: theme.controlHeight,
-      paddingHorizontal: theme.buttonPaddingHorizontal,
+      gap: design.actionGap,
+      height: design.controlHeight,
+      paddingHorizontal: design.buttonPaddingHorizontal,
     },
     pointed: {
-      backgroundColor: theme.accent,
+      backgroundColor: design.accent,
     },
     triggerLabel: {
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
       fontWeight: '500',
     },
     chevronOpen: {
@@ -486,31 +486,31 @@ function describeLooks(theme: Theme) {
     },
     idle: {
       minWidth: PANEL_MIN_WIDTH,
-      marginTop: theme.actionGap,
+      marginTop: design.actionGap,
     },
     links: {
       flexDirection: 'column',
       gap: 2,
-      padding: theme.captionGap,
+      padding: design.captionGap,
     },
     link: {
       alignSelf: 'stretch',
-      borderRadius: theme.radiusMedium,
+      borderRadius: design.radiusMedium,
       justifyContent: 'center',
       outlineWidth: 0,
-      paddingHorizontal: theme.actionGap,
-      paddingVertical: theme.captionGap,
+      paddingHorizontal: design.actionGap,
+      paddingVertical: design.captionGap,
     },
     linkLabel: {
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
     },
     indicator: {
       alignSelf: 'flex-start',
-      backgroundColor: theme.border,
-      height: theme.switchInset,
-      marginTop: theme.switchInset,
-      width: theme.controlHeight,
+      backgroundColor: design.border,
+      height: design.switchInset,
+      marginTop: design.switchInset,
+      width: design.controlHeight,
     },
   })
 

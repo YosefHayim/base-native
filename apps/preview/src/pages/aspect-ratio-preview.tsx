@@ -1,6 +1,6 @@
-import { AspectRatio } from 'base-native/aspect-ratio'
-import { theme } from 'base-native/theme'
 import { StyleSheet } from 'react-native'
+import { AspectRatio } from 'touchmade/aspect-ratio'
+import { design } from 'touchmade/design'
 import copy from '@/copy/aspect-ratio.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
@@ -27,7 +27,7 @@ const frameWidth = 240
 const looks = StyleSheet.create({
   frame: {
     width: frameWidth,
-    backgroundColor: theme.secondary,
-    borderRadius: theme.radiusMedium,
+    backgroundColor: design.secondary,
+    borderRadius: design.radiusMedium,
   },
 })

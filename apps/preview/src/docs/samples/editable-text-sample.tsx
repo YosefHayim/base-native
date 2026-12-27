@@ -1,5 +1,5 @@
-import { EditableText } from 'base-native/editable-text'
 import { StyleSheet } from 'react-native'
+import { EditableText } from 'touchmade/editable-text'
 
 import copy from '@/copy/editable-text.json'
 

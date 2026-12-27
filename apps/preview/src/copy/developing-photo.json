@@ -30,9 +30,9 @@
   "failedName": "Didn't arrive",
   "failedApi": "state=\"failed\"\nonRetry={tryAgain}",
   "failedCaption": "Boat trip, 9:40",
-  "installCommand": "npx base-native add developing-photo",
-  "manualImport": "import { DevelopingPhoto } from 'base-native/developing-photo'",
-  "codeSample": "import { DevelopingPhoto } from 'base-native/developing-photo'\n\ninterface TripPhotoProps {\n  address: string\n}\n\nexport function TripPhoto({ address }: TripPhotoProps) {\n  return (\n    <DevelopingPhoto\n      caption=\"Cabo da Roca, 14 March\"\n      label=\"A lighthouse in the fog, seen from a boat\"\n      source={{ uri: address }}\n    />\n  )\n}",
+  "installCommand": "npx touchmade add developing-photo",
+  "manualImport": "import { DevelopingPhoto } from 'touchmade/developing-photo'",
+  "codeSample": "import { DevelopingPhoto } from 'touchmade/developing-photo'\n\ninterface TripPhotoProps {\n  address: string\n}\n\nexport function TripPhoto({ address }: TripPhotoProps) {\n  return (\n    <DevelopingPhoto\n      caption=\"Cabo da Roca, 14 March\"\n      label=\"A lighthouse in the fog, seen from a boat\"\n      source={{ uri: address }}\n    />\n  )\n}",
   "api": [
     {
       "name": "label",

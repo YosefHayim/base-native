@@ -1,4 +1,4 @@
-import { DictationButton } from 'base-native/dictation-button'
+import { DictationButton } from 'touchmade/dictation-button'
 
 import copy from '@/copy/dictation-button.json'
 
@@ -10,7 +10,7 @@ import {
 export const dictationButtonPlayground = createPlayground({
   control: DictationButton,
   apiRows: copy.api,
-  importsByPath: { 'base-native/dictation-button': { DictationButton } },
+  importsByPath: { 'touchmade/dictation-button': { DictationButton } },
   start: (
     <DictationButton
       heardWords=""

@@ -1,7 +1,7 @@
-import { ProjectTimeline } from 'base-native/project-timeline'
-import { Text } from 'base-native/text'
-import { theme } from 'base-native/theme'
 import { StyleSheet, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { ProjectTimeline } from 'touchmade/project-timeline'
+import { Text } from 'touchmade/text'
 
 import copy from '@/copy/project-timeline.json'
 import { docsColors } from '@/docs/docs-colors'
@@ -34,21 +34,21 @@ const looks = StyleSheet.create({
     borderColor: docsColors.hairline,
     borderRadius: 24,
     borderCurve: 'continuous',
-    backgroundColor: theme.background,
+    backgroundColor: design.background,
     boxShadow: docsColors.sheetShadow,
   },
   head: {
     gap: 2,
   },
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
     letterSpacing: -0.4,
     lineHeight: 26,
   },
   note: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 14,
     lineHeight: 20,
   },

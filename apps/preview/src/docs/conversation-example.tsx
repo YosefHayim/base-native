@@ -1,11 +1,11 @@
+import { useEffect, useRef, useState } from 'react'
 import {
   type ConversationMessage,
   ConversationScreen,
   type ConversationStatus,
   type WrittenMessage,
-} from 'base-native/conversation-screen'
-import { copyText } from 'base-native/copy-text'
-import { useEffect, useRef, useState } from 'react'
+} from 'touchmade/conversation-screen'
+import { copyText } from 'touchmade/copy-text'
 
 import copy from '@/copy/conversation-screen.json'
 

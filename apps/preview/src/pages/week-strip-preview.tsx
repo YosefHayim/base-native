@@ -1,4 +1,4 @@
-import { WeekStrip } from 'base-native/week-strip'
+import { WeekStrip } from 'touchmade/week-strip'
 
 import copy from '@/copy/week-strip.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

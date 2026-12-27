@@ -1,8 +1,5 @@
-import {
-  SelectionBar,
-  type SelectionBarAction,
-} from 'base-native/selection-bar'
 import { useState } from 'react'
+import { SelectionBar, type SelectionBarAction } from 'touchmade/selection-bar'
 
 import copy from '@/copy/selection-bar.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

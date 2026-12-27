@@ -44,11 +44,11 @@ import {
   writeSharesById,
 } from './bill-splitter-shares'
 import { Button } from './button'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { useDirection } from './direction'
 import { MovingNumber, type NumberEffect } from './moving-number'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useTimeScale } from './use-reduced-motion'
 import { useWords } from './use-words'
 
@@ -551,7 +551,7 @@ function Grip({ hold, isHeld }: GripProps) {
 }
 
 function Flags({ flags, barWidth }: FlagsProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const looks = useLooks(describeLooks)
   const direction = useDirection()
 
@@ -570,7 +570,7 @@ function Flags({ flags, barWidth }: FlagsProps) {
           return (
             <Line
               key={flag.personId}
-              stroke={theme.ring}
+              stroke={design.ring}
               strokeLinecap="round"
               x1={readX(flag.start + flag.width / 2)}
               x2={readX(flag.segmentMiddle)}
@@ -682,32 +682,32 @@ const FAINTEST_TINT = 0.08
 const NO_WORDS: ShownWords = { name: null, amount: null, flag: null }
 const ADJUST_ACTIONS = [{ name: 'increment' }, { name: 'decrement' }]
 
-function describeLooks(theme: Theme) {
-  const innerRadius = Math.min(theme.radiusMedium, 6)
+function describeLooks(design: Design) {
+  const innerRadius = Math.min(design.radiusMedium, 6)
 
   const looks = StyleSheet.create({
     frame: {
       width: '100%',
     },
     disabled: {
-      opacity: theme.disabledOpacity,
+      opacity: design.disabledOpacity,
     },
     heading: {
       flexDirection: 'row',
       alignItems: 'flex-end',
       justifyContent: 'space-between',
-      gap: theme.actionGap,
+      gap: design.actionGap,
     },
     total: {
       flexShrink: 1,
     },
     label: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 13,
       lineHeight: 18,
     },
     totalAmount: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 32,
       fontVariant: ['tabular-nums'],
       fontWeight: '600',
@@ -726,7 +726,7 @@ function describeLooks(theme: Theme) {
       position: 'absolute',
       bottom: FLAG_LINE_HEIGHT,
       overflow: 'visible',
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 12,
       fontVariant: ['tabular-nums'],
       fontWeight: '600',
@@ -749,12 +749,12 @@ function describeLooks(theme: Theme) {
       borderCurve: 'continuous',
     },
     firstSegment: {
-      borderTopStartRadius: theme.radiusExtraLarge,
-      borderBottomStartRadius: theme.radiusExtraLarge,
+      borderTopStartRadius: design.radiusExtraLarge,
+      borderBottomStartRadius: design.radiusExtraLarge,
     },
     lastSegment: {
-      borderTopEndRadius: theme.radiusExtraLarge,
-      borderBottomEndRadius: theme.radiusExtraLarge,
+      borderTopEndRadius: design.radiusExtraLarge,
+      borderBottomEndRadius: design.radiusExtraLarge,
     },
     tint: {
       position: 'absolute',
@@ -762,11 +762,11 @@ function describeLooks(theme: Theme) {
       bottom: 0,
       start: 0,
       end: 0,
-      backgroundColor: theme.primary,
+      backgroundColor: design.primary,
     },
     name: {
       paddingHorizontal: 6,
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 13,
       fontWeight: '500',
       lineHeight: 18,
@@ -777,7 +777,7 @@ function describeLooks(theme: Theme) {
     amount: {
       marginTop: 'auto',
       paddingHorizontal: 6,
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 14,
       fontVariant: ['tabular-nums'],
       fontWeight: '600',
@@ -785,7 +785,7 @@ function describeLooks(theme: Theme) {
       lineHeight: 20,
     },
     firstInk: {
-      color: theme.primaryForeground,
+      color: design.primaryForeground,
     },
     border: {
       zIndex: 1,
@@ -803,7 +803,7 @@ function describeLooks(theme: Theme) {
       width: GRIP_WIDTH,
       height: GRIP_HEIGHT,
       borderRadius: GRIP_WIDTH / 2,
-      backgroundColor: theme.foreground,
+      backgroundColor: design.foreground,
       opacity: GRIP_OPACITY,
     },
   })

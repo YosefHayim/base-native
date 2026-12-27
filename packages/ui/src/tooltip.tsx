@@ -16,12 +16,12 @@ import {
   type ViewInstance,
   type ViewStyle,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { CAN_LEAVE_PAGE_ALIVE, FloatingPanel } from './floating-panel'
 import { PANEL_GAP, type PanelSide } from './floating-panel-rules'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 import { useControlledOpen } from './use-controlled-open'
 
 interface TooltipShared {
@@ -211,24 +211,24 @@ export function TooltipContent({
   )
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     root: {
       alignSelf: 'flex-start',
     },
     card: {
-      borderRadius: theme.radiusMedium,
-      paddingHorizontal: theme.fieldPaddingHorizontal,
-      paddingVertical: theme.captionGap,
+      borderRadius: design.radiusMedium,
+      paddingHorizontal: design.fieldPaddingHorizontal,
+      paddingVertical: design.captionGap,
     },
     tip: {
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
       fontWeight: '500',
     },
     triggerWords: {
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
       fontWeight: '500',
     },
   })

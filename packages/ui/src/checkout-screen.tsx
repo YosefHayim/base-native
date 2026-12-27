@@ -10,6 +10,8 @@ import {
   type CheckoutWords,
   englishCheckoutScreenWords,
 } from './checkout-screen-words'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Icon, type IconName } from './icon'
 import { creditCardScene } from './illustration-credit-card'
 import { useLocale } from './locale'
@@ -21,8 +23,6 @@ import { ScreenFrame, type ScreenInsets } from './screen-frame'
 import { ScreenRow } from './screen-row'
 import { Skeleton } from './skeleton'
 import { type SuccessFact, SuccessScreen } from './success-screen'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useBackButton } from './use-back-button'
 import { type PaymentRequest, useCheckoutPayment } from './use-checkout-payment'
 import type { ScreenAnswer } from './use-screen-send'
@@ -462,10 +462,10 @@ function ChoiceRow({
   isLocked,
   onPress,
 }: ChoiceRowProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const looks = useLooks(describeLooks)
   const usualSign = (
-    <Icon color={theme.foreground} height={22} name={sign} width={22} />
+    <Icon color={design.foreground} height={22} name={sign} width={22} />
   )
 
   return (
@@ -518,12 +518,12 @@ function LoadingCheckout({ label }: LoadingCheckoutProps) {
   )
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     rows: {
       marginTop: -8,
       borderBottomWidth: 1,
-      borderColor: theme.border,
+      borderColor: design.border,
       overflow: 'hidden',
     },
     row: {

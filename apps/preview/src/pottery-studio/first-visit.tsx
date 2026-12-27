@@ -3,8 +3,8 @@ import {
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
-} from 'base-native/accordion'
-import { Card, CardTitle } from 'base-native/card'
+} from 'touchmade/accordion'
+import { Card, CardTitle } from 'touchmade/card'
 
 import copy from '@/copy/pottery-studio.json'
 

@@ -1,4 +1,4 @@
-import { Select, SelectTrigger, SelectValue } from 'base-native/select'
+import { Select, SelectTrigger, SelectValue } from 'touchmade/select'
 
 import copy from '@/copy/select.json'
 

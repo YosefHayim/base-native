@@ -1,12 +1,12 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
+import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
 import {
   Field,
   FieldDescription,
   FieldError,
   FieldLabel,
-} from 'base-native/field'
-import { theme } from 'base-native/theme'
-import { StyleSheet, Text, View } from 'react-native'
+} from 'touchmade/field'
 
 import copy from '@/copy/field.json'
 
@@ -63,18 +63,18 @@ export const Orientations: Story = {}
 const looks = StyleSheet.create({
   stack: {
     alignSelf: 'stretch',
-    maxWidth: theme.dialogMaxWidth,
-    gap: theme.dialogGap,
+    maxWidth: design.dialogMaxWidth,
+    gap: design.dialogGap,
   },
   sample: {
     alignSelf: 'stretch',
-    gap: theme.captionGap,
+    gap: design.captionGap,
   },
   caption: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
+    color: design.mutedForeground,
+    fontSize: design.labelSize,
   },
   field: {
-    maxWidth: theme.dialogMaxWidth,
+    maxWidth: design.dialogMaxWidth,
   },
 })

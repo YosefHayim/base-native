@@ -105,9 +105,9 @@
       "words": "Tom is allergic to lilies, so none anywhere near the arch."
     }
   ],
-  "installCommand": "npx base-native add masonry",
-  "manualImport": "import { Masonry } from 'base-native/masonry'",
-  "codeSample": "import { Masonry, type MasonryItem } from 'base-native/masonry'\nimport { Image, StyleSheet } from 'react-native'\n\ninterface Photo extends MasonryItem {\n  address: string\n}\n\nfunction renderPhoto(photo: Photo) {\n  return <Image source={{ uri: photo.address }} style={looks.photo} />\n}\n\nexport function Gallery({ photos }: { photos: Photo[] }) {\n  return <Masonry items={photos} renderItem={renderPhoto} />\n}\n\nconst looks = StyleSheet.create({ photo: { flex: 1, borderRadius: 12 } })",
+  "installCommand": "npx touchmade add masonry",
+  "manualImport": "import { Masonry } from 'touchmade/masonry'",
+  "codeSample": "import { Image, StyleSheet } from 'react-native'\nimport { Masonry, type MasonryItem } from 'touchmade/masonry'\n\ninterface Photo extends MasonryItem {\n  address: string\n}\n\nfunction renderPhoto(photo: Photo) {\n  return <Image source={{ uri: photo.address }} style={looks.photo} />\n}\n\nexport function Gallery({ photos }: { photos: Photo[] }) {\n  return <Masonry items={photos} renderItem={renderPhoto} />\n}\n\nconst looks = StyleSheet.create({ photo: { flex: 1, borderRadius: 12 } })",
   "api": [
     {
       "name": "items",

@@ -9,6 +9,8 @@ import {
 import Svg, { Path } from 'react-native-svg'
 import { Avatar } from './avatar'
 import { useIsRightToLeft } from './chart-axis'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { createGlide } from './leaderboard-row'
 import {
   PODIUM_PLACES,
@@ -18,8 +20,6 @@ import {
 import { MovingNumber } from './moving-number'
 import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 
 interface LeaderboardPodiumProps {
@@ -271,18 +271,18 @@ function createWordsReturn(words: Animated.Value, timeScale: number) {
 }
 
 function Block({ index, rank }: BlockProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const looks = useLooks(describeLooks)
   const height = readBlockHeight(index)
   const isFirst = index == 0
 
-  let front = theme.secondary
+  let front = design.secondary
   let topOpacity = 1
-  let topFill = theme.secondaryPressed
+  let topFill = design.secondaryPressed
 
   if (isFirst) {
-    front = theme.primary
-    topFill = theme.primary
+    front = design.primary
+    topFill = design.primary
     topOpacity = 0.72
   }
 
@@ -348,7 +348,7 @@ function readFaceSize(index: number): number {
   return 0.7
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     podium: {
       height: PODIUM_HEIGHT,
@@ -376,15 +376,15 @@ function describeLooks(theme: Theme) {
     },
     name: {
       maxWidth: '100%',
-      color: theme.foreground,
-      fontSize: theme.labelSize - 1,
+      color: design.foreground,
+      fontSize: design.labelSize - 1,
       fontWeight: '600',
       letterSpacing: -0.2,
       lineHeight: 18,
     },
     points: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize - 2,
+      color: design.mutedForeground,
+      fontSize: design.labelSize - 2,
       fontVariant: ['tabular-nums'],
       lineHeight: 16,
     },
@@ -397,7 +397,7 @@ function describeLooks(theme: Theme) {
     blockRank: {
       position: 'absolute',
       top: TOP_FACE + 8,
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 22,
       fontVariant: ['tabular-nums'],
       fontWeight: '600',
@@ -405,7 +405,7 @@ function describeLooks(theme: Theme) {
       lineHeight: 26,
     },
     firstRank: {
-      color: theme.primaryForeground,
+      color: design.primaryForeground,
       fontSize: 30,
       lineHeight: 36,
     },

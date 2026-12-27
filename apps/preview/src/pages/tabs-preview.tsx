@@ -1,7 +1,7 @@
-import { Tabs, TabsContent, TabsList, TabsTrigger } from 'base-native/tabs'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { ScrollView, StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from 'touchmade/tabs'
 import copy from '@/copy/tabs.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
@@ -236,18 +236,18 @@ const looks = StyleSheet.create({
   sample: {
     width: '100%',
     alignItems: 'flex-start',
-    gap: theme.captionGap,
+    gap: design.captionGap,
   },
   caption: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
+    color: design.mutedForeground,
+    fontSize: design.labelSize,
   },
   tabs: {
     width: tabsWidth,
   },
   panelWords: {
-    color: theme.foreground,
-    fontSize: theme.bodySize,
+    color: design.foreground,
+    fontSize: design.bodySize,
   },
   mailboxes: {
     width: '100%',
@@ -263,12 +263,12 @@ const looks = StyleSheet.create({
     width: '100%',
   },
   line: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 15,
     lineHeight: 22,
     paddingVertical: 10,
     borderBottomWidth: 1,
-    borderBottomColor: theme.border,
+    borderBottomColor: design.border,
   },
 })
 

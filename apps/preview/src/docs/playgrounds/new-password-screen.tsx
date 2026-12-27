@@ -1,4 +1,4 @@
-import { NewPasswordScreen } from 'base-native/new-password-screen'
+import { NewPasswordScreen } from 'touchmade/new-password-screen'
 
 import copy from '@/copy/new-password-screen.json'
 import en from '@/en.json'
@@ -19,7 +19,7 @@ const opensScreen = {
 export const newPasswordScreenPlayground = createPlayground({
   control: NewPasswordScreen,
   apiRows: copy.api,
-  importsByPath: { 'base-native/new-password-screen': { NewPasswordScreen } },
+  importsByPath: { 'touchmade/new-password-screen': { NewPasswordScreen } },
   isScreen: true,
   start: (
     <NewPasswordScreen

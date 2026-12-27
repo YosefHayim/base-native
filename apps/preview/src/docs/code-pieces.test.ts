@@ -15,7 +15,7 @@ const accordionSample = [
 ].join('\n')
 
 const buttonSample = [
-  "import { Button } from 'base-native/button'",
+  "import { Button } from 'touchmade/button'",
   '',
   'export function SaveBar() {',
   '  return <Button label="Save" onPress={saveOrder} />',
@@ -89,9 +89,9 @@ function colorsAButtonSample() {
     tone: 'keyword',
     letters: 'import',
   })
-  expect(findTone(pieces, 'string', "'base-native/button'")).toMatchObject({
+  expect(findTone(pieces, 'string', "'touchmade/button'")).toMatchObject({
     tone: 'string',
-    letters: "'base-native/button'",
+    letters: "'touchmade/button'",
   })
   expect(findTone(pieces, 'component', 'Button')).toMatchObject({
     tone: 'component',
@@ -115,13 +115,13 @@ function treatsAFieldCalledFromAsAName() {
 }
 
 function leavesAShellCommandPlain() {
-  const pieces = readCodePieces('npx base-native add accordion')
+  const pieces = readCodePieces('npx touchmade add accordion')
 
   expect(pieces).toEqual([
     {
       start: 0,
       tone: 'plain',
-      letters: 'npx base-native add accordion',
+      letters: 'npx touchmade add accordion',
     },
   ])
 }

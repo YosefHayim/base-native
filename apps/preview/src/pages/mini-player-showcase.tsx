@@ -1,8 +1,3 @@
-import { AudioPlayer } from 'base-native/audio-player'
-import { Lyrics } from 'base-native/lyrics'
-import { MiniPlayer } from 'base-native/mini-player'
-import { TabBar, type TabBarTab } from 'base-native/tab-bar'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import {
   type LayoutChangeEvent,
@@ -11,6 +6,11 @@ import {
   Text,
   View,
 } from 'react-native'
+import { AudioPlayer } from 'touchmade/audio-player'
+import { design } from 'touchmade/design'
+import { Lyrics } from 'touchmade/lyrics'
+import { MiniPlayer } from 'touchmade/mini-player'
+import { TabBar, type TabBarTab } from 'touchmade/tab-bar'
 
 import lyricsCopy from '@/copy/lyrics.json'
 import copy from '@/copy/mini-player.json'
@@ -208,7 +208,7 @@ const looks = StyleSheet.create({
     margin: -24,
     borderRadius: 23,
     borderCurve: 'continuous',
-    backgroundColor: theme.background,
+    backgroundColor: design.background,
   },
   album: {
     alignItems: 'center',
@@ -225,17 +225,17 @@ const looks = StyleSheet.create({
     borderCurve: 'continuous',
   },
   heading: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '700',
     letterSpacing: -0.4,
   },
   band: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 14,
   },
   year: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 12.5,
   },
   song: {
@@ -245,24 +245,24 @@ const looks = StyleSheet.create({
     gap: 14,
     marginHorizontal: 20,
     borderTopWidth: 1,
-    borderColor: theme.border,
+    borderColor: design.border,
   },
   songNumber: {
     width: 14,
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
     fontVariant: ['tabular-nums'],
   },
   songTitle: {
     flex: 1,
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 15,
   },
   currentSong: {
     fontWeight: '700',
   },
   songLength: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
     fontVariant: ['tabular-nums'],
   },

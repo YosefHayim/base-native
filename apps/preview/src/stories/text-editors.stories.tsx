@@ -1,14 +1,14 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
+import { useState } from 'react'
+import { StyleSheet, Text, View } from 'react-native'
+import { expect, fireEvent, waitFor } from 'storybook/test'
 import {
   type EditorPicture,
   TextEditor,
   TextEditorReading,
   TextEditorSurface,
   TextEditorToolbar,
-} from 'base-native/text-editors'
-import { useState } from 'react'
-import { StyleSheet, Text, View } from 'react-native'
-import { expect, fireEvent, waitFor } from 'storybook/test'
+} from 'touchmade/text-editors'
 
 import { TextEditorsShowcase } from '@/pages/text-editors-showcase'
 

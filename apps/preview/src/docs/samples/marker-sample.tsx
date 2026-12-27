@@ -1,6 +1,6 @@
-import { Marker, MarkerContent, MarkerIcon } from 'base-native/marker'
-import { theme } from 'base-native/theme'
 import { StyleSheet, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { Marker, MarkerContent, MarkerIcon } from 'touchmade/marker'
 
 import copy from '@/copy/marker.json'
 
@@ -22,9 +22,9 @@ const looks = StyleSheet.create({
     alignSelf: 'stretch',
   },
   iconDot: {
-    width: theme.switchThumbSmall,
-    height: theme.switchThumbSmall,
-    borderRadius: theme.radiusMedium,
-    backgroundColor: theme.mutedForeground,
+    width: design.switchThumbSmall,
+    height: design.switchThumbSmall,
+    borderRadius: design.radiusMedium,
+    backgroundColor: design.mutedForeground,
   },
 })

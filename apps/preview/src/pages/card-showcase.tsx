@@ -1,5 +1,7 @@
-import { Badge } from 'base-native/badge'
-import { Button } from 'base-native/button'
+import { useState } from 'react'
+import { StyleSheet, Text } from 'react-native'
+import { Badge } from 'touchmade/badge'
+import { Button } from 'touchmade/button'
 import {
   Card,
   CardAction,
@@ -8,10 +10,8 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from 'base-native/card'
-import { theme } from 'base-native/theme'
-import { useState } from 'react'
-import { StyleSheet, Text } from 'react-native'
+} from 'touchmade/card'
+import { design } from 'touchmade/design'
 
 import copy from '@/copy/card.json'
 
@@ -77,13 +77,13 @@ const looks = StyleSheet.create({
     gap: 4,
   },
   total: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 34,
     fontWeight: '600',
     letterSpacing: -1,
   },
   due: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 14,
   },
 })

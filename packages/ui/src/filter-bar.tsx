@@ -6,11 +6,11 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { CloseMark } from './marks'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
 interface PressState {
   pressed: boolean
@@ -91,7 +91,7 @@ function FilterBarClause({
   style,
 }: FilterBarClauseProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const segments = listClauseSegments({
     fieldLabel,
     operatorLabel,
@@ -124,7 +124,7 @@ function FilterBarClause({
         onPress={onRemove}
         style={pickRemoveLook}
       >
-        <CloseMark color={theme.mutedForeground} />
+        <CloseMark color={design.mutedForeground} />
       </Pressable>
     </View>
   )
@@ -194,7 +194,7 @@ function FilterBarMenu({ children, style }: FilterBarSlotProps) {
 const hairlineWidth = 1
 const menuMinWidth = 240
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     root: {
       width: '100%',
@@ -202,7 +202,7 @@ function describeLooks(theme: Theme) {
       flexWrap: 'wrap',
       alignItems: 'center',
       justifyContent: 'space-between',
-      gap: theme.dialogGap,
+      gap: design.dialogGap,
     },
     content: {
       flexGrow: 1,
@@ -210,67 +210,67 @@ function describeLooks(theme: Theme) {
       flexDirection: 'row',
       flexWrap: 'wrap',
       alignItems: 'center',
-      gap: theme.actionGap,
+      gap: design.actionGap,
     },
     actions: {
       flexDirection: 'row',
       flexShrink: 0,
       alignItems: 'center',
-      gap: theme.actionGap,
+      gap: design.actionGap,
     },
     clause: {
       flexDirection: 'row',
       alignItems: 'stretch',
       maxWidth: '100%',
-      minHeight: theme.controlHeight,
+      minHeight: design.controlHeight,
       overflow: 'hidden',
       borderWidth: hairlineWidth,
-      borderColor: theme.border,
-      borderRadius: theme.radiusMedium,
-      backgroundColor: theme.background,
+      borderColor: design.border,
+      borderRadius: design.radiusMedium,
+      backgroundColor: design.background,
     },
     clauseSegment: {
       flexShrink: 1,
       justifyContent: 'center',
       paddingHorizontal: 10,
       borderEndWidth: hairlineWidth,
-      borderColor: theme.border,
+      borderColor: design.border,
     },
     remove: {
       alignItems: 'center',
       justifyContent: 'center',
-      width: theme.controlHeightSmall,
+      width: design.controlHeightSmall,
     },
     pressed: {
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
     segment: {
       alignItems: 'center',
       justifyContent: 'center',
-      minHeight: theme.controlHeight,
-      paddingHorizontal: theme.fieldPaddingHorizontal,
+      minHeight: design.controlHeight,
+      paddingHorizontal: design.fieldPaddingHorizontal,
       borderWidth: hairlineWidth,
-      borderColor: theme.border,
-      borderRadius: theme.radiusMedium,
-      backgroundColor: theme.background,
+      borderColor: design.border,
+      borderRadius: design.radiusMedium,
+      backgroundColor: design.background,
     },
     segmentLabel: {
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
     },
     periodChosen: {
-      backgroundColor: theme.secondary,
-      borderColor: theme.primary,
+      backgroundColor: design.secondary,
+      borderColor: design.primary,
     },
     menu: {
       alignSelf: 'flex-start',
-      gap: theme.actionGap,
+      gap: design.actionGap,
       minWidth: menuMinWidth,
-      padding: theme.dialogGap,
+      padding: design.dialogGap,
       borderWidth: hairlineWidth,
-      borderColor: theme.border,
-      borderRadius: theme.radiusLarge,
-      backgroundColor: theme.background,
+      borderColor: design.border,
+      borderRadius: design.radiusLarge,
+      backgroundColor: design.background,
     },
   })
 

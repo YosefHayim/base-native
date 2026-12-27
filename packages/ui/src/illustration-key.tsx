@@ -1,5 +1,5 @@
 import { G, Path } from 'react-native-svg'
-
+import { useDesign } from './design-provider'
 import {
   BOARD_DIP,
   BOARD_FRONT,
@@ -30,7 +30,6 @@ import {
   Moving,
   type SceneProps,
 } from './illustration-stage'
-import { useTheme } from './theme-provider'
 
 const PEG_TOP = { x: 119, y: 97 }
 const BOARD_FOOT = { x: 138, y: 190 }
@@ -142,17 +141,17 @@ function KeyPicture({ accent, isDetailed, isRefused }: SceneProps) {
 }
 
 function Board() {
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <>
       <Surface
-        color={theme.border}
+        color={design.border}
         light={[0.42, 0.1, -0.14, -0.32]}
         path={BOARD_SIDE}
       />
       <Surface
-        color={theme.border}
+        color={design.border}
         light={[0.7, 0.4, 0.12]}
         path={BOARD_FRONT}
       />
@@ -163,7 +162,7 @@ function Board() {
         strokeOpacity={0.45}
         strokeWidth={1}
       />
-      <Surface color={theme.border} light={[-0.04, 0.38]} path={BOARD_DIP} />
+      <Surface color={design.border} light={[-0.04, 0.38]} path={BOARD_DIP} />
     </>
   )
 }
@@ -174,11 +173,11 @@ interface PegProps {
 }
 
 function Peg({ stick, shine }: PegProps) {
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <>
-      <Path {...ROUND_BAR} d={stick} stroke={theme.switchTrack} />
+      <Path {...ROUND_BAR} d={stick} stroke={design.switchTrack} />
       <Path
         {...ROUND_BAR}
         d={shine}
@@ -195,11 +194,11 @@ interface PegHeadProps {
 }
 
 function PegHead({ path }: PegHeadProps) {
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <Surface
-      color={theme.switchTrack}
+      color={design.switchTrack}
       direction="round"
       light={[0.8, 0.25, -0.15]}
       path={path}

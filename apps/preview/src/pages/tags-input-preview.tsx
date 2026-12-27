@@ -1,5 +1,5 @@
-import { TagsInput } from 'base-native/tags-input'
 import { StyleSheet, View } from 'react-native'
+import { TagsInput } from 'touchmade/tags-input'
 
 import copy from '@/copy/tags-input.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

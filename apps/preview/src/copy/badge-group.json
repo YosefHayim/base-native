@@ -25,9 +25,9 @@
   "joinedNote": "badge is the short mark. label is the line beside it. onPress runs when it is pressed.",
   "pressName": "Press",
   "pressApi": "onPress",
-  "installCommand": "npx base-native add badge-group",
-  "manualImport": "import { BadgeGroup } from 'base-native/badge-group'",
-  "codeSample": "import { BadgeGroup } from 'base-native/badge-group'\n\nexport function BadgeGroupSample() {\n  return <BadgeGroup badge=\"Label\" label=\"Name\" />\n}",
+  "installCommand": "npx touchmade add badge-group",
+  "manualImport": "import { BadgeGroup } from 'touchmade/badge-group'",
+  "codeSample": "import { BadgeGroup } from 'touchmade/badge-group'\n\nexport function BadgeGroupSample() {\n  return <BadgeGroup badge=\"Label\" label=\"Name\" />\n}",
   "api": [
     {
       "name": "badge",
@@ -52,7 +52,7 @@
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the theme, or else rise. Plays when it mounts."
+      "notes": "Default: the design, or else rise. Plays when it mounts."
     }
   ]
 }

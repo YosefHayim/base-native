@@ -1,12 +1,12 @@
+import { StyleSheet, Text, View } from 'react-native'
 import {
   Carousel,
   CarouselContent,
   CarouselItem,
   CarouselNext,
   CarouselPrevious,
-} from 'base-native/carousel'
-import { theme } from 'base-native/theme'
-import { StyleSheet, Text, View } from 'react-native'
+} from 'touchmade/carousel'
+import { design } from 'touchmade/design'
 
 import copy from '@/copy/carousel.json'
 
@@ -42,15 +42,15 @@ const carouselSampleWidth = 280
 const carouselSampleHeight =
   slideFrameHeight +
   frameBorderWidth * 2 +
-  theme.actionGap +
-  theme.controlHeight
+  design.actionGap +
+  design.controlHeight
 
 const looks = StyleSheet.create({
   frame: {
     borderWidth: frameBorderWidth,
-    borderColor: theme.border,
-    borderRadius: theme.radiusMedium,
-    backgroundColor: theme.secondary,
+    borderColor: design.border,
+    borderRadius: design.radiusMedium,
+    backgroundColor: design.secondary,
     overflow: 'hidden',
   },
   viewport: {
@@ -61,21 +61,21 @@ const looks = StyleSheet.create({
     flexGrow: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    margin: theme.actionGap,
+    margin: design.actionGap,
     borderWidth: frameBorderWidth,
-    borderColor: theme.border,
-    borderRadius: theme.radiusMedium,
-    backgroundColor: theme.background,
+    borderColor: design.border,
+    borderRadius: design.radiusMedium,
+    backgroundColor: design.background,
   },
   slideLabel: {
-    color: theme.foreground,
-    fontSize: theme.pageTitleSize,
+    color: design.foreground,
+    fontSize: design.pageTitleSize,
     fontWeight: '600',
   },
   controls: {
     flexDirection: 'row',
     justifyContent: 'center',
-    gap: theme.actionGap,
+    gap: design.actionGap,
   },
 })
 

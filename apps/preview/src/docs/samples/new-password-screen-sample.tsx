@@ -1,4 +1,4 @@
-import { NewPasswordScreen } from 'base-native/new-password-screen'
+import { NewPasswordScreen } from 'touchmade/new-password-screen'
 
 import { exampleApp } from '../example-app'
 import { ScreenSample } from './screen-sample'

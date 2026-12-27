@@ -1,4 +1,4 @@
-import { EditProfileScreen } from 'base-native/edit-profile-screen'
+import { EditProfileScreen } from 'touchmade/edit-profile-screen'
 
 import copy from '@/copy/edit-profile-screen.json'
 import en from '@/en.json'
@@ -40,7 +40,7 @@ runsLine(findTaken, {
 export const editProfileScreenPlayground = createPlayground({
   control: EditProfileScreen,
   apiRows: copy.api,
-  importsByPath: { 'base-native/edit-profile-screen': { EditProfileScreen } },
+  importsByPath: { 'touchmade/edit-profile-screen': { EditProfileScreen } },
   isScreen: true,
   start: (
     <EditProfileScreen

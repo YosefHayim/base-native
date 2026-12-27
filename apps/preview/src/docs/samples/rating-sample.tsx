@@ -1,5 +1,5 @@
-import { RatingBadge } from 'base-native/rating-badge'
-import { theme } from 'base-native/theme'
+import { design } from 'touchmade/design'
+import { RatingBadge } from 'touchmade/rating-badge'
 
 import copy from '@/copy/rating.json'
 
@@ -41,7 +41,7 @@ const starGap = 2
 
 // A system-font glyph is about half the font size. Size m draws a 16 star.
 const labelAdvanceRatio = 0.5
-const labelGlyphWidth = theme.labelSize * labelAdvanceRatio
+const labelGlyphWidth = design.labelSize * labelAdvanceRatio
 const starGapCount = starCount - 1
 const starRowWidth = starCount * starSide + starGapCount * starGap
 const badgeTitleWidth = copy.badgeTitle.length * labelGlyphWidth

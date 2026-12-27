@@ -1,6 +1,6 @@
-import { Marquee } from 'base-native/marquee'
-import { theme } from 'base-native/theme'
 import { StyleSheet, Text } from 'react-native'
+import { design } from 'touchmade/design'
+import { Marquee } from 'touchmade/marquee'
 
 import copy from '@/copy/marquee.json'
 
@@ -20,7 +20,7 @@ export function MarqueeSample() {
 
 const looks = StyleSheet.create({
   partner: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 18,
     fontWeight: '600',
     letterSpacing: -0.3,

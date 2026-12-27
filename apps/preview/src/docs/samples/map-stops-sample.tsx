@@ -1,5 +1,5 @@
-import { MapStops } from 'base-native/map-stops'
 import { StyleSheet } from 'react-native'
+import { MapStops } from 'touchmade/map-stops'
 
 import copy from '@/copy/map-stops.json'
 import { readWalkingMinutes, renderTown } from '@/pages/map-stops-town'

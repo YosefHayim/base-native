@@ -1,14 +1,14 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
+import { useState } from 'react'
+import { Pressable, StyleSheet, Text, View } from 'react-native'
+import { expect, fn, waitFor } from 'storybook/test'
 import {
   IdentityCheckScreen,
   type IdentityDocument,
   type IdentityReview,
   type IdentityShot,
   type SentIdentity,
-} from 'base-native/identity-check-screen'
-import { useState } from 'react'
-import { Pressable, StyleSheet, Text, View } from 'react-native'
-import { expect, fn, waitFor } from 'storybook/test'
+} from 'touchmade/identity-check-screen'
 
 import copy from '@/copy/identity-check-screen.json'
 import { IdentityScene } from '@/docs/identity-check-scene'

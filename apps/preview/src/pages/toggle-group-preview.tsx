@@ -1,5 +1,5 @@
-import { ToggleGroup, ToggleGroupItem } from 'base-native/toggle-group'
 import { useState } from 'react'
+import { ToggleGroup, ToggleGroupItem } from 'touchmade/toggle-group'
 import copy from '@/copy/toggle-group.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 

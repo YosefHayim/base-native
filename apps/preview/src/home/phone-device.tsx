@@ -1,9 +1,9 @@
-import { canUseNativeDriver } from 'base-native/native-driver'
-import { theme } from 'base-native/theme'
-import { useReducedMotion } from 'base-native/use-reduced-motion'
 import { type ReactNode, useEffect, useState } from 'react'
 import { Animated, Easing, StyleSheet, Text, View } from 'react-native'
 import Svg, { Circle, G, Path, Rect } from 'react-native-svg'
+import { design } from 'touchmade/design'
+import { canUseNativeDriver } from 'touchmade/native-driver'
+import { useReducedMotion } from 'touchmade/use-reduced-motion'
 
 import copy from '@/copy/home.json'
 
@@ -144,10 +144,10 @@ export function AndroidDevice({
 
 function pickSignColor(hasLightSigns: boolean) {
   if (hasLightSigns) {
-    return theme.destructiveForeground
+    return design.destructiveForeground
   }
 
-  return theme.foreground
+  return design.foreground
 }
 
 function PhoneBody({
@@ -423,7 +423,7 @@ const looks = StyleSheet.create({
     flex: 1,
     overflow: 'hidden',
     borderCurve: 'continuous',
-    backgroundColor: theme.background,
+    backgroundColor: design.background,
   },
   // Browsers cut the straight and the round part of a screen between two pixels
   // differently, which left a step in its edge. This line covers it.
@@ -465,19 +465,19 @@ const looks = StyleSheet.create({
     pointerEvents: 'none',
   },
   lightTime: {
-    color: theme.destructiveForeground,
+    color: design.destructiveForeground,
   },
   lightHomeLine: {
-    backgroundColor: theme.destructiveForeground,
+    backgroundColor: design.destructiveForeground,
   },
   iphoneTime: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 14.5,
     fontWeight: '600',
     letterSpacing: -0.15,
   },
   androidTime: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 13,
     fontWeight: '500',
   },
@@ -513,7 +513,7 @@ const looks = StyleSheet.create({
     marginTop: 6,
     marginBottom: 7,
     borderRadius: 2,
-    backgroundColor: theme.foreground,
+    backgroundColor: design.foreground,
   },
   androidHomeLine: {
     width: 84,

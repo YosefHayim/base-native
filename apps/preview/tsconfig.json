@@ -16,7 +16,7 @@
     "verbatimModuleSyntax": true,
     "paths": {
       "@/*": ["./src/*"],
-      "base-native/*": ["../../packages/ui/src/*"]
+      "touchmade/*": ["../../packages/ui/src/*"]
     }
   },
   "include": ["src", "public", ".rnstorybook", ".storybook"]

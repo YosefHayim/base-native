@@ -1,10 +1,10 @@
-import { ApprovalCard, type ApprovalValue } from 'base-native/approval-card'
-import { Button } from 'base-native/button'
-import { CrossFade } from 'base-native/cross-fade'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
+import { ApprovalCard, type ApprovalValue } from 'touchmade/approval-card'
+import { Button } from 'touchmade/button'
+import { CrossFade } from 'touchmade/cross-fade'
+import { design } from 'touchmade/design'
 
 import copy from '@/copy/approval-card.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
@@ -128,7 +128,7 @@ function CalendarMark() {
     <Svg fill="none" height={18} viewBox="0 0 24 24" width={18}>
       <Path
         d="M6.5 5h11A2.5 2.5 0 0 1 20 7.5v10a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 17.5v-10A2.5 2.5 0 0 1 6.5 5zM4 10h16M8.5 3v4M15.5 3v4"
-        stroke={theme.foreground}
+        stroke={design.foreground}
         strokeLinecap="round"
         strokeLinejoin="round"
         strokeWidth={1.75}
@@ -148,7 +148,7 @@ const looks = StyleSheet.create({
     gap: 6,
   },
   dayName: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
     lineHeight: 18,
   },
@@ -160,19 +160,19 @@ const looks = StyleSheet.create({
     justifyContent: 'center',
     paddingStart: 10,
     borderStartWidth: 2,
-    borderStartColor: theme.border,
+    borderStartColor: design.border,
   },
   dentist: {
-    borderStartColor: theme.primaryInk,
+    borderStartColor: design.primaryInk,
   },
   eventTime: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 12,
     fontVariant: ['tabular-nums'],
     lineHeight: 16,
   },
   eventName: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 14,
     fontWeight: '500',
     lineHeight: 19,
@@ -186,7 +186,7 @@ const looks = StyleSheet.create({
     justifyContent: 'center',
   },
   hint: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
     textAlign: 'center',
   },

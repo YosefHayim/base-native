@@ -10,7 +10,7 @@ import Svg, {
   Stop,
 } from 'react-native-svg'
 
-import { useTheme } from './theme-provider'
+import { useDesign } from './design-provider'
 
 export type CandleVariant = 'ivory' | 'brand'
 
@@ -31,7 +31,7 @@ export const BASE_Y = 282
 const FULL_WAX_HEIGHT = 186
 const RIM = 7.5
 
-// Wax, fire and light look the same in every theme.
+// Wax, fire and light look the same in every design.
 const LIGHT = '#ffffff'
 const SHADE = '#000000'
 const IVORY = '#f4e9d8'
@@ -110,7 +110,7 @@ export function GroundLight() {
 }
 
 export function CandleBody({ shareLeft, markShares, variant }: WaxProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const paintId = usePaintId('wax')
   const roundId = `${paintId}-round`
   const dimId = `${paintId}-dim`
@@ -125,7 +125,7 @@ export function CandleBody({ shareLeft, markShares, variant }: WaxProps) {
         return IVORY
 
       case 'brand':
-        return theme.primary
+        return design.primary
     }
   }
 
@@ -148,8 +148,8 @@ export function CandleBody({ shareLeft, markShares, variant }: WaxProps) {
           <Stop offset="1" stopColor={SHADE} stopOpacity={0.32} />
         </LinearGradient>
         <LinearGradient id={dimId} x1="0" x2="0" y1="0" y2="1">
-          <Stop offset="0" stopColor={theme.secondary} stopOpacity={0.12} />
-          <Stop offset="1" stopColor={theme.secondary} stopOpacity={0.48} />
+          <Stop offset="0" stopColor={design.secondary} stopOpacity={0.12} />
+          <Stop offset="1" stopColor={design.secondary} stopOpacity={0.48} />
         </LinearGradient>
       </Defs>
 
@@ -180,7 +180,7 @@ export function CandleBody({ shareLeft, markShares, variant }: WaxProps) {
       <Ellipse
         cx={CENTER_X}
         cy={BASE_Y + 0.5}
-        fill={theme.secondary}
+        fill={design.secondary}
         fillOpacity={0.34}
         rx={poolRadius}
         ry={poolRadius * 0.2}
@@ -233,7 +233,7 @@ export function CandleBody({ shareLeft, markShares, variant }: WaxProps) {
 }
 
 function Dish() {
-  const theme = useTheme()
+  const design = useDesign()
   const dishId = usePaintId('dish')
 
   return (
@@ -253,12 +253,12 @@ function Dish() {
         rx={58}
         ry={7}
       />
-      <Path d={DISH_SIDE} fill={theme.switchTrack} />
+      <Path d={DISH_SIDE} fill={design.switchTrack} />
       <Path d={DISH_SIDE} fill={`url(#${dishId})`} />
       <Ellipse
         cx={CENTER_X}
         cy={BASE_Y}
-        fill={theme.secondary}
+        fill={design.secondary}
         rx={DISH_RADIUS}
         ry={DISH_DEPTH}
       />
@@ -407,7 +407,7 @@ function FlameHeart() {
 }
 
 export function CandleSmoke() {
-  const theme = useTheme()
+  const design = useDesign()
   const paintId = usePaintId('smoke')
   const paint = `url(#${paintId})`
 
@@ -426,15 +426,15 @@ export function CandleSmoke() {
           y1={0}
           y2={SMOKE_HEIGHT}
         >
-          <Stop offset="0" stopColor={theme.mutedForeground} stopOpacity={0} />
+          <Stop offset="0" stopColor={design.mutedForeground} stopOpacity={0} />
           <Stop
             offset="0.5"
-            stopColor={theme.mutedForeground}
+            stopColor={design.mutedForeground}
             stopOpacity={0.5}
           />
           <Stop
             offset="1"
-            stopColor={theme.mutedForeground}
+            stopColor={design.mutedForeground}
             stopOpacity={0.9}
           />
         </LinearGradient>

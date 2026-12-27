@@ -1,8 +1,8 @@
-import { Button } from 'base-native/button'
-import { CrossFade } from 'base-native/cross-fade'
-import { TextField } from 'base-native/text-field'
 import { useState } from 'react'
 import { Text } from 'react-native'
+import { Button } from 'touchmade/button'
+import { CrossFade } from 'touchmade/cross-fade'
+import { TextField } from 'touchmade/text-field'
 
 export function FormAndThanks() {
   const [email, setEmail] = useState('')

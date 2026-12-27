@@ -24,12 +24,12 @@ import {
   readZoomPlace,
 } from './camera-capture-zoom'
 import { CameraZoomBar } from './camera-capture-zoom-bar'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Icon } from './icon'
 import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 import { useWords } from './use-words'
 
@@ -133,7 +133,7 @@ export function CameraCapture({
   style,
   entrance,
 }: CameraCaptureProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const looks = useLooks(describeLooks)
   const [storedMode, setStoredMode] = useState(defaultMode)
   const [storedRecording, setStoredRecording] = useState(false)
@@ -315,7 +315,7 @@ export function CameraCapture({
                 onPress={onFlip}
                 style={pickCornerLook}
               >
-                <Icon color={theme.viewerInk} name="refresh" width={22} />
+                <Icon color={design.viewerInk} name="refresh" width={22} />
               </Pressable>
             )}
           </View>
@@ -383,12 +383,12 @@ interface GridMarkProps {
 }
 
 function GridMark({ isOn }: GridMarkProps) {
-  const theme = useTheme()
+  const design = useDesign()
 
-  let ink = theme.viewerInk
+  let ink = design.viewerInk
 
   if (isOn) {
-    ink = theme.viewerBackground
+    ink = design.viewerBackground
   }
 
   return (
@@ -572,14 +572,14 @@ function pickImportance(isHidden: boolean) {
   return 'auto'
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     outside: {
       width: '100%',
       overflow: 'hidden',
-      borderRadius: theme.radiusExtraLarge,
+      borderRadius: design.radiusExtraLarge,
       borderCurve: 'continuous',
-      backgroundColor: theme.viewerBackground,
+      backgroundColor: design.viewerBackground,
       userSelect: 'none',
     },
     picture: {
@@ -588,7 +588,7 @@ function describeLooks(theme: Theme) {
       width: '100%',
       aspectRatio: 3 / 4,
       overflow: 'hidden',
-      backgroundColor: theme.viewerControl,
+      backgroundColor: design.viewerControl,
     },
     fill: {
       position: 'absolute',
@@ -598,14 +598,14 @@ function describeLooks(theme: Theme) {
       end: 0,
     },
     dark: {
-      backgroundColor: theme.viewerBackground,
+      backgroundColor: design.viewerBackground,
     },
     standingLine: {
       position: 'absolute',
       top: 0,
       bottom: 0,
       width: 1,
-      backgroundColor: theme.viewerInk,
+      backgroundColor: design.viewerInk,
       opacity: 0.45,
     },
     lyingLine: {
@@ -613,7 +613,7 @@ function describeLooks(theme: Theme) {
       start: 0,
       end: 0,
       height: 1,
-      backgroundColor: theme.viewerInk,
+      backgroundColor: design.viewerInk,
       opacity: 0.45,
     },
     firstAcross: {
@@ -644,16 +644,16 @@ function describeLooks(theme: Theme) {
       height: 30,
       paddingHorizontal: 12,
       borderRadius: 15,
-      backgroundColor: theme.destructive,
+      backgroundColor: design.destructive,
     },
     clockDot: {
       width: 7,
       height: 7,
       borderRadius: 4,
-      backgroundColor: theme.destructiveForeground,
+      backgroundColor: design.destructiveForeground,
     },
     clockWords: {
-      color: theme.destructiveForeground,
+      color: design.destructiveForeground,
       fontSize: 14,
       fontWeight: '600',
       fontVariant: ['tabular-nums'],
@@ -667,10 +667,10 @@ function describeLooks(theme: Theme) {
       alignItems: 'center',
       justifyContent: 'center',
       borderRadius: 22,
-      backgroundColor: theme.viewerControl,
+      backgroundColor: design.viewerControl,
     },
     gridButtonOn: {
-      backgroundColor: theme.viewerInk,
+      backgroundColor: design.viewerInk,
     },
     zoom: {
       position: 'absolute',
@@ -703,7 +703,7 @@ function describeLooks(theme: Theme) {
       outlineOffset: -4,
     },
     modeWords: {
-      color: theme.viewerInk,
+      color: design.viewerInk,
       fontSize: 14,
       fontWeight: '600',
       opacity: 0.62,
@@ -727,17 +727,17 @@ function describeLooks(theme: Theme) {
       overflow: 'hidden',
       borderRadius: 12,
       borderCurve: 'continuous',
-      backgroundColor: theme.viewerControl,
+      backgroundColor: design.viewerControl,
     },
     corner: {
       flex: 1,
       alignItems: 'center',
       justifyContent: 'center',
       borderRadius: CORNER_SIDE / 2,
-      backgroundColor: theme.viewerControl,
+      backgroundColor: design.viewerControl,
     },
     cornerPressed: {
-      backgroundColor: theme.viewerControlPressed,
+      backgroundColor: design.viewerControlPressed,
     },
   })
 

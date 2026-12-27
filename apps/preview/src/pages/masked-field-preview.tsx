@@ -1,6 +1,6 @@
-import { MaskedField, type MaskKind } from 'base-native/masked-field'
 import { useEffect, useState } from 'react'
 import { StyleSheet, View } from 'react-native'
+import { MaskedField, type MaskKind } from 'touchmade/masked-field'
 import copy from '@/copy/masked-field.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 import { installThemeColors } from '@/docs/theme-document'

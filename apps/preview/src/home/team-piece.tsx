@@ -1,8 +1,8 @@
-import { Avatar } from 'base-native/avatar'
-import { Badge } from 'base-native/badge'
-import { Button } from 'base-native/button'
-import { Text } from 'base-native/text'
 import { StyleSheet, View } from 'react-native'
+import { Avatar } from 'touchmade/avatar'
+import { Badge } from 'touchmade/badge'
+import { Button } from 'touchmade/button'
+import { Text } from 'touchmade/text'
 
 import copy from '@/copy/home.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

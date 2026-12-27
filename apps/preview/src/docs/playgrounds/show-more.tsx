@@ -1,4 +1,4 @@
-import { ShowMore } from 'base-native/show-more'
+import { ShowMore } from 'touchmade/show-more'
 
 import copy from '@/copy/show-more.json'
 
@@ -14,7 +14,7 @@ const looks = {
 export const showMorePlayground = createPlayground({
   control: ShowMore,
   apiRows: copy.api,
-  importsByPath: { 'base-native/show-more': { ShowMore } },
+  importsByPath: { 'touchmade/show-more': { ShowMore } },
   start: (
     <ShowMore
       lines={2}

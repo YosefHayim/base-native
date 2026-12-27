@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { DeleteAccountScreen } from 'base-native/delete-account-screen'
 import { expect, fireEvent, fn } from 'storybook/test'
+import { DeleteAccountScreen } from 'touchmade/delete-account-screen'
 
 import copy from '@/copy/delete-account-screen.json'
 

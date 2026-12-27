@@ -10,9 +10,9 @@
   "partsNote": "The trigger shows or hides the line. It starts closed.",
   "closedName": "Closed",
   "closedApi": "CollapsibleTrigger\nCollapsibleContent",
-  "installCommand": "npx base-native add collapsible",
-  "manualImport": "import { Collapsible } from 'base-native/collapsible'",
-  "codeSample": "import {\n  Collapsible,\n  CollapsibleContent,\n  CollapsibleTrigger,\n} from 'base-native/collapsible'\nimport { Text } from 'react-native'\n\nexport function CollapsibleSample() {\n  return (\n    <Collapsible>\n      <CollapsibleTrigger>\n        <Text>Show the note</Text>\n      </CollapsibleTrigger>\n      <CollapsibleContent>\n        <Text>Ring the bell twice.</Text>\n      </CollapsibleContent>\n    </Collapsible>\n  )\n}",
+  "installCommand": "npx touchmade add collapsible",
+  "manualImport": "import { Collapsible } from 'touchmade/collapsible'",
+  "codeSample": "import { Text } from 'react-native'\nimport {\n  Collapsible,\n  CollapsibleContent,\n  CollapsibleTrigger,\n} from 'touchmade/collapsible'\n\nexport function CollapsibleSample() {\n  return (\n    <Collapsible>\n      <CollapsibleTrigger>\n        <Text>Show the note</Text>\n      </CollapsibleTrigger>\n      <CollapsibleContent>\n        <Text>Ring the bell twice.</Text>\n      </CollapsibleContent>\n    </Collapsible>\n  )\n}",
   "api": [
     {
       "name": "Collapsible open",
@@ -47,7 +47,7 @@
     {
       "name": "Collapsible entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the theme, or else rise. Plays when it mounts."
+      "notes": "Default: the design, or else rise. Plays when it mounts."
     },
     {
       "name": "CollapsibleTrigger label",

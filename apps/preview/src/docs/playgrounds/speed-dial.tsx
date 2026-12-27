@@ -1,4 +1,4 @@
-import { SpeedDial } from 'base-native/speed-dial'
+import { SpeedDial } from 'touchmade/speed-dial'
 
 import copy from '@/copy/speed-dial.json'
 
@@ -14,7 +14,7 @@ const looks = {
 export const speedDialPlayground = createPlayground({
   control: SpeedDial,
   apiRows: copy.api,
-  importsByPath: { 'base-native/speed-dial': { SpeedDial } },
+  importsByPath: { 'touchmade/speed-dial': { SpeedDial } },
   start: (
     <SpeedDial
       buttons={[

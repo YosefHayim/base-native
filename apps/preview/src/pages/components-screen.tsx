@@ -1,6 +1,6 @@
-import { theme } from 'base-native/theme'
 import { useEffect } from 'react'
 import { StyleSheet, Text, useWindowDimensions, View } from 'react-native'
+import { design } from 'touchmade/design'
 
 import {
   type CatalogueLiveEntry,
@@ -100,7 +100,7 @@ const looks = StyleSheet.create({
     gap: 12,
   },
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 40,
     fontWeight: '600',
     letterSpacing: -1.2,
@@ -108,7 +108,7 @@ const looks = StyleSheet.create({
   },
   paragraph: {
     maxWidth: 560,
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 17,
     lineHeight: 27,
   },
@@ -120,13 +120,13 @@ const looks = StyleSheet.create({
     gap: 4,
   },
   groupTitle: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 24,
     fontWeight: '600',
     letterSpacing: -0.5,
   },
   groupLine: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 15,
   },
   grid: {

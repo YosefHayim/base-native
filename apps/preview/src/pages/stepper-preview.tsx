@@ -1,5 +1,5 @@
-import { Stepper } from 'base-native/stepper'
 import { useEffect } from 'react'
+import { Stepper } from 'touchmade/stepper'
 import copy from '@/copy/stepper.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 import { installThemeColors } from '@/docs/theme-document'

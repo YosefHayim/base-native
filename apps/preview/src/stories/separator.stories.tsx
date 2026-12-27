@@ -1,14 +1,14 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { Button } from 'base-native/button'
+import { useState } from 'react'
+import { StyleSheet, Text, View } from 'react-native'
+import { expect, waitFor } from 'storybook/test'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
 import {
   ContentDivider,
   Separator,
   type SeparatorOrientation,
-} from 'base-native/separator'
-import { theme } from 'base-native/theme'
-import { useState } from 'react'
-import { StyleSheet, Text, View } from 'react-native'
-import { expect, waitFor } from 'storybook/test'
+} from 'touchmade/separator'
 
 import copy from '@/copy/separator.json'
 
@@ -105,27 +105,27 @@ const looks = StyleSheet.create({
     width: storyWidth,
     flexDirection: 'row',
     alignItems: 'center',
-    gap: theme.actionGap,
+    gap: design.actionGap,
   },
   line: {
     flex: 1,
     justifyContent: 'center',
   },
   label: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
+    color: design.foreground,
+    fontSize: design.labelSize,
   },
   divider: {
-    width: theme.dialogMaxWidth,
-    gap: theme.actionGap,
+    width: design.dialogMaxWidth,
+    gap: design.actionGap,
   },
   bandLabel: {
-    color: theme.secondaryForeground,
-    fontSize: theme.labelSize,
+    color: design.secondaryForeground,
+    fontSize: design.labelSize,
   },
   note: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
+    color: design.mutedForeground,
+    fontSize: design.labelSize,
   },
 })
 

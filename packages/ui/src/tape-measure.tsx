@@ -13,6 +13,13 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
+import type { Design } from './design'
+import {
+  prepareLooks,
+  useDesign,
+  useLooks,
+  useVibration,
+} from './design-provider'
 import { useDirection } from './direction'
 import { MovingNumber, type NumberEffect } from './moving-number'
 import {
@@ -25,13 +32,6 @@ import {
 } from './tape-measure-drawing'
 import { readKeyTarget, resistAtEnds, settleOnStep } from './tape-measure-scale'
 import { Text } from './text'
-import type { Theme } from './theme'
-import {
-  prepareLooks,
-  useLooks,
-  useTheme,
-  useVibration,
-} from './theme-provider'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 import { useWords } from './use-words'
 
@@ -113,7 +113,7 @@ export function TapeMeasure({
   disabled = false,
   style,
 }: TapeMeasureProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const looks = useLooks(describeLooks)
   const vibrate = useVibration()
   const labels = useWords('tapeMeasure', englishWords, { length: label })
@@ -462,7 +462,7 @@ export function TapeMeasure({
       >
         <View aria-hidden={true} style={looks.drawing}>
           <TapeDrawing
-            accent={theme.primary}
+            accent={design.primary}
             formatTick={formatTick}
             isRightToLeft={isRightToLeft}
             layout={layout}
@@ -509,7 +509,7 @@ function useIsRightToLeft(): boolean {
   return I18nManager.getConstants().isRTL
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     bench: {
       alignSelf: 'stretch',
@@ -517,9 +517,9 @@ function describeLooks(theme: Theme) {
       paddingTop: 18,
       paddingBottom: 14,
       gap: 8,
-      borderRadius: theme.radiusExtraLarge,
+      borderRadius: design.radiusExtraLarge,
       borderCurve: 'continuous',
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
       userSelect: 'none',
     },
     uprightBench: {
@@ -530,7 +530,7 @@ function describeLooks(theme: Theme) {
       gap: 12,
     },
     disabled: {
-      opacity: theme.disabledOpacity,
+      opacity: design.disabledOpacity,
     },
     readout: {
       alignSelf: 'flex-end',
@@ -543,7 +543,7 @@ function describeLooks(theme: Theme) {
       paddingBottom: CASE_LONG,
     },
     figure: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 44,
       lineHeight: 52,
       fontWeight: '600',
@@ -557,14 +557,14 @@ function describeLooks(theme: Theme) {
       bottom: 9,
       width: 64,
       marginStart: 6,
-      color: theme.mutedForeground,
-      fontSize: theme.titleSize,
+      color: design.mutedForeground,
+      fontSize: design.titleSize,
       fontWeight: '500',
     },
     stage: {
       // The bench clips, so the focus ring is drawn inside the stage.
       outlineOffset: -3,
-      borderRadius: theme.radiusMedium,
+      borderRadius: design.radiusMedium,
       height: STAGE_ACROSS,
       cursor: 'pointer',
       touchAction: 'pan-y',

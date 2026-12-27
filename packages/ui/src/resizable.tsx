@@ -18,11 +18,10 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { GripMark } from './marks'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
 type ResizableOrientation = 'horizontal' | 'vertical'
 
@@ -291,7 +290,7 @@ export function ResizableHandle({
   style,
 }: ResizableHandleProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const shared = useResizableShare()
   const place = useHandlePlace()
   const grantRef = useRef<DragGrant | null>(null)
@@ -390,7 +389,7 @@ export function ResizableHandle({
 
   return (
     <View
-      hitSlop={theme.buttonPaddingHorizontal}
+      hitSlop={design.buttonPaddingHorizontal}
       style={[looks.handle, handleLook, style]}
       {...readPanHandlers(pan)}
     >
@@ -410,7 +409,7 @@ const EMPTY_FLEX = 0
 const handleLayer = 1
 const GRAB_REACH = 8
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     group: {
       width: '100%',
@@ -437,7 +436,7 @@ function describeLooks(theme: Theme) {
       zIndex: handleLayer,
       flexGrow: EMPTY_FLEX,
       flexShrink: EMPTY_FLEX,
-      backgroundColor: theme.border,
+      backgroundColor: design.border,
     },
     handleAcross: {
       width: HANDLE_THICKNESS,
@@ -470,10 +469,10 @@ function describeLooks(theme: Theme) {
       justifyContent: 'center',
     },
     gripPlate: {
-      width: theme.switchThumb,
-      height: theme.controlHeightExtraSmall,
-      borderRadius: theme.radiusMedium,
-      backgroundColor: theme.border,
+      width: design.switchThumb,
+      height: design.controlHeightExtraSmall,
+      borderRadius: design.radiusMedium,
+      backgroundColor: design.border,
       alignItems: 'center',
       justifyContent: 'center',
     },

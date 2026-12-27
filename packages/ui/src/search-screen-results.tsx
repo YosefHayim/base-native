@@ -5,6 +5,8 @@ import {
   StyleSheet,
   View,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { markFoundWords } from './help-search'
 import { Icon } from './icon'
 import { ScreenRowArrow } from './screen-row'
@@ -14,8 +16,6 @@ import type {
   SearchResult,
 } from './search-screen-rules'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
 interface SearchResultsProps {
   answer: SearchAnswer
@@ -143,7 +143,7 @@ interface ResultRowProps {
 }
 
 function ResultRow({ result, text, onPress }: ResultRowProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const looks = useLooks(describeLooks)
   const { title, line, value, picture, icon = 'search' } = result
 
@@ -168,7 +168,7 @@ function ResultRow({ result, text, onPress }: ResultRowProps) {
         {picture == null && (
           <View style={[looks.picture, looks.iconPlate]}>
             <Icon
-              color={theme.mutedForeground}
+              color={design.mutedForeground}
               height={20}
               name={icon}
               width={20}
@@ -217,7 +217,7 @@ function FoundTitle({ title, text }: FoundTitleProps) {
 const PICTURE_SIDE = 48
 const TOUCH_SIDE = 44
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     groups: {
       gap: 28,
@@ -231,13 +231,13 @@ function describeLooks(theme: Theme) {
     },
     groupTitle: {
       flexShrink: 1,
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 14,
       fontWeight: '500',
       lineHeight: 20,
     },
     groupCount: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 14,
       fontVariant: ['tabular-nums'],
       lineHeight: 20,
@@ -268,11 +268,11 @@ function describeLooks(theme: Theme) {
       alignItems: 'center',
       justifyContent: 'center',
       overflow: 'hidden',
-      borderRadius: theme.radiusLarge,
+      borderRadius: design.radiusLarge,
       borderCurve: 'continuous',
     },
     iconPlate: {
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
     middle: {
       flex: 1,
@@ -282,14 +282,14 @@ function describeLooks(theme: Theme) {
       gap: 12,
       paddingVertical: 10,
       borderTopWidth: 1,
-      borderColor: theme.border,
+      borderColor: design.border,
     },
     words: {
       flex: 1,
       gap: 2,
     },
     title: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 16,
       lineHeight: 22,
     },
@@ -297,12 +297,12 @@ function describeLooks(theme: Theme) {
       fontWeight: '700',
     },
     line: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 14,
       lineHeight: 19,
     },
     value: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 15,
       fontVariant: ['tabular-nums'],
       lineHeight: 22,
@@ -314,11 +314,11 @@ function describeLooks(theme: Theme) {
       justifyContent: 'space-between',
       gap: 12,
       borderTopWidth: 1,
-      borderColor: theme.border,
+      borderColor: design.border,
     },
     showAllWords: {
       flexShrink: 1,
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 15,
       fontWeight: '500',
       lineHeight: 21,

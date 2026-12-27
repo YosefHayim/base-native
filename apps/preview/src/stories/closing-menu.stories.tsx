@@ -1,14 +1,14 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { Button } from 'base-native/button'
+import { StyleSheet, View } from 'react-native'
+import { expect, fn, screen, waitFor } from 'storybook/test'
+import { Button } from 'touchmade/button'
+import type { SelectionMotion } from 'touchmade/design'
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from 'base-native/dropdown-menu'
-import type { SelectionMotion } from 'base-native/theme'
-import { StyleSheet, View } from 'react-native'
-import { expect, fn, screen, waitFor } from 'storybook/test'
+} from 'touchmade/dropdown-menu'
 
 import { AppWithMotion } from './app-with-motion'
 

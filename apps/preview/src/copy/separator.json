@@ -17,9 +17,9 @@
   "dividersNote": "variant is singleLine or backgroundFill.",
   "singleLineApi": "variant=\"singleLine\"",
   "filledApi": "variant=\"backgroundFill\"",
-  "installCommand": "npx base-native add separator",
-  "manualImport": "import { Separator } from 'base-native/separator'",
-  "codeSample": "import { Separator } from 'base-native/separator'\n\nexport function SeparatorSample() {\n  return <Separator />\n}",
+  "installCommand": "npx touchmade add separator",
+  "manualImport": "import { Separator } from 'touchmade/separator'",
+  "codeSample": "import { Separator } from 'touchmade/separator'\n\nexport function SeparatorSample() {\n  return <Separator />\n}",
   "api": [
     {
       "name": "Separator orientation",
@@ -39,7 +39,7 @@
     {
       "name": "Separator entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the theme, or else rise. Plays when it mounts."
+      "notes": "Default: the design, or else rise. Plays when it mounts."
     },
     {
       "name": "ContentDivider children",

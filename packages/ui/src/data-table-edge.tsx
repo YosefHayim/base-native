@@ -1,7 +1,7 @@
 import { StyleSheet, View } from 'react-native'
 
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 
 interface PinnedShadeProps {
   pinnedWidth: number
@@ -40,7 +40,7 @@ export function PinnedShade({ pinnedWidth }: PinnedShadeProps) {
 
 const SHADE_WIDTH = 24
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     // Keeps the shade on the side of the columns that move.
     room: {
@@ -59,10 +59,10 @@ function describeLooks(theme: Theme) {
       top: 0,
       bottom: 0,
       width: 1,
-      backgroundColor: theme.border,
+      backgroundColor: design.border,
       // Half a letter fades into the table before the shade falls over it. In
       // the dark the fading alone shows the edge.
-      boxShadow: `0 0 14px 3px rgba(0, 0, 0, 0.18), 0 0 9px 7px ${theme.background}`,
+      boxShadow: `0 0 14px 3px rgba(0, 0, 0, 0.18), 0 0 9px 7px ${design.background}`,
     },
     edgeAtStart: {
       start: -1,

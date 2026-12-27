@@ -1,17 +1,3 @@
-import { Avatar, AvatarFallback } from 'base-native/avatar'
-import { Button } from 'base-native/button'
-import {
-  Empty,
-  EmptyContent,
-  EmptyDescription,
-  EmptyHeader,
-  EmptyMedia,
-  EmptyTitle,
-} from 'base-native/empty'
-import { FileIcon } from 'base-native/file-icon'
-import { Illustration } from 'base-native/illustration'
-import { PlusMark } from 'base-native/marks'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import {
   type StyleProp,
@@ -20,6 +6,20 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
+import { Avatar, AvatarFallback } from 'touchmade/avatar'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
+import {
+  Empty,
+  EmptyContent,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle,
+} from 'touchmade/empty'
+import { FileIcon } from 'touchmade/file-icon'
+import { Illustration } from 'touchmade/illustration'
+import { PlusMark } from 'touchmade/marks'
 
 import copy from '@/copy/empty.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
@@ -100,7 +100,7 @@ export function FeaturedIconEmpty() {
     <Empty entrance="none" style={looks.frame}>
       <EmptyHeader>
         <EmptyMedia variant="icon">
-          <PlusMark color={theme.foreground} />
+          <PlusMark color={design.foreground} />
         </EmptyMedia>
 
         <EmptyTitle>{copy.featuredTitle}</EmptyTitle>
@@ -229,22 +229,22 @@ const clusterSpreadWidth = 168
 const looks = StyleSheet.create({
   frame: {
     width: '100%',
-    maxWidth: theme.dialogMaxWidth,
+    maxWidth: design.dialogMaxWidth,
   },
   confirmation: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
+    color: design.foreground,
+    fontSize: design.labelSize,
     textAlign: 'center',
   },
   cluster: {
     alignItems: 'center',
-    gap: theme.actionGap,
+    gap: design.actionGap,
     width: '100%',
   },
   clusterLine: {
     flexDirection: 'row',
     justifyContent: 'center',
-    gap: theme.dialogGap,
+    gap: design.dialogGap,
   },
   clusterSpread: {
     flexDirection: 'row',
@@ -254,13 +254,13 @@ const looks = StyleSheet.create({
   flank: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: theme.dialogGap,
+    gap: design.dialogGap,
     width: '100%',
   },
   marks: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: theme.actionGap,
+    gap: design.actionGap,
   },
   middle: {
     flexGrow: 1,
@@ -269,12 +269,12 @@ const looks = StyleSheet.create({
   },
   grid: {
     alignItems: 'center',
-    gap: theme.actionGap,
+    gap: design.actionGap,
     width: '100%',
   },
   gridLine: {
     flexDirection: 'row',
     justifyContent: 'center',
-    gap: theme.actionGap,
+    gap: design.actionGap,
   },
 })

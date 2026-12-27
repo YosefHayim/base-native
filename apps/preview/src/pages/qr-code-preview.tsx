@@ -1,4 +1,4 @@
-import { QrCode, type QrCodeSize } from 'base-native/qr-code'
+import { QrCode, type QrCodeSize } from 'touchmade/qr-code'
 import copy from '@/copy/qr-code.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 

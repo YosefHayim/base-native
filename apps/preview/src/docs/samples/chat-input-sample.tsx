@@ -1,4 +1,4 @@
-import { ChatInput } from 'base-native/chat-input'
+import { ChatInput } from 'touchmade/chat-input'
 
 import copy from '@/copy/chat-input.json'
 

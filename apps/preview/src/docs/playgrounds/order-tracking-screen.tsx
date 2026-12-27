@@ -1,4 +1,4 @@
-import { OrderTrackingScreen } from 'base-native/order-tracking-screen'
+import { OrderTrackingScreen } from 'touchmade/order-tracking-screen'
 
 import shop from '@/copy/buying-flow.json'
 import copy from '@/copy/order-tracking-screen.json'
@@ -17,7 +17,7 @@ export const orderTrackingScreenPlayground = createPlayground({
   control: OrderTrackingScreen,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/order-tracking-screen': { OrderTrackingScreen },
+    'touchmade/order-tracking-screen': { OrderTrackingScreen },
   },
   isScreen: true,
   start: (

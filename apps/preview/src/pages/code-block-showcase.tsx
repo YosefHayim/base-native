@@ -1,4 +1,6 @@
-import { Button } from 'base-native/button'
+import { useState } from 'react'
+import { StyleSheet, View } from 'react-native'
+import { Button } from 'touchmade/button'
 import {
   CodeBlock,
   CodeBlockActions,
@@ -6,10 +8,8 @@ import {
   CodeBlockCopyButton,
   CodeBlockHeader,
   CodeBlockTitle,
-} from 'base-native/code-block'
-import { CrossFade } from 'base-native/cross-fade'
-import { useState } from 'react'
-import { StyleSheet, View } from 'react-native'
+} from 'touchmade/code-block'
+import { CrossFade } from 'touchmade/cross-fade'
 
 import copy from '@/copy/code-block.json'
 import { copyOnDevice } from '@/docs/copy-on-device'

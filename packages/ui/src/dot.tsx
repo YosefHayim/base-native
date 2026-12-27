@@ -1,8 +1,7 @@
 import { type StyleProp, View, type ViewStyle } from 'react-native'
-
+import { useDesign } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { type Presence, PresenceMark, usePresenceWords } from './presence-mark'
-import { useTheme } from './theme-provider'
 
 export type { Presence } from './presence-mark'
 
@@ -24,7 +23,7 @@ export function Dot({
   style,
   entrance,
 }: DotProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const presenceWords = usePresenceWords()
   const side = readDotSide(size)
   const radius = side / 2
@@ -45,7 +44,7 @@ export function Dot({
     width: side,
     height: side,
     borderRadius: radius,
-    backgroundColor: theme.foreground,
+    backgroundColor: design.foreground,
   }
 
   return (

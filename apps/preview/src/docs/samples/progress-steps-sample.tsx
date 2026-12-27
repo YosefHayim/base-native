@@ -1,5 +1,5 @@
-import { ProgressSteps } from 'base-native/progress-steps'
-import { theme } from 'base-native/theme'
+import { design } from 'touchmade/design'
+import { ProgressSteps } from 'touchmade/progress-steps'
 
 import copy from '@/copy/progress-steps.json'
 
@@ -9,7 +9,7 @@ export function ProgressStepsSample() {
   return (
     <FittedSample
       sampleHeight={progressSampleHeight}
-      sampleWidth={theme.dialogMaxWidth}
+      sampleWidth={design.dialogMaxWidth}
     >
       <ProgressSteps
         currentLead={copy.currentLead}

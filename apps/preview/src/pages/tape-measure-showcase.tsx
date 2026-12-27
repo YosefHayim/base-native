@@ -1,8 +1,8 @@
-import { TapeMeasure } from 'base-native/tape-measure'
-import { theme } from 'base-native/theme'
-import { ToggleGroup, ToggleGroupItem } from 'base-native/toggle-group'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { TapeMeasure } from 'touchmade/tape-measure'
+import { ToggleGroup, ToggleGroupItem } from 'touchmade/toggle-group'
 
 import copy from '@/copy/tape-measure.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
@@ -81,13 +81,13 @@ const looks = StyleSheet.create({
     alignItems: 'center',
   },
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
     letterSpacing: -0.4,
   },
   note: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
   },
   units: {

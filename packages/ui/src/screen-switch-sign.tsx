@@ -1,9 +1,8 @@
 import { useEffect, useState } from 'react'
 import { Animated, StyleSheet } from 'react-native'
-
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { canUseNativeDriver } from './native-driver'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 import { useTimeScale } from './use-reduced-motion'
 import { useRightToLeft } from './use-right-to-left'
 
@@ -61,7 +60,7 @@ const TRACK_HEIGHT = 28
 const TRACK_INSET = 3
 const THUMB_SIDE = TRACK_HEIGHT - TRACK_INSET * 2
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     track: {
       width: TRACK_WIDTH,
@@ -71,17 +70,17 @@ function describeLooks(theme: Theme) {
       overflow: 'hidden',
       paddingHorizontal: TRACK_INSET,
       borderRadius: TRACK_HEIGHT / 2,
-      backgroundColor: theme.switchTrack,
+      backgroundColor: design.switchTrack,
     },
     trackOn: {
       ...StyleSheet.absoluteFill,
-      backgroundColor: theme.primary,
+      backgroundColor: design.primary,
     },
     thumb: {
       width: THUMB_SIDE,
       height: THUMB_SIDE,
       borderRadius: THUMB_SIDE / 2,
-      backgroundColor: theme.background,
+      backgroundColor: design.background,
     },
   })
 

@@ -1,8 +1,8 @@
-import { CrossFade } from 'base-native/cross-fade'
-import { NavBar } from 'base-native/nav-bar'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
+import { CrossFade } from 'touchmade/cross-fade'
+import { design } from 'touchmade/design'
+import { NavBar } from 'touchmade/nav-bar'
 
 import copy from '@/copy/nav-bar.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
@@ -154,7 +154,7 @@ const looks = StyleSheet.create({
     borderTopLeftRadius: 23,
     borderTopRightRadius: 23,
     borderBottomWidth: 1,
-    borderBottomColor: theme.border,
+    borderBottomColor: design.border,
   },
   // Slides the bar's own line out of view; the clip draws it full width.
   bar: {
@@ -172,23 +172,23 @@ const looks = StyleSheet.create({
   },
   lineAbove: {
     borderTopWidth: 1,
-    borderTopColor: theme.border,
+    borderTopColor: design.border,
   },
   words: {
     flex: 1,
     gap: 2,
   },
   client: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 15,
     fontWeight: '500',
   },
   status: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
   },
   amount: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 32,
     fontWeight: '600',
     letterSpacing: -1,

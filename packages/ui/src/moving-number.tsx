@@ -16,7 +16,7 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-
+import { useDesign } from './design-provider'
 import {
   type Letters,
   MovingPiece,
@@ -36,7 +36,6 @@ import {
 import { canUseNativeDriver } from './native-driver'
 import { useIsRightToLeft } from './shared-direction'
 import { Text } from './text'
-import { useTheme } from './theme-provider'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 
 export type { NumberEffect } from './moving-number-piece'
@@ -131,13 +130,13 @@ export function MovingNumber({
   )
 }
 
-// Without an effect of its own a number moves as the theme says, and without a
-// word in the theme the way it usually does.
+// Without an effect of its own a number moves as the design says, and without a
+// word in the design the way it usually does.
 export function useNumberEffect(
   ownEffect: NumberEffect | undefined,
   usualEffect: NumberEffect = 'none',
 ): NumberEffect {
-  const { motion } = useTheme()
+  const { motion } = useDesign()
 
   return ownEffect ?? motion.numbers ?? usualEffect
 }
@@ -151,7 +150,7 @@ function MovingText({
   style,
   ...textProps
 }: MovingTextProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const isRightToLeft = useIsRightToLeft()
   const timeScale = useTimeScale()
   const letters = useLetters({ style, ...textProps })
@@ -333,7 +332,7 @@ function MovingText({
     <View style={[looks.frame, frameStyle]}>
       <Text
         {...textProps}
-        style={[style, change.isMoving && { color: theme.transparent }]}
+        style={[style, change.isMoving && { color: design.transparent }]}
       >
         {text}
       </Text>
@@ -388,7 +387,7 @@ function CountingText({
   style,
   ...textProps
 }: Omit<MovingNumberProps, 'effect'>) {
-  const theme = useTheme()
+  const design = useDesign()
   const timeScale = useTimeScale()
   const [count, setCount] = useState<Count>('resting')
   const [change, setChange] = useState({ from: text, to: text })
@@ -449,7 +448,7 @@ function CountingText({
         style={[
           style,
           isCounting && looks.behindTheCount,
-          isCounting && { color: theme.transparent },
+          isCounting && { color: design.transparent },
         ]}
       >
         {text}

@@ -1,7 +1,7 @@
-import { Slider } from 'base-native/slider'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { Slider } from 'touchmade/slider'
 
 import copy from '@/copy/slider.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
@@ -56,11 +56,11 @@ export function SliderShowcase() {
 
 const looks = StyleSheet.create({
   line: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
   },
   amount: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 30,
     fontWeight: '600',
     letterSpacing: -0.8,
@@ -74,7 +74,7 @@ const looks = StyleSheet.create({
     justifyContent: 'space-between',
   },
   ready: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 15,
     fontWeight: '500',
   },

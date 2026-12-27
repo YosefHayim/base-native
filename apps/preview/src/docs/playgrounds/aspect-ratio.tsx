@@ -1,5 +1,5 @@
-import { AspectRatio } from 'base-native/aspect-ratio'
 import { Image } from 'react-native'
+import { AspectRatio } from 'touchmade/aspect-ratio'
 
 import copy from '@/copy/aspect-ratio.json'
 
@@ -12,7 +12,7 @@ export const aspectRatioPlayground = createPlayground({
   control: AspectRatio,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/aspect-ratio': { AspectRatio },
+    'touchmade/aspect-ratio': { AspectRatio },
     'react-native': { Image },
   },
   start: (

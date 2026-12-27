@@ -1,4 +1,4 @@
-import { DeleteAccountScreen } from 'base-native/delete-account-screen'
+import { DeleteAccountScreen } from 'touchmade/delete-account-screen'
 
 import copy from '@/copy/delete-account-screen.json'
 import en from '@/en.json'
@@ -17,7 +17,7 @@ export const deleteAccountScreenPlayground = createPlayground({
   control: DeleteAccountScreen,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/delete-account-screen': { DeleteAccountScreen },
+    'touchmade/delete-account-screen': { DeleteAccountScreen },
   },
   isScreen: true,
   start: (

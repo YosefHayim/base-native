@@ -1,5 +1,5 @@
-import { CardHeader } from 'base-native/card-header'
 import { StyleSheet, View } from 'react-native'
+import { CardHeader } from 'touchmade/card-header'
 import copy from '@/copy/card-header.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 

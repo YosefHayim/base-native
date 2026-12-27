@@ -1,4 +1,4 @@
-import { TimePicker } from 'base-native/time-picker'
+import { TimePicker } from 'touchmade/time-picker'
 
 import copy from '@/copy/time-picker.json'
 
@@ -13,7 +13,7 @@ export const timePickerPlayground = createPlayground({
   control: TimePicker,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/time-picker': { TimePicker },
+    'touchmade/time-picker': { TimePicker },
   },
   start: (
     <TimePicker

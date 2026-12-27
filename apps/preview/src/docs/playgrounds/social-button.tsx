@@ -1,4 +1,4 @@
-import { SocialButton } from 'base-native/social-button'
+import { SocialButton } from 'touchmade/social-button'
 
 import copy from '@/copy/social-button.json'
 
@@ -7,7 +7,7 @@ import { createPlayground } from '../playground-section/playground'
 export const socialButtonPlayground = createPlayground({
   control: SocialButton,
   apiRows: copy.api,
-  importsByPath: { 'base-native/social-button': { SocialButton } },
+  importsByPath: { 'touchmade/social-button': { SocialButton } },
   start: (
     <SocialButton
       doneLabel={copy.showcaseWelcome}

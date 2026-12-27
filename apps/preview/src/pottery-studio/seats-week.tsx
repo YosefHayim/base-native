@@ -1,9 +1,9 @@
-import { Card, CardTitle } from 'base-native/card'
-import { ChartBars } from 'base-native/chart'
-import { Text } from 'base-native/text'
-import type { Theme } from 'base-native/theme'
-import { prepareLooks, useLooks } from 'base-native/theme-provider'
 import { StyleSheet, View } from 'react-native'
+import { Card, CardTitle } from 'touchmade/card'
+import { ChartBars } from 'touchmade/chart'
+import type { Design } from 'touchmade/design'
+import { prepareLooks, useLooks } from 'touchmade/design-provider'
+import { Text } from 'touchmade/text'
 
 import copy from '@/copy/pottery-studio.json'
 
@@ -24,23 +24,23 @@ export function SeatsWeek() {
   )
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     total: {
       flexDirection: 'row',
       alignItems: 'baseline',
-      gap: theme.actionGap,
+      gap: design.actionGap,
     },
     amount: {
-      color: theme.foreground,
-      fontSize: theme.pageTitleSize,
+      color: design.foreground,
+      fontSize: design.pageTitleSize,
       fontWeight: '600',
       letterSpacing: -0.6,
       fontVariant: ['tabular-nums'],
     },
     change: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
     },
   })
 

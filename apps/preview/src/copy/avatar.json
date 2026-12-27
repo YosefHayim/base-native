@@ -64,9 +64,9 @@
   "presenceApi": "presence=\"online\"",
   "presenceSizesName": "Every size",
   "presenceSizesApi": "presence=\"busy\"\nsize",
-  "installCommand": "npx base-native add avatar",
-  "manualImport": "import { Avatar } from 'base-native/avatar'",
-  "codeSample": "import { Avatar, AvatarImage } from 'base-native/avatar'\n\nexport function MemberPicture() {\n  return (\n    <Avatar name=\"Maya Levin\" size=\"lg\">\n      <AvatarImage src=\"https://example.com/maya.jpg\" />\n    </Avatar>\n  )\n}",
+  "installCommand": "npx touchmade add avatar",
+  "manualImport": "import { Avatar } from 'touchmade/avatar'",
+  "codeSample": "import { Avatar, AvatarImage } from 'touchmade/avatar'\n\nexport function MemberPicture() {\n  return (\n    <Avatar name=\"Maya Levin\" size=\"lg\">\n      <AvatarImage src=\"https://example.com/maya.jpg\" />\n    </Avatar>\n  )\n}",
   "api": [
     {
       "name": "Avatar name",
@@ -111,7 +111,7 @@
     {
       "name": "Avatar entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the theme, or else rise. Plays when it mounts."
+      "notes": "Default: the design, or else rise. Plays when it mounts."
     },
     {
       "name": "AvatarImage src",

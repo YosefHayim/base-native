@@ -1,5 +1,5 @@
-import { HeaderNavigation } from 'base-native/header-navigation'
 import { StyleSheet, View } from 'react-native'
+import { HeaderNavigation } from 'touchmade/header-navigation'
 import copy from '@/copy/header-navigation.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 

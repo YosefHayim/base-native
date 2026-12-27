@@ -1,4 +1,4 @@
-import { JourneyLine } from 'base-native/journey-line'
+import { JourneyLine } from 'touchmade/journey-line'
 
 import copy from '@/copy/journey-line.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

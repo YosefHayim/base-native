@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { ReactionPicker } from 'base-native/reaction-picker'
 import { Dimensions, Platform, StatusBar, Text } from 'react-native'
 import { expect, fireEvent, screen, spyOn, waitFor } from 'storybook/test'
+import { ReactionPicker } from 'touchmade/reaction-picker'
 
 import copy from '@/copy/reaction-picker.json'
 import { ReactionPickerShowcase } from '@/pages/reaction-picker-showcase'

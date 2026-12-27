@@ -1,6 +1,6 @@
-import { Button } from 'base-native/button'
-import { Toaster, toast } from 'base-native/toast'
 import { View, type ViewStyle } from 'react-native'
+import { Button } from 'touchmade/button'
+import { Toaster, toast } from 'touchmade/toast'
 
 import copy from '@/copy/toast.json'
 
@@ -37,8 +37,8 @@ export const toastPlayground = createPlayground({
   control: Toaster,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/button': { Button },
-    'base-native/toast': { Toaster, toast },
+    'touchmade/button': { Button },
+    'touchmade/toast': { Toaster, toast },
     'react-native': { View },
   },
   start: (

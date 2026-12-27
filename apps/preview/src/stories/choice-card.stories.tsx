@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { ChoiceCardGroup } from 'base-native/choice-card'
-import { DirectionProvider } from 'base-native/direction'
-import { Icon } from 'base-native/icon'
 import { expect } from 'storybook/test'
+import { ChoiceCardGroup } from 'touchmade/choice-card'
+import { DirectionProvider } from 'touchmade/direction'
+import { Icon } from 'touchmade/icon'
 
 import copy from '@/copy/choice-card.json'
 import { ChoiceCardShowcase } from '@/pages/choice-card-showcase'

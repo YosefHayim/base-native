@@ -24,6 +24,8 @@ import {
 } from 'react-native'
 import { useIsRightToLeft } from './chart-axis'
 import { isScreenReaderClick } from './confirm-slider'
+import type { Design } from './design'
+import { prepareLooks, useLooks, useVibration } from './design-provider'
 import {
   CardWords,
   type KanbanCardActions,
@@ -71,8 +73,6 @@ import {
 } from './reorder-list-page'
 import { useListScroll } from './reorder-list-scroll'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useVibration } from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'
 import { useWords } from './use-words'
 
@@ -1079,13 +1079,13 @@ function keepTouch() {
   return false
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     outside: {
       width: '100%',
     },
     disabled: {
-      opacity: theme.disabledOpacity,
+      opacity: design.disabledOpacity,
     },
     board: {
       flexDirection: 'row',
@@ -1096,7 +1096,7 @@ function describeLooks(theme: Theme) {
       width: 1,
       height: 1,
       overflow: 'hidden',
-      color: theme.transparent,
+      color: design.transparent,
     },
   })
 

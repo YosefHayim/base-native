@@ -1,4 +1,4 @@
-import { CartScreen } from 'base-native/cart-screen'
+import { CartScreen } from 'touchmade/cart-screen'
 
 import shop from '@/copy/buying-flow.json'
 

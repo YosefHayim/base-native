@@ -1,3 +1,5 @@
+import { useEffect } from 'react'
+import { StyleSheet, Text } from 'react-native'
 import {
   ActionSheet,
   ActionSheetCancel,
@@ -5,10 +7,8 @@ import {
   ActionSheetGroup,
   ActionSheetPanel,
   ActionSheetTrigger,
-} from 'base-native/action-sheet'
-import { theme } from 'base-native/theme'
-import { useEffect } from 'react'
-import { StyleSheet, Text } from 'react-native'
+} from 'touchmade/action-sheet'
+import { design } from 'touchmade/design'
 
 import copy from '@/copy/action-sheet.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
@@ -69,16 +69,16 @@ const looks = StyleSheet.create({
   trigger: {
     alignSelf: 'flex-start',
     justifyContent: 'center',
-    minHeight: theme.controlHeight,
-    paddingHorizontal: theme.buttonPaddingSmall,
+    minHeight: design.controlHeight,
+    paddingHorizontal: design.buttonPaddingSmall,
     borderWidth: TRIGGER_BORDER_WIDTH,
-    borderColor: theme.border,
-    borderRadius: theme.radiusMedium,
-    backgroundColor: theme.background,
+    borderColor: design.border,
+    borderRadius: design.radiusMedium,
+    backgroundColor: design.background,
   },
   triggerLabel: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
+    color: design.foreground,
+    fontSize: design.labelSize,
     fontWeight: '500',
   },
 })

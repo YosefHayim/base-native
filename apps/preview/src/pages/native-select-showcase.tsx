@@ -1,7 +1,7 @@
-import { NativeSelect, NativeSelectOption } from 'base-native/native-select'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { NativeSelect, NativeSelectOption } from 'touchmade/native-select'
 
 import copy from '@/copy/native-select.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
@@ -96,7 +96,7 @@ function readCents(choices: readonly CoffeeChoice[], chosenName: string) {
 
 const looks = StyleSheet.create({
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
     letterSpacing: -0.4,
@@ -108,7 +108,7 @@ const looks = StyleSheet.create({
     gap: 12,
   },
   label: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 14,
     fontWeight: '500',
   },
@@ -118,10 +118,10 @@ const looks = StyleSheet.create({
   totalRow: {
     paddingTop: 16,
     borderTopWidth: 1,
-    borderTopColor: theme.border,
+    borderTopColor: design.border,
   },
   total: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
   },

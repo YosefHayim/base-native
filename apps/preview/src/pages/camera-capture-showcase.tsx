@@ -1,7 +1,7 @@
-import { CameraCapture } from 'base-native/camera-capture'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { CameraCapture } from 'touchmade/camera-capture'
+import { design } from 'touchmade/design'
 
 import copy from '@/copy/camera-capture.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
@@ -122,13 +122,13 @@ const looks = StyleSheet.create({
     gap: 2,
   },
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
     letterSpacing: -0.4,
   },
   line: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 14,
   },
   // Closer to the edge than the words, so its three buttons fit a phone.

@@ -1,4 +1,4 @@
-import { ActivityFeed, ActivityFeedItem } from 'base-native/activity-feed'
+import { ActivityFeed, ActivityFeedItem } from 'touchmade/activity-feed'
 
 import copy from '@/copy/activity-feed.json'
 
@@ -10,7 +10,7 @@ export const activityFeedPlayground = createPlayground({
   control: ActivityFeed,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/activity-feed': { ActivityFeed, ActivityFeedItem },
+    'touchmade/activity-feed': { ActivityFeed, ActivityFeedItem },
   },
   start: (
     <ActivityFeed layout="connected" style={wideFrame}>

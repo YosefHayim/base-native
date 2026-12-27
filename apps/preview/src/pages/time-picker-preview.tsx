@@ -1,4 +1,4 @@
-import { TimePicker } from 'base-native/time-picker'
+import { TimePicker } from 'touchmade/time-picker'
 
 import copy from '@/copy/time-picker.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

@@ -1,4 +1,4 @@
-import { InviteScreen } from 'base-native/invite-screen'
+import { InviteScreen } from 'touchmade/invite-screen'
 
 import copy from '@/copy/invite-screen.json'
 

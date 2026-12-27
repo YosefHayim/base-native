@@ -3,7 +3,7 @@ import {
   InputOTPGroup,
   InputOTPSeparator,
   InputOTPSlot,
-} from 'base-native/input-otp'
+} from 'touchmade/input-otp'
 
 import copy from '@/copy/input-otp.json'
 
@@ -16,7 +16,7 @@ export const inputOtpPlayground = createPlayground({
   control: InputOTP,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/input-otp': {
+    'touchmade/input-otp': {
       InputOTP,
       InputOTPGroup,
       InputOTPSeparator,

@@ -4,11 +4,11 @@ import type { CheckoutPayment } from './checkout-payment'
 import { CheckoutProblem } from './checkout-screen-problem'
 import type { CheckoutWords } from './checkout-screen-words'
 import { CrossFade } from './cross-fade'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Icon } from './icon'
 import { ScreenButton } from './screen-button'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
 interface CheckoutPayProps {
   payment: CheckoutPayment
@@ -39,7 +39,7 @@ export function CheckoutPay({
   onCheckAgain,
   onOtherPayment,
 }: CheckoutPayProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const looks = useLooks(describeLooks)
   const { status } = payment
   const isUnsure = status == 'unsure' || status == 'checking'
@@ -117,7 +117,7 @@ export function CheckoutPay({
         label={payLabel}
         sign={
           <Icon
-            color={theme.primaryForeground}
+            color={design.primaryForeground}
             height={18}
             name="lock"
             strokeWidth={1.75}
@@ -140,7 +140,7 @@ export function CheckoutPay({
   )
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     whole: {
       gap: 12,
@@ -149,7 +149,7 @@ function describeLooks(theme: Theme) {
       gap: 2,
     },
     strong: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 16,
       fontVariant: ['tabular-nums'],
       fontWeight: '600',
@@ -157,13 +157,13 @@ function describeLooks(theme: Theme) {
       lineHeight: 22,
     },
     quiet: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 14,
       fontVariant: ['tabular-nums'],
       lineHeight: 20,
     },
     note: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 13,
       lineHeight: 18,
       textAlign: 'center',

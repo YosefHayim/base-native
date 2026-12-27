@@ -73,9 +73,9 @@
     "long": "A long name",
     "longLine": "Two lines on the page, cut short in the bar"
   },
-  "installCommand": "npx base-native add profile-screen",
-  "manualImport": "import { ProfileScreen } from 'base-native/profile-screen'",
-  "codeSample": "import { ProfileScreen } from 'base-native/profile-screen'\nimport { useSafeAreaInsets } from 'react-native-safe-area-context'\n\nexport function MyProfilePage() {\n  const insets = useSafeAreaInsets()\n  const person = useMe()\n\n  return (\n    <ProfileScreen\n      insets={insets}\n      numbers={[\n        { id: 'pieces', amount: '148', label: 'pieces' },\n        { id: 'followers', amount: '1,204', label: 'followers' },\n      ]}\n      person={person}\n      sections={[\n        { id: 'latest', title: 'Latest', children: <LatestPieces /> },\n      ]}\n      onBack={router.back}\n      onEdit={openEditProfile}\n    />\n  )\n}",
+  "installCommand": "npx touchmade add profile-screen",
+  "manualImport": "import { ProfileScreen } from 'touchmade/profile-screen'",
+  "codeSample": "import { useSafeAreaInsets } from 'react-native-safe-area-context'\nimport { ProfileScreen } from 'touchmade/profile-screen'\n\nexport function MyProfilePage() {\n  const insets = useSafeAreaInsets()\n  const person = useMe()\n\n  return (\n    <ProfileScreen\n      insets={insets}\n      numbers={[\n        { id: 'pieces', amount: '148', label: 'pieces' },\n        { id: 'followers', amount: '1,204', label: 'followers' },\n      ]}\n      person={person}\n      sections={[\n        { id: 'latest', title: 'Latest', children: <LatestPieces /> },\n      ]}\n      onBack={router.back}\n      onEdit={openEditProfile}\n    />\n  )\n}",
   "api": [
     {
       "name": "person",
@@ -90,7 +90,7 @@
     {
       "name": "numberEffect",
       "kind": "none | roll | slide | flip | fade | bounce | count",
-      "notes": "How a number moves when it changes. Default: the theme, or else none."
+      "notes": "How a number moves when it changes. Default: the design, or else none."
     },
     {
       "name": "sections",

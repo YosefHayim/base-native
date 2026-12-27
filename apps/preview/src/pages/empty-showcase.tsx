@@ -1,4 +1,7 @@
-import { Button } from 'base-native/button'
+import { useState } from 'react'
+import { StyleSheet, Text, View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
 import {
   Empty,
   EmptyContent,
@@ -6,11 +9,8 @@ import {
   EmptyHeader,
   EmptyMedia,
   EmptyTitle,
-} from 'base-native/empty'
-import { PlusMark } from 'base-native/marks'
-import { theme } from 'base-native/theme'
-import { useState } from 'react'
-import { StyleSheet, Text, View } from 'react-native'
+} from 'touchmade/empty'
+import { PlusMark } from 'touchmade/marks'
 
 import copy from '@/copy/empty.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
@@ -73,7 +73,7 @@ export function EmptyShowcase() {
 
 const looks = StyleSheet.create({
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
     letterSpacing: -0.4,
@@ -85,12 +85,12 @@ const looks = StyleSheet.create({
     gap: 16,
   },
   label: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 15,
     fontWeight: '500',
   },
   line: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
     lineHeight: 19,
   },

@@ -1,9 +1,9 @@
-import { Button } from 'base-native/button'
-import { theme } from 'base-native/theme'
-import { ThumbMenu } from 'base-native/thumb-menu'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 import Svg, { Circle, Path, Rect } from 'react-native-svg'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
+import { ThumbMenu } from 'touchmade/thumb-menu'
 
 import copy from '@/copy/thumb-menu.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
@@ -224,7 +224,7 @@ function Picture({ picture, isKept }: PictureProps) {
 
 const looks = StyleSheet.create({
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
     letterSpacing: -0.4,
@@ -250,7 +250,7 @@ const looks = StyleSheet.create({
     minHeight: 32,
   },
   news: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
     textAlign: 'center',
   },

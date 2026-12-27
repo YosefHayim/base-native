@@ -42,9 +42,9 @@
   "largeName": "Large",
   "largeApi": "size=\"lg\"",
   "sampleAmount": 48250,
-  "installCommand": "npx base-native add number-ticker",
-  "manualImport": "import { NumberTicker } from 'base-native/number-ticker'",
-  "codeSample": "import { Button } from 'base-native/button'\nimport { NumberTicker } from 'base-native/number-ticker'\nimport { useState } from 'react'\nimport { View } from 'react-native'\n\nexport function RaisedAmount() {\n  const [raised, setRaised] = useState(48250)\n\n  function give() {\n    setRaised(raised + 25)\n  }\n\n  return (\n    <View>\n      <NumberTicker value={raised} />\n      <Button label=\"Give $25\" onPress={give} />\n    </View>\n  )\n}",
+  "installCommand": "npx touchmade add number-ticker",
+  "manualImport": "import { NumberTicker } from 'touchmade/number-ticker'",
+  "codeSample": "import { useState } from 'react'\nimport { View } from 'react-native'\nimport { Button } from 'touchmade/button'\nimport { NumberTicker } from 'touchmade/number-ticker'\n\nexport function RaisedAmount() {\n  const [raised, setRaised] = useState(48250)\n\n  function give() {\n    setRaised(raised + 25)\n  }\n\n  return (\n    <View>\n      <NumberTicker value={raised} />\n      <Button label=\"Give $25\" onPress={give} />\n    </View>\n  )\n}",
   "api": [
     {
       "name": "value",

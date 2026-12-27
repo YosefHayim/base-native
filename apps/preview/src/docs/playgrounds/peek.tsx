@@ -1,4 +1,4 @@
-import { Peek } from 'base-native/peek'
+import { Peek } from 'touchmade/peek'
 
 import copy from '@/copy/peek.json'
 
@@ -13,7 +13,7 @@ export const peekPlayground = createPlayground({
   control: Peek,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/peek': { Peek },
+    'touchmade/peek': { Peek },
   },
   start: (
     <Peek

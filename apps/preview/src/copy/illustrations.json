@@ -204,9 +204,9 @@
   "ownIconApi": "children",
   "ownErrorName": "Your icon, with an error",
   "ownErrorApi": "status=\"error\" children",
-  "installCommand": "npx base-native add illustration",
-  "manualImport": "import { Illustration } from 'base-native/illustration'",
-  "codeSample": "import {\n  Empty,\n  EmptyDescription,\n  EmptyHeader,\n  EmptyTitle,\n} from 'base-native/empty'\nimport { Illustration } from 'base-native/illustration'\n\nexport function NoDocuments() {\n  return (\n    <Empty>\n      <EmptyHeader>\n        <Illustration subject=\"documents\" />\n        <EmptyTitle>No documents yet</EmptyTitle>\n        <EmptyDescription>Files you add show up here.</EmptyDescription>\n      </EmptyHeader>\n    </Empty>\n  )\n}",
+  "installCommand": "npx touchmade add illustration",
+  "manualImport": "import { Illustration } from 'touchmade/illustration'",
+  "codeSample": "import {\n  Empty,\n  EmptyDescription,\n  EmptyHeader,\n  EmptyTitle,\n} from 'touchmade/empty'\nimport { Illustration } from 'touchmade/illustration'\n\nexport function NoDocuments() {\n  return (\n    <Empty>\n      <EmptyHeader>\n        <Illustration subject=\"documents\" />\n        <EmptyTitle>No documents yet</EmptyTitle>\n        <EmptyDescription>Files you add show up here.</EmptyDescription>\n      </EmptyHeader>\n    </Empty>\n  )\n}",
   "api": [
     {
       "name": "subject",
@@ -216,7 +216,7 @@
     {
       "name": "subject",
       "kind": "IllustrationScene",
-      "notes": "Or one of the 28 scenes with a file of its own, such as cartScene from base-native/illustration-cart. Your app only carries the ones it imports."
+      "notes": "Or one of the 28 scenes with a file of its own, such as cartScene from touchmade/illustration-cart. Your app only carries the ones it imports."
     },
     {
       "name": "size",
@@ -251,7 +251,7 @@
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the theme, or else rise. How it appears."
+      "notes": "Default: the design, or else rise. How it appears."
     },
     {
       "name": "IllustrationIcon",

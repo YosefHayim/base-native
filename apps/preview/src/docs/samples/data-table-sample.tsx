@@ -1,9 +1,9 @@
+import { StyleSheet, View } from 'react-native'
 import {
   DataTable,
   type DataTableColumn,
   DataTableGrid,
-} from 'base-native/data-table'
-import { StyleSheet, View } from 'react-native'
+} from 'touchmade/data-table'
 
 import copy from '@/copy/data-table.json'
 

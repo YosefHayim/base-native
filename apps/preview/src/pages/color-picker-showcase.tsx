@@ -1,3 +1,4 @@
+import { StyleSheet, Text, View } from 'react-native'
 import {
   ColorPicker,
   ColorPickerField,
@@ -5,9 +6,8 @@ import {
   ColorPickerHueSlider,
   ColorPickerReadout,
   ColorPickerSwatches,
-} from 'base-native/color-picker'
-import { theme } from 'base-native/theme'
-import { StyleSheet, Text, View } from 'react-native'
+} from 'touchmade/color-picker'
+import { design } from 'touchmade/design'
 
 import copy from '@/copy/color-picker.json'
 
@@ -46,7 +46,7 @@ const looks = StyleSheet.create({
     maxWidth: 320,
   },
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
     letterSpacing: -0.4,

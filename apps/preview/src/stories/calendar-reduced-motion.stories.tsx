@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { Calendar } from 'base-native/calendar'
 import { AccessibilityInfo } from 'react-native'
 import { expect, spyOn } from 'storybook/test'
+import { Calendar } from 'touchmade/calendar'
 
 const settingArrivesWithin = 100
 

@@ -1,3 +1,5 @@
+import { useState } from 'react'
+import { StyleSheet, Text, View } from 'react-native'
 import {
   Command,
   CommandEmpty,
@@ -7,10 +9,8 @@ import {
   CommandList,
   CommandSeparator,
   CommandShortcut,
-} from 'base-native/command'
-import { theme } from 'base-native/theme'
-import { useState } from 'react'
-import { StyleSheet, Text, View } from 'react-native'
+} from 'touchmade/command'
+import { design } from 'touchmade/design'
 
 import copy from '@/copy/command.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
@@ -94,24 +94,24 @@ const looks = StyleSheet.create({
     gap: 6,
   },
   day: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 14,
   },
   headline: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
     letterSpacing: -0.4,
   },
   heading: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 12,
     fontWeight: '600',
-    paddingHorizontal: theme.actionGap,
-    paddingVertical: theme.captionGap,
+    paddingHorizontal: design.actionGap,
+    paddingVertical: design.captionGap,
   },
   recipe: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 14,
   },
 })

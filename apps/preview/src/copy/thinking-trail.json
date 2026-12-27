@@ -71,9 +71,9 @@
   "sampleRead": "Read notices",
   "sampleRun": "Comparing",
   "playgroundDone": "Worked 19 s",
-  "installCommand": "npx base-native add thinking-trail",
-  "manualImport": "import { ThinkingTrail } from 'base-native/thinking-trail'",
-  "codeSample": "import { ThinkingTrail, type ThinkingStep } from 'base-native/thinking-trail'\n\nconst steps: ThinkingStep[] = [\n  {\n    id: 'search',\n    kind: 'search',\n    title: 'Searched trains from Porto',\n    description: '14 trains on 13 March 2027',\n    timeLabel: '6 s',\n    state: 'done',\n  },\n  {\n    id: 'compare',\n    kind: 'run',\n    title: 'Comparing arrival times',\n    state: 'running',\n  },\n  {\n    id: 'answer',\n    kind: 'write',\n    title: 'Write the answer',\n    state: 'waiting',\n  },\n]\n\nexport function TrainTrail() {\n  return <ThinkingTrail doneLabel=\"Worked 38 s · 3 steps\" steps={steps} />\n}",
+  "installCommand": "npx touchmade add thinking-trail",
+  "manualImport": "import { ThinkingTrail } from 'touchmade/thinking-trail'",
+  "codeSample": "import { ThinkingTrail, type ThinkingStep } from 'touchmade/thinking-trail'\n\nconst steps: ThinkingStep[] = [\n  {\n    id: 'search',\n    kind: 'search',\n    title: 'Searched trains from Porto',\n    description: '14 trains on 13 March 2027',\n    timeLabel: '6 s',\n    state: 'done',\n  },\n  {\n    id: 'compare',\n    kind: 'run',\n    title: 'Comparing arrival times',\n    state: 'running',\n  },\n  {\n    id: 'answer',\n    kind: 'write',\n    title: 'Write the answer',\n    state: 'waiting',\n  },\n]\n\nexport function TrainTrail() {\n  return <ThinkingTrail doneLabel=\"Worked 38 s · 3 steps\" steps={steps} />\n}",
   "api": [
     {
       "name": "steps",

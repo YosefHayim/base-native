@@ -1,4 +1,4 @@
-import { Icon } from 'base-native/icon'
+import { Icon } from 'touchmade/icon'
 
 import copy from '@/copy/icon.json'
 
@@ -7,7 +7,7 @@ import { createPlayground } from '../playground-section/playground'
 export const iconPlayground = createPlayground({
   control: Icon,
   apiRows: copy.api,
-  importsByPath: { 'base-native/icon': { Icon } },
+  importsByPath: { 'touchmade/icon': { Icon } },
   start: <Icon name="home" width={48} height={48} strokeWidth={1.5} />,
   kinds: {
     name: {

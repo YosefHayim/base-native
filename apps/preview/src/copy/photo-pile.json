@@ -56,9 +56,9 @@
   "appApi": "value={photoId}\nonValueChange={setPhotoId}",
   "appLabel": "First evening",
   "appButton": "Show the harbour",
-  "installCommand": "npx base-native add photo-pile",
-  "manualImport": "import { PhotoPile } from 'base-native/photo-pile'",
-  "codeSample": "import { PhotoPile } from 'base-native/photo-pile'\n\nconst photos = [\n  {\n    id: 'pools',\n    label: 'Sea pools, Porto Moniz',\n    source: { uri: 'https://example.com/pools.jpg' },\n  },\n  {\n    id: 'harbour',\n    label: 'Funchal harbour',\n    source: { uri: 'https://example.com/harbour.jpg' },\n  },\n  {\n    id: 'market',\n    label: 'Mercado dos Lavradores',\n    source: { uri: 'https://example.com/market.jpg' },\n  },\n]\n\nexport function TripPhotos() {\n  return <PhotoPile items={photos} label=\"Four days in Madeira\" />\n}",
+  "installCommand": "npx touchmade add photo-pile",
+  "manualImport": "import { PhotoPile } from 'touchmade/photo-pile'",
+  "codeSample": "import { PhotoPile } from 'touchmade/photo-pile'\n\nconst photos = [\n  {\n    id: 'pools',\n    label: 'Sea pools, Porto Moniz',\n    source: { uri: 'https://example.com/pools.jpg' },\n  },\n  {\n    id: 'harbour',\n    label: 'Funchal harbour',\n    source: { uri: 'https://example.com/harbour.jpg' },\n  },\n  {\n    id: 'market',\n    label: 'Mercado dos Lavradores',\n    source: { uri: 'https://example.com/market.jpg' },\n  },\n]\n\nexport function TripPhotos() {\n  return <PhotoPile items={photos} label=\"Four days in Madeira\" />\n}",
   "api": [
     {
       "name": "items",

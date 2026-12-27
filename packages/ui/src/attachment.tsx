@@ -13,10 +13,10 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 
 type AttachmentStatus = 'idle' | 'uploading' | 'processing' | 'error' | 'done'
 
@@ -265,17 +265,17 @@ const attachmentBorderWidth = 1
 const triggerLayer = 1
 const actionLayer = 2
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     plate: {
       alignSelf: 'flex-start',
       maxWidth: '100%',
-      gap: theme.actionGap,
-      paddingHorizontal: theme.fieldPaddingHorizontal,
-      paddingVertical: theme.actionGap,
+      gap: design.actionGap,
+      paddingHorizontal: design.fieldPaddingHorizontal,
+      paddingVertical: design.actionGap,
       borderWidth: attachmentBorderWidth,
-      borderRadius: theme.radiusLarge,
-      backgroundColor: theme.card,
+      borderRadius: design.radiusLarge,
+      backgroundColor: design.card,
     },
     directionRow: {
       flexDirection: 'row',
@@ -286,21 +286,21 @@ function describeLooks(theme: Theme) {
     },
     borderIdle: {
       borderStyle: 'dashed',
-      borderColor: theme.border,
+      borderColor: design.border,
     },
     borderQuiet: {
       borderStyle: 'solid',
-      borderColor: theme.border,
+      borderColor: design.border,
     },
     borderError: {
       borderStyle: 'solid',
-      borderColor: theme.destructive,
+      borderColor: design.destructive,
     },
     textDefault: {
-      fontSize: theme.bodySize,
+      fontSize: design.bodySize,
     },
     textCompact: {
-      fontSize: theme.labelSize,
+      fontSize: design.labelSize,
     },
     group: {
       alignSelf: 'flex-start',
@@ -310,21 +310,21 @@ function describeLooks(theme: Theme) {
     groupContent: {
       flexDirection: 'row',
       alignItems: 'center',
-      gap: theme.actionGap,
+      gap: design.actionGap,
     },
     media: {
-      width: theme.controlHeightLarge,
-      height: theme.controlHeightLarge,
+      width: design.controlHeightLarge,
+      height: design.controlHeightLarge,
       overflow: 'hidden',
-      borderRadius: theme.radiusMedium,
+      borderRadius: design.radiusMedium,
     },
     mediaIcon: {
       alignItems: 'center',
       justifyContent: 'center',
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
     mediaImage: {
-      backgroundColor: theme.transparent,
+      backgroundColor: design.transparent,
     },
     mediaFill: {
       flex: 1,
@@ -336,37 +336,37 @@ function describeLooks(theme: Theme) {
       flexDirection: 'column',
       flexShrink: 1,
       minWidth: 0,
-      gap: theme.captionGap,
+      gap: design.captionGap,
     },
     title: {
-      color: theme.foreground,
+      color: design.foreground,
       fontWeight: '500',
     },
     description: {
-      fontSize: theme.labelSize,
+      fontSize: design.labelSize,
     },
     descriptionQuiet: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
     },
     descriptionError: {
-      color: theme.destructive,
+      color: design.destructive,
     },
     actions: {
       flexDirection: 'row',
       alignItems: 'center',
       flexShrink: 0,
-      gap: theme.actionGap,
+      gap: design.actionGap,
       zIndex: actionLayer,
     },
     actionHit: {
       alignItems: 'center',
       justifyContent: 'center',
-      minWidth: theme.controlHeightSmall,
-      minHeight: theme.controlHeightSmall,
-      borderRadius: theme.radiusMedium,
+      minWidth: design.controlHeightSmall,
+      minHeight: design.controlHeightSmall,
+      borderRadius: design.radiusMedium,
     },
     actionPressed: {
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
     trigger: {
       position: 'absolute',

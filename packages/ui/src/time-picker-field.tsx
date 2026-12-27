@@ -10,9 +10,9 @@ import {
 } from 'react-native'
 import Svg, { Circle, Path } from 'react-native-svg'
 import { Announcement } from './announcement'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Text, TextInput } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import {
   findClosestTime,
   listAllowedTimes,
@@ -73,7 +73,7 @@ function TypedTimeField({
   invalid,
 }: TimeFieldProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const [typedText, setTypedText] = useState<string | null>(null)
   const [isFocused, setIsFocused] = useState(false)
   const [isRefused, setIsRefused] = useState(false)
@@ -176,7 +176,7 @@ function TypedTimeField({
           editable={disabled == false}
           keyboardType={pickKeyboard(format)}
           placeholder={placeholder}
-          placeholderTextColor={theme.mutedForeground}
+          placeholderTextColor={design.mutedForeground}
           selectTextOnFocus={true}
           style={looks.words}
           submitBehavior="submit"
@@ -282,7 +282,7 @@ function FieldNote({ isRefused, note }: { isRefused: boolean; note: string }) {
 
 // The hands show the chosen time.
 function ClockDrawing({ time }: ClockDrawingProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const drawnTime = time ?? EMPTY_CLOCK_TIME
   const hourTip = placeHandTip(drawnTime / (12 * 60), HOUR_HAND_LENGTH)
   const minuteTip = placeHandTip(drawnTime / 60, MINUTE_HAND_LENGTH)
@@ -293,12 +293,12 @@ function ClockDrawing({ time }: ClockDrawingProps) {
         cx={8}
         cy={8}
         r={6.25}
-        stroke={theme.mutedForeground}
+        stroke={design.mutedForeground}
         strokeWidth={1.5}
       />
       <Path
         d={`M${hourTip} L8 8 L${minuteTip}`}
-        stroke={theme.mutedForeground}
+        stroke={design.mutedForeground}
         strokeLinecap="round"
         strokeLinejoin="round"
         strokeWidth={1.25}
@@ -358,7 +358,7 @@ function pickKeyboard({ clock }: TimeFormat) {
   return 'default'
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     column: {
       alignSelf: 'stretch',
@@ -366,29 +366,29 @@ function describeLooks(theme: Theme) {
     field: {
       flexDirection: 'row',
       alignItems: 'center',
-      height: theme.controlHeight,
+      height: design.controlHeight,
       borderWidth: BORDER_WIDTH,
-      borderColor: theme.input,
-      borderRadius: theme.radiusMedium,
-      backgroundColor: theme.background,
+      borderColor: design.input,
+      borderRadius: design.radiusMedium,
+      backgroundColor: design.background,
     },
     fieldFocused: {
-      borderColor: theme.ring,
+      borderColor: design.ring,
       boxShadow: [
         {
           offsetX: 0,
           offsetY: 0,
           blurRadius: 0,
-          spreadDistance: theme.focusRingWidth,
-          color: theme.focusRing,
+          spreadDistance: design.focusRingWidth,
+          color: design.focusRing,
         },
       ],
     },
     fieldInvalid: {
-      borderColor: theme.destructive,
+      borderColor: design.destructive,
     },
     fieldDisabled: {
-      opacity: theme.disabledOpacity,
+      opacity: design.disabledOpacity,
     },
     words: {
       flexGrow: 1,
@@ -396,9 +396,9 @@ function describeLooks(theme: Theme) {
       minWidth: 0,
       height: '100%',
       paddingVertical: 0,
-      paddingStart: theme.fieldPaddingHorizontal,
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      paddingStart: design.fieldPaddingHorizontal,
+      color: design.foreground,
+      fontSize: design.labelSize,
       fontVariant: ['tabular-nums'],
       // The ring around the whole field replaces the browser's own outline.
       outlineStyle: 'solid',
@@ -407,27 +407,27 @@ function describeLooks(theme: Theme) {
     pressedWords: {
       flexGrow: 1,
       flexShrink: 1,
-      paddingStart: theme.fieldPaddingHorizontal,
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      paddingStart: design.fieldPaddingHorizontal,
+      color: design.foreground,
+      fontSize: design.labelSize,
       fontVariant: ['tabular-nums'],
     },
     placeholder: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
     },
     clockButton: {
       alignItems: 'center',
       justifyContent: 'center',
       height: '100%',
-      paddingHorizontal: theme.fieldPaddingHorizontal,
+      paddingHorizontal: design.fieldPaddingHorizontal,
     },
     note: {
-      marginTop: theme.captionGap,
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      marginTop: design.captionGap,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
     },
     refusedNote: {
-      color: theme.destructive,
+      color: design.destructive,
     },
   })
 

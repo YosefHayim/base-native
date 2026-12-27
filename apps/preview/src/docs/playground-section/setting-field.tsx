@@ -1,20 +1,20 @@
-import { entrancePresets } from 'base-native/entrance'
+import { type ReactNode, useState } from 'react'
+import { type LayoutChangeEvent, StyleSheet, Text, View } from 'react-native'
+import type { Design } from 'touchmade/design'
+import { prepareLooks, useLooks } from 'touchmade/design-provider'
+import { entrancePresets } from 'touchmade/entrance'
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from 'base-native/select'
-import { Slider } from 'base-native/slider'
-import { Stepper } from 'base-native/stepper'
-import { Switch } from 'base-native/switch'
-import { TextField } from 'base-native/text-field'
-import type { Theme } from 'base-native/theme'
-import { prepareLooks, useLooks } from 'base-native/theme-provider'
-import { ToggleGroup, ToggleGroupItem } from 'base-native/toggle-group'
-import { type ReactNode, useState } from 'react'
-import { type LayoutChangeEvent, StyleSheet, Text, View } from 'react-native'
+} from 'touchmade/select'
+import { Slider } from 'touchmade/slider'
+import { Stepper } from 'touchmade/stepper'
+import { Switch } from 'touchmade/switch'
+import { TextField } from 'touchmade/text-field'
+import { ToggleGroup, ToggleGroupItem } from 'touchmade/toggle-group'
 
 import en from '@/en.json'
 
@@ -374,17 +374,17 @@ function FieldRow({ name, children }: FieldRowProps) {
   )
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     choiceField: {
       alignItems: 'flex-start',
-      gap: theme.captionGap,
+      gap: design.captionGap,
     },
     slideField: {
-      gap: theme.captionGap,
+      gap: design.captionGap,
     },
     fieldRow: {
-      minHeight: theme.controlHeightSmall,
+      minHeight: design.controlHeightSmall,
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'space-between',
@@ -396,13 +396,13 @@ function describeLooks(theme: Theme) {
     },
     name: {
       flexShrink: 1,
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
       fontWeight: '500',
     },
     amount: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
       fontVariant: ['tabular-nums'],
     },
   })

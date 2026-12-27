@@ -1,5 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { Button } from 'base-native/button'
+import { useState } from 'react'
+import { StyleSheet, Text, View } from 'react-native'
+import { expect, fireEvent, screen, waitFor } from 'storybook/test'
+import { Button } from 'touchmade/button'
 import {
   Toast,
   Toaster,
@@ -9,10 +12,7 @@ import {
   ToastViewport,
   toast,
   useToast,
-} from 'base-native/toast'
-import { useState } from 'react'
-import { StyleSheet, Text, View } from 'react-native'
-import { expect, fireEvent, screen, waitFor } from 'storybook/test'
+} from 'touchmade/toast'
 
 import copy from '@/copy/toast.json'
 import {

@@ -1,4 +1,4 @@
-import { SectionHeader } from 'base-native/section-header'
+import { SectionHeader } from 'touchmade/section-header'
 
 import copy from '@/copy/section-header.json'
 
@@ -17,7 +17,7 @@ const layouts = [
 export const sectionHeaderPlayground = createPlayground({
   control: SectionHeader,
   apiRows: copy.api,
-  importsByPath: { 'base-native/section-header': { SectionHeader } },
+  importsByPath: { 'touchmade/section-header': { SectionHeader } },
   start: (
     <SectionHeader
       actions={[

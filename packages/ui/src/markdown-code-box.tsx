@@ -1,11 +1,11 @@
 import { useContext } from 'react'
 import { ScrollView, StyleSheet, View } from 'react-native'
 import { CopyButton } from './copy-button'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { type CodeTone, readCodePieces } from './markdown-code'
 import { CODE_FONT, sharedReading } from './markdown-reading'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 
 interface MarkdownCodeProps {
   code: string
@@ -80,15 +80,15 @@ function CodeLine({ line, language }: CodeLineProps) {
 // Without a letter the line would have no height on a phone.
 const EMPTY_LINE = ' '
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     box: {
       overflow: 'hidden',
       borderWidth: 1,
-      borderColor: theme.border,
-      borderRadius: theme.radiusNotice,
+      borderColor: design.border,
+      borderRadius: design.radiusNotice,
       borderCurve: 'continuous',
-      backgroundColor: theme.sidebar,
+      backgroundColor: design.sidebar,
     },
     heading: {
       flexDirection: 'row',
@@ -100,8 +100,8 @@ function describeLooks(theme: Theme) {
     },
     language: {
       flexShrink: 1,
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize - 2,
+      color: design.mutedForeground,
+      fontSize: design.labelSize - 2,
       fontWeight: '500',
     },
     lines: {
@@ -110,29 +110,29 @@ function describeLooks(theme: Theme) {
       paddingBottom: 14,
     },
     line: {
-      color: theme.codePlain,
+      color: design.codePlain,
       fontFamily: CODE_FONT,
-      fontSize: theme.labelSize - 1,
-      lineHeight: (theme.labelSize - 1) * 1.6,
+      fontSize: design.labelSize - 1,
+      lineHeight: (design.labelSize - 1) * 1.6,
       textAlign: 'left',
     },
     keyword: {
-      color: theme.codeKeyword,
+      color: design.codeKeyword,
     },
     string: {
-      color: theme.codeString,
+      color: design.codeString,
     },
     component: {
-      color: theme.codeComponent,
+      color: design.codeComponent,
     },
     name: {
-      color: theme.codeName,
+      color: design.codeName,
     },
     comment: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
     },
     plain: {
-      color: theme.codePlain,
+      color: design.codePlain,
     },
   })
 

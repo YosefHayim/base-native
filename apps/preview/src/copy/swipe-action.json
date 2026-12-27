@@ -20,9 +20,9 @@
   "delete": "Delete",
   "playgroundTitle": "Flight to Oslo",
   "playgroundDetail": "Friday, 08:40",
-  "installCommand": "npx base-native add swipe-action",
-  "manualImport": "import { SwipeAction } from 'base-native/swipe-action'",
-  "codeSample": "import { SwipeAction } from 'base-native/swipe-action'\n\nexport function SwipeActionSample() {\n  return (\n    <SwipeAction\n      title=\"Inbox\"\n      description=\"Slide to reveal the menus\"\n      leadingButtons={[{ name: 'pin', label: 'Pin', variant: 'default' }]}\n      trailingButtons={[{ name: 'delete', label: 'Delete', variant: 'destructive' }]}\n    />\n  )\n}",
+  "installCommand": "npx touchmade add swipe-action",
+  "manualImport": "import { SwipeAction } from 'touchmade/swipe-action'",
+  "codeSample": "import { SwipeAction } from 'touchmade/swipe-action'\n\nexport function SwipeActionSample() {\n  return (\n    <SwipeAction\n      title=\"Inbox\"\n      description=\"Slide to reveal the menus\"\n      leadingButtons={[{ name: 'pin', label: 'Pin', variant: 'default' }]}\n      trailingButtons={[{ name: 'delete', label: 'Delete', variant: 'destructive' }]}\n    />\n  )\n}",
   "api": [
     {
       "name": "title",
@@ -67,7 +67,7 @@
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the theme, or else rise. Plays when it mounts."
+      "notes": "Default: the design, or else rise. Plays when it mounts."
     },
     {
       "name": "style",

@@ -15,9 +15,9 @@
     "The seventh line is further down.",
     "The last line is only reached by the end button."
   ],
-  "installCommand": "npx base-native add message-scroller",
-  "manualImport": "import { MessageScroller } from 'base-native/message-scroller'",
-  "codeSample": "import {\n  MessageScroller,\n  MessageScrollerButton,\n  MessageScrollerContent,\n  MessageScrollerProvider,\n  MessageScrollerViewport,\n} from 'base-native/message-scroller'\nimport { Text } from 'react-native'\n\nexport function MessageScrollerSample() {\n  return (\n    <MessageScrollerProvider>\n      <MessageScroller style={{ height: 240 }}>\n        <MessageScrollerViewport>\n          <MessageScrollerContent>\n            <Text>The courier is on the way.</Text>\n          </MessageScrollerContent>\n        </MessageScrollerViewport>\n        <MessageScrollerButton />\n      </MessageScroller>\n    </MessageScrollerProvider>\n  )\n}",
+  "installCommand": "npx touchmade add message-scroller",
+  "manualImport": "import { MessageScroller } from 'touchmade/message-scroller'",
+  "codeSample": "import { Text } from 'react-native'\nimport {\n  MessageScroller,\n  MessageScrollerButton,\n  MessageScrollerContent,\n  MessageScrollerProvider,\n  MessageScrollerViewport,\n} from 'touchmade/message-scroller'\n\nexport function MessageScrollerSample() {\n  return (\n    <MessageScrollerProvider>\n      <MessageScroller style={{ height: 240 }}>\n        <MessageScrollerViewport>\n          <MessageScrollerContent>\n            <Text>The courier is on the way.</Text>\n          </MessageScrollerContent>\n        </MessageScrollerViewport>\n        <MessageScrollerButton />\n      </MessageScroller>\n    </MessageScrollerProvider>\n  )\n}",
   "api": [
     {
       "name": "MessageScrollerProvider children",
@@ -37,7 +37,7 @@
     {
       "name": "MessageScroller entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the theme, or else rise. Plays when it mounts."
+      "notes": "Default: the design, or else rise. Plays when it mounts."
     },
     {
       "name": "MessageScrollerViewport children",

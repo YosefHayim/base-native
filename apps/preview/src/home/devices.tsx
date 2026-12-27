@@ -1,6 +1,6 @@
-import type { AppTheme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, useWindowDimensions, View } from 'react-native'
+import type { AppDesign } from 'touchmade/design'
 
 import copy from '@/copy/home.json'
 import { WindowBox } from '@/docs/window-box'
@@ -11,14 +11,14 @@ import { StageGlow } from './device-light'
 import { FrontSection } from './front-section'
 import { LaptopDevice } from './laptop-device'
 import { AndroidDevice, IphoneDevice, PHONE_WIDTH } from './phone-device'
-import { ShownTheme } from './shown-theme'
+import { ShownDesign } from './shown-design'
 import { narrowWindow } from './window-widths'
 
 interface DevicesProps {
-  shownTheme: AppTheme
+  shownDesign: AppDesign
 }
 
-export function Devices({ shownTheme }: DevicesProps) {
+export function Devices({ shownDesign }: DevicesProps) {
   const [bank, setBank] = useState(firstBank)
 
   const viewport = useWindowDimensions()
@@ -34,7 +34,7 @@ export function Devices({ shownTheme }: DevicesProps) {
       title={copy.devicesTitle}
       titleEnd={copy.devicesTitleEnd}
     >
-      <ShownTheme theme={shownTheme}>
+      <ShownDesign design={shownDesign}>
         <WindowBox
           id="front-stage-room"
           style={looks.room}
@@ -68,7 +68,7 @@ export function Devices({ shownTheme }: DevicesProps) {
             </WindowBox>
           </WindowBox>
         </WindowBox>
-      </ShownTheme>
+      </ShownDesign>
     </FrontSection>
   )
 }

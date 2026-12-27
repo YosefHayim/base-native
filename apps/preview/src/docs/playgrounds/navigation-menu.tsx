@@ -5,7 +5,7 @@ import {
   NavigationMenuLink,
   NavigationMenuList,
   NavigationMenuTrigger,
-} from 'base-native/navigation-menu'
+} from 'touchmade/navigation-menu'
 
 import copy from '@/copy/navigation-menu.json'
 
@@ -15,7 +15,7 @@ export const navigationMenuPlayground = createPlayground({
   control: NavigationMenu,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/navigation-menu': {
+    'touchmade/navigation-menu': {
       NavigationMenu,
       NavigationMenuContent,
       NavigationMenuItem,

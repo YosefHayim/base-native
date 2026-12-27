@@ -13,18 +13,18 @@ import {
   type ViewStyle,
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
+import type { Design } from './design'
+import {
+  prepareLooks,
+  useDesign,
+  useLooks,
+  useVibration,
+} from './design-provider'
 import { useDirection } from './direction'
 import { EndlessMove } from './endless-move'
 import type { MoveStop } from './endless-move-stops'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Text } from './text'
-import type { Theme } from './theme'
-import {
-  prepareLooks,
-  useLooks,
-  useTheme,
-  useVibration,
-} from './theme-provider'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 import { useWords } from './use-words'
 
@@ -102,7 +102,7 @@ export function ConfirmSlider({
   style,
   entrance,
 }: ConfirmSliderProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const looks = useLooks(describeLooks)
   const words = useWords('confirmSlider', englishWords)
   const vibrate = useVibration()
@@ -124,8 +124,8 @@ export function ConfirmSlider({
     return new Animated.Value(readRestingProgress(isAtEnd))
   })
 
-  const colors = pickColors(variant, theme)
-  const restingWidth = pickRestingWidth(gesture, theme)
+  const colors = pickColors(variant, design)
+  const restingWidth = pickRestingWidth(gesture, design)
   const travel = plateWidth - restingWidth
   const isMeasured = plateWidth > 0
   const shownLabel = pickLabel()
@@ -540,34 +540,34 @@ function pickHiddenShift(travel: number, isRightToLeft: boolean): number {
   return -travel
 }
 
-function pickRestingWidth(gesture: ConfirmSliderGesture, theme: Theme) {
+function pickRestingWidth(gesture: ConfirmSliderGesture, design: Design) {
   switch (gesture) {
     case 'slide':
-      return readPlateHeight(theme) + 8
+      return readPlateHeight(design) + 8
 
     case 'hold':
       return 0
   }
 }
 
-function readPlateHeight(theme: Theme): number {
-  return theme.controlHeightLarge + 8
+function readPlateHeight(design: Design): number {
+  return design.controlHeightLarge + 8
 }
 
-function pickColors(variant: ConfirmSliderVariant, theme: Theme) {
+function pickColors(variant: ConfirmSliderVariant, design: Design) {
   switch (variant) {
     case 'primary':
       return {
-        plate: theme.primary,
-        ink: theme.primaryForeground,
-        edge: theme.primaryInk,
+        plate: design.primary,
+        ink: design.primaryForeground,
+        edge: design.primaryInk,
       }
 
     case 'destructive':
       return {
-        plate: theme.destructive,
-        ink: theme.destructiveForeground,
-        edge: theme.destructive,
+        plate: design.destructive,
+        ink: design.destructiveForeground,
+        edge: design.destructive,
       }
   }
 }
@@ -600,9 +600,9 @@ function useIsRightToLeft(): boolean {
   return I18nManager.getConstants().isRTL
 }
 
-function describeLooks(theme: Theme) {
-  const plateHeight = readPlateHeight(theme)
-  const plateRadius = Math.max(theme.radiusExtraLarge - TRACK_INSET, 0)
+function describeLooks(design: Design) {
+  const plateHeight = readPlateHeight(design)
+  const plateRadius = Math.max(design.radiusExtraLarge - TRACK_INSET, 0)
   const markPlace = plateHeight + 8
 
   const looks = StyleSheet.create({
@@ -612,19 +612,19 @@ function describeLooks(theme: Theme) {
     track: {
       height: plateHeight + TRACK_INSET * 2,
       overflow: 'hidden',
-      borderRadius: theme.radiusExtraLarge,
+      borderRadius: design.radiusExtraLarge,
       borderCurve: 'continuous',
       userSelect: 'none',
     },
     slideTrack: {
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
     holdTrack: {
       borderWidth: 1.5,
-      backgroundColor: theme.background,
+      backgroundColor: design.background,
     },
     disabled: {
-      opacity: theme.disabledOpacity,
+      opacity: design.disabledOpacity,
     },
     words: {
       position: 'absolute',
@@ -645,8 +645,8 @@ function describeLooks(theme: Theme) {
       paddingEnd: markPlace,
     },
     label: {
-      color: theme.foreground,
-      fontSize: theme.bodySize,
+      color: design.foreground,
+      fontSize: design.bodySize,
       fontWeight: '600',
     },
     window: {

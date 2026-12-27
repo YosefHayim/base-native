@@ -1,7 +1,7 @@
-import { FloatingButton } from 'base-native/floating-button'
-import { theme } from 'base-native/theme'
 import { useEffect, useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { FloatingButton } from 'touchmade/floating-button'
 
 import copy from '@/copy/floating-button.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
@@ -82,19 +82,19 @@ const looks = StyleSheet.create({
     height: pageHeight,
     overflow: 'hidden',
     borderWidth: pageBorderWidth,
-    borderColor: theme.border,
-    borderRadius: theme.radiusMedium,
-    backgroundColor: theme.secondary,
-    padding: theme.dialogPadding,
+    borderColor: design.border,
+    borderRadius: design.radiusMedium,
+    backgroundColor: design.secondary,
+    padding: design.dialogPadding,
   },
   heading: {
-    color: theme.foreground,
-    fontSize: theme.bodySize,
+    color: design.foreground,
+    fontSize: design.bodySize,
     fontWeight: '600',
   },
   line: {
-    marginTop: theme.captionGap,
-    color: theme.foreground,
-    fontSize: theme.labelSize,
+    marginTop: design.captionGap,
+    color: design.foreground,
+    fontSize: design.labelSize,
   },
 })

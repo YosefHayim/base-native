@@ -15,11 +15,10 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { pickFieldScroll } from './sheet-rules'
 import { useSheetPanel } from './sheet-shared'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
 interface SheetBodyProps {
   children: ReactNode
@@ -33,7 +32,7 @@ export function SheetBody({
   scrollable = true,
   style,
 }: SheetBodyProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const looks = useLooks(describeLooks)
   const { bodyInset, isKeyboardUp, tellHasBody } = useSheetPanel()
 
@@ -98,7 +97,7 @@ export function SheetBody({
       ref={scrollRef}
       contentContainerStyle={[
         looks.scrolledContent,
-        { paddingBottom: theme.dialogGap + bodyInset },
+        { paddingBottom: design.dialogGap + bodyInset },
       ]}
       keyboardShouldPersistTaps="handled"
       scrollEventThrottle={16}
@@ -111,16 +110,16 @@ export function SheetBody({
   )
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     // As wide as the sheet, so a list runs from edge to edge.
     body: {
       flexGrow: 1,
       flexShrink: 1,
-      marginHorizontal: -theme.dialogPadding,
+      marginHorizontal: -design.dialogPadding,
     },
     scrolledContent: {
-      paddingHorizontal: theme.dialogPadding,
+      paddingHorizontal: design.dialogPadding,
     },
   })
 

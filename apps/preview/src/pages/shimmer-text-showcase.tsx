@@ -1,8 +1,8 @@
-import { Button } from 'base-native/button'
-import { ShimmerText } from 'base-native/shimmer-text'
-import { theme } from 'base-native/theme'
 import { useEffect, useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
+import { ShimmerText } from 'touchmade/shimmer-text'
 
 import copy from '@/copy/shimmer-text.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
@@ -66,7 +66,7 @@ const STEP_MILLISECONDS = 3600
 
 const looks = StyleSheet.create({
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
     letterSpacing: -0.4,
@@ -78,10 +78,10 @@ const looks = StyleSheet.create({
     paddingVertical: 9,
     borderRadius: 18,
     borderCurve: 'continuous',
-    backgroundColor: theme.primary,
+    backgroundColor: design.primary,
   },
   questionText: {
-    color: theme.primaryForeground,
+    color: design.primaryForeground,
     fontSize: 15,
     lineHeight: 21,
   },
@@ -90,7 +90,7 @@ const looks = StyleSheet.create({
     gap: 10,
   },
   answerText: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 16,
     lineHeight: 24,
   },

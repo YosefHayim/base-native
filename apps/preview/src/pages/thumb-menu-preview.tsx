@@ -1,7 +1,7 @@
-import { theme } from 'base-native/theme'
-import { ThumbMenu } from 'base-native/thumb-menu'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { ThumbMenu } from 'touchmade/thumb-menu'
 
 import copy from '@/copy/thumb-menu.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
@@ -122,22 +122,22 @@ const looks = StyleSheet.create({
   card: {
     gap: 4,
     padding: 14,
-    borderRadius: theme.radiusLarge,
+    borderRadius: design.radiusLarge,
     borderWidth: 1,
-    borderColor: theme.border,
-    backgroundColor: theme.background,
+    borderColor: design.border,
+    backgroundColor: design.background,
   },
   off: {
     opacity: 0.5,
   },
   words: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 14,
     fontWeight: '500',
     lineHeight: 20,
   },
   detail: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 12,
   },
 })

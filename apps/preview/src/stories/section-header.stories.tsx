@@ -1,15 +1,15 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
+import { useState } from 'react'
+import { StyleSheet, Text, View } from 'react-native'
+import { expect, waitFor } from 'storybook/test'
+import { design } from 'touchmade/design'
 import {
   SectionHeader,
   type SectionHeaderAction,
   type SectionHeaderLayout,
   type SectionHeaderSearch,
   type SectionHeaderTab,
-} from 'base-native/section-header'
-import { theme } from 'base-native/theme'
-import { useState } from 'react'
-import { StyleSheet, Text, View } from 'react-native'
-import { expect, waitFor } from 'storybook/test'
+} from 'touchmade/section-header'
 
 import copy from '@/copy/section-header.json'
 
@@ -268,11 +268,11 @@ export const Label: Story = {
 const looks = StyleSheet.create({
   buttonsStory: {
     alignSelf: 'stretch',
-    gap: theme.captionGap,
+    gap: design.captionGap,
     width: '100%',
   },
   confirmation: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
+    color: design.foreground,
+    fontSize: design.labelSize,
   },
 })

@@ -14,6 +14,8 @@ import {
 
 import { Announcement } from './announcement'
 import { CrossFade } from './cross-fade'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { useLocale } from './locale'
 import { ChevronDownMark } from './marks'
@@ -34,8 +36,6 @@ import {
   readPartsTotal,
 } from './order-summary-sums'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useControlledOpen } from './use-controlled-open'
 import { useTimeScale } from './use-reduced-motion'
 import { useWords } from './use-words'
@@ -356,7 +356,7 @@ function namePart(part: OrderPart, labels: OrderSummaryLabels): string {
 
 function Heading({ title, pieces, isOpen, isFoldable, onPress }: HeadingProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const turn = useTurn(isOpen)
 
   const words = (
@@ -390,7 +390,7 @@ function Heading({ title, pieces, isOpen, isFoldable, onPress }: HeadingProps) {
     >
       {words}
       <Animated.View style={{ transform: [{ rotate }] }}>
-        <ChevronDownMark color={theme.mutedForeground} size={16} />
+        <ChevronDownMark color={design.mutedForeground} size={16} />
       </Animated.View>
     </Pressable>
   )
@@ -490,7 +490,7 @@ function PartAmount({ part, labels, writeAmount, numberEffect }: PartRowProps) {
 
 const TOUCH_HEIGHT = 44
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     card: {
       alignSelf: 'stretch',
@@ -500,31 +500,31 @@ function describeLooks(theme: Theme) {
       paddingTop: 10,
       paddingBottom: 18,
       borderWidth: 1,
-      borderColor: theme.border,
-      borderRadius: theme.radiusExtraLarge,
+      borderColor: design.border,
+      borderRadius: design.radiusExtraLarge,
       borderCurve: 'continuous',
-      backgroundColor: theme.card,
+      backgroundColor: design.card,
     },
     heading: {
       minHeight: TOUCH_HEIGHT,
       flexDirection: 'row',
       alignItems: 'center',
       gap: 10,
-      borderRadius: theme.radiusMedium,
+      borderRadius: design.radiusMedium,
     },
     pressed: {
       opacity: 0.6,
     },
     title: {
       flex: 1,
-      color: theme.foreground,
-      fontSize: theme.bodySize,
+      color: design.foreground,
+      fontSize: design.bodySize,
       fontWeight: '600',
       letterSpacing: -0.2,
     },
     pieces: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
       fontVariant: ['tabular-nums'],
     },
     lines: {
@@ -542,18 +542,18 @@ function describeLooks(theme: Theme) {
       gap: 2,
     },
     lineTitle: {
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
       fontWeight: '500',
       lineHeight: 20,
     },
     lineAmount: {
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
       fontVariant: ['tabular-nums'],
     },
     quiet: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 13,
       fontVariant: ['tabular-nums'],
       lineHeight: 18,
@@ -565,7 +565,7 @@ function describeLooks(theme: Theme) {
       gap: 10,
       paddingVertical: 16,
       borderTopWidth: 1,
-      borderColor: theme.border,
+      borderColor: design.border,
     },
     part: {
       flexDirection: 'row',
@@ -574,17 +574,17 @@ function describeLooks(theme: Theme) {
     },
     partLabel: {
       flexShrink: 1,
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
       lineHeight: 20,
     },
     strong: {
-      color: theme.foreground,
+      color: design.foreground,
       fontWeight: '500',
     },
     partAmount: {
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
       fontVariant: ['tabular-nums'],
       lineHeight: 20,
     },
@@ -592,7 +592,7 @@ function describeLooks(theme: Theme) {
       gap: 2,
       paddingTop: 14,
       borderTopWidth: 1,
-      borderColor: theme.border,
+      borderColor: design.border,
     },
     totalRow: {
       flexDirection: 'row',
@@ -600,8 +600,8 @@ function describeLooks(theme: Theme) {
       gap: 8,
     },
     totalLabel: {
-      color: theme.foreground,
-      fontSize: theme.bodySize,
+      color: design.foreground,
+      fontSize: design.bodySize,
       fontWeight: '600',
     },
     // What changed goes under the word when both don't fit beside each other.
@@ -616,13 +616,13 @@ function describeLooks(theme: Theme) {
       flexShrink: 1,
     },
     changeWords: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 13,
       fontVariant: ['tabular-nums'],
       lineHeight: 16,
     },
     totalAmount: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 22,
       fontWeight: '600',
       fontVariant: ['tabular-nums'],

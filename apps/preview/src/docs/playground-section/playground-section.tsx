@@ -1,7 +1,7 @@
-import type { Theme } from 'base-native/theme'
-import { prepareLooks, useLooks } from 'base-native/theme-provider'
 import { useState } from 'react'
 import { StyleSheet, useWindowDimensions, View } from 'react-native'
+import type { Design } from 'touchmade/design'
+import { prepareLooks, useLooks } from 'touchmade/design-provider'
 
 import en from '@/en.json'
 
@@ -147,14 +147,14 @@ function pickPanelLayout(isNarrow: boolean, isWide: boolean) {
   return 'beside'
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     frame: {
       borderWidth: 1,
       borderColor: docsColors.hairline,
       borderRadius: 16,
       borderCurve: 'continuous',
-      backgroundColor: theme.background,
+      backgroundColor: design.background,
     },
     stageAndPanel: {
       flexDirection: 'row',

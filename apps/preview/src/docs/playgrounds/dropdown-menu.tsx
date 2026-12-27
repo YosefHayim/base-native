@@ -1,4 +1,4 @@
-import { Badge } from 'base-native/badge'
+import { Badge } from 'touchmade/badge'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -6,7 +6,7 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from 'base-native/dropdown-menu'
+} from 'touchmade/dropdown-menu'
 
 import copy from '@/copy/dropdown-menu.json'
 
@@ -19,8 +19,8 @@ export const dropdownMenuPlayground = createPlayground({
   control: DropdownMenu,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/badge': { Badge },
-    'base-native/dropdown-menu': {
+    'touchmade/badge': { Badge },
+    'touchmade/dropdown-menu': {
       DropdownMenu,
       DropdownMenuContent,
       DropdownMenuItem,

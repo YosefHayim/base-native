@@ -1,7 +1,7 @@
-import { Metric, type MetricChartType } from 'base-native/metric'
-import { Tabs, TabsList, TabsTrigger } from 'base-native/tabs'
 import { useState } from 'react'
 import { StyleSheet, View } from 'react-native'
+import { Metric, type MetricChartType } from 'touchmade/metric'
+import { Tabs, TabsList, TabsTrigger } from 'touchmade/tabs'
 
 import copy from '@/copy/metric.json'
 

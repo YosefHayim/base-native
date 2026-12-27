@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { DirectionProvider } from 'base-native/direction'
-import { Illustration, IllustrationIcon } from 'base-native/illustration'
 import { Fragment } from 'react'
 import { Pressable, Text, View } from 'react-native'
 import { expect, fn, isInaccessible } from 'storybook/test'
+import { DirectionProvider } from 'touchmade/direction'
+import { Illustration, IllustrationIcon } from 'touchmade/illustration'
 
 import copy from '@/copy/illustrations.json'
 import { allScenes, readSceneTitle } from '@/docs/illustration-scenes'
@@ -124,7 +124,7 @@ function isPaintedInColor(paint: string) {
     .map(Number)
     .slice(0, 3)
 
-  // The greys of the theme lean a little to blue.
+  // The greys of the design lean a little to blue.
   return Math.max(...channels) - Math.min(...channels) > 24
 }
 

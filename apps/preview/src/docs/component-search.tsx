@@ -1,5 +1,3 @@
-import { Icon } from 'base-native/icon'
-import { theme } from 'base-native/theme'
 import { useRouter } from 'expo-router'
 import { useState } from 'react'
 import {
@@ -12,6 +10,8 @@ import {
   type TextInputKeyPressEvent,
   View,
 } from 'react-native'
+import { design } from 'touchmade/design'
+import { Icon } from 'touchmade/icon'
 
 import en from '../en.json'
 import { writeWithComponentCount } from './catalogue'
@@ -107,7 +107,7 @@ export function ComponentSearch({ onClose }: ComponentSearchProps) {
               autoCorrect={false}
               autoFocus
               placeholder={writeWithComponentCount(en.searchPlaceholder)}
-              placeholderTextColor={theme.mutedForeground}
+              placeholderTextColor={design.mutedForeground}
               style={looks.input}
               value={typedText}
               onChangeText={handleType}
@@ -191,7 +191,7 @@ const looks = StyleSheet.create({
     bottom: 0,
     start: 0,
     end: 0,
-    backgroundColor: theme.scrim,
+    backgroundColor: design.scrim,
   },
   panel: {
     width: '100%',
@@ -201,8 +201,8 @@ const looks = StyleSheet.create({
     borderRadius: 16,
     borderCurve: 'continuous',
     borderWidth: 1,
-    borderColor: theme.border,
-    backgroundColor: theme.background,
+    borderColor: design.border,
+    backgroundColor: design.background,
   },
   field: {
     flexDirection: 'row',
@@ -215,8 +215,8 @@ const looks = StyleSheet.create({
   input: {
     flex: 1,
     height: 54,
-    color: theme.foreground,
-    fontSize: theme.bodySize,
+    color: design.foreground,
+    fontSize: design.bodySize,
   },
   results: {
     flex: 1,
@@ -231,18 +231,18 @@ const looks = StyleSheet.create({
     justifyContent: 'space-between',
     paddingHorizontal: 12,
     paddingVertical: 10,
-    borderRadius: theme.radiusMedium,
+    borderRadius: design.radiusMedium,
   },
   markedRow: {
-    backgroundColor: theme.secondary,
+    backgroundColor: design.secondary,
   },
   rowName: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
+    color: design.foreground,
+    fontSize: design.labelSize,
     fontWeight: '500',
   },
   rowGroup: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
   },
   empty: {
@@ -253,13 +253,13 @@ const looks = StyleSheet.create({
     padding: 24,
   },
   emptyTitle: {
-    color: theme.foreground,
-    fontSize: theme.bodySize,
+    color: design.foreground,
+    fontSize: design.bodySize,
     fontWeight: '600',
   },
   emptyLine: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
+    color: design.mutedForeground,
+    fontSize: design.labelSize,
     textAlign: 'center',
   },
 })

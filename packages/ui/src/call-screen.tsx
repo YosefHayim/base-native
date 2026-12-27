@@ -30,12 +30,12 @@ import {
 } from './call-screen-parts'
 import { type CallWords, englishCallScreenWords } from './call-screen-words'
 import { CallShade } from './call-shade'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Icon } from './icon'
 import { ScreenButton } from './screen-button'
 import type { ScreenInsets } from './screen-frame'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useBackButton } from './use-back-button'
 import { useCallSeconds } from './use-call-seconds'
 import { useRightToLeft } from './use-right-to-left'
@@ -452,11 +452,11 @@ function MakeSmallButton({
   onPress,
 }: MakeSmallButtonProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
-  let ink = theme.foreground
+  const design = useDesign()
+  let ink = design.foreground
 
   if (isOnPicture) {
-    ink = theme.destructiveForeground
+    ink = design.destructiveForeground
   }
 
   return (
@@ -497,7 +497,7 @@ const ROOM_UNDER_YOUR_PICTURE = 144
 const WARNING_HEIGHT = 64
 const TOUCH_SIDE = 44
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     place: {
       ...StyleSheet.absoluteFill,
@@ -506,7 +506,7 @@ function describeLooks(theme: Theme) {
     screen: {
       flex: 1,
       minHeight: 0,
-      backgroundColor: theme.background,
+      backgroundColor: design.background,
     },
     screenWithVideo: {
       backgroundColor: DARK_ROOM,
@@ -532,7 +532,7 @@ function describeLooks(theme: Theme) {
       paddingHorizontal: 24,
     },
     name: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 30,
       fontWeight: '700',
       letterSpacing: -0.8,
@@ -545,10 +545,10 @@ function describeLooks(theme: Theme) {
       lineHeight: 26,
     },
     onPicture: {
-      color: theme.destructiveForeground,
+      color: design.destructiveForeground,
     },
     line: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 16,
       lineHeight: 22,
       fontVariant: ['tabular-nums'],

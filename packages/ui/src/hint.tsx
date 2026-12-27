@@ -14,10 +14,10 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 import { useControlledOpen } from './use-controlled-open'
 
 export type HintPressPlace = 'page' | 'control' | 'callout'
@@ -254,7 +254,7 @@ const tailTurn = '45deg'
 const HINT_CALLOUT_MAX_WIDTH = 240
 const MESSAGE_LINE_HEIGHT = 20
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     anchor: {
       alignItems: 'flex-start',
@@ -262,21 +262,21 @@ function describeLooks(theme: Theme) {
     },
     callout: {
       alignSelf: 'flex-start',
-      backgroundColor: theme.foreground,
-      borderRadius: theme.radiusMedium,
-      marginBottom: theme.buttonPaddingSmall,
+      backgroundColor: design.foreground,
+      borderRadius: design.radiusMedium,
+      marginBottom: design.buttonPaddingSmall,
       maxWidth: HINT_CALLOUT_MAX_WIDTH,
-      paddingHorizontal: theme.buttonPaddingSmall,
-      paddingVertical: theme.actionGap,
+      paddingHorizontal: design.buttonPaddingSmall,
+      paddingVertical: design.actionGap,
     },
     messageWords: {
-      color: theme.background,
-      fontSize: theme.labelSize,
+      color: design.background,
+      fontSize: design.labelSize,
       fontWeight: '500',
       lineHeight: MESSAGE_LINE_HEIGHT,
     },
     tail: {
-      backgroundColor: theme.foreground,
+      backgroundColor: design.foreground,
       bottom: -tailOutset,
       height: TAIL_SIDE,
       left: '50%',
@@ -287,7 +287,7 @@ function describeLooks(theme: Theme) {
     },
     pageCatcher: {
       ...StyleSheet.absoluteFill,
-      backgroundColor: theme.transparent,
+      backgroundColor: design.transparent,
       flex: 1,
     },
   })

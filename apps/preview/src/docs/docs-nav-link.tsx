@@ -1,7 +1,7 @@
-import { theme } from 'base-native/theme'
 import { usePathname } from 'expo-router'
 import { useEffect } from 'react'
 import { StyleSheet, Text } from 'react-native'
+import { design } from 'touchmade/design'
 
 import type { DocsLink } from './docs-groups'
 import { HoverLink } from './hover-link'
@@ -54,24 +54,24 @@ const looks = StyleSheet.create({
   link: {
     paddingVertical: 6,
     paddingHorizontal: 10,
-    borderRadius: theme.radiusMedium,
+    borderRadius: design.radiusMedium,
   },
   fingerLink: {
     paddingVertical: 12,
   },
   hovered: {
-    backgroundColor: theme.accent,
+    backgroundColor: design.accent,
   },
   current: {
-    backgroundColor: theme.secondary,
+    backgroundColor: design.secondary,
   },
   label: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
+    color: design.mutedForeground,
+    fontSize: design.labelSize,
     lineHeight: 20,
   },
   currentLabel: {
-    color: theme.foreground,
+    color: design.foreground,
     fontWeight: '500',
   },
 })

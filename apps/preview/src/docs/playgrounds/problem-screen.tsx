@@ -1,4 +1,4 @@
-import { ProblemScreen } from 'base-native/problem-screen'
+import { ProblemScreen } from 'touchmade/problem-screen'
 
 import copy from '@/copy/problem-screen.json'
 
@@ -15,7 +15,7 @@ const opensScreen = {
 export const problemScreenPlayground = createPlayground({
   control: ProblemScreen,
   apiRows: copy.api,
-  importsByPath: { 'base-native/problem-screen': { ProblemScreen } },
+  importsByPath: { 'touchmade/problem-screen': { ProblemScreen } },
   isScreen: true,
   start: (
     <ProblemScreen

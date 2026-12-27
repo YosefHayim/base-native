@@ -1,10 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
+import { expect, fn, waitFor } from 'storybook/test'
 import {
   type SearchAnswer,
   type SearchRequest,
   SearchScreen,
-} from 'base-native/search-screen'
-import { expect, fn, waitFor } from 'storybook/test'
+} from 'touchmade/search-screen'
 
 import copy from '@/copy/search-screen.json'
 import { searchStudio } from '@/pages/search-screen-studio'

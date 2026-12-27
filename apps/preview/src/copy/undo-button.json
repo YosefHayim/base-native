@@ -46,9 +46,9 @@
   "playgroundLabel": "Send invoice",
   "playgroundAgain": "Send it again",
   "playgroundDone": "Sent",
-  "installCommand": "npx base-native add undo-button",
-  "manualImport": "import { UndoButton } from 'base-native/undo-button'",
-  "codeSample": "import { UndoButton } from 'base-native/undo-button'\nimport { useState } from 'react'\nimport { Text, View } from 'react-native'\n\nexport function SendInvoice() {\n  const [isSent, setIsSent] = useState(false)\n\n  function sendInvoice() {\n    setIsSent(true)\n  }\n\n  return (\n    <View>\n      <UndoButton\n        doneLabel=\"Sent\"\n        label=\"Send invoice\"\n        onCommit={sendInvoice}\n      />\n\n      {isSent && <Text>On its way to Halden Studio</Text>}\n    </View>\n  )\n}",
+  "installCommand": "npx touchmade add undo-button",
+  "manualImport": "import { UndoButton } from 'touchmade/undo-button'",
+  "codeSample": "import { useState } from 'react'\nimport { Text, View } from 'react-native'\nimport { UndoButton } from 'touchmade/undo-button'\n\nexport function SendInvoice() {\n  const [isSent, setIsSent] = useState(false)\n\n  function sendInvoice() {\n    setIsSent(true)\n  }\n\n  return (\n    <View>\n      <UndoButton\n        doneLabel=\"Sent\"\n        label=\"Send invoice\"\n        onCommit={sendInvoice}\n      />\n\n      {isSent && <Text>On its way to Halden Studio</Text>}\n    </View>\n  )\n}",
   "api": [
     {
       "name": "label",
@@ -118,7 +118,7 @@
     {
       "name": "numberEffect",
       "kind": "none | roll | slide | flip | fade | bounce | count",
-      "notes": "How the seconds move when they change. Default: the theme, or else none. None lets each second rise a little."
+      "notes": "How the seconds move when they change. Default: the design, or else none. None lets each second rise a little."
     },
     {
       "name": "style",

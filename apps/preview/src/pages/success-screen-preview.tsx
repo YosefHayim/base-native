@@ -1,4 +1,4 @@
-import { SuccessScreen } from 'base-native/success-screen'
+import { SuccessScreen } from 'touchmade/success-screen'
 
 import copy from '@/copy/success-screen.json'
 import { exampleApp } from '@/docs/example-app'

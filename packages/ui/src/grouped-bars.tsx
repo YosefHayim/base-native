@@ -43,6 +43,8 @@ import {
 } from './chart-window'
 import { ChartWindowLabels } from './chart-window-labels'
 import { CrossFade } from './cross-fade'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { GroupedBarsLegend } from './grouped-bars-legend'
 import {
@@ -58,8 +60,6 @@ import {
 import { type BarsSpan, keepSpan, toWindow } from './grouped-bars-span'
 import { GroupedBarsStrip, type StripWords } from './grouped-bars-strip'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useChartReader } from './use-chart-reader'
 import { CHANGE_MILLISECONDS, useGlide } from './use-glide'
 import { useWords } from './use-words'
@@ -132,7 +132,7 @@ export function GroupedBars({
   entrance,
 }: GroupedBarsProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const isRightToLeft = useIsRightToLeft()
   const [width, setWidth] = useState(0)
   const [storedSpan, setStoredSpan] = useState(defaultSpan)
@@ -156,7 +156,7 @@ export function GroupedBars({
   const isNamed = hasRoomForNames({
     shownWindow,
     plotWidth,
-    gap: theme.captionGap,
+    gap: design.captionGap,
     isStacked,
     seriesCount: amounts.length,
     longestAmount: findLongest(amounts, isStacked, formatValue),
@@ -315,8 +315,8 @@ function Bars({
   formatValue,
 }: BarsProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
-  const gap = theme.captionGap
+  const design = useDesign()
+  const gap = design.captionGap
   const targetView = describeWindowView({
     shownWindow,
     labels,
@@ -354,7 +354,7 @@ function Bars({
             return (
               <SeriesBox
                 box={bar}
-                color={readSeriesColor(seriesIndex, theme, ownColor)}
+                color={readSeriesColor(seriesIndex, design, ownColor)}
                 key={`${seriesIndex}-${slot}`}
                 seriesIndex={seriesIndex}
               />
@@ -537,7 +537,7 @@ function findLongest(
   return longest
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     outside: {
       width: '100%',
@@ -548,21 +548,21 @@ function describeLooks(theme: Theme) {
       justifyContent: 'center',
     },
     emptyWords: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
     },
     column: {
       width: '100%',
-      gap: theme.captionGap * 2,
+      gap: design.captionGap * 2,
     },
     chart: {
-      gap: theme.captionGap,
-      borderRadius: theme.radiusMedium,
+      gap: design.captionGap,
+      borderRadius: design.radiusMedium,
     },
     plotRow: {
       flexDirection: 'row',
       alignItems: 'flex-start',
-      paddingBottom: LABEL_LINE_HEIGHT + theme.captionGap,
+      paddingBottom: LABEL_LINE_HEIGHT + design.captionGap,
       // The label of a reading may be taller than the plot.
       zIndex: 1,
     },
@@ -577,20 +577,20 @@ function describeLooks(theme: Theme) {
       start: 0,
       end: 0,
       height: 1,
-      backgroundColor: theme.mutedForeground,
+      backgroundColor: design.mutedForeground,
     },
     barName: {
       position: 'absolute',
       width: NAME_ROOM,
-      color: theme.foreground,
-      fontSize: theme.labelSize - 1,
+      color: design.foreground,
+      fontSize: design.labelSize - 1,
       fontVariant: ['tabular-nums'],
       lineHeight: NAME_HEIGHT,
       textAlign: 'center',
       pointerEvents: 'none',
     },
     labels: {
-      marginTop: theme.captionGap,
+      marginTop: design.captionGap,
     },
     strip: {
       height: 44,

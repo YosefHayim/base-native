@@ -27,9 +27,9 @@
   "smallApi": "size=\"sm\"",
   "largeName": "Large",
   "largeApi": "size=\"lg\"",
-  "installCommand": "npx base-native add wave-progress",
-  "manualImport": "import { WaveProgress } from 'base-native/wave-progress'",
-  "codeSample": "import { WaveProgress } from 'base-native/wave-progress'\n\nexport function UploadLine() {\n  return <WaveProgress label=\"Sending the film\" value={62} />\n}",
+  "installCommand": "npx touchmade add wave-progress",
+  "manualImport": "import { WaveProgress } from 'touchmade/wave-progress'",
+  "codeSample": "import { WaveProgress } from 'touchmade/wave-progress'\n\nexport function UploadLine() {\n  return <WaveProgress label=\"Sending the film\" value={62} />\n}",
   "api": [
     {
       "name": "value",
@@ -64,7 +64,7 @@
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the theme, or else rise. Plays when it mounts."
+      "notes": "Default: the design, or else rise. Plays when it mounts."
     }
   ]
 }

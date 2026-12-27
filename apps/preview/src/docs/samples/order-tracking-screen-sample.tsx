@@ -1,4 +1,4 @@
-import { OrderTrackingScreen } from 'base-native/order-tracking-screen'
+import { OrderTrackingScreen } from 'touchmade/order-tracking-screen'
 
 import shop from '@/copy/buying-flow.json'
 

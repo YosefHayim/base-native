@@ -1,8 +1,8 @@
-import { Bubble, BubbleContent } from 'base-native/bubble'
-import { Icon } from 'base-native/icon'
-import { ReplyQuote } from 'base-native/swipe-reply'
-import { theme } from 'base-native/theme'
 import { StyleSheet, View } from 'react-native'
+import { Bubble, BubbleContent } from 'touchmade/bubble'
+import { design } from 'touchmade/design'
+import { Icon } from 'touchmade/icon'
+import { ReplyQuote } from 'touchmade/swipe-reply'
 
 import copy from '@/copy/swipe-reply.json'
 
@@ -43,7 +43,7 @@ const looks = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: 14,
-    backgroundColor: theme.primary,
+    backgroundColor: design.primary,
   },
   bubble: {
     maxWidth: 162,

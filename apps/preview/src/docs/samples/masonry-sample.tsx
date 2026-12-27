@@ -1,5 +1,5 @@
-import { Masonry } from 'base-native/masonry'
 import { StyleSheet } from 'react-native'
+import { Masonry } from 'touchmade/masonry'
 
 import copy from '@/copy/masonry.json'
 import { renderBunch } from '@/pages/masonry-preview'

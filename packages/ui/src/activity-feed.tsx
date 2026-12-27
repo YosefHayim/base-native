@@ -14,12 +14,12 @@ import {
   type ViewStyle,
 } from 'react-native'
 import { Avatar, AvatarFallback, pickAvatarSize } from './avatar'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { FileIcon } from './file-icon'
 import { Separator } from './separator'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 
 export type ActivityFeedLayout = 'divided' | 'connected' | 'spaced'
 
@@ -268,8 +268,8 @@ const unreadDotSide = 8
 const unreadDotRadius = unreadDotSide / 2
 const pressedOpacity = 0.7
 
-function describeLooks(theme: Theme) {
-  const avatarSide = pickAvatarSize('md', theme)
+function describeLooks(design: Design) {
+  const avatarSide = pickAvatarSize('md', design)
 
   const looks = StyleSheet.create({
     stacked: {
@@ -279,17 +279,17 @@ function describeLooks(theme: Theme) {
     spaced: {
       alignSelf: 'stretch',
       width: '100%',
-      gap: theme.dialogGap,
+      gap: design.dialogGap,
     },
     dividedActivity: {
-      gap: theme.dialogGap,
+      gap: design.dialogGap,
     },
     activity: {
       position: 'relative',
       flexDirection: 'row',
       alignItems: 'stretch',
-      gap: theme.dialogGap,
-      minHeight: avatarSide + theme.dialogGap,
+      gap: design.dialogGap,
+      minHeight: avatarSide + design.dialogGap,
     },
     activityPressed: {
       opacity: pressedOpacity,
@@ -303,66 +303,66 @@ function describeLooks(theme: Theme) {
     connector: {
       width: hairline,
       flexGrow: 1,
-      marginTop: theme.captionGap,
-      backgroundColor: theme.border,
+      marginTop: design.captionGap,
+      backgroundColor: design.border,
     },
     details: {
       flex: 1,
-      gap: theme.actionGap,
+      gap: design.actionGap,
     },
     connectedDetails: {
-      paddingBottom: theme.dialogGap,
+      paddingBottom: design.dialogGap,
     },
     heading: {
       flexDirection: 'row',
       alignItems: 'flex-start',
-      gap: theme.captionGap,
+      gap: design.captionGap,
     },
     sentence: {
       flex: 1,
       minWidth: 0,
-      fontSize: theme.labelSize,
+      fontSize: design.labelSize,
     },
     personName: {
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
       fontWeight: '500',
     },
     action: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
     },
     timeLabel: {
       fontVariant: ['tabular-nums'],
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
     },
     message: {
-      color: theme.foreground,
-      fontSize: theme.bodySize,
+      color: design.foreground,
+      fontSize: design.bodySize,
     },
     fileLine: {
       flexDirection: 'row',
       alignItems: 'center',
       alignSelf: 'flex-start',
       maxWidth: '100%',
-      gap: theme.actionGap,
-      padding: theme.actionGap,
+      gap: design.actionGap,
+      padding: design.actionGap,
       borderWidth: hairline,
-      borderColor: theme.border,
-      borderRadius: theme.radiusMedium,
+      borderColor: design.border,
+      borderRadius: design.radiusMedium,
     },
     fileName: {
       flexShrink: 1,
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
     },
     unreadDot: {
-      marginTop: theme.captionGap,
+      marginTop: design.captionGap,
       width: unreadDotSide,
       height: unreadDotSide,
       borderRadius: unreadDotRadius,
-      backgroundColor: theme.primary,
+      backgroundColor: design.primary,
     },
   })
 

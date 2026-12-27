@@ -74,9 +74,9 @@
     { "id": "ghent", "label": "Ghent by train", "votes": 1 },
     { "id": "trieste", "label": "Trieste", "votes": 2 }
   ],
-  "installCommand": "npx base-native add poll",
-  "manualImport": "import { Poll } from 'base-native/poll'",
-  "codeSample": "import { Poll } from 'base-native/poll'\nimport { useState } from 'react'\n\nconst cities = [\n  { id: 'lisbon', label: 'Lisbon', votes: 3 },\n  { id: 'ghent', label: 'Ghent by train', votes: 1 },\n]\n\nexport function TripPoll() {\n  const [answer, setAnswer] = useState<string[]>([])\n\n  return (\n    <Poll\n      label=\"Where do we go?\"\n      options={cities}\n      secondsLeft={7200}\n      value={answer}\n      onValueChange={setAnswer}\n    />\n  )\n}",
+  "installCommand": "npx touchmade add poll",
+  "manualImport": "import { Poll } from 'touchmade/poll'",
+  "codeSample": "import { useState } from 'react'\nimport { Poll } from 'touchmade/poll'\n\nconst cities = [\n  { id: 'lisbon', label: 'Lisbon', votes: 3 },\n  { id: 'ghent', label: 'Ghent by train', votes: 1 },\n]\n\nexport function TripPoll() {\n  const [answer, setAnswer] = useState<string[]>([])\n\n  return (\n    <Poll\n      label=\"Where do we go?\"\n      options={cities}\n      secondsLeft={7200}\n      value={answer}\n      onValueChange={setAnswer}\n    />\n  )\n}",
   "api": [
     {
       "name": "label",

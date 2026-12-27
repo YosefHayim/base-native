@@ -11,6 +11,8 @@ import {
 import { Announcement } from './announcement'
 import { BrandIcon, type BrandIconName } from './brand-icon'
 import { readBrandIconDefinition } from './brand-icon-registry'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import type { SharedWords } from './language'
 import { DoneAnswer, FailureRing, FailureShake } from './social-button-answer'
@@ -24,8 +26,6 @@ import {
   useContentPlace,
   type WordsWidths,
 } from './social-button-words'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useWords } from './use-words'
 
 const SOCIAL_ICON_SIDE = 20
@@ -122,7 +122,7 @@ export function SocialButton({
   entrance,
 }: SocialButtonProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const shownStatus = useShownStatus(status)
   const content = useFade(shownStatus != 'done')
   const isPressable = canPressAgain(status)
@@ -135,19 +135,19 @@ export function SocialButton({
   })
   const statusWords = pickStatusWords(shownStatus, spokenWords)
 
-  const side = readControlSide(size, theme)
+  const side = readControlSide(size, design)
   const shownLabel = label ?? null
   const isIconOnly = shownLabel == null
-  const plateColor = readPlateColor(platform, variant, theme)
-  const wordsColor = readWordsColor(platform, variant, theme)
-  const borderColor = readBorderColor(platform, variant, theme)
-  const markColor = readMarkColor(platform, variant, theme)
+  const plateColor = readPlateColor(platform, variant, design)
+  const wordsColor = readWordsColor(platform, variant, design)
+  const borderColor = readBorderColor(platform, variant, design)
+  const markColor = readMarkColor(platform, variant, design)
   const plateLook = {
     backgroundColor: plateColor,
     borderColor,
     height: side,
-    opacity: readPlateOpacity(isDisabled, theme),
-    paddingHorizontal: readHorizontalPadding(isIconOnly, theme),
+    opacity: readPlateOpacity(isDisabled, design),
+    paddingHorizontal: readHorizontalPadding(isIconOnly, design),
   }
   const sizedLook = isIconOnly ? { ...plateLook, width: side } : plateLook
 
@@ -156,8 +156,8 @@ export function SocialButton({
   const words = { label: shownLabel, loadingLabel, failedLabel }
   const shownWidth = pickShownWidth({ words, widths, shownStatus })
   const contentPlace = useContentPlace(shownWidth, widths.label)
-  const besideWords = SOCIAL_ICON_SIDE + theme.actionGap
-  const plateEdges = 2 * (theme.fieldPaddingHorizontal + PLATE_BORDER)
+  const besideWords = SOCIAL_ICON_SIDE + design.actionGap
+  const plateEdges = 2 * (design.fieldPaddingHorizontal + PLATE_BORDER)
   const wordsRoom = Math.max(0, plateWidth - plateEdges - besideWords)
   const contentWidth = measureContent(shownWidth, besideWords)
 
@@ -208,13 +208,13 @@ export function SocialButton({
           contentWidth={contentWidth}
           effect={loadingEffect ?? pickPlatformEffect(platform)}
           isShown={shownStatus == 'loading'}
-          paint={pickLoadingPaint(platform, variant, theme)}
-          radius={theme.radiusMedium}
+          paint={pickLoadingPaint(platform, variant, design)}
+          radius={design.radiusMedium}
         />
 
         <FailureRing
           isShown={shownStatus == 'failed'}
-          radius={theme.radiusMedium}
+          radius={design.radiusMedium}
         />
 
         <FailureShake hasFailed={shownStatus == 'failed'}>
@@ -299,19 +299,19 @@ function pickDoneWords(
 function pickLoadingPaint(
   platform: SocialPlatform,
   variant: SocialButtonVariant,
-  theme: Theme,
+  design: Design,
 ): LoadingPaint {
-  const ink = readWordsColor(platform, variant, theme)
+  const ink = readWordsColor(platform, variant, design)
 
   const paint = {
-    plate: readPlateColor(platform, variant, theme),
-    border: readBorderColor(platform, variant, theme),
+    plate: readPlateColor(platform, variant, design),
+    border: readBorderColor(platform, variant, design),
     ink,
-    lights: readBrandLights(platform) ?? ([theme.foreground] as const),
+    lights: readBrandLights(platform) ?? ([design.foreground] as const),
   }
 
   if (variant != 'brand') {
-    const brandShade = readColorInk(platform, theme)
+    const brandShade = readColorInk(platform, design)
 
     return { ...paint, shade: brandShade, accent: brandShade }
   }
@@ -326,22 +326,22 @@ function pickLoadingPaint(
   return { ...paint, shade: BRAND_PLATE_SHADE, accent: ink }
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     plate: {
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'center',
-      gap: theme.actionGap,
+      gap: design.actionGap,
       borderWidth: PLATE_BORDER,
-      borderRadius: theme.radiusMedium,
+      borderRadius: design.radiusMedium,
     },
     content: {
       flexDirection: 'row',
       flexShrink: 1,
       alignItems: 'center',
       justifyContent: 'center',
-      gap: theme.actionGap,
+      gap: design.actionGap,
     },
     pressed: {
       opacity: 0.85,
@@ -356,9 +356,9 @@ function describeLooks(theme: Theme) {
 const BRAND_PLATE_INK = '#ffffff'
 const BRAND_PLATE_SHADE = '#000000'
 
-function readBrandInk(platform: SocialPlatform, theme: Theme): string {
+function readBrandInk(platform: SocialPlatform, design: Design): string {
   if (readIsForegroundPlate(platform)) {
-    return theme.background
+    return design.background
   }
 
   return BRAND_PLATE_INK
@@ -368,13 +368,13 @@ export function listSocialPlatforms(): readonly SocialPlatform[] {
   return SOCIAL_PLATFORMS
 }
 
-function readControlSide(size: SocialButtonSize, theme: Theme): number {
+function readControlSide(size: SocialButtonSize, design: Design): number {
   switch (size) {
     case 'md':
-      return theme.controlHeight
+      return design.controlHeight
 
     case 'lg':
-      return theme.controlHeightLarge
+      return design.controlHeightLarge
   }
 }
 
@@ -442,11 +442,11 @@ function readBrandColor(platform: SocialPlatform): string {
   return definition.color
 }
 
-function readColorInk(platform: SocialPlatform, theme: Theme): string {
+function readColorInk(platform: SocialPlatform, design: Design): string {
   const isForeground = readIsForegroundInk(platform)
 
   if (isForeground) {
-    return theme.foreground
+    return design.foreground
   }
 
   return readBrandColor(platform)
@@ -484,11 +484,11 @@ function readIsColorfulPlatform(platform: SocialPlatform): boolean {
 function readMarkColor(
   platform: SocialPlatform,
   tone: SocialButtonVariant,
-  theme: Theme,
+  design: Design,
 ): string | null {
   switch (tone) {
     case 'gray':
-      return theme.mutedForeground
+      return design.mutedForeground
 
     case 'brand': {
       const isGoogle = platform == 'google'
@@ -497,7 +497,7 @@ function readMarkColor(
         return null
       }
 
-      return readBrandInk(platform, theme)
+      return readBrandInk(platform, design)
     }
 
     case 'color': {
@@ -507,22 +507,22 @@ function readMarkColor(
         return null
       }
 
-      return readColorInk(platform, theme)
+      return readColorInk(platform, design)
     }
   }
 }
 
-function readBrandPlate(platform: SocialPlatform, theme: Theme): string {
+function readBrandPlate(platform: SocialPlatform, design: Design): string {
   const isForeground = readIsForegroundPlate(platform)
 
   if (isForeground) {
-    return theme.foreground
+    return design.foreground
   }
 
   const isGoogle = platform == 'google'
 
   if (isGoogle) {
-    return theme.secondary
+    return design.secondary
   }
 
   return readBrandColor(platform)
@@ -531,43 +531,43 @@ function readBrandPlate(platform: SocialPlatform, theme: Theme): string {
 function readPlateColor(
   platform: SocialPlatform,
   tone: SocialButtonVariant,
-  theme: Theme,
+  design: Design,
 ): string {
   switch (tone) {
     case 'brand':
-      return readBrandPlate(platform, theme)
+      return readBrandPlate(platform, design)
 
     case 'color':
-      return theme.background
+      return design.background
 
     case 'gray':
-      return theme.background
+      return design.background
   }
 }
 
 function readWordsColor(
   platform: SocialPlatform,
   tone: SocialButtonVariant,
-  theme: Theme,
+  design: Design,
 ): string {
   const isBrand = tone == 'brand'
 
   if (isBrand == false) {
-    return theme.foreground
+    return design.foreground
   }
 
   const isGoogle = platform == 'google'
 
   if (isGoogle) {
-    return theme.foreground
+    return design.foreground
   }
 
-  return readBrandInk(platform, theme)
+  return readBrandInk(platform, design)
 }
 
-function readPlateOpacity(isDisabled: boolean, theme: Theme): number {
+function readPlateOpacity(isDisabled: boolean, design: Design): number {
   if (isDisabled) {
-    return theme.disabledOpacity
+    return design.disabledOpacity
   }
 
   const fullOpacity = 1
@@ -575,34 +575,34 @@ function readPlateOpacity(isDisabled: boolean, theme: Theme): number {
   return fullOpacity
 }
 
-function readHorizontalPadding(isIconOnly: boolean, theme: Theme): number {
+function readHorizontalPadding(isIconOnly: boolean, design: Design): number {
   if (isIconOnly) {
     const noPadding = 0
 
     return noPadding
   }
 
-  return theme.fieldPaddingHorizontal
+  return design.fieldPaddingHorizontal
 }
 
 function readBorderColor(
   platform: SocialPlatform,
   tone: SocialButtonVariant,
-  theme: Theme,
+  design: Design,
 ): string {
   const isBrand = tone == 'brand'
 
   if (isBrand == false) {
-    return theme.border
+    return design.border
   }
 
   const isGoogle = platform == 'google'
 
   if (isGoogle) {
-    return theme.border
+    return design.border
   }
 
-  return readBrandPlate(platform, theme)
+  return readBrandPlate(platform, design)
 }
 
 const SOCIAL_PLATFORMS = [

@@ -1,4 +1,4 @@
-import { ImageComparison } from 'base-native/image-comparison'
+import { ImageComparison } from 'touchmade/image-comparison'
 
 import copy from '@/copy/image-comparison.json'
 import { RoomDrawing } from '@/pages/room-drawing'

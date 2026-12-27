@@ -1,4 +1,4 @@
-import { ImagePicker } from 'base-native/image-picker'
+import { ImagePicker } from 'touchmade/image-picker'
 import copy from '@/copy/image-picker.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 

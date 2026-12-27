@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { ThumbMenu } from 'base-native/thumb-menu'
 import { useEffect, useState } from 'react'
 import { Pressable, Text } from 'react-native'
 import { expect, fireEvent, screen, waitFor } from 'storybook/test'
+import { ThumbMenu } from 'touchmade/thumb-menu'
 
 import copy from '@/copy/thumb-menu.json'
 import { ThumbMenuShowcase } from '@/pages/thumb-menu-showcase'

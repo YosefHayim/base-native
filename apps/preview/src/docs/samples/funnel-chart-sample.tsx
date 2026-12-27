@@ -1,4 +1,4 @@
-import { FunnelChart } from 'base-native/funnel-chart'
+import { FunnelChart } from 'touchmade/funnel-chart'
 
 import copy from '@/copy/funnel-chart.json'
 

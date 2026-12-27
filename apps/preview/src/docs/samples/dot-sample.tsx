@@ -1,4 +1,4 @@
-import { Dot } from 'base-native/dot'
+import { Dot } from 'touchmade/dot'
 
 export function DotSample() {
   return <Dot entrance="none" />

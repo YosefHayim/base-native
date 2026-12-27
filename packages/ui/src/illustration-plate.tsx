@@ -1,10 +1,9 @@
 import type { ReactNode } from 'react'
 import { StyleSheet, View } from 'react-native'
-
+import { useDesign } from './design-provider'
 import { Glow, Surface } from './illustration-light'
 import { type Moves, readJump, readSwing } from './illustration-motion'
 import { Drawing, Moving } from './illustration-stage'
-import { useTheme } from './theme-provider'
 
 export const PLATE_ROUND_SECONDS = 8
 
@@ -37,8 +36,8 @@ export function IllustrationPlate({
   accent,
   isRefused,
 }: IllustrationPlateProps) {
-  const theme = useTheme()
-  let edgeColor = theme.border
+  const design = useDesign()
+  let edgeColor = design.border
 
   if (isRefused) {
     edgeColor = accent
@@ -59,8 +58,8 @@ export function IllustrationPlate({
             light={[0.1, 0.3, 0.1, -0.1, -0.25]}
             path={PLATE_EDGE}
           />
-          <Surface color={theme.border} light={[0.7, 0.1]} path={PLATE_RIM} />
-          <Surface color={theme.card} light={[0.04, -0.05]} path={PLATE} />
+          <Surface color={design.border} light={[0.7, 0.1]} path={PLATE_RIM} />
+          <Surface color={design.card} light={[0.04, -0.05]} path={PLATE} />
         </Drawing>
 
         <View style={looks.middle}>{children}</View>

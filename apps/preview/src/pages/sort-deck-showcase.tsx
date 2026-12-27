@@ -1,12 +1,12 @@
-import { Button } from 'base-native/button'
+import { useState } from 'react'
+import { StyleSheet, Text, View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
 import {
   SortDeck,
   type SortDeckDecision,
   type SortDeckSide,
-} from 'base-native/sort-deck'
-import { theme } from 'base-native/theme'
-import { useState } from 'react'
-import { StyleSheet, Text, View } from 'react-native'
+} from 'touchmade/sort-deck'
 
 import copy from '@/copy/sort-deck.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
@@ -124,13 +124,13 @@ const looks = StyleSheet.create({
     gap: 2,
   },
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 18,
     fontWeight: '600',
     letterSpacing: -0.4,
   },
   line: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
     fontVariant: ['tabular-nums'],
   },
@@ -139,13 +139,13 @@ const looks = StyleSheet.create({
     justifyContent: 'space-between',
   },
   merchant: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 18,
     fontWeight: '600',
     letterSpacing: -0.3,
   },
   amount: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 40,
     fontWeight: '600',
     letterSpacing: -1.2,
@@ -154,8 +154,8 @@ const looks = StyleSheet.create({
   note: {
     paddingTop: 12,
     borderTopWidth: 1,
-    borderTopColor: theme.border,
-    color: theme.mutedForeground,
+    borderTopColor: design.border,
+    color: design.mutedForeground,
     fontSize: 14,
   },
   summary: {
@@ -170,11 +170,11 @@ const looks = StyleSheet.create({
     justifyContent: 'space-between',
   },
   rowWord: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 14,
   },
   rowSum: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 14,
     fontWeight: '600',
     fontVariant: ['tabular-nums'],

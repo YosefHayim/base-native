@@ -14,7 +14,8 @@ import {
   type ViewProps,
   type ViewStyle,
 } from 'react-native'
-
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { useDirection } from './direction'
 import { EmojiPicker } from './emoji-picker'
 import { Entrance } from './entrance'
@@ -37,8 +38,6 @@ import {
   SLOT_SIZE,
 } from './reaction-picker-rules'
 import { readStatusBarHeight, useModalSize } from './status-bar-height'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import {
   holdBackPresses,
   holdPageStill,
@@ -110,7 +109,7 @@ export function ReactionPicker({
     yours: mineLabel,
   })
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const screen = useModalSize()
   const direction = useDirection()
   const isRightToLeft = useIsRightToLeft()
@@ -580,7 +579,7 @@ export function ReactionPicker({
           isButtonShown && disabled == false && looks.buttonShown,
         ]}
       >
-        <Icon color={theme.mutedForeground} name="smile" width={20} />
+        <Icon color={design.mutedForeground} name="smile" width={20} />
       </Pressable>
 
       <ReactionCounts
@@ -637,7 +636,7 @@ function useIsRightToLeft(): boolean {
   return I18nManager.getConstants().isRTL
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     outside: {
       alignSelf: 'stretch',
@@ -656,7 +655,7 @@ function describeLooks(theme: Theme) {
       alignItems: 'center',
       justifyContent: 'center',
       borderRadius: BUTTON_SIZE / 2,
-      backgroundColor: theme.background,
+      backgroundColor: design.background,
       opacity: 0,
       pointerEvents: 'none',
     },
@@ -672,7 +671,7 @@ function describeLooks(theme: Theme) {
     },
     dim: {
       flex: 1,
-      backgroundColor: theme.scrim,
+      backgroundColor: design.scrim,
       cursor: 'auto',
     },
     lifted: {
@@ -681,8 +680,8 @@ function describeLooks(theme: Theme) {
     },
     panel: {
       position: 'absolute',
-      borderRadius: theme.radiusExtraLarge,
-      boxShadow: theme.panelShadow,
+      borderRadius: design.radiusExtraLarge,
+      boxShadow: design.panelShadow,
     },
   })
 

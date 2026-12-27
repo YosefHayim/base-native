@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { DirectionProvider } from 'base-native/direction'
-import { SunPath } from 'base-native/sun-path'
 import { expect } from 'storybook/test'
+import { DirectionProvider } from 'touchmade/direction'
+import { SunPath } from 'touchmade/sun-path'
 
 import copy from '@/copy/sun-path.json'
 import { SunPathPreview } from '@/pages/sun-path-preview'

@@ -1,5 +1,5 @@
-import { UnlockScreen } from 'base-native/unlock-screen'
 import { useState } from 'react'
+import { UnlockScreen } from 'touchmade/unlock-screen'
 
 import copy from '@/copy/unlock-screen.json'
 import { ComponentPage } from '@/docs/component-page'

@@ -1,8 +1,8 @@
-import { Button } from 'base-native/button'
-import { type Direction, DirectionProvider } from 'base-native/direction'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
+import { type Direction, DirectionProvider } from 'touchmade/direction'
 
 import copy from '@/copy/direction.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
@@ -70,16 +70,16 @@ const looks = StyleSheet.create({
     gap: 16,
   },
   sender: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 17,
     fontWeight: '600',
   },
   time: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
   },
   words: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 15,
     lineHeight: 23,
   },

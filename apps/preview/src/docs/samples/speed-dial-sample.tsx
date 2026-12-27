@@ -1,6 +1,6 @@
-import { SpeedDial, type SpeedDialButton } from 'base-native/speed-dial'
-import { theme } from 'base-native/theme'
 import { StyleSheet, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { SpeedDial, type SpeedDialButton } from 'touchmade/speed-dial'
 
 import copy from '@/copy/speed-dial.json'
 
@@ -31,7 +31,7 @@ const looks = StyleSheet.create({
     height: dialSampleHeight,
     justifyContent: 'flex-end',
     overflow: 'hidden',
-    borderRadius: theme.radiusLarge,
+    borderRadius: design.radiusLarge,
   },
 })
 

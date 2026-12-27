@@ -1,5 +1,5 @@
-import { Timeline, type TimelineMoment } from 'base-native/timeline'
 import { useEffect } from 'react'
+import { Timeline, type TimelineMoment } from 'touchmade/timeline'
 import copy from '@/copy/timeline.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 import { installThemeColors } from '@/docs/theme-document'

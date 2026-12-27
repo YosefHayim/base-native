@@ -14,10 +14,10 @@ import {
   StyleSheet,
   type ViewStyle,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 import { useFadeScale } from './use-reduced-motion'
 
 type ToggleVariant = 'default' | 'outline'
@@ -193,42 +193,42 @@ function pickToggleRole(): AccessibilityRole {
   return 'togglebutton'
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     plate: {
       alignSelf: 'flex-start',
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'center',
-      gap: theme.actionGap,
-      borderRadius: theme.radiusMedium,
+      gap: design.actionGap,
+      borderRadius: design.radiusMedium,
       overflow: 'hidden',
     },
     held: {
       transform: [{ scale: 0.98 }],
     },
     sizeDefault: {
-      height: theme.controlHeight,
-      minWidth: theme.controlHeight,
-      paddingHorizontal: theme.buttonPaddingHorizontal,
+      height: design.controlHeight,
+      minWidth: design.controlHeight,
+      paddingHorizontal: design.buttonPaddingHorizontal,
     },
     sizeSmall: {
-      height: theme.controlHeightSmall,
-      minWidth: theme.controlHeightSmall,
-      paddingHorizontal: theme.buttonPaddingSmall,
+      height: design.controlHeightSmall,
+      minWidth: design.controlHeightSmall,
+      paddingHorizontal: design.buttonPaddingSmall,
     },
     sizeLarge: {
-      height: theme.controlHeightLarge,
-      minWidth: theme.controlHeightLarge,
-      paddingHorizontal: theme.buttonPaddingHorizontal,
+      height: design.controlHeightLarge,
+      minWidth: design.controlHeightLarge,
+      paddingHorizontal: design.buttonPaddingHorizontal,
     },
     defaultOff: {
-      backgroundColor: theme.transparent,
+      backgroundColor: design.transparent,
     },
     outlineOff: {
-      backgroundColor: theme.transparent,
+      backgroundColor: design.transparent,
       borderWidth: OUTLINE_BORDER_WIDTH,
-      borderColor: theme.border,
+      borderColor: design.border,
     },
     fill: {
       position: 'absolute',
@@ -236,15 +236,15 @@ function describeLooks(theme: Theme) {
       right: 0,
       bottom: 0,
       left: 0,
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
     label: {
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
       fontWeight: '500',
     },
     disabled: {
-      opacity: theme.disabledOpacity,
+      opacity: design.disabledOpacity,
     },
   })
 

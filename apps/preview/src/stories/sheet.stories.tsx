@@ -1,6 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { Button } from 'base-native/button'
-import { DirectionProvider } from 'base-native/direction'
+import { useState } from 'react'
+import { Text } from 'react-native'
+import { expect, fireEvent, screen, waitFor, within } from 'storybook/test'
+import { Button } from 'touchmade/button'
+import { DirectionProvider } from 'touchmade/direction'
 import {
   Sheet,
   SheetBody,
@@ -8,11 +11,8 @@ import {
   SheetFooter,
   SheetHeader,
   SheetTitle,
-} from 'base-native/sheet'
-import { Toaster, toast } from 'base-native/toast'
-import { useState } from 'react'
-import { Text } from 'react-native'
-import { expect, fireEvent, screen, waitFor, within } from 'storybook/test'
+} from 'touchmade/sheet'
+import { Toaster, toast } from 'touchmade/toast'
 
 import copy from '@/copy/sheet.json'
 import { SheetPreview } from '@/pages/sheet-preview'

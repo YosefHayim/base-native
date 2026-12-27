@@ -32,9 +32,9 @@
   "arrivedTitle": "Arrived",
   "arrivedDetail": "It reaches the door next.",
   "arrivedWhen": "Later, Fri",
-  "installCommand": "npx base-native add timeline",
-  "manualImport": "import { Timeline } from 'base-native/timeline'",
-  "codeSample": "import { Timeline } from 'base-native/timeline'\n\nexport function TimelineSample() {\n  return (\n    <Timeline\n      moments={[\n        {\n          id: 'placed',\n          title: 'Order placed',\n          detail: 'The shop has the order.',\n          whenLabel: 'Done, Mon',\n          status: 'done',\n        },\n      ]}\n    />\n  )\n}",
+  "installCommand": "npx touchmade add timeline",
+  "manualImport": "import { Timeline } from 'touchmade/timeline'",
+  "codeSample": "import { Timeline } from 'touchmade/timeline'\n\nexport function TimelineSample() {\n  return (\n    <Timeline\n      moments={[\n        {\n          id: 'placed',\n          title: 'Order placed',\n          detail: 'The shop has the order.',\n          whenLabel: 'Done, Mon',\n          status: 'done',\n        },\n      ]}\n    />\n  )\n}",
   "api": [
     {
       "name": "moments",
@@ -49,7 +49,7 @@
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the theme, or else rise. Plays when it mounts."
+      "notes": "Default: the design, or else rise. Plays when it mounts."
     }
   ]
 }

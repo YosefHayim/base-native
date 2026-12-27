@@ -1,6 +1,6 @@
-import { theme } from 'base-native/theme'
 import type { ReactNode } from 'react'
 import { StyleSheet, View } from 'react-native'
+import { design } from 'touchmade/design'
 
 const canvasPadding = 24
 
@@ -16,7 +16,7 @@ const looks = StyleSheet.create({
   canvas: {
     flex: 1,
     padding: canvasPadding,
-    backgroundColor: theme.background,
+    backgroundColor: design.background,
     alignItems: 'flex-start',
     justifyContent: 'center',
   },

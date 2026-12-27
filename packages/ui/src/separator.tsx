@@ -1,9 +1,8 @@
 import type { ReactElement, ReactNode } from 'react'
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
-
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 
 export type SeparatorOrientation = 'horizontal' | 'vertical'
 
@@ -91,32 +90,32 @@ export function ContentDivider({
 
 const separatorThickness = 1
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     horizontal: {
       height: separatorThickness,
       width: '100%',
-      backgroundColor: theme.border,
+      backgroundColor: design.border,
     },
     vertical: {
       width: separatorThickness,
-      height: theme.controlHeight,
-      backgroundColor: theme.border,
+      height: design.controlHeight,
+      backgroundColor: design.border,
     },
     sideRule: {
       flex: 1,
       height: separatorThickness,
-      backgroundColor: theme.border,
+      backgroundColor: design.border,
     },
     singleLine: {
       flexDirection: 'row',
       alignItems: 'center',
       width: '100%',
-      gap: theme.actionGap,
+      gap: design.actionGap,
     },
     dualLine: {
       width: '100%',
-      gap: theme.actionGap,
+      gap: design.actionGap,
     },
     centeredChild: {
       alignItems: 'center',
@@ -126,10 +125,10 @@ function describeLooks(theme: Theme) {
       alignItems: 'center',
       justifyContent: 'center',
       width: '100%',
-      minHeight: theme.controlHeight,
-      paddingHorizontal: theme.buttonPaddingHorizontal,
-      borderRadius: theme.radiusMedium,
-      backgroundColor: theme.secondary,
+      minHeight: design.controlHeight,
+      paddingHorizontal: design.buttonPaddingHorizontal,
+      borderRadius: design.radiusMedium,
+      backgroundColor: design.secondary,
     },
   })
 

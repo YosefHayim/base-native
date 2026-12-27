@@ -5,11 +5,11 @@ import {
   View,
 } from 'react-native'
 import { Button } from './button'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Icon, type IconName } from './icon'
 import type { ZoomStep } from './photo-grid-zoom'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
 interface PhotoGridToolbarProps {
   words: string | undefined
@@ -108,7 +108,7 @@ export function PhotoGridToolbar({
 }
 
 function StepButton({ icon, label, disabled, onPress }: StepButtonProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const looks = useLooks(describeLooks)
 
   function pickLook({ pressed }: PressableStateCallbackType) {
@@ -127,12 +127,12 @@ function StepButton({ icon, label, disabled, onPress }: StepButtonProps) {
       onPress={onPress}
       style={pickLook}
     >
-      <Icon color={theme.foreground} height={16} name={icon} width={16} />
+      <Icon color={design.foreground} height={16} name={icon} width={16} />
     </Pressable>
   )
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     bar: {
       flexDirection: 'row',
@@ -142,7 +142,7 @@ function describeLooks(theme: Theme) {
     },
     words: {
       flex: 1,
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 15,
       fontWeight: '600',
       letterSpacing: -0.2,
@@ -151,10 +151,10 @@ function describeLooks(theme: Theme) {
       flexDirection: 'row',
       alignItems: 'center',
       overflow: 'hidden',
-      height: theme.controlHeightSmall,
-      borderRadius: theme.radiusMedium,
+      height: design.controlHeightSmall,
+      borderRadius: design.radiusMedium,
       borderCurve: 'continuous',
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
     step: {
       width: 36,
@@ -163,7 +163,7 @@ function describeLooks(theme: Theme) {
       justifyContent: 'center',
     },
     pressedStep: {
-      backgroundColor: theme.secondaryPressed,
+      backgroundColor: design.secondaryPressed,
     },
     disabledStep: {
       opacity: 0.35,
@@ -171,7 +171,7 @@ function describeLooks(theme: Theme) {
     stepLine: {
       width: 1,
       height: 14,
-      backgroundColor: theme.border,
+      backgroundColor: design.border,
     },
   })
 

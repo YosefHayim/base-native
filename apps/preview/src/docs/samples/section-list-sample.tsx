@@ -1,6 +1,6 @@
-import { SectionList } from 'base-native/section-list'
-import { theme } from 'base-native/theme'
 import { StyleSheet } from 'react-native'
+import { design } from 'touchmade/design'
+import { SectionList } from 'touchmade/section-list'
 
 import copy from '@/copy/section-list.json'
 
@@ -32,7 +32,7 @@ const looks = StyleSheet.create({
     width: 200,
     height: 170,
     borderWidth: 1,
-    borderColor: theme.border,
-    borderRadius: theme.radiusLarge,
+    borderColor: design.border,
+    borderRadius: design.radiusLarge,
   },
 })

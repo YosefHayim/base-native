@@ -1,6 +1,6 @@
-import { AudioPlayer } from 'base-native/audio-player'
-import { theme } from 'base-native/theme'
 import { StyleSheet, Text, View } from 'react-native'
+import { AudioPlayer } from 'touchmade/audio-player'
+import { design } from 'touchmade/design'
 
 import copy from '@/copy/audio-player.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
@@ -56,14 +56,14 @@ const looks = StyleSheet.create({
     gap: 4,
   },
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 17,
     fontWeight: '600',
     letterSpacing: -0.3,
     lineHeight: 22,
   },
   series: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
   },
 })

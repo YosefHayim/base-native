@@ -9,11 +9,11 @@ import {
 import { type CartItem, isSoldOut, readBuyableQuantity } from './cart-items'
 import type { CartWords } from './cart-screen-words'
 import { CrossFade } from './cross-fade'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Icon, type IconName } from './icon'
 import { MovingNumber } from './moving-number'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
 export interface CartRowActions {
   onQuantityChange: (item: CartItem, quantity: number) => void
@@ -174,7 +174,7 @@ interface ThingNoteProps {
 
 // What the shop changed since somebody put it in. Quiet when nothing did.
 function ThingNote({ item, words, writeAmount }: ThingNoteProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const looks = useLooks(describeLooks)
   const note = writeNote({ item, words, writeAmount })
 
@@ -185,7 +185,7 @@ function ThingNote({ item, words, writeAmount }: ThingNoteProps) {
   return (
     <View style={looks.note}>
       <Icon
-        color={theme.foreground}
+        color={design.foreground}
         height={15}
         name={note.sign}
         strokeWidth={1.8}
@@ -318,7 +318,7 @@ function AmountButton({
   disabled = false,
   onPress,
 }: AmountButtonProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const looks = useLooks(describeLooks)
 
   function pickLook({ pressed }: PressableStateCallbackType) {
@@ -339,7 +339,7 @@ function AmountButton({
       onPress={onPress}
     >
       <Icon
-        color={theme.foreground}
+        color={design.foreground}
         height={18}
         name={sign}
         strokeWidth={1.75}
@@ -410,14 +410,14 @@ function PictureButton({ label, children, onPress }: PictureButtonProps) {
 const PICTURE_SIDE = 84
 const TOUCH_SIDE = 44
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     row: {
       flexDirection: 'row',
       gap: 14,
       paddingVertical: 18,
       borderBottomWidth: StyleSheet.hairlineWidth,
-      borderColor: theme.border,
+      borderColor: design.border,
     },
     removedRow: {
       minHeight: 56,
@@ -427,7 +427,7 @@ function describeLooks(theme: Theme) {
     },
     removedWords: {
       flexShrink: 1,
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 15,
       lineHeight: 21,
     },
@@ -435,9 +435,9 @@ function describeLooks(theme: Theme) {
       width: PICTURE_SIDE,
       height: PICTURE_SIDE,
       overflow: 'hidden',
-      borderRadius: theme.radiusLarge,
+      borderRadius: design.radiusLarge,
       borderCurve: 'continuous',
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
     faded: {
       opacity: 0.45,
@@ -453,28 +453,28 @@ function describeLooks(theme: Theme) {
     },
     title: {
       flex: 1,
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 16,
       fontWeight: '600',
       letterSpacing: -0.2,
       lineHeight: 22,
     },
     quietTitle: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
     },
     price: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 16,
       fontVariant: ['tabular-nums'],
       lineHeight: 22,
     },
     soldOut: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 14,
       lineHeight: 22,
     },
     description: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 14,
       lineHeight: 19,
     },
@@ -485,7 +485,7 @@ function describeLooks(theme: Theme) {
     },
     noteWords: {
       flex: 1,
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 13,
       fontVariant: ['tabular-nums'],
       lineHeight: 17,
@@ -503,7 +503,7 @@ function describeLooks(theme: Theme) {
       flexDirection: 'row',
       alignItems: 'center',
       borderWidth: 1,
-      borderColor: theme.border,
+      borderColor: design.border,
       borderRadius: TOUCH_SIDE / 2,
     },
     amountButton: {
@@ -514,7 +514,7 @@ function describeLooks(theme: Theme) {
     },
     quantity: {
       minWidth: 20,
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 15,
       fontVariant: ['tabular-nums'],
       fontWeight: '600',
@@ -536,7 +536,7 @@ function describeLooks(theme: Theme) {
       alignItems: 'flex-end',
     },
     wordButtonWords: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 14,
       fontWeight: '500',
       lineHeight: 20,

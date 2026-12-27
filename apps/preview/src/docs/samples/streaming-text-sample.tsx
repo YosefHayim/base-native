@@ -1,5 +1,5 @@
-import { theme } from 'base-native/theme'
 import { StyleSheet, Text } from 'react-native'
+import { design } from 'touchmade/design'
 
 import copy from '@/copy/streaming-text.json'
 
@@ -27,7 +27,7 @@ const looks = StyleSheet.create({
   words: {
     width: 190,
     alignSelf: 'center',
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 16,
     lineHeight: 25,
   },

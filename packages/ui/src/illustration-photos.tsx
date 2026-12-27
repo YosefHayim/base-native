@@ -1,5 +1,5 @@
 import { Path } from 'react-native-svg'
-
+import { useDesign } from './design-provider'
 import { GroundShadow, SHADE, Surface } from './illustration-light'
 import { type Moves, readSwing, readVisit } from './illustration-motion'
 import {
@@ -24,7 +24,6 @@ import {
   Moving,
   type SceneProps,
 } from './illustration-stage'
-import { useTheme } from './theme-provider'
 
 // Each print stands on the corner it tips over.
 const FRONT_CORNER = { x: 87.9, y: 168.2 }
@@ -129,7 +128,7 @@ function PhotosPicture({
   isDetailed,
   isRefused,
 }: SceneProps) {
-  const theme = useTheme()
+  const design = useDesign()
   let answeringFront = fanningFront
   let answeringSun = standingSun
 
@@ -169,12 +168,12 @@ function PhotosPicture({
       <Moving answer={answeringFront} pivot={FRONT_CORNER} story={openingFront}>
         <Drawing>
           <Surface
-            color={theme.border}
+            color={design.border}
             light={[0.1, -0.2, -0.3]}
             path={FRONT_PRINT_EDGE}
           />
           <Surface
-            color={theme.border}
+            color={design.border}
             light={[0.82, 0.42]}
             path={FRONT_PRINT}
           />
@@ -189,11 +188,11 @@ function PhotosPicture({
 
         <Drawing>
           <Surface
-            color={theme.switchTrack}
+            color={design.switchTrack}
             light={[0.1, -0.15]}
             path={FAR_HILL}
           />
-          <Surface color={theme.border} light={[0.6, 0.05]} path={NEAR_HILL} />
+          <Surface color={design.border} light={[0.6, 0.05]} path={NEAR_HILL} />
 
           {isDetailed && (
             <Path
@@ -218,13 +217,17 @@ interface PrintProps {
 }
 
 function Print({ paper, edge, picture, light }: PrintProps) {
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <Drawing>
-      <Surface color={theme.border} light={[0.1, -0.2, -0.3]} path={edge} />
-      <Surface color={theme.border} light={light} path={paper} />
-      <Surface color={theme.switchTrack} light={[0.12, -0.12]} path={picture} />
+      <Surface color={design.border} light={[0.1, -0.2, -0.3]} path={edge} />
+      <Surface color={design.border} light={light} path={paper} />
+      <Surface
+        color={design.switchTrack}
+        light={[0.12, -0.12]}
+        path={picture}
+      />
     </Drawing>
   )
 }

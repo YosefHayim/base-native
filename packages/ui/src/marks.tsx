@@ -1,5 +1,5 @@
+import { useDesign } from './design-provider'
 import { Icon, type IconName } from './icon'
-import { useTheme } from './theme-provider'
 
 const MARK_SIZE = 16
 
@@ -13,11 +13,11 @@ interface MarkShapeProps extends MarkProps {
 }
 
 function Mark({ color, name, size = MARK_SIZE }: MarkShapeProps) {
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <Icon
-      color={color ?? theme.foreground}
+      color={color ?? design.foreground}
       height={size}
       name={name}
       width={size}

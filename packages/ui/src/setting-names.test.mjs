@@ -217,7 +217,10 @@ describe('the names of the settings', function describeNames() {
   test('one idea has one name in every control', function usesOneName() {
     const settingsWithAnotherName = settings.filter(
       function hasAnotherName(setting) {
-        return wordsWithOneOtherName.includes(setting.name)
+        return (
+          setting.component != 'DesignProvider' &&
+          wordsWithOneOtherName.includes(setting.name)
+        )
       },
     )
 

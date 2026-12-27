@@ -8,10 +8,10 @@ import {
   StyleSheet,
   View,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'
 import { keepShare, readScrubShare, writeClock } from './video-feed-rules'
 
@@ -260,7 +260,7 @@ const LARGEST_GLIDE = 0.12
 const GLIDE_MILLISECONDS = 260
 const KEY_STEP = 0.05
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     touch: {
       position: 'absolute',
@@ -286,7 +286,7 @@ function describeLooks(theme: Theme) {
     filled: {
       height: '100%',
       width: '100%',
-      backgroundColor: theme.viewerInk,
+      backgroundColor: design.viewerInk,
     },
     clock: {
       position: 'absolute',
@@ -297,7 +297,7 @@ function describeLooks(theme: Theme) {
       pointerEvents: 'none',
     },
     clockWords: {
-      color: theme.viewerInk,
+      color: design.viewerInk,
       fontSize: 26,
       fontWeight: '600',
       fontVariant: ['tabular-nums'],

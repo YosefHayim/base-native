@@ -7,10 +7,10 @@ import {
   View,
 } from 'react-native'
 import { CheckMark } from './check-mark'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { CloseMark } from './marks'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { mixNumbers, useGlide } from './use-glide'
 
 interface ReasonsProps {
@@ -36,7 +36,7 @@ export function Reasons({
   onClose,
 }: ReasonsProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const [contentHeight, setContentHeight] = useState(0)
   const shownHeight = useGlide({
     start: 0,
@@ -62,7 +62,7 @@ export function Reasons({
       <View onLayout={measureContent} style={looks.content}>
         {isAnswered && (
           <View style={[looks.panel, looks.thanks]}>
-            <CheckMark color={theme.primaryInk} />
+            <CheckMark color={design.primaryInk} />
             <Text accessibilityLiveRegion="polite" style={looks.title}>
               {thanksLabel}
             </Text>
@@ -80,7 +80,7 @@ export function Reasons({
                 onPress={onClose}
                 style={looks.close}
               >
-                <CloseMark color={theme.mutedForeground} size={14} />
+                <CloseMark color={design.mutedForeground} size={14} />
               </Pressable>
             </View>
 
@@ -111,7 +111,7 @@ export function Reasons({
 
 const CLOSE_TOUCH_ROOM = 10
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     window: {
       overflow: 'hidden',
@@ -127,10 +127,10 @@ function describeLooks(theme: Theme) {
       gap: 12,
       padding: 14,
       borderWidth: 1,
-      borderColor: theme.border,
-      borderRadius: theme.radiusExtraLarge,
+      borderColor: design.border,
+      borderRadius: design.radiusExtraLarge,
       borderCurve: 'continuous',
-      backgroundColor: theme.card,
+      backgroundColor: design.card,
     },
     thanks: {
       flexDirection: 'row',
@@ -144,8 +144,8 @@ function describeLooks(theme: Theme) {
     },
     title: {
       flexShrink: 1,
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
       fontWeight: '500',
     },
     close: {
@@ -163,20 +163,20 @@ function describeLooks(theme: Theme) {
       gap: 8,
     },
     reason: {
-      minHeight: theme.controlHeightSmall,
+      minHeight: design.controlHeightSmall,
       justifyContent: 'center',
       paddingHorizontal: 12,
       paddingVertical: 5,
-      borderRadius: theme.controlHeight,
-      backgroundColor: theme.secondary,
+      borderRadius: design.controlHeight,
+      backgroundColor: design.secondary,
     },
     reasonPressed: {
-      backgroundColor: theme.secondaryPressed,
+      backgroundColor: design.secondaryPressed,
       transform: [{ scale: 0.97 }],
     },
     reasonWords: {
-      color: theme.secondaryForeground,
-      fontSize: theme.labelSize - 1,
+      color: design.secondaryForeground,
+      fontSize: design.labelSize - 1,
     },
   })
 

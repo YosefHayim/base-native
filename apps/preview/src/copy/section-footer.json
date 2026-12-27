@@ -12,9 +12,9 @@
   "casesNote": "card stays off on a page. Turn it on when the row sits in a card.",
   "pageApi": "card={false}",
   "cardApi": "card",
-  "installCommand": "npx base-native add section-footer",
-  "manualImport": "import { SectionFooter } from 'base-native/section-footer'",
-  "codeSample": "import { Button } from 'base-native/button'\nimport { SectionFooter } from 'base-native/section-footer'\n\nexport function SectionFooterSample() {\n  return (\n    <SectionFooter.Root>\n      <SectionFooter.Actions>\n        <Button label=\"Save\" />\n      </SectionFooter.Actions>\n    </SectionFooter.Root>\n  )\n}",
+  "installCommand": "npx touchmade add section-footer",
+  "manualImport": "import { SectionFooter } from 'touchmade/section-footer'",
+  "codeSample": "import { Button } from 'touchmade/button'\nimport { SectionFooter } from 'touchmade/section-footer'\n\nexport function SectionFooterSample() {\n  return (\n    <SectionFooter.Root>\n      <SectionFooter.Actions>\n        <Button label=\"Save\" />\n      </SectionFooter.Actions>\n    </SectionFooter.Root>\n  )\n}",
   "api": [
     {
       "name": "Root children",
@@ -34,7 +34,7 @@
     {
       "name": "Root entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the theme, or else rise. Plays when it mounts."
+      "notes": "Default: the design, or else rise. Plays when it mounts."
     },
     {
       "name": "Actions children",

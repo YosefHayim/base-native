@@ -1,5 +1,5 @@
 import { G, Path } from 'react-native-svg'
-
+import { useDesign } from './design-provider'
 import { GroundShadow, LIGHT, SHADE, Surface } from './illustration-light'
 import {
   type Moves,
@@ -25,7 +25,6 @@ import {
   WRENCH,
   WRENCH_SHADE,
 } from './illustration-tools-outlines'
-import { useTheme } from './theme-provider'
 
 const BOLT_MIDDLE = { x: 112, y: 126 }
 const COG_FOOT = { x: 118, y: 182 }
@@ -113,7 +112,7 @@ const slippingWrench: Moves = {
 const stuckNut: Moves = {}
 
 function ToolsPicture({ accent, isRefused }: SceneProps) {
-  const theme = useTheme()
+  const design = useDesign()
   let answeringWrench = tuggedWrench
   let answeringNut = tuggedWrench
 
@@ -159,12 +158,12 @@ function ToolsPicture({ accent, isRefused }: SceneProps) {
 
         <Moving answer={answeringNut} pivot={BOLT_MIDDLE} story={turningNut}>
           <Drawing>
-            <Path d={NUT} fill={theme.mutedForeground} />
+            <Path d={NUT} fill={design.mutedForeground} />
           </Drawing>
         </Moving>
 
         <Drawing>
-          <Surface color={theme.border} light={[0.7, 0.2]} path={BOLT} />
+          <Surface color={design.border} light={[0.7, 0.2]} path={BOLT} />
         </Drawing>
 
         <Moving
@@ -182,22 +181,22 @@ function ToolsPicture({ accent, isRefused }: SceneProps) {
 }
 
 function Cog() {
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <>
       <Surface
-        color={theme.border}
+        color={design.border}
         light={[-0.12, -0.3]}
         path={COG_SIDE_IN_SHADE}
       />
       <Surface
-        color={theme.border}
+        color={design.border}
         light={[0.45, 0.1]}
         path={COG_SIDE_IN_LIGHT}
       />
       <Surface
-        color={theme.border}
+        color={design.border}
         light={[0.74, 0.4, 0.06]}
         path={COG_FRONT}
       />
@@ -208,8 +207,8 @@ function Cog() {
         strokeOpacity={0.4}
         strokeWidth={1}
       />
-      <Surface color={theme.border} light={[-0.06, 0.34]} path={COG_DIP} />
-      <Surface color={theme.border} light={[0.6, 0.1]} path={COG_HUB} />
+      <Surface color={design.border} light={[-0.06, 0.34]} path={COG_DIP} />
+      <Surface color={design.border} light={[0.6, 0.1]} path={COG_HUB} />
     </>
   )
 }

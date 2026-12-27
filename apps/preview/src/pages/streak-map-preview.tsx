@@ -1,4 +1,4 @@
-import { StreakMap } from 'base-native/streak-map'
+import { StreakMap } from 'touchmade/streak-map'
 
 import copy from '@/copy/streak-map.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

@@ -1,4 +1,7 @@
-import { Button } from 'base-native/button'
+import { useState } from 'react'
+import { StyleSheet, Text } from 'react-native'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
 import {
   Field,
   FieldContent,
@@ -6,17 +9,14 @@ import {
   FieldError,
   FieldLabel,
   FieldSeparator,
-} from 'base-native/field'
+} from 'touchmade/field'
 import {
   InputGroup,
   InputGroupAddon,
   InputGroupInput,
   InputGroupText,
-} from 'base-native/input-group'
-import { Switch } from 'base-native/switch'
-import { theme } from 'base-native/theme'
-import { useState } from 'react'
-import { StyleSheet, Text } from 'react-native'
+} from 'touchmade/input-group'
+import { Switch } from 'touchmade/switch'
 
 import copy from '@/copy/field.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
@@ -100,7 +100,7 @@ export function FieldShowcase() {
 
 const looks = StyleSheet.create({
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
     letterSpacing: -0.4,

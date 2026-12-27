@@ -1,4 +1,4 @@
-import { PromptSuggestions } from 'base-native/prompt-suggestions'
+import { PromptSuggestions } from 'touchmade/prompt-suggestions'
 
 import copy from '@/copy/prompt-suggestions.json'
 
@@ -8,7 +8,7 @@ export const promptSuggestionsPlayground = createPlayground({
   control: PromptSuggestions,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/prompt-suggestions': { PromptSuggestions },
+    'touchmade/prompt-suggestions': { PromptSuggestions },
   },
   dataTypes: { suggestions: 'PromptSuggestion[]' },
   start: (

@@ -1,4 +1,4 @@
-import { Dial } from 'base-native/dial'
+import { Dial } from 'touchmade/dial'
 
 import copy from '@/copy/dial.json'
 
@@ -11,7 +11,7 @@ export const dialPlayground = createPlayground({
   control: Dial,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/dial': { Dial },
+    'touchmade/dial': { Dial },
   },
   start: (
     <Dial

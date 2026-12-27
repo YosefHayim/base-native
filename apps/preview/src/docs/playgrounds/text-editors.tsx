@@ -2,7 +2,7 @@ import {
   TextEditor,
   TextEditorSurface,
   TextEditorToolbar,
-} from 'base-native/text-editors'
+} from 'touchmade/text-editors'
 
 import copy from '@/copy/text-editors.json'
 
@@ -17,7 +17,7 @@ export const textEditorsPlayground = createPlayground({
   control: TextEditor,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/text-editors': {
+    'touchmade/text-editors': {
       TextEditor,
       TextEditorSurface,
       TextEditorToolbar,

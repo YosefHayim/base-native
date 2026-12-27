@@ -1,3 +1,5 @@
+import { useState } from 'react'
+import { StyleSheet, Text, View } from 'react-native'
 import {
   ActionSheet,
   ActionSheetCancel,
@@ -5,10 +7,8 @@ import {
   ActionSheetGroup,
   ActionSheetPanel,
   ActionSheetTrigger,
-} from 'base-native/action-sheet'
-import { theme } from 'base-native/theme'
-import { useState } from 'react'
-import { StyleSheet, Text, View } from 'react-native'
+} from 'touchmade/action-sheet'
+import { design } from 'touchmade/design'
 
 import copy from '@/copy/action-sheet.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
@@ -69,24 +69,24 @@ const looks = StyleSheet.create({
     gap: 4,
   },
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 17,
     fontWeight: '600',
   },
   line: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
   },
   trigger: {
     alignItems: 'center',
     justifyContent: 'center',
-    height: theme.controlHeight,
-    borderRadius: theme.radiusMedium,
-    backgroundColor: theme.secondary,
+    height: design.controlHeight,
+    borderRadius: design.radiusMedium,
+    backgroundColor: design.secondary,
   },
   triggerWords: {
-    color: theme.secondaryForeground,
-    fontSize: theme.labelSize,
+    color: design.secondaryForeground,
+    fontSize: design.labelSize,
     fontWeight: '500',
   },
 })

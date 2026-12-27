@@ -1,5 +1,5 @@
-import { BodyMap, type BodyMapValue } from 'base-native/body-map'
 import { StyleSheet, View } from 'react-native'
+import { BodyMap, type BodyMapValue } from 'touchmade/body-map'
 
 import copy from '@/copy/body-map.json'
 

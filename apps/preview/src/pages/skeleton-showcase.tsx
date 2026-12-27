@@ -1,8 +1,8 @@
-import { Button } from 'base-native/button'
-import { Skeleton } from 'base-native/skeleton'
-import { theme } from 'base-native/theme'
 import { useEffect, useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
+import { Skeleton } from 'touchmade/skeleton'
 
 import copy from '@/copy/skeleton.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
@@ -106,10 +106,10 @@ const looks = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: 24,
-    backgroundColor: theme.secondary,
+    backgroundColor: design.secondary,
   },
   initials: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 15,
     fontWeight: '500',
   },
@@ -127,13 +127,13 @@ const looks = StyleSheet.create({
     height: 12,
   },
   name: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 15,
     lineHeight: 20,
     fontWeight: '500',
   },
   line: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
     lineHeight: 20,
   },

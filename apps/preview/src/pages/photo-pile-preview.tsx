@@ -1,7 +1,7 @@
-import { Button } from 'base-native/button'
-import { PhotoPile } from 'base-native/photo-pile'
 import { useState } from 'react'
 import { StyleSheet, View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { PhotoPile } from 'touchmade/photo-pile'
 
 import copy from '@/copy/photo-pile.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

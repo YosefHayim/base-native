@@ -1,5 +1,5 @@
-import { Button } from 'base-native/button'
-import { FeatureTour } from 'base-native/feature-tour'
+import { Button } from 'touchmade/button'
+import { FeatureTour } from 'touchmade/feature-tour'
 
 import copy from '@/copy/feature-tour.json'
 
@@ -28,8 +28,8 @@ export const featureTourPlayground = createPlayground({
   control: FeatureTour,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/button': { Button },
-    'base-native/feature-tour': { FeatureTour },
+    'touchmade/button': { Button },
+    'touchmade/feature-tour': { FeatureTour },
   },
   start: (
     <>

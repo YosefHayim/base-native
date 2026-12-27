@@ -16,10 +16,10 @@ import {
   type TilePlace,
   type TileRoom,
 } from './call-rules'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { pickPhoneDirection } from './moving-number'
 import { canUseNativeDriver } from './native-driver'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 import { useRightToLeft } from './use-right-to-left'
 
@@ -240,7 +240,7 @@ function keepTouch() {
 const DRAG_SLOP = 6
 const ARRIVE_MILLISECONDS = 120
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     layer: {
       ...StyleSheet.absoluteFill,
@@ -251,7 +251,7 @@ function describeLooks(theme: Theme) {
       left: 0,
       borderRadius: 18,
       borderCurve: 'continuous',
-      backgroundColor: theme.background,
+      backgroundColor: design.background,
       touchAction: 'none',
       boxShadow: [
         {
@@ -259,7 +259,7 @@ function describeLooks(theme: Theme) {
           offsetY: 10,
           blurRadius: 26,
           spreadDistance: -12,
-          color: theme.scrim,
+          color: design.scrim,
         },
       ],
     },

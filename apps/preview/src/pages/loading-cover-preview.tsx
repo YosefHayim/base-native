@@ -1,9 +1,9 @@
-import { Avatar } from 'base-native/avatar'
-import { Button } from 'base-native/button'
-import { LoadingCover } from 'base-native/loading-cover'
-import { theme } from 'base-native/theme'
 import { useEffect, useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { Avatar } from 'touchmade/avatar'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
+import { LoadingCover } from 'touchmade/loading-cover'
 
 import copy from '@/copy/loading-cover.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
@@ -113,22 +113,22 @@ const looks = StyleSheet.create({
     gap: 12,
     padding: 16,
     borderWidth: 1,
-    borderColor: theme.border,
-    borderRadius: theme.radiusExtraLarge,
+    borderColor: design.border,
+    borderRadius: design.radiusExtraLarge,
     borderCurve: 'continuous',
   },
   words: {
     gap: 4,
   },
   amount: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 26,
     fontVariant: ['tabular-nums'],
     fontWeight: '600',
     letterSpacing: -0.6,
   },
   line: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 14,
   },
   row: {
@@ -136,11 +136,11 @@ const looks = StyleSheet.create({
     minHeight: 52,
     paddingHorizontal: 16,
     borderWidth: 1,
-    borderColor: theme.border,
-    borderRadius: theme.radiusLarge,
+    borderColor: design.border,
+    borderRadius: design.radiusLarge,
   },
   rowWords: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 14,
   },
   // As wide as the words of the cover, which is wider than the picture.

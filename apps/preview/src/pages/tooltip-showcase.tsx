@@ -1,11 +1,11 @@
-import { theme } from 'base-native/theme'
+import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
 import {
   Tooltip,
   TooltipContent,
   TooltipProvider,
   TooltipTrigger,
-} from 'base-native/tooltip'
-import { StyleSheet, Text, View } from 'react-native'
+} from 'touchmade/tooltip'
 
 import copy from '@/copy/tooltip.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
@@ -44,7 +44,7 @@ export function TooltipShowcase() {
 
 const looks = StyleSheet.create({
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 17,
     fontWeight: '600',
   },
@@ -55,13 +55,13 @@ const looks = StyleSheet.create({
     gap: 12,
   },
   term: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 15,
     textDecorationLine: 'underline',
     textDecorationStyle: 'dotted',
   },
   amount: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 15,
     fontWeight: '600',
     fontVariant: ['tabular-nums'],

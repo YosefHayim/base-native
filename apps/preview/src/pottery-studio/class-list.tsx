@@ -1,11 +1,11 @@
-import { Badge, type BadgeVariant } from 'base-native/badge'
-import { Card, CardDescription, CardHeader, CardTitle } from 'base-native/card'
-import { Separator } from 'base-native/separator'
-import { Tabs, TabsContent, TabsList, TabsTrigger } from 'base-native/tabs'
-import { Text } from 'base-native/text'
-import type { Theme } from 'base-native/theme'
-import { prepareLooks, useLooks } from 'base-native/theme-provider'
 import { StyleSheet, View } from 'react-native'
+import { Badge, type BadgeVariant } from 'touchmade/badge'
+import { Card, CardDescription, CardHeader, CardTitle } from 'touchmade/card'
+import type { Design } from 'touchmade/design'
+import { prepareLooks, useLooks } from 'touchmade/design-provider'
+import { Separator } from 'touchmade/separator'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from 'touchmade/tabs'
+import { Text } from 'touchmade/text'
 
 import copy from '@/copy/pottery-studio.json'
 
@@ -81,22 +81,22 @@ function pickSeatsVariant(status: string): BadgeVariant {
   }
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     // The card already has room below the last class.
     rows: {
-      paddingTop: theme.captionGap,
-      marginBottom: -theme.fieldPaddingHorizontal,
+      paddingTop: design.captionGap,
+      marginBottom: -design.fieldPaddingHorizontal,
     },
     row: {
       flexDirection: 'row',
       alignItems: 'center',
-      gap: theme.dialogGap,
-      paddingVertical: theme.fieldPaddingHorizontal,
+      gap: design.dialogGap,
+      paddingVertical: design.fieldPaddingHorizontal,
     },
     hour: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
       fontVariant: ['tabular-nums'],
     },
     words: {
@@ -104,13 +104,13 @@ function describeLooks(theme: Theme) {
       minWidth: 0,
     },
     name: {
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
       fontWeight: '500',
     },
     teacher: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
     },
   })
 

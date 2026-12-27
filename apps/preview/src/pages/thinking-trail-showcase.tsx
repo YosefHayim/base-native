@@ -1,9 +1,9 @@
-import { Button } from 'base-native/button'
-import { Entrance } from 'base-native/entrance'
-import { theme } from 'base-native/theme'
-import { type ThinkingStep, ThinkingTrail } from 'base-native/thinking-trail'
 import { useEffect, useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
+import { Entrance } from 'touchmade/entrance'
+import { type ThinkingStep, ThinkingTrail } from 'touchmade/thinking-trail'
 
 import copy from '@/copy/thinking-trail.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
@@ -199,10 +199,10 @@ const looks = StyleSheet.create({
     borderRadius: 18,
     borderBottomEndRadius: 6,
     borderCurve: 'continuous',
-    backgroundColor: theme.secondary,
+    backgroundColor: design.secondary,
   },
   questionWords: {
-    color: theme.secondaryForeground,
+    color: design.secondaryForeground,
     fontSize: 15,
     lineHeight: 21,
   },
@@ -218,13 +218,13 @@ const looks = StyleSheet.create({
     gap: 4,
   },
   answerTitle: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 22,
     fontWeight: '600',
     letterSpacing: -0.5,
   },
   answerWords: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 15,
     lineHeight: 22,
   },
@@ -232,7 +232,7 @@ const looks = StyleSheet.create({
     gap: 14,
     padding: 16,
     borderWidth: 1,
-    borderColor: theme.border,
+    borderColor: design.border,
     borderRadius: 14,
     borderCurve: 'continuous',
   },
@@ -242,18 +242,18 @@ const looks = StyleSheet.create({
     gap: 12,
   },
   stopTime: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 15,
     fontWeight: '600',
     fontVariant: ['tabular-nums'],
   },
   stopPlace: {
     flex: 1,
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 15,
   },
   stopNote: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
     fontVariant: ['tabular-nums'],
   },

@@ -42,9 +42,9 @@
   "typePressed": "Your form opens here",
   "typeWords": "Point the camera at the code",
   "playgroundPhoto": "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=800&q=60",
-  "installCommand": "npx base-native add code-scanner",
-  "manualImport": "import { CodeScanner } from 'base-native/code-scanner'",
-  "codeSample": "import { CodeScanner, type ScannedCode } from 'base-native/code-scanner'\nimport { CameraView } from 'expo-camera'\nimport { useState } from 'react'\nimport { StyleSheet } from 'react-native'\n\nexport function TicketScanner() {\n  const [code, setCode] = useState<ScannedCode | null>(null)\n  const [torch, setTorch] = useState(false)\n\n  return (\n    <CodeScanner code={code} onTorchChange={setTorch} torch={torch}>\n      <CameraView\n        barcodeScannerSettings={{ barcodeTypes: ['qr'] }}\n        enableTorch={torch}\n        onBarcodeScanned={setCode}\n        style={StyleSheet.absoluteFill}\n      />\n    </CodeScanner>\n  )\n}",
+  "installCommand": "npx touchmade add code-scanner",
+  "manualImport": "import { CodeScanner } from 'touchmade/code-scanner'",
+  "codeSample": "import { CameraView } from 'expo-camera'\nimport { useState } from 'react'\nimport { StyleSheet } from 'react-native'\nimport { CodeScanner, type ScannedCode } from 'touchmade/code-scanner'\n\nexport function TicketScanner() {\n  const [code, setCode] = useState<ScannedCode | null>(null)\n  const [torch, setTorch] = useState(false)\n\n  return (\n    <CodeScanner code={code} onTorchChange={setTorch} torch={torch}>\n      <CameraView\n        barcodeScannerSettings={{ barcodeTypes: ['qr'] }}\n        enableTorch={torch}\n        onBarcodeScanned={setCode}\n        style={StyleSheet.absoluteFill}\n      />\n    </CodeScanner>\n  )\n}",
   "api": [
     {
       "name": "children",
@@ -119,7 +119,7 @@
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "How it appears. Default: the theme, or else rise."
+      "notes": "How it appears. Default: the design, or else rise."
     }
   ]
 }

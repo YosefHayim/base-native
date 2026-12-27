@@ -1,5 +1,5 @@
 import { Path } from 'react-native-svg'
-
+import { useDesign } from './design-provider'
 import { GroundShadow, LIGHT, SHADE, Surface } from './illustration-light'
 import {
   type Moves,
@@ -31,7 +31,6 @@ import {
   STRAP_SHADE,
   STRAP_SIDE,
 } from './illustration-wallet-outlines'
-import { useTheme } from './theme-provider'
 
 const WALLET_FOOT = { x: 136, y: 180 }
 const NOTE_IN_THE_POCKET = { x: 136, y: 118 }
@@ -159,17 +158,21 @@ function WalletPicture({
 }
 
 function BackPanel() {
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <Drawing>
       <Surface
-        color={theme.border}
+        color={design.border}
         light={[0.5, 0.2, -0.25]}
         path={BACK_EDGE}
       />
-      <Surface color={theme.border} light={[0.3, -0.12]} path={BACK} />
-      <Surface color={theme.border} light={[-0.3, -0.42, -0.5]} path={INSIDE} />
+      <Surface color={design.border} light={[0.3, -0.12]} path={BACK} />
+      <Surface
+        color={design.border}
+        light={[-0.3, -0.42, -0.5]}
+        path={INSIDE}
+      />
     </Drawing>
   )
 }
@@ -205,16 +208,16 @@ interface FrontPanelProps {
 }
 
 function FrontPanel({ isDetailed }: FrontPanelProps) {
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <Drawing>
       <Surface
-        color={theme.border}
+        color={design.border}
         light={[0.7, 0.2, -0.28]}
         path={FRONT_EDGE}
       />
-      <Surface color={theme.border} light={[0.62, 0.32, 0.04]} path={FRONT} />
+      <Surface color={design.border} light={[0.62, 0.32, 0.04]} path={FRONT} />
 
       {isDetailed && (
         <Path
@@ -240,16 +243,16 @@ function FrontPanel({ isDetailed }: FrontPanelProps) {
 }
 
 function Strap() {
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <Drawing>
       <Path d={STRAP_SHADE} fill={SHADE} fillOpacity={0.12} />
-      <Surface color={theme.border} light={[-0.16, -0.32]} path={STRAP_SIDE} />
-      <Surface color={theme.border} light={[0.75, 0.4, 0.14]} path={STRAP} />
+      <Surface color={design.border} light={[-0.16, -0.32]} path={STRAP_SIDE} />
+      <Surface color={design.border} light={[0.75, 0.4, 0.14]} path={STRAP} />
       <Path d={STRAP} fill="none" stroke={LIGHT} strokeOpacity={0.45} />
       <Surface
-        color={theme.switchTrack}
+        color={design.switchTrack}
         light={[0.6, 0.1, -0.15]}
         path={BUTTON}
       />

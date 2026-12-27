@@ -1,6 +1,6 @@
-import { Switch } from 'base-native/switch'
-import { theme } from 'base-native/theme'
 import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { Switch } from 'touchmade/switch'
 
 import en from '@/en.json'
 
@@ -28,7 +28,7 @@ const looks = StyleSheet.create({
     justifyContent: 'space-between',
   },
   label: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
+    color: design.foreground,
+    fontSize: design.labelSize,
   },
 })

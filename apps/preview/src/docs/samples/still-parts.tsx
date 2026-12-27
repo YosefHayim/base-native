@@ -1,4 +1,3 @@
-import { theme } from 'base-native/theme'
 import type { ReactNode } from 'react'
 import {
   type StyleProp,
@@ -8,6 +7,7 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
+import { design } from 'touchmade/design'
 
 interface StillPartProps {
   children: ReactNode
@@ -63,43 +63,43 @@ const borderWidth = 1
 const looks = StyleSheet.create({
   card: {
     alignSelf: 'stretch',
-    gap: theme.dialogGap,
-    padding: theme.dialogPadding,
-    borderRadius: theme.radiusLarge,
+    gap: design.dialogGap,
+    padding: design.dialogPadding,
+    borderRadius: design.radiusLarge,
     borderWidth,
-    borderColor: theme.border,
-    backgroundColor: theme.card,
+    borderColor: design.border,
+    backgroundColor: design.card,
   },
   menu: {
-    padding: theme.captionGap,
-    borderRadius: theme.radiusMedium,
+    padding: design.captionGap,
+    borderRadius: design.radiusMedium,
     borderWidth,
-    borderColor: theme.border,
-    backgroundColor: theme.card,
+    borderColor: design.border,
+    backgroundColor: design.card,
   },
   row: {
     justifyContent: 'center',
-    minHeight: theme.controlHeightSmall,
-    paddingHorizontal: theme.actionGap,
-    borderRadius: theme.radiusMedium,
+    minHeight: design.controlHeightSmall,
+    paddingHorizontal: design.actionGap,
+    borderRadius: design.radiusMedium,
   },
   highlightedRow: {
-    backgroundColor: theme.accent,
+    backgroundColor: design.accent,
   },
   rowLabel: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
+    color: design.foreground,
+    fontSize: design.labelSize,
   },
   destructiveLabel: {
-    color: theme.destructive,
+    color: design.destructive,
   },
   title: {
-    color: theme.foreground,
-    fontSize: theme.titleSize,
+    color: design.foreground,
+    fontSize: design.titleSize,
     fontWeight: '600',
   },
   note: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
+    color: design.mutedForeground,
+    fontSize: design.labelSize,
   },
 })

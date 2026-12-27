@@ -1,4 +1,4 @@
-import { FilterBar } from 'base-native/filter-bar'
+import { FilterBar } from 'touchmade/filter-bar'
 
 import copy from '@/copy/filter-bar.json'
 
@@ -7,7 +7,7 @@ import { createPlayground } from '../playground-section/playground'
 export const filterBarPlayground = createPlayground({
   control: FilterBar.Root,
   apiRows: copy.api,
-  importsByPath: { 'base-native/filter-bar': { FilterBar } },
+  importsByPath: { 'touchmade/filter-bar': { FilterBar } },
   start: (
     <FilterBar.Root>
       <FilterBar.Clause

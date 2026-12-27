@@ -1,4 +1,3 @@
-import type { OrderLine } from 'base-native/order-summary'
 import type { ReactNode } from 'react'
 import { StyleSheet, View } from 'react-native'
 import Svg, {
@@ -10,6 +9,7 @@ import Svg, {
   Rect,
   Stop,
 } from 'react-native-svg'
+import type { OrderLine } from 'touchmade/order-summary'
 
 import copy from '@/copy/order-summary.json'
 

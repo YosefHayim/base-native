@@ -7,7 +7,7 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-
+import { useDesign } from './design-provider'
 import { useDirection } from './direction'
 import { Entrance, type EntrancePreset } from './entrance'
 import { RatingInput } from './rating-stars-input'
@@ -18,7 +18,6 @@ import {
   STAR_INDEXES,
 } from './rating-stars-rules'
 import { RatingStar } from './rating-stars-star'
-import { useTheme } from './theme-provider'
 import { useWords } from './use-words'
 
 export type RatingSize = 'sm' | 'md' | 'lg' | 'xl'
@@ -67,13 +66,13 @@ export function RatingStars({
     rating: label,
     starsGiven: describeValue,
   })
-  const theme = useTheme()
+  const design = useDesign()
   const isRightToLeft = useIsRightToLeft()
   const [storedRating, setStoredRating] = useState(defaultValue)
 
   const rating = value ?? storedRating
   const side = readRatingSide(size)
-  const ink = color ?? theme.foreground
+  const ink = color ?? design.foreground
 
   function rate(nextRating: number) {
     setStoredRating(nextRating)

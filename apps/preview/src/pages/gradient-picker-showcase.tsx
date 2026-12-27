@@ -1,6 +1,6 @@
-import { GradientPicker } from 'base-native/gradient-picker'
-import { theme } from 'base-native/theme'
 import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { GradientPicker } from 'touchmade/gradient-picker'
 
 import copy from '@/copy/gradient-picker.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
@@ -31,13 +31,13 @@ const looks = StyleSheet.create({
     gap: 2,
   },
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
     letterSpacing: -0.4,
   },
   line: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
   },
   column: {

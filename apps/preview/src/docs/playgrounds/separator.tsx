@@ -1,6 +1,6 @@
-import { Label } from 'base-native/label'
-import { Separator } from 'base-native/separator'
 import { View } from 'react-native'
+import { Label } from 'touchmade/label'
+import { Separator } from 'touchmade/separator'
 
 import copy from '@/copy/separator.json'
 
@@ -14,8 +14,8 @@ export const separatorPlayground = createPlayground({
   control: Separator,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/label': { Label },
-    'base-native/separator': { Separator },
+    'touchmade/label': { Label },
+    'touchmade/separator': { Separator },
     'react-native': { View },
   },
   start: (

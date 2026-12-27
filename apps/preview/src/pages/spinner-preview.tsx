@@ -1,4 +1,4 @@
-import { Spinner, type SpinnerSize } from 'base-native/spinner'
+import { Spinner, type SpinnerSize } from 'touchmade/spinner'
 import copy from '@/copy/spinner.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 

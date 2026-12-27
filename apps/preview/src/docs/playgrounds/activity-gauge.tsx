@@ -1,4 +1,4 @@
-import { ActivityGauge } from 'base-native/activity-gauge'
+import { ActivityGauge } from 'touchmade/activity-gauge'
 
 import copy from '@/copy/activity-gauge.json'
 
@@ -13,7 +13,7 @@ const rings = [
 export const activityGaugePlayground = createPlayground({
   control: ActivityGauge,
   apiRows: copy.api,
-  importsByPath: { 'base-native/activity-gauge': { ActivityGauge } },
+  importsByPath: { 'touchmade/activity-gauge': { ActivityGauge } },
   start: (
     <ActivityGauge
       rings={rings}

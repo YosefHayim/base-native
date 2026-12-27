@@ -1,9 +1,9 @@
-import { Button } from 'base-native/button'
-import { CrossFade } from 'base-native/cross-fade'
-import { FeatureTour } from 'base-native/feature-tour'
-import { theme } from 'base-native/theme'
 import { useRef, useState } from 'react'
 import { StyleSheet, Text, View, type ViewInstance } from 'react-native'
+import { Button } from 'touchmade/button'
+import { CrossFade } from 'touchmade/cross-fade'
+import { design } from 'touchmade/design'
+import { FeatureTour } from 'touchmade/feature-tour'
 
 import copy from '@/copy/feature-tour.json'
 import { docsColors } from '@/docs/docs-colors'
@@ -168,8 +168,8 @@ const looks = StyleSheet.create({
     gap: 12,
   },
   welcome: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
+    color: design.mutedForeground,
+    fontSize: design.labelSize,
   },
   screen: {
     gap: 16,
@@ -178,7 +178,7 @@ const looks = StyleSheet.create({
     borderColor: docsColors.hairline,
     borderRadius: 20,
     borderCurve: 'continuous',
-    backgroundColor: theme.background,
+    backgroundColor: design.background,
     boxShadow: docsColors.sheetShadow,
   },
   top: {
@@ -187,7 +187,7 @@ const looks = StyleSheet.create({
     justifyContent: 'space-between',
   },
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
     letterSpacing: -0.4,
@@ -203,12 +203,12 @@ const looks = StyleSheet.create({
     flexBasis: 112,
     gap: 4,
     padding: 12,
-    borderRadius: theme.radiusLarge,
+    borderRadius: design.radiusLarge,
     borderCurve: 'continuous',
-    backgroundColor: theme.accent,
+    backgroundColor: design.accent,
   },
   totalAmount: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 18,
     fontWeight: '600',
     fontVariant: ['tabular-nums'],
@@ -232,16 +232,16 @@ const looks = StyleSheet.create({
     gap: 2,
   },
   client: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 15,
     fontWeight: '500',
   },
   detail: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
   },
   amount: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 15,
     fontVariant: ['tabular-nums'],
   },

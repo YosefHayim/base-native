@@ -1,5 +1,5 @@
-import { Item, ItemGroup, ItemTitle } from 'base-native/item'
-import { ScrollArea } from 'base-native/scroll-area'
+import { Item, ItemGroup, ItemTitle } from 'touchmade/item'
+import { ScrollArea } from 'touchmade/scroll-area'
 
 import copy from '@/copy/scroll-area.json'
 
@@ -11,8 +11,8 @@ export const scrollAreaPlayground = createPlayground({
   control: ScrollArea,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/item': { Item, ItemGroup, ItemTitle },
-    'base-native/scroll-area': { ScrollArea },
+    'touchmade/item': { Item, ItemGroup, ItemTitle },
+    'touchmade/scroll-area': { ScrollArea },
   },
   start: (
     <ScrollArea style={frameSize}>

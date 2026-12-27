@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { DirectionProvider } from 'base-native/direction'
-import { VoiceNote } from 'base-native/voice-note'
 import { useState } from 'react'
 import { View } from 'react-native'
 import { expect, fn, waitFor } from 'storybook/test'
+import { DirectionProvider } from 'touchmade/direction'
+import { VoiceNote } from 'touchmade/voice-note'
 
 import copy from '@/copy/voice-note.json'
 import { VoiceNoteShowcase } from '@/pages/voice-note-showcase'

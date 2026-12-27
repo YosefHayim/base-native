@@ -9,6 +9,8 @@ import {
   View,
 } from 'react-native'
 import Svg, { Circle } from 'react-native-svg'
+import { type ColorToken, type Design, readDesignColor } from './design'
+import { useDesign } from './design-provider'
 import { keepProgressInRange } from './live-pill-size'
 import {
   MovingNumber,
@@ -16,8 +18,6 @@ import {
   useNumberEffect,
 } from './moving-number'
 import { AnimatedText } from './text'
-import { type ColorToken, readThemeColor, type Theme } from './theme'
-import { useTheme } from './theme-provider'
 import { useTimeScale } from './use-reduced-motion'
 
 interface ChangingWordsProps {
@@ -110,7 +110,7 @@ export function ChangingWords({
 }
 
 export function ProgressRing({ progress, color, label }: ProgressRingProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const timeScale = useTimeScale()
   const shownProgress = keepProgressInRange(progress)
   const [filledShare, setFilledShare] = useState(shownProgress)
@@ -161,14 +161,14 @@ export function ProgressRing({ progress, color, label }: ProgressRingProps) {
           cx={RING_CENTER}
           cy={RING_CENTER}
           r={RING_RADIUS}
-          stroke={theme.viewerControlPressed}
+          stroke={design.viewerControlPressed}
           strokeWidth={RING_STROKE}
         />
         <Circle
           cx={RING_CENTER}
           cy={RING_CENTER}
           r={RING_RADIUS}
-          stroke={pickRingColor(color, theme)}
+          stroke={pickRingColor(color, design)}
           strokeDasharray={RING_LENGTH}
           strokeDashoffset={RING_LENGTH * (1 - filledShare)}
           strokeLinecap="round"
@@ -181,13 +181,13 @@ export function ProgressRing({ progress, color, label }: ProgressRingProps) {
 
 function pickRingColor(
   color: ColorToken | string | undefined,
-  theme: Theme,
+  design: Design,
 ): string {
   if (color == null) {
-    return theme.viewerInk
+    return design.viewerInk
   }
 
-  return readThemeColor(color, theme)
+  return readDesignColor(color, design)
 }
 
 const WORDS_LIFT = 5

@@ -1,3 +1,5 @@
+import { useState } from 'react'
+import { StyleSheet, Text } from 'react-native'
 import {
   ContextMenu,
   ContextMenuCheckboxItem,
@@ -6,10 +8,8 @@ import {
   ContextMenuLabel,
   ContextMenuSeparator,
   ContextMenuTrigger,
-} from 'base-native/context-menu'
-import { theme } from 'base-native/theme'
-import { useState } from 'react'
-import { StyleSheet, Text } from 'react-native'
+} from 'touchmade/context-menu'
+import { design } from 'touchmade/design'
 import copy from '@/copy/context-menu.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
@@ -66,15 +66,15 @@ const looks = StyleSheet.create({
   trigger: {
     width: '100%',
     justifyContent: 'center',
-    minHeight: theme.controlHeightLarge,
-    paddingHorizontal: theme.buttonPaddingSmall,
+    minHeight: design.controlHeightLarge,
+    paddingHorizontal: design.buttonPaddingSmall,
     borderWidth: triggerBorderWidth,
-    borderColor: theme.border,
-    borderRadius: theme.radiusMedium,
-    backgroundColor: theme.background,
+    borderColor: design.border,
+    borderRadius: design.radiusMedium,
+    backgroundColor: design.background,
   },
   triggerLabel: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
+    color: design.foreground,
+    fontSize: design.labelSize,
   },
 })

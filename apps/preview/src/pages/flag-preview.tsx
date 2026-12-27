@@ -1,11 +1,10 @@
+import { StyleSheet, View } from 'react-native'
 import {
   Flag,
   type FlagShape,
   type FlagSize,
   listFlagCodes,
-} from 'base-native/flag'
-
-import { StyleSheet, View } from 'react-native'
+} from 'touchmade/flag'
 import copy from '@/copy/flag.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 

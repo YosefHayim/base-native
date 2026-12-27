@@ -1,3 +1,4 @@
+import { StyleSheet } from 'react-native'
 import {
   Trace,
   TraceCollapsible,
@@ -7,8 +8,7 @@ import {
   TraceIcon,
   TraceLine,
   TraceTitle,
-} from 'base-native/trace'
-import { StyleSheet } from 'react-native'
+} from 'touchmade/trace'
 
 import copy from '@/copy/trace.json'
 

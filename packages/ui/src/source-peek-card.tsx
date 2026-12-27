@@ -21,6 +21,8 @@ import {
   type ViewStyle,
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { type Direction, useDirection } from './direction'
 import { ChevronLeftMark, ChevronRightMark } from './marks'
 import { canUseNativeDriver } from './native-driver'
@@ -37,8 +39,6 @@ import {
 } from './source-peek-rules'
 import { useModalSize } from './status-bar-height'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 
 // React Native's View types omit inert. React Native Web gives it to the element,
@@ -145,7 +145,7 @@ export function SourcePeekCard({
   onSourcePress,
 }: SourcePeekCardProps) {
   const cardView = useRef<ViewInstance | null>(null)
-  const theme = useTheme()
+  const design = useDesign()
   const looks = useLooks(describeLooks)
   const screen = useModalSize()
   const isRightToLeft = useIsRightToLeft()
@@ -244,7 +244,7 @@ export function SourcePeekCard({
             growth,
             chip,
             card,
-            cardRadius: theme.radiusPanel,
+            cardRadius: design.radiusPanel,
           }),
         ]}
         tabIndex={-1}
@@ -371,7 +371,7 @@ function PeekPage({
   openLabel,
   onSourcePress,
 }: PeekPageProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const looks = useLooks(describeLooks)
   const isRightToLeft = useIsRightToLeft()
 
@@ -420,7 +420,7 @@ function PeekPage({
             <Svg fill="none" height={14} viewBox="0 0 24 24" width={14}>
               <Path
                 d="M7 17 17 7M8.5 7H17v8.5"
-                stroke={theme.primaryInk}
+                stroke={design.primaryInk}
                 strokeLinecap="round"
                 strokeLinejoin="round"
                 strokeWidth={2.2}
@@ -677,7 +677,7 @@ function useIsRightToLeft(): boolean {
   return I18nManager.getConstants().isRTL
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   // On the web, words inside a sentence borrow its font, and the card stands in
   // one. A headline's or a code font would not suit it.
   const font = Platform.select({ web: { fontFamily: 'System' } })
@@ -690,14 +690,14 @@ function describeLooks(theme: Theme) {
       position: 'absolute',
       overflow: 'hidden',
       borderWidth: EDGE_WIDTH,
-      borderColor: theme.border,
+      borderColor: design.border,
       borderCurve: 'continuous',
-      backgroundColor: theme.background,
-      boxShadow: theme.panelShadow,
+      backgroundColor: design.background,
+      boxShadow: design.panelShadow,
     },
     chipColor: {
       ...StyleSheet.absoluteFill,
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
       pointerEvents: 'none',
     },
     pagesPlace: {
@@ -724,12 +724,12 @@ function describeLooks(theme: Theme) {
       height: 22,
       alignItems: 'center',
       justifyContent: 'center',
-      borderRadius: Math.min(theme.radiusMedium, 6),
-      backgroundColor: theme.primary,
+      borderRadius: Math.min(design.radiusMedium, 6),
+      backgroundColor: design.primary,
     },
     siteLetter: {
       ...font,
-      color: theme.primaryForeground,
+      color: design.primaryForeground,
       fontSize: 12,
       fontWeight: '700',
       lineHeight: 22,
@@ -737,21 +737,21 @@ function describeLooks(theme: Theme) {
     siteName: {
       ...font,
       flexShrink: 1,
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 13,
       fontWeight: '500',
       lineHeight: 18,
     },
     quote: {
       ...font,
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 16,
       fontWeight: '400',
       letterSpacing: -0.1,
       lineHeight: 25,
     },
     markedWords: {
-      color: theme.foreground,
+      color: design.foreground,
     },
     marker: {
       borderRadius: 3,
@@ -769,14 +769,14 @@ function describeLooks(theme: Theme) {
     },
     title: {
       ...font,
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 13,
       fontWeight: '500',
       lineHeight: 18,
     },
     date: {
       ...font,
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 12,
       fontWeight: '400',
       lineHeight: 17,
@@ -788,7 +788,7 @@ function describeLooks(theme: Theme) {
     },
     openWords: {
       ...font,
-      color: theme.primaryInk,
+      color: design.primaryInk,
       fontSize: 13,
       fontWeight: '600',
       lineHeight: 17,
@@ -806,7 +806,7 @@ function describeLooks(theme: Theme) {
     pageCount: {
       ...font,
       marginEnd: 4,
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 12,
       fontVariant: ['tabular-nums'],
       fontWeight: '400',
@@ -818,7 +818,7 @@ function describeLooks(theme: Theme) {
       height: ARROW_SIDE,
       alignItems: 'center',
       justifyContent: 'center',
-      borderRadius: theme.radiusMedium,
+      borderRadius: design.radiusMedium,
     },
     arrowAtEnd: {
       opacity: 0.3,

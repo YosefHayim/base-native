@@ -1,4 +1,4 @@
-import { Kbd, KbdGroup } from 'base-native/kbd'
+import { Kbd, KbdGroup } from 'touchmade/kbd'
 
 import copy from '@/copy/kbd.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

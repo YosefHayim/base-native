@@ -1,4 +1,4 @@
-import { Flock } from 'base-native/flock'
+import { Flock } from 'touchmade/flock'
 
 import copy from '@/copy/flock.json'
 
@@ -11,7 +11,7 @@ export const flockPlayground = createPlayground({
   control: Flock,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/flock': { Flock },
+    'touchmade/flock': { Flock },
   },
   start: (
     <Flock

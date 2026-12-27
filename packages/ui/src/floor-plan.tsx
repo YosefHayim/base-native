@@ -7,6 +7,8 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { PlanGround, PlanWalls, RoomLight } from './floor-plan-drawing'
 import {
   type Area,
@@ -24,8 +26,6 @@ import {
 } from './floor-plan-geometry'
 import { PlanTables } from './floor-plan-tables'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 import { useWords } from './use-words'
 
 // React Native's View types omit dir. React Native Web forwards it to the element.
@@ -495,14 +495,14 @@ const SMALLEST_PRESS_SIDE = 44
 const TOP_ROOM_LAYER = 100
 const NAME_PADDING = 7
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     frame: {
       width: '100%',
       zIndex: 0,
     },
     disabled: {
-      opacity: theme.disabledOpacity,
+      opacity: design.disabledOpacity,
     },
     place: {
       position: 'absolute',
@@ -520,7 +520,7 @@ function describeLooks(theme: Theme) {
       flexShrink: 0,
       alignItems: 'center',
       justifyContent: 'center',
-      borderRadius: theme.radiusMedium,
+      borderRadius: design.radiusMedium,
     },
     pressAreaWithTables: {
       alignItems: 'flex-start',
@@ -544,14 +544,14 @@ function describeLooks(theme: Theme) {
     plate: {
       paddingHorizontal: NAME_PADDING,
       paddingVertical: 2,
-      borderRadius: theme.radiusMedium,
+      borderRadius: design.radiusMedium,
       borderCurve: 'continuous',
     },
     chosenPlate: {
-      backgroundColor: theme.primary,
+      backgroundColor: design.primary,
     },
     label: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 12,
       fontWeight: '600',
       letterSpacing: -0.1,
@@ -559,14 +559,14 @@ function describeLooks(theme: Theme) {
       textAlign: 'center',
     },
     chosenLabel: {
-      color: theme.primaryForeground,
+      color: design.primaryForeground,
     },
     closedLabel: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
     },
     description: {
       paddingHorizontal: NAME_PADDING,
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 11,
       fontVariant: ['tabular-nums'],
       lineHeight: 14,

@@ -22,12 +22,12 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Icon, type IconName } from './icon'
 import { useModalRoom } from './modal-room'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useControlledOpen } from './use-controlled-open'
 import { useFadeScale, useTimeScale } from './use-reduced-motion'
 
@@ -183,7 +183,7 @@ export function stepPicturePlace(
 
 function ViewerControl({ label, mark, isQuiet, onPress }: ViewerControlProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
 
   function handlePress() {
     if (isQuiet) {
@@ -211,12 +211,12 @@ function ViewerControl({ label, mark, isQuiet, onPress }: ViewerControlProps) {
       accessibilityRole="button"
       accessibilityState={{ disabled: isQuiet }}
       disabled={isQuiet}
-      hitSlop={theme.actionGap}
+      hitSlop={design.actionGap}
       onPress={handlePress}
       style={pickLook}
     >
       <Icon
-        color={theme.viewerInk}
+        color={design.viewerInk}
         height={VIEWER_MARK_SIZE}
         name={mark}
         width={VIEWER_MARK_SIZE}
@@ -726,34 +726,34 @@ export function ImageViewer({
 // Weaker than other disabled controls: on black, half strength still looks ready.
 const QUIET_CONTROL_OPACITY = 0.3
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     screen: {
       flex: 1,
-      backgroundColor: theme.viewerBackground,
+      backgroundColor: design.viewerBackground,
     },
     frame: {
       alignSelf: 'stretch',
       width: '100%',
       height: FRAME_HEIGHT,
-      borderRadius: theme.radiusLarge,
+      borderRadius: design.radiusLarge,
       overflow: 'hidden',
-      backgroundColor: theme.viewerBackground,
+      backgroundColor: design.viewerBackground,
     },
     stage: {
       flex: 1,
-      backgroundColor: theme.viewerBackground,
+      backgroundColor: design.viewerBackground,
     },
     topBar: {
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'space-between',
-      padding: theme.buttonPaddingSmall,
-      gap: theme.actionGap,
+      padding: design.buttonPaddingSmall,
+      gap: design.actionGap,
     },
     placeCaption: {
-      color: theme.viewerInk,
-      fontSize: theme.labelSize,
+      color: design.viewerInk,
+      fontSize: design.labelSize,
       fontWeight: '600',
     },
     pictureWell: {
@@ -773,49 +773,49 @@ function describeLooks(theme: Theme) {
     },
     captionLine: {
       position: 'absolute',
-      start: theme.dialogGap,
-      end: theme.dialogGap,
-      bottom: theme.dialogGap,
+      start: design.dialogGap,
+      end: design.dialogGap,
+      bottom: design.dialogGap,
       alignItems: 'center',
     },
     captionPlate: {
-      paddingVertical: theme.captionGap,
-      paddingHorizontal: theme.buttonPaddingSmall,
-      borderRadius: theme.radiusMedium,
-      backgroundColor: theme.scrim,
+      paddingVertical: design.captionGap,
+      paddingHorizontal: design.buttonPaddingSmall,
+      borderRadius: design.radiusMedium,
+      backgroundColor: design.scrim,
       alignItems: 'center',
     },
     caption: {
-      color: theme.viewerInk,
-      fontSize: theme.titleSize,
+      color: design.viewerInk,
+      fontSize: design.titleSize,
       fontWeight: '600',
     },
     bottomBar: {
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'center',
-      paddingVertical: theme.buttonPaddingSmall,
-      paddingHorizontal: theme.captionGap,
-      gap: theme.captionGap,
+      paddingVertical: design.buttonPaddingSmall,
+      paddingHorizontal: design.captionGap,
+      gap: design.captionGap,
     },
     control: {
-      width: theme.controlHeight,
-      height: theme.controlHeight,
-      borderRadius: theme.radiusMedium,
-      backgroundColor: theme.viewerControl,
+      width: design.controlHeight,
+      height: design.controlHeight,
+      borderRadius: design.radiusMedium,
+      backgroundColor: design.viewerControl,
       alignItems: 'center',
       justifyContent: 'center',
       flexShrink: 0,
     },
     controlPressed: {
-      backgroundColor: theme.viewerControlPressed,
+      backgroundColor: design.viewerControlPressed,
     },
     quiet: {
       opacity: QUIET_CONTROL_OPACITY,
     },
     zoomCaption: {
-      color: theme.viewerInk,
-      fontSize: theme.labelSize,
+      color: design.viewerInk,
+      fontSize: design.labelSize,
       fontWeight: '600',
       textAlign: 'center',
       flexShrink: 0,

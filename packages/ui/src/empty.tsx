@@ -6,10 +6,10 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 
 type EmptyMediaVariant = 'default' | 'icon'
 
@@ -109,24 +109,24 @@ export function EmptyContent({ children, style }: EmptyContentProps) {
 const emptyBorderWidth = 1
 const EMPTY_MEDIA_ICON_SIZE = 40
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     empty: {
       flexDirection: 'column',
       alignItems: 'center',
       justifyContent: 'center',
-      gap: theme.dialogGap,
+      gap: design.dialogGap,
       width: '100%',
-      padding: theme.dialogPadding,
+      padding: design.dialogPadding,
       borderWidth: emptyBorderWidth,
       borderStyle: 'dashed',
-      borderColor: theme.border,
-      borderRadius: theme.radiusLarge,
+      borderColor: design.border,
+      borderRadius: design.radiusLarge,
     },
     header: {
       flexDirection: 'column',
       alignItems: 'center',
-      gap: theme.actionGap,
+      gap: design.actionGap,
       width: '100%',
     },
     mediaIcon: {
@@ -134,26 +134,26 @@ function describeLooks(theme: Theme) {
       height: EMPTY_MEDIA_ICON_SIZE,
       alignItems: 'center',
       justifyContent: 'center',
-      borderRadius: theme.radiusMedium,
-      backgroundColor: theme.secondary,
+      borderRadius: design.radiusMedium,
+      backgroundColor: design.secondary,
     },
     title: {
       alignSelf: 'stretch',
-      color: theme.foreground,
-      fontSize: theme.titleSize,
+      color: design.foreground,
+      fontSize: design.titleSize,
       fontWeight: '500',
       textAlign: 'center',
     },
     description: {
       alignSelf: 'stretch',
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
       textAlign: 'center',
     },
     content: {
       flexDirection: 'column',
       alignItems: 'center',
-      gap: theme.dialogGap,
+      gap: design.dialogGap,
       width: '100%',
     },
   })

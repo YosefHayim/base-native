@@ -130,8 +130,8 @@ export function createDocsStyleSheet(): string {
     ':where(:focus-visible){outline-offset:2px}',
     'input:focus-visible,textarea:focus-visible{outline:none}',
     'body{-webkit-font-smoothing:antialiased}',
-    // Keeps what the keyboard reaches below the settings bar of the theme page.
-    '#theme-result *{scroll-margin-top:160px}',
+    // Keeps what the keyboard reaches below the settings bar of the design page.
+    '#design-result *{scroll-margin-top:160px}',
     // React Native styles have no blur, sticky, clip, mask or balanced lines.
     '#docs-top-bar{backdrop-filter:blur(16px)}',
     '#front-page *{scroll-margin-block:80px}',
@@ -141,7 +141,7 @@ export function createDocsStyleSheet(): string {
     '#front-platforms:not(:has(+ #front-platforms-end)){visibility:hidden}',
     '#front-wall-section{overflow:clip}',
     '#front-wall{mask-image:linear-gradient(#000 82%,transparent 98%)}',
-    '#front-theme-bar{position:sticky;bottom:24px}',
+    '#front-design-bar{position:sticky;bottom:24px}',
     // The built page must already look right, before a script knows the window.
     '@media (width < 1240px){#page-links-column{display:none}}',
     '@media (width >= 1240px){#component-page{justify-content:flex-start}}',

@@ -1,5 +1,5 @@
-import { SplitButton } from 'base-native/split-button'
 import { StyleSheet } from 'react-native'
+import { SplitButton } from 'touchmade/split-button'
 
 import copy from '@/copy/split-button.json'
 

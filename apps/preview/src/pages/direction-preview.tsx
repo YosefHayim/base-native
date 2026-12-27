@@ -1,9 +1,3 @@
-import {
-  type Direction,
-  DirectionProvider,
-  useDirection,
-} from 'base-native/direction'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import {
   Pressable,
@@ -13,6 +7,12 @@ import {
   type TextStyle,
   View,
 } from 'react-native'
+import { design } from 'touchmade/design'
+import {
+  type Direction,
+  DirectionProvider,
+  useDirection,
+} from 'touchmade/direction'
 import copy from '@/copy/direction.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
@@ -142,47 +142,47 @@ const hairlineWidth = 1
 const looks = StyleSheet.create({
   stack: {
     width: '100%',
-    gap: theme.dialogGap,
+    gap: design.dialogGap,
   },
   choices: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: theme.actionGap,
+    gap: design.actionGap,
   },
   choice: {
-    minHeight: theme.controlHeight,
-    paddingHorizontal: theme.buttonPaddingHorizontal,
-    borderRadius: theme.radiusMedium,
+    minHeight: design.controlHeight,
+    paddingHorizontal: design.buttonPaddingHorizontal,
+    borderRadius: design.radiusMedium,
     borderWidth: hairlineWidth,
-    borderColor: theme.border,
-    backgroundColor: theme.background,
+    borderColor: design.border,
+    backgroundColor: design.background,
     alignItems: 'center',
     justifyContent: 'center',
   },
   choicePicked: {
-    backgroundColor: theme.primary,
-    borderColor: theme.primary,
+    backgroundColor: design.primary,
+    borderColor: design.primary,
   },
   choiceLabel: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
+    color: design.foreground,
+    fontSize: design.labelSize,
   },
   choiceLabelPicked: {
-    color: theme.primaryForeground,
-    fontSize: theme.labelSize,
+    color: design.primaryForeground,
+    fontSize: design.labelSize,
   },
   frame: {
     alignSelf: 'stretch',
-    paddingVertical: theme.buttonPaddingSmall,
+    paddingVertical: design.buttonPaddingSmall,
     borderWidth: hairlineWidth,
-    borderColor: theme.border,
-    borderRadius: theme.radiusMedium,
+    borderColor: design.border,
+    borderRadius: design.radiusMedium,
   },
   line: {
     width: '100%',
-    paddingHorizontal: theme.fieldPaddingHorizontal,
-    color: theme.foreground,
-    fontSize: theme.bodySize,
+    paddingHorizontal: design.fieldPaddingHorizontal,
+    color: design.foreground,
+    fontSize: design.bodySize,
   },
   alignEnd: {
     textAlign: 'end',

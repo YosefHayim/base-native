@@ -1,5 +1,8 @@
-import { Button } from 'base-native/button'
-import { CheckMark } from 'base-native/check-mark'
+import { useState } from 'react'
+import { Pressable, StyleSheet, Text, View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { CheckMark } from 'touchmade/check-mark'
+import { design } from 'touchmade/design'
 import {
   Sheet,
   SheetBody,
@@ -7,10 +10,7 @@ import {
   SheetFooter,
   SheetHeader,
   SheetTitle,
-} from 'base-native/sheet'
-import { theme } from 'base-native/theme'
-import { useState } from 'react'
-import { Pressable, StyleSheet, Text, View } from 'react-native'
+} from 'touchmade/sheet'
 
 import copy from '@/copy/sheet.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
@@ -125,7 +125,7 @@ function ChosenMark({ isChosen }: { isChosen: boolean }) {
     return null
   }
 
-  return <CheckMark color={theme.foreground} />
+  return <CheckMark color={design.foreground} />
 }
 
 function pickTriggerLabel(bookedCafe: string): string {
@@ -142,25 +142,25 @@ const looks = StyleSheet.create({
     minHeight: 104,
   },
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
     letterSpacing: -0.4,
   },
   line: {
     marginTop: 8,
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 15,
     lineHeight: 22,
   },
   booked: {
     marginTop: 8,
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 15,
     fontWeight: '500',
   },
   muted: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
   },
   cafe: {
@@ -169,14 +169,14 @@ const looks = StyleSheet.create({
     gap: 12,
     minHeight: 60,
     borderBottomWidth: 1,
-    borderBottomColor: theme.border,
+    borderBottomColor: design.border,
   },
   cafeWords: {
     flex: 1,
     gap: 2,
   },
   cafeName: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 15,
     fontWeight: '500',
   },

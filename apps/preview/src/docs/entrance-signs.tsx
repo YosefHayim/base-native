@@ -1,6 +1,6 @@
-import type { EntrancePreset } from 'base-native/entrance'
 import type { ReactNode } from 'react'
 import Svg, { Circle, G, Path, Rect } from 'react-native-svg'
+import type { EntrancePreset } from 'touchmade/entrance'
 
 const FAINT = 0.38
 

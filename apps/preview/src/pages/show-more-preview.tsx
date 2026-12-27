@@ -1,6 +1,6 @@
-import { ShowMore } from 'base-native/show-more'
-import { theme } from 'base-native/theme'
 import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { ShowMore } from 'touchmade/show-more'
 
 import copy from '@/copy/show-more.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
@@ -52,7 +52,7 @@ export function ShowMorePreview() {
       <SampleGroup note={copy.colorNote} title={copy.colorTitle}>
         <SampleCase api={copy.colorApi} name={copy.colorName} span="half">
           <View style={looks.card}>
-            <ShowMore entrance="none" fadeColor={theme.secondary}>
+            <ShowMore entrance="none" fadeColor={design.secondary}>
               {copy.colorWords}
             </ShowMore>
           </View>
@@ -78,23 +78,23 @@ const looks = StyleSheet.create({
   card: {
     width: '100%',
     padding: 16,
-    borderRadius: theme.radiusExtraLarge,
+    borderRadius: design.radiusExtraLarge,
     borderCurve: 'continuous',
-    backgroundColor: theme.secondary,
+    backgroundColor: design.secondary,
   },
   ingredient: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     paddingVertical: 8,
     borderBottomWidth: 1,
-    borderBottomColor: theme.border,
+    borderBottomColor: design.border,
   },
   ingredientWords: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 14,
   },
   amount: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 14,
   },
 })

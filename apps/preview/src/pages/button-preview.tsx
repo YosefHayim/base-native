@@ -1,7 +1,7 @@
-import { Button, type ButtonSize, type ButtonVariant } from 'base-native/button'
-import { Icon } from 'base-native/icon'
-import { theme } from 'base-native/theme'
 import { StyleSheet, View } from 'react-native'
+import { Button, type ButtonSize, type ButtonVariant } from 'touchmade/button'
+import { design } from 'touchmade/design'
+import { Icon } from 'touchmade/icon'
 
 import copy from '@/copy/button.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
@@ -211,7 +211,7 @@ const looks = StyleSheet.create({
   pair: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: theme.actionGap,
+    gap: design.actionGap,
   },
 })
 

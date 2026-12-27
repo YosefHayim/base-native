@@ -1,5 +1,5 @@
-import { ItemDescription, ItemTitle } from 'base-native/item'
-import { ScratchCard } from 'base-native/scratch-card'
+import { ItemDescription, ItemTitle } from 'touchmade/item'
+import { ScratchCard } from 'touchmade/scratch-card'
 
 import copy from '@/copy/scratch-card.json'
 
@@ -14,8 +14,8 @@ export const scratchCardPlayground = createPlayground({
   control: ScratchCard,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/scratch-card': { ScratchCard },
-    'base-native/item': { ItemDescription, ItemTitle },
+    'touchmade/scratch-card': { ScratchCard },
+    'touchmade/item': { ItemDescription, ItemTitle },
   },
   start: (
     <ScratchCard

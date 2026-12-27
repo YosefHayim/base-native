@@ -24,9 +24,9 @@
   "searchRan": "Search ran.",
   "addRan": "Add ran.",
   "moreRan": "More ran.",
-  "installCommand": "npx base-native add speed-dial",
-  "manualImport": "import { SpeedDial } from 'base-native/speed-dial'",
-  "codeSample": "import { SpeedDial } from 'base-native/speed-dial'\n\nexport function SpeedDialSample() {\n  return (\n    <SpeedDial\n      buttons={[\n        { id: 'search', icon: 'search', label: 'Search' },\n        { id: 'add', icon: 'plus', label: 'Add' },\n        { id: 'more', icon: 'ellipsis', label: 'More' },\n      ]}\n      openLabel=\"Open the speed dial\"\n      closeLabel=\"Close the speed dial\"\n    />\n  )\n}",
+  "installCommand": "npx touchmade add speed-dial",
+  "manualImport": "import { SpeedDial } from 'touchmade/speed-dial'",
+  "codeSample": "import { SpeedDial } from 'touchmade/speed-dial'\n\nexport function SpeedDialSample() {\n  return (\n    <SpeedDial\n      buttons={[\n        { id: 'search', icon: 'search', label: 'Search' },\n        { id: 'add', icon: 'plus', label: 'Add' },\n        { id: 'more', icon: 'ellipsis', label: 'More' },\n      ]}\n      openLabel=\"Open the speed dial\"\n      closeLabel=\"Close the speed dial\"\n    />\n  )\n}",
   "api": [
     {
       "name": "buttons",
@@ -66,7 +66,7 @@
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the theme, or else rise. Plays when it mounts."
+      "notes": "Default: the design, or else rise. Plays when it mounts."
     }
   ]
 }

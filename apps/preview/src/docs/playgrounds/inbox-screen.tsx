@@ -1,4 +1,4 @@
-import { InboxScreen } from 'base-native/inbox-screen'
+import { InboxScreen } from 'touchmade/inbox-screen'
 
 import copy from '@/copy/inbox-screen.json'
 import en from '@/en.json'
@@ -14,7 +14,7 @@ const opensScreen = {
 export const inboxScreenPlayground = createPlayground({
   control: InboxScreen,
   apiRows: copy.api,
-  importsByPath: { 'base-native/inbox-screen': { InboxScreen } },
+  importsByPath: { 'touchmade/inbox-screen': { InboxScreen } },
   isScreen: true,
   start: (
     <InboxScreen

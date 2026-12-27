@@ -1,8 +1,8 @@
-import { Button } from 'base-native/button'
-import { ProgressSteps } from 'base-native/progress-steps'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text } from 'react-native'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
+import { ProgressSteps } from 'touchmade/progress-steps'
 
 import copy from '@/copy/progress-steps.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
@@ -64,7 +64,7 @@ export function ProgressStepsShowcase() {
 
 const looks = StyleSheet.create({
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
     letterSpacing: -0.4,

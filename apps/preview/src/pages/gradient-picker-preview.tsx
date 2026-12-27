@@ -1,4 +1,4 @@
-import { GradientPicker } from 'base-native/gradient-picker'
+import { GradientPicker } from 'touchmade/gradient-picker'
 import copy from '@/copy/gradient-picker.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 

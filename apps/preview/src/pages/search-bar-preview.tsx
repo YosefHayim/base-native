@@ -1,7 +1,7 @@
-import { SearchBar, type SearchBarSize } from 'base-native/search-bar'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { SearchBar, type SearchBarSize } from 'touchmade/search-bar'
 
 import copy from '@/copy/search-bar.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
@@ -166,11 +166,11 @@ const looks = StyleSheet.create({
     minHeight: 104,
   },
   recentTitle: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
   },
   recentSearch: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 15,
   },
 })

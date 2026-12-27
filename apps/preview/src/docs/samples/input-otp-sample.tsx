@@ -1,12 +1,12 @@
+import { StyleSheet, View } from 'react-native'
+import { design } from 'touchmade/design'
 import {
   InputOTP,
   InputOTPGroup,
   InputOTPSeparator,
   InputOTPSlot,
-} from 'base-native/input-otp'
-import { Label } from 'base-native/label'
-import { theme } from 'base-native/theme'
-import { StyleSheet, View } from 'react-native'
+} from 'touchmade/input-otp'
+import { Label } from 'touchmade/label'
 
 import copy from '@/copy/input-otp.json'
 
@@ -35,7 +35,7 @@ export function InputOtpSample() {
 const looks = StyleSheet.create({
   code: {
     alignItems: 'flex-start',
-    gap: theme.captionGap,
+    gap: design.captionGap,
   },
 })
 
@@ -45,11 +45,12 @@ function showCodePlace(codePlace: CodePlace) {
 
 // The control sets a font size and no line height. The system font adds 3.
 const systemLineExtra = 3
-const labelLineHeight = theme.labelSize + systemLineExtra
+const labelLineHeight = design.labelSize + systemLineExtra
 const codeLength = 6
 const separatorWidth = 16
-const otpSampleWidth = theme.controlHeight * codeLength + separatorWidth
-const otpSampleHeight = labelLineHeight + theme.captionGap + theme.controlHeight
+const otpSampleWidth = design.controlHeight * codeLength + separatorWidth
+const otpSampleHeight =
+  labelLineHeight + design.captionGap + design.controlHeight
 
 const openingPlaces: readonly CodePlace[] = [
   { place: 0 },

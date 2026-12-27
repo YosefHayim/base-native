@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { DirectionProvider } from 'base-native/direction'
-import { InboxScreen } from 'base-native/inbox-screen'
 import { StyleSheet, View } from 'react-native'
 import { expect, fn, waitFor } from 'storybook/test'
+import { DirectionProvider } from 'touchmade/direction'
+import { InboxScreen } from 'touchmade/inbox-screen'
 
 import { exampleConversations, InboxExample } from '@/docs/inbox-example'
 

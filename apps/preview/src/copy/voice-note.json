@@ -19,9 +19,9 @@
   "reviewApi": "defaultState=\"review\"",
   "noteName": "Received note",
   "noteApi": "layout=\"note\"",
-  "installCommand": "npx base-native add voice-note",
-  "manualImport": "import { VoiceNote } from 'base-native/voice-note'",
-  "codeSample": "import { VoiceNote } from 'base-native/voice-note'\nimport { useState } from 'react'\n\nexport function VoiceReply() {\n  const [levels, setLevels] = useState<number[]>([])\n  const [seconds, setSeconds] = useState(0)\n\n  function startRecorder() {\n    // Start your recorder here and feed it into setLevels and setSeconds.\n    setLevels([])\n    setSeconds(0)\n  }\n\n  return <VoiceNote levels={levels} onStart={startRecorder} seconds={seconds} />\n}",
+  "installCommand": "npx touchmade add voice-note",
+  "manualImport": "import { VoiceNote } from 'touchmade/voice-note'",
+  "codeSample": "import { useState } from 'react'\nimport { VoiceNote } from 'touchmade/voice-note'\n\nexport function VoiceReply() {\n  const [levels, setLevels] = useState<number[]>([])\n  const [seconds, setSeconds] = useState(0)\n\n  function startRecorder() {\n    // Start your recorder here and feed it into setLevels and setSeconds.\n    setLevels([])\n    setSeconds(0)\n  }\n\n  return <VoiceNote levels={levels} onStart={startRecorder} seconds={seconds} />\n}",
   "api": [
     {
       "name": "levels",
@@ -101,7 +101,7 @@
     {
       "name": "numberEffect",
       "kind": "none | roll | slide | flip | fade | bounce | count",
-      "notes": "How the time moves when it changes. Default: the theme, or else none."
+      "notes": "How the time moves when it changes. Default: the design, or else none."
     },
     {
       "name": "style",

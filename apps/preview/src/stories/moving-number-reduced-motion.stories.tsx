@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { Dial } from 'base-native/dial'
 import { AccessibilityInfo } from 'react-native'
 import { expect, spyOn } from 'storybook/test'
+import { Dial } from 'touchmade/dial'
 
 const settingArrivesWithin = 100
 

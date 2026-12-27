@@ -1,3 +1,5 @@
+import { Fragment, useState } from 'react'
+import { Pressable, StyleSheet, Text, View } from 'react-native'
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -5,10 +7,8 @@ import {
   BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator,
-} from 'base-native/breadcrumb'
-import { theme } from 'base-native/theme'
-import { Fragment, useState } from 'react'
-import { Pressable, StyleSheet, Text, View } from 'react-native'
+} from 'touchmade/breadcrumb'
+import { design } from 'touchmade/design'
 
 import copy from '@/copy/breadcrumb.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
@@ -103,18 +103,18 @@ const looks = StyleSheet.create({
     minHeight: 132,
   },
   folder: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 15,
     fontWeight: '600',
     paddingVertical: 12,
   },
   file: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 15,
     paddingVertical: 12,
   },
   lineAbove: {
     borderTopWidth: 1,
-    borderTopColor: theme.border,
+    borderTopColor: design.border,
   },
 })

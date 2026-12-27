@@ -1,8 +1,8 @@
-import { BrandIcon, type BrandIconName } from 'base-native/brand-icon'
-import { Button } from 'base-native/button'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { BrandIcon, type BrandIconName } from 'touchmade/brand-icon'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
 
 import copy from '@/copy/brand-icon.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
@@ -76,7 +76,7 @@ function ConnectButton({ isConnected, onPress }: ConnectButtonProps) {
 
 const looks = StyleSheet.create({
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
   },
@@ -87,7 +87,7 @@ const looks = StyleSheet.create({
   },
   name: {
     flex: 1,
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 15,
   },
 })

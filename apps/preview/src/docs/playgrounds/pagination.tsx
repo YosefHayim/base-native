@@ -1,4 +1,4 @@
-import { PaginationNumbered } from 'base-native/pagination'
+import { PaginationNumbered } from 'touchmade/pagination'
 
 import copy from '@/copy/pagination.json'
 
@@ -12,7 +12,7 @@ const pageLabels = [copy.pageOne, copy.pageTwo, copy.pageThree, copy.pageTen]
 export const paginationPlayground = createPlayground({
   control: PaginationNumbered,
   apiRows: copy.api,
-  importsByPath: { 'base-native/pagination': { PaginationNumbered } },
+  importsByPath: { 'touchmade/pagination': { PaginationNumbered } },
   start: (
     <PaginationNumbered
       currentLabel={copy.pageTwo}

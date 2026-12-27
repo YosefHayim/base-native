@@ -1,4 +1,4 @@
-import { CartScreen } from 'base-native/cart-screen'
+import { CartScreen } from 'touchmade/cart-screen'
 
 import shop from '@/copy/buying-flow.json'
 import copy from '@/copy/cart-screen.json'
@@ -32,7 +32,7 @@ const refuseCheckout = exampleApp.saysNo({ message: copy.refused })
 export const cartScreenPlayground = createPlayground({
   control: CartScreen,
   apiRows: copy.api,
-  importsByPath: { 'base-native/cart-screen': { CartScreen } },
+  importsByPath: { 'touchmade/cart-screen': { CartScreen } },
   isScreen: true,
   start: (
     <CartScreen

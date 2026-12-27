@@ -1,6 +1,6 @@
-import { Button } from 'base-native/button'
-import { SavingsJar } from 'base-native/savings-jar'
 import { View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { SavingsJar } from 'touchmade/savings-jar'
 
 import copy from '@/copy/savings-jar.json'
 
@@ -17,8 +17,8 @@ export const savingsJarPlayground = createPlayground({
   control: SavingsJar,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/button': { Button },
-    'base-native/savings-jar': { SavingsJar },
+    'touchmade/button': { Button },
+    'touchmade/savings-jar': { SavingsJar },
     'react-native': { View },
   },
   start: (

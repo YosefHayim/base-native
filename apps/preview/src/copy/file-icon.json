@@ -41,9 +41,9 @@
   "mediumApi": "kind=\"pdf\"\nsize=\"md\"",
   "largeApi": "kind=\"pdf\"\nsize=\"lg\"",
   "extraLargeApi": "kind=\"pdf\"\nsize=\"xl\"",
-  "installCommand": "npx base-native add file-icon",
-  "manualImport": "import { FileIcon } from 'base-native/file-icon'",
-  "codeSample": "import { FileIcon } from 'base-native/file-icon'\n\nexport function FileIconSample() {\n  return <FileIcon kind=\"pdf\" />\n}",
+  "installCommand": "npx touchmade add file-icon",
+  "manualImport": "import { FileIcon } from 'touchmade/file-icon'",
+  "codeSample": "import { FileIcon } from 'touchmade/file-icon'\n\nexport function FileIconSample() {\n  return <FileIcon kind=\"pdf\" />\n}",
   "api": [
     {
       "name": "kind",
@@ -78,7 +78,7 @@
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the theme, or else rise. Plays when it mounts."
+      "notes": "Default: the design, or else rise. Plays when it mounts."
     }
   ],
   "showcaseFiles": [

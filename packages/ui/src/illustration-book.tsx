@@ -1,5 +1,5 @@
 import { Path } from 'react-native-svg'
-
+import { useDesign } from './design-provider'
 import {
   BLOCK_SIDE,
   COVER,
@@ -30,7 +30,6 @@ import {
   Moving,
   type SceneProps,
 } from './illustration-stage'
-import { useTheme } from './theme-provider'
 
 const BOOK_FOOT = { x: 141, y: 160 }
 const RIBBON_FOLD = { x: 129, y: 138.7 }
@@ -126,7 +125,7 @@ const refusedBook: Moves = {
 }
 
 function BookPicture({ accent, isDetailed, isRefused }: SceneProps) {
-  const theme = useTheme()
+  const design = useDesign()
   let answeringBook = hoppingBook
 
   if (isRefused) {
@@ -172,7 +171,7 @@ function BookPicture({ accent, isDetailed, isRefused }: SceneProps) {
           return (
             <Moving key={outline} story={moves}>
               <Drawing>
-                <Surface color={theme.border} light={light} path={outline} />
+                <Surface color={design.border} light={light} path={outline} />
               </Drawing>
             </Moving>
           )
@@ -187,13 +186,13 @@ interface PagesProps {
 }
 
 function Pages({ isDetailed }: PagesProps) {
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <>
-      <Surface color={theme.border} light={[0.1, -0.15]} path={LEFT_BLOCK} />
-      <Surface color={theme.border} light={[0.05, -0.2]} path={RIGHT_BLOCK} />
-      <Surface color={theme.border} light={[-0.2, -0.32]} path={BLOCK_SIDE} />
+      <Surface color={design.border} light={[0.1, -0.15]} path={LEFT_BLOCK} />
+      <Surface color={design.border} light={[0.05, -0.2]} path={RIGHT_BLOCK} />
+      <Surface color={design.border} light={[-0.2, -0.32]} path={BLOCK_SIDE} />
 
       {isDetailed && (
         <Path
@@ -206,13 +205,13 @@ function Pages({ isDetailed }: PagesProps) {
       )}
 
       <Surface
-        color={theme.border}
+        color={design.border}
         direction="across"
         light={[0.75, 0.7, 0.35, -0.06]}
         path={LEFT_PAGE}
       />
       <Surface
-        color={theme.border}
+        color={design.border}
         direction="across"
         light={[0.1, 0.6, 0.5, 0.3]}
         path={RIGHT_PAGE}

@@ -18,6 +18,8 @@ import { CartSums } from './cart-screen-sums'
 import { type CartWords, englishCartScreenWords } from './cart-screen-words'
 import { CouponField, type CouponFieldLabels } from './coupon-field'
 import type { Coupon } from './coupon-field-rules'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { cartScene } from './illustration-cart'
 import { useLocale } from './locale'
 import { writeMoney } from './money-text'
@@ -36,8 +38,6 @@ import {
 import { ScreenButton } from './screen-button'
 import { ScreenFrame, type ScreenInsets } from './screen-frame'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 import { type CheckCoupon, useCartCoupon } from './use-cart-coupon'
 import { type ScreenAnswer, useScreenSend } from './use-screen-send'
 import { useWords } from './use-words'
@@ -441,7 +441,7 @@ function readDeliveryCents(delivery: CartDelivery): number | null {
   }
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     // The first row has its own room above it.
     rows: {
@@ -451,7 +451,7 @@ function describeLooks(theme: Theme) {
       paddingTop: 12,
     },
     savedTitle: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 20,
       fontWeight: '700',
       letterSpacing: -0.4,
@@ -467,13 +467,13 @@ function describeLooks(theme: Theme) {
       gap: 16,
     },
     totalLabel: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 16,
       fontWeight: '600',
       lineHeight: 28,
     },
     totalAmount: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 22,
       fontVariant: ['tabular-nums'],
       fontWeight: '700',
@@ -484,7 +484,7 @@ function describeLooks(theme: Theme) {
       opacity: 0.4,
     },
     unchecked: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 14,
       lineHeight: 18,
     },

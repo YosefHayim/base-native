@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { Animated, Easing, StyleSheet, View } from 'react-native'
 import Svg, { Defs, LinearGradient, Path, Stop } from 'react-native-svg'
-
+import { useDesign } from './design-provider'
 import { EndlessMove } from './endless-move'
 import type { MoveStop } from './endless-move-stops'
 import { canUseNativeDriver } from './native-driver'
@@ -13,7 +13,6 @@ import {
   findSurfaceY,
   SHEET_WIDTH,
 } from './savings-jar-level'
-import { useTheme } from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'
 
 interface JarLiquidProps {
@@ -26,7 +25,7 @@ interface WaveProps extends JarLiquidProps {
 
 type LiquidMotion = ReturnType<typeof createLiquidMotion>
 
-// The light on the water is white in every theme.
+// The light on the water is white in every design.
 const SURFACE_LIGHT = '#ffffff'
 
 const INSIDE_LEFT = 34
@@ -176,7 +175,7 @@ export function JarLiquid({ liquid }: JarLiquidProps) {
 
 // The water line is the middle of this view, so it tilts and swells around it.
 function Wave({ liquid, place }: WaveProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const isMotionReduced = useReducedMotion()
   const depthId = `${useId()}-depth`
   const { period, height, tiltShare } = WAVES[place]
@@ -208,15 +207,15 @@ function Wave({ liquid, place }: WaveProps) {
         <Svg height={DEEPEST + WAVE_ROOM} width={width}>
           <Defs>
             <LinearGradient id={depthId} x1="0" x2="0" y1="0" y2="1">
-              <Stop offset="0" stopColor={theme.primary} stopOpacity={0.8} />
-              <Stop offset="0.6" stopColor={theme.primary} stopOpacity={1} />
+              <Stop offset="0" stopColor={design.primary} stopOpacity={0.8} />
+              <Stop offset="0.6" stopColor={design.primary} stopOpacity={1} />
             </LinearGradient>
           </Defs>
 
           {place == 'back' && (
             <Path
               d={`${surface} V${DEEPEST + WAVE_ROOM} H0 Z`}
-              fill={theme.primary}
+              fill={design.primary}
               fillOpacity={0.38}
             />
           )}
@@ -251,7 +250,7 @@ function pickDrift(place: 'back' | 'front', isMotionReduced: boolean) {
 }
 
 function Drop({ liquid }: JarLiquidProps) {
-  const theme = useTheme()
+  const design = useDesign()
 
   const falling = {
     transform: [
@@ -269,7 +268,7 @@ function Drop({ liquid }: JarLiquidProps) {
   return (
     <Animated.View style={[looks.drop, falling]}>
       <Svg height={DROP_HEIGHT} width={DROP_WIDTH}>
-        <Path d={DROP_SHAPE} fill={theme.primary} />
+        <Path d={DROP_SHAPE} fill={design.primary} />
         <Path
           d="M4 14 A3.4 3.4 0 0 0 5.4 18"
           fill="none"

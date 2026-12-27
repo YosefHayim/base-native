@@ -1,5 +1,5 @@
-import { CardWallet, type CardWalletCard } from 'base-native/card-wallet'
 import { Text, type TextStyle, View, type ViewStyle } from 'react-native'
+import { CardWallet, type CardWalletCard } from 'touchmade/card-wallet'
 
 import copy from '@/copy/card-wallet.json'
 
@@ -58,7 +58,7 @@ export const cardWalletPlayground = createPlayground({
   control: CardWallet,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/card-wallet': { CardWallet },
+    'touchmade/card-wallet': { CardWallet },
     'react-native': { Text, View },
   },
   start: (

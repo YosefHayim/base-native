@@ -1,4 +1,4 @@
-import { Button } from 'base-native/button'
+import { Button } from 'touchmade/button'
 import {
   Popover,
   PopoverAnchor,
@@ -6,7 +6,7 @@ import {
   PopoverDescription,
   PopoverHeader,
   PopoverTitle,
-} from 'base-native/popover'
+} from 'touchmade/popover'
 
 import copy from '@/copy/popover.json'
 
@@ -22,8 +22,8 @@ export const popoverPlayground = createPlayground({
   control: Popover,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/button': { Button },
-    'base-native/popover': {
+    'touchmade/button': { Button },
+    'touchmade/popover': {
       Popover,
       PopoverAnchor,
       PopoverContent,

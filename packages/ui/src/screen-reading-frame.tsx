@@ -8,11 +8,10 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Icon, type IconName } from './icon'
 import type { ScreenInsets } from './screen-frame'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import type { ReadingPlace } from './use-reading-place'
 import { useRightToLeft } from './use-right-to-left'
 
@@ -45,7 +44,7 @@ export function ScreenReadingFrame({
   insets,
   style,
 }: ScreenReadingFrameProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const looks = useLooks(describeLooks)
   const isRightToLeft = useRightToLeft()
   let backArrow: IconName = 'chevron-left'
@@ -79,7 +78,7 @@ export function ScreenReadingFrame({
               onPress={onBack}
             >
               <Icon
-                color={theme.foreground}
+                color={design.foreground}
                 height={24}
                 name={backArrow}
                 width={24}
@@ -127,11 +126,11 @@ const TOUCH_SIDE = 44
 const FOOTER_GAP = 16
 const WIDEST_TEXT = 560
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     screen: {
       flex: 1,
-      backgroundColor: theme.background,
+      backgroundColor: design.background,
     },
     bar: {
       height: 52,
@@ -160,11 +159,11 @@ function describeLooks(theme: Theme) {
     },
     track: {
       height: 2,
-      backgroundColor: theme.accent,
+      backgroundColor: design.accent,
     },
     read: {
       height: 2,
-      backgroundColor: theme.primaryInk,
+      backgroundColor: design.primaryInk,
     },
     room: {
       flex: 1,
@@ -179,7 +178,7 @@ function describeLooks(theme: Theme) {
     },
     footer: {
       borderTopWidth: StyleSheet.hairlineWidth,
-      borderColor: theme.border,
+      borderColor: design.border,
       paddingTop: 12,
       paddingHorizontal: 24,
     },

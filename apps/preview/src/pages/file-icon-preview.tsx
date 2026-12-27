@@ -1,11 +1,10 @@
+import { StyleSheet, View } from 'react-native'
 import {
   FileIcon,
   type FileIconSize,
   type FileIconVariant,
   listFileIconKinds,
-} from 'base-native/file-icon'
-
-import { StyleSheet, View } from 'react-native'
+} from 'touchmade/file-icon'
 import copy from '@/copy/file-icon.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 

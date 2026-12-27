@@ -1,9 +1,9 @@
 import type { ReactNode } from 'react'
 import { StyleSheet, View, type ViewStyle } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 
 export type BadgeVariant =
   'primary' | 'secondary' | 'destructive' | 'outline' | 'ghost' | 'link'
@@ -65,13 +65,13 @@ export function Badge({
   )
 }
 
-function describeLooks(theme: Theme) {
-  const defaultColors = pickBadgeColors('primary', theme)
-  const secondaryColors = pickBadgeColors('secondary', theme)
-  const destructiveColors = pickBadgeColors('destructive', theme)
-  const outlineColors = pickBadgeColors('outline', theme)
-  const ghostColors = pickBadgeColors('ghost', theme)
-  const linkColors = pickBadgeColors('link', theme)
+function describeLooks(design: Design) {
+  const defaultColors = pickBadgeColors('primary', design)
+  const secondaryColors = pickBadgeColors('secondary', design)
+  const destructiveColors = pickBadgeColors('destructive', design)
+  const outlineColors = pickBadgeColors('outline', design)
+  const ghostColors = pickBadgeColors('ghost', design)
+  const linkColors = pickBadgeColors('link', design)
 
   const looks = StyleSheet.create({
     plate: {
@@ -85,7 +85,7 @@ function describeLooks(theme: Theme) {
       minHeight: 26,
       borderRadius: 13,
       borderWidth: 1,
-      gap: theme.captionGap,
+      gap: design.captionGap,
       paddingHorizontal: 10,
     },
     label: {
@@ -150,54 +150,54 @@ type Looks = ReturnType<typeof describeLooks>
 
 export function pickBadgeColors(
   variant: BadgeVariant,
-  theme: Theme,
+  design: Design,
 ): BadgeColors {
   switch (variant) {
     case 'primary':
       return {
-        backgroundColor: theme.primary,
-        borderColor: theme.transparent,
-        color: theme.primaryForeground,
+        backgroundColor: design.primary,
+        borderColor: design.transparent,
+        color: design.primaryForeground,
         textDecorationLine: 'none',
       }
 
     case 'secondary':
       return {
-        backgroundColor: theme.secondary,
-        borderColor: theme.transparent,
-        color: theme.secondaryForeground,
+        backgroundColor: design.secondary,
+        borderColor: design.transparent,
+        color: design.secondaryForeground,
         textDecorationLine: 'none',
       }
 
     case 'destructive':
       return {
-        backgroundColor: theme.destructive,
-        borderColor: theme.transparent,
-        color: theme.destructiveForeground,
+        backgroundColor: design.destructive,
+        borderColor: design.transparent,
+        color: design.destructiveForeground,
         textDecorationLine: 'none',
       }
 
     case 'outline':
       return {
-        backgroundColor: theme.transparent,
-        borderColor: theme.border,
-        color: theme.foreground,
+        backgroundColor: design.transparent,
+        borderColor: design.border,
+        color: design.foreground,
         textDecorationLine: 'none',
       }
 
     case 'ghost':
       return {
-        backgroundColor: theme.transparent,
-        borderColor: theme.transparent,
-        color: theme.foreground,
+        backgroundColor: design.transparent,
+        borderColor: design.transparent,
+        color: design.foreground,
         textDecorationLine: 'none',
       }
 
     case 'link':
       return {
-        backgroundColor: theme.transparent,
-        borderColor: theme.transparent,
-        color: theme.primaryInk,
+        backgroundColor: design.transparent,
+        borderColor: design.transparent,
+        color: design.primaryInk,
         textDecorationLine: 'underline',
       }
   }

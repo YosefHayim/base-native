@@ -1,5 +1,5 @@
-import { theme } from 'base-native/theme'
 import { StyleSheet, View } from 'react-native'
+import { design } from 'touchmade/design'
 
 import copy from '@/copy/home.json'
 import { ActionLink } from '@/docs/action-link'
@@ -40,7 +40,7 @@ const looks = StyleSheet.create({
     paddingBottom: 150,
   },
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 46,
     fontWeight: '600',
     letterSpacing: -1.6,

@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { FloorPlan, type FloorRoom } from 'base-native/floor-plan'
 import { expect } from 'storybook/test'
+import { FloorPlan, type FloorRoom } from 'touchmade/floor-plan'
 
 import copy from '@/copy/floor-plan.json'
 import { FloorPlanPreview } from '@/pages/floor-plan-preview'

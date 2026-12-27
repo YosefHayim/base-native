@@ -1,3 +1,5 @@
+import { StyleSheet, Text } from 'react-native'
+import { design } from 'touchmade/design'
 import {
   Sidebar,
   SidebarContent,
@@ -8,9 +10,7 @@ import {
   SidebarMenuItem,
   SidebarProvider,
   SidebarTrigger,
-} from 'base-native/sidebar'
-import { theme } from 'base-native/theme'
-import { StyleSheet, Text } from 'react-native'
+} from 'touchmade/sidebar'
 import copy from '@/copy/sidebar.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
@@ -134,21 +134,21 @@ const looks = StyleSheet.create({
     minHeight: frameMinHeight,
   },
   header: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
+    color: design.foreground,
+    fontSize: design.labelSize,
     fontWeight: '600',
-    paddingHorizontal: theme.fieldPaddingHorizontal,
+    paddingHorizontal: design.fieldPaddingHorizontal,
   },
   trigger: {
     // Lines the menu icon up with the page title under it.
     marginStart: -10,
   },
   inset: {
-    padding: theme.dialogPadding,
-    gap: theme.dialogGap,
+    padding: design.dialogPadding,
+    gap: design.dialogGap,
   },
   page: {
-    color: theme.foreground,
-    fontSize: theme.bodySize,
+    color: design.foreground,
+    fontSize: design.bodySize,
   },
 })

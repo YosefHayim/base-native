@@ -1,5 +1,8 @@
-import { Button } from 'base-native/button'
-import { CheckMark } from 'base-native/check-mark'
+import { useState } from 'react'
+import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { CheckMark } from 'touchmade/check-mark'
+import { design } from 'touchmade/design'
 import {
   Sheet,
   SheetBody,
@@ -10,10 +13,7 @@ import {
   SheetHeader,
   SheetTitle,
   SheetTrigger,
-} from 'base-native/sheet'
-import { theme } from 'base-native/theme'
-import { useState } from 'react'
-import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native'
+} from 'touchmade/sheet'
 
 import copy from '@/copy/sheet.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
@@ -182,7 +182,7 @@ function FilterRow({ filter }: FilterRowProps) {
       onPress={switchFilter}
     >
       <Text style={looks.rowWords}>{filter}</Text>
-      {isChosen && <CheckMark color={theme.foreground} />}
+      {isChosen && <CheckMark color={design.foreground} />}
     </Pressable>
   )
 }
@@ -322,15 +322,15 @@ function pickSwitchLabel(stop: number): string {
 const looks = StyleSheet.create({
   trigger: {
     minHeight: 44,
-    paddingHorizontal: theme.buttonPaddingHorizontal,
+    paddingHorizontal: design.buttonPaddingHorizontal,
     borderWidth: 1,
-    borderColor: theme.border,
-    borderRadius: theme.radiusMedium,
-    backgroundColor: theme.background,
+    borderColor: design.border,
+    borderRadius: design.radiusMedium,
+    backgroundColor: design.background,
   },
   triggerLabel: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
+    color: design.foreground,
+    fontSize: design.labelSize,
     fontWeight: '500',
   },
   counter: {
@@ -342,7 +342,7 @@ const looks = StyleSheet.create({
   },
   cups: {
     minWidth: 32,
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 24,
     fontVariant: ['tabular-nums'],
     fontWeight: '600',
@@ -354,14 +354,14 @@ const looks = StyleSheet.create({
     justifyContent: 'space-between',
     minHeight: 48,
     borderBottomWidth: 1,
-    borderBottomColor: theme.border,
+    borderBottomColor: design.border,
   },
   rowWords: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 15,
   },
   line: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 15,
     lineHeight: 23,
   },
@@ -370,25 +370,25 @@ const looks = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     minHeight: 52,
-    marginHorizontal: theme.dialogPadding,
+    marginHorizontal: design.dialogPadding,
     borderBottomWidth: 1,
-    borderBottomColor: theme.border,
+    borderBottomColor: design.border,
   },
   leaves: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 16,
     fontVariant: ['tabular-nums'],
     fontWeight: '500',
   },
   platform: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 14,
   },
   step: {
     paddingVertical: 14,
     borderBottomWidth: 1,
-    borderBottomColor: theme.border,
-    color: theme.foreground,
+    borderBottomColor: design.border,
+    color: design.foreground,
     fontSize: 15,
   },
 })

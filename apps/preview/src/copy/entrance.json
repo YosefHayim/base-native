@@ -26,9 +26,9 @@
   "readingApi": "preset=\"slide-start\"\ndirection=\"rtl\"",
   "readingSender": "יעל",
   "readingWords": "המפתחות אצל השכנה בקומה השנייה.",
-  "installCommand": "npx base-native add entrance",
-  "manualImport": "import { Entrance } from 'base-native/entrance'",
-  "codeSample": "import { Card, CardHeader, CardTitle } from 'base-native/card'\nimport { Entrance } from 'base-native/entrance'\n\nexport function BookingCard() {\n  return (\n    <Entrance preset=\"pop\">\n      <Card entrance=\"none\">\n        <CardHeader>\n          <CardTitle>Table for four</CardTitle>\n        </CardHeader>\n      </Card>\n    </Entrance>\n  )\n}",
+  "installCommand": "npx touchmade add entrance",
+  "manualImport": "import { Entrance } from 'touchmade/entrance'",
+  "codeSample": "import { Card, CardHeader, CardTitle } from 'touchmade/card'\nimport { Entrance } from 'touchmade/entrance'\n\nexport function BookingCard() {\n  return (\n    <Entrance preset=\"pop\">\n      <Card entrance=\"none\">\n        <CardHeader>\n          <CardTitle>Table for four</CardTitle>\n        </CardHeader>\n      </Card>\n    </Entrance>\n  )\n}",
   "api": [
     {
       "name": "children",
@@ -38,7 +38,7 @@
     {
       "name": "preset",
       "kind": "rise | drop | float | bounce",
-      "notes": "Default: the theme, or else rise. Up or down into place. float takes its time, bounce lands like a ball."
+      "notes": "Default: the design, or else rise. Up or down into place. float takes its time, bounce lands like a ball."
     },
     {
       "name": "preset",

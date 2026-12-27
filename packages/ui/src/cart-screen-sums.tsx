@@ -3,11 +3,11 @@ import { StyleSheet, View } from 'react-native'
 
 import type { CartDelivery } from './cart-items'
 import type { CartWords } from './cart-screen-words'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { MovingNumber } from './moving-number'
 import type { OrderPart } from './order-summary-sums'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 
 interface CartSumsProps {
   parts: readonly OrderPart[]
@@ -127,7 +127,7 @@ function WayToFreeDelivery({
   )
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     whole: {
       gap: 20,
@@ -142,12 +142,12 @@ function describeLooks(theme: Theme) {
     },
     label: {
       flexShrink: 1,
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 15,
       lineHeight: 21,
     },
     amount: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 15,
       fontVariant: ['tabular-nums'],
       lineHeight: 21,
@@ -156,7 +156,7 @@ function describeLooks(theme: Theme) {
       gap: 10,
     },
     wayWords: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 15,
       fontVariant: ['tabular-nums'],
       lineHeight: 21,
@@ -166,11 +166,11 @@ function describeLooks(theme: Theme) {
       flexDirection: 'row',
       overflow: 'hidden',
       borderRadius: 2,
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
     wayFilled: {
       borderRadius: 2,
-      backgroundColor: theme.primary,
+      backgroundColor: design.primary,
     },
   })
 

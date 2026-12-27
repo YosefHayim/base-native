@@ -1,10 +1,10 @@
+import { useState } from 'react'
 import {
   NativeSelect,
   NativeSelectOptGroup,
   NativeSelectOption,
   type NativeSelectSize,
-} from 'base-native/native-select'
-import { useState } from 'react'
+} from 'touchmade/native-select'
 
 import copy from '@/copy/native-select.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

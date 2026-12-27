@@ -1,3 +1,4 @@
+import { StyleSheet, View } from 'react-native'
 import {
   Table,
   TableBody,
@@ -5,8 +6,7 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from 'base-native/table'
-import { StyleSheet, View } from 'react-native'
+} from 'touchmade/table'
 
 import copy from '@/copy/table.json'
 

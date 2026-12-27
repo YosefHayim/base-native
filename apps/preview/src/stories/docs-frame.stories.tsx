@@ -55,10 +55,10 @@ async function waitsInTheMiddle({ canvas, userEvent }: PlayStep) {
   canvas.getByRole('main').scrollTop = SCROLLED_DOWN
 
   const topBar = within(canvas.getByRole('banner'))
-  const themeLink = topBar.getByRole('link', { name: en.themeLink })
+  const designLink = topBar.getByRole('link', { name: en.designLink })
   const pressedAt = performance.now()
 
-  await userEvent.click(themeLink)
+  await userEvent.click(designLink)
 
   const spokenWords = await canvas.findByText(en.pageLoading)
   const waitedMilliseconds = performance.now() - pressedAt
@@ -146,7 +146,7 @@ function createSiteFiles(SlowRoute: ComponentType) {
   files.set('./_layout.tsx', { default: RootLayout })
   files.set('./(docs)/_layout.tsx', { default: DocsLayout })
   files.set('./(docs)/getting-started.tsx', { default: LeftPage })
-  files.set('./(docs)/theme.tsx', { default: SlowRoute })
+  files.set('./(docs)/design.tsx', { default: SlowRoute })
 
   function openFile(address: string) {
     return files.get(address)

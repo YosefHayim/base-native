@@ -1,5 +1,5 @@
-import { ChoiceCardGroup } from 'base-native/choice-card'
 import { StyleSheet } from 'react-native'
+import { ChoiceCardGroup } from 'touchmade/choice-card'
 
 import copy from '@/copy/choice-card.json'
 

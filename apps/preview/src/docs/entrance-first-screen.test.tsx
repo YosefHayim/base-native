@@ -1,7 +1,7 @@
-import { type Direction, DirectionProvider } from 'base-native/direction'
-import { Entrance, type EntrancePreset } from 'base-native/entrance'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { Text } from 'react-native'
+import { type Direction, DirectionProvider } from 'touchmade/direction'
+import { Entrance, type EntrancePreset } from 'touchmade/entrance'
 import { describe, expect, test } from 'vitest'
 
 // The page a server sends shows the first moment of the movement.

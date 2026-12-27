@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url'
 import { chromium } from 'playwright'
 import { afterAll, beforeAll, describe, expect, test } from 'vitest'
 
-const SITE_FOLDER = '/base-native'
+const SITE_FOLDER = '/touchmade'
 const builtSite = fileURLToPath(new URL('../dist', import.meta.url))
 
 const contentTypes = {
@@ -85,6 +85,23 @@ function describeOldAddresses() {
     },
     30000,
   )
+
+  test('a sent link to the Theme page opens Design with its settings', async function keepsSettings() {
+    const page = await browser.newPage()
+    const site = `http://127.0.0.1:${server.address().port}${SITE_FOLDER}`
+    const settings = '?brand=b4532a&corners=round'
+
+    await page.goto(`${site}/theme${settings}`)
+    await page.waitForURL(`${site}/design${settings}`)
+
+    const chosenCorners = page.getByRole('button', {
+      name: 'Round',
+      pressed: true,
+    })
+    await chosenCorners.waitFor()
+
+    expect(await chosenCorners.isVisible()).toBe(true)
+  }, 30000)
 }
 
 describe('old addresses in the built site', describeOldAddresses)

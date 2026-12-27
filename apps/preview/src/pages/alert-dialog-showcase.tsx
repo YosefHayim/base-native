@@ -1,3 +1,5 @@
+import { useState } from 'react'
+import { StyleSheet, Text, View } from 'react-native'
 import {
   AlertDialog,
   AlertDialogAction,
@@ -8,11 +10,9 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
   AlertDialogTrigger,
-} from 'base-native/alert-dialog'
-import { Button } from 'base-native/button'
-import { theme } from 'base-native/theme'
-import { useState } from 'react'
-import { StyleSheet, Text, View } from 'react-native'
+} from 'touchmade/alert-dialog'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
 
 import copy from '@/copy/alert-dialog.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
@@ -82,12 +82,12 @@ const looks = StyleSheet.create({
     gap: 4,
   },
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 17,
     fontWeight: '600',
   },
   line: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
     lineHeight: 19,
   },
@@ -95,14 +95,14 @@ const looks = StyleSheet.create({
     alignSelf: 'stretch',
     alignItems: 'center',
     justifyContent: 'center',
-    height: theme.controlHeight,
+    height: design.controlHeight,
     borderWidth: 1,
-    borderColor: theme.border,
-    borderRadius: theme.radiusMedium,
+    borderColor: design.border,
+    borderRadius: design.radiusMedium,
   },
   triggerWords: {
-    color: theme.destructive,
-    fontSize: theme.labelSize,
+    color: design.destructive,
+    fontSize: design.labelSize,
     fontWeight: '500',
   },
 })

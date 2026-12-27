@@ -1,9 +1,9 @@
-import { Button } from 'base-native/button'
-import { Peek } from 'base-native/peek'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 import Svg, { Defs, Path, RadialGradient, Rect, Stop } from 'react-native-svg'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
+import { Peek } from 'touchmade/peek'
 
 import copy from '@/copy/peek.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
@@ -107,12 +107,12 @@ function CardLight() {
           <RadialGradient cx="18%" cy="0%" id="peek-card-light" r="95%">
             <Stop
               offset="0"
-              stopColor={theme.primaryForeground}
+              stopColor={design.primaryForeground}
               stopOpacity={0.2}
             />
             <Stop
               offset="1"
-              stopColor={theme.primaryForeground}
+              stopColor={design.primaryForeground}
               stopOpacity={0}
             />
           </RadialGradient>
@@ -130,7 +130,7 @@ function ContactlessMark() {
         d="M2 6 Q4.5 9 2 12 M6 3.5 Q10.5 9 6 14.5 M10 1 Q16.5 9 10 17"
         fill="none"
         opacity={0.7}
-        stroke={theme.primaryForeground}
+        stroke={design.primaryForeground}
         strokeLinecap="round"
         strokeWidth={1.5}
       />
@@ -147,7 +147,7 @@ const looks = StyleSheet.create({
     zIndex: 1,
   },
   quietLine: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 14,
   },
   balance: {
@@ -162,15 +162,15 @@ const looks = StyleSheet.create({
     minHeight: 'auto',
     justifyContent: 'space-between',
     padding: 18,
-    borderRadius: theme.radiusExtraLarge,
+    borderRadius: design.radiusExtraLarge,
     borderCurve: 'continuous',
-    backgroundColor: theme.primary,
-    boxShadow: theme.panelShadow,
+    backgroundColor: design.primary,
+    boxShadow: design.panelShadow,
   },
   cardLight: {
     ...StyleSheet.absoluteFill,
     overflow: 'hidden',
-    borderRadius: theme.radiusExtraLarge,
+    borderRadius: design.radiusExtraLarge,
     pointerEvents: 'none',
   },
   cardRow: {
@@ -179,7 +179,7 @@ const looks = StyleSheet.create({
     justifyContent: 'space-between',
   },
   bank: {
-    color: theme.primaryForeground,
+    color: design.primaryForeground,
     fontSize: 17,
     fontWeight: '600',
     letterSpacing: -0.3,
@@ -188,20 +188,20 @@ const looks = StyleSheet.create({
     marginTop: 12,
   },
   cardNumber: {
-    color: theme.primaryForeground,
+    color: design.primaryForeground,
     fontSize: 20,
     fontVariant: ['tabular-nums'],
     fontWeight: '500',
     lineHeight: 28,
   },
   cardLabel: {
-    color: theme.primaryForeground,
+    color: design.primaryForeground,
     fontSize: 11,
     lineHeight: 16,
     opacity: 0.64,
   },
   cardWords: {
-    color: theme.primaryForeground,
+    color: design.primaryForeground,
     fontSize: 14,
     fontWeight: '500',
     lineHeight: 20,
@@ -210,7 +210,7 @@ const looks = StyleSheet.create({
     gap: 10,
   },
   hint: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
     textAlign: 'center',
   },

@@ -1,5 +1,5 @@
-import { OrderTrackingScreen } from 'base-native/order-tracking-screen'
 import type { ComponentProps } from 'react'
+import { OrderTrackingScreen } from 'touchmade/order-tracking-screen'
 
 import shop from '@/copy/buying-flow.json'
 import copy from '@/copy/order-tracking-screen.json'

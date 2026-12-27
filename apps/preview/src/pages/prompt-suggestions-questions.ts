@@ -1,4 +1,4 @@
-import type { PromptSuggestion } from 'base-native/prompt-suggestions'
+import type { PromptSuggestion } from 'touchmade/prompt-suggestions'
 
 import copy from '@/copy/prompt-suggestions.json'
 

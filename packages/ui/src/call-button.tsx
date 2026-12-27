@@ -5,10 +5,10 @@ import {
   StyleSheet,
   View,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Icon, type IconName } from './icon'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
 export type CallButtonVariant = 'quiet' | 'on' | 'accept' | 'end'
 
@@ -41,7 +41,7 @@ export function CallButton({
   onPress,
 }: CallButtonProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const isClosed = disabled || isWaiting
 
   const plateLooks = {
@@ -52,17 +52,17 @@ export function CallButton({
   }
 
   const inks = {
-    quiet: theme.foreground,
-    on: theme.background,
-    accept: theme.destructiveForeground,
-    end: theme.destructiveForeground,
+    quiet: design.foreground,
+    on: design.background,
+    accept: design.destructiveForeground,
+    end: design.destructiveForeground,
   }
 
   const pictureInks = {
-    quiet: theme.destructiveForeground,
+    quiet: design.destructiveForeground,
     on: DARK_INK,
-    accept: theme.destructiveForeground,
-    end: theme.destructiveForeground,
+    accept: design.destructiveForeground,
+    end: design.destructiveForeground,
   }
 
   let ink = inks[variant]
@@ -130,7 +130,7 @@ const DARK_INK = '#111113'
 const PLATE_SIDE = 64
 const LARGE_PLATE_SIDE = 76
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     place: {
       width: 84,
@@ -151,22 +151,22 @@ function describeLooks(theme: Theme) {
       borderRadius: LARGE_PLATE_SIDE / 2,
     },
     quiet: {
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
     on: {
-      backgroundColor: theme.foreground,
+      backgroundColor: design.foreground,
     },
     accept: {
       backgroundColor: ACCEPT_GREEN,
     },
     end: {
-      backgroundColor: theme.destructive,
+      backgroundColor: design.destructive,
     },
     quietOnPicture: {
-      backgroundColor: theme.scrim,
+      backgroundColor: design.scrim,
     },
     onOnPicture: {
-      backgroundColor: theme.destructiveForeground,
+      backgroundColor: design.destructiveForeground,
     },
     pressed: {
       opacity: 0.75,
@@ -186,13 +186,13 @@ function describeLooks(theme: Theme) {
       transform: [{ rotate: '-45deg' }],
     },
     label: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 13,
       lineHeight: 17,
       textAlign: 'center',
     },
     labelOnPicture: {
-      color: theme.destructiveForeground,
+      color: design.destructiveForeground,
     },
   })
 

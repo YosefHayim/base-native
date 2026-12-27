@@ -1,6 +1,6 @@
-import { Item, ItemGroup, ItemTitle } from 'base-native/item'
-import { MovingBackground } from 'base-native/moving-background'
-import { ParallaxHeader } from 'base-native/parallax-header'
+import { Item, ItemGroup, ItemTitle } from 'touchmade/item'
+import { MovingBackground } from 'touchmade/moving-background'
+import { ParallaxHeader } from 'touchmade/parallax-header'
 
 import copy from '@/copy/parallax-header.json'
 
@@ -13,9 +13,9 @@ export const parallaxHeaderPlayground = createPlayground({
   control: ParallaxHeader,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/item': { Item, ItemGroup, ItemTitle },
-    'base-native/moving-background': { MovingBackground },
-    'base-native/parallax-header': { ParallaxHeader },
+    'touchmade/item': { Item, ItemGroup, ItemTitle },
+    'touchmade/moving-background': { MovingBackground },
+    'touchmade/parallax-header': { ParallaxHeader },
   },
   start: (
     <ParallaxHeader

@@ -1,4 +1,4 @@
-import { AskPermissionScreen } from 'base-native/ask-permission-screen'
+import { AskPermissionScreen } from 'touchmade/ask-permission-screen'
 
 import copy from '@/copy/ask-permission-screen.json'
 import { KilnWeek } from '@/pages/ask-permission-screen-preview'

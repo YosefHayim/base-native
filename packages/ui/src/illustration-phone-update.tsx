@@ -1,5 +1,5 @@
 import { Path } from 'react-native-svg'
-
+import { useDesign } from './design-provider'
 import { Glow, GroundShadow, LIGHT, SHADE, Surface } from './illustration-light'
 import {
   type Moves,
@@ -29,7 +29,6 @@ import {
   Moving,
   type SceneProps,
 } from './illustration-stage'
-import { useTheme } from './theme-provider'
 
 const PHONE_FOOT = { x: 142, y: 172 }
 const PROGRESS_START = { x: 121.2, y: 127.2 }
@@ -209,34 +208,34 @@ function PhoneUpdatePicture({
 }
 
 function Stand() {
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <>
       <Surface
-        color={theme.border}
+        color={design.border}
         direction="across"
         light={[0.3, 0.42, 0.42, 0.36, 0, -0.24]}
         path={STAND_SIDE}
       />
-      <Surface color={theme.border} light={[0.7, 0.3]} path={STAND_TOP} />
+      <Surface color={design.border} light={[0.7, 0.3]} path={STAND_TOP} />
       <Glow radiusX={48} radiusY={18} strength={0.3} x={145.6} y={169.3} />
     </>
   )
 }
 
 function Phone() {
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <>
       <Surface
-        color={theme.border}
+        color={design.border}
         light={[0.3, -0.05, -0.2, -0.34]}
         path={PHONE_SIDE}
       />
       <Surface
-        color={theme.border}
+        color={design.border}
         light={[0.8, 0.5, 0.2]}
         path={PHONE_FRONT}
       />
@@ -247,7 +246,7 @@ function Phone() {
         strokeOpacity={0.4}
         strokeWidth={0.8}
       />
-      <Surface color={theme.accent} light={[0.05, 0.45]} path={SCREEN} />
+      <Surface color={design.accent} light={[0.05, 0.45]} path={SCREEN} />
       <Path
         d={SCREEN}
         fill="none"

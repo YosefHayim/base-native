@@ -1,12 +1,12 @@
 import { type ReactNode, useState } from 'react'
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 import { Button, type ButtonVariant } from './button'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Tabs, TabsList, TabsTrigger } from './tabs'
 import { Text } from './text'
 import { TextField } from './text-field'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 
 export type SectionHeaderLayout =
   | 'buttons'
@@ -209,7 +209,7 @@ const copyComfortWidth = 240
 const headerRuleWidth = 1
 const searchFieldWidth = 220
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     fill: {
       width: '100%',
@@ -217,47 +217,47 @@ function describeLooks(theme: Theme) {
     header: {
       alignSelf: 'stretch',
       width: '100%',
-      gap: theme.dialogGap,
-      paddingBottom: theme.dialogGap,
+      gap: design.dialogGap,
+      paddingBottom: design.dialogGap,
       borderBottomWidth: headerRuleWidth,
-      borderBottomColor: theme.border,
+      borderBottomColor: design.border,
     },
     group: {
       flexDirection: 'row',
       flexWrap: 'wrap',
       alignItems: 'center',
       justifyContent: 'space-between',
-      gap: theme.dialogGap,
+      gap: design.dialogGap,
     },
     copyBlock: {
       flexGrow: copyFlex,
       flexShrink: copyFlex,
       flexBasis: copyComfortWidth,
-      gap: theme.captionGap,
+      gap: design.captionGap,
     },
     titleRow: {
       flexDirection: 'row',
       alignItems: 'center',
-      gap: theme.captionGap,
+      gap: design.captionGap,
     },
     title: {
-      color: theme.foreground,
-      fontSize: theme.titleSize,
+      color: design.foreground,
+      fontSize: design.titleSize,
       fontWeight: '600',
     },
     titleCompact: {
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
       fontWeight: '600',
     },
     requiredMark: {
-      color: theme.destructive,
-      fontSize: theme.labelSize,
+      color: design.destructive,
+      fontSize: design.labelSize,
       fontWeight: '600',
     },
     supporting: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
     },
     // On a phone a row wraps only when a second child may shrink as well.
     actions: {
@@ -265,7 +265,7 @@ function describeLooks(theme: Theme) {
       flexDirection: 'row',
       flexWrap: 'wrap',
       alignItems: 'center',
-      gap: theme.actionGap,
+      gap: design.actionGap,
     },
     search: {
       width: searchFieldWidth,

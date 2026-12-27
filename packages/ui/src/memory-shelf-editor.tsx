@@ -7,13 +7,13 @@ import {
   StyleSheet,
   View,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import type { Memory } from './memory-shelf-list'
 import { PaperLight } from './memory-shelf-note'
 import type { MemoryShelfWords } from './memory-shelf-words'
 import { canUseNativeDriver } from './native-driver'
 import { Text, TextInput } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 import { useTimeScale } from './use-reduced-motion'
 
 interface MemoryEditorProps {
@@ -206,7 +206,7 @@ export function ShelfButton({
   )
 }
 
-function describeEditorLooks(theme: Theme) {
+function describeEditorLooks(design: Design) {
   const looks = StyleSheet.create({
     // The shelf's own gap is 2 wider than the sheet's distance to its row.
     sheet: {
@@ -216,25 +216,25 @@ function describeEditorLooks(theme: Theme) {
       gap: 8,
       overflow: 'hidden',
       borderWidth: 1,
-      borderColor: theme.border,
-      borderRadius: theme.radiusLarge,
+      borderColor: design.border,
+      borderRadius: design.radiusLarge,
       borderCurve: 'continuous',
-      backgroundColor: theme.card,
-      boxShadow: theme.panelShadow,
+      backgroundColor: design.card,
+      boxShadow: design.panelShadow,
     },
     field: {
       minHeight: 44,
       paddingVertical: 10,
-      paddingHorizontal: theme.fieldPaddingHorizontal,
+      paddingHorizontal: design.fieldPaddingHorizontal,
       borderWidth: 1,
-      borderColor: theme.input,
-      borderRadius: theme.radiusMedium,
-      backgroundColor: theme.background,
-      color: theme.foreground,
+      borderColor: design.input,
+      borderRadius: design.radiusMedium,
+      backgroundColor: design.background,
+      color: design.foreground,
       fontSize: 16,
     },
     changed: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 13,
     },
     sourceRow: {
@@ -243,19 +243,19 @@ function describeEditorLooks(theme: Theme) {
       gap: 8,
     },
     close: {
-      width: theme.controlHeightSmall,
-      height: theme.controlHeightSmall,
+      width: design.controlHeightSmall,
+      height: design.controlHeightSmall,
       alignItems: 'center',
       justifyContent: 'center',
     },
     cross: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 22,
       lineHeight: 24,
     },
     source: {
       flex: 1,
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 12,
     },
     actions: {
@@ -266,28 +266,28 @@ function describeEditorLooks(theme: Theme) {
     },
     button: {
       alignItems: 'center',
-      minHeight: theme.controlHeightSmall,
+      minHeight: design.controlHeightSmall,
       justifyContent: 'center',
-      paddingHorizontal: theme.captionGap,
-      borderRadius: theme.radiusMedium,
-      backgroundColor: theme.secondary,
+      paddingHorizontal: design.captionGap,
+      borderRadius: design.radiusMedium,
+      backgroundColor: design.secondary,
       borderWidth: 1,
-      borderColor: theme.input,
+      borderColor: design.input,
     },
     solid: {
-      backgroundColor: theme.primary,
-      borderColor: theme.primary,
+      backgroundColor: design.primary,
+      borderColor: design.primary,
     },
     disabled: {
-      opacity: theme.disabledOpacity,
+      opacity: design.disabledOpacity,
     },
     buttonWord: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 13,
       fontWeight: '500',
     },
     solidWord: {
-      color: theme.primaryForeground,
+      color: design.primaryForeground,
     },
   })
 

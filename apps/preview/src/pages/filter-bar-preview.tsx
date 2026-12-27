@@ -1,8 +1,8 @@
-import { FilterBar } from 'base-native/filter-bar'
-import { Tag } from 'base-native/tag'
-import { TextField } from 'base-native/text-field'
 import { useState } from 'react'
 import { StyleSheet, View } from 'react-native'
+import { FilterBar } from 'touchmade/filter-bar'
+import { Tag } from 'touchmade/tag'
+import { TextField } from 'touchmade/text-field'
 import copy from '@/copy/filter-bar.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 

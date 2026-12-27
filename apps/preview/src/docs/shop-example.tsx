@@ -1,14 +1,14 @@
-import type { CartItem, CouponAnswer } from 'base-native/cart-screen'
-import { CheckoutScreen, type PaymentAnswer } from 'base-native/checkout-screen'
-import type { IconName } from 'base-native/icon'
+import type { ComponentProps, ReactNode } from 'react'
+import { StyleSheet, View } from 'react-native'
+import type { CartItem, CouponAnswer } from 'touchmade/cart-screen'
+import { CheckoutScreen, type PaymentAnswer } from 'touchmade/checkout-screen'
+import type { IconName } from 'touchmade/icon'
 import type {
   DeliveryProof,
   OrderArrival,
   TrackedThing,
   TrackingStop,
-} from 'base-native/order-tracking-screen'
-import type { ComponentProps, ReactNode } from 'react'
-import { StyleSheet, View } from 'react-native'
+} from 'touchmade/order-tracking-screen'
 
 import copy from '@/copy/buying-flow.json'
 

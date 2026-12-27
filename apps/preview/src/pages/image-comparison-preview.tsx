@@ -1,8 +1,8 @@
-import { Button } from 'base-native/button'
-import { ImageComparison } from 'base-native/image-comparison'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
+import { ImageComparison } from 'touchmade/image-comparison'
 
 import copy from '@/copy/image-comparison.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
@@ -99,11 +99,11 @@ function HeldComparison() {
 const looks = StyleSheet.create({
   held: {
     width: '100%',
-    gap: theme.dialogGap,
+    gap: design.dialogGap,
   },
   actions: {
     flexDirection: 'row',
     justifyContent: 'center',
-    gap: theme.actionGap,
+    gap: design.actionGap,
   },
 })

@@ -1,13 +1,13 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
+import { StyleSheet } from 'react-native'
+import { expect } from 'storybook/test'
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
-} from 'base-native/accordion'
-import { theme } from 'base-native/theme'
-import { StyleSheet } from 'react-native'
-import { expect } from 'storybook/test'
+} from 'touchmade/accordion'
+import { design } from 'touchmade/design'
 
 import copy from '@/copy/accordion.json'
 
@@ -69,7 +69,7 @@ function AccordionStory() {
 
 const looks = StyleSheet.create({
   accordion: {
-    maxWidth: theme.dialogMaxWidth,
+    maxWidth: design.dialogMaxWidth,
   },
 })
 

@@ -1,7 +1,7 @@
-import { Icon } from 'base-native/icon'
-import { Illustration } from 'base-native/illustration'
-import { theme } from 'base-native/theme'
 import { StyleSheet, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { Icon } from 'touchmade/icon'
+import { Illustration } from 'touchmade/illustration'
 
 import copy from '@/copy/illustrations.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
@@ -54,7 +54,7 @@ export function IllustrationsPreview() {
         <SampleCase api={copy.ownIconApi} name={copy.ownIconName} span="half">
           <Illustration entrance="none" subject="box">
             <Icon
-              color={theme.foreground}
+              color={design.foreground}
               height={30}
               name="calendar"
               width={30}
@@ -65,7 +65,7 @@ export function IllustrationsPreview() {
         <SampleCase api={copy.ownErrorApi} name={copy.ownErrorName} span="half">
           <Illustration entrance="none" status="error" subject="box">
             <Icon
-              color={theme.destructive}
+              color={design.destructive}
               height={30}
               name="warning"
               width={30}

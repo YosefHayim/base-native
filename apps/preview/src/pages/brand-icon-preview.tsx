@@ -1,10 +1,10 @@
+import { StyleSheet, View } from 'react-native'
 import {
   BrandIcon,
   type BrandIconName,
   listBrandIconNames,
-} from 'base-native/brand-icon'
-import { theme } from 'base-native/theme'
-import { StyleSheet, View } from 'react-native'
+} from 'touchmade/brand-icon'
+import { design } from 'touchmade/design'
 
 import copy from '@/copy/brand-icon.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
@@ -29,7 +29,7 @@ function showBrand(name: BrandIconName) {
 }
 
 function showOverride(item: BrandCase) {
-  const markColor = item.id == 'mono' ? { color: theme.foreground } : {}
+  const markColor = item.id == 'mono' ? { color: design.foreground } : {}
 
   return (
     <SampleCase key={item.id} api={item.api} name={item.name} span="half">
@@ -71,7 +71,7 @@ export function BrandIconPreview() {
 const looks = StyleSheet.create({
   iconWell: {
     width: '100%',
-    minHeight: theme.controlHeightLarge,
+    minHeight: design.controlHeightLarge,
     alignItems: 'center',
     justifyContent: 'center',
   },

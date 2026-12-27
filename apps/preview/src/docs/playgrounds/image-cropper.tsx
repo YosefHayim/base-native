@@ -1,4 +1,4 @@
-import { ImageCropper } from 'base-native/image-cropper'
+import { ImageCropper } from 'touchmade/image-cropper'
 
 import copy from '@/copy/image-cropper.json'
 
@@ -10,7 +10,7 @@ export const imageCropperPlayground = createPlayground({
   control: ImageCropper,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/image-cropper': { ImageCropper },
+    'touchmade/image-cropper': { ImageCropper },
   },
   start: (
     <ImageCropper

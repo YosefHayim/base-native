@@ -32,9 +32,9 @@
   "arrivingName": "Loading, then there",
   "arrivingApi": "loading={isLoading}",
   "arrivingToggle": "Loading",
-  "installCommand": "npx base-native add link-preview",
-  "manualImport": "import { LinkPreview } from 'base-native/link-preview'",
-  "codeSample": "import { LinkPreview } from 'base-native/link-preview'\n\nexport function SharedWalk() {\n  return (\n    <LinkPreview\n      description=\"Seven kilometres above the clouds\"\n      picture=\"https://walkingmadeira.example/peaks.jpg\"\n      title=\"From peak to peak before breakfast\"\n      url=\"https://walkingmadeira.example/peaks\"\n    />\n  )\n}",
+  "installCommand": "npx touchmade add link-preview",
+  "manualImport": "import { LinkPreview } from 'touchmade/link-preview'",
+  "codeSample": "import { LinkPreview } from 'touchmade/link-preview'\n\nexport function SharedWalk() {\n  return (\n    <LinkPreview\n      description=\"Seven kilometres above the clouds\"\n      picture=\"https://walkingmadeira.example/peaks.jpg\"\n      title=\"From peak to peak before breakfast\"\n      url=\"https://walkingmadeira.example/peaks\"\n    />\n  )\n}",
   "api": [
     {
       "name": "url",
@@ -94,7 +94,7 @@
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "How it comes in. Default: the theme, or else rise."
+      "notes": "How it comes in. Default: the design, or else rise."
     }
   ]
 }

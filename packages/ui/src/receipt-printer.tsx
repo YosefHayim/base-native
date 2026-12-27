@@ -11,6 +11,8 @@ import {
   type ViewStyle,
 } from 'react-native'
 import Svg, { Defs, LinearGradient, Path, Rect, Stop } from 'react-native-svg'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { canUseNativeDriver } from './native-driver'
 import {
   drawTear,
@@ -21,8 +23,6 @@ import {
   writeReceiptText,
 } from './receipt-printer-paper'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'
 import { useWords } from './use-words'
 
@@ -509,7 +509,7 @@ interface EdgeProps {
 }
 
 function Edge({ path, width }: EdgeProps) {
-  const theme = useTheme()
+  const design = useDesign()
 
   if (width == 0) {
     return null
@@ -520,7 +520,7 @@ function Edge({ path, width }: EdgeProps) {
       <Path
         d={path({ width, depth: EDGE_DEPTH })}
         fill={PAPER}
-        stroke={theme.border}
+        stroke={design.border}
         strokeWidth={1}
       />
     </Svg>
@@ -561,7 +561,7 @@ const LINE_MARGIN = 9
 const TEAR_DISTANCE = 56
 const TORN_DROP = 14
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const monospace = Platform.select({
     web: 'ui-monospace, Menlo, Consolas, monospace',
     ios: 'Menlo',
@@ -584,10 +584,10 @@ function describeLooks(theme: Theme) {
       paddingStart: 14,
       paddingEnd: 14,
       borderWidth: 1,
-      borderColor: theme.border,
-      borderRadius: theme.radiusLarge,
+      borderColor: design.border,
+      borderRadius: design.radiusLarge,
       borderCurve: 'continuous',
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
       boxShadow:
         'inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 6px 12px -6px rgba(0, 0, 0, 0.3)',
     },
@@ -598,10 +598,10 @@ function describeLooks(theme: Theme) {
       width: 6,
       height: 6,
       borderRadius: 3,
-      backgroundColor: theme.input,
+      backgroundColor: design.input,
     },
     lightOn: {
-      backgroundColor: theme.primary,
+      backgroundColor: design.primary,
     },
     slot: {
       height: 7,
@@ -627,7 +627,7 @@ function describeLooks(theme: Theme) {
       flexShrink: 0,
       borderStartWidth: 1,
       borderEndWidth: 1,
-      borderColor: theme.border,
+      borderColor: design.border,
       backgroundColor: PAPER,
     },
     veil: {
@@ -636,7 +636,7 @@ function describeLooks(theme: Theme) {
       bottom: 0,
       start: 0,
       end: 0,
-      backgroundColor: theme.background,
+      backgroundColor: design.background,
       opacity: 0.1,
     },
     shade: {
@@ -706,28 +706,28 @@ function describeLooks(theme: Theme) {
       color: UNSEEN_INK,
     },
     under: {
-      minHeight: theme.controlHeight,
+      minHeight: design.controlHeight,
       marginTop: TORN_DROP + 10,
       justifyContent: 'center',
     },
     button: {
-      height: theme.controlHeight,
+      height: design.controlHeight,
       justifyContent: 'center',
-      paddingStart: theme.buttonPaddingHorizontal,
-      paddingEnd: theme.buttonPaddingHorizontal,
+      paddingStart: design.buttonPaddingHorizontal,
+      paddingEnd: design.buttonPaddingHorizontal,
       borderWidth: 1,
-      borderColor: theme.border,
-      borderRadius: theme.radiusLarge,
-      backgroundColor: theme.background,
+      borderColor: design.border,
+      borderRadius: design.radiusLarge,
+      backgroundColor: design.background,
     },
     buttonWords: {
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
       fontWeight: '500',
     },
     quiet: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
     },
   })
 

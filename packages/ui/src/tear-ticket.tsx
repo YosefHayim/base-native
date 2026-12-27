@@ -14,6 +14,13 @@ import {
 } from 'react-native'
 import Svg, { Defs, LinearGradient, Path, Stop } from 'react-native-svg'
 import { isScreenReaderClick } from './confirm-slider'
+import type { Design } from './design'
+import {
+  prepareLooks,
+  useDesign,
+  useLooks,
+  useVibration,
+} from './design-provider'
 import { useDirection } from './direction'
 import { canUseNativeDriver } from './native-driver'
 import {
@@ -35,13 +42,6 @@ import {
   writePath,
 } from './tear-ticket-paper'
 import { Text } from './text'
-import type { Theme } from './theme'
-import {
-  prepareLooks,
-  useLooks,
-  useTheme,
-  useVibration,
-} from './theme-provider'
 import { useTimeScale } from './use-reduced-motion'
 import { useWords } from './use-words'
 
@@ -395,7 +395,7 @@ export function TearTicket({
 }
 
 function TicketPaper({ place, tear, isStub }: PaperProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const looks = useLooks(describeLooks)
   // A paint address breaks on the colons that useId puts in.
   const shadeId = `tear-ticket-shade-${useId().replaceAll(':', '')}`
@@ -403,7 +403,7 @@ function TicketPaper({ place, tear, isStub }: PaperProps) {
   let outline = listOutline({
     width: place.width,
     length: place.length,
-    corner: theme.radiusExtraLarge,
+    corner: design.radiusExtraLarge,
     tornTo: tear.tornTo,
     keepsFibres: isStub,
   })
@@ -432,7 +432,7 @@ function TicketPaper({ place, tear, isStub }: PaperProps) {
             <Path
               d={edge}
               key={shadowWidth}
-              stroke={theme.scrim}
+              stroke={design.scrim}
               strokeLinejoin="round"
               strokeOpacity={SHADOW_OPACITY}
               strokeWidth={shadowWidth}
@@ -443,8 +443,8 @@ function TicketPaper({ place, tear, isStub }: PaperProps) {
 
         <Path
           d={edge}
-          fill={theme.card}
-          stroke={theme.border}
+          fill={design.card}
+          stroke={design.border}
           strokeLinejoin="round"
           strokeWidth={1}
         />
@@ -460,8 +460,8 @@ function TicketPaper({ place, tear, isStub }: PaperProps) {
                 y1={shadeStart.y}
                 y2={shadeEnd.y}
               >
-                <Stop offset={0} stopColor={theme.scrim} stopOpacity={0.4} />
-                <Stop offset={1} stopColor={theme.scrim} stopOpacity={0} />
+                <Stop offset={0} stopColor={design.scrim} stopOpacity={0.4} />
+                <Stop offset={1} stopColor={design.scrim} stopOpacity={0} />
               </LinearGradient>
             </Defs>
 
@@ -473,7 +473,7 @@ function TicketPaper({ place, tear, isStub }: PaperProps) {
 
             <Path
               d={writeHoles(place, tear.tornTo)}
-              stroke={theme.switchTrack}
+              stroke={design.switchTrack}
               strokeLinecap="round"
               strokeWidth={HOLE_WIDTH}
             />
@@ -793,7 +793,7 @@ function useIsRightToLeft(): boolean {
 
 const FALL_RADIANS = 0.5
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     // The stub falls in front of what comes after the ticket.
     frame: {
@@ -811,9 +811,9 @@ function describeLooks(theme: Theme) {
       start: 0,
       end: 0,
       borderWidth: 1,
-      borderColor: theme.border,
-      borderRadius: theme.radiusExtraLarge,
-      backgroundColor: theme.card,
+      borderColor: design.border,
+      borderRadius: design.radiusExtraLarge,
+      backgroundColor: design.card,
     },
     main: {
       justifyContent: 'center',
@@ -834,7 +834,7 @@ function describeLooks(theme: Theme) {
       padding: PAPER_PADDING,
     },
     disabled: {
-      opacity: theme.disabledOpacity,
+      opacity: design.disabledOpacity,
     },
     paper: {
       position: 'absolute',
@@ -847,7 +847,7 @@ function describeLooks(theme: Theme) {
       bottom: 0,
       start: 0,
       end: 0,
-      borderRadius: theme.radiusExtraLarge,
+      borderRadius: design.radiusExtraLarge,
       cursor: 'pointer',
       touchAction: 'none',
     },
@@ -860,18 +860,18 @@ function describeLooks(theme: Theme) {
     stampEdge: {
       padding: 2,
       borderWidth: 2,
-      borderColor: theme.primaryInk,
-      borderRadius: Math.min(theme.radiusMedium, 8),
+      borderColor: design.primaryInk,
+      borderRadius: Math.min(design.radiusMedium, 8),
     },
     stampInnerEdge: {
       paddingVertical: 4,
       paddingHorizontal: 7,
       borderWidth: 1,
-      borderColor: theme.primaryInk,
-      borderRadius: Math.min(theme.radiusMedium, 5),
+      borderColor: design.primaryInk,
+      borderRadius: Math.min(design.radiusMedium, 5),
     },
     stampLabel: {
-      color: theme.primaryInk,
+      color: design.primaryInk,
       fontVariant: ['tabular-nums'],
       fontWeight: '800',
       letterSpacing: 1,

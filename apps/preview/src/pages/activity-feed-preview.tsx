@@ -1,6 +1,6 @@
-import { ActivityFeed, ActivityFeedItem } from 'base-native/activity-feed'
-import { theme } from 'base-native/theme'
 import { StyleSheet } from 'react-native'
+import { ActivityFeed, ActivityFeedItem } from 'touchmade/activity-feed'
+import { design } from 'touchmade/design'
 import copy from '@/copy/activity-feed.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
@@ -78,6 +78,6 @@ export function ActivityFeedPreview() {
 const looks = StyleSheet.create({
   feed: {
     width: '100%',
-    maxWidth: theme.dialogMaxWidth,
+    maxWidth: design.dialogMaxWidth,
   },
 })

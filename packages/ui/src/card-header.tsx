@@ -2,6 +2,8 @@ import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 import { Avatar, AvatarFallback, AvatarImage } from './avatar'
 import { Badge } from './badge'
 import { Button } from './button'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -10,8 +12,6 @@ import {
 } from './dropdown-menu'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 
 interface CardHeaderMenuAction {
   id: string
@@ -160,7 +160,7 @@ const headerTextFlex = 1
 // With less room than this, the buttons wrap below instead of squeezing text.
 const identityComfortWidth = 280
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     fill: {
       width: '100%',
@@ -170,13 +170,13 @@ function describeLooks(theme: Theme) {
       flexDirection: 'row',
       flexWrap: 'wrap',
       alignItems: 'center',
-      gap: theme.dialogGap,
+      gap: design.dialogGap,
       width: '100%',
-      padding: theme.dialogPadding,
+      padding: design.dialogPadding,
       borderWidth: headerBorderWidth,
-      borderColor: theme.border,
-      borderRadius: theme.radiusLarge,
-      backgroundColor: theme.card,
+      borderColor: design.border,
+      borderRadius: design.radiusLarge,
+      backgroundColor: design.card,
     },
     identity: {
       flexDirection: 'row',
@@ -184,46 +184,46 @@ function describeLooks(theme: Theme) {
       flexGrow: headerTextFlex,
       flexShrink: headerTextFlex,
       flexBasis: identityComfortWidth,
-      gap: theme.dialogGap,
+      gap: design.dialogGap,
     },
     copyBlock: {
       flexGrow: headerTextFlex,
       flexShrink: headerTextFlex,
-      gap: theme.captionGap,
+      gap: design.captionGap,
     },
     titleRow: {
       flexDirection: 'row',
       flexWrap: 'wrap',
       alignItems: 'center',
-      gap: theme.actionGap,
+      gap: design.actionGap,
     },
     title: {
-      color: theme.foreground,
-      fontSize: theme.titleSize,
+      color: design.foreground,
+      fontSize: design.titleSize,
       fontWeight: '600',
     },
     supporting: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
     },
     // On a phone a row wraps only when a second child may shrink as well.
     actions: {
       flexShrink: headerTextFlex,
       flexDirection: 'row',
       alignItems: 'center',
-      gap: theme.actionGap,
+      gap: design.actionGap,
     },
     overflow: {
       alignItems: 'center',
       justifyContent: 'center',
-      minWidth: theme.controlHeightSmall,
-      minHeight: theme.controlHeightSmall,
-      paddingHorizontal: theme.actionGap,
-      borderRadius: theme.radiusMedium,
+      minWidth: design.controlHeightSmall,
+      minHeight: design.controlHeightSmall,
+      paddingHorizontal: design.actionGap,
+      borderRadius: design.radiusMedium,
     },
     overflowLabel: {
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
       fontWeight: '500',
     },
   })

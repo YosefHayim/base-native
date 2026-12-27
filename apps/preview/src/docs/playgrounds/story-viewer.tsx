@@ -1,4 +1,4 @@
-import { StoryRings, StoryViewer } from 'base-native/story-viewer'
+import { StoryRings, StoryViewer } from 'touchmade/story-viewer'
 
 import copy from '@/copy/story-viewer.json'
 
@@ -17,7 +17,7 @@ export const storyViewerPlayground = createPlayground({
   control: StoryViewer,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/story-viewer': { StoryRings, StoryViewer },
+    'touchmade/story-viewer': { StoryRings, StoryViewer },
   },
   start: (
     <>

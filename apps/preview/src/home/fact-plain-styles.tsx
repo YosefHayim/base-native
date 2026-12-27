@@ -1,7 +1,7 @@
-import { readSoftShare } from 'base-native/illustration-motion'
-import type { Theme } from 'base-native/theme'
-import { prepareLooks, useLooks } from 'base-native/theme-provider'
 import { StyleSheet, Text, View } from 'react-native'
+import type { Design } from 'touchmade/design'
+import { prepareLooks, useLooks } from 'touchmade/design-provider'
+import { readSoftShare } from 'touchmade/illustration-motion'
 
 import copy from '@/copy/home.json'
 import { docsColors, pickCodeFont } from '@/docs/docs-colors'
@@ -138,7 +138,7 @@ function readChangedLine(seconds: number): 'none' | 'radius' | 'padding' {
 
 const BUTTON_HEIGHT = 64
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     stage: {
       position: 'absolute',
@@ -151,10 +151,10 @@ function describeLooks(theme: Theme) {
       height: BUTTON_HEIGHT,
       justifyContent: 'center',
       overflow: 'hidden',
-      backgroundColor: theme.primary,
+      backgroundColor: design.primary,
     },
     buttonLabel: {
-      color: theme.primaryForeground,
+      color: design.primaryForeground,
       fontSize: 18,
       fontWeight: '600',
       letterSpacing: -0.2,
@@ -164,7 +164,7 @@ function describeLooks(theme: Theme) {
       top: 0,
       bottom: 0,
       left: 0,
-      backgroundColor: theme.primaryForeground,
+      backgroundColor: design.primaryForeground,
       opacity: 0.12,
     },
     paddingEnd: {
@@ -172,13 +172,13 @@ function describeLooks(theme: Theme) {
       top: 0,
       right: 0,
       bottom: 0,
-      backgroundColor: theme.primaryForeground,
+      backgroundColor: design.primaryForeground,
       opacity: 0.12,
     },
     paddingSize: {
       position: 'absolute',
       right: 0,
-      color: theme.primaryForeground,
+      color: design.primaryForeground,
       fontFamily: pickCodeFont(),
       fontSize: 12,
       textAlign: 'center',
@@ -188,14 +188,14 @@ function describeLooks(theme: Theme) {
       top: 0,
       left: 0,
       borderWidth: 1,
-      borderColor: theme.primaryForeground,
+      borderColor: design.primaryForeground,
       opacity: 0.8,
     },
     radiusLine: {
       position: 'absolute',
       left: 0,
       height: 1,
-      backgroundColor: theme.primaryForeground,
+      backgroundColor: design.primaryForeground,
       transform: [{ rotate: '45deg' }],
       transformOrigin: '100% 50%',
     },
@@ -204,7 +204,7 @@ function describeLooks(theme: Theme) {
       top: -13,
       left: -21,
       width: 20,
-      color: theme.foreground,
+      color: design.foreground,
       fontFamily: pickCodeFont(),
       fontSize: 11,
       textAlign: 'right',
@@ -224,7 +224,7 @@ function describeLooks(theme: Theme) {
     },
     codeLine: {
       paddingHorizontal: 8,
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontFamily: pickCodeFont(),
       fontSize: 13,
       lineHeight: 23,

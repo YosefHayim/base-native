@@ -1,6 +1,6 @@
-import { ToggleGroup, ToggleGroupItem } from 'base-native/toggle-group'
 import { useState } from 'react'
 import { StyleSheet, View } from 'react-native'
+import { ToggleGroup, ToggleGroupItem } from 'touchmade/toggle-group'
 
 import copy from '@/copy/dashboard-screen.json'
 import { ComponentPage } from '@/docs/component-page'

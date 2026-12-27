@@ -1,4 +1,4 @@
-import { GroupedBars } from 'base-native/grouped-bars'
+import { GroupedBars } from 'touchmade/grouped-bars'
 
 import copy from '@/copy/grouped-bars.json'
 
@@ -10,7 +10,7 @@ export const groupedBarsPlayground = createPlayground({
   control: GroupedBars,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/grouped-bars': { GroupedBars },
+    'touchmade/grouped-bars': { GroupedBars },
   },
   start: (
     <GroupedBars

@@ -1,8 +1,8 @@
+import { useState } from 'react'
 import {
   type EditedProfile,
   EditProfileScreen,
-} from 'base-native/edit-profile-screen'
-import { useState } from 'react'
+} from 'touchmade/edit-profile-screen'
 
 import copy from '@/copy/edit-profile-screen.json'
 import { exampleApp } from '@/docs/example-app'

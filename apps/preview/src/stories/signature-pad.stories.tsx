@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { SignaturePad } from 'base-native/signature-pad'
 import { useState } from 'react'
 import { Text, View } from 'react-native'
 import { expect } from 'storybook/test'
+import { SignaturePad } from 'touchmade/signature-pad'
 
 import copy from '@/copy/signature-pad.json'
 import { SignaturePadShowcase } from '@/pages/signature-pad-showcase'

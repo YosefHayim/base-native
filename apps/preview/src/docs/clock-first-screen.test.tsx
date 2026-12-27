@@ -1,8 +1,8 @@
-import { CheckEmailScreen } from 'base-native/check-email-screen'
-import { PaywallScreen } from 'base-native/paywall-screen'
-import { ProblemScreen } from 'base-native/problem-screen'
 import type { ReactElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
+import { CheckEmailScreen } from 'touchmade/check-email-screen'
+import { PaywallScreen } from 'touchmade/paywall-screen'
+import { ProblemScreen } from 'touchmade/problem-screen'
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 
 const MORNING = new Date(2026, 11, 27, 9, 14)

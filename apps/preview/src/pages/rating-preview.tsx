@@ -1,8 +1,8 @@
-import { RatingBadge } from 'base-native/rating-badge'
-import { RatingStars } from 'base-native/rating-stars'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { RatingBadge } from 'touchmade/rating-badge'
+import { RatingStars } from 'touchmade/rating-stars'
 import copy from '@/copy/rating.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
@@ -152,8 +152,8 @@ export function RatingPreview() {
 
 const looks = StyleSheet.create({
   darkPlate: {
-    padding: theme.dialogGap,
-    borderRadius: theme.radiusMedium,
-    backgroundColor: theme.foreground,
+    padding: design.dialogGap,
+    borderRadius: design.radiusMedium,
+    backgroundColor: design.foreground,
   },
 })

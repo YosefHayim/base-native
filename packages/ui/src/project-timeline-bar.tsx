@@ -10,7 +10,8 @@ import {
   View,
   type ViewProps,
 } from 'react-native'
-
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import type { CarryHandle, CarryTouches } from './event-carry'
 import { GRIP_WIDTH, readGripOverhang } from './project-timeline-scale'
 import type { TaskMove, TimelineTask } from './project-timeline-tasks'
@@ -20,8 +21,6 @@ import {
   writeSpanWithDays,
 } from './project-timeline-words'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 import { usePointedAt } from './use-pointed-at'
 import { useTimeScale } from './use-reduced-motion'
 
@@ -325,7 +324,7 @@ function pickGripSide(isRightToLeft: boolean, barWidth: number) {
   return { right: -overhang }
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     place: {
       position: 'absolute',
@@ -354,22 +353,22 @@ function describeLooks(theme: Theme) {
     bar: {
       height: BAR_HEIGHT,
       overflow: 'hidden',
-      borderRadius: Math.min(theme.radiusMedium, 7),
+      borderRadius: Math.min(design.radiusMedium, 7),
       borderCurve: 'continuous',
-      backgroundColor: theme.switchTrack,
+      backgroundColor: design.switchTrack,
     },
     earlyBar: {
       borderWidth: 2,
-      borderColor: theme.destructive,
+      borderColor: design.destructive,
     },
     held: {
-      boxShadow: theme.panelShadow,
+      boxShadow: design.panelShadow,
     },
     done: {
       position: 'absolute',
       top: 0,
       bottom: 0,
-      backgroundColor: theme.primary,
+      backgroundColor: design.primary,
     },
     finished: {
       opacity: 0.45,
@@ -378,11 +377,11 @@ function describeLooks(theme: Theme) {
       width: DIAMOND_SIZE,
       height: DIAMOND_SIZE,
       borderRadius: 3,
-      backgroundColor: theme.primary,
+      backgroundColor: design.primary,
       transform: [{ rotate: '45deg' }],
     },
     earlyDiamond: {
-      backgroundColor: theme.destructive,
+      backgroundColor: design.destructive,
     },
     grip: {
       position: 'absolute',
@@ -399,7 +398,7 @@ function describeLooks(theme: Theme) {
       marginEnd: 4,
       borderRadius: 1.5,
       opacity: 0.55,
-      backgroundColor: theme.background,
+      backgroundColor: design.background,
     },
     tagPlace: {
       position: 'absolute',
@@ -412,8 +411,8 @@ function describeLooks(theme: Theme) {
       paddingHorizontal: 9,
       overflow: 'hidden',
       borderRadius: 7,
-      backgroundColor: theme.foreground,
-      color: theme.background,
+      backgroundColor: design.foreground,
+      color: design.background,
       fontSize: 12,
       fontWeight: '600',
       fontVariant: ['tabular-nums'],

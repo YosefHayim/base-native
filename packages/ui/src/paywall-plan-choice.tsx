@@ -1,8 +1,8 @@
 import { Pressable, StyleSheet, View } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Icon } from './icon'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
 interface PaywallPlanChoiceProps {
   name: string
@@ -27,7 +27,7 @@ export function PaywallPlanChoice({
   isShortPhone,
   onChoose,
 }: PaywallPlanChoiceProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const looks = useLooks(describeLooks)
 
   return (
@@ -48,7 +48,7 @@ export function PaywallPlanChoice({
       <View style={[looks.mark, isChosen && looks.chosenMark]}>
         {isChosen && (
           <Icon
-            color={theme.primaryForeground}
+            color={design.primaryForeground}
             height={14}
             name="check"
             strokeWidth={2.5}
@@ -72,7 +72,7 @@ export function PaywallPlanChoice({
 
 const MARK_SIDE = 22
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     plan: {
       minHeight: 68,
@@ -82,11 +82,11 @@ function describeLooks(theme: Theme) {
       paddingVertical: 10,
       paddingHorizontal: 16,
       borderWidth: 1,
-      borderColor: theme.border,
-      borderRadius: theme.radiusLarge,
+      borderColor: design.border,
+      borderRadius: design.radiusLarge,
       borderCurve: 'continuous',
-      backgroundColor: theme.background,
-      outlineColor: theme.transparent,
+      backgroundColor: design.background,
+      outlineColor: design.transparent,
       outlineStyle: 'solid',
       outlineWidth: 1,
     },
@@ -96,8 +96,8 @@ function describeLooks(theme: Theme) {
     },
     // The second half of the line is an outline, so nothing moves when chosen.
     chosenPlan: {
-      borderColor: theme.primary,
-      outlineColor: theme.primary,
+      borderColor: design.primary,
+      outlineColor: design.primary,
     },
     mark: {
       width: MARK_SIDE,
@@ -105,24 +105,24 @@ function describeLooks(theme: Theme) {
       alignItems: 'center',
       justifyContent: 'center',
       borderWidth: 1.5,
-      borderColor: theme.border,
+      borderColor: design.border,
       borderRadius: MARK_SIDE / 2,
     },
     chosenMark: {
-      borderColor: theme.primary,
-      backgroundColor: theme.primary,
+      borderColor: design.primary,
+      backgroundColor: design.primary,
     },
     words: {
       flex: 1,
     },
     name: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 16,
       fontWeight: '600',
       lineHeight: 22,
     },
     small: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 14,
       lineHeight: 19,
     },
@@ -135,7 +135,7 @@ function describeLooks(theme: Theme) {
       gap: 5,
     },
     price: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 22,
       fontWeight: '700',
       letterSpacing: -0.4,

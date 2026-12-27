@@ -1,11 +1,11 @@
+import { useState } from 'react'
+import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
 import {
   PlayButton,
   type PlayButtonSize,
   type PlayMarkKind,
-} from 'base-native/play-button'
-import { theme } from 'base-native/theme'
-import { useState } from 'react'
-import { StyleSheet, Text, View } from 'react-native'
+} from 'touchmade/play-button'
 
 import copy from '@/copy/play-button.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
@@ -93,11 +93,11 @@ const looks = StyleSheet.create({
   row: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: theme.dialogGap,
+    gap: design.dialogGap,
   },
   caption: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
+    color: design.foreground,
+    fontSize: design.labelSize,
   },
 })
 

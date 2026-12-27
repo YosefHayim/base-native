@@ -1,9 +1,9 @@
 {
   "title": "Receipt printer",
   "description": "A receipt that prints line by line out of a slot until you tear it off.",
-  "installCommand": "npx base-native add receipt-printer",
-  "manualImport": "import { ReceiptPrinter } from 'base-native/receipt-printer'",
-  "codeSample": "import { ReceiptPrinter } from 'base-native/receipt-printer'\n\nexport function OrderReceipt() {\n  return (\n    <ReceiptPrinter\n      lines={[\n        { id: 'shop', label: 'Forno da Vila', kind: 'heading' },\n        { id: 'bread', label: 'Sourdough loaf', amount: '4.20' },\n        { id: 'total', label: 'Total', amount: '4.20', kind: 'total' },\n      ]}\n    />\n  )\n}",
+  "installCommand": "npx touchmade add receipt-printer",
+  "manualImport": "import { ReceiptPrinter } from 'touchmade/receipt-printer'",
+  "codeSample": "import { ReceiptPrinter } from 'touchmade/receipt-printer'\n\nexport function OrderReceipt() {\n  return (\n    <ReceiptPrinter\n      lines={[\n        { id: 'shop', label: 'Forno da Vila', kind: 'heading' },\n        { id: 'bread', label: 'Sourdough loaf', amount: '4.20' },\n        { id: 'total', label: 'Total', amount: '4.20', kind: 'total' },\n      ]}\n    />\n  )\n}",
   "api": [
     {
       "name": "lines",

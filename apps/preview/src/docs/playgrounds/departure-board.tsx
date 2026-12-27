@@ -1,6 +1,6 @@
-import { Button } from 'base-native/button'
-import { DepartureBoard } from 'base-native/departure-board'
 import { View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { DepartureBoard } from 'touchmade/departure-board'
 
 import copy from '@/copy/departure-board.json'
 
@@ -21,8 +21,8 @@ export const departureBoardPlayground = createPlayground({
   control: DepartureBoard,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/button': { Button },
-    'base-native/departure-board': { DepartureBoard },
+    'touchmade/button': { Button },
+    'touchmade/departure-board': { DepartureBoard },
     'react-native': { View },
   },
   start: (

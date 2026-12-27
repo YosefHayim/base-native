@@ -1,5 +1,5 @@
-import { CodeScanner } from 'base-native/code-scanner'
 import { Image } from 'react-native'
+import { CodeScanner } from 'touchmade/code-scanner'
 
 import copy from '@/copy/code-scanner.json'
 
@@ -15,7 +15,7 @@ export const codeScannerPlayground = createPlayground({
   control: CodeScanner,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/code-scanner': { CodeScanner },
+    'touchmade/code-scanner': { CodeScanner },
     'react-native': { Image },
   },
   start: (

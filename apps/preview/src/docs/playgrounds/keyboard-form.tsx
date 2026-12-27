@@ -1,6 +1,6 @@
-import { KeyboardForm } from 'base-native/keyboard-form'
-import { NumberField } from 'base-native/number-field'
-import { PhoneField } from 'base-native/phone-field'
+import { KeyboardForm } from 'touchmade/keyboard-form'
+import { NumberField } from 'touchmade/number-field'
+import { PhoneField } from 'touchmade/phone-field'
 
 import copy from '@/copy/keyboard-form.json'
 
@@ -12,9 +12,9 @@ export const keyboardFormPlayground = createPlayground({
   control: KeyboardForm,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/keyboard-form': { KeyboardForm },
-    'base-native/number-field': { NumberField },
-    'base-native/phone-field': { PhoneField },
+    'touchmade/keyboard-form': { KeyboardForm },
+    'touchmade/number-field': { NumberField },
+    'touchmade/phone-field': { PhoneField },
   },
   start: (
     <KeyboardForm bar="while-typing" style={screenSize}>

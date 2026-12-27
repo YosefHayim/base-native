@@ -1,11 +1,10 @@
 import { useEffect, useState } from 'react'
 import { Animated, StyleSheet, View } from 'react-native'
-
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import type { BrowserEntry } from './file-browser-rules'
 import { FileIcon, listFileIconKinds } from './file-icon'
 import { canUseNativeDriver } from './native-driver'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'
 
 interface FolderPictureProps {
@@ -205,7 +204,7 @@ function readPaperPlace(position: number, paperCount: number): PaperPlace {
 const PAPER = '#ffffff'
 const PAPER_LINE = '#d6d6db'
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     wide: {
       start: 0,
@@ -214,13 +213,13 @@ function describeLooks(theme: Theme) {
     },
     back: {
       position: 'absolute',
-      backgroundColor: theme.switchTrack,
+      backgroundColor: design.switchTrack,
     },
     front: {
       position: 'absolute',
       borderTopWidth: 1,
-      borderTopColor: theme.background,
-      backgroundColor: theme.secondaryPressed,
+      borderTopColor: design.background,
+      backgroundColor: design.secondaryPressed,
       boxShadow: '0 -1px 3px rgba(0, 0, 0, 0.12)',
     },
     paper: {
@@ -238,7 +237,7 @@ function describeLooks(theme: Theme) {
     },
     photo: {
       overflow: 'hidden',
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
     iconPlace: {
       alignItems: 'center',

@@ -1,4 +1,4 @@
-import { BreathPacer } from 'base-native/breath-pacer'
+import { BreathPacer } from 'touchmade/breath-pacer'
 
 import copy from '@/copy/breath-pacer.json'
 
@@ -11,7 +11,7 @@ export const breathPacerPlayground = createPlayground({
   control: BreathPacer,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/breath-pacer': { BreathPacer },
+    'touchmade/breath-pacer': { BreathPacer },
   },
   start: (
     <BreathPacer

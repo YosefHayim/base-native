@@ -1,5 +1,5 @@
-import type { StreamingTextStatus } from 'base-native/streaming-text'
 import { useEffect, useState } from 'react'
+import type { StreamingTextStatus } from 'touchmade/streaming-text'
 
 interface Arrival {
   letterCount: number

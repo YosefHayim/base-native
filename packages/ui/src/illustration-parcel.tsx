@@ -1,5 +1,5 @@
 import { Path } from 'react-native-svg'
-
+import { useDesign } from './design-provider'
 import { GroundShadow, LIGHT, SHADE, Surface } from './illustration-light'
 import type { Moves } from './illustration-motion'
 import {
@@ -45,7 +45,6 @@ import {
   Moving,
   type SceneProps,
 } from './illustration-stage'
-import { useTheme } from './theme-provider'
 
 const VAN_FOOT = { x: 140, y: 174 }
 const PARCEL_FOOT = { x: 118, y: 106 }
@@ -111,13 +110,13 @@ function ParcelPicture({
 }
 
 function Undercarriage() {
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <>
       <Path d={UNDERSIDE} fill={SHADE} fillOpacity={0.55} />
       <Surface
-        color={theme.switchTrack}
+        color={design.switchTrack}
         light={[-0.6, -0.7]}
         path={FAR_WHEEL}
       />
@@ -126,24 +125,24 @@ function Undercarriage() {
 }
 
 function Front() {
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <>
       <Surface
-        color={theme.border}
+        color={design.border}
         light={[0.7, 0.62, 0.2, -0.2]}
         path={ROOF_AND_FRONT}
       />
       <Surface
-        color={theme.viewerControl}
+        color={design.viewerControl}
         light={[0.42, 0.1, 0.02]}
         path={WINDSHIELD}
       />
-      <Surface color={theme.border} light={[0.5, 0.3]} path={HOOD} />
-      <Surface color={theme.border} light={[-0.06, -0.24]} path={NOSE} />
-      <Surface color={theme.accent} light={[0.95, 0.6]} path={LAMPS} />
-      <Surface color={theme.switchTrack} light={[0.1, -0.2]} path={BUMPER} />
+      <Surface color={design.border} light={[0.5, 0.3]} path={HOOD} />
+      <Surface color={design.border} light={[-0.06, -0.24]} path={NOSE} />
+      <Surface color={design.accent} light={[0.95, 0.6]} path={LAMPS} />
+      <Surface color={design.switchTrack} light={[0.1, -0.2]} path={BUMPER} />
     </>
   )
 }
@@ -153,14 +152,14 @@ interface FinePartProps {
 }
 
 function Side({ isDetailed }: FinePartProps) {
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <>
-      <Surface color={theme.border} light={[0.62, 0.34, 0.06]} path={SIDE} />
+      <Surface color={design.border} light={[0.62, 0.34, 0.06]} path={SIDE} />
       <Path d={SIDE} fill="none" stroke={LIGHT} strokeOpacity={0.45} />
       <Surface
-        color={theme.viewerControl}
+        color={design.viewerControl}
         light={[0.4, 0.08]}
         path={SIDE_WINDOW}
       />
@@ -173,7 +172,7 @@ function Side({ isDetailed }: FinePartProps) {
       )}
 
       <Surface
-        color={theme.viewerControl}
+        color={design.viewerControl}
         light={[0.1, 0]}
         path={WHEEL_ARCHES}
       />
@@ -182,13 +181,17 @@ function Side({ isDetailed }: FinePartProps) {
 }
 
 function Wheels({ isDetailed }: FinePartProps) {
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <Drawing>
-      <Surface color={theme.viewerControl} light={[0.1, 0]} path={TIRE_WALLS} />
-      <Surface color={theme.viewerControl} light={[0.34, 0.14]} path={TIRES} />
-      <Surface color={theme.switchTrack} light={[0.6, 0.1]} path={HUBS} />
+      <Surface
+        color={design.viewerControl}
+        light={[0.1, 0]}
+        path={TIRE_WALLS}
+      />
+      <Surface color={design.viewerControl} light={[0.34, 0.14]} path={TIRES} />
+      <Surface color={design.switchTrack} light={[0.6, 0.1]} path={HUBS} />
 
       {isDetailed && <Path d={HUB_CAPS} fill={SHADE} fillOpacity={0.3} />}
     </Drawing>

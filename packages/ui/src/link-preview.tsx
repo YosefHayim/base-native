@@ -9,6 +9,8 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Icon } from './icon'
 import { canOpenAddress, readSiteName } from './link-preview-address'
@@ -16,8 +18,6 @@ import { CloseMark } from './marks'
 import { Skeleton } from './skeleton'
 import { Fold } from './swipe-reply-fold'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useWords } from './use-words'
 
 export type LinkPreviewLayout = 'wide' | 'small'
@@ -75,7 +75,7 @@ export function LinkPreview({
     removePreview: removeLabel,
     loadingPreview: loadingLabel,
   })
-  const theme = useTheme()
+  const design = useDesign()
   const [failedPicture, setFailedPicture] = useState<ReactNode>(null)
 
   const siteName = readSiteName(url)
@@ -137,7 +137,7 @@ export function LinkPreview({
         <View style={looks.row}>
           <View style={looks.words}>
             <View style={looks.site}>
-              <Icon color={theme.mutedForeground} name="link" width={14} />
+              <Icon color={design.mutedForeground} name="link" width={14} />
               <Text numberOfLines={1} style={looks.siteName}>
                 {siteName}
               </Text>
@@ -178,7 +178,7 @@ export function LinkPreview({
           style={looks.remove}
         >
           <View style={looks.removeCircle}>
-            <CloseMark color={theme.foreground} />
+            <CloseMark color={design.foreground} />
           </View>
         </Pressable>
       )}
@@ -238,16 +238,16 @@ const SMALL_PICTURE_SIZE = 64
 const TITLE_LINE = 20
 const DESCRIPTION_LINE = 18
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     card: {
       width: '100%',
       overflow: 'hidden',
       borderWidth: 1,
-      borderColor: theme.border,
-      borderRadius: theme.radiusPanel,
+      borderColor: design.border,
+      borderRadius: design.radiusPanel,
       borderCurve: 'continuous',
-      backgroundColor: theme.card,
+      backgroundColor: design.card,
     },
     pressArea: {
       width: '100%',
@@ -256,15 +256,15 @@ function describeLooks(theme: Theme) {
       width: '100%',
       aspectRatio: WIDE_PICTURE_RATIO,
       overflow: 'hidden',
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
     smallPicture: {
       width: SMALL_PICTURE_SIZE,
       height: SMALL_PICTURE_SIZE,
       overflow: 'hidden',
-      borderRadius: theme.radiusMedium,
+      borderRadius: design.radiusMedium,
       borderCurve: 'continuous',
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
     photo: {
       width: '100%',
@@ -289,19 +289,19 @@ function describeLooks(theme: Theme) {
     },
     siteName: {
       flexShrink: 1,
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 12,
       lineHeight: DESCRIPTION_LINE,
     },
     title: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 15,
       fontWeight: '600',
       letterSpacing: -0.2,
       lineHeight: TITLE_LINE,
     },
     line: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 13,
       lineHeight: DESCRIPTION_LINE,
     },
@@ -342,7 +342,7 @@ function describeLooks(theme: Theme) {
       alignItems: 'center',
       justifyContent: 'center',
       borderRadius: 13,
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
   })
 

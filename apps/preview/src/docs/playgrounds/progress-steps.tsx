@@ -1,4 +1,4 @@
-import { ProgressSteps } from 'base-native/progress-steps'
+import { ProgressSteps } from 'touchmade/progress-steps'
 
 import copy from '@/copy/progress-steps.json'
 
@@ -13,7 +13,7 @@ const stepIds = steps.map(function readStepId(step) {
 export const progressStepsPlayground = createPlayground({
   control: ProgressSteps,
   apiRows: copy.api,
-  importsByPath: { 'base-native/progress-steps': { ProgressSteps } },
+  importsByPath: { 'touchmade/progress-steps': { ProgressSteps } },
   start: (
     <ProgressSteps
       currentLead={copy.currentLead}

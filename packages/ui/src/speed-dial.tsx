@@ -8,12 +8,12 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Icon, type IconName } from './icon'
 import { CloseMark, PlusMark } from './marks'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useControlledOpen } from './use-controlled-open'
 import { useFadeScale, useTimeScale } from './use-reduced-motion'
 
@@ -354,13 +354,13 @@ function SpeedDialRound({ isOpen, label, onPress }: SpeedDialRoundProps) {
 }
 
 function SpeedDialGlyph({ isOpen }: SpeedDialGlyphProps) {
-  const theme = useTheme()
+  const design = useDesign()
 
   if (isOpen) {
-    return <CloseMark color={theme.primaryForeground} size={MARK_SIZE} />
+    return <CloseMark color={design.primaryForeground} size={MARK_SIZE} />
   }
 
-  return <PlusMark color={theme.primaryForeground} size={MARK_SIZE} />
+  return <PlusMark color={design.primaryForeground} size={MARK_SIZE} />
 }
 
 const OPEN_STAGE_HEIGHT = 300
@@ -378,14 +378,14 @@ const RISE_REST = 0
 const RISE_DISTANCE = 8
 const STACK_LAYER = 1
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     stage: {
       width: '100%',
       position: 'relative',
       justifyContent: 'flex-end',
       alignItems: 'flex-end',
-      padding: theme.dialogGap,
+      padding: design.dialogGap,
     },
     stageOpen: {
       minHeight: OPEN_STAGE_HEIGHT,
@@ -393,7 +393,7 @@ function describeLooks(theme: Theme) {
     scrim: {
       ...StyleSheet.absoluteFill,
       zIndex: 0,
-      backgroundColor: theme.scrim,
+      backgroundColor: design.scrim,
     },
     scrimPress: {
       ...StyleSheet.absoluteFill,
@@ -402,32 +402,32 @@ function describeLooks(theme: Theme) {
       zIndex: STACK_LAYER,
       position: 'relative',
       alignItems: 'flex-end',
-      gap: theme.actionGap,
+      gap: design.actionGap,
     },
     stack: {
       alignItems: 'flex-end',
-      gap: theme.actionGap,
+      gap: design.actionGap,
     },
     labeledButton: {
       marginEnd: (ROUND_SIDE - LABELED_SIDE) / 2,
       flexDirection: 'row',
       alignItems: 'center',
-      gap: theme.actionGap,
+      gap: design.actionGap,
     },
     labelPlate: {
-      backgroundColor: theme.card,
-      borderColor: theme.border,
+      backgroundColor: design.card,
+      borderColor: design.border,
       borderWidth: BORDER_WIDTH,
-      borderRadius: theme.radiusMedium,
-      paddingHorizontal: theme.buttonPaddingSmall,
-      paddingVertical: theme.captionGap,
+      borderRadius: design.radiusMedium,
+      paddingHorizontal: design.buttonPaddingSmall,
+      paddingVertical: design.captionGap,
     },
     labelPlatePressed: {
-      backgroundColor: theme.secondaryPressed,
+      backgroundColor: design.secondaryPressed,
     },
     buttonLabel: {
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
       fontWeight: '500',
     },
     circle: {
@@ -436,12 +436,12 @@ function describeLooks(theme: Theme) {
       borderRadius: LABELED_RADIUS,
       alignItems: 'center',
       justifyContent: 'center',
-      backgroundColor: theme.card,
-      borderColor: theme.border,
+      backgroundColor: design.card,
+      borderColor: design.border,
       borderWidth: BORDER_WIDTH,
     },
     circlePressed: {
-      backgroundColor: theme.secondaryPressed,
+      backgroundColor: design.secondaryPressed,
     },
     round: {
       width: ROUND_SIDE,
@@ -449,10 +449,10 @@ function describeLooks(theme: Theme) {
       borderRadius: ROUND_RADIUS,
       alignItems: 'center',
       justifyContent: 'center',
-      backgroundColor: theme.primary,
+      backgroundColor: design.primary,
     },
     roundPressed: {
-      backgroundColor: theme.primaryPressed,
+      backgroundColor: design.primaryPressed,
     },
   })
 

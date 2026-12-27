@@ -1,8 +1,8 @@
-import { drawSunAndMoon } from 'base-native/sun-and-moon'
-import { theme } from 'base-native/theme'
-import type { ThemeMode } from 'base-native/theme-toggle'
 import { StyleSheet, Text, View } from 'react-native'
 import Svg, { G, Path } from 'react-native-svg'
+import { design } from 'touchmade/design'
+import { drawSunAndMoon } from 'touchmade/sun-and-moon'
+import type { ThemeMode } from 'touchmade/theme-toggle'
 
 import copy from '@/copy/theme-toggle.json'
 
@@ -43,10 +43,10 @@ function SunOrMoon({ themeMode }: ReadingScreenProps) {
 
   return (
     <Svg fill="none" height={36} viewBox="0 0 16 16" width={36}>
-      <Path d={disc} stroke={theme.foreground} strokeWidth={1.5} />
+      <Path d={disc} stroke={design.foreground} strokeWidth={1.5} />
       <Path
         d={rays}
-        stroke={theme.foreground}
+        stroke={design.foreground}
         strokeLinecap="round"
         strokeWidth={rayWidth}
       />
@@ -71,13 +71,13 @@ function Harbor({ themeMode }: ReadingScreenProps) {
             strokeWidth={rayWidth / 2}
           />
         </G>
-        <Path d={FAR_HILLS} fill={theme.switchTrack} />
-        <Path d={FERRY_CABIN} fill={theme.background} />
-        <Path d={FERRY_HULL} fill={theme.foreground} />
-        <Path d={FERRY_WINDOWS} fill={theme.mutedForeground} />
+        <Path d={FAR_HILLS} fill={design.switchTrack} />
+        <Path d={FERRY_CABIN} fill={design.background} />
+        <Path d={FERRY_HULL} fill={design.foreground} />
+        <Path d={FERRY_WINDOWS} fill={design.mutedForeground} />
         <Path
           d={WAVES}
-          stroke={theme.mutedForeground}
+          stroke={design.mutedForeground}
           strokeLinecap="round"
           strokeWidth={4}
         />
@@ -88,10 +88,10 @@ function Harbor({ themeMode }: ReadingScreenProps) {
 
 function pickLightInTheSky(themeMode: ThemeMode) {
   if (themeMode == 'dark') {
-    return theme.foreground
+    return design.foreground
   }
 
-  return theme.background
+  return design.background
 }
 
 const FAR_HILLS =
@@ -107,7 +107,7 @@ const looks = StyleSheet.create({
     ...READING_SCREEN,
     gap: 24,
     padding: SCREEN_PADDING,
-    backgroundColor: theme.background,
+    backgroundColor: design.background,
   },
   bar: {
     height: TOGGLE_SIDE,
@@ -116,7 +116,7 @@ const looks = StyleSheet.create({
     justifyContent: 'space-between',
   },
   chapter: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 28,
   },
   toggle: {
@@ -125,21 +125,21 @@ const looks = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 2,
-    borderColor: theme.border,
+    borderColor: design.border,
     borderRadius: 18,
   },
   harbor: {
     height: 190,
     overflow: 'hidden',
     borderRadius: 24,
-    backgroundColor: theme.secondary,
+    backgroundColor: design.secondary,
   },
   story: {
     alignItems: 'flex-start',
     gap: 16,
   },
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 42,
     fontWeight: '600',
     letterSpacing: -1,
@@ -149,7 +149,7 @@ const looks = StyleSheet.create({
     width: '100%',
     height: 10,
     borderRadius: 5,
-    backgroundColor: theme.switchTrack,
+    backgroundColor: design.switchTrack,
   },
   lastLine: {
     width: '62%',

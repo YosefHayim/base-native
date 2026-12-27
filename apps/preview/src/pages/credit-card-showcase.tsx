@@ -1,10 +1,10 @@
-import { Button } from 'base-native/button'
-import { CreditCard } from 'base-native/credit-card'
-import { CrossFade } from 'base-native/cross-fade'
-import { Switch } from 'base-native/switch'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { type LayoutChangeEvent, StyleSheet, Text, View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { CreditCard } from 'touchmade/credit-card'
+import { CrossFade } from 'touchmade/cross-fade'
+import { design } from 'touchmade/design'
+import { Switch } from 'touchmade/switch'
 
 import copy from '@/copy/credit-card.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
@@ -139,12 +139,12 @@ const looks = StyleSheet.create({
     gap: 2,
   },
   label: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 15,
     fontWeight: '500',
   },
   line: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
   },
 })

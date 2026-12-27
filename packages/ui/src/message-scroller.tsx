@@ -19,11 +19,10 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { ArrowDownMark } from './marks'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'
 import { useWords } from './use-words'
 
@@ -481,7 +480,7 @@ function pickArrowLabel(
 const START_MARK_TURN = '180deg'
 const buttonBorderWidth = 1
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     scroller: {
       flexDirection: 'column',
@@ -495,31 +494,31 @@ function describeLooks(theme: Theme) {
     },
     column: {
       flexDirection: 'column',
-      gap: theme.dialogGap,
+      gap: design.dialogGap,
     },
     button: {
       alignItems: 'center',
       justifyContent: 'center',
-      width: theme.controlHeightSmall,
-      height: theme.controlHeightSmall,
-      borderRadius: theme.controlHeightSmall,
+      width: design.controlHeightSmall,
+      height: design.controlHeightSmall,
+      borderRadius: design.controlHeightSmall,
       borderWidth: buttonBorderWidth,
-      borderColor: theme.border,
-      backgroundColor: theme.background,
+      borderColor: design.border,
+      backgroundColor: design.background,
     },
     pressed: {
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
     buttonStart: {
       position: 'absolute',
-      top: theme.dialogGap,
+      top: design.dialogGap,
       start: 0,
       end: 0,
       alignItems: 'center',
     },
     buttonEnd: {
       position: 'absolute',
-      bottom: theme.dialogGap,
+      bottom: design.dialogGap,
       start: 0,
       end: 0,
       alignItems: 'center',

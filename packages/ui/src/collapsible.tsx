@@ -6,10 +6,9 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 
 interface CollapsibleOpen {
   isOpen: boolean
@@ -151,19 +150,19 @@ export function CollapsibleContent({
 
 const PRESSED_OPACITY = 0.6
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     root: {
       alignItems: 'stretch',
-      gap: theme.captionGap,
+      gap: design.captionGap,
     },
     trigger: {
       alignSelf: 'flex-start',
       justifyContent: 'center',
-      minHeight: theme.controlHeight,
+      minHeight: design.controlHeight,
     },
     disabled: {
-      opacity: theme.disabledOpacity,
+      opacity: design.disabledOpacity,
     },
     pressed: {
       opacity: PRESSED_OPACITY,

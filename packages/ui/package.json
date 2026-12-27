@@ -1,5 +1,5 @@
 {
-  "name": "base-native",
+  "name": "touchmade",
   "version": "3.0.0",
   "description": "Styled React Native components you copy into the app, written with StyleSheet and Animated. Inspired by Untitled UI.",
   "keywords": [
@@ -10,13 +10,13 @@
     "stylesheet",
     "react"
   ],
-  "homepage": "https://github.com/YosefHayim/base-native",
+  "homepage": "https://github.com/YosefHayim/touchmade",
   "bugs": {
-    "url": "https://github.com/YosefHayim/base-native/issues"
+    "url": "https://github.com/YosefHayim/touchmade/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/YosefHayim/base-native.git",
+    "url": "git+https://github.com/YosefHayim/touchmade.git",
     "directory": "packages/ui"
   },
   "license": "MIT",
@@ -256,8 +256,8 @@
     "./brand-mark": "./src/brand-mark.tsx",
     "./entrance": "./src/entrance.tsx",
     "./theme-toggle": "./src/theme-toggle.tsx",
-    "./theme": "./src/theme.ts",
-    "./theme-provider": "./src/theme-provider.tsx",
+    "./design": "./src/design.ts",
+    "./design-provider": "./src/design-provider.tsx",
     "./language": "./src/language.ts",
     "./vibration": "./src/vibration.ts",
     "./text": "./src/text.tsx",
@@ -366,7 +366,7 @@
     "./use-theme-spread": "./src/use-theme-spread.tsx"
   },
   "bin": {
-    "base-native": "src/add-component.mjs"
+    "touchmade": "src/add-component.mjs"
   },
   "files": [
     "src",

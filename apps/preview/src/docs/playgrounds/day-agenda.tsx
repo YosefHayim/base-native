@@ -1,4 +1,4 @@
-import { DayAgenda } from 'base-native/day-agenda'
+import { DayAgenda } from 'touchmade/day-agenda'
 
 import copy from '@/copy/day-agenda.json'
 
@@ -10,7 +10,7 @@ export const dayAgendaPlayground = createPlayground({
   control: DayAgenda,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/day-agenda': { DayAgenda },
+    'touchmade/day-agenda': { DayAgenda },
   },
   start: (
     <DayAgenda

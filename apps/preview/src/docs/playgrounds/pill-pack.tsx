@@ -1,4 +1,4 @@
-import { PillPack } from 'base-native/pill-pack'
+import { PillPack } from 'touchmade/pill-pack'
 
 import copy from '@/copy/pill-pack.json'
 
@@ -13,7 +13,7 @@ export const pillPackPlayground = createPlayground({
   control: PillPack,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/pill-pack': { PillPack },
+    'touchmade/pill-pack': { PillPack },
   },
   start: (
     <PillPack

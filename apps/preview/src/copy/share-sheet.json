@@ -30,9 +30,9 @@
   "download": "Download",
   "delete": "Delete photo",
   "shoppingList": "Add to shopping list",
-  "installCommand": "npx base-native add share-sheet",
-  "manualImport": "import { ShareSheet } from 'base-native/share-sheet'",
-  "codeSample": "import { Button } from 'base-native/button'\nimport { ShareSheet } from 'base-native/share-sheet'\nimport { useState } from 'react'\n\nexport function ShareSheetSample() {\n  const [isOpen, setIsOpen] = useState(false)\n\n  function openSheet() {\n    setIsOpen(true)\n  }\n\n  return (\n    <>\n      <Button label=\"Share\" onPress={openSheet} />\n      <ShareSheet\n        onOpenChange={setIsOpen}\n        open={isOpen}\n        people={[{ id: 'noa', name: 'Noa' }]}\n        targets={[{ id: 'mail', label: 'Mail', icon: 'mail' }]}\n        title=\"Lemon olive oil cake\"\n        url=\"https://supper.club/recipes/lemon-cake\"\n      />\n    </>\n  )\n}",
+  "installCommand": "npx touchmade add share-sheet",
+  "manualImport": "import { ShareSheet } from 'touchmade/share-sheet'",
+  "codeSample": "import { useState } from 'react'\nimport { Button } from 'touchmade/button'\nimport { ShareSheet } from 'touchmade/share-sheet'\n\nexport function ShareSheetSample() {\n  const [isOpen, setIsOpen] = useState(false)\n\n  function openSheet() {\n    setIsOpen(true)\n  }\n\n  return (\n    <>\n      <Button label=\"Share\" onPress={openSheet} />\n      <ShareSheet\n        onOpenChange={setIsOpen}\n        open={isOpen}\n        people={[{ id: 'noa', name: 'Noa' }]}\n        targets={[{ id: 'mail', label: 'Mail', icon: 'mail' }]}\n        title=\"Lemon olive oil cake\"\n        url=\"https://supper.club/recipes/lemon-cake\"\n      />\n    </>\n  )\n}",
   "api": [
     {
       "name": "title",

@@ -184,7 +184,7 @@ function readCopyState(filePath, destination) {
 }
 
 function printUsage() {
-  console.error('usage: base-native add <name> [--replace]')
+  console.error('usage: touchmade add <name> [--replace]')
 }
 
 function readSourceDirectory() {
@@ -240,7 +240,7 @@ function printKept(name, kept) {
   console.log(`\nKept ${countFiles(kept)} different from this version:`)
   kept.forEach(printFile)
   console.log('\nYou changed them, or they come from an older version.')
-  console.log(`To take the new ones: npx base-native add ${name} --replace`)
+  console.log(`To take the new ones: npx touchmade add ${name} --replace`)
 }
 
 function countFiles(files) {

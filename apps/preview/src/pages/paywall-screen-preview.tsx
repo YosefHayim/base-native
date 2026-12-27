@@ -1,5 +1,5 @@
-import { type PaywallPlan, PaywallScreen } from 'base-native/paywall-screen'
 import type { ComponentProps } from 'react'
+import { type PaywallPlan, PaywallScreen } from 'touchmade/paywall-screen'
 
 import copy from '@/copy/paywall-screen.json'
 import { exampleApp } from '@/docs/example-app'

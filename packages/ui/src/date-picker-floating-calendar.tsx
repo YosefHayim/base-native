@@ -1,9 +1,8 @@
 import type { ReactNode, RefObject } from 'react'
 import { StyleSheet, type ViewInstance } from 'react-native'
-
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { FloatingPanel } from './floating-panel'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 
 interface FloatingCalendarProps {
   anchorRef: RefObject<ViewInstance | null>
@@ -37,11 +36,11 @@ export function FloatingCalendar({
 
 const CALENDAR_WIDTH = 296
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     card: {
       alignItems: 'center',
-      paddingVertical: theme.buttonPaddingSmall,
+      paddingVertical: design.buttonPaddingSmall,
     },
   })
 

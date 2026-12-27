@@ -10,6 +10,13 @@ import {
   View,
 } from 'react-native'
 import { Announcement } from './announcement'
+import type { Design } from './design'
+import {
+  prepareLooks,
+  useDesign,
+  useLooks,
+  useVibration,
+} from './design-provider'
 import { Icon, type IconName } from './icon'
 import { CameraFrame } from './identity-check-frame'
 import {
@@ -36,13 +43,6 @@ import { canUseNativeDriver } from './native-driver'
 import { ScreenButton } from './screen-button'
 import type { ScreenInsets } from './screen-frame'
 import { Text } from './text'
-import type { Theme } from './theme'
-import {
-  prepareLooks,
-  useLooks,
-  useTheme,
-  useVibration,
-} from './theme-provider'
 import type { IdentityPictures } from './use-identity-pictures'
 import { usePictureTaking } from './use-picture-taking'
 import { useTimeScale } from './use-reduced-motion'
@@ -403,7 +403,7 @@ interface BackButtonProps {
 }
 
 function BackButton({ label, onPress }: BackButtonProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const looks = useLooks(describeLooks)
   const isRightToLeft = useRightToLeft()
   let icon: IconName = 'chevron-left'
@@ -419,15 +419,15 @@ function BackButton({ label, onPress }: BackButtonProps) {
       style={looks.back}
       onPress={onPress}
     >
-      <Icon color={theme.foreground} height={24} name={icon} width={24} />
+      <Icon color={design.foreground} height={24} name={icon} width={24} />
     </Pressable>
   )
 }
 
 function BlockedSign() {
-  const theme = useTheme()
+  const design = useDesign()
 
-  return <Icon color={theme.viewerInk} height={40} name="camera" width={40} />
+  return <Icon color={design.viewerInk} height={40} name="camera" width={40} />
 }
 
 interface ShutterProps {
@@ -437,7 +437,7 @@ interface ShutterProps {
 }
 
 function Shutter({ label, isWaiting, onPress }: ShutterProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const looks = useLooks(describeLooks)
 
   function pickDiscLook({ pressed }: PressableStateCallbackType) {
@@ -454,7 +454,7 @@ function Shutter({ label, isWaiting, onPress }: ShutterProps) {
       onPress={onPress}
     >
       <View style={looks.shutterDisc}>
-        {isWaiting && <ActivityIndicator color={theme.primaryForeground} />}
+        {isWaiting && <ActivityIndicator color={design.primaryForeground} />}
       </View>
     </Pressable>
   )
@@ -467,11 +467,11 @@ const SHUTTER_RING = 4
 const SHUTTER_GAP = 4
 const DISC_SIDE = SHUTTER_SIDE - 2 * (SHUTTER_RING + SHUTTER_GAP)
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     screen: {
       flex: 1,
-      backgroundColor: theme.background,
+      backgroundColor: design.background,
     },
     fill: {
       ...StyleSheet.absoluteFill,
@@ -493,7 +493,7 @@ function describeLooks(theme: Theme) {
       position: 'absolute',
     },
     currentSlot: {
-      outlineColor: theme.foreground,
+      outlineColor: design.foreground,
       outlineOffset: 2,
       outlineStyle: 'solid',
       outlineWidth: 2,
@@ -506,7 +506,7 @@ function describeLooks(theme: Theme) {
       borderRadius: 28,
       borderCurve: 'continuous',
       overflow: 'hidden',
-      backgroundColor: theme.viewerControl,
+      backgroundColor: design.viewerControl,
     },
     blocked: {
       flex: 1,
@@ -522,7 +522,7 @@ function describeLooks(theme: Theme) {
       paddingHorizontal: 24,
     },
     title: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 22,
       fontWeight: '700',
       letterSpacing: -0.4,
@@ -530,13 +530,13 @@ function describeLooks(theme: Theme) {
       textAlign: 'center',
     },
     line: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 16,
       lineHeight: 23,
       textAlign: 'center',
     },
     problem: {
-      color: theme.destructive,
+      color: design.destructive,
     },
     // As high as the two buttons, so the camera keeps its size when they come.
     controls: {
@@ -556,7 +556,7 @@ function describeLooks(theme: Theme) {
       justifyContent: 'center',
       marginBottom: 12,
       borderWidth: SHUTTER_RING,
-      borderColor: theme.primary,
+      borderColor: design.primary,
       borderRadius: SHUTTER_SIDE / 2,
     },
     shutterPressed: {
@@ -568,7 +568,7 @@ function describeLooks(theme: Theme) {
       alignItems: 'center',
       justifyContent: 'center',
       borderRadius: DISC_SIDE / 2,
-      backgroundColor: theme.primary,
+      backgroundColor: design.primary,
     },
     flight: {
       position: 'absolute',

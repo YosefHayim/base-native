@@ -6,10 +6,9 @@ import {
   StyleSheet,
   View,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Text } from './text'
-
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
 type ScreenButtonVariant = 'main' | 'outline' | 'quiet' | 'danger'
 
@@ -28,7 +27,7 @@ const waitingColors = {
   outline: 'foreground',
   quiet: 'foreground',
   danger: 'destructiveForeground',
-} as const satisfies Record<ScreenButtonVariant, keyof Theme>
+} as const satisfies Record<ScreenButtonVariant, keyof Design>
 
 export function ScreenButton({
   label,
@@ -38,7 +37,7 @@ export function ScreenButton({
   disabled = false,
   onPress,
 }: ScreenButtonProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const looks = useLooks(describeLooks)
   const isClosed = disabled || isWaiting
 
@@ -82,14 +81,14 @@ export function ScreenButton({
 
       {isWaiting && (
         <View style={looks.waiting}>
-          <ActivityIndicator color={theme[waitingColors[variant]]} />
+          <ActivityIndicator color={design[waitingColors[variant]]} />
         </View>
       )}
     </Pressable>
   )
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     plate: {
       minHeight: 52,
@@ -98,28 +97,28 @@ function describeLooks(theme: Theme) {
       paddingVertical: 8,
       paddingHorizontal: 20,
       borderWidth: 1,
-      borderColor: theme.transparent,
-      borderRadius: theme.radiusLarge,
+      borderColor: design.transparent,
+      borderRadius: design.radiusLarge,
       borderCurve: 'continuous',
     },
     mainPlate: {
-      backgroundColor: theme.primary,
+      backgroundColor: design.primary,
     },
     outlinePlate: {
-      borderColor: theme.border,
-      backgroundColor: theme.background,
+      borderColor: design.border,
+      backgroundColor: design.background,
     },
     quietPlate: {
-      backgroundColor: theme.transparent,
+      backgroundColor: design.transparent,
     },
     dangerPlate: {
-      backgroundColor: theme.destructive,
+      backgroundColor: design.destructive,
     },
     pressed: {
       opacity: 0.8,
     },
     closed: {
-      opacity: theme.disabledOpacity,
+      opacity: design.disabledOpacity,
     },
     inside: {
       maxWidth: '100%',
@@ -143,16 +142,16 @@ function describeLooks(theme: Theme) {
       textAlign: 'center',
     },
     mainLabel: {
-      color: theme.primaryForeground,
+      color: design.primaryForeground,
     },
     outlineLabel: {
-      color: theme.foreground,
+      color: design.foreground,
     },
     quietLabel: {
-      color: theme.foreground,
+      color: design.foreground,
     },
     dangerLabel: {
-      color: theme.destructiveForeground,
+      color: design.destructiveForeground,
     },
   })
 

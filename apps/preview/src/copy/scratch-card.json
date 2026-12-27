@@ -48,9 +48,9 @@
   "pinCover": "Cover it again",
   "sampleBig": "Flat white",
   "sampleSmall": "on the house",
-  "installCommand": "npx base-native add scratch-card",
-  "manualImport": "import { ScratchCard } from 'base-native/scratch-card'",
-  "codeSample": "import { ScratchCard } from 'base-native/scratch-card'\nimport { Text } from 'react-native'\n\nexport function CoffeeGift() {\n  return (\n    <ScratchCard label=\"Scratch here\" revealLabel=\"Reveal\">\n      <Text>A free flat white, until 30 April 2027</Text>\n    </ScratchCard>\n  )\n}",
+  "installCommand": "npx touchmade add scratch-card",
+  "manualImport": "import { ScratchCard } from 'touchmade/scratch-card'",
+  "codeSample": "import { Text } from 'react-native'\nimport { ScratchCard } from 'touchmade/scratch-card'\n\nexport function CoffeeGift() {\n  return (\n    <ScratchCard label=\"Scratch here\" revealLabel=\"Reveal\">\n      <Text>A free flat white, until 30 April 2027</Text>\n    </ScratchCard>\n  )\n}",
   "api": [
     {
       "name": "children",

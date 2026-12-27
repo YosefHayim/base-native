@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { Lyrics } from 'base-native/lyrics'
 import { expect, waitFor } from 'storybook/test'
+import { Lyrics } from 'touchmade/lyrics'
 
 import copy from '@/copy/lyrics.json'
 import { LyricsShowcase } from '@/pages/lyrics-showcase'

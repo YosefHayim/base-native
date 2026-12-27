@@ -23,6 +23,13 @@ import { Button } from './button'
 import { readWeekdayNumber } from './calendar-days'
 import { useIsRightToLeft } from './calendar-page-stack'
 import { type ChangeAction, ChangeLine } from './change-line'
+import type { Design } from './design'
+import {
+  prepareLooks,
+  useLanguage,
+  useLooks,
+  useVibration,
+} from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { countDaysBetween } from './event-calendar-times'
 import { pickWeekStart } from './event-calendar-week'
@@ -78,13 +85,6 @@ import {
 } from './project-timeline-words'
 import { Tabs, TabsList, TabsTrigger } from './tabs'
 import { Text } from './text'
-import type { Theme } from './theme'
-import {
-  prepareLooks,
-  useLanguage,
-  useLooks,
-  useVibration,
-} from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'
 import { useWords } from './use-words'
 
@@ -807,13 +807,13 @@ function listRowTops(rows: readonly TimelineRow[], taskHeight: number) {
   return rowTops
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     frame: {
       alignSelf: 'stretch',
     },
     disabled: {
-      opacity: theme.disabledOpacity,
+      opacity: design.disabledOpacity,
     },
     bar: {
       flexDirection: 'row',
@@ -838,15 +838,15 @@ function describeLooks(theme: Theme) {
       left: 0,
       right: 0,
       height: 1,
-      backgroundColor: theme.border,
+      backgroundColor: design.border,
     },
     pushed: {
       position: 'absolute',
       height: BAR_HEIGHT,
       borderWidth: 1.5,
       borderStyle: 'dashed',
-      borderColor: theme.mutedForeground,
-      borderRadius: Math.min(theme.radiusMedium, 7),
+      borderColor: design.mutedForeground,
+      borderRadius: Math.min(design.radiusMedium, 7),
     },
     today: {
       position: 'absolute',
@@ -860,7 +860,7 @@ function describeLooks(theme: Theme) {
       bottom: 0,
       left: -1,
       width: 2,
-      backgroundColor: theme.primary,
+      backgroundColor: design.primary,
       opacity: 0.4,
     },
     todayDot: {
@@ -870,7 +870,7 @@ function describeLooks(theme: Theme) {
       width: 8,
       height: 8,
       borderRadius: 4,
-      backgroundColor: theme.primary,
+      backgroundColor: design.primary,
     },
     unseen: {
       display: 'none',

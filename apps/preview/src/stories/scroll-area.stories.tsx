@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { ScrollBar } from 'base-native/scroll-area'
 import { StyleSheet, View } from 'react-native'
+import { ScrollBar } from 'touchmade/scroll-area'
 
 import { ScrollAreaPreview } from '@/pages/scroll-area-preview'
 

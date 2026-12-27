@@ -1,13 +1,13 @@
+import { useEffect, useRef, useState } from 'react'
 import {
   IdentityCheckScreen,
   type IdentityCheckWords,
   type IdentityDocument,
   type IdentityReview,
   type IdentityShot,
-} from 'base-native/identity-check-screen'
-import type { ScreenInsets } from 'base-native/screen-frame'
-import type { ScreenAnswer } from 'base-native/use-screen-send'
-import { useEffect, useRef, useState } from 'react'
+} from 'touchmade/identity-check-screen'
+import type { ScreenInsets } from 'touchmade/screen-frame'
+import type { ScreenAnswer } from 'touchmade/use-screen-send'
 
 import copy from '@/copy/identity-check-screen.json'
 

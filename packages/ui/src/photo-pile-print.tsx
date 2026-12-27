@@ -14,15 +14,14 @@ import {
   StyleSheet,
   View,
 } from 'react-native'
-
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { canUseNativeDriver } from './native-driver'
 import {
   findHeight,
   type PileMeasures,
   type PrintPlace,
 } from './photo-pile-places'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 
 export interface PhotoPileItem {
@@ -232,8 +231,8 @@ const VEIL_STRENGTH = 0.68
 // Photo paper is white in light and in dark.
 const PAPER_COLOR = '#fbfaf7'
 
-function describeLooks(theme: Theme) {
-  const paperRadius = Math.min(theme.radiusMedium, 8)
+function describeLooks(design: Design) {
+  const paperRadius = Math.min(design.radiusMedium, 8)
 
   const looks = StyleSheet.create({
     place: {
@@ -251,7 +250,7 @@ function describeLooks(theme: Theme) {
       flex: 1,
       overflow: 'hidden',
       borderRadius: paperRadius / 3,
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
     photo: {
       width: '100%',
@@ -264,7 +263,7 @@ function describeLooks(theme: Theme) {
       start: 0,
       end: 0,
       borderRadius: paperRadius,
-      backgroundColor: theme.background,
+      backgroundColor: design.background,
     },
   })
 

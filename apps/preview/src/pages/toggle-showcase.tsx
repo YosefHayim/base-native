@@ -1,7 +1,7 @@
-import { theme } from 'base-native/theme'
-import { Toggle } from 'base-native/toggle'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { Toggle } from 'touchmade/toggle'
 
 import copy from '@/copy/toggle.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
@@ -44,13 +44,13 @@ export function ToggleShowcase() {
 
 const looks = StyleSheet.create({
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
     letterSpacing: -0.4,
   },
   note: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 17,
     lineHeight: 26,
   },

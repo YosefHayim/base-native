@@ -6,10 +6,9 @@ import {
   type PressableStateCallbackType,
   StyleSheet,
 } from 'react-native'
-
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { canUseNativeDriver } from './native-driver'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 
 // A second try goes round once. A thumb rocks like a hand that means it.
@@ -130,21 +129,21 @@ function describeMove(move: ActionMove, progress: Animated.Value) {
 const MOVE_MILLISECONDS = 560
 const TOUCH_ROOM = { top: 8, bottom: 8 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     plate: {
-      width: theme.controlHeight,
-      height: theme.controlHeightSmall,
+      width: design.controlHeight,
+      height: design.controlHeightSmall,
       alignItems: 'center',
       justifyContent: 'center',
-      borderRadius: theme.radiusMedium,
+      borderRadius: design.radiusMedium,
       borderCurve: 'continuous',
     },
     plateTouched: {
-      backgroundColor: theme.accent,
+      backgroundColor: design.accent,
     },
     platePressed: {
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
       transform: [{ scale: 0.94 }],
     },
   })

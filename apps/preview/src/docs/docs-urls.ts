@@ -1,3 +1,3 @@
-export const githubUrl = 'https://github.com/YosefHayim/base-native'
-export const npmUrl = 'https://www.npmjs.com/package/base-native'
+export const githubUrl = 'https://github.com/YosefHayim/touchmade'
+export const npmUrl = 'https://www.npmjs.com/package/touchmade'
 export const sourceFolderUrl = `${githubUrl}/blob/main/packages/ui/src`

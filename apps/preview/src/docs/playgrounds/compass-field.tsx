@@ -1,4 +1,4 @@
-import { CompassField } from 'base-native/compass-field'
+import { CompassField } from 'touchmade/compass-field'
 
 import copy from '@/copy/compass-field.json'
 
@@ -11,7 +11,7 @@ export const compassFieldPlayground = createPlayground({
   control: CompassField,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/compass-field': { CompassField },
+    'touchmade/compass-field': { CompassField },
   },
   start: (
     <CompassField

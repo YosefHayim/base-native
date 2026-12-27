@@ -5,6 +5,8 @@ import {
   type TextInputInstance,
   View,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Icon } from './icon'
 import {
   keepInRange,
@@ -13,8 +15,6 @@ import {
   type TextQuestion,
 } from './questions-screen-rules'
 import { TextInput } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
 interface TextAnswerProps {
   question: TextQuestion
@@ -38,7 +38,7 @@ export function TextAnswer({
   onType,
   onSend,
 }: TextAnswerProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const looks = useLooks(describeLooks)
   const [isFocused, setIsFocused] = useState(false)
 
@@ -50,7 +50,7 @@ export function TextAnswer({
       autoFocus={autoFocus}
       editable={disabled == false}
       placeholder={question.example}
-      placeholderTextColor={theme.mutedForeground}
+      placeholderTextColor={design.mutedForeground}
       ref={ref}
       returnKeyType="next"
       style={[
@@ -154,7 +154,7 @@ interface RoundButtonProps {
 }
 
 function RoundButton({ label, sign, disabled, onPress }: RoundButtonProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const looks = useLooks(describeLooks)
 
   return (
@@ -172,21 +172,21 @@ function RoundButton({ label, sign, disabled, onPress }: RoundButtonProps) {
       }}
       onPress={onPress}
     >
-      <Icon color={theme.foreground} height={24} name={sign} width={24} />
+      <Icon color={design.foreground} height={24} name={sign} width={24} />
     </Pressable>
   )
 }
 
 const ROUND_SIDE = 60
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     typed: {
       minHeight: 56,
       paddingVertical: 10,
       borderBottomWidth: 1.5,
-      borderColor: theme.input,
-      color: theme.foreground,
+      borderColor: design.input,
+      color: design.foreground,
       fontSize: 24,
       fontWeight: '600',
       letterSpacing: -0.4,
@@ -194,10 +194,10 @@ function describeLooks(theme: Theme) {
       outlineWidth: 0,
     },
     focusedTyped: {
-      borderColor: theme.foreground,
+      borderColor: design.foreground,
     },
     wrongTyped: {
-      borderColor: theme.destructive,
+      borderColor: design.destructive,
     },
     number: {
       flexDirection: 'row',
@@ -208,7 +208,7 @@ function describeLooks(theme: Theme) {
     numberTyped: {
       flex: 1,
       minWidth: 0,
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 76,
       fontVariant: ['tabular-nums'],
       fontWeight: '700',
@@ -223,12 +223,12 @@ function describeLooks(theme: Theme) {
       alignItems: 'center',
       justifyContent: 'center',
       borderWidth: 1,
-      borderColor: theme.border,
+      borderColor: design.border,
       borderRadius: ROUND_SIDE / 2,
-      backgroundColor: theme.background,
+      backgroundColor: design.background,
     },
     roundPressed: {
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
     roundClosed: {
       opacity: 0.35,

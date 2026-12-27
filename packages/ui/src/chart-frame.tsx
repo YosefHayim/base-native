@@ -45,8 +45,8 @@ import {
 import { isDrawnAsLine } from './chart-series-look'
 import { ChartShape } from './chart-shape'
 import { CrossFade } from './cross-fade'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { CHANGE_MILLISECONDS, useGlide } from './use-glide'
 
 interface ChartFrameProps {
@@ -333,13 +333,13 @@ function writeSummary(
   return summaries.join('. ')
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     drawing: {
       width: '100%',
       flexGrow: 1,
-      gap: theme.captionGap,
-      borderRadius: theme.radiusMedium,
+      gap: design.captionGap,
+      borderRadius: design.radiusMedium,
     },
     plotRow: {
       flexDirection: 'row',

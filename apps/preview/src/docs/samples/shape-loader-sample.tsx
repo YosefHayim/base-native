@@ -1,5 +1,5 @@
-import { type LoaderShape, ShapeLoader } from 'base-native/shape-loader'
 import { StyleSheet, View } from 'react-native'
+import { type LoaderShape, ShapeLoader } from 'touchmade/shape-loader'
 
 const STARTS: readonly (readonly LoaderShape[])[] = [
   ['flower', 'sun', 'pill'],

@@ -1,9 +1,9 @@
+import Svg, { Text as DrawnText, Path } from 'react-native-svg'
 import type {
   DocumentHit,
   DocumentPage,
   DrawnPage,
-} from 'base-native/document-viewer'
-import Svg, { Text as DrawnText, Path } from 'react-native-svg'
+} from 'touchmade/document-viewer'
 
 import copy from '@/copy/document-viewer.json'
 

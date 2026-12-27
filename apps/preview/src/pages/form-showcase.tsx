@@ -1,20 +1,20 @@
-import { Button } from 'base-native/button'
+import { useState } from 'react'
+import { StyleSheet, Text } from 'react-native'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
 import {
   Form,
   FormControl,
   FormField,
   FormItem,
   FormLabel,
-} from 'base-native/form'
+} from 'touchmade/form'
 import {
   InputGroup,
   InputGroupAddon,
   InputGroupInput,
   InputGroupText,
-} from 'base-native/input-group'
-import { theme } from 'base-native/theme'
-import { useState } from 'react'
-import { StyleSheet, Text } from 'react-native'
+} from 'touchmade/input-group'
 
 import copy from '@/copy/form.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
@@ -115,13 +115,13 @@ export function FormShowcase() {
 
 const looks = StyleSheet.create({
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
     letterSpacing: -0.4,
   },
   line: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
+    color: design.mutedForeground,
+    fontSize: design.labelSize,
   },
 })

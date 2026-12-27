@@ -31,9 +31,9 @@
   "lockedName": "Can't be turned",
   "lockedApi": "disabled",
   "lockedLabel": "Fridge",
-  "installCommand": "npx base-native add dial",
-  "manualImport": "import { Dial } from 'base-native/dial'",
-  "codeSample": "import { Dial } from 'base-native/dial'\nimport { useState } from 'react'\n\nexport function HeaterDial() {\n  const [degrees, setDegrees] = useState(21.5)\n\n  return (\n    <Dial\n      label=\"Heat to\"\n      max={30}\n      min={5}\n      onValueChange={setDegrees}\n      step={0.5}\n      unit=\"°\"\n      value={degrees}\n    />\n  )\n}",
+  "installCommand": "npx touchmade add dial",
+  "manualImport": "import { Dial } from 'touchmade/dial'",
+  "codeSample": "import { useState } from 'react'\nimport { Dial } from 'touchmade/dial'\n\nexport function HeaterDial() {\n  const [degrees, setDegrees] = useState(21.5)\n\n  return (\n    <Dial\n      label=\"Heat to\"\n      max={30}\n      min={5}\n      onValueChange={setDegrees}\n      step={0.5}\n      unit=\"°\"\n      value={degrees}\n    />\n  )\n}",
   "api": [
     {
       "name": "label",
@@ -98,7 +98,7 @@
     {
       "name": "numberEffect",
       "kind": "none | roll | slide | flip | fade | bounce | count",
-      "notes": "How the number moves when it changes. Default: the theme, or else none."
+      "notes": "How the number moves when it changes. Default: the design, or else none."
     },
     {
       "name": "style",

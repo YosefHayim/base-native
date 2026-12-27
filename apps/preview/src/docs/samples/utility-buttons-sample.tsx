@@ -1,6 +1,6 @@
-import { theme } from 'base-native/theme'
-import { UtilityButton } from 'base-native/utility-buttons'
 import { StyleSheet, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { UtilityButton } from 'touchmade/utility-buttons'
 
 import copy from '@/copy/utility-buttons.json'
 
@@ -19,6 +19,6 @@ export function UtilityButtonsSample() {
 const looks = StyleSheet.create({
   row: {
     flexDirection: 'row',
-    gap: theme.actionGap,
+    gap: design.actionGap,
   },
 })

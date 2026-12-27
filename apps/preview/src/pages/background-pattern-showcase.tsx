@@ -1,11 +1,11 @@
+import { useState } from 'react'
+import { type LayoutChangeEvent, StyleSheet, Text, View } from 'react-native'
 import {
   BackgroundPattern,
   type BackgroundPatternVariant,
-} from 'base-native/background-pattern'
-import { Button, type ButtonVariant } from 'base-native/button'
-import { theme } from 'base-native/theme'
-import { useState } from 'react'
-import { type LayoutChangeEvent, StyleSheet, Text, View } from 'react-native'
+} from 'touchmade/background-pattern'
+import { Button, type ButtonVariant } from 'touchmade/button'
+import { design } from 'touchmade/design'
 
 import copy from '@/copy/background-pattern.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
@@ -79,7 +79,7 @@ function pickVariant(isChosen: boolean): ButtonVariant {
 
 const looks = StyleSheet.create({
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
     letterSpacing: -0.4,
@@ -88,8 +88,8 @@ const looks = StyleSheet.create({
     height: PAGE_HEIGHT + PAGE_BORDER * 2,
     overflow: 'hidden',
     borderWidth: PAGE_BORDER,
-    borderColor: theme.border,
-    borderRadius: theme.radiusLarge,
+    borderColor: design.border,
+    borderRadius: design.radiusLarge,
   },
   papers: {
     flexDirection: 'row',

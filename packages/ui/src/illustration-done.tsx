@@ -1,5 +1,5 @@
 import { Path } from 'react-native-svg'
-
+import { useDesign } from './design-provider'
 import {
   CARD,
   CHECK,
@@ -27,7 +27,6 @@ import {
   Moving,
   type SceneProps,
 } from './illustration-stage'
-import { useTheme } from './theme-provider'
 
 const STACK_FOOT = { x: 128, y: 199 }
 const HEIGHT_OVER_THE_CARD = 52
@@ -114,7 +113,7 @@ const thumpedStack: Moves = {
 }
 
 function DonePicture({ accent, accentInk, isDetailed, isRefused }: SceneProps) {
-  const theme = useTheme()
+  const design = useDesign()
   let verdict = CHECK
 
   if (isRefused) {
@@ -130,7 +129,7 @@ function DonePicture({ accent, accentInk, isDetailed, isRefused }: SceneProps) {
       <Moving answer={thumpedStack} pivot={STACK_FOOT} story={pressedStack}>
         <Drawing>
           <Surface
-            color={theme.border}
+            color={design.border}
             direction="across"
             light={[0.35, 0.45, 0.45, 0.4, -0.12, -0.2]}
             path={STACK_SIDE}
@@ -171,27 +170,27 @@ function DonePicture({ accent, accentInk, isDetailed, isRefused }: SceneProps) {
 }
 
 function Card() {
-  const theme = useTheme()
+  const design = useDesign()
 
-  return <Surface color={theme.border} light={[0.72, 0.36]} path={CARD} />
+  return <Surface color={design.border} light={[0.72, 0.36]} path={CARD} />
 }
 
 function Stamp() {
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <Drawing>
-      <Surface color={theme.viewerControl} light={[0.2, 0]} path={RUBBER} />
+      <Surface color={design.viewerControl} light={[0.2, 0]} path={RUBBER} />
       <Surface
-        color={theme.border}
+        color={design.border}
         direction="across"
         light={[0.05, 0.4, 0.5, 0.4, 0.1, -0.15, -0.25]}
         path={STAMP_SIDE}
       />
-      <Surface color={theme.border} light={[0.7, 0.2]} path={STAMP_TOP} />
+      <Surface color={design.border} light={[0.7, 0.2]} path={STAMP_TOP} />
       <Glow radiusX={24} radiusY={11} strength={0.25} x={132} y={79} />
       <Surface
-        color={theme.border}
+        color={design.border}
         direction="across"
         light={[0.1, 0.5, 0.6, 0.3, 0, -0.22, -0.3]}
         path={STAMP_HANDLE}

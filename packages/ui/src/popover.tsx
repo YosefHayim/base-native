@@ -15,6 +15,8 @@ import {
   type ViewInstance,
   type ViewStyle,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { FloatingPanel } from './floating-panel'
 import {
@@ -23,8 +25,6 @@ import {
   type PanelSide,
 } from './floating-panel-rules'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 import { useControlledOpen } from './use-controlled-open'
 
 interface PopoverShared {
@@ -202,7 +202,7 @@ export function PopoverDescription({
 
 const POPOVER_CARD_WIDTH = 288
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     root: {
       alignItems: 'flex-start',
@@ -212,21 +212,21 @@ function describeLooks(theme: Theme) {
       alignSelf: 'flex-start',
     },
     card: {
-      padding: theme.dialogGap,
+      padding: design.dialogGap,
       width: POPOVER_CARD_WIDTH,
     },
     header: {
       flexDirection: 'column',
-      gap: theme.captionGap,
+      gap: design.captionGap,
     },
     title: {
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
       fontWeight: '500',
     },
     description: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
     },
   })
 

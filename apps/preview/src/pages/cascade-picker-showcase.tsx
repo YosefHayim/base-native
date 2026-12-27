@@ -1,7 +1,7 @@
-import { CascadePicker } from 'base-native/cascade-picker'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { CascadePicker } from 'touchmade/cascade-picker'
+import { design } from 'touchmade/design'
 
 import copy from '@/copy/cascade-picker.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
@@ -52,10 +52,10 @@ export function CascadePickerShowcase() {
 const looks = StyleSheet.create({
   heading: { gap: 4 },
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
     letterSpacing: -0.4,
   },
-  line: { color: theme.mutedForeground, fontSize: 13 },
+  line: { color: design.mutedForeground, fontSize: 13 },
 })

@@ -15,9 +15,9 @@
   "doneApi": "status=\"done\"",
   "errorName": "Error",
   "errorApi": "status=\"error\"",
-  "installCommand": "npx base-native add attachment",
-  "manualImport": "import { Attachment } from 'base-native/attachment'",
-  "codeSample": "import {\n  Attachment,\n  AttachmentContent,\n  AttachmentTitle,\n} from 'base-native/attachment'\n\nexport function AttachmentSample() {\n  return (\n    <Attachment>\n      <AttachmentContent>\n        <AttachmentTitle>Quote-2027-041.pdf</AttachmentTitle>\n      </AttachmentContent>\n    </Attachment>\n  )\n}",
+  "installCommand": "npx touchmade add attachment",
+  "manualImport": "import { Attachment } from 'touchmade/attachment'",
+  "codeSample": "import {\n  Attachment,\n  AttachmentContent,\n  AttachmentTitle,\n} from 'touchmade/attachment'\n\nexport function AttachmentSample() {\n  return (\n    <Attachment>\n      <AttachmentContent>\n        <AttachmentTitle>Quote-2027-041.pdf</AttachmentTitle>\n      </AttachmentContent>\n    </Attachment>\n  )\n}",
   "api": [
     {
       "name": "Attachment children",
@@ -47,7 +47,7 @@
     {
       "name": "Attachment entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the theme, or else rise. Plays when it mounts."
+      "notes": "Default: the design, or else rise. Plays when it mounts."
     },
     {
       "name": "AttachmentGroup children",

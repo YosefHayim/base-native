@@ -1,4 +1,4 @@
-import { BackgroundPattern } from 'base-native/background-pattern'
+import { BackgroundPattern } from 'touchmade/background-pattern'
 
 import { FittedSample } from './sample-frame'
 

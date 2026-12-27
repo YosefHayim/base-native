@@ -1,8 +1,8 @@
-import { ImageComparison } from 'base-native/image-comparison'
-import { Tabs, TabsList, TabsTrigger } from 'base-native/tabs'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { Image, StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { ImageComparison } from 'touchmade/image-comparison'
+import { Tabs, TabsList, TabsTrigger } from 'touchmade/tabs'
 
 import copy from '@/copy/image-comparison.json'
 
@@ -67,18 +67,18 @@ const looks = StyleSheet.create({
     gap: 2,
   },
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 17,
     fontWeight: '600',
     letterSpacing: -0.2,
   },
   line: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
   },
   photo: {
     width: '100%',
     aspectRatio: 1.6,
-    backgroundColor: theme.secondary,
+    backgroundColor: design.secondary,
   },
 })

@@ -1,6 +1,6 @@
-import { Label } from 'base-native/label'
-import { theme } from 'base-native/theme'
 import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { Label } from 'touchmade/label'
 
 import copy from '@/copy/label.json'
 
@@ -23,18 +23,18 @@ const borderWidth = 1
 const looks = StyleSheet.create({
   stack: {
     alignSelf: 'stretch',
-    gap: theme.actionGap,
+    gap: design.actionGap,
   },
   field: {
     justifyContent: 'center',
-    minHeight: theme.controlHeight,
-    paddingHorizontal: theme.fieldPaddingHorizontal,
+    minHeight: design.controlHeight,
+    paddingHorizontal: design.fieldPaddingHorizontal,
     borderWidth,
-    borderColor: theme.input,
-    borderRadius: theme.radiusMedium,
+    borderColor: design.input,
+    borderRadius: design.radiusMedium,
   },
   placeholder: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
+    color: design.mutedForeground,
+    fontSize: design.labelSize,
   },
 })

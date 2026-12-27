@@ -11,6 +11,8 @@ import {
 } from 'react-native'
 
 import { CheckMark } from './check-mark'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { FilePicture, FolderPicture } from './file-browser-folder'
 import {
   type BrowserEntry,
@@ -22,8 +24,6 @@ import type { FileBrowserLabels } from './file-browser-words'
 import { Icon } from './icon'
 import { Progress } from './progress'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
 export type FileLayout = 'list' | 'grid'
 
@@ -211,7 +211,7 @@ interface UploadButtonsProps {
 
 function UploadButtons({ entry, labels, isGrid, answers }: UploadButtonsProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
 
   function retry() {
     answers.onRetry?.(entry.id)
@@ -249,7 +249,7 @@ function UploadButtons({ entry, labels, isGrid, answers }: UploadButtonsProps) {
           >
             <View style={isGrid && looks.cornerPlate}>
               <Icon
-                color={theme.foreground}
+                color={design.foreground}
                 height={iconSide}
                 name="refresh"
                 width={iconSide}
@@ -269,7 +269,7 @@ function UploadButtons({ entry, labels, isGrid, answers }: UploadButtonsProps) {
           >
             <View style={isGrid && looks.cornerPlate}>
               <Icon
-                color={theme.mutedForeground}
+                color={design.mutedForeground}
                 height={iconSide}
                 name="close"
                 width={iconSide}
@@ -288,11 +288,11 @@ interface ChosenCheckProps {
 
 function ChosenCheck({ chosen }: ChosenCheckProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <View style={[looks.check, chosen && looks.checkChosen]}>
-      {chosen && <CheckMark color={theme.primaryForeground} />}
+      {chosen && <CheckMark color={design.primaryForeground} />}
     </View>
   )
 }
@@ -371,14 +371,14 @@ const TILE_TOP = 12
 const CORNER_REACH = 18
 const NAME_LINE = 18
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     rowFrame: {
       flexDirection: 'row',
       alignItems: 'center',
     },
     press: {
-      borderRadius: theme.radiusLarge,
+      borderRadius: design.radiusLarge,
       borderCurve: 'continuous',
       userSelect: 'none',
     },
@@ -400,10 +400,10 @@ function describeLooks(theme: Theme) {
       paddingBottom: 6,
     },
     marked: {
-      backgroundColor: theme.accent,
+      backgroundColor: design.accent,
     },
     chosen: {
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
     waiting: {
       opacity: 0.55,
@@ -421,14 +421,14 @@ function describeLooks(theme: Theme) {
       textAlign: 'center',
     },
     name: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 14,
       fontWeight: '500',
       lineHeight: NAME_LINE,
       letterSpacing: -0.1,
     },
     description: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 12,
       lineHeight: 18,
       fontVariant: ['tabular-nums'],
@@ -443,13 +443,13 @@ function describeLooks(theme: Theme) {
       alignItems: 'center',
       justifyContent: 'center',
       borderWidth: 1.5,
-      borderColor: theme.switchTrack,
+      borderColor: design.switchTrack,
       borderRadius: 11,
-      backgroundColor: theme.background,
+      backgroundColor: design.background,
     },
     checkChosen: {
-      borderColor: theme.primary,
-      backgroundColor: theme.primary,
+      borderColor: design.primary,
+      backgroundColor: design.primary,
     },
     tileCheck: {
       position: 'absolute',
@@ -484,16 +484,16 @@ function describeLooks(theme: Theme) {
       alignItems: 'center',
       justifyContent: 'center',
       borderWidth: 1,
-      borderColor: theme.border,
+      borderColor: design.border,
       borderRadius: 12,
-      backgroundColor: theme.background,
+      backgroundColor: design.background,
     },
     uploadButton: {
       width: TOUCH_SIDE,
       height: TOUCH_SIDE,
       alignItems: 'center',
       justifyContent: 'center',
-      borderRadius: theme.radiusLarge,
+      borderRadius: design.radiusLarge,
     },
     uploadButtonPressed: {
       opacity: 0.55,

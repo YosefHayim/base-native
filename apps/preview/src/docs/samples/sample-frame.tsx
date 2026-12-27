@@ -1,6 +1,6 @@
-import { theme } from 'base-native/theme'
 import type { ReactNode } from 'react'
 import { StyleSheet, View } from 'react-native'
+import { design } from 'touchmade/design'
 
 interface SampleFrameProps {
   children: ReactNode
@@ -48,7 +48,7 @@ const looks = StyleSheet.create({
     overflow: 'hidden',
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: theme.background,
+    backgroundColor: design.background,
   },
   slot: {
     width: slotWidth,

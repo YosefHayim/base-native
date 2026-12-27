@@ -1,4 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
+import { useState } from 'react'
+import { StyleSheet, Text } from 'react-native'
+import { expect } from 'storybook/test'
+import { design } from 'touchmade/design'
 import {
   Sidebar,
   SidebarContent,
@@ -14,11 +18,7 @@ import {
   SidebarProvider,
   SidebarSeparator,
   SidebarTrigger,
-} from 'base-native/sidebar'
-import { theme } from 'base-native/theme'
-import { useState } from 'react'
-import { StyleSheet, Text } from 'react-native'
-import { expect } from 'storybook/test'
+} from 'touchmade/sidebar'
 
 import copy from '@/copy/sidebar.json'
 
@@ -276,16 +276,16 @@ const looks = StyleSheet.create({
     minHeight: previewMinHeight,
   },
   header: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
+    color: design.foreground,
+    fontSize: design.labelSize,
     fontWeight: '600',
   },
   inset: {
-    padding: theme.dialogPadding,
-    gap: theme.dialogGap,
+    padding: design.dialogPadding,
+    gap: design.dialogGap,
   },
   page: {
-    color: theme.foreground,
-    fontSize: theme.bodySize,
+    color: design.foreground,
+    fontSize: design.bodySize,
   },
 })

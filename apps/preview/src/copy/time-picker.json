@@ -21,9 +21,9 @@
   "nightName": "Through the night",
   "nightApi": "minTime=\"22:00\" maxTime=\"06:00\"",
   "nightLabel": "Night shift starts",
-  "installCommand": "npx base-native add time-picker",
-  "manualImport": "import { TimePicker } from 'base-native/time-picker'",
-  "codeSample": "import { TimePicker } from 'base-native/time-picker'\nimport { useState } from 'react'\n\nexport function PickupTime() {\n  const [time, setTime] = useState<string | null>('09:30')\n\n  return (\n    <TimePicker\n      label=\"Pickup time\"\n      maxTime=\"13:30\"\n      minTime=\"07:00\"\n      onValueChange={setTime}\n      value={time}\n    />\n  )\n}",
+  "installCommand": "npx touchmade add time-picker",
+  "manualImport": "import { TimePicker } from 'touchmade/time-picker'",
+  "codeSample": "import { useState } from 'react'\nimport { TimePicker } from 'touchmade/time-picker'\n\nexport function PickupTime() {\n  const [time, setTime] = useState<string | null>('09:30')\n\n  return (\n    <TimePicker\n      label=\"Pickup time\"\n      maxTime=\"13:30\"\n      minTime=\"07:00\"\n      onValueChange={setTime}\n      value={time}\n    />\n  )\n}",
   "api": [
     {
       "name": "label",
@@ -93,7 +93,7 @@
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the theme, or else rise. Plays when it mounts."
+      "notes": "Default: the design, or else rise. Plays when it mounts."
     }
   ]
 }

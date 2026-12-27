@@ -1,5 +1,5 @@
-import { ItemDescription } from 'base-native/item'
-import { SourcePeek } from 'base-native/source-peek'
+import { ItemDescription } from 'touchmade/item'
+import { SourcePeek } from 'touchmade/source-peek'
 
 import copy from '@/copy/source-peek.json'
 
@@ -12,8 +12,8 @@ export const sourcePeekPlayground = createPlayground({
   control: SourcePeek,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/item': { ItemDescription },
-    'base-native/source-peek': { SourcePeek },
+    'touchmade/item': { ItemDescription },
+    'touchmade/source-peek': { SourcePeek },
   },
   start: (
     <ItemDescription>

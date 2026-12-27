@@ -1,11 +1,6 @@
-import { theme } from 'base-native/theme'
-import {
-  Toast,
-  ToastDescription,
-  ToastIcon,
-  ToastTitle,
-} from 'base-native/toast'
 import { StyleSheet, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { Toast, ToastDescription, ToastIcon, ToastTitle } from 'touchmade/toast'
 
 import copy from '@/copy/toast.json'
 
@@ -33,10 +28,10 @@ const looks = StyleSheet.create({
   withIcon: {
     flexDirection: 'row',
     alignItems: 'flex-start',
-    gap: theme.actionGap,
+    gap: design.actionGap,
   },
   lines: {
     flexShrink: 1,
-    gap: theme.captionGap,
+    gap: design.captionGap,
   },
 })

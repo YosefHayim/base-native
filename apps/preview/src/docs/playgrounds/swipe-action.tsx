@@ -1,4 +1,4 @@
-import { SwipeAction, type SwipeButton } from 'base-native/swipe-action'
+import { SwipeAction, type SwipeButton } from 'touchmade/swipe-action'
 
 import copy from '@/copy/swipe-action.json'
 
@@ -21,7 +21,7 @@ const stageWidth = { width: 300, maxWidth: '100%' } as const
 export const swipeActionPlayground = createPlayground({
   control: SwipeAction,
   apiRows: copy.api,
-  importsByPath: { 'base-native/swipe-action': { SwipeAction } },
+  importsByPath: { 'touchmade/swipe-action': { SwipeAction } },
   start: (
     <SwipeAction
       title={copy.playgroundTitle}

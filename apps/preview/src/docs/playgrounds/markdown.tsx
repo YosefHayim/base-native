@@ -1,4 +1,4 @@
-import { Markdown } from 'base-native/markdown'
+import { Markdown } from 'touchmade/markdown'
 
 import copy from '@/copy/markdown.json'
 
@@ -12,7 +12,7 @@ const answerWidth = { width: 300, maxWidth: '100%' } as const
 export const markdownPlayground = createPlayground({
   control: Markdown,
   apiRows: copy.api,
-  importsByPath: { 'base-native/markdown': { Markdown } },
+  importsByPath: { 'touchmade/markdown': { Markdown } },
   start: (
     <Markdown
       streaming={false}

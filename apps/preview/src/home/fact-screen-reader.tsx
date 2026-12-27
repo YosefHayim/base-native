@@ -1,10 +1,10 @@
-import { Button } from 'base-native/button'
-import { readSoftShare, readVisit } from 'base-native/illustration-motion'
-import { Slider } from 'base-native/slider'
-import { Switch } from 'base-native/switch'
-import type { Theme } from 'base-native/theme'
-import { prepareLooks, useLooks } from 'base-native/theme-provider'
 import { Animated, StyleSheet, Text, View } from 'react-native'
+import { Button } from 'touchmade/button'
+import type { Design } from 'touchmade/design'
+import { prepareLooks, useLooks } from 'touchmade/design-provider'
+import { readSoftShare, readVisit } from 'touchmade/illustration-motion'
+import { Slider } from 'touchmade/slider'
+import { Switch } from 'touchmade/switch'
 
 import copy from '@/copy/home.json'
 
@@ -221,7 +221,7 @@ const voiceBars = VOICE_RESTS.map(function createVoiceBar(rest, position) {
   }
 })
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     plate: {
       top: 18,
@@ -238,7 +238,7 @@ function describeLooks(theme: Theme) {
       paddingHorizontal: 12,
     },
     label: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 14,
       fontWeight: '500',
     },
@@ -255,7 +255,7 @@ function describeLooks(theme: Theme) {
       right: 8,
       height: ROW_HEIGHT,
       borderWidth: 2.5,
-      borderColor: theme.primaryInk,
+      borderColor: design.primaryInk,
       borderRadius: 12,
       borderCurve: 'continuous',
     },
@@ -266,7 +266,7 @@ function describeLooks(theme: Theme) {
       width: 38,
       height: 38,
       borderRadius: 19,
-      backgroundColor: theme.foreground,
+      backgroundColor: design.foreground,
     },
     speech: {
       position: 'absolute',
@@ -280,10 +280,10 @@ function describeLooks(theme: Theme) {
       paddingHorizontal: 14,
       borderRadius: 12,
       borderCurve: 'continuous',
-      backgroundColor: theme.viewerBackground,
+      backgroundColor: design.viewerBackground,
     },
     speechWords: {
-      color: theme.viewerInk,
+      color: design.viewerInk,
       fontSize: 13,
       fontWeight: '500',
     },
@@ -296,7 +296,7 @@ function describeLooks(theme: Theme) {
       width: 2,
       height: 14,
       borderRadius: 1,
-      backgroundColor: theme.viewerInk,
+      backgroundColor: design.viewerInk,
     },
   })
 

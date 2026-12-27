@@ -30,9 +30,9 @@
   "desks": "Open desks",
   "desksFree": "5 of 12 free",
   "phoneRoom": "Phone room",
-  "installCommand": "npx base-native add floor-plan",
-  "manualImport": "import { FloorPlan } from 'base-native/floor-plan'",
-  "codeSample": "import {\n  type FloorDoor,\n  FloorPlan,\n  type FloorRoom,\n} from 'base-native/floor-plan'\n\nconst rooms: FloorRoom[] = [\n  {\n    id: 'living',\n    label: 'Living room',\n    points: [\n      [0, 0],\n      [5, 0],\n      [5, 4],\n      [0, 4],\n    ],\n  },\n  {\n    id: 'bedroom',\n    label: 'Bedroom',\n    points: [\n      [5, 0],\n      [8, 0],\n      [8, 4],\n      [5, 4],\n    ],\n  },\n]\n\nconst doors: FloorDoor[] = [{ from: [5, 1], to: [5, 2], swing: 'left' }]\n\nexport function HomeLights() {\n  return (\n    <FloorPlan\n      defaultValue={{ living: 0.7 }}\n      doors={doors}\n      rooms={rooms}\n      windows={[{ from: [1, 0], to: [4, 0] }]}\n    />\n  )\n}",
+  "installCommand": "npx touchmade add floor-plan",
+  "manualImport": "import { FloorPlan } from 'touchmade/floor-plan'",
+  "codeSample": "import {\n  type FloorDoor,\n  FloorPlan,\n  type FloorRoom,\n} from 'touchmade/floor-plan'\n\nconst rooms: FloorRoom[] = [\n  {\n    id: 'living',\n    label: 'Living room',\n    points: [\n      [0, 0],\n      [5, 0],\n      [5, 4],\n      [0, 4],\n    ],\n  },\n  {\n    id: 'bedroom',\n    label: 'Bedroom',\n    points: [\n      [5, 0],\n      [8, 0],\n      [8, 4],\n      [5, 4],\n    ],\n  },\n]\n\nconst doors: FloorDoor[] = [{ from: [5, 1], to: [5, 2], swing: 'left' }]\n\nexport function HomeLights() {\n  return (\n    <FloorPlan\n      defaultValue={{ living: 0.7 }}\n      doors={doors}\n      rooms={rooms}\n      windows={[{ from: [1, 0], to: [4, 0] }]}\n    />\n  )\n}",
   "api": [
     {
       "name": "rooms",

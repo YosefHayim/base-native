@@ -16,13 +16,13 @@ import {
   type ViewStyle,
 } from 'react-native'
 import { splitFieldLook } from './android-field-look'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Icon } from './icon'
 import type { SharedWords } from './language'
 import { SearchMark } from './marks'
 import { Text, TextInput } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 import { useWords } from './use-words'
 
@@ -121,7 +121,7 @@ export function SearchBar({
     searching: busyLabel,
   })
   const spokenLabel = label ?? words.search
-  const theme = useTheme()
+  const design = useDesign()
   const looks = useLooks(describeLooks)
   const timeScale = useTimeScale()
 
@@ -230,7 +230,7 @@ export function SearchBar({
         autoCorrect={false}
         editable={disabled == false}
         placeholder={words.search}
-        placeholderTextColor={theme.mutedForeground}
+        placeholderTextColor={design.mutedForeground}
         ref={fieldRef}
         returnKeyType="search"
         role="searchbox"
@@ -355,7 +355,7 @@ function CancelButton({
 }
 
 function SearchBarMark({ busy, busyLabel }: SearchBarMarkProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const looks = useLooks(describeLooks)
   const isMotionReduced = useReducedMotion()
 
@@ -365,7 +365,7 @@ function SearchBarMark({ busy, busyLabel }: SearchBarMarkProps) {
         <ActivityIndicator
           accessibilityLabel={busyLabel}
           animating={isMotionReduced == false}
-          color={theme.mutedForeground}
+          color={design.mutedForeground}
           hidesWhenStopped={false}
           size={MARK_SIZE}
         />
@@ -375,7 +375,7 @@ function SearchBarMark({ busy, busyLabel }: SearchBarMarkProps) {
 
   return (
     <View aria-hidden pointerEvents="none" style={looks.mark}>
-      <SearchMark color={theme.mutedForeground} size={MARK_SIZE} />
+      <SearchMark color={design.mutedForeground} size={MARK_SIZE} />
     </View>
   )
 }
@@ -387,7 +387,7 @@ function ClearButton({
   onFocus,
   onPress,
 }: ClearButtonProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const looks = useLooks(describeLooks)
 
   if (isShown == false) {
@@ -398,7 +398,7 @@ function ClearButton({
     <Pressable
       accessibilityLabel={label}
       accessibilityRole="button"
-      hitSlop={theme.actionGap}
+      hitSlop={design.actionGap}
       style={looks.clear}
       onBlur={onBlur}
       onFocus={onFocus}
@@ -423,9 +423,9 @@ const CLEAR_PLATE_SIZE = 18
 const CANCEL_LANE_WIDTH = 240
 const FOCUS_OUTLINE_ROOM = 4
 
-function describeLooks(theme: Theme) {
-  const markRoom = theme.fieldPaddingHorizontal + MARK_SIZE + theme.actionGap
-  const clearRoom = theme.fieldPaddingHorizontal * 2 + CLEAR_PLATE_SIZE
+function describeLooks(design: Design) {
+  const markRoom = design.fieldPaddingHorizontal + MARK_SIZE + design.actionGap
+  const clearRoom = design.fieldPaddingHorizontal * 2 + CLEAR_PLATE_SIZE
 
   const looks = StyleSheet.create({
     bar: {
@@ -434,7 +434,7 @@ function describeLooks(theme: Theme) {
       alignItems: 'center',
     },
     disabled: {
-      opacity: theme.disabledOpacity,
+      opacity: design.disabledOpacity,
     },
     fieldSlot: {
       flex: 1,
@@ -446,42 +446,42 @@ function describeLooks(theme: Theme) {
       paddingStart: markRoom,
       paddingEnd: clearRoom,
       borderWidth: 1,
-      borderColor: theme.transparent,
-      borderRadius: theme.radiusLarge,
+      borderColor: design.transparent,
+      borderRadius: design.radiusLarge,
       borderCurve: 'continuous',
-      backgroundColor: theme.secondary,
-      color: theme.foreground,
+      backgroundColor: design.secondary,
+      color: design.foreground,
       // The ring below replaces the browser's own focus outline.
       outlineStyle: 'solid',
       outlineWidth: 0,
     },
     fieldSmall: {
-      height: theme.controlHeightSmall,
-      fontSize: theme.labelSize,
+      height: design.controlHeightSmall,
+      fontSize: design.labelSize,
     },
     fieldMedium: {
-      height: theme.controlHeight,
-      fontSize: theme.labelSize,
+      height: design.controlHeight,
+      fontSize: design.labelSize,
     },
     fieldLarge: {
-      height: theme.controlHeightLarge,
-      fontSize: theme.bodySize,
+      height: design.controlHeightLarge,
+      fontSize: design.bodySize,
     },
     fieldFocused: {
-      borderColor: theme.ring,
+      borderColor: design.ring,
       boxShadow: [
         {
           offsetX: 0,
           offsetY: 0,
           blurRadius: 0,
-          spreadDistance: theme.focusRingWidth,
-          color: theme.focusRing,
+          spreadDistance: design.focusRingWidth,
+          color: design.focusRing,
         },
       ],
     },
     mark: {
       position: 'absolute',
-      start: theme.fieldPaddingHorizontal,
+      start: design.fieldPaddingHorizontal,
     },
     clear: {
       position: 'absolute',
@@ -489,8 +489,8 @@ function describeLooks(theme: Theme) {
       top: 0,
       bottom: 0,
       justifyContent: 'center',
-      paddingHorizontal: theme.fieldPaddingHorizontal,
-      borderRadius: theme.radiusLarge,
+      paddingHorizontal: design.fieldPaddingHorizontal,
+      borderRadius: design.radiusLarge,
     },
     clearPlate: {
       alignItems: 'center',
@@ -498,7 +498,7 @@ function describeLooks(theme: Theme) {
       width: CLEAR_PLATE_SIZE,
       height: CLEAR_PLATE_SIZE,
       borderRadius: CLEAR_PLATE_SIZE / 2,
-      backgroundColor: theme.mutedForeground,
+      backgroundColor: design.mutedForeground,
     },
     cancelSlot: {
       alignSelf: 'stretch',
@@ -517,17 +517,17 @@ function describeLooks(theme: Theme) {
     // that a browser draws around a focused button.
     cancelRoom: {
       paddingVertical: FOCUS_OUTLINE_ROOM,
-      paddingStart: theme.fieldPaddingHorizontal,
+      paddingStart: design.fieldPaddingHorizontal,
       paddingEnd: FOCUS_OUTLINE_ROOM,
     },
     cancel: {
       flexGrow: 1,
       justifyContent: 'center',
-      borderRadius: theme.radiusMedium,
+      borderRadius: design.radiusMedium,
     },
     cancelLabel: {
-      color: theme.primaryInk,
-      fontSize: theme.labelSize,
+      color: design.primaryInk,
+      fontSize: design.labelSize,
       fontWeight: '500',
     },
   })

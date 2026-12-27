@@ -62,9 +62,9 @@
   ],
   "approvedTime": "9:15",
   "expiredTime": "9:30",
-  "installCommand": "npx base-native add approval-card",
-  "manualImport": "import { ApprovalCard } from 'base-native/approval-card'",
-  "codeSample": "import { ApprovalCard } from 'base-native/approval-card'\n\nexport function MoveDentist() {\n  return (\n    <ApprovalCard\n      changes={[\n        {\n          label: 'Dentist, Dr. Levin',\n          before: 'Thu 11, 14:30',\n          after: 'Fri 12, 09:15',\n        },\n        {\n          label: 'Reminder',\n          before: '1 hour before',\n          after: '1 day before',\n        },\n      ]}\n      description=\"Dr. Levin is away on Thursday.\"\n      title=\"Calendar agent wants to make 2 changes\"\n    />\n  )\n}",
+  "installCommand": "npx touchmade add approval-card",
+  "manualImport": "import { ApprovalCard } from 'touchmade/approval-card'",
+  "codeSample": "import { ApprovalCard } from 'touchmade/approval-card'\n\nexport function MoveDentist() {\n  return (\n    <ApprovalCard\n      changes={[\n        {\n          label: 'Dentist, Dr. Levin',\n          before: 'Thu 11, 14:30',\n          after: 'Fri 12, 09:15',\n        },\n        {\n          label: 'Reminder',\n          before: '1 hour before',\n          after: '1 day before',\n        },\n      ]}\n      description=\"Dr. Levin is away on Thursday.\"\n      title=\"Calendar agent wants to make 2 changes\"\n    />\n  )\n}",
   "api": [
     {
       "name": "title",

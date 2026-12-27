@@ -1,4 +1,4 @@
-import { SocialButton } from 'base-native/social-button'
+import { SocialButton } from 'touchmade/social-button'
 
 import copy from '@/copy/social-button.json'
 

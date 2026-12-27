@@ -1,5 +1,5 @@
-import { ActivityFeed, ActivityFeedItem } from 'base-native/activity-feed'
 import { StyleSheet, View } from 'react-native'
+import { ActivityFeed, ActivityFeedItem } from 'touchmade/activity-feed'
 
 import copy from '@/copy/activity-feed.json'
 

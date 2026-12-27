@@ -1,4 +1,4 @@
-import { PlanComparison } from 'base-native/plan-comparison'
+import { PlanComparison } from 'touchmade/plan-comparison'
 
 import copy from '@/copy/plan-comparison.json'
 
@@ -12,7 +12,7 @@ const features = copy.features.slice(0, 4)
 export const planComparisonPlayground = createPlayground({
   control: PlanComparison,
   apiRows: copy.api,
-  importsByPath: { 'base-native/plan-comparison': { PlanComparison } },
+  importsByPath: { 'touchmade/plan-comparison': { PlanComparison } },
   start: (
     <PlanComparison
       features={features}

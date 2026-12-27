@@ -1,8 +1,7 @@
 import { StyleSheet, View } from 'react-native'
-
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { Skeleton } from './skeleton'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 
 const WAITING_ROWS = ['first', 'second', 'third']
 
@@ -32,7 +31,7 @@ export function LoadingCartRows({ label }: LoadingCartRowsProps) {
   )
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     row: {
       flexDirection: 'row',
@@ -42,7 +41,7 @@ function describeLooks(theme: Theme) {
     picture: {
       width: 84,
       height: 84,
-      borderRadius: theme.radiusLarge,
+      borderRadius: design.radiusLarge,
     },
     words: {
       flex: 1,

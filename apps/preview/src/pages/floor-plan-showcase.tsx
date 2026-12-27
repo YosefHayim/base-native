@@ -1,15 +1,15 @@
-import { Button } from 'base-native/button'
+import { useState } from 'react'
+import { StyleSheet, Text, View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
 import {
   type FloorDoor,
   type FloorLights,
   type FloorOpening,
   FloorPlan,
   type FloorRoom,
-} from 'base-native/floor-plan'
-import { Slider } from 'base-native/slider'
-import { theme } from 'base-native/theme'
-import { useState } from 'react'
-import { StyleSheet, Text, View } from 'react-native'
+} from 'touchmade/floor-plan'
+import { Slider } from 'touchmade/slider'
 
 import copy from '@/copy/floor-plan.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
@@ -217,26 +217,26 @@ const looks = StyleSheet.create({
     justifyContent: 'space-between',
   },
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
     letterSpacing: -0.4,
   },
   line: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
   },
   dimmer: {
     gap: 12,
   },
   roomName: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 15,
     fontWeight: '500',
     letterSpacing: -0.2,
   },
   percent: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
     fontVariant: ['tabular-nums'],
   },

@@ -64,9 +64,9 @@
     { "name": "Abroad", "values": ["EU", "EU and UK"] },
     { "name": "Ends any month", "values": [true, false] }
   ],
-  "installCommand": "npx base-native add plan-comparison",
-  "manualImport": "import { PlanComparison } from 'base-native/plan-comparison'",
-  "codeSample": "import { PlanComparison } from 'base-native/plan-comparison'\nimport { useState } from 'react'\n\nconst plans = [\n  { name: 'Solo', price: '€0', note: 'forever' },\n  { name: 'Team', price: '€9', note: 'a person' },\n  { name: 'Studio', price: '€19', note: 'a person' },\n]\n\nconst features = [\n  { name: 'Storage', values: ['1 GB', '100 GB', '1 TB'] },\n  { name: 'Works offline', values: [true, true, true] },\n  { name: 'Shared pages', values: [false, true, true] },\n]\n\nexport function Plans() {\n  const [planName, setPlanName] = useState('Team')\n\n  return (\n    <PlanComparison\n      features={features}\n      label=\"Plans\"\n      onValueChange={setPlanName}\n      plans={plans}\n      value={planName}\n    />\n  )\n}",
+  "installCommand": "npx touchmade add plan-comparison",
+  "manualImport": "import { PlanComparison } from 'touchmade/plan-comparison'",
+  "codeSample": "import { useState } from 'react'\nimport { PlanComparison } from 'touchmade/plan-comparison'\n\nconst plans = [\n  { name: 'Solo', price: '€0', note: 'forever' },\n  { name: 'Team', price: '€9', note: 'a person' },\n  { name: 'Studio', price: '€19', note: 'a person' },\n]\n\nconst features = [\n  { name: 'Storage', values: ['1 GB', '100 GB', '1 TB'] },\n  { name: 'Works offline', values: [true, true, true] },\n  { name: 'Shared pages', values: [false, true, true] },\n]\n\nexport function Plans() {\n  const [planName, setPlanName] = useState('Team')\n\n  return (\n    <PlanComparison\n      features={features}\n      label=\"Plans\"\n      onValueChange={setPlanName}\n      plans={plans}\n      value={planName}\n    />\n  )\n}",
   "api": [
     {
       "name": "label",

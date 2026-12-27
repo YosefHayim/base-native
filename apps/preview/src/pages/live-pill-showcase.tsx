@@ -1,10 +1,10 @@
-import { Button } from 'base-native/button'
-import { LivePill } from 'base-native/live-pill'
-import { theme } from 'base-native/theme'
-import { useTimeScale } from 'base-native/use-reduced-motion'
 import { useEffect, useState } from 'react'
 import { Animated, Easing, StyleSheet, Text, View } from 'react-native'
 import Svg, { Circle, Path, Rect } from 'react-native-svg'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
+import { LivePill } from 'touchmade/live-pill'
+import { useTimeScale } from 'touchmade/use-reduced-motion'
 
 import copy from '@/copy/live-pill.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
@@ -163,7 +163,7 @@ function RouteMap({ way }: RouteMapProps) {
         {BLOCKS.map(function drawBlock(block) {
           return (
             <Rect
-              fill={theme.viewerControl}
+              fill={design.viewerControl}
               height={block.height}
               key={`${block.x} ${block.y}`}
               opacity={0.72}
@@ -177,7 +177,7 @@ function RouteMap({ way }: RouteMapProps) {
 
         <Path
           d={routePath}
-          stroke={theme.viewerInk}
+          stroke={design.viewerInk}
           strokeLinecap="round"
           strokeLinejoin="round"
           strokeOpacity={0.34}
@@ -195,7 +195,7 @@ function RouteMap({ way }: RouteMapProps) {
         <Circle
           cx={ROUTE_START.x}
           cy={ROUTE_START.y}
-          fill={theme.viewerBackground}
+          fill={design.viewerBackground}
           r={4}
           stroke={DELIVERY_GREEN}
           strokeWidth={3}
@@ -204,13 +204,13 @@ function RouteMap({ way }: RouteMapProps) {
         <Circle
           cx={ROUTE_END.x}
           cy={ROUTE_END.y}
-          fill={theme.viewerInk}
+          fill={design.viewerInk}
           r={11}
         />
         <Path
           d="M268.5 32.6 L274 27.8 L279.5 32.6 V38 H268.5 Z"
-          fill={theme.viewerBackground}
-          stroke={theme.viewerBackground}
+          fill={design.viewerBackground}
+          stroke={design.viewerBackground}
           strokeLinejoin="round"
           strokeWidth={1.4}
         />
@@ -227,7 +227,7 @@ function RouteMap({ way }: RouteMapProps) {
           cy={riderPlace.y}
           fill={DELIVERY_GREEN}
           r={7}
-          stroke={theme.viewerInk}
+          stroke={design.viewerInk}
           strokeWidth={2.5}
         />
       </Svg>
@@ -456,13 +456,13 @@ const looks = StyleSheet.create({
     gap: 4,
   },
   restaurant: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 24,
     fontWeight: '600',
     letterSpacing: -0.6,
   },
   quiet: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
   },
   dishes: {
@@ -474,11 +474,11 @@ const looks = StyleSheet.create({
     gap: 12,
   },
   dish: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 15,
   },
   price: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 15,
     fontVariant: ['tabular-nums'],
   },
@@ -486,10 +486,10 @@ const looks = StyleSheet.create({
     marginTop: 12,
     paddingTop: 16,
     borderTopWidth: 1,
-    borderTopColor: theme.border,
+    borderTopColor: design.border,
   },
   totalWords: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 15,
     fontWeight: '600',
     fontVariant: ['tabular-nums'],
@@ -514,10 +514,10 @@ const looks = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: 18,
-    backgroundColor: theme.viewerControlPressed,
+    backgroundColor: design.viewerControlPressed,
   },
   initials: {
-    color: theme.viewerInk,
+    color: design.viewerInk,
     fontSize: 13,
     fontWeight: '600',
   },
@@ -525,14 +525,14 @@ const looks = StyleSheet.create({
     flex: 1,
   },
   riderName: {
-    color: theme.viewerInk,
+    color: design.viewerInk,
     fontSize: 15,
     fontWeight: '600',
     letterSpacing: -0.2,
     lineHeight: 20,
   },
   riderLine: {
-    color: theme.viewerInk,
+    color: design.viewerInk,
     fontSize: 13,
     lineHeight: 18,
     opacity: 0.62,

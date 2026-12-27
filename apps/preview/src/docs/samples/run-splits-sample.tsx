@@ -1,5 +1,5 @@
-import { RunSplits } from 'base-native/run-splits'
 import { StyleSheet } from 'react-native'
+import { RunSplits } from 'touchmade/run-splits'
 
 import { RIVER_RUN } from '@/pages/run-splits-run'
 

@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { KanbanBoard } from 'base-native/kanban-board'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 import { expect, screen, waitFor } from 'storybook/test'
+import { KanbanBoard } from 'touchmade/kanban-board'
 
 import copy from '@/copy/kanban-board.json'
 import { KanbanBoardPreview } from '@/pages/kanban-board-preview'

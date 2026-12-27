@@ -1,8 +1,8 @@
-import { Badge, type BadgeVariant } from 'base-native/badge'
-import { Button } from 'base-native/button'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { Badge, type BadgeVariant } from 'touchmade/badge'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
 
 import copy from '@/copy/badge.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
@@ -90,7 +90,7 @@ function OrderRow({ order }: { order: Order }) {
 
 const looks = StyleSheet.create({
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
     letterSpacing: -0.4,
@@ -106,12 +106,12 @@ const looks = StyleSheet.create({
   },
   name: {
     flexShrink: 1,
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 15,
     fontWeight: '500',
   },
   line: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
   },
   action: {

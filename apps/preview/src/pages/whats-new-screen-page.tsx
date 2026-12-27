@@ -1,7 +1,7 @@
-import { ScreenButton } from 'base-native/screen-button'
-import { ScreenFrame } from 'base-native/screen-frame'
 import { useState } from 'react'
 import { StyleSheet, View } from 'react-native'
+import { ScreenButton } from 'touchmade/screen-button'
+import { ScreenFrame } from 'touchmade/screen-frame'
 
 import copy from '@/copy/whats-new-screen.json'
 import { ComponentPage } from '@/docs/component-page'

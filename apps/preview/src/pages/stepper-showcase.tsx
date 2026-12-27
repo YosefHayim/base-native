@@ -1,8 +1,8 @@
-import { Button } from 'base-native/button'
-import { Stepper } from 'base-native/stepper'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
+import { Stepper } from 'touchmade/stepper'
 
 import copy from '@/copy/stepper.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
@@ -80,12 +80,12 @@ const looks = StyleSheet.create({
     gap: 4,
   },
   shop: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 18,
     fontWeight: '600',
   },
   line: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 14,
   },
   order: {
@@ -95,7 +95,7 @@ const looks = StyleSheet.create({
     gap: 12,
   },
   name: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 15,
     fontWeight: '500',
   },
@@ -104,6 +104,6 @@ const looks = StyleSheet.create({
     justifyContent: 'space-between',
     paddingTop: 16,
     borderTopWidth: 1,
-    borderTopColor: theme.border,
+    borderTopColor: design.border,
   },
 })

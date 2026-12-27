@@ -1,10 +1,10 @@
-import { Surface } from 'base-native/illustration-light'
-import { type Motion, readSwing } from 'base-native/illustration-motion'
-import type { Theme } from 'base-native/theme'
-import { prepareLooks, useLooks, useTheme } from 'base-native/theme-provider'
 import type { ReactNode } from 'react'
 import { Animated, StyleSheet, Text, View } from 'react-native'
 import Svg, { Circle, Path } from 'react-native-svg'
+import type { Design } from 'touchmade/design'
+import { prepareLooks, useDesign, useLooks } from 'touchmade/design-provider'
+import { Surface } from 'touchmade/illustration-light'
+import { type Motion, readSwing } from 'touchmade/illustration-motion'
 
 import copy from '@/copy/home.json'
 import { readDeviceColor } from '@/docs/docs-colors'
@@ -33,15 +33,15 @@ const LICENSE_OUTLINE =
 // The price tag of something you sell, and the license on the same ring.
 function LicensePicture({ story }: FactSceneProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <>
       <HangingTag readTurn={readPriceTurn} story={story}>
         <View style={[looks.shadow, looks.priceShadow]} />
         <TagDrawing
-          color={theme.qrPlate}
-          holeColor={theme.qrInk}
+          color={design.qrPlate}
+          holeColor={design.qrInk}
           outline={PRICE_OUTLINE}
         />
         <View style={looks.price}>
@@ -54,8 +54,8 @@ function LicensePicture({ story }: FactSceneProps) {
       <HangingTag readTurn={readLicenseTurn} story={story}>
         <View style={[looks.shadow, looks.licenseShadow]} />
         <TagDrawing
-          color={theme.primary}
-          holeColor={theme.primaryForeground}
+          color={design.primary}
+          holeColor={design.primaryForeground}
           outline={LICENSE_OUTLINE}
         />
         <View style={looks.license}>
@@ -67,7 +67,7 @@ function LicensePicture({ story }: FactSceneProps) {
       <Svg style={looks.sheet} viewBox={VIEW_BOX}>
         <Path
           d={`M${RING.x} -4V16`}
-          stroke={theme.mutedForeground}
+          stroke={design.mutedForeground}
           strokeWidth={1.5}
         />
         <Circle
@@ -75,7 +75,7 @@ function LicensePicture({ story }: FactSceneProps) {
           cy={36}
           fill="none"
           r={19}
-          stroke={theme.mutedForeground}
+          stroke={design.mutedForeground}
           strokeWidth={2}
         />
       </Svg>
@@ -138,7 +138,7 @@ function readLicenseTurn(seconds: number): number {
   return LICENSE_LEAN + readSwing(seconds, push)
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     sheet: {
       position: 'absolute',
@@ -183,19 +183,19 @@ function describeLooks(theme: Theme) {
       justifyContent: 'flex-end',
     },
     amount: {
-      color: theme.qrInk,
+      color: design.qrInk,
       fontSize: 30,
       fontWeight: '600',
       letterSpacing: -1.2,
       lineHeight: 34,
     },
     product: {
-      color: theme.qrInk,
+      color: design.qrInk,
       fontSize: 12,
       fontWeight: '600',
     },
     studio: {
-      color: theme.qrInk,
+      color: design.qrInk,
       fontSize: 11,
       opacity: 0.6,
     },
@@ -208,13 +208,13 @@ function describeLooks(theme: Theme) {
       justifyContent: 'flex-end',
     },
     licenseName: {
-      color: theme.primaryForeground,
+      color: design.primaryForeground,
       fontSize: 27,
       fontWeight: '700',
       letterSpacing: -0.8,
     },
     licenseLine: {
-      color: theme.primaryForeground,
+      color: design.primaryForeground,
       fontSize: 11,
       lineHeight: 14,
     },

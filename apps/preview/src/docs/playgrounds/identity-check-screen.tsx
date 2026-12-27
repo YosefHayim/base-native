@@ -2,7 +2,7 @@ import {
   IdentityCheckScreen,
   type IdentityDocument,
   type IdentityShot,
-} from 'base-native/identity-check-screen'
+} from 'touchmade/identity-check-screen'
 
 import copy from '@/copy/identity-check-screen.json'
 import en from '@/en.json'
@@ -70,7 +70,7 @@ export const identityCheckScreenPlayground = createPlayground({
   control: IdentityCheckScreen,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/identity-check-screen': { IdentityCheckScreen },
+    'touchmade/identity-check-screen': { IdentityCheckScreen },
   },
   isScreen: true,
   start: (

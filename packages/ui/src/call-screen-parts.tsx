@@ -9,12 +9,12 @@ import {
   type TileRoom,
 } from './call-rules'
 import type { CallWords } from './call-screen-words'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance } from './entrance'
 import { Icon, type IconName } from './icon'
 import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useTimeScale } from './use-reduced-motion'
 
 export interface CallPerson {
@@ -124,7 +124,7 @@ interface SpeakingFaceProps {
 // the same.
 export function SpeakingFace({ person, isCalling, level }: SpeakingFaceProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const timeScale = useTimeScale()
   const [loudness] = useState(function createLoudness() {
     return new Animated.Value(level)
@@ -150,7 +150,7 @@ export function SpeakingFace({ person, isCalling, level }: SpeakingFaceProps) {
 
   return (
     <View aria-hidden={true} style={looks.facePlace}>
-      {isCalling && <CallRings color={theme.foreground} side={FACE_SIDE} />}
+      {isCalling && <CallRings color={design.foreground} side={FACE_SIDE} />}
       {isCalling == false && (
         <Animated.View style={[looks.voiceRing, { transform: [{ scale }] }]} />
       )}
@@ -190,13 +190,13 @@ export function WarningBar({
   onVideoChange,
 }: WarningBarProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <Entrance key={warning} preset="rise">
       <View style={looks.warning}>
         <Icon
-          color={theme.foreground}
+          color={design.foreground}
           height={20}
           name={warningIcons[warning]}
           width={20}
@@ -290,7 +290,7 @@ export function SmallCall({
   picture,
 }: SmallCallProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   let stateIcon: IconName | null = null
 
   if (isMuted) {
@@ -308,7 +308,7 @@ export function SmallCall({
         <View style={looks.smallTimePlate}>
           {stateIcon != null && (
             <Icon
-              color={theme.destructiveForeground}
+              color={design.destructiveForeground}
               height={14}
               name={stateIcon}
               width={14}
@@ -337,7 +337,7 @@ export function SmallCall({
       </View>
       {stateIcon != null && (
         <Icon
-          color={theme.foreground}
+          color={design.foreground}
           height={18}
           name={stateIcon}
           width={18}
@@ -360,7 +360,7 @@ const LOUDEST_RING = 1.5
 const VOICE_MILLISECONDS = 120
 const SHRINK_MILLISECONDS = 340
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     room: {
       flex: 1,
@@ -372,14 +372,14 @@ function describeLooks(theme: Theme) {
       justifyContent: 'center',
     },
     face: {
-      transform: [{ scale: FACE_SIDE / pickAvatarSize('xl', theme) }],
+      transform: [{ scale: FACE_SIDE / pickAvatarSize('xl', design) }],
     },
     voiceRing: {
       position: 'absolute',
       width: FACE_SIDE,
       height: FACE_SIDE,
       borderRadius: FACE_SIDE / 2,
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
     warning: {
       minHeight: 56,
@@ -390,23 +390,23 @@ function describeLooks(theme: Theme) {
       paddingStart: 16,
       paddingEnd: 8,
       borderWidth: 1,
-      borderColor: theme.border,
-      borderRadius: theme.radiusExtraLarge,
+      borderColor: design.border,
+      borderRadius: design.radiusExtraLarge,
       borderCurve: 'continuous',
-      backgroundColor: theme.background,
+      backgroundColor: design.background,
     },
     warningWords: {
       flex: 1,
       minWidth: 0,
     },
     warningTitle: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 15,
       fontWeight: '500',
       lineHeight: 20,
     },
     warningLine: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 14,
       lineHeight: 19,
     },
@@ -417,12 +417,12 @@ function describeLooks(theme: Theme) {
       alignItems: 'center',
       justifyContent: 'center',
       paddingHorizontal: 14,
-      borderRadius: theme.radiusLarge,
+      borderRadius: design.radiusLarge,
       borderCurve: 'continuous',
-      backgroundColor: theme.primary,
+      backgroundColor: design.primary,
     },
     warningButtonLabel: {
-      color: theme.primaryForeground,
+      color: design.primaryForeground,
       fontSize: 14,
       fontWeight: '600',
       lineHeight: 18,
@@ -435,23 +435,23 @@ function describeLooks(theme: Theme) {
       gap: 10,
       paddingHorizontal: 12,
       borderWidth: 1,
-      borderColor: theme.border,
+      borderColor: design.border,
       borderRadius: 18,
       borderCurve: 'continuous',
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
     smallWords: {
       flex: 1,
       minWidth: 0,
     },
     smallName: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 15,
       fontWeight: '600',
       lineHeight: 20,
     },
     smallTime: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 13,
       lineHeight: 18,
       fontVariant: ['tabular-nums'],
@@ -470,10 +470,10 @@ function describeLooks(theme: Theme) {
       gap: 5,
       paddingVertical: 4,
       paddingHorizontal: 6,
-      backgroundColor: theme.scrim,
+      backgroundColor: design.scrim,
     },
     smallTimeOnPicture: {
-      color: theme.destructiveForeground,
+      color: design.destructiveForeground,
       fontSize: 13,
       fontWeight: '600',
       lineHeight: 18,

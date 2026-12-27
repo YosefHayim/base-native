@@ -1,6 +1,6 @@
-import { Button } from 'base-native/button'
-import { theme } from 'base-native/theme'
 import { StyleSheet, View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
 
 import copy from '@/copy/feature-tour.json'
 
@@ -34,8 +34,8 @@ const looks = StyleSheet.create({
   },
   part: {
     padding: 6,
-    borderRadius: theme.radiusLarge,
+    borderRadius: design.radiusLarge,
     borderCurve: 'continuous',
-    boxShadow: `0 0 0 2px ${theme.ring}`,
+    boxShadow: `0 0 0 2px ${design.ring}`,
   },
 })

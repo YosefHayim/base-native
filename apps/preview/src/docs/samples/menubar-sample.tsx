@@ -1,4 +1,4 @@
-import { Menubar, MenubarMenu, MenubarTrigger } from 'base-native/menubar'
+import { Menubar, MenubarMenu, MenubarTrigger } from 'touchmade/menubar'
 
 import copy from '@/copy/menubar.json'
 

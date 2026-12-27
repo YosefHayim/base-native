@@ -1,9 +1,9 @@
-import { Button } from 'base-native/button'
-import { Dot } from 'base-native/dot'
-import { Marker, MarkerContent, MarkerIcon } from 'base-native/marker'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text } from 'react-native'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
+import { Dot } from 'touchmade/dot'
+import { Marker, MarkerContent, MarkerIcon } from 'touchmade/marker'
 
 import copy from '@/copy/marker.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
@@ -67,7 +67,7 @@ function pickToggleLabel(showsEarlier: boolean) {
 
 const looks = StyleSheet.create({
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
     letterSpacing: -0.4,

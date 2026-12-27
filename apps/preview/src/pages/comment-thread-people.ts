@@ -1,4 +1,4 @@
-import type { ThreadComment } from 'base-native/comment-thread'
+import type { ThreadComment } from 'touchmade/comment-thread'
 
 import copy from '@/copy/comment-thread.json'
 

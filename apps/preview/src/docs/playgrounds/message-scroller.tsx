@@ -1,4 +1,4 @@
-import { Bubble, BubbleContent } from 'base-native/bubble'
+import { Bubble, BubbleContent } from 'touchmade/bubble'
 import {
   MessageScroller,
   MessageScrollerButton,
@@ -6,7 +6,7 @@ import {
   MessageScrollerItem,
   MessageScrollerProvider,
   MessageScrollerViewport,
-} from 'base-native/message-scroller'
+} from 'touchmade/message-scroller'
 
 import copy from '@/copy/message-scroller.json'
 
@@ -18,8 +18,8 @@ export const messageScrollerPlayground = createPlayground({
   control: MessageScroller,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/bubble': { Bubble, BubbleContent },
-    'base-native/message-scroller': {
+    'touchmade/bubble': { Bubble, BubbleContent },
+    'touchmade/message-scroller': {
       MessageScroller,
       MessageScrollerButton,
       MessageScrollerContent,

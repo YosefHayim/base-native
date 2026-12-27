@@ -30,9 +30,9 @@
   "halfApi": "step={0.5}",
   "disabledName": "Disabled",
   "disabledApi": "disabled",
-  "installCommand": "npx base-native add rating-stars\nnpx base-native add rating-badge",
-  "manualImport": "import { RatingStars } from 'base-native/rating-stars'\nimport { RatingBadge } from 'base-native/rating-badge'",
-  "codeSample": "import { RatingBadge } from 'base-native/rating-badge'\nimport { RatingStars } from 'base-native/rating-stars'\nimport { useState } from 'react'\n\nexport function RatingSample() {\n  const [rating, setRating] = useState(0)\n\n  return (\n    <>\n      <RatingStars value={4.5} />\n      <RatingStars\n        label=\"How did yours fit?\"\n        onValueChange={setRating}\n        step={0.5}\n        value={rating}\n      />\n      <RatingBadge title=\"Best Design Tool\" description=\"2,000+ reviews\" value={5} />\n    </>\n  )\n}",
+  "installCommand": "npx touchmade add rating-stars\nnpx touchmade add rating-badge",
+  "manualImport": "import { RatingBadge } from 'touchmade/rating-badge'\nimport { RatingStars } from 'touchmade/rating-stars'",
+  "codeSample": "import { useState } from 'react'\nimport { RatingBadge } from 'touchmade/rating-badge'\nimport { RatingStars } from 'touchmade/rating-stars'\n\nexport function RatingSample() {\n  const [rating, setRating] = useState(0)\n\n  return (\n    <>\n      <RatingStars value={4.5} />\n      <RatingStars\n        label=\"How did yours fit?\"\n        onValueChange={setRating}\n        step={0.5}\n        value={rating}\n      />\n      <RatingBadge title=\"Best Design Tool\" description=\"2,000+ reviews\" value={5} />\n    </>\n  )\n}",
   "api": [
     {
       "name": "RatingStars value",
@@ -87,7 +87,7 @@
     {
       "name": "RatingStars entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the theme, or else rise. Plays when it mounts."
+      "notes": "Default: the design, or else rise. Plays when it mounts."
     },
     {
       "name": "RatingBadge title",
@@ -122,7 +122,7 @@
     {
       "name": "RatingBadge entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the theme, or else rise. Plays when it mounts."
+      "notes": "Default: the design, or else rise. Plays when it mounts."
     }
   ]
 }

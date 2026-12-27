@@ -1,5 +1,5 @@
-import { Calendar } from 'base-native/calendar'
-import { theme } from 'base-native/theme'
+import { Calendar } from 'touchmade/calendar'
+import { design } from 'touchmade/design'
 
 import { FittedSample } from './sample-frame'
 
@@ -19,8 +19,8 @@ const dayInFourWeekMonth = new Date(2026, 1, 12)
 const dayColumnCount = 7
 const calendarRowCount = 5
 const weekGap = 2
-const calendarSampleWidth = dayColumnCount * theme.controlHeight
+const calendarSampleWidth = dayColumnCount * design.controlHeight
 const calendarGridHeight =
-  calendarRowCount * theme.controlHeight + (calendarRowCount - 1) * weekGap
+  calendarRowCount * design.controlHeight + (calendarRowCount - 1) * weekGap
 const calendarSampleHeight =
-  theme.controlHeight + theme.dialogGap + calendarGridHeight
+  design.controlHeight + design.dialogGap + calendarGridHeight

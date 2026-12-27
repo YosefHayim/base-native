@@ -1,4 +1,4 @@
-import { type PaywallPlan, PaywallScreen } from 'base-native/paywall-screen'
+import { type PaywallPlan, PaywallScreen } from 'touchmade/paywall-screen'
 
 import copy from '@/copy/paywall-screen.json'
 import en from '@/en.json'
@@ -23,7 +23,7 @@ const plans: PaywallPlan[] = [
 export const paywallScreenPlayground = createPlayground({
   control: PaywallScreen,
   apiRows: copy.api,
-  importsByPath: { 'base-native/paywall-screen': { PaywallScreen } },
+  importsByPath: { 'touchmade/paywall-screen': { PaywallScreen } },
   isScreen: true,
   start: (
     <PaywallScreen

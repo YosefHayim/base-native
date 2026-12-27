@@ -12,9 +12,9 @@
     "failed": "No connection",
     "failedLine": "onSignIn threw an error"
   },
-  "installCommand": "npx base-native add sign-in-screen",
-  "manualImport": "import { SignInScreen } from 'base-native/sign-in-screen'",
-  "codeSample": "import { SignInScreen } from 'base-native/sign-in-screen'\nimport { useSafeAreaInsets } from 'react-native-safe-area-context'\n\ninterface TypedAccount {\n  email: string\n  password: string\n}\n\nexport function SignInPage() {\n  const insets = useSafeAreaInsets()\n\n  async function signIn({ email, password }: TypedAccount) {\n    const isRight = await account.signIn(email, password)\n\n    if (isRight == false) {\n      return { field: 'password', message: \"That password isn't right\" }\n    }\n\n    router.replace('/home')\n  }\n\n  return (\n    <SignInScreen\n      insets={insets}\n      onForgotPassword={openForgotPassword}\n      onSignIn={signIn}\n      onSignUp={openSignUp}\n    />\n  )\n}",
+  "installCommand": "npx touchmade add sign-in-screen",
+  "manualImport": "import { SignInScreen } from 'touchmade/sign-in-screen'",
+  "codeSample": "import { useSafeAreaInsets } from 'react-native-safe-area-context'\nimport { SignInScreen } from 'touchmade/sign-in-screen'\n\ninterface TypedAccount {\n  email: string\n  password: string\n}\n\nexport function SignInPage() {\n  const insets = useSafeAreaInsets()\n\n  async function signIn({ email, password }: TypedAccount) {\n    const isRight = await account.signIn(email, password)\n\n    if (isRight == false) {\n      return { field: 'password', message: \"That password isn't right\" }\n    }\n\n    router.replace('/home')\n  }\n\n  return (\n    <SignInScreen\n      insets={insets}\n      onForgotPassword={openForgotPassword}\n      onSignIn={signIn}\n      onSignUp={openSignUp}\n    />\n  )\n}",
   "api": [
     {
       "name": "onSignIn",

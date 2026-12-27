@@ -11,12 +11,12 @@ import {
   type ViewInstance,
 } from 'react-native'
 import { Avatar, AvatarImage } from './avatar'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { FloatingPanel } from './floating-panel'
 import type { MentionPerson } from './mention-input-rules'
 import { describePanelLooks } from './panel-looks'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'
 
 interface PeopleListProps {
@@ -166,10 +166,10 @@ const ROWS_ABOVE_ACTIVE = 2
 // Four people and half of the next, so it is clear that there are more.
 const MOST_ROWS = 4.5
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     scroller: {
-      maxHeight: ROW_HEIGHT * MOST_ROWS + theme.captionGap,
+      maxHeight: ROW_HEIGHT * MOST_ROWS + design.captionGap,
     },
     personRow: {
       height: ROW_HEIGHT,
@@ -181,8 +181,8 @@ function describeLooks(theme: Theme) {
     note: {
       flexShrink: 1,
       minWidth: 0,
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize - 1,
+      color: design.mutedForeground,
+      fontSize: design.labelSize - 1,
     },
   })
 

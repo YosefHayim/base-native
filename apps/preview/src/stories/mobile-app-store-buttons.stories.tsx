@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { MobileAppStoreButton } from 'base-native/mobile-app-store-buttons'
 import { expect } from 'storybook/test'
+import { MobileAppStoreButton } from 'touchmade/mobile-app-store-buttons'
 
 import copy from '@/copy/mobile-app-store-buttons.json'
 import { MobileAppStoreButtonsPreview } from '@/pages/mobile-app-store-buttons-preview'

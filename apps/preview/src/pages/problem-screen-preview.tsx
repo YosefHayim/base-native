@@ -1,5 +1,5 @@
-import { ProblemScreen } from 'base-native/problem-screen'
 import { useState } from 'react'
+import { ProblemScreen } from 'touchmade/problem-screen'
 
 import copy from '@/copy/problem-screen.json'
 import { exampleApp } from '@/docs/example-app'

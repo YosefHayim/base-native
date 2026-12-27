@@ -1,6 +1,6 @@
-import { type ChatFile, ChatInput } from 'base-native/chat-input'
-import { Toggle } from 'base-native/toggle'
 import { useState } from 'react'
+import { type ChatFile, ChatInput } from 'touchmade/chat-input'
+import { Toggle } from 'touchmade/toggle'
 
 import copy from '@/copy/chat-input.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

@@ -8,6 +8,8 @@ import {
   type ViewStyle,
 } from 'react-native'
 import { Announcement } from './announcement'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { suggestEmail } from './email-typo'
 import type { SharedWords } from './language'
 import { ScreenButton } from './screen-button'
@@ -15,8 +17,6 @@ import { ScreenField } from './screen-field'
 import { ScreenFrame, type ScreenInsets } from './screen-frame'
 import { ScreenSendAgain, type ScreenSendAgainWords } from './screen-send-again'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 import { useResendWait } from './use-resend-wait'
 import { type ScreenAnswer, useScreenSend } from './use-screen-send'
 import { useWords } from './use-words'
@@ -271,7 +271,7 @@ function looksLikeEmail(email: string) {
   )
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     suggestion: {
       minHeight: 44,
@@ -279,17 +279,17 @@ function describeLooks(theme: Theme) {
       marginTop: 4,
     },
     suggestedEmail: {
-      color: theme.foreground,
+      color: design.foreground,
       fontWeight: '600',
       textDecorationLine: 'underline',
     },
     quietWords: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 15,
       lineHeight: 21,
     },
     problemWords: {
-      color: theme.destructive,
+      color: design.destructive,
       fontSize: 15,
       lineHeight: 21,
     },

@@ -10,7 +10,7 @@ import Svg, {
   Rect,
   Stop,
 } from 'react-native-svg'
-
+import { useDesign } from './design-provider'
 import {
   findFilledShare,
   findSurfaceY,
@@ -18,9 +18,8 @@ import {
   SHEET_HEIGHT,
   SHEET_WIDTH,
 } from './savings-jar-level'
-import { useTheme } from './theme-provider'
 
-// Light and shade on glass are white and black in every theme.
+// Light and shade on glass are white and black in every design.
 const LIGHT = '#ffffff'
 const SHADE = '#000000'
 
@@ -61,7 +60,7 @@ interface JarMarkProps {
 }
 
 export function JarBack() {
-  const theme = useTheme()
+  const design = useDesign()
   const paintId = useId()
   const shadowId = `${paintId}-shadow`
   const openingId = `${paintId}-opening`
@@ -90,7 +89,7 @@ export function JarBack() {
         fillOpacity={0.12}
         rx={58}
         ry={7}
-        stroke={theme.foreground}
+        stroke={design.foreground}
         strokeOpacity={OUTLINE_STRENGTH}
         strokeWidth={OUTLINE_WIDTH}
       />
@@ -100,7 +99,7 @@ export function JarBack() {
         fill={`url(#${openingId})`}
         rx={51}
         ry={5}
-        stroke={theme.foreground}
+        stroke={design.foreground}
         strokeOpacity={0.2}
       />
     </Svg>
@@ -109,7 +108,7 @@ export function JarBack() {
 
 // Liquid lets its own color through to the thick base and the table.
 export function JarGlow() {
-  const theme = useTheme()
+  const design = useDesign()
   const paintId = useId()
   const glowId = `${paintId}-glow`
   const baseId = `${paintId}-base`
@@ -118,13 +117,13 @@ export function JarGlow() {
     <Svg height={SHEET_HEIGHT} width={SHEET_WIDTH}>
       <Defs>
         <RadialGradient cx="0.5" cy="0.5" id={glowId} r="0.5">
-          <Stop offset="0" stopColor={theme.primary} stopOpacity={0.4} />
-          <Stop offset="1" stopColor={theme.primary} stopOpacity={0} />
+          <Stop offset="0" stopColor={design.primary} stopOpacity={0.4} />
+          <Stop offset="1" stopColor={design.primary} stopOpacity={0} />
         </RadialGradient>
         <LinearGradient id={baseId} x1="0" x2="0" y1="0" y2="1">
-          <Stop offset="0" stopColor={theme.primary} stopOpacity={0} />
-          <Stop offset="0.8" stopColor={theme.primary} stopOpacity={0.34} />
-          <Stop offset="1" stopColor={theme.primary} stopOpacity={0.2} />
+          <Stop offset="0" stopColor={design.primary} stopOpacity={0} />
+          <Stop offset="0.8" stopColor={design.primary} stopOpacity={0.34} />
+          <Stop offset="1" stopColor={design.primary} stopOpacity={0.2} />
         </LinearGradient>
       </Defs>
 
@@ -135,7 +134,7 @@ export function JarGlow() {
 }
 
 export function JarFront({ value, max, markAmounts }: JarFrontProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const paintId = useId()
   const roundingId = `${paintId}-rounding`
   const windowId = `${paintId}-window`
@@ -210,28 +209,28 @@ export function JarFront({ value, max, markAmounts }: JarFrontProps) {
       <Path
         d={GOAL_LINE}
         fill="none"
-        stroke={theme.foreground}
+        stroke={design.foreground}
         strokeOpacity={0.5}
         strokeWidth={1.5}
       />
       <Path
         d={INNER_WALL}
         fill="none"
-        stroke={theme.foreground}
+        stroke={design.foreground}
         strokeOpacity={0.14}
       />
       <Path
         d={JAR_OUTLINE}
         fill="none"
-        stroke={theme.foreground}
+        stroke={design.foreground}
         strokeOpacity={OUTLINE_STRENGTH}
         strokeWidth={OUTLINE_WIDTH}
       />
       <Path
         d={RIM_BAND}
-        fill={theme.foreground}
+        fill={design.foreground}
         fillOpacity={0.07}
-        stroke={theme.foreground}
+        stroke={design.foreground}
         strokeOpacity={OUTLINE_STRENGTH}
         strokeWidth={OUTLINE_WIDTH}
       />
@@ -248,13 +247,13 @@ export function JarFront({ value, max, markAmounts }: JarFrontProps) {
 }
 
 function JarMark({ amount, max, isReached }: JarMarkProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const filledShare = findFilledShare(amount, max)
   const markY = findSurfaceY(filledShare)
 
   return (
     <Line
-      stroke={pickMarkColor(isReached, theme)}
+      stroke={pickMarkColor(isReached, design)}
       strokeLinecap="round"
       strokeOpacity={0.6}
       strokeWidth={1.5}
@@ -280,7 +279,7 @@ function pickMarkColor(isReached: boolean, colors: MarkColors): string {
 }
 
 export function JarLid() {
-  const theme = useTheme()
+  const design = useDesign()
   const paintId = useId()
   const metalId = `${paintId}-metal`
 
@@ -298,10 +297,10 @@ export function JarLid() {
         </LinearGradient>
       </Defs>
 
-      <Path d={LID_SIDE} fill={theme.secondary} />
+      <Path d={LID_SIDE} fill={design.secondary} />
       <Path d={LID_SIDE} fill={`url(#${metalId})`} />
 
-      <G stroke={theme.foreground} strokeOpacity={0.18}>
+      <G stroke={design.foreground} strokeOpacity={0.18}>
         {LID_GROOVE_ANGLES.map(function showGroove(angle) {
           const groove = placeGroove(angle)
 
@@ -320,16 +319,16 @@ export function JarLid() {
       <Path
         d={LID_SIDE}
         fill="none"
-        stroke={theme.foreground}
+        stroke={design.foreground}
         strokeOpacity={0.4}
       />
       <Ellipse
         cx={LID_CENTER_X}
         cy={12}
-        fill={theme.secondary}
+        fill={design.secondary}
         rx={LID_RADIUS}
         ry={7.5}
-        stroke={theme.foreground}
+        stroke={design.foreground}
         strokeOpacity={0.4}
       />
       <Ellipse

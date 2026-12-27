@@ -1,8 +1,8 @@
-import { Button } from 'base-native/button'
-import { LessonPath } from 'base-native/lesson-path'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
+import { LessonPath } from 'touchmade/lesson-path'
 
 import copy from '@/copy/lesson-path.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
@@ -59,13 +59,13 @@ const looks = StyleSheet.create({
     gap: 4,
   },
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
     letterSpacing: -0.4,
   },
   note: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
     lineHeight: 18,
   },

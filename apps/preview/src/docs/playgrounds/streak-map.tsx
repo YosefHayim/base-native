@@ -1,4 +1,4 @@
-import { StreakMap } from 'base-native/streak-map'
+import { StreakMap } from 'touchmade/streak-map'
 
 import copy from '@/copy/streak-map.json'
 
@@ -16,7 +16,7 @@ export const streakMapPlayground = createPlayground({
   control: StreakMap,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/streak-map': { StreakMap },
+    'touchmade/streak-map': { StreakMap },
   },
   start: <StreakMap days={workouts} weekStartsOn={1} />,
   leavesOut: ['days', 'defaultValue', 'value', 'levels', 'locale'],

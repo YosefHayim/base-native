@@ -11,12 +11,12 @@ import Svg, { Path, Rect } from 'react-native-svg'
 import { Announcement } from './announcement'
 import { CheckMark } from './check-mark'
 import { copyText } from './copy-text'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { splitIntoColumns } from './detail-list-columns'
 import { Entrance, type EntrancePreset } from './entrance'
 import { readTextDirection } from './moving-number-text'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useWords } from './use-words'
 
 // The app's list of words knows the words of the controls it uses, and no others.
@@ -268,12 +268,12 @@ function DetailWords({
 
 function CopyGlyph({ isCopied }: CopyGlyphProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
 
   if (isCopied) {
     return (
       <View style={looks.glyph}>
-        <CheckMark color={theme.foreground} />
+        <CheckMark color={design.foreground} />
       </View>
     )
   }
@@ -284,7 +284,7 @@ function CopyGlyph({ isCopied }: CopyGlyphProps) {
         <Rect
           height="8.5"
           rx="2"
-          stroke={theme.mutedForeground}
+          stroke={design.mutedForeground}
           strokeWidth={1.5}
           width="8.5"
           x="5.5"
@@ -292,7 +292,7 @@ function CopyGlyph({ isCopied }: CopyGlyphProps) {
         />
         <Path
           d="M3.4 10.4A1.5 1.5 0 0 1 2 8.9V4a2 2 0 0 1 2-2h4.9a1.5 1.5 0 0 1 1.5 1.4"
-          stroke={theme.mutedForeground}
+          stroke={design.mutedForeground}
           strokeLinecap="round"
           strokeWidth={1.5}
         />
@@ -307,7 +307,7 @@ const ROW_ROOM = 8
 // Two columns stand side by side as soon as each has this much room.
 const COLUMN_WIDTH = 260
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     // Hides the line above the first row, in one column and in two.
     clip: {
@@ -321,7 +321,7 @@ function describeLooks(theme: Theme) {
     columns: {
       flexDirection: 'row',
       flexWrap: 'wrap',
-      columnGap: theme.dialogPadding * 1.5,
+      columnGap: design.dialogPadding * 1.5,
     },
     column: {
       flexBasis: COLUMN_WIDTH,
@@ -330,14 +330,14 @@ function describeLooks(theme: Theme) {
     },
     line: {
       borderTopWidth: LINE_THICKNESS,
-      borderTopColor: theme.border,
+      borderTopColor: design.border,
     },
     row: {
       flexDirection: 'row',
       flexWrap: 'wrap',
       alignItems: 'flex-start',
       justifyContent: 'space-between',
-      columnGap: theme.dialogGap,
+      columnGap: design.dialogGap,
       rowGap: 2,
       minHeight: 44,
       paddingVertical: 12,
@@ -347,7 +347,7 @@ function describeLooks(theme: Theme) {
     copyRow: {
       marginHorizontal: -ROW_ROOM,
       paddingHorizontal: ROW_ROOM,
-      borderRadius: theme.radiusMedium,
+      borderRadius: design.radiusMedium,
       outlineOffset: -2,
     },
     contentRow: {
@@ -357,28 +357,28 @@ function describeLooks(theme: Theme) {
       opacity: 0.6,
     },
     label: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       flexShrink: 0,
-      fontSize: theme.labelSize,
+      fontSize: design.labelSize,
       lineHeight: 20,
       maxWidth: '100%',
     },
     valueAndGlyph: {
       flexDirection: 'row',
       alignItems: 'flex-start',
-      gap: theme.actionGap,
+      gap: design.actionGap,
       maxWidth: '100%',
     },
     value: {
-      color: theme.foreground,
+      color: design.foreground,
       flexShrink: 1,
-      fontSize: theme.labelSize,
+      fontSize: design.labelSize,
       fontVariant: ['tabular-nums'],
       fontWeight: '500',
       lineHeight: 20,
     },
     emptyValue: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontWeight: '400',
     },
     glyph: {

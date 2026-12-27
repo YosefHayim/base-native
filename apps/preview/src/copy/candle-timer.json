@@ -38,9 +38,9 @@
   "smallApi": "size=\"sm\"\ndefaultSecondsLeft={150}",
   "smallLabel": "Tea candle",
   "playgroundLabel": "Focus candle",
-  "installCommand": "npx base-native add candle-timer",
-  "manualImport": "import { CandleTimer } from 'base-native/candle-timer'",
-  "codeSample": "import { CandleTimer } from 'base-native/candle-timer'\nimport { useState } from 'react'\nimport { Text, View } from 'react-native'\n\nexport function BreadTimer() {\n  const [isBaked, setIsBaked] = useState(false)\n\n  function rememberBread() {\n    setIsBaked(true)\n  }\n\n  return (\n    <View>\n      <CandleTimer\n        defaultRunning\n        label=\"Bread in the oven\"\n        marks={[{ secondsLeft: 600, label: 'Turn the bread' }]}\n        onFinish={rememberBread}\n        seconds={2400}\n      />\n      {isBaked && <Text>The bread is ready</Text>}\n    </View>\n  )\n}",
+  "installCommand": "npx touchmade add candle-timer",
+  "manualImport": "import { CandleTimer } from 'touchmade/candle-timer'",
+  "codeSample": "import { useState } from 'react'\nimport { Text, View } from 'react-native'\nimport { CandleTimer } from 'touchmade/candle-timer'\n\nexport function BreadTimer() {\n  const [isBaked, setIsBaked] = useState(false)\n\n  function rememberBread() {\n    setIsBaked(true)\n  }\n\n  return (\n    <View>\n      <CandleTimer\n        defaultRunning\n        label=\"Bread in the oven\"\n        marks={[{ secondsLeft: 600, label: 'Turn the bread' }]}\n        onFinish={rememberBread}\n        seconds={2400}\n      />\n      {isBaked && <Text>The bread is ready</Text>}\n    </View>\n  )\n}",
   "api": [
     {
       "name": "seconds",

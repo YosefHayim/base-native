@@ -1,6 +1,6 @@
-import { Button } from 'base-native/button'
-import { theme } from 'base-native/theme'
 import { StyleSheet, View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
 
 import copy from '@/copy/dialog.json'
 
@@ -43,11 +43,11 @@ const looks = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    gap: theme.actionGap,
+    gap: design.actionGap,
   },
   actions: {
     flexDirection: 'row',
     justifyContent: 'flex-end',
-    gap: theme.actionGap,
+    gap: design.actionGap,
   },
 })

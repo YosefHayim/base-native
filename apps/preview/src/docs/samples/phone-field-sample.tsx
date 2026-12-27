@@ -1,5 +1,5 @@
-import { PhoneField } from 'base-native/phone-field'
 import { StyleSheet, View } from 'react-native'
+import { PhoneField } from 'touchmade/phone-field'
 
 import copy from '@/copy/phone-field.json'
 

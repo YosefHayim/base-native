@@ -11,6 +11,8 @@ import {
   type ViewStyle,
 } from 'react-native'
 import Svg, { Circle, Path } from 'react-native-svg'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { type Direction, useDirection } from './direction'
 import { useLocale } from './locale'
 import { MovingNumber, type NumberEffect } from './moving-number'
@@ -31,8 +33,6 @@ import {
   useRopePose,
 } from './price-tug-rope'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useWords } from './use-words'
 
 // React Native's styles leave out touchAction. React Native Web gives it to the
@@ -410,7 +410,7 @@ function GapLabel({ gap, ropeShare, middleShare, middleDown }: GapLabelProps) {
 }
 
 function PriceTag({ price, numberEffect, isFilled }: PriceTagProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const looks = useLooks(describeLooks)
 
   return (
@@ -430,15 +430,15 @@ function PriceTag({ price, numberEffect, isFilled }: PriceTagProps) {
           <Circle
             cx={8}
             cy={24}
-            fill={theme.background}
+            fill={design.background}
             r={3.5}
-            stroke={theme.ring}
+            stroke={design.ring}
             strokeWidth={1.5}
           />
           <Path
             d="M8 4 C4 10 5 18 8 24 M8 4 C12 10 11 18 8 24"
             fill="none"
-            stroke={theme.mutedForeground}
+            stroke={design.mutedForeground}
             strokeLinecap="round"
             strokeWidth={1.25}
           />
@@ -455,13 +455,13 @@ const GAP_WIDTH = 96
 
 const ADJUST_ACTIONS = [{ name: 'increment' }, { name: 'decrement' }]
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     root: {
       width: '100%',
     },
     disabled: {
-      opacity: theme.disabledOpacity,
+      opacity: design.disabledOpacity,
     },
     captions: {
       flexDirection: 'row',
@@ -474,13 +474,13 @@ function describeLooks(theme: Theme) {
       gap: 2,
     },
     captionLabel: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 13,
       lineHeight: 18,
     },
     captionPrice: {
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
       fontWeight: '600',
       fontVariant: ['tabular-nums'],
       lineHeight: 20,
@@ -497,7 +497,7 @@ function describeLooks(theme: Theme) {
     stage: {
       width: '100%',
       height: STAGE_HEIGHT,
-      borderRadius: theme.radiusLarge,
+      borderRadius: design.radiusLarge,
       borderCurve: 'continuous',
       cursor: 'pointer',
       touchAction: 'pan-y',
@@ -525,7 +525,7 @@ function describeLooks(theme: Theme) {
       pointerEvents: 'none',
     },
     gapWords: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 13,
       fontWeight: '500',
       fontVariant: ['tabular-nums'],
@@ -556,18 +556,18 @@ function describeLooks(theme: Theme) {
       paddingBottom: 10,
       paddingHorizontal: 14,
       borderWidth: 1,
-      borderColor: theme.border,
-      borderRadius: theme.radiusLarge,
+      borderColor: design.border,
+      borderRadius: design.radiusLarge,
       borderCurve: 'continuous',
-      backgroundColor: theme.accent,
-      boxShadow: theme.panelShadow,
+      backgroundColor: design.accent,
+      boxShadow: design.panelShadow,
     },
     tagFilled: {
-      borderColor: theme.primary,
-      backgroundColor: theme.primary,
+      borderColor: design.primary,
+      backgroundColor: design.primary,
     },
     tagPrice: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 20,
       fontWeight: '600',
       fontVariant: ['tabular-nums'],
@@ -575,7 +575,7 @@ function describeLooks(theme: Theme) {
       lineHeight: 24,
     },
     tagPriceFilled: {
-      color: theme.primaryForeground,
+      color: design.primaryForeground,
     },
   })
 

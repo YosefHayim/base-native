@@ -1,6 +1,6 @@
-import { ReorderList, type ReorderPlace } from 'base-native/reorder-list'
-import { theme } from 'base-native/theme'
 import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { ReorderList, type ReorderPlace } from 'touchmade/reorder-list'
 
 import copy from '@/copy/reorder-list.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
@@ -75,19 +75,19 @@ const looks = StyleSheet.create({
   },
   position: {
     minWidth: 16,
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
     fontVariant: ['tabular-nums'],
   },
   songName: {
     flex: 1,
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 15,
     fontWeight: '500',
     letterSpacing: -0.2,
   },
   length: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
     fontVariant: ['tabular-nums'],
   },

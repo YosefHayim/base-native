@@ -38,15 +38,15 @@ import {
   writeTime,
 } from './day-ring-time'
 import { englishDayRingWords } from './day-ring-words'
-import { MovingNumber, type NumberEffect } from './moving-number'
-import { Text } from './text'
-import type { Theme } from './theme'
+import type { Design } from './design'
 import {
   prepareLooks,
+  useDesign,
   useLooks,
-  useTheme,
   useVibration,
-} from './theme-provider'
+} from './design-provider'
+import { MovingNumber, type NumberEffect } from './moving-number'
+import { Text } from './text'
 import { useWords } from './use-words'
 
 export type { DayRange } from './day-ring-time'
@@ -147,7 +147,7 @@ export function DayRing({
 }: DayRingProps) {
   const looks = useLooks(describeLooks)
   const vibrate = useVibration()
-  const theme = useTheme()
+  const design = useDesign()
   const [ownValue, setOwnValue] = useState(defaultValue)
   const [heldGrip, setHeldGrip] = useState<DayRingGrip | null>(null)
   const drag = useRef<RingDrag | null>(null)
@@ -388,7 +388,7 @@ export function DayRing({
           shownAt={shownEnds.start}
           onMove={moveStart}
           side={side}
-          sign={startSign ?? <MoonSign ink={theme.foreground} />}
+          sign={startSign ?? <MoonSign ink={design.foreground} />}
           step={step}
           words={`${startWords}, ${lengthWords}`}
         />
@@ -400,7 +400,7 @@ export function DayRing({
           shownAt={shownEnds.end}
           onMove={moveEnd}
           side={side}
-          sign={endSign ?? <SunSign ink={theme.foreground} />}
+          sign={endSign ?? <SunSign ink={design.foreground} />}
           step={step}
           words={`${endWords}, ${lengthWords}`}
         />
@@ -552,7 +552,7 @@ function keepTouch() {
   return false
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     outside: {
       alignItems: 'center',
@@ -562,7 +562,7 @@ function describeLooks(theme: Theme) {
       cursor: 'pointer',
     },
     disabled: {
-      opacity: theme.disabledOpacity,
+      opacity: design.disabledOpacity,
       cursor: 'auto',
     },
     // Only the ring itself takes touches, so a finger is measured from its edge.
@@ -577,14 +577,14 @@ function describeLooks(theme: Theme) {
       pointerEvents: 'none',
     },
     length: {
-      color: theme.foreground,
+      color: design.foreground,
       fontWeight: '600',
       fontVariant: ['tabular-nums'],
       letterSpacing: -1,
     },
     times: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize - 1,
+      color: design.mutedForeground,
+      fontSize: design.labelSize - 1,
       fontVariant: ['tabular-nums'],
     },
     handle: {
@@ -593,7 +593,7 @@ function describeLooks(theme: Theme) {
       borderRadius: HANDLE_SIDE / 2,
       alignItems: 'center',
       justifyContent: 'center',
-      backgroundColor: theme.card,
+      backgroundColor: design.card,
       boxShadow: '0 2px 6px rgba(0, 0, 0, 0.28)',
     },
     heldHandle: {

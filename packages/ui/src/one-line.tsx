@@ -1,8 +1,7 @@
 import Svg, { Path } from 'react-native-svg'
-
+import { useDesign } from './design-provider'
 import { createHand, drawHand, moveHand } from './one-line-hand'
 import { SHEET_SIDE } from './one-line-pen'
-import { useTheme } from './theme-provider'
 import { useLivingPicture } from './use-living-picture'
 import {
   type DrawingProps,
@@ -24,7 +23,7 @@ export function OneLine(props: VoiceDrawingProps) {
 }
 
 function LineDrawing({ state, level, size, area }: DrawingProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const picture = useLivingPicture(lineDrawing, { state, level, size, area })
 
   return (
@@ -36,10 +35,10 @@ function LineDrawing({ state, level, size, area }: DrawingProps) {
     >
       <Path
         d={picture.line}
-        fill={theme.foreground}
+        fill={design.foreground}
         fillOpacity={1 - picture.softness * SOFTEST}
       />
-      <Path d={picture.bright} fill={theme.primaryInk} />
+      <Path d={picture.bright} fill={design.primaryInk} />
     </Svg>
   )
 }

@@ -1,4 +1,4 @@
-import { Button } from 'base-native/button'
+import { Button } from 'touchmade/button'
 
 import en from '@/en.json'
 

@@ -11,9 +11,9 @@
   "smallApi": "size=\"sm\"",
   "mediumApi": "size=\"md\"",
   "largeApi": "size=\"lg\"",
-  "installCommand": "npx base-native add video-player",
-  "manualImport": "import { VideoPlayer } from 'base-native/video-player'",
-  "codeSample": "import { VideoPlayer } from 'base-native/video-player'\n\nexport function VideoPlayerSample() {\n  return <VideoPlayer videoUrl=\"https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4\" />\n}",
+  "installCommand": "npx touchmade add video-player",
+  "manualImport": "import { VideoPlayer } from 'touchmade/video-player'",
+  "codeSample": "import { VideoPlayer } from 'touchmade/video-player'\n\nexport function VideoPlayerSample() {\n  return <VideoPlayer videoUrl=\"https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4\" />\n}",
   "api": [
     {
       "name": "videoUrl",
@@ -43,7 +43,7 @@
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the theme, or else rise. Plays when it mounts."
+      "notes": "Default: the design, or else rise. Plays when it mounts."
     }
   ],
   "showcaseLesson": "Lesson 3: Macro flowers",

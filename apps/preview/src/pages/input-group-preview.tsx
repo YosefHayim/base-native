@@ -1,3 +1,4 @@
+import { StyleSheet } from 'react-native'
 import {
   InputGroup,
   InputGroupAddon,
@@ -5,9 +6,8 @@ import {
   InputGroupInput,
   InputGroupText,
   InputGroupTextarea,
-} from 'base-native/input-group'
-import { PlusMark } from 'base-native/marks'
-import { StyleSheet } from 'react-native'
+} from 'touchmade/input-group'
+import { PlusMark } from 'touchmade/marks'
 
 import copy from '@/copy/input-group.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

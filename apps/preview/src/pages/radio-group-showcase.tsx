@@ -1,7 +1,7 @@
-import { RadioGroup, RadioGroupItem } from 'base-native/radio-group'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { RadioGroup, RadioGroupItem } from 'touchmade/radio-group'
 
 import copy from '@/copy/radio-group.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
@@ -53,7 +53,7 @@ export function RadioGroupShowcase() {
 
 const looks = StyleSheet.create({
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
     letterSpacing: -0.4,
@@ -69,12 +69,12 @@ const looks = StyleSheet.create({
     gap: 2,
   },
   label: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 15,
     fontWeight: '500',
   },
   line: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
   },
   totalRow: {
@@ -83,10 +83,10 @@ const looks = StyleSheet.create({
     justifyContent: 'space-between',
     paddingTop: 16,
     borderTopWidth: 1,
-    borderTopColor: theme.border,
+    borderTopColor: design.border,
   },
   total: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
   },

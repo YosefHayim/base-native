@@ -1,8 +1,8 @@
+import type { ComponentProps } from 'react'
 import {
   type QuestionAnswers,
   QuestionsScreen,
-} from 'base-native/questions-screen'
-import type { ComponentProps } from 'react'
+} from 'touchmade/questions-screen'
 
 import copy from '@/copy/questions-screen.json'
 import boardCopy from '@/copy/team-board.json'

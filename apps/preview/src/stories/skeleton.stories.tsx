@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { Skeleton } from 'base-native/skeleton'
 import { StyleSheet } from 'react-native'
+import { Skeleton } from 'touchmade/skeleton'
 
 const PLACEHOLDER_WIDTH = 240
 const shortBarHeight = 16

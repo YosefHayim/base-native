@@ -34,9 +34,9 @@
   "largeApi": "size=\"lg\"",
   "sampleText": "### Packing\n\n- [x] Rain jackets\n- [ ] Two **head torches**\n- [ ] `40 €` in cash",
   "playgroundText": "## Lentil soup\n\nFor **four**, in *40 minutes*.\n\n- [x] Rinse the lentils\n- [ ] Chop two onions\n- [ ] Toast the cumin\n\n| Food | Amount |\n|:--|--:|\n| Lentils | 300 g |\n| Stock | 1.2 l |",
-  "installCommand": "npx base-native add markdown",
-  "manualImport": "import { Markdown } from 'base-native/markdown'",
-  "codeSample": "import { Markdown } from 'base-native/markdown'\nimport { useState } from 'react'\n\nconst firstText = '**Before Monday**\\n\\n- [x] Send the invoice\\n- [ ] Book the room'\n\nexport function Answer() {\n  const [text, setText] = useState(firstText)\n\n  return <Markdown text={text} onTextChange={setText} />\n}",
+  "installCommand": "npx touchmade add markdown",
+  "manualImport": "import { Markdown } from 'touchmade/markdown'",
+  "codeSample": "import { useState } from 'react'\nimport { Markdown } from 'touchmade/markdown'\n\nconst firstText = '**Before Monday**\\n\\n- [x] Send the invoice\\n- [ ] Book the room'\n\nexport function Answer() {\n  const [text, setText] = useState(firstText)\n\n  return <Markdown text={text} onTextChange={setText} />\n}",
   "api": [
     {
       "name": "text",

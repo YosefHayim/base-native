@@ -1,6 +1,6 @@
-import { SharePanel } from 'base-native/share-sheet'
-import { theme } from 'base-native/theme'
 import { StyleSheet, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { SharePanel } from 'touchmade/share-sheet'
 
 import copy from '@/copy/share-sheet.json'
 
@@ -28,8 +28,8 @@ const looks = StyleSheet.create({
     paddingEnd: 14,
     overflow: 'hidden',
     borderWidth: 1,
-    borderColor: theme.border,
-    borderRadius: theme.radiusExtraLarge,
-    backgroundColor: theme.background,
+    borderColor: design.border,
+    borderRadius: design.radiusExtraLarge,
+    backgroundColor: design.background,
   },
 })

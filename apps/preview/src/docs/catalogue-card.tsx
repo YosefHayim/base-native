@@ -1,5 +1,5 @@
-import { theme } from 'base-native/theme'
 import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
 
 import type { CatalogueLiveEntry } from './catalogue'
 import { catalogueSamples } from './catalogue-samples'
@@ -41,10 +41,10 @@ const looks = StyleSheet.create({
     borderColor: docsColors.hairline,
     borderRadius: 14,
     borderCurve: 'continuous',
-    backgroundColor: theme.background,
+    backgroundColor: design.background,
   },
   hoveredCard: {
-    borderColor: theme.ring,
+    borderColor: design.ring,
   },
   caption: {
     paddingHorizontal: 16,
@@ -56,8 +56,8 @@ const looks = StyleSheet.create({
     backgroundColor: docsColors.stage,
   },
   name: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
+    color: design.foreground,
+    fontSize: design.labelSize,
     fontWeight: '500',
   },
 })

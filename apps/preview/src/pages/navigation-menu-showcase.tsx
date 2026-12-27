@@ -1,3 +1,6 @@
+import { useState } from 'react'
+import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
 import {
   NavigationMenu,
   NavigationMenuContent,
@@ -5,10 +8,7 @@ import {
   NavigationMenuLink,
   NavigationMenuList,
   NavigationMenuTrigger,
-} from 'base-native/navigation-menu'
-import { theme } from 'base-native/theme'
-import { useState } from 'react'
-import { StyleSheet, Text, View } from 'react-native'
+} from 'touchmade/navigation-menu'
 
 import copy from '@/copy/navigation-menu.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
@@ -92,13 +92,13 @@ export function NavigationMenuShowcase() {
 
 const looks = StyleSheet.create({
   museum: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 14,
     fontWeight: '600',
   },
   // Lines the first trigger's words up with the text under it.
   list: {
-    marginStart: -theme.buttonPaddingHorizontal,
+    marginStart: -design.buttonPaddingHorizontal,
   },
   // The open panel may pass the sheet's edge, so nothing after it covers it.
   above: {
@@ -113,13 +113,13 @@ const looks = StyleSheet.create({
     gap: 6,
   },
   heading: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
     letterSpacing: -0.4,
   },
   line: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 15,
     lineHeight: 22,
   },

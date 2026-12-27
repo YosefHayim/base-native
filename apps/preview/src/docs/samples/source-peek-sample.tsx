@@ -1,5 +1,5 @@
-import { theme } from 'base-native/theme'
 import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
 
 import copy from '@/copy/source-peek.json'
 
@@ -39,7 +39,7 @@ const looks = StyleSheet.create({
     gap: 4,
   },
   words: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 14,
     letterSpacing: -0.1,
   },
@@ -48,10 +48,10 @@ const looks = StyleSheet.create({
     height: 16,
     alignItems: 'center',
     borderRadius: 8,
-    backgroundColor: theme.primary,
+    backgroundColor: design.primary,
   },
   number: {
-    color: theme.primaryForeground,
+    color: design.primaryForeground,
     fontSize: 11,
     fontWeight: '600',
     lineHeight: 16,
@@ -60,19 +60,19 @@ const looks = StyleSheet.create({
     width: 190,
     padding: 12,
     borderWidth: 1,
-    borderColor: theme.border,
-    borderRadius: theme.radiusPanel,
+    borderColor: design.border,
+    borderRadius: design.radiusPanel,
     borderCurve: 'continuous',
-    backgroundColor: theme.background,
-    boxShadow: theme.panelShadow,
+    backgroundColor: design.background,
+    boxShadow: design.panelShadow,
   },
   quote: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 14,
     lineHeight: 21,
   },
   marked: {
-    color: theme.foreground,
+    color: design.foreground,
     borderRadius: 3,
     backgroundColor: markerYellow,
   },

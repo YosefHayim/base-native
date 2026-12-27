@@ -7,10 +7,10 @@ import {
   type TextInputProps,
   View,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Icon } from './icon'
 import { Text, TextInput } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
 interface ScreenFieldProps extends TextInputProps {
   label: string
@@ -32,7 +32,7 @@ export function ScreenField({
   onBlur,
   ...inputProps
 }: ScreenFieldProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const looks = useLooks(describeLooks)
   const [isFocused, setIsFocused] = useState(false)
   const isWrong = problem != null
@@ -73,7 +73,7 @@ export function ScreenField({
           accessibilityLabel={label}
           aria-invalid={isWrong}
           editable={editable}
-          placeholderTextColor={theme.mutedForeground}
+          placeholderTextColor={design.mutedForeground}
           ref={ref}
           style={looks.input}
           onBlur={function leave(event) {
@@ -92,7 +92,7 @@ export function ScreenField({
         {isWrong && (
           <View style={looks.problem}>
             <Icon
-              color={theme.destructive}
+              color={design.destructive}
               height={16}
               name="warning"
               width={16}
@@ -107,13 +107,13 @@ export function ScreenField({
 
 const SPEAKING_PAUSE = 600
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     whole: {
       gap: 8,
     },
     label: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 14,
       fontWeight: '500',
     },
@@ -122,26 +122,26 @@ function describeLooks(theme: Theme) {
       flexDirection: 'row',
       alignItems: 'center',
       borderWidth: 1,
-      borderColor: theme.input,
-      borderRadius: theme.radiusLarge,
+      borderColor: design.input,
+      borderRadius: design.radiusLarge,
       borderCurve: 'continuous',
-      backgroundColor: theme.background,
+      backgroundColor: design.background,
     },
     boxFocused: {
-      borderColor: theme.foreground,
+      borderColor: design.foreground,
     },
     boxWrong: {
-      borderColor: theme.destructive,
+      borderColor: design.destructive,
     },
     boxClosed: {
-      opacity: theme.disabledOpacity,
+      opacity: design.disabledOpacity,
     },
     input: {
       flex: 1,
       minWidth: 0,
       minHeight: 50,
       paddingHorizontal: 16,
-      color: theme.foreground,
+      color: design.foreground,
       // A smaller size makes Safari on iPhone zoom into the field.
       fontSize: 16,
       outlineStyle: 'solid',
@@ -153,7 +153,7 @@ function describeLooks(theme: Theme) {
     },
     problemWords: {
       flex: 1,
-      color: theme.destructive,
+      color: design.destructive,
       fontSize: 14,
       lineHeight: 18,
     },

@@ -1,4 +1,4 @@
-import type { CalendarEvent, EventSource } from 'base-native/event-calendar'
+import type { CalendarEvent, EventSource } from 'touchmade/event-calendar'
 
 import copy from '@/copy/event-calendar.json'
 

@@ -1,5 +1,5 @@
-import { InviteScreen } from 'base-native/invite-screen'
 import { useState } from 'react'
+import { InviteScreen } from 'touchmade/invite-screen'
 
 import copy from '@/copy/invite-screen.json'
 import { ComponentPage } from '@/docs/component-page'
