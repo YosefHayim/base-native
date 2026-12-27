@@ -1,10 +1,22 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
+import {
+  AlertDialog,
+  AlertDialogContent,
+  AlertDialogTitle,
+} from 'base-native/alert-dialog'
 import { Button } from 'base-native/button'
 import { Dialog } from 'base-native/dialog'
+import { ExpandingCard } from 'base-native/expanding-card'
 import { Sheet, SheetContent, SheetTitle } from 'base-native/sheet'
+import {
+  Sidebar,
+  SidebarContent,
+  SidebarProvider,
+  SidebarTrigger,
+} from 'base-native/sidebar'
 import { useBackButton } from 'base-native/use-back-button'
 import { useState } from 'react'
-import { BackHandler, Platform, Text, View } from 'react-native'
+import { BackHandler, Dimensions, Platform, Text, View } from 'react-native'
 import { expect, screen, spyOn, waitFor } from 'storybook/test'
 
 import copy from '@/copy/dialog.json'
@@ -60,6 +72,40 @@ function ListInADialog() {
   )
 }
 
+function ListInAWarning() {
+  return (
+    <AlertDialog defaultOpen>
+      <AlertDialogContent>
+        <AlertDialogTitle>{TITLE}</AlertDialogTitle>
+        <ListOfCities />
+      </AlertDialogContent>
+    </AlertDialog>
+  )
+}
+
+function ListInASidebar() {
+  return (
+    <SidebarProvider>
+      <Sidebar>
+        <SidebarContent>
+          <Text>{TITLE}</Text>
+          <ListOfCities />
+        </SidebarContent>
+      </Sidebar>
+      <SidebarTrigger />
+    </SidebarProvider>
+  )
+}
+
+function ListInAnOpenedCard() {
+  return (
+    <ExpandingCard defaultOpen picture={<View />} title="Delivery">
+      <Text>{TITLE}</Text>
+      <ListOfCities />
+    </ExpandingCard>
+  )
+}
+
 const meta = {
   title: 'Back button in a window',
   component: ListInASheet,
@@ -87,7 +133,7 @@ type Story = StoryObj<typeof meta>
 
 type PlayStep = Parameters<NonNullable<Story['play']>>[0]
 
-async function closeListThenWindow({ userEvent }: PlayStep) {
+async function closeListFirst({ userEvent }: PlayStep) {
   const showChoices = await screen.findByRole('button', {
     name: 'Show choices',
   })
@@ -100,11 +146,37 @@ async function closeListThenWindow({ userEvent }: PlayStep) {
     expect(screen.queryByText('Jaffa')).toBeNull()
   })
   await expect(screen.getByText(TITLE)).toBeInTheDocument()
+}
 
-  await userEvent.keyboard('{Escape}')
+async function closeListThenWindow(step: PlayStep) {
+  await closeListFirst(step)
+
+  await step.userEvent.keyboard('{Escape}')
   await waitFor(function windowIsClosed() {
     expect(screen.queryByText(TITLE)).toBeNull()
   })
+}
+
+async function closeListAndKeepAsking(step: PlayStep) {
+  await closeListFirst(step)
+
+  await step.userEvent.keyboard('{Escape}')
+  await expect(screen.getByText(TITLE)).toBeInTheDocument()
+}
+
+async function closeListThenSidebar(step: PlayStep) {
+  await step.userEvent.click(
+    await screen.findByRole('button', { name: 'Toggle sidebar' }),
+  )
+
+  await closeListThenWindow(step)
+}
+
+// A wide window keeps the sidebar beside the page.
+function useNarrowPhone() {
+  const phone = { ...Dimensions.get('window'), width: 390 }
+
+  spyOn(Dimensions, 'get').mockReturnValue(phone)
 }
 
 export const InASheet: Story = {
@@ -113,5 +185,21 @@ export const InASheet: Story = {
 
 export const InADialog: Story = {
   render: ListInADialog,
+  play: closeListThenWindow,
+}
+
+export const InAWarning: Story = {
+  render: ListInAWarning,
+  play: closeListAndKeepAsking,
+}
+
+export const InASidebar: Story = {
+  beforeEach: useNarrowPhone,
+  render: ListInASidebar,
+  play: closeListThenSidebar,
+}
+
+export const InAnOpenedCard: Story = {
+  render: ListInAnOpenedCard,
   play: closeListThenWindow,
 }

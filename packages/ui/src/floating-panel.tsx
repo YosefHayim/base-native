@@ -600,7 +600,10 @@ function OpenPanel({
       return
     }
 
-    onPressOutside(readWindowPoint(event.nativeEvent))
+    const { left, top } = readWindowPoint(event.nativeEvent)
+
+    // From the top of the window that the button stands in.
+    onPressOutside({ left, top: top + windowTop })
   }
 
   const shownLooks = pickLooks()

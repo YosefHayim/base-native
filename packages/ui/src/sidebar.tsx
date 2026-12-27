@@ -22,6 +22,7 @@ import { pickBarsLook, useModalRoom } from './modal-room'
 import { Text, TextInput } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
+import { useWindowBackButton } from './use-back-button'
 import { useControlledOpen } from './use-controlled-open'
 import { WindowTop } from './window-top'
 
@@ -363,11 +364,13 @@ function SidebarPhone({ children, side, variant, style }: SidebarPhoneProps) {
     sidebar.setOpenMobile(false)
   }
 
+  const goBack = useWindowBackButton(sidebar.openMobile, handleClosePress)
+
   return (
     <Modal
       animationType="fade"
       navigationBarTranslucent={room.coversBars}
-      onRequestClose={handleClosePress}
+      onRequestClose={goBack}
       statusBarTranslucent={room.coversBars}
       transparent
       visible={sidebar.openMobile}

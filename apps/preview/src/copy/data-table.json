@@ -52,7 +52,7 @@
     {
       "name": "DataTable columns",
       "kind": "DataTableColumn<Row>[]",
-      "notes": "Required. Each has an id, the name of the field in your row, and a heading. kind is text, number, date or choice and decides the alignment and the filter. A date is written as 2027-05-01, with or without a time behind it. While nobody changed a width, the columns share the room in proportion to their width. Optional: width, pinned, sortable, filterable, choices, formatValue, renderCell. Keep the list outside the component or in useMemo."
+      "notes": "Required. Each has an id, the name of the field in your row, and a heading. kind is text, number, date or choice and decides the alignment and the filter. A date is given as 2027-05-01, with or without a time behind it, and shown in the language of the app. While nobody changed a width, the columns share the room in proportion to their width. Optional: width, pinned, sortable, filterable, choices, formatValue, renderCell. Keep the list outside the component or in useMemo."
     },
     {
       "name": "DataTable rows",

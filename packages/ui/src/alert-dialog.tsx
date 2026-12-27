@@ -13,6 +13,7 @@ import { useModalRoom } from './modal-room'
 import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
+import { useWindowBackButton } from './use-back-button'
 import { useControlledOpen } from './use-controlled-open'
 import { WindowTop } from './window-top'
 
@@ -202,6 +203,7 @@ export function AlertDialogContent({
   const looks = useLooks(describeLooks)
   const openFlags = useAlertDialogOpen()
   const room = useModalRoom()
+  const goBack = useWindowBackButton(openFlags.isOpen, keepAsking)
   const widthLook = pickContentWidth(size, looks)
   const arrangement = pickContentArrangement(layout, looks)
 
@@ -213,7 +215,7 @@ export function AlertDialogContent({
         statusBarTranslucent={room.coversBars}
         transparent
         visible={openFlags.isOpen}
-        onRequestClose={handleRequestClose}
+        onRequestClose={goBack}
       >
         <View style={looks.stage}>
           <AlertDialogOverlay />
@@ -621,8 +623,8 @@ function useAlertDialogOpen(): AlertDialogOpen {
   return openFlags
 }
 
-// The dialog waits for a button, so the system back press does not close it.
-function handleRequestClose() {
+// The dialog waits for a button, so the back press closes only a list in it.
+function keepAsking() {
   return
 }
 

@@ -97,19 +97,8 @@ const euros = new Intl.NumberFormat('en', {
   style: 'currency',
 })
 
-const days = new Intl.DateTimeFormat('en', {
-  day: '2-digit',
-  month: 'short',
-  timeZone: 'UTC',
-  year: 'numeric',
-})
-
 export function writeEuros(amount: string | number): string {
   return euros.format(Number(amount))
-}
-
-export function writeDay(day: string | number): string {
-  return days.format(new Date(`${day}T00:00:00Z`))
 }
 
 export const INVOICE_COLUMNS: readonly DataTableColumn<Invoice>[] = [
@@ -128,13 +117,7 @@ export const INVOICE_COLUMNS: readonly DataTableColumn<Invoice>[] = [
     width: 124,
     renderCell: showStatus,
   },
-  {
-    id: 'due',
-    heading: copy.due,
-    kind: 'date',
-    formatValue: writeDay,
-    width: 132,
-  },
+  { id: 'due', heading: copy.due, kind: 'date', width: 132 },
   { id: 'invoice', heading: copy.invoice, width: 116 },
   { id: 'owner', heading: copy.owner, kind: 'choice', width: 144 },
   { id: 'country', heading: copy.country, kind: 'choice', width: 128 },
