@@ -106,6 +106,15 @@ async function findAWayOn({ canvas, userEvent }: PlayStep) {
   ).toBeVisible()
 }
 
+// The grey rows say nothing to a screen reader, so the words do.
+async function sayItWhileTheWaysLoad({ canvas }: PlayStep) {
+  await canvas.findByRole('status', { name: 'Nothing for “blue mug”' })
+  await canvas.findByRole('heading', { name: 'Nothing for “blue mug”' })
+  await expect(
+    canvas.queryByRole('status', { name: 'Nothing for “blue mug”' }),
+  ).toBeNull()
+}
+
 async function correctATypo({ canvas, userEvent }: PlayStep) {
   await userEvent.click(
     await canvas.findByRole('button', { name: '“glaze”, 5 results' }),
@@ -250,6 +259,14 @@ export const NothingFound: Story = {
     defaultFilterIds: ['under-20'],
   },
   play: findAWayOn,
+}
+
+export const LooksForWaysOn: Story = {
+  args: {
+    defaultSearch: copy.searchNothing,
+    defaultFilterIds: ['under-20'],
+  },
+  play: sayItWhileTheWaysLoad,
 }
 
 export const TypedWrong: Story = {

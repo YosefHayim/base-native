@@ -25,6 +25,12 @@ interface ScreenMomentProps {
   // For words that grow while somebody reads. False before they grow and true
   // from then on, so the title keeps its place and the rest grows downwards.
   keepsPlace?: boolean | undefined
+  // Width and height in one text. When it changes, somebody turned the phone or
+  // pulled the window, and the place that was kept no longer fits.
+  screenSize?: string
+  // Stands right above the footer for a short while, such as a way to undo. The
+  // words don't move when it comes or goes.
+  notice?: ReactNode
 }
 
 // React Native's own types don't know textWrap.
@@ -46,18 +52,31 @@ export function ScreenMoment({
   children,
   footer,
   keepsPlace,
+  screenSize,
+  notice,
 }: ScreenMomentProps) {
   const looks = useLooks(describeLooks)
   const { fontScale } = useWindowDimensions()
   const [firstRoomAbove, setFirstRoomAbove] = useState<number | null>(null)
+  const [knownScreenSize, setKnownScreenSize] = useState(screenSize)
   const isPlaceKept = keepsPlace == true && firstRoomAbove != null
+  // A screen without a way on passes false.
+  const hasFooter = footer != null && footer != false
   const isSmall = size == 'small'
   const isWeb = Platform.OS == 'web'
   // Larger letters need wider lines, or every word gets its own.
   const wordsWidth = { maxWidth: WIDEST_WORDS * fontScale }
 
+  if (knownScreenSize != screenSize) {
+    setKnownScreenSize(screenSize)
+
+    if (isPlaceKept) {
+      setFirstRoomAbove(null)
+    }
+  }
+
   function rememberRoomAbove({ nativeEvent }: LayoutChangeEvent) {
-    if (keepsPlace == false) {
+    if (keepsPlace != null && isPlaceKept == false) {
       setFirstRoomAbove(nativeEvent.layout.height)
     }
   }
@@ -67,7 +86,7 @@ export function ScreenMoment({
       <View
         style={[
           looks.roomAbove,
-          isPlaceKept && [looks.keptRoomAbove, { height: firstRoomAbove }],
+          isPlaceKept && [looks.keptRoomAbove, { maxHeight: firstRoomAbove }],
         ]}
         onLayout={rememberRoomAbove}
       />
@@ -102,15 +121,25 @@ export function ScreenMoment({
         {children}
       </View>
 
-      <View style={[looks.roomBelow, isPlaceKept && looks.wholeRoomBelow]} />
+      <View
+        style={[
+          looks.roomBelow,
+          isPlaceKept && looks.wholeRoomBelow,
+          notice != null && { minHeight: HIGHEST_NOTICE * fontScale },
+        ]}
+      >
+        {notice}
+      </View>
 
-      {footer != null && <View style={looks.footer}>{footer}</View>}
+      {hasFooter && <View style={looks.footer}>{footer}</View>}
     </View>
   )
 }
 
 const WIDEST_WORDS = 300
 const WIDEST_FOOTER = 440
+// A bar with two lines of words, and a little room above it.
+const HIGHEST_NOTICE = 64
 
 // The exact middle looks too low. With these two, the group stands about 4 to
 // 6 % of the room higher, and less when it fills the room.
@@ -127,10 +156,13 @@ function describeLooks(design: Design) {
       flexGrow: SHARE_ABOVE,
     },
     roomBelow: {
+      flexBasis: 0,
       flexGrow: SHARE_BELOW,
+      justifyContent: 'flex-end',
     },
+    // Takes the free room up to the height it had, and never more than there is.
     keptRoomAbove: {
-      flexGrow: 0,
+      flexGrow: 1000,
     },
     wholeRoomBelow: {
       flexGrow: 1,

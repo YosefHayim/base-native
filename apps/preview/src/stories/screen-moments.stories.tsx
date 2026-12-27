@@ -1,8 +1,18 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 import { View } from 'react-native'
-import { expect, fireEvent, userEvent, waitFor, within } from 'storybook/test'
+import {
+  expect,
+  fireEvent,
+  fn,
+  userEvent,
+  waitFor,
+  within,
+} from 'storybook/test'
+import { CheckEmailScreen } from 'touchmade/check-email-screen'
 import { DirectionProvider } from 'touchmade/direction'
 import { ScreenFrame } from 'touchmade/screen-frame'
+
+import checkEmailCopy from '@/copy/check-email-screen.json'
 
 import {
   listMomentsOfScreens,
@@ -27,8 +37,22 @@ interface AllMomentsProps {
   direction: 'ltr' | 'rtl'
 }
 
-const moments = listMomentsOfScreens({ top: 0, bottom: 0 })
+const insets = { top: 47, bottom: 34 }
+const moments = listMomentsOfScreens(insets)
 const LONG_WAIT = { timeout: 5000 }
+const STANDING_PHONE = { width: 390, height: 844 }
+const LYING_TABLET = { width: 1000, height: 700 }
+const ROOM_UNDER_BUTTON = 16
+// The message field stands under the first two. The others have no way on.
+const WITHOUT_LAST_BUTTON = [
+  'conversation-empty',
+  'conversation-failed',
+  'search-start',
+  'search-offline',
+  'settings-nothing-found',
+  'check-email-bare',
+  'identity-waiting',
+]
 
 function AllMoments({ width, height, direction }: AllMomentsProps) {
   return (
@@ -198,8 +222,54 @@ async function standInTheMiddle({ canvas, args }: PlayStep) {
   }
 }
 
+function findLastButton(phone: HTMLElement) {
+  return within(phone).queryAllByRole('button').at(-1)
+}
+
+// Every button ends as far above the edge of the phone as on every other screen.
+async function endAtTheBottom({ canvas }: PlayStep) {
+  const wrongRooms: string[] = []
+
+  for (const moment of moments) {
+    const phone = canvas.getByTestId(moment.name)
+
+    await reachMoment(phone, moment)
+    await findWords(phone, moment)
+
+    const button = findLastButton(phone)
+
+    if (button != null && WITHOUT_LAST_BUTTON.includes(moment.name) == false) {
+      const phoneBottom = phone.getBoundingClientRect().bottom
+      const buttonBottom = button.getBoundingClientRect().bottom
+
+      const roomUnderButton = Math.round(phoneBottom - buttonBottom)
+
+      if (roomUnderButton != insets.bottom + ROOM_UNDER_BUTTON) {
+        wrongRooms.push(`${moment.name}: ${roomUnderButton}`)
+      }
+    }
+  }
+
+  expect(wrongRooms, wrongRooms.join(', ')).toHaveLength(0)
+}
+
+// A real finger only meets what lies on top.
+function pressWhatLiesOnTop(button: HTMLElement) {
+  const { left, top, width, height } = button.getBoundingClientRect()
+  const onTop = document.elementFromPoint(left + width / 2, top + height / 2)
+  const noticePress = fn()
+
+  button.addEventListener('click', noticePress, { once: true })
+
+  if (onTop != null) {
+    fireEvent.click(onTop)
+  }
+
+  return noticePress
+}
+
 // The phone is lower than what stands in it. People can read the first word, and
-// scroll to the last one.
+// scroll to the last button and press it.
 async function cutNothingOff({ canvas }: PlayStep) {
   for (const moment of moments) {
     const phone = canvas.getByTestId(moment.name)
@@ -225,6 +295,19 @@ async function cutNothingOff({ canvas }: PlayStep) {
     expect(atTheEnd.group.bottom, `${moment.name} end`).toBeLessThanOrEqual(
       visibleRoom.bottom,
     )
+
+    const button = findLastButton(phone)
+
+    if (button != null) {
+      phone.scrollIntoView()
+
+      const noticePress = pressWhatLiesOnTop(button)
+
+      expect(noticePress, `${moment.name} button`).toHaveBeenCalledOnce()
+      // The browser tells about scrolling later, and that ends a press that is
+      // held down in the next phone.
+      await waitForTheFirstLayout()
+    }
   }
 }
 
@@ -269,6 +352,67 @@ async function leaveNoWordAlone({ canvas }: PlayStep) {
   }
 }
 
+// Somebody asks for a second email, turns the phone, and turns it back.
+async function findTheMiddleAgain({ canvas }: PlayStep) {
+  const phone = canvas.getByTestId('turning-phone')
+  const moment = {
+    name: 'check-email',
+    title: 'Check your email',
+    screen: null,
+  }
+  const words = await findWords(phone, moment)
+
+  function readShareAbove() {
+    const { group, roomTop, roomBottom } = measureMoment({ words, phone })
+    const freeAbove = group.top - roomTop
+    const freeRoom = roomBottom - roomTop - group.height
+
+    return freeAbove / freeRoom
+  }
+
+  await waitForTheFirstLayout()
+  await userEvent.click(
+    within(phone).getByRole('button', { name: 'Send it again' }),
+  )
+  await within(phone).findByText('Use the newer one')
+  // The second email grew downwards, so there is more room above.
+  expect(readShareAbove()).toBeGreaterThan(0.45)
+
+  for (const { width, height } of [LYING_TABLET, STANDING_PHONE]) {
+    phone.style.width = `${width}px`
+    phone.style.height = `${height}px`
+
+    await waitFor(function standsInTheMiddleAgain() {
+      return expect(readShareAbove()).toBeCloseTo(0.435, 1)
+    })
+    expect(readShareAbove(), `${width} wide`).toBeLessThan(0.45)
+  }
+}
+
+async function waitForTheFirstLayout() {
+  await new Promise(function wait(goOn) {
+    setTimeout(goOn, 100)
+  })
+}
+
+export const TurningThePhone: Story = {
+  render: function showCheckEmail() {
+    return (
+      <View style={STANDING_PHONE} testID="turning-phone">
+        <CheckEmailScreen
+          email="noa.levi@example.com"
+          insets={insets}
+          mail={checkEmailCopy.mail}
+          resendSeconds={0}
+          onOpenMail={fn()}
+          onResend={fn()}
+        />
+      </View>
+    )
+  },
+  play: findTheMiddleAgain,
+}
+
 async function startAtTheTop({ canvas }: PlayStep) {
   const title = canvas.getByRole('heading', { name: 'Your name' })
 
@@ -309,7 +453,9 @@ export const RightToLeft: Story = {
   play: standInTheMiddle,
 }
 
+export const ButtonsAtTheBottom: Story = { play: endAtTheBottom }
+
 export const HardlyAnyRoom: Story = {
-  args: { width: 320, height: 330 },
+  args: { width: 320, height: 330 + insets.top + insets.bottom },
   play: cutNothingOff,
 }

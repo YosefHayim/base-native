@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
+import { type ComponentProps, useState } from 'react'
 import { StyleSheet, View } from 'react-native'
 import { expect, fn, waitFor } from 'storybook/test'
 import { DirectionProvider } from 'touchmade/direction'
@@ -20,7 +21,7 @@ const meta = {
   decorators: [
     function inARoom(ShowStory) {
       return (
-        <View style={looks.room}>
+        <View style={looks.room} testID="room">
           <ShowStory />
         </View>
       )
@@ -212,6 +213,64 @@ async function catchUpAndStillUndo({ canvas, userEvent }: PlayStep) {
   ).toBeInTheDocument()
 }
 
+async function archiveNoa({ canvas, userEvent }: PlayStep) {
+  canvas.getByRole('button', { name: 'More for Noa Levi' }).focus()
+  await userEvent.keyboard('{Enter}')
+  await userEvent.click(await canvas.findByRole('button', { name: 'Archive' }))
+
+  return canvas.findByRole('button', { name: 'Undo' })
+}
+
+// Large letters make the button higher, as these many words do.
+async function stayOverAHighButton(step: PlayStep) {
+  const undo = await archiveNoa(step)
+  // The pen at the top has the same name.
+  const [, button = undo] = step.canvas.getAllByRole('button', {
+    name: MANY_WORDS,
+  })
+  const buttonPlace = button.getBoundingClientRect()
+
+  expect(buttonPlace.height).toBeGreaterThan(100)
+  expect(undo.getBoundingClientRect().bottom).toBeLessThan(buttonPlace.top)
+}
+
+// Without a button, nothing keeps Undo away from the edge.
+async function standAtTheBottom(step: PlayStep) {
+  const undo = await archiveNoa(step)
+  const line = await step.canvas.findByText(
+    'Write to someone and it starts here.',
+  )
+  const room = step.canvas.getByTestId('room').getBoundingClientRect()
+  const undoPlace = undo.getBoundingClientRect()
+
+  expect(room.bottom - undoPlace.bottom).toBeLessThan(24)
+  expect(undoPlace.top).toBeGreaterThan(line.getBoundingClientRect().bottom)
+}
+
+function InboxWithNoa(ownProps: Partial<ComponentProps<typeof InboxScreen>>) {
+  const [conversations, setConversations] = useState(
+    exampleConversations.filter(function isNoa({ id }) {
+      return id == 'noa'
+    }),
+  )
+
+  return (
+    <InboxScreen
+      conversations={conversations}
+      onArchive={function archive() {
+        setConversations([])
+      }}
+      onOpen={fn()}
+      onUndoArchive={fn()}
+      {...ownProps}
+    />
+  )
+}
+
+const MANY_WORDS = 'Write to somebody you know, or to somebody new. '
+  .repeat(5)
+  .trim()
+
 async function searchNothing({ canvas, userEvent }: PlayStep) {
   await userEvent.type(canvas.getByRole('searchbox'), 'parking')
   await expect(canvas.getByText('Nothing about “parking”')).toBeVisible()
@@ -264,6 +323,20 @@ export const AllCaughtUp: Story = {
     return <InboxExample />
   },
   play: catchUpAndStillUndo,
+}
+
+export const UndoOverAHighButton: Story = {
+  render: function showHighButton() {
+    return <InboxWithNoa words={{ compose: MANY_WORDS }} onCompose={fn()} />
+  },
+  play: stayOverAHighButton,
+}
+
+export const UndoWithoutAButton: Story = {
+  render: function showNoButton() {
+    return <InboxWithNoa />
+  },
+  play: standAtTheBottom,
 }
 
 export const NothingFound: Story = {

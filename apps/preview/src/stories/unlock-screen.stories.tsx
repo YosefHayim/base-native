@@ -87,6 +87,47 @@ async function sayThereIsNoConnection(step: PlayStep) {
   )
 }
 
+async function lockSoon() {
+  return { message: LONG_WARNING }
+}
+
+// The warning is longer than the line it replaces.
+async function keepTheNameInItsPlace(step: PlayStep) {
+  const name = step.canvas.getByRole('heading')
+
+  // Nobody presses before the first drawing is measured.
+  await new Promise(function waitForTheFirstLayout(goOn) {
+    setTimeout(goOn, 100)
+  })
+
+  const nameTop = name.getBoundingClientRect().top
+
+  if (step.args.kind == 'pin') {
+    await pressDigits(step, copy.otherPin)
+  } else {
+    await step.userEvent.click(
+      step.canvas.getByRole('button', { name: 'Use Face ID' }),
+    )
+  }
+
+  await step.canvas.findAllByText(LONG_WARNING)
+  expect(nameTop).toBeGreaterThan(100)
+  expect(name.getBoundingClientRect().top).toBeCloseTo(nameTop, 0)
+}
+
+const LONG_WARNING =
+  'That isn’t right. After two more tries this app stays locked for one hour, and only your password opens it.'
+
+export const LongWarning: Story = {
+  args: { onUnlock: fn(lockSoon) },
+  play: keepTheNameInItsPlace,
+}
+
+export const LongWarningForAFace: Story = {
+  args: { kind: 'face', asksAtOnce: false, onUnlock: fn(lockSoon) },
+  play: keepTheNameInItsPlace,
+}
+
 export const RightPin: Story = { play: typeRightPin }
 
 export const WrongPin: Story = { play: typeWrongPin }

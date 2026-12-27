@@ -120,13 +120,20 @@ export function InboxScreen({
   )
   const shownConversations = [...pinnedConversations, ...otherConversations]
   const hasConversations = conversations.length > 0
-  const listContent = [looks.listContent, { paddingBottom: insets.bottom + 24 }]
-  let undoBottom = insets.bottom + 16
+  const isMoment =
+    status == 'failed' ||
+    (status != 'loading' && shownConversations.length == 0)
+  let roomAtTheEnd = 24
 
-  // The button of an empty list stands at the bottom too.
-  if (shownConversations.length == 0) {
-    undoBottom = insets.bottom + ROOM_OF_THE_BUTTON
+  // The button of a moment stands as low as on every other screen.
+  if (isMoment) {
+    roomAtTheEnd = 16
   }
+
+  const listContent = [
+    looks.listContent,
+    { paddingBottom: insets.bottom + roomAtTheEnd },
+  ]
 
   // Only what really left the list was archived.
   const isArchived =
@@ -211,6 +218,26 @@ export function InboxScreen({
     )
   }
 
+  let undoBar: ReactNode = null
+
+  if (isArchived && onUndoArchive != null) {
+    undoBar = (
+      <View style={looks.undoBar}>
+        <Text numberOfLines={2} style={looks.undoWords}>
+          {words.archived(archivedConversation.name)}
+        </Text>
+        <Pressable
+          accessibilityLabel={words.undo}
+          accessibilityRole="button"
+          style={looks.undoButton}
+          onPress={undoArchive}
+        >
+          <Text style={looks.undoLabel}>{words.undo}</Text>
+        </Pressable>
+      </View>
+    )
+  }
+
   const header = (
     <View style={looks.header}>
       <Text accessibilityRole="header" style={looks.title}>
@@ -282,7 +309,7 @@ export function InboxScreen({
           style={looks.list}
         >
           {header}
-          <FailedNote words={words} onRetry={onRetry} />
+          <FailedNote undoBar={undoBar} words={words} onRetry={onRetry} />
         </ScrollView>
       )}
 
@@ -293,6 +320,7 @@ export function InboxScreen({
               <EmptyNote
                 hasConversations={hasConversations}
                 search={search}
+                undoBar={undoBar}
                 words={words}
                 onCompose={onCompose}
                 onShowEverything={showEverything}
@@ -312,23 +340,14 @@ export function InboxScreen({
         </InboxSearch>
       )}
 
-      {isArchived && onUndoArchive != null && (
-        <View style={[looks.undoPlace, { bottom: undoBottom }]}>
-          <View style={looks.undoBar}>
-            <Text numberOfLines={2} style={looks.undoWords}>
-              {words.archived(archivedConversation.name)}
-            </Text>
-            <Pressable
-              accessibilityLabel={words.undo}
-              accessibilityRole="button"
-              style={looks.undoButton}
-              onPress={undoArchive}
-            >
-              <Text style={looks.undoLabel}>{words.undo}</Text>
-            </Pressable>
-          </View>
-          <Announcement words={words.archived(archivedConversation.name)} />
+      {undoBar != null && isMoment == false && (
+        <View style={[looks.undoPlace, { bottom: insets.bottom + 16 }]}>
+          {undoBar}
         </View>
+      )}
+
+      {isArchived && onUndoArchive != null && (
+        <Announcement words={words.archived(archivedConversation.name)} />
       )}
     </KeyboardAvoidingView>
   )
@@ -468,6 +487,7 @@ function OfflineSign() {
 interface EmptyNoteProps {
   hasConversations: boolean
   search: string
+  undoBar: ReactNode
   words: InboxWords
   onCompose: (() => void) | undefined
   onShowEverything: () => void
@@ -476,6 +496,7 @@ interface EmptyNoteProps {
 function EmptyNote({
   hasConversations,
   search,
+  undoBar,
   words,
   onCompose,
   onShowEverything,
@@ -486,6 +507,7 @@ function EmptyNote({
         line={words.emptyLine}
         picture={<Illustration entrance="none" subject="chat" />}
         title={words.emptyTitle}
+        undoBar={undoBar}
       >
         {onCompose != null && (
           <ScreenButton label={words.compose} onPress={onCompose} />
@@ -499,6 +521,7 @@ function EmptyNote({
       <Note
         line={words.nothingFoundLine}
         title={words.nothingFound(search.trim())}
+        undoBar={undoBar}
       >
         <ScreenButton
           label={words.showAll}
@@ -514,6 +537,7 @@ function EmptyNote({
       line={words.allReadLine}
       picture={<Illustration entrance="none" subject="inbox" />}
       title={words.allReadTitle}
+      undoBar={undoBar}
     >
       <ScreenButton
         label={words.showAll}
@@ -525,11 +549,12 @@ function EmptyNote({
 }
 
 interface FailedNoteProps {
+  undoBar: ReactNode
   words: InboxWords
   onRetry: (() => ScreenAnswer | Promise<ScreenAnswer>) | undefined
 }
 
-function FailedNote({ words, onRetry }: FailedNoteProps) {
+function FailedNote({ undoBar, words, onRetry }: FailedNoteProps) {
   const looks = useLooks(describeLooks)
   const { send, isSending, problem } = useScreenSend(words.stillFailed)
 
@@ -538,6 +563,7 @@ function FailedNote({ words, onRetry }: FailedNoteProps) {
       line={words.failedLine}
       picture={<Illustration entrance="none" subject="cloud" />}
       title={words.failedTitle}
+      undoBar={undoBar}
     >
       {problem != null && (
         <Text role="alert" style={looks.problem}>
@@ -561,10 +587,11 @@ interface NoteProps {
   title: string
   line: string
   picture?: ReactNode
+  undoBar: ReactNode
   children?: ReactNode
 }
 
-function Note({ title, line, picture, children }: NoteProps) {
+function Note({ title, line, picture, undoBar, children }: NoteProps) {
   const looks = useLooks(describeLooks)
 
   return (
@@ -572,6 +599,7 @@ function Note({ title, line, picture, children }: NoteProps) {
       <ScreenMoment
         footer={children}
         line={line}
+        notice={undoBar}
         picture={picture}
         size="small"
         title={title}
@@ -611,7 +639,6 @@ function readId(conversation: InboxConversation) {
   return conversation.id
 }
 
-const ROOM_OF_THE_BUTTON = 92
 const ROWS_ON_ONE_SCREEN = 12
 const TOUCH_SIDE = 44
 const LOADING_WIDTHS = [212, 168, 236, 190, 148, 224, 176] as const
@@ -768,6 +795,7 @@ function describeLooks(design: Design) {
       width: '100%',
       maxWidth: 420,
       minHeight: 52,
+      alignSelf: 'center',
       flexDirection: 'row',
       alignItems: 'center',
       gap: 12,

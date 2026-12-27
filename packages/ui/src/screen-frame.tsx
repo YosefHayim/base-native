@@ -81,6 +81,7 @@ export function ScreenFrame({
   const scrollView = useRef<ScrollViewInstance>(null)
   const heights = useRef({ room: 0, content: 0, scrolled: 0 })
   const [hasMoreBelow, setHasMoreBelow] = useState(false)
+  const [screenSize, setScreenSize] = useState('')
   const isMoment = placement == 'middle'
   // An empty bar would push the middle down.
   const hasBar = isMoment == false || onBack != null || action != null
@@ -101,6 +102,14 @@ export function ScreenFrame({
     },
     [pageId, lookBelow],
   )
+
+  function measureScreen({ nativeEvent }: LayoutChangeEvent) {
+    const { width, height } = nativeEvent.layout
+
+    if (keepsPlace != null) {
+      setScreenSize(`${width} × ${height}`)
+    }
+  }
 
   function measureRoom({ nativeEvent }: LayoutChangeEvent) {
     heights.current.room = nativeEvent.layout.height
@@ -123,6 +132,7 @@ export function ScreenFrame({
     <KeyboardAvoidingView
       behavior="padding"
       style={[looks.screen, { paddingTop: insets.top }, style]}
+      onLayout={measureScreen}
     >
       {hasBar && (
         <View style={looks.bar}>
@@ -146,6 +156,7 @@ export function ScreenFrame({
         {isMoment && (
           <ScreenMoment
             keepsPlace={keepsPlace}
+            screenSize={screenSize}
             line={line}
             picture={picture}
             title={title}

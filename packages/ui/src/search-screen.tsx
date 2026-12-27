@@ -252,6 +252,14 @@ export function SearchScreen({
     spokenCount = words.results(countResults(answered.answer))
   }
 
+  const hasNoResults = answered != null && countResults(answered.answer) == 0
+  let roomAtTheEnd = 32
+
+  // The button of a moment stands as low as on every other screen.
+  if (hasFailed || hasNoResults) {
+    roomAtTheEnd = 16
+  }
+
   return (
     <KeyboardAvoidingView
       behavior="padding"
@@ -302,7 +310,7 @@ export function SearchScreen({
       <ScrollView
         contentContainerStyle={[
           looks.content,
-          { paddingBottom: insets.bottom + 32 },
+          { paddingBottom: insets.bottom + roomAtTheEnd },
         ]}
         keyboardDismissMode="on-drag"
         keyboardShouldPersistTaps="handled"
@@ -616,9 +624,10 @@ function NoResults({
   }
 
   // The ways are a list from the top, no ways is a moment in the middle. The
-  // title waits until it knows its place, so it never jumps.
+  // title waits until it knows its place, so it never jumps. A screen reader says
+  // it at once.
   if (ways == null) {
-    return <WaitingWays />
+    return <WaitingWays label={words.noResults(question.text)} />
   }
 
   let askButton: ReactNode = null
@@ -720,11 +729,21 @@ function WaitingRows({ isShown }: WaitingRowsProps) {
   )
 }
 
-function WaitingWays() {
+interface WaitingWaysProps {
+  label: string
+}
+
+function WaitingWays({ label }: WaitingWaysProps) {
   const looks = useLooks(describeLooks)
 
   return (
-    <View aria-hidden={true} style={looks.waitingWays}>
+    <View
+      accessible={true}
+      aria-busy={true}
+      aria-label={label}
+      role="status"
+      style={looks.waitingWays}
+    >
       <Skeleton entrance="fade" style={looks.waitingLine} />
       <Skeleton entrance="fade" style={looks.waitingWay} />
     </View>

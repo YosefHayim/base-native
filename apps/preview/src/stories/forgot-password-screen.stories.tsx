@@ -84,6 +84,59 @@ async function showLostConnection({ canvas, userEvent }: PlayStep) {
   await expect(canvas.getByRole('textbox')).toHaveValue(copy.email)
 }
 
+const links = { sent: 0 }
+
+async function sendTwoLinks() {
+  if (links.sent == 2) {
+    return refuseLink()
+  }
+
+  links.sent += 1
+
+  return undefined
+}
+
+// The news stands under the title, once good and once bad.
+async function keepTheTitleInItsPlace({ args, canvas, userEvent }: PlayStep) {
+  links.sent = 0
+  await userEvent.click(canvas.getByRole('button', { name: SEND }))
+
+  const title = await canvas.findByRole('heading', { name: 'Check your email' })
+
+  // Nobody presses before the first drawing is measured.
+  await wait(100)
+
+  const titleTop = title.getBoundingClientRect().top
+
+  moveClock(HALF_A_MINUTE)
+  await userEvent.click(
+    await canvas.findByRole('button', { name: 'Send it again' }, LONG_WAIT),
+  )
+  await canvas.findByText('Sent once more')
+  expect(title.getBoundingClientRect().top).toBeCloseTo(titleTop, 0)
+
+  moveClock(2 * HALF_A_MINUTE)
+  await userEvent.click(
+    await canvas.findByRole('button', { name: 'Send it again' }, LONG_WAIT),
+  )
+  await canvas.findAllByText(copy.tooManyTries)
+  moveClock(0)
+  expect(args.onSend).toHaveBeenCalledTimes(3)
+  expect(title.getBoundingClientRect().top).toBeCloseTo(titleTop, 0)
+}
+
+// By hand, because Storybook reads the clock itself for every call of a spy.
+function moveClock(milliseconds: number) {
+  Date.now = function readMovedClock() {
+    const realTime = performance.timeOrigin + performance.now()
+
+    return Math.round(realTime) + milliseconds
+  }
+}
+
+const HALF_A_MINUTE = 31 * 1000
+const LONG_WAIT = { timeout: 4000 }
+
 function wait(milliseconds: number) {
   return new Promise(function startWaiting(finishWaiting) {
     setTimeout(finishWaiting, milliseconds)
@@ -96,6 +149,14 @@ const NO_CONNECTION_WORDS =
   'That didn’t go through. Check your connection and try again.'
 
 export const AskForLink: Story = { play: askForLink }
+
+export const SendAgainTwice: Story = {
+  args: {
+    defaultEmail: copy.email,
+    onSend: fn(sendTwoLinks),
+  },
+  play: keepTheTitleInItsPlace,
+}
 
 export const MistypedEmail: Story = { play: repairMistypedEmail }
 
