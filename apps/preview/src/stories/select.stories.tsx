@@ -20,16 +20,12 @@ type Story = StoryObj<typeof meta>
 
 type PlayStep = Parameters<NonNullable<Story['play']>>[0]
 
-function namesThePlaceholder(accessibleName: string) {
-  return accessibleName.includes(copy.placeholder)
-}
-
 function namesTheApple(accessibleName: string) {
   return accessibleName.includes(copy.apple)
 }
 
 async function pickApple({ canvas, userEvent }: PlayStep) {
-  const trigger = canvas.getByRole('button', { name: namesThePlaceholder })
+  const trigger = canvas.getByRole('button', { name: copy.fruitLabel })
 
   await userEvent.click(trigger)
 
@@ -37,9 +33,9 @@ async function pickApple({ canvas, userEvent }: PlayStep) {
 
   await userEvent.click(apple)
 
-  await expect(
-    canvas.getByRole('button', { name: namesTheApple }),
-  ).toBeVisible()
+  await expect(trigger).toHaveAccessibleName(
+    `${copy.fruitLabel}, ${copy.apple}`,
+  )
 }
 
 export const ItemAligned: Story = {

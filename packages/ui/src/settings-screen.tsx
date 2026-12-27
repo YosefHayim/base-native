@@ -1,0 +1,307 @@
+import { type ReactNode, useState } from 'react'
+import {
+  Pressable,
+  type PressableStateCallbackType,
+  type StyleProp,
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
+  type ViewStyle,
+} from 'react-native'
+
+import { Icon } from './icon'
+import { ScreenFrame, type ScreenInsets } from './screen-frame'
+import { ScreenPicture } from './screen-picture'
+import { ScreenRowArrow, ScreenRowGroup } from './screen-row'
+import {
+  countSettings,
+  findSettings,
+  type SettingsGroup,
+} from './settings-rows'
+import { SettingsScreenRow } from './settings-screen-row'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks, useTheme } from './theme-provider'
+import { useRightToLeft } from './use-right-to-left'
+
+export type { SettingsGroup, SettingsRow } from './settings-rows'
+
+export interface SettingsWords {
+  back: string
+  title: string
+  search: string
+  clearSearch: string
+  // {searched} becomes what was typed.
+  nothingFound: string
+  failed: string
+}
+
+const DEFAULT_WORDS: SettingsWords = {
+  back: 'Back',
+  title: 'Settings',
+  search: 'Search settings',
+  clearSearch: 'Clear search',
+  nothingFound: 'Nothing here is called “{searched}”',
+  failed: "That didn't go through. Check your connection and try again.",
+}
+
+export interface SettingsPerson {
+  name: string
+  // Such as an email, so people know which account they are in.
+  line?: string
+  // A photo of any size, cut round. Without it, the name gets its own drawing.
+  picture?: ReactNode
+  onPress?: () => void
+}
+
+interface SettingsScreenProps {
+  groups: readonly SettingsGroup[]
+  person?: SettingsPerson
+  // Stands at the very end, such as Version 4.2.
+  version?: string
+  words?: Partial<SettingsWords>
+  picture?: ReactNode
+  insets?: ScreenInsets
+  style?: StyleProp<ViewStyle>
+  onBack?: (() => void) | undefined
+}
+
+// With fewer rows, looking is faster than typing.
+const ROWS_THAT_NEED_SEARCH = 9
+
+export function SettingsScreen({
+  groups,
+  person,
+  version,
+  words: ownWords,
+  picture,
+  insets,
+  style,
+  onBack,
+}: SettingsScreenProps) {
+  const words = { ...DEFAULT_WORDS, ...ownWords }
+  const looks = useLooks(describeLooks)
+  const [searched, setSearched] = useState('')
+
+  const needsSearch = countSettings(groups) >= ROWS_THAT_NEED_SEARCH
+  const isSearching = searched.trim() != ''
+  const shownGroups = findSettings(groups, searched)
+
+  return (
+    <ScreenFrame
+      backLabel={words.back}
+      insets={insets}
+      picture={picture}
+      style={style}
+      title={words.title}
+      onBack={onBack}
+    >
+      {needsSearch && (
+        <SettingsSearch
+          searched={searched}
+          words={words}
+          onChange={setSearched}
+        />
+      )}
+
+      {person != null && isSearching == false && <PersonRow person={person} />}
+
+      {shownGroups.map(function drawGroup(group) {
+        return (
+          <ScreenRowGroup key={group.id} note={group.note} title={group.title}>
+            {group.rows.map(function drawRow(row) {
+              return (
+                <SettingsScreenRow
+                  failedMessage={words.failed}
+                  isSearched={isSearching}
+                  key={row.id}
+                  row={row}
+                />
+              )
+            })}
+          </ScreenRowGroup>
+        )
+      })}
+
+      <View accessibilityLiveRegion="polite">
+        {shownGroups.length == 0 && isSearching && (
+          <Text style={looks.quietWords}>
+            {words.nothingFound.split('{searched}').join(searched.trim())}
+          </Text>
+        )}
+      </View>
+
+      {version != null && isSearching == false && (
+        <Text
+          selectable={true}
+          style={[looks.version, { paddingBottom: insets?.bottom }]}
+        >
+          {version}
+        </Text>
+      )}
+    </ScreenFrame>
+  )
+}
+
+interface SettingsSearchProps {
+  searched: string
+  words: SettingsWords
+  onChange: (searched: string) => void
+}
+
+function SettingsSearch({ searched, words, onChange }: SettingsSearchProps) {
+  const theme = useTheme()
+  const looks = useLooks(describeLooks)
+  const isRightToLeft = useRightToLeft()
+
+  function clearSearch() {
+    onChange('')
+  }
+
+  return (
+    <View style={looks.search}>
+      <Icon
+        color={theme.mutedForeground}
+        height={20}
+        name="search"
+        width={20}
+      />
+      <TextInput
+        accessibilityLabel={words.search}
+        autoCapitalize="none"
+        autoCorrect={false}
+        inputMode="search"
+        placeholder={words.search}
+        placeholderTextColor={theme.mutedForeground}
+        returnKeyType="search"
+        style={[looks.searchInput, isRightToLeft && looks.searchFromTheRight]}
+        value={searched}
+        onChangeText={onChange}
+      />
+      {searched != '' && (
+        <Pressable
+          accessibilityLabel={words.clearSearch}
+          accessibilityRole="button"
+          style={looks.clear}
+          onPress={clearSearch}
+        >
+          <Icon
+            color={theme.mutedForeground}
+            height={18}
+            name="close"
+            width={18}
+          />
+        </Pressable>
+      )}
+    </View>
+  )
+}
+
+interface PersonRowProps {
+  person: SettingsPerson
+}
+
+function PersonRow({ person }: PersonRowProps) {
+  const looks = useLooks(describeLooks)
+
+  const inside = (
+    <>
+      <View aria-hidden>
+        <ScreenPicture name={person.name} picture={person.picture} side={56} />
+      </View>
+      <View style={looks.personWords}>
+        <Text style={looks.personName}>{person.name}</Text>
+        {person.line != null && (
+          <Text style={looks.quietWords}>{person.line}</Text>
+        )}
+      </View>
+    </>
+  )
+
+  if (person.onPress == null) {
+    return <View style={looks.person}>{inside}</View>
+  }
+
+  function pickPersonLook({ pressed }: PressableStateCallbackType) {
+    return [looks.person, pressed && looks.pressed]
+  }
+
+  return (
+    <Pressable
+      accessibilityLabel={person.name}
+      accessibilityRole="button"
+      style={pickPersonLook}
+      onPress={person.onPress}
+    >
+      {inside}
+      <ScreenRowArrow />
+    </Pressable>
+  )
+}
+
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    search: {
+      minHeight: 48,
+      flexDirection: 'row',
+      alignItems: 'center',
+      paddingStart: 14,
+      borderRadius: theme.radiusLarge,
+      borderCurve: 'continuous',
+      backgroundColor: theme.accent,
+    },
+    searchInput: {
+      flex: 1,
+      minHeight: 48,
+      paddingHorizontal: 10,
+      color: theme.foreground,
+      // A smaller size makes Safari on iPhone zoom into the field.
+      fontSize: 16,
+      outlineStyle: 'solid',
+      outlineWidth: 0,
+    },
+    searchFromTheRight: {
+      textAlign: 'right',
+    },
+    clear: {
+      width: 44,
+      height: 48,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    person: {
+      minHeight: 64,
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 14,
+    },
+    pressed: {
+      opacity: 0.55,
+    },
+    personWords: {
+      flex: 1,
+      gap: 2,
+    },
+    personName: {
+      color: theme.foreground,
+      fontSize: 18,
+      fontWeight: '600',
+      letterSpacing: -0.2,
+      lineHeight: 24,
+    },
+    quietWords: {
+      color: theme.mutedForeground,
+      fontSize: 15,
+      lineHeight: 21,
+    },
+    version: {
+      color: theme.mutedForeground,
+      fontSize: 13,
+      lineHeight: 18,
+    },
+  })
+
+  return looks
+}
+
+prepareLooks(describeLooks)

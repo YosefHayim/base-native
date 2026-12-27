@@ -1,0 +1,30 @@
+import { ForgotPasswordScreen } from 'base-native/forgot-password-screen'
+
+import copy from '@/copy/forgot-password-screen.json'
+
+import { exampleApp, listAnswers } from '../example-app'
+import { createPlayground } from '../playground-section/playground'
+
+const refuseManyTries = exampleApp.saysNo({ message: copy.tooManyTries })
+
+export const forgotPasswordScreenPlayground = createPlayground({
+  control: ForgotPasswordScreen,
+  apiRows: copy.api,
+  importsByPath: {
+    'base-native/forgot-password-screen': { ForgotPasswordScreen },
+  },
+  isScreen: true,
+  start: (
+    <ForgotPasswordScreen
+      autoFocus={false}
+      defaultEmail={copy.mistypedEmail}
+      onBack={exampleApp.opensAnotherScreen}
+      onSend={exampleApp.saysYes}
+    />
+  ),
+  leavesOut: ['autoFocus'],
+  kinds: {
+    onSend: { type: 'examples', examples: listAnswers(refuseManyTries) },
+    onBack: { type: 'handler', handler: exampleApp.opensAnotherScreen },
+  },
+})

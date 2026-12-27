@@ -21,6 +21,7 @@ import {
 } from 'react-native'
 
 import { useDirection } from './direction'
+import { useLocale } from './locale'
 import { ChevronLeftMark, ChevronRightMark } from './marks'
 import { canUseNativeDriver } from './native-driver'
 import type { Theme } from './theme'
@@ -103,7 +104,7 @@ export function WeekStrip({
   minDate,
   maxDate,
   weekStartsOn = 1,
-  locale,
+  locale: ownLocale,
   previousLabel = 'Previous week',
   nextLabel = 'Next week',
   todayLabel = 'today',
@@ -111,6 +112,7 @@ export function WeekStrip({
 }: WeekStripProps) {
   const theme = useTheme()
   const looks = useLooks(describeLooks)
+  const locale = useLocale(ownLocale)
   const isRightToLeft = useDirection() == 'rtl'
   const isMotionReduced = useReducedMotion()
 

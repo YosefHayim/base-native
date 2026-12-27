@@ -61,6 +61,12 @@ function listTriedValues({ kind }: Setting): unknown[] {
     case 'number':
       return [kind.least, kind.most]
 
+    case 'examples':
+      return Object.values(kind.examples)
+
+    case 'handler':
+      return [kind.handler, undefined]
+
     default:
       return []
   }

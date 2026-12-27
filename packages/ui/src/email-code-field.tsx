@@ -1,0 +1,239 @@
+import { type Ref, useEffect, useState } from 'react'
+import {
+  Animated,
+  Platform,
+  StyleSheet,
+  Text,
+  TextInput,
+  type TextInputInstance,
+  View,
+  type ViewStyle,
+} from 'react-native'
+
+import { canUseNativeDriver } from './native-driver'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks, useTheme } from './theme-provider'
+import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+
+interface EmailCodeFieldProps {
+  autoFocus: boolean
+  label: string
+  code: string
+  codeLength: number
+  isWrong: boolean
+  // The strokes close into one line while the code is being checked.
+  isClosed: boolean
+  // Every new number moves the digits gently from side to side once.
+  wrongCount: number
+  ref?: Ref<TextInputInstance>
+  onType: (typed: string) => void
+}
+
+interface CodeDigitProps {
+  digit: string
+  isNext: boolean
+  isWrong: boolean
+}
+
+export function EmailCodeField({
+  autoFocus,
+  label,
+  code,
+  codeLength,
+  isWrong,
+  isClosed,
+  wrongCount,
+  ref,
+  onType,
+}: EmailCodeFieldProps) {
+  const theme = useTheme()
+  const looks = useLooks(describeLooks)
+  const isMotionReduced = useReducedMotion()
+  const [isFocused, setIsFocused] = useState(false)
+  const [closing] = useState(makeRestingValue)
+  const [shake] = useState(makeRestingValue)
+
+  useEffect(
+    function closeStrokes() {
+      Animated.timing(closing, {
+        toValue: Number(isClosed),
+        duration: pickMotionMilliseconds(isMotionReduced, 260),
+        useNativeDriver: canUseNativeDriver(),
+      }).start()
+    },
+    [closing, isClosed, isMotionReduced],
+  )
+
+  useEffect(
+    function moveWhenWrong() {
+      if (wrongCount == 0 || isMotionReduced) {
+        return
+      }
+
+      shake.setValue(0)
+      Animated.timing(shake, {
+        toValue: 1,
+        duration: 380,
+        useNativeDriver: canUseNativeDriver(),
+      }).start()
+    },
+    [isMotionReduced, shake, wrongCount],
+  )
+
+  const shakeMove = shake.interpolate({
+    inputRange: [0, 0.2, 0.45, 0.7, 1],
+    outputRange: [0, -8, 6, -3, 0],
+  })
+  const places = Array.from({ length: codeLength }).keys()
+
+  return (
+    <View dir="ltr" style={[looks.field, PHONE_DIRECTION]}>
+      <Animated.View
+        aria-hidden
+        importantForAccessibility="no-hide-descendants"
+        style={[looks.digits, { transform: [{ translateX: shakeMove }] }]}
+      >
+        {[...places].map(function showDigit(place) {
+          return (
+            <CodeDigit
+              digit={code.charAt(place)}
+              isNext={isFocused && place == code.length}
+              isWrong={isWrong}
+              key={place}
+            />
+          )
+        })}
+
+        <Animated.View style={[looks.closedLine, { opacity: closing }]} />
+      </Animated.View>
+
+      {/* One real field over the digits, so a paste and the code from the email work. */}
+      <TextInput
+        accessibilityLabel={label}
+        aria-invalid={isWrong}
+        autoComplete="one-time-code"
+        autoCorrect={false}
+        autoFocus={autoFocus}
+        caretHidden
+        inputMode="numeric"
+        ref={ref}
+        selectionColor={theme.transparent}
+        style={looks.unseenField}
+        textContentType="oneTimeCode"
+        underlineColorAndroid={theme.transparent}
+        value={code}
+        onBlur={function leave() {
+          setIsFocused(false)
+        }}
+        onChangeText={onType}
+        onFocus={function enter() {
+          setIsFocused(true)
+        }}
+      />
+    </View>
+  )
+}
+
+function CodeDigit({ digit, isNext, isWrong }: CodeDigitProps) {
+  const looks = useLooks(describeLooks)
+  const isFilled = digit != ''
+
+  return (
+    <View style={looks.place}>
+      <View style={looks.digitRoom}>
+        {isFilled && <Text style={looks.digit}>{digit}</Text>}
+        {isNext && <View style={looks.caret} />}
+      </View>
+
+      <View
+        style={[
+          looks.stroke,
+          (isFilled || isNext) && looks.strokeStrong,
+          isWrong && looks.strokeWrong,
+        ]}
+      />
+    </View>
+  )
+}
+
+function makeRestingValue() {
+  return new Animated.Value(0)
+}
+
+// A code is read from the left in every language. A phone reads this from the
+// style, a browser from dir.
+function pickPhoneDirection(): ViewStyle | null {
+  if (Platform.OS == 'web') {
+    return null
+  }
+
+  return { direction: 'ltr' }
+}
+
+const PHONE_DIRECTION = pickPhoneDirection()
+
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    field: {
+      width: '100%',
+    },
+    digits: {
+      flexDirection: 'row',
+      gap: 10,
+    },
+    place: {
+      flex: 1,
+      height: 60,
+      justifyContent: 'flex-end',
+    },
+    digitRoom: {
+      flex: 1,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    digit: {
+      color: theme.foreground,
+      fontSize: 36,
+      fontWeight: '600',
+      fontVariant: ['tabular-nums'],
+      lineHeight: 44,
+    },
+    caret: {
+      width: 2,
+      height: 34,
+      borderRadius: 1,
+      backgroundColor: theme.foreground,
+    },
+    stroke: {
+      height: 2,
+      borderRadius: 1,
+      backgroundColor: theme.input,
+    },
+    strokeStrong: {
+      backgroundColor: theme.foreground,
+    },
+    strokeWrong: {
+      backgroundColor: theme.destructive,
+    },
+    // Fills the gaps between the strokes.
+    closedLine: {
+      position: 'absolute',
+      right: 0,
+      bottom: 0,
+      left: 0,
+      height: 2,
+      borderRadius: 1,
+      backgroundColor: theme.foreground,
+    },
+    unseenField: {
+      ...StyleSheet.absoluteFill,
+      opacity: 0,
+      // A smaller size makes Safari on iPhone zoom into the field.
+      fontSize: 16,
+    },
+  })
+
+  return looks
+}
+
+prepareLooks(describeLooks)

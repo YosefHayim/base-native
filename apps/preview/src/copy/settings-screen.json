@@ -1,0 +1,155 @@
+{
+  "person": { "name": "Noa Levi", "line": "noa.levi@example.com" },
+  "version": "Kiln 4.2",
+  "refused": "Turn on notifications for Kiln in your phone's settings first",
+  "groups": {
+    "look": "Look and language",
+    "news": "Notifications",
+    "newsNote": "We never write between 21:00 and 8:00.",
+    "privacy": "Privacy",
+    "account": "Account"
+  },
+  "appearance": {
+    "title": "Appearance",
+    "choices": [
+      { "id": "phone", "label": "Same as my phone" },
+      { "id": "light", "label": "Light" },
+      { "id": "dark", "label": "Dark" }
+    ]
+  },
+  "language": {
+    "title": "Language",
+    "choices": [
+      { "id": "en", "label": "English" },
+      { "id": "de", "label": "Deutsch" },
+      { "id": "he", "label": "עברית" }
+    ]
+  },
+  "firing": {
+    "title": "When a firing ends",
+    "line": "Also when the kiln stops early"
+  },
+  "summary": { "title": "Weekly summary", "alsoCalled": ["email"] },
+  "sound": { "title": "Sound" },
+  "visible": {
+    "title": "Show my pieces to everyone",
+    "line": "Off: only people you invite"
+  },
+  "faceId": { "title": "Open with Face ID" },
+  "password": { "title": "Password", "value": "Changed in May" },
+  "storage": { "title": "Space used", "value": "1.2 of 5 GB" },
+  "signOut": "Sign out",
+  "deleteAccount": "Delete account",
+  "searched": "dark",
+  "searchedNothing": "unicorn",
+  "german": {
+    "title": "Einstellungen",
+    "search": "Einstellungen durchsuchen"
+  },
+  "withoutPerson": "Nobody",
+  "title": "Settings screen",
+  "description": "Every setting as one row of data: switches, choices, links and facts. With nine rows or more a search appears, and it finds the choices inside a row too.",
+  "hint": "Search for dark and choose it: the phone follows. Sound says no and goes back by itself. Your name, the password, sign out and delete all open.",
+  "states": {
+    "choice": "Choosing",
+    "choiceLine": "The choices open in place, without a new screen",
+    "search": "Searching",
+    "searchLine": "“dark” finds Appearance and opens it",
+    "refused": "Your app says no",
+    "refusedLine": "The switch goes back and the row says why",
+    "waiting": "Waiting",
+    "waitingLine": "The switch moves at once, before the answer",
+    "nothing": "Nothing found",
+    "nothingLine": "Says what was searched for",
+    "few": "Only a few rows",
+    "fewLine": "Below nine rows, there is no search"
+  },
+  "installCommand": "npx base-native add settings-screen",
+  "manualImport": "import { SettingsScreen } from 'base-native/settings-screen'",
+  "codeSample": "import { SettingsScreen } from 'base-native/settings-screen'\nimport { useSafeAreaInsets } from 'react-native-safe-area-context'\n\nexport function SettingsPage() {\n  const insets = useSafeAreaInsets()\n  const { appearance, setAppearance, hasSummary, saveSummary } = useSettings()\n\n  return (\n    <SettingsScreen\n      groups={[\n        {\n          id: 'general',\n          title: 'General',\n          rows: [\n            {\n              kind: 'choice',\n              id: 'appearance',\n              title: 'Appearance',\n              icon: 'moon',\n              choices: [\n                { id: 'light', label: 'Light' },\n                { id: 'dark', label: 'Dark' },\n              ],\n              chosenId: appearance,\n              onChoose: setAppearance,\n            },\n            {\n              kind: 'switch',\n              id: 'summary',\n              title: 'Weekly summary',\n              icon: 'mail',\n              checked: hasSummary,\n              onChange: saveSummary,\n            },\n          ],\n        },\n      ]}\n      insets={insets}\n      version=\"Version 4.2\"\n      onBack={router.back}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "groups",
+      "kind": "readonly SettingsGroup[]",
+      "notes": "{ id, title, note, rows }. The note stands under the rows. Required."
+    },
+    {
+      "name": "person",
+      "kind": "SettingsPerson",
+      "notes": "{ name, line, picture, onPress }: whose settings these are. The picture can have any size and is cut round at 56."
+    },
+    {
+      "name": "version",
+      "kind": "string",
+      "notes": "Stands at the very end. Can be copied."
+    },
+    {
+      "name": "onBack",
+      "kind": "() => void",
+      "notes": "Shows the back button."
+    },
+    {
+      "name": "words",
+      "kind": "Partial<SettingsWords>",
+      "notes": "Every text that is not in a row. English by default."
+    },
+    {
+      "name": "picture",
+      "kind": "ReactNode",
+      "notes": "Stands above the title, such as your logo."
+    },
+    {
+      "name": "insets",
+      "kind": "ScreenInsets",
+      "notes": "{ top, bottom }: what the camera and the home line cover."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside of the screen."
+    },
+    {
+      "name": "SettingsRow every row",
+      "kind": "{ id, title, line?, icon?, alsoCalled? }",
+      "notes": "alsoCalled holds other words that the search finds."
+    },
+    {
+      "name": "SettingsRow kind: 'switch'",
+      "kind": "{ checked, onChange(checked) }",
+      "notes": "Return { message } to say no: the switch goes back and the row shows the message."
+    },
+    {
+      "name": "SettingsRow kind: 'choice'",
+      "kind": "{ choices, chosenId, onChoose(choiceId) }",
+      "notes": "A choice is { id, label, line }. onChoose can say no too."
+    },
+    {
+      "name": "SettingsRow kind: 'link'",
+      "kind": "{ value?, onPress }",
+      "notes": "Opens another screen, so it has an arrow."
+    },
+    {
+      "name": "SettingsRow kind: 'action'",
+      "kind": "{ onPress }",
+      "notes": "Does something right here, such as Sign out."
+    },
+    {
+      "name": "SettingsRow kind: 'value'",
+      "kind": "{ value }",
+      "notes": "Only shows something."
+    },
+    {
+      "name": "SettingsRow kind: 'danger'",
+      "kind": "{ onPress }",
+      "notes": "Red, for what can't be undone."
+    }
+  ],
+  "words": {
+    "back": "Spoken for the back button. Default Back.",
+    "title": "Default Settings.",
+    "search": "Default Search settings.",
+    "clearSearch": "Spoken for the cross. Default Clear search.",
+    "nothingFound": "{searched} becomes what was typed. Default Nothing here is called “{searched}”.",
+    "failed": "Shown when your app throws. Default That didn't go through. Check your connection and try again."
+  }
+}

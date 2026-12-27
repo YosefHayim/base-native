@@ -10,7 +10,7 @@ import { usePageTheme } from '@/docs/use-page-theme'
 import { WindowBox } from '@/docs/window-box'
 import type { WindowLook } from '@/docs/window-look'
 
-interface ThemeChoices {
+export interface ThemeChoices {
   brand: string
   corners: Corners
 }

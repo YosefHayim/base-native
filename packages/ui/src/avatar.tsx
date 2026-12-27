@@ -18,10 +18,16 @@ import {
 
 import { AvatarDrawing, type AvatarDrawingFamily } from './avatar-drawing'
 import { Entrance, type EntrancePreset } from './entrance'
+import {
+  describePresenceInEnglish,
+  type Presence,
+  PresenceMark,
+} from './presence-mark'
 import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
+import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
 export type { AvatarDrawingFamily } from './avatar-drawing'
+export type { Presence } from './presence-mark'
 
 type AvatarSize = 'md' | 'sm' | 'lg' | 'xl'
 
@@ -32,6 +38,9 @@ interface AvatarProps {
   children?: ReactNode
   style?: StyleProp<ViewStyle>
   size?: AvatarSize
+  presence?: Presence
+  // Said after the name, in place of the English word.
+  presenceLabel?: string
   entrance?: EntrancePreset
 }
 
@@ -135,9 +144,12 @@ export function Avatar({
   children,
   style,
   size = 'md',
+  presence,
+  presenceLabel,
   entrance = 'rise',
 }: AvatarProps) {
   const looks = useLooks(describeLooks)
+  const theme = useTheme()
   const chosenSize = pickAvatarPlate(size, looks)
   const avatarLook = joinViewLook([looks.avatar, chosenSize], style)
 
@@ -149,11 +161,23 @@ export function Avatar({
     avatarRole = 'img'
   }
 
+  let spokenName = name
+  let spokenPresence: string | undefined
+
+  if (presence != null) {
+    spokenPresence = presenceLabel ?? describePresenceInEnglish(presence)
+  }
+
+  if (name != null && spokenPresence != null) {
+    spokenName = `${name}, ${spokenPresence}`
+    spokenPresence = undefined
+  }
+
   // The drawing lies at the bottom, so a photo or letters cover it.
   return (
     <SharedAvatarSize.Provider value={size}>
       <Entrance preset={entrance} style={[looks.avatar, chosenSize]}>
-        <View aria-label={name} role={avatarRole} style={avatarLook}>
+        <View aria-label={spokenName} role={avatarRole} style={avatarLook}>
           {name != null && (
             <View style={looks.drawing}>
               <AvatarDrawing
@@ -165,6 +189,15 @@ export function Avatar({
           )}
           {children}
           <View style={looks.ring} />
+          {presence != null && (
+            <PresenceMark
+              label={spokenPresence}
+              presence={presence}
+              ringWidth={theme.switchInset}
+              side={readPresenceSide(size)}
+              style={[looks.presence, readPresencePlace(size, theme)]}
+            />
+          )}
         </View>
       </Entrance>
     </SharedAvatarSize.Provider>
@@ -393,6 +426,10 @@ function describeLooks(theme: Theme) {
       borderColor: theme.background,
       borderWidth: theme.switchInset,
     },
+    presence: {
+      position: 'absolute',
+      zIndex: badgeLayer,
+    },
     // A larger circle curves further away from its corner.
     extraLargeBadge: {
       bottom: 5,
@@ -443,6 +480,33 @@ export function pickAvatarSize(size: AvatarSize, theme: Theme): number {
     case 'xl':
       return theme.controlHeightLarge * 2
   }
+}
+
+function readPresenceSide(size: AvatarSize): number {
+  switch (size) {
+    case 'sm':
+      return 8
+
+    case 'md':
+      return 9
+
+    case 'lg':
+      return 11
+
+    case 'xl':
+      return 16
+  }
+}
+
+// The middle of the mark lies on the edge of the circle, halfway between its
+// lowest point and its side.
+function readPresencePlace(size: AvatarSize, theme: Theme): ViewStyle {
+  const avatarRadius = pickAvatarSize(size, theme) / CIRCLE_DIVISOR
+  const edgeFromCorner = avatarRadius * (1 - Math.SQRT1_2)
+  const markRadius = readPresenceSide(size) / 2 + theme.switchInset
+  const place = edgeFromCorner - markRadius
+
+  return { bottom: place, end: place }
 }
 
 function joinViewLook(

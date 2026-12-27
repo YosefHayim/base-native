@@ -1,0 +1,69 @@
+{
+  "title": "Loading cover",
+  "description": "Covers a card or a whole screen while something runs. Presses stop at once, but the cover only shows when it takes a moment, so a fast answer never flashes.",
+  "showcaseRoute": "Vienna to Lisbon",
+  "showcaseDay": "Friday, March 12, 2027",
+  "showcaseLeaves": "Leaves",
+  "showcaseLands": "Lands",
+  "showcaseSeat": "Seat",
+  "showcaseSeatValue": "14A",
+  "showcaseMorningLeaves": "09:40",
+  "showcaseMorningLands": "12:25",
+  "showcaseEveningLeaves": "18:15",
+  "showcaseEveningLands": "21:00",
+  "showcaseTakeEvening": "Take the evening flight",
+  "showcaseTakeMorning": "Back to the morning flight",
+  "showcaseBusy": "Changing your flight",
+  "sampleTitle": "Sales today",
+  "sampleAmount": "€1,284",
+  "sampleNewAmount": "€1,310",
+  "sampleLine": "38 orders",
+  "sampleRefresh": "Refresh",
+  "sampleLabel": "Counting the sales",
+  "timeTitle": "Slow and fast",
+  "timeNote": "Press Refresh. The left one takes two seconds. The right one answers in a fifth of a second and changes without a cover.",
+  "slowName": "Two seconds",
+  "slowApi": "busy",
+  "fastName": "A fifth of a second",
+  "fastApi": "busy\ndelay={300}",
+  "placeTitle": "Small and still busy",
+  "placeNote": "Nothing is drawn over the content, so every shape keeps its corners and its size.",
+  "rowName": "A short row",
+  "rowApi": "label",
+  "rowWords": "Backup from March 9, 2027",
+  "rowLabel": "Restoring",
+  "roundName": "A round picture",
+  "roundApi": "label",
+  "roundLabel": "Uploading",
+  "roundPerson": "Maya Levin",
+  "installCommand": "npx base-native add loading-cover",
+  "manualImport": "import { LoadingCover } from 'base-native/loading-cover'",
+  "codeSample": "import { Button } from 'base-native/button'\nimport { LoadingCover } from 'base-native/loading-cover'\nimport { useState } from 'react'\n\nexport function SalesCard() {\n  const [isCounting, setIsCounting] = useState(false)\n\n  async function countSales() {\n    setIsCounting(true)\n    await fetch('https://example.com/sales')\n    setIsCounting(false)\n  }\n\n  return (\n    <LoadingCover busy={isCounting} label=\"Counting the sales\">\n      <Button label=\"Refresh\" onPress={countSales} />\n    </LoadingCover>\n  )\n}",
+  "api": [
+    {
+      "name": "children",
+      "kind": "ReactNode",
+      "notes": "What is covered: a card, a form or a whole screen. It keeps its size."
+    },
+    {
+      "name": "busy",
+      "kind": "boolean",
+      "notes": "Required. While true nothing inside can be pressed, by finger, keyboard or screen reader. Once the cover shows, it stays at least half a second."
+    },
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "What is happening. Shown beside the spinner and said by a screen reader. Required."
+    },
+    {
+      "name": "delay",
+      "kind": "number",
+      "notes": "Default 300. Milliseconds until the cover shows."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Styles the outside. Give it flex: 1 around a whole screen."
+    }
+  ]
+}

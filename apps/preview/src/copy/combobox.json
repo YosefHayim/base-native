@@ -61,6 +61,21 @@
       "notes": "Default rise. Plays when it mounts."
     },
     {
+      "name": "ComboboxInput label",
+      "kind": "string",
+      "notes": "What a screen reader says. Nothing is shown."
+    },
+    {
+      "name": "ComboboxInput openLabel",
+      "kind": "string",
+      "notes": "What a screen reader says for the arrow. Default Show choices."
+    },
+    {
+      "name": "ComboboxInput clearLabel",
+      "kind": "string",
+      "notes": "What a screen reader says for the cross. Default Clear."
+    },
+    {
       "name": "ComboboxInput children",
       "kind": "ReactNode",
       "notes": "What the control draws."
@@ -201,6 +216,11 @@
       "notes": "Extra layout on the root."
     },
     {
+      "name": "ComboboxChip removeLabel",
+      "kind": "string",
+      "notes": "What a screen reader says for the cross on a chip. Default Remove and the chip."
+    },
+    {
       "name": "ComboboxChip children",
       "kind": "ReactNode",
       "notes": "What the control draws."
@@ -216,6 +236,11 @@
       "notes": "Extra layout on the root."
     },
     {
+      "name": "ComboboxChipsInput label",
+      "kind": "string",
+      "notes": "What a screen reader says. Nothing is shown."
+    },
+    {
       "name": "ComboboxChipsInput placeholder",
       "kind": "string",
       "notes": "Grey hint shown while the field is empty."
@@ -224,6 +249,11 @@
       "name": "ComboboxChipsInput style",
       "kind": "StyleProp<TextStyle>",
       "notes": "Extra layout on the root."
+    },
+    {
+      "name": "ComboboxTrigger label",
+      "kind": "string",
+      "notes": "What a screen reader says before the choice. Nothing is shown."
     },
     {
       "name": "ComboboxTrigger children",

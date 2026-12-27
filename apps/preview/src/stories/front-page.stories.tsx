@@ -1,7 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { expect, spyOn, waitFor } from 'storybook/test'
+import { createTheme } from 'base-native/theme'
+import { expect, spyOn, waitFor, within } from 'storybook/test'
 
 import copy from '@/copy/home.json'
+import { Facts } from '@/home/facts'
+import { firstThemeChoices } from '@/home/theme-bar'
 import { HomeScreen } from '@/pages/home-screen'
 
 const meta = {
@@ -17,6 +20,12 @@ type PlayStep = Parameters<NonNullable<Story['play']>>[0]
 
 const COBALT = 'rgb(43, 80, 226)'
 const FERN = 'rgb(28, 122, 77)'
+
+const factsTheme = createTheme(firstThemeChoices)
+
+function showFacts() {
+  return <Facts choices={firstThemeChoices} shownTheme={factsTheme} />
+}
 
 async function restylesTheComponents({ canvas, userEvent }: PlayStep) {
   const bookStay = await canvas.findByRole('button', { name: copy.book })
@@ -111,6 +120,31 @@ async function movesMoneyOnEveryDevice({ canvas }: PlayStep) {
 
   moveOnIphone?.click()
   await expect(await canvas.findAllByText('€8,140')).toHaveLength(3)
+}
+
+async function keepsScenesFromScreenReaders({ canvas, userEvent }: PlayStep) {
+  const facts = await canvas.findByRole('list')
+
+  await userEvent.tab()
+  await expect(facts.contains(document.activeElement)).toBe(false)
+
+  await expect(within(facts).getAllByRole('listitem')).toHaveLength(6)
+
+  for (const role of ['slider', 'switch', 'button']) {
+    await expect(within(facts).queryAllByRole(role)).toHaveLength(0)
+
+    const sceneControls = within(facts).getAllByRole(role, { hidden: true })
+
+    for (const sceneControl of sceneControls) {
+      sceneControl.focus()
+      await expect(sceneControl).not.toHaveFocus()
+    }
+  }
+}
+
+export const AlreadyTakenCareOf: Story = {
+  render: showFacts,
+  play: keepsScenesFromScreenReaders,
 }
 
 export const ThemeBarRestylesTheComponents: Story = {

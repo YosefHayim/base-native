@@ -1,0 +1,313 @@
+import { useRef, useState } from 'react'
+import {
+  type KeyDownEvent,
+  Pressable,
+  type StyleProp,
+  StyleSheet,
+  Text,
+  View,
+  type ViewInstance,
+  type ViewStyle,
+} from 'react-native'
+
+import { Entrance, type EntrancePreset } from './entrance'
+import { FloatingPanel } from './floating-panel'
+import { ChevronDownMark } from './marks'
+import { ChosenChips } from './multi-select-chips'
+import { type MultiSelectLabels, OptionList } from './multi-select-list'
+import type { MultiSelectOption } from './multi-select-rules'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks, useTheme } from './theme-provider'
+
+interface MultiSelectProps {
+  label: string
+  options: readonly MultiSelectOption[]
+  value?: readonly string[]
+  defaultValue?: readonly string[]
+  onValueChange?: (values: readonly string[]) => void
+  placeholder?: string
+  limit?: number
+  showSearch?: boolean
+  showSelectAll?: boolean
+  disabled?: boolean
+  invalid?: boolean
+  labels?: Partial<MultiSelectLabels>
+  style?: StyleProp<ViewStyle>
+  entrance?: EntrancePreset
+}
+
+interface FieldState {
+  isDisabled: boolean
+  isInvalid: boolean
+  isOpen: boolean
+}
+
+export function MultiSelect({
+  label,
+  options,
+  value,
+  defaultValue = NOTHING_CHOSEN,
+  onValueChange,
+  placeholder = '',
+  limit,
+  showSearch = true,
+  showSelectAll = true,
+  disabled = false,
+  invalid = false,
+  labels,
+  style,
+  entrance = 'rise',
+}: MultiSelectProps) {
+  const looks = useLooks(describeLooks)
+  const theme = useTheme()
+  const frame = useRef<ViewInstance>(null)
+  const field = useRef<ViewInstance>(null)
+  const [storedValues, setStoredValues] = useState(defaultValue)
+  const [isOpen, setIsOpen] = useState(false)
+
+  const words = { ...defaultLabels, ...labels }
+  const chosenValues = value ?? storedValues
+  const chosenOptions = listChosenOptions(chosenValues, options)
+  const hasRoomForAll = limit == null || limit >= options.length
+
+  const chosenNames = chosenOptions
+    .map(function toLabel(option) {
+      return option.label
+    })
+    .join(', ')
+
+  function changeValues(nextValues: readonly string[]) {
+    setStoredValues(nextValues)
+    onValueChange?.(nextValues)
+  }
+
+  function removeValue(removedValue: string) {
+    changeValues(
+      chosenValues.filter(function isKept(chosenValue) {
+        return chosenValue != removedValue
+      }),
+    )
+  }
+
+  function toggleList() {
+    setIsOpen(isOpen == false)
+  }
+
+  function closeList() {
+    setIsOpen(false)
+    field.current?.focus()
+  }
+
+  function handleKeyDown(event: KeyDownEvent) {
+    const lastValue = chosenValues.at(-1)
+
+    switch (event.nativeEvent.key) {
+      case 'ArrowDown':
+        event.preventDefault()
+        setIsOpen(true)
+        return
+
+      case 'Escape':
+        setIsOpen(false)
+        return
+
+      case 'Backspace':
+        if (lastValue != null) {
+          removeValue(lastValue)
+        }
+    }
+  }
+
+  const fieldState = { isDisabled: disabled, isInvalid: invalid, isOpen }
+
+  // The button lies under the chips, so that each chip can have its own.
+  return (
+    <Entrance preset={entrance} style={[looks.frame, style]}>
+      <Text aria-hidden={true} style={looks.caption}>
+        {label}
+      </Text>
+
+      <View
+        ref={frame}
+        collapsable={false}
+        style={pickFieldLook(fieldState, looks)}
+      >
+        <Pressable
+          ref={field}
+          accessibilityLabel={label}
+          accessibilityRole="button"
+          accessibilityState={{ disabled, expanded: isOpen }}
+          accessibilityValue={{ text: chosenNames }}
+          disabled={disabled}
+          onKeyDown={handleKeyDown}
+          onPress={toggleList}
+          style={looks.button}
+        />
+
+        {chosenOptions.length == 0 && (
+          // On Android only a View lets a press through to the button below.
+          <View pointerEvents="none" style={looks.hintPlace}>
+            <Text numberOfLines={1} style={looks.hint}>
+              {placeholder}
+            </Text>
+          </View>
+        )}
+
+        {chosenOptions.length > 0 && (
+          <ChosenChips
+            chosenOptions={chosenOptions}
+            disabled={disabled}
+            removeLabel={words.remove}
+            onRemove={removeValue}
+          />
+        )}
+
+        <View pointerEvents="none">
+          <ChevronDownMark color={theme.mutedForeground} />
+        </View>
+      </View>
+
+      {isOpen && (
+        <FloatingPanel
+          anchorRef={frame}
+          canShrink={true}
+          leastWidth={LEAST_LIST_WIDTH}
+          onClose={closeList}
+        >
+          <OptionList
+            chosenValues={chosenValues}
+            label={label}
+            labels={words}
+            limit={limit ?? null}
+            options={options}
+            showSearch={showSearch}
+            showSelectAll={showSelectAll && hasRoomForAll}
+            onChosenChange={changeValues}
+            onClose={closeList}
+          />
+        </FloatingPanel>
+      )}
+    </Entrance>
+  )
+}
+
+const NOTHING_CHOSEN: readonly string[] = []
+
+const defaultLabels: MultiSelectLabels = {
+  search: 'Search',
+  selectAll: 'Select all',
+  clearAll: 'Clear all',
+  nothingFound: 'Nothing found',
+  chosenCount(count, limit) {
+    if (limit == null) {
+      return `${count} chosen`
+    }
+
+    return `${count} of ${limit} chosen`
+  },
+  remove(label) {
+    return `Remove ${label}`
+  },
+}
+
+// A value that the list doesn't know shows as it is, so nothing chosen hides.
+function listChosenOptions(
+  chosenValues: readonly string[],
+  options: readonly MultiSelectOption[],
+): readonly MultiSelectOption[] {
+  return chosenValues.map(function toOption(chosenValue) {
+    const knownOption = options.find(function hasValue(option) {
+      return option.value == chosenValue
+    })
+
+    return knownOption ?? { value: chosenValue, label: chosenValue }
+  })
+}
+
+const FIELD_INSET = 4
+const LEAST_LIST_WIDTH = 220
+
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    frame: {
+      width: '100%',
+      gap: theme.captionGap,
+    },
+    caption: {
+      color: theme.foreground,
+      fontSize: theme.labelSize,
+      fontWeight: '500',
+    },
+    field: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: theme.actionGap,
+      height: theme.controlHeight,
+      paddingStart: FIELD_INSET,
+      paddingEnd: theme.fieldPaddingHorizontal,
+      borderWidth: 1,
+      borderColor: theme.input,
+      borderRadius: theme.radiusMedium,
+      borderCurve: 'continuous',
+      backgroundColor: theme.background,
+    },
+    fieldOpen: {
+      borderColor: theme.ring,
+      boxShadow: [
+        {
+          offsetX: 0,
+          offsetY: 0,
+          blurRadius: 0,
+          spreadDistance: theme.focusRingWidth,
+          color: theme.focusRing,
+        },
+      ],
+    },
+    fieldInvalid: {
+      borderColor: theme.destructive,
+    },
+    fieldDisabled: {
+      opacity: theme.disabledOpacity,
+    },
+    button: {
+      ...StyleSheet.absoluteFill,
+      borderRadius: theme.radiusMedium,
+    },
+    hintPlace: {
+      flexGrow: 1,
+      flexShrink: 1,
+      paddingStart: theme.fieldPaddingHorizontal - FIELD_INSET,
+    },
+    hint: {
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+    },
+  })
+
+  return looks
+}
+
+type Looks = ReturnType<typeof describeLooks>
+
+function pickFieldLook(
+  { isDisabled, isInvalid, isOpen }: FieldState,
+  looks: Looks,
+) {
+  const fieldLook: ViewStyle[] = [looks.field]
+
+  if (isOpen) {
+    fieldLook.push(looks.fieldOpen)
+  }
+
+  if (isInvalid) {
+    fieldLook.push(looks.fieldInvalid)
+  }
+
+  if (isDisabled) {
+    fieldLook.push(looks.fieldDisabled)
+  }
+
+  return fieldLook
+}
+
+prepareLooks(describeLooks)

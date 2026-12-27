@@ -8,6 +8,9 @@ const folder = fileURLToPath(new URL('.', import.meta.url))
 // These two only shrink a little under a finger. Nothing travels.
 const CONTROLS_THAT_ONLY_SHRINK_WHEN_PRESSED = ['stepper.tsx', 'toggle.tsx']
 
+// A new page starts at its top at once. Nobody sees it scroll.
+const CONTROLS_THAT_ONLY_JUMP = ['screen-frame.tsx']
+
 // This one moves whatever a control gives it, so the control has to ask.
 const ENDLESS_MOVE_FILES = ['endless-move.tsx', 'endless-move.web.tsx']
 
@@ -42,6 +45,10 @@ const movingControls = readdirSync(folder).filter(
       CONTROLS_THAT_ONLY_SHRINK_WHEN_PRESSED.includes(fileName) ||
       ENDLESS_MOVE_FILES.includes(fileName)
     ) {
+      return false
+    }
+
+    if (CONTROLS_THAT_ONLY_JUMP.includes(fileName)) {
       return false
     }
 

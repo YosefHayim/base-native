@@ -21,7 +21,7 @@ type Story = StoryObj<typeof meta>
 type PlayStep = Parameters<NonNullable<Story['play']>>[0]
 
 async function changeThenReset({ canvas, userEvent }: PlayStep) {
-  const label = canvas.getByRole('textbox')
+  const label = canvas.getByRole('textbox', { name: 'label' })
 
   await userEvent.clear(label)
   await userEvent.type(label, 'Pay now')

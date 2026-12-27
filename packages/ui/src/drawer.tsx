@@ -11,6 +11,7 @@ import {
 } from 'react-native'
 
 import { Entrance, type EntrancePreset } from './entrance'
+import { pickBarsLook, useModalRoom } from './modal-room'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 import { useControlledOpen } from './use-controlled-open'
@@ -40,6 +41,7 @@ interface DrawerProps {
 
 interface DrawerTriggerProps {
   children: ReactNode
+  label?: string
   style?: StyleProp<ViewStyle>
 }
 
@@ -49,6 +51,7 @@ interface DrawerPortalProps {
 
 interface DrawerCloseProps {
   children: ReactNode
+  label?: string
   style?: StyleProp<ViewStyle>
 }
 
@@ -111,7 +114,7 @@ export function Drawer({
   )
 }
 
-export function DrawerTrigger({ children, style }: DrawerTriggerProps) {
+export function DrawerTrigger({ children, label, style }: DrawerTriggerProps) {
   const looks = useLooks(describeLooks)
   const drawerShared = useDrawer()
 
@@ -121,6 +124,7 @@ export function DrawerTrigger({ children, style }: DrawerTriggerProps) {
 
   return (
     <Pressable
+      accessibilityLabel={label}
       accessibilityRole="button"
       onPress={handleTriggerPress}
       style={[looks.pressable, style]}
@@ -130,7 +134,7 @@ export function DrawerTrigger({ children, style }: DrawerTriggerProps) {
   )
 }
 
-export function DrawerClose({ children, style }: DrawerCloseProps) {
+export function DrawerClose({ children, label, style }: DrawerCloseProps) {
   const looks = useLooks(describeLooks)
   const drawerShared = useDrawer()
 
@@ -140,6 +144,7 @@ export function DrawerClose({ children, style }: DrawerCloseProps) {
 
   return (
     <Pressable
+      accessibilityLabel={label}
       accessibilityRole="button"
       onPress={handleClosePress}
       style={[looks.pressable, style]}
@@ -182,6 +187,8 @@ export function DrawerContent({ children, style }: DrawerContentProps) {
   const looks = useLooks(describeLooks)
   const drawerShared = useDrawer()
   const placement = pickDrawerPlacement(drawerShared.direction, looks)
+  const room = useModalRoom()
+  const barsLook = pickBarsLook(drawerShared.direction, room)
 
   function handleRequestClose() {
     drawerShared.changeOpen(false)
@@ -190,14 +197,16 @@ export function DrawerContent({ children, style }: DrawerContentProps) {
   return (
     <Modal
       animationType="fade"
+      navigationBarTranslucent={room.coversBars}
       onRequestClose={handleRequestClose}
+      statusBarTranslucent={room.coversBars}
       transparent
       visible={drawerShared.isOpen}
     >
-      <View style={placement.frame}>
+      <View style={[placement.frame, { paddingBottom: room.keyboard }]}>
         <DrawerOverlay />
 
-        <View style={[looks.card, placement.card, style]}>
+        <View style={[looks.card, placement.card, barsLook, style]}>
           <DrawerHandle />
           {children}
         </View>

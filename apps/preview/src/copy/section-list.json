@@ -1,0 +1,196 @@
+{
+  "title": "Section list",
+  "description": "A long list in groups. Headers stick and push each other away, and letters at the side jump to a group.",
+  "showcaseTitle": "Choir",
+  "showcaseNobody": "Press someone to see their voice.",
+  "alphabet": "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+  "singers": [
+    { "id": "amara", "title": "Amara Okafor", "description": "Alto" },
+    { "id": "anton", "title": "Anton Weiss", "description": "Bass" },
+    { "id": "aron", "title": "Aron Feld", "description": "Tenor" },
+    { "id": "bea", "title": "Bea Lindqvist", "description": "Soprano" },
+    { "id": "bruno", "title": "Bruno Costa", "description": "Bass" },
+    { "id": "carla", "title": "Carla Neri", "description": "Alto" },
+    { "id": "cem", "title": "Cem Aydin", "description": "Tenor" },
+    { "id": "clara", "title": "Clara Voss", "description": "Soprano" },
+    { "id": "dalia", "title": "Dalia Haddad", "description": "Soprano" },
+    { "id": "elif", "title": "Elif Kaya", "description": "Alto" },
+    { "id": "emil", "title": "Emil Strand", "description": "Bass" },
+    { "id": "esther", "title": "Esther Blum", "description": "Soprano" },
+    { "id": "farid", "title": "Farid Nasser", "description": "Tenor" },
+    { "id": "greta", "title": "Greta Holm", "description": "Alto" },
+    { "id": "gustav", "title": "Gustav Berg", "description": "Bass" },
+    { "id": "hana", "title": "Hana Sato", "description": "Soprano" },
+    { "id": "henrik", "title": "Henrik Dahl", "description": "Tenor" },
+    { "id": "ines", "title": "Ines Duarte", "description": "Alto" },
+    { "id": "jonas", "title": "Jonas Reuter", "description": "Bass" },
+    { "id": "june", "title": "June Park", "description": "Soprano" },
+    { "id": "karim", "title": "Karim Belhadj", "description": "Tenor" },
+    { "id": "lena", "title": "Lena Fischer", "description": "Alto" },
+    { "id": "leo", "title": "Leo Marchetti", "description": "Bass" },
+    { "id": "lucia", "title": "Lucia Romero", "description": "Soprano" },
+    { "id": "mateo", "title": "Mateo Ruiz", "description": "Tenor" },
+    { "id": "mira", "title": "Mira Levi", "description": "Alto" },
+    { "id": "moritz", "title": "Moritz Kern", "description": "Bass" },
+    { "id": "nadia", "title": "Nadia Rahimi", "description": "Soprano" },
+    { "id": "nils", "title": "Nils Ekberg", "description": "Tenor" },
+    { "id": "olga", "title": "Olga Petrenko", "description": "Alto" },
+    { "id": "paul", "title": "Paul Renard", "description": "Bass" },
+    { "id": "priya", "title": "Priya Nair", "description": "Soprano" },
+    { "id": "rosa", "title": "Rosa Delgado", "description": "Alto" },
+    { "id": "ruben", "title": "Ruben Maas", "description": "Tenor" },
+    { "id": "sami", "title": "Sami Laine", "description": "Bass" },
+    { "id": "sofia", "title": "Sofia Greco", "description": "Soprano" },
+    { "id": "tom", "title": "Tom Becker", "description": "Tenor" },
+    { "id": "vera", "title": "Vera Novak", "description": "Alto" },
+    { "id": "yara", "title": "Yara Mansour", "description": "Soprano" },
+    { "id": "zoe", "title": "Zoe Laurent", "description": "Alto" }
+  ],
+  "examplesTitle": "Uses",
+  "examplesNote": "Rows are drawn only when they come near, so a list can be as long as it wants.",
+  "archiveName": "Ten thousand rows",
+  "archiveApi": "sections={months}\nrowHeight={44}",
+  "archiveOrder": "Order",
+  "months": [
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November",
+    "December"
+  ],
+  "refreshName": "Pull to refresh",
+  "refreshApi": "onRefresh\nrefreshing\nheader\nfooter",
+  "refreshButton": "Refresh",
+  "refreshWords": "On a phone, pull the list down. A browser has no pull, so give it a button.",
+  "refreshing": "Asking for new trains",
+  "trainsEnd": "Last train 23:40",
+  "trainSections": [
+    {
+      "id": "north",
+      "title": "North platform",
+      "rows": [
+        { "id": "n1", "title": "18:04", "description": "Harbor, track 1" },
+        { "id": "n2", "title": "18:19", "description": "Airport, track 2" },
+        { "id": "n3", "title": "18:34", "description": "Harbor, track 1" },
+        { "id": "n4", "title": "18:49", "description": "Airport, track 2" }
+      ]
+    },
+    {
+      "id": "south",
+      "title": "South platform",
+      "rows": [
+        { "id": "s1", "title": "18:11", "description": "Old Mill, track 5" },
+        { "id": "s2", "title": "18:26", "description": "University, track 6" },
+        { "id": "s3", "title": "18:41", "description": "Old Mill, track 5" },
+        { "id": "s4", "title": "18:56", "description": "University, track 6" }
+      ]
+    }
+  ],
+  "installCommand": "npx base-native add section-list",
+  "manualImport": "import { SectionList } from 'base-native/section-list'",
+  "codeSample": "import { type ListSection, SectionList } from 'base-native/section-list'\nimport { StyleSheet } from 'react-native'\n\nconst alphabet = Array.from('ABCDEFGHIJKLMNOPQRSTUVWXYZ')\n\nconst singers: readonly ListSection[] = [\n  {\n    id: 'a',\n    title: 'A',\n    rows: [\n      { id: 'amara', title: 'Amara Okafor', description: 'Alto' },\n      { id: 'aron', title: 'Aron Feld', description: 'Tenor' },\n    ],\n  },\n  {\n    id: 'h',\n    title: 'H',\n    rows: [{ id: 'hana', title: 'Hana Sato', description: 'Soprano' }],\n  },\n]\n\nexport function Singers() {\n  return (\n    <SectionList\n      indexLetters={alphabet}\n      sections={singers}\n      style={looks.list}\n    />\n  )\n}\n\nconst looks = StyleSheet.create({\n  list: {\n    height: 400,\n  },\n})",
+  "api": [
+    {
+      "name": "sections",
+      "kind": "readonly ListSection[]",
+      "notes": "Required. Each has an id, a title and rows, and each row an id, a title and an optional description. A section without rows is left out."
+    },
+    {
+      "name": "renderRow",
+      "kind": "(row: Row) => ReactNode",
+      "notes": "Optional. Draws a row your way. Without it the row shows its title and description."
+    },
+    {
+      "name": "onRowPress",
+      "kind": "(row: Row) => void",
+      "notes": "Optional. Makes every row a button."
+    },
+    {
+      "name": "rowHeight",
+      "kind": "number",
+      "notes": "Default 56. Every row has this height, and grows with the text size of the phone. It makes jumps in very long lists exact."
+    },
+    {
+      "name": "indexLetters",
+      "kind": "readonly string[]",
+      "notes": "Optional. Shows these letters at the side, to press or to slide over. Letters without a section are pale. A section's letter is the first one of its title, or its own letter."
+    },
+    {
+      "name": "indexLabel",
+      "kind": "string",
+      "notes": "Default Letters. What a screen reader calls the letters at the side."
+    },
+    {
+      "name": "onSectionChange",
+      "kind": "(id: string) => void",
+      "notes": "Runs with the id of the section that is now at the top."
+    },
+    {
+      "name": "onRefresh",
+      "kind": "() => void",
+      "notes": "Optional. Lets people pull the list down on a phone. A browser has no pull."
+    },
+    {
+      "name": "refreshing",
+      "kind": "boolean",
+      "notes": "Default false. Shows that new rows are on their way."
+    },
+    {
+      "name": "refreshingLabel",
+      "kind": "string",
+      "notes": "Default Refreshing. Read by a screen reader in a browser."
+    },
+    {
+      "name": "header",
+      "kind": "ReactNode",
+      "notes": "Optional. Scrolls above the first section, such as the large title of a nav bar."
+    },
+    {
+      "name": "footer",
+      "kind": "ReactNode",
+      "notes": "Optional. Under the last row, such as a list footer."
+    },
+    {
+      "name": "empty",
+      "kind": "ReactNode",
+      "notes": "Optional. Shown when no section has a row."
+    },
+    {
+      "name": "onScroll",
+      "kind": "(event) => void",
+      "notes": "Optional. With onLayout and onContentSizeChange it connects useNextPage and useLargeTitle."
+    },
+    {
+      "name": "onLayout",
+      "kind": "(event) => void",
+      "notes": "Optional. The size of the part you see."
+    },
+    {
+      "name": "onContentSizeChange",
+      "kind": "(width: number, height: number) => void",
+      "notes": "Optional. The size of the whole list."
+    },
+    {
+      "name": "ref",
+      "kind": "Ref<SectionListControls>",
+      "notes": "Optional. Its scrollToSection(id) jumps to a section."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside. Give it a height, or room to fill."
+    },
+    {
+      "name": "entrance",
+      "kind": "EntrancePreset",
+      "notes": "Default rise. Plays when it mounts."
+    }
+  ]
+}

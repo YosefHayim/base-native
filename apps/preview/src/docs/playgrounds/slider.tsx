@@ -15,6 +15,7 @@ export const sliderPlayground = createPlayground({
   start: (
     <Slider
       defaultValue={[40]}
+      label={copy.volumeName}
       max={100}
       min={0}
       step={5}

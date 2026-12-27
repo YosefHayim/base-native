@@ -30,6 +30,7 @@ export function SettingsPiece() {
         <Switch
           checked={hasReminders}
           entrance="none"
+          label={copy.reminders}
           onCheckedChange={setHasReminders}
         />
       </View>
@@ -39,11 +40,12 @@ export function SettingsPiece() {
         <Switch
           checked={hasReport}
           entrance="none"
+          label={copy.weeklyReport}
           onCheckedChange={setHasReport}
         />
       </View>
 
-      <Slider defaultValue={[60]} entrance="none" />
+      <Slider defaultValue={[60]} entrance="none" label={copy.volume} />
       <Button entrance="none" label={copy.saveChanges} />
     </ShowcaseSheet>
   )
