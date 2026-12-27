@@ -1,4 +1,5 @@
 import { findDrawingSize } from './figure-parts'
+import { makePlayable } from './playable-scene'
 import { drawRoundButton } from './scene-button'
 import {
   clamp,
@@ -23,7 +24,6 @@ import {
   type ScenePicture,
   type SceneScreen,
   type SceneShape,
-  type ThemeScene,
   type UpperPage,
 } from './theme-scene'
 
@@ -57,13 +57,13 @@ const BIRD_SIZE_ON_PHONE = 1.35
 
 // A swallow flies out of the button, takes the light page by its corner and peels
 // it off the dark one. Later it brings the page back and lays it down.
-export const swallowScene: ThemeScene = {
+export const swallowScene = makePlayable({
   name: 'swallow',
   secondsToDark: SCENE_SECONDS,
   secondsToLight: SCENE_SECONDS,
   secondPress: 'turns-back',
   draw: drawSwallowScene,
-}
+})
 
 function drawSwallowScene(moment: PlacedSceneMoment): ScenePicture {
   const { action, isGettingDark, promise } = moment

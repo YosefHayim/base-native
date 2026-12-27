@@ -1,4 +1,5 @@
 import { drawStickerEdge } from './figure-parts'
+import { makePlayable } from './playable-scene'
 import {
   clamp,
   drawLine,
@@ -31,13 +32,12 @@ import {
   type SceneMoment,
   type ScenePicture,
   type SceneShape,
-  type ThemeScene,
   type UpperPage,
 } from './theme-scene'
 
 // A skeleton kid climbs out of the button, takes a rope and pulls the new page
 // down over the old one.
-export const skeletonScene: ThemeScene = {
+export const skeletonScene = makePlayable({
   name: 'skeleton',
   secondsToDark: NIGHT_STORY.end,
   secondsToLight: DAY_STORY.end,
@@ -48,7 +48,7 @@ export const skeletonScene: ThemeScene = {
     readSecondsToFinish,
     secondsToRollUp: 0.4,
   },
-}
+})
 
 const LINE = 1.5
 const BUTTON_RADIUS = 18

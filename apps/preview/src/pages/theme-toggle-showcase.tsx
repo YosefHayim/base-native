@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
 import { design } from 'touchmade/design'
 import { Icon } from 'touchmade/icon'
-import { THEME_SCENES } from 'touchmade/theme-scenes'
 import { THEME_SPREADS } from 'touchmade/theme-toggle'
 import { useReducedMotion } from 'touchmade/use-reduced-motion'
 
@@ -10,6 +9,7 @@ import copy from '@/copy/theme-toggle.json'
 import { docsColors } from '@/docs/docs-colors'
 import { effectClock } from '@/theme-effects/clock'
 import { EffectBox, SceneBox } from '@/theme-effects/effect-box'
+import { SCENE_NAMES, useAllScenes } from '@/theme-effects/use-all-scenes'
 import { readSceneStartTime, readStartTime } from '@/theme-effects/wall'
 
 interface PauseButtonProps {
@@ -20,6 +20,7 @@ interface PauseButtonProps {
 export function ThemeToggleShowcase() {
   const isMotionReduced = useReducedMotion()
   const [isPaused, setIsPaused] = useState(false)
+  const findScene = useAllScenes()
 
   useEffect(
     function pauseOrResume() {
@@ -51,11 +52,12 @@ export function ThemeToggleShowcase() {
         role="group"
         style={looks.wall}
       >
-        {THEME_SCENES.map(function showScene(scene, place) {
+        {SCENE_NAMES.map(function showScene(name, place) {
           return (
             <SceneBox
-              key={scene.name}
-              scene={scene}
+              key={name}
+              name={name}
+              scene={findScene(name)}
               startTime={readSceneStartTime(place)}
             />
           )
@@ -66,7 +68,7 @@ export function ThemeToggleShowcase() {
             <EffectBox
               key={spread}
               spread={spread}
-              startTime={readStartTime(THEME_SCENES.length + place)}
+              startTime={readStartTime(SCENE_NAMES.length + place)}
             />
           )
         })}

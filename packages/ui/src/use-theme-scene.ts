@@ -1,38 +1,14 @@
-import {
-  type RefObject,
-  useEffect,
-  useLayoutEffect,
-  useRef,
-  useState,
-} from 'react'
-import {
-  type GestureResponderEvent,
-  Platform,
-  type ViewInstance,
-} from 'react-native'
+import { useEffect, useLayoutEffect, useRef } from 'react'
+import type { GestureResponderEvent } from 'react-native'
+import type { SceneControls, ScenePlayerProps } from './scene-choice'
 import type { ThemeScene } from './theme-scene'
 import { createScenePlayer, type ScenePlayer } from './theme-scene-player'
 import { useSceneTheatre } from './theme-scene-stage'
+import { useTimeScale } from './use-reduced-motion'
 import type { ThemeMode } from './use-theme-spread'
 
-interface ThemeSceneSettings {
-  // Null while the button uses a plain effect, or shows no movement.
-  scene: ThemeScene | null
-  buttonRef: RefObject<ViewInstance | null>
-  colorMode: ThemeMode
-  onColorModeChange: (themeMode: ThemeMode) => void
-  // In milliseconds. Without it every scene takes its own time.
-  duration: number | undefined
-  timeScale: number
-}
-
-interface ThemeSceneParts {
-  // False on a phone without ThemeScenePages.
-  canPlay: boolean
-  play: () => void
-  // While the scene draws the button, the button itself stays empty.
-  isButtonDrawnByScene: boolean
-  pullHandlers: object
+interface ThemeSceneSettings extends Omit<ScenePlayerProps, 'controlsRef'> {
+  scene: ThemeScene
 }
 
 interface WaitingForTheme {
@@ -46,32 +22,60 @@ export function useThemeScene({
   colorMode,
   onColorModeChange,
   duration,
-  timeScale,
-}: ThemeSceneSettings): ThemeSceneParts {
-  const [isOnStage, setIsOnStage] = useState(false)
+  isOnStage,
+  onStageChange,
+}: ThemeSceneSettings): SceneControls {
+  const timeScale = useTimeScale()
   const playerRef = useRef<ScenePlayer | null>(null)
   const wakeUpRef = useRef(doNothing)
   const pullStartY = useRef(0)
   const isPulling = useRef(false)
-  const hasRope = scene?.rope != null
   const waitingForTheme = useRef<WaitingForTheme | null>(null)
   const latest = useRef({ colorMode, onColorModeChange, duration, timeScale })
 
   const theatre = useSceneTheatre({
     buttonRef,
 
+    // The app was asked for a theme before it shows it.
     readAppTheme() {
-      return latest.current.colorMode
+      return waitingForTheme.current?.theme ?? latest.current.colorMode
     },
 
-    changeAppTheme(theme) {
+    changeAppTheme(theme, isOnlyShown) {
       return new Promise(function waitForTheme(resolve) {
-        waitingForTheme.current = { theme, tellShown: resolve }
-        latest.current.onColorModeChange(theme)
-        setTimeout(resolve, LONGEST_WAIT_MILLISECONDS)
+        const waiting = { theme, tellShown: resolve }
+
+        // The app shows it already, and only learns that it can save it.
+        if (theme != latest.current.colorMode) {
+          waitingForTheme.current = waiting
+        }
+
+        tellApp(theme, isOnlyShown)
+
+        if (waitingForTheme.current != waiting) {
+          resolve()
+
+          return
+        }
+
+        setTimeout(function stopWaiting() {
+          if (waitingForTheme.current == waiting) {
+            waitingForTheme.current = null
+          }
+
+          resolve()
+        }, LONGEST_WAIT_MILLISECONDS)
       })
     },
   })
+
+  function tellApp(theme: ThemeMode, isOnlyShown: boolean) {
+    if (isOnlyShown) {
+      latest.current.onColorModeChange(theme, { isOnlyShown })
+    } else {
+      latest.current.onColorModeChange(theme)
+    }
+  }
 
   useLayoutEffect(function rememberSettings() {
     latest.current = { colorMode, onColorModeChange, duration, timeScale }
@@ -84,7 +88,7 @@ export function useThemeScene({
 
   useEffect(
     function preparePlayer() {
-      if (scene == null || theatre == null) {
+      if (theatre == null) {
         return
       }
 
@@ -113,20 +117,17 @@ export function useThemeScene({
       wakeUpRef.current = wakeUp
 
       return function leaveStage() {
-        const lastTheme = player.readLastTheme()
-
         if (nextPicture != null) {
           cancelAnimationFrame(nextPicture)
         }
 
         playerRef.current = null
         wakeUpRef.current = doNothing
+        player.endAtOnce()
+        player.leave()
         disconnect()
         theatre.close()
-
-        if (lastTheme != latest.current.colorMode) {
-          latest.current.onColorModeChange(lastTheme)
-        }
+        onStageChange(false)
       }
 
       function wakeUp() {
@@ -135,7 +136,7 @@ export function useThemeScene({
         }
 
         lastPictureAt = null
-        setIsOnStage(true)
+        onStageChange(true)
         player.moveForward(0)
         nextPicture = requestAnimationFrame(showNextPicture)
       }
@@ -150,11 +151,22 @@ export function useThemeScene({
         if (isMoving) {
           nextPicture = requestAnimationFrame(showNextPicture)
         } else {
-          setIsOnStage(false)
+          onStageChange(false)
         }
       }
     },
-    [scene, theatre],
+    [scene, theatre, onStageChange],
+  )
+
+  // The scene draws the button of the first page over both, so the second page
+  // of a phone never shows its own.
+  useLayoutEffect(
+    function hideButtonOfSecondPage() {
+      if (theatre?.isSecondPage) {
+        onStageChange(true)
+      }
+    },
+    [theatre, onStageChange],
   )
 
   // The button draws itself again first, so it never disappears between the two.
@@ -189,46 +201,27 @@ export function useThemeScene({
     }
   }
 
-  // The button itself answers every touch, so the pull reads the plain touches.
-  const touchHandlers = {
-    cancelable: false,
+  function startTouch({ nativeEvent }: GestureResponderEvent) {
+    pullStartY.current = nativeEvent.pageY
+    isPulling.current = false
+    playerRef.current?.pointAt(true)
+    wakeUpRef.current()
+  }
 
-    onTouchStart({ nativeEvent }: GestureResponderEvent) {
-      pullStartY.current = nativeEvent.pageY
-      isPulling.current = false
-      playerRef.current?.pointAt(true)
+  function moveTouch({ nativeEvent }: GestureResponderEvent) {
+    const pulled = nativeEvent.pageY - pullStartY.current
+
+    if (scene.rope != null && pulled > SHORTEST_PULL) {
+      isPulling.current = true
+    }
+
+    if (isPulling.current) {
+      playerRef.current?.pull({ x: nativeEvent.pageX, y: nativeEvent.pageY })
       wakeUpRef.current()
-    },
-
-    onTouchMove({ nativeEvent }: GestureResponderEvent) {
-      const pulled = nativeEvent.pageY - pullStartY.current
-
-      if (hasRope && pulled > SHORTEST_PULL) {
-        isPulling.current = true
-      }
-
-      if (isPulling.current) {
-        playerRef.current?.pull({ x: nativeEvent.pageX, y: nativeEvent.pageY })
-        wakeUpRef.current()
-      }
-    },
-
-    onTouchEnd: endTouch,
-    onTouchCancel: endTouch,
+    }
   }
 
-  const parts = {
-    canPlay: scene != null && theatre != null,
-    play,
-    isButtonDrawnByScene: isOnStage || theatre?.isSecondPage == true,
-  }
-
-  // In a browser the stage listens to the button by itself.
-  if (Platform.OS == 'web') {
-    return { ...parts, pullHandlers: {} }
-  }
-
-  return { ...parts, pullHandlers: touchHandlers }
+  return { canPlay: theatre != null, play, startTouch, moveTouch, endTouch }
 }
 
 function doNothing() {}

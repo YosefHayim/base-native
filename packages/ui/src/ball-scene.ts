@@ -9,6 +9,7 @@ import {
   placeOnPlate,
   showPlatePoint,
 } from './ball-plate'
+import { makePlayable } from './playable-scene'
 import { drawRoundButton, SCENE_BUTTON_RADIUS } from './scene-button'
 import {
   drawOval,
@@ -27,7 +28,6 @@ import type {
   SceneColor,
   ScenePicture,
   SceneShape,
-  ThemeScene,
 } from './theme-scene'
 
 interface PlacedBallMoment extends PlacedSceneMoment {
@@ -50,13 +50,13 @@ const HOVER_PEEK = 0.62
 
 // A steel ball rolls out of the button. Its weight tips the page over like a
 // plate, it rolls around the edge, and on the other side back into its hole.
-export const ballScene: ThemeScene = {
+export const ballScene = makePlayable({
   name: 'ball',
   secondsToDark: SCENE_SECONDS,
   secondsToLight: SCENE_SECONDS,
   secondPress: 'turns-back',
   draw: drawBallScene,
-}
+})
 
 function drawBallScene(moment: PlacedSceneMoment): ScenePicture {
   const { action } = moment

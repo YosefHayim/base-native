@@ -16,7 +16,8 @@ import {
   SCREEN_PADDING,
   TOGGLE_SIDE,
 } from './reading-screen-size'
-import { ScenePicture, type ScenePictureProps } from './scene-picture'
+import { ScenePicture } from './scene-picture'
+import type { PlayableScene } from './use-all-scenes'
 
 const TOGGLE_MIDDLE = SCREEN_PADDING + TOGGLE_SIDE / 2
 
@@ -24,8 +25,15 @@ interface EffectNameProps {
   name: string
 }
 
+interface SceneBoxProps {
+  name: string
+  // Missing until the scenes are loaded. The box has its size and name already.
+  scene: PlayableScene | undefined
+  startTime: number
+}
+
 // The scene plays over the whole page, out of the button on the small screen.
-export function SceneBox({ scene, startTime }: ScenePictureProps) {
+export function SceneBox({ name, scene, startTime }: SceneBoxProps) {
   const { buttonRef, changeTheme, layer } = useThemeSpread({
     colorMode: usePageTheme(),
     onColorModeChange: storeThemeMode,
@@ -35,16 +43,16 @@ export function SceneBox({ scene, startTime }: ScenePictureProps) {
   return (
     <View style={looks.box}>
       <Pressable
-        accessibilityLabel={`${copy.showcaseWay} ${scene.name}`}
+        accessibilityLabel={`${copy.showcaseWay} ${name}`}
         accessibilityRole="button"
         style={looks.picture}
         onPress={changeTheme}
       >
-        <ScenePicture scene={scene} startTime={startTime} />
+        {scene != null && <ScenePicture scene={scene} startTime={startTime} />}
         <View ref={buttonRef} style={looks.buttonOfScene} />
       </Pressable>
 
-      <EffectName name={scene.name} />
+      <EffectName name={name} />
 
       {layer}
     </View>

@@ -104,7 +104,12 @@
     {
       "name": "spread",
       "kind": "ThemeScene",
-      "notes": "A whole scene, such as skeletonScene from touchmade/skeleton-scene. On phones, put ThemeScenePages from touchmade/theme-scene-pages around the screen. Without it the theme fades. While a scene plays there, the new screen only shows typed text that is kept in a store or above ThemeScenePages. Nothing is lost. A press in the middle takes the theme back."
+      "notes": "A whole scene, such as skeletonScene from touchmade/skeleton-scene. On phones, put ThemeScenePages from touchmade/theme-scene-pages around the screen. Without it the theme fades. A phone has no picture of a screen, so while a scene plays there, ThemeScenePages starts your screen a second time, and a third time for a few scenes. What the screen does when it opens then happens again: effects, requests to a server, autofocus and open modals. Keep requests above ThemeScenePages or in a cache. Typed text only shows in the second screen when it is kept there too, but nothing is lost. A press in the middle takes the theme back."
+    },
+    {
+      "name": "onColorModeChange",
+      "kind": "(colorMode, change) => void",
+      "notes": "Tells the new theme. In a browser, a rope that somebody still holds also shows it, with change.isOnlyShown. Show that theme, but save it only without isOnlyShown."
     },
     {
       "name": "duration",

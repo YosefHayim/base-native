@@ -11,6 +11,7 @@ import {
   SIGN_IN_WATER,
   SUN_HOME,
 } from './cat-story'
+import { makePlayable } from './playable-scene'
 import { drawRoundButton } from './scene-button'
 import {
   clamp,
@@ -31,7 +32,6 @@ import {
   type ScenePicture,
   type SceneScreen,
   type SceneShape,
-  type ThemeScene,
   type UpperPage,
 } from './theme-scene'
 
@@ -65,13 +65,13 @@ const DROPS = [
 
 // A cat pushes the sun off the button. It falls into the night, and the night
 // splashes up. Later her tail knocks the moon down, and the night runs out.
-export const catScene: ThemeScene = {
+export const catScene = makePlayable({
   name: 'cat',
   secondsToDark: SECONDS_TO_DARK,
   secondsToLight: SECONDS_TO_LIGHT,
   secondPress: 'turns-back',
   draw: drawCatScene,
-}
+})
 
 function drawCatScene(moment: PlacedSceneMoment): ScenePicture {
   const seconds = readSeconds(moment)

@@ -13,6 +13,7 @@ import {
   readPaperLight,
   type SmallLetter,
 } from './letter-paper'
+import { makePlayable } from './playable-scene'
 import { drawRoundButton, SCENE_BUTTON_RADIUS } from './scene-button'
 import { placeEye } from './scene-depth'
 import {
@@ -38,7 +39,6 @@ import {
   type ScenePicture,
   type SceneScreen,
   type SceneShape,
-  type ThemeScene,
 } from './theme-scene'
 
 interface Fold {
@@ -100,14 +100,14 @@ const LONGEST_LETTER = 50
 
 // The light page folds itself up like a letter and slips into a slot in the
 // button. Later the letter jumps out, opens and lies flat again.
-export const letterScene: ThemeScene = {
+export const letterScene = makePlayable({
   name: 'letter',
   secondsToDark: SCENE_SECONDS,
   secondsToLight: SCENE_SECONDS,
   secondPress: 'turns-back',
   draw: drawLetterScene,
   furtherCopies: { old: 1, new: 1 },
-}
+})
 
 function drawLetterScene(moment: PlacedSceneMoment): ScenePicture {
   if (moment.isGettingDark) {

@@ -4,17 +4,17 @@ import { catScene } from './cat-scene'
 import { letterScene } from './letter-scene'
 import { octopusScene } from './octopus-scene'
 import { penguinScene } from './penguin-scene'
+import type { PlayableScene } from './playable-scene'
 import { screwScene } from './screw-scene'
 import { signScene } from './sign-scene'
 import { skaterScene } from './skater-scene'
 import { skeletonScene } from './skeleton-scene'
 import { swallowScene } from './swallow-scene'
-import type { ThemeScene } from './theme-scene'
 import { zipScene } from './zip-scene'
 
 // All scenes, for a page that shows them. An app imports only the one it plays,
 // so the others are never copied into it.
-export const THEME_SCENES: readonly ThemeScene[] = [
+export const THEME_SCENES: readonly PlayableScene[] = [
   skeletonScene,
   screwScene,
   swallowScene,

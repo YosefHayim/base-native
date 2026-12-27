@@ -17,7 +17,7 @@ export interface SceneStageSettings {
   buttonRef: RefObject<ViewInstance | null>
   readAppTheme: () => ThemeOfScene
   // Ends when the new theme is on the screen.
-  changeAppTheme: (theme: ThemeOfScene) => Promise<void>
+  changeAppTheme: (theme: ThemeOfScene, isOnlyShown: boolean) => Promise<void>
 }
 
 export interface SceneTheatre extends SceneStage {

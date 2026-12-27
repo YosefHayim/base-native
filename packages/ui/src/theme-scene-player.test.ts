@@ -1,7 +1,6 @@
-import { describe, expect, test } from 'vitest'
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 
 import { skeletonScene } from './skeleton-scene'
-import { swallowScene } from './swallow-scene'
 import type { ScenePicture, ThemeScene } from './theme-scene'
 import { createScenePlayer, type ThemeOfScene } from './theme-scene-player'
 import { THEME_SCENES } from './theme-scenes'
@@ -20,11 +19,13 @@ function openTheatre({
   scene,
   startTheme = 'light',
   canShowBothPages = true,
+  doPagesAnswer = true,
   isButtonSeen = true,
 }: {
   scene: ThemeScene
   startTheme?: ThemeOfScene
   canShowBothPages?: boolean
+  doPagesAnswer?: boolean
   isButtonSeen?: boolean
 }) {
   const seen: SeenByVisitor = {
@@ -57,9 +58,9 @@ function openTheatre({
         return seen.theme
       },
 
-      async openPages(newTheme) {
-        if (canShowBothPages == false) {
-          seen.theme = newTheme
+      async openPages() {
+        if (doPagesAnswer == false) {
+          await new Promise(function neverAnswer() {})
         }
 
         seen.areBothPagesOpen = canShowBothPages
@@ -68,6 +69,15 @@ function openTheatre({
       },
 
       async closePages(theme) {
+        if (doPagesAnswer == false) {
+          await new Promise(function neverAnswer() {})
+        }
+
+        seen.theme = theme
+        seen.areBothPagesOpen = false
+      },
+
+      clear(theme) {
         seen.theme = theme
         seen.areBothPagesOpen = false
       },
@@ -91,15 +101,17 @@ async function letPagesChange() {
   await Promise.resolve()
 }
 
-const BOTH_KINDS = [
-  { scene: skeletonScene, startTheme: 'light' },
-  { scene: skeletonScene, startTheme: 'dark' },
-  { scene: swallowScene, startTheme: 'light' },
-  { scene: swallowScene, startTheme: 'dark' },
-] as const
+const EVERY_SCENE_IN_BOTH_THEMES = THEME_SCENES.flatMap(
+  function startInBothThemes(scene) {
+    return [
+      { scene, name: scene.name, startTheme: 'light' as const },
+      { scene, name: scene.name, startTheme: 'dark' as const },
+    ]
+  },
+)
 
-describe.each(BOTH_KINDS)(
-  'the $scene.name scene from $startTheme',
+describe.each(EVERY_SCENE_IN_BOTH_THEMES)(
+  'the $name scene from $startTheme',
   function describePresses({ scene, startTheme }) {
     test('one press ends in the other theme', async function changes() {
       const { player, seen, playSeconds } = openTheatre({ scene, startTheme })
@@ -224,6 +236,56 @@ describe('a pulled rope', function describeRope() {
     expect(theme).toBe('light')
     expect(areBothPagesOpen).toBe(false)
   })
+})
+
+describe('pages that never answer', function describeLastSafety() {
+  beforeEach(function stopTheClock() {
+    vi.useFakeTimers()
+  })
+
+  afterEach(function startTheClock() {
+    vi.useRealTimers()
+  })
+
+  test.each(THEME_SCENES)(
+    '$name gives the page back one second after its longest time',
+    async function givesBack(scene) {
+      const { player, seen } = openTheatre({ scene, doPagesAnswer: false })
+      const longestTime = Math.max(scene.secondsToDark, scene.secondsToLight)
+
+      player.press()
+      await vi.advanceTimersByTimeAsync((longestTime + 1) * 1000)
+
+      expect(seen.theme).toBe('dark')
+      expect(player.moveForward(FRAME_SECONDS)).toBe(false)
+    },
+  )
+
+  test('a rope that was only flicked leaves the first theme', async function keepsTheme() {
+    const { player, seen } = openTheatre({
+      scene: skeletonScene,
+      doPagesAnswer: false,
+    })
+
+    player.pull({ x: 280, y: 90 })
+    player.moveForward(FRAME_SECONDS)
+    player.letGo()
+    await vi.advanceTimersByTimeAsync(10_000)
+
+    expect(seen.theme).toBe('light')
+    expect(player.moveForward(FRAME_SECONDS)).toBe(false)
+  })
+})
+
+test('a button that leaves in the middle starts nothing any more', async function leaves() {
+  const { player, seen, playSeconds } = openTheatre({ scene: skeletonScene })
+
+  player.press()
+  player.endAtOnce()
+  player.leave()
+  await playSeconds(1)
+
+  expect(seen).toMatchObject({ theme: 'dark', areBothPagesOpen: false })
 })
 
 test('nothing moves any more when nobody points at the button', async function comesToRest() {

@@ -1,3 +1,4 @@
+import { makePlayable } from './playable-scene'
 import { drawRoundButton } from './scene-button'
 import {
   mix,
@@ -16,7 +17,6 @@ import {
   type ScenePicture,
   type SceneScreen,
   type SceneShape,
-  type ThemeScene,
   type UpperPage,
 } from './theme-scene'
 
@@ -38,13 +38,13 @@ const EDGE_OF_BOARD = '#c8c8cd'
 
 // The page is a board on one screw, and the button is that screw. The light page
 // swings and falls off. Later it's caught again and screwed on.
-export const screwScene: ThemeScene = {
+export const screwScene = makePlayable({
   name: 'screw',
   secondsToDark: SCENE_SECONDS,
   secondsToLight: SCENE_SECONDS,
   secondPress: 'turns-back',
   draw: drawScrewScene,
-}
+})
 
 function drawScrewScene(moment: PlacedSceneMoment): ScenePicture {
   const seconds = readSeconds(moment)

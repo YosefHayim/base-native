@@ -7,6 +7,7 @@ import {
 } from './figure-parts'
 import { drawOctopusArm, type OctopusArm } from './octopus-arms'
 import { cutCloth, drawCreases } from './octopus-cloth'
+import { makePlayable } from './playable-scene'
 import { drawRoundButton } from './scene-button'
 import {
   drawOval,
@@ -27,7 +28,6 @@ import {
   type ScenePicture,
   type SceneScreen,
   type SceneShape,
-  type ThemeScene,
   type UpperPage,
 } from './theme-scene'
 
@@ -206,13 +206,13 @@ const LETTING_GO: Track = [
 
 // An octopus takes the hem of the light page with eight arms and bunches it up in
 // the button. Later it spreads the page out again, and one end slips away.
-export const octopusScene: ThemeScene = {
+export const octopusScene = makePlayable({
   name: 'octopus',
   secondsToDark: SECONDS_TO_DARK,
   secondsToLight: SECONDS_TO_LIGHT,
   secondPress: 'turns-back',
   draw: drawOctopusScene,
-}
+})
 
 function drawOctopusScene(moment: PlacedSceneMoment): ScenePicture {
   if (moment.isGettingDark) {

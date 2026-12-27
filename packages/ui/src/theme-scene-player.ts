@@ -29,13 +29,20 @@ export interface SceneStage {
   measure: () => SceneScreen | null
   readAppTheme: () => ThemeOfScene
   show: (frame: SceneFrame) => void
-  // Brings the new page next to the old one. False when that isn't possible.
-  openPages: (
-    newTheme: ThemeOfScene,
-    furtherCopies: { old: number; new: number },
-  ) => Promise<boolean>
+  // Brings the new page next to the old one. False when that isn't possible, or
+  // when the pages were closed in the meantime.
+  openPages: (request: OpenPagesRequest) => Promise<boolean>
   // Leaves only the page of this theme.
   closePages: (theme: ThemeOfScene) => Promise<void>
+  // The same at once, without waiting for anything.
+  clear: (theme: ThemeOfScene) => void
+}
+
+export interface OpenPagesRequest {
+  newTheme: ThemeOfScene
+  furtherCopies: { old: number; new: number }
+  // True while a hand still holds the rope. The app must not save this theme.
+  isOnlyShown: boolean
 }
 
 interface ScenePlayerSettings {
@@ -67,8 +74,11 @@ export interface ScenePlayer {
   letGo: () => void
   // Shows the next picture. False when nothing moves any more.
   moveForward: (seconds: number) => boolean
-  // The browser took the pages away, for example in a hidden tab.
+  // The browser took the pages away, for example in a hidden tab, or something
+  // never answered.
   endAtOnce: () => void
+  // The button is gone, so nothing may start any more.
+  leave: () => void
   // The theme the running story ends in, for a button that leaves before its end.
   readLastTheme: () => ThemeOfScene
 }
@@ -82,6 +92,8 @@ const NEAREST_LOOK = 26
 
 // A rope let go in the upper third rolls up again.
 const SHARE_TO_FINISH = 1 / 3
+
+const SAFETY_SECONDS = 1
 
 export function pickOtherTheme(theme: ThemeOfScene): ThemeOfScene {
   if (theme == 'light') {
@@ -110,6 +122,19 @@ export function createScenePlayer({
   let lookingAt: Point | null = null
   let pullPlace: Pull = { x: 0, y: 0, speed: 0, finger: { x: 0, y: 0 } }
   let arePagesOpen = false
+  let latestOpening: object | null = null
+  let closingTheme = theme
+  let lastSafety: ReturnType<typeof setTimeout> | undefined
+
+  // Whatever never answers, a frozen page is worse than a missing scene. A rope
+  // in the hand has no such limit.
+  function startLastSafety() {
+    const longestSeconds = Math.max(scene.secondsToDark, scene.secondsToLight)
+    const playSeconds = longestSeconds * readTimeScale(longestSeconds)
+
+    clearTimeout(lastSafety)
+    lastSafety = setTimeout(endAtOnce, (playSeconds + SAFETY_SECONDS) * 1000)
+  }
 
   function readSceneSeconds() {
     if (theme == 'light') {
@@ -128,6 +153,7 @@ export function createScenePlayer({
 
     if (mode == 'pressed' && scene.secondPress == 'turns-back') {
       isTurningBack = isTurningBack == false
+      startLastSafety()
 
       return
     }
@@ -144,6 +170,7 @@ export function createScenePlayer({
     mode = 'opening'
     seconds = 0
     isTurningBack = false
+    startLastSafety()
 
     // Nobody sees the button any more, so there are no steps to wait for.
     if (stage.measure() == null) {
@@ -154,20 +181,24 @@ export function createScenePlayer({
   async function openPagesForPress() {
     arePagesOpen = true
 
-    const didOpen = await openBothPages()
+    const opening = {}
 
-    if (mode != 'opening') {
+    latestOpening = opening
+
+    const didOpen = await openBothPages(false)
+
+    if (mode != 'opening' || latestOpening != opening) {
       return
     }
 
     if (didOpen == false) {
-      arePagesOpen = false
-      rest()
+      end(pickOtherTheme(theme))
 
       return
     }
 
     mode = 'pressed'
+    startLastSafety()
   }
 
   async function startPull(finger: Point) {
@@ -182,19 +213,16 @@ export function createScenePlayer({
     pullPlace = { x: finger.x, y: 0, speed: 0, finger }
     arePagesOpen = true
 
-    const didOpen = await openBothPages()
-
-    if (didOpen == false) {
-      arePagesOpen = false
-      rest()
-    }
+    // Where both pages can't be shown, a plain color follows the finger.
+    await openBothPages(true)
   }
 
-  function openBothPages() {
-    return stage.openPages(
-      pickOtherTheme(theme),
-      scene.furtherCopies ?? { old: 0, new: 0 },
-    )
+  function openBothPages(isOnlyShown: boolean) {
+    return stage.openPages({
+      newTheme: pickOtherTheme(theme),
+      furtherCopies: scene.furtherCopies ?? { old: 0, new: 0 },
+      isOnlyShown,
+    })
   }
 
   function pull(finger: Point) {
@@ -215,6 +243,7 @@ export function createScenePlayer({
 
     seconds = 0
     mode = 'rolling-up'
+    startLastSafety()
 
     if (pullPlace.y > screen.height * SHARE_TO_FINISH) {
       mode = 'finishing'
@@ -370,6 +399,7 @@ export function createScenePlayer({
     const wasOpen = arePagesOpen
 
     mode = 'closing'
+    closingTheme = lastTheme
     arePagesOpen = false
 
     if (wasOpen || lastTheme != theme) {
@@ -384,6 +414,7 @@ export function createScenePlayer({
   }
 
   function rest() {
+    clearTimeout(lastSafety)
     mode = 'resting'
     seconds = 0
     isTurningBack = false
@@ -395,14 +426,42 @@ export function createScenePlayer({
   }
 
   function endAtOnce() {
-    if (arePagesOpen == false) {
+    if (mode == 'resting') {
       return
     }
+
+    const lastTheme = readLastTheme()
 
     arePagesOpen = false
     isPressWaiting = false
     promise = RESTING_PROMISE
     rest()
+    stage.clear(lastTheme)
+  }
+
+  function leave() {
+    clearTimeout(lastSafety)
+    arePagesOpen = false
+    mode = 'resting'
+  }
+
+  function readLastTheme(): ThemeOfScene {
+    const isGoingOn = mode == 'opening' || mode == 'pressed'
+    const isChanging = isGoingOn || mode == 'finishing'
+
+    if (isChanging && isTurningBack == isPressWaiting) {
+      return pickOtherTheme(theme)
+    }
+
+    if (mode == 'resting') {
+      return stage.readAppTheme()
+    }
+
+    if (mode == 'closing') {
+      return closingTheme
+    }
+
+    return theme
   }
 
   return {
@@ -411,6 +470,8 @@ export function createScenePlayer({
     letGo,
     moveForward,
     endAtOnce,
+    leave,
+    readLastTheme,
 
     pointAt(isPointed) {
       isPointedAt = isPointed
@@ -418,21 +479,6 @@ export function createScenePlayer({
 
     lookAt(place) {
       lookingAt = place
-    },
-
-    readLastTheme() {
-      const isGoingOn = mode == 'opening' || mode == 'pressed'
-      const isChanging = isGoingOn || mode == 'finishing'
-
-      if (isChanging && isTurningBack == isPressWaiting) {
-        return pickOtherTheme(theme)
-      }
-
-      if (mode == 'resting' || mode == 'closing') {
-        return stage.readAppTheme()
-      }
-
-      return theme
     },
   }
 }

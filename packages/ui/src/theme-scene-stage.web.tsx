@@ -11,6 +11,7 @@ import {
   writeSceneMarkup,
 } from './theme-scene-looks'
 import type {
+  OpenPagesRequest,
   SceneFrame,
   ScenePlayer,
   ThemeOfScene,
@@ -19,6 +20,7 @@ import type { SceneStageSettings, SceneTheatre } from './theme-scene-stage'
 import type { PageLook } from './theme-spread-looks'
 
 interface PageMovement {
+  skipTransition: () => void
   ready: Promise<void>
   finished: Promise<void>
 }
@@ -100,6 +102,12 @@ interface OpenPages {
   movement: PageMovement
 }
 
+// From the press until both pictures are there.
+interface Opening {
+  isCancelled: boolean
+  answer: Promise<boolean> | null
+}
+
 // The browser already has a picture of both pages while it changes one into the
 // other. The scene holds that change still and moves the pictures itself.
 export function useSceneTheatre(settings: SceneStageSettings): SceneTheatre {
@@ -118,7 +126,7 @@ export function useSceneTheatre(settings: SceneStageSettings): SceneTheatre {
   return theatre
 }
 
-function createTheatre(
+export function createTheatre(
   latest: RefObject<{ settings: SceneStageSettings; appDesign: AppDesign }>,
 ): SceneTheatre {
   let layer: PageElement | null = null
@@ -126,6 +134,9 @@ function createTheatre(
   let drawing: PageElement | null = null
   let ropeHandle: PageElement | null = null
   let openPages: OpenPages | null = null
+  let opening: Opening | null = null
+  // Only while a rope shows a theme that the app hasn't saved.
+  let themeBeforeRope: ThemeOfScene | null = null
   let player: ScenePlayer | null = null
   let latestRopeEnd: Point | null = null
 
@@ -175,6 +186,7 @@ function createTheatre(
   }
 
   function close() {
+    cancelOpening()
     leavePages()
     layer?.remove()
     layer = null
@@ -320,9 +332,25 @@ function createTheatre(
     ropeHandle.style['height'] = `${Math.max(ropeEnd.y + 34, 0)}px`
   }
 
-  async function openBothPages(
-    newTheme: ThemeOfScene,
-    furtherCopies: { old: number; new: number },
+  function openBothPages(request: OpenPagesRequest): Promise<boolean> {
+    const ownOpening: Opening = { isCancelled: false, answer: null }
+
+    opening = ownOpening
+    themeBeforeRope = null
+
+    if (request.isOnlyShown) {
+      themeBeforeRope = latest.current.settings.readAppTheme()
+    }
+
+    ownOpening.answer = takeBothPictures(request, ownOpening)
+
+    return ownOpening.answer
+  }
+
+  // The page may be left at any await in here. After that nothing may start.
+  async function takeBothPictures(
+    { newTheme, furtherCopies, isOnlyShown }: OpenPagesRequest,
+    ownOpening: Opening,
   ): Promise<boolean> {
     const { changeAppTheme, readAppTheme } = latest.current.settings
     const oldTheme = readAppTheme()
@@ -332,6 +360,10 @@ function createTheatre(
     // The first steps of the figure reach the screen before the work starts.
     await waitForNextFrame()
 
+    if (ownOpening.isCancelled) {
+      return false
+    }
+
     const copies: OpenPages['copies'] = { old: [], new: [] }
 
     copies.old = makeCopies(furtherCopies.old, function copyOldPage() {
@@ -340,7 +372,15 @@ function createTheatre(
 
     const movement = document.startViewTransition?.(
       async function showNewTheme() {
-        await changeAppTheme(newTheme)
+        if (ownOpening.isCancelled) {
+          return
+        }
+
+        await changeAppTheme(newTheme, isOnlyShown)
+
+        if (ownOpening.isCancelled) {
+          return
+        }
 
         copies.new = makeCopies(furtherCopies.new, function copyNewPage() {
           return copyPage(newTheme)
@@ -349,9 +389,6 @@ function createTheatre(
     )
 
     if (movement == null) {
-      await changeAppTheme(newTheme)
-      leavePages()
-
       return false
     }
 
@@ -361,7 +398,11 @@ function createTheatre(
       await movement.ready
     } catch {
       // A page in the background changes without any movement.
-      leavePages()
+      return false
+    }
+
+    if (ownOpening.isCancelled) {
+      movement.skipTransition()
 
       return false
     }
@@ -402,15 +443,41 @@ function createTheatre(
   }
 
   async function closePages(theme: ThemeOfScene) {
-    const { changeAppTheme, readAppTheme } = latest.current.settings
     const lastMovement = openPages?.movement
 
-    if (readAppTheme() != theme) {
-      await changeAppTheme(theme)
+    if (openPages == null) {
+      cancelOpening()
+      await opening?.answer
     }
 
+    await leaveTheme(theme)
     leavePages()
     await lastMovement?.finished
+  }
+
+  function clear(theme: ThemeOfScene) {
+    leaveTheme(theme)
+    openPages?.movement.skipTransition()
+    close()
+  }
+
+  // A theme the rope only showed is saved now, or it was never there.
+  async function leaveTheme(theme: ThemeOfScene) {
+    const { changeAppTheme, readAppTheme } = latest.current.settings
+    const isBackFromRope = themeBeforeRope == theme
+    const isStillUnsaved = themeBeforeRope != null && isBackFromRope == false
+
+    themeBeforeRope = null
+
+    if (readAppTheme() != theme || isStillUnsaved) {
+      await changeAppTheme(theme, isBackFromRope)
+    }
+  }
+
+  function cancelOpening() {
+    if (opening != null) {
+      opening.isCancelled = true
+    }
   }
 
   function connect(newPlayer: ScenePlayer, wakeUp: () => void) {
@@ -551,6 +618,7 @@ function createTheatre(
     open,
     close,
     connect,
+    clear,
     closePages,
     openPages: openBothPages,
 

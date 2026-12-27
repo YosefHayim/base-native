@@ -1,4 +1,5 @@
 import { findDrawingSize } from './figure-parts'
+import { makePlayable } from './playable-scene'
 import { drawRoundButton, SCENE_BUTTON_RADIUS } from './scene-button'
 import {
   clamp,
@@ -22,7 +23,6 @@ import {
   type ScenePicture,
   type SceneScreen,
   type SceneShape,
-  type ThemeScene,
   type UpperPage,
 } from './theme-scene'
 
@@ -71,13 +71,13 @@ const JUMPER_SIZE_ON_PHONE = 2.5
 
 // Somebody jumps on the button like on an air cushion and blows up the dark page.
 // For the light one the plug comes out and the air throws them up.
-export const airCushionScene: ThemeScene = {
+export const airCushionScene = makePlayable({
   name: 'air-cushion',
   secondsToDark: SCENE_SECONDS,
   secondsToLight: SCENE_SECONDS,
   secondPress: 'turns-back',
   draw: drawAirCushion,
-}
+})
 
 function drawAirCushion(moment: PlacedSceneMoment): ScenePicture {
   const { action, button, isGettingDark, isMirrored, promise } = moment

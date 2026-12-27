@@ -1,107 +1,65 @@
 import { StyleSheet, View } from 'react-native'
-import { airCushionScene } from 'touchmade/air-cushion-scene'
-import { ballScene } from 'touchmade/ball-scene'
 import { Button } from 'touchmade/button'
-import { catScene } from 'touchmade/cat-scene'
-import { letterScene } from 'touchmade/letter-scene'
-import { octopusScene } from 'touchmade/octopus-scene'
-import { penguinScene } from 'touchmade/penguin-scene'
-import { screwScene } from 'touchmade/screw-scene'
-import { signScene } from 'touchmade/sign-scene'
-import { skaterScene } from 'touchmade/skater-scene'
-import { skeletonScene } from 'touchmade/skeleton-scene'
-import { swallowScene } from 'touchmade/swallow-scene'
 import { useThemeSpread } from 'touchmade/use-theme-spread'
-import { zipScene } from 'touchmade/zip-scene'
 
 import copy from '@/copy/theme-toggle.json'
 import { PageThemeToggle } from '@/docs/page-theme-toggle'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 import { storeThemeMode } from '@/docs/theme-document'
 import { usePageTheme } from '@/docs/use-page-theme'
+import {
+  SCENE_NAMES,
+  type SceneName,
+  useAllScenes,
+} from '@/theme-effects/use-all-scenes'
 
 const buttonLabels = { light: copy.ownDark, dark: copy.ownLight }
 
-const SCENE_SAMPLES = [
-  {
-    scene: skeletonScene,
-    name: copy.sceneNames.skeleton,
-    api: 'spread={skeletonScene}',
-  },
-  {
-    scene: screwScene,
-    name: copy.sceneNames.screw,
-    api: 'spread={screwScene}',
-  },
-  {
-    scene: swallowScene,
-    name: copy.sceneNames.swallow,
-    api: 'spread={swallowScene}',
-  },
-  {
-    scene: airCushionScene,
-    name: copy.sceneNames['air-cushion'],
-    api: 'spread={airCushionScene}',
-  },
-  {
-    scene: ballScene,
-    name: copy.sceneNames.ball,
-    api: 'spread={ballScene}',
-  },
-  {
-    scene: zipScene,
-    name: copy.sceneNames.zip,
-    api: 'spread={zipScene}',
-  },
-  {
-    scene: skaterScene,
-    name: copy.sceneNames.skater,
-    api: 'spread={skaterScene}',
-  },
-  {
-    scene: catScene,
-    name: copy.sceneNames.cat,
-    api: 'spread={catScene}',
-  },
-  {
-    scene: penguinScene,
-    name: copy.sceneNames.penguin,
-    api: 'spread={penguinScene}',
-  },
-  {
-    scene: octopusScene,
-    name: copy.sceneNames.octopus,
-    api: 'spread={octopusScene}',
-  },
-  {
-    scene: signScene,
-    name: copy.sceneNames.sign,
-    api: 'spread={signScene}',
-  },
-  {
-    scene: letterScene,
-    name: copy.sceneNames.letter,
-    api: 'spread={letterScene}',
-  },
-]
+const SCENE_APIS: Record<SceneName, string> = {
+  skeleton: 'spread={skeletonScene}',
+  screw: 'spread={screwScene}',
+  swallow: 'spread={swallowScene}',
+  'air-cushion': 'spread={airCushionScene}',
+  ball: 'spread={ballScene}',
+  zip: 'spread={zipScene}',
+  skater: 'spread={skaterScene}',
+  cat: 'spread={catScene}',
+  penguin: 'spread={penguinScene}',
+  octopus: 'spread={octopusScene}',
+  sign: 'spread={signScene}',
+  letter: 'spread={letterScene}',
+}
 
-// Room for the figures that look out of the button.
+// Room for the figures that look out of the button. The button of a scene is 44
+// high, so nothing moves when the scenes arrive.
 const looks = StyleSheet.create({
   sceneRoom: {
+    minHeight: 32 + 44 + 12,
     paddingTop: 32,
     paddingBottom: 12,
   },
 })
 
 export function ThemeTogglePreview() {
+  const findScene = useAllScenes()
+
   return (
     <SampleBoard>
       <SampleGroup note={copy.sceneNote} title={copy.sceneTitle}>
-        {SCENE_SAMPLES.map(function showScene({ scene, name, api }) {
+        {SCENE_NAMES.map(function showScene(name) {
+          const scene = findScene(name)
+
           return (
-            <SampleCase key={api} api={api} name={name} span="half">
+            <SampleCase
+              key={name}
+              api={SCENE_APIS[name]}
+              name={copy.sceneNames[name]}
+              span="half"
+            >
               <View style={looks.sceneRoom}>
-                <PageThemeToggle label={copy.themeLabel} spread={scene} />
+                {scene != null && (
+                  <PageThemeToggle label={copy.themeLabel} spread={scene} />
+                )}
               </View>
             </SampleCase>
           )

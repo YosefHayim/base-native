@@ -133,6 +133,16 @@ function bringsOnlyTheTwelve() {
   expect(listCopiedScenes('illustration')).toEqual([])
 }
 
+function listFilesThatPlayScenes(controlName) {
+  return listComponentFiles(sourceDirectory, controlName)
+    .map(function readFileName(filePath) {
+      return basename(filePath)
+    })
+    .filter(function isPartOfScenes(fileName) {
+      return fileName.startsWith('theme-scene') || fileName.includes('-scene.')
+    })
+}
+
 function bringsOnlyTheThemeSceneYouPick() {
   const themeScenes = Object.keys(packageDetails.exports)
     .map(function readControlName(publishedPath) {
@@ -152,6 +162,10 @@ function bringsOnlyTheThemeSceneYouPick() {
 
   expect(themeScenes).toContain('skeleton-scene')
   expect(listCopiedThemeScenes('theme-toggle')).toEqual([])
+  expect(listFilesThatPlayScenes('theme-toggle')).toEqual([])
+  expect(listFilesThatPlayScenes('skeleton-scene')).toContain(
+    'theme-scene-player.ts',
+  )
 
   for (const sceneName of themeScenes) {
     expect(listCopiedThemeScenes(sceneName)).toEqual([sceneName])
@@ -175,7 +189,7 @@ describe('listComponentFiles', function describeListComponentFiles() {
     bringsOnlyTheTwelve,
   )
   test(
-    'the theme toggle brings no scene, and a theme scene brings only itself',
+    'the theme toggle brings no scene and nothing that plays one, and a theme scene brings only itself',
     bringsOnlyTheThemeSceneYouPick,
   )
   test(

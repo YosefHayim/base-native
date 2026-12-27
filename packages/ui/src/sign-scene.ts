@@ -1,3 +1,4 @@
+import { makePlayable } from './playable-scene'
 import { drawRoundButton, SCENE_BUTTON_RADIUS } from './scene-button'
 import {
   type Eye,
@@ -19,7 +20,6 @@ import {
   type SceneArt,
   type ScenePicture,
   type SceneShape,
-  type ThemeScene,
 } from './theme-scene'
 
 // One post of the sign, with the strip of the screen it fills while it's flat.
@@ -76,14 +76,14 @@ const LIGHT_ANGLE = 28
 
 // An old billboard: posts with three sides, the light page, the dark page and a
 // sunrise. The way to light passes the sunrise.
-export const signScene: ThemeScene = {
+export const signScene = makePlayable({
   name: 'sign',
   secondsToDark: SCENE_SECONDS,
   secondsToLight: SCENE_SECONDS,
   secondPress: 'turns-back',
   draw: drawSignScene,
   furtherCopies: { old: POST_COUNT - 1, new: POST_COUNT - 1 },
-}
+})
 
 function drawSignScene(moment: PlacedSceneMoment): ScenePicture {
   const { isGettingDark } = moment

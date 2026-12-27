@@ -23,6 +23,7 @@ import {
   type SceneScreen,
 } from './theme-scene'
 import { PageEdge, SceneArtLayer } from './theme-scene-art'
+import { waitForCopies } from './theme-scene-copies'
 import { pickBackdrop, pickSceneColors } from './theme-scene-looks'
 import { placePiece } from './theme-scene-page-place'
 import type {
@@ -97,7 +98,7 @@ function BothPages({ children }: ThemeScenePagesProps) {
   const rootRef = useRef<ViewInstance>(null)
   const firstPageRef = useRef<ViewInstance>(null)
   const pagesInPlace = useRef(new Set<string>())
-  const tellPagesAreReady = useRef<(() => void) | null>(null)
+  const stopWaiting = useRef<(areInPlace: boolean) => void>(doNothing)
   const [frame, setFrame] = useState<SceneFrame | null>(null)
   const [copies, setCopies] = useState<CopiedPage[]>([])
 
@@ -111,22 +112,31 @@ function BothPages({ children }: ThemeScenePagesProps) {
         rootRef,
         showFrame: setFrame,
         showCopies,
+        removeCopies,
       })
     }
 
-    function showCopies(newCopies: CopiedPage[]) {
+    async function showCopies(newCopies: CopiedPage[]) {
+      const waiting = waitForCopies()
+
+      stopWaiting.current(false)
+      stopWaiting.current = waiting.stop
       pagesInPlace.current.clear()
       setCopies(newCopies)
 
-      return new Promise<void>(function waitForPages(resolve) {
-        if (newCopies.length == 0) {
-          resolve()
+      const areInPlace = await waiting.areInPlace
 
-          return
-        }
+      // Copies that come too late must not show up in the middle of the scene.
+      if (areInPlace == false && stopWaiting.current == waiting.stop) {
+        setCopies([])
+      }
 
-        tellPagesAreReady.current = resolve
-      })
+      return areInPlace
+    }
+
+    function removeCopies() {
+      stopWaiting.current(false)
+      setCopies([])
     }
   }, [])
 
@@ -138,11 +148,12 @@ function BothPages({ children }: ThemeScenePagesProps) {
       return
     }
 
+    const tellReady = stopWaiting.current
+
     // The scroll place reaches the screen one picture later.
     requestAnimationFrame(function startScene() {
-      requestAnimationFrame(function tellReady() {
-        tellPagesAreReady.current?.()
-        tellPagesAreReady.current = null
+      requestAnimationFrame(function tellPagesAreReady() {
+        tellReady(true)
       })
     })
   }
@@ -310,13 +321,15 @@ function buildTheatre({
   rootRef,
   showFrame,
   showCopies,
+  removeCopies,
 }: {
   isSecondPage: boolean
   settings: RefObject<SceneStageSettings>
   rootRef: RefObject<ViewInstance | null>
   showFrame: (frame: SceneFrame | null) => void
-  // Ends when every copy is in its place.
-  showCopies: (copies: CopiedPage[]) => Promise<void>
+  // Ends when every copy is in its place. False when that took too long.
+  showCopies: (copies: CopiedPage[]) => Promise<boolean>
+  removeCopies: () => void
 }): SceneTheatre {
   // The scene moves the page with the button in it, so its place is read before.
   let screenAtStart: SceneScreen | null = null
@@ -341,16 +354,29 @@ function buildTheatre({
     }
   }
 
+  function close() {
+    screenAtStart = null
+    removeCopies()
+    showFrame(null)
+  }
+
+  // The app learns the new theme only here, when the change is decided.
+  async function leaveTheme(theme: ThemeOfScene) {
+    if (settings.current.readAppTheme() != theme) {
+      await settings.current.changeAppTheme(theme, false)
+    }
+  }
+
   return {
     isSecondPage,
     show: showFrame,
     open() {},
     connect: connectNothing,
+    close,
 
-    close() {
-      screenAtStart = null
-      showCopies([])
-      showFrame(null)
+    clear(theme) {
+      leaveTheme(theme)
+      close()
     },
 
     readAppTheme() {
@@ -361,21 +387,17 @@ function buildTheatre({
       return screenAtStart ?? measure()
     },
 
-    async openPages(newTheme, furtherCopies) {
+    openPages({ newTheme, furtherCopies }) {
       const oldTheme = settings.current.readAppTheme()
 
       screenAtStart = measure()
-      await showCopies(listCopies(oldTheme, newTheme, furtherCopies))
 
-      return true
+      return showCopies(listCopies(oldTheme, newTheme, furtherCopies))
     },
 
     async closePages(theme) {
-      if (settings.current.readAppTheme() != theme) {
-        await settings.current.changeAppTheme(theme)
-      }
-
-      await showCopies([])
+      await leaveTheme(theme)
+      removeCopies()
       screenAtStart = null
     },
   }
@@ -431,11 +453,17 @@ const SECOND_PAGE: ScenePages = {
       isSecondPage: true,
       settings,
       rootRef: { current: null },
-      showFrame() {},
-      async showCopies() {},
+      showFrame: doNothing,
+      removeCopies: doNothing,
+
+      async showCopies() {
+        return false
+      },
     })
   },
 }
+
+function doNothing() {}
 
 const WHOLE_FIRST_PAGE: PlacedPiece = {
   piece: { page: 'old' },

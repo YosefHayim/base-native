@@ -1,3 +1,4 @@
+import { makePlayable } from './playable-scene'
 import { drawRoundButton } from './scene-button'
 import {
   drawLine,
@@ -25,7 +26,6 @@ import type {
   ScenePicture,
   SceneScreen,
   SceneShape,
-  ThemeScene,
 } from './theme-scene'
 
 interface Halves {
@@ -47,7 +47,7 @@ const HALVES_GONE = 0.995
 
 // A bear on skates jumps out of the button and cuts the light page in two with
 // one curve. For the day it skates the seam shut again.
-export const skaterScene: ThemeScene = {
+export const skaterScene = makePlayable({
   name: 'skater',
   secondsToDark: SECONDS_TO_DARK,
   secondsToLight: SECONDS_TO_LIGHT,
@@ -56,7 +56,7 @@ export const skaterScene: ThemeScene = {
 
   // The light page is in two halves. It is the old one, and later the new one.
   furtherCopies: { old: 1, new: 1 },
-}
+})
 
 function drawSkaterScene(moment: PlacedSceneMoment): ScenePicture {
   const seconds = readSeconds(moment)

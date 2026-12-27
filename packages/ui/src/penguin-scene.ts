@@ -18,6 +18,7 @@ import {
   drawPenguin,
   type PenguinPose,
 } from './penguin-figure'
+import { makePlayable } from './playable-scene'
 import { drawRoundButton } from './scene-button'
 import {
   clamp,
@@ -42,7 +43,6 @@ import {
   type ScenePicture,
   type SceneScreen,
   type SceneShape,
-  type ThemeScene,
 } from './theme-scene'
 
 interface PenguinStory {
@@ -236,13 +236,13 @@ const COVERED_LOOK: Track = [
 
 // A penguin whips the light page off like a tablecloth, and all that lies on the
 // table stays. Later he throws the cloth back on, and it lands on him.
-export const penguinScene: ThemeScene = {
+export const penguinScene = makePlayable({
   name: 'penguin',
   secondsToDark: SECONDS_TO_DARK,
   secondsToLight: SECONDS_TO_LIGHT,
   secondPress: 'turns-back',
   draw: drawPenguinScene,
-}
+})
 
 function drawPenguinScene(moment: PlacedSceneMoment): ScenePicture {
   if (moment.isGettingDark) {

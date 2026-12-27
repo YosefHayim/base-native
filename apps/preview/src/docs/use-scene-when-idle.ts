@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react'
-import type { ThemeScene } from 'touchmade/theme-scene'
+import type { SceneChoice } from 'touchmade/theme-toggle'
 
 // The skeleton of the button at the top of every page. It comes after the page
 // itself, so a press finds it ready and the first drawing never waits for it.
-export function useSceneWhenIdle(): ThemeScene | undefined {
-  const [scene, setScene] = useState<ThemeScene | undefined>(loadedScene)
+export function useSceneWhenIdle(): SceneChoice | undefined {
+  const [scene, setScene] = useState<SceneChoice | undefined>(loadedScene)
 
   useEffect(function loadAfterFirstDrawing() {
     if (loadedScene != null) {
@@ -57,7 +57,7 @@ function waitUntilIdle(run: () => void) {
 }
 
 // Shared by all pages, so it is loaded once per visit.
-let loadedScene: ThemeScene | undefined
+let loadedScene: SceneChoice | undefined
 
 const SOON_MILLISECONDS = 200
 const LONGEST_WAIT_MILLISECONDS = 1500

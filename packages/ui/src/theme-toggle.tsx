@@ -16,11 +16,9 @@ import {
   useLooks,
   useVibration,
 } from './design-provider'
+import type { SceneChoice, ThemeChange } from './scene-choice'
 import { drawSunAndMoon } from './sun-and-moon'
 import { Text } from './text'
-import { drawScene, RESTING_PROMISE, type ThemeScene } from './theme-scene'
-import { SceneButton } from './theme-scene-art'
-import { pickSceneColors } from './theme-scene-looks'
 import type { ThemeSpread } from './theme-spreads'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 import { type ThemeMode, useThemeSpread } from './use-theme-spread'
@@ -44,15 +42,18 @@ const englishWords = {
   darkThemeIsOn: 'Dark theme is on',
 }
 
+export type { SceneChoice, ThemeChange } from './scene-choice'
 export { THEME_SPREADS, type ThemeSpread } from './theme-spreads'
 export type { ThemeMode } from './use-theme-spread'
 
 interface ThemeToggleProps {
   label: string
   colorMode: ThemeMode
-  onColorModeChange: (themeMode: ThemeMode) => void
+  // With change.isOnlyShown a hand still holds the rope of a scene: show the
+  // theme, but don't save it yet.
+  onColorModeChange: (themeMode: ThemeMode, change?: ThemeChange) => void
   // The name of an effect, or a whole scene such as skeletonScene.
-  spread?: ThemeSpread | ThemeScene
+  spread?: ThemeSpread | SceneChoice
   duration?: number
   lightLabel?: string
   darkLabel?: string
@@ -61,10 +62,6 @@ interface ThemeToggleProps {
 
 interface SunAndMoonProps {
   colorMode: ThemeMode
-}
-
-interface RestingSceneButtonProps extends SunAndMoonProps {
-  scene: ThemeScene
 }
 
 export function ThemeToggle({
@@ -116,9 +113,7 @@ export function ThemeToggle({
         {...pullHandlers}
       >
         {scene == null && <SunAndMoon colorMode={colorMode} />}
-        {scene != null && isButtonDrawnByScene == false && (
-          <RestingSceneButton colorMode={colorMode} scene={scene} />
-        )}
+        {isButtonDrawnByScene == false && scene?.showRestingButton(colorMode)}
         <Text id={stateLabelId} style={looks.stateLabel}>
           {stateLabels[colorMode]}
         </Text>
@@ -138,44 +133,12 @@ function describeStateOnPhone(stateLabel: string) {
   return { accessibilityValue: { text: stateLabel } }
 }
 
-function pickScene(spread: ThemeSpread | ThemeScene | undefined) {
+function pickScene(spread: ThemeSpread | SceneChoice | undefined) {
   if (spread == null || typeof spread == 'string') {
     return null
   }
 
   return spread
-}
-
-// The first picture of the scene, so the button looks the same before and in it.
-function RestingSceneButton({ colorMode, scene }: RestingSceneButtonProps) {
-  const design = useDesign()
-  const middle = SCENE_BUTTON_SIZE / 2
-
-  const { art } = drawScene(scene, {
-    width: SCENE_BUTTON_SIZE,
-    height: SCENE_BUTTON_SIZE,
-    button: { x: middle, y: middle },
-    isGettingDark: colorMode == 'light',
-    action: { kind: 'resting' },
-    promise: RESTING_PROMISE,
-  })
-
-  const shapes = art
-    .filter(function isDrawnNow({ theme }) {
-      return theme == colorMode
-    })
-    .flatMap(function readShapes(ownArt) {
-      return ownArt.shapes
-    })
-
-  return (
-    <SceneButton
-      colors={pickSceneColors(design)}
-      height={SCENE_BUTTON_SIZE}
-      shapes={shapes}
-      width={SCENE_BUTTON_SIZE}
-    />
-  )
 }
 
 function SunAndMoon({ colorMode }: SunAndMoonProps) {

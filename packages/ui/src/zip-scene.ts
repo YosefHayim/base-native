@@ -1,3 +1,4 @@
+import { makePlayable } from './playable-scene'
 import { drawRoundButton } from './scene-button'
 import { mix, readShare, round, settle, smoothen } from './scene-motion'
 import { drawPolygon } from './spread-outlines'
@@ -7,7 +8,6 @@ import type {
   SceneArt,
   ScenePicture,
   SceneShape,
-  ThemeScene,
 } from './theme-scene'
 import {
   type ClothHalf,
@@ -37,7 +37,7 @@ const LINING = 'fill'
 
 // The light page is a jacket. The button turns into the slider of its zip, runs
 // down, and both halves fall open. Later the slider pulls them shut again.
-export const zipScene: ThemeScene = {
+export const zipScene = makePlayable({
   name: 'zip',
   secondsToDark: SCENE_SECONDS,
   secondsToLight: SCENE_SECONDS,
@@ -45,7 +45,7 @@ export const zipScene: ThemeScene = {
   draw: drawZipScene,
   // Each half of the light page is a piece of its own.
   furtherCopies: { old: 1, new: 1 },
-}
+})
 
 function drawZipScene(moment: PlacedSceneMoment): ScenePicture {
   const { action } = moment
