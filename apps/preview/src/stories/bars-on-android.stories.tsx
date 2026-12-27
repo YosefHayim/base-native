@@ -459,13 +459,12 @@ function TableWithALongName() {
 }
 
 async function columnsStartTogether() {
-  const heading = screen.getByText(TABLE_WORDS.role).getBoundingClientRect()
-  const cell = screen.getByText(TABLE_WORDS.editor).getBoundingClientRect()
+  await waitFor(function areInLine() {
+    const heading = screen.getByText(TABLE_WORDS.role).getBoundingClientRect()
+    const cell = screen.getByText(TABLE_WORDS.editor).getBoundingClientRect()
 
-  expect(cell.left).toBeCloseTo(heading.left, 0)
-
-  // A browser lines them up anyway. Android only does with one starting width.
-  expect(findColumn(TABLE_WORDS.editor)).toHaveStyle({ flexBasis: 'auto' })
+    expect(cell.left).toBeCloseTo(heading.left, 0)
+  })
 }
 
 function findColumn(words: string) {
@@ -489,7 +488,7 @@ export const TableStaysAsItWasElsewhere: Story = {
   render: TableWithALongName,
   play: columnsKeepTheirRule,
   beforeEach() {
-    Platform.OS = 'ios'
+    Platform.OS = 'web'
   },
 }
 

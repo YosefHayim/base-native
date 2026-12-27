@@ -194,9 +194,9 @@ function pickJoinedText(
 
   const partSize = { minHeight: joint.partHeight }
 
-  // In a column nothing says how high a part may grow, and Android lets it
-  // grow over the whole screen.
-  if (joint.orientation == 'vertical' && Platform.OS == 'android') {
+  // In a column nothing says how high a part may grow, and a phone lets it grow
+  // over the whole screen.
+  if (joint.orientation == 'vertical' && Platform.OS != 'web') {
     return [partSize, joinedLook]
   }
 
