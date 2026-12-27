@@ -118,6 +118,14 @@ async function readWhatExactly(step: PlayStep) {
   await expect(step.canvas.getByText(orders.title)).toBeVisible()
 }
 
+async function claimNothingOffline(step: PlayStep) {
+  await switchAds(step)
+  await press(step, 'Save my choice')
+
+  await expect(step.args.onSave).not.toHaveBeenCalled()
+  await expect(step.canvas.queryByText('Your choice is saved')).toBeNull()
+}
+
 export const OnlyNecessary: Story = { play: sayNoInOnePress }
 
 export const AcceptAll: Story = { play: sayYesInOnePress }
@@ -127,6 +135,11 @@ export const OwnChoice: Story = { play: seeWhoGetsIt }
 export const DoesNotSave: Story = {
   args: { onSave: fn(loseConnection) },
   play: keepSwitchesAfterAFailure,
+}
+
+export const Offline: Story = {
+  args: { status: 'offline' },
+  play: claimNothingOffline,
 }
 
 export const WhatExactly: Story = { play: readWhatExactly }
