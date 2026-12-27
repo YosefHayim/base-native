@@ -1,61 +1,74 @@
+import { Icon } from 'base-native/icon'
 import { theme } from 'base-native/theme'
+import { THEME_SPREADS } from 'base-native/theme-toggle'
+import { useReducedMotion } from 'base-native/use-reduced-motion'
+import { useEffect, useState } from 'react'
 import {
-  THEME_SPREADS,
-  type ThemeSpread,
-  ThemeToggle,
-} from 'base-native/theme-toggle'
-import { useThemeSpread } from 'base-native/use-theme-spread'
-import { useState } from 'react'
-import {
+  type LayoutChangeEvent,
   Pressable,
   StyleSheet,
   Text,
-  useWindowDimensions,
   View,
 } from 'react-native'
 
 import copy from '@/copy/theme-toggle.json'
 import { docsColors } from '@/docs/docs-colors'
-import { storeThemeMode } from '@/docs/theme-document'
-import { ThemeSpreadSign } from '@/docs/theme-spread-sign'
-import { usePageTheme } from '@/docs/use-page-theme'
+import { effectClock } from '@/theme-effects/clock'
+import { EffectBox } from '@/theme-effects/effect-box'
 
-const narrowestWindowSideBySide = 1000
-const narrowestWindowWithFiveColumns = 560
-
-interface ReadingScreenProps {
-  spread: ThemeSpread
-}
-
-interface SpreadTileProps {
-  spread: ThemeSpread
-  isChosen: boolean
-  onChoose: (spread: ThemeSpread) => void
+interface PauseButtonProps {
+  isPaused: boolean
+  onPress: () => void
 }
 
 export function ThemeToggleShowcase() {
-  const [chosenSpread, setChosenSpread] = useState<ThemeSpread>('circle')
-  const viewport = useWindowDimensions()
-  const isStacked = viewport.width < narrowestWindowSideBySide
+  const isMotionReduced = useReducedMotion()
+  const [isPaused, setIsPaused] = useState(false)
+  const [wallWidth, setWallWidth] = useState(WALL_WIDTH_ON_WIDE_WINDOW)
+  const columns = countColumns(wallWidth)
+  const boxWidth = fitBoxWidth(wallWidth, columns)
+
+  useEffect(
+    function pauseOrResume() {
+      if (isPaused) {
+        effectClock.pause()
+      } else {
+        effectClock.resume()
+      }
+    },
+    [isPaused],
+  )
+
+  function togglePause() {
+    setIsPaused(isPaused == false)
+  }
+
+  function measureWall(event: LayoutChangeEvent) {
+    setWallWidth(event.nativeEvent.layout.width)
+  }
 
   return (
-    <View style={[looks.board, isStacked && looks.stackedBoard]}>
-      <View style={[looks.stage, isStacked && looks.stackedStage]}>
-        <ReadingScreen spread={chosenSpread} />
+    <View style={looks.showcase}>
+      <View style={looks.top}>
+        <Text style={looks.hint}>{copy.showcaseHint}</Text>
+        {isMotionReduced == false && (
+          <PauseButton isPaused={isPaused} onPress={togglePause} />
+        )}
       </View>
 
       <View
         accessibilityLabel={copy.showcaseGrid}
         role="group"
-        style={looks.tiles}
+        style={looks.wall}
+        onLayout={measureWall}
       >
-        {THEME_SPREADS.map(function showTile(spread) {
+        {THEME_SPREADS.map(function showBox(spread, place) {
           return (
-            <SpreadTile
+            <EffectBox
               key={spread}
-              isChosen={spread == chosenSpread}
+              place={place}
               spread={spread}
-              onChoose={setChosenSpread}
+              width={boxWidth}
             />
           )
         })}
@@ -64,199 +77,92 @@ export function ThemeToggleShowcase() {
   )
 }
 
-function ReadingScreen({ spread }: ReadingScreenProps) {
-  const pageTheme = usePageTheme()
-
+function PauseButton({ isPaused, onPress }: PauseButtonProps) {
   return (
-    <View style={looks.screen}>
-      <View style={looks.screenBar}>
-        <Text style={looks.quietWords}>{copy.showcaseChapter}</Text>
-        <ThemeToggle
-          colorMode={pageTheme}
-          label={copy.themeLabel}
-          spread={spread}
-          onColorModeChange={storeThemeMode}
-        />
-      </View>
-
-      <View style={looks.story}>
-        <Text style={looks.storyTitle}>{copy.showcaseTitle}</Text>
-        {copy.showcaseLines.map(showParagraph)}
-      </View>
-
-      <View style={looks.reading}>
-        <View style={looks.track}>
-          <View style={looks.readPart} />
-        </View>
-        <View style={looks.screenBar}>
-          <Text style={looks.quietWords}>{copy.showcasePage}</Text>
-          <Text style={looks.quietWords}>{copy.showcaseLeft}</Text>
-        </View>
-      </View>
-    </View>
+    <Pressable
+      accessibilityRole="button"
+      style={looks.pauseButton}
+      onPress={onPress}
+    >
+      {isPaused && <Icon name="play" width={16} />}
+      {isPaused == false && <Icon name="pause" width={16} />}
+      <Text style={looks.pauseLabel}>{pickPauseLabel(isPaused)}</Text>
+    </Pressable>
   )
 }
 
-function showParagraph(paragraph: string) {
-  return (
-    <Text key={paragraph} style={looks.paragraph}>
-      {paragraph}
-    </Text>
-  )
+function pickPauseLabel(isPaused: boolean) {
+  if (isPaused) {
+    return copy.showcasePlay
+  }
+
+  return copy.showcasePause
 }
 
-function SpreadTile({ spread, isChosen, onChoose }: SpreadTileProps) {
-  const [isHovered, setIsHovered] = useState(false)
-  const viewport = useWindowDimensions()
-  const hasThreeColumns = viewport.width < narrowestWindowWithFiveColumns
-
-  const { buttonRef, changeTheme, layer } = useThemeSpread({
-    colorMode: usePageTheme(),
-    onColorModeChange: storeThemeMode,
-    spread,
-  })
-
-  function handlePress() {
-    onChoose(spread)
-    changeTheme()
+function countColumns(wallWidth: number) {
+  if (wallWidth < NARROWEST_WALL_WITH_THREE) {
+    return 2
   }
 
-  function handleHoverIn() {
-    setIsHovered(true)
-  }
-
-  function handleHoverOut() {
-    setIsHovered(false)
-  }
-
-  return (
-    <>
-      <Pressable
-        accessibilityLabel={`${copy.showcaseWay} ${spread}`}
-        accessibilityRole="button"
-        aria-pressed={isChosen}
-        onHoverIn={handleHoverIn}
-        onHoverOut={handleHoverOut}
-        onPress={handlePress}
-        ref={buttonRef}
-        style={[
-          looks.tile,
-          hasThreeColumns && looks.wideTile,
-          isChosen && looks.chosenTile,
-        ]}
-      >
-        <ThemeSpreadSign size={26} spread={spread} />
-        <Text
-          numberOfLines={1}
-          style={[
-            looks.tileName,
-            (isChosen || isHovered) && looks.chosenTileName,
-          ]}
-        >
-          {spread}
-        </Text>
-      </Pressable>
-
-      {layer}
-    </>
-  )
+  return 3
 }
+
+// A box is 4 wide and 3 high. In whole pixels, no thin line of the old theme is
+// left at its edges.
+function fitBoxWidth(wallWidth: number, columns: number) {
+  const widest = (wallWidth - GAP * (columns - 1)) / columns
+
+  return Math.floor(widest / 4) * 4
+}
+
+const GAP = 16
+const NARROWEST_WALL_WITH_THREE = 480
+
+// The page is built before the wall can be measured, so it starts with this.
+const WALL_WIDTH_ON_WIDE_WINDOW = 718
 
 const looks = StyleSheet.create({
-  board: {
+  showcase: {
     width: '100%',
-    overflow: 'hidden',
-    flexDirection: 'row',
-    borderWidth: 1,
-    borderColor: docsColors.hairline,
-    borderRadius: 16,
-    borderCurve: 'continuous',
-    backgroundColor: theme.background,
-  },
-  stackedBoard: {
-    flexDirection: 'column',
-  },
-  stage: {
-    width: 264,
-    padding: 24,
-  },
-  stackedStage: {
-    width: '100%',
-    maxWidth: 380,
-    alignSelf: 'center',
-  },
-  screen: {
-    flexGrow: 1,
-    justifyContent: 'space-between',
     gap: 24,
   },
-  screenBar: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-  },
-  quietWords: {
-    color: theme.mutedForeground,
-    fontSize: 12,
-  },
-  story: {
-    gap: 14,
-  },
-  storyTitle: {
-    color: theme.foreground,
-    fontSize: 24,
-    fontWeight: '600',
-    letterSpacing: -0.6,
-  },
-  paragraph: {
-    color: theme.foreground,
-    fontSize: 15,
-    lineHeight: 25,
-  },
-  reading: {
-    gap: 10,
-  },
-  track: {
-    height: 3,
-    borderRadius: 2,
-    backgroundColor: theme.secondary,
-  },
-  readPart: {
-    width: '25%',
-    height: 3,
-    borderRadius: 2,
-    backgroundColor: theme.foreground,
-  },
-  tiles: {
-    flex: 1,
+  top: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    marginBottom: -1,
-    marginEnd: -1,
-  },
-  tile: {
-    width: '20%',
-    height: 86,
     alignItems: 'center',
-    justifyContent: 'center',
-    gap: 9,
-    borderTopWidth: 1,
-    borderStartWidth: 1,
-    borderColor: docsColors.hairline,
-    marginTop: -1,
-    marginBottom: 1,
+    gap: 16,
   },
-  wideTile: {
-    width: '33.333%',
-  },
-  chosenTile: {
-    backgroundColor: docsColors.stage,
-  },
-  tileName: {
+  hint: {
+    flexGrow: 1,
+    flexShrink: 1,
+    flexBasis: 230,
     color: theme.mutedForeground,
-    fontSize: 11.5,
+    fontSize: 14,
+    lineHeight: 21,
   },
-  chosenTileName: {
+  wall: {
+    width: '100%',
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'space-between',
+    rowGap: 12,
+  },
+  pauseButton: {
+    height: 40,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    paddingHorizontal: 14,
+    borderWidth: 1,
+    borderColor: docsColors.hairline,
+    borderRadius: 12,
+    borderCurve: 'continuous',
+    backgroundColor: docsColors.surface,
+  },
+  pauseLabel: {
+    minWidth: 42,
     color: theme.foreground,
+    fontSize: 14,
+    fontWeight: '500',
   },
 })

@@ -1,0 +1,65 @@
+import {
+  describeNewPage,
+  describeOldPage,
+} from 'base-native/theme-spread-looks'
+import {
+  drawThemeSpread,
+  type SpreadMoment,
+  type SpreadPicture,
+} from 'base-native/theme-spreads'
+import type { ThemeSpread } from 'base-native/theme-toggle'
+
+import type { EffectMoment } from './loop'
+import { placeToggle, READING_SCREEN } from './reading-screen-size'
+
+interface ThemePages {
+  light: HTMLElement
+  dark: HTMLElement
+}
+
+interface EffectDrawing {
+  pages: ThemePages
+  spread: ThemeSpread
+  moment: EffectMoment
+  isRightToLeft: boolean
+}
+
+export function drawEffect({
+  pages,
+  spread,
+  moment,
+  isRightToLeft,
+}: EffectDrawing) {
+  const isGettingDark = moment.newTheme == 'dark'
+
+  const picture = drawPicture(spread, {
+    ...READING_SCREEN,
+    ...placeToggle(isRightToLeft),
+    isRightToLeft,
+    isGettingDark,
+    progress: moment.progress,
+  })
+
+  const newLook = { ...PLAIN, ...describeNewPage(picture), zIndex: 1 }
+  const oldLook = { ...PLAIN, ...describeOldPage(picture), zIndex: 0 }
+
+  if (isGettingDark) {
+    Object.assign(pages.dark.style, newLook)
+    Object.assign(pages.light.style, oldLook)
+  } else {
+    Object.assign(pages.light.style, newLook)
+    Object.assign(pages.dark.style, oldLook)
+  }
+}
+
+// Without an effect the new theme is simply there.
+function drawPicture(spread: ThemeSpread, moment: SpreadMoment): SpreadPicture {
+  if (spread == 'none') {
+    return { kind: 'veil', opacity: 1, blur: 0 }
+  }
+
+  return drawThemeSpread(spread, moment)
+}
+
+// Takes away what the box drew when its themes had the other order.
+const PLAIN = { clipPath: 'none', maskImage: 'none', filter: 'none', scale: 1 }

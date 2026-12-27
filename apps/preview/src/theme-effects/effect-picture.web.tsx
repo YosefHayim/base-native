@@ -1,0 +1,125 @@
+import { useDirection } from 'base-native/direction'
+import { useReducedMotion } from 'base-native/use-reduced-motion'
+import { type CSSProperties, useEffect, useRef } from 'react'
+
+import { ThemeScope } from '@/docs/theme-scope'
+
+import { effectClock } from './clock'
+import { drawEffect } from './draw-effect'
+import type { EffectPictureProps } from './effect-picture'
+import { type EffectMoment, HALFWAY_TO_DARK, readEffectMoment } from './loop'
+import { ReadingScreen } from './reading-screen'
+import { READING_SCREEN } from './reading-screen-size'
+
+export function EffectPicture({ spread, place, width }: EffectPictureProps) {
+  const isMotionReduced = useReducedMotion()
+  const direction = useDirection()
+  const pictureRef = useRef<HTMLDivElement>(null)
+  const lightRef = useRef<HTMLDivElement>(null)
+  const darkRef = useRef<HTMLDivElement>(null)
+
+  useEffect(
+    function playEffect() {
+      const picture = pictureRef.current
+      const light = lightRef.current
+      const dark = darkRef.current
+
+      if (picture == null || light == null || dark == null) {
+        return
+      }
+
+      const pages = { light, dark }
+      const isRightToLeft = direction == 'rtl'
+      let shownMoment: EffectMoment | null = null
+
+      function drawMoment(moment: EffectMoment) {
+        drawEffect({ pages, spread, moment, isRightToLeft })
+        shownMoment = moment
+      }
+
+      if (isMotionReduced) {
+        drawMoment(HALFWAY_TO_DARK)
+
+        return
+      }
+
+      function drawBox(clockMilliseconds: number) {
+        const moment = readEffectMoment(clockMilliseconds, place)
+        const isResting =
+          shownMoment?.newTheme == moment.newTheme &&
+          shownMoment.progress == moment.progress
+
+        if (isResting == false) {
+          drawMoment(moment)
+        }
+      }
+
+      const observer = new IntersectionObserver(
+        function moveOnlyWhileSeen(places) {
+          if (places.at(-1)?.isIntersecting) {
+            effectClock.follow(drawBox)
+          } else {
+            effectClock.leave(drawBox)
+          }
+        },
+      )
+
+      observer.observe(picture)
+
+      return function stopEffect() {
+        observer.disconnect()
+        effectClock.leave(drawBox)
+      }
+    },
+    [direction, isMotionReduced, place, spread],
+  )
+
+  const scale = width / READING_SCREEN.width
+
+  return (
+    <div aria-hidden ref={pictureRef} style={looks.picture}>
+      <div style={{ ...looks.screen, transform: `scale(${scale})` }}>
+        <div ref={lightRef} style={looks.firstPage}>
+          <ThemeScope themeMode="light">
+            <ReadingScreen themeMode="light" />
+          </ThemeScope>
+        </div>
+        <div ref={darkRef} style={looks.page}>
+          <ThemeScope themeMode="dark">
+            <ReadingScreen themeMode="dark" />
+          </ThemeScope>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+const looks = {
+  picture: {
+    position: 'absolute',
+    inset: 0,
+    overflow: 'hidden',
+    contain: 'strict',
+    pointerEvents: 'none',
+  },
+  screen: {
+    ...READING_SCREEN,
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    transformOrigin: '0 0',
+  },
+  firstPage: {
+    ...READING_SCREEN,
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    zIndex: 1,
+  },
+  page: {
+    ...READING_SCREEN,
+    position: 'absolute',
+    top: 0,
+    left: 0,
+  },
+} satisfies Record<string, CSSProperties>
