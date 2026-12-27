@@ -13,6 +13,7 @@ import {
 
 import { ExpandingCardPage } from './expanding-card-page'
 import type { CardParts, Frame } from './expanding-card-travel'
+import { readStatusBarHeight } from './status-bar-height'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 import { useControlledOpen } from './use-controlled-open'
@@ -100,16 +101,16 @@ export function ExpandingCard({
   }
 
   async function measureParts(stage: ViewInstance | null): Promise<CardParts> {
-    // On Android the stage can start under the status bar, where the window
-    // does not, so everything is measured from the stage.
+    // Everything is measured from the stage, which covers the status bar.
     const stagePlace = await measureFrame(stage)
+    const stageTop = stagePlace.y - readStatusBarHeight()
     const card = await measureFrame(cardRef.current)
     const picturePlace = await measureFrame(pictureRef.current)
     const titlePlace = await measureFrame(titleRef.current)
     const descriptionPlace = await measureFrame(descriptionRef.current)
 
     return {
-      card: measureFrom(stagePlace, card),
+      card: measureFrom({ ...stagePlace, y: stageTop }, card),
       picture: measureFrom(card, picturePlace),
       title: measureFrom(card, titlePlace),
       description: measureFrom(card, descriptionPlace),
