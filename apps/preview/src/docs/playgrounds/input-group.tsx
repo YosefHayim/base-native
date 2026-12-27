@@ -9,7 +9,7 @@ import copy from '@/copy/input-group.json'
 
 import { createPlayground } from '../playground-section/playground'
 
-const fieldSize = { width: 320 }
+const fieldSize = { width: 320, maxWidth: '100%' } as const
 
 export const inputGroupPlayground = createPlayground({
   control: InputGroup,

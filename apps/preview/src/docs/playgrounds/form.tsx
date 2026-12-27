@@ -12,7 +12,7 @@ import copy from '@/copy/form.json'
 
 import { createPlayground } from '../playground-section/playground'
 
-const formSize = { width: 320 }
+const formSize = { width: 320, maxWidth: '100%' } as const
 
 export const formPlayground = createPlayground({
   control: FormField,

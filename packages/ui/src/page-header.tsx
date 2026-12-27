@@ -345,6 +345,8 @@ function describeLooks(theme: Theme) {
     },
     actions: {
       flexDirection: 'row',
+      flexWrap: 'wrap',
+      flexShrink: 1,
       alignItems: 'center',
       gap: theme.actionGap,
     },

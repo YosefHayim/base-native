@@ -143,10 +143,12 @@ function BrandChoice({
       accessibilityLabel={label}
       accessibilityRole="button"
       aria-pressed={isChosen}
-      style={[looks.brand, isChosen && { borderColor: color }]}
+      style={looks.pressArea}
       onPress={onChoose}
     >
-      <View style={[looks.brandDot, { backgroundColor: color }]} />
+      <View style={[looks.brand, isChosen && { borderColor: color }]}>
+        <View style={[looks.brandDot, { backgroundColor: color }]} />
+      </View>
     </Pressable>
   )
 }
@@ -162,10 +164,10 @@ function Choice({
       accessibilityLabel={label}
       accessibilityRole="button"
       aria-pressed={isChosen}
-      style={[looks.choice, isChosen && looks.chosen]}
+      style={looks.pressArea}
       onPress={onChoose}
     >
-      {children}
+      <View style={[looks.choice, isChosen && looks.chosen]}>{children}</View>
     </Pressable>
   )
 }
@@ -179,7 +181,8 @@ const looks = StyleSheet.create({
     gap: 6,
     marginTop: -90,
     marginBottom: 34,
-    padding: 8,
+    paddingHorizontal: 8,
+    paddingVertical: 3,
     borderWidth: 1,
     borderColor: docsColors.hairline,
     borderRadius: 18,
@@ -193,10 +196,17 @@ const looks = StyleSheet.create({
     gap: 2,
   },
   brands: {
+    height: 30,
     paddingStart: 2,
     paddingEnd: 8,
     borderEndWidth: 1,
     borderEndColor: docsColors.hairline,
+  },
+  // All ten choices must fit beside each other on a small phone, so only the
+  // height is what a finger likes.
+  pressArea: {
+    height: 44,
+    justifyContent: 'center',
   },
   brand: {
     width: 30,
@@ -246,7 +256,7 @@ const looks = StyleSheet.create({
 })
 
 const barLooks: WindowLook[] = [
-  { below: narrowWindow, look: { gap: 2, padding: 5 } },
+  { below: narrowWindow, look: { gap: 2, paddingInline: 5, paddingBlock: 0 } },
 ]
 
 // The smallest phones have no room. There the button at the top does the same.

@@ -4,26 +4,47 @@ import type { ReactNode } from 'react'
 import { StyleSheet, View } from 'react-native'
 
 import { docsColors } from './docs-colors'
+import { WindowBox } from './window-box'
+import type { WindowLook } from './window-look'
+import { narrowestTablet } from './window-widths'
 
 interface ShowcaseSheetProps {
   children: ReactNode
   // Another view, such as a thank you after a form, fades in instead of jumping.
   view?: string
+  // Only needed where a page has more than one.
+  id?: string
 }
 
-export function ShowcaseSheet({ children, view }: ShowcaseSheetProps) {
+export function ShowcaseSheet({
+  children,
+  view,
+  id = 'docs-showcase',
+}: ShowcaseSheetProps) {
   if (view == null) {
-    return <View style={[looks.sheet, looks.content]}>{children}</View>
+    return (
+      <WindowBox
+        id={id}
+        style={[looks.sheet, looks.content]}
+        windowLooks={sheetLooks}
+      >
+        {children}
+      </WindowBox>
+    )
   }
 
   return (
-    <View style={looks.sheet}>
+    <WindowBox id={id} style={looks.sheet} windowLooks={sheetLooks}>
       <CrossFade name={view}>
         <View style={looks.content}>{children}</View>
       </CrossFade>
-    </View>
+    </WindowBox>
   )
 }
+
+const sheetLooks: WindowLook[] = [
+  { below: narrowestTablet, look: { paddingInline: 18 } },
+]
 
 const looks = StyleSheet.create({
   content: {

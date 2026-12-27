@@ -16,7 +16,7 @@ export function SettingsPiece() {
   const [hasReport, setHasReport] = useState(false)
 
   return (
-    <ShowcaseSheet>
+    <ShowcaseSheet id="front-settings">
       <TextField
         entrance="none"
         label={copy.workspace}

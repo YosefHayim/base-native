@@ -118,7 +118,6 @@ const looks = StyleSheet.create({
   },
   column: {
     width: 140,
-    gap: 2,
   },
   columnTitle: {
     marginBottom: 4,
@@ -127,8 +126,10 @@ const looks = StyleSheet.create({
     fontWeight: '600',
   },
   link: {
+    minWidth: 44,
+    height: 44,
     alignSelf: 'flex-start',
-    paddingVertical: 4,
+    justifyContent: 'center',
     borderRadius: 4,
   },
   hoveredLink: {

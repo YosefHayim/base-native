@@ -7,7 +7,7 @@ import {
   createPlayground,
 } from '../playground-section/playground'
 
-const stageWidth = { width: 300 }
+const stageWidth = { width: 300, maxWidth: '100%' } as const
 
 export const textareaPlayground = createPlayground({
   control: Textarea,

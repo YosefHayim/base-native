@@ -8,7 +8,7 @@ import {
   createPlayground,
 } from '../playground-section/playground'
 
-const ticketWidth = { width: 290 }
+const ticketWidth = { width: 290, maxWidth: '100%' } as const
 
 export const tearTicketPlayground = createPlayground({
   control: TearTicket,

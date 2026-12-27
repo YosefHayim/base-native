@@ -10,7 +10,7 @@ import copy from '@/copy/collapsible.json'
 
 import { createPlayground } from '../playground-section/playground'
 
-const listWidth = { width: 260 }
+const listWidth = { width: 260, maxWidth: '100%' } as const
 
 export const collapsiblePlayground = createPlayground({
   control: Collapsible,

@@ -5,7 +5,7 @@ import copy from '@/copy/direction.json'
 
 import { createPlayground } from '../playground-section/playground'
 
-const messageWidth = { width: 280 }
+const messageWidth = { width: 280, maxWidth: '100%' } as const
 
 export const directionPlayground = createPlayground({
   control: DirectionProvider,
