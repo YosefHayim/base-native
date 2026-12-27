@@ -24,7 +24,7 @@ export function SoftShape({ path, color, blur }: SoftShapeProps) {
             key={step}
             stroke={color}
             strokeLinejoin="round"
-            strokeOpacity={0.17}
+            strokeOpacity={0.27}
             strokeWidth={blur * 2.8 * step}
           />
         )

@@ -1,4 +1,4 @@
-import { memo } from 'react'
+import { memo, useId } from 'react'
 import { StyleSheet, View } from 'react-native'
 import Svg, {
   Defs,
@@ -9,11 +9,12 @@ import Svg, {
   Stop,
 } from 'react-native-svg'
 
-import { useSafeId } from './portrait-parts'
 import { SoftShape } from './soft-shape'
 
-export const STUDIO_SIZE = { width: 390, height: 857 }
-export const HOME_SIZE = { width: 104, height: 146 }
+// The colons that React puts in an id break the address of a gradient.
+function useSafeId(): string {
+  return `room${useId().split(':').join('')}`
+}
 
 interface RoomThing {
   id: string
@@ -122,7 +123,12 @@ export const Studio = memo(function Studio() {
 
   return (
     <View style={StyleSheet.absoluteFill}>
-      <Svg height="100%" viewBox="0 0 390 857" width="100%">
+      <Svg
+        height="100%"
+        preserveAspectRatio="xMidYMid slice"
+        viewBox="0 0 390 857"
+        width="100%"
+      >
         <Defs>
           <LinearGradient id={wallId} x1="0" x2="1" y1="0.2" y2="0.6">
             <Stop offset="0" stopColor="#dccdb8" />
@@ -186,7 +192,12 @@ export const Home = memo(function Home() {
 
   return (
     <View style={StyleSheet.absoluteFill}>
-      <Svg height="100%" viewBox="0 0 104 146" width="100%">
+      <Svg
+        height="100%"
+        preserveAspectRatio="xMidYMid slice"
+        viewBox="0 0 104 146"
+        width="100%"
+      >
         <Defs>
           <LinearGradient id={wallId} x1="0" x2="1" y1="0" y2="0.4">
             <Stop offset="0" stopColor="#dfe2e0" />

@@ -1,13 +1,18 @@
-import { combStrands, type PenLine, type Point } from './pen'
+import type {
+  Brows,
+  Expression,
+  EyeShape,
+  FaceShape,
+  Nose,
+} from './people-description'
+import { combStrands, type PenLine, type Point } from './people-ink-pen'
 
-// Everybody sits the same way on a sheet of 200 by 200: turned a little to the
-// window on the left, so the light falls on one side of the face and the other
-// side lies in a quiet shade.
-
-export type JawName = 'oval' | 'round' | 'square' | 'long'
+// Everybody sits on a sheet of 200 by 200, turned a little to the window on the
+// left, so the light falls on one side of the face and the other side lies in a
+// quiet shade.
 
 // From the ear on the right, along the jaw, up to the far temple.
-const JAWS: Record<JawName, readonly Point[]> = {
+const JAWS: Record<FaceShape, readonly Point[]> = {
   oval: [
     [139, 100],
     [135, 114],
@@ -22,39 +27,39 @@ const JAWS: Record<JawName, readonly Point[]> = {
   ],
   round: [
     [140, 100],
-    [138, 115],
-    [130, 129],
-    [116, 138],
-    [102, 142.5],
-    [90, 142.5],
-    [78, 137],
-    [68.5, 127],
-    [62.5, 114],
-    [60.5, 102],
+    [138.4, 115],
+    [131, 128.6],
+    [117.4, 137.6],
+    [102.6, 141.8],
+    [89.6, 141.6],
+    [77, 136],
+    [67.4, 126],
+    [61.8, 113.6],
+    [60.8, 102],
   ],
   square: [
-    [140, 100],
-    [138, 116],
-    [130, 131],
-    [117, 141],
-    [104, 147],
-    [90, 147],
-    [79, 141],
-    [70, 130],
-    [64.5, 116],
-    [62, 102],
+    [140.5, 100],
+    [139.4, 117],
+    [134, 131.6],
+    [122, 141.6],
+    [107, 147.4],
+    [88.6, 147],
+    [76.4, 141.4],
+    [67.4, 130],
+    [63, 116],
+    [61.6, 102],
   ],
   long: [
-    [138, 100],
-    [134, 116],
-    [125, 131],
-    [113, 142],
-    [102, 148.5],
-    [91, 148.5],
-    [82, 142],
-    [72.5, 130],
-    [65.5, 116],
-    [62, 102],
+    [137.6, 100],
+    [133, 117],
+    [124, 133],
+    [113, 145.4],
+    [103, 151.6],
+    [91.6, 151.4],
+    [82.4, 144.4],
+    [72.6, 131],
+    [65.6, 116],
+    [62.4, 102],
   ],
 }
 
@@ -86,20 +91,21 @@ const SHADE_EDGE: readonly Point[] = [
   [112, 40],
 ]
 
-export function readHead(jaw: JawName): readonly Point[] {
-  return [...JAWS[jaw], ...SKULL]
+export function readHead(faceShape: FaceShape): readonly Point[] {
+  return [...JAWS[faceShape], ...SKULL]
 }
 
-export function readFaceShade(jaw: JawName): readonly Point[] {
-  const shadedJaw = JAWS[jaw].slice(0, 5)
+export function readFaceShade(faceShape: FaceShape): readonly Point[] {
+  const shadedJaw = JAWS[faceShape].slice(0, 5)
   const shadedSkull = SKULL.slice(6)
 
   return [...shadedSkull, ...shadedJaw, ...SHADE_EDGE]
 }
 
-export function readJawLines(jaw: JawName): PenLine[] {
-  const jawPoints = JAWS[jaw]
-  const lines: PenLine[] = [
+export function readJawLines(faceShape: FaceShape): PenLine[] {
+  const jawPoints = JAWS[faceShape]
+
+  return [
     { points: jawPoints, thickness: 2.2, detail: 1, pressure: 0.34 },
     // The lit side has almost no line.
     {
@@ -109,8 +115,6 @@ export function readJawLines(jaw: JawName): PenLine[] {
       pressure: 0.35,
     },
   ]
-
-  return lines
 }
 
 export const EAR: readonly Point[] = [
@@ -276,8 +280,8 @@ export const SOCKET_WASHES: readonly (readonly Point[])[] = [
   ],
 ]
 
-export const NOSES: readonly (readonly PenLine[])[] = [
-  [
+export const NOSES: Record<Nose, readonly PenLine[]> = {
+  straight: [
     {
       points: [
         [85.5, 108.5],
@@ -301,15 +305,15 @@ export const NOSES: readonly (readonly PenLine[])[] = [
       detail: 2,
     },
   ],
-  [
+  long: [
     {
       points: [
-        [84.5, 106],
-        [81.8, 111],
-        [84.5, 115],
-        [90.5, 115.4],
-        [95, 118],
-        [99.5, 116],
+        [84.5, 107],
+        [81.4, 112],
+        [84, 116.4],
+        [90.5, 116.8],
+        [95, 119.4],
+        [99.5, 117.2],
       ],
       thickness: 2.3,
       detail: 1,
@@ -317,9 +321,9 @@ export const NOSES: readonly (readonly PenLine[])[] = [
     },
     {
       points: [
-        [100.5, 107.5],
-        [104, 112],
-        [102, 116.8],
+        [100.5, 108.5],
+        [104, 113],
+        [102, 117.8],
       ],
       thickness: 1.9,
       detail: 2,
@@ -330,11 +334,11 @@ export const NOSES: readonly (readonly PenLine[])[] = [
         [87, 99],
         [84.6, 105.4],
       ],
-      thickness: 1.1,
-      detail: 3,
+      thickness: 1.3,
+      detail: 2,
     },
   ],
-  [
+  round: [
     {
       points: [
         [84.5, 110],
@@ -358,9 +362,53 @@ export const NOSES: readonly (readonly PenLine[])[] = [
       detail: 2,
     },
   ],
-]
+}
 
-export interface EyeShape {
+interface EyeLid {
+  // How much of the upper half of the eye the lid leaves open.
+  openness: number
+  // How far the outer corner lies above the inner one.
+  outerRise: number
+}
+
+const EYE_LIDS: Record<EyeShape, EyeLid> = {
+  open: { openness: 1, outerRise: 0 },
+  calm: { openness: 0.66, outerRise: -0.5 },
+  almond: { openness: 0.8, outerRise: 1.9 },
+}
+
+const NOSE_BRIDGE = 95
+const EYE_LINE = 95
+const FAR_EYE_CENTER = 79
+const NEAR_EYE_CENTER = 112
+const HALF_EYE_WIDTH = 9
+
+// Everything is drawn for an open eye, and then follows the lid of this one.
+export function fitToEye(
+  points: readonly Point[],
+  eyeShape: EyeShape,
+): readonly Point[] {
+  const lid = EYE_LIDS[eyeShape]
+
+  return points.map(function followLid([across, down]): Point {
+    let outward = (across - NEAR_EYE_CENTER) / HALF_EYE_WIDTH
+
+    if (across < NOSE_BRIDGE) {
+      outward = (FAR_EYE_CENTER - across) / HALF_EYE_WIDTH
+    }
+
+    const rise = Math.max(0, outward) * lid.outerRise
+    let loweredTo = down
+
+    if (down < EYE_LINE) {
+      loweredTo = EYE_LINE - (EYE_LINE - down) * lid.openness
+    }
+
+    return [across, loweredTo - rise]
+  })
+}
+
+export interface EyeDrawing {
   white: readonly Point[]
   iris: Point
   irisRadius: number
@@ -369,7 +417,7 @@ export interface EyeShape {
   lowerLid: PenLine
 }
 
-export const FAR_EYE: EyeShape = {
+export const FAR_EYE: EyeDrawing = {
   white: [
     [87, 95.4],
     [87, 95.4],
@@ -416,7 +464,7 @@ export const FAR_EYE: EyeShape = {
   },
 }
 
-export const NEAR_EYE: EyeShape = {
+export const NEAR_EYE: EyeDrawing = {
   white: [
     [103, 95.6],
     [103, 95.6],
@@ -470,18 +518,18 @@ export const LASHES: readonly PenLine[] = [
       [70.6, 90.8],
       [69, 91.2],
     ],
-    thickness: 1.2,
-    detail: 3,
+    thickness: 1.5,
+    detail: 2,
     pressure: 0.25,
   },
   {
     points: [
       [119.6, 91.6],
-      [122.4, 90.6],
-      [124.6, 91],
+      [122.8, 90.2],
+      [125.6, 90.4],
     ],
-    thickness: 1.3,
-    detail: 3,
+    thickness: 1.7,
+    detail: 2,
     pressure: 0.25,
   },
 ]
@@ -580,10 +628,8 @@ export const LIGHTS: readonly PenLine[] = [
   },
 ]
 
-export type BrowName = 'fine' | 'strong' | 'raised'
-
-export const BROWS: Record<BrowName, readonly PenLine[]> = {
-  fine: [
+export const BROWS: Record<Brows, readonly PenLine[]> = {
+  soft: [
     {
       points: [
         [88, 82.6],
@@ -605,7 +651,7 @@ export const BROWS: Record<BrowName, readonly PenLine[]> = {
       pressure: 0.36,
     },
   ],
-  strong: [
+  full: [
     {
       points: [
         [89, 83.4],
@@ -627,31 +673,31 @@ export const BROWS: Record<BrowName, readonly PenLine[]> = {
       pressure: 0.38,
     },
   ],
-  raised: [
+  straight: [
     {
       points: [
-        [87.6, 80.4],
-        [79, 75.4],
-        [69, 80.4],
+        [88.4, 82.2],
+        [79, 80.6],
+        [68.8, 82],
       ],
-      thickness: 3.8,
+      thickness: 4,
       detail: 1,
-      pressure: 0.4,
+      pressure: 0.36,
     },
     {
       points: [
-        [102, 80],
-        [112, 74.4],
-        [125, 80],
+        [101, 82],
+        [112, 80],
+        [125, 81.4],
       ],
-      thickness: 4.1,
+      thickness: 4.3,
       detail: 1,
-      pressure: 0.42,
+      pressure: 0.38,
     },
   ],
 }
 
-export interface MouthShape {
+interface MouthShape {
   upperLip: readonly Point[]
   lowerLip: readonly Point[]
   teeth?: readonly Point[]
@@ -668,9 +714,8 @@ const LOWER_LIP_SHADOW: PenLine = {
   detail: 2,
 }
 
-export const MOUTHS: readonly MouthShape[] = [
-  // A quiet smile.
-  {
+export const MOUTHS: Record<Expression, MouthShape> = {
+  smile: {
     upperLip: [
       [79.5, 124.8],
       [79.5, 124.8],
@@ -711,8 +756,7 @@ export const MOUTHS: readonly MouthShape[] = [
       LOWER_LIP_SHADOW,
     ],
   },
-  // At rest.
-  {
+  calm: {
     upperLip: [
       [80.5, 126.4],
       [80.5, 126.4],
@@ -752,8 +796,8 @@ export const MOUTHS: readonly MouthShape[] = [
       LOWER_LIP_SHADOW,
     ],
   },
-  // A smile that shows the upper teeth.
-  {
+  // It shows the upper teeth.
+  laugh: {
     upperLip: [
       [77.5, 123],
       [77.5, 123],
@@ -826,49 +870,7 @@ export const MOUTHS: readonly MouthShape[] = [
       },
     ],
   },
-  // One corner higher.
-  {
-    upperLip: [
-      [80.5, 126],
-      [80.5, 126],
-      [87, 122.8],
-      [90.4, 122],
-      [92.8, 122.8],
-      [95.6, 121.8],
-      [101, 122.4],
-      [108, 123.2],
-      [108, 123.2],
-      [100, 126],
-      [92.6, 127.2],
-      [86, 127],
-    ],
-    lowerLip: [
-      [82, 126.8],
-      [82, 126.8],
-      [92.6, 127],
-      [105.6, 124.6],
-      [105.6, 124.6],
-      [100.6, 130.4],
-      [93, 132.6],
-      [86.4, 131.4],
-    ],
-    lines: [
-      {
-        points: [
-          [79.4, 126.2],
-          [86, 127],
-          [93, 127.2],
-          [104.5, 124.6],
-          [110, 120.8],
-        ],
-        thickness: 2.4,
-        detail: 1,
-        pressure: 0.6,
-      },
-      LOWER_LIP_SHADOW,
-    ],
-  },
-]
+}
 
 // Lines that life drew: next to the nose, at the eyes, on the forehead.
 export const AGE_LINES: readonly PenLine[] = [

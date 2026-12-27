@@ -1,3 +1,4 @@
+import type { FacialHair } from './people-description'
 import {
   combStrands,
   combThrough,
@@ -5,9 +6,10 @@ import {
   drawShape,
   type PenLine,
   type Point,
-} from './pen'
+} from './people-ink-pen'
+import type { InkHair } from './people-ink-person'
 
-export interface HairShape {
+interface HairShape {
   behind: string
   front: string
   // Where the window shines on it.
@@ -24,8 +26,328 @@ const NO_HAIR: HairShape = {
   lightStrands: [],
 }
 
+// Combed up from the forehead and back.
+const sweptBack: HairShape = {
+  behind: '',
+  front: drawShape([
+    [64, 88],
+    [59, 74],
+    [58, 58],
+    [61, 40],
+    [71, 25],
+    [90, 16],
+    [112, 14],
+    [134, 22],
+    [148, 39],
+    [152, 62],
+    [149, 83],
+    [144, 88],
+    [139, 90],
+    [138, 104],
+    [138, 104],
+    [133.5, 98],
+    [134, 82],
+    [129, 67],
+    [120, 57.5],
+    [105, 53],
+    [89, 53],
+    [76, 58.5],
+    [69, 67],
+    [66.5, 78],
+  ]),
+  shine: drawShape([
+    [66, 52],
+    [70, 35],
+    [84, 23],
+    [102, 20],
+    [92, 31],
+    [83, 43],
+    [75, 56],
+  ]),
+  darkStrands: [
+    ...combThrough({
+      guides: [
+        [
+          [67, 74],
+          [62, 50],
+          [82, 21],
+        ],
+        [
+          [77, 58],
+          [76, 38],
+          [100, 16],
+        ],
+        [
+          [91, 53.4],
+          [95, 33],
+          [118, 17],
+        ],
+        [
+          [106, 53.6],
+          [114, 36],
+          [133, 24],
+        ],
+        [
+          [120, 58],
+          [130, 45],
+          [143, 35],
+        ],
+        [
+          [131, 72],
+          [142, 60],
+          [150, 53],
+        ],
+        [
+          [137, 98],
+          [146, 82],
+          [150, 68],
+        ],
+      ],
+      countBetween: 3,
+      thickness: 2.2,
+    }),
+    // Where the front lifts off the forehead.
+    {
+      points: [
+        [70, 65],
+        [77, 58],
+        [90, 53.4],
+        [106, 53.6],
+        [120, 58.4],
+      ],
+      thickness: 1.8,
+      detail: 2,
+    },
+  ],
+  lightStrands: combThrough({
+    guides: [
+      [
+        [72, 58],
+        [71, 40],
+        [90, 21],
+      ],
+      [
+        [86, 51],
+        [88, 34],
+        [110, 19],
+      ],
+      [
+        [102, 50],
+        [108, 36],
+        [126, 25],
+      ],
+    ],
+    countBetween: 3,
+    thickness: 1.8,
+  }),
+}
+
+// Falls in soft waves past the shoulders, parted on the right.
+const waves: HairShape = {
+  behind: drawShape([
+    [104, 25],
+    [70, 33],
+    [53, 56],
+    [46, 80],
+    [50, 100],
+    [40, 122],
+    [46, 144],
+    [35, 164],
+    [46, 185],
+    [76, 186],
+    [92, 150],
+    [128, 150],
+    [138, 186],
+    [166, 188],
+    [177, 168],
+    [166, 146],
+    [171, 124],
+    [159, 102],
+    [162, 78],
+    [152, 52],
+    [132, 32],
+  ]),
+  front: [
+    drawShape([
+      [112, 48],
+      [112, 48],
+      [98, 59],
+      [82, 66],
+      [70, 77],
+      [65, 91],
+      [58, 105],
+      [64, 119],
+      [57, 133],
+      [64, 147],
+      [58, 162],
+      [65, 178],
+      [50, 185],
+      [36, 169],
+      [45, 146],
+      [39, 124],
+      [50, 101],
+      [46, 80],
+      [53, 55],
+      [69, 34],
+      [92, 24],
+      [112, 26],
+    ]),
+    drawShape([
+      [108, 48],
+      [108, 48],
+      [110, 25],
+      [132, 31],
+      [150, 49],
+      [161, 76],
+      [158, 100],
+      [170, 123],
+      [165, 145],
+      [176, 167],
+      [163, 185],
+      [145, 183],
+      [137, 166],
+      [145, 149],
+      [136, 133],
+      [143, 115],
+      [137, 98],
+      [137, 82],
+      [130, 66],
+      [119, 55],
+    ]),
+    // Closes the parting on top of the head.
+    drawShape([
+      [104, 52],
+      [98, 36],
+      [106, 25],
+      [122, 28],
+      [122, 52],
+      [112, 52],
+    ]),
+  ].join(''),
+  shine: drawShape([
+    [58, 68],
+    [68, 44],
+    [88, 31],
+    [100, 31],
+    [86, 45],
+    [72, 60],
+    [62, 84],
+    [54, 100],
+  ]),
+  darkStrands: [
+    ...combStrands({
+      first: [
+        [109, 48],
+        [88, 60],
+        [70, 76],
+        [62, 97],
+        [62, 118],
+        [57, 134],
+        [62, 150],
+        [60, 176],
+      ],
+      last: [
+        [106, 28],
+        [78, 35],
+        [57, 56],
+        [50, 80],
+        [53, 102],
+        [43, 124],
+        [48, 146],
+        [41, 170],
+      ],
+      count: 10,
+      thickness: 2.2,
+    }),
+    ...combStrands({
+      first: [
+        [112, 49],
+        [128, 62],
+        [138, 84],
+        [139, 102],
+        [145, 117],
+        [139, 134],
+        [147, 150],
+        [142, 178],
+      ],
+      last: [
+        [114, 27],
+        [142, 40],
+        [157, 70],
+        [155, 98],
+        [167, 122],
+        [162, 144],
+        [173, 166],
+        [164, 182],
+      ],
+      count: 9,
+      thickness: 2.2,
+    }),
+    {
+      points: [
+        [111, 49],
+        [109, 38],
+        [113, 27],
+      ],
+      thickness: 2.4,
+      detail: 1,
+      pressure: 0.3,
+    },
+  ],
+  lightStrands: [
+    ...combStrands({
+      first: [
+        [102, 47],
+        [80, 58],
+        [64, 78],
+        [58, 100],
+      ],
+      last: [
+        [98, 33],
+        [72, 45],
+        [56, 70],
+        [53, 92],
+      ],
+      count: 6,
+      thickness: 2,
+    }),
+    ...combStrands({
+      first: [
+        [122, 48],
+        [139, 66],
+        [147, 90],
+        [152, 112],
+      ],
+      last: [
+        [126, 40],
+        [146, 58],
+        [153, 86],
+        [160, 116],
+      ],
+      count: 3,
+      thickness: 1.7,
+    }),
+    ...combStrands({
+      first: [
+        [58, 118],
+        [52, 134],
+        [57, 150],
+        [52, 168],
+      ],
+      last: [
+        [50, 118],
+        [46, 132],
+        [52, 148],
+        [45, 168],
+      ],
+      count: 3,
+      thickness: 1.8,
+    }),
+  ],
+}
+
 // Swept back from a parting into a loose knot, with two strands that got away.
-const knot: HairShape = {
+const bun: HairShape = {
   behind: drawShape([
     [111, 28],
     [109, 17],
@@ -186,7 +508,7 @@ const knot: HairShape = {
 }
 
 // The loose strands lie over the face and the ear.
-export const KNOT_WISPS: readonly PenLine[] = [
+export const BUN_WISPS: readonly PenLine[] = [
   {
     points: [
       [78, 57],
@@ -234,8 +556,8 @@ export const KNOT_WISPS: readonly PenLine[] = [
 ]
 
 // The first fine hairs, so a hairline is never a cut edge.
-export const HAIRLINES: Partial<Record<HairStyleName, readonly PenLine[]>> = {
-  knot: combThrough({
+export const HAIRLINES: Partial<Record<InkHair, readonly PenLine[]>> = {
+  bun: combThrough({
     guides: [
       [
         [68.4, 84],
@@ -266,10 +588,11 @@ export const HAIRLINES: Partial<Record<HairStyleName, readonly PenLine[]>> = {
         [140, 72],
       ],
     ],
-    countBetween: 8,
-    thickness: 0.75,
+    countBetween: 5,
+    thickness: 0.8,
+    shortening: 0.7,
   }),
-  sweep: combThrough({
+  sideParting: combThrough({
     guides: [
       [
         [70, 73],
@@ -288,8 +611,9 @@ export const HAIRLINES: Partial<Record<HairStyleName, readonly PenLine[]>> = {
         [106, 52],
       ],
     ],
-    countBetween: 6,
+    countBetween: 5,
     thickness: 0.95,
+    shortening: 0.6,
   }),
   crop: combThrough({
     guides: [
@@ -320,6 +644,7 @@ export const HAIRLINES: Partial<Record<HairStyleName, readonly PenLine[]>> = {
     ],
     countBetween: 5,
     thickness: 1.1,
+    shortening: 0.6,
   }),
 }
 
@@ -697,7 +1022,7 @@ const crop: HairShape = {
 }
 
 // Longer on top and combed over from a side parting.
-const sweep: HairShape = {
+const sideParting: HairShape = {
   behind: '',
   front: drawShape([
     [64, 86],
@@ -791,7 +1116,7 @@ const sweep: HairShape = {
 }
 
 // A crown of hair around a bald head.
-const ring: HairShape = {
+const thinning: HairShape = {
   behind: '',
   front: [
     drawShape([
@@ -940,7 +1265,99 @@ function turnPenInCurls(
   return lines
 }
 
+const LOOSE_CURLS_BEHIND: readonly Curl[] = [
+  { center: [68, 45], radius: 12 },
+  { center: [83, 34], radius: 12.5 },
+  { center: [101, 30], radius: 12.5 },
+  { center: [119, 33], radius: 12.5 },
+  { center: [134, 42], radius: 12.5 },
+  { center: [146, 57], radius: 12.5 },
+  { center: [152, 75], radius: 12.5 },
+  { center: [155, 94], radius: 13 },
+  { center: [156, 113], radius: 13 },
+  { center: [153, 131], radius: 12.5 },
+  { center: [145, 146], radius: 11.5 },
+  { center: [57, 60], radius: 12 },
+  { center: [51, 78], radius: 12 },
+  { center: [49, 97], radius: 12.5 },
+  { center: [48, 116], radius: 12.5 },
+  { center: [52, 134], radius: 12 },
+  { center: [61, 148], radius: 11 },
+]
+
+const LOOSE_CURLS_IN_FRONT: readonly Curl[] = [
+  { center: [60, 80], radius: 6.5 },
+  { center: [64, 67], radius: 7.5 },
+  { center: [73, 57], radius: 8 },
+  { center: [85, 51], radius: 8.5 },
+  { center: [99, 49], radius: 8.5 },
+  { center: [113, 52], radius: 8.5 },
+  { center: [126, 59], radius: 8.5 },
+  { center: [136, 71], radius: 8.5 },
+  { center: [142, 86], radius: 8.5 },
+  { center: [145, 102], radius: 9 },
+  { center: [144, 118], radius: 8.5 },
+]
+
+// Loose curls down to the chin.
 const curls: HairShape = {
+  behind: [
+    drawCurls(LOOSE_CURLS_BEHIND),
+    drawShape([
+      [100, 26],
+      [136, 42],
+      [154, 78],
+      [154, 124],
+      [140, 146],
+      [64, 146],
+      [50, 124],
+      [52, 78],
+      [66, 44],
+    ]),
+  ].join(''),
+  front: [
+    drawCurls(LOOSE_CURLS_IN_FRONT),
+    drawShape([
+      [60, 70],
+      [64, 46],
+      [84, 31],
+      [112, 29],
+      [136, 41],
+      [150, 66],
+      [153, 96],
+      [150, 122],
+      [143, 112],
+      [140, 88],
+      [130, 66],
+      [112, 54],
+      [90, 52],
+      [72, 60],
+    ]),
+  ].join(''),
+  shine: [
+    drawCircle([68, 48], 7.5),
+    drawCircle([83, 38], 8),
+    drawCircle([52, 80], 6),
+  ].join(''),
+  darkStrands: [
+    ...turnPenInCurls(LOOSE_CURLS_BEHIND, 2, 0.9),
+    ...turnPenInCurls(LOOSE_CURLS_IN_FRONT, 1.9, 2.4),
+  ],
+  lightStrands: turnPenInCurls(
+    [
+      { center: [69, 48], radius: 9 },
+      { center: [85, 38], radius: 9.5 },
+      { center: [103, 36], radius: 9 },
+      { center: [53, 80], radius: 8 },
+      { center: [51, 100], radius: 8 },
+      { center: [121, 42], radius: 8.5 },
+    ],
+    1.8,
+    3.4,
+  ),
+}
+
+const afro: HairShape = {
   behind: [
     drawCurls(BIG_CURLS),
     drawShape([
@@ -1044,8 +1461,8 @@ const shortCurls: HairShape = {
   ),
 }
 
-// Cut close, only a tone on the skull and an edge.
-const shaved: HairShape = {
+// Close to the skull, for under a cap.
+const flat: HairShape = {
   behind: '',
   front: drawShape([
     [64, 84],
@@ -1095,8 +1512,8 @@ const shaved: HairShape = {
 }
 
 // A few hairs outside the mass, so its edge is hair and not a cut.
-export const FLYAWAYS: Partial<Record<HairStyleName, readonly PenLine[]>> = {
-  knot: [
+export const FLYAWAYS: Partial<Record<InkHair, readonly PenLine[]>> = {
+  bun: [
     {
       points: [
         [60, 70],
@@ -1184,7 +1601,7 @@ export const FLYAWAYS: Partial<Record<HairStyleName, readonly PenLine[]>> = {
       pressure: 0.3,
     },
   ],
-  sweep: [
+  sideParting: [
     {
       points: [
         [76, 30],
@@ -1266,22 +1683,23 @@ export const FLYAWAYS: Partial<Record<HairStyleName, readonly PenLine[]>> = {
   ],
 }
 
-export const HAIR_SHAPES = {
+export const HAIR_SHAPES: Record<InkHair, HairShape> = {
   none: NO_HAIR,
-  knot,
-  long,
-  bob,
   crop,
-  sweep,
-  ring,
-  curls,
+  sideParting,
+  sweptBack,
   shortCurls,
-  shaved,
-} satisfies Record<string, HairShape>
+  thinning,
+  bob,
+  curls,
+  afro,
+  bun,
+  waves,
+  long,
+  flat,
+}
 
-export type HairStyleName = keyof typeof HAIR_SHAPES
-
-export interface BeardShape {
+interface BeardShape {
   mass: string
   strands: readonly PenLine[]
 }
@@ -1314,64 +1732,131 @@ const moustacheStrands = combStrands({
   thickness: 1.3,
 })
 
-export const BEARDS = {
-  full: {
-    mass: [
-      drawShape([
-        [139, 98],
-        [134.5, 96],
-        [131, 108],
-        [124, 116],
-        [114, 119.6],
-        [104, 117.6],
-        [92.6, 119],
-        [80, 117.6],
-        [71, 117],
-        [66, 110],
-        [62.4, 104],
-        [64.4, 120],
-        [70, 136],
-        [80, 150],
-        [92, 157],
-        [104, 156],
-        [118, 149],
-        [131, 134],
-        [138, 116],
-      ]),
-    ].join(''),
+export const BEARDS: Record<Exclude<FacialHair, 'none'>, BeardShape> = {
+  long: {
+    mass: drawShape([
+      [139, 98],
+      [134.5, 96],
+      [131, 108],
+      [124, 116],
+      [114, 119.6],
+      [104, 117.6],
+      [92.6, 119],
+      [80, 117.6],
+      [71, 117],
+      [66, 110],
+      [62.4, 104],
+      [63.4, 122],
+      [67, 142],
+      [74, 160],
+      [85, 173],
+      [97, 178],
+      [109, 174],
+      [122, 160],
+      [133, 138],
+      [138.6, 116],
+    ]),
     strands: [
       ...combStrands({
         first: [
-          [66, 112],
-          [71, 132],
-          [84, 150],
+          [65.6, 112],
+          [69, 142],
+          [86, 170],
         ],
         last: [
           [88, 136],
-          [91, 146],
-          [94, 155],
+          [91, 156],
+          [96, 176],
         ],
-        count: 7,
-        thickness: 1.8,
+        count: 9,
+        thickness: 2,
       }),
       ...combStrands({
         first: [
-          [98, 136],
-          [98, 146],
-          [98, 155],
+          [98, 137],
+          [99, 156],
+          [99, 176],
         ],
         last: [
           [136, 104],
-          [132, 126],
-          [114, 148],
+          [132, 136],
+          [112, 169],
         ],
-        count: 10,
-        thickness: 1.9,
+        count: 11,
+        thickness: 2.1,
       }),
       ...moustacheStrands,
     ],
   },
+  // Trimmed, but too thick for the skin to show.
   short: {
+    mass: drawShape([
+      [139, 98],
+      [134.5, 96],
+      [131.6, 109],
+      [124.6, 118],
+      [114, 121.4],
+      [104, 118],
+      [92.6, 119.2],
+      [80, 118],
+      [71.6, 118.6],
+      [66, 111],
+      [62.4, 104.6],
+      [64.6, 119],
+      [70.4, 132],
+      [80, 145],
+      [91, 151.6],
+      [103, 151.4],
+      [116, 145],
+      [129, 132],
+      [137.2, 115],
+    ]),
+    strands: [
+      ...combThrough({
+        guides: [
+          [
+            [65, 109],
+            [68, 121],
+            [74, 133],
+          ],
+          [
+            [75, 122],
+            [79, 134],
+            [86, 146],
+          ],
+          [
+            [90, 137],
+            [92, 144],
+            [94, 151],
+          ],
+          [
+            [105, 136],
+            [106, 143],
+            [106, 150],
+          ],
+          [
+            [117, 122],
+            [118, 132],
+            [115, 144],
+          ],
+          [
+            [128, 112],
+            [128, 122],
+            [124, 135],
+          ],
+          [
+            [136, 99],
+            [137, 109],
+            [134, 122],
+          ],
+        ],
+        countBetween: 4,
+        thickness: 1.6,
+      }),
+      ...moustacheStrands,
+    ],
+  },
+  stubble: {
     mass: drawShape([
       [139, 98],
       [134.5, 96],
@@ -1439,14 +1924,4 @@ export const BEARDS = {
     mass: MOUSTACHE_MASS,
     strands: moustacheStrands,
   },
-} satisfies Record<string, BeardShape>
-
-export type BeardName = keyof typeof BEARDS
-
-export function readHair(style: HairStyleName): HairShape {
-  return HAIR_SHAPES[style]
-}
-
-export function readBeard(beard: BeardName): BeardShape {
-  return BEARDS[beard]
 }

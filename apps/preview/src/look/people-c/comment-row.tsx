@@ -1,91 +1,96 @@
 import { StyleSheet, Text, View } from 'react-native'
-import {
-  Avatar,
-  AvatarFallback,
-  AvatarGroup,
-  AvatarGroupCount,
-  pickAvatarSize,
-} from 'touchmade/avatar'
+import { Avatar, AvatarGroup, AvatarGroupCount } from 'touchmade/avatar'
 import { useDesign } from 'touchmade/design-provider'
+import type { DrawnPerson } from 'touchmade/person-drawing'
 
-import { noa, type Person, pickPerson } from './people'
-import { Portrait } from './portrait'
+import { chosenPeople, noa } from '@/docs/example-people'
 
-interface FaceProps {
-  name: string
-  person: Person
-  size: 'sm' | 'md' | 'lg'
-}
+import { Face } from './face'
 
 const NOA = 'Noa Levi'
+const GUEST = 'Grace Kim'
 const MORE_ANSWERERS = '+8'
-const ANSWERERS = ['Avi Singh', 'Hana Sato', 'Jack Doyle', 'Salma Haddad']
+const answerers = chosenPeople.slice(1, 5)
+
+const guest = chosenPeople.find(function isGuest({ name }) {
+  return name == GUEST
+})
 
 // One comment and its answer, with the faces of everybody who joined in.
 export function CommentRow() {
   const design = useDesign()
-  const words = { color: design.foreground }
-  const quietWords = { color: design.mutedForeground }
 
   return (
-    <View style={looks.thread}>
-      <View style={looks.comment}>
-        <Face name="Ruth Adler" person={pickPerson('Ruth Adler')} size="lg" />
-        <View style={looks.words}>
-          <Text style={[looks.name, words]}>
-            Ruth Adler <Text style={[looks.time, quietWords]}>2 h</Text>
-          </Text>
-          <Text style={[looks.line, words]}>
-            The blue bowl came out of the kiln like the sea in March.
-          </Text>
-        </View>
-      </View>
-
-      <View style={looks.comment}>
-        <Face name={NOA} person={noa} size="lg" />
-        <View style={looks.words}>
-          <Text style={[looks.name, words]}>
-            {NOA} <Text style={[looks.time, quietWords]}>1 h</Text>
-          </Text>
-          <Text style={[looks.line, words]}>It is yours if you want it.</Text>
-        </View>
-      </View>
+    <View style={looks.thread} testID="comments">
+      <Comment
+        line="The blue bowl came out of the kiln like the sea in March."
+        name={GUEST}
+        person={guest?.person}
+        time="2 h"
+      />
+      <Comment
+        line="It is yours if you want it."
+        name={NOA}
+        person={noa}
+        time="1 h"
+      />
 
       <View style={looks.joined}>
         <AvatarGroup>
-          {ANSWERERS.map(function drawAnswerer(name) {
+          {answerers.map(function drawAnswerer({ name, person }) {
             return (
-              <Face
+              <Avatar
+                blinks={false}
+                entrance="none"
                 key={name}
                 name={name}
-                person={pickPerson(name)}
+                person={person}
                 size="md"
               />
             )
           })}
           <AvatarGroupCount>{MORE_ANSWERERS}</AvatarGroupCount>
         </AvatarGroup>
-        <Text style={[looks.time, quietWords]}>12 answers</Text>
+        <Text style={[looks.time, { color: design.mutedForeground }]}>
+          12 answers
+        </Text>
       </View>
     </View>
   )
 }
 
-function Face({ name, person, size }: FaceProps) {
+interface CommentProps {
+  name: string
+  person: Partial<DrawnPerson> | undefined
+  time: string
+  line: string
+}
+
+function Comment({ name, person = {}, time, line }: CommentProps) {
   const design = useDesign()
+  const words = { color: design.foreground }
 
   return (
-    <Avatar blinks={false} entrance="none" name={name} size={size}>
-      <AvatarFallback>
-        <Portrait person={person} side={pickAvatarSize(size, design)} />
-      </AvatarFallback>
-    </Avatar>
+    <View style={looks.comment}>
+      <Face name={name} person={person} size={40} />
+      <View style={looks.words}>
+        <Text style={[looks.name, words]}>
+          {name}{' '}
+          <Text style={[looks.time, { color: design.mutedForeground }]}>
+            {time}
+          </Text>
+        </Text>
+        <Text style={[looks.line, words]}>{line}</Text>
+      </View>
+    </View>
   )
 }
 
 const looks = StyleSheet.create({
   thread: {
     gap: 18,
+    width: 360,
+    maxWidth: '100%',
   },
   comment: {
     flexDirection: 'row',

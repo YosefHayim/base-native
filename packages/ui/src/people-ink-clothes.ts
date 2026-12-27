@@ -1,6 +1,12 @@
-import { combStrands, drawShape, type PenLine } from './pen'
+import type { Clothes, HeadCovering } from './people-description'
+import {
+  combStrands,
+  combThrough,
+  drawShape,
+  type PenLine,
+} from './people-ink-pen'
 
-export interface ClothShape {
+interface ClothShape {
   mass: string
   // The side away from the window.
   shade: string
@@ -150,7 +156,7 @@ const ROUND_NECKLINE: readonly PenLine[] = [
   },
 ]
 
-export const CLOTHES = {
+export const CLOTHES: Record<Clothes, ClothShape> = {
   roundNeck: {
     mass: SHOULDERS,
     shade: SHOULDER_SHADE,
@@ -431,14 +437,14 @@ export const CLOTHES = {
       },
     ],
   },
-} satisfies Record<string, ClothShape>
+}
 
-export type ClothesName = keyof typeof CLOTHES
-
-export interface HeadwearShape {
+interface CoveringShape {
   mass: string
   shade: string
+  // A second layer, such as the peak of a cap, and how dark it is.
   band: string
+  bandShade: number
   lines: readonly PenLine[]
 }
 
@@ -473,23 +479,26 @@ const TURBAN_FOLDS: readonly PenLine[] = [
   }),
 ]
 
-export const HEADWEAR = {
-  hijab: {
+export const COVERINGS: Record<Exclude<HeadCovering, 'none'>, CoveringShape> = {
+  headscarf: {
     mass: [
       // The opening runs the other way round, so the face shows through.
-      'M100 23C72 22 55 42 53 72C51 100 58 122 50 146C44 166 30 178 20 212',
-      'L188 212C180 180 160 166 154 142C149 120 158 98 154 70C150 40 130 24 100 23Z',
+      'M100 23C72 22 55 42 53 72C51 100 58 122 53 142C50 156 44 164 38 174',
+      'C52 198 82 210 108 210C136 210 160 198 174 178C168 166 158 158 154 142',
+      'C149 120 158 98 154 70C150 40 130 24 100 23Z',
       'M96 53C112 52 126 62 132 78C137 94 134 112 126 126C116 140 106 149 96 149',
       'C84 149 72 134 66 118C61 102 62 84 68 71C74 59 84 53 96 53Z',
     ].join(''),
     shade: [
-      'M130 34C148 50 154 72 153 92C150 112 150 130 154 142C160 166 180 180 188 212',
-      'L132 212C146 190 140 168 130 152C122 146 118 142 116 139C128 128 136 112 136 96C136 82 130 66 118 58C124 50 128 42 130 34Z',
+      'M130 34C148 50 154 72 153 92C150 112 150 130 154 142C158 158 168 166 174 178',
+      'C163 193 148 203 130 207C146 190 140 168 130 152C122 146 118 142 116 139',
+      'C128 128 136 112 136 96C136 82 130 66 118 58C124 50 128 42 130 34Z',
     ].join(''),
     band: [
       'M96 51C113 50 128 61 134 78C128 68 114 59 97 59C84 59 74 66 67 78',
       'C69 62 82 52 96 51Z',
     ].join(''),
+    bandShade: 0.6,
     lines: [
       {
         points: [
@@ -552,12 +561,25 @@ export const HEADWEAR = {
       {
         points: [
           [136, 128],
-          [150, 148],
-          [166, 170],
-          [180, 200],
+          [146, 146],
+          [157, 162],
+          [163, 184],
         ],
         thickness: 2.4,
         detail: 1,
+      },
+      // Where it ends on the shoulders.
+      {
+        points: [
+          [38, 173],
+          [58, 197],
+          [106, 209],
+          [154, 197],
+          [175, 177],
+        ],
+        thickness: 2.4,
+        detail: 1,
+        pressure: 0.7,
       },
       {
         points: [
@@ -603,6 +625,7 @@ export const HEADWEAR = {
       [132, 30],
     ]),
     band: '',
+    bandShade: 0,
     lines: [
       ...TURBAN_FOLDS,
       {
@@ -649,6 +672,7 @@ export const HEADWEAR = {
       [134, 32],
     ]),
     band: '',
+    bandShade: 0,
     lines: [
       {
         points: [
@@ -712,6 +736,7 @@ export const HEADWEAR = {
       [120, 74.6],
       [124, 70],
     ]),
+    bandShade: 0.6,
     lines: [
       {
         points: [
@@ -755,16 +780,117 @@ export const HEADWEAR = {
       },
     ],
   },
-} satisfies Record<string, HeadwearShape>
-
-export type HeadwearName = keyof typeof HEADWEAR
-
-export function readClothes(clothes: ClothesName): ClothShape {
-  return CLOTHES[clothes]
-}
-
-export function readHeadwear(headwear: HeadwearName): HeadwearShape {
-  return HEADWEAR[headwear]
+  // Knitted, with a folded edge.
+  beanie: {
+    mass: drawShape([
+      [58, 62],
+      [56, 46],
+      [64, 27],
+      [84, 14],
+      [108, 10],
+      [132, 17],
+      [149, 35],
+      [155, 58],
+      [150, 70],
+      [128, 62],
+      [104, 58],
+      [80, 58],
+    ]),
+    shade: drawShape([
+      [122, 13],
+      [134, 18],
+      [149, 35],
+      [156, 58],
+      [154, 79],
+      [140, 74],
+      [130, 70],
+      [134, 50],
+      [132, 30],
+    ]),
+    band: drawShape([
+      [58, 72],
+      [55, 62],
+      [57, 51],
+      [74, 45],
+      [100, 43],
+      [126, 47],
+      [150, 56],
+      [157, 60],
+      [156, 72],
+      [152, 81],
+      [152, 81],
+      [130, 71],
+      [104, 66],
+      [80, 66.5],
+    ]),
+    bandShade: 0.14,
+    lines: [
+      ...combStrands({
+        first: [
+          [60, 54],
+          [60, 62],
+          [62, 70],
+        ],
+        last: [
+          [152, 60],
+          [153, 68],
+          [150, 78],
+        ],
+        count: 15,
+        thickness: 1.5,
+        shortening: 0.1,
+      }),
+      ...combThrough({
+        guides: [
+          [
+            [62, 46],
+            [74, 26],
+            [104, 11],
+          ],
+          [
+            [90, 42],
+            [96, 24],
+            [108, 11],
+          ],
+          [
+            [120, 44],
+            [120, 26],
+            [111, 11],
+          ],
+          [
+            [150, 54],
+            [142, 30],
+            [115, 12],
+          ],
+        ],
+        countBetween: 4,
+        thickness: 1.7,
+      }),
+      {
+        points: [
+          [57, 51],
+          [74, 45],
+          [100, 43],
+          [126, 47],
+          [156, 59],
+        ],
+        thickness: 2.2,
+        detail: 1,
+      },
+      {
+        points: [
+          [57, 73],
+          [80, 66.5],
+          [104, 66],
+          [130, 71],
+          [152, 81],
+        ],
+        thickness: 2.6,
+        detail: 1,
+        pressure: 0.65,
+      },
+    ],
+  },
 }
 
 export const GLASSES = {
@@ -779,5 +905,3 @@ export const GLASSES = {
     frame: 'M89.6 91Q95 88.4 100.8 91M125.4 90.4L141 89.4',
   },
 }
-
-export type GlassesName = keyof typeof GLASSES

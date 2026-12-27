@@ -1,10 +1,10 @@
 import { StyleSheet, Text, View } from 'react-native'
 
-import { type Person, pickPerson } from './people'
-import { Portrait } from './portrait'
+import { chosenPeople } from '@/docs/example-people'
+
+import { Face } from './face'
 
 interface AvatarSheetProps {
-  names: readonly string[]
   isDark: boolean
 }
 
@@ -13,39 +13,53 @@ const NIGHT = '#0b0b0c'
 const NAME_COLOR = '#6b6b70'
 const NAME_COLOR_AT_NIGHT = '#9a9aa0'
 
-export function AvatarSheet({ names, isDark }: AvatarSheetProps) {
-  const people = names.map(function meet(name) {
-    return { name, person: pickPerson(name) }
-  })
+// Only their names are known, so their faces are neutral.
+const OTHER_NAMES = [
+  'נועם פרץ',
+  'فاطمة الزهراء',
+  '李伟',
+  'Ólafur',
+  'Tom Weiss',
+  'Ana Silva',
+  'Kofi Mensah',
+  'Zoe Hart',
+  'Omar',
+  '',
+]
 
+export function AvatarSheet({ isDark }: AvatarSheetProps) {
   return (
     <View style={[looks.sheet, isDark && looks.darkSheet]}>
-      <View style={looks.row}>
-        {people.map(function drawLarge({ name, person }) {
+      <View style={looks.largeRow}>
+        {chosenPeople.map(function drawLarge({ name, person }) {
           return (
             <View key={name} style={looks.large}>
-              <Portrait blinks={true} person={person} side={96} />
+              <Face name={name} person={person} size={96} />
               <Text style={[looks.name, isDark && looks.darkName]}>{name}</Text>
             </View>
           )
         })}
       </View>
-      <SmallRow people={people} side={40} />
-      <SmallRow people={people} side={24} />
+      <SmallRow size={40} />
+      <SmallRow size={24} />
+      <View style={looks.smallRow}>
+        {OTHER_NAMES.map(function drawNeutral(name) {
+          return <Face key={name} name={name} size={56} />
+        })}
+      </View>
     </View>
   )
 }
 
 interface SmallRowProps {
-  people: readonly { name: string; person: Person }[]
-  side: number
+  size: number
 }
 
-function SmallRow({ people, side }: SmallRowProps) {
+function SmallRow({ size }: SmallRowProps) {
   return (
     <View style={looks.smallRow}>
-      {people.map(function drawSmall({ name, person }) {
-        return <Portrait key={name} person={person} side={side} />
+      {chosenPeople.map(function drawSmall({ name, person }) {
+        return <Face key={name} name={name} person={person} size={size} />
       })}
     </View>
   )
@@ -54,6 +68,7 @@ function SmallRow({ people, side }: SmallRowProps) {
 const looks = StyleSheet.create({
   sheet: {
     gap: 24,
+    maxWidth: 640,
     padding: 28,
     borderRadius: 20,
     backgroundColor: PAPER,
@@ -61,12 +76,11 @@ const looks = StyleSheet.create({
   darkSheet: {
     backgroundColor: NIGHT,
   },
-  row: {
+  largeRow: {
     flexDirection: 'row',
     flexWrap: 'wrap',
     columnGap: 28,
     rowGap: 24,
-    maxWidth: 716,
   },
   large: {
     width: 96,
@@ -84,6 +98,6 @@ const looks = StyleSheet.create({
   smallRow: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: 14,
+    gap: 8,
   },
 })

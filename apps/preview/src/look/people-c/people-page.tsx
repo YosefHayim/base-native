@@ -1,30 +1,20 @@
 import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native'
+import { createDesign } from 'touchmade/design'
 import { DesignProvider } from 'touchmade/design-provider'
+import { inkPeople } from 'touchmade/people-ink'
 
 import { AvatarSheet } from './avatar-sheet'
-import { IncomingCall } from './incoming-call'
-import { Profile } from './profile'
-import { VideoCall } from './video-call'
-
-const NAMES = [
-  'Ruth Adler',
-  'Kwame Boateng',
-  'Hana Sato',
-  'Avi Singh',
-  'Olga Petrova',
-  'Leo Katz',
-  'Salma Haddad',
-  'Jack Doyle',
-  'Aisha Rahman',
-  'Andre Brooks',
-  'Eitan Shapiro',
-  'Luca Ford',
-]
+import { CommentRow } from './comment-row'
+import { EveryChoice } from './every-choice'
+import { IncomingCall, Profile, VideoCall } from './phones'
+import { SamePerson } from './same-person'
 
 const NARROW_WINDOW = 700
 const PAGE_COLOR = '#f4f4f5'
+const inkDesign = createDesign({ people: inkPeople })
 
-// Direction C: a pen line that swells and thins over quiet washes of tone.
+// Direction C: a pen line that swells and thins over quiet washes of tone. The
+// people come from the kit.
 export function PeoplePage() {
   const { width } = useWindowDimensions()
   let padding = 48
@@ -38,39 +28,29 @@ export function PeoplePage() {
       contentContainerStyle={[looks.page, { padding }]}
       style={looks.paper}
     >
-      <View style={looks.sheet} testID="sheet">
-        <DesignProvider colorMode="light">
+      <DesignProvider colorMode="light" design={inkDesign}>
+        <View style={looks.sheet} testID="sheet">
           <View style={looks.row}>
-            <View testID="call">
-              <VideoCall />
-            </View>
-            <View testID="incoming">
-              <IncomingCall isDark={false} />
-            </View>
-            <View testID="profile">
-              <Profile isDark={false} />
-            </View>
+            <VideoCall />
+            <IncomingCall />
+            <Profile />
           </View>
-        </DesignProvider>
-
-        <View testID="avatars">
-          <AvatarSheet isDark={false} names={NAMES} />
-        </View>
-        <View testID="dark-avatars">
-          <AvatarSheet isDark={true} names={NAMES} />
-        </View>
-
-        <DesignProvider colorMode="dark">
+          <SamePerson />
           <View style={looks.row}>
-            <View testID="dark-incoming">
-              <IncomingCall isDark={true} />
-            </View>
-            <View testID="dark-profile">
-              <Profile isDark={true} />
-            </View>
+            <AvatarSheet isDark={false} />
+            <AvatarSheet isDark={true} />
           </View>
-        </DesignProvider>
-      </View>
+          <CommentRow />
+        </View>
+        <EveryChoice />
+      </DesignProvider>
+
+      <DesignProvider colorMode="dark" design={inkDesign}>
+        <View style={looks.row} testID="dark-phones">
+          <IncomingCall hasLightSigns={true} />
+          <Profile hasLightSigns={true} />
+        </View>
+      </DesignProvider>
     </ScrollView>
   )
 }
@@ -81,10 +61,11 @@ const looks = StyleSheet.create({
   },
   page: {
     alignItems: 'center',
+    gap: 56,
   },
   sheet: {
     alignItems: 'center',
-    gap: 56,
+    gap: 48,
     maxWidth: '100%',
   },
   row: {

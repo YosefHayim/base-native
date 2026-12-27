@@ -39,6 +39,7 @@
     "./avatar": "./src/avatar.tsx",
     "./person-drawing": "./src/person-drawing.tsx",
     "./people-soft": "./src/people-soft.tsx",
+    "./people-ink": "./src/people-ink.tsx",
     "./people-description": "./src/people-description.ts",
     "./people-from-name": "./src/people-from-name.ts",
     "./people-look": "./src/people-look.ts",

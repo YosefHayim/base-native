@@ -19,10 +19,15 @@ interface StrandsBetween {
   last: readonly Point[]
   count: number
   thickness: number
+  // How much later the shortest strand begins, from 0 to 1.
+  shortening?: number
+  // Another number places the strands unevenly in another way.
+  pattern?: number
 }
 
 const FEWEST_STATIONS = 5
 const THINNEST_SHARE = 0.1
+const USUAL_SHORTENING = 0.16
 
 // A line that swells and thins: a filled shape around the points, sharp at
 // both ends, as a pointed pen leaves it.
@@ -126,11 +131,13 @@ export function combStrands({
   last,
   count,
   thickness,
+  shortening = USUAL_SHORTENING,
+  pattern = 0,
 }: StrandsBetween): PenLine[] {
   const strands: PenLine[] = []
 
   for (const place of new Array(count).keys()) {
-    const unevenness = Math.sin(place * 12.9 + count)
+    const unevenness = Math.sin(place * 12.9 + count + pattern)
     const share = (place + 0.5 + unevenness * 0.28) / count
 
     const points = first.map(function mixGuides(point, pointNumber): Point {
@@ -147,8 +154,8 @@ export function combStrands({
       thickness: thickness * (0.85 + unevenness * 0.4),
       detail: pickStrandDetail(place),
       pressure: 0.4 + unevenness * 0.15,
-      from: Math.abs(unevenness) * 0.16,
-      to: 1 - Math.abs(Math.cos(place * 7.3)) * 0.2,
+      from: Math.abs(unevenness) * shortening,
+      to: 1 - Math.abs(Math.cos(place * 7.3 + pattern)) * 0.2,
     })
   }
 
@@ -159,6 +166,7 @@ interface StrandsThrough {
   guides: readonly (readonly Point[])[]
   countBetween: number
   thickness: number
+  shortening?: number
 }
 
 // The same past several guide lines, so strands follow a curved hairline.
@@ -166,6 +174,7 @@ export function combThrough({
   guides,
   countBetween,
   thickness,
+  shortening = USUAL_SHORTENING,
 }: StrandsThrough): PenLine[] {
   const strands: PenLine[] = []
 
@@ -181,6 +190,8 @@ export function combThrough({
       last: nextGuide,
       count: countBetween,
       thickness: thickness * (1 + Math.sin(place * 2.1) * 0.15),
+      shortening,
+      pattern: place * 1.7,
     })
 
     strands.push(...strandsHere)

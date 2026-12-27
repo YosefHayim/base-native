@@ -19,12 +19,13 @@ import {
   SKINS,
 } from 'touchmade/people-description'
 import { describePerson } from 'touchmade/people-from-name'
+import { inkPeople } from 'touchmade/people-ink'
 import type { PeopleLook } from 'touchmade/people-look'
 import { softPeople } from 'touchmade/people-soft'
 import { describe, expect, test, vi } from 'vitest'
 
 // A new look only has to be added here.
-const LOOKS: readonly PeopleLook[] = [softPeople]
+const LOOKS: readonly PeopleLook[] = [softPeople, inkPeople]
 
 // Writes every shape into a page, so a test can read what was drawn.
 vi.mock('react-native-svg', function writeShapes() {
