@@ -18,8 +18,11 @@ import {
   selectSpan,
   sortLines,
   writeDay,
+  writeDayInWords,
 } from './data-table-rules'
 import { englishLabels, sayFilter } from './data-table-words'
+
+const englishDays = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium' })
 
 interface PageAsk {
   lines: readonly DataTableLine[]
@@ -277,6 +280,63 @@ describe('finding rows', function describeFinding() {
     expect(writeDay(new Date(2027, 4, 1, 0, 5))).toBe('2027-05-01')
     expect(writeDay(new Date(2027, 4, 1, 23, 55))).toBe('2027-05-01')
     expect(writeDay(readDay('2027-05-01'))).toBe('2027-05-01')
+  })
+
+  test.each([
+    ['2027-05-01', 'May 1, 2027'],
+    ['2028-02-29', 'Feb 29, 2028'],
+    ['2027-05-01T22:15:00Z', 'May 1, 2027'],
+    ['2027-05-01T22:15:00.123+02:00', 'May 1, 2027'],
+    ['2027-05-01 22:15', 'May 1, 2027'],
+  ])('writes the day %s in words', function writesDay(given, shown) {
+    expect(writeDayInWords(given, englishDays)).toBe(shown)
+  })
+
+  test.each([
+    '',
+    ' ',
+    '-',
+    '0',
+    '2027',
+    '2027-05',
+    '2027-5-1',
+    '01.05.2027',
+    '2027-02-31',
+    '2027-02-29',
+    '2027-13-01',
+    '2027-05-00',
+    '2027-05-01 (est.)',
+    '2027-05-01 or later',
+    '2027-05-01T',
+    '2027-05-01T25:00',
+    '2027-05-01T10:75',
+    '2027-05-01T-1:30',
+    '2027-05-011',
+    'Not planned',
+  ])('leaves "%s" in a date column as the app gave it', function keeps(given) {
+    expect(writeDayInWords(given, englishDays)).toBe(given)
+  })
+
+  test('a row without a real day fits no span of days', function skipsNoDay() {
+    const lines = [
+      createLine(0, 'planned', { due: '2027-05-01' }),
+      createLine(1, 'words', { due: 'Not planned' }),
+      createLine(2, 'dash', { due: '-' }),
+      createLine(3, 'impossible', { due: '2027-02-31' }),
+    ]
+    const everyDay = { kind: 'dates', columnId: 'due' } as const
+
+    const fromApril = filterLines(lines, {
+      filters: [{ ...everyDay, earliest: '2027-04-01', latest: null }],
+      search: '',
+    })
+    const byJune = filterLines(lines, {
+      filters: [{ ...everyDay, earliest: null, latest: '2027-06-01' }],
+      search: '',
+    })
+
+    expect(readIds(fromApril)).toEqual(['planned'])
+    expect(readIds(byJune)).toEqual(['planned'])
   })
 
   test.each<[string, DataTableFilter]>([

@@ -1,10 +1,12 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
+import { ActionSheet, ActionSheetPanel } from 'base-native/action-sheet'
 import {
   AlertDialog,
   AlertDialogContent,
   AlertDialogTitle,
 } from 'base-native/alert-dialog'
 import { Button } from 'base-native/button'
+import { CommandDialog } from 'base-native/command'
 import { Dialog } from 'base-native/dialog'
 import { ExpandingCard } from 'base-native/expanding-card'
 import { Sheet, SheetContent, SheetTitle } from 'base-native/sheet'
@@ -106,6 +108,32 @@ function ListInAnOpenedCard() {
   )
 }
 
+function ListInAnActionSheet() {
+  return (
+    <ActionSheet defaultOpen>
+      <ActionSheetPanel>
+        <Text>{TITLE}</Text>
+        <ListOfCities />
+      </ActionSheetPanel>
+    </ActionSheet>
+  )
+}
+
+function ListInACommandDialog() {
+  const [isOpen, setIsOpen] = useState(true)
+
+  return (
+    <CommandDialog
+      description={copy.message}
+      open={isOpen}
+      title={TITLE}
+      onOpenChange={setIsOpen}
+    >
+      <ListOfCities />
+    </CommandDialog>
+  )
+}
+
 const meta = {
   title: 'Back button in a window',
   component: ListInASheet,
@@ -197,6 +225,16 @@ export const InASidebar: Story = {
   beforeEach: useNarrowPhone,
   render: ListInASidebar,
   play: closeListThenSidebar,
+}
+
+export const InAnActionSheet: Story = {
+  render: ListInAnActionSheet,
+  play: closeListThenWindow,
+}
+
+export const InACommandDialog: Story = {
+  render: ListInACommandDialog,
+  play: closeListThenWindow,
 }
 
 export const InAnOpenedCard: Story = {

@@ -10,6 +10,7 @@ import {
   type DataTableFilter,
   type DataTableLine,
   filterLines,
+  findWrittenDay,
   readDay,
   removeIds,
   writeDay,
@@ -212,9 +213,10 @@ function readFirstDay(
   columnId: string,
 ): string | null {
   for (const line of lines) {
-    const day = line.cells.get(columnId)?.value
+    const value = line.cells.get(columnId)?.value ?? null
+    const day = findWrittenDay(value)
 
-    if (typeof day == 'string' && day != '') {
+    if (day != null) {
       return day
     }
   }
