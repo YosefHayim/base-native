@@ -31,7 +31,7 @@ import { MovingNumber, type NumberEffect } from './moving-number'
 import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
-import { useReducedMotion } from './use-reduced-motion'
+import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 
 export type { HabitGardenVariant } from './habit-garden-drawing'
 export type { HabitStage } from './habit-garden-growth'
@@ -250,6 +250,7 @@ function Plot({
 // Follows a number that jumps, so a plant grows instead of being swapped.
 function useSmoothNumber(target: number): number {
   const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const [shownNumber, setShownNumber] = useState(target)
   const [moving] = useState(function createMoving() {
     return new Animated.Value(target)
@@ -278,7 +279,7 @@ function useSmoothNumber(target: number): number {
 
       const move = Animated.timing(moving, {
         toValue: target,
-        duration: GROW_MILLISECONDS,
+        duration: GROW_MILLISECONDS * timeScale,
         easing: Easing.out(Easing.back(1.6)),
         useNativeDriver: false,
       })
@@ -289,7 +290,7 @@ function useSmoothNumber(target: number): number {
         move.stop()
       }
     },
-    [isMotionReduced, moving, target],
+    [isMotionReduced, moving, target, timeScale],
   )
 
   if (isMotionReduced) {

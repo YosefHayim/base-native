@@ -15,8 +15,21 @@ const FILES_THAT_MAY_TAKE_TEXT_FROM_THE_PHONE = [
   'sheet-body.tsx',
 ]
 
-// Rolling is what this control is for, not a way to show a number.
-const CONTROLS_WITH_THEIR_OWN_MOVEMENT = ['number-ticker.tsx']
+const WAYS_TO_CHOOSE_A_MOVEMENT = [
+  "entrance = '",
+  "entrance ?? '",
+  "numberEffect = '",
+  "numberEffect ?? '",
+  "ownNumberEffect ?? '",
+  ' effect="',
+]
+
+const CONTROLS_WITH_THEIR_OWN_MOVEMENT = [
+  // Draws the fade that the app or the control asked for.
+  'moving-number-piece.tsx',
+  // Rolling is what this control is for, not a way to show a number.
+  'number-ticker.tsx',
+]
 
 // The control hands these the language of the app.
 const FILES_THAT_ARE_HANDED_A_LANGUAGE = [
@@ -72,6 +85,10 @@ function listImportedNames(importLines) {
 }
 
 function takesTextFromThePhone({ source }) {
+  if (source.includes('<Animated.Text')) {
+    return true
+  }
+
   // Every part but the last one ends with the names of an import.
   const importsFromThePhone = source.split("from 'react-native'\n").slice(0, -1)
 
@@ -83,11 +100,9 @@ function takesTextFromThePhone({ source }) {
 }
 
 function choosesItsOwnMovement({ source }) {
-  return (
-    source.includes("entrance = '") ||
-    source.includes("numberEffect = '") ||
-    source.includes("ownNumberEffect = '")
-  )
+  return WAYS_TO_CHOOSE_A_MOVEMENT.some(function isUsed(way) {
+    return source.includes(way)
+  })
 }
 
 function writesDatesOrNumbers({ source }) {

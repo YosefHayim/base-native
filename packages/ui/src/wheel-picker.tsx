@@ -88,6 +88,8 @@ interface WheelDrag {
   grantDown: number
   grantTravel: number
   isDragging: boolean
+  // Also while it rolls on after a hand let go.
+  isTurnedByHand: boolean
   moves: readonly WheelMove[]
   snap: ReturnType<typeof Animated.timing> | null
   travel: number
@@ -277,6 +279,7 @@ function WheelColumnLane({
       grantDown: 0,
       grantTravel: restingIndex * choiceHeight,
       isDragging: false,
+      isTurnedByHand: false,
       moves: [],
       snap: null,
       travel: restingIndex * choiceHeight,
@@ -310,6 +313,7 @@ function WheelColumnLane({
 
       stopWaitingForTurns(laneLive)
       laneLive.drag.isDragging = true
+      laneLive.drag.isTurnedByHand = true
       laneLive.drag.moves = []
       laneLive.drag.grantDown = event.nativeEvent.pageY
       laneLive.shift.stopAnimation(function rememberShift(
@@ -385,6 +389,7 @@ function WheelColumnLane({
       }
 
       stopWaitingForTurns(laneLive)
+      laneLive.drag.isTurnedByHand = false
       laneLive.drag.travel = nextTravel
       rollLane(laneLive, SNAP_MILLISECONDS)
     },
@@ -404,7 +409,10 @@ function WheelColumnLane({
 
         if (passingIndex != feltIndex.current) {
           feltIndex.current = passingIndex
-          vibrate('tick')
+
+          if (laneLive.drag.isTurnedByHand) {
+            vibrate('tick')
+          }
         }
 
         laneLive.setShownIndex(passingIndex)
@@ -424,6 +432,7 @@ function WheelColumnLane({
       return
     }
 
+    laneLive.drag.isTurnedByHand = true
     laneLive.drag.travel = clampWheelTravel(
       laneLive.drag.travel + distance,
       laneLive.choiceCount,

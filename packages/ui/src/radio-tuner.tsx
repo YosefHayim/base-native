@@ -166,6 +166,7 @@ function NumberTuner({
   ...tunerProps
 }: NumberTunerProps) {
   const { min = 0, max = 100, step = 1 } = tunerProps
+  const vibrate = useVibration()
   const [storedValue, setStoredValue] = useState(defaultValue ?? min)
   const askedValue = value ?? storedValue
   const heldValue = settleOnStep(askedValue, { min, max, step })
@@ -191,6 +192,7 @@ function NumberTuner({
       return
     }
 
+    vibrate('tick')
     setStoredValue(position)
     onValueChange?.(position)
   }

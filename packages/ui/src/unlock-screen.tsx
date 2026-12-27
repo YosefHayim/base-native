@@ -23,6 +23,7 @@ import {
 } from './theme-provider'
 import { type UnlockMoment, UnlockRing } from './unlock-screen-ring'
 import { type ScreenAnswer, useScreenSend } from './use-screen-send'
+import type { Feeling } from './vibration'
 
 export type UnlockKind = 'face' | 'fingerprint' | 'passkey' | 'pin'
 
@@ -158,17 +159,24 @@ export function UnlockScreen({
     askPhone()
   })
 
+  // After a face or a finger the phone already vibrates by itself.
+  function letFeel(feeling: Feeling) {
+    if (isPin) {
+      vibrate(feeling)
+    }
+  }
+
   function unlock(typedPin: string) {
     send(async function askApp() {
       const foundProblem = await onUnlock(typedPin)
 
       if (foundProblem == null) {
-        vibrate('success')
+        letFeel('success')
         setIsOpen(true)
         return undefined
       }
 
-      vibrate('warning')
+      letFeel('warning')
       setPin('')
       setWrongCount(function addOne(countBefore) {
         return countBefore + 1
