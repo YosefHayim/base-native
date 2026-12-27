@@ -19,7 +19,7 @@ export function TabsShowcase() {
         <Text style={looks.summary}>{copy.showcaseSummary}</Text>
       </View>
 
-      <Tabs defaultValue="ingredients" entrance="none">
+      <Tabs defaultValue="ingredients" entrance="none" swipeable={true}>
         <TabsList style={looks.list}>
           {copy.showcaseParts.map(showTrigger)}
         </TabsList>

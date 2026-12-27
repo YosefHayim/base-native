@@ -1,0 +1,201 @@
+import { Button } from 'base-native/button'
+import { FieldError } from 'base-native/field'
+import { KeyboardForm } from 'base-native/keyboard-form'
+import { PhoneField } from 'base-native/phone-field'
+import { TextField } from 'base-native/text-field'
+import { theme } from 'base-native/theme'
+import { useState } from 'react'
+import { StyleSheet, Text, useWindowDimensions, View } from 'react-native'
+
+import copy from '@/copy/keyboard-form.json'
+import { ShowcaseSheet } from '@/docs/showcase-sheet'
+
+const POSTCODE_LENGTH = 8
+const WIDEST_PHONE = 640
+
+export function KeyboardFormShowcase() {
+  const [name, setName] = useState(copy.nameValue)
+  const [mobileNumber, setMobileNumber] = useState(copy.phoneValue)
+  const [street, setStreet] = useState(copy.streetValue)
+  const [postcode, setPostcode] = useState(copy.postcodeValue)
+  const [city, setCity] = useState(copy.cityValue)
+  const [doorCode, setDoorCode] = useState('')
+
+  const [isTyping, setIsTyping] = useState(false)
+  const [isSaved, setIsSaved] = useState(false)
+
+  const isPostcodeShort = postcode.length < POSTCODE_LENGTH
+
+  function startTyping() {
+    setIsTyping(true)
+    setIsSaved(false)
+  }
+
+  function stopTyping() {
+    setIsTyping(false)
+  }
+
+  function save() {
+    setIsSaved(true)
+  }
+
+  return (
+    <ShowcaseSheet>
+      <View style={looks.screen} onBlur={stopTyping} onFocus={startTyping}>
+        <Text style={looks.title}>{copy.showcaseTitle}</Text>
+
+        <KeyboardForm
+          bar="while-typing"
+          contentStyle={looks.fields}
+          entrance="none"
+        >
+          <TextField
+            entrance="none"
+            label={copy.nameLabel}
+            placeholder={copy.namePlaceholder}
+            value={name}
+            onChangeText={setName}
+          />
+          <PhoneField
+            defaultCountry="PT"
+            entrance="none"
+            label={copy.phoneLabel}
+            value={mobileNumber}
+            onValueChange={setMobileNumber}
+          />
+          <TextField
+            entrance="none"
+            label={copy.streetLabel}
+            placeholder={copy.streetPlaceholder}
+            value={street}
+            onChangeText={setStreet}
+          />
+          <View style={looks.fieldWithError}>
+            <TextField
+              entrance="none"
+              invalid={isPostcodeShort}
+              label={copy.postcodeLabel}
+              placeholder={copy.postcodePlaceholder}
+              value={postcode}
+              onChangeText={setPostcode}
+            />
+            {isPostcodeShort && <FieldError>{copy.postcodeError}</FieldError>}
+          </View>
+          <TextField
+            entrance="none"
+            label={copy.cityLabel}
+            placeholder={copy.cityPlaceholder}
+            value={city}
+            onChangeText={setCity}
+          />
+          <TextField
+            entrance="none"
+            label={copy.doorLabel}
+            placeholder={copy.doorPlaceholder}
+            value={doorCode}
+            onChangeText={setDoorCode}
+          />
+          <Button
+            disabled={isPostcodeShort}
+            entrance="none"
+            label={pickSaveLabel(isSaved)}
+            onPress={save}
+          />
+        </KeyboardForm>
+
+        <DrawnKeyboard isShown={isTyping} />
+      </View>
+    </ShowcaseSheet>
+  )
+}
+
+function pickSaveLabel(isSaved: boolean) {
+  if (isSaved) {
+    return copy.showcaseSaved
+  }
+
+  return copy.showcaseSave
+}
+
+// A computer has no keyboard on the screen, so the page draws one.
+function DrawnKeyboard({ isShown }: { isShown: boolean }) {
+  const { width } = useWindowDimensions()
+
+  if (isShown == false || width < WIDEST_PHONE) {
+    return null
+  }
+
+  return (
+    <View aria-hidden pointerEvents="none" style={looks.keyboard}>
+      {copy.keyRows.map(function showKeyRow(keys) {
+        return <KeyRow key={keys} keys={keys} />
+      })}
+    </View>
+  )
+}
+
+function KeyRow({ keys }: { keys: string }) {
+  return (
+    <View dir="ltr" style={looks.keyRow}>
+      {Array.from(keys).map(function showKey(letter) {
+        return (
+          <View key={letter} style={looks.key}>
+            <Text style={looks.letter}>{letter}</Text>
+          </View>
+        )
+      })}
+    </View>
+  )
+}
+
+const looks = StyleSheet.create({
+  screen: {
+    height: 460,
+    margin: -24,
+    overflow: 'hidden',
+    borderRadius: 23,
+  },
+  title: {
+    paddingHorizontal: 24,
+    paddingTop: 22,
+    paddingBottom: 14,
+    borderBottomWidth: 1,
+    borderColor: theme.border,
+    color: theme.foreground,
+    fontSize: 20,
+    fontWeight: '600',
+    letterSpacing: -0.4,
+  },
+  fields: {
+    gap: 18,
+    paddingHorizontal: 24,
+    paddingBottom: 24,
+  },
+  fieldWithError: {
+    gap: 6,
+  },
+  keyboard: {
+    gap: 7,
+    paddingHorizontal: 4,
+    paddingTop: 8,
+    paddingBottom: 18,
+    backgroundColor: theme.secondary,
+  },
+  keyRow: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    gap: 5,
+  },
+  key: {
+    width: 28,
+    height: 36,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: 5,
+    backgroundColor: theme.background,
+  },
+  letter: {
+    color: theme.foreground,
+    fontSize: 17,
+  },
+})

@@ -51,6 +51,7 @@ import { DatePickerSample } from './samples/date-picker-sample'
 import { DayAgendaSample } from './samples/day-agenda-sample'
 import { DayRingSample } from './samples/day-ring-sample'
 import { DepartureBoardSample } from './samples/departure-board-sample'
+import { DetailListSample } from './samples/detail-list-sample'
 import { DevelopingPhotoSample } from './samples/developing-photo-sample'
 import { DialSample } from './samples/dial-sample'
 import { DialogSample } from './samples/dialog-sample'
@@ -58,6 +59,7 @@ import { DirectionSample } from './samples/direction-sample'
 import { DotSample } from './samples/dot-sample'
 import { DrawerSample } from './samples/drawer-sample'
 import { DropdownMenuSample } from './samples/dropdown-menu-sample'
+import { EditableTextSample } from './samples/editable-text-sample'
 import { EmojiPickerSample } from './samples/emoji-picker-sample'
 import { EmptySample } from './samples/empty-sample'
 import { EntranceSample } from './samples/entrance-sample'
@@ -77,6 +79,7 @@ import { FormSample } from './samples/form-sample'
 import { GradientPickerSample } from './samples/gradient-picker-sample'
 import { HabitGardenSample } from './samples/habit-garden-sample'
 import { HeaderNavigationSample } from './samples/header-navigation-sample'
+import { HighlightTextSample } from './samples/highlight-text-sample'
 import { HintSample } from './samples/hint-sample'
 import { HoverCardSample } from './samples/hover-card-sample'
 import { IconSample } from './samples/icon-sample'
@@ -92,9 +95,11 @@ import { InputOtpSample } from './samples/input-otp-sample'
 import { ItemSample } from './samples/item-sample'
 import { JourneyLineSample } from './samples/journey-line-sample'
 import { KbdSample } from './samples/kbd-sample'
+import { KeyboardFormSample } from './samples/keyboard-form-sample'
 import { LabelSample } from './samples/label-sample'
 import { ListFooterSample } from './samples/list-footer-sample'
 import { LivePillSample } from './samples/live-pill-sample'
+import { LoadingCoverSample } from './samples/loading-cover-sample'
 import { MarkerSample } from './samples/marker-sample'
 import { MarketingBannersSample } from './samples/marketing-banners-sample'
 import { MarketingBlogSectionsSample } from './samples/marketing-blog-sections-sample'
@@ -123,11 +128,14 @@ import { MessageSample } from './samples/message-sample'
 import { MessageScrollerSample } from './samples/message-scroller-sample'
 import { MetricSample } from './samples/metric-sample'
 import { MobileAppStoreButtonSample } from './samples/mobile-app-store-button-sample'
+import { MoneyFieldSample } from './samples/money-field-sample'
 import { MoodSliderSample } from './samples/mood-slider-sample'
+import { MultiSelectSample } from './samples/multi-select-sample'
 import { NativeSelectSample } from './samples/native-select-sample'
 import { NavBarSample } from './samples/nav-bar-sample'
 import { NavigationMenuSample } from './samples/navigation-menu-sample'
 import { NoticeBarSample } from './samples/notice-bar-sample'
+import { NumberFieldSample } from './samples/number-field-sample'
 import { NumberKeypadSample } from './samples/number-keypad-sample'
 import { NumberTickerSample } from './samples/number-ticker-sample'
 import { OfflineOutboxSample } from './samples/offline-outbox-sample'
@@ -136,6 +144,7 @@ import { PaginationSample } from './samples/pagination-sample'
 import { PasswordFieldSample } from './samples/password-field-sample'
 import { PeekSample } from './samples/peek-sample'
 import { PermissionPreviewSample } from './samples/permission-preview-sample'
+import { PhoneFieldSample } from './samples/phone-field-sample'
 import { PhotoPileSample } from './samples/photo-pile-sample'
 import { PieChartSample } from './samples/pie-chart-sample'
 import { PillPackSample } from './samples/pill-pack-sample'
@@ -161,6 +170,7 @@ import { SearchBarSample } from './samples/search-bar-sample'
 import { SeatMapSample } from './samples/seat-map-sample'
 import { SectionFooterSample } from './samples/section-footer-sample'
 import { SectionHeaderSample } from './samples/section-header-sample'
+import { SectionListSample } from './samples/section-list-sample'
 import { SelectSample } from './samples/select-sample'
 import { SelectionBarSample } from './samples/selection-bar-sample'
 import { SeparatorSample } from './samples/separator-sample'
@@ -199,6 +209,7 @@ import { TextareaSample } from './samples/textarea-sample'
 import { ThemeToggleSample } from './samples/theme-toggle-sample'
 import { ThinkingTrailSample } from './samples/thinking-trail-sample'
 import { ThumbMenuSample } from './samples/thumb-menu-sample'
+import { TimePickerSample } from './samples/time-picker-sample'
 import { TimeZoneRibbonSample } from './samples/time-zone-ribbon-sample'
 import { TimelineSample } from './samples/timeline-sample'
 import { ToastSample } from './samples/toast-sample'
@@ -270,6 +281,17 @@ export const catalogueSamples: Record<CatalogueHref, ComponentType> = {
   '/components/filter-bar': FilterBarSample,
   '/components/flag': FlagSample,
   '/components/flip-card': FlipCardSample,
+  '/components/keyboard-form': KeyboardFormSample,
+  '/components/number-field': NumberFieldSample,
+  '/components/money-field': MoneyFieldSample,
+  '/components/phone-field': PhoneFieldSample,
+  '/components/multi-select': MultiSelectSample,
+  '/components/time-picker': TimePickerSample,
+  '/components/editable-text': EditableTextSample,
+  '/components/highlight-text': HighlightTextSample,
+  '/components/loading-cover': LoadingCoverSample,
+  '/components/detail-list': DetailListSample,
+  '/components/section-list': SectionListSample,
   '/components/pill-pack': PillPackSample,
   '/components/body-map': BodyMapSample,
   '/components/radio-tuner': RadioTunerSample,

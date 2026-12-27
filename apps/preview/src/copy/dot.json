@@ -20,7 +20,7 @@
       "time": "Tue"
     }
   ],
-  "description": "A status dot in four sizes.",
+  "description": "A status dot in four sizes. It can also show whether a person is online, busy, away or offline.",
   "small": "S",
   "medium": "M",
   "large": "L",
@@ -31,6 +31,16 @@
   "mediumApi": "size=\"md\"",
   "largeApi": "size=\"lg\"",
   "extraLargeApi": "size=\"xl\"",
+  "presenceTitle": "Presence",
+  "presenceNote": "Every state has its own shape, so nobody needs the color to tell them apart. A screen reader says the state.",
+  "online": "Online",
+  "onlineApi": "presence=\"online\"",
+  "busy": "Busy",
+  "busyApi": "presence=\"busy\"",
+  "away": "Away",
+  "awayApi": "presence=\"away\"",
+  "offline": "Offline",
+  "offlineApi": "presence=\"offline\"",
   "installCommand": "npx base-native add dot",
   "manualImport": "import { Dot } from 'base-native/dot'",
   "codeSample": "import { Dot } from 'base-native/dot'\n\nexport function DotSample() {\n  return <Dot />\n}",
@@ -39,6 +49,16 @@
       "name": "size",
       "kind": "sm | md | lg | xl",
       "notes": "Default md."
+    },
+    {
+      "name": "presence",
+      "kind": "online | busy | away | offline",
+      "notes": "Shows how a person can be reached, each state with its own shape and color. Without it the dot is plain."
+    },
+    {
+      "name": "presenceLabel",
+      "kind": "string",
+      "notes": "Words a screen reader says for the presence, in place of the English word."
     },
     {
       "name": "style",

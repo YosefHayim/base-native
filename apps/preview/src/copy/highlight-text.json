@@ -1,0 +1,74 @@
+{
+  "title": "Highlight text",
+  "description": "Marks the searched words in a text: several at once, in capitals or not, with or without accents.",
+  "searchLabel": "Search the menu",
+  "searchPlaceholder": "Search",
+  "searchStart": "creme",
+  "dishes": [
+    {
+      "name": "Crème brûlée",
+      "line": "Vanilla cream under burnt sugar"
+    },
+    {
+      "name": "Fraises à la crème",
+      "line": "Strawberries, whipped cream, basil"
+    },
+    {
+      "name": "Tarte Tatin",
+      "line": "Warm apples, a spoon of CRÈME fraîche"
+    }
+  ],
+  "sampleText": "Crème brûlée with raspberries",
+  "sampleSearch": "creme berries",
+  "waysTitle": "What it finds",
+  "waysNote": "The marks change colors only, so the text stays still while somebody types.",
+  "accentName": "Accents",
+  "accentApi": "search=\"sao\"",
+  "accentText": "São Paulo to São Tomé",
+  "accentSearch": "sao",
+  "severalName": "Several words",
+  "severalApi": "search=\"march room\"",
+  "severalText": "Room 14 is free from March 9 to March 12",
+  "severalSearch": "march room",
+  "phraseName": "A whole phrase",
+  "phraseApi": "search={['new york']}",
+  "phraseText": "A new flight to New York",
+  "phraseSearch": ["new york"],
+  "quietName": "Quiet",
+  "quietApi": "variant=\"quiet\"",
+  "installCommand": "npx base-native add highlight-text",
+  "manualImport": "import { HighlightText } from 'base-native/highlight-text'",
+  "codeSample": "import { HighlightText } from 'base-native/highlight-text'\n\nexport function FoundDish() {\n  return <HighlightText search=\"creme\" text=\"Crème brûlée\" />\n}",
+  "api": [
+    {
+      "name": "text",
+      "kind": "string",
+      "notes": "The whole text. Required."
+    },
+    {
+      "name": "search",
+      "kind": "string | string[]",
+      "notes": "The searched words. A string is split at its spaces; a list keeps each phrase whole. Required."
+    },
+    {
+      "name": "variant",
+      "kind": "marker | quiet",
+      "notes": "Default marker, yellow. quiet is grey, for lists."
+    },
+    {
+      "name": "numberOfLines",
+      "kind": "number",
+      "notes": "Cuts the text after so many lines. All by default."
+    },
+    {
+      "name": "markStyle",
+      "kind": "StyleProp<TextStyle>",
+      "notes": "Your own look for the marked words."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<TextStyle>",
+      "notes": "Size, weight and color of the whole text."
+    }
+  ]
+}

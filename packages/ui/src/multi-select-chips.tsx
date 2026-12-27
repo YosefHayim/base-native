@@ -1,0 +1,265 @@
+import { useState } from 'react'
+import {
+  type LayoutChangeEvent,
+  Pressable,
+  StyleSheet,
+  Text,
+  View,
+} from 'react-native'
+import Svg, { Path } from 'react-native-svg'
+
+import { countFittingChips, type MultiSelectOption } from './multi-select-rules'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks, useTheme } from './theme-provider'
+
+interface ChosenChipsProps {
+  chosenOptions: readonly MultiSelectOption[]
+  onRemove: (value: string) => void
+  removeLabel: (label: string) => string
+  disabled: boolean
+}
+
+interface ChipProps {
+  label: string
+  onRemovePress: () => void
+  removeLabel: string
+  disabled: boolean
+}
+
+interface ChipLabelProps {
+  label: string
+}
+
+type MeasuredWidths = Readonly<Record<string, number>>
+
+// One row of chips, and "+3" for the ones that have no room. A second, unseen
+// row is measured to know how many fit.
+export function ChosenChips({
+  chosenOptions,
+  onRemove,
+  removeLabel,
+  disabled,
+}: ChosenChipsProps) {
+  const looks = useLooks(describeLooks)
+  const [rowWidth, setRowWidth] = useState(0)
+  const [widths, setWidths] = useState<MeasuredWidths>({})
+
+  const measuredOptions = chosenOptions.slice(0, MOST_CHIPS)
+  const fittingCount = countShownChips()
+  const shownOptions = measuredOptions.slice(0, fittingCount)
+  const foldedCount = chosenOptions.length - shownOptions.length
+
+  function countShownChips() {
+    const chipWidths = measuredOptions.map(function toWidth(option) {
+      return widths[option.label] ?? 0
+    })
+
+    if (rowWidth == 0 || chipWidths.includes(0)) {
+      return CHIPS_BEFORE_MEASURING
+    }
+
+    const fitting = countFittingChips({
+      chipWidths,
+      unmeasuredCount: chosenOptions.length - measuredOptions.length,
+      fieldWidth: rowWidth,
+      gap: CHIP_GAP,
+      foldedWidth: FOLDED_WIDTH,
+    })
+
+    // One long name is cut short instead of leaving only a number.
+    return Math.max(fitting, 1)
+  }
+
+  function rememberRowWidth(event: LayoutChangeEvent) {
+    setRowWidth(event.nativeEvent.layout.width)
+  }
+
+  return (
+    <View
+      onLayout={rememberRowWidth}
+      pointerEvents="box-none"
+      style={looks.row}
+    >
+      {shownOptions.map(function showChip(option) {
+        function handleRemovePress() {
+          onRemove(option.value)
+        }
+
+        return (
+          <Chip
+            disabled={disabled}
+            key={option.value}
+            label={option.label}
+            removeLabel={removeLabel(option.label)}
+            onRemovePress={handleRemovePress}
+          />
+        )
+      })}
+
+      {foldedCount > 0 && (
+        <View pointerEvents="none" style={looks.folded}>
+          <Text numberOfLines={1} style={looks.words}>
+            +{foldedCount}
+          </Text>
+        </View>
+      )}
+
+      <View
+        aria-hidden={true}
+        importantForAccessibility="no-hide-descendants"
+        pointerEvents="none"
+        style={looks.unseenRow}
+      >
+        {measuredOptions.map(function measureChip(option) {
+          function rememberWidth(event: LayoutChangeEvent) {
+            const { width } = event.nativeEvent.layout
+
+            setWidths(function addWidth(earlierWidths) {
+              return { ...earlierWidths, [option.label]: width }
+            })
+          }
+
+          return (
+            <View key={option.value} onLayout={rememberWidth}>
+              <UnseenChip label={option.label} />
+            </View>
+          )
+        })}
+      </View>
+    </View>
+  )
+}
+
+function Chip({ label, onRemovePress, removeLabel, disabled }: ChipProps) {
+  const looks = useLooks(describeLooks)
+
+  return (
+    <View pointerEvents="box-none" style={looks.chip}>
+      <ChipLabel label={label} />
+
+      <Pressable
+        accessibilityLabel={removeLabel}
+        accessibilityRole="button"
+        accessibilityState={{ disabled }}
+        disabled={disabled}
+        hitSlop={REMOVE_TOUCH_MARGIN}
+        onPress={onRemovePress}
+        style={looks.remove}
+      >
+        <Cross />
+      </Pressable>
+    </View>
+  )
+}
+
+function UnseenChip({ label }: ChipLabelProps) {
+  const looks = useLooks(describeLooks)
+
+  return (
+    <View pointerEvents="none" style={looks.chip}>
+      <ChipLabel label={label} />
+      <View style={looks.remove} />
+    </View>
+  )
+}
+
+// A press on the words goes through to the field's own button.
+function ChipLabel({ label }: ChipLabelProps) {
+  const looks = useLooks(describeLooks)
+
+  return (
+    <View pointerEvents="none" style={looks.chipLabel}>
+      <Text numberOfLines={1} style={looks.words}>
+        {label}
+      </Text>
+    </View>
+  )
+}
+
+function Cross() {
+  const theme = useTheme()
+
+  return (
+    <Svg height={12} viewBox="0 0 12 12" width={12}>
+      <Path
+        d="M3 3 L9 9 M9 3 L3 9"
+        stroke={theme.mutedForeground}
+        strokeLinecap="round"
+        strokeWidth={1.5}
+      />
+    </Svg>
+  )
+}
+
+// More never fit, so a list with hundreds chosen measures only these.
+const MOST_CHIPS = 12
+const CHIPS_BEFORE_MEASURING = 2
+const CHIP_GAP = 4
+const FOLDED_WIDTH = 40
+const REMOVE_TOUCH_MARGIN = 8
+const CHIP_INSET = 5
+
+function describeLooks(theme: Theme) {
+  const chipHeight = theme.controlHeight - CHIP_INSET * 2
+  const chipCorner = Math.max(theme.radiusMedium - CHIP_INSET, 0)
+
+  const looks = StyleSheet.create({
+    row: {
+      flexGrow: 1,
+      flexShrink: 1,
+      flexBasis: 0,
+      minWidth: 0,
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: CHIP_GAP,
+      overflow: 'hidden',
+    },
+    unseenRow: {
+      position: 'absolute',
+      start: 0,
+      top: 0,
+      width: 4000,
+      flexDirection: 'row',
+      opacity: 0,
+    },
+    chip: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      flexShrink: 1,
+      minWidth: 0,
+      height: chipHeight,
+      paddingStart: theme.buttonPaddingExtraSmall,
+      borderRadius: chipCorner,
+      borderCurve: 'continuous',
+      backgroundColor: theme.secondary,
+    },
+    chipLabel: {
+      flexShrink: 1,
+      minWidth: 0,
+    },
+    folded: {
+      flexShrink: 0,
+      justifyContent: 'center',
+      height: chipHeight,
+      paddingHorizontal: theme.buttonPaddingExtraSmall,
+      borderRadius: chipCorner,
+      borderCurve: 'continuous',
+      backgroundColor: theme.secondary,
+    },
+    words: {
+      color: theme.secondaryForeground,
+      fontSize: theme.labelSize,
+      fontVariant: ['tabular-nums'],
+    },
+    remove: {
+      alignItems: 'center',
+      justifyContent: 'center',
+      width: chipHeight - 2,
+      height: chipHeight,
+    },
+  })
+
+  return looks
+}
+
+prepareLooks(describeLooks)

@@ -6,6 +6,7 @@ import {
   AvatarGroup,
   AvatarGroupCount,
   AvatarImage,
+  type Presence,
 } from 'base-native/avatar'
 import { StyleSheet, View } from 'react-native'
 
@@ -43,6 +44,44 @@ function AvatarGroupSample() {
 
       <AvatarGroupCount>{copy.extraCount}</AvatarGroupCount>
     </AvatarGroup>
+  )
+}
+
+interface PresentPerson {
+  name: string
+  presence: Presence
+}
+
+const PRESENT_PEOPLE: readonly PresentPerson[] = [
+  { name: 'Maya Levin', presence: 'online' },
+  { name: 'Omar Haddad', presence: 'busy' },
+  { name: 'Elena Rossi', presence: 'away' },
+  { name: 'Noa Kim', presence: 'offline' },
+]
+
+const AVATAR_SIZES = ['sm', 'md', 'lg', 'xl'] as const
+
+function showPresence({ name, presence }: PresentPerson) {
+  return (
+    <Avatar
+      entrance="none"
+      key={name}
+      name={name}
+      presence={presence}
+      size="lg"
+    />
+  )
+}
+
+function showPresenceSize(size: (typeof AVATAR_SIZES)[number]) {
+  return (
+    <Avatar
+      entrance="none"
+      key={size}
+      name={copy.badgePerson}
+      presence="busy"
+      size={size}
+    />
   )
 }
 
@@ -106,11 +145,30 @@ export function AvatarPreview() {
           <AvatarGroupSample />
         </SampleCase>
       </SampleGroup>
+
+      <SampleGroup note={copy.presenceNote} title={copy.presenceTitle}>
+        <SampleCase api={copy.presenceApi} name={copy.presenceName} span="half">
+          <View style={looks.people}>{PRESENT_PEOPLE.map(showPresence)}</View>
+        </SampleCase>
+
+        <SampleCase
+          api={copy.presenceSizesApi}
+          name={copy.presenceSizesName}
+          span="half"
+        >
+          <View style={[looks.people, looks.sizes]}>
+            {AVATAR_SIZES.map(showPresenceSize)}
+          </View>
+        </SampleCase>
+      </SampleGroup>
     </SampleBoard>
   )
 }
 
 const looks = StyleSheet.create({
+  sizes: {
+    alignItems: 'center',
+  },
   people: {
     flexDirection: 'row',
     flexWrap: 'wrap',

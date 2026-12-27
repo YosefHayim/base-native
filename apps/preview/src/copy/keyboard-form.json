@@ -1,0 +1,79 @@
+{
+  "title": "Keyboard form",
+  "description": "A form that keeps the field you type in, and its error, above the keyboard. A bar goes to the next field, back, or closes the keyboard.",
+  "showcaseTitle": "Where should it go?",
+  "showcaseSave": "Save address",
+  "showcaseSaved": "Address saved",
+  "nameLabel": "Full name",
+  "nameValue": "Ines Duarte",
+  "namePlaceholder": "Name on the door",
+  "phoneLabel": "Phone for the courier",
+  "phoneValue": "+351912345678",
+  "streetLabel": "Street",
+  "streetValue": "Rua da Rosa 48",
+  "streetPlaceholder": "Street and number",
+  "postcodeLabel": "Postcode",
+  "postcodeValue": "1200-38",
+  "postcodePlaceholder": "0000-000",
+  "postcodeError": "One digit is missing",
+  "cityLabel": "City",
+  "cityValue": "Lisbon",
+  "cityPlaceholder": "City",
+  "doorLabel": "Door code",
+  "doorPlaceholder": "Optional",
+  "keyRows": ["qwertyuiop", "asdfghjkl", "zxcvbnm"],
+  "sampleFields": ["Name", "Street"],
+  "sampleDone": "Done",
+  "sampleCount": "2 / 5",
+  "barTitle": "The bar",
+  "barNote": "bar shows it with the keyboard, whenever a field has the focus, or never. Press a field.",
+  "typingName": "While typing",
+  "typingApi": "bar=\"while-typing\"",
+  "noneName": "Without it",
+  "noneApi": "bar=\"none\"",
+  "installCommand": "npx base-native add keyboard-form",
+  "manualImport": "import { KeyboardForm } from 'base-native/keyboard-form'",
+  "codeSample": "import { KeyboardForm } from 'base-native/keyboard-form'\nimport { TextField } from 'base-native/text-field'\nimport { useState } from 'react'\n\nexport function AddressScreen() {\n  const [street, setStreet] = useState('')\n  const [city, setCity] = useState('')\n\n  return (\n    <KeyboardForm>\n      <TextField\n        label=\"Street\"\n        placeholder=\"Street and number\"\n        value={street}\n        onChangeText={setStreet}\n      />\n      <TextField\n        label=\"City\"\n        placeholder=\"City\"\n        value={city}\n        onChangeText={setCity}\n      />\n    </KeyboardForm>\n  )\n}",
+  "api": [
+    {
+      "name": "children",
+      "kind": "ReactNode",
+      "notes": "The fields, and anything between them. Every text field joins by itself, in the order it stands. Required."
+    },
+    {
+      "name": "bar",
+      "kind": "with-keyboard | while-typing | none",
+      "notes": "When the bar with previous, next and done shows. Default with-keyboard. while-typing also shows it for a real keyboard."
+    },
+    {
+      "name": "previousLabel",
+      "kind": "string",
+      "notes": "What a screen reader says for the arrow up. Default Previous field."
+    },
+    {
+      "name": "nextLabel",
+      "kind": "string",
+      "notes": "The same for the arrow down. Default Next field."
+    },
+    {
+      "name": "doneLabel",
+      "kind": "string",
+      "notes": "The word that closes the keyboard. Default Done."
+    },
+    {
+      "name": "contentStyle",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout around the fields, such as the gap and the padding."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside. The form fills its screen, so what is around it needs a height."
+    },
+    {
+      "name": "entrance",
+      "kind": "EntrancePreset",
+      "notes": "How it appears. Default rise."
+    }
+  ]
+}
