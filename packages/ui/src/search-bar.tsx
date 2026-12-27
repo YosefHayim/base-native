@@ -204,7 +204,7 @@ export function SearchBar({
 
   return (
     <Entrance preset={entrance} style={[looks.bar, pickBarLook(), style]}>
-      <View style={looks.fieldSlot}>
+      <View style={[looks.fieldSlot, focusedPart == 'field' && looks.ring]}>
         <TextInput
           accessibilityLabel={label}
           accessibilityState={{ busy: busy, disabled }}
@@ -397,6 +397,8 @@ function describeLooks(theme: Theme) {
     fieldSlot: {
       flex: 1,
       justifyContent: 'center',
+      borderRadius: theme.radiusLarge,
+      borderCurve: 'continuous',
     },
     field: {
       width: '100%',
@@ -427,6 +429,9 @@ function describeLooks(theme: Theme) {
     },
     fieldFocused: {
       borderColor: theme.ring,
+    },
+    // Android drops a field's padding when the field itself gets a shadow.
+    ring: {
       boxShadow: [
         {
           offsetX: 0,
