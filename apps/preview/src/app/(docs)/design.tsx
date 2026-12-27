@@ -1,12 +1,13 @@
 import copy from '@/copy/design-editor.json'
-import { writeTabTitle } from '@/docs/page-metadata'
+import { writePageMetadata } from '@/docs/page-metadata'
 import { DesignScreen } from '@/pages/design-screen'
 
 export function generateMetadata() {
-  return {
-    title: writeTabTitle(copy.title),
+  return writePageMetadata({
+    title: copy.title,
     description: copy.description,
-  }
+    path: '/design',
+  })
 }
 
 export default function DesignRoute() {

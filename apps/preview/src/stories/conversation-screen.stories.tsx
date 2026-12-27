@@ -2,7 +2,10 @@ import type { Meta, StoryObj } from '@storybook/react-native'
 import { type ComponentProps, useState } from 'react'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
 import { expect, fn, waitFor } from 'storybook/test'
-import { ConversationScreen } from 'touchmade/conversation-screen'
+import {
+  type ConversationMessage,
+  ConversationScreen,
+} from 'touchmade/conversation-screen'
 import { DirectionProvider } from 'touchmade/direction'
 
 import {
@@ -385,6 +388,133 @@ async function keepPlace(step: PlayStep) {
   await goToAnswered(step)
 }
 
+interface OwnMessageProps {
+  first: readonly ConversationMessage[]
+}
+
+function ConversationWithOwnMessage({ first }: OwnMessageProps) {
+  const [messages, setMessages] = useState([...first])
+
+  return (
+    <>
+      <ConversationScreen
+        conversationId="noa"
+        messages={messages}
+        person={noa}
+        onSend={fn()}
+      />
+      <Pressable
+        role="button"
+        onPress={function writeOwn() {
+          setMessages([
+            ...messages,
+            {
+              id: 'own',
+              text: 'On my way',
+              day: 'Day 40',
+              time: '10:05',
+              mine: true,
+            },
+          ])
+        }}
+      >
+        <Text>You write</Text>
+      </Pressable>
+    </>
+  )
+}
+
+// Down is towards the newest message.
+function turnWheelDown(scroller: HTMLElement, distance: number) {
+  scroller.dispatchEvent(
+    new WheelEvent('wheel', {
+      deltaY: distance,
+      bubbles: true,
+      cancelable: true,
+    }),
+  )
+}
+
+// Longer than the list waits before it checks whether it arrived. A new list
+// knows its own height by then too, and glides instead of jumping.
+async function waitUntilArrived() {
+  await new Promise(function wait(resolve) {
+    setTimeout(resolve, 600)
+  })
+}
+
+async function scrollAwayFromQuote({ canvas }: PlayStep) {
+  const quote = await canvas.findByRole('button', {
+    name: 'Noa Levi: Cup 1760',
+  })
+  const scroller = findScroller(quote)
+
+  // The list glides only to a message that is drawn already.
+  await waitFor(
+    function isAnsweredDrawn() {
+      expect(canvas.getAllByText('Cup 1760')).toHaveLength(2)
+    },
+    { timeout: 5000 },
+  )
+  await waitUntilArrived()
+  quote.click()
+
+  // The first step of the glide.
+  await new Promise(function waitForStep(resolve) {
+    scroller.addEventListener('scroll', resolve, { once: true })
+  })
+  turnWheelDown(scroller, 1000)
+
+  const topAfterWheel = readTop(quote)
+
+  await waitUntilArrived()
+
+  // The browser still finishes the step of the glide that it was drawing.
+  await expect(Math.abs(readTop(quote) - topAfterWheel)).toBeLessThan(300)
+}
+
+async function sendWhileLookingForQuote({ canvas }: PlayStep) {
+  const quote = await canvas.findByRole('button', {
+    name: 'Noa Levi: Cup 1760',
+  })
+  const scroller = findScroller(quote)
+
+  quote.click()
+  canvas.getByRole('button', { name: 'You write' }).click()
+  await waitUntilArrived()
+
+  // On a slow computer the list may still be gliding there.
+  await waitFor(
+    function isAtNewest() {
+      expect(scroller.scrollTop).toBeLessThan(40)
+    },
+    { timeout: 5000 },
+  )
+  await expect(canvas.getByText('On my way')).toBeVisible()
+}
+
+async function scrollAwayFromOldest({ canvas }: PlayStep) {
+  const scroller = findScroller(canvas.getByText('Cup 17', { exact: false }))
+
+  await waitUntilArrived()
+  scroller.scrollTop = scroller.scrollHeight
+  await waitUntilArrived()
+
+  const topBefore = readTop(canvas.getByText('Cup 0'))
+
+  turnWheelDown(scroller, 200)
+  canvas.getByRole('button', { name: 'Noa deletes one' }).click()
+  await waitFor(function isDeleted() {
+    expect(canvas.queryByText('Cup 15', { exact: false })).toBeNull()
+  })
+  await waitUntilArrived()
+
+  // Older messages went up by what was scrolled.
+  const wayUp = topBefore - readTop(canvas.getByText('Cup 0'))
+
+  await expect(wayUp).toBeGreaterThan(100)
+}
+
 const failedMessages = exampleMessages.map(function failOne(message) {
   if (message.id == 'nine') {
     return { ...message, status: 'failed' } as const
@@ -665,6 +795,40 @@ export const OneDeletedBelow: Story = {
     return <ShrinkingConversation />
   },
   play: keepPlaceAtOldest,
+}
+
+export const ScrolledAwayFromQuote: Story = {
+  render: function showDrawnQuote() {
+    return (
+      <ConversationWithOwnMessage
+        first={[
+          ...longMessages.slice(1756, 1764),
+          {
+            id: 'plan',
+            text: EDITED_TEXT.repeat(3),
+            day: 'Day 36',
+            time: '10:01',
+          },
+          ...longMessages.slice(1988, 1995),
+        ]}
+      />
+    )
+  },
+  play: scrollAwayFromQuote,
+}
+
+export const SentWhileLookingForQuote: Story = {
+  render: function showFarQuote() {
+    return <ConversationWithOwnMessage first={longMessages.slice(1700, 1995)} />
+  },
+  play: sendWhileLookingForQuote,
+}
+
+export const ScrolledAwayFromOldest: Story = {
+  render: function showShrinking() {
+    return <ShrinkingConversation />
+  },
+  play: scrollAwayFromOldest,
 }
 
 export const ManyUnread: Story = {

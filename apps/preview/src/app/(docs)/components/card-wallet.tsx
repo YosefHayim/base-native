@@ -2,7 +2,7 @@ import { writeControlMetadata } from '@/docs/page-metadata'
 import { CardWalletPage } from '@/pages/card-wallet-page'
 
 export function generateMetadata() {
-  return writeControlMetadata('Card wallet')
+  return writeControlMetadata('Card wallet', '/components/card-wallet')
 }
 
 export default function CardWalletRoute() {

@@ -91,7 +91,9 @@ export function ComponentPage({
           <Text aria-level={1} role="heading" style={looks.title}>
             {title}
           </Text>
-          <Text style={looks.description}>{description}</Text>
+          <Text style={looks.description} testID="description">
+            {description}
+          </Text>
 
           <HoverLink
             href={`${sourceFolderUrl}/${sourceFileName}.tsx`}

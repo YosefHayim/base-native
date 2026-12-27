@@ -2,7 +2,7 @@ import { writeControlMetadata } from '@/docs/page-metadata'
 import { NumberFieldPage } from '@/pages/number-field-page'
 
 export function generateMetadata() {
-  return writeControlMetadata('Number field')
+  return writeControlMetadata('Number field', '/components/number-field')
 }
 
 export default function NumberFieldRoute() {

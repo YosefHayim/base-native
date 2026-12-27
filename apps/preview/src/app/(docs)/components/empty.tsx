@@ -2,7 +2,7 @@ import { writeControlMetadata } from '@/docs/page-metadata'
 import { EmptyPage } from '@/pages/empty-page'
 
 export function generateMetadata() {
-  return writeControlMetadata('Empty')
+  return writeControlMetadata('Empty', '/components/empty')
 }
 
 export default function EmptyRoute() {

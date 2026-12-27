@@ -41,7 +41,7 @@ import type { ScreenInsets } from './screen-frame'
 import { Skeleton } from './skeleton'
 import { Text } from './text'
 import { useConversationNews } from './use-conversation-news'
-import { KEPT_PLACE, useConversationPlace } from './use-conversation-place'
+import { useConversationPlace } from './use-conversation-place'
 import { useConversationResend } from './use-conversation-resend'
 import { useRightToLeft } from './use-right-to-left'
 import { type ScreenAnswer, useScreenSend } from './use-screen-send'
@@ -162,6 +162,7 @@ function OneConversation({
     room,
     isPlaced,
     isAtNewest,
+    keptPlace,
     missedCount,
     goToNewest,
     goToMessage,
@@ -424,7 +425,7 @@ function OneConversation({
             keyboardDismissMode="interactive"
             keyboardShouldPersistTaps="handled"
             keyExtractor={readKey}
-            maintainVisibleContentPosition={KEPT_PLACE}
+            maintainVisibleContentPosition={keptPlace}
             ref={list}
             renderItem={showMeasuredLine}
             scrollEventThrottle={16}

@@ -2,7 +2,7 @@ import { writeControlMetadata } from '@/docs/page-metadata'
 import { SignaturePadPage } from '@/pages/signature-pad-page'
 
 export function generateMetadata() {
-  return writeControlMetadata('Signature pad')
+  return writeControlMetadata('Signature pad', '/components/signature-pad')
 }
 
 export default function SignaturePadRoute() {

@@ -30,7 +30,7 @@ export function CodeText({ sample }: CodeBoxProps) {
   const pieces = readCodePieces(sample)
 
   return (
-    <Text selectable style={looks.code}>
+    <Text selectable style={looks.code} testID="code">
       {pieces.map(showPiece)}
     </Text>
   )

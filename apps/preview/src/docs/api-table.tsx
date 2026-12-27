@@ -24,6 +24,7 @@ export function ApiTable({ controlName, rows }: ApiTableProps) {
       <View
         key={`${row.name}:${row.kind}`}
         style={[looks.row, isNarrow && looks.stackedRow]}
+        testID="setting"
       >
         <Text style={[looks.name, isNarrow == false && looks.nameColumn]}>
           {row.name}
@@ -41,7 +42,11 @@ export function ApiTable({ controlName, rows }: ApiTableProps) {
   function showPart(part: ApiPart) {
     return (
       <View key={part.partName} style={looks.part}>
-        {hasSeveralParts && <Text style={looks.partName}>{part.partName}</Text>}
+        {hasSeveralParts && (
+          <Text style={looks.partName} testID="part">
+            {part.partName}
+          </Text>
+        )}
 
         <View style={looks.table}>
           {isNarrow == false && (

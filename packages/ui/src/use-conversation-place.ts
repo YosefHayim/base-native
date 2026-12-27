@@ -1,4 +1,10 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from 'react'
 import {
   type FlatList,
   type LayoutChangeEvent,
@@ -9,11 +15,13 @@ import {
 } from 'react-native'
 
 import {
+  CLOSE_TO_NEWEST,
   type ConversationLine,
   type ConversationMessage,
   countMessagesAfter,
   countScrolledByHand,
   pickConversationMove,
+  pickKeptPlace,
   pickKeyScroll,
   type ScrollStand,
 } from './conversation-lines'
@@ -50,6 +58,29 @@ interface KeyDownEvent {
   preventDefault: () => void
 }
 
+// The little of a browser's events that a phone's type list leaves out.
+interface HandEvent {
+  deltaX: number
+  deltaY: number
+  target: unknown
+}
+
+type HandListener = (event: HandEvent) => void
+
+interface WebRoom {
+  addEventListener: (name: string, listener: HandListener) => void
+  removeEventListener: (name: string, listener: HandListener) => void
+}
+
+function isWebRoom(listRoom: unknown): listRoom is WebRoom {
+  return (
+    IS_WEB &&
+    typeof listRoom == 'object' &&
+    listRoom != null &&
+    'addEventListener' in listRoom
+  )
+}
+
 interface ConversationPlace {
   messages: readonly ConversationMessage[]
   // The newest first, because the list is turned upside down: it starts at the
@@ -60,17 +91,6 @@ interface ConversationPlace {
 }
 
 const IS_WEB = Platform.OS == 'web'
-// Less than a line over the newest message still counts as being there.
-const CLOSE_TO_NEWEST = 40
-// A phone holds what is being read in place when a message comes in below.
-// Android does that after the list went to the newest one, and would push it
-// back. So there it is told to go to the newest one itself.
-export const KEPT_PLACE = {
-  minIndexForVisible: 0,
-  ...(Platform.OS == 'android' && {
-    autoscrollToTopThreshold: CLOSE_TO_NEWEST,
-  }),
-}
 const FARTHEST_VISIBLE_WAY = 3000
 const NEXT_TRY_MILLISECONDS = 40
 const STANDSTILL_MILLISECONDS = 150
@@ -125,18 +145,22 @@ export function useConversationPlace({
     }
   }, [])
 
+  const forgetJump = useCallback(function forgetJump() {
+    clearTimeout(nextTry.current)
+    goal.current = null
+    aimedLine.current = null
+  }, [])
+
   useLayoutEffect(
     function startOver() {
       if (isShown) {
-        clearTimeout(nextTry.current)
-        goal.current = null
-        aimedLine.current = null
+        forgetJump()
         heldLine.current = null
         place.current.scrolled = 0
         place.current.isAtNewest = true
       }
     },
-    [isShown],
+    [isShown, forgetJump],
   )
 
   useLayoutEffect(
@@ -150,7 +174,7 @@ export function useConversationPlace({
       drawnMessages.current = messages
 
       if (move == 'toNewest' && isPlaced) {
-        aimedLine.current = null
+        forgetJump()
         heldLine.current = null
         list.current?.scrollToOffset({
           offset: 0,
@@ -158,8 +182,47 @@ export function useConversationPlace({
         })
       }
     },
-    [messages, isMotionReduced, isPlaced],
+    [messages, isMotionReduced, isPlaced, forgetJump],
   )
+
+  // Whoever scrolls by hand decides where the list goes. An unseen list has to
+  // reach its place first, or it would stay unseen.
+  useEffect(function followHand() {
+    const listRoom: unknown = room.current
+
+    if (isPlaced == false || isWebRoom(listRoom) == false) {
+      return
+    }
+
+    const element = listRoom
+
+    function followWheel({ deltaX, deltaY }: HandEvent) {
+      // Sideways nothing scrolls.
+      if (Math.abs(deltaY) > Math.abs(deltaX)) {
+        forgetJump()
+        // The list has moved already, and its scroll event comes later. What
+        // changes until then must not be mixed up with the hand.
+        holdScrolledLine()
+      }
+    }
+
+    function followScrollBar({ target }: HandEvent) {
+      if (target == list.current?.getScrollableNode()) {
+        forgetJump()
+      }
+    }
+
+    element.addEventListener('wheel', followWheel)
+    element.addEventListener('pointerdown', followScrollBar)
+    // A browser takes the finger away from the page once it scrolls with it.
+    element.addEventListener('pointercancel', forgetJump)
+
+    return function letHandGo() {
+      element.removeEventListener('wheel', followWheel)
+      element.removeEventListener('pointerdown', followScrollBar)
+      element.removeEventListener('pointercancel', forgetJump)
+    }
+  })
 
   useLayoutEffect(
     function rememberLines() {
@@ -297,8 +360,7 @@ export function useConversationPlace({
   function goToNewest() {
     const isNear = place.current.scrolled < FARTHEST_VISIBLE_WAY
 
-    goal.current = null
-    aimedLine.current = null
+    forgetJump()
     scrollTo(0, isNear)
   }
 
@@ -500,7 +562,11 @@ export function useConversationPlace({
       return
     }
 
-    if (isHeldLineStill()) {
+    holdScrolledLine()
+  }
+
+  function holdScrolledLine() {
+    if (isTravelling.current || isHeldLineStill()) {
       return
     }
 
@@ -546,8 +612,7 @@ export function useConversationPlace({
 
     if (distance != 0) {
       event.preventDefault()
-      goal.current = null
-      aimedLine.current = null
+      forgetJump()
       scrollTo(place.current.scrolled + distance, false)
     }
   }
@@ -557,6 +622,11 @@ export function useConversationPlace({
     room,
     isPlaced,
     isAtNewest,
+    keptPlace: pickKeptPlace({
+      phoneSystem: Platform.OS,
+      isAtNewest,
+      isMotionReduced,
+    }),
     missedCount: countMessagesAfter(messages, lastSeenId),
     goToNewest,
     goToMessage,

@@ -2,7 +2,7 @@
   "name": "touchmade-workspace",
   "version": "1.0.146",
   "private": true,
-  "description": "Styled React Native components you copy into the app, written with StyleSheet and Animated. Inspired by Untitled UI.",
+  "description": "Component library for React Native and Expo. Components that you copy into your app and change as you like.",
   "keywords": [
     "react-native",
     "expo",

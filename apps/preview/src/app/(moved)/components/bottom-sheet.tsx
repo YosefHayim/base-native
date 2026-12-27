@@ -3,7 +3,7 @@ import { Redirect } from 'expo-router'
 import { writeControlMetadata } from '@/docs/page-metadata'
 
 export function generateMetadata() {
-  return writeControlMetadata('Sheet')
+  return writeControlMetadata('Sheet', '/components/sheet')
 }
 
 export default function BottomSheetRoute() {

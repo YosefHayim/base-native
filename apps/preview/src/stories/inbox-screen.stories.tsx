@@ -83,11 +83,14 @@ const OMER = 'Omer Katz, 1 unread message, Ten bowls, all the same blue, 08:47'
 // A row is told its width when the browser draws the page. No hand is faster,
 // but a test is, and then no way would be the whole way.
 async function waitUntilDrawn() {
-  for (const _frame of ['drawn', 'told']) {
-    await new Promise(function waitForFrame(resolve) {
-      requestAnimationFrame(resolve)
-    })
-  }
+  await waitForFrame()
+  await waitForFrame()
+}
+
+async function waitForFrame() {
+  await new Promise(function wait(resolve) {
+    requestAnimationFrame(resolve)
+  })
 }
 
 // The whole way, as when somebody throws the row out.

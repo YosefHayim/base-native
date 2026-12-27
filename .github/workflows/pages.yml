@@ -32,9 +32,11 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
-      - name: Export the gallery
-        working-directory: apps/preview
-        run: pnpm expo export -p web
+      - name: Install a browser for the pictures
+        run: pnpm --filter preview exec playwright install --only-shell chromium
+
+      - name: Build the site with its pictures and texts
+        run: pnpm --filter preview build:site
 
       - uses: actions/configure-pages@v6.0.0
 
