@@ -21,14 +21,7 @@ import {
 } from './rating-stars-rules'
 import { RatingStar } from './rating-stars-star'
 import { useReducedMotion } from './use-reduced-motion'
-
-// React Native's styles leave out touchAction. React Native Web gives it to the
-// browser, so a finger that moves up or down still scrolls the page.
-declare module 'react-native' {
-  interface ViewStyle {
-    touchAction?: 'none' | 'pan-y'
-  }
-}
+import { scrollsUpAndDown } from './web-touches'
 
 interface RatingInputProps {
   rating: number
@@ -319,7 +312,7 @@ function describeLooks(design: Design) {
       height: design.controlHeight,
       borderRadius: design.radiusMedium,
       cursor: 'pointer',
-      touchAction: 'pan-y',
+      ...scrollsUpAndDown,
       userSelect: 'none',
     },
     disabled: {

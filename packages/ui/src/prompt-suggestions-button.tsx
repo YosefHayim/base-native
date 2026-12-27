@@ -1,11 +1,5 @@
 import { useEffect, useState } from 'react'
-import {
-  Animated,
-  Pressable,
-  type PressableStateCallbackType,
-  StyleSheet,
-  View,
-} from 'react-native'
+import { Animated, Pressable, StyleSheet, View } from 'react-native'
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
 import { Icon, type IconName } from './icon'
@@ -37,8 +31,9 @@ interface FaceProps {
   arrow: Animated.Value
 }
 
-interface HoverState extends PressableStateCallbackType {
-  hovered?: boolean
+interface HoverState {
+  pressed: boolean
+  hovered?: boolean | undefined
 }
 
 export function SuggestionButton({

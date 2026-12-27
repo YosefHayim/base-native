@@ -23,6 +23,7 @@ import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
 import { glideEase } from './use-glide'
 import { useTimeScale } from './use-reduced-motion'
+import { scrollsUpAndDown } from './web-touches'
 
 export type FormatValue = (amount: number) => string
 
@@ -137,9 +138,7 @@ export function ReadingArea({
 }
 
 const area = StyleSheet.create({
-  touch: {
-    touchAction: 'pan-y',
-  },
+  touch: scrollsUpAndDown,
 })
 
 export function ChartReadingMark({

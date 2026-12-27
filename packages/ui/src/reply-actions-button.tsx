@@ -1,11 +1,5 @@
 import { type ReactNode, useEffect, useState } from 'react'
-import {
-  Animated,
-  Easing,
-  Pressable,
-  type PressableStateCallbackType,
-  StyleSheet,
-} from 'react-native'
+import { Animated, Easing, Pressable, StyleSheet } from 'react-native'
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
 import { canUseNativeDriver } from './native-driver'
@@ -23,8 +17,9 @@ interface ActionButtonProps {
   chosen?: boolean
 }
 
-interface HoverState extends PressableStateCallbackType {
-  hovered?: boolean
+interface HoverState {
+  pressed: boolean
+  hovered?: boolean | undefined
 }
 
 export function ActionButton({

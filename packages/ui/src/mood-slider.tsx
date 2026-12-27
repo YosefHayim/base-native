@@ -21,6 +21,7 @@ import { canUseNativeDriver } from './native-driver'
 import { AnimatedText } from './text'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 import { useWords } from './use-words'
+import { scrollsUpAndDown } from './web-touches'
 
 interface MoodSliderWords {
   awful: string
@@ -47,14 +48,6 @@ const englishWords = {
 
 export type MoodSliderSize = 'sm' | 'md' | 'lg'
 export type MoodSliderVariant = 'mood' | 'primary'
-
-// React Native's styles leave out touchAction. React Native Web gives it to the
-// browser, so a finger that moves up or down still scrolls the page.
-declare module 'react-native' {
-  interface ViewStyle {
-    touchAction?: 'none' | 'pan-y'
-  }
-}
 
 interface MoodSliderProps {
   label: string
@@ -544,7 +537,7 @@ function describeLooks(design: Design) {
     slider: {
       width: '100%',
       cursor: 'pointer',
-      touchAction: 'pan-y',
+      ...scrollsUpAndDown,
       userSelect: 'none',
     },
     sliderDisabled: {

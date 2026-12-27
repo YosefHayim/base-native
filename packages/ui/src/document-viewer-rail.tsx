@@ -13,14 +13,7 @@ import { prepareLooks, useLooks } from './design-provider'
 import type { DocumentViewerLabels } from './document-viewer-words'
 import { Text } from './text'
 import { useRightToLeft } from './use-right-to-left'
-
-// React Native's styles leave out touchAction. React Native Web gives it to the
-// browser, so a finger on the grip doesn't move the page.
-declare module 'react-native' {
-  interface ViewStyle {
-    touchAction?: 'none' | 'pan-y'
-  }
-}
+import { neverScrolls } from './web-touches'
 
 interface RailMark {
   id: string
@@ -254,7 +247,7 @@ function describeLooks(design: Design) {
       paddingEnd: 4,
       borderRadius: design.radiusMedium,
       cursor: 'pointer',
-      touchAction: 'none',
+      ...neverScrolls,
       userSelect: 'none',
     },
     grip: {
