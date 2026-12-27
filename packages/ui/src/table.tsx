@@ -280,11 +280,11 @@ export function describeLooks(theme: Theme) {
       width: '100%',
       flexDirection: 'column',
     },
+    // Every column starts equally wide and grows equally. With flexBasis 0 a
+    // phone starts from the width of the words, and the columns run crooked.
     sharedColumn: {
-      flexBasis: 0,
       flexGrow: 1,
-      flexShrink: 1,
-      minWidth: narrowestColumn,
+      width: narrowestColumn,
     },
     footer: {
       borderTopWidth: tableBorderWidth,
