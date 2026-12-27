@@ -87,6 +87,11 @@
       "notes": "Extra layout on the root."
     },
     {
+      "name": "InputGroupButton label",
+      "kind": "string",
+      "notes": "Names a button that shows only an icon, for screen readers."
+    },
+    {
       "name": "InputGroupButton children",
       "kind": "ReactNode",
       "notes": "What the control draws."
@@ -127,6 +132,11 @@
       "notes": "Extra layout on the root."
     },
     {
+      "name": "InputGroupInput label",
+      "kind": "string",
+      "notes": "What a screen reader says. Nothing is shown."
+    },
+    {
       "name": "InputGroupInput value",
       "kind": "string",
       "notes": "Text in the field when your code controls it."
@@ -150,6 +160,11 @@
       "name": "InputGroupInput style",
       "kind": "StyleProp<TextStyle>",
       "notes": "Extra layout on the root."
+    },
+    {
+      "name": "InputGroupTextarea label",
+      "kind": "string",
+      "notes": "What a screen reader says. Nothing is shown."
     },
     {
       "name": "InputGroupTextarea value",

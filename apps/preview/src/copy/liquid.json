@@ -1,0 +1,35 @@
+{
+  "title": "Liquid",
+  "description": "The same controls twice. Press, hold and drag the ones under Liquid, and press again while they move.",
+  "today": "Today",
+  "liquid": "Liquid",
+  "strength": "Strength",
+  "direction": "Direction",
+  "leftToRight": "Left to right",
+  "rightToLeft": "Right to left",
+  "strengths": [
+    { "name": "calm", "label": "Calm" },
+    { "name": "soft", "label": "Soft" },
+    { "name": "lively", "label": "Lively" }
+  ],
+  "groupTitle": "Choice group",
+  "group": [
+    { "name": "day", "label": "Day" },
+    { "name": "week", "label": "Week" },
+    { "name": "month", "label": "Month" }
+  ],
+  "tabsTitle": "Tabs",
+  "tabs": [
+    { "name": "all", "label": "All" },
+    { "name": "payments", "label": "Payments" },
+    { "name": "tax", "label": "Tax" },
+    { "name": "documents", "label": "Documents" }
+  ],
+  "barTitle": "Tab bar",
+  "switchTitle": "Switch",
+  "switchLabel": "Notifications",
+  "sliderTitle": "Slider",
+  "sliderLabel": "Volume",
+  "menuTitle": "Menu",
+  "menuLabel": "Create"
+}

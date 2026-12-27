@@ -103,6 +103,7 @@ interface HoverCardProps {
 
 interface HoverCardTriggerProps {
   children: ReactNode
+  label?: string
   style?: StyleProp<ViewStyle>
 }
 
@@ -295,7 +296,11 @@ export function HoverCard({
   )
 }
 
-export function HoverCardTrigger({ children, style }: HoverCardTriggerProps) {
+export function HoverCardTrigger({
+  children,
+  label,
+  style,
+}: HoverCardTriggerProps) {
   const looks = useLooks(describeLooks)
   const hoverCardShared = useHoverCardShared()
   const triggerRef = useHoverCardTrigger()
@@ -322,6 +327,7 @@ export function HoverCardTrigger({ children, style }: HoverCardTriggerProps) {
 
   return (
     <Pressable
+      accessibilityLabel={label}
       accessibilityRole="button"
       accessibilityState={{ expanded: hoverCardShared.isOpen }}
       // Android drops a layout-only box, so measureInWindow can miss it.

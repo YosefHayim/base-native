@@ -12,6 +12,7 @@ export function SwitchSample() {
       <Text style={looks.label}>{en.switchLabel}</Text>
       <Switch
         entrance="none"
+        label={en.switchLabel}
         checked={false}
         onCheckedChange={handleSwitchToggle}
       />

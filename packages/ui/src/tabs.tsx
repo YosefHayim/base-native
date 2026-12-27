@@ -11,7 +11,6 @@ import {
 } from 'react'
 import {
   Animated,
-  I18nManager,
   type LayoutChangeEvent,
   Platform,
   Pressable,
@@ -24,7 +23,13 @@ import {
 } from 'react-native'
 
 import { Entrance, type EntrancePreset } from './entrance'
-import { sharedDirection } from './shared-direction'
+import { MarkerLane, useIsRightToLeft } from './moving-marker'
+import {
+  findNearestFrame,
+  type MarkerFrame,
+  readRestingGoal,
+} from './moving-marker-shape'
+import { SwipedTabsMarker, TabsMarker } from './tabs-marker'
 import { type TabPage, TabsPages } from './tabs-pages'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
@@ -35,6 +40,7 @@ import {
   readUnreadLabel,
 } from './unread-count-words'
 import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { useSelectionMotion } from './use-selection-motion'
 
 type TabsOrientation = 'horizontal' | 'vertical'
 type TabsListVariant =
@@ -64,6 +70,8 @@ interface TabsShared {
 }
 
 interface TabsListFields {
+  // The tab under the marker, also while the marker is on its way.
+  shownTab: string | null
   variant: TabsListVariant
   rememberTriggerFrame: (triggerTab: string, frame: TriggerFrame) => void
 }
@@ -119,8 +127,10 @@ interface TabsIndicatorProps {
   // The frame of every page, once all are measured and a finger can swipe them.
   pageFrames: readonly TriggerFrame[]
   swipedPages: SwipedPages | null
+  selectedTab: string | null
   orientation: TabsOrientation
   variant: TabsListVariant
+  onMove: (center: number) => void
 }
 
 interface TabsListProps {
@@ -331,16 +341,6 @@ function hasOwnHeight(style: StyleProp<ViewStyle>): boolean {
   return ownLook?.height != null
 }
 
-function useIsRightToLeft(): boolean {
-  const direction = useContext(sharedDirection)
-
-  if (Platform.OS == 'web') {
-    return direction == 'rtl'
-  }
-
-  return I18nManager.getConstants().isRTL
-}
-
 function SlidingIndicator({
   frame,
   orientation,
@@ -436,9 +436,13 @@ function TabsIndicator({
   frame,
   pageFrames,
   swipedPages,
+  selectedTab,
   orientation,
   variant,
+  onMove,
 }: TabsIndicatorProps) {
+  const looks = useLooks(describeLooks)
+  const selectionMotion = useSelectionMotion()
   const isFrameMissing = frame == null
 
   if (isFrameMissing) {
@@ -449,6 +453,35 @@ function TabsIndicator({
 
   if (isMinimal) {
     return null
+  }
+
+  if (selectionMotion == 'liquid') {
+    const marker = {
+      across: readAcross(frame, orientation, variant),
+      isInColumn: orientation == 'vertical',
+      onMove,
+      style: pickIndicatorChrome(variant, looks),
+    }
+
+    if (swipedPages != null && pageFrames.length > 1) {
+      return (
+        <SwipedTabsMarker
+          {...marker}
+          frames={pageFrames.map(function readAlong(pageFrame) {
+            return readMarkerFrame(pageFrame, orientation)
+          })}
+          position={swipedPages.position}
+          selectedPage={swipedPages.tabs.indexOf(selectedTab ?? '')}
+        />
+      )
+    }
+
+    return (
+      <TabsMarker
+        {...marker}
+        goal={readRestingGoal(readMarkerFrame(frame, orientation), false)}
+      />
+    )
   }
 
   if (swipedPages != null && pageFrames.length > 1) {
@@ -478,7 +511,10 @@ export function TabsList({
 }: TabsListProps) {
   const looks = useLooks(describeLooks)
   const shared = useTabsShared()
+  const isRightToLeft = useIsRightToLeft()
+  const selectionMotion = useSelectionMotion()
   const [frames, setFrames] = useState<TriggerFrames>({})
+  const [passedTab, setPassedTab] = useState<string | null>(null)
   const direction = pickListDirection(shared.orientation, looks)
   const chrome = pickListChrome(variant, looks)
   const extraLook = style ?? null
@@ -492,22 +528,56 @@ export function TabsList({
     setFrames(keepFrames)
   }
 
-  const listFields: TabsListFields = {
-    rememberTriggerFrame,
-    variant,
-  }
   const selectedFrame = readSelectedFrame(frames, shared.selectedTab)
 
+  function followMarker(center: number) {
+    const namedFrames = Object.entries(frames).map(function readAlong([
+      tab,
+      frame,
+    ]) {
+      return { tab, ...readMarkerFrame(frame, shared.orientation) }
+    })
+    const nearestFrame = findNearestFrame(namedFrames, center)
+
+    setPassedTab(nearestFrame?.tab ?? null)
+  }
+
+  const listFields: TabsListFields = {
+    rememberTriggerFrame,
+    shownTab: pickShownTab(),
+    variant,
+  }
+
+  function pickShownTab() {
+    const hasMarker = selectedFrame != null && variant != 'minimal'
+
+    if (hasMarker && selectionMotion == 'liquid') {
+      return passedTab ?? shared.selectedTab
+    }
+
+    return shared.selectedTab
+  }
+
+  // The other direction puts every tab in a new place, and a browser only
+  // reports a new size. Drawn anew, they are all measured again.
   return (
     <TabsListSelection.Provider value={listFields}>
-      <View accessibilityRole="tablist" style={listLook}>
-        <TabsIndicator
-          frame={selectedFrame}
-          orientation={shared.orientation}
-          pageFrames={listPageFrames(frames, shared.swipedPages)}
-          swipedPages={shared.swipedPages}
-          variant={variant}
-        />
+      <View
+        accessibilityRole="tablist"
+        key={String(isRightToLeft)}
+        style={listLook}
+      >
+        <MarkerLane>
+          <TabsIndicator
+            frame={selectedFrame}
+            orientation={shared.orientation}
+            pageFrames={listPageFrames(frames, shared.swipedPages)}
+            selectedTab={shared.selectedTab}
+            swipedPages={shared.swipedPages}
+            variant={variant}
+            onMove={followMarker}
+          />
+        </MarkerLane>
 
         {children}
       </View>
@@ -589,7 +659,10 @@ export function TabsTrigger({
 
   function showFace() {
     const label = (
-      <TriggerLabel isSelected={isSelected} variant={listFields.variant}>
+      <TriggerLabel
+        isSelected={listFields.shownTab == triggerTab}
+        variant={listFields.variant}
+      >
         {children}
       </TriggerLabel>
     )
@@ -1079,6 +1152,36 @@ function listPageFrames(
   }
 
   return pageFrames
+}
+
+// Along the way it moves, a column is read like a row.
+function readMarkerFrame(
+  frame: TriggerFrame,
+  orientation: TabsOrientation,
+): MarkerFrame {
+  return {
+    left: readIndicatorShift(frame, orientation),
+    width: readIndicatorSpan(frame, orientation),
+  }
+}
+
+function readAcross(
+  frame: TriggerFrame,
+  orientation: TabsOrientation,
+  variant: TabsListVariant,
+) {
+  if (variant == 'line' || variant == 'underline') {
+    return {
+      start: readLineStart(frame, orientation),
+      size: LINE_BAR_THICKNESS,
+    }
+  }
+
+  if (orientation == 'vertical') {
+    return { start: frame.x, size: frame.width }
+  }
+
+  return { start: frame.y, size: frame.height }
 }
 
 function readIndicatorShift(

@@ -19,10 +19,13 @@ import {
 
 import { CheckMark } from './check-mark'
 import { Entrance, type EntrancePreset } from './entrance'
+import { GrowingPanel } from './growing-panel'
 import { ChevronRightMark } from './marks'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useControlledOpen } from './use-controlled-open'
+import { usePanelWindow } from './use-panel-window'
+import { useSelectionMotion } from './use-selection-motion'
 
 type MenuVariant = 'default' | 'destructive'
 
@@ -94,6 +97,7 @@ interface ContextMenuProps {
 
 interface ContextMenuTriggerProps {
   children: ReactNode
+  label?: string
   style?: StyleProp<ViewStyle>
 }
 
@@ -268,6 +272,7 @@ export function ContextMenu({
 
 export function ContextMenuTrigger({
   children,
+  label,
   style,
 }: ContextMenuTriggerProps) {
   const menuOpen = useMenuOpen()
@@ -287,6 +292,7 @@ export function ContextMenuTrigger({
   if (isStyleMissing) {
     return (
       <Pressable
+        accessibilityLabel={label}
         accessibilityRole="button"
         onLongPress={handleTriggerLongPress}
       >
@@ -297,6 +303,7 @@ export function ContextMenuTrigger({
 
   return (
     <Pressable
+      accessibilityLabel={label}
       accessibilityRole="button"
       onLongPress={handleTriggerLongPress}
       style={style}
@@ -313,25 +320,36 @@ export function ContextMenuContent({
   const looks = useLooks(describeLooks)
   const menuOpen = useMenuOpen()
 
+  const selectionMotion = useSelectionMotion()
+  const { isShown, isClosing, shrinkWhenClosed } = usePanelWindow(
+    menuOpen.isOpen,
+  )
+
   function handleDismissPress() {
+    shrinkWhenClosed()
     menuOpen.changeOpen(false)
   }
 
-  const isClosed = menuOpen.isOpen == false
-
-  if (isClosed) {
+  if (isShown == false) {
     return null
   }
 
   // pageX is the physical left of the finger, so the card uses left rather than start.
-  const cardPlace: ViewStyle = {
+  const fingerPlace = {
     top: menuOpen.pressPoint.pageY,
     left: menuOpen.pressPoint.pageX,
   }
 
+  const isClassic = selectionMotion == 'classic'
+  const menu = (
+    <View accessibilityRole="menu" accessibilityViewIsModal>
+      <PlainWords>{children}</PlainWords>
+    </View>
+  )
+
   return (
     <Modal
-      animationType="fade"
+      animationType={pickWindowFade(isClassic)}
       statusBarTranslucent
       transparent
       visible
@@ -344,17 +362,36 @@ export function ContextMenuContent({
           onPress={handleDismissPress}
         />
 
-        <Entrance
-          preset="rise"
-          style={[looks.card, looks.cardAnchor, cardPlace, style]}
-        >
-          <View accessibilityRole="menu" accessibilityViewIsModal>
-            <PlainWords>{children}</PlainWords>
-          </View>
-        </Entrance>
+        {isClassic && (
+          <Entrance
+            preset="rise"
+            style={[looks.card, looks.placedCard, fingerPlace, style]}
+          >
+            {menu}
+          </Entrance>
+        )}
+
+        {isClassic == false && (
+          <GrowingPanel
+            from={{ ...fingerPlace, width: 0, height: 0 }}
+            isClosing={isClosing}
+            place={fingerPlace}
+            style={[looks.card, style]}
+          >
+            {menu}
+          </GrowingPanel>
+        )}
       </View>
     </Modal>
   )
+}
+
+function pickWindowFade(isClassic: boolean) {
+  if (isClassic) {
+    return 'fade'
+  }
+
+  return 'none'
 }
 
 export function ContextMenuItem({
@@ -680,7 +717,6 @@ const menuMinWidth = 128
 const insetStartPadding = 32
 const menuBorderWidth = 1
 const separatorThickness = 1
-const menuCardLayer = 1
 
 function describeLooks(theme: Theme) {
   const radioDotSize = theme.switchThumb / 2
@@ -702,9 +738,9 @@ function describeLooks(theme: Theme) {
       boxShadow: theme.panelShadow,
       padding: theme.actionGap,
     },
-    cardAnchor: {
+    placedCard: {
       position: 'absolute',
-      zIndex: menuCardLayer,
+      zIndex: 1,
     },
     subCard: {
       marginTop: theme.captionGap,

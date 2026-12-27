@@ -90,6 +90,11 @@
       "notes": "Extra layout on the root."
     },
     {
+      "name": "NativeSelect label",
+      "kind": "string",
+      "notes": "What a screen reader says before the choice. Nothing is shown."
+    },
+    {
       "name": "NativeSelect value",
       "kind": "string",
       "notes": "The chosen value when your code controls it."

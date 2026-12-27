@@ -94,7 +94,7 @@ export function OfflineOutboxShowcase() {
         >
           <Text style={looks.place}>{copy.showcaseConnection}</Text>
 
-          {/* The kit's Switch takes no name, so the row around it is the switch. */}
+          {/* The whole row is the switch, so this one is only a picture. */}
           <View aria-hidden inert pointerEvents="none">
             <Switch
               checked={isOnline}

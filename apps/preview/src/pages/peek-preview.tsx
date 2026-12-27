@@ -75,6 +75,7 @@ function SalaryRow() {
         <Switch
           checked={areAmountsShown}
           entrance="none"
+          label={copy.appSwitch}
           onCheckedChange={setAreAmountsShown}
         />
       </View>

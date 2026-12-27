@@ -54,6 +54,7 @@ export function DeliveryForm() {
 
       <Slider
         entrance="none"
+        label={copy.crates}
         max={40}
         min={1}
         value={crates}
@@ -64,6 +65,7 @@ export function DeliveryForm() {
         <Text style={looks.words}>{copy.doorLabel}</Text>
         <Switch
           entrance="none"
+          label={copy.doorLabel}
           checked={isLeftAtDoor}
           onCheckedChange={setIsLeftAtDoor}
         />
@@ -74,6 +76,7 @@ export function DeliveryForm() {
         <Checkbox
           checked={isInvoiceSent}
           entrance="none"
+          label={copy.invoiceLabel}
           onCheckedChange={setIsInvoiceSent}
         >
           <CheckMark color={theme.primaryForeground} />

@@ -1,13 +1,32 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import {
   Animated,
   Pressable,
   type StyleProp,
   StyleSheet,
+  View,
   type ViewStyle,
 } from 'react-native'
 
 import { Entrance, type EntrancePreset } from './entrance'
+import {
+  MarkerLane,
+  MarkerPlate,
+  useIsRightToLeft,
+  useMarkerPose,
+} from './moving-marker'
+import {
+  type MarkerGoal,
+  readFrameCenter,
+  readHeldGoal,
+  readRestingGoal,
+} from './moving-marker-shape'
+import {
+  readSwitchPlaces,
+  readSwitchShare,
+  type SwitchPlaces,
+} from './switch-places'
+import { useThumbSlide } from './switch-slide'
 import type { Theme } from './theme'
 import {
   prepareLooks,
@@ -15,11 +34,26 @@ import {
   useTheme,
   useVibration,
 } from './theme-provider'
-import { useTimeScale } from './use-reduced-motion'
+import { useMarkerDrag } from './use-marker-drag'
+import { useSelectionMotion } from './use-selection-motion'
 
 export type SwitchSize = 'md' | 'sm'
 
+interface LiquidThumbProps {
+  goal: MarkerGoal
+  places: SwitchPlaces
+  thumbSide: number
+}
+
+interface ClassicThumbProps {
+  isOn: boolean
+  places: SwitchPlaces
+  thumbSide: number
+}
+
 interface SwitchProps {
+  // What a screen reader says. Nothing is shown.
+  label?: string
   checked: boolean
   onCheckedChange: (nextIsOn: boolean) => void
   disabled?: boolean
@@ -29,6 +63,7 @@ interface SwitchProps {
 }
 
 export function Switch({
+  label,
   checked: isOn,
   onCheckedChange,
   disabled: isDisabled = false,
@@ -38,21 +73,62 @@ export function Switch({
 }: SwitchProps) {
   const looks = useLooks(describeLooks)
   const theme = useTheme()
-  const timeScale = useTimeScale()
   const vibrate = useVibration()
-  const [onProgress] = useState(function createOnProgress() {
-    return new Animated.Value(readOnProgress(isOn))
+  const isRightToLeft = useIsRightToLeft()
+  const isLiquid = useSelectionMotion() == 'liquid'
+  const [isPressed, setIsPressed] = useState(false)
+
+  const { track, trackWidth, thumbSide } = pickSwitchSize(size, looks, theme)
+  const places = readSwitchPlaces({
+    trackWidth,
+    thumbSide,
+    inset: theme.switchInset,
+    isRightToLeft,
   })
 
-  const chosenSize = pickSwitchSize(size, looks, theme)
-
-  const thumbSlide = onProgress.interpolate({
-    inputRange: [0, 1],
-    outputRange: [0, chosenSize.thumbTravel],
+  const { heldCenter, hasJustDropped, touches } = useMarkerDrag({
+    readStartCenter: readThumbCenter,
+    onDrop: dropThumb,
   })
+
+  function pickPlace() {
+    if (isOn) {
+      return places.on
+    }
+
+    return places.off
+  }
+
+  function pickGoal() {
+    if (heldCenter == null) {
+      return readRestingGoal(pickPlace(), isPressed)
+    }
+
+    return readHeldGoal({
+      center: heldCenter,
+      frames: [places.off, places.on],
+    })
+  }
+
+  function readThumbCenter() {
+    if (isDisabled) {
+      return null
+    }
+
+    return readFrameCenter(pickPlace())
+  }
+
+  function dropThumb(droppedCenter: number) {
+    const isDroppedOn = readSwitchShare(places, droppedCenter) > 0.5
+
+    if (isDroppedOn != isOn) {
+      vibrate('tick')
+      onCheckedChange(isDroppedOn)
+    }
+  }
 
   function handlePress() {
-    if (isDisabled) {
+    if (isDisabled || hasJustDropped()) {
       return
     }
 
@@ -60,61 +136,99 @@ export function Switch({
     onCheckedChange(isOn == false)
   }
 
-  function pickTrackLook() {
-    if (isDisabled) {
-      return [looks.track, chosenSize.track, looks.disabled]
-    }
-
-    return [looks.track, chosenSize.track]
+  function liftThumb() {
+    setIsPressed(true)
   }
 
-  useEffect(
-    function slideThumb() {
-      const slide = Animated.timing(onProgress, {
-        toValue: readOnProgress(isOn),
-        duration: SLIDE_MILLISECONDS * timeScale,
-        useNativeDriver: true,
-      })
-
-      slide.start()
-    },
-    [isOn, onProgress, timeScale],
-  )
+  function lowerThumb() {
+    setIsPressed(false)
+  }
 
   return (
-    <Entrance preset={entrance} style={[chosenSize.track, style]}>
-      <Pressable
-        accessibilityRole="switch"
-        accessibilityState={{ checked: isOn, disabled: isDisabled }}
-        aria-checked={isOn}
-        disabled={isDisabled}
-        hitSlop={TOUCH_MARGIN}
-        onPress={handlePress}
-        style={pickTrackLook()}
-      >
-        <Animated.View style={[looks.trackOn, { opacity: onProgress }]} />
-
-        <Animated.View
+    <Entrance preset={entrance} style={[track, style]}>
+      <View {...(isLiquid && touches)}>
+        <Pressable
+          accessibilityLabel={label}
+          accessibilityRole="switch"
+          accessibilityState={{ checked: isOn, disabled: isDisabled }}
+          aria-checked={isOn}
+          disabled={isDisabled}
+          hitSlop={TOUCH_MARGIN}
+          onPress={handlePress}
+          onPressIn={liftThumb}
+          onPressOut={lowerThumb}
           style={[
-            looks.thumb,
-            chosenSize.thumb,
-            { transform: [{ translateX: thumbSlide }] },
+            looks.track,
+            track,
+            isLiquid && looks.draggable,
+            isDisabled && looks.disabled,
           ]}
-        />
-      </Pressable>
+        >
+          {isLiquid && (
+            <LiquidThumb
+              goal={pickGoal()}
+              places={places}
+              thumbSide={thumbSide}
+            />
+          )}
+
+          {isLiquid == false && (
+            <ClassicThumb isOn={isOn} places={places} thumbSide={thumbSide} />
+          )}
+        </Pressable>
+      </View>
     </Entrance>
   )
 }
 
-function readOnProgress(isOn: boolean) {
-  if (isOn) {
-    return 1
-  }
+function LiquidThumb({ goal, places, thumbSide }: LiquidThumbProps) {
+  const looks = useLooks(describeLooks)
+  const pose = useMarkerPose(goal)
+  const center = (pose.left.at + pose.right.at) / 2
 
-  return 0
+  return (
+    <>
+      <View
+        style={[looks.trackOn, { opacity: readSwitchShare(places, center) }]}
+      />
+
+      <MarkerPlate
+        pose={pose}
+        radius={thumbSide}
+        raised={false}
+        style={looks.thumb}
+        thickness={thumbSide}
+      />
+    </>
+  )
 }
 
-const SLIDE_MILLISECONDS = 180
+function ClassicThumb({ isOn, places, thumbSide }: ClassicThumbProps) {
+  const looks = useLooks(describeLooks)
+  const { onShare, left } = useThumbSlide(isOn, places)
+  const thumbShape = {
+    width: thumbSide,
+    height: thumbSide,
+    borderRadius: thumbSide,
+  }
+
+  return (
+    <>
+      <Animated.View style={[looks.trackOn, { opacity: onShare }]} />
+
+      <MarkerLane>
+        <Animated.View
+          style={[
+            looks.thumb,
+            thumbShape,
+            { transform: [{ translateX: left }] },
+          ]}
+        />
+      </MarkerLane>
+    </>
+  )
+}
+
 const TOUCH_MARGIN = 12
 
 const TRACK_WIDTH = 36
@@ -124,10 +238,11 @@ const THUMB_SIDE = 16
 function describeLooks(theme: Theme) {
   const looks = StyleSheet.create({
     track: {
-      justifyContent: 'center',
       overflow: 'hidden',
-      paddingHorizontal: theme.switchInset,
       backgroundColor: theme.switchTrack,
+    },
+    draggable: {
+      touchAction: 'pan-y',
     },
     trackMedium: {
       width: TRACK_WIDTH,
@@ -150,16 +265,6 @@ function describeLooks(theme: Theme) {
     thumb: {
       backgroundColor: theme.background,
     },
-    thumbMedium: {
-      width: THUMB_SIDE,
-      height: THUMB_SIDE,
-      borderRadius: THUMB_SIDE,
-    },
-    thumbSmall: {
-      width: theme.switchThumbSmall,
-      height: theme.switchThumbSmall,
-      borderRadius: theme.switchThumbSmall,
-    },
     disabled: {
       opacity: theme.disabledOpacity,
     },
@@ -175,18 +280,15 @@ function pickSwitchSize(size: SwitchSize, looks: Looks, theme: Theme) {
     case 'sm':
       return {
         track: looks.trackSmall,
-        thumb: looks.thumbSmall,
-        thumbTravel:
-          theme.switchWidthSmall -
-          theme.switchThumbSmall -
-          theme.switchInset * 2,
+        trackWidth: theme.switchWidthSmall,
+        thumbSide: theme.switchThumbSmall,
       }
 
     case 'md':
       return {
         track: looks.trackMedium,
-        thumb: looks.thumbMedium,
-        thumbTravel: TRACK_WIDTH - THUMB_SIDE - theme.switchInset * 2,
+        trackWidth: TRACK_WIDTH,
+        thumbSide: THUMB_SIDE,
       }
   }
 }

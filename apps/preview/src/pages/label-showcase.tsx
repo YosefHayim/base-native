@@ -62,7 +62,12 @@ export function LabelShowcase() {
 function PackingRow({ name, isPacked, onPack }: PackingRowProps) {
   return (
     <View style={looks.row}>
-      <Checkbox checked={isPacked} entrance="none" onCheckedChange={onPack}>
+      <Checkbox
+        checked={isPacked}
+        entrance="none"
+        label={name}
+        onCheckedChange={onPack}
+      >
         <CheckMark color={theme.primaryForeground} />
       </Checkbox>
       <Label entrance="none">{name}</Label>
