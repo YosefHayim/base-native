@@ -1,43 +1,46 @@
-import { useRef, useState } from 'react'
+import { type RefObject, useRef, useState } from 'react'
 import {
   FlatList,
-  Modal,
   Pressable,
+  type PressableStateCallbackType,
   StyleSheet,
   Text,
   TextInput,
   type TextInputKeyPressEvent,
-  useWindowDimensions,
   View,
+  type ViewInstance,
 } from 'react-native'
 
 import { CheckMark } from './check-mark'
-import { type Direction, useDirection } from './direction'
 import { Flag, listFlagCodes } from './flag'
-import { SearchMark } from './marks'
-import { useModalRoom } from './modal-room'
+import { FloatingPanel } from './floating-panel'
+import { CloseMark, SearchMark } from './marks'
+import { describePanelLooks } from './panel-looks'
 import type { PhoneCountry } from './phone-field-countries'
 import { searchPhoneCountries } from './phone-field-rules'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
-import { useReducedMotion } from './use-reduced-motion'
+import { useRowHeight } from './use-row-height'
 
-export interface WindowFrame {
-  left: number
-  top: number
-  width: number
-  height: number
-}
-
-interface PhoneCountryListProps {
+interface CountryChoiceProps {
   countries: readonly PhoneCountry[]
   chosenCountry: PhoneCountry
-  fieldFrame: WindowFrame
   searchLabel: string
   emptyLabel: string
   closeLabel: string
   onChoose: (country: PhoneCountry) => void
   onClose: () => void
+}
+
+interface PhoneCountryListProps extends CountryChoiceProps {
+  isOpen: boolean
+  frameRef: RefObject<ViewInstance | null>
+  buttonRef: RefObject<ViewInstance | null>
+}
+
+// Only a browser knows a mouse that stands over a row.
+interface CountryRowFace extends PressableStateCallbackType {
+  hovered?: boolean
 }
 
 interface CountryRowProps {
@@ -47,47 +50,51 @@ interface CountryRowProps {
   onChoose: (country: PhoneCountry) => void
 }
 
-const ROW_HEIGHT = 40
 const ROWS_ABOVE_CHOSEN = 2
 const LIST_HEIGHT = 340
 const LIST_WIDTH = 320
-const GAP = 6
-const SCREEN_EDGE = 12
-const PHONE_SCREEN_WIDTH = 640
-const PHONE_TOP_SHARE = 0.08
-// Short enough to stay above the keyboard.
-const PHONE_HEIGHT_SHARE = 0.44
+const CROSS_TOUCH_MARGIN = 14
 
 export function PhoneCountryList({
+  isOpen,
+  frameRef,
+  buttonRef,
+  ...choice
+}: PhoneCountryListProps) {
+  return (
+    <FloatingPanel
+      anchorRef={frameRef}
+      canShrink
+      isAsWideAsAnchor
+      isOpen={isOpen}
+      keys="dialog"
+      leastWidth={LIST_WIDTH}
+      onClose={choice.onClose}
+      openerRef={buttonRef}
+    >
+      <CountryChoice {...choice} />
+    </FloatingPanel>
+  )
+}
+
+// It lives only while the list is open, so each time the search starts empty.
+function CountryChoice({
   countries,
   chosenCountry,
-  fieldFrame,
   searchLabel,
   emptyLabel,
   closeLabel,
   onChoose,
   onClose,
-}: PhoneCountryListProps) {
+}: CountryChoiceProps) {
   const looks = useLooks(describeLooks)
+  const { rows } = useLooks(describePanelLooks)
   const theme = useTheme()
-  const direction = useDirection()
-  const isMotionReduced = useReducedMotion()
-  const screen = useWindowDimensions()
-  const room = useModalRoom()
+  const rowHeight = useRowHeight()
   const listRef = useRef<FlatList<PhoneCountry>>(null)
 
   const [search, setSearch] = useState('')
   const [highlightedPlace, setHighlightedPlace] = useState(0)
-
-  const isPhone = screen.width < PHONE_SCREEN_WIDTH
-  // Only a phone gets the dark cover. On a wide screen the card stands beside
-  // its field, which is measured from below the status bar.
-  const coversBars = isPhone && room.coversBars
-  let roomTop = 0
-
-  if (coversBars) {
-    roomTop = room.top
-  }
 
   const foundCountries = searchPhoneCountries(countries, search)
   const highlightedCountry = foundCountries[highlightedPlace]
@@ -137,6 +144,10 @@ export function PhoneCountryList({
     }
   }
 
+  function measureRow(_countries: unknown, index: number) {
+    return { length: rowHeight, offset: rowHeight * index, index }
+  }
+
   function showCountry({ item: country }: { item: PhoneCountry }) {
     return (
       <CountryRow
@@ -149,63 +160,48 @@ export function PhoneCountryList({
   }
 
   return (
-    <Modal
-      animationType={pickAnimation(isMotionReduced)}
-      navigationBarTranslucent={coversBars}
-      statusBarTranslucent={coversBars}
-      transparent
-      visible
-      onRequestClose={onClose}
-    >
-      <Pressable
-        accessibilityLabel={closeLabel}
-        accessibilityRole="button"
-        style={[looks.backdrop, isPhone && looks.backdropOnPhone]}
-        onPress={onClose}
-      />
-
-      <View
-        dir={direction}
-        style={[
-          looks.card,
-          placeCard(fieldFrame, screen, direction),
-          { marginTop: roomTop },
-        ]}
-      >
-        <View style={looks.searchRow}>
-          <SearchMark color={theme.mutedForeground} />
-          <TextInput
-            accessibilityLabel={searchLabel}
-            autoCapitalize="none"
-            autoCorrect={false}
-            autoFocus
-            placeholder={searchLabel}
-            placeholderTextColor={theme.mutedForeground}
-            style={looks.search}
-            submitBehavior="submit"
-            underlineColorAndroid={theme.transparent}
-            value={search}
-            onChangeText={changeSearch}
-            onKeyPress={handleKeyPress}
-            onSubmitEditing={chooseHighlighted}
-          />
-        </View>
-
-        <FlatList
-          ref={listRef}
-          contentContainerStyle={looks.rows}
-          data={foundCountries}
-          getItemLayout={measureRow}
-          initialNumToRender={INITIAL_ROW_COUNT}
-          initialScrollIndex={firstPlace}
-          keyboardShouldPersistTaps="handled"
-          keyExtractor={readCountryCode}
-          ListEmptyComponent={<Text style={looks.empty}>{emptyLabel}</Text>}
-          renderItem={showCountry}
-          style={looks.list}
+    <View style={looks.choice}>
+      <View style={looks.searchRow}>
+        <SearchMark color={theme.mutedForeground} />
+        <TextInput
+          accessibilityLabel={searchLabel}
+          autoCapitalize="none"
+          autoCorrect={false}
+          autoFocus
+          placeholder={searchLabel}
+          placeholderTextColor={theme.mutedForeground}
+          style={looks.search}
+          submitBehavior="submit"
+          underlineColorAndroid={theme.transparent}
+          value={search}
+          onChangeText={changeSearch}
+          onKeyPress={handleKeyPress}
+          onSubmitEditing={chooseHighlighted}
         />
+        <Pressable
+          accessibilityLabel={closeLabel}
+          accessibilityRole="button"
+          hitSlop={CROSS_TOUCH_MARGIN}
+          onPress={onClose}
+        >
+          <CloseMark color={theme.mutedForeground} size={16} />
+        </Pressable>
       </View>
-    </Modal>
+
+      <FlatList
+        ref={listRef}
+        contentContainerStyle={rows}
+        data={foundCountries}
+        getItemLayout={measureRow}
+        initialNumToRender={INITIAL_ROW_COUNT}
+        initialScrollIndex={firstPlace}
+        keyboardShouldPersistTaps="handled"
+        keyExtractor={readCountryCode}
+        ListEmptyComponent={<Text style={looks.empty}>{emptyLabel}</Text>}
+        renderItem={showCountry}
+        style={looks.list}
+      />
+    </View>
   )
 }
 
@@ -218,13 +214,17 @@ function CountryRow({
   onChoose,
 }: CountryRowProps) {
   const looks = useLooks(describeLooks)
+  const panel = useLooks(describePanelLooks)
+  const height = useRowHeight()
 
   function choose() {
     onChoose(country)
   }
 
-  function pickRowLook({ pressed }: { pressed: boolean }) {
-    return [looks.row, (pressed || isHighlighted) && looks.rowHighlighted]
+  function pickRowLook({ pressed, hovered = false }: CountryRowFace) {
+    const isPointed = pressed || hovered || isHighlighted
+
+    return [panel.row, { height }, isPointed && panel.rowPointed]
   }
 
   return (
@@ -236,7 +236,7 @@ function CountryRow({
       onPress={choose}
     >
       <CountryFlag country={country} />
-      <Text numberOfLines={1} style={looks.name}>
+      <Text numberOfLines={1} style={[panel.words, looks.name]}>
         {country.name}
       </Text>
       {isChosen && <CheckMark />}
@@ -264,82 +264,15 @@ export function CountryFlag({ country }: { country: PhoneCountry }) {
   )
 }
 
-function measureRow(_countries: unknown, index: number) {
-  return { length: ROW_HEIGHT, offset: ROW_HEIGHT * index, index }
-}
-
-function pickAnimation(isMotionReduced: boolean) {
-  if (isMotionReduced) {
-    return 'none'
-  }
-
-  return 'fade'
-}
-
 function readCountryCode(country: PhoneCountry): string {
   return country.code
 }
 
-function placeCard(
-  field: WindowFrame,
-  screen: { width: number; height: number },
-  direction: Direction,
-) {
-  if (screen.width < PHONE_SCREEN_WIDTH) {
-    return {
-      left: SCREEN_EDGE,
-      top: screen.height * PHONE_TOP_SHARE,
-      width: screen.width - SCREEN_EDGE * 2,
-      maxHeight: screen.height * PHONE_HEIGHT_SHARE,
-    }
-  }
-
-  const width = Math.max(field.width, LIST_WIDTH)
-  const furthestLeft = screen.width - width - SCREEN_EDGE
-  const wantedLeft = pickWantedLeft(field, width, direction)
-  const left = Math.max(Math.min(wantedLeft, furthestLeft), SCREEN_EDGE)
-  const topBelow = field.top + field.height + GAP
-  const topAbove = field.top - LIST_HEIGHT - GAP
-  const fitsBelow = topBelow + LIST_HEIGHT + SCREEN_EDGE <= screen.height
-  const place = { left, width, maxHeight: LIST_HEIGHT }
-
-  if (fitsBelow || topAbove < SCREEN_EDGE) {
-    return { ...place, top: topBelow }
-  }
-
-  // A short list above the field still ends right at the field.
-  return { ...place, bottom: screen.height - field.top + GAP }
-}
-
-// The card and the field share the edge where the country stands.
-function pickWantedLeft(
-  field: WindowFrame,
-  cardWidth: number,
-  direction: Direction,
-): number {
-  if (direction == 'rtl') {
-    return field.left + field.width - cardWidth
-  }
-
-  return field.left
-}
-
 function describeLooks(theme: Theme) {
   const looks = StyleSheet.create({
-    backdrop: {
-      ...StyleSheet.absoluteFill,
-    },
-    backdropOnPhone: {
-      backgroundColor: theme.scrim,
-    },
-    card: {
-      position: 'absolute',
-      overflow: 'hidden',
-      borderWidth: 1,
-      borderColor: theme.border,
-      borderRadius: theme.radiusLarge,
-      backgroundColor: theme.background,
-      boxShadow: theme.panelShadow,
+    choice: {
+      flexShrink: 1,
+      maxHeight: LIST_HEIGHT,
     },
     searchRow: {
       height: theme.controlHeightLarge,
@@ -365,24 +298,8 @@ function describeLooks(theme: Theme) {
       flexGrow: 0,
       flexShrink: 1,
     },
-    rows: {
-      padding: theme.captionGap,
-    },
-    row: {
-      height: ROW_HEIGHT,
-      flexDirection: 'row',
-      alignItems: 'center',
-      gap: theme.actionGap,
-      paddingHorizontal: theme.actionGap,
-      borderRadius: theme.radiusMedium,
-    },
-    rowHighlighted: {
-      backgroundColor: theme.accent,
-    },
     name: {
       flex: 1,
-      color: theme.foreground,
-      fontSize: theme.labelSize,
     },
     dial: {
       color: theme.mutedForeground,

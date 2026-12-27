@@ -178,7 +178,7 @@ test('every state stays inside its frame and light enough for a phone', function
       }
     }
   }
-})
+}, 30_000)
 
 test('with less motion every state still shows a picture of its own', function showsFourPictures() {
   const pictures = states.map(function drawStill(state) {

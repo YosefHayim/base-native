@@ -167,26 +167,27 @@ export function MultiSelect({
         </View>
       </View>
 
-      {isOpen && (
-        <FloatingPanel
-          anchorRef={frame}
-          canShrink={true}
-          leastWidth={LEAST_LIST_WIDTH}
-          onClose={closeList}
-        >
-          <OptionList
-            chosenValues={chosenValues}
-            label={label}
-            labels={words}
-            limit={limit ?? null}
-            options={options}
-            showSearch={showSearch}
-            showSelectAll={showSelectAll && hasRoomForAll}
-            onChosenChange={changeValues}
-            onClose={closeList}
-          />
-        </FloatingPanel>
-      )}
+      <FloatingPanel
+        anchorRef={frame}
+        canShrink
+        isAsWideAsAnchor
+        isOpen={isOpen}
+        keys="dialog"
+        leastWidth={LEAST_LIST_WIDTH}
+        openerRef={field}
+        onClose={closeList}
+      >
+        <OptionList
+          chosenValues={chosenValues}
+          label={label}
+          labels={words}
+          limit={limit ?? null}
+          options={options}
+          showSearch={showSearch}
+          showSelectAll={showSelectAll && hasRoomForAll}
+          onChosenChange={changeValues}
+        />
+      </FloatingPanel>
     </Entrance>
   )
 }

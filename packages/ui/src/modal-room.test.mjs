@@ -8,14 +8,9 @@ const kitFolder = fileURLToPath(new URL('.', import.meta.url))
 // These have no dark cover, so nothing is seen to stop at the bars. They stand
 // beside a button, and are measured from below the status bar.
 const MENUS_WITHOUT_COVER = [
-  'context-menu.tsx',
-  'dropdown-menu.tsx',
   'floating-panel.tsx',
   'hint.tsx',
   'native-select.tsx',
-  'popover.tsx',
-  'select.tsx',
-  'split-button-menu.tsx',
 ]
 
 function stopsAtTheBars(source) {

@@ -140,12 +140,12 @@
     {
       "name": "SelectContent position",
       "kind": "item-aligned | popper",
-      "notes": "Default item-aligned."
+      "notes": "popper opens beside the field, item-aligned lays the chosen row over it. Default popper."
     },
     {
       "name": "SelectContent align",
-      "kind": "center | start | end",
-      "notes": "Default center."
+      "kind": "start | center | end",
+      "notes": "Default start."
     },
     {
       "name": "SelectContent style",

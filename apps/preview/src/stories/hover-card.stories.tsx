@@ -1,9 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 import {
   HoverCard,
-  type HoverCardAlign,
   HoverCardContent,
-  type HoverCardSide,
   HoverCardTrigger,
 } from 'base-native/hover-card'
 import { theme } from 'base-native/theme'
@@ -13,9 +11,9 @@ import { expect, screen, waitFor } from 'storybook/test'
 import copy from '@/copy/hover-card.json'
 
 interface HoverCardStoryProps {
-  align: HoverCardAlign
+  align: 'start' | 'center' | 'end'
   defaultOpen: boolean
-  side: HoverCardSide
+  side: 'top' | 'bottom'
 }
 
 function HoverCardStory({ align, defaultOpen, side }: HoverCardStoryProps) {

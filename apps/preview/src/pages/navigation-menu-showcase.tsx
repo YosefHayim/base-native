@@ -58,14 +58,13 @@ export function NavigationMenuShowcase() {
         <Text style={looks.museum}>{copy.showcaseMuseum}</Text>
 
         <View style={looks.menu}>
-          {/* The new key closes the panel once another page is chosen. */}
-          <NavigationMenu key={openPage.name} entrance="none" viewport={false}>
+          <NavigationMenu entrance="none" viewport={false}>
             <NavigationMenuList style={looks.list}>
               <NavigationMenuItem value="visit">
                 <NavigationMenuTrigger>
                   {copy.showcaseVisit}
                 </NavigationMenuTrigger>
-                <NavigationMenuContent style={looks.panel}>
+                <NavigationMenuContent>
                   {visitPages.map(showPageLink)}
                 </NavigationMenuContent>
               </NavigationMenuItem>
@@ -74,7 +73,7 @@ export function NavigationMenuShowcase() {
                 <NavigationMenuTrigger>
                   {copy.showcaseShows}
                 </NavigationMenuTrigger>
-                <NavigationMenuContent style={looks.panel}>
+                <NavigationMenuContent>
                   {showPages.map(showPageLink)}
                 </NavigationMenuContent>
               </NavigationMenuItem>
@@ -109,10 +108,6 @@ const looks = StyleSheet.create({
   },
   menu: {
     zIndex: 1,
-  },
-  panel: {
-    position: 'absolute',
-    top: '100%',
   },
   page: {
     gap: 6,

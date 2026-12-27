@@ -78,7 +78,7 @@
     {
       "name": "DropdownMenuContent sideOffset",
       "kind": "number",
-      "notes": "Default 4."
+      "notes": "Default 6."
     },
     {
       "name": "DropdownMenuContent style",

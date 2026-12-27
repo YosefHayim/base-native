@@ -92,7 +92,7 @@
     {
       "name": "PopoverContent sideOffset",
       "kind": "number",
-      "notes": "Default 4."
+      "notes": "Default 6."
     },
     {
       "name": "PopoverContent style",

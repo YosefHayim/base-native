@@ -25,11 +25,11 @@ function namesTheApple(accessibleName: string) {
 }
 
 async function pickApple({ canvas, userEvent }: PlayStep) {
-  const trigger = canvas.getByRole('button', { name: copy.fruitLabel })
+  const trigger = canvas.getByRole('combobox', { name: copy.fruitLabel })
 
   await userEvent.click(trigger)
 
-  const apple = screen.getByRole('button', { name: namesTheApple })
+  const apple = screen.getByRole('option', { name: namesTheApple })
 
   await userEvent.click(apple)
 

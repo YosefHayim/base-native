@@ -6,16 +6,17 @@ import {
   type RefObject,
   useContext,
   useEffect,
+  useEffectEvent,
   useLayoutEffect,
   useRef,
   useState,
 } from 'react'
 import {
-  Animated,
-  type LayoutChangeEvent,
-  Modal,
+  type AccessibilityRole,
+  type KeyDownEvent,
   type NativeScrollEvent,
   type NativeSyntheticEvent,
+  Platform,
   Pressable,
   ScrollView,
   type ScrollViewInstance,
@@ -30,64 +31,48 @@ import {
 
 import { CheckMark } from './check-mark'
 import { Entrance, type EntrancePreset } from './entrance'
-import { GrowingPanel } from './growing-panel'
+import { FloatingPanel } from './floating-panel'
+import { type PanelAlign, readScrollToRow } from './floating-panel-rules'
 import { ChevronDownMark, ChevronUpMark } from './marks'
+import { opensPanel } from './panel-keys'
+import { describePanelLooks } from './panel-looks'
+import { PanelRow, PanelWords } from './panel-row'
 import { nameWithChoice } from './spoken-name'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useControlledOpen } from './use-controlled-open'
-import { usePanelWindow } from './use-panel-window'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
-import { useSelectionMotion } from './use-selection-motion'
+import { useReducedMotion } from './use-reduced-motion'
 
-type SelectAlign = 'center' | 'start' | 'end'
 export type SelectPosition = 'item-aligned' | 'popper'
 export type SelectTriggerSize = 'sm' | 'md'
 
-interface TriggerFrame {
-  height: number
-  left: number
-  top: number
-  width: number
-}
-
-type ListScroller = (distance: number) => void
 type ScrollEdge = 'up' | 'down'
+
+// The chosen row, and how far down the visible list it stands.
+interface ChosenRow {
+  topInList: number
+  height: number
+}
 
 interface SelectShared {
   changeOpen: (nextOpen: boolean) => void
   chooseOption: (choice: string, label: string | null) => void
-  claimScrollEdge: (edge: ScrollEdge) => void
-  isDownClaimed: boolean
   isOpen: boolean
   isSelectDisabled: boolean
-  isUpClaimed: boolean
-  releaseScrollEdge: (edge: ScrollEdge) => void
+  label: string | undefined
+  listNode: RefObject<ScrollViewInstance | null>
+  nameSelect: (label: string | undefined) => void
+  rememberChosenRow: (row: ViewInstance | null) => void
+  // Answers where the chosen row then stands, or null without one.
+  scrollToChosenRow: () => ChosenRow | null
   rememberLabel: (choice: string, label: string) => void
-  rememberListScroller: (scroller: ListScroller) => void
-  rememberSelectedOffset: (offset: number) => void
-  rememberTriggerFrame: (frame: TriggerFrame) => void
-  scrollList: (distance: number) => void
   selectedChoice: string | null
   selectedLabel: string | null
-  selectedOffset: number | null
-  triggerFrame: TriggerFrame | null
+  triggerRef: RefObject<ViewInstance | null>
 }
 
-interface ListPlacement {
-  align: SelectAlign
-  frame: TriggerFrame | null
-  measuredCardWidth: number | null
-  position: SelectPosition
-  selectedOffset: number | null
-}
-
-interface ChoiceWordsProps {
-  children: ReactNode
-}
-
-interface ChoiceMarkProps {
-  isSelected: boolean
+interface SelectScrolling {
+  claimEdge: (edge: ScrollEdge) => () => void
 }
 
 interface SelectProps {
@@ -125,36 +110,13 @@ interface SelectTriggerProps {
 interface SelectContentProps {
   children: ReactNode
   position?: SelectPosition
-  align?: SelectAlign
+  align?: PanelAlign
   style?: StyleProp<ViewStyle>
-}
-
-interface FadingSelectCardProps {
-  children: ReactNode
-  style: StyleProp<ViewStyle>
-  onLayout: (layoutEvent: LayoutChangeEvent) => void
-}
-
-interface SelectListCardProps extends FadingSelectCardProps {
-  isClosing: boolean
-  placedList: PlacedList | null
-  position: SelectPosition
-  triggerFrame: TriggerFrame | null
-}
-
-interface PlacedList {
-  place: { left: number; top: number }
-  size: ViewStyle | null
 }
 
 interface ScrollEdgeButtonProps {
   edge: ScrollEdge
-  isShown: boolean
   onPress: () => void
-}
-
-interface ScrollCueMarkProps {
-  edge: ScrollEdge
 }
 
 interface SelectLabelProps {
@@ -188,28 +150,6 @@ interface SelectScrollDownButtonProps {
   style?: StyleProp<ViewStyle>
 }
 
-function ChoiceWords({ children }: ChoiceWordsProps) {
-  const looks = useLooks(describeLooks)
-  const label = readChoiceLabel(children)
-  const isWords = label != null
-
-  if (isWords) {
-    return <Text style={looks.choiceWords}>{label}</Text>
-  }
-
-  return children
-}
-
-function ChoiceMark({ isSelected }: ChoiceMarkProps) {
-  const isMarkHidden = isSelected == false
-
-  if (isMarkHidden) {
-    return null
-  }
-
-  return <CheckMark />
-}
-
 export function Select({
   value: controlledChoice,
   defaultValue,
@@ -222,9 +162,7 @@ export function Select({
   style,
   entrance = 'rise',
 }: SelectProps) {
-  const [storedChoice, setStoredChoice] = useState(
-    readInitialChoice(defaultValue),
-  )
+  const [storedChoice, setStoredChoice] = useState(defaultValue ?? null)
   const { isOpen, changeOpen } = useControlledOpen(
     open,
     defaultOpen,
@@ -233,171 +171,111 @@ export function Select({
   const [choiceLabels, setChoiceLabels] = useState<
     Readonly<Record<string, string>>
   >({})
-  const [triggerFrame, setTriggerFrame] = useState<TriggerFrame | null>(null)
-  const [selectedOffset, setSelectedOffset] = useState<number | null>(null)
-  const [isUpClaimed, setIsUpClaimed] = useState(false)
-  const [isDownClaimed, setIsDownClaimed] = useState(false)
-  const listScroller = useRef<ListScroller | null>(null)
+  const [label, setLabel] = useState<string>()
+  const triggerRef = useRef<ViewInstance | null>(null)
   const listNode = useRef<ScrollViewInstance | null>(null)
+  const chosenRowNode = useRef<ViewInstance | null>(null)
   const selectedChoice = controlledChoice ?? storedChoice
-  const rememberedLabel = readSelectedLabel(choiceLabels, selectedChoice)
-  const selectedLabel =
-    rememberedLabel ?? findItemLabel(children, selectedChoice)
+  let selectedLabel: string | null = null
 
-  function rememberLabel(choice: string, label: string) {
-    function keepKnownLabel(previousLabels: Readonly<Record<string, string>>) {
-      const previousLabel = previousLabels[choice]
-      const isSameLabel = previousLabel == label
+  if (selectedChoice != null) {
+    selectedLabel =
+      choiceLabels[selectedChoice] ?? findItemLabel(children, selectedChoice)
+  }
 
-      if (isSameLabel) {
-        return previousLabels
+  function rememberLabel(choice: string, choiceLabel: string) {
+    setChoiceLabels(function keepKnownLabel(knownLabels) {
+      if (knownLabels[choice] == choiceLabel) {
+        return knownLabels
       }
 
-      return { ...previousLabels, [choice]: label }
-    }
-
-    setChoiceLabels(keepKnownLabel)
+      return { ...knownLabels, [choice]: choiceLabel }
+    })
   }
 
-  function rememberTriggerFrame(frame: TriggerFrame) {
-    function keepSameFrame(previousFrame: TriggerFrame | null) {
-      const isSameFrame = readIsSameFrame(previousFrame, frame)
-
-      if (isSameFrame) {
-        return previousFrame
-      }
-
-      return frame
-    }
-
-    setTriggerFrame(keepSameFrame)
-  }
-
-  function rememberSelectedOffset(offset: number) {
-    function keepOffset(previousOffset: number | null) {
-      const isSameOffset = previousOffset == offset
-
-      if (isSameOffset) {
-        return previousOffset
-      }
-
-      return offset
-    }
-
-    setSelectedOffset(keepOffset)
-  }
-
-  function claimScrollEdge(edge: ScrollEdge) {
-    switch (edge) {
-      case 'up':
-        setIsUpClaimed(true)
-        return
-
-      case 'down':
-        setIsDownClaimed(true)
-        return
-    }
-  }
-
-  function releaseScrollEdge(edge: ScrollEdge) {
-    switch (edge) {
-      case 'up':
-        setIsUpClaimed(false)
-        return
-
-      case 'down':
-        setIsDownClaimed(false)
-        return
-    }
-  }
-
-  function rememberListScroller(scroller: ListScroller) {
-    listScroller.current = scroller
-  }
-
-  function scrollList(distance: number) {
-    const scroller = listScroller.current
-    const isMissingScroller = scroller == null
-
-    if (isMissingScroller) {
+  function chooseOption(choice: string, choiceLabel: string | null) {
+    if (disabled) {
       return
     }
 
-    scroller(distance)
-  }
+    setStoredChoice(choice)
 
-  function chooseOption(choice: string, label: string | null) {
-    const isBlocked = disabled
-
-    if (isBlocked) {
-      return
+    if (choiceLabel != null) {
+      rememberLabel(choice, choiceLabel)
     }
 
-    const isChoiceUncontrolled = controlledChoice == null
-
-    if (isChoiceUncontrolled) {
-      setStoredChoice(choice)
-    }
-
-    const hasLabel = label != null
-
-    if (hasLabel) {
-      rememberLabel(choice, label)
-    }
-
-    publishChoice(onValueChange, choice)
+    onValueChange?.(choice)
     changeOpen(false)
+  }
+
+  function rememberChosenRow(row: ViewInstance | null) {
+    chosenRowNode.current = row
+  }
+
+  function scrollToChosenRow() {
+    const list = listNode.current?.getBoundingClientRect()
+    const row = chosenRowNode.current?.getBoundingClientRect()
+    const content = measureContent(listNode.current)
+
+    // A phone draws the list a moment later than it opens.
+    if (list == null || row == null || content == null || list.height == 0) {
+      return null
+    }
+
+    const rowTop = row.top - content.top
+    const scrollTop = readScrollToRow({
+      rowTop,
+      rowHeight: row.height,
+      listHeight: list.height,
+      contentHeight: content.height,
+    })
+
+    listNode.current?.scrollTo({ y: scrollTop, animated: false })
+
+    return { topInList: rowTop - scrollTop, height: row.height }
   }
 
   const shared: SelectShared = {
     changeOpen,
     chooseOption,
-    claimScrollEdge,
-    isDownClaimed,
     isOpen,
     isSelectDisabled: disabled,
-    isUpClaimed,
-    releaseScrollEdge,
+    label,
+    listNode,
+    nameSelect: setLabel,
+    rememberChosenRow,
     rememberLabel,
-    rememberListScroller,
-    rememberSelectedOffset,
-    rememberTriggerFrame,
-    scrollList,
+    scrollToChosenRow,
     selectedChoice,
     selectedLabel,
-    selectedOffset,
-    triggerFrame,
+    triggerRef,
   }
 
   return (
     <Entrance preset={entrance} style={style}>
-      <sharedSelect.Provider value={shared}>
-        <sharedSelectList.Provider value={listNode}>
-          {children}
-        </sharedSelectList.Provider>
-      </sharedSelect.Provider>
+      <sharedSelect.Provider value={shared}>{children}</sharedSelect.Provider>
     </Entrance>
   )
 }
 
 export function SelectGroup({ children, style }: SelectGroupProps) {
-  const isStyleMissing = style == null
-
-  if (isStyleMissing) {
-    return <View>{children}</View>
-  }
-
-  return <View style={style}>{children}</View>
+  return (
+    <View role="group" style={style}>
+      {children}
+    </View>
+  )
 }
 
 export function SelectValue({ placeholder, style }: SelectValueProps) {
   const looks = useLooks(describeLooks)
-  const shared = useSelectShared()
-  const isNothingSelected = shared.selectedLabel == null
+  const { selectedLabel } = useSelect()
 
-  if (isNothingSelected) {
+  if (selectedLabel == null) {
     return (
-      <Text numberOfLines={1} style={[looks.placeholderWords, style]}>
+      <Text
+        numberOfLines={1}
+        style={[looks.selectedWords, looks.placeholderWords, style]}
+      >
         {placeholder}
       </Text>
     )
@@ -405,7 +283,7 @@ export function SelectValue({ placeholder, style }: SelectValueProps) {
 
   return (
     <Text numberOfLines={1} style={[looks.selectedWords, style]}>
-      {shared.selectedLabel}
+      {selectedLabel}
     </Text>
   )
 }
@@ -419,73 +297,46 @@ export function SelectTrigger({
 }: SelectTriggerProps) {
   const looks = useLooks(describeLooks)
   const theme = useTheme()
-  const shared = useSelectShared()
-  const anchorNode = useRef<ViewInstance | null>(null)
-  const chosenSize = pickTriggerSize(size, looks)
-  const isTriggerBlocked = readIsBlocked(shared.isSelectDisabled, disabled)
-  const chosenTriggerLook = pickBlockedLook(isTriggerBlocked, looks)
+  const { isOpen, isSelectDisabled, changeOpen, triggerRef, ...select } =
+    useSelect()
+  const isBlocked = isSelectDisabled || disabled
+  const nameSelect = useEffectEvent(select.nameSelect)
 
-  // measureInWindow passes left, top, width, and height as four numbers.
-  function publishWindowFrame(
-    windowLeft: number,
-    windowTop: number,
-    windowWidth: number,
-    windowHeight: number,
-  ) {
-    shared.rememberTriggerFrame({
-      height: windowHeight,
-      left: windowLeft,
-      top: windowTop,
-      width: windowWidth,
-    })
-  }
+  useEffect(
+    function nameTheList() {
+      nameSelect(label)
+    },
+    [label],
+  )
 
-  function measureAnchor() {
-    const node = anchorNode.current
-    const isMissingNode = node == null
+  function openWithKeys(event: KeyDownEvent) {
+    const { key } = event.nativeEvent
 
-    if (isMissingNode) {
-      return
+    if (opensPanel(key) || key == ' ') {
+      event.preventDefault()
+      changeOpen(true)
     }
-
-    node.measureInWindow(publishWindowFrame)
-  }
-
-  function handleAnchorLayout() {
-    measureAnchor()
-  }
-
-  function handleTriggerPress() {
-    const isPressBlocked = isTriggerBlocked
-
-    if (isPressBlocked) {
-      return
-    }
-
-    measureAnchor()
-
-    const willOpen = shared.isOpen == false
-
-    shared.changeOpen(willOpen)
   }
 
   return (
-    <View
-      ref={anchorNode}
-      collapsable={false}
-      style={looks.anchor}
-      onLayout={handleAnchorLayout}
-    >
+    <View collapsable={false} ref={triggerRef} style={looks.anchor}>
       <Pressable
-        accessibilityLabel={nameWithChoice(label, shared.selectedLabel)}
-        accessibilityRole="button"
-        accessibilityState={{
-          disabled: isTriggerBlocked,
-          expanded: shared.isOpen,
+        accessibilityLabel={nameWithChoice(label, select.selectedLabel)}
+        accessibilityRole={pickTriggerRole(label)}
+        accessibilityState={{ disabled: isBlocked, expanded: isOpen }}
+        aria-expanded={isOpen}
+        aria-haspopup={pickListPopup()}
+        disabled={isBlocked}
+        onKeyDown={openWithKeys}
+        onPress={function toggleList() {
+          changeOpen(isOpen == false)
         }}
-        disabled={isTriggerBlocked}
-        style={[looks.trigger, chosenSize, chosenTriggerLook, style]}
-        onPress={handleTriggerPress}
+        style={[
+          looks.trigger,
+          size == 'sm' && looks.triggerSmall,
+          isBlocked && looks.disabled,
+          style,
+        ]}
       >
         {children}
         <ChevronDownMark color={theme.mutedForeground} />
@@ -494,285 +345,167 @@ export function SelectTrigger({
   )
 }
 
-function FadingSelectCard({
-  children,
-  style,
-  onLayout,
-}: FadingSelectCardProps) {
-  function rememberOpacity() {
-    return createHiddenOpacity()
+// Browsers read the words in a button aloud, but not those in a combobox.
+function pickTriggerRole(label: string | undefined): AccessibilityRole {
+  if (Platform.OS == 'web' && label != null) {
+    return 'combobox'
   }
 
-  function rememberSlide() {
-    return createEntranceSlide()
-  }
-
-  const isMotionReduced = useReducedMotion()
-  const [opacity] = useState(rememberOpacity)
-  const [slide] = useState(rememberSlide)
-
-  useEffect(
-    function fadeListIn() {
-      playListEntrance(opacity, slide, isMotionReduced)
-    },
-    [isMotionReduced, opacity, slide],
-  )
-
-  const entranceLook = {
-    opacity,
-    transform: [{ translateY: slide }],
-  }
-
-  return (
-    <Animated.View onLayout={onLayout} style={[style, entranceLook]}>
-      {children}
-    </Animated.View>
-  )
+  return 'button'
 }
 
-function SelectListCard({
-  children,
-  isClosing,
-  placedList,
-  position,
-  style,
-  triggerFrame,
-  onLayout,
-}: SelectListCardProps) {
-  const looks = useLooks(describeLooks)
-  const selectionMotion = useSelectionMotion()
-  const isPlaced = placedList != null && triggerFrame != null
-
-  if (isPlaced && selectionMotion == 'liquid') {
-    return (
-      <GrowingPanel
-        from={triggerFrame}
-        isClosing={isClosing}
-        onLayout={onLayout}
-        place={placedList.place}
-        style={[looks.list, placedList.size, style]}
-      >
-        {children}
-      </GrowingPanel>
-    )
+function pickListPopup() {
+  if (Platform.OS == 'web') {
+    return 'listbox'
   }
 
-  const placeLook = isPlaced && [
-    looks.placedList,
-    placedList.place,
-    placedList.size,
-  ]
-  const cardLook = [looks.list, placeLook, style]
-  const isPopper = position == 'popper'
-
-  if (isPopper) {
-    return (
-      <FadingSelectCard onLayout={onLayout} style={cardLook}>
-        {children}
-      </FadingSelectCard>
-    )
-  }
-
-  return (
-    <View onLayout={onLayout} style={cardLook}>
-      {children}
-    </View>
-  )
-}
-
-function ScrollEdgeButton({ edge, isShown, onPress }: ScrollEdgeButtonProps) {
-  const looks = useLooks(describeLooks)
-  const isHidden = isShown == false
-
-  if (isHidden) {
-    return null
-  }
-
-  return (
-    <Pressable
-      accessibilityRole="button"
-      style={looks.scrollButton}
-      onPress={onPress}
-    >
-      <ScrollCueMark edge={edge} />
-    </Pressable>
-  )
-}
-
-function ScrollCueMark({ edge }: ScrollCueMarkProps) {
-  const theme = useTheme()
-  const isUp = edge == 'up'
-
-  if (isUp) {
-    return <ChevronUpMark color={theme.mutedForeground} />
-  }
-
-  return <ChevronDownMark color={theme.mutedForeground} />
+  return undefined
 }
 
 export function SelectContent({
   children,
-  position = 'item-aligned',
-  align = 'center',
+  position = 'popper',
+  align = 'start',
   style,
 }: SelectContentProps) {
   const looks = useLooks(describeLooks)
-  const shared = useSelectShared()
+  const { rows } = useLooks(describePanelLooks)
   const isMotionReduced = useReducedMotion()
-  const { isShown, isClosing, shrinkWhenClosed } = usePanelWindow(shared.isOpen)
-  const listNode = useSelectListNode()
-  const listTop = useRef<number>(0)
-  const [measuredCardWidth, setMeasuredCardWidth] = useState<number | null>(
-    null,
-  )
-  const [contentHeight, setContentHeight] = useState<number | null>(null)
-  const [viewportHeight, setViewportHeight] = useState<number | null>(null)
+  const { isOpen, changeOpen, label, listNode, scrollToChosenRow, triggerRef } =
+    useSelect()
+  const listTop = useRef(0)
+  const [contentHeight, setContentHeight] = useState(0)
+  const [viewportHeight, setViewportHeight] = useState(0)
+  const [claimedEdges, setClaimedEdges] = useState<readonly ScrollEdge[]>([])
+  const listOverflows = contentHeight > viewportHeight
 
   function scrollListBy(distance: number) {
-    const nextTop = listTop.current + distance
-    const isAboveStart = nextTop < 0
-    const clampedTop = isAboveStart ? 0 : nextTop
+    listTop.current = Math.max(listTop.current + distance, 0)
+    listNode.current?.scrollTo({
+      y: listTop.current,
+      animated: isMotionReduced == false,
+    })
+  }
 
-    listTop.current = clampedTop
+  function claimEdge(edge: ScrollEdge) {
+    setClaimedEdges(function addEdge(edges) {
+      return [...edges, edge]
+    })
 
-    const node = listNode.current
-    const isMissingNode = node == null
+    return function releaseEdge() {
+      setClaimedEdges(function dropEdge(edges) {
+        return edges.filter(function isOther(claimedEdge) {
+          return claimedEdge != edge
+        })
+      })
+    }
+  }
 
-    if (isMissingNode) {
-      return
+  // The chosen row lies over the trigger, middle on middle.
+  function readCoveredTop(panelTop: number) {
+    const list = listNode.current?.getBoundingClientRect()
+    const trigger = triggerRef.current?.getBoundingClientRect()
+    const chosenRow = scrollToChosenRow()
+
+    if (list == null || trigger == null || chosenRow == null) {
+      return null
     }
 
-    node.scrollTo({ y: clampedTop, animated: isMotionReduced == false })
+    const { topInList, height } = chosenRow
+
+    return list.top - panelTop + topInList - (trigger.height - height) / 2
   }
 
-  function handleListScroll(
-    scrollEvent: NativeSyntheticEvent<NativeScrollEvent>,
-  ) {
-    listTop.current = scrollEvent.nativeEvent.contentOffset.y
+  let coverTrigger: typeof readCoveredTop | undefined
+
+  if (position == 'item-aligned') {
+    coverTrigger = readCoveredTop
   }
-
-  function handleCardLayout(layoutEvent: LayoutChangeEvent) {
-    const nextWidth = layoutEvent.nativeEvent.layout.width
-    const isSameWidth = nextWidth == measuredCardWidth
-
-    if (isSameWidth) {
-      return
-    }
-
-    setMeasuredCardWidth(nextWidth)
-  }
-
-  function handleContentSize(_measuredWidth: number, nextHeight: number) {
-    const isSameHeight = nextHeight == contentHeight
-
-    if (isSameHeight) {
-      return
-    }
-
-    setContentHeight(nextHeight)
-  }
-
-  function handleViewportLayout(layoutEvent: LayoutChangeEvent) {
-    const nextHeight = layoutEvent.nativeEvent.layout.height
-    const isSameHeight = nextHeight == viewportHeight
-
-    if (isSameHeight) {
-      return
-    }
-
-    setViewportHeight(nextHeight)
-  }
-
-  function handleScrollUpPress() {
-    shared.scrollList(-LIST_SCROLL_STEP)
-  }
-
-  function handleScrollDownPress() {
-    shared.scrollList(LIST_SCROLL_STEP)
-  }
-
-  function handleRequestClose() {
-    shrinkWhenClosed()
-    shared.changeOpen(false)
-  }
-
-  function handleOutsidePress() {
-    shrinkWhenClosed()
-    shared.changeOpen(false)
-  }
-
-  function attachListScroller() {
-    shared.rememberListScroller(scrollListBy)
-  }
-
-  useEffect(attachListScroller)
-
-  if (isShown == false) {
-    return null
-  }
-
-  const listScrollThrottle = 16
-  const placedList = readPlacedList({
-    align,
-    frame: shared.triggerFrame,
-    measuredCardWidth,
-    position,
-    selectedOffset: shared.selectedOffset,
-  })
-  const listOverflows = readListOverflows(contentHeight, viewportHeight)
-  const showUp = readShowScrollButton(shared.isUpClaimed, listOverflows)
-  const showDown = readShowScrollButton(shared.isDownClaimed, listOverflows)
 
   return (
-    <Modal
-      animationType="none"
-      transparent
-      visible
-      onRequestClose={handleRequestClose}
+    <FloatingPanel
+      align={align}
+      anchorRef={triggerRef}
+      canShrink
+      isAsWideAsAnchor
+      isOpen={isOpen}
+      keys="list"
+      label={label}
+      onClose={function closeList() {
+        changeOpen(false)
+      }}
+      readCoveredTop={coverTrigger}
+      role="listbox"
+      style={[rows, style]}
     >
-      <View style={looks.frame}>
-        <Pressable style={looks.overlay} onPress={handleOutsidePress} />
+      {listOverflows && claimedEdges.includes('up') && (
+        <ScrollEdgeButton
+          edge="up"
+          onPress={function scrollUp() {
+            scrollListBy(-LIST_SCROLL_STEP)
+          }}
+        />
+      )}
 
-        <SelectListCard
-          isClosing={isClosing}
-          placedList={placedList}
-          position={position}
-          style={style}
-          triggerFrame={shared.triggerFrame}
-          onLayout={handleCardLayout}
-        >
-          <ScrollEdgeButton
-            edge="up"
-            isShown={showUp}
-            onPress={handleScrollUpPress}
-          />
+      <ScrollView
+        onContentSizeChange={function rememberContent(_width, height) {
+          setContentHeight(height)
+          scrollToChosenRow()
+        }}
+        onLayout={function rememberViewport({ nativeEvent }) {
+          setViewportHeight(nativeEvent.layout.height)
+          scrollToChosenRow()
+        }}
+        onScroll={function rememberTop({
+          nativeEvent,
+        }: NativeSyntheticEvent<NativeScrollEvent>) {
+          listTop.current = nativeEvent.contentOffset.y
+        }}
+        ref={listNode}
+        scrollEventThrottle={16}
+        style={looks.scroller}
+      >
+        <sharedScrolling.Provider value={{ claimEdge }}>
+          {children}
+        </sharedScrolling.Provider>
+      </ScrollView>
 
-          <ScrollView
-            ref={listNode}
-            scrollEventThrottle={listScrollThrottle}
-            style={looks.scroller}
-            onContentSizeChange={handleContentSize}
-            onLayout={handleViewportLayout}
-            onScroll={handleListScroll}
-          >
-            {children}
-          </ScrollView>
+      {listOverflows && claimedEdges.includes('down') && (
+        <ScrollEdgeButton
+          edge="down"
+          onPress={function scrollDown() {
+            scrollListBy(LIST_SCROLL_STEP)
+          }}
+        />
+      )}
+    </FloatingPanel>
+  )
+}
 
-          <ScrollEdgeButton
-            edge="down"
-            isShown={showDown}
-            onPress={handleScrollDownPress}
-          />
-        </SelectListCard>
-      </View>
-    </Modal>
+// The keys scroll the list on their own, so these are only for the mouse.
+function ScrollEdgeButton({ edge, onPress }: ScrollEdgeButtonProps) {
+  const looks = useLooks(describeLooks)
+  const theme = useTheme()
+
+  return (
+    <Pressable
+      accessible={false}
+      aria-hidden
+      focusable={false}
+      onPress={onPress}
+      style={looks.scrollButton}
+    >
+      {edge == 'up' && <ChevronUpMark color={theme.mutedForeground} />}
+      {edge == 'down' && <ChevronDownMark color={theme.mutedForeground} />}
+    </Pressable>
   )
 }
 
 export function SelectLabel({ children, style }: SelectLabelProps) {
+  const { label } = useLooks(describePanelLooks)
   const looks = useLooks(describeLooks)
 
-  return <Text style={[looks.groupLabel, style]}>{children}</Text>
+  return <Text style={[label, looks.groupLabel, style]}>{children}</Text>
 }
 
 export function SelectItem({
@@ -781,105 +514,125 @@ export function SelectItem({
   disabled = false,
   style,
 }: SelectItemProps) {
-  const looks = useLooks(describeLooks)
-  const shared = useSelectShared()
-  const listNode = useSelectListNode()
-  const choiceNode = useRef<ViewInstance | null>(null)
-  const isChoiceBlocked = readIsBlocked(shared.isSelectDisabled, disabled)
-  const isSelected = shared.selectedChoice == choice
-  const chosenChoiceLook = pickBlockedLook(isChoiceBlocked, looks)
+  const { markSlot, wordsChosen } = useLooks(describePanelLooks)
+  const select = useSelect()
+  const rowRef = useRef<ViewInstance | null>(null)
+  const isChosen = select.selectedChoice == choice
+  const { rememberLabel, rememberChosenRow, scrollToChosenRow } = select
 
-  function publishChosenOffset(_rowLeft: number, offsetTop: number) {
-    shared.rememberSelectedOffset(offsetTop)
-  }
+  useEffect(function recordChoiceLabel() {
+    if (typeof children == 'string') {
+      rememberLabel(choice, children)
+    }
+  })
 
-  function reportMeasureMiss() {
-    console.error({ choice, note: 'Select could not measure the chosen row' })
-  }
+  const showThisRow = useEffectEvent(function showThisRow() {
+    rememberChosenRow(rowRef.current)
+    scrollToChosenRow()
+  })
 
-  function measureChosenRow() {
-    const isNotChosen = isSelected == false
+  const forgetRow = useEffectEvent(function forgetRow() {
+    rememberChosenRow(null)
+  })
 
-    if (isNotChosen) {
-      return
+  // Before the panel is placed, so the chosen row is in sight from the start.
+  useLayoutEffect(
+    function startAtChosenRow() {
+      if (isChosen == false) {
+        return
+      }
+
+      showThisRow()
+
+      return function forgetChosenRow() {
+        forgetRow()
+      }
+    },
+    [isChosen],
+  )
+
+  function chooseThis() {
+    let label: string | null = null
+
+    if (typeof children == 'string') {
+      label = children
     }
 
-    const node = choiceNode.current
-    const isMissingNode = node == null
-
-    if (isMissingNode) {
-      return
-    }
-
-    const list = listNode.current
-    const isMissingList = list == null
-
-    if (isMissingList) {
-      return
-    }
-
-    node.measureLayout(list, publishChosenOffset, reportMeasureMiss)
-  }
-
-  function recordChoiceLabel() {
-    const label = readChoiceLabel(children)
-    const isMissingLabel = label == null
-
-    if (isMissingLabel) {
-      return
-    }
-
-    shared.rememberLabel(choice, label)
-  }
-
-  useEffect(recordChoiceLabel)
-
-  function handleChoicePress() {
-    const isPressBlocked = isChoiceBlocked
-
-    if (isPressBlocked) {
-      return
-    }
-
-    const label = readChoiceLabel(children)
-
-    shared.chooseOption(choice, label)
+    select.chooseOption(choice, label)
   }
 
   return (
-    <View ref={choiceNode} collapsable={false} onLayout={measureChosenRow}>
-      <Pressable
-        accessibilityRole="button"
-        accessibilityState={{
-          disabled: isChoiceBlocked,
-          selected: isSelected,
-        }}
-        disabled={isChoiceBlocked}
-        style={[looks.choice, chosenChoiceLook, style]}
-        onPress={handleChoicePress}
-      >
-        <View style={looks.markSlot}>
-          <ChoiceMark isSelected={isSelected} />
-        </View>
-        <ChoiceWords>{children}</ChoiceWords>
-      </Pressable>
-    </View>
+    <PanelRow
+      disabled={select.isSelectDisabled || disabled}
+      isChosen={isChosen}
+      onPress={chooseThis}
+      role="option"
+      rowRef={rowRef}
+      style={style}
+    >
+      <View style={markSlot}>{isChosen && <CheckMark />}</View>
+      <PanelWords style={isChosen && wordsChosen}>{children}</PanelWords>
+    </PanelRow>
+  )
+}
+
+function measureContent(list: ScrollViewInstance | null) {
+  const content: unknown = list?.getInnerViewRef()
+
+  if (isMeasured(content)) {
+    return content.getBoundingClientRect()
+  }
+
+  return null
+}
+
+function isMeasured(content: unknown): content is ViewInstance {
+  return (
+    typeof content == 'object' &&
+    content != null &&
+    'getBoundingClientRect' in content
   )
 }
 
 export function SelectSeparator({ style }: SelectSeparatorProps) {
-  const looks = useLooks(describeLooks)
+  const { separator } = useLooks(describePanelLooks)
 
-  return <View style={[looks.separator, style]} />
+  return <View style={[separator, style]} />
 }
 
-const HAIRLINE_WIDTH = 1
+export function SelectScrollUpButton({
+  children: _children,
+  style: _style,
+}: SelectScrollUpButtonProps) {
+  useClaimedEdge('up')
 
-const listCardLayer = 1
-const listCardMinWidth = 128
+  return null
+}
+
+export function SelectScrollDownButton({
+  children: _children,
+  style: _style,
+}: SelectScrollDownButtonProps) {
+  useClaimedEdge('down')
+
+  return null
+}
+
+function useClaimedEdge(edge: ScrollEdge) {
+  const scrolling = useContext(sharedScrolling)
+  const claim = useEffectEvent(function claim() {
+    return scrolling?.claimEdge(edge)
+  })
+
+  useLayoutEffect(function claimEdge() {
+    return claim()
+  }, [])
+}
+
+const LIST_SCROLL_STEP = 40
 
 // A ScrollView only scrolls when its height is bounded.
-const listRowCount = 6
+const SHOWN_ROWS = 7.5
 
 function describeLooks(theme: Theme) {
   const looks = StyleSheet.create({
@@ -891,16 +644,14 @@ function describeLooks(theme: Theme) {
       alignItems: 'center',
       justifyContent: 'space-between',
       gap: theme.actionGap,
-      borderWidth: HAIRLINE_WIDTH,
+      height: theme.controlHeight,
+      borderWidth: 1,
       borderColor: theme.input,
       borderRadius: theme.radiusMedium,
       paddingHorizontal: theme.fieldPaddingHorizontal,
       backgroundColor: theme.background,
     },
-    sizeDefault: {
-      height: theme.controlHeight,
-    },
-    sizeSmall: {
+    triggerSmall: {
       height: theme.controlHeightSmall,
     },
     disabled: {
@@ -913,59 +664,15 @@ function describeLooks(theme: Theme) {
     },
     placeholderWords: {
       color: theme.mutedForeground,
-      flexShrink: 1,
-      fontSize: theme.labelSize,
-    },
-    frame: {
-      ...StyleSheet.absoluteFill,
-    },
-    overlay: {
-      ...StyleSheet.absoluteFill,
-      backgroundColor: theme.transparent,
-    },
-    placedList: {
-      position: 'absolute',
-    },
-    list: {
-      zIndex: listCardLayer,
-      minWidth: listCardMinWidth,
-      backgroundColor: theme.background,
-      borderWidth: HAIRLINE_WIDTH,
-      borderColor: theme.border,
-      borderRadius: theme.radiusMedium,
-      padding: theme.captionGap,
     },
     scroller: {
-      maxHeight: theme.controlHeightLarge * listRowCount,
+      flexGrow: 0,
+      flexShrink: 1,
+      maxHeight: theme.controlHeight * SHOWN_ROWS,
     },
     groupLabel: {
       // Starts where the rows' words start: past their padding, mark and gap.
-      paddingStart: theme.actionGap + theme.labelSize + theme.actionGap,
-      paddingEnd: theme.actionGap,
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
-    },
-    choice: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      gap: theme.actionGap,
-      minHeight: theme.controlHeightSmall,
-      paddingHorizontal: theme.actionGap,
-    },
-    markSlot: {
-      alignItems: 'center',
-      flexShrink: 0,
-      width: theme.labelSize,
-    },
-    choiceWords: {
-      color: theme.foreground,
-      flexShrink: 1,
-      fontSize: theme.labelSize,
-    },
-    separator: {
-      height: HAIRLINE_WIDTH,
-      width: '100%',
-      backgroundColor: theme.border,
+      paddingStart: theme.actionGap + theme.switchThumb + theme.actionGap,
     },
     scrollButton: {
       alignItems: 'center',
@@ -975,75 +682,6 @@ function describeLooks(theme: Theme) {
   })
 
   return looks
-}
-
-type Looks = ReturnType<typeof describeLooks>
-
-function readInitialChoice(defaultChoice: string | undefined): string | null {
-  const isMissingDefault = defaultChoice == null
-
-  if (isMissingDefault) {
-    return null
-  }
-
-  return defaultChoice
-}
-
-function readSelectedLabel(
-  choiceLabels: Readonly<Record<string, string>>,
-  selectedChoice: string | null,
-): string | null {
-  const isNothingSelected = selectedChoice == null
-
-  if (isNothingSelected) {
-    return null
-  }
-
-  const knownLabel = choiceLabels[selectedChoice]
-  const isLabelMissing = knownLabel == null
-
-  if (isLabelMissing) {
-    return null
-  }
-
-  return knownLabel
-}
-
-function readIsSameFrame(
-  previousFrame: TriggerFrame | null,
-  frame: TriggerFrame,
-): boolean {
-  const isMissingFrame = previousFrame == null
-
-  if (isMissingFrame) {
-    return false
-  }
-
-  const isLeftDifferent = previousFrame.left != frame.left
-
-  if (isLeftDifferent) {
-    return false
-  }
-
-  const isTopDifferent = previousFrame.top != frame.top
-
-  if (isTopDifferent) {
-    return false
-  }
-
-  const isWidthDifferent = previousFrame.width != frame.width
-
-  if (isWidthDifferent) {
-    return false
-  }
-
-  const isHeightDifferent = previousFrame.height != frame.height
-
-  if (isHeightDifferent) {
-    return false
-  }
-
-  return true
 }
 
 // The rows are not mounted until the list opens, so a value that was set
@@ -1072,322 +710,25 @@ export function findItemLabel(
 }
 
 function readChoiceLabel(children: ReactNode): string | null {
-  const isWords = typeof children == 'string'
-
-  if (isWords) {
+  if (typeof children == 'string') {
     return children
   }
 
   return null
 }
 
-function readIsBlocked(
-  isParentDisabled: boolean,
-  isSelfDisabled: boolean,
-): boolean {
-  const isBlockedByParent = isParentDisabled
+function useSelect(): SelectShared {
+  const select = useContext(sharedSelect)
 
-  if (isBlockedByParent) {
-    return true
-  }
-
-  return isSelfDisabled
-}
-
-function publishChoice(
-  onValueChange: ((selected: string) => void) | undefined,
-  choice: string,
-) {
-  const isMissingChange = onValueChange == null
-
-  if (isMissingChange) {
-    return
-  }
-
-  onValueChange(choice)
-}
-
-function pickTriggerSize(size: SelectTriggerSize, looks: Looks): ViewStyle {
-  switch (size) {
-    case 'sm':
-      return looks.sizeSmall
-
-    case 'md':
-      return looks.sizeDefault
-  }
-}
-
-function pickBlockedLook(isBlocked: boolean, looks: Looks) {
-  const isLookBlocked = isBlocked
-
-  if (isLookBlocked) {
-    return looks.disabled
-  }
-
-  return null
-}
-
-function readCardWidth(
-  measuredCardWidth: number | null,
-  frame: TriggerFrame,
-): number {
-  const isUnmeasured = measuredCardWidth == null
-
-  if (isUnmeasured) {
-    return frame.width
-  }
-
-  return measuredCardWidth
-}
-
-function pickAlignedLeft(
-  align: SelectAlign,
-  frame: TriggerFrame,
-  cardWidth: number,
-): number {
-  switch (align) {
-    case 'start':
-      return frame.left
-
-    case 'center':
-      return frame.left + (frame.width - cardWidth) / 2
-
-    case 'end':
-      return frame.left + frame.width - cardWidth
-  }
-}
-
-function readPopperWidth(
-  position: SelectPosition,
-  frame: TriggerFrame,
-): number | null {
-  switch (position) {
-    case 'item-aligned':
-      return null
-
-    case 'popper':
-      return frame.width
-  }
-}
-
-export function readPopperTop(frameTop: number, frameHeight: number): number {
-  const popperGap = 4
-
-  return frameTop + frameHeight + popperGap
-}
-
-export function readItemAlignedTop(
-  frameTop: number,
-  selectedOffset: number | null,
-): number {
-  const isNothingSelected = selectedOffset == null
-
-  if (isNothingSelected) {
-    return frameTop
-  }
-
-  return frameTop - selectedOffset
-}
-
-function readListTop(
-  position: SelectPosition,
-  frame: TriggerFrame,
-  selectedOffset: number | null,
-): number {
-  switch (position) {
-    case 'item-aligned':
-      return readItemAlignedTop(frame.top, selectedOffset)
-
-    case 'popper':
-      return readPopperTop(frame.top, frame.height)
-  }
-}
-
-export function readListOverflows(
-  contentHeight: number | null,
-  viewportHeight: number | null,
-): boolean {
-  const isContentMissing = contentHeight == null
-
-  if (isContentMissing) {
-    return false
-  }
-
-  const isViewportMissing = viewportHeight == null
-
-  if (isViewportMissing) {
-    return false
-  }
-
-  const isTallerThanViewport = contentHeight > viewportHeight
-
-  return isTallerThanViewport
-}
-
-function readShowScrollButton(
-  isClaimed: boolean,
-  listOverflows: boolean,
-): boolean {
-  const isUnclaimed = isClaimed == false
-
-  if (isUnclaimed) {
-    return false
-  }
-
-  return listOverflows
-}
-
-function readListSize(popperWidth: number | null): ViewStyle | null {
-  const isPopper = popperWidth != null
-
-  if (isPopper) {
-    return { width: popperWidth }
-  }
-
-  return null
-}
-
-function readPlacedList(placement: ListPlacement): PlacedList | null {
-  const frame = placement.frame
-  const isFrameMissing = frame == null
-
-  if (isFrameMissing) {
-    return null
-  }
-
-  const cardWidth = readCardWidth(placement.measuredCardWidth, frame)
-  const alignedLeft = pickAlignedLeft(placement.align, frame, cardWidth)
-  const popperWidth = readPopperWidth(placement.position, frame)
-  const alignedTop = readListTop(
-    placement.position,
-    frame,
-    placement.selectedOffset,
-  )
-
-  return {
-    place: { left: alignedLeft, top: alignedTop },
-    size: readListSize(popperWidth),
-  }
-}
-
-function useSelectShared(): SelectShared {
-  const shared = useContext(sharedSelect)
-  const isMissingSelect = shared == null
-
-  if (isMissingSelect) {
+  if (select == null) {
     throw new Error('Select parts must sit inside Select')
   }
 
-  return shared
+  return select
 }
-
-function useSelectListNode(): RefObject<ScrollViewInstance | null> {
-  const listNode = useContext(sharedSelectList)
-  const isMissingList = listNode == null
-
-  if (isMissingList) {
-    throw new Error('Select parts must sit inside Select')
-  }
-
-  return listNode
-}
-
-function createHiddenOpacity() {
-  return new Animated.Value(0)
-}
-
-function createEntranceSlide() {
-  const entranceSlide = 8
-
-  return new Animated.Value(entranceSlide)
-}
-
-function playListEntrance(
-  opacity: Animated.Value,
-  slide: Animated.Value,
-  isMotionReduced: boolean,
-) {
-  const fade = Animated.timing(opacity, {
-    toValue: 1,
-    duration: ENTRANCE_MILLISECONDS,
-    useNativeDriver: true,
-  })
-
-  const rise = Animated.timing(slide, {
-    toValue: 0,
-    duration: pickMotionMilliseconds(isMotionReduced, ENTRANCE_MILLISECONDS),
-    useNativeDriver: true,
-  })
-
-  Animated.parallel([fade, rise]).start()
-}
-
-export function SelectScrollUpButton({
-  children: _children,
-  style: _style,
-}: SelectScrollUpButtonProps) {
-  const shared = useSelectShared()
-  const claimEdge = useRef(shared.claimScrollEdge)
-  const releaseEdge = useRef(shared.releaseScrollEdge)
-
-  function keepEdges() {
-    claimEdge.current = shared.claimScrollEdge
-    releaseEdge.current = shared.releaseScrollEdge
-  }
-
-  useLayoutEffect(keepEdges)
-
-  function claimUpEdge() {
-    claimEdge.current('up')
-
-    function releaseUpEdge() {
-      releaseEdge.current('up')
-    }
-
-    return releaseUpEdge
-  }
-
-  useLayoutEffect(claimUpEdge, [])
-
-  return null
-}
-
-export function SelectScrollDownButton({
-  children: _children,
-  style: _style,
-}: SelectScrollDownButtonProps) {
-  const shared = useSelectShared()
-  const claimEdge = useRef(shared.claimScrollEdge)
-  const releaseEdge = useRef(shared.releaseScrollEdge)
-
-  function keepEdges() {
-    claimEdge.current = shared.claimScrollEdge
-    releaseEdge.current = shared.releaseScrollEdge
-  }
-
-  useLayoutEffect(keepEdges)
-
-  function claimDownEdge() {
-    claimEdge.current('down')
-
-    function releaseDownEdge() {
-      releaseEdge.current('down')
-    }
-
-    return releaseDownEdge
-  }
-
-  useLayoutEffect(claimDownEdge, [])
-
-  return null
-}
-const LIST_SCROLL_STEP = 40
 
 // A missing parent is a bug, so the parts throw instead of guessing a flag.
 const sharedSelect = createContext<SelectShared | null>(null)
-const sharedSelectList =
-  createContext<RefObject<ScrollViewInstance | null> | null>(null)
-
-const ENTRANCE_MILLISECONDS = 200
+const sharedScrolling = createContext<SelectScrolling | null>(null)
 
 prepareLooks(describeLooks)

@@ -173,7 +173,7 @@ async function findEachByName({ canvas }: PlayStep) {
 
 async function findCityByName({ canvas, userEvent }: PlayStep) {
   await expect(
-    canvas.getByRole('textbox', { name: 'Search for a city' }),
+    canvas.getByRole('combobox', { name: 'Search for a city' }),
   ).toBeInTheDocument()
 
   await userEvent.click(canvas.getByRole('button', { name: 'City' }))

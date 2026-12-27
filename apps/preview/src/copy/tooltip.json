@@ -99,7 +99,7 @@
     {
       "name": "TooltipContent sideOffset",
       "kind": "number",
-      "notes": "Default 8."
+      "notes": "Default 6."
     },
     {
       "name": "TooltipContent style",
